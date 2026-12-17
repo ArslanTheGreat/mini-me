@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 17 ROUND 05
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass17_round05.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round05  # before fix
+F
+======================================================================
+FAIL: test_grip_on_equip_checks_tool_id (scripts.test.test_pickaxe_pass17_round05.PickaxePass17Round05Test.test_grip_on_equip_checks_tool_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/079a0275b0144ba96f9a45ce/scripts/test/test_pickaxe_pass17_round05.py", line 18, in test_grip_on_equip_checks_tool_id
+    self.assertIn(guard, fn)
+AssertionError: 'if tool:GetAttribute("ToolId") ~= "pickaxe" then' not found in 'local function gripOnEquip(tool, player)\n\tif gripped[tool] or not tool:IsA("Tool") then\n\t\treturn\n\tend\n\tgripped[tool] = true\n\tlocal lastChar = nil\n\ttool.Equipped:Connect(function()\n\t\tlocal char = player.Character\n\t\tlastChar = char\n\t\tPickaxe.grip(tool, char)\n\t\t\n\t\ttask.delay(0.3, function()\n\t\t\tif char and tool.Parent == char and char.Parent and player.Character == char then\n\t\t\t\tPickaxe.grip(tool, char)\n\t\t\tend\n\t\tend)\n\tend)\n\ttool.Unequipped:Connect(function()\n\t\tlocal char = lastChar or player.Character\n\t\tif char then\n\t\t\tPickaxe.ungrip(tool, char)\n\t\tend\n\t\tlastChar = nil\n\tend)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round05  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest scripts.test.test_pickaxe*  # after fix
+.......................................................s.......s................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 528 tests in 0.238s
+
+OK (skipped=33)

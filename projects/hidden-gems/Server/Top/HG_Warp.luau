@@ -39,8 +39,9 @@ local cooldown = {}
 
 local function cooldownSeconds()
 	local warp = Config.Warp
-	if warp and tonumber(warp.CooldownSeconds) then
-		return tonumber(warp.CooldownSeconds)
+	local n = warp and tonumber(warp.CooldownSeconds)
+	if n and n == n and n ~= math.huge and n ~= -math.huge and n > 0 then
+		return n
 	end
 	return 8
 end

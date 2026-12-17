@@ -1,0 +1,39 @@
+{
+  "pass": 17,
+  "round": 7,
+  "title": "ToolOwn.equip refuses an infinite Health body",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "ToolOwn.equip refused dead and NaN Health Humanoids but let an infinite Health Humanoid through, so a corrupted body could receive a pickaxe.",
+  "fix": "equip now refuses a Humanoid whose numeric Health is positive or negative infinity with the same dead humanoid result before it looks for a tool.",
+  "test_file": "scripts/test/test_pickaxe_pass17_round07.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass17_round07",
+  "pickaxe_tests": 530,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 530 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass17/round-07/checks.log",
+    "captures/pickaxe-audit-pass17/round-07/evidence.json",
+    "captures/pickaxe-audit-pass17/round-07/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/server/ToolOwn.luau",
+    "projects/hidden-gems/Server/ToolOwn.luau",
+    "scripts/test/test_pickaxe_pass17_round07.py"
+  ]
+}

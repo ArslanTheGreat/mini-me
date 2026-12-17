@@ -5,7 +5,17 @@ local C = Config.outfitters
 local E = Config.economy
 local Growth = {}
 
+local function stepOf(value)
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge or value < 0 then
+		return 0
+	end
+	return math.floor(value)
+end
+
 local function copiesOf(p,id)
+	if type(p.inventory) ~= "table" then
+		return 0
+	end
 	return p.inventory["copy:"..id] or 0
 end
 
@@ -14,7 +24,7 @@ end
 -- copy count, so the step a player sees is the step the server bought for them.
 function Growth.level(p,id)
 	if p.gemkin and type(p.gemkin[id]) == "number" then
-		return p.gemkin[id]
+		return stepOf(p.gemkin[id])
 	end
 	return 0
 end
@@ -63,7 +73,8 @@ end
 
 function Growth.bag(p)
 	local fragments,gems = {},{}
-	for key,count in p.inventory do
+	local inventory = if type(p.inventory) == "table" then p.inventory else {}
+	for key,count in inventory do
 		if type(key)~="string" or type(count)~="number" or count<=0 then continue end
 		local family = key:match("^fragment:(.+)$")
 		if family then fragments[family]=count end
@@ -74,7 +85,8 @@ function Growth.bag(p)
 		local key=(core.variant or core.Variant or "Core").." · "..(core.gradeName or Config.gradeNames[core.grade] or "—")
 		gems[key]=(gems[key] or 0)+1
 	end
-	return {shards=p.wallet.shards,fragments=fragments,gems=gems}
+	local wallet = if type(p.wallet) == "table" then p.wallet else {}
+	return {shards=wallet.shards or 0,fragments=fragments,gems=gems}
 end
 
 -- ---------------------------------------------------------------- the screen

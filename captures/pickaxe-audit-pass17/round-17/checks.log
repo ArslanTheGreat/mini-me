@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 17 ROUND 17
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass17_round17.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round17  # before fix
+F
+======================================================================
+FAIL: test_infinite_seam_pick_falls_back (scripts.test.test_pickaxe_pass17_round17.PickaxePass17Round17Test.test_infinite_seam_pick_falls_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/079a0275b0144ba96f9a45ce/scripts/test/test_pickaxe_pass17_round17.py", line 19, in test_infinite_seam_pick_falls_back
+    self.assertIn(guard, fn)
+AssertionError: 'if need == math.huge or need == -math.huge then' not found in 'local need = tonumber(seam:GetAttribute("Pick")) or 1\n\t\n\tif type(need) ~= "number" or not (need >= 1) then\n\t\tneed = 1\n\tend\n\tneed = math.max(1, math.floor(need))\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round17  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest scripts.test.test_pickaxe*  # after fix
+.......................................................s.......s............................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 540 tests in 0.336s
+
+OK (skipped=33)

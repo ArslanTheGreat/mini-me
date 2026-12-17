@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 17 ROUND 12
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass17_round12.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round12  # before fix
+F
+======================================================================
+FAIL: test_strike_refuses_seat_part (scripts.test.test_pickaxe_pass17_round12.PickaxePass17Round12Test.test_strike_refuses_seat_part)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/079a0275b0144ba96f9a45ce/scripts/test/test_pickaxe_pass17_round12.py", line 21, in test_strike_refuses_seat_part
+    self.assertIn(guard, strike)
+AssertionError: 'if bodyHum and bodyHum.SeatPart ~= nil then' not found in 'function PhysicalMining.strike(player: Player, dir: Vector3?)\n\t\n\tlocal hasPickaxe = pickaxeInHand(player) ~= nil\n\tif not hasPickaxe then\n\t\treturn refuse(player, "a bare hand cannot cut a seam; hold a pickaxe")\n\tend\n\t\n\tlocal body = player.Character\n\tlocal bodyHum = body and body:FindFirstChildOfClass("Humanoid")\n\tif bodyHum and type(bodyHum.Health) == "number" and bodyHum.Health <= 0 then\n\t\treturn refuse(player, "a dead hand cannot cut a seam")\n\tend\n\t\n\tif bodyHum and type(bodyHum.Health) == "number" and not (bodyHum.Health > 0) then\n\t\treturn refuse(player, "a dead hand cannot cut a seam")\n\tend\n\t\n\tif bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then\n\t\treturn refuse(player, "a seated or ragdolled hand cannot cut a seam")\n\tend\n\t\n\tlocal bodyChar = player.Character\n\tif lastChar[player] ~= bodyChar then\n\t\tlastChar[player] = bodyChar\n\t\tlastSwing[player] = nil\n\tend\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round12  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest scripts.test.test_pickaxe*  # after fix
+.......................................................s.......s.......................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 535 tests in 0.334s
+
+OK (skipped=33)

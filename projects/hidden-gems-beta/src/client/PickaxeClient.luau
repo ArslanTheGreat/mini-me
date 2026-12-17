@@ -76,6 +76,10 @@ local function tierNow(): number
 	if type(t) ~= "number" or not (t >= 1) then
 		return 0
 	end
+	-- Pass 17 round 3: an infinite BETA_Pick is not a tier; read it as no tier.
+	if t == math.huge or t == -math.huge then
+		return 0
+	end
 	-- Pass 9 round 11: a fractional or over-max tier must display as the whole ladder tier it means.
 	return math.clamp(math.floor(t), 1, PickaxeTiers.MAX_TIER)
 end
@@ -187,6 +191,10 @@ local function bindTool(tool)
 	eqConns[tool] = tool.Equipped:Connect(function()
 		-- Pass 16 round 20: a repurposed Tool is not the pickaxe and cannot use the pickaxe equip hook.
 		if tool:GetAttribute("ToolId") ~= "pickaxe" then
+			return
+		end
+		-- Pass 17 round 4: a disabled or locked pickaxe cannot bind the equipped grip and carry.
+		if tool.Enabled == false then
 			return
 		end
 		local char = player.Character

@@ -406,6 +406,8 @@ local function startStrike(stage: number)
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
 		publishPattern(0, "idle", false)
+		-- Pass 17 round 9: a refused SeatPart strike must not leave the click cooldown behind.
+		nextSwingAt = 0
 		return
 	end
 	startPatternLoop()
@@ -497,6 +499,10 @@ local function startStrike(stage: number)
 			print("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")
 		end
 	end)
+	-- Pass 17 round 11: a non-number or infinite swing length is a refused play; normalize it so the rollback runs.
+	if type(swingLength) ~= "number" or swingLength ~= swingLength or math.abs(swingLength) == math.huge then
+		swingLength = 0
+	end
 	-- Pass 16 round 15: a refused R6 play must not consume the pattern stage or the click cooldown.
 	if not swingLength or swingLength <= 0 then
 		PickaxeClip.patternReset(pattern)
@@ -562,6 +568,8 @@ local function swing()
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
 		publishPattern(0, "idle", false)
+		-- Pass 17 round 10: a bare-hand click must not leave a stale cooldown behind.
+		nextSwingAt = 0
 		return
 	end
 	local now = os.clock()

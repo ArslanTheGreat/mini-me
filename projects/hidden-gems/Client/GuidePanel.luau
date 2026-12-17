@@ -409,13 +409,29 @@ _G.HG_closeGuide = closePanel
 fit()
 placeButton()
 snipe:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeButton)
-local camera = workspace.CurrentCamera
-if camera then
-	camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-		fit()
-		placeButton()
-	end)
+local boundCamera = nil
+local viewportConn = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if camera == boundCamera then
+		return
+	end
+	if viewportConn then
+		viewportConn:Disconnect()
+		viewportConn = nil
+	end
+	boundCamera = camera
+	if camera then
+		viewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			fit()
+			placeButton()
+		end)
+	end
+	fit()
+	placeButton()
 end
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+bindCamera()
 task.defer(function()
 	task.wait(1)
 	fit()

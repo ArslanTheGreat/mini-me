@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 17 ROUND 20
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass17_round20.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round20  # before fix
+F
+======================================================================
+FAIL: test_core_pop_rejects_non_finite_point (scripts.test.test_pickaxe_pass17_round20.PickaxePass17Round20Test.test_core_pop_rejects_non_finite_point)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/079a0275b0144ba96f9a45ce/scripts/test/test_pickaxe_pass17_round20.py", line 24, in test_core_pop_rejects_non_finite_point
+    self.assertLess(pop.index(guard), pop.index(key))
+AssertionError: 1446 not less than 132
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round20  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 -m unittest scripts.test.test_pickaxe*  # after fix
+.......................................................s.......s...............................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 543 tests in 0.291s
+
+OK (skipped=33)

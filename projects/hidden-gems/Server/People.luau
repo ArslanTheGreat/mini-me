@@ -370,6 +370,9 @@ end
 
 -- a person who walks a round loop with the standard walk animation
 function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?)
+	if type(waypoints) ~= "table" or #waypoints < 2 then
+		return nil
+	end
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 	local root = model:FindFirstChild("HumanoidRootPart")
 	if not humanoid or not root then

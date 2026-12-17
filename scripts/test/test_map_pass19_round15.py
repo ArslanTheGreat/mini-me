@@ -1,0 +1,34 @@
+"""Pass 19 round 15: People.walkLoop trusts waypoints to have at least two points."""
+
+from __future__ import annotations
+
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "People.luau"
+MAP = ROOT / "projects" / "hidden-gems" / "Server" / "People.luau"
+
+
+def text(path: pathlib.Path) -> str:
+    return path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+
+
+class MapPass19Round15(unittest.TestCase):
+    def setUp(self) -> None:
+        self.beta = text(BETA)
+        self.map = text(MAP)
+
+    def test_walk_loop_requires_two_waypoints(self) -> None:
+        for source in (self.beta, self.map):
+            block = source[source.index("function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?)"):source.index("-- the bubble boards, the look-at and the walkers")]
+            self.assertIn('if type(waypoints) ~= "table" or #waypoints < 2 then', block)
+            self.assertIn("return nil", block)
+            self.assertLess(block.index('if type(waypoints) ~= "table" or #waypoints < 2 then'), block.index("place(model, CFrame.lookAt(waypoints[1], waypoints[2]))"))
+
+    def test_map_copy_matches(self) -> None:
+        self.assertEqual(self.map, self.beta)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -47,10 +47,12 @@ function SeamWalk.clearance(x, z, seams)
 	end
 	local best = math.huge
 	for _, seam in ipairs(seams or {}) do
-		local dx, dz = seam.x - x, seam.z - z
-		local gap = math.sqrt(dx * dx + dz * dz)
-		if gap < best then
-			best = gap
+		if type(seam) == "table" and finite(seam.x) and finite(seam.z) then
+			local dx, dz = seam.x - x, seam.z - z
+			local gap = math.sqrt(dx * dx + dz * dz)
+			if gap < best then
+				best = gap
+			end
 		end
 	end
 	return best

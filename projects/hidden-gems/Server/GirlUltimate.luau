@@ -95,6 +95,12 @@ local function seamsNear(position: Vector3, radius: number): { Model }
 end
 
 local function forceSeamMineStr(seam, needed)
+	-- Pass 19 round 8: a NaN, infinite or non-positive Hits attribute must not reach math.clamp.
+	local n = tonumber(needed)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n < 1 then
+		n = 3
+	end
+	needed = math.floor(n)
 	-- Pass 8 round 18: forcing MineStr near the break must also update the visible stage.
 	seam:SetAttribute("MineStr", needed)
 	local stage = math.clamp(needed, 0, 3)

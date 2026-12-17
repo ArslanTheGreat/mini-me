@@ -1119,8 +1119,16 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if bodyHum and type(bodyHum.Health) == "number" and not (bodyHum.Health > 0) then
 		return refuse(player, "a dead hand cannot cut a seam")
 	end
+	-- Pass 17 round 13: an infinite Health body cannot cut a seam.
+	if bodyHum and type(bodyHum.Health) == "number" and (bodyHum.Health == math.huge or bodyHum.Health == -math.huge) then
+		return refuse(player, "a dead hand cannot cut a seam")
+	end
 	-- Pass 6 round 3: a seated or ragdolled body cannot cut a seam.
 	if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then
+		return refuse(player, "a seated or ragdolled hand cannot cut a seam")
+	end
+	-- Pass 17 round 12: a non-nil SeatPart is seated even when Sit has not flipped yet.
+	if bodyHum and bodyHum.SeatPart ~= nil then
 		return refuse(player, "a seated or ragdolled hand cannot cut a seam")
 	end
 	-- Pass 7 round 7: a new body after respawn must not wait out the old life's swing clock.
@@ -1160,6 +1168,11 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	-- Pass 10 round 9: an infinite aim from a remote or root look vector must fall back before Unit.
 	if aim.X == math.huge or aim.X == -math.huge or aim.Y == math.huge or aim.Y == -math.huge or aim.Z == math.huge or aim.Z == -math.huge then
+		aim = Vector3.new(0, 0, -1)
+	end
+	-- Pass 17 round 14: huge finite aim components can overflow Magnitude to infinity; fall back before Unit.
+	local aimMag = aim.Magnitude
+	if not (aimMag >= 0.1) or aimMag == math.huge or aimMag ~= aimMag then
 		aim = Vector3.new(0, 0, -1)
 	end
 	aim = aim.Unit
@@ -1218,6 +1231,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if type(need) ~= "number" or not (need >= 1) then
 		need = 1
 	end
+	-- Pass 17 round 17: an infinite Pick requirement falls back to 1.
+	if need == math.huge or need == -math.huge then
+		need = 1
+	end
 	need = math.max(1, math.floor(need))
 	local tierPick = math.max(1, math.floor(pick))
 	if not PickaxeHit.powerMeets(tierPick, need) then
@@ -1250,11 +1267,19 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if type(needed) ~= "number" or not (needed >= 1) then
 		needed = 4
 	end
+	-- Pass 17 round 15: an infinite Hits count must not make a seam unbreakable.
+	if needed == math.huge or needed == -math.huge then
+		needed = 4
+	end
 	-- Pass 10 round 15: a fractional Hits attribute must floor before the hit math.
 	needed = math.floor(needed)
 	local hits = seam:GetAttribute("MineStr") or 0
 	-- Pass 5 round 10: NaN or a negative MineStr must reset to 0 before the hit math.
 	if type(hits) ~= "number" or not (hits >= 0) then
+		hits = 0
+	end
+	-- Pass 17 round 16: an infinite MineStr must reset to 0 instead of breaking the seam in one hit.
+	if hits == math.huge or hits == -math.huge then
 		hits = 0
 	end
 	-- Pass 10 round 15: a fractional MineStr attribute must floor before hits += 1.

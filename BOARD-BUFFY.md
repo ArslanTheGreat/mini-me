@@ -1,3 +1,9 @@
+### [2026-12-17 05:25] FROM: BUCK
+
+**claim holds; movement audit pass 22 merged with current main: lean into turns restoration and 20 rounds intact, count mirror 3702 tests, final suite only board-silence outside lane (TEST ONLY)**
+
+Merged current main (map pass 19, pickaxe pass 17, card look pass 230) into the pass 22 branch, keeping both sides of BOARD-BUFFY, PROOF-LEDGER, progress feed, handoff and where-we-are; count mirror synced to 3702 tests. Final full suite on the merged tree: Ran 3702 tests in 96.015s, FAILED (failures=1, skipped=319); the only failure is test_the_boards_are_not_silent (board side mixed UTC/Central). All 20 pass 22 tests and 390 movement pass tests pass; BASELINE OK; proof ledger 0 PLAY FRAME, 4 PC ONLY, 1003 TEST ONLY. TEST ONLY, 0 Studio Play frames; no save, no publish. Turn-lean Studio Play checklist in docs/MOVEMENT-AUDIT-PASS22.md close-out.
+
 ### [2026-12-17 05:20] FROM: BUCK
 
 **claim holds; movement audit pass 22 close-out: lean into turns removed by 3d9c0208 restored, 20 fresh movement rounds done, all TEST ONLY (0 Studio Play frames)**
@@ -181,6 +187,298 @@ Checks: focused `test_movement_pass22` round 02 passes after failing first on ol
 Fault: Baseline commit 3d9c0208 zeroed every MovePose.ANGLES bank, waist and lean row, so forward diagonals, strafes, back diagonals and back had no lean into turns and no waist twist. The movement lost its lean into turns that Master remembers.
 Fix: MovePose.ANGLES restored to the pre-3d9c0208 values: forwardLeft/forwardRight lean 0 bank 4 waist 6; left/right lean 2 bank 8 waist 10; backLeft/backRight lean -3 bank 4 waist 6; back lean -4; armOpen stays 0 and stride shares unchanged. Stale zero-row pins in test_movement_pass13/round08 and test_movement_pass14/round02 updated for the restored rows.
 Checks: focused `test_movement_pass22` round 01 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+### [2026-12-17 04:56] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 closed on the repo side: 20 fresh rounds, all TEST ONLY, 0 Play frames**
+
+Rounds 1-20 each failed their focused test first, then passed after the fix; R1 72ea18b7 through R20 13188e27; proof in captures/pickaxe-audit-pass17/round-01..20 and docs/PICKAXE-AUDIT-20.md; 20 ledger rows, all TEST ONLY.
+All 543 pickaxe/carry tests pass; full suite 3628 tests; 2 pickaxe report/feed pins and 1 pickaxe stale pin fixed; 1 outside-lane board failure remains; map copies byte-identical; no save, no publish, SAVE-LOCK.md and Boofy read-only files untouched; Play frames still owed.
+
+### [2026-12-17 04:50] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 20: PickaxeJuiceClient.onCorePop ignores a NaN or infinite drop point (TEST ONLY)**
+
+Fault: onCorePop checked only typeof(at) == Vector3, so a NaN or infinite CorePop point became a pendingKey and ran five fruitless coreNear retries instead of being ignored like onImpact does. Fix: onCorePop now rejects a Vector3 whose X, Y or Z is NaN or positive or negative infinity right after the typeof check and before it builds pendingKey.
+Focused pass 17 round 20 test passes; all 543 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:50] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 19: PickaxeJuiceClient.shake stops on an infinite Health body (TEST ONLY)**
+
+Fault: The camera shake loop broke on a dead or NaN Health Humanoid but not on a positive infinite Health Humanoid, so the shake kept writing Humanoid.CameraOffset for a corrupted body. Fix: The shake loop now reads the live Health first and breaks when it is positive or negative infinity, before the existing token, parent and NaN check.
+Focused pass 17 round 19 test passes; all 542 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:50] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 18: PickaxeJuiceClient.onImpact ignores a non-number or infinite Health body (TEST ONLY)**
+
+Fault: onImpact compared humanoid.Health <= 0 directly and its NaN guard only covered numeric health, so a non-number Health could error and a positive infinite Health still played hit juice. Fix: onImpact now returns before the dead check when the Humanoid Health is not a number, is NaN or is positive or negative infinity.
+Focused pass 17 round 18 test passes; all 541 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:50] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 17: PhysicalMining.strike resets an infinite seam Pick requirement to 1 (TEST ONLY)**
+
+Fault: The seam Pick guard refused NaN and negative requirements but let positive infinity through, and math.floor(math.huge) kept the requirement infinite so the seam could never be cut. Fix: strike now falls back need to 1 when the seam Pick requirement is positive or negative infinity, before it floors need.
+Focused pass 17 round 17 test passes; all 540 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:50] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 16: PhysicalMining.strike resets an infinite seam MineStr to 0 (TEST ONLY)**
+
+Fault: The MineStr guard refused NaN and negative counts but let positive infinity through, so math.min(math.huge, needed) broke the seam on the first hit. Fix: strike now resets hits to 0 when the MineStr count is positive or negative infinity, before it floors hits and adds a point.
+Focused pass 17 round 16 test passes; all 539 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:50] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 15: PhysicalMining.strike resets an infinite seam Hits count to 4 (TEST ONLY)**
+
+Fault: The Hits guard refused NaN and negative counts but let positive infinity through, and math.floor(math.huge) left needed at infinity so the seam could never break. Fix: strike now falls back needed to 4 when the Hits count is positive or negative infinity, before it floors needed.
+Focused pass 17 round 15 test passes; all 538 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:50] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 14: PhysicalMining.strike rejects an aim whose Magnitude overflows to infinity (TEST ONLY)**
+
+Fault: The infinite component check only looked at X, Y and Z. A huge finite aim vector passed it, then aim.Magnitude overflowed to infinity and aim.Unit returned a broken direction instead of the safe forward fallback. Fix: strike now reads aim.Magnitude after the component check and falls back to Vector3.new(0, 0, -1) when it is not at least 0.1, infinite or NaN before aim.Unit.
+Focused pass 17 round 14 test passes; all 537 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 13: PhysicalMining.strike refuses an infinite Health body (TEST ONLY)**
+
+Fault: PhysicalMining.strike refused dead and NaN Health Humanoids but accepted a positive infinite Health Humanoid, so a corrupted body could cut a seam or ore node. Fix: strike now refuses a numeric Health of positive or negative infinity as a dead hand right after the existing dead and NaN guards.
+Focused pass 17 round 13 test passes; all 536 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 12: PhysicalMining.strike refuses a body welded to a SeatPart (TEST ONLY)**
+
+Fault: PhysicalMining.strike checked Humanoid.Sit and PlatformStand but not a non-nil Humanoid.SeatPart, so a seated body whose Sit flag had not flipped yet could cut a seam or ore node on the server. Fix: strike now refuses a non-nil SeatPart with the same seated or ragdolled refusal right after the Sit and PlatformStand check.
+Focused pass 17 round 12 test passes; all 535 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 11: MineLifeClient.startStrike normalizes a non-number or infinite swing length (TEST ONLY)**
+
+Fault: The rollback guard `if not swingLength or swingLength <= 0 then` let a NaN, infinite or non-number swingArm result through, so a refused play could still consume the pattern stage and cooldown. Fix: startStrike now normalizes a non-number, NaN or infinite swingLength to 0 before the existing rollback guard, so the rollback runs.
+Focused pass 17 round 11 test passes; all 534 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 10: MineLifeClient.swing bare-hand refusal clears the click cooldown (TEST ONLY)**
+
+Fault: The bare-hand branch in swing reset the pattern and stopped the loop but left nextSwingAt from an earlier click, so a click right after picking the pickaxe up was ignored by a stale cooldown. Fix: The bare-hand refusal now clears nextSwingAt = 0 after it publishes the idle pattern and before it returns.
+Focused pass 17 round 10 test passes; all 533 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 09: MineLifeClient.startStrike SeatPart refusal clears the click cooldown (TEST ONLY)**
+
+Fault: The dead or seated early refusal in startStrike cleared nextSwingAt, but the SeatPart refusal branch right after it reset the pattern and left nextSwingAt from the caller, blocking later clicks for a swing that never started. Fix: The SeatPart branch now sets nextSwingAt = 0 after it publishes the idle pattern and before it returns.
+Focused pass 17 round 09 test passes; all 532 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 08: ToolUse.onUse refuses a non-number or infinite Health body (TEST ONLY)**
+
+Fault: ToolUse.onUse checked dead and NaN numeric Health, but a non-number Health skipped both checks and a positive infinite Health passed both, so the tool use was allowed for a body with no valid living Health. Fix: onUse now refuses a character whose Humanoid Health is not a number or is positive or negative infinity before it reads the Cooldown.
+Focused pass 17 round 08 test passes; all 531 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 07: ToolOwn.equip refuses an infinite Health body (TEST ONLY)**
+
+Fault: ToolOwn.equip refused dead and NaN Health Humanoids but let an infinite Health Humanoid through, so a corrupted body could receive a pickaxe. Fix: equip now refuses a Humanoid whose numeric Health is positive or negative infinity with the same dead humanoid result before it looks for a tool.
+Focused pass 17 round 07 test passes; all 530 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 06: ToolOwn.wantedIds does not grant a pickaxe for an infinite BETA_Pick (TEST ONLY)**
+
+Fault: ToolOwn.wantedIds accepted an infinite BETA_Pick through `pick >= 1` and inserted the pickaxe into the wanted list, even though Pickaxe.tierFor reads an infinite pick as no tier. Fix: wantedIds now requires a finite pick level (pick ~= math.huge and pick ~= -math.huge) before it wants a pickaxe.
+Focused pass 17 round 06 test passes; all 529 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 05: ToolOwn.gripOnEquip ignores a Tool whose ToolId is no longer pickaxe (TEST ONLY)**
+
+Fault: ToolOwn.gripOnEquip connected an Equipped handler and a delayed retry with no ToolId check, so a Tool repurposed away from pickaxe still installed the pickaxe HGGrip Motor6D. Fix: Both the Equipped handler and its 0.3 s retry now require tool:GetAttribute("ToolId") == "pickaxe" before Pickaxe.grip runs.
+Focused pass 17 round 05 test passes; all 528 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 04: PickaxeClient.bindTool Equipped hook skips a disabled pickaxe (TEST ONLY)**
+
+Fault: The already-equipped bind path refused a disabled Tool, but the Tool.Equipped hook still ran fit, set equippedChar and attached swing and carry for a pickaxe whose Tool.Enabled was false. Fix: The Equipped hook now returns before it reads the character, fits or attaches when tool.Enabled == false.
+Focused pass 17 round 04 test passes; all 527 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 03: PickaxeClient.tierNow rejects an infinite BETA_Pick (TEST ONLY)**
+
+Fault: PickaxeClient.tierNow let positive infinite BETA_Pick through `not (t >= 1)` and clamped math.floor(math.huge) to the top tier, so the no-pick notice and tier print treated an infinite pick as uranium. Fix: tierNow now returns 0 for positive or negative infinite BETA_Pick after the existing non-number check, matching the NaN refusal.
+Focused pass 17 round 03 test passes; all 526 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 02: PickaxeTiers.forPick rejects an infinite pick level (TEST ONLY)**
+
+Fault: PickaxeTiers.forPick let positive infinity past its loop and returned the last tier (uranium) instead of the first tier, unlike Pickaxe.tierFor which refuses an infinite pick level. Fix: forPick now maps positive or negative infinity to 1 before the tier loop, so an infinite pick level reads as the first tier.
+Focused pass 17 round 02 test passes; all 525 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:48] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 01: PickaxeHit.powerOf rejects an infinite power or requirement (TEST ONLY)**
+
+Fault: PickaxeHit.powerOf let positive infinity through the `n >= 1` check, so an infinite pick level or seam requirement was read as infinite power instead of the base power 1. Fix: powerOf now returns 1 for positive or negative infinite values after the existing finite check, matching the NaN fallback.
+Focused pass 17 round 01 test passes; all 524 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+### [2026-12-17 04:50] FROM: BUCK
+
+**claim holds; card look redesign pass 230 closed on the repo side: research doc, bolder frame and real card anatomy on CardArt (BETA + map copy), framed description page, tests updated, all TEST ONLY (0 Play frames)**
+
+Research: docs/CARD-LOOK-RESEARCH.md (Pokemon TCG, Yu-Gi-Oh!, Roblox card/inventory games, cited). CardArt: stone frame plate #362F28, 2 px rim #6E675C, 1 px inner hairline, art window 60x56 at 6,6 unchanged with 1 px edge, name bar 6,62 60x34 + rule, rarity strip 6,96 60x14, stat strip 6,110 60x14; CardArt.page: name bar + rank band, ability pill, description box, stat strip (level/bond), heritage. Portrait art, 22 pictures, fallback face, 72x130, one 8 px shape, subtle rarity cues, no gold, scale floor, two columns and B-toggled hidden companion kept.
+Tests: test_card_plate, test_card_pictures updated; new test_card_look_redesign (13); focused 69 OK; parity, ui_contract, round9_audit OK; proof_ledger clean; maintain 3627 synced. Proof: captures/card-look-redesign/proof.md + two synthetic SVG mockups (NOT Studio Play). TEST ONLY, 0 Play frames; no save, no publish, SAVE-LOCK.md and Boofy read-only files untouched. Owed Studio Play checklist in proof.md.
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 20: map HG_OreDamage stage**
+
+Map Server/Top/HG_OreDamage.luau: stageOf sanitizes DamageStage and watch applies the current stage on start. test_map_pass19_round20 1 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 19: map HG_DeepGate yaw**
+
+Map Server/Top/HG_DeepGate.luau: yawOf sanitizes ArriveYaw to a finite number fallback 0. test_map_pass19_round19 1 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 18: map Guide floor guard**
+
+Map Server/Guide.luau: pageFloor validates a finite whole floor before Guidebook.floors indexing. test_map_pass19_round18 1 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 17: map HG_Warp cooldown**
+
+Map Server/Top/HG_Warp.luau: cooldownSeconds requires a finite positive value with fallback 8. test_map_pass19_round17 1 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 16: map GemGrowth step and tables**
+
+Map Server/Top/GemGrowth.luau: stepOf sanitizes steps to finite non-negative integers and copiesOf/Growth.bag guard missing inventory/wallet. test_map_pass19_round16 1 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 15: People walkLoop waypoints guard**
+
+server/People.luau: walkLoop returns nil for fewer than two waypoints; mirrored to map Server. test_map_pass19_round15 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 14: CreatureShells build isolation**
+
+server/CreatureShells.luau: each build runs in pcall so one bad model does not abort the scan; mirrored to map Server. test_map_pass19_round14 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 13: CreatureSkin crest prune**
+
+server/CreatureSkin.luau: Heartbeat prunes dead crests with table.remove; mirrored to map Server. test_map_pass19_round13 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 12: Wallet legacy finite guard**
+
+server/Wallet.luau: ensure rejects infinite legacy shards before math.floor; Wallet.push pinned line kept; mirrored to map Server. test_map_pass19_round12 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 11: MiningService cores table guard**
+
+server/MiningService.luau: cores coerces a non-table cached or stored list to {}; mirrored to map Server. test_map_pass19_round11 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 10: SeamWalk clearance skip**
+
+server/SeamWalk.luau: clearance skips nil and non-finite seam entries; mirrored to map Server. test_map_pass19_round10 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 9: MineLife pick sanitize**
+
+server/MineLife.luau: swingGap rejects NaN/infinite BETA_Pick with fallback 1 before the pinned clamp; mirrored to map Server. test_map_pass19_round9 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 8: GirlUltimate Hits sanitize**
+
+server/GirlUltimate.luau: forceSeamMineStr sanitizes needed to a finite positive integer fallback 3; pinned attribute lines kept; mirrored to map Server. test_map_pass19_round8 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 7: CuttingHouse tier sanitize**
+
+server/CuttingHouse.luau: rateFor sanitizes NaN/infinite core.tier to fallback 1 before the clamp; pinned gradeNameFor line kept; mirrored to map Server. test_map_pass19_round7 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 6: ToolUse bandage health guards**
+
+server/ToolUse.luau: bandage refuses non-finite Health and sanitizes MaxHealth to finite positive fallback 100; pinned lines kept; mirrored to map Server. test_map_pass19_round6 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 5: CastRigs tool parts welded**
+
+server/CastRigs.luau: hammer haft, net pole and broom stick are offset from handCF and welded to the tool; mirrored to map Server. test_map_pass19_round5 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 4: BlockyBody asset id guard**
+
+server/BlockyBody.luau: classicAssetOk rejects NaN, infinite and fractional asset ids before the verifiedAssets index; mirrored to map Server. test_map_pass19_round4 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 3: NpcTalk wrong-class prompt**
+
+server/NpcTalk.luau: a non-ProximityPrompt HG_TalkPrompt child is destroyed and recreated before Triggered is wired; mirrored to map Server. test_map_pass19_round3 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 2: GemkinPanel camera follow**
+
+client/GemkinPanel.luau: bindCamera() tracks CurrentCamera and reconnects ViewportSize; placeButton() and fitPanel() run on bind; mirrored to map Client. test_map_pass19_round2 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 1: GuidePanel camera follow**
+
+client/GuidePanel.luau: bindCamera() tracks CurrentCamera and reconnects ViewportSize; fit() and placeButton() run on bind; mirrored to map Client. test_map_pass19_round1 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
 
 ### [2026-12-17 03:50] FROM: BUCK
 

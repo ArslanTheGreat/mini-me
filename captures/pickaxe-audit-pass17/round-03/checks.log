@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 17 ROUND 03
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass17_round03.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round03  # before fix
+F
+======================================================================
+FAIL: test_tier_now_rejects_infinite (scripts.test.test_pickaxe_pass17_round03.PickaxePass17Round03Test.test_tier_now_rejects_infinite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/079a0275b0144ba96f9a45ce/scripts/test/test_pickaxe_pass17_round03.py", line 18, in test_tier_now_rejects_infinite
+    self.assertIn(guard, fn)
+AssertionError: 'if t == math.huge or t == -math.huge then' not found in 'local function tierNow(): number\n\tlocal t = player:GetAttribute("BETA_Pick")\n\t\n\tif type(t) ~= "number" or not (t >= 1) then\n\t\treturn 0\n\tend\n\t\n\treturn math.clamp(math.floor(t), 1, PickaxeTiers.MAX_TIER)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round03  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest scripts.test.test_pickaxe*  # after fix
+.......................................................s.......s..............................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 526 tests in 0.295s
+
+OK (skipped=33)

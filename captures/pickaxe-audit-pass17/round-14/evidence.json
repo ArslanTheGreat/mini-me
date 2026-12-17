@@ -1,0 +1,39 @@
+{
+  "pass": 17,
+  "round": 14,
+  "title": "PhysicalMining.strike rejects an aim whose Magnitude overflows to infinity",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "The infinite component check only looked at X, Y and Z. A huge finite aim vector passed it, then aim.Magnitude overflowed to infinity and aim.Unit returned a broken direction instead of the safe forward fallback.",
+  "fix": "strike now reads aim.Magnitude after the component check and falls back to Vector3.new(0, 0, -1) when it is not at least 0.1, infinite or NaN before aim.Unit.",
+  "test_file": "scripts/test/test_pickaxe_pass17_round14.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass17_round14",
+  "pickaxe_tests": 537,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 537 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass17/round-14/checks.log",
+    "captures/pickaxe-audit-pass17/round-14/evidence.json",
+    "captures/pickaxe-audit-pass17/round-14/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/server/PhysicalMining.luau",
+    "projects/hidden-gems/Server/PhysicalMining.luau",
+    "scripts/test/test_pickaxe_pass17_round14.py"
+  ]
+}

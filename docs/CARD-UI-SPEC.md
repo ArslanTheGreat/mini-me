@@ -172,3 +172,30 @@ thing he reads. So the name row is two lines tall (**56 x 34** at y 62) and the 
 `TextService:GetTextSize`, with the widest single word checked too so no word runs past the edge. The
 label is wrapped and its truncation is off, so a long name reads on two lines rather than losing letters.
 The art window is unchanged at **60 x 56 at 6, 6**, and so is its `card-art` contract row.
+
+## 12. Changes in pass 230 - card look redesign
+
+Master's words of 17 Dec 2026: "the card is too thin idk maybe look more like a Pokemon or yugioh"
+and "make the card look better not the picture of the girl but like how the card looks". Research
+in `docs/CARD-LOOK-RESEARCH.md` (Pokemon TCG, Yu-Gi-Oh!, Roblox card and inventory games). The
+girl's portrait art, the 22 uploaded picture ids, the fallback face and the 72 x 130 card size
+are unchanged; the frame and the anatomy around them changed.
+
+| property | value |
+|---|---|
+| frame plate | `#362F28` (`FRAME`) behind the same 8 px corner, one frame shape for every girl |
+| frame rim | 2 px `UIStroke` in Border mode, `#6E675C` (`FRAME_RIM`), `CardArt.FRAME_W = 2` |
+| inner hairline | 1 px frame at 2, 2 (68 x 126), stroke `#171310` (`FRAME_INK`) |
+| art window | unchanged 60 x 56 at 6, 6; 1 px `#171310` art edge; her drawn face is built first and the picture sits over it |
+| name bar | 60 x 34 at 6, 62, `#2A2420` (`NAME_BAR_INK`), with a 60 x 1 rule at 6, 95 in `#6E675C` |
+| rarity strip | 60 x 14 at 6, 96, `#191614` (`RARITY_BAR_INK`); the rarity word stays 12 px in the rank colour |
+| stat strip | 60 x 14 at 6, 110, `#131110` (`STAT_BAR_INK`); the level stays 12 px |
+| name label | same 56 x 34 row at 10, 62, now vertically centred in the name bar |
+| layer order | card plate and rim, frame hairline, footer plate, name bar, name rule, rarity strip, stat strip, art window, band, token, name, rarity word, level |
+| rarity cue | unchanged and subtle: 3 px rank edge band, 10 x 10 shape token, rarity word; no gold, no purple frame, no effect ring or foil, no per-rarity frame shape |
+| description page | `CardArt.page` (expanded description under the girl card): 2 px rim on `#12100E`, name bar with a 2% rank band, ability pill, framed description box 92% x 29% at 4%, 32%, stat strip 92% x 23% at 4%, 64% with gem/trade/rank and `LEVEL n - BOND p%`, heritage line at 7%, 89% |
+| layout | approved layout kept: girl card above the expanded description; a slot under 72 x 130 never scales the card down and the panel uses two columns (`HudLayout.cardColumns`); companion card stays hidden by default, B shows or hides it |
+
+The page `TextScaled` rule is unchanged: only the page's `text()` helper sets `TextScaled = true`;
+no card face label is scaled. The proof for this pass is `captures/card-look-redesign/proof.md`
+with two synthetic SVG mockups; it is TEST ONLY, 0 Studio Play frames.
