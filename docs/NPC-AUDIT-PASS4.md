@@ -13,4 +13,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round01.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - idle eye blink
+
+- **Fault / gap:** idle NPCs never blinked because nobody stored or animated the eye frames. Fix: eyesOf reads PersonFace eye sizes, stand stores the eye frames and animateIdle calls blinkEyes on a short 4.2 second cycle.
+- **Test:** `scripts/test/test_npc_pass4_round02.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
