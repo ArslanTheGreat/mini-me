@@ -65,4 +65,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round8.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - BETA UndergroundLight respects area list backoff
+
+- **Fault / gap:** BETA `UndergroundLight.luau` passed `freshAreas()` straight into `CaveLight.pick`, so while the shared area list was on its 10 s backoff nil looked like the surface and could make the client leave the cave lighting early.
+- **Fix:** Added the map's `local areasNow = freshAreas()` with `if not areasNow then return end` before `CaveLight.pick(position, areasNow)`, keeping the current area during backoff.
+- **Test:** `scripts/test/test_world_pass4_round9.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

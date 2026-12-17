@@ -1,5 +1,11 @@
 ### [2026-12-17 14:48] FROM: BUCK
 
+**claim holds; world pass 4 round 9: BETA UndergroundLight respects area list backoff (TEST ONLY)**
+
+BETA UndergroundLight.luau now guards freshAreas nil with an early return before CaveLight.pick(position, areasNow), matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:48] FROM: BUCK
+
 **claim holds; world pass 4 round 8: BETA UndergroundLight holds its cave preset clock (TEST ONLY)**
 
 BETA UndergroundLight.luau stores activePreset in enter, clears it in leave, and restores activePreset.clock on drift past 0.01 like map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.

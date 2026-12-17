@@ -240,7 +240,13 @@ RunService.Heartbeat:Connect(function(dt)
 			surface = readSurface()
 		end
 	end
-	local here = CaveLight.pick(position, freshAreas())
+	-- Pass 11 round 4: while the area list is on its 10 s backoff there is no answer yet, so keep
+	-- the area the player already has instead of treating nil as the surface and leaving the cave.
+	local areasNow = freshAreas()
+	if not areasNow then
+		return
+	end
+	local here = CaveLight.pick(position, areasNow)
 	if here == area then
 		return
 	end
