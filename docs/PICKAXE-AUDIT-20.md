@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 3 round 08** - Read the equipped pickaxe Tier for the juice profile. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round08.py`. Proof: `captures/pickaxe-audit-pass3/round-08/`.
+
 - **Pass 3 round 07** - Validate Impact and CorePop remote payloads. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round07.py`. Proof: `captures/pickaxe-audit-pass3/round-07/`.
 
 - **Pass 3 round 06** - Bound CorePop banner retries across replication latency. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round06.py`. Proof: `captures/pickaxe-audit-pass3/round-06/`.

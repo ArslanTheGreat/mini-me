@@ -215,8 +215,29 @@ end
 
 -- ---------------------------------------------------------------- the tier look
 
+-- Pass 3 round 8: the equipped pickaxe Tier is the authority; BETA_Pick is only the fallback.
+local function pickNow(): number
+	local character = player.Character
+	if character then
+		for _, child in ipairs(character:GetChildren()) do
+			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+				local key = child:GetAttribute("Tier")
+				if type(key) == "string" then
+					for index, rowKey in ipairs(Juice.ORDER) do
+						if rowKey == key then
+							return index
+						end
+					end
+				end
+				break
+			end
+		end
+	end
+	return player:GetAttribute("BETA_Pick")
+end
+
 local function profileNow()
-	return Juice.profile(player:GetAttribute("BETA_Pick"))
+	return Juice.profile(pickNow())
 end
 
 -- ---------------------------------------------------------------- the hit

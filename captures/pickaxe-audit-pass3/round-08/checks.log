@@ -1,0 +1,28 @@
+PICKAXE AUDIT PASS 3 ROUND 08
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass3_round08.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass3_round08  # before fix
+E
+======================================================================
+ERROR: test_juice_profile_reads_equipped_tier (scripts.test.test_pickaxe_pass3_round08.PickaxePass3Round08Test.test_juice_profile_reads_equipped_tier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass3_round08.py", line 17, in test_juice_profile_reads_equipped_tier
+    pick = code[code.index("local function pickNow()"):code.index("local function profileNow()")]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass3_round08 scripts.test.test_pickaxe_juice  # after fix
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 0.002s
+
+OK
+EXIT=0
