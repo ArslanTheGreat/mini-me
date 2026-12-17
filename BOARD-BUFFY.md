@@ -1,3 +1,10 @@
+### [2026-12-17 13:59] FROM: BUCK
+
+**claim holds; card pass 4 round 11: reveal hint narrow layout (TEST ONLY)**
+
+GirlCardsClient insets the reveal hint line 16 px each side and truncates it at the end; centre alignment explicit.
+test_card_pass4_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:58] FROM: BUCK
 
 **claim holds; card pass 4 round 10: reveal name dark stroke (TEST ONLY)**

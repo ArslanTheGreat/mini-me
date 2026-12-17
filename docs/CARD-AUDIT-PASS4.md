@@ -82,4 +82,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round10.py` failed first, then passed; pass 1 round 16 and pass 3 round 9 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - reveal hint line narrow layout
+
+- **Fault / gap:** the reveal hint line used the full screen width with no truncation, so on a 320 px phone the hint could touch the card edges or clip.
+- **Fix:** set the hint line to `UDim2.new(1, -32, 0, 20)` (16 px side inset), explicit centre alignment and `Enum.TextTruncate.AtEnd` before its ZIndex. Text, font, colour and position stay.
+- **Test:** `scripts/test/test_card_pass4_round11.py` failed first, then passed; pass 3 rounds 9 and 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

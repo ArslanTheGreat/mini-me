@@ -497,11 +497,13 @@ cinemaName.Parent = cinema
 local cinemaLine = Instance.new("TextLabel")
 cinemaLine.BackgroundTransparency = 1
 cinemaLine.Position = UDim2.new(0, 0, 1, -42)
-cinemaLine.Size = UDim2.new(1, 0, 0, 20)
+cinemaLine.Size = UDim2.new(1, -32, 0, 20)
 cinemaLine.Font = Enum.Font.BuilderSans
 cinemaLine.TextSize = 14
 cinemaLine.TextColor3 = Color3.fromRGB(186, 146, 84)
 cinemaLine.Text = "her card is yours  -  tap to skip"
+cinemaLine.TextXAlignment = Enum.TextXAlignment.Center
+cinemaLine.TextTruncate = Enum.TextTruncate.AtEnd
 cinemaLine.ZIndex = 41
 cinemaLine.Parent = cinema
 
