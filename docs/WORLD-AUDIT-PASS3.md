@@ -43,4 +43,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round4.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - ServerGuard BETA clears death and fix records on leave
+
+- **Fault / gap:** BETA `server/ServerGuard.luau` kept `deaths[player]` and `fixes[player]` forever after a player left, so a returning or new player key could inherit old spawn-death counts and repair limits. The map copy already cleared both on PlayerRemoving.
+- **Fix:** Added `Players.PlayerRemoving` cleanup in BETA `Guard.start()` to set `deaths[player] = nil` and `fixes[player] = nil`, matching the map copy; no other start behavior changed.
+- **Test:** `scripts/test/test_world_pass2_round5.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

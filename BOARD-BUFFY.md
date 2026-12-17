@@ -1,3 +1,9 @@
+### [2026-12-17 14:01] FROM: BUCK
+
+**claim holds; world pass 3 round 05: ServerGuard BETA clears death and fix records on leave (TEST ONLY)**
+
+Added BETA ServerGuard PlayerRemoving cleanup setting deaths[player] and fixes[player] to nil like map; start guard and spawn fix kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:00] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4091 (TEST ONLY)**

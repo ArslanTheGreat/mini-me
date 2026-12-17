@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:01 Central (Thursday) (BUCK) - world audit pass 2 round 05 (TEST ONLY)
+
+- **Round 5:** ServerGuard BETA now clears `deaths[player]` and `fixes[player]` on PlayerRemoving like map (`server/ServerGuard.luau`); test_world_pass3_round5 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:00 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4091 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
