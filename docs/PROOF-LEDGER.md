@@ -1403,7 +1403,7 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 3 | 19 | Fault: TalkBox viewport used raw size.X/size.Y, so non-finite values broke layout. Fix: finiteNumber guards with 1280/720 fallbacks in BETA and map. | 28dd862a | TEST ONLY |
 
 | card pass 5 | 2 | Fault/gap: unknown rarity showed raw word next to Rough C badge. Fix: after pinned word = string.upper(rarityKey), set word = "ROUGH" when RANK[rarityKey] is nil; pinned key and rank fallback kept. No Boofy read-only file touched. | pending | TEST ONLY |
-| world pass 3 | 20 | Fault: TravelDoorsClient screenWidth returned raw ViewportSize.X, so non-finite values broke prompt width. Fix: inline finite guard with 320 fallback in BETA and map. | pending | TEST ONLY |
+| world pass 3 | 20 | Fault: TravelDoorsClient screenWidth returned raw ViewportSize.X, so non-finite values broke prompt width. Fix: inline finite guard with 320 fallback in BETA and map. | 09bcfd8e | TEST ONLY |
 
 | card pass 5 | 3 | Fault/gap: SS rank at 12 px in 14 px badge could clip. Fix: after rankBadge.ZIndex = 5, set rankBadge.TextSize = 10 when #rank.rank > 1; badge line, font, colour and edge kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 5 | 4 | Fault/gap: rank letter on rank-colour badge lost shape on pale ranks. Fix: TITLE_BAR_INK stroke on rankBadge at 0.65 transparency after badgeEdge; size, font, colour and edge kept. No Boofy read-only file touched. | pending | TEST ONLY |

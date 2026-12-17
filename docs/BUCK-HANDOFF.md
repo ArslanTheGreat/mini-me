@@ -1,3 +1,9 @@
+## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - world audit pass 3 close-out (TEST ONLY)
+
+- **Pass 3 close-out:** 20 of 20 world/walk-around rounds fixed (guards/save safety, glare cuts, finite viewport HUD guards); proof `docs/WORLD-AUDIT-PASS3.md`, ledger rows 1-20 filled (row 20 `09bcfd8e`); old forge pin updated to 1.15; 4161 tests mirrored.
+- **Full suite / outside lane:** 4161 tests, only 3 outside-lane failures on current main (movement pass10 board heading, pickaxe feel pass3 duplicate ledger rows 32 vs 20, pickaxe pass335 board heading); reported, not fixed here.
+- **Lock / Play:** `SAVE-LOCK.md` read only, Boofy's 13 read-only files and other lane sources untouched. No save, no publish, 0 Studio Play frames, TEST ONLY; Studio Play checklist owed on TahaLaptop. R6/C0 only.
+
 ## Update 2026-12-17 14:19 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4159 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
