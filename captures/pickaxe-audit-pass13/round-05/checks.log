@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 13 ROUND 05
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass13_round05.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round05  # before fix
+F
+======================================================================
+FAIL: test_repeated_attach_retries_render_bind (scripts.test.test_pickaxe_pass13_round05.PickaxePass13Round05Test.test_repeated_attach_retries_render_bind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass13_round05.py", line 18, in test_repeated_attach_retries_render_bind
+    self.assertIn("ensureBound()", same)
+AssertionError: 'ensureBound()' not found in 'if state and state.tool == tool and state.character == character then\n\t\tif rest then\n\t\t\tstate.restC0 = rest\n\t\tend\n\t\treturn state\n\tend\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round05  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p13_pickaxe.py 5  # after fix
+----------------------------------------------------------------------
+Ran 448 tests in 0.339s
+
+OK

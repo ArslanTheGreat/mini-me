@@ -1,5 +1,12 @@
 ### [2026-12-17 02:00] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 05: PickaxeCarry.attach retries the render bind on a repeated attach (TEST ONLY)**
+
+When attach was called again for the same tool and character, it returned the existing state before ensureBound, so a failed render bind was never retried.
+The same-state attach path now calls ensureBound before it returns the existing state. Focused pass 13 round 05 test passes; all 448 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 04: PickaxeCarry.detach clears fallback flags inside pcall (TEST ONLY)**
 
 detach called SetAttribute directly on the character and tool on its no-state cleanup path, so destroyed instances could raise an error out of unequip.

@@ -379,6 +379,8 @@ function PickaxeCarry.attach(tool, character)
 		if rest then
 			state.restC0 = rest
 		end
+		-- Pass 13 round 5: a repeated attach retries a render bind that failed earlier.
+		ensureBound()
 		return state
 	end
 	if state then
