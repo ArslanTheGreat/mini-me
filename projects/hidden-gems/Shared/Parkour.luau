@@ -135,11 +135,13 @@ end
 local function unit(move)
 	local x = tonumber(move and move.x) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
 	local z = tonumber(move and move.z) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
-	local m = math.sqrt(x * x + z * z)
-	if m < 0.01 then
+	local scale = math.max(math.abs(x), math.abs(z))
+	if scale < 0.01 then
 		return nil
 	end
-	return { x = x / m, z = z / m }
+	local nx, nz = x / scale, z / scale
+	local m = math.sqrt(nx * nx + nz * nz)
+	return { x = nx / m, z = nz / m }
 end
 
 local function clampSpeed(v)

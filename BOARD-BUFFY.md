@@ -1,5 +1,13 @@
 ### [2026-12-17 03:21] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 06: Parkour unit normalizes huge finite move directions (TEST ONLY)**
+
+Fault: Parkour unit squared finite components before normalizing; huge finite x/z overflowed magnitude to inf and returned {0, 0} instead of a unit direction.
+Fix: unit now scales x and z by math.max(math.abs(x), math.abs(z)) before computing magnitude and dividing.
+Focused pass 21 round 06 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:21] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 05: Parkour dash, slide, roll and wall run starts clear boosting (TEST ONLY)**
 
 Fault: Parkour dash, slide, roll and wall run starts did not clear state.boosting, so boost top speed could stay active into those moves.

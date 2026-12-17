@@ -127,3 +127,23 @@ class MovementPass21Test(unittest.TestCase):
         self.assertTrue(started(True, "ground"))
         self.same_map_copy("shared/Parkour.luau")
         self.baseline_ok()
+
+    def test_round06_parkour_unit_huge_finite_direction(self) -> None:
+        p = code(SRC / "shared" / "Parkour.luau")
+        block = self.section(p, "local function unit(move)", "local function clampSpeed")
+        self.assertIn("local scale = math.max(math.abs(x), math.abs(z))", block)
+        self.assertIn("local nx, nz = x / scale, z / scale", block)
+        self.assertIn("return { x = nx / m, z = nz / m }", block)
+        def unit(x, z):
+            scale = max(abs(x), abs(z))
+            if scale < 0.01:
+                return None
+            nx, nz = x / scale, z / scale
+            m = math.hypot(nx, nz)
+            return nx / m, nz / m
+        self.assertEqual((1.0, 0.0), unit(1e200, 0.0))
+        self.assertAlmostEqual(0.6, unit(3.0, 4.0)[0])
+        self.assertAlmostEqual(0.8, unit(3.0, 4.0)[1])
+        self.assertIsNone(unit(0.0, 0.0))
+        self.same_map_copy("shared/Parkour.luau")
+        self.baseline_ok()

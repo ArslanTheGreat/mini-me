@@ -40,3 +40,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 05 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** hold L boost then press J dash, Ctrl slide, Alt roll, fall-land roll or enter a wall run; HG_Boost clears for the new move and its own speed is used, not boost top speed.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 06 - Parkour unit handles huge finite move input (fix)
+**Roasted:** Parkour unit squared x and z before taking the square root. Two finite huge components overflowed to infinite magnitude, so x / m and z / m became 0 and the move direction collapsed to {0, 0} instead of a unit vector, corrupting walking, strafing and backpedal direction.
+**Fixed:** unit now scales by max(abs(x), abs(z)) first, rejects magnitudes under 0.01, and divides the scaled components by their finite magnitude so a huge finite move still yields a unit direction.
+**Verified:** TEST ONLY. Round 06 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk, strafe and backpedal with a large finite move input via probe; Parkour returns a unit direction with finite components and HG_ParkourDir never becomes {0, 0} or NaN.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
