@@ -1,5 +1,12 @@
 ### [2026-12-17 15:26] FROM: BUCK
 
+**claim holds; card pass 9 round 02: card face frame base edge hairline (TEST ONLY)**
+
+Clean 3-line Frame base edge present between Frame base and Frame side.
+test_card_pass9_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:26] FROM: BUCK
+
 **claim holds; card pass 9 round 01: billboard back shadow stone edge (TEST ONLY)**
 
 Clean 7-line Back shadow edge stroke present after corner and before Back drop.

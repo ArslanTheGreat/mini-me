@@ -10,3 +10,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a static neutral stone UIStroke Back shadow edge 1 px on Back shadow at 0.85 transparency after the corner and before Back drop; Back shadow size, corner, Back drop, Back edge, Back rim line and Back inset stay the same.
 - **Test:** `scripts/test/test_card_pass9_round01.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 7-line Back shadow edge stroke present after corner and before Back drop. TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - card face frame base edge hairline
+
+- **Fault / gap:** the Frame base lip sat directly on the bright background with no dark line under it, so at billboard distance the bottom lip looked like a pale strip instead of a deep card edge.
+- **Fix:** add a static neutral FRAME_INK hairline Frame base edge 84 x 1 at 6, 137 with 0.5 transparency and ZIndex 2 after Frame base and before Frame side; all existing frame lines stay unchanged.
+- **Test:** `scripts/test/test_card_pass9_round02.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Frame base edge present between Frame base and Frame side. TEST ONLY, 0 Studio Play frames.
