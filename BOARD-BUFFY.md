@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 16: spark inputs sanitized (TEST ONLY)**
+
+Fault: bad spark count, duration, colour or impact point could break or overrun the spark burst. Fix: sparks refuses non-Vector3 or non-finite impact points, clamps the floor of sparkCount into the pool size with 12 fallback, rejects non-finite or non-positive sparkSeconds with 0.38 fallback, falls back to the tier glow colour on a non-Color3, and uses token-safe hide timers.
+Focus test test_pickaxe_anim_pass1_round16 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 15: impact frame rate cap and restore (TEST ONLY)**
 
 Fault: rapid hits could strobe the impact frame beyond three per second and leave lighting values changed. Fix: captures the original ColorCorrectionEffect values in impactBase, keeps a rolling one-second window in impactTimes and returns before flashing when impactFrameMaxPerSecond 3 is reached, and restores brightness, contrast and saturation to impactBase on clear or timer end.

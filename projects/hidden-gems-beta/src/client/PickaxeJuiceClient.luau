@@ -446,8 +446,24 @@ local function sparks(at: Vector3, colour: Color3)
 	if not Juice.on("sparks") then
 		return
 	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
 	local made = ensurePool()
-	for i = 1, CONFIG.sparkCount do
+	local count = tonumber(CONFIG.sparkCount) or 12
+	if count ~= count or math.abs(count) == math.huge then
+		count = 12
+	end
+	count = math.clamp(math.floor(count), 1, #made.sparks)
+	local seconds = tonumber(CONFIG.sparkSeconds) or 0.38
+	if seconds ~= seconds or seconds <= 0 or math.abs(seconds) == math.huge then
+		seconds = 0.38
+	end
+	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
+	for i = 1, count do
 		local slot = made.sparks[i]
 		if slot then
 			local spark = slot.part
@@ -464,14 +480,14 @@ local function sparks(at: Vector3, colour: Color3)
 			dir = dir.Unit
 			spark.Size = Vector3.new(0.07, 0.07, 0.42)
 			spark.CFrame = CFrame.lookAt(at + dir * 0.15, at + dir * 0.65)
-			spark.Color = colour
+			spark.Color = safeColour
 			spark.Transparency = 0
-			slot.tween = TweenService:Create(spark, TweenInfo.new(CONFIG.sparkSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			slot.tween = TweenService:Create(spark, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 				CFrame = CFrame.lookAt(at + dir * CONFIG.sparkReach, at + dir * (CONFIG.sparkReach + 0.5)),
 				Transparency = 1,
 			})
 			slot.tween:Play()
-			task.delay(CONFIG.sparkSeconds + 0.05, function()
+			task.delay(seconds + 0.05, function()
 				if slot.token == token and spark and spark.Parent then
 					spark.Transparency = 1
 					spark.CFrame = PARK

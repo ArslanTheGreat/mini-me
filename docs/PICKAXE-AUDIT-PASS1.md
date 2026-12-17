@@ -94,3 +94,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round15.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 16 — spark inputs sanitized
+- Fault: bad spark count, duration, colour or impact point could break or overrun the spark burst.
+- Fix: sparks refuses non-Vector3 or non-finite impact points, clamps the floor of sparkCount into the pool size with 12 fallback, rejects non-finite or non-positive sparkSeconds with 0.38 fallback, falls back to the tier glow colour on a non-Color3, and uses token-safe hide timers.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round16.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
