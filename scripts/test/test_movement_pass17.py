@@ -93,6 +93,12 @@ class MovementPass17Test(unittest.TestCase):
         self.assertTrue(REPORT.is_file(), "docs/MOVEMENT-AUDIT-PASS17.md is missing")
         self.assertIn("TEST ONLY", self.report())
 
+    # ------------------------------------------------------------------ round 02
+    def test_round02_movepose_map_copy_parity(self) -> None:
+        self.assertEqual(self.pose_text.replace("\r\n", "\n"), MAP_POSE.read_text(encoding="utf-8").replace("\r\n", "\n"))
+        # The map copy missed the pass 16 NaN guards, so HL/LM parity failed.
+        self.assertIn("if not dt or dt ~= dt or dt <= 0 then", code(MAP_POSE.read_text(encoding="utf-8")))
+
 
 if __name__ == "__main__":
     unittest.main()

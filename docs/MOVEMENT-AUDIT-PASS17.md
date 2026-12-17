@@ -79,3 +79,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Baseline OK; prior reports intact; `test_movement_pass17.py` round 01 fails first without the report and passes with it.
 **New problems:** none from the tree; fresh faults are audited in rounds 02 to 18.
 
+### Round 02 - HL/LM map MovePose copy synced with BETA pass 16 guards (fix)
+**Roasted:** The HL/LM map copy `projects/hidden-gems/Shared/MovePose.luau` was 47 lines behind BETA after pass 16 fixed NaN dt, NaN gait helpers and proof rounding in `projects/hidden-gems-beta/src/shared/MovePose.luau`. `test_hl_lm_parity.test_only_named_map_files_differ_from_beta` failed because `MovePose.luau` is not in PATCHED, so both maps carried the old NaN-prone pose math. The pass 17 round 02 test failed first on the old map copy.
+**Fixed:** Copied the BETA `MovePose.luau` over `projects/hidden-gems/Shared/MovePose.luau` so both map trees carry the same pass 16 guards (alpha NaN dt, sanitized step/gait/tuck/axis/proof helpers). No BETA value, baseline line or map-only file changed.
+**Verified:** TEST ONLY. Pass 17 round 02 test passes; `test_hl_lm_parity` passes (only the named patched map files differ now); `python3 scripts/baseline.py verify` prints BASELINE OK.
+**New problems:** None new; parity fixed at the map copy.
+

@@ -1,3 +1,10 @@
+### [2026-12-17 00:29] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 02: HL/LM MovePose map copy synced with BETA pass 16 guards (TEST ONLY)**
+
+Map copy projects/hidden-gems/Shared/MovePose.luau synced from BETA; test_hl_lm_parity passes; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:28] FROM: BUCK
 
 **claim holds; movement audit pass 17 round 01: tree, baseline, priors and report scaffold (TEST ONLY)**

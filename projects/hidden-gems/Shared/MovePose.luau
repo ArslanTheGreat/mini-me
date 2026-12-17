@@ -91,7 +91,7 @@ MovePose.ORDER = { "forward", "forwardLeft", "left", "backLeft", "back", "backRi
 
 -- How much of the way to go in `dt`, reaching 90% after `seconds`.
 function MovePose.alpha(dt: number, seconds: number): number
-	if not dt or dt <= 0 then
+	if not dt or dt ~= dt or dt <= 0 then
 		return 0
 	end
 	if not seconds or seconds <= 0 then
@@ -121,7 +121,7 @@ end
 function MovePose.leanFor(speed: number): number
 	local walk = MovePose.WALK_SPEED
 	local sprint = MovePose.SPRINT_SPEED
-	if not speed or speed <= walk then
+	if not speed or speed ~= speed or speed <= walk then
 		return MovePose.LEAN.walk
 	end
 	if speed >= sprint then
@@ -184,7 +184,7 @@ end
 -- One frame. `input` is { moveX, moveZ, speed, sprint, heading }; heading is the camera-relative ANGLES
 -- row from the runner, and without it the world-axis directionOf row is the fallback for direct callers.
 function MovePose.step(state, input, dt: number)
-	input = input or {}
+	input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end
 	local speed = input.speed or 0
 	local sprint = input.sprint == true
 	local moving = (input.moveX or 0) * (input.moveX or 0) + (input.moveZ or 0) * (input.moveZ or 0) > 0.0001
@@ -307,7 +307,7 @@ MovePose.TUCK = {
 
 function MovePose.tuckAt(elapsed: number): number
 	local cfg = MovePose.TUCK
-	if not elapsed or elapsed <= 0 or elapsed >= cfg.seconds then
+	if not elapsed or elapsed ~= elapsed or elapsed <= 0 or elapsed >= cfg.seconds then
 		return 0
 	end
 	local k
@@ -356,7 +356,7 @@ end
 function MovePose.strideFor(speed: number, direction: string?): number
 	local walk = MovePose.WALK_SPEED
 	local sprint = MovePose.SPRINT_SPEED
-	local s = tonumber(speed) or 0
+	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end
 	local stride
 	if s <= walk then
 		stride = MovePose.STRIDE.walk
@@ -405,7 +405,7 @@ end
 -- 0..1 lift share.
 function MovePose.footAt(q: number, speed: number, direction: string?)
 	local stride = MovePose.strideFor(speed, direction)
-	local p = (tonumber(q) or 0) % 1
+	local p = tonumber(q) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; p = p % 1
 	local stance = MovePose.GAIT.stance
 	local sweep = stride * 0.5
 	local half = sweep * 0.5
@@ -415,14 +415,14 @@ function MovePose.footAt(q: number, speed: number, direction: string?)
 	end
 	local k = (p - stance) / (1 - stance)
 	local smooth = k * k * (3 - 2 * k)
-	local lifted = math.sin(math.pi * k)
+	local lifted = math.sin(math.pi * k); if lifted ~= lifted then lifted = 0 end
 	return -half + sweep * smooth, lifted
 end
 
 -- A foot offset (studs, positive ahead) as the hip pitch in degrees on the R6 rig.
 function MovePose.hipFor(offset: number): number
 	local reach = MovePose.GAIT.reach
-	local k = math.clamp((tonumber(offset) or 0) / reach, -1, 1)
+	local offsetNow = tonumber(offset) or 0; if offsetNow ~= offsetNow or math.abs(offsetNow) == math.huge then offsetNow = 0 end; local k = math.clamp(offsetNow / reach, -1, 1)
 	return math.deg(math.asin(k))
 end
 
@@ -447,8 +447,8 @@ MovePose.MAX_SWING_ANGLE = 65.4
 -- move and `lateral` is the body-right part. It is flipped into the forward hemisphere so a
 -- backpedal keeps the forward axis and a back diagonal swings on its diagonal line.
 function MovePose.travelAxis(along: number, lateral: number): (number, number)
-	local f = tonumber(along) or 0
-	local r = tonumber(lateral) or 0
+	local f = tonumber(along) or 0; if f ~= f or math.abs(f) == math.huge then f = 0 end
+	local r = tonumber(lateral) or 0; if r ~= r or math.abs(r) == math.huge then r = 0 end
 	if f < 0 then
 		f = -f
 		r = -r
@@ -463,11 +463,13 @@ end
 -- Ease the 2D swing axis toward its target over AXIS_EASE so a direction change does not flip
 -- the feet in one frame.
 function MovePose.axisStep(right: number, forward: number, targetRight: number, targetForward: number, dt: number): (number, number)
-	local r0 = tonumber(right) or 0
-	local f0 = tonumber(forward) or 1
+	local r0 = tonumber(right) or 0; if r0 ~= r0 or math.abs(r0) == math.huge then r0 = 0 end
+	local f0 = tonumber(forward) or 1; if f0 ~= f0 or math.abs(f0) == math.huge then f0 = 1 end
 	local alpha = MovePose.alpha(tonumber(dt) or 0, MovePose.AXIS_EASE)
-	local r = r0 + ((tonumber(targetRight) or 0) - r0) * alpha
-	local f = f0 + ((tonumber(targetForward) or 1) - f0) * alpha
+	local targetR = tonumber(targetRight) or 0; if targetR ~= targetR or math.abs(targetR) == math.huge then targetR = 0 end
+	local targetF = tonumber(targetForward) or 1; if targetF ~= targetF or math.abs(targetF) == math.huge then targetF = 1 end
+	local r = r0 + (targetR - r0) * alpha
+	local f = f0 + (targetF - f0) * alpha
 	local mag = math.sqrt(r * r + f * f)
 	if mag <= 1e-6 then
 		return 0, 1
@@ -479,33 +481,36 @@ end
 -- on a backward row so the stance sweep runs the other way. Every driven row advances by the
 -- travel speed, so the back-diagonal cadence is speed / cycleDistance (5.51 walk / 6.47 sprint).
 function MovePose.lockDistance(along: number, magnitude: number): number
-	if (tonumber(along) or 0) < 0 then
-		return -math.abs(tonumber(magnitude) or 0)
+	local hasAlong = tonumber(along) or 0; if hasAlong ~= hasAlong or math.abs(hasAlong) == math.huge then hasAlong = 0 end
+	local mag = tonumber(magnitude) or 0; if mag ~= mag or math.abs(mag) == math.huge then mag = 0 end
+	if hasAlong < 0 then
+		return -math.abs(mag)
 	end
-	return math.abs(tonumber(magnitude) or 0)
+	return math.abs(mag)
 end
 
 -- Unit direction from the leg's top anchor to the sole in the body frame (x right, y up, z
 -- back), with the hip pitch on `offset` and the lift share added on top, capped at
 -- MAX_SWING_ANGLE so the swing sole stays inside the 1.03 +/-0.15 clip band on every row.
 function MovePose.legDirection(offset: number, lifted: number, axisRight: number, axisForward: number): (number, number, number)
-	local degrees = MovePose.hipFor(offset) + MovePose.GAIT.lift * (tonumber(lifted) or 0)
+	local liftedNow = tonumber(lifted) or 0; if liftedNow ~= liftedNow or math.abs(liftedNow) == math.huge then liftedNow = 0 end; local degrees = MovePose.hipFor(offset) + MovePose.GAIT.lift * liftedNow
 	local cap = MovePose.MAX_SWING_ANGLE
 	if degrees > cap then
 		degrees = cap
 	elseif degrees < -cap then
 		degrees = -cap
 	end
+	local axR = tonumber(axisRight) or 0; if axR ~= axR or math.abs(axR) == math.huge then axR = 0 end
+	local axF = tonumber(axisForward) or 1; if axF ~= axF or math.abs(axF) == math.huge then axF = 1 end
 	local angle = math.rad(degrees)
 	local sinA = math.sin(angle)
-	return sinA * (tonumber(axisRight) or 0), -math.cos(angle), -sinA * (tonumber(axisForward) or 1)
+	return sinA * axR, -math.cos(angle), -sinA * axF
 end
 
 -- PASS 13: symmetric proof rounding. Half-way ties move away from zero on both signs,
 -- while non-tie values keep the same one-decimal / two-decimal result as before.
 function MovePose.roundProof(value: number, scale: number?): number
-	local factor = scale or 10
-	local scaled = (value or 0) * factor
+	local factor = scale or 10; local scaled = (tonumber(value) or 0) * factor; if scaled ~= scaled or math.abs(scaled) == math.huge then scaled = 0 end
 	if scaled < 0 then
 		return -math.floor(-scaled + 0.5) / factor
 	end
