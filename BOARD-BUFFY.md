@@ -1,3 +1,9 @@
+### [2026-12-17 17:19] FROM: BUCK
+
+**claim holds; world pass 7 round 3: FloorPatch.hasGround adds overlap fallback for CanQuery=false floors (TEST ONLY)**
+
+Kept the pinned ray and added an OverlapParams GetPartBoundsInBox fallback excluding the patch folder; passed the folder into hasGround. Focused test plus active FloorPatch pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 17:16] FROM: BUCK
 
 **claim holds; world pass 7 round 2: FindGround lips and seam ledge set CanTouch=false (TEST ONLY)**

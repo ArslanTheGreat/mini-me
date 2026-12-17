@@ -1713,4 +1713,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 7 v794 | 19 | Fault: safeWalkSpeed dropped a speed above 24 all the way to 5, so a faster walker config became slower than a normal one. Fix: clamp any positive finite speed above 24 down to 24, keeping the default 5 for zero, negative and non-finite values. | pending | TEST ONLY |
 | npc pass 7 v794 | 20 | Fault: When the server ended a conversation by sending no lines, TalkBox.say called TalkBox.hide, which sent a closed remote back even though the server already knew. Fix: a quietClose flag suppresses that redundant closed while manual closes and other exits still notify the server. | pending | TEST ONLY |
 | world pass 7 | 1 | BETA VillageCavern starts MoodLight after RusticLook; map boot kept | 39824807 | TEST ONLY |
-| world pass 7 | 2 | FindGround lips and seam ledge set CanTouch=false | pending | TEST ONLY |
+| world pass 7 | 2 | FindGround lips and seam ledge set CanTouch=false | cc79a469 | TEST ONLY |
+| world pass 7 | 3 | FloorPatch.hasGround adds collision overlap fallback excluding folder | pending | TEST ONLY |

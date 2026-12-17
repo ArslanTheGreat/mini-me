@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:19 Central (Thursday) (BUCK) - world audit pass 7 round 3 (TEST ONLY)
+
+- FloorPatch.hasGround now sees collidable floors with CanQuery=false using a folder-excluded overlap fallback while keeping the pinned ray.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:16 Central (Thursday) (BUCK) - world audit pass 7 round 2 (TEST ONLY)
 
 - FindGround generated lips and seam ledge now set CanTouch=false in both copies.
