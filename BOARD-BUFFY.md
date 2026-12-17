@@ -1,3 +1,9 @@
+### [2026-12-17 14:18] FROM: BUCK
+
+**claim holds; world pass 3 round 19: TalkBox viewport rejects non-finite width and height (TEST ONLY)**
+
+Added finiteNumber guards for ViewportSize X/Y in BETA and map TalkBox viewport with 1280/720 fallbacks, keeping Vector2 fallback and placement. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:17] FROM: BUCK
 
 **claim holds; world pass 3 round 18: GearPanel screen width rejects non-finite viewport values (TEST ONLY)**
