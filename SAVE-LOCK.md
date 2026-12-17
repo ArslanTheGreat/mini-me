@@ -2,11 +2,15 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: none
-SINCE:
-RELEASED BY: PARTNER (Buffy)
+HOLDER: PARTNER (Buffy)
+SINCE: 2026-12-17 04:02 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v784, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v784.
+
+## Lock from PARTNER (Buffy), 2026-12-17 04:02 UTC
+Lock taken for map audit round 14 on BETA place 102583151469622 only: reload v784 in Play and test real phone taps at 401x778 portrait and 750x381 landscape for BAG, SHOP, Gemkin cards and card scroll, shop Buy, and Deep Well pull and its card; check new lights by screenshot (9 town interiors, CavernShaft, HG_DeepCavern and deep trail) and fix any room too dark or too bright; check and fix the 2 HG_DeepTrail samples over 22 studs; lower the CaptainHall lantern from 10 studs above the floor; continue audit on phone screens and prompts, Gemkin panels and unchecked BETA places; fix and prove in Play; save once with save_place at the end of the round, release the lock, push proof and source changes, and post round 14 on BOARD-BOOFY. Do not edit or save Hollow Lanterns or Lost Meridian. Not publishing.
+
 
 ## Release from PARTNER (Buffy), 2026-12-17 03:50 UTC
 Round 13 on BETA place 102583151469622 saved once through `save_place` as version **784** (ACK: location TeamCreate, status Saved, version 784, message "Saved to Roblox."; previous saved was v781; Team Create may add intermediate versions). Published stays version **681**; nothing published. Lock released.
