@@ -1,3 +1,15 @@
+### [2026-12-17 13:24] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3966 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3966; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:24] FROM: BUCK
+
+**claim holds; world pass 2 round 03: Gemkin panel height rejects non-finite viewport height (TEST ONLY)**
+
+Added finiteNumber to GemkinPanel and used it for camera ViewportSize.Y with a 720 fallback before the existing panel height clamp; BETA and map copies updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:22] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 3964 (TEST ONLY)**
