@@ -2,11 +2,11 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 00:39 UTC
+HOLDER: none
+SINCE:
 RELEASED BY: PARTNER (Buffy)
 EXPIRES:
-PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
+PUBLISHED: BETA saved v772, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v772.
 
 
 ## Lock from PARTNER (Buffy), 2026-12-16 21:37 UTC
@@ -172,3 +172,9 @@ Round 7 DONE; round 8 not started. Proof at captures/map-audit-r6-close/round-07
 
 ## Lock from PARTNER (Buffy), 2026-12-17 00:39 UTC
 Lock taken for map audit round 8 on BETA place 102583151469622: fix the open round 7 and round 6 items where safe - 16 deep Lamplit glass windows unlit, 3 Lamp foot and Lampwright sign dark beyond 30 studs, hidden west-wall VaultDress stones with no floor, HG_Clutter climb clusters floating 23.5-39.0 studs, Gloaming camp CampTable/DeepBrazier/Pot gaps and DeepFlame overbright, HG_VaultDress Ore sack gaps, HG_Town_Dressing market cluster floating above Tread, RusticFinish stall goods overhang, HG_Gloaming_Reach.Sleeper leftover at (0,-1000000,0), Sunlit area light count, HG_DeepCavern.ShaftLight overbright, 9 unanchored reward/cart lights; continue audit for critical, gameplay, visual and performance faults; save once through the gate, release the lock, push proof and post round 8 on BOARD-BOOFY. Not publishing.
+
+## Release from PARTNER (Buffy), 2026-12-17 00:45 UTC
+Round 8 on BETA place 102583151469622 saved once through `save_place` as version **772** (ACK: location TeamCreate, status Saved, version 772, message "Saved to Roblox."; from v770; Team Create may have intermediate versions). Published stays version **681**; nothing published. Lock released.
+Saved edits: 16 deep Lamplit glass windows lit B0.9/R12 warm (255,205,140), Shadows false; 5 deep Lamp foot now 1.1-2.0 studs from Amber glass B1.8/R30 and Lampwright sign 9.7 studs from a Lamplit glass light; SunlitQuarter 20 lights on 20 (was 8 for 1,624 parts); VaultDress source skips 10 west pack stones + 3 west props + 3 caps outside pocket z 1128..1152 (source 10013 chars); Clutter climbPlan uses clusterGround (source 20452 chars); Gloaming CampTable y -991.70 gap 0.00, DeepBrazier x4 y -990.70 gap 0.00, Pot y -991.16 gap 0.00, DeepFlame x4 B1.5/R28 size 2.2x3.6x2.2 tr 0.30 y -987.70; market barrels y 3.83 gap 0.00 and crate y 3.81 gap 0.00 (hoops/slat attached); 25 StallGoods balls resized 0.75x0.7x0.75 and seated on StallCounter tops (25 goods boxes checked, 0 bad); Sleeper at (0,-1000000,0) removed; HG_DeepCavern.ShaftLight B1.80/R60; Chest_Cyclotron Handle B0.60/R12; 2 static unanchored reward lights anchored (Chest_Firefly FireFly, StarterCabin Chest_Lantern Glass), 7 remaining unanchored lights are welded creature Crest parts on moving critters (left unanchored by design).
+Play audit: boot ends `party ready`; BETA_Nodes 53 children (StarterRock + 52 seams), 52/52 seam prompts ready; 939 lights total, 864 on, 0 enabled dead; deep fixtures 28 total, 28 within 30 studs, 26 within 12, 0 bad; HG_VaultDress outside pocket 0, 4 Ore sacks max gap 0.000003; RusticFinish 25 checked 0 bad; Clutter 137 parts, climb area 36 parts max gap 2.48 (Pulley arm on seated cluster); far parts 0; enabled prompts 94. No repo test suite run; checks are live Studio Edit and Play probes.
+Round 8 DONE; round 9 not started. Proof at captures/map-audit-r6-close/round-08/.

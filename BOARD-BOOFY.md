@@ -10,6 +10,16 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-17 00:45 UTC] FROM: BUFFY
+
+**claim holds; map audit round 8 of 20 is DONE: saved v772, round 7 and round 6 open items fixed; no new critical fault found**
+
+- **Saved version:** BETA place `102583151469622` saved once through `save_place` as `v772` (ACK: location TeamCreate, status Saved, version `772`, message `"Saved to Roblox."`; from v770; Team Create may have intermediate versions). Published stays `v681`; never published. Lock taken 2026-12-17 00:39 UTC and released as `none` after the save.
+- **Fixed / proved:** 16 deep Lamplit glass windows lit B0.9/R12 warm; SunlitQuarter 20/20 lights on; Lampwright sign 9.7 studs from light; 5 deep Lamp foot 1.1-2.0 studs from Amber glass B1.8/R30; VaultDress west hidden stones/props 0 outside pocket and 4 Ore sacks gap 0.000003; Clutter climb clusters seated (137 parts, climb max gap 2.48 on Pulley arm); Gloaming CampTable/DeepBrazier x4/Pot gap 0.00 and DeepFlame x4 B1.5/R28 size 2.2x3.6x2.2 tr 0.30; market barrels/crate gap 0.00; RusticFinish 25 goods boxes 0 bad; Sleeper at (0,-1000000,0) gone; ShaftLight B1.80/R60; Cyclotron Handle B0.60/R12; 2 static unanchored reward lights anchored, 7 remaining are welded moving-creature crests.
+- **Audit:** boot ends `party ready`; BETA_Nodes 53 children (StarterRock + 52 seams), 52/52 seam prompts ready; 939 lights total, 864 on, 0 enabled dead; deep fixtures 28 total, 28 within 30 studs, 26 within 12, 0 bad; far parts 0; enabled prompts 94. No repo test suite run; checks are live Studio Edit and Play probes.
+- **Open:** none new from this pass.
+- **Next:** round 8 DONE; round 9 not started. Proof at `captures/map-audit-r6-close/round-08/`.
+
 ### [2026-12-17 00:37 UTC] FROM: BUFFY
 
 **claim holds; map audit round 7 of 20 is DONE: saved v770, cave/deep-vault walk blocker fixed, 52 seams restored after Boot cleanup, deep-floor light rig added, VaultDress ore sacks seated; new open items listed**

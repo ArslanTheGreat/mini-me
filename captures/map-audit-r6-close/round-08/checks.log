@@ -1,0 +1,19 @@
+Round 8 checks (BETA place 102583151469622, Studio Edit + Play Server)
+- Save: save_place ACK location=TeamCreate status=Saved version=772 message="Saved to Roblox."
+- Play boot: ServerStorage.BETA_BootLog ends "party ready"; BETA_Nodes 53 children (StarterRock + 52 seams), 52/52 seam prompts ready.
+- Lights: 939 total, 864 on, 0 enabled with B<=0 or R<=0.
+- Deep fixtures: 28 total (Lamplit glass 16, Lamp foot 6, Amber glass 6), 28 within 30 studs, 26 within 12, 0 bad.
+- SunlitQuarter: 20 lights total, 20 on.
+- Lampwright sign: nearest enabled light 9.7 studs (Lamplit glass B0.9/R12).
+- Lamp foot: 5 deep near Amber glass B1.8/R30 at 1.1-2.0 studs; 1 at 12.4 near Guide lamp B1.25/R18.
+- Sleeper far: 0.
+- Gloaming camp: CampTable gap 0.00, DeepBrazier x4 gap 0.00, Pot gap 0.00; DeepFlame x4 B1.5/R28 size 2.2x3.6x2.2 tr 0.30.
+- Market cluster: barrels gap 0.00, crate gap 0.00; hoops/slat attached.
+- RusticFinish goods: 25 checked, 0 bad.
+- VaultDress: outside pocket 0; Ore sacks 4 max gap 0.000003.
+- Clutter: 137 parts; climb area 36 parts max gap 2.48 (Pulley arm on seated cluster).
+- ShaftLight: B1.80/R60.
+- Cyclotron Handle: B0.60/R12.
+- Unanchored light parts: Edit 0; Play 7 welded creature Crest parts (moving critters), left unanchored by design.
+- Far parts: 0; enabled prompts: 94.
+- No repo test suite run; checks are live Studio Edit and Play probes.

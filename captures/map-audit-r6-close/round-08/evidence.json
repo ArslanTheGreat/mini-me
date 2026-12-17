@@ -1,0 +1,109 @@
+{
+  "round": 8,
+  "place_id": 102583151469622,
+  "date_utc": "2026-12-17 00:45 UTC",
+  "saved_version": 772,
+  "save_ack": {
+    "location": "TeamCreate",
+    "status": "Saved",
+    "version": 772,
+    "message": "Saved to Roblox."
+  },
+  "before_saved_version": 770,
+  "published_version": 681,
+  "published": false,
+  "lock": {
+    "holder": "PARTNER (Buffy)",
+    "taken_utc": "2026-12-17 00:39 UTC",
+    "released_utc": "2026-12-17 00:45 UTC",
+    "released_to": "none"
+  },
+  "boot_log": "start > requires > save > mining > inventory > loaded > started > players ready > done > village cavern > cavern ready > old seams cleared > tools > tools ready > tool use ready > shop > shop ready > rides > rides ready > cards > cards ready > guidebook > guidebook ready > party > party ready",
+  "module_sizes": {
+    "VaultDress": 10013,
+    "Clutter": 20452,
+    "RusticFinish": 10164,
+    "RusticShapes": 16151
+  },
+  "fixes": {
+    "deep_lamplit_glass_lit": 16,
+    "deep_lamplit_glass_total": 16,
+    "sunlit_quarter_lights": {
+      "total": 20,
+      "on": 20
+    },
+    "lampwright_sign_nearest_light": {
+      "studs": 9.7,
+      "source": "Lamplit glass B0.9/R12"
+    },
+    "lamp_foot_deep": {
+      "near_amber_glass_1_1_to_2_0": 5,
+      "near_guide_lamp_12_4": 1
+    },
+    "vaultdress_outside_pocket": 0,
+    "vaultdress_ore_sacks": {
+      "count": 4,
+      "max_gap": 3e-06
+    },
+    "clutter": {
+      "total_parts": 137,
+      "climb_parts": 36,
+      "climb_max_gap": 2.48,
+      "climb_worst": "Pulley arm on seated cluster"
+    },
+    "gloaming": {
+      "CampTable_gap": 0.0,
+      "DeepBrazier_gap": 0.0,
+      "Pot_gap": 0.0,
+      "DeepFlame": {
+        "brightness": 1.5,
+        "range": 28,
+        "size": [
+          2.2,
+          3.6,
+          2.2
+        ],
+        "transparency": 0.3,
+        "y": -987.7
+      }
+    },
+    "market_cluster": {
+      "barrel_gap": 0.0,
+      "crate_gap": 0.0,
+      "hoops_and_slat": "attached"
+    },
+    "rustic_finish_goods": {
+      "checked": 25,
+      "bad": 0
+    },
+    "sleeper_far": 0,
+    "shaft_light": {
+      "brightness": 1.8,
+      "range": 60
+    },
+    "unanchored_lights": {
+      "static_anchored": 2,
+      "remaining_welded_creature_crests": 7
+    },
+    "cyclotron_handle": {
+      "brightness": 0.6,
+      "range": 12
+    }
+  },
+  "audit": {
+    "lights_total": 939,
+    "lights_on": 864,
+    "enabled_dead_lights": 0,
+    "deep_fixtures_total": 28,
+    "deep_fixtures_within_30": 28,
+    "deep_fixtures_within_12": 26,
+    "deep_fixtures_bad": 0,
+    "beta_nodes_children": 53,
+    "seam_prompts_ready": 52,
+    "far_parts": 0,
+    "enabled_prompts": 94
+  },
+  "open": [],
+  "round8_done": true,
+  "round9_started": false
+}
