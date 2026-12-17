@@ -82,18 +82,29 @@ end
 
 -- The camera shake is the one piece of screen movement a player may want, so it is off unless the player asks:
 -- `/shake` sets HG_CamShake on the local player, and neither the hit nor the seam depends on it.
+local camShakeToken = {}
+
 local function camShake(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
 		return
 	end
+	-- Pass 8 round 11: a newer shake, a release or a death must cancel the old camera write.
+	camShakeToken[character] = (camShakeToken[character] or 0) + 1
+	local token = camShakeToken[character]
 	task.spawn(function()
 		for frame = 1, 4 do
+			local live = character:FindFirstChildOfClass("Humanoid")
+			if camShakeToken[character] ~= token or not live or (type(live.Health) == "number" and not (live.Health > 0)) then
+				return
+			end
 			local k = (4 - frame + 1) / 4
-			humanoid.CameraOffset = Vector3.new(0, -0.09 * k, 0)
+			live.CameraOffset = Vector3.new(0, -0.09 * k, 0)
 			RunService.RenderStepped:Wait()
 		end
-		humanoid.CameraOffset = Vector3.zero
+		if camShakeToken[character] == token and humanoid.Parent then
+			humanoid.CameraOffset = Vector3.zero
+		end
 	end)
 end
 
@@ -139,6 +150,8 @@ function PickaxeSwing.release(character)
 	local state = character and active[character]
 	if character then
 		active[character] = nil
+		-- Pass 8 round 11: a release cancels any camera shake task from the old swing.
+		camShakeToken[character] = (camShakeToken[character] or 0) + 1
 		character:SetAttribute("HG_SwingFrameNow", nil)
 		character:SetAttribute("HG_SwingPitch", nil)
 		character:SetAttribute("HG_SwingRoll", nil)

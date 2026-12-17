@@ -1,0 +1,28 @@
+PICKAXE AUDIT PASS 8 ROUND 11
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass8_round11.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round11  # before fix
+E
+======================================================================
+ERROR: test_cam_shake_token_guards (scripts.test.test_pickaxe_pass8_round11.PickaxePass8Round11Test.test_cam_shake_token_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass8_round11.py", line 17, in test_cam_shake_token_guards
+    fn = code[code.index("local camShakeToken = {}"):code.index("local function fireImpact(character, state)")]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round11  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
