@@ -175,6 +175,7 @@ local FOLK = {
 		role = "walk",
 		area = "street",
 		face = "bright",
+		speed = 4.2,
 		x = 4100,
 		z = 800,
 		face = Vector3.new(4100, 0, 780),
@@ -203,6 +204,7 @@ local FOLK = {
 		role = "walk",
 		area = "street",
 		face = "round",
+		speed = 4.9,
 		x = 4012,
 		z = 800,
 		face = Vector3.new(4012, 0, 778),
@@ -352,7 +354,7 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 		or math.abs(x) == math.huge or math.abs(z) == math.huge then
 		return nil, nil
 	end
-	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 }, { 10, 0 }, { -10, 0 }, { 0, 10 }, { 0, -10 } }
+	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 }, { 10, 0 }, { -10, 0 }, { 0, 10 }, { 0, -10 }, { 10, 10 }, { -10, 10 }, { 10, -10 }, { -10, -10 } }
 	for _, off in ipairs(ring) do
 		local cx, cz = x + off[1], z + off[2]
 		local fy = floorAt(cx, cz, 20)
@@ -361,6 +363,26 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 		end
 	end
 	return nil, nil
+end
+
+local function pathSamples(points: { Vector3 })
+	local out = {}
+	if type(points) ~= "table" or #points < 2 then
+		return out
+	end
+	local step = 4
+	for index = 1, #points do
+		local a = points[index]
+		local b = points[index % #points + 1]
+		local dx, dz = b.X - a.X, b.Z - a.Z
+		local length = math.sqrt(dx * dx + dz * dz)
+		local samples = math.max(1, math.ceil(length / step))
+		for s = 1, samples - 1 do
+			local t = s / samples
+			table.insert(out, Vector3.new(a.X + dx * t, a.Y, a.Z + dz * t))
+		end
+	end
+	return out
 end
 
 local function pathClear(points: { Vector3 }, occupied: { any }): boolean
@@ -464,7 +486,7 @@ function TownFolk.start()
 		if cfg.role == "sit" then
 			People.sit(model, look * CFrame.new(0, -1.2, 0))
 		elseif cfg.loop and loopPath then
-			People.walkLoop(model, loopPath, 4.5)
+			People.walkLoop(model, loopPath, cfg.speed or 4.5)
 		else
 			People.stand(model, look)
 		end
@@ -474,6 +496,9 @@ function TownFolk.start()
 		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
 		if cfg.loop and loopPath then
 			for _, wp in ipairs(loopPath) do
+				table.insert(occupied, { x = wp.X, z = wp.Z })
+			end
+			for _, wp in ipairs(pathSamples(loopPath)) do
 				table.insert(occupied, { x = wp.X, z = wp.Z })
 			end
 		else
