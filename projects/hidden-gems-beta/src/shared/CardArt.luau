@@ -1132,6 +1132,9 @@ function CardArt.page(parent, g, opts)
 	pillEdge.Thickness = 1
 	pillEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	pillEdge.Parent = pill
+	local pillTop = frame(pill, "Ability pill top", UDim2.fromScale(0.05, 0.08), UDim2.fromScale(0.9, 0.12), TITLE_HIGHLIGHT_INK)
+	pillTop.BackgroundTransparency = 0.6
+	pillTop.ZIndex = 5
 	local pillText = text(pill, "Ability name", { x = 0.06, y = 0.06, w = 0.88, h = 0.88 }, Enum.Font.BuilderSansBold, PAGE_INK, abilityName)
 	pillText.ZIndex = 5
 	local pageRank = frame(page, "Page rank badge", UDim2.fromScale(0.72, 0.21), UDim2.fromScale(0.21, 0.09), RARITY_BAR_INK)

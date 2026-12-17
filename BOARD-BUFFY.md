@@ -1,5 +1,12 @@
 ### [2026-12-17 17:29] FROM: BUCK
 
+**claim holds; card look pass 12 round 06: ability pill top highlight (TEST ONLY)**
+
+CardArt adds a static Ability pill top highlight inside the tap page ability pill.
+test_card_pass12_round06 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:29] FROM: BUCK
+
 **claim holds; card look pass 12 round 05: page title end cap (TEST ONLY)**
 
 CardArt adds a Page title end cap at the right of the tap page title bar.
