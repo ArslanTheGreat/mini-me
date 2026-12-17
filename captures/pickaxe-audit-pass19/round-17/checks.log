@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 17
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round17.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round17  # before fix
+F
+======================================================================
+FAIL: test_banner_seconds_is_sanitized (scripts.test.test_pickaxe_pass19_round17.PickaxePass19Round17Test.test_banner_seconds_is_sanitized)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round17.py", line 23, in test_banner_seconds_is_sanitized
+    self.assertIn(line, fn)
+AssertionError: 'local bannerSeconds = tonumber(CONFIG.bannerSeconds) or 2.4' not found in 'local function showBannerNow(text: string)\n\tlocal token = bannerToken\n\tbannerBusy = true\n\tbanner.Text = text\n\tbanner.Visible = true\n\tbanner.TextTransparency = 1\n\tbanner.BackgroundTransparency = 1\n\tif bannerTween then\n\t\tbannerTween:Cancel()\n\t\tbannerTween = nil\n\tend\n\tbannerTween = TweenService:Create(banner, TweenInfo.new(0.18), { TextTransparency = 0, BackgroundTransparency = 0.12 })\n\tbannerTween:Play()\n\ttask.delay(CONFIG.bannerSeconds, function()\n\t\tif token ~= bannerToken then\n\t\t\treturn\n\t\tend\n\t\tif bannerTween then\n\t\t\tbannerTween:Cancel()\n\t\t\tbannerTween = nil\n\t\tend\n\t\tbannerTween = TweenService:Create(banner, TweenInfo.new(0.3), { TextTransparency = 1, BackgroundTransparency = 1 })\n\t\tbannerTween:Play()\n\t\ttask.delay(0.35, function()\n\t\t\tif token ~= bannerToken then\n\t\t\t\treturn\n\t\t\tend\n\t\t\tbanner.Visible = false\n\t\t\tbannerBusy = false\n\t\t\tlocal nextText = table.remove(bannerQueue, 1)\n\t\t\tif nextText then\n\t\t\t\tshowBannerNow(nextText)\n\t\t\tend\n\t\tend)\n\tend)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round17  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 rounds 1 to 20 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.................................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 743 tests in 0.331s
+
+OK (skipped=223)
+
+COMMIT: 0eac4724 (round 17 fix, test, ledger and heading commit on main)

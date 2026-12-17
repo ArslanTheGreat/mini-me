@@ -1,7 +1,12 @@
-## Update 2026-12-17 16:47 Central - world pass 6 close-out (TEST ONLY)
+## Update 2026-12-17 16:51 Central - NPC pass 6 v794 closed on the repo side (TEST ONLY)
 
-- World pass 6 closed at 20 of 20; R6 strict spawn/cut types and no MoodLight require in v794, R10 prompt distance 9 plus deep-cave limit, R20 direct travel prompt guard; Studio Play checklist owed on TahaLaptop.
-- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+- 20 fresh pass 6 NPC rounds closed on the repo side: lowercased area tags, area skin palette, area face accent fallback, invalid colour fallback and trimmed/refused ids; role-scaled idle breathing and area-scaled sway; paused walker stillness, root C0 roll and speed-scaled shoulder roll; case-insensitive doorway cache, dt stuck timer and 12.5-stud fallback spots; clipped line punctuation cleanup and title-cased fallback names; TalkBox hide text clear and full-line unique scan; Guidance prune destroyed prompts and attach dedupe; proof `docs/NPC-AUDIT-PASS6.md` with Studio Play checklist, 20 hashed `TEST ONLY` ledger rows; 120-test NPC regression OK; 0 Studio Play frames, checklist owed on TahaLaptop.
+
+## Update 2026-12-17 16:30 Central - card look pass 2 (TEST ONLY)
+
+- CardArt BETA + map: static Art corner brackets in the art window; 96 x 140 anatomy, fallback face and 22 picture ids kept; subtle rarity cues only.
+- GirlCardsClient BETA + map: tap a card flips open full card above `CardArt.page` detail panel (8 px gap, scroll, close paths), 320/720 layout fit, binder card mounts with lead rim; GirlCompanions starts hidden with B toggle.
+- **Tests / Lock / Play:** full suite OK at 4542 before late lane merges (skipped=1863); 4559 tests after merge with card suite 315 OK and guard checks clean, mirror synced, maintain/ledger/queue checks clean. `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. Real Studio Play picture still owed on TahaLaptop; proof is synthetic mockups only.
 
 ## Update 2026-12-17 16:33 CST (Thursday) (BUCK) - Movement audit pass 24 full-suite close-out (TEST ONLY)
 

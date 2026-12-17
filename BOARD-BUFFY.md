@@ -4,6 +4,139 @@
 
 Closed pass 6 after 20 fail-first rounds on copy realignment, Guidance readouts/prompts/state, VillageCavern Landing/matte/post/shadow/shutdown, FallSave gate/stuck rescue, ServerGuard spawn reference and TravelDoors prompt guard. Close-out repairs: removed invalid BETA MoodLight require (v794 has no module), R6 covers strict spawn/cut types, R10 keeps Guidance prompt distance 9 plus ServerGuard deep-cave limit, R20 keeps direct destination guard. Focused R1-R20 and current main lane pins pass; full suite 4515 tests with only mirror-count lines before maintain sync. Studio Play checklist owed on TahaLaptop; 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy's read-only files untouched; R6/C0 only; no Right Shoulder.Transform; no R15.
 
+### [2026-12-17 22:50] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 20: MiningService.onPrompt sanitizes the Regrow attribute (TEST ONLY)**
+
+onPrompt now reads Regrow as a number, falls back to 45 seconds when it is non-finite or not positive, and sets respawnAt from that sanitized regrow value. Test scripts/test/test_pickaxe_pass19_round20.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:50] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 19: MineLifeClient.ensureCorePool reuses existing HG_CoreFlash parts (TEST ONLY)**
+
+ensureCorePool now collects existing HG_CoreFlash BaseParts in HG_CorePool, reuses them for the slots before creating missing ones, and destroys any extras past CORE_SLOTS. Test scripts/test/test_pickaxe_pass19_round19.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:50] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 18: PickaxeJuiceClient.bannerWidth falls back on a non-finite viewport width (TEST ONLY)**
+
+bannerWidth now also treats NaN and infinite widths as invalid and uses the 320 fallback before sizing the rare banner. Test scripts/test/test_pickaxe_pass19_round18.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:50] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 17: PickaxeJuiceClient.showBannerNow sanitizes banner seconds (TEST ONLY)**
+
+showBannerNow now reads bannerSeconds as a number, falls back to 2.4 when it is non-finite or not positive, and passes that sanitized local to task.delay. Test scripts/test/test_pickaxe_pass19_round17.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 16: PickaxeJuiceClient.floatNumber sanitizes number timing, rise and sizes (TEST ONLY)**
+
+floatNumber now reads seconds and rise as finite positive numbers and sizes as finite clamped numbers with the existing defaults before building the tween, label and delay. Test scripts/test/test_pickaxe_pass19_round16.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 15: PickaxeJuiceClient.impactFrameFlash sanitizes tint config values (TEST ONLY)**
+
+impactFrameFlash now reads all three through finiteNumber with clamps before writing impactTint, then keeps the existing stage scale. Test scripts/test/test_pickaxe_pass19_round15.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 14: PickaxeJuiceClient cancels its impact frame tween on a newer hit and on reset (TEST ONLY)**
+
+state now stores frameTween; a new impact flash cancels any previous frame tween before creating and playing the new one, and clearLook cancels and clears it. Test scripts/test/test_pickaxe_pass19_round14.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 13: PickaxeJuiceClient.slash sanitizes slash shape config (TEST ONLY)**
+
+slash now reads all five shape values through a finite number guard with clamped positive fallbacks before computing the span, radius, length, thickness, Size and CFrame. Test scripts/test/test_pickaxe_pass19_round13.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 12: PickaxeJuiceClient.shake sanitizes shake seconds and amplitude (TEST ONLY)**
+
+shake now reads the row seconds and amplitude as numbers, falls back to the heavy or light defaults on invalid values, rejects non-positive seconds, and uses those locals in the loop and offset. Test scripts/test/test_pickaxe_pass19_round12.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 6: PickaxeSwing.measure requires a BasePart hand before casting (TEST ONLY)**
+
+measure now returns early unless both Handle and Right Arm hand are BaseParts before it reads their CFrame positions. Test scripts/test/test_pickaxe_pass19_round06.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:44] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 11: PickaxeJuiceClient.flash sanitizes flash seconds and size (TEST ONLY)**
+
+flash now reads both as numbers, falls back to 0.18 seconds and 1.6 size when invalid or non-positive, and uses those sanitized locals for Size, the tween and the late hide delay. Test scripts/test/test_pickaxe_pass19_round11.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:44] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 10: PickaxeJuiceClient.impactFrameFlash sanitizes impactFrameMaxPerSecond (TEST ONLY)**
+
+impactFrameFlash now reads the limit as a number, falls back to 3 when it is non-finite or under 1, floors it, and compares against that sanitized limit. Test scripts/test/test_pickaxe_pass19_round10.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:44] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 9: PickaxeJuice.trailWindow sanitizes a non-finite clip FPS (TEST ONLY)**
+
+trailWindow now reads FPS as a number and falls back to 30 when it is non-finite or not positive before dividing the window frames. Test scripts/test/test_pickaxe_pass19_round09.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:44] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 8: PickaxeJuice.hitPoints floors fractional pick and hit counts (TEST ONLY)**
+
+hitPoints now floors pick and hits after tonumber and before the tier and third-hit rule, matching the server's whole-number MineStr count. Test scripts/test/test_pickaxe_pass19_round08.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:44] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 7: PickaxeJuice.pitch sanitizes the pitch spread bounds (TEST ONLY)**
+
+pitch now reads both bounds as numbers, falls back to 0.92 and 1.12 on invalid values, and clamps high not below low before the random roll. Test scripts/test/test_pickaxe_pass19_round07.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:49] FROM: BUCK
+
+**claim holds; card pass 10 round 20: page top line and pass 10 guard (TEST ONLY)**
+
+CardArt adds a Page top line and the round 20 guard checks parity, static polish rules, pass 10 markers and all 20 pass 10 tests.
+test_card_pass10_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:49] FROM: BUCK
+
+**claim holds; card pass 10 round 19: edge menu blank guard (TEST ONLY)**
+
+GirlCompanions overlayOpen uses string.find for a visible character in the EdgeMenu attribute.
+test_card_pass10_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:36] FROM: BUCK
+
+**claim holds; card look pass 2: flipped detail page, binder mounts and framed art window (TEST ONLY)**
+
+CardArt BETA+map adds four subtle art corner brackets; GirlCardsClient BETA+map adds tap-to-flip detail with full card above CardArt.page, 320/720 layout fit and binder mounts with lead rim; GirlCompanions starts hidden with B toggle (TEST ONLY, no save, no publish, 0 Studio Play frames).
+test_card_look_pass2.py 12 OK; card suite 315 OK (skipped=34); full suite OK at 4542 before late lane merges (1863 skipped); 4559 tests after merge, focused/card guards OK; maintain --tests 4559 clean; proof_ledger --check and queue_check clean; real Studio Play picture still owed on TahaLaptop.
+
+### [2026-12-17 16:47] FROM: BUCK
+
+**claim holds; card pass 10 round 18: slot name whitespace guard (TEST ONLY)**
+
+GirlCardsClient drawEdge and drawPageNow replace whitespace-only slot ids with safe slot names.
+test_card_pass10_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 16:46] FROM: BUCK
 
 **claim holds; card pass 10 round 17: chip control cleanup (TEST ONLY)**

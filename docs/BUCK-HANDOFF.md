@@ -1,7 +1,21 @@
-## Update 2026-12-17 16:47 Central (Thursday) (BUCK) - world pass 6 close-out (TEST ONLY)
+## Update 2026-12-17 16:51 Central (Thursday) (BUCK) - NPC pass 6 v794 closed on the repo side (TEST ONLY)
 
-- Closed world pass 6: 20 of 20 rounds; close-out repaired R6 strict types/v794 MoodLight removal, R10 prompt distance 9 plus deep-cave limit, R20 direct prompt guard. Full suite 4515 tests; only mirror sync needed; Studio Play owed on TahaLaptop, 0 frames.
-- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched.
+
+**NPC pass 6 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/NPC-AUDIT-PASS6.md`, 20 ledger rows `TEST ONLY` with round hashes. Changes: lowercased area tags; AREA_SKIN palette; AREA_ACCENT face fallback; role-scaled breathing; paused walker stride stillness; RootJoint C0 Z roll; speed-scaled shoulder roll; area-scaled sway; case-insensitive door cache; dt-based stuck timer; 12.5-stud fallback ring; clipped line punctuation cleanup; title-cased fallback names; TalkBox hide clears visible text; TalkBox scans all lines for unique lines; Guidance setPrompts prunes destroyed prompts; invalid skin/shirt/trousers fallback; invalid accent/hair fallback; Guidance attach dedupe guard; trimmed and blank-refused People ids.
+
+**Checks:** pass 6 focused 20 OK; pass 1-6 NPC regression 120 OK; People/TownFolk/NpcTalk/TalkBox map copies byte-identical; proof_ledger clean; merged current main before each push; final merged-tree full suite: Ran 4546 tests in 93.084s; FAILED (failures=22, skipped=1783): 2 stale count-mirror failures fixed by the closeout sync, 20 out-of-lane movement pass 24 failures left untouched, 0 NPC failures.; 0 NPC failures; mirror synced with maintain.
+
+**Commits:** round fix commits `81bd3087`..`a3be7305` on top of `origin/main`; close-out commit on top.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/NPC-AUDIT-PASS6.md`; area outfits/faces/colours and invalid values/ids, role breathing and area sway, paused/moving walk C0 life and root roll, doorway clearance and 12.5-stud spacing, clipped punctuation/title names, TalkBox hide/scan and Guidance prompt cleanup, zero Output errors.
+
+## Update 2026-12-17 16:30 Central (Thursday) (BUCK) - card look pass 2 (TEST ONLY)
+
+- CardArt BETA + map: four static Art corner brackets inside the 84 x 50 art window; existing 96 x 140 frame/title bar/rarity strip/text box/stat row, portrait fallback and 22 picture ids kept; no gold/purple/rainbow/halo/animated finish.
+- GirlCardsClient BETA + map: tap a met card flips open Card detail with her full card above CardArt.page (8 px gap) inside a scrollable stone panel; 320 x 568 and 720 x 1024 layout fit; binder Card mount sleeve with cream lead rim; close on tap outside, CLOSE and Escape.
+- GirlCompanions BETA + map: `local cardsOn = false` so the companion card is hidden by default with B toggle; stale test_card_pass1_round13 pin updated. Added `scripts/test/test_card_look_pass2.py` (12 OK); card suite 315 OK (skipped=34); UI contract 2 OK; research in `docs/CARD-LOOK-RESEARCH.md` section 7; close-out in `docs/CARD-LOOK-REDESIGN.md`; synthetic mockups in `captures/card-look-redesign/`.
+- **Tests / Lock / Play:** full suite OK at 4542 before late lane merges (skipped=1863); 4559 tests after merge with card suite 315 OK and guard checks clean, README and progress mirror synced, maintain/ledger/queue checks clean. `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. A real Studio Play picture on TahaLaptop is still owed; proof is synthetic mockups only.
 
 ## Update 2026-12-17 16:33 CST (Thursday) (BUCK) - movement audit pass 24 full-suite close-out (TEST ONLY)
 

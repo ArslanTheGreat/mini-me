@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 18
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round18.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round18  # before fix
+F
+======================================================================
+FAIL: test_banner_width_rejects_non_finite_screen (scripts.test.test_pickaxe_pass19_round18.PickaxePass19Round18Test.test_banner_width_rejects_non_finite_screen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round18.py", line 17, in test_banner_width_rejects_non_finite_screen
+    self.assertIn("if type(screen) ~= \"number\" or screen ~= screen or screen <= 0 or math.abs(screen) == math.huge then", fn)
+AssertionError: 'if type(screen) ~= "number" or screen ~= screen or screen <= 0 or math.abs(screen) == math.huge then' not found in 'local function bannerWidth(): number\n\tlocal camera = workspace.CurrentCamera\n\tlocal screen = camera and camera.ViewportSize.X or 0\n\tif type(screen) ~= "number" or screen <= 0 then\n\t\tscreen = 320\n\tend\n\treturn math.min(520, math.max(220, screen - 24))\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round18  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 rounds 1 to 20 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.................................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 743 tests in 0.331s
+
+OK (skipped=223)
+
+COMMIT: 4f2d4989 (round 18 fix, test, ledger and heading commit on main)

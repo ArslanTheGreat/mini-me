@@ -789,6 +789,19 @@ function CardArt.draw(parent, g, opts)
 	artBase.BackgroundTransparency = 0.55
 	artBase.ZIndex = 3
 
+	-- pass 11: four static picture-frame corner brackets inside the art window, like a TCG art border
+	for _, bracket in ipairs({
+		{ 8, 42, 5, 1 }, { 8, 42, 1, 5 },
+		{ 83, 42, 5, 1 }, { 87, 42, 1, 5 },
+		{ 8, 87, 5, 1 }, { 8, 83, 1, 5 },
+		{ 83, 87, 5, 1 }, { 87, 83, 1, 5 },
+	}) do
+		local cornerMark = frame(root, "Art corner", UDim2.fromOffset(bracket[1], bracket[2]),
+			UDim2.fromOffset(bracket[3], bracket[4]), FRAME_RIM)
+		cornerMark.BackgroundTransparency = 0.35
+		cornerMark.ZIndex = 4
+	end
+
 	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
 		UDim2.fromOffset(CardArt.RARITY_BAR.w, CardArt.RARITY_BAR.h), RARITY_BAR_INK)
@@ -1041,6 +1054,9 @@ function CardArt.page(parent, g, opts)
 	local pageBase = frame(page, "Page base", UDim2.fromScale(0.06, 0.985), UDim2.fromScale(0.88, 0.004), FRAME_INK)
 	pageBase.BackgroundTransparency = 0.55
 	pageBase.ZIndex = 2
+	local pageTop = frame(page, "Page top", UDim2.fromScale(0.06, 0.034), UDim2.fromScale(0.88, 0.003), FRAME_RIM)
+	pageTop.BackgroundTransparency = 0.6
+	pageTop.ZIndex = 2
 
 	local band = frame(page, "Page band", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.92), rank.colour)
 	band.ZIndex = 3
