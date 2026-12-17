@@ -19,3 +19,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk, stick left and right: HG_PoseBank reads 8 (scaled by speed) and HG_PoseWaist reads 10; forward diagonal HG_PoseBank 4 and HG_PoseWaist 6; back HG_PoseLean reads -4; on stop the bank and waist ease back to 0 over 0.35 s and the body does not tilt while standing. Compare side silhouette with clip sheets 8865-8868.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 02 - MovePose computes eased turn bank from yaw error, 6 walk and 9 sprint clamped 12 (fix)
+**Roasted:** MovePose.step forced state.turnBank = 0 every frame with the comment that a turn keeps the body upright, so a turn added no bank and HG_PoseTurnBank always read 0. newState had no turnBank field.
+**Fixed:** MovePose.step now computes the yaw error to the heading row with MovePose.shortest, clamps it to 12 degrees (MovePose.TURN_BANK = { walk = 6, sprint = 9, clamp = 12, max = 14 }), scales 6 at walk and 9 at sprint pointing into the turn, gates it to moving, and eases state.turnBank with MovePose.easePose (0.30 s enter / 0.35 s leave). newState starts turnBank = 0 and HG_PoseTurnBank publishes state.turnBank as before.
+**Verified:** TEST ONLY. Round 02 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk a turn and read HG_PoseTurnBank: it rises toward 6 into the turn, full at a 12 degree or larger error and proportional below 12; sprint a turn and read up to 9; release the stick and read it ease to 0 over 0.35 s while standing. Direction rows still add their own bank on top.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

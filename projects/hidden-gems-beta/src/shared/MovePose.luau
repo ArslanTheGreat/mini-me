@@ -178,7 +178,7 @@ function MovePose.newState()
 		outSprint = 0,
 		outDirection = "forward",
 		outSpeed = 0,
-		outTuck = 0, tuckLegsWritten = false,
+		outTuck = 0, turnBank = 0, tuckLegsWritten = false,
 	}
 end
 -- One frame. `input` is { moveX, moveZ, speed, sprint, heading }; heading is the camera-relative ANGLES
@@ -233,8 +233,13 @@ function MovePose.step(state, input, dt: number)
 	state.speed = MovePose.ease(state.speed or 0, speed, dt, speedEase)
 	local leanTarget = if state.trueSpeed > 0.6 then MovePose.leanFor(state.trueSpeed) else 0
 	state.leanSpeed = MovePose.easePose(state.leanSpeed, leanTarget, dt)
-	-- The body has no sideways bank. A turn keeps the body upright; the lean is travel pitch only.
-	state.turnBank = 0
+	-- PASS 22: lean into turns restored (removed by baseline 3d9c0208). A turn banks the body into the
+	-- turn: 6 degrees at walk, 9 at sprint, from the yaw error to the heading row clamped to 12.
+	local bankYaw = if type(input.heading) == "string" and MovePose.ANGLES[input.heading] then MovePose.ANGLES[input.heading].yaw else state.yaw
+	local bankError = math.clamp(MovePose.shortest(state.yaw, bankYaw), -MovePose.TURN_BANK.clamp, MovePose.TURN_BANK.clamp)
+	local bankSprint = math.clamp((speed - MovePose.WALK_SPEED) / (MovePose.SPRINT_SPEED - MovePose.WALK_SPEED), 0, 1)
+	local bankTarget = if moving then (bankError / MovePose.TURN_BANK.clamp) * (MovePose.TURN_BANK.walk + (MovePose.TURN_BANK.sprint - MovePose.TURN_BANK.walk) * bankSprint) else 0
+	state.turnBank = MovePose.easePose(state.turnBank or 0, bankTarget, dt)
 
 	-- 4. the pose angles ease toward the direction's numbers: in over 0.30 s, out over 0.35 s.
 	-- Pass 10: the runner defers these five rows to MovePoseRunner.turn, which eases them from the
@@ -528,6 +533,10 @@ function MovePose.legDirection(offset: number, lifted: number, axisRight: number
 	local sinA = math.sin(angle)
 	return sinA * axR, -math.cos(angle), -sinA * axF
 end
+
+-- PASS 22: lean-into-turn restoration. Turn bank: 6 at walk, 9 at sprint, yaw error clamped to 12
+-- degrees; speed bank and turn bank add and the hip Z bank is clamped to 14 degrees.
+MovePose.TURN_BANK = { walk = 6, sprint = 9, clamp = 12, max = 14 }
 
 -- PASS 13: symmetric proof rounding. Half-way ties move away from zero on both signs,
 -- while non-tie values keep the same one-decimal / two-decimal result as before.

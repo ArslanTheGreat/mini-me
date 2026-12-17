@@ -1,3 +1,11 @@
+### [2026-12-17 04:57] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 02: MovePose computes eased turn bank from yaw error, 6 walk and 9 sprint clamped 12 (TEST ONLY)**
+
+Fault: MovePose.step forced state.turnBank = 0 every frame with the comment that a turn keeps the body upright, so a turn added no bank and HG_PoseTurnBank always read 0. newState had no turnBank field.
+Fix: MovePose.step now computes the yaw error to the heading row with MovePose.shortest, clamps it to 12 degrees (MovePose.TURN_BANK = { walk = 6, sprint = 9, clamp = 12, max = 14 }), scales 6 at walk and 9 at sprint pointing into the turn, gates it to moving, and eases state.turnBank with MovePose.easePose (0.30 s enter / 0.35 s leave). newState starts turnBank = 0 and HG_PoseTurnBank publishes state.turnBank as before.
+Checks: focused `test_movement_pass22` round 02 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 04:56] FROM: BUCK
 
 **claim holds; movement audit pass 22 round 01: MovePose restores direction lean, bank and waist rows removed by 3d9c0208 (TEST ONLY)**
