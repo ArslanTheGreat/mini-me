@@ -1,0 +1,38 @@
+{
+  "pass": 12,
+  "round": 9,
+  "title": "PickaxeCarry.step guards non-finite arm and torso CFrames",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "A NaN or infinite Right Arm or Torso CFrame produced a NaN carry C0 and wrote it to the grip joint every frame.",
+  "fix": "step now checks both body CFrames are finite before it builds the carry C0 and falls back to the rest grip with clear attributes if not.",
+  "test_file": "scripts/test/test_pickaxe_pass12_round09.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass12_round09",
+  "pickaxe_tests": 432,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 432 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass12/round-09/checks.log",
+    "captures/pickaxe-audit-pass12/round-09/evidence.json",
+    "captures/pickaxe-audit-pass12/round-09/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "scripts/test/test_pickaxe_pass12_round09.py"
+  ]
+}

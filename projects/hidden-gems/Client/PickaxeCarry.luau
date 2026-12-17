@@ -243,6 +243,13 @@ function PickaxeCarry.step(dt)
 		character:SetAttribute("HG_PickCarryState", "grip")
 		return
 	end
+	-- Pass 12 round 9: a NaN or infinite arm or torso CFrame must not write a broken sling C0.
+	if not finiteCFrame(st.arm.CFrame) or not finiteCFrame(st.torso.CFrame) then
+		joint.C0 = st.restC0
+		character:SetAttribute("HG_PickCarry", 0)
+		character:SetAttribute("HG_PickCarryState", "grip")
+		return
+	end
 	local carryC0 = st.arm.CFrame:Inverse() * st.torso.CFrame * PickaxeCarry.carryHandleCFrame() * joint.C1
 	joint.C0 = st.restC0:Lerp(carryC0, eased)
 	local pose = if weight <= 0 then "grip" elseif target == 1 and weight >= 1 then "carry" elseif target == 1 then "blend" else "swing"
