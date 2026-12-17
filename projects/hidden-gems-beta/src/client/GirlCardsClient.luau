@@ -568,6 +568,7 @@ playReveal = function(girlId)
 		end
 		local t = os.clock() - t0
 		local grow = math.min(1, t / 0.45)
+		grow = 1 - (1 - grow) * (1 - grow)
 		local growWidth = CINEMA_START_W + (CINEMA_FULL_W - CINEMA_START_W) * grow
 		cinemaCard.Size = UDim2.new(0, growWidth, 0, growWidth * CardArt.H / CardArt.W)
 		cinema.BackgroundTransparency = 0.85 - 0.7 * grow

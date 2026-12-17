@@ -62,4 +62,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round07.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - reveal ease-out grow curve
+
+- **Fault / gap:** the reveal card grew linearly and stopped hard at full size, so the entrance felt mechanical.
+- **Fix:** after the existing `grow = math.min(1, t / 0.45)` line, eased it with `grow = 1 - (1 - grow) * (1 - grow)` so width, height and backdrop settle smoothly. 150 -> 264 px width, card aspect, 3 s close and skip keys stay.
+- **Test:** `scripts/test/test_card_pass3_round08.py` failed first, then passed; pass 1 round 16 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

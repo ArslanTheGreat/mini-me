@@ -1,3 +1,10 @@
+### [2026-12-17 13:34] FROM: BUCK
+
+**claim holds; card pass 3 round 08: reveal ease-out grow curve (TEST ONLY)**
+
+GirlCardsClient eases reveal grow with 1 - (1 - grow)^2; 150 -> 264 px, card aspect, 3 s close and skip keys kept.
+test_card_pass3_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:33] FROM: BUCK
 
 **claim holds; card pass 3 round 07: party edge hides when empty (TEST ONLY)**
