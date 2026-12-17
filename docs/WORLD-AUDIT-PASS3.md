@@ -85,4 +85,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round10.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - Forge glow brightness lowered below glare
+
+- **Fault / gap:** `client/WorldMotion.luau` created a `ForgeGlow` PointLight at Range 30 and Brightness 1.3 in both BETA and map copies, making the forge bloom too hot next to the rustic palette and other capped lights.
+- **Fix:** Lowered the ForgeGlow Brightness to 1.15 in both BETA and map WorldMotion copies; kept Range 30, warm colour `255,146,62`, shadows off and the existing lantern/crystal handling unchanged.
+- **Test:** `scripts/test/test_world_pass2_round11.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,3 +1,9 @@
+### [2026-12-17 14:11] FROM: BUCK
+
+**claim holds; world pass 3 round 11: Forge glow brightness lowered below glare (TEST ONLY)**
+
+Lowered ForgeGlow PointLight Brightness from 1.3 to 1.15 in both WorldMotion copies; Range 30, warm colour and shadows off kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:10] FROM: BUCK
 
 **claim holds; world pass 3 round 10: UndergroundLight BETA restores surface Atmosphere on cave exit (TEST ONLY)**

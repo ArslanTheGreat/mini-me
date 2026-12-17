@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:11 Central (Thursday) (BUCK) - world audit pass 2 round 11 (TEST ONLY)
+
+- **Round 11:** WorldMotion `ForgeGlow` in BETA and map now uses Brightness 1.15 (was 1.3), Range 30 and warm colour kept; copies stay identical; test_world_pass3_round11 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:10 Central (Thursday) (BUCK) - world audit pass 2 round 10 (TEST ONLY)
 
 - **Round 10:** UndergroundLight BETA now saves/restores `Atmosphere` density, haze and colour on cave exit like map (`client/UndergroundLight.luau`); test_world_pass3_round10 failed first then 2 OK.

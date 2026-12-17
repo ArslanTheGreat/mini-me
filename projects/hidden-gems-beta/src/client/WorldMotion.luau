@@ -120,7 +120,7 @@ local function consider(d: Instance)
 				local light = Instance.new("PointLight")
 				light.Name = "ForgeGlow"
 				light.Range = 30
-				light.Brightness = 1.3
+				light.Brightness = 1.15
 				light.Color = Color3.fromRGB(255, 146, 62)
 				light.Shadows = false
 				light.Parent = d

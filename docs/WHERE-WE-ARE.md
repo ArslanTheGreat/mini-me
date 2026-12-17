@@ -1,3 +1,6 @@
+## Update 2026-12-17 14:11 Central - world audit pass 2 round 11 (TEST ONLY)
+
+- World pass 3 round 11 (TEST ONLY): ForgeGlow brightness 1.15 both copies; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 14:10 Central - world audit pass 2 round 10 (TEST ONLY)
 
 - World pass 3 round 10 (TEST ONLY): UndergroundLight BETA surface Atmosphere restore; focused 2 OK; 0 Studio Play frames.
