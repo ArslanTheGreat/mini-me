@@ -1,3 +1,10 @@
+### [2026-12-17 13:47] FROM: BUCK
+
+**claim holds; card pass 3 round 20: grid viewport fallback and pass 3 guard (TEST ONLY)**
+
+GirlCardsClient gridW uses viewport width fallback on first draw; pass 3 static guard over card files and 20 tests.
+test_card_pass3_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:44] FROM: BUCK
 
 **claim holds; card pass 3 round 19: party edge title end truncation (TEST ONLY)**
