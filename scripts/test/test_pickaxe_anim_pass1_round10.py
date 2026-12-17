@@ -34,7 +34,8 @@ class Round10SlashArc(unittest.TestCase):
         self.assertIn("arc.CastShadow = false", ensure)
         self.assertIn("for _ = 1, slashSlots do", ensure)
         self.assertIn("for _ = 1, slashSegments do", ensure)
-        self.assertIn("Vector3.new(CONFIG.slashLength, CONFIG.slashThickness, CONFIG.slashDepth)", ensure)
+        self.assertIn("local poolSlashLength = math.max(0.05, finiteNumber(CONFIG.slashLength, 0.74))", ensure)
+        self.assertIn("Vector3.new(poolSlashLength, poolSlashThickness, poolSlashDepth)", ensure)
 
         slash = c[c.index("local function slash"):c.index("local function impactFrameFlash") if "local function impactFrameFlash" in c else c.index("local function shake")]
         self.assertIn('if not Juice.on("slash") then', slash)

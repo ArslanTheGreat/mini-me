@@ -223,7 +223,11 @@ local function ensurePool()
 		for _ = 1, slashSegments do
 			local arc = Instance.new("Part")
 			arc.Name = "HG_HitArc"
-			arc.Size = Vector3.new(CONFIG.slashLength, CONFIG.slashThickness, CONFIG.slashDepth)
+			-- Pass 21 round 11: corrupted slash shape config must fall back before the pooled arc Size.
+			local poolSlashLength = math.max(0.05, finiteNumber(CONFIG.slashLength, 0.74))
+			local poolSlashThickness = math.max(0.01, finiteNumber(CONFIG.slashThickness, 0.16))
+			local poolSlashDepth = math.max(0.01, finiteNumber(CONFIG.slashDepth, 0.12))
+			arc.Size = Vector3.new(poolSlashLength, poolSlashThickness, poolSlashDepth)
 			arc.CFrame = PARK
 			arc.Color = Color3.new(1, 1, 1)
 			arc.Material = Enum.Material.Neon
