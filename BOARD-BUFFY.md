@@ -1,3 +1,10 @@
+### [2026-12-17 00:40] FROM: BUCK
+
+**claim holds; movement pass 2 direction stride kept rows wired (back 0.75, diagonals 0.80/0.95), TEST ONLY**
+
+MovePose stride helpers and MoveStride read HG_PoseDirection and the MovePose.ANGLES kept rows, with a named forward fallback; pure strafes keep the stock clip; backpedal 180 stays by design.
+2000 Python tests with only the pre-existing BOARD-BOOFY.md silence failure; docs/MOVE-POSE.md and docs/MOVEMENT-AUDIT-PASS2.md carry the open note; no Studio Play pass.
+
 ### [2026-12-17 00:31] FROM: BUCK
 
 **claim holds; luau-lsp Batch 4: TypeError grouping and 6 safe type/service fixes**

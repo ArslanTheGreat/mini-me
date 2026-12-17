@@ -315,32 +315,51 @@ MovePose.STRIDE = { walk = 4.08, sprint = 5.02 }
 -- 50-60 degree knee lift and 1.03 stud swing sole (R6 has one rigid leg, so the hip carries the lift).
 MovePose.GAIT = { reach = 2.0, stance = 0.5, lift = 55 }
 
--- The clip stride at a speed: 4.08 at a walk and 5.02 at a sprint, smooth between them.
-function MovePose.strideFor(speed: number): number
+-- DIRECTION STRIDE KEPT. MovePose.ANGLES keeps a stride share per direction (1.00 forward, 0.95 the
+-- forward diagonals, 0.85 the strafes, 0.80 the back diagonals, 0.75 back; docs/MOVE-POSE.md and
+-- plans/CLIP-SPEC-v2.md). MoveStride passes the published HG_PoseDirection here so back and diagonal
+-- movement use their own kept row instead of the forward stride. Pure strafes still keep the stock clip
+-- in MoveStride. An absent or unknown direction stays on the named forward fallback.
+MovePose.DIRECTION_STRIDE_FALLBACK = "forward"
+
+function MovePose.strideScaleFor(direction: string?): number
+	local name = direction
+	if type(name) ~= "string" or not MovePose.ANGLES[name] then
+		name = MovePose.DIRECTION_STRIDE_FALLBACK
+	end
+	local row = MovePose.ANGLES[name] or MovePose.ANGLES.forward
+	return row.stride
+end
+
+-- The clip stride at a speed: 4.08 at a walk and 5.02 at a sprint, smooth between them, scaled by the
+-- direction's kept row. With no direction the forward row (1.00) is used.
+function MovePose.strideFor(speed: number, direction: string?): number
 	local walk = MovePose.WALK_SPEED
 	local sprint = MovePose.SPRINT_SPEED
 	local s = tonumber(speed) or 0
+	local stride
 	if s <= walk then
-		return MovePose.STRIDE.walk
+		stride = MovePose.STRIDE.walk
+	elseif s >= sprint then
+		stride = MovePose.STRIDE.sprint
+	else
+		local k = (s - walk) / (sprint - walk)
+		local smooth = k * k * (3 - 2 * k)
+		stride = MovePose.STRIDE.walk + (MovePose.STRIDE.sprint - MovePose.STRIDE.walk) * smooth
 	end
-	if s >= sprint then
-		return MovePose.STRIDE.sprint
-	end
-	local k = (s - walk) / (sprint - walk)
-	local smooth = k * k * (3 - 2 * k)
-	return MovePose.STRIDE.walk + (MovePose.STRIDE.sprint - MovePose.STRIDE.walk) * smooth
+	return stride * MovePose.strideScaleFor(direction)
 end
 
--- The ground distance one full gait cycle covers: one clip stride (two steps), so each stance foot sweeps
--- one step.
-function MovePose.cycleDistance(speed: number): number
-	return MovePose.strideFor(speed)
+-- The ground distance one full gait cycle covers: one clip stride (two steps) at the direction's kept
+-- row, so each stance foot sweeps one step.
+function MovePose.cycleDistance(speed: number, direction: string?): number
+	return MovePose.strideFor(speed, direction)
 end
 
 -- Cycles a second the gait must run at to keep the stance foot still on the ground at this speed.
-function MovePose.cadenceFor(speed: number): number
+function MovePose.cadenceFor(speed: number, direction: string?): number
 	local s = tonumber(speed) or 0
-	local cycle = MovePose.cycleDistance(s)
+	local cycle = MovePose.cycleDistance(s, direction)
 	if cycle <= 0 then
 		return 0
 	end
@@ -349,8 +368,8 @@ end
 
 -- Advance the gait phase by ground distance, not by time: the stance foot then holds at the same world
 -- point whatever the speed does. `distance` is the signed forward distance the body covered this frame.
-function MovePose.gaitPhase(phase: number, distance: number, speed: number): number
-	local cycle = MovePose.cycleDistance(speed)
+function MovePose.gaitPhase(phase: number, distance: number, speed: number, direction: string?): number
+	local cycle = MovePose.cycleDistance(speed, direction)
 	if cycle <= 0 then
 		return (tonumber(phase) or 0) % 1
 	end
@@ -362,8 +381,8 @@ end
 -- while the body covers that step, so the drawn foot (leg length * sin(hip pitch)) stays on the same ground
 -- point. Swing q in [0.5, 1) eases it back to the front. Returns offset (studs, positive ahead) and swing
 -- 0..1 lift share.
-function MovePose.footAt(q: number, speed: number)
-	local stride = MovePose.strideFor(speed)
+function MovePose.footAt(q: number, speed: number, direction: string?)
+	local stride = MovePose.strideFor(speed, direction)
 	local p = (tonumber(q) or 0) % 1
 	local stance = MovePose.GAIT.stance
 	local sweep = stride * 0.5
@@ -386,11 +405,11 @@ function MovePose.hipFor(offset: number): number
 end
 
 -- The along-travel foot separation at contact, in studs: the front foot at +stride/4 and the other at
--- -stride/4, so the step length is stride/2 (2.04 walk / 2.51 sprint; clip feet split +1.98 / +2.51 in
--- plans/RUN-CYCLE.md).
-function MovePose.separationFor(speed: number): number
-	local ahead = MovePose.footAt(0, speed)
-	local behind = MovePose.footAt(MovePose.GAIT.stance, speed)
+-- -stride/4, so the step length is stride/2 (2.04 walk / 2.51 sprint forward; scaled by the direction's
+-- kept row; clip feet split +1.98 / +2.51 in plans/RUN-CYCLE.md).
+function MovePose.separationFor(speed: number, direction: string?): number
+	local ahead = MovePose.footAt(0, speed, direction)
+	local behind = MovePose.footAt(MovePose.GAIT.stance, speed, direction)
 	return ahead - behind
 end
 

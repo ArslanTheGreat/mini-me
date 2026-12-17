@@ -26,6 +26,11 @@ STRIDE = SRC / "client" / "MoveStride.luau"
 LOCOMOTION = SRC / "client" / "Locomotion.luau"
 RUNNER = SRC / "client" / "MovePoseRunner.luau"
 STARTER = SRC / "world" / "StarterCharacter.rbxmx"
+ANGLE_ROW = re.compile(
+    r"^\s*(\w+)\s*=\s*\{\s*yaw\s*=\s*(-?\d+),\s*lean\s*=\s*(-?\d+),\s*bank\s*=\s*(-?\d+),"
+    r"\s*waist\s*=\s*(-?\d+),\s*armOpen\s*=\s*(-?\d+),\s*stride\s*=\s*([\d.]+)\s*\}",
+    re.MULTILINE,
+)
 
 
 def strip_comments(text: str) -> str:
@@ -59,6 +64,11 @@ class PoseNumbers:
         self.stance = self.table_value("GAIT", "stance")
         self.lift = self.table_value("GAIT", "lift")
         self.leg = r6_leg_length()
+        self.stride_rows = {name: float(stride) for name, *_rest, stride in ANGLE_ROW.findall(self.code)}
+        fallback = re.search(r'MovePose\.DIRECTION_STRIDE_FALLBACK = "(\w+)"', self.code)
+        if not fallback:
+            raise AssertionError("MovePose.DIRECTION_STRIDE_FALLBACK is not in the module")
+        self.fallback = fallback.group(1)
 
     def scalar(self, name: str) -> float:
         found = re.search(rf"MovePose\.{name} = ([\d.]+)", self.code)
@@ -72,30 +82,36 @@ class PoseNumbers:
             raise AssertionError(f"{table}.{key} is not in the module")
         return float(found.group(1))
 
-    def stride_for(self, speed: float) -> float:
+    def stride_scale(self, direction: str | None) -> float:
+        name = direction if isinstance(direction, str) and direction in self.stride_rows else self.fallback
+        return self.stride_rows[name]
+
+    def stride_for(self, speed: float, direction: str | None = None) -> float:
         if speed <= self.walk:
-            return self.stride_walk
-        if speed >= self.sprint:
-            return self.stride_sprint
-        k = (speed - self.walk) / (self.sprint - self.walk)
-        smooth = k * k * (3 - 2 * k)
-        return self.stride_walk + (self.stride_sprint - self.stride_walk) * smooth
+            base = self.stride_walk
+        elif speed >= self.sprint:
+            base = self.stride_sprint
+        else:
+            k = (speed - self.walk) / (self.sprint - self.walk)
+            smooth = k * k * (3 - 2 * k)
+            base = self.stride_walk + (self.stride_sprint - self.stride_walk) * smooth
+        return base * self.stride_scale(direction)
 
-    def cycle_distance(self, speed: float) -> float:
-        return self.stride_for(speed)
+    def cycle_distance(self, speed: float, direction: str | None = None) -> float:
+        return self.stride_for(speed, direction)
 
-    def cadence_for(self, speed: float) -> float:
-        cycle = self.cycle_distance(speed)
+    def cadence_for(self, speed: float, direction: str | None = None) -> float:
+        cycle = self.cycle_distance(speed, direction)
         return 0.0 if cycle <= 0 else speed / cycle
 
-    def gait_phase(self, phase: float, distance: float, speed: float) -> float:
-        cycle = self.cycle_distance(speed)
+    def gait_phase(self, phase: float, distance: float, speed: float, direction: str | None = None) -> float:
+        cycle = self.cycle_distance(speed, direction)
         if cycle <= 0:
             return phase % 1
         return (phase + distance / cycle) % 1
 
-    def foot_at(self, q: float, speed: float):
-        stride = self.stride_for(speed)
+    def foot_at(self, q: float, speed: float, direction: str | None = None):
+        stride = self.stride_for(speed, direction)
         p = q % 1
         sweep = stride * 0.5
         half = sweep * 0.5
@@ -112,9 +128,9 @@ class PoseNumbers:
         k = max(-1.0, min(1.0, offset / reach))
         return math.degrees(math.asin(k))
 
-    def separation_for(self, speed: float) -> float:
-        ahead, _ = self.foot_at(0.0, speed)
-        behind, _ = self.foot_at(self.stance, speed)
+    def separation_for(self, speed: float, direction: str | None = None) -> float:
+        ahead, _ = self.foot_at(0.0, speed, direction)
+        behind, _ = self.foot_at(self.stance, speed, direction)
         return ahead - behind
 
 
@@ -154,7 +170,7 @@ class StrideNumbersTest(unittest.TestCase):
         self.assertAlmostEqual(0.193, 1.0 / self.pose.cadence_for(26.0), delta=0.005)
         self.assertLess(1.0 / self.pose.cadence_for(26.0), 1.0 / self.pose.cadence_for(18.0))
 
-    def _planted_share(self, speed: float, reach: float, signed: float = 1.0):
+    def _planted_share(self, speed: float, reach: float, signed: float = 1.0, direction: str | None = None):
         """Share of stance frames where the drawn R6 foot stays on the same world point."""
         dt = 1.0 / 60.0
         phase = 0.0
@@ -166,9 +182,9 @@ class StrideNumbersTest(unittest.TestCase):
         for _ in range(240):  # 4 s
             step = speed * dt * signed
             body += step
-            phase = self.pose.gait_phase(phase, step, speed)
+            phase = self.pose.gait_phase(phase, step, speed, direction)
             for name, q in (("left", phase), ("right", (phase + 0.5) % 1)):
-                offset, lift = self.pose.foot_at(q, speed)
+                offset, lift = self.pose.foot_at(q, speed, direction)
                 # The drawn foot is the R6 leg rotated by the hip pitch: leg * sin(angle).
                 angle = math.radians(self.pose.hip_for(offset, reach))
                 world = body + self.pose.leg * math.sin(angle)
@@ -202,6 +218,38 @@ class StrideNumbersTest(unittest.TestCase):
             wrong_share, wrong_drift = self._planted_share(speed, 2.6)
             self.assertLess(wrong_share, 0.70, f"the reach 2.6 control still read planted at {speed}")
             self.assertGreater(wrong_drift, 0.02, f"the reach 2.6 control did not slide at {speed}")
+
+    def test_direction_kept_rows_scale_back_and_diagonals(self) -> None:
+        expected = {
+            "forward": 1.00, "forwardLeft": 0.95, "forwardRight": 0.95,
+            "left": 0.85, "right": 0.85, "backLeft": 0.80, "backRight": 0.80, "back": 0.75,
+        }
+        self.assertEqual(set(expected), set(self.pose.stride_rows))
+        for name, value in expected.items():
+            self.assertAlmostEqual(value, self.pose.stride_rows[name], places=3)
+        for speed in (18.0, 26.0):
+            forward = self.pose.stride_for(speed)
+            self.assertAlmostEqual(forward * 0.75, self.pose.stride_for(speed, "back"), places=6)
+            self.assertAlmostEqual(forward * 0.80, self.pose.stride_for(speed, "backLeft"), places=6)
+            self.assertAlmostEqual(forward * 0.80, self.pose.stride_for(speed, "backRight"), places=6)
+            self.assertAlmostEqual(forward * 0.95, self.pose.stride_for(speed, "forwardLeft"), places=6)
+            self.assertAlmostEqual(forward * 0.95, self.pose.stride_for(speed, "forwardRight"), places=6)
+            for direction in ("back", "backLeft", "backRight", "forwardLeft", "forwardRight"):
+                scaled = self.pose.stride_for(speed, direction)
+                self.assertLess(scaled, forward, f"{direction} still reuses the forward stride")
+                self.assertAlmostEqual(scaled / 2, self.pose.separation_for(speed, direction), places=6)
+                self.assertAlmostEqual(scaled, speed / self.pose.cadence_for(speed, direction), places=6)
+        # The named fallback keeps an absent or unknown direction on the forward row.
+        self.assertEqual("forward", self.pose.fallback)
+        self.assertAlmostEqual(self.pose.stride_for(18.0), self.pose.stride_for(18.0, "unknown"), places=6)
+        self.assertAlmostEqual(self.pose.stride_for(26.0), self.pose.stride_for(26.0, None), places=6)
+
+    def test_the_stance_foot_holds_still_for_back_and_diagonals(self) -> None:
+        for direction, signed in (("back", -1.0), ("backLeft", -1.0), ("forwardLeft", 1.0)):
+            for speed in (18.0, 26.0):
+                share, drift = self._planted_share(speed, self.pose.reach, signed=signed, direction=direction)
+                self.assertGreaterEqual(share, 0.70, f"{direction} planted share {share} below 0.70 at {speed}")
+                self.assertLessEqual(drift, 0.02, f"{direction} drawn foot drifted {drift} at {speed}")
 
     def test_the_hip_angle_fits_the_r6_leg(self) -> None:
         # The hip reach must be the stock R6 leg length read from StarterCharacter.rbxmx.
@@ -265,6 +313,21 @@ class StrideWriterTest(unittest.TestCase):
         self.assertLess(self.code.index("if not stanceAllows(character)"),
                         self.code.index("state = capture(character)"),
                         "MoveStride captures the hip base C0 before checking that the rig is in stand")
+
+    def test_the_writer_applies_the_direction_stride_row(self) -> None:
+        self.assertIn('MoveStride.DIRECTION_FALLBACK = "forward"', self.code,
+                      "the direction fallback is not named")
+        self.assertIn('character:GetAttribute("HG_PoseDirection")', self.code,
+                      "MoveStride does not read the published pose direction")
+        self.assertIn("MovePose.ANGLES[direction]", self.code)
+        self.assertIn("MovePose.strideScaleFor(direction)", self.code)
+        self.assertIn("MovePose.strideFor(speed, direction)", self.code)
+        self.assertIn("MovePose.gaitPhase(state.phase, signed, speed, direction)", self.code)
+        self.assertIn("MovePose.footAt(phase, speed, direction)", self.code)
+        self.assertIn("MovePose.separationFor(speed, direction)", self.code)
+        self.assertIn("MovePose.cadenceFor(speed, direction)", self.code)
+        self.assertIn('character:SetAttribute("HG_StrideDirection", direction)', self.code)
+        self.assertIn('character:SetAttribute("HG_StrideScale"', self.code)
 
     def test_the_stride_writer_is_started_by_locomotion(self) -> None:
         self.assertIn('WaitForChild("MoveStride")', self.locomotion,

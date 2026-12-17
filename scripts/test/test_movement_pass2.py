@@ -97,6 +97,20 @@ class MovementPass2Test(unittest.TestCase):
         for name in ("MoveFeel", "StancePoseRunner"):
             self.assertIn(name, STRIDE.read_text(encoding="utf-8"))
 
+    def test_the_direction_stride_rows_are_wired_and_documented(self) -> None:
+        stride = code(STRIDE.read_text(encoding="utf-8"))
+        self.assertIn('character:GetAttribute("HG_PoseDirection")', stride)
+        self.assertIn("MovePose.strideScaleFor(direction)", stride)
+        self.assertIn('MoveStride.DIRECTION_FALLBACK = "forward"', stride)
+        text = MOVE_DOC.read_text(encoding="utf-8")
+        self.assertNotIn("uses the forward stride for every gait direction", text,
+                         "docs/MOVE-POSE.md still says the direction stride rows are unwired")
+        self.assertIn("DIRECTION_STRIDE_FALLBACK", text)
+        self.assertIn("HG_PoseDirection", text)
+        report = DOC.read_text(encoding="utf-8")
+        self.assertIn("Direction stride kept rows wired", report,
+                      "docs/MOVEMENT-AUDIT-PASS2.md needs the follow-up open note")
+
     def test_the_pass2_report_has_twenty_rounds_with_the_loop_labels(self) -> None:
         text = DOC.read_text(encoding="utf-8")
         rounds = list(re.finditer(r"^### Round (\d{2}) - .+$", text, re.M))

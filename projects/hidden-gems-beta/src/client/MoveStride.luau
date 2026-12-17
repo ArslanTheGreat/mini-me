@@ -20,6 +20,12 @@
 --   two stock R6 hip Motor6D joints (Left Hip and Right Hip), pinning Transform to identity, and restores
 --   the captured base C0 on stop, death, air and respawn.
 --
+-- DIRECTION STRIDE KEPT
+--   The gait reads the published HG_PoseDirection and applies the matching MovePose.ANGLES stride kept row:
+--   forward 1.00, forward diagonals 0.95, back diagonals 0.80, back 0.75 (docs/MOVE-POSE.md). Back and
+--   diagonal movement no longer reuse the forward stride. An absent or unknown direction uses the named
+--   forward fallback. Pure strafes never reach the gait and keep the stock clip.
+--
 -- WHAT IT LEAVES ALONE
 --   Stance (crouch and prone) belongs to StancePoseRunner: this writer steps aside while HG_Stance is not
 --   stand and never captures a base C0 from a stance-posed rig. Strafes keep the stock clip. Walk 18,
@@ -39,6 +45,8 @@ MoveStride.RENDER_NAME = "HG_StridePose_R6"
 MoveStride.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 12
 MoveStride.QUIET_SPEED = 0.6
 MoveStride.ALONG_SHARE = 0.5
+-- Named fallback when HG_PoseDirection is absent or not a MovePose.ANGLES row.
+MoveStride.DIRECTION_FALLBACK = "forward"
 
 local AIR_STATES = {
 	Jumping = true,
@@ -230,16 +238,23 @@ local function frame(dt)
 		return
 	end
 
-	local stride = MovePose.strideFor(speed)
-	local phase = MovePose.gaitPhase(state.phase, signed, speed)
+	local direction = character:GetAttribute("HG_PoseDirection")
+	if type(direction) ~= "string" or not MovePose.ANGLES[direction] then
+		direction = MoveStride.DIRECTION_FALLBACK
+	end
+	local scale = MovePose.strideScaleFor(direction)
+	local stride = MovePose.strideFor(speed, direction)
+	local phase = MovePose.gaitPhase(state.phase, signed, speed, direction)
 	state.phase = phase
-	local leftOffset, leftLift = MovePose.footAt(phase, speed)
-	local rightOffset, rightLift = MovePose.footAt((phase + 0.5) % 1, speed)
+	local leftOffset, leftLift = MovePose.footAt(phase, speed, direction)
+	local rightOffset, rightLift = MovePose.footAt((phase + 0.5) % 1, speed, direction)
 	writeLeg(state, "left", leftOffset, leftLift)
 	writeLeg(state, "right", rightOffset, rightLift)
 	state.active = true
-	publish(character, true, phase, MovePose.separationFor(speed), MovePose.cadenceFor(speed), speed)
+	publish(character, true, phase, MovePose.separationFor(speed, direction), MovePose.cadenceFor(speed, direction), speed)
 	character:SetAttribute("HG_StrideTarget", math.floor(stride * 100 + 0.5) / 100)
+	character:SetAttribute("HG_StrideDirection", direction)
+	character:SetAttribute("HG_StrideScale", math.floor(scale * 100 + 0.5) / 100)
 end
 
 player.CharacterRemoving:Connect(function(character)

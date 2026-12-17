@@ -324,3 +324,32 @@ sprint speed hold 26 for 8 s on the corrected gait; (3) `MoveStride` direction s
 are not applied (round 07); (4) the Play proof frames are local only and the runbook camera /
 nameplate frames are still owed; (5) pass 1's historical line 92 still quotes the old 0 degree
 reversal rule as pass 1 debt.
+
+### Pass 2 follow-up - Direction stride kept rows wired (2026-12-17)
+
+**Roasted:** round 07 left `MovePose.ANGLES` direction stride kept rows published only as
+`HG_PoseStride`; `MoveStride` used the forward stride for backpedal and forward diagonals. The
+records do give clear kept rows in `docs/MOVE-POSE.md`: forward 1.00, forward diagonals 0.95,
+back diagonals 0.80, back 0.75 (back diagonals are tagged `[est], midpoint` in
+`plans/CLIP-SPEC-v2.md`; pure strafes 0.85 keep the stock clip in `MoveStride`).
+
+**Fixed:** `MovePose` now has `DIRECTION_STRIDE_FALLBACK = "forward"` and `strideScaleFor`;
+`strideFor`, `cycleDistance`, `cadenceFor`, `gaitPhase`, `footAt` and `separationFor` take an
+optional direction and scale the stride by that kept row, so the planted-foot lock and cadence
+follow the scaled stride. `MoveStride` reads `HG_PoseDirection`, falls back to the named forward
+row when absent or unknown, publishes `HG_StrideDirection` and `HG_StrideScale`, and passes the
+direction to every gait helper. Pure strafes still restore the stock clip. Backpedal 180 stays by
+design; forward gait 4.08 / 5.02, reach 2.0, lift 55, planted share target 0.70 and the locked
+baseline are unchanged.
+
+**Verified:** TEST ONLY. `test_move_stride.py` checks the kept rows scale back 0.75, back
+diagonals 0.80 and forward diagonals 0.95, separation and cadence follow the scaled stride, the
+planted-share simulation holds >= 0.70 with drift <= 0.02 for back and diagonals, the fallback
+keeps unknown directions on forward, and the writer source reads `HG_PoseDirection` and calls
+the direction-aware helpers; `test_movement_pass2.py` checks the doc and this note; baseline
+verify OK. No Studio Play pass was run here.
+
+**New problems:** open note: the back diagonal kept rows 0.80 are `[est], midpoint` in
+`plans/CLIP-SPEC-v2.md`, so one real Play read of back stride is still owed; pure strafes
+(`left` / `right`, 0.85) are still not driven by `MoveStride` and keep the stock clip.
+`docs/MOVE-POSE.md` now records the wiring in place of the old open pass 2 note.

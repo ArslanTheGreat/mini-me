@@ -38,6 +38,14 @@ the body stays upright through a turn, and the stock clip's strafe does not open
 only scale how much of the clip's stride the direction keeps. Lean is positive tipping forward, bank is
 positive rolling toward the character's left, waist is positive turning the chest to the left.
 
+`MoveStride` reads the published `HG_PoseDirection` and applies that row through
+`MovePose.strideScaleFor`: back keeps 0.75, the back diagonals 0.80, the forward diagonals 0.95 (all
+from the table above; the back diagonal rows are tagged `[est], midpoint` in `plans/CLIP-SPEC-v2.md`).
+`cycleDistance`, `gaitPhase`, `footAt`, `separationFor` and `cadenceFor` take the same direction, so
+the planted-foot lock holds on the scaled stride. Pure strafes (`left` / `right`, 0.85) keep the stock
+clip and are not driven by `MoveStride`. An absent or unknown direction uses the named forward
+fallback (`MovePose.DIRECTION_STRIDE_FALLBACK = "forward"`).
+
 ## Lean per speed
 
 | speed (studs/s) | lean added (degrees) |
@@ -152,9 +160,11 @@ Animator, MoveFeel, PickaxeSwing and StancePoseRunner. It pins `Transform` to id
   is `speed / cycleDistance`: 4.41 cycles a second at walk (0.227 s) and 5.18 at sprint (0.193 s), which
   matches the RUN-CYCLE section 7 clip playback 2.16x / 2.07x.
 - `MoveStride` publishes `HG_StrideActive`, `HG_StridePhase`, `HG_StrideSeparation`, `HG_StrideCadence`,
-  `HG_StrideSpeed` and `HG_StrideTarget` for a proof read. The direction stride rows in
-  `MovePose.ANGLES` are still published only as `HG_PoseStride`; `MoveStride` uses the forward stride for
-  every gait direction (open pass 2 note).
+  `HG_StrideSpeed`, `HG_StrideTarget`, `HG_StrideDirection` and `HG_StrideScale` for a proof read. The
+  direction stride kept rows in `MovePose.ANGLES` are wired: `MoveStride` reads `HG_PoseDirection` and
+  passes it to `MovePose.strideFor` / `footAt` / `gaitPhase` / `separationFor` / `cadenceFor`, so back
+  (0.75), back diagonals (0.80) and forward diagonals (0.95) use their own row instead of the forward
+  stride. Pure strafes keep the stock clip (closed round 07 note; Play proof still owed).
 
 `scripts/test/test_move_stride.py` failed before this change and passes after it: the clip stride values,
 step separation, cadence, the stance foot holding still in the world at walk 18 and sprint 26 with the
