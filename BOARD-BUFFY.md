@@ -1,3 +1,10 @@
+### [2026-12-17 03:37] FROM: BUCK
+
+**claim holds; light pass 2 round 6: VillageCavern lantern light drops from 1.3/26 to 1.0/22 so the stair and mouth lanterns stop washing the seam entry wall (TEST ONLY)**
+
+VillageCavern lantern helper: light.Brightness 1.3 -> 1.0, light.Range 26 -> 22; colour 195,150,100, no shadows and the Glass bulb are kept; the same values are in BETA and in the patched HL/LM map copy (map branch kept, copies not byte-identical by design).
+Focused test test_light_pass2_round6 4 OK (failed 3 first); test_light_mood 28 OK; test_mine_light 12 OK; test_map_floor_faults 20 OK. TEST ONLY, no save or publish.
+
 ### [2026-12-17 03:34] FROM: BUCK
 
 **claim holds; light pass 2 round 5: WorldPaint low walls get the dark warm stoneLow rule so the seam entry wall stops glaring cream (TEST ONLY)**

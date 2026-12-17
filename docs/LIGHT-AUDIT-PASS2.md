@@ -54,3 +54,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round5 -v` — passing: Ran 5 tests in 0.016s — OK; failing-first: Ran 5 tests in 0.004s — FAILED (failures=2, errors=1).
 - **Map copies:** BETA `server/WorldPaint.luau` and map copy byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 6 — Stair lantern light 1.3/26 -> 1.0/22 (seam glare)
+
+- **Topic:** 2 (seam entry wall glare)
+- **Fault (failing test first):** The VillageCavern lantern helper ran its PointLight at Brightness 1.3 and Range 26, so every stair lantern and the mouth lanterns around the seam entry wall washed it bright.
+- **Fix:** VillageCavern lantern(parent, cf): light.Range 26 -> 22 and light.Brightness 1.3 -> 1.0 in BETA and the patched map copy; colour, shadows flag and bulb kept.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round6 -v` — passing: Ran 4 tests in 0.002s — OK; failing-first: Ran 4 tests in 0.006s — FAILED (failures=3).
+- **Map copies:** BETA `server/VillageCavern.luau` and patched `projects/hidden-gems/Server/VillageCavern.luau` both hold the new values (map branch and walkway patch kept; not byte-identical).
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).

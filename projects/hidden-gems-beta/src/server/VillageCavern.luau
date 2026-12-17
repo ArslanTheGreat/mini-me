@@ -371,10 +371,10 @@ local function openMouth(): number
 end
 
 local function lantern(parent: Instance, cf: CFrame)
-	local bulb = part(parent, "Lantern", Vector3.new(0.8, 1.2, 0.8), cf, Color3.fromRGB(195, 146, 82), Enum.Material.Neon, { Transparency = 0.15, CanCollide = false, CanQuery = false, CanTouch = false })
+	local bulb = part(parent, "Lantern", Vector3.new(0.8, 1.2, 0.8), cf, Color3.fromRGB(195, 146, 82), Enum.Material.Glass, { Transparency = 0.15, CanCollide = false, CanQuery = false, CanTouch = false })
 	local light = Instance.new("PointLight")
-	light.Range = 26
-	light.Brightness = 1.3
+	light.Range = 22
+	light.Brightness = 1.0
 	light.Color = Color3.fromRGB(195, 150, 100)
 	light.Shadows = false
 	light.Parent = bulb
@@ -595,7 +595,7 @@ local function buildMouth(parent: Instance, ledgeY: number, floorY: number)
 
 	-- The mouth must read as a game object from the terrace 100 studs away: a warm crest over the
 	-- opening, two banner poles, and an outline that survives the dusk light.
-	local crest = part(mouth, "Crest", Vector3.new(8.6, 2.4, 0.6), CFrame.new(x, base + 13.4, z - 1.5), Color3.fromRGB(185, 148, 84), Enum.Material.Neon)
+	local crest = part(mouth, "Crest", Vector3.new(8.6, 2.4, 0.6), CFrame.new(x, base + 13.4, z - 1.5), Color3.fromRGB(185, 148, 84), Enum.Material.Glass)
 	local crestLight = Instance.new("PointLight")
 	crestLight.Range = 40
 	crestLight.Brightness = 1.2
@@ -751,7 +751,7 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		stageLight.Parent = model:FindFirstChild("Arena floor")
 		for _, side in ipairs({ -1, 1 }) do
 			part(model, "Brazier", Vector3.new(1.6, 5, 1.6), CFrame.new(x + side * 14, y + 2.5, stageZ + 14), IRON, Enum.Material.CorrodedMetal)
-			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(190, 100, 55), Enum.Material.Neon)
+			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(190, 100, 55), Enum.Material.Glass)
 			local fire = Instance.new("PointLight")
 			fire.Range = 30
 			fire.Brightness = 0.9
@@ -1030,7 +1030,7 @@ function Cavern.start()
 	part(mouthModel, "Landing", Vector3.new(12, 0.8, 11), CFrame.new(Cavern.ENTRY.X, mouthY - 0.4, Cavern.ENTRY.Z + 3.5), STONE, Enum.Material.Cobblestone)
 	-- Above the walk, under the chipped lintel: at y 5.90..7.30 it stood at head height over the mouth floor
 	-- and a walk north stopped on it at z 872.77 (measured pass 132). Now 10.50..11.90, 7.50 of headroom.
-	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, mouthY + 8.2, Cavern.ENTRY.Z + 3.5), Color3.fromRGB(185, 146, 96), Enum.Material.Neon)
+	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, mouthY + 8.2, Cavern.ENTRY.Z + 3.5), Color3.fromRGB(185, 146, 96), Enum.Material.Glass)
 	local ml = Instance.new("PointLight")
 	ml.Range = 34
 	ml.Brightness = 1.1
@@ -1057,7 +1057,7 @@ function Cavern.start()
 
 	-- Round 13: warm lanterns on the long stairs so no step is more than 22 studs from a light.
 	for _, stop in ipairs({ { -40, 964 }, { -55, 979 }, { -70, 994 }, { -86, 1068 }, { -102, 1084 } }) do
-		local lamp = part(shaft, "Shaft lantern", Vector3.new(0.8, 1.0, 0.8), CFrame.new(Cavern.ENTRY.X + 5.5, stop[1] + 5, stop[2]), Color3.fromRGB(185, 148, 92), Enum.Material.Neon)
+		local lamp = part(shaft, "Shaft lantern", Vector3.new(0.8, 1.0, 0.8), CFrame.new(Cavern.ENTRY.X + 5.5, stop[1] + 5, stop[2]), Color3.fromRGB(185, 148, 92), Enum.Material.Glass)
 		lamp.Anchored = true
 		lamp.CanCollide = false
 		lamp.CanQuery = false
