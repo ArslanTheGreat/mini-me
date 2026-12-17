@@ -1,5 +1,12 @@
 ### [2026-12-17 14:50] FROM: BUCK
 
+**claim holds; card pass 7 round 10: collection grid girls list guard (TEST ONLY)**
+
+Fault/gap: drawPageNow looped state.girls four times and read g.met and g.id on any element, so nil or non-table state raised on page open. Fix: build girls from state.girls table only, skip non-table rows, and loop that list for counts, tiers and cards; count, header truncation and grid layout kept. No Boofy read-only file touched.
+test_card_pass7_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:50] FROM: BUCK
+
 **claim holds; card pass 7 round 09: party edge party table guard (TEST ONLY)**
 
 Fault/gap: drawEdge read #state.party and indexed state.party directly, so nil or non-table party raised before edge hide. Fix: drawEdge builds a local party table or empty list for slots and card tap clone; edge hide, fit guards and slot math kept. No Boofy read-only file touched.

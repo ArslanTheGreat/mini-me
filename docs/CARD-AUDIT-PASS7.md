@@ -67,4 +67,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round09.py` failed first, then passed; test_card_pass5_round15, test_card_pass6_round07 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - collection grid girls list guard
+
+- **Fault / gap:** `drawPageNow` looped `state.girls` directly and read `g.met` and `g.id` on any element, so a nil list or a non-table row raised on page open.
+- **Fix:** built a clean `girls` list from `state.girls` when it is a table, skipped non-table rows, and used that list for byId, met count, tier counts and group builds.
+- **Test:** `scripts/test/test_card_pass7_round10.py` failed first, then passed; test_card_pass4_round08, test_card_pass5_round11 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

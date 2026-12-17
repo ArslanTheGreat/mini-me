@@ -383,12 +383,19 @@ function drawPageNow()
 			c:Destroy()
 		end
 	end
+	local list = type(state.girls) == "table" and state.girls or {}
+	local girls = {}
+	for _, g in ipairs(list) do
+		if type(g) == "table" then
+			table.insert(girls, g)
+		end
+	end
 	local byId = {}
-	for _, g in ipairs(state.girls) do
+	for _, g in ipairs(girls) do
 		byId[g.id] = g
 	end
 	local metCount, total = 0, 0
-	for _, g in ipairs(state.girls) do
+	for _, g in ipairs(girls) do
 		if g.met then
 			metCount += 1
 		end
@@ -399,7 +406,7 @@ function drawPageNow()
 	local order = 0
 	for _, tier in ipairs(Roster.tiers) do
 		local group = {}
-		for _, g in ipairs(state.girls) do
+		for _, g in ipairs(girls) do
 			if g.rarity == tier and (familyFilter == "ALL" or g.family == familyFilter) then
 				table.insert(group, g)
 			end
@@ -408,7 +415,7 @@ function drawPageNow()
 			order += 1
 			-- owned / total for the tier, from the full roster
 			local owned, ofTier = 0, 0
-			for _, g in ipairs(state.girls) do
+			for _, g in ipairs(girls) do
 				if g.rarity == tier then
 					ofTier += 1
 					if g.met then
