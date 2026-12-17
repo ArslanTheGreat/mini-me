@@ -75,3 +75,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 10 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** in air with one jump left, press Space inside the 0.2 s delay or at max jumps and keep it held or repeat JumpRequest with the same token; no extra double jump happens until a fresh press arrives.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 11 - PlayerMoves respawn clears stale stance fields at once (fix)
+**Roasted:** On CharacterAdded, PlayerMoves reset HG_Stance and HG_Climb at once but left the old HG_StanceHeight, HG_StanceSpeed, HG_StanceStamina, HG_ClimbPhase, HG_ClimbTop and HG_ParkourMode attributes on the player and new character until the 0.6 s resetSpawn settle. A new body could inherit crouch or prone height and stamina values before the settle ran.
+**Fixed:** The immediate CharacterAdded clear now also resets HG_StanceHeight, HG_StanceSpeed, HG_StanceStamina to 0, HG_ClimbPhase to none, HG_ClimbTop to 0 and HG_ParkourMode to ground on the player, and the body copies of stance height, climb phase and climb top on the character, before the 0.6 s wait.
+**Verified:** TEST ONLY. Round 11 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** crouch or prone, climb a wall, then respawn; before 0.6 s the new body reads HG_Stance stand, HG_StanceHeight 0, HG_StanceSpeed 0, HG_StanceStamina 0, HG_ClimbPhase none, HG_ClimbTop 0 and HG_ParkourMode ground.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

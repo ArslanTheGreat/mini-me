@@ -260,3 +260,35 @@ class MovementPass21Test(unittest.TestCase):
         self.assertEqual((3, "jump"), (used, result))
         self.same_map_copy("client/PlayerMoves.luau")
         self.baseline_ok()
+
+    def test_round11_playermoves_characteradded_clears_stale_stance_fields(self) -> None:
+        m = code(SRC / "client" / "PlayerMoves.luau")
+        start = m.rindex("player.CharacterAdded:Connect(function(character)")
+        block = m[start:m.index("player.CharacterRemoving:Connect", start)]
+        needles = (
+            'player:SetAttribute("HG_StanceHeight", 0)',
+            'player:SetAttribute("HG_StanceSpeed", 0)',
+            'player:SetAttribute("HG_StanceStamina", 0)',
+            'player:SetAttribute("HG_ClimbPhase", "none")',
+            'player:SetAttribute("HG_ClimbTop", 0)',
+            'player:SetAttribute("HG_ParkourMode", "ground")',
+            'character:SetAttribute("HG_StanceHeight", 0)',
+            'character:SetAttribute("HG_ClimbPhase", "none")',
+            'character:SetAttribute("HG_ClimbTop", 0)',
+        )
+        for needle in needles:
+            self.assertIn(needle, block)
+            self.assertLess(block.index(needle), block.index("task.wait(0.6)"))
+        def reset(attrs):
+            out = dict(attrs)
+            out.update({"HG_Stance": "stand", "HG_Climb": False, "HG_StanceHeight": 0, "HG_StanceSpeed": 0,
+                        "HG_StanceStamina": 0, "HG_ClimbPhase": "none", "HG_ClimbTop": 0, "HG_ParkourMode": "ground"})
+            return out
+        fresh = reset({"HG_Stance": "prone", "HG_Climb": True, "HG_StanceHeight": 1.0, "HG_StanceSpeed": 6.0,
+                       "HG_StanceStamina": 0.75, "HG_ClimbPhase": "mantle", "HG_ClimbTop": 5.0, "HG_ParkourMode": "climb"})
+        self.assertEqual("stand", fresh["HG_Stance"])
+        self.assertEqual(0, fresh["HG_StanceHeight"])
+        self.assertEqual("none", fresh["HG_ClimbPhase"])
+        self.assertEqual("ground", fresh["HG_ParkourMode"])
+        self.same_map_copy("client/PlayerMoves.luau")
+        self.baseline_ok()

@@ -1,5 +1,13 @@
 ### [2026-12-17 03:22] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 11: PlayerMoves CharacterAdded clears stale stance and climb fields at once (TEST ONLY)**
+
+Fault: PlayerMoves CharacterAdded reset only HG_Stance and HG_Climb immediately, leaving stale stance heights, speed, stamina, climb phase, climb top and parkour mode on the new body until the 0.6 s settle.
+Fix: CharacterAdded now resets HG_StanceHeight, HG_StanceSpeed, HG_StanceStamina, HG_ClimbPhase, HG_ClimbTop and HG_ParkourMode on the player plus stance height, climb phase and climb top on the character before task.wait(0.6).
+Focused pass 21 round 11 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 10: PlayerMoves JumpRequest consumes a fresh press before max and air-delay returns (TEST ONLY)**
 
 Fault: JumpRequest consumed usedJumpPress only after the max-jump and airDelay gates, so a blocked fresh press could be reused by a held repeat.

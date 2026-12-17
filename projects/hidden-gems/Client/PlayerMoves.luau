@@ -1003,6 +1003,17 @@ player.CharacterAdded:Connect(function(character)
 		character:SetAttribute("HG_Stance", "stand")
 		character:SetAttribute("HG_Climb", false)
 	end
+	player:SetAttribute("HG_StanceHeight", 0)
+	player:SetAttribute("HG_StanceSpeed", 0)
+	player:SetAttribute("HG_StanceStamina", 0)
+	player:SetAttribute("HG_ClimbPhase", "none")
+	player:SetAttribute("HG_ClimbTop", 0)
+	player:SetAttribute("HG_ParkourMode", "ground")
+	if character then
+		character:SetAttribute("HG_StanceHeight", 0)
+		character:SetAttribute("HG_ClimbPhase", "none")
+		character:SetAttribute("HG_ClimbTop", 0)
+	end
 	Parkour.clear(parkour)
 	parkourClimb = nil
 	parkourVault = nil
