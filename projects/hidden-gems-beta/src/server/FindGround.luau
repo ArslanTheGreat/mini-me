@@ -14,7 +14,6 @@ function Ground.start()
 	if started then
 		return
 	end
-	started = true
 	local old = workspace:FindFirstChild("HG_FindGround")
 	if old then
 		old:Destroy()
@@ -100,6 +99,7 @@ function Ground.start()
 			hit and string.format("%s at y %.1f", hit.Instance.Name, hit.Position.Y) or "still nothing"))
 	end
 	_ = IN
+	started = true
 end
 
 return Ground

@@ -28,7 +28,7 @@ class MapPass12Round6(unittest.TestCase):
         self.assertIn("if started then", self.start)
         self.assertIn("started = true", self.start)
         self.assertLess(self.start.index("if started then"), self.start.index('workspace:FindFirstChild("HG_SeamFloor")'))
-        self.assertLess(self.start.index("started = true"), self.start.index('workspace:FindFirstChild("HG_SeamFloor")'))
+        self.assertLess(self.start.index('workspace:FindFirstChild("HG_SeamFloor")'), self.start.index("started = true"))
 
     def test_second_start_does_not_run_the_build_twice(self) -> None:
         self.assertIn("if started then", self.start)

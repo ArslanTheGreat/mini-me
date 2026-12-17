@@ -17,8 +17,10 @@ class MapPass9Round9(unittest.TestCase):
     def test_start_has_a_guard_before_it_touches_the_remote(self) -> None:
         self.assertIn("local started = false", self.raw)
         self.assertIn("function Board.start()", self.start)
-        self.assertIn("if started then\n\t\treturn\n\tend\n\tstarted = true", self.start)
+        self.assertIn("if started then\n\t\treturn\n\tend", self.start)
         self.assertLess(self.start.index("if started then"), self.start.index('ReplicatedStorage:FindFirstChild("HGBoard")'))
+        self.assertLess(self.start.index('ReplicatedStorage:FindFirstChild("HGBoard")'), self.start.index("started = true"))
+        self.assertLess(self.start.index("Players.PlayerRemoving:Connect"), self.start.index("started = true"))
         self.assertLess(self.raw.index("local started = false"), self.raw.index("function Board.start()"))
 
     def test_start_connects_players_once(self) -> None:
@@ -28,7 +30,7 @@ class MapPass9Round9(unittest.TestCase):
         self.assertIn("player.CharacterAdded:Connect(function()", self.start)
 
     def test_guard_returns_without_replacing_the_remote(self) -> None:
-        guard = self.start[self.start.index("if started then"):self.start.index("started = true")]
+        guard = self.start[self.start.index("if started then"):self.start.index('ReplicatedStorage:FindFirstChild("HGBoard")')]
         self.assertIn("return", guard)
         self.assertNotIn("old:Destroy()", guard)
 

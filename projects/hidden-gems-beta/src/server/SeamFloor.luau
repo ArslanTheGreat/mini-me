@@ -51,7 +51,6 @@ function SeamFloor.start()
 		print("[Seam] no seam shard found")
 		return
 	end
-	started = true
 	local seamPos = seam.Position
 	local old = workspace:FindFirstChild("HG_SeamFloor")
 	if old then
@@ -83,6 +82,7 @@ function SeamFloor.start()
 	local stand = Vector3.new(seamPos.X - 5, floorY + 4, seamPos.Z)
 	local hit = workspace:Raycast(stand, Vector3.new(0, -12, 0))
 	print(string.format("[Seam] floor at y %.1f, stand point ray hits %s at %.1f", floorY, hit and hit.Instance.Name or "nothing", hit and hit.Distance or -1))
+	started = true
 end
 
 return SeamFloor

@@ -59,6 +59,11 @@ for _, name in ipairs(CaveLight.NAMES) do
 	workspace:GetAttributeChangedSignal(string.format("HG_%s_Max", name)):Connect(invalidateAreas)
 end
 
+local function finiteBoxPoint(v): boolean
+	return typeof(v) == "Vector3" and v.X == v.X and v.Y == v.Y and v.Z == v.Z
+		and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
+end
+
 local function freshAreas()
 	if areas then
 		return areas
@@ -73,7 +78,7 @@ local function freshAreas()
 	for _, name in ipairs(CaveLight.NAMES) do
 		local lo = workspace:GetAttribute(string.format("HG_%s_Min", name))
 		local hi = workspace:GetAttribute(string.format("HG_%s_Max", name))
-		if typeof(lo) == "Vector3" and typeof(hi) == "Vector3" then
+		if finiteBoxPoint(lo) and finiteBoxPoint(hi) then
 			table.insert(published, { name = name, box = CaveLight.box(lo.X, lo.Y, lo.Z, hi.X, hi.Y, hi.Z) })
 		else
 			allThere = false
@@ -219,7 +224,7 @@ local function leave(name)
 	fadeTo(surface, nil)
 	-- the clock comes back from the server's own hour, so the sun returns where the town has it
 	local hour = workspace:GetAttribute("HG_Hour")
-	if type(hour) == "number" then
+	if type(hour) == "number" and hour == hour and hour ~= math.huge and hour ~= -math.huge then
 		Lighting.ClockTime = hour
 	end
 	workspace:SetAttribute("HG_CaveArea", nil)

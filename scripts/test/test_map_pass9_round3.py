@@ -24,12 +24,13 @@ class MapPass9Round3(unittest.TestCase):
 
     def test_dress_helper_is_idempotent_and_reuses_prompt_and_line(self) -> None:
         body = self.start[self.start.index("local function dressModel(model)"):self.start.index("for _, model in ipairs(workspace:GetDescendants()) do")]
-        self.assertIn('or model:GetAttribute("HG_TalkDressed") then', body)
+        self.assertIn('if not isPerson(model) or wired[model] then', body)
+        self.assertIn("wired[model] = true", body)
         self.assertIn("local prompt = model:FindFirstChild(\"HG_TalkPrompt\")", body)
         self.assertIn("prompt.Triggered:Connect(function(player)", body)
         self.assertIn('model:SetAttribute("HG_TalkDressed", true)', body)
         self.assertIn("dressed += 1", body)
-        self.assertLess(body.index('model:GetAttribute("HG_TalkDressed")'), body.index('model:SetAttribute("HG_TalkDressed", true)'))
+        self.assertLess(body.index("wired[model] = true"), body.index('model:SetAttribute("HG_TalkDressed", true)'))
 
     def test_new_model_watcher_updates_counts_and_attributes(self) -> None:
         watcher = self.start[self.start.index("workspace.DescendantAdded:Connect(function(part)"):]

@@ -88,7 +88,6 @@ function Light.start()
 	if started then
 		return
 	end
-	started = true
 	lights = 0
 	local old = workspace:FindFirstChild("HG_AreaLight")
 	if old then
@@ -203,6 +202,7 @@ function Light.start()
 	print(string.format("[Light] haze: %d pit mist slabs, street and plaza clear, fog end 1200, ambient 24,24,32", pitMist))
 	print(string.format("[Light] total lights: %d, all shadows off, all warm point lights under 3.1 brightness", lights))
 	Light.check()
+	started = true
 end
 
 

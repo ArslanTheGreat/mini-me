@@ -44,7 +44,9 @@ class MapPass9Round7(unittest.TestCase):
 
     def test_add_still_returns_false_for_a_missing_currency(self) -> None:
         self.assertIn("if wallet[kind] == nil then\n\t\treturn false, 0\n\tend", self.add)
-        self.assertIn("wallet[kind] = (wallet[kind] or 0) + math.floor(amount)", self.add)
+        self.assertIn("local gain = math.floor(amount)", self.add)
+        self.assertIn("if gain <= 0 then", self.add)
+        self.assertIn("wallet[kind] = (wallet[kind] or 0) + gain", self.add)
 
     def run_spec(self, spec: str, marker: str) -> None:
         binary = base.luau_binary()

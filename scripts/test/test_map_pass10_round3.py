@@ -15,11 +15,12 @@ class MapPass10Round3(unittest.TestCase):
         self.dress = self.raw[self.raw.index("local function dressModel(model)"):self.raw.index("\tfor _, model in ipairs(workspace:GetDescendants()) do")]
 
     def test_dressed_attribute_is_set_before_children_are_made(self) -> None:
-        guard = 'if not isPerson(model) or model:GetAttribute("HG_TalkDressed") then'
+        guard = 'if not isPerson(model) or wired[model] then'
         mark = 'model:SetAttribute("HG_TalkDressed", true)'
         self.assertIn(guard, self.dress)
         self.assertEqual(1, self.dress.count(mark))
-        self.assertLess(self.dress.index(guard), self.dress.index(mark))
+        self.assertLess(self.dress.index(guard), self.dress.index("wired[model] = true"))
+        self.assertLess(self.dress.index("wired[model] = true"), self.dress.index(mark))
         self.assertLess(self.dress.index(mark), self.dress.index('Instance.new("ProximityPrompt")'))
         self.assertLess(self.dress.index(mark), self.dress.index('Instance.new("StringValue")'))
         self.assertEqual(1, self.dress.count("prompt.Triggered:Connect"))

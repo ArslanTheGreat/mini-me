@@ -493,12 +493,18 @@ local function joinSource(player: Player): (number, string)
 	local tele = data.TeleportData
 	if type(tele) == "table" then
 		from = tonumber(tele.from) or 0
+		if from ~= from or from == math.huge or from == -math.huge then
+			from = 0
+		end
 		if type(tele.door) == "string" then
 			doorKey = tele.door
 		end
 	end
 	if from == 0 then
 		from = tonumber(data.SourcePlaceId) or 0
+		if from ~= from or from == math.huge or from == -math.huge then
+			from = 0
+		end
 	end
 	return from, doorKey
 end

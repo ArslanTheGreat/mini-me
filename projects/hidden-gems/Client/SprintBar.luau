@@ -114,6 +114,9 @@ local function update()
 	if value == nil then
 		value = 1
 	end
+	if value ~= value or value == math.huge or value == -math.huge then
+		value = 1
+	end
 	value = math.clamp(value, 0, 1)
 	if lastValue ~= value then
 		lastValue = value
@@ -121,6 +124,9 @@ local function update()
 	end
 	local seconds = tonumber(player:GetAttribute("HG_StaminaSeconds"))
 	if seconds == nil then
+		seconds = value * MAX_SECONDS
+	end
+	if seconds ~= seconds or seconds == math.huge or seconds == -math.huge then
 		seconds = value * MAX_SECONDS
 	end
 	local text = string.format(CONFIG.secondsFormat, math.clamp(seconds, 0, MAX_SECONDS))

@@ -112,6 +112,10 @@ function DayCycle.apply(hour, force)
 	if workspace:GetAttribute("HG_DarkZone") then
 		return false
 	end
+	hour = tonumber(hour)
+	if hour == nil or hour ~= hour or hour == math.huge or hour == -math.huge then
+		return false
+	end
 	local p = DayCycle.preset(hour)
 	local sig = signatureOf(p)
 	-- Pass 113: another module that writes Lighting after the cycle must not leave the surface at 19.0/0.22,

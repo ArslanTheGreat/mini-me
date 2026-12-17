@@ -45,7 +45,6 @@ function HoleGrid.start(walkOnly: boolean?)
 	if started then
 		return
 	end
-	started = true
 	local old = workspace:FindFirstChild("HG_HoleGrid")
 	if old then
 		old:Destroy()
@@ -82,6 +81,7 @@ function HoleGrid.start(walkOnly: boolean?)
 		print(string.format("[Grid] and %d more holes", #holes - keep))
 	end
 	print(string.format("[Grid] %d holes found, %d filled with slate", #holes, filled))
+	started = true
 	return #holes, filled
 end
 

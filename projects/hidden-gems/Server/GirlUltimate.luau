@@ -325,6 +325,7 @@ function GirlUltimate.fire(player: Player): (boolean, string)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not root then
+		player:SetAttribute("HG_UltReason", "no character")
 		return false, "no character"
 	end
 	local outcome, roots = GirlUltimate.apply(player, family, root.Position)
@@ -422,9 +423,16 @@ function GirlUltimate.start()
 				return value == true
 			end)
 		elseif thing:GetAttribute("HG_Fled") ~= nil then
-			local seen = tonumber(thing:GetAttribute("HG_Fled")) or 0
+			local initial = tonumber(thing:GetAttribute("HG_Fled"))
+			if initial == nil or initial ~= initial or initial == math.huge or initial == -math.huge then
+				initial = 0
+			end
+			local seen = initial
 			watch(thing, "HG_Fled", "fight", function(value)
-				local now = tonumber(value) or 0
+				local now = tonumber(value)
+				if now == nil or now ~= now or now == math.huge or now == -math.huge then
+					return false
+				end
 				local rose = now > seen
 				seen = now
 				return rose

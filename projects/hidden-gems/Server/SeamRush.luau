@@ -440,16 +440,17 @@ function SeamRush.openNow(forcedTier: string?)
 		end
 		tierId = pool[math.random(1, #pool)]
 	end
+	local tier = tierById(tierId)
+	if not tier then
+		print("[Rush] no such tier " .. tostring(tierId))
+		return nil
+	end
 	local spot = freeSpot(tierId)
 	if not spot then
 		print("[Rush] no clear spot to open in " .. tostring(tierId))
 		return nil
 	end
-	local tier = tierById(tierId)
 	local baseHits = 4
-	if tier then
-		baseHits = 4
-	end
 	local model = buildVein(tierId, spot)
 	local hits = baseHits * 3
 	model:SetAttribute("Cavern", true)

@@ -191,7 +191,6 @@ function Board.start()
 	if started then
 		return
 	end
-	started = true
 	local old = ReplicatedStorage:FindFirstChild("HGBoard")
 	if old then
 		old:Destroy()
@@ -227,6 +226,7 @@ function Board.start()
 		watched[player] = nil
 		dropBoard(player)
 	end)
+	started = true
 end
 
 return Board

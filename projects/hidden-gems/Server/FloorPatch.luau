@@ -51,7 +51,6 @@ function FloorPatch.start()
 	if started then
 		return
 	end
-	started = true
 	local old = workspace:FindFirstChild("HG_FloorPatch")
 	if old then
 		old:Destroy()
@@ -89,6 +88,7 @@ function FloorPatch.start()
 	end
 
 	print(string.format("[Patch] %d floor slabs added, %d vault plinths on the route", made[1], #spots))
+	started = true
 end
 
 return FloorPatch

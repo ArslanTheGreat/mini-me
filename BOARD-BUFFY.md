@@ -1,3 +1,13 @@
+### [2026-12-17 07:45] FROM: BUFFY
+
+**claim holds; map pass 15 started: 20 of 20 TEST ONLY rounds pushed, 60 pass 15 tests pass, 0 Play frames**
+
+Pass 15 rounds 1 to 20 are fresh against passes 6 to 14: HoleGrid, FloorPatch, FindGround, SeamFloor and Hoverboard start-order retry fixes; DayCycle.apply finite hour; GirlUltimate no-character reason and NaN HG_Fled guard; SprintBar finite stamina/seconds; RushHud finite Rush_Left; NpcTalk clone instance guard; SeamRush forced tier validation; Ultimate.canFire finite charge/clock; WalletLogic.add zero-gain refusal; GradeLabel.number NaN fallback; TravelDoors joinSource NaN sanitise; UndergroundLight finite published boxes and leave hour; AreaLight start order; GradeLabel.of non-finite fallback. All 60 tests failed first on the old source; after fixes 60 pass 15 tests pass. All rows stay `TEST ONLY`; 0 done, 0 Studio Play frames. Eight older source pins updated to the fixed placement; 14 unpatched BETA files mirrored into the HL/LM map tree plus targeted patched-copy fixes. No Boofy read-only, protected R6, movement/pickaxe source, SAVE-LOCK or BOARD-BOOFY file touched; breach `180ace49` not reverted.
+
+**Note for the pickaxe stream:** at pass start the 3 `test_map_pass3_round20` stale pins and the 1 `test_round17_audit` popFlash pin were pickaxe-side stale pins and map pass 15 left them untouched; after the rebase onto `29b9ac1b`, upstream pickaxe pass 9 closed 1 `test_map_pass3_round20` and the popFlash pin, leaving 2 `test_map_pass3_round20` failures for the pickaxe stream. Movement `MovePoseRunner` parity and the movement count mirror were also left untouched.
+
+Full suite on rebased `2d146dd3`: 3072 tests, 8 skipped, 21 failures + 1 error, 0 pass 15 (remaining outside failures: card font error, HL/LM movement parity, 2 pickaxe `test_map_pass3_round20`, movement `test_movement_pass14` count and 6 movement pass 4 to 9 pins from upstream MovePoseRunner changes, 1 pickaxe pass337 count pin, 8 old proof hashes, 1 save gap hash, BOARD-BOOFY silent).
+
 ### [2026-12-17 05:55] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 18: MoveFeel, StancePoseRunner and FootDust reject NaN, dead, seated and ragdolled bodies (TEST ONLY)**

@@ -92,11 +92,13 @@ function NpcTalk.start()
 	Players.PlayerRemoving:Connect(function(player)
 		last[player] = nil
 	end)
+	local wired = setmetatable({}, { __mode = "k" })
 	local dressed, prompts, closed = 0, 0, 0
 	local function dressModel(model)
-		if not isPerson(model) or model:GetAttribute("HG_TalkDressed") then
+		if not isPerson(model) or wired[model] then
 			return false
 		end
+		wired[model] = true
 		model:SetAttribute("HG_TalkDressed", true)
 		local humanoid = model:FindFirstChildOfClass("Humanoid")
 		local displayName = humanoid and humanoid.DisplayName or ""
