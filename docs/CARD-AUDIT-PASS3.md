@@ -125,4 +125,18 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round16.py` failed first, then passed; pass 2 round 9 and card plate tests green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - three-digit level stat fallback
+
+- **Fault / gap:** a level past 99 kept the compact `LV 100 - 100%` line, which is 12 characters and can clip in the 76 px stat box on a narrow card.
+- **Fix:** `statText` now returns `L%d %d%%` for levels over 99 (for example `L100 100%`). The measured full line, the compact `LV %d - %d%%` fallback for levels up to 99 and the single format call stay.
+- **Test:** `scripts/test/test_card_pass3_round17.py` failed first, then passed; pass 2 round 7 and pass 1 round 9 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - sanitize control characters in card names
+
+- **Fault / gap:** the face measured a cleaned name inside `getNameSize`, but the visible name label still used the raw `g.name`, so tabs, newlines or other control characters could break the name row.
+- **Fix:** after the existing display name declaration, `displayName` is cleaned with `string.gsub(displayName, "%c+", " ")` before both measuring and drawing. The pinned declaration line, two-line fit, font sizes and stroke stay.
+- **Test:** `scripts/test/test_card_pass3_round18.py` failed first, then passed; pass 1 round 9 and pass 2 round 7 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

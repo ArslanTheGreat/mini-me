@@ -1,8 +1,26 @@
 ### [2026-12-17 13:44] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 4051 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4051; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:44] FROM: BUCK
+
 **claim holds; world pass 2 round 19: PlayerMoves vault and climb probes ignore water (TEST ONLY)**
 
 Added params.IgnoreWater = true to PlayerMoves paramsFor in both BETA and map copies, keeping cached per-character params and RespectCanCollide=true; movement baseline and pass 23 guards stayed green. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 3 round 18: sanitize control characters in name (TEST ONLY)**
+
+CardArt cleans control characters from displayName after the pinned declaration so measuring and drawing agree.
+test_card_pass3_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:43] FROM: BUCK
+
+**claim holds; card pass 3 round 17: three-digit level stat fallback (TEST ONLY)**
+
+CardArt statText returns short L%d %d%% for levels over 99 and keeps the measured full line and compact fallback.
+test_card_pass3_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:43] FROM: BUCK
 
