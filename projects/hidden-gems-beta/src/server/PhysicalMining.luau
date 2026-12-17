@@ -45,6 +45,15 @@ local function ensureRemotes(folder: Folder)
 			local ev = Instance.new("RemoteEvent")
 			ev.Name = name
 			ev.Parent = folder
+		else
+			-- Pass 5 round 15: replace a same-named child that is not a RemoteEvent.
+			local existing = folder:FindFirstChild(name)
+			if not existing:IsA("RemoteEvent") then
+				existing:Destroy()
+				local ev = Instance.new("RemoteEvent")
+				ev.Name = name
+				ev.Parent = folder
+			end
 		end
 	end
 end

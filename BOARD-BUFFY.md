@@ -1090,6 +1090,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 5 round 15: Replace a same-named non-RemoteEvent child in ensureRemotes — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-15/`; test `scripts/test/test_pickaxe_pass5_round15.py`.
 - Pass 5 round 14: Guard the CorePop remote class in PhysicalMining.popCore — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-14/`; test `scripts/test/test_pickaxe_pass5_round14.py`.
 - Pass 5 round 13: Guard the Impact remote class in PhysicalMining.strike — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-13/`; test `scripts/test/test_pickaxe_pass5_round13.py`.
 - Pass 5 round 12: Recover the take prompt when addCores errors — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-12/`; test `scripts/test/test_pickaxe_pass5_round12.py`.

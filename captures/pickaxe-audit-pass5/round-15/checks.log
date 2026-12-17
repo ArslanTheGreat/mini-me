@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 15
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round15.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round15  # before fix
+F
+======================================================================
+FAIL: test_remotes_replace_wrong_class (scripts.test.test_pickaxe_pass5_round15.PickaxePass5Round15Test.test_remotes_replace_wrong_class)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round15.py", line 19, in test_remotes_replace_wrong_class
+    self.assertIn("else", fn)
+AssertionError: 'else' not found in 'local function ensureRemotes(folder: Folder)\n\tfor _, name in ipairs(REMOTE_NAMES) do\n\t\tif not folder:FindFirstChild(name) then\n\t\t\tlocal ev = Instance.new("RemoteEvent")\n\t\t\tev.Name = name\n\t\t\tev.Parent = folder\n\t\tend\n\tend\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round15 scripts.test.test_pickaxe_pass4_round14 scripts.test.test_first_two_minutes_audit  # after fix
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.019s
+
+OK
+EXIT=0
