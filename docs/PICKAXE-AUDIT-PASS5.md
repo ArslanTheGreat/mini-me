@@ -101,3 +101,10 @@
 - Fix: Add PickaxeJuice.hitStreakGlow(streak) clamped to 0..0.24 and 0..1, raise impact frame opacity by glow * 0.08 in PickaxeJuiceClient, and update the pass 1 round 12 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round14.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 15: Streak hot scale
+
+- Fault: Streak heat added a flat amount to slash heat, so follow-up hits did not scale the hot core further.
+- Fix: Add PickaxeJuice.hitStreakHot(streak) clamped to 0..0.24 and 1.0..1.25, multiply slash hotMix by it after the flat streak add in PickaxeJuiceClient.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round15.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
