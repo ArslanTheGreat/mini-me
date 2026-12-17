@@ -142,3 +142,10 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - [ ] Hit a seam three times: sparks reach, impact bar width, hit sound pitch, slash afterglow and impact warmth build with the streak (R13-R17).
 - [ ] Unequip, die and respawn: carry attributes HG_PickCarryLand, HG_PickCarryAccel and HG_PickCarryDrop clear and re-equip starts clean (R18, R19).
 - [ ] Confirm the locked contract in Play: three-swing pattern, bare hand nothing, no trail/aura/flash on the tool.
+
+## Final checks
+
+- Pickaxe tests: 643 OK (skipped=223).
+- Full suite at merge e3ed6bb9: Ran 4199 tests, FAILED (errors=3, skipped=1825); all 3 errors are outside lane in test_map_pass3_round5 layoutFilters pin after map merges.
+- Ledger: 20 pass 4 rows with round hashes, all TEST ONLY.
+- Mirrors: PickaxeCarry.luau, PickaxeJuice.luau and PickaxeJuiceClient.luau byte-identical between BETA and map.
