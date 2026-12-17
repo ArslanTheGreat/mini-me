@@ -1,5 +1,12 @@
 ### [2026-12-17 05:31] FROM: BUCK
 
+**claim holds; pickaxe audit pass 18 round 05: Pickaxe.fit refuses an overflowing scale factor (TEST ONLY)**
+
+Fault: Pickaxe.fit divided TARGET_STUDS by the longest size, so a tiny positive Handle size made factor overflow to infinity and fit wrote an infinite Size. Fix: fit now returns nil when factor is NaN or infinite after the division and before resizing the Handle.
+Focused pass 18 round 05 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:31] FROM: BUCK
+
 **claim holds; pickaxe audit pass 18 round 04: PickaxeLadder.row maps an infinite index to row 1 (TEST ONLY)**
 
 Fault: PickaxeLadder.row checked not (n >= 1) only, so math.huge passed and math.clamp(math.floor(math.huge), 1, #rows) returned the top uranium row instead of the first rung. Fix: row now resets n to 1 when n is positive infinity after the existing guard and before clamping.

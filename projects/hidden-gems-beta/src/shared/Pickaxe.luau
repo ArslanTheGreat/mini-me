@@ -280,6 +280,10 @@ function Pickaxe.fit(tool)
 	local factor = 1
 	if longest > 0 and math.abs(longest - PickaxeTiers.TARGET_STUDS) > 0.05 then
 		factor = PickaxeTiers.TARGET_STUDS / longest
+		-- Pass 18 round 5: a subnormal Handle size can make the scale factor overflow; do not resize.
+		if factor ~= factor or math.abs(factor) == math.huge then
+			return nil
+		end
 		-- MeshPart is not a Model here: it has no ScaleTo in this engine version. Size scales the mesh too,
 		-- and every axis takes the same factor, so the shape is not stretched.
 		handle.Size = before * factor
