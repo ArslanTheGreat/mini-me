@@ -77,4 +77,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round09.py` failed first, then passed; all 20 pass 1 round tests and card plate / pictures / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - rarity strip bottom edge
+
+- **Fault / gap:** the rarity strip had no bottom border, so the short sheen and rank badge floated at the strip edge.
+- **Fix:** added `RARITY_EDGE` 84 x 1 at 6, 104 in `FRAME_INK` at ZIndex 2, full strip width along the bottom row; the rank-colour sheen at ZIndex 4 still sits over it.
+- **Test:** `scripts/test/test_card_pass2_round10.py` failed first, then passed; pass 1 round 6 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,3 +1,10 @@
+### [2026-12-17 13:08] FROM: BUCK
+
+**claim holds; card pass 2 round 10: rarity strip bottom edge (TEST ONLY)**
+
+RARITY_EDGE 84 x 1 at 6, 104 in FRAME_INK, ZIndex 2; short sheen stays above.
+test_card_pass2_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:06] FROM: BUCK
 
 **claim holds; card pass 2 round 09: title bar static stone gradient (TEST ONLY)**

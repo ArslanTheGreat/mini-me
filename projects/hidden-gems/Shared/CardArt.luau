@@ -146,6 +146,8 @@ CardArt.RANK_BADGE = { x = 72, y = 91, w = 14, h = 14 }
 CardArt.SHINE = { x = 6, y = 91, w = 84, h = 1 }
 -- pass 232: short static sheen line on the bottom right of the rarity strip
 CardArt.SHINE_TIP = { x = 70, y = 104, w = 20, h = 1 }
+-- pass 232: 1 px bottom edge closes the rarity strip
+CardArt.RARITY_EDGE = { x = 6, y = 104, w = 84, h = 1 }
 -- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
 CardArt.BAND = { x = 6, y = 6, w = 3, h = 128 }
 CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
@@ -629,6 +631,9 @@ function CardArt.draw(parent, g, opts)
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
 		UDim2.fromOffset(CardArt.RARITY_BAR.w, CardArt.RARITY_BAR.h), RARITY_BAR_INK)
 	rarityStrip.ZIndex = 1
+	local rarityEdge = frame(root, "Rarity edge", UDim2.fromOffset(CardArt.RARITY_EDGE.x, CardArt.RARITY_EDGE.y),
+		UDim2.fromOffset(CardArt.RARITY_EDGE.w, CardArt.RARITY_EDGE.h), FRAME_INK)
+	rarityEdge.ZIndex = 2
 
 	-- 2c. the framed text box: 84 x 28 at 6, 106, 1 px border, down to the inner bottom pad
 	local textBox = frame(root, "Text box", UDim2.fromOffset(CardArt.TEXT_BOX.x, CardArt.TEXT_BOX.y),
