@@ -222,6 +222,9 @@ function CardArt.columns(width, gap)
 	if g ~= g or g == math.huge or g == -math.huge or g < 0 then
 		g = 6
 	end
+	if type(width) ~= "string" and type(width) ~= "number" then
+		return 2
+	end
 	local w = tonumber(width)
 	if not w or w ~= w or w < 1 then
 		return 2

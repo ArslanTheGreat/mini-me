@@ -1,5 +1,12 @@
 ### [2026-12-17 15:17] FROM: BUCK
 
+**claim holds; card pass 8 round 19: columns bad width type guard (TEST ONLY)**
+
+Clean 4-line columns width guard present before tonumber.
+test_card_pass8_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:17] FROM: BUCK
+
 **claim holds; card pass 8 round 18: reveal chip whitespace name fallback (TEST ONLY)**
 
 Clean 4-line chip whitespace fallback block present before chipViewW.
