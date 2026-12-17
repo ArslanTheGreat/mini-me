@@ -1,3 +1,10 @@
+### [2026-12-17 15:34] FROM: BUCK
+
+**claim holds; card pass 9 round 09: reveal cinema name safe id fallback (TEST ONLY)**
+
+Pinned fallback kept, clean 8-line revealFallback override present before camName, and the pass 6 string.find count still one.
+test_card_pass9_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:32] FROM: BUCK
 
 **claim holds; card pass 9 round 08: tap page heading safe id fallback (TEST ONLY)**

@@ -722,6 +722,14 @@ playReveal = function(girlId)
 	if not string.find(revealName, "%S") then
 		cinemaName.Text = string.upper(tostring(girl.id))
 	end
+	if string.match(revealName, "%S") == nil then
+		local revealFallback = (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id and girl.id ~= math.huge and girl.id ~= -math.huge)) and tostring(girl.id) or ""
+		revealFallback = string.gsub(revealFallback, "%c+", " ")
+		if not string.find(revealFallback, "%S") then
+			revealFallback = ""
+		end
+		cinemaName.Text = string.upper(revealFallback)
+	end
 	local camName = workspace.CurrentCamera
 	local nameW = (camName and camName.ViewportSize.X) or 320
 	if nameW ~= nameW or nameW < 1 then
