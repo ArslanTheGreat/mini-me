@@ -1422,8 +1422,8 @@
     "Pickaxe feel pass 2: rounds 1 to 20 are TEST ONLY (20 focused tests, 603 pickaxe tests, 0 Studio Play frames). Real Studio Play frames on TahaLaptop are owed for subtle idle carry breath; walk bob/sway; sprint faster bob/lean/head; jump tuck and landing; off-shoulder release before contact frame 7 (about 0.12 s); 0.04 s beat after HG_SwingDone and soft 0.24 s return reaching full carry; three-swing release rhythm and HG_PickCarryStage; stage slash shape/tilt/taper/hot core/stagger/tail alpha/pop scale; stage impact frame intensity and pooled accent bar; stage spark bias/hot start/spin/wave/size; HG_PickCarryMotion/HG_PickCarryPace attributes; cleanup, mobile performance, ready prints; locked contract on device (one hit per click, bare hand nothing, 30 fps/20 frames/contact frame 7, no trail/aura/pointlight/attachment, no Right Shoulder.Transform, no R15). Full checklist in docs/PICKAXE-AUDIT-PASS2.md close-out.",
     "Pickaxe feel pass 3: rounds 1 to 20 are TEST ONLY (0 Studio Play frames). Studio Play checklist owed on TahaLaptop: turn/strafe/backpedal shoulder carry and transitions; per-stage swing read; slash, impact frame and spark hit together; locked contract on device; cleanup; mobile performance; ready prints."
   ],
-  "source_hash": "11cdc36029c34eadc35bd8ba179a5300d71fa0e450f915131c79f75480d9baf9",
-  "content_hash": "9ed3185f8888e009a592de66eb721a9d3cd8d7fa018e94e13b56207b1db9ccd6",
+  "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
+  "content_hash": "79379d237de872535e533498a1da86df7d950ce1eafee04f5f50f23465b908aa",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
