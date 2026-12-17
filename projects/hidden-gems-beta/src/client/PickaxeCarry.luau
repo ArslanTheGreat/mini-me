@@ -61,6 +61,9 @@ PickaxeCarry.AIR_STRAFE_CUT = 0.35
 PickaxeCarry.STRAFE_DEADZONE = 0.6
 PickaxeCarry.TURN_DEADZONE = 6
 PickaxeCarry.TURN_SNAP_DEG = 70
+PickaxeCarry.IDLE_DRIFT = 0.018
+PickaxeCarry.IDLE_DRIFT_RATE = 0.7
+PickaxeCarry.IDLE_DRIFT_BEND = 0.012
 PickaxeCarry.ACCEL_SPEED = 24
 PickaxeCarry.ACCEL_SWAY = 0.03
 PickaxeCarry.ACCEL_BLEND = 0.12
@@ -505,6 +508,22 @@ local function feelPose(st, clock, weight)
 	local strafeWave = math.sin(t * strafeRate) * math.abs(strafe)
 	local side = strafe * strafeLean * carryWeight
 	local bend = -strafe * strafeBend * carryWeight
+	local idleDriftRate = tonumber(PickaxeCarry.IDLE_DRIFT_RATE) or 0.7
+	if not isFiniteNumber(idleDriftRate) or idleDriftRate <= 0 then
+		idleDriftRate = 0.7
+	end
+	local idleDriftAmp = tonumber(PickaxeCarry.IDLE_DRIFT) or 0.018
+	if not isFiniteNumber(idleDriftAmp) then
+		idleDriftAmp = 0.018
+	end
+	local idleDrift = math.sin(t * idleDriftRate) * idleDriftAmp
+	local idleBendAmp = tonumber(PickaxeCarry.IDLE_DRIFT_BEND) or 0.012
+	if not isFiniteNumber(idleBendAmp) then
+		idleBendAmp = 0.012
+	end
+	local idleBend = math.cos(t * idleDriftRate) * idleBendAmp
+	side = side + idleDrift * carryWeight
+	bend = bend + idleBend * carryWeight
 	side = side + strafeWave * strafeSway * carryWeight
 	lift = lift + math.abs(strafeWave) * strafeBob * carryWeight
 	local airCut = tonumber(PickaxeCarry.AIR_STRAFE_CUT) or 0.35
