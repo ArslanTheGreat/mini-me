@@ -1,5 +1,12 @@
 ### [2026-12-17 00:41] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 11: MineLifeClient.popFlash rejects a non-finite CorePop point (TEST ONLY)**
+
+popFlash checked only the Vector3 type, so a NaN or infinite point moved a pooled flash to a broken CFrame.
+popFlash now ignores a Vector3 with a NaN or infinite component before it touches the pool. Focused pass 11 round 11 test passes; all 407 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:41] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 10: MineLifeClient.swingGap rejects an infinite tool Cooldown (TEST ONLY)**
 
 An infinite Cooldown attribute passed fromTool > 0 and set nextSwingAt to infinity, blocking every later click.

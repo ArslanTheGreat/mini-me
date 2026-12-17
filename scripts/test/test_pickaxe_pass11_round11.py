@@ -1,0 +1,25 @@
+"""Pass 11 round 11: MineLifeClient.popFlash rejects a non-finite CorePop point."""
+from __future__ import annotations
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def code_only(text: str) -> str:
+    return "\n".join(line.split("--", 1)[0] for line in text.splitlines())
+
+
+class PickaxePass11Round11Test(unittest.TestCase):
+    def test_pop_flash_rejects_non_finite_point(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/client/MineLifeClient.luau").read_text(encoding="utf-8"))
+        fn = code[code.index("local function popFlash(at, rank)"):code.index("local mineRemoteConnections = {}")]
+        self.assertIn("if typeof(at) ~= \"Vector3\" then", fn)
+        self.assertIn("if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z", fn)
+        self.assertIn("at.X == math.huge", fn)
+        self.assertLess(fn.index("if typeof(at) ~= \"Vector3\" then"), fn.index("if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z"))
+        self.assertLess(fn.index("if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z"), fn.index("if typeof(rank) ~= \"Color3\" then"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -615,6 +615,12 @@ local function popFlash(at, rank)
 	if typeof(at) ~= "Vector3" then
 		return
 	end
+	-- Pass 11 round 11: a NaN or infinite CorePop point must be ignored too.
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z
+		or at.X == math.huge or at.X == -math.huge or at.Y == math.huge or at.Y == -math.huge
+		or at.Z == math.huge or at.Z == -math.huge then
+		return
+	end
 	-- Pass 6 round 6: a malformed CorePop rank is ignored before the flash reads its colour.
 	if typeof(rank) ~= "Color3" then
 		return
