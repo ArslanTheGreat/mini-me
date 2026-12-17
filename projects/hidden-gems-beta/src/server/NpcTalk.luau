@@ -187,9 +187,6 @@ end
 local started = false
 
 function NpcTalk.start()
-	if started then
-		return NpcTalk.dressed or 0
-	end
 	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
 	if remote and not remote:IsA("RemoteEvent") then
 		remote:Destroy()

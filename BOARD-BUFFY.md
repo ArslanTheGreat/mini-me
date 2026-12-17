@@ -1,5 +1,12 @@
 ### [2026-12-17 17:11] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 09: NpcTalk start dresses late models (TEST ONLY)**
+
+NpcTalk.start returned early once started was true, so a person added after the first start never got a Talk prompt. Fix: let start run again and dress every person in workspace, including late arrivals.
+test_npc_pass7_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:11] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 08: re-standing or walking a person keeps one tracked entry (TEST ONLY)**
 
 People.stand and People.walkLoop always inserted a new tracked entry, so calling them twice on the same model left duplicate entries animating one person. Fix: untrack any existing entry for that model before inserting the new one.

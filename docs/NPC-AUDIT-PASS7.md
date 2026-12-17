@@ -55,4 +55,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round08.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - NpcTalk start dresses late models
+
+- **Fault / gap:** NpcTalk.start returned early once started was true, so a person added after the first start never got a Talk prompt. Fix: let start run again and dress every person in workspace, including late arrivals.
+- **Test:** `scripts/test/test_npc_pass7_round09.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
