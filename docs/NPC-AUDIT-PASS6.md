@@ -67,4 +67,46 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round10.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - fallback ring adds 12.5 spots
+
+- **Fault / gap:** findSpot stopped at a 10 stud ring, so a crowded doorway or corner had no farther clear fallback. Fix: the ring adds eight 12.5 stud axis and diagonal spots after the 10 stud spots.
+- **Test:** `scripts/test/test_npc_pass6_round11.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - NpcTalk clipped line punctuation cleanup
+
+- **Fault / gap:** clipLine cut a long line and always appended a full stop, so a cut ending in a comma produced ",." and a cut ending in a stop produced "..". Fix: trailing comma, semicolon and colon are stripped, and a final stop, bang or question mark is not doubled.
+- **Test:** `scripts/test/test_npc_pass6_round12.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - NpcTalk fallback speaker name title case
+
+- **Fault / gap:** nameFor turned Person_well_keeper into the lowercase label "well keeper" when model name and display name were blank. Fix: titleName capitalises each word of the fallback label while keeping Villager for empty models.
+- **Test:** `scripts/test/test_npc_pass6_round13.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - TalkBox hide clears visible text
+
+- **Fault / gap:** TalkBox.hide set Visible false and reset attributes but left the old speaker and line text on the hidden labels. Fix: hide clears who.Text and every row Text as well as the attributes.
+- **Test:** `scripts/test/test_npc_pass6_round14.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - TalkBox finds unique lines past the first three
+
+- **Fault / gap:** TalkBox.say scanned only the first MAX_LINES input entries, so {"Hello.", "Hello.", "Hello.", "Second."} showed one line and dropped Second. Fix: scan all input lines, dedupe, and stop when three unique lines are shown.
+- **Test:** `scripts/test/test_npc_pass6_round15.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - Guidance setPrompts prunes destroyed prompts
+
+- **Fault / gap:** setPrompts walked a forward list and skipped prompts without a parent, so destroyed quest prompts stayed in the list forever. Fix: walk backward and remove parentless prompts while updating the rest.
+- **Test:** `scripts/test/test_npc_pass6_round16.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - People invalid colour values fall back
+
+- **Fault / gap:** People.build trusted cfg.skin, cfg.shirt and cfg.trousers even when they were strings or numbers, so descriptions got non-colour values. Fix: validColour checks the R channel and invalid values fall back to the area palette or old default, keeping the pinned fallback lines.
+- **Test:** `scripts/test/test_npc_pass6_round17.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

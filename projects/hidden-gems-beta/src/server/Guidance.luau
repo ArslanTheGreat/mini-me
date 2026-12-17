@@ -580,8 +580,11 @@ local function setPrompts()
 		end
 	end
 	local action = if open and not offered then "Quest active" else "Accept quest"
-	for _, prompt in ipairs(prompts) do
-		if prompt.Parent then
+	for index = #prompts, 1, -1 do
+		local prompt = prompts[index]
+		if not prompt.Parent then
+			table.remove(prompts, index)
+		else
 			prompt.Enabled = open
 			prompt.ActionText = action
 		end
