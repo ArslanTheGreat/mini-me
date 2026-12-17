@@ -10,3 +10,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round01.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 02 — Landing rebound
+- Fault: Landing dip only fell and never gave back lift, so the tool stuck low after touchdown.
+- Fix: Add LAND_REBOUND 0.022 and add sin(land * pi) * landRebound * carryWeight to lift after the dip so the carry settles through a small overshoot.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round02.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

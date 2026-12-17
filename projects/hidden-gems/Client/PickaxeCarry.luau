@@ -63,6 +63,7 @@ PickaxeCarry.TURN_DEADZONE = 6
 PickaxeCarry.TURN_SNAP_DEG = 70
 PickaxeCarry.LAND_DIP = 0.06
 PickaxeCarry.LAND_RECOVER = 0.22
+PickaxeCarry.LAND_REBOUND = 0.022
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -512,6 +513,12 @@ local function feelPose(st, clock, weight)
 	end
 	local landDrop = land * landDip * carryWeight
 	dip = dip + landDrop
+	local landRebound = tonumber(PickaxeCarry.LAND_REBOUND) or 0.022
+	if not isFiniteNumber(landRebound) then
+		landRebound = 0.022
+	end
+	local rebound = math.sin(land * math.pi) * landRebound * carryWeight
+	lift = lift + rebound
 	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land }
 end
 

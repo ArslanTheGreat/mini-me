@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 02: Landing rebound (TEST ONLY)
+
+- **Round 02:** Landing dip only fell and never gave back lift, so the tool stuck low after touchdown. Add LAND_REBOUND 0.022 and add sin(land * pi) * landRebound * carryWeight to lift after the dip so the carry settles through a small overshoot. Focused test `scripts/test/test_pickaxe_feel_pass4_round02.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 01: Landing dip (TEST ONLY)
 
 - **Round 01:** Landing added no dip at all: the shoulder carry snapped flat on touchdown, so drops and jumps read weightless. Add LAND_DIP 0.06 and LAND_RECOVER 0.22, track wasAir in motionNow, ease st.land back to 0 after touchdown, fold land * landDip * carryWeight into dip, expose land in the pose and HG_PickCarryLand, and clear it on detach. Focused test `scripts/test/test_pickaxe_feel_pass4_round01.py` failed first then passed.

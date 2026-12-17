@@ -1,5 +1,11 @@
 ### [2026-12-17 14:18] FROM: BUCK
 
+**claim holds; pickaxe feel pass 4 round 02: Landing rebound (TEST ONLY)**
+
+Add LAND_REBOUND 0.022 and add sin(land * pi) * landRebound * carryWeight to lift after the dip so the carry settles through a small overshoot. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:18] FROM: BUCK
+
 **claim holds; pickaxe feel pass 4 round 01: Landing dip (TEST ONLY)**
 
 Add LAND_DIP 0.06 and LAND_RECOVER 0.22, track wasAir in motionNow, ease st.land back to 0 after touchdown, fold land * landDip * carryWeight into dip, expose land in the pose and HG_PickCarryLand, and clear it on detach. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
