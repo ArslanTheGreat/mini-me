@@ -134,9 +134,18 @@ local function onUse(player, id)
 		print(string.format("[ToolUse] %s has no living Humanoid, %s refused", player.Name, id))
 		return
 	end
+	-- Pass 10 round 19: NaN health is not a living Humanoid; refuse the tool use.
+	if char and hum and type(hum.Health) == "number" and not (hum.Health > 0) then
+		print(string.format("[ToolUse] %s has no living Humanoid, %s refused", player.Name, id))
+		return
+	end
 	local gap = tonumber(tool:GetAttribute("Cooldown")) or 1
 	-- Pass 7 round 6: a NaN or non-positive Cooldown must not bypass the tool cooldown.
 	if type(gap) ~= "number" or not (gap > 0) then
+		gap = 1
+	end
+	-- Pass 10 round 19: an infinite Cooldown must not block the tool for ever.
+	if gap == math.huge then
 		gap = 1
 	end
 	local now = os.clock()

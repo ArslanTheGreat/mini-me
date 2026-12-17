@@ -1,5 +1,12 @@
 ### [2026-12-17 00:15] FROM: BUCK
 
+**claim holds; pickaxe audit pass 10 round 19: ToolUse.onUse rejects NaN health and infinite Cooldown (TEST ONLY)**
+
+onUse treated NaN health as living and accepted an infinite Cooldown that blocked the tool for ever.
+onUse now refuses NaN health after the old dead-Humanoid guard and falls back to a 1 s cooldown when Cooldown is infinite, before reading os.clock(). Focused pass 10 round 19 test passes; all 395 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:15] FROM: BUCK
+
 **claim holds; pickaxe audit pass 10 round 18: PickaxeHit.inRange rejects negative and non-finite inputs (TEST ONLY)**
 
 A negative distance or infinite reach, distance or facing passed the nil check and could count as a hit.

@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 10 ROUND 19
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass10_round19.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round19  # before fix
+F
+======================================================================
+FAIL: test_tool_use_rejects_nan_health_and_infinite_cooldown (scripts.test.test_pickaxe_pass10_round19.PickaxePass10Round19Test.test_tool_use_rejects_nan_health_and_infinite_cooldown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass10_round19.py", line 20, in test_tool_use_rejects_nan_health_and_infinite_cooldown
+    self.assertIn(nan_health, onuse)
+AssertionError: 'if char and hum and type(hum.Health) == "number" and not (hum.Health > 0) then' not found in 'local function onUse(player, id)\n\tif type(id) ~= "string" or not known(id) then\n\t\tprint(string.format("[ToolUse] %s sent an unknown tool id: %s", player.Name, tostring(id)))\n\t\treturn\n\tend\n\tlocal tool = ToolOwn.equipped(player, id)\n\tif not tool then\n\t\tprint(string.format("[ToolUse] %s used %s but it is not in the hand", player.Name, id))\n\t\treturn\n\tend\n\tif tool:GetAttribute("ToolId") ~= id then\n\t\tprint(string.format("[ToolUse] %s tool id mismatch: sent %s, tool says %s", player.Name, id, tostring(tool:GetAttribute("ToolId"))))\n\t\treturn\n\tend\n\t\n\tlocal char = player.Character\n\tlocal hum = char and char:FindFirstChildOfClass("Humanoid")\n\tif char and (not hum or (type(hum.Health) == "number" and hum.Health <= 0)) then\n\t\tprint(string.format("[ToolUse] %s has no living Humanoid, %s refused", player.Name, id))\n\t\treturn\n\tend\n\tlocal gap = tonumber(tool:GetAttribute("Cooldown")) or 1\n\t\n\tif type(gap) ~= "number" or not (gap > 0) then\n\t\tgap = 1\n\tend\n\tlocal now = os.clock()\n\tlocal mine = lastUse[player]\n\tif not mine then\n\t\tmine = {}\n\t\tlastUse[player] = mine\n\tend\n\tif now - (mine[id] or -1) < gap then\n\t\treturn\n\tend\n\tlocal job = JOBS[id]\n\tif not job then\n\t\treturn\n\tend\n\tif job(player, tool) then\n\t\tmine[id] = now\n\tend\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round19  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after fix
+----------------------------------------------------------------------
+Ran 395 tests in 0.380s
+
+OK
