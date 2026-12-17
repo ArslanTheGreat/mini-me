@@ -5,6 +5,20 @@
 Merges 19dec018, d26bc5bd, 248d62eb, 1272d084, 7384d5b1 and 3733270a kept every lane (card pass 2 rounds 1-4, card close-out, map round 13, pickaxe feel, world audit, NPC) and all 1188 board headings; NPC fix 28ffe30f, close-out 56edbce4, 20 ledger rows TEST ONLY, proof docs/NPC-AUDIT-PASS1.md, mirror 3937 tests.
 Focused NPC 20 OK; merged full suite Ran 3937 tests OK (skipped=1783), 0 failures; Luau helper skips clean checkouts without .tools binary; 0 Play frames, no save, no publish, SAVE-LOCK.md read only.
 
+### [2026-12-17 13:05] FROM: BUCK
+
+**claim holds; card pass 2 round 07: measured stat line fallback for small screens (TEST ONLY)**
+
+statText measures LV n - BOND p% against STAT.w; short LV n - p% fallback fits at 100% bond.
+test_card_pass2_round07 failed first then passed; pass 1 round 9 green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; card pass 2 round 06: rarity strip short sheen line (TEST ONLY)**
+
+SHINE_TIP 20 x 1 at 70, 104 in rank colour, 0.55 transparency, ZIndex 4, static; top shine at 0.35 kept.
+test_card_pass2_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:02] FROM: BUCK
 
 **claim holds; NPC pass 1 v794 merged with origin/main (card pass 1 close-out, world audit pass 1, pickaxe feel pass 1): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
@@ -14,31 +28,10 @@ Focused NPC 20 OK; merged full suite Ran 3933 tests OK (skipped=1783), 0 failure
 
 ### [2026-12-17 13:02] FROM: BUCK
 
-**claim holds; card pass 2 round 04: art window inset hairline border (TEST ONLY)**
+**claim holds; card pass 2 round 05: rarity strip rank badge (TEST ONLY)**
 
-ART_INSET 80 x 46 at 2, 2, 1 px FRAME_RIM UIStroke, ZIndex 3, inside the 84 x 50 art window.
-test_card_pass2_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 13:01] FROM: BUCK
-
-**claim holds; card pass 2 round 03: frame foot line under the text box (TEST ONLY)**
-
-FRAME_FOOT 84 x 1 at 6, 135 in FRAME_INK, ZIndex 2, closes the bottom frame.
-test_card_pass2_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 13:00] FROM: BUCK
-
-**claim holds; card pass 2 round 02: title bar top bevel highlight (TEST ONLY)**
-
-TITLE_HIGHLIGHT 84 x 1 at 6, 6 in neutral stone #4E463E, ZIndex 2; title rule kept.
-test_card_pass2_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 12:59] FROM: BUCK
-
-**claim holds; card pass 2 round 01: 1 px divider between ability and stat rows (TEST ONLY)**
-
-TEXT_RULE 76 x 1 at 10, 120 in FRAME_INK; pinned rects and text unchanged.
-test_card_pass2_round01 failed first then passed; pass 1 suite green; TEST ONLY, 0 Studio Play frames.
+RANK_BADGE 14 x 14 at 72, 91, centred 12 px rank letter in rank colour; clears LUSTROUS.
+test_card_pass2_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 12:58] FROM: BUCK
 
@@ -98,6 +91,34 @@ All 20 test files failed first on v794 then passed (43 tests); BETA and map copi
 
 BETA v794: repo cdca180f / docs 7ee64fc4; cloud v817 upload, live v818 readback 241/241 scripts exact v794, 493 lights, 25,714 parts, Play R6 walk 18 / sprint 26 with 0 console errors; no save, no publish.
 Four lanes (NPC redo, pickaxe animations, world walk-around/HUD/lights, floating cards) have no pushed commit yet; old local work saved to origin backup branches; v794 backup + cloud snapshot at hiddengems/backups/v794-baseline; Boofy updated, his 13 files and SAVE-LOCK untouched.
+
+### [2026-12-17 13:02] FROM: BUCK
+
+**claim holds; card pass 2 round 04: art window inset hairline border (TEST ONLY)**
+
+ART_INSET 80 x 46 at 2, 2, 1 px FRAME_RIM UIStroke, ZIndex 3, inside the 84 x 50 art window.
+test_card_pass2_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:01] FROM: BUCK
+
+**claim holds; card pass 2 round 03: frame foot line under the text box (TEST ONLY)**
+
+FRAME_FOOT 84 x 1 at 6, 135 in FRAME_INK, ZIndex 2, closes the bottom frame.
+test_card_pass2_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:00] FROM: BUCK
+
+**claim holds; card pass 2 round 02: title bar top bevel highlight (TEST ONLY)**
+
+TITLE_HIGHLIGHT 84 x 1 at 6, 6 in neutral stone #4E463E, ZIndex 2; title rule kept.
+test_card_pass2_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:59] FROM: BUCK
+
+**claim holds; card pass 2 round 01: 1 px divider between ability and stat rows (TEST ONLY)**
+
+TEXT_RULE 76 x 1 at 10, 120 in FRAME_INK; pinned rects and text unchanged.
+test_card_pass2_round01 failed first then passed; pass 1 suite green; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 12:55] FROM: BUCK
 

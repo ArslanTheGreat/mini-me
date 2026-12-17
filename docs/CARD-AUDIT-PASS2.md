@@ -42,4 +42,25 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round04.py` failed first, then passed; card plate / pictures / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - rarity strip rank badge
+
+- **Fault / gap:** the rarity strip showed only the word at left, leaving the right end empty and the rank letter hidden in the token tooltip only.
+- **Fix:** added `RANK_BADGE` 14 x 14 at 72, 91 at ZIndex 5, a centred 12 px `BuilderSansBold` rank letter (`C`, `B`, `A`, `S`, `SS`) in the rank colour, right-aligned inside the strip with 4 px right pad and clearance after the longest word `LUSTROUS`. This matches attribute badges on printed cards.
+- **Test:** `scripts/test/test_card_pass2_round05.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - rarity strip short sheen
+
+- **Fault / gap:** one 84 px shine line at the strip top was the only rarity foil cue, so high ranks did not feel more special.
+- **Fix:** added `SHINE_TIP` 20 x 1 at 70, 104 in the rank colour with 0.55 transparency at ZIndex 4, a short static sheen line on the bottom right of the 14 px strip. The 1 px top shine at 0.35 stays and there is still no tween or animation. This gives a quiet foil corner without banned finishes.
+- **Test:** `scripts/test/test_card_pass2_round06.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - measured stat line for small screens
+
+- **Fault / gap:** `LV 1 - BOND 100%` at 12 px ExtraBold is about 100 px wide in a 76 px stat label, so the bond number was cut off on every card at 100%.
+- **Fix:** added `statText(level, bondPercent)` (also `CardArt.statText`): it measures the full `LV %d - BOND %d%%` line with `TextService:GetTextSize` inside `pcall` against `CardArt.STAT.w`; if it does not fit, it returns the compact `LV %d - %d%%` form (at most 11 chars for a one-digit level, 100% bond). Draw uses `playerStat`. The full format string is still in one place and pass 1 round 9 stays green.
+- **Test:** `scripts/test/test_card_pass2_round07.py` failed first, then passed; pass 1 round 9 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

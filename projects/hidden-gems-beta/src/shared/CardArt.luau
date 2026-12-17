@@ -140,8 +140,12 @@ CardArt.NAME = { x = 10, y = 6, w = 76, h = 32 }
 -- the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 CardArt.RARITY_BAR = { x = 6, y = 91, w = 84, h = 14 }
 CardArt.RARITY = { x = 10, y = 91, w = 76, h = 14 }
+-- pass 232: right-side rank badge in the rarity strip, 14 x 14 at 72, 91
+CardArt.RANK_BADGE = { x = 72, y = 91, w = 14, h = 14 }
 -- one static 1 px shine line on the top edge of the rarity strip, at 35% transparency
 CardArt.SHINE = { x = 6, y = 91, w = 84, h = 1 }
+-- pass 232: short static sheen line on the bottom right of the rarity strip
+CardArt.SHINE_TIP = { x = 70, y = 104, w = 20, h = 1 }
 -- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
 CardArt.BAND = { x = 6, y = 6, w = 3, h = 128 }
 CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
@@ -400,6 +404,21 @@ end
 
 CardArt.nameSize = getNameSize
 
+-- pass 232: keep the stat line whole on a narrow card; use the short bond form when the full line will not fit
+local function statText(level: number, bondPercent: number): string
+	local full = string.format("LV %d - BOND %d%%", level, bondPercent)
+	local ok, bounds = pcall(function()
+		local TextService = game:GetService("TextService")
+		return TextService:GetTextSize(full, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, Vector2.new(1000, 1000))
+	end)
+	if ok and typeof(bounds) == "Vector2" and bounds.X <= CardArt.STAT.w then
+		return full
+	end
+	return string.format("LV %d - %d%%", level, bondPercent)
+end
+
+CardArt.statText = statText
+
 -- A fixed-size line: the spec gives the size in pixels, so nothing scales the text and the player's own
 -- Text Size setting reaches it.
 local function line(parent, name, x, y, w, h, size, font, colour, value, centre)
@@ -628,6 +647,10 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.SHINE.w, CardArt.SHINE.h), rank.colour)
 	shine.BackgroundTransparency = 0.35
 	shine.ZIndex = 4
+	local sheen = frame(root, "Rarity sheen", UDim2.fromOffset(CardArt.SHINE_TIP.x, CardArt.SHINE_TIP.y),
+		UDim2.fromOffset(CardArt.SHINE_TIP.w, CardArt.SHINE_TIP.h), rank.colour)
+	sheen.BackgroundTransparency = 0.55
+	sheen.ZIndex = 4
 
 	-- 3. the rarity edge band: 3 x 128 at 6, 6, full inner height inside the padding
 	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),
@@ -650,16 +673,20 @@ function CardArt.draw(parent, g, opts)
 	local wordLabel = line(root, "Rarity", CardArt.RARITY.x, CardArt.RARITY.y, CardArt.RARITY.w, CardArt.RARITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
 	wordLabel.ZIndex = 5
+	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
+		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
+	rankBadge.ZIndex = 5
 
 	-- 6b. the ability line in the text box: the short ability name at 12 px BuilderSansBold, never cut
 	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
 	attackLabel.ZIndex = 5
 
-	-- 7. the stat strip: "LV n - BOND p%" at 12 px BuilderSansExtraBold, quiet under the ability
+	-- 7. the stat strip: "LV n - BOND p%" when it fits, short bond form otherwise, at 12 px BuilderSansExtraBold
+	local playerStat = statText(level, bondPercent)
 	local statLabel = line(root, "Stats", CardArt.STAT.x, CardArt.STAT.y, CardArt.STAT.w, CardArt.STAT.h,
 		CardArt.LINE_SIZE,
-			Enum.Font.BuilderSansExtraBold, LINE_INK, string.format("LV %d - BOND %d%%", level, bondPercent))
+			Enum.Font.BuilderSansExtraBold, LINE_INK, playerStat)
 	statLabel.ZIndex = 5
 
 	-- not met: dark, quiet, and still a card
