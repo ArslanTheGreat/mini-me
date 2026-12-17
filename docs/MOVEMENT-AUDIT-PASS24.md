@@ -104,3 +104,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** force Humanoid.Health to nil or a string via probe while sprinting; HG_Sprint and HG_SprintBurst clear, WalkSpeed stops being driven and no error is thrown.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 15 - PlayerMoves burstSpeed sanitizes a non-finite burst timer (fix)
+**Roasted:** burstSpeed compared left > BURST_EASE and then computed (BURST_EASE - left) / BURST_EASE with raw left. A NaN burst timer produced NaN speed, an infinite one skipped the early return, and a string timer raised.
+**Fixed:** burstSpeed now returns SPRINT_SPEED for a non-number, NaN, infinite or negative left before the ease. Finite burst timers keep the same BURST_SPEED to SPRINT_SPEED ramp.
+**Verified:** TEST ONLY. Round 15 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** sprint burst still starts at 29 and settles to 26. A probe NaN, inf or negative burst timer gives a finite 26 instead of NaN WalkSpeed.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

@@ -1,3 +1,9 @@
+### [2026-12-17 16:27] FROM: BUCK
+
+**claim holds; movement audit pass 24 round 15: PlayerMoves burstSpeed sanitizes a non-finite burst timer (TEST ONLY)**
+
+PlayerMoves burstSpeed now returns SPRINT_SPEED for a non-number, NaN, infinite or negative burst timer before the ease. Focused test test_movement_pass24 round 15 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
 ### [2026-12-17 16:26] FROM: BUCK
 
 **claim holds; movement audit pass 24 round 14: PlayerMoves stepSprint rejects non-number Health before sprint (TEST ONLY)**

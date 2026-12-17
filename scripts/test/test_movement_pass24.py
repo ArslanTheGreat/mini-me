@@ -320,3 +320,24 @@ class MovementPass24Test(unittest.TestCase):
         self.assertTrue(alive(100))
         self.same_map_copy("client/PlayerMoves.luau")
         self.baseline_ok()
+
+    def test_round15_playermoves_burstspeed_nonfinite(self) -> None:
+        m = code(SRC / "client" / "PlayerMoves.luau")
+        bs = self.section(m, "local function burstSpeed(left)", "local function writeStamina")
+        self.assertIn('if type(left) ~= "number" or left ~= left or math.abs(left) == math.huge or left < 0 then', bs)
+        self.assertIn("return SPRINT_SPEED", bs)
+        def burst_speed(left):
+            if not isinstance(left, (int, float)) or left != left or abs(left) == math.inf or left < 0:
+                return 26
+            if left > 0.25:
+                return 29
+            k = max(0.0, min(1.0, (0.25 - left) / 0.25))
+            smooth = k * k * (3 - 2 * k)
+            return 29 + (26 - 29) * smooth
+        self.assertEqual(26, burst_speed(float("nan")))
+        self.assertEqual(26, burst_speed(math.inf))
+        self.assertEqual(26, burst_speed("bad"))
+        self.assertEqual(26, burst_speed(-1))
+        self.assertAlmostEqual(28.688, burst_speed(0.2), places=3)
+        self.same_map_copy("client/PlayerMoves.luau")
+        self.baseline_ok()

@@ -341,6 +341,9 @@ local function sprintAllowed(hum)
 end
 
 local function burstSpeed(left)
+	if type(left) ~= "number" or left ~= left or math.abs(left) == math.huge or left < 0 then
+		return SPRINT_SPEED
+	end
 	if left > BURST_EASE then
 		return BURST_SPEED
 	end
