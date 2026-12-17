@@ -1,5 +1,11 @@
 ### [2026-12-17 15:49] FROM: BUCK
 
+**claim holds; world pass 6 round 19: VillageCavern shutdown bind fixed (TEST ONLY)**
+
+BETA VillageCavern calls Save.bindShutdown before Landing; test_world_pass6_round19 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:49] FROM: BUCK
+
 **claim holds; world pass 6 round 18: VillageCavern shadow rule fixed (TEST ONLY)**
 
 BETA second seam cut uses map transparent CastShadow rule; test_world_pass6_round18 green; TEST ONLY, 0 Play frames.

@@ -135,4 +135,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round18.py` failed first (Focused test failed on plain CastShadow), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - VillageCavern never binds Save shutdown
+
+- **Fault / gap:** BETA VillageCavern did not bind Save.bindShutdown during start; map binds it before Landing so refused saves retry before close.
+- **Fix:** Add the map Save.bindShutdown pcall to BETA VillageCavern start.
+- **Test:** `scripts/test/test_world_pass6_round19.py` failed first (Focused test failed on missing Save.bindShutdown), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

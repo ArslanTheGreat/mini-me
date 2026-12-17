@@ -975,6 +975,13 @@ function Cavern.start()
 		local Wallet = require(script.Parent:WaitForChild("Wallet"))
 		Wallet.start()
 	end)
+	-- Pass 4 loose end: bind Save.flush to server shutdown once, so refused saves retry before close.
+	pcall(function()
+		local Save = require(script.Parent:WaitForChild("Save"))
+		if type(Save) == "table" and type(Save.bindShutdown) == "function" then
+			Save.bindShutdown()
+		end
+	end)
 	-- Pass 5 round 5: Landing rules (tiers, fall damage, death count and the health flash) start for
 	-- every player here and everyone who joins after. Landing.start watches each character itself
 	-- and is idempotent per player, so one hook is enough.

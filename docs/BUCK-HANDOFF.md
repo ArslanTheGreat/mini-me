@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:49 Central (Thursday) (BUCK) - world audit pass 6 round 19 (TEST ONLY)
+
+- Added Save.bindShutdown call to BETA VillageCavern start.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:49 Central (Thursday) (BUCK) - world audit pass 6 round 18 (TEST ONLY)
 
 - Synced second seam CastShadow transparency rule into BETA VillageCavern.
