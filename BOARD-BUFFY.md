@@ -1,5 +1,12 @@
 ### [2026-12-17 14:39] FROM: BUCK
 
+**claim holds; card pass 6 round 06: cloth and trim nil fallbacks (TEST ONLY)**
+
+Fault/gap: a roster row with no cloth or trim colours returned nil from clothOf/trimOf; tint arithmetic and gradients could error. Fix: clothOf falls back to INK and trimOf to FRAME_RIM; girl colours still win when present. No Boofy read-only file touched.
+test_card_pass6_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:39] FROM: BUCK
+
 **claim holds; card pass 6 round 05: safe text helper (TEST ONLY)**
 
 Fault/gap: text() and line() assigned raw values to TextLabel.Text, so a table name or NaN value could raise before page guards ran. Fix: safeText() accepts strings and finite numbers, else empty; both text() and line() assign t.Text = safeText(value); pinned heading and face lines kept. No Boofy read-only file touched.

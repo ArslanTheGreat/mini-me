@@ -256,11 +256,11 @@ local function tint(base, other, t)
 end
 
 local function clothOf(g)
-	return g.clothColour or g.cloth or g.familyColour
+	return g.clothColour or g.cloth or g.familyColour or INK
 end
 
 local function trimOf(g)
-	return g.trimColour or g.familyColour
+	return g.trimColour or g.familyColour or FRAME_RIM
 end
 
 -- ---------------------------------------------------------------- crest

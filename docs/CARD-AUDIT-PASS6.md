@@ -39,4 +39,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round05.py` failed first, then passed; test_card_pass1_round12, test_card_pass1_round18, test_card_pass2_round18 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - cloth and trim nil fallbacks
+
+- **Fault / gap:** a row with no cloth or trim colour returned nil from `clothOf` or `trimOf`, so `tint()` arithmetic and art gradients could raise on bad data.
+- **Fix:** made `clothOf` fall back to `INK` and `trimOf` fall back to `FRAME_RIM`; real girl colours still win when present.
+- **Test:** `scripts/test/test_card_pass6_round06.py` failed first, then passed; test_card_pass1_round12, test_card_pass1_round13 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
