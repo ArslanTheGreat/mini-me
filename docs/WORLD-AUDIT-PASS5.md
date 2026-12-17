@@ -135,4 +135,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round18.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - MineLife pickup hint finite width
+
+- **Fault / gap:** MineLifeClient screenWidth accepted NaN and infinite viewport widths in both copies because only type and <= 0 were checked.
+- **Fix:** Added finiteNumber and used it in screenWidth in both copies, rejecting NaN and +/-infinity before the 320 fallback.
+- **Test:** `scripts/test/test_world_pass5_round19.py` failed first (1 error (finiteNumber missing)), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -120,10 +120,17 @@ player:GetAttributeChangedSignal("Mine_Health"):Connect(drawHealth)
 drawHealth()
 
 -- Pass 169: one persistent pickup hint instead of a new label per pickup, clamped to the screen width.
+local function finiteNumber(value, fallback: number): number
+	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
+		return value
+	end
+	return fallback
+end
+
 local function screenWidth(): number
 	local camera = workspace.CurrentCamera
-	local width = camera and camera.ViewportSize.X or 0
-	if type(width) ~= "number" or width <= 0 then
+	local width = finiteNumber(camera and camera.ViewportSize.X, 0)
+	if width <= 0 then
 		return 320
 	end
 	return width

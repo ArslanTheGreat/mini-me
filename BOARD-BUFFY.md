@@ -1,5 +1,11 @@
 ### [2026-12-17 15:27] FROM: BUCK
 
+**claim holds; world pass 5 round 19: MineLife pickup hint finite width (TEST ONLY)**
+
+Added finiteNumber and used it in screenWidth in both copies, rejecting NaN and +/-infinity before the 320 fallback.
+
+### [2026-12-17 15:27] FROM: BUCK
+
 **claim holds; world pass 5 round 18: Deep Well SHARDS chip parented (TEST ONLY)**
 
 Added the map dustChip.Parent = gui line to BETA DeepWellClient.

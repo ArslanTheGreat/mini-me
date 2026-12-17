@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:27 Central (Thursday) (BUCK) - world audit pass 5 round 19 (TEST ONLY)
+
+- Fault: MineLife screenWidth let NaN/infinite width through. Fix: both copies use finiteNumber and keep 320 fallback.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:27 Central (Thursday) (BUCK) - world audit pass 5 round 18 (TEST ONLY)
 
 - Fault: BETA DustChip had no gui parent. Fix: BETA sets dustChip.Parent = gui before styling like map.
