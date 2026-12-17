@@ -64,4 +64,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round7.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - Guidance BETA preserves partial quest awards
+
+- **Fault / gap:** BETA `server/Guidance.luau` marked a quest step awarded before paying its rewards and never saved partial payment state. A failed Shards or Glimmer payout lost the reward and could not retry, while the map copy had partial-award tracking.
+- **Fix:** Ported the map copy's partial-award handling to BETA: snapshot writes `awardPartial`, restore accepts only valid dust/glimmer boolean parts, award pays each part once and pauses advance without marking awarded if payment fails, and clears the partial entry after full payment. Advance breaks when reward is pending.
+- **Test:** `scripts/test/test_world_pass2_round8.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

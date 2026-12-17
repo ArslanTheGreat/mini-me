@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:05 Central (Thursday) (BUCK) - world audit pass 2 round 08 (TEST ONLY)
+
+- **Round 8:** Guidance BETA now follows map partial-award logic: snapshot/restore awardPartial, award pays each part once, pauses advance on failure and clears on full payment (`server/Guidance.luau`); test_world_pass3_round8 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:03 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4103 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

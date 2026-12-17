@@ -1,3 +1,9 @@
+### [2026-12-17 14:05] FROM: BUCK
+
+**claim holds; world pass 3 round 08: Guidance BETA preserves partial quest awards (TEST ONLY)**
+
+Ported Guidance awardPartial snapshot/restore and retry-safe award/advance from map to BETA so failed Shards or Glimmer payouts are remembered and retried without double pay. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:03] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4103 (TEST ONLY)**

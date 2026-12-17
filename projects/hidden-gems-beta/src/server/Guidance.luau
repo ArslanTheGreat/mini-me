@@ -200,6 +200,14 @@ local function snapshot(s): any
 			awarded[index] = true
 		end
 	end
+	local awardPartial = {}
+	if type(s.awardPartial) == "table" then
+		for index, part in pairs(s.awardPartial) do
+			if type(part) == "table" and (part.dust == true or part.glimmer == true) then
+				awardPartial[index] = { dust = part.dust == true, glimmer = part.glimmer == true }
+			end
+		end
+	end
 	local daily = {}
 	for index, slot in ipairs(s.daily) do
 		daily[index] = { win = slot.win, have = slot.have, paid = slot.paid }
@@ -221,6 +229,7 @@ local function snapshot(s): any
 		lastDust = s.lastDust,
 		daily = daily,
 		sweepTier = s.sweepTier,
+		awardPartial = awardPartial,
 	}
 end
 
@@ -239,6 +248,15 @@ local function restore(player: Player, saved: any): any
 	end
 	s.step = math.clamp(math.floor(finiteNumber(saved.step, 1)), 1, #STEPS + 1)
 	s.accepted = saved.accepted == true
+	if type(saved.awardPartial) == "table" then
+		s.awardPartial = {}
+		for index, part in pairs(saved.awardPartial) do
+			local i = tonumber(index)
+			if i and type(part) == "table" and (part.dust == true or part.glimmer == true) then
+				s.awardPartial[i] = { dust = part.dust == true, glimmer = part.glimmer == true }
+			end
+		end
+	end
 	if type(saved.awarded) == "table" then
 		for index, done in pairs(saved.awarded) do
 			local i = tonumber(index)
@@ -570,26 +588,77 @@ local function reportLine(player: Player): string
 end
 
 -- ---------------------------------------------------------------- advancing
-local function award(player: Player, s, index: number)
+local function award(player: Player, s, index: number): boolean
 	local step = STEPS[index]
 	if s.awarded[index] then
-		return
+		return true
 	end
-	s.awarded[index] = true
+	-- Pass 6 round 14: pay the rewards before marking the step awarded. A refused reward leaves the
+	-- step unpaid and advance stops so the next event retries it; paid parts are remembered so a
+	-- retry after a half-paid step never pays the same part twice.
+	local partial = type(s.awardPartial) == "table" and type(s.awardPartial[index]) == "table" and s.awardPartial[index] or {}
+	local allPaid = true
 	local well = deepWell()
-	if well and (step.reward or 0) > 0 then
-		local total = well.addDust(player, step.reward)
-		s.lastDust = player:GetAttribute(DUST_ATTR) or s.lastDust
-		print(string.format("[Guide] %s step %d %s paid %d Shards, Shards now %d", player.Name, index, step.key, step.reward, total))
-	end
-	if step.glimmer then
-		local ok, Wallet = pcall(function()
-			return require(script.Parent:WaitForChild("Wallet"))
-		end)
-		if ok and Wallet then
-			Wallet.add(player, "glimmer", step.glimmer, "guide step " .. tostring(index))
+	if (step.reward or 0) > 0 and not partial.dust then
+		if not well then
+			-- Pass 7 round 6: no DeepWell means the Shards reward is still owed, so the step stays unpaid.
+			allPaid = false
+			print(string.format("[Guide] %s step %d %s has no DeepWell for its Shards reward, will retry", player.Name, index, step.key))
+		else
+			local beforeDust = tonumber(player:GetAttribute(DUST_ATTR)) or s.lastDust or 0
+			local ok, total = pcall(function()
+				return well.addDust(player, step.reward)
+			end)
+			if ok and type(total) == "number" and total > beforeDust then
+				partial.dust = true
+				s.lastDust = player:GetAttribute(DUST_ATTR) or total
+				print(string.format("[Guide] %s step %d %s paid %d Shards, Shards now %d", player.Name, index, step.key, step.reward, total))
+			else
+				allPaid = false
+				print(string.format("[Guide] %s step %d %s Shards reward failed, will retry", player.Name, index, step.key))
+			end
 		end
 	end
+	if step.glimmer then
+		if not partial.glimmer then
+			local ok, Wallet = pcall(function()
+				return require(script.Parent:WaitForChild("Wallet"))
+			end)
+			if ok and Wallet then
+				local wok, result = pcall(function()
+					return Wallet.add(player, "glimmer", step.glimmer, "guide step " .. tostring(index))
+				end)
+				if wok and result ~= false and result ~= nil then
+					partial.glimmer = true
+				else
+					allPaid = false
+					print(string.format("[Guide] %s step %d %s Glimmer reward failed, will retry", player.Name, index, step.key))
+				end
+			else
+				-- Pass 7 round 7: a missing or unloadable Wallet leaves the Glimmer reward owed.
+				allPaid = false
+				print(string.format("[Guide] %s step %d %s has no Wallet for its Glimmer reward, will retry", player.Name, index, step.key))
+			end
+		end
+	end
+	if not allPaid then
+		if next(partial) then
+			if type(s.awardPartial) ~= "table" then
+				s.awardPartial = {}
+			end
+			s.awardPartial[index] = partial
+			stash(player, s, true)
+		end
+		return false
+	end
+	if type(s.awardPartial) == "table" then
+		s.awardPartial[index] = nil
+		if next(s.awardPartial) == nil then
+			s.awardPartial = nil
+		end
+	end
+	s.awarded[index] = true
+	return true
 end
 
 local function advance(player: Player)
@@ -606,7 +675,10 @@ local function advance(player: Player)
 		if not s.accepted then
 			break
 		end
-		award(player, s, s.step)
+		if not award(player, s, s.step) then
+			print("[Guide] " .. player.Name .. " reward pending for step " .. tostring(s.step) .. " " .. step.key .. ", advance paused")
+			break
+		end
 		print("[Guide] " .. player.Name .. " finished step " .. s.step .. " " .. step.key .. " | " .. reportLine(player))
 		s.step += 1
 		moved = true
