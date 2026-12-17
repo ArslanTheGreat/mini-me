@@ -465,7 +465,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- PASS 315: a rig that is moved by a CFrame write can read zero velocity while the body travels. If the
 	-- move vector is real, the Humanoid's own walk speed is the travel speed, so the lean still follows it.
 	if not teleported and speed < 0.5 and move.Magnitude > 0.1 then
-		speed = humanoid.WalkSpeed
+		local ws = tonumber(humanoid.WalkSpeed) or 0; if ws ~= ws or math.abs(ws) == math.huge or ws <= 0 then ws = MovePose.WALK_SPEED end; speed = ws
 	end
 	-- PASS 179: the sprint state is the GEAR, not "faster than a walk". At 19 studs a second the owner still
 	-- sees a run, so the sprint amount may not start until the body is at SPRINT_GEAR.
@@ -490,7 +490,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- The velocity is the body's real speed and does not stumble, and the run starts above the walk's own top.
 	local bodySpeed = (vel * Vector3.new(1, 0, 1)).Magnitude; if bodySpeed ~= bodySpeed or bodySpeed == math.huge then bodySpeed = 0 end
 	if not teleported and bodySpeed < 0.5 and move.Magnitude > 0.1 then
-		bodySpeed = math.max(speed, humanoid.WalkSpeed)
+		local ws2 = tonumber(humanoid.WalkSpeed) or 0; if ws2 ~= ws2 or math.abs(ws2) == math.huge or ws2 <= 0 then ws2 = MovePose.WALK_SPEED end; if speed ~= speed or math.abs(speed) == math.huge then speed = ws2 end; bodySpeed = math.max(speed, ws2)
 	end
 	runner.bodySpeed = bodySpeed
 	-- PASS 189: THE STATE READS THE RAW HORIZONTAL SPEED. Pass 188 smoothed it and the result was inverted in

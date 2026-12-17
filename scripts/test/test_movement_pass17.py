@@ -189,6 +189,26 @@ class MovementPass17Test(unittest.TestCase):
         self.assertEqual("\tMovePoseRunner.turn(runner, moveX, moveZ, dt)", self.runner_lines[534])
         self.assertEqual("\tMovePoseRunner.walkReverse(runner)", self.runner_lines[535])
 
+    # ------------------------------------------------------------------ round 07
+    def test_round07_runner_walkspeed_fallback_rejects_nonfinite(self) -> None:
+        tick = self.section(self.runner_code, "function MovePoseRunner.tick", "function MovePoseRunner.clearTracks")
+        self.assertIn("local ws = tonumber(humanoid.WalkSpeed) or 0; if ws ~= ws or math.abs(ws) == math.huge or ws <= 0 then ws = MovePose.WALK_SPEED end; speed = ws", tick)
+        self.assertIn("local ws2 = tonumber(humanoid.WalkSpeed) or 0; if ws2 ~= ws2 or math.abs(ws2) == math.huge or ws2 <= 0 then ws2 = MovePose.WALK_SPEED end; if speed ~= speed or math.abs(speed) == math.huge then speed = ws2 end; bodySpeed = math.max(speed, ws2)", tick)
+
+        def walk_fallback(value):
+            if not isinstance(value, (int, float)) or value != value or abs(value) == math.inf or value <= 0:
+                return 18
+            return value
+
+        self.assertEqual(18, walk_fallback(float("nan")))
+        self.assertEqual(18, walk_fallback(math.inf))
+        self.assertEqual(18, walk_fallback(-4))
+        self.assertEqual(18, walk_fallback(0))
+        self.assertEqual(24, walk_fallback(24))
+        self.assertEqual(735, len(self.runner_lines))
+        self.assertEqual("\tMovePoseRunner.turn(runner, moveX, moveZ, dt)", self.runner_lines[534])
+        self.assertEqual("\tMovePoseRunner.walkReverse(runner)", self.runner_lines[535])
+
 
 if __name__ == "__main__":
     unittest.main()

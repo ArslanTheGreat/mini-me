@@ -109,3 +109,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 06 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; runner 735 lines and pins kept.
 **New problems:** None new; WalkSpeed fallback is round 07.
 
+### Round 07 - MovePoseRunner WalkSpeed fallback rejects non-finite values (fix)
+**Roasted:** `MovePoseRunner.tick` fell back to `humanoid.WalkSpeed` when speed or body speed read low on a moving body. A NaN or infinite WalkSpeed then made `speed` NaN or infinite, made the clip state random and published a bad clip speed; a zero or negative WalkSpeed also became the fallback. The pass 17 round 07 test failed first on the old two lines.
+**Fixed:** Edited both WalkSpeed fallback lines in `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` in place without adding lines: each reads a numeric finite positive `WalkSpeed`, else `MovePose.WALK_SPEED` (18), and the body-speed block also guards a non-finite `speed` before `math.max`. Runner stays 735 lines with pins 193/194 and 535/536.
+**Verified:** TEST ONLY. Pass 17 round 07 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; runner 735 lines and pins kept.
+**New problems:** None new; step-lift raycast guards are round 08.
+
