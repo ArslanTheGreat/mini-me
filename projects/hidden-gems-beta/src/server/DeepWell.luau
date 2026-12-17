@@ -513,7 +513,7 @@ local function spawnGirls()
 	local folder = Instance.new("Folder")
 	folder.Name = "DeepWellGirls"
 	folder.Parent = workspace
-	local spots = { miner = Vector3.new(-9, 0, 7), fighter = Vector3.new(9, 0, 7) }
+	local spots = { miner = Vector3.new(-13, 0, 11), fighter = Vector3.new(13, 0, 11) }
 	for _, girl in ipairs(DeepWell.GIRLS) do
 		local model = buildGirl(girl)
 		if not model then

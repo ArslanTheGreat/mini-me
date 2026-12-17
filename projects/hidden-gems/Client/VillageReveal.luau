@@ -217,6 +217,7 @@ local function coreCount(): number
 end
 
 local function show(text: string)
+	if type(text) ~= "string" then return end
 	local tierText, gradeText = string.match(text, "Tier (%d+) core %((%w+)%)")
 	local tier = tierText and tonumber(tierText) or 1
 	local tierColor = TIER_COLORS[math.clamp(tier, 1, #TIER_COLORS)]
