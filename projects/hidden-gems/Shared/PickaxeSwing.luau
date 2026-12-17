@@ -239,6 +239,12 @@ local function measure(character, state, label: string)
 	if not handle or not hand or not handle:IsA("BasePart") or not hand:IsA("BasePart") then
 		return
 	end
+	-- Pass 22 round 3: a non-finite Handle Size must not write NaN proof attributes.
+	local size = (handle :: BasePart).Size
+	if size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z
+		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		return
+	end
 	-- Pass 156 measured the mesh: head at -X, butt at +X. The proof reads the head end at -X.
 	local headEnd = (handle :: BasePart).CFrame * Vector3.new(-(handle :: BasePart).Size.X * 0.5, 0, 0)
 	character:SetAttribute("HG_Handle" .. label, (handle :: BasePart).CFrame.Position)

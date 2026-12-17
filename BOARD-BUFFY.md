@@ -1,5 +1,11 @@
 ### [2026-12-17 23:57] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 22 round 3: PickaxeSwing.measure ignores a non-finite Handle Size (TEST ONLY)**
+
+PickaxeSwing.measure skips proof attributes on a NaN or infinite Handle Size; BETA and map copies synced; TEST ONLY.
+
+### [2026-12-17 23:57] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 22 round 2: Pickaxe.fit sanitizes a non-finite fallback Head Size (TEST ONLY)**
 
 Pickaxe.fit keeps HeadSpanStuds finite when the fallback Head part has a NaN, infinite or zero Size; BETA and map copies synced; TEST ONLY.
