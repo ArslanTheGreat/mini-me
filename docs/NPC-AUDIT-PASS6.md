@@ -67,4 +67,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round10.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - fallback ring adds 12.5 spots
+
+- **Fault / gap:** findSpot stopped at a 10 stud ring, so a crowded doorway or corner had no farther clear fallback. Fix: the ring adds eight 12.5 stud axis and diagonal spots after the 10 stud spots.
+- **Test:** `scripts/test/test_npc_pass6_round11.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

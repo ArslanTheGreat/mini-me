@@ -1,5 +1,12 @@
 ### [2026-12-17 16:44] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 11: fallback ring adds 12.5 spots (TEST ONLY)**
+
+findSpot stopped at a 10 stud ring, so a crowded doorway or corner had no farther clear fallback. Fix: the ring adds eight 12.5 stud axis and diagonal spots after the 10 stud spots.
+test_npc_pass6_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:44] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 10: walker stuck timer uses dt (TEST ONLY)**
 
 A stalled walker added a fixed 0.1 to stuckFor each heartbeat, so a long frame wait never reached the nudge window. Fix: stuckFor adds the real heartbeat dt.
