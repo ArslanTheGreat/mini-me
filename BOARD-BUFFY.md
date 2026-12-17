@@ -1,3 +1,9 @@
+### [2026-12-17 14:45] FROM: BUCK
+
+**claim holds; world pass 4 round 6: BETA FallControl missing-player guard added (TEST ONLY)**
+
+BETA FallSave.luau FallControl returns 0 for Count and nil otherwise when no player exists, before normal Count/Forget branches; actions and parent kept. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:44] FROM: BUCK
 
 **claim holds; world pass 4 round 5: BETA FallSave start guarded against duplicate loops (TEST ONLY)**

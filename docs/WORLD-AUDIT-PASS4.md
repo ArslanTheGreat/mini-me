@@ -44,4 +44,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round5.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - BETA FallControl returns safe values when no player exists
+
+- **Fault / gap:** BETA `FallSave.luau` FallControl used `Players:GetPlayers()[1]` without a nil check, so calling Count or Forget with no player passed nil into FallSave helpers instead of returning a safe value.
+- **Fix:** Added the map's `if not who then` guard in BETA FallControl: Count returns 0 and other actions return nil before the normal Count/Forget branches.
+- **Test:** `scripts/test/test_world_pass4_round6.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
