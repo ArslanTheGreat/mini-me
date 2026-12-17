@@ -611,6 +611,17 @@ local function impactFrameFlash()
 	end
 	table.insert(impactTimes, clockNow)
 	local seconds = Juice.linger("impactFrameSeconds", 0.06)
+	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
+	local stage = tonumber(rawStage) or 1
+	if stage ~= stage or stage == math.huge or stage == -math.huge then
+		stage = 1
+	end
+	stage = math.clamp(math.floor(stage), 1, 3)
+	local feel = Juice.stageFeel(stage)
+	local swing = Juice.swingFeel(stage)
+	local frameHold = math.clamp(finiteNumber(swing and swing.frameHold, 1), 0.75, 1.35)
+	seconds = seconds * frameHold
+	local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)
 	state.impactToken += 1
 	local token = state.impactToken
 	impactFrame.Visible = true
@@ -619,14 +630,6 @@ local function impactFrameFlash()
 	impactTint.Contrast = CONFIG.impactFrameContrast
 	impactTint.Saturation = CONFIG.impactFrameSaturation
 	impactTint.Enabled = true
-	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
-	local stage = tonumber(rawStage) or 1
-	if stage ~= stage or stage == math.huge or stage == -math.huge then
-		stage = 1
-	end
-	stage = math.clamp(math.floor(stage), 1, 3)
-	local feel = Juice.stageFeel(stage)
-	local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)
 	impactTint.Brightness = math.clamp(impactTint.Brightness * scale, 0, 0.6)
 	impactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)
 	impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)
@@ -634,7 +637,7 @@ local function impactFrameFlash()
 	if Juice.on("impactBar") then
 		local barWidth = math.clamp(finiteNumber(feel and feel.barWidth, finiteNumber(CONFIG.impactBarWidth, 0.72)), 0.2, 0.95)
 		local barHeight = math.clamp(finiteNumber(CONFIG.impactBarHeight, 0.012), 0.004, 0.05)
-		local barSeconds = Juice.linger("impactBarSeconds", 0.14)
+		local barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold
 		impactBar.Position = UDim2.fromScale(0.5, 0.5)
 		impactBar.Size = UDim2.new(barWidth * scale, 0, barHeight, 0)
 		impactBar.BackgroundColor3 = if typeof(CONFIG.impactBarColour) == "Color3" then CONFIG.impactBarColour else Color3.fromRGB(255, 238, 196)
