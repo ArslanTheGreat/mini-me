@@ -1282,6 +1282,10 @@ end
 local function releaseTool()
 	state.shakeToken += 1
 	state.impactToken += 1
+	if state.barTween then
+		state.barTween:Cancel()
+		state.barTween = nil
+	end
 	state.nextSlash = 0
 	table.clear(impactTimes)
 	state.hitHeat = 0
@@ -1289,8 +1293,12 @@ local function releaseTool()
 	state.lastHitClock = nil
 	impactFrame.Visible = false
 	impactFrame.BackgroundTransparency = 1
+	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
 	impactBar.Visible = false
 	impactBar.BackgroundTransparency = 1
+	impactBar.Size = UDim2.new(0, 0, 0, 0)
+	impactBar.Position = UDim2.fromScale(0.5, 0.5)
+	impactBar.BackgroundColor3 = Color3.fromRGB(255, 238, 196)
 	impactTint.Enabled = false
 	state.tool = nil
 end

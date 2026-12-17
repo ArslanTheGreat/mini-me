@@ -129,3 +129,10 @@
 - Fix: After state clears, reset now clears attributes on the current character and each pickaxe tool in it, keeping all pass 7 attributes and attach fields in the guard.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round18.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 19: Unequip bar cleanup
+
+- Fault: Unequipping mid-hit cancelled the hit window but left the impact bar tween running and the bar and frame colours stale.
+- Fix: Cancel and clear state.barTween in releaseTool, reset the bar size, position and colour, and reset the impact frame colour; keep the pass 6 round 18 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round19.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

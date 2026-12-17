@@ -13202,5 +13202,5 @@ Pickaxe feel pass 6 round 20/20: Pass 6 close-out. Set FEEL_PASS 6 in PickaxeCar
 <!-- pickaxe-feel-pass6:end -->
 
 <!-- pickaxe-feel-pass7:start -->
-Pickaxe feel pass 7 round 18/20: Respawn carry cleanup. After state clears, reset now clears attributes on the current character and each pickaxe tool in it, keeping all pass 7 attributes and attach fields in the guard. Focused test test_pickaxe_feel_pass7_round18.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 7 round 19/20: Unequip bar cleanup. Cancel and clear state.barTween in releaseTool, reset the bar size, position and colour, and reset the impact frame colour; keep the pass 6 round 18 pins. Focused test test_pickaxe_feel_pass7_round19.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass7:end -->
