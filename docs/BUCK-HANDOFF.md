@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:48 Central (Thursday) (BUCK) - world audit pass 4 round 8 (TEST ONLY)
+
+- **Round 8:** BETA `src/client/UndergroundLight.luau` activePreset storage/clear and clock hold added matching map; test_world_pass4_round8 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:47 Central (Thursday) (BUCK) - world audit pass 4 round 7 (TEST ONLY)
 
 - **Round 7:** BETA `src/client/UndergroundLight.luau` leave now rejects NaN/infinite HG_Hour before ClockTime restore; test_world_pass4_round7 failed first then 2 OK.

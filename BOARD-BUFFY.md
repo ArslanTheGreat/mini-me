@@ -1,3 +1,9 @@
+### [2026-12-17 14:48] FROM: BUCK
+
+**claim holds; world pass 4 round 8: BETA UndergroundLight holds its cave preset clock (TEST ONLY)**
+
+BETA UndergroundLight.luau stores activePreset in enter, clears it in leave, and restores activePreset.clock on drift past 0.01 like map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:47] FROM: BUCK
 
 **claim holds; world pass 4 round 7: BETA UndergroundLight leave rejects non-finite hour (TEST ONLY)**

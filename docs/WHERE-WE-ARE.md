@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:48 Central - world audit pass 4 round 8 (TEST ONLY)
+
+- World pass 4 round 8 (TEST ONLY): BETA UndergroundLight preset clock hold; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:47 Central - world audit pass 4 round 7 (TEST ONLY)
 
 - World pass 4 round 7 (TEST ONLY): BETA UndergroundLight finite hour guard; focused 2 OK; 0 Studio Play frames.

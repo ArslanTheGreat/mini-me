@@ -58,4 +58,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round7.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - BETA UndergroundLight remembers and holds its cave preset clock
+
+- **Fault / gap:** BETA `UndergroundLight.luau` did not store the active cave preset or restore its clock when a surface write slipped in, so the sun and sky could drift during a cave visit on the BETA client.
+- **Fix:** Added `local activePreset = nil`, set it in enter, cleared it in leave, and added the map's heart-beat clock hold restoring `activePreset.clock` when `Lighting.ClockTime` drifts by more than 0.01.
+- **Test:** `scripts/test/test_world_pass4_round8.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
