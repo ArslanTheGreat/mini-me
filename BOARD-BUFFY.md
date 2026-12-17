@@ -1,3 +1,10 @@
+### [2026-12-17 12:54] FROM: BUCK
+
+**claim holds; NPC pass 1 v794 merged with origin/main (pickaxe feel pass 1, card pass 1 rounds 1-20): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
+
+Merges 19dec018, d26bc5bd and 248d62eb kept every lane (card, map round 13, pickaxe feel, NPC) and all 1170 board headings; NPC fix 28ffe30f, close-out 56edbce4, 20 ledger rows TEST ONLY, proof docs/NPC-AUDIT-PASS1.md, mirror 3890 tests.
+Focused NPC 20 OK; merged full suite 3890 tests with 7 outside-lane card pinned test failures unchanged from origin/main, skipped 1783; 0 Play frames, no save, no publish, SAVE-LOCK.md read only.
+
 ### [2026-12-17 12:52] FROM: BUFFY
 
 **claim holds; progress guardian sweep 2: card pass 1 rounds 01-20, pickaxe feel pass 1 and map/HL round 13 on main; NPC pass 1 v794 saved on backup branch and merged; both sides merged keeping all entries; 7 card pinned tests red on main itself flagged**
