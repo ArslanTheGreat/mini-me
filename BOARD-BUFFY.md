@@ -4,6 +4,62 @@
 
 Both DeepWellClient copies guard viewportW with finiteNumber 320; BETA viewportH guards with finiteNumber 720; map keeps no viewportH. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:41] FROM: BUCK
+
+**claim holds; card pass 6 round 16: billboard redraw signature covers art fields (TEST ONLY)**
+
+Fault/gap: the billboard redraw signature covered name, rarity, zone, met, bond and art id but not family, role, crest, style, ability, level or drawn colours, so a change to those left the old face on screen. Fix: append those fields to sig before the sig comparison; pinned initial signature lines and single CardArt.draw call kept. No Boofy read-only file touched.
+test_card_pass6_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
+**claim holds; card pass 6 round 15: reveal name size on narrow phones (TEST ONLY)**
+
+Fault/gap: the reveal title stayed at 26 px on every phone, so a long name on a narrow screen shrank to fewer characters. Fix: before showing, read camera width with 320 fallback and NaN guard, then set cinemaName.TextSize 20 under 300, 23 under 360, else 26; wrap, truncation and pinned declaration 26 kept. No Boofy read-only file touched.
+test_card_pass6_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
+**claim holds; card pass 6 round 14: card frame top bevel line (TEST ONLY)**
+
+Fault/gap: the 2 px stone frame had inner hairlines on the foot and right side but no top bevel line, so the top frame edge read flat. Fix: static Frame top at x 2 y 2, 92 x 1, FRAME_RIM at 0.7 transparency z2 after Frame side; one frame shape and neutral stone colour kept. No Boofy read-only file touched.
+test_card_pass6_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
+**claim holds; card pass 6 round 13: blank heritage skipped on tap page (TEST ONLY)**
+
+Fault/gap: a heritage value of spaces only passed the non-empty check and drew an empty Heritage rule and label. Fix: after cleaning, if heritageText has no non-space character return page before the rule; pinned heritage guard, clean and trim label kept. No Boofy read-only file touched.
+test_card_pass6_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
+**claim holds; card pass 6 round 12: reveal chip width clamp on narrow phones (TEST ONLY)**
+
+Fault/gap: the reveal chip had a fixed 220 px width, so on a phone under 248 px wide its left edge went off screen. Fix: on announce, measure camera width with 320 fallback and set chip width clamp 140..220 at width - 28; pinned declaration size and 42 px height kept. No Boofy read-only file touched.
+test_card_pass6_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
+**claim holds; card pass 6 round 11: reveal blank name fallback (TEST ONLY)**
+
+Fault/gap: a girl with a missing or space-only name opened the reveal with an empty title line. Fix: when cleaned revealName has no non-space character, cinemaName falls back to the upper-cased girl id; pass 5 clean and upper lines kept before the fallback. No Boofy read-only file touched.
+test_card_pass6_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
+**claim holds; card pass 6 round 10: reveal Escape skip (TEST ONLY)**
+
+Fault/gap: the reveal could be skipped by tap or Space but not Escape, so keyboard players had no quick skip. Fix: add Escape to the skip condition beside Space; tap skip and 3 s auto end kept. No Boofy read-only file touched.
+test_card_pass6_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
+**claim holds; card pass 6 round 09: tier header end truncation (TEST ONLY)**
+
+Fault/gap: the collection tier header had a fixed 18 px height but no end truncation, so a long tier label or count could clip hard at narrow widths. Fix: head.TextTruncate = Enum.TextTruncate.AtEnd after head.Text before parent; header size, font, colour and rule kept. No Boofy read-only file touched.
+test_card_pass6_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:40] FROM: BUCK
 
 **claim holds; world pass 4 round 2: BETA DeepWellClient bounded findWait and early return (TEST ONLY)**

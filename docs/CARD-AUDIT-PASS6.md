@@ -60,4 +60,60 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round08.py` failed first, then passed; test_card_pass5_round16, test_card_pass3_round20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - tier header end truncation
+
+- **Fault / gap:** the collection tier header had fixed height and no end truncation, so a long tier label or count could clip hard on a narrow phone.
+- **Fix:** set `head.TextTruncate = Enum.TextTruncate.AtEnd` after the header text and before it is parented.
+- **Test:** `scripts/test/test_card_pass6_round09.py` failed first, then passed; test_card_pass1_round15, test_card_pass4_round08 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - reveal Escape skip
+
+- **Fault / gap:** the reveal skip accepted tap and Space but not Escape, so a keyboard player had no quick skip key.
+- **Fix:** added `or input.KeyCode == Enum.KeyCode.Escape` to the reveal skip condition beside Space.
+- **Test:** `scripts/test/test_card_pass6_round10.py` failed first, then passed; test_card_pass4_round11, test_card_pass5_round13 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - reveal blank name fallback
+
+- **Fault / gap:** a girl with a missing or space-only name opened the reveal with an empty title line over the card.
+- **Fix:** added a `string.find(revealName, "%S")` check after the pinned upper-case line; if the name has no visible character, `cinemaName.Text` falls back to the upper-cased girl id.
+- **Test:** `scripts/test/test_card_pass6_round11.py` failed first, then passed; test_card_pass5_round13, test_card_pass3_round09 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - reveal chip width clamp on narrow phones
+
+- **Fault / gap:** the reveal chip had a fixed 220 px width, so on a phone under 248 px wide its left edge sat off screen.
+- **Fix:** in `announceCard`, read camera width with a 320 fallback, guard NaN or under 1, and set `revealChip.Size` to width clamped between 140 and 220 at `viewW - 28`, height 42.
+- **Test:** `scripts/test/test_card_pass6_round12.py` failed first, then passed; test_card_pass3_round09, test_card_pass5_round14 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - blank heritage skipped on tap page
+
+- **Fault / gap:** a heritage value made only of spaces passed the non-empty test and drew an empty heritage rule and label.
+- **Fix:** after `heritageText` is cleaned, a `string.find(heritageText, "%S")` check returns the page early when no visible character remains.
+- **Test:** `scripts/test/test_card_pass6_round13.py` failed first, then passed; test_card_pass5_round09, test_card_pass1_round12 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - card frame top bevel line
+
+- **Fault / gap:** the stone frame had inner lines on the foot and right side but no top bevel line, so the top edge read flat.
+- **Fix:** added a static `Frame top` line at x 2, y 2, 92 x 1, `FRAME_RIM` at 0.7 transparency, z2, after `Frame side`.
+- **Test:** `scripts/test/test_card_pass6_round14.py` failed first, then passed; test_card_pass6_round02, test_card_pass1_round04 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - reveal name size on narrow phones
+
+- **Fault / gap:** the reveal title stayed at 26 px on every phone, so on narrow screens a long name fit fewer characters before truncation.
+- **Fix:** before showing the reveal, read camera width with a 320 fallback and NaN or under-1 guard, then set `cinemaName.TextSize` to 20 under 300 px, 23 under 360 px, else 26 px.
+- **Test:** `scripts/test/test_card_pass6_round15.py` failed first, then passed; test_card_pass3_round09, test_card_pass5_round18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - billboard redraw signature covers art fields
+
+- **Fault / gap:** the billboard redraw signature did not include family, role, crest, style, ability, level or drawn colours, so a change in those fields left the old card face on screen.
+- **Fix:** appended `family`, `role`, `crest`, `style`, `ability`, `level` and the colour fields to `sig` after the pinned lines and before the `sig ~= c.sig` check.
+- **Test:** `scripts/test/test_card_pass6_round16.py` failed first, then passed; test_card_pass3_round01, test_card_pass5_round12 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
