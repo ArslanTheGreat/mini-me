@@ -226,6 +226,10 @@ end
 -- A second pass for a respawn or a rebuilt map: safe to call any time. Parts already under the
 -- cap, gems and effects are left alone, so only new bright parts are counted.
 function MoodLight.refresh()
+	if workspace:GetAttribute(MoodLight.OFF_ATTRIBUTE) then
+		print("[MoodLight] refresh off: HG_MoodOff is set")
+		return { parts = 0, neon = 0, shiny = 0, lights = 0, errors = 0 }
+	end
 	return MoodLight.scan()
 end
 

@@ -11,7 +11,9 @@ class T(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             block = s[s.index("function MoodLight.refresh()"):]
-            block = block[:block.index("return MoodLight\nend") if "return MoodLight\nend" in block else block.index("return MoodLight")]
+            cut = block.find("\nend")
+            if cut != -1:
+                block = block[:cut + 4]
             self.assertIn("if workspace:GetAttribute(MoodLight.OFF_ATTRIBUTE) then", block, str(p))
             self.assertIn('print("[MoodLight] refresh off: HG_MoodOff is set")', block, str(p))
             self.assertIn("return { parts = 0, neon = 0, shiny = 0, lights = 0, errors = 0 }", block, str(p))

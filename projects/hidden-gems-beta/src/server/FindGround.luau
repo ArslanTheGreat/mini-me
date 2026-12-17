@@ -8,6 +8,25 @@ local Ground = {}
 local M = Enum.Material
 local IN = { x0 = 4310, x1 = 4390, y0 = -125, y1 = -88, z0 = 1095, z1 = 1195 }
 
+local overlapParams = OverlapParams.new()
+overlapParams.FilterType = Enum.RaycastFilterType.Exclude
+overlapParams.RespectCanCollide = true
+
+-- solid ground inside the band from `top` down `reach` under a point, ignoring our own folder
+local function solidGroundAt(at: Vector3, top: number, reach: number, ignore): boolean
+	overlapParams.FilterDescendantsInstances = ignore or {}
+	local parts = workspace:GetPartBoundsInBox(
+		CFrame.new(at.X, top - reach / 2, at.Z),
+		Vector3.new(2.5, reach, 2.5),
+		overlapParams)
+	for _, p in ipairs(parts) do
+		if p:IsA("BasePart") and p.CanCollide then
+			return true
+		end
+	end
+	return false
+end
+
 function Ground.start()
 	local old = workspace:FindFirstChild("HG_FindGround")
 	if old then
@@ -58,8 +77,7 @@ function Ground.start()
 	-- measure: is there ground within one stud under each plinth?
 	local grounded = 0
 	for _, plinth in ipairs(plinths) do
-		local hit = workspace:Raycast(plinth.Position + Vector3.new(0, 1, 0), Vector3.new(0, -3, 0))
-		if hit and hit.Distance <= 1.0 then
+		if solidGroundAt(plinth.Position, plinth.Position.Y + 1.1, 1.2, { folder }) then
 			grounded += 1
 		end
 	end
@@ -75,8 +93,8 @@ function Ground.start()
 		end
 	end
 	if seam then
-		local hit = workspace:Raycast(seam.Position + Vector3.new(0, 1, 0), Vector3.new(0, -12, 0))
-		if not hit or hit.Distance > 6 then
+		local groundedBelow = solidGroundAt(seam.Position, seam.Position.Y + 1, 6, { folder })
+		if not groundedBelow then
 			local ledge = Instance.new("Part")
 			ledge.Name = "Seam ledge"
 			ledge.Anchored = true
@@ -89,11 +107,11 @@ function Ground.start()
 			ledge.Material = M.Slate
 			ledge.Parent = folder
 			print(string.format("[Ground] no floor under the timber seam, so a ledge was added at y %.1f", ledge.Position.Y))
-			hit = workspace:Raycast(seam.Position + Vector3.new(0, 1, 0), Vector3.new(0, -12, 0))
+			groundedBelow = solidGroundAt(seam.Position, seam.Position.Y + 1, 7.2, {})
 		end
 		print(string.format("[Ground] under the timber seam (%.0f, %.0f, %.0f) the floor is %s",
 			seam.Position.X, seam.Position.Y, seam.Position.Z,
-			hit and string.format("%s at y %.1f", hit.Instance.Name, hit.Position.Y) or "still nothing"))
+			groundedBelow and "solid ground within reach" or "still nothing"))
 	end
 	_ = IN
 end

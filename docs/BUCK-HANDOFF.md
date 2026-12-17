@@ -1,3 +1,28 @@
+## Update 2026-12-17 17:29 Central (Thursday) (BUCK) - world audit pass 7 round 18 (TEST ONLY)
+
+- MoodLight.refresh now honors HG_MoodOff like start, printing and returning zero counts before scan; both copies stay byte-identical.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:28 Central (Thursday) (BUCK) - world audit pass 7 round 17 (TEST ONLY)
+
+- TreeDepthClient now tracks lastRoot and clears lastPos on root change or missing root so respawn jumps do not count as a walk; leaf pool and sound pins kept.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:28 Central (Thursday) (BUCK) - world audit pass 7 round 16 (TEST ONLY)
+
+- UltimateCinema.play now replaces NaN, infinite, non-positive or over-20 second durations with Cinema.SECONDS while keeping the pinned duration line and watchdog.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:27 Central (Thursday) (BUCK) - world audit pass 7 round 15 (TEST ONLY)
+
+- SeamFloor.floorParams now sets IgnoreWater = true in both copies so water cannot read as the seam floor; pinned ray and geometry lines kept.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:26 Central (Thursday) (BUCK) - world audit pass 7 round 14 (TEST ONLY)
+
+- FindGround now uses a folder-excluded collision overlap helper solidGroundAt for plinth grounding and the seam ledge decision, matching FallSave's rule that rays lie about CanQuery=false floors.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:25 Central (Thursday) (BUCK) - world audit pass 7 round 13 (TEST ONLY)
 
 - BETA TravelDoors now refuses travel before TeleportAsync when Save.save fails or returns false, matching the map Top save-first rule; Save.save still runs before attempt.

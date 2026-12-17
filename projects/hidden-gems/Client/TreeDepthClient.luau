@@ -173,6 +173,7 @@ rustle.Parent = rustleHost
 local clock = 0
 local acc = 0
 local lastPos = nil
+local lastRoot = nil
 
 local function tick(dt)
 	clock += dt
@@ -180,7 +181,13 @@ local function tick(dt)
 	local char = player.Character
 	local root = char and char:FindFirstChild("HumanoidRootPart")
 	if not cam or not root then
+		lastPos = nil
+		lastRoot = nil
 		return
+	end
+	if lastRoot ~= root then
+		lastRoot = root
+		lastPos = nil
 	end
 	local camPos = cam.CFrame.Position
 	prune()

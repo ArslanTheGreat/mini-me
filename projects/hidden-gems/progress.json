@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "World audit pass 7: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites. R2: FindGround rock lips and seam ledge now have CanTouch=false in both copies. R3: FloorPatch ground checks now fall back to a collision overlap for CanQuery=false floors in both copies. R4: FallSave now ignores non-finite root positions before they poison the ground net in both copies. R5: HoleGrid walkOnly no longer locks started=true and blocks a later real fill. R6: RushHud countdown now rejects NaN/infinite Rush_Left and clamps whole seconds. R7: QualityClient LOW now leaves originally disabled lights off instead of enabling alternate ones. R8: QualityClient settings panel now rebinds its camera link and resizes after CurrentCamera swaps. R9: VillageReveal now has one card-open listener connected at load instead of leaking one per reveal. R10: GuidePanel now ignores non-finite or unknown floor values from attributes, keeping page valid. R11: TalkBox now closes when EdgeMenu or the guidebook, Gemkin or settings frame is open. R12: TravelDoors arrival and frame ground rays now respect collision and ignore water in every copy. R13: BETA TravelDoors now stops before teleport if the profile save fails, matching map Top."
+      "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites. R2: FindGround rock lips and seam ledge now have CanTouch=false in both copies. R3: FloorPatch ground checks now fall back to a collision overlap for CanQuery=false floors in both copies. R4: FallSave now ignores non-finite root positions before they poison the ground net in both copies. R5: HoleGrid walkOnly no longer locks started=true and blocks a later real fill. R6: RushHud countdown now rejects NaN/infinite Rush_Left and clamps whole seconds. R7: QualityClient LOW now leaves originally disabled lights off instead of enabling alternate ones. R8: QualityClient settings panel now rebinds its camera link and resizes after CurrentCamera swaps. R9: VillageReveal now has one card-open listener connected at load instead of leaking one per reveal. R10: GuidePanel now ignores non-finite or unknown floor values from attributes, keeping page valid. R11: TalkBox now closes when EdgeMenu or the guidebook, Gemkin or settings frame is open. R12: TravelDoors arrival and frame ground rays now respect collision and ignore water in every copy. R13: BETA TravelDoors now stops before teleport if the profile save fails, matching map Top. R14: FindGround now checks plinth and seam ground with collision overlap, seeing CanQuery=false floors and excluding its own folder. R15: SeamFloor ground and stand rays now ignore water in both copies. R16: UltimateCinema now replaces bad hit durations with the 3.5 s contract before any camera move. R17: TreeDepthClient no longer counts a respawn jump as walking under a tree. R18: MoodLight.refresh now leaves the map alone when HG_MoodOff is set."
     },
     {
       "title": "Card look pass 11: 20 fresh rounds for wider card depth, binder mounts, detail finish and safe ids (TEST ONLY)",
@@ -1123,7 +1123,7 @@
   ],
   "checks": [
     "Card look pass 11 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass11_roundN tests failed first then passed; focused card suite 339 OK (skipped=34); full suite Ran 4598 tests OK (skipped=1871); BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4639 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4658 Python tests mirrored.",
     "Pickaxe audit pass 19 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 743 tests OK (skipped=223); full suite Ran 4577 tests, OK (skipped=1871); proof_ledger check, queue_check and maintain check pass with mirror 4577; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 10 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass10_roundN tests failed first then passed; focused card suite OK (skipped=31); full discovery count 4576; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
     "Card look pass 2 repo checks (TEST ONLY, 0 Studio Play frames): test_card_look_pass2.py 12 OK; test_card*.py 315 OK (skipped=34); test_ui_contract.py 2 OK; BETA/map CardArt, GirlCardsClient and GirlCompanions byte-identical; proof_ledger.py --check and queue_check clean; maintain mirror synced to the full-suite count.",
@@ -1371,7 +1371,12 @@
     "Focused test_world_pass7_round10 and active GuidePanel pin passed.",
     "Focused test_world_pass7_round11 and active TalkBox pin passed.",
     "Focused test_world_pass7_round12 and active TravelDoors pins passed.",
-    "Focused test_world_pass7_round13 and active TravelDoors pin passed."
+    "Focused test_world_pass7_round13 and active TravelDoors pin passed.",
+    "Focused test_world_pass7_round14 and R2 regression passed.",
+    "Focused test_world_pass7_round15 and active SeamFloor pins passed.",
+    "Focused test_world_pass7_round16 and active UltimateCinema pins passed.",
+    "Focused test_world_pass7_round17 and active TreeDepth audit pins passed.",
+    "Focused test_world_pass7_round18 and active MoodLight pins passed."
   ],
   "not_proven": [
     "Card look pass 2 Studio Play picture is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every change is TEST ONLY, no save and no publish, and by Master's rule a pass with no picture is not closed on the Play side.",
@@ -3352,10 +3357,15 @@
     "Studio Play on TahaLaptop still owed for opening the guidebook through attributes on a phone; no Play frames in this pass.",
     "Studio Play on TahaLaptop still owed for opening guide/gemkin/settings while talking; no Play frames in this pass.",
     "Studio Play on TahaLaptop still owed for arriving through BETA and map doors in wet or non-colliding spots; no Play frames in this pass.",
-    "Studio Play on TahaLaptop still owed for a forced DataStore failure at a travel door; no Play frames in this pass."
+    "Studio Play on TahaLaptop still owed for a forced DataStore failure at a travel door; no Play frames in this pass.",
+    "Studio Play on TahaLaptop still owed for the find plinths and seam ledge on a live map; no Play frames in this pass.",
+    "Studio Play on TahaLaptop still owed for standing at the timber seam floor; no Play frames in this pass.",
+    "Studio Play on TahaLaptop still owed for a full ultimate cinematic and camera return; no Play frames in this pass.",
+    "Studio Play on TahaLaptop still owed for walking under trees after a respawn; no Play frames in this pass.",
+    "Studio Play on TahaLaptop still owed for turning on HG_MoodOff and refreshing after a respawn; no Play frames in this pass."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "4853cb63d805f65412968bbae0eadb87c88c7dc149d5e08f3fd5bd00a142f31f",
+  "content_hash": "b91dcdd0da599c5cd642c1c924ed65af14ffe9a1543c6ad401993e798818fcc9",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
@@ -3605,6 +3615,11 @@
     "GuidePanel openPanel now guards floor attributes to finite known Guidebook pages in both copies (TEST ONLY).",
     "TalkBox panelOpen now watches EdgeMenu and the HG_Guidebook/HG_Gemkin/HG_Settings frames so overlays close talk (TEST ONLY).",
     "TravelDoors.groundAt now respects collision and ignores water so arrival placement lands on real ground (TEST ONLY).",
-    "BETA TravelDoors now refuses travel when the profile save before teleport fails instead of leaving unsaved (TEST ONLY)."
+    "BETA TravelDoors now refuses travel when the profile save before teleport fails instead of leaving unsaved (TEST ONLY).",
+    "FindGround now measures solid ground under find plinths and the timber seam through RespectCanCollide overlap (TEST ONLY).",
+    "SeamFloor ground rays now ignore water so only solid floors decide the seam slab (TEST ONLY).",
+    "UltimateCinema now rejects NaN, infinite, non-positive and overlong seconds so the camera cannot be stranded (TEST ONLY).",
+    "TreeDepthClient now resets its walk tracker on respawn or root swap so teleport jumps cannot trigger leaf rustles (TEST ONLY).",
+    "MoodLight.refresh now respects HG_MoodOff so a refresh cannot undo the off switch (TEST ONLY)."
   ]
 }

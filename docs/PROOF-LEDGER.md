@@ -1794,26 +1794,12 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | card pass 4 | 18 | Fault/gap: art table indexed with nil/NaN or odd id types. Fix: artId rejects nil, number NaN/infinity and non-string/non-number ids before lookup; pinned return and cleanArtId kept. No Boofy read-only file touched. | 8dc4cfcb | TEST ONLY |
 | card pass 4 | 19 | Fault/gap: whitespace-only name measured through all sizes. Fix: getNameSize returns NAME_MIN when string.find(safe, "%S") is nil, after pinned empty guard; size list, pcall and word check kept. No Boofy read-only file touched. | 4590d80f | TEST ONLY |
 | card pass 4 | 20 | Fault/gap: abilityParts tostring could show table/control chars; no pass 4 guard. Fix: string-only ability, %c+ to spaces before colon split; test guards parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans, one TextScaled, static names, 20 tests. No Boofy read-only file touched. | 39446cea | TEST ONLY |
-| world pass 7 | 1 | BETA VillageCavern starts MoodLight after RusticLook; map boot kept | 39824807 | TEST ONLY |
 | npc pass 7 v794 | 18 | Fault: TownFolk built people in FOLK order, so standers ran findSpot before walker loops reserved their points and a fallback spot could land on a path. Fix: build in two passes, walkers first, then standers, with the same loop reserved before any stander fallback. | 46fd6cbc | TEST ONLY |
 | npc pass 7 v794 | 19 | Fault: safeWalkSpeed dropped a speed above 24 all the way to 5, so a faster walker config became slower than a normal one. Fix: clamp any positive finite speed above 24 down to 24, keeping the default 5 for zero, negative and non-finite values. | 2d2ebb05 | TEST ONLY |
 | npc pass 7 v794 | 20 | Fault: When the server ended a conversation by sending no lines, TalkBox.say called TalkBox.hide, which sent a closed remote back even though the server already knew. Fix: a quietClose flag suppresses that redundant closed while manual closes and other exits still notify the server. | 8423ac43 | TEST ONLY |
-| world pass 7 | 2 | FindGround lips and seam ledge set CanTouch=false | pending | TEST ONLY |
 | pickaxe pass 20 | 02 | Fault: ToolUse.start reused a same-named non-RemoteEvent child as HG_ToolUse, so a Part or Folder named HG_ToolUse broke OnServerEvent. Fix: start now destroys a non-RemoteEvent HG_ToolUse child and creates a real RemoteEvent. | pending | TEST ONLY |
 | pickaxe pass 20 | 03 | Fault: ToolUse bandage compared and added to raw hum.Health, so a non-number, NaN or infinite Health errored or poisoned the heal. Fix: bandage reads hp and maxHealth as finite numbers with a 100 fallback before the heal. | pending | TEST ONLY |
 | pickaxe pass 20 | 04 | Fault: MineLife.hitCreature accepted a positive infinite amount, so one creature hit broke it in one blow. Fix: hitCreature resets amount == math.huge to 8 after the existing positive number guard. | pending | TEST ONLY |
-| world pass 7 | 2 | FindGround lips and seam ledge set CanTouch=false | cc79a469 | TEST ONLY |
-| world pass 7 | 3 | FloorPatch.hasGround adds collision overlap fallback excluding folder | ff4ad446 | TEST ONLY |
-| world pass 7 | 4 | FallSave skips non-finite root positions and clears last/prevPos | ed4ccf35 | TEST ONLY |
-| world pass 7 | 5 | HoleGrid walkOnly returns before started=true | 8d9ca324 | TEST ONLY |
-| world pass 7 | 6 | RushHud secondsLeft sanitizes Rush_Left before %d formatting | f389bb81 | TEST ONLY |
-| world pass 7 | 7 | QualityClient LOW preserves originally disabled lights | 0d905aa1 | TEST ONLY |
-| world pass 7 | 8 | QualityClient settings panel rebinds camera on CurrentCamera swaps | a97cd6bc | TEST ONLY |
-| world pass 7 | 9 | VillageReveal registers HG_RevealCardOpen listener once outside show | 8f1bbda7 | TEST ONLY |
-| world pass 7 | 10 | GuidePanel openPanel accepts only finite known floor pages | a56809cc | TEST ONLY |
-| world pass 7 | 11 | TalkBox panelOpen checks EdgeMenu and guide/gemkin/settings frames | 0d34b64a | TEST ONLY |
-| world pass 7 | 12 | TravelDoors.groundAt sets RespectCanCollide and IgnoreWater in all copies | 71a9ffd3 | TEST ONLY |
-| world pass 7 | 13 | BETA TravelDoors refuses travel when pre-travel save fails | pending | TEST ONLY |
 | pickaxe pass 20 | 05 | Fault: MineLife.hurt accepted a positive infinite amount, so the player bar dropped straight to the floor of 10. Fix: hurt returns on amount == math.huge after the existing positive number guard. | pending | TEST ONLY |
 | pickaxe pass 20 | 06 | Fault: MineLife.healthOf returned an infinite Mine_Health attribute, poisoning the hurt math. Fix: healthOf returns h only when it is finite and otherwise MAX_HEALTH. | pending | TEST ONLY |
 | pickaxe pass 20 | 07 | Fault: PhysicalMining.miningRemotes passed a same-named non-Folder child to ensureRemotes and failed. Fix: miningRemotes destroys a non-Folder MineLifeRemotes child and clears it first. | pending | TEST ONLY |
@@ -1830,3 +1816,33 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | pickaxe pass 20 | 18 | Fault: PhysicalMining.ensureStarterRock copied raw Config.nodes.tutorial.regrow onto the rock, so a NaN, zero or infinite regrow broke replacement. Fix: ensureStarterRock reads the value as a finite positive number and falls back to 5. | pending | TEST ONLY |
 | pickaxe pass 20 | 19 | Fault: MineLife.swingReach flattened and normalized a raw aim, so a NaN or infinite component poisoned every reach compare. Fix: swingReach falls back to the root LookVector when aim is non-finite before the flat Unit. | pending | TEST ONLY |
 | pickaxe pass 20 | 20 | Fault: PickaxeJuiceClient hit sounds wrote raw CONFIG.soundVolume, so a NaN or negative volume errored or muted the hit sound. Fix: both sound setup and playback reset an invalid soundVolume to 0.18. | pending | TEST ONLY |
+| world pass 7 | 1 | BETA VillageCavern starts MoodLight after RusticLook; map boot kept | 39824807 | TEST ONLY |
+| world pass 7 | 2 | FindGround lips and seam ledge set CanTouch=false | cc79a469 | TEST ONLY |
+| world pass 7 | 3 | FloorPatch.hasGround adds collision overlap fallback excluding folder | ff4ad446 | TEST ONLY |
+| world pass 7 | 4 | FallSave skips non-finite root positions and clears last/prevPos | ed4ccf35 | TEST ONLY |
+| world pass 7 | 5 | HoleGrid walkOnly returns before started=true | 8d9ca324 | TEST ONLY |
+| world pass 7 | 6 | RushHud secondsLeft sanitizes Rush_Left before %d formatting | f389bb81 | TEST ONLY |
+| world pass 7 | 7 | QualityClient LOW preserves originally disabled lights | 0d905aa1 | TEST ONLY |
+| world pass 7 | 8 | QualityClient settings panel rebinds camera on CurrentCamera swaps | a97cd6bc | TEST ONLY |
+| world pass 7 | 9 | VillageReveal registers HG_RevealCardOpen listener once outside show | 8f1bbda7 | TEST ONLY |
+| world pass 7 | 10 | GuidePanel openPanel accepts only finite known floor pages | a56809cc | TEST ONLY |
+| world pass 7 | 11 | TalkBox panelOpen checks EdgeMenu and guide/gemkin/settings frames | 0d34b64a | TEST ONLY |
+| world pass 7 | 12 | TravelDoors.groundAt sets RespectCanCollide and IgnoreWater in all copies | 71a9ffd3 | TEST ONLY |
+| world pass 7 | 13 | BETA TravelDoors refuses travel when pre-travel save fails | f7fa508f | TEST ONLY |
+| world pass 7 | 14 | FindGround plinth and seam ground checks use collision overlap | 23307c47 | TEST ONLY |
+| world pass 7 | 15 | SeamFloor floorParams ignores water in both copies | f92d0585 | TEST ONLY |
+| world pass 7 | 16 | UltimateCinema rejects NaN, infinite, non-positive and overlong durations | a6c95c93 | TEST ONLY |
+| world pass 7 | 17 | TreeDepthClient clears lastPos when root changes or is missing | de6b5ec8 | TEST ONLY |
+| world pass 7 | 18 | MoodLight.refresh honors HG_MoodOff with zero counts | pending | TEST ONLY |
+| npc pass 8 v794 | 01 | Fault: People.build stored every non-empty cfg.lines entry even when the same trimmed line repeated, so PersonLine carried duplicate talk text. Fix: keep a seenLine set in build and insert each trimmed line once. | pending | TEST ONLY |
+| npc pass 8 v794 | 02 | Fault: People.build used the town colour fallbacks for an unknown area but still stored the unknown name in PersonArea, so area scans and talk read a place that does not exist. Fix: resolve any area not present in AREA_SKIN to town. | pending | TEST ONLY |
+| npc pass 8 v794 | 03 | Fault: People.build stored all configured lines in PersonLine even though NpcTalk shows at most three, so extra lines leaked into the stored speaker text. Fix: stop inserting after three unique lines. | pending | TEST ONLY |
+| npc pass 8 v794 | 04 | Fault: A walker that had stalled once kept its nudge count after it reached a waypoint, so the next stall could teleport it early. Fix: clear entry.nudges when a walker reaches a waypoint and starts its rest. | pending | TEST ONLY |
+| npc pass 8 v794 | 05 | Fault: A walker resting at a waypoint stopped moving but did not turn toward a nearby player, unlike a paused walker. Fix: call turnBody inside the rest branch while the walker holds on its waypoint. | pending | TEST ONLY |
+| npc pass 8 v794 | 06 | Fault: People treated any numeric HG_TalkHold greater than os.clock() as active, so math.huge held a walker forever. Fix: require a finite hold timestamp before pausing. | pending | TEST ONLY |
+| npc pass 8 v794 | 07 | Fault: The walker separation tie-break compared only model names, so two walkers with the same model name both skipped the pause and walked together. Fix: give each walker a creation sequence and compare sequence when names match. | pending | TEST ONLY |
+| npc pass 8 v794 | 08 | Fault: The PlayerRemoving handler dropped the pending last table entry but left the speaker's HG_LastLine and HG_TalkHold behind, so a walker stayed paused after its player left. Fix: clear both on the previous speaker when a player leaves. | pending | TEST ONLY |
+| npc pass 8 v794 | 09 | Fault: Talking to a second NPC cleared the talk box but left the first NPC's HG_TalkHold and HG_LastLine set, so the first walker stayed paused for 25 seconds. Fix: when the pending speaker differs, clear the old speaker line and hold before opening the new one. | pending | TEST ONLY |
+| npc pass 8 v794 | 10 | Fault: After a RemoteEvent replacement, remoteWired stayed true so the new remote was never connected, and existing prompts kept their captured old remote. Fix: track wiredRemote and activeRemote, rewire OnServerEvent on a changed remote, and resolve the active remote on trigger. | pending | TEST ONLY |
+| npc pass 8 v794 | 11 | Fault: A prompt closure kept the HG_LastLine instance found at start, so after that value was destroyed a press wrote to the old detached object and the model had no last line. Fix: lastLineFor finds, validates or creates the StringValue and the trigger calls it fresh. | pending | TEST ONLY |
+| npc pass 8 v794 | 12 | Fault: clipLine turned a line made only of comma, semicolon or colon into a lone full stop, so punctuation-only custom pieces showed as talk lines. Fix: leave an empty cut or tail empty instead of adding a stop. | pending | TEST ONLY |

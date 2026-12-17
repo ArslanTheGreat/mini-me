@@ -1,3 +1,28 @@
+## Update 2026-12-17 17:29 Central - world audit pass 7 round 18 (TEST ONLY)
+
+- MoodLight refresh off switch added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:28 Central - world audit pass 7 round 17 (TEST ONLY)
+
+- TreeDepthClient root-change reset added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:28 Central - world audit pass 7 round 16 (TEST ONLY)
+
+- UltimateCinema duration guard added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:27 Central - world audit pass 7 round 15 (TEST ONLY)
+
+- SeamFloor water-ignore flag added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:26 Central - world audit pass 7 round 14 (TEST ONLY)
+
+- FindGround overlap ground checks landed (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:25 Central - world audit pass 7 round 13 (TEST ONLY)
 
 - TravelDoors failed-save refusal added (TEST ONLY).

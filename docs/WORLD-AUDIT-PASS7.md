@@ -98,4 +98,39 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round13.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - FindGround overlap ground checks
+
+- **Fault / gap:** FindGround measured plinth and seam grounding with unfiltered rays, which ignore CanQuery=false floors, so it could undercount grounded plinths or add a redundant seam ledge over real ground.
+- **Fix:** Added a folder-excluded RespectCanCollide OverlapParams GetPartBoundsInBox helper solidGroundAt and used it for plinth and seam checks in both copies; kept the ledge touch flags.
+- **Test:** `scripts/test/test_world_pass6_round14.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - SeamFloor ground rays ignore water
+
+- **Fault / gap:** SeamFloor.floorParams set RespectCanCollide and an exclude filter but not IgnoreWater, so a water part could be hit as the seam floor and suppress or misplace the slab.
+- **Fix:** Added params.IgnoreWater = true to floorParams in BETA and map SeamFloor while keeping collision, exclude and pinned ray lines.
+- **Test:** `scripts/test/test_world_pass6_round15.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - UltimateCinema duration guard
+
+- **Fault / gap:** UltimateCinema.play trusted opts.seconds after tonumber, so NaN, infinity or a non-positive value could make the span NaN or divide by zero and strand the Scriptable camera until the watchdog failed.
+- **Fix:** After the pinned seconds line, fall back to Cinema.SECONDS unless seconds is finite, positive and at most 20 in BETA and map copies.
+- **Test:** `scripts/test/test_world_pass6_round16.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - TreeDepthClient resets lastPos on root change
+
+- **Fault / gap:** TreeDepthClient stored lastPos across respawns and root swaps, so the first tick with a new HumanoidRootPart measured a huge jump as a walk and could fire a fake canopy rustle.
+- **Fix:** Track lastRoot in both copies and clear lastPos when the root is missing or changes, before the moved calculation.
+- **Test:** `scripts/test/test_world_pass6_round17.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - MoodLight refresh honors HG_MoodOff
+
+- **Fault / gap:** MoodLight.start checked HG_MoodOff, but MoodLight.refresh called scan directly and toned the map again even when the off attribute was set.
+- **Fix:** refresh now checks the off attribute, prints that it is off and returns zero counts before scanning, in both identical copies.
+- **Test:** `scripts/test/test_world_pass6_round18.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

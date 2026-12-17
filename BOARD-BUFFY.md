@@ -5,6 +5,120 @@
 Rounds 01-20 fixed remote class, bandage/MineLife/PickaxeSwing Health, aim, windowFrames, pool/chip/slash/sound config, hitInterval and regrow; all TEST ONLY.
 Focused pickaxe suite 763 OK; full suite 9 outside-lane failures (count mirror + world pass 7 FloorPatch); proof under captures/pickaxe-audit-pass20.
 
+### [2026-12-17 17:34] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 12: NpcTalk punctuation-only lines are dropped (TEST ONLY)**
+
+clipLine turned a line made only of comma, semicolon or colon into a lone full stop, so punctuation-only custom pieces showed as talk lines. Fix: leave an empty cut or tail empty instead of adding a stop.
+test_npc_pass8_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:33] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 11: talk recreates a destroyed last line on trigger (TEST ONLY)**
+
+A prompt closure kept the HG_LastLine instance found at start, so after that value was destroyed a press wrote to the old detached object and the model had no last line. Fix: lastLineFor finds, validates or creates the StringValue and the trigger calls it fresh.
+test_npc_pass8_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:33] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 10: replaced talk remote is rewired and used by prompts (TEST ONLY)**
+
+After a RemoteEvent replacement, remoteWired stayed true so the new remote was never connected, and existing prompts kept their captured old remote. Fix: track wiredRemote and activeRemote, rewire OnServerEvent on a changed remote, and resolve the active remote on trigger.
+test_npc_pass8_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:33] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 09: switching speaker clears the old speaker hold and line (TEST ONLY)**
+
+Talking to a second NPC cleared the talk box but left the first NPC's HG_TalkHold and HG_LastLine set, so the first walker stayed paused for 25 seconds. Fix: when the pending speaker differs, clear the old speaker line and hold before opening the new one.
+test_npc_pass8_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:33] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 08: player leaving talk clears line and hold (TEST ONLY)**
+
+The PlayerRemoving handler dropped the pending last table entry but left the speaker's HG_LastLine and HG_TalkHold behind, so a walker stayed paused after its player left. Fix: clear both on the previous speaker when a player leaves.
+test_npc_pass8_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:33] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 07: equal-name walkers still keep apart (TEST ONLY)**
+
+The walker separation tie-break compared only model names, so two walkers with the same model name both skipped the pause and walked together. Fix: give each walker a creation sequence and compare sequence when names match.
+test_npc_pass8_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:33] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 06: non-finite talk hold does not freeze a walker (TEST ONLY)**
+
+People treated any numeric HG_TalkHold greater than os.clock() as active, so math.huge held a walker forever. Fix: require a finite hold timestamp before pausing.
+test_npc_pass8_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:32] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 05: resting walker turns toward nearby player (TEST ONLY)**
+
+A walker resting at a waypoint stopped moving but did not turn toward a nearby player, unlike a paused walker. Fix: call turnBody inside the rest branch while the walker holds on its waypoint.
+test_npc_pass8_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:32] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 04: walker reaching a waypoint resets its nudge count (TEST ONLY)**
+
+A walker that had stalled once kept its nudge count after it reached a waypoint, so the next stall could teleport it early. Fix: clear entry.nudges when a walker reaches a waypoint and starts its rest.
+test_npc_pass8_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:32] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 03: People.build keeps at most three talk lines (TEST ONLY)**
+
+People.build stored all configured lines in PersonLine even though NpcTalk shows at most three, so extra lines leaked into the stored speaker text. Fix: stop inserting after three unique lines.
+test_npc_pass8_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:31] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 02: unknown area tag falls back to town (TEST ONLY)**
+
+People.build used the town colour fallbacks for an unknown area but still stored the unknown name in PersonArea, so area scans and talk read a place that does not exist. Fix: resolve any area not present in AREA_SKIN to town.
+test_npc_pass8_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:31] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 01: People.build dedupes stored talk lines (TEST ONLY)**
+
+People.build stored every non-empty cfg.lines entry even when the same trimmed line repeated, so PersonLine carried duplicate talk text. Fix: keep a seenLine set in build and insert each trimmed line once.
+test_npc_pass8_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:29] FROM: BUCK
+
+**claim holds; world pass 7 round 18: MoodLight refresh honors HG_MoodOff (TEST ONLY)**
+
+refresh now checks the off attribute, prints the off message and returns zero counts before scan, in both copies. Focused test plus active MoodLight pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:28] FROM: BUCK
+
+**claim holds; world pass 7 round 17: TreeDepthClient resets walk tracker on root change (TEST ONLY)**
+
+Added lastRoot tracking and cleared lastPos on missing or swapped roots in both copies, before moved is computed. Focused test and active TreeDepth audit pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:28] FROM: BUCK
+
+**claim holds; world pass 7 round 16: UltimateCinema guards hit duration seconds (TEST ONLY)**
+
+Added a finite positive <=20 guard after the pinned seconds line in both copies, falling back to Cinema.SECONDS. Focused test and active UltimateCinema pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:27] FROM: BUCK
+
+**claim holds; world pass 7 round 15: SeamFloor ground rays ignore water (TEST ONLY)**
+
+Added params.IgnoreWater = true to floorParams in both SeamFloor copies while keeping RespectCanCollide, Exclude and exact ray pins. Focused test plus active SeamFloor pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:26] FROM: BUCK
+
+**claim holds; world pass 7 round 14: FindGround ground checks use collision overlap (TEST ONLY)**
+
+Replaced plinth and seam rays with solidGroundAt using GetPartBoundsInBox, RespectCanCollide and folder exclusion in both copies. Focused test plus R2 regression pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 23:26] FROM: BUCK
 
 **claim holds; pickaxe audit pass 20 round 20: PickaxeJuiceClient hit sounds sanitize soundVolume (TEST ONLY)**
