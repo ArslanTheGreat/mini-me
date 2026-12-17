@@ -1475,6 +1475,31 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 5 | 18 | Fault: BETA DustChip had no gui parent. Fix: BETA sets dustChip.Parent = gui before styling like map. | d29369ed | TEST ONLY |
 | world pass 5 | 19 | Fault: MineLife screenWidth let NaN/infinite width through. Fix: both copies use finiteNumber and keep 320 fallback. | da52f3ce | TEST ONLY |
 | world pass 5 | 20 | Fault: custom door prompt button could stay after prompt disable/destroy. Fix: both copies clear selected prompt on disable/destroy. | pending | TEST ONLY |
+| card pass 9 | 2 | Fault/gap: the Frame base lip sat directly on the bright background with no dark line under it, so at billboard distance the bottom lip looked like a pale strip instead of a deep card edge. Fix: add a static neutral FRAME_INK hairline Frame base edge 84 x 1 at 6, 137 with 0.5 transparency and ZIndex 2 after Frame base and before Frame side; all existing frame lines stay unchanged. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 9 | 3 | Fault/gap: the rank badge had a quiet top highlight but no lower line, so the 14 x 14 plate looked open at the bottom against the dark rarity strip at small size. Fix: add a static neutral FRAME_INK line Badge foot 12 x 1 inside rankBadge at 1, 12 with 0.55 transparency and ZIndex 6 after Badge top; rank letter, badge edge and SS TextSize kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| world pass 5 | 1 | Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15. | pending | TEST ONLY |
+| world pass 5 | 2 | Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard. | dfbd4930 | TEST ONLY |
+| world pass 5 | 3 | Fault: BETA mouth lamp was Neon and warm bright. Fix: BETA matches map Glass 185,146,96 part and light. | 80734d20 | TEST ONLY |
+| world pass 5 | 4 | Fault: BETA shaft lanterns were Neon with 1.15 glow. Fix: BETA matches map Glass colour and 0.9 glow. | 756d6b09 | TEST ONLY |
+| world pass 5 | 5 | Fault: BETA beacon cap was Neon 0.45. Fix: BETA matches map Glass cap Transparency 0.70. | 19983ca4 | TEST ONLY |
+| world pass 5 | 6 | Fault: BETA quest board colours were too bright. Fix: BETA matches map muted marker and post colours. | 63585903 | TEST ONLY |
+| world pass 5 | 7 | Fault: BETA brazier bowl was Neon bright. Fix: BETA matches map muted Glass bowl and fire colour. | 52bbc2f6 | TEST ONLY |
+| world pass 5 | 8 | Fault: BETA seam face/shards/cracks answered queries and touches. Fix: all three get CanQuery and CanTouch false like map. | b9c84ce2 | TEST ONLY |
+| world pass 5 | 9 | Fault: BETA pale lerped to white 0.45. Fix: BETA uses map dark 72,74,80 lerp 0.70. | 25d9ee13 | TEST ONLY |
+| world pass 5 | 10 | Fault: BETA surface seams lacked base rock/FloorY. Fix: BETA matches map 3.4 offset, FloorY and Base rock. | 4ac5d062 | TEST ONLY |
+| world pass 5 | 11 | Fault: BETA errored or skipped setup if nodes folder was missing. Fix: guard oldNodes and stash with if nodes like map. | a550660b | TEST ONLY |
+| world pass 5 | 12 | Fault: BETA accept had no toast feedback. Fix: BETA sets accepted and already-active starter toasts like map. | edf82766 | TEST ONLY |
+| world pass 5 | 13 | Fault: BETA payDaily lost rewards with no well or failed addDust. Fix: BETA ports map retry and paid guard. | c212a259 | TEST ONLY |
+| world pass 5 | 14 | Fault: BETA sweepCheck skipped Seams.all and did not stash changes. Fix: BETA ports map Seams.all sweep and stash. | 3384bf12 | TEST ONLY |
+| world pass 5 | 15 | Fault: BETA counted early descent before dark_tier accept. Fix: BETA requires accepted dark_tier step like map. | 62ef04e3 | TEST ONLY |
+| world pass 5 | 16 | Fault: BETA FallSave leaked CharacterAdded connections and old callbacks could clear new state. Fix: BETA ports map watchConns guard and cleanup. | a4e203ae | TEST ONLY |
+| world pass 5 | 17 | Fault: BETA FallSave lacked one-frame jump teleport guard. Fix: BETA ports map prevPos jump guard and resets. | a04db776 | TEST ONLY |
+| world pass 5 | 18 | Fault: BETA DustChip had no gui parent. Fix: BETA sets dustChip.Parent = gui before styling like map. | d29369ed | TEST ONLY |
+| world pass 5 | 19 | Fault: MineLife screenWidth let NaN/infinite width through. Fix: both copies use finiteNumber and keep 320 fallback. | da52f3ce | TEST ONLY |
+| world pass 5 | 20 | Fault: custom door prompt button could stay after prompt disable/destroy. Fix: both copies clear selected prompt on disable/destroy. | pending | TEST ONLY |
+| npc pass 5 v794 | 01 | Fault: People.build stored raw area whitespace, so "  forge  " became PersonArea "  forge  " and blank area stayed blank instead of town. Fix: trimmed helper and areaName fallback to town. | pending | TEST ONLY |
+| npc pass 5 v794 | 02 | Fault: People.build defaulted every missing face to round, so forge folk did not get narrow faces and street folk did not get bright faces. Fix: AREA_FACE picks the area default and faceOn receives the resolved style. | pending | TEST ONLY |
+| npc pass 5 v794 | 03 | Fault: People.build stored any non-empty face text, so an unknown or upper-case style became PersonFace and faceOn silently used round. Fix: FACE_STYLES validates lower-case styles and falls back to the area default. | pending | TEST ONLY |
 | card pass 3 | 1 | Fault/gap: billboard redraw signature covered met/bond only. Fix: include name, rarity, zoneName and artId in refreshCardArt signature; one draw path kept. No Boofy read-only file touched. | 02a2a29e | TEST ONLY |
 | card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | e7ffc7ba | TEST ONLY |
 | card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | 6bc92853 | TEST ONLY |

@@ -44,6 +44,27 @@ local function safeScale(value: any): number
 	return 1
 end
 
+local function trimmed(value: any): string?
+	if type(value) ~= "string" then
+		return nil
+	end
+	local one = string.gsub(value, "^%s+", "")
+	one = string.gsub(one, "%s+$", "")
+	return one
+end
+
+local AREA_FACE = {
+	shop = "round",
+	plaza = "bright",
+	well = "round",
+	forge = "narrow",
+	street = "bright",
+	deepwell = "bright",
+	town = "round",
+}
+
+local FACE_STYLES = { round = true, narrow = true, bright = true }
+
 local MAX_CLOTHING_ID = 1e15
 
 local function clothingId(value: any): number?
@@ -142,6 +163,16 @@ function People.build(cfg): Model?
 	local skin = cfg.skin or Color3.fromRGB(232, 196, 168)
 	local shirt = cfg.shirt or Color3.fromRGB(72, 104, 148)
 	local trousers = cfg.trousers or Color3.fromRGB(58, 62, 74)
+	local areaName = if type(cfg.area) == "string" then trimmed(cfg.area) else nil
+	if not areaName or areaName == "" then
+		areaName = "town"
+	end
+	local areaFace = AREA_FACE[areaName] or "round"
+	if not FACE_STYLES[areaFace] then
+		areaFace = "round"
+	end
+	local asked = if type(cfg.face) == "string" then string.lower(trimmed(cfg.face) or "") else ""
+	local faceStyle = if FACE_STYLES[asked] then asked else areaFace
 
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = skin
@@ -203,7 +234,7 @@ function People.build(cfg): Model?
 		end
 	end
 	if head and head:IsA("BasePart") then
-		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt, cfg.face)
+		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt, faceStyle)
 	end
 
 	for _, d in ipairs(model:GetDescendants()) do
@@ -241,8 +272,7 @@ function People.build(cfg): Model?
 	model:SetAttribute("PersonId", cfg.id)
 	model:SetAttribute("PersonName", if type(cfg.name) == "string" and cfg.name ~= "" then cfg.name else cfg.id)
 	model:SetAttribute("PersonRole", if type(cfg.role) == "string" then cfg.role else "idle")
-	model:SetAttribute("PersonArea", if type(cfg.area) == "string" and cfg.area ~= "" then cfg.area else "town")
-	local faceStyle = if type(cfg.face) == "string" and cfg.face ~= "" then cfg.face else "round"
+	model:SetAttribute("PersonArea", areaName)
 	model:SetAttribute("PersonFace", faceStyle)
 	model:SetAttribute("PersonOutfit", tostring(clothingId(cfg.shirtId) or 0) .. ":" .. tostring(clothingId(cfg.pantsId) or 0))
 	model:SetAttribute("PersonRig", "R6")

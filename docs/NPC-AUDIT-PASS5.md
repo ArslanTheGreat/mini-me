@@ -1,0 +1,28 @@
+# NPC audit - pass 5 on the v794 baseline (2026-12-17, BUCK)
+
+**Status: IN PROGRESS - TEST ONLY, 0 Studio Play frames.** No save, no publish.
+`SAVE-LOCK.md` read only, never edited. Pass 5 keeps R6 only, joint C0 only, never
+`Right Shoulder.Transform`, no R15, no Boofy read-only file edit and no other lane edit.
+Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
+
+## Rounds
+
+## Round 1 - area tag whitespace trimmed
+
+- **Fault / gap:** People.build stored raw area whitespace, so "  forge  " became PersonArea "  forge  " and blank area stayed blank instead of town. Fix: trimmed helper and areaName fallback to town.
+- **Test:** `scripts/test/test_npc_pass5_round01.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - area default face style
+
+- **Fault / gap:** People.build defaulted every missing face to round, so forge folk did not get narrow faces and street folk did not get bright faces. Fix: AREA_FACE picks the area default and faceOn receives the resolved style.
+- **Test:** `scripts/test/test_npc_pass5_round02.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - unknown face style falls back to area
+
+- **Fault / gap:** People.build stored any non-empty face text, so an unknown or upper-case style became PersonFace and faceOn silently used round. Fix: FACE_STYLES validates lower-case styles and falls back to the area default.
+- **Test:** `scripts/test/test_npc_pass5_round03.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->
