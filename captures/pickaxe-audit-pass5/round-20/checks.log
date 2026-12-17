@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 20
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round20.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round20  # before fix
+F
+======================================================================
+FAIL: test_fit_reads_fallback_head_span (scripts.test.test_pickaxe_pass5_round20.PickaxePass5Round20Test.test_fit_reads_fallback_head_span)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round20.py", line 18, in test_fit_reads_fallback_head_span
+    self.assertIn('local head = tool:FindFirstChild("Head")', fn)
+AssertionError: 'local head = tool:FindFirstChild("Head")' not found in 'function Pickaxe.fit(tool)\n\tlocal handle = tool and tool:FindFirstChild("Handle")\n\tif not handle or not handle:IsA("BasePart") then\n\t\treturn nil\n\tend\n\tpcall(function()\n\t\tContentProvider:PreloadAsync({ handle })\n\tend)\n\tlocal before = handle.Size\n\tlocal longest = math.max(before.X, before.Y, before.Z)\n\t\n\tif longest <= 0 then\n\t\treturn nil\n\tend\n\tlocal factor = 1\n\tif longest > 0 and math.abs(longest - PickaxeTiers.TARGET_STUDS) > 0.05 then\n\t\tfactor = PickaxeTiers.TARGET_STUDS / longest\n\t\t\n\t\t\n\t\thandle.Size = before * factor\n\tend\n\tlocal after = handle.Size\n\tlocal owner = tool.Parent\n\tlocal hand = if owner and owner:IsA("Model") then owner:FindFirstChild("Right Arm") else nil\n\tlocal c0, c1 = Pickaxe.gripFrames(handle, hand)\n\ttool:SetAttribute("GripC0", c0)\n\ttool:SetAttribute("GripC1", c1)\n\tlocal joint = hand and hand:FindFirstChild("HGGrip")\n\tif joint and joint:IsA("Motor6D") and joint.Part1 == handle then\n\t\tjoint.C0 = c0\n\t\tjoint.C1 = c1\n\tend\n\ttool:SetAttribute("StudsSize", after)\n\ttool:SetAttribute("StudsLongest", math.max(after.X, after.Y, after.Z))\n\ttool:SetAttribute("HeadSpanStuds", after.Z)\n\tprint(string.format("[Pick] fit %s: handle %.2f x %.2f x %.2f studs, longest %.2f, scale x%.2f, head span %.2f, grip at x %.2f",\n\t\ttool.Name, after.X, after.Y, after.Z, math.max(after.X, after.Y, after.Z), factor, after.Z, c1.Position.X))\n\treturn after\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round20 scripts.test.test_pickaxe_assets scripts.test.test_pickaxe_pass4_round07  # after fix
+..........................................
+----------------------------------------------------------------------
+Ran 42 tests in 0.021s
+
+OK
+EXIT=0
