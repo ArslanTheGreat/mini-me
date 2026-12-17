@@ -1071,7 +1071,7 @@
   ],
   "checks": [
     "Card pass 8 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass8_roundN tests failed first then passed; focused card suite 256 OK (skipped=31); full discovery count 4362 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4362 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4366 Python tests mirrored.",
     "Pickaxe feel pass 6 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 683 tests OK (skipped=223); full suite Ran 4335 tests, FAILED (failures=1, errors=3, skipped=1838) with all 4 outside-lane world/map failures (test_map_pass3_round5 x3, test_map_pass5_round19 x1) untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
@@ -1255,7 +1255,6 @@
     "World pass 4 round 19 (TEST ONLY): BETA/map DeepWell signLight Brightness 1.15, Range 18/colour/face kept, pinned faceLight 1.25 untouched; 2 tests failed first then OK after fixing test pin name.",
     "World pass 4 round 20 (TEST ONLY): BETA/map VillageCavern crestLight Brightness 1.15, Range 28/colour/shadows kept, pinned glow tiers untouched; 2 tests failed first (1 failure) then OK.",
     "World pass 4 close-out (TEST ONLY): 20 of 20 rounds fixed with proof and ledger rows, R1 07afbcea through R20 cd44905b; full suite on merged c885a8d9 4326 tests in 63.974s with errors=3 (outside-lane test_map_pass3_round5 GirlCardsClient) and 1838 skipped; stale DeepWellClient map pin updated and passes; 0 Studio Play frames.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4333 Python tests mirrored.",
     "pass5 round 1 focused test test_world_pass5_round1.py OK; both RusticLook copies set 1.15",
     "pass5 round 2 focused test test_world_pass5_round2.py OK; both ToolInput copies set lantern 1.15",
     "pass5 round 3 focused test test_world_pass5_round3.py OK; BETA and map mouth lamp Glass 185,146,96",
@@ -3184,7 +3183,7 @@
     "Studio Play shaft-lantern glare check owed on TahaLaptop; 0 Play frames"
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "",
+  "content_hash": "156bbf5bdb90ede0e9984f2f8e607d37f3d308d358e5b394f8d2e4a2739745f1",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
