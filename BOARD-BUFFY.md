@@ -1,5 +1,12 @@
 ### [2026-12-17 17:11] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 08: re-standing or walking a person keeps one tracked entry (TEST ONLY)**
+
+People.stand and People.walkLoop always inserted a new tracked entry, so calling them twice on the same model left duplicate entries animating one person. Fix: untrack any existing entry for that model before inserting the new one.
+test_npc_pass7_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:11] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 07: walker nudge count resets after moving (TEST ONLY)**
 
 A walker that stalled once kept its old nudge count after it started moving again, so the next few stalls could teleport it early. Fix: reset entry.nudges to 0 whenever the walker is moving.

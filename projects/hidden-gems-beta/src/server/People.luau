@@ -413,6 +413,14 @@ local function place(model: Model, floorCF: CFrame)
 	model:PivotTo(CFrame.lookAt(spot, spot + Vector3.new(look.X, 0, look.Z)))
 end
 
+local function untrack(model: Model)
+	for i = #tracked, 1, -1 do
+		if tracked[i].model == model then
+			table.remove(tracked, i)
+		end
+	end
+end
+
 People.place = place
 
 -- A person who stays on the spot and turns to the nearest player.
@@ -469,6 +477,7 @@ function People.stand(model: Model, home: CFrame)
 		headYaw = 0,
 		idle = true,
 	}
+	untrack(model)
 	table.insert(tracked, entry)
 	return entry
 end
@@ -537,6 +546,7 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		index = 2,
 		moving = false,
 	}
+	untrack(model)
 	table.insert(tracked, entry)
 	humanoid:MoveTo(waypoints[entry.index])
 	entry.moving = true
