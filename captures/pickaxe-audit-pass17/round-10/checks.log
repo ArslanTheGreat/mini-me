@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 17 ROUND 10
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass17_round10.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round10  # before fix
+F
+======================================================================
+FAIL: test_bare_hand_refusal_clears_cooldown (scripts.test.test_pickaxe_pass17_round10.PickaxePass17Round10Test.test_bare_hand_refusal_clears_cooldown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/079a0275b0144ba96f9a45ce/scripts/test/test_pickaxe_pass17_round10.py", line 20, in test_bare_hand_refusal_clears_cooldown
+    self.assertIn("nextSwingAt = 0", block)
+AssertionError: 'nextSwingAt = 0' not found in 'if not toolOnCharacter() then\n\t\tprint("[Swing] no pickaxe in hand: bare hand does nothing")\n\t\tPickaxeClip.patternReset(pattern)\n\t\tstopPatternLoop()\n\t\tpublishPattern(0, "idle", false)\n\t\treturn\n\tend\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round10  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest scripts.test.test_pickaxe*  # after fix
+.......................................................s.......s.....................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 533 tests in 0.294s
+
+OK (skipped=33)

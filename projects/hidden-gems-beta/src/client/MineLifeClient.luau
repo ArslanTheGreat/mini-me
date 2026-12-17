@@ -564,6 +564,8 @@ local function swing()
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
 		publishPattern(0, "idle", false)
+		-- Pass 17 round 10: a bare-hand click must not leave a stale cooldown behind.
+		nextSwingAt = 0
 		return
 	end
 	local now = os.clock()

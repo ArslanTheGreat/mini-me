@@ -1,5 +1,12 @@
 ### [2026-12-17 04:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 10: MineLifeClient.swing bare-hand refusal clears the click cooldown (TEST ONLY)**
+
+Fault: The bare-hand branch in swing reset the pattern and stopped the loop but left nextSwingAt from an earlier click, so a click right after picking the pickaxe up was ignored by a stale cooldown. Fix: The bare-hand refusal now clears nextSwingAt = 0 after it publishes the idle pattern and before it returns.
+Focused pass 17 round 10 test passes; all 533 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 09: MineLifeClient.startStrike SeatPart refusal clears the click cooldown (TEST ONLY)**
 
 Fault: The dead or seated early refusal in startStrike cleared nextSwingAt, but the SeatPart refusal branch right after it reset the pattern and left nextSwingAt from the caller, blocking later clicks for a swing that never started. Fix: The SeatPart branch now sets nextSwingAt = 0 after it publishes the idle pattern and before it returns.
