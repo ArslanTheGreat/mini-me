@@ -1,0 +1,50 @@
+server ensure: shop=ready | clock=12.00 bright=1.12 amb=64,60,58 out=118,108,98
+client: vp=991.3333129882812x452 save=test
+--- READOUT ---
+configPicks=Wood Pickaxe | Stone Pickaxe | Copper Pickaxe | Iron Pickaxe | Gold Pickaxe | Crystal Pickaxe | Obsidian Pickaxe | Uranium Pickaxe
+WalletHud=nil
+DustChip=nil
+labels=Players.Kura_YamixX.PlayerGui.GuideHud.QuestPanel.Reward.Text=+250 Shards || Players.Kura_YamixX.PlayerGui.HG_Hud.Bar.Shards=◆ 0
+hasOf8=true
+--- MICA / CORE ---
+tier1 sent
+after tier1: core=true title=Tier 1 core
+SHOT _hg_tmp/r15_shots\mica_core_tier1.jpg size=1487x678 mean=111.8 dark=26.7 bright=20.6
+mica announce: mica announced
+chip xy: 879,241
+cinema open: cinema=true class=TextButton core=false attr=true chip=false
+tier2 during cinema: tier2 sent
+deferred check: cinema=true core=false title=Tier 1 core attr=true
+SHOT _hg_tmp/r15_shots\mica_cinema_tier2_deferred.jpg size=1487x678 mean=33.4 dark=81.4 bright=0.6
+after dismiss: cinema=false core=true title=Tier 2 core attr=false chip=false
+SHOT _hg_tmp/r15_shots\mica_after_dismiss_tier2.jpg size=1487x678 mean=107.3 dark=27.2 bright=10.9
+after 4.2s: cinema=false chip=false core=false companionCards=1 enabled=0
+--- 320 PX PLAY ---
+id=HG_Phone_320x568 set=true/nil orient=true/nil cam=319x547
+hud layout: vp=319x547
+panel=12.0,214.0 217.0x114.0
+guideBtn=12.0,336.0 150.0x32.0
+guidePanelRect=12,214 217x114
+edgeCards=1:235,80 72x130 | 2:235,220 72x130
+overlaps=0
+WalletHud=nil
+DustChip=nil
+ScreenGui=319, 489
+SHOP=202,439 44x44
+SHOT _hg_tmp/r15_shots\phone320_hud.jpg size=549x975 mean=108.7 dark=28.9 bright=19.5
+tap SHOP 320: 224,461
+shop tap coords: 224,461
+shop tap tries: logical=false ; scaled=false ; offset=false opened= False
+fallback open: ok=true err=nil fb=false count=2
+fieldbag check: guiCount=2 enabled=true attr=Gear
+status=Tap a card  -  the pill says what it does
+card=Card_pick_up name=Stone Pickaxe @24.0,290.0 86.3x106.0
+price=250 Shards + 20 Glimmer font=Enum.Font.BuilderSans scaled=false wrapped=false trunc=Enum.TextTruncate.None fits=true size=8 bounds=78, 8 abs=82.3333359, 24 inside=true singleLine=true
+SHOT _hg_tmp/r15_shots\phone320_tools.jpg size=549x975 mean=93.0 dark=46.8 bright=13.6
+close xy: 230,357
+fieldbag after close: enabled=false attr=nil
+restore simulator: stop=true/nil remove=true/nil cam=991.3333129882812x452
+--- OUTFITTERS TOAST ---
+before shards=300 glimmer=30 pick=1 toast=Took Tier 1 core (I), 1 cores in the bag || after ok=true line=bought Stone Pickaxe shards=50 glimmer=10 pick=2 toast=Bought Stone Pickaxe toastChanged=true
+--- VAULT WALKS ---
+landing_to_east_door start=(4354.0,-115.0,1112.0) end=(4369.9,-114.4,1135.2) dist=0.2 time=2.5 ; east_door_blocked start=(4369.9,-114.4,1135.2) end=(4374.6,-115.0,1135.3) x<=4375.2=true ; door_to_arena end=(4365.3,-114.4,1139.4) dist=1.4 ; old_spot_clear start=(4374.2,-115.0,1135.4) end=(4367.5,-114.4,1137.3) dist=9.9 time=5.1 ; plug=4376.9,-113.0,1140.0 size=2.4,12.0,80.0 CanCollide=true CanQuery=false

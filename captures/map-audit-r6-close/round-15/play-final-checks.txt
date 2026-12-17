@@ -1,0 +1,14 @@
+# Round 15 final Play checks (Studio Play from final Edit content, saved as v822)
+# place 102583151469622
+server:
+  configPicks=Wood Pickaxe, Stone Pickaxe, Copper Pickaxe, Iron Pickaxe, Gold Pickaxe, Crystal Pickaxe, Obsidian Pickaxe, Uranium Pickaxe
+  ladder=Wood Pickaxe, Stone Pickaxe, Copper Pickaxe, Iron Pickaxe, Gold Pickaxe, Crystal Pickaxe, Obsidian Pickaxe, Uranium Pickaxe
+  vaultPlug=(4376.9,-112.0,1140.0) size=(2.4,12.0,80.0) CanCollide=true CanQuery=false
+  lights: Bank InteriorGlow B=1.05 R=40 col=255,228,196; Tavern InteriorGlow B=1.20 R=40 col=255,210,150; HG_DeepCavernFill B=1.50 R=120 col=150,175,205
+  earlier Play state at Bank: server bright=1.12 clock=12.00 area=nil; CaveLight Mine maxY=0, Bank area=nil
+client:
+  guis include ScreenGui:HG_Hud, ScreenGui:DeepWellGui, ScreenGui:FieldBag, ScreenGui:VillageReveal; no WalletHud
+  WalletHud=nil
+  dustChip=none
+  hgBalance: HG_Hud.Bar.Shards=◆ 0 | HG_Hud.Bar.Glimmer=✦ 0 | HG_Hud.Bar.Lumen=● 0
+  frame/avatar: charParts=8 castShadowOn=7 off=1 globalShadows=true frames=65 fps=32.0 avgFrameMs=31.2 worstMs=81.4
