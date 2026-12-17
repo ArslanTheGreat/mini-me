@@ -1,5 +1,11 @@
 ### [2026-12-17 23:59] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 22 round 20: MineLife.hitCreature skips the shove on a non-finite pivot or base position (TEST ONLY)**
+
+MineLife.hitCreature skips the shove on a non-finite pivot or base position; BETA and map copies synced; TEST ONLY.
+
+### [2026-12-17 23:59] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 22 round 19: ToolUse.start sets started only after the remote exists (TEST ONLY)**
 
 ToolUse.start marks started only right before connecting OnServerEvent; BETA and map copies synced; TEST ONLY.

@@ -290,15 +290,23 @@ function hitCreature(index: number, amount: number, player: Player?, by: string)
 	end
 	if os.clock() >= rootedUntil then
 		local pivot = c.model:GetPivot()
-		-- Pass 5 round 5: measure before Unit so a zero-length shove cannot become NaN.
-		local away = pivot.Position - c.base.Position
-		if away.Magnitude < 0.1 then
-			away = Vector3.new(0, 0, 1)
-		else
-			away = away.Unit
+		-- Pass 22 round 20: a non-finite pivot or base position must not become a NaN shove.
+		local pivotPosition, basePosition = pivot.Position, c.base.Position
+		local shoveFinite = pivotPosition.X == pivotPosition.X and pivotPosition.Y == pivotPosition.Y and pivotPosition.Z == pivotPosition.Z
+			and basePosition.X == basePosition.X and basePosition.Y == basePosition.Y and basePosition.Z == basePosition.Z
+			and math.abs(pivotPosition.X) ~= math.huge and math.abs(pivotPosition.Y) ~= math.huge and math.abs(pivotPosition.Z) ~= math.huge
+			and math.abs(basePosition.X) ~= math.huge and math.abs(basePosition.Y) ~= math.huge and math.abs(basePosition.Z) ~= math.huge
+		if shoveFinite then
+			-- Pass 5 round 5: measure before Unit so a zero-length shove cannot become NaN.
+			local away = pivot.Position - c.base.Position
+			if away.Magnitude < 0.1 then
+				away = Vector3.new(0, 0, 1)
+			else
+				away = away.Unit
+			end
+			c.model:PivotTo(pivot * CFrame.new(away.X * 1.6, 0, away.Z * 1.6))
+			c.base = c.model:GetPivot()
 		end
-		c.model:PivotTo(pivot * CFrame.new(away.X * 1.6, 0, away.Z * 1.6))
-		c.base = c.model:GetPivot()
 	end
 	if c.hp <= 0 then
 		local idx = nil
