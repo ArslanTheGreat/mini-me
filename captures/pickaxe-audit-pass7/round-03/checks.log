@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 7 ROUND 03
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass7_round03.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round03  # before fix
+F
+======================================================================
+FAIL: test_in_range_sanitizes_reach (scripts.test.test_pickaxe_pass7_round03.PickaxePass7Round03Test.test_in_range_sanitizes_reach)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass7_round03.py", line 19, in test_in_range_sanitizes_reach
+    self.assertIn("if not maxReach or not (maxReach > 0) then", fn)
+AssertionError: 'if not maxReach or not (maxReach > 0) then' not found in 'function PickaxeHit.inRange(distance: any, facing: any, reach: any?): boolean\n\tlocal maxReach = tonumber(reach) or PickaxeHit.REACH\n\tlocal d = tonumber(distance)\n\tlocal f = tonumber(facing)\n\tif not d or not f then\n\t\treturn false\n\tend\n\treturn d <= maxReach and f > PickaxeHit.FACING_MIN\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round03  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

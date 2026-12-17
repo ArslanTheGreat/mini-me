@@ -38,7 +38,11 @@ end
 
 -- In range: the target is within reach and in front of the swing arc.
 function PickaxeHit.inRange(distance: any, facing: any, reach: any?): boolean
-	local maxReach = tonumber(reach) or PickaxeHit.REACH
+	local maxReach = tonumber(reach)
+	-- Pass 7 round 3: a NaN or non-positive reach must fall back to the default reach.
+	if not maxReach or not (maxReach > 0) then
+		maxReach = PickaxeHit.REACH
+	end
 	local d = tonumber(distance)
 	local f = tonumber(facing)
 	if not d or not f then
