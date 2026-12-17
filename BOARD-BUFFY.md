@@ -13154,5 +13154,5 @@ Pickaxe feel pass 6 round 20/20: Pass 6 close-out. Set FEEL_PASS 6 in PickaxeCar
 <!-- pickaxe-feel-pass6:end -->
 
 <!-- pickaxe-feel-pass7:start -->
-Pickaxe feel pass 7 round 03/20: Strafe start push. Add STRAFE_PUSH 0.012 and STRAFE_PUSH_BLEND 0.10, set st.strafePush when the strafe sign turns on, add the push sway in the last strafe direction, expose strafePush in the pose and HG_PickCarryStrafePush, and reset the fields in attach. Focused test test_pickaxe_feel_pass7_round03.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 7 round 04/20: Turn start bank accent. Add TURN_START 0.014 and TURN_START_BLEND 0.09, set st.turnStart when the turn target turns on, add the start bank in the turn direction, expose turnStart in the pose and HG_PickCarryTurnStart, and reset the fields in attach. Focused test test_pickaxe_feel_pass7_round04.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass7:end -->

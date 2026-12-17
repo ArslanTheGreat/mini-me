@@ -24,3 +24,10 @@
 - Fix: Add STRAFE_PUSH 0.012 and STRAFE_PUSH_BLEND 0.10, set st.strafePush when the strafe sign turns on, add the push sway in the last strafe direction, expose strafePush in the pose and HG_PickCarryStrafePush, and reset the fields in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round03.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 04: Turn start bank accent
+
+- Fault: Starting a turn jumped straight to the turn bank with no start accent.
+- Fix: Add TURN_START 0.014 and TURN_START_BLEND 0.09, set st.turnStart when the turn target turns on, add the start bank in the turn direction, expose turnStart in the pose and HG_PickCarryTurnStart, and reset the fields in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round04.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
