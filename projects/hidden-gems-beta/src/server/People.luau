@@ -415,11 +415,12 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	if rig.rightShoulder then
 		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, math.rad(-2.0) * breath)
 	end
+	local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0))
 	if rig.leftHip then
-		rig.leftHip.joint.C0 = rig.leftHip.base
+		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
 	end
 	if rig.rightHip then
-		rig.rightHip.joint.C0 = rig.rightHip.base
+		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
 	end
 	local wantedYaw = 0
 	if nearest and best < 12 and entry.root then

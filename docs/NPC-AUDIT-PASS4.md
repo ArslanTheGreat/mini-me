@@ -19,4 +19,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round02.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - idle weight shift
+
+- **Fault / gap:** idle NPCs kept both hip joints exactly at rest and looked stiff. Fix: animateIdle adds a small C0 hip roll sway that returns to center.
+- **Test:** `scripts/test/test_npc_pass4_round03.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
