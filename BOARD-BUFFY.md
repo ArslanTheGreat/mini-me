@@ -1,3 +1,143 @@
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 20: map HG_OreDamage stage**
+
+Map Server/Top/HG_OreDamage.luau: stageOf sanitizes DamageStage and watch applies the current stage on start. test_map_pass19_round20 1 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 19: map HG_DeepGate yaw**
+
+Map Server/Top/HG_DeepGate.luau: yawOf sanitizes ArriveYaw to a finite number fallback 0. test_map_pass19_round19 1 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 18: map Guide floor guard**
+
+Map Server/Guide.luau: pageFloor validates a finite whole floor before Guidebook.floors indexing. test_map_pass19_round18 1 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 17: map HG_Warp cooldown**
+
+Map Server/Top/HG_Warp.luau: cooldownSeconds requires a finite positive value with fallback 8. test_map_pass19_round17 1 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 16: map GemGrowth step and tables**
+
+Map Server/Top/GemGrowth.luau: stepOf sanitizes steps to finite non-negative integers and copiesOf/Growth.bag guard missing inventory/wallet. test_map_pass19_round16 1 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 15: People walkLoop waypoints guard**
+
+server/People.luau: walkLoop returns nil for fewer than two waypoints; mirrored to map Server. test_map_pass19_round15 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 14: CreatureShells build isolation**
+
+server/CreatureShells.luau: each build runs in pcall so one bad model does not abort the scan; mirrored to map Server. test_map_pass19_round14 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 13: CreatureSkin crest prune**
+
+server/CreatureSkin.luau: Heartbeat prunes dead crests with table.remove; mirrored to map Server. test_map_pass19_round13 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 12: Wallet legacy finite guard**
+
+server/Wallet.luau: ensure rejects infinite legacy shards before math.floor; Wallet.push pinned line kept; mirrored to map Server. test_map_pass19_round12 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 11: MiningService cores table guard**
+
+server/MiningService.luau: cores coerces a non-table cached or stored list to {}; mirrored to map Server. test_map_pass19_round11 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 10: SeamWalk clearance skip**
+
+server/SeamWalk.luau: clearance skips nil and non-finite seam entries; mirrored to map Server. test_map_pass19_round10 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 9: MineLife pick sanitize**
+
+server/MineLife.luau: swingGap rejects NaN/infinite BETA_Pick with fallback 1 before the pinned clamp; mirrored to map Server. test_map_pass19_round9 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 8: GirlUltimate Hits sanitize**
+
+server/GirlUltimate.luau: forceSeamMineStr sanitizes needed to a finite positive integer fallback 3; pinned attribute lines kept; mirrored to map Server. test_map_pass19_round8 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 7: CuttingHouse tier sanitize**
+
+server/CuttingHouse.luau: rateFor sanitizes NaN/infinite core.tier to fallback 1 before the clamp; pinned gradeNameFor line kept; mirrored to map Server. test_map_pass19_round7 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 6: ToolUse bandage health guards**
+
+server/ToolUse.luau: bandage refuses non-finite Health and sanitizes MaxHealth to finite positive fallback 100; pinned lines kept; mirrored to map Server. test_map_pass19_round6 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 5: CastRigs tool parts welded**
+
+server/CastRigs.luau: hammer haft, net pole and broom stick are offset from handCF and welded to the tool; mirrored to map Server. test_map_pass19_round5 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 4: BlockyBody asset id guard**
+
+server/BlockyBody.luau: classicAssetOk rejects NaN, infinite and fractional asset ids before the verifiedAssets index; mirrored to map Server. test_map_pass19_round4 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 3: NpcTalk wrong-class prompt**
+
+server/NpcTalk.luau: a non-ProximityPrompt HG_TalkPrompt child is destroyed and recreated before Triggered is wired; mirrored to map Server. test_map_pass19_round3 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 2: GemkinPanel camera follow**
+
+client/GemkinPanel.luau: bindCamera() tracks CurrentCamera and reconnects ViewportSize; placeButton() and fitPanel() run on bind; mirrored to map Client. test_map_pass19_round2 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
+### [2026-12-17 04:49] FROM: BUCK
+
+**claim holds; map pass 19 round 1: GuidePanel camera follow**
+
+client/GuidePanel.luau: bindCamera() tracks CurrentCamera and reconnects ViewportSize; fit() and placeButton() run on bind; mirrored to map Client. test_map_pass19_round1 2 OK; TEST ONLY.
+No save, no publish; 0 Studio Play frames.
+
 ### [2026-12-17 03:50] FROM: BUCK
 
 **claim holds; light audit pass 2 closed on the repo side: 20 fresh rounds on whites and lights, each test failing first then fixed and passing, BETA + map copies synced, proof in docs/LIGHT-AUDIT-PASS2.md, all TEST ONLY (0 Play frames; Studio busy)**

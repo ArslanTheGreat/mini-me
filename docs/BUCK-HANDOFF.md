@@ -1,3 +1,16 @@
+## Update 2026-12-17 04:52 Central (Thursday) - map audit pass 19 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes' tests untouched.
+
+**Map audit pass 19 closed (repo side, TEST ONLY, 0 Play frames):** 20 fresh rounds in `projects/hidden-gems-beta` with mirrored HL/LM map copies, starting from `main` at `04efda44`; each round failed its focused test first, fixed the source, passed, got proof in `docs/MAP-AUDIT-PASS19.md`, a ledger row in `docs/PROOF-LEDGER.md` with round commit `5bf47f1f`, and a Central-time `FROM: BUCK` `claim holds;` heading on `BOARD-BUFFY.md`. **0 Studio Play frames, 0 rounds marked done**; every round stays `TEST ONLY`.
+
+**Fixes:** GuidePanel and GemkinPanel `bindCamera` follows `CurrentCamera` and reconnects `ViewportSize`; NpcTalk destroys a wrong-class `HG_TalkPrompt`; BlockyBody rejects NaN/infinite/fractional asset ids; CastRigs offsets and welds hammer haft, net pole and broom stick; ToolUse bandage refuses non-finite Health and sanitizes MaxHealth to 100; CuttingHouse `rateFor` sanitizes tier; GirlUltimate `forceSeamMineStr` sanitizes Hits; MineLife `swingGap` sanitizes pick; SeamWalk `clearance` skips invalid seams; MiningService `cores` coerces non-table lists; Wallet legacy migration rejects infinite shards; CreatureSkin prunes dead crests; CreatureShells isolates each build in pcall; People `walkLoop` requires two waypoints; map GemGrowth `stepOf` and table guards; map HG_Warp finite positive cooldown; map Guide `pageFloor`; map HG_DeepGate `yawOf`; map HG_OreDamage `stageOf` and initial `refresh()`. BETA fixes mirrored byte-identically to `projects/hidden-gems/Server` and `Client`.
+
+**Checks:** all 20 focused tests failed first (20/20) and pass after (`Ran 35 tests` OK); all `test_map_pass*.py` `Ran 1084 tests` OK (skipped=208); `test_hl_lm_parity` + `test_all_luau_parse` `Ran 10 tests` OK (skipped=3, no Luau binary); pinned tests `Ran 40 tests` OK (skipped=6); `proof_ledger.py --check` clean (0 PLAY FRAME, 4 PC ONLY, 963 TEST ONLY); `maintain.py --write --tests 3643` mirrors 3643 tests and `--check --tests 3643` passes. Full suite `Ran 3643 tests in 95.639s`, `FAILED (failures=3, skipped=319)`; 2 count-mirror failures were stale during the run and `test_count_mirror` passes 2 tests on re-run; 1 remaining failure is `test_the_boards_are_not_silent` (Central board headings vs UTC clock), outside this lane.
+
+**Needs Master / owner:** Play frames owed for all 20 pass 19 rounds plus earlier checks; exact checklist in `docs/MAP-AUDIT-PASS19.md` close-out. No save, no publish, no lighting pass resumed.
+
+
 ## Update 2026-12-17 03:50 Central (Thursday) - light audit pass 2 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. Last lock release in the file is PARTNER (Buffy) map audit round 14 at 06:25 UTC. No save, no publish. The local Studio bridge probe timed out, and the map walk-around chat (adc37650-4034-45b4-91f8-34a3b00fcb5e) was walking the map in Studio Play, so Studio was left alone. Boofy's 13 read-only files, R6 files, movement and pickaxe source untouched; other chat's uncommitted WIP kept.
