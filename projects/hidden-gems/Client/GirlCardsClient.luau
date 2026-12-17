@@ -439,11 +439,15 @@ cinema.Visible = false
 cinema.ZIndex = 40
 cinema.Parent = gui
 
+-- pass 231: the reveal box keeps the 96 x 140 card aspect while it grows from 150 to 264 px wide
+local CINEMA_START_W = 150
+local CINEMA_FULL_W = 264
+
 local cinemaCard = Instance.new("Frame")
 cinemaCard.Name = "Card"
 cinemaCard.AnchorPoint = Vector2.new(0.5, 0.5)
 cinemaCard.Position = UDim2.fromScale(0.5, 0.46)
-cinemaCard.Size = UDim2.new(0, 260, 0, 390)
+cinemaCard.Size = UDim2.new(0, CINEMA_FULL_W, 0, CINEMA_FULL_W * CardArt.H / CardArt.W)
 cinemaCard.BackgroundTransparency = 1
 cinemaCard.ZIndex = 41
 cinemaCard.Parent = cinema
@@ -535,7 +539,7 @@ playReveal = function(girlId)
 	cinemaName.Text = string.upper(girl.name)
 	cinema.Visible = true
 	cinema.BackgroundTransparency = 0.85
-	cinemaCard.Size = UDim2.new(0, 150, 0, 225)
+	cinemaCard.Size = UDim2.new(0, CINEMA_START_W, 0, CINEMA_START_W * CardArt.H / CardArt.W)
 	local t0 = os.clock()
 	cinemaConn = RunService.Heartbeat:Connect(function()
 		if token ~= cinemaToken then
@@ -543,7 +547,8 @@ playReveal = function(girlId)
 		end
 		local t = os.clock() - t0
 		local grow = math.min(1, t / 0.45)
-		cinemaCard.Size = UDim2.new(0, 150 + 110 * grow, 0, 225 + 165 * grow)
+		local growWidth = CINEMA_START_W + (CINEMA_FULL_W - CINEMA_START_W) * grow
+		cinemaCard.Size = UDim2.new(0, growWidth, 0, growWidth * CardArt.H / CardArt.W)
 		cinema.BackgroundTransparency = 0.85 - 0.7 * grow
 		if t > 3 then
 			endReveal()

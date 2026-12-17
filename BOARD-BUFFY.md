@@ -1,3 +1,10 @@
+### [2026-12-17 12:40] FROM: BUCK
+
+**claim holds; card pass 1 round 16: reveal cinema box grows on the 96 x 140 aspect (TEST ONLY)**
+
+CINEMA_START_W 150 to CINEMA_FULL_W 264; height derived from CardArt.H / CardArt.W; old 150 x 225 and 260 x 390 removed.
+test_card_pass1_round16 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:39] FROM: BUCK
 
 **claim holds; card pass 1 round 15: party edge stack uses 96 x 140 CardArt sizes (TEST ONLY)**
