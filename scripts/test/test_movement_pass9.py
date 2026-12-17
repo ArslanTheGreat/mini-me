@@ -459,7 +459,7 @@ class MovementPass9Test(unittest.TestCase):
     def test_state_yaw_eases_short_way_after_override(self) -> None:
         self.assertIn("local targetYaw = MovePose.ANGLES[input.heading].yaw", self.n.pose_code)
         self.assertIn('state.yaw = MovePose.easeHeadingYaw(state.yaw, targetYaw, dt)', self.n.pose_code)
-        self.assertIn('return yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"])',
+        self.assertIn('return (yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180',
                       self.n.pose_code)
         self.assertNotIn("state.yaw = MovePose.ANGLES[input.heading].yaw", self.n.pose_code,
                          "the pass 8 one-frame yaw snap must be gone")

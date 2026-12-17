@@ -33,7 +33,7 @@ local RunService = game:GetService("RunService")
 local MovePose = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MovePose"))
 
 local MovePoseRunner = {}
-
+MovePoseRunner.flatYaw = nil -- forward declaration so luau-lsp sees the key before lines 194 and 645
 -- PASS 177: THE ONLY OWNER OF THE LOCOMOTION CLIPS.
 --   Two scripts were loading and playing clips: this one and `Locomotion`. Every still since pass 174 shows a blend
 --   (measured once as HG_run w=0.55 beside Animation1 w=1.00 and HG_idle w=0.45). So the clips live here now.
@@ -307,22 +307,22 @@ MovePoseRunner.runners = runners
 
 -- PASS 179: THE FIELD OF VIEW. The camera widens 8 degrees with the sprint gear over 0.4 s, and comes back
 -- when the sprint ends. Only the local player's camera is touched; every other runner leaves it alone.
-MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovCharacter = nil
+MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovCharacter = nil; MovePoseRunner.fovKick = 0
 function MovePoseRunner.easeFov(character, state, dt)
-	if MovePoseRunner.fovCharacter ~= character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovCharacter = character end; local player = Players.LocalPlayer
+	if MovePoseRunner.fovCharacter ~= character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; MovePoseRunner.fovCharacter = character end; local player = Players.LocalPlayer
 	if not player or player.Character ~= character then
-		return MovePoseRunner.fov
+		return MovePoseRunner.fov + (MovePoseRunner.fovKick or 0)
 	end
 	local camera = workspace.CurrentCamera
 	if not camera then
-		return MovePoseRunner.fov
+		return MovePoseRunner.fov + (MovePoseRunner.fovKick or 0)
 	end
-	local target = MovePose.FOV.base + (MovePose.FOV.sprint - MovePose.FOV.base) * (state.outSprint or 0) + (MovePose.FOV.kick or 2) * (tonumber(player:GetAttribute("HG_SprintBurst")) or 0)
+	local target = MovePose.FOV.base + (MovePose.FOV.sprint - MovePose.FOV.base) * (state.outSprint or 0)
 	MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)
-	if math.abs(camera.FieldOfView - MovePoseRunner.fov) > 0.05 then
-		camera.FieldOfView = MovePoseRunner.fov
-	end
-	return MovePoseRunner.fov
+	MovePoseRunner.fovKick = MovePose.ease(MovePoseRunner.fovKick or 0, (MovePose.FOV.kick or 4) * (tonumber(player:GetAttribute("HG_SprintBurst")) or 0), dt or 1 / 60, MovePose.FOV.kickSeconds or 0.25)
+	local shown = MovePoseRunner.fov + MovePoseRunner.fovKick
+	if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end
+	return shown
 end
 
 local function publish(character, state)
@@ -336,7 +336,7 @@ local function publish(character, state)
 	character:SetAttribute("HG_PoseSpeed", math.floor(state.outSpeed * 10 + 0.5) / 10)
 	character:SetAttribute("HG_PoseTrueSpeed", math.floor((state.trueSpeed or 0) * 10 + 0.5) / 10)
 	character:SetAttribute("HG_PoseSprint", math.floor((state.outSprint or 0) * 100 + 0.5) / 100)
-	character:SetAttribute("HG_PoseFov", math.floor((MovePoseRunner.fov or MovePose.FOV.base) * 10 + 0.5) / 10)
+	character:SetAttribute("HG_PoseFov", math.floor(((MovePoseRunner.fov or MovePose.FOV.base) + (MovePoseRunner.fovKick or 0)) * 10 + 0.5) / 10)
 end
 
 -- One line, naming what is missing, and no runner. A silent return is what hid the fault last pass.

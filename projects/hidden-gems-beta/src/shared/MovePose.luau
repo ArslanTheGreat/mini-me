@@ -261,7 +261,7 @@ end
 
 -- Pass 10: one place reads the heading yaw ease key, so a rename of the EASE turn key has one site.
 function MovePose.easeHeadingYaw(yaw: number, targetYaw: number, dt: number): number
-	return yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"])
+	return (yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180
 end
 
 -- PASS 308: THE FEEL-PASS NUMBERS.

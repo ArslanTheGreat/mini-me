@@ -89,7 +89,20 @@ target`. For the current all-zero direction rows the runner drops from 12 `easeP
 per frame to 3; the CPU time itself was not measured here. `test_movement_pass10.py` guards
 these changes (20 TEST ONLY tests); a fresh Play on current main after pass 10 is still owed
 for the proof attributes and gait rows. The world-axis fallback for direct callers without
-`input.heading` stays documented and now eases yaw once.
+`input.heading` stays documented and now eases yaw once. Pass 11 normalizes the wrapped yaw
+in `MovePose.easeHeadingYaw` into -180 to 180 (a big-dt direct-caller move `170 -> -170`
+used to read 190 and `180 -> -45` used to read 315); it keeps the single
+`MovePose.EASE["turn"]` site and adds no guarded token. `MovePoseRunner.easeFov` now
+eases the sprint 70 -> 78 over 0.4 s and the 4 degree kick over 0.25 s (`kickSeconds`) in
+its own `fovKick` state, resets both on local character change/respawn, and publishes the
+sum in `HG_PoseFov`. `MovePoseRunner.flatYaw` is forward-declared at line 36 so `luau-lsp
+1.70.1` reports 0 `MovePoseRunner` findings; the runner stays 735 lines with pinned lines
+193/194 and 535/536. The ease CPU cost was measured on this cloud host with `luau 0.749`:
+3 `easePose` calls per frame cost about 0.21 µs per frame against about 0.88 µs for 12
+calls; Studio PC timing is not measured. A fresh Play on current main after pass 11 is
+still owed for the proof attributes and gait rows; the gait overlap with chat
+`c33e6298-43e0-4b66-aace-c74a198c9213` is not changed. `test_movement_pass11.py` guards
+these changes (20 TEST ONLY tests).
 
 ## Lean per speed
 

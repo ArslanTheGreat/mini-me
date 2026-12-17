@@ -484,7 +484,7 @@ class MovementPass10Test(unittest.TestCase):
         self.assertEqual(1, pose.count('MovePose.EASE["turn"]'),
                          "the heading yaw ease string key must have one single site")
         helper = pose[pose.index("function MovePose.easeHeadingYaw"):pose.index("MovePose.STEP_LIFT")]
-        self.assertIn('return yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"])',
+        self.assertIn('return (yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180',
                       helper)
         for line in helper.splitlines():
             self.assertNotRegex(line, TURN_GUARD, f"guarded token in helper: {line}")
