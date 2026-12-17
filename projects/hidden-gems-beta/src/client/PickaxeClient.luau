@@ -225,6 +225,10 @@ local function watch(char)
 	end))
 	table.insert(watchedConns, char.ChildRemoved:Connect(function(child)
 		if child:IsA("Tool") then
+			-- Pass 4 round 19: a removed pickaxe releases its swing pose before the refresh.
+			if child:GetAttribute("ToolId") == "pickaxe" then
+				PickaxeSwing.detach(child, char)
+			end
 			task.defer(refresh)
 		end
 	end))

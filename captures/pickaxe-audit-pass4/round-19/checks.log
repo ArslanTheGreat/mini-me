@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 4 ROUND 19
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass4_round19.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass4_round19  # before fix
+F
+======================================================================
+FAIL: test_watch_child_removed_detaches (scripts.test.test_pickaxe_pass4_round19.PickaxePass4Round19Test.test_watch_child_removed_detaches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass4_round19.py", line 19, in test_watch_child_removed_detaches
+    self.assertIn('if child:GetAttribute("ToolId") == "pickaxe" then', removed)
+AssertionError: 'if child:GetAttribute("ToolId") == "pickaxe" then' not found in 'char.ChildRemoved:Connect(function(child)\n\t\tif child:IsA("Tool") then\n\t\t\ttask.defer(refresh)\n\t\tend\n\tend))\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass4_round19 scripts.test.test_pickaxe_pass2_round17 scripts.test.test_pickaxe_pass3_round16 scripts.test.test_pickaxe_assets  # after fix
+...........................................
+----------------------------------------------------------------------
+Ran 43 tests in 0.022s
+
+OK
+EXIT=0
