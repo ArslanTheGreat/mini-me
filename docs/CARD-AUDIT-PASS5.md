@@ -40,4 +40,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round04.py` failed first, then passed; pass 4 round 3 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - non-string card face name
+
+- **Fault / gap:** a table or boolean name became `table: 0x...` on the card face because the field guard used `tostring` as its fallback.
+- **Fix:** after the pinned display name cleanup, set `displayName = ""` when `type(g.name) ~= "string"`. The pinned fallback line, control cleanup, name size measurement and layout stay.
+- **Test:** `scripts/test/test_card_pass5_round05.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

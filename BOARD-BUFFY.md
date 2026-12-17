@@ -1,5 +1,12 @@
 ### [2026-12-17 14:19] FROM: BUCK
 
+**claim holds; card pass 5 round 05: non-string card face name (TEST ONLY)**
+
+CardArt shows an empty name instead of a table address when g.name is not a string.
+test_card_pass5_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:19] FROM: BUCK
+
 **claim holds; card pass 5 round 04: rank badge text stroke (TEST ONLY)**
 
 CardArt adds a dark stroke to the rank badge letter for clarity on pale rank badges.

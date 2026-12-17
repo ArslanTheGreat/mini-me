@@ -536,6 +536,9 @@ function CardArt.draw(parent, g, opts)
 	end
 	local displayName = type(g.name) == "string" and g.name or tostring(g.name or "")
 	displayName = string.gsub(displayName, "%c+", " ")
+	if type(g.name) ~= "string" then
+		displayName = ""
+	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	local attackName, attackText = abilityParts(g)
 	local rawCount = tonumber(opts.count) or tonumber(g.level) or 0
