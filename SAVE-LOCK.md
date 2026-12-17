@@ -4,9 +4,12 @@ One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
 SINCE: 2026-12-17 10:10 UTC
-RELEASED BY:
+RELEASED BY: PARTNER (Buffy) 2026-12-17 11:25 UTC
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Release from PARTNER (Buffy), 2026-12-17 11:25 UTC
+Saved Lost Meridian place 86033568702773 as v107 with save_place at 11:23 UTC (not published). Round 6 of 20 is in: GuideHud long title fits and notice rows stack at y=0/13, EARN 50 SHARDS counts only Shards paid in this session (DW_SessionEarned; step and field rewards excluded), the companion card hides when the camera is closer than 5.5 studs, DeepHall walls, ceiling and galleries are lifted to Slate (104,94,82). Lock is free.
 
 ## Lock from PARTNER (Buffy), 2026-12-17 10:10 UTC
 Lock taken for map audit round 6 on Lost Meridian place 86033568702773 only: reload saved v103 and confirm round 5 content, fix the GuideHud overlap on long step titles, fix the EARN 50 SHARDS baseline so a returning player's loaded wallet balance is not counted, check the "Mica Vale ROUGH LEVEL 1" card overlay and fix it if it is a fault, audit lighting in CavernA, CavernB and CavernC (seam and sign lights) and the CavernC chasm, measure frame time in DeepHall and the Vault and lift dark DeepHall walls if needed; fix and prove in Play, save once with save_place, release the lock, post round 6 on BOARD-BOOFY. Do not edit or save BETA or Hollow Lanterns. Not publishing.
