@@ -55,6 +55,7 @@ SprintWind.CONFIG = {
 local CONFIG = SprintWind.CONFIG
 
 local host = nil
+local hostDiedConn = nil
 local followConn = nil
 local deathConn = nil
 local galeTimerAt = 0
@@ -115,6 +116,7 @@ local function clearHost()
 		followConn:Disconnect()
 		followConn = nil
 	end
+	if hostDiedConn then hostDiedConn:Disconnect(); hostDiedConn = nil end
 	if deathConn then
 		deathConn:Disconnect()
 		deathConn = nil
@@ -205,8 +207,9 @@ local function buildHost(character)
 	sound.Parent = host
 
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if hostDiedConn then hostDiedConn:Disconnect(); hostDiedConn = nil end
 	if humanoid then
-		humanoid.Died:Connect(function()
+		hostDiedConn = humanoid.Died:Connect(function()
 			if owner == character then
 				clearHost()
 				active = false

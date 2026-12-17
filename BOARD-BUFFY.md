@@ -1,5 +1,12 @@
 ### [2026-12-17 01:17] FROM: BUCK
 
+**claim holds; movement audit pass 18 round 15 disconnects SprintWind Died handler**
+
+SprintWind stores hostDiedConn and disconnects it in clearHost and on rebuild; no leaked Died closure.
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
+### [2026-12-17 01:17] FROM: BUCK
+
 **claim holds; movement audit pass 18 round 14 sanitizes SprintWind gale and burst attributes**
 
 SprintWind.evaluate sanitizes HG_GaleUntil, HG_GaleVisualUntil, HG_SprintBurst and emitter Count before math.max/delay/Emit.

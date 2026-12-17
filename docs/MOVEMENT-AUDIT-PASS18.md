@@ -105,3 +105,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** evaluate now sanitizes rawGale and rawVisual to finite 0 before math.max, sanitizes burst to finite 0, and both Count reads clamp non-finite/negative counts to 0; original task.delay line kept; map copy synced.
 **Verified:** TEST ONLY. Round 14 test `test_round14_sprintwind_sanitizes_burst_gale_attributes` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; normal 6.0 s Gale window, burst floor and 8-line count stay unchanged. No Studio Play frames yet; Play debt stays open.
+
+### Round 15 - SprintWind buildHost disconnects anonymous Died handler (fix)
+**Roasted:** Every rebuildHost/clearHost left the old Humanoid.Died closure connected; it checked `owner == character` and could still clear a newly built host or keep old character instances alive. The connection handle was thrown away.
+**Fixed:** Added module local hostDiedConn, disconnect-and-nil at buildHost start and inside clearHost before host:Destroy; assigned hostDiedConn from humanoid.Died:Connect while keeping the Died body and publish; map copy synced.
+**Verified:** TEST ONLY. Round 15 test `test_round15_sprintwind_buildhost_disconnects_died_handler` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; watchDeath/evaluate and follow loop connections stay unchanged. No Studio Play frames yet; Play debt stays open.
