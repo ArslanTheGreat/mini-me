@@ -1,0 +1,61 @@
+"""Movement audit pass 21: fresh movement state fixes (TEST ONLY).
+
+Pass 21 starts on main at caf42975 after pass 20 closure. Every round failed first on old source,
+then passed after the fix. R6 only, joint C0 only, never Right Shoulder.Transform, no R15.
+No Studio Play was done: every round is TEST ONLY with exact Play checks in
+docs/MOVEMENT-AUDIT-PASS21.md.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "projects" / "hidden-gems-beta" / "src"
+MAP = ROOT / "projects" / "hidden-gems"
+
+
+def code(path: Path) -> str:
+    return "\n".join(line.split("--", 1)[0] for line in path.read_text(encoding="utf-8").splitlines())
+
+
+class MovementPass21Test(unittest.TestCase):
+    def section(self, text: str, start: str, end: str) -> str:
+        at = text.index(start)
+        return text[at:text.index(end, at)]
+
+    def same_map_copy(self, rel: str) -> None:
+        folder = "Shared" if rel.startswith("shared/") else "Client"
+        beta = SRC / rel
+        target = MAP / folder / Path(rel).name
+        self.assertEqual(beta.read_bytes(), target.read_bytes(), f"map copy differs: {rel}")
+
+    def baseline_ok(self) -> None:
+        result = subprocess.run(
+            ["python3", "scripts/baseline.py", "verify"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        self.assertIn("BASELINE OK", result.stdout)
+
+    def test_round01_parkour_slide_switch_off_keeps_speed(self) -> None:
+        p = code(SRC / "shared" / "Parkour.luau")
+        block = self.section(p, 'elseif state.mode == "slide" then', 'elseif state.mode == "roll" then')
+        self.assertIn("if S.on then", block)
+        self.assertLess(block.index("if S.on then"), block.index("state.speed = math.max(state.speed - S.decay * dt, S.floor)"))
+        self.assertLess(block.index("state.speed = math.max(state.speed - S.decay * dt, S.floor)"), block.index("if not S.on or not grounded then"))
+        def slide_step(speed, on, dt=0.1):
+            if on:
+                speed = max(speed - 8.0 * dt, 12.0)
+            return speed
+        self.assertEqual(24.0, slide_step(24.0, False))
+        self.assertAlmostEqual(23.2, slide_step(24.0, True))
+        self.same_map_copy("shared/Parkour.luau")
+        self.baseline_ok()

@@ -1,3 +1,10 @@
+### [2026-12-17 03:20] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 01: Parkour slide switch off no longer decays speed (TEST ONLY)**
+
+Fault: Parkour slide branch decayed speed before checking CFG.slide.on; with the switch off mid-slide the plan speed still changed.
+Fix: slide decay is now inside if S.on, so switch off leaves speed untouched while the exit cooldown and ended marker still run.
+Focused pass 21 round 01 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
 
 
 ### [2026-12-17 03:05] FROM: BUCK

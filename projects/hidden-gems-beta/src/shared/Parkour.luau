@@ -337,7 +337,9 @@ function Parkour.step(state, input, dt)
 		end
 	elseif state.mode == "slide" then
 		local S = CFG.slide
-		state.speed = math.max(state.speed - S.decay * dt, S.floor)
+		if S.on then
+			state.speed = math.max(state.speed - S.decay * dt, S.floor)
+		end
 		if not S.on or not grounded then
 			state.mode = if grounded then "ground" else "air"
 			state.height = 0

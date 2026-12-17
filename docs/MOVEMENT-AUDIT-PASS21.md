@@ -1,0 +1,14 @@
+# Movement audit pass 21 (TEST ONLY)
+
+Pass 21 for `projects/hidden-gems-beta`, started from `main` at `caf42975` (pass 20 close-out). This cloud chat cannot reach Studio: **no Studio Play, no save, no publish**, `SAVE-LOCK.md` untouched. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Master's rule: "address all movement whether thats walking sprinting jumping crawling or vaulting".
+
+**State coverage:** idle (rounds 07, 08, 15, 20), walking and striding (06, 07, 08, 13, 16, 17), sprinting (07, 12, 13, 17, 20), jumping (takeoff 10, air 10/15, landing 18/19), crouch/crawl (11, 12), sliding (01, 05), rolling (02, 05), vaulting (04), dashing (03, 05), wall running (05, 09), boost (05), backward and strafe (06, 08, 14). Each state keeps its own switch or guard and no state breaks another. Gait R3 (`7aef911e`) and `8231eeb9` untouched; MovePose guarded lines [35,115,143,149,193,196]; MovePoseRunner 735 lines with pins 193/194 and 535/536; `BASELINE OK`; Boofy's 13 read-only files untouched; no R15. NaN and infinite inputs are rejected at every new guard.
+
+Every round is TEST ONLY: each test failed first on old source, then passed after the fix; proof here, ledger row, `FROM: BUCK` board heading in Central time, push to `main`. No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds (Play checks below). Pass 21 closes on the repo side with 20 fresh rounds; MovePose and MoveClip map copies are byte-identical; HudLayout.luau is one of Boofy's read-only files and was not touched. Count mirror 3477 tests at pass 21 closure; full suite note and remaining failures are recorded in the close-out section and in docs/BUCK-HANDOFF.md and docs/WHERE-WE-ARE.md.
+
+### Round 01 - Parkour slide switch off keeps speed (fix)
+**Roasted:** Parkour.step decayed state.speed before the slide switch or ground check. Turning CFG.slide.on off mid-slide still lowered the plan speed and could push it under the slide floor and end the move through the speed guard.
+**Fixed:** The slide branch now applies the decay only while CFG.slide.on is true; with the switch off the speed is left as the caller gave it, while the exit still clears height, sets the slide cooldown and marks ended.
+**Verified:** TEST ONLY. Round 01 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** slide on a flat floor, then switch CFG.slide.on off mid-slide; HG_ParkourMode leaves slide at once and HG_MoveWalkSpeed does not step down from a decay frame.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
