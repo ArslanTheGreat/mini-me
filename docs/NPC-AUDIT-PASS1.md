@@ -145,6 +145,31 @@ Tests/helper/research: `scripts/test/npc_v794_helpers.py`,
 No `SAVE-LOCK.md` edit; no Boofy read-only file edit; no protected R6 file edit; no save; no
 publish; no Studio Play frames.
 
+## Merged with origin/main (card pass 1 and map round 13, TEST ONLY)
+
+`origin/main` moved by 20 commits while pass 1 closed (card pass 1 rounds 1-14, map audit round
+13, progress guardian sweep). Merge `19dec018` combined both lanes: card source/tests/docs and
+NPC source/tests/docs are both present; conflicts in `BOARD-BUFFY.md`, `docs/BUCK-HANDOFF.md`,
+`docs/WHERE-WE-ARE.md` and `docs/PROOF-LEDGER.md` were resolved by keeping both lanes' additive
+blocks in full (all 20 NPC ledger rows and all card ledger rows remain; ledger check now has 1102
+TEST ONLY rows). Final sync commit on top carries the **3855**-test mirror.
+
+Merged-tree checks after the sync:
+
+- `python scripts/maintain.py --ack-source --write --tests 3855` then `--check --tests 3855`:
+  `maintain: 3855 tests; progress feed, docs and links are consistent`; `test_count_mirror` 2 OK.
+- `python scripts/proof_ledger.py --check`: 0 PLAY FRAME, 4 PC ONLY, 1102 TEST ONLY (includes
+  the 20 new NPC rows and card rows).
+- Merged full suite: `Ran 3855 tests in 73.267s`, `FAILED (failures=3, skipped=1783)`. The
+  three remaining failures are outside the NPC lane and unchanged from `origin/main`:
+  `test_card_pass1_round09.test_stat_label_uses_stat_rect_and_bond_format`,
+  `test_card_pass1_round13.test_billboard_scale_comes_from_the_card_ratio`, and
+  `test_card_plate.TheType.test_the_smallest_label_is_12`. No NPC/People/TownFolk/NpcTalk/
+  TalkBox/WorldMotionClient/Guidance test failed. The card lane owns those source/test pins; this
+  lane did not edit them.
+- The NPC-only 20 round tests still pass, map copies are byte-identical, and all pass 1 rows stay
+  TEST ONLY with 0 Studio Play frames.
+
 ## What still needs Studio Play (0 Play frames used)
 
 Studio was not opened or driven this pass: the bridge `/health` answered with 0 Studio windows,

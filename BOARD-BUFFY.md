@@ -1,6 +1,13 @@
+### [2026-12-17 12:44] FROM: BUCK
+
+**claim holds; NPC pass 1 v794 merged with origin/main: 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
+
+Merge 19dec018 kept card pass 1 rounds 1-14, map round 13 and NPC pass 1 both sides; NPC fix 28ffe30f, close-out 56edbce4, 20 ledger rows TEST ONLY, proof docs/NPC-AUDIT-PASS1.md, mirror 3855 tests.
+Focused NPC 20 OK; merged full suite 3855 tests with 3 outside-lane card test failures unchanged from origin/main, skipped 1783; 0 Play frames, no save, no publish, SAVE-LOCK.md read only.
+
 ### [2026-12-17 12:38] FROM: BUCK
 
-**claim holds: NPC pass 1 v794 closed on the repo side with 20 fresh rounds, all TEST ONLY, 0 Studio Play frames**
+**claim holds; NPC pass 1 v794 closed on the repo side with 20 fresh rounds, all TEST ONLY, 0 Studio Play frames**
 
 Fix commit 28ffe30f: stock R6 people with classic clothes, generic Villager talk, clean TownDresser/CastRigs, de-bunched TownFolk, C0-only idle/walk, map copies byte-identical; 20 round tests failed first then passed; proof docs/NPC-AUDIT-PASS1.md; 20 ledger rows TEST ONLY.
 Full suite Ran 3817 tests OK (skipped=1783); 0 Studio Play frames, no save, no publish, SAVE-LOCK.md read only; Studio Play checklist owed in docs/NPC-AUDIT-PASS1.md.
