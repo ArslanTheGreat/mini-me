@@ -1,3 +1,10 @@
+### [2026-12-17 01:58] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 02: PickaxeCarry requires the Handle to stay inside its pickaxe Tool (TEST ONLY)**
+
+targetFor, attach and resolve accepted a Handle child reparented outside the pickaxe Tool, so the carry followed a detached part.
+targetFor, attach and resolve now require handle.Parent == tool before the pickaxe can carry or bind its grip. Focused pass 13 round 02 test passes; all 445 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 01:57] FROM: BUCK
 
 **claim holds; pickaxe audit pass 13 round 01: PickaxeCarry drops the carry when the pickaxe tool is disabled (TEST ONLY)**

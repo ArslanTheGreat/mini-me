@@ -146,6 +146,10 @@ function PickaxeCarry.targetFor(tool, character): number
 	if not handle or not handle:IsA("BasePart") then
 		return 0
 	end
+	-- Pass 13 round 2: the Handle must still belong to this pickaxe Tool.
+	if handle.Parent ~= tool then
+		return 0
+	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
 	if not hum then
 		return 0
@@ -201,6 +205,10 @@ end
 local function resolve(st)
 	local character, tool = st.character, st.tool
 	if not character or not character.Parent or not tool or tool.Parent ~= character then
+		return nil
+	end
+	-- Pass 13 round 2: resolve only a Handle that is still a child of the pickaxe Tool.
+	if handle.Parent ~= tool then
 		return nil
 	end
 	local arm = character:FindFirstChild("Right Arm")
@@ -358,6 +366,10 @@ function PickaxeCarry.attach(tool, character)
 	-- Pass 12 round 4: attach needs a real BasePart Handle before it binds the carry step.
 	local handle = tool:FindFirstChild("Handle")
 	if not handle or not handle:IsA("BasePart") then
+		return nil
+	end
+	-- Pass 13 round 2: a reparented Handle cannot bind the carry.
+	if handle.Parent ~= tool then
 		return nil
 	end
 	local attr = tool:GetAttribute("GripC0")
