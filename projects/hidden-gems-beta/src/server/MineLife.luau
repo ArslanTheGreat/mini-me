@@ -654,6 +654,13 @@ local function startRemotes()
 			print("[MineLife] bare hand swing refused: no pickaxe in hand")
 			return
 		end
+		-- Pass 4 round 2: a dead body cannot swing at creatures.
+		local body = player.Character
+		local bodyHum = body and body:FindFirstChildOfClass("Humanoid")
+		if bodyHum and type(bodyHum.Health) == "number" and bodyHum.Health <= 0 then
+			print("[MineLife] dead body swing refused")
+			return
+		end
 		player:SetAttribute("Mine_Swings", (player:GetAttribute("Mine_Swings") or 0) + 1)
 		-- Pass 161: the seam hit moved to PhysicalMining, which binds its own listener on the same Swing remote.
 		-- One swing, one strike, and a place with no MineLife still gets a hit and a reason when it is refused.

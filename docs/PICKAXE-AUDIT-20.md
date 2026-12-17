@@ -100,6 +100,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 4 round 02** - Refuse a dead Humanoid in the MineLife creature swing listener. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round02.py`. Proof: `captures/pickaxe-audit-pass4/round-02/`.
+
 - **Pass 4 round 01** - Refuse a dead Humanoid in PhysicalMining.strike. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round01.py`. Proof: `captures/pickaxe-audit-pass4/round-01/`.
 
 - **Pass 3 round 20** - Make ToolUse.start idempotent. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round20.py`. Proof: `captures/pickaxe-audit-pass3/round-20/`.
