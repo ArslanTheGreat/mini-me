@@ -109,6 +109,13 @@ function Shop.start()
 		return { gems = gems(player), shards = (Wallet().ensure(player).shards or 0) }
 	end
 
+	local gemkinFn = Instance.new("RemoteFunction")
+	gemkinFn.Name = "Gemkin"
+	gemkinFn.Parent = folder
+	gemkinFn.OnServerInvoke = function(player, id)
+		return Shop.gemkin(player, id)
+	end
+
 	print(string.format("[Shop] ready: %d items, wallet in shards", #ITEMS))
 	return "Shop ready"
 end
@@ -119,6 +126,7 @@ Shop.ITEMS = ITEMS
 -- These are the only Shop.state and Shop.buy definitions; Shop.start calls Shop.buy with all three arguments.
 local Outfitters = require(script.Parent.Parent:WaitForChild("Outfitters"))
 local WalletMod = require(script.Parent:WaitForChild("Wallet"))
+local Growth = require(script.Parent.Parent:WaitForChild("GemGrowth"))
 function Shop.state(player)
 	local data = Outfitters.state(player)
 	if type(data) == "table" then
@@ -145,6 +153,24 @@ function Shop.buy(player, id, action)
 		result.ok = result.items ~= nil and result.owned ~= nil
 	end
 	return result
+end
+
+-- Round 14: the Gemkin screen asks here. No id reads the list; an id spends copies on one step.
+function Shop.gemkin(player, id)
+	local profile = Save().profile(player)
+	local line = nil
+	local ok = nil
+	if type(id) == "string" and id ~= "" then
+		ok, line = Growth.upgrade(profile, id)
+		if ok then
+			Save().push(player)
+			Save().save(player)
+		end
+	end
+	local screen = Growth.screen(profile)
+	screen.ok = ok
+	screen.line = line or string.format("%d Gemkin in your bag", screen.held or 0)
+	return screen
 end
 
 return Shop

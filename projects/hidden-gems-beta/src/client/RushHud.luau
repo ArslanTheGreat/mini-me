@@ -138,6 +138,7 @@ local lastLine = nil
 local lastSpark = nil
 local lastCarry = nil
 local lastCarryText = nil
+local lastLineVisible = false
 local lastGuideOpen = false
 
 -- Pass 9 round 6: the carry line gives way while the field guide panel is open over it.
@@ -153,8 +154,7 @@ end
 local function drawLine()
 	local left = player:GetAttribute("Rush_Left")
 	local name = player:GetAttribute("Rush_Name")
-	local finite = type(left) == "number" and left == left and left ~= math.huge and left ~= -math.huge
-	local secs = if finite then math.max(0, math.floor(left)) else 0
+	local secs = if type(left) == "number" then math.max(0, math.floor(left)) else 0
 	local text = if type(name) == "string"
 		then string.format("%s   -   %d s left   -   triple Shards", name, secs)
 		else ""
@@ -171,15 +171,18 @@ end
 
 local function refresh()
 	local nowOpen = player:GetAttribute("Rush_Open") == true
-	if nowOpen ~= open then
-		open = nowOpen
-		line.Visible = open
+	open = nowOpen
+	local edge = playerGui:GetAttribute("EdgeMenu")
+	local blocked = guideOpen() or (type(edge) == "string" and edge ~= "")
+	local showLine = open and not blocked
+	if showLine ~= lastLineVisible then
+		lastLineVisible = showLine
+		line.Visible = showLine
 	end
-	if open then
+	if showLine then
 		drawLine()
 	end
 	local hasCore = player:GetAttribute("Rush_Carry") == true
-	local blocked = guideOpen()
 	lastGuideOpen = blocked
 	local showCarry = hasCore and not blocked
 	if showCarry ~= lastCarry then
@@ -208,6 +211,7 @@ for _, name in ipairs({ "Rush_Open", "Rush_Left", "Rush_Name", "Rush_Carry", "Ru
 	player:GetAttributeChangedSignal(name):Connect(refresh)
 end
 watchGuide()
+playerGui:GetAttributeChangedSignal("EdgeMenu"):Connect(refresh)
 refresh()
 
 task.spawn(function()
