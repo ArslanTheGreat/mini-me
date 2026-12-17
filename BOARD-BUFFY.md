@@ -5,6 +5,11 @@
 Added docs/GIRLS-ABILITY-NAME-DIFFS.md: repo Roster vs live GemkinMining first ability name, description text, live second ability and sources for pippa, anwe, lyn, letty; lists three options, owner call open.
 Repo/doc only: no game code, no Roster.luau edit, no Studio or live place change.
 
+**claim holds; blocky body Play runbook added for R6 rows 2 and 4 (Studio setup, f01-f05 shots, pass/fail)**
+
+Added docs/BLOCKY-BODY-PLAY-RUNBOOK.md: exact Studio StarterCharacter and LoadCharacterAppearance=false steps, Edit and Play rig read-back, before/after respawn clips f01-f05, pass/fail for rows 2 and 4, no save without SAVE-LOCK, no publish.
+Repo/doc side, TEST ONLY: checked BlockyBody, BlockyLook, StarterCharacter, default.project.json, rows 1/2/4 and tests; no game code changed; 14 blocky tests pass; stale fallback wording and Config leftovers listed as open items.
+
 ### [2026-12-17 02:02] FROM: BUCK
 
 **claim holds; pickaxe audit pass 4 (pass 334): contact study audited, hit range 13 studs, owner option costs**
