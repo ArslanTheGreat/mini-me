@@ -7,6 +7,11 @@ test_card_pass4_round16 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 14:01] FROM: BUCK
 
+**claim holds; pickaxe feel pass 3 round 19: impact bar tween is cancelled on the next hit (TEST ONLY)**
+
+stores state.barTween, cancels any old bar tween before a new bar starts, and cancels and clears it on frame end and in clearLook. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:01] FROM: BUCK
 **claim holds; card pass 4 round 15: tap page heading clean name (TEST ONLY)**
 
 CardArt cleans the tap page heading from type-checked names and sets End truncation; pinned creation line kept.

@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:01 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 19: impact bar tween is cancelled on the next hit (TEST ONLY)
+
+- **Round 19:** the impact bar tween was not tracked, so a quick second hit could inherit the old fade and vanish early. stores state.barTween, cancels any old bar tween before a new bar starts, and cancels and clears it on frame end and in clearLook. Focused test `scripts/test/test_pickaxe_feel_pass3_round19.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:01 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 18: fast hits build shared streak heat (TEST ONLY)
 
 - **Round 18:** consecutive fast hits used the same heat as a single slow hit, so the third swing did not feel hotter than the opener. adds hitStreakWindow 0.9, hitStreakStep 0.08 and hitStreakMax 0.24; onImpact tracks a streak capped at two steps and publishes hitHeat; slash and sparks add streak to hotMix and impact scale grows by 1 + streak * 0.6; clearLook resets the streak. Focused test `scripts/test/test_pickaxe_feel_pass3_round18.py` failed first then passed.
