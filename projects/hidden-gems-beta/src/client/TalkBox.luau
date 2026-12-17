@@ -362,6 +362,19 @@ local function watch()
 		return
 	end
 	if hum and hum.WalkSpeed ~= 0 then
+		if not savedHumanoid or savedHumanoid ~= hum then
+			local speed = finiteWalk(hum.WalkSpeed)
+			if speed and speed > 0 then
+				savedWalk = hum.WalkSpeed
+				if type(savedWalk) ~= "number" then
+					savedWalk = speed
+				end
+				savedHumanoid = hum
+			elseif not speed then
+				savedWalk = FALLBACK_WALK
+				savedHumanoid = hum
+			end
+		end
 		hum.WalkSpeed = 0
 	end
 	local vp = viewport()

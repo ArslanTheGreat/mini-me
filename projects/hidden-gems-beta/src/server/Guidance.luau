@@ -932,22 +932,34 @@ end
 
 -- ---------------------------------------------------------------- quest givers
 local function attach(inst: Instance?, label: string)
-	if not inst or inst:FindFirstChild("QuestPrompt") then
+	if not inst then
 		return nil
 	end
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.Name = "QuestPrompt"
+	local prompt = inst:FindFirstChild("QuestPrompt")
+	if prompt and not prompt:IsA("ProximityPrompt") then
+		prompt:Destroy()
+		prompt = nil
+	end
+	if not prompt then
+		prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "QuestPrompt"
+		prompt.Parent = inst
+	end
 	prompt.ActionText = "Accept quest"
 	prompt.ObjectText = label
 	prompt.HoldDuration = 0
 	prompt.MaxActivationDistance = 9
 	prompt.RequiresLineOfSight = false
 	prompt.Enabled = false
-	prompt.Parent = inst
-	prompt.Triggered:Connect(function(player)
-		Guidance.accept(player)
-	end)
-	table.insert(prompts, prompt)
+	if not prompt:GetAttribute("HG_QuestWired") then
+		prompt:SetAttribute("HG_QuestWired", true)
+		prompt.Triggered:Connect(function(player)
+			Guidance.accept(player)
+		end)
+	end
+	if not table.find(prompts, prompt) then
+		table.insert(prompts, prompt)
+	end
 	return prompt
 end
 

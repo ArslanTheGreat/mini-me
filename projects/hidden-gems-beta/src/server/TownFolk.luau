@@ -252,7 +252,14 @@ local FOLK = {
 	},
 }
 
+local function finiteNumber(v): boolean
+	return type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge
+end
+
 local function floorAt(x: number, z: number, fromY: number): number?
+	if not finiteNumber(x) or not finiteNumber(z) or not finiteNumber(fromY) then
+		return nil
+	end
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { workspace:FindFirstChild("TownFolk") }
@@ -263,6 +270,9 @@ local function floorAt(x: number, z: number, fromY: number): number?
 end
 
 local function clearAt(x: number, y: number, z: number): boolean
+	if not finiteNumber(x) or not finiteNumber(y) or not finiteNumber(z) then
+		return false
+	end
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { workspace:FindFirstChild("TownFolk") }
@@ -298,7 +308,7 @@ local function nearestDoorway(pos: Vector3): (string, number)
 	return best, bestDist
 end
 
-local function findSpot(x: number, z: number): (number, number)
+local function findSpot(x: number, z: number): (number?, number?)
 	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 } }
 	for _, off in ipairs(ring) do
 		local cx, cz = x + off[1], z + off[2]
@@ -307,7 +317,7 @@ local function findSpot(x: number, z: number): (number, number)
 			return cx, cz
 		end
 	end
-	return x, z
+	return nil, nil
 end
 
 local started = false
@@ -334,15 +344,31 @@ function TownFolk.start()
 
 	for _, cfg in ipairs(FOLK) do
 		local x, z = cfg.x, cfg.z
+		local path = nil
 		if cfg.loop then
-			local path = {}
+			local label = {}
+			local missing = false
+			path = {}
 			for _, wp in ipairs(cfg.loop) do
-				local y = floorAt(wp.X, wp.Z, 20) or 0
-				table.insert(path, string.format("%.0f,%.0f,%.0f", wp.X, y, wp.Z))
+				local y = floorAt(wp.X, wp.Z, 20)
+				if not y then
+					missing = true
+					break
+				end
+				table.insert(label, string.format("%.0f,%.0f,%.0f", wp.X, y, wp.Z))
+				table.insert(path, Vector3.new(wp.X, y + 3.0, wp.Z))
 			end
-			print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(path, " -> ")))
+			if missing or #path < 2 then
+				warn(string.format("[Folk] loop %s has no floor on every waypoint; skipped", cfg.name))
+				continue
+			end
+			print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(label, " -> ")))
 		else
 			x, z = findSpot(cfg.x, cfg.z)
+			if not x or not z then
+				warn(string.format("[Folk] no clear floor spot for %s near %.0f,%.0f; skipped", cfg.name, cfg.x, cfg.z))
+				continue
+			end
 		end
 
 		local model = People.build(cfg)
@@ -357,11 +383,6 @@ function TownFolk.start()
 		if cfg.role == "sit" then
 			People.sit(model, look * CFrame.new(0, -1.2, 0))
 		elseif cfg.loop then
-			local path = {}
-			for _, wp in ipairs(cfg.loop) do
-				local y = floorAt(wp.X, wp.Z, 20) or 0
-				table.insert(path, Vector3.new(wp.X, y + 3.0, wp.Z))
-			end
 			People.walkLoop(model, path, 4.5)
 		else
 			People.stand(model, look)

@@ -1,4 +1,4 @@
-"""Pass 12 round 12: CastRigs rebuilds when its folder is gone and waits for TownFolk."""
+"""Pass 12 round 12 (updated by NPC pass 2): retired CastRigs never needs TownFolk or a folder."""
 
 from __future__ import annotations
 
@@ -14,40 +14,29 @@ class MapPass12Round12(unittest.TestCase):
         self.raw = SRC.read_text(encoding="utf-8")
         self.start = self.raw[self.raw.index("function CastRigs.start()"):]
 
-    def test_start_guard_and_folk_check_order(self) -> None:
+    def test_no_townfolk_or_folder_dependency(self) -> None:
         self.assertIn("if started then", self.start)
-        self.assertIn("if folder and folder.Parent then", self.start)
-        self.assertIn('local folk = workspace:FindFirstChild("TownFolk")', self.start)
-        self.assertLess(self.start.index("if started then"), self.start.index("if folder and folder.Parent then"))
-        self.assertLess(self.start.index('local folk = workspace:FindFirstChild("TownFolk")'), self.start.index("started = true"))
-        self.assertLess(self.start.index("started = true"), self.start.index('workspace:FindFirstChild("HG_CastRigs")'))
-        self.assertLess(self.start.index("made = 0"), self.start.index('workspace:FindFirstChild("HG_CastRigs")'))
+        self.assertIn("started = true", self.start)
+        self.assertNotIn('workspace:FindFirstChild("TownFolk")', self.raw)
+        self.assertNotIn('workspace:FindFirstChild("HG_CastRigs")', self.raw)
+        self.assertNotIn("folder", self.start)
+        self.assertNotIn("require", self.start)
 
-    def test_missing_townfolk_does_not_lock_and_late_rebuild_works(self) -> None:
-        state = {"started": False, "folder": None, "folk": None, "builds": 0, "joints": 0}
+    def test_late_townfolk_needs_no_rebuild(self) -> None:
+        state = {"started": False, "prints": 0, "folk": None}
 
-        def start() -> None:
-            if state["started"] and state["folder"] and state["folder"]["parent"]:
-                return
-            if not state["folk"]:
-                return
+        def start() -> int:
+            if state["started"]:
+                return 0
             state["started"] = True
-            state["folder"] = {"parent": True}
-            state["builds"] += 1
-            state["joints"] += 6
+            state["prints"] += 1
+            return 0
 
-        start()
-        self.assertFalse(state["started"])
-        self.assertIsNone(state["folder"])
+        self.assertEqual(0, start())
+        self.assertEqual(0, start())
         state["folk"] = {"parent": True}
-        start()
-        start()
-        self.assertEqual(1, state["builds"])
-        self.assertEqual(6, state["joints"])
-        state["folder"]["parent"] = False
-        start()
-        self.assertEqual(2, state["builds"])
-        self.assertEqual(12, state["joints"])
+        self.assertEqual(0, start())
+        self.assertEqual(1, state["prints"])
 
 
 if __name__ == "__main__":

@@ -30,6 +30,41 @@ local JOINT_NAMES = {
 	rightHip = "Right Hip",
 }
 
+local function finiteNumber(value): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+local function finitePoint(point): boolean
+	if point == nil then
+		return false
+	end
+	local ok, x, y, z = pcall(function()
+		return point.X, point.Y, point.Z
+	end)
+	return ok and finiteNumber(x) and finiteNumber(y) and finiteNumber(z)
+end
+
+local function isModelInstance(value): boolean
+	if not value then
+		return false
+	end
+	local ok, isModel = pcall(function()
+		return value:IsA("Model")
+	end)
+	return ok and isModel
+end
+
+local function catalogId(value): boolean
+	return finiteNumber(value) and value > 0 and value % 1 == 0
+end
+
+local function safeWalkSpeed(value): number
+	if not finiteNumber(value) or value <= 0 then
+		return 5
+	end
+	return value
+end
+
 local function faceOn(head: BasePart, accent: Color3)
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "Face"
@@ -62,6 +97,14 @@ end
 -- height, width, hair and hat fields from the old R15 table are accepted and ignored: R6 stays
 -- stock blocky, and hair and hats are not welded parts.
 function People.build(cfg): Model?
+	if type(cfg) ~= "table" then
+		warn("[People] build needs a config table")
+		return nil
+	end
+	if type(cfg.id) ~= "string" or cfg.id == "" then
+		warn("[People] build needs a non-empty string id")
+		return nil
+	end
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = cfg.skin
 	desc.TorsoColor = cfg.shirt
@@ -76,10 +119,10 @@ function People.build(cfg): Model?
 	desc.BodyTypeScale = 0
 	desc.ProportionScale = 0
 	desc.GraphicTShirt = 0
-	if type(cfg.shirtId) == "number" and cfg.shirtId > 0 then
+	if catalogId(cfg.shirtId) then
 		desc.Shirt = cfg.shirtId
 	end
-	if type(cfg.pantsId) == "number" and cfg.pantsId > 0 then
+	if catalogId(cfg.pantsId) then
 		desc.Pants = cfg.pantsId
 	end
 
@@ -91,10 +134,24 @@ function People.build(cfg): Model?
 		desc:Destroy()
 		return nil
 	end
+	local okModel, isModel = pcall(function()
+		return model:IsA("Model")
+	end)
+	if not okModel or not isModel then
+		warn("[People] R6 rig is not a Model for " .. tostring(cfg.id))
+		pcall(function() model:Destroy() end)
+		desc:Destroy()
+		return nil
+	end
 	desc:Destroy()
 
 	model.Name = "Person_" .. cfg.id
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	if not humanoid then
+		warn("[People] R6 rig has no Humanoid for " .. tostring(cfg.id))
+		model:Destroy()
+		return nil
+	end
 	local head = model:FindFirstChild("Head")
 	local torso = model:FindFirstChild("Torso")
 	local root = model:FindFirstChild("HumanoidRootPart")
@@ -180,6 +237,20 @@ local function place(model: Model, floorCF: CFrame)
 		model:PivotTo(floorCF)
 		return
 	end
+	if not root:IsA("BasePart") or not foot:IsA("BasePart") then
+		model:PivotTo(floorCF)
+		return
+	end
+	local okCF, fx, fy, fz = pcall(function()
+		return floorCF.Position.X, floorCF.Position.Y, floorCF.Position.Z
+	end)
+	local okLook, lx, ly, lz = pcall(function()
+		return floorCF.LookVector.X, floorCF.LookVector.Y, floorCF.LookVector.Z
+	end)
+	if not okCF or not okLook or not finiteNumber(fx) or not finiteNumber(fy) or not finiteNumber(fz)
+		or not finiteNumber(lx) or not finiteNumber(ly) or not finiteNumber(lz) then
+		return
+	end
 	local feetY = (foot :: BasePart).Position.Y - (foot :: BasePart).Size.Y / 2
 	local offset = root.Position.Y - feetY
 	-- Pass 142: the home points in the dress table sit up to 3 studs above the street, so the people
@@ -203,6 +274,9 @@ People.place = place
 
 -- a person who stays on the spot and turns to the nearest player
 function People.stand(model: Model, home: CFrame)
+	if not isModelInstance(model) or home == nil then
+		return nil
+	end
 	local root = model:FindFirstChild("HumanoidRootPart")
 	if root and root:IsA("BasePart") then
 		root.Anchored = true
@@ -217,6 +291,11 @@ function People.stand(model: Model, home: CFrame)
 		headYaw = 0,
 		idle = true,
 	}
+	for index = #tracked, 1, -1 do
+		if tracked[index].model == model then
+			table.remove(tracked, index)
+		end
+	end
 	table.insert(tracked, entry)
 	return entry
 end
@@ -231,13 +310,25 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?)
 	if type(waypoints) ~= "table" or #waypoints < 2 then
 		return nil
 	end
+	if not isModelInstance(model) then
+		return nil
+	end
+	for _, point in ipairs(waypoints) do
+		if not finitePoint(point) then
+			return nil
+		end
+	end
+	local first, second = waypoints[1], waypoints[2]
+	if first.X == second.X and first.Y == second.Y and first.Z == second.Z then
+		return nil
+	end
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 	local root = model:FindFirstChild("HumanoidRootPart")
 	if not humanoid or not root then
 		return nil
 	end
 	root.Anchored = false
-	humanoid.WalkSpeed = speed or 5
+	humanoid.WalkSpeed = safeWalkSpeed(speed)
 	place(model, CFrame.lookAt(waypoints[1], waypoints[2]))
 	local entry = {
 		model = model,
@@ -344,6 +435,9 @@ end
 -- the bubble boards, the look-at and the walkers, at 10 Hz
 local clock = 0
 RunService.Heartbeat:Connect(function(dt)
+	if not finiteNumber(dt) or dt < 0 then
+		return
+	end
 	clock += dt
 	-- Pass 11 round 7: a destroyed model leaves the tracked list instead of only being skipped, so
 	-- every TownFolk rebuild does not leave nine dead entries in the loop forever.

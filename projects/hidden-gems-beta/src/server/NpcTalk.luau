@@ -47,6 +47,9 @@ local ROLE_ORDER = { "smith", "shopkeeper", "queue", "well_keeper", "sweeper", "
 
 -- The lines for a person. Every line is cut at MAX_LINE and there are never more than MAX_LINES.
 function NpcTalk.linesFor(name: string): { string }
+	if type(name) ~= "string" then
+		name = ""
+	end
 	local lower = string.lower(name)
 	local chosen = NpcTalk.DEFAULT
 	for _, role in ipairs(ROLE_ORDER) do
@@ -90,17 +93,30 @@ local function isPerson(model): boolean
 end
 
 -- The real name to reveal in the talk box after the player presses Talk.
+local function tidyName(value): string
+	if type(value) ~= "string" then
+		return ""
+	end
+	local trimmed = string.gsub(value, "^%s+", "")
+	trimmed = string.gsub(trimmed, "%s+$", "")
+	return trimmed
+end
+
 local function nameFor(model): string
-	local name = model:GetAttribute("PersonName")
-	if type(name) == "string" and name ~= "" then
+	local name = tidyName(model:GetAttribute("PersonName"))
+	if name ~= "" then
 		return name
 	end
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	local displayName = humanoid and humanoid.DisplayName or ""
-	if type(displayName) ~= "string" or displayName == "" or displayName == "Humanoid" or displayName == model.Name then
+	local displayName = tidyName(humanoid and humanoid.DisplayName or "")
+	if displayName == "" or displayName == "Humanoid" or displayName == model.Name then
 		displayName = string.gsub(model.Name, "^Person_", "")
 		displayName = string.gsub(displayName, "^Girl_", "")
 		displayName = string.gsub(displayName, "_", " ")
+		displayName = tidyName(displayName)
+	end
+	if displayName == "" then
+		return "Villager"
 	end
 	return displayName
 end
@@ -113,6 +129,10 @@ function NpcTalk.start()
 		return NpcTalk.dressed or 0
 	end
 	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
+	if remote and not remote:IsA("RemoteEvent") then
+		remote:Destroy()
+		remote = nil
+	end
 	if not remote then
 		remote = Instance.new("RemoteEvent")
 		remote.Name = NpcTalk.REMOTE
@@ -147,17 +167,21 @@ function NpcTalk.start()
 		if not prompt then
 			prompt = Instance.new("ProximityPrompt")
 			prompt.Name = "HG_TalkPrompt"
-			prompt.ActionText = "Talk"
-			prompt.ObjectText = NpcTalk.PROMPT
-			prompt.HoldDuration = 0
-			prompt.MaxActivationDistance = NpcTalk.REACH
-			prompt.RequiresLineOfSight = false
-			prompt.KeyboardKeyCode = Enum.KeyCode.E
 			prompt.Parent = model
 			prompts += 1
 		end
+		prompt.ActionText = "Talk"
 		prompt.ObjectText = NpcTalk.PROMPT
+		prompt.HoldDuration = 0
+		prompt.MaxActivationDistance = NpcTalk.REACH
+		prompt.RequiresLineOfSight = false
+		prompt.KeyboardKeyCode = Enum.KeyCode.E
+		prompt.Enabled = true
 		local said = model:FindFirstChild("HG_LastLine")
+		if said and not said:IsA("StringValue") then
+			said:Destroy()
+			said = nil
+		end
 		if not said then
 			said = Instance.new("StringValue")
 			said.Name = "HG_LastLine"
