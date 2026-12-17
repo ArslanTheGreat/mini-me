@@ -1,5 +1,12 @@
 ### [2026-12-17 17:31] FROM: BUCK
 
+**claim holds; card look pass 12 round 15: detail bad row cleanup (TEST ONLY)**
+
+GirlCardsClient cleans detail state when openDetail resolves a non-table row.
+test_card_pass12_round15 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:31] FROM: BUCK
+
 **claim holds; card look pass 12 round 14: escape detail id clear (TEST ONLY)**
 
 GirlCardsClient clears detailGirlId on Escape while keeping detail-first close behavior.
