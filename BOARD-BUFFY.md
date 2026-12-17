@@ -1,5 +1,13 @@
 ### [2026-12-17 04:58] FROM: BUCK
 
+**claim holds; movement audit pass 22 round 04: MoveFeel restores camera roll 3 walk and 5 sprint into the turn plus 1.5 travel roll (TEST ONLY)**
+
+Fault: Baseline 3d9c0208 left MoveFeel steady-camera only with MoveFeel.targetRoll() returning 0 and no camera CFrame write, so a turn had no camera lean and the local player's view stayed flat.
+Fix: MoveFeel.ROLL = { walk = 3, sprint = 5, travel = 1.5, enter = 0.30, leave = 0.35, max = 6.5 }; MoveFeel.targetRoll(turnBank, sprint, side) maps the full turn bank (6 walk, 9 sprint) to 3 or 5 degrees and adds 1.5 degrees times the travel side, clamped to 6.5; rollFrame eases with the 0.30 s enter and 0.35 s leave times, publishes HG_CameraRoll on player and character, and applies camera.CFrame = camera.CFrame * CFrame.Angles(0, 0, math.rad(MoveFeel.roll)). Bound in the existing HG_RunArms render step beside armFrame.
+Checks: focused `test_movement_pass22` round 04 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:58] FROM: BUCK
+
 **claim holds; movement audit pass 22 round 03 test model fix: 8 x 0.7 + 6 = 11.6 (TEST ONLY)**
 
 Round 03 model expected 11.5 for 8 x 0.7 + 6; corrected to 11.6. Source unchanged. TEST ONLY, 0 Studio Play frames.

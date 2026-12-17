@@ -33,3 +33,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk a left strafe while turning left and read HG_PoseBank: direction bank 8 plus turn bank 6 reads 14 (clamped); sprint turn reads up to 14; straight forward walk reads 0; backward diagonal reads bank 4 clamped with turn; compare the hip roll with clip sheet 8865 strafe and turn frames.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 04 - MoveFeel restores camera roll 3 walk and 5 sprint into the turn plus 1.5 travel roll (fix)
+**Roasted:** Baseline 3d9c0208 left MoveFeel steady-camera only with MoveFeel.targetRoll() returning 0 and no camera CFrame write, so a turn had no camera lean and the local player's view stayed flat.
+**Fixed:** MoveFeel.ROLL = { walk = 3, sprint = 5, travel = 1.5, enter = 0.30, leave = 0.35, max = 6.5 }; MoveFeel.targetRoll(turnBank, sprint, side) maps the full turn bank (6 walk, 9 sprint) to 3 or 5 degrees and adds 1.5 degrees times the travel side, clamped to 6.5; rollFrame eases with the 0.30 s enter and 0.35 s leave times, publishes HG_CameraRoll on player and character, and applies camera.CFrame = camera.CFrame * CFrame.Angles(0, 0, math.rad(MoveFeel.roll)). Bound in the existing HG_RunArms render step beside armFrame.
+**Verified:** TEST ONLY. Round 04 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk a turn and watch the camera roll up to 3 degrees into the turn; sprint a turn and watch up to 5 degrees; strafe and watch a small 1.5 degree travel roll; straight walk keeps the camera level; compare the horizon tilt with clip sheets 8865-8868. Read HG_CameraRoll on the character.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
