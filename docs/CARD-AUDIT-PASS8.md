@@ -59,3 +59,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** clear the edge list and hide the edge when viewH is under edgeTop + CardArt.H after the maxFit trim and before the draw loop; fit guards, three-slot cap and slot math kept.
 - **Test:** `scripts/test/test_card_pass8_round08.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 4-line short-screen edge hide block present. TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - party edge slot name safe id
+
+- **Fault / gap:** slot.Name joined girl.id directly, so a table id raised on concatenation and a NaN number id printed an odd slot name.
+- **Fix:** build slotId from string or finite number ids and use ? for anything else before setting the slot name; party guard, draw, button and swap kept.
+- **Test:** `scripts/test/test_card_pass8_round09.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 8-line slotId guard present with no direct name join. TEST ONLY, 0 Studio Play frames.
