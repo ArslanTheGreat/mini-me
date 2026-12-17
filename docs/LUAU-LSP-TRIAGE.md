@@ -516,3 +516,80 @@ older heading-less commits, and `test_standing_rules` for the silent `BOARD-BOOF
 - The earlier planned `Batch 6 - Shop duplicate definitions and argument count` item in the
   suggested order above is still open and was not part of this batch; `server/Shop.luau` was
   not touched.
+
+## Batch 7 - require/sourcemap investigation and test count mirror (2026-12-17)
+
+Fresh `luau-lsp` **1.70.1** run on the synced tree (`origin/main` at `b6e1b1ad`, after the map
+pass 8 round 1 commit) with the old documented command (no `--sourcemap`): exit 1, **142
+`.luau` files**, **276 findings**: **275 `TypeError`** and 1 `LocalUnused`
+(`PhotoModeClient` `watchedGui`, still left alone because it is pinned by the movement test).
+The 2 extra TypeErrors against Batch 6's 273 come from `65c26523` (map pass 8 round 1), which
+adds require/sourcemap noise.
+
+### Where the require/sourcemap findings come from
+
+- The repository already has the sourcemap tooling: `Makefile` target `sourcemap` runs
+  `rojo sourcemap default.project.json -o ../../sourcemap.json` inside
+  `projects/hidden-gems-beta`, and target `lint` runs `luau-lsp analyze` from that project
+  directory with `--sourcemap=../../sourcemap.json`.
+- `sourcemap.json` is **not missing by accident**: it is generated, gitignored
+  (`.gitignore`: `sourcemap.json`), and was simply absent on this fresh checkout. The old
+  documented command in the earlier batches did not pass `--sourcemap`, so every `require`
+  was unresolved.
+- Running from the repo root with `projects/hidden-gems-beta/src/...` paths and
+  `--sourcemap=sourcemap.json` still reports 136 `TypeError` findings, because the paths in
+  the Rojo sourcemap are relative to `projects/hidden-gems-beta`. Run from that project
+  directory, as `make lint` does.
+
+Exact command that clears the noise (from the repo root):
+
+```bash
+bash scripts/setup_tools.sh rojo luau-lsp
+make sourcemap
+make lint
+```
+
+`make lint` exits 1 while findings remain; `make sourcemap` writes the gitignored
+`sourcemap.json` (13,621 bytes on this tree).
+
+### Findings without and with the sourcemap
+
+| Category | No sourcemap | With `make sourcemap` + `make lint` |
+| --- | ---: | ---: |
+| `Unknown require` | 135 | 1 |
+| `Value of type 'Instance?' could be nil` on require lines | 135 | 0 |
+| `Value of type 'Instance?' could be nil` (`script.Parent`, `PhysicalMining:116,119`) | 2 | 0 |
+| External-type key (`Config:6`, `Mining:6`) | 2 | 0 |
+| `Value of type 'Tween?' could be nil` (`MineLifeClient:159`) | 1 | 1 |
+| `LocalUnused` (`PhotoModeClient:16` `watchedGui`) | 1 | 1 |
+| **Total** | **276** | **3** |
+
+The sourcemap clears **273 findings** (272 `TypeError` plus 0 `LocalUnused`: every
+`Unknown require` except `Outfitters`, every `Instance?` nilability finding, and both
+external-type keys). No require path, game source, test, or existing doc entry was edited for
+this group. Only this Batch 7 section was added.
+
+### Remaining findings after the sourcemap (3)
+
+- `server/Shop.luau` (game path `game/ServerScriptService/BetaServer/Shop`, line 120 col 20)
+  `Unknown require: game/ServerScriptService/Outfitters`. `Outfitters` is not a module in
+  `projects/hidden-gems-beta/src` or its `default.project.json` tree, so the generated
+  sourcemap cannot map it. Left untouched; no require edit was made to silence it.
+- `client/MineLifeClient.luau:159:2` `Value of type 'Tween?' could be nil` - open from
+  Batch 5; file is in the pickaxe stream.
+- `client/PhotoModeClient.luau:16:7` `LocalUnused` `watchedGui` - open from Batch 3;
+  movement file and line pinned by `scripts/test/test_movement_pass1_round08.py`.
+
+### Test count mirror
+
+The full suite on this tree ran **2093 tests** before the mirror sync: the 2 count-mirror
+failures (`test_count_mirror`: README and feed said 2091 while the suite holds 2093) plus 2
+pre-existing failures (`test_every_push_posts` on older headingless commits and
+`test_standing_rules` for the silent `BOARD-BOOFY.md`). After the sync, a fresh-checkout run
+(no `.tools`) gives **2093 tests, 2 failures, 235 skips** - only the 2 pre-existing failures.
+With the pinned `.tools` toolchain installed (rojo 7.7.1, luau 0.749, luau-lsp 1.70.1), 4
+Luau-spec harness tests (`test_bare_hands`, `test_first_two_minutes_audit`,
+`test_map_pass4_round18` x2) run instead of skipping and fail on current `origin/main`; they
+are unrelated to this doc-only change. `test_pipeline` needs `rojo` plus `luau-analyze` in
+`.tools`. The mirror was synced to **2093** (`python3 scripts/maintain.py --write --tests
+2093`), which updates only the README header and the first `Python tests` feed check line.
