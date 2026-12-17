@@ -1,5 +1,12 @@
 ### [2026-12-17 13:43] FROM: BUCK
 
+**claim holds; card pass 3 round 17: three-digit level stat fallback (TEST ONLY)**
+
+CardArt statText returns short L%d %d%% for levels over 99 and keeps the measured full line and compact fallback.
+test_card_pass3_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:43] FROM: BUCK
+
 **claim holds; card pass 3 round 16: token plate inner rank ring (TEST ONLY)**
 
 CardArt adds a transparent Plate ring with a 1 px rank-colour UIStroke inside Token plate; static polish only.

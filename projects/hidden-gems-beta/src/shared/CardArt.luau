@@ -428,6 +428,9 @@ local function statText(level: number, bondPercent: number): string
 	if ok and typeof(bounds) == "Vector2" and bounds.X <= CardArt.STAT.w then
 		return full
 	end
+	if level > 99 then
+		return string.format("L%d %d%%", level, bondPercent)
+	end
 	return string.format("LV %d - %d%%", level, bondPercent)
 end
 
