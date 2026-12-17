@@ -1717,3 +1717,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 7 | 2 | FindGround lips and seam ledge set CanTouch=false | pending | TEST ONLY |
 | pickaxe pass 20 | 02 | Fault: ToolUse.start reused a same-named non-RemoteEvent child as HG_ToolUse, so a Part or Folder named HG_ToolUse broke OnServerEvent. Fix: start now destroys a non-RemoteEvent HG_ToolUse child and creates a real RemoteEvent. | pending | TEST ONLY |
 | pickaxe pass 20 | 03 | Fault: ToolUse bandage compared and added to raw hum.Health, so a non-number, NaN or infinite Health errored or poisoned the heal. Fix: bandage reads hp and maxHealth as finite numbers with a 100 fallback before the heal. | pending | TEST ONLY |
+| pickaxe pass 20 | 04 | Fault: MineLife.hitCreature accepted a positive infinite amount, so one creature hit broke it in one blow. Fix: hitCreature resets amount == math.huge to 8 after the existing positive number guard. | pending | TEST ONLY |
