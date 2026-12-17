@@ -1,5 +1,13 @@
 ### [2026-12-17 03:21] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 03: Parkour dash switch off or expiry no longer raises speed (TEST ONLY)**
+
+Fault: Parkour dash branch applied the D.speed floor before checking D.on and state.t, so switch off or expiry still changed speed.
+Fix: dash now checks not D.on or state.t <= 0 first and applies D.speed only in the active else branch.
+Focused pass 21 round 03 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:21] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 02: Parkour roll switch off or expiry no longer raises speed (TEST ONLY)**
 
 Fault: Parkour roll branch applied the R.speed floor before checking R.on and state.t, so switch off or expiry still changed speed.

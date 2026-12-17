@@ -395,10 +395,11 @@ function Parkour.step(state, input, dt)
 		end
 	elseif state.mode == "dash" then
 		local D = CFG.dash
-		state.speed = math.max(state.speed, D.speed)
 		if not D.on or state.t <= 0 then
 			state.mode = if grounded then "ground" else "air"
 			state.ended = "dash"
+		else
+			state.speed = math.max(state.speed, D.speed)
 		end
 	elseif state.mode == "wallrun" then
 		local W = CFG.wallRun

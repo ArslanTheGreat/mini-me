@@ -75,3 +75,19 @@ class MovementPass21Test(unittest.TestCase):
         self.assertEqual(22.0, roll_step(20.0, True, 0.2))
         self.same_map_copy("shared/Parkour.luau")
         self.baseline_ok()
+
+    def test_round03_parkour_dash_switch_off_no_speed_floor(self) -> None:
+        p = code(SRC / "shared" / "Parkour.luau")
+        block = self.section(p, 'elseif state.mode == "dash" then', 'elseif state.mode == "wallrun" then')
+        self.assertIn("if not D.on or state.t <= 0 then", block)
+        self.assertLess(block.index("if not D.on or state.t <= 0 then"), block.index("state.speed = math.max(state.speed, D.speed)"))
+        self.assertNotIn('state.speed = math.max(state.speed, D.speed)\n\t\tif not D.on', block)
+        def dash_step(speed, on, t, floor=60.0):
+            if not on or t <= 0:
+                return speed
+            return max(speed, floor)
+        self.assertEqual(26.0, dash_step(26.0, False, 0.1))
+        self.assertEqual(26.0, dash_step(26.0, True, 0.0))
+        self.assertEqual(60.0, dash_step(26.0, True, 0.1))
+        self.same_map_copy("shared/Parkour.luau")
+        self.baseline_ok()

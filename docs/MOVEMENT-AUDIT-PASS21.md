@@ -19,3 +19,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 02 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** roll with Alt, then switch CFG.roll.on off or let the roll timer end; the plan speed is not raised and HG_ParkourMode returns to ground or air.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 03 - Parkour dash switch off and expiry keep speed (fix)
+**Roasted:** The dash branch raised state.speed to CFG.dash.speed before checking CFG.dash.on or the timer. Switching dash off mid-dash or expiring the last dash frame still raised the plan speed to the dash value.
+**Fixed:** The dash exit check now runs first; only an active dash (D.on and state.t > 0) applies D.speed, while exit clears mode and marks ended.
+**Verified:** TEST ONLY. Round 03 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** dash with J, then switch CFG.dash.on off mid-dash or let the timer end; HG_MoveWalkSpeed does not jump to dash speed and the dash flag clears.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
