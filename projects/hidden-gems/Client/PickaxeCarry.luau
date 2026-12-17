@@ -24,6 +24,7 @@ PickaxeCarry.SWING_DROP = { 0, 0.012, 0.022 }
 PickaxeCarry.DROP_BLEND = 0.10
 PickaxeCarry.DROP_BLEND_STAGE = { 1.0, 0.85, 1.15 }
 PickaxeCarry.DROP_DEPTH_STAGE = { 1.0, 0.88, 1.18 }
+PickaxeCarry.DROP_RETURN_STAGE = { 1.0, 0.9, 1.1 }
 PickaxeCarry.RETURN_HOLD_SECONDS = 0.04
 PickaxeCarry.RETURN_HOLD_STAGE = { 0.04, 0.03, 0.055 }
 PickaxeCarry.RETURN_BLEND_STAGE = { 1.0, 0.92, 1.12 }
@@ -370,6 +371,19 @@ function PickaxeCarry.dropDepthFor(stage): number
 		value = 1.0
 	end
 	return math.clamp(value, 0.75, 1.25)
+end
+
+function PickaxeCarry.dropReturnFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.DROP_RETURN_STAGE[n]
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 1.0
+	end
+	return math.clamp(value, 0.8, 1.2)
 end
 
 function PickaxeCarry.swingDropFor(stage): number
@@ -1355,6 +1369,10 @@ function PickaxeCarry.step(dt)
 		dropBlend = 0.10
 	end
 	dropBlend = dropBlend * stageDrop
+	local stageDropReturn = PickaxeCarry.dropReturnFor(rawStage)
+	if target ~= 0 then
+		dropBlend = dropBlend * stageDropReturn
+	end
 	st.drop = smoothValue(st.drop, dropTarget, step, dropBlend)
 	local leanTarget = if target == 0 then PickaxeCarry.swingLeanFor(rawStage) else 0
 	local leanDepth = PickaxeCarry.leanDepthFor(rawStage)

@@ -13585,5 +13585,5 @@ Pickaxe feel pass 7 round 20/20: Pass 7 close-out. Set FEEL_PASS 7 in PickaxeCar
 <!-- pickaxe-feel-pass7:end -->
 
 <!-- pickaxe-feel-pass8:start -->
-Pickaxe feel pass 8 round 08/20: Landing strafe sway. Add LAND_STRAFE_SWAY 0.012 and add land * strafe * landStrafeSway * carryWeight to side after the landing head dip. Focused test test_pickaxe_feel_pass8_round08.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 8 round 09/20: Stage drop return timing. Add DROP_RETURN_STAGE { 1.0, 0.9, 1.1 } and dropReturnFor(stage) clamped to 0.8..1.2, scale dropBlend by it when target is not zero, and keep the pass 7 round 9 pin. Focused test test_pickaxe_feel_pass8_round09.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass8:end -->

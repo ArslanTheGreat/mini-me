@@ -59,3 +59,10 @@
 - Fix: Add LAND_STRAFE_SWAY 0.012 and add land * strafe * landStrafeSway * carryWeight to side after the landing head dip.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round08.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 09: Stage drop return timing
+
+- Fault: All three swings eased the drop back out at the same rate, so the return drop read flat.
+- Fix: Add DROP_RETURN_STAGE { 1.0, 0.9, 1.1 } and dropReturnFor(stage) clamped to 0.8..1.2, scale dropBlend by it when target is not zero, and keep the pass 7 round 9 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round09.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
