@@ -406,6 +406,9 @@ getNameSize = function(name: string): number
 	if safe == "" then
 		return CardArt.NAME_MIN
 	end
+	if not string.find(safe, "%S") then
+		return CardArt.NAME_MIN
+	end
 	local ok, size = pcall(function()
 		local TextService = game:GetService("TextService")
 		for _, candidate in ipairs(CardArt.NAME_SIZES) do

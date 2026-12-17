@@ -1,5 +1,12 @@
 ### [2026-12-17 14:04] FROM: BUCK
 
+**claim holds; card pass 4 round 19: whitespace name floor (TEST ONLY)**
+
+CardArt.getNameSize returns NAME_MIN for whitespace-only names after the pinned empty guard.
+test_card_pass4_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:04] FROM: BUCK
+
 **claim holds; card pass 4 round 18: bad art id guard (TEST ONLY)**
 
 CardArt.artId rejects nil, NaN, infinity and odd id types before indexing the art table.

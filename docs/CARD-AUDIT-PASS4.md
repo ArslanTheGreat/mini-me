@@ -138,4 +138,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round18.py` failed first, then passed; pass 1 round 19 and pass 3 round 18 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - whitespace-only name floor
+
+- **Fault / gap:** a name of only spaces or tabs is not empty after control cleanup, so `getNameSize` measured blank text through every size instead of returning the floor.
+- **Fix:** after the pinned empty-name guard in `getNameSize`, added `if not string.find(safe, "%S") then return CardArt.NAME_MIN end`. Size list, pcall, widest-word check and fallback stay.
+- **Test:** `scripts/test/test_card_pass4_round19.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
