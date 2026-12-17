@@ -1,3 +1,30 @@
+## Update 2026-12-17 13:54 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 12: slash stage core heat uses a valid stage row (TEST ONLY)
+
+- **Round 12:** slash read feel.hotMix before the stage block declared it, so the stage multiplier was lost at runtime and the slash core had no stage heat. moves the stage, feel and swing reads above the hot mix, adds swingFeel(stage).core to the slash hot mix with finite clamps, so the right diagonal burns warmest and the down opener stays coolest. Focused test `scripts/test/test_pickaxe_feel_pass3_round12.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:54 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 11: stage slash afterglow and pop scale (TEST ONLY)
+
+- **Round 11:** the slash kept one linger time and one pop scale for all three swings, so the left and right hits did not read quicker or heavier. slash reads swingFeel(stage).afterglow to scale its linger time and swingFeel(stage).pop to scale its spawn pop; left lands quicker with a smaller pop and right lingers longer with a bigger pop. Focused test `scripts/test/test_pickaxe_feel_pass3_round11.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:53 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 10: slash sweep order follows the stage (TEST ONLY)
+
+- **Round 10:** all three swings faded their slash segments in the same order, so the left diagonal did not sweep into the right diagonal. slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger. Focused test `scripts/test/test_pickaxe_feel_pass3_round10.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+## Update 2026-12-17 13:53 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4065 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:51 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4064 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:52 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 09: shared per-stage swing read rows (TEST ONLY)
+
+- **Round 09:** the three swings had no shared row for sweep direction, afterglow, pop, core heat, impact hold or hit palette, so each effect guessed on its own. adds PickaxeJuice.STAGE_SWING rows down/left/right with sweep, afterglow, pop, core, frameHold, barWarm and hot colour, plus finite clamping PickaxeJuice.swingFeel(stage). Focused test `scripts/test/test_pickaxe_feel_pass3_round09.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - card pass 3 closed on the repo side (TEST ONLY)
 
 - **Done:** floating-cards lane pass 3 on top of pass 2 close-out (`43042e76`), 20 fresh rounds, each failing test first, real fix, passing focused test, proof in `docs/CARD-AUDIT-PASS3.md`, `docs/PROOF-LEDGER.md` row with real round hash and `TEST ONLY`, Central-time `FROM: BUCK` `claim holds;` heading, commit, merge `origin/main` before push, and push to `main`. No reset, no force-push.

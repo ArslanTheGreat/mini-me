@@ -52,3 +52,27 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round08.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 09 — shared per-stage swing read rows
+- Fault: the three swings had no shared row for sweep direction, afterglow, pop, core heat, impact hold or hit palette, so each effect guessed on its own.
+- Fix: adds PickaxeJuice.STAGE_SWING rows down/left/right with sweep, afterglow, pop, core, frameHold, barWarm and hot colour, plus finite clamping PickaxeJuice.swingFeel(stage).
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round09.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 10 — slash sweep order follows the stage
+- Fault: all three swings faded their slash segments in the same order, so the left diagonal did not sweep into the right diagonal.
+- Fix: slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round10.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 11 — stage slash afterglow and pop scale
+- Fault: the slash kept one linger time and one pop scale for all three swings, so the left and right hits did not read quicker or heavier.
+- Fix: slash reads swingFeel(stage).afterglow to scale its linger time and swingFeel(stage).pop to scale its spawn pop; left lands quicker with a smaller pop and right lingers longer with a bigger pop.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round11.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 12 — slash stage core heat uses a valid stage row
+- Fault: slash read feel.hotMix before the stage block declared it, so the stage multiplier was lost at runtime and the slash core had no stage heat.
+- Fix: moves the stage, feel and swing reads above the hot mix, adds swingFeel(stage).core to the slash hot mix with finite clamps, so the right diagonal burns warmest and the down opener stays coolest.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round12.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
