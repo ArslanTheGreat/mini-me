@@ -14,6 +14,16 @@ test_card_pass3_round04 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:31] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 3993 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3993; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:31] FROM: BUCK
+
+**claim holds; world pass 2 round 10: Village reveal core count rejects non-finite BETA_Cores (TEST ONLY)**
+
+VillageReveal coreCount now validates BETA_Cores as a finite number and returns math.max(0, math.floor(value)), else 0; BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 **claim holds; card pass 3 round 03: billboard soft backing plate (TEST ONLY)**
 
 GirlCompanions adds a dark rounded Card back plate at 1.04 x 1.03 behind the floating billboard.

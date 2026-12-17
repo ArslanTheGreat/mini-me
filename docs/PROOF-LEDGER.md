@@ -1220,11 +1220,13 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 
 | world pass 2 | 7 | Fault: PhotoHelper.shoot accepted NaN/infinite distance, height and angle through tonumber into the camera. Fix: added finiteNumber and parsed distance/height/angle with 20/1.6/0 fallbacks in BETA and map copies. | 1ebef4a0 | TEST ONLY |
 | world pass 2 | 8 | Fault: PhotoHelper.shoot cast a zero/negative sight ray when the target was within 0.5 studs. Fix: guarded the ray with dist > 0.5 and reported too close to sight otherwise in BETA and map copies; floorUnder line untouched. | f793a9ab | TEST ONLY |
-| world pass 2 | 9 | Fault: PhotoHelper.floorUnder ray could land on water because it lacked IgnoreWater. Fix: added params.IgnoreWater = true alongside RespectCanCollide and kept the fallback in BETA and map copies. | pending | TEST ONLY |
+| world pass 2 | 9 | Fault: PhotoHelper.floorUnder ray could land on water because it lacked IgnoreWater. Fix: added params.IgnoreWater = true alongside RespectCanCollide and kept the fallback in BETA and map copies. | 8d275efe | TEST ONLY |
 
 | world pass 2 | 8 | Fault: PhotoHelper.shoot cast a zero/negative sight ray when the target was within 0.5 studs. Fix: guarded the ray with dist > 0.5 and reported too close to sight otherwise in BETA and map copies; floorUnder line untouched. | pending | TEST ONLY |
 | card pass 3 | 1 | Fault/gap: billboard redraw signature covered met/bond only. Fix: include name, rarity, zoneName and artId in refreshCardArt signature; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| world pass 2 | 10 | Fault: VillageReveal coreCount printed NaN/infinite or negative fractional BETA_Cores. Fix: coreCount rejects non-number/non-finite values with 0 and floors/clamps the rest with math.max(0, ...) in BETA and map copies. | pending | TEST ONLY |
+
 | card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 4 | Fault/gap: rarity tier headers ran into card grids. Fix: Header rule 1 px at y 20, full width, #463E3A at 0.25 transparency, ZIndex 31; grid sizes and breakpoints kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 5 | Fault/gap: last card row sat tight against scroll bottom. Fix: scrollPad.PaddingBottom 12 px beside 6 px right pad; grid and layout filters kept. No Boofy read-only file touched. | pending | TEST ONLY |

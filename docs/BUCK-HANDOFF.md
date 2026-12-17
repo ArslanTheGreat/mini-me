@@ -1,3 +1,12 @@
+## Update 2026-12-17 13:31 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 3993 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:31 Central (Thursday) (BUCK) - world audit pass 2 round 10 (TEST ONLY)
+
+- **Round 10:** VillageReveal coreCount now rejects non-finite BETA_Cores and floors/clamps counts in BETA and map copies (`client/VillageReveal.luau`); test_world_pass2_round10 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:30 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 3990 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

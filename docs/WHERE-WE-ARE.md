@@ -1,3 +1,10 @@
+## Update 2026-12-17 13:31 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 3993; 0 Studio Play frames.
+
+## Update 2026-12-17 13:31 Central - world audit pass 2 round 10 (TEST ONLY)
+
+- World pass 2 round 10 (TEST ONLY): VillageReveal coreCount finite integer guard; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 13:30 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3990; 0 Studio Play frames.
