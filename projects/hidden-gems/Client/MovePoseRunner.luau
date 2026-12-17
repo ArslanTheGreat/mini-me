@@ -175,7 +175,7 @@ end
 
 -- Turn the body and pick the heading. Called once a frame before the joints are written.
 function MovePoseRunner.turn(runner, moveX, moveZ, dt)
-	local humanoid = runner.humanoid; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end
+	local humanoid = runner.humanoid; if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
 	local root = runner.root
 	if not humanoid or not root then
 		return 0

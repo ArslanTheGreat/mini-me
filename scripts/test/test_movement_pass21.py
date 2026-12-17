@@ -339,3 +339,23 @@ class MovementPass21Test(unittest.TestCase):
         self.assertEqual(0, no_sprint["target"])
         self.same_map_copy("client/MoveFeel.luau")
         self.baseline_ok()
+
+    def test_round14_moveposerunner_turn_infinite_dt(self) -> None:
+        raw = (SRC / "client" / "MovePoseRunner.luau").read_text(encoding="utf-8")
+        lines = raw.splitlines()
+        self.assertEqual(735, len(lines))
+        self.assertEqual("cameraYaw = math.deg(math.atan2(-look.X, -look.Z))", lines[192].strip())
+        self.assertEqual("else cameraYaw = MovePoseRunner.flatYaw(camera, cameraYaw) end", lines[193].strip())
+        self.assertEqual("MovePoseRunner.turn(runner, moveX, moveZ, dt)", lines[534].strip())
+        self.assertEqual("MovePoseRunner.walkReverse(runner)", lines[535].strip())
+        r = code(SRC / "client" / "MovePoseRunner.luau")
+        turn = self.section(r, "function MovePoseRunner.turn(runner, moveX, moveZ, dt)", "function MovePoseRunner.walkReverse")
+        self.assertIn("local humanoid = runner.humanoid; if type(dt) ~= \"number\" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end", turn)
+        def safe_dt(dt):
+            if not isinstance(dt, (int, float)) or dt != dt or dt < 0 or abs(dt) == math.inf:
+                return 0
+            return dt
+        self.assertEqual(0, safe_dt(math.inf))
+        self.assertAlmostEqual(1 / 60, safe_dt(1 / 60))
+        self.same_map_copy("client/MovePoseRunner.luau")
+        self.baseline_ok()

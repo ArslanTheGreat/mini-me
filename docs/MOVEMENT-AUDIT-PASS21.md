@@ -96,3 +96,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 13 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** sprint with a tool equipped or HG_IKControl present; HG_RunArmsWeight rises, HG_RunArmsExtraLeft is non-zero and the left shoulder animates while Right Shoulder.Transform is never written and the right shoulder stays on its base C0.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 14 - MovePoseRunner turn infinite dt guard (fix)
+**Roasted:** MovePoseRunner.turn rejected NaN and negative dt but accepted infinite dt, so the turn and lean ease ran with infinite dt and snapped the facing and every deferred row in one frame.
+**Fixed:** The turn dt guard now also rejects math.abs(dt) == math.huge and sets dt to 0 in place; MovePoseRunner stays 735 lines with pinned lines 193/194 and 535/536 unchanged.
+**Verified:** TEST ONLY. Round 14 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk, strafe, backpedal and turn with a probe dt of inf; heading and lean hold their previous values without a one-frame snap and no NaN attribute appears.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

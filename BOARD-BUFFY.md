@@ -1,5 +1,13 @@
 ### [2026-12-17 03:22] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 14: MovePoseRunner.turn rejects infinite dt (TEST ONLY)**
+
+Fault: MovePoseRunner.turn normalized NaN and negative dt but let infinite dt snap the turn and deferred rows.
+Fix: MovePoseRunner.turn dt guard now rejects math.abs(dt) == math.huge and uses dt = 0 in place with line count 735 preserved.
+Focused pass 21 round 14 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 13: MoveFeel sprint arms keep the left arm swing when a tool or IK occupies the right arm (TEST ONLY)**
 
 Fault: MoveFeel gated the whole sprint arm target on rightAllowed, so carrying a tool or IK active dropped the left arm extra swing.
