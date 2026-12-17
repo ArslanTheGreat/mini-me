@@ -1,3 +1,10 @@
+### [2026-12-17 17:09] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 01: TownFolk face styles survive look targets (TEST ONLY)**
+
+TownFolk FOLK gave each person a string face style and then a second field also called face holding the look target, so Lua kept only the Vector3 and Nell, Rowe and Pip lost their narrow/round face styles. Fix: rename the look target to look and read cfg.look in TownFolk.start.
+test_npc_pass7_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 22:50] FROM: BUCK
 
 **claim holds; pickaxe audit pass 19 round 20: MiningService.onPrompt sanitizes the Regrow attribute (TEST ONLY)**
