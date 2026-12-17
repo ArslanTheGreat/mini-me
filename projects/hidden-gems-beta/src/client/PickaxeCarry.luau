@@ -373,6 +373,15 @@ function PickaxeCarry.step(dt)
 		return
 	end
 	local carryC0 = st.arm.CFrame:Inverse() * st.torso.CFrame * PickaxeCarry.carryHandleCFrame() * joint.C1
+	-- Pass 15 round 3: huge finite arm/torso/joint inputs can overflow the product; never lerp a non-finite C0.
+	if not finiteCFrame(carryC0) then
+		st.weight = 0
+		st.carrying = false
+		joint.C0 = st.restC0
+		character:SetAttribute("HG_PickCarry", 0)
+		character:SetAttribute("HG_PickCarryState", "grip")
+		return
+	end
 	joint.C0 = st.restC0:Lerp(carryC0, eased)
 	local pose = if weight <= 0 then "grip" elseif target == 1 and weight >= 1 then "carry" elseif target == 1 then "blend" else "swing"
 	character:SetAttribute("HG_PickCarry", weight)
