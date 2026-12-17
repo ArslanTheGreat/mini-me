@@ -1,3 +1,9 @@
+### [2026-12-17 01:43] FROM: BUCK
+
+**claim holds; The Forge and Roblox pickaxe research added to docs**
+
+New docs/FORGE-PICKAXE-RESEARCH.md: The Forge mining stats, rock HP and power gates, swing controls, and Roblox swing/hit timing patterns.
+
 ### [2026-12-17 01:41] FROM: BUCK
 
 **claim holds; BUCK handoff refreshed to 2026-12-17 01:40 UTC (BETA v778, round 12 running)**
