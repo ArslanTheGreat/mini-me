@@ -49,4 +49,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass8_round07.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - player leaving talk clears line and hold
+
+- **Fault / gap:** The PlayerRemoving handler dropped the pending last table entry but left the speaker's HG_LastLine and HG_TalkHold behind, so a walker stayed paused after its player left. Fix: clear both on the previous speaker when a player leaves.
+- **Test:** `scripts/test/test_npc_pass8_round08.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

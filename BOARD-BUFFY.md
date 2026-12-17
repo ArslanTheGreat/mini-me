@@ -1,5 +1,12 @@
 ### [2026-12-17 17:33] FROM: BUCK
 
+**claim holds; NPC pass 8 v794 round 08: player leaving talk clears line and hold (TEST ONLY)**
+
+The PlayerRemoving handler dropped the pending last table entry but left the speaker's HG_LastLine and HG_TalkHold behind, so a walker stayed paused after its player left. Fix: clear both on the previous speaker when a player leaves.
+test_npc_pass8_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:33] FROM: BUCK
+
 **claim holds; NPC pass 8 v794 round 07: equal-name walkers still keep apart (TEST ONLY)**
 
 The walker separation tie-break compared only model names, so two walkers with the same model name both skipped the pause and walked together. Fix: give each walker a creation sequence and compare sequence when names match.

@@ -216,6 +216,14 @@ function NpcTalk.start()
 		remoteWired = true
 		if Players.PlayerRemoving and Players.PlayerRemoving.Connect then
 			Players.PlayerRemoving:Connect(function(player)
+				local previous = last[player]
+				if previous and previous.who then
+					local said = previous.who:FindFirstChild("HG_LastLine")
+					if said and said:IsA("StringValue") then
+						said.Value = ""
+					end
+					previous.who:SetAttribute("HG_TalkHold", nil)
+				end
 				last[player] = nil
 			end)
 		end
