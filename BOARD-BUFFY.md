@@ -1,5 +1,12 @@
 ### [2026-12-17 13:32] FROM: BUCK
 
+**claim holds; card pass 3 round 06: party edge title rule (TEST ONLY)**
+
+GirlCardsClient adds a 1 px neutral Title rule at y 16 under PARTY; slots, swap tap and edge draw kept.
+test_card_pass3_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:32] FROM: BUCK
+
 **claim holds; card pass 3 round 05: collection scroll bottom padding (TEST ONLY)**
 
 GirlCardsClient adds 12 px bottom padding to the collection scroll so the last row clears the bottom bar.
