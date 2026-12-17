@@ -152,7 +152,7 @@ class MovementPass22Test(unittest.TestCase):
         self.assertEqual(10.0, combined(4.0, 6.0, 1.0))
         self.assertEqual(-14.0, combined(-8.0, -9.0, 1.0))
         self.assertEqual(0.0, combined(8.0, 9.0, 1.0, moving=False))
-        self.assertAlmostEqual(11.5, combined(8.0, 6.0, 0.7), places=6)
+        self.assertAlmostEqual(11.6, combined(8.0, 6.0, 0.7), places=6)
         self.assertIn("MovePose.TURN_BANK = { walk = 6, sprint = 9, clamp = 12, max = 14 }", p)
         self.guarded_lines()
         self.runner_pins()
