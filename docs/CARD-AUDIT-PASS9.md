@@ -80,3 +80,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after the pinned edge and grid slot.Name lines, if slotId is empty set the name to Slot ? or Card slot ?; all existing id guards, names and layout lines kept.
 - **Test:** `scripts/test/test_card_pass9_round11.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 4-line blank slotId name fallback present after pinned edge and grid slot names. TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - clean uploaded art ids at load
+
+- **Fault / gap:** CardArt.ART filled from CardArtIds accepted NaN, infinite, zero, negative and fractional asset values, counted them as painted pictures and only rejected them later in cleanArtId.
+- **Fix:** normalize each loaded asset id to a finite positive whole number or 0 before storing and count only nonzero ids; cleanArtId, artId, hasPicture and awaitsPicture stay unchanged.
+- **Test:** `scripts/test/test_card_pass9_round12.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean load-time guard present in the IDS loop and no raw tonumber assignment left. TEST ONLY, 0 Studio Play frames.

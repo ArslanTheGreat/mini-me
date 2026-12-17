@@ -1,5 +1,12 @@
 ### [2026-12-17 15:36] FROM: BUCK
 
+**claim holds; card pass 9 round 12: clean uploaded art ids at load (TEST ONLY)**
+
+Clean load-time guard present in the IDS loop and no raw tonumber assignment left.
+test_card_pass9_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:36] FROM: BUCK
+
 **claim holds; card pass 9 round 11: blank string slot id safe names (TEST ONLY)**
 
 Clean 4-line blank slotId name fallback present after pinned edge and grid slot names.

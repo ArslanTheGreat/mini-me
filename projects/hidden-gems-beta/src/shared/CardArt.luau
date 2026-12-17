@@ -49,8 +49,12 @@ if ok and type(IDS) == "table" then
 	local filled = 0
 	for id, asset in pairs(IDS) do
 		if CardArt.ART[id] ~= nil then
-			CardArt.ART[id] = tonumber(asset) or 0
-			if CardArt.ART[id] ~= 0 then
+			local n = tonumber(asset) or 0
+			if n ~= n or n == math.huge or n == -math.huge or n <= 0 or math.floor(n) ~= n then
+				n = 0
+			end
+			CardArt.ART[id] = n
+			if n ~= 0 then
 				filled += 1
 			end
 		end
