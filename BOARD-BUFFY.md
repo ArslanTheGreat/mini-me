@@ -1,5 +1,12 @@
 ### [2026-12-17 15:31] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 15: TalkBox hide only tells the server when open (TEST ONLY)**
+
+TalkBox.hide always fired the closed remote, even when the box was already hidden, resetting the server second-press state for no reason. Fix: hide records wasOpen and sends closed only for an open box.
+test_npc_pass5_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 14: TalkBox hide clears stale talk attributes (TEST ONLY)**
 
 TalkBox.hide only cleared TalkOpen, leaving last TalkLines, TalkWho and TalkText on the box. Fix: hide resets those attributes to empty values.
