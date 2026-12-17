@@ -87,3 +87,10 @@
 - Fix: Add STAGE_LIFT { 0, -0.006, 0.010 } and SWING_LIFT_BLEND 0.08, swingLiftFor(stage) clamped to -0.02..0.02, smooth st.swingLift while swinging, add lift to the pose, expose swingLift in the pose and HG_PickCarrySwingLift, and reset the field in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round12.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 13: Streak spark stagger
+
+- Fault: Streak heat did not tighten the spark burst, so follow-up hits scattered as loosely as the first hit.
+- Fix: Add PickaxeJuice.hitStreakStagger(streak) clamped to 0..0.24 and 0.6..1.0, scale the spark stagger by it in PickaxeJuiceClient, and update the pass 3 round 16 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round13.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
