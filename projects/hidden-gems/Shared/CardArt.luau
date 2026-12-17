@@ -113,14 +113,18 @@ CardArt.LINE_SIZE = 12
 -- pass 231: the card is 96 x 140 (0.686, the Yu-Gi-Oh! ratio, close to Pokemon 0.716), so the art
 -- window is wider: 84 x 50 at 6, 40, under a solid title bar.
 CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }
+-- the title bar at the top, like a Yu-Gi-Oh! name bar: 84 x 32 at 6, 6 with a 1 px rule at 6, 37
+CardArt.TITLE_BAR = { x = 6, y = 6, w = 84, h = 32 }
+CardArt.TITLE_RULE = { x = 6, y = 37, w = 84, h = 1 }
 -- the footer under the art: a quiet plate, then three rows - the name (two lines), the rarity word, the level
 CardArt.FOOTER = { x = 6, y = 62, w = 60, h = 62 }
-CardArt.NAME = { x = 10, y = 62, w = 56, h = 34 }
+CardArt.NAME = { x = 10, y = 6, w = 76, h = 32 }
 CardArt.RARITY = { x = 10, y = 96, w = 56, h = 14 }
 CardArt.LEVEL = { x = 10, y = 110, w = 56, h = 14 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
 local FOOTER_INK = Color3.fromRGB(28, 25, 22) -- #1C1916, the footer plate: one step up from the card
+local TITLE_BAR_INK = Color3.fromRGB(42, 36, 32) -- #2A2420, the title bar at the top
 local PAPER = Color3.fromRGB(245, 241, 230) -- #F5F1E6, the name
 local LINE_INK = Color3.fromRGB(206, 198, 186) -- #CEC6BA
 local PAGE_INK = Color3.fromRGB(246, 240, 230)
@@ -429,6 +433,14 @@ function CardArt.draw(parent, g, opts)
 	end
 	record.fit = fit
 
+	-- 1a. the title bar: 84 x 32 at 6, 6, solid, with a 1 px rule at 6, 37; the name reads at the top
+	local titleBar = frame(root, "Title bar", UDim2.fromOffset(CardArt.TITLE_BAR.x, CardArt.TITLE_BAR.y),
+		UDim2.fromOffset(CardArt.TITLE_BAR.w, CardArt.TITLE_BAR.h), TITLE_BAR_INK)
+	titleBar.ZIndex = 1
+	local titleRule = frame(root, "Title rule", UDim2.fromOffset(CardArt.TITLE_RULE.x, CardArt.TITLE_RULE.y),
+		UDim2.fromOffset(CardArt.TITLE_RULE.w, CardArt.TITLE_RULE.h), FOOTER_INK)
+	titleRule.ZIndex = 2
+
 	-- 1b. the footer plate: 60 x 62 at 6, 62, one step lighter than the card, under the three word rows
 	local footer = frame(root, "Footer", UDim2.fromOffset(CardArt.FOOTER.x, CardArt.FOOTER.y),
 		UDim2.fromOffset(CardArt.FOOTER.w, CardArt.FOOTER.h), FOOTER_INK)
@@ -467,7 +479,7 @@ function CardArt.draw(parent, g, opts)
 		getNameSize(g.name), Enum.Font.BuilderSansBold, PAPER, g.name)
 	nameLabel.TextWrapped = true
 	nameLabel.TextTruncate = Enum.TextTruncate.None
-	nameLabel.TextYAlignment = Enum.TextYAlignment.Top
+	nameLabel.TextYAlignment = Enum.TextYAlignment.Center
 	nameLabel:SetAttribute("NameSize", nameLabel.TextSize)
 	nameLabel.ZIndex = 5
 

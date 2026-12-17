@@ -1,3 +1,10 @@
+### [2026-12-17 12:24] FROM: BUCK
+
+**claim holds; card pass 1 round 03: solid title bar across the top with measured full name (TEST ONLY)**
+
+TITLE_BAR 84 x 32 at 6, 6, TITLE_RULE at 6, 37, NAME 76 x 32 at 10, 6 with 16/14/13 measured sizes and centre align.
+test_card_pass1_round03 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:23] FROM: BUCK
 
 **claim holds; card pass 1 round 02: card face widened to 96 x 140 (Yu-Gi-Oh! ratio), art window 84 x 50 at 6, 40 (TEST ONLY)**

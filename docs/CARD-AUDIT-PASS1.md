@@ -34,4 +34,11 @@ like Yu-Gi-Oh or Pokemon cards, and make them look nice."
 - **Test:** `scripts/test/test_card_pass1_round02.py` (3 tests) failed first, then passed; `test_card_plate`, `test_card_pictures`, `test_card_look_redesign`, `test_ui_contract` green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - title bar and name at the top
+
+- **Fault / gap:** the name sat in the lower footer; Yu-Gi-Oh! and Pokemon put the name in a solid bar across the top.
+- **Fix:** `CardArt.TITLE_BAR` 84 x 32 at 6, 6 and `CardArt.TITLE_RULE` 84 x 1 at 6, 37 added; `CardArt.NAME` moved to 76 x 32 at 10, 6 inside the bar; name label uses the measured 16 / 14 / 13 px sizes in the new row, wraps, never truncates, and is vertically centred. Title bar is built before the art window.
+- **Test:** `scripts/test/test_card_pass1_round03.py` (3 tests) failed first, then passed; card plate, picture, look and UI contract guards green. Map copy byte-identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
