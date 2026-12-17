@@ -1,3 +1,19 @@
+## Update 2026-12-17 15:01 Central - world audit pass 4 round 20 (TEST ONLY)
+
+- World pass 4 round 20 (TEST ONLY): VillageCavern crest light lower; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 15:00 Central - world audit pass 4 round 19 (TEST ONLY)
+
+- World pass 4 round 19 (TEST ONLY): DeepWell sign light lower; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 15:00 Central - world audit pass 4 round 18 (TEST ONLY)
+
+- World pass 4 round 18 (TEST ONLY): RusticLook hanging lantern lower; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:58 Central - world audit pass 4 round 17 (TEST ONLY)
+
+- World pass 4 round 17 (TEST ONLY): RusticLook brazier lower; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:57 Central - world audit pass 4 round 16 (TEST ONLY)
 
 - World pass 4 round 16 (TEST ONLY): BETA Guidance finite pick guard; focused 2 OK; 0 Studio Play frames.

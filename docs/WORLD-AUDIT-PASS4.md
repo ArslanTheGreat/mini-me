@@ -121,4 +121,32 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round16.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - RusticLook brazier light lowered below glare in both copies
+
+- **Fault / gap:** Both `RusticLook.luau` copies built brazier PointLights at Brightness 1.25 and flickered from base 1.25 with Range 22, leaving one of the brightest walk-around lights at the plaza braziers.
+- **Fix:** Lowered brazier `light.Brightness` and its flicker base from 1.25 to 1.15 in BETA and map copies; kept Range 22, flame colour, shadows off and brazier count unchanged.
+- **Test:** `scripts/test/test_world_pass4_round17.py` failed first (2 tests, 1 failure), then passed (2 tests OK plus pass1 round9 OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - RusticLook hanging lantern light lowered to 1.15 in both copies
+
+- **Fault / gap:** Both `RusticLook.luau` copies built string-mounted hanging lantern PointLights at Brightness 1.2 and flickered from base 1.2, keeping extra glare along festival strings.
+- **Fix:** Lowered hanging lantern `light.Brightness` and flicker base from 1.2 to 1.15 in BETA and map copies; kept Range 12, shadows off, lantern geometry and count.
+- **Test:** `scripts/test/test_world_pass4_round18.py` failed first (2 tests, 1 failure), then passed (2 tests OK plus pass1 round9 OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - DeepWell sign light lowered to 1.15 in both copies
+
+- **Fault / gap:** Both `DeepWell.luau` copies built the board sign SurfaceLight at Brightness 1.2 with Range 18, leaving a bright sign glow at the well approach.
+- **Fix:** Lowered `signLight.Brightness` from 1.2 to 1.15 in BETA and map copies; kept Range 18, warm colour 255/214/150, front face and parent, and left the pinned seam face light unchanged.
+- **Test:** `scripts/test/test_world_pass4_round19.py` failed first (2 tests, 2 failures (one test pin typo)), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - VillageCavern crest light lowered to 1.15 in both copies
+
+- **Fault / gap:** Both `VillageCavern.luau` copies built the mouth Crest PointLight at Brightness 1.2 with Range 28, leaving a wide warm glow around the cavern entrance.
+- **Fix:** Lowered `crestLight.Brightness` from 1.2 to 1.15 in BETA and map copies; kept Range 28, colour 185/148/90, shadows off, crest mesh/parent and pinned tier glowBrightness values unchanged.
+- **Test:** `scripts/test/test_world_pass4_round20.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
