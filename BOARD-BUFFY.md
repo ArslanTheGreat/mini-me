@@ -54,6 +54,13 @@ test_card_pass7_round10 failed first then passed; TEST ONLY, 0 Studio Play frame
 Fault/gap: drawEdge read #state.party and indexed state.party directly, so nil or non-table party raised before edge hide. Fix: drawEdge builds a local party table or empty list for slots and card tap clone; edge hide, fit guards and slot math kept. No Boofy read-only file touched.
 test_card_pass7_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:50] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 01: face expressions and PersonFace attribute (TEST ONLY)**
+
+faceOn placed every face's eyes and brows at the same height and People.build had no PersonFace attribute. Fix: faceOn offsets eye and mouth height per style (round, narrow, bright) and People.build stores PersonFace.
+test_npc_pass4_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:49] FROM: BUCK
 
 **claim holds; card pass 7 round 08: card client girl lookup guards bad state (TEST ONLY)**
