@@ -14,5 +14,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Set git identity
+        run: |
+          git config --global user.name "BUCK (Buffy)"
+          git config --global user.email "bucky@users.noreply.github.com"
       - name: Run close script
         run: python .github/r10close.py
