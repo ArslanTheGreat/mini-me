@@ -115,4 +115,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round18.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - Guidance attach avoids duplicate prompt entries
+
+- **Fault / gap:** Every attach call inserted its prompt again, even when an existing prompt was reused or already listed, so prompts doubled on repeated refreshes. Fix: guard both insert sites with table.find(prompts, prompt) == nil. Quest prompt wiring stays single.
+- **Test:** `scripts/test/test_npc_pass6_round19.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

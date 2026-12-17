@@ -962,7 +962,9 @@ local function attach(inst: Instance?, label: string)
 				Guidance.accept(player)
 			end)
 		end
-		table.insert(prompts, prompt)
+		if table.find(prompts, prompt) == nil then
+			table.insert(prompts, prompt)
+		end
 		return prompt
 	end
 	prompt = Instance.new("ProximityPrompt")
@@ -979,7 +981,9 @@ local function attach(inst: Instance?, label: string)
 	prompt.Triggered:Connect(function(player)
 		Guidance.accept(player)
 	end)
-	table.insert(prompts, prompt)
+	if table.find(prompts, prompt) == nil then
+		table.insert(prompts, prompt)
+	end
 	return prompt
 end
 

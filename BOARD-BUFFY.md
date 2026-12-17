@@ -1,5 +1,12 @@
 ### [2026-12-17 16:46] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 19: Guidance attach avoids duplicate prompt entries (TEST ONLY)**
+
+Every attach call inserted its prompt again, even when an existing prompt was reused or already listed, so prompts doubled on repeated refreshes. Fix: guard both insert sites with table.find(prompts, prompt) == nil. Quest prompt wiring stays single.
+test_npc_pass6_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:46] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 18: People invalid face colours fall back (TEST ONLY)**
 
 People.build passed invalid cfg.accent or cfg.hair straight into faceOn, so a string accent or numeric hair became a bad frame colour. Fix: validColour clears bad accent and hair values before the AREA_ACCENT fallback; the pinned faceOn call is unchanged.
