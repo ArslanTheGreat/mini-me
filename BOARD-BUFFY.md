@@ -1090,6 +1090,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 5 round 1: Refuse a dead Humanoid in ToolOwn.equip — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-01/`; test `scripts/test/test_pickaxe_pass5_round01.py`.
 - Pass 4 round 20: Read the equipped pickaxe Tier in MineLifeClient.pickTier — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-20/`; test `scripts/test/test_pickaxe_pass4_round20.py`.
 - Pass 4 round 19: Detach a removed pickaxe in PickaxeClient.watch — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-19/`; test `scripts/test/test_pickaxe_pass4_round19.py`.
 - Pass 4 round 18: Release a swing when the Humanoid dies mid-swing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-18/`; test `scripts/test/test_pickaxe_pass4_round18.py`.

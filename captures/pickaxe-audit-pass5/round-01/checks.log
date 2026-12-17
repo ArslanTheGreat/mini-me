@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 01
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round01.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round01  # before fix
+F
+======================================================================
+FAIL: test_equip_refuses_dead_humanoid (scripts.test.test_pickaxe_pass5_round01.PickaxePass5Round01Test.test_equip_refuses_dead_humanoid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round01.py", line 18, in test_equip_refuses_dead_humanoid
+    self.assertIn('if type(humanoid.Health) == "number" and humanoid.Health <= 0 then', equip)
+AssertionError: 'if type(humanoid.Health) == "number" and humanoid.Health <= 0 then' not found in 'function ToolOwn.equip(player, id): string\n\tlocal char = player.Character\n\tlocal humanoid = char and char:FindFirstChildOfClass("Humanoid")\n\tif not humanoid then\n\t\treturn "no humanoid"\n\tend\n\tlocal tool = findOne(player, id)\n\tif tool and id == "pickaxe" and not pickaxeCurrent(player, id, tool) then\n\t\t\n\t\ttool = nil\n\tend\n\tif not tool then\n\t\tToolOwn.sync(player)\n\t\ttool = findOne(player, id)\n\tend\n\tif not tool then\n\t\tprint(string.format("[ToolOwn] %s equip %s -> no tool", player.Name, tostring(id)))\n\t\treturn "no tool " .. tostring(id)\n\tend\n\tif tool.Parent ~= char then\n\t\thumanoid:UnequipTools()\n\t\thumanoid:EquipTool(tool)\n\tend\n\ttask.wait(0.05)\n\tlocal hand = ToolOwn.equipped(player, id)\n\tlocal line = if hand then ("in hand " .. hand.Name) else "not in the hand"\n\tprint(string.format("[ToolOwn] %s equip %s -> %s", player.Name, tostring(id), line))\n\treturn line\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round01 scripts.test.test_pickaxe_tier_templates scripts.test.test_map_pass4_round3  # after fix
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.009s
+
+OK
+EXIT=0

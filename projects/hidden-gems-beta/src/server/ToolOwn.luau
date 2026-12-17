@@ -367,6 +367,10 @@ function ToolOwn.equip(player, id): string
 	if not humanoid then
 		return "no humanoid"
 	end
+	-- Pass 5 round 1: a dead body cannot hold or equip a tool.
+	if type(humanoid.Health) == "number" and humanoid.Health <= 0 then
+		return "dead humanoid"
+	end
 	local tool = findOne(player, id)
 	if tool and id == "pickaxe" and not pickaxeCurrent(player, id, tool) then
 		-- BETA_Pick changed or the borrowed template changed: rebuild before putting it in hand
