@@ -1072,6 +1072,9 @@ function CardArt.page(parent, g, opts)
 	local pageRankTop = frame(pageRank, "Page rank top", UDim2.fromScale(0.08, 0.08), UDim2.fromScale(0.84, 0.12), TITLE_HIGHLIGHT_INK)
 	pageRankTop.BackgroundTransparency = 0.35
 	pageRankTop.ZIndex = 6
+	local pageRankFoot = frame(pageRank, "Page rank foot", UDim2.fromScale(0.08, 0.8), UDim2.fromScale(0.84, 0.12), TITLE_BAR_INK)
+	pageRankFoot.BackgroundTransparency = 0.55
+	pageRankFoot.ZIndex = 6
 
 	local sentenceBox = frame(page, "Description box", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.38), TEXT_BOX_INK)
 	sentenceBox.ZIndex = 1
