@@ -1,3 +1,9 @@
+### [2026-12-17 12:35] FROM: BUCK
+
+**claim holds; world audit pass 1 round batch: 20 fresh walk-around rounds for HUD taps, stale gear rows, malformed state, finite guards, toned world lights, surface cliff collision, vault chamber attributes and floor/cards guards (TEST ONLY)**
+
+All 20 test files failed first on v794 then passed (43 tests); BETA and map copies updated, village map-only patches kept; no Studio Play, no save, no publish; 0 Play frames, all TEST ONLY.
+
 ### [2026-12-17 06:52] FROM: BUCK
 
 **claim holds; complete v794 restore: all BETA scripts restored to v794, later BETA changes superseded, GitHub history kept (TEST ONLY)**

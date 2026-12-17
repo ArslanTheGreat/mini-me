@@ -196,7 +196,8 @@ class MapPass4Round19(unittest.TestCase):
 
     def test_width_fallback_and_camera_rebind_are_present(self) -> None:
         for phrase in (
-            "local screen = camera and camera.ViewportSize.X or 320",
+            "local function finiteNumber(value, fallback)",
+            "local screen = finiteNumber(camera and camera.ViewportSize.X, 320)",
             "math.min(cap, math.max(220, screen - 24))",
             "clampedWidth(566)",
             "clampedWidth(430)",

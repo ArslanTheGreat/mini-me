@@ -12,7 +12,7 @@
 --
 -- RULES KEPT
 --   * the palette is warm at every hour: ColorShift_Top stays in the amber range, never blue-white;
---   * noon is not washed out (exposure 0.22, haze 1.0) and midnight is not black (brightness 0.95,
+--   * noon is not washed out (exposure 0.12, haze 2.0) and midnight is not black (brightness 0.95,
 --     outdoor ambient 84,80,96) so the village, the paths and the lanterns still read;
 --   * the mine and the cavern keep their own fixed dark look: this module only writes the surface light, and
 --     the client puts the old underground preset back when a player goes below the mine mouth;
@@ -36,11 +36,11 @@ local HOURS_PER_STEP = 24 / CYCLE_SECONDS * DayCycle.STEP_SECONDS
 local KEYS = {
 	{ h = 0.0, b = 0.95, amb = { 58, 52, 64 }, out = { 84, 80, 96 }, top = { 120, 132, 180 }, bot = { 40, 44, 60 }, exp = 0.30, atmo = { 120, 132, 166 }, decay = { 46, 52, 74 }, den = 0.34, haze = 3.4, fog = { 40, 44, 58 } },
 	{ h = 4.5, b = 1.10, amb = { 66, 58, 66 }, out = { 104, 94, 104 }, top = { 170, 160, 180 }, bot = { 52, 54, 68 }, exp = 0.30, atmo = { 150, 148, 172 }, decay = { 62, 62, 82 }, den = 0.32, haze = 3.2, fog = { 56, 58, 72 } },
-	{ h = 6.0, b = 1.70, amb = { 78, 66, 64 }, out = { 168, 132, 116 }, top = { 255, 196, 150 }, bot = { 92, 74, 78 }, exp = 0.30, atmo = { 226, 186, 160 }, decay = { 108, 84, 92 }, den = 0.30, haze = 2.6, fog = { 96, 82, 78 } },
-	{ h = 9.0, b = 2.30, amb = { 86, 80, 78 }, out = { 192, 172, 150 }, top = { 255, 232, 204 }, bot = { 108, 102, 110 }, exp = 0.26, atmo = { 222, 206, 186 }, decay = { 126, 108, 104 }, den = 0.24, haze = 1.6, fog = { 168, 156, 142 } },
-	{ h = 12.0, b = 2.60, amb = { 92, 88, 86 }, out = { 206, 192, 172 }, top = { 255, 244, 224 }, bot = { 120, 118, 124 }, exp = 0.22, atmo = { 214, 206, 192 }, decay = { 136, 120, 112 }, den = 0.20, haze = 1.0, fog = { 190, 178, 164 } },
-	{ h = 15.0, b = 2.40, amb = { 88, 82, 78 }, out = { 198, 178, 156 }, top = { 255, 232, 198 }, bot = { 114, 108, 112 }, exp = 0.24, atmo = { 220, 200, 178 }, decay = { 130, 112, 106 }, den = 0.24, haze = 1.6, fog = { 178, 162, 146 } },
-	{ h = 18.1, b = 1.60, amb = { 78, 64, 64 }, out = { 150, 112, 94 }, top = { 255, 188, 142 }, bot = { 86, 64, 58 }, exp = 0.32, atmo = { 214, 176, 150 }, decay = { 108, 84, 92 }, den = 0.30, haze = 3.0, fog = { 132, 104, 92 } },
+	{ h = 6.0, b = 1.35, amb = { 78, 66, 64 }, out = { 150, 118, 104 }, top = { 236, 182, 140 }, bot = { 86, 70, 72 }, exp = 0.18, atmo = { 172, 150, 130 }, decay = { 84, 68, 68 }, den = 0.30, haze = 2.8, fog = { 88, 76, 72 } },
+	{ h = 9.0, b = 1.60, amb = { 86, 80, 78 }, out = { 166, 150, 132 }, top = { 234, 212, 186 }, bot = { 98, 92, 98 }, exp = 0.15, atmo = { 188, 176, 158 }, decay = { 116, 102, 96 }, den = 0.27, haze = 2.1, fog = { 142, 132, 120 } },
+	{ h = 12.0, b = 1.72, amb = { 90, 86, 84 }, out = { 168, 154, 136 }, top = { 232, 214, 188 }, bot = { 104, 102, 108 }, exp = 0.12, atmo = { 188, 180, 166 }, decay = { 124, 112, 104 }, den = 0.26, haze = 2.0, fog = { 150, 140, 126 } },
+	{ h = 15.0, b = 1.62, amb = { 86, 80, 78 }, out = { 162, 146, 130 }, top = { 234, 212, 182 }, bot = { 100, 94, 98 }, exp = 0.13, atmo = { 186, 172, 152 }, decay = { 122, 108, 100 }, den = 0.27, haze = 2.1, fog = { 146, 134, 120 } },
+	{ h = 18.1, b = 1.45, amb = { 76, 64, 64 }, out = { 132, 102, 88 }, top = { 236, 184, 144 }, bot = { 82, 64, 60 }, exp = 0.18, atmo = { 170, 146, 126 }, decay = { 84, 68, 68 }, den = 0.30, haze = 2.8, fog = { 116, 96, 86 } },
 	{ h = 20.0, b = 1.20, amb = { 66, 56, 62 }, out = { 116, 96, 96 }, top = { 196, 150, 140 }, bot = { 62, 58, 72 }, exp = 0.32, atmo = { 168, 140, 138 }, decay = { 82, 68, 86 }, den = 0.32, haze = 3.2, fog = { 78, 72, 82 } },
 	{ h = 21.5, b = 0.98, amb = { 58, 52, 64 }, out = { 86, 82, 98 }, top = { 128, 140, 186 }, bot = { 42, 46, 62 }, exp = 0.30, atmo = { 122, 134, 168 }, decay = { 48, 54, 76 }, den = 0.34, haze = 3.4, fog = { 44, 48, 62 } },
 	{ h = 24.0, b = 0.95, amb = { 58, 52, 64 }, out = { 84, 80, 96 }, top = { 120, 132, 180 }, bot = { 40, 44, 60 }, exp = 0.30, atmo = { 120, 132, 166 }, decay = { 46, 52, 74 }, den = 0.34, haze = 3.4, fog = { 40, 44, 58 } },

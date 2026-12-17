@@ -24,6 +24,14 @@ local C = {
 local folder = nil
 local added = 0
 
+local function attrNumber(model: Instance?, name: string, fallback: number): number
+	local value = tonumber(model and model:GetAttribute(name))
+	if value and value == value and value ~= math.huge and value ~= -math.huge then
+		return value
+	end
+	return fallback
+end
+
 local function part(name, cf, size, colour, material, collide)
 	local p = Instance.new("Part")
 	p.Name = name
@@ -55,6 +63,11 @@ function Vault.start()
 	folder.Parent = workspace
 
 	local cx, cz, floorY = 4348, 1143, -118
+	local vaultTier = workspace:FindFirstChild("VillageCavern")
+	vaultTier = vaultTier and vaultTier:FindFirstChild("Tier_vault")
+	cx = attrNumber(vaultTier, "ChamberX", cx)
+	cz = attrNumber(vaultTier, "ChamberZ", cz)
+	floorY = attrNumber(vaultTier, "FloorY", floorY)
 	local seams = {}
 	local function gather(inst)
 		for _, d in ipairs(inst:GetDescendants()) do
@@ -126,7 +139,7 @@ function Vault.start()
 	local fill = Instance.new("PointLight")
 	fill.Color = Color3.fromRGB(200, 200, 205)
 	fill.Brightness = 1.1
-	fill.Range = 46
+	fill.Range = 28
 	fill.Parent = fillPart
 
 	-- the shaft of light from the mouth
@@ -145,7 +158,7 @@ function Vault.start()
 	local sl = Instance.new("SpotLight")
 	sl.Face = Enum.NormalId.Bottom
 	sl.Angle = 40
-	sl.Range = 40
+	sl.Range = 28
 	sl.Brightness = 0.9
 	sl.Color = Color3.fromRGB(250, 226, 180)
 	sl.Parent = shaft
@@ -201,13 +214,13 @@ function Vault.start()
 			d.Color = C.core
 			local l = Instance.new("PointLight")
 			l.Color = C.core
-			l.Brightness = 4.0
+			l.Brightness = 1.3
 			l.Range = 20
 			l.Parent = d
 			lit += 1
 		end
 	end
-	print(string.format("[Vault] dressed: %d parts, %d seam cores lit at 4.0, shaft of light 2.4", added, lit))
+	print(string.format("[Vault] dressed: %d parts, %d seam cores lit at 1.3, shaft of light 1.3", added, lit))
 
 	-- ---------------------------------------------------------------- the surface outcrops
 	local nodes = {}

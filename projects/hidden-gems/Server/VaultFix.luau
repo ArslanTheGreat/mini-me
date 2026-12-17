@@ -15,6 +15,14 @@ local function tier()
 	return cur
 end
 
+local function attrNumber(model: Instance?, name: string, fallback: number): number
+	local value = tonumber(model and model:GetAttribute(name))
+	if value and value == value and value ~= math.huge and value ~= -math.huge then
+		return value
+	end
+	return fallback
+end
+
 local function brightest(label)
 	local t = tier()
 	if not t then
@@ -97,6 +105,9 @@ function Vault.start()
 	folder.Name = "HG_Narrow"
 	folder.Parent = workspace
 	local cx, cz, floorY = 4348, 1143, -117
+	cx = attrNumber(t, "ChamberX", cx)
+	cz = attrNumber(t, "ChamberZ", cz)
+	floorY = attrNumber(t, "FloorY", floorY)
 	local made = 0
 	local function block(name, cf, size, col, mat)
 		local p = Instance.new("Part")
@@ -132,14 +143,14 @@ function Vault.start()
 	local shaft = dress and dress:FindFirstChild("Shaft of light")
 	if shaft then
 		shaft.Size = Vector3.new(4.5, 26, 4.5)
-		shaft.CFrame = CFrame.new(4348, floorY + 13, 1140)
+		shaft.CFrame = CFrame.new(cx, floorY + 13, cz)
 		local sl = shaft:FindFirstChildOfClass("SpotLight")
 		if sl then
 			sl.Angle = 26
-			sl.Brightness = 1.4
-			sl.Range = 36
+			sl.Brightness = 1.3
+			sl.Range = 28
 		end
-		print("[Fix] shaft of light: 4.5 studs wide, spot 26 degrees, 1.4, range 36")
+		print("[Fix] shaft of light: 4.5 studs wide, spot 26 degrees, 1.3, range 28")
 	end
 end
 
