@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:59 Central (Thursday) (BUCK) - world audit pass 2 round 03 (TEST ONLY)
+
+- **Round 3:** FallSave BETA vault rescue spot now matches map at 4354,-113,1112 (`server/FallSave.luau`) so the stuck fallback does not use the old ledge; test_world_pass3_round3 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4081 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

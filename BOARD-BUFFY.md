@@ -1,3 +1,9 @@
+### [2026-12-17 13:59] FROM: BUCK
+
+**claim holds; world pass 3 round 03: FallSave BETA vault rescue spot uses safe ground (TEST ONLY)**
+
+Changed BETA FallSave the vault rescue spot from 4376,-113,1135 to the map copy's 4354,-113,1112; named-ground hasGround check kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:58] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4081 (TEST ONLY)**

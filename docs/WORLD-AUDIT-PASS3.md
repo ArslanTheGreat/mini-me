@@ -29,4 +29,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round2.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - FallSave BETA vault rescue spot uses safe ground
+
+- **Fault / gap:** BETA `server/FallSave.luau` named the vault rescue spot at `4376, -113, 1135`, the old ledge point that could drop the player again. The map copy already used the checked `4354, -113, 1112` spot.
+- **Fix:** Changed BETA's `the vault` rescue spot to `Vector3.new(4354, -113, 1112)` in both the map and BETA copies now match; spots are still checked with `hasGround` before use.
+- **Test:** `scripts/test/test_world_pass2_round3.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
