@@ -605,6 +605,11 @@ local function swingReach(player: Player, dir: Vector3?): { number }
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return {} end
 	local origin = root.Position
+	-- Pass 22 round 6: a non-finite root position must not make every offset NaN.
+	if origin.X ~= origin.X or origin.Y ~= origin.Y or origin.Z ~= origin.Z
+		or math.abs(origin.X) == math.huge or math.abs(origin.Y) == math.huge or math.abs(origin.Z) == math.huge then
+		return {}
+	end
 	local aim = dir
 	if not aim or aim.Magnitude < 0.1 then
 		aim = (root :: BasePart).CFrame.LookVector

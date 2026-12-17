@@ -1,5 +1,11 @@
 ### [2026-12-17 23:57] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 22 round 6: MineLife.swingReach refuses a non-finite root position (TEST ONLY)**
+
+MineLife.swingReach returns no hits on a NaN or infinite root position; BETA and map copies synced; TEST ONLY.
+
+### [2026-12-17 23:57] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 22 round 5: MineLife.hurt refuses a non-finite root position or hit origin (TEST ONLY)**
 
 MineLife.hurt refuses a NaN or infinite root position or hit origin before knockback; BETA and map copies synced; TEST ONLY.
