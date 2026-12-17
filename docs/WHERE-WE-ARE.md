@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:00 Central (Thursday) - pickaxe feel pass 3 round 17 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 17 (TEST ONLY): impact frame and bar share the hit palette; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:59 Central (Thursday) - pickaxe feel pass 3 round 16 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 16 (TEST ONLY): sparks leave in a staggered burst; focused test OK; 0 Studio Play frames.

@@ -366,6 +366,7 @@ local function clearLook()
 	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
 	impactBar.Visible = false
 	impactBar.BackgroundTransparency = 1
+	impactBar.BackgroundColor3 = Color3.fromRGB(255, 238, 196)
 	impactTint.Brightness = impactBase.Brightness
 	impactTint.Contrast = impactBase.Contrast
 	impactTint.Saturation = impactBase.Saturation
@@ -637,6 +638,7 @@ local function impactFrameFlash()
 	local swing = Juice.swingFeel(stage)
 	local frameHold = math.clamp(finiteNumber(swing and swing.frameHold, 1), 0.75, 1.35)
 	seconds = seconds * frameHold
+	local hot = Juice.hitHot(stage)
 	local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)
 	state.impactToken += 1
 	local token = state.impactToken
@@ -649,14 +651,16 @@ local function impactFrameFlash()
 	impactTint.Brightness = math.clamp(impactTint.Brightness * scale, 0, 0.6)
 	impactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)
 	impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)
-	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228):Lerp(Color3.fromRGB(255, 228, 176), math.clamp((scale - 1) * 1.6, 0, 0.55))
+	local warm = math.clamp((scale - 1) * 1.6 + finiteNumber(swing and swing.barWarm, 0), 0, 0.55)
+	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228):Lerp(hot, warm)
 	if Juice.on("impactBar") then
 		local barWidth = math.clamp(finiteNumber(feel and feel.barWidth, finiteNumber(CONFIG.impactBarWidth, 0.72)), 0.2, 0.95)
 		local barHeight = math.clamp(finiteNumber(CONFIG.impactBarHeight, 0.012), 0.004, 0.05)
 		local barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold
 		impactBar.Position = UDim2.fromScale(0.5, 0.5)
 		impactBar.Size = UDim2.new(barWidth * scale, 0, barHeight, 0)
-		impactBar.BackgroundColor3 = if typeof(CONFIG.impactBarColour) == "Color3" then CONFIG.impactBarColour else Color3.fromRGB(255, 238, 196)
+		local barColour = if typeof(CONFIG.impactBarColour) == "Color3" then CONFIG.impactBarColour else Color3.fromRGB(255, 238, 196)
+		impactBar.BackgroundColor3 = barColour:Lerp(hot, 0.5)
 		impactBar.BackgroundTransparency = 0.2
 		impactBar.Visible = true
 		TweenService:Create(impactBar, TweenInfo.new(barSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
@@ -674,6 +678,7 @@ local function impactFrameFlash()
 		impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
 		impactBar.Visible = false
 		impactBar.BackgroundTransparency = 1
+		impactBar.BackgroundColor3 = Color3.fromRGB(255, 238, 196)
 		impactTint.Brightness = impactBase.Brightness
 		impactTint.Contrast = impactBase.Contrast
 		impactTint.Saturation = impactBase.Saturation

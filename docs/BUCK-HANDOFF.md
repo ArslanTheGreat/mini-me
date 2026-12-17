@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:00 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 17: impact frame and bar share the hit palette (TEST ONLY)
+
+- **Round 17:** the impact frame wash and accent bar used fixed colours that did not match the slash and spark palette, so the hit read as separate effects. impactFrameFlash uses Juice.hitHot(stage) for the frame wash tinted by swingFeel barWarm and for the accent bar colour, and resets the bar colour on clear and on frame end. Focused test `scripts/test/test_pickaxe_feel_pass3_round17.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:59 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 16: sparks leave in a staggered burst (TEST ONLY)
 
 - **Round 16:** all twelve sparks started on the same frame, so the burst read as one flat star instead of a fan that follows the slash. adds sparkStagger 0.012; sparks launch through a token-guarded launch function delayed by index so the burst rolls out from the first spark to the last. Focused test `scripts/test/test_pickaxe_feel_pass3_round16.py` failed first then passed.

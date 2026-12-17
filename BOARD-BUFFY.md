@@ -1,3 +1,9 @@
+### [2026-12-17 14:00] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 17: impact frame and bar share the hit palette (TEST ONLY)**
+
+impactFrameFlash uses Juice.hitHot(stage) for the frame wash tinted by swingFeel barWarm and for the accent bar colour, and resets the bar colour on clear and on frame end. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:59] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 16: sparks leave in a staggered burst (TEST ONLY)**
