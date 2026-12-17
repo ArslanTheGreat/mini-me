@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 14
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round14.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round14  # before fix
+F
+======================================================================
+FAIL: test_hurt_sanitizes_amount (scripts.test.test_pickaxe_pass6_round14.PickaxePass6Round14Test.test_hurt_sanitizes_amount)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round14.py", line 18, in test_hurt_sanitizes_amount
+    self.assertIn('if type(amount) ~= "number" or not (amount > 0) then return end', fn)
+AssertionError: 'if type(amount) ~= "number" or not (amount > 0) then return end' not found in 'local function hurt(player: Player, amount: number, from: Vector3)\n\tlocal ch = player.Character\n\tlocal root = ch and ch:FindFirstChild("HumanoidRootPart")\n\tif not root then return end\n\t\n\tlocal hum = ch and ch:FindFirstChildOfClass("Humanoid")\n\tif hum and type(hum.Health) == "number" and hum.Health <= 0 then return end\n\t\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round14  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
