@@ -367,7 +367,7 @@ local function abilityParts(g)
 	local raw = type(g.ability) == "string" and g.ability or ""
 	local full = string.gsub(raw, "%c+", " ")
 	local head, rest = string.match(full, "^([^:]+):%s*(.+)$")
-	if head and rest then
+	if head and rest and string.find(head, "%S") then
 		return head, rest
 	end
 	return full, ""
@@ -559,6 +559,9 @@ function CardArt.draw(parent, g, opts)
 	if type(g.name) ~= "string" then
 		displayName = ""
 	end
+	if type(g.name) == "string" and not string.find(displayName, "%S") then
+		displayName = type(g.id) == "string" and g.id or ""
+	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
 	local attackName, attackText = abilityParts(g)
@@ -625,6 +628,10 @@ function CardArt.draw(parent, g, opts)
 			return
 		end
 		if slot.X < 1 or slot.Y < 1 then
+			scale.Scale = 1
+			return
+		end
+		if slot.X == math.huge or slot.Y == math.huge then
 			scale.Scale = 1
 			return
 		end
@@ -741,6 +748,9 @@ function CardArt.draw(parent, g, opts)
 	local frameSide = frame(root, "Frame side", UDim2.fromOffset(93, 6), UDim2.fromOffset(1, 128), FRAME_RIM)
 	frameSide.BackgroundTransparency = 0.65
 	frameSide.ZIndex = 2
+	local frameTop = frame(root, "Frame top", UDim2.fromOffset(2, 2), UDim2.fromOffset(92, 1), FRAME_RIM)
+	frameTop.BackgroundTransparency = 0.7
+	frameTop.ZIndex = 2
 
 	-- 2d. one static 1 px shine line in the rank colour, on the top edge of the strip: quiet, no tween
 	local shine = frame(root, "Rarity shine", UDim2.fromOffset(CardArt.SHINE.x, CardArt.SHINE.y),
@@ -1034,6 +1044,9 @@ function CardArt.page(parent, g, opts)
 			return page
 		end
 		local heritageText = string.gsub(g.heritage, "%c+", " ")
+		if not string.find(heritageText, "%S") then
+			return page
+		end
 		local heritageRule = frame(page, "Heritage rule", UDim2.fromScale(0.09, 0.934), UDim2.fromScale(0.82, 0.004), FRAME_RIM)
 		heritageRule.ZIndex = 3
 		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.94, w = 0.82, h = 0.05 }, Enum.Font.BuilderSans,

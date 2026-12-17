@@ -178,6 +178,12 @@ local function refreshCardArt()
 			local sig = tostring(girl.met) .. "|" .. tostring(girl.bond or 0)
 				.. "|" .. tostring(girl.name or "") .. "|" .. tostring(girl.rarity or "")
 				.. "|" .. tostring(girl.zoneName or "") .. "|" .. tostring(CardArt.artId(girl))
+			sig = sig .. "|" .. tostring(girl.family or "") .. "|" .. tostring(girl.role or "")
+				.. "|" .. tostring(girl.crest or "") .. "|" .. tostring(girl.style or "")
+				.. "|" .. tostring(girl.ability or "") .. "|" .. tostring(girl.level or "")
+				.. "|" .. tostring(girl.familyColour) .. "|" .. tostring(girl.clothColour)
+				.. "|" .. tostring(girl.trimColour) .. "|" .. tostring(girl.skinColour)
+				.. "|" .. tostring(girl.hairColour) .. "|" .. tostring(girl.eyeColour)
 			if sig ~= c.sig then
 				c.sig = sig
 				holder:ClearAllChildren()

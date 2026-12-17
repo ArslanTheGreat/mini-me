@@ -305,3 +305,22 @@ Pass 5 keeps every pass 1 to 4 number and adds static clarity, responsive guards
 | proof | pass 5 proof is `docs/CARD-AUDIT-PASS5.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
 
 The proof for pass 5 is `docs/CARD-AUDIT-PASS5.md`; it is TEST ONLY, 0 Studio Play frames.
+
+## 18. Pass 6 - billboard contrast, frame depth, rank clarity and phone fit (TEST ONLY)
+
+Pass 6 keeps every pass 1 to 5 number and adds static depth lines, contrast rims, rank clarity on the tap page and safer phone-width and bad-data guards.
+
+| area | pass 6 decision |
+|---|---|
+| billboard | `Back drop edge` neutral RGB 110, 103, 92 1 px stroke at 0.7 transparency on `Back drop`; billboard redraw signature also covers family, role, crest, style, ability, level and colour fields |
+| frame depth | `Frame side` at x 93 y 6, 1 x 128, `FRAME_RIM` 0.65 transparency z2; `Frame top` at x 2 y 2, 92 x 1, `FRAME_RIM` 0.7 transparency z2; same 8 px frame shape |
+| tap page rank | `Page rank badge` at scale x 0.72 y 0.21 w 0.21 h 0.09, `RARITY_BAR_INK` fill, `rank.colour` 1 px stroke, corner 4, centered `rank.rank` in BuilderSansExtraBold with dark stroke; `Bond track edge` `FRAME_RIM` 1 px at 0.4 transparency |
+| shared text | `safeText(value)` accepts strings and finite numbers, else empty; `text()` and `line()` assign `t.Text = safeText(value)` |
+| data guards | `clothOf` falls back to `INK` and `trimOf` to `FRAME_RIM`; `abilityParts` accepts a colon split only when head has `%S`; blank string face name falls back to string girl id while non-string name stays empty |
+| party edge / grid | party edge keeps pinned fit block and adds `edgeTop = 96 + 20` cap `maxFit` before drawing; `layoutFilters` falls back to 320 for screen width under 1 or infinite; tier headers set `TextTruncate.AtEnd` |
+| reveal | Escape skips beside tap and Space; blank cleaned name falls back to upper girl id; chip width clamps 140..220 at camera width minus 28 with 320 fallback; name size 20 under 300 px, 23 under 360 px, else 26 px; new reveal disconnects old `cinemaConn` heartbeat |
+| heritage / fit | space-only heritage returns page before the rule; card `fit()` keeps scale 1 when a slot axis is `math.huge` after NaN and small-slot guards |
+| guard | pass 6 round 20 checks blank name fallback plus BETA/map parity, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans only, one `TextScaled = true` in `CardArt`, pass 6 markers and all 20 round tests |
+| proof | pass 6 proof is `docs/CARD-AUDIT-PASS6.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
+
+The proof for pass 6 is `docs/CARD-AUDIT-PASS6.md`; it is TEST ONLY, 0 Studio Play frames.
