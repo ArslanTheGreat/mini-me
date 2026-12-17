@@ -54,6 +54,20 @@ Full suite 4487 tests, 2 real MoodLight failures left; mirror 4483 vs 4487 left 
 docs/WHERE-WE-ARE.md, docs/CURRENT-STATE.md and docs/BUCK-HANDOFF.md carry the 15:31 Central snapshot on main c33db269: newest completed passes per lane, BETA saved v794, published v681, SAVE-LOCK held by PARTNER (Buffy) for Lost Meridian round 12, blocked third Play pass, and the open owner calls unchanged.
 No game source, no test edit, no SAVE-LOCK edit, no save or publish. queue_check and proof_ledger clean; maintain.py --check is red on pre-existing main test failures (11 failures, 4 errors) and count mirror 4393 vs 4401, reported.
 
+### [2026-12-17 16:45] FROM: BUCK
+
+**claim holds; card pass 10 round 15: page base line (TEST ONLY)**
+
+CardArt adds a Page base line inside the tap page before the band.
+test_card_pass10_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:44] FROM: BUCK
+
+**claim holds; card pass 10 round 14: token plate top highlight (TEST ONLY)**
+
+CardArt adds a Plate top highlight inside the token plate before the token is drawn.
+test_card_pass10_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 16:44] FROM: BUCK
 
 **claim holds; card pass 10 round 13: cinema hint stroke (TEST ONLY)**
@@ -88,13 +102,6 @@ test_npc_pass6_round09 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 findSpot stopped at a 10 stud ring, so a crowded doorway or corner had no farther clear fallback. Fix: the ring adds eight 12.5 stud axis and diagonal spots after the 10 stud spots.
 test_npc_pass6_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:44] FROM: BUCK
-
-**claim holds; card pass 10 round 14: token plate top highlight (TEST ONLY)**
-
-CardArt adds a Plate top highlight inside the token plate before the token is drawn.
-test_card_pass10_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 16:43] FROM: BUCK
 
