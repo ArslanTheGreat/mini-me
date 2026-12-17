@@ -170,8 +170,10 @@ TahaLaptop.
   restore); glare cuts (WorldMotion forge, TravelDoors lamp, DeepWell portal face/beam, map Ride
   hover gem, VaultDress seam/fill-gap, VaultFix shaft spotlight and synced log); HUD/viewport
   layout (VillageReveal, GearPanel, TalkBox and TravelDoorsClient finite viewport guards).
-- **Full suite on merged main `8f491d4f` at 4161 tests:** Ran 4161 tests in 64.129s, FAILED
-  (failures=6, skipped=1825). One failure was our stale pass 1 pin
+- **Full suite on merged main:** First close-out run on `8f491d4f` at 4161 tests ran in 64.129s
+  with FAILED (failures=6, skipped=1825); after our pin/mirror fixes and the final merge sync,
+  `d34ba49e` at 4169 tests ran in 62.690s with FAILED (failures=3, skipped=1825), the same three
+  outside-lane failures below. One failure on the 4161 run was our stale pass 1 pin
   `test_world_pass1_round13.test_forge_light_is_capped` for the old `light.Brightness = 1.3`;
   updated it to 1.15 and verified green focused. Two count-mirror failures were the mirror sitting
   two behind after round 20's test was moved aside during the merge sync; refreshed with

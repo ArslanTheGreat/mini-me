@@ -6,9 +6,9 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 ### [2026-12-17 14:24] FROM: BUCK
 
-**claim holds; world pass 3 close-out: 20 of 20 rounds fixed, mirror 4161 (TEST ONLY)**
+**claim holds; world pass 3 close-out: 20 of 20 rounds fixed, mirror 4169 (TEST ONLY)**
 
-Closed pass 3 with 20 fail-first rounds: BETA/map guards and save safety, seven glare/brightness cuts, and four finite viewport HUD guards. Proof in docs/WORLD-AUDIT-PASS3.md, ledger rows 1-20 filled (row 20 hash 09bcfd8e); full suite 4161 tests with only 3 outside-lane failures (movement pass10 board heading, pickaxe feel pass3 duplicate ledger rows, pickaxe pass335 board heading). 0 Studio Play frames, no save or publish; Studio Play checklist owed on TahaLaptop. R6/C0 only.
+Closed pass 3 with 20 fail-first rounds: BETA/map guards and save safety, seven glare/brightness cuts, and four finite viewport HUD guards. Proof in docs/WORLD-AUDIT-PASS3.md, ledger rows 1-20 filled (row 20 hash 09bcfd8e); full suite 4169 tests with only 3 outside-lane failures (movement pass10 board heading, pickaxe feel pass3 duplicate ledger rows, pickaxe pass335 board heading). 0 Studio Play frames, no save or publish; Studio Play checklist owed on TahaLaptop. R6/C0 only.
 
 ### [2026-12-17 14:25] FROM: BUCK
 
