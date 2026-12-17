@@ -1,5 +1,12 @@
 ### [2026-12-17 01:01] FROM: BUCK
 
+**claim holds; PickaxeClient notice test updated to 71b3e491 Backpack toast fix (TEST ONLY)**
+
+Updated scripts/test/test_map_pass3_round20.py to the new notice line with not inBag and the 1.2 s recheck, and added the Backpack shim/spec for the headless Luau runs.
+71b3e491 is correct: the banner must stay hidden while the pickaxe is in the Backpack. Full suite 2067 tests, 2 pre-existing failures (every-push-posts 5 old commits, BOARD-BOOFY silence), 233 skips; no Studio.
+
+### [2026-12-17 01:01] FROM: BUCK
+
 **claim holds; Studio schedule and run coordination for the 16 Dec night**
 
 Studio lock at 00:39 UTC is held by PARTNER (Buffy) for map audit round 8; cloud repo-side chats never take Studio. Next in Studio after round 8: ONE real Play proof pass on TahaLaptop with latest origin/main for pickaxe clip 8860 and movement rounds 16 to 20 (Local Part chat fc51e58e).

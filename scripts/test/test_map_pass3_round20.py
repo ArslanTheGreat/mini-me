@@ -1,4 +1,7 @@
-"""Pass 3 round 20: a respawn while holding the pickaxe no longer flashes No pickaxe equipped."""
+"""Pass 3 round 20: a respawn while holding the pickaxe no longer flashes No pickaxe equipped.
+
+Also checks the 71b3e491 toast fix: the banner stays hidden while the pickaxe is in the Backpack.
+"""
 
 from __future__ import annotations
 
@@ -58,6 +61,7 @@ Instance = {
 
 local attrs = { BETA_Pick = 2 }
 local gui = {}
+local backpack = nil
 player = {
   Character = nil,
   CameraMode = nil,
@@ -66,6 +70,7 @@ player = {
   CharacterAdded = signal(),
   CharacterRemoving = signal(),
   WaitForChild = function(_, name) if name == "PlayerGui" then return gui end return {} end,
+  FindFirstChildOfClass = function(_, class) if class == "Backpack" then return backpack end return nil end,
   GetAttribute = function(_, key) return attrs[key] end,
   GetAttributeChangedSignal = function() return signal() end,
 }
@@ -161,6 +166,30 @@ want(notice.Visible == false, "the warning hides when the character is removed")
 print("RESPAWN AFTER WINDOW WARN OK")
 """
 
+SPEC_BAG = r"""
+local char = newChar()
+player.Character = char
+backpack = {
+  GetChildren = function()
+    return {
+      {
+        IsA = function(_, class) return class == "Tool" end,
+        GetAttribute = function(_, key) return key == "ToolId" and "pickaxe" or nil end,
+      },
+    }
+  end,
+}
+NOW = 30
+player.CharacterAdded:Fire(char)
+NOW = 32
+refresh()
+want(notice.Visible == false, "no warning while the pickaxe sits in the Backpack")
+backpack = nil
+refresh()
+want(notice.Visible == true, "the warning shows when no pickaxe is in hand or bag")
+print("BACKPACK PICKAXE QUIET OK")
+"""
+
 
 class MapPass3Round20(unittest.TestCase):
     def setUp(self) -> None:
@@ -183,12 +212,15 @@ class MapPass3Round20(unittest.TestCase):
     def test_respawn_mutes_the_false_banner_and_schedules_a_recheck(self) -> None:
         for phrase in (
             "local noticeMutedUntil = 0",
-            "notice.Visible = tool == nil and tierNow() > 0 and os.clock() >= noticeMutedUntil",
+            "local backpack = player:FindFirstChildOfClass(\"Backpack\")",
+            "local inBag = backpack ~= nil and pickaxeIn(backpack) ~= nil",
+            "notice.Visible = tool == nil and not inBag and tierNow() > 0 and os.clock() >= noticeMutedUntil",
             "noticeMutedUntil = os.clock() + 1.0",
             "notice.Visible = false",
             "task.wait(0.6)",
             "watch(char)",
             "task.delay(0.5, refresh)",
+            "task.delay(1.2, refresh)",
             "player.CharacterRemoving:Connect(function()",
         ):
             self.assertIn(phrase, self.raw, phrase)
@@ -197,12 +229,14 @@ class MapPass3Round20(unittest.TestCase):
         self.assertLess(added.index("noticeMutedUntil = os.clock() + 1.0"), added.index("task.wait(0.6)"))
         self.assertLess(added.index("task.wait(0.6)"), added.index("watch(char)"))
         self.assertLess(added.index("watch(char)"), added.index("task.delay(0.5, refresh)"))
+        self.assertLess(added.index("task.delay(0.5, refresh)"), added.index("task.delay(1.2, refresh)"))
 
     def test_headless_respawn_window_stays_quiet(self) -> None:
         self.run_headless(SPEC_WINDOW, "RESPAWN WINDOW QUIET OK")
 
     def test_headless_missing_pickaxe_warns_after_window_and_hides_on_remove(self) -> None:
         self.run_headless(SPEC_AFTER, "RESPAWN AFTER WINDOW WARN OK")
+        self.run_headless(SPEC_BAG, "BACKPACK PICKAXE QUIET OK")
 
 
 if __name__ == "__main__":
