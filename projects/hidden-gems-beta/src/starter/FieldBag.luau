@@ -1,4 +1,5 @@
 local RS=game.ReplicatedStorage
+local TS=game:GetService("TextService")
 local player=game.Players.LocalPlayer
 local C=require(RS.Shared.Config).outfitters
 local U=C.ui
@@ -192,9 +193,29 @@ local function card(item,order,data)
 	price.Position=UDim2.fromOffset(6,if not owned and glimmer>0 then 31 else 35)
 	price.Size=UDim2.new(1,-12,0,if not owned and glimmer>0 then 24 else 13)
 	price.TextSize=U.copyFont
-	price.TextScaled=not owned and glimmer>0
+	price.TextScaled=false
+	price.TextWrapped=false
 	price.TextTruncate=Enum.TextTruncate.None
 	price.TextXAlignment=Enum.TextXAlignment.Left
+	if not owned and glimmer>0 then
+		-- Round 15: a two-currency price must stay on one line. TextScaled turns wrapping back on,
+		-- so pick a fixed size that fits the live card width and keep TextWrapped false.
+		price.Font=Enum.Font.BuilderSans
+		price.Position=UDim2.fromOffset(2,31)
+		price.Size=UDim2.new(1,-4,0,24)
+		local font=price.Font
+		local function fitPrice()
+			local w=price.AbsoluteSize.X
+			if w<=0 then return end
+			local size=U.copyFont
+			while size>6 and TS:GetTextSize(cost,size,font,Vector2.new(10000,10000)).X>w do
+				size-=1
+			end
+			price.TextSize=size
+		end
+		fitPrice()
+		price:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitPrice)
+	end
 	if owned then
 		local back=item.id=="anchor" and data.spot==true
 		local pill=box("TextButton",cell,"Go",U.gold)
