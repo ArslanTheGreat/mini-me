@@ -198,6 +198,36 @@ class MovementPass20Test(unittest.TestCase):
         self.assertLess(req.index(old), req.index(new))
         self.same_map_copy(MOVES, MAP_MOVES)
 
+    def test_round07_moves_writeparkour_finite(self) -> None:
+        m = self.moves
+        self.assertIn("local function safeNumber(value, fallback)", m)
+        self.assertLess(m.index("local function safeNumber(value, fallback)"), m.index("local function writeParkour"))
+        self.assertIn("if n == nil or n ~= n or math.abs(n) == math.huge then", m)
+        block = m[m.index("local function writeParkour"):m.index("local function stepSprint")]
+        for needle in (
+            "local height = safeNumber(plan.stanceHeight, 0)",
+            "local speed = safeNumber(plan.speed, 0)",
+            "local staminaScale = safeNumber(plan.stamina, 0)",
+            "local top = safeNumber(plan.climbTop, 0)",
+            "local vaultHeight = if vaulting then safeNumber(plan.vaultHeight, 0) else 0",
+            "local vaultSpeed = if vaulting then safeNumber(plan.speed, 0) else 0",
+            "local slideHeight = if sliding then safeNumber(plan.height, 0) else 0",
+        ):
+            self.assertIn(needle, block)
+        for old in ("tonumber(plan.stanceHeight) or 0", "tonumber(plan.stamina) or 0", "tonumber(plan.climbTop) or 0"):
+            self.assertNotIn(old, block)
+        def safe(v, fallback=0):
+            if not isinstance(v, (int, float)):
+                return fallback
+            if v != v or abs(v) == math.inf:
+                return fallback
+            return v
+        self.assertEqual(3.2, safe(3.2, 0))
+        self.assertEqual(0, safe(float("nan"), 0))
+        self.assertEqual(0, safe(math.inf, 0))
+        self.assertEqual("default", safe("bad", "default"))
+        self.same_map_copy(MOVES, MAP_MOVES)
+
 
 if __name__ == "__main__":
     unittest.main()

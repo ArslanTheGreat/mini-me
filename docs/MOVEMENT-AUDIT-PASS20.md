@@ -47,3 +47,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 06 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** jump with infinite Health via debug/probe; no jump occurs, HG_Jumps stays 0 and parkourJump is cleared.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 07 - PlayerMoves writeParkour sanitizes every numeric parkour attribute (fix)
+**Roasted:** writeParkour used tonumber(plan.field) or 0 for stance height, speed, stamina scale, climb top, vault height, vault speed and slide height. NaN is a number in Luau, so tonumber(NaN) stayed NaN and non-finite attributes reached the HUD and pose readers.
+**Fixed:** Added safeNumber(value, fallback) and used it for stance height, speed, stamina, climb top, vault height, vault speed and slide height; the pinned apply lift line is untouched; map copy synced.
+**Verified:** TEST ONLY. Round 07 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** drive slide/vault/climb with NaN or infinite plan values; HG_StanceHeight, HG_StanceSpeed, HG_StanceStamina, HG_ClimbTop, HG_VaultHeight, HG_VaultSpeed and HG_SlideHeight are finite (0 fallback).
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

@@ -469,6 +469,14 @@ local function probeClimbWall(hum, root, character)
 	}
 end
 
+local function safeNumber(value, fallback)
+	local n = tonumber(value)
+	if n == nil or n ~= n or math.abs(n) == math.huge then
+		return fallback
+	end
+	return n
+end
+
 local function writeParkour(character, plan)
 	local stance = plan.stance or "stand"
 	if lastStance ~= stance then
@@ -478,7 +486,7 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Stance", stance)
 		end
 	end
-	local height = tonumber(plan.stanceHeight) or 0
+	local height = safeNumber(plan.stanceHeight, 0)
 	if lastStanceHeight ~= height then
 		lastStanceHeight = height
 		player:SetAttribute("HG_StanceHeight", height)
@@ -486,12 +494,12 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_StanceHeight", height)
 		end
 	end
-	local speed = tonumber(plan.speed) or 0
+	local speed = safeNumber(plan.speed, 0)
 	if lastStanceSpeed ~= speed then
 		lastStanceSpeed = speed
 		player:SetAttribute("HG_StanceSpeed", speed)
 	end
-	local staminaScale = tonumber(plan.stamina) or 0
+	local staminaScale = safeNumber(plan.stamina, 0)
 	if lastStanceStamina ~= staminaScale then
 		lastStanceStamina = staminaScale
 		player:SetAttribute("HG_StanceStamina", staminaScale)
@@ -509,7 +517,7 @@ local function writeParkour(character, plan)
 		lastClimbPhase = phase
 		player:SetAttribute("HG_ClimbPhase", phase)
 	end
-	local top = tonumber(plan.climbTop) or 0
+	local top = safeNumber(plan.climbTop, 0)
 	if lastClimbTop ~= top then
 		lastClimbTop = top
 		player:SetAttribute("HG_ClimbTop", top)
@@ -522,12 +530,12 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Vault", vaulting)
 		end
 	end
-	local vaultHeight = if vaulting then tonumber(plan.vaultHeight) or 0 else 0
+	local vaultHeight = if vaulting then safeNumber(plan.vaultHeight, 0) else 0
 	if lastVaultHeight ~= vaultHeight then
 		lastVaultHeight = vaultHeight
 		player:SetAttribute("HG_VaultHeight", vaultHeight)
 	end
-	local vaultSpeed = if vaulting then tonumber(plan.speed) or 0 else 0
+	local vaultSpeed = if vaulting then safeNumber(plan.speed, 0) else 0
 	if lastVaultSpeed ~= vaultSpeed then
 		lastVaultSpeed = vaultSpeed
 		player:SetAttribute("HG_VaultSpeed", vaultSpeed)
@@ -540,7 +548,7 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Slide", sliding)
 		end
 	end
-	local slideHeight = if sliding then tonumber(plan.height) or 0 else 0
+	local slideHeight = if sliding then safeNumber(plan.height, 0) else 0
 	if lastSlideHeight ~= slideHeight then
 		lastSlideHeight = slideHeight
 		player:SetAttribute("HG_SlideHeight", slideHeight)

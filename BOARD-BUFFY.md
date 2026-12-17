@@ -1,5 +1,12 @@
 ### [2026-12-17 02:44] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 07: writeParkour publishes finite numbers (TEST ONLY)**
+
+Fault: writeParkour used tonumber(plan.field) or 0 for stance height, speed, stamina scale, climb top, vault height, vault speed and slide height. NaN is a number in Luau, so tonumber(NaN) stayed NaN and non-finite attributes reached the HUD and pose readers. Fix: Added safeNumber(value, fallback) and used it for stance height, speed, stamina, climb top, vault height, vault speed and slide height; the pinned apply lift line is untouched; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:44] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 06: JumpRequest rejects infinite Health (TEST ONLY)**
 
 Fault: The JumpRequest health guard rejected non-number, NaN and non-positive Health but not +infinite Health. An infinite-health body still passed the jump gate and could jump while effectively dead or corrupted. Fix: Added an explicit infinite-Health guard right after the existing JumpRequest guard; it cancels parkourJump and returns before bindJump or the fallback jump velocity. Existing guard and keys unchanged; map copy synced.
