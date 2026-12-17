@@ -70,3 +70,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round11.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 12 — Swing drop per stage
+- Fault: All three swings left the shoulder at the same height, so left and right diagonals lacked a deeper swing drop.
+- Fix: Add SWING_DROP { 0, 0.012, 0.022 } and DROP_BLEND 0.10, swingDropFor(stage) clamped to 0..0.05, smooth st.drop toward the stage drop while swinging, pull lift down by swingDrop * carryWeight, expose drop in the pose and HG_PickCarryDrop, and initialize st.drop.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round12.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

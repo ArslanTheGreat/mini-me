@@ -20,6 +20,8 @@ PickaxeCarry.RETURN_BLEND_SECONDS = 0.24
 PickaxeCarry.RHYTHM_RELEASE = { 1.0, 1.08, 1.16 }
 PickaxeCarry.RHYTHM_RETURN = { 1.0, 0.94, 1.06 }
 PickaxeCarry.RELEASE_URGENCY = { 1.0, 1.06, 1.14 }
+PickaxeCarry.SWING_DROP = { 0, 0.012, 0.022 }
+PickaxeCarry.DROP_BLEND = 0.10
 PickaxeCarry.RETURN_HOLD_SECONDS = 0.04
 PickaxeCarry.RETURN_HOLD_STAGE = { 0.04, 0.03, 0.055 }
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
@@ -248,6 +250,19 @@ function PickaxeCarry.releaseUrgencyFor(stage): number
 		value = 1.0
 	end
 	return math.clamp(value, 0.9, 1.25)
+end
+
+function PickaxeCarry.swingDropFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.SWING_DROP[n]
+	if not isFiniteNumber(value) or value < 0 then
+		value = 0
+	end
+	return math.clamp(value, 0, 0.05)
 end
 
 function PickaxeCarry.easeWeight(weight): number
@@ -652,7 +667,9 @@ local function feelPose(st, clock, weight)
 	end
 	local rebound = math.sin(land * math.pi) * landRebound * carryWeight
 	lift = lift + rebound
-	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut }
+	local swingDrop = if isFiniteNumber(st.drop) then math.clamp(st.drop, 0, 0.05) else 0
+	lift = lift - swingDrop * carryWeight
+	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop }
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
@@ -773,6 +790,12 @@ function PickaxeCarry.step(dt)
 	local rhythmReturn = PickaxeCarry.returnRhythmFor(rawStage)
 	local urgency = PickaxeCarry.releaseUrgencyFor(rawStage)
 	local rhythmScale = if target == 0 then rhythm else 1.0
+	local dropTarget = if target == 0 then PickaxeCarry.swingDropFor(rawStage) else 0
+	local dropBlend = tonumber(PickaxeCarry.DROP_BLEND) or 0.10
+	if not isFiniteNumber(dropBlend) or dropBlend <= 0 then
+		dropBlend = 0.10
+	end
+	st.drop = smoothValue(st.drop, dropTarget, step, dropBlend)
 	local doneFlag = character:GetAttribute("HG_SwingDone") == true
 	if target == 1 and doneFlag then
 		if type(st.returnHold) ~= "number" or st.returnHold ~= st.returnHold or math.abs(st.returnHold) == math.huge then
@@ -841,6 +864,7 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryPivot", math.floor((feel and feel.pivot or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryLand", math.floor((feel and feel.land or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryAccel", math.floor((feel and feel.accel or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarryDrop", math.floor((feel and feel.drop or 0) * 100) / 100)
 	local stageShown = tonumber(rawStage) or 1
 	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
 		stageShown = 1
@@ -944,6 +968,7 @@ function PickaxeCarry.attach(tool, character)
 		wasAir = false,
 		accel = 0,
 		lastSpeed = nil,
+		drop = 0,
 		returnHold = 0,
 	}
 	state = st

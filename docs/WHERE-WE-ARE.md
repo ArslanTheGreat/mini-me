@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:25 Central (Thursday) - pickaxe feel pass 4 round 12 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 12 (TEST ONLY): Swing drop per stage; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:24 Central (Thursday) - pickaxe feel pass 4 round 11 (TEST ONLY)
 
 - Pickaxe feel pass 4 round 11 (TEST ONLY): Release urgency; focused test OK; 0 Studio Play frames.

@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 12: Swing drop per stage (TEST ONLY)
+
+- **Round 12:** All three swings left the shoulder at the same height, so left and right diagonals lacked a deeper swing drop. Add SWING_DROP { 0, 0.012, 0.022 } and DROP_BLEND 0.10, swingDropFor(stage) clamped to 0..0.05, smooth st.drop toward the stage drop while swinging, pull lift down by swingDrop * carryWeight, expose drop in the pose and HG_PickCarryDrop, and initialize st.drop. Focused test `scripts/test/test_pickaxe_feel_pass4_round12.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 11: Release urgency (TEST ONLY)
 
 - **Round 11:** The later diagonals started their release with the same pull as the opener, so the combo did not build urgency. Add RELEASE_URGENCY { 1.0, 1.06, 1.14 } and releaseUrgencyFor(stage) clamped to 0.9..1.25, multiply offExtra by urgency in step, and keep the pass 2 release and rhythm pins. Focused test `scripts/test/test_pickaxe_feel_pass4_round11.py` failed first then passed.
