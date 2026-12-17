@@ -888,6 +888,8 @@ function CardArt.page(parent, g, opts)
 	bondLine.ZIndex = 5
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
+		local heritageRule = frame(page, "Heritage rule", UDim2.fromScale(0.09, 0.934), UDim2.fromScale(0.82, 0.004), FRAME_RIM)
+		heritageRule.ZIndex = 3
 		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.94, w = 0.82, h = 0.05 }, Enum.Font.BuilderSans,
 			trimOf(g), g.heritage)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left

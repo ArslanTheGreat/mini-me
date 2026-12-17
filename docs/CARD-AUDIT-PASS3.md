@@ -97,4 +97,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round12.py` failed first, then passed; pass 1 round 12 and pass 2 round 9 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - tap page heritage divider rule
+
+- **Fault / gap:** the heritage row sat tight under the bond readout with no separation, so the bottom of the tap page looked cramped.
+- **Fix:** inside the existing heritage guard, added a `Heritage rule` frame at scale (0.09, 0.934) size (0.82, 0.004) in `FRAME_RIM`, ZIndex 3, above the 0.94 heritage line. Bond line, heritage text and font stay.
+- **Test:** `scripts/test/test_card_pass3_round13.py` failed first, then passed; pass 1 round 12 and pass 2 round 8 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

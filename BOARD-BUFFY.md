@@ -1,3 +1,10 @@
+### [2026-12-17 13:40] FROM: BUCK
+
+**claim holds; card pass 3 round 13: tap page heritage divider rule (TEST ONLY)**
+
+CardArt adds a thin FRAME_RIM Heritage rule above heritage on the tap page inside the heritage guard.
+test_card_pass3_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:39] FROM: BUCK
 
 **claim holds; card pass 3 round 12: tap page title bevel gradient (TEST ONLY)**
