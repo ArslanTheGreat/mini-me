@@ -1422,4 +1422,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | card pass 4 | 19 | Fault/gap: whitespace-only name measured through all sizes. Fix: getNameSize returns NAME_MIN when string.find(safe, "%S") is nil, after pinned empty guard; size list, pcall and word check kept. No Boofy read-only file touched. | 4590d80f | TEST ONLY |
 | card pass 4 | 20 | Fault/gap: abilityParts tostring could show table/control chars; no pass 4 guard. Fix: string-only ability, %c+ to spaces before colon split; test guards parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans, one TextScaled, static names, 20 tests. No Boofy read-only file touched. | 39446cea | TEST ONLY |
 | world pass 4 | 14 | Fault: BETA publishDaily did not save daily window resets. Fix: track reset flag and stash once after loop, matching map. | 38e05895 | TEST ONLY |
-| world pass 4 | 15 | Fault: BETA Guidance tick accepted NaN/inf dust and pulls. Fix: finite guards on both attributes, matching map. | pending | TEST ONLY |
+| world pass 4 | 15 | Fault: BETA Guidance tick accepted NaN/inf dust and pulls. Fix: finite guards on both attributes, matching map. | 0131e95d | TEST ONLY |
+| world pass 4 | 16 | Fault: BETA Guidance accepted infinite BETA_Pick. Fix: inner finite pick guard before bought/accept, matching map. | pending | TEST ONLY |

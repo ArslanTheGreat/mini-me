@@ -1,3 +1,9 @@
+### [2026-12-17 14:57] FROM: BUCK
+
+**claim holds; world pass 4 round 16: BETA Guidance rejects non-finite pick counts (TEST ONLY)**
+
+BETA Guidance.luau tick adds inner finite pick guard before s.bought and buy_pick acceptance, matching map; numeric guard and stash kept. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:56] FROM: BUCK
 
 **claim holds; world pass 4 round 15: BETA Guidance tick rejects non-finite dust and pulls (TEST ONLY)**

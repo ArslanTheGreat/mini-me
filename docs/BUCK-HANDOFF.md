@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:57 Central (Thursday) (BUCK) - world audit pass 4 round 16 (TEST ONLY)
+
+- **Round 16:** BETA `src/server/Guidance.luau` tick finite pick guard added matching map; test_world_pass4_round16 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:56 Central (Thursday) (BUCK) - world audit pass 4 round 15 (TEST ONLY)
 
 - **Round 15:** BETA `src/server/Guidance.luau` tick finite dust/pulls guards added matching map; test_world_pass4_round15 failed first then 2 OK.
