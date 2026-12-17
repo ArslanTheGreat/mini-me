@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:16 Central (Thursday) (BUCK) - world audit pass 7 round 2 (TEST ONLY)
+
+- FindGround generated lips and seam ledge now set CanTouch=false in both copies.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:12 Central (Thursday) (BUCK) - world audit pass 7 round 1 (TEST ONLY)
 
 - BETA VillageCavern boot now starts MoodLight after RusticLook, matching the map; bright white map surfaces and lights are capped at boot.

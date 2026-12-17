@@ -1708,4 +1708,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 7 v794 | 14 | Fault: People's heartbeat ignored the HG_TalkHold attribute, so a speaker being talked to could keep walking away. Fix: a walker pauses while HG_TalkHold is a future timestamp or true, and resumes when the hold expires or clears. | pending | TEST ONLY |
 | npc pass 7 v794 | 15 | Fault: TalkBox short() only cleaned trailing comma, semicolon and colon when a long line was clipped, so a short line ending in a comma was shown with the comma. Fix: clean trailing punctuation on every line and add a full stop when punctuation was removed. | pending | TEST ONLY |
 | npc pass 7 v794 | 16 | Fault: NpcTalk clipLine cleaned trailing punctuation only for lines longer than MAX_LINE, so a short custom line ending in a comma stayed that way on the talk box. Fix: clean short lines too, adding a full stop when punctuation was removed. | pending | TEST ONLY |
-| world pass 7 | 1 | BETA VillageCavern starts MoodLight after RusticLook; map boot kept | pending | TEST ONLY |
+| world pass 7 | 1 | BETA VillageCavern starts MoodLight after RusticLook; map boot kept | 39824807 | TEST ONLY |
+| world pass 7 | 2 | FindGround lips and seam ledge set CanTouch=false | pending | TEST ONLY |
