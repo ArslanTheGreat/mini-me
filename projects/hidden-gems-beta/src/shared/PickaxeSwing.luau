@@ -393,7 +393,12 @@ RunService.PreSimulation:Connect(function(dt)
 			active[character] = nil
 			continue
 		end
-		state.elapsed += dt
+		-- Pass 8 round 5: a NaN or negative dt must not poison the swing clock.
+		local step = tonumber(dt)
+		if not step or step ~= step or step < 0 then
+			step = 0
+		end
+		state.elapsed += step
 		local hold = holdTime(character)
 		if hold and state.elapsed > hold then
 			state.elapsed = hold
