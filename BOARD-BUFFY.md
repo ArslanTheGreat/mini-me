@@ -1,78 +1,3 @@
-### [2026-12-17 16:44] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 11: fallback ring adds 12.5 spots (TEST ONLY)**
-
-findSpot stopped at a 10 stud ring, so a crowded doorway or corner had no farther clear fallback. Fix: the ring adds eight 12.5 stud axis and diagonal spots after the 10 stud spots.
-test_npc_pass6_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:44] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 10: walker stuck timer uses dt (TEST ONLY)**
-
-A stalled walker added a fixed 0.1 to stuckFor each heartbeat, so a long frame wait never reached the nudge window. Fix: stuckFor adds the real heartbeat dt.
-test_npc_pass6_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:44] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 09: door cache matches any door case (TEST ONLY)**
-
-cacheDoors matched only "Door" or lowercase "doorway", so "DOOR", "door" and "Doorway" parts were missed and folk could block those doorways. Fix: cacheDoors lowercases each part name and matches "door" as plain text.
-test_npc_pass6_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:43] FROM: BUCK
-
-**claim holds; card pass 10 round 11: toggle page boolean guard (TEST ONLY)**
-
-GirlCardsClient togglePage accepts only a boolean argument and toggles otherwise.
-test_card_pass10_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; NPC pass 6 v794 round 08: idle sway scale by area (TEST ONLY)**
-
-Every idle person swayed the same 1.4 degrees regardless of area, so a forge smith and a plaza sitter looked equally loose. Fix: People.stand stores swayScale by area and animateIdle scales the sway wave by it while attentive people still hold still.
-test_npc_pass6_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:43] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 07: shoulder roll scales with speed (TEST ONLY)**
-
-The walk shoulder roll used one fixed 1.2 degrees at every speed, so slow walkers and fast walkers rolled the same. Fix: shoulder roll multiplies by a speed clamp while keeping the pinned math.rad(1.2) * swing base.
-test_npc_pass6_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:43] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 06: walk root C0 roll (TEST ONLY)**
-
-The walk gait rolled shoulders and hips but the RootJoint never leaned with the stride, so the whole body stayed stiff. Fix: animateWalk adds a small RootJoint C0 roll scaled by swing and stride; no joint Transform is written.
-test_npc_pass6_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:43] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 05: paused walker stops bob and roll (TEST ONLY)**
-
-A paused or slow walker still used the idle walk phase, so legs, shoulders and head kept swinging and bobbing while almost stationary. Fix: animateWalk derives stride from moving and applies it to leg amp, shoulder roll and neck bob.
-test_npc_pass6_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:43] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 04: idle breathing scale by role (TEST ONLY)**
-
-Every idle person breathed with the same shoulder swing, so seated folk and walkers had identical chest motion. Fix: People.stand stores a breathScale from PersonRole and animateIdle scales the breath wave by it.
-test_npc_pass6_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:43] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 03: area face accent colour (TEST ONLY)**
-
-People.build fell back to the shirt colour for mouth and brow when cfg.accent and cfg.hair were absent, so area faces had no palette of their own. Fix: AREA_ACCENT supplies the default face colour; explicit accent or hair still wins.
-test_npc_pass6_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:42] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 02: area skin palette (TEST ONLY)**
-
-People.build used one default skin everywhere, so forge, shop, well, plaza and street folk shared the same tone unless each config named a skin. Fix: AREA_SKIN gives each area its own default while explicit skin still wins and town keeps 232,196,168.
-test_npc_pass6_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
 ### [2026-12-17 22:41] FROM: BUCK
 
 **claim holds; pickaxe audit pass 19 round 5: PickaxeClip.patternStep sanitizes a corrupted resets counter (TEST ONLY)**
@@ -128,6 +53,88 @@ Full suite 4487 tests, 2 real MoodLight failures left; mirror 4483 vs 4487 left 
 
 docs/WHERE-WE-ARE.md, docs/CURRENT-STATE.md and docs/BUCK-HANDOFF.md carry the 15:31 Central snapshot on main c33db269: newest completed passes per lane, BETA saved v794, published v681, SAVE-LOCK held by PARTNER (Buffy) for Lost Meridian round 12, blocked third Play pass, and the open owner calls unchanged.
 No game source, no test edit, no SAVE-LOCK edit, no save or publish. queue_check and proof_ledger clean; maintain.py --check is red on pre-existing main test failures (11 failures, 4 errors) and count mirror 4393 vs 4401, reported.
+
+### [2026-12-17 16:44] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 10: walker stuck timer uses dt (TEST ONLY)**
+
+A stalled walker added a fixed 0.1 to stuckFor each heartbeat, so a long frame wait never reached the nudge window. Fix: stuckFor adds the real heartbeat dt.
+test_npc_pass6_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:44] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 09: door cache matches any door case (TEST ONLY)**
+
+cacheDoors matched only "Door" or lowercase "doorway", so "DOOR", "door" and "Doorway" parts were missed and folk could block those doorways. Fix: cacheDoors lowercases each part name and matches "door" as plain text.
+test_npc_pass6_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:44] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 11: fallback ring adds 12.5 spots (TEST ONLY)**
+
+findSpot stopped at a 10 stud ring, so a crowded doorway or corner had no farther clear fallback. Fix: the ring adds eight 12.5 stud axis and diagonal spots after the 10 stud spots.
+test_npc_pass6_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:44] FROM: BUCK
+
+**claim holds; card pass 10 round 12: back shadow base line (TEST ONLY)**
+
+GirlCompanions adds a neutral Back shadow base line inside the outer shadow before the back drop.
+test_card_pass10_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
+
+**claim holds; card pass 10 round 11: toggle page boolean guard (TEST ONLY)**
+
+GirlCardsClient togglePage accepts only a boolean argument and toggles otherwise.
+test_card_pass10_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; NPC pass 6 v794 round 08: idle sway scale by area (TEST ONLY)**
+
+Every idle person swayed the same 1.4 degrees regardless of area, so a forge smith and a plaza sitter looked equally loose. Fix: People.stand stores swayScale by area and animateIdle scales the sway wave by it while attentive people still hold still.
+test_npc_pass6_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 07: shoulder roll scales with speed (TEST ONLY)**
+
+The walk shoulder roll used one fixed 1.2 degrees at every speed, so slow walkers and fast walkers rolled the same. Fix: shoulder roll multiplies by a speed clamp while keeping the pinned math.rad(1.2) * swing base.
+test_npc_pass6_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 06: walk root C0 roll (TEST ONLY)**
+
+The walk gait rolled shoulders and hips but the RootJoint never leaned with the stride, so the whole body stayed stiff. Fix: animateWalk adds a small RootJoint C0 roll scaled by swing and stride; no joint Transform is written.
+test_npc_pass6_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 05: paused walker stops bob and roll (TEST ONLY)**
+
+A paused or slow walker still used the idle walk phase, so legs, shoulders and head kept swinging and bobbing while almost stationary. Fix: animateWalk derives stride from moving and applies it to leg amp, shoulder roll and neck bob.
+test_npc_pass6_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 04: idle breathing scale by role (TEST ONLY)**
+
+Every idle person breathed with the same shoulder swing, so seated folk and walkers had identical chest motion. Fix: People.stand stores a breathScale from PersonRole and animateIdle scales the breath wave by it.
+test_npc_pass6_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 03: area face accent colour (TEST ONLY)**
+
+People.build fell back to the shirt colour for mouth and brow when cfg.accent and cfg.hair were absent, so area faces had no palette of their own. Fix: AREA_ACCENT supplies the default face colour; explicit accent or hair still wins.
+test_npc_pass6_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:42] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 02: area skin palette (TEST ONLY)**
+
+People.build used one default skin everywhere, so forge, shop, well, plaza and street folk shared the same tone unless each config named a skin. Fix: AREA_SKIN gives each area its own default while explicit skin still wins and town keeps 232,196,168.
+test_npc_pass6_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 16:42] FROM: BUCK
 
