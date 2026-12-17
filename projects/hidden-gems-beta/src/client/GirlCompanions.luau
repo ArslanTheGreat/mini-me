@@ -91,6 +91,13 @@ local function makeCard(slot, girl)
 	local backDropCorner = Instance.new("UICorner")
 	backDropCorner.CornerRadius = UDim.new(0.09, 0)
 	backDropCorner.Parent = backDrop
+	local backDropEdge = Instance.new("UIStroke")
+	backDropEdge.Name = "Back drop edge"
+	backDropEdge.Color = Color3.fromRGB(110, 103, 92)
+	backDropEdge.Thickness = 1
+	backDropEdge.Transparency = 0.7
+	backDropEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	backDropEdge.Parent = backDrop
 	local back = Instance.new("Frame")
 	back.Name = "Card back"
 	back.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -171,6 +178,12 @@ local function refreshCardArt()
 			local sig = tostring(girl.met) .. "|" .. tostring(girl.bond or 0)
 				.. "|" .. tostring(girl.name or "") .. "|" .. tostring(girl.rarity or "")
 				.. "|" .. tostring(girl.zoneName or "") .. "|" .. tostring(CardArt.artId(girl))
+			sig = sig .. "|" .. tostring(girl.family or "") .. "|" .. tostring(girl.role or "")
+				.. "|" .. tostring(girl.crest or "") .. "|" .. tostring(girl.style or "")
+				.. "|" .. tostring(girl.ability or "") .. "|" .. tostring(girl.level or "")
+				.. "|" .. tostring(girl.familyColour) .. "|" .. tostring(girl.clothColour)
+				.. "|" .. tostring(girl.trimColour) .. "|" .. tostring(girl.skinColour)
+				.. "|" .. tostring(girl.hairColour) .. "|" .. tostring(girl.eyeColour)
 			if sig ~= c.sig then
 				c.sig = sig
 				holder:ClearAllChildren()

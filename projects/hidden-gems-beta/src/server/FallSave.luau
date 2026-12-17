@@ -194,7 +194,13 @@ local function fixStraySpawns()
 	print(string.format("[Spawn] stray spawns under the map: %d disabled", n))
 end
 
+local started = false
+
 function FallSave.start()
+	if started then
+		return
+	end
+	started = true
 	fixStraySpawns()
 	RunService.Heartbeat:Connect(step)
 	local function watchPlayer(player: Player)

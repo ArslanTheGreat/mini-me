@@ -256,11 +256,11 @@ local function tint(base, other, t)
 end
 
 local function clothOf(g)
-	return g.clothColour or g.cloth or g.familyColour
+	return g.clothColour or g.cloth or g.familyColour or INK
 end
 
 local function trimOf(g)
-	return g.trimColour or g.familyColour
+	return g.trimColour or g.familyColour or FRAME_RIM
 end
 
 -- ---------------------------------------------------------------- crest
@@ -367,12 +367,23 @@ local function abilityParts(g)
 	local raw = type(g.ability) == "string" and g.ability or ""
 	local full = string.gsub(raw, "%c+", " ")
 	local head, rest = string.match(full, "^([^:]+):%s*(.+)$")
-	if head and rest then
+	if head and rest and string.find(head, "%S") then
 		return head, rest
 	end
 	return full, ""
 end
 CardArt.abilityParts = abilityParts
+
+-- pass 6: every card label takes text through this helper so a table, nil, NaN or infinity never lands in .Text
+local function safeText(value)
+	if type(value) == "string" then
+		return value
+	end
+	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
+		return tostring(value)
+	end
+	return ""
+end
 
 -- the page under a tapped card keeps its fraction layout; the card face is the one drawn in pixels
 local function text(parent, name, box, font, colour, value)
@@ -387,7 +398,7 @@ local function text(parent, name, box, font, colour, value)
 	t.TextColor3 = colour
 	t.TextXAlignment = Enum.TextXAlignment.Left
 	t.TextYAlignment = Enum.TextYAlignment.Center
-	t.Text = value
+	t.Text = safeText(value)
 	t.ZIndex = 5
 	t.Parent = parent
 	return t
@@ -477,7 +488,7 @@ local function line(parent, name, x, y, w, h, size, font, colour, value, centre)
 	t.TextXAlignment = if centre then Enum.TextXAlignment.Center else Enum.TextXAlignment.Left
 	t.TextYAlignment = Enum.TextYAlignment.Center
 	t.TextColor3 = colour
-	t.Text = value
+	t.Text = safeText(value)
 	t.Parent = parent
 	return t
 end
@@ -548,6 +559,9 @@ function CardArt.draw(parent, g, opts)
 	if type(g.name) ~= "string" then
 		displayName = ""
 	end
+	if type(g.name) == "string" and not string.find(displayName, "%S") then
+		displayName = type(g.id) == "string" and g.id or ""
+	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
 	local attackName, attackText = abilityParts(g)
@@ -614,6 +628,10 @@ function CardArt.draw(parent, g, opts)
 			return
 		end
 		if slot.X < 1 or slot.Y < 1 then
+			scale.Scale = 1
+			return
+		end
+		if slot.X == math.huge or slot.Y == math.huge then
 			scale.Scale = 1
 			return
 		end
@@ -727,6 +745,12 @@ function CardArt.draw(parent, g, opts)
 	local frameFoot = frame(root, "Frame foot", UDim2.fromOffset(CardArt.FRAME_FOOT.x, CardArt.FRAME_FOOT.y),
 		UDim2.fromOffset(CardArt.FRAME_FOOT.w, CardArt.FRAME_FOOT.h), FRAME_INK)
 	frameFoot.ZIndex = 2
+	local frameSide = frame(root, "Frame side", UDim2.fromOffset(93, 6), UDim2.fromOffset(1, 128), FRAME_RIM)
+	frameSide.BackgroundTransparency = 0.65
+	frameSide.ZIndex = 2
+	local frameTop = frame(root, "Frame top", UDim2.fromOffset(2, 2), UDim2.fromOffset(92, 1), FRAME_RIM)
+	frameTop.BackgroundTransparency = 0.7
+	frameTop.ZIndex = 2
 
 	-- 2d. one static 1 px shine line in the rank colour, on the top edge of the strip: quiet, no tween
 	local shine = frame(root, "Rarity shine", UDim2.fromOffset(CardArt.SHINE.x, CardArt.SHINE.y),
@@ -942,6 +966,22 @@ function CardArt.page(parent, g, opts)
 	pillEdge.Parent = pill
 	local pillText = text(pill, "Ability name", { x = 0.06, y = 0.06, w = 0.88, h = 0.88 }, Enum.Font.BuilderSansBold, PAGE_INK, abilityName)
 	pillText.ZIndex = 5
+	local pageRank = frame(page, "Page rank badge", UDim2.fromScale(0.72, 0.21), UDim2.fromScale(0.21, 0.09), RARITY_BAR_INK)
+	pageRank.ZIndex = 4
+	local pageRankCorner = Instance.new("UICorner")
+	pageRankCorner.CornerRadius = UDim.new(0, 4)
+	pageRankCorner.Parent = pageRank
+	local pageRankEdge = Instance.new("UIStroke")
+	pageRankEdge.Name = "Page rank edge"
+	pageRankEdge.Color = rank.colour
+	pageRankEdge.Thickness = 1
+	pageRankEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	pageRankEdge.Parent = pageRank
+	local pageRankText = text(pageRank, "Rank letter", { x = 0.05, y = 0.05, w = 0.9, h = 0.9 }, Enum.Font.BuilderSansExtraBold, rank.colour, rank.rank)
+	pageRankText.TextXAlignment = Enum.TextXAlignment.Center
+	pageRankText.TextStrokeColor3 = RARITY_BAR_INK
+	pageRankText.TextStrokeTransparency = 0.55
+	pageRankText.ZIndex = 5
 
 	local sentenceBox = frame(page, "Description box", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.38), TEXT_BOX_INK)
 	sentenceBox.ZIndex = 1
@@ -982,6 +1022,13 @@ function CardArt.page(parent, g, opts)
 	local bondTrackCorner = Instance.new("UICorner")
 	bondTrackCorner.CornerRadius = UDim.new(1, 0)
 	bondTrackCorner.Parent = bondTrack
+	local bondTrackEdge = Instance.new("UIStroke")
+	bondTrackEdge.Name = "Bond track edge"
+	bondTrackEdge.Color = FRAME_RIM
+	bondTrackEdge.Thickness = 1
+	bondTrackEdge.Transparency = 0.4
+	bondTrackEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	bondTrackEdge.Parent = bondTrack
 	local bondFill = frame(bondTrack, "Bond fill", UDim2.fromScale(0, 0), UDim2.fromScale(math.clamp(rawBond, 0, 1), 1), rank.colour)
 	bondFill.ZIndex = 3
 	local bondFillCorner = Instance.new("UICorner")
@@ -997,6 +1044,9 @@ function CardArt.page(parent, g, opts)
 			return page
 		end
 		local heritageText = string.gsub(g.heritage, "%c+", " ")
+		if not string.find(heritageText, "%S") then
+			return page
+		end
 		local heritageRule = frame(page, "Heritage rule", UDim2.fromScale(0.09, 0.934), UDim2.fromScale(0.82, 0.004), FRAME_RIM)
 		heritageRule.ZIndex = 3
 		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.94, w = 0.82, h = 0.05 }, Enum.Font.BuilderSans,

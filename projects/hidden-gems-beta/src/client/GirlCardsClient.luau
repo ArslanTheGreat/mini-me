@@ -128,6 +128,11 @@ local function drawEdge()
 	while #others > fitSlots do
 		table.remove(others)
 	end
+	local edgeTop = 96 + 20
+	local maxFit = math.max(1, math.floor((viewH - edgeTop - CardArt.H) / (CardArt.H + 10)) + 1)
+	while #others > maxFit do
+		table.remove(others)
+	end
 	for i, girl in ipairs(others) do
 		local slot = Instance.new("Frame")
 		slot.Name = "Slot " .. girl.id
@@ -321,6 +326,9 @@ local function layoutFilters()
 	if screenW ~= screenW then
 		screenW = 320
 	end
+	if screenW < 1 or screenW == math.huge then
+		screenW = 320
+	end
 	local width = math.max(FILTER_MIN_W, screenW - HudLayout.MARGIN * 2)
 	local count = math.max(1, #filterOrder)
 	local cols = math.max(1, math.min(count, math.floor((width + FILTER_GAP) / (FILTER_MIN_W + FILTER_GAP))))
@@ -423,6 +431,7 @@ function drawPageNow()
 			head.TextXAlignment = Enum.TextXAlignment.Left
 			head.TextColor3 = CardArt.rarityInk[tier] or Color3.fromRGB(214, 201, 176)
 			head.Text = string.format("%s   %d / %d", string.upper(tier), owned, ofTier)
+			head.TextTruncate = Enum.TextTruncate.AtEnd
 			head.Parent = block
 			local headRule = Instance.new("Frame")
 			headRule.Name = "Header rule"
@@ -581,6 +590,12 @@ local function announceCard(girlId)
 		chipName = tostring(girlId)
 	end
 	revealChip.Text = "New card: " .. chipName .. "  -  tap"
+	local chipViewW = (workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize.X) or 320
+	if chipViewW ~= chipViewW or chipViewW < 1 then
+		chipViewW = 320
+	end
+	local chipW = math.max(140, math.min(220, chipViewW - 28))
+	revealChip.Size = UDim2.fromOffset(chipW, 42)
 	revealChip.Visible = true
 	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
 end
@@ -614,11 +629,24 @@ playReveal = function(girlId)
 		skipConn:Disconnect()
 		skipConn = nil
 	end
+	if cinemaConn then
+		cinemaConn:Disconnect()
+		cinemaConn = nil
+	end
 	cinemaCard:ClearAllChildren()
 	CardArt.draw(cinemaCard, CardArt.byId[girl.id] or girl, { met = true, bond = 1 })
 	local revealName = type(girl.name) == "string" and girl.name or ""
 	revealName = string.gsub(revealName, "%c+", " ")
 	cinemaName.Text = string.upper(revealName)
+	if not string.find(revealName, "%S") then
+		cinemaName.Text = string.upper(tostring(girl.id))
+	end
+	local camName = workspace.CurrentCamera
+	local nameW = (camName and camName.ViewportSize.X) or 320
+	if nameW ~= nameW or nameW < 1 then
+		nameW = 320
+	end
+	cinemaName.TextSize = if nameW < 300 then 20 elseif nameW < 360 then 23 else 26
 	cinema.Visible = true
 	cinema.BackgroundTransparency = 0.85
 	cinemaCard.Size = UDim2.new(0, CINEMA_START_W, 0, CINEMA_START_W * CardArt.H / CardArt.W)
@@ -649,7 +677,7 @@ playReveal = function(girlId)
 			return
 		end
 		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch
-			or input.KeyCode == Enum.KeyCode.Space then
+			or input.KeyCode == Enum.KeyCode.Space or input.KeyCode == Enum.KeyCode.Escape then
 			if token == cinemaToken then
 				endReveal()
 			end
