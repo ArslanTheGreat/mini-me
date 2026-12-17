@@ -123,6 +123,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 5 round 19** - Release a swing when the Humanoid is removed mid-swing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round19.py`. Proof: `captures/pickaxe-audit-pass5/round-19/`.
+
 - **Pass 5 round 18** - Keep a newer shake offset when an old shake ends. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round18.py`. Proof: `captures/pickaxe-audit-pass5/round-18/`.
 
 - **Pass 5 round 17** - Use the equipped pickaxe tier for juice hitPoints. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round17.py`. Proof: `captures/pickaxe-audit-pass5/round-17/`.
