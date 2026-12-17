@@ -85,4 +85,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round13.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - NpcTalk server clips lines at word boundaries
+
+- **Fault / gap:** NpcTalk.clipLine cut long lines at the 45th character in the middle of a word. Fix: it trims to the last space before MAX_LINE - 1 and then adds the full stop.
+- **Test:** `scripts/test/test_npc_pass3_round14.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -49,7 +49,12 @@ end
 local function clipLine(value: any): string
 	local line = trim(tostring(value or ""))
 	if #line > NpcTalk.MAX_LINE then
-		line = string.sub(line, 1, NpcTalk.MAX_LINE - 1) .. "."
+		local cut = string.sub(line, 1, NpcTalk.MAX_LINE - 1)
+		local space = string.match(cut, "^(.*)%s")
+		if space and space ~= "" then
+			cut = space
+		end
+		line = cut .. "."
 	end
 	return line
 end

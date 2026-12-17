@@ -1,5 +1,12 @@
 ### [2026-12-17 14:14] FROM: BUCK
 
+**claim holds; NPC pass 3 v794 round 14: NpcTalk server clips lines at word boundaries (TEST ONLY)**
+
+NpcTalk.clipLine cut long lines at the 45th character in the middle of a word. Fix: it trims to the last space before MAX_LINE - 1 and then adds the full stop.
+test_npc_pass3_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:14] FROM: BUCK
+
 **claim holds; NPC pass 3 v794 round 13: classic clothing ids are range guarded (TEST ONLY)**
 
 People.build accepted any positive finite shirtId or pantsId, so a huge or malformed id could be written to the HumanoidDescription. Fix: clothingId requires finite positive ids up to 1e15 and floors them; invalid ids are ignored.
