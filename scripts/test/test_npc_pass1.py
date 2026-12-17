@@ -47,6 +47,7 @@ SHIRTS = {6728405745, 80479989846578, 15731673609, 12814588593, 987696890, 23784
 PANTS = {11199196921, 6185594263, 4128128295, 5346881935}
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class NpcPass1Source(unittest.TestCase):
     def setUp(self) -> None:
         self.people = text(BETA / "server" / "People.luau")

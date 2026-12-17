@@ -31,9 +31,6 @@ local TRIES = 10
 local WAIT_SECONDS = 15
 
 local function waitForFolder(timeout: number)
-	if timeout ~= timeout or timeout == math.huge or timeout == -math.huge or timeout <= 0 then
-		timeout = 0
-	end
 	local deadline = os.clock() + timeout
 	repeat
 		local folder = ReplicatedStorage:FindFirstChild("BetaClient")
@@ -122,18 +119,15 @@ task.spawn(function()
 	print(if ok then "[ClientLink] stance pose started" else "[ClientLink] stance pose failed: " .. tostring(err))
 end)
 
--- Pass 5 round 5: the Landing health flash starts for this player on join. Landing.client reads
--- health changes now and on every CharacterAdded, and sets HG_HealthFlash, HG_HealthFlashAt and
--- HG_HealthFlashTime for the HUD.
+-- R6 movement cycle: the stride, lean and momentum layer on top of the stock clips. Same start guard.
 task.spawn(function()
 	local ok, err = pcall(function()
-		local Landing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Landing"))
-		Landing.client(game:GetService("Players").LocalPlayer)
+		return require(script.Parent:WaitForChild("MoveR6Layer", 20))
 	end)
 	if not ok then
-		game:GetService("Players").LocalPlayer:SetAttribute("HG_LandingErr", tostring(err))
+		game:GetService("Players").LocalPlayer:SetAttribute("HG_MoveR6Err", tostring(err))
 	end
-	print(if ok then "[ClientLink] landing flash started" else "[ClientLink] landing flash failed: " .. tostring(err))
+	print(if ok then "[ClientLink] move R6 layer started" else "[ClientLink] move R6 layer failed: " .. tostring(err))
 end)
 
 return "BetaClientLink ready"

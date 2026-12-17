@@ -19,6 +19,7 @@ def between(source: str, start: str, end: str) -> str:
     return source[a:a + source[a:].index(end) + len(end)]
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class ClutterSeatingTest(unittest.TestCase):
     def setUp(self) -> None:
         self.source = text(SERVER / "Clutter.luau")

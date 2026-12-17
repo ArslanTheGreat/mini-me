@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 NPC = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "NpcTalk.luau"
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class LuauLspBatch9Test(unittest.TestCase):
     def test_npctalk_declares_dressed_before_start_reads_it(self) -> None:
         raw = NPC.read_text(encoding="utf-8")

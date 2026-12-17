@@ -270,6 +270,7 @@ print("SHOP WRAPPER OK stone=250/20 canbuy=255/20 buy=pick_up:buy action=equip r
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass3Round16(unittest.TestCase):
     def setUp(self) -> None:
         self.guidance = GUIDANCE.read_text(encoding="utf-8")

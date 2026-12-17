@@ -10,6 +10,7 @@ def code_only(text: str) -> str:
     return "\n".join(line.split("--", 1)[0] for line in text.splitlines())
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class PickaxePass13Round17Test(unittest.TestCase):
     def test_removed_pickaxe_clears_equipped_char(self) -> None:
         code = code_only((ROOT / "projects/hidden-gems-beta/src/client/PickaxeClient.luau").read_text(encoding="utf-8"))

@@ -13,6 +13,7 @@ BAG = CLIENT / "BagClient.luau"
 HUD = CLIENT / "HudButtons.luau"
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass3Round17(unittest.TestCase):
     def setUp(self) -> None:
         self.gear = GEAR.read_text(encoding="utf-8")

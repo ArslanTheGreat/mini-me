@@ -11,10 +11,10 @@ local Light = {}
 local folder = nil
 local lights = 0
 
-local WARM = Color3.fromRGB(200, 155, 98)
-local WARM_HOT = Color3.fromRGB(205, 162, 105)
-local COOL = Color3.fromRGB(130, 140, 165)
-local SEAM = Color3.fromRGB(130, 185, 178)
+local WARM = Color3.fromRGB(246, 190, 120)
+local WARM_HOT = Color3.fromRGB(255, 200, 130)
+local COOL = Color3.fromRGB(150, 160, 190)
+local SEAM = Color3.fromRGB(150, 220, 210)
 
 local function spot(name, pos, brightness, range, colour, angle)
 	local p = Instance.new("Part")
@@ -82,15 +82,7 @@ local function mist(pos, size, transparency)
 	return m
 end
 
-local started = false
-
 function Light.start()
-	-- Pass 11 round 3: count the rig this start builds, not the sum of every earlier start.
-	-- Pass 11 carry round 8: a second start returns before rebuilding the folder.
-	if started then
-		return
-	end
-	lights = 0
 	local old = workspace:FindFirstChild("HG_AreaLight")
 	if old then
 		old:Destroy()
@@ -131,13 +123,13 @@ function Light.start()
 		end
 	end
 	-- two gaps kept deliberately dark, and a cool dim sky fill over the open street
-	spot("Street sky fill", Vector3.new(3900, 120, 902), 0.12, 36, Color3.fromRGB(120, 140, 190), 90)
+	spot("Street sky fill", Vector3.new(3900, 120, 902), 0.12, 90, Color3.fromRGB(120, 140, 190), 90)
 	gaps = 2
 	print(string.format("[Light] street: %d lantern pools at 1.2 brightness, range 14, warm %s; %d dark gaps; sky fill 0.12", streetLights, tostring(WARM), gaps))
 
 	-- 2. plaza and the Cutting House: the bench is the bright thing
 	local bench = Vector3.new(4148, 8.4, 764)
-	local benchSpot = spot("Bench spot", bench + Vector3.new(0, 9, 0), 1.4, 30, WARM_HOT, 55)
+	local benchSpot = spot("Bench spot", bench + Vector3.new(0, 9, 0), 3.0, 30, WARM_HOT, 55)
 	benchSpot.CFrame = CFrame.new(bench + Vector3.new(0, 9, 0), bench)
 	local plazaEdge = {
 		Vector3.new(4030, 9, 830), Vector3.new(4090, 9, 812),
@@ -146,14 +138,14 @@ function Light.start()
 	for _, e in ipairs(plazaEdge) do
 		point("Plaza edge", e, 0.5, 16, COOL)
 	end
-	point("Plaza warm core", Vector3.new(4146, 7.4, 764), 1.0, 18, WARM)
-	print(string.format("[Light] plaza: bench spot 1.4 at range 30, warm %s; %d edge lights at 0.5, range 16, cool %s; one warm core 1.0", tostring(WARM_HOT), #plazaEdge, tostring(COOL)))
+	point("Plaza warm core", Vector3.new(4146, 7.4, 764), 1.4, 18, WARM)
+	print(string.format("[Light] plaza: bench spot 3.0 at range 30, warm %s; %d edge lights at 0.5, range 16, cool %s; one warm core 1.4", tostring(WARM_HOT), #plazaEdge, tostring(COOL)))
 
 	-- 3. the mine mouth: bright at the mouth, then two tiers that fall away
-	point("Mouth light", Vector3.new(4000, 15, 746), 1.3, 26, WARM)
-	point("Tier one", Vector3.new(4012, 8, 762), 0.9, 18, WARM)
-	point("Tier two", Vector3.new(4024, 2, 774), 0.7, 14, Color3.fromRGB(170, 140, 100))
-	print("[Light] mine mouth: mouth 1.3 range 26; tier one 0.9 range 18; tier two 0.7 range 14")
+	point("Mouth light", Vector3.new(4000, 15, 746), 2.4, 26, WARM)
+	point("Tier one", Vector3.new(4012, 8, 762), 1.2, 18, WARM)
+	point("Tier two", Vector3.new(4024, 2, 774), 0.7, 14, Color3.fromRGB(210, 170, 120))
+	print("[Light] mine mouth: mouth 2.4 range 26; tier one 1.2 range 18; tier two 0.7 range 14")
 
 	-- 4. the bottom tier: the rig sits on the real seam cores, not on a guessed spot
 	local seamSum, seamN = Vector3.new(0, 0, 0), 0
@@ -176,8 +168,8 @@ function Light.start()
 	for _, b in ipairs(bottomSpots) do
 		point("Bottom lantern", Vector3.new(b.X, floorY + 3.2, b.Z), 0.6, 12, WARM)
 	end
-	point("Seam glow", Vector3.new(bottom.X, floorY + 1.4, bottom.Z), 1.1, 16, SEAM)
-	print(string.format("[Light] bottom tier: rig moved to the real seams at (%.0f, %.0f, %.0f), floor y %.0f; %d lanterns at 0.6, range 12; seam core 1.4, range 16, %s",
+	point("Seam glow", Vector3.new(bottom.X, floorY + 1.4, bottom.Z), 2.6, 16, SEAM)
+	print(string.format("[Light] bottom tier: rig moved to the real seams at (%.0f, %.0f, %.0f), floor y %.0f; %d lanterns at 0.6, range 12; seam core 2.6, range 16, %s",
 		bottom.X, bottom.Y, bottom.Z, floorY, #bottomSpots, tostring(SEAM)))
 
 	-- 5. the climb: dappled light through the canopy, a warm lantern at the top
@@ -188,10 +180,10 @@ function Light.start()
 	}
 	for i, s in ipairs(stops) do
 		-- over the deck, so the light is close to a floor a player stands on
-		spot("Canopy dapple", s + Vector3.new(0, 6, 0), 0.9, 20, Color3.fromRGB(200, 178, 135), 70)
+		spot("Canopy dapple", s + Vector3.new(0, 6, 0), 0.9, 20, Color3.fromRGB(255, 225, 170), 70)
 	end
-	point("Lookout lantern", Vector3.new(4157.2, 43.6, 759.4), 1.2, 24, WARM)
-	print(string.format("[Light] climb: %d dapple spots at 0.9, range 20; lookout lantern 1.2, range 24", #stops))
+	point("Lookout lantern", Vector3.new(4157.2, 43.6, 759.4), 2.0, 24, WARM)
+	print(string.format("[Light] climb: %d dapple spots at 0.9, range 20; lookout lantern 2.0, range 24", #stops))
 
 	-- 6. haze, local. The pit keeps its mist; the street and plaza get none.
 	local pitMist = 0
@@ -202,27 +194,19 @@ function Light.start()
 	mist(Vector3.new(4050, -20, 770), Vector3.new(90, 4, 70), 0.8)
 	pitMist += 1
 	print(string.format("[Light] haze: %d pit mist slabs, street and plaza clear, fog end 1200, ambient 24,24,32", pitMist))
-	print(string.format("[Light] total lights: %d, all shadows off, all warm point lights under 1.6 brightness", lights))
+	print(string.format("[Light] total lights: %d, all shadows off, all warm point lights under 3.1 brightness", lights))
 	Light.check()
-	started = true
 end
 
 
 -- every rig light must sit near a floor a player can stand on
 function Light.check()
-	if not folder or not folder.Parent then
-		return 0, 0
-	end
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { folder }
-	params.RespectCanCollide = true
 	local wrong, checked = 0, 0
 	for _, d in ipairs(folder:GetChildren()) do
 		local l = d:FindFirstChildWhichIsA("PointLight") or d:FindFirstChildWhichIsA("SpotLight")
 		if l then
 			checked += 1
-			local hit = workspace:Raycast(d.Position, Vector3.new(0, -120, 0), params)
+			local hit = workspace:Raycast(d.Position, Vector3.new(0, -120, 0))
 			local dist = hit and (d.Position.Y - hit.Position.Y) or 999
 			if dist > 20 and not string.find(string.lower(d.Name), "sky") then
 				wrong += 1

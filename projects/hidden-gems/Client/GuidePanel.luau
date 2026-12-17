@@ -161,18 +161,6 @@ for _, floor in ipairs(Guidebook.floorOrder) do
 end
 page = Guidebook.floorOrder[1] or 0
 
--- Pass 20 round 6: only a whole floor the guidebook really has may become the open page.
-local function validFloor(value): number?
-	local n = tonumber(value)
-	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) then
-		return nil
-	end
-	if Guidebook.floors[n] == nil then
-		return nil
-	end
-	return n
-end
-
 -- the panel fits a phone: the bag's width rule, and at most 72 per cent of the screen height
 local function fit()
 	local viewport = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(360, 640)
@@ -367,9 +355,8 @@ openPanel = function(floor)
 		_G.HG_openBag()
 	end
 	gui:SetAttribute("EdgeMenu", "GUIDE")
-	local wanted = validFloor(floor)
-	if wanted then
-		page = wanted
+	if floor then
+		page = floor
 	end
 	fit()
 	panel.Visible = true
@@ -408,12 +395,7 @@ end)
 player:GetAttributeChangedSignal("HG_OpenGuide"):Connect(function()
 	local open = player:GetAttribute("HG_OpenGuide")
 	if type(open) == "number" then
-		local wanted = validFloor(open)
-		if wanted then
-			openPanel(wanted)
-		else
-			openPanel()
-		end
+		openPanel(open)
 	elseif open == true then
 		openPanel()
 	elseif open == false then
@@ -427,29 +409,13 @@ _G.HG_closeGuide = closePanel
 fit()
 placeButton()
 snipe:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeButton)
-local boundCamera = nil
-local viewportConn = nil
-local function bindCamera()
-	local camera = workspace.CurrentCamera
-	if camera == boundCamera then
-		return
-	end
-	if viewportConn then
-		viewportConn:Disconnect()
-		viewportConn = nil
-	end
-	boundCamera = camera
-	if camera then
-		viewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-			fit()
-			placeButton()
-		end)
-	end
-	fit()
-	placeButton()
+local camera = workspace.CurrentCamera
+if camera then
+	camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+		fit()
+		placeButton()
+	end)
 end
-workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
-bindCamera()
 task.defer(function()
 	task.wait(1)
 	fit()

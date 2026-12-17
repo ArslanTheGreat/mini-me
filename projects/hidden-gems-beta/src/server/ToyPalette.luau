@@ -7,23 +7,23 @@
 local ToyPalette = {}
 
 local P = {
-	mint = Color3.fromRGB(110, 165, 140),
-	mintDeep = Color3.fromRGB(95, 145, 122),
-	coral = Color3.fromRGB(185, 100, 90),
-	coralDeep = Color3.fromRGB(160, 78, 68),
-	butter = Color3.fromRGB(178, 148, 84),
-	butterDeep = Color3.fromRGB(170, 136, 68),
-	sky = Color3.fromRGB(110, 155, 185),
-	cream = Color3.fromRGB(160, 152, 136),
-	creamDeep = Color3.fromRGB(150, 142, 128),
-	honey = Color3.fromRGB(170, 135, 80),
-	honeyDeep = Color3.fromRGB(148, 112, 64),
-	slate = Color3.fromRGB(140, 144, 146),
-	slateDeep = Color3.fromRGB(126, 132, 136),
-	leaf = Color3.fromRGB(105, 155, 92),
-	leafDeep = Color3.fromRGB(85, 138, 74),
-	sea = Color3.fromRGB(70, 160, 165),
-	seaDeep = Color3.fromRGB(48, 140, 152),
+	mint = Color3.fromRGB(150, 226, 190),
+	mintDeep = Color3.fromRGB(120, 200, 168),
+	coral = Color3.fromRGB(242, 126, 110),
+	coralDeep = Color3.fromRGB(214, 98, 86),
+	butter = Color3.fromRGB(252, 214, 118),
+	butterDeep = Color3.fromRGB(232, 186, 88),
+	sky = Color3.fromRGB(148, 208, 246),
+	cream = Color3.fromRGB(250, 244, 230),
+	creamDeep = Color3.fromRGB(226, 216, 196),
+	honey = Color3.fromRGB(228, 178, 106),
+	honeyDeep = Color3.fromRGB(198, 148, 84),
+	slate = Color3.fromRGB(206, 212, 214),
+	slateDeep = Color3.fromRGB(178, 186, 192),
+	leaf = Color3.fromRGB(138, 206, 120),
+	leafDeep = Color3.fromRGB(112, 184, 96),
+	sea = Color3.fromRGB(78, 224, 230),
+	seaDeep = Color3.fromRGB(52, 190, 205),
 }
 ToyPalette.COLORS = P
 
@@ -78,12 +78,6 @@ local function classify(d: BasePart): string
 end
 
 local function apply()
-	-- Hollow Lanterns keeps its own cave stone, glass and lantern palette in the saved place.
-	if workspace:FindFirstChild("HollowRings") then
-		print("[ToyPalette] Hollow Lanterns map found: toy palette skipped")
-		return 0
-	end
-
 	local skip = {
 		workspace:FindFirstChild("VillageCavern"),
 		workspace:FindFirstChild("DeepWellPortal"),
@@ -210,10 +204,6 @@ end
 
 -- Interactables get a bright rim and a warm accent so a player knows where to walk.
 function ToyPalette.rimInteractables()
-	if workspace:FindFirstChild("HollowRings") then
-		print("[ToyPalette] Hollow Lanterns map found: toy rims skipped")
-		return 0
-	end
 	local rims = { "PlazaWellHead", "Shopfront", "Shop_Sign", "WellHead" }
 	local made = 0
 	local scanned = 0

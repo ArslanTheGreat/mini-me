@@ -145,6 +145,7 @@ print("PASS10 R4 LEAVE OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass11Round4(unittest.TestCase):
     def setUp(self) -> None:
         self.raw = CAVE.read_text(encoding="utf-8")

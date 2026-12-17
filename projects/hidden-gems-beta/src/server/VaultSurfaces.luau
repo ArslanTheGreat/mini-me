@@ -47,13 +47,7 @@ local function census(label)
 		label, brightName, brightest, pinkParts, pinkName))
 end
 
-local started = false
-
 function Vault.start()
-	if started then
-		return
-	end
-	started = true
 	census("before")
 
 	local changed, dimmed = 0, 0
@@ -97,6 +91,7 @@ function Vault.start()
 				-- the room has many lamp glasses; dull them so only one stays bright
 				d.Color = Color3.fromRGB(196, 156, 110)
 				d.Transparency = math.max(d.Transparency, 0.3)
+				d.CastShadow = false
 				local l = d:FindFirstChildOfClass("PointLight")
 				if l then
 					l.Brightness = 0.7

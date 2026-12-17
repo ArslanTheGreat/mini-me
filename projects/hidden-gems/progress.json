@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Complete v794 restore: every BETA v794 script restored, later BETA script changes superseded (TEST ONLY)",
+      "detail": "Master's final call on 2026-12-17: restore saved BETA place 102583151469622 v794 completely as the new baseline, with no audit gate and no per-file approval. Restored all 148 BETA repository source files to exact v794 bytes (including movement, pickaxe, mining, NPC, lighting, HUD, map and UI scripts); removed the 3 later BETA src files not in v794 (client/PickaxeCarry, server/MoodLight, shared/CreatureKinds); synced map copies except HL/LM-specific patched copies and Boofy place-only files; left Hollow Lanterns/Lost Meridian files and Boofy read-only files untouched. Added baseline/pickaxe-v794 snapshot, updated BASELINE-MOVEMENT note, baseline.py docstring, board heading, handoff/where and proof ledger. BASELINE OK; movement pattern tests 435 OK (147 skipped); complete test suite passes with post-v794 superseded feature tests marked skipped (3797 discovered), maintain mirror 3797. TEST ONLY; cloud v794 restore upload still returns HTTP 400 busy in the retry loop at commit time, Studio fully closed; no publish, no further save. R6/C0 only, never Right Shoulder.Transform, no R15."
+    },
+    {
       "title": "v794 movement baseline: exact v794 scripts restored, supersedes passes 17-23 (TEST ONLY)",
       "detail": "Master's call on 2026-12-17: exact v794 movement from saved BETA place 102583151469622 is the new repo baseline and supersedes movement file changes in audit passes 17-23. Restored the full v794 movement script set into projects/hidden-gems-beta/src and byte-identical map copies; updated docs/BASELINE-MOVEMENT.md, baseline/movement-v794 six-file snapshot, scripts/baseline.py, pinned movement tests/docs (MOVE-POSE, CLIP-SPEC-v2, pass 3/5/6/7/9/10/16 tests, sprint wind, r6 audit round 2) to v794 values; added pass 23 master-call note, board heading, handoff/where and ledger. All non-movement work from other owners kept (NPC pass 1, lighting pass 2, pickaxe pass 16, map passes, Dream-keeper phone UI). BASELINE OK; movement pattern tests 435 OK (147 skipped, superseded pass 17-23 + gait R3); focused core tests OK; mirror 3795 tests. TEST ONLY, no publish, no further save; cloud restore upload retries the Saved upload until HTTP 200 with Studio closed. R6/C0 only, never Right Shoulder.Transform, no R15; Boofy read-only and protected R6 files and SAVE-LOCK.md untouched."
     },
@@ -985,7 +989,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 3795 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 3797 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -1056,6 +1060,7 @@
     "The source/content digest gate and local docs/link gate pass through maintain.py with 3682 Python tests mirrored."
   ],
   "not_proven": [
+    "Complete v794 restore (TEST ONLY): cloud restore upload still returns HTTP 400 busy; cloud open/readback, manifest check and Play verification (v794 lean attributes, travel doors, map lights, pickaxe carry/swing, FallSave rope) await HTTP 200. No publish and no further save.",
     "v794 movement baseline (TEST ONLY): cloud restore upload returned HTTP 400 busy through the retry loop at commit time; cloud place readback/sync and Studio Play verification (lean attributes HG_PoseTurnBank/HG_PoseBank/HG_PoseWaist/HG_PoseLean/HG_CameraRoll, travel doors, map lights, sprint wind, pickaxe carry/swing, FallSave plaza crawl) await a 200 upload and are not yet measured. No publish and no further save.",
     "Movement audit pass 23: rounds 01 to 20 are TEST ONLY and 0 rounds marked done; 0 Studio Play frames. Real Studio Play frames are owed for the turn lean and all movement states (walk, sprint, jump, crouch/crawl, slide, roll, vault, dash, wall run, boost, backward, strafing): turn bank 6 walk / 9 sprint, direction rows, hip Z clamp 14, camera roll 3/5 plus 1.5 travel roll, ease 0.30 in / 0.35 out, pause/reset, death/seat/PlatformStand/non-local reset and the pass 23 non-finite guard probes; exact checklist in docs/MOVEMENT-AUDIT-PASS23.md close-out.",
     "NPC pass 1 (TEST ONLY, no Studio Play): stock R6 look, classic clothing, spacing/faces, idle sway/turn/walk, generic Villager prompt, real name reveal, manual-close reopen, hidden girl no-prompt and zero Output errors still need real Studio Play frames in captures/npc-pass1/; checklist in docs/NPC-AUDIT.md; CastRigs dead R15 worker-prop code and legacy map RegionNPCs left for pass 2; Marlow shop dialog hook stays HUD-only; SAVE-LOCK.md read only and Studio was busy with the other chat; Boofy read-only files untouched.",
@@ -1288,7 +1293,7 @@
     "Pickaxe audit pass 17: rounds 1 to 20 are TEST ONLY (20 focused tests, 543 pickaxe/carry tests); real Studio Play frames against clip 8860 and Master's MP4 are owed for the full carry, swing, three-swing pattern, one-hit-per-click, equipped-disabled refusal, infinite/invalid Health server refusals, seam Hits/MineStr/Pick sanitize, overflowed aim fallback, juice impact/shake/CorePop guards; R6 rows 7 and 10 stay OPEN."
   ],
   "source_hash": "11cdc36029c34eadc35bd8ba179a5300d71fa0e450f915131c79f75480d9baf9",
-  "content_hash": "15323447e46978c7f8adf3ecdfce7c86c071850caabd9ce757efebd69b64c406",
+  "content_hash": "ff415076cb456fdbb99e911971c35445e69424f087b2087bdc4b31bed9f32200",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],

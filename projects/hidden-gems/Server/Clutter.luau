@@ -405,20 +405,11 @@ local function clusterGround(fn, pos, face, s, ...)
 	return clusterOn(fn, pos, face, s, true, ...)
 end
 
-local started = false
-
 function Clutter.start()
-	if started then
-		return
-	end
-	started = true
-	added = 0
 	local old = workspace:FindFirstChild("HG_Clutter")
 	if old then
 		old:Destroy()
 	end
-	-- Pass 11 round 18: count this rebuild's parts, not the parts a previous start already added.
-	added = 0
 	folder = Instance.new("Folder")
 	folder.Name = "HG_Clutter"
 	folder.Parent = workspace
@@ -488,10 +479,11 @@ function Clutter.start()
 		{ ropeCoil, Vector3.new(4156.6, 33.8, 782), 0, 2 },
 	}
 	for _, p in ipairs(climbPlan) do
-		climbParts += cluster(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
+		climbParts += clusterGround(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
 	end
 	print(string.format("[Clutter] climb: %d parts in %d clusters", climbParts, #climbPlan))
 	print(string.format("[Clutter] done: %d parts, walking line clear on the street, plaza, mine mouth and bridge", added))
 end
 
 return Clutter
+

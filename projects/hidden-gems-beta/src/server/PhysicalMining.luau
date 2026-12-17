@@ -189,13 +189,10 @@ local function pickaxeInHand(player: Player): Tool?
 		return nil
 	end
 	for _, child in ipairs(char:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
-				-- Pass 18 round 15: a hidden Handle is not a visible pickaxe in hand.
-				if (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then
-					return child
-				end
+				return child
 			end
 		end
 	end
@@ -226,10 +223,6 @@ local function toolOf(player: Player)
 		pick = player:GetAttribute("BETA_Pick")
 	end
 	if type(pick) ~= "number" then
-		pick = 1
-	end
-	-- Pass 11 round 20: a non-finite or below-1 saved pick falls back to 1.
-	if not (pick >= 1) or pick == math.huge then
 		pick = 1
 	end
 	local index = math.clamp(math.floor(pick), 1, #TOOL)
@@ -660,7 +653,7 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 	end)
 	local light = Instance.new("PointLight")
 	light.Range = 14
-	light.Brightness = 1.2
+	light.Brightness = 1.6
 	light.Color = rank
 	light.Parent = core
 	local air = mineAir()
@@ -718,10 +711,10 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		takePrompt.Enabled = false
 		local blink = core:FindFirstChildOfClass("PointLight")
 		if blink then
-			TweenService:Create(blink, TweenInfo.new(0.25), { Brightness = 1.5, Range = 18 }):Play()
+			TweenService:Create(blink, TweenInfo.new(0.25), { Brightness = 6, Range = 22 }):Play()
 		end
 		core.Material = Enum.Material.Neon
-		core.Color = Color3.fromRGB(180, 150, 95)
+		core.Color = Color3.fromRGB(255, 236, 180)
 		print(string.format("[Mining] cut face glows for %d s", glowSeconds))
 		task.delay(glowSeconds, function()
 			if not core.Parent then return end
@@ -800,15 +793,10 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		if not owner then return end
 		owner:SetAttribute("BETA_Toast", "Loose core: E cuts it, Q takes it")
 	end)
-	-- Pass 18 round 4: a revealed core lives at least 180 s, so a player who walks to it keeps it.
-	local CORE_MIN_SECONDS = 180
-	local coreSeconds = tonumber(Config.coreSeconds) or CORE_MIN_SECONDS
-	if coreSeconds ~= coreSeconds or coreSeconds == math.huge or coreSeconds == -math.huge or coreSeconds < CORE_MIN_SECONDS then
-		coreSeconds = CORE_MIN_SECONDS
-	end
-	task.delay(coreSeconds, function()
+	-- ORE-DROPS.md: a revealed core lives 60 s
+	task.delay(Config.coreSeconds or 60, function()
 		if core.Parent then
-			print(string.format("[Mining] loose core gone after %d s", coreSeconds))
+			print(string.format("[Mining] loose core gone after %d s", Config.coreSeconds or 60))
 			core:Destroy()
 		end
 	end)
@@ -868,8 +856,6 @@ local function popCore(seam: Model, player: Player, tier: string)
 			forced = math.clamp(math.floor(number), 1, #Config.gradeNames)
 		end
 	end
-	-- The spark belongs at the core's landing point outside the rock, not at the seam pivot inside it.
-	local popAt = pivot * CFrame.new(0, 2.1, 2.6)
 	local core, coreRow = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, forced)
 	-- The starter core keeps only the Take prompt, so the first-minute beat says TAKE.
 	if kind == "tutorial" then
@@ -889,7 +875,7 @@ local function popCore(seam: Model, player: Player, tier: string)
 		pop = nil
 	end
 	if pop then
-		pop:FireAllClients(popAt.Position, RANK[TIER_RANK[tier] or "C"])
+		pop:FireAllClients(pivot.Position, RANK[TIER_RANK[tier] or "C"])
 	end
 	print("[Mining] core pops out for " .. player.Name .. ", cut prompt E, take prompt Q, " .. core.Name)
 end
@@ -1079,33 +1065,6 @@ local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
 	return best, bestFace
 end
 
--- Pass 18 round 5: tell the player which pick an ore node needs instead of a generic refusal.
-local function orePickHint(player: Player, node: Model, pick: number): string?
-	local grade = tonumber(node:GetAttribute("GradeNumber"))
-	if not grade or grade ~= grade or grade == math.huge or grade == -math.huge then
-		local shown = node:GetAttribute("Grade")
-		if type(shown) == "string" then
-			grade = GradeLabel.number(shown)
-		end
-	end
-	if not grade then
-		return nil
-	end
-	grade = math.clamp(math.floor(grade), 1, #Config.gradeNames)
-	local rows = Config.economy and Config.economy.pickByGrade
-	local required = type(rows) == "table" and tonumber(rows[grade]) or 1
-	if not required or required ~= required or required == math.huge or required == -math.huge then
-		required = 1
-	end
-	required = math.max(1, math.floor(required))
-	if math.max(1, math.floor(pick)) >= required then
-		return nil
-	end
-	local picked = Config.picks[required] or "better pick"
-	local article = if string.sub(picked, 1, 1) == "I" or string.sub(picked, 1, 1) == "O" then "an" else "a"
-	return string.format("This seam needs %s %s.", article, picked)
-end
-
 function PhysicalMining.strike(player: Player, dir: Vector3?)
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
 	local hasPickaxe = pickaxeInHand(player) ~= nil
@@ -1122,16 +1081,8 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if bodyHum and type(bodyHum.Health) == "number" and not (bodyHum.Health > 0) then
 		return refuse(player, "a dead hand cannot cut a seam")
 	end
-	-- Pass 17 round 13: an infinite Health body cannot cut a seam.
-	if bodyHum and type(bodyHum.Health) == "number" and (bodyHum.Health == math.huge or bodyHum.Health == -math.huge) then
-		return refuse(player, "a dead hand cannot cut a seam")
-	end
 	-- Pass 6 round 3: a seated or ragdolled body cannot cut a seam.
 	if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then
-		return refuse(player, "a seated or ragdolled hand cannot cut a seam")
-	end
-	-- Pass 17 round 12: a non-nil SeatPart is seated even when Sit has not flipped yet.
-	if bodyHum and bodyHum.SeatPart ~= nil then
 		return refuse(player, "a seated or ragdolled hand cannot cut a seam")
 	end
 	-- Pass 7 round 7: a new body after respawn must not wait out the old life's swing clock.
@@ -1173,11 +1124,6 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if aim.X == math.huge or aim.X == -math.huge or aim.Y == math.huge or aim.Y == -math.huge or aim.Z == math.huge or aim.Z == -math.huge then
 		aim = Vector3.new(0, 0, -1)
 	end
-	-- Pass 17 round 14: huge finite aim components can overflow Magnitude to infinity; fall back before Unit.
-	local aimMag = aim.Magnitude
-	if not (aimMag >= 0.1) or aimMag == math.huge or aimMag ~= aimMag then
-		aim = Vector3.new(0, 0, -1)
-	end
 	aim = aim.Unit
 	local oreNode, oreFace = oreNodeNear(player, aim)
 	if oreNode then
@@ -1188,27 +1134,12 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 			landed = okHit and answer == true
 		end
 		if not landed then
-			local hint = orePickHint(player, oreNode, pick)
-			if hint then
-				local Save = sibling("Save")
-				if Save and type(Save.toast) == "function" then
-					pcall(Save.toast, player, hint)
-				end
-				player:SetAttribute("BETA_Toast", hint)
-				player:SetAttribute("BETA_ToastAt", os.clock())
-				return refuse(player, hint)
-			end
 			return refuse(player, string.format("the ore node %s took no hit (pick too low, too far, or spent)", oreNode.Name))
 		end
 		lastSwing[player] = now
 		player:SetAttribute("HG_LastRefusal", nil)
 		player:SetAttribute("Mine_SwingAt", now)
 		player:SetAttribute("Mine_HitWall", workspace:GetServerTimeNow())
-		-- Pass 18 round 16: a non-finite wall clock must not poison Mine_HitWall.
-		local hitWall = player:GetAttribute("Mine_HitWall")
-		if type(hitWall) ~= "number" or hitWall ~= hitWall or math.abs(hitWall) == math.huge then
-			player:SetAttribute("Mine_HitWall", os.clock())
-		end
 		local face = oreFace or oreNode:GetPivot().Position
 		local tint = oreNode:GetAttribute("BreakTint")
 		dust(face, if typeof(tint) == "Color3" then tint else RANK.C)
@@ -1239,10 +1170,6 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if type(need) ~= "number" or not (need >= 1) then
 		need = 1
 	end
-	-- Pass 17 round 17: an infinite Pick requirement falls back to 1.
-	if need == math.huge or need == -math.huge then
-		need = 1
-	end
 	need = math.max(1, math.floor(need))
 	local tierPick = math.max(1, math.floor(pick))
 	if not PickaxeHit.powerMeets(tierPick, need) then
@@ -1265,11 +1192,6 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	-- all land on the contact pose. Mine_HitWall pins the moment on the shared clock for the proof.
 	player:SetAttribute("Mine_SwingAt", now)
 	player:SetAttribute("Mine_HitWall", workspace:GetServerTimeNow())
-	-- Pass 18 round 16: a non-finite wall clock must not poison Mine_HitWall.
-	local hitWall = player:GetAttribute("Mine_HitWall")
-	if type(hitWall) ~= "number" or hitWall ~= hitWall or math.abs(hitWall) == math.huge then
-		player:SetAttribute("Mine_HitWall", os.clock())
-	end
 
 	local tier = seam:GetAttribute("SeamTier") or "timber"
 	if type(tier) ~= "string" then
@@ -1280,19 +1202,11 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if type(needed) ~= "number" or not (needed >= 1) then
 		needed = 4
 	end
-	-- Pass 17 round 15: an infinite Hits count must not make a seam unbreakable.
-	if needed == math.huge or needed == -math.huge then
-		needed = 4
-	end
 	-- Pass 10 round 15: a fractional Hits attribute must floor before the hit math.
 	needed = math.floor(needed)
 	local hits = seam:GetAttribute("MineStr") or 0
 	-- Pass 5 round 10: NaN or a negative MineStr must reset to 0 before the hit math.
 	if type(hits) ~= "number" or not (hits >= 0) then
-		hits = 0
-	end
-	-- Pass 17 round 16: an infinite MineStr must reset to 0 instead of breaking the seam in one hit.
-	if hits == math.huge or hits == -math.huge then
 		hits = 0
 	end
 	-- Pass 10 round 15: a fractional MineStr attribute must floor before hits += 1.

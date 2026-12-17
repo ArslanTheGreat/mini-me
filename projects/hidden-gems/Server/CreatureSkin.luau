@@ -12,14 +12,14 @@ local P = {
 	timberDark = Color3.fromRGB(96, 70, 48),
 	timberMid = Color3.fromRGB(126, 94, 64),
 	stoneGrey = Color3.fromRGB(132, 130, 124),
-	stoneWarm = Color3.fromRGB(130, 116, 96),
+	stoneWarm = Color3.fromRGB(158, 140, 116),
 	rust = Color3.fromRGB(124, 84, 58),
 	copper = Color3.fromRGB(160, 104, 66),
-	brass = Color3.fromRGB(150, 118, 68),
+	brass = Color3.fromRGB(186, 146, 84),
 	moss = Color3.fromRGB(96, 124, 78),
 	shadow = Color3.fromRGB(38, 34, 40),
-	warm = Color3.fromRGB(200, 140, 80),
-	cold = Color3.fromRGB(88, 160, 165),
+	warm = Color3.fromRGB(255, 176, 96),
+	cold = Color3.fromRGB(120, 224, 230),
 }
 
 -- kind = { body, trim, eye, where }
@@ -32,7 +32,6 @@ local KINDS = {
 }
 
 local crests = {}
-local started = false
 
 local function closest(base, options)
 	local best, bestD = options[1], 1e9
@@ -124,12 +123,6 @@ local function scan()
 end
 
 function Skin.start()
-	-- Pass 11 round 5: a second start returns the crest count instead of adding a second watcher
-	-- and a second Heartbeat loop on the same crests.
-	if started then
-		return #crests
-	end
-	started = true
 	scan()
 	workspace.DescendantAdded:Connect(function(d)
 		if d:IsA("Model") and d:GetAttribute("Kind") and d:GetAttribute("MaxHP") and not d:FindFirstChildOfClass("Humanoid") then
@@ -143,13 +136,10 @@ function Skin.start()
 	local t0 = os.clock()
 	RunService.Heartbeat:Connect(function()
 		local t = os.clock() - t0
-		for index = #crests, 1, -1 do
-			local c = crests[index]
-			if c.weld and c.weld.Parent then
+		for _, c in ipairs(crests) do
+			if c.weld.Parent then
 				c.weld.C0 = c.base * CFrame.Angles(math.sin(t * 1.7 + c.phase) * 0.35, 0, math.sin(t * 1.1 + c.phase) * 0.2)
 				c.light.Brightness = 0.55 + 0.25 * math.sin(t * 2.3 + c.phase)
-			else
-				table.remove(crests, index)
 			end
 		end
 	end)

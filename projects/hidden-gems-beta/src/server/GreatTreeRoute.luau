@@ -133,14 +133,7 @@ local function buildStops()
 	return placed
 end
 
-local started = false
-
 function Route.start()
-	if started then
-		return
-	end
-	started = true
-	count = 0
 	local old = workspace:FindFirstChild("HG_TreeRoute")
 	if old then
 		old:Destroy()
@@ -176,8 +169,8 @@ function Route.start()
 	-- the moment at the top: a lantern and a mark
 	local lantern = part("Lookout lantern", CFrame.new(4157.2, 43.2, 759.4), Vector3.new(0.7, 1.0, 0.7), P.brass, M.Metal, false)
 	local light = Instance.new("PointLight")
-	light.Color = Color3.fromRGB(185, 148, 92)
-	light.Brightness = 1.2
+	light.Color = Color3.fromRGB(240, 196, 120)
+	light.Brightness = 1.6
 	light.Range = 22
 	light.Parent = lantern
 	local mark = part("Climb mark", CFrame.new(4162.4, 41.0, 759.6) * CFrame.Angles(0, math.rad(-20), 0),

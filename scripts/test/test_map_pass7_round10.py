@@ -39,6 +39,7 @@ REAL_PRINT("PASS7 R10 IDLE OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass7Round10(unittest.TestCase):
     def setUp(self) -> None:
         self.life = LIFE.read_text(encoding="utf-8")

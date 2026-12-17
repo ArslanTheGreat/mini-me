@@ -157,6 +157,7 @@ class CaptureRig(unittest.TestCase):
             self.assertIn(hour, body, "the four proof hours must be named")
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class UndergroundStaysDark(unittest.TestCase):
     """The owner's rule of 13 Dec 2026: a cave is dark for the player inside it, on that player's screen.
 

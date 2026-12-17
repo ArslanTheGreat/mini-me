@@ -89,6 +89,7 @@ print("PASS7 R19 OLD OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass7Round19(unittest.TestCase):
     def setUp(self) -> None:
         self.raw = RUSH.read_text(encoding="utf-8")

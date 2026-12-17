@@ -55,8 +55,7 @@ function Roots.play(payload: any): boolean
 	local targets = {}
 	for index = 1, math.min(#raw, Roots.TARGETS) do
 		local pos = raw[index]
-		if typeof(pos) == "Vector3" and pos.X == pos.X and pos.Y == pos.Y and pos.Z == pos.Z
-			and math.abs(pos.X) ~= math.huge and math.abs(pos.Y) ~= math.huge and math.abs(pos.Z) ~= math.huge then
+		if typeof(pos) == "Vector3" then
 			table.insert(targets, pos)
 		end
 	end
@@ -170,7 +169,7 @@ function Roots.play(payload: any): boolean
 		end
 		for _, light in ipairs(state.lights) do
 			if light.Parent then
-				TweenService:Create(light, TweenInfo.new(0.12), { Brightness = 1.5 }):Play()
+				TweenService:Create(light, TweenInfo.new(0.12), { Brightness = 2.2 }):Play()
 				task.delay(0.14, function()
 					if light.Parent and active == state then
 						TweenService:Create(light, TweenInfo.new(0.18), { Brightness = 1.0 }):Play()

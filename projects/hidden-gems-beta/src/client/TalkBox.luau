@@ -43,16 +43,6 @@ local shown = {}
 local hideAt = 0
 local savedWalk = nil
 local savedHumanoid = nil
-local FALLBACK_WALK = 16
-local remote = nil
-
-local function finiteWalk(value): number?
-	local n = tonumber(value)
-	if n == nil or n ~= n or n == math.huge or n == -math.huge then
-		return nil
-	end
-	return n
-end
 
 local function humanoid()
 	local character = player.Character
@@ -61,8 +51,7 @@ end
 
 local function viewport()
 	local camera = workspace.CurrentCamera
-	-- Pass 5 round 20: a missing camera must fall back to a 320 x 568 phone, never 1280 x 720.
-	local size = camera and camera.ViewportSize or Vector2.new(320, 568)
+	local size = camera and camera.ViewportSize or Vector2.new(1280, 720)
 	return HudLayout.viewport(size.X, size.Y)
 end
 
@@ -78,20 +67,8 @@ end
 
 local function stopWalk()
 	local hum = humanoid()
-	if not hum then
-		return
-	end
-	local speed = finiteWalk(hum.WalkSpeed)
-	if speed and speed > 0 then
+	if hum and hum.WalkSpeed > 0 then
 		savedWalk = hum.WalkSpeed
-		if type(savedWalk) ~= "number" then
-			savedWalk = speed
-		end
-		savedHumanoid = hum
-		hum.WalkSpeed = 0
-		box:SetAttribute("TalkWalk", 0)
-	elseif not speed then
-		savedWalk = FALLBACK_WALK
 		savedHumanoid = hum
 		hum.WalkSpeed = 0
 		box:SetAttribute("TalkWalk", 0)
@@ -119,28 +96,8 @@ function TalkBox.hide()
 		catcher.Visible = false
 	end
 	hideAt = 0
-	shown = {}
-	if who then
-		who.Text = ""
-	end
-	for index = 1, MAX_LINES do
-		if rows[index] then
-			rows[index].Text = ""
-		end
-	end
-	if box then
-		box:SetAttribute("TalkOpen", false)
-		box:SetAttribute("TalkWho", "")
-		box:SetAttribute("TalkText", "")
-		box:SetAttribute("TalkLines", 0)
-	end
-	-- NPC pass 1: tell the server the box was closed by hand, so the next E press opens fresh lines.
-	if remote and type(remote.FireServer) == "function" then
-		pcall(function()
-			remote:FireServer("closed")
-		end)
-	end
 	giveWalkBack()
+	box:SetAttribute("TalkOpen", false)
 end
 
 local function build()
@@ -280,30 +237,6 @@ end
 build()
 place()
 
-local boundCamera = nil
-local hasBound = false
-local viewportConnection = nil
-local function bindCamera()
-	local camera = workspace.CurrentCamera
-	if hasBound and camera == boundCamera then
-		return
-	end
-	hasBound = true
-	if viewportConnection then
-		viewportConnection:Disconnect()
-		viewportConnection = nil
-	end
-	boundCamera = camera
-	if camera and camera.GetPropertyChangedSignal then
-		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(place)
-	end
-	place()
-end
-if workspace.GetPropertyChangedSignal then
-	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
-end
-bindCamera()
-
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed then
 		return
@@ -313,25 +246,14 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	end
 end)
 
--- The bag, the gems page, the shop and FieldBag all take the screen; when one opens the box gives way,
--- which is what the bag key does when a player presses it while talking.
-local panels = { "HG_Bag", "HG_Gems", "HG_Shop", "GearGui" }
-
-local function fieldBagOpen(): boolean
-	if _G.HG_bagOpen == true then
-		return true
-	end
-	local gui = playerGui:FindFirstChild("FieldBag")
-	return gui ~= nil and gui:IsA("ScreenGui") and gui.Enabled == true
-end
+-- The bag, the gems page and the shop all take the screen; when one opens the box gives way, which is what
+-- the bag key does when a player presses it while talking.
+local panels = { "HG_Bag", "HG_Gems", "HG_Shop" }
 
 local function panelOpen(): boolean
-	if fieldBagOpen() then
-		return true
-	end
 	for _, name in ipairs(panels) do
 		local gui = playerGui:FindFirstChild(name)
-		if gui and gui:IsA("ScreenGui") and gui.Enabled == true then
+		if gui and gui:IsA("ScreenGui") then
 			for _, child in ipairs(gui:GetDescendants()) do
 				if child:IsA("GuiObject") and child.Visible and child.AbsoluteSize.Y > 200 then
 					return true
@@ -373,7 +295,7 @@ local function watch()
 		or HudLayout.crosses(mine, bag)))
 end
 
-remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
+local remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
 if remote and remote:IsA("RemoteEvent") then
 	remote.OnClientEvent:Connect(TalkBox.say)
 end

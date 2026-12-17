@@ -62,6 +62,7 @@ REAL_PRINT("PASS6 R4 WORM OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass6Round4(unittest.TestCase):
     def setUp(self) -> None:
         self.source = SHELLS.read_text(encoding="utf-8")

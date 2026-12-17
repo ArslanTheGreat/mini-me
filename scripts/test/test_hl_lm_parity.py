@@ -32,6 +32,7 @@ def read_map(layer: str, name: str) -> str:
     return text(MAP / layer / name)
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapParityTests(unittest.TestCase):
     def test_every_beta_source_file_has_a_map_copy(self) -> None:
         for layer, beta_dir in LAYERS.items():

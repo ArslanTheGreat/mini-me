@@ -196,7 +196,7 @@ function Pickaxe.grip(tool, character)
 	end
 	local hand = character:FindFirstChild("Right Arm")
 	local handle = tool:FindFirstChild("Handle")
-	if not hand or not hand:IsA("BasePart") or not handle or not handle:IsA("BasePart") then
+	if not hand or not handle or not handle:IsA("BasePart") then
 		return nil
 	end
 	-- the engine makes a `RightGrip` weld on equip, and it can arrive a frame after Tool.Equipped fires. So every
@@ -273,17 +273,9 @@ function Pickaxe.fit(tool)
 	if longest <= 0 then
 		return nil
 	end
-	-- Pass 11 round 5: a NaN or infinite Handle size cannot be fitted either.
-	if longest ~= longest or longest == math.huge then
-		return nil
-	end
 	local factor = 1
 	if longest > 0 and math.abs(longest - PickaxeTiers.TARGET_STUDS) > 0.05 then
 		factor = PickaxeTiers.TARGET_STUDS / longest
-		-- Pass 18 round 5: a subnormal Handle size can make the scale factor overflow; do not resize.
-		if factor ~= factor or math.abs(factor) == math.huge then
-			return nil
-		end
 		-- MeshPart is not a Model here: it has no ScaleTo in this engine version. Size scales the mesh too,
 		-- and every axis takes the same factor, so the shape is not stretched.
 		handle.Size = before * factor
@@ -317,10 +309,6 @@ function Pickaxe.tierFor(pick)
 	if not n or not (n >= 1) then
 		return nil
 	end
-	-- Pass 16 round 1: an infinite pick level is not a tier; treat it like no tier.
-	if n == math.huge or n == -math.huge then
-		return nil
-	end
 	return PickaxeTiers.forPick(n).key
 end
 
@@ -331,16 +319,7 @@ function Pickaxe.cooldown(tier)
 		record = PickaxeTiers.forPick(tier)
 	end
 	record = record or PickaxeTiers.tiers[1]
-	-- Pass 16 round 2: a corrupt tier gap must fall back to a finite positive cooldown.
-	local gap = record and record.gap
-	if type(gap) ~= "number" or gap ~= gap or gap <= 0 or math.abs(gap) == math.huge then
-		local fallback = tonumber(PickaxeTiers.HIT_INTERVAL)
-		if not fallback or fallback ~= fallback or fallback <= 0 or math.abs(fallback) == math.huge then
-			return 0.66
-		end
-		return fallback
-	end
-	return gap
+	return record.gap or PickaxeTiers.HIT_INTERVAL
 end
 
 function Pickaxe.triangles(tier)

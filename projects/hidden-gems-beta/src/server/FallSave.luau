@@ -16,7 +16,6 @@ local last = {}            -- [player] = { cf = CFrame, spot = string }
 local saves = {}           -- [player] = number of saves
 local cool = {}            -- [player] = os.clock of the last save
 local stuck = {}           -- [player] = { n = saves in a row, at = os.clock }
-local prevPos = {}          -- [player] = last frame position, to spot a teleport
 
 local SPOTS = {
 	{ "village spawn", Vector3.new(3995, 4, 814) },
@@ -24,19 +23,15 @@ local SPOTS = {
 	{ "cutting bench", Vector3.new(4148, 2, 766) },
 	{ "timber seam row", Vector3.new(4345, -29, 930) },
 	{ "deep well", Vector3.new(4080, 2, 700) },
-	{ "the vault", Vector3.new(4354, -113, 1112) },
+	{ "the vault", Vector3.new(4376, -113, 1135) },
 	{ "cavern rim", Vector3.new(4319, -6, 905) },
 	{ "the bridge", Vector3.new(4360, -8, 1000) },
 	{ "fall rig", Vector3.new(6000, 400, 6000) },
-	{ "Hollow shaft landing", Vector3.new(-12, -24, -460) },
-	{ "Hollow deep hall", Vector3.new(-250, -282, -760) },
-	{ "Hollow lantern vault", Vector3.new(35, -120, 296) },
 }
 
 local params = RaycastParams.new()
 params.FilterType = Enum.RaycastFilterType.Exclude
 params.IgnoreWater = true
-params.RespectCanCollide = true
 
 -- RULE FOR EVERY LATER SCAN: rays lie about floors. Some floors have CanQuery = false, so a ray passes
 -- straight through them while a character stands on them. Ground is checked with an overlap column and
@@ -47,9 +42,8 @@ overlapParams.RespectCanCollide = true
 
 local function hasGround(cf: CFrame, character): boolean
 	overlapParams.FilterDescendantsInstances = { character }
-	-- Pass 18 round 11: check only the floor band under the feet, not rock overhead or deep void.
-	local parts = workspace:GetPartBoundsInBox(CFrame.new(cf.Position.X, cf.Position.Y - 3, cf.Position.Z),
-		Vector3.new(2.5, 4, 2.5), overlapParams)
+	local parts = workspace:GetPartBoundsInBox(CFrame.new(cf.Position.X, cf.Position.Y - 9, cf.Position.Z),
+		Vector3.new(2.5, 20, 2.5), overlapParams)
 	return #parts > 0
 end
 
@@ -87,7 +81,6 @@ function FallSave.forget(player)
 	cool[player] = nil
 	saves[player] = 0
 	stuck[player] = nil
-	prevPos[player] = nil
 end
 
 local rigPoint = Vector3.new(6000, 400, 6000)
@@ -116,15 +109,18 @@ local function rescue(player, root, rec, character)
 	-- Pass 99: the rig is a test place. It never sends a character to the village.
 	local rigDistance = (rigPoint - root.Position).Magnitude
 	if st.n >= 2 and rigDistance > 80 and root.Position.Y < 300 then
-		-- Pass 12 round 20: keep the old spot name for the log before rec points at the new ground.
-		local previousSpot = rec.spot
-		local safe = nearestSafeGround(root.Position, character)
-		if safe then
-			rec = { cf = safe, spot = "named ground (checked)" }
-			print(string.format("[FallSave] stuck at %s, moving %s to safe ground %.0f,%.0f,%.0f", tostring(previousSpot), player.Name, safe.Position.X, safe.Position.Y, safe.Position.Z))
+		local best, bestD = nil, 1e9
+		for _, spot in ipairs(SPOTS) do
+			local d = (spot[2] - root.Position).Magnitude
+			if d < bestD then
+				best, bestD = spot, d
+			end
 		end
-		-- Pass 11 round 9: clear the stuck count even when no safe named ground exists.
-		st.n = 0
+		if best then
+			rec = { cf = CFrame.new(best[2] + Vector3.new(0, 3.2, 0)), spot = best[1] .. " (safe ground)" }
+			st.n = 0
+			print(string.format("[FallSave] stuck at %s, moving %s to %s", tostring(rec.spot), player.Name, best[1]))
+		end
 	end
 	player:SetAttribute("HG_SaveAt", os.clock())
 	-- the client fades out, we move, the client fades back in: one second in all
@@ -151,24 +147,13 @@ local function step()
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
 		if root and hum and hum.Health > 0 then
 			local rec = last[player]
-			local pos = root.Position
-			local oldPos = prevPos[player]
-			local jump = if oldPos then (pos - oldPos).Magnitude else 0
-			prevPos[player] = pos
 			-- Pass 99: a single step of more than 60 studs sideways or up is a teleport, not a fall. Forget the
 			-- remembered ground and start again from where he now stands, so a test can place a character without
 			-- the net pulling him back to the last place he stood.
 			if rec then
 				local moved = (root.Position - rec.cf.Position).Magnitude
-				-- Hollow Lanterns: the Deep Road gate and any straight warp move the player in one frame.
-				-- That is a door, not a fall: forget the old ground so the rescue does not pull him back.
-				local gateAt = player:GetAttribute("HG_DeepGateAt")
-				-- Pass 20 round 7: an infinite gate time is not a fresh gate; only a finite recent time is.
-				local byGate = type(gateAt) == "number" and gateAt == gateAt and gateAt ~= math.huge and gateAt ~= -math.huge and (now - gateAt) < 2
-				local byJump = jump > 45
-				if byGate or byJump or (moved > 60 and root.Position.Y > rec.cf.Position.Y - DROP) then
-					local how = if byGate then "deep gate" elseif byJump then "teleport" else "move"
-					print(string.format("[FallSave] forgot ground after a %s of %.1f studs", how, moved))
+				if moved > 60 and root.Position.Y > rec.cf.Position.Y - DROP then
+					print(string.format("[FallSave] forgot ground after a move of %.1f studs", moved))
 					last[player] = nil
 					rec = nil
 					cool[player] = now
@@ -207,26 +192,15 @@ local function fixStraySpawns()
 	print(string.format("[Spawn] stray spawns under the map: %d disabled", n))
 end
 
-local started = false
-
 function FallSave.start()
-	if started then
-		return
-	end
-	started = true
 	fixStraySpawns()
 	RunService.Heartbeat:Connect(step)
-	local watchConns = {}
 	local function watchPlayer(player: Player)
-		watchConns[player] = player.CharacterAdded:Connect(function(char)
+		player.CharacterAdded:Connect(function()
 			task.wait(1)
-			if player.Character ~= char then
-				return
-			end
 			last[player] = nil
 			cool[player] = nil
 			stuck[player] = nil
-			prevPos[player] = nil
 		end)
 	end
 	for _, player in ipairs(Players:GetPlayers()) do
@@ -234,16 +208,10 @@ function FallSave.start()
 	end
 	Players.PlayerAdded:Connect(watchPlayer)
 	Players.PlayerRemoving:Connect(function(player)
-		local conn = watchConns[player]
-		if conn then
-			conn:Disconnect()
-		end
-		watchConns[player] = nil
 		last[player] = nil
 		cool[player] = nil
 		saves[player] = nil
 		stuck[player] = nil
-		prevPos[player] = nil
 	end)
 	local control = game:GetService("ServerStorage"):FindFirstChild("FallControl")
 	if not control then
@@ -253,12 +221,6 @@ function FallSave.start()
 	end
 	control.OnInvoke = function(action, player)
 		local who = player or Players:GetPlayers()[1]
-		if not who then
-			if action == "Count" then
-				return 0
-			end
-			return nil
-		end
 		if action == "Count" then
 			return FallSave.count(who)
 		elseif action == "Forget" then

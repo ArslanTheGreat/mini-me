@@ -75,17 +75,12 @@ function Finish.domes()
 	local hidden, built, done = 0, 0, 0
 	local found = {}
 	for _, d in ipairs(workspace:GetDescendants()) do
-		-- Pass 11 round 17: a dome already hidden by an earlier start is not capped again, so a restart
-		-- does not stack a second set of roof bands on the same dome.
-		if d:IsA("Part") and d.Shape == Enum.PartType.Ball and DOME_NAMES[d.Name] and d.Transparency < 0.9 then
+		if d:IsA("Part") and d.Shape == Enum.PartType.Ball and DOME_NAMES[d.Name] then
 			local before = added
 			cap(d.Position, math.max(d.Size.X, d.Size.Z) / 2, seed(d.Position))
 			built += added - before
 			d.Transparency = 1
 			d.CastShadow = false
-			d.CanCollide = false
-			d.CanQuery = false
-			d.CanTouch = false
 			hidden += 1
 			done += 1
 			table.insert(found, string.format("%s (%.0f,%.0f,%.0f)", d.Name, d.Position.X, d.Position.Y, d.Position.Z))
@@ -155,9 +150,6 @@ function Finish.sweep()
 						built += added - before
 						d.Transparency = 1
 						d.CastShadow = false
-						d.CanCollide = false
-						d.CanQuery = false
-						d.CanTouch = false
 						hidden += 1
 					end
 				end
@@ -195,9 +187,9 @@ function Finish.climb()
 						local x = d.Position.X + sx * (d.Size.X / 2)
 						local z = d.Position.Z + sz * (d.Size.Z / 2)
 						part("Rail return", CFrame.new(x - sx * 0.3, d.Position.Y + 3.6, z - sz * 0.3),
-							Vector3.new(0.9, 0.22, 0.22), P.timberDark, M.Wood, false)
+							Vector3.new(0.9, 0.22, 0.22), P.timberDark, M.Wood, true)
 						part("Rail return", CFrame.new(x - sx * 0.3, d.Position.Y + 3.6, z - sz * 0.3),
-							Vector3.new(0.22, 0.22, 0.9), P.timberDark, M.Wood, false)
+							Vector3.new(0.22, 0.22, 0.9), P.timberDark, M.Wood, true)
 						corners += 2
 					end
 				end
@@ -205,7 +197,7 @@ function Finish.climb()
 				-- a staggered overlap at one end of every second plank
 				if wraps % 2 == 0 then
 					part("Plank end", d.CFrame * CFrame.new(0, -0.06, d.Size.Z * 0.55) * CFrame.new(d.Size.X * 0.2, 0, 0),
-						Vector3.new(d.Size.X * 0.55, 0.18, 0.7), P.timberDark, M.Wood, false)
+						Vector3.new(d.Size.X * 0.55, 0.18, 0.7), P.timberDark, M.Wood, true)
 					plankEnds += 1
 				end
 				wraps += 1
@@ -224,11 +216,11 @@ function Finish.climb()
 			local dp = d.Size.Z + 1.4
 			for _, sx in ipairs({ -1, 1 }) do
 				part("Deck roof", CFrame.new(d.Position.X + sx * w * 0.26, y - 0.5, d.Position.Z) * CFrame.Angles(0, 0, math.rad(sx * 16)),
-					Vector3.new(w * 0.56, 0.26, dp), P.timberDark, M.Wood, false)
+					Vector3.new(w * 0.56, 0.26, dp), P.timberDark, M.Wood, true)
 			end
 			for _, c in ipairs({ { -1, -1 }, { -1, 1 }, { 1, -1 }, { 1, 1 } }) do
 				part("Roof post", CFrame.new(d.Position.X + c[1] * (w / 2 - 0.4), d.Position.Y + 3.2, d.Position.Z + c[2] * (dp / 2 - 0.4)),
-					Vector3.new(0.28, 6.2, 0.28), P.timber, M.Wood, false)
+					Vector3.new(0.28, 6.2, 0.28), P.timber, M.Wood, true)
 			end
 			roofs += 1
 		end
@@ -237,23 +229,11 @@ function Finish.climb()
 	return
 end
 
-local started = false
-
 function Finish.start()
-	-- Pass 12 round 11: rebuild when the live folder is gone; keep a second start idempotent.
-	if started then
-		if folder and folder.Parent then
-			return
-		end
-	end
-	started = true
-	added = 0
 	local old = workspace:FindFirstChild("HG_RusticFinish")
 	if old then
 		old:Destroy()
 	end
-	-- Pass 11 round 17: count this start's parts, not every part a previous start made.
-	added = 0
 	folder = Instance.new("Folder")
 	folder.Name = "HG_RusticFinish"
 	folder.Parent = workspace

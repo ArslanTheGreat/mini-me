@@ -58,14 +58,8 @@ end
 -- what each tool does, for the sending player only
 local JOBS = {
 	sack = function(player, _tool)
-		-- Pass 11 round 17: NaN, infinite or negative Haul must fall back to zero before adding one.
-		local raw = tonumber(player:GetAttribute("Haul")) or 0
-		if raw ~= raw or raw == math.huge or raw == -math.huge or raw < 0 then
-			raw = 0
-		end
-		local haul = math.floor(raw) + 1
-		player:SetAttribute("Haul", haul)
-		print(string.format("[ToolUse] %s sack hauls, Haul now %d", player.Name, haul))
+		player:SetAttribute("Haul", (tonumber(player:GetAttribute("Haul")) or 0) + 1)
+		print(string.format("[ToolUse] %s sack hauls, Haul now %d", player.Name, player:GetAttribute("Haul")))
 		return true
 	end,
 	lantern = function(player, _tool)
@@ -91,19 +85,9 @@ local JOBS = {
 			print(string.format("[ToolUse] %s bandage: no Humanoid, nothing healed", player.Name))
 			return false
 		end
-		local health = tonumber(hum.Health)
-		if health == nil or health ~= health or health == math.huge or health == -math.huge then
-			print(string.format("[ToolUse] %s bandage: health is not finite, nothing healed", player.Name))
-			return false
-		end
 		if hum.Health <= 0 then
 			print(string.format("[ToolUse] %s bandage: already down, nothing healed", player.Name))
 			return false
-		end
-		local maxHealth = tonumber(hum.MaxHealth)
-		if maxHealth == nil or maxHealth ~= maxHealth or maxHealth == math.huge or maxHealth == -math.huge or maxHealth <= 0 then
-			maxHealth = 100
-			hum.MaxHealth = maxHealth
 		end
 		hum.Health = math.min(hum.MaxHealth, hum.Health + 25)
 		setFor(player, "Bandaged", 8)
@@ -152,11 +136,6 @@ local function onUse(player, id)
 	end
 	-- Pass 10 round 19: NaN health is not a living Humanoid; refuse the tool use.
 	if char and hum and type(hum.Health) == "number" and not (hum.Health > 0) then
-		print(string.format("[ToolUse] %s has no living Humanoid, %s refused", player.Name, id))
-		return
-	end
-	-- Pass 17 round 8: a non-number or infinite Health body cannot use a tool.
-	if char and hum and (type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge) then
 		print(string.format("[ToolUse] %s has no living Humanoid, %s refused", player.Name, id))
 		return
 	end

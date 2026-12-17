@@ -515,3 +515,11 @@ and the byte-identical map copies; `docs/BASELINE-MOVEMENT.md`, `baseline/moveme
 `scripts/baseline.py` now name v794. All non-movement work from NPC pass 1, lighting pass 2, pickaxe pass 16,
 map passes and Dream-keeper phone UI stays. Cloud restore upload is waiting in the Saved-upload retry loop
 (Studio stays closed until HTTP 200); no publish and no further save.
+
+
+## Master's final call, 17 Dec 2026 - complete v794 restore
+
+Master ordered a complete restore of saved BETA v794. All BETA repo source and byte-identical map copies
+now match v794; later BETA script changes are superseded in the baseline but stay in GitHub history.
+Boofy place-only files, HL/LM-specific map copies and other projects stay untouched. Cloud v794 upload
+is still retrying HTTP 400 busy with Studio closed; no publish and no further save.

@@ -20,14 +20,6 @@ local OreNodes = {}
 OreNodes.LETTERS = Config.gradeNames -- { 'I', 'II', 'III', 'IV', 'V' }
 OreNodes.SIX = 6
 
-local function validCount(value, fallback)
-	local n = tonumber(value)
-	if n == nil or n ~= n or n == math.huge or n == -math.huge or n < 1 then
-		return fallback
-	end
-	return math.floor(n)
-end
-
 -- The letter a node wears. A node already wearing a letter keeps it; one that does not gets the next letter
 -- in order, so six nodes cover I to V and one letter twice.
 function OreNodes.letter(index: number): string
@@ -56,40 +48,14 @@ end
 -- One node: a letter, the number behind it, the three strike values, and the stage at zero.
 function OreNodes.dress(node: any, index: number): string
 	local shown = node:GetAttribute("Grade")
-	if type(shown) == "string" then
-		shown = string.upper(shown)
-	end
-	local worked = type(shown) == "string" and (shown == "I" or GradeLabel.number(shown) > 1)
+	local worked = type(shown) == "string" and (string.upper(shown) == "I" or GradeLabel.number(shown) > 1)
 	if not worked then
 		shown = OreNodes.letter(index)
-	end
-	if node:GetAttribute("Grade") ~= shown then
 		node:SetAttribute("Grade", shown)
 	end
 	local number = GradeLabel.number(shown)
 	node:SetAttribute("GradeNumber", number)
-	if node:GetAttribute("Pick") == nil then
-		local rows = Config.economy and Config.economy.pickByGrade
-		local need = type(rows) == "table" and tonumber(rows[number]) or 1
-		if not need or need ~= need or need == math.huge or need == -math.huge then
-			need = 1
-		end
-		node:SetAttribute("Pick", math.max(1, math.floor(need)))
-	end
-	-- Pass 20 round 12: a pre-set Pick or Hits must still be a finite positive count.
-	local pick = node:GetAttribute("Pick")
-	local safePick = validCount(pick, 1)
-	if safePick ~= pick then
-		node:SetAttribute("Pick", safePick)
-	end
-	if node:GetAttribute("Hits") == nil then
-		node:SetAttribute("Hits", Config.seamHits)
-	end
-	local hits = node:GetAttribute("Hits")
-	local safeHits = validCount(hits, validCount(Config.seamHits, 1))
-	if safeHits ~= hits then
-		node:SetAttribute("Hits", safeHits)
-	end
+	node:SetAttribute("Hits", Config.seamHits)
 	-- Pass 149: a place may already say what its nodes are, and the owner's word keeps a map node at
 	-- `stone`. The boot writes a default only when there is nothing there.
 	if node:GetAttribute("SeamTier") == nil then
@@ -108,18 +74,11 @@ function OreNodes.start(root: any)
 	for _, folder in ipairs(OreNodes.folders(parent)) do
 		local letters = {}
 		local at = 0
-		local nodes = {}
 		for _, node in ipairs(folder:GetChildren()) do
 			if node:IsA("Model") then
-				table.insert(nodes, node)
+				at += 1
+				table.insert(letters, OreNodes.dress(node, at))
 			end
-		end
-		table.sort(nodes, function(a, b)
-			return a.Name < b.Name
-		end)
-		for _, node in ipairs(nodes) do
-			at += 1
-			table.insert(letters, OreNodes.dress(node, at))
 		end
 		local row = { map = string.sub(folder.Name, 8), count = at, letters = letters, six = (at == OreNodes.SIX) }
 		table.insert(report, row)

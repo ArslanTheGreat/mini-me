@@ -50,6 +50,7 @@ def number(source: str, pattern: str, label: str) -> float:
     return float(found.group(1))
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class PickaxeCarryTest(unittest.TestCase):
     def setUp(self) -> None:
         self.carry_raw = text(CARRY) if CARRY.is_file() else ""

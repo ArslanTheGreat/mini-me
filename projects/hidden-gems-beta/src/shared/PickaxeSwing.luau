@@ -30,42 +30,6 @@ PickaxeSwing.R6_WRITER = "shoulder C0 in BindToRenderStep after Animator"
 
 local active = {} -- character -> state
 local anchors = {} -- character -> the joint pose at equip, so a swing cannot build on a swing
-local anchorJoints = {} -- Pass 16 round 4: character -> the shoulder joint the anchor came from.
-
-local function finiteCFrame(cf): boolean
-	if typeof(cf) ~= "CFrame" then
-		return false
-	end
-	local ok, x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22 = pcall(function()
-		return cf:GetComponents()
-	end)
-	if not ok then
-		return false
-	end
-	for _, n in ipairs({ x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22 }) do
-		if type(n) ~= "number" or n ~= n or n == math.huge or n == -math.huge then
-			return false
-		end
-	end
-	return true
-end
-
--- Pass 15 round 6: headless Luau mock CFrames are tables without GetComponents; accept finite mock CFrames too.
-local function finiteJointC0(cf): boolean
-	if finiteCFrame(cf) then
-		return true
-	end
-	if type(cf) ~= "table" or not cf.Position then
-		return false
-	end
-	local p = cf.Position
-	for _, n in ipairs({ p.X, p.Y, p.Z }) do
-		if type(n) ~= "number" or n ~= n or math.abs(n) == math.huge then
-			return false
-		end
-	end
-	return true
-end
 
 local function handOf(character)
 	return character:FindFirstChild("Right Arm")
@@ -83,14 +47,10 @@ end
 
 local function toolOf(character)
 	for _, child in ipairs(character:GetChildren()) do
-		-- Pass 13 round 11: a disabled pickaxe cannot swing or measure as a live tool.
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
-				-- Pass 14 round 15: a hidden handle is not a visible pickaxe in hand.
-				if (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then
-					return child, handle
-				end
+				return child, handle
 			end
 		end
 	end
@@ -138,22 +98,12 @@ local function camShake(character)
 			if camShakeToken[character] ~= token or not live or (type(live.Health) == "number" and not (live.Health > 0)) then
 				return
 			end
-			-- Pass 15 round 9: a non-number or infinite Health must cancel the shake too.
-			local liveHealth = live.Health
-			if type(liveHealth) ~= "number" or liveHealth == math.huge or liveHealth == -math.huge then
-				return
-			end
 			local k = (4 - frame + 1) / 4
 			live.CameraOffset = Vector3.new(0, -0.09 * k, 0)
 			RunService.RenderStepped:Wait()
 		end
 		if camShakeToken[character] == token and humanoid.Parent then
 			humanoid.CameraOffset = Vector3.zero
-		end
-		-- Pass 15 round 10: a Humanoid replaced during the shake must also get its camera offset cleared.
-		local currentHum = character:FindFirstChildOfClass("Humanoid")
-		if camShakeToken[character] == token and currentHum and currentHum ~= humanoid and currentHum.Parent then
-			currentHum.CameraOffset = Vector3.zero
 		end
 	end)
 end
@@ -172,17 +122,6 @@ local function fireImpact(character, state)
 	local stage = state.swingStage or 1
 	local swingName = state.swingName or state.kind or "swing"
 	local contactWall = workspace:GetServerTimeNow()
-	-- Pass 16 round 6: validate the wall clock at contact and keep the delay non-negative.
-	if type(contactWall) ~= "number" or contactWall ~= contactWall or math.abs(contactWall) == math.huge then
-		contactWall = state.startedWall or 0
-	end
-	local startedWall = state.startedWall
-	if type(startedWall) ~= "number" or startedWall ~= startedWall or math.abs(startedWall) == math.huge then
-		startedWall = nil
-	end
-	if startedWall and contactWall < startedWall then
-		contactWall = startedWall
-	end
 	character:SetAttribute("HG_ImpactFrame", contactFrame)
 	character:SetAttribute("HG_ImpactStage", stage)
 	character:SetAttribute("HG_ImpactName", swingName)
@@ -191,7 +130,7 @@ local function fireImpact(character, state)
 	character:SetAttribute("HG_MarkerWall", contactWall)
 	character:SetAttribute("HG_ContactFrame", contactFrame)
 	character:SetAttribute("HG_ContactWall", contactWall)
-	character:SetAttribute("HG_ContactDelay", if startedWall then contactWall - startedWall else impactAt)
+	character:SetAttribute("HG_ContactDelay", if state.startedWall then contactWall - state.startedWall else impactAt)
 	character:SetAttribute("HG_ContactFrames", PickaxeClip.contactFramesText())
 	print(string.format("[Swing] contact: stage %d %s frame %d at %.4f s (%s)",
 		stage, swingName, contactFrame, impactAt, state.source))
@@ -229,19 +168,10 @@ function PickaxeSwing.release(character)
 				hum.CameraOffset = Vector3.zero
 				-- R6 audit round 20: the swing writes none of these fields, so re-read them live. A stance change
 				-- during the swing keeps its WalkSpeed instead of being overwritten by the start snapshot.
-				-- Pass 15 round 11: keep the swing-start stance as a finite fallback before reading live values.
-				local startWalk, startJump = state.walkSpeed, state.jumpPower
 				state.sit = hum.Sit == true
 				state.platformStand = hum.PlatformStand == true
 				state.walkSpeed = hum.WalkSpeed
 				state.jumpPower = hum.JumpPower
-				-- Pass 15 round 11: a NaN or infinite live WalkSpeed or JumpPower must not poison the restored field.
-				if type(state.walkSpeed) ~= "number" or state.walkSpeed ~= state.walkSpeed or math.abs(state.walkSpeed) == math.huge then
-					state.walkSpeed = if type(startWalk) == "number" and startWalk == startWalk and math.abs(startWalk) ~= math.huge then startWalk else nil
-				end
-				if type(state.jumpPower) ~= "number" or state.jumpPower ~= state.jumpPower or math.abs(state.jumpPower) == math.huge then
-					state.jumpPower = if type(startJump) == "number" and startJump == startJump and math.abs(startJump) ~= math.huge then startJump else nil
-				end
 				local startedSitting = state.sit == true
 				local startedFrozen = state.platformStand == true
 				hum.Sit = startedSitting
@@ -280,58 +210,13 @@ function PickaxeSwing.attach(tool, character)
 	if not character or not tool or not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return nil
 	end
-	-- Pass 14 round 12: a detached or destroyed character cannot anchor a swing grip.
-	if not character.Parent then
-		return nil
-	end
-	-- Pass 14 round 11: a disabled or locked pickaxe cannot anchor the swing grip.
-	if tool.Enabled == false then
-		return nil
-	end
-	-- Pass 13 round 16: an unequipped pickaxe in the Backpack cannot anchor the swing grip.
-	if tool.Parent ~= character then
-		return nil
-	end
 	local handle = tool:FindFirstChild("Handle")
 	if not handle or not handle:IsA("BasePart") then
 		return nil
 	end
 	local joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)
-	-- Pass 15 round 5: a hidden Handle is not a visible pickaxe and cannot anchor the swing grip.
-	if (handle.Transparency or 0) >= 1 or (handle.LocalTransparencyModifier or 0) >= 1 then
-		return nil
-	end
-	-- Pass 18 round 3: a non-number or NaN Transparency is not a visible Handle either.
-	if type(handle.Transparency) ~= "number" or handle.Transparency ~= handle.Transparency or type(handle.LocalTransparencyModifier) ~= "number" or handle.LocalTransparencyModifier ~= handle.LocalTransparencyModifier then
-		return nil
-	end
-	-- Pass 16 round 7: a dead or non-finite Health body cannot anchor a swing.
-	local hum = character:FindFirstChildOfClass("Humanoid")
-	if hum then
-		local health = hum.Health
-		if type(health) ~= "number" or not (health > 0) or health == math.huge then
-			return nil
-		end
-	end
-	-- Pass 15 round 13: sprint wind must not be captured as the swing rest anchor or the release would restore it.
-	local runArms = if type(character.GetAttribute) == "function" then character:GetAttribute("HG_RunArmsWeight") else nil
-	-- Pass 16 round 4: a replaced shoulder joint must not keep the old joint's rest anchor.
-	if joint and anchors[character] ~= nil and anchorJoints[character] ~= joint then
-		anchors[character] = nil
-		anchorJoints[character] = nil
-	end
-	if joint and anchors[character] == nil and type(runArms) == "number" and runArms == runArms and math.abs(runArms) ~= math.huge and runArms > 0.002 then
-		return nil
-	end
 	if joint and anchors[character] == nil then
 		anchors[character] = joint.C0
-		anchorJoints[character] = joint
-	end
-	-- Pass 14 round 13: a non-finite shoulder C0 cannot become the swing anchor or writer base.
-	if joint and (not finiteCFrame(joint.C0) or not finiteCFrame(anchors[character])) then
-		anchors[character] = nil
-		anchorJoints[character] = nil
-		return nil
 	end
 	return joint
 end
@@ -340,14 +225,8 @@ end
 -- where the target was and the pick was held in a pose that never ended. Detach now releases everything.
 function PickaxeSwing.detach(_tool, character)
 	if character then
-		local live = active[character]
-		-- Pass 16 round 3: a stale unequip from an old tool must not release another tool's live swing.
-		if _tool and live and live.tool and live.tool ~= _tool then
-			return true
-		end
 		PickaxeSwing.release(character)
 		anchors[character] = nil
-		anchorJoints[character] = nil
 	end
 	return true
 end
@@ -384,15 +263,6 @@ end
 local writerBound = false
 
 function PickaxeSwing.playR6(character, kind, onImpact)
-	-- Pass 11 round 6: a nil character has no tool or rig to swing.
-	if not character then
-		return 0
-	end
-	-- Pass 15 round 7: a detached character cannot swing from the world.
-	if not character.Parent then
-		print("[Swing] detached character: no swing")
-		return 0
-	end
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
 	local tool = toolOf(character)
 	if not tool then
@@ -400,11 +270,6 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
-	-- Pass 13 round 15: non-number Health cannot be compared with zero; refuse it safely.
-	if hum and type(hum.Health) ~= "number" then
-		print("[Swing] no living Humanoid: no swing")
-		return 0
-	end
 	if not hum or hum.Health <= 0 then
 		print("[Swing] no living Humanoid: no swing")
 		return 0
@@ -415,18 +280,8 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		print("[Swing] no living Humanoid: no swing")
 		return 0
 	end
-	-- Pass 14 round 8: an infinite Health is not a living body either.
-	if type(liveHealth) == "number" and (liveHealth == math.huge or liveHealth == -math.huge) then
-		print("[Swing] no living Humanoid: no swing")
-		return 0
-	end
 	-- Pass 6 round 4: a seated or ragdolled body cannot swing the pickaxe.
 	if hum.Sit == true or hum.PlatformStand == true then
-		print("[Swing] seated or ragdolled: no swing")
-		return 0
-	end
-	-- Pass 16 round 8: a non-nil SeatPart is seated even when Sit has not flipped yet.
-	if hum.SeatPart ~= nil then
 		print("[Swing] seated or ragdolled: no swing")
 		return 0
 	end
@@ -440,21 +295,6 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	if active[character] then
 		PickaxeSwing.release(character)
 	end
-	-- Pass 15 round 6: a non-finite shoulder or root C0 must not become the writer base or restore frame.
-	if not shoulder:IsA("Motor6D") or not finiteJointC0(shoulder.C0) then
-		print("[Swing] non-finite shoulder C0: no swing")
-		return 0
-	end
-	if rootJoint and (not rootJoint:IsA("Motor6D") or not finiteJointC0(rootJoint.C0)) then
-		print("[Swing] non-finite root C0: no swing")
-		return 0
-	end
-	-- Pass 16 round 5: R6 needs a Right Arm BasePart to hold the pickaxe before a swing can anchor.
-	local hand = handOf(character)
-	if not hand or not hand:IsA("BasePart") then
-		print("[Swing] no Right Arm: no swing")
-		return 0
-	end
 	if anchors[character] and shoulder:IsA("Motor6D") then
 		shoulder.C0 = anchors[character]
 	end
@@ -464,19 +304,10 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	if type(requestedStage) == "number" and requestedStage >= 1 then
 		stage = math.clamp(math.floor(requestedStage), 1, PickaxeClip.PATTERN_COUNT)
 	end
-	-- Pass 11 round 7: a non-finite combo stage falls back to the first swing.
-	if requestedStage == math.huge or requestedStage == -math.huge or requestedStage ~= requestedStage then
-		stage = 1
-	end
 	local strike = PickaxeClip.strike(stage)
 	local startedWall = workspace:GetServerTimeNow()
-	-- Pass 16 round 6: a non-finite server clock must not poison swing timing or proof.
-	if type(startedWall) ~= "number" or startedWall ~= startedWall or math.abs(startedWall) == math.huge then
-		startedWall = nil
-	end
 	local state = {
 		kind = kind or "swing",
-		tool = tool,
 		elapsed = 0,
 		fired = false,
 		onImpact = onImpact,
@@ -531,8 +362,6 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	measure(character, state, "Rest")
 	if not writerBound and type(RunService.BindToRenderStep) == "function" then
 		writerBound = true
-		-- Pass 14 round 14: a failed render bind must reset the guard so a later swing can retry.
-		local ok = pcall(function()
 		RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY, function()
 			for who, current in pairs(active) do
 				local live = current.r6 and current.shoulder
@@ -551,10 +380,6 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 				end
 			end
 		end)
-		end)
-		if not ok then
-			writerBound = false
-		end
 	end
 	print(string.format("[Swing] %s stage %d %s: %s", state.kind, stage, strike.name, state.source))
 	return PickaxeClip.LENGTH
@@ -575,7 +400,6 @@ RunService.PreSimulation:Connect(function(dt)
 			PickaxeSwing.release(character)
 			active[character] = nil
 			anchors[character] = nil
-			anchorJoints[character] = nil
 			continue
 		end
 		-- Pass 4 round 18: a body that dies mid-swing releases the pose at once.
@@ -586,19 +410,7 @@ RunService.PreSimulation:Connect(function(dt)
 			active[character] = nil
 			continue
 		end
-		-- Pass 14 round 6: a non-number Health mid-swing is not a living body; release at once.
-		if hum and type(hum.Health) ~= "number" then
-			PickaxeSwing.release(character)
-			active[character] = nil
-			continue
-		end
 		if hum and type(hum.Health) == "number" and hum.Health <= 0 then
-			PickaxeSwing.release(character)
-			active[character] = nil
-			continue
-		end
-		-- Pass 15 round 8: an infinite Health mid-swing is not a living body; release at once.
-		if hum and type(hum.Health) == "number" and (hum.Health == math.huge or hum.Health == -math.huge) then
 			PickaxeSwing.release(character)
 			active[character] = nil
 			continue
@@ -611,18 +423,6 @@ RunService.PreSimulation:Connect(function(dt)
 		end
 		-- Pass 10 round 4: a body that sits or ragdolls mid-swing releases the pose at once.
 		if hum.Sit == true or hum.PlatformStand == true then
-			PickaxeSwing.release(character)
-			active[character] = nil
-			continue
-		end
-		-- Pass 16 round 8: a non-nil SeatPart ends a live swing on the next PreSimulation.
-		if hum.SeatPart ~= nil then
-			PickaxeSwing.release(character)
-			active[character] = nil
-			continue
-		end
-		-- Pass 14 round 7: a pickaxe unequipped or disabled mid-swing cancels the swing at once.
-		if not toolOf(character) then
 			PickaxeSwing.release(character)
 			active[character] = nil
 			continue
@@ -689,7 +489,6 @@ local function forget(character)
 	end
 	PickaxeSwing.release(character)
 	anchors[character] = nil
-	anchorJoints[character] = nil
 end
 
 local function watchCharacter(character)
@@ -710,7 +509,6 @@ local function watchPlayer(player)
 	player.CharacterAdded:Connect(function(character)
 		active[character] = nil
 		anchors[character] = nil
-		anchorJoints[character] = nil
 		watchCharacter(character)
 	end)
 	if player.Character then
@@ -752,10 +550,6 @@ function PickaxeSwing.flatAimYaw(aim): number?
 	if flat.Magnitude < 0.0001 then
 		return nil
 	end
-	-- Pass 14 round 10: huge finite components can overflow the flat magnitude; refuse before Unit makes NaN.
-	if flat.Magnitude == math.huge or flat.Magnitude ~= flat.Magnitude then
-		return nil
-	end
 	flat = flat.Unit
 	return math.deg(math.atan2(-flat.X, -flat.Z))
 end
@@ -770,36 +564,14 @@ function PickaxeSwing.faceAim(character, aim): boolean
 	if not hum then
 		return false
 	end
-	-- Pass 13 round 3: a non-number Health cannot be treated as a living body to turn.
-	if hum and type(hum.Health) ~= "number" then
-		return false
-	end
-	if not hum then
-		return false
-	end
 	if hum and type(hum.Health) == "number" and not (hum.Health > 0) then
-		return false
-	end
-	-- Pass 14 round 9: an infinite Health is not a living body to turn.
-	if hum and type(hum.Health) == "number" and (hum.Health == math.huge or hum.Health == -math.huge) then
 		return false
 	end
 	if hum and (hum.Sit == true or hum.PlatformStand == true) then
 		return false
 	end
-	-- Pass 16 round 8: a non-nil SeatPart is seated even when Sit has not flipped yet.
-	if hum and hum.SeatPart ~= nil then
-		return false
-	end
 	local root = character:FindFirstChild("HumanoidRootPart")
 	if not root or not root:IsA("BasePart") then
-		return false
-	end
-	-- Pass 11 round 8: a NaN or infinite root position cannot be aimed.
-	local rootPos = root.Position
-	if rootPos.X ~= rootPos.X or rootPos.Y ~= rootPos.Y or rootPos.Z ~= rootPos.Z
-		or rootPos.X == math.huge or rootPos.X == -math.huge or rootPos.Y == math.huge or rootPos.Y == -math.huge
-		or rootPos.Z == math.huge or rootPos.Z == -math.huge then
 		return false
 	end
 	local deg = PickaxeSwing.flatAimYaw(aim)

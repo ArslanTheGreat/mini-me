@@ -18,7 +18,7 @@ local P = {
 	timberMid = Color3.fromRGB(126, 94, 64),
 	rust = Color3.fromRGB(124, 84, 58),
 	stoneGrey = Color3.fromRGB(132, 130, 124),
-	stoneWarm = Color3.fromRGB(130, 116, 96),
+	stoneWarm = Color3.fromRGB(158, 140, 116),
 	moss = Color3.fromRGB(96, 124, 78),
 	mossDeep = Color3.fromRGB(74, 98, 62),
 	olive = Color3.fromRGB(88, 96, 58),
@@ -198,9 +198,6 @@ end
 local function hide(part)
 	part.Transparency = 1
 	part.CastShadow = false
-	part.CanCollide = false
-	part.CanQuery = false
-	part.CanTouch = false
 	part:SetAttribute("HG_HidBy", "RusticForms")
 end
 
@@ -241,7 +238,6 @@ function Forms.trees()
 			end
 		end
 		local floorY = nil
-		local builtHere = false
 		if not busy then
 			floorY = groundUnder(x, z, treeFolder)
 		end
@@ -255,21 +251,18 @@ function Forms.trees()
 			buildTree(Vector3.new(x, floorY - 0.6, z), (s % 13 == 0) and 1.8 or 1.0, (s % 17 == 0), treeFolder, s, spot.Name)
 			treeParts += added - before
 			rebuilt += 1
-			builtHere = true
 		end
-		-- Pass 18 round 19: hide the old look only where a new tree replaced it, not over busy or no-ground spots.
-		if builtHere then
-			for _, c in ipairs(canopies) do
-				if c.Transparency < 1 and (c.Position - spot.Position).Magnitude < HIDE_RADIUS then
-					hide(c)
-					hidden += 1
-				end
+		-- hide the old crowns and trunks around the spot, so the old look is not left beside the tree
+		for _, c in ipairs(canopies) do
+			if c.Transparency < 1 and (c.Position - spot.Position).Magnitude < HIDE_RADIUS then
+				hide(c)
+				hidden += 1
 			end
-			for _, t in ipairs(trunks) do
-				if t.Transparency < 1 and (t.Position - spot.Position).Magnitude < HIDE_RADIUS then
-					hide(t)
-					hidden += 1
-				end
+		end
+		for _, t in ipairs(trunks) do
+			if t.Transparency < 1 and (t.Position - spot.Position).Magnitude < HIDE_RADIUS then
+				hide(t)
+				hidden += 1
 			end
 		end
 	end
@@ -286,8 +279,7 @@ function Forms.rocks()
 		local group = workspace:FindFirstChild(name, true)
 		if group then
 			for _, d in ipairs(group:GetDescendants()) do
-				-- Pass 18 round 20: only decorative spheres are broken; collidable rock stays.
-				if d:IsA("Part") and d.Shape == Enum.PartType.Ball and d.Size.X > 10 and not d.CanCollide and done < 60 then
+				if d:IsA("Part") and d.Shape == Enum.PartType.Ball and d.Size.X > 10 and done < 60 then
 					done += 1
 					local s = seed(d.Position.X, d.Position.Z)
 					local base = CFrame.new(d.Position) * CFrame.Angles(0, math.rad(s % 360), 0)
@@ -300,10 +292,6 @@ function Forms.rocks()
 					end
 					d.Transparency = 1
 					d.CastShadow = false
-					d.CanCollide = false
-					d.CanQuery = false
-					d.CanTouch = false
-					d:SetAttribute("HG_HidBy", "RusticForms")
 					hidden += 1
 				end
 			end
@@ -397,27 +385,10 @@ function Forms.audit()
 	return rows
 end
 
-local started = false
-
 function Forms.start()
-	-- Pass 12 round 13: rebuild when the root or any of the three stand folders is gone.
-	if started then
-		if root and root.Parent and root:FindFirstChild("Trees")
-			and root:FindFirstChild("Rocks") and root:FindFirstChild("Details") then
-			return
-		end
-	end
-	started = true
-	added = 0
 	root = workspace:FindFirstChild("HG_RusticLook")
 	if not root then
 		root = workspace
-	end
-	for _, name in ipairs({ "Trees", "Rocks", "Details" }) do
-		local old = root:FindFirstChild(name)
-		if old then
-			old:Destroy()
-		end
 	end
 	print("[Forms] pass 60: shapes")
 	Forms.trees()

@@ -1,0 +1,156 @@
+--!nonstrict
+-- ReplicatedStorage/Shared/PickaxeJuice
+-- Pass 160: the pickaxe's look and its hit juice, in one table so the whole thing can be switched off.
+--
+-- WHAT THIS OWNS
+--   The tier profile (glow colour, trail width, trail lifespan, aura brightness), the strike window the trail
+--   is allowed in, the sound and its pitch spread, the two shake sizes, the rare grade, and the numbers the
+--   floating text uses. Nothing here touches damage, Shards, hits or any other gameplay value: the server
+--   owns those and this file only reads them.
+--
+-- WHY THE WINDOW COMES FROM THE CLIP
+--   The swing is `Shared/PickaxeClip`: 20 frames at 30 fps (0.667 s), contact on frame 7 (0.2333 s), the
+--   follow-through starting on frame 12 (0.4000 s). The trail runs from frame 0 to the last follow-through
+--   frame and is off after that, so it never draws while the pickaxe is idle, walking or down. The clip was
+--   retimed once and put back, and a hard-coded second went stale the moment it moved, so every time is read here.
+--
+-- THE LADDER
+--   Pass 165: the eight rungs from the owner's guide clip - wood, stone, copper, iron, gold, crystal, obsidian,
+--   uranium - live in `Shared/PickaxeLadder`, and this file builds its profiles from them. It holds no tier name,
+--   price or glow colour of its own, so the trail and the forge cannot drift apart.
+
+local PickaxeClip = require(script.Parent:WaitForChild("PickaxeClip"))
+local PickaxeLadder = require(script.Parent:WaitForChild("PickaxeLadder"))
+
+local PickaxeJuice = {}
+
+PickaxeJuice.CONFIG = {
+	-- one switch for the whole pass: false and every effect below stops, with no other edit
+	enabled = true,
+	-- Master rule: no trail and no aura. These two legacy switches stay off and no client reads them.
+	trail = false,
+	aura = false,
+	-- PASS 337: the hit flash was a 1.6-stud (tween 3.04) Neon ball at the seam at contact; under the
+	-- GemGrade BloomEffect it washed out the pick head, torso and seam in the Play still. Off.
+	flash = false,
+	chips = true,
+	sound = true,
+	shake = true,
+	numbers = true,
+	banner = true,
+
+	-- the strike window is the clip's own: frame 0 to the last follow-through frame, read in `windowFrames`
+
+	-- one id for every hit, already in the repo; the pitch is the variation, so nothing is uploaded
+	soundId = "rbxassetid://6895079853",
+	soundVolume = 0.18,
+	soundPitchLow = 0.92,
+	soundPitchHigh = 1.12,
+
+	-- a light sweep is small, the heavy slam is bigger
+	shakeLight = { amplitude = 0.06, seconds = 0.12 },
+	shakeHeavy = { amplitude = 0.16, seconds = 0.20 },
+
+	-- a core at this grade or above is a rare ore
+	rareGrade = 4,
+
+	-- the floating number: how far it rises, how long it lives, and the critical callout
+	numberRise = 2.4,
+	numberSeconds = 0.7,
+	numberSize = 26,
+	criticalSize = 34,
+	criticalColour = Color3.fromRGB(255, 214, 120),
+
+	-- the rare banner
+	bannerSeconds = 2.2,
+
+	-- the flash and the chips
+	flashSeconds = 0.18,
+	flashSize = 1.6,
+	chipCount = 12,
+	chipSeconds = 0.5,
+}
+
+-- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
+-- head, `trailLife` is how long the ribbon stays behind the head, `aura` is the PointLight brightness in hand.
+-- Pass 165: one row per rung of the ladder, built from `PickaxeLadder`, so a glow colour or a name is written in
+-- one file. The trail numbers climb across the ladder from the first rung to the last: width 1.00 to 1.50, life
+-- 0.18 to 0.30 s, aura 0.25 to 0.60 - the same numbers the old void row carried at the top.
+PickaxeJuice.PROFILES = {}
+for i, row in ipairs(PickaxeLadder.rows) do
+	local k = if #PickaxeLadder.rows > 1 then (i - 1) / (#PickaxeLadder.rows - 1) else 1
+	PickaxeJuice.PROFILES[row.key] = {
+		key = row.key,
+		name = row.name,
+		glow = Color3.fromRGB(row.glow[1], row.glow[2], row.glow[3]),
+		trailWidth = 1.00 + 0.50 * k,
+		trailLife = 0.18 + 0.12 * k,
+		aura = 0.25 + 0.35 * k,
+	}
+end
+
+-- the order `BETA_Pick` counts in: 1 wood, 8 uranium, read from the ladder
+PickaxeJuice.ORDER = PickaxeLadder.order()
+
+function PickaxeJuice.on(name: string): boolean
+	if not PickaxeJuice.CONFIG.enabled then
+		return false
+	end
+	return PickaxeJuice.CONFIG[name] == true
+end
+
+function PickaxeJuice.profile(pick): any
+	local n = tonumber(pick)
+	-- Pass 10 round 3: NaN or infinite pick ids fall back to the first profile.
+	if not n or not (n >= 1) or n == math.huge then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, #PickaxeJuice.ORDER)
+	local first = PickaxeJuice.ORDER[1]
+	return PickaxeJuice.PROFILES[PickaxeJuice.ORDER[n]]
+		or (first and PickaxeJuice.PROFILES[first])
+		or PickaxeJuice.PROFILES.wood
+end
+
+-- The trail window in seconds, read from the clip. It starts on frame 0 and ends on the clip's last
+-- follow-through frame, so a retimed clip moves the window with it and nothing here goes stale.
+function PickaxeJuice.windowFrames(): (number, number)
+	local endFrame = PickaxeClip.FOLLOW_FRAME
+	if type(endFrame) ~= "number" then
+		endFrame = (PickaxeClip.CONTACT_FRAME or 0) + (PickaxeClip.FOLLOW_FRAMES or 0)
+	end
+	return 0, endFrame
+end
+
+-- The trail runs the clip's own strike window: frame 0 through the last follow-through frame, so a
+-- retimed clip moves this window with it and no hard-coded offset goes stale.
+function PickaxeJuice.trailWindow(): (number, number)
+	local fps = PickaxeClip.FPS or 30
+	local first, last = PickaxeJuice.windowFrames()
+	return first / fps, last / fps
+end
+
+-- the pitch of one hit, a small spread around 1
+function PickaxeJuice.pitch(): number
+	local c = PickaxeJuice.CONFIG
+	return c.soundPitchLow + math.random() * (c.soundPitchHigh - c.soundPitchLow)
+end
+
+-- The hit points one blow takes off a seam, read from the rule the server already runs: one hit, plus one
+-- more when the pick is tier 2 or better and the third hit lands. This is a read of the server's own rule,
+-- not a second roll, and it is why the floating number is 1 or 2 and never a random value.
+function PickaxeJuice.hitPoints(pick, hits): number
+	local p = tonumber(pick) or 1
+	local h = tonumber(hits) or 0
+	if p >= 2 and h > 0 and h % 3 == 0 then
+		return 2
+	end
+	return 1
+end
+
+function PickaxeJuice.isRare(grade): boolean
+	local g = tonumber(grade)
+	return g ~= nil and g >= PickaxeJuice.CONFIG.rareGrade
+end
+
+return PickaxeJuice

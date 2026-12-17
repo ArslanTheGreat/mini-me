@@ -26,7 +26,6 @@ Cinema.NEAR = 9 -- studs from the character at the end
 Cinema.FAR = 13 -- studs from the character at the start
 
 local playing = false
-local playToken = 0
 
 function Cinema.playing(): boolean
 	return playing
@@ -36,9 +35,6 @@ end
 function Cinema.play(opts: any): boolean
 	opts = opts or {}
 	local seconds = tonumber(opts.seconds) or Cinema.SECONDS
-	if seconds ~= seconds or seconds == math.huge or seconds == -math.huge or seconds <= 0 then
-		seconds = Cinema.SECONDS
-	end
 	if playing then
 		return false
 	end
@@ -54,35 +50,14 @@ function Cinema.play(opts: any): boolean
 	end
 
 	playing = true
-	playToken += 1
-	local token = playToken
-	-- Pass 7 round 18: follow the live camera, not only the one present at play start.
-	local activeCamera = camera
-	local activeType = camera.CameraType
-	local activeCFrame = camera.CFrame
+	local beforeType = camera.CameraType
+	local beforeCFrame = camera.CFrame
 	local focus = root.Position + Vector3.new(0, 1.6, 0)
 	local flat = Vector3.new(camera.CFrame.Position.X - focus.X, 0, camera.CFrame.Position.Z - focus.Z)
 	if flat.Magnitude < 0.01 then
 		flat = Vector3.new(0, 0, 1)
 	end
 	local angle = math.atan2(flat.Z, flat.X)
-
-	local function bindLiveCamera()
-		local live = workspace.CurrentCamera
-		if not live or live == activeCamera then
-			return
-		end
-		pcall(function()
-			if activeCamera then
-				activeCamera.CameraType = activeType
-				activeCamera.CFrame = activeCFrame
-			end
-		end)
-		activeCamera = live
-		activeType = live.CameraType
-		activeCFrame = live.CFrame
-		live.CameraType = Enum.CameraType.Scriptable
-	end
 
 	camera.CameraType = Enum.CameraType.Scriptable
 	player:SetAttribute("HG_CinemaPlaying", true)
@@ -96,24 +71,20 @@ function Cinema.play(opts: any): boolean
 	local links = {}
 
 	local function finish(reason: string?)
-		if finished or token ~= playToken then
+		if finished then
 			return
 		end
 		finished = true
 		playing = false
 		why = reason or why
-		-- Pass 8 round 5: follow a camera swap that landed between the last frame and finish.
-		bindLiveCamera()
 		for _, link in ipairs(links) do
 			pcall(function()
 				link:Disconnect()
 			end)
 		end
 		pcall(function()
-			if activeCamera then
-				activeCamera.CameraType = activeType
-				activeCamera.CFrame = activeCFrame
-			end
+			camera.CameraType = beforeType
+			camera.CFrame = beforeCFrame
 		end)
 		player:SetAttribute("HG_CinemaPlaying", false)
 		player:SetAttribute("HG_CinemaSeconds", math.floor((os.clock() - started) * 100) / 100)
@@ -136,7 +107,6 @@ function Cinema.play(opts: any): boolean
 		frames += 1
 		total += dt
 		local stepStart = os.clock()
-		bindLiveCamera()
 		local now = stepStart
 		local span = math.clamp((now - started) / seconds, 0, 1)
 		local eased = span * span * (3 - 2 * span)
@@ -147,9 +117,7 @@ function Cinema.play(opts: any): boolean
 			focus = root.Position + Vector3.new(0, 1.6, 0)
 		end
 		local at = focus + Vector3.new(math.cos(turn) * reach, lift, math.sin(turn) * reach)
-		if activeCamera then
-			activeCamera.CFrame = CFrame.lookAt(at, focus)
-		end
+		camera.CFrame = CFrame.lookAt(at, focus)
 		cost += os.clock() - stepStart
 		if span >= 1 then
 			finish("done")
@@ -171,9 +139,7 @@ function Cinema.play(opts: any): boolean
 
 	-- a watchdog: three tenths of a second after the move should end, the camera is put back anyway
 	task.delay(seconds + 0.3, function()
-		if token == playToken then
-			finish("watchdog")
-		end
+		finish("watchdog")
 	end)
 	return true
 end

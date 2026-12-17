@@ -52,20 +52,19 @@ end
 
 local function buildTool(kind, handCF)
 	local tool = nil
-	local extras = {}
 	if kind == "hammer" then
 		tool = part("Hammer head", Vector3.new(0.5, 0.35, 0.35), C.iron, M.Metal)
-		table.insert(extras, { part("Hammer haft", Vector3.new(0.12, 1.1, 0.12), C.timber, M.Wood), CFrame.new(0, -0.55, 0) })
+		part("Hammer haft", Vector3.new(0.12, 1.1, 0.12), C.timber, M.Wood)
 	elseif kind == "net" then
 		tool = part("Net hoop", Vector3.new(1.1, 1.1, 0.12), C.net, M.Fabric)
-		table.insert(extras, { part("Net pole", Vector3.new(0.1, 1.6, 0.1), C.timber, M.Wood), CFrame.new(0, -0.8, 0) })
+		part("Net pole", Vector3.new(0.1, 1.6, 0.1), C.timber, M.Wood)
 	elseif kind == "cloth" then
 		tool = part("Cloth", Vector3.new(0.7, 0.5, 0.1), C.cloth, M.Fabric)
 	elseif kind == "ledger" then
 		tool = part("Ledger", Vector3.new(0.6, 0.08, 0.45), C.paper, M.SmoothPlastic)
 	elseif kind == "broom" then
 		tool = part("Broom head", Vector3.new(0.5, 0.2, 0.7), C.cloth, M.Fabric)
-		table.insert(extras, { part("Broom stick", Vector3.new(0.1, 1.5, 0.1), C.timber, M.Wood), CFrame.new(0, -0.75, 0) })
+		part("Broom stick", Vector3.new(0.1, 1.5, 0.1), C.timber, M.Wood)
 	elseif kind == "basket" then
 		tool = part("Basket", Vector3.new(0.8, 0.6, 0.8), C.timber, M.WoodPlanks)
 	elseif kind == "spoon" then
@@ -79,36 +78,11 @@ local function buildTool(kind, handCF)
 	end
 	if tool then
 		tool.CFrame = handCF
-		for _, extra in ipairs(extras) do
-			local p, offset = extra[1], extra[2]
-			p.CFrame = handCF * offset
-			local weld = Instance.new("WeldConstraint")
-			weld.Part0 = tool
-			weld.Part1 = p
-			weld.Parent = p
-		end
 	end
 	return tool
 end
 
-local started = false
-
 function CastRigs.start()
-	-- Pass 11 round 19: count this build, not the sum of every earlier start.
-	-- Pass 11 carry round 19: a second start returns before rebuilding the tools and joints.
-	-- Pass 12 round 12: rebuild when the live folder is gone, and do not lock out a late TownFolk.
-	if started then
-		if folder and folder.Parent then
-			return
-		end
-	end
-	local folk = workspace:FindFirstChild("TownFolk")
-	if not folk then
-		print("[Cast] no TownFolk folder")
-		return
-	end
-	started = true
-	made = 0
 	local old = workspace:FindFirstChild("HG_CastRigs")
 	if old then
 		old:Destroy()
@@ -117,6 +91,11 @@ function CastRigs.start()
 	folder.Name = "HG_CastRigs"
 	folder.Parent = workspace
 
+	local folk = workspace:FindFirstChild("TownFolk")
+	if not folk then
+		print("[Cast] no TownFolk folder")
+		return
+	end
 	local lines = {}
 	for _, role in ipairs(ROLES) do
 		local model = nil

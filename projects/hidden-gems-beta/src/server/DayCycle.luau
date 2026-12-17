@@ -34,16 +34,16 @@ local HOURS_PER_STEP = 24 / CYCLE_SECONDS * DayCycle.STEP_SECONDS
 
 -- One row per key hour. Everything here is the surface look; the underground never reads it.
 local KEYS = {
-	{ h = 0.0, b = 0.92, amb = { 52, 48, 58 }, out = { 78, 74, 88 }, top = { 112, 120, 160 }, bot = { 38, 42, 56 }, exp = 0.06, atmo = { 104, 114, 142 }, decay = { 42, 48, 66 }, den = 0.36, haze = 3.8, fog = { 38, 42, 54 } },
-	{ h = 4.5, b = 0.98, amb = { 58, 52, 60 }, out = { 92, 84, 94 }, top = { 150, 142, 160 }, bot = { 48, 50, 62 }, exp = 0.06, atmo = { 128, 126, 148 }, decay = { 56, 56, 74 }, den = 0.35, haze = 3.5, fog = { 52, 54, 66 } },
-	{ h = 6.0, b = 1.00, amb = { 58, 52, 52 }, out = { 100, 88, 82 }, top = { 200, 158, 120 }, bot = { 78, 64, 68 }, exp = 0.06, atmo = { 160, 136, 120 }, decay = { 88, 70, 76 }, den = 0.36, haze = 3.3, fog = { 78, 70, 66 } },
-	{ h = 9.0, b = 1.08, amb = { 60, 56, 54 }, out = { 110, 100, 90 }, top = { 208, 176, 146 }, bot = { 88, 84, 90 }, exp = 0.00, atmo = { 138, 128, 116 }, decay = { 84, 76, 72 }, den = 0.34, haze = 2.9, fog = { 98, 92, 84 } },
-	{ h = 12.0, b = 1.12, amb = { 64, 60, 58 }, out = { 118, 108, 98 }, top = { 214, 184, 152 }, bot = { 94, 92, 96 }, exp = 0.00, atmo = { 132, 122, 110 }, decay = { 86, 78, 72 }, den = 0.35, haze = 3.0, fog = { 104, 96, 88 } },
-	{ h = 15.0, b = 1.08, amb = { 62, 58, 56 }, out = { 114, 102, 92 }, top = { 210, 178, 148 }, bot = { 90, 86, 90 }, exp = 0.00, atmo = { 136, 126, 114 }, decay = { 84, 76, 70 }, den = 0.34, haze = 2.9, fog = { 100, 92, 84 } },
-	{ h = 18.1, b = 1.00, amb = { 58, 50, 50 }, out = { 98, 80, 72 }, top = { 202, 154, 120 }, bot = { 74, 58, 54 }, exp = 0.06, atmo = { 154, 128, 112 }, decay = { 88, 70, 76 }, den = 0.36, haze = 3.4, fog = { 88, 74, 68 } },
-	{ h = 20.0, b = 1.00, amb = { 58, 50, 56 }, out = { 98, 82, 82 }, top = { 172, 132, 124 }, bot = { 56, 52, 64 }, exp = 0.06, atmo = { 132, 112, 110 }, decay = { 70, 58, 72 }, den = 0.34, haze = 3.4, fog = { 68, 62, 70 } },
-	{ h = 21.5, b = 0.94, amb = { 52, 48, 58 }, out = { 80, 76, 90 }, top = { 114, 124, 164 }, bot = { 40, 44, 58 }, exp = 0.06, atmo = { 106, 116, 146 }, decay = { 44, 50, 70 }, den = 0.36, haze = 3.8, fog = { 42, 46, 58 } },
-	{ h = 24.0, b = 0.92, amb = { 52, 48, 58 }, out = { 78, 74, 88 }, top = { 112, 120, 160 }, bot = { 38, 42, 56 }, exp = 0.06, atmo = { 104, 114, 142 }, decay = { 42, 48, 66 }, den = 0.36, haze = 3.8, fog = { 38, 42, 54 } },
+	{ h = 0.0, b = 0.95, amb = { 58, 52, 64 }, out = { 84, 80, 96 }, top = { 120, 132, 180 }, bot = { 40, 44, 60 }, exp = 0.30, atmo = { 120, 132, 166 }, decay = { 46, 52, 74 }, den = 0.34, haze = 3.4, fog = { 40, 44, 58 } },
+	{ h = 4.5, b = 1.10, amb = { 66, 58, 66 }, out = { 104, 94, 104 }, top = { 170, 160, 180 }, bot = { 52, 54, 68 }, exp = 0.30, atmo = { 150, 148, 172 }, decay = { 62, 62, 82 }, den = 0.32, haze = 3.2, fog = { 56, 58, 72 } },
+	{ h = 6.0, b = 1.70, amb = { 78, 66, 64 }, out = { 168, 132, 116 }, top = { 255, 196, 150 }, bot = { 92, 74, 78 }, exp = 0.30, atmo = { 226, 186, 160 }, decay = { 108, 84, 92 }, den = 0.30, haze = 2.6, fog = { 96, 82, 78 } },
+	{ h = 9.0, b = 2.30, amb = { 86, 80, 78 }, out = { 192, 172, 150 }, top = { 255, 232, 204 }, bot = { 108, 102, 110 }, exp = 0.26, atmo = { 222, 206, 186 }, decay = { 126, 108, 104 }, den = 0.24, haze = 1.6, fog = { 168, 156, 142 } },
+	{ h = 12.0, b = 2.60, amb = { 92, 88, 86 }, out = { 206, 192, 172 }, top = { 255, 244, 224 }, bot = { 120, 118, 124 }, exp = 0.22, atmo = { 214, 206, 192 }, decay = { 136, 120, 112 }, den = 0.20, haze = 1.0, fog = { 190, 178, 164 } },
+	{ h = 15.0, b = 2.40, amb = { 88, 82, 78 }, out = { 198, 178, 156 }, top = { 255, 232, 198 }, bot = { 114, 108, 112 }, exp = 0.24, atmo = { 220, 200, 178 }, decay = { 130, 112, 106 }, den = 0.24, haze = 1.6, fog = { 178, 162, 146 } },
+	{ h = 18.1, b = 1.60, amb = { 78, 64, 64 }, out = { 150, 112, 94 }, top = { 255, 188, 142 }, bot = { 86, 64, 58 }, exp = 0.32, atmo = { 214, 176, 150 }, decay = { 108, 84, 92 }, den = 0.30, haze = 3.0, fog = { 132, 104, 92 } },
+	{ h = 20.0, b = 1.20, amb = { 66, 56, 62 }, out = { 116, 96, 96 }, top = { 196, 150, 140 }, bot = { 62, 58, 72 }, exp = 0.32, atmo = { 168, 140, 138 }, decay = { 82, 68, 86 }, den = 0.32, haze = 3.2, fog = { 78, 72, 82 } },
+	{ h = 21.5, b = 0.98, amb = { 58, 52, 64 }, out = { 86, 82, 98 }, top = { 128, 140, 186 }, bot = { 42, 46, 62 }, exp = 0.30, atmo = { 122, 134, 168 }, decay = { 48, 54, 76 }, den = 0.34, haze = 3.4, fog = { 44, 48, 62 } },
+	{ h = 24.0, b = 0.95, amb = { 58, 52, 64 }, out = { 84, 80, 96 }, top = { 120, 132, 180 }, bot = { 40, 44, 60 }, exp = 0.30, atmo = { 120, 132, 166 }, decay = { 46, 52, 74 }, den = 0.34, haze = 3.4, fog = { 40, 44, 58 } },
 }
 
 local function lerp(a, b, t)
@@ -112,10 +112,6 @@ function DayCycle.apply(hour, force)
 	if workspace:GetAttribute("HG_DarkZone") then
 		return false
 	end
-	hour = tonumber(hour)
-	if hour == nil or hour ~= hour or hour == math.huge or hour == -math.huge then
-		return false
-	end
 	local p = DayCycle.preset(hour)
 	local sig = signatureOf(p)
 	-- Pass 113: another module that writes Lighting after the cycle must not leave the surface at 19.0/0.22,
@@ -130,14 +126,6 @@ function DayCycle.apply(hour, force)
 		or not colourClose(Lighting.ColorShift_Bottom, p.colourShiftBottom)
 		or math.abs(Lighting.ExposureCompensation - p.exposure) > 0.01
 		or not colourClose(Lighting.FogColor, p.fogColour)
-		-- Pass 11 round 1: every field apply writes is part of the drift test, so an outside writer
-		-- on the fog end, the environment scales or the ground shadow numbers is put back.
-		or math.abs(Lighting.FogEnd - 1200) > 0.5
-		or math.abs(Lighting.EnvironmentDiffuseScale - 0.20) > 0.01
-		or math.abs(Lighting.EnvironmentSpecularScale - 0.14) > 0.01
-		or Lighting.GlobalShadows ~= true
-		or math.abs(Lighting.ShadowSoftness - 0.3) > 0.01
-		or math.abs(Lighting.GeographicLatitude - 52) > 0.1
 	local liveAtmos = Lighting:FindFirstChildOfClass("Atmosphere")
 	if not liveAtmos then
 		drift = true
@@ -162,12 +150,12 @@ function DayCycle.apply(hour, force)
 	Lighting.ExposureCompensation = p.exposure
 	Lighting.FogColor = p.fogColour
 	Lighting.FogEnd = 1200
-	Lighting.EnvironmentDiffuseScale = 0.20
-	Lighting.EnvironmentSpecularScale = 0.14
+	Lighting.EnvironmentDiffuseScale = 0.35
+	Lighting.EnvironmentSpecularScale = 0.30
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = 0.3
 	-- a low arc keeps the sun warm and the shadows long, which is the rustic look
-	Lighting.GeographicLatitude = 52
+	Lighting.GeographicLatitude = 24
 
 	-- Pass 161: this used to write the air only when the place already had one, so a lost Atmosphere stayed lost.
 	local atmos = Lighting:FindFirstChildOfClass("Atmosphere")
@@ -207,16 +195,10 @@ DayCycle.MOUTH_Y = -6 -- kept for the tools that read it; the zone test lives in
 
 -- The capture rig calls this: HG_HoldHour freezes the clock at one hour so a proof shot is never dark.
 function DayCycle.setHour(hour, hold)
-	local wanted = tonumber(hour)
-	if wanted == nil or wanted ~= wanted or wanted == math.huge or wanted == -math.huge then
-		wanted = 12
-	end
-	local h = math.clamp(wanted, 0, 24)
+	local h = math.clamp(tonumber(hour) or 12, 0, 24)
 	hourNow = h % 24
 	if hold ~= false then
 		workspace:SetAttribute(DayCycle.HOLD_ATTRIBUTE, hourNow)
-	else
-		workspace:SetAttribute(DayCycle.HOLD_ATTRIBUTE, nil)
 	end
 	DayCycle.apply(hourNow, true)
 	print(string.format("[Day] held at %.2f, brightness %.2f, dusk to night is still %d minutes", hourNow,
@@ -227,12 +209,10 @@ function DayCycle.start()
 	if running then
 		return
 	end
+	running = true
 	workspace:SetAttribute("HG_DayCycle", true)
 	-- begin at eight in the morning, not at dusk: the first thing a player sees is a lit village
 	local startHour = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE)) or 8.0
-	if startHour ~= startHour or startHour == math.huge or startHour == -math.huge then
-		startHour = 8.0
-	end
 	hourNow = startHour % 24
 	DayCycle.apply(hourNow, true)
 	local written = 1
@@ -242,10 +222,6 @@ function DayCycle.start()
 		local dt = now - t0
 		t0 = now
 		local held = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE))
-		-- Pass 20 round 14: a NaN or infinite hold value is not a hold; the clock must keep running.
-		if held ~= nil and (held ~= held or held == math.huge or held == -math.huge) then
-			held = nil
-		end
 		if held then
 			if DayCycle.apply(held, false) then
 				written += 1
@@ -263,7 +239,6 @@ function DayCycle.start()
 			written += 1
 		end
 	end)
-	running = true
 	print(string.format("[Day] cycle started: %d minutes a day, %.0f seconds an hour, %.1f hour steps at %d Hz, %d write(s)",
 		DayCycle.CYCLE_MINUTES, CYCLE_SECONDS / 24, HOURS_PER_STEP, math.floor(1 / DayCycle.STEP_SECONDS), written))
 	-- Pass 135: the dark zones are watched by ZoneLight, started here so the light has one entry point.

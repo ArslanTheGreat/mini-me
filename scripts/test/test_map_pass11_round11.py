@@ -9,6 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 WORLD = ROOT / "projects" / "hidden-gems-beta" / "src" / "client" / "WorldMotionClient.luau"
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass11Round13(unittest.TestCase):
     def setUp(self) -> None:
         self.raw = WORLD.read_text(encoding="utf-8")

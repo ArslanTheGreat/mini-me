@@ -18,6 +18,7 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class Round3Audit(unittest.TestCase):
     def test_q_belongs_to_take_prompt_and_r_rotates_party(self) -> None:
         q_owners = []

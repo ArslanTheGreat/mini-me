@@ -1,0 +1,922 @@
+--!nonstrict
+-- StarterPlayerScripts/BetaClient/PickaxeJuiceClient
+-- Pass 160: the pickaxe's look and its hit juice. Client side only: this file never writes a gameplay value.
+--
+-- WHAT IT DRAWS
+--   1. On every valid node hit: a flash on the node, a burst of chips, a hit sound with a small pitch spread,
+--      and a camera shake that is bigger for the heavy slam than for the light sweep.
+--   2. A floating hit number at the node, a critical callout when the blow takes two points, and a banner when
+--      a rare core drops. The banner reads the core the drop event already made; it never rolls again.
+--
+-- WHAT IT DOES NOT DO
+--   No trail, no aura, no parts or attachments on the pickaxe. No damage, no Shards, no hits, no seam attribute.
+--   The server owns gameplay. Every effect is behind `PickaxeJuice.CONFIG`, so `enabled = false` stops the
+--   whole pass with no other edit. The swing is not wrapped or edited here.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local CollectionService = game:GetService("CollectionService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Juice = require(Shared:WaitForChild("PickaxeJuice"))
+
+local CONFIG = Juice.CONFIG
+local DEBUG = false
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "HG_Juice"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.DisplayOrder = 8
+gui.Parent = playerGui
+
+-- one folder for every part this file makes, so cleanup is one destroy
+local function fxFolder(): Folder
+	local folder = workspace:FindFirstChild("HG_Juice")
+	if not folder then
+		folder = Instance.new("Folder")
+		folder.Name = "HG_Juice"
+		folder.Parent = workspace
+	end
+	return folder
+end
+
+-- PASS 307: THE HIT PARTS ARE ONE POOL. Each hit used to make a flash, 12 chips and a hit-number host and
+-- then destroy them: 14 parts on the phone per swing. Now one pool is made once in the HG_Juice folder,
+-- parked out of sight below the map, and a hit only moves and colours a slot. Size: the fastest pick swings
+-- every 0.70 s (PickaxeLadder.GAP_MIN); the flash lives 0.23 s and the chips 0.55 s, so one hit's flash and
+-- 12 chips are enough; a number lives 0.75 s, so two number slots can overlap. `clearLook` destroys the whole
+-- folder on death or respawn, so the pool is built again with the new folder; it never grows otherwise.
+local PARK = CFrame.new(0, -500, 0)
+local hitPool = nil
+
+-- Pass 6 round 17: a pool with a destroyed part must be rebuilt, not reused.
+local function poolIntact(): boolean
+	if not hitPool or not hitPool.flash or not hitPool.flash.part or not hitPool.flash.part.Parent then
+		return false
+	end
+	for _, slot in ipairs(hitPool.chips) do
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
+	for _, slot in ipairs(hitPool.numbers) do
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
+	return true
+end
+
+local function ensurePool()
+	local folder = fxFolder()
+	if hitPool and hitPool.folder == folder and poolIntact() then
+		return hitPool
+	end
+	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0 }
+
+	local ball = Instance.new("Part")
+	ball.Name = "HG_HitFlash"
+	ball.Shape = Enum.PartType.Ball
+	ball.Size = Vector3.new(CONFIG.flashSize, CONFIG.flashSize, CONFIG.flashSize)
+	ball.CFrame = PARK
+	ball.Material = Enum.Material.Neon
+	ball.Transparency = 1
+	ball.Anchored = true
+	ball.CanCollide = false
+	ball.CanQuery = false
+	ball.CanTouch = false
+	ball.CastShadow = false
+	ball.Parent = folder
+	made.flash = { part = ball, token = 0, tween = nil }
+
+	for _ = 1, CONFIG.chipCount do
+		local chip = Instance.new("Part")
+		chip.Name = "HG_Chip"
+		chip.Size = Vector3.new(0.16, 0.16, 0.16) * 0.7
+		chip.CFrame = PARK
+		chip.Color = Color3.new(1, 1, 1)
+		chip.Material = Enum.Material.SmoothPlastic
+		chip.Transparency = 1
+		chip.Anchored = true
+		chip.CanCollide = false
+		chip.CanQuery = false
+		chip.CanTouch = false
+		chip.CastShadow = false
+		chip.Parent = folder
+		table.insert(made.chips, { part = chip, token = 0, tween = nil })
+	end
+
+	for _ = 1, 2 do
+		local host = Instance.new("Part")
+		host.Name = "HG_HitNumber"
+		host.Size = Vector3.new(0.2, 0.2, 0.2)
+		host.Transparency = 1
+		host.Anchored = true
+		host.CanCollide = false
+		host.CanQuery = false
+		host.CanTouch = false
+		host.CastShadow = false
+		host.CFrame = PARK
+		host.Parent = folder
+
+		local billboard = Instance.new("BillboardGui")
+		billboard.Name = "HG_Number"
+		billboard.Size = UDim2.fromOffset(120, 60)
+		billboard.AlwaysOnTop = true
+		billboard.Adornee = host
+		billboard.Enabled = false
+		billboard.Parent = host
+
+		local label = Instance.new("TextLabel")
+		label.Size = UDim2.fromScale(1, 1)
+		label.BackgroundTransparency = 1
+		label.Font = Enum.Font.GothamBlack
+		label.TextSize = CONFIG.numberSize
+		label.TextColor3 = Color3.fromRGB(246, 240, 230)
+		label.TextStrokeTransparency = 1
+		label.TextTransparency = 1
+		label.Text = ""
+		label.Parent = billboard
+
+		table.insert(made.numbers, { part = host, billboard = billboard, label = label, token = 0, tween = nil, labelTween = nil })
+	end
+	hitPool = made
+	return made
+end
+
+ensurePool()
+
+local state = {
+	character = nil,
+	tool = nil,
+	-- two lists on purpose: the character's own connections close on unequip and on death, and the two
+	-- remote connections live as long as the player does. One list closed both, and a respawn then left the
+	-- hit event unplugged.
+	characterConnections = {},
+	remoteConnections = {},
+	shakeToken = 0,
+}
+
+local function close(list)
+	for _, connection in ipairs(list) do
+		pcall(function()
+			connection:Disconnect()
+		end)
+	end
+	for index = #list, 1, -1 do
+		table.remove(list, index)
+	end
+end
+
+local function disconnectAll()
+	close(state.characterConnections)
+end
+
+local function keep(connection)
+	table.insert(state.characterConnections, connection)
+	return connection
+end
+
+local function keepRemote(connection)
+	table.insert(state.remoteConnections, connection)
+	return connection
+end
+
+local clearBanner = function() end
+local stopHitSounds = function() end
+
+local function clearLook()
+	-- PASS 307: the hit pool stays; its slots go back out of sight, so the pool is made once per session
+	clearBanner()
+	stopHitSounds()
+	local p = hitPool
+	if p then
+		if p.flash then
+			if p.flash.tween then
+				p.flash.tween:Cancel()
+				p.flash.tween = nil
+			end
+			p.flash.token += 1
+			-- Pass 9 round 13: a destroyed pooled flash part must not be written on death or respawn.
+			if p.flash.part and p.flash.part.Parent then
+				p.flash.part.Transparency = 1
+				p.flash.part.CFrame = PARK
+			end
+		end
+		for _, slot in ipairs(p.chips) do
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			slot.token += 1
+			-- Pass 9 round 13: a destroyed pooled chip must not be written on death or respawn.
+			if slot.part and slot.part.Parent then
+				slot.part.Transparency = 1
+				slot.part.CFrame = PARK
+			end
+		end
+		for _, slot in ipairs(p.numbers) do
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			if slot.labelTween then
+				slot.labelTween:Cancel()
+				slot.labelTween = nil
+			end
+			slot.token += 1
+			-- Pass 9 round 13: guard a destroyed pooled number part and its label.
+			if slot.part and slot.part.Parent then
+				slot.part.CFrame = PARK
+			end
+			if slot.billboard then
+				-- Pass 10 round 12: a destroyed pooled billboard must not be written on death or respawn.
+				if slot.billboard.Parent then
+					slot.billboard.Enabled = false
+				end
+			end
+		end
+	end
+end
+
+-- ---------------------------------------------------------------- the tier look
+
+-- Pass 3 round 8: the equipped pickaxe Tier is the authority; BETA_Pick is only the fallback.
+local function pickNow(): number
+	local character = player.Character
+	if character then
+		for _, child in ipairs(character:GetChildren()) do
+			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+				local key = child:GetAttribute("Tier")
+				if type(key) == "string" then
+					for index, rowKey in ipairs(Juice.ORDER) do
+						if rowKey == key then
+							return index
+						end
+					end
+				end
+				break
+			end
+		end
+	end
+	return player:GetAttribute("BETA_Pick")
+end
+
+local function profileNow()
+	return Juice.profile(pickNow())
+end
+
+-- ---------------------------------------------------------------- the hit
+
+local function shake(heavy: boolean)
+	if not Juice.on("shake") then
+		return
+	end
+	-- Pass 3 round 1: camera shake stays opt-in, the same /shake gate as the swing.
+	if player:GetAttribute("HG_CamShake") ~= true then
+		return
+	end
+	local character = state.character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not humanoid then
+		return
+	end
+	local row = if heavy then CONFIG.shakeHeavy else CONFIG.shakeLight
+	state.shakeToken += 1
+	local token = state.shakeToken
+	task.spawn(function()
+		local started = os.clock()
+		while os.clock() - started < row.seconds do
+			-- Pass 8 round 12: stop on death or when the player turns /shake off mid-shake.
+			if state.shakeToken ~= token or not humanoid.Parent
+				or player:GetAttribute("HG_CamShake") ~= true
+				or (type(humanoid.Health) == "number" and not (humanoid.Health > 0)) then
+				break
+			end
+			local k = 1 - (os.clock() - started) / row.seconds
+			local a = row.amplitude * k
+			humanoid.CameraOffset = Vector3.new(math.random(-100, 100) / 100 * a, math.random(-100, 100) / 100 * a, 0)
+			RunService.RenderStepped:Wait()
+		end
+		-- Pass 5 round 18: an old shake must not zero the offset of a newer shake.
+		if state.shakeToken == token and humanoid.Parent then
+			humanoid.CameraOffset = Vector3.zero
+		end
+	end)
+end
+
+local function flash(at: Vector3, colour: Color3)
+	if not Juice.on("flash") then
+		return
+	end
+	local slot = ensurePool().flash
+	local ball = slot.part
+	slot.token += 1
+	local token = slot.token
+	if slot.tween then
+		slot.tween:Cancel()
+		slot.tween = nil
+	end
+	ball.Size = Vector3.new(CONFIG.flashSize, CONFIG.flashSize, CONFIG.flashSize)
+	ball.CFrame = CFrame.new(at)
+	ball.Color = colour
+	ball.Transparency = 0.15
+	slot.tween = TweenService:Create(ball, TweenInfo.new(CONFIG.flashSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Transparency = 1,
+		Size = Vector3.new(CONFIG.flashSize * 1.9, CONFIG.flashSize * 1.9, CONFIG.flashSize * 1.9),
+	})
+	slot.tween:Play()
+	task.delay(CONFIG.flashSeconds + 0.05, function()
+		-- Pass 10 round 11: a destroyed pooled flash part must not be written by a late timer.
+		if slot.token == token and ball and ball.Parent then
+			ball.Transparency = 1
+			ball.CFrame = PARK
+		end
+	end)
+end
+
+local function chips(at: Vector3, colour: Color3)
+	if not Juice.on("chips") then
+		return
+	end
+	local made = ensurePool()
+	for i = 1, CONFIG.chipCount do
+		made.nextChip = made.nextChip % #made.chips + 1
+		local slot = made.chips[made.nextChip]
+		local chip = slot.part
+		slot.token += 1
+		local token = slot.token
+		if slot.tween then
+			slot.tween:Cancel()
+			slot.tween = nil
+		end
+		chip.Size = Vector3.new(0.16, 0.16, 0.16) * (0.7 + i * 0.1)
+		chip.CFrame = CFrame.new(at + Vector3.new(math.random(-10, 10) / 20, math.random(-10, 10) / 20, math.random(-10, 10) / 20))
+		chip.Color = colour
+		chip.Transparency = 0
+		local away = Vector3.new(math.random(-10, 10) / 10, math.random(2, 10) / 10, math.random(-10, 10) / 10)
+		slot.tween = TweenService:Create(chip, TweenInfo.new(CONFIG.chipSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			CFrame = chip.CFrame * CFrame.new(away * 1.6),
+			Transparency = 1,
+		})
+		slot.tween:Play()
+		task.delay(CONFIG.chipSeconds + 0.05, function()
+			-- Pass 10 round 11: a destroyed pooled chip must not be written by a late timer.
+			if slot.token == token and chip and chip.Parent then
+				chip.Transparency = 1
+				chip.CFrame = PARK
+			end
+		end)
+	end
+end
+
+-- Pass 169: two pooled Sound instances on the character root. A hit resets and replays one; nothing
+-- is made or destroyed per hit.
+local hitSoundRoot = nil
+local hitSounds = {}
+local hitSoundIndex = 0
+
+-- Pass 3 round 4: death and respawn stop the pooled ticks instead of letting them ring into the next life.
+stopHitSounds = function()
+	for _, sound in ipairs(hitSounds) do
+		pcall(function()
+			sound:Stop()
+		end)
+	end
+	hitSounds = {}
+	hitSoundRoot = nil
+	hitSoundIndex = 0
+end
+
+local function ensureHitSounds(root)
+	-- Pass 3 round 9: rebuild if any pooled tick lost its parent, not only slot 1.
+	local stale = hitSoundRoot ~= root or #hitSounds == 0
+	if not stale then
+		for _, sound in ipairs(hitSounds) do
+			if not sound.Parent then
+				stale = true
+				break
+			end
+		end
+	end
+	if stale then
+		hitSoundRoot = root
+		hitSounds = {}
+		for i = 1, 2 do
+			local sound = Instance.new("Sound")
+			sound.Name = "HG_HitTick" .. i
+			sound.SoundId = CONFIG.soundId
+			sound.Volume = CONFIG.soundVolume
+			sound.RollOffMaxDistance = 60
+			sound.Parent = root
+			table.insert(hitSounds, sound)
+		end
+	end
+	return hitSounds
+end
+
+local function hitSound()
+	if not Juice.on("sound") then
+		return
+	end
+	local character = state.character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return
+	end
+	local sounds = ensureHitSounds(root)
+	if #sounds == 0 then
+		return
+	end
+	hitSoundIndex = hitSoundIndex % #sounds + 1
+	local sound = sounds[hitSoundIndex]
+	sound.SoundId = CONFIG.soundId
+	sound.Volume = CONFIG.soundVolume
+	sound.PlaybackSpeed = Juice.pitch()
+	-- Pass 7 round 10: a pooled tick already playing must stop before it restarts from the top.
+	sound:Stop()
+	sound.TimePosition = 0
+	sound:Play()
+end
+
+-- the seam a hit landed on, so the number can read the server's own hit count
+-- PASS 295: the seam comes from `Shared/Seams`, the one finder for every model with a `SeamTier` attribute.
+local Seams = require(Shared:WaitForChild("Seams"))
+
+local function seamNear(at: Vector3)
+	local best, bestDistance = nil, 8
+	for _, entry in ipairs(Seams.all()) do
+		if not entry.spent then
+			local distance = (entry.point - at).Magnitude
+			if distance < bestDistance then
+				best, bestDistance = entry.model, distance
+			end
+		end
+	end
+	return best
+end
+
+local function floatNumber(at: Vector3, points: number, critical: boolean)
+	if not Juice.on("numbers") then
+		return
+	end
+	local made = ensurePool()
+	made.nextNumber = made.nextNumber % #made.numbers + 1
+	local slot = made.numbers[made.nextNumber]
+	local host, label = slot.part, slot.label
+	slot.token += 1
+	local token = slot.token
+	if slot.tween then
+		slot.tween:Cancel()
+		slot.tween = nil
+	end
+	if slot.labelTween then
+		slot.labelTween:Cancel()
+		slot.labelTween = nil
+	end
+	host.CFrame = CFrame.new(at)
+	slot.billboard.Enabled = true
+	label.TextSize = if critical then CONFIG.criticalSize else CONFIG.numberSize
+	label.TextColor3 = if critical then CONFIG.criticalColour else Color3.fromRGB(246, 240, 230)
+	label.TextStrokeTransparency = 0.35
+	label.TextTransparency = 0
+	label.Text = if critical then "CRITICAL " .. tostring(points) else tostring(points)
+	slot.tween = TweenService:Create(host, TweenInfo.new(CONFIG.numberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		CFrame = host.CFrame * CFrame.new(0, CONFIG.numberRise, 0),
+	})
+	slot.tween:Play()
+	slot.labelTween = TweenService:Create(label, TweenInfo.new(CONFIG.numberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+		TextTransparency = 1,
+		TextStrokeTransparency = 1,
+	})
+	slot.labelTween:Play()
+	task.delay(CONFIG.numberSeconds + 0.1, function()
+		-- Pass 10 round 11: a destroyed pooled number host or billboard must not be written by a late timer.
+		if slot.token == token and host and host.Parent then
+			host.CFrame = PARK
+			if slot.billboard and slot.billboard.Parent then
+				slot.billboard.Enabled = false
+			end
+		end
+	end)
+end
+
+-- ---------------------------------------------------------------- the rare banner
+
+local function bannerWidth(): number
+	local camera = workspace.CurrentCamera
+	local screen = camera and camera.ViewportSize.X or 0
+	if type(screen) ~= "number" or screen <= 0 then
+		screen = 320
+	end
+	return math.min(520, math.max(220, screen - 24))
+end
+
+local banner = Instance.new("TextLabel")
+banner.Name = "HG_RareBanner"
+banner.AnchorPoint = Vector2.new(0.5, 0)
+banner.Position = UDim2.new(0.5, 0, 0, 96)
+banner.Size = UDim2.fromOffset(bannerWidth(), 54)
+banner.BackgroundColor3 = Color3.fromRGB(24, 20, 26)
+banner.BackgroundTransparency = 0.12
+banner.BorderSizePixel = 0
+banner.Font = Enum.Font.GothamBlack
+banner.TextSize = 18
+banner.TextTruncate = Enum.TextTruncate.AtEnd
+banner.TextColor3 = CONFIG.criticalColour
+banner.Text = ""
+banner.Visible = false
+banner.Parent = gui
+local bannerCorner = Instance.new("UICorner")
+bannerCorner.CornerRadius = UDim.new(0, 10)
+bannerCorner.Parent = banner
+local bannerCamera = nil
+local bannerCameraConn = nil
+local bannerTween = nil
+
+local function bindBannerCamera()
+	local camera = workspace.CurrentCamera
+	if camera == bannerCamera then
+		return
+	end
+	if bannerCameraConn then
+		bannerCameraConn:Disconnect()
+		bannerCameraConn = nil
+	end
+	bannerCamera = camera
+	if camera then
+		bannerCameraConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			banner.Size = UDim2.fromOffset(bannerWidth(), 54)
+		end)
+	end
+	banner.Size = UDim2.fromOffset(bannerWidth(), 54)
+end
+
+bindBannerCamera()
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindBannerCamera)
+
+-- Pass 4 round 18: one banner at a time, so a second rare drop waits its turn instead of being hidden early.
+local bannerQueue = {}
+local bannerBusy = false
+local bannerToken = 0
+local corePopToken = 0
+local POP_RETRY_LIMIT = 5
+local popAttempts = {}
+-- Pass 10 round 13: one pending retry per drop point so concurrent duplicate drops do not collide.
+local pendingCorePops = {}
+
+clearBanner = function()
+	bannerToken += 1
+	corePopToken += 1
+	if bannerTween then
+		bannerTween:Cancel()
+		bannerTween = nil
+	end
+	banner.Visible = false
+	banner.Text = ""
+	banner.TextTransparency = 1
+	banner.BackgroundTransparency = 1
+	bannerBusy = false
+	table.clear(bannerQueue)
+	table.clear(popAttempts)
+	table.clear(pendingCorePops)
+end
+
+local function showBannerNow(text: string)
+	local token = bannerToken
+	bannerBusy = true
+	banner.Text = text
+	banner.Visible = true
+	banner.TextTransparency = 1
+	banner.BackgroundTransparency = 1
+	if bannerTween then
+		bannerTween:Cancel()
+		bannerTween = nil
+	end
+	bannerTween = TweenService:Create(banner, TweenInfo.new(0.18), { TextTransparency = 0, BackgroundTransparency = 0.12 })
+	bannerTween:Play()
+	task.delay(CONFIG.bannerSeconds, function()
+		if token ~= bannerToken then
+			return
+		end
+		if bannerTween then
+			bannerTween:Cancel()
+			bannerTween = nil
+		end
+		bannerTween = TweenService:Create(banner, TweenInfo.new(0.3), { TextTransparency = 1, BackgroundTransparency = 1 })
+		bannerTween:Play()
+		task.delay(0.35, function()
+			if token ~= bannerToken then
+				return
+			end
+			banner.Visible = false
+			bannerBusy = false
+			local nextText = table.remove(bannerQueue, 1)
+			if nextText then
+				showBannerNow(nextText)
+			end
+		end)
+	end)
+end
+
+local function showBanner(text: string)
+	if bannerBusy then
+		table.insert(bannerQueue, text)
+		return
+	end
+	showBannerNow(text)
+end
+
+-- Pass 169: GemCore parts carry the GemCore CollectionService tag, so the nearby-core lookup walks
+-- only that short list and never the whole workspace tree.
+local taggedCores = {}
+local function rememberCore(inst)
+	if inst and inst:IsA("BasePart") and inst.Name == "GemCore" then
+		taggedCores[inst] = true
+	end
+end
+for _, inst in ipairs(CollectionService:GetTagged("GemCore")) do
+	rememberCore(inst)
+end
+CollectionService:GetInstanceAddedSignal("GemCore"):Connect(rememberCore)
+CollectionService:GetInstanceRemovedSignal("GemCore"):Connect(function(inst)
+	taggedCores[inst] = nil
+end)
+
+local function coreNear(at: Vector3)
+	local best, bestDistance = nil, 6
+	for inst in pairs(taggedCores) do
+		if not inst.Parent then
+			taggedCores[inst] = nil
+		elseif inst.Name == "GemCore" and inst:IsA("BasePart") then
+			local distance = (inst.Position - at).Magnitude
+			if distance < bestDistance then
+				best, bestDistance = inst, distance
+			end
+		end
+	end
+	return best
+end
+
+-- The banner fires from the drop event the place already sends (`CorePop`), and reads the grade the core
+-- already carries. There is no second roll here: no grade is made, only read.
+local function onCorePop(at, _rank)
+	if not Juice.on("banner") then
+		return
+	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	-- Pass 10 round 13: concurrent duplicate drops at the same point share one retry chain.
+	local pendingKey = tostring(at.X) .. "," .. tostring(at.Y) .. "," .. tostring(at.Z)
+	if pendingCorePops[pendingKey] then
+		return
+	end
+	pendingCorePops[pendingKey] = true
+	local token = corePopToken
+	local tries = (popAttempts[token] or 0) + 1
+	popAttempts[token] = tries
+	local core = coreNear(at)
+	if not core then
+		-- Pass 3 round 6: retry a bounded number of frame delays, not one fixed 0.2 s try.
+		if tries >= POP_RETRY_LIMIT then
+			popAttempts[token] = nil
+			pendingCorePops[pendingKey] = nil
+			return
+		end
+		task.delay(0.2, function()
+			if token ~= corePopToken then
+				pendingCorePops[pendingKey] = nil
+				return
+			end
+			local late = coreNear(at)
+			if late or tries < POP_RETRY_LIMIT then
+				pendingCorePops[pendingKey] = nil
+				onCorePop(at, _rank)
+			else
+				pendingCorePops[pendingKey] = nil
+			end
+		end)
+		return
+	end
+	popAttempts[token] = nil
+	pendingCorePops[pendingKey] = nil
+	local grade = core:GetAttribute("Grade")
+	if not Juice.isRare(grade) then
+		return
+	end
+	local name = core:GetAttribute("GradeName")
+	showBanner(string.format("RARE ORE - GRADE %s", tostring(name or grade)))
+end
+
+-- ---------------------------------------------------------------- the hit event
+
+-- Pass 3 round 2: the server sends a second Impact event (breaking = true) for the same break hit.
+-- Keep one set of flash, chips, sound and number for that hit; the break event only upgrades the shake.
+local lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = nil, nil, nil, nil
+-- Pass 9 round 14: remember whether the last impact was the break echo, even after a lag longer than 0.05 s.
+local lastImpactBreaking = nil
+
+local function onImpact(at, _tier, hitColour, breaking)
+	if not CONFIG.enabled then
+		return
+	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	local character = state.character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not character or player.Character ~= character or not humanoid or humanoid.Health <= 0 then
+		return
+	end
+	-- Pass 9 round 12: NaN health is a number but not a living body; ignore the impact.
+	if type(humanoid.Health) == "number" and not (humanoid.Health > 0) then
+		return
+	end
+	-- Pass 6 round 16: a late Impact after the pickaxe is put away must not play hit juice.
+	if not state.tool then
+		return
+	end
+	local now = os.clock()
+	-- Pass 9 round 14: a late break echo for the last normal hit is the same hit, not a second burst of juice.
+	local breakEcho = breaking == true and lastImpactBreaking == false
+		and lastImpactAt == at and lastImpactTier == _tier and lastImpactColour == hitColour
+	local duplicate = lastImpactAt == at and lastImpactTier == _tier and lastImpactColour == hitColour
+		and lastImpactClock ~= nil and (now - lastImpactClock) < 0.05
+	lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = at, _tier, hitColour, now
+	lastImpactBreaking = breaking == true
+	if breakEcho then
+		duplicate = true
+	end
+	if duplicate then
+		if breaking == true then
+			shake(true)
+		end
+		return
+	end
+	if DEBUG then
+		print(string.format("[Juice] event type %s value %s", typeof(at), tostring(at)))
+	end
+	local colour = if typeof(hitColour) == "Color3" then hitColour else profileNow().glow
+	flash(at, colour)
+	local chipsOk, chipsErr = pcall(chips, at, colour)
+	if not chipsOk then
+		print("[Juice] chips failed: " .. tostring(chipsErr))
+	end
+	hitSound()
+	shake(breaking == true)
+	local seam = seamNear(at)
+	if DEBUG then
+		local handle = state.tool and state.tool:FindFirstChild("Handle")
+		local blade = if handle and handle:IsA("BasePart")
+			then handle.CFrame:PointToWorldSpace(Vector3.new(-handle.Size.X * 0.5, 0, 0))
+			else nil
+		print(string.format("[Juice] hit %s at %.2f,%.2f,%.2f | blade %.2f studs from it",
+			if seam then seam.Name else "no seam", at.X, at.Y, at.Z,
+			if blade then (blade - at).Magnitude else -1))
+	end
+			local hits = seam and seam:GetAttribute("MineStr")
+		-- Pass 5 round 17: the equipped pickaxe Tier is the authority for the hit number too.
+		local points = Juice.hitPoints(pickNow(), hits)
+		local dealt = seam and seam:GetAttribute("LastHitPoints")
+		if type(dealt) == "number" and dealt > 0 then
+			points = math.clamp(math.floor(dealt), 1, 2)
+		end
+		floatNumber(at, points, points >= 2)
+end
+
+-- ---------------------------------------------------------------- equip, unequip, death
+
+local function bindTool(tool)
+	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
+		return
+	end
+	state.tool = tool
+	print(string.format("[Juice] %s in hand: hit juice on", tool.Name))
+end
+
+local function releaseTool()
+	state.shakeToken += 1
+	state.tool = nil
+end
+
+local function watchCharacter(character)
+	-- Pass 4 round 14: a delayed CharacterAdded must not bind an old rig after a fast respawn.
+	if player.Character ~= character then
+		return
+	end
+	state.character = character
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		keep(humanoid.Died:Connect(function()
+			releaseTool()
+			state.character = nil
+			disconnectAll()
+			clearLook()
+			print("[Juice] died: every connection closed, hit juice cleared")
+		end))
+	end
+	keep(character.ChildAdded:Connect(function(child)
+		if child:IsA("Tool") then
+			task.defer(function()
+				-- Pass 4 round 9: only a pickaxe Tool can replace the pickaxe juice binding.
+				if child:GetAttribute("ToolId") ~= "pickaxe" then
+					return
+				end
+				if state.tool ~= child then
+					releaseTool()
+					bindTool(child)
+				end
+			end)
+		end
+	end))
+	keep(character.ChildRemoved:Connect(function(child)
+		if child == state.tool then
+			releaseTool()
+			print("[Juice] pickaxe put away: hit juice cleared")
+		end
+	end))
+	for _, child in ipairs(character:GetChildren()) do
+		if child:IsA("Tool") then
+			bindTool(child)
+		end
+	end
+end
+
+local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)
+if remotes then
+	local impact = remotes:WaitForChild("Impact", 20)
+	-- Pass 7 round 16: a non-RemoteEvent child has no OnClientEvent.
+	if impact and impact:IsA("RemoteEvent") then
+		keepRemote(impact.OnClientEvent:Connect(onImpact))
+	end
+	local pop = remotes:WaitForChild("CorePop", 20)
+	if pop and pop:IsA("RemoteEvent") then
+		keepRemote(pop.OnClientEvent:Connect(onCorePop))
+	end
+end
+
+-- Pass 4 round 10: follow a rebuilt MineLifeRemotes folder and rebind Impact and CorePop once.
+local boundJuiceRemotes = remotes
+local function bindJuiceRemotes(folder)
+	-- Pass 6 round 9: a same-named child that is not a Folder must not be bound as the remotes folder.
+	if folder and not folder:IsA("Folder") then
+		return
+	end
+	if not folder or folder == boundJuiceRemotes then
+		return
+	end
+	close(state.remoteConnections)
+	boundJuiceRemotes = folder
+	local impact = folder:WaitForChild("Impact", 20)
+	if impact and impact:IsA("RemoteEvent") then
+		keepRemote(impact.OnClientEvent:Connect(onImpact))
+	end
+	local pop = folder:WaitForChild("CorePop", 20)
+	if pop and pop:IsA("RemoteEvent") then
+		keepRemote(pop.OnClientEvent:Connect(onCorePop))
+	end
+end
+ReplicatedStorage.ChildAdded:Connect(function(child)
+	if child.Name == "MineLifeRemotes" then
+		bindJuiceRemotes(child)
+	end
+end)
+ReplicatedStorage.ChildRemoved:Connect(function(child)
+	if child == boundJuiceRemotes then
+		close(state.remoteConnections)
+		boundJuiceRemotes = nil
+	end
+end)
+
+if player.Character then
+	watchCharacter(player.Character)
+end
+player.CharacterAdded:Connect(function(character)
+	releaseTool()
+	clearLook()
+	disconnectAll()
+	task.wait(0.6)
+	if player.Character ~= character then
+		return
+	end
+	watchCharacter(character)
+end)
+
+-- the two remote connections are the player's, not the character's: they close when the player leaves
+Players.PlayerRemoving:Connect(function(leaving)
+	if leaving == player then
+		close(state.remoteConnections)
+	end
+end)
+
+print(string.format("[Juice] ready: %s, hit juice only, %d tier profiles",
+	if CONFIG.enabled then "on" else "off", #Juice.ORDER))
+
+return "PickaxeJuiceClient ready"

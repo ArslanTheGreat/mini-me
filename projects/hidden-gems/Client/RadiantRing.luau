@@ -51,8 +51,6 @@ local function stop()
 			state.folder:Destroy()
 		end)
 	end
-	player:SetAttribute("HG_DawnRingSeconds", 0)
-	player:SetAttribute("HG_DawnRingParts", 0)
 	player:SetAttribute("HG_DawnRingActive", false)
 end
 

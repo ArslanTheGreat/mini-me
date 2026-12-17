@@ -7,20 +7,12 @@ local FloorPatch = {}
 
 local slate = Color3.fromRGB(74, 70, 66)
 
-local function floorParams(): RaycastParams
-	local params = RaycastParams.new()
-	params.RespectCanCollide = true
-	return params
-end
-
-local FLOOR_RAY = floorParams()
-
 local function slab(cf, parent)
 	local p = Instance.new("Part")
 	p.Name = "Patch floor"
 	p.Anchored = true
 	p.CanCollide = true
-	p.CanQuery = true
+	p.CanQuery = false
 	p.CanTouch = false
 	p.Size = Vector3.new(10, 1, 10)
 	p.CFrame = cf
@@ -32,7 +24,7 @@ end
 
 -- true when there is solid ground within `reach` under this point
 local function hasGround(at: Vector3, reach: number): boolean
-	local hit = workspace:Raycast(at + Vector3.new(0, 8, 0), Vector3.new(0, -(8 + reach), 0), FLOOR_RAY)
+	local hit = workspace:Raycast(at + Vector3.new(0, 8, 0), Vector3.new(0, -(8 + reach), 0))
 	return hit ~= nil
 end
 
@@ -53,12 +45,7 @@ local function line(from: Vector3, to: Vector3, folder, made: { number })
 	end
 end
 
-local started = false
-
 function FloorPatch.start()
-	if started then
-		return
-	end
 	local old = workspace:FindFirstChild("HG_FloorPatch")
 	if old then
 		old:Destroy()
@@ -74,27 +61,14 @@ function FloorPatch.start()
 	end
 
 	-- 2. the vault walk route: from the landing to every vault plinth
-	-- Pass 17 walk-around: the old landing (4376, -113, 1135) sat in the pocket behind the east pack
-	-- stones (x 4372.7..4375.3, z 1135.3..1138.7) and the east wall, so a rescued player could not walk
-	-- out to the arena. The landing is now on the clear vault floor at the stair foot, 6 studs west of the
-	-- narrow prop at (4360, 1119) so the straight walk north to the arena is clear.
-	local landing = Vector3.new(4354, -113, 1112)
+	local landing = Vector3.new(4376, -113, 1135)
 	patch(landing, folder, made)
 	local spots = {}
 	local ok, Cards = pcall(function()
 		return require(script.Parent:WaitForChild("GirlCards"))
 	end)
-	local found = {}
-	if ok and type(Cards) == "table" and type(Cards.finds) == "function" then
-		local okFinds, listed = pcall(Cards.finds)
-		if okFinds and type(listed) == "table" then
-			found = listed
-		end
-	end
-	for _, f in ipairs(found) do
-		if type(f) == "table" and typeof(f.pos) == "Vector3"
-			and f.pos.X == f.pos.X and f.pos.Y == f.pos.Y and f.pos.Z == f.pos.Z
-			and math.abs(f.pos.X) ~= math.huge and math.abs(f.pos.Y) ~= math.huge and math.abs(f.pos.Z) ~= math.huge then
+	if ok and Cards then
+		for _, f in ipairs(Cards.finds()) do
 			if f.pos.Y < -60 and f.pos.Z > 1000 then
 				table.insert(spots, f.pos)
 			end
@@ -109,7 +83,6 @@ function FloorPatch.start()
 	end
 
 	print(string.format("[Patch] %d floor slabs added, %d vault plinths on the route", made[1], #spots))
-	started = true
 end
 
 return FloorPatch

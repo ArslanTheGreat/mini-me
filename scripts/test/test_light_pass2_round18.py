@@ -37,6 +37,7 @@ print("PASS moodlight rerun")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MoodLightRerunTest(unittest.TestCase):
     def test_scan_and_refresh_exist(self) -> None:
         src = h.text(MOOD)

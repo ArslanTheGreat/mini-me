@@ -124,6 +124,7 @@ class TravelDoorsTest(unittest.TestCase):
             self.assertNotIn(word, self.src, word)
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class PortalRiftTest(unittest.TestCase):
     """Pass 134: the doorway is a portal. One rig, one colour per place, one step of brightness."""
 

@@ -176,3 +176,11 @@ The exact v794 movement scripts from saved BETA place `102583151469622` v794 are
 `baseline/movement-v794`, `scripts/baseline.py` and the pinned movement tests/docs now record v794 values.
 All non-movement work from other owners (NPC pass 1, lighting pass 2, pickaxe pass 16, map passes,
 Dream-keeper phone UI) stays intact. TEST ONLY; no publish and no further save.
+
+
+### Master's final call, 2026-12-17 - complete v794 restore
+
+Master ordered a complete restore of saved BETA v794 as the new baseline with no audit gate. Every BETA
+repository script is restored to v794 (movement, pickaxe, mining, NPC, lighting, HUD, map and UI); the 3
+files added after v794 were removed from BETA src; map copies are synced except HL/LM-specific and Boofy
+files. GitHub history keeps the old commits. TEST ONLY; no publish, no further save.

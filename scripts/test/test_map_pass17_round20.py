@@ -14,6 +14,7 @@ def text(path: pathlib.Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass17Round20(unittest.TestCase):
     def setUp(self) -> None:
         self.beta = text(BETA)

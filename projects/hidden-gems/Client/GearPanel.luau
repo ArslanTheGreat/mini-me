@@ -14,22 +14,13 @@ local playerGui = player:WaitForChild("PlayerGui")
 local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 local function findWait(parent: Instance, name: string)
 	local found = parent:FindFirstChild(name)
-	local tries = 0
-	while not found and tries < 30 do
+	while not found do
 		task.wait(0.5)
-		tries += 1
 		found = parent:FindFirstChild(name)
-	end
-	if not found then
-		warn("[GearPanel] missing " .. name)
-		return nil
 	end
 	return found
 end
 local remotes = findWait(ReplicatedStorage, "GearRemotes")
-if not remotes then
-	return "GearPanel: no GearRemotes"
-end
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "GearGui"
@@ -81,7 +72,7 @@ local panel = Instance.new("Frame")
 panel.Name = "GearPanel"
 panel.AnchorPoint = Vector2.new(1, 0.5)
 panel.Position = UDim2.new(1, -rightOffset(), 0.52, 0)
-panel.Size = UDim2.fromOffset(panelWidth(), 456)
+panel.Size = UDim2.fromOffset(panelWidth(), 410)
 panel.BackgroundColor3 = Color3.fromRGB(20, 18, 30)
 panel.BackgroundTransparency = 0.04
 panel.Visible = false
@@ -103,10 +94,10 @@ tabRow.BackgroundTransparency = 1
 tabRow.Position = UDim2.fromOffset(12, 38)
 	tabRow.Size = UDim2.fromOffset(innerWidth(), 44)
 tabRow.Parent = panel
-local tabLayout = Instance.new("UIListLayout")
-tabLayout.FillDirection = Enum.FillDirection.Horizontal
-tabLayout.Padding = UDim.new(0, 6)
-tabLayout.Parent = tabRow
+local layout = Instance.new("UIListLayout")
+layout.FillDirection = Enum.FillDirection.Horizontal
+layout.Padding = UDim.new(0, 6)
+layout.Parent = tabRow
 
 local function makeTab(girl)
 	local b = Instance.new("TextButton")
@@ -177,17 +168,14 @@ end
 
 local status = text(panel, "", 13, Color3.fromRGB(255, 214, 120), Enum.Font.GothamMedium)
 status.Position = UDim2.fromOffset(14, 330)
--- Pass 4 round 20: a taller status box holds three wrapped lines at 320 px, above the moved button row.
-status.Size = UDim2.fromOffset(panelWidth() - 28, 54)
+status.Size = UDim2.fromOffset(panelWidth() - 28, 18)
 status.TextWrapped = true
-status.TextTruncate = Enum.TextTruncate.AtEnd
-status.TextYAlignment = Enum.TextYAlignment.Top
 
 local function makeButton(value, slot, color)
 	local width = math.floor((innerWidth() - 6) / 2)
 	local b = Instance.new("TextButton")
 	b.Size = UDim2.fromOffset(width, 44)
-	b.Position = UDim2.fromOffset(12 + slot * (width + 6), 392)
+	b.Position = UDim2.fromOffset(12 + slot * (width + 6), 354)
 	b.BackgroundColor3 = color
 	b.Text = value
 	b.Font = Enum.Font.GothamBlack
@@ -206,7 +194,7 @@ local takeOff = makeButton("TAKE ALL OFF", 1, Color3.fromRGB(90, 84, 104))
 local function layout()
 	local w = panelWidth()
 	local inner = w - 24
-	panel.Size = UDim2.fromOffset(w, 456)
+	panel.Size = UDim2.fromOffset(w, 410)
 	panel.Position = UDim2.new(1, -rightOffset(), 0.52, 0)
 	-- The 100 px close button sits 6 px inside the right edge; keep a 6 px gap so the header never runs under it.
 	header.Size = UDim2.fromOffset(math.max(80, w - 126), 26)
@@ -222,12 +210,12 @@ local function layout()
 		end
 	end
 	status.Position = UDim2.fromOffset(14, 330)
-	status.Size = UDim2.fromOffset(w - 28, 54)
+	status.Size = UDim2.fromOffset(w - 28, 18)
 	local bw = math.floor((inner - 6) / 2)
 	fitBest.Size = UDim2.fromOffset(bw, 44)
-	fitBest.Position = UDim2.fromOffset(12, 392)
+	fitBest.Position = UDim2.fromOffset(12, 354)
 	takeOff.Size = UDim2.fromOffset(bw, 44)
-	takeOff.Position = UDim2.fromOffset(12 + bw + 6, 392)
+	takeOff.Position = UDim2.fromOffset(12 + bw + 6, 354)
 end
 local boundCamera = nil
 local hasBound = false
@@ -265,38 +253,13 @@ local function liveGirl()
 	return nil
 end
 
--- Pass 5 round 3: one gear action at a time, so a fast double-tap never sends two remote calls
--- from the same stale state and a late reply cannot overwrite a newer one.
-local actionBusy = false
-local actionRevision = 0
-local function beginAction()
-	if actionBusy then
-		return nil
-	end
-	actionBusy = true
-	actionRevision += 1
-	return actionRevision
-end
-local function finishAction(token)
-	if token == actionRevision then
-		actionBusy = false
-	end
-end
-
 local function applyState(s)
-	if type(s) ~= "table" or type(s.girls) ~= "table" then
+	if type(s) ~= "table" or not s.girls then
 		return
 	end
-	local girls = {}
-	for _, girl in ipairs(s.girls) do
-		if type(girl) == "table" and girl.id ~= nil then
-			table.insert(girls, girl)
-		end
-	end
-	s.girls = girls
 	state = s
 	-- the tabs match the girls the server sent
-	for _, girl in ipairs(girls) do
+	for _, girl in ipairs(s.girls) do
 		if not tabs[girl.id] then
 			makeTab(girl)
 		end
@@ -305,7 +268,7 @@ local function applyState(s)
 		tab.BackgroundColor3 = if chosen then Color3.fromRGB(120, 70, 200) else Color3.fromRGB(44, 40, 58)
 		if not tab:GetAttribute("Wired") then
 			tab:SetAttribute("Wired", true)
-			tab.Activated:Connect(function()
+			tab.MouseButton1Click:Connect(function()
 				activeGirl = girl.id
 				if api.refresh then
 					api.refresh()
@@ -314,7 +277,7 @@ local function applyState(s)
 		end
 	end
 	local girl = nil
-	for _, g in ipairs(girls) do
+	for _, g in ipairs(s.girls) do
 		if g.id == activeGirl then
 			girl = g
 		end
@@ -328,21 +291,15 @@ local function applyState(s)
 		if not row then
 			local accent = data and data.colour or Color3.fromRGB(70, 68, 80)
 			row = makeRow(i, data and string.upper(data.part) or "SOCKET", accent)
-			row.button.Activated:Connect(function()
+			row.button.MouseButton1Click:Connect(function()
 				local socket = (rowFor(liveGirl(), i) or {}).id
 				if not socket then
 					return
 				end
-				local token = beginAction()
-				if not token then
-					return
-				end
-				local girlId = activeGirl
 				local ok, fresh = pcall(function()
-					return remotes.Equip:InvokeServer(girlId, socket)
+					return remotes.Equip:InvokeServer(activeGirl, socket)
 				end)
-				finishAction(token)
-				if ok and fresh and token == actionRevision then
+				if ok then
 					applyState(fresh)
 					status.Text = tostring(fresh.line or "")
 				end
@@ -358,12 +315,6 @@ local function applyState(s)
 			else
 				row.stat.Text = string.format("%d carried", data.carried or 0)
 			end
-		else
-			row.part.Text = "SOCKET"
-			row.grade.Text = "--"
-			row.chip.BackgroundColor3 = Color3.fromRGB(70, 68, 80)
-			row.item.Text = "empty"
-			row.stat.Text = ""
 		end
 	end
 	status.Text = string.format("%s  |  health %d  |  charge %d  |  tool +%d a hit", girl.name, girl.health, girl.charge,
@@ -371,9 +322,6 @@ local function applyState(s)
 end
 
 local function refresh()
-	if actionBusy then
-		return
-	end
 	local ok, s = pcall(function()
 		return remotes.State:InvokeServer()
 	end)
@@ -383,59 +331,34 @@ local function refresh()
 end
 api.refresh = refresh
 
-fitBest.Activated:Connect(function()
-	local token = beginAction()
-	if not token then
-		return
-	end
-	local girlId = activeGirl
+fitBest.MouseButton1Click:Connect(function()
 	local ok, fresh = pcall(function()
-		return remotes.Best:InvokeServer(girlId)
+		return remotes.Best:InvokeServer(activeGirl)
 	end)
-	finishAction(token)
-	if ok and fresh and token == actionRevision then
+	if ok then
 		applyState(fresh)
-		status.Text = string.format("%s: %s", string.upper(girlId), tostring(fresh.line or ""))
+		status.Text = string.format("%s: %s", string.upper(activeGirl), tostring(fresh.line or ""))
 	end
 end)
 
-takeOff.Activated:Connect(function()
-	local token = beginAction()
-	if not token then
-		return
-	end
-	local girlId = activeGirl
+takeOff.MouseButton1Click:Connect(function()
 	local ok, fresh = pcall(function()
-		return remotes.Clear:InvokeServer(girlId)
+		return remotes.Clear:InvokeServer(activeGirl)
 	end)
-	finishAction(token)
-	if ok and fresh and token == actionRevision then
+	if ok then
 		applyState(fresh)
-		status.Text = string.format("%s: every item off", string.upper(girlId))
+		status.Text = string.format("%s: every item off", string.upper(activeGirl))
 	end
 end)
 
-close.Activated:Connect(function()
+close.MouseButton1Click:Connect(function()
 	panel.Visible = false
 end)
 
 -- opened from the girl card, or with K (G belongs to QualityClient)
-local openEvent = ReplicatedStorage:FindFirstChild("GearOpen")
-if not (openEvent and openEvent:IsA("BindableEvent")) then
-	openEvent = Instance.new("BindableEvent")
-	openEvent.Name = "GearOpen"
-	openEvent.Parent = ReplicatedStorage
-end
-local deepOpenEvent = ReplicatedStorage:FindFirstChild("DeepWellOpen")
-if not (deepOpenEvent and deepOpenEvent:IsA("BindableEvent")) then
-	deepOpenEvent = Instance.new("BindableEvent")
-	deepOpenEvent.Name = "DeepWellOpen"
-	deepOpenEvent.Parent = ReplicatedStorage
-end
--- Pass 4 round 16: opening the Deep Well closes the gear panel before it shows.
-deepOpenEvent.Event:Connect(function()
-	panel.Visible = false
-end)
+local openEvent = Instance.new("BindableEvent")
+openEvent.Name = "GearOpen"
+openEvent.Parent = ReplicatedStorage
 openEvent.Event:Connect(function(girlId)
 	if girlId then
 		activeGirl = tostring(girlId)
@@ -456,8 +379,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		if panel.Visible then
 			panel.Visible = false
 		else
-			-- Pass 4 round 16: the same open path closes the Deep Well through GearOpen.
-			openEvent:Fire(activeGirl)
+			refresh()
+			panel.Visible = true
 		end
 	end
 	if input.KeyCode == Enum.KeyCode.Escape and panel.Visible then

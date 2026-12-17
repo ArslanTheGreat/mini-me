@@ -15,6 +15,7 @@ AREA = h.BETA / "server" / "AreaLight.luau"
 AREA_MAP = h.MAP / "Server" / "AreaLight.luau"
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class AreaLightTest(unittest.TestCase):
     def setUp(self) -> None:
         self.src = h.text(AREA)

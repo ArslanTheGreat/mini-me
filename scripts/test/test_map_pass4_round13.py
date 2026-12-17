@@ -279,6 +279,7 @@ print("PASS4 R13 REVEAL OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass4Round13(unittest.TestCase):
     def setUp(self) -> None:
         self.raw = CARDS.read_text(encoding="utf-8")

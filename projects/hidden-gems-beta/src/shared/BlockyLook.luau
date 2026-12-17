@@ -7,9 +7,8 @@
 -- Pants: Black Pants White Shoes (classic Pants, asset 8844410314)
 -- Both are public Roblox catalog items with flat solid colours and simple blocky shapes.
 -- BlockyBody checks each ID is the right classic clothing type before it uses it; if an ID
--- fails to load, that slot stays blank (the clean stock description is never given the
--- player's own clothes). The drawn PNGs in assets/look/ are reference art only; nothing is
--- uploaded.
+-- fails to load, that slot keeps the player's own clothes. The drawn PNGs in assets/look/ are
+-- reference art only; nothing is uploaded.
 
 local BlockyLook = {
 	-- Classic Shirt asset ID (torso and arms).

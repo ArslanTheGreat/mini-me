@@ -89,12 +89,12 @@ local Cfg = {
 	portal = {
 		blades = 2,
 		nearStuds = 12,
-		rimFar = 0.6,
-		rimNear = 1.5, -- one step, x2.5
-		floorFar = 0.4,
-		floorNear = 1.2, -- one step, x3
+		rimFar = 1.2,
+		rimNear = 3.0, -- one step, x2.5
+		floorFar = 0.6,
+		floorNear = 1.8, -- one step, x3
 		rimRange = 22,
-		floorRange = 20, -- the spill reads about 8 studs out: 1.2 x (1 - 8/20) = 0.72
+		floorRange = 20, -- the spill reads about 8 studs out: 1.8 x (1 - 8/20) = 1.08
 		turnDeg = 18, -- degrees a band turns each second: 36.0 in 2 s
 		humFar = 0.03,
 		humNear = 0.22,
@@ -112,7 +112,7 @@ local Cfg = {
 
 	prompt = {
 		action = "Travel",
-		distance = 6,
+		distance = 12,
 		hold = 0,
 	},
 
@@ -123,8 +123,6 @@ local Cfg = {
 	settleDelay = 6,
 
 	message = "This route is not open yet.",
-	noSaveMessage = "This door cannot save your progress here yet. Use a door in Wellmouth.",
-	saveFailedMessage = "Your progress could not be saved, so the door stayed shut. Try again.",
 
 	folder = "HG_TravelDoors",
 }
@@ -135,8 +133,6 @@ local tokens = {}
 
 -- One fixed slot per rift. The one loop below reads this table; nothing here is made after the build.
 local rifts = {}
-local watchersBound = false
-local arrivalBound = false
 
 -- ---------------------------------------------------------------- the build
 local function _corral(parent: Instance, name: string, size: Vector3, at: Vector3, colour: Color3, material: Enum.Material)
@@ -161,8 +157,6 @@ local function groundAt(x: number, z: number, fallback: number, ignore: Instance
 		table.insert(skip, ignore)
 	end
 	ray.FilterDescendantsInstances = skip
-	ray.RespectCanCollide = true
-	ray.IgnoreWater = true
 	local hit = workspace:Raycast(Vector3.new(x, fallback + 40, z), Vector3.new(0, -80, 0), ray)
 	if hit then
 		return hit.Position.Y
@@ -271,12 +265,12 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	-- one colour apart.
 	local lead = Cfg.byPlace[Places[door.key]]
 	local colour = (lead and lead.colour) or Cfg.code.gem
-	local bright = colour:Lerp(Color3.fromRGB(255, 255, 255), 0.12)
+	local bright = colour:Lerp(Color3.fromRGB(255, 255, 255), 0.35)
 
 	-- the oval: one ellipsoid filling the opening. No collider, so the 8.00 clear height stays clear.
 	local rift = piece(model, "Rift", Vector3.new(openingW, openingH, 1.2), at(0, openingY, 0), colour, Enum.Material.Neon)
 	rift.Shape = Enum.PartType.Ball
-	rift.Transparency = 0.50
+	rift.Transparency = 0.35
 	rift.CanCollide = false
 	rift.CanQuery = false
 	rift.CanTouch = false
@@ -443,7 +437,7 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 		lamp = Instance.new("PointLight")
 		lamp.Parent = gem
 	end
-	lamp.Brightness = 1.0
+	lamp.Brightness = 1.4
 	lamp.Range = 20
 	lamp.Color = Cfg.code.gem
 	lamp.Shadows = false
@@ -496,18 +490,12 @@ local function joinSource(player: Player): (number, string)
 	local tele = data.TeleportData
 	if type(tele) == "table" then
 		from = tonumber(tele.from) or 0
-		if from ~= from or from == math.huge or from == -math.huge then
-			from = 0
-		end
 		if type(tele.door) == "string" then
 			doorKey = tele.door
 		end
 	end
 	if from == 0 then
 		from = tonumber(data.SourcePlaceId) or 0
-		if from ~= from or from == math.huge or from == -math.huge then
-			from = 0
-		end
 	end
 	return from, doorKey
 end
@@ -592,7 +580,7 @@ local function nextToken(player: Player): number
 	return tokens[player]
 end
 
-local function finish(player: Player, door, reason: string, token: number?, text: string?)
+local function finish(player: Player, door, reason: string, token: number?)
 	if token and tokens[player] ~= token then
 		return
 	end
@@ -600,7 +588,7 @@ local function finish(player: Player, door, reason: string, token: number?, text
 	player:SetAttribute("BETA_TravelState", "refused")
 	player:SetAttribute("BETA_TravelLast", reason)
 	print(string.format("[TravelDoors] REFUSED %s -> %s (%d): %s", player.Name, door.name, Places[door.key], reason))
-	say(player, text or Cfg.message)
+	say(player, Cfg.message)
 end
 
 local attempt
@@ -668,21 +656,14 @@ local function travel(player: Player, door)
 	player:SetAttribute("BETA_TravelState", "trying")
 
 	-- Save first, then jump. The docs discard all local data at the teleport, so the profile must be written
-	-- before the call. Pass 5 round 14: when this place has no Save module, refuse the trip instead of
-	-- silently skipping the write and losing progress on the way through the door.
-	if not Save then
-		finish(player, door, "no Save module in this place, so the pre-travel save cannot run", nil, Cfg.noSaveMessage)
-		return
-	end
-	local ok, saved = pcall(function()
-		return Save.save(player)
-	end)
-	print(string.format("[TravelDoors] save before travel for %s: ok=%s saved=%s", player.Name, tostring(ok), tostring(saved)))
-	-- Pass 7 round 3: a failed or refused pre-travel save refuses the jump instead of risking lost progress.
-	if not ok or saved == false then
-		local why = if not ok then "pre-travel save failed: " .. tostring(saved) else "pre-travel save returned false"
-		finish(player, door, why, nil, Cfg.saveFailedMessage)
-		return
+	-- before the call. Studio may have no DataStore; the save result is logged either way.
+	if Save then
+		local ok, saved = pcall(function()
+			return Save.save(player)
+		end)
+		print(string.format("[TravelDoors] save before travel for %s: ok=%s saved=%s", player.Name, tostring(ok), tostring(saved)))
+	else
+		print(string.format("[TravelDoors] no Save module in place %d, nothing to write for %s", game.PlaceId, player.Name))
 	end
 
 	attempt(player, door, 1, nil)
@@ -761,12 +742,6 @@ function Doors.start()
 	end
 	holder:SetAttribute("TravelMessage", Cfg.message)
 
-	-- Pass 5 round 13: the rift slots are module-global, so a second start must clear them before the
-	-- door loop adds this start's entries; otherwise old lights and blades stay in the portal loop twice.
-	for i = #rifts, 1, -1 do
-		rifts[i] = nil
-	end
-
 	local built = 0
 	local adopted = 0
 	for index, door in ipairs(layout.doors) do
@@ -797,38 +772,32 @@ function Doors.start()
 							tonumber(model:GetAttribute("ClearHeight")) or 0))
 	end
 
-	-- Pass 6 round 1: a second Doors.start must not connect a second set of watchers; duplicate
-	-- TeleportInitFailed and PlayerAdded handlers would retry and place arrivals twice.
-	if not watchersBound then
-		watchersBound = true
-		-- The docs: TeleportInitFailed fires on the server and the client when a request fails and the player does
-		-- not leave. It hands back options made to retry the same destination.
-		TeleportService.TeleportInitFailed:Connect(function(player, result, message, placeId, options)
-			local text = string.format("result=%s placeId=%s message=%s", tostring(result), tostring(placeId), tostring(message))
-			print("[TravelDoors] TeleportInitFailed on the server: " .. player.Name .. " " .. text)
-			player:SetAttribute("BETA_TravelLast", text)
-			local door = busy[player]
-			if options and door then
-				local token = nextToken(player)
-				player:SetAttribute("BETA_TravelState", "trying")
-				local wait = if result == Enum.TeleportResult.Flooded then Cfg.floodDelay else Cfg.retryDelay
-				task.delay(wait, function()
-					if player.Parent == Players and busy[player] == door and tokens[player] == token then
-						attempt(player, door, 2, options, token)
-					end
-				end)
-			end
-		end)
+	-- The docs: TeleportInitFailed fires on the server and the client when a request fails and the player does
+	-- not leave. It hands back options made to retry the same destination.
+	TeleportService.TeleportInitFailed:Connect(function(player, result, message, placeId, options)
+		local text = string.format("result=%s placeId=%s message=%s", tostring(result), tostring(placeId), tostring(message))
+		print("[TravelDoors] TeleportInitFailed on the server: " .. player.Name .. " " .. text)
+		player:SetAttribute("BETA_TravelLast", text)
+		local door = busy[player]
+		if options and door then
+			local token = nextToken(player)
+			player:SetAttribute("BETA_TravelState", "trying")
+			local wait = if result == Enum.TeleportResult.Flooded then Cfg.floodDelay else Cfg.retryDelay
+			task.delay(wait, function()
+				if player.Parent == Players and busy[player] == door and tokens[player] == token then
+					attempt(player, door, 2, options, token)
+				end
+			end)
+		end
+	end)
 
-		Players.PlayerRemoving:Connect(function(player)
-			lastTry[player] = nil
-			busy[player] = nil
-			tokens[player] = nil
-		end)
-	end
+	Players.PlayerRemoving:Connect(function(player)
+		lastTry[player] = nil
+		busy[player] = nil
+		tokens[player] = nil
+	end)
 
-	if layout.arrival and not arrivalBound then
-		arrivalBound = true
+	if layout.arrival then
 		for _, player in ipairs(Players:GetPlayers()) do
 			watchArrival(player, layout)
 		end
@@ -837,7 +806,6 @@ function Doors.start()
 		end)
 	end
 
-	holder:SetAttribute("RiftCount", #rifts)
 	startPortalLoop(holder)
 	print(string.format("[TravelDoors] place %d: %d built, %d adopted, %d standing",
 		game.PlaceId, built, adopted, #holder:GetChildren()))

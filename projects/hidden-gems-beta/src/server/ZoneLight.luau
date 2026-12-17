@@ -26,7 +26,6 @@ local ZoneLight = {}
 ZoneLight.DARK_ATTRIBUTE = "HG_DarkZone"
 ZoneLight.AREA_ATTRIBUTE = "HG_CaveArea"
 ZoneLight.STEP_SECONDS = 0.25
-ZoneLight.refresh = nil
 
 local areas = {}
 local applied = nil
@@ -41,6 +40,7 @@ function ZoneLight.start(DayCycle)
 	if workspace:GetAttribute("HG_ZoneLight") then
 		return
 	end
+	workspace:SetAttribute("HG_ZoneLight", true)
 	areas = CaveLight.measure()
 	-- The boxes are published, so the client paints from the same geometry the server measures. One
 	-- measurement, one rule, no drift between the two sides.
@@ -63,12 +63,18 @@ function ZoneLight.start(DayCycle)
 		#names, table.concat(names, ", ")))
 	print("[ZoneLight] " .. CaveLight.table():gsub("\n", "\n[ZoneLight] "))
 
-	local function syncZones()
+	local accrued = 0
+	RunService.Heartbeat:Connect(function(dt)
+		accrued += dt
+		if accrued < ZoneLight.STEP_SECONDS then
+			return
+		end
+		accrued = 0
 		local here = nil
 		for _, player in ipairs(Players:GetPlayers()) do
 			local ch = player.Character
 			local root = ch and ch:FindFirstChild("HumanoidRootPart")
-			local area = root and root:IsA("BasePart") and zoneOf(root.Position) or nil
+			local area = root and zoneOf((root :: BasePart).Position) or nil
 			if player:GetAttribute(ZoneLight.AREA_ATTRIBUTE) ~= area then
 				player:SetAttribute(ZoneLight.AREA_ATTRIBUTE, area)
 			end
@@ -86,42 +92,13 @@ function ZoneLight.start(DayCycle)
 			applied = nil
 			workspace:SetAttribute(ZoneLight.DARK_ATTRIBUTE, nil)
 			print("[ZoneLight] the last player left the workings; the surface clock takes the light back")
-			if DayCycle then
-				pcall(function()
-					DayCycle.apply(DayCycle.hour(), true)
-				end)
-			end
+							if DayCycle then
+					pcall(function()
+						DayCycle.apply(DayCycle.hour(), true)
+					end)
+				end
 		end
-	end
-
-	-- A client asks for this the moment its own fade starts, so the surface clock is held before
-	-- DayCycle's next tick even after a straight teleport from the surface into a cave.
-	ZoneLight.refresh = syncZones
-	local sync = ReplicatedStorage:FindFirstChild("HG_CaveSync")
-	if not sync then
-		sync = Instance.new("RemoteEvent")
-		sync.Name = "HG_CaveSync"
-		sync.Parent = ReplicatedStorage
-	end
-	if sync:IsA("RemoteEvent") then
-		sync.OnServerEvent:Connect(function()
-			syncZones()
-		end)
-	end
-	syncZones()
-
-	local accrued = 0
-	RunService.Heartbeat:Connect(function(dt)
-		accrued += dt
-		if accrued < ZoneLight.STEP_SECONDS then
-			return
-		end
-		accrued = 0
-		syncZones()
 	end)
-	-- Pass 11 round 2: the guard is set last, after measure and wiring succeed, so a throw
-	-- leaves the module retryable instead of stuck with no boxes, no sync and no loop.
-	workspace:SetAttribute("HG_ZoneLight", true)
 end
 
 function ZoneLight.report(): string

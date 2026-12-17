@@ -7,11 +7,7 @@
 
 local RunService = game:GetService("RunService")
 
--- Pass 6 round 11: read the live camera each tick, so a late or replaced camera moves culling
--- from the origin to the player's real view.
-local function liveCamera()
-	return workspace.CurrentCamera
-end
+local camera = workspace.CurrentCamera
 
 local FX = workspace:FindFirstChild("WorldFX")
 if not FX then
@@ -92,9 +88,9 @@ local function isPlantModel(m: Instance): boolean
 end
 
 local function addWashSurface(d: BasePart)
-	local quad = part(wash, "Wash", Vector3.new(d.Size.X * 0.92, 0.12, d.Size.Z * 0.92), d.CFrame + Vector3.new(0, d.Size.Y / 2 + 0.12, 0), Color3.fromRGB(130, 155, 170), Enum.Material.Glass, { Transparency = 0.8 })
+	local quad = part(wash, "Wash", Vector3.new(d.Size.X * 0.92, 0.12, d.Size.Z * 0.92), d.CFrame + Vector3.new(0, d.Size.Y / 2 + 0.12, 0), Color3.fromRGB(198, 232, 246), Enum.Material.Glass, { Transparency = 0.7 })
 	table.insert(washQuads, { p = quad, base = quad.CFrame, phase = RNG:NextNumber(), source = d })
-	local line = part(wash, "WashLine", Vector3.new(d.Size.X * 0.94, 0.35, 1.2), d.CFrame * CFrame.new(0, d.Size.Y / 2 + 0.3, d.Size.Z / 2 - 0.6), Color3.fromRGB(130, 155, 170), Enum.Material.Neon, { Transparency = 0.65 })
+	local line = part(wash, "WashLine", Vector3.new(d.Size.X * 0.94, 0.35, 1.2), d.CFrame * CFrame.new(0, d.Size.Y / 2 + 0.3, d.Size.Z / 2 - 0.6), Color3.fromRGB(236, 250, 255), Enum.Material.Neon, { Transparency = 0.45 })
 	table.insert(washLines, { p = line, base = line.CFrame, phase = RNG:NextNumber(), source = d })
 end
 
@@ -105,7 +101,7 @@ local function consider(d: Instance)
 			if n == "Lantern" or n:find("Window light") or n:find("WindowLight") then
 				forged[d] = true
 				local light = d:FindFirstChildOfClass("PointLight")
-				table.insert(lanterns, { p = d, light = light, base = if light then math.min(light.Brightness, 1.5) else 0, phase = RNG:NextNumber() * 6.28 })
+				table.insert(lanterns, { p = d, light = light, base = if light then light.Brightness else 0, phase = RNG:NextNumber() * 6.28 })
 			elseif n:find("Crystal") then
 				forged[d] = true
 				table.insert(crystals, { p = d, phase = RNG:NextNumber() * 6.28, light = d:FindFirstChildOfClass("PointLight") })
@@ -123,8 +119,8 @@ local function consider(d: Instance)
 				forge = d
 				local light = Instance.new("PointLight")
 				light.Name = "ForgeGlow"
-				light.Range = 36
-				light.Brightness = 1.2
+				light.Range = 42
+				light.Brightness = 3
 				light.Color = Color3.fromRGB(255, 146, 62)
 				light.Shadows = false
 				light.Parent = d
@@ -224,7 +220,7 @@ local function buildFalls()
 			"Streak",
 			Vector3.new(rng(0.6, 1.8), rng(14, 26), 0.25),
 			CFrame.new(face.centre.X + rng(-face.width / 2, face.width / 2), face.centre.Y, face.z),
-			Color3.fromRGB(130, 155, 170),
+			Color3.fromRGB(226, 244, 255),
 			Enum.Material.Glass,
 			{ Transparency = rng(0.42, 0.68) }
 		)
@@ -237,7 +233,7 @@ local function buildFalls()
 	foam.Name = "Foam"
 	foam.Parent = water
 	for i = 1, 3 do
-		local band = part(foam, "FoamBand", Vector3.new(face.width * rng(0.45, 0.7), rng(0.9, 1.6), 0.3), CFrame.new(face.centre.X, face.top, face.z + 0.2), Color3.fromRGB(130, 155, 170), Enum.Material.Neon, { Transparency = 0.55 })
+		local band = part(foam, "FoamBand", Vector3.new(face.width * rng(0.45, 0.7), rng(0.9, 1.6), 0.3), CFrame.new(face.centre.X, face.top, face.z + 0.2), Color3.fromRGB(238, 248, 255), Enum.Material.Neon, { Transparency = 0.3 })
 		band:SetAttribute("Phase", (i - 1) / 3)
 	end
 
@@ -249,13 +245,13 @@ local function buildFalls()
 	splash.Name = "Splash"
 	splash.Parent = water
 	for i = 1, 2 do
-		local ring = part(splash, "SplashRing", Vector3.new(8, 8, 0.4), CFrame.new(face.centre.X, face.bottom - 1, face.z + i * 2) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(130, 155, 170), Enum.Material.Neon, { Transparency = 0.55 })
+		local ring = part(splash, "SplashRing", Vector3.new(8, 8, 0.4), CFrame.new(face.centre.X, face.bottom - 1, face.z + i * 2) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(235, 248, 255), Enum.Material.Neon, { Transparency = 0.35 })
 		ring.Shape = Enum.PartType.Cylinder
 		ring:SetAttribute("Phase", (i - 1) / 2)
 	end
 
 	local function spray(name: string, at: Vector3, rate: number, speed: number, size: number, life: number, drift: Vector3): Part
-		local anchor = part(water, name, Vector3.new(1, 1, 1), CFrame.new(at) * CFrame.Angles(0, math.rad(180), 0), Color3.fromRGB(70, 78, 86), Enum.Material.SmoothPlastic, { Transparency = 1 })
+		local anchor = part(water, name, Vector3.new(1, 1, 1), CFrame.new(at) * CFrame.Angles(0, math.rad(180), 0), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1 })
 		local emitter = Instance.new("ParticleEmitter")
 		emitter.Name = "Spray"
 		emitter.Rate = rate
@@ -265,7 +261,7 @@ local function buildFalls()
 		emitter.EmissionDirection = Enum.NormalId.Front
 		emitter.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, size), NumberSequenceKeypoint.new(1, size * 0.2) })
 		emitter.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.3), NumberSequenceKeypoint.new(1, 1) })
-		emitter.Color = ColorSequence.new(Color3.fromRGB(150, 166, 176))
+		emitter.Color = ColorSequence.new(Color3.fromRGB(240, 250, 255))
 		emitter.LightEmission = 0.15
 		emitter.Drag = 1.4
 		emitter.Acceleration = drift
@@ -282,7 +278,7 @@ local function buildFalls()
 	mistEmitter.LightEmission = 0
 	mistEmitter.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.85), NumberSequenceKeypoint.new(0.5, 0.7), NumberSequenceKeypoint.new(1, 1) })
 
-	local soundPart = part(water, "WaterSound", Vector3.new(1, 1, 1), CFrame.new(face.centre.X, face.bottom - 2, face.z + 2), Color3.fromRGB(70, 78, 86), Enum.Material.SmoothPlastic, { Transparency = 1 })
+	local soundPart = part(water, "WaterSound", Vector3.new(1, 1, 1), CFrame.new(face.centre.X, face.bottom - 2, face.z + 2), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1 })
 	local sound = Instance.new("Sound")
 	sound.Name = "WaterLoop"
 	sound.SoundId = "rbxasset://sounds/action_swim.mp3"
@@ -318,7 +314,7 @@ local function buildSmoke()
 		end
 		if c.Parent and not c:GetAttribute("SmokeBuilt") then
 			c:SetAttribute("SmokeBuilt", true)
-			local anchor = part(FX, "SmokeAnchor", Vector3.new(1, 1, 1), c.CFrame * CFrame.new(0, c.Size.Y / 2 + 1, 0), Color3.fromRGB(70, 78, 86), Enum.Material.SmoothPlastic, { Transparency = 1 })
+			local anchor = part(FX, "SmokeAnchor", Vector3.new(1, 1, 1), c.CFrame * CFrame.new(0, c.Size.Y / 2 + 1, 0), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1 })
 			local emitter = Instance.new("ParticleEmitter")
 			emitter.Name = "Smoke"
 			emitter.Rate = 3
@@ -327,7 +323,7 @@ local function buildSmoke()
 			emitter.SpreadAngle = Vector2.new(12, 12)
 			emitter.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1.2), NumberSequenceKeypoint.new(1, 4.5) })
 			emitter.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.6), NumberSequenceKeypoint.new(1, 1) })
-			emitter.Color = ColorSequence.new(Color3.fromRGB(170, 170, 176))
+			emitter.Color = ColorSequence.new(Color3.fromRGB(214, 214, 220))
 			emitter.Acceleration = Vector3.new(1.6, 1.1, 1.2)
 			emitter.Drag = 0.6
 			emitter.Parent = anchor
@@ -365,7 +361,6 @@ RunService.Heartbeat:Connect(function(dt: number)
 	local step = tickAcc
 	tickAcc = 0
 	clock += step
-	local camera = liveCamera()
 	local camPos = if camera then camera.CFrame.Position else Vector3.new(0, 0, 0)
 
 	-- Pass 169: no whole-workspace rescan on movement. DescendantAdded feeds consider() one part at a time;
@@ -496,7 +491,7 @@ RunService.Heartbeat:Connect(function(dt: number)
 		local parent = forgeLight.Parent
 		if parent then
 			local d = (camPos - (parent :: any).Position).Magnitude
-			forgeLight.Brightness = if d < 220 then 1.2 + math.sin(clock * 2.2) * 0.25 + math.sin(clock * 5.7) * 0.1 else 0
+			forgeLight.Brightness = if d < 220 then 2.4 + math.sin(clock * 2.2) * 0.9 + math.sin(clock * 5.7) * 0.3 else 0
 		end
 	end
 
@@ -506,10 +501,7 @@ RunService.Heartbeat:Connect(function(dt: number)
 			seamCursor = seamCursor % #seams + 1
 			if entry and entry.m.Parent then
 				local d = (camPos - entry.m:GetPivot().Position).Magnitude
-				-- Pass 8 round 19: seams carry Hits, not MineNeed; a spent seam must dim its shards.
-				local need = tonumber(entry.m:GetAttribute("Hits")) or tonumber(entry.m:GetAttribute("MineNeed")) or 4
-				local hits = tonumber(entry.m:GetAttribute("MineStr")) or 0
-				local intact = not entry.m:GetAttribute("Spent") and hits < need
+				local intact = (entry.m:GetAttribute("MineStr") or 0) < (entry.m:GetAttribute("MineNeed") or 4)
 				for _, shard in ipairs(entry.shards) do
 					if d < SEAM_RANGE and intact then
 						shard.p.Transparency = shard.base + math.sin(clock * 1.6 + entry.phase) * 0.12

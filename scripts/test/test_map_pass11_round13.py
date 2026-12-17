@@ -9,6 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 REVEAL = ROOT / "projects" / "hidden-gems-beta" / "src" / "client" / "VillageReveal.luau"
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass11Round15(unittest.TestCase):
     def setUp(self) -> None:
         self.raw = REVEAL.read_text(encoding="utf-8")

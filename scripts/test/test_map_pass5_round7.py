@@ -157,6 +157,7 @@ print("PASS5 R7 QUIET MIXED OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass5Round7(unittest.TestCase):
     def setUp(self) -> None:
         self.source = SERVICE.read_text(encoding="utf-8")

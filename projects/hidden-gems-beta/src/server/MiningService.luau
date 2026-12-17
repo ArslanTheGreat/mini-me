@@ -24,12 +24,8 @@ end
 
 function MiningService.cores(player)
 	local list = _G.HG_CORES[player.UserId]
-	if type(list) ~= "table" then
-		list = nil
-	end
 	if not list then
-		local stored = profile(player).cores
-		list = if type(stored) == "table" then stored else {}
+		list = profile(player).cores or {}
 		profile(player).cores = list
 		_G.HG_CORES[player.UserId] = list
 	end
@@ -244,19 +240,11 @@ local function onPrompt(player, model, quiet)
 	end
 	-- Pass 8 round 16: a fractional or NaN Hits/MineStr must not poison the shared hit count.
 	needed = math.max(1, math.floor(needed))
-	-- Pass 11 round 19: an infinite Hits count falls back to 4.
-	if needed == math.huge then
-		needed = 4
-	end
 	local shared = tonumber(model:GetAttribute('MineStr'))
 	if not shared or not (shared >= 0) then
 		shared = 0
 	end
 	shared = math.floor(shared)
-	-- Pass 11 round 19: an infinite shared hit count resets to 0.
-	if shared == math.huge then
-		shared = 0
-	end
 	model:SetAttribute('MineStr', shared)
 	local hits
 	if quiet then
@@ -289,11 +277,7 @@ local function onPrompt(player, model, quiet)
 		-- PhysicalMining sets PaidDust itself after its own break payout; never before, or it would skip pay.
 		model:SetAttribute('PaidDust', true)
 	end
-	local regrow = tonumber(model:GetAttribute('Regrow')) or 45
-	if regrow ~= regrow or regrow == math.huge or regrow == -math.huge or regrow < 0 then
-		regrow = 45
-	end
-	s.respawnAt = os.clock() + regrow
+	s.respawnAt = os.clock() + (model:GetAttribute('Regrow') or 45)
 	setSpent(model, true)
 end
 
@@ -410,8 +394,6 @@ function MiningService.rearm(model)
 	s.hits = {}
 	model:SetAttribute('MineStr', 0)
 	model:SetAttribute('Stage', 0)
-	-- Pass 11 round 13: rearm clears DamageStage like regrow.
-	model:SetAttribute('DamageStage', 0)
 	model:SetAttribute('StageName', 'INTACT')
 	model:SetAttribute('PaidDust', nil)
 	model:SetAttribute('LastHitPoints', nil)

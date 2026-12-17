@@ -1,6 +1,10 @@
 # BASELINE-MOVEMENT - movement at BETA v794, locked
 
-Master made the v794 movement the new movement baseline on 2026-12-17. Movement at **BETA v794** is the
+Master ordered a COMPLETE restore of saved BETA v794 as the new repo baseline on 2026-12-17. All v794
+BETA scripts now replace later BETA script changes in `projects/hidden-gems-beta/src` and the map copies
+(movement, pickaxe, mining, NPC, lighting, HUD, map and UI scripts). Scripts added after v794 were removed
+from BETA src; Boofy place-only files and HL/LM-specific map copies stay untouched. GitHub history keeps the
+old commits. For movement, v794 is the locked baseline and supersedes passes 17-23. Movement at **BETA v794** is the
 locked baseline. **Do not change movement code unless Master asks in his own words.**
 
 v794 is saved BETA place `102583151469622`, version 794. The exact v794 movement scripts are copied into

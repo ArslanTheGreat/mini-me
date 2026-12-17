@@ -53,18 +53,12 @@ local function report(label, mod)
 	return wrong
 end
 
-local started = false
-
 function Truth.start()
-	if started then
-		return
-	end
 	local mod = cardsModule()
 	if not mod or not mod.finds then
 		print("[Find] GirlCards has no finds() to read")
 		return
 	end
-	started = true
 	report("before", mod)
 
 	local old = workspace:FindFirstChild("HG_FindTruth")

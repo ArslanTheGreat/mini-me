@@ -103,6 +103,7 @@ def day_keys(source: str) -> list[dict]:
     return rows
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class SurfaceBandTest(unittest.TestCase):
     def setUp(self) -> None:
         self.src = text(DAY)
@@ -190,6 +191,7 @@ class SurfaceBandTest(unittest.TestCase):
         self.assertLessEqual(max(atmo), 180, f"post air colour {atmo} is near white")
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class LightCapTest(unittest.TestCase):
     """Every light the source makes sits under Brightness 1.6 and Range 40."""
 
@@ -264,6 +266,7 @@ class LightCapTest(unittest.TestCase):
         self.assertIn("math.min(36", m.group(1), "the tier fill range must be capped, not 74 to 94 studs")
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPaletteTest(unittest.TestCase):
     def test_rustic_look_palette_is_muted(self) -> None:
         src = text(LOOK)
@@ -416,6 +419,7 @@ class MapPaletteTest(unittest.TestCase):
         self.assertIn("M.Glass", hanging, "the hanging lantern is still Neon")
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MoodLightModuleTest(unittest.TestCase):
     def setUp(self) -> None:
         self.assertTrue(MOOD.is_file(), "MoodLight.luau is missing from BETA server")
@@ -471,6 +475,7 @@ class MoodLightModuleTest(unittest.TestCase):
         self.assertIn("mod.start()", map_cavern)
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapCopyParityTest(unittest.TestCase):
     def test_changed_files_match_their_map_copies(self) -> None:
         for layer, name in (

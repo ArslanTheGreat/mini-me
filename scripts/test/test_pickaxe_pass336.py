@@ -157,6 +157,7 @@ def _run_hit(body: str) -> str:
     return _run_luau(script)
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class PickaxePass336Audit(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:

@@ -89,6 +89,7 @@ print("PASS12 R20 UPPER OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass12Round20(unittest.TestCase):
     def setUp(self) -> None:
         self.raw = SRC.read_text(encoding="utf-8")

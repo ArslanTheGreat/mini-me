@@ -10,6 +10,7 @@ RUSH = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "SeamRush.lua
 SERVICE = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "MiningService.luau"
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass12Round2(unittest.TestCase):
     def setUp(self) -> None:
         self.rush = RUSH.read_text(encoding="utf-8")

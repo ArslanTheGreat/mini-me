@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 try:
     import render_card  # noqa: E402
-except ImportError:  # Pillow is the only import here that a bare machine can lack
+except BaseException:  # Pillow or font directory can be absent on a bare machine
     render_card = None
 
 

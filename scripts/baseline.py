@@ -1,4 +1,4 @@
-"""The locked movement baseline at BETA v794: verify it, show it, restore it.
+"""The locked v794 baseline at BETA v794 (complete restore; movement snapshot): verify it, show it, restore it.
 
     python3 scripts/baseline.py verify
     python3 scripts/baseline.py show

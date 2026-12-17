@@ -131,6 +131,7 @@ print("SHOP PICKAXE OK pick=1 offer=Stone 250/20 before=270 more after=BUY next=
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class ShopPickaxeTest(unittest.TestCase):
     def test_config_has_pick_up_row_and_tools_tab(self) -> None:
         text = CONFIG.read_text(encoding="utf-8")

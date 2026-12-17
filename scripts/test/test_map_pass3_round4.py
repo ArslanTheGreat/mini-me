@@ -11,6 +11,7 @@ SERVICE = SRC / "server" / "MiningService.luau"
 MINING = SRC / "server" / "PhysicalMining.luau"
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass3Round4(unittest.TestCase):
     def setUp(self) -> None:
         self.service = SERVICE.read_text(encoding="utf-8")

@@ -85,10 +85,6 @@ PickaxeTiers.CORE_CUT_SECONDS = 2.0
 
 function PickaxeTiers.forPick(pick): any
 	local n = tonumber(pick) or 1
-	-- Pass 17 round 2: an infinite pick level falls back to the first tier like a missing value.
-	if n == math.huge or n == -math.huge then
-		n = 1
-	end
 	local best = PickaxeTiers.tiers[1]
 	for _, tier in ipairs(PickaxeTiers.tiers) do
 		if n >= tier.pick then

@@ -19,15 +19,7 @@ local PENDING = "The route is still opening. Trying again."
 
 local function screenWidth(): number
 	local camera = workspace.CurrentCamera
-	if not camera then
-		return camera and camera.ViewportSize.X or 320
-	end
-	local screen = camera.ViewportSize.X
-	-- Pass 20 round 5: a NaN or infinite viewport must not make the panel NaN wide.
-	if type(screen) ~= "number" or screen ~= screen or screen == math.huge or screen == -math.huge then
-		return 320
-	end
-	return screen
+	return camera and camera.ViewportSize.X or 320
 end
 
 local function panelWidth(): number
@@ -35,11 +27,6 @@ local function panelWidth(): number
 end
 
 local function wording(): string
-	-- Pass 9 round 18: a per-player note (save failure, for example) is more exact than the shared message.
-	local note = player:GetAttribute("BETA_TravelNote")
-	if type(note) == "string" and note ~= "" then
-		return note
-	end
 	local holder = workspace:FindFirstChild("HG_TravelDoors")
 	local text = holder and holder:GetAttribute("TravelMessage")
 	if type(text) == "string" and text ~= "" then

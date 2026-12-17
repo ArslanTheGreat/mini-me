@@ -160,6 +160,7 @@ class ChargeCannotBeBought(unittest.TestCase):
         self.assertNotIn("GirlUltimate", cards)
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class OneSharedDriver(unittest.TestCase):
     def test_every_girl_feeds_the_same_module(self) -> None:
         server = SERVER.read_text(encoding="utf-8")
@@ -194,6 +195,7 @@ class OneSharedDriver(unittest.TestCase):
         self.assertIn("GirlUltimate._started", server, "a second caller starts nothing")
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class Cinematic(unittest.TestCase):
     def test_three_and_a_half_seconds_and_no_first_person(self) -> None:
         source = CINEMA.read_text(encoding="utf-8")

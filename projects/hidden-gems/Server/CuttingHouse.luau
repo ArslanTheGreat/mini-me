@@ -36,22 +36,13 @@ end
 -- The grade a core pays: Radiant - Dawn Hold's next cut lifts it by one letter.
 function CuttingHouse.gradeNameFor(core, gradeBonus)
 	local letters = Config.gradeNames or { "I", "II", "III", "IV", "V" }
-	local name = core and core.gradeName
-	-- Pass 8 round 13: a core without gradeName still pays by its numeric grade, never as I.
-	if type(name) ~= "string" or name == "" then
-		local at = math.clamp(math.floor(tonumber(core and core.grade) or 1), 1, #letters)
-		name = letters[at] or "I"
-	end
-	local at = nil
+	local name = core and core.gradeName or "I"
+	local at = 1
 	for index, value in ipairs(letters) do
 		if value == tostring(name) then
 			at = index
 			break
 		end
-	end
-	-- Pass 11 round 12: an unknown or invalid name falls back to the numeric grade, never to I.
-	if not at then
-		at = math.clamp(math.floor(tonumber(core and core.grade) or 1), 1, #letters)
 	end
 	local step = math.max(0, math.floor(tonumber(gradeBonus) or 0))
 	return letters[math.min(at + step, #letters)] or tostring(name)
@@ -59,11 +50,7 @@ end
 
 -- The rate for one core, straight from Config.
 function CuttingHouse.rateFor(core, gradeBonus)
-	local rawTier = tonumber(core and core.tier) or 1
-	if rawTier ~= rawTier or rawTier == math.huge or rawTier == -math.huge then
-		rawTier = 1
-	end
-	local tier = math.clamp(math.floor(rawTier), 1, #Economy.shardPerCut)
+	local tier = math.clamp(math.floor(core.tier or 1), 1, #Economy.shardPerCut)
 	local row = Economy.shardPerCut[tier]
 	if not row then
 		return nil
@@ -107,9 +94,7 @@ function CuttingHouse.cut(player)
 		print(string.format("[Cutting] %s has no cores", player.Name))
 		return false, "no cores"
 	end
-	-- Pass 5 round 15: peek at the core that takeCores would remove and price it before touching the
-	-- bag. A core with no Config rate stays in the bag and is never removed and restored.
-	local core = list[#list]
+	local core = Mining.takeCores(player, 1)
 	if not core then
 		toast("No cores to cut")
 		return false, "no cores"
@@ -120,43 +105,21 @@ function CuttingHouse.cut(player)
 		cutBonus = 1
 	end
 	local shards, glimmer = CuttingHouse.rateFor(core, cutBonus)
-	if not shards or type(shards) ~= "number" or shards ~= shards or shards == math.huge or shards == -math.huge or shards <= 0 then
+	if not shards then
+		Mining.addCores(player, core)
 		toast("This core cannot be cut yet")
 		print("[Cutting] no Config rate for this core")
 		return false, "no rate"
 	end
-	local taken = Mining.takeCores(player, 1)
-	if not taken then
-		toast("No cores to cut")
-		return false, "no cores"
-	end
-	core = taken
 	local ok = Wallet_.add(player, "shards", shards, "cut " .. tostring(core.label))
 	if not ok then
-		-- Restore straight into the owned list, not through the capped addCores path, so a refused
-		-- Wallet add can never lose the core when the bag was full.
-		local restoreList = Mining.cores(player)
-		table.insert(restoreList, core)
-		SaveMod.profile(player).cores = restoreList
-		pcall(function()
-			SaveMod.save(player)
-		end)
-		SaveMod.push(player)
+		Mining.addCores(player, core)
 		toast("The cut failed, your core is safe")
 		print("[Cutting] cut failed, core restored")
 		return false, "wallet refused"
 	end
-	local paidGlimmer = 0
-	local glimmerOk = type(glimmer) == "number" and glimmer == glimmer and glimmer ~= math.huge and glimmer ~= -math.huge and glimmer >= 0
-	if glimmerOk and glimmer > 0 then
-		-- Pass 12 round 8: a refused or throwing Glimmer add must not abort a cut whose Shards
-		-- were already paid and core already taken; pay Shards, omit Glimmer, and save.
-		local callOk, okGlimmer = pcall(function()
-			return Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))
-		end)
-		if callOk and okGlimmer then
-			paidGlimmer = glimmer
-		end
+		if glimmer > 0 then
+		Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))
 	end
 	local paidGrade = CuttingHouse.gradeNameFor(core, cutBonus)
 	if cutBonus > 0 then
@@ -165,7 +128,7 @@ function CuttingHouse.cut(player)
 		print(string.format("[Cutting] %s Dawn Hold: next cut pays one grade higher (%s)", player.Name, paidGrade))
 	end
 	local line = string.format("Cut %s: +%d Shards%s", tostring(paidGrade), shards,
-		if paidGlimmer > 0 then string.format(" +%d Glimmer", paidGlimmer) else "" )
+		if glimmer > 0 then string.format(" +%d Glimmer", glimmer) else "" )
 	toast(line)
 	-- Pass 92: save the moment the cut lands, so a phone closing the app keeps the wallet.
 	local saved = SaveMod.save(player)
@@ -173,7 +136,7 @@ function CuttingHouse.cut(player)
 	player:SetAttribute("Cut_Result", line)
 	player:SetAttribute("Cut_ResultAt", os.clock())
 	print(string.format("[Cutting] %s cut tier %s grade %s for %d Shards, %d Glimmer, cores left %d, wallet %s",
-		player.Name, tostring(core.tier), tostring(core.gradeName), shards, paidGlimmer, #Mining.cores(player), Wallet_.summary(player)))
+		player.Name, tostring(core.tier), tostring(core.gradeName), shards, glimmer, #Mining.cores(player), Wallet_.summary(player)))
 	pcall(function()
 		local okGuide, Guidance = pcall(function()
 			return require(script.Parent:WaitForChild("Guidance"))
@@ -182,39 +145,8 @@ function CuttingHouse.cut(player)
 			Guidance.coreCut(player)
 		end
 	end)
-			return true, line
+	return true, line
 end
-
--- Pass 5 round 2: one sell action clears every core in the bag through the same cut path.
-function CuttingHouse.sellAll(player, limit)
-	local Mining = require(script.Parent:WaitForChild("MiningService"))
-	local cap = tonumber(limit)
-	if cap == nil then
-		cap = math.huge
-	elseif cap ~= cap or cap == -math.huge then
-		cap = 0
-	elseif cap == math.huge then
-		cap = math.huge
-	end
-	local sold = 0
-	local reason = "no cores"
-	while sold < cap and #Mining.cores(player) > 0 do
-		local ok, why = CuttingHouse.cut(player)
-		if not ok then
-			reason = why or reason
-			break
-		end
-		sold += 1
-	end
-	if sold == 0 then
-		return false, reason
-	end
-	if reason ~= "no cores" and sold > 0 then
-		return false, string.format("Sold %d cores, stopped: %s", sold, reason)
-	end
-	return true, string.format("Sold %d cores", sold)
-end
-CuttingHouse.sell = CuttingHouse.sellAll
 
 function CuttingHouse.build(solidGroundY)
 	holder = workspace:FindFirstChild("HG_CuttingHouse")
@@ -397,19 +329,11 @@ function CuttingHouse.build(solidGroundY)
 	return holder
 end
 
-local started = false
-
 function CuttingHouse.start()
-	if started then
-		return
-	end
-	started = true
 	local y = 4
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
 	ray.FilterDescendantsInstances = { workspace:FindFirstChild("HG_CuttingHouse") }
-	ray.RespectCanCollide = true
-	ray.IgnoreWater = true
 	-- the bench must stand on the surface players walk on, so take the highest of the bench spot
 	-- and the approach spot: a roof or a floor slab above the bench must not bury it
 	local best = nil
@@ -433,7 +357,6 @@ function CuttingHouse.start()
 		drop.FilterType = Enum.RaycastFilterType.Exclude
 		drop.FilterDescendantsInstances = { house }
 		drop.IgnoreWater = true
-		drop.RespectCanCollide = true
 		local hit = workspace:Raycast(Vector3.new(cf.X, cf.Y + size.Y / 2 + 1, cf.Z), Vector3.new(0, -60, 0), drop)
 		if hit then
 			local gap = (cf.Y - size.Y / 2) - hit.Position.Y

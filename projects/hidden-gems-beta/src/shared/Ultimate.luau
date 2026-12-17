@@ -145,21 +145,11 @@ function Ultimate.canFire(charge: number, now: number, readyAt: number, family: 
 	if row.wired ~= true then
 		return false, "not wired yet"
 	end
-	if type(charge) ~= "number" or charge ~= charge or charge == math.huge or charge == -math.huge or charge < Ultimate.CHARGE.cap then
+	if type(charge) ~= "number" or charge < Ultimate.CHARGE.cap then
 		return false, "still charging"
 	end
-	if type(readyAt) == "number" then
-		if readyAt ~= readyAt or readyAt == math.huge then
-			return false, "cooling down"
-		end
-		if readyAt > 0 then
-			if type(now) ~= "number" or now ~= now or now == math.huge or now == -math.huge then
-				return false, "cooling down"
-			end
-			if now < readyAt then
-				return false, string.format("cooling down for %d s", math.ceil(readyAt - now))
-			end
-		end
+	if type(readyAt) == "number" and now < readyAt then
+		return false, string.format("cooling down for %d s", math.ceil(readyAt - now))
 	end
 	return true, "ready"
 end

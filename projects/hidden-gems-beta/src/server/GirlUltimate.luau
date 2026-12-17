@@ -94,21 +94,6 @@ local function seamsNear(position: Vector3, radius: number): { Model }
 	return list
 end
 
-local function forceSeamMineStr(seam, needed)
-	-- Pass 19 round 8: a NaN, infinite or non-positive Hits attribute must not reach math.clamp.
-	local n = tonumber(needed)
-	if n == nil or n ~= n or n == math.huge or n == -math.huge or n < 1 then
-		n = 3
-	end
-	needed = math.floor(n)
-	-- Pass 8 round 18: forcing MineStr near the break must also update the visible stage.
-	seam:SetAttribute("MineStr", needed)
-	local stage = math.clamp(needed, 0, 3)
-	seam:SetAttribute("Stage", stage)
-	seam:SetAttribute("DamageStage", stage)
-	seam:SetAttribute("StageName", if stage >= 3 then "BROKEN" elseif stage == 2 then "CHIPPED" elseif stage == 1 then "CRACKED" else "INTACT")
-end
-
 local ROOT_KINDS = { beetle = true, moth = true, crab = true, bat = true }
 
 local function mineLife()
@@ -275,7 +260,7 @@ function GirlUltimate.apply(player: Player, family: string, origin: Vector3): (s
 		for index = 1, math.min(row.seams, #seams) do
 			local seam = seams[index]
 			local needed = seam:GetAttribute("Hits") or 3
-			forceSeamMineStr(seam, needed)
+			seam:SetAttribute("MineStr", needed)
 			seam:SetAttribute("HG_Ultimatum", os.clock())
 			touched += 1
 		end
@@ -297,7 +282,7 @@ function GirlUltimate.apply(player: Player, family: string, origin: Vector3): (s
 		end
 		local seam = seams[1]
 		local needed = seam:GetAttribute("Hits") or 3
-		forceSeamMineStr(seam, needed)
+		seam:SetAttribute("MineStr", needed)
 		seam:SetAttribute("HG_Ultimatum", os.clock())
 	end
 	workspace:SetAttribute("HG_UltLast", string.format("%s: %s, %d seam(s)", family, row.name, touched))
@@ -331,11 +316,9 @@ function GirlUltimate.fire(player: Player): (boolean, string)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not root then
-		player:SetAttribute("HG_UltReason", "no character")
 		return false, "no character"
 	end
 	local outcome, roots = GirlUltimate.apply(player, family, root.Position)
-	player:SetAttribute("HG_UltReason", nil)
 	s.charge = 0
 	s.readyAt = os.clock() + Ultimate.COOLDOWN
 	s.fired += 1
@@ -363,6 +346,7 @@ function GirlUltimate.start()
 	if GirlUltimate._started then
 		return GirlUltimate
 	end
+	GirlUltimate._started = true
 	local remote = ReplicatedStorage:FindFirstChild(GirlUltimate.REMOTE)
 	if not remote then
 		remote = Instance.new("RemoteEvent")
@@ -403,11 +387,6 @@ function GirlUltimate.start()
 			return
 		end
 		watching[model] = true
-		model.AncestryChanged:Connect(function(_, parent)
-			if not parent then
-				watching[model] = nil
-			end
-		end)
 		model:GetAttributeChangedSignal(attribute):Connect(function()
 			local value = model:GetAttribute(attribute)
 			if not isEvent(value) then
@@ -429,16 +408,9 @@ function GirlUltimate.start()
 				return value == true
 			end)
 		elseif thing:GetAttribute("HG_Fled") ~= nil then
-			local initial = tonumber(thing:GetAttribute("HG_Fled"))
-			if initial == nil or initial ~= initial or initial == math.huge or initial == -math.huge then
-				initial = 0
-			end
-			local seen = initial
+			local seen = tonumber(thing:GetAttribute("HG_Fled")) or 0
 			watch(thing, "HG_Fled", "fight", function(value)
-				local now = tonumber(value)
-				if now == nil or now ~= now or now == math.huge or now == -math.huge then
-					return false
-				end
+				local now = tonumber(value) or 0
 				local rose = now > seen
 				seen = now
 				return rose
@@ -468,7 +440,6 @@ function GirlUltimate.start()
 	workspace:SetAttribute("HG_UltContract", string.format("cut %d, fight %d, cap %d, cooldown %d s, cinematic %.1f s",
 		Ultimate.CHARGE.cut, Ultimate.CHARGE.fight, Ultimate.CHARGE.cap, Ultimate.COOLDOWN, Ultimate.CINEMATIC))
 	print("[Ultimate] contract live: " .. tostring(workspace:GetAttribute("HG_UltContract")))
-	GirlUltimate._started = true
 	return GirlUltimate
 end
 

@@ -62,9 +62,6 @@ local function connectLow()
 	end))
 end
 
-local ROW = nil
-local paintRow
-
 local function setLow(on)
 	if low == on then
 		return
@@ -134,46 +131,15 @@ end)
 -- Pass 90: no QUALITY button on the game view. It is one row in the settings panel with two states, and
 -- G still switches it from anywhere.
 local gui = player:WaitForChild("PlayerGui")
+local ROW = nil
 
--- Pass 6 round 7: a missing camera uses a 320 px phone, never a 1280 desktop. The panel also
--- follows CurrentCamera so a replaced camera reflows the settings row instead of keeping the old size.
 local function panelWidth(): number
 	local camera = workspace.CurrentCamera
-	local screen = camera and camera.ViewportSize.X or 320
-	if type(screen) ~= "number" or screen <= 0 then
-		screen = 320
-	end
+	local screen = camera and camera.ViewportSize.X or 1280
 	return math.min(320, math.max(240, screen - 24))
 end
 
-local boundCamera = nil
-local hasBound = false
-local viewportConnection = nil
-local function placePanel()
-	if ROW and ROW.root then
-		ROW.root.Size = UDim2.fromOffset(panelWidth(), 132)
-	end
-end
-local function bindCamera()
-	local camera = workspace.CurrentCamera
-	if hasBound and camera == boundCamera then
-		return
-	end
-	hasBound = true
-	if viewportConnection then
-		viewportConnection:Disconnect()
-		viewportConnection = nil
-	end
-	boundCamera = camera
-	if camera then
-		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(placePanel)
-	end
-	placePanel()
-end
-workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
-bindCamera()
-
-function paintRow()
+local function paintRow()
 	if not ROW then
 		return
 	end
@@ -248,7 +214,14 @@ local function openSettings()
 	end)
 	ROW = { root = panel, label = label, value = value }
 	paintRow()
-	placePanel()
+	local camera = workspace.CurrentCamera
+	if camera then
+		camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			if ROW and ROW.root then
+				ROW.root.Size = UDim2.fromOffset(panelWidth(), 132)
+			end
+		end)
+	end
 	print("[Quality] row lives in the settings panel: one row, two states, G still switches")
 end
 

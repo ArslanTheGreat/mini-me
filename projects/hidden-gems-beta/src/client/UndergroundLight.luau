@@ -25,24 +25,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CaveLight = require(Shared:WaitForChild("CaveLight"))
 
-local caveSync = ReplicatedStorage:FindFirstChild("HG_CaveSync")
-if not caveSync then
-	local ok, found = pcall(function()
-		return ReplicatedStorage:WaitForChild("HG_CaveSync", 5)
-	end)
-	if ok then
-		caveSync = found
-	end
-end
-
-local function askServer()
-	if caveSync and caveSync:IsA("RemoteEvent") then
-		pcall(function()
-			caveSync:FireServer()
-		end)
-	end
-end
-
 local player = Players.LocalPlayer
 
 local areas = nil
@@ -59,11 +41,6 @@ for _, name in ipairs(CaveLight.NAMES) do
 	workspace:GetAttributeChangedSignal(string.format("HG_%s_Max", name)):Connect(invalidateAreas)
 end
 
-local function finiteBoxPoint(v): boolean
-	return typeof(v) == "Vector3" and v.X == v.X and v.Y == v.Y and v.Z == v.Z
-		and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
-end
-
 local function freshAreas()
 	if areas then
 		return areas
@@ -78,7 +55,7 @@ local function freshAreas()
 	for _, name in ipairs(CaveLight.NAMES) do
 		local lo = workspace:GetAttribute(string.format("HG_%s_Min", name))
 		local hi = workspace:GetAttribute(string.format("HG_%s_Max", name))
-		if finiteBoxPoint(lo) and finiteBoxPoint(hi) then
+		if typeof(lo) == "Vector3" and typeof(hi) == "Vector3" then
 			table.insert(published, { name = name, box = CaveLight.box(lo.X, lo.Y, lo.Z, hi.X, hi.Y, hi.Z) })
 		else
 			allThere = false
@@ -132,7 +109,6 @@ if not grade then
 end
 
 local area = nil
-local activePreset = nil
 local fading = false
 local fade = { light = nil, atmos = nil, grade = nil, token = 0 }
 
@@ -202,7 +178,6 @@ local function enter(name)
 	if not preset then
 		return
 	end
-	activePreset = preset
 	fadeTo({
 		brightness = preset.brightness,
 		ambient = CaveLight.colour(preset.ambient),
@@ -217,11 +192,10 @@ local function enter(name)
 end
 
 local function leave(name)
-	activePreset = nil
 	fadeTo(surface, nil)
 	-- the clock comes back from the server's own hour, so the sun returns where the town has it
 	local hour = workspace:GetAttribute("HG_Hour")
-	if type(hour) == "number" and hour == hour and hour ~= math.huge and hour ~= -math.huge then
+	if type(hour) == "number" then
 		Lighting.ClockTime = hour
 	end
 	workspace:SetAttribute("HG_CaveArea", nil)
@@ -232,12 +206,6 @@ local accrued = 0
 local sample = 0
 
 RunService.Heartbeat:Connect(function(dt)
-	-- The server holds its surface clock when a cave starts. If a surface write slipped in before the
-	-- hold (for example on a straight teleport), put the preset clock back at once so the sun and sky
-	-- match the cave light already fading in.
-	if area and activePreset and math.abs(Lighting.ClockTime - activePreset.clock) > 0.01 then
-		Lighting.ClockTime = activePreset.clock
-	end
 	accrued += dt
 	if accrued < 0.2 then
 		return
@@ -255,20 +223,13 @@ RunService.Heartbeat:Connect(function(dt)
 			surface = readSurface()
 		end
 	end
-	-- Pass 11 round 4: while the area list is on its 10 s backoff there is no answer yet, so keep
-	-- the area the player already has instead of treating nil as the surface and leaving the cave.
-	local areasNow = freshAreas()
-	if not areasNow then
-		return
-	end
-	local here = CaveLight.pick(position, areasNow)
+	local here = CaveLight.pick(position, freshAreas())
 	if here == area then
 		return
 	end
 	local was = area
 	area = here
 	workspace:SetAttribute("HG_Zone", if here then "cavern" else "surface")
-	askServer()
 	if here then
 		surface = if was == nil then readSurface() else surface
 		enter(here)

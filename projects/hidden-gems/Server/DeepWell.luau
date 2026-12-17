@@ -52,7 +52,7 @@ local nextPullAt = {}
 local store = nil
 
 local function blank()
-	return { dust = 0, pityA = 0, pityS = 0, pulls = 0, collection = {}, bonus = 0, refundOwed = 0 }
+	return { dust = 0, pityA = 0, pityS = 0, pulls = 0, collection = {}, bonus = 0 }
 end
 
 local function keyOf(player: Player): string
@@ -68,8 +68,6 @@ local function saveProfile(player: Player)
 		pityS = p.pityS,
 		pulls = p.pulls,
 		collection = p.collection,
-		-- Pass 7 round 12: an unpaid duplicate refund is kept and saved for retry.
-		refundOwed = p.refundOwed or 0,
 	}
 	if store then
 		pcall(function()
@@ -127,37 +125,15 @@ end
 
 -- One door for every Shards payout that already exists. The wallet owns the number.
 function DeepWell.addDust(player: Player, amount: number)
-	local n = tonumber(amount)
-	if n == nil or n ~= n or n == math.huge or n == -math.huge then
-		local p = profiles[player]
-		if p then
-			return p.dust
-		end
-		return walletShards(player)
-	end
-	amount = n
 	local p = profiles[player]
 	if not p then
 		-- Pass 80: a seam paid 10 and the counter read 0, because this module had no profile for the
 		-- player. The wallet is the owner of Shards, so pay it even when the well is not running.
-		-- Pass 8 round 7: Wallet.add returns ok, balance. Capture both so a successful add pays the
-		-- real balance and a refused add is never counted as paid.
-		local callOk, added, balance = pcall(function()
+		local ok, balance = pcall(function()
 			return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust (no well profile)")
 		end)
-		if callOk and added ~= false and type(balance) == "number" then
+		if ok and type(balance) == "number" then
 			return balance
-		end
-		if callOk and added == false and type(balance) == "number" then
-			return balance
-		end
-		if callOk and added ~= false then
-			local balOk, bal = pcall(function()
-				return WalletModule().balance(player, "shards")
-			end)
-			if balOk and type(bal) == "number" then
-				return bal
-			end
 		end
 		return 0
 	end
@@ -165,14 +141,11 @@ function DeepWell.addDust(player: Player, amount: number)
 	if (p.collection["miner"] or 0) > 0 then
 		amount += 1
 	end
-	local callOk, added, balance = pcall(function()
+	local ok, balance = pcall(function()
 		return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust")
 	end)
-	if not callOk or added == false then
+	if not ok then
 		return p.dust
-	end
-	if type(balance) ~= "number" then
-		balance = walletShards(player)
 	end
 	p.dust = balance
 	push(player)
@@ -197,28 +170,9 @@ local function rankAtLeast(rank: string, floorLetter: string): boolean
 	return order[rank] >= order[floorLetter]
 end
 
--- Pass 7 round 12: a duplicate refund the Wallet refused is kept as refundOwed and retried on the
--- next roll instead of being reported as paid and saved away.
-local function payOwedRefund(player: Player, p)
-	local owed = tonumber(p.refundOwed) or 0
-	if owed <= 0 then
-		return 0
-	end
-	local called, added = pcall(function()
-		return WalletModule().add(player, "shards", owed, "deepwell duplicate")
-	end)
-	if called and added ~= false and added ~= nil then
-		p.refundOwed = 0
-		return owed
-	end
-	warn("[DeepWell] owed duplicate refund still unpaid: " .. tostring(added))
-	return 0
-end
-
 -- One server roll. Costs nothing; the callers charge for it. Pity is applied here.
 local function rollOnce(player: Player)
 	local p = profiles[player]
-	payOwedRefund(player, p)
 	local pityBefore = { A = p.pityA, S = p.pityS }
 	p.pulls += 1
 	p.pityA += 1
@@ -255,9 +209,7 @@ local function rollOnce(player: Player)
 			return WalletModule().add(player, "shards", DeepWell.DUPLICATE_REFUND, "deepwell duplicate")
 		end)
 		if not called or added == false then
-			-- Pass 7 round 12: keep a refused refund owed so the next roll retries it.
-			p.refundOwed = (tonumber(p.refundOwed) or 0) + DeepWell.DUPLICATE_REFUND
-			warn("[DeepWell] duplicate refund failed, kept owed: " .. tostring(added))
+			warn("[DeepWell] duplicate refund failed: " .. tostring(added))
 		end
 	end
 
@@ -337,8 +289,6 @@ function DeepWell.pull(player: Player)
 		saveProfile(player)
 		r.ok = true
 		r.dust = p.dust
-		-- Pass 8 round 3: carry the collection so a client fallback never keeps an old list.
-		r.collection = p.collection
 		return r
 	end)
 end
@@ -376,7 +326,7 @@ function DeepWell.pullMany(player: Player, count: number)
 		end
 		push(player)
 		saveProfile(player)
-		return { ok = true, bulk = true, results = results, dust = p.dust, cost = cost, pityAfter = { A = p.pityA, S = p.pityS }, collection = p.collection }
+		return { ok = true, bulk = true, results = results, dust = p.dust, cost = cost, pityAfter = { A = p.pityA, S = p.pityS } }
 	end)
 end
 
@@ -424,15 +374,16 @@ local function buildPortal(): Model
 	-- A kerb, not a lip. It was 0.80 studs high and a walk north stopped dead at its edge: four stalls in
 	-- nine seconds at z 795.8 (measured pass 132). The top now sits 0.30 over the street, sunk 0.20 into it,
 	-- so there is no gap beside it and no riser to catch the foot.
-	part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(140, 134, 124), Enum.Material.Cobblestone)
+	part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)
 
 	-- the glowing surface
-	local face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35, CanCollide = false, CanQuery = false, CanTouch = false })
-	face.CastShadow = false	local faceLight = Instance.new("PointLight")
+	local face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35 })
+	face.CastShadow = false
+	local faceLight = Instance.new("PointLight")
 	faceLight.Name = "PortalGlow"
 	faceLight.Color = Color3.fromRGB(150, 110, 255)
 	faceLight.Range = 30
-	faceLight.Brightness = 1.2
+	faceLight.Brightness = 2.4
 	faceLight.Parent = face
 
 	-- a beam that can be seen from the street
@@ -441,7 +392,7 @@ local function buildPortal(): Model
 	local beamLight = Instance.new("PointLight")
 	beamLight.Color = Color3.fromRGB(160, 120, 255)
 	beamLight.Range = 40
-	beamLight.Brightness = 1.2
+	beamLight.Brightness = 1.6
 	beamLight.Parent = beam
 
 	-- sign
@@ -466,14 +417,15 @@ local function buildPortal(): Model
 	local signLight = Instance.new("SurfaceLight")
 	signLight.Face = Enum.NormalId.Front
 	signLight.Range = 18
-	signLight.Brightness = 0.9
-	signLight.Color = Color3.fromRGB(190, 165, 120)
+	signLight.Brightness = 1.2
+	signLight.Color = Color3.fromRGB(255, 214, 150)
 	signLight.Parent = board
 
 	-- rune stones on the step
 	for i = 1, 4 do
 		local a = (i / 4) * math.pi * 2 + 0.4
-		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(90, 150, 180), Enum.Material.Neon, { CanCollide = false, CanQuery = false, CanTouch = false })	end
+		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)
+	end
 
 	local rim = Instance.new("Highlight")
 	rim.Name = "Rim"
@@ -510,18 +462,11 @@ local function buildPortal(): Model
 end
 
 -- ---------------------------------------------------------------- the girls
--- NPC pass 1: the girls use the same stock R6 rig as the Wellmouth folk. GirlCards hides these
--- models at boot and shows a girl as her card only, so they get classic catalog clothes and no
--- welded chest gem or other fake part. NpcTalk skips Girl_ models (no invisible prompt).
+-- The girls use the same standard R15 rig as the player and the Wellmouth, so their scale and their
+-- animations match. They keep their gem colour on the shirt and on a small gem on the chest.
 local People = require(script.Parent:WaitForChild("People"))
 
-local GIRL_LOOK = {
-	miner = { shirtId = 23784268, pantsId = 6185594263 },
-	fighter = { shirtId = 6714776044, pantsId = 4128128295 },
-}
-
 local function buildGirl(girl): Model?
-	local look = GIRL_LOOK[girl.id] or {}
 	local model = People.build({
 		id = girl.id,
 		name = girl.name,
@@ -529,8 +474,6 @@ local function buildGirl(girl): Model?
 		skin = Color3.fromRGB(232, 196, 168),
 		shirt = girl.accent,
 		trousers = Color3.fromRGB(48, 52, 66),
-		shirtId = look.shirtId,
-		pantsId = look.pantsId,
 		hair = if girl.id == "miner" then Color3.fromRGB(96, 60, 36) else Color3.fromRGB(38, 32, 40),
 		hairStyle = if girl.id == "miner" then "short" else "long",
 		hat = if girl.id == "miner" then "cap" else "none",
@@ -545,6 +488,28 @@ local function buildGirl(girl): Model?
 	end
 	-- the name MineLife and the palette sweep look for
 	model.Name = "Girl_" .. girl.id
+
+	-- the gem, in her own colour, on the chest
+	local torso = model:FindFirstChild("UpperTorso")
+	if torso then
+		local gem = Instance.new("Part")
+		gem.Name = "Gem"
+		gem.Shape = Enum.PartType.Ball
+		gem.Size = Vector3.new(0.42, 0.42, 0.28)
+		gem.Color = girl.accent
+		gem.Material = Enum.Material.Neon
+		gem.Anchored = false
+		gem.CanCollide = false
+		gem.CanQuery = false
+		gem.CanTouch = false
+		gem.Massless = true
+		gem.CFrame = torso.CFrame * CFrame.new(0, 0.25, -0.62)
+		gem.Parent = model
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = torso
+		weld.Part1 = gem
+		weld.Parent = gem
+	end
 
 	model:SetAttribute("GirlId", girl.id)
 	model:SetAttribute("GirlName", girl.name)
@@ -609,11 +574,11 @@ function DeepWell.pulse()
 			end
 		end)
 	end
-	bumpLight(face, 0.4)
-	bumpLight(beam, 0.3)
+	bumpLight(face, 2.5)
+	bumpLight(beam, 1.4)
 	for _, ring in ipairs(rings) do
 		local was = ring.Color
-		ring.Color = Color3.fromRGB(190, 170, 140)
+		ring.Color = Color3.fromRGB(255, 236, 200)
 		task.delay(0.7, function()
 			if ring.Parent then
 				ring.Color = was
@@ -631,14 +596,7 @@ function DeepWell.cheer(girlId: string)
 end
 
 -- ---------------------------------------------------------------- start
-local started = false
-
 function DeepWell.start()
-	-- Pass 9 round 16: a second start must not replace the remotes under live players.
-	if started then
-		return
-	end
-	started = true
 	-- Studio test door, the same pattern as CuttingControl: fire one pull with no portal walk
 	local control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl")
 	if not control then
@@ -734,9 +692,6 @@ function DeepWell.start()
 				return store:GetAsync(keyOf(player))
 			end)
 		end
-		if player.Parent ~= Players then
-			return
-		end
 		-- Pass 4 round 8: a failed load keeps the session in memory but never writes blank data over
 		-- the stored collection and pity; saveProfile skips unsafe players for the whole session.
 		if not ok or (data ~= nil and type(data) ~= "table") then
@@ -752,7 +707,6 @@ function DeepWell.start()
 			p.pityS = tonumber(data.pityS) or 0
 			p.pulls = tonumber(data.pulls) or 0
 			p.collection = type(data.collection) == "table" and data.collection or {}
-			p.refundOwed = tonumber(data.refundOwed) or 0
 		end
 		profiles[player] = p
 		push(player)
@@ -763,6 +717,7 @@ function DeepWell.start()
 	end
 	Players.PlayerAdded:Connect(function(player)
 		load(player)
+		open:FireClient(player, DeepWell.state(player))
 	end)
 	Players.PlayerRemoving:Connect(function(player)
 		saveProfile(player)

@@ -16,6 +16,7 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class Round12Audit(unittest.TestCase):
     def test_world_motion_client_skips_its_own_fx_and_plant_models(self) -> None:
         text = read(WORLD)

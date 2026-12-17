@@ -22,16 +22,7 @@ local SeamWalk = {}
 SeamWalk.CLEAR = 4
 SeamWalk.NEIGHBOURS = 8
 
-local function finite(n)
-	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
-end
-
 local function clamp(hx, hz, x, z, range)
-	if not finite(hx) then hx = 0 end
-	if not finite(hz) then hz = 0 end
-	if not finite(range) or range < 0 then range = 0 end
-	if not finite(x) then x = hx end
-	if not finite(z) then z = hz end
 	local dx, dz = x - hx, z - hz
 	local flat = math.sqrt(dx * dx + dz * dz)
 	if flat <= range or flat < 1e-6 then
@@ -42,17 +33,12 @@ end
 
 -- How far (x, z) is from the nearest seam, flat. A body at the centre of a seam reads 0.
 function SeamWalk.clearance(x, z, seams)
-	if x ~= x or z ~= z or x == math.huge or x == -math.huge or z == math.huge or z == -math.huge then
-		return 0
-	end
 	local best = math.huge
 	for _, seam in ipairs(seams or {}) do
-		if type(seam) == "table" and finite(seam.x) and finite(seam.z) then
-			local dx, dz = seam.x - x, seam.z - z
-			local gap = math.sqrt(dx * dx + dz * dz)
-			if gap < best then
-				best = gap
-			end
+		local dx, dz = seam.x - x, seam.z - z
+		local gap = math.sqrt(dx * dx + dz * dz)
+		if gap < best then
+			best = gap
 		end
 	end
 	return best
@@ -61,17 +47,8 @@ end
 -- The next point for a body at (px, pz) that wants to move by (wx, wz).
 -- Returns nx, nz, kind, clearance. `kind` is one of: step, slide, away, escape, hold.
 function SeamWalk.next(px, pz, wx, wz, hx, hz, range, seams, clear)
-	if not finite(hx) then hx = 0 end
-	if not finite(hz) then hz = 0 end
-	if not finite(range) or range < 0 then range = 0 end
-	if not finite(px) then px = hx end
-	if not finite(pz) then pz = hz end
 	local need = clear or SeamWalk.CLEAR
-	if not finite(need) or need < 0 then need = SeamWalk.CLEAR end
 	local length = math.sqrt(wx * wx + wz * wz)
-	if length ~= length or length == math.huge then
-		return px, pz, "hold", SeamWalk.clearance(px, pz, seams)
-	end
 
 	local function try(x, z)
 		local nx, nz = clamp(hx, hz, x, z, range)
@@ -132,14 +109,7 @@ end
 -- the pull back into the area, a call hop. Returns nx, nz, clearance. If nothing within reach is clear, the
 -- clearest point found is returned, so a body never jumps further from home for nothing.
 function SeamWalk.pullOut(x, z, hx, hz, range, seams, clear)
-	if not finite(hx) then hx = 0 end
-	if not finite(hz) then hz = 0 end
-	if not finite(range) or range < 0 then range = 0 end
 	local need = clear or SeamWalk.CLEAR
-	if not finite(need) or need < 0 then need = SeamWalk.CLEAR end
-	if x ~= x or z ~= z or x == math.huge or x == -math.huge or z == math.huge or z == -math.huge then
-		return hx, hz, SeamWalk.clearance(hx, hz, seams)
-	end
 	-- rings outward from where the body stands, 16 directions a ring, so the nearest clear point wins and a
 	-- body moves as little as it can. A straight line toward home was not enough: with seams on both sides the
 	-- whole line can stay inside 4.00 (14 of 96 cases measured that).

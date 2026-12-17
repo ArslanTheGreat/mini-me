@@ -32,6 +32,7 @@ print("PASS9 R7 ADD OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass9Round7(unittest.TestCase):
     def setUp(self) -> None:
         self.src = LOGIC.read_text(encoding="utf-8")

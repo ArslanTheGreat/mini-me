@@ -105,21 +105,9 @@ local function shoot(name, distance, height, angle)
 		print("[Shot] no part named " .. tostring(name))
 		return false
 	end
-	local distanceN = tonumber(distance)
-	if distanceN == nil or distanceN ~= distanceN or distanceN == math.huge or distanceN == -math.huge or distanceN <= 0 then
-		distanceN = 20
-	end
-	distance = distanceN
-	local heightN = tonumber(height)
-	if heightN == nil or heightN ~= heightN or heightN == math.huge or heightN == -math.huge then
-		heightN = 1.6
-	end
-	height = heightN
-	local angleN = tonumber(angle)
-	if angleN == nil or angleN ~= angleN or angleN == math.huge or angleN == -math.huge then
-		angleN = 0
-	end
-	angle = math.rad(angleN)
+	distance = tonumber(distance) or 20
+	height = tonumber(height) or 1.6
+	angle = math.rad(tonumber(angle) or 0)
 	local tp = target.Position
 	local dirFlat = Vector3.new(math.cos(angle), 0, math.sin(angle))
 	local camXZ = tp + dirFlat * distance
@@ -131,8 +119,8 @@ local function shoot(name, distance, height, angle)
 	local headRoom = head and head.Instance.Name or "clear"
 	local toTarget = tp - camPos
 	local dist = toTarget.Magnitude
-	local ray = if dist > 0.5 then workspace:Raycast(camPos, toTarget.Unit * (dist - 0.5), params) else nil
-	local sight = if dist <= 0.5 then "too close to sight" else (ray and ("blocked by " .. ray.Instance.Name) or "clear sight")
+	local ray = workspace:Raycast(camPos, toTarget.Unit * (dist - 0.5), params)
+	local sight = ray and ("blocked by " .. ray.Instance.Name) or "clear sight"
 	_G.HG_CAM = { pos = camPos, look = tp }
 	holdCamera()
 	print(string.format("[Shot] %s | camera (%.1f, %.1f, %.1f), %.1f above floor y %.1f | %.1f studs to target | %s | head room %s",

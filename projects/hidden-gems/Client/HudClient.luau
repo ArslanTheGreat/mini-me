@@ -1,13 +1,13 @@
+local H = require(game.ReplicatedStorage.Shared.HudLayout)
+local Notices = require(script.Parent.HudNotices)
 --!nonstrict
-local H = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("HudLayout"))
-local _Notices = require((script.Parent :: any).HudNotices)
 -- StarterPlayerScripts/BetaClient/HudClient
 -- Pass 66: one HUD bar that reads on a phone, buttons that pop when pressed, and plain words on the
 -- bench and the Deep Well. Nothing here is a new currency: it only shows what the game already holds.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local _TweenService = game:GetService("TweenService")
+local TweenService = game:GetService("TweenService")
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui")
@@ -70,10 +70,7 @@ end
 
 local function compact(n)
 	local i=1
-	while n>=H.Radix and i<#H.Units do
-		n/=H.Radix
-		i+=1
-	end
+	while n>=H.Radix and i<#H.Units do n/=H.Radix i+=1 end
 	return tostring(math.floor(n*H.Precision)/H.Precision)..H.Units[i]
 end
 local function refresh()
@@ -122,8 +119,7 @@ end
 
 local function wirePops()
 	-- Pass 90: SWING, CARDS and QUALITY are gone from the game view, so they leave this list too
-	-- Pass 8 round 12: the MAP button is RIDE now, so the pop wiring follows the label.
-	local names = { "BAG", "GEMS", "PARTY", "RIDE", "SHOP", "SET" }
+	local names = { "BAG", "GEMS", "PARTY", "MAP", "SHOP", "SET" }
 	for _, g in ipairs(gui:GetChildren()) do
 		if g:IsA("ScreenGui") then
 			for _, d in ipairs(g:GetDescendants()) do

@@ -14,6 +14,7 @@ PAINT = h.BETA / "server" / "WorldPaint.luau"
 PAINT_MAP = h.MAP / "Server" / "WorldPaint.luau"
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class LowWallPaintTest(unittest.TestCase):
     def setUp(self) -> None:
         self.src = h.text(PAINT)

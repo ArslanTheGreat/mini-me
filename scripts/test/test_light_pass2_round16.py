@@ -29,6 +29,7 @@ print("PASS moodlight dim epsilon")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MoodLightAlreadyDimTest(unittest.TestCase):
     def test_epsilon_constant_and_tone_guard(self) -> None:
         src = h.text(MOOD)

@@ -12,6 +12,7 @@ FILES = [
 ]
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass16Round10(unittest.TestCase):
     def setUp(self) -> None:
         self.raws = [p.read_text(encoding="utf-8") for p in FILES]

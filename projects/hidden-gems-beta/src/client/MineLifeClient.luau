@@ -108,8 +108,6 @@ local lastShown = 100
 local function drawHealth()
 	local h = player:GetAttribute("Mine_Health")
 	if type(h) ~= "number" then h = 100 end
-	-- Pass 11 round 12: NaN Mine_Health falls back to full.
-	if h ~= h then h = 100 end
 	h = math.clamp(h, 0, 100)
 	if math.abs(h - lastShown) > 0.01 then
 		lastShown = h
@@ -233,17 +231,13 @@ local function pickTier(): number
 	if type(p) ~= "number" then
 		return 1
 	end
-	-- Pass 11 round 9: a non-finite or below-1 saved pick falls back to tier 1.
-	if not (p >= 1) or p == math.huge then
-		return 1
-	end
 	return math.clamp(math.floor(p), 1, PickaxeTiers.MAX_TIER)
 end
 
 -- A real R6 swing: Shared/PickaxeSwing writes the R6 Right Shoulder on the 30 fps clip clock.
 local function swingArm(onImpact)
 	local ch = player.Character
-	return PickaxeSwing.play(ch, "swing", onImpact)
+	PickaxeSwing.play(ch, "swing", onImpact)
 end
 
 -- Pass 91 replayed the arm when the server landed a blow. Pass 136 lands the blow from the arm's own
@@ -256,15 +250,11 @@ local function toolOnCharacter(): Instance?
 		return nil
 	end
 	for _, child in ipairs(ch:GetChildren()) do
-		-- Pass 13 round 12: a disabled pickaxe is bare-hand: no swing.
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 			-- Pass 6 round 5: a pickaxe without a Handle BasePart cannot swing; bare hand does nothing.
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
-				-- Pass 14 round 15: a hidden handle is not a visible pickaxe in hand.
-				if (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then
-					return child
-				end
+				return child
 			end
 		end
 	end
@@ -274,7 +264,7 @@ end
 local function reachNow(): number
 	local tool = toolOnCharacter()
 	local r = tool and tool:GetAttribute("Reach")
-	if type(r) == "number" and r > 0 and r == r and math.abs(r) ~= math.huge then
+	if type(r) == "number" and r > 0 then
 		return r
 	end
 	return 13
@@ -397,17 +387,6 @@ local function startStrike(stage: number)
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
 		publishPattern(0, "idle", false)
-		-- Pass 16 round 16: an early refusal must not leave a click cooldown behind.
-		nextSwingAt = 0
-		return
-	end
-	-- Pass 16 round 8: a non-nil SeatPart refuses the strike even when Sit has not flipped yet.
-	if hum.SeatPart ~= nil then
-		PickaxeClip.patternReset(pattern)
-		stopPatternLoop()
-		publishPattern(0, "idle", false)
-		-- Pass 17 round 9: a refused SeatPart strike must not leave the click cooldown behind.
-		nextSwingAt = 0
 		return
 	end
 	startPatternLoop()
@@ -424,21 +403,9 @@ local function startStrike(stage: number)
 	if aim.X == math.huge or aim.X == -math.huge or aim.Y == math.huge or aim.Y == -math.huge or aim.Z == math.huge or aim.Z == -math.huge then
 		aim = Vector3.new(0, 0, -1)
 	end
-	-- Pass 15 round 14: huge finite aim components can overflow Magnitude to infinity; fall back before faceAim.
-	local aimMag = aim.Magnitude
-	if not (aimMag >= 0.1) or aimMag == math.huge or aimMag ~= aimMag then
-		aim = Vector3.new(0, 0, -1)
-	end
 	-- PASS 337: face the body along the flat camera aim before the swing, so the torso faces the
 	-- seam the hit uses (Play shot 11 had body dot seam -0.1653 while camera aim dot seam was 0.94).
-	-- Pass 16 round 19: a refused aim means the body cannot face the seam; cancel before the pattern starts.
-	if not PickaxeSwing.faceAim(ch, aim) then
-		PickaxeClip.patternReset(pattern)
-		stopPatternLoop()
-		publishPattern(0, "idle", false)
-		nextSwingAt = 0
-		return
-	end
+	PickaxeSwing.faceAim(ch, aim)
 	publishPattern(stage, "active", false)
 	print(string.format("[Swing] click %d/%d %s (%s): %d frames at %d fps, contact frame %d at %.4f s (one hit)",
 		stage, PickaxeClip.PATTERN_COUNT, row.name, row.id, row.frames, PickaxeClip.FPS,
@@ -447,7 +414,7 @@ local function startStrike(stage: number)
 	print(string.format("[Swing] arc aim %.2f,%.2f,%.2f tier %d reach %.1f", aim.X, aim.Y, aim.Z, tier, reachNow()))
 	local sent = false
 	-- Pass 136: the arm starts on the tap, but the blow waits for the contact frame recorded in the strike row.
-	local swingLength = swingArm(function()
+	swingArm(function()
 		if sent then
 			return
 		end
@@ -455,10 +422,6 @@ local function startStrike(stage: number)
 		local live = player.Character
 		local liveHum = live and live:FindFirstChildOfClass("Humanoid")
 		if live ~= ch or not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then
-			return
-		end
-		-- Pass 14 round 18: a non-number or infinite Health at contact is not a living body.
-		if type(liveHum.Health) ~= "number" or liveHum.Health == math.huge or liveHum.Health == -math.huge then
 			return
 		end
 		-- Pass 9 round 6: NaN health at contact is not a living body either; do not send the blow.
@@ -469,17 +432,8 @@ local function startStrike(stage: number)
 		if liveHum.Sit == true or liveHum.PlatformStand == true then
 			return
 		end
-		-- Pass 16 round 8: a non-nil SeatPart cancels the contact blow even when Sit has not flipped yet.
-		if liveHum.SeatPart ~= nil then
-			return
-		end
 		-- Pass 9 round 2: if a HUD panel opened after the tap, the contact blow is cancelled too.
 		if edgeMenuOpen() then
-			return
-		end
-		-- Pass 14 round 20: a pickaxe disabled, hidden or unequipped before contact cancels the blow.
-		if not toolOnCharacter() then
-			print("[Swing] pickaxe no longer usable at contact: blow cancelled")
 			return
 		end
 		sent = true
@@ -488,54 +442,23 @@ local function startStrike(stage: number)
 			stage, row.contactFrame, row.contactTime, aim.X, aim.Y, aim.Z, target, where))
 		local ev = liveSwingRemote()
 		if ev then
-			-- Pass 16 round 18: a failing Swing remote must not throw out of the contact callback.
-			local okSend, errSend = pcall(function()
-				ev:FireServer(aim)
-			end)
-			if not okSend then
-				print("[Swing] Swing remote failed: " .. tostring(errSend))
-			end
+			ev:FireServer(aim)
 		else
 			print("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")
 		end
 	end)
-	-- Pass 17 round 11: a non-number or infinite swing length is a refused play; normalize it so the rollback runs.
-	if type(swingLength) ~= "number" or swingLength ~= swingLength or math.abs(swingLength) == math.huge then
-		swingLength = 0
-	end
-	-- Pass 16 round 15: a refused R6 play must not consume the pattern stage or the click cooldown.
-	if not swingLength or swingLength <= 0 then
-		PickaxeClip.patternReset(pattern)
-		stopPatternLoop()
-		publishPattern(0, "idle", false)
-		nextSwingAt = 0
-		return
-	end
 end
 
 local function swingGap(): number
 	local tool = toolOnCharacter()
 	local fromTool = tool and tool:GetAttribute("Cooldown")
-	-- Pass 11 round 10: an infinite Cooldown must not block every swing for ever.
-	if fromTool == math.huge or fromTool == -math.huge then
-		fromTool = nil
-	end
 	if type(fromTool) == "number" and fromTool > 0 then
 		return fromTool
 	end
 	local record = PickaxeTiers.forPick(pickTier())
 	local gap = record and record.gap
-	-- Pass 14 round 19: an infinite or NaN tier gap would set nextSwingAt to infinity and block all clicks.
-	if type(gap) == "number" and (gap == math.huge or gap == -math.huge or gap ~= gap) then
-		gap = nil
-	end
 	if type(gap) == "number" and gap > 0 then
 		return gap
-	end
-	-- Pass 15 round 17: a non-positive, NaN or infinite HIT_INTERVAL must not remove the swing cooldown.
-	local fallback = tonumber(PickaxeTiers.HIT_INTERVAL)
-	if not fallback or fallback ~= fallback or fallback <= 0 or fallback == math.huge then
-		return 0.66
 	end
 	return PickaxeTiers.HIT_INTERVAL or 0.66
 end
@@ -551,15 +474,7 @@ local function swing()
 	if not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) then
 		return
 	end
-	-- Pass 14 round 17: non-number or infinite Health is not a living body before a click.
-	if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then
-		return
-	end
 	if hum.Sit == true or hum.PlatformStand == true then
-		return
-	end
-	-- Pass 16 round 8: a non-nil SeatPart refuses the click even when Sit has not flipped yet.
-	if hum.SeatPart ~= nil then
 		return
 	end
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
@@ -568,8 +483,6 @@ local function swing()
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
 		publishPattern(0, "idle", false)
-		-- Pass 17 round 10: a bare-hand click must not leave a stale cooldown behind.
-		nextSwingAt = 0
 		return
 	end
 	local now = os.clock()
@@ -692,12 +605,6 @@ end
 local function popFlash(at, rank)
 	-- Pass 4 round 11: a malformed CorePop payload is ignored before any pooled flash moves.
 	if typeof(at) ~= "Vector3" then
-		return
-	end
-	-- Pass 11 round 11: a NaN or infinite CorePop point must be ignored too.
-	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z
-		or at.X == math.huge or at.X == -math.huge or at.Y == math.huge or at.Y == -math.huge
-		or at.Z == math.huge or at.Z == -math.huge then
 		return
 	end
 	-- Pass 6 round 6: a malformed CorePop rank is ignored before the flash reads its colour.
@@ -930,18 +837,6 @@ local function hookTool(tool: Instance)
 	end
 	hooked[tool] = true
 	local asTool = tool :: Tool
-	-- Pass 15 round 15: a ToolId swap or late ToolId must reset the pattern to straight down at once.
-	tool:GetAttributeChangedSignal("ToolId"):Connect(function()
-		-- Pass 16 round 17: stop a live R6 swing arm when the ToolId changes.
-		local liveChar = player.Character
-		if liveChar then
-			PickaxeSwing.stop(liveChar)
-		end
-		PickaxeClip.patternReset(pattern)
-		stopPatternLoop()
-		publishPattern(0, "idle", false)
-		nextSwingAt = 0
-	end)
 	asTool.Activated:Connect(function()
 		if tool:GetAttribute("ToolId") == "pickaxe" then
 			swing()
@@ -1040,11 +935,6 @@ player.CharacterAdded:Connect(function(char)
 	publishPattern(0, "idle", false)
 	nextSwingAt = 0
 	task.wait(0.6)
-	-- Pass 15 round 16: a dead or invalid body after the settle wait must not rehook tools.
-	local hum = char and char:FindFirstChildOfClass("Humanoid")
-	if not hum or type(hum.Health) ~= "number" or hum.Health <= 0 or hum.Health ~= hum.Health or hum.Health == math.huge or hum.Health == -math.huge then
-		return
-	end
 	if player.Character ~= char then
 		return
 	end

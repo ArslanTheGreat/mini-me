@@ -47,6 +47,7 @@ print("PASS9 R17 PAID OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass9Round17(unittest.TestCase):
     def setUp(self) -> None:
         self.mining = base.MINING.read_text(encoding="utf-8")

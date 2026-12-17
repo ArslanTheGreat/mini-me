@@ -15,7 +15,7 @@ local P = {
 	timber = Color3.fromRGB(104, 78, 54),
 	petalA = Color3.fromRGB(178, 146, 116),
 	petalB = Color3.fromRGB(150, 130, 138),
-	petalC = Color3.fromRGB(160, 144, 110),
+	petalC = Color3.fromRGB(186, 168, 128),
 	petalD = Color3.fromRGB(132, 146, 116),
 	cloud = Color3.fromRGB(120, 122, 128),
 	mist = Color3.fromRGB(132, 134, 138),
@@ -107,9 +107,6 @@ local function guardCliffGardens()
 			if not held then
 				d.Transparency = 1
 				d.CastShadow = false
-				d.CanCollide = false
-				d.CanQuery = false
-				d.CanTouch = false
 				d:SetAttribute("HG_HidBy", "RusticShapes")
 				hidden += 1
 			end
@@ -335,13 +332,7 @@ local GROUPS = {
 	{ name = "clouds", names = { "Cloud", "Soft cloud shoulder", "MistBank" }, cap = 240, build = cloud },
 }
 
-local started = false
-
 function Shapes.start()
-	if started then
-		return
-	end
-	started = true
 	local old = workspace:FindFirstChild("HG_RusticShapes")
 	if old then
 		old:Destroy()
@@ -396,9 +387,6 @@ function Shapes.start()
 			built += added - before
 			d.Transparency = 1
 			d.CastShadow = false
-			d.CanCollide = false
-			d.CanQuery = false
-			d.CanTouch = false
 			d:SetAttribute("HG_HidBy", "RusticShapes")
 			hidden += 1
 		end

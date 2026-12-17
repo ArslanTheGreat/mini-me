@@ -69,10 +69,6 @@ local function poolIntact(): boolean
 		if not slot.part or not slot.part.Parent then
 			return false
 		end
-		-- Pass 11 round 14: a destroyed billboard or label also needs a rebuilt pool.
-		if not slot.billboard or not slot.billboard.Parent or not slot.label or not slot.label.Parent then
-			return false
-		end
 	end
 	return true
 end
@@ -297,15 +293,6 @@ local function shake(heavy: boolean)
 	task.spawn(function()
 		local started = os.clock()
 		while os.clock() - started < row.seconds do
-			-- Pass 17 round 19: an infinite Health body stops the camera shake too.
-			local shakeHealth = humanoid.Health
-			if type(shakeHealth) == "number" and (shakeHealth == math.huge or shakeHealth == -math.huge) then
-				break
-			end
-			-- Pass 18 round 20: a non-number Health body stops the camera shake too.
-			if type(shakeHealth) ~= "number" then
-				break
-			end
 			-- Pass 8 round 12: stop on death or when the player turns /shake off mid-shake.
 			if state.shakeToken ~= token or not humanoid.Parent
 				or player:GetAttribute("HG_CamShake") ~= true
@@ -686,12 +673,6 @@ local function onCorePop(at, _rank)
 	if typeof(at) ~= "Vector3" then
 		return
 	end
-	-- Pass 17 round 20: a NaN or infinite CorePop point cannot be keyed or searched.
-	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z
-		or at.X == math.huge or at.X == -math.huge or at.Y == math.huge or at.Y == -math.huge
-		or at.Z == math.huge or at.Z == -math.huge then
-		return
-	end
 	-- Pass 10 round 13: concurrent duplicate drops at the same point share one retry chain.
 	local pendingKey = tostring(at.X) .. "," .. tostring(at.Y) .. "," .. tostring(at.Z)
 	if pendingCorePops[pendingKey] then
@@ -749,18 +730,8 @@ local function onImpact(at, _tier, hitColour, breaking)
 	if typeof(at) ~= "Vector3" then
 		return
 	end
-	-- Pass 11 round 15: a NaN or infinite Impact point must be ignored.
-	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z
-		or at.X == math.huge or at.X == -math.huge or at.Y == math.huge or at.Y == -math.huge
-		or at.Z == math.huge or at.Z == -math.huge then
-		return
-	end
 	local character = state.character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	-- Pass 17 round 18: a non-number or infinite Health body is not a living body; ignore the impact.
-	if humanoid and (type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or math.abs(humanoid.Health) == math.huge) then
-		return
-	end
 	if not character or player.Character ~= character or not humanoid or humanoid.Health <= 0 then
 		return
 	end
@@ -814,10 +785,6 @@ local function onImpact(at, _tier, hitColour, breaking)
 		-- Pass 5 round 17: the equipped pickaxe Tier is the authority for the hit number too.
 		local points = Juice.hitPoints(pickNow(), hits)
 		local dealt = seam and seam:GetAttribute("LastHitPoints")
-		-- Pass 11 round 16: an infinite LastHitPoints must not force a critical number.
-		if dealt == math.huge or dealt == -math.huge or dealt ~= dealt then
-			dealt = nil
-		end
 		if type(dealt) == "number" and dealt > 0 then
 			points = math.clamp(math.floor(dealt), 1, 2)
 		end

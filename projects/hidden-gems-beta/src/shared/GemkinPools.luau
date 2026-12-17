@@ -14,6 +14,7 @@
 
 local Config = require(script.Parent.Config)
 local Roster = require(script.Parent.Roster)
+local GemkinMining = require(script.Parent.GemkinMining)
 
 local Pools = {}
 
@@ -54,9 +55,10 @@ Pools.areas = { "gate", "fields", "caves", "road", "trail", "deep" }
 Pools.areaFavour = { gate = "Radiant", fields = "Gale", caves = "Ember", road = "Tide", trail = "Verdant", deep = "Umbra" }
 Pools.areaFactor = 2.5
 
--- PASS 195: every row spends the same weight budget. A short row (a grade I row has four girls, not
--- eight) used to hand out its girls faster than a full one. The spare weight is the share of a roll that
--- finds nobody, so the whole table keeps the rates the balance doc lists.
+-- PASS 195: every row spends the same weight budget. A grade I row has four girls (Common and Uncommon
+-- only) where a grade II row has eight, so its weights summed to 2,784 instead of 3,212 and its girls came
+-- out 13 to 21 per cent faster than the doubled target. The spare weight is the share of a roll that finds
+-- nobody, so a short row can no longer hand out its girls faster than a full one.
 Pools.rowWeight = 2 * (Pools.rarityWeight.Common + Pools.rarityWeight.Uncommon + Pools.rarityWeight.Rare + Pools.rarityWeight.Epic)
 
 -- the area an ore stands in: the deep cavern by its region or floor, a cave mouth by its region, and the
@@ -117,22 +119,6 @@ local ROWS = {
 
 	{ floor = 2, kind = "Shard", tier = 2, girls = { "elska", "nan", "lyn", "ode", "sera", "tove", "ysolde", "dora" } },
 
-	-- PASS 305: THE EMPTY WINDOWS. A node whose grade and floor had no row could never give a copy; this map
-	-- had 23 such nodes. These rows fill the windows the map's own ore uses and follow the settled rules: a
-	-- girl's tier is the floor's level plus or minus one, grade I is mostly Common with a little Uncommon,
-	-- grade II opens Common to Epic, and the area bias is left exactly as it was.
-	{ floor = 0, kind = "Gem", tier = 2, girls = { "wren", "greta", "bess", "kit", "pippa", "letty", "lune", "sakura" } },
-
-	{ floor = 0, kind = "Seam", tier = 1, girls = { "peg", "coby", "ria", "roselle" } },
-
-	{ floor = 0, kind = "Seam", tier = 2, girls = { "sook", "tavi", "pip", "mara", "nellmoon", "letty", "lune", "sakura" } },
-
-	{ floor = 1, kind = "Gem", tier = 1, girls = { "tavi", "hild", "ede", "mira" } },
-
-	{ floor = 2, kind = "Outcrop", tier = 2, girls = { "ivo", "anwe", "tobit", "fen", "wrenna", "sera", "cass", "dora" } },
-
-	{ floor = 2, kind = "Star", tier = 2, girls = { "nan", "ede", "mira", "lyn", "tove", "bree", "ysolde", "cass" } },
-
 }
 
 local function wordFor(share)
@@ -160,7 +146,7 @@ for _, spec in ipairs(ROWS) do
 	local kept, total, seen = {}, 0, {}
 	for _, id in ipairs(spec.girls) do
 		local girl = Roster.byId[id]
-		local mining = girl and girl.mining
+		local mining = GemkinMining[id] or (girl and girl.mining)
 		local tier = mining and mining.tier
 		local rarity = mining and mining.rarity
 		local least, most = 0, Pools.maxFloor[id]
@@ -209,11 +195,6 @@ Pools.mapGirls = {
 		{ id = "nessagill", zones = { ColonnadeHall = true }, floors = { [2] = true }, tier = 2, share = 0.18 },
 		{ id = "orieltallow", zones = { Shrine = true }, floors = { [2] = true }, tier = 3, share = 0.18 },
 	},
-	LostMeridian = {
-		{ id = "astrapell", zones = { SeamFloor = true }, floors = { [0] = true, [1] = true }, tier = 2, share = 0.14 },
-		{ id = "vesperloam", zones = { BrokenBridge = true }, floors = { [2] = true }, tier = 2, share = 0.18 },
-		{ id = "cygnetrill", zones = { FarWall = true }, floors = { [2] = true }, tier = 3, share = 0.045 },
-	},
 }
 
 for map, specs in Pools.mapGirls do
@@ -222,7 +203,7 @@ for map, specs in Pools.mapGirls do
 	end
 	for _, spec in ipairs(specs) do
 		local girl = Roster.byId[spec.id]
-		local mining = girl and girl.mining
+		local mining = GemkinMining[spec.id] or (girl and girl.mining)
 		if not (girl and mining) then
 			warn("GemkinPools: map row girl " .. tostring(spec.id) .. " is not in the Roster")
 		else
@@ -273,7 +254,7 @@ for map, specs in Pools.mapGirls do
 	end
 	for _, spec in ipairs(specs) do
 		local girl = Roster.byId[spec.id]
-		local mining = girl and girl.mining
+		local mining = GemkinMining[spec.id] or (girl and girl.mining)
 		if girl and mining then
 			for floor in pairs(spec.floors) do
 				local tier = spec.tier

@@ -101,8 +101,7 @@ local function wantedIds(player): ({ [string]: boolean }, { string })
 	local want = {}
 	local order = {}
 	local pick = tonumber(player:GetAttribute("BETA_Pick"))
-	-- Pass 17 round 6: an infinite BETA_Pick is not a pick level and grants no pickaxe.
-	if pick and pick >= 1 and pick ~= math.huge and pick ~= -math.huge then
+	if pick and pick >= 1 then
 		want.pickaxe = true
 		table.insert(order, "pickaxe")
 	end
@@ -138,16 +137,12 @@ local function gripOnEquip(tool, player)
 	gripped[tool] = true
 	local lastChar = nil
 	tool.Equipped:Connect(function()
-		-- Pass 17 round 5: a repurposed Tool is not the pickaxe and cannot install its grip.
-		if tool:GetAttribute("ToolId") ~= "pickaxe" then
-			return
-		end
 		local char = player.Character
 		lastChar = char
 		Pickaxe.grip(tool, char)
 		-- the engine's RightGrip weld can arrive a frame after this signal, so grip once more after it
 		task.delay(0.3, function()
-			if char and tool:GetAttribute("ToolId") == "pickaxe" and tool.Parent == char and char.Parent and player.Character == char then
+			if char and tool.Parent == char and char.Parent and player.Character == char then
 				Pickaxe.grip(tool, char)
 			end
 		end)
@@ -362,9 +357,8 @@ function ToolOwn.equipped(player, id)
 	if tool and tool:IsA("Tool") and not tool.Name:find("_retired_") then
 		return tool
 	end
-	-- Pass 11 round 18: the fallback scan must skip retired tools too.
 	for _, child in ipairs(char:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == id and not child.Name:find("_retired_") then
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == id then
 			return child
 		end
 	end
@@ -395,14 +389,6 @@ function ToolOwn.equip(player, id): string
 		if type(humanoid.Health) == "number" and not (humanoid.Health > 0) then
 			return "dead humanoid"
 		end
-		-- Pass 17 round 7: an infinite Health body is not a living body; do not hand out a tool.
-		if type(humanoid.Health) == "number" and (humanoid.Health == math.huge or humanoid.Health == -math.huge) then
-			return "dead humanoid"
-		end
-		-- Pass 18 round 19: a non-number Health body is not a living body either.
-		if type(humanoid.Health) ~= "number" then
-			return "dead humanoid"
-		end
 		local tool = findOne(player, id)
 		if tool and id == "pickaxe" and not pickaxeCurrent(player, id, tool) then
 			-- BETA_Pick changed or the borrowed template changed: rebuild before putting it in hand
@@ -431,10 +417,6 @@ function ToolOwn.equip(player, id): string
 		end
 		-- Pass 10 round 20: NaN health after the wait is dead too.
 		if type(liveHum.Health) == "number" and not (liveHum.Health > 0) then
-			return "dead humanoid"
-		end
-		-- Pass 18 round 17: a non-number or infinite Health after the wait is dead too.
-		if type(liveHum.Health) ~= "number" or liveHum.Health == math.huge or liveHum.Health == -math.huge then
 			return "dead humanoid"
 		end
 		local hand = ToolOwn.equipped(player, id)
@@ -502,10 +484,6 @@ function ToolOwn.start()
 				end
 				-- Pass 10 round 20: NaN health is dead too; do not hand a tool back.
 				if type(hum.Health) == "number" and not (hum.Health > 0) then
-					return
-				end
-				-- Pass 18 round 18: a non-number or infinite Health body is not living.
-				if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then
 					return
 				end
 				ToolOwn.sync(player)

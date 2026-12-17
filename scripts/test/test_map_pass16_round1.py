@@ -16,6 +16,7 @@ def code(text: str) -> str:
     return "\n".join(line.split("--", 1)[0] for line in text.replace("\r\n", "\n").splitlines())
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass16Round1(unittest.TestCase):
     def setUp(self) -> None:
         self.sources = [code(p.read_text(encoding="utf-8")) for p in FILES]

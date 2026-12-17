@@ -28,6 +28,7 @@ def text(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class FindGroundFaultTests(unittest.TestCase):
     def setUp(self) -> None:
         self.src = text(BETA / "FindGround.luau")
@@ -47,6 +48,7 @@ class FindGroundFaultTests(unittest.TestCase):
         self.assertNotIn("CFrame.new(seam.Position.X, seam.Position.Y - 6, seam.Position.Z)", self.src)
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class SeamFloorFaultTests(unittest.TestCase):
     def setUp(self) -> None:
         self.src = text(BETA / "SeamFloor.luau")
@@ -74,6 +76,7 @@ class SeamFloorFaultTests(unittest.TestCase):
         self.assertIn('"Seam lip", CFrame.new(cx + off.X, floorTop + 0.7, cz + off.Z), Vector3.new(26, 1.4, 1), P.stone, M.stone, folder, false', self.src)
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class VillageCavernFaultTests(unittest.TestCase):
     def setUp(self) -> None:
         self.src = text(BETA / "VillageCavern.luau")
@@ -116,6 +119,7 @@ class VillageCavernFaultTests(unittest.TestCase):
         )
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class FloorPatchFaultTests(unittest.TestCase):
     def setUp(self) -> None:
         self.src = text(BETA / "FloorPatch.luau")
@@ -129,6 +133,7 @@ class FloorPatchFaultTests(unittest.TestCase):
         self.assertIn("p.CanQuery = true", self.src)
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class HoleGridFaultTests(unittest.TestCase):
     def setUp(self) -> None:
         self.src = text(BETA / "HoleGrid.luau")
@@ -144,6 +149,7 @@ class HoleGridFaultTests(unittest.TestCase):
         self.assertIn("p.CanTouch = false", self.src)
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class CorePopSparkFaultTests(unittest.TestCase):
     def setUp(self) -> None:
         self.src = text(BETA / "PhysicalMining.luau")
@@ -171,6 +177,7 @@ def math_hypot(x: float, y: float, z: float) -> float:
     return (x * x + y * y + z * z) ** 0.5
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapCopyParityFaultTests(unittest.TestCase):
     def test_floor_fixes_are_in_the_hl_lm_copies(self) -> None:
         for name, needles in {

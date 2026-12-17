@@ -36,12 +36,6 @@ player.CameraMaxZoomDistance = 12
 local PickaxeSwing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeSwing"))
 local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeTiers"))
 local Pickaxe = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Pickaxe"))
-local PickaxeCarry
-if script and script.Parent then
-	PickaxeCarry = require(script.Parent:WaitForChild("PickaxeCarry"))
-else
-	PickaxeCarry = { attach = function() end, detach = function() end, reset = function() end }
-end
 
 local TARGET_STUDS = PickaxeTiers.TARGET_STUDS
 
@@ -74,10 +68,6 @@ local function tierNow(): number
 	local t = player:GetAttribute("BETA_Pick")
 	-- Pass 7 round 13: NaN is a number but not a tier; reject it with the same comparison.
 	if type(t) ~= "number" or not (t >= 1) then
-		return 0
-	end
-	-- Pass 17 round 3: an infinite BETA_Pick is not a tier; read it as no tier.
-	if t == math.huge or t == -math.huge then
 		return 0
 	end
 	-- Pass 9 round 11: a fractional or over-max tier must display as the whole ladder tier it means.
@@ -125,14 +115,7 @@ end
 local function pickaxeIn(char)
 	for _, child in ipairs(char:GetChildren()) do
 		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
-			-- Pass 13 round 10: a pickaxe without a Handle BasePart is not a usable pickaxe in hand.
-			local handle = child:FindFirstChild("Handle")
-			if handle and handle:IsA("BasePart") then
-				-- Pass 16 round 14: a disabled or hidden pickaxe is not usable in hand.
-				if child.Enabled ~= false and (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then
-					return child
-				end
-			end
+			return child
 		end
 	end
 	return nil
@@ -142,61 +125,17 @@ local bound = setmetatable({}, { __mode = "k" })
 local equippedChar = setmetatable({}, { __mode = "k" })
 local pendingFit = setmetatable({}, { __mode = "k" })
 local watchingId = setmetatable({}, { __mode = "k" })
--- Pass 14 round 4: track the ToolId watcher so a rebind replaces it instead of adding another.
-local idConns = setmetatable({}, { __mode = "k" })
--- Pass 16 round 12: keep one Equipped and one Unequipped hook when a Tool returns to the pickaxe ToolId.
-local eqConns = setmetatable({}, { __mode = "k" })
-local unConns = setmetatable({}, { __mode = "k" })
-
--- Pass 15 round 19: bindTool is declared before refresh, so its ToolId watcher calls through this forward hook.
-local refreshHook = nil
 
 local function bindTool(tool)
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then
 		return
 	end
 	bound[tool] = true
-	-- Pass 14 round 4: drop an older ToolId watcher before a rebound tool gets a fresh one.
-	if idConns[tool] then
-		idConns[tool]:Disconnect()
-		idConns[tool] = nil
-	end
-	-- Pass 13 round 13: if this Tool is reused with another ToolId, release swing and carry and allow a later bind.
-	idConns[tool] = tool:GetAttributeChangedSignal("ToolId"):Connect(function()
-		if tool:GetAttribute("ToolId") ~= "pickaxe" then
-			local char = equippedChar[tool] or player.Character
-			equippedChar[tool] = nil
-			PickaxeSwing.detach(tool, char)
-			PickaxeCarry.detach(tool, char)
-			bound[tool] = nil
-		end
-		-- Pass 15 round 19: repaint the notice and rebind state on any ToolId change.
-		if refreshHook then
-			task.defer(refreshHook)
-		end
-	end)
 
 	-- Pass 136: the swing is played in one place, MineLifeClient's HG_Swing, which starts the arm on the click
 	-- and lands the blow on the impact marker. A second play here restarted the pose in the middle of a swing.
 
-	-- Pass 16 round 12: a ToolId round trip rebinds the Tool; replace its old equip hooks instead of stacking them.
-	if eqConns[tool] then
-		eqConns[tool]:Disconnect()
-		eqConns[tool] = nil
-	end
-	if unConns[tool] then
-		unConns[tool]:Disconnect()
-		unConns[tool] = nil
-	end
-	eqConns[tool] = tool.Equipped:Connect(function()
-		-- Pass 16 round 20: a repurposed Tool is not the pickaxe and cannot use the pickaxe equip hook.
-		if tool:GetAttribute("ToolId") ~= "pickaxe" then
-			return
-		end
-		-- Pass 17 round 4: a disabled or locked pickaxe cannot bind the equipped grip and carry.
-		if tool.Enabled == false then
-			return
-		end
+	tool.Equipped:Connect(function()
 		local char = player.Character
 		if not char then
 			return
@@ -204,49 +143,21 @@ local function bindTool(tool)
 		if tool.Parent ~= char or player.Character ~= char then
 			return
 		end
-		-- Pass 16 round 13: a hidden Handle cannot bind the equipped pickaxe.
-		local handleEq = tool:FindFirstChild("Handle")
-		if not handleEq or not handleEq:IsA("BasePart") or (handleEq.Transparency or 0) >= 1 or (handleEq.LocalTransparencyModifier or 0) >= 1 then
-			return
-		end
-		-- Pass 18 round 2: a non-number or NaN Transparency is not a visible Handle either.
-		if type(handleEq.Transparency) ~= "number" or handleEq.Transparency ~= handleEq.Transparency or type(handleEq.LocalTransparencyModifier) ~= "number" or handleEq.LocalTransparencyModifier ~= handleEq.LocalTransparencyModifier then
-			return
-		end
 		fit(tool)
 		equippedChar[tool] = char
 		PickaxeSwing.attach(tool, char)
 		PickaxeSwing.idle(char)
-		PickaxeCarry.attach(tool, char)
 		local handle = tool:FindFirstChild("Handle")
 		print(string.format("[Pick] %s equipped: %s studs, joint on Handle, track %.2f s",
 			tool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))
 	end)
 
-	unConns[tool] = tool.Unequipped:Connect(function()
-		-- Pass 16 round 20: a repurposed Tool is not the pickaxe and cannot use the pickaxe unequip hook.
-		if tool:GetAttribute("ToolId") ~= "pickaxe" then
-			return
-		end
+	tool.Unequipped:Connect(function()
 		local char = equippedChar[tool] or player.Character
 		equippedChar[tool] = nil
 		PickaxeSwing.detach(tool, char)
-		PickaxeCarry.detach(tool, char)
 		print(string.format("[Pick] %s put away: joint released, frame loop stopped", tool.Name))
 	end)
-	-- Pass 15 round 18: an already equipped pickaxe must bind swing grip and carry when bindTool first sees it.
-	local charNow = player.Character
-	if charNow and tool.Parent == charNow and tool.Enabled ~= false then
-		-- Pass 16 round 13: a hidden Handle cannot bind the already equipped pickaxe.
-		local handleNow = tool:FindFirstChild("Handle")
-		if handleNow and handleNow:IsA("BasePart") and (handleNow.Transparency or 0) < 1 and (handleNow.LocalTransparencyModifier or 0) < 1 then
-		fit(tool)
-		equippedChar[tool] = charNow
-		PickaxeSwing.attach(tool, charNow)
-		PickaxeSwing.idle(charNow)
-		PickaxeCarry.attach(tool, charNow)
-		end
-	end
 end
 
 -- Pass 3 round 20: a respawn hands the pickaxe back after the server's 0.6 s sync and 0.8 s equip.
@@ -267,11 +178,6 @@ local function refresh()
 	end
 	-- Pass 10 round 1: NaN health is dead too, so the no-pick notice stays hidden.
 	if type(hum.Health) == "number" and not (hum.Health > 0) then
-		notice.Visible = false
-		return
-	end
-	-- Pass 14 round 5: a non-number or infinite Health is not a living body; hide the notice.
-	if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then
 		notice.Visible = false
 		return
 	end
@@ -307,23 +213,9 @@ local function refresh()
 				if fitDone[tool] then
 					return
 				end
-				-- Pass 15 round 20: the delayed fit must not scale or attach a Tool whose ToolId changed, disabled or lost its visible Handle.
-				local toolId = tool:GetAttribute("ToolId")
-				local handle = tool:FindFirstChild("Handle")
-				if toolId ~= "pickaxe" or tool.Enabled == false or not handle or not handle:IsA("BasePart") then
-					return
-				end
-				if (handle.Transparency or 0) >= 1 or (handle.LocalTransparencyModifier or 0) >= 1 then
-					return
-				end
-				-- Pass 18 round 2: a non-number or NaN Transparency is not a visible Handle either.
-				if type(handle.Transparency) ~= "number" or handle.Transparency ~= handle.Transparency or type(handle.LocalTransparencyModifier) ~= "number" or handle.LocalTransparencyModifier ~= handle.LocalTransparencyModifier then
-					return
-				end
 				if tool.Parent == char and char.Parent and player.Character == char then
 					fit(tool)
 					PickaxeSwing.attach(tool, char)
-					PickaxeCarry.attach(tool, char)
 				end
 			end)
 		end
@@ -332,9 +224,6 @@ local function refresh()
 		print(string.format("[Pick] no pickaxe tool in the character yet, tools in character %d", tools))
 	end
 end
-
--- Pass 15 round 19: let bindTool's ToolId watcher request a fresh notice and bind.
-refreshHook = refresh
 
 local watchedChar = nil
 local watchedConns = {}
@@ -359,10 +248,7 @@ local function watch(char)
 		if child:IsA("Tool") then
 			-- Pass 4 round 19: a removed pickaxe releases its swing pose before the refresh.
 			if child:GetAttribute("ToolId") == "pickaxe" then
-				-- Pass 13 round 17: drop the old character link when the pickaxe leaves the body.
-				equippedChar[child] = nil
 				PickaxeSwing.detach(child, char)
-				PickaxeCarry.detach(child, char)
 			end
 			task.defer(refresh)
 		end
@@ -388,16 +274,11 @@ player.CharacterAdded:Connect(function(char)
 	if type(hum.Health) == "number" and not (hum.Health > 0) then
 		return
 	end
-	-- Pass 14 round 5: a non-number or infinite Health body must not be watched after the settle wait.
-	if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then
-		return
-	end
 	watch(char)
 	task.delay(0.5, refresh)
 	task.delay(1.2, refresh)
 end)
 player.CharacterRemoving:Connect(function()
-	PickaxeCarry.reset()
 	notice.Visible = false
 	-- Pass 3 round 16: drop the old rig watchers at once, not when the next CharacterAdded settles.
 	for _, connection in ipairs(watchedConns) do

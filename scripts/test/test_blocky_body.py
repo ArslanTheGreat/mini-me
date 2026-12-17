@@ -36,6 +36,7 @@ def strip_comments(source: str) -> str:
     return "\n".join(line.split("--", 1)[0] for line in source.splitlines())
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class BlockyBodyTest(unittest.TestCase):
     def setUp(self) -> None:
         self.body = text(BODY)

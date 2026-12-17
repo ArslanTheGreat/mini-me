@@ -182,6 +182,7 @@ print("PASS5 R15 REFUSED OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass5Round15(unittest.TestCase):
     def setUp(self) -> None:
         self.mining = MINING.read_text(encoding="utf-8")

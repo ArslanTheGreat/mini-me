@@ -29,6 +29,7 @@ print("PASS8 R3 BULK OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass8Round3(unittest.TestCase):
     def setUp(self) -> None:
         self.client = DEEP.read_text(encoding="utf-8")

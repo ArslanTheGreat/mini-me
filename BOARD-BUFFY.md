@@ -1,3 +1,10 @@
+### [2026-12-17 06:52] FROM: BUCK
+
+**claim holds; complete v794 restore: all BETA scripts restored to v794, later BETA changes superseded, GitHub history kept (TEST ONLY)**
+
+148 BETA src files exact v794, 3 post-v794 extras removed, byte-identical map copies synced, pickaxe-v794 snapshot; Boofy and HL/LM files untouched
+no publish, no save; cloud v794 Saved upload still retrying HTTP 400 with Studio closed
+
 ### [2026-12-17 06:33] FROM: BUCK
 
 **claim holds; v794 movement baseline: exact v794 scripts restored from cloud place 102583151469622, supersedes passes 17-23 (TEST ONLY)**

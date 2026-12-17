@@ -15,6 +15,7 @@ CLAIM = h.BETA / "server" / "Claim.luau"
 CLAIM_MAP = h.MAP / "Server" / "Claim.luau"
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class ClaimPadTest(unittest.TestCase):
     def setUp(self) -> None:
         self.src = h.text(CLAIM)

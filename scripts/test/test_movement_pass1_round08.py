@@ -15,6 +15,7 @@ def strip_comments(text: str) -> str:
     return "\n".join(line.split("--", 1)[0] for line in text.splitlines())
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MovementPass1Round08Test(unittest.TestCase):
     def test_photo_mode_hides_a_late_playergui_without_losing_hidden_state(self) -> None:
         code = strip_comments(PHOTO.read_text(encoding="utf-8"))

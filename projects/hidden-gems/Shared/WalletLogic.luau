@@ -39,17 +39,10 @@ function WalletLogic.add(wallet: { [string]: number }, kind: string, amount: num
 	if wallet[kind] == nil then
 		return false, 0
 	end
-	if type(amount) ~= "number" or amount ~= amount then
+	if type(amount) ~= "number" or amount ~= amount or amount <= 0 then
 		return false, wallet[kind] or 0
 	end
-	if amount <= 0 or amount == math.huge or amount == -math.huge then
-		return false, wallet[kind] or 0
-	end
-	local gain = math.floor(amount)
-	if gain <= 0 then
-		return false, wallet[kind] or 0
-	end
-	wallet[kind] = (wallet[kind] or 0) + gain
+	wallet[kind] = (wallet[kind] or 0) + math.floor(amount)
 	return true, wallet[kind]
 end
 
@@ -58,15 +51,8 @@ function WalletLogic.spend(wallet: { [string]: number }, kind: string, amount: n
 	if wallet[kind] == nil then
 		return false, 0
 	end
-	-- Pass 5 round 16: refuse a missing or non-number cost before math.floor touches it.
-	if type(amount) ~= "number" or amount ~= amount then
-		return false, wallet[kind] or 0
-	end
-	if amount <= 0 or amount == math.huge or amount == -math.huge then
-		return false, wallet[kind] or 0
-	end
 	local cost = math.floor(amount)
-	if cost <= 0 then
+	if type(amount) ~= "number" or amount ~= amount or cost <= 0 then
 		return false, wallet[kind] or 0
 	end
 	if (wallet[kind] or 0) < cost then

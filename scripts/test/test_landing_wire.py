@@ -153,6 +153,7 @@ print("CLIENT WIRING OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class LandingWireTest(unittest.TestCase):
     def test_the_two_signatures_the_wiring_calls_still_exist(self) -> None:
         shared = text(LANDING)

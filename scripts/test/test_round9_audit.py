@@ -16,6 +16,7 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class Round9Audit(unittest.TestCase):
     def test_art_is_drawn_once_on_refresh_not_in_make_card(self) -> None:
         text = read(COMPANIONS)

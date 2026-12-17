@@ -162,6 +162,7 @@ REAL_PRINT("PASS5 R11 OWNERSHIP OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass5Round11(unittest.TestCase):
     def setUp(self) -> None:
         self.source = SRC.read_text(encoding="utf-8")

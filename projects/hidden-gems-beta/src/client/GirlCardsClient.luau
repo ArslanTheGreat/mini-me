@@ -46,7 +46,6 @@ local shoulder = nil
 -- inside those closures need the names in scope before the bodies are defined.
 local refreshAllNow
 local drawPageNow
-local applyParty
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "GirlCards"
@@ -129,7 +128,8 @@ local function drawEdge()
 			local mine = table.find(list, girl.id)
 			if mine then
 				list[1], list[mine] = list[mine], list[1]
-				applyParty(list)
+				state = PartyFn:InvokeServer(list) or state
+				refreshAllNow()
 			end
 		end)
 		table.insert(edgeCards, slot)
@@ -308,35 +308,13 @@ local function layoutFilters()
 	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
 	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 1, -(scrollY + 60))
 end
--- Pass 6 round 10: the filter grid and scroll box follow the live camera, so a late or replaced
--- camera re-layouts at 320 px instead of keeping the load-time screen size.
-local filterCamera = nil
-local filterCameraConn = nil
-local hasFilterCamera = false
-local function bindFilterCamera()
-	local camera = workspace.CurrentCamera
-	if hasFilterCamera and camera == filterCamera then
-		return
-	end
-	hasFilterCamera = true
-	if filterCameraConn then
-		filterCameraConn:Disconnect()
-		filterCameraConn = nil
-	end
-	filterCamera = camera
-	if camera then
-		filterCameraConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutFilters)
-	end
-	layoutFilters()
-end
-if workspace.GetPropertyChangedSignal then
-	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindFilterCamera)
-end
-bindFilterCamera()
 layoutFilters()
 
 task.spawn(function()
-	bindFilterCamera()
+	local camera = workspace.CurrentCamera
+	if camera then
+		camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutFilters)
+	end
 end)
 
 function drawPageNow()
@@ -440,7 +418,8 @@ function drawPageNow()
 								table.insert(list, id)
 							end
 						end
-						applyParty(list)
+						state = PartyFn:InvokeServer(list) or state
+						refreshAllNow()
 					end)
 				end
 			end
@@ -508,26 +487,15 @@ local chipCorner = Instance.new("UICorner")
 chipCorner.CornerRadius = UDim.new(0, 10)
 chipCorner.Parent = revealChip
 
-local pendingCards = {}
+local pendingGirl = nil
 local playReveal -- defined below, after the reveal UI
 
-local function updateChip()
-	local id = pendingCards[1]
-	if not id then
-		revealChip.Visible = false
-		revealChip.Text = "New card"
-		return
-	end
-	local girl = girlById(id)
-	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
-	revealChip.Text = "New card: " .. ((girl and girl.name) or tostring(id)) .. "  -  tap"
-	revealChip.Visible = true
-end
-
 local function announceCard(girlId)
-	-- Pass 18 round 18: queue each reveal so a second card is not lost while the chip is already up.
-	table.insert(pendingCards, girlId)
-	updateChip()
+	local girl = girlById(girlId)
+	pendingGirl = girlId
+	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
+	revealChip.Text = "New card: " .. ((girl and girl.name) or tostring(girlId)) .. "  -  tap"
+	revealChip.Visible = true
 	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
 end
 
@@ -593,44 +561,20 @@ playReveal = function(girlId)
 end
 
 revealChip.Activated:Connect(function()
-	local id = table.remove(pendingCards, 1)
+	revealChip.Visible = false
+	local id = pendingGirl
+	pendingGirl = nil
 	if id then
 		playReveal(id)
 	end
-	updateChip()
 end)
 
 -- ---------------------------------------------------------------- wiring
-local function redraw()
+function refreshAllNow()
+	state = StateFn:InvokeServer() or state
 	refreshCompanion()
 	drawEdge()
 	drawPageNow()
-end
-
-function refreshAllNow()
-	state = StateFn:InvokeServer() or state
-	redraw()
-end
-
--- Pass 5 round 3: one party change at a time. A fast double-tap must not send two SetParty
--- calls, and a late reply must not overwrite a newer state pushed by Changed/Reveal.
-local partyBusy = false
-local partyRevision = 0
-applyParty = function(list)
-	if partyBusy then
-		return
-	end
-	partyBusy = true
-	partyRevision += 1
-	local token = partyRevision
-	local ok, fresh = pcall(function()
-		return PartyFn:InvokeServer(list)
-	end)
-	partyBusy = false
-	if ok and token == partyRevision and fresh then
-		state = fresh
-		redraw()
-	end
 end
 
 -- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
@@ -658,32 +602,28 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			local list = table.clone(state.party)
 			local first = table.remove(list, 1)
 			table.insert(list, first)
-			applyParty(list)
+			state = PartyFn:InvokeServer(list) or state
+			refreshAllNow()
 		end
 	end
 end)
 
 ChangedEv.OnClientEvent:Connect(function(fresh)
-	partyRevision += 1
 	if fresh then
 		state = fresh
 	end
-	redraw()
+	refreshAllNow()
 end)
 
 RevealEv.OnClientEvent:Connect(function(fresh, girlId)
-	partyRevision += 1
 	if fresh then
 		state = fresh
 	end
-	redraw()
+	refreshAllNow()
 	announceCard(girlId)
 end)
 
 player.CharacterAdded:Connect(function()
-	-- Pass 4 round 13: a respawn closes the collection page and any reveal, like the other panels.
-	page.Visible = false
-	endReveal()
 	task.wait(0.6)
 	shoulder = nil
 	refreshAllNow()

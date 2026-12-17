@@ -32,7 +32,6 @@ local plots = {}
 local byPlayer = {}
 local lastSeen = {}
 local savedOwner = {}
-local setPendingText
 
 local function corner()
 	return Enum.Material.SmoothPlastic
@@ -117,8 +116,6 @@ local function scanSpots(): { Vector3 }
 	local rp = RaycastParams.new()
 	rp.FilterType = Enum.RaycastFilterType.Exclude
 	rp.FilterDescendantsInstances = { holder, workspace:FindFirstChild("BETA_Nodes"), workspace:FindFirstChild("TownFolk") }
-	rp.RespectCanCollide = true
-	rp.IgnoreWater = true
 	local op = OverlapParams.new()
 	op.FilterType = Enum.RaycastFilterType.Exclude
 	op.FilterDescendantsInstances = rp.FilterDescendantsInstances
@@ -130,7 +127,7 @@ local function scanSpots(): { Vector3 }
 				local box = workspace:GetPartBoundsInBox(CFrame.new(x, hit.Position.Y + 5, z), Vector3.new(17, 10, 17), op)
 				local tall = 0
 				for _, other in ipairs(box) do
-					if other:IsA("BasePart") and other.CanCollide and other.Size.Y > 2 then
+					if other:IsA("BasePart") and other.Size.Y > 2 then
 						tall += 1
 					end
 				end
@@ -175,7 +172,7 @@ local function buildPlot(index: number, centre: Vector3)
 
 	-- a soft stone pad, so the plot reads as a plot from the street
 	part(model, "Pad", Vector3.new(Claim.PLOT_SIZE, 0.4, Claim.PLOT_SIZE), base + Vector3.new(0, 0.2, 0),
-		Color3.fromRGB(150, 142, 130), Enum.Material.Slate)
+		Color3.fromRGB(212, 202, 186), Enum.Material.Slate)
 
 	-- low fence: corner posts stand, rails lie low and do not collide
 	for _, cornerSpec in ipairs({
@@ -227,7 +224,7 @@ local function buildPlot(index: number, centre: Vector3)
 	local arm = part(model, "Hoist arm", Vector3.new(7.4, 0.5, 0.6), armBase,
 		Color3.fromRGB(168, 128, 84), Enum.Material.WoodPlanks)
 	local hook = part(model, "Hoist hook", Vector3.new(0.7, 0.7, 0.7), hoistAt + Vector3.new(6.2, 7.5, 0),
-		Color3.fromRGB(170, 148, 96), Enum.Material.Metal)
+		Color3.fromRGB(212, 186, 120), Enum.Material.Metal)
 	local rope = part(model, "Hoist rope", Vector3.new(0.12, 2.6, 0.12), armBase * CFrame.new(3.6, -0.6, 0),
 		Color3.fromRGB(60, 52, 44), Enum.Material.SmoothPlastic)
 
@@ -245,7 +242,7 @@ local function buildPlot(index: number, centre: Vector3)
 
 	-- thick tap pads, because a prompt on a thin part never reaches the client here
 	local claimPad = part(model, "Claim pad", Vector3.new(8, 1.2, 5), base + Vector3.new(0, 0.5, -half - 3),
-		Color3.fromRGB(140, 112, 82), Enum.Material.WoodPlanks, { CanQuery = true, CanTouch = true })
+		Color3.fromRGB(226, 196, 140), Enum.Material.WoodPlanks, { CanQuery = true, CanTouch = true })
 	local claimPrompt = Instance.new("ProximityPrompt")
 	claimPrompt.Name = "ClaimPrompt"
 	claimPrompt.ActionText = "Claim plot"
@@ -256,7 +253,7 @@ local function buildPlot(index: number, centre: Vector3)
 	claimPrompt.Parent = claimPad
 
 	local collectPad = part(model, "Collect pad", Vector3.new(4, 1.2, 3), base + Vector3.new(4.2, 0.5, -half - 3),
-		Color3.fromRGB(146, 118, 86), Enum.Material.WoodPlanks, { CanQuery = true, CanTouch = true })
+		Color3.fromRGB(255, 214, 120), Enum.Material.WoodPlanks, { CanQuery = true, CanTouch = true })
 	local collectPrompt = Instance.new("ProximityPrompt")
 	collectPrompt.Name = "CollectPrompt"
 	collectPrompt.ActionText = "Collect"
@@ -490,9 +487,6 @@ function Claim.claim(player: Player, plot)
 	plot.ownerName = player.DisplayName
 	byPlayer[player] = plot
 	savedOwner[plot.index] = { owner = player.UserId, name = player.DisplayName }
-	-- Pass 9 round 14: a new owner starts with no pending crew Shards or old pending sign line.
-	plot.pending = 0
-	setPendingText(plot)
 	plot.claimPrompt.Enabled = false
 	setLine(plot.sign, 1, plot.ownerName .. " - PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
 	local rate = refreshShelf(plot)
@@ -525,18 +519,11 @@ local function payTrickle(plot)
 		plot.pending = math.min(plot.pending + amount, plot.rate * (Claim.OFFLINE_CAP / 60))
 		return
 	end
-	-- Pass 6 round 18: a failed DeepWell payout must not vanish; add the unpaid trickle back to
-	-- pending so collect or the next cycle can pay it.
-	local beforeDust = tonumber(player:GetAttribute("DW_Shards")) or 0
 	local ok, total = pcall(function()
 		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
 		return DeepWell.addDust(player, amount)
 	end)
-	if not (ok and type(total) == "number" and total > beforeDust) then
-		plot.pending = math.min((plot.pending or 0) + amount, plot.rate * (Claim.OFFLINE_CAP / 60))
-		print(string.format("[Claim] plot %d trickle %.2f Shards failed, kept in pending %.2f", plot.index, amount, plot.pending))
-		return false
-	end
+	_ = total
 	-- the hoist arm rises with the payment, then settles back
 	local goal = CFrame.new(plot.armPivot) * CFrame.Angles(0, 0, math.rad(16)) * CFrame.new(3.7, 0, 0)
 	local tipBase = plot.armBase.Position.Y
@@ -565,34 +552,24 @@ local function payTrickle(plot)
 	end)
 	print(string.format("[Claim] plot %d paid %.2f Shards (%.1f a minute), hoist arm from y %.1f to y %.1f, hook y %.1f",
 		plot.index, amount, plot.rate, tipBase, tipUp, hookGoal.Position.Y))
-	return true
+	_ = ok
 end
 
 function Claim.payNow(index: number?)
-	local failed = 0
-	local attempted = 0
 	for _, plot in ipairs(plots) do
 		if not index or plot.index == index then
-			attempted += 1
-			-- Pass 7 round 20: report a refused or failed trickle instead of always saying paid.
-			if payTrickle(plot) == false then
-				failed += 1
-			end
+			payTrickle(plot)
 		end
-	end
-	if failed > 0 then
-		print(string.format("[Claim] payNow failed for %d of %d plot(s)", failed, attempted))
-		return "failed"
 	end
 	return "paid"
 end
 
 -- ---------------------------------------------------------------- offline crew
-setPendingText = function(plot)
+local function setPendingText(plot)
 	if not plot.owner then
 		return
 	end
-	if plot.pending and plot.pending >= 0.5 then
+	if plot.pending and plot.pending > 0.5 then
 		local hours = math.min(8, plot.pending / math.max(0.1, plot.rate * 60))
 		local pid = plot.owner
 		local player = nil
@@ -601,25 +578,17 @@ setPendingText = function(plot)
 				player = p
 			end
 		end
-		local shown = math.max(1, math.floor(plot.pending))
-		local text = string.format("%.0f h of Shards waiting: %d", math.max(1, math.floor(hours + 0.5)), shown)
+		local text = string.format("%.0f h of Shards waiting: %d", math.max(1, math.floor(hours + 0.5)), math.floor(plot.pending))
 		setLine(plot.sign, 4, text, Color3.fromRGB(180, 230, 200))
 		if player then
-			player:SetAttribute("Claim_Pending", shown)
+			player:SetAttribute("Claim_Pending", math.floor(plot.pending))
 		end
 		if plot.collectPrompt then
 			plot.collectPrompt.Enabled = true
-			plot.collectPrompt.ActionText = "Collect " .. shown
+			plot.collectPrompt.ActionText = "Collect " .. math.floor(plot.pending)
 		end
 	else
 		setLine(plot.sign, 4, "", nil)
-		-- Pass 8 round 15: clear the HUD chip too, not only the sign and prompt.
-		local pid = plot.owner
-		for _, p in ipairs(Players:GetPlayers()) do
-			if p.UserId == pid then
-				p:SetAttribute("Claim_Pending", 0)
-			end
-		end
 		if plot.collectPrompt then
 			plot.collectPrompt.Enabled = false
 		end
@@ -633,39 +602,16 @@ function Claim.collect(player: Player, plot)
 	if not plot.pending or plot.pending < 0.5 then
 		return false
 	end
-	local pending = plot.pending
-	-- Pass 7 round 11: a sub-Shard pending between 0.5 and 1 pays 1 instead of flooring to 0 and
-	-- failing collect forever; whole Shard amounts keep the old floor.
-	local amount = math.max(1, math.floor(pending))
-	-- Pass 6 round 17: keep pending until the payout succeeds; a failed DeepWell add restores it and
-	-- reports false so the prompt can try again.
-	local beforeDust = tonumber(player:GetAttribute("DW_Shards")) or 0
+	local amount = math.floor(plot.pending)
+	plot.pending = 0
 	local ok, total = pcall(function()
 		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
 		return DeepWell.addDust(player, amount)
 	end)
-	if ok and type(total) == "number" and total > beforeDust then
-		plot.pending = 0
-		setPendingText(plot)
-		print(string.format("[Claim] %s collected %d Shards of offline crew, Shards now %s", player.Name, amount, tostring(total)))
-		return true
-	end
-	plot.pending = pending
 	setPendingText(plot)
-	print(string.format("[Claim] %s collect failed for %d Shards, pending kept at %d", player.Name, amount, math.floor(plot.pending)))
-	return false
-end
-
--- Test hook: register one lightweight plot for a headless payout test without building the world.
-function Claim._testAttachPlot(player: Player, plot)
-	plot.index = plot.index or 1
-	plot.owner = player.UserId
-	plot.ownerName = player.DisplayName or player.Name
-	plot.rate = plot.rate or 1
-	plot.pending = plot.pending or 0
-	table.insert(plots, plot)
-	byPlayer[player] = plot
-	return plot
+	print(string.format("[Claim] %s collected %d Shards of offline crew, Shards now %s", player.Name, amount, tostring(total)))
+	_ = ok
+	return true
 end
 
 -- Test hook: pretend the owner was away for some hours, so the eight hour cap can be printed.
@@ -704,9 +650,7 @@ local function onPlayerAdded(player)
 				setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", plot.rate), Color3.fromRGB(255, 214, 120))
 				local ago = math.min(Claim.OFFLINE_CAP, math.max(0, os.time() - (lastSeen[player.UserId] or os.time())))
 				if ago > 60 and plot.rate > 0 then
-					-- Pass 8 round 16: add offline time to any pending already waiting, under the cap.
-					local cap = plot.rate * (Claim.OFFLINE_CAP / 60)
-					plot.pending = math.min((plot.pending or 0) + math.min(Claim.OFFLINE_CAP, ago) / 60 * plot.rate, cap)
+					plot.pending = math.min(Claim.OFFLINE_CAP, ago) / 60 * plot.rate
 					setPendingText(plot)
 					print(string.format("[Claim] %s came back after %.1f h, %d Shards waiting", player.Name, ago / 3600,
 						math.floor(plot.pending)))
@@ -716,14 +660,7 @@ local function onPlayerAdded(player)
 	end
 end
 
-local started = false
-
 function Claim.start()
-	-- Pass 9 round 15: a second start must not rebuild the holder while players hold plots.
-	if started then
-		return
-	end
-	started = true
 	store = nil
 	pcall(function()
 		store = DataStoreService:GetDataStore(STORE)

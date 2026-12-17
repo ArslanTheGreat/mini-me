@@ -42,45 +42,17 @@ local function nodesFolder()
 end
 
 local function freeSpot(tierId: string): Vector3?
-	local function finite(value)
-		return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
-	end
 	if SeamRush.FIRST_SPOT then
 		local spot = SeamRush.FIRST_SPOT
 		SeamRush.FIRST_SPOT = nil
-		if typeof(spot) == "Vector3" and spot.X == spot.X and spot.Y == spot.Y and spot.Z == spot.Z
-			and math.abs(spot.X) ~= math.huge and math.abs(spot.Y) ~= math.huge and math.abs(spot.Z) ~= math.huge then
-			return spot
-		end
-		return nil
+		return spot
 	end
 	local tier = tierById(tierId)
 	if not tier then
 		return nil
 	end
-	-- Pass 20 round 13: a tier with a NaN or infinite field must not produce a NaN rush spot.
-	if not finite(tier.width) or not finite(tier.z0) or not finite(tier.z1) or not finite(tier.floor)
-		or tier.width <= 10 or tier.z1 <= tier.z0 then
-		return nil
-	end
 	local nodes = nodesFolder()
 	local others = {}
-	-- Pass 18 round 17: avoid every seam in the place, not only the legacy BETA_Nodes folder.
-	local okSeams, Seams = pcall(function()
-		return require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Seams"))
-	end)
-	if okSeams and Seams and type(Seams.models) == "function" then
-		local okModels, models = pcall(function()
-			return Seams.models()
-		end)
-		if okModels and type(models) == "table" then
-			for _, m in ipairs(models) do
-				if m:IsA("Model") then
-					table.insert(others, m:GetPivot().Position)
-				end
-			end
-		end
-	end
 	if nodes then
 		for _, m in ipairs(nodes:GetChildren()) do
 			if m:IsA("Model") and m:GetAttribute("Cavern") then
@@ -91,10 +63,7 @@ local function freeSpot(tierId: string): Vector3?
 	for _ = 1, 24 do
 		local x = 4360 + (math.random() - 0.5) * (tier.width - 10)
 		local z = tier.z0 + 10 + math.random() * math.max(4, (tier.z1 - tier.z0) - 20)
-		local spot = Vector3.new(x, tier.floor, z)
-		if not (finite(spot.X) and finite(spot.Y) and finite(spot.Z)) then
-			continue
-		end
+		local spot = Vector3.new(x, tier.floor + 2, z)
 		local clear = true
 		for _, other in ipairs(others) do
 			if (other - spot).Magnitude < 11 then
@@ -172,7 +141,7 @@ local function buildVein(tierId: string, spot: Vector3): Model
 		local y = rng:NextNumber(0.6, 4.6)
 		local len = rng:NextNumber(1.6, 3.4)
 		part(m, "Gold crack", Vector3.new(0.22, len, 0.16),
-			base * CFrame.new(x, y, -3.1) * CFrame.Angles(0, 0, ang), Color3.fromRGB(190, 142, 66), Enum.Material.Neon)
+			base * CFrame.new(x, y, -3.1) * CFrame.Angles(0, 0, ang), Color3.fromRGB(255, 196, 96), Enum.Material.Neon)
 	end
 	-- the RUSH sign stands in the rock itself, leaning out at the walker
 	local sign = part(m, "Rush sign rock", Vector3.new(5.4, 2.0, 0.3),
@@ -192,10 +161,10 @@ local function buildVein(tierId: string, spot: Vector3): Model
 		label.Text = "RUSH"
 		label.Parent = gui
 	end
-	local glow = part(m, "Rush glow", Vector3.new(3.2, 3.2, 3.2), base * CFrame.new(0, 2.6, -2.2), Color3.fromRGB(190, 142, 76),
-		Enum.Material.Neon, { Shape = Enum.PartType.Ball, Transparency = 0.7 })
+	local glow = part(m, "Rush glow", Vector3.new(3.2, 3.2, 3.2), base * CFrame.new(0, 2.6, -2.2), Color3.fromRGB(255, 200, 110),
+		Enum.Material.Neon, { Shape = Enum.PartType.Ball, Transparency = 0.6 })
 	local light = Instance.new("PointLight")
-	light.Color = Color3.fromRGB(190, 142, 76)
+	light.Color = Color3.fromRGB(255, 200, 110)
 	light.Range = 14
 	light.Brightness = 0.9
 	light.Parent = glow
@@ -211,14 +180,14 @@ local function buildBeacon(model: Model, tierId: string): Model
 	-- raised well above every roofline and nudged a few studs toward Wellmouth, so the spawn sees it
 	local base = Vector3.new(at.X, at.Y, at.Z - 6)
 	local pillar = part(holder, "Rush beam", Vector3.new(7, 340, 7), CFrame.new(base + Vector3.new(0, 170, 0)),
-		Color3.fromRGB(190, 145, 70), Enum.Material.Neon, { Transparency = 0.55 })
+		Color3.fromRGB(255, 196, 96), Enum.Material.Neon, { Transparency = 0.15 })
 	local light = Instance.new("PointLight")
-	light.Color = Color3.fromRGB(190, 145, 70)
-	light.Range = 36
-	light.Brightness = 1.2
+	light.Color = Color3.fromRGB(255, 196, 96)
+	light.Range = 60
+	light.Brightness = 1.6
 	light.Parent = pillar
 	part(holder, "Rush cap", Vector3.new(11, 11, 11), CFrame.new(base + Vector3.new(0, 340, 0)),
-		Color3.fromRGB(180, 146, 88), Enum.Material.Glass)
+		Color3.fromRGB(255, 236, 190), Enum.Material.Neon)
 	local board = part(holder, "Rush sign", Vector3.new(18, 6, 0.4), CFrame.new(base + Vector3.new(0, 312, 0)),
 		Color3.fromRGB(26, 22, 18), Enum.Material.SmoothPlastic)
 	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
@@ -242,101 +211,30 @@ end
 
 -- ---------------------------------------------------------------- the heavy core
 local function CoreReward(player: Player, tierId: string)
-	local ok, paid = pcall(function()
+	local ok = pcall(function()
 		local Save = require(script.Parent:WaitForChild("Save"))
 		local Mining = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Mining"))
 		local kind = if tierId == "vault" then "tier2" elseif tierId == "dark" then "seam" else "tier1"
 		local core = Mining.makeCore(kind, math.random(), math.random())
-		-- Pass 6 round 19: use MiningService.addCores so the bag normalises string-keyed saves and
-		-- enforces the 24-core cap instead of inserting a 25th core straight into the profile.
-		local okMining, MiningService = pcall(function()
-			return require(script.Parent:WaitForChild("MiningService"))
-		end)
-		if okMining and MiningService and type(MiningService.addCores) == "function" then
-			local held = MiningService.addCores(player, core)
-			if not held then
-				Save.toast(player, "Bag is full")
-				return false
-			end
-			Save.toast(player, "Banked a " .. tostring(core.label or "core"))
-			return true
-		end
-		-- Fallback for a headless shim without MiningService: same normalise and cap rule.
-		local profile = Save.profile(player)
-		local list = type(profile.cores) == "table" and profile.cores or {}
-		local arr = {}
-		for _, v in pairs(list) do
-			table.insert(arr, v)
-		end
-		if #arr >= 24 then
-			Save.toast(player, "Bag is full")
-			return false
-		end
-		table.insert(arr, core)
-		profile.cores = arr
+		table.insert(Save.profile(player).cores, core)
 		Save.push(player)
-		Save.toast(player, "Banked a " .. tostring(core.label or "core"))
+		Save.toast(player, "Banked a " .. core.label)
 		Save.save(player)
-		return true
 	end)
-	return ok and paid == true
+	return ok
 end
 
 local bankCore: (Player) -> ()
-
--- Pass 4 round 10: one bank path for the shop, death and respawn. Pass 7 round 2: bank the
--- heavy core before clearing the carrier entry; a full bag keeps the core and carry state so the
--- player can free a slot and bank it on the next shop check instead of losing it.
-local function bankHeld(player: Player, held, reason: string): boolean
-	if not held or carrier[player] ~= held then
-		return false
-	end
-	if not CoreReward(player, held.tier) then
-		print(string.format("[Rush] %s kept the heavy core for retry (%s)", player.Name, reason))
-		return false
-	end
-	carrier[player] = nil
-	if held.diedConn then
-		pcall(function()
-			held.diedConn:Disconnect()
-		end)
-		held.diedConn = nil
-	end
-	if held.part and held.part.Parent then
-		held.part:Destroy()
-	end
-	local ch = player.Character
-	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
-	if held.character == ch and humanoid and math.abs(humanoid.WalkSpeed - held.applied) <= 0.05 then
-		humanoid.WalkSpeed = held.speed
-	end
-	publishCarry(player, false)
-	pcall(function()
-		require(script.Parent:WaitForChild("GirlGear")).dropFromBank(player, held.tier)
-	end)
-	print(string.format("[Rush] %s banked the heavy core (%s), walk speed %.1f (carry %.1f, base %.1f)",
-		player.Name, reason, if humanoid then humanoid.WalkSpeed else -1, held.applied, held.speed))
-	return true
-end
 
 local function giveHeavyCore(player: Player, tierId: string)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
 	if not root or not humanoid then
-		-- Pass 12 round 19: a payout with no live character cannot carry the core; bank it directly
-		-- instead of losing the heavy core after the triple Shards already landed.
-		if CoreReward(player, tierId) then
-			print(string.format("[Rush] %s banked the heavy core directly (%s)", player.Name, tierId))
-		end
 		return
 	end
 	if carrier[player] then
 		bankCore(player)
-		if carrier[player] then
-			print(string.format("[Rush] %s still carries an unbanked heavy core, no second core given", player.Name))
-			return
-		end
 	end
 	local part = Instance.new("Part")
 	part.Name = "RushCore"
@@ -355,16 +253,7 @@ local function giveHeavyCore(player: Player, tierId: string)
 	weld.Parent = part
 	local base = if humanoid.WalkSpeed > 1 then humanoid.WalkSpeed else 18
 	local applied = base * SeamRush.SLOW
-	-- Pass 7 round 19: one Died handler per carried core. It is stored on the carrier entry and
-	-- disconnected on bank, so repeated heavy cores never stack handlers on the same character.
-	local diedConn
-	diedConn = humanoid.Died:Connect(function()
-		local held = carrier[player]
-		if held and held.character == ch and held.diedConn == diedConn then
-			bankCore(player)
-		end
-	end)
-	carrier[player] = { part = part, speed = base, applied = applied, character = ch, tier = tierId, diedConn = diedConn }
+	carrier[player] = { part = part, speed = base, applied = applied, character = ch, tier = tierId }
 	humanoid.WalkSpeed = applied
 	publishCarry(player, true)
 	print(string.format("[Rush] %s carries the heavy core, walk speed %.1f (was %.1f, -20%%)", player.Name,
@@ -372,17 +261,38 @@ local function giveHeavyCore(player: Player, tierId: string)
 end
 
 bankCore = function(player: Player)
-	bankHeld(player, carrier[player], "banked")
+	local held = carrier[player]
+	if not held then
+		return
+	end
+	local ch = player.Character
+	if held.character ~= ch or not held.part or not held.part.Parent then
+		if held.part and held.part.Parent then
+			held.part:Destroy()
+		end
+		carrier[player] = nil
+		publishCarry(player, false)
+		return
+	end
+	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
+	if held.part and held.part.Parent then
+		held.part:Destroy()
+	end
+	if humanoid and math.abs(humanoid.WalkSpeed - held.applied) <= 0.05 then
+		humanoid.WalkSpeed = held.speed
+	end
+	carrier[player] = nil
+	publishCarry(player, false)
+	CoreReward(player, held.tier)
+	pcall(function()
+		require(script.Parent:WaitForChild("GirlGear")).dropFromBank(player, held.tier)
+	end)
+	print(string.format("[Rush] %s banked the heavy core at the shop, walk speed %.1f (carry %.1f, base %.1f)",
+		player.Name, if humanoid then humanoid.WalkSpeed else -1, held.applied, held.speed))
 end
 
 local function dropCarryPart(player: Player)
 	local held = carrier[player]
-	if held and held.diedConn then
-		pcall(function()
-			held.diedConn:Disconnect()
-		end)
-		held.diedConn = nil
-	end
 	if held and held.part and held.part.Parent then
 		held.part:Destroy()
 	end
@@ -395,7 +305,9 @@ local function close(reason: string)
 	end
 	local a = active
 	active = nil
-	publish("", 0, "", false)
+	for _, player in ipairs(Players:GetPlayers()) do
+		publish("", 0, "", false)
+	end
 	if a.model and a.model.Parent then
 		a.model:Destroy()
 	end
@@ -408,31 +320,14 @@ end
 
 function SeamRush.paid(player: Player, seam: Model)
 	if not seam:GetAttribute("Rush") or seam:GetAttribute("RushPaid") then
-		return false
-	end
-	local tierId = seam:GetAttribute("SeamTier") or "timber"
-	local pay = SeamRush.PAY[tierId] or 30
-	-- Pass 6 round 20: only mark RushPaid after the DeepWell payout succeeds; a failed payout leaves
-	-- the seam open for a retry instead of losing the triple Shards forever.
-	local beforeDust = tonumber(player:GetAttribute("DW_Shards")) or 0
-	local ok, total = pcall(function()
-		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
-		return DeepWell.addDust(player, pay)
-	end)
-	if not (ok and type(total) == "number" and total > beforeDust) then
-		print(string.format("[Rush] triple Shards payout failed for %s on %s; seam left open", player.Name, tierId))
-		-- Pass 12 round 2: rearm the seam so its spent state and disabled prompt are cleared for a retry.
-		pcall(function()
-			local MiningService = require(script.Parent:WaitForChild("MiningService"))
-			MiningService.rearm(seam)
-		end)
-		return false
+		return
 	end
 	seam:SetAttribute("RushPaid", true)
-	-- Pass 12 round 7: restore the "Found a ..." toast the normal seam payout used to show.
-	pcall(function()
-		local Save = require(script.Parent:WaitForChild("Save"))
-		Save.toast(player, "Found a heavy core")
+	local tierId = seam:GetAttribute("SeamTier") or "timber"
+	local pay = SeamRush.PAY[tierId] or 30
+	local _, total = pcall(function()
+		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
+		return DeepWell.addDust(player, pay)
 	end)
 	print(string.format("[Rush] triple Shards paid: %d for %s (3 x %d), Shards now %s", pay, player.Name, math.floor(pay / 3),
 		tostring(total)))
@@ -446,7 +341,6 @@ function SeamRush.paid(player: Player, seam: Model)
 		local Guidance = require(script.Parent:WaitForChild("Guidance"))
 		Guidance.seamBroke(player, tierId)
 	end)
-	return true
 end
 
 function SeamRush.openNow(forcedTier: string?)
@@ -467,17 +361,16 @@ function SeamRush.openNow(forcedTier: string?)
 		end
 		tierId = pool[math.random(1, #pool)]
 	end
-	local tier = tierById(tierId)
-	if not tier then
-		print("[Rush] no such tier " .. tostring(tierId))
-		return nil
-	end
 	local spot = freeSpot(tierId)
 	if not spot then
 		print("[Rush] no clear spot to open in " .. tostring(tierId))
 		return nil
 	end
+	local tier = tierById(tierId)
 	local baseHits = 4
+	if tier then
+		baseHits = 4
+	end
 	local model = buildVein(tierId, spot)
 	local hits = baseHits * 3
 	model:SetAttribute("Cavern", true)
@@ -486,14 +379,6 @@ function SeamRush.openNow(forcedTier: string?)
 	model:SetAttribute("Kind", if tierId == "vault" then "tier2" else if tierId == "dark" then "seam" else "tier1")
 	model:SetAttribute("MineStr", 0)
 	model:SetAttribute("Stage", 0)
-	-- Pass 8 round 17: a fresh rush seam starts INTACT and carries no old crack marks or hit number.
-	model:SetAttribute("StageName", "INTACT")
-	model:SetAttribute("DamageStage", 0)
-	model:SetAttribute("LastHitPoints", nil)
-	local oldCracks = model:FindFirstChild("Cracks")
-	if oldCracks then
-		oldCracks.Parent = nil
-	end
 	model:SetAttribute("Hits", hits)
 	model:SetAttribute("Pick", 1)
 	model:SetAttribute("PaidDust", false)
@@ -553,19 +438,10 @@ function SeamRush.report(): string
 end
 
 -- ---------------------------------------------------------------- the loops
-local started = false
-
 function SeamRush.start(cavern)
-	if started then
-		return
-	end
 	if cavern and cavern.TIERS then
 		cavernTiers = cavern.TIERS
 	end
-	if not cavernTiers then
-		return
-	end
-	started = true
 	Players.PlayerRemoving:Connect(function(player)
 		dropCarryPart(player)
 		carrier[player] = nil
@@ -582,7 +458,7 @@ function SeamRush.start(cavern)
 				local beam = active.beacon:FindFirstChild("Rush beam")
 				if beam then
 					TweenService:Create(beam, TweenInfo.new(0.55, Enum.EasingStyle.Sine), {
-						Transparency = if beam.Transparency > 0.5 then 0.45 else 0.62,
+						Transparency = if beam.Transparency > 0.2 then 0.1 else 0.32,
 					}):Play()
 				end
 			end
@@ -614,10 +490,13 @@ function SeamRush.start(cavern)
 			for player, held in pairs(carrier) do
 				local ch = player.Character
 				local root = ch and ch:FindFirstChild("HumanoidRootPart")
-									if not root or not ch or ch ~= held.character or not held.part or not held.part.Parent then
-						-- Pass 4 round 10: a respawn or lost part banks the core once instead of dropping it.
-						bankCore(player)
-					else
+				if not root or not ch or ch ~= held.character or not held.part or not held.part.Parent then
+					if held.part and held.part.Parent then
+						held.part:Destroy()
+					end
+					carrier[player] = nil
+					publishCarry(player, false)
+				else
 					-- Do not rewrite WalkSpeed here: crouch and other systems may own it now.
 					if ((root :: BasePart).Position - SeamRush.CLAIM).Magnitude <= SeamRush.CLAIM_RADIUS then
 						bankCore(player)

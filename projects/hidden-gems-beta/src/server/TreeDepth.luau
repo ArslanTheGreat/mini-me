@@ -35,13 +35,7 @@ function TreeDepth.run()
 	return 0
 end
 
-local started = false
-
 function TreeDepth.start()
-	if started then
-		return
-	end
-	started = true
 	local ok, removed = pcall(TreeDepth.run)
 	if not ok then
 		print("[Trees] stand-down failed: " .. tostring(removed))

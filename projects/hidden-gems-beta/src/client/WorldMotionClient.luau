@@ -8,18 +8,11 @@ local RunService = game:GetService("RunService")
 
 local TICK = 0.12 -- about eight updates a second
 local moving = {} -- { part, base, kind, phase, amp }
--- Pass 11 round 11: one entry per part. DescendantAdded and the delayed collect() can both reach a
--- part that streamed in during the first 3 s, so the seen map keeps it to one moving row and one cap.
-local seen = setmetatable({}, { __mode = "k" })
 local counts = {}
 local cast = {}
 local creatures = {}
 
 local function add(part, kind, amp)
-	if seen[part] then
-		return
-	end
-	seen[part] = true
 	table.insert(moving, {
 		part = part,
 		base = part.CFrame,
@@ -109,30 +102,11 @@ local function inOwnFX(part: Instance): boolean
 	return fx ~= nil and part:IsDescendantOf(fx)
 end
 
-local function underHumanoidRig(part: Instance): boolean
-	local p = part.Parent
-	while p and p ~= workspace do
-		if p:IsA("Model") and p:FindFirstChildOfClass("Humanoid") then
-			return true
-		end
-		p = p.Parent
-	end
-	return false
-end
-
 local function addPart(d)
 	if not d:IsA("BasePart") then
 		return
 	end
-	if seen[d] then
-		return
-	end
 	if inOwnFX(d) then
-		return
-	end
-	-- HL round 1 fix: a tool or accessory welded to a rig (BETA_Pick has a part named "Head") must
-	-- never be treated as a townsperson head: writing its CFrame pins the rig to one spot.
-	if underHumanoidRig(d) then
 		return
 	end
 	local n = string.lower(d.Name)
@@ -146,7 +120,7 @@ local function addPart(d)
 	elseif (string.find(n, "flame") or string.find(n, "brazier") or string.find(n, "cage lamp")) and want("fire", d.Position) then
 		add(d, "fire", 1)
 		note(d.Position)
-	elseif (d.Name == "Head" or d.Name == "Head ") and d.Parent and d.Parent:IsA("Model") and d.Anchored
+	elseif (d.Name == "Head" or d.Name == "Head ") and d.Parent and d.Parent:IsA("Model")
 		-- Humanoid rigs own their parts. Writing Head.CFrame on a player or NPC rig pins the Head
 		-- to the CFrame saved at collect time and drags the whole character back to spawn.
 		and not d.Parent:FindFirstChildOfClass("Humanoid")
@@ -163,7 +137,7 @@ local function collect()
 		elseif d:IsA("Model") and d:FindFirstChildOfClass("Humanoid") and not string.find(d.Name, "Person_") then
 			local root = d:FindFirstChild("HumanoidRootPart") or d:FindFirstChild("Head") or d.PrimaryPart
 			if root and root:IsA("BasePart") and root.Anchored then
-				table.insert(creatures, { part = root, model = d, offset = d:GetPivot():ToObjectSpace(root.CFrame), phase = math.random() * 6 })
+				table.insert(creatures, { part = root, base = root.CFrame, phase = math.random() * 6 })
 			end
 		end
 	end
@@ -175,14 +149,9 @@ workspace.DescendantAdded:Connect(function(d)
 end)
 
 local function tick(t)
-	for i = #moving, 1, -1 do
-		local m = moving[i]
+	for _, m in ipairs(moving) do
 		local p = m.part
-		if not p.Parent then
-			seen[p] = nil
-			counts[m.kind] = math.max(0, (counts[m.kind] or 1) - 1)
-			table.remove(moving, i)
-		else
+		if p.Parent then
 			local s = math.sin(t * 0.9 + m.phase)
 			if m.kind == "water" then
 				p.CFrame = m.base * CFrame.new(0, s * 0.12 * m.amp, 0)
@@ -225,10 +194,7 @@ local function collectCast()
 	for _, f in ipairs(workspace:GetChildren()) do
 		if f.Name == "TownFolk" then
 			for _, m in ipairs(f:GetChildren()) do
-				-- NPC pass 1: stock R6 People models own their idle and walk through joint C0 on the
-				-- server. This client loop must not touch their joints (and never Right Shoulder.Transform).
-				local person = m:IsA("Model") and (m:GetAttribute("PersonId") ~= nil or m:GetAttribute("HG_TalkDressed") == true)
-				if m:IsA("Model") and not person then
+				if m:IsA("Model") then
 					local role = string.lower(m.Name)
 					local cfg = nil
 					for key, c in pairs(ROLE) do
@@ -249,11 +215,11 @@ local function collectCast()
 							end
 						end
 					end
-											if work then
-							table.insert(cast, { model = m, joint = work, base = work.C0, cfg = cfg, phase = math.random() * 6 })
-						elseif joint then
-							table.insert(cast, { model = m, joint = joint, base = joint.C0, cfg = cfg, phase = math.random() * 6 })
-						else
+					if work then
+						table.insert(cast, { model = m, joint = work, base = work.Transform, cfg = cfg, phase = math.random() * 6 })
+					elseif joint then
+						table.insert(cast, { model = m, joint = joint, base = joint.Transform, cfg = cfg, phase = math.random() * 6 })
+					else
 						-- no motor: turn the arm part itself, if it is anchored
 						local arm = m:FindFirstChild("RightUpperArm") or m:FindFirstChild("LeftUpperArm")
 						if arm and arm:IsA("BasePart") and arm.Anchored then
@@ -277,28 +243,17 @@ local function collectCast()
 end
 
 local function tickCast(t)
-	for i = #cast, 1, -1 do
-		local c = cast[i]
-		local alive = (c.joint and c.joint.Parent) or (c.part and c.part.Parent)
-		if not alive then
-			table.remove(cast, i)
-		else
-			local s = math.sin(t * c.cfg.speed + c.phase)
-			if c.joint and c.joint.Parent then
-				-- R6 rule: joint C0 only, never a joint Transform write.
-				c.joint.C0 = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
-			elseif c.part and c.part.Parent then
-				c.part.CFrame = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
-			end
+	for _, c in ipairs(cast) do
+		local s = math.sin(t * c.cfg.speed + c.phase)
+		if c.joint and c.joint.Parent then
+			c.joint.Transform = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
+		elseif c.part and c.part.Parent then
+			c.part.CFrame = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
 		end
 	end
-	for i = #creatures, 1, -1 do
-		local c = creatures[i]
-		if not (c.part and c.part.Parent) or not (c.model and c.model.Parent) then
-			table.remove(creatures, i)
-		else
-			local pivot = c.model:GetPivot()
-			c.part.CFrame = pivot * c.offset * CFrame.new(0, math.sin(t * 1.4 + c.phase) * 0.12, 0)
+	for _, c in ipairs(creatures) do
+		if c.part.Parent then
+			c.part.CFrame = c.base * CFrame.new(0, math.sin(t * 1.4 + c.phase) * 0.12, 0)
 				* CFrame.Angles(0, math.sin(t * 0.6 + c.phase) * 0.12, 0)
 		end
 	end

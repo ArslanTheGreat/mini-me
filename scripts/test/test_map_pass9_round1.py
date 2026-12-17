@@ -29,6 +29,7 @@ print("PASS9 R1 RETRY CONFLICT OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass9Round1(unittest.TestCase):
     def setUp(self) -> None:
         self.raw = SAVE.read_text(encoding="utf-8")

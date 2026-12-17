@@ -27,7 +27,7 @@ local StateFn = findWait(remotes, "State")
 local changedEvent = findWait(remotes, "Changed")
 
 local state = { girls = {}, party = { "miner" } }
-local cardsOn = false -- Pass 18 round 1: keep the shoulder card off during normal play; B still toggles it on.
+local cardsOn = true
 
 local folder = Instance.new("Folder")
 folder.Name = "GirlCompanions"
@@ -38,31 +38,10 @@ local cards = {} -- { part, gui, girlId, offset (CFrame), slot, sig }
 local smoothed = {} -- trail CFrame per card slot, cleared when cards rebuild
 local lastParty = ""
 
-local function tableOf(value)
-	return if type(value) == "table" then value else {}
-end
-
-local function partyList()
-	local party = {}
-	for _, id in ipairs(tableOf(state.party)) do
-		if type(id) == "string" or type(id) == "number" then
-			table.insert(party, tostring(id))
-		end
-	end
-	return party
-end
-
-local function sanitizeState()
-	if type(state) ~= "table" then
-		state = { girls = {}, party = { "miner" } }
-	end
-	state.girls = tableOf(state.girls)
-	state.party = partyList()
-end
 
 local function girlById(id)
-	for _, g in ipairs(tableOf(state.girls)) do
-		if type(g) == "table" and g.id == id then
+	for _, g in ipairs(state.girls) do
+		if g.id == id then
 			return g
 		end
 	end
@@ -118,7 +97,6 @@ local function rebuildCards()
 	end
 	cards = {}
 	table.clear(smoothed)
-	sanitizeState()
 	lastParty = table.concat(state.party or {}, ",")
 	for i, id in ipairs(state.party) do
 		local girl = girlById(id)
@@ -145,9 +123,8 @@ local function refreshCardArt()
 end
 
 -- ---------------------------------------------------------------- refresh
--- Pass 11 round 20: a push already carries fresh state, so redraw it without a second State call.
-local function redraw()
-	sanitizeState()
+local function refresh()
+	state = StateFn:InvokeServer() or state
 	local key = table.concat(state.party or {}, ",")
 	if key ~= lastParty or #cards == 0 then
 		rebuildCards()
@@ -156,14 +133,6 @@ local function redraw()
 	for _, c in ipairs(cards) do
 		c.gui.Enabled = cardsOn
 	end
-end
-
-local function refresh()
-	local fresh = StateFn:InvokeServer()
-	if type(fresh) == "table" then
-		state = fresh
-	end
-	redraw()
 end
 
 -- ---------------------------------------------------------------- keys
@@ -181,10 +150,10 @@ UserInputService.InputBegan:Connect(function(input, processed)
 end)
 
 changedEvent.OnClientEvent:Connect(function(fresh)
-	if type(fresh) == "table" then
+	if fresh then
 		state = fresh
 	end
-	redraw()
+	refresh()
 end)
 
 player.CharacterAdded:Connect(function()

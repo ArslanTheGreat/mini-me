@@ -9,28 +9,18 @@ local TweenService = game:GetService("TweenService")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
-local function findWait(parent: Instance, name: string, tries: number?)
-	for _ = 1, tries or 30 do
-		local found = parent:FindFirstChild(name)
-		if found then
-			return found
-		end
+local function findWait(parent: Instance, name: string)
+	local found = parent:FindFirstChild(name)
+	while not found do
 		task.wait(0.5)
+		found = parent:FindFirstChild(name)
 	end
-	return nil
+	return found
 end
-local remotes = findWait(ReplicatedStorage, "DeepWellRemotes", 30)
-if not remotes then
-	print("[DeepWell] no DeepWellRemotes after 30 tries: screen stays off, the rest of the HUD is unaffected")
-	return "DeepWellClient: no DeepWellRemotes after 30 tries"
-end
-local getState = findWait(remotes, "GetState", 5)
-local pullRemote = findWait(remotes, "Pull", 5)
-local openRemote = findWait(remotes, "Open", 5)
-if not (getState and pullRemote and openRemote) then
-	print("[DeepWell] remotes incomplete: screen stays off")
-	return "DeepWellClient: remotes incomplete"
-end
+local remotes = findWait(ReplicatedStorage, "DeepWellRemotes")
+local getState = findWait(remotes, "GetState")
+local pullRemote = findWait(remotes, "Pull")
+local openRemote = findWait(remotes, "Open")
 
 -- the bible rank colours, identical to the seams, the tags and the drops
 local RANK_COLORS = {
@@ -502,9 +492,6 @@ local function applyState(s)
 	state = s
 	costLabel.Text = "COST 50 PER PULL"
 	local dust = s.dust or 0
-	if type(dust) ~= "number" or dust ~= dust or dust == math.huge or dust == -math.huge then
-		dust = 0
-	end
 	shownDust = dust
 	dustLabel.Text = string.format("%d SHARDS", dust)
 	dustChip.Visible = (math.floor(dust) > 0)
@@ -584,22 +571,25 @@ end
 
 local refreshToken = 0
 local function retryRefresh()
-	-- Pass 9 round 2: a failed refusal refresh retries, 1 s apart. Pass 11 round 3: ten tries.
-	-- Pass 12 round 3: keep retrying until a reply lands or a newer refresh supersedes this token.
-	-- Pass 12 round 4: a nil or non-table reply is not a state, so it retries too.
+	-- Pass 9 round 2: a failed refusal refresh retries, 1 s apart. Pass 11 round 3: up to ten
+	-- tries so a short DataStore outage does not leave the panel stuck on the old balance.
 	refreshToken += 1
 	local token = refreshToken
+	local attempt = 0
 	local function step()
+		attempt += 1
 		task.delay(1, function()
 			if token ~= refreshToken then return end
 			local ok, fresh = pcall(function()
 				return getState:InvokeServer()
 			end)
-			if ok and type(fresh) == "table" then
+			if ok then
 				applyState(fresh)
 				return
 			end
-			step()
+			if attempt < 10 then
+				step()
+			end
 		end)
 	end
 	step()

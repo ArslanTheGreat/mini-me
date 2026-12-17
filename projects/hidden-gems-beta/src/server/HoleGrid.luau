@@ -13,14 +13,6 @@ local REGIONS = {
 	{ name = "route", x0 = 4020, x1 = 4400, z0 = 780, z1 = 900, y = -18 },
 }
 
-local function floorParams(): RaycastParams
-	local params = RaycastParams.new()
-	params.RespectCanCollide = true
-	return params
-end
-
-local GRID_RAY = floorParams()
-
 -- Nothing is ever filled inside the mine: x 4300..4420, z 884..1200 is the tiers, the pockets and the
 -- stairs, and a slab there is a ceiling where a tunnel is.
 local function insideMine(at: Vector3): boolean
@@ -28,7 +20,7 @@ local function insideMine(at: Vector3): boolean
 end
 
 local function slabAt(at: Vector3, parent, folderName: string)
-	local hit = workspace:Raycast(at + Vector3.new(0, 4, 0), Vector3.new(0, -16, 0), GRID_RAY)
+	local hit = workspace:Raycast(at + Vector3.new(0, 4, 0), Vector3.new(0, -16, 0))
 	if hit and hit.Distance < 10 then
 		return false
 	end
@@ -37,7 +29,7 @@ local function slabAt(at: Vector3, parent, folderName: string)
 	p.Name = folderName == "timber" and "Timber floor" or "Tier floor"
 	p.Anchored = true
 	p.CanCollide = true
-	p.CanQuery = true
+	p.CanQuery = false
 	p.CanTouch = false
 	p.Size = Vector3.new(12, 1, 12)
 	p.CFrame = CFrame.new(at.X, y, at.Z)
@@ -47,12 +39,7 @@ local function slabAt(at: Vector3, parent, folderName: string)
 	return true
 end
 
-local started = false
-
 function HoleGrid.start(walkOnly: boolean?)
-	if started then
-		return
-	end
 	local old = workspace:FindFirstChild("HG_HoleGrid")
 	if old then
 		old:Destroy()
@@ -67,7 +54,7 @@ function HoleGrid.start(walkOnly: boolean?)
 		for x = r.x0, r.x1, 4 do
 			for z = r.z0, r.z1, 4 do
 				local at = Vector3.new(x, r.y, z)
-				local hit = workspace:Raycast(at + Vector3.new(0, 4, 0), Vector3.new(0, -16, 0), GRID_RAY)
+				local hit = workspace:Raycast(at + Vector3.new(0, 4, 0), Vector3.new(0, -16, 0))
 				if (not hit or hit.Distance >= 10) and not insideMine(at) then
 					table.insert(holes, string.format("%s %.0f,%.0f,%.0f", r.name, x, r.y, z))
 					if not walkOnly then
@@ -89,7 +76,6 @@ function HoleGrid.start(walkOnly: boolean?)
 		print(string.format("[Grid] and %d more holes", #holes - keep))
 	end
 	print(string.format("[Grid] %d holes found, %d filled with slate", #holes, filled))
-	started = true
 	return #holes, filled
 end
 

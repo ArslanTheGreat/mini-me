@@ -14,18 +14,17 @@ local Paint = {}
 local P = {
 	timberDark = Color3.fromRGB(96, 70, 48),
 	timberMid = Color3.fromRGB(126, 94, 64),
-	plaster = Color3.fromRGB(150, 140, 122),
-	stoneGrey = Color3.fromRGB(108, 102, 94),
-	stoneLow = Color3.fromRGB(84, 78, 70), -- pass 2: low walls by the seams stay dark, never cream under a lamp
-	stoneWarm = Color3.fromRGB(130, 116, 96),
+	plaster = Color3.fromRGB(214, 201, 176),
+	stoneGrey = Color3.fromRGB(132, 130, 124),
+	stoneWarm = Color3.fromRGB(158, 140, 116),
 	rust = Color3.fromRGB(124, 84, 58),
-	brass = Color3.fromRGB(150, 118, 68),
+	brass = Color3.fromRGB(186, 146, 84),
 	copper = Color3.fromRGB(160, 104, 66),
 	moss = Color3.fromRGB(96, 124, 78),
 	mossDeep = Color3.fromRGB(78, 104, 64),
 	mossPale = Color3.fromRGB(110, 132, 86),
-	flame = Color3.fromRGB(195, 146, 82),
-	glass = Color3.fromRGB(185, 146, 92),
+	flame = Color3.fromRGB(255, 196, 120),
+	glass = Color3.fromRGB(255, 224, 170),
 	shadow = Color3.fromRGB(38, 34, 40),
 	shadowSoft = Color3.fromRGB(58, 52, 58),
 	water = Color3.fromRGB(86, 110, 104),
@@ -77,11 +76,8 @@ local function classifyBuilt(p)
 	local flat = size.Y <= 1.6 and (size.X * size.Z) >= 40
 	local tall = size.Y >= size.X * 1.4 and size.Y >= size.Z * 1.4
 
-	if string.find(n, "low wall") then
-		return P.stoneLow, M.Slate
-	end
 	if string.find(n, "window") or string.find(n, "pane") or string.find(n, "glass") then
-		return Color3.fromRGB(112, 142, 132), M.Glass
+		return Color3.fromRGB(132, 168, 156), M.Glass
 	end
 	if flat or string.find(n, "floor") or string.find(n, "street") or string.find(n, "ground")
 		or string.find(n, "plaza") or string.find(n, "path") or string.find(n, "ledge")
@@ -227,9 +223,9 @@ end
 
 -- A part is plain when it is not in the palette, or pale, or flat plastic.
 local PALETTE_LIST = {
-	P.timberDark, P.timberMid, P.plaster, P.stoneGrey, P.stoneLow, P.stoneWarm, P.rust, P.brass,
+	P.timberDark, P.timberMid, P.plaster, P.stoneGrey, P.stoneWarm, P.rust, P.brass,
 	P.copper, P.moss, P.mossDeep, P.mossPale, P.flame, P.glass, P.shadow, P.shadowSoft,
-	P.water, Color3.fromRGB(112, 142, 132),
+	P.water, Color3.fromRGB(132, 168, 156),
 }
 local function inCharacter(d)
 	local model = d:FindFirstAncestorOfClass("Model")
@@ -288,10 +284,6 @@ local function paintGroup(group, mode, tag)
 		if d:IsA("BasePart") then
 			if d.Material == M.Neon then
 				neon += 1
-			elseif d.Name == "Cut face" or d:FindFirstAncestor("Tier_vault") then
-				-- the seam break face keeps the tier's pale colour from VillageCavern; the vault tier
-				-- keeps VaultSurfaces' (or VillageCavern's) dark palette instead of the built one
-				matched += 1
 			else
 				local colour, material = classify(d, mode)
 				-- guard: no pale sheet, and the dark three stay dark
@@ -373,7 +365,7 @@ end
 function Paint.sweep()
 	local painted = 0
 	for _, d in ipairs(workspace:GetDescendants()) do
-		if d:IsA("BasePart") and d.Material ~= M.Neon and d.Name ~= "Cut face" and not d:FindFirstAncestor("Tier_vault") and isPlain(d) and not inCharacter(d) then
+		if d:IsA("BasePart") and d.Material ~= M.Neon and isPlain(d) and not inCharacter(d) then
 			local colour, material = classify(d, modeOfAncestors(d))
 			if modeOfAncestors(d) == "dark" and luma(colour) > 0.34 then
 				colour = P.shadow
@@ -390,22 +382,11 @@ function Paint.sweep()
 	return painted
 end
 
-local started = false
-
 function Paint.start()
-	if started then
-		return
-	end
 	if workspace:GetAttribute("HG_PaintOff") then
 		print("[Paint] HG_PaintOff is set: nothing painted")
 		return
 	end
-	-- Hollow Lanterns keeps its own cave stone, glass and lantern palette in the saved place.
-	if workspace:FindFirstChild("HollowRings") then
-		print("[Paint] Hollow Lanterns map found: its cave palette is left alone")
-		return
-	end
-	started = true
 	stats.painted, stats.matched, stats.neon, stats.added = 0, 0, 0, 0
 	print("[Paint] pass 58: four batches")
 	runBatch(1, BATCH1)

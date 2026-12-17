@@ -578,3 +578,10 @@ Known pre-existing reds: the heading test on 15 headingless pushes, and `BOARD-B
 Master made the v794 movement the new repo baseline, superseding passes 17-23 movement file changes.
 The repo baseline files, snapshot and pinned tests/docs now match v794; all non-movement owner work stays.
 Cloud v794 restore is still retrying the Saved upload (Studio closed); Play verification is pending a 200 upload.
+
+
+## 17 Dec 2026 - complete v794 restore
+
+Master ordered a complete v794 restore as the new repo baseline. Every BETA script and byte-identical
+map copy now matches saved BETA v794; old commits stay in GitHub history. Cloud restore upload is still
+returning HTTP 400 busy; Studio remains closed and no publish was done.

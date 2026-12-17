@@ -12,7 +12,6 @@
 
 local RunService = game:GetService("RunService")
 local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 -- Pass 147: where a body may step. Pure numbers, so the choice of a slide is tested headless.
 local SeamWalk = require(script.Parent:WaitForChild("SeamWalk"))
@@ -51,10 +50,16 @@ local KINDS = {
 	Mundane_Lion = { speed = 6, range = 16, lift = 0.0 },
 }
 
--- Pass 8 round 6: every name a place may use for a kind lives in Shared/CreatureKinds, so the
--- server and client modules cannot drift. Lower case, spaces and underscores are dropped.
-local CreatureKinds = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CreatureKinds"))
-local ALIASES = CreatureKinds.ALIASES
+-- Every name a place may use for a kind. Lower case, spaces and underscores dropped, so 'Moth', 'moth' and
+-- 'GlowMoth' all land on the lantern moth.
+local ALIASES = {
+	moth = "LanternMoth", lanternmoth = "LanternMoth", glowmoth = "LanternMoth",
+	crab = "CaveCrab", cavecrab = "CaveCrab", crystalcrab = "CaveCrab",
+	skitter = "SandSkitter", sandskitter = "SandSkitter",
+	grub = "GeodeGrub", geodegrub = "GeodeGrub", beetle = "GeodeGrub", rockbeetle = "GeodeGrub",
+	bat = "CaveBat", cavebat = "CaveBat",
+	mundanelion = "Mundane_Lion",
+}
 
 local function slug(text): string
 	return string.gsub(string.lower(tostring(text)), "[%s_%-]", "")
@@ -465,6 +470,7 @@ local function step(entry, dt, now)
 		local toward = (player.HumanoidRootPart.Position - here)
 		if toward.Magnitude > 0.1 then
 			local hop = CFrame.lookAt(here + Vector3.new(0, kind.lift + 0.35, 0), here + toward.Unit * 4)
+			local drop = CFrame.lookAt(here + Vector3.new(0, kind.lift, 0), here + toward.Unit * 4)
 			if entry.root and entry.root.Parent then
 				entry.root.CFrame = hop
 			else
@@ -472,12 +478,10 @@ local function step(entry, dt, now)
 			end
 			task.delay(0.25, function()
 				if model.Parent then
-					local at = model:GetPivot().Position
-					local landed = CFrame.lookAt(at + Vector3.new(0, kind.lift, 0), at + toward.Unit * 4)
 					if entry.root and entry.root.Parent then
-						entry.root.CFrame = landed
+						entry.root.CFrame = drop
 					else
-						model:PivotTo(landed)
+						model:PivotTo(drop)
 					end
 				end
 			end)
@@ -489,31 +493,15 @@ end
 local caps = {}
 
 local function collectCaps()
-	-- Pass 5 round 12: keep the base and shut state of every cap already tracked. Rebuilding from the
-	-- current CFrame made a shut cap its own closed base and closed it again to 150 degrees.
-	local previous = {}
-	for _, entry in ipairs(caps) do
-		if entry.part and entry.part.Parent then
-			previous[entry.part] = entry
-		end
-	end
-	local nextCaps = {}
-	local seen = {}
+	caps = {}
 	for _, model in ipairs(workspace:GetDescendants()) do
 		if model:IsA("Model") and (model.Name:find("Fungus") or model.Name:find("LanternCap")) then
 			local cap = model:FindFirstChild("Cap", true)
-			if cap and cap:IsA("BasePart") and not seen[cap] then
-				seen[cap] = true
-				local old = previous[cap]
-				if old then
-					table.insert(nextCaps, old)
-				else
-					table.insert(nextCaps, { part = cap, base = cap.CFrame, shut = false })
-				end
+			if cap and cap:IsA("BasePart") then
+				table.insert(caps, { part = cap, base = cap.CFrame, shut = false })
 			end
 		end
 	end
-	caps = nextCaps
 	if #caps > 0 then
 		print(string.format("[CreatureLife] %d lantern caps to shut", #caps))
 	end
@@ -532,13 +520,7 @@ local function capsStep(now)
 	end
 end
 
-local started = false
-
 function CreatureLife.start()
-	if started then
-		return
-	end
-	started = true
 	collect()
 	collectCaps()
 	local accumulator = 0

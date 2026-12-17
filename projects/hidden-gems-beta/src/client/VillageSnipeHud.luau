@@ -1,11 +1,11 @@
-local H = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("HudLayout"))
-local Notices = require((script.Parent :: any).HudNotices)
+local H = require(game.ReplicatedStorage.Shared.HudLayout)
+local Notices = require(script.Parent.HudNotices)
 -- Snipe-For-Animals HUD for the Hidden Gems mine.
 -- Reads real seams from workspace.BETA_Nodes and the real pick from BETA_Pick.
 -- Draws every icon from frames: no letters, no uploaded images. Never writes to the server.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
-local _TweenService = game:GetService("TweenService")
+local TweenService = game:GetService("TweenService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -193,7 +193,7 @@ local function refreshMine()
 		local caption=key..action
 		local maxWidth=H.MineWidth-H.Edge
 		local function fits(t)
-			return game:GetService("TextService"):GetTextSize(t,H.Font,mine.Font,Vector2.new(math.huge,math.huge)).X<=maxWidth
+			return game.TextService:GetTextSize(t,H.Font,mine.Font,Vector2.new(math.huge,math.huge)).X<=maxWidth
 		end
 		if not fits(caption) then caption=action end
 		if not fits(name) then name="Ore" end
@@ -206,10 +206,7 @@ local function refreshMine()
 end
 local function selectPrompt(prompt)
 	finish()
-	if changed then
-		changed:Disconnect()
-		changed=nil
-	end
+	if changed then changed:Disconnect() changed=nil end
 	selected=prompt
 	if selected then changed=selected:GetPropertyChangedSignal("ActionText"):Connect(refreshMine) end
 	refreshMine()
@@ -392,10 +389,7 @@ local function jumpLayout()
 		end
 	end
 end
-H.bind(gui,function(p)
-	placeRow(p)
-	task.defer(jumpLayout)
-end)
+H.bind(gui,function(p) placeRow(p) task.defer(jumpLayout) end)
 playerGui.DescendantAdded:Connect(function(v)
 	if v.Name=="JumpButton" or v.Name=="ThumbstickEnd" then task.defer(jumpLayout) end
 end)
@@ -435,7 +429,7 @@ corner(far, 10)
 stroke(far, 3, Color3.fromRGB(0, 0, 0))
 
 -- the rects the tags must dodge, rebuilt whenever the viewport changes
-local panelRects: any = {}
+local panelRects = {}
 
 local tagHolder = Instance.new("Frame")
 tagHolder.Name = "Tags"
@@ -568,9 +562,6 @@ RunService.RenderStepped:Connect(function()
 	for i = shown + 1, #tags do tags[i].Visible = false end
 
 	local hint = if nearestDist<=REACH then spot.Text elseif nearestDist<=TAG_RANGE then far.Text else nil
-	if panelRects.lastHint~=hint then
-		Notices.push(hint)
-		panelRects.lastHint=hint
-	end
+	if panelRects.lastHint~=hint then Notices.push(hint) panelRects.lastHint=hint end
 end)
 return "SnipeHud built"

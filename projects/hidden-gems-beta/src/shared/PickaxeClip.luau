@@ -286,10 +286,6 @@ end
 local function normalizeStage(stage): number
 	-- Pass 8 round 3: NaN is truthy in Luau, so `tonumber(stage) or 1` let it through.
 	local n = tonumber(stage)
-	-- Pass 13 round 14: an infinite stage falls back to straight down, never the far clamped strike.
-	if n == math.huge or n == -math.huge then
-		n = 1
-	end
 	if not n or not (n >= 1) then
 		n = 1
 	end
@@ -338,8 +334,7 @@ function PickaxeClip.newPattern()
 end
 
 function PickaxeClip.patternReset(state)
-	-- Pass 15 round 12: a non-table state must not be indexed; start a fresh pattern.
-	if type(state) ~= "table" then
+	if not state then
 		return PickaxeClip.newPattern()
 	end
 	state.nextStage = 1
@@ -353,8 +348,7 @@ function PickaxeClip.patternReset(state)
 end
 
 function PickaxeClip.patternTap(state)
-	-- Pass 15 round 12: a non-table state must be ignored, not indexed.
-	if type(state) ~= "table" then
+	if not state then
 		return "ignore", 0
 	end
 	-- Pass 10 round 6: a corrupted activeStage must not report busy or crash the pattern.
@@ -363,10 +357,6 @@ function PickaxeClip.patternTap(state)
 		activeStage = 0
 	end
 	state.activeStage = math.floor(activeStage)
-	-- Pass 14 round 16: an active stage above the pattern count is corruption; drop back to idle.
-	if state.activeStage > #PickaxeClip.STRIKES then
-		state.activeStage = 0
-	end
 	if state.activeStage ~= 0 then
 		-- One click owns one full swing; another tap during it cannot chain, queue or restart a hit.
 		state.lastAction = "busy"
@@ -374,10 +364,6 @@ function PickaxeClip.patternTap(state)
 	end
 	-- Pass 8 round 4: a corrupted nextStage must not start an invalid stage and crash patternStep.
 	local raw = tonumber(state.nextStage)
-	-- Pass 13 round 14: an infinite next stage falls back to straight down.
-	if raw == math.huge or raw == -math.huge then
-		raw = 1
-	end
 	if not raw or not (raw >= 1) then
 		raw = 1
 	end
@@ -391,17 +377,12 @@ function PickaxeClip.patternTap(state)
 end
 
 function PickaxeClip.patternStep(state, dt: number)
-	-- Pass 15 round 12: a non-table state must step idle, not raise.
-	if type(state) ~= "table" then
+	if not state then
 		return "idle", 0, 0
 	end
 	-- Pass 8 round 2: NaN or nil dt must not poison elapsed/idle and stall the pattern.
 	local step = tonumber(dt)
 	if not step or step ~= step or step < 0 then
-		step = 0
-	end
-	-- Pass 11 round 4: an infinite dt must not finish a swing or trip the pause reset at once.
-	if step == math.huge then
 		step = 0
 	end
 	-- Pass 10 round 6: a corrupted activeStage must not skip the end frame or crash the step.
@@ -410,40 +391,6 @@ function PickaxeClip.patternStep(state, dt: number)
 		activeStage = 0
 	end
 	state.activeStage = math.floor(activeStage)
-	-- Pass 14 round 16: an active stage above the pattern count is corruption; drop back to idle.
-	if state.activeStage > #PickaxeClip.STRIKES then
-		state.activeStage = 0
-	end
-	-- Pass 11 round 3: corrupted counters must not stall or crash the pattern clock.
-	local elapsed = tonumber(state.elapsed)
-	if not elapsed or not (elapsed >= 0) or elapsed == math.huge then
-		elapsed = 0
-	end
-	state.elapsed = elapsed
-	local idle = tonumber(state.idle)
-	if not idle or not (idle >= 0) or idle == math.huge then
-		idle = 0
-	end
-	state.idle = idle
-	local loops = tonumber(state.loops)
-	if not loops or not (loops >= 0) or loops == math.huge then
-		loops = 0
-	end
-	state.loops = math.floor(loops)
-	local resets = tonumber(state.resets)
-	if not resets or not (resets >= 0) or resets == math.huge then
-		resets = 0
-	end
-	state.resets = math.floor(resets)
-	-- Pass 16 round 11: a corrupted next stage must normalize before the pause reset and loop stop checks.
-	local nextStage = tonumber(state.nextStage)
-	if nextStage == math.huge or nextStage == -math.huge then
-		nextStage = 1
-	end
-	if not nextStage or not (nextStage >= 1) then
-		nextStage = 1
-	end
-	state.nextStage = math.clamp(math.floor(nextStage), 1, #PickaxeClip.STRIKES)
 	state.idle += step
 	if state.activeStage ~= 0 then
 		local fromStage = state.activeStage

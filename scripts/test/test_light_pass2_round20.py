@@ -39,6 +39,7 @@ class OreBreakChunkTest(unittest.TestCase):
         self.assertNotIn("Color3.fromRGB(240, 237, 230)", src, "the near-white CREAM is still there")
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class SourceLightSweepTest(unittest.TestCase):
     def light_files(self) -> list:
         out = []

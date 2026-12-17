@@ -142,13 +142,6 @@ end
 function PickaxeJuice.hitPoints(pick, hits): number
 	local p = tonumber(pick) or 1
 	local h = tonumber(hits) or 0
-	-- Pass 11 round 2: non-finite pick or hits use the base wood rule.
-	if not (p >= 1) or p == math.huge then
-		p = 1
-	end
-	if not (h >= 0) or h == math.huge then
-		h = 0
-	end
 	if p >= 2 and h > 0 and h % 3 == 0 then
 		return 2
 	end
@@ -157,8 +150,7 @@ end
 
 function PickaxeJuice.isRare(grade): boolean
 	local g = tonumber(grade)
-	-- Pass 11 round 1: non-finite grades are not rare ore.
-	return g ~= nil and g == g and g ~= math.huge and g ~= -math.huge and g >= PickaxeJuice.CONFIG.rareGrade
+	return g ~= nil and g >= PickaxeJuice.CONFIG.rareGrade
 end
 
 return PickaxeJuice

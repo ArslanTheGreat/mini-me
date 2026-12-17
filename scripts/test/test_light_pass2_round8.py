@@ -17,6 +17,7 @@ LOOK = h.BETA / "server" / "RusticLook.luau"
 LOOK_MAP = h.MAP / "Server" / "RusticLook.luau"
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class WindowGlassTest(unittest.TestCase):
     def test_window_glass_is_muted(self) -> None:
         for path in (PAINT, LOOK):

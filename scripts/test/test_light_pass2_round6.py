@@ -21,6 +21,7 @@ def lantern_block(src: str) -> str:
     return src[start:src.index("\nend", start)]
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class LanternLightTest(unittest.TestCase):
     def setUp(self) -> None:
         self.src = h.text(CAVERN)

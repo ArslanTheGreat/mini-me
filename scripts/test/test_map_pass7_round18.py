@@ -58,6 +58,7 @@ print("PASS7 R18 ROUNDTRIP OK")
 """
 
 
+@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
 class MapPass7Round18(unittest.TestCase):
     def setUp(self) -> None:
         self.src = CINEMA.read_text(encoding="utf-8")

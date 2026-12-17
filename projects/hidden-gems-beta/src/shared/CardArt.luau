@@ -1,16 +1,11 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/CardArt
--- Pass 142: the card is built to docs/CARD-UI-SPEC.md. One design, drawn at 72 x 130 px and scaled up to
+-- Pass 142: the card is built to docs/CARD-UI-SPEC.md. One design, drawn at 72 x 114 px and scaled up to
 -- the slot it is given: a 60 x 56 art window at 6, 6 - the top two thirds - and a footer of three rows under
 -- it: her name at 16 px BuilderSansBold, the rarity word at 12 px BuilderSans, the level at 12 px. A 3 px
 -- rank edge band runs down the left and a 10 x 10 shape token sits in the corner of the art. Rarity is a
 -- band, a shape and a word at once, and never gold: gold belongs to the doors, rims and the town, not to a
 -- card.
---
--- Pass 230: card look redesign, after docs/CARD-LOOK-RESEARCH.md. One rounded frame shape for every girl
--- (frame plate, 2 px rim line, 1 px inner hairline), then the real card anatomy top to bottom: art window,
--- name bar, rarity strip, stat strip, and the expanded description page under the card. No gold, no purple,
--- no effect ring or foil, and the art window, her portrait and the fallback face are unchanged.
 --
 -- Pass 150: the card never draws smaller than this design. A slot under 72 x 114 keeps scale 1, and the
 -- panel gives that width two columns instead of smaller cards (HudLayout.cardColumns).
@@ -115,30 +110,16 @@ CardArt.NAME_MIN = 13
 -- whichever size fits all of it inside the row.
 CardArt.NAME_SIZES = { 16, 14, 13 }
 CardArt.LINE_SIZE = 12
--- pass 230: the frame rim line is 2 px, drawn with UIStroke in Border mode around the same 8 px corner
-CardArt.FRAME_W = 2
 -- the art window: 60 x 56 at 6, 6 inside the card, the full width and the top two thirds
 CardArt.PICTURE = { x = 6, y = 6, w = 60, h = 56 }
--- the footer under the art: a quiet plate, then three rows - the name bar (two lines), the rarity strip,
--- the stat strip. Each row has its own solid bar so the card reads frame, art, name, rarity, stat.
+-- the footer under the art: a quiet plate, then three rows - the name (two lines), the rarity word, the level
 CardArt.FOOTER = { x = 6, y = 62, w = 60, h = 62 }
-CardArt.NAME_BAR = { x = 6, y = 62, w = 60, h = 34 }
 CardArt.NAME = { x = 10, y = 62, w = 56, h = 34 }
-CardArt.RARITY_BAR = { x = 6, y = 96, w = 60, h = 14 }
 CardArt.RARITY = { x = 10, y = 96, w = 56, h = 14 }
-CardArt.STAT_BAR = { x = 6, y = 110, w = 60, h = 14 }
 CardArt.LEVEL = { x = 10, y = 110, w = 56, h = 14 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
-local FRAME = Color3.fromRGB(54, 47, 40) -- #362F28, the frame plate around the art and the bars
-local FRAME_RIM = Color3.fromRGB(110, 103, 92) -- #6E675C, the 2 px rim line: stone, never gold
-local FRAME_INK = Color3.fromRGB(23, 19, 16) -- #171310, the inner hairline and the art edge
 local FOOTER_INK = Color3.fromRGB(28, 25, 22) -- #1C1916, the footer plate: one step up from the card
-local NAME_BAR_INK = Color3.fromRGB(42, 36, 32) -- #2A2420, the name bar
-local RARITY_BAR_INK = Color3.fromRGB(25, 22, 20) -- #191614, the rarity strip
-local STAT_BAR_INK = Color3.fromRGB(19, 17, 16) -- #131110, the stat strip
-local PAGE_BAR = Color3.fromRGB(36, 31, 27) -- #241F1B, the page header and stat strip
-local PAGE_BOX = Color3.fromRGB(22, 19, 17) -- #161311, the framed description box
 local PAPER = Color3.fromRGB(245, 241, 230) -- #F5F1E6, the name
 local LINE_INK = Color3.fromRGB(206, 198, 186) -- #CEC6BA
 local PAGE_INK = Color3.fromRGB(246, 240, 230)
@@ -411,7 +392,7 @@ function CardArt.draw(parent, g, opts)
 	root.AnchorPoint = Vector2.new(0.5, 0.5)
 	root.Position = UDim2.fromScale(0.5, 0.5)
 	root.Size = UDim2.fromOffset(CardArt.W, CardArt.H)
-	root.BackgroundColor3 = FRAME
+	root.BackgroundColor3 = INK
 	root.BackgroundTransparency = 0
 	root.BorderSizePixel = 0
 	root:SetAttribute("Rank", rank.rank)
@@ -422,25 +403,7 @@ function CardArt.draw(parent, g, opts)
 	corner.CornerRadius = UDim.new(0, CardArt.RADIUS)
 	corner.Parent = root
 
-	-- 1a. the bold frame: a 2 px stone rim around the same 8 px corner and a 1 px inner hairline.
-	-- One frame shape for every girl: the rarity stays the band, the token and the word.
-	local rim = Instance.new("UIStroke")
-	rim.Name = "Rim"
-	rim.Color = FRAME_RIM
-	rim.Thickness = CardArt.FRAME_W
-	rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	rim.Parent = root
-	local inner = frame(root, "Frame", UDim2.fromOffset(2, 2), UDim2.fromOffset(CardArt.W - 4, CardArt.H - 4), INK)
-	inner.BackgroundTransparency = 1
-	inner.ZIndex = 1
-	local innerLine = Instance.new("UIStroke")
-	innerLine.Name = "Frame line"
-	innerLine.Color = FRAME_INK
-	innerLine.Thickness = 1
-	innerLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	innerLine.Parent = inner
-
-	-- the design is 72 x 130: a bigger slot is the same card, and a smaller one never scales the card down.
+	-- the design is 72 x 114: a bigger slot is the same card, and a smaller one never scales the card down.
 	-- A card under its design size loses its words, so the floor is 1 and the panel gives two columns instead.
 	local scale = Instance.new("UIScale")
 	scale.Parent = root
@@ -470,32 +433,12 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.FOOTER.w, CardArt.FOOTER.h), FOOTER_INK)
 	footer.ZIndex = 1
 
-	-- 1c. the three solid bars of the card face: name bar, rarity strip, stat strip. They sit over the
-	-- footer plate, so the face reads frame, art window, name bar, rarity strip, stat strip.
-	local nameBar = frame(root, "Name bar", UDim2.fromOffset(CardArt.NAME_BAR.x, CardArt.NAME_BAR.y),
-		UDim2.fromOffset(CardArt.NAME_BAR.w, CardArt.NAME_BAR.h), NAME_BAR_INK)
-	nameBar.ZIndex = 1
-	local nameRule = frame(root, "Name rule", UDim2.fromOffset(6, 95), UDim2.fromOffset(60, 1), FRAME_RIM)
-	nameRule.ZIndex = 2
-	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
-		UDim2.fromOffset(CardArt.RARITY_BAR.w, CardArt.RARITY_BAR.h), RARITY_BAR_INK)
-	rarityStrip.ZIndex = 1
-	local statStrip = frame(root, "Stat strip", UDim2.fromOffset(CardArt.STAT_BAR.x, CardArt.STAT_BAR.y),
-		UDim2.fromOffset(CardArt.STAT_BAR.w, CardArt.STAT_BAR.h), STAT_BAR_INK)
-	statStrip.ZIndex = 1
-
-	-- 2. the art window: 60 x 56 at 6, 6, with a 1 px edge. Her drawn head is always built, and a picture is laid
-	-- over it, so a picture that fails to load leaves her face instead of an empty window.
+	-- 2. the art window: 60 x 56 at 6, 6. Her drawn head is always built, and a picture is laid over it, so a
+	-- picture that fails to load leaves her face instead of an empty window.
 	local art = frame(root, "Art", UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y),
 		UDim2.fromOffset(CardArt.PICTURE.w, CardArt.PICTURE.h), clothOf(g))
 	art.ClipsDescendants = true
 	art.ZIndex = 2
-	local artEdge = Instance.new("UIStroke")
-	artEdge.Name = "Art edge"
-	artEdge.Color = FRAME_INK
-	artEdge.Thickness = 1
-	artEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	artEdge.Parent = art
 	portrait(art, g)
 	crest(art, g.crest, g.familyColour, 0.14)
 	if CardArt.hasPicture(g) then
@@ -518,12 +461,12 @@ function CardArt.draw(parent, g, opts)
 	-- 4. the shape token in the top right corner of the art
 	token(root, rank.token, rank.colour)
 
-	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut, inside the name bar
+	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
 	local nameLabel = line(root, "Name", CardArt.NAME.x, CardArt.NAME.y, CardArt.NAME.w, CardArt.NAME.h,
 		getNameSize(g.name), Enum.Font.BuilderSansBold, PAPER, g.name)
 	nameLabel.TextWrapped = true
 	nameLabel.TextTruncate = Enum.TextTruncate.None
-	nameLabel.TextYAlignment = Enum.TextYAlignment.Center
+	nameLabel.TextYAlignment = Enum.TextYAlignment.Top
 	nameLabel:SetAttribute("NameSize", nameLabel.TextSize)
 	nameLabel.ZIndex = 5
 
@@ -558,10 +501,9 @@ function CardArt.draw(parent, g, opts)
 	return root
 end
 
--- ---------------------------------------------------------------- the description page
--- Pass 230: the expanded description page that sits under the girl card. Same card anatomy: framed page,
--- name bar with the rank band, ability pill, framed description box, stat strip (gem/trade/rank and
--- level/bond) and the heritage line. Same numbers as the card face, so the two always agree.
+-- ---------------------------------------------------------------- the tap page
+-- What sits under the card when she is tapped: her name, the ability name, the whole sentence, and then gem,
+-- trade and rarity in one quiet line. Same numbers as the plate, so the two always agree.
 function CardArt.page(parent, g, opts)
 	opts = opts or {}
 	if not g then
@@ -572,33 +514,17 @@ function CardArt.page(parent, g, opts)
 			c:Destroy()
 		end
 	end
-	local rank = RANK[g.rarity] or RANK.Rough
 	local page = frame(parent, "Page", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), INK)
 	page.BackgroundTransparency = 0.04
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, CardArt.RADIUS)
 	corner.Parent = page
-	local rim = Instance.new("UIStroke")
-	rim.Name = "Rim"
-	rim.Color = FRAME_RIM
-	rim.Thickness = CardArt.FRAME_W
-	rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	rim.Parent = page
 
-	-- the name bar across the top, with the rank band: the same rarity cue as the card face
-	local header = frame(page, "Name bar", UDim2.fromScale(0.04, 0.03), UDim2.fromScale(0.92, 0.15), PAGE_BAR)
-	header.ZIndex = 4
-	local headerCorner = Instance.new("UICorner")
-	headerCorner.CornerRadius = UDim.new(0, 4)
-	headerCorner.Parent = header
-	local headerBand = frame(header, "Rank band", UDim2.fromScale(0, 0), UDim2.fromScale(0.02, 1), rank.colour)
-	headerBand.ZIndex = 5
-	local heading = text(header, "Name", { x = 0.05, y = 0.06, w = 0.90, h = 0.88 }, DISPLAY, PAGE_INK, g.name)
+	local heading = text(page, "Name", { x = 0.07, y = 0.05, w = 0.86, h = 0.16 }, DISPLAY, PAGE_INK, g.name)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
-	heading.ZIndex = 6
 
 	local abilityName = abilityParts(g)
-	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.56, 0.085),
+	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.24), UDim2.fromScale(0.56, 0.10),
 		tint(Color3.fromRGB(40, 34, 36), clothOf(g), 0.30))
 	pill.ZIndex = 4
 	local pillCorner = Instance.new("UICorner")
@@ -607,54 +533,20 @@ function CardArt.page(parent, g, opts)
 	local pillText = text(pill, "Ability name", { x = 0.06, y = 0.06, w = 0.88, h = 0.88 }, Enum.Font.BuilderSansBold, PAGE_INK, abilityName)
 	pillText.ZIndex = 5
 
-	-- the description box: the whole ability sentence in one framed block, like the text box on a card
-	local box = frame(page, "Description box", UDim2.fromScale(0.04, 0.32), UDim2.fromScale(0.92, 0.29), PAGE_BOX)
-	box.ZIndex = 4
-	local boxCorner = Instance.new("UICorner")
-	boxCorner.CornerRadius = UDim.new(0, 4)
-	boxCorner.Parent = box
-	local boxLine = Instance.new("UIStroke")
-	boxLine.Color = FRAME
-	boxLine.Thickness = 1
-	boxLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	boxLine.Parent = box
-	local sentence = text(box, "Ability sentence", { x = 0.04, y = 0.07, w = 0.92, h = 0.86 }, Enum.Font.BuilderSans,
+	local sentence = text(page, "Ability sentence", { x = 0.07, y = 0.37, w = 0.86, h = 0.36 }, Enum.Font.BuilderSans,
 		Color3.fromRGB(228, 222, 212), g.ability)
 	sentence.TextWrapped = true
 	sentence.TextYAlignment = Enum.TextYAlignment.Top
-	sentence.ZIndex = 5
 
-	-- the stat strip: gem, trade and rank on the first line, level and bond on the second
-	local stats = frame(page, "Stat strip", UDim2.fromScale(0.04, 0.64), UDim2.fromScale(0.92, 0.23), PAGE_BAR)
-	stats.ZIndex = 4
-	local statsCorner = Instance.new("UICorner")
-	statsCorner.CornerRadius = UDim.new(0, 4)
-	statsCorner.Parent = stats
-	local statsLine = Instance.new("UIStroke")
-	statsLine.Color = FRAME
-	statsLine.Thickness = 1
-	statsLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	statsLine.Parent = stats
-	local facts = text(stats, "Facts", { x = 0.04, y = 0.08, w = 0.92, h = 0.38 }, Enum.Font.BuilderSans, trimOf(g),
+	local facts = text(page, "Facts", { x = 0.07, y = 0.78, w = 0.86, h = 0.09 }, Enum.Font.BuilderSans, trimOf(g),
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
-	facts.ZIndex = 5
-	local level = tonumber(opts.level) or tonumber(g.level) or 0
-	local bond = tonumber(opts.bond)
-	local statText = string.format("LEVEL %d", math.floor(level))
-	if bond and bond == bond and bond ~= math.huge and bond ~= -math.huge then
-		statText = statText .. string.format("   -   BOND %d%%", math.floor(math.clamp(bond, 0, 1) * 100 + 0.5))
-	end
-	local statLine = text(stats, "Stat line", { x = 0.04, y = 0.54, w = 0.92, h = 0.38 }, Enum.Font.BuilderSansBold, PAGE_INK, statText)
-	statLine.TextXAlignment = Enum.TextXAlignment.Left
-	statLine.ZIndex = 5
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
-		local heritageLine = text(page, "Heritage", { x = 0.07, y = 0.89, w = 0.86, h = 0.07 }, Enum.Font.BuilderSans,
+		local heritageLine = text(page, "Heritage", { x = 0.07, y = 0.87, w = 0.86, h = 0.07 }, Enum.Font.BuilderSans,
 			trimOf(g), g.heritage)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left
 		heritageLine.TextTransparency = 0.25
-		heritageLine.ZIndex = 5
 	end
 	return page
 end

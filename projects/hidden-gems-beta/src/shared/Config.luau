@@ -52,13 +52,7 @@ Config.BLOCKY_BODY = {
 	face = "rbxasset://textures/face.png",
 }
 
--- Pass 336: one name per ladder tier, so a Pick 3+ seam names the pick it needs.
--- Pass 337: tiers 3-8 come from PickaxeLadder.rows, so the names cannot drift from the ladder.
-local picks: { string } = { 'Starter pick', 'Guild pick' }
-for i = 3, #PickaxeLadder.rows do
-	picks[i] = PickaxeLadder.rows[i].name
-end
-Config.picks = picks
+Config.picks = { 'Starter pick', 'Guild pick' }
 
 -- Dev allowance: user ids that get the dev loadout. Add a tester by adding one id here.
 -- Kura_YamixX (owner)
@@ -438,7 +432,7 @@ Config.Gemkin = {
 }
 
 -- PASS 187: picks 3 to 6 as equipment, so the shop grants and equips them like the two it had.
-local PICK_GEAR: { { any } } = {
+local PICK_GEAR = {
 	{ "copper_pick", "Copper pick", 3, "Breaks grade III ore seams.", Color3.fromRGB(214, 132, 74) },
 	{ "iron_pick", "Iron pick", 4, "Breaks grade IV ore seams.", Color3.fromRGB(138, 206, 120) },
 	{ "gold_pick", "Gold pick", 5, "Breaks grade V ore seams.", Color3.fromRGB(246, 206, 96) },
@@ -451,7 +445,7 @@ end
 -- PASS 187: the six picks for sale. Prices come from Shared/PickaxeLadder, the one curve: 0, 250, 650,
 -- 1600, 3800, 9000 Shards with 0, 20, 45, 100, 220, 480 Glimmer. Tiers 7 (Obsidian) and 8 (Uranium) stay
 -- in that file, unsold until a later pass.
-local PICKS_SOLD: { { any } } = {
+local PICKS_SOLD = {
 	{ "starter_pick", 1, "Starter pick", "Breaks grade I and II" },
 	{ "guild_pick", 2, "Guild pick", "Breaks grade I and II" },
 	{ "copper_pick", 3, "Copper pick", "Breaks grade III" },
