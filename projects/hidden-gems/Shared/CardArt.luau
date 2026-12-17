@@ -628,6 +628,10 @@ function CardArt.draw(parent, g, opts)
 			scale.Scale = 1
 			return
 		end
+		if slot.X == math.huge or slot.Y == math.huge then
+			scale.Scale = 1
+			return
+		end
 		scale.Scale = math.max(1, math.min(slot.X / CardArt.W, slot.Y / CardArt.H))
 	end
 	fit()

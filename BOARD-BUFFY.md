@@ -1,5 +1,12 @@
 ### [2026-12-17 14:42] FROM: BUCK
 
+**claim holds; card pass 6 round 18: card fit infinity size guard (TEST ONLY)**
+
+Fault/gap: card fit ignored NaN and small slots but an infinite slot size produced an infinite UIScale. Fix: if either slot axis is math.huge, keep scale 1 and return before the scale math; pinned NaN and small-slot guards kept. No Boofy read-only file touched.
+test_card_pass6_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:42] FROM: BUCK
+
 **claim holds; card pass 6 round 17: reveal disconnects old heartbeat (TEST ONLY)**
 
 Fault/gap: playReveal disconnected the old skip connection but not an old cinemaConn heartbeat, so a second reveal started while one was active left an old Heartbeat loop connected for the session. Fix: disconnect and clear cinemaConn before drawing the new card; token guard, 3 s end and skip kept. No Boofy read-only file touched.

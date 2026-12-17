@@ -123,4 +123,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round17.py` failed first, then passed; test_card_pass5_round19, test_card_pass1_round16 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - card fit infinity size guard
+
+- **Fault / gap:** the card fit handled NaN and small slots but an infinite slot size produced an infinite `UIScale`.
+- **Fix:** added an infinity guard in `fit()`: if either slot axis equals `math.huge`, set scale 1 and return before the scale math.
+- **Test:** `scripts/test/test_card_pass6_round18.py` failed first, then passed; test_card_pass5_round17, test_card_pass1_round04 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
