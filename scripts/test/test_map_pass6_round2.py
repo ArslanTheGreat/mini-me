@@ -44,7 +44,7 @@ function SeamsMock.all()
   return out
 end
 local Shared = { Config = ConfigMock, Mining = MiningShared, Seams = SeamsMock }
-local ReplicatedStorage = { Shared = Shared }
+local ReplicatedStorage = { Shared = Shared, WaitForChild = function(self, name) return self[name] end }
 game = { GetService = function(_, name)
   if name == "ReplicatedStorage" then return ReplicatedStorage end
   return {}

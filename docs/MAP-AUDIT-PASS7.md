@@ -1,6 +1,6 @@
 # MAP-AUDIT-20 pass 7 plan (2026-12-16)
 
-**Status: PLAN SIDE COMPLETE AT 20 ATTEMPTED ROUNDS; NO ROUND IS DONE.** Pass 7 rounds 2 to 16 and 18 to 20 are fixed with tests only; round 17 is VERIFIED test-only (the `lastUse` cleanup was already in source) and now pinned by tests; round 1 was fixed earlier. 0 done, 0 real Play frames. Every round waits on its Studio Play proof; no round is marked done without it.
+**Status: CLOSED ON PLAN SIDE; FINAL QC PASSED; NO ROUND IS DONE.** Pass 7 rounds 2 to 16 and 18 to 20 are fixed with tests only; round 17 is VERIFIED test-only (the `lastUse` cleanup was already in source) and now pinned by tests; round 1 was fixed earlier. 0 done, 0 real Play frames. Every round waits on its Studio Play proof; no round is marked done without it.
 
 | round | one-line fault | owner file | how it is proven |
 | --- | --- | --- | --- |
@@ -198,3 +198,14 @@
 - 0 rounds done; 0 real Studio Play frames. Every round stays TEST ONLY until the Play proof named in its row lands.
 - No parked chibis, mine files, Boofy read-only files, `SAVE-LOCK.md`, `BOARD-BOOFY.md`, movement or pickaxe files were edited.
 - New problems carried to pass 8: Save retry leaves `HG_SaveState` at `retry` until the next save/publish (round 15); a `CurrentCamera` swap without the signal only catches up on the next spyglass toggle (round 4); bulk fallback keeps the old collection list until `getState` answers (round 13); refusal refresh has no retry timer (round 14); UltimateCinema does not bind the live camera inside `finish` if a swap lands between the last frame and finish (round 18); moth/bat/crab kind names remain duplicated across three files (round 10).
+
+## Final QC and pass 7 report (2026-12-17)
+
+- **Rounds:** 20 of 20 attempted on the plan side. Rounds 1 to 16 and 18 to 20 fixed with tests only; round 17 verified test-only with no source edit. 0 rounds are done. 0 real Studio Play frames exist, so every round stays `TEST ONLY`.
+- **Pass 7 tests:** all 20 files `scripts/test/test_map_pass7_round1.py` to `round20.py` ran 60 tests, 60 pass, 0 fail, 0 skip.
+- **Ledger:** `docs/PROOF-LEDGER.md` holds 20 `map pass 7` rows, all `TEST ONLY`; `proof_ledger.py --check` reads `PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 187 rows` at the time of this QC.
+- **Merge drift fixed in test mocks:** origin/main commit `307ee5df` (LUAU-LSP Batch 5) changed `MiningService` to read Shared through `WaitForChild`; the ReplicatedStorage mocks in `test_map_pass6_round2.py` (also used by pass 7 round 8), `test_map_pass5_round6.py`, `test_map_pass5_round7.py` and `test_map_pass5_round9.py` now provide `WaitForChild`. Origin/main commit `71b3e491` (Hollow Lanterns round 1) added the Backpack `inBag` guard to `PickaxeClient.refresh`; `test_map_pass3_round20.py` now mocks `player:FindFirstChildOfClass` and pins the new `not inBag` notice line. These are test-only mock updates; no game source was changed by this QC.
+- **Checks run:** `test_all_luau_parse` (142 src files scanned, 0 syntax errors; 274 .luau files checked, 0 rejected), beta Rojo build (`rojo build default.project.json`, build ok), `maintain.py --check`, `day_page.py --check`, `queue_check.py` (QUEUE OK), `baseline.py verify` (BASELINE OK), `proof_ledger.py --check`.
+- **Known failures outside pass 7:** the full suite keeps 8 `test_proof_contract` failures for old doc hashes (`arm-carries-swing`, `board-answers`, `creature-walk`, `lantern-up-first`, `lion-walk`, `movement-proven`, `pickaxe-swing-proven`, `seams-finder`), 1 `test_save_gap` hash failure (BETA v300 `30fd8b5`), 1 `test_standing_rules` failure (BOARD-BOOFY.md silent), and 1 import error in `test_card_render` because its optional render module cannot import here. None of these touches a pass 7 round.
+- **No prohibited file touched:** none of Boofy's 13 read-only files, none of the 5 protected R6 files, `SAVE-LOCK.md`, `BOARD-BOOFY.md`, movement or pickaxe source files. No place was saved or published.
+- **Next:** pass 8 plan `docs/MAP-AUDIT-PASS8.md` takes the 6 carried problems plus fresh beta source faults found in the pass 7 scan.
