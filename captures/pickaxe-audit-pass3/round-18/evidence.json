@@ -1,0 +1,36 @@
+{
+  "pass": 3,
+  "round": 18,
+  "title": "Read the server hit flash colour from PickaxeLadder glow",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PhysicalMining kept a stale TRAIL_COLOURS copy that did not match PickaxeLadder glow for stone, copper, iron and gold, so Impact sent the wrong flash colour; TOOL.trail now reads PickaxeLadder.rows[i].glow.",
+  "test_file": "scripts/test/test_pickaxe_pass3_round18.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass3_round18 scripts.test.test_pickaxe_juice scripts.test.test_pickaxe_ladder",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass3/round-18/checks.log",
+    "captures/pickaxe-audit-pass3/round-18/evidence.json",
+    "captures/pickaxe-audit-pass3/round-18/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/server/PhysicalMining.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass3_round18.py"
+  ],
+  "test_count_mirror": 2085
+}

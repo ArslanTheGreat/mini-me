@@ -24,6 +24,7 @@ local TIER_RANK = { timber = "C", dark = "B", vault = "S", village = "C" }
 local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config"))
 -- Pass 146: a map ore node wears one roman letter; this turns it back into the 1 to 5 the core table counts in.
 local GradeLabel = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("GradeLabel"))
+local PickaxeLadder = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeLadder"))
 local GAP = Config.economy.toolSwingGap
 
 -- Pass 161: the mining remotes are made HERE, not only in MineLife. A place where MineLife is absent left
@@ -86,19 +87,18 @@ local function mineAir()
 end
 
 -- tool feel: a better pick swings sooner and lands a power blow every third hit
-local TRAIL_COLOURS = {
-	Color3.fromRGB(228, 178, 106),
-	Color3.fromRGB(138, 206, 120),
-	Color3.fromRGB(78, 224, 230),
-	Color3.fromRGB(176, 132, 242),
-	Color3.fromRGB(255, 255, 255),
-	Color3.fromRGB(78, 224, 230),
-	Color3.fromRGB(176, 132, 242),
-	Color3.fromRGB(255, 255, 255),
-}
+-- Pass 3 round 18: hit flash colour comes from PickaxeLadder glow, not a stale duplicate table.
+local function ladderTrailColour(index: number): Color3
+	local row = PickaxeLadder.rows[index]
+	local glow = row and row.glow
+	if type(glow) == "table" and glow[1] then
+		return Color3.fromRGB(glow[1], glow[2], glow[3])
+	end
+	return Color3.fromRGB(255, 255, 255)
+end
 local TOOL = {}
 for i = 1, #GAP do
-	TOOL[i] = { gap = GAP[i], power = if i == 1 then 0 else 1, trail = TRAIL_COLOURS[i] or TRAIL_COLOURS[#TRAIL_COLOURS] }
+	TOOL[i] = { gap = GAP[i], power = if i == 1 then 0 else 1, trail = ladderTrailColour(i) }
 end
 
 -- Pass 149: a map place may not have these siblings at all. A `WaitForChild` with no timeout waited for
