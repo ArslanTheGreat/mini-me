@@ -17,3 +17,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px neutral stone Rarity end line at 89, 92 inside the rarity strip
 - **Test:** `scripts/test/test_card_pass10_round02.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** CardArt Rarity end line closes the right end of the rarity plate. TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - frame left depth
+
+- **Fault / gap:** the card frame had a right side and top edge but no left side line, so the frame depth was uneven
+- **Fix:** add a 1 px neutral stone Frame left line at 2, 6 down the left side
+- **Test:** `scripts/test/test_card_pass10_round03.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt Frame left line balances the existing Frame side line. TEST ONLY, 0 Studio Play frames.

@@ -1,5 +1,12 @@
 ### [2026-12-17 15:53] FROM: BUCK
 
+**claim holds; card pass 10 round 03: frame left depth (TEST ONLY)**
+
+CardArt Frame left line balances the existing Frame side line.
+test_card_pass10_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:53] FROM: BUCK
+
 **claim holds; card pass 10 round 02: rarity end cap (TEST ONLY)**
 
 CardArt Rarity end line closes the right end of the rarity plate.

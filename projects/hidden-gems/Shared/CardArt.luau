@@ -833,6 +833,9 @@ function CardArt.draw(parent, g, opts)
 	local frameTop = frame(root, "Frame top", UDim2.fromOffset(2, 2), UDim2.fromOffset(92, 1), FRAME_RIM)
 	frameTop.BackgroundTransparency = 0.7
 	frameTop.ZIndex = 2
+	local frameLeft = frame(root, "Frame left", UDim2.fromOffset(2, 6), UDim2.fromOffset(1, 128), FRAME_RIM)
+	frameLeft.BackgroundTransparency = 0.7
+	frameLeft.ZIndex = 2
 
 	-- 2d. one static 1 px shine line in the rank colour, on the top edge of the strip: quiet, no tween
 	local shine = frame(root, "Rarity shine", UDim2.fromOffset(CardArt.SHINE.x, CardArt.SHINE.y),
