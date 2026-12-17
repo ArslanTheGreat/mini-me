@@ -1158,6 +1158,7 @@ function CardArt.page(parent, g, opts)
 	local sentence = text(page, "Ability sentence", { x = 0.09, y = 0.36, w = 0.82, h = 0.34 }, Enum.Font.BuilderSans,
 		Color3.fromRGB(228, 222, 212), sentenceText)
 	sentence.TextWrapped = true
+	sentence.TextTruncate = Enum.TextTruncate.AtEnd
 	sentence.TextYAlignment = Enum.TextYAlignment.Top
 	sentence.ZIndex = 5
 

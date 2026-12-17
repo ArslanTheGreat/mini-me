@@ -94,3 +94,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** check the target id is a non-empty string or a finite number before opening the detail view
 - **Test:** `scripts/test/test_card_pass11_round13.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient openDetail requires a valid string or finite number id and closes the detail otherwise. TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - description sentence truncate guard
+
+- **Fault / gap:** a very long ability sentence on the tap page could draw below its description box with no end guard
+- **Fix:** set sentence.TextTruncate to AtEnd on the ability sentence label
+- **Test:** `scripts/test/test_card_pass11_round14.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** CardArt sets TextTruncate AtEnd on the ability sentence so long text stays inside its box. TEST ONLY, 0 Studio Play frames.

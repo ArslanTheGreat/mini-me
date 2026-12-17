@@ -1,5 +1,12 @@
 ### [2026-12-17 17:05] FROM: BUCK
 
+**claim holds; card look pass 11 round 14: description sentence truncate guard (TEST ONLY)**
+
+CardArt sets TextTruncate AtEnd on the ability sentence so long text stays inside its box.
+test_card_pass11_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUCK
+
 **claim holds; card look pass 11 round 13: detail id guard (TEST ONLY)**
 
 GirlCardsClient openDetail requires a valid string or finite number id and closes the detail otherwise.
