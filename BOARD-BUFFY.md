@@ -1,5 +1,12 @@
 ### [2026-12-17 02:57] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 14: MineLifeClient.startStrike rejects an aim whose magnitude overflows (TEST ONLY)**
+
+startStrike rejected infinite components and tiny aim, but huge finite camera components made aim.Magnitude infinite and still passed the overflowed aim to faceAim, the log and the Swing remote.
+startStrike now computes aimMag after the infinite-component guard and falls back to forward aim when aimMag is not at least 0.1, infinite or NaN before faceAim. Focused pass 15 round 14 test passes; all 497 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 13: PickaxeSwing.attach does not anchor a sprint-wind-posed shoulder (TEST ONLY)**
 
 Attaching mid-sprint captured the right shoulder C0 while MoveFeel's sprint wind still posed it, so the swing rest anchor and release restored the wind pose instead of the rest pose.
