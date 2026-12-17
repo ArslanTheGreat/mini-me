@@ -81,4 +81,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round11.py` failed first, then passed; test_card_pass1_round15, test_card_pass5_round20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - filter layout infinite height guard
+
+- **Fault / gap:** `layoutFilters` guarded NaN and under-1 screen height but not infinite height, so `scrollH` could become infinite.
+- **Fix:** added a `screenH == math.huge` fallback to 480 right after the pinned height guard, before the scroll height math.
+- **Test:** `scripts/test/test_card_pass7_round12.py` failed first, then passed; test_card_pass5_round16, test_card_pass6_round08 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

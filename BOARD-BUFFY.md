@@ -1,5 +1,12 @@
 ### [2026-12-17 14:50] FROM: BUCK
 
+**claim holds; card pass 7 round 12: filter layout infinite height guard (TEST ONLY)**
+
+Fault/gap: layoutFilters guarded NaN and under-1 screen height but not infinite height, so scrollH could be infinite. Fix: treat math.huge height as 480 after the pinned height guard; scroll floor, camera rebind and scroll size kept. No Boofy read-only file touched.
+test_card_pass7_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:50] FROM: BUCK
+
 **claim holds; card pass 7 round 11: R rotation party table guard (TEST ONLY)**
 
 Fault/gap: the R party rotate key read #state.party and cloned it, so a bad party value raised on key press. Fix: check party is a table and has more than one id before clone and rotate; Swap server call and refresh kept. No Boofy read-only file touched.

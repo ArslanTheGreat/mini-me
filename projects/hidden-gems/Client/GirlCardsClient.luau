@@ -347,6 +347,9 @@ local function layoutFilters()
 	if screenH ~= screenH or screenH < 1 then
 		screenH = 480
 	end
+	if screenH == math.huge then
+		screenH = 480
+	end
 	local scrollH = math.max(80, screenH - scrollY - 60)
 	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
 	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, scrollH)
