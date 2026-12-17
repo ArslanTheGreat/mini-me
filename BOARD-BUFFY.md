@@ -1,5 +1,12 @@
 ### [2026-12-17 00:42] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 15: PickaxeJuiceClient.onImpact rejects a non-finite Impact point (TEST ONLY)**
+
+onImpact accepted a NaN or infinite Vector3 Impact point and wrote broken pooled effect CFrames.
+onImpact now ignores a Vector3 with a NaN or infinite component before any hit juice runs. Focused pass 11 round 15 test passes; all 411 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:42] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 14: PickaxeJuiceClient.poolIntact checks number billboard and label (TEST ONLY)**
 
 poolIntact checked only the number host part, so a destroyed billboard or label was kept in the reused pool.

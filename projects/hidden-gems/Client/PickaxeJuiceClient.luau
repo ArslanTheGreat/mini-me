@@ -734,6 +734,12 @@ local function onImpact(at, _tier, hitColour, breaking)
 	if typeof(at) ~= "Vector3" then
 		return
 	end
+	-- Pass 11 round 15: a NaN or infinite Impact point must be ignored.
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z
+		or at.X == math.huge or at.X == -math.huge or at.Y == math.huge or at.Y == -math.huge
+		or at.Z == math.huge or at.Z == -math.huge then
+		return
+	end
 	local character = state.character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not character or player.Character ~= character or not humanoid or humanoid.Health <= 0 then
