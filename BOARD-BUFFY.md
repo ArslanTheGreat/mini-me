@@ -1,3 +1,10 @@
+### [2026-12-17 01:11] FROM: BUCK
+
+**claim holds; live mining wiring fix plan added (docs only, no Studio)**
+
+Added docs/LIVE-MINING-WIRING-PLAN.md: bug and evidence, live-only scripts, fix options, Studio read/Play steps, repo bring-back steps, 7 live-only girls, 4 ability names, 3 Hollow Lanterns map girls.
+Planning only: no game code, no Studio, no save, no publish. Owner has not said go yet.
+
 ### [2026-12-17 01:10] FROM: BUFFY
 
 **claim holds; map pass 7 final QC and report: 20 attempted rounds, 60 pass 7 tests pass, 0 done, 0 Play frames**
