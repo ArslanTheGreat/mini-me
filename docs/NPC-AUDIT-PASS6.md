@@ -79,4 +79,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round12.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - NpcTalk fallback speaker name title case
+
+- **Fault / gap:** nameFor turned Person_well_keeper into the lowercase label "well keeper" when model name and display name were blank. Fix: titleName capitalises each word of the fallback label while keeping Villager for empty models.
+- **Test:** `scripts/test/test_npc_pass6_round13.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

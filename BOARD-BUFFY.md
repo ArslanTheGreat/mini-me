@@ -1,5 +1,12 @@
 ### [2026-12-17 16:45] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 13: NpcTalk fallback speaker name title case (TEST ONLY)**
+
+nameFor turned Person_well_keeper into the lowercase label "well keeper" when model name and display name were blank. Fix: titleName capitalises each word of the fallback label while keeping Villager for empty models.
+test_npc_pass6_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:45] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 12: NpcTalk clipped line punctuation cleanup (TEST ONLY)**
 
 clipLine cut a long line and always appended a full stop, so a cut ending in a comma produced ",." and a cut ending in a stop produced "..". Fix: trailing comma, semicolon and colon are stripped, and a final stop, bang or question mark is not doubled.
