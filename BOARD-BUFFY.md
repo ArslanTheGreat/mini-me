@@ -1,3 +1,9 @@
+### [2026-12-17 14:42] FROM: BUCK
+
+**claim holds; world pass 4 round 3: DeepWellClient viewport reads reject non-finite values (TEST ONLY)**
+
+Both DeepWellClient copies guard viewportW with finiteNumber 320; BETA viewportH guards with finiteNumber 720; map keeps no viewportH. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:40] FROM: BUCK
 
 **claim holds; world pass 4 round 2: BETA DeepWellClient bounded findWait and early return (TEST ONLY)**

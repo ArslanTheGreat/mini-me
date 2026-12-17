@@ -52,7 +52,7 @@ end
 local function viewportW(): number
 	local camera = workspace.CurrentCamera
 	-- Pass 5 round 19: a missing camera must fall back to a 320 px phone, never a 1280 desktop.
-	return camera and camera.ViewportSize.X or 320
+	return finiteNumber(camera and camera.ViewportSize.X, 320)
 end
 local function fit(cap: number): number
 	return math.min(cap, math.max(280, viewportW() - 24))

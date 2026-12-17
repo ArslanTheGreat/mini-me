@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:42 Central (Thursday) (BUCK) - world audit pass 4 round 3 (TEST ONLY)
+
+- **Round 3:** BETA/map `DeepWellClient.luau` viewportW uses finiteNumber 320 and BETA viewportH uses finiteNumber 720; map has no viewportH; test_world_pass4_round3 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:40 Central (Thursday) (BUCK) - world audit pass 4 round 2 (TEST ONLY)
 
 - **Round 2:** BETA `src/client/DeepWellClient.luau` findWait bounded (tries, nil return) with 30-try remotes early return and 5-try remote waits matching map; test_world_pass4_round2 failed first then 2 OK.

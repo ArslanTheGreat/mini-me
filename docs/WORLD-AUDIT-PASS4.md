@@ -23,4 +23,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round2.py` failed first (2 tests failed first), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - Both DeepWellClient copies guard viewport width and BETA height
+
+- **Fault / gap:** Both DeepWellClient copies returned raw `camera.ViewportSize.X or 320` from viewportW, and BETA returned raw `ViewportSize.Y or 720` from viewportH, so a NaN or infinite viewport could break the deep well screen fit and size math.
+- **Fix:** Both copies now return `finiteNumber(camera and camera.ViewportSize.X, 320)` from viewportW, and BETA viewportH returns `finiteNumber(camera and camera.ViewportSize.Y, 720)`; map still has no viewportH, helper and 320 fallback kept.
+- **Test:** `scripts/test/test_world_pass4_round3.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
