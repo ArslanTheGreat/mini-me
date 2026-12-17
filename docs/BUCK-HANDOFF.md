@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:35 Central (Thursday) (BUCK) - world audit pass 4 round 1 (TEST ONLY)
+
+- **Round 1:** Map-only `Server/Top/HG_TravelDoors.luau` door lamp now uses Brightness 1.15 (was 1.4), Range 20 and prompt kept; test_world_pass4_round1 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:30 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 20: Pass 4 close-out (TEST ONLY)
 
 - **Round 20:** The carry and hit feel pass ended without a pass 4 summary, ready print, close-out proof or Studio Play checklist. Set FEEL_PASS 4 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 4 ready prints, update the pass 2 and pass 3 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist. Focused test `scripts/test/test_pickaxe_feel_pass4_round20.py` failed first then passed.

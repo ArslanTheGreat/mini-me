@@ -54,6 +54,12 @@ test_card_pass6_round02 failed first then passed; TEST ONLY, 0 Studio Play frame
 Fault/gap: Back drop had no rim so its edge melted into bright sky and stone. Fix: neutral 1 px Back drop edge UIStroke at 0.7 transparency on backDrop before Card back; drop size, colour and transparency kept. No Boofy read-only file touched.
 test_card_pass6_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:35] FROM: BUCK
+
+**claim holds; world pass 4 round 1: Map Top travel door lamp lowered below glare (TEST ONLY)**
+
+Lowered map-only Server/Top/HG_TravelDoors.luau door lamp Brightness 1.4 to 1.15, keeping Range 20, gem colour, gem collision flags and prompt contract. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:31] FROM: BUCK
 
 **claim holds; card pass 5 closed on the repo side (TEST ONLY)**
