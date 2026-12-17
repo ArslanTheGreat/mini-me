@@ -38,3 +38,10 @@
 - Fix: Add WALK_LEAN 0.010 and WALK_HEAD 0.008 and add the pace-scaled back lean and head drop after the carry weight fold, before the walk push dip.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round05.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 06: Walk stop settle
+
+- Fault: Stopping a walk ended the walk bob with no settle dip.
+- Fix: Add WALK_STOP 0.014 and WALK_STOP_BLEND 0.12, detect the walk target dropping below 0.05 from above 0.2 into st.walkStop, dip the carry by it, expose walkStop in the pose and HG_PickCarryWalkStop, and reset the fields in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round06.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
