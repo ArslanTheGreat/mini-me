@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 14 ROUND 10
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass14_round10.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round10  # before fix
+F
+======================================================================
+FAIL: test_flat_aim_yaw_rejects_overflowing_magnitude (scripts.test.test_pickaxe_pass14_round10.PickaxePass14Round10Test.test_flat_aim_yaw_rejects_overflowing_magnitude)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass14_round10.py", line 18, in test_flat_aim_yaw_rejects_overflowing_magnitude
+    self.assertIn(guard, fn)
+AssertionError: 'if flat.Magnitude == math.huge or flat.Magnitude ~= flat.Magnitude then' not found in 'function PickaxeSwing.flatAimYaw(aim): number?\n\tif type(aim) ~= "table" and typeof(aim) ~= "Vector3" then\n\t\treturn nil\n\tend\n\t\n\tlocal ax = tonumber(aim.X)\n\tlocal az = tonumber(aim.Z)\n\tif not ax or not az or ax ~= ax or az ~= az then\n\t\treturn nil\n\tend\n\t\n\tif ax == math.huge or ax == -math.huge or az == math.huge or az == -math.huge then\n\t\treturn nil\n\tend\n\tlocal flat = Vector3.new(ax, 0, az)\n\tif flat.Magnitude < 0.0001 then\n\t\treturn nil\n\tend\n\tflat = flat.Unit\n\treturn math.deg(math.atan2(-flat.X, -flat.Z))\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round10  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 captures/p14_pickaxe.py 10  # after fix
+----------------------------------------------------------------------
+Ran 473 tests in 0.861s
+
+OK

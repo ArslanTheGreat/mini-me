@@ -585,6 +585,10 @@ function PickaxeSwing.flatAimYaw(aim): number?
 	if flat.Magnitude < 0.0001 then
 		return nil
 	end
+	-- Pass 14 round 10: huge finite components can overflow the flat magnitude; refuse before Unit makes NaN.
+	if flat.Magnitude == math.huge or flat.Magnitude ~= flat.Magnitude then
+		return nil
+	end
 	flat = flat.Unit
 	return math.deg(math.atan2(-flat.X, -flat.Z))
 end

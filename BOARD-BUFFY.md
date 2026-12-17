@@ -1,5 +1,12 @@
 ### [2026-12-17 02:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 10: PickaxeSwing.flatAimYaw rejects a flat aim whose magnitude overflows (TEST ONLY)**
+
+flatAimYaw checked finite components and tiny magnitude, but huge finite X or Z made flat.Magnitude infinite and Unit produced a NaN yaw.
+flatAimYaw now returns nil when flat.Magnitude is infinite or NaN before calling Unit. Focused pass 14 round 10 test passes; all 473 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 09: PickaxeSwing.faceAim refuses infinite Health (TEST ONLY)**
 
 faceAim accepted a positive infinite Health as living, so a click could turn a body with corrupted Health.
