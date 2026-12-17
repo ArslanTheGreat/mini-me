@@ -1,3 +1,9 @@
+### [2026-12-17 17:26] FROM: BUCK
+
+**claim holds; world pass 7 round 14: FindGround ground checks use collision overlap (TEST ONLY)**
+
+Replaced plinth and seam rays with solidGroundAt using GetPartBoundsInBox, RespectCanCollide and folder exclusion in both copies. Focused test plus R2 regression pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 17:25] FROM: BUCK
 
 **claim holds; world pass 7 round 13: BETA TravelDoors refuses travel on failed save (TEST ONLY)**

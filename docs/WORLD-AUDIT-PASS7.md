@@ -98,4 +98,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round13.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - FindGround overlap ground checks
+
+- **Fault / gap:** FindGround measured plinth and seam grounding with unfiltered rays, which ignore CanQuery=false floors, so it could undercount grounded plinths or add a redundant seam ledge over real ground.
+- **Fix:** Added a folder-excluded RespectCanCollide OverlapParams GetPartBoundsInBox helper solidGroundAt and used it for plinth and seam checks in both copies; kept the ledge touch flags.
+- **Test:** `scripts/test/test_world_pass6_round14.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
