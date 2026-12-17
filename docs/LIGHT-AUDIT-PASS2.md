@@ -194,3 +194,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round19 -v` — passing: Ran 2 tests in 0.042s — OK; failing-first: Ran 2 tests in 0.052s — FAILED (failures=1).
 - **Map copies:** No new source copy edit; BETA `server/MoodLight.luau` and map copy stay byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 20 — OreBreak break chunks muted rock and source light sweep
+
+- **Topic:** 4 (ore nodes, props, rifts, portals)
+- **Fault (failing test first):** OreBreak break slabs and stump used CREAM 240,237,230 (luma 0.93) on the fresh cut face, a near-white chunk under the break glow, and nobody had swept every editable source light after the cap changes.
+- **Fix:** map Server/Top/OreBreak.luau CREAM -> 150,142,132 (warm muted rock); test_light_pass2_round20 adds the static light sweep over every editable BETA and map source file.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round20 -v` — passing: Ran 4 tests in 0.775s — OK; failing-first: Ran 4 tests in 1.336s — FAILED (failures=2).
+- **Map copies:** Map-only `Server/Top/OreBreak.luau` (no BETA file); sweep covers BETA + map copies.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).

@@ -1,5 +1,12 @@
 ### [2026-12-17 03:45] FROM: BUCK
 
+**claim holds; light pass 2 round 20: OreBreak CREAM 240,237,230 -> 150,142,132 rock and a BETA + map source light sweep confirms every editable game light sits inside the 1.6 / 40 caps (TEST ONLY)**
+
+map Server/Top/OreBreak.luau: CREAM 240,237,230 (luma 0.93) -> 150,142,132 (luma 0.57 warm muted rock); StumpTop, Splinter and OreSlab still use CREAM; comment updated. Sweep test over BETA server/client/shared and map Server/Server/Top/Client/Shared (read-only Config.luau and Outfitters.luau skipped, item.Brightness excluded): every Brightness/brightness/LIGHT_BRIGHTNESS/rig light is <= 1.6 and every Range <= 40, with the over-cap belt lantern (Outfitters, read-only) and saved-place lights (PlazaFill, MineMouthFill) noted as runtime-only caps.
+Focused test test_light_pass2_round20 4 OK (failed 2 first: OreBreak luma 0.93 and the near-white literal); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:45] FROM: BUCK
+
 **claim holds; light pass 2 round 19: MoodLight leaves gems, shards, effects, gem cards and gem girls untouched, Neon and white kept, and still caps their lights (TEST ONLY)**
 
 MoodLight.luau proof: gems/effects keep colour, Neon and Reflectance (Gem 255,255,255 Neon, Crystal shard, Core, Crack glow, Portal beam, Mist, Sparkle, RushCore, Foamband, PortalGlow); gem cards and gem girls are skipped (HG_MoodParts 0, neon 0, shiny 0, parts 0 on a fresh scan); a non-allow part still tones (parts 1). Source untouched this round.

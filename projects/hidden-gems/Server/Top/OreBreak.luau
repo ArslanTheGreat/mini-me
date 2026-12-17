@@ -14,7 +14,7 @@ local TUMBLE = 1.0        -- seconds of fall and spin
 local SIT = 3.0           -- seconds on the ground before the fade starts
 local FADE = 0.5          -- seconds of the fade
 local STUMP_LIFE = 2.0    -- seconds the stump stays
-local CREAM = Color3.fromRGB(240, 237, 230) -- the pale break face the crack stages already use
+local CREAM = Color3.fromRGB(150, 142, 132) -- pass 2: warm muted rock so break chunks stay under the 0.60 cap
 local THUD = "rbxassetid://6895079853"
 
 OreBreak.pieces = PIECES
