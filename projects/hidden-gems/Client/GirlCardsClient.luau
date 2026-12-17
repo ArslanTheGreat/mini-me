@@ -119,6 +119,15 @@ local function drawEdge()
 		end
 	end
 	edge.Visible = #others > 0
+	local camera = workspace.CurrentCamera
+	local viewH = (camera and camera.ViewportSize.Y) or 0
+	if viewH ~= viewH or viewH < 1 then
+		viewH = 480
+	end
+	local fitSlots = math.max(1, math.floor((viewH - 30) / (CardArt.H + 10)))
+	while #others > fitSlots do
+		table.remove(others)
+	end
 	for i, girl in ipairs(others) do
 		local slot = Instance.new("Frame")
 		slot.Name = "Slot " .. girl.id
@@ -132,7 +141,7 @@ local function drawEdge()
 		inner.Size = UDim2.fromScale(1, 1)
 		inner.BackgroundTransparency = 1
 		inner.Parent = slot
-		CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
+		CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = CardArt.bondFraction(girl.bond) })
 		local button = Instance.new("TextButton")
 		button.Size = UDim2.fromScale(1, 1)
 		button.BackgroundTransparency = 1
@@ -309,6 +318,9 @@ scrollList.Parent = scroll
 local function layoutFilters()
 	local camera = workspace.CurrentCamera
 	local screenW = math.max(page.AbsoluteSize.X, (camera and camera.ViewportSize.X) or 320)
+	if screenW ~= screenW then
+		screenW = 320
+	end
 	local width = math.max(FILTER_MIN_W, screenW - HudLayout.MARGIN * 2)
 	local count = math.max(1, #filterOrder)
 	local cols = math.max(1, math.min(count, math.floor((width + FILTER_GAP) / (FILTER_MIN_W + FILTER_GAP))))
@@ -321,16 +333,38 @@ local function layoutFilters()
 		b.Size = UDim2.fromOffset(cellW, FILTER_H)
 	end
 	local scrollY = 52 + barH + 4
+	local screenH = math.max(page.AbsoluteSize.Y, (camera and camera.ViewportSize.Y) or 480)
+	if screenH ~= screenH or screenH < 1 then
+		screenH = 480
+	end
+	local scrollH = math.max(80, screenH - scrollY - 60)
 	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
-	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 1, -(scrollY + 60))
+	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, scrollH)
 end
+local boundCamera = nil
+local viewportConn = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if camera == boundCamera then
+		return
+	end
+	boundCamera = camera
+	if viewportConn then
+		viewportConn:Disconnect()
+		viewportConn = nil
+	end
+	if camera then
+		viewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutFilters)
+		layoutFilters()
+	end
+end
+
 layoutFilters()
+bindCamera()
 
 task.spawn(function()
-	local camera = workspace.CurrentCamera
-	if camera then
-		camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutFilters)
-	end
+	bindCamera()
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
 end)
 
 function drawPageNow()
@@ -433,7 +467,7 @@ function drawPageNow()
 				inner.Size = UDim2.fromScale(1, 1)
 				inner.BackgroundTransparency = 1
 				inner.Parent = slot
-				CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
+				CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = CardArt.bondFraction(girl.bond) })
 				if girl.met then
 					local button = Instance.new("TextButton")
 					button.Size = UDim2.fromScale(1, 1)
@@ -489,6 +523,7 @@ cinemaName.TextColor3 = Color3.fromRGB(246, 240, 230)
 cinemaName.TextStrokeColor3 = Color3.fromRGB(8, 6, 10)
 cinemaName.TextStrokeTransparency = 0.35
 cinemaName.TextWrapped = true
+cinemaName.TextTruncate = Enum.TextTruncate.AtEnd
 cinemaName.TextXAlignment = Enum.TextXAlignment.Center
 cinemaName.TextYAlignment = Enum.TextYAlignment.Bottom
 cinemaName.ZIndex = 41
@@ -540,7 +575,12 @@ local function announceCard(girlId)
 	local girl = girlById(girlId)
 	pendingGirl = girlId
 	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
-	revealChip.Text = "New card: " .. ((girl and girl.name) or tostring(girlId)) .. "  -  tap"
+	local chipName = girl and type(girl.name) == "string" and girl.name or ""
+	chipName = string.gsub(chipName, "%c+", " ")
+	if chipName == "" then
+		chipName = tostring(girlId)
+	end
+	revealChip.Text = "New card: " .. chipName .. "  -  tap"
 	revealChip.Visible = true
 	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
 end
@@ -576,7 +616,9 @@ playReveal = function(girlId)
 	end
 	cinemaCard:ClearAllChildren()
 	CardArt.draw(cinemaCard, CardArt.byId[girl.id] or girl, { met = true, bond = 1 })
-	cinemaName.Text = string.upper(girl.name)
+	local revealName = type(girl.name) == "string" and girl.name or ""
+	revealName = string.gsub(revealName, "%c+", " ")
+	cinemaName.Text = string.upper(revealName)
 	cinema.Visible = true
 	cinema.BackgroundTransparency = 0.85
 	cinemaCard.Size = UDim2.new(0, CINEMA_START_W, 0, CINEMA_START_W * CardArt.H / CardArt.W)
@@ -589,6 +631,13 @@ playReveal = function(girlId)
 		local grow = math.min(1, t / 0.45)
 		grow = 1 - (1 - grow) * (1 - grow)
 		local growWidth = CINEMA_START_W + (CINEMA_FULL_W - CINEMA_START_W) * grow
+		local cam = workspace.CurrentCamera
+		local viewW = (cam and cam.ViewportSize.X) or 320
+		local viewH = (cam and cam.ViewportSize.Y) or 480
+		if viewW ~= viewW or viewW < 1 then viewW = 320 end
+		if viewH ~= viewH or viewH < 1 then viewH = 480 end
+		local maxWidth = math.min(CINEMA_FULL_W, math.max(CINEMA_START_W, viewW - 40), math.max(CINEMA_START_W, (viewH - 150) * CardArt.W / CardArt.H))
+		growWidth = math.min(growWidth, maxWidth)
 		cinemaCard.Size = UDim2.new(0, growWidth, 0, growWidth * CardArt.H / CardArt.W)
 		cinema.BackgroundTransparency = 0.85 - 0.7 * grow
 		if t > 3 then

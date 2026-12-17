@@ -452,6 +452,15 @@ end
 
 CardArt.statText = statText
 
+-- pass 5: state bond is 0..100; bad, NaN or infinite values fall to 0 and clamp 0..1
+function CardArt.bondFraction(value)
+	local raw = tonumber(value) or 0
+	if raw ~= raw or raw == math.huge or raw == -math.huge then
+		raw = 0
+	end
+	return math.max(0, math.min(1, raw / 100))
+end
+
 -- A fixed-size line: the spec gives the size in pixels, so nothing scales the text and the player's own
 -- Text Size setting reaches it.
 local function line(parent, name, x, y, w, h, size, font, colour, value, centre)
@@ -531,9 +540,16 @@ function CardArt.draw(parent, g, opts)
 	local rank = RANK[rarityKey] or RANK.Rough
 	local met = opts.met ~= false
 	local word = string.upper(rarityKey)
+	if not RANK[rarityKey] then
+		word = "ROUGH"
+	end
 	local displayName = type(g.name) == "string" and g.name or tostring(g.name or "")
 	displayName = string.gsub(displayName, "%c+", " ")
+	if type(g.name) ~= "string" then
+		displayName = ""
+	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
+	zoneName = string.gsub(zoneName, "%c+", " ")
 	local attackName, attackText = abilityParts(g)
 	local rawCount = tonumber(opts.count) or tonumber(g.level) or 0
 	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then
@@ -593,6 +609,10 @@ function CardArt.draw(parent, g, opts)
 	scale.Parent = root
 	local function fit()
 		local slot = parent.AbsoluteSize
+		if slot.X ~= slot.X or slot.Y ~= slot.Y then
+			scale.Scale = 1
+			return
+		end
 		if slot.X < 1 or slot.Y < 1 then
 			scale.Scale = 1
 			return
@@ -779,6 +799,9 @@ function CardArt.draw(parent, g, opts)
 	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
 	rankBadge.ZIndex = 5
+	if #rank.rank > 1 then
+		rankBadge.TextSize = 10
+	end
 	local badgeEdge = Instance.new("UIStroke")
 	badgeEdge.Name = "Badge edge"
 	badgeEdge.Color = rank.colour
@@ -786,6 +809,8 @@ function CardArt.draw(parent, g, opts)
 	badgeEdge.Transparency = 0.55
 	badgeEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	badgeEdge.Parent = rankBadge
+	rankBadge.TextStrokeColor3 = TITLE_BAR_INK
+	rankBadge.TextStrokeTransparency = 0.65
 
 	-- 6b. the ability line in the text box: the short ability name at 12 px BuilderSansBold, never cut
 	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,
@@ -899,6 +924,7 @@ function CardArt.page(parent, g, opts)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
 	heading.ZIndex = 5
 	heading.Text = string.gsub(type(g.name) == "string" and g.name or tostring(g.name or ""), "%c+", " ")
+	if not (type(g.name) == "string") then heading.Text = "" end
 	heading.TextTruncate = Enum.TextTruncate.AtEnd
 
 	local abilityName = abilityParts(g)
@@ -925,8 +951,10 @@ function CardArt.page(parent, g, opts)
 	sentenceEdge.Thickness = 1
 	sentenceEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	sentenceEdge.Parent = sentenceBox
+	local sentenceRaw = type(g.ability) == "string" and g.ability or ""
+	local sentenceText = string.gsub(sentenceRaw, "%c+", " ")
 	local sentence = text(page, "Ability sentence", { x = 0.09, y = 0.36, w = 0.82, h = 0.34 }, Enum.Font.BuilderSans,
-		Color3.fromRGB(228, 222, 212), g.ability)
+		Color3.fromRGB(228, 222, 212), sentenceText)
 	sentence.TextWrapped = true
 	sentence.TextYAlignment = Enum.TextYAlignment.Top
 	sentence.ZIndex = 5
@@ -945,6 +973,10 @@ function CardArt.page(parent, g, opts)
 	facts.ZIndex = 5
 	facts.TextStrokeColor3 = RARITY_BAR_INK
 	facts.TextStrokeTransparency = 0.5
+	local familyText = type(g.family) == "string" and string.gsub(g.family, "%c+", " ") or ""
+	local roleText = type(g.role) == "string" and string.gsub(g.role, "%c+", " ") or ""
+	local rarityLabel = RANK[rarityKey] and rarityKey or "Rough"
+	facts.Text = string.format("%s gem   -   %s trade   -   %s", familyText, roleText, rarityLabel)
 	local bondTrack = frame(page, "Bond track", UDim2.fromScale(0.09, 0.86), UDim2.fromScale(0.82, 0.022), RARITY_BAR_INK)
 	bondTrack.ZIndex = 2
 	local bondTrackCorner = Instance.new("UICorner")
@@ -961,10 +993,14 @@ function CardArt.page(parent, g, opts)
 	bondLine.ZIndex = 5
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
+		if type(g.heritage) ~= "string" then
+			return page
+		end
+		local heritageText = string.gsub(g.heritage, "%c+", " ")
 		local heritageRule = frame(page, "Heritage rule", UDim2.fromScale(0.09, 0.934), UDim2.fromScale(0.82, 0.004), FRAME_RIM)
 		heritageRule.ZIndex = 3
 		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.94, w = 0.82, h = 0.05 }, Enum.Font.BuilderSans,
-			trimOf(g), g.heritage)
+			trimOf(g), heritageText)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left
 		heritageLine.TextTransparency = 0.25
 		heritageLine.ZIndex = 5

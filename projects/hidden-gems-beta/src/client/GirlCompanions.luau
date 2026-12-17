@@ -78,6 +78,19 @@ local function makeCard(slot, girl)
 	gui.MaxDistance = 120
 	gui.Adornee = part
 	gui.Parent = part
+	local backDrop = Instance.new("Frame")
+	backDrop.Name = "Back drop"
+	backDrop.AnchorPoint = Vector2.new(0.5, 0.5)
+	backDrop.Position = UDim2.fromScale(0.5, 0.5)
+	backDrop.Size = UDim2.fromScale(1.08, 1.08)
+	backDrop.BackgroundColor3 = Color3.fromRGB(12, 10, 14)
+	backDrop.BackgroundTransparency = 0.55
+	backDrop.BorderSizePixel = 0
+	backDrop.ZIndex = 0
+	backDrop.Parent = gui
+	local backDropCorner = Instance.new("UICorner")
+	backDropCorner.CornerRadius = UDim.new(0.09, 0)
+	backDropCorner.Parent = backDrop
 	local back = Instance.new("Frame")
 	back.Name = "Card back"
 	back.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -161,7 +174,7 @@ local function refreshCardArt()
 			if sig ~= c.sig then
 				c.sig = sig
 				holder:ClearAllChildren()
-				CardArt.draw(holder, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
+				CardArt.draw(holder, CardArt.byId[girl.id] or girl, { met = girl.met, bond = CardArt.bondFraction(girl.bond) })
 			end
 		end
 	end
