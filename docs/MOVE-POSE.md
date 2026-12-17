@@ -403,3 +403,19 @@ fixes in `Shared/MovePose.luau` and `client/MoveStride.luau` only:
   walkReverse, rigidity, walk clip id, `SPRINT_GEAR` 25.5, `LEAN` 3/8 and all owner calls are
   unchanged. See `docs/MOVEMENT-PLAY-FIX-R3-PASS2.md`. **TEST ONLY**: Play frames are still
   owed on the laptop.
+
+## Pass 18 - finite wall/step/Parkour inputs, pose and clip helpers, wind and foot dust (TEST ONLY)
+
+Twenty fresh rounds on the movement lane, each with a test failing first, a fix, a passing
+focused test, a ledger row and a push. All are **TEST ONLY**: no Studio Play frames yet.
+Rounds 02 to 19 added **NaN** and infinite-input guards across `Parkour`, `SprintStamina`,
+`MovementClips`, `MoveFeel`, `GaleWind`, `StancePoseRunner`, `Locomotion`, `MoveStride`,
+`FootDust`, `SprintWind`, `FootIK`, `MoveClip`, `MovePose` and `PlayerMoves`; map copies
+were synced byte-identical to BETA. Round 20 fixed the one stale movement pin from pass 1
+round 06, mirrored **3189 tests**, updated this section and the feed/queue/handoff, and
+closed pass 18 on the repo side only. Runner stays 735 lines with pins 193/194 and
+535/536; guarded `MovePose` lines stay `[35,115,143,149,193,196]`; R6 only, joint `C0`
+only, never `Right Shoulder.Transform`, no R15. Gait R3, `8231eeb9`, `BACKWARD_DOT`,
+sprint lean 30-35 vs 18-20 and all open owner calls are untouched. Real Studio Play frames
+on Master's MP4 clips are still owed for every round.
+

@@ -1,5 +1,15 @@
 # WHERE WE ARE - 2026-12-17
 
+## Update 2026-12-17 01:25 Chicago (BUCK) - Movement audit pass 18 closed (TEST ONLY)
+
+Verified on `main` after rebasing over concurrent upstream Play-proof commit `dbf2d1c9`; older entries below stay as written.
+
+### Movement audit pass 18 closed (repo side, TEST ONLY, 0 Play frames)
+- 20 fresh rounds in `projects/hidden-gems-beta`, each with a test failing first, a fix, a passing focused test, proof in `docs/MOVEMENT-AUDIT-PASS18.md`, a ledger row, and a push; round 19 `086eb34f`, round 20 close-out commit on top. 20 pass 18 tests present.
+- What changed: NaN/infinite guards in `Parkour` (wall fields, unit, dt, speed), `SprintStamina` (dt/multiplier), `MovementClips` (degenerate facing, speed/wish/facing), `MoveFeel` (Health order), `GaleWind` (payload, parent, Health), `StancePoseRunner` (warn once, live root/neck), `Locomotion` (stale retry, WalkSpeed/Jump sanitize), `MoveStride` (infinite dt, finite RootJoint C0/Transform/C1), `FootDust` (infinite dt, Health order), `SprintWind` (gale/burst/Count attrs, Died connection cleanup), `FootIK` (plan/step/positions/Health), `MoveClip` (sideAngle/pose/upgradePose), `MovePose` (alpha/gaitPhase/cadenceFor/directionOf), `PlayerMoves` (resetSpawn `lastSprint=false`, galeUntil); map copies synced. Round 20 fixed the stale pass 1 round 06 pin and mirrored **3189 tests** with `maintain.py`. Runner 735 lines, pins 193/194 and 535/536; guarded MovePose lines [35,115,143,149,193,196]; baseline OK; gait R3 and `8231eeb9` untouched; R6 joint C0 only, no Right Shoulder.Transform, no R15; Boofy's 13 read-only files and `SAVE-LOCK.md` untouched.
+- Full suite on closure: 3189 tests, 309 skipped, 9 failures outside movement after round 20 fixes: map parity 2 (`HudLayout.luau` differs, client count 45 vs 43; MovePose/MoveClip map copies identical), `GemkinGuidebook` starter lookup (map/project tree), four Rush/Map pass 15 tests, `test_every_push_from_this_date_forward_posts_a_heading` (old headingless commits, owner call), `test_standing_rules`/`test_the_boards_are_not_silent` (BOARD-BOOFY silence, Boofy/timezone side). Left for owners.
+- Owed: real Studio Play frames on Master's MP4 clips for all pass 18 rounds; every round is **TEST ONLY** until then. Open owner calls unchanged (sprint lean 30-35 vs 18-20, backward sprint block `BACKWARD_DOT -0.2`, tier gate, 320 px HUD overlap, canonical names, 7 notyet girls, Boofy authorship, old headingless commits). Final state also in `docs/BUCK-HANDOFF.md`.
+
 ## Update 2026-12-17 00:57 Chicago (BUCK) - Movement audit pass 17 closed (TEST ONLY)
 
 Verified on `main` after rebasing over concurrent pickaxe pass 11 and map floor commits; older entries below stay as written.

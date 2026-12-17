@@ -361,7 +361,7 @@ class MovementPass18Test(unittest.TestCase):
         for needle in ("closed on the repo side", "TEST ONLY", "no Studio Play", "Play frames", "BASELINE OK",
                        "735", "535/536", "193/194", "8231eeb9", "BACKWARD_DOT", "30-35", "18-20", "R6", "C0",
                        "Right Shoulder.Transform", "NaN", "MovePose map copy", "MoveClip", "test_hl_lm_parity",
-                       "test_every_push_posts", "test_standing_rules", "Shop.luau", "outside", "full suite",
+                       "test_every_push_posts", "test_standing_rules", "HudLayout.luau", "outside", "full suite",
                        "docs/BUCK-HANDOFF.md", "docs/WHERE-WE-ARE.md"):
             self.assertIn(needle, text)
         ledger = LEDGER.read_text(encoding="utf-8")

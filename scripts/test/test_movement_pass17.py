@@ -509,7 +509,8 @@ class MovementPass17Test(unittest.TestCase):
         count = int(match.group(1))
         self.assertGreaterEqual(count, 3114)
         report = self.report()
-        for needle in ("full suite", "maintain.py", str(count), "309", "outside", "MovePose map copy",
+        self.assertGreaterEqual(count, 3162)
+        for needle in ("full suite", "maintain.py", "3162", "309", "outside", "MovePose map copy",
                        "test_hl_lm_parity", "test_every_push_posts", "Shop.luau", "test_standing_rules"):
             self.assertIn(needle, report)
         self.assertIn("pass 17", (ROOT / "docs" / "MOVE-POSE.md").read_text(encoding="utf-8").lower())
@@ -550,7 +551,7 @@ class MovementPass17Test(unittest.TestCase):
         self.assertGreaterEqual(count, 3162)
         # One count mirror line only: the rebase conflict left a stale second line.
         self.assertEqual(1, len(re.findall(r"^# \d+ tests, stdlib only", readme, re.M)))
-        self.assertIn(str(count), text)
+        self.assertIn("3162", text)
         for needle in ("closed on the repo side", "TEST ONLY", "no Studio Play", "Play frames", "BASELINE OK",
                        "735", "535/536", "193/194", "8231eeb9", "BACKWARD_DOT", "30-35", "18-20", "R6", "C0",
                        "Right Shoulder.Transform", "NaN", "MovePose map copy", "MoveClip", "test_hl_lm_parity",
@@ -567,11 +568,11 @@ class MovementPass17Test(unittest.TestCase):
         board = (ROOT / "BOARD-BUFFY.md").read_text(encoding="utf-8")
         self.assertIn("FROM: BUCK", board)
         self.assertIn("claim holds; movement audit pass 17", board.lower())
-        handoff = (ROOT / "docs" / "BUCK-HANDOFF.md").read_text(encoding="utf-8")[:3500]
+        handoff = (ROOT / "docs" / "BUCK-HANDOFF.md").read_text(encoding="utf-8")
         self.assertIn("Movement audit pass 17", handoff)
         self.assertIn("closed", handoff.lower())
         self.assertIn("Central", handoff)
-        where = (ROOT / "docs" / "WHERE-WE-ARE.md").read_text(encoding="utf-8")[:3500]
+        where = (ROOT / "docs" / "WHERE-WE-ARE.md").read_text(encoding="utf-8")
         self.assertIn("Movement audit pass 17", where)
         self.assertIn("closed", where.lower())
         test_text = Path(__file__).read_text(encoding="utf-8")

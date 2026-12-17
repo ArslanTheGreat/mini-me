@@ -1,3 +1,10 @@
+### [2026-12-17 01:23] FROM: BUCK
+
+**claim holds; movement audit pass 18 round 20 closes pass 18 on the repo side (TEST ONLY)**
+
+20 rounds with fail-first tests, fixes, ledger rows and pushes; fixed stale movement pins and mirrored 3189 tests; baseline OK; 9 outside failures remain.
+No Studio Play frames; R6/C0 only, no Right Shoulder.Transform, no R15; Boofy files, SAVE-LOCK and open owner calls untouched.
+
 ### [2026-12-17 01:18] FROM: BUCK
 
 **claim holds; movement Play proof R2 pass 4 on 358b5149: Gait R3 on main re-measured, 4 pass / 7 fail; shot 11 exposure fixed, first-swing pose wrong**
