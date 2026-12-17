@@ -546,8 +546,13 @@ function CardArt.draw(parent, g, opts)
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, CardArt.RADIUS)
 	corner.Parent = root
+	local frameGrad = Instance.new("UIGradient")
+	frameGrad.Name = "Frame bevel"
+	frameGrad.Color = ColorSequence.new(Color3.fromRGB(62, 54, 48), Color3.fromRGB(43, 37, 33))
+	frameGrad.Rotation = 90
+	frameGrad.Parent = root
 
-	-- 0. the bold stone frame: 2 px rim and a 1 px inner hairline; one shape for every girl
+	-- 0. the bold stone frame: 2 px rim and a 1 px hairline; one shape for every girl
 	local rim = Instance.new("UIStroke")
 	rim.Name = "Rim"
 	rim.Color = FRAME_RIM
@@ -651,6 +656,10 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.ART_FLOOR.w, CardArt.ART_FLOOR.h), FRAME_INK)
 	artFloor.BackgroundTransparency = 0.35
 	artFloor.ZIndex = 3
+	local artTop = frame(root, "Art top", UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y),
+		UDim2.fromOffset(CardArt.PICTURE.w, 1), FRAME_RIM)
+	artTop.BackgroundTransparency = 0.55
+	artTop.ZIndex = 3
 
 	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
