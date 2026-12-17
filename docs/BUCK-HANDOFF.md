@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:26 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 3973 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 13:26 Central (Thursday) (BUCK) - world audit pass 2 round 04 (TEST ONLY)
 
 - **Round 4:** GemkinPanel draw now guards malformed answers/rows, finite row fields and percents, clears stale labels and uses gemkinRows for the open summary in BETA and map copies (`client/GemkinPanel.luau`); test_world_pass2_round4 failed first then 2 OK.
@@ -14,7 +18,7 @@
 
 ## Update 2026-12-17 13:22 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
-- Merged current main keeping both sides; merged test count 3964 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+- Merged current main keeping both sides; merged test count 3966 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
 
 ## Update 2026-12-17 13:22 Central (Thursday) (BUCK) - world audit pass 2 round 02 (TEST ONLY)
 
@@ -31,7 +35,7 @@
 - **Round commits:** R1 `22b2e2f9`, R2 `c6c9e9bc`, R3 `e0000a44`, R4 `0d98b866`, R5 `d4448b56`, R6 `48dc4d1f`, R7 `e21081dd`, R8 `42303f97`, R9 `55638596`, R10 `d62f8373`, R11 `1b1354be`, R12 `eda8fa72`, R13 `f66bc76f`, R14 `04377b9d`, R15 `2da5ba50`, R16 `1c4f34e2`, R17 `54f083c1`, R18 `baa15c39`, R19 `140ccc09`, R20 `d1e5cf83`; close-out commit on top.
 - **Changes:** card face polish in `CardArt.luau` (BETA + map byte-identical): `TEXT_RULE` 76 x 1 at 10, 120; `TITLE_HIGHLIGHT` 84 x 1 at 6, 6 in `#4E463E` + static `Title bevel` gradient; `FRAME_FOOT` 84 x 1 at 6, 135; `ART_INSET` 80 x 46 at 2, 2 with 1 px `FRAME_RIM` hairline; static `Art depth` gradient; `ART_FLOOR` 84 x 2 at 6, 88 at 0.35; `RANK_BADGE` 14 x 14 at 72, 91 with rank letter; `SHINE_TIP` 20 x 1 at 70, 104 at 0.55; `RARITY_EDGE` 84 x 1 at 6, 104 + static `Rarity bevel` gradient; `TOKEN_PLATE` 14 x 14 at 78, 38 radius 1.0 behind token; `statText` measured fallback `LV n - p%` for small screens; `PAPER #FCF8EE` and `LINE_INK #E0D9CE` contrast pass; name stroke at 0.6; page `Bond track` / `Bond fill` / `Bond line` at 0.09, 0.86 / 0.888, heritage moved to y 0.94 h 0.05, `Ability pill edge`, `Page title highlight`, `Page stat strip edge`; `CardArt.columns` gap/width guards. One 8 px frame shape, one `TextScaled = true`, static only, no banned finishes.
 - **Lock / rules:** `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched (`HudLayout` 72 x 130), other lanes' files and tests untouched. R6/C0 only, never `Right Shoulder.Transform`, no R15. No save, no publish. All 20 rounds `TEST ONLY`, **0 Studio Play frames**, 0 rounds marked done.
-- **Checks:** focused card suite `Ran 136 tests ... OK (skipped=31)`; BETA/map `CardArt.luau` byte-identical; `proof_ledger.py --check` clean; mirror and source/content digest synced with `maintain.py --ack-source --write --tests 3964` after latest `origin/main` merge (discovered suite count 3964 after NPC pass 2 rounds 03-05 and world pass 2 round 02); the full discovery run was not completed in the cloud VM within the 300 s command limit, so the focused card suite and `maintain.py --check --tests 3964` are the gate evidence for this close-out.
+- **Checks:** focused card suite `Ran 136 tests ... OK (skipped=31)`; BETA/map `CardArt.luau` byte-identical; `proof_ledger.py --check` clean; mirror and source/content digest synced with `maintain.py --ack-source --write --tests 3966` after latest `origin/main` merge (discovered suite count 3966 after NPC pass 2 rounds 03-05 and world pass 2 round 02); the full discovery run was not completed in the cloud VM within the 300 s command limit, so the focused card suite and `maintain.py --check --tests 3966` are the gate evidence for this close-out.
 - **Owed Studio Play (TahaLaptop):** checklist in `docs/CARD-AUDIT-PASS2.md` pass 2 close-out: 320/360/480/568 grid + compact stat at 100% bond, title/art/rarity/token polish, tap page bond bar + borders + heritage position, five rarities, edge/billboard/reveal, long names and bad art id, zero console errors, frames recorded before any round is done. Pass 2 stays TEST ONLY until that real Play check.
 
 ## Update 2026-12-17 13:11 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
