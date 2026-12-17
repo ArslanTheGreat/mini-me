@@ -94,3 +94,10 @@
 - Fix: Add PickaxeJuice.hitStreakSpan(streak) clamped to 0..0.24 and 1.0..1.08, widen the slash span by it in PickaxeJuiceClient, and keep the pass 2 round 10 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round13.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 14: Streak bar tint
+
+- Fault: The impact bar kept the same hot mix through a streak, so follow-up bars did not warm up.
+- Fix: Add PickaxeJuice.hitStreakTint(streak) clamped to 0..0.24 and 0.5..0.7, tint the impact bar by it in PickaxeJuiceClient, and update the pass 3 round 17 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round14.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

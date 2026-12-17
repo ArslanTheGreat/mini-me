@@ -687,7 +687,7 @@ local function impactFrameFlash()
 		impactBar.Position = UDim2.fromScale(0.5, 0.5)
 		impactBar.Size = UDim2.new(barWidth * scale, 0, barHeight, 0)
 		local barColour = if typeof(CONFIG.impactBarColour) == "Color3" then CONFIG.impactBarColour else Color3.fromRGB(255, 238, 196)
-		impactBar.BackgroundColor3 = barColour:Lerp(hot, 0.5)
+		impactBar.BackgroundColor3 = barColour:Lerp(hot, Juice.hitStreakTint(state.hitHeat))
 		impactBar.BackgroundTransparency = 0.2
 		impactBar.Visible = true
 		state.barTween = TweenService:Create(impactBar, TweenInfo.new(barSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
