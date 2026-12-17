@@ -196,8 +196,14 @@ end
 -- phone width (290 px grid), 3 at 360, 4 at 480, 5 at 568; unknown or bad width falls back to 2.
 function CardArt.columns(width, gap)
 	local g = tonumber(gap) or 6
+	if g ~= g or g == math.huge or g == -math.huge or g < 0 then
+		g = 6
+	end
 	local w = tonumber(width)
 	if not w or w ~= w or w < 1 then
+		return 2
+	end
+	if w == math.huge then
 		return 2
 	end
 	local fit = math.floor((w + g) / (CardArt.W + g))

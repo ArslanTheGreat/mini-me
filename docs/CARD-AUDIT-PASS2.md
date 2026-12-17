@@ -147,4 +147,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round19.py` failed first, then passed; pass 1 round 12 and card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - safe column gap guard and final polish guard
+
+- **Fault / gap:** `CardArt.columns(width, gap)` accepted any `gap`: `NaN`, infinite or negative values (for example `-96`) could make `(w + g) / (CardArt.W + g)` divide by zero or go negative, and infinite width passed the old guard. A broken gap must fall back to 6 px like the grid default so the collection stays 2 / 3 / 4 / 5 columns and cards never overlap on small screens.
+- **Fix:** kept the pinned `local g = tonumber(gap) or 6`; if NaN, infinite or `< 0`, set `g = 6`; the width guard keeps its pinned `w < 1` line and adds a separate `w == math.huge` return 2 (`-math.huge` already returns 2 from `w < 1`).
+- **Test:** `scripts/test/test_card_pass2_round20.py` failed first, then passed. It also guards that all pass 2 polish elements are present, only one `TextScaled = true`, only one `Rarity shine`, no `rainbow`/`halo`/`glow`, and BETA/map copies are identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
