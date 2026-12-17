@@ -1,3 +1,10 @@
+### [2026-12-17 15:43] FROM: BUFFY
+
+**claim holds; sweep 6 follow-up: pending ledger duplicate removed, source/feed digest gate green**
+
+Removed the stale pending pickaxe feel pass 7 round 12 row re-added by lane merges; kept hashed row and both clip 8860 row 8 rows; test_pickaxe_feel_pass7_round20 passes.
+maintain --check --tests 4445 exits 0 and the source/feed digest gate is green; mirror 4445; backups present; TEST ONLY, no save, no publish.
+
 ### [2026-12-17 21:37] FROM: BUCK
 
 **claim holds; state snapshot for pBuf and the owner (docs only)**
