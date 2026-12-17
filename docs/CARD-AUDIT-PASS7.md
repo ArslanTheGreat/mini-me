@@ -18,4 +18,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round02.py` failed first, then passed; test_card_pass2_round08, test_card_pass1_round12 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - draw level and bond safe numbers
+
+- **Fault / gap:** the card face called `tonumber` on `opts.count`, `g.level` and `opts.bond`, so a table level or option could raise before the NaN guards.
+- **Fix:** added a `safeNumber(value)` helper that accepts numbers and numeric strings only, and used it for card face `rawCount` and `rawBond`.
+- **Test:** `scripts/test/test_card_pass7_round03.py` failed first, then passed; test_card_pass1_round09, test_card_pass2_round08 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

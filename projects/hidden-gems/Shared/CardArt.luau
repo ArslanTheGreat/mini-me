@@ -374,6 +374,17 @@ local function abilityParts(g)
 end
 CardArt.abilityParts = abilityParts
 
+-- pass 7: bad option or state values are accepted only as numbers or numeric strings
+local function safeNumber(value)
+	if type(value) == "number" then
+		return value
+	end
+	if type(value) == "string" then
+		return tonumber(value)
+	end
+	return nil
+end
+
 -- pass 6: every card label takes text through this helper so a table, nil, NaN or infinity never lands in .Text
 local function safeText(value)
 	if type(value) == "string" then
@@ -568,13 +579,13 @@ function CardArt.draw(parent, g, opts)
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
 	local attackName, attackText = abilityParts(g)
-	local rawCount = tonumber(opts.count) or tonumber(g.level) or 0
+	local rawCount = safeNumber(opts.count) or safeNumber(g.level) or 0
 	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then
 		rawCount = 0
 	end
 	local level = math.max(1, math.floor(rawCount))
 	if level > 999 then level = 999 end
-	local rawBond = tonumber(opts.bond) or 0
+	local rawBond = safeNumber(opts.bond) or 0
 	if rawBond ~= rawBond or rawBond == math.huge or rawBond == -math.huge then
 		rawBond = 0
 	end

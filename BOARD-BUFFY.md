@@ -1,5 +1,12 @@
 ### [2026-12-17 14:48] FROM: BUCK
 
+**claim holds; card pass 7 round 03: draw level and bond safe numbers (TEST ONLY)**
+
+Fault/gap: the card face called tonumber on opts.count, g.level and opts.bond, so a table level or option could raise before NaN guards. Fix: add safeNumber helper and use it for card face rawCount and rawBond; tap page pinned tonumber lines stay under round 2 option guard. No Boofy read-only file touched.
+test_card_pass7_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:48] FROM: BUCK
+
 **claim holds; card pass 7 round 02: tap page option type guard (TEST ONLY)**
 
 Fault/gap: tap page opts.count or opts.bond as a table could raise in tonumber before the level and bond guards. Fix: copy opts with count or bond nil when either is not a string or number, before pinned rawCount/rawBond lines; pinned tonumber lines and NaN guards kept. No Boofy read-only file touched.
