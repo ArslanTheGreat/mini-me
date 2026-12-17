@@ -217,10 +217,19 @@ function PickaxeSwing.release(character)
 				hum.CameraOffset = Vector3.zero
 				-- R6 audit round 20: the swing writes none of these fields, so re-read them live. A stance change
 				-- during the swing keeps its WalkSpeed instead of being overwritten by the start snapshot.
+				-- Pass 15 round 11: keep the swing-start stance as a finite fallback before reading live values.
+				local startWalk, startJump = state.walkSpeed, state.jumpPower
 				state.sit = hum.Sit == true
 				state.platformStand = hum.PlatformStand == true
 				state.walkSpeed = hum.WalkSpeed
 				state.jumpPower = hum.JumpPower
+				-- Pass 15 round 11: a NaN or infinite live WalkSpeed or JumpPower must not poison the restored field.
+				if type(state.walkSpeed) ~= "number" or state.walkSpeed ~= state.walkSpeed or math.abs(state.walkSpeed) == math.huge then
+					state.walkSpeed = if type(startWalk) == "number" and startWalk == startWalk and math.abs(startWalk) ~= math.huge then startWalk else nil
+				end
+				if type(state.jumpPower) ~= "number" or state.jumpPower ~= state.jumpPower or math.abs(state.jumpPower) == math.huge then
+					state.jumpPower = if type(startJump) == "number" and startJump == startJump and math.abs(startJump) ~= math.huge then startJump else nil
+				end
 				local startedSitting = state.sit == true
 				local startedFrozen = state.platformStand == true
 				hum.Sit = startedSitting

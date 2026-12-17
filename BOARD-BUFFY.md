@@ -1,5 +1,12 @@
 ### [2026-12-17 02:57] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 11: PickaxeSwing.release refuses non-finite live WalkSpeed or JumpPower (TEST ONLY)**
+
+release re-read live WalkSpeed and JumpPower to keep stance changes, but a NaN or infinite live value poisoned the restored field instead of using the swing-start snapshot.
+release snapshots the start WalkSpeed and JumpPower before re-reading live values and falls back to the finite snapshot when a live field is non-number or non-finite. Focused pass 15 round 11 test passes; all 494 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 10: PickaxeSwing.camShake clears the current Humanoid camera offset after a replacement (TEST ONLY)**
 
 The shake loop followed the current Humanoid, but the final clear only reset the Humanoid captured at shake start, leaving a replacement Humanoid with a parked offset.
