@@ -590,6 +590,12 @@ local function announceCard(girlId)
 		chipName = tostring(girlId)
 	end
 	revealChip.Text = "New card: " .. chipName .. "  -  tap"
+	local chipViewW = (workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize.X) or 320
+	if chipViewW ~= chipViewW or chipViewW < 1 then
+		chipViewW = 320
+	end
+	local chipW = math.max(140, math.min(220, chipViewW - 28))
+	revealChip.Size = UDim2.fromOffset(chipW, 42)
 	revealChip.Visible = true
 	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
 end

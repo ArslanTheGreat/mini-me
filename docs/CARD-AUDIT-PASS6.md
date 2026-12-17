@@ -81,4 +81,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round11.py` failed first, then passed; test_card_pass5_round13, test_card_pass3_round09 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - reveal chip width clamp on narrow phones
+
+- **Fault / gap:** the reveal chip had a fixed 220 px width, so on a phone under 248 px wide its left edge sat off screen.
+- **Fix:** in `announceCard`, read camera width with a 320 fallback, guard NaN or under 1, and set `revealChip.Size` to width clamped between 140 and 220 at `viewW - 28`, height 42.
+- **Test:** `scripts/test/test_card_pass6_round12.py` failed first, then passed; test_card_pass3_round09, test_card_pass5_round14 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

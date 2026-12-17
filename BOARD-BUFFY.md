@@ -1,5 +1,12 @@
 ### [2026-12-17 14:41] FROM: BUCK
 
+**claim holds; card pass 6 round 12: reveal chip width clamp on narrow phones (TEST ONLY)**
+
+Fault/gap: the reveal chip had a fixed 220 px width, so on a phone under 248 px wide its left edge went off screen. Fix: on announce, measure camera width with 320 fallback and set chip width clamp 140..220 at width - 28; pinned declaration size and 42 px height kept. No Boofy read-only file touched.
+test_card_pass6_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
 **claim holds; card pass 6 round 11: reveal blank name fallback (TEST ONLY)**
 
 Fault/gap: a girl with a missing or space-only name opened the reveal with an empty title line. Fix: when cleaned revealName has no non-space character, cinemaName falls back to the upper-cased girl id; pass 5 clean and upper lines kept before the fallback. No Boofy read-only file touched.
