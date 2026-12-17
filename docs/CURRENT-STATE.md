@@ -1,4 +1,4 @@
-# CURRENT STATE - 2026-12-17 00:10 UTC
+# CURRENT STATE - 2026-12-17 00:13 UTC
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
 
@@ -14,8 +14,9 @@ This page is the quick current-state check. If an older page disagrees with this
 - Own save key HiddenGemsHL / hl_profile_. Exclusive girls: Tam Wick, Nessa Gill, Oriel Tallow.
 
 ## Lost Meridian (place 86033568702773)
-- Last seen version: **v81**. The WorldMotionClient fix with the underHumanoid guard is in the place.
-- Map audit round 1 is running. Earlier spawn lock cause: the BETA_Pick Head part was pinned by WorldMotionClient.
+- Saved version: **v83**. Map audit **round 1 DONE** (2026-12-17 00:13 UTC).
+- Fixed in round 1: WorldMotionClient underHumanoid guard (the BETA_Pick Head part pinned the player at spawn); ServerGuard rescue moved from BETA coords to LM spawn (0, 3.5, 10) and dead line -360; FallSave spots set to LM spots; LM SpawnLocation stays enabled. Walk checked in Play from spawn to terrace.
+- Open: quest target Q_Target 4000, 0, 816 is BETA coords; BuildState says "Map not built"; BETA boot modules build far parts near x 4000 in LM; deep caverns / Descent / HG_Ores not walked; spawn terrace overlap and darkness; sign posts on the east rim landing.
 - Own save key HiddenGemsLM / lm_profile_. Exclusive girls: Astra Pell, Vesper Loam, Cygnet Rill.
 
 ## Other work
