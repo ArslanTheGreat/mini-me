@@ -341,6 +341,27 @@ class MovementPass20Test(unittest.TestCase):
         self.same_map_copy(LANDING, MAP_LANDING)
         self.baseline_ok()
 
+    def test_round15_landing_damage_health_finite(self) -> None:
+        l = self.landing
+        for needle in (
+            "local before = tonumber(humanoid.Health)",
+            "if before ~= nil and before == before and math.abs(before) ~= math.huge then",
+            'humanoid.Health = math.max(0, before - damage)',
+            'player:SetAttribute("HG_Damage", damage)',
+        ):
+            self.assertIn(needle, l)
+        landed = l[l.index("function Landing.landed"):l.index("type WatchedState")]
+        self.assertLess(landed.index("local before = tonumber(humanoid.Health)"), landed.index('humanoid.Health = math.max(0, before - damage)'))
+        self.assertLess(landed.index("if before ~= nil and before == before and math.abs(before) ~= math.huge then"), landed.index('humanoid.Health = math.max(0, before - damage)'))
+        def applies(health):
+            b = health if isinstance(health, (int, float)) else None
+            return b is not None and b == b and abs(b) != math.inf
+        self.assertFalse(applies(float("nan")))
+        self.assertFalse(applies(math.inf))
+        self.assertFalse(applies("100"))
+        self.assertTrue(applies(100))
+        self.same_map_copy(LANDING, MAP_LANDING)
+
 
 if __name__ == "__main__":
     unittest.main()

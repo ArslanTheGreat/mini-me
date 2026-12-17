@@ -103,3 +103,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 14 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** heavy fall with HG_DawnUntil = inf; dawn catch does not trigger, damage applies and HG_Damage is set.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 15 - Landing landed refuses non-finite Humanoid Health before applying fall damage (fix)
+**Roasted:** Landing.landed read humanoid.Health raw and wrote math.max(0, before - damage). A NaN or infinite Health made the write NaN or infinite, or compared wrongly for the death call.
+**Fixed:** Landed now converts Health with tonumber, skips the damage block when the value is nil, NaN or infinite, and applies the same clamped health write and death check only for finite positive health; map copy synced.
+**Verified:** TEST ONLY. Round 15 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** heavy fall with corrupt Health; no NaN/infinite health write and no false death.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

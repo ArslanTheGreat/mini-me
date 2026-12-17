@@ -201,11 +201,13 @@ function Landing.landed(player, character, speedDown)
 		end
 	end
 	if humanoid and damage > 0 then
-		local before = humanoid.Health
-		humanoid.Health = math.max(0, before - damage)
-		player:SetAttribute("HG_Damage", damage)
-		if humanoid.Health <= 0 then
-			Landing.died(player, character)
+		local before = tonumber(humanoid.Health)
+		if before ~= nil and before == before and math.abs(before) ~= math.huge then
+			humanoid.Health = math.max(0, before - damage)
+			player:SetAttribute("HG_Damage", damage)
+			if humanoid.Health <= 0 then
+				Landing.died(player, character)
+			end
 		end
 	end
 	return { tier = tier, effect = effect, damage = damage, caught = caught }
