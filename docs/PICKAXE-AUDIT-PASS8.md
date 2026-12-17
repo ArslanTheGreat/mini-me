@@ -17,3 +17,10 @@
 - Fix: Add SPRINT_HEAD_DROP 0.010 and subtract run * sprintHeadDrop * carryWeight from headBack after the walk head drop.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round02.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 03: Strafe run lean boost
+
+- Fault: Strafing at sprint speed used the same side lean as a walk strafe, so fast strafes read flat.
+- Fix: Add STRAFE_RUN_LEAN 0.35 and add strafe * run * strafeRunLean * strafeLean * carryWeight to side after the strafe push accent.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round03.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

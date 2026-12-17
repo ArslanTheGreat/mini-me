@@ -137,6 +137,7 @@ PickaxeCarry.TURN_EXIT_RUN = 0.5
 PickaxeCarry.RUN_STOP = 0.018
 PickaxeCarry.RUN_STOP_BLEND = 0.12
 PickaxeCarry.SPRINT_HEAD_DROP = 0.010
+PickaxeCarry.STRAFE_RUN_LEAN = 0.35
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -1120,6 +1121,11 @@ local function feelPose(st, clock, weight)
 		strafePushSway = 0.012
 	end
 	side = side + strafePush * (if isFiniteNumber(st.lastStrafeSign) then st.lastStrafeSign else 0) * strafePushSway * carryWeight
+	local strafeRunLean = tonumber(PickaxeCarry.STRAFE_RUN_LEAN) or 0.35
+	if not isFiniteNumber(strafeRunLean) or strafeRunLean < 0 then
+		strafeRunLean = 0.35
+	end
+	side = side + strafe * run * strafeRunLean * strafeLean * carryWeight
 	local swingLean = if isFiniteNumber(st.swingLean) then math.clamp(st.swingLean, -0.03, 0.03) else 0
 	side = side + swingLean * carryWeight
 	local pivot = if isFiniteNumber(st.pivot) then math.clamp(st.pivot, 0, 1) else 0
