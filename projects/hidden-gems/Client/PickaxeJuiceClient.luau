@@ -389,12 +389,30 @@ local function slash(at: Vector3, colour: Color3)
 	table.clear(slot.tweens)
 	local span = math.rad(CONFIG.slashSpanDeg)
 	local count = #slot.parts
-	local basis = CFrame.lookAt(at, at + Vector3.new(0, 0, -1))
+	local character = state.character
+	local camera = workspace.CurrentCamera
+	local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+	if typeof(look) ~= "Vector3" or look.X ~= look.X or look.Y ~= look.Y or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Y) == math.huge or math.abs(look.Z) == math.huge or look.Magnitude < 0.05 then
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		look = if root then root.CFrame.LookVector else Vector3.new(0, 0, -1)
+	end
+	local center = at - look * 0.45 + Vector3.new(0, 0.2, 0)
+	local stage = 1
+	if character then
+		local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage")
+		stage = tonumber(rawStage) or 1
+		if stage ~= stage or stage == math.huge or stage == -math.huge then
+			stage = 1
+		end
+		stage = math.clamp(math.floor(stage), 1, 3)
+	end
+	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
+	local basis = CFrame.lookAt(center, center + look) * CFrame.Angles(0, 0, math.rad(tiltDeg))
 	for i, arc in ipairs(slot.parts) do
 		local t = if count > 1 then (i - 1) / (count - 1) else 0.5
 		local theta = -span / 2 + span * t
 		local radial = Vector3.new(math.sin(theta), math.cos(theta), 0)
-		arc.CFrame = basis * CFrame.new(radial.X * CONFIG.slashRadius, radial.Y * CONFIG.slashRadius, -0.1) * CFrame.Angles(0, 0, -theta)
+		arc.CFrame = basis * CFrame.new(radial.X * CONFIG.slashRadius, radial.Y * CONFIG.slashRadius, -0.08) * CFrame.Angles(0, 0, -theta)
 		arc.Color = colour
 		arc.Transparency = 0.08
 		local tween = TweenService:Create(arc, TweenInfo.new(CONFIG.slashSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {

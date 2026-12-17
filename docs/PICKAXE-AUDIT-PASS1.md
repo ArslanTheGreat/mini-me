@@ -82,3 +82,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round13.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 14 — camera facing slash with stage tilt
+- Fault: the slash arc faced one fixed world direction and read flat or edge-on from the camera, with no swing stage tilt.
+- Fix: slash now takes the camera LookVector with a finite fallback to the character root, offsets the arc centre 0.45 studs toward the camera and 0.2 up, reads HG_ImpactStage or HG_ComboStage clamped 1..3, and tilts the arc -25 degrees on stage 2 and +25 on stage 3.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round14.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

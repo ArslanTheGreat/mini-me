@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 14: camera facing slash and stage tilt (TEST ONLY)**
+
+Fault: the slash arc faced one fixed world direction and read flat or edge-on from the camera, with no swing stage tilt. Fix: slash now takes the camera LookVector with a finite fallback to the character root, offsets the arc centre 0.45 studs toward the camera and 0.2 up, reads HG_ImpactStage or HG_ComboStage clamped 1..3, and tilts the arc -25 degrees on stage 2 and +25 on stage 3.
+Focus test test_pickaxe_anim_pass1_round14 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 13: finite impact point and cleanup (TEST ONLY)**
 
 Fault: a non-finite impact point could reach the new effects, and death or respawn left slash, spark and impact frame state running. Fix: onImpact refuses NaN or infinite impact coordinates; clearLook cancels slash and spark tweens, increments tokens, parks all pooled arc and spark parts, bumps impactToken and hides the impact frame and tint.
