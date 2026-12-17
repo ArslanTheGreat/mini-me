@@ -93,3 +93,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** Added a finite type-number infinite-dt clamp to 0 before the existing dt guard and updateChunks call, preserving the pass 16 pinned substring; map copy synced.
 **Verified:** TEST ONLY. Round 12 test `test_round12_footdust_step_rejects_infinite_dt` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; 60 fps phase, seconds, and chunk update timing stay unchanged. No Studio Play frames yet; Play debt stays open.
+
+### Round 13 - FootDust step checks Health type before compare (fix)
+**Roasted:** The dead check `if humanoid.Health <= 0 then` ran before the type guard on line 765, so NaN Health fell through to the later `type ~= number` branch only after passing a comparison, and non-number Health threw. The same shape existed in MoveFeel and FootIK.
+**Fixed:** Read local health and run a finite numeric guard that clears clock, phase, air and step sounds before the existing `if humanoid.Health <= 0 then` block; kept the pass 16 dead-block pin and the second existing guard line; map copy synced.
+**Verified:** TEST ONLY. Round 13 test `test_round13_footdust_step_health_type_before_compare` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; live footstep timing, dust phase and death reset fields stay unchanged. No Studio Play frames yet; Play debt stays open.

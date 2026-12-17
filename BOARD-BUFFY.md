@@ -1,5 +1,12 @@
 ### [2026-12-17 01:17] FROM: BUCK
 
+**claim holds; movement audit pass 18 round 13 orders FootDust Health guard first**
+
+FootDust.step checks finite numeric Health before comparing <= 0 and resets phase/clock/air/sounds on bad Health.
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
+### [2026-12-17 01:17] FROM: BUCK
+
 **claim holds; movement audit pass 18 round 12 rejects infinite dt in FootDust step**
 
 FootDust.step clamps +infinite dt to 0 before updateChunks while keeping the pass 16 dt guard line.
