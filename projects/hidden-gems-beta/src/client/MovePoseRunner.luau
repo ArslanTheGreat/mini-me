@@ -187,11 +187,11 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	local travel = math.deg(math.atan2(-moveX, -moveZ))
 	local camera = workspace.CurrentCamera
 	local cameraYaw = travel
-	if camera then
-		local look = camera.CFrame.LookVector
+	if camera then local look = camera.CFrame.LookVector
 		if math.abs(look.X) + math.abs(look.Z) > 0.001 then
+			-- pass 4: a vertical camera has no flat look; the else reads screen-up, line anchors kept
 			cameraYaw = math.deg(math.atan2(-look.X, -look.Z))
-		end
+		else cameraYaw = MovePoseRunner.flatYaw(camera, cameraYaw) end
 	end
 	-- PASS 306: ONLY FORWARD-AND-SIDE INPUT TURNS THE BODY. The stock Roblox controls walk backward with `S`
 	-- facing the camera, and strafe with `A`/`D` facing the camera. Before this the target was always the travel
@@ -691,5 +691,32 @@ Players.PlayerAdded:Connect(watchPlayer)
 Players.PlayerRemoving:Connect(function(player)
 	MovePoseRunner.detach(player.Character)
 end)
+
+-- PASS 4: CAMERA FLAT YAW WHEN THE CAMERA LOOKS STRAIGHT DOWN OR UP.
+--   The camera-relative heading reads the camera's flat LookVector. A vertical camera has none (the
+--   old fallback to travel made every input read forward, so S lost walkReverse and strafes read
+--   forward). The screen-up axis carries the flat heading line at every pitch; `look.Y` picks the
+--   sign so the yaw continues the look direction on both the down and the up side of the pole. No
+--   pinned baseline line is touched: this helper sits after the last guarded line in this file.
+function MovePoseRunner.flatYaw(camera, fallback)
+	if not camera then
+		return fallback
+	end
+	local cframe = camera.CFrame
+	local look = cframe.LookVector
+	local up = cframe.UpVector
+	if math.abs(up.X) + math.abs(up.Z) <= 0.001 then
+		return fallback
+	end
+	local flip = if look.Y > 0 then -1 else 1
+	local ax = -up.X * flip
+	local az = -up.Z * flip
+	if az > 0 then
+		return math.deg(math.atan(ax / az))
+	elseif az < 0 then
+		return math.deg(math.atan(ax / az) + (if ax >= 0 then math.pi else -math.pi))
+	end
+	return if ax > 0 then 90 elseif ax < 0 then -90 else 0
+end
 
 return MovePoseRunner

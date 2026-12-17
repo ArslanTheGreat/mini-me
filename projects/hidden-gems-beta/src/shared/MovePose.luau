@@ -356,7 +356,9 @@ function MovePose.cycleDistance(speed: number, direction: string?): number
 	return MovePose.strideFor(speed, direction)
 end
 
--- Cycles a second the gait must run at to keep the stance foot still on the ground at this speed.
+-- Ground-speed cadence at this speed: speed / cycleDistance (scaled by the direction's kept row).
+-- On a back diagonal the body keeps the camera facing, so the real phase cadence is the lower
+-- along-facing rate MoveStride publishes (pass 3 round 06); this helper is not called there.
 function MovePose.cadenceFor(speed: number, direction: string?): number
 	local s = tonumber(speed) or 0
 	local cycle = MovePose.cycleDistance(s, direction)

@@ -47,7 +47,9 @@ clip and are not driven by `MoveStride`. An absent or unknown direction uses the
 fallback (`MovePose.DIRECTION_STRIDE_FALLBACK = "forward"`). `HG_PoseDirection` is published from the
 same camera-relative 8-direction heading as `HG_Heading` (the stick angle against the camera's flat
 forward), so a rotated camera does not permute the kept rows; the runner mirrors that heading into
-`state.outDirection` before publishing.
+`state.outDirection` before publishing. When the camera looks straight down or straight up its flat
+`LookVector` is zero, so the runner reads the camera's screen-up axis instead (the same flat heading
+line, with the sign taken from `LookVector.Y`), and the heading stays defined.
 
 ## Lean per speed
 
@@ -161,13 +163,16 @@ Animator, MoveFeel, PickaxeSwing and StancePoseRunner. It pins `Transform` to id
 - `MovePose.separationFor(speed)` returns the along-travel foot separation at contact: 2.04 walk, 2.51
   sprint (step length; `plans/RUN-CYCLE.md` clip feet split +1.98 / +2.51). `MovePose.cadenceFor(speed)`
   is `speed / cycleDistance`: 4.41 cycles a second at walk (0.227 s) and 5.18 at sprint (0.193 s), which
-  matches the RUN-CYCLE section 7 clip playback 2.16x / 2.07x. `HG_StrideCadence` is the actual phase
-  rate: the along-facing ground rate (`|signed| / dt`) over that cycle distance, so it is exact on
-  forward and back straight lines and lower on back diagonals where the body keeps the camera facing.
+  matches the RUN-CYCLE section 7 clip playback 2.16x / 2.07x; `MovePose.cadenceFor` is the ground-speed
+  cadence, not the phase rate on a back diagonal. `HG_StrideCadence` is the actual phase rate: the
+  along-facing ground rate (`|signed| / dt`) over that cycle distance, so it is exact on forward and back
+  straight lines (4.41 / 5.18 walk, 5.88 / 6.91 back) and lower on back diagonals where the body keeps
+  the camera facing (back-left sprint 3.98).
 - `MoveStride` publishes `HG_StrideActive`, `HG_StridePhase`, `HG_StrideSeparation`, `HG_StrideCadence`,
   `HG_StrideSpeed`, `HG_StrideTarget`, `HG_StrideDirection` and `HG_StrideScale` for a proof read. The
   direction stride kept rows in `MovePose.ANGLES` are wired: `MoveStride` reads `HG_PoseDirection` and
-  passes it to `MovePose.strideFor` / `footAt` / `gaitPhase` / `separationFor` / `cadenceFor`, so back
+  passes it to `MovePose.strideFor` / `footAt` / `gaitPhase` / `separationFor`; the published cadence
+  comes from the along-facing ground rate over `MovePose.cycleDistance`, not from `cadenceFor`. So back
   (0.75), back diagonals (0.80) and forward diagonals (0.95) use their own row instead of the forward
   stride. Pure strafes keep the stock clip (closed round 07 note; Play proof still owed).
 

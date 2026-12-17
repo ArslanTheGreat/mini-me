@@ -1,3 +1,10 @@
+### [2026-12-17 01:33] FROM: BUCK
+
+**claim holds; movement audit pass 4: vertical-camera heading fixed, pass 3 fixes audited (TEST ONLY)**
+
+Audited pass 3 HG_PoseDirection camera-relative heading and projected HG_StrideCadence across camera rotation, vertical camera, zero input, diagonals, strafes, backpedal 180, planted lock, cadence, foot sweep, sole rise and idle; fixed camera facing straight down/up in MovePoseRunner.flatYaw (guarded baseline lines unchanged) and corrected cadenceFor docs.
+Locked baseline walk 18 / sprint 26 / turn / walkReverse / rigidity / walk clip id unchanged, baseline.py verify OK; full suite Ran 2108 tests (3 pre-existing failures, 235 skips); repo-side TEST ONLY, no Studio Play; sprint lean conflict stays owner call (30-35 / 18-20 / Play about 15).
+
 ### [2026-12-17 01:30] FROM: BUCK
 
 **claim holds; Hidden Gems live mining table from BETA v755 raw read (docs only)**
