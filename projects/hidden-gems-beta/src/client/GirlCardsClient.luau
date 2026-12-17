@@ -685,6 +685,16 @@ openDetail = function(target)
 		return
 	end
 	detailGirlId = girl.id
+	local detailName = type(girl.name) == "string" and string.gsub(girl.name, "%c+", " ") or ""
+	if string.match(detailName, "%S") == nil then
+		local detailFallback = (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id and girl.id ~= math.huge and girl.id ~= -math.huge)) and tostring(girl.id) or ""
+		detailName = string.gsub(detailFallback, "%c+", " ")
+	end
+	if string.match(detailName, "%S") == nil then
+		detailTitle.Text = "CARD"
+	else
+		detailTitle.Text = "CARD - " .. detailName
+	end
 	detail.Visible = true
 	layoutDetail()
 	local bondValue = CardArt.bondFraction(girl.bond)

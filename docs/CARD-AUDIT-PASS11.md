@@ -66,3 +66,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** Escape closes an open detail panel first and keeps the binder page open; a second Escape closes the page
 - **Test:** `scripts/test/test_card_pass11_round09.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient Escape handling closes detail before page so one Escape backs out of the card detail. TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - detail title shows safe girl name
+
+- **Fault / gap:** the card detail header always read CARD, so the open detail view did not show whose card it was
+- **Fix:** set the detail title to CARD - name with safe name, control cleanup and id fallback, or CARD when blank
+- **Test:** `scripts/test/test_card_pass11_round10.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient openDetail sets a safe name in the detail title with fallback. TEST ONLY, 0 Studio Play frames.

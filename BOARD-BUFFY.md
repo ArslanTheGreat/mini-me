@@ -1,5 +1,12 @@
 ### [2026-12-17 17:04] FROM: BUCK
 
+**claim holds; card look pass 11 round 10: detail title shows safe girl name (TEST ONLY)**
+
+GirlCardsClient openDetail sets a safe name in the detail title with fallback.
+test_card_pass11_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:04] FROM: BUCK
+
 **claim holds; card look pass 11 round 09: escape closes detail first (TEST ONLY)**
 
 GirlCardsClient Escape handling closes detail before page so one Escape backs out of the card detail.
