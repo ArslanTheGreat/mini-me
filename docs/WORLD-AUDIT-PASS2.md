@@ -126,4 +126,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round16.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - Seam floor uses started guard, FloorY and flush top in BETA
+
+- **Fault / gap:** BETA `server/SeamFloor.luau` lacked the map copy's floor fixes: repeated `start()` rebuilt and destroyed HG_SeamFloor, it ignored the tier FloorY attribute, its ray ignored collision and stacked a second slab even when the real floor was already there, and its slab top sat above the floor.
+- **Fix:** Ported the shared map SeamFloor logic to BETA: `floorParams` with RespectCanCollide and Exclude, `finiteNumber` FloorY attribute support, `floorTop` chosen from FloorY/existing/seam Y, early skip when the real floor is within 1 stud, top-flush geometry using floorTop, ray checks using params, and a `started` guard set only after the build/skip. The map-only `HG_Beta_PlaceInfo` guard stays map-only.
+- **Test:** `scripts/test/test_world_pass2_round17.py` failed first (2 tests, 2 failures), then passed (2 tests OK; round 16 seam floor test and map parity 11 OK (skipped=7)).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
