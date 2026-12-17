@@ -1,3 +1,10 @@
+### [2026-12-17 13:28] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 15: per-model talk memory (TEST ONLY)**
+
+NpcTalk remembered the last talk by model name, so a different model with the same name within 12 seconds closed instead of opening. Fix: store the model instance in last[player].who and compare previous.who == model.
+test_npc_pass2_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:27] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 13: fresh lines at trigger time (TEST ONLY)**
