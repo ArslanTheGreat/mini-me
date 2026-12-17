@@ -1,3 +1,10 @@
+## Update 2026-12-17 13:06 Central (Thursday) (BUFFY) - progress guardian sweep 3: world pass 1, card pass 2 started, old card test failures gone, NPC close-out backed up
+
+- **Repo after sweep 3:** `origin/main` moved `7de0fae3` -> `e0000a44` -> `48dc4d1f`: world audit pass 1 (20 walk-around rounds, close-out `34752c0b`, merges `ca67bb53` / `33952111` / `d5c0f793` / `197dc9e4`), card pass 1 close-out `b4506c43`, card pass 2 rounds 01-06 (`22b2e2f9` .. `48dc4d1f`). All `TEST ONLY`, 0 Studio Play frames; no save, no publish.
+- **Tests on main:** 3936 tests at `e0000a44` with `.tools/luau`; 0 card pass-1 failures (7 old ones gone after close-out), 0 NPC errors (13 old errors were only missing ignored `.tools/luau` on checkouts without it). Count mirror synced by guardian (3936, then recomputed after merging rounds 04-06). Source digest gate red until lane prose covers card pass 2 source changes.
+- **NPC redo lane:** local `npc-v794-pass1` at `7384d5b1` (close-out `56edbce4` + syncs/merges) not on `origin/main`; pushed to backup branch `backup/guardian-npc-v794-pass1-2026-12-17`; one uncommitted `progress.json` line pair in its worktree left to the lane. Flagged to push. No reset, no force-push, lane worktrees untouched.
+- **Backups:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` confirmed present (both v794 RBXL files, 241-script manifest, cloud v818 snapshot, WIP patches, stash patches). `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
+
 ## Update 2026-12-17 12:50 Central (Thursday) (BUCK) - card pass 1 closed on the repo side (TEST ONLY)
 
 - Merged with world audit pass 1 and current main at close-out: conflicts resolved keeping both sides, merged card focused suite 111 OK (skipped 31), mirror and source digest synced to 3933 tests.
