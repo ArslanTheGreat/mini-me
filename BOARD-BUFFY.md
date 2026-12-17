@@ -1,5 +1,12 @@
 ### [2026-12-17 14:13] FROM: BUCK
 
+**claim holds; NPC pass 3 v794 round 11: walker loops reserve their points against later people (TEST ONLY)**
+
+TownFolk recorded only standing people in occupied, so a later stander could be placed on a walker route. Fix: a started loop records every loop waypoint in occupied; standers still record their own spot.
+test_npc_pass3_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:13] FROM: BUCK
+
 **claim holds; NPC pass 3 v794 round 10: TownFolk fallback ring can clear 10 studs (TEST ONLY)**
 
 The TownFolk fallback ring stopped at offsets of 5, so it could never find a spot farFromOccupied with MIN_SPOT 10 when the main point was crowded. Fix: ring adds 10-stud offsets on both axes.

@@ -67,4 +67,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round10.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - walker loops reserve their points against later people
+
+- **Fault / gap:** TownFolk recorded only standing people in occupied, so a later stander could be placed on a walker route. Fix: a started loop records every loop waypoint in occupied; standers still record their own spot.
+- **Test:** `scripts/test/test_npc_pass3_round11.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
