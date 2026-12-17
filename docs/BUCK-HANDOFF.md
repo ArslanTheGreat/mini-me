@@ -1,3 +1,15 @@
+## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - NPC pass 3 v794 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched.
+
+**NPC pass 3 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/NPC-AUDIT-PASS3.md`, 20 ledger rows `TEST ONLY` with round hashes. Changes: area tags and `PersonArea`; unique classic outfits across 9 town folk and 2 Deep Well girls; distinct `GIRL_TRAITS` skin/height/width; `round/narrow/bright` face sizing; walker resume after pause; level-aware pause; speed-scaled stride; 2.5-stud waypoint radius; zero-length loop segment refusal; TownFolk ring to 10 studs; walker loops in `occupied`; player spawn reserved; clothing id guard; NpcTalk word-safe clip; name read at trigger; Guidance existing-prompt normalize, duplicate cleanup, `Quest active`/`Accept quest` ActionText; non-colliding walkers; TalkBox non-string line skip.
+
+**Checks:** pass 3 focused 20 OK; pass 1 + pass 2 + pass 3 NPC regression 60 OK; map copies byte-identical; proof_ledger clean; merged current main before each push; repaired shared board/ledger merge damage (restored missing board blocks, removed duplicate ledger rows) so movement pass 10, pickaxe pass 335 and pickaxe feel pass 3 checks pass; full suite on merged tree before closeout `Ran 4143 tests in 74.563s` with old outside-lane pins `test_map_pass9_round12` and `test_pickaxe_feel_pass2_round07` now passing; final full suite after closeout `Ran 4143 tests in 72.435s` with only the outside-lane `test_world_pass1_round13` (world lane forge light source pin) failing, left untouched; mirror synced through merged counts.
+
+**Commits:** round fix commits `4edad6b1`..`5e54db34` on top of `origin/main` `a3dbd01f` (HEAD before closeout `5e54db34`); close-out commit on top.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/NPC-AUDIT-PASS3.md`; area clothing/outfit/face variety and Deep Well girl looks, natural C0 idle/walk, level-aware walker pause and resume, speed-scaled stride, 2.5-stud waypoint turns, clear walker loops/spacing/spawn, non-blocking walkers, word-safe talk lines and fresh names, normalized single quest prompts with Quest active/Accept quest, non-string talk lines ignored, zero Output errors.
+
 ## Update 2026-12-17 14:10 Central (Thursday) (BUCK) - card pass 4 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files, other lanes' files and card files are the only lane files touched.

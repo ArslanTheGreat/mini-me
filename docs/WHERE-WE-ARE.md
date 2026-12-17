@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:24 Central - NPC pass 3 v794 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 3 NPC rounds closed on the repo side: area tags and `PersonArea`; unique town and Deep Well outfits; distinct Deep Well girl looks; round/narrow/bright faces; walker pause/resume and level-aware pause; speed-scaled stride; 2.5-stud waypoint radius; zero-length segment refusal; 10-stud fallback ring; loop waypoints in `occupied`; reserved spawn; clothing id guard; word-safe NpcTalk clip; name at trigger; Guidance prompt normalize/duplicate cleanup/`Quest active`; non-colliding walkers; TalkBox non-string skip; proof `docs/NPC-AUDIT-PASS3.md`, 20 hashed `TEST ONLY` ledger rows; 60-test NPC regression OK; shared board/ledger merge damage repaired; 0 Studio Play frames, checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 14:10 Central (Thursday) - card pass 4 closed on the repo side (TEST ONLY)
 
 - 20 fresh pass 4 rounds closed on the repo side: card face bevel/art top/badge edge/rarity word stroke/band foot, card back edge and inset, grid width floor and PARTY title stroke, reveal name stroke and hint inset, tap page band foot/divider/facts stroke/heading clean/rarity guard, level cap 999, bad art id guard, whitespace name floor, clean ability text and pass 4 guard. 178 focused card tests OK (skipped=31); 0 Studio Play frames; checklist owed on TahaLaptop.
