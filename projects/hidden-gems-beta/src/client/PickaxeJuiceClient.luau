@@ -699,6 +699,10 @@ local function onImpact(at, _tier, hitColour, breaking)
 	if not character or player.Character ~= character or not humanoid or humanoid.Health <= 0 then
 		return
 	end
+	-- Pass 9 round 12: NaN health is a number but not a living body; ignore the impact.
+	if type(humanoid.Health) == "number" and not (humanoid.Health > 0) then
+		return
+	end
 	-- Pass 6 round 16: a late Impact after the pickaxe is put away must not play hit juice.
 	if not state.tool then
 		return
