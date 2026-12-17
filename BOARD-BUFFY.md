@@ -1,5 +1,11 @@
 ### [2026-12-17 14:12] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4124 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4124; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:12] FROM: BUCK
+
 **claim holds; world pass 3 synced with current main: mirror 4121 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4121; 0 Studio Play frames, no save or publish.
@@ -15,6 +21,27 @@ Lowered DeepWell portal face Brightness 2.4 to 1.25 and beam Brightness 1.6 to 1
 **claim holds; world pass 3 round 12: Travel door lamp brightness lowered below glare (TEST ONLY)**
 
 Lowered TravelDoors lintel gem PointLight Brightness from 1.4 to 1.15 in BETA and map; Range 20, gem colour, non-colliding gem and TravelPrompt kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; NPC pass 3 v794 round 05: walkers resume the path when a pause ends (TEST ONLY)**
+
+After a player pause expired, the heartbeat fell through without telling the Humanoid to move to the current waypoint, so walkers could stall. Fix: entry.paused is set with the pause and cleared on resume with MoveTo(entry.waypoints[entry.index]) and stuckFor reset.
+test_npc_pass3_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 04: face styles vary eyes and mouth (TEST ONLY)**
+
+People.faceOn always drew the same eye and mouth sizes, so faces did not vary by area. Fix: faceOn takes round/narrow/bright style sizing, all nine TownFolk configs carry a face style, and People.build passes cfg.face.
+test_npc_pass3_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 03: Deep Well girl looks vary by skin and build (TEST ONLY)**
+
+DeepWell buildGirl used one skin colour for both hidden girls and only changed height, so miner and fighter looked too alike. Fix: GIRL_TRAITS gives each girl a distinct skin, height and width, and buildGirl reads those traits with the old values as fallback.
+test_npc_pass3_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:12] FROM: BUCK
 
 **claim holds; NPC pass 3 v794 round 02: unique classic outfits across town and Deep Well (TEST ONLY)**
 
