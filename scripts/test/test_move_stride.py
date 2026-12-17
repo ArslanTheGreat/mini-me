@@ -7,6 +7,8 @@ its stride was short.
 
 These tests read the numbers from Shared/MovePose.luau, re-apply its gait formulas, and check
 that the new client stride writer (MoveStride) is wired to the stock R6 hip Motor6D joints only.
+The foot geometry uses the stock R6 leg length read from StarterCharacter.rbxmx (2 studs), so a
+wrong hip reach shows as a sliding stance foot and a planted share under 0.70.
 No Studio and no Play claim: this is TEST ONLY.
 """
 
@@ -23,10 +25,24 @@ POSE = SRC / "shared" / "MovePose.luau"
 STRIDE = SRC / "client" / "MoveStride.luau"
 LOCOMOTION = SRC / "client" / "Locomotion.luau"
 RUNNER = SRC / "client" / "MovePoseRunner.luau"
+STARTER = SRC / "world" / "StarterCharacter.rbxmx"
 
 
 def strip_comments(text: str) -> str:
     return "\n".join(line.split("--", 1)[0] for line in text.splitlines())
+
+
+def r6_leg_length() -> float:
+    """The stock R6 leg's hip-to-sole length, from the StarterCharacter model (size Y 2)."""
+    text = STARTER.read_text(encoding="utf-8")
+    found = re.search(
+        r'<string name="Name">Left Leg</string>.*?<Vector3 name="size">.*?<Y>([\d.]+)</Y>.*?</Vector3>',
+        text,
+        re.DOTALL,
+    )
+    if not found:
+        raise AssertionError("StarterCharacter.rbxmx has no Left Leg size: cannot read the R6 leg")
+    return float(found.group(1))
 
 
 class PoseNumbers:
@@ -42,6 +58,7 @@ class PoseNumbers:
         self.reach = self.table_value("GAIT", "reach")
         self.stance = self.table_value("GAIT", "stance")
         self.lift = self.table_value("GAIT", "lift")
+        self.leg = r6_leg_length()
 
     def scalar(self, name: str) -> float:
         found = re.search(rf"MovePose\.{name} = ([\d.]+)", self.code)
@@ -65,7 +82,7 @@ class PoseNumbers:
         return self.stride_walk + (self.stride_sprint - self.stride_walk) * smooth
 
     def cycle_distance(self, speed: float) -> float:
-        return self.stride_for(speed) * 2
+        return self.stride_for(speed)
 
     def cadence_for(self, speed: float) -> float:
         cycle = self.cycle_distance(speed)
@@ -80,17 +97,19 @@ class PoseNumbers:
     def foot_at(self, q: float, speed: float):
         stride = self.stride_for(speed)
         p = q % 1
-        half = stride * 0.5
+        sweep = stride * 0.5
+        half = sweep * 0.5
         if p < self.stance:
             k = p / self.stance
-            return half - stride * k, 0.0
+            return half - sweep * k, 0.0
         k = (p - self.stance) / (1 - self.stance)
         smooth = k * k * (3 - 2 * k)
         lifted = math.sin(math.pi * k)
-        return -half + stride * smooth, lifted
+        return -half + sweep * smooth, lifted
 
-    def hip_for(self, offset: float) -> float:
-        k = max(-1.0, min(1.0, offset / self.reach))
+    def hip_for(self, offset: float, reach: float | None = None) -> float:
+        reach = self.reach if reach is None else reach
+        k = max(-1.0, min(1.0, offset / reach))
         return math.degrees(math.asin(k))
 
     def separation_for(self, speed: float) -> float:
@@ -110,57 +129,104 @@ class StrideNumbersTest(unittest.TestCase):
         self.assertAlmostEqual(5.02, self.pose.stride_for(26.0), places=6)
         self.assertGreater(self.pose.stride_for(22.0), 4.08)
         self.assertLess(self.pose.stride_for(22.0), 5.02)
+        # plans/RUN-CYCLE.md: one cycle is two steps, so the step length is stride / 2.
+        self.assertAlmostEqual(2.04, self.pose.stride_for(18.0) / 2, places=6)
+        self.assertAlmostEqual(2.51, self.pose.stride_for(26.0) / 2, places=6)
 
     def test_stride_separation_at_contact_reaches_the_clip_value(self) -> None:
-        self.assertAlmostEqual(4.08, self.pose.separation_for(18.0), places=6)
-        self.assertAlmostEqual(5.02, self.pose.separation_for(26.0), places=6)
+        # The contact separation is the clip step (feet split +1.98 walk / +2.51 run in RUN-CYCLE);
+        # 4.08 / 5.02 is the stride per cycle, so the front-to-back split is half of it.
+        self.assertAlmostEqual(2.04, self.pose.separation_for(18.0), places=6)
+        self.assertAlmostEqual(2.51, self.pose.separation_for(26.0), places=6)
+        self.assertAlmostEqual(self.pose.stride_for(18.0) / 2, self.pose.separation_for(18.0), places=6)
+        self.assertAlmostEqual(self.pose.stride_for(26.0) / 2, self.pose.separation_for(26.0), places=6)
 
     def test_the_cadence_covers_one_stride_per_stance(self) -> None:
         for speed in (18.0, 26.0):
             stride = self.pose.stride_for(speed)
             cadence = self.pose.cadence_for(speed)
             self.assertGreater(cadence, 0.0)
-            # one cycle carries two stride lengths at the real ground speed
-            self.assertAlmostEqual(2 * stride, speed / cadence, places=6)
-        # the owner's own strip cadence: walk about 0.48 s, run about 0.40 s
-        self.assertAlmostEqual(0.48, 1.0 / self.pose.cadence_for(18.0), delta=0.06)
-        self.assertAlmostEqual(0.40, 1.0 / self.pose.cadence_for(26.0), delta=0.06)
+            # one cycle carries one clip stride at the real ground speed, so the stance foot can hold
+            self.assertAlmostEqual(stride, speed / cadence, places=6)
+        # plans/RUN-CYCLE.md section 7: the clip plays at 2.16x walk / 2.07x run to sit on our speed,
+        # so one cycle is about 0.22 s at walk 18 and 0.193 s at sprint 26, not the clip's own 0.48 / 0.40 s.
+        self.assertAlmostEqual(0.227, 1.0 / self.pose.cadence_for(18.0), delta=0.005)
+        self.assertAlmostEqual(0.193, 1.0 / self.pose.cadence_for(26.0), delta=0.005)
+        self.assertLess(1.0 / self.pose.cadence_for(26.0), 1.0 / self.pose.cadence_for(18.0))
 
-    def test_the_stance_foot_holds_still_on_the_ground(self) -> None:
-        for speed, target in ((18.0, 0.70), (26.0, 0.70)):
-            dt = 1.0 / 60.0
-            phase = 0.0
-            body = 0.0
-            planted = 0
-            stance_frames = 0
-            worst_drift = 0.0
-            for _ in range(240):  # 4 s
-                step = speed * dt
-                body += step
-                phase = self.pose.gait_phase(phase, step, speed)
-                offset, lift = self.pose.foot_at(phase, speed)
+    def _planted_share(self, speed: float, reach: float, signed: float = 1.0):
+        """Share of stance frames where the drawn R6 foot stays on the same world point."""
+        dt = 1.0 / 60.0
+        phase = 0.0
+        body = 0.0
+        previous = {}
+        stance_frames = 0
+        planted = 0
+        worst_drift = 0.0
+        for _ in range(240):  # 4 s
+            step = speed * dt * signed
+            body += step
+            phase = self.pose.gait_phase(phase, step, speed)
+            for name, q in (("left", phase), ("right", (phase + 0.5) % 1)):
+                offset, lift = self.pose.foot_at(q, speed)
+                # The drawn foot is the R6 leg rotated by the hip pitch: leg * sin(angle).
+                angle = math.radians(self.pose.hip_for(offset, reach))
+                world = body + self.pose.leg * math.sin(angle)
                 if lift == 0.0:
                     stance_frames += 1
-                    # world foot position = body + offset; it must not move while in stance
-                    next_phase = self.pose.gait_phase(phase, step, speed)
-                    next_offset, next_lift = self.pose.foot_at(next_phase, speed)
-                    if next_lift == 0.0 and next_phase >= phase:
-                        world_now = body + offset
-                        world_next = body + step + next_offset
-                        drift = abs(world_next - world_now) / step
+                    if name in previous:
+                        drift = abs(world - previous[name]) / abs(step)
                         worst_drift = max(worst_drift, drift)
-                    if lift == 0.0:
+                        if drift <= 0.02:
+                            planted += 1
+                    else:
                         planted += 1
-            share = planted / max(stance_frames, 1)
-            self.assertGreaterEqual(share, target, f"planted share {share} below {target} at {speed}")
-            self.assertLessEqual(worst_drift, 0.02, f"stance foot drifted {worst_drift} of body step at {speed}")
+                    previous[name] = world
+                else:
+                    previous.pop(name, None)
+        return planted / max(stance_frames, 1), worst_drift
+
+    def test_the_stance_foot_holds_still_on_the_ground(self) -> None:
+        for speed in (18.0, 26.0):
+            share, drift = self._planted_share(speed, self.pose.reach)
+            self.assertGreaterEqual(share, 0.70, f"planted share {share} below 0.70 at {speed}")
+            self.assertLessEqual(drift, 0.02, f"drawn foot drifted {drift} of a body step at {speed}")
+        # Backpedal uses the same gait with a negative signed distance (MoveStride phase goes backward).
+        for speed in (18.0, 26.0):
+            share, drift = self._planted_share(speed, self.pose.reach, signed=-1.0)
+            self.assertGreaterEqual(share, 0.70, f"backpedal planted share {share} below 0.70 at {speed}")
+            self.assertLessEqual(drift, 0.02, f"backpedal drawn foot drifted {drift} at {speed}")
+        # The control proves the check can fail: the old reach 2.6 draws the foot at 2/2.6 of the
+        # model offset, so it slides 23% of every body step and the share drops under 0.70.
+        for speed in (18.0, 26.0):
+            wrong_share, wrong_drift = self._planted_share(speed, 2.6)
+            self.assertLess(wrong_share, 0.70, f"the reach 2.6 control still read planted at {speed}")
+            self.assertGreater(wrong_drift, 0.02, f"the reach 2.6 control did not slide at {speed}")
 
     def test_the_hip_angle_fits_the_r6_leg(self) -> None:
+        # The hip reach must be the stock R6 leg length read from StarterCharacter.rbxmx.
+        self.assertAlmostEqual(self.pose.leg, self.pose.reach, places=6)
+        self.assertAlmostEqual(2.0, self.pose.reach, places=6)
         for speed in (18.0, 26.0):
             offset, _ = self.pose.foot_at(0.0, speed)
             angle = self.pose.hip_for(offset)
             self.assertLess(abs(angle), 90.0)
             self.assertAlmostEqual(offset, self.pose.reach * math.sin(math.radians(angle)), places=6)
+            self.assertAlmostEqual(offset, self.pose.leg * math.sin(math.radians(angle)), places=6)
+        # Knee lift: the clip asks 50-60 degrees and a 1.03 +-0.15 stud swing sole (RUN-CYCLE).
+        self.assertGreaterEqual(self.pose.lift, 50.0)
+        self.assertLessEqual(self.pose.lift, 60.0)
+        max_angle = 0.0
+        max_sole = 0.0
+        for index in range(200):
+            q = 0.5 + 0.5 * index / 200
+            offset, share = self.pose.foot_at(q, 26.0)
+            angle = self.pose.hip_for(offset) + self.pose.lift * share
+            max_angle = max(max_angle, abs(angle))
+            max_sole = max(max_sole, self.pose.leg * (1 - math.cos(math.radians(abs(angle)))))
+        self.assertLess(max_angle, 90.0, "the swing leg must stay below the torso")
+        self.assertGreaterEqual(max_sole, 0.88, f"swing sole {max_sole} below the clip 1.03 - 0.15")
+        self.assertLessEqual(max_sole, 1.18, f"swing sole {max_sole} above the clip 1.03 + 0.15")
 
 
 class StrideWriterTest(unittest.TestCase):
@@ -173,11 +239,11 @@ class StrideWriterTest(unittest.TestCase):
     def test_the_writer_drives_only_the_two_r6_hip_joints(self) -> None:
         self.assertIn('"Left Hip"', self.code)
         self.assertIn('"Right Hip"', self.code)
-        self.assertIn("IsA(\"Motor6D\")", self.code)
+        self.assertIn('IsA("Motor6D")', self.code)
         self.assertIn("Enum.HumanoidRigType.R6", self.code)
         self.assertIn("joint.Transform = CFrame.identity", self.code)
-        for bad in ("Left Leg", "Right Leg", "Torso", "Shoulder", "RootJoint", "LoadAnimation",
-                    "Instance.new", "rbxassetid", "Camera"):
+        for bad in ("Left Leg", "Right Leg", "Torso", "Shoulder", "RootJoint", "Neck", "LoadAnimation",
+                    "Instance.new", "rbxassetid", "Camera", "WalkSpeed"):
             if bad == "Torso":
                 continue  # the torso is only the parent lookup for the hips
             self.assertNotIn(bad, self.code, "the stride writer touches more than the two hips: " + bad)
@@ -195,6 +261,10 @@ class StrideWriterTest(unittest.TestCase):
             self.assertIn(state, self.code, "the stride writer does not skip airborne state " + state)
         self.assertRegex(self.code, r"RenderPriority\.Character\.Value \+ 12",
                          "the stride writer must run after the Animator, MoveFeel, PickaxeSwing and StancePoseRunner")
+        # The base C0 must not be captured from a rig the stance writer has already bent.
+        self.assertLess(self.code.index("if not stanceAllows(character)"),
+                        self.code.index("state = capture(character)"),
+                        "MoveStride captures the hip base C0 before checking that the rig is in stand")
 
     def test_the_stride_writer_is_started_by_locomotion(self) -> None:
         self.assertIn('WaitForChild("MoveStride")', self.locomotion,

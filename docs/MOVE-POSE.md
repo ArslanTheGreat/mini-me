@@ -77,8 +77,9 @@ never overshoots.
 
 ## How the studio chat calls it
 
-`MovePose` computes the pose numbers. `MovePoseRunner` is the one caller on the client and publishes the result;
-there is no joint-write call or joint-bind seam in this module. The stock R6 `Animate` clips drive the limbs.
+`MovePose` computes the pose and gait numbers and writes no joint. `MovePoseRunner` calls `MovePose.step` on the
+client and publishes the pose attributes, and `MoveStride` calls the gait helpers to drive the two R6 hips. The
+stock R6 `Animate` clips drive the other limbs.
 
 ```lua
 local MovePose = require(ReplicatedStorage.Shared.MovePose)
@@ -90,12 +91,14 @@ MovePose.step(state, { moveX = move.X, moveZ = move.Z, speed = velocity.Magnitud
 -- HG_PoseSprint and HG_PoseFov.
 ```
 
-## No joint writes on the player rig
+## Only the two hips are written on the player rig
 
 The old joint-write seam was removed from `MovePose` and `MovePoseRunner`: it wrote joint `C0` and `Transform`
-every frame and folded the R6 legs into the torso. The stock R6 walk and run clips own every limb joint now.
-`MovePose` only supplies the pose numbers and the attributes above. `MoveClip` remains the separate clip-number
-module for the non-player rig; it is not the player pose driver.
+every frame and folded the R6 legs into the torso. `MovePose` itself still writes no joint and only supplies the
+pose and gait numbers. `MoveStride` is the one hip writer: it writes `Left Hip` and `Right Hip` `C0` after the
+Animator and pins `Transform` to identity, and restores the base `C0` on stop, death, air, respawn and stance.
+The stock R6 walk and run clips own every other limb joint. `MoveClip` remains the separate clip-number module
+for the non-player rig; it is not the player pose driver.
 
 ## What cannot move this rig (measured in Play, 13 Dec 2026, BETA v423)
 
@@ -130,30 +133,35 @@ Animator, MoveFeel, PickaxeSwing and StancePoseRunner. It pins `Transform` to id
 
 | number | value | why |
 | --- | --- | --- |
-| `MovePose.STRIDE.walk` | **4.08 studs** | clip stride, owner strip 8865 / `plans/RUN-CYCLE.md` |
-| `MovePose.STRIDE.sprint` | **5.02 studs** | clip stride, owner strip 8866 / `plans/RUN-CYCLE.md` |
-| `MovePose.GAIT.reach` | **2.6 studs** | hip-to-sole contact reach used to turn a foot offset into a hip angle |
+| `MovePose.STRIDE.walk` | **4.08 studs** | clip stride per cycle, owner strip 8865 / `plans/RUN-CYCLE.md` (3.96 per cycle in the strip) |
+| `MovePose.STRIDE.sprint` | **5.02 studs** | clip stride per cycle, owner strip 8866 / `plans/RUN-CYCLE.md` |
+| `MovePose.GAIT.reach` | **2.0 studs** | stock R6 hip-to-sole length (`StarterCharacter.rbxmx` Left/Right Leg size Y 2) |
 | `MovePose.GAIT.stance` | **0.5** | share of the cycle one foot is on the ground |
-| `MovePose.GAIT.lift` | **12 degrees** | extra hip pitch on the swinging leg to clear the floor |
+| `MovePose.GAIT.lift` | **55 degrees** | swinging-leg hip lift, matching the clip 50-60 degree knee lift and 1.03 stud swing sole |
 
-- `MovePose.strideFor(speed)` eases 4.08 at walk 18 to 5.02 at sprint 26.
-- `MovePose.cycleDistance(speed)` is `2 * stride`: one cycle carries two stride lengths, so each stance
-  foot sweeps one stride.
+- `MovePose.strideFor(speed)` eases 4.08 at walk 18 to 5.02 at sprint 26; one step is half of that
+  (2.04 walk / 2.51 sprint).
+- `MovePose.cycleDistance(speed)` is one clip stride per cycle, so each stance foot sweeps one step.
 - `MovePose.gaitPhase(phase, distance, speed)` advances the phase by the signed ground distance the body
   covered, not by time. During stance `MovePose.footAt(q, speed)` sweeps the foot linearly from
-  `+stride/2` ahead to `-stride/2` behind at exactly the ground speed, so its world position does not
-  move; the swing half eases it back to the front with a lift share.
-- `MovePose.separationFor(speed)` returns the along-travel foot separation at contact: 4.08 walk, 5.02
-  sprint. `MovePose.cadenceFor(speed)` is `speed / cycleDistance` (about 0.45 s walk cycle, 0.39 s
-  sprint cycle).
+  `+stride/4` ahead to `-stride/4` behind at exactly the ground speed; with `GAIT.reach` equal to the R6
+  leg length the drawn foot (`leg * sin(hip pitch)`) holds the same world point. The swing half eases it
+  back to the front with a lift share.
+- `MovePose.separationFor(speed)` returns the along-travel foot separation at contact: 2.04 walk, 2.51
+  sprint (step length; `plans/RUN-CYCLE.md` clip feet split +1.98 / +2.51). `MovePose.cadenceFor(speed)`
+  is `speed / cycleDistance`: 4.41 cycles a second at walk (0.227 s) and 5.18 at sprint (0.193 s), which
+  matches the RUN-CYCLE section 7 clip playback 2.16x / 2.07x.
 - `MoveStride` publishes `HG_StrideActive`, `HG_StridePhase`, `HG_StrideSeparation`, `HG_StrideCadence`,
-  `HG_StrideSpeed` and `HG_StrideTarget` for a proof read.
+  `HG_StrideSpeed` and `HG_StrideTarget` for a proof read. The direction stride rows in
+  `MovePose.ANGLES` are still published only as `HG_PoseStride`; `MoveStride` uses the forward stride for
+  every gait direction (open pass 2 note).
 
-`scripts/test/test_move_stride.py` (10 tests) failed before this change and passes after it: the clip
-stride values, the contact separation, the cadence, the stance foot holding still in the world at walk 18
-and sprint 26, the hip angle fitting the R6 leg, and the writer's source rules. This is **TEST ONLY**: no
-Studio Play pass was run here, and the locked baseline (walk 18, sprint 26, turn, walkReverse, rigidity,
-walk clip id) is unchanged (`scripts/baseline.py verify` passes).
+`scripts/test/test_move_stride.py` failed before this change and passes after it: the clip stride values,
+step separation, cadence, the stance foot holding still in the world at walk 18 and sprint 26 with the
+2-stud R6 leg (the old 2.6 reach control slides and drops the planted share under 0.70), the hip angle
+fitting the R6 leg, the 50-60 degree swing lift and sole rise, and the writer's source rules. This is
+**TEST ONLY**: no Studio Play pass was run here, and the locked baseline (walk 18, sprint 26, turn,
+walkReverse, rigidity, walk clip id) is unchanged (`scripts/baseline.py verify` passes).
 
 ## What the tests prove, and what they do not
 

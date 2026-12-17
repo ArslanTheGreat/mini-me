@@ -31,6 +31,13 @@ Synced README and progress feed to 1980 tests; full suite ran 1980 tests with 3 
 PickaxeClip R6 route now carries clip 8860 elbow -45, wrist +10 and torso twist +30; RootJoint applies the twist as yaw beside capped pitch 8.
 Shoulder pitch +60/-30/-30, roll -40, locked grip/timing/one-hit unchanged; test_pickaxe_pose_8860 covers the added joints; rows 7 and 10 stay OPEN (TEST ONLY).
 
+### [2026-12-17 00:22] FROM: BUCK
+
+**claim holds; movement audit pass 2: 20 TEST ONLY R6 rounds, gait corrected and reversal rule checked**
+
+Imported fix 1418adeb onto main tree as f8715d80 (it was only on its branch), corrected MovePose/MoveStride: one cycle one stride, contact separation 2.04/2.51, R6 reach 2.0, swing lift 55, cadence 4.41/5.18 cycles/s, planted-share test now real (share 1.000 drift 0.000, old reach 2.6 control 0.15/0.175).
+Verified docs/BACK-REVERSAL-NOTE.md and round 17 rule (backpedal 180 by design, no sustained 46 off travel); locked baseline walk 18/sprint 26/turn/walkReverse/rigidity/walk clip id unchanged; sprint lean conflict recorded (30-35 / 18-20 / Play about 15), not resolved; docs/MOVEMENT-AUDIT-PASS2.md added; test_move_stride 10 pass, test_movement_pass2 6 pass; suite 1994 tests mirrored.
+
 ### [2026-12-17 00:20] FROM: BUCK
 
 **claim holds; luau-lsp Batch 3: remaining safe LocalUnused cleanup**

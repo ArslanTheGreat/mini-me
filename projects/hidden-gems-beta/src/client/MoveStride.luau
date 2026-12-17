@@ -11,15 +11,20 @@
 -- WHAT IT DOES
 --   Every render frame, after the Animator, MoveFeel, PickaxeSwing and StancePoseRunner, it reads the ground
 --   distance the root covered since the last frame and advances the MovePose gait phase by that distance.
---   During stance a foot's offset sweeps back under the body at exactly the ground speed, so the foot holds
---   still in the world; the contact separation is MovePose.STRIDE (4.08 walk, 5.02 sprint). It writes only
---   the two stock R6 hip Motor6D joints (Left Hip and Right Hip), pinning Transform to identity, and
---   restores the captured base C0 on stop, death, air and respawn.
+--   One cycle covers one clip stride (walk 4.08, sprint 5.02); one step is half of it (2.04 / 2.51), which is
+--   the contact separation between the feet. During stance the foot offset sweeps back under the body at
+--   exactly the ground speed; the stock R6 leg is 2 studs (MovePose.GAIT.reach), so the drawn foot stays on
+--   the same ground point. Cadence is speed / stride: 4.41 cycles a second at walk (0.227 s) and 5.18 at
+--   sprint (0.193 s), matching plans/RUN-CYCLE.md section 7 (clip playback 2.16x / 2.07x). The swing leg
+--   lifts 55 degrees (MovePose.GAIT.lift), matching the clip's 50-60 degree knee lift. It writes only the
+--   two stock R6 hip Motor6D joints (Left Hip and Right Hip), pinning Transform to identity, and restores
+--   the captured base C0 on stop, death, air and respawn.
 --
 -- WHAT IT LEAVES ALONE
 --   Stance (crouch and prone) belongs to StancePoseRunner: this writer steps aside while HG_Stance is not
---   stand. Strafes keep the stock clip. Walk 18, sprint 26, turn, walkReverse, rigidity, the walk clip id,
---   FOV and the published pose numbers are untouched. It creates no instance and loads no animation.
+--   stand and never captures a base C0 from a stance-posed rig. Strafes keep the stock clip. Walk 18,
+--   sprint 26, turn, walkReverse, rigidity, the walk clip id, FOV and the published pose numbers are
+--   untouched. It creates no instance and loads no animation.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -165,6 +170,11 @@ local function frame(dt)
 			restore(state, true)
 		end
 		warned = nil
+		if not stanceAllows(character) then
+			-- Never take the stance writer's bent hip C0 as the base; capture once the rig is back to stand.
+			state = nil
+			return
+		end
 		state = capture(character)
 		if not state then
 			return
@@ -241,6 +251,6 @@ end)
 
 RunService:BindToRenderStep(MoveStride.RENDER_NAME, MoveStride.RENDER_PRIORITY, frame)
 
-print("[Stride] R6 ground-locked stride ready: walk 4.08, sprint 5.02, hips only, stance left to StancePoseRunner")
+print("[Stride] R6 ground-locked stride ready: stride 4.08/5.02, step 2.04/2.51, reach 2.0, lift 55, hips only, stance left to StancePoseRunner")
 
 return MoveStride
