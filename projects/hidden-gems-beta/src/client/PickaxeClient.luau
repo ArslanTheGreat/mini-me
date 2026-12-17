@@ -135,14 +135,21 @@ local bound = setmetatable({}, { __mode = "k" })
 local equippedChar = setmetatable({}, { __mode = "k" })
 local pendingFit = setmetatable({}, { __mode = "k" })
 local watchingId = setmetatable({}, { __mode = "k" })
+-- Pass 14 round 4: track the ToolId watcher so a rebind replaces it instead of adding another.
+local idConns = setmetatable({}, { __mode = "k" })
 
 local function bindTool(tool)
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then
 		return
 	end
 	bound[tool] = true
+	-- Pass 14 round 4: drop an older ToolId watcher before a rebound tool gets a fresh one.
+	if idConns[tool] then
+		idConns[tool]:Disconnect()
+		idConns[tool] = nil
+	end
 	-- Pass 13 round 13: if this Tool is reused with another ToolId, release swing and carry and allow a later bind.
-	tool:GetAttributeChangedSignal("ToolId"):Connect(function()
+	idConns[tool] = tool:GetAttributeChangedSignal("ToolId"):Connect(function()
 		if tool:GetAttribute("ToolId") ~= "pickaxe" then
 			local char = equippedChar[tool] or player.Character
 			equippedChar[tool] = nil

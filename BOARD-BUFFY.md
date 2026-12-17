@@ -1,5 +1,12 @@
 ### [2026-12-17 02:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 04: PickaxeClient reuses one ToolId watcher when a tool rebinds (TEST ONLY)**
+
+After a Tool whose ToolId changed away was bound again, bindTool added a second ToolId listener while the old listener still fired.
+bindTool now tracks the ToolId connection per tool, disconnects the old one before rebinding, and stores the fresh connection. Focused pass 14 round 04 test passes; all 467 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 03: PickaxeCarry.attach refuses a hidden Handle (TEST ONLY)**
 
 attach bound the shoulder carry and death listener for a hidden Handle that targetFor already refused as invisible.
