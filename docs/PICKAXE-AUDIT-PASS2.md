@@ -40,3 +40,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round06.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 07 — carry pose scales with blend weight
+- Fault: idle, walk, sprint and jump offsets kept bobbing while the pickaxe was off the shoulder during a swing.
+- Fix: feelPose scales lift, back, head lift and head back by the clamped carry blend weight and returns weight; the swing leaves the pose quiet and the carry breath fades in without a pop.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round07.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

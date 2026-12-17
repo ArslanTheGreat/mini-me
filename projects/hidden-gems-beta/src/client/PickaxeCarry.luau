@@ -286,7 +286,12 @@ local function feelPose(st, clock, weight)
 	back = back + airTuck * 0.35 * air
 	headLift = headLift + airHead * air
 	headBack = headBack + airHead * 0.5 * air
-	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air }
+	local carryWeight = if isFiniteNumber(weight) then math.clamp(weight, 0, 1) else 0
+	lift = lift * carryWeight
+	back = back * carryWeight
+	headLift = headLift * carryWeight
+	headBack = headBack * carryWeight
+	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight }
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame

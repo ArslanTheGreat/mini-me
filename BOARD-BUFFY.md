@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 07: carry pose scales with weight (TEST ONLY)**
+
+Fault: idle, walk, sprint and jump offsets kept bobbing while the pickaxe was off the shoulder during a swing. Fix: feelPose scales lift, back, head lift and head back by the clamped carry blend weight and returns weight; the swing leaves the pose quiet and the carry breath fades in without a pop.
+Focus test test_pickaxe_feel_pass2_round07 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 06: softer return to shoulder (TEST ONLY)**
 
 Fault: returning to the shoulder used the same snap rate as leaving it and could read abrupt after the follow-through. Fix: adds RETURN_BLEND_SECONDS 0.24 and softens the return weight step by blend/returnBlend so the pickaxe eases back over about 0.24 s while the off-shoulder release stays fast.
