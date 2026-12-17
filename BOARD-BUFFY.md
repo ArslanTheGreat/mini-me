@@ -13450,3 +13450,7 @@ Pickaxe feel pass 6 round 20/20: Pass 6 close-out. Set FEEL_PASS 6 in PickaxeCar
 <!-- pickaxe-feel-pass7:start -->
 Pickaxe feel pass 7 round 20/20: Pass 7 close-out. Set FEEL_PASS 7 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 7 ready prints, update the pass 2, pass 3, pass 4, pass 5 and pass 6 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist. Focused test test_pickaxe_feel_pass7_round20.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass7:end -->
+
+<!-- pickaxe-feel-pass8:start -->
+Pickaxe feel pass 8 round 01/20: Run stop settle. Add RUN_STOP 0.018 and RUN_STOP_BLEND 0.12, detect the run target dropping below 0.05 from above 0.2 into st.runStop, dip the carry by it, expose runStop in the pose and HG_PickCarryRunStop, and reset the fields in attach. Focused test test_pickaxe_feel_pass8_round01.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+<!-- pickaxe-feel-pass8:end -->
