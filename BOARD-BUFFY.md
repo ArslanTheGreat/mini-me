@@ -1,5 +1,11 @@
 ### [2026-12-17 14:28] FROM: BUCK
 
+**claim holds; pickaxe feel pass 4 round 17: Streak warmth (TEST ONLY)**
+
+Add PickaxeJuice.hitStreakWarm(streak) clamped to 0..0.24 and 0..0.42, add it to impact frame warmth, and update the pass 3 round 17 warm pin. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:28] FROM: BUCK
+
 **claim holds; pickaxe feel pass 4 round 16: Streak afterglow (TEST ONLY)**
 
 Add PickaxeJuice.hitStreakAfterglow(streak) clamped to 0..0.24 and 1.0..1.14, and multiply slash seconds by it after the stage afterglow. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.

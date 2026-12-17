@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:28 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 17: Streak warmth (TEST ONLY)
+
+- **Round 17:** The impact frame tint ignored streak heat after the scale boost, so follow-up hits stayed the same temperature. Add PickaxeJuice.hitStreakWarm(streak) clamped to 0..0.24 and 0..0.42, add it to impact frame warmth, and update the pass 3 round 17 warm pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round17.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:28 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 16: Streak afterglow (TEST ONLY)
 
 - **Round 16:** Slash linger stayed the same during a hit streak, so the streak did not extend the arc. Add PickaxeJuice.hitStreakAfterglow(streak) clamped to 0..0.24 and 1.0..1.14, and multiply slash seconds by it after the stage afterglow. Focused test `scripts/test/test_pickaxe_feel_pass4_round16.py` failed first then passed.

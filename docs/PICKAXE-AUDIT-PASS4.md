@@ -100,3 +100,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round16.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 17 — Streak warmth
+- Fault: The impact frame tint ignored streak heat after the scale boost, so follow-up hits stayed the same temperature.
+- Fix: Add PickaxeJuice.hitStreakWarm(streak) clamped to 0..0.24 and 0..0.42, add it to impact frame warmth, and update the pass 3 round 17 warm pin.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round17.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
