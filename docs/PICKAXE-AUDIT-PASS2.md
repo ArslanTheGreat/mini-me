@@ -34,3 +34,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round05.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 06 — softer clean return to shoulder
+- Fault: returning to the shoulder used the same snap rate as leaving it and could read abrupt after the follow-through.
+- Fix: adds RETURN_BLEND_SECONDS 0.24 and softens the return weight step by blend/returnBlend so the pickaxe eases back over about 0.24 s while the off-shoulder release stays fast.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round06.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

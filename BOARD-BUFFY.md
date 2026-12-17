@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 06: softer return to shoulder (TEST ONLY)**
+
+Fault: returning to the shoulder used the same snap rate as leaving it and could read abrupt after the follow-through. Fix: adds RETURN_BLEND_SECONDS 0.24 and softens the return weight step by blend/returnBlend so the pickaxe eases back over about 0.24 s while the off-shoulder release stays fast.
+Focus test test_pickaxe_feel_pass2_round06 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 05: fast off shoulder release (TEST ONLY)**
 
 Fault: the pickaxe took the full 0.2 s carry blend to leave the shoulder, so it could still be on the shoulder close to contact frame 7. Fix: adds OFF_BLEND_SECONDS 0.12 and an extra off-shoulder release step capped at half the off blend per frame; at 60 fps the carry weight reaches grip in about 7 frames (0.12 s) before contact at 7/30 s; the pinned 0.2 s blend lines stay.
