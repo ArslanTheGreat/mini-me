@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 03: sprint lean and fast bob (TEST ONLY)**
+
+Fault: sprinting used the same slow bob and upright head as walking. Fix: adds SPRINT_SPEED 18, SPRINT_BOB 0.055, SPRINT_RATE 13.0, SPRINT_LEAN 0.06 and SPRINT_HEAD -0.055; motionNow smooths run from speed above sprint threshold; feelPose adds faster bob, stronger back lean and lowered head scaled by run.
+Focus test test_pickaxe_feel_pass2_round03 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 02: walk carry bob and sway (TEST ONLY)**
 
 Fault: walking left the shoulder sling rigid instead of bobbing with the body. Fix: adds WALK_SPEED 2, WALK_BOB 0.035, WALK_SWAY 0.028, WALK_RATE 9.5 and MOTION_BLEND 0.14; motionNow measures planar torso travel from the last torso position, smooths pace/run/air; feelPose adds walk bob, back sway and head sway; step writes HG_PickCarryMotion and HG_PickCarryPace and clears them on cleanup.

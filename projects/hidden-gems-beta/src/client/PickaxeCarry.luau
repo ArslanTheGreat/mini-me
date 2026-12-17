@@ -27,6 +27,11 @@ PickaxeCarry.WALK_BOB = 0.035
 PickaxeCarry.WALK_SWAY = 0.028
 PickaxeCarry.WALK_RATE = 9.5
 PickaxeCarry.MOTION_BLEND = 0.14
+PickaxeCarry.SPRINT_SPEED = 18
+PickaxeCarry.SPRINT_BOB = 0.055
+PickaxeCarry.SPRINT_RATE = 13.0
+PickaxeCarry.SPRINT_LEAN = 0.06
+PickaxeCarry.SPRINT_HEAD = -0.055
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -239,6 +244,27 @@ local function feelPose(st, clock, weight)
 	local back = math.abs(walkWave) * walkSway * 0.4 * pace
 	local headLift = 0
 	local headBack = -walkSway * walkWave * pace
+	local sprintRate = tonumber(PickaxeCarry.SPRINT_RATE) or 13.0
+	if not isFiniteNumber(sprintRate) then
+		sprintRate = 13.0
+	end
+	local sprintBob = tonumber(PickaxeCarry.SPRINT_BOB) or 0.055
+	if not isFiniteNumber(sprintBob) then
+		sprintBob = 0.055
+	end
+	local sprintLean = tonumber(PickaxeCarry.SPRINT_LEAN) or 0.06
+	if not isFiniteNumber(sprintLean) then
+		sprintLean = 0.06
+	end
+	local sprintHead = tonumber(PickaxeCarry.SPRINT_HEAD) or -0.055
+	if not isFiniteNumber(sprintHead) then
+		sprintHead = -0.055
+	end
+	local sprintWave = math.sin(t * sprintRate)
+	lift = lift + sprintWave * sprintBob * run
+	back = back + (0.5 + 0.5 * math.abs(sprintWave)) * sprintLean * run
+	headLift = headLift + sprintHead * run
+	headBack = headBack - sprintLean * 0.4 * run
 	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air }
 end
 

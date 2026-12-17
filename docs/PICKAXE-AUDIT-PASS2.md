@@ -16,3 +16,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round02.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 03 — sprint carry lean and faster bob
+- Fault: sprinting used the same slow bob and upright head as walking.
+- Fix: adds SPRINT_SPEED 18, SPRINT_BOB 0.055, SPRINT_RATE 13.0, SPRINT_LEAN 0.06 and SPRINT_HEAD -0.055; motionNow smooths run from speed above sprint threshold; feelPose adds faster bob, stronger back lean and lowered head scaled by run.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round03.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
