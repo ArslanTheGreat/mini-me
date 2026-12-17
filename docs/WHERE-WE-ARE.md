@@ -1,3 +1,10 @@
+## Update 2026-12-17 13:43 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4047; 0 Studio Play frames.
+
+## Update 2026-12-17 13:43 Central - world audit pass 2 round 18 (TEST ONLY)
+
+- World pass 2 round 18 (TEST ONLY): HoleGrid collision/water scan params and queryable BETA slabs; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 13:41 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4043; 0 Studio Play frames.

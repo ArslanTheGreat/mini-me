@@ -133,4 +133,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round17.py` failed first (2 tests, 2 failures), then passed (2 tests OK; round 16 seam floor test and map parity 11 OK (skipped=7)).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - Hole grid respects collision and water and its slabs are queryable
+
+- **Fault / gap:** BETA `server/HoleGrid.luau` cast its floor scans with no RaycastParams and created slabs with `CanQuery = false`; both copies ignored water. Non-colliding set dressing blocked the scan or water stopped it, and later floor rays skipped the new slabs.
+- **Fix:** Added `floorParams()` with `RespectCanCollide = true` and `IgnoreWater = true`, shared as `GRID_RAY`, in both HoleGrid copies; both the start loop and `slabAt` ray now pass `GRID_RAY`, and BETA slabs now set `CanQuery = true` like the map copy. Map copy gained `IgnoreWater = true`; map-only started/place guards unchanged.
+- **Test:** `scripts/test/test_world_pass2_round18.py` failed first (2 tests, 1 failure and 1 error), then passed (2 tests OK; round 17 + map parity 11 OK (skipped=7)).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
