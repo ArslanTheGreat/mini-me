@@ -400,7 +400,12 @@ function PickaxeClip.patternStep(state, dt: number)
 		if state.elapsed >= totalTime - PATTERN_EPS then
 			state.activeStage = 0
 			state.elapsed = 0
-			state.loops = (state.loops or 0) + 1
+			-- Pass 19 round 4: a corrupted loops counter must not poison the count.
+			local loops = tonumber(state.loops)
+			if not loops or loops ~= loops or math.abs(loops) == math.huge then
+				loops = 0
+			end
+			state.loops = math.max(0, math.floor(loops)) + 1
 			state.lastAction = "end"
 			return "end", 0, fromStage
 		end
@@ -408,7 +413,12 @@ function PickaxeClip.patternStep(state, dt: number)
 	end
 	if state.nextStage ~= 1 and state.idle >= PickaxeClip.PATTERN_RESET_SECONDS - PATTERN_EPS then
 		state.nextStage = 1
-		state.resets = (state.resets or 0) + 1
+		-- Pass 19 round 5: a corrupted resets counter must not poison the count.
+		local resets = tonumber(state.resets)
+		if not resets or resets ~= resets or math.abs(resets) == math.huge then
+			resets = 0
+		end
+		state.resets = math.max(0, math.floor(resets)) + 1
 		state.lastAction = "reset"
 		return "reset", 1, 0
 	end
