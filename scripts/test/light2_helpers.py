@@ -165,4 +165,4 @@ def moodlight_source() -> str:
 
 def moodlight_spec(probe: str) -> str:
     """A Luau spec: mock Roblox basics, inline the real MoodLight source, then run the probe."""
-    return MOCK_PREAMBLE + "\nlocal MoodLight = (function()\n" + moodlight_source() + "\nend)()\n" + probe
+    return MOCK_PREAMBLE + "\nlocal MoodLight = (function()\n" + moodlight_source() + "\nreturn MoodLight\nend)()\n" + probe

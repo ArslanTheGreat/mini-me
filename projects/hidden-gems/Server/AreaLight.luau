@@ -176,7 +176,7 @@ function Light.start()
 	for _, b in ipairs(bottomSpots) do
 		point("Bottom lantern", Vector3.new(b.X, floorY + 3.2, b.Z), 0.6, 12, WARM)
 	end
-	point("Seam glow", Vector3.new(bottom.X, floorY + 1.4, bottom.Z), 1.4, 16, SEAM)
+	point("Seam glow", Vector3.new(bottom.X, floorY + 1.4, bottom.Z), 1.1, 16, SEAM)
 	print(string.format("[Light] bottom tier: rig moved to the real seams at (%.0f, %.0f, %.0f), floor y %.0f; %d lanterns at 0.6, range 12; seam core 1.4, range 16, %s",
 		bottom.X, bottom.Y, bottom.Z, floorY, #bottomSpots, tostring(SEAM)))
 

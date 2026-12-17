@@ -104,3 +104,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round10 -v` — passing: Ran 3 tests in 0.002s — OK; failing-first: Ran 3 tests in 0.003s — FAILED (failures=1).
 - **Map copies:** Map-only file `projects/hidden-gems/Server/ItemVisuals.luau`; shared `Config.luau` (BETA and map) left untouched as read-only.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 11 — AreaLight Seam glow 1.4 -> 1.1
+
+- **Topic:** 2 (seam glare)
+- **Fault (failing test first):** AreaLight's Seam glow point light ran Brightness 1.4 at Range 16, a cold cyan pool on the seam floor.
+- **Fix:** AreaLight.luau: Seam glow Brightness 1.4 -> 1.1 (Range 16 kept); BETA and map copy byte-identical; rig-light sweep <= 1.6 / 40.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round11 -v` — passing: Ran 4 tests in 0.024s — OK; failing-first: Ran 4 tests in 0.002s — FAILED (failures=1).
+- **Map copies:** BETA `server/AreaLight.luau` and map copy byte-identical.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).

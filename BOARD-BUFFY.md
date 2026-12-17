@@ -1,3 +1,10 @@
+### [2026-12-17 03:42] FROM: BUCK
+
+**claim holds; light pass 2 round 11: AreaLight Seam glow drops from 1.4 to 1.1 and every rig light stays under the 1.6 / 40 caps (TEST ONLY)**
+
+AreaLight.luau: point(Seam glow, ..., 1.4, 16, SEAM) -> 1.1, 16; Mouth light 1.3/26 and Street sky fill 0.12/36 kept; every spot/point rig light in BETA and the map copy is <= 1.6 Brightness and <= 40 Range; copies byte-identical.
+Focused test test_light_pass2_round11 4 OK (failed 1 first); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
 ### [2026-12-17 03:38] FROM: BUCK
 
 **claim holds; light pass 2 round 10: map hoverboard underglow clamps the read-only shared Config glowBrightness 2.2 to 1.5 at the light builder (TEST ONLY)**
