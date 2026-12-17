@@ -91,4 +91,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round14.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - walkers blink while walking
+
+- **Fault / gap:** walkers stored no eye frames and animateWalk never blinked. Fix: walkLoop stores eyes and a clock, and animateWalk calls blinkEyes.
+- **Test:** `scripts/test/test_npc_pass4_round15.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
