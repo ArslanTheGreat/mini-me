@@ -1371,3 +1371,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 4 v794 | 06 | Fault: both town walkers moved at the same 4.5 speed because TownFolk passed a constant and configs had no speed. Fix: walker_one and walker_two get 4.2 and 4.9 speed values passed to People.walkLoop. | pending | TEST ONLY |
 | world pass 4 | 12 | Fault: BETA arena had bright colors, neon rim 0.35 and colliding inset/rim. Fix: muted map colors, Glass rim 0.55, non-blocking flags; stage light kept. | pending | TEST ONLY |
 | npc pass 4 v794 | 07 | Fault: walkers turned straight on at each waypoint without a beat. Fix: reaching a waypoint starts a short 0.35 second rest, holds position, then walks on to the next waypoint. | pending | TEST ONLY |
+| npc pass 4 v794 | 08 | Fault: a blocked folk spot only tried axis offsets at 10 studs, so a tight corner could fail to place. Fix: findSpot tries the four diagonal 10 stud offsets too. | pending | TEST ONLY |
