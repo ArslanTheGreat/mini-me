@@ -46,4 +46,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round06.py` failed first, then passed; test_card_pass1_round12, test_card_pass1_round13 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - party edge fits below the title
+
+- **Fault / gap:** the party edge fit counted only the phone height and not the edge top at y 96 plus its 20 px title gap, so a 480-high phone could draw a third slot past the bottom edge.
+- **Fix:** kept the pinned `fitSlots` block and added an `edgeTop = 96 + 20` height cap (`maxFit`) that trims extra slots before the draw loop.
+- **Test:** `scripts/test/test_card_pass6_round07.py` failed first, then passed; test_card_pass5_round15, test_card_pass1_round15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

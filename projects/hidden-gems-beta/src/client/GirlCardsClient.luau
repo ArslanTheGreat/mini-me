@@ -128,6 +128,11 @@ local function drawEdge()
 	while #others > fitSlots do
 		table.remove(others)
 	end
+	local edgeTop = 96 + 20
+	local maxFit = math.max(1, math.floor((viewH - edgeTop - CardArt.H) / (CardArt.H + 10)) + 1)
+	while #others > maxFit do
+		table.remove(others)
+	end
 	for i, girl in ipairs(others) do
 		local slot = Instance.new("Frame")
 		slot.Name = "Slot " .. girl.id

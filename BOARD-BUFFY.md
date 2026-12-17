@@ -1,5 +1,12 @@
 ### [2026-12-17 14:39] FROM: BUCK
 
+**claim holds; card pass 6 round 07: party edge fits below the title (TEST ONLY)**
+
+Fault/gap: party edge height fit ignored the edge top at 96 and the 20 px title gap, so on a 480-high phone three slots ended near y 556 and overflowed the screen. Fix: keep the pinned fitSlots block and add edgeTop 96 + 20 and maxFit math, trimming slots to maxFit before drawing; slot positions and sizes kept. No Boofy read-only file touched.
+test_card_pass6_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:39] FROM: BUCK
+
 **claim holds; card pass 6 round 06: cloth and trim nil fallbacks (TEST ONLY)**
 
 Fault/gap: a roster row with no cloth or trim colours returned nil from clothOf/trimOf; tint arithmetic and gradients could error. Fix: clothOf falls back to INK and trimOf to FRAME_RIM; girl colours still win when present. No Boofy read-only file touched.
