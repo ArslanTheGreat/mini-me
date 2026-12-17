@@ -143,3 +143,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 18 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 19 - MovePoseRunner.walkReverse sanitizes non-finite track speed (fix)
+**Roasted:** walkReverse read track.Speed raw. An infinite positive speed on a backward walk called AdjustSpeed(-inf), and a NaN speed was never normalized, so the reversed clip could be poisoned.
+**Fixed:** walkReverse now converts track.Speed through tonumber and zeroes NaN or infinite values before the backward/forward sign checks. The line stays in place, so the 735-line count and guarded baseline lines are unchanged.
+**Verified:** TEST ONLY. Round 19 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

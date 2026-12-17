@@ -270,7 +270,7 @@ function MovePoseRunner.walkReverse(runner)
 	local backward = runner.backward == true
 	for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
 		if track.Name == "WalkAnim" or track.Name == "RunAnim" then
-			local speed = track.Speed
+			local speed = tonumber(track.Speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
 			if backward and speed > 0 then
 				track:AdjustSpeed(-speed)
 			elseif not backward and speed < 0 then

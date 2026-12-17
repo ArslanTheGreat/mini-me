@@ -224,3 +224,9 @@ class MovementPass19Test(unittest.TestCase):
         ):
             self.assertIn(needle, l)
         self.same_map_copy(LANDING, MAP_LANDING)
+
+    def test_round19_walkreverse_sanitizes_nonfinite_track_speed(self) -> None:
+        r = self.runner
+        self.assertIn("local speed = tonumber(track.Speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end", r)
+        self.assertEqual(735, len(self.runner_lines))
+        self.baseline_ok()

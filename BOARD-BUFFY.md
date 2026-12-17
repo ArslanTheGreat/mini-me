@@ -1,5 +1,11 @@
 ### [2026-12-17 01:49] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 19: MovePoseRunner.walkReverse sanitizes non-finite track speed (TEST ONLY)**
+
+walkReverse now converts track.Speed through tonumber and zeroes NaN or infinite values before the backward/forward sign checks. The line stays in place, so the 735-line count and guarded baseline lines are unchanged.
+
+### [2026-12-17 01:49] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 18: Landing rejects non-finite speed and health (TEST ONLY)**
 
 classify and damage now reject non-finite speed as none and zero damage; flash rejects non-finite health; heightFor returns zero for non-finite speed; the watcher only records finite downward velocity.
