@@ -85,4 +85,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round13.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - TalkBox hide clears stale talk attributes
+
+- **Fault / gap:** TalkBox.hide only cleared TalkOpen, leaving last TalkLines, TalkWho and TalkText on the box. Fix: hide resets those attributes to empty values.
+- **Test:** `scripts/test/test_npc_pass5_round14.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

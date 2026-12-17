@@ -1,3 +1,10 @@
+### [2026-12-17 15:31] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 14: TalkBox hide clears stale talk attributes (TEST ONLY)**
+
+TalkBox.hide only cleared TalkOpen, leaving last TalkLines, TalkWho and TalkText on the box. Fix: hide resets those attributes to empty values.
+test_npc_pass5_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:30] FROM: BUCK
 
 **claim holds; NPC pass 5 v794 round 13: walk loops refuse tiny segments (TEST ONLY)**

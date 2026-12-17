@@ -126,6 +126,9 @@ function TalkBox.hide()
 	end
 	giveWalkBack()
 	box:SetAttribute("TalkOpen", false)
+	box:SetAttribute("TalkLines", 0)
+	box:SetAttribute("TalkWho", "")
+	box:SetAttribute("TalkText", "")
 end
 
 local function build()
