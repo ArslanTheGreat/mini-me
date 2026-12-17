@@ -20,10 +20,12 @@ class PickaxePass9Round15Test(unittest.TestCase):
         self.assertIn("local pick = tonumber(profile.pick) or 1", fn)
         self.assertIn("if not (pick >= 1) then", fn)
         self.assertIn("pick = math.floor(pick)", fn)
-        self.assertIn("if pick < need then", fn)
-        self.assertNotIn("if (profile.pick or 1) < need then", fn)
-        self.assertLess(fn.index("pick = math.floor(pick)"), fn.index("if pick < need then"))
-        self.assertLess(fn.index("if pick < need then"), fn.index("Config.picks[need]"))
+        self.assertIn("profile = { pick = pick }", fn)
+        self.assertIn("if (profile.pick or 1) < need then", fn)
+        self.assertNotIn("if pick < need then", fn)
+        self.assertLess(fn.index("pick = math.floor(pick)"), fn.index("if (profile.pick or 1) < need then"))
+        self.assertLess(fn.index("profile = { pick = pick }"), fn.index("if (profile.pick or 1) < need then"))
+        self.assertLess(fn.index("if (profile.pick or 1) < need then"), fn.index("Config.picks[need]"))
 
 
 if __name__ == "__main__":

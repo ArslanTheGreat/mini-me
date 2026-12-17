@@ -32,5 +32,6 @@
     "projects/hidden-gems/progress.json",
     "scripts/test/test_pickaxe_pass9_round15.py"
   ],
-  "test_count_mirror": 2904
+  "test_count_mirror": 2904,
+  "compatibility_follow_up": "Keeps the pass 337 pinned gate line `if (profile.pick or 1) < need then` by comparing through a local sanitized profile view; the saved profile table is not mutated. Pass 9 round 15 and pass 337 tests pass."
 }

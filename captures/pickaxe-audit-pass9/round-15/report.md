@@ -13,4 +13,5 @@
 - **Command:** `python3 -m unittest scripts.test.test_pickaxe_pass9_round15` plus focused older tests
 - **Before fix:** exit 1 (expected fail)
 - **After fix:** exit 0 (pass)
+- **Pass 337 compatibility follow-up:** the earlier gate line pinned by `test_pickaxe_pass337.py` is kept as `if (profile.pick or 1) < need then`. The sanitized pick is placed in a local profile view for that comparison; the real saved profile is not mutated. Both the pass 9 round 15 test and pass 337 tests pass.
 

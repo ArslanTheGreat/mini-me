@@ -16,8 +16,10 @@ class PickaxePass9Round10Test(unittest.TestCase):
         code = code_only((ROOT / "projects/hidden-gems-beta/src/client/MineLifeClient.luau").read_text(encoding="utf-8"))
         pop = code[code.index("local function popFlash(at, rank)"):code.index("local mineRemoteConnections = {}")]
         self.assertIn("task.delay(0.6, function()", pop)
-        self.assertIn("if slot.token == token and flash and flash.Parent then", pop)
-        self.assertLess(pop.index("if slot.token == token and flash and flash.Parent then"), pop.index("flash.Transparency = 1"))
+        self.assertIn("if slot.token == token then", pop)
+        self.assertIn("if flash and flash.Parent then", pop)
+        self.assertLess(pop.index("if slot.token == token then"), pop.index("if flash and flash.Parent then"))
+        self.assertLess(pop.index("if flash and flash.Parent then"), pop.index("flash.Transparency = 1"))
 
 
 if __name__ == "__main__":

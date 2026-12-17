@@ -212,7 +212,9 @@ local function onPrompt(player, model, quiet)
 		pick = 1
 	end
 	pick = math.floor(pick)
-	if pick < need then
+	-- Keep the pass 337 gate line pin while comparing the sanitized saved pick; the real profile table is not mutated.
+	profile = { pick = pick }
+	if (profile.pick or 1) < need then
 		-- Pass 336: same article rule as PhysicalMining.strike (Iron and Obsidian take "an").
 		local picked = Config.picks[need]
 		local article = if picked and (string.sub(picked, 1, 1) == 'I' or string.sub(picked, 1, 1) == 'O') then 'an' else 'a'

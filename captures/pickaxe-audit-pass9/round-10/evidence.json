@@ -15,7 +15,7 @@
     "captures/p124/swing-03.jpg",
     "captures/p124/swing-04.jpg"
   ],
-  "fault": "MineLifeClient.popFlash's 0.6 s hide wrote Transparency and CFrame on flash without checking its parent, so a destroyed pooled part could error; the timer now checks flash.Parent.",
+  "fault": "MineLifeClient.popFlash's 0.6 s hide wrote Transparency and CFrame on flash without checking its parent, so a destroyed pooled part could error; the timer keeps the pinned token check and guards flash.Parent inside it; follow-up keeps the older pin.",
   "test_file": "scripts/test/test_pickaxe_pass9_round10.py",
   "test_methods": 1,
   "baseline_exit": 1,

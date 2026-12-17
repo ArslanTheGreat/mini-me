@@ -5,7 +5,7 @@
   made, and no fake frame or Play claim is stored in this round.
 - **Reference:** Master's clip files `captures/p124/swing.mp4` and `captures/p124/swing-01..04.jpg`
   plus the measured reference tables in `docs/` were read as reference numbers only.
-- **Fault found:** MineLifeClient.popFlash's 0.6 s hide wrote Transparency and CFrame on flash without checking its parent, so a destroyed pooled part could error; the timer now checks flash.Parent.
+- **Fault found:** MineLifeClient.popFlash's 0.6 s hide wrote Transparency and CFrame on flash without checking its parent, so a destroyed pooled part could error; the timer keeps the pinned token check and guards flash.Parent inside it. Follow-up keeps the older pass 17 agent test pin `if slot.token == token then` while still skipping a destroyed part.
 - **Fix:** applied in the source and proved by the focused test below.
 - **Proof method:** the new test was run first on the pre-fix tree and failed, then the fix was applied
   and the same test (plus focused older pickaxe tests) passed. This is a code/test proof, not Play proof.
