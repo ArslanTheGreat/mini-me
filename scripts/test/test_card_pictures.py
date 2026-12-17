@@ -101,8 +101,16 @@ class TheCardFace(unittest.TestCase):
     def setUp(self) -> None:
         self.src = text(CARDART)
 
+    def test_the_frame_plate_and_three_solid_bars_are_drawn(self) -> None:
+        # pass 230: the frame plate and the three bars are opaque frames; none is per-rarity
+        self.assertIn("root.BackgroundColor3 = FRAME", self.src)
+        for part in ('"Name bar"', '"Rarity strip"', '"Stat strip"',
+                     "NAME_BAR_INK)", "RARITY_BAR_INK)", "STAT_BAR_INK)"):
+            self.assertIn(part, self.src)
+        for bar in ("nameBar", "rarityStrip", "statStrip"):
+            self.assertNotIn(bar + ".BackgroundTransparency", self.src, "the bars stay opaque")
     def test_the_seven_layers_are_drawn_in_order(self) -> None:
-        # card, footer, art, band, token, name, rarity word, level: every layer has one home in the draw call
+        # card, footer, bars, art, band, token, name, rarity word, level: every layer has one home in the draw call
         for part in ('root.Name = "Card"', 'local footer = frame(root, "Footer"', 'local art = frame(root, "Art"',
                      'local band = frame(root, "Band"', "token(root, rank.token, rank.colour)",
                      'local nameLabel = line(root, "Name"', 'local wordLabel = line(root, "Rarity"',
@@ -116,6 +124,13 @@ class TheCardFace(unittest.TestCase):
                                                                     'local wordLabel = line(root, "Rarity"',
                                                                     'local levelLabel = line(root, "Level"')]
         self.assertEqual(order, sorted(order), "the layers must be built in the spec's order")
+        # pass 230: the three solid bars sit after the footer plate and before the art window
+        footer = self.src.index('local footer = frame(root, "Footer"')
+        art = self.src.index('local art = frame(root, "Art"')
+        for bar in ('local nameBar = frame(root, "Name bar"', 'local rarityStrip = frame(root, "Rarity strip"',
+                    'local statStrip = frame(root, "Stat strip"'):
+            self.assertGreater(self.src.index(bar), footer, "the bars sit over the footer plate")
+            self.assertLess(self.src.index(bar), art, "the bars are built before the art window")
 
     def test_no_new_colour_or_shape_creeping_in(self) -> None:
         lowered = self.src.lower()
@@ -132,10 +147,13 @@ class TheCardFace(unittest.TestCase):
 
     def test_the_page_under_the_card_keeps_its_lines(self) -> None:
         page = self.src[self.src.index("function CardArt.page("):]
-        self.assertIn('text(page, "Name"', page)
+        self.assertIn('text(header, "Name"', page)
         self.assertIn('frame(page, "Ability pill"', page)
-        self.assertIn('text(page, "Ability sentence"', page)
-        self.assertIn('text(page, "Facts"', page)
+        self.assertIn('frame(page, "Description box"', page)
+        self.assertIn('text(box, "Ability sentence"', page)
+        self.assertIn('frame(page, "Stat strip"', page)
+        self.assertIn('text(stats, "Facts"', page)
+        self.assertIn('text(stats, "Stat line"', page)
         self.assertIn('text(page, "Heritage"', page)
 
 

@@ -1,12 +1,11 @@
-"""Pass 142: the card is built to ``docs/CARD-UI-SPEC.md``, checked from the source, not by eye.
+"""Pass 142 + pass 230: the card is built to ``docs/CARD-UI-SPEC.md``, checked from the source, not by eye.
 
-Every number is read out of ``CardArt.luau`` and compared with the spec: the card is 72 x 88 px at
-320 px wide, the name 16 px BuilderSansBold, the second line 12 px BuilderSans, the art window 60 x 44
-at 6, 6 inside the 6 px padding, the rank band 3 px, the shape token 10 x 10 and the chip 20 x 20.
-Nothing on a card is TextScaled, no label is under 12 px, and no Gotham or Arial is left in the file.
-
-The old pass-108 plate (a Merriweather name, five fraction boxes, every label TextScaled) was replaced
-because the owner's spec replaces it; the checks that locked that design are the checks rewritten here.
+Every number is read out of ``CardArt.luau`` and compared with the spec: the card is 72 x 130 px at
+320 px wide, the name 16 px BuilderSansBold, the second line 12 px BuilderSans, the art window 60 x 56
+at 6, 6 inside the 6 px padding, the rank band 3 px and the shape token 10 x 10. Pass 230 adds the
+card look redesign from ``docs/CARD-LOOK-RESEARCH.md``: a 2 px stone frame rim, one shared rounded
+shape, and the name bar, rarity strip and stat strip as three solid bars. Nothing on a card is
+TextScaled, no label is under 12 px, and no Gotham or Arial is left in the file.
 """
 
 from __future__ import annotations
@@ -95,6 +94,26 @@ class TheCardSize(unittest.TestCase):
                          "the level row ends 6 px above the card edge, so nothing clips")
         self.assertEqual(rect("FOOTER"), {"x": 6, "y": 62, "w": 60, "h": 62})
 
+    def test_the_three_solid_bars_cover_the_three_rows(self) -> None:
+        # pass 230: the name bar, rarity strip and stat strip are the card anatomy at 72 x 130
+        bars = {
+            "NAME_BAR": ({"x": 6, "y": 62, "w": 60, "h": 34}, rect("NAME")),
+            "RARITY_BAR": ({"x": 6, "y": 96, "w": 60, "h": 14}, rect("RARITY")),
+            "STAT_BAR": ({"x": 6, "y": 110, "w": 60, "h": 14}, rect("LEVEL")),
+        }
+        prev_bottom = None
+        for name, (expected, row) in bars.items():
+            with self.subTest(bar=name):
+                self.assertEqual(rect(name), expected)
+                self.assertGreaterEqual(row["x"], expected["x"], "the row starts inside its bar")
+                self.assertLessEqual(row["x"] + row["w"], expected["x"] + expected["w"])
+                self.assertGreaterEqual(row["y"], expected["y"])
+                self.assertLessEqual(row["y"] + row["h"], expected["y"] + expected["h"])
+                if prev_bottom is not None:
+                    self.assertEqual(expected["y"], prev_bottom, "bars touch, never overlap")
+                prev_bottom = expected["y"] + expected["h"]
+        self.assertEqual(prev_bottom, number("H") - number("PAD"), "the stat strip ends at the padding")
+
     def test_the_name_is_never_cut(self) -> None:
         # pass 151: 16 px, then 14, then 13, whichever size fits the whole name in the two-line row
         body = source()
@@ -182,6 +201,49 @@ class TheRarityCue(unittest.TestCase):
         self.assertIn('local band = frame(root, "Band", UDim2.fromOffset(6, 6), UDim2.fromOffset(3, 118)', body)
         self.assertIn("token(root, rank.token, rank.colour)", body)
 
+    def test_the_frame_is_one_bold_stone_rim_with_one_shape(self) -> None:
+        # pass 230: frame plate, 2 px rim and 1 px inner hairline; no per-rarity frame and no halo
+        body = source()
+        self.assertIn("root.BackgroundColor3 = FRAME", body)
+        self.assertIn('rim.Name = "Rim"', body)
+        self.assertIn("rim.Color = FRAME_RIM", body)
+        self.assertIn("rim.Thickness = CardArt.FRAME_W", body)
+        self.assertIn("rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border", body)
+        self.assertEqual(number("FRAME_W"), 2)
+        self.assertIn('local inner = frame(root, "Frame", UDim2.fromOffset(2, 2), UDim2.fromOffset(CardArt.W - 4, CardArt.H - 4)', body)
+        self.assertIn('innerLine.Name = "Frame line"', body)
+        self.assertNotIn("RANK[g.rarity].frame", body)
+        self.assertNotIn("rank.frame", body)
+
+    def test_the_art_window_keeps_its_edge_and_portrait_first(self) -> None:
+        body = source()
+        self.assertIn('artEdge.Name = "Art edge"', body)
+        self.assertIn("artEdge.Thickness = 1", body)
+        self.assertLess(body.index("portrait(art, g)"), body.index("if CardArt.hasPicture(g) then"))
+        self.assertIn("picture.ZIndex = 2", body)
+        self.assertEqual(rect("PICTURE"), {"x": 6, "y": 6, "w": 60, "h": 56})
+
+    def test_the_face_reads_frame_art_name_rarity_stat(self) -> None:
+        body = source()
+        order = [
+            'rim.Name = "Rim"',
+            'local nameBar = frame(root, "Name bar"',
+            'local nameRule = frame(root, "Name rule"',
+            'local rarityStrip = frame(root, "Rarity strip"',
+            'local statStrip = frame(root, "Stat strip"',
+            'local art = frame(root, "Art"',
+            'local nameLabel = line(root, "Name"',
+            'local wordLabel = line(root, "Rarity"',
+            'local levelLabel = line(root, "Level"',
+        ]
+        found = [body.index(part) for part in order]
+        self.assertEqual(found, sorted(found), "the card anatomy must be built in reading order")
+
+    def test_no_rainbow_halo_or_glow_on_a_card(self) -> None:
+        lowered = source().lower()
+        for banned in ("rainbow", "halo", "glow"):
+            self.assertNotIn(banned, lowered, "the bible bans a %s on the card" % banned)
+
     def test_the_band_is_3_px_wide(self) -> None:
         self.assertIn("UDim2.fromOffset(3, 118)", source())
         self.assertEqual(BAND, 3)
@@ -196,10 +258,13 @@ class TheTapPage(unittest.TestCase):
     def test_tap_page(self) -> None:
         body = source()
         page = body[body.index("function CardArt.page") :]
-        for part in ('"Name"', '"Ability pill"', '"Ability sentence"', '"Facts"'):
+        for part in ('"Name"', '"Ability pill"', '"Ability sentence"', '"Facts"', '"Stat line"'):
             self.assertIn(part, page, "the tap page is missing %s" % part)
         self.assertIn("g.ability", page, "the page does not print the whole ability sentence")
         self.assertIn('"Heritage"', page, "the page keeps her heritage line")
+        # pass 230: the description page is framed like a card: name bar, description box, stat strip
+        for part in ('"Name bar"', '"Rank band"', '"Description box"', '"Stat strip"'):
+            self.assertIn(part, page, "the description page is missing %s" % part)
 
     def test_card_art_ids_are_zero(self) -> None:
         block = re.search(r"CardArt\.ART = \{(.*?)\n\}", source(), re.S)

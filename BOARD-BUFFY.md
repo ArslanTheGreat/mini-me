@@ -1,3 +1,10 @@
+### [2026-12-17 04:50] FROM: BUCK
+
+**claim holds; card look redesign pass 230 closed on the repo side: research doc, bolder frame and real card anatomy on CardArt (BETA + map copy), framed description page, tests updated, all TEST ONLY (0 Play frames)**
+
+Research: docs/CARD-LOOK-RESEARCH.md (Pokemon TCG, Yu-Gi-Oh!, Roblox card/inventory games, cited). CardArt: stone frame plate #362F28, 2 px rim #6E675C, 1 px inner hairline, art window 60x56 at 6,6 unchanged with 1 px edge, name bar 6,62 60x34 + rule, rarity strip 6,96 60x14, stat strip 6,110 60x14; CardArt.page: name bar + rank band, ability pill, description box, stat strip (level/bond), heritage. Portrait art, 22 pictures, fallback face, 72x130, one 8 px shape, subtle rarity cues, no gold, scale floor, two columns and B-toggled hidden companion kept.
+Tests: test_card_plate, test_card_pictures updated; new test_card_look_redesign (13); focused 69 OK; parity, ui_contract, round9_audit OK; proof_ledger clean; maintain 3627 synced. Proof: captures/card-look-redesign/proof.md + two synthetic SVG mockups (NOT Studio Play). TEST ONLY, 0 Play frames; no save, no publish, SAVE-LOCK.md and Boofy read-only files untouched. Owed Studio Play checklist in proof.md.
+
 ### [2026-12-17 03:50] FROM: BUCK
 
 **claim holds; light audit pass 2 closed on the repo side: 20 fresh rounds on whites and lights, each test failing first then fixed and passing, BETA + map copies synced, proof in docs/LIGHT-AUDIT-PASS2.md, all TEST ONLY (0 Play frames; Studio busy)**
