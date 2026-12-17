@@ -1,5 +1,12 @@
 ### [2026-12-17 13:32] FROM: BUCK
 
+**claim holds; NPC pass 2 v794 round 17: word-safe talk line trim (TEST ONLY)**
+
+TalkBox.short cut long lines at letter 45 and could split a word in half. Fix: cut at the last space within the limit and append a full stop, falling back to a hard cut only when there is no space.
+test_npc_pass2_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:32] FROM: BUCK
+
 **claim holds; NPC pass 2 v794 round 16: empty talk speaker falls back to Villager (TEST ONLY)**
 
 TalkBox showed ITEM when an empty or whitespace name arrived because HudLayout.displayName fallback is Item. Fix: trim the speaker through short(name), use Villager when empty, then upper-case for the title.

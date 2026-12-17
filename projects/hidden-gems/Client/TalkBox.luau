@@ -61,7 +61,12 @@ local function short(text)
 	one = string.gsub(one, "^%s+", "")
 	one = string.gsub(one, "%s+$", "")
 	if #one > MAX_LINE then
-		one = string.sub(one, 1, MAX_LINE - 1) .. "."
+		local cut = string.sub(one, 1, MAX_LINE - 1)
+		local space = string.match(cut, "^(.*)%s")
+		if space and #space > 0 then
+			cut = space
+		end
+		one = cut .. "."
 	end
 	return one
 end
