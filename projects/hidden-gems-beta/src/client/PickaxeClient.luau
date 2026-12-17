@@ -36,6 +36,7 @@ player.CameraMaxZoomDistance = 12
 local PickaxeSwing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeSwing"))
 local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeTiers"))
 local Pickaxe = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Pickaxe"))
+local PickaxeCarry = require(script.Parent:WaitForChild("PickaxeCarry"))
 
 local TARGET_STUDS = PickaxeTiers.TARGET_STUDS
 
@@ -147,6 +148,7 @@ local function bindTool(tool)
 		equippedChar[tool] = char
 		PickaxeSwing.attach(tool, char)
 		PickaxeSwing.idle(char)
+		PickaxeCarry.attach(tool, char)
 		local handle = tool:FindFirstChild("Handle")
 		print(string.format("[Pick] %s equipped: %s studs, joint on Handle, track %.2f s",
 			tool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))
@@ -156,6 +158,7 @@ local function bindTool(tool)
 		local char = equippedChar[tool] or player.Character
 		equippedChar[tool] = nil
 		PickaxeSwing.detach(tool, char)
+		PickaxeCarry.detach(tool, char)
 		print(string.format("[Pick] %s put away: joint released, frame loop stopped", tool.Name))
 	end)
 end

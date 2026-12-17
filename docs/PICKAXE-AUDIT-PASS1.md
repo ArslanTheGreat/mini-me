@@ -1,0 +1,12 @@
+# Pickaxe feel audit pass 1 (v794 baseline)
+
+Owner: pickaxe lane (Buffy). Baseline: v794 restore (`99b0e966`).
+Research: [PICKAXE-FEEL-RESEARCH.md](PICKAXE-FEEL-RESEARCH.md).
+Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud VM, so there are 0 Studio Play frames and no side-by-side Play comparison. The locked pickaxe contract is kept: R6 only, joint C0 only, never the shoulder joint transform, no R15, one hit per click, three-swing pattern (straight down, left diagonal, right diagonal), bare hand does nothing, 30 fps, 20 frames, contact frame 7 (7/30 s), `PickaxeJuice.CONFIG.trail = false`, `aura = false`, `flash = false`.
+
+## Round 01 — shoulder carry core
+- Fault: the pickaxe stayed in the fist and never rested on the shoulder while moving or idle.
+- Fix: new Client PickaxeCarry (R6 HGGrip.C0 only, priority Character+11) carries the handle at (0.35, 0.75, 0.65) on the torso with head up/back/right unless swinging; PickaxeClient requires it, attaches on Equipped and detaches on Unequipped; map copy synced.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round01.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

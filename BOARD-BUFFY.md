@@ -1,3 +1,10 @@
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 01: shoulder carry core (TEST ONLY)**
+
+Fault: the pickaxe stayed in the fist and never rested on the shoulder while moving or idle. Fix: new Client PickaxeCarry (R6 HGGrip.C0 only, priority Character+11) carries the handle at (0.35, 0.75, 0.65) on the torso with head up/back/right unless swinging; PickaxeClient requires it, attaches on Equipped and detaches on Unequipped; map copy synced.
+Focus test test_pickaxe_anim_pass1_round01 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-17 06:52] FROM: BUCK
 
 **claim holds; complete v794 restore: all BETA scripts restored to v794, later BETA changes superseded, GitHub history kept (TEST ONLY)**
