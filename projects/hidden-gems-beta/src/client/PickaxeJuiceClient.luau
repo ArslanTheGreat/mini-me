@@ -707,7 +707,8 @@ local function onImpact(at, _tier, hitColour, breaking)
 			if blade then (blade - at).Magnitude else -1))
 	end
 			local hits = seam and seam:GetAttribute("MineStr")
-		local points = Juice.hitPoints(player:GetAttribute("BETA_Pick"), hits)
+		-- Pass 5 round 17: the equipped pickaxe Tier is the authority for the hit number too.
+		local points = Juice.hitPoints(pickNow(), hits)
 		local dealt = seam and seam:GetAttribute("LastHitPoints")
 		if type(dealt) == "number" and dealt > 0 then
 			points = math.clamp(math.floor(dealt), 1, 2)

@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 17
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round17.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round17  # before fix
+F
+======================================================================
+FAIL: test_juice_hitpoints_uses_equipped_tier (scripts.test.test_pickaxe_pass5_round17.PickaxePass5Round17Test.test_juice_hitpoints_uses_equipped_tier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round17.py", line 18, in test_juice_hitpoints_uses_equipped_tier
+    self.assertIn("Juice.hitPoints(pickNow(), hits)", fn)
+AssertionError: 'Juice.hitPoints(pickNow(), hits)' not found in 'local function onImpact(at, _tier, hitColour, breaking)\n\tif not CONFIG.enabled then\n\t\treturn\n\tend\n\tif typeof(at) ~= "Vector3" then\n\t\treturn\n\tend\n\tlocal character = state.character\n\tlocal humanoid = character and character:FindFirstChildOfClass("Humanoid")\n\tif not character or player.Character ~= character or not humanoid or humanoid.Health <= 0 then\n\t\treturn\n\tend\n\tlocal now = os.clock()\n\tlocal duplicate = lastImpactAt == at and lastImpactTier == _tier and lastImpactColour == hitColour\n\t\tand lastImpactClock ~= nil and (now - lastImpactClock) < 0.05\n\tlastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = at, _tier, hitColour, now\n\tif duplicate then\n\t\tif breaking == true then\n\t\t\tshake(true)\n\t\tend\n\t\treturn\n\tend\n\tif DEBUG then\n\t\tprint(string.format("[Juice] event type %s value %s", typeof(at), tostring(at)))\n\tend\n\tlocal colour = if typeof(hitColour) == "Color3" then hitColour else profileNow().glow\n\tflash(at, colour)\n\tlocal chipsOk, chipsErr = pcall(chips, at, colour)\n\tif not chipsOk then\n\t\tprint("[Juice] chips failed: " .. tostring(chipsErr))\n\tend\n\thitSound()\n\tshake(breaking == true)\n\tlocal seam = seamNear(at)\n\tif DEBUG then\n\t\tlocal handle = state.tool and state.tool:FindFirstChild("Handle")\n\t\tlocal blade = if handle and handle:IsA("BasePart")\n\t\t\tthen handle.CFrame:PointToWorldSpace(Vector3.new(-handle.Size.X * 0.5, 0, 0))\n\t\t\telse nil\n\t\tprint(string.format("[Juice] hit %s at %.2f,%.2f,%.2f | blade %.2f studs from it",\n\t\t\tif seam then seam.Name else "no seam", at.X, at.Y, at.Z,\n\t\t\tif blade then (blade - at).Magnitude else -1))\n\tend\n\t\t\tlocal hits = seam and seam:GetAttribute("MineStr")\n\t\tlocal points = Juice.hitPoints(player:GetAttribute("BETA_Pick"), hits)\n\t\tlocal dealt = seam and seam:GetAttribute("LastHitPoints")\n\t\tif type(dealt) == "number" and dealt > 0 then\n\t\t\tpoints = math.clamp(math.floor(dealt), 1, 2)\n\t\tend\n\t\tfloatNumber(at, points, points >= 2)\nend\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round17 scripts.test.test_pickaxe_juice scripts.test.test_pickaxe_pass3_round08  # after fix
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.002s
+
+OK
+EXIT=0

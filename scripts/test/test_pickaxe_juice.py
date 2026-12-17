@@ -131,7 +131,7 @@ class HitFeedbackTest(unittest.TestCase):
         self.assertIn("function PickaxeJuice.hitPoints(pick, hits)", self.juice)
         self.assertIn("if p >= 2 and h > 0 and h % 3 == 0 then", self.juice)
         self.assertIn('seam:GetAttribute("MineStr")', self.client)
-        self.assertIn("Juice.hitPoints(player:GetAttribute(\"BETA_Pick\"), hits)", self.client)
+        self.assertIn("Juice.hitPoints(pickNow(), hits)", self.client)
         # the only random in the client is the pitch and the chip spread, never a number or a grade
         self.assertNotIn("math.random", self.client.split("local function onCorePop")[1].split("local function onImpact")[0])
 
