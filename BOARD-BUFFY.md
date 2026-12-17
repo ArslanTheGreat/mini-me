@@ -5,6 +5,26 @@
 Swept dafa7672 to 07cc7d1c: card pass 8 close-out, card pass 9 rounds, pickaxe feel pass 7, world pass 5 and NPC pass 5 rounds in main; all branches 0 ahead; pass5-wt active uncommitted work left untouched.
 Restored 67 missing BOARD-BUFFY blocks and sorted entries; deduped 15 repeated ledger rows keeping hashed rows; proof_ledger clean; maintain --check only source/feed digest gate red; mirror 4430; backups present; TEST ONLY, no save, no publish.
 
+### [2026-12-17 15:35] FROM: BUCK
+
+**claim holds; card pass 9 round 10: announceCard rejects non-finite numeric id (TEST ONLY)**
+
+Clean 3-line non-finite numeric guard present after the pinned guard and before pendingGirl.
+test_card_pass9_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:34] FROM: BUCK
+
+**claim holds; card pass 9 round 09: reveal cinema name safe id fallback (TEST ONLY)**
+
+Pinned fallback kept, clean 8-line revealFallback override present before camName, and the pass 6 string.find count still one.
+test_card_pass9_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:33] FROM: BUCK
+
+**claim holds; world pass 5 close-out: 20 of 20 rounds fixed, mirror 4403 (TEST ONLY)**
+
+Closed pass 5 after 20 fail-first rounds on glare, seam clipping and query flags, Guidance readouts and saves, FallSave teleport and watch cleanup, Deep Well SHARDS chip, MineLife width guard and TravelDoors prompt cleanup. All pass 5 focused tests pass; full suite 4403 tests, failures=8, errors=4, skipped=1845: 3 card-client errors, pre-existing map-audit copy mismatches, and read-only GuidanceHud pin; no pass 5 failures. Studio Play checklist owed on TahaLaptop; 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy files untouched. R6/C0 only, no Right Shoulder.Transform, no R15.
+
 ### [2026-12-17 15:32] FROM: BUCK
 
 **claim holds; card pass 9 round 08: tap page heading safe id fallback (TEST ONLY)**

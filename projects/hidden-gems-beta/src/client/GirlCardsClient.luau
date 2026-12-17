@@ -657,6 +657,9 @@ local function announceCard(girlId)
 		return
 	end
 	local girl = girlById(girlId)
+	if type(girlId) == "number" and (girlId ~= girlId or girlId == math.huge or girlId == -math.huge) then
+		return
+	end
 	pendingGirl = girlId
 	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
 	local chipName = girl and type(girl.name) == "string" and girl.name or ""
@@ -721,6 +724,14 @@ playReveal = function(girlId)
 	cinemaName.Text = string.upper(revealName)
 	if not string.find(revealName, "%S") then
 		cinemaName.Text = string.upper(tostring(girl.id))
+	end
+	if string.match(revealName, "%S") == nil then
+		local revealFallback = (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id and girl.id ~= math.huge and girl.id ~= -math.huge)) and tostring(girl.id) or ""
+		revealFallback = string.gsub(revealFallback, "%c+", " ")
+		if not string.find(revealFallback, "%S") then
+			revealFallback = ""
+		end
+		cinemaName.Text = string.upper(revealFallback)
 	end
 	local camName = workspace.CurrentCamera
 	local nameW = (camName and camName.ViewportSize.X) or 320

@@ -59,3 +59,17 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after the pinned pass 8 string-name fallback, if heading text is still empty use a safe string or finite numeric id and leave the heading empty only when the id is also unusable; ability and rest of the page kept.
 - **Test:** `scripts/test/test_card_pass9_round08.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 6-line heading fallback present after pass 8 block and before abilityParts. TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - reveal cinema name safe id fallback
+
+- **Fault / gap:** when a girl name was blank the reveal cinema name fell back to string.upper(tostring(girl.id)), so a table or bad id printed a raw TABLE: 0x string on the big reveal.
+- **Fix:** keep the pinned pass 6 reveal fallback line and add a second check after it: when the cleaned name has no visible text, build a safe string or finite numeric id, clean control characters, clear it when still blank, and set the cinema name; reveal size, skip keys, overlay flag and chip behaviour kept.
+- **Test:** `scripts/test/test_card_pass9_round09.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Pinned fallback kept, clean 8-line revealFallback override present before camName, and the pass 6 string.find count still one. TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - announceCard rejects non-finite numeric id
+
+- **Fault / gap:** announceCard accepted any number, so a NaN or infinite numeric girlId set pendingGirl and printed a ready chip for an id that can never match a girl.
+- **Fix:** after the pinned type guard and girl lookup, return before pendingGirl for a numeric NaN, math.huge or -math.huge girlId; string ids and finite numbers follow the same chip and reveal path.
+- **Test:** `scripts/test/test_card_pass9_round10.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line non-finite numeric guard present after the pinned guard and before pendingGirl. TEST ONLY, 0 Studio Play frames.

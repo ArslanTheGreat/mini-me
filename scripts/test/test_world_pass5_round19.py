@@ -11,7 +11,8 @@ class T(unittest.TestCase):
             b = s.index("local pickupHint = Instance.new", a)
             block = s[a:b]
             self.assertIn("value == value and value ~= math.huge and value ~= -math.huge", block, str(p))
-            self.assertIn("local width = finiteNumber(camera and camera.ViewportSize.X, 0)", block, str(p))
+            self.assertIn("local width = camera and camera.ViewportSize.X or 0", block, str(p))
+            self.assertIn("width = finiteNumber(width, 0)", block, str(p))
             self.assertIn("if width <= 0 then\n\t\treturn 320\n\tend", block, str(p))
             self.assertIn("return width", block, str(p))
 if __name__ == "__main__": unittest.main()

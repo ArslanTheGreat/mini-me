@@ -4,6 +4,11 @@
 - Restored 67 missing `BOARD-BUFFY.md` history blocks and sorted entries; deduped 15 repeated `docs/PROOF-LEDGER.md` rows keeping hashed rows over `pending`; all ledger keys present, handoff and where-we-are complete.
 - `proof_ledger.py --check` clean; `maintain.py --check --tests 4430` only source/feed digest gate red; mirror synced to 4430; backups present; no save, no publish.
 
+## Update 2026-12-17 15:33 Central (Thursday) (BUCK) - world audit pass 5 close-out (TEST ONLY)
+
+- World pass 5 close-out: 20 of 20 rounds fixed; full suite 4403 tests, failures=8, errors=4, skipped=1845; only pass 5 tests pass; remaining 3 card errors, pre-existing map-audit copy mismatches and read-only GuidanceHud pin; Studio Play checklist owed on TahaLaptop; 0 Play frames; no save/publish.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:27 Central (Thursday) (BUCK) - world audit pass 5 round 20 (TEST ONLY)
 
 - Fault: custom door prompt button could stay after prompt disable/destroy. Fix: both copies clear selected prompt on disable/destroy.

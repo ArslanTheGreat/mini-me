@@ -149,4 +149,19 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round20.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-<!-- NEXT-ROUND -->
+## Close-out - 20 of 20 pass 5 rounds fixed
+
+- **Status:** 20 of 20 rounds done, each with a failing test first, a real fix, a passing focused test, a proof section and a `world pass 5` ledger row. All TEST ONLY, 0 Studio Play frames, no save or publish.
+- **Final full suite:** run on merged main `f6c3a339`: **4403 tests in 67.524s, failures=8, errors=4, skipped=1845**. Pass 5 focused tests `test_world_pass5_round1.py` to `round20.py` pass; `test_map_pass6_round8.py` MineLife pin passes after the round 19 regression fix.
+- **Remaining failures and errors are not pass 5 changes:** 3 errors in `test_map_pass3_round5` touch the cards client `GirlCardsClient` (card lane or guardian, not edited here); 1 error and 6 copy-mismatch failures on `VillageReveal`, `VaultFix`, `RusticLook` and `DayCycle` come from existing BETA/map differences after map audit round 15; 1 failure `test_map_pass8_round10` targets read-only `GuidanceHud` (Boofy's file, not edited here). No pass 5 source file or pin remains failing.
+- **Studio Play checklist (owed on TahaLaptop, TEST ONLY):**
+  - [ ] Walk the village at day and night: post lanterns, held lantern and seam faces no longer glare.
+  - [ ] Walk the mine mouth and shaft: mouth lamp and shaft lanterns read soft; no bloom.
+  - [ ] Walk the arena and beacons: brazier, beacon caps and quest board read muted.
+  - [ ] Jump and move at surface seams: no sink or snag; veins/fragments do not catch queries or touches.
+  - [ ] Break seams and open Guidance: sweep counts every seam; dark tier only counts after accepting; accept toasts show; daily Shards pay once when a well exists.
+  - [ ] Fall, teleport and respawn: FallSave does not pull a teleported player back; respawn watch connections are clean.
+  - [ ] Open the Deep Well: SHARDS chip shows at top right; close it; check refusal line.
+  - [ ] Pick up a core on a narrow phone: pickup hint fits 320 px and does not corrupt on resize.
+  - [ ] Stand at a travel door: prompt button appears; leave, disable or rebuild the door and the button hides; refusal line fits.
+  - [ ] Re-check all items in Studio Play on TahaLaptop; 0 Play frames recorded here.
