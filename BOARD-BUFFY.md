@@ -1,5 +1,13 @@
 ### [2026-12-17 05:03] FROM: BUCK
 
+**claim holds; movement audit pass 22 round 19: Locomotion Heartbeat ignores NaN and infinite WalkSpeed so report does not spam every frame (TEST ONLY)**
+
+Fault: Locomotion Heartbeat compared humanoid.WalkSpeed ~= lastWalkSpeed every frame; with WalkSpeed NaN or infinite the test was always true (NaN never equals anything) and report() wrote attributes every frame, and report reset lastWalkSpeed to the sanitized fallback so the next frame spammed again.
+Fix: The Heartbeat now guards the speed compare with humanoid.WalkSpeed == humanoid.WalkSpeed and math.abs(humanoid.WalkSpeed) ~= math.huge before the existing if humanoid.WalkSpeed ~= lastWalkSpeed then report() end nested inside; pass 1 round 6 pin still finds its line.
+Checks: focused `test_movement_pass22` round 19 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:03] FROM: BUCK
+
 **claim holds; movement audit pass 22 round 18: GaleWind.play refuses an orphan character after the dead parent check (TEST ONLY)**
 
 Fault: GaleWind.play checked if character.Parent == nil and player.Character ~= character then return false end; because character was just read from player.Character the second test was always false, so the guard never refused and the wind started on an unparented body.

@@ -158,8 +158,10 @@ RunService.Heartbeat:Connect(function()
 	if wanted ~= current then
 		current = wanted
 		report()
-	elseif humanoid.WalkSpeed ~= lastWalkSpeed then
-		report()
+	elseif humanoid.WalkSpeed == humanoid.WalkSpeed and math.abs(humanoid.WalkSpeed) ~= math.huge then
+		if humanoid.WalkSpeed ~= lastWalkSpeed then
+			report()
+		end
 	end
 end)
 

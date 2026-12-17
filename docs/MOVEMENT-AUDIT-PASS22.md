@@ -138,3 +138,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** cast Long Wind while a probe sets player.Character.Parent to nil: GaleWind.play returns false, HG_GaleWindActive stays false and no emitters start; a normal parented character still gets the 6 s wind as before.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 19 - Locomotion Heartbeat ignores NaN and infinite WalkSpeed so report does not spam every frame (fix)
+**Roasted:** Locomotion Heartbeat compared humanoid.WalkSpeed ~= lastWalkSpeed every frame; with WalkSpeed NaN or infinite the test was always true (NaN never equals anything) and report() wrote attributes every frame, and report reset lastWalkSpeed to the sanitized fallback so the next frame spammed again.
+**Fixed:** The Heartbeat now guards the speed compare with humanoid.WalkSpeed == humanoid.WalkSpeed and math.abs(humanoid.WalkSpeed) ~= math.huge before the existing if humanoid.WalkSpeed ~= lastWalkSpeed then report() end nested inside; pass 1 round 6 pin still finds its line.
+**Verified:** TEST ONLY. Round 19 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk while a probe sets Humanoid.WalkSpeed to NaN or math.huge for a second: HG_MoveWalkSpeed stays the sanitized Config walk speed and report does not run every frame; normal 18 and 26 speed changes still refresh HG_MoveWalkSpeed.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
