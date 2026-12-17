@@ -541,7 +541,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- PASS 316: THE DOUBLE JUMP TUCK. PlayerMoves stamps `HG_DoubleJumpAt` on the second jump only. While
 	-- the body is in the air, `MovePose.tuckAt` plays one 0.20 s tuck (peak at 0.10 s) and returns to 0.
 	-- `HG_TuckHold` is a proof-only NumberValue that pins the tuck time for a still; normal play has none.
-	local doubleAt = tonumber(runner.character:GetAttribute("HG_DoubleJumpAt")) or 0
+	local doubleAt = tonumber(runner.character:GetAttribute("HG_DoubleJumpAt")) or 0; if doubleAt ~= doubleAt or math.abs(doubleAt) == math.huge or doubleAt < 0 then doubleAt = 0 end
 	local hold = ReplicatedStorage:FindFirstChild("HG_TuckHold")
 	local held = hold and hold:IsA("NumberValue")
 	local elapsed = if held then hold.Value elseif doubleAt > 0 then os.clock() - doubleAt else -1

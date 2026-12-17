@@ -407,6 +407,28 @@ class MovementPass20Test(unittest.TestCase):
         self.assertEqual(3.5, clean(3.5))
         self.same_map_copy(DUST, MAP_DUST)
 
+    def test_round18_runner_doublejump_time_finite(self) -> None:
+        r = self.runner
+        line = 'local doubleAt = tonumber(runner.character:GetAttribute("HG_DoubleJumpAt")) or 0; if doubleAt ~= doubleAt or math.abs(doubleAt) == math.huge or doubleAt < 0 then doubleAt = 0 end'
+        self.assertIn(line, [l.strip() for l in r.splitlines()])
+        self.assertEqual(735, len(self.runner.splitlines()))
+        lines = self.runner.splitlines()
+        self.assertEqual("cameraYaw = math.deg(math.atan2(-look.X, -look.Z))", lines[192].strip())
+        self.assertEqual("else cameraYaw = MovePoseRunner.flatYaw(camera, cameraYaw) end", lines[193].strip())
+        self.assertEqual("MovePoseRunner.turn(runner, moveX, moveZ, dt)", lines[534].strip())
+        self.assertEqual("MovePoseRunner.walkReverse(runner)", lines[535].strip())
+        def clean(v):
+            n = v if isinstance(v, (int, float)) else 0
+            if n != n or abs(n) == math.inf or n < 0:
+                n = 0
+            return n
+        self.assertEqual(0, clean(float("nan")))
+        self.assertEqual(0, clean(math.inf))
+        self.assertEqual(0, clean(-3))
+        self.assertEqual(12.5, clean(12.5))
+        self.same_map_copy(RUNNER, MAP_RUNNER)
+        self.baseline_ok()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -124,3 +124,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 17 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** landing with a normal or corrupt fall height; dust count/size and crater parts stay finite and valid.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 18 - MovePoseRunner sanitizes non-finite double-jump timestamp for the air tuck (fix)
+**Roasted:** MovePoseRunner read HG_DoubleJumpAt with tonumber(...) or 0. NaN stayed NaN and infinite timestamps stayed infinite, so the air tuck elapsed time and published HG_TuckElapsed could be non-finite.
+**Fixed:** The double-jump timestamp line now rejects NaN, infinite and negative values and falls back to 0; line count stays 735 and pinned lines 193/194 and 535/536 are unchanged; map copy synced.
+**Verified:** TEST ONLY. Round 18 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** double jump then watch the 0.20 s tuck; HG_TuckElapsed and HG_PoseTuck stay finite and tuck returns to 0.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

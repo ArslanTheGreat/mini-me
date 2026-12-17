@@ -1,5 +1,12 @@
 ### [2026-12-17 02:45] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 18: MovePoseRunner sanitizes HG_DoubleJumpAt (TEST ONLY)**
+
+Fault: MovePoseRunner read HG_DoubleJumpAt with tonumber(...) or 0. NaN stayed NaN and infinite timestamps stayed infinite, so the air tuck elapsed time and published HG_TuckElapsed could be non-finite. Fix: The double-jump timestamp line now rejects NaN, infinite and negative values and falls back to 0; line count stays 735 and pinned lines 193/194 and 535/536 are unchanged; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:45] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 17: FootDust landed sanitizes fallHeight (TEST ONLY)**
 
 Fault: FootDust landed passed raw fallHeight into math.min, math.clamp and showCrater. A NaN or infinite drop made the landing puff counts and crater size non-finite and created invalid part sizes. Fix: landed now normalizes fallHeight with tonumber, resets NaN, infinite or negative values to 0, and uses the cleaned value for every landing and crater read; map copy synced.
