@@ -1,3 +1,9 @@
+### [2026-12-17 13:26] FROM: BUCK
+
+**claim holds; world pass 2 round 04: Gemkin draw guards malformed answers, non-finite percents and stale labels (TEST ONLY)**
+
+Added gemkinRows and guarded draw in GemkinPanel: non-table answers return, only table entries draw, stale children except UIListLayout are destroyed, row fields/cost/percent are finite and guarded; open summary uses gemkinRows. BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:24] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 3966 (TEST ONLY)**
