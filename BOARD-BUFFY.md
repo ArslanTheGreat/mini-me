@@ -1,3 +1,10 @@
+### [2026-12-17 23:25] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 2: ToolUse replaces a non-RemoteEvent tool remote (TEST ONLY)**
+
+ToolUse.start now destroys a same-named non-RemoteEvent HG_ToolUse child and creates a real RemoteEvent before OnServerEvent.
+Round 02 test fails first then passes; all TEST ONLY, 0 Play frames.
+
 ### [2026-12-17 23:17] FROM: BUCK
 
 **claim holds; pickaxe audit pass 20 round 1: ToolUse replaces a non-Folder remotes folder (TEST ONLY)**

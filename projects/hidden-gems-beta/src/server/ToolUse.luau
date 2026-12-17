@@ -186,6 +186,11 @@ function ToolUse.start()
 		folder.Parent = ReplicatedStorage
 	end
 	local remote = folder:FindFirstChild(REMOTE_NAME)
+	-- Pass 20 round 2: a same-named child that is not a RemoteEvent must not reach OnServerEvent.
+	if remote and not remote:IsA("RemoteEvent") then
+		remote:Destroy()
+		remote = nil
+	end
 	if not remote then
 		remote = Instance.new("RemoteEvent")
 		remote.Name = REMOTE_NAME
