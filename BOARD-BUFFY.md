@@ -1,3 +1,10 @@
+### [2026-12-17 02:56] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 05: PickaxeSwing.attach refuses a hidden Handle (TEST ONLY)**
+
+attach anchored a hidden pickaxe Handle even though toolOf and carry already refused it as invisible.
+PickaxeSwing.attach now returns nil when Handle.Transparency or Handle.LocalTransparencyModifier is 1 or more, using nil-safe reads. Focused pass 15 round 05 test passes; all 488 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 02:55] FROM: BUCK
 
 **claim holds; pickaxe audit pass 15 round 04: PickaxeCarry.step clears the carrying flag on invalid arm, torso or C1 CFrames (TEST ONLY)**

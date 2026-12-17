@@ -249,6 +249,10 @@ function PickaxeSwing.attach(tool, character)
 		return nil
 	end
 	local joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)
+	-- Pass 15 round 5: a hidden Handle is not a visible pickaxe and cannot anchor the swing grip.
+	if (handle.Transparency or 0) >= 1 or (handle.LocalTransparencyModifier or 0) >= 1 then
+		return nil
+	end
 	if joint and anchors[character] == nil then
 		anchors[character] = joint.C0
 	end
