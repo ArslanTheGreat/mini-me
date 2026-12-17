@@ -106,3 +106,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round17.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 18 — slash pop scale pulse
+- Fault: the slash appeared at full size and only faded, so it lacked a quick pop on spawn.
+- Fix: adds slashScaleFrom 1.12; each slash segment spawns 12 percent larger and tweens its Size back to the base while fading, and both token end and clearLook restore the base pooled Size.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round18.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

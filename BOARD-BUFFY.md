@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 18: slash pop scale pulse (TEST ONLY)**
+
+Fault: the slash appeared at full size and only faded, so it lacked a quick pop on spawn. Fix: adds slashScaleFrom 1.12; each slash segment spawns 12 percent larger and tweens its Size back to the base while fading, and both token end and clearLook restore the base pooled Size.
+Focus test test_pickaxe_feel_pass2_round18 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 17: spark wave shape and size (TEST ONLY)**
 
 Fault: all twelve sparks started at the same radius with the same size, so the burst looked like a uniform star. Fix: adds sparkWave 0.10 and sparkSizeJitter 0.35; each spark gets a three-way wave offset, a deterministic size scale from about 0.825 to 1.175, and a matching start distance.

@@ -344,6 +344,7 @@ local function clearLook()
 				if arc.Parent then
 					arc.Transparency = 1
 					arc.CFrame = PARK
+					arc.Size = Vector3.new(CONFIG.slashLength, CONFIG.slashThickness, CONFIG.slashDepth)
 				end
 			end
 		end
@@ -464,7 +465,8 @@ local function slash(at: Vector3, colour: Color3)
 		local radial = Vector3.new(math.sin(theta), math.cos(theta), 0)
 		local taper = math.clamp(finiteNumber(CONFIG.slashTaper, 0.55), 0, 0.9)
 		local thin = thickness * (1 - taper * (1 - t))
-		arc.Size = Vector3.new(length, thin, CONFIG.slashDepth)
+		local scaleFrom = math.clamp(finiteNumber(CONFIG.slashScaleFrom, 1.12), 1, 1.4)
+		arc.Size = Vector3.new(length * scaleFrom, thin * scaleFrom, CONFIG.slashDepth * scaleFrom)
 		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
 		arc.Color = safeColour
 		local segmentMix = 0.45 + 0.55 * math.abs(t - 0.5) * 2
@@ -478,8 +480,10 @@ local function slash(at: Vector3, colour: Color3)
 			if slot.token ~= token then
 				return
 			end
+			local baseSize = Vector3.new(length, thin, CONFIG.slashDepth)
 			local tween = TweenService:Create(arc, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 				Transparency = 1,
+				Size = baseSize,
 			})
 			table.insert(slot.tweens, tween)
 			tween:Play()
@@ -496,6 +500,7 @@ local function slash(at: Vector3, colour: Color3)
 				if arc.Parent then
 					arc.Transparency = 1
 					arc.CFrame = PARK
+					arc.Size = Vector3.new(CONFIG.slashLength, CONFIG.slashThickness, CONFIG.slashDepth)
 				end
 			end
 		end

@@ -99,6 +99,7 @@ PickaxeJuice.CONFIG = {
 	slashHotMix = 0.45,
 	slashStagger = 0.012,
 	slashTailAlpha = 0.38,
+	slashScaleFrom = 1.12,
 	sparkHotMix = 0.55,
 	sparkSpinDeg = 95,
 	sparkWave = 0.10,
