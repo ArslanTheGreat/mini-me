@@ -136,3 +136,26 @@
 - Fix: Call clearLook in releaseTool before clearing state.tool so active slash and spark tweens cancel and reset, keeping the pass 7 round 19 bar cleanup pins.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round19.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 20: Pass 8 close-out
+
+- Fault: Pass 8 had no single feel summary, no closed proof doc or ledger rows, and no final parity and scope guard.
+- Fix: Set FEEL_PASS 8 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 8 ready prints, update the pass 2, pass 3, pass 4, pass 5, pass 6 and pass 7 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round20.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
+
+## Close-out
+
+- Set FEEL_PASS 8 in PickaxeCarry and PickaxeJuice; feelSummary now reports pass 8 and both carry and juice pass 8 ready prints are in place.
+- Updated the pass 2, pass 3, pass 4, pass 5, pass 6 and pass 7 round 20 pins for FEEL_PASS 8, the pass 8 ready prints and the pass 8 summary text.
+- Scope kept: SAVE-LOCK.md and Boofy 13 read-only files untouched; NPC, world/HUD/map and floating card lanes untouched; no save and no publish. Outside-lane world/map failures were not touched.
+- Map copies projects/hidden-gems/Client/PickaxeCarry.luau, projects/hidden-gems/Shared/PickaxeJuice.luau and projects/hidden-gems/Client/PickaxeJuiceClient.luau match BETA byte for byte.
+
+## Studio Play checklist (owed on TahaLaptop)
+
+- [ ] Sprint and walk stops, starts and moves: run stop (R1), sprint head (R2), strafe run lean (R3), turn run sway (R4), walk lean/stop and walking bob read smooth.
+- [ ] Landings and air: landing head dip (R5), air rise head (R6), air walk cut (R7) and landing strafe sway (R8) read clean.
+- [ ] Swing down, left, right: return timing for drop (R9), lean (R10) and lift (R11) differ by stage; return hold cuts with backpedal (R12).
+- [ ] Three-hit streak: slash core (R13), impact scale (R14), spark wave (R15), slash tilt (R16) and impact bar height (R17) build with the streak.
+- [ ] Unequip and respawn: detach clears every pickaxe tool (R18); unequip calls clearLook to cancel slash and spark tweens (R19).
+- [ ] Confirm the locked contract in Play: three hits per click, three-swing pattern, bare hand nothing, no trail/aura/flash on the tool.

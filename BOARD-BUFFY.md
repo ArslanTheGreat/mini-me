@@ -13634,5 +13634,5 @@ Pickaxe feel pass 7 round 20/20: Pass 7 close-out. Set FEEL_PASS 7 in PickaxeCar
 <!-- pickaxe-feel-pass7:end -->
 
 <!-- pickaxe-feel-pass8:start -->
-Pickaxe feel pass 8 round 19/20: Unequip slash cleanup. Call clearLook in releaseTool before clearing state.tool so active slash and spark tweens cancel and reset, keeping the pass 7 round 19 bar cleanup pins. Focused test test_pickaxe_feel_pass8_round19.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 8 round 20/20: Pass 8 close-out. Set FEEL_PASS 8 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 8 ready prints, update the pass 2, pass 3, pass 4, pass 5, pass 6 and pass 7 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist. Focused test test_pickaxe_feel_pass8_round20.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass8:end -->
