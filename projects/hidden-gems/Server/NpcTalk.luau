@@ -62,6 +62,15 @@ local function clipLine(value: any): string
 			line = cut .. "."
 		end
 	end
+	if #line <= NpcTalk.MAX_LINE then
+		local tail = string.gsub(line, "[,;:]+$", "")
+		if tail ~= line then
+			line = tail
+			if not string.match(line, "[%.%!%?]$") then
+				line = line .. "."
+			end
+		end
+	end
 	return line
 end
 
