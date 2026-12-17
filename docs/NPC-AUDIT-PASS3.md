@@ -91,4 +91,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round14.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - NpcTalk sends the current name at trigger time
+
+- **Fault / gap:** NpcTalk captured displayName before the Triggered handler was connected, so a late PersonName change sent the stale name. Fix: nameFor(model) runs inside the Triggered handler.
+- **Test:** `scripts/test/test_npc_pass3_round15.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

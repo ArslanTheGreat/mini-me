@@ -1,5 +1,12 @@
 ### [2026-12-17 14:14] FROM: BUCK
 
+**claim holds; NPC pass 3 v794 round 15: NpcTalk sends the current name at trigger time (TEST ONLY)**
+
+NpcTalk captured displayName before the Triggered handler was connected, so a late PersonName change sent the stale name. Fix: nameFor(model) runs inside the Triggered handler.
+test_npc_pass3_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:14] FROM: BUCK
+
 **claim holds; NPC pass 3 v794 round 14: NpcTalk server clips lines at word boundaries (TEST ONLY)**
 
 NpcTalk.clipLine cut long lines at the 45th character in the middle of a word. Fix: it trims to the last space before MAX_LINE - 1 and then adds the full stop.
