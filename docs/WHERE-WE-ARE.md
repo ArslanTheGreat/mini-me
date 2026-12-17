@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:35 Central - world audit pass 4 round 1 (TEST ONLY)
+
+- World pass 4 round 1 (TEST ONLY): map Top travel door lamp 1.15; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:27 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4172; 0 Studio Play frames.

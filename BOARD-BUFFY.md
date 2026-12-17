@@ -1,3 +1,9 @@
+### [2026-12-17 14:35] FROM: BUCK
+
+**claim holds; world pass 4 round 1: Map Top travel door lamp lowered below glare (TEST ONLY)**
+
+Lowered map-only Server/Top/HG_TravelDoors.luau door lamp Brightness 1.4 to 1.15, keeping Range 20, gem colour, gem collision flags and prompt contract. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:28] FROM: BUCK
 
 **claim holds; card pass 5 round 16: collection scroll height floor (TEST ONLY)**
