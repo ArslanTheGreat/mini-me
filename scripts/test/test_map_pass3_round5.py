@@ -21,7 +21,7 @@ class MapPass3Round5(unittest.TestCase):
         self.raw = CARDS.read_text(encoding="utf-8")
         self.code = strip_comments(self.raw)
         self.layout = self.code[self.code.index("local function layoutFilters()"):
-                                self.code.index("layoutFilters()\n\ntask.spawn")]
+                                self.code.index("local boundCamera = nil")]
 
     def test_filters_fit_the_320_px_bag_cards_page(self) -> None:
         # Seven filters: ALL plus six families. The old 84 px single row overran 296 px.
@@ -83,7 +83,7 @@ class MapPass3Round5(unittest.TestCase):
     def test_filters_relayout_on_open_and_viewport_resize(self) -> None:
         self.assertIn("local scrollY = 52 + barH + 4", self.layout)
         self.assertIn("scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)", self.layout)
-        self.assertIn("scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 1, -(scrollY + 60))", self.layout)
+        self.assertIn("scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, scrollH)", self.layout)
         toggle = self.code[self.code.index("local function togglePage(on)"):
                            self.code.index("local function togglePage(on)") + 220]
         self.assertIn("layoutFilters()", toggle)

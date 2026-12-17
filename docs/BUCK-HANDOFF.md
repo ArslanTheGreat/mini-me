@@ -1,3 +1,83 @@
+## Update 2026-12-17 15:49 Central (Thursday) (BUCK) - world audit pass 6 round 20 (TEST ONLY)
+
+- Guarded travel door prompt Enabled by real destination in shared and Top scripts.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:49 Central (Thursday) (BUCK) - world audit pass 6 round 19 (TEST ONLY)
+
+- Added Save.bindShutdown call to BETA VillageCavern start.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:49 Central (Thursday) (BUCK) - world audit pass 6 round 18 (TEST ONLY)
+
+- Synced second seam CastShadow transparency rule into BETA VillageCavern.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:49 Central (Thursday) (BUCK) - world audit pass 6 round 17 (TEST ONLY)
+
+- Fixed BETA Guidance.canAccept nil state guard.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:47 Central (Thursday) (BUCK) - world audit pass 6 round 16 (TEST ONLY)
+
+- Synced ServerGuard farAway good spawn reference into BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:47 Central (Thursday) (BUCK) - world audit pass 6 round 15 (TEST ONLY)
+
+- Synced FallSave stuck rescue checked safe ground into BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:47 Central (Thursday) (BUCK) - world audit pass 6 round 14 (TEST ONLY)
+
+- Synced FallSave deep gate guard into BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:47 Central (Thursday) (BUCK) - world audit pass 6 round 13 (TEST ONLY)
+
+- Added idempotent started guard to BETA Guidance.start.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:46 Central (Thursday) (BUCK) - world audit pass 6 round 12 (TEST ONLY)
+
+- Synced BETA Guidance seamBroke/creatureDown changed stash.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:46 Central (Thursday) (BUCK) - world audit pass 6 round 11 (TEST ONLY)
+
+- Synced BETA Guidance boardPad and buildGivers gating from map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:46 Central (Thursday) (BUCK) - world audit pass 6 round 10 (TEST ONLY)
+
+- Fixed BETA Guidance prompt distance to 9.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:46 Central (Thursday) (BUCK) - world audit pass 6 round 9 (TEST ONLY)
+
+- Fixed BETA Guidance pick line price wording.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:45 Central (Thursday) (BUCK) - world audit pass 6 round 8 (TEST ONLY)
+
+- Fixed quest post x to spawnX in BETA VillageCavern.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:45 Central (Thursday) (BUCK) - world audit pass 6 round 7 (TEST ONLY)
+
+- Kept seam Cut faces matte Slate in BETA VillageCavern.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:45 Central (Thursday) (BUCK) - world audit pass 6 round 6 (TEST ONLY)
+
+- Started MoodLight in BETA VillageCavern after RusticLook.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:45 Central (Thursday) (BUCK) - world audit pass 6 round 5 (TEST ONLY)
+
+- Started Landing rules in BETA VillageCavern like the map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:43 Central (Thursday) (BUCK) - card pass 9 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files, card tests, card docs and feed edited.

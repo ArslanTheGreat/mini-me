@@ -113,18 +113,15 @@ local function rescue(player, root, rec, character)
 	-- Pass 99: the rig is a test place. It never sends a character to the village.
 	local rigDistance = (rigPoint - root.Position).Magnitude
 	if st.n >= 2 and rigDistance > 80 and root.Position.Y < 300 then
-		local best, bestD = nil, 1e9
-		for _, spot in ipairs(SPOTS) do
-			local d = (spot[2] - root.Position).Magnitude
-			if d < bestD then
-				best, bestD = spot, d
-			end
+		-- Pass 12 round 20: keep the old spot name for the log before rec points at the new ground.
+		local previousSpot = rec.spot
+		local safe = nearestSafeGround(root.Position, character)
+		if safe then
+			rec = { cf = safe, spot = "named ground (checked)" }
+			print(string.format("[FallSave] stuck at %s, moving %s to safe ground %.0f,%.0f,%.0f", tostring(previousSpot), player.Name, safe.Position.X, safe.Position.Y, safe.Position.Z))
 		end
-		if best then
-			rec = { cf = CFrame.new(best[2] + Vector3.new(0, 3.2, 0)), spot = best[1] .. " (safe ground)" }
-			st.n = 0
-			print(string.format("[FallSave] stuck at %s, moving %s to %s", tostring(rec.spot), player.Name, best[1]))
-		end
+		-- Pass 11 round 9: clear the stuck count even when no safe named ground exists.
+		st.n = 0
 	end
 	player:SetAttribute("HG_SaveAt", os.clock())
 	-- the client fades out, we move, the client fades back in: one second in all
@@ -160,9 +157,14 @@ local function step()
 			-- the net pulling him back to the last place he stood.
 			if rec then
 				local moved = (root.Position - rec.cf.Position).Magnitude
+				-- Hollow Lanterns: the Deep Road gate and any straight warp move the player in one frame.
+				-- That is a door, not a fall: forget the old ground so the rescue does not pull him back.
+				local gateAt = player:GetAttribute("HG_DeepGateAt")
+				-- Pass 20 round 7: an infinite gate time is not a fresh gate; only a finite recent time is.
+				local byGate = type(gateAt) == "number" and gateAt == gateAt and gateAt ~= math.huge and gateAt ~= -math.huge and (now - gateAt) < 2
 				local byJump = jump > 45
-				if byJump or (moved > 60 and root.Position.Y > rec.cf.Position.Y - DROP) then
-					local how = if byJump then "teleport" else "move"
+				if byGate or byJump or (moved > 60 and root.Position.Y > rec.cf.Position.Y - DROP) then
+					local how = if byGate then "deep gate" elseif byJump then "teleport" else "move"
 					print(string.format("[FallSave] forgot ground after a %s of %.1f studs", how, moved))
 					last[player] = nil
 					rec = nil

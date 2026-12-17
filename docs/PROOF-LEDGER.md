@@ -1513,10 +1513,6 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 5 v794 | 18 | Fault: People.build stored whitespace-only and padded lines in PersonLine, so talk lists started with blank pieces. Fix: trimmed skips blank lines and trims each kept line. | fc8554c4 | TEST ONLY |
 | npc pass 5 v794 | 19 | Fault: People.build copied cfg.name into humanoid.DisplayName without trimming, so padded or blank names showed raw spaces. Fix: shownName trims cfg.name and falls back to id. | b3c26b41 | TEST ONLY |
 | npc pass 5 v794 | 20 | Fault: People.build kept padding spaces in PersonName and PersonRole attributes. Fix: trimmed nameText and roleText values feed the attributes with the old fallbacks. | c987b71a | TEST ONLY |
-| world pass 6 | 1 | Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. | 673f6a3b | TEST ONLY |
-| world pass 6 | 2 | Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. | 1867e54f | TEST ONLY |
-| world pass 6 | 3 | Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. | fb643b09 | TEST ONLY |
-| world pass 6 | 4 | Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. | pending | TEST ONLY |
 | card pass 3 | 1 | Fault/gap: billboard redraw signature covered met/bond only. Fix: include name, rarity, zoneName and artId in refreshCardArt signature; one draw path kept. No Boofy read-only file touched. | 02a2a29e | TEST ONLY |
 | card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | e7ffc7ba | TEST ONLY |
 | card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | 6bc92853 | TEST ONLY |

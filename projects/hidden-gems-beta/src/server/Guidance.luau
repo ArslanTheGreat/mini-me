@@ -50,7 +50,7 @@ local STEPS = {
 	{
 		key = "buy_pick",
 		title = "BUY THE STONE PICKAXE",
-		line = "Buy the Stone Pickaxe in SHOP.",
+		line = "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 Glimmer.",
 		goal = 1,
 		reward = 25,
 		beam = "",
@@ -551,7 +551,10 @@ local function publish(player: Player)
 end
 
 local function canAccept(player: Player): boolean
-	local s = record(player)
+	local s = state[player]
+	if not s then
+		return false
+	end
 	local step = STEPS[s.step]
 	if step == nil then
 		return false
@@ -749,17 +752,23 @@ function Guidance.seamBroke(player: Player, tier: string)
 	local index, task = 1, DAILY[1]
 	local slot = s.daily[index]
 	local win = math.floor(now() / task.period)
+	local changed = false
 	if slot.win ~= win then
 		slot.win = win
 		slot.have = 0
 		slot.paid = false
+		changed = true
 	end
 	if s.step > #STEPS then
 		slot.have += 1
+		changed = true
 	end
 	local step = STEPS[s.step]
 	if step and step.key == "five_seams" then
 		s.stepBreaks = (s.stepBreaks or 0) + 1
+		changed = true
+	end
+	if changed then
 		stash(player, s, true)
 	end
 	advance(player)
@@ -797,13 +806,19 @@ function Guidance.creatureDown(player: Player)
 	local task = DAILY[2]
 	local slot = s.daily[2]
 	local win = math.floor(now() / task.period)
+	local changed = false
 	if slot.win ~= win then
 		slot.win = win
 		slot.have = 0
 		slot.paid = false
+		changed = true
 	end
 	if s.step > #STEPS then
 		slot.have += 1
+		changed = true
+	end
+	if changed then
+		stash(player, s, true)
 	end
 	publish(player)
 end
@@ -935,7 +950,7 @@ local function attach(inst: Instance?, label: string)
 		prompt.ObjectText = label
 		prompt.HoldDuration = 0
 		prompt.RequiresLineOfSight = false
-		prompt.MaxActivationDistance = 20
+		prompt.MaxActivationDistance = 9
 		prompt.KeyboardKeyCode = Enum.KeyCode.G
 		prompt.Enabled = false
 		if not wired[prompt] then
@@ -952,7 +967,7 @@ local function attach(inst: Instance?, label: string)
 	prompt.ActionText = "Accept quest"
 	prompt.ObjectText = label
 	prompt.HoldDuration = 0
-	prompt.MaxActivationDistance = 20
+	prompt.MaxActivationDistance = 9
 	prompt.RequiresLineOfSight = false
 	prompt.KeyboardKeyCode = Enum.KeyCode.G
 	prompt.Enabled = false
@@ -984,6 +999,9 @@ local function bodyOf(model: Instance?): Instance?
 end
 
 local function boardPad(board: Instance?, post: Instance?): Instance?
+	if not (board and board:IsA("BasePart")) then
+		return nil
+	end
 	local y = 3.0
 	if post and post:IsA("BasePart") then
 		y = post.Position.Y - post.Size.Y / 2 + 0.6
@@ -1001,11 +1019,7 @@ local function boardPad(board: Instance?, post: Instance?): Instance?
 	pad.CanTouch = false
 	pad.Color = Color3.fromRGB(228, 178, 106)
 	pad.Material = Enum.Material.WoodPlanks
-	if board and board:IsA("BasePart") then
-		pad.Position = Vector3.new(board.Position.X, y, board.Position.Z + 4.4)
-	else
-		pad.Position = Vector3.new(SPAWN.X, y, SPAWN.Z - 1)
-	end
+	pad.Position = Vector3.new(board.Position.X, y, board.Position.Z + 4.4)
 	pad.Parent = workspace
 	return pad
 end
@@ -1022,11 +1036,12 @@ local function buildGivers()
 	local marlow = folk and folk:FindFirstChild("Person_shopkeeper")
 	local sedge = folk and folk:FindFirstChild("Person_well_keeper")
 	local bram = folk and folk:FindFirstChild("Person_smith")
+	local boardReady = board ~= nil and board:IsA("BasePart")
+	local allHere = boardReady and marlow ~= nil and sedge ~= nil and bram ~= nil
+	local boardHost = bodyOf(board) or bodyOf(post) or boardPad(board, post)
 	local count = 0
 	for _, spec in ipairs({
-		{ bodyOf(board), "Quest board" },
-		{ bodyOf(post), "Quest board" },
-		{ boardPad(board, post), "Quest board" },
+		{ boardHost, "Quest board" },
 		{ bodyOf(marlow), "Villager" },
 		{ bodyOf(sedge), "Villager" },
 		{ bodyOf(bram), "Villager" },
@@ -1035,7 +1050,7 @@ local function buildGivers()
 			count += 1
 		end
 	end
-	builtGivers = count > 0
+	builtGivers = allHere and count > 0
 	print(string.format("[Guide] %d quest givers ready", count))
 end
 
@@ -1096,7 +1111,13 @@ function Guidance.report(player: Player?): string
 	return table.concat(bits, "\n")
 end
 
+local started = false
+
 function Guidance.start()
+	if started then
+		return
+	end
+	started = true
 	Players.PlayerAdded:Connect(function(player)
 		record(player)
 		publish(player)

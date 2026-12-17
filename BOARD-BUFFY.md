@@ -1,3 +1,105 @@
+### [2026-12-17 15:49] FROM: BUCK
+
+**claim holds; world pass 6 round 20: Travel prompt enable guard fixed (TEST ONLY)**
+
+Shared TravelDoors and map Top doors enable prompts only for real other-place destinations; test_world_pass6_round20 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:49] FROM: BUCK
+
+**claim holds; world pass 6 round 19: VillageCavern shutdown bind fixed (TEST ONLY)**
+
+BETA VillageCavern calls Save.bindShutdown before Landing; test_world_pass6_round19 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:49] FROM: BUCK
+
+**claim holds; world pass 6 round 18: VillageCavern shadow rule fixed (TEST ONLY)**
+
+BETA second seam cut uses map transparent CastShadow rule; test_world_pass6_round18 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:49] FROM: BUCK
+
+**claim holds; world pass 6 round 17: Guidance canAccept guard fixed (TEST ONLY)**
+
+BETA Guidance.canAccept uses state[player] nil guard; test_world_pass6_round17 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:47] FROM: BUCK
+
+**claim holds; world pass 6 round 16: ServerGuard far spawn ref fixed (TEST ONLY)**
+
+BETA ServerGuard farAway measures from good.Position with VILLAGE_SPAWN fallback; test_world_pass6_round16 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:47] FROM: BUCK
+
+**claim holds; world pass 6 round 15: FallSave stuck rescue fixed (TEST ONLY)**
+
+BETA FallSave stuck rescue uses nearestSafeGround and clears st.n; test_world_pass6_round15 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:47] FROM: BUCK
+
+**claim holds; world pass 6 round 14: FallSave deep gate guard fixed (TEST ONLY)**
+
+BETA FallSave checks finite HG_DeepGateAt and forgets ground after gate; test_world_pass6_round14 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:47] FROM: BUCK
+
+**claim holds; world pass 6 round 13: Guidance start guard fixed (TEST ONLY)**
+
+BETA Guidance.start has idempotent started guard; test_world_pass6_round13 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:46] FROM: BUCK
+
+**claim holds; world pass 6 round 12: Guidance seam/creature stash fixed (TEST ONLY)**
+
+BETA Guidance seamBroke/creatureDown stash changed state; test_world_pass6_round12 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:46] FROM: BUCK
+
+**claim holds; world pass 6 round 11: Guidance board pad/givers fixed (TEST ONLY)**
+
+BETA Guidance boardPad and buildGivers match map gating; test_world_pass6_round11 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:46] FROM: BUCK
+
+**claim holds; world pass 6 round 10: Guidance prompt distance fixed (TEST ONLY)**
+
+BETA Guidance prompts use MaxActivationDistance 9; test_world_pass6_round10 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:46] FROM: BUCK
+
+**claim holds; world pass 6 round 9: Guidance pick price fixed (TEST ONLY)**
+
+BETA Guidance pick step shows price; test_world_pass6_round9 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:45] FROM: BUCK
+
+**claim holds; world pass 6 round 8: BETA quest post x fixed (TEST ONLY)**
+
+BETA quest post uses spawnX like map; test_world_pass6_round8 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:45] FROM: BUCK
+
+**claim holds; world pass 6 round 7: BETA seam matte loop fixed (TEST ONLY)**
+
+BETA seam Cut faces kept matte Slate with FaceTint; test_world_pass6_round7 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:45] FROM: BUCK
+
+**claim holds; world pass 6 round 6: BETA MoodLight start fixed (TEST ONLY)**
+
+BETA VillageCavern starts MoodLight after RusticLook; test_world_pass6_round6 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:45] FROM: BUCK
+
+**claim holds; world pass 6 round 5: BETA Landing start fixed (TEST ONLY)**
+
+BETA VillageCavern starts Landing for current and joining players; test_world_pass6_round5 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:39] FROM: BUCK
+
+**claim holds; world pass 6 round 4: DayCycle copy realigned (TEST ONLY)**
+
+Synced the map DayCycle copy from BETA with dimmer noon row b 1.12 exposure 0.00.
+
 ### [2026-12-17 15:43] FROM: BUCK
 
 **claim holds; card pass 9 closed on the repo side (TEST ONLY)**
