@@ -99,6 +99,7 @@ PickaxeCarry.BACK_START_BLEND = 0.10
 PickaxeCarry.PIVOT_RECOVER = 0.16
 PickaxeCarry.AIR_FALL = 0.025
 PickaxeCarry.IDLE_MOVE_CUT = 0.6
+PickaxeCarry.TELEPORT_DIST = 60
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -373,6 +374,12 @@ local function motionNow(st, step)
 		local dx = pos.X - st.lastTorsoPos.X
 		local dz = pos.Z - st.lastTorsoPos.Z
 		local dy = pos.Y - st.lastTorsoPos.Y
+		local teleportDist = tonumber(PickaxeCarry.TELEPORT_DIST) or 60
+		if not isFiniteNumber(teleportDist) or teleportDist <= 0 then
+			teleportDist = 60
+		end
+		local jumpDist = math.sqrt(dx * dx + dy * dy + dz * dz)
+		if isFiniteNumber(jumpDist) and jumpDist <= teleportDist then
 		local planar = math.sqrt(dx * dx + dz * dz) / stepClamped
 		if isFiniteNumber(planar) then
 			speed = planar
@@ -411,6 +418,7 @@ local function motionNow(st, step)
 				end
 			end
 		end
+	end
 	end
 	if pos then
 		st.lastTorsoPos = pos
