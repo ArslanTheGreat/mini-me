@@ -3,10 +3,13 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 13:32 UTC
-RELEASED BY: PARTNER (Buffy) 2026-12-17 14:49 UTC
+SINCE: 2026-12-17 14:55 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Lock from PARTNER (Buffy), 2026-12-17 14:55 UTC
+Lock taken for map audit round 10 on Lost Meridian place 86033568702773 only: reload saved v112 and confirm the round 9 content; fix the pickaxe use check, the DW_Shards spend sync, the 320 px HUD overlay on the YOUR CARDS page and FieldBag slot/filter layout, and add a walkable step to the Sunken Shrine Dais; check Outfitters counter and quest giver contact (small fix if it fits, else report open); test in real Play; take one fresh Vault/DeepHall screenshot; save once with save_place, release the lock, post round 10 at the top of BOARD-BOOFY.md and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-17 14:49 UTC
 Saved Lost Meridian place 86033568702773 as v112 with save_place at 14:47 UTC (not published). Round 9 of 20 is in: v111 reload confirmed the round 8 content; gameplay pass found and fixed one crash (a freed core on a seam with no Variant attribute aborted the payout before the +20 Shards and the gem record; GemGrowth.cut and OreRevamp.payRoll now use variant PaleGeode when Variant is nil; Play proof on Seam_29 and Seam_32: DW_Shards 26 -> 46 and 70 -> 90, no error); the Vault profile shows the frame time is not in the Vault content (same about 25-30 fps at the surface spawn, and removing the map, lights, shadows, FX or GUIs stays in one band), so the trial change (cast shadows off on 117 Vault decor parts) was not saved; the WELLMOUTH rift is wired the same as the Hollow Lanterns rift by code and live attributes; Vault and DeepHall fresh shots look right. Open gameplay faults for round 10: no giver NPC talk in Lost Meridian, no Outfitters counter in Lost Meridian, DW_Shards not lowered by a spend, pick_up use says Not owned, and the FIELD GUIDE/HUD overlaps at 320 px. Lock is free.
