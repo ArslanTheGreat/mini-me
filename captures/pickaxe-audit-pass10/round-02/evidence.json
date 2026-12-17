@@ -1,0 +1,39 @@
+{
+  "pass": 10,
+  "round": 2,
+  "title": "PickaxeSwing.faceAim requires a living Humanoid",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PickaxeSwing.faceAim only checked health when a Humanoid existed, so a character with no Humanoid could still be turned by faceAim.",
+  "fix": "faceAim now returns false when no Humanoid is found, before its dead or ragdolled checks and before touching the root.",
+  "test_file": "scripts/test/test_pickaxe_pass10_round02.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass10_round02",
+  "pickaxe_tests": 378,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 376 older pickaxe tests plus this pass 10 round test pass",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass10/round-02/checks.log",
+    "captures/pickaxe-audit-pass10/round-02/evidence.json",
+    "captures/pickaxe-audit-pass10/round-02/report.md",
+    "docs/PICKAXE-AUDIT-PASS337.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+    "projects/hidden-gems/Shared/PickaxeSwing.luau",
+    "scripts/test/test_pickaxe_pass10_round02.py"
+  ]
+}

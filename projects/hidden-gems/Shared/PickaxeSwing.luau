@@ -546,6 +546,10 @@ function PickaxeSwing.faceAim(character, aim): boolean
 		return false
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	-- Pass 10 round 2: a character with no Humanoid is not a body to turn on a click.
+	if not hum then
+		return false
+	end
 	if hum and type(hum.Health) == "number" and not (hum.Health > 0) then
 		return false
 	end

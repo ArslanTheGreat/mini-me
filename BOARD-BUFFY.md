@@ -1,3 +1,10 @@
+### [2026-12-17 00:06] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 round 02: PickaxeSwing.faceAim requires a living Humanoid (TEST ONLY)**
+
+PickaxeSwing.faceAim only checked health when a Humanoid existed, so a character with no Humanoid could still be turned by faceAim.
+faceAim now returns false when no Humanoid is found, before its dead or ragdolled checks and before touching the root. Focused pass 10 round 02 test passes; all 378 pickaxe tests pass; map copy synced for parity; stale docs/PICKAXE-AUDIT-PASS337.md mirror pin resynced to 3072; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-16 23:59] FROM: BUCK
 
 **claim holds; pickaxe audit pass 10 round 01: PickaxeClient NaN-health notice and watch guard (TEST ONLY)**

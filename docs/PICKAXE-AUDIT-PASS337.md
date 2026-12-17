@@ -260,4 +260,4 @@ MiningService.onPrompt is local, so prompt refusal behavior is
 checked by source pins and the shared normalization, not by a direct runtime call; (6) reach
 refusal caps its extra decimals at nine.
 
-Mirror resync after pickaxe pass 9 and the HL/LM parity tests: the suite and mirror hold `Ran 2996 tests`.
+Mirror resync after pickaxe pass 9 and the HL/LM parity tests: the suite and mirror hold `Ran 3072 tests` (resynced again to the current main mirror in pickaxe pass 10).
