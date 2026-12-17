@@ -703,8 +703,9 @@ local function startRemotes()
 		local handPart = ch and (ch:FindFirstChild("Right Arm") or ch:FindFirstChild("HumanoidRootPart"))
 		local spot = handPart and (handPart :: BasePart).Position or Vector3.new()
 		local took = false
-		for _, i in ipairs(hits) do
-			hitCreature(i, SWING_DAMAGE, player, "swing")
+		-- Pass 5 round 6: hit from the end so a kill that removes a creature cannot shift the next index.
+		for idx = #hits, 1, -1 do
+			hitCreature(hits[idx], SWING_DAMAGE, player, "swing")
 			took = true
 		end
 		if took then

@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 06
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round06.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round06  # before fix
+F
+======================================================================
+FAIL: test_swing_hits_reverse_order (scripts.test.test_pickaxe_pass5_round06.PickaxePass5Round06Test.test_swing_hits_reverse_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round06.py", line 18, in test_swing_hits_reverse_order
+    self.assertIn("for idx = #hits, 1, -1 do", fn)
+AssertionError: 'for idx = #hits, 1, -1 do' not found in 'local hits = swingReach(player, dir)\n\t\tlocal ch = player.Character\n\t\tlocal handPart = ch and (ch:FindFirstChild("Right Arm") or ch:FindFirstChild("HumanoidRootPart"))\n\t\tlocal spot = handPart and (handPart :: BasePart).Position or Vector3.new()\n\t\tlocal took = false\n\t\tfor _, i in ipairs(hits) do\n\t\t\thitCreature(i, SWING_DAMAGE, player, "swing")\n\t\t\ttook = true\n\t\tend\n\t\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round06 scripts.test.test_pickaxe_pass2_round11 scripts.test.test_pickaxe_pass4_round04  # after fix
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+EXIT=0
