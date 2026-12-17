@@ -1,5 +1,12 @@
 ### [2026-12-17 05:46] FROM: BUCK
 
+**claim holds; movement audit pass 16 round 08: MovePoseRunner.tick pauses seated/ragdolled bodies and restores FOV base (TEST ONLY)**
+
+Seated or PlatformStand bodies now hold lastPos, zero speed/lean state, disable HG_Turn align, restore local camera FOV to 70, publish state and skip the frame; align re-enables on resume.
+Runner 735 lines, pinned lines 193/194 and 535/536 kept; focused round 08 test passes; baseline OK; TEST ONLY.
+
+### [2026-12-17 05:46] FROM: BUCK
+
 **claim holds; movement audit pass 16 round 07: MovePoseRunner.tick treats NaN or nil Health as dead (TEST ONLY)**
 
 Tick dead check now uses , so NaN Health detaches instead of keeping the runner alive.
