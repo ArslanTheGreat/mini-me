@@ -20,3 +20,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** hold W toward a climbable wall, then keep holding W past it or turn away without changing stick direction; the climb prompt stops and no climb or wall run starts from the old wall after 0.1 s.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 03 - MovePoseRunner trackFor uses LocomotionSet.LOOPED so the jump clip plays once (fix)
+**Roasted:** trackFor set built.Looped = true for every clip and ignored LocomotionSet.LOOPED, where jump is false. The jump clip looped instead of playing once through takeoff and air.
+**Fixed:** trackFor now sets built.Looped from LocomotionSet.LOOPED[state] == true. Idle, walk, run and fall still loop; jump plays once. The runner stays 735 lines with pins 193/194 and 535/536.
+**Verified:** TEST ONLY. Round 03 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** jump once; the jump clip plays through once and does not restart while still in the air; idle, walk, run and fall still loop.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

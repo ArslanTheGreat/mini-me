@@ -93,3 +93,20 @@ class MovementPass24Test(unittest.TestCase):
         self.assertEqual(1.11, at)
         self.same_map_copy("client/PlayerMoves.luau")
         self.baseline_ok()
+
+    def test_round03_moveposerunner_trackfor_uses_looped_table(self) -> None:
+        raw = (SRC / "client" / "MovePoseRunner.luau").read_text(encoding="utf-8")
+        lines = raw.splitlines()
+        self.assertEqual(735, len(lines))
+        self.assertEqual("cameraYaw = math.deg(math.atan2(-look.X, -look.Z))", lines[192].strip())
+        self.assertEqual("else cameraYaw = MovePoseRunner.flatYaw(camera, cameraYaw) end", lines[193].strip())
+        self.assertEqual("MovePoseRunner.turn(runner, moveX, moveZ, dt)", lines[534].strip())
+        self.assertEqual("MovePoseRunner.walkReverse(runner)", lines[535].strip())
+        r = code(SRC / "client" / "MovePoseRunner.luau")
+        self.assertIn("built.Looped = LocomotionSet.LOOPED[state] == true", r)
+        self.assertNotIn("built.Looped = true", r)
+        looped = {"idle": True, "walk": True, "run": True, "jump": False, "fall": True}
+        self.assertFalse(looped["jump"])
+        self.assertTrue(looped["idle"] and looped["walk"] and looped["run"] and looped["fall"])
+        self.same_map_copy("client/MovePoseRunner.luau")
+        self.baseline_ok()

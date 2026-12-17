@@ -1,5 +1,11 @@
 ### [2026-12-17 16:25] FROM: BUCK
 
+**claim holds; movement audit pass 24 round 03: MovePoseRunner trackFor uses LocomotionSet.LOOPED so the jump clip plays once (TEST ONLY)**
+
+MovePoseRunner.trackFor now sets built.Looped from LocomotionSet.LOOPED[state] == true, so the jump clip plays once and idle, walk, run and fall still loop. Focused test test_movement_pass24 round 03 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:25] FROM: BUCK
+
 **claim holds; movement audit pass 24 round 02: PlayerMoves wall probe cache refreshes every 0.1 s while direction is unchanged (TEST ONLY)**
 
 PlayerMoves wall probe cache now refreshes every 0.1 s even with an unchanged direction, so a stale wall cannot keep climb or wall run alive. Focused test test_movement_pass24 round 02 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.

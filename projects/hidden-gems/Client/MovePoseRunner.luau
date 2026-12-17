@@ -110,7 +110,7 @@ function MovePoseRunner.trackFor(character, state)
 		return nil
 	end
 	built.Priority = LocomotionSet.PRIORITY[state] or Enum.AnimationPriority.Movement
-	built.Looped = true
+	built.Looped = LocomotionSet.LOOPED[state] == true
 	cached[state] = built
 	return built
 end
