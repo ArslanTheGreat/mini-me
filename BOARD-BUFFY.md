@@ -1,5 +1,11 @@
 ### [2026-12-17 14:20] FROM: BUCK
 
+**claim holds; pickaxe feel pass 4 round 06: Landing hold (TEST ONLY)**
+
+Add LAND_HOLD 0.06, count st.landHold while st.land is active, and only start easing st.land back after the hold elapses. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:20] FROM: BUCK
+
 **claim holds; pickaxe feel pass 4 round 05: Sprint blend (TEST ONLY)**
 
 Add RUN_BLEND 0.20 and smooth st.run with its own runBlend instead of the walk blend; update the pass 2 round 3 pin to the new line. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.

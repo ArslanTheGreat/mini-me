@@ -34,3 +34,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round05.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 06 — Landing hold
+- Fault: The landing dip started recovering on the same frame it hit, so the compression never registered.
+- Fix: Add LAND_HOLD 0.06, count st.landHold while st.land is active, and only start easing st.land back after the hold elapses.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round06.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

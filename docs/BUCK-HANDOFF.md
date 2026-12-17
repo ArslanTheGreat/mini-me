@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:20 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 06: Landing hold (TEST ONLY)
+
+- **Round 06:** The landing dip started recovering on the same frame it hit, so the compression never registered. Add LAND_HOLD 0.06, count st.landHold while st.land is active, and only start easing st.land back after the hold elapses. Focused test `scripts/test/test_pickaxe_feel_pass4_round06.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:20 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 05: Sprint blend (TEST ONLY)
 
 - **Round 05:** Sprint ramped on the same fast walk blend, so the carry snapped into the sprint pose. Add RUN_BLEND 0.20 and smooth st.run with its own runBlend instead of the walk blend; update the pass 2 round 3 pin to the new line. Focused test `scripts/test/test_pickaxe_feel_pass4_round05.py` failed first then passed.
