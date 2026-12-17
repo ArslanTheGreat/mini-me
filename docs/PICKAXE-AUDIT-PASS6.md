@@ -73,3 +73,10 @@
 - Fix: Add LEAN_BLEND_STAGE { 1.0, 1.15, 0.9 } and leanBlendFor(stage) clamped to 0.75..1.3, scale leanBlend by stageLean in step, and keep the pass 5 round 11 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round10.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 11: Stage swing lift blend
+
+- Fault: All three swings eased the stage lift in over the same blend, so diagonal lift timing matched.
+- Fix: Add SWING_LIFT_STAGE { 1.0, 0.9, 1.15 } and swingLiftBlendFor(stage) clamped to 0.75..1.3, scale liftBlend by stageLift in step, and keep the pass 5 round 12 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round11.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
