@@ -1,5 +1,12 @@
 ### [2026-12-17 02:01] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 14: PickaxeClip rejects an infinite stage and next-stage value (TEST ONLY)**
+
+normalizeStage and patternTap treated an infinite stage or nextStage as a valid number, so math.floor/math.clamp chose a diagonal swing instead of the straight-down fallback.
+normalizeStage and patternTap now map infinite stages and next-stage values to 1 before clamping. Focused pass 13 round 14 test passes; all 457 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 13: PickaxeClient.bindTool tears down a reused Tool whose ToolId changes away (TEST ONLY)**
 
 bindTool stayed bound by tool instance forever, so a Tool whose ToolId changed away from pickaxe kept stale swing and carry state and never rebound if it became a pickaxe again.

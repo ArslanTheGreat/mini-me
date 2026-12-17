@@ -286,6 +286,10 @@ end
 local function normalizeStage(stage): number
 	-- Pass 8 round 3: NaN is truthy in Luau, so `tonumber(stage) or 1` let it through.
 	local n = tonumber(stage)
+	-- Pass 13 round 14: an infinite stage falls back to straight down, never the far clamped strike.
+	if n == math.huge or n == -math.huge then
+		n = 1
+	end
 	if not n or not (n >= 1) then
 		n = 1
 	end
@@ -364,6 +368,10 @@ function PickaxeClip.patternTap(state)
 	end
 	-- Pass 8 round 4: a corrupted nextStage must not start an invalid stage and crash patternStep.
 	local raw = tonumber(state.nextStage)
+	-- Pass 13 round 14: an infinite next stage falls back to straight down.
+	if raw == math.huge or raw == -math.huge then
+		raw = 1
+	end
 	if not raw or not (raw >= 1) then
 		raw = 1
 	end

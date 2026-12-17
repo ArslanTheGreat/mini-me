@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 13 ROUND 14
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass13_round14.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round14  # before fix
+F
+======================================================================
+FAIL: test_infinite_stage_and_next_stage_fall_back_to_one (scripts.test.test_pickaxe_pass13_round14.PickaxePass13Round14Test.test_infinite_stage_and_next_stage_fall_back_to_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass13_round14.py", line 17, in test_infinite_stage_and_next_stage_fall_back_to_one
+    self.assertIn("if n == math.huge or n == -math.huge then", fn)
+AssertionError: 'if n == math.huge or n == -math.huge then' not found in 'local function normalizeStage(stage): number\n\t\n\tlocal n = tonumber(stage)\n\tif not n or not (n >= 1) then\n\t\tn = 1\n\tend\n\treturn math.clamp(math.floor(n), 1, #PickaxeClip.STRIKES)\nend\n\nfunction PickaxeClip.strike(stage: number)\n\tlocal n = normalizeStage(stage)\n\treturn PickaxeClip.STRIKES[n], n\nend\n\n\nfunction PickaxeClip.nextStage(stage: number)\n\tlocal n = normalizeStage(stage)\n\treturn PickaxeClip.PATTERN_NEXT[n]\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round14  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p13_pickaxe.py 14  # after fix
+----------------------------------------------------------------------
+Ran 457 tests in 0.340s
+
+OK
