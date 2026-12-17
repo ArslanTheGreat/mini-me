@@ -66,3 +66,10 @@
 - Fix: Add DROP_RETURN_STAGE { 1.0, 0.9, 1.1 } and dropReturnFor(stage) clamped to 0.8..1.2, scale dropBlend by it when target is not zero, and keep the pass 7 round 9 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round09.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 10: Stage lean return timing
+
+- Fault: All three swings eased the lean back out at the same rate, so the return lean read flat.
+- Fix: Add LEAN_RETURN_STAGE { 1.0, 0.9, 1.1 } and leanReturnFor(stage) clamped to 0.8..1.2, scale leanBlend by it when target is not zero, and keep the pass 7 round 10 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round10.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
