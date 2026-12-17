@@ -38,3 +38,10 @@
 - Fix: Add BACK_START 0.02 and BACK_START_BLEND 0.10, detect backpedal start in motionNow into decaying st.backStart, lift the carry by it, expose backStart in the pose and HG_PickCarryBackStart, and reset the fields in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round05.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 06: Pivot release recovery
+
+- Fault: Pivot dip reset at the same blend as the dip itself, so turning back out popped the dip away.
+- Fix: Add PIVOT_RECOVER 0.16, use pivotRecover while st.pivot eases down and pivotBlend while it rises, and keep the pose and attributes unchanged.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round06.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
