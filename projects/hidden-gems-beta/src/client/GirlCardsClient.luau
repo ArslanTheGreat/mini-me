@@ -576,7 +576,9 @@ playReveal = function(girlId)
 	end
 	cinemaCard:ClearAllChildren()
 	CardArt.draw(cinemaCard, CardArt.byId[girl.id] or girl, { met = true, bond = 1 })
-	cinemaName.Text = string.upper(girl.name)
+	local revealName = type(girl.name) == "string" and girl.name or ""
+	revealName = string.gsub(revealName, "%c+", " ")
+	cinemaName.Text = string.upper(revealName)
 	cinema.Visible = true
 	cinema.BackgroundTransparency = 0.85
 	cinemaCard.Size = UDim2.new(0, CINEMA_START_W, 0, CINEMA_START_W * CardArt.H / CardArt.W)
