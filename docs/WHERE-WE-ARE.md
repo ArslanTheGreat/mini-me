@@ -1,3 +1,8 @@
+## Update 2026-12-17 16:47 Central - world pass 6 close-out (TEST ONLY)
+
+- World pass 6 closed at 20 of 20; R6 strict spawn/cut types and no MoodLight require in v794, R10 prompt distance 9 plus deep-cave limit, R20 direct travel prompt guard; Studio Play checklist owed on TahaLaptop.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 16:33 CST (Thursday) (BUCK) - Movement audit pass 24 full-suite close-out (TEST ONLY)
 
 - **Done:** 20 fresh pass 24 movement rounds on `projects/hidden-gems-beta` closed on the repo side; every round test failed first, then passed after the fix. Map copies synced; R6/C0 only, never `Right Shoulder.Transform`, no R15; gait R3 untouched; Boofy 13 read-only files untouched.

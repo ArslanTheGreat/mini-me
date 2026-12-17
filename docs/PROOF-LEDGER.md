@@ -1605,3 +1605,23 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | card pass 10 | 8 | Fault/gap: a page heading built from a whitespace-only name and a whitespace-only string id stayed blank Fix: after the pass 9 fallback, replace any heading with no visible character by a question mark No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 10 | 9 | Fault/gap: a card face with a whitespace-only name and a whitespace-only string id drew an empty name line Fix: after the pass 8 numeric fallback, replace any whitespace-only displayName from a string name by a question mark No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 10 | 10 | Fault/gap: a reveal name built from a whitespace id became empty on the cinema heading Fix: after the pass 9 reveal fallback, replace an empty cinema name by a question mark No Boofy read-only file touched. | pending | TEST ONLY |
+| world pass 6 | 1 | Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. | 673f6a3b | TEST ONLY |
+| world pass 6 | 2 | Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. | 1867e54f | TEST ONLY |
+| world pass 6 | 3 | Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. | fb643b09 | TEST ONLY |
+| world pass 6 | 4 | Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. | 6521d452 | TEST ONLY |
+| world pass 6 | 5 | Fault: BETA VillageCavern did not start Landing rules. Fix: start Landing for current and joining players like map. | 7638d40f | TEST ONLY |
+| world pass 6 | 6 | Fault: BETA VillageCavern lacked strict cut-piece and BasePart spawn types. Fix: sync map strict pieces table type and spawnX/sy/sz BasePart casts. | 1dbc66bf | TEST ONLY |
+| world pass 6 | 7 | Fault: BETA lacked seam Cut face matte loop. Fix: set Slate and FaceTint like map. | 49985d23 | TEST ONLY |
+| world pass 6 | 8 | Fault: BETA quest post used sx. Fix: use spawnX like map. | 30337915 | TEST ONLY |
+| world pass 6 | 9 | Fault: BETA Guidance pick line lacked price. Fix: match map price wording. | c098ea29 | TEST ONLY |
+| world pass 6 | 10 | Fault: BETA Guidance prompts used distance 20 while map used 9; close-out also synced ServerGuard deep-cave limit. Fix: both BETA prompts use 9; deep limit synced. | ae064bcd | TEST ONLY |
+| world pass 6 | 11 | Fault: BETA boardPad/givers unsafe and partial. Fix: sync map boardPad and allHere/boardHost gating. | 0c1338af | TEST ONLY |
+| world pass 6 | 12 | Fault: BETA seamBroke/creatureDown did not stash daily changes. Fix: sync changed/stash from map. | a7b41b0c | TEST ONLY |
+| world pass 6 | 13 | Fault: BETA Guidance.start lacked idempotent guard. Fix: add map started guard. | 274e22f6 | TEST ONLY |
+| world pass 6 | 14 | Fault: BETA FallSave ignored HG_DeepGateAt. Fix: sync map finite byGate guard. | 75b92a75 | TEST ONLY |
+| world pass 6 | 15 | Fault: BETA stuck rescue used unchecked SPOTS. Fix: sync map checked safe ground and st.n clear. | 1e717b99 | TEST ONLY |
+| world pass 6 | 16 | Fault: BETA farAway used VILLAGE_SPAWN. Fix: measure from good.Position like map. | cd9fafc2 | TEST ONLY |
+| world pass 6 | 17 | Fault: BETA canAccept used record(player). Fix: map state lookup with nil guard. | 6d9db00f | TEST ONLY |
+| world pass 6 | 18 | Fault: BETA second seam cut kept transparent CastShadow. Fix: map transparency rule. | c399b08c | TEST ONLY |
+| world pass 6 | 19 | Fault: BETA VillageCavern lacked Save.bindShutdown. Fix: bind it like map. | 9ac7da6e | TEST ONLY |
+| world pass 6 | 20 | Fault: travel prompts always Enabled true. Fix: enable only for real other-place destination; close-out keeps direct guard expression. | b278c89c | TEST ONLY |

@@ -7,10 +7,9 @@ M = ROOT / "projects" / "hidden-gems" / "Server" / "TravelDoors.luau"
 TOP = ROOT / "projects" / "hidden-gems" / "Server" / "Top" / "HG_TravelDoors.luau"
 class T(unittest.TestCase):
     def test_prompt_enabled_guard(self):
+        want = "prompt.Enabled = Places[door.key] ~= nil and Places[door.key] ~= game.PlaceId"
         for p in (B, M, TOP):
             s = p.read_text(encoding="utf-8")
-            self.assertIn("local hasDestination = Places[door.key] ~= nil and Places[door.key] ~= game.PlaceId", s, str(p))
-            self.assertIn("prompt.Enabled = false", s, str(p))
-            self.assertIn("if hasDestination then", s, str(p))
-            self.assertIn("prompt.Enabled = true", s, str(p))
+            self.assertIn(want, s, str(p))
+            self.assertNotIn("prompt.Enabled = true", s, str(p))
 if __name__ == "__main__": unittest.main()

@@ -950,7 +950,7 @@ local function attach(inst: Instance?, label: string)
 		prompt.ObjectText = label
 		prompt.HoldDuration = 0
 		prompt.RequiresLineOfSight = false
-		prompt.MaxActivationDistance = 20
+		prompt.MaxActivationDistance = 9
 		prompt.KeyboardKeyCode = Enum.KeyCode.G
 		prompt.Enabled = false
 		if not wired[prompt] then
@@ -967,7 +967,7 @@ local function attach(inst: Instance?, label: string)
 	prompt.ActionText = "Accept quest"
 	prompt.ObjectText = label
 	prompt.HoldDuration = 0
-	prompt.MaxActivationDistance = 20
+	prompt.MaxActivationDistance = 9
 	prompt.RequiresLineOfSight = false
 	prompt.KeyboardKeyCode = Enum.KeyCode.G
 	prompt.Enabled = false

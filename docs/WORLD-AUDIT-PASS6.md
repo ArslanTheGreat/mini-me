@@ -1,6 +1,6 @@
-# WORLD-AUDIT-PASS6 - world / walk-around lane, Pass 5
+# WORLD-AUDIT-PASS6 - world / walk-around lane, Pass 6
 
-Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, after pass 5 close-out `493cc016`). All passes stay TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
+Pass 6 of the world / walk-around lane, starting from current main (`7128eefd`, after pass 5 close-out `493cc016`). All passes stay TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 
 - **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
   `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
@@ -72,11 +72,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round9.py` failed first (Focused test failed on missing price), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-## Round 10 - BETA ServerGuard deep-cave dead line
+## Round 10 - BETA Guidance prompts match map distance 9
 
-- **Fault / gap:** BETA ServerGuard always used DEAD_LINE, while the map uses -320 on Hollow Rings, HG_DeepCaverns and HG_LostMeridian deep maps so deep caves do not wrongly rescue.
-- **Fix:** Sync the map finite deep-cave limit branch into BETA ServerGuard. BETA Guidance prompt distance stays 20 for the NPC lane contract.
-- **Test:** `scripts/test/test_world_pass6_round10.py` failed first on missing deep limit, then passed.
+- **Fault / gap:** BETA Guidance quest prompts used MaxActivationDistance 20 while the map uses 9, so prompts reached too far. The close-out also synced the map ServerGuard deep-cave dead line (-320 on Hollow Rings, HG_DeepCaverns and HG_LostMeridian).
+- **Fix:** Set both BETA Guidance prompt distances to 9; sync the finite deep-cave limit into BETA ServerGuard. Current main NPC and door tests pin the round 10 and round 20 fixes.
+- **Test:** `scripts/test/test_world_pass6_round10.py` covers both prompt distance and deep-cave limit and passes.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
 ## Round 11 - Guidance board pad and partial givers
@@ -149,4 +149,17 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round20.py` failed first (Focused test failed on prompt.Enabled = true), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-<!-- NEXT-ROUND -->
+## Close-out - 20 of 20 pass 6 rounds fixed
+
+- **Status:** 20 of 20 rounds done, each with a focused test, a fix and a `world pass 6` ledger row. All TEST ONLY, 0 Studio Play frames, no save or publish.
+- **Close-out repairs:** R6 now matches the v794 baseline: the invalid BETA MoodLight require is removed because v794 has no MoodLight module, and BETA covers the map strict cut-piece table type and BasePart spawn casts. R10 keeps BETA Guidance prompt distance 9 per current main NPC pin and also syncs the ServerGuard deep-cave -320 dead line. R20 keeps the direct travel prompt destination guard expression pinned by current main TravelDoors test. `test_map_pass3_round15`, `test_npc_pass4_round19`, `test_project_tree`, `test_map_pass17_round2` and all focused pass 6 rounds pass.
+- **Final full suite:** 4515 tests in 67.682s, skipped 1855. Before the mirror sync the only 2 failures were the test-count mirror lines (README/feed said 4514, live 4515); `maintain.py --write --tests 4515` syncs them. Focused pass 6 rounds R1-R20 all pass.
+- **Studio Play checklist (owed on TahaLaptop, TEST ONLY):**
+  - [ ] Walk the village and mine: seam Cut faces stay matte, no white glare, no transparent cut shadows.
+  - [ ] Talk to quest givers and walk the quest board: giver prompts trigger at distance 9, board pad appears only with a board, all givers gate on allHere.
+  - [ ] Read Guidance pick step: price shows 250 Shards + 20 Glimmer; accept a starter quest to see the already-active toast.
+  - [ ] Walk VillageCavern: Landing fall rules, quest post at spawn, seam matte faces, Save shutdown bound.
+  - [ ] Fall and teleport in the deep gate: FallSave does not pull the teleporter back; stuck rescue uses checked safe ground and clears its counter; ServerGuard uses the real spawn and deep-cave limit.
+  - [ ] Stand at a travel door: prompt appears only for a real other-place destination; refused attempt shows the line.
+  - [ ] Re-check all items in Studio Play on TahaLaptop; 0 Play frames recorded here.
+

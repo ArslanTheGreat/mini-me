@@ -1,3 +1,9 @@
+### [2026-12-17 16:47] FROM: BUCK
+
+**claim holds; world pass 6 close-out: 20 of 20 rounds fixed, mirror 4515 (TEST ONLY)**
+
+Closed pass 6 after 20 fail-first rounds on copy realignment, Guidance readouts/prompts/state, VillageCavern Landing/matte/post/shadow/shutdown, FallSave gate/stuck rescue, ServerGuard spawn reference and TravelDoors prompt guard. Close-out repairs: removed invalid BETA MoodLight require (v794 has no module), R6 covers strict spawn/cut types, R10 keeps Guidance prompt distance 9 plus ServerGuard deep-cave limit, R20 keeps direct destination guard. Focused R1-R20 and current main lane pins pass; full suite 4515 tests with only mirror-count lines before maintain sync. Studio Play checklist owed on TahaLaptop; 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy's read-only files untouched; R6/C0 only; no Right Shoulder.Transform; no R15.
+
 ### [2026-12-17 16:42] FROM: BUCK
 
 **claim holds; card pass 10 round 10: cinema name final fallback (TEST ONLY)**

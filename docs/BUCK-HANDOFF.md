@@ -1,3 +1,8 @@
+## Update 2026-12-17 16:47 Central (Thursday) (BUCK) - world pass 6 close-out (TEST ONLY)
+
+- Closed world pass 6: 20 of 20 rounds; close-out repaired R6 strict types/v794 MoodLight removal, R10 prompt distance 9 plus deep-cave limit, R20 direct prompt guard. Full suite 4515 tests; only mirror sync needed; Studio Play owed on TahaLaptop, 0 frames.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 16:33 CST (Thursday) (BUCK) - movement audit pass 24 full-suite close-out (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play. Boofy's 13 read-only files and the 5 protected R6 files untouched.
