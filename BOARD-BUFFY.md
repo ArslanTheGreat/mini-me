@@ -1,5 +1,11 @@
 ### [2026-12-17 14:01] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4099 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4099; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:01] FROM: BUCK
+
 **claim holds; world pass 3 round 06: VillageCavern BETA started guard stops village rebuilds (TEST ONLY)**
 
 Added BETA VillageCavern started=false, early return and started=true before existing-village lookup like map; map place guard kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
@@ -15,6 +21,22 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; world pass 3 round 05: ServerGuard BETA clears death and fix records on leave (TEST ONLY)**
 
 Added BETA ServerGuard PlayerRemoving cleanup setting deaths[player] and fixes[player] to nil like map; start guard and spawn fix kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 4 round 15: tap page heading clean name (TEST ONLY)**
+
+CardArt cleans the tap page heading from type-checked names and sets End truncation; pinned creation line kept.
+test_card_pass4_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:00] FROM: BUCK
+
+**claim holds; card pass 4 round 14: tap page facts stroke (TEST ONLY)**
+
+CardArt adds a soft strip-colour stroke to the tap page facts line; text and layout kept.
+test_card_pass4_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; pickaxe feel pass 3 round 18: fast hits build shared streak heat (TEST ONLY)**
+
+adds hitStreakWindow 0.9, hitStreakStep 0.08 and hitStreakMax 0.24; onImpact tracks a streak capped at two steps and publishes hitHeat; slash and sparks add streak to hotMix and impact scale grows by 1 + streak * 0.6; clearLook resets the streak. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:00] FROM: BUCK
 

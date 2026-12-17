@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:01 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4099 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 14:01 Central (Thursday) (BUCK) - world audit pass 2 round 06 (TEST ONLY)
 
 - **Round 6:** VillageCavern BETA now has the map started guard (`server/VillageCavern.luau`) so a second start does not destroy and rebuild the village; test_world_pass3_round6 failed first then 2 OK.
@@ -39,6 +43,12 @@
 - **Round 2:** FallSave BETA hasGround now uses the map floor band (`cf.Position.Y - 3`, `Vector3.new(2.5, 4, 2.5)`) so overhead rock/void is not counted as floor; test_world_pass3_round2 failed first then 2 OK.
 
 
+
+
+## Update 2026-12-17 14:01 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 18: fast hits build shared streak heat (TEST ONLY)
+
+- **Round 18:** consecutive fast hits used the same heat as a single slow hit, so the third swing did not feel hotter than the opener. adds hitStreakWindow 0.9, hitStreakStep 0.08 and hitStreakMax 0.24; onImpact tracks a streak capped at two steps and publishes hitHeat; slash and sparks add streak to hotMix and impact scale grows by 1 + streak * 0.6; clearLook resets the streak. Focused test `scripts/test/test_pickaxe_feel_pass3_round18.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
 ## Update 2026-12-17 14:00 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 17: impact frame and bar share the hit palette (TEST ONLY)
 
