@@ -112,4 +112,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round15.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - UltimateCinema duration guard
+
+- **Fault / gap:** UltimateCinema.play trusted opts.seconds after tonumber, so NaN, infinity or a non-positive value could make the span NaN or divide by zero and strand the Scriptable camera until the watchdog failed.
+- **Fix:** After the pinned seconds line, fall back to Cinema.SECONDS unless seconds is finite, positive and at most 20 in BETA and map copies.
+- **Test:** `scripts/test/test_world_pass6_round16.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

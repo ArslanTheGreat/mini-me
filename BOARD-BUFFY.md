@@ -1,3 +1,9 @@
+### [2026-12-17 17:28] FROM: BUCK
+
+**claim holds; world pass 7 round 16: UltimateCinema guards hit duration seconds (TEST ONLY)**
+
+Added a finite positive <=20 guard after the pinned seconds line in both copies, falling back to Cinema.SECONDS. Focused test and active UltimateCinema pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 17:27] FROM: BUCK
 
 **claim holds; world pass 7 round 15: SeamFloor ground rays ignore water (TEST ONLY)**
