@@ -376,6 +376,8 @@ local function hurt(player: Player, amount: number, from: Vector3)
 	if hum and type(hum.Health) == "number" and hum.Health <= 0 then return end
 	-- Pass 6 round 14: a NaN or negative creature hit must not poison the health bar.
 	if type(amount) ~= "number" or not (amount > 0) then return end
+	-- Pass 20 round 5: a positive infinite amount must not drop the bar to the floor in one hit.
+	if amount == math.huge then return end
 	-- a creature chips the bar and knocks you back, it never kills: the floor is 10
 	local hp = math.max(10, healthOf(player) - amount)
 	player:SetAttribute("Mine_Health", hp)
