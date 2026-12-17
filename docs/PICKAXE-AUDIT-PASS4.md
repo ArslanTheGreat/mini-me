@@ -58,3 +58,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round09.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 10 — Eased weight curve
+- Fault: The carry blend used a cubic smoothstep with an abrupt shoulder at both ends, so the pickaxe snapped at the start and stop of the blend.
+- Fix: Add easeWeight(weight) using the quintic smootherstep clamped to 0..1, use it in step for eased, and update the pass 2 round 5 pin.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round10.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

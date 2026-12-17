@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 10: Eased weight curve (TEST ONLY)
+
+- **Round 10:** The carry blend used a cubic smoothstep with an abrupt shoulder at both ends, so the pickaxe snapped at the start and stop of the blend. Add easeWeight(weight) using the quintic smootherstep clamped to 0..1, use it in step for eased, and update the pass 2 round 5 pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round10.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:23 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 09: Return hold per stage (TEST ONLY)
 
 - **Round 09:** All three swings waited the same beat after HG_SwingDone, so left and right diagonals returned on the same rhythm. Add RETURN_HOLD_STAGE { 0.04, 0.03, 0.055 } and returnHoldFor(stage) clamped to 0.01..0.12, use it for the return hold in step, and update the pass 2 round 19 pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round09.py` failed first then passed.

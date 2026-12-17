@@ -1,3 +1,9 @@
+### [2026-12-17 14:24] FROM: BUCK
+
+**claim holds; pickaxe feel pass 4 round 10: Eased weight curve (TEST ONLY)**
+
+Add easeWeight(weight) using the quintic smootherstep clamped to 0..1, use it in step for eased, and update the pass 2 round 5 pin. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:23] FROM: BUCK
 
 **claim holds; pickaxe feel pass 4 round 09: Return hold per stage (TEST ONLY)**
