@@ -1,3 +1,9 @@
+### [2026-12-17 17:25] FROM: BUCK
+
+**claim holds; world pass 7 round 13: BETA TravelDoors refuses travel on failed save (TEST ONLY)**
+
+Captured the attempt token and abort with finish before attempt when Save.save errors or returns false, matching map Top. Focused test and active TravelDoors pin pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 17:24] FROM: BUCK
 
 **claim holds; world pass 7 round 12: TravelDoors ground rays ignore water and respect collision (TEST ONLY)**

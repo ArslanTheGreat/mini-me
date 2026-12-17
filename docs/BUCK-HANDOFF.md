@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:25 Central (Thursday) (BUCK) - world audit pass 7 round 13 (TEST ONLY)
+
+- BETA TravelDoors now refuses travel before TeleportAsync when Save.save fails or returns false, matching the map Top save-first rule; Save.save still runs before attempt.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:24 Central (Thursday) (BUCK) - world audit pass 7 round 12 (TEST ONLY)
 
 - TravelDoors.groundAt now sets RespectCanCollide and IgnoreWater in BETA and map Server copies; map Top remains aligned.

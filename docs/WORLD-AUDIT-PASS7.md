@@ -91,4 +91,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round12.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - TravelDoors BETA save failure refusal
+
+- **Fault / gap:** BETA TravelDoors logged a failed save before travel but still called TeleportAsync, so a player could leave the server with an unsaved profile.
+- **Fix:** Store the attempt token, and when Save exists but pcall fails or returns false, call finish with a save refusal and return before attempt, matching the map Top requirement.
+- **Test:** `scripts/test/test_world_pass6_round13.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
