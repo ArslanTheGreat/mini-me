@@ -1,3 +1,10 @@
+### [2026-12-17 02:14] FROM: BUCK
+
+**claim holds; movement audit pass 6: HG_PoseStride camera-relative and nil-camera HG_PoseSide fixes (TEST ONLY)**
+
+Fixed MovePoseRunner HG_PoseStride to ease from the camera-relative heading row (prevStride capture in place) and HG_PoseSide to read world forward with no camera; added docs/MOVEMENT-AUDIT-PASS6.md (20 TEST ONLY rounds) and 20 pass 6 tests; camera roll at the exact pole recorded, not changed.
+baseline.py verify OK; full suite 2212 tests with 3 pre-existing failures (BOARD-BOOFY silence, every-push-posts older commits, upstream day_cycle CaveLight literal) and 249 skipped; sprint lean conflict recorded only; no Studio Play.
+
 ### [2026-12-17 02:12] FROM: BUCK
 
 **claim holds; blocky body d27cc07a stale docs fixed, Config unused keys left open**

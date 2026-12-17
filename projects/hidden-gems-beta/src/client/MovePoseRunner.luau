@@ -250,7 +250,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	runner.headingSigned = (headingSigned + 180) % 360 - 180
 	runner.dir = { hip = blend.hip + (wanted.hip - blend.hip) * alpha, shoulder = blend.shoulder + (wanted.shoulder - blend.shoulder) * alpha, swing = blend.swing + (wanted.swing - blend.swing) * alpha, lean = runner.leanDeg or 0 }
 	runner.heading = MoveClip.directionFor(runner.headingSigned)
-	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading end
+	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride end
 	-- PASS 334: publish the eased heading so a sharp reversal cannot snap; keep baseline line count.
 	--
 	return angle
@@ -519,7 +519,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- walk/run boundary used to leave the old track playing; the owner now writes both weights every frame, so
 	-- exactly one clip can be above zero no matter how the speed moves.
 	runner.clip = clipState
-	MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, speed = speed, sprint = sprinting, sprintInput = sprinting or (Players.LocalPlayer ~= nil and Players.LocalPlayer:GetAttribute("HG_Sprint") == true) }, dt)
+	runner.prevStride = runner.state.stride; MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, speed = speed, sprint = sprinting, sprintInput = sprinting or (Players.LocalPlayer ~= nil and Players.LocalPlayer:GetAttribute("HG_Sprint") == true) }, dt)
 	-- PASS 308: the PASS 188 zeroing of outLean and outBank while a clip plays is removed for FEEL-PASS; the
 	-- lean and bank are published as attributes; no joint is written. These seven lines keep the baseline
 	-- line anchors for MovePoseRunner.turn and walkReverse where docs/BASELINE-MOVEMENT.md pins them.
@@ -635,13 +635,19 @@ function MovePoseRunner.publishFeel(runner, moveX, moveZ)
 	local x = moveX or 0
 	local z = moveZ or 0
 	local len = math.sqrt(x * x + z * z)
-	if camera and len > 0.0001 then
-		local look = camera.CFrame.LookVector
-		local flat = Vector3.new(look.X, 0, look.Z)
-		if flat.Magnitude <= 0.001 then
-			-- pass 5: a vertical camera has no flat look; use the same screen-up fallback as turn
-			local yaw = math.rad(MovePoseRunner.flatYaw(camera, 0))
-			flat = Vector3.new(-math.sin(yaw), 0, -math.cos(yaw))
+	if len > 0.0001 then
+		local flat
+		if camera then
+			local look = camera.CFrame.LookVector
+			flat = Vector3.new(look.X, 0, look.Z)
+			if flat.Magnitude <= 0.001 then
+				-- pass 5: a vertical camera has no flat look; use the same screen-up fallback as turn
+				local yaw = math.rad(MovePoseRunner.flatYaw(camera, 0))
+				flat = Vector3.new(-math.sin(yaw), 0, -math.cos(yaw))
+			end
+		else
+			-- pass 6: no camera reads world forward (yaw 0), the same flat heading as turn
+			flat = Vector3.new(0, 0, -1)
 		end
 		flat = flat.Unit
 		local left = Vector3.new(0, 1, 0):Cross(flat)

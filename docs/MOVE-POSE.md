@@ -52,9 +52,15 @@ forward), so a rotated camera does not permute the kept rows; the runner mirrors
 line, with the sign taken from `LookVector.Y`), and the heading stays defined. With no camera at all
 the runner uses world forward (yaw 0) instead of the travel direction, so `S` still reverses the walk
 clip and `A`/`D` still read as strafes. The `HG_PoseSide` proof attribute uses the same flat camera
-heading, so a strafe still reads +1 / -1 under a vertical camera. `HG_Heading`, `HG_HeadingAngle` and
-`HG_Facing` are written after `turn` and `walkReverse` in the same frame as `HG_PoseDirection`, with
-the pinned baseline line numbers kept.
+heading, so a strafe still reads +1 / -1 under a vertical camera, and with no camera it reads the
+same world forward heading (side = sin of the stick angle) instead of 0. `HG_Heading`, `HG_HeadingAngle`
+and `HG_Facing` are written after `turn` and `walkReverse` in the same frame as `HG_PoseDirection`, with
+the pinned baseline line numbers kept. `HG_PoseStride` eases from the camera-relative heading row
+(the `HG_PoseDirection` row, 1.00 forward, 0.95 forward diagonal, 0.85 strafe, 0.80 back diagonal,
+0.75 back) instead of the world-axis `MovePose.directionOf` row, so a rotated camera no longer
+shows a mismatch between `HG_PoseStride` and `HG_PoseDirection`; the gait still reads
+`HG_PoseDirection` and `HG_StrideScale`. At the exact camera pole camera roll and heading are one
+degree of freedom and the flat heading still rotates with the roll (recorded, not changed).
 
 ## Lean per speed
 
