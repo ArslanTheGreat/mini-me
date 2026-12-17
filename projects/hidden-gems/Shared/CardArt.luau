@@ -374,6 +374,17 @@ local function abilityParts(g)
 end
 CardArt.abilityParts = abilityParts
 
+-- pass 6: every card label takes text through this helper so a table, nil, NaN or infinity never lands in .Text
+local function safeText(value)
+	if type(value) == "string" then
+		return value
+	end
+	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
+		return tostring(value)
+	end
+	return ""
+end
+
 -- the page under a tapped card keeps its fraction layout; the card face is the one drawn in pixels
 local function text(parent, name, box, font, colour, value)
 	local t = Instance.new("TextLabel")
@@ -387,7 +398,7 @@ local function text(parent, name, box, font, colour, value)
 	t.TextColor3 = colour
 	t.TextXAlignment = Enum.TextXAlignment.Left
 	t.TextYAlignment = Enum.TextYAlignment.Center
-	t.Text = value
+	t.Text = safeText(value)
 	t.ZIndex = 5
 	t.Parent = parent
 	return t
@@ -477,7 +488,7 @@ local function line(parent, name, x, y, w, h, size, font, colour, value, centre)
 	t.TextXAlignment = if centre then Enum.TextXAlignment.Center else Enum.TextXAlignment.Left
 	t.TextYAlignment = Enum.TextYAlignment.Center
 	t.TextColor3 = colour
-	t.Text = value
+	t.Text = safeText(value)
 	t.Parent = parent
 	return t
 end

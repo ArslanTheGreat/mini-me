@@ -1,3 +1,10 @@
+### [2026-12-17 14:39] FROM: BUCK
+
+**claim holds; card pass 6 round 05: safe text helper (TEST ONLY)**
+
+Fault/gap: text() and line() assigned raw values to TextLabel.Text, so a table name or NaN value could raise before page guards ran. Fix: safeText() accepts strings and finite numbers, else empty; both text() and line() assign t.Text = safeText(value); pinned heading and face lines kept. No Boofy read-only file touched.
+test_card_pass6_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:37] FROM: BUCK
 
 **claim holds; card pass 6 round 04: bond track edge on tap page (TEST ONLY)**

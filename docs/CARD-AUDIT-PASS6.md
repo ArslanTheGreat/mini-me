@@ -32,4 +32,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round04.py` failed first, then passed; test_card_pass2_round08, test_card_pass1_round12 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - safe text helper
+
+- **Fault / gap:** the shared `text()` and `line()` helpers assigned raw values to `TextLabel.Text`; a table or NaN value could raise before page cleanup lines ran.
+- **Fix:** added a `safeText(value)` helper (strings, finite numbers, else empty) before `text()`, and changed both `text()` and `line()` to assign `t.Text = safeText(value)`.
+- **Test:** `scripts/test/test_card_pass6_round05.py` failed first, then passed; test_card_pass1_round12, test_card_pass1_round18, test_card_pass2_round18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
