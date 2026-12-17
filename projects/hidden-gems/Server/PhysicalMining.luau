@@ -604,7 +604,7 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 			row.grade = 1
 			row.gradeName = Config.gradeNames[1] or "I"
 			row.label = "Tier 1 core (" .. row.gradeName .. ")"
-		elseif row and forcedGrade then
+		elseif row and type(forcedGrade) == "number" and forcedGrade == forcedGrade and forcedGrade ~= math.huge and forcedGrade ~= -math.huge and forcedGrade >= 1 then
 			-- Pass 139: a seam shows its grade on the wall, so the core it drops must carry that grade. The
 			-- numeral the player walked to is the numeral they get.
 			-- Pass 149: the letter comes from Config, not from a second helper. A missing or old
@@ -843,14 +843,16 @@ local function popCore(seam: Model, player: Player, tier: string)
 	-- seam in the town.
 	local shown = seam:GetAttribute("Grade")
 	local forced = nil
-	if type(shown) == "number" then
+	-- Pass 10 round 14: a NaN, negative or infinite grade must not poison the core grade.
+	if type(shown) == "number" and shown == shown and shown ~= math.huge and shown ~= -math.huge and shown >= 1 then
 		forced = math.clamp(math.floor(shown), 1, #Config.gradeNames)
 	elseif type(shown) == "string" and shown ~= "" then
 		forced = GradeLabel.number(shown)
 	else
 		-- a node with no letter at all still gets the number it carries, so the core is never random
 		local number = seam:GetAttribute("GradeNumber")
-		if type(number) == "number" then
+		-- Pass 10 round 14: a NaN, negative or infinite grade number must not poison the core grade.
+		if type(number) == "number" and number == number and number ~= math.huge and number ~= -math.huge and number >= 1 then
 			forced = math.clamp(math.floor(number), 1, #Config.gradeNames)
 		end
 	end

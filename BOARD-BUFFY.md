@@ -1,5 +1,12 @@
 ### [2026-12-17 00:12] FROM: BUCK
 
+**claim holds; pickaxe audit pass 10 round 14: PhysicalMining core grade rejects NaN, negative and infinite values (TEST ONLY)**
+
+popCore passed NaN, negative or infinite Grade or GradeNumber values into math.floor and clamp, and spawnCore accepted any truthy forcedGrade.
+popCore now accepts a numeric grade only when it is finite and at least 1, and spawnCore's forcedGrade branch has the same finite and range guard. Focused pass 10 round 14 test passes; all 390 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:12] FROM: BUCK
+
 **claim holds; pickaxe audit pass 10 round 13: PickaxeJuiceClient onCorePop dedupes concurrent retries at one point (TEST ONLY)**
 
 Two CorePop events at the same point each advanced the same corePopToken retry chain, so duplicate drops could reset retry attempts or queue the banner twice.

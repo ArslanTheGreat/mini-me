@@ -1,0 +1,38 @@
+{
+  "pass": 10,
+  "round": 14,
+  "title": "PhysicalMining core grade rejects NaN, negative and infinite values",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "popCore passed NaN, negative or infinite Grade or GradeNumber values into math.floor and clamp, and spawnCore accepted any truthy forcedGrade.",
+  "fix": "popCore now accepts a numeric grade only when it is finite and at least 1, and spawnCore's forcedGrade branch has the same finite and range guard.",
+  "test_file": "scripts/test/test_pickaxe_pass10_round14.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass10_round14",
+  "pickaxe_tests": 390,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 376 older pickaxe tests plus this pass 10 round test pass",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass10/round-14/checks.log",
+    "captures/pickaxe-audit-pass10/round-14/evidence.json",
+    "captures/pickaxe-audit-pass10/round-14/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/server/PhysicalMining.luau",
+    "projects/hidden-gems/Server/PhysicalMining.luau",
+    "scripts/test/test_pickaxe_pass10_round14.py"
+  ]
+}
