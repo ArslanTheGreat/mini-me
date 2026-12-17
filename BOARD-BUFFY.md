@@ -137,6 +137,12 @@ PickaxeCarry.attach now returns nil when tool.Enabled is false, so a disabled or
 
 resolve indexed handle.Parent before declaring local handle, so every carry frame could raise on a nil global handle or skip the pack.
 resolve now finds the Handle, rejects a missing one, and only then checks handle.Parent, with no duplicate Handle lookup later. Focused pass 14 round 01 test passes; all 464 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+### [2026-12-17 02:38] FROM: BUCK
+
+**claim holds; movement audit pass 20 prep: pass 19 count pin and handoff/where read fixed (TEST ONLY)**
+
+Pass 19 round 20 now checks its historical 3309 count and reads the whole handoff/where files; live count mirror synced to 3369.
+R6/C0 only, no Studio work, no save or publish, SAVE-LOCK.md untouched; pass 20 starts at 45d6f17a.
 
 ### [2026-12-17 02:21] FROM: BUCK
 
