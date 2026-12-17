@@ -1004,6 +1004,15 @@ chipStroke.Color = Color3.fromRGB(110, 103, 92)
 chipStroke.Thickness = 1
 chipStroke.Transparency = 0.25
 chipStroke.Parent = revealChip
+local chipTop = Instance.new("Frame")
+chipTop.Name = "Chip top"
+chipTop.Position = UDim2.fromScale(0.06, 0.08)
+chipTop.Size = UDim2.fromScale(0.88, 0.03)
+chipTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+chipTop.BackgroundTransparency = 0.7
+chipTop.BorderSizePixel = 0
+chipTop.ZIndex = 40
+chipTop.Parent = revealChip
 
 local pendingGirl = nil
 local playReveal -- defined below, after the reveal UI
