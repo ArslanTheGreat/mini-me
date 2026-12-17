@@ -61,4 +61,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round07.py` failed first, then passed; pass 1 round 13 and pass 3 round 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - grid width positive floor
+
+- **Fault / gap:** if the scroll, page and camera widths were all zero or negative on an early or odd frame, `gridW` could fall below 1 and rely on the column helper alone.
+- **Fix:** added `gridW = math.max(1, gridW)` after the viewport fallback and before `CardArt.columns`. The existing fallback line and `CardArt.columns` guard stay.
+- **Test:** `scripts/test/test_card_pass4_round08.py` failed first, then passed; pass 1 rounds 14 and 15 and pass 3 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

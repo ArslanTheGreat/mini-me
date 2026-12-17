@@ -1,5 +1,12 @@
 ### [2026-12-17 13:57] FROM: BUCK
 
+**claim holds; card pass 4 round 08: grid width positive floor (TEST ONLY)**
+
+GirlCardsClient clamps gridW to at least 1 before column math; viewport fallback and columns guard kept.
+test_card_pass4_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:57] FROM: BUCK
+
 **claim holds; card pass 4 round 07: card back inset hairline (TEST ONLY)**
 
 GirlCompanions adds a quiet Back inset hairline inside the floating card back plate.
