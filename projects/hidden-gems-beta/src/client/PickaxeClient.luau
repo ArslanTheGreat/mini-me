@@ -116,6 +116,7 @@ end
 local bound = setmetatable({}, { __mode = "k" })
 local equippedChar = setmetatable({}, { __mode = "k" })
 local pendingFit = setmetatable({}, { __mode = "k" })
+local watchingId = setmetatable({}, { __mode = "k" })
 
 local function bindTool(tool)
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then
@@ -170,6 +171,13 @@ local function refresh()
 	for _, child in ipairs(char:GetChildren()) do
 		if child:IsA("Tool") then
 			tools += 1
+			-- Pass 3 round 15: a Tool can arrive before ToolId replicates; bind when the attribute lands.
+			if child:GetAttribute("ToolId") ~= "pickaxe" and not watchingId[child] then
+				watchingId[child] = true
+				child:GetAttributeChangedSignal("ToolId"):Connect(function()
+					task.defer(refresh)
+				end)
+			end
 		end
 	end
 	local backpack = player:FindFirstChildOfClass("Backpack")
