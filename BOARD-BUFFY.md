@@ -1,3 +1,10 @@
+### [2026-12-17 05:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 01: PickaxeCarry refuses a Handle with a non-finite Transparency (TEST ONLY)**
+
+Fault: PickaxeCarry.targetFor and attach only checked Transparency and LocalTransparencyModifier >= 1, so a NaN or non-number transparency skipped the hidden-handle guard and let an invisible or corrupt Handle claim the shoulder carry and death listener. Fix: targetFor and attach now read both transparency properties and require numbers with no NaN after the existing hidden-handle guard, returning 0 from targetFor and nil from attach.
+Focused pass 18 round 01 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
 ### [2026-12-17 05:25] FROM: BUCK
 
 **claim holds; movement audit pass 22 merged with current main: lean into turns restoration and 20 rounds intact, count mirror 3702 tests, final suite only board-silence outside lane (TEST ONLY)**
