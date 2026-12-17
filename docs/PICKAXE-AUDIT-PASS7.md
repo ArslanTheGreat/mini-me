@@ -31,3 +31,10 @@
 - Fix: Add TURN_START 0.014 and TURN_START_BLEND 0.09, set st.turnStart when the turn target turns on, add the start bank in the turn direction, expose turnStart in the pose and HG_PickCarryTurnStart, and reset the fields in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round04.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 05: Walk forward lean
+
+- Fault: Walking added no small forward lean or head drop, so the shoulder carry stood upright through the walk.
+- Fix: Add WALK_LEAN 0.010 and WALK_HEAD 0.008 and add the pace-scaled back lean and head drop after the carry weight fold, before the walk push dip.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round05.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
