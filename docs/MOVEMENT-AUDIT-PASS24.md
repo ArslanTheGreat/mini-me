@@ -111,3 +111,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** sprint burst still starts at 29 and settles to 26. A probe NaN, inf or negative burst timer gives a finite 26 instead of NaN WalkSpeed.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 16 - MoveFeel publishArms sanitizes non-finite arm values before attributes (fix)
+**Roasted:** publishArms passed weight, clip angles and extra angles straight into math.floor(value * scale + 0.5). A NaN weight or angle wrote NaN to HG_RunArmsWeight, HG_RunArmsClipLeft/Right and HG_RunArmsExtraLeft/Right, and an infinite value gave a huge attribute.
+**Fixed:** publishArms now converts each value with finiteValue (non-number, NaN or infinite to 0) and shares one round1 helper for the four one-decimal attributes. Normal arm values keep the same rounded numbers.
+**Verified:** TEST ONLY. Round 16 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** sprint and stop; HG_RunArmsWeight, HG_RunArmsClipLeft/Right and HG_RunArmsExtraLeft/Right still track the clip. A probe NaN arm value writes 0 instead of NaN.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

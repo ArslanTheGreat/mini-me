@@ -117,12 +117,21 @@ local function publishArms(character, weight, clipLeft, clipRight, extraLeft, ex
 	if not character then
 		return
 	end
-	character:SetAttribute("HG_RunArmsWeight", math.floor(weight * 100 + 0.5) / 100)
+	local function finiteValue(v)
+		if type(v) ~= "number" or v ~= v or math.abs(v) == math.huge then
+			return 0
+		end
+		return v
+	end
+	local function round1(v)
+		return math.floor(finiteValue(v) * 10 + 0.5) / 10
+	end
+	character:SetAttribute("HG_RunArmsWeight", math.floor(finiteValue(weight) * 100 + 0.5) / 100)
 	character:SetAttribute("HG_RunArmsGain", ARMS.gain)
-	character:SetAttribute("HG_RunArmsClipLeft", math.floor(clipLeft * 10 + 0.5) / 10)
-	character:SetAttribute("HG_RunArmsClipRight", math.floor(clipRight * 10 + 0.5) / 10)
-	character:SetAttribute("HG_RunArmsExtraLeft", math.floor(extraLeft * 10 + 0.5) / 10)
-	character:SetAttribute("HG_RunArmsExtraRight", math.floor(extraRight * 10 + 0.5) / 10)
+	character:SetAttribute("HG_RunArmsClipLeft", round1(clipLeft))
+	character:SetAttribute("HG_RunArmsClipRight", round1(clipRight))
+	character:SetAttribute("HG_RunArmsExtraLeft", round1(extraLeft))
+	character:SetAttribute("HG_RunArmsExtraRight", round1(extraRight))
 end
 
 local function armFrame(dt)

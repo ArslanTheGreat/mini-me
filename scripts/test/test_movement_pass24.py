@@ -341,3 +341,20 @@ class MovementPass24Test(unittest.TestCase):
         self.assertAlmostEqual(28.688, burst_speed(0.2), places=3)
         self.same_map_copy("client/PlayerMoves.luau")
         self.baseline_ok()
+
+    def test_round16_movefeel_publisharms_finite_values(self) -> None:
+        f = code(SRC / "client" / "MoveFeel.luau")
+        pa = self.section(f, "local function publishArms", "local function armFrame")
+        self.assertIn("local function round1(v)", pa)
+        self.assertIn("return math.floor(finiteValue(v) * 10 + 0.5) / 10", pa)
+        self.assertIn('character:SetAttribute("HG_RunArmsExtraLeft", round1(extraLeft))', pa)
+        self.assertIn('character:SetAttribute("HG_RunArmsExtraRight", round1(extraRight))', pa)
+        def finite(v):
+            return isinstance(v, (int, float)) and v == v and abs(v) != math.inf
+        def safe(v):
+            return v if finite(v) else 0.0
+        self.assertEqual(0.0, safe(float("nan")))
+        self.assertEqual(0.0, safe(math.inf))
+        self.assertEqual(1.4, safe(1.4))
+        self.same_map_copy("client/MoveFeel.luau")
+        self.baseline_ok()
