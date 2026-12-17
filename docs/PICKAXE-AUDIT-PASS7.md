@@ -159,3 +159,11 @@
 - [ ] Three-hit streak: slash heat (R13), impact flash (R14), spark heat (R15), slash stagger (R16) and impact bar hold (R17) build with the streak.
 - [ ] Respawn and unequip mid-hit: respawn clears stale carry attributes (R18); unequip cancels the bar tween and resets bar and frame colours (R19).
 - [ ] Confirm the locked contract in Play: three hits per click, three-swing pattern, bare hand nothing, no trail/aura/flash on the tool.
+
+## Final checks
+
+- Pickaxe tests: Ran 703 tests, OK (skipped=223).
+- Full suite at close-out: Ran 4398 tests, FAILED (failures=8, errors=4, skipped=1838); all failures are outside lane in the world/map lanes (test_map_pass3_round5 x3, test_map_pass5_round19 x1, test_map_pass8_round10 x1 and world mirror/guard checks) and were not touched.
+- Ledger: 20 pass 7 rows with round hashes, all TEST ONLY.
+- Mirrors: PickaxeCarry.luau, PickaxeJuice.luau and PickaxeJuiceClient.luau byte-identical between BETA and map.
+- Maintain check, proof_ledger check, queue_check and baseline verify pass.
