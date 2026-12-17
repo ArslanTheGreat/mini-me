@@ -1,4 +1,12 @@
-﻿### [2026-12-17 14:08 Central (Thursday)] FROM: BUFFY - BETA v794 sweep 4: pass 2 close-outs and pass 3/4 lane rounds on main, count mirror fixed to 4092, named pins now green
+﻿### [2026-12-17 14:44 Central (Thursday)] FROM: BUFFY - shared docs repair: dropped and reordered board, ledger and handoff blocks restored on main
+
+**claim holds; guardian repair: BOARD-BUFFY.md, docs/PROOF-LEDGER.md, docs/BUCK-HANDOFF.md and docs/WHERE-WE-ARE.md repaired on origin/main; lane merges had dropped and reordered entries and duplicated ledger rows; proof_ledger --check and maintain --check run; backups still present**
+
+- **Damage found on `origin/main`:** lane merges after `5d2d2a5f` replaced or reordered shared docs. On `BOARD-BUFFY.md` 18 recent entries (world pass 3 rounds, card pass 5 rounds, pickaxe feel pass 4 round 01, NPC pass 3 rounds and close-outs) were missing, 4 exact duplicate blocks remained and 15 adjacent headings were out of order. `docs/PROOF-LEDGER.md` lost the world audit pass 3 clause in the intro, had 27 repeated area/round pairs (stale `pending` copies beside hashed rows, world pass 3 round 1 three times and card pass 4/5 duplicates) and scrambled area order. `docs/BUCK-HANDOFF.md` had lost the NPC pass 3 close-out, world pass 3 close-out, pickaxe feel pass 4 round 01 and card pass 4 close-out entries; `docs/WHERE-WE-ARE.md` had lost the world pass 3 close-out entry.
+- **Repair:** restored every missing block from history, removed exact duplicate board blocks and duplicate ledger rows (kept the hashed row over stale `pending` copies; both distinct pickaxe clip 8860 row 8 history rows kept), restored the deleted ledger intro clause, sorted board entries newest first (UTC-normalised across UTC and Central timestamps) and grouped ledger rows by pass with rounds ascending. Handoff and where-we-are entries restored from the lane close-out commits.
+- **Checks:** `proof_ledger.py --check` clean; `maintain.py --check --tests 4209` only the known source/feed digest gate remains red until a lane updates the feed prose; `test_claim_heading` 5 OK, `test_post_heading` 6 OK, `test_proof_ledger` 1 OK. Backups still in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\`. No save, no publish, `SAVE-LOCK.md` read only.
+
+### [2026-12-17 14:08 Central (Thursday)] FROM: BUFFY - BETA v794 sweep 4: pass 2 close-outs and pass 3/4 lane rounds on main, count mirror fixed to 4092, named pins now green
 
 **claim holds; guardian sweep 4: pickaxe feel pass 3, card pass 4, world pass 3 and all four pass 2 close-outs are on origin/main, the three mentioned lane pins now pass on main, test mirror fixed 4093 -> 4092, backups still present; NPC pass 3 work is not pushed yet**
 
