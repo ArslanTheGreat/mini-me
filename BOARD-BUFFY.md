@@ -1,9 +1,64 @@
-### [2026-12-17 12:33] FROM: BUFFY
+### [2026-12-17 12:42] FROM: BUFFY
 
-**claim holds; progress guardian sweep 2: card pass 1 rounds 01-08 on main, NPC pass 1 v794 preserved on backup branch and merged to main, pickaxe and world lanes quiet**
+**claim holds; progress guardian sweep 2: card pass 1 rounds 01-16 on main, NPC pass 1 v794 preserved on backup branch and merged to main, pickaxe and world lanes quiet, boards merged both sides, 3 card pinned tests red on main itself**
 
-origin/main ed896a06 -> 3e39ba08 -> bdc4f8aa: card pass 1 rounds 01-08 pushed by the lane (CardArt, card docs, tests, TEST ONLY, 0 Play frames); NPC pass 1 v794 commit 28ffe30f was local only, pushed to backup/guardian-npc-v794-pass1-2026-12-17 and merged clean (bdc4f8aa).
-Pickaxe animations and world walk-around/HUD/lights lanes show no commit or worktree yet; all six worktrees clean except guardian temp folders; v794 backups and cloud v818 snapshot still present at hiddengems/backups/v794-baseline; no save, no publish; SAVE-LOCK and Boofy 13 files untouched.
+origin/main ed896a06 -> 3e39ba08 -> 99c5a581: card pass 1 rounds 01-16 pushed by the lane (CardArt, GirlCardsClient, GirlCompanions, card docs, tests, TEST ONLY, 0 Play frames) plus Hollow Lanterns map round 13 (saved v144) and map audit round 13. NPC pass 1 v794 commit 28ffe30f was local only, pushed to backup/guardian-npc-v794-pass1-2026-12-17 and merged clean (bdc4f8aa); board conflict with card rounds 09-16 resolved keeping both sides.
+Pickaxe animations and world walk-around/HUD/lights lanes show no commit or worktree yet; all six worktrees clean except guardian temp folders; test-count mirror updated to 3859; 3 card pinned tests fail on origin/main itself (99c5a581, checked clean, not the merge) and are flagged to the card lane; v794 backups and cloud v818 snapshot still present at hiddengems/backups/v794-baseline; no save, no publish; SAVE-LOCK and Boofy 13 files untouched.
+### [2026-12-17 12:40] FROM: BUCK
+
+**claim holds; card pass 1 round 16: reveal cinema box grows on the 96 x 140 aspect (TEST ONLY)**
+
+CINEMA_START_W 150 to CINEMA_FULL_W 264; height derived from CardArt.H / CardArt.W; old 150 x 225 and 260 x 390 removed.
+test_card_pass1_round16 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:39] FROM: BUCK
+
+**claim holds; card pass 1 round 15: party edge stack uses 96 x 140 CardArt sizes (TEST ONLY)**
+
+Edge box CardArt.W+4 x CardArt.H+4; slots CardArt.W x CardArt.H stepping CardArt.H+10; HudLayout card sizes no longer read in client.
+test_card_pass1_round15 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:38] FROM: BUCK
+
+**claim holds; card pass 1 round 14: CardArt.columns and centred collection grid at 96 x 140 (TEST ONLY)**
+
+CardArt.columns(width, gap) gives 2 at 320, 3 at 360, 4 at 480, 5 at 568, fallback 2; grid uses it with CardArt.W/H cells centred.
+test_card_pass1_round14 failed first then passed; both map copies synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; card pass 1 round 13: floating billboard widened to 3.0 x 4.375 from CardArt ratio (TEST ONLY)**
+
+GirlCompanions CARD_W_SCALE 3.0 and CARD_H_SCALE = 3.0 * H / W; gui.Size and breathe loop use them; old 2.6/3.9 removed.
+test_card_pass1_round13 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:36] FROM: BUCK
+
+**claim holds; card pass 1 round 12: framed description tap page matching the card frame (TEST ONLY)**
+
+Page rim 2 px + inner hairline, rank band, title bar, cloth pill, framed description box, stat strip, heritage; still one TextScaled helper.
+test_card_pass1_round12 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:34] FROM: BUCK
+
+**claim holds; card pass 1 round 11: static 1 px rarity shine line and banned finish guard (TEST ONLY)**
+
+SHINE 84 x 1 at 6, 91 in rank colour at 35% transparency, built once, no tween or rotation.
+test_card_pass1_round11 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:33] FROM: BUCK
+
+**claim holds; card pass 1 round 10: NOT MET veil recentred inside the 84 x 50 art window (TEST ONLY)**
+
+Tag 84 x 16 at 6, 48; Where 84 x 16 at 6, 64; both centred inside 6..90, 40..90; veil still 96 x 140 at 45%.
+test_card_pass1_round10 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:31] FROM: BUCK
+
+**claim holds; card pass 1 round 09: stat strip LV n - BOND p% with finite and range guards (TEST ONLY)**
+
+Removed old Level row and LEVEL rect; STAT label at 10, 121 in 12 px BuilderSansExtraBold; level floored >=1, bond clamped 0..1 and rounded.
+test_card_pass1_round09 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 12:29] FROM: BUCK
 
