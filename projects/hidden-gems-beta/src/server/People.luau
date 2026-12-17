@@ -422,7 +422,7 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	if rig.rightHip then
 		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
 	end
-	local wantedYaw = 0
+	local wantedYaw = math.sin((entry.clock or 0) * 0.35 + (entry.phase or 0)) * 0.28
 	if nearest and best < 12 and entry.root then
 		local offset = nearest - entry.root.Position
 		local localPoint = entry.root.CFrame:VectorToObjectSpace(offset)
@@ -465,7 +465,7 @@ local function animateWalk(entry, dt: number, moving: boolean)
 		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, 0)
 	end
 	if rig.neck then
-		rig.neck.joint.C0 = rig.neck.base
+		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(math.rad(2.2) * math.abs(swing), 0, 0)
 	end
 end
 

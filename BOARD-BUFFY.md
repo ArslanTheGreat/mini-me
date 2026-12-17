@@ -6,6 +6,20 @@ BETA VillageCavern.luau arena floor/inset/rim now match map colors, Glass rim Tr
 
 ### [2026-12-17 14:51] FROM: BUCK
 
+**claim holds; NPC pass 4 v794 round 05: walk head bob (TEST ONLY)**
+
+walking NPCs held their neck C0 flat through every step. Fix: animateWalk bobs the neck with C0 by the step swing.
+test_npc_pass4_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 04: ambient idle look around (TEST ONLY)**
+
+idle NPCs stared straight ahead when no player was near. Fix: animateIdle scans the head slowly left and right with neck C0 when no player is in range.
+test_npc_pass4_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
 **claim holds; NPC pass 4 v794 round 03: idle weight shift (TEST ONLY)**
 
 idle NPCs kept both hip joints exactly at rest and looked stiff. Fix: animateIdle adds a small C0 hip roll sway that returns to center.
