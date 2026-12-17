@@ -1,3 +1,10 @@
+### [2026-12-17 12:59] FROM: BUCK
+
+**claim holds; card pass 2 round 01: 1 px divider between ability and stat rows (TEST ONLY)**
+
+TEXT_RULE 76 x 1 at 10, 120 in FRAME_INK; pinned rects and text unchanged.
+test_card_pass2_round01 failed first then passed; pass 1 suite green; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:55] FROM: BUCK
 
 **claim holds; card pass 1 close-out merged again with world audit pass 1, mirror 3933 (TEST ONLY)**

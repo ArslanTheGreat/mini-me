@@ -145,6 +145,8 @@ CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
 CardArt.TEXT_BOX = { x = 6, y = 106, w = 84, h = 28 }
 CardArt.ABILITY = { x = 10, y = 107, w = 76, h = 13 }
 CardArt.STAT = { x = 10, y = 121, w = 76, h = 13 }
+-- pass 232: a 1 px rule between the ability row and the stat row inside the text box
+CardArt.TEXT_RULE = { x = 10, y = 120, w = 76, h = 1 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
 local FRAME = Color3.fromRGB(54, 47, 40) -- #362F28, the stone frame plate
@@ -594,6 +596,9 @@ function CardArt.draw(parent, g, opts)
 	textBoxEdge.Thickness = 1
 	textBoxEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	textBoxEdge.Parent = textBox
+	local textRule = frame(root, "Text rule", UDim2.fromOffset(CardArt.TEXT_RULE.x, CardArt.TEXT_RULE.y),
+		UDim2.fromOffset(CardArt.TEXT_RULE.w, CardArt.TEXT_RULE.h), FRAME_INK)
+	textRule.ZIndex = 4
 
 	-- 2d. one static 1 px shine line in the rank colour, on the top edge of the strip: quiet, no tween
 	local shine = frame(root, "Rarity shine", UDim2.fromOffset(CardArt.SHINE.x, CardArt.SHINE.y),
