@@ -1,3 +1,17 @@
+### [2026-12-17 22:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 12: PickaxeJuiceClient.shake sanitizes shake seconds and amplitude (TEST ONLY)**
+
+shake now reads the row seconds and amplitude as numbers, falls back to the heavy or light defaults on invalid values, rejects non-positive seconds, and uses those locals in the loop and offset. Test scripts/test/test_pickaxe_pass19_round12.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 6: PickaxeSwing.measure requires a BasePart hand before casting (TEST ONLY)**
+
+measure now returns early unless both Handle and Right Arm hand are BaseParts before it reads their CFrame positions. Test scripts/test/test_pickaxe_pass19_round06.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
 ### [2026-12-17 22:44] FROM: BUCK
 
 **claim holds; pickaxe audit pass 19 round 11: PickaxeJuiceClient.flash sanitizes flash seconds and size (TEST ONLY)**

@@ -255,6 +255,7 @@ local state = {
 	hitStreak = 0,
 	hitHeat = 0,
 	barTween = nil,
+	frameTween = nil,
 }
 
 local function close(list)
@@ -289,6 +290,10 @@ local function clearLook()
 	-- PASS 307: the hit pool stays; its slots go back out of sight, so the pool is made once per session
 	clearBanner()
 	stopHitSounds()
+	if state.frameTween then
+		state.frameTween:Cancel()
+		state.frameTween = nil
+	end
 	local p = hitPool
 	if p then
 		if p.flash then
@@ -469,7 +474,20 @@ local function slash(at: Vector3, colour: Color3)
 		end)
 	end
 	table.clear(slot.tweens)
-	local span = math.rad(CONFIG.slashSpanDeg)
+	-- Pass 19 round 13: corrupted slash shape config must fall back before CFrame and Size math.
+	local function cfgNum(value, fallback)
+		local n = tonumber(value)
+		if not n or n ~= n or math.abs(n) == math.huge then
+			return fallback
+		end
+		return n
+	end
+	local slashSpanDeg = cfgNum(CONFIG.slashSpanDeg, 120)
+	local slashRadius = math.max(0.1, cfgNum(CONFIG.slashRadius, 2.0))
+	local slashLength = math.max(0.05, cfgNum(CONFIG.slashLength, 0.74))
+	local slashThickness = math.max(0.01, cfgNum(CONFIG.slashThickness, 0.16))
+	local slashDepth = math.max(0.01, cfgNum(CONFIG.slashDepth, 0.12))
+	local span = math.rad(slashSpanDeg)
 	local count = #slot.parts
 	local camera = workspace.CurrentCamera
 	local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
@@ -483,9 +501,9 @@ local function slash(at: Vector3, colour: Color3)
 	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
 	tiltDeg = tiltDeg + feel.extraTilt
 	tiltDeg = tiltDeg * Juice.hitStreakTilt(state.hitHeat)
-	local radius = CONFIG.slashRadius * feel.radiusScale
-	local length = CONFIG.slashLength * feel.lengthScale
-	local thickness = CONFIG.slashThickness * feel.thicknessScale
+	local radius = slashRadius * feel.radiusScale
+	local length = slashLength * feel.lengthScale
+	local thickness = slashThickness * feel.thicknessScale
 	local basis = CFrame.lookAt(center, center + look) * CFrame.Angles(0, 0, math.rad(tiltDeg))
 	for i, arc in ipairs(slot.parts) do
 		local t = if count > 1 then (i - 1) / (count - 1) else 0.5
@@ -496,7 +514,7 @@ local function slash(at: Vector3, colour: Color3)
 		local scaleFrom = math.clamp(finiteNumber(CONFIG.slashScaleFrom, 1.12), 1, 1.4)
 		local pop = math.clamp(finiteNumber(swing and swing.pop, 1), 0.7, 1.4)
 		scaleFrom = math.clamp(1 + (scaleFrom - 1) * pop, 1, 1.6)
-		arc.Size = Vector3.new(length * scaleFrom, thin * scaleFrom, CONFIG.slashDepth * scaleFrom)
+		arc.Size = Vector3.new(length * scaleFrom, thin * scaleFrom, slashDepth * scaleFrom)
 		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
 		arc.Color = safeColour
 		local segmentMix = 0.45 + 0.55 * math.abs(t - 0.5) * 2
@@ -513,7 +531,7 @@ local function slash(at: Vector3, colour: Color3)
 			if slot.token ~= token then
 				return
 			end
-			local baseSize = Vector3.new(length, thin, CONFIG.slashDepth)
+			local baseSize = Vector3.new(length, thin, slashDepth)
 			local tween = TweenService:Create(arc, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 				Transparency = 1,
 				Size = baseSize,
@@ -685,9 +703,10 @@ local function impactFrameFlash()
 	impactFrame.BackgroundTransparency = 0.12 - Juice.hitStreakGlow(state.hitHeat) * 0.08
 	local flash = Juice.hitStreakFlash(state.hitHeat)
 	impactFrame.BackgroundTransparency = math.clamp(impactFrame.BackgroundTransparency * flash, 0.02, 0.9)
-	impactTint.Brightness = CONFIG.impactFrameBrightness
-	impactTint.Contrast = CONFIG.impactFrameContrast
-	impactTint.Saturation = CONFIG.impactFrameSaturation
+	-- Pass 19 round 15: tint config must be finite before it reaches ColorCorrectionEffect.
+	impactTint.Brightness = math.clamp(finiteNumber(CONFIG.impactFrameBrightness, 0.08), 0, 0.6)
+	impactTint.Contrast = math.clamp(finiteNumber(CONFIG.impactFrameContrast, 0.25), 0, 0.8)
+	impactTint.Saturation = math.clamp(finiteNumber(CONFIG.impactFrameSaturation, -0.25), -0.6, 0.1)
 	impactTint.Enabled = true
 	impactTint.Brightness = math.clamp(impactTint.Brightness * scale, 0, 0.6)
 	impactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)
@@ -716,7 +735,13 @@ local function impactFrameFlash()
 		})
 		state.barTween:Play()
 	end
-	TweenService:Create(impactFrame, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
+	-- Pass 19 round 14: a newer hit cancels the old frame tween so it cannot fade the new flash early.
+	if state.frameTween then
+		state.frameTween:Cancel()
+		state.frameTween = nil
+	end
+	state.frameTween = TweenService:Create(impactFrame, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 })
+	state.frameTween:Play()
 	task.delay(seconds, function()
 		if state.impactToken ~= token then
 			return
@@ -751,20 +776,29 @@ local function shake(heavy: boolean)
 	if not humanoid then
 		return
 	end
-	local row = if heavy then CONFIG.shakeHeavy else CONFIG.shakeLight
+	-- Pass 19 round 12: a corrupted shake row must fall back to the heavy or light defaults.
+	local rawRow = if heavy then CONFIG.shakeHeavy else CONFIG.shakeLight
+	local rowSeconds = tonumber(rawRow and rawRow.seconds) or (if heavy then 0.20 else 0.12)
+	if rowSeconds ~= rowSeconds or rowSeconds <= 0 or math.abs(rowSeconds) == math.huge then
+		rowSeconds = if heavy then 0.20 else 0.12
+	end
+	local rowAmplitude = tonumber(rawRow and rawRow.amplitude) or (if heavy then 0.16 else 0.06)
+	if rowAmplitude ~= rowAmplitude or math.abs(rowAmplitude) == math.huge then
+		rowAmplitude = if heavy then 0.16 else 0.06
+	end
 	state.shakeToken += 1
 	local token = state.shakeToken
 	task.spawn(function()
 		local started = os.clock()
-		while os.clock() - started < row.seconds do
+		while os.clock() - started < rowSeconds do
 			-- Pass 8 round 12: stop on death or when the player turns /shake off mid-shake.
 			if state.shakeToken ~= token or not humanoid.Parent
 				or player:GetAttribute("HG_CamShake") ~= true
 				or (type(humanoid.Health) == "number" and not (humanoid.Health > 0)) then
 				break
 			end
-			local k = 1 - (os.clock() - started) / row.seconds
-			local a = row.amplitude * k
+			local k = 1 - (os.clock() - started) / rowSeconds
+			local a = rowAmplitude * k
 			humanoid.CameraOffset = Vector3.new(math.random(-100, 100) / 100 * a, math.random(-100, 100) / 100 * a, 0)
 			RunService.RenderStepped:Wait()
 		end
@@ -953,23 +987,34 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 		slot.labelTween:Cancel()
 		slot.labelTween = nil
 	end
+	-- Pass 19 round 16: corrupted number timing, rise and sizes must fall back before TweenInfo and TextSize.
+	local numberSeconds = tonumber(CONFIG.numberSeconds) or 0.7
+	if numberSeconds ~= numberSeconds or numberSeconds <= 0 or math.abs(numberSeconds) == math.huge then
+		numberSeconds = 0.7
+	end
+	local numberRise = tonumber(CONFIG.numberRise) or 2.4
+	if numberRise ~= numberRise or math.abs(numberRise) == math.huge then
+		numberRise = 2.4
+	end
+	local numberSize = math.clamp(finiteNumber(CONFIG.numberSize, 26), 8, 72)
+	local criticalSize = math.clamp(finiteNumber(CONFIG.criticalSize, 34), 8, 96)
 	host.CFrame = CFrame.new(at)
 	slot.billboard.Enabled = true
-	label.TextSize = if critical then CONFIG.criticalSize else CONFIG.numberSize
+	label.TextSize = if critical then criticalSize else numberSize
 	label.TextColor3 = if critical then CONFIG.criticalColour else Color3.fromRGB(246, 240, 230)
 	label.TextStrokeTransparency = 0.35
 	label.TextTransparency = 0
 	label.Text = if critical then "CRITICAL " .. tostring(points) else tostring(points)
-	slot.tween = TweenService:Create(host, TweenInfo.new(CONFIG.numberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		CFrame = host.CFrame * CFrame.new(0, CONFIG.numberRise, 0),
+	slot.tween = TweenService:Create(host, TweenInfo.new(numberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		CFrame = host.CFrame * CFrame.new(0, numberRise, 0),
 	})
 	slot.tween:Play()
-	slot.labelTween = TweenService:Create(label, TweenInfo.new(CONFIG.numberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+	slot.labelTween = TweenService:Create(label, TweenInfo.new(numberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
 		TextTransparency = 1,
 		TextStrokeTransparency = 1,
 	})
 	slot.labelTween:Play()
-	task.delay(CONFIG.numberSeconds + 0.1, function()
+	task.delay(numberSeconds + 0.1, function()
 		-- Pass 10 round 11: a destroyed pooled number host or billboard must not be written by a late timer.
 		if slot.token == token and host and host.Parent then
 			host.CFrame = PARK
