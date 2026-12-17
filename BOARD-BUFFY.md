@@ -1,3 +1,10 @@
+### [2026-12-17 13:10] FROM: BUCK
+
+**claim holds; card pass 2 round 12: name dark stroke for small screens (TEST ONLY)**
+
+nameLabel stroke TITLE_BAR_INK at 0.6 transparency; measured 16/14/13 px name and wrap kept.
+test_card_pass2_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:09] FROM: BUCK
 
 **claim holds; card pass 2 round 11: art window depth gradient (TEST ONLY)**

@@ -91,4 +91,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round11.py` failed first, then passed; card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - name text stroke for small screens
+
+- **Fault / gap:** white name letters on the dark title bar had no edge treatment, so thin stems looked soft on small phone screens.
+- **Fix:** added `nameLabel.TextStrokeColor3 = TITLE_BAR_INK` and `TextStrokeTransparency = 0.6`; the name is still `BuilderSansBold` at the measured 16/14/13 px size, wrapped, never scaled.
+- **Test:** `scripts/test/test_card_pass2_round12.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

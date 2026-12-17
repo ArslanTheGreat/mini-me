@@ -681,6 +681,9 @@ function CardArt.draw(parent, g, opts)
 	nameLabel.TextWrapped = true
 	nameLabel.TextTruncate = Enum.TextTruncate.None
 	nameLabel.TextYAlignment = Enum.TextYAlignment.Center
+	-- pass 232: a quiet dark stroke keeps thin letters crisp on phones
+	nameLabel.TextStrokeColor3 = TITLE_BAR_INK
+	nameLabel.TextStrokeTransparency = 0.6
 	nameLabel:SetAttribute("NameSize", nameLabel.TextSize)
 	nameLabel.ZIndex = 5
 
