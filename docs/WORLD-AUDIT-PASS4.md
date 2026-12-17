@@ -37,4 +37,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round4.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - BETA FallSave start guarded against duplicate loops
+
+- **Fault / gap:** BETA `FallSave.luau` had an unguarded `FallSave.start()`, so a second start would connect another Heartbeat step and duplicate fall/save work.
+- **Fix:** Added the map's `local started = false` flag with `if started then return end` and `started = true` before `fixStraySpawns()` and Heartbeat connect in BETA; kept spawn cleanup and heartbeat contract.
+- **Test:** `scripts/test/test_world_pass4_round5.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

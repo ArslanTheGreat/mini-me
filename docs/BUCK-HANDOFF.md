@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:44 Central (Thursday) (BUCK) - world audit pass 4 round 5 (TEST ONLY)
+
+- **Round 5:** BETA `src/server/FallSave.luau` FallSave.start now guarded by started flag before fixStraySpawns; test_world_pass4_round5 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:44 Central (Thursday) (BUCK) - world audit pass 4 round 4 (TEST ONLY)
 
 - **Round 4:** BETA `src/server/FallRig.luau` FallRig.start now guarded with started flag and early return; test_world_pass4_round4 failed first then 2 OK.
