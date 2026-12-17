@@ -42,4 +42,25 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round4.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - Quality settings width rejects non-finite viewport width
+
+- **Fault / gap:** `client/QualityClient.luau` `panelWidth` used raw `camera.ViewportSize.X`; a NaN or infinite width skipped the intended 1280 fallback and could produce an invalid settings panel width.
+- **Fix:** Added a `finiteNumber(value, fallback)` helper and changed `panelWidth` to `finiteNumber(camera and camera.ViewportSize.X, 1280)` before the existing 320/240 width clamp. Applied identically to BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass2_round5.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - Travel-door prompt hold ends on touch release
+
+- **Fault / gap:** `client/TravelDoorsClient.luau` ended a prompt hold only when the release event was the exact same InputObject or when both press and release were `MouseButton1` with the same type. On touch, a release with a different InputObject left `heldPrompt` and the prompt hold active, so the next prompt could be stuck.
+- **Fix:** Changed the `InputEnded` match to accept the same event or any release whose `UserInputType` matches `pressEvent` and is `Touch` or `MouseButton1`, then calls `finishPrompt()`. Applied identically to BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass2_round6.py` failed first (2 tests, 1 failure), then passed (2 tests OK; existing travel-door tests 21 OK (skipped=7)).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - Photo helper rejects non-finite distance, height and angle
+
+- **Fault / gap:** `client/PhotoHelper.luau` `shoot` used `tonumber(distance) or 20`, `tonumber(height) or 1.6` and `math.rad(tonumber(angle) or 0)`. NaN and infinite numbers pass `tonumber`, so a bad `_G.HG_SHOT` or attribute spec produced a non-finite camera position, floor ray or sight line.
+- **Fix:** Added a `finiteNumber(value, fallback)` helper and parsed distance, height and angle through it with the existing 20, 1.6 and 0 fallbacks. Applied identically to BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass2_round7.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
