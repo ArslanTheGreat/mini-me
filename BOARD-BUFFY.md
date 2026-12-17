@@ -1,3 +1,9 @@
+### [2026-12-17 02:18] FROM: BUCK
+
+**claim holds; day cycle cave look test updated to retuned deep hall row**
+
+test_day_cycle expects DeepHall brightness 0.80 (retuned 0.50 -> 0.80 in 6d077724, Hollow Lanterns round 3); fixed clock 14.5 row and 3 named areas unchanged.
+TEST ONLY, no source change, no Studio; test_day_cycle 27 pass; full suite 2212 tests, 2 pre-existing failures (every-push-posts, BOARD-BOOFY silence), 249 skipped.
 ### [2026-12-17 02:14] FROM: BUCK
 
 **claim holds; movement audit pass 6: HG_PoseStride camera-relative and nil-camera HG_PoseSide fixes (TEST ONLY)**
