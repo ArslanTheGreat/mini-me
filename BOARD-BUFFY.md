@@ -1,5 +1,12 @@
 ### [2026-12-17 02:58] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 18: PickaxeClient.bindTool attaches an already equipped pickaxe at bind time (TEST ONLY)**
+
+bindTool only connected Equipped and Unequipped, so a pickaxe already in the character when the script or respawn watcher first bound it never attached swing grip or shoulder carry until a later re-equip.
+bindTool now fits, records equippedChar, attaches and idles swing, and attaches shoulder carry immediately when the bound pickaxe is enabled and already parented to player.Character. Focused pass 15 round 18 test passes; all 501 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:58] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 17: MineLifeClient.swingGap sanitizes a bad HIT_INTERVAL fallback (TEST ONLY)**
 
 swingGap ended with PickaxeTiers.HIT_INTERVAL or 0.66, so a NaN, zero, negative or infinite HIT_INTERVAL removed or poisoned the swing cooldown.

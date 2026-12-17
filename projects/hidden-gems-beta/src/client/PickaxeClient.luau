@@ -187,6 +187,15 @@ local function bindTool(tool)
 		PickaxeCarry.detach(tool, char)
 		print(string.format("[Pick] %s put away: joint released, frame loop stopped", tool.Name))
 	end)
+	-- Pass 15 round 18: an already equipped pickaxe must bind swing grip and carry when bindTool first sees it.
+	local charNow = player.Character
+	if charNow and tool.Parent == charNow and tool.Enabled ~= false then
+		fit(tool)
+		equippedChar[tool] = charNow
+		PickaxeSwing.attach(tool, charNow)
+		PickaxeSwing.idle(charNow)
+		PickaxeCarry.attach(tool, charNow)
+	end
 end
 
 -- Pass 3 round 20: a respawn hands the pickaxe back after the server's 0.6 s sync and 0.8 s equip.
