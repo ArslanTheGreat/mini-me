@@ -441,6 +441,10 @@ function ToolOwn.start()
 			local hum = char:FindFirstChildOfClass("Humanoid")
 			local bag = player:FindFirstChildOfClass("Backpack")
 			if hum and bag then
+				-- Pass 5 round 2: do not hand a tool to a body that is already dead.
+				if type(hum.Health) == "number" and hum.Health <= 0 then
+					return
+				end
 				ToolOwn.sync(player)
 				if player.Character == char and char.Parent then
 					pcall(ToolOwn.equip, player, "pickaxe")

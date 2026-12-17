@@ -123,6 +123,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 5 round 02** - Refuse a dead respawn body in ToolOwn.handBack. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round02.py`. Proof: `captures/pickaxe-audit-pass5/round-02/`.
+
 - **Pass 5 round 01** - Refuse a dead Humanoid in ToolOwn.equip. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round01.py`. Proof: `captures/pickaxe-audit-pass5/round-01/`.
 
 - **Pass 4 round 20** - Read the equipped pickaxe Tier in MineLifeClient.pickTier. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round20.py`. Proof: `captures/pickaxe-audit-pass4/round-20/`.

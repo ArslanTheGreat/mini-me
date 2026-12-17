@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 02
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round02.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round02  # before fix
+F
+======================================================================
+FAIL: test_handback_refuses_dead_humanoid (scripts.test.test_pickaxe_pass5_round02.PickaxePass5Round02Test.test_handback_refuses_dead_humanoid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round02.py", line 18, in test_handback_refuses_dead_humanoid
+    self.assertIn('if type(hum.Health) == "number" and hum.Health <= 0 then', fn)
+AssertionError: 'if type(hum.Health) == "number" and hum.Health <= 0 then' not found in 'local function handBack(player, char)\n\t\twhile player.Parent and player.Character == char and char.Parent do\n\t\t\tlocal hum = char:FindFirstChildOfClass("Humanoid")\n\t\t\tlocal bag = player:FindFirstChildOfClass("Backpack")\n\t\t\tif hum and bag then\n\t\t\t\tToolOwn.sync(player)\n\t\t\t\tif player.Character == char and char.Parent then\n\t\t\t\t\tpcall(ToolOwn.equip, player, "pickaxe")\n\t\t\t\tend\n\t\t\t\treturn\n\t\t\tend\n\t\t\ttask.wait()\n\t\tend\n\tend\n\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round02 scripts.test.test_map_pass4_round3 scripts.test.test_pickaxe_assets  # after fix
+............................................
+----------------------------------------------------------------------
+Ran 44 tests in 0.027s
+
+OK
+EXIT=0
