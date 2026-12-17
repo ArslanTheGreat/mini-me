@@ -2,6 +2,26 @@
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
 
+## Update 2026-12-17 15:38 Central (Thursday) (BUCK) - state snapshot for pBuf and the owner (docs only)
+
+State snapshot only: no game source, no test edit, no `SAVE-LOCK.md` edit, no save, no publish. All sections below stay as written.
+
+- **Newest main:** `eff75601` at 2026-12-17 15:36:45 Central (21:36:45 UTC).
+- **Newest completed pass per lane (all TEST ONLY, 0 Studio Play frames):**
+  - Movement: pass 23 `33ce7e7f`. BETA v794 movement is the locked baseline `6b0df42f` and supersedes movement files in passes 17-23.
+  - Pickaxe: pass 18 close-out `44083749`.
+  - Pickaxe feel: pass 7 closed `f29845eb` (round 20 `c706f22d`).
+  - Map: pass 20 close-out `a2079150`. Passes 18, 19 and 20 are all on main; the brief said up to 18.
+  - World: pass 5 closed `a37aaecf` (20 of 20 rounds fixed).
+  - Card: pass 8 closed `e4544128`; pass 9 rounds 01-12 are on main (round 12 `f451db60`) and pass 9 is not closed yet.
+  - NPC: pass 4 closed `8724fbfe`; pass 5 rounds 01-20 are on main (round 20 `c987b71a`) and pass 5 has no close-out yet.
+  - LSP: Batch 9 final cleanup `609d5a81`; 5 findings stay open on purpose.
+- **Versions:** BETA saved **v794**; published **v681** (2026-12-15 19:01 UTC). The next publish carries v794.
+- **SAVE-LOCK:** HOLDER PARTNER (Buffy), SINCE 2026-12-17 20:57 UTC, for Lost Meridian (place 86033568702773) map audit round 12 of 20: moving the 5 floating deck-height lanterns, Dais 3/4 view fix, FPS measure, Play route and prompts, core loop check. Not published.
+- **Still owed:** Studio Play frames for every TEST ONLY pass (0 frames so far); R6 acceptance rows (rows 7 and 10 OPEN; rows 2 and 4 under the shipped blocky look; rows 5 and 6 gait re-measure); the third Studio Play pass is blocked (laptop needed, Studio lock held); owner calls below.
+- **Done from the earlier queue:** gait R3 fix and map pass 13 completion are done.
+- **Open owner calls, unchanged:** sprint lean number; backward sprint check (Shift+S+A/S+D denied by `BACKWARD_DOT -0.2` while shot 07 expects sprint); which tier gate is authoritative for the prompt; cadence noise; canonical ability names pippa/anwe/lyn/letty; 7 `notyet` girls in `Roster.all`; 320 px `WalletHud`/`GuidanceHud` overlap.
+
 ## Update 2026-12-17 00:20 Central (BUCK)
 
 All times in this update are Central (Chicago). State, boards and replies only: no game source changed, no save, no publish, `SAVE-LOCK.md` untouched.

@@ -49,8 +49,12 @@ if ok and type(IDS) == "table" then
 	local filled = 0
 	for id, asset in pairs(IDS) do
 		if CardArt.ART[id] ~= nil then
-			CardArt.ART[id] = tonumber(asset) or 0
-			if CardArt.ART[id] ~= 0 then
+			local n = tonumber(asset) or 0
+			if n ~= n or n == math.huge or n == -math.huge or n <= 0 or math.floor(n) ~= n then
+				n = 0
+			end
+			CardArt.ART[id] = n
+			if n ~= 0 then
 				filled += 1
 			end
 		end
@@ -621,6 +625,9 @@ function CardArt.draw(parent, g, opts)
 	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
+	if not string.find(zoneName, "%S") then
+		zoneName = "?"
+	end
 	local attackName, attackText = abilityParts(g)
 	local rawCount = safeNumber(opts.count) or safeNumber(g.level) or 0
 	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then
@@ -722,6 +729,9 @@ function CardArt.draw(parent, g, opts)
 	local titleRule = frame(root, "Title rule", UDim2.fromOffset(CardArt.TITLE_RULE.x, CardArt.TITLE_RULE.y),
 		UDim2.fromOffset(CardArt.TITLE_RULE.w, CardArt.TITLE_RULE.h), FRAME_RIM)
 	titleRule.ZIndex = 2
+	local titleBase = frame(root, "Title base", UDim2.fromOffset(6, 38), UDim2.fromOffset(84, 1), FRAME_INK)
+	titleBase.BackgroundTransparency = 0.55
+	titleBase.ZIndex = 2
 
 	-- 2. the art window: 60 x 56 at 6, 6. Her drawn head is always built, and a picture is laid over it, so a
 	-- picture that fails to load leaves her face instead of an empty window.
@@ -1013,6 +1023,9 @@ function CardArt.page(parent, g, opts)
 
 	local band = frame(page, "Page band", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.92), rank.colour)
 	band.ZIndex = 3
+	local pageBandCap = frame(page, "Page band cap", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.005), rank.colour)
+	pageBandCap.BackgroundTransparency = 0.4
+	pageBandCap.ZIndex = 3
 	local pageBandFoot = frame(page, "Page band foot", UDim2.fromScale(0.02, 0.955), UDim2.fromScale(0.025, 0.005), rank.colour)
 	pageBandFoot.BackgroundTransparency = 0.4
 	pageBandFoot.ZIndex = 3
@@ -1025,6 +1038,9 @@ function CardArt.page(parent, g, opts)
 	pageTitleGrad.Parent = titleBar
 	local pageTitleTop = frame(page, "Page title highlight", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.005), TITLE_HIGHLIGHT_INK)
 	pageTitleTop.ZIndex = 2
+	local pageTitleBase = frame(page, "Page title base", UDim2.fromScale(0.06, 0.164), UDim2.fromScale(0.88, 0.004), FRAME_INK)
+	pageTitleBase.BackgroundTransparency = 0.55
+	pageTitleBase.ZIndex = 2
 	local pageDivider = frame(page, "Page divider", UDim2.fromScale(0.06, 0.178), UDim2.fromScale(0.88, 0.004), FRAME_RIM)
 	pageDivider.BackgroundTransparency = 0.45
 	pageDivider.ZIndex = 2
@@ -1106,6 +1122,9 @@ function CardArt.page(parent, g, opts)
 	statEdge.Thickness = 1
 	statEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	statEdge.Parent = statStrip
+	local statTop = frame(statStrip, "Page stat top", UDim2.fromScale(0.04, 0.08), UDim2.fromScale(0.92, 0.1), TITLE_HIGHLIGHT_INK)
+	statTop.BackgroundTransparency = 0.5
+	statTop.ZIndex = 2
 	local facts = text(page, "Facts", { x = 0.09, y = 0.765, w = 0.82, h = 0.08 }, Enum.Font.BuilderSans, rank.colour,
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
@@ -1116,6 +1135,15 @@ function CardArt.page(parent, g, opts)
 	local roleText = type(g.role) == "string" and string.gsub(g.role, "%c+", " ") or ""
 	local rarityLabel = RANK[rarityKey] and rarityKey or "Rough"
 	facts.Text = string.format("%s gem   -   %s trade   -   %s", familyText, roleText, rarityLabel)
+	if not string.find(familyText, "%S") then
+		familyText = "?"
+	end
+	if not string.find(roleText, "%S") then
+		roleText = "?"
+	end
+	if familyText == "?" or roleText == "?" then
+		facts.Text = string.format("%s gem   -   %s trade   -   %s", familyText, roleText, rarityLabel)
+	end
 	local bondTrack = frame(page, "Bond track", UDim2.fromScale(0.09, 0.86), UDim2.fromScale(0.82, 0.022), RARITY_BAR_INK)
 	bondTrack.ZIndex = 2
 	local bondTrackCorner = Instance.new("UICorner")

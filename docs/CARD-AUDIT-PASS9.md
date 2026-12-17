@@ -73,3 +73,59 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after the pinned type guard and girl lookup, return before pendingGirl for a numeric NaN, math.huge or -math.huge girlId; string ids and finite numbers follow the same chip and reveal path.
 - **Test:** `scripts/test/test_card_pass9_round10.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line non-finite numeric guard present after the pinned guard and before pendingGirl. TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - blank string slot id safe names
+
+- **Fault / gap:** pass 8 made table, NaN and infinite ids use ? in slot names but a blank string id still produced Slot  and Card slot  with no visible name.
+- **Fix:** after the pinned edge and grid slot.Name lines, if slotId is empty set the name to Slot ? or Card slot ?; all existing id guards, names and layout lines kept.
+- **Test:** `scripts/test/test_card_pass9_round11.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line blank slotId name fallback present after pinned edge and grid slot names. TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - clean uploaded art ids at load
+
+- **Fault / gap:** CardArt.ART filled from CardArtIds accepted NaN, infinite, zero, negative and fractional asset values, counted them as painted pictures and only rejected them later in cleanArtId.
+- **Fix:** normalize each loaded asset id to a finite positive whole number or 0 before storing and count only nonzero ids; cleanArtId, artId, hasPicture and awaitsPicture stay unchanged.
+- **Test:** `scripts/test/test_card_pass9_round12.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean load-time guard present in the IDS loop and no raw tonumber assignment left. TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - tap page facts blank family role fallback
+
+- **Fault / gap:** a row with a table, number or space-only family or role left the tap page facts line as gem and trade labels with empty words beside them.
+- **Fix:** keep the pinned facts line and add a fallback after it: replace a family or role with no visible text by ?, and redraw the facts line when either fell back; rarity fallback, text stroke and layout kept.
+- **Test:** `scripts/test/test_card_pass9_round13.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 10-line family and role placeholder fallback present after the pinned facts line and before Bond track. TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - card title bar base hairline
+
+- **Fault / gap:** the title bar ended in the pale Title rule with no dark shadow line beneath it, so at a distance the top block blurred into the art window top edge.
+- **Fix:** add a static neutral FRAME_INK hairline Title base 84 x 1 at 6, 38 with 0.55 transparency and ZIndex 2 after Title rule and before the art window; title bevel, highlight and rule kept.
+- **Test:** `scripts/test/test_card_pass9_round14.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Title base present between Title rule and the art window comment. TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - tap page title base hairline
+
+- **Fault / gap:** the tap page title bar had a top highlight but no lower shadow line before the divider, so at page size the title block ended flat.
+- **Fix:** add a static neutral FRAME_INK Page title base line at 0.06, 0.164 scale width 0.88 height 0.004 with 0.55 transparency and ZIndex 2 after Page title highlight and before Page divider; title bevel and heading kept.
+- **Test:** `scripts/test/test_card_pass9_round15.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Page title base present between Page title highlight and Page divider. TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - tap page band top cap
+
+- **Fault / gap:** the tap page rank band had a foot at the bottom only, so its top end stopped square against the stone frame.
+- **Fix:** add a static Page band cap 0.025 x 0.005 scale rank-colour line at 0.02, 0.04 with 0.4 transparency and ZIndex 3 after Page band and before Page band foot; the long band and foot stay unchanged.
+- **Test:** `scripts/test/test_card_pass9_round16.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Page band cap present between Page band and Page band foot. TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - tap page stat strip top highlight
+
+- **Fault / gap:** the tap page stat strip had a rim stroke and no inside highlight, so the gem, trade and rarity words sat in a flat dark plate.
+- **Fix:** add a static neutral TITLE_HIGHLIGHT_INK Page stat top line inside statStrip at 0.04, 0.08 scale width 0.92 height 0.1 with 0.5 transparency and ZIndex 2 after the strip edge and before the facts label; strip size, edge and facts kept.
+- **Test:** `scripts/test/test_card_pass9_round17.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Page stat top block present inside statStrip before the facts label. TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - not-met veil blank zone fallback
+
+- **Fault / gap:** a row with a table, number or space-only zoneName left the not-met veil Where line blank, so a locked card showed her tag with no place beside it.
+- **Fix:** after cleaning control characters from zoneName, replace a name with no visible text by ?; the short string guard, Where line layout and veil opacity stay the same.
+- **Test:** `scripts/test/test_card_pass9_round18.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line zoneName placeholder guard present after control clean and before the Where line. TEST ONLY, 0 Studio Play frames.

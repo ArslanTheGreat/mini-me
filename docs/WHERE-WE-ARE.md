@@ -1,3 +1,53 @@
+## Update 2026-12-17 15:39 Central - world audit pass 6 round 4 (TEST ONLY)
+
+- Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:39 Central - world audit pass 6 round 3 (TEST ONLY)
+
+- Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:39 Central - world audit pass 6 round 2 (TEST ONLY)
+
+- Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:39 Central - world audit pass 6 round 1 (TEST ONLY)
+
+- Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:38 Central (Thursday) (BUCK) - state snapshot for pBuf and the owner (docs only)
+
+State snapshot only: no game source, no test edit, no `SAVE-LOCK.md` edit, no save, no publish.
+
+- **Newest main:** `eff75601` at 2026-12-17 15:36:45 Central (21:36:45 UTC).
+- **Newest completed pass per lane (all TEST ONLY, 0 Studio Play frames):**
+  - Movement: pass 23 `33ce7e7f`. BETA v794 movement is the locked baseline `6b0df42f` and supersedes movement files in passes 17-23.
+  - Pickaxe: pass 18 close-out `44083749`.
+  - Pickaxe feel: pass 7 closed `f29845eb` (round 20 `c706f22d`).
+  - Map: pass 20 close-out `a2079150`. Passes 18, 19 and 20 are all on main; the brief said up to 18.
+  - World: pass 5 closed `a37aaecf` (20 of 20 rounds fixed).
+  - Card: pass 8 closed `e4544128`; pass 9 rounds 01-12 are on main (round 12 `f451db60`) and pass 9 is not closed yet.
+  - NPC: pass 4 closed `8724fbfe`; pass 5 rounds 01-20 are on main (round 20 `c987b71a`) and pass 5 has no close-out yet.
+  - LSP: Batch 9 final cleanup `609d5a81`; 5 findings stay open on purpose.
+- **Versions:** BETA saved **v794**; published **v681** (2026-12-15 19:01 UTC). The next publish carries v794.
+- **SAVE-LOCK:** HOLDER PARTNER (Buffy), SINCE 2026-12-17 20:57 UTC, for Lost Meridian (place 86033568702773) map audit round 12 of 20: moving the 5 floating deck-height lanterns, Dais 3/4 view fix, FPS measure, Play route and prompts, core loop check. Not published.
+- **Still owed:** Studio Play frames for every TEST ONLY pass (0 frames so far); R6 acceptance rows (rows 7 and 10 OPEN; rows 2 and 4 under the shipped blocky look; rows 5 and 6 gait re-measure); the third Studio Play pass is blocked (laptop needed, Studio lock held); owner calls listed below.
+- **Done from the earlier queue:** gait R3 fix and map pass 13 completion are done.
+- **Open owner calls, unchanged:** sprint lean number; backward sprint check (Shift+S+A/S+D denied by `BACKWARD_DOT -0.2` while shot 07 expects sprint); which tier gate is authoritative for the prompt; cadence noise; canonical ability names pippa/anwe/lyn/letty; 7 `notyet` girls in `Roster.all`; 320 px `WalletHud`/`GuidanceHud` overlap.
+
+## Update 2026-12-17 15:35 Central - NPC pass 5 v794 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 5 NPC rounds closed on the repo side: area tags/default faces/outfit colours; double blink, attentive sway and area scan range; speed-scaled walk bob and shoulder C0 roll; door clearance by door size, 7.5-stud fallback spacing and minimum walk segment; TalkBox hide attribute cleanup and open-only close notify; NpcTalk custom line dedupe and clipped punctuation cleanup; trimmed People lines, display name, PersonName and PersonRole; proof `docs/NPC-AUDIT-PASS5.md`, 20 hashed `TEST ONLY` ledger rows; 100-test NPC regression OK; 0 Studio Play frames, checklist owed on TahaLaptop.
+
+## Update 2026-12-17 15:35 Central (Thursday) - guardian sweep 6: board blocks and ledger rows restored (TEST ONLY)
+
+- Swept `dafa7672` -> `07cc7d1c`: card pass 8 close-out, card pass 9 rounds, pickaxe feel pass 7, world pass 5 rounds and NPC pass 5 rounds are on main. All branches 0 ahead; `.tmp_npc/pass5-wt` active uncommitted work left untouched.
+- Restored 67 missing `BOARD-BUFFY.md` history blocks and sorted entries; deduped 15 repeated `docs/PROOF-LEDGER.md` rows keeping hashed rows over `pending`; all ledger keys present, handoff and where-we-are complete.
+- `proof_ledger.py --check` clean; `maintain.py --check --tests 4430` only source/feed digest gate red; mirror synced to 4430; backups present; no save, no publish.
+
 ## Update 2026-12-17 15:33 Central - world audit pass 5 close-out (TEST ONLY)
 
 - World pass 5 close-out: 20 of 20 rounds fixed and pushed; full suite 4403 tests, failures=8, errors=4, skipped=1845; Studio Play checklist owed on TahaLaptop; 0 Play frames; TEST ONLY.
