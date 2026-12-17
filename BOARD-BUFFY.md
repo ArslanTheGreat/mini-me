@@ -1,5 +1,12 @@
 ### [2026-12-17 13:55] FROM: BUCK
 
+**claim holds; card pass 4 round 03: rank badge outline (TEST ONLY)**
+
+CardArt adds a quiet rank-colour Badge edge UIStroke to the rank badge; box and letter kept.
+test_card_pass4_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:55] FROM: BUCK
+
 **claim holds; card pass 4 round 02: art window top edge line (TEST ONLY)**
 
 CardArt adds a static 1 px FRAME_RIM Art top line at the top of the art window; layout kept.

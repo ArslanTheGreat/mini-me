@@ -26,4 +26,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round02.py` failed first, then passed; pass 2 round 4 and pass 3 round 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - rank badge stone outline
+
+- **Fault / gap:** the rank badge letter had no edge of its own, so on busy ranks it blended into the rarity strip and sheen.
+- **Fix:** added a `Badge edge` `UIStroke` on `rankBadge` in `rank.colour`, thickness 1, 0.55 transparency, Border mode, after the badge ZIndex. Badge box, letter, rank tick and sheen stay.
+- **Test:** `scripts/test/test_card_pass4_round03.py` failed first, then passed; pass 2 round 9 and pass 3 round 15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
