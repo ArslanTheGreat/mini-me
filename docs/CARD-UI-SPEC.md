@@ -387,3 +387,19 @@ TahaLaptop). Extra research is in `docs/CARD-LOOK-RESEARCH.md` section 7; close-
 | 320 / 720 fit | `detailMetrics(viewW, viewH)`: 320 x 568 -> panel 296 x 544, card 128 x 187, page 268 x 280; 720 x 1024 -> panel 420 x 700, card 188 x 274, page 392 x 333; card never under 96 x 140, page never under 267 px tall (bond row >= 12 px), shorter screens scroll |
 | companion | `local cardsOn = false` in `GirlCompanions` (BETA and map); B toggles; hidden by default |
 | proof | `scripts/test/test_card_look_pass2.py` 12 tests OK; card suite 315 OK (skipped=34); UI contract 2 OK; full suite 4542 OK before late lane merges (skipped=1863), 4559 tests after merge; synthetic mockups in `captures/card-look-redesign/`; TEST ONLY, 0 Studio Play frames |
+
+## 23. Pass 10 - plate caps, page feet and odd-data safety (TEST ONLY)
+
+Pass 10 keeps every pass 1 to 9 number and card look pass 2 layout, and adds plate end lines, short-screen filter hide and safe fallbacks for more odd names and ids.
+
+| area | pass 10 decision |
+|---|---|
+| card face and plates | `Art base` 84 x 1 FRAME_INK at 6, 89, 0.55 transparency; `Rarity end` 1 x 12 FRAME_INK at 89, 92, 0.5; `Rarity start` 1 x 12 FRAME_RIM at 6, 92, 0.55; `Frame left` 1 x 128 FRAME_RIM at 2, 6, 0.7; `Plate top` 8 x 1 TITLE_HIGHLIGHT_INK inside token plate at 3, 2, 0.55 |
+| tap page | `Page stat foot` 0.92 x 0.1 FRAME_INK inside stat strip at 0.04, 0.86, 0.55; `Description foot` 0.92 x 0.04 FRAME_RIM inside description box at 0.04, 0.94, 0.6; `Page base` 0.88 x 0.004 FRAME_INK at 0.06, 0.985, 0.55; `Page top` 0.88 x 0.003 FRAME_RIM at 0.06, 0.034, 0.6 |
+| billboard and reveal | `Back shadow base` 0.82 x 0.02 neutral stone line inside outer shadow at 0.5, 0.92, 0.82; `cinemaLine` dark text stroke at 0.4 transparency |
+| short phone grid | `layoutFilters` sets `filterBar.Visible = scrollY >= 52 + barH + 4` after the scroll height clamp, so the filter bar hides only when the scroll would overlap it |
+| safe names and ids | `byId` write skips nil and NaN girl ids; `togglePage` accepts only a boolean and toggles otherwise; card face, tap page heading and reveal cinema fall back to `?` for whitespace-only names and ids; edge and grid slots use safe slot names for whitespace-only ids; reveal chip strips control characters; whitespace-only `EdgeMenu` does not hide cards |
+| guard | pass 10 round 20 checks BETA/map parity, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans only, one `TextScaled = true`, pass 10 markers and all 20 round tests |
+| proof | pass 10 proof is `docs/CARD-AUDIT-PASS10.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
+
+The proof for pass 10 is `docs/CARD-AUDIT-PASS10.md`; it is TEST ONLY, 0 Studio Play frames.

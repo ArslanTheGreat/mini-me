@@ -1,3 +1,7 @@
+## Update 2026-12-17 16:53 Central (Thursday) - card pass 10 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 10 rounds closed on the repo side: `Art base`, `Rarity start`/`Rarity end`, `Frame left`, `Plate top`, `Back shadow base`, `cinemaLine` stroke, `Page stat foot`, `Description foot`, `Page base`, `Page top`; short-screen filter hide; nil/NaN `byId` guard; boolean-only `togglePage`; whitespace name/id fallbacks; chip control cleanup; whitespace `EdgeMenu` guard; pass 10 guard. Focused card suite OK (skipped=31); full discovery count 4576; 0 Studio Play frames; checklist owed on TahaLaptop. `test_map_pass3_round5` fixed outside lane and passes.
+
 ## Update 2026-12-17 16:51 Central - NPC pass 6 v794 closed on the repo side (TEST ONLY)
 
 - 20 fresh pass 6 NPC rounds closed on the repo side: lowercased area tags, area skin palette, area face accent fallback, invalid colour fallback and trimmed/refused ids; role-scaled idle breathing and area-scaled sway; paused walker stillness, root C0 roll and speed-scaled shoulder roll; case-insensitive doorway cache, dt stuck timer and 12.5-stud fallback spots; clipped line punctuation cleanup and title-cased fallback names; TalkBox hide text clear and full-line unique scan; Guidance prune destroyed prompts and attach dedupe; proof `docs/NPC-AUDIT-PASS6.md` with Studio Play checklist, 20 hashed `TEST ONLY` ledger rows; 120-test NPC regression OK; 0 Studio Play frames, checklist owed on TahaLaptop.
