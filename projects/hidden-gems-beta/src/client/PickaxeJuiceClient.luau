@@ -669,7 +669,7 @@ local function impactFrameFlash()
 	impactTint.Brightness = math.clamp(impactTint.Brightness * scale, 0, 0.6)
 	impactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)
 	impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)
-	local warm = math.clamp((scale - 1) * 1.6 + finiteNumber(swing and swing.barWarm, 0), 0, 0.55)
+	local warm = math.clamp((scale - 1) * 1.6 + finiteNumber(swing and swing.barWarm, 0) + Juice.hitStreakWarm(state.hitHeat), 0, 0.55)
 	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228):Lerp(hot, warm)
 	if Juice.on("impactBar") then
 		if state.barTween then
