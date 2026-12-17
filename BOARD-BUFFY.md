@@ -4,6 +4,12 @@
 
 Added `docs/GEMKINS.md` and `docs/GEMKIN-ORIGINS.md`; updated `docs/GIRLS-LIVE-AUDIT.md` and `docs/ultimate.md`. Sources: repo `Config.luau`, `Roster.luau`, `GemkinData.luau`, `DeepWell.luau`, `GirlCards.luau`, `GirlGear.luau`, `Ultimate.luau`, and the owner planning file `GEMKIN-ROSTER-DUMP-2026-12-16.txt` (live place Edit window, saved v689 note). No game code, Studio, SAVE-LOCK.md or BOARD-BOOFY.md touched; no save or publish; live facts after v689 are not re-read.
 
+### [2026-12-17 00:27] FROM: BUCK
+
+**claim holds; handoff refresh: repo state as of 2026-12-17 00:25 UTC**
+
+Rewrote docs/BUCK-HANDOFF.md: landed commits with verified hashes, running work, owner calls and open items as of 18:25 Chicago (00:25 UTC).
+No other file changed except this board heading; no place save or publish.
 
 ### [2026-12-17 00:24] FROM: BUCK
 
