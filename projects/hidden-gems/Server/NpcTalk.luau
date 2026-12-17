@@ -20,6 +20,7 @@ NpcTalk.REACH = 10
 NpcTalk.MAX_LINES = 3
 NpcTalk.MAX_LINE = 46
 NpcTalk.SECOND_PRESS = 12
+NpcTalk.HOLD_SECONDS = 25
 NpcTalk.PROMPT = "Villager"
 NpcTalk.dressed = 0
 
@@ -185,11 +186,12 @@ local function nameFor(model): string
 end
 
 local started = false
+local wiredPrompts = {}
+local remoteWired = false
+local last = {}
+local closed = 0
 
 function NpcTalk.start()
-	if started then
-		return NpcTalk.dressed or 0
-	end
 	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
 	if remote and not remote:IsA("RemoteEvent") then
 		remote:Destroy()
@@ -201,19 +203,29 @@ function NpcTalk.start()
 		remote.Parent = ReplicatedStorage
 	end
 
-	local last = {}
-	if Players.PlayerRemoving and Players.PlayerRemoving.Connect then
-		Players.PlayerRemoving:Connect(function(player)
-			last[player] = nil
+	if not remoteWired then
+		remoteWired = true
+		if Players.PlayerRemoving and Players.PlayerRemoving.Connect then
+			Players.PlayerRemoving:Connect(function(player)
+				last[player] = nil
+			end)
+		end
+		remote.OnServerEvent:Connect(function(player, action)
+			if action == "closed" then
+				local previous = last[player]
+				if previous and previous.who then
+					local said = previous.who:FindFirstChild("HG_LastLine")
+					if said and said:IsA("StringValue") then
+						said.Value = ""
+					end
+					previous.who:SetAttribute("HG_TalkHold", nil)
+				end
+				last[player] = nil
+			end
 		end)
 	end
-	remote.OnServerEvent:Connect(function(player, action)
-		if action == "closed" then
-			last[player] = nil
-		end
-	end)
 
-	local dressed, prompts, closed = 0, 0, 0
+	local dressed, prompts = 0, 0
 	for _, model in ipairs(workspace:GetDescendants()) do
 		if isPerson(model) then
 			model:SetAttribute("HG_TalkDressed", true)
@@ -261,7 +273,9 @@ function NpcTalk.start()
 				said.Parent = model
 			end
 
-			prompt.Triggered:Connect(function(player)
+			if not wiredPrompts[prompt] then
+				wiredPrompts[prompt] = true
+				prompt.Triggered:Connect(function(player)
 				if not remote:IsA("RemoteEvent") then
 					return
 				end
@@ -271,6 +285,7 @@ function NpcTalk.start()
 				if previous and previous.who == model and now - previous.at < NpcTalk.SECOND_PRESS then
 					last[player] = nil
 					said.Value = ""
+					model:SetAttribute("HG_TalkHold", nil)
 					remote:FireClient(player, displayName, {})
 					model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
 					closed += 1
@@ -278,11 +293,13 @@ function NpcTalk.start()
 					return
 				end
 				last[player] = { who = model, at = now }
+				model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
 				local lines = NpcTalk.linesFor(model.Name, model)
 				said.Value = table.concat(lines, " / ")
 				model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
 				remote:FireClient(player, displayName, lines)
 			end)
+			end
 			dressed += 1
 		end
 	end

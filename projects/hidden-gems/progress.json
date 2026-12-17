@@ -11,6 +11,10 @@
       "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites."
     },
     {
+      "title": "Pickaxe audit pass 19: 20 fresh TEST ONLY rounds for carry, swing, pickaxe juice, core pool and Regrow guards",
+      "detail": "TEST ONLY, 0 Studio Play frames, no save or publish. 20 fresh pass 19 rounds in projects/hidden-gems-beta with byte-identical map copies, each with a test failing first, a fix, a passing focused test, proof in captures/pickaxe-audit-pass19/round-01..20 with a real commit hash, a pickaxe pass 19 TEST ONLY ledger row and a Central-time FROM: BUCK claim-holds board heading. Fixed carry stepClamped blend dt, HGGrip joint found on Right Arm as well as Handle, Tool class check in targetFor/attach, loops and resets counter sanitize in patternStep, measure hand BasePart guard, pitch spread bounds, fractional hitPoints floor, clip FPS trail window, impactFrameMaxPerSecond, flash seconds/size, shake row seconds/amplitude, slash shape config, impact frame tween cancel on new hit/reset, impact tint config, floatNumber config, banner seconds, bannerWidth non-finite width, HG_CorePool reuse of existing HG_CoreFlash parts and Regrow attribute sanitize in MiningService.onPrompt. Stale pins updated in earlier pickaxe tests. All 743 pickaxe/carry tests pass; full suite 4577 tests OK (skipped=1871); R6 C0 only, never Right Shoulder.Transform, no R15; SAVE-LOCK.md and Boofy read-only files untouched; hit stays stat-driven at contact frame 7 and pick head stays visual only."
+    },
+    {
       "title": "World audit pass 6: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
       "detail": "Master's 2026-12-17 world pass 6 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. R2: Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. R3: Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. R4: Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. R5: BETA VillageCavern starts Landing for current and joining players. R6: BETA VillageCavern cut pieces and spawn fields use map strict types. R7: BETA seam Cut faces use matte Slate and FaceTint. R8: BETA quest post uses spawnX. R9: BETA Guidance pick step shows the full price. R10: BETA Guidance quest prompts activate at distance 9. R11: BETA Guidance board pad requires board and givers gate on allHere. R12: BETA Guidance seam break and creature daily changes stash. R13: BETA Guidance.start is idempotent like map. R14: BETA FallSave forgets ground after deep gate teleports. R15: BETA FallSave stuck rescue uses checked safe ground and clears counter. R16: BETA ServerGuard far-spawn check uses actual good spawn. R17: BETA Guidance.canAccept uses nil-safe state lookup. R18: BETA VillageCavern seam cuts skip shadows on transparent parts. R19: BETA VillageCavern binds Save shutdown like map. R20: Travel door prompts enable only for a valid other-place destination. Close-out: R6 strict spawn types, R10 Guidance prompt distance 9 plus ServerGuard deep-cave limit, R20 direct travel prompt guard; 4547 tests mirrored after maintain; map Guidance prompt guards and prune loop pass."
     },
@@ -1110,8 +1114,10 @@
     }
   ],
   "checks": [
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4577 Python tests mirrored.",
+    "Pickaxe audit pass 19 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 743 tests OK (skipped=223); full suite Ran 4577 tests, OK (skipped=1871); proof_ledger check, queue_check and maintain check pass with mirror 4577; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 10 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass10_roundN tests failed first then passed; focused card suite OK (skipped=31); full discovery count 4576; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4587 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4577 Python tests mirrored.",
     "Card look pass 2 repo checks (TEST ONLY, 0 Studio Play frames): test_card_look_pass2.py 12 OK; test_card*.py 315 OK (skipped=34); test_ui_contract.py 2 OK; BETA/map CardArt, GirlCardsClient and GirlCompanions byte-identical; proof_ledger.py --check and queue_check clean; maintain mirror synced to the full-suite count.",
     "Pickaxe feel pass 8 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 723 tests OK (skipped=223); full suite Ran 4467 tests, FAILED (failures=1, errors=3, skipped=1855) with all 4 outside-lane world/map failures untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 08/20; focused test scripts/test/test_pickaxe_feel_pass7_round08.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
@@ -1344,6 +1350,7 @@
     "NPC pass 6 v794 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_npc_pass6_roundN tests failed first then passed; pass 1-6 NPC regression 120 OK; proof_ledger.py --check clean; People/TownFolk/NpcTalk/TalkBox BETA-map copies byte-identical; maintain mirror clean; full-suite verdict in docs/NPC-AUDIT-PASS6.md; 0 NPC failures, out-of-lane movement pass 24 failures left untouched; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "python3 scripts/maintain.py --check --tests 4515 and proof_ledger.py --check passed for world pass 6 close-out.",
     "python3 scripts/maintain.py --check passed at 4547 tests after world pass 6 close-out merge; proof_ledger.py --check passed.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4587 Python tests mirrored.",
     "Focused test_world_pass7_round1 passed; R1-R10 tests fail-first checked."
   ],
   "not_proven": [
@@ -3315,7 +3322,7 @@
     "Studio Play on TahaLaptop still owed for the BETA spawn/seam look; no Play frames in this pass."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "46e151413cfc4633729eee474b00d90943bcade62477401af92b933e5d9dbc46",
+  "content_hash": "",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],

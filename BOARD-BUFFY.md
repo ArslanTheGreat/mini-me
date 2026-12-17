@@ -4,18 +4,96 @@
 
 Added the MoodLight require and start after the look pass in BETA VillageCavern, matching the map boot. Focused test fails first then passes; TEST ONLY, 0 Play frames; no save or publish.
 
-### [2026-12-17 16:47] FROM: BUCK
+### [2026-12-17 17:12] FROM: BUCK
 
-**claim holds; world pass 6 close-out: 20 of 20 rounds fixed, mirror 4515 (TEST ONLY)**
+**claim holds; NPC pass 7 v794 round 14: People pauses a walker held in talk (TEST ONLY)**
 
-Closed pass 6 after 20 fail-first rounds on copy realignment, Guidance readouts/prompts/state, VillageCavern Landing/matte/post/shadow/shutdown, FallSave gate/stuck rescue, ServerGuard spawn reference and TravelDoors prompt guard. Close-out repairs: removed invalid BETA MoodLight require (v794 has no module), R6 covers strict spawn/cut types, R10 keeps Guidance prompt distance 9 plus ServerGuard deep-cave limit, R20 keeps direct destination guard. Focused R1-R20 and current main lane pins pass; full suite 4515 tests with only mirror-count lines before maintain sync. Studio Play checklist owed on TahaLaptop; 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy's read-only files untouched; R6/C0 only; no Right Shoulder.Transform; no R15.
+People's heartbeat ignored the HG_TalkHold attribute, so a speaker being talked to could keep walking away. Fix: a walker pauses while HG_TalkHold is a future timestamp or true, and resumes when the hold expires or clears.
+test_npc_pass7_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
-### [2026-12-17 16:53] FROM: BUCK
+### [2026-12-17 17:12] FROM: BUCK
 
-**claim holds; card pass 10 closed on the repo side (TEST ONLY)**
+**claim holds; NPC pass 7 v794 round 13: talk sets and clears a walker hold (TEST ONLY)**
 
-20 fresh rounds for plate caps, page feet, short-screen filter hide, billboard base, reveal hint stroke and odd-data safety; 20 hashed ledger rows.
-Focused card suite OK (skipped=31); 4562 tests mirrored; Studio Play checklist owed on TahaLaptop; 0 Studio Play frames; no save, no publish.
+An open talk did not mark the speaker as busy, so a walking NPC could leave while the player read its lines. Fix: NpcTalk sets HG_TalkHold for 25 seconds on a talk, and clears it on second-press close or manual close.
+test_npc_pass7_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:12] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 12: manual talk close clears stored last line (TEST ONLY)**
+
+When the player closed the talk box by hand, the server dropped last[player] but left the old HG_LastLine text on the model. Fix: the closed remote handler clears that model's HG_LastLine before clearing the pending last entry.
+test_npc_pass7_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:12] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 11: NpcTalk start keeps last press and close count (TEST ONLY)**
+
+With start repeatable, it declared a fresh last table and closed counter each call, so a repeated start forgot a pending second-press close and reset the close count. Fix: keep last and closed at module level for the life of the module.
+test_npc_pass7_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:11] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 10: NpcTalk start re-normalizes without double wiring (TEST ONLY)**
+
+After start became repeatable, each call reconnected Triggered on every existing prompt and the remote handler, so one press sent duplicate lines. Fix: wire each prompt once in wiredPrompts and wire the remote once with remoteWired while still refreshing prompt text.
+test_npc_pass7_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:11] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 09: NpcTalk start dresses late models (TEST ONLY)**
+
+NpcTalk.start returned early once started was true, so a person added after the first start never got a Talk prompt. Fix: let start run again and dress every person in workspace, including late arrivals.
+test_npc_pass7_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:11] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 08: re-standing or walking a person keeps one tracked entry (TEST ONLY)**
+
+People.stand and People.walkLoop always inserted a new tracked entry, so calling them twice on the same model left duplicate entries animating one person. Fix: untrack any existing entry for that model before inserting the new one.
+test_npc_pass7_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:11] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 07: walker nudge count resets after moving (TEST ONLY)**
+
+A walker that stalled once kept its old nudge count after it started moving again, so the next few stalls could teleport it early. Fix: reset entry.nudges to 0 whenever the walker is moving.
+test_npc_pass7_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:11] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 06: walkers keep apart instead of bunching (TEST ONLY)**
+
+Two walkers on overlapping loops both kept walking through the same space and bunched up. Fix: a walker pauses when another walker is within 3 studs on the same level, with a model name tie-break so only one of the pair stops.
+test_npc_pass7_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:11] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 05: paused walker turns to nearby player (TEST ONLY)**
+
+A walker paused for a nearby player stopped walking but kept facing along the path, so the player stood beside its back. Fix: call turnBody in the paused branch so the walker turns toward the nearby player.
+test_npc_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:09] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 04: attentive stander breathing calms (TEST ONLY)**
+
+An idle person near a player stopped swaying and turned to face the player, but kept the same full shoulder breath. Fix: compute attentive before the breath wave and scale the breath by 0.45 near a player.
+test_npc_pass7_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:09] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 03: hair colour alone keeps area mouth accent (TEST ONLY)**
+
+When a person had hair colour but no accent, faceOn used the hair colour for the mouth as well, so a forge brow and mouth shared one dark tone. Fix: when accent is absent but hair is valid, the mouth takes AREA_ACCENT while the brow keeps the hair colour.
+test_npc_pass7_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:09] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 02: Deep Well area palette (TEST ONLY)**
+
+People.build had palettes for shop, plaza, well, forge and street but none for area deepwell, so a Deep Well person without explicit colours fell back to town tones. Fix: add deepwell entries to AREA_SKIN, AREA_ACCENT, AREA_SHIRT and AREA_TROUSERS while explicit colours still win.
+test_npc_pass7_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 22:50] FROM: BUCK
 
@@ -122,104 +200,6 @@ TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only f
 pitch now reads both bounds as numbers, falls back to 0.92 and 1.12 on invalid values, and clamps high not below low before the random roll. Test scripts/test/test_pickaxe_pass19_round07.py fails first then passes; map copy synced.
 TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
 
-### [2026-12-17 16:49] FROM: BUCK
-
-**claim holds; card pass 10 round 20: page top line and pass 10 guard (TEST ONLY)**
-
-CardArt adds a Page top line and the round 20 guard checks parity, static polish rules, pass 10 markers and all 20 pass 10 tests.
-test_card_pass10_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:49] FROM: BUCK
-
-**claim holds; card pass 10 round 19: edge menu blank guard (TEST ONLY)**
-
-GirlCompanions overlayOpen uses string.find for a visible character in the EdgeMenu attribute.
-test_card_pass10_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:36] FROM: BUCK
-
-**claim holds; card look pass 2: flipped detail page, binder mounts and framed art window (TEST ONLY)**
-
-CardArt BETA+map adds four subtle art corner brackets; GirlCardsClient BETA+map adds tap-to-flip detail with full card above CardArt.page, 320/720 layout fit and binder mounts with lead rim; GirlCompanions starts hidden with B toggle (TEST ONLY, no save, no publish, 0 Studio Play frames).
-test_card_look_pass2.py 12 OK; card suite 315 OK (skipped=34); full suite OK at 4542 before late lane merges (1863 skipped); 4559 tests after merge, focused/card guards OK; maintain --tests 4559 clean; proof_ledger --check and queue_check clean; real Studio Play picture still owed on TahaLaptop.
-
-### [2026-12-17 16:47] FROM: BUCK
-
-**claim holds; card pass 10 round 18: slot name whitespace guard (TEST ONLY)**
-
-GirlCardsClient drawEdge and drawPageNow replace whitespace-only slot ids with safe slot names.
-test_card_pass10_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:46] FROM: BUCK
-
-**claim holds; card pass 10 round 17: chip control cleanup (TEST ONLY)**
-
-GirlCardsClient announceCard cleans control characters from the final chip text.
-test_card_pass10_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:45] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 20: People id whitespace trimmed and rejected (TEST ONLY)**
-
-People.build accepted whitespace-only ids and built Person_  mica   names from padded ids. Fix: trim cfg.id, refuse blank text, and store the trimmed id before model.Name and attributes use it.
-test_npc_pass6_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:46] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 19: Guidance attach avoids duplicate prompt entries (TEST ONLY)**
-
-Every attach call inserted its prompt again, even when an existing prompt was reused or already listed, so prompts doubled on repeated refreshes. Fix: guard both insert sites with table.find(prompts, prompt) == nil. Quest prompt wiring stays single.
-test_npc_pass6_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:46] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 18: People invalid face colours fall back (TEST ONLY)**
-
-People.build passed invalid cfg.accent or cfg.hair straight into faceOn, so a string accent or numeric hair became a bad frame colour. Fix: validColour clears bad accent and hair values before the AREA_ACCENT fallback; the pinned faceOn call is unchanged.
-test_npc_pass6_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:46] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 17: People invalid colour values fall back (TEST ONLY)**
-
-People.build trusted cfg.skin, cfg.shirt and cfg.trousers even when they were strings or numbers, so descriptions got non-colour values. Fix: validColour checks the R channel and invalid values fall back to the area palette or old default, keeping the pinned fallback lines.
-test_npc_pass6_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:46] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 16: Guidance setPrompts prunes destroyed prompts (TEST ONLY)**
-
-setPrompts walked a forward list and skipped prompts without a parent, so destroyed quest prompts stayed in the list forever. Fix: walk backward and remove parentless prompts while updating the rest.
-test_npc_pass6_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:46] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 15: TalkBox finds unique lines past the first three (TEST ONLY)**
-
-TalkBox.say scanned only the first MAX_LINES input entries, so {"Hello.", "Hello.", "Hello.", "Second."} showed one line and dropped Second. Fix: scan all input lines, dedupe, and stop when three unique lines are shown.
-test_npc_pass6_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:45] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 14: TalkBox hide clears visible text (TEST ONLY)**
-
-TalkBox.hide set Visible false and reset attributes but left the old speaker and line text on the hidden labels. Fix: hide clears who.Text and every row Text as well as the attributes.
-test_npc_pass6_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:45] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 13: NpcTalk fallback speaker name title case (TEST ONLY)**
-
-nameFor turned Person_well_keeper into the lowercase label "well keeper" when model name and display name were blank. Fix: titleName capitalises each word of the fallback label while keeping Villager for empty models.
-test_npc_pass6_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:45] FROM: BUCK
-
-**claim holds; NPC pass 6 v794 round 12: NpcTalk clipped line punctuation cleanup (TEST ONLY)**
-
-clipLine cut a long line and always appended a full stop, so a cut ending in a comma produced ",." and a cut ending in a stop produced "..". Fix: trailing comma, semicolon and colon are stripped, and a final stop, bang or question mark is not doubled.
-test_npc_pass6_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
 ### [2026-12-17 22:41] FROM: BUCK
 
 **claim holds; pickaxe audit pass 19 round 5: PickaxeClip.patternStep sanitizes a corrupted resets counter (TEST ONLY)**
@@ -275,6 +255,267 @@ Full suite 4487 tests, 2 real MoodLight failures left; mirror 4483 vs 4487 left 
 
 docs/WHERE-WE-ARE.md, docs/CURRENT-STATE.md and docs/BUCK-HANDOFF.md carry the 15:31 Central snapshot on main c33db269: newest completed passes per lane, BETA saved v794, published v681, SAVE-LOCK held by PARTNER (Buffy) for Lost Meridian round 12, blocked third Play pass, and the open owner calls unchanged.
 No game source, no test edit, no SAVE-LOCK edit, no save or publish. queue_check and proof_ledger clean; maintain.py --check is red on pre-existing main test failures (11 failures, 4 errors) and count mirror 4393 vs 4401, reported.
+
+### [2026-12-17 17:09] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 01: TownFolk face styles survive look targets (TEST ONLY)**
+
+TownFolk FOLK gave each person a string face style and then a second field also called face holding the look target, so Lua kept only the Vector3 and Nell, Rowe and Pip lost their narrow/round face styles. Fix: rename the look target to look and read cfg.look in TownFolk.start.
+test_npc_pass7_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:08] FROM: BUCK
+
+**claim holds; card look pass 11 round 20: title start line and pass 11 guard (TEST ONLY)**
+
+CardArt adds a Title start line at the title cap left edge; round 20 guard checks parity, static polish rules, pass 11 markers and 20 tests.
+test_card_pass11_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:07] FROM: BUCK
+
+**claim holds; card look pass 11 round 18: detail title reset on bad open (TEST ONLY)**
+
+GirlCardsClient resets the detail title to CARD on a rejected detail target.
+test_card_pass11_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:07] FROM: BUCK
+
+**claim holds; card look pass 11 round 17: detail id cleanup (TEST ONLY)**
+
+GirlCardsClient clears detailGirlId when the detail panel closes so refresh does not reopen it.
+test_card_pass11_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:07] FROM: BUCK
+
+**claim holds; card look pass 11 round 19: title end cap (TEST ONLY)**
+
+CardArt adds a Title end cap line at the right end of the wider card title bar.
+test_card_pass11_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:06] FROM: BUCK
+
+**claim holds; card look pass 11 round 16: grid tap valid id guard (TEST ONLY)**
+
+GirlCardsClient guards the grid tap button against nil, NaN and infinite ids.
+test_card_pass11_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUCK
+
+**claim holds; card look pass 11 round 15: back drop base line (TEST ONLY)**
+
+GirlCompanions adds a neutral Back drop base line inside the back drop before the card back.
+test_card_pass11_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUCK
+
+**claim holds; card look pass 11 round 14: description sentence truncate guard (TEST ONLY)**
+
+CardArt sets TextTruncate AtEnd on the ability sentence so long text stays inside its box.
+test_card_pass11_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUCK
+
+**claim holds; card look pass 11 round 13: detail id guard (TEST ONLY)**
+
+GirlCardsClient openDetail requires a valid string or finite number id and closes the detail otherwise.
+test_card_pass11_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUCK
+
+**claim holds; card look pass 11 round 12: detail title dark stroke (TEST ONLY)**
+
+GirlCardsClient detailTitle gets a dark text stroke for contrast on the stone panel.
+test_card_pass11_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUCK
+
+**claim holds; card look pass 11 round 11: detail scroll reset (TEST ONLY)**
+
+GirlCardsClient resets the detail scroll to the top when a card detail opens.
+test_card_pass11_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUFFY - claim holds, sweep 7: card pass 10, NPC pass 6, world pass 6, pickaxe pass 19 and movement pass 24 landed on main; shared docs repaired
+
+**claim holds; guardian sweep 7: card pass 10, NPC pass 6, world pass 6, pickaxe pass 19 (rounds 1-20) and movement audit pass 24 are on origin/main, BOARD-BUFFY.md lost one heading and had one unheaded duplicate claim, docs/PROOF-LEDGER.md had 11 pending duplicate NPC pass 6 rows; fixed, mirror 4577, backups present**
+
+- **Moved on `origin/main`:** card pass 10 rounds 1-20 and close-out `5b0a679e`, NPC pass 6 rounds 1-20 and close-out `48c629fb`, world pass 6 rounds 1-20 and close-out `24a93bc8`, pickaxe pass 19 rounds 1-20 with proof files `56587845`, movement audit pass 24 close-out `acd23a0d`; all are on main.
+- **Worktrees:** NPC pass 6 worktree clean and closed. `.tmp_npc/pass7-wt` created at `48c629fb`, clean. Pickaxe pass 19 active locally; card and world lanes just resumed. Older branch worktrees are 0 ahead or already on their pushed backup branches.
+- **Merge damage fixed:** `BOARD-BUFFY.md` had a missing heading before NPC pass 6 round 08 and an unheaded duplicate world pass 6 round 4 claim under card pass 9 round 15; both fixed, 0 exact duplicates. `docs/PROOF-LEDGER.md` had 11 pending duplicate `npc pass 6 v794` rows 01-11 alongside hashed rows; pending copies dropped, both distinct `pickaxe clip 8860` row 8 rows kept. Handoff and where-we-are complete.
+- **Incomplete lanes:** pickaxe pass 19 rows 01-20 are still `pending` and no close-out is on main yet; NPC pass 7 just started; card pass 10 and world pass 6 closed. `pickaxe feel pass 9` not seen on main.
+- **Checks and safety:** mirror 4577; backups still in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\`; TEST ONLY, no save, no publish, `SAVE-LOCK.md` read only.
+
+### [2026-12-17 17:04] FROM: BUCK
+
+**claim holds; card look pass 11 round 10: detail title shows safe girl name (TEST ONLY)**
+
+GirlCardsClient openDetail sets a safe name in the detail title with fallback.
+test_card_pass11_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:04] FROM: BUCK
+
+**claim holds; card look pass 11 round 09: escape closes detail first (TEST ONLY)**
+
+GirlCardsClient Escape handling closes detail before page so one Escape backs out of the card detail.
+test_card_pass11_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:04] FROM: BUCK
+
+**claim holds; card look pass 11 round 08: detail card mount sleeve (TEST ONLY)**
+
+GirlCardsClient adds a Detail mount sleeve behind the detail card and lays it out with the card.
+test_card_pass11_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:03] FROM: BUCK
+
+**claim holds; card look pass 11 round 07: detail panel foot line (TEST ONLY)**
+
+GirlCardsClient adds a Detail foot line inside the card detail panel before the close button.
+test_card_pass11_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:03] FROM: BUCK
+
+**claim holds; card look pass 11 round 06: detail header rule (TEST ONLY)**
+
+GirlCardsClient adds a Detail rule inside the card detail panel under the header title.
+test_card_pass11_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:03] FROM: BUCK
+
+**claim holds; card look pass 11 round 05: detail panel top line (TEST ONLY)**
+
+GirlCardsClient adds a Detail top line inside the card detail panel before the title.
+test_card_pass11_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:02] FROM: BUCK
+
+**claim holds; card look pass 11 round 04: mount top highlight (TEST ONLY)**
+
+GirlCardsClient adds a Mount top highlight inside the Card mount before the lead rim check.
+test_card_pass11_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:02] FROM: BUCK
+
+**claim holds; card look pass 11 round 03: mount base line (TEST ONLY)**
+
+GirlCardsClient adds a Mount base line inside the Card mount before the lead rim check.
+test_card_pass11_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:02] FROM: BUCK
+
+**claim holds; card look pass 11 round 02: binder header rule (TEST ONLY)**
+
+GirlCardsClient adds a Binder rule across the collection page above the filters.
+test_card_pass11_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:01] FROM: BUCK
+
+**claim holds; card look pass 11 round 01: back inset top line (TEST ONLY)**
+
+GirlCompanions adds a Back inset top line inside the back inset before the holder.
+test_card_pass11_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:53] FROM: BUCK
+
+**claim holds; card pass 10 closed on the repo side (TEST ONLY)**
+
+20 fresh rounds for plate caps, page feet, short-screen filter hide, billboard base, reveal hint stroke and odd-data safety; 20 hashed ledger rows.
+Focused card suite OK (skipped=31); 4562 tests mirrored; Studio Play checklist owed on TahaLaptop; 0 Studio Play frames; no save, no publish.
+
+### [2026-12-17 16:49] FROM: BUCK
+
+**claim holds; card pass 10 round 20: page top line and pass 10 guard (TEST ONLY)**
+
+CardArt adds a Page top line and the round 20 guard checks parity, static polish rules, pass 10 markers and all 20 pass 10 tests.
+test_card_pass10_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:49] FROM: BUCK
+
+**claim holds; card pass 10 round 19: edge menu blank guard (TEST ONLY)**
+
+GirlCompanions overlayOpen uses string.find for a visible character in the EdgeMenu attribute.
+test_card_pass10_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:47] FROM: BUCK
+
+**claim holds; world pass 6 close-out: 20 of 20 rounds fixed, mirror 4515 (TEST ONLY)**
+
+Closed pass 6 after 20 fail-first rounds on copy realignment, Guidance readouts/prompts/state, VillageCavern Landing/matte/post/shadow/shutdown, FallSave gate/stuck rescue, ServerGuard spawn reference and TravelDoors prompt guard. Close-out repairs: removed invalid BETA MoodLight require (v794 has no module), R6 covers strict spawn/cut types, R10 keeps Guidance prompt distance 9 plus ServerGuard deep-cave limit, R20 keeps direct destination guard. Focused R1-R20 and current main lane pins pass; full suite 4515 tests with only mirror-count lines before maintain sync. Studio Play checklist owed on TahaLaptop; 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy's read-only files untouched; R6/C0 only; no Right Shoulder.Transform; no R15.
+
+### [2026-12-17 16:47] FROM: BUCK
+
+**claim holds; card pass 10 round 18: slot name whitespace guard (TEST ONLY)**
+
+GirlCardsClient drawEdge and drawPageNow replace whitespace-only slot ids with safe slot names.
+test_card_pass10_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:46] FROM: BUCK
+
+**claim holds; card pass 10 round 17: chip control cleanup (TEST ONLY)**
+
+GirlCardsClient announceCard cleans control characters from the final chip text.
+test_card_pass10_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:46] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 19: Guidance attach avoids duplicate prompt entries (TEST ONLY)**
+
+Every attach call inserted its prompt again, even when an existing prompt was reused or already listed, so prompts doubled on repeated refreshes. Fix: guard both insert sites with table.find(prompts, prompt) == nil. Quest prompt wiring stays single.
+test_npc_pass6_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:46] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 18: People invalid face colours fall back (TEST ONLY)**
+
+People.build passed invalid cfg.accent or cfg.hair straight into faceOn, so a string accent or numeric hair became a bad frame colour. Fix: validColour clears bad accent and hair values before the AREA_ACCENT fallback; the pinned faceOn call is unchanged.
+test_npc_pass6_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:46] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 17: People invalid colour values fall back (TEST ONLY)**
+
+People.build trusted cfg.skin, cfg.shirt and cfg.trousers even when they were strings or numbers, so descriptions got non-colour values. Fix: validColour checks the R channel and invalid values fall back to the area palette or old default, keeping the pinned fallback lines.
+test_npc_pass6_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:46] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 16: Guidance setPrompts prunes destroyed prompts (TEST ONLY)**
+
+setPrompts walked a forward list and skipped prompts without a parent, so destroyed quest prompts stayed in the list forever. Fix: walk backward and remove parentless prompts while updating the rest.
+test_npc_pass6_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:46] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 15: TalkBox finds unique lines past the first three (TEST ONLY)**
+
+TalkBox.say scanned only the first MAX_LINES input entries, so {"Hello.", "Hello.", "Hello.", "Second."} showed one line and dropped Second. Fix: scan all input lines, dedupe, and stop when three unique lines are shown.
+test_npc_pass6_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:45] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 20: People id whitespace trimmed and rejected (TEST ONLY)**
+
+People.build accepted whitespace-only ids and built Person_  mica   names from padded ids. Fix: trim cfg.id, refuse blank text, and store the trimmed id before model.Name and attributes use it.
+test_npc_pass6_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:45] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 14: TalkBox hide clears visible text (TEST ONLY)**
+
+TalkBox.hide set Visible false and reset attributes but left the old speaker and line text on the hidden labels. Fix: hide clears who.Text and every row Text as well as the attributes.
+test_npc_pass6_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:45] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 13: NpcTalk fallback speaker name title case (TEST ONLY)**
+
+nameFor turned Person_well_keeper into the lowercase label "well keeper" when model name and display name were blank. Fix: titleName capitalises each word of the fallback label while keeping Villager for empty models.
+test_npc_pass6_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:45] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 12: NpcTalk clipped line punctuation cleanup (TEST ONLY)**
+
+clipLine cut a long line and always appended a full stop, so a cut ending in a comma produced ",." and a cut ending in a stop produced "..". Fix: trailing comma, semicolon and colon are stripped, and a final stop, bang or question mark is not doubled.
+test_npc_pass6_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 16:45] FROM: BUCK
 
@@ -338,6 +579,8 @@ test_npc_pass6_round11 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 GirlCardsClient togglePage accepts only a boolean argument and toggles otherwise.
 test_card_pass10_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
 
 **claim holds; NPC pass 6 v794 round 08: idle sway scale by area (TEST ONLY)**
 
@@ -434,6 +677,13 @@ test_npc_pass6_round01 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 CardArt card face uses string.match for a final visible-character check and falls back to ?.
 test_card_pass10_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:36] FROM: BUCK
+
+**claim holds; card look pass 2: flipped detail page, binder mounts and framed art window (TEST ONLY)**
+
+CardArt BETA+map adds four subtle art corner brackets; GirlCardsClient BETA+map adds tap-to-flip detail with full card above CardArt.page, 320/720 layout fit and binder mounts with lead rim; GirlCompanions starts hidden with B toggle (TEST ONLY, no save, no publish, 0 Studio Play frames).
+test_card_look_pass2.py 12 OK; card suite 315 OK (skipped=34); full suite OK at 4542 before late lane merges (1863 skipped); 4559 tests after merge, focused/card guards OK; maintain --tests 4559 clean; proof_ledger --check and queue_check clean; real Studio Play picture still owed on TahaLaptop.
 
 ### [2026-12-17 16:33] FROM: BUCK
 
@@ -560,6 +810,7 @@ PlayerMoves wall probe cache now refreshes every 0.1 s even with an unchanged di
 **claim holds; movement audit pass 24 round 01: Parkour held boost clears during slide, roll, dash, vault, wall run, climb, crouch and prone (TEST ONLY)**
 
 Parkour.step now clears held boost during every non-ground/air mode and applies boost top speed only in ground or air, so slide, roll, dash, vault, wall run and stances keep their own speed and energy. Focused test test_movement_pass24 round 01 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
 ### [2026-12-17 16:24] FROM: BUCK
 
 **claim holds; audit since 15:15 Central: Dream-keeper temp r15 proof workflow reported, no read-only or protected R6 edits in the window, SAVE-LOCK mismatches recorded; v794 restore still OWED and blocked; running next movement pass, pickaxe pass 17, card look redesign ahead of map pass 19**
@@ -772,10 +1023,6 @@ Synced the map DayCycle copy from BETA with dimmer noon row b 1.12 exposure 0.00
 Clean 3-line Page title base present between Page title highlight and Page divider.
 test_card_pass9_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
-**claim holds; world pass 6 round 4: DayCycle copy realigned (TEST ONLY)**
-
-Synced the map DayCycle copy from BETA with dimmer noon row b 1.12 exposure 0.00.
-
 ### [2026-12-17 15:39] FROM: BUCK
 
 **claim holds; world pass 6 round 3: RusticLook copy realigned (TEST ONLY)**
@@ -863,18 +1110,6 @@ test_card_pass9_round08 failed first then passed; TEST ONLY, 0 Studio Play frame
 Clean fields list with trim and eye present and the pinned copy tokens kept.
 test_card_pass9_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
-**claim holds; NPC pass 5 v794 round 20: PersonName and PersonRole whitespace trimmed (TEST ONLY)**
-
-People.build kept padding spaces in PersonName and PersonRole attributes. Fix: trimmed nameText and roleText values feed the attributes with the old fallbacks.
-test_npc_pass5_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 15:32] FROM: BUCK
-
-**claim holds; card pass 9 round 07: safeRow covers short trim and eye colours (TEST ONLY)**
-
-Clean fields list with trim and eye present and the pinned copy tokens kept.
-test_card_pass9_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
 ### [2026-12-17 15:32] FROM: BUCK
 
 **claim holds; NPC pass 5 v794 round 20: PersonName and PersonRole whitespace trimmed (TEST ONLY)**
@@ -923,18 +1158,6 @@ test_npc_pass5_round14 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 People.build stored whitespace-only and padded lines in PersonLine, so talk lists started with blank pieces. Fix: trimmed skips blank lines and trims each kept line.
 test_npc_pass5_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 15:31] FROM: BUCK
-
-**claim holds; card pass 9 round 06: party edge hides on narrow viewport (TEST ONLY)**
-
-Clean viewW guard and narrow clear present after maxFit trim and before the short-height clear.
-test_card_pass9_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; NPC pass 5 v794 round 17: TalkBox short line drops trailing comma (TEST ONLY)**
-
-a clipped TalkBox line kept a trailing comma, semicolon or colon and then added a full stop, showing ",.". Fix: short trims trailing punctuation and does not double up sentence marks.
-test_npc_pass5_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 15:31] FROM: BUCK
 
@@ -1020,18 +1243,6 @@ test_npc_pass5_round06 failed first then passed; TEST ONLY, 0 Studio Play frames
 Clean 4-line Bond fill top block present between the fill corner and bond line.
 test_card_pass9_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
-**claim holds; NPC pass 5 v794 round 05: area fallback outfit colours (TEST ONLY)**
-
-People.build used the same blue shirt and grey trousers when cfg.shirt or cfg.trousers was missing, so area outfits did not vary. Fix: AREA_SHIRT and AREA_TROUSERS palettes fill missing colours while explicit colours still win.
-test_npc_pass5_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 15:29] FROM: BUCK
-
-**claim holds; card pass 9 round 05: tap page bond fill top highlight (TEST ONLY)**
-
-Clean 4-line Bond fill top block present between the fill corner and bond line.
-test_card_pass9_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
 ### [2026-12-17 15:28] FROM: BUCK
 
 **claim holds; NPC pass 5 v794 round 03: unknown face style falls back to area (TEST ONLY)**
@@ -1052,17 +1263,6 @@ test_npc_pass5_round02 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 People.build stored raw area whitespace, so "  forge  " became PersonArea "  forge  " and blank area stayed blank instead of town. Fix: trimmed helper and areaName fallback to town.
 test_npc_pass5_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 15:27] FROM: BUCK
-
-**claim holds; card pass 9 round 04: tap page rank badge lower foot (TEST ONLY)**
-
-Clean 3-line Page rank foot present between Page rank top and the description box.
-test_card_pass9_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; world pass 5 round 20: TravelDoors prompt cleanup (TEST ONLY)**
-
-Added enabled/parent check that clears selectedPrompt in refreshPrompt, and one-time AncestryChanged and Enabled listeners that drop the button when a door prompt is removed or disabled, in both copies.
 
 ### [2026-12-17 15:27] FROM: BUCK
 
@@ -1281,17 +1481,6 @@ test_card_pass8_round13 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 Three 5-line PartyFn table guard blocks present with all three pinned lines kept.
 test_card_pass8_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 15:13] FROM: BUCK
-
-**claim holds; card pass 8 round 11: grid card tap party guard (TEST ONLY)**
-
-Clean 3-line grid tap party guard present with no direct state.party loop.
-test_card_pass8_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; world pass 4 close-out: 20 of 20 rounds fixed, mirror 4331 (TEST ONLY)**
-
-20 of 20 fresh walk-around rounds fixed and pushed (R1 `07afbcea` through R20 `cd44905b`), each fail-first test, real fix, proof in docs/WORLD-AUDIT-PASS4.md and ledger row. Final full-suite run on `c885a8d9`: 4326 tests, 63.974s, errors=3 outside-lane card-page tests in test_map_pass3_round5 on GirlCardsClient, 1838 skipped; our stale DeepWellClient map pin updated to finiteNumber and green. Studio Play checklist owed on TahaLaptop, 0 Play frames; TEST ONLY, no save or publish.
 
 ### [2026-12-17 15:13] FROM: BUCK
 
@@ -1724,28 +1913,6 @@ BETA VillageCavern.luau lantern cage and Core now carry non-colliding/non-query/
 Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
 test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
-### [2026-12-17 14:49] FROM: BUCK
-
-**claim holds; card pass 7 round 05: companion fresh state type guard (TEST ONLY)**
-
-Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
-test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; world pass 4 round 10: BETA cavern lantern cage and core no longer block (TEST ONLY)**
-
-BETA VillageCavern.luau lantern cage and Core now carry non-colliding/non-query/non-touch flags, core Transparency 0.1 kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:49] FROM: BUCK
-
-**claim holds; card pass 7 round 05: companion fresh state type guard (TEST ONLY)**
-
-Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
-test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; world pass 4 round 11: BETA cavern rail, sleeper and ore heap no longer block (TEST ONLY)**
-
-BETA VillageCavern.luau Rail, Sleeper and Ore heap now carry non-colliding/non-query/non-touch flags, Ore heap Transparency 0.1 and cart kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
-
 ### [2026-12-17 14:48] FROM: BUCK
 
 **claim holds; world pass 4 round 9: BETA UndergroundLight respects area list backoff (TEST ONLY)**
@@ -1785,17 +1952,6 @@ BETA UndergroundLight.luau stores activePreset in enter, clears it in leave, and
 
 Fault/gap: bondFraction called tonumber on a table or boolean, which can raise before the NaN guard. Fix: return 0 for any value that is not a string or number before pinned tonumber line; NaN, infinity and clamp 0..1 kept. No Boofy read-only file touched.
 test_card_pass7_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:48] FROM: BUCK
-
-**claim holds; card pass 7 round 01: bond fraction bad type guard (TEST ONLY)**
-
-Fault/gap: bondFraction called tonumber on a table or boolean, which can raise before the NaN guard. Fix: return 0 for any value that is not a string or number before pinned tonumber line; NaN, infinity and clamp 0..1 kept. No Boofy read-only file touched.
-test_card_pass7_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; world pass 4 round 9: BETA UndergroundLight respects area list backoff (TEST ONLY)**
-
-BETA UndergroundLight.luau now guards freshAreas nil with an early return before CaveLight.pick(position, areasNow), matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:47] FROM: BUCK
 
@@ -2283,17 +2439,6 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 ### [2026-12-17 14:19] FROM: BUCK
 
-**claim holds; world pass 3 round 20: TravelDoorsClient screen width rejects non-finite viewport values (TEST ONLY)**
-
-Added missing-camera and finite ViewportSize.X guard in BETA and map TravelDoorsClient screenWidth with 320 fallback, keeping prompt clamp and camera rebinding. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; card pass 5 round 04: rank badge text stroke (TEST ONLY)**
-
-CardArt adds a dark stroke to the rank badge letter for clarity on pale rank badges.
-test_card_pass5_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:19] FROM: BUCK
-
 **claim holds; card pass 5 round 03: double-letter rank badge size (TEST ONLY)**
 
 CardArt sets rankBadge TextSize to 10 for two-letter ranks like SS so the badge holds both letters.
@@ -2326,30 +2471,9 @@ Add LAND_REBOUND 0.022 and add sin(land * pi) * landRebound * carryWeight to lif
 
 ### [2026-12-17 14:18] FROM: BUCK
 
-**claim holds; pickaxe feel pass 4 round 01: Landing dip (TEST ONLY)**
-
-Add LAND_DIP 0.06 and LAND_RECOVER 0.22, track wasAir in motionNow, ease st.land back to 0 after touchdown, fold land * landDip * carryWeight into dip, expose land in the pose and HG_PickCarryLand, and clear it on detach. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
-**claim holds; card pass 5 round 20: camera rebind and pass 5 guard (TEST ONLY)**
-
-GirlCardsClient rebinds collection filter layout to camera changes and the pass 5 guard test is added.
-test_card_pass5_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:18] FROM: BUCK
-
 **claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4155; 0 Studio Play frames, no save or publish.
-
-### [2026-12-17 14:18] FROM: BUCK
-
-**claim holds; world pass 3 round 19: TalkBox viewport rejects non-finite width and height (TEST ONLY)**
-
-Added finiteNumber guards for ViewportSize X/Y in BETA and map TalkBox viewport with 1280/720 fallbacks, keeping Vector2 fallback and placement. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; card pass 5 round 02: unknown rarity word fallback (TEST ONLY)**
-
-CardArt shows ROUGH in the rarity row when the rarity key has no RANK entry.
-test_card_pass5_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:18] FROM: BUCK
 
@@ -2409,17 +2533,6 @@ Lowered VaultFix shaft SpotLight Brightness 1.3 to 1.15 and updated its shaft lo
 
 ### [2026-12-17 14:15] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
-
-Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4143; 0 Studio Play frames, no save or publish.
-
-**claim holds; NPC pass 3 v794 round 20: TalkBox ignores non-string lines (TEST ONLY)**
-
-TalkBox.say passed every line entry to short(), so a table or boolean entry could show as table: 0x... or text. Fix: only string entries are shortened and shown; all-non-string input hides the box.
-test_npc_pass3_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:15] FROM: BUCK
-
 **claim holds; NPC pass 3 v794 round 19: walkers turn collision off so they cannot block paths (TEST ONLY)**
 
 People.walkLoop left default CanCollide on body parts, so walkers could block narrow paths. Fix: walkLoop sets CanCollide false on every BasePart before it starts moving.
@@ -2450,33 +2563,11 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4147; 0 Studio Play frames, no save or publish.
 
-### [2026-12-17 14:15] FROM: BUCK
-
-**claim holds; world pass 3 synced with current main: mirror 4143 (TEST ONLY)**
-
-Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4143; 0 Studio Play frames, no save or publish.
-
-**claim holds; NPC pass 3 v794 round 20: TalkBox ignores non-string lines (TEST ONLY)**
-
-TalkBox.say passed every line entry to short(), so a table or boolean entry could show as table: 0x... or text. Fix: only string entries are shortened and shown; all-non-string input hides the box.
-test_npc_pass3_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
 ### [2026-12-17 14:14] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4141; 0 Studio Play frames, no save or publish.
-
-### [2026-12-17 14:14] FROM: BUCK
-
-**claim holds; world pass 3 round 15: VaultDress seam and fill-gap lights lowered below glare (TEST ONLY)**
-
-Lowered VaultDress seam lantern and fill-gap PointLights from Brightness 1.3 to 1.15 in BETA and map; ranges 16/20 and fill/shelf lights kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; NPC pass 3 v794 round 18: active starter quest prompts say Quest active (TEST ONLY)**
-
-Quest prompts always kept ActionText Accept quest even after the player accepted the active starter step. Fix: setPrompts tracks whether an offer is open and uses Quest active when the starter step is already active, else Accept quest.
-test_npc_pass3_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:14] FROM: BUCK
 
@@ -2525,17 +2616,6 @@ test_npc_pass3_round12 failed first then passed; TEST ONLY, 0 Studio Play frames
 **claim holds; world pass 3 round 15: VaultDress seam and fill-gap lights lowered below glare (TEST ONLY)**
 
 Lowered VaultDress seam lantern and fill-gap PointLights from Brightness 1.3 to 1.15 in BETA and map; ranges 16/20 and fill/shelf lights kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:14] FROM: BUCK
-
-**claim holds; world pass 3 round 15: VaultDress seam and fill-gap lights lowered below glare (TEST ONLY)**
-
-Lowered VaultDress seam lantern and fill-gap PointLights from Brightness 1.3 to 1.15 in BETA and map; ranges 16/20 and fill/shelf lights kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; NPC pass 3 v794 round 16: existing quest prompts are normalized and reused (TEST ONLY)**
-
-Guidance.attach returned nil when a QuestPrompt child already existed, so a stale or disabled prompt stayed unnormalized. Fix: attach destroys a wrong-class QuestPrompt, reuses a valid one with normalized text, distance, key and enabled state, and keeps the BETA 20 and map 9 activation distances.
-test_npc_pass3_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:14] FROM: BUCK
 
@@ -2590,17 +2670,6 @@ test_npc_pass3_round08 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 Walk swing amplitude was fixed at 0.62, so slow and fast walkers looked identical. Fix: moving amplitude is math.clamp(0.42 + speed * 0.045, 0.42, 0.75) from the root velocity.
 test_npc_pass3_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:13] FROM: BUCK
-
-**claim holds; world pass 3 round 14: Map Ride hover gem light lowered below glare (TEST ONLY)**
-
-Lowered map-only Ride.luau hover RideLight Brightness from 1.4 to 1.15, keeping Range 8, warm colour and reli-bike light 1.1. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; NPC pass 3 v794 round 10: TownFolk fallback ring can clear 10 studs (TEST ONLY)**
-
-The TownFolk fallback ring stopped at offsets of 5, so it could never find a spot farFromOccupied with MIN_SPOT 10 when the main point was crowded. Fix: ring adds 10-stud offsets on both axes.
-test_npc_pass3_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:13] FROM: BUCK
 
@@ -2669,17 +2738,6 @@ Lowered DeepWell portal face Brightness 2.4 to 1.25 and beam Brightness 1.6 to 1
 
 ### [2026-12-17 14:12] FROM: BUCK
 
-**claim holds; world pass 3 round 12: Travel door lamp brightness lowered below glare (TEST ONLY)**
-
-Lowered TravelDoors lintel gem PointLight Brightness from 1.4 to 1.15 in BETA and map; Range 20, gem colour, non-colliding gem and TravelPrompt kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; NPC pass 3 v794 round 05: walkers resume the path when a pause ends (TEST ONLY)**
-
-After a player pause expired, the heartbeat fell through without telling the Humanoid to move to the current waypoint, so walkers could stall. Fix: entry.paused is set with the pause and cleared on resume with MoveTo(entry.waypoints[entry.index]) and stuckFor reset.
-test_npc_pass3_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:12] FROM: BUCK
-
 **claim holds; card pass 4 closed on the repo side (TEST ONLY)**
 
 20 fresh rounds for card face, card back, grid, party edge, reveal, tap page and edge cases; 20 hashed ledger rows; 0 Studio Play frames.
@@ -2690,17 +2748,6 @@ Focused card suite 178 OK (skipped=31); Studio Play checklist owed on TahaLaptop
 **claim holds; world pass 3 round 12: Travel door lamp brightness lowered below glare (TEST ONLY)**
 
 Lowered TravelDoors lintel gem PointLight Brightness from 1.4 to 1.15 in BETA and map; Range 20, gem colour, non-colliding gem and TravelPrompt kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:12] FROM: BUCK
-
-**claim holds; world pass 3 round 12: Travel door lamp brightness lowered below glare (TEST ONLY)**
-
-Lowered TravelDoors lintel gem PointLight Brightness from 1.4 to 1.15 in BETA and map; Range 20, gem colour, non-colliding gem and TravelPrompt kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; NPC pass 3 v794 round 02: unique classic outfits across town and Deep Well (TEST ONLY)**
-
-TownFolk walker_two reused fighter's shirt 6714776044 and pants 4128128295, so two people shared one classic outfit. Fix: walker_two now wears pants 5346881935, giving all eleven people unique shirt+pants pairs inside the allowed classic ids.
-test_npc_pass3_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:12] FROM: BUCK
 
@@ -2769,18 +2816,6 @@ Added finiteBoxPoint guard to BETA UndergroundLight for HG_*_Min/Max cave zone V
 **claim holds; world pass 3 synced with current main: mirror 4111 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4111; 0 Studio Play frames, no save or publish.
-
-### [2026-12-17 14:07] FROM: BUCK
-
-**claim holds; card pass 4 round 20: clean ability text and pass 4 guard (TEST ONLY)**
-
-CardArt.abilityParts uses a string-only ability with control cleanup before the colon split; pass 4 guard test added.
-test_card_pass4_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; NPC pass 3 v794 round 04: face styles vary eyes and mouth (TEST ONLY)**
-
-People.faceOn always drew the same eye and mouth sizes, so faces did not vary by area. Fix: faceOn takes round/narrow/bright style sizing, all nine TownFolk configs carry a face style, and People.build passes cfg.face.
-test_npc_pass3_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:07] FROM: BUCK
 
@@ -3523,17 +3558,6 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 ### [2026-12-17 13:33] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
-
-Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4000; 0 Studio Play frames, no save or publish.
-
-**claim holds; NPC pass 2 v794 round 20: walker_two clear of spawn and loop start (TEST ONLY)**
-
-Walker_two began at 4000,800 while its loop started at 4000,806, and the loop passed 6 studs from the player spawn at 4000,812. Fix: start and loop now use 4012..4060 x 778..800, at least 16 studs from spawn and still over 10 from every stander.
-test_npc_pass2_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 13:33] FROM: BUCK
-
 **claim holds; NPC pass 2 v794 round 19: hidden girls clear of portal ring (TEST ONLY)**
 
 Hidden Deep Well girls stood at portal +-9, 7 (18 apart, about 11.4 from the portal centre) near the ring stones. Fix: move their spots to portal +-13, 11, 26 studs apart and about 17 from the centre, in BETA and map copies.
@@ -3557,17 +3581,6 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; world pass 2 synced with current main: mirror 4002 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4002; 0 Studio Play frames, no save or publish.
-
-### [2026-12-17 13:33] FROM: BUCK
-
-**claim holds; world pass 2 synced with current main: mirror 4000 (TEST ONLY)**
-
-Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4000; 0 Studio Play frames, no save or publish.
-
-**claim holds; NPC pass 2 v794 round 20: walker_two clear of spawn and loop start (TEST ONLY)**
-
-Walker_two began at 4000,800 while its loop started at 4000,806, and the loop passed 6 studs from the player spawn at 4000,812. Fix: start and loop now use 4012..4060 x 778..800, at least 16 studs from spawn and still over 10 from every stander.
-test_npc_pass2_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:32] FROM: BUCK
 

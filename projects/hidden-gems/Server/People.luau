@@ -71,6 +71,7 @@ local AREA_SKIN = {
 	well = Color3.fromRGB(200, 152, 116),
 	forge = Color3.fromRGB(214, 170, 134),
 	street = Color3.fromRGB(228, 188, 154),
+	deepwell = Color3.fromRGB(220, 174, 140),
 }
 
 local AREA_ACCENT = {
@@ -79,6 +80,7 @@ local AREA_ACCENT = {
 	well = Color3.fromRGB(126, 88, 74),
 	forge = Color3.fromRGB(140, 80, 66),
 	street = Color3.fromRGB(150, 100, 80),
+	deepwell = Color3.fromRGB(136, 92, 78),
 }
 
 local AREA_SHIRT = {
@@ -87,6 +89,7 @@ local AREA_SHIRT = {
 	well = Color3.fromRGB(64, 112, 128),
 	forge = Color3.fromRGB(104, 84, 78),
 	street = Color3.fromRGB(132, 104, 72),
+	deepwell = Color3.fromRGB(92, 100, 132),
 }
 
 local AREA_TROUSERS = {
@@ -95,6 +98,7 @@ local AREA_TROUSERS = {
 	well = Color3.fromRGB(48, 56, 70),
 	forge = Color3.fromRGB(54, 50, 48),
 	street = Color3.fromRGB(72, 64, 52),
+	deepwell = Color3.fromRGB(44, 48, 64),
 }
 
 local function validColour(value: any): boolean
@@ -237,6 +241,9 @@ function People.build(cfg): Model?
 		cfg.hair = nil
 	end
 	if cfg.accent == nil and cfg.hair == nil then
+		cfg.accent = AREA_ACCENT[areaName] or shirt
+	end
+	if cfg.accent == nil and cfg.hair ~= nil then
 		cfg.accent = AREA_ACCENT[areaName] or shirt
 	end
 
@@ -406,6 +413,14 @@ local function place(model: Model, floorCF: CFrame)
 	model:PivotTo(CFrame.lookAt(spot, spot + Vector3.new(look.X, 0, look.Z)))
 end
 
+local function untrack(model: Model)
+	for i = #tracked, 1, -1 do
+		if tracked[i].model == model then
+			table.remove(tracked, i)
+		end
+	end
+end
+
 People.place = place
 
 -- A person who stays on the spot and turns to the nearest player.
@@ -462,6 +477,7 @@ function People.stand(model: Model, home: CFrame)
 		headYaw = 0,
 		idle = true,
 	}
+	untrack(model)
 	table.insert(tracked, entry)
 	return entry
 end
@@ -530,6 +546,7 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		index = 2,
 		moving = false,
 	}
+	untrack(model)
 	table.insert(tracked, entry)
 	humanoid:MoveTo(waypoints[entry.index])
 	entry.moving = true
@@ -543,7 +560,8 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	end
 	entry.clock = (entry.clock or 0) + dt
 	blinkEyes(entry)
-	local breath = math.sin((entry.clock or 0) * 1.6 + (entry.phase or 0)) * (entry.breathScale or 1)
+	local attentive = nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4
+	local breath = math.sin((entry.clock or 0) * 1.6 + (entry.phase or 0)) * (entry.breathScale or 1) * (if attentive then 0.45 else 1)
 	if rig.leftShoulder then
 		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(0, 0, math.rad(2.0) * breath)
 	end
@@ -551,7 +569,6 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, math.rad(-2.0) * breath)
 	end
 	local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0)) * (entry.swayScale or 1)
-	local attentive = nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4
 	if attentive then
 		sway = 0
 	end
@@ -634,6 +651,19 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 	end
 end
 
+local function nearWalker(entry, anchor): boolean
+	for _, other in ipairs(tracked) do
+		if other ~= entry and other.waypoints and other.root and other.root.Parent then
+			local delta = other.root.Position - anchor
+			local flat = delta.X * delta.X + delta.Z * delta.Z
+			if math.abs(delta.Y) <= 3 and flat < 9 and other.model.Name < entry.model.Name then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 RunService.Heartbeat:Connect(function(dt)
 	if not finite(dt) or dt < 0 then
 		dt = 0
@@ -667,10 +697,26 @@ RunService.Heartbeat:Connect(function(dt)
 					entry.paused = true
 				end
 			end
+			local hold = entry.model:GetAttribute("HG_TalkHold")
+			local held = false
+			if type(hold) == "number" then
+				held = hold > os.clock()
+			elseif hold == true then
+				held = true
+			end
+			if held then
+				entry.pause = math.max(entry.pause or 0, 1.2)
+				entry.paused = true
+			end
+			if nearWalker(entry, anchor) then
+				entry.pause = math.max(entry.pause or 0, 0.6)
+				entry.paused = true
+			end
 			if (entry.pause or 0) > 0 then
 				entry.pause = entry.pause - dt
 				entry.humanoid:MoveTo(root.Position)
 				animateWalk(entry, dt, false)
+				turnBody(entry, dt, nearest, best)
 			else
 			if entry.paused then
 				entry.paused = false
@@ -720,6 +766,7 @@ RunService.Heartbeat:Connect(function(dt)
 						end
 					else
 						entry.stuckFor = 0
+						entry.nudges = 0
 					end
 					animateWalk(entry, dt, moving)
 				end

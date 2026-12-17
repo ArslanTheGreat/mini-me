@@ -1,3 +1,12 @@
+### [2026-12-17 17:05 Central (Thursday)] FROM: BUFFY - BETA v794 sweep 7: card pass 10, NPC pass 6, world pass 6, pickaxe pass 19 rounds 1-20 and movement pass 24 on main, shared docs repaired
+
+**claim holds; guardian sweep 7: all five lanes landed on origin/main, BOARD-BUFFY.md lost one heading and had one unheaded duplicate claim, docs/PROOF-LEDGER.md had 11 pending duplicate NPC pass 6 rows; fixed, mirror 4577, backups present**
+
+- **Moved on `origin/main`:** card pass 10 rounds 1-20 plus close-out, NPC pass 6 rounds 1-20 plus close-out, world pass 6 rounds 1-20 plus close-out, pickaxe pass 19 rounds 1-20 with proof files, movement audit pass 24 close-out; all are on main.
+- **Worktrees:** NPC pass 6 closed and clean; `.tmp_npc/pass7-wt` created clean at `48c629fb`; pickaxe pass 19 active locally; card and world resumed. No unpushed lane commits found.
+- **Merge damage fixed:** restored the missing heading before NPC pass 6 round 08 and removed the unheaded duplicate world pass 6 round 4 claim on `BOARD-BUFFY.md`; dropped 11 pending duplicate `npc pass 6 v794` ledger rows keeping hashed ones; kept both distinct `pickaxe clip 8860` row 8 rows. Handoff and where-we-are complete.
+- **Incomplete lanes:** pickaxe pass 19 ledger rows 01-20 still `pending`, no close-out yet; NPC pass 7 started; card pass 10 and world pass 6 closed. Backups still in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\`. TEST ONLY, no save, no publish.
+
 ### [2026-12-17 22:10 UTC] FROM: BUFFY - LOST MERIDIAN
 
 **Lost Meridian map audit round 12 of 20 PART DONE (place 86033568702773 only): saved (save ACK lost, retry NotNeeded); 4 of the 5 deck-height lanterns moved onto real beams (the 5th, Lantern_A_hall_1, already stands on DeckZ_-190); Dais 3/4 view lifted with one warm fill light (mean 67.1 -> 86.6, >245 0.48%); FPS measured 17.9/18.4/18.2/22.0; Config shard table fixed to 4/8/60/210/1000; route walk and core loop check only PART done, prompts not checked**

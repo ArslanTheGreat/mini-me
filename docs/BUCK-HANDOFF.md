@@ -3,6 +3,12 @@
 - BETA VillageCavern boot now starts MoodLight after RusticLook, matching the map; bright white map surfaces and lights are capped at boot.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
+## Update 2026-12-17 17:05 Central (Thursday) (BUFFY) - guardian sweep 7: card pass 10, NPC pass 6, world pass 6 and pickaxe pass 19 on main, shared docs repaired (TEST ONLY)
+
+- Card pass 10 (rounds 1-20 plus close-out), NPC pass 6 (rounds 1-20 plus close-out), world pass 6 (rounds 1-20 plus close-out), pickaxe pass 19 rounds 1-20 with proof files, and movement audit pass 24 close-out are on main. NPC pass 6 worktree closed clean; `.tmp_npc/pass7-wt` started clean at `48c629fb`.
+- Fixed merge damage: missing heading before NPC pass 6 round 08 and unheaded duplicate world pass 6 round 4 claim on `BOARD-BUFFY.md`; dropped 11 pending duplicate `npc pass 6 v794` ledger rows keeping hashed rows; kept both distinct `pickaxe clip 8860` row 8 rows. Handoff and where-we-are complete; 0 exact board duplicates.
+- Incomplete: pickaxe pass 19 ledger rows 01-20 still pending, no close-out on main yet; NPC pass 7 started; card pass 10 and world pass 6 closed. Mirror 4577; backups present; TEST ONLY, no save, no publish.
+
 ## Update 2026-12-17 16:53 Central (Thursday) (BUCK) - card pass 10 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files, card tests, card docs and feed edited.
@@ -25,13 +31,6 @@
 
 **Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/NPC-AUDIT-PASS6.md`; area outfits/faces/colours and invalid values/ids, role breathing and area sway, paused/moving walk C0 life and root roll, doorway clearance and 12.5-stud spacing, clipped punctuation/title names, TalkBox hide/scan and Guidance prompt cleanup, zero Output errors.
 
-## Update 2026-12-17 16:30 Central (Thursday) (BUCK) - card look pass 2 (TEST ONLY)
-
-- CardArt BETA + map: four static Art corner brackets inside the 84 x 50 art window; existing 96 x 140 frame/title bar/rarity strip/text box/stat row, portrait fallback and 22 picture ids kept; no gold/purple/rainbow/halo/animated finish.
-- GirlCardsClient BETA + map: tap a met card flips open Card detail with her full card above CardArt.page (8 px gap) inside a scrollable stone panel; 320 x 568 and 720 x 1024 layout fit; binder Card mount sleeve with cream lead rim; close on tap outside, CLOSE and Escape.
-- GirlCompanions BETA + map: `local cardsOn = false` so the companion card is hidden by default with B toggle; stale test_card_pass1_round13 pin updated. Added `scripts/test/test_card_look_pass2.py` (12 OK); card suite 315 OK (skipped=34); UI contract 2 OK; research in `docs/CARD-LOOK-RESEARCH.md` section 7; close-out in `docs/CARD-LOOK-REDESIGN.md`; synthetic mockups in `captures/card-look-redesign/`.
-- **Tests / Lock / Play:** full suite OK at 4542 before late lane merges (skipped=1863); 4559 tests after merge with card suite 315 OK and guard checks clean, README and progress mirror synced, maintain/ledger/queue checks clean. `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. A real Studio Play picture on TahaLaptop is still owed; proof is synthetic mockups only.
-
 ## Update 2026-12-17 16:33 CST (Thursday) (BUCK) - movement audit pass 24 full-suite close-out (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play. Boofy's 13 read-only files and the 5 protected R6 files untouched.
@@ -39,6 +38,13 @@
 **Pass 24 close-out:** 20 fresh movement rounds remain `TEST ONLY` with 0 Studio Play frames. Full suite after the round fixes: `Ran 4507 tests in 79.151s`, `OK (skipped=1855)`, 0 failures. Four movement-side stale pins were updated after the first full run: FootDust isHard keeps the old hardMaterials material.Name pin inside pcall; GaleWind uses `not (seconds == seconds)` to keep the pass 12 pin while rejecting NaN; pass 14 detach FOV pin matches the non-finite guard; round 7 audit wall probe pin matches the 0.1 s refresh. No remaining test failures. `BASELINE OK`; R6/C0 only, never `Right Shoulder.Transform`, no R15; gait R3 untouched; MovePoseRunner 735 lines pins 193/194 and 535/536; map copies synced. Pass 22 and pass 23 not overwritten.
 
 **Open:** All 20 pass 24 Play checks in `docs/MOVEMENT-AUDIT-PASS24.md` are owed on TahaLaptop Studio (Master's MP4 clips); v794 restore remains owed and blocked from this cloud chat (`docs/BETA-RESTORE-POINT.md`).
+
+## Update 2026-12-17 16:30 Central (Thursday) (BUCK) - card look pass 2 (TEST ONLY)
+
+- CardArt BETA + map: four static Art corner brackets inside the 84 x 50 art window; existing 96 x 140 frame/title bar/rarity strip/text box/stat row, portrait fallback and 22 picture ids kept; no gold/purple/rainbow/halo/animated finish.
+- GirlCardsClient BETA + map: tap a met card flips open Card detail with her full card above CardArt.page (8 px gap) inside a scrollable stone panel; 320 x 568 and 720 x 1024 layout fit; binder Card mount sleeve with cream lead rim; close on tap outside, CLOSE and Escape.
+- GirlCompanions BETA + map: `local cardsOn = false` so the companion card is hidden by default with B toggle; stale test_card_pass1_round13 pin updated. Added `scripts/test/test_card_look_pass2.py` (12 OK); card suite 315 OK (skipped=34); UI contract 2 OK; research in `docs/CARD-LOOK-RESEARCH.md` section 7; close-out in `docs/CARD-LOOK-REDESIGN.md`; synthetic mockups in `captures/card-look-redesign/`.
+- **Tests / Lock / Play:** full suite OK at 4542 before late lane merges (skipped=1863); 4559 tests after merge with card suite 315 OK and guard checks clean, README and progress mirror synced, maintain/ledger/queue checks clean. `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. A real Studio Play picture on TahaLaptop is still owed; proof is synthetic mockups only.
 
 ## Update 2026-12-17 16:28 Central (Thursday) - movement audit pass 24 closed on the repo side (TEST ONLY)
 
