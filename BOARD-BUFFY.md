@@ -1,5 +1,12 @@
 ### [2026-12-17 14:22] FROM: BUCK
 
+**claim holds; card pass 5 round 08: tap page ability sentence clean (TEST ONLY)**
+
+CardArt cleans the tap page ability sentence and accepts only a string ability.
+test_card_pass5_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:22] FROM: BUCK
+
 **claim holds; card pass 5 round 07: non-string tap page heading (TEST ONLY)**
 
 CardArt clears the tap page heading instead of showing a table address for a non-string name.

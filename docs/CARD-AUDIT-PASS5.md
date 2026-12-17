@@ -61,4 +61,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round07.py` failed first, then passed; pass 4 round 15 and pass 5 round 5 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - tap page ability sentence clean string
+
+- **Fault / gap:** the tap page sentence label took `g.ability` raw, so a table ability could raise on label assignment and control characters could break the wrapped paragraph.
+- **Fix:** derive a string-only `sentenceRaw`, turn control runs into spaces in `sentenceText`, and pass `sentenceText` to the sentence label. Box, font, wrapping, alignment and ZIndex stay.
+- **Test:** `scripts/test/test_card_pass5_round08.py` failed first, then passed; pass 1 round 12 and pass 4 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
