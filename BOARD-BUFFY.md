@@ -1,5 +1,12 @@
 ### [2026-12-17 13:31] FROM: BUCK
 
+**claim holds; card pass 3 round 04: collection tier header rule (TEST ONLY)**
+
+GirlCardsClient adds a 1 px neutral Header rule under each rarity tier header; grid sizes and breakpoints kept.
+test_card_pass3_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:31] FROM: BUCK
+
 **claim holds; card pass 3 round 03: billboard soft backing plate (TEST ONLY)**
 
 GirlCompanions adds a dark rounded Card back plate at 1.04 x 1.03 behind the floating billboard.

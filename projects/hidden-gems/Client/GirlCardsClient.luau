@@ -375,6 +375,15 @@ function drawPageNow()
 			head.TextColor3 = CardArt.rarityInk[tier] or Color3.fromRGB(214, 201, 176)
 			head.Text = string.format("%s   %d / %d", string.upper(tier), owned, ofTier)
 			head.Parent = block
+			local headRule = Instance.new("Frame")
+			headRule.Name = "Header rule"
+			headRule.Position = UDim2.new(0, 0, 0, 20)
+			headRule.Size = UDim2.new(1, 0, 0, 1)
+			headRule.BackgroundColor3 = Color3.fromRGB(70, 62, 58)
+			headRule.BackgroundTransparency = 0.25
+			headRule.BorderSizePixel = 0
+			headRule.ZIndex = 31
+			headRule.Parent = block
 
 			local gridFrame = Instance.new("Frame")
 			gridFrame.Name = "Grid"
