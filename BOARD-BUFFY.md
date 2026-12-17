@@ -1,5 +1,12 @@
 ### [2026-12-17 05:32] FROM: BUCK
 
+**claim holds; pickaxe audit pass 18 round 15: PhysicalMining.pickaxeInHand ignores a disabled or hidden pickaxe (TEST ONLY)**
+
+Fault: The server PhysicalMining pickaxeInHand counted a pickaxe Tool with a BasePart Handle even when Enabled was false or the Handle was invisible. Fix: pickaxeInHand now requires Tool.Enabled ~= false and a visible Handle with Transparency and LocalTransparencyModifier below 1 before returning the Tool.
+Focused pass 18 round 15 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
 **claim holds; pickaxe audit pass 18 round 14: MineLife clears an infinite HG_RootUntil root timer (TEST ONLY)**
 
 Fault: hitCreature, loopCritter and startBatBites read HG_RootUntil as a number and accepted positive or negative infinity, rooting creatures or bats forever. Fix: Each root timer read is now reset to 0 when NaN or positive or negative infinity (hitCreature rootedUntil after its existing guard; loopCritter and startBatBites rootUntil once per read) before the clock comparison.
