@@ -1,5 +1,12 @@
 ### [2026-12-17 14:39] FROM: BUCK
 
+**claim holds; card pass 6 round 08: filter layout width floor (TEST ONLY)**
+
+Fault/gap: layoutFilters guarded NaN screen width but not 0, negative or infinite width, so a camera not ready yet could stack all seven filters and push scroll off a small phone. Fix: add screenW < 1 or infinite guard to 320 after the pinned NaN block; filter cells and scroll height math kept. No Boofy read-only file touched.
+test_card_pass6_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:39] FROM: BUCK
+
 **claim holds; card pass 6 round 07: party edge fits below the title (TEST ONLY)**
 
 Fault/gap: party edge height fit ignored the edge top at 96 and the 20 px title gap, so on a 480-high phone three slots ended near y 556 and overflowed the screen. Fix: keep the pinned fitSlots block and add edgeTop 96 + 20 and maxFit math, trimming slots to maxFit before drawing; slot positions and sizes kept. No Boofy read-only file touched.

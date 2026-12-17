@@ -53,4 +53,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round07.py` failed first, then passed; test_card_pass5_round15, test_card_pass1_round15 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - filter layout width floor
+
+- **Fault / gap:** `layoutFilters` guarded NaN width but let 0, negative or infinite width through, so an early camera state could stack all seven filter buttons and push the scroll off a short phone.
+- **Fix:** added a `screenW < 1 or screenW == math.huge` guard that falls back to 320 right after the pinned NaN block.
+- **Test:** `scripts/test/test_card_pass6_round08.py` failed first, then passed; test_card_pass5_round16, test_card_pass3_round20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

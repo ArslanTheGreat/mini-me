@@ -326,6 +326,9 @@ local function layoutFilters()
 	if screenW ~= screenW then
 		screenW = 320
 	end
+	if screenW < 1 or screenW == math.huge then
+		screenW = 320
+	end
 	local width = math.max(FILTER_MIN_W, screenW - HudLayout.MARGIN * 2)
 	local count = math.max(1, #filterOrder)
 	local cols = math.max(1, math.min(count, math.floor((width + FILTER_GAP) / (FILTER_MIN_W + FILTER_GAP))))
