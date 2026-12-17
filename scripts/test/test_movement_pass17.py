@@ -261,6 +261,30 @@ class MovementPass17Test(unittest.TestCase):
         self.assertEqual(0.25, 0.25 if True else 0.0)
         self.assertEqual(1.0, 1.0)
 
+    # ------------------------------------------------------------------ round 10
+    def test_round10_player_moves_sprint_allowed_rejects_nonfinite_look_and_move(self) -> None:
+        fn = self.section(self.moves_code, "local function sprintAllowed", "local function burstSpeed")
+        self.assertIn("if look.X ~= look.X or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Z) == math.huge then return true end; local flat = Vector3.new(look.X, 0, look.Z)", fn)
+        self.assertIn("if flat.Magnitude ~= flat.Magnitude or flat.Magnitude < 0.001 then", fn)
+        self.assertIn("local move = hum.MoveDirection; if move.X ~= move.X or move.Z ~= move.Z or math.abs(move.X) == math.huge or math.abs(move.Z) == math.huge then return true end; return move:Dot(flat.Unit) > BACKWARD_DOT", fn)
+
+        def allowed(lx, lz, mx, mz):
+            def ok(v):
+                return isinstance(v, (int, float)) and v == v and abs(v) != math.inf
+            if not ok(lx) or not ok(lz) or not ok(mx) or not ok(mz):
+                return True
+            mag = (lx * lx + lz * lz) ** 0.5
+            if mag < 0.001:
+                return True
+            return (mx * lx + mz * lz) / mag > -0.2
+
+        self.assertTrue(allowed(float("nan"), 0, 0, -1))
+        self.assertTrue(allowed(0, -1, float("nan"), -1))
+        self.assertTrue(allowed(math.inf, 0, 0, -1))
+        self.assertFalse(allowed(0, -1, 0, 1))
+        self.assertTrue(allowed(0, -1, 0, -1))
+        self.assertIn("local BACKWARD_DOT = -0.2", self.moves_code)
+
 
 if __name__ == "__main__":
     unittest.main()

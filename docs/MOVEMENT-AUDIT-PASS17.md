@@ -127,3 +127,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 09 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; map copy stays byte-identical.
 **New problems:** None new; PlayerMoves sprintAllowed guards are round 10.
 
+### Round 10 - PlayerMoves.sprintAllowed allows sprint when camera look or move is non-finite (fix)
+**Roasted:** `PlayerMoves.sprintAllowed` took the raw camera `LookVector` and `MoveDirection`: a NaN look made `flat.Magnitude` NaN, failed `< 0.001`, normalized to a NaN `flat.Unit`, and made `MoveDirection:Dot(NaN)` NaN so `NaN > BACKWARD_DOT` returned false and denied sprint; a NaN move did the same. Infinite look components also passed the flat check. The pass 17 round 10 test failed first on the old lines.
+**Fixed:** Edited `projects/hidden-gems-beta/src/client/PlayerMoves.luau` in place: a non-finite camera look X or Z returns true (cannot judge backward), a NaN flat magnitude returns true, and a non-finite move X or Z returns true; finite backward and forward moves still use `Dot(flat.Unit) > BACKWARD_DOT` with `BACKWARD_DOT = -0.2` unchanged.
+**Verified:** TEST ONLY. Pass 17 round 10 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; `BACKWARD_DOT = -0.2` unchanged.
+**New problems:** None new; bindJump connection cleanup is round 11.
+

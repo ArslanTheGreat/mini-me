@@ -332,11 +332,11 @@ local function sprintAllowed(hum)
 		return true
 	end
 	local look = camera.CFrame.LookVector
-	local flat = Vector3.new(look.X, 0, look.Z)
-	if flat.Magnitude < 0.001 then
+	if look.X ~= look.X or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Z) == math.huge then return true end; local flat = Vector3.new(look.X, 0, look.Z)
+	if flat.Magnitude ~= flat.Magnitude or flat.Magnitude < 0.001 then
 		return true
 	end
-	return hum.MoveDirection:Dot(flat.Unit) > BACKWARD_DOT
+	local move = hum.MoveDirection; if move.X ~= move.X or move.Z ~= move.Z or math.abs(move.X) == math.huge or math.abs(move.Z) == math.huge then return true end; return move:Dot(flat.Unit) > BACKWARD_DOT
 end
 
 local function burstSpeed(left)
