@@ -194,8 +194,13 @@ local function resolve(st)
 	-- Pass 12 round 8: accept GripC0 only when every CFrame component is finite.
 	if finiteCFrame(attr) then
 		st.restC0 = attr
-	elseif not st.restC0 then
-		st.restC0 = joint.C0
+	elseif not finiteCFrame(st.restC0) then
+		-- Pass 12 round 11: never keep a rest C0 with a NaN or infinite component.
+		local raw = joint.C0
+		st.restC0 = if finiteCFrame(raw) then raw else nil
+	end
+	if not finiteCFrame(st.restC0) then
+		return nil
 	end
 	return joint
 end

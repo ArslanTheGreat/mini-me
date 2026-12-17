@@ -1,5 +1,12 @@
 ### [2026-12-17 01:27] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 11: PickaxeCarry.resolve rejects a non-finite rest fallback (TEST ONLY)**
+
+When GripC0 was missing or invalid, resolve copied joint.C0 without a finite check and kept it as restC0 even when it had NaN or infinite components.
+resolve now accepts the joint.C0 fallback only when finite, clears restC0 otherwise, and returns nil when no finite rest exists. Focused pass 12 round 11 test passes; all 434 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:27] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 10: PickaxeCarry.step guards a non-finite joint C1 (TEST ONLY)**
 
 A NaN or infinite HGGrip C1 propagated into the carry C0 and broke the slung pickaxe CFrame.

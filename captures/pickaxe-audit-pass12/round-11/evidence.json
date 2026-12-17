@@ -1,0 +1,38 @@
+{
+  "pass": 12,
+  "round": 11,
+  "title": "PickaxeCarry.resolve rejects a non-finite rest fallback",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "When GripC0 was missing or invalid, resolve copied joint.C0 without a finite check and kept it as restC0 even when it had NaN or infinite components.",
+  "fix": "resolve now accepts the joint.C0 fallback only when finite, clears restC0 otherwise, and returns nil when no finite rest exists.",
+  "test_file": "scripts/test/test_pickaxe_pass12_round11.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass12_round11",
+  "pickaxe_tests": 434,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 434 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass12/round-11/checks.log",
+    "captures/pickaxe-audit-pass12/round-11/evidence.json",
+    "captures/pickaxe-audit-pass12/round-11/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "scripts/test/test_pickaxe_pass12_round11.py"
+  ]
+}
