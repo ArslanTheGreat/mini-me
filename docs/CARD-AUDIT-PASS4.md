@@ -124,4 +124,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round16.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - level cap at 999
+
+- **Fault / gap:** a huge but finite level (for example a corrupted count near 1e12) passed the NaN and infinity guards, then could overflow the stat line width or draw `LV` with a very long number.
+- **Fix:** after `local level = math.max(1, math.floor(rawCount))` on both `CardArt.draw` and `CardArt.page`, added `if level > 999 then level = 999 end`. The pinned level line, NaN and infinity guards and short stat form stay.
+- **Test:** `scripts/test/test_card_pass4_round17.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

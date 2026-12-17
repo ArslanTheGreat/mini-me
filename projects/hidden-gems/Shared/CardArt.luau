@@ -526,6 +526,7 @@ function CardArt.draw(parent, g, opts)
 		rawCount = 0
 	end
 	local level = math.max(1, math.floor(rawCount))
+	if level > 999 then level = 999 end
 	local rawBond = tonumber(opts.bond) or 0
 	if rawBond ~= rawBond or rawBond == math.huge or rawBond == -math.huge then
 		rawBond = 0
@@ -834,6 +835,7 @@ function CardArt.page(parent, g, opts)
 		rawCount = 0
 	end
 	local level = math.max(1, math.floor(rawCount))
+	if level > 999 then level = 999 end
 	local rawBond = tonumber(opts.bond) or 0
 	if rawBond ~= rawBond or rawBond == math.huge or rawBond == -math.huge then
 		rawBond = 0

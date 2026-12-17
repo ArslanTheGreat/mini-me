@@ -1,3 +1,10 @@
+### [2026-12-17 14:03] FROM: BUCK
+
+**claim holds; card pass 4 round 17: level cap 999 (TEST ONLY)**
+
+CardArt caps huge finite levels at 999 on the card face and tap page; existing guards kept.
+test_card_pass4_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:02] FROM: BUCK
 
 **claim holds; card pass 4 round 16: tap page rarity key guard (TEST ONLY)**
