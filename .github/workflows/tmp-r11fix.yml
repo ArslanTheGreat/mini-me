@@ -1,0 +1,22 @@
+name: tmp-r11fix
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/r11fix.py'
+      - '.github/workflows/tmp-r11fix.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set git identity
+        run: |
+          git config --global user.name "BUCK (Buffy)"
+          git config --global user.email "bucky@users.noreply.github.com"
+      - name: Run fix script
+        run: python .github/r11fix.py
