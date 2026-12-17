@@ -53,6 +53,12 @@ PreSimulation now replaces step with 0 when step is math.huge before adding it t
 
 A body that sat or ragdolled during a swing kept the active pose and clock until the clip ended.
 PreSimulation now releases the pose and clears the active state when hum.Sit or hum.PlatformStand is true, before advancing dt. Focused pass 10 round 04 test passes; all 380 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+### [2026-12-17 06:10] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 20 close: 20 rounds, count mirror 3079, 4 outside failures listed (TEST ONLY)**
+
+Pass 16 closed repo-side: 20 rounds with tests first, all 20 pass 16 tests pass, baseline OK, runner 735 lines and pins kept, MOVE-POSE/feed/queue/README 3079 mirrored.
+4 full-suite failures outside pass: test_every_push_posts old headingless commits, BOARD-BOOFY silent (Boofy), HL/LM parity (map), pickaxe pass337 live-count pin (pickaxe); no Studio Play, no save, no publish; Play frames still owed.
 
 ### [2026-12-17 00:07] FROM: BUCK
 

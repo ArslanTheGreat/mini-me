@@ -541,7 +541,7 @@ class MovementPass16Test(unittest.TestCase):
                        "vault", "respawn", "detach", "FOV", "phase"):
             self.assertIn(needle, text)
         ledger = LEDGER.read_text(encoding="utf-8")
-        rows = re.findall(r"^\| movement pass 16 \| (\d+) \|", ledger, re.M)
+        rows = re.findall(r"^\| movement pass 16 \| ([0-9a-z]+) \|", ledger, re.M)
         for number in range(1, 21):
             self.assertIn(str(number), rows)
         self.assertIn("8b", rows)
