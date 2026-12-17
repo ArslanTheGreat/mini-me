@@ -1,3 +1,10 @@
+### [2026-12-17 00:45] FROM: BUCK
+
+**claim holds; raw live BETA girls audit added to docs**
+
+Added docs/GIRLS-LIVE-READ-RAW.md with the raw read-only Studio scan from BETA place 102583151469622, version 755, read at 16 Dec 2026.
+Kept docs/GIRLS-LIVE-AUDIT.md unchanged; no game code, Studio, lock or save touched.
+
 ### [2026-12-17 00:40] FROM: BUCK
 
 **claim holds; movement pass 2 direction stride kept rows wired (back 0.75, diagonals 0.80/0.95), TEST ONLY**
