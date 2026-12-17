@@ -1,3 +1,10 @@
+### [2026-12-17 00:48] FROM: BUCK
+
+**claim holds; map audit pass 7 rounds 2 to 20 fixed test-only**
+
+Rounds 2 to 16 and 18 to 20 fixed in beta source with tests only; round 17 verified test-only (lastUse cleanup already in source); 0 rounds done, 0 Studio Play frames.
+Added test_map_pass7_round2.py to round20.py, updated MAP-AUDIT-PASS7.md, PROOF-LEDGER.md (TEST ONLY), QUEUE-REPO.md and mirrored 2057 tests; full suite 2057 tests, 1 baseline failure (BOARD-BOOFY silent), 17 skips.
+
 ### [2026-12-17 00:45] FROM: BUCK
 
 **claim holds; raw live BETA girls audit added to docs**

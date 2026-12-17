@@ -41,10 +41,11 @@ end
 
 -- Pass 5 round 11: the same kind lookup as CreatureLife. A Kind attribute or a prefixed W02/W03
 -- name (HG_Creature_W03_02_crab) gets a NeckPivot and HeadTurn, not only the four exact BETA names.
-local WANTED = { CaveBat = true, GlowMoth = true, RockBeetle = true, CaveCrab = true, SandSkitter = true, GeodeGrub = true, Mundane_Lion = true }
+local WANTED = { CaveBat = true, GlowMoth = true, LanternMoth = true, RockBeetle = true, CaveCrab = true, SandSkitter = true, GeodeGrub = true, Mundane_Lion = true }
 local KIND_ALIASES = {
 	bat = "CaveBat", cavebat = "CaveBat",
-	moth = "GlowMoth", glowmoth = "GlowMoth", lanternmoth = "GlowMoth",
+	-- Pass 7 round 10: one kind name for the moth in all three modules, matching CreatureLife.
+	moth = "LanternMoth", glowmoth = "LanternMoth", lanternmoth = "LanternMoth",
 	beetle = "GeodeGrub", rockbeetle = "GeodeGrub", grub = "GeodeGrub", geodegrub = "GeodeGrub",
 	crab = "CaveCrab", cavecrab = "CaveCrab", crystalcrab = "CaveCrab",
 	skitter = "SandSkitter", sandskitter = "SandSkitter",
@@ -86,10 +87,24 @@ for _, n in ipairs(HEAD_NAMES) do
 end
 HEAD_PIECES.Antenna = true
 
+local function isHeadName(name: string): boolean
+	if HEAD_PIECES[name] then
+		return true
+	end
+	-- Pass 7 round 9: prefixed head names such as Head_01 or Muzzle_Left use the same stem list.
+	local stem = string.match(tostring(name), "^([%a]+)")
+	return stem ~= nil and HEAD_PIECES[stem] == true
+end
+
 local function headPart(model)
 	local exact = firstPart(model, HEAD_NAMES)
 	if exact then
 		return exact
+	end
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("BasePart") and isHeadName(d.Name) then
+			return d
+		end
 	end
 	return nil
 end
@@ -122,7 +137,7 @@ local function build(model, size)
 	local moved = 0
 	for _, d in ipairs(model:GetDescendants()) do
 		if d:IsA("BasePart") and d ~= neck and d ~= body then
-			if HEAD_PIECES[d.Name] then
+			if isHeadName(d.Name) then
 				local weld = Instance.new("WeldConstraint")
 				weld.Part0 = neck
 				weld.Part1 = d

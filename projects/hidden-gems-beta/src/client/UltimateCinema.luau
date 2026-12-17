@@ -53,14 +53,33 @@ function Cinema.play(opts: any): boolean
 	playing = true
 	playToken += 1
 	local token = playToken
-	local beforeType = camera.CameraType
-	local beforeCFrame = camera.CFrame
+	-- Pass 7 round 18: follow the live camera, not only the one present at play start.
+	local activeCamera = camera
+	local activeType = camera.CameraType
+	local activeCFrame = camera.CFrame
 	local focus = root.Position + Vector3.new(0, 1.6, 0)
 	local flat = Vector3.new(camera.CFrame.Position.X - focus.X, 0, camera.CFrame.Position.Z - focus.Z)
 	if flat.Magnitude < 0.01 then
 		flat = Vector3.new(0, 0, 1)
 	end
 	local angle = math.atan2(flat.Z, flat.X)
+
+	local function bindLiveCamera()
+		local live = workspace.CurrentCamera
+		if not live or live == activeCamera then
+			return
+		end
+		pcall(function()
+			if activeCamera then
+				activeCamera.CameraType = activeType
+				activeCamera.CFrame = activeCFrame
+			end
+		end)
+		activeCamera = live
+		activeType = live.CameraType
+		activeCFrame = live.CFrame
+		live.CameraType = Enum.CameraType.Scriptable
+	end
 
 	camera.CameraType = Enum.CameraType.Scriptable
 	player:SetAttribute("HG_CinemaPlaying", true)
@@ -86,8 +105,10 @@ function Cinema.play(opts: any): boolean
 			end)
 		end
 		pcall(function()
-			camera.CameraType = beforeType
-			camera.CFrame = beforeCFrame
+			if activeCamera then
+				activeCamera.CameraType = activeType
+				activeCamera.CFrame = activeCFrame
+			end
 		end)
 		player:SetAttribute("HG_CinemaPlaying", false)
 		player:SetAttribute("HG_CinemaSeconds", math.floor((os.clock() - started) * 100) / 100)
@@ -110,6 +131,7 @@ function Cinema.play(opts: any): boolean
 		frames += 1
 		total += dt
 		local stepStart = os.clock()
+		bindLiveCamera()
 		local now = stepStart
 		local span = math.clamp((now - started) / seconds, 0, 1)
 		local eased = span * span * (3 - 2 * span)
@@ -120,7 +142,9 @@ function Cinema.play(opts: any): boolean
 			focus = root.Position + Vector3.new(0, 1.6, 0)
 		end
 		local at = focus + Vector3.new(math.cos(turn) * reach, lift, math.sin(turn) * reach)
-		camera.CFrame = CFrame.lookAt(at, focus)
+		if activeCamera then
+			activeCamera.CFrame = CFrame.lookAt(at, focus)
+		end
 		cost += os.clock() - stepStart
 		if span >= 1 then
 			finish("done")

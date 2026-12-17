@@ -137,7 +137,7 @@ _G.HG_CREATURE_RECOLL()
 local joined = table.concat(PRINTED, "\n")
 want(joined:find("idle motions: 9 on 3 models", 1, true) ~= nil, "three creatures give nine motions: " .. joined)
 want(joined:find("CaveBat in VillageCavern: 3 motions", 1, true) ~= nil, "exact CaveBat keeps its motions")
-want(joined:find("GlowMoth in VillageCavern: 3 motions", 1, true) ~= nil, "prefixed W02 moth gets motions")
+want(joined:find("LanternMoth in VillageCavern: 3 motions", 1, true) ~= nil, "prefixed W02 moth gets motions")
 want(joined:find("CaveCrab in VillageCavern: 3 motions", 1, true) ~= nil, "Kind crab gets motions")
 REAL_PRINT("PASS5 R10 MIXED OK")
 """
@@ -153,7 +153,7 @@ local joined = table.concat(PRINTED, "\n")
 want(joined:find("idle motions: 5 on 2 models", 1, true) ~= nil, "crab 3 plus skitter 2 motions: " .. joined)
 want(joined:find("CaveCrab in VillageCavern: 3 motions", 1, true) ~= nil, "W03 Kind crab counted")
 want(joined:find("SandSkitter in VillageCavern: 2 motions", 1, true) ~= nil, "W02 prefixed skitter counted")
-want(joined:find("LanternMoth", 1, true) == nil, "unknown suffixed model is not a creature")
+want(joined:find("LanternMoth in VillageCavern: none", 1, true) ~= nil, "unknown suffixed model is not counted as a moth: " .. joined)
 REAL_PRINT("PASS5 R10 PREFIXED OK")
 """
 

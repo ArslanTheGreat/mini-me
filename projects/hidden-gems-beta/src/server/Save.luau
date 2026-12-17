@@ -257,6 +257,19 @@ local function retryPending(key, entry): (boolean, string)
 	if conflict then return false, "newer profile" end
 	if not ok then return false, tostring(result) end
 	if result == nil then return false, "no result" end
+	-- Pass 7 round 15: a retried write publishes a new revision, so keep the live session's expected
+	-- revision in step and its next Save.save is not refused as a false conflict.
+	local revision = result.saveRevision
+	if revision ~= nil then
+		for _, session in pairs(sessions) do
+			if session.key == key then
+				session.expected = revision
+				if session.profile then
+					session.profile.saveRevision = revision
+				end
+			end
+		end
+	end
 	return true, "ok"
 end
 

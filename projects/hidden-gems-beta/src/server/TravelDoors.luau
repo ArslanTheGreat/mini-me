@@ -124,6 +124,7 @@ local Cfg = {
 
 	message = "This route is not open yet.",
 	noSaveMessage = "This door cannot save your progress here yet. Use a door in Wellmouth.",
+	saveFailedMessage = "Your progress could not be saved, so the door stayed shut. Try again.",
 
 	folder = "HG_TravelDoors",
 }
@@ -668,6 +669,12 @@ local function travel(player: Player, door)
 		return Save.save(player)
 	end)
 	print(string.format("[TravelDoors] save before travel for %s: ok=%s saved=%s", player.Name, tostring(ok), tostring(saved)))
+	-- Pass 7 round 3: a failed or refused pre-travel save refuses the jump instead of risking lost progress.
+	if not ok or saved == false then
+		local why = if not ok then "pre-travel save failed: " .. tostring(saved) else "pre-travel save returned false"
+		finish(player, door, why, nil, Cfg.saveFailedMessage)
+		return
+	end
 
 	attempt(player, door, 1, nil)
 end

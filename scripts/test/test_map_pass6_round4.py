@@ -70,7 +70,7 @@ class MapPass6Round4(unittest.TestCase):
         for phrase in (
             'local HEAD_NAMES = { "Head", "Crest", "Skull", "Muzzle", "Snout", "Beak", "Face", "Jaw", "Mouth", "Horn", "Tusk", "Mandible", "Frill", "Eye" }',
             "local HEAD_PIECES = {}",
-            "HEAD_PIECES[d.Name]",
+            "isHeadName(d.Name)",
             "local function headPart(model)",
             "local exact = firstPart(model, HEAD_NAMES)",
             "local oldHead = headPart(model)",

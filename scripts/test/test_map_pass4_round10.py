@@ -305,7 +305,8 @@ class MapPass4Round10(unittest.TestCase):
             "bankHeld(player, carrier[player], \"banked\")",
         ):
             self.assertIn(phrase, self.raw, phrase)
-        self.assertLess(self.bank.index("carrier[player] = nil"), self.bank.index("CoreReward(player, held.tier)"))
+        self.assertLess(self.bank.index("CoreReward(player, held.tier)"), self.bank.index("carrier[player] = nil"),
+                        "bank the core before clearing the carrier so a full bag keeps it for retry")
         self.assertIn("bankCore(player)", self.give)
         self.assertIn("bankCore(player)", self.loop)
         self.assertNotIn("carrier[player] = nil", self.loop)

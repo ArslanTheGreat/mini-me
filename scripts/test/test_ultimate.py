@@ -201,7 +201,7 @@ class Cinematic(unittest.TestCase):
         self.assertIn("seconds = tonumber(opts.seconds) or Cinema.SECONDS", source)
         self.assertIn("Enum.CameraType.Scriptable", source)
         self.assertNotIn("FirstPerson", source, "the cinematic must not lock first person")
-        self.assertIn("camera.CameraType = beforeType", source, "the player's own camera type comes back")
+        self.assertIn("activeCamera.CameraType = activeType", source, "the player's own camera type comes back")
 
     def test_the_character_stays_in_frame(self) -> None:
         source = CINEMA.read_text(encoding="utf-8")

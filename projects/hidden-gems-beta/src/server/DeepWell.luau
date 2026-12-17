@@ -52,7 +52,7 @@ local nextPullAt = {}
 local store = nil
 
 local function blank()
-	return { dust = 0, pityA = 0, pityS = 0, pulls = 0, collection = {}, bonus = 0 }
+	return { dust = 0, pityA = 0, pityS = 0, pulls = 0, collection = {}, bonus = 0, refundOwed = 0 }
 end
 
 local function keyOf(player: Player): string
@@ -68,6 +68,8 @@ local function saveProfile(player: Player)
 		pityS = p.pityS,
 		pulls = p.pulls,
 		collection = p.collection,
+		-- Pass 7 round 12: an unpaid duplicate refund is kept and saved for retry.
+		refundOwed = p.refundOwed or 0,
 	}
 	if store then
 		pcall(function()
@@ -170,9 +172,28 @@ local function rankAtLeast(rank: string, floorLetter: string): boolean
 	return order[rank] >= order[floorLetter]
 end
 
+-- Pass 7 round 12: a duplicate refund the Wallet refused is kept as refundOwed and retried on the
+-- next roll instead of being reported as paid and saved away.
+local function payOwedRefund(player: Player, p)
+	local owed = tonumber(p.refundOwed) or 0
+	if owed <= 0 then
+		return 0
+	end
+	local called, added = pcall(function()
+		return WalletModule().add(player, "shards", owed, "deepwell duplicate")
+	end)
+	if called and added ~= false and added ~= nil then
+		p.refundOwed = 0
+		return owed
+	end
+	warn("[DeepWell] owed duplicate refund still unpaid: " .. tostring(added))
+	return 0
+end
+
 -- One server roll. Costs nothing; the callers charge for it. Pity is applied here.
 local function rollOnce(player: Player)
 	local p = profiles[player]
+	payOwedRefund(player, p)
 	local pityBefore = { A = p.pityA, S = p.pityS }
 	p.pulls += 1
 	p.pityA += 1
@@ -209,7 +230,9 @@ local function rollOnce(player: Player)
 			return WalletModule().add(player, "shards", DeepWell.DUPLICATE_REFUND, "deepwell duplicate")
 		end)
 		if not called or added == false then
-			warn("[DeepWell] duplicate refund failed: " .. tostring(added))
+			-- Pass 7 round 12: keep a refused refund owed so the next roll retries it.
+			p.refundOwed = (tonumber(p.refundOwed) or 0) + DeepWell.DUPLICATE_REFUND
+			warn("[DeepWell] duplicate refund failed, kept owed: " .. tostring(added))
 		end
 	end
 
@@ -705,6 +728,7 @@ function DeepWell.start()
 			p.pityS = tonumber(data.pityS) or 0
 			p.pulls = tonumber(data.pulls) or 0
 			p.collection = type(data.collection) == "table" and data.collection or {}
+			p.refundOwed = tonumber(data.refundOwed) or 0
 		end
 		profiles[player] = p
 		push(player)

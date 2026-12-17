@@ -135,6 +135,10 @@ end
 
 local lanternLight: PointLight? = nil
 local spyglassBase: number? = nil
+local spyglassCamera: Camera? = nil
+local shieldHandle: BasePart? = nil
+local shieldTool: Tool? = nil
+local shieldBase: Color3? = nil
 
 local function showLantern(onNow: boolean)
 	local tool = if onNow then equippedTool() else nil
@@ -171,31 +175,60 @@ end
 local function showSpyglass(onNow: boolean)
 	local camera = workspace.CurrentCamera
 	if onNow and camera then
-		if not spyglassBase then
+		-- Pass 7 round 4: follow the live camera. A camera swap restores the old camera and saves the
+		-- new camera's own base FOV before zooming it, so neither camera is left wrong.
+		if spyglassCamera ~= camera then
+			if spyglassCamera and spyglassBase then
+				spyglassCamera.FieldOfView = spyglassBase
+			end
+			spyglassCamera = camera
+			spyglassBase = camera.FieldOfView
+		elseif not spyglassBase then
 			spyglassBase = camera.FieldOfView
 		end
 		if camera.FieldOfView ~= 24 then
 			camera.FieldOfView = 24
 		end
 	elseif spyglassBase then
-		local cam = camera or workspace.CurrentCamera
+		local cam = spyglassCamera or camera or workspace.CurrentCamera
 		if cam then
 			cam.FieldOfView = spyglassBase
 		end
 		spyglassBase = nil
+		spyglassCamera = nil
 	end
+end
+
+local function restoreShield()
+	if shieldHandle then
+		local base = if shieldTool then shieldTool:GetAttribute("BaseColour") else nil
+		if typeof(base) ~= "Color3" then
+			base = shieldBase
+		end
+		if shieldHandle.Parent and typeof(base) == "Color3" and shieldHandle.Color ~= base then
+			shieldHandle.Color = base
+		end
+	end
+	shieldHandle = nil
+	shieldTool = nil
+	shieldBase = nil
 end
 
 local function showShield(blocking: boolean)
 	local tool = equippedTool()
 	local id = tool and tool:GetAttribute("ToolId")
 	local handle = if id == "shield" then handleOf(tool) else nil
-	if not handle or not tool then
+	local base = if tool then tool:GetAttribute("BaseColour") else nil
+	if not handle or not tool or typeof(base) ~= "Color3" then
+		-- Pass 7 round 5: unequipping or swapping away from a blocking shield restores the old handle.
+		restoreShield()
 		return
 	end
-	local base = tool:GetAttribute("BaseColour")
-	if typeof(base) ~= "Color3" then
-		return
+	if shieldHandle ~= handle then
+		restoreShield()
+		shieldHandle = handle
+		shieldTool = tool
+		shieldBase = base
 	end
 	local wanted = if blocking then Color3.fromRGB(206, 214, 226) else base
 	if handle.Color ~= wanted then
@@ -208,9 +241,7 @@ local function sync()
 	local id = if tool then tool:GetAttribute("ToolId") else nil
 	showLantern(id == "lantern" and player:GetAttribute("LanternOn") == true)
 	showSpyglass(id == "spyglass" and player:GetAttribute("SpyglassOn") == true)
-	if id == "shield" then
-		showShield(player:GetAttribute("Blocking") == true)
-	end
+	showShield(id == "shield" and player:GetAttribute("Blocking") == true)
 end
 
 -- ---------------------------------------------------------------- event wiring
@@ -254,6 +285,9 @@ end
 player:GetAttributeChangedSignal("LanternOn"):Connect(sync)
 player:GetAttributeChangedSignal("SpyglassOn"):Connect(sync)
 player:GetAttributeChangedSignal("Blocking"):Connect(sync)
+if workspace.GetPropertyChangedSignal then
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(sync)
+end
 
 player.CharacterAdded:Connect(watchCharacter)
 if player.Character then
@@ -262,6 +296,7 @@ end
 player.CharacterRemoving:Connect(function()
 	showLantern(false)
 	showSpyglass(false)
+	showShield(false)
 end)
 
 print("[Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing")

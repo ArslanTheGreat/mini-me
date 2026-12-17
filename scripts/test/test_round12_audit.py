@@ -40,7 +40,7 @@ class Round12Audit(unittest.TestCase):
         self.assertIn("entry.m:PivotTo(entry.base * CFrame.Angles(lean, 0, wave * entry.amp))", motion)
         self.assertIn("DescendantAdded:Connect(consider)", motion)
         creatures = read(CLIENT / "CreatureIdle.luau")
-        for name in ("CaveBat", "GlowMoth", "RockBeetle", "Mundane_Lion"):
+        for name in ("CaveBat", "LanternMoth", "RockBeetle", "Mundane_Lion"):
             self.assertIn(name, creatures)
 
 

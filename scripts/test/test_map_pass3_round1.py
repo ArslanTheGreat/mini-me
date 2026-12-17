@@ -90,7 +90,7 @@ class MapPass3Round1(unittest.TestCase):
         self.assertIn('key = "first_seam"', self.code)
         self.assertIn("reward = 250,", self.code)
         self.assertIn("glimmer = 20,", self.code)
-        self.assertIn("if well and (step.reward or 0) > 0 then", self.code)
+        self.assertIn("if (step.reward or 0) > 0 and not partial.dust then", self.code)
         self.assertIn('if step.glimmer then', self.code)
         self.assertNotIn("SwingTrail", self.code)
         self.assertNotIn("Aura", self.code)

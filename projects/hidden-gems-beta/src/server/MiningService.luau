@@ -169,7 +169,7 @@ local function setSpent(model, spent)
 			end
 		end
 	end
-	local prompt = model:FindFirstChildWhichIsA('ProximityPrompt')
+	local prompt = model:FindFirstChildWhichIsA('ProximityPrompt', true)
 	if prompt then
 		prompt.Enabled = not spent
 		prompt.ActionText = if spent then 'Spent' else 'Mine'
@@ -217,7 +217,7 @@ local function onPrompt(player, model, quiet)
 		model:SetAttribute('Stage', stage)
 		model:SetAttribute('StageName', STAGES[stage + 1])
 	end
-	local prompt = model:FindFirstChildWhichIsA('ProximityPrompt')
+	local prompt = model:FindFirstChildWhichIsA('ProximityPrompt', true)
 	if hits < needed then
 		if not quiet and prompt then
 			prompt.ActionText = 'Mine (' .. (needed - hits) .. ')'
@@ -275,7 +275,20 @@ function MiningService.start()
 	-- BETA_Nodes children. The HG_MinePrompt attribute is the duplicate guard.
 	local wired = 0
 	for _, model in ipairs(seamModels()) do
-		local prompt = model:FindFirstChildWhichIsA('ProximityPrompt')
+		local prompt = model:FindFirstChildWhichIsA('ProximityPrompt', true)
+		-- Pass 7 round 8: a seam model with no prompt child gets one created on its first BasePart,
+		-- then wired once by the same HG_MinePrompt guard.
+		if not prompt then
+			local host = model:FindFirstChildWhichIsA('BasePart', true) or model
+			prompt = Instance.new('ProximityPrompt')
+			prompt.Name = 'MinePrompt'
+			prompt.ActionText = 'Mine'
+			prompt.ObjectText = 'Seam'
+			prompt.HoldDuration = 0
+			prompt.MaxActivationDistance = 10
+			prompt.RequiresLineOfSight = false
+			prompt.Parent = host
+		end
 		if prompt and not prompt:GetAttribute('HG_MinePrompt') then
 			prompt:SetAttribute('HG_MinePrompt', true)
 			prompt.Triggered:Connect(function(player)

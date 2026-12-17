@@ -17,7 +17,7 @@ class MapPass2Round4(unittest.TestCase):
     def test_carry_records_character_and_applied_speed(self) -> None:
         for phrase in (
             "local applied = base * SeamRush.SLOW",
-            "carrier[player] = { part = part, speed = base, applied = applied, character = ch, tier = tierId }",
+            "carrier[player] = { part = part, speed = base, applied = applied, character = ch, tier = tierId, diedConn = diedConn }",
             "humanoid.WalkSpeed = applied",
             "if not held or carrier[player] ~= held then",
             "if held.character == ch and humanoid and math.abs(humanoid.WalkSpeed - held.applied) <= 0.05 then",

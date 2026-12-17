@@ -606,8 +606,12 @@ local function award(player: Player, s, index: number): boolean
 	local partial = type(s.awardPartial) == "table" and type(s.awardPartial[index]) == "table" and s.awardPartial[index] or {}
 	local allPaid = true
 	local well = deepWell()
-	if well and (step.reward or 0) > 0 then
-		if not partial.dust then
+	if (step.reward or 0) > 0 and not partial.dust then
+		if not well then
+			-- Pass 7 round 6: no DeepWell means the Shards reward is still owed, so the step stays unpaid.
+			allPaid = false
+			print(string.format("[Guide] %s step %d %s has no DeepWell for its Shards reward, will retry", player.Name, index, step.key))
+		else
 			local beforeDust = tonumber(player:GetAttribute(DUST_ATTR)) or s.lastDust or 0
 			local ok, total = pcall(function()
 				return well.addDust(player, step.reward)
@@ -637,6 +641,10 @@ local function award(player: Player, s, index: number): boolean
 					allPaid = false
 					print(string.format("[Guide] %s step %d %s Glimmer reward failed, will retry", player.Name, index, step.key))
 				end
+			else
+				-- Pass 7 round 7: a missing or unloadable Wallet leaves the Glimmer reward owed.
+				allPaid = false
+				print(string.format("[Guide] %s step %d %s has no Wallet for its Glimmer reward, will retry", player.Name, index, step.key))
 			end
 		end
 	end

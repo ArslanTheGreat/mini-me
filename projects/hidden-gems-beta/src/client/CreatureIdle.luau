@@ -11,7 +11,8 @@ local TICK = 0.12
 -- W02/W03 models (HG_Creature_W02_02_moth) and Kind models (Kind = "crab") idle like BETA's four.
 local KIND_ALIASES = {
 	bat = "CaveBat", cavebat = "CaveBat",
-	moth = "GlowMoth", glowmoth = "GlowMoth", lanternmoth = "GlowMoth",
+	-- Pass 7 round 10: the moth uses LanternMoth, the same kind name as CreatureLife and CreatureShells.
+	moth = "LanternMoth", glowmoth = "LanternMoth", lanternmoth = "LanternMoth",
 	-- Pass 6 round 5: beetle and grub use the same GeodeGrub kind as CreatureLife. RockBeetle is
 	-- the BETA model name for this creature, not a second kind.
 	beetle = "GeodeGrub", rockbeetle = "GeodeGrub", grub = "GeodeGrub", geodegrub = "GeodeGrub",
@@ -90,7 +91,7 @@ local function collect()
 		end
 		add(lion, lion.Name, pcall(function() return lion:FindFirstChild("RightUpperArm") or lion:FindFirstChild("Torso") end) and (lion:FindFirstChild("RightUpperArm") or lion:FindFirstChild("Torso")), "sway", 0.9, math.rad(10))
 	end
-	local names = { "CaveBat", "GlowMoth", "CaveCrab", "SandSkitter", "GeodeGrub", "Mundane_Lion" }
+	local names = { "CaveBat", "LanternMoth", "CaveCrab", "SandSkitter", "GeodeGrub", "Mundane_Lion" }
 	local groups = {}
 	for _, name in ipairs(names) do
 		groups[name] = 0
@@ -99,7 +100,8 @@ local function collect()
 		groups[c.name] = (groups[c.name] or 0) + 1
 	end
 	for _, name in ipairs(names) do
-		print(string.format("[Creatures] %s in %s: %s", name, "VillageCavern", groups[name] and (groups[name] .. " motions") or "none"))
+		local grouped = groups[name] or 0
+		print(string.format("[Creatures] %s in %s: %s", name, "VillageCavern", if grouped > 0 then grouped .. " motions" else "none"))
 	end
 	local kinds = {}
 	for _, c in ipairs(list) do

@@ -35,10 +35,21 @@ local function known(id)
 	return false
 end
 
+local useTokens = {} -- [player] = { [name] = token }
+
 local function setFor(player, name, seconds)
+	-- Pass 7 round 16: a token per player and tool name, so an old delayed clear cannot turn off a
+	-- newer use of the same tool early.
+	local byName = useTokens[player]
+	if not byName then
+		byName = {}
+		useTokens[player] = byName
+	end
+	local token = (byName[name] or 0) + 1
+	byName[name] = token
 	player:SetAttribute(name, true)
 	task.delay(seconds, function()
-		if player.Parent then
+		if player.Parent and useTokens[player] == byName and byName[name] == token then
 			player:SetAttribute(name, false)
 		end
 	end)
@@ -147,6 +158,7 @@ function ToolUse.start()
 	remote.OnServerEvent:Connect(onUse)
 	Players.PlayerRemoving:Connect(function(player)
 		lastUse[player] = nil
+		useTokens[player] = nil
 	end)
 	print("[ToolUse] ready: " .. REMOTE_FOLDER .. "." .. REMOTE_NAME .. " guards " .. table.concat(Tools.IDS, ", "))
 	return "ToolUse ready"

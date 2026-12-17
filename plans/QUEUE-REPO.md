@@ -11,6 +11,7 @@ this file does not copy them. This side does not edit `src`: the build side owns
 
 ## DONE
 
+- The MAP-AUDIT-20 pass 7 rounds 2 to 20 repo-side record: fixed with tests only rounds 2 to 16 and 18 to 20, verified test-only round 17 (`lastUse` cleanup was already in source); added `scripts/test/test_map_pass7_round2.py` to `round20.py`, updated `docs/MAP-AUDIT-PASS7.md` (round record plus Roasted / Fixed / Verified / New problems log and pass 8 carry list) and `docs/PROOF-LEDGER.md` (TEST ONLY rows 2 to 20); updated old assertions that pinned the old behavior in `test_first_minute_guide`, `test_map_pass2_round4`, `test_map_pass3_round1`, `test_map_pass4_round10`, `test_map_pass5_round10`, `test_map_pass6_round4`, `test_round12_audit` and `test_ultimate`; no round marked done, no Studio Play frame, no parked chibis, mine, Boofy read-only, SAVE-LOCK, BOARD-BOOFY, movement or pickaxe file touched; full test count refreshed by maintain.py.
 - The place contract: `docs/PLACE-CONTRACT.md`, five rows, all locked.
 - The UI contract: `docs/UI-CONTRACT.md`, fourteen rows, with `bag-starts-closed` and
   `pickaxe-required` green.

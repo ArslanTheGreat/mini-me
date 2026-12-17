@@ -563,10 +563,20 @@ local function payTrickle(plot)
 end
 
 function Claim.payNow(index: number?)
+	local failed = 0
+	local attempted = 0
 	for _, plot in ipairs(plots) do
 		if not index or plot.index == index then
-			payTrickle(plot)
+			attempted += 1
+			-- Pass 7 round 20: report a refused or failed trickle instead of always saying paid.
+			if payTrickle(plot) == false then
+				failed += 1
+			end
 		end
+	end
+	if failed > 0 then
+		print(string.format("[Claim] payNow failed for %d of %d plot(s)", failed, attempted))
+		return "failed"
 	end
 	return "paid"
 end
@@ -576,7 +586,7 @@ local function setPendingText(plot)
 	if not plot.owner then
 		return
 	end
-	if plot.pending and plot.pending > 0.5 then
+	if plot.pending and plot.pending >= 0.5 then
 		local hours = math.min(8, plot.pending / math.max(0.1, plot.rate * 60))
 		local pid = plot.owner
 		local player = nil
@@ -585,14 +595,15 @@ local function setPendingText(plot)
 				player = p
 			end
 		end
-		local text = string.format("%.0f h of Shards waiting: %d", math.max(1, math.floor(hours + 0.5)), math.floor(plot.pending))
+		local shown = math.max(1, math.floor(plot.pending))
+		local text = string.format("%.0f h of Shards waiting: %d", math.max(1, math.floor(hours + 0.5)), shown)
 		setLine(plot.sign, 4, text, Color3.fromRGB(180, 230, 200))
 		if player then
-			player:SetAttribute("Claim_Pending", math.floor(plot.pending))
+			player:SetAttribute("Claim_Pending", shown)
 		end
 		if plot.collectPrompt then
 			plot.collectPrompt.Enabled = true
-			plot.collectPrompt.ActionText = "Collect " .. math.floor(plot.pending)
+			plot.collectPrompt.ActionText = "Collect " .. shown
 		end
 	else
 		setLine(plot.sign, 4, "", nil)
@@ -610,7 +621,9 @@ function Claim.collect(player: Player, plot)
 		return false
 	end
 	local pending = plot.pending
-	local amount = math.floor(pending)
+	-- Pass 7 round 11: a sub-Shard pending between 0.5 and 1 pays 1 instead of flooring to 0 and
+	-- failing collect forever; whole Shard amounts keep the old floor.
+	local amount = math.max(1, math.floor(pending))
 	-- Pass 6 round 17: keep pending until the payout succeeds; a failed DeepWell add restores it and
 	-- reports false so the prompt can try again.
 	local beforeDust = tonumber(player:GetAttribute("DW_Shards")) or 0

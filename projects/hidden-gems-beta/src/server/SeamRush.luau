@@ -253,13 +253,24 @@ end
 
 local bankCore: (Player) -> ()
 
--- Pass 4 round 10: one bank path for the shop, death and respawn. The carrier entry is cleared
--- before the reward so a second caller cannot pay the same heavy core twice.
-local function bankHeld(player: Player, held, reason: string)
+-- Pass 4 round 10: one bank path for the shop, death and respawn. Pass 7 round 2: bank the
+-- heavy core before clearing the carrier entry; a full bag keeps the core and carry state so the
+-- player can free a slot and bank it on the next shop check instead of losing it.
+local function bankHeld(player: Player, held, reason: string): boolean
 	if not held or carrier[player] ~= held then
-		return
+		return false
+	end
+	if not CoreReward(player, held.tier) then
+		print(string.format("[Rush] %s kept the heavy core for retry (%s)", player.Name, reason))
+		return false
 	end
 	carrier[player] = nil
+	if held.diedConn then
+		pcall(function()
+			held.diedConn:Disconnect()
+		end)
+		held.diedConn = nil
+	end
 	if held.part and held.part.Parent then
 		held.part:Destroy()
 	end
@@ -269,12 +280,12 @@ local function bankHeld(player: Player, held, reason: string)
 		humanoid.WalkSpeed = held.speed
 	end
 	publishCarry(player, false)
-	CoreReward(player, held.tier)
 	pcall(function()
 		require(script.Parent:WaitForChild("GirlGear")).dropFromBank(player, held.tier)
 	end)
 	print(string.format("[Rush] %s banked the heavy core (%s), walk speed %.1f (carry %.1f, base %.1f)",
 		player.Name, reason, if humanoid then humanoid.WalkSpeed else -1, held.applied, held.speed))
+	return true
 end
 
 local function giveHeavyCore(player: Player, tierId: string)
@@ -286,6 +297,10 @@ local function giveHeavyCore(player: Player, tierId: string)
 	end
 	if carrier[player] then
 		bankCore(player)
+		if carrier[player] then
+			print(string.format("[Rush] %s still carries an unbanked heavy core, no second core given", player.Name))
+			return
+		end
 	end
 	local part = Instance.new("Part")
 	part.Name = "RushCore"
@@ -304,14 +319,17 @@ local function giveHeavyCore(player: Player, tierId: string)
 	weld.Parent = part
 	local base = if humanoid.WalkSpeed > 1 then humanoid.WalkSpeed else 18
 	local applied = base * SeamRush.SLOW
-	carrier[player] = { part = part, speed = base, applied = applied, character = ch, tier = tierId }
-	humanoid.WalkSpeed = applied
-	humanoid.Died:Connect(function()
+	-- Pass 7 round 19: one Died handler per carried core. It is stored on the carrier entry and
+	-- disconnected on bank, so repeated heavy cores never stack handlers on the same character.
+	local diedConn
+	diedConn = humanoid.Died:Connect(function()
 		local held = carrier[player]
-		if held and held.character == ch then
+		if held and held.character == ch and held.diedConn == diedConn then
 			bankCore(player)
 		end
 	end)
+	carrier[player] = { part = part, speed = base, applied = applied, character = ch, tier = tierId, diedConn = diedConn }
+	humanoid.WalkSpeed = applied
 	publishCarry(player, true)
 	print(string.format("[Rush] %s carries the heavy core, walk speed %.1f (was %.1f, -20%%)", player.Name,
 		humanoid.WalkSpeed, base))
@@ -323,6 +341,12 @@ end
 
 local function dropCarryPart(player: Player)
 	local held = carrier[player]
+	if held and held.diedConn then
+		pcall(function()
+			held.diedConn:Disconnect()
+		end)
+		held.diedConn = nil
+	end
 	if held and held.part and held.part.Parent then
 		held.part:Destroy()
 	end

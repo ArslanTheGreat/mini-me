@@ -574,6 +574,13 @@ pull10.Activated:Connect(function()
 			return
 		end
 		if not result.ok then
+			-- Pass 7 round 14: a refused ten pull refreshes state through getState like the single pull.
+			local okState, fresh = pcall(function()
+				return getState:InvokeServer()
+			end)
+			if okState then
+				applyState(fresh)
+			end
 			costLabel.Text = "NEED " .. tostring(result.cost or 450) .. " SHARDS  (" .. tostring(result.dust or 0) .. ")"
 			return
 		end
@@ -599,6 +606,10 @@ pull10.Activated:Connect(function()
 		end)
 		if okState then
 			applyState(fresh)
+		else
+			-- Pass 7 round 13: draw the bulk result's dust and pity when getState fails.
+			local after = result.pityAfter or {}
+			applyState({ dust = result.dust, cost = 450, pityA = after.A or 0, pityS = after.S or 0, collection = state.collection })
 		end
 		tickDust(before, result.dust)
 	end)

@@ -45,7 +45,15 @@ game = { GetService = function(_, name)
   if name == "Players" then return { GetPlayers = function() return {} end } end
   return {}
 end }
-script = { Parent = { WaitForChild = function() error("no sibling in this headless run") end } }
+require = function(mod) return mod end
+local DEEP = 0
+local DeepWellMock = { addDust = function(player, amount) DEEP += amount; return DEEP end }
+local WalletMock = { add = function(player, kind, amount, source) return true end }
+script = { Parent = { WaitForChild = function(_, name)
+  if name == "DeepWell" then return DeepWellMock end
+  if name == "Wallet" then return WalletMock end
+  error("no sibling in this headless run")
+end } }
 """
 
 SPEC = r"""
@@ -140,8 +148,10 @@ class GuideSourceTest(unittest.TestCase):
         self.assertIn('spot = "core"', self.guidance)
         self.assertIn('spot = "bench"', self.guidance)
         self.assertIn('step.rewardText or ("+" .. step.reward .. " Shards")', self.guidance)
-        self.assertIn('if well and (step.reward or 0) > 0 then', self.guidance,
+        self.assertIn('if (step.reward or 0) > 0 and not partial.dust then', self.guidance,
                       "zero-reward rows must not pay guide Shards")
+        self.assertIn('if not well then', self.guidance,
+                      "a missing DeepWell keeps the Shards reward owed")
 
     def test_no_config_change_is_needed(self) -> None:
         self.assertNotIn("Config", self.guidance)
