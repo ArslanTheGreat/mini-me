@@ -90,6 +90,7 @@ edgeTitle.TextSize = 12
 edgeTitle.TextColor3 = Color3.fromRGB(214, 201, 176)
 -- Pass 123: a display name, never a raw key hint. HudLayout.displayName turns "Party [Q]" into "Party".
 edgeTitle.Text = HudLayout.displayName("PARTY")
+edgeTitle.TextTruncate = Enum.TextTruncate.AtEnd
 edgeTitle.Parent = edge
 local edgeRule = Instance.new("Frame")
 edgeRule.Name = "Title rule"
@@ -404,7 +405,9 @@ function drawPageNow()
 			gridFrame.Parent = block
 			-- pass 231: cells are the wider 96 x 140 card with 6 px gaps; 2 columns at 320, 3 at 360,
 			-- 4 at 480, 5 at 568; the grid is centred and a card is never drawn under its design size
-			local gridW = math.max(scroll.AbsoluteSize.X, page.AbsoluteSize.X - 30)
+			local camera = workspace.CurrentCamera
+			local viewportW = (camera and camera.ViewportSize.X) or 0
+			local gridW = math.max(scroll.AbsoluteSize.X, page.AbsoluteSize.X - 30, viewportW - HudLayout.MARGIN * 2 - 6)
 			local cols = CardArt.columns(gridW, HudLayout.CARD_GAP)
 			local rows = math.ceil(#group / cols)
 			local gridH = rows * (CardArt.H + HudLayout.CARD_GAP) - HudLayout.CARD_GAP

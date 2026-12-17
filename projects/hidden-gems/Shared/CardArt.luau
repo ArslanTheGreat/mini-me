@@ -428,6 +428,9 @@ local function statText(level: number, bondPercent: number): string
 	if ok and typeof(bounds) == "Vector2" and bounds.X <= CardArt.STAT.w then
 		return full
 	end
+	if level > 99 then
+		return string.format("L%d %d%%", level, bondPercent)
+	end
 	return string.format("LV %d - %d%%", level, bondPercent)
 end
 
@@ -513,6 +516,7 @@ function CardArt.draw(parent, g, opts)
 	local met = opts.met ~= false
 	local word = string.upper(rarityKey)
 	local displayName = type(g.name) == "string" and g.name or tostring(g.name or "")
+	displayName = string.gsub(displayName, "%c+", " ")
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	local attackName, attackText = abilityParts(g)
 	local rawCount = tonumber(opts.count) or tonumber(g.level) or 0

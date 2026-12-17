@@ -140,4 +140,18 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round18.py` failed first (2 tests, 1 failure and 1 error), then passed (2 tests OK; round 17 + map parity 11 OK (skipped=7)).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - PlayerMoves vault and climb probes ignore water
+
+- **Fault / gap:** Shared `client/PlayerMoves.luau` `paramsFor` set `RespectCanCollide` but not `IgnoreWater`, so vault and climb probes could hit a water surface instead of the solid ledge or wall behind it and miss or shorten the probe.
+- **Fix:** Added `params.IgnoreWater = true` to `paramsFor` in both BETA and map PlayerMoves copies, keeping the cached per-character params and `RespectCanCollide = true` unchanged. Copies remain byte-identical.
+- **Test:** `scripts/test/test_world_pass2_round19.py` failed first (2 tests, 1 failure and 1 pass), then passed (2 tests OK; movement baseline, pass 23 and round 18 33 OK (skipped=20)).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - FallSave ground memory ray respects collision in BETA
+
+- **Fault / gap:** BETA `server/FallSave.luau` ray params set `IgnoreWater` but not `RespectCanCollide`, unlike the map copy, so the short ground-memory ray could remember non-colliding decor as ground while the overlap check respected collision.
+- **Fix:** Added `params.RespectCanCollide = true` to BETA FallSave ray params beside `IgnoreWater = true`; map copy already had it. Overlap column `RespectCanCollide` and all existing FallSave logic unchanged.
+- **Test:** `scripts/test/test_world_pass2_round20.py` failed first (2 tests, 2 failures), then passed (2 tests OK; round 19 4 OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

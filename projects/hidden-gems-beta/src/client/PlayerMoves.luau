@@ -188,6 +188,7 @@ local function paramsFor(character: Model): RaycastParams
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { character }
 	params.RespectCanCollide = true
+	params.IgnoreWater = true
 	probeParams = params
 	return params
 end

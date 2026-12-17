@@ -125,4 +125,31 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round16.py` failed first, then passed; pass 2 round 9 and card plate tests green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-<!-- NEXT-ROUND -->
+## Round 17 - three-digit level stat fallback
+
+- **Fault / gap:** a level past 99 kept the compact `LV 100 - 100%` line, which is 12 characters and can clip in the 76 px stat box on a narrow card.
+- **Fix:** `statText` now returns `L%d %d%%` for levels over 99 (for example `L100 100%`). The measured full line, the compact `LV %d - %d%%` fallback for levels up to 99 and the single format call stay.
+- **Test:** `scripts/test/test_card_pass3_round17.py` failed first, then passed; pass 2 round 7 and pass 1 round 9 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - sanitize control characters in card names
+
+- **Fault / gap:** the face measured a cleaned name inside `getNameSize`, but the visible name label still used the raw `g.name`, so tabs, newlines or other control characters could break the name row.
+- **Fix:** after the existing display name declaration, `displayName` is cleaned with `string.gsub(displayName, "%c+", " ")` before both measuring and drawing. The pinned declaration line, two-line fit, font sizes and stroke stay.
+- **Test:** `scripts/test/test_card_pass3_round18.py` failed first, then passed; pass 1 round 9 and pass 2 round 7 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - party edge title end truncation
+
+- **Fault / gap:** the party edge title is a single 16 px row; with a long saved display name or large text setting it could draw past the edge width and over its border.
+- **Fix:** set `edgeTitle.TextTruncate = Enum.TextTruncate.AtEnd` before parenting. Title size, 12 px BuilderSansBold, colour, y 16 rule, slot layout, swap tap and hide-when-empty stay.
+- **Test:** `scripts/test/test_card_pass3_round19.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - collection grid first-draw viewport fallback and pass 3 guard
+
+- **Fault / gap:** on the first collection draw at 568 px, `scroll.AbsoluteSize.X` and `page.AbsoluteSize.X` can both still be 0, so `gridW` fell to 0 and `CardArt.columns` gave the 2-column minimum instead of 5 columns until a later redraw.
+- **Fix:** `gridW` now takes a third fallback, `viewportW - HudLayout.MARGIN * 2 - 6`, from `workspace.CurrentCamera.ViewportSize.X` (same effective width as the scroll with its 6 px pad: 290 at 320, 330 at 360, 450 at 480, 538 at 568). Existing scroll/page sizes, `CardArt.columns` guard and 2-column minimum stay.
+- **Guard test:** pass 3 static guard checks BETA and map copies byte-identical for all three card files, no `rainbow`/`halo`/`glow` lowercase substrings, no `TweenService`/`TweenInfo`, no `UITextSizeConstraint` instance, BuilderSans fonts only, exactly one `TextScaled = true` in `CardArt`, and all 20 pass 3 round tests present.
+- **Test:** `scripts/test/test_card_pass3_round20.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
