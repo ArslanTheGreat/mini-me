@@ -60,7 +60,8 @@ nc.Parent = notice
 
 local function tierNow(): number
 	local t = player:GetAttribute("BETA_Pick")
-	if type(t) ~= "number" or t < 1 then
+	-- Pass 7 round 13: NaN is a number but not a tier; reject it with the same comparison.
+	if type(t) ~= "number" or not (t >= 1) then
 		return 0
 	end
 	return t

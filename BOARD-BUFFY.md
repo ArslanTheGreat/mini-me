@@ -1161,6 +1161,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 7 round 13: PickaxeClient.tierNow rejects a NaN tier — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-13/`; test `scripts/test/test_pickaxe_pass7_round13.py`.
 - Pass 7 round 12: PickaxeClient.refresh hides the notice on a dead Humanoid — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-12/`; test `scripts/test/test_pickaxe_pass7_round12.py`.
 - Pass 7 round 11: MineAir.hit and settle stop a pooled slot before replaying it — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-11/`; test `scripts/test/test_pickaxe_pass7_round11.py`.
 - Pass 7 round 10: PickaxeJuiceClient.hitSound stops a pooled tick before replaying it — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-10/`; test `scripts/test/test_pickaxe_pass7_round10.py`.
