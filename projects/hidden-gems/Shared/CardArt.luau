@@ -745,6 +745,9 @@ function CardArt.draw(parent, g, opts)
 	local rarityEdge = frame(root, "Rarity edge", UDim2.fromOffset(CardArt.RARITY_EDGE.x, CardArt.RARITY_EDGE.y),
 		UDim2.fromOffset(CardArt.RARITY_EDGE.w, CardArt.RARITY_EDGE.h), FRAME_INK)
 	rarityEdge.ZIndex = 2
+	local rarityLip = frame(root, "Rarity lip", UDim2.fromOffset(6, 103), UDim2.fromOffset(84, 1), FRAME_RIM)
+	rarityLip.BackgroundTransparency = 0.6
+	rarityLip.ZIndex = 4
 
 	-- 2c. the framed text box: 84 x 28 at 6, 106, 1 px border, down to the inner bottom pad
 	local textBox = frame(root, "Text box", UDim2.fromOffset(CardArt.TEXT_BOX.x, CardArt.TEXT_BOX.y),
@@ -762,6 +765,9 @@ function CardArt.draw(parent, g, opts)
 	local frameFoot = frame(root, "Frame foot", UDim2.fromOffset(CardArt.FRAME_FOOT.x, CardArt.FRAME_FOOT.y),
 		UDim2.fromOffset(CardArt.FRAME_FOOT.w, CardArt.FRAME_FOOT.h), FRAME_INK)
 	frameFoot.ZIndex = 2
+	local frameBase = frame(root, "Frame base", UDim2.fromOffset(6, 136), UDim2.fromOffset(84, 1), FRAME_RIM)
+	frameBase.BackgroundTransparency = 0.65
+	frameBase.ZIndex = 2
 	local frameSide = frame(root, "Frame side", UDim2.fromOffset(93, 6), UDim2.fromOffset(1, 128), FRAME_RIM)
 	frameSide.BackgroundTransparency = 0.65
 	frameSide.ZIndex = 2
@@ -845,6 +851,9 @@ function CardArt.draw(parent, g, opts)
 	local rankBadgeCorner = Instance.new("UICorner")
 	rankBadgeCorner.CornerRadius = UDim.new(0, 2)
 	rankBadgeCorner.Parent = rankBadge
+	local badgeTop = frame(rankBadge, "Badge top", UDim2.fromOffset(1, 1), UDim2.fromOffset(12, 1), TITLE_HIGHLIGHT_INK)
+	badgeTop.BackgroundTransparency = 0.35
+	badgeTop.ZIndex = 6
 	if #rank.rank > 1 then
 		rankBadge.TextSize = 10
 	end
