@@ -593,3 +593,53 @@ Luau-spec harness tests (`test_bare_hands`, `test_first_two_minutes_audit`,
 are unrelated to this doc-only change. `test_pipeline` needs `rojo` plus `luau-analyze` in
 `.tools`. The mirror was synced to **2093** (`python3 scripts/maintain.py --write --tests
 2093`), which updates only the README header and the first `Python tests` feed check line.
+
+## Batch 8 - `Outfitters` require open item (2026-12-17)
+
+Scope: `projects/hidden-gems-beta/src` only. Repo work only, no Studio. No game source, require,
+test or earlier doc entry was changed; only this section and the board heading were added.
+The other two findings after the sourcemap (`client/MineLifeClient.luau:159` `Tween?` in the
+pickaxe stream and `client/PhotoModeClient.luau:16` `watchedGui` in the movement stream, pinned
+by `scripts/test/test_movement_pass1_round08.py`) are left alone as recorded in Batch 7.
+
+### Where the require is
+
+- `projects/hidden-gems-beta/src/server/Shop.luau:120:20`:
+  `local Outfitters = require(script.Parent.Parent:WaitForChild("Outfitters"))`.
+- `projects/hidden-gems-beta/default.project.json` maps `ServerScriptService/BetaServer` to
+  `src/server`, so `Shop` sits at `ServerScriptService/BetaServer/Shop` and `script.Parent.Parent`
+  is `ServerScriptService`. The target is `ServerScriptService/Outfitters`, a sibling of
+  `BetaServer`, not a child of `src/server`.
+
+### What the search found
+
+- `glob **/*Outfitters*`: **0 files** in the whole repo.
+- `code_search Outfitters`: no `.luau` file other than `Shop.luau` uses the name. In the beta
+  tree the only matches are `server/Shop.luau` (lines 4, 118, 120, 123, 140) and a comment in
+  `shared/Config.luau:323`. It is not in `projects/hidden-gems-beta`, `projects/hidden-gems`,
+  `src` or `scripts` as a script or module.
+- It is a live-only place script. `docs/SAVE-SAFETY.md` section 3 lists `Outfitters` as Boofy's
+  place-only script: never write it from `src` and never create a repo file with that name.
+  `scripts/test/test_save_safety.py` guards that list (`PLACE_ONLY` includes `Outfitters`), and
+  `SAVE-LOCK.md` carries `Outfitters` on the read-only list.
+
+### Can the sourcemap be taught the path?
+
+No safe way was found:
+
+- `make sourcemap` runs `rojo sourcemap default.project.json -o ../../sourcemap.json`. A Rojo
+  project entry must point at a real source file or folder, and a `luau-lsp` sourcemap maps a
+  require only to a source file it can read. There is no `Outfitters.luau` in the repo, so an
+  entry with no `$path` gives the analyzer no module to resolve, and an entry with a missing
+  `$path` makes Rojo fail. A stub file is forbidden by `docs/SAVE-SAFETY.md` and would be
+  caught by `scripts/test/test_save_safety.py`.
+- A documented mapping outside the project file does not add a file either; `luau-lsp` has no
+  way to resolve an unknown require without the target source.
+- Changing the require line in `Shop.luau` is not safe: `Shop` is Boofy's read-only synced
+  v650 script (`docs/SAVE-SAFETY.md`), `scripts/test/test_first_two_minutes_audit.py:1024-1026`
+  replaces that exact require line by string, and `scripts/test/test_shop_pickaxe.py` checks the
+  delegation to `Outfitters.state` and `Outfitters.request`.
+
+Open item: the 1 `Unknown require: game/ServerScriptService/Outfitters` finding stays until
+`Outfitters` exists in the repo tree by a decision outside this task (or the analyzer is given
+an external definition). No code change was made in this batch.
