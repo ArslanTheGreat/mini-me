@@ -1090,7 +1090,7 @@
     }
   ],
   "checks": [
-    "Pickaxe feel pass 8 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 20/20; focused test scripts/test/test_pickaxe_feel_pass8_round20.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
+    "Pickaxe feel pass 8 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 723 tests OK (skipped=223); full suite Ran 4467 tests, FAILED (failures=1, errors=3, skipped=1855) with all 4 outside-lane world/map failures untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 08/20; focused test scripts/test/test_pickaxe_feel_pass7_round08.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 8 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass8_roundN tests failed first then passed; focused card suite 256 OK (skipped=31); full discovery count 4362 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "The source/content digest gate and local docs/link gate pass through maintain.py with 4467 Python tests mirrored.",
@@ -1305,6 +1305,7 @@
     "Card pass 9 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass9_roundN tests failed first then passed; focused card suite 256 OK (skipped=31); full discovery count 4447 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish."
   ],
   "not_proven": [
+    "Pickaxe feel pass 8 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 8 round is TEST ONLY, no save and no publish.",
     "Pickaxe feel pass 6 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 6 round is TEST ONLY, no save and no publish.",
     "NPC audit pass 2 (TEST ONLY, no Studio Play): rounds 01 to 20 are fixed with tests only; real Studio Play frames on TahaLaptop are owed for varied R6 heights/outfits and faces, Y-yaw idle head look, X-pitch walk, walker player pause, safe stuck recovery, de-bunched town and Deep Well girl spacing, R6 clearance and path sampling, non-colliding standers, talk prompts (E talk, G quest), one prompt per model, fresh lines, per-model memory, VILLAGER name fallback, word-safe line trim, hidden girls away from portal, walker_two spawn clearance, no Right Shoulder.Transform and zero Output errors; checklist in docs/NPC-AUDIT-PASS2.md. SAVE-LOCK.md read only; Studio not driven by this lane.",
     "World audit pass 2 close-out: real Studio Play verification of all 20 rounds remains owed on TahaLaptop; TEST ONLY, 0 Studio Play frames; no save or publish.",
@@ -3256,7 +3257,7 @@
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
   "feed": [
-    "Pickaxe feel pass 8 round 20: Pass 8 close-out (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 20: Pass 8 close-out (TEST ONLY); FEEL_PASS 8, pass 8 ready prints, 20 TEST ONLY ledger rows, proof checklist; 0 Studio Play frames, checklist owed on TahaLaptop.",
     "Pickaxe feel pass 8 round 19: Unequip slash cleanup (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 8 round 18: Detach tool cleanup (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 8 round 17: Streak impact bar height (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",

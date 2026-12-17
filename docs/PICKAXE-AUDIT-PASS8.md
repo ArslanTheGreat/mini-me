@@ -159,3 +159,11 @@
 - [ ] Three-hit streak: slash core (R13), impact scale (R14), spark wave (R15), slash tilt (R16) and impact bar height (R17) build with the streak.
 - [ ] Unequip and respawn: detach clears every pickaxe tool (R18); unequip calls clearLook to cancel slash and spark tweens (R19).
 - [ ] Confirm the locked contract in Play: three hits per click, three-swing pattern, bare hand nothing, no trail/aura/flash on the tool.
+
+## Final checks
+
+- Pickaxe tests: Ran 723 tests, OK (skipped=223).
+- Full suite at close-out: Ran 4467 tests, FAILED (failures=1, errors=3, skipped=1855); all 4 are outside lane in the world/map lanes (test_map_pass3_round5 x3 and test_map_pass8_round10 x1) and were not touched.
+- Ledger: 20 pass 8 rows with round hashes, all TEST ONLY.
+- Mirrors: PickaxeCarry.luau, PickaxeJuice.luau and PickaxeJuiceClient.luau byte-identical between BETA and map.
+- Maintain check, proof_ledger check, queue_check and baseline verify pass.
