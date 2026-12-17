@@ -1287,6 +1287,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 9 round 16: addCores rejects a nil or malformed core before the bag or save — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-16/`; test `scripts/test/test_pickaxe_pass9_round16.py`.
 - Pass 9 round 15: The prompt tier gate sanitizes Pick and the player's pick level — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-15/`; test `scripts/test/test_pickaxe_pass9_round15.py`.
 - Pass 9 round 14: A break echo after more than 0.05 s of lag does not replay hit juice — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-14/`; test `scripts/test/test_pickaxe_pass9_round14.py`.
 - Pass 9 round 13: clearLook guards destroyed pooled hit parts and number labels — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-13/`; test `scripts/test/test_pickaxe_pass9_round13.py`.

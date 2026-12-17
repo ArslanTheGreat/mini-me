@@ -192,6 +192,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 9 round 16** - addCores rejects a nil or malformed core before the bag or save. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round16.py`. Proof: `captures/pickaxe-audit-pass9/round-16/`.
+
 - **Pass 9 round 15** - The prompt tier gate sanitizes Pick and the player's pick level. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round15.py`. Proof: `captures/pickaxe-audit-pass9/round-15/`.
 
 - **Pass 9 round 14** - A break echo after more than 0.05 s of lag does not replay hit juice. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round14.py`. Proof: `captures/pickaxe-audit-pass9/round-14/`.

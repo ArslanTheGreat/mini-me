@@ -56,6 +56,10 @@ function MiningService.isFull(player)
 end
 
 function MiningService.addCores(player, core)
+	-- Pass 9 round 16: only a real core table may enter the bag; nil must not report "full" or save.
+	if type(core) ~= "table" or type(core.label) ~= "string" then
+		return nil, "bad core"
+	end
 	local list = MiningService.cores(player)
 	if #list >= MiningService.CAPACITY then
 		return nil, "full"

@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 9 ROUND 16
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round16.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round16  # before fix
+F
+======================================================================
+FAIL: test_add_cores_validates_core (scripts.test.test_pickaxe_pass9_round16.PickaxePass9Round16Test.test_add_cores_validates_core)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round16.py", line 18, in test_add_cores_validates_core
+    self.assertIn('if type(core) ~= "table" or type(core.label) ~= "string" then', fn)
+AssertionError: 'if type(core) ~= "table" or type(core.label) ~= "string" then' not found in 'function MiningService.addCores(player, core)\n\tlocal list = MiningService.cores(player)\n\tif #list >= MiningService.CAPACITY then\n\t\treturn nil, "full"\n\tend\n\ttable.insert(list, core)\n\tprofile(player).cores = list\n\tSave.push(player)\n\tSave.save(player)\n\treturn #list\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round16  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
