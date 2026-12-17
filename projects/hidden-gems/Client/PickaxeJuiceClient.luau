@@ -995,6 +995,13 @@ local lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = nil, nil
 -- Pass 9 round 14: remember whether the last impact was the break echo, even after a lag longer than 0.05 s.
 local lastImpactBreaking = nil
 
+local function runFx(name: string, fn, ...)
+	local ok, err = pcall(fn, ...)
+	if not ok then
+		print(string.format("[Juice] %s failed: %s", name, tostring(err)))
+	end
+end
+
 local function onImpact(at, _tier, hitColour, breaking)
 	if not CONFIG.enabled then
 		return
@@ -1015,7 +1022,8 @@ local function onImpact(at, _tier, hitColour, breaking)
 		return
 	end
 	-- Pass 6 round 16: a late Impact after the pickaxe is put away must not play hit juice.
-	if not state.tool then
+	if not state.tool or state.tool.Parent ~= character then
+		state.tool = nil
 		return
 	end
 	local now = os.clock()
@@ -1040,9 +1048,9 @@ local function onImpact(at, _tier, hitColour, breaking)
 	end
 	local colour = if typeof(hitColour) == "Color3" then hitColour else profileNow().glow
 	flash(at, colour)
-	slash(at, colour)
-	sparks(at, colour)
-	impactFrameFlash()
+	runFx("slash", slash, at, colour)
+	runFx("sparks", sparks, at, colour)
+	runFx("impact frame", impactFrameFlash)
 	local chipsOk, chipsErr = pcall(chips, at, colour)
 	if not chipsOk then
 		print("[Juice] chips failed: " .. tostring(chipsErr))

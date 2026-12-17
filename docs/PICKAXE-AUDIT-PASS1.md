@@ -106,3 +106,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round17.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 18 — stale tool guard and safe effect calls
+- Fault: a stale impact for a tool no longer parented to the character could still play hit juice, and a failing new effect could abort the rest of the hit.
+- Fix: onImpact drops state.tool and returns when the tool is not parented to the character; a shared runFx helper wraps slash, sparks and impact frame in pcall and prints a named failure instead of aborting the hit.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round18.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
