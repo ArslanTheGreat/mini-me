@@ -1,5 +1,12 @@
 ### [2026-12-17 02:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 08: PickaxeSwing.playR6 refuses infinite Health (TEST ONLY)**
+
+playR6 accepted a positive infinite Health as a living body, so a corrupted Health value could start a swing.
+playR6 now refuses an infinite Health before the seated check, alongside the dead and NaN guards. Focused pass 14 round 08 test passes; all 471 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 07: PickaxeSwing cancels a swing when the pickaxe is unequipped or disabled (TEST ONLY)**
 
 PreSimulation never rechecked toolOf, so unequipping or disabling the pickaxe mid-swing still finished the pose and fired the contact.

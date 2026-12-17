@@ -294,6 +294,11 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		print("[Swing] no living Humanoid: no swing")
 		return 0
 	end
+	-- Pass 14 round 8: an infinite Health is not a living body either.
+	if type(liveHealth) == "number" and (liveHealth == math.huge or liveHealth == -math.huge) then
+		print("[Swing] no living Humanoid: no swing")
+		return 0
+	end
 	-- Pass 6 round 4: a seated or ragdolled body cannot swing the pickaxe.
 	if hum.Sit == true or hum.PlatformStand == true then
 		print("[Swing] seated or ragdolled: no swing")
