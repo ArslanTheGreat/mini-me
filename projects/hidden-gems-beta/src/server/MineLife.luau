@@ -356,7 +356,11 @@ end
 -- ---------------------------------------------------------------- health
 local function healthOf(player: Player): number
 	local h = player:GetAttribute("Mine_Health")
-	return if type(h) == "number" then h else MAX_HEALTH
+	-- Pass 6 round 13: a NaN health attribute must not poison the bar or the hurt math.
+	if type(h) == "number" and h == h then
+		return h
+	end
+	return MAX_HEALTH
 end
 
 local function hurt(player: Player, amount: number, from: Vector3)
