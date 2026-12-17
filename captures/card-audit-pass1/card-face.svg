@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 140" width="384" height="560" role="img" aria-label="Synthetic 96 x 140 card face proof">
+  <!-- TEST ONLY: hand-built from CardArt.luau constants; not a Studio Play frame. -->
+  <rect x="0" y="0" width="96" height="140" rx="8" fill="#362F28" stroke="#6E675C" stroke-width="2"/>
+  <rect x="2" y="2" width="92" height="136" rx="6" fill="none" stroke="#171310" stroke-width="1"/>
+  <!-- title bar 84 x 32 at 6, 6 and rule 84 x 1 at 6, 37 -->
+  <rect x="6" y="6" width="84" height="32" fill="#2A2420"/>
+  <rect x="6" y="37" width="84" height="1" fill="#6E675C"/>
+  <text x="48" y="25" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#F5F1E6">Sable</text>
+  <!-- rarity band 3 x 128 at 6, 6 -->
+  <rect x="6" y="6" width="3" height="128" fill="#B084F2"/>
+  <!-- art window 84 x 50 at 6, 40 with 1 px edge and 54 x 50 stage at 15, 0 -->
+  <rect x="6" y="40" width="84" height="50" fill="#403632" stroke="#171310" stroke-width="1"/>
+  <rect x="21" y="40" width="54" height="50" fill="#4A3F3B"/>
+  <circle cx="48" cy="62" r="12" fill="#D9B79C"/>
+  <path d="M35 63 Q48 40 61 63 L59 51 Q48 45 37 51 Z" fill="#6E4B3A"/>
+  <circle cx="44" cy="63" r="1.4" fill="#221C1E"/><circle cx="52" cy="63" r="1.4" fill="#221C1E"/>
+  <path d="M45 69 Q48 72 51 69" stroke="#784A46" stroke-width="1" fill="none"/>
+  <!-- token 10 x 10 at 80, 40 (diamond for Radiant) -->
+  <rect x="80" y="40" width="10" height="10" fill="#B084F2" transform="rotate(45 85 45)"/>
+  <!-- rarity strip 84 x 14 at 6, 91 and static 1 px shine line at 6, 91 -->
+  <rect x="6" y="91" width="84" height="14" fill="#191614"/>
+  <rect x="6" y="91" width="84" height="1" fill="#B084F2" opacity="0.65"/>
+  <text x="10" y="101" font-family="sans-serif" font-size="9" fill="#B084F2">RADIANT</text>
+  <!-- text box 84 x 28 at 6, 106 with 1 px edge; ability row 10, 107; stat row 10, 121 -->
+  <rect x="6" y="106" width="84" height="28" fill="#161311" stroke="#6E675C" stroke-width="1"/>
+  <text x="10" y="116" font-family="sans-serif" font-size="9" font-weight="700" fill="#F5F1E6">Steady Hand</text>
+  <text x="10" y="129" font-family="sans-serif" font-size="8" fill="#CEC6BA">LV 1 - BOND 50%</text>
+</svg>

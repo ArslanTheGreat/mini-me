@@ -631,7 +631,7 @@ function CardArt.draw(parent, g, opts)
 	-- 7. the stat strip: "LV n - BOND p%" at 12 px BuilderSansExtraBold, quiet under the ability
 	local statLabel = line(root, "Stats", CardArt.STAT.x, CardArt.STAT.y, CardArt.STAT.w, CardArt.STAT.h,
 		CardArt.LINE_SIZE,
-		Enum.Font.BuilderSansExtraBold, LINE_INK, string.format("LV %d - BOND %d%%", level, bondPercent))
+			Enum.Font.BuilderSansExtraBold, LINE_INK, string.format("LV %d - BOND %d%%", level, bondPercent))
 	statLabel.ZIndex = 5
 
 	-- not met: dark, quiet, and still a card
