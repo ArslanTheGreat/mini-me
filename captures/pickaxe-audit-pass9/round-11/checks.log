@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 9 ROUND 11
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round11.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round11  # before fix
+F
+======================================================================
+FAIL: test_tier_now_floors_and_clamps (scripts.test.test_pickaxe_pass9_round11.PickaxePass9Round11Test.test_tier_now_floors_and_clamps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round11.py", line 19, in test_tier_now_floors_and_clamps
+    self.assertIn("return math.clamp(math.floor(t), 1, PickaxeTiers.MAX_TIER)", fn)
+AssertionError: 'return math.clamp(math.floor(t), 1, PickaxeTiers.MAX_TIER)' not found in 'local function tierNow(): number\n\tlocal t = player:GetAttribute("BETA_Pick")\n\t\n\tif type(t) ~= "number" or not (t >= 1) then\n\t\treturn 0\n\tend\n\treturn t\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round11 scripts.test.test_pickaxe_pass7_round13  # after fix
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+EXIT=0

@@ -1287,6 +1287,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 9 round 11: PickaxeClient.tierNow floors and clamps to the ladder tier — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-11/`; test `scripts/test/test_pickaxe_pass9_round11.py`.
 - Pass 9 round 10: The core pop flash late hide skips a destroyed pooled part — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-10/`; test `scripts/test/test_pickaxe_pass9_round10.py`.
 - Pass 9 round 9: A Pickup payload without a core tier name is ignored — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-09/`; test `scripts/test/test_pickaxe_pass9_round09.py`.
 - Pass 9 round 8: A lag frame that jumps over contact shows the contact pose first — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-08/`; test `scripts/test/test_pickaxe_pass9_round08.py`.
