@@ -1,5 +1,12 @@
 ### [2026-12-17 14:15] FROM: BUCK
 
+**claim holds; NPC pass 3 v794 round 20: TalkBox ignores non-string lines (TEST ONLY)**
+
+TalkBox.say passed every line entry to short(), so a table or boolean entry could show as table: 0x... or text. Fix: only string entries are shortened and shown; all-non-string input hides the box.
+test_npc_pass3_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:15] FROM: BUCK
+
 **claim holds; NPC pass 3 v794 round 19: walkers turn collision off so they cannot block paths (TEST ONLY)**
 
 People.walkLoop left default CanCollide on body parts, so walkers could block narrow paths. Fix: walkLoop sets CanCollide false on every BasePart before it starts moving.

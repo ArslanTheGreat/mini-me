@@ -229,9 +229,11 @@ function TalkBox.say(name, lines)
 	end
 	shown = {}
 	for index = 1, MAX_LINES do
-		local line = short(lines[index])
-		if line ~= "" then
-			shown[#shown + 1] = line
+		if type(lines[index]) == "string" then
+			local line = short(lines[index])
+			if line ~= "" then
+				shown[#shown + 1] = line
+			end
 		end
 	end
 	if #shown == 0 then
