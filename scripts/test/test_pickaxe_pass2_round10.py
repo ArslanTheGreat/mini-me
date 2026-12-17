@@ -18,7 +18,7 @@ class PickaxePass2Round10Test(unittest.TestCase):
         gap = code[code.index("local function swingGap(player: Player): number"):code.index("local swingWired = nil")]
         self.assertIn('GetAttribute("Cooldown")', gap)
         self.assertIn("return cooldown", gap)
-        self.assertIn("return 0.35", gap)
+        self.assertIn("return PickaxeLadder.GAP_BASE", gap)
         self.assertIn("if now - (swingAt[player] or -1) < swingGap(player) then return end", code)
         self.assertNotIn("< 0.35 then return end", code)
 

@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 3 ROUND 17
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass3_round17.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass3_round17  # before fix
+F
+======================================================================
+FAIL: test_server_swing_gap_fallback_uses_ladder (scripts.test.test_pickaxe_pass3_round17.PickaxePass3Round17Test.test_server_swing_gap_fallback_uses_ladder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass3_round17.py", line 18, in test_server_swing_gap_fallback_uses_ladder
+    self.assertNotIn("return 0.35", gap)
+AssertionError: 'return 0.35' unexpectedly found in 'local function swingGap(player: Player): number\n\tlocal ch = player.Character\n\tif ch then\n\t\tfor _, child in ipairs(ch:GetChildren()) do\n\t\t\tif child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then\n\t\t\t\tlocal handle = child:FindFirstChild("Handle")\n\t\t\t\tif handle and handle:IsA("BasePart") then\n\t\t\t\t\tlocal cooldown = tonumber(child:GetAttribute("Cooldown"))\n\t\t\t\t\tif cooldown and cooldown > 0 then\n\t\t\t\t\t\treturn cooldown\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend\n\treturn 0.35\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass3_round17 scripts.test.test_pickaxe_pass2_round10 scripts.test.test_pickaxe_pass2_round11  # after fix
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+EXIT=0

@@ -11,6 +11,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local MineLife = {}
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local PickaxeLadder = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeLadder"))
 local DUST = Config.economy.creatureShards
 local HP = { beetle = 60, moth = 40, crab = 80, worm = 120, bat = 45 }
 -- the same rank colours as the seams and the cards
@@ -605,7 +606,16 @@ local function swingGap(player: Player): number
 			end
 		end
 	end
-	return 0.35
+	-- Pass 3 round 17: fall back to the ladder gap for this pick, never a fixed sub-clip 0.35 s.
+	local gaps = Config.economy and Config.economy.toolSwingGap
+	if type(gaps) == "table" and #gaps > 0 then
+		local pick = math.clamp(math.floor(tonumber(player:GetAttribute("BETA_Pick")) or 1), 1, #gaps)
+		local fallback = tonumber(gaps[pick])
+		if fallback and fallback > 0 then
+			return fallback
+		end
+	end
+	return PickaxeLadder.GAP_BASE
 end
 
 local swingWired = nil

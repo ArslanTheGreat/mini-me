@@ -1,0 +1,37 @@
+{
+  "pass": 3,
+  "round": 17,
+  "title": "Use the ladder tier gap as the server creature swing fallback",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "MineLife.swingGap still returned a fixed 0.35 s when the pickaxe Cooldown attribute was missing, below the 0.70 s clip floor; it now reads Config.economy.toolSwingGap for the player's pick and falls back to PickaxeLadder.GAP_BASE, and the old pass 2 pin is updated.",
+  "test_file": "scripts/test/test_pickaxe_pass3_round17.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass3_round17 scripts.test.test_pickaxe_pass2_round10 scripts.test.test_pickaxe_pass2_round11",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass3/round-17/checks.log",
+    "captures/pickaxe-audit-pass3/round-17/evidence.json",
+    "captures/pickaxe-audit-pass3/round-17/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/server/MineLife.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass2_round10.py",
+    "scripts/test/test_pickaxe_pass3_round17.py"
+  ],
+  "test_count_mirror": 2084
+}
