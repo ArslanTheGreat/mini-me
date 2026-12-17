@@ -61,6 +61,7 @@ PickaxeCarry.AIR_STRAFE_CUT = 0.35
 PickaxeCarry.STRAFE_DEADZONE = 0.6
 PickaxeCarry.TURN_DEADZONE = 6
 PickaxeCarry.TURN_SNAP_DEG = 70
+PickaxeCarry.LAND_HOLD = 0.06
 PickaxeCarry.RUN_BLEND = 0.20
 PickaxeCarry.IDLE_DRIFT = 0.018
 PickaxeCarry.IDLE_DRIFT_RATE = 0.7
@@ -310,10 +311,21 @@ local function motionNow(st, step)
 	if not isFiniteNumber(landRecover) or landRecover <= 0 then
 		landRecover = 0.22
 	end
+	local landHold = tonumber(PickaxeCarry.LAND_HOLD) or 0.06
+	if not isFiniteNumber(landHold) or landHold < 0 then
+		landHold = 0.06
+	end
 	if landed then
 		st.land = 1
+		st.landHold = 0
 	else
-		st.land = smoothValue(st.land, 0, stepClamped, landRecover)
+		if isFiniteNumber(st.land) and st.land > 0 then
+			st.landHold = (if isFiniteNumber(st.landHold) then st.landHold else 0) + stepClamped
+			if st.landHold >= landHold then
+				st.landHold = 0
+				st.land = smoothValue(st.land, 0, stepClamped, landRecover)
+			end
+		end
 	end
 	local accel = 0
 	if isFiniteNumber(st.lastSpeed) then
@@ -865,6 +877,7 @@ function PickaxeCarry.attach(tool, character)
 		lastTorsoLook = nil,
 		pivot = 0,
 		land = 0,
+		landHold = 0,
 		wasAir = false,
 		accel = 0,
 		lastSpeed = nil,
