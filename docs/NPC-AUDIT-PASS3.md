@@ -25,4 +25,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round03.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - face styles vary eyes and mouth
+
+- **Fault / gap:** People.faceOn always drew the same eye and mouth sizes, so faces did not vary by area. Fix: faceOn takes round/narrow/bright style sizing, all nine TownFolk configs carry a face style, and People.build passes cfg.face.
+- **Test:** `scripts/test/test_npc_pass3_round04.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

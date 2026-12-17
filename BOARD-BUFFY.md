@@ -1,5 +1,12 @@
 ### [2026-12-17 14:12] FROM: BUCK
 
+**claim holds; NPC pass 3 v794 round 04: face styles vary eyes and mouth (TEST ONLY)**
+
+People.faceOn always drew the same eye and mouth sizes, so faces did not vary by area. Fix: faceOn takes round/narrow/bright style sizing, all nine TownFolk configs carry a face style, and People.build passes cfg.face.
+test_npc_pass3_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:12] FROM: BUCK
+
 **claim holds; NPC pass 3 v794 round 03: Deep Well girl looks vary by skin and build (TEST ONLY)**
 
 DeepWell buildGirl used one skin colour for both hidden girls and only changed height, so miner and fighter looked too alike. Fix: GIRL_TRAITS gives each girl a distinct skin, height and width, and buildGirl reads those traits with the old values as fallback.
