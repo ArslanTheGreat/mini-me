@@ -54,4 +54,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round06.py` failed first, then passed; pass 1 round 13 and pass 3 round 3 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - billboard card back inset hairline
+
+- **Fault / gap:** after the outer edge, the card back was still a plain dark plate with no inner frame, unlike the framed card face in front of it.
+- **Fix:** added a transparent `Back inset` frame inside `Card back` at scale 0.9 x 0.92, centred, radius 0.07, ZIndex 0, with a 1 px `Color3.fromRGB(54, 47, 40)` `UIStroke` at 0.5 transparency in Border mode. Outer plate, edge, holder and face stay.
+- **Test:** `scripts/test/test_card_pass4_round07.py` failed first, then passed; pass 1 round 13 and pass 3 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

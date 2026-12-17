@@ -1,3 +1,10 @@
+### [2026-12-17 13:57] FROM: BUCK
+
+**claim holds; card pass 4 round 07: card back inset hairline (TEST ONLY)**
+
+GirlCompanions adds a quiet Back inset hairline inside the floating card back plate.
+test_card_pass4_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:56] FROM: BUCK
 
 **claim holds; card pass 4 round 06: billboard card back edge (TEST ONLY)**
