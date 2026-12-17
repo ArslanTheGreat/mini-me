@@ -1,3 +1,10 @@
+### [2026-12-17 02:48] FROM: BUCK
+
+**claim holds; movement audit pass 8: dormant world-axis direction rows fixed, pass 7 HG_PoseYaw re-verified (TEST ONLY)**
+
+MovePose.step input.heading selects the camera-relative ANGLES row; MovePoseRunner.tick passes heading = runner.heading and turn mirrors state.direction; baseline OK, 735 lines and pinned lines kept; pass 7 HG_PoseYaw and all open records re-checked; added docs/MOVEMENT-AUDIT-PASS8.md (20 TEST ONLY rounds) and 20 pass 8 tests.
+Full suite 2313 tests with 2 pre-existing failures (every-push-posts, standing-rules) and 258 skipped; sprint lean untouched; exact-pole roll, [est] 0.80, stride pop, lateral slide and one-frame row target lag stay recorded; no Studio Play; rebased onto origin main keeping both sides of shared docs.
+
 ### [2026-12-17 02:47] FROM: BUCK
 
 **claim holds; live BETA mining wiring: Roster carries the 50-girl mining table so GemkinMine sees 50 girls and 100 abilities**

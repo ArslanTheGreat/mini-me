@@ -195,6 +195,8 @@ function MovePose.step(state, input, dt: number)
 		state.direction = name
 		state.yaw = MovePose.turnToward(state.yaw, yaw, dt, MovePose.EASE.turn)
 	end
+	-- pass 8: when the runner supplies the camera-relative heading row, the direction and its angle rows read that row
+	if type(input.heading) == "string" and MovePose.ANGLES[input.heading] then state.direction = input.heading; state.yaw = MovePose.ANGLES[input.heading].yaw end
 
 	-- 2. the sprint amount and its beat: a lean in on the rising edge of the sprint, a settle when it stops.
 	-- PASS 308: the beat is keyed to the sprint input's rising edge so the 9 degree start beat lands on the

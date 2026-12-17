@@ -64,7 +64,14 @@ camera-relative eased heading (`headingSigned`), so under a rotated camera it ma
 `HG_PoseDirection` row yaw (0 forward, 45 forward diagonal, 90 strafe, 135/-135 back diagonal,
 180 back) instead of the world-axis travel yaw; at the exact camera pole camera roll and heading
 are one degree of freedom and the flat heading still rotates with the roll (recorded, not
-changed).
+changed). `MovePose.step` accepts `input.heading`: when the runner passes its eased heading row
+(`heading = runner.heading`), `state.direction`, `state.yaw` and the direction angle rows read
+that camera-relative row instead of the world-axis `MovePose.directionOf` result, and
+`MovePoseRunner.turn` mirrors `state.direction` on the same frame; with no heading (the first
+frame before `turn` runs, or a direct caller) the world-axis path is the fallback. The heading
+passed into `step` is the previous frame's row, so a future nonzero direction body-angle row
+has a one-frame target lag (dormant while the direction rows are zero and stride is re-eased
+in `turn`).
 
 ## Lean per speed
 
