@@ -1,5 +1,12 @@
 ### [2026-12-17 05:32] FROM: BUCK
 
+**claim holds; pickaxe audit pass 18 round 19: ToolOwn.equip refuses a non-number Health before the wait (TEST ONLY)**
+
+Fault: The equip pre-wait guards covered dead, NaN and positive or negative infinite numeric Health, but a non-number Health skipped them. Fix: equip now returns dead humanoid when humanoid.Health is not a number after the existing infinite-health guard and before findOne.
+Focused pass 18 round 19 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
 **claim holds; pickaxe audit pass 18 round 18: ToolOwn.handBack refuses invalid Health (TEST ONLY)**
 
 Fault: handBack refused dead and NaN numeric Health only, so a non-number or infinite Health could receive a tool back. Fix: handBack now returns when Humanoid Health is not a number or is positive or negative infinity after the existing NaN guard and before ToolOwn.sync.
