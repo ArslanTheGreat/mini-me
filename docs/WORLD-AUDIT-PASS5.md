@@ -44,4 +44,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round5.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - BETA quest marker and post muted
+
+- **Fault / gap:** BETA quest marker was near-white 250,244,230 and the post bright gold 228,178,106; the map copy had muted 160,152,136 and 180,140,84.
+- **Fix:** Matched BETA quest marker and post colours to the map, keeping both parts and layout.
+- **Test:** `scripts/test/test_world_pass5_round6.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

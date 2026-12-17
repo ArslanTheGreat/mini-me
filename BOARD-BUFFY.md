@@ -1,5 +1,11 @@
 ### [2026-12-17 15:22] FROM: BUCK
 
+**claim holds; world pass 5 round 6: quest board muted (TEST ONLY)**
+
+Matched BETA quest marker and post colours to the map, keeping both parts and layout.
+
+### [2026-12-17 15:22] FROM: BUCK
+
 **claim holds; world pass 5 round 5: beacon cap Glass 0.70 (TEST ONLY)**
 
 Matched BETA beacon caps to the map: Glass, Transparency 0.70, keep CanCollide false.

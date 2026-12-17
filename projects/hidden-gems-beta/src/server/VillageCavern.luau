@@ -1247,7 +1247,7 @@ function Cavern.start()
 		local spawnX = if sp then sp.Position.X else 4000
 		local sy = if sp then sp.Position.Y else 0
 		local sz = if sp then sp.Position.Z else 812
-		local board = part(beacon, "Quest marker", Vector3.new(11, 4.4, 0.4), CFrame.new(spawnX, sy + 9.5, sz - 4), Color3.fromRGB(250, 244, 230), Enum.Material.SmoothPlastic, { CanCollide = false })
+		local board = part(beacon, "Quest marker", Vector3.new(11, 4.4, 0.4), CFrame.new(spawnX, sy + 9.5, sz - 4), Color3.fromRGB(160, 152, 136), Enum.Material.SmoothPlastic, { CanCollide = false })
 		for _, face in ipairs({ Enum.NormalId.Back, Enum.NormalId.Front }) do
 			local gui = Instance.new("SurfaceGui")
 			gui.Name = "QuestText"
@@ -1272,7 +1272,7 @@ function Cavern.start()
 			line.Text = "VIOLET: MINE    TURQUOISE: DEEP WELL"
 			line.Parent = gui
 		end
-		part(beacon, "Quest post", Vector3.new(0.7, 8, 0.7), CFrame.new(sx, sy + 4, sz - 4), Color3.fromRGB(228, 178, 106), Enum.Material.WoodPlanks, { CanCollide = false })
+		part(beacon, "Quest post", Vector3.new(0.7, 8, 0.7), CFrame.new(sx, sy + 4, sz - 4), Color3.fromRGB(180, 140, 84), Enum.Material.WoodPlanks, { CanCollide = false })
 		beacon.Parent = holder
 	end
 

@@ -1484,4 +1484,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 5 | 2 | Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard. | dfbd4930 | TEST ONLY |
 | world pass 5 | 3 | Fault: BETA mouth lamp was Neon and warm bright. Fix: BETA matches map Glass 185,146,96 part and light. | 80734d20 | TEST ONLY |
 | world pass 5 | 4 | Fault: BETA shaft lanterns were Neon with 1.15 glow. Fix: BETA matches map Glass colour and 0.9 glow. | 756d6b09 | TEST ONLY |
-| world pass 5 | 5 | Fault: BETA beacon cap was Neon 0.45. Fix: BETA matches map Glass cap Transparency 0.70. | pending | TEST ONLY |
+| world pass 5 | 5 | Fault: BETA beacon cap was Neon 0.45. Fix: BETA matches map Glass cap Transparency 0.70. | 19983ca4 | TEST ONLY |
+| world pass 5 | 6 | Fault: BETA quest board colours were too bright. Fix: BETA matches map muted marker and post colours. | pending | TEST ONLY |
