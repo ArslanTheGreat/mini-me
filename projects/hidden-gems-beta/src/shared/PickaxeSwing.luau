@@ -371,6 +371,13 @@ RunService.PreSimulation:Connect(function(dt)
 			anchors[character] = nil
 			continue
 		end
+		-- Pass 4 round 18: a body that dies mid-swing releases the pose at once.
+		local hum = character:FindFirstChildOfClass("Humanoid")
+		if hum and type(hum.Health) == "number" and hum.Health <= 0 then
+			PickaxeSwing.release(character)
+			active[character] = nil
+			continue
+		end
 		state.elapsed += dt
 		local hold = holdTime(character)
 		if hold and state.elapsed > hold then
