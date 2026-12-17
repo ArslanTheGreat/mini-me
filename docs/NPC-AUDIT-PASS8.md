@@ -19,4 +19,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass8_round02.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - People.build keeps at most three talk lines
+
+- **Fault / gap:** People.build stored all configured lines in PersonLine even though NpcTalk shows at most three, so extra lines leaked into the stored speaker text. Fix: stop inserting after three unique lines.
+- **Test:** `scripts/test/test_npc_pass8_round03.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

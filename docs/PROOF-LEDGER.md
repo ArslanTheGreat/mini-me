@@ -1836,3 +1836,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 7 | 18 | MoodLight.refresh honors HG_MoodOff with zero counts | pending | TEST ONLY |
 | npc pass 8 v794 | 01 | Fault: People.build stored every non-empty cfg.lines entry even when the same trimmed line repeated, so PersonLine carried duplicate talk text. Fix: keep a seenLine set in build and insert each trimmed line once. | pending | TEST ONLY |
 | npc pass 8 v794 | 02 | Fault: People.build used the town colour fallbacks for an unknown area but still stored the unknown name in PersonArea, so area scans and talk read a place that does not exist. Fix: resolve any area not present in AREA_SKIN to town. | pending | TEST ONLY |
+| npc pass 8 v794 | 03 | Fault: People.build stored all configured lines in PersonLine even though NpcTalk shows at most three, so extra lines leaked into the stored speaker text. Fix: stop inserting after three unique lines. | pending | TEST ONLY |

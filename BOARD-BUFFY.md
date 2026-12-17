@@ -1,3 +1,10 @@
+### [2026-12-17 17:32] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 03: People.build keeps at most three talk lines (TEST ONLY)**
+
+People.build stored all configured lines in PersonLine even though NpcTalk shows at most three, so extra lines leaked into the stored speaker text. Fix: stop inserting after three unique lines.
+test_npc_pass8_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:31] FROM: BUCK
 
 **claim holds; NPC pass 8 v794 round 02: unknown area tag falls back to town (TEST ONLY)**

@@ -347,6 +347,9 @@ function People.build(cfg): Model?
 				if not seenLine[one] then
 					seenLine[one] = true
 					table.insert(lines, one)
+					if #lines >= 3 then
+						break
+					end
 				end
 			end
 		end
