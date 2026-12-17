@@ -1,5 +1,12 @@
 ### [2026-12-17 14:22] FROM: BUCK
 
+**claim holds; card pass 5 round 09: heritage label string guard (TEST ONLY)**
+
+CardArt skips non-string heritage safely and cleans control characters in string heritage.
+test_card_pass5_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:22] FROM: BUCK
+
 **claim holds; card pass 5 round 08: tap page ability sentence clean (TEST ONLY)**
 
 CardArt cleans the tap page ability sentence and accepts only a string ability.

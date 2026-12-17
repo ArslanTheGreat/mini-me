@@ -68,4 +68,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round08.py` failed first, then passed; pass 1 round 12 and pass 4 round 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - heritage label string guard and cleanup
+
+- **Fault / gap:** a non-string heritage value passed the truthy check and then went into the heritage label, so a table could raise; string heritage with control characters could break the line.
+- **Fix:** after the pinned heritage condition, return the finished page early when `type(g.heritage) ~= "string"`, and derive `heritageText` with control runs turned into spaces. The pinned condition, rule and heritage line prefix stay; the label uses `heritageText`.
+- **Test:** `scripts/test/test_card_pass5_round09.py` failed first, then passed; pass 1 round 12, pass 2 round 8 and pass 3 round 13 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
