@@ -1,3 +1,13 @@
+## Update 2026-12-17 14:52 Central (Thursday) (BUCK) - card pass 7 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files edited.
+
+**Card pass 7 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/CARD-AUDIT-PASS7.md`, 20 ledger rows `TEST ONLY` with round hashes. R1 bondFraction type guard; R2 tap page option type guard; R3 safeNumber draw level and bond; R4-R5 fresh state type guards on events; R6-R8 companion party/girl lookup guards and client girl lookup; R9-R11 drawEdge, drawPageNow and R rotate bad state guards; R12-R13 infinite height guard and tiny phone scroll bottom clamp; R14 party edge maxFit cap 3; R15 rank badge dark plate; R16 Back rim line; R17 reveal chip id type guard; R18 State fetch table guards; R19 card buttons AutoButtonColor false; R20 grid gap type guard and pass 7 guard.
+
+**Checks:** 20 focused pass 7 tests fail-first then OK; focused card suite 242 tests OK (skipped=31); full discovery count 4270; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS7.md`; card back rim and rank plate at billboard size, small and tall phone layout with scroll bottom clamp and three-slot party cap, tap page options and rank, bad-data guards, no button tint flash on card press, reveal skip and heartbeat cleanup, performance and cleanup.
+
 ## Update 2026-12-17 14:51 Central (Thursday) (BUCK) - world audit pass 4 round 12 (TEST ONLY)
 
 - **Round 12:** BETA `src/server/VillageCavern.luau` arena floor/inset/rim muted and non-blocking matching map; test_world_pass4_round12 failed first then 2 OK plus map floor/light mood tests OK.

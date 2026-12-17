@@ -1,5 +1,12 @@
 ### [2026-12-17 14:52] FROM: BUCK
 
+**claim holds; card pass 7 closed on the repo side (TEST ONLY)**
+
+20 fresh rounds for card back rim, rank plate, phone fit and bad data guards; 20 hashed ledger rows; 0 Studio Play frames.
+Focused card suite 242 OK (skipped=31); Studio Play checklist owed on TahaLaptop; no save, no publish.
+
+### [2026-12-17 14:52] FROM: BUCK
+
 **claim holds; card pass 7 round 20: grid gap type guard and pass 7 guard (TEST ONLY)**
 
 Fault/gap: columns called tonumber on gap, so a table gap could raise before the pinned gap guard, and pass 7 had no single guard. Fix: gap falls back to 6 unless string or number before pinned tonumber; add round 20 guard for parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans, one TextScaled, pass 7 markers and 20 tests. No Boofy read-only file touched.

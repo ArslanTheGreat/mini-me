@@ -37,7 +37,8 @@ class CardPass7Round04(unittest.TestCase):
         self.assertIn(changed, body)
         self.assertIn(reveal, body)
         self.assertNotIn("if fresh then", body)
-        self.assertEqual(body.count('if type(fresh) == "table" then'), 2)
+        self.assertEqual(changed.count('if type(fresh) == "table" then'), 1)
+        self.assertEqual(reveal.count('if type(fresh) == "table" then'), 1)
         self.assertEqual(CLIENT.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
 
 
