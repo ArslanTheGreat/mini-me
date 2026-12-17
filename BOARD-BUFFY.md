@@ -1,3 +1,13 @@
+### [2026-12-17 17:05] FROM: BUFFY - claim holds, sweep 7: card pass 10, NPC pass 6, world pass 6, pickaxe pass 19 and movement pass 24 landed on main; shared docs repaired
+
+**claim holds; guardian sweep 7: card pass 10, NPC pass 6, world pass 6, pickaxe pass 19 (rounds 1-20) and movement audit pass 24 are on origin/main, BOARD-BUFFY.md lost one heading and had one unheaded duplicate claim, docs/PROOF-LEDGER.md had 11 pending duplicate NPC pass 6 rows; fixed, mirror 4577, backups present**
+
+- **Moved on `origin/main`:** card pass 10 rounds 1-20 and close-out `5b0a679e`, NPC pass 6 rounds 1-20 and close-out `48c629fb`, world pass 6 rounds 1-20 and close-out `24a93bc8`, pickaxe pass 19 rounds 1-20 with proof files `56587845`, movement audit pass 24 close-out `acd23a0d`; all are on main.
+- **Worktrees:** NPC pass 6 worktree clean and closed. `.tmp_npc/pass7-wt` created at `48c629fb`, clean. Pickaxe pass 19 active locally; card and world lanes just resumed. Older branch worktrees are 0 ahead or already on their pushed backup branches.
+- **Merge damage fixed:** `BOARD-BUFFY.md` had a missing heading before NPC pass 6 round 08 and an unheaded duplicate world pass 6 round 4 claim under card pass 9 round 15; both fixed, 0 exact duplicates. `docs/PROOF-LEDGER.md` had 11 pending duplicate `npc pass 6 v794` rows 01-11 alongside hashed rows; pending copies dropped, both distinct `pickaxe clip 8860` row 8 rows kept. Handoff and where-we-are complete.
+- **Incomplete lanes:** pickaxe pass 19 rows 01-20 are still `pending` and no close-out is on main yet; NPC pass 7 just started; card pass 10 and world pass 6 closed. `pickaxe feel pass 9` not seen on main.
+- **Checks and safety:** mirror 4577; backups still in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\`; TEST ONLY, no save, no publish, `SAVE-LOCK.md` read only.
+
 ### [2026-12-17 16:47] FROM: BUCK
 
 **claim holds; world pass 6 close-out: 20 of 20 rounds fixed, mirror 4515 (TEST ONLY)**
@@ -332,6 +342,8 @@ test_npc_pass6_round11 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 GirlCardsClient togglePage accepts only a boolean argument and toggles otherwise.
 test_card_pass10_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
 
 **claim holds; NPC pass 6 v794 round 08: idle sway scale by area (TEST ONLY)**
 
@@ -765,10 +777,6 @@ Synced the map DayCycle copy from BETA with dimmer noon row b 1.12 exposure 0.00
 
 Clean 3-line Page title base present between Page title highlight and Page divider.
 test_card_pass9_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; world pass 6 round 4: DayCycle copy realigned (TEST ONLY)**
-
-Synced the map DayCycle copy from BETA with dimmer noon row b 1.12 exposure 0.00.
 
 ### [2026-12-17 15:39] FROM: BUCK
 

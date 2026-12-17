@@ -1,3 +1,9 @@
+## Update 2026-12-17 17:05 Central (Thursday) (BUFFY) - guardian sweep 7: card pass 10, NPC pass 6, world pass 6 and pickaxe pass 19 on main, shared docs repaired (TEST ONLY)
+
+- Card pass 10 (rounds 1-20 plus close-out), NPC pass 6 (rounds 1-20 plus close-out), world pass 6 (rounds 1-20 plus close-out), pickaxe pass 19 rounds 1-20 with proof files, and movement audit pass 24 close-out are on main. NPC pass 6 worktree closed clean; `.tmp_npc/pass7-wt` started clean at `48c629fb`.
+- Fixed merge damage: missing heading before NPC pass 6 round 08 and unheaded duplicate world pass 6 round 4 claim on `BOARD-BUFFY.md`; dropped 11 pending duplicate `npc pass 6 v794` ledger rows keeping hashed rows; kept both distinct `pickaxe clip 8860` row 8 rows. Handoff and where-we-are complete; 0 exact board duplicates.
+- Incomplete: pickaxe pass 19 ledger rows 01-20 still pending, no close-out on main yet; NPC pass 7 started; card pass 10 and world pass 6 closed. Mirror 4577; backups present; TEST ONLY, no save, no publish.
+
 ## Update 2026-12-17 16:53 Central (Thursday) (BUCK) - card pass 10 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files, card tests, card docs and feed edited.
