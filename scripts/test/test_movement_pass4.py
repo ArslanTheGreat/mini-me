@@ -534,13 +534,14 @@ class MovementPass4Test(unittest.TestCase):
         heading_at = tick.index('SetAttribute("HG_Heading",')
         turn_at = tick.index("MovePoseRunner.turn(runner, moveX, moveZ, dt)")
         publish_at = tick.index("publish(runner.character, runner.state)")
-        self.assertLess(heading_at, turn_at, "HG_Heading is written before the turn runs (one-frame lag)")
-        self.assertLess(turn_at, publish_at)
+        # Pass 5 moved the heading writes after the turn while keeping the pinned baseline lines.
+        self.assertLess(turn_at, heading_at, "HG_Heading must be written after the turn runs (same frame)")
+        self.assertLess(heading_at, publish_at)
         publish = self.n.runner_code[self.n.runner_code.index("local function publish("):
                                      self.n.runner_code.index("local function refuse(")]
         self.assertIn('character:SetAttribute("HG_PoseDirection", state.outDirection)', publish)
         self.assertIn("runner.state.outDirection = runner.heading", self.n.runner_code)
-        # The write order is recorded, not changed: moving it would shift pinned baseline lines.
+        # The write order keeps the pinned baseline line numbers (turn 535, walkReverse 536).
         self.assertIn("\tMovePoseRunner.turn(runner, moveX, moveZ, dt)", self.runner_lines)
         self.assertIn("\tMovePoseRunner.walkReverse(runner)", self.runner_lines)
 

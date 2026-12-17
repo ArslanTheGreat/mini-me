@@ -12,6 +12,13 @@ Option (a) exact pose breaks pitch -15, roll +30, grip lean -45, root pitch past
 Rewrote docs/WHERE-WE-ARE.md as a short current page: BETA v778 saved, published v681; Studio BETA round 12 and HL/LM round 3 running; movement passes 2-4, pickaxe 331-334 and Forge-style hit call, map passes 7-8 (pass 9 not landed).
 Open owner calls: sprint lean, live mining wiring go, Boofy authorship, 15 headingless commits excused, 7 live-only girls. Owed: real Play proof for R6 rows 2, 4, 5/6 re-measure, 7, 10, pickaxe tiers and map passes 7-8.
 
+### [2026-12-17 01:58] FROM: BUCK
+
+**claim holds; movement audit pass 5: pass 4 flatYaw audited, nil-camera, PoseSide and attribute-order fixes (TEST ONLY)**
+
+Fixed MovePoseRunner.turn nil-camera fallback (world forward, line 189 kept in place), HG_PoseSide flatYaw fallback under a vertical camera and same-frame HG_Heading/HG_HeadingAngle/HG_Facing after turn with pinned baseline lines; added docs/MOVEMENT-AUDIT-PASS5.md (20 TEST ONLY rounds) and 18 pass 5 tests.
+baseline.py verify OK; full suite 2186 tests with 2 pre-existing failures (BOARD-BOOFY silence, every-push-posts older commits) and 247 skipped; sprint lean conflict recorded only; camera roll pole coupling recorded; no Studio Play.
+
 ### [2026-12-17 01:53] FROM: BUCK
 
 **claim holds; Pickaxe tiers Play runbook added for hand meshes and one Play buy proof**

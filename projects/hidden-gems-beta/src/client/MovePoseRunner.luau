@@ -186,7 +186,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	local moving = (moveX * moveX + moveZ * moveZ) > 0.0001
 	local travel = math.deg(math.atan2(-moveX, -moveZ))
 	local camera = workspace.CurrentCamera
-	local cameraYaw = travel
+	local cameraYaw = 0 -- pass 5: no camera reads world forward, not travel
 	if camera then local look = camera.CFrame.LookVector
 		if math.abs(look.X) + math.abs(look.Z) > 0.001 then
 			-- pass 4: a vertical camera has no flat look; the else reads screen-up, line anchors kept
@@ -512,9 +512,9 @@ function MovePoseRunner.tick(runner, dt: number)
 		else "walk"
 	runner.character:SetAttribute("HG_ClipState", clipState)
 	runner.character:SetAttribute("HG_ClipSpeed", math.floor(bodySpeed * 10 + 0.5) / 10)
-	runner.character:SetAttribute("HG_Heading", runner.heading or "forward")
-	runner.character:SetAttribute("HG_HeadingAngle", math.floor((runner.headingAngle or 0) * 10 + 0.5) / 10)
-	runner.character:SetAttribute("HG_Facing", math.floor((runner.yaw or 0) * 10 + 0.5) / 10)
+	-- PASS 5: the heading attributes are written after turn/walkReverse below so they show the
+	-- same frame as HG_PoseDirection; these three lines keep the pinned baseline line numbers.
+	--
 	-- PASS 183: THE MIXER IS WRITTEN EVERY FRAME, NOT ONLY WHEN THE STATE CHANGES. A state that flickers at the
 	-- walk/run boundary used to leave the old track playing; the owner now writes both weights every frame, so
 	-- exactly one clip can be above zero no matter how the speed moves.
@@ -534,6 +534,10 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- the body actually travels, in eight sectors, blended over about 0.12 s so it cannot snap.
 	MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	MovePoseRunner.walkReverse(runner)
+	-- PASS 5: publish the heading attributes after the turn on the same frame as HG_PoseDirection.
+	runner.character:SetAttribute("HG_Heading", runner.heading or "forward")
+	runner.character:SetAttribute("HG_HeadingAngle", math.floor((runner.headingAngle or 0) * 10 + 0.5) / 10)
+	runner.character:SetAttribute("HG_Facing", math.floor((runner.yaw or 0) * 10 + 0.5) / 10)
 	-- PASS 316: THE DOUBLE JUMP TUCK. PlayerMoves stamps `HG_DoubleJumpAt` on the second jump only. While
 	-- the body is in the air, `MovePose.tuckAt` plays one 0.20 s tuck (peak at 0.10 s) and returns to 0.
 	-- `HG_TuckHold` is a proof-only NumberValue that pins the tuck time for a still; normal play has none.
@@ -634,11 +638,14 @@ function MovePoseRunner.publishFeel(runner, moveX, moveZ)
 	if camera and len > 0.0001 then
 		local look = camera.CFrame.LookVector
 		local flat = Vector3.new(look.X, 0, look.Z)
-		if flat.Magnitude > 0.001 then
-			flat = flat.Unit
-			local left = Vector3.new(0, 1, 0):Cross(flat)
-			side = (x / len) * left.X + (z / len) * left.Z
+		if flat.Magnitude <= 0.001 then
+			-- pass 5: a vertical camera has no flat look; use the same screen-up fallback as turn
+			local yaw = math.rad(MovePoseRunner.flatYaw(camera, 0))
+			flat = Vector3.new(-math.sin(yaw), 0, -math.cos(yaw))
 		end
+		flat = flat.Unit
+		local left = Vector3.new(0, 1, 0):Cross(flat)
+		side = (x / len) * left.X + (z / len) * left.Z
 	end
 	character:SetAttribute("HG_PoseSide", math.floor(side * 100 + 0.5) / 100)
 end

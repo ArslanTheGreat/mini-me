@@ -49,7 +49,12 @@ same camera-relative 8-direction heading as `HG_Heading` (the stick angle agains
 forward), so a rotated camera does not permute the kept rows; the runner mirrors that heading into
 `state.outDirection` before publishing. When the camera looks straight down or straight up its flat
 `LookVector` is zero, so the runner reads the camera's screen-up axis instead (the same flat heading
-line, with the sign taken from `LookVector.Y`), and the heading stays defined.
+line, with the sign taken from `LookVector.Y`), and the heading stays defined. With no camera at all
+the runner uses world forward (yaw 0) instead of the travel direction, so `S` still reverses the walk
+clip and `A`/`D` still read as strafes. The `HG_PoseSide` proof attribute uses the same flat camera
+heading, so a strafe still reads +1 / -1 under a vertical camera. `HG_Heading`, `HG_HeadingAngle` and
+`HG_Facing` are written after `turn` and `walkReverse` in the same frame as `HG_PoseDirection`, with
+the pinned baseline line numbers kept.
 
 ## Lean per speed
 
