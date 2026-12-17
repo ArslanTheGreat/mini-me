@@ -7,12 +7,20 @@ local FloorPatch = {}
 
 local slate = Color3.fromRGB(74, 70, 66)
 
+local function floorParams(): RaycastParams
+	local params = RaycastParams.new()
+	params.RespectCanCollide = true
+	return params
+end
+
+local FLOOR_RAY = floorParams()
+
 local function slab(cf, parent)
 	local p = Instance.new("Part")
 	p.Name = "Patch floor"
 	p.Anchored = true
 	p.CanCollide = true
-	p.CanQuery = false
+	p.CanQuery = true
 	p.CanTouch = false
 	p.Size = Vector3.new(10, 1, 10)
 	p.CFrame = cf
@@ -24,7 +32,7 @@ end
 
 -- true when there is solid ground within `reach` under this point
 local function hasGround(at: Vector3, reach: number): boolean
-	local hit = workspace:Raycast(at + Vector3.new(0, 8, 0), Vector3.new(0, -(8 + reach), 0))
+	local hit = workspace:Raycast(at + Vector3.new(0, 8, 0), Vector3.new(0, -(8 + reach), 0), FLOOR_RAY)
 	return hit ~= nil
 end
 

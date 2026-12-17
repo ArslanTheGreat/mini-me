@@ -383,6 +383,12 @@ TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
 
 MovePoseRunner.easeFov clamps sprint and burst, sanitizes dt, resets non-finite fov/fovKick and holds base 70; 735 lines and pins kept; baseline OK.
 TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+### [2026-12-17 00:36] FROM: BUCK
+
+**claim holds; map floor and seam real faults: solid floors, non-colliding decoration, queryable patches and start-rock spark outside rock (TEST ONLY)**
+
+Fixed FindGround, SeamFloor, VillageCavern, FloorPatch, HoleGrid and PhysicalMining.popCore in BETA and the shared HL/LM copies: CanCollide-respecting floor rays and flush floors, no duplicate/overlapping slabs, non-colliding seam/decor parts, FloorY seam bounds, and CorePop at the core landing point outside rock.
+20 new tests in test_map_floor_faults.py failed first on the old source and pass now; focused regression 26 pass; suite count mirrored by maintain.py and all map floor tests pass (outside upstream MovePose parse, parity, shims, hashes, font, board silence). TEST ONLY, 0 Play frames; no save/publish; Boofy read-only, R6, SAVE-LOCK and BOARD-BOOFY untouched.
 
 ### [2026-12-17 00:31] FROM: BUCK
 

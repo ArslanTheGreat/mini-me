@@ -366,14 +366,14 @@ local function openMouth(): number
 end
 
 local function lantern(parent: Instance, cf: CFrame)
-	local bulb = part(parent, "Lantern", Vector3.new(0.8, 1.2, 0.8), cf, Color3.fromRGB(255, 190, 110), Enum.Material.Neon, { Transparency = 0.15 })
+	local bulb = part(parent, "Lantern", Vector3.new(0.8, 1.2, 0.8), cf, Color3.fromRGB(255, 190, 110), Enum.Material.Neon, { Transparency = 0.15, CanCollide = false, CanQuery = false, CanTouch = false })
 	local light = Instance.new("PointLight")
 	light.Range = 26
 	light.Brightness = 2.2
 	light.Color = Color3.fromRGB(255, 196, 132)
 	light.Shadows = true
 	light.Parent = bulb
-	part(parent, "Lantern cage", Vector3.new(1.2, 0.3, 1.2), cf * CFrame.new(0, 0.85, 0), IRON, Enum.Material.CorrodedMetal)
+	part(parent, "Lantern cage", Vector3.new(1.2, 0.3, 1.2), cf * CFrame.new(0, 0.85, 0), IRON, Enum.Material.CorrodedMetal, { CanCollide = false, CanQuery = false, CanTouch = false })
 end
 
 -- The seam look is the same on every tier: a pale cut face turned to the open side, the rock shards
@@ -424,6 +424,8 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 	local pale = tier.seamColor:Lerp(Color3.fromRGB(255, 255, 255), 0.45)
 	local face = part(model, "Cut face", Vector3.new(4.6, 4.2, 0.7), cf * CFrame.new(0, 1.5, 1.05), pale, Enum.Material.Slate)
 	face.CanCollide = false
+	face.CanQuery = false
+	face.CanTouch = false
 
 	for k = 1, 6 do
 		local shard = Instance.new(if k % 2 == 0 then "WedgePart" else "Part")
@@ -434,6 +436,8 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 			shardPart.Color = if k % 2 == 0 then tier.seamColor else tier.rock
 			shardPart.Transparency = if k % 2 == 0 then 0.2 else 0.05
 			shardPart.CanCollide = false
+			shardPart.CanQuery = false
+			shardPart.CanTouch = false
 			shardPart.CastShadow = true
 			shardPart.CFrame = cf
 				* CFrame.new(rng:NextNumber(-1.6, 1.6), rng:NextNumber(0.4, 2.6), rng:NextNumber(-1.6, 1.6))
@@ -454,11 +458,13 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 			{ Transparency = 0.05 }
 		)
 		crack.CanCollide = false
+		crack.CanQuery = false
+		crack.CanTouch = false
 		crack.CastShadow = false
 	end
 
 	-- the core sits proud of the face and carries the cluster's one light
-	local core = part(model, "Core", Vector3.new(1.1, 2.6, 1.1), cf * CFrame.new(0, 1.5, 1.5), tier.seamColor, Enum.Material.Neon, { Transparency = 0.1 })
+	local core = part(model, "Core", Vector3.new(1.1, 2.6, 1.1), cf * CFrame.new(0, 1.5, 1.5), tier.seamColor, Enum.Material.Neon, { Transparency = 0.1, CanCollide = false, CanQuery = false, CanTouch = false })
 	model.PrimaryPart = core
 	local light = Instance.new("PointLight")
 	light.Name = "Glow"
@@ -497,6 +503,7 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 	model:SetAttribute("SeamTier", tier.id)
 	model:SetAttribute("Cavern", true)
 	model:SetAttribute("FaceTint", pale)
+	model:SetAttribute("FloorY", tier.floor)
 	model:SetAttribute("BreakTint", tier.rock:Lerp(tier.seamColor, 0.45))
 	model:SetAttribute("LampBright", tier.glowBrightness)
 	local grade = seamGrade(tier, pocket == true)
@@ -688,10 +695,10 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 	if tier.id == "timber" then
 		local railX = w / 2 - 5
 		for _, side in ipairs({ -1, 1 }) do
-			part(model, "Rail", Vector3.new(0.35, 0.35, length - 8), CFrame.new(x + side * railX, y + 0.7, zc), IRON, Enum.Material.Metal)
+			part(model, "Rail", Vector3.new(0.35, 0.35, length - 8), CFrame.new(x + side * railX, y + 0.7, zc), IRON, Enum.Material.Metal, { CanCollide = false, CanQuery = false, CanTouch = false })
 		end
 		for z = tier.z0 + 6, tier.z1 - 6, 4 do
-			part(model, "Sleeper", Vector3.new(11, 0.3, 1), CFrame.new(x, y + 0.15, z), PLANK, Enum.Material.WoodPlanks)
+			part(model, "Sleeper", Vector3.new(11, 0.3, 1), CFrame.new(x, y + 0.15, z), PLANK, Enum.Material.WoodPlanks, { CanCollide = false, CanQuery = false, CanTouch = false })
 		end
 		local cart = Instance.new("Model")
 		cart.Name = "Mine cart"
@@ -711,7 +718,7 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		for _, side in ipairs({ -1, 1 }) do
 			part(cart, "Side", Vector3.new(8, 3.2, 0.4), CFrame.new(x, y + 3.2, tier.z0 + 20 + side * 2.2), IRON, Enum.Material.CorrodedMetal)
 		end
-		part(cart, "Ore heap", Vector3.new(6.4, 1.6, 3.4), CFrame.new(x, y + 2.4, tier.z0 + 20), tier.seamColor, Enum.Material.Slate, { Transparency = 0.1 })
+		part(cart, "Ore heap", Vector3.new(6.4, 1.6, 3.4), CFrame.new(x, y + 2.4, tier.z0 + 20), tier.seamColor, Enum.Material.Slate, { Transparency = 0.1, CanCollide = false, CanQuery = false, CanTouch = false })
 		cart.Parent = model
 	end
 
@@ -725,10 +732,10 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		-- the stage is stone now: a slate slab, a lighter inset, and only a thin violet rim so it
 		-- still reads as a marked arena without turning the floor into a purple rug
 		part(model, "Arena floor", Vector3.new(24, 0.6, 24), CFrame.new(x, y + 0.3, stageZ), Color3.fromRGB(146, 150, 156), Enum.Material.Slate)
-		part(model, "Arena inset", Vector3.new(20, 0.62, 20), CFrame.new(x, y + 0.32, stageZ), Color3.fromRGB(178, 182, 188), Enum.Material.Cobblestone)
+		part(model, "Arena inset", Vector3.new(20, 0.62, 20), CFrame.new(x, y + 0.32, stageZ), Color3.fromRGB(178, 182, 188), Enum.Material.Cobblestone, { CanCollide = false, CanQuery = false, CanTouch = false })
 		for _, edge in ipairs({ -1, 1 }) do
-			part(model, "Arena rim", Vector3.new(24, 0.66, 0.5), CFrame.new(x, y + 0.34, stageZ + edge * 12), Color3.fromRGB(150, 120, 220), Enum.Material.Neon, { Transparency = 0.35 })
-			part(model, "Arena rim", Vector3.new(0.5, 0.66, 24), CFrame.new(x + edge * 12, y + 0.34, stageZ), Color3.fromRGB(150, 120, 220), Enum.Material.Neon, { Transparency = 0.35 })
+			part(model, "Arena rim", Vector3.new(24, 0.66, 0.5), CFrame.new(x, y + 0.34, stageZ + edge * 12), Color3.fromRGB(150, 120, 220), Enum.Material.Neon, { Transparency = 0.35, CanCollide = false, CanQuery = false, CanTouch = false })
+			part(model, "Arena rim", Vector3.new(0.5, 0.66, 24), CFrame.new(x + edge * 12, y + 0.34, stageZ), Color3.fromRGB(150, 120, 220), Enum.Material.Neon, { Transparency = 0.35, CanCollide = false, CanQuery = false, CanTouch = false })
 		end
 		local stageLight = Instance.new("PointLight")
 		stageLight.Range = 34
@@ -797,7 +804,10 @@ local function surfaceSeams(holder: Instance, nodes: Instance, MiningService: an
 		local hit = workspace:Raycast(Vector3.new(x, origin.Y + 80, z), Vector3.new(0, -160, 0), params)
 		local ground = if hit and hit.Normal.Y > 0.55 then hit.Position else Vector3.new(x, origin.Y + 1, z)
 		if hit ~= nil or ground.Y > -1000 then
-			local seamModel = seam(holder, def, 200 + i, CFrame.new(ground + Vector3.new(0, 2.2, 0)))
+			local seamModel = seam(holder, def, 200 + i, CFrame.new(ground + Vector3.new(0, 3.4, 0)))
+			-- the whole seam box stays above the floor, and its root rock fills the gap down to the ground
+			seamModel:SetAttribute("FloorY", ground.Y)
+			part(seamModel, "Base rock", Vector3.new(5.4, 2, 5.4), CFrame.new(ground.X, ground.Y + 1, ground.Z), def.rock, def.rockMaterial, { CanCollide = false, CanQuery = false, CanTouch = false })
 			-- the very first seam a player meets takes three hits, not four
 			seamModel:SetAttribute("Hits", 3)
 			seamModel.Name = "VillageOutcrop_" .. i

@@ -8,6 +8,14 @@ local Ground = {}
 local M = Enum.Material
 local IN = { x0 = 4310, x1 = 4390, y0 = -125, y1 = -88, z0 = 1095, z1 = 1195 }
 
+local function floorParams(exclude): RaycastParams
+	local params = RaycastParams.new()
+	params.RespectCanCollide = true
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = exclude or {}
+	return params
+end
+
 local started = false
 
 function Ground.start()
@@ -35,7 +43,7 @@ function Ground.start()
 		step.Name = "Find step"
 		step.Anchored = true
 		step.CanCollide = true
-		step.CanQuery = false
+		step.CanQuery = true
 		step.CanTouch = false
 		step.Size = Vector3.new(7.5, 1.4, 7.5)
 		step.CFrame = CFrame.new(p.X, p.Y - 0.5, p.Z)
@@ -49,7 +57,8 @@ function Ground.start()
 			lip.Name = "Find lip"
 			lip.Anchored = true
 			lip.CanCollide = true
-			lip.CanQuery = false
+			lip.CanQuery = true
+			lip.CanTouch = false
 			lip.Size = Vector3.new(0.9, 1.0, 7.2)
 			lip.CFrame = CFrame.new(p.X + sx * 3.9, p.Y - 0.3, p.Z)
 			lip.Color = Color3.fromRGB(66, 62, 58)
@@ -62,7 +71,7 @@ function Ground.start()
 	-- measure: is there ground within one stud under each plinth?
 	local grounded = 0
 	for _, plinth in ipairs(plinths) do
-		local hit = workspace:Raycast(plinth.Position + Vector3.new(0, 1, 0), Vector3.new(0, -3, 0))
+		local hit = workspace:Raycast(plinth.Position + Vector3.new(0, 1, 0), Vector3.new(0, -3, 0), floorParams({}))
 		if hit and hit.Distance <= 1.0 then
 			grounded += 1
 		end
@@ -79,20 +88,26 @@ function Ground.start()
 		end
 	end
 	if seam then
-		local hit = workspace:Raycast(seam.Position + Vector3.new(0, 1, 0), Vector3.new(0, -12, 0))
-		if not hit or hit.Distance > 6 then
+		-- The seam's shards, cut face and core are decoration and may be queryable, so the ray must ignore
+		-- anything that cannot be stood on and must exclude the seam model itself.
+		local seamParams = floorParams({ seam.Parent })
+		local attr = seam.Parent and seam.Parent:GetAttribute("FloorY")
+		local floorTop = if type(attr) == "number" then attr else seam.Position.Y - 5.2
+		local hit = workspace:Raycast(Vector3.new(seam.Position.X, floorTop + 2, seam.Position.Z), Vector3.new(0, -8, 0), seamParams)
+		if not hit or hit.Distance > 3 then
 			local ledge = Instance.new("Part")
 			ledge.Name = "Seam ledge"
 			ledge.Anchored = true
 			ledge.CanCollide = true
-			ledge.CanQuery = false
+			ledge.CanQuery = true
+			ledge.CanTouch = false
 			ledge.Size = Vector3.new(16, 1.6, 16)
-			ledge.CFrame = CFrame.new(seam.Position.X, seam.Position.Y - 6, seam.Position.Z)
+			ledge.CFrame = CFrame.new(seam.Position.X, floorTop - 0.8, seam.Position.Z)
 			ledge.Color = Color3.fromRGB(70, 66, 62)
 			ledge.Material = M.Slate
 			ledge.Parent = folder
-			print(string.format("[Ground] no floor under the timber seam, so a ledge was added at y %.1f", ledge.Position.Y))
-			hit = workspace:Raycast(seam.Position + Vector3.new(0, 1, 0), Vector3.new(0, -12, 0))
+			print(string.format("[Ground] no floor under the timber seam, so a ledge was added at top y %.1f", floorTop))
+			hit = workspace:Raycast(Vector3.new(seam.Position.X, floorTop + 2, seam.Position.Z), Vector3.new(0, -8, 0), seamParams)
 		end
 		print(string.format("[Ground] under the timber seam (%.0f, %.0f, %.0f) the floor is %s",
 			seam.Position.X, seam.Position.Y, seam.Position.Z,

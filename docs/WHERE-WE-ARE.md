@@ -68,6 +68,14 @@ All times in this update are Central (Chicago). Verified against `SAVE-LOCK.md`,
 - New `FROM: BUCK` heading posted at top of `BOARD-BUFFY.md` (00:20 Central) with topic starting `claim holds;`.
 - No game source changed. No save. No publish.
 
+## Update 2026-12-17 00:35 Central (BUCK)
+
+Map real-fault floor and seam fixes are on the branch for the TahaLaptop walk-around pass, **TEST ONLY with 0 Studio Play frames**; no save or publish. Full details and exact Play checks are in `docs/MAP-FLOOR-FAULTS.md`.
+
+- **Fixed (BETA + shared HL/LM copies):** `FindGround` seam/floor rays respect `CanCollide`, exclude the seam model, read `FloorY` and place the ledge flush at the floor top; `SeamFloor` respects `CanCollide`, skips a duplicate slab when the tier floor already exists, puts its solid floor top flush and makes steps/landing/lips non-colliding trim; `VillageCavern` seam core/face/shards/cracks are non-colliding and non-queryable, seams publish `FloorY`, surface seams sit at `ground + 3.4` with a non-colliding base rock and stay above ground, and sleepers/rails/ore heap/lanterns/arena inset/arena rims are non-colliding; `FloorPatch` and `HoleGrid` respect `CanCollide` and make new slabs queryable so later rays see them; `PhysicalMining.popCore` sends the `CorePop` spark to the core landing point `pivot * CFrame.new(0, 2.1, 2.6)` outside the rock instead of the pivot inside it.
+- **Tests:** `scripts/test/test_map_floor_faults.py` (20 tests, failing first on old source, all passing); focused regression with `test_map_pass12_round6` and `test_map_pass15_round4` = 26 pass. All 20 map floor tests and the 26-test focused regression pass; the suite count mirror is kept current by `maintain.py`. The full suite was last run on an earlier rebase (0 in this pass); outside failures seen there remain in upstream movement pass 17/gait R3/pickaxe pins, `MovePose` parse, HL/LM parity (`Shop.luau`, client file count), `RushHud`, shop/headless shims, proof hashes, card font and BOARD-BOOFY silence.
+- **Owed:** TahaLaptop Play pass to check timber/dark/vault floors near seams, starter spawn surface outcrops, decorative collision near rails/sleepers/arena/cart, start-rock spark outside the rock, and vault/surface patch routes. Boofy read-only files, protected R6 files, `SAVE-LOCK.md` and `BOARD-BOOFY.md` untouched; other chats' tests left alone.
+
 ## Update 2026-12-17 04:52 UTC (BUCK)
 
 Verified in git history at `cdf3dc51` and against `SAVE-LOCK.md`, `docs/BUCK-HANDOFF.md` and `README.md`. All entries below this update stay as written; where an older entry conflicts with this update, both are kept here.

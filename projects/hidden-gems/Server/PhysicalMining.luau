@@ -860,6 +860,8 @@ local function popCore(seam: Model, player: Player, tier: string)
 			forced = math.clamp(math.floor(number), 1, #Config.gradeNames)
 		end
 	end
+	-- The spark belongs at the core's landing point outside the rock, not at the seam pivot inside it.
+	local popAt = pivot * CFrame.new(0, 2.1, 2.6)
 	local core, coreRow = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, forced)
 	-- The starter core keeps only the Take prompt, so the first-minute beat says TAKE.
 	if kind == "tutorial" then
@@ -879,7 +881,7 @@ local function popCore(seam: Model, player: Player, tier: string)
 		pop = nil
 	end
 	if pop then
-		pop:FireAllClients(pivot.Position, RANK[TIER_RANK[tier] or "C"])
+		pop:FireAllClients(popAt.Position, RANK[TIER_RANK[tier] or "C"])
 	end
 	print("[Mining] core pops out for " .. player.Name .. ", cut prompt E, take prompt Q, " .. core.Name)
 end

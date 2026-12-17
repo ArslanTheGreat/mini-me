@@ -16,12 +16,12 @@ local M = {
 	wood = Enum.Material.WoodPlanks,
 }
 
-local function part(name, cf, size, colour, mat, parent)
+local function part(name, cf, size, colour, mat, parent, collide)
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
-	p.CanCollide = true
-	p.CanQuery = false
+	p.CanCollide = collide ~= false
+	p.CanQuery = collide ~= false
 	p.CanTouch = false
 	p.Size = size
 	p.CFrame = cf
@@ -29,6 +29,14 @@ local function part(name, cf, size, colour, mat, parent)
 	p.Material = mat
 	p.Parent = parent
 	return p
+end
+
+local function floorParams(exclude): RaycastParams
+	local params = RaycastParams.new()
+	params.RespectCanCollide = true
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = exclude or {}
+	return params
 end
 
 local function seamPart()
@@ -66,27 +74,35 @@ function SeamFloor.start()
 	folder.Parent = workspace
 
 	-- how wide a floor is needed: shoulders, three steps in every direction
-	local floorY = seamPos.Y - 1.0
+	local params = floorParams({ seam.Parent })
+	local attr = seam.Parent and seam.Parent:GetAttribute("FloorY")
 	-- ask BELOW the ceiling: the first ray from above hit the ceiling and put the floor 13 studs too high
-	local down = workspace:Raycast(Vector3.new(seamPos.X - 2, seamPos.Y + 2, seamPos.Z), Vector3.new(0, -30, 0))
-	if down then
-		floorY = down.Position.Y - 0.2
+	local down = workspace:Raycast(Vector3.new(seamPos.X - 2, seamPos.Y + 2, seamPos.Z), Vector3.new(0, -30, 0), params)
+	local existing = if down then down.Position.Y else nil
+	local floorTop = if type(attr) == "number" then attr elseif existing then existing else seamPos.Y
+	-- the tier floor is already there: do not stack a second colliding slab on top of it
+	if existing and math.abs(existing - floorTop) <= 1.0 then
+		print(string.format("[Seam] floor at y %.1f already under the seam; no extra slab needed", existing))
+		started = true
+		return
 	end
 	local cx, cz = seamPos.X - 2, seamPos.Z
-	part("Seam floor", CFrame.new(cx, floorY, cz), Vector3.new(26, 2, 26), P.slate, M.slate, folder)
-	part("Seam landing", CFrame.new(cx, floorY + 1.0, cz), Vector3.new(9, 0.4, 9), P.stone, M.stone, folder)
+	-- One solid floor slab, top flush with the tier floor. Everything else is non-colliding trim:
+	-- overlapping colliding steps, lips and a landing were thin ledges the player tripped on.
+	part("Seam floor", CFrame.new(cx, floorTop - 1.0, cz), Vector3.new(26, 2, 26), P.slate, M.slate, folder, true)
+	part("Seam landing", CFrame.new(cx, floorTop - 0.2, cz), Vector3.new(9, 0.4, 9), P.stone, M.stone, folder, false)
 	for i = 1, 3 do
-		part("Seam step " .. i, CFrame.new(cx + 14 - i * 3.5, floorY + i * 0.9, cz), Vector3.new(4, 0.3, 5), P.plank, M.wood, folder)
+		part("Seam step " .. i, CFrame.new(cx + 14 - i * 3.5, floorTop + i * 0.9 - 0.1, cz), Vector3.new(4, 0.3, 5), P.plank, M.wood, folder, false)
 	end
-	-- a lip so a player cannot run straight off the near edge
+	-- a lip so a player can see the near edge, without a colliding wall across the walkway
 	for _, off in ipairs({ Vector3.new(0, 0, 13.5), Vector3.new(0, 0, -13.5) }) do
-		part("Seam lip", CFrame.new(cx + off.X, floorY + 1.4, cz + off.Z), Vector3.new(26, 1.4, 1), P.stone, M.stone, folder)
+		part("Seam lip", CFrame.new(cx + off.X, floorTop + 0.7, cz + off.Z), Vector3.new(26, 1.4, 1), P.stone, M.stone, folder, false)
 	end
 
 	-- check that a player can now stand at the stand point
-	local stand = Vector3.new(seamPos.X - 5, floorY + 4, seamPos.Z)
-	local hit = workspace:Raycast(stand, Vector3.new(0, -12, 0))
-	print(string.format("[Seam] floor at y %.1f, stand point ray hits %s at %.1f", floorY, hit and hit.Instance.Name or "nothing", hit and hit.Distance or -1))
+	local stand = Vector3.new(seamPos.X - 5, floorTop + 4, seamPos.Z)
+	local hit = workspace:Raycast(stand, Vector3.new(0, -12, 0), params)
+	print(string.format("[Seam] floor at y %.1f (top), stand point ray hits %s at %.1f", floorTop, hit and hit.Instance.Name or "nothing", hit and hit.Distance or -1))
 	started = true
 end
 
