@@ -123,6 +123,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 5 round 05** - Guard zero-length shove before Unit in MineLife.hitCreature. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round05.py`. Proof: `captures/pickaxe-audit-pass5/round-05/`.
+
 - **Pass 5 round 04** - Skip dead players in MineLife.hurt. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round04.py`. Proof: `captures/pickaxe-audit-pass5/round-04/`.
 
 - **Pass 5 round 03** - Check MineLife.start nodes before the started guard. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round03.py`. Proof: `captures/pickaxe-audit-pass5/round-03/`.

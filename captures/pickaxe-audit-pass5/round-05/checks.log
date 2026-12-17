@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 05
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round05.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round05  # before fix
+F
+======================================================================
+FAIL: test_shove_guards_zero_before_unit (scripts.test.test_pickaxe_pass5_round05.PickaxePass5Round05Test.test_shove_guards_zero_before_unit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round05.py", line 18, in test_shove_guards_zero_before_unit
+    self.assertIn("local away = pivot.Position - c.base.Position", fn)
+AssertionError: 'local away = pivot.Position - c.base.Position' not found in 'local rootedUntil = tonumber(c.model:GetAttribute("HG_RootUntil")) or 0\n\tif os.clock() >= rootedUntil then\n\t\tlocal pivot = c.model:GetPivot()\n\t\tlocal away = (pivot.Position - (c.base.Position)).Unit\n\t\tif away.Magnitude < 0.1 then\n\t\t\taway = Vector3.new(0, 0, 1)\n\t\tend\n\t\tc.model:PivotTo(pivot * CFrame.new(away.X * 1.6, 0, away.Z * 1.6))\n\t\tc.base = c.model:GetPivot()\n\tend\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round05 scripts.test.test_pickaxe_pass4_round02 scripts.test.test_verdant_roots  # after fix
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+EXIT=0

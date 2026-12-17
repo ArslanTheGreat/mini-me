@@ -272,9 +272,12 @@ function hitCreature(index: number, amount: number, player: Player?, by: string)
 	local rootedUntil = tonumber(c.model:GetAttribute("HG_RootUntil")) or 0
 	if os.clock() >= rootedUntil then
 		local pivot = c.model:GetPivot()
-		local away = (pivot.Position - (c.base.Position)).Unit
+		-- Pass 5 round 5: measure before Unit so a zero-length shove cannot become NaN.
+		local away = pivot.Position - c.base.Position
 		if away.Magnitude < 0.1 then
 			away = Vector3.new(0, 0, 1)
+		else
+			away = away.Unit
 		end
 		c.model:PivotTo(pivot * CFrame.new(away.X * 1.6, 0, away.Z * 1.6))
 		c.base = c.model:GetPivot()
