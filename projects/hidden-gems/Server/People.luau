@@ -450,8 +450,11 @@ RunService.Heartbeat:Connect(function(dt)
 		end
 		if entry.humanoid and entry.waypoints and root and root.Parent then
 			if nearest and best < 4 then
-				entry.pause = 1.2
-				entry.paused = true
+				local flat = Vector3.new(nearest.X - anchor.X, 0, nearest.Z - anchor.Z).Magnitude
+				if math.abs(nearest.Y - anchor.Y) <= 3.5 and flat < 4 then
+					entry.pause = 1.2
+					entry.paused = true
+				end
 			end
 			if (entry.pause or 0) > 0 then
 				entry.pause = entry.pause - dt

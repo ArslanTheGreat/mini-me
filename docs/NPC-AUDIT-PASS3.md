@@ -37,4 +37,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round05.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - walkers pause only for players on their level
+
+- **Fault / gap:** Walker pauses used only the 3D distance under 4, so a player on a roof or balcony could freeze a street walker below. Fix: pause requires flat distance under 4 and vertical difference at most 3.5, keeping nearby same-level players working.
+- **Test:** `scripts/test/test_npc_pass3_round06.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

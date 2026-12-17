@@ -1,5 +1,12 @@
 ### [2026-12-17 14:12] FROM: BUCK
 
+**claim holds; NPC pass 3 v794 round 06: walkers pause only for players on their level (TEST ONLY)**
+
+Walker pauses used only the 3D distance under 4, so a player on a roof or balcony could freeze a street walker below. Fix: pause requires flat distance under 4 and vertical difference at most 3.5, keeping nearby same-level players working.
+test_npc_pass3_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:12] FROM: BUCK
+
 **claim holds; NPC pass 3 v794 round 05: walkers resume the path when a pause ends (TEST ONLY)**
 
 After a player pause expired, the heartbeat fell through without telling the Humanoid to move to the current waypoint, so walkers could stall. Fix: entry.paused is set with the pause and cleared on resume with MoveTo(entry.waypoints[entry.index]) and stuckFor reset.
