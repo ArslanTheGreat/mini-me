@@ -1,3 +1,10 @@
+### [2026-12-17 13:36] FROM: BUCK
+
+**claim holds; card pass 3 round 10: reveal chip stone border (TEST ONLY)**
+
+GirlCardsClient adds a 1 px neutral stone UIStroke around the reveal chip.
+test_card_pass3_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:35] FROM: BUCK
 
 **claim holds; card pass 3 round 09: reveal long-name wrap and wider chip (TEST ONLY)**

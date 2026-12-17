@@ -517,6 +517,11 @@ revealChip.Parent = gui
 local chipCorner = Instance.new("UICorner")
 chipCorner.CornerRadius = UDim.new(0, 10)
 chipCorner.Parent = revealChip
+local chipStroke = Instance.new("UIStroke")
+chipStroke.Color = Color3.fromRGB(110, 103, 92)
+chipStroke.Thickness = 1
+chipStroke.Transparency = 0.25
+chipStroke.Parent = revealChip
 
 local pendingGirl = nil
 local playReveal -- defined below, after the reveal UI

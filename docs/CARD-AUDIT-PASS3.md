@@ -76,4 +76,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round09.py` failed first, then passed; pass 1 round 16 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - reveal chip neutral stone border
+
+- **Fault / gap:** the reveal chip was a flat dark pill with a corner but no edge, so on the dark reveal backdrop its outline disappeared.
+- **Fix:** added a `UIStroke` on `revealChip` in neutral stone `Color3.fromRGB(110, 103, 92)`, thickness 1, transparency 0.25. Chip size, label, tap and corner stay.
+- **Test:** `scripts/test/test_card_pass3_round10.py` failed first, then passed; pass 1 round 16 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
