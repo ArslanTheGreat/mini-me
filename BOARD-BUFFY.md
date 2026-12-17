@@ -1,5 +1,12 @@
 ### [2026-12-17 16:43] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 05: paused walker stops bob and roll (TEST ONLY)**
+
+A paused or slow walker still used the idle walk phase, so legs, shoulders and head kept swinging and bobbing while almost stationary. Fix: animateWalk derives stride from moving and applies it to leg amp, shoulder roll and neck bob.
+test_npc_pass6_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 04: idle breathing scale by role (TEST ONLY)**
 
 Every idle person breathed with the same shoulder swing, so seated folk and walkers had identical chest motion. Fix: People.stand stores a breathScale from PersonRole and animateIdle scales the breath wave by it.

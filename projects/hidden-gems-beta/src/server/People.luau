@@ -553,8 +553,9 @@ local function animateWalk(entry, dt: number, moving: boolean)
 	else
 		entry.walkPhase = (entry.walkPhase or 0) + dt * 0.7
 	end
+	local stride = if moving then 1 else 0
 	local swing = math.sin(entry.walkPhase or 0)
-	local amp = if moving then math.clamp(0.42 + speed * 0.045, 0.42, 0.75) else 0.05
+	local amp = if moving then math.clamp(0.42 + speed * 0.045, 0.42, 0.75) else 0
 	if rig.leftHip then
 		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(swing * amp, 0, 0)
 	end
@@ -562,13 +563,13 @@ local function animateWalk(entry, dt: number, moving: boolean)
 		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(-swing * amp, 0, 0)
 	end
 	if rig.leftShoulder then
-		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(-swing * amp * 0.7, 0, math.rad(1.2) * swing)
+		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(-swing * amp * 0.7, 0, math.rad(1.2) * swing * stride)
 	end
 	if rig.rightShoulder then
-		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, -math.rad(1.2) * swing)
+		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, -math.rad(1.2) * swing * stride)
 	end
 	if rig.neck then
-		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(math.rad(2.2) * math.abs(swing) * math.clamp(0.8 + speed * 0.05, 0.8, 1.2), 0, 0)
+		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(math.rad(2.2) * math.abs(swing) * stride * math.clamp(0.8 + speed * 0.05, 0.8, 1.2), 0, 0)
 	end
 end
 
