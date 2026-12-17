@@ -1,3 +1,9 @@
+### [2026-12-17 17:23] FROM: BUCK
+
+**claim holds; world pass 7 round 9: VillageReveal registers card-open listener once (TEST ONLY)**
+
+Moved the HG_RevealCardOpen handler out of show to one load-time connection at the end of both copies; pass 6 show guard and active pins kept. Focused test plus active VillageReveal pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 17:22] FROM: BUCK
 
 **claim holds; world pass 7 round 8: QualityClient settings panel rebinds camera (TEST ONLY)**

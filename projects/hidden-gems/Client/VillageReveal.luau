@@ -247,20 +247,9 @@ local function show(text: string)
 	title.TextColor3 = Color3.fromRGB(238, 242, 250)
 	grade.Text = "Grade " .. tostring(gradeText or "I") .. " of " .. tostring(#Config.gradeNames) .. "  -  " .. string.format("tier %d of %d", tier, #Config.tierWeights)
 	grade.TextColor3 = gradeColor
-	odds.Text = string.format("1 in %.1f cores", oneIn)
-	playerGui:GetAttributeChangedSignal("HG_RevealCardOpen"):Connect(function()
-	if playerGui:GetAttribute("HG_RevealCardOpen") == true then
-		if card.Visible then
-			hide(toastToken)
-		end
-	elseif pendingText then
-		local text = pendingText
-		pendingText = nil
-		show(text)
-	end
-end)
+		odds.Text = string.format("1 in %.1f cores", oneIn)
 
-running.Text = "Cores " .. tostring(coreCount())
+	running.Text = "Cores " .. tostring(coreCount())
 	running.TextColor3 = tierColor
 	stroke.Color = tierColor
 	portraitGradient.Color = ColorSequence.new(tierColor, Color3.fromRGB(34, 38, 46))
@@ -303,4 +292,17 @@ player.AttributeChanged:Connect(function(name)
 end)
 
 running.Text = "Cores " .. tostring(coreCount())
+
+-- One listener for the card-open gate; connected once at script load, never per reveal.
+playerGui:GetAttributeChangedSignal("HG_RevealCardOpen"):Connect(function()
+	if playerGui:GetAttribute("HG_RevealCardOpen") == true then
+		if card.Visible then
+			hide(toastToken)
+		end
+	elseif pendingText then
+		local text = pendingText
+		pendingText = nil
+		show(text)
+	end
+end)
 

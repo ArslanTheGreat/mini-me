@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:23 Central - world audit pass 7 round 9 (TEST ONLY)
+
+- VillageReveal listener leak fixed (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:22 Central - world audit pass 7 round 8 (TEST ONLY)
 
 - QualityClient settings panel camera rebind landed (TEST ONLY).

@@ -63,4 +63,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round8.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - VillageReveal single card-open listener
+
+- **Fault / gap:** VillageReveal.show connected a fresh HG_RevealCardOpen listener on every reveal and never disconnected it, stacking duplicate handlers and repeated hide/show work with every drop.
+- **Fix:** Removed the listener from show and registered one script-load listener at the end of both BETA and map VillageReveal.
+- **Test:** `scripts/test/test_world_pass6_round9.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

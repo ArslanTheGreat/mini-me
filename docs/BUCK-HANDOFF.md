@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:23 Central (Thursday) (BUCK) - world audit pass 7 round 9 (TEST ONLY)
+
+- VillageReveal now connects its HG_RevealCardOpen listener once at load instead of once per show; both copies byte-identical and pass 6 pins kept.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:22 Central (Thursday) (BUCK) - world audit pass 7 round 8 (TEST ONLY)
 
 - QualityClient now rebinds its settings panel camera on CurrentCamera changes and disconnects the old ViewportSize listener; panelWidth fallback remains pinned at 1280.
