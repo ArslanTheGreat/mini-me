@@ -307,9 +307,15 @@ function ToolOwn.sync(player): string
 			if existing then
 				retiredTotal += retireExtra(player, id, nil)
 			end
+			local bag = player:FindFirstChildOfClass("Backpack")
+			-- Pass 7 round 4: a missing Backpack must skip the build, never parent a tool to the Player.
+			if not bag then
+				table.insert(lines, string.format("%s(NO_BACKPACK)", id))
+				continue
+			end
 			local fresh = Tools.build(id, tier)
 			if fresh then
-				fresh.Parent = player:FindFirstChildOfClass("Backpack") or player
+				fresh.Parent = bag
 				-- measure the mesh once it is in the world, then scale it to TARGET_STUDS
 				-- Pass 4 round 6: only the pickaxe has a Handle to measure; other tools skip the fit.
 				if id == "pickaxe" then

@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 7 ROUND 04
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass7_round04.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round04  # before fix
+F
+======================================================================
+FAIL: test_sync_requires_backpack (scripts.test.test_pickaxe_pass7_round04.PickaxePass7Round04Test.test_sync_requires_backpack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass7_round04.py", line 18, in test_sync_requires_backpack
+    self.assertIn('local bag = player:FindFirstChildOfClass("Backpack")', sync)
+AssertionError: 'local bag = player:FindFirstChildOfClass("Backpack")' not found in 'function ToolOwn.sync(player): string\n\tlocal want, order = wantedIds(player)\n\tlocal lines = {}\n\tlocal retiredTotal = 0\n\n\t\n\tfor _, id in ipairs(Tools.IDS) do\n\t\tif not want[id] then\n\t\t\tlocal existing = findOne(player, id)\n\t\t\tif existing then\n\t\t\t\tretiredTotal += retireExtra(player, id, nil)\n\t\t\tend\n\t\tend\n\tend\n\n\tfor _, id in ipairs(order) do\n\t\tlocal tier = "timber"\n\t\tif id == "pickaxe" then\n\t\t\ttier = Pickaxe.tierFor(player:GetAttribute("BETA_Pick")) or "wood"\n\t\tend\n\t\tlocal existing = findOne(player, id)\n\t\tlocal tool = nil\n\t\tlocal current = existing and existing:GetAttribute("Tier") == tier and existing.Name == toolName(id, player)\n\t\tif current and id == "pickaxe" then\n\t\t\tcurrent = pickaxeCurrent(player, id, existing)\n\t\tend\n\t\tif current then\n\t\t\ttool = existing\n\t\t\t\n\t\t\tretiredTotal += retireExtra(player, id, existing)\n\t\t\ttable.insert(lines, string.format("%s(%s)", id, tier))\n\t\telse\n\t\t\tif existing then\n\t\t\t\tretiredTotal += retireExtra(player, id, nil)\n\t\t\tend\n\t\t\tlocal fresh = Tools.build(id, tier)\n\t\t\tif fresh then\n\t\t\t\tfresh.Parent = player:FindFirstChildOfClass("Backpack") or player\n\t\t\t\t\n\t\t\t\t\n\t\t\t\tif id == "pickaxe" then\n\t\t\t\t\ttask.spawn(function()\n\t\t\t\t\t\ttask.wait(0.2)\n\t\t\t\t\t\tpcall(Pickaxe.fit, fresh)\n\t\t\t\t\tend)\n\t\t\t\tend\n\t\t\t\tretiredTotal += retireExtra(player, id, fresh)\n\t\t\t\ttable.insert(lines, string.format("%s(%s)", id, tier))\n\t\t\t\ttool = fresh\n\t\t\tend\n\t\tend\n\t\tif not tool then\n\t\t\ttable.insert(lines, string.format("%s(FAILED)", id))\n\t\telseif id == "pickaxe" then\n\t\t\tgripOnEquip(tool, player)\n\t\t\tif tool.Parent == player.Character then\n\t\t\t\tPickaxe.grip(tool, player.Character)\n\t\t\tend\n\t\tend\n\tend\n\n\tlocal summary = string.format("[ToolOwn] %s tools: %s", player.Name, (#lines > 0 and table.concat(lines, " ") or "none"))\n\tif retiredTotal > 0 then\n\t\tsummary = summary .. string.format(", %d retired", retiredTotal)\n\tend\n\tprint(summary)\n\treturn summary\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round04  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

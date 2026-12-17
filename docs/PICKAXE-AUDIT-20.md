@@ -169,6 +169,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 7 round 04** - ToolOwn.sync skips a build when the Backpack is missing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round04.py`. Proof: `captures/pickaxe-audit-pass7/round-04/`.
+
 - **Pass 7 round 03** - PickaxeHit.inRange falls back on a NaN or non-positive reach. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round03.py`. Proof: `captures/pickaxe-audit-pass7/round-03/`.
 
 - **Pass 7 round 02** - Pickaxe.tierFor rejects a NaN pick level. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round02.py`. Proof: `captures/pickaxe-audit-pass7/round-02/`.

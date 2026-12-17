@@ -1161,6 +1161,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 7 round 4: ToolOwn.sync skips a build when the Backpack is missing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-04/`; test `scripts/test/test_pickaxe_pass7_round04.py`.
 - Pass 7 round 3: PickaxeHit.inRange falls back on a NaN or non-positive reach — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-03/`; test `scripts/test/test_pickaxe_pass7_round03.py`.
 - Pass 7 round 2: Pickaxe.tierFor rejects a NaN pick level — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-02/`; test `scripts/test/test_pickaxe_pass7_round02.py`.
 - Pass 7 round 1: PickaxeLadder.row sanitizes a NaN index — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-01/`; test `scripts/test/test_pickaxe_pass7_round01.py`.
