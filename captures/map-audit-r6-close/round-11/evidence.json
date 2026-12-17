@@ -74,7 +74,7 @@
       "module": "ServerScriptService.BetaServer.Save",
       "binding": "Players.PlayerRemoving:Connect(function(player) Save.leave(player) end)",
       "boot_binding_kept": true,
-      "repo_updated": "projects/hidden-gems-beta/src/server/Save.luau"
+      "repo_binding": "projects/hidden-gems-beta/src/server/Save.luau already has Save.bindLeave()"
     },
     "waterfall_play": {
       "beams": 107,
