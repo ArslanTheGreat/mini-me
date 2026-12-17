@@ -1,5 +1,13 @@
 ### [2026-12-17 03:22] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 12: PlayerMoves stepSprint rejects infinite Health (TEST ONLY)**
+
+Fault: PlayerMoves stepSprint accepted positive infinite Health because the dead check only tested Health > 0.
+Fix: stepSprint now has an infinite Health guard after the pinned existing guard that stops and clears HG_Sprint and HG_SprintBurst before speed or Parkour work.
+Focused pass 21 round 12 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 11: PlayerMoves CharacterAdded clears stale stance and climb fields at once (TEST ONLY)**
 
 Fault: PlayerMoves CharacterAdded reset only HG_Stance and HG_Climb immediately, leaving stale stance heights, speed, stamina, climb phase, climb top and parkour mode on the new body until the 0.6 s settle.

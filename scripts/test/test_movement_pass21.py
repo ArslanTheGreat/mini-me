@@ -292,3 +292,27 @@ class MovementPass21Test(unittest.TestCase):
         self.assertEqual("ground", fresh["HG_ParkourMode"])
         self.same_map_copy("client/PlayerMoves.luau")
         self.baseline_ok()
+
+    def test_round12_playermoves_stepsprint_infinite_health(self) -> None:
+        m = code(SRC / "client" / "PlayerMoves.luau")
+        ss = self.section(m, "local function stepSprint(dt)", "local function press(on)")
+        old = 'if not hum or not hum.Parent or (type(hum.Health) == "number" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then'
+        new = 'if hum and type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then'
+        self.assertIn(old, ss)
+        self.assertIn(new, ss)
+        self.assertLess(ss.index(old), ss.index(new))
+        guard = ss[ss.index(new):]
+        self.assertIn("active = false", guard[:400])
+        self.assertIn('player:SetAttribute("HG_Sprint", false)', guard[:400])
+        self.assertIn('player:SetAttribute("HG_SprintBurst", 0)', guard[:400])
+        self.assertIn("return", guard[:400])
+        def step_allowed(health):
+            if isinstance(health, (int, float)) and (health != health or health <= 0 or abs(health) == math.inf):
+                return False
+            return True
+        self.assertFalse(step_allowed(math.inf))
+        self.assertFalse(step_allowed(float("nan")))
+        self.assertFalse(step_allowed(0))
+        self.assertTrue(step_allowed(50))
+        self.same_map_copy("client/PlayerMoves.luau")
+        self.baseline_ok()

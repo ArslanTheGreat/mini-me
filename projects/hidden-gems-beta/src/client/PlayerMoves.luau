@@ -609,6 +609,15 @@ local function stepSprint(dt)
 		player:SetAttribute("HG_SprintBurst", 0)
 		return
 	end
+	if hum and type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then
+		active = false
+		burstLeft = 0
+		lastSprint = false
+		lastBurst = 0
+		player:SetAttribute("HG_Sprint", false)
+		player:SetAttribute("HG_SprintBurst", 0)
+		return
+	end
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if root then

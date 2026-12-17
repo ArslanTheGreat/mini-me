@@ -82,3 +82,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 11 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** crouch or prone, climb a wall, then respawn; before 0.6 s the new body reads HG_Stance stand, HG_StanceHeight 0, HG_StanceSpeed 0, HG_StanceStamina 0, HG_ClimbPhase none, HG_ClimbTop 0 and HG_ParkourMode ground.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 12 - PlayerMoves stepSprint infinite Health guard (fix)
+**Roasted:** stepSprint's first guard rejected zero, negative and NaN Health but accepted positive infinite Health, because the check only asked whether Health > 0. A body with infinite Health kept sprint state, speed writes and stamina calls active instead of stopping and clearing HG_Sprint and HG_SprintBurst.
+**Fixed:** A new guard right after the pinned existing guard stops stepSprint when Health is a number with infinite magnitude, clearing active, burstLeft, lastSprint, lastBurst, HG_Sprint and HG_SprintBurst and returning before any move, speed or stamina work.
+**Verified:** TEST ONLY. Round 12 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** force Health to inf via probe while idle, sprinting or crouched; HG_Sprint and HG_SprintBurst clear, WalkSpeed is no longer driven and no NaN or infinite attribute appears.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
