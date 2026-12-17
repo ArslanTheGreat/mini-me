@@ -1,3 +1,0 @@
-release
-2026-12-17 22:09 UTC
-Round 12 on Lost Meridian (86033568702773): saved through save_place (retry answered NotNeeded; ACK lost in an MCP timeout; Edit PlaceVersion readback stays stale at 120). Play stopped and the lock is free.
