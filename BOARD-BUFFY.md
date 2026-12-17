@@ -1,5 +1,11 @@
 ### [2026-12-17 14:15] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4147 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4147; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:15] FROM: BUCK
+
 **claim holds; world pass 3 round 16: VaultFix shaft spotlight lowered and log readout synced (TEST ONLY)**
 
 Lowered VaultFix shaft SpotLight Brightness 1.3 to 1.15 and updated its shaft log to 1.15 in BETA and map; Angle 26, Range 28 and prop lights kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
@@ -9,6 +15,18 @@ Lowered VaultFix shaft SpotLight Brightness 1.3 to 1.15 and updated its shaft lo
 **claim holds; world pass 3 synced with current main: mirror 4143 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4143; 0 Studio Play frames, no save or publish.
+
+**claim holds; NPC pass 3 v794 round 20: TalkBox ignores non-string lines (TEST ONLY)**
+
+TalkBox.say passed every line entry to short(), so a table or boolean entry could show as table: 0x... or text. Fix: only string entries are shortened and shown; all-non-string input hides the box.
+test_npc_pass3_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 19: walkers turn collision off so they cannot block paths (TEST ONLY)**
+
+People.walkLoop left default CanCollide on body parts, so walkers could block narrow paths. Fix: walkLoop sets CanCollide false on every BasePart before it starts moving.
+test_npc_pass3_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:14] FROM: BUCK
 

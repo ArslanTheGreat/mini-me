@@ -1394,3 +1394,6 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 3 v794 | 17 | Fault: A second or wrong-class QuestPrompt child could remain beside the valid prompt. Fix: attach snapshots children, keeps the first valid ProximityPrompt named QuestPrompt, and destroys wrong-class or extra duplicates. | pending | TEST ONLY |
 | npc pass 3 v794 | 18 | Fault: Quest prompts always kept ActionText Accept quest even after the player accepted the active starter step. Fix: setPrompts tracks whether an offer is open and uses Quest active when the starter step is already active, else Accept quest. | pending | TEST ONLY |
 | world pass 3 | 16 | Fault: VaultFix shaft spotlight ran Brightness 1.3 with stale log readout. Fix: lowered sl.Brightness to 1.15 and synced log in BETA and map. | pending | TEST ONLY |
+
+| npc pass 3 v794 | 19 | Fault: People.walkLoop left default CanCollide on body parts, so walkers could block narrow paths. Fix: walkLoop sets CanCollide false on every BasePart before it starts moving. | pending | TEST ONLY |
+| npc pass 3 v794 | 20 | Fault: TalkBox.say passed every line entry to short(), so a table or boolean entry could show as table: 0x... or text. Fix: only string entries are shortened and shown; all-non-string input hides the box. | pending | TEST ONLY |

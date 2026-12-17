@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:15 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4147 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 14:15 Central (Thursday) (BUCK) - world audit pass 2 round 16 (TEST ONLY)
 
 - **Round 16:** VaultFix shaft `sl.Brightness` in BETA and map is 1.15 (was 1.3) and the shaft log prints 1.15; Angle 26/Range 28 and prop lights kept; test_world_pass3_round16 failed first then 2 OK.
