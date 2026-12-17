@@ -4,7 +4,8 @@ Source: `docs/GIRLS-LIVE-READ-RAW.md`, the raw read-only Studio scan of the LIVE
 `102583151469622` (universe `10783977372`, place version 755), read on 16 Dec 2026. The scan
 made no save, no publish and no edits. This file is repo/doc only; it is not game data.
 
-Compared with `projects/hidden-gems-beta/src/shared/Roster.luau` (43 girls) and
+Compared at scan time with `projects/hidden-gems-beta/src/shared/Roster.luau` (43 girls then;
+repo `Roster.luau` now has 50 rows with the 7 `notyet` girls and `.mining`) and
 `projects/hidden-gems-beta/src/shared/CardArtIds.luau` (22 art ids). All facts below are copied
 from the raw read and those two repo files. Anything the raw read does not give is marked
 "not in read". Nothing is invented.

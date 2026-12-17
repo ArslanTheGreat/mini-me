@@ -6,7 +6,7 @@ Added 2026-12-17 by Buffy (repo-side note for the next model).
 
 - Audit target: the LIVE BETA place, universe `10783977372`, place `102583151469622`, place version 755, 239 scripts.
 - Method: read-only scan in Roblox Studio on the owner's laptop. No save, no publish, no edits to the place.
-- Raw audit file: `girls-live-read.md` on the owner's laptop workspace. This file is NOT in the repo.
+- Raw audit file: `docs/GIRLS-LIVE-READ-RAW.md`, the raw scan with a two-line header. The owner's local file `girls-live-read.md` was checked 2026-12-17: after line endings and the two-line header, it matches the repo copy exactly.
 - Repo side read for comparison: `projects/hidden-gems-beta/src/shared/Roster.luau` (43 girls).
 - The findings below are copied from the audit report. They were not re-run against the live place from this repo.
 
@@ -40,7 +40,8 @@ Live-only active scripts that are not in the repo:
 
 - Also 62 live-only active scripts in total.
 - 33 retired scripts in `ServerStorage.HG_Retired`.
-- Repo references to some of these names exist in `projects/hidden-gems-beta/src/shared/Config.luau` (comments) and `SAVE-LOCK.md` (GemkinPools), but no script with those names is in the repo.
+- Repo references to some of these names exist in `projects/hidden-gems-beta/src/shared/Config.luau` (comments) and `SAVE-LOCK.md` (GemkinPools), but no script with those names is in the repo at the time of the audit.
+- Since the audit, `GemkinPools`, `GemkinGuidebook`, `GemkinPanel` and `GuidePanel` are in repo `projects/hidden-gems-beta/src` (commits `45d6f17a` and `b47da5f1`). The other 6 named here (`GemkinMining`, `GemkinMine`, `GemGrowth`, `OreRevamp`, `Guide`, `Party`) are still live-only.
 
 ### Live wiring bug
 
@@ -80,12 +81,12 @@ Live-only active scripts that are not in the repo:
 | --- | --- | --- |
 | Boofy authorship of the live abilities and live-only rows | unknown from the live place (one mention only, a `PlayerMoves` line 709 comment) | Ask Boofy / the owner, or find the original authoring source |
 | Live wiring bug: live `Roster` has no `.mining` field, so `GemkinMine` sees zero girls | confirmed bug; repo fix landed 2026-12-17 (TEST ONLY) | Studio read-back and one Play check on the live place |
-| Laptop raw file `girls-live-read.md` | not in repo | Copy it into the repo from the owner's laptop |
-| Live first ability names for pippa, anwe, lyn, letty | unknown (only "different" is recorded) | Read them from the laptop raw file or a live scan |
+| Laptop raw file `girls-live-read.md` | resolved 2026-12-17: in repo as `docs/GIRLS-LIVE-READ-RAW.md`; the local copy matches after its two-line header | nothing |
+| Live first ability names for pippa, anwe, lyn, letty | resolved 2026-12-17 from the raw file section 1.3: Spark Chorus, Bark Wrap, Low Cradle, Hearth Bloom | nothing |
 | The 62 live-only active scripts and 33 retired `HG_Retired` scripts (only 10 active names listed above) | names of the other live-only scripts unknown | Read the full list from the laptop raw file |
 | Whether the 7 live-only girls and the 4 ability-name differences should move into repo `Roster.luau` | not decided | Owner decision; no code changed here |
 | Whether the 4 repo features missing live (`GirlGear`, `UltimateBar` hold, `UltimateCinema` playToken, `DeepWell` cooldown/refund) should be ported to the live place | not decided | Build/Studio side; no code changed here |
-| Live state of the Hollow Lanterns map girls beyond the 3 ids in `GemkinPools` | unknown | Read from the laptop raw file or a live scan |
+| Live state of the Hollow Lanterns map girls beyond the 3 ids in `GemkinPools` | raw file gives the 3 rows: `tamwick` (LanternGrotto, floors 1/2, tier 2, share 0.18), `nessagill` (ColonnadeHall, floor 2, tier 2, share 0.18), `orieltallow` (Shrine, floor 2, tier 3, share 0.18); live state beyond that is unknown | live scan if the HollowLanterns map runs |
 
 ## Not changed by this note
 
@@ -117,4 +118,13 @@ now holds the 50 live mining rows (43 Roster ids plus the 7 `notyet` girls) and 
 the live mining-table name), so the canonical name call stays open. `scripts/test/test_live_mining_wiring.py`
 fails on the old Roster (0 girls with `.mining`) and passes on the fix. No live place edit, save,
 publish or Studio Play happened here; live Studio read-back and one Play check are still needed.
+
+## Raw file check - 2026-12-17
+
+The owner placed the local raw file `girls-live-read.md` in the workspace root. Checked against
+`docs/GIRLS-LIVE-READ-RAW.md`: identical after CRLF/LF normalisation except the two-line
+"Raw read-only Studio scan output..." header in the repo copy. Every number in the audit
+summary, `docs/GIRLS-MINING-TABLE.md` and `docs/GIRLS-ABILITY-NAME-DIFFS.md` matches the raw
+file, and the raw file adds no girl or ability beyond the 50 girls and 100 abilities already
+recorded. The workspace copy is left in place and is not tracked by git.
 

@@ -1,3 +1,9 @@
+### [2026-12-17 10:32] FROM: BUFFY
+
+**claim holds: owner local raw file `girls-live-read.md` checked against `docs/GIRLS-LIVE-READ-RAW.md` - identical after CRLF/LF and the two-line header; stale "raw file not in repo" and "scripts not in repo" notes corrected in `docs/GIRLS-LIVE-AUDIT.md`, `docs/GEMKINS.md`, `docs/LIVE-MINING-WIRING-PLAN.md`, `docs/GEMKIN-ORIGINS.md`, `docs/GIRLS-MINING-TABLE.md`; no game code, no Studio, no save, no publish**
+
+The local file adds no girl, ability or number beyond the 50 girls and 100 abilities already in the v755 audit summary. Updates: `GemkinPools`, `GemkinGuidebook`, `GemkinPanel`, `GuidePanel` are in repo now (`45d6f17a`, `b47da5f1`); `GemkinMining`, `GemkinMine`, `GemGrowth`, `OreRevamp`, `Guide`, `Party` remain live-only. Resolved unknowns: raw file in repo, 4 first-ability names (Spark Chorus, Bark Wrap, Low Cradle, Hearth Bloom), 3 Hollow Lanterns map rows (tamwick, nessagill, orieltallow). Still unknown: full 62 live-only script list, live state after v757, authorship, owner call on canonical names.
+
 ### [2026-12-17 03:50] FROM: BUCK
 
 **claim holds; light audit pass 2 closed on the repo side: 20 fresh rounds on whites and lights, each test failing first then fixed and passing, BETA + map copies synced, proof in docs/LIGHT-AUDIT-PASS2.md, all TEST ONLY (0 Play frames; Studio busy)**

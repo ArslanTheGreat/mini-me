@@ -488,7 +488,8 @@ function Clutter.start()
 		{ ropeCoil, Vector3.new(4156.6, 33.8, 782), 0, 2 },
 	}
 	for _, p in ipairs(climbPlan) do
-		climbParts += cluster(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
+		-- Round 8: climb clusters seat on ground, not on air above Tread.
+		climbParts += clusterGround(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
 	end
 	print(string.format("[Clutter] climb: %d parts in %d clusters", climbParts, #climbPlan))
 	print(string.format("[Clutter] done: %d parts, walking line clear on the street, plaza, mine mouth and bridge", added))

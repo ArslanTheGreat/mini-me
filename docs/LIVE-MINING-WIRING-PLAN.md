@@ -51,8 +51,7 @@ place was not edited: live Studio read-back and one Play check are still needed.
 
 ## Live scripts involved (as far as the audit shows)
 
-All 10 named scripts are live-only and are NOT in repo `projects/hidden-gems-beta/src`.
-"Unknown" means the audit does not say.
+At the time of the audit, all 10 named scripts were live-only and were NOT in repo `projects/hidden-gems-beta/src`. Since then `GemkinPools`, `GemkinGuidebook`, `GemkinPanel` and `GuidePanel` are in repo (`45d6f17a`, `b47da5f1`); `GemkinMining`, `GemkinMine`, `GemGrowth`, `OreRevamp`, `Guide` and `Party` are still live-only. "Unknown" means the audit does not say.
 
 | live script (live path) | audit says it does | unknown |
 | --- | --- | --- |
@@ -192,11 +191,10 @@ unless the owner asks for both at once.
 - Live state of the 3 Hollow Lanterns map girls beyond the 3 ids in `GemkinPools`.
 - Who wrote the live 100 abilities and live-only girl rows (only Boofy mention is a comment
   at live `PlayerMoves` line 709; authorship unconfirmed).
-- Whether the live-only rows and 4 ability-name differences should move into repo
-  `Roster.luau` (owner decision).
+- Whether the canonical first-ability names for `pippa`, `anwe`, `lyn` and `letty` move one way or the other (owner decision; the rows themselves are now in repo `Roster.luau`).
 - Whether the 4 repo features missing live (`GirlGear` persistence, `UltimateBar` 3 s hold,
   `UltimateCinema` playToken, `DeepWell` cooldown/refund) should be ported (owner decision).
-- Laptop raw file `girls-live-read.md` is not in the repo.
+- Laptop raw file `girls-live-read.md` is in the repo as `docs/GIRLS-LIVE-READ-RAW.md`; the local copy matches it after the two-line header (checked 2026-12-17).
 
 ## Not changed by this plan
 

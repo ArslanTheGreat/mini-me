@@ -15,7 +15,7 @@ An earlier owner note said the floor 2 page cost 150 Shards; repo `Config` says 
 
 ## 2. Where the rows live
 
-- Repo: `Shared/GemkinPools` is named in `Config.luau` comments but the module is NOT in repo `src`. The live-only scripts are `GemkinPools`, `OreRevamp`, `GemkinGuidebook`, `GemkinMine`.
+- Repo: `projects/hidden-gems-beta/src/shared/GemkinPools.luau` and `GemkinGuidebook.luau` are in repo src now. Still live-only: `GemkinMining`, `GemkinMine`, `GemGrowth`, `OreRevamp`, `Guide`, `Party`.
 - Live state (dump `GEMKIN-ROSTER-DUMP-2026-12-16.txt`, Edit window, saved v689 note): live `GemkinPools` has 12 rows and requires live `Shared.Roster`, which has no `.mining` field, so its rows resolve to 0 girls at runtime. This is an open wiring bug.
 - The 22-row table below is the last written table, copied from the owner planning file `ORE-AND-DROP-MECHANICS.md` section 4 (read from live v457 plus then-unsaved edits). It is NOT a verified saved-v757 read. Re-read live `GemkinPools` before any code or save change.
 
@@ -63,6 +63,6 @@ Guidebook word by share of row: 30% or more common, 10% or more uncommon, 3% or 
 ## 4. Checks and open items
 
 - Planning-file checks (not re-run in repo): all 50 girls reachable; tier 1-2 on floor 0 and deeper; tier 3 on floor 1 and deeper; tier 4-5 on floor 2 only; all 72 nodes match a row; Mica on floors 0 and 1 only.
-- Open: live `GemkinPools` has 12 rows, not 22; live `Shared.Roster` has no mining fields so pools resolve to 0 girls; the 7 `notyet` girls (`roselle`, `isolde`, `nellmoon`, `sakura`, `oren`, `vireo`, `halo`) appear in some rows above but have no pool rows in the v689 dump; `OreRevamp` pool shape is not in repo.
+- Open: live `GemkinPools` has 12 rows, not 22; live `Shared.Roster` has no mining fields so pools resolve to 0 girls (repo `Roster.luau` now carries `.mining`, live place not edited); the 7 `notyet` girls (`roselle`, `isolde`, `nellmoon`, `sakura`, `oren`, `vireo`, `halo`) appear in some rows above but have no pool rows in the v689 dump; `OreRevamp` pool shape is not in repo.
 
 Related: `docs/GEMKINS.md`, `docs/GIRLS-LIVE-AUDIT.md`.

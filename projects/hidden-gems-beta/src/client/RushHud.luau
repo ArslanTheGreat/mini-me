@@ -176,8 +176,7 @@ end
 local function drawLine()
 	local left = player:GetAttribute("Rush_Left")
 	local name = player:GetAttribute("Rush_Name")
-	local finite = type(left) == "number" and left == left and left ~= math.huge and left ~= -math.huge
-	local secs = if finite then math.max(0, math.floor(left)) else 0
+	local secs = if type(left) == "number" then math.max(0, math.floor(left)) else 0
 	local text = if type(name) == "string"
 		then string.format("%s   -   %d s left   -   triple Shards", name, secs)
 		else ""
@@ -194,12 +193,7 @@ end
 
 local function refresh()
 	local nowOpen = player:GetAttribute("Rush_Open") == true
-	if nowOpen ~= open then
-		open = nowOpen
-		if open then
-			drawLine()
-		end
-	end
+	open = nowOpen
 	local edge = playerGui:GetAttribute("EdgeMenu")
 	local blocked = guideOpen() or (type(edge) == "string" and edge ~= "")
 	local showLine = open and not blocked

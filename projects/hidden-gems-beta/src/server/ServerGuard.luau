@@ -89,7 +89,6 @@ function Guard.fixSpawns()
 		local params = RaycastParams.new()
 		params.FilterType = Enum.RaycastFilterType.Exclude
 		params.FilterDescendantsInstances = { good }
-		params.RespectCanCollide = true
 		local hit = workspace:Raycast(good.Position + Vector3.new(0, 12, 0), Vector3.new(0, -60, 0), params)
 		if hit then
 			local floorY = hit.Position.Y
@@ -122,9 +121,8 @@ function Guard.fixSpawns()
 			plate.Size = Vector3.new(math.max(12, good.Size.X), 1, math.max(12, good.Size.Z))
 			plate.Anchored = true
 			plate.CanCollide = true
-			plate.CanQuery = true
-			plate.CanTouch = false
 			plate.Transparency = 1
+			plate.CastShadow = false
 			plate.Parent = workspace
 		end
 		plate.CFrame = CFrame.new(good.Position.X, floorY - 0.5, good.Position.Z)
@@ -144,6 +142,7 @@ function Guard.fixSpawns()
 			pad.Anchored = true
 			pad.CanCollide = true
 			pad.Transparency = 1
+			pad.CastShadow = false
 			pad.Parent = workspace
 		end
 		pad.CFrame = CFrame.new(TEST_AT.X, TEST_TOP - 0.5, TEST_AT.Z)
@@ -155,6 +154,7 @@ function Guard.fixSpawns()
 			slab.Anchored = true
 			slab.CanCollide = true
 			slab.Transparency = 0.35
+			slab.CastShadow = false
 			slab.Parent = workspace
 		end
 		-- bottom of the slab 3.2 above the pad top: centre is 0.25 higher than that bottom
@@ -221,6 +221,7 @@ function Guard.fixSpawns()
 			end
 			local root = part("HumanoidRootPart", Vector3.new(2, 2, 1), CFrame.new(0, 0, 0))
 			root.Transparency = 1
+			root.CastShadow = false
 			local torso = part("Torso", Vector3.new(2, 2, 1), CFrame.new(0, 0, 0))
 			local head = part("Head", Vector3.new(2, 1, 1), CFrame.new(0, 1.5, 0))
 			local armL = part("Left Arm", Vector3.new(1, 2, 1), CFrame.new(-1.5, 0, 0))
@@ -325,6 +326,11 @@ local function fixRig(char)
 	end
 	if h.Health <= 0 then
 		h.Health = h.MaxHealth
+	end
+	for _, part in ipairs(char:GetDescendants()) do
+		if part:IsA("BasePart") and part.Transparency > 0.05 then
+			part.CastShadow = false
+		end
 	end
 	if hadNeck then
 		log(string.format("%s: RequiresNeck off, hp %.0f of %.0f", char.Name, h.Health, h.MaxHealth))
