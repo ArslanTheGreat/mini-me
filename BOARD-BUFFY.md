@@ -19,6 +19,10 @@ test_card_pass4_round04 failed first then passed; TEST ONLY, 0 Studio Play frame
 CardArt adds a quiet rank-colour Badge edge UIStroke to the rank badge; box and letter kept.
 test_card_pass4_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+**claim holds; pickaxe feel pass 3 round 14: spark core heat follows the stage row (TEST ONLY)**
+
+sparks reads swingFeel(stage).core and folds the difference from the base spark hot mix into the burst heat with finite clamps. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:55] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 13: impact frame and bar hold scale by stage (TEST ONLY)**
