@@ -45,3 +45,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px dark stone Detail rule under the detail header at DETAIL_HEADER_H - 1
 - **Test:** `scripts/test/test_card_pass11_round06.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient adds a Detail rule inside the card detail panel under the header title. TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - detail panel foot line
+
+- **Fault / gap:** the card detail panel had no lower inner line, so the scrolling page edge touched the rim with no depth
+- **Fix:** add a 1 px dark Detail foot line inside the detail panel near its bottom edge
+- **Test:** `scripts/test/test_card_pass11_round07.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a Detail foot line inside the card detail panel before the close button. TEST ONLY, 0 Studio Play frames.

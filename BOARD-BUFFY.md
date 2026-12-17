@@ -1,5 +1,12 @@
 ### [2026-12-17 17:03] FROM: BUCK
 
+**claim holds; card look pass 11 round 07: detail panel foot line (TEST ONLY)**
+
+GirlCardsClient adds a Detail foot line inside the card detail panel before the close button.
+test_card_pass11_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:03] FROM: BUCK
+
 **claim holds; card look pass 11 round 06: detail header rule (TEST ONLY)**
 
 GirlCardsClient adds a Detail rule inside the card detail panel under the header title.
