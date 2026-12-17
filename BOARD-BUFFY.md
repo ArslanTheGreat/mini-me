@@ -13585,5 +13585,5 @@ Pickaxe feel pass 7 round 20/20: Pass 7 close-out. Set FEEL_PASS 7 in PickaxeCar
 <!-- pickaxe-feel-pass7:end -->
 
 <!-- pickaxe-feel-pass8:start -->
-Pickaxe feel pass 8 round 07/20: Air walk cut. Add AIR_WALK_CUT 0.5 and subtract walkWave * walkBob * pace * air * airWalkCut * carryWeight from lift after the carry weight fold. Focused test test_pickaxe_feel_pass8_round07.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 8 round 08/20: Landing strafe sway. Add LAND_STRAFE_SWAY 0.012 and add land * strafe * landStrafeSway * carryWeight to side after the landing head dip. Focused test test_pickaxe_feel_pass8_round08.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass8:end -->

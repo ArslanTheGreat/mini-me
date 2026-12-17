@@ -52,3 +52,10 @@
 - Fix: Add AIR_WALK_CUT 0.5 and subtract walkWave * walkBob * pace * air * airWalkCut * carryWeight from lift after the carry weight fold.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round07.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 08: Landing strafe sway
+
+- Fault: Landing while strafing had no side kick, so a side landing read as flat as a forward one.
+- Fix: Add LAND_STRAFE_SWAY 0.012 and add land * strafe * landStrafeSway * carryWeight to side after the landing head dip.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round08.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
