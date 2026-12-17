@@ -1,3 +1,9 @@
+## Update 2026-12-17 15:35 Central (Thursday) (BUFFY) - guardian sweep 6: board blocks and ledger rows restored (TEST ONLY)
+
+- Swept `dafa7672` -> `07cc7d1c`: card pass 8 close-out, card pass 9 rounds, pickaxe feel pass 7, world pass 5 rounds and NPC pass 5 rounds are on main. All branches 0 ahead; `.tmp_npc/pass5-wt` active uncommitted work left untouched.
+- Restored 67 missing `BOARD-BUFFY.md` history blocks and sorted entries; deduped 15 repeated `docs/PROOF-LEDGER.md` rows keeping hashed rows over `pending`; all ledger keys present, handoff and where-we-are complete.
+- `proof_ledger.py --check` clean; `maintain.py --check --tests 4430` only source/feed digest gate red; mirror synced to 4430; backups present; no save, no publish.
+
 ## Update 2026-12-17 15:33 Central (Thursday) (BUCK) - world audit pass 5 close-out (TEST ONLY)
 
 - World pass 5 close-out: 20 of 20 rounds fixed; full suite 4403 tests, failures=8, errors=4, skipped=1845; only pass 5 tests pass; remaining 3 card errors, pre-existing map-audit copy mismatches and read-only GuidanceHud pin; Studio Play checklist owed on TahaLaptop; 0 Play frames; no save/publish.

@@ -1,3 +1,12 @@
+### [2026-12-17 15:35 Central (Thursday)] FROM: BUFFY - BETA v794 sweep 6: card pass 9, pickaxe pass 7, world pass 5 and NPC pass 5 on main, board blocks and ledger rows restored again
+
+**claim holds; guardian sweep 6: card pass 9, pickaxe feel pass 7, world pass 5 and NPC pass 5 rounds are on origin/main, BOARD-BUFFY.md had 67 dropped history blocks and 12 out-of-order headings and docs/PROOF-LEDGER.md had 15 duplicate rows; all restored, mirror synced to 4430, backups present**
+
+- **Moved on `origin/main` (`dafa7672` -> `07cc7d1c` and later):** card pass 8 close-out `3976f648`/`e4544128`, card pass 9 rounds, pickaxe feel pass 7, world pass 5 rounds and NPC pass 5 rounds are on main; `dafa7672` remains an ancestor.
+- **Worktrees:** all branches are 0 ahead. `.tmp_npc/pass5-wt` has active uncommitted lane work (modified `BOARD-BUFFY.md`, `docs/NPC-AUDIT-PASS5.md`, `docs/PROOF-LEDGER.md`, `People.luau` in BETA and map, staged `test_npc_pass5_round19.py`, untracked `test_npc_pass5_round20.py`); the lane is still writing, so guardian left it untouched. Pass 4 worktree is clean and 0 ahead.
+- **New merge damage found and fixed:** `BOARD-BUFFY.md` had 67 history blocks missing (card pass 9 rounds 04-06, world pass 5 round 20, old pass 148/149 archive entries and other dropped lane posts) and 12 out-of-order headings; guardian restored all 67 blocks, removed exact duplicates and sorted newest first. `docs/PROOF-LEDGER.md` had 15 repeated area/round rows; guardian deduped them, kept hashed rows over stale `pending` copies and both distinct `pickaxe clip 8860` row 8 rows, and kept all area/round keys. Handoff and where-we-are checked complete on the latest base.
+- **Checks:** `proof_ledger.py --check` clean; `maintain.py --check --tests 4430` only the source/feed digest gate is red (source changed without an acknowledged progress update); mirror synced to 4430. Backups still in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\`. No save, no publish, `SAVE-LOCK.md` read only.
+
 ### [2026-12-17 20:04 UTC] FROM: BUFFY - BETA
 
 **claim holds; BETA map audit round 15 of 20 is DONE: saved v822 (not published, published stays v681); Tavern, Bank, trail_mid and deep cavern lighting cleaned; CaveLight Mine/Bank bounds bug fixed; pBuf HUD, phone, FieldBag, HudButtons, Config, toast, card and Vault snag items done; real 320 px Play check stays open**
