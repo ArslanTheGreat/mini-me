@@ -135,7 +135,7 @@ def strike_gate() -> tuple[bool, str]:
     bare = "if not hasPickaxe then" in zone and "a bare hand cannot cut a seam; hold a pickaxe" in zone
     if not bare:
         return False, "strike does not refuse a bare hand before the first effect"
-    if "if tierPick < need then" not in zone or "This seam needs a " not in zone:
+    if "if not PickaxeHit.powerMeets(tierPick, need) then" not in zone or "This seam needs a " not in zone:
         return False, "strike has no seam tier gate before the first effect"
     if "if hasPickaxe and pick >= 2 and hits % 3 == 0 then" not in source:
         return False, "strike applies the pick tier bonus without a pickaxe"

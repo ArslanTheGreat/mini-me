@@ -1,0 +1,64 @@
+--!nonstrict
+-- ReplicatedStorage/Shared/PickaxeHit
+-- The Forge-style stat-driven hit (pass 336, TEST ONLY).
+--
+-- The swing pose is visual only. A swing that reaches its contact frame lands one hit when the
+-- player is in range and the pickaxe power meets the seam or ore requirement. The pick head
+-- position does not take part in the check: the locked R6 pose cannot bring the head to the
+-- clip 8860 row 7 point, and the hit does not need it to (docs/PICKAXE-CONTACT-STUDY.md).
+--
+-- The numbers here are the ones the code already used:
+--   timing  - the locked clip: 30 fps, 20 frames, contact frame 7 = 7/30 s, one hit per click
+--   reach   - 13 studs, the same value as the tool Reach attribute and the client fallback
+--   arc     - facing dot over 0.1, the same forward arc nearestSeam already tested
+--   power   - the pick level (BETA_Pick / tool Tier through PickaxeLadder) against the seam's
+--             `Pick` attribute (default 1). No new stat, no balance number changed.
+
+local PickaxeClip = require(script.Parent:WaitForChild("PickaxeClip"))
+
+local PickaxeHit = {}
+
+PickaxeHit.FPS = PickaxeClip.FPS
+PickaxeHit.FRAMES = PickaxeClip.LENGTH_FRAMES
+PickaxeHit.CONTACT_FRAME = PickaxeClip.CONTACT_FRAME
+PickaxeHit.CONTACT_TIME = PickaxeClip.CONTACT_TIME
+PickaxeHit.REACH = 13
+PickaxeHit.FACING_MIN = 0.1
+
+-- A pick level or requirement as a whole number, never under 1. The same clamp the strike used.
+function PickaxeHit.powerOf(value: any): number
+	local n = tonumber(value)
+	if not n or n < 1 then
+		return 1
+	end
+	return math.floor(n)
+end
+
+-- In range: the target is within reach and in front of the swing arc.
+function PickaxeHit.inRange(distance: any, facing: any, reach: any?): boolean
+	local maxReach = tonumber(reach) or PickaxeHit.REACH
+	local d = tonumber(distance)
+	local f = tonumber(facing)
+	if not d or not f then
+		return false
+	end
+	return d <= maxReach and f > PickaxeHit.FACING_MIN
+end
+
+-- Power: the pick level meets the seam or ore requirement.
+function PickaxeHit.powerMeets(power: any, required: any): boolean
+	return PickaxeHit.powerOf(power) >= PickaxeHit.powerOf(required)
+end
+
+-- The whole hit rule in one call: (ok, reason) where reason is "hit", "range" or "power".
+function PickaxeHit.canHit(power: any, required: any, distance: any, facing: any, reach: any?): (boolean, string)
+	if not PickaxeHit.inRange(distance, facing, reach) then
+		return false, "range"
+	end
+	if not PickaxeHit.powerMeets(power, required) then
+		return false, "power"
+	end
+	return true, "hit"
+end
+
+return PickaxeHit

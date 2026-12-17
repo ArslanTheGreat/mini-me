@@ -568,3 +568,41 @@ proof. Still TEST ONLY.
   now passes on origin/main. Focused `test_pickaxe_pose_8860` and `test_pickaxe_pass333_audit`:
   8 tests pass.
 
+## Pass 336: owner decision - Forge-style stat-driven hit (TEST ONLY)
+
+The owner's decision on the pass 334 trade-off: "copy how the forge does the swing if your having
+problems with it". In The Forge the swing is visual only and the hit is stat-driven (see
+`docs/FORGE-PICKAXE-RESEARCH.md`): one hit per swing when the pickaxe power meets the rock
+requirement, one hit per click, and the pick head does not have to physically touch the rock.
+
+**What was already true in the repo.** Inspected `PhysicalMining.strike`, `MineLifeClient`,
+`PickaxeSwing` and `PickaxeClip`: the server hit never read the pick head's world position. It
+used the player root to nearest seam point distance (REACH 13), a forward arc `facing > 0.1`, and
+the existing power gate: player pick level (equipped Tool `Tier` through `PickaxeLadder`, else
+`BETA_Pick`) against the seam/ore `Pick` attribute (default 1). The client sent the swing remote
+once from the contact callback at frame 7 (7/30 s), and `PickaxeClip`'s pattern state machine
+allows one hit per click. No close standoff or pick-head contact check existed to remove.
+
+**What changed (smallest honest change).**
+- New pure shared module `src/shared/PickaxeHit.luau` owns the stat-driven gate:
+  `PickaxeHit.inRange(distance, facing, reach)` (same 13-stud reach and facing > 0.1 arc),
+  `PickaxeHit.powerMeets(power, required)` (same pick level vs `Pick` requirement, min 1) and
+  `PickaxeHit.canHit(...)`; timing constants come from `PickaxeClip` (30 fps, 20 frames,
+  contact frame 7 = 7/30 s).
+- `PhysicalMining.strike` / `nearestSeam` call `PickaxeHit.inRange` and `PickaxeHit.powerMeets`
+  instead of the inline copies; `REACH` is `PickaxeHit.REACH` (still 13). No new stat, no balance
+  number changed, refusal text unchanged.
+- Locked values untouched: shoulder pitch +60 / -30 / -30, contact roll -40, grip 0 out / 45
+  forward, twist +30, 20 frames at 30 fps, contact frame 7, one hit per click. No BlockyBody
+  change, no new joints, no pose value relaxed.
+- `scripts/test/test_pickaxe_forge_hit.py` runs the real `PickaxeHit` and `PickaxeClip` in
+  Luau: hit lands with enough power, refused without it, out of range / behind the arc refused,
+  13 studs accepted and 13.01 refused, pattern one hit per click, contact frame 7 at 7/30 s,
+  locked pose values. `test_bare_hands.py`'s headless `PhysicalMining.strike` spec now also
+  proves a tier-2 pick lands one hit on a tier-2 seam, a second click inside the gap is refused
+  and a seam past 13 studs is refused.
+
+**Still open.** The visual pose rows 7 and 10 of `docs/R6-ACCEPTANCE.md` stay OPEN: the locked
+stock R6 pose cannot reach clip 8860 row 7 (this study), and the real Studio Play read of the
+contact pose and respawn/re-equip pattern is still owed. The hit logic is now proven by tests
+(TEST ONLY until Play); no Studio Play ran in this pass.

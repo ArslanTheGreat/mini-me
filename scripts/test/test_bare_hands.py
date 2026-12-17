@@ -380,6 +380,31 @@ want(player2:GetAttribute("BETA_Toast") == "This seam needs a Guild pick.",
 want(seam2:GetAttribute("MineStr") == nil, "refused tier leaves the seam untouched")
 want((HG.IMPACT or 0) == 0, "refused tier sends no pickaxe juice")
 print("REFUSAL=" .. tostring(player2:GetAttribute("HG_LastRefusal")))
+
+-- Pass 336 Forge-style hit: enough power lands one hit, a second click in the gap is refused,
+-- and a seam past the 13-stud reach is refused with the seam untouched.
+local seam3 = makeSeam("Seam_hit2", 4, 2)
+HG.FOLDERS = { makeFolder(seam3) }
+local player3 = makePlayer("HitTester", 2, true)
+HG.CLOCK = 40
+local landed = Mining.strike(player3, aim)
+want(landed == true, "a tier 2 pick lands one hit on a tier 2 seam")
+want(seam3:GetAttribute("MineStr") == 1, "one hit lands, MineStr 1, got " .. tostring(seam3:GetAttribute("MineStr")))
+HG.CLOCK = 40.1
+local again = Mining.strike(player3, aim)
+want(again == false, "a second click inside the swing gap is refused")
+want(seam3:GetAttribute("MineStr") == 1, "one hit per click, MineStr still 1")
+local seam4 = makeSeam("Seam_far", 4, 1)
+for _, part in ipairs(seam4:GetDescendants()) do
+    if part:IsA("BasePart") then part.Position = Vector3.new(0, 0, -20) end
+end
+HG.FOLDERS = { makeFolder(seam4) }
+local player4 = makePlayer("FarTester", 1, true)
+HG.CLOCK = 60
+local far = Mining.strike(player4, aim)
+want(far == false, "a seam past reach 13 is refused")
+want(seam4:GetAttribute("MineStr") == nil, "out of range seam is untouched")
+print("HIT_OK mineStr=" .. tostring(seam3:GetAttribute("MineStr")) .. " cooldown=" .. tostring(again == false) .. " far=" .. tostring(far == false))
 print("BAD=" .. tostring(bad))
 if bad > 0 then error("bare hands spec failed") end
 '''
@@ -403,6 +428,9 @@ def _run_spec() -> str:
     harness = harness.replace(
         'require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeLadder"))',
         "PickaxeLadderMod")
+    harness = harness.replace(
+        'require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeHit"))',
+        "PickaxeHitMod")
     start = harness.index("local function sibling(name: string)")
     end = harness.index("PhysicalMining.sibling = sibling")
     harness = harness[:start] + "local function sibling(name: string)\n\treturn HG.SIBLINGS[name]\nend\n\n" + harness[end:]
@@ -413,6 +441,10 @@ def _run_spec() -> str:
     harness = harness.replace("require(\"./Config\")", "ConfigMod")
     harness = harness.replace("require(\"./GradeLabel\")", "GradeLabelMod")
     harness = harness.replace("require(\"./Seams\")", "SeamsMod")
+    clip = text(SHARED / "PickaxeClip.luau")
+    hit = text(SHARED / "PickaxeHit.luau").replace(
+        'local PickaxeClip = require(script.Parent:WaitForChild("PickaxeClip"))',
+        "local PickaxeClip = PickaxeClipMod")
     seams = '''local SeamsMod = (function()
     local Seams = {}
     function Seams.folders() return HG.FOLDERS end
@@ -431,6 +463,8 @@ end)()
         "local ConfigMod = (function()\n" + config + "\nend)()\n"
         "local GradeLabelMod = { number = function() return 1 end, of = function() return \"I\" end }\n"
         + seams +
+        "local PickaxeClipMod = (function()\n" + clip + "\nend)()\n"
+        "local PickaxeHitMod = (function()\n" + hit + "\nend)()\n"
         "local Harness = (function()\n" + harness + "\nend)()\n"
     )
     spec = SPEC.replace('local Mining = require("./Harness")', modules + "local Mining = Harness")
@@ -468,7 +502,7 @@ class BareHandSourceTest(unittest.TestCase):
         self.assertIn("if fx and hasPickaxe then", self.mining)
 
     def test_refusal_names_bare_hand_and_tier(self) -> None:
-        self.assertIn("if tierPick < need then", self.mining)
+        self.assertIn("if not PickaxeHit.powerMeets(tierPick, need) then", self.mining)
         self.assertIn('local line = string.format("This seam needs a %s.", Config.picks[need] or "better pick")', self.mining)
         self.assertIn("pcall(Save.toast, player, line)", self.mining)
         self.assertIn("if not hasPickaxe then", self.mining)
@@ -482,6 +516,11 @@ class BareHandHeadlessTest(unittest.TestCase):
         output = _run_spec()
         self.assertIn("BARE_BLOCK mineStr=nil shards=0 impact=0", output)
         self.assertIn("REFUSAL=This seam needs a Guild pick.", output)
+        self.assertIn("BAD=0", output)
+
+    def test_stat_hit_lands_with_power_one_hit_per_click_and_range(self) -> None:
+        output = _run_spec()
+        self.assertIn("HIT_OK mineStr=1 cooldown=true far=true", output)
         self.assertIn("BAD=0", output)
 
 

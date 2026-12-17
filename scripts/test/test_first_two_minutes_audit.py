@@ -555,6 +555,9 @@ def _phys_spec() -> str:
     harness = harness.replace(
         'require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeLadder"))',
         "PickaxeLadderMod")
+    harness = harness.replace(
+        'require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeHit"))',
+        "PickaxeHitMod")
     # Force the highest tier and grade roll: tutorial must override both to Tier 1, grade I.
     harness = harness.replace(
         "SharedMining.makeCore(kind, math.random(), math.random())",
@@ -569,6 +572,10 @@ def _phys_spec() -> str:
     shared_mining = text(SHARED / "Mining.luau").replace(
         "local Config = require(script.Parent.Config)",
         "local Config = ConfigMod")
+    clip = text(SHARED / "PickaxeClip.luau")
+    hit = text(SHARED / "PickaxeHit.luau").replace(
+        'local PickaxeClip = require(script.Parent:WaitForChild("PickaxeClip"))',
+        "local PickaxeClip = PickaxeClipMod")
     modules = '''
 local SeamsMod = (function()
     local Seams = {}
@@ -599,6 +606,12 @@ local ConfigMod = (function()
 end)()
 local MiningMod = (function()
 ''' + shared_mining + '''
+end)()
+local PickaxeClipMod = (function()
+''' + clip + '''
+end)()
+local PickaxeHitMod = (function()
+''' + hit + '''
 end)()
 local Harness = (function()
 ''' + harness + '''

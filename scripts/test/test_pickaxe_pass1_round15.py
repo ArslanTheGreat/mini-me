@@ -8,6 +8,7 @@ SRC = ROOT / "projects" / "hidden-gems-beta" / "src"
 PICK = SRC / "shared" / "Pickaxe.luau"
 CLIENT = SRC / "client" / "MineLifeClient.luau"
 MINING = SRC / "server" / "PhysicalMining.luau"
+HIT = SRC / "shared" / "PickaxeHit.luau"
 
 
 class PickaxePass1Round15Test(unittest.TestCase):
@@ -15,7 +16,10 @@ class PickaxePass1Round15Test(unittest.TestCase):
         pick = PICK.read_text(encoding="utf-8")
         client = CLIENT.read_text(encoding="utf-8")
         mining = MINING.read_text(encoding="utf-8")
-        self.assertIn("local REACH = 13", mining)
+        hit = HIT.read_text(encoding="utf-8")
+        self.assertIn("PickaxeHit.REACH = 13", hit)
+        self.assertIn("local REACH = PickaxeHit.REACH", mining)
+        self.assertIn('WaitForChild("PickaxeHit")', mining)
         self.assertIn('tool:SetAttribute("Reach", 13)', pick)
         self.assertNotIn('tool:SetAttribute("Reach", 10)', pick)
         reach = client[client.index("local function reachNow(): number"):client.index("-- Pass 161: one line per swing")]

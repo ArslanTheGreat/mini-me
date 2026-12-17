@@ -11,7 +11,6 @@ local CollectionService = game:GetService("CollectionService")
 
 local PhysicalMining = {}
 
-local REACH = 13
 local STAGES = { "INTACT", "CRACKED", "CHIPPED", "BROKEN" }
 local RANK = {
 	C = Color3.fromRGB(206, 212, 214),
@@ -25,7 +24,10 @@ local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared
 -- Pass 146: a map ore node wears one roman letter; this turns it back into the 1 to 5 the core table counts in.
 local GradeLabel = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("GradeLabel"))
 local PickaxeLadder = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeLadder"))
+-- Pass 336: the Forge-style stat-driven hit rule: in range and pick power meets the seam requirement.
+local PickaxeHit = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeHit"))
 local GAP = Config.economy.toolSwingGap
+local REACH = PickaxeHit.REACH -- 13 studs, same as the tool Reach attribute and the client fallback
 
 -- Pass 161: the mining remotes are made HERE, not only in MineLife. A place where MineLife is absent left
 -- `MineLifeRemotes` missing, so `MineLifeClient` waited its 30 s and then swung with no remote at all: the arm
@@ -900,7 +902,7 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number, strin
 				end
 				if d <= REACH then
 					local facing = if d > 0.1 then delta.Unit:Dot(dir) else 1
-					if facing > 0.1 and facing > bestScore then
+					if PickaxeHit.inRange(d, facing, REACH) and facing > bestScore then
 						-- PASS 300: the point the blow lands on comes back with the seam. It is the nearest point on the
 						-- seam's own box, so the chips, the cracks and the dust land on the face the player sees.
 						best, bestScore, bestFace = m, facing, pos
@@ -955,7 +957,7 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	local need = tonumber(seam:GetAttribute("Pick")) or 1
 	need = math.max(1, math.floor(need))
 	local tierPick = math.max(1, math.floor(pick))
-	if tierPick < need then
+	if not PickaxeHit.powerMeets(tierPick, need) then
 		local line = string.format("This seam needs a %s.", Config.picks[need] or "better pick")
 		local Save = sibling("Save")
 		if Save and Save.toast then

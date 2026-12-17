@@ -10,6 +10,13 @@ Repo/doc only: no game code, no Roster.luau edit, no Studio or live place change
 Added docs/BLOCKY-BODY-PLAY-RUNBOOK.md: exact Studio StarterCharacter and LoadCharacterAppearance=false steps, Edit and Play rig read-back, before/after respawn clips f01-f05, pass/fail for rows 2 and 4, no save without SAVE-LOCK, no publish.
 Repo/doc side, TEST ONLY: checked BlockyBody, BlockyLook, StarterCharacter, default.project.json, rows 1/2/4 and tests; no game code changed; 14 blocky tests pass; stale fallback wording and Config leftovers listed as open items.
 
+### [2026-12-17 02:03] FROM: BUCK
+
+**claim holds; Forge-style stat-driven pickaxe hit separates visual pose from hit gate (TEST ONLY)**
+
+New Shared/PickaxeHit.luau: in range (13 studs, facing > 0.1) + pick power meets seam Pick; PhysicalMining.strike/nearestSeam use it; contact frame 7, locked pose/grip and BlockyBody untouched.
+test_pickaxe_forge_hit (real Luau PickaxeHit/PickaxeClip) + test_bare_hands hit/range/cooldown; pass 336 in docs/PICKAXE-CONTACT-STUDY.md and PROOF-LEDGER row 7; R6 rows 7/10 stay OPEN; count mirror 2192.
+
 ### [2026-12-17 02:02] FROM: BUCK
 
 **claim holds; pickaxe audit pass 4 (pass 334): contact study audited, hit range 13 studs, owner option costs**
