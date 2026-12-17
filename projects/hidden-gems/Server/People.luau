@@ -389,6 +389,8 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		model = model,
 		root = root,
 		rig = rigOf(model),
+		eyes = eyesOf(model),
+		clock = 0,
 		phase = math.random() * math.pi * 2,
 		walkPhase = 0,
 		humanoid = humanoid,
@@ -441,6 +443,8 @@ local function animateWalk(entry, dt: number, moving: boolean)
 	if not rig then
 		return
 	end
+	entry.clock = (entry.clock or 0) + dt
+	blinkEyes(entry)
 	local speed = 0
 	local velocity = entry.root and entry.root.AssemblyLinearVelocity
 	if velocity and finite(velocity.Magnitude) then

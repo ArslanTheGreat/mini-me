@@ -1,5 +1,12 @@
 ### [2026-12-17 14:53] FROM: BUCK
 
+**claim holds; NPC pass 4 v794 round 15: walkers blink while walking (TEST ONLY)**
+
+walkers stored no eye frames and animateWalk never blinked. Fix: walkLoop stores eyes and a clock, and animateWalk calls blinkEyes.
+test_npc_pass4_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:53] FROM: BUCK
+
 **claim holds; NPC pass 4 v794 round 14: idle head look ignores players on another level (TEST ONLY)**
 
 animateIdle tracked any player within flat distance, so a stander looked up at someone on another level. Fix: idle head tracking only follows a player within 4 studs in height, otherwise it uses the ambient scan.
