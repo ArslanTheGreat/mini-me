@@ -546,8 +546,13 @@ function CardArt.draw(parent, g, opts)
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, CardArt.RADIUS)
 	corner.Parent = root
+	local frameGrad = Instance.new("UIGradient")
+	frameGrad.Name = "Frame bevel"
+	frameGrad.Color = ColorSequence.new(Color3.fromRGB(62, 54, 48), Color3.fromRGB(43, 37, 33))
+	frameGrad.Rotation = 90
+	frameGrad.Parent = root
 
-	-- 0. the bold stone frame: 2 px rim and a 1 px inner hairline; one shape for every girl
+	-- 0. the bold stone frame: 2 px rim and a 1 px hairline; one shape for every girl
 	local rim = Instance.new("UIStroke")
 	rim.Name = "Rim"
 	rim.Color = FRAME_RIM

@@ -1,0 +1,22 @@
+# CARD-AUDIT-PASS4 - floating cards in the world, card back, grid, reveal and page polish, Pass 4
+
+Pass 4 of the floating-cards lane, starting from current `main` after pass 3 close-out
+(`04f237d2`). Master's order of 17 Dec 2026: keep going with pass 4; focus on art and frame
+depth, rarity and badge clarity, the card back, grid and party edge at every phone width, the
+reveal and tap page, and edge cases with names, bond, rank or bad art. All passes stay TEST ONLY;
+Studio Play stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Method:** 20 fresh rounds. Each round writes a failing test first, makes a real fix, runs the
+  focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a
+  `FROM: BUCK` `claim holds;` heading in Central time, commits, and pushes to `main`.
+
+## Round 1 - card frame static stone bevel gradient
+
+- **Fault / gap:** the stone frame plate was one flat colour, so the card face read thin next to the framed title bar and art window.
+- **Fix:** added a static `Frame bevel` `UIGradient` on the face root, neutral `#3E3630` to `#2B2521`, rotation 90, after the corner and before the rim. No tween; plate colour `FRAME`, 2 px rim, one 8 px shape and the face layout stay.
+- **Test:** `scripts/test/test_card_pass4_round01.py` failed first, then passed; pass 2 round 9 and pass 3 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->

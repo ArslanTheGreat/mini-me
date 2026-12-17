@@ -1,3 +1,10 @@
+### [2026-12-17 13:55] FROM: BUCK
+
+**claim holds; card pass 4 round 01: frame static stone bevel (TEST ONLY)**
+
+CardArt adds a static Frame bevel UIGradient on the face root; no tween, plate colour and one shape kept.
+test_card_pass4_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:50] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 08: yaw snap guard ignores teleports (TEST ONLY)**
