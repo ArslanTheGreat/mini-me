@@ -45,6 +45,7 @@ function Ground.start()
 			lip.Anchored = true
 			lip.CanCollide = true
 			lip.CanQuery = false
+			lip.CanTouch = false
 			lip.Size = Vector3.new(0.9, 1.0, 7.2)
 			lip.CFrame = CFrame.new(p.X + sx * 3.9, p.Y - 0.3, p.Z)
 			lip.Color = Color3.fromRGB(66, 62, 58)
@@ -81,6 +82,7 @@ function Ground.start()
 			ledge.Anchored = true
 			ledge.CanCollide = true
 			ledge.CanQuery = false
+			ledge.CanTouch = false
 			ledge.Size = Vector3.new(16, 1.6, 16)
 			ledge.CFrame = CFrame.new(seam.Position.X, seam.Position.Y - 6, seam.Position.Z)
 			ledge.Color = Color3.fromRGB(70, 66, 62)

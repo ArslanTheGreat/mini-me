@@ -682,6 +682,9 @@ openDetail = function(target)
 	local idOk = type(id) == "string" or (type(id) == "number" and id == id and id ~= math.huge and id ~= -math.huge)
 	if type(girl) ~= "table" or id == nil or not idOk then
 		detailGirlId = nil
+		if detailTitle then
+			detailTitle.Text = "CARD"
+		end
 		if detail then
 			detail.Visible = false
 		end

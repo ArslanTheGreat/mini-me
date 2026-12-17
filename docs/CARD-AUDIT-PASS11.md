@@ -122,3 +122,24 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** clear detailGirlId on detail tap, detail close, page toggle and Escape close paths while keeping the quiet detail hide block
 - **Test:** `scripts/test/test_card_pass11_round17.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient clears detailGirlId when the detail panel closes so refresh does not reopen it. TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - detail title reset on bad open
+
+- **Fault / gap:** a failed detail open hid the view but left the previous girl name in the detail header for the next open
+- **Fix:** reset the detail title to CARD when openDetail rejects a bad target
+- **Test:** `scripts/test/test_card_pass11_round18.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient resets the detail title to CARD on a rejected detail target. TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - title end cap
+
+- **Fault / gap:** the wide card title bar had a left bevel and base rule but its right end was open against the frame
+- **Fix:** add a 1 px dark Title end line at the right end of the title bar
+- **Test:** `scripts/test/test_card_pass11_round19.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** CardArt adds a Title end cap line at the right end of the wider card title bar. TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - title start line and pass 11 guard
+
+- **Fault / gap:** the card title caps had only a right end line, so the wider title bar had no left start line to match the stone cap rule
+- **Fix:** add a 1 px neutral stone Title start line at the left of the title bar and add the pass 11 guard test for parity, static rules, markers and all 20 tests
+- **Test:** `scripts/test/test_card_pass11_round20.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** CardArt adds a Title start line at the title cap left edge; round 20 guard checks parity, static polish rules, pass 11 markers and 20 tests. TEST ONLY, 0 Studio Play frames.

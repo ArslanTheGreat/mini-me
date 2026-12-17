@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "World audit pass 7: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
+      "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites."
+    },
+    {
       "title": "Pickaxe audit pass 19: 20 fresh TEST ONLY rounds for carry, swing, pickaxe juice, core pool and Regrow guards",
       "detail": "TEST ONLY, 0 Studio Play frames, no save or publish. 20 fresh pass 19 rounds in projects/hidden-gems-beta with byte-identical map copies, each with a test failing first, a fix, a passing focused test, proof in captures/pickaxe-audit-pass19/round-01..20 with a real commit hash, a pickaxe pass 19 TEST ONLY ledger row and a Central-time FROM: BUCK claim-holds board heading. Fixed carry stepClamped blend dt, HGGrip joint found on Right Arm as well as Handle, Tool class check in targetFor/attach, loops and resets counter sanitize in patternStep, measure hand BasePart guard, pitch spread bounds, fractional hitPoints floor, clip FPS trail window, impactFrameMaxPerSecond, flash seconds/size, shake row seconds/amplitude, slash shape config, impact frame tween cancel on new hit/reset, impact tint config, floatNumber config, banner seconds, bannerWidth non-finite width, HG_CorePool reuse of existing HG_CoreFlash parts and Regrow attribute sanitize in MiningService.onPrompt. Stale pins updated in earlier pickaxe tests. All 743 pickaxe/carry tests pass; full suite 4577 tests OK (skipped=1871); R6 C0 only, never Right Shoulder.Transform, no R15; SAVE-LOCK.md and Boofy read-only files untouched; hit stays stat-driven at contact frame 7 and pick head stays visual only."
     },
@@ -1037,6 +1041,10 @@
     {
       "title": "NPC audit pass 6: 20 fresh v794 rounds for area outfits, faces and colours, idle and walk C0 life, doorway clearance and trail spacing, and talk/name/prompt cleanup (TEST ONLY)",
       "detail": "TEST ONLY, 0 Studio Play frames, no save or publish. 20 fresh rounds on the current v794 baseline; tests in scripts/test/test_npc_pass6_round01..20.py failed first on old source then passed after real fixes in BETA and synced map copies. Fixes: People.build lowercases trimmed area tags; AREA_SKIN skin palette with explicit skin winning and town default kept; AREA_ACCENT face colour when accent and hair are absent; role-scaled idle breathing; paused walker stride clears leg swing, shoulder roll and neck bob; small RootJoint C0 Z roll on walks without touching Transform; speed-scaled shoulder roll; area-scaled idle sway; case-insensitive door cache; dt-based walker stuck timer; 12.5-stud axis and diagonal fallback spots after the 10-stud ring; NpcTalk clipped line strips trailing comma/semicolon/colon and avoids doubled sentence marks; NpcTalk fallback labels title-cased; TalkBox hide clears speaker and line text; TalkBox scans all input lines for up to three unique lines; Guidance setPrompts prunes destroyed prompts backward; People.build rejects invalid skin/shirt/trousers colours and falls back; invalid accent/hair falls back to AREA_ACCENT with pinned faceOn call; Guidance attach avoids duplicate prompt entries; People.build trims ids and refuses blank ids. Proof docs/NPC-AUDIT-PASS6.md with Studio Play checklist; 20 hashed TEST ONLY ledger rows. R6/C0 only, never Right Shoulder.Transform, no R15; SAVE-LOCK.md read only; Boofy read-only and other lane files untouched. Final closeout mirror synced to 4576. Closeout sync e235e78c."
+    },
+    {
+      "title": "NPC audit pass 7: 20 fresh v794 rounds for faces, Deep Well palette, hair accents, attentive breathing, walker spacing/look/hold, talk state, punctuation and speaker name (TEST ONLY)",
+      "detail": "TEST ONLY, 0 Studio Play frames, no save or publish. 20 fresh rounds on the current v794 baseline; tests in scripts/test/test_npc_pass7_round01..20.py failed first on old source then passed after real fixes in BETA and synced map copies. Fixes: TownFolk FOLK face styles survive by renaming the look target to look; Deep Well AREA_SKIN/AREA_ACCENT/AREA_SHIRT/AREA_TROUSERS palette; hair-only mouth area accent; attentive idle breath scales by 0.45; paused walker turns to nearby player; walkers within 3 studs keep apart with deterministic tie-break; moving walker resets nudge count; stand/walkLoop untrack duplicate model entries; NpcTalk.start dresses late models, guards prompt/remote wiring once while normalizing, keeps last/closed state at module level; manual close clears HG_LastLine; HG_TalkHold set for 25 seconds and cleared on close/second press; People pauses a held walker and resumes when expired; TalkBox and NpcTalk short lines clean trailing comma/semicolon/colon; TalkBox shortName caps speaker names at 18 plus three dots; TownFolk builds walkers before standers so loops reserve before fallback; safeWalkSpeed clamps high speed to 24; TalkBox quietClose skips redundant closed on server-ended empty lines. Proof docs/NPC-AUDIT-PASS7.md with Studio Play checklist; 20 hashed TEST ONLY ledger rows. R6/C0 only, never Right Shoulder.Transform, no R15; SAVE-LOCK.md read only; Boofy read-only and other lane files untouched. Final closeout mirror synced to 4633. Closeout sync 56d894a3."
     }
   ],
   "nature": [
@@ -1110,10 +1118,9 @@
     }
   ],
   "checks": [
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4577 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4633 Python tests mirrored.",
     "Pickaxe audit pass 19 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 743 tests OK (skipped=223); full suite Ran 4577 tests, OK (skipped=1871); proof_ledger check, queue_check and maintain check pass with mirror 4577; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 10 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass10_roundN tests failed first then passed; focused card suite OK (skipped=31); full discovery count 4576; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4577 Python tests mirrored.",
     "Card look pass 2 repo checks (TEST ONLY, 0 Studio Play frames): test_card_look_pass2.py 12 OK; test_card*.py 315 OK (skipped=34); test_ui_contract.py 2 OK; BETA/map CardArt, GirlCardsClient and GirlCompanions byte-identical; proof_ledger.py --check and queue_check clean; maintain mirror synced to the full-suite count.",
     "Pickaxe feel pass 8 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 723 tests OK (skipped=223); full suite Ran 4467 tests, FAILED (failures=1, errors=3, skipped=1855) with all 4 outside-lane world/map failures untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 08/20; focused test scripts/test/test_pickaxe_feel_pass7_round08.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
@@ -1345,7 +1352,10 @@
     "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round20.py\" passed",
     "NPC pass 6 v794 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_npc_pass6_roundN tests failed first then passed; pass 1-6 NPC regression 120 OK; proof_ledger.py --check clean; People/TownFolk/NpcTalk/TalkBox BETA-map copies byte-identical; maintain mirror clean; full-suite verdict in docs/NPC-AUDIT-PASS6.md; 0 NPC failures, out-of-lane movement pass 24 failures left untouched; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "python3 scripts/maintain.py --check --tests 4515 and proof_ledger.py --check passed for world pass 6 close-out.",
-    "python3 scripts/maintain.py --check passed at 4547 tests after world pass 6 close-out merge; proof_ledger.py --check passed."
+    "python3 scripts/maintain.py --check passed at 4547 tests after world pass 6 close-out merge; proof_ledger.py --check passed.",
+    "Focused test_world_pass7_round1 passed; R1-R10 tests fail-first checked.",
+    "NPC pass 7 v794 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_npc_pass7_roundN tests failed first then passed; pass 1-7 NPC regression 140 OK; proof_ledger.py --check clean; People/TownFolk/NpcTalk/TalkBox BETA-map copies byte-identical; maintain mirror clean; full-suite verdict in docs/NPC-AUDIT-PASS7.md; 0 NPC failures, out-of-lane movement pass 24 and world pass 7 failures left untouched; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
+    "Focused test_world_pass7_round2 passed; R11-R15 fail-first checked."
   ],
   "not_proven": [
     "Card look pass 2 Studio Play picture is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every change is TEST ONLY, no save and no publish, and by Master's rule a pass with no picture is not closed on the Play side.",
@@ -3312,10 +3322,13 @@
     "0 Studio Play frames; runtime shutdown flush not viewed in Studio.",
     "0 Studio Play frames; runtime travel prompt not viewed in Studio.",
     "NPC pass 6 area outfits/faces/skin/accent and invalid colour/id fallbacks, role breathing, area sway, paused walker stillness, root C0 roll, speed-scaled shoulder roll, case-insensitive doorway clearance, 12.5-stud fallback spacing, dt stuck nudge, clipped line punctuation, title-cased fallback names, TalkBox hide/scan cleanup and Guidance prompt prune/dedupe are source/headless-tested only; check on TahaLaptop in real Studio Play with frames and zero Output errors.",
-    "Studio Play checklist remains owed on TahaLaptop; 0 Studio Play frames in pass 6."
+    "Studio Play checklist remains owed on TahaLaptop; 0 Studio Play frames in pass 6.",
+    "Studio Play on TahaLaptop still owed for the BETA spawn/seam look; no Play frames in this pass.",
+    "NPC pass 7 face styles, Deep Well palette, hair-only mouth accent, attentive breath, paused walker facing, walker separation and nudge reset, duplicate tracking, NpcTalk late dress/rewire/state/line/hold cleanup, People talk hold pause/resume, short-line punctuation, long speaker name clipping, walkers-first town placement, speed clamp and quiet server close are source/headless-tested only; check on TahaLaptop in real Studio Play with frames and zero Output errors.",
+    "Studio Play on TahaLaptop still owed for walking over the find steps and seam ledge; no Play frames in this pass."
   ],
-  "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "0ac825a6648ab9ed6399abc297b5b50ea5afb443a7820392f70076370d1e8344",
+  "source_hash": "11cdc36029c34eadc35bd8ba179a5300d71fa0e450f915131c79f75480d9baf9",
+  "content_hash": "ba5e41f111c58d973b9ca228f03f8fb6bd1d6a18e31d7280e682dc2ee555f9e3",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
@@ -3550,6 +3563,9 @@
     "NPC pass 6 v794 closed on the repo side: 20 fresh rounds from current v794 main, tests failed first then passed (20 tests in scripts/test/test_npc_pass6_round01..20.py), source fixes in BETA and synced map copies; proof docs/NPC-AUDIT-PASS6.md including Studio Play checklist and 20 hashed TEST ONLY ledger rows; all TEST ONLY, 0 Studio Play frames; no save, no publish, SAVE-LOCK.md read only, Boofy read-only files and other lanes untouched; Studio Play checklist owed on TahaLaptop.",
     "World pass 6 R6: BETA VillageCavern strict cut-piece and spawn types match map.",
     "World pass 6 close-out: 20 of 20 rounds fixed, mirror 4515 (TEST ONLY).",
-    "World pass 6 close-out: 20 of 20 rounds fixed, mirror 4547 (TEST ONLY); map Guidance prompt guards/prune landed."
+    "World pass 6 close-out: 20 of 20 rounds fixed, mirror 4547 (TEST ONLY); map Guidance prompt guards/prune landed.",
+    "BETA VillageCavern boot now runs MoodLight after RusticLook to tone bright whites and cap map lights (TEST ONLY).",
+    "NPC pass 7 v794 closed on the repo side: 20 fresh rounds from current v794 main, tests failed first then passed (20 tests in scripts/test/test_npc_pass7_round01..20.py), source fixes in BETA and synced map copies; proof docs/NPC-AUDIT-PASS7.md including Studio Play checklist and 20 hashed TEST ONLY ledger rows; all TEST ONLY, 0 Studio Play frames; no save, no publish, SAVE-LOCK.md read only, Boofy read-only files and other lanes untouched; Studio Play checklist owed on TahaLaptop.",
+    "FindGround lips and seam ledge now disable touch like the steps (TEST ONLY)."
   ]
 }

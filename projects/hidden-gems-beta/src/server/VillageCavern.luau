@@ -1517,6 +1517,13 @@ function Cavern.start()
 			print("[Light] reapplied after the look pass, the rig owns the baseline")
 		end
 	end)
+	-- Pass 7 round 1: the mood pass. Caps every map light and tones every white surface; gems, shards and
+	-- effects keep their glow. Runs after the look pass so it sees the finished town.
+	task.wait()
+	pcall(function()
+		local MoodLight = require(script.Parent:WaitForChild("MoodLight"))
+		MoodLight.start()
+	end)
 	-- Pass 17: the seam break faces stay matte stone; the tier's core and crack lines carry the glow.
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") and d.Name == "Cut face" and d.Parent and d.Parent:GetAttribute("Cavern") then

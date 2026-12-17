@@ -68,7 +68,7 @@ local FOLK = {
 		face = "round",
 		x = 4232,
 		z = 791,
-		face = Vector3.new(4200, 0, 791),
+		look = Vector3.new(4200, 0, 791),
 		skin = SKIN[1],
 		shirt = CLOTH[2],
 		shirtId = 6728405745,
@@ -90,7 +90,7 @@ local FOLK = {
 		face = "bright",
 		x = 4200,
 		z = 790,
-		face = Vector3.new(4232, 0, 795),
+		look = Vector3.new(4232, 0, 795),
 		skin = SKIN[2],
 		shirt = CLOTH[4],
 		shirtId = 80479989846578,
@@ -111,7 +111,7 @@ local FOLK = {
 		face = "narrow",
 		x = 4200,
 		z = 808,
-		face = Vector3.new(4232, 0, 798),
+		look = Vector3.new(4232, 0, 798),
 		skin = SKIN[3],
 		shirt = CLOTH[5],
 		shirtId = 15731673609,
@@ -133,7 +133,7 @@ local FOLK = {
 		face = "round",
 		x = 4188,
 		z = 776,
-		face = Vector3.new(4195, 0, 782),
+		look = Vector3.new(4195, 0, 782),
 		skin = SKIN[4],
 		shirt = CLOTH[3],
 		shirtId = 12814588593,
@@ -155,7 +155,7 @@ local FOLK = {
 		face = "narrow",
 		x = 4170,
 		z = 785,
-		face = Vector3.new(4148, 0, 764),
+		look = Vector3.new(4148, 0, 764),
 		skin = SKIN[2],
 		shirt = CLOTH[6],
 		shirtId = 987696890,
@@ -178,7 +178,7 @@ local FOLK = {
 		speed = 4.2,
 		x = 4100,
 		z = 800,
-		face = Vector3.new(4100, 0, 780),
+		look = Vector3.new(4100, 0, 780),
 		skin = SKIN[5],
 		shirt = CLOTH[1],
 		shirtId = 23784268,
@@ -207,7 +207,7 @@ local FOLK = {
 		speed = 4.9,
 		x = 4012,
 		z = 800,
-		face = Vector3.new(4012, 0, 778),
+		look = Vector3.new(4012, 0, 778),
 		skin = SKIN[1],
 		shirt = CLOTH[3],
 		shirtId = 6714776044,
@@ -235,7 +235,7 @@ local FOLK = {
 		face = "narrow",
 		x = 4176,
 		z = 812,
-		face = Vector3.new(4140, 0, 800),
+		look = Vector3.new(4140, 0, 800),
 		skin = SKIN[3],
 		shirt = CLOTH[4],
 		shirtId = 121992352935793,
@@ -256,7 +256,7 @@ local FOLK = {
 		face = "bright",
 		x = 4218,
 		z = 786,
-		face = Vector3.new(4240, 0, 800),
+		look = Vector3.new(4240, 0, 800),
 		skin = SKIN[5],
 		shirt = CLOTH[5],
 		shirtId = 112878033548602,
@@ -446,7 +446,9 @@ function TownFolk.start()
 	local occupied = { { x = 4000, z = 812 } }
 	local built = 0
 
+	for pass = 1, 2 do
 	for _, cfg in ipairs(FOLK) do
+		if (pass == 1) == (cfg.loop ~= nil) then
 		local x, z = cfg.x, cfg.z
 		local floorY = nil
 		local loopPath = nil
@@ -496,7 +498,7 @@ function TownFolk.start()
 		end
 		model.Parent = holder
 		local spot = Vector3.new(x, floorY + 3.0, z)
-		local look = CFrame.lookAt(spot, Vector3.new(cfg.face.X, floorY + 3.0, cfg.face.Z))
+		local look = CFrame.lookAt(spot, Vector3.new(cfg.look.X, floorY + 3.0, cfg.look.Z))
 
 		if cfg.role == "sit" then
 			People.sit(model, look * CFrame.new(0, -1.2, 0))
@@ -520,6 +522,7 @@ function TownFolk.start()
 			table.insert(occupied, { x = x, z = z })
 		end
 		built += 1
+		end
 	end
 
 	local humans = 0
