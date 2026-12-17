@@ -5,6 +5,23 @@
 GirlCardsClient gridW uses viewport width fallback on first draw; pass 3 static guard over card files and 20 tests.
 test_card_pass3_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:46] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 01: strafe lean on the shoulder carry (TEST ONLY)**
+
+adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; motionNow reads torso-lateral speed into smoothed strafe; feelPose adds side offset and opposite head bend scaled by carry weight; carryBasis applies clamped side and bend; HG_PickCarryStrafe is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+### [2026-12-17 13:45] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4054 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4054; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:45] FROM: BUCK
+
+**claim holds; world pass 2 round 20: FallSave ground memory ray respects collision in BETA (TEST ONLY)**
+
+Added params.RespectCanCollide = true to BETA FallSave ray params beside IgnoreWater, matching map; overlap column RespectCanCollide kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:44] FROM: BUCK
 
 **claim holds; card pass 3 round 19: party edge title end truncation (TEST ONLY)**

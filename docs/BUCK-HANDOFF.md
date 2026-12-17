@@ -1,3 +1,15 @@
+## Update 2026-12-17 13:46 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 01: strafe lean on the shoulder carry (TEST ONLY)
+
+- **Round 01:** strafing did not move the shoulder carry, so the pickaxe stayed rigid and upright while the player stepped sideways. adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; motionNow reads torso-lateral speed into smoothed strafe; feelPose adds side offset and opposite head bend scaled by carry weight; carryBasis applies clamped side and bend; HG_PickCarryStrafe is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round01.py` failed first then passed.
+## Update 2026-12-17 13:45 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4054 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:45 Central (Thursday) (BUCK) - world audit pass 2 round 20 (TEST ONLY)
+
+- **Round 20:** FallSave BETA `params` now sets `RespectCanCollide = true` beside `IgnoreWater = true` (`server/FallSave.luau`), matching map; overlap column unchanged; test_world_pass2_round20 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:44 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4051 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
