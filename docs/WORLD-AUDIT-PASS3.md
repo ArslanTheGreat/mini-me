@@ -141,4 +141,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round18.py` failed first (2 tests, 1 error), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - TalkBox viewport rejects non-finite width and height
+
+- **Fault / gap:** `client/TalkBox.luau` passed raw `size.X, size.Y` from `camera.ViewportSize` straight into `HudLayout.viewport`; a NaN or infinite viewport dimension made the talk box layout calculations non-finite, so the box could misplace or fail the HUD collision checks. Both BETA and map copies had the raw read.
+- **Fix:** Added the standard `finiteNumber` helper to both BETA and map TalkBox copies and guarded width and height as `finiteNumber(size.X, 1280)` and `finiteNumber(size.Y, 720)` before `HudLayout.viewport(w, h)`; kept the existing Vector2 1280x720 missing-camera fallback and placement logic unchanged.
+- **Test:** `scripts/test/test_world_pass2_round19.py` failed first (2 tests, 1 error), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

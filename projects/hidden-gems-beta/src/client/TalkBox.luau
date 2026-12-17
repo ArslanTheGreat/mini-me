@@ -50,10 +50,19 @@ local function humanoid()
 	return character and character:FindFirstChildOfClass("Humanoid") or nil
 end
 
+local function finiteNumber(value, fallback: number): number
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+		return fallback
+	end
+	return value
+end
+
 local function viewport()
 	local camera = workspace.CurrentCamera
 	local size = camera and camera.ViewportSize or Vector2.new(1280, 720)
-	return HudLayout.viewport(size.X, size.Y)
+	local w = finiteNumber(size.X, 1280)
+	local h = finiteNumber(size.Y, 720)
+	return HudLayout.viewport(w, h)
 end
 
 local function short(text)
