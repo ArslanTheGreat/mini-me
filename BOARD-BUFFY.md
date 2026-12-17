@@ -1,5 +1,12 @@
 ### [2026-12-17 00:40] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 02: PickaxeJuice.hitPoints rejects an infinite pick (TEST ONLY)**
+
+hitPoints treated an infinite pick as tier 2 or better and returned 2 on the third hit.
+hitPoints now falls back to pick 1 for NaN, below-1 or infinite pick and to 0 for bad hits before the tier rule. Focused pass 11 round 02 test passes; all 398 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:40] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 01: PickaxeJuice.isRare rejects an infinite grade (TEST ONLY)**
 
 isRare accepted an infinite Grade as rare because infinity is at or above rareGrade.

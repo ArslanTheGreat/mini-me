@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 11 ROUND 02
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass11_round02.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round02  # before fix
+F
+======================================================================
+FAIL: test_hit_points_rejects_infinite_pick_and_hits (scripts.test.test_pickaxe_pass11_round02.PickaxePass11Round02Test.test_hit_points_rejects_infinite_pick_and_hits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass11_round02.py", line 17, in test_hit_points_rejects_infinite_pick_and_hits
+    self.assertIn("if not (p >= 1) or p == math.huge then", fn)
+AssertionError: 'if not (p >= 1) or p == math.huge then' not found in 'function PickaxeJuice.hitPoints(pick, hits): number\n\tlocal p = tonumber(pick) or 1\n\tlocal h = tonumber(hits) or 0\n\tif p >= 2 and h > 0 and h % 3 == 0 then\n\t\treturn 2\n\tend\n\treturn 1\nend\n\nfunction PickaxeJuice.isRare(grade): boolean\n\tlocal g = tonumber(grade)\n\t\n\treturn g ~= nil and g == g and g ~= math.huge and g ~= -math.huge and g >= PickaxeJuice.CONFIG.rareGrade\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round02  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p11_pickaxe.py 2  # after fix
+----------------------------------------------------------------------
+Ran 398 tests in 0.316s
+
+OK
