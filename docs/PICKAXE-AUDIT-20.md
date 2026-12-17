@@ -192,6 +192,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 9 round 18** - takePrompt reports an addCores error separately from a full bag. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round18.py`. Proof: `captures/pickaxe-audit-pass9/round-18/`.
+
 - **Pass 9 round 17** - takeCores sanitizes a NaN or fractional count. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round17.py`. Proof: `captures/pickaxe-audit-pass9/round-17/`.
 
 - **Pass 9 round 16** - addCores rejects a nil or malformed core before the bag or save. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round16.py`. Proof: `captures/pickaxe-audit-pass9/round-16/`.

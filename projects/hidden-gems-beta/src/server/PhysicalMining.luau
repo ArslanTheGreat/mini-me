@@ -740,15 +740,23 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 			return
 		end
 					-- Pass 5 round 12: a failing addCores must not leave the take prompt stuck as taken.
+			local addErr = nil
 					local okAdd, held = pcall(function()
 						local held = Mining.addCores(who, row)
 						return held
 					end)
 			if not okAdd then
+				addErr = held
 				held = nil
 			end
 			if not held then
 				taken = false
+				-- Pass 9 round 18: a real addCores error is not a full bag; keep the prompt open with an error line.
+				if addErr ~= nil then
+					who:SetAttribute("BETA_Toast", "Could not take the core. Try again.")
+					print(string.format("[Mining] take prompt failed by %s: %s", who.Name, tostring(addErr)))
+					return
+				end
 				who:SetAttribute("BETA_Toast", string.format("Bag is full (%d cores). Cut a core at the bench.", Mining.CAPACITY or 0))
 				print(string.format("[Mining] take prompt refused by %s: bag is full", who.Name))
 				return

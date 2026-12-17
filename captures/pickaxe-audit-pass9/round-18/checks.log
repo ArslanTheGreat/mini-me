@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 9 ROUND 18
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round18.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round18  # before fix
+F
+======================================================================
+FAIL: test_take_prompt_error_vs_full (scripts.test.test_pickaxe_pass9_round18.PickaxePass9Round18Test.test_take_prompt_error_vs_full)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round18.py", line 18, in test_take_prompt_error_vs_full
+    self.assertIn("local addErr = nil", fn)
+AssertionError: 'local addErr = nil' not found in 'takePrompt.Triggered:Connect(function(who)\n\t\tif taken then return end\n\t\ttaken = true\n\t\tlocal Mining = sibling("MiningService")\n\t\tif not Mining then\n\t\t\twho:SetAttribute("BETA_Toast", "Cores are not kept in this place")\n\t\t\tprint("[Mining] take prompt: no MiningService here, core dropped")\n\t\t\tcore:Destroy()\n\t\t\treturn\n\t\tend\n\t\t\t\t\t\n\t\t\t\t\tlocal okAdd, held = pcall(function()\n\t\t\t\t\t\tlocal held = Mining.addCores(who, row)\n\t\t\t\t\t\treturn held\n\t\t\t\t\tend)\n\t\t\tif not okAdd then\n\t\t\t\theld = nil\n\t\t\tend\n\t\t\tif not held then\n\t\t\t\ttaken = false\n\t\t\t\twho:SetAttribute("BETA_Toast", string.format("Bag is full (%d cores). Cut a core at the bench.", Mining.CAPACITY or 0))\n\t\t\t\tprint(string.format("[Mining] take prompt refused by %s: bag is full", who.Name))\n\t\t\t\treturn\n\t\t\tend\n\t\t\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round18 scripts.test.test_pickaxe_pass5_round12  # after fix
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+EXIT=0
