@@ -625,6 +625,9 @@ function CardArt.draw(parent, g, opts)
 	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
+	if not string.find(zoneName, "%S") then
+		zoneName = "?"
+	end
 	local attackName, attackText = abilityParts(g)
 	local rawCount = safeNumber(opts.count) or safeNumber(g.level) or 0
 	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then

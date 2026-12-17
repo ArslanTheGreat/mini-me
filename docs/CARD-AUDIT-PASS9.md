@@ -122,3 +122,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a static neutral TITLE_HIGHLIGHT_INK Page stat top line inside statStrip at 0.04, 0.08 scale width 0.92 height 0.1 with 0.5 transparency and ZIndex 2 after the strip edge and before the facts label; strip size, edge and facts kept.
 - **Test:** `scripts/test/test_card_pass9_round17.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line Page stat top block present inside statStrip before the facts label. TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - not-met veil blank zone fallback
+
+- **Fault / gap:** a row with a table, number or space-only zoneName left the not-met veil Where line blank, so a locked card showed her tag with no place beside it.
+- **Fix:** after cleaning control characters from zoneName, replace a name with no visible text by ?; the short string guard, Where line layout and veil opacity stay the same.
+- **Test:** `scripts/test/test_card_pass9_round18.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line zoneName placeholder guard present after control clean and before the Where line. TEST ONLY, 0 Studio Play frames.
