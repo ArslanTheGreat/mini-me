@@ -24,7 +24,7 @@ local PickaxeLadder = require(script.Parent:WaitForChild("PickaxeLadder"))
 
 local PickaxeJuice = {}
 
-PickaxeJuice.FEEL_PASS = 6
+PickaxeJuice.FEEL_PASS = 7
 
 PickaxeJuice.CONFIG = {
 	-- one switch for the whole pass: false and every effect below stops, with no other edit
@@ -397,7 +397,7 @@ function PickaxeJuice.hitStreakBarHold(streak): number
 end
 
 function PickaxeJuice.feelSummary(): string
-	return string.format("pass %d: landing/accel/idle/speed carry, pass 5 transition/shift/lean/lift, pass 6 transition/shift/lean/lift/settle, streak reach/bar/pitch/afterglow/warm/stagger/glow/hot/up/volume/span/tint/size/hold/tail, sparks %d, slash %.2f s, impact joined on hit",
+	return string.format("pass %d: landing/accel/idle/speed carry, pass 5 transition/shift/lean/lift, pass 6 transition/shift/lean/lift/settle, pass 7 push/settle/lean/stagger/flash/heat/hold, streak reach/bar/pitch/afterglow/warm/stagger/glow/hot/up/volume/span/tint/size/hold/tail, sparks %d, slash %.2f s, impact joined on hit",
 		PickaxeJuice.FEEL_PASS,
 		math.floor(tonumber(PickaxeJuice.CONFIG.sparkCount) or 0),
 		PickaxeJuice.linger("slashSeconds", 1.0))

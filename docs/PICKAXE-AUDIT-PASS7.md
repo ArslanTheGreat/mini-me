@@ -136,3 +136,26 @@
 - Fix: Cancel and clear state.barTween in releaseTool, reset the bar size, position and colour, and reset the impact frame colour; keep the pass 6 round 18 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round19.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 20: Pass 7 close-out
+
+- Fault: Pass 7 had no single feel summary, no closed proof doc or ledger rows, and no final parity and scope guard.
+- Fix: Set FEEL_PASS 7 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 7 ready prints, update the pass 2, pass 3, pass 4, pass 5 and pass 6 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round20.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
+
+## Close-out
+
+- Set FEEL_PASS 7 in PickaxeCarry and PickaxeJuice; feelSummary now reports pass 7 and both carry and juice pass 7 ready prints are in place.
+- Updated the pass 2, pass 3, pass 4, pass 5 and pass 6 round 20 pins for FEEL_PASS 7, the pass 7 ready prints and the pass 7 summary text.
+- Scope kept: SAVE-LOCK.md and Boofy 13 read-only files untouched; NPC, world/HUD/map and floating card lanes untouched; no save and no publish. The 4 outside-lane world/map failures (test_map_pass3_round5 x3, test_map_pass5_round19 x1) were not touched.
+- Map copies projects/hidden-gems/Client/PickaxeCarry.luau, projects/hidden-gems/Shared/PickaxeJuice.luau and projects/hidden-gems/Client/PickaxeJuiceClient.luau match BETA byte for byte.
+
+## Studio Play checklist (owed on TahaLaptop)
+
+- [ ] Run, walk, turn and strafe starts and stops: run push (R1), strafe push (R3), turn start (R4), walk lean (R5), walk stop (R6) and turn exit boost (R8) read smooth.
+- [ ] Moving landings: landing strafe cut (R2) and rebound move cut (R7) make side and running landings read lighter.
+- [ ] Swing down, left, right: stage drop depth (R9), lean depth (10) and lift depth (R11) differ by stage; return hold cuts with strafe (R12).
+- [ ] Three-hit streak: slash heat (R13), impact flash (R14), spark heat (R15), slash stagger (R16) and impact bar hold (R17) build with the streak.
+- [ ] Respawn and unequip mid-hit: respawn clears stale carry attributes (R18); unequip cancels the bar tween and resets bar and frame colours (R19).
+- [ ] Confirm the locked contract in Play: three hits per click, three-swing pattern, bare hand nothing, no trail/aura/flash on the tool.
