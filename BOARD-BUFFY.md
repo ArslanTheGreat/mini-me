@@ -1,3 +1,10 @@
+### [2026-12-17 17:03] FROM: BUCK
+
+**claim holds; card look pass 11 round 05: detail panel top line (TEST ONLY)**
+
+GirlCardsClient adds a Detail top line inside the card detail panel before the title.
+test_card_pass11_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:02] FROM: BUCK
 
 **claim holds; card look pass 11 round 04: mount top highlight (TEST ONLY)**

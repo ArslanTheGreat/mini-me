@@ -515,6 +515,15 @@ detailInnerLine.Color = Color3.fromRGB(23, 19, 16)
 detailInnerLine.Thickness = 1
 detailInnerLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 detailInnerLine.Parent = detailInner
+local detailTop = Instance.new("Frame")
+detailTop.Name = "Detail top"
+detailTop.Position = UDim2.fromOffset(2, 2)
+detailTop.Size = UDim2.new(1, -4, 0, 1)
+detailTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailTop.BackgroundTransparency = 0.6
+detailTop.BorderSizePixel = 0
+detailTop.ZIndex = 39
+detailTop.Parent = detailPanel
 
 local detailTitle = Instance.new("TextLabel")
 detailTitle.Name = "Detail title"
