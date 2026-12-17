@@ -1381,7 +1381,11 @@ local function onImpact(at, _tier, hitColour, breaking)
 	end
 	state.lastHitClock = now
 	state.hitHeat = math.min(finiteNumber(CONFIG.hitStreakMax, 0.24), (state.hitStreak or 0) * finiteNumber(CONFIG.hitStreakStep, 0.08))
-	local colour = if typeof(hitColour) == "Color3" then hitColour else profileNow().glow
+	local colour = profileNow().glow
+	-- Pass 22 round 15: a NaN or infinite hit Colour channel must not reach the slash or flash.
+	if typeof(hitColour) == "Color3" and hitColour.R == hitColour.R and hitColour.G == hitColour.G and hitColour.B == hitColour.B and math.abs(hitColour.R) ~= math.huge and math.abs(hitColour.G) ~= math.huge and math.abs(hitColour.B) ~= math.huge then
+		colour = hitColour
+	end
 	flash(at, colour)
 	runFx("slash", slash, at, colour)
 	runFx("sparks", sparks, at, colour)

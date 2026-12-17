@@ -1,5 +1,11 @@
 ### [2026-12-17 23:58] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 22 round 15: PickaxeJuiceClient.onImpact uses a finite hitColour only (TEST ONLY)**
+
+PickaxeJuiceClient.onImpact uses a hitColour only when its channels are finite; BETA and map copies synced; TEST ONLY.
+
+### [2026-12-17 23:58] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 22 round 14: PickaxeJuiceClient.slash validates the fallback root look vector (TEST ONLY)**
 
 PickaxeJuiceClient.slash validates the fallback root look vector; BETA and map copies synced; TEST ONLY.
