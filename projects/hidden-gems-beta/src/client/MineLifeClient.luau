@@ -720,6 +720,12 @@ local touchInput = nil
 local function onSwingAction(_name: string, state: Enum.UserInputState, input)
 	if state == Enum.UserInputState.Begin then
 		if input and input.UserInputType == Enum.UserInputType.Touch then
+			-- Pass 9 round 3: a touch that starts on an open HUD panel is not a swing tap, even if the panel closes first.
+			if edgeMenuOpen() then
+				touchStart = nil
+				touchInput = nil
+				return Enum.ContextActionResult.Pass
+			end
 			touchStart = input.Position
 			touchInput = input
 			return Enum.ContextActionResult.Pass

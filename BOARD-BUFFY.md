@@ -1287,6 +1287,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 9 round 3: A touch that starts on an open HUD panel is not kept as a swing tap — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-03/`; test `scripts/test/test_pickaxe_pass9_round03.py`.
 - Pass 9 round 2: A HUD panel opened during wind-up no longer sends the contact blow — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-02/`; test `scripts/test/test_pickaxe_pass9_round02.py`.
 - Pass 9 round 1: MineLifeClient ignores an open HUD panel and swings behind it — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-01/`; test `scripts/test/test_pickaxe_pass9_round01.py`.
 - Pass 8 round 20: MineLife.resetVitals clears stale swing timing attributes on respawn — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-20/`; test `scripts/test/test_pickaxe_pass8_round20.py`.

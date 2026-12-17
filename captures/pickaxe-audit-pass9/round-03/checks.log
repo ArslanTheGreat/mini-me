@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 9 ROUND 03
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round03.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round03  # before fix
+F
+======================================================================
+FAIL: test_edge_menu_guard_on_touch_begin (scripts.test.test_pickaxe_pass9_round03.PickaxePass9Round03Test.test_edge_menu_guard_on_touch_begin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round03.py", line 19, in test_edge_menu_guard_on_touch_begin
+    self.assertIn("if edgeMenuOpen() then", begin)
+AssertionError: 'if edgeMenuOpen() then' not found in 'if input and input.UserInputType == Enum.UserInputType.Touch then\n\t\t\ttouchStart = input.Position\n\t\t\ttouchInput = input\n\t\t\treturn Enum.ContextActionResult.Pass\n\t\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round03 scripts.test.test_pickaxe_pass3_round14 scripts.test.test_pickaxe_pass4_round12  # after fix
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+EXIT=0

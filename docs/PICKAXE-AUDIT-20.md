@@ -192,6 +192,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 9 round 03** - A touch that starts on an open HUD panel is not kept as a swing tap. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round03.py`. Proof: `captures/pickaxe-audit-pass9/round-03/`.
+
 - **Pass 9 round 02** - A HUD panel opened during wind-up no longer sends the contact blow. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round02.py`. Proof: `captures/pickaxe-audit-pass9/round-02/`.
 
 - **Pass 9 round 01** - MineLifeClient ignores an open HUD panel and swings behind it. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round01.py`. Proof: `captures/pickaxe-audit-pass9/round-01/`.

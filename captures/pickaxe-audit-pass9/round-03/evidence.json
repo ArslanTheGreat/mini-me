@@ -1,0 +1,36 @@
+{
+  "pass": 9,
+  "round": 3,
+  "title": "A touch that starts on an open HUD panel is not kept as a swing tap",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "MineLifeClient.onSwingAction stored touchStart on Touch Begin even while a HUD panel was open, so closing the panel before the finger lifted could swing from a HUD tap; Begin now drops that touch when EdgeMenu is open.",
+  "test_file": "scripts/test/test_pickaxe_pass9_round03.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass9_round03 scripts.test.test_pickaxe_pass3_round14 scripts.test.test_pickaxe_pass4_round12",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass9/round-03/checks.log",
+    "captures/pickaxe-audit-pass9/round-03/evidence.json",
+    "captures/pickaxe-audit-pass9/round-03/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass9_round03.py"
+  ],
+  "test_count_mirror": 2892
+}
