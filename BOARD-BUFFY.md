@@ -1,3 +1,10 @@
+### [2026-12-17 00:36] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 13: PlayerMoves vault and climb probes reject non-finite root, move and look inputs (TEST ONLY)**
+
+PlayerMoves probeVault and probeClimbWall return nil on non-finite root/look and sanitize move X/Z before NaN raycasts; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:35] FROM: BUCK
 
 **claim holds; movement audit pass 17 round 12: PlayerMoves.JumpRequest guards dead/NaN/seated/ragdoll bodies and non-finite jump values (TEST ONLY)**

@@ -350,6 +350,38 @@ class MovementPass17Test(unittest.TestCase):
         self.assertEqual(50, jump_y(False, 50, -3))
         self.assertIsNone(None)
 
+    # ------------------------------------------------------------------ round 13
+    def test_round13_player_moves_vault_and_climb_probes_reject_nonfinite_inputs(self) -> None:
+        vault = self.section(self.moves_text, "local function probeVault", "UserInputService.JumpRequest:Connect")
+        climb = self.section(self.moves_text, "local function probeClimbWall", "local function writeParkour")
+        for fn in (vault, climb):
+            self.assertIn("local pos = root.Position; if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then return nil end", fn)
+            self.assertIn("local mx = move.X; local mz = move.Z; if mx ~= mx or mz ~= mz or math.abs(mx) == math.huge or math.abs(mz) == math.huge then mx, mz = 0, 0 end; local flat = Vector3.new(mx, 0, mz)", fn)
+            self.assertIn("if look.X ~= look.X or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Z) == math.huge then return nil end", fn)
+            self.assertIn("if flat.Magnitude ~= flat.Magnitude or flat.Magnitude < 0.01 then", fn)
+
+        def probe(root_ok, mx, mz, lx, lz):
+            def ok(v):
+                return isinstance(v, (int, float)) and v == v and abs(v) != math.inf
+            if not root_ok:
+                return None
+            if not ok(mx) or not ok(mz):
+                mx, mz = 0.0, 0.0
+            flat_mag = (mx * mx + mz * mz) ** 0.5
+            if flat_mag > 0.1:
+                return (mx / flat_mag, mz / flat_mag)
+            if not ok(lx) or not ok(lz):
+                return None
+            mag = (lx * lx + lz * lz) ** 0.5
+            if mag < 0.01:
+                return None
+            return (lx / mag, lz / mag)
+
+        self.assertIsNone(probe(False, 0, -1, 0, -1))
+        self.assertEqual((0.0, -1.0), probe(True, float("nan"), float("nan"), 0, -1))
+        self.assertIsNone(probe(True, float("nan"), float("nan"), float("nan"), float("nan")))
+        self.assertEqual((0.0, -1.0), probe(True, 0, -1, float("nan"), 0))
+
 
 if __name__ == "__main__":
     unittest.main()

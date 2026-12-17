@@ -196,15 +196,17 @@ end
 
 local function probeVault(hum, root, character)
 	local V = Parkour.CFG.vault
+	local pos = root.Position; if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then return nil end
 	local move = hum.MoveDirection
-	local flat = Vector3.new(move.X, 0, move.Z)
+	local mx = move.X; local mz = move.Z; if mx ~= mx or mz ~= mz or math.abs(mx) == math.huge or math.abs(mz) == math.huge then mx, mz = 0, 0 end; local flat = Vector3.new(mx, 0, mz)
 	local dir
 	if flat.Magnitude > 0.1 then
 		dir = flat.Unit
 	else
 		local look = root.CFrame.LookVector
+		if look.X ~= look.X or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Z) == math.huge then return nil end
 		flat = Vector3.new(look.X, 0, look.Z)
-		if flat.Magnitude < 0.01 then
+		if flat.Magnitude ~= flat.Magnitude or flat.Magnitude < 0.01 then
 			return nil
 		end
 		dir = flat.Unit
@@ -397,15 +399,17 @@ end
 -- ITEM 5: the wall probe for climb. It returns plain numbers only, so Parkour can stay rules-only. The ray
 -- runs forward from chest height at most `reach` 3.0 studs; the top is the hit part's box top above the feet.
 local function probeClimbWall(hum, root, character)
+	local pos = root.Position; if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then return nil end
 	local move = hum.MoveDirection
-	local flat = Vector3.new(move.X, 0, move.Z)
+	local mx = move.X; local mz = move.Z; if mx ~= mx or mz ~= mz or math.abs(mx) == math.huge or math.abs(mz) == math.huge then mx, mz = 0, 0 end; local flat = Vector3.new(mx, 0, mz)
 	local dir
 	if flat.Magnitude > 0.1 then
 		dir = flat.Unit
 	else
 		local look = root.CFrame.LookVector
+		if look.X ~= look.X or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Z) == math.huge then return nil end
 		flat = Vector3.new(look.X, 0, look.Z)
-		if flat.Magnitude < 0.01 then
+		if flat.Magnitude ~= flat.Magnitude or flat.Magnitude < 0.01 then
 			return nil
 		end
 		dir = flat.Unit

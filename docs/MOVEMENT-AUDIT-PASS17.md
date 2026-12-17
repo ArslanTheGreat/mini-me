@@ -145,3 +145,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 12 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
 **New problems:** None new; vault and climb probes are round 13.
 
+### Round 13 - PlayerMoves vault and climb probes reject non-finite root, move and look inputs (fix)
+**Roasted:** `probeVault` and `probeClimbWall` read `root.Position`, `hum.MoveDirection` and `root.CFrame.LookVector` raw. A non-finite root position built a NaN floor raycast origin; NaN or infinite move components passed `flat.Magnitude > 0.1` or fell through, and a NaN look passed `flat.Magnitude < 0.01` (NaN comparison is false) and became a NaN `dir.Unit` passed to `workspace:Raycast`. The pass 17 round 13 test failed first on the old probes.
+**Fixed:** Edited both probes in `projects/hidden-gems-beta/src/client/PlayerMoves.luau`: each refuses a non-finite root position with nil before raycasts; move X/Z are sanitized to numeric finite (else 0) before the flat test; look X/Z non-finite returns nil; the fallback magnitude check also rejects NaN. No gait, parkour or BACKWARD_DOT value changed.
+**Verified:** TEST ONLY. Pass 17 round 13 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
+**New problems:** None new; SprintWind direction guards are round 14.
+
