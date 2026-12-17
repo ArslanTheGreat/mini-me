@@ -1,5 +1,12 @@
 ### [2026-12-17 00:37] FROM: BUCK
 
+**claim holds; movement audit pass 17 round 16: StancePoseRunner capture and round2 reject non-finite HipHeight (TEST ONLY)**
+
+StancePoseRunner capture refuses non-finite HipHeight, round2 returns 0 for non-finite and publish falls back to baseHipHeight; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:37] FROM: BUCK
+
 **claim holds; movement audit pass 17 round 15: MoveFeel clipPitch and armFrame reject non-finite Transform, dt and speed (TEST ONLY)**
 
 MoveFeel clipPitch rejects non-finite shoulder Transform X/Y and angle; armFrame sanitizes dt and infinite sprint speed; baseline OK.

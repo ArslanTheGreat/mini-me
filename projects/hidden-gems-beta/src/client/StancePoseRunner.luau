@@ -32,6 +32,7 @@ local JOINT_KEYS = {
 }
 
 local function round2(value: number): number
+	if type(value) ~= "number" or value ~= value or math.abs(value) == math.huge then return 0 end
 	return math.floor(value * 100 + 0.5) / 100
 end
 
@@ -53,6 +54,7 @@ local function capture(character)
 	if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
 		return nil
 	end
+	local hip = humanoid.HipHeight; if type(hip) ~= "number" or hip ~= hip or math.abs(hip) == math.huge then return nil end
 	local joints = findJoints(character)
 	if not (joints.root and joints.leftHip and joints.rightHip) then
 		if warnedCharacter ~= character then
@@ -70,7 +72,7 @@ local function capture(character)
 		humanoid = humanoid,
 		joints = joints,
 		baseC0 = baseC0,
-		baseHipHeight = humanoid.HipHeight,
+		baseHipHeight = hip,
 		active = false,
 		stance = "stand",
 		wrote = {},
@@ -160,7 +162,7 @@ end
 local function publish(entry, key)
 	local character = entry.character
 	local metrics = StancePose.metrics(key)
-	local currentHip = if entry.humanoid and entry.humanoid.Parent then entry.humanoid.HipHeight else entry.baseHipHeight
+	local currentHip = if entry.humanoid and entry.humanoid.Parent then entry.humanoid.HipHeight else entry.baseHipHeight; if type(currentHip) ~= "number" or currentHip ~= currentHip or math.abs(currentHip) == math.huge then currentHip = entry.baseHipHeight or 0 end
 	local signature = string.format("%s|%.3f", key, currentHip)
 	if entry.published == signature then
 		return

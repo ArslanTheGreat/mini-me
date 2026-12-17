@@ -435,6 +435,28 @@ class MovementPass17Test(unittest.TestCase):
         self.assertAlmostEqual(math.atan2(0.5, 0.5), pitch(0.5, 0.5), places=9)
         self.assertEqual(0.0, 0.0 if math.inf >= 19.5 else 0.0)
 
+    # ------------------------------------------------------------------ round 16
+    def test_round16_stance_pose_capture_and_round2_reject_nonfinite_hipheight(self) -> None:
+        self.assertIn("if type(value) ~= \"number\" or value ~= value or math.abs(value) == math.huge then return 0 end", self.stance_code)
+        cap = self.section(self.stance_code, "local function capture", "local function restorePose")
+        self.assertIn("local hip = humanoid.HipHeight; if type(hip) ~= \"number\" or hip ~= hip or math.abs(hip) == math.huge then return nil end", cap)
+        self.assertIn("baseHipHeight = hip,", cap)
+        pub = self.section(self.stance_code, "local function publish", "local function frame")
+        self.assertIn("if type(currentHip) ~= \"number\" or currentHip ~= currentHip or math.abs(currentHip) == math.huge then currentHip = entry.baseHipHeight or 0 end", pub)
+
+        def round2(value):
+            if not isinstance(value, (int, float)) or value != value or abs(value) == math.inf:
+                return 0.0
+            return math.floor(value * 100 + 0.5) / 100
+
+        self.assertEqual(0.0, round2(float("nan")))
+        self.assertEqual(0.0, round2(math.inf))
+        self.assertEqual(3.56, round2(3.564))
+        cap_ok = lambda hip: None if not isinstance(hip, (int, float)) or hip != hip or abs(hip) == math.inf else hip
+        self.assertIsNone(cap_ok(float("nan")))
+        self.assertIsNone(cap_ok(math.inf))
+        self.assertEqual(2.0, cap_ok(2.0))
+
 
 if __name__ == "__main__":
     unittest.main()

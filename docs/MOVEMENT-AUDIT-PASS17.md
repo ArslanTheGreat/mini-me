@@ -163,3 +163,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 15 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; Right Shoulder C0 only and no Right Shoulder.Transform write were added.
 **New problems:** None new; StancePoseRunner HipHeight guards are round 16.
 
+### Round 16 - StancePoseRunner capture and round2 reject non-finite HipHeight (fix)
+**Roasted:** `StancePoseRunner.capture` saved `humanoid.HipHeight` raw, so a NaN or infinite HipHeight became `baseHipHeight`, made every crouch/prone target and `HG_StancePoseHipHeight` NaN, and restored the bad value on stand. `round2` had no guard, so publish wrote NaN for a non-finite current hip or metric. The pass 17 round 16 test failed first on the old source.
+**Fixed:** Edited `projects/hidden-gems-beta/src/client/StancePoseRunner.luau`: `round2` returns 0 for a non-number, NaN or infinite value; `capture` returns nil when HipHeight is not a finite number and stores the checked `hip` as `baseHipHeight`; `publish` falls back to `baseHipHeight or 0` on a non-finite current HipHeight before formatting attributes.
+**Verified:** TEST ONLY. Pass 17 round 16 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
+**New problems:** None new; FootDust speed and root guards are round 17.
+
