@@ -194,11 +194,11 @@ Studio Play checklist stays owed on TahaLaptop.
   `test_card_pictures`, `test_card_look_redesign`, `test_ui_contract`,
   `test_card_ui_rules_captures` -> `Ran 136 tests ... OK (skipped=31)`. BETA and map copies of
   `CardArt.luau` are byte-identical. `proof_ledger.py --check` clean; mirror and source/content
-  digest synced with `maintain.py --ack-source --write --tests 3959` after merge of current
-  `origin/main`; merged test count is 3959 by `unittest` discovery loader (3957 remote + 2 new
-  NPC pass 2 round 02 tests). The full discovery run did not finish inside the cloud VM 300 s
-  command limit; focused card suite 136 OK (skipped=31) and `maintain.py --check --tests 3959`
-  are the gate evidence for this close-out.
+  digest synced with `maintain.py --ack-source --write --tests 3964` after merge of current
+  `origin/main`; merged test count is 3964 by `unittest` discovery loader (after NPC pass 2
+  rounds 03-05 and world pass 2 round 02). The full discovery run did not finish inside the
+  cloud VM 300 s command limit; focused card suite 136 OK (skipped=31) and
+  `maintain.py --check --tests 3964` are the gate evidence for this close-out.
 - **Lock / rules:** `SAVE-LOCK.md` never edited. Boofy's 13 read-only files untouched
   (`HudLayout` stays 72 x 130). Other lanes' files and tests untouched. No save, no publish.
   R6/C0 only, never `Right Shoulder.Transform`, no R15. All 20 rounds `TEST ONLY`, **0 Studio

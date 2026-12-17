@@ -1,3 +1,36 @@
+### [2026-12-17 13:22] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3964 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3964; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:22] FROM: BUCK
+
+**claim holds; world pass 2 round 02: Deep Well readouts reject non-finite state and malformed collections (TEST ONLY)**
+
+Added finiteNumber in DeepWellClient and normalized dust, pityA and pityS; both balance labels and chip use sanitized dust; collection requires a table with string ids and finite positive counts; DW_Shards ignores NaN/infinite. BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:21] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 05: walkers pause for nearby players (TEST ONLY)**
+
+Walkers ignored players and could walk through them. Fix: when the nearest player is inside 4 studs, set entry.pause = 1.2, stop with MoveTo(root.Position), and play idle gait until the timer runs out.
+test_npc_pass2_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:21] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 04: walk gait swings around X (TEST ONLY)**
+
+Walk hips and shoulders used Z roll, so legs swung sideways instead of forward. Fix: animateWalk writes CFrame.Angles(swing * amp, 0, 0) on hips and opposite values on shoulders, C0 only.
+test_npc_pass2_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:21] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 03: head look-at uses offset and Y yaw (TEST ONLY)**
+
+Idle head look-at turned the neck around Z (roll) and fed a world position into VectorToObjectSpace. Fix: subtract entry.root.Position from nearest, clamp yaw to 0.9, and write Neck C0 with CFrame.Angles(0, headYaw, 0).
+test_npc_pass2_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:21] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 02: named mouth and brows from hair and accent (TEST ONLY)**
