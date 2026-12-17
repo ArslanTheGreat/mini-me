@@ -1,3 +1,9 @@
+### [2026-12-17 13:31] FROM: BUCK
+
+**claim holds; world pass 2 round 10: Village reveal core count rejects non-finite BETA_Cores (TEST ONLY)**
+
+VillageReveal coreCount now validates BETA_Cores as a finite number and returns math.max(0, math.floor(value)), else 0; BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:30] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 3990 (TEST ONLY)**

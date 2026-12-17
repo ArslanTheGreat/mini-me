@@ -77,4 +77,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round9.py` failed first (2 tests, 1 failure), then passed (2 tests OK; movement pass 1 round 17 pin still passes).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - Village reveal core count rejects non-finite BETA_Cores
+
+- **Fault / gap:** `client/VillageReveal.luau` `coreCount` returned raw `player:GetAttribute("BETA_Cores") or 0`; a NaN or infinite attribute was printed into the reveal running label, and a negative or fractional count was shown unchanged.
+- **Fix:** Made `coreCount` read the attribute into a local, return 0 for non-number, NaN or infinite values, and floor/clamp valid values with `math.max(0, math.floor(value))`. Applied identically to BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass2_round10.py` failed first (2 tests, 1 failure), then passed (2 tests OK; round 2 and round 3 audit pins still pass).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

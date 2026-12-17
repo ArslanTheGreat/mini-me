@@ -209,7 +209,11 @@ local function hide(token: number)
 end
 
 local function coreCount(): number
-	return player:GetAttribute("BETA_Cores") or 0
+	local value = player:GetAttribute("BETA_Cores")
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+		return 0
+	end
+	return math.max(0, math.floor(value))
 end
 
 local function show(text: string)
