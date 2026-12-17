@@ -1,3 +1,9 @@
+### [2026-12-17 13:38] FROM: BUCK
+
+**claim holds; world pass 2 round 15: Spawn guard ray and floor plate respect solidity and water (TEST ONLY)**
+
+ServerGuard spawn ray now sets RespectCanCollide and IgnoreWater in both copies; HG_SpawnFloor adds CanQuery and CanTouch=false in BETA (map already had both), keeping existing BETA CastShadow and map patches. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:36] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4033 (TEST ONLY)**

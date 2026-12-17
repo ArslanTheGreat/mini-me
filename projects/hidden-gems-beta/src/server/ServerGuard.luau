@@ -76,6 +76,8 @@ function Guard.fixSpawns()
 		local params = RaycastParams.new()
 		params.FilterType = Enum.RaycastFilterType.Exclude
 		params.FilterDescendantsInstances = { good }
+		params.RespectCanCollide = true
+		params.IgnoreWater = true
 		local hit = workspace:Raycast(good.Position + Vector3.new(0, 12, 0), Vector3.new(0, -60, 0), params)
 		if hit then
 			local floorY = hit.Position.Y
@@ -108,6 +110,8 @@ function Guard.fixSpawns()
 			plate.Size = Vector3.new(math.max(12, good.Size.X), 1, math.max(12, good.Size.Z))
 			plate.Anchored = true
 			plate.CanCollide = true
+			plate.CanQuery = true
+			plate.CanTouch = false
 			plate.Transparency = 1
 			plate.CastShadow = false
 			plate.Parent = workspace

@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:38 Central (Thursday) (BUCK) - world audit pass 2 round 15 (TEST ONLY)
+
+- **Round 15:** ServerGuard spawn levelling ray now sets RespectCanCollide and IgnoreWater and BETA HG_SpawnFloor adds CanQuery/CanTouch=false in BETA and map copies (`server/ServerGuard.luau`); test_world_pass2_round15 failed first then 2 OK; spawn guard pin green.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:36 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4033 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

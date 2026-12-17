@@ -91,6 +91,7 @@ function Guard.fixSpawns()
 		params.FilterType = Enum.RaycastFilterType.Exclude
 		params.FilterDescendantsInstances = { good }
 		params.RespectCanCollide = true
+		params.IgnoreWater = true
 		local hit = workspace:Raycast(good.Position + Vector3.new(0, 12, 0), Vector3.new(0, -60, 0), params)
 		if hit then
 			local floorY = hit.Position.Y

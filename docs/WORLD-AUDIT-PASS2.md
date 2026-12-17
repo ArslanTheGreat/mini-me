@@ -112,4 +112,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - Spawn guard ray and floor plate respect solidity and water
+
+- **Fault / gap:** `server/ServerGuard.luau` spawn levelling used a RaycastParams without `RespectCanCollide` in BETA and without `IgnoreWater` in either copy, so the ray could choose non-colliding decor or a water surface as the spawn floor height. BETA's `HG_SpawnFloor` plate also lacked `CanQuery` and `CanTouch = false`, so other rays ignored the real floor and touches could reach it.
+- **Fix:** Set `params.RespectCanCollide = true` and `params.IgnoreWater = true` on the shared spawn ray params used by both `hit` and `down` rays, and set `plate.CanQuery = true` and `plate.CanTouch = false` on the BETA floor plate (the map copy already had both). Existing BETA CastShadow and map-only patches preserved.
+- **Test:** `scripts/test/test_world_pass2_round15.py` failed first (2 tests, 1 failure), then passed (2 tests OK; first-two-minutes spawn guard pin passes).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
