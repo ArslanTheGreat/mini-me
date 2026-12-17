@@ -208,6 +208,12 @@ local buildCreature
 -- Pass 84: the player's own hit, reachable. This is the same damage() the swing uses, including
 -- the fight bond, so a test can drive it without a direct addBond call.
 function MineLife.playerHit(player: Player, model: Model, amount: number?)
+	-- Pass 5 round 7: a dead player cannot hit a creature through the public hook.
+	local ch = player and player.Character
+	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	if ch and (not hum or (type(hum.Health) == "number" and hum.Health <= 0)) then
+		return false, "dead player"
+	end
 	for i, c in ipairs(alive) do
 		if c.model == model then
 			hitCreature(i, amount or 8, player, player.Name)

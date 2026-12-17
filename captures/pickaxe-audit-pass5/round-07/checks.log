@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 07
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round07.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round07  # before fix
+F
+======================================================================
+FAIL: test_player_hit_refuses_dead_player (scripts.test.test_pickaxe_pass5_round07.PickaxePass5Round07Test.test_player_hit_refuses_dead_player)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round07.py", line 18, in test_player_hit_refuses_dead_player
+    self.assertIn("local ch = player and player.Character", fn)
+AssertionError: 'local ch = player and player.Character' not found in 'function MineLife.playerHit(player: Player, model: Model, amount: number?)\n\tfor i, c in ipairs(alive) do\n\t\tif c.model == model then\n\t\t\thitCreature(i, amount or 8, player, player.Name)\n\t\t\treturn true, string.format("%s hit %s", player.Name, c.kind)\n\t\tend\n\tend\n\treturn false, "not a live creature"\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round07 scripts.test.test_verdant_roots scripts.test.test_pickaxe_pass4_round02  # after fix
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.002s
+
+OK
+EXIT=0

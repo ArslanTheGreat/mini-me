@@ -1090,6 +1090,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 5 round 7: Refuse a dead player in MineLife.playerHit — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-07/`; test `scripts/test/test_pickaxe_pass5_round07.py`.
 - Pass 5 round 6: Hit creatures from the end in the MineLife Swing listener — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-06/`; test `scripts/test/test_pickaxe_pass5_round06.py`.
 - Pass 5 round 5: Guard zero-length shove before Unit in MineLife.hitCreature — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-05/`; test `scripts/test/test_pickaxe_pass5_round05.py`.
 - Pass 5 round 4: Skip dead players in MineLife.hurt — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-04/`; test `scripts/test/test_pickaxe_pass5_round04.py`.
