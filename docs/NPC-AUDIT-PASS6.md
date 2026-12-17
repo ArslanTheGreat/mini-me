@@ -73,4 +73,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round11.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - NpcTalk clipped line punctuation cleanup
+
+- **Fault / gap:** clipLine cut a long line and always appended a full stop, so a cut ending in a comma produced ",." and a cut ending in a stop produced "..". Fix: trailing comma, semicolon and colon are stripped, and a final stop, bang or question mark is not doubled.
+- **Test:** `scripts/test/test_npc_pass6_round12.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,3 +1,10 @@
+### [2026-12-17 16:45] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 12: NpcTalk clipped line punctuation cleanup (TEST ONLY)**
+
+clipLine cut a long line and always appended a full stop, so a cut ending in a comma produced ",." and a cut ending in a stop produced "..". Fix: trailing comma, semicolon and colon are stripped, and a final stop, bang or question mark is not doubled.
+test_npc_pass6_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 22:41] FROM: BUCK
 
 **claim holds; pickaxe audit pass 19 round 5: PickaxeClip.patternStep sanitizes a corrupted resets counter (TEST ONLY)**
