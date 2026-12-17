@@ -45,3 +45,10 @@
 - Fix: Add AIR_RISE_HEAD 0.02, compute rise from negative fall speed and subtract air * rise * airRiseHead * carryWeight from headBack after the air fall lift.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round06.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 07: Air walk cut
+
+- Fault: Walking off a ledge kept the full walk bob in the air, so it fought the air tuck.
+- Fix: Add AIR_WALK_CUT 0.5 and subtract walkWave * walkBob * pace * air * airWalkCut * carryWeight from lift after the carry weight fold.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round07.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "Pickaxe feel pass 8: finer carry starts and stops, stage depth and timing, combined hit moment, cleanup (TEST ONLY)",
-      "detail": "R01: Run stop settle. Add RUN_STOP 0.018 and RUN_STOP_BLEND 0.12, detect the run target dropping below 0.05 from above 0.2 into st.runStop, dip the carry by it, expose runStop in the pose and HG_PickCarryRunStop, and reset the fields in attach. R02: Sprint head drop. Add SPRINT_HEAD_DROP 0.010 and subtract run * sprintHeadDrop * carryWeight from headBack after the walk head drop. R03: Strafe run lean boost. Add STRAFE_RUN_LEAN 0.35 and add strafe * run * strafeRunLean * strafeLean * carryWeight to side after the strafe push accent. R04: Turn run sway boost. Add TURN_RUN_SWAY 0.4 and add turn * run * turnRunSway * turnSway * carryWeight to side after the turn bank and lag. R05: Landing head dip. Add LAND_HEAD 0.03 and subtract land * landHead * carryWeight from headLift after the landing dip. R06: Air rise head set. Add AIR_RISE_HEAD 0.02, compute rise from negative fall speed and subtract air * rise * airRiseHead * carryWeight from headBack after the air fall lift."
+      "detail": "R01: Run stop settle. Add RUN_STOP 0.018 and RUN_STOP_BLEND 0.12, detect the run target dropping below 0.05 from above 0.2 into st.runStop, dip the carry by it, expose runStop in the pose and HG_PickCarryRunStop, and reset the fields in attach. R02: Sprint head drop. Add SPRINT_HEAD_DROP 0.010 and subtract run * sprintHeadDrop * carryWeight from headBack after the walk head drop. R03: Strafe run lean boost. Add STRAFE_RUN_LEAN 0.35 and add strafe * run * strafeRunLean * strafeLean * carryWeight to side after the strafe push accent. R04: Turn run sway boost. Add TURN_RUN_SWAY 0.4 and add turn * run * turnRunSway * turnSway * carryWeight to side after the turn bank and lag. R05: Landing head dip. Add LAND_HEAD 0.03 and subtract land * landHead * carryWeight from headLift after the landing dip. R06: Air rise head set. Add AIR_RISE_HEAD 0.02, compute rise from negative fall speed and subtract air * rise * airRiseHead * carryWeight from headBack after the air fall lift. R07: Air walk cut. Add AIR_WALK_CUT 0.5 and subtract walkWave * walkBob * pace * air * airWalkCut * carryWeight from lift after the carry weight fold."
     },
     {
       "title": "Pickaxe feel pass 7: finer carry transitions, stage swing depth and timing, combined hit moment, cleanup (TEST ONLY)",
@@ -1086,7 +1086,7 @@
     }
   ],
   "checks": [
-    "Pickaxe feel pass 8 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 06/20; focused test scripts/test/test_pickaxe_feel_pass8_round06.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
+    "Pickaxe feel pass 8 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 07/20; focused test scripts/test/test_pickaxe_feel_pass8_round07.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 08/20; focused test scripts/test/test_pickaxe_feel_pass7_round08.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 8 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass8_roundN tests failed first then passed; focused card suite 256 OK (skipped=31); full discovery count 4362 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "The source/content digest gate and local docs/link gate pass through maintain.py with 4456 Python tests mirrored.",
@@ -3247,11 +3247,12 @@
     "Studio Play day/night check owed on TahaLaptop; 0 Play frames"
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "1b0d6ca45f15c3bbcb14cd325d75360461d4f12e63e1493442e9a57afd136dd5",
+  "content_hash": "9435164aa38aab5e8e25ecbe54b72a386c7c8b49f41ecb5d57c3036cc8840c84",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
   "feed": [
+    "Pickaxe feel pass 8 round 07: Air walk cut (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 8 round 06: Air rise head set (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 8 round 05: Landing head dip (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 8 round 04: Turn run sway boost (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",

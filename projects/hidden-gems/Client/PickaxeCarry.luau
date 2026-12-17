@@ -141,6 +141,7 @@ PickaxeCarry.STRAFE_RUN_LEAN = 0.35
 PickaxeCarry.TURN_RUN_SWAY = 0.4
 PickaxeCarry.LAND_HEAD = 0.03
 PickaxeCarry.AIR_RISE_HEAD = 0.02
+PickaxeCarry.AIR_WALK_CUT = 0.5
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -954,6 +955,11 @@ local function feelPose(st, clock, weight)
 	back = back * carryWeight
 	headLift = headLift * carryWeight
 	headBack = headBack * carryWeight
+	local airWalkCut = tonumber(PickaxeCarry.AIR_WALK_CUT) or 0.5
+	if not isFiniteNumber(airWalkCut) or airWalkCut < 0 then
+		airWalkCut = 0.5
+	end
+	lift = lift - walkWave * walkBob * pace * air * airWalkCut * carryWeight
 	local walkLean = tonumber(PickaxeCarry.WALK_LEAN) or 0.010
 	if not isFiniteNumber(walkLean) or walkLean < 0 then
 		walkLean = 0.010
