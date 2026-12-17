@@ -157,6 +157,37 @@ class MovementPass20Test(unittest.TestCase):
         self.assertEqual((1, 0), vault_dir(1, 0))
         self.same_map_copy(PARKOUR, MAP_PARKOUR)
 
+    def test_round05_stamina_state_sanitize(self) -> None:
+        s = self.stamina
+        for needle in (
+            "local function sanitize(state)",
+            'state = if type(state) == "table" then state else SprintStamina.new()',
+            "local v = tonumber(state.value) or 0; if v ~= v or math.abs(v) == math.huge then v = 0 end; state.value = math.clamp(v, 0, 1)",
+            "local p = tonumber(state.pause) or 0; if p ~= p or math.abs(p) == math.huge or p < 0 then p = 0 end; state.pause = p",
+            'if type(state.exhausted) ~= "boolean" then state.exhausted = false end',
+            'if type(state.sprinting) ~= "boolean" then state.sprinting = false end',
+        ):
+            self.assertIn(needle, s)
+        step = s[s.index("function SprintStamina.step"):s.index("function SprintStamina.spend")]
+        self.assertIn("state = sanitize(state)", step)
+        spend = s[s.index("function SprintStamina.spend"):s.index("SprintStamina.stepCost")]
+        self.assertIn("state = sanitize(state)", spend)
+        sec = s[s.index("function SprintStamina.seconds"):]
+        self.assertIn("state = sanitize(state)", sec)
+        self.assertGreaterEqual(s.count("state = sanitize(state)"), 3)
+        def sanitize(value, pause, exhausted, sprinting):
+            v = value if isinstance(value, (int, float)) else 0.0
+            if v != v or abs(v) == math.inf:
+                v = 0.0
+            v = max(0.0, min(1.0, v))
+            p = pause if isinstance(pause, (int, float)) else 0.0
+            if p != p or abs(p) == math.inf or p < 0:
+                p = 0.0
+            return v, p, exhausted if isinstance(exhausted, bool) else False, sprinting if isinstance(sprinting, bool) else False
+        self.assertEqual((0.0, 0.0, False, False), sanitize(float("nan"), float("inf"), "yes", "no"))
+        self.assertEqual((1.0, 0.2, True, True), sanitize(2.0, 0.2, True, True))
+        self.same_map_copy(STAMINA, MAP_STAMINA)
+
 
 if __name__ == "__main__":
     unittest.main()

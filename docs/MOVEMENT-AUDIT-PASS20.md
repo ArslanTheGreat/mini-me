@@ -33,3 +33,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 04 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** vault an obstacle; the arc stays straight, HG_VaultDirection stays finite and no NaN attribute appears.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 05 - SprintStamina sanitizes corrupted value, pause, exhausted and sprinting state (fix)
+**Roasted:** SprintStamina.step, spend and seconds accepted corrupted fields. A NaN state.value stayed NaN through refill, a negative or NaN pause poisoned the refill gate, and non-boolean exhausted or sprinting values were treated as truthy locks.
+**Fixed:** Added a sanitize helper that clamps value 0..1, resets non-finite or negative pause to 0, and normalizes exhausted and sprinting booleans; step, spend and seconds call it first. Map copy synced.
+**Verified:** TEST ONLY. Round 05 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** sprint to empty; walk 18 forced, 0.6 s pause then refill; HG_Stamina and HG_StaminaSeconds stay finite; no NaN or lock.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

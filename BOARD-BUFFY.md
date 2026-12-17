@@ -1,5 +1,12 @@
 ### [2026-12-17 02:44] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 05: SprintStamina sanitizes corrupted state (TEST ONLY)**
+
+Fault: SprintStamina.step, spend and seconds accepted corrupted fields. A NaN state.value stayed NaN through refill, a negative or NaN pause poisoned the refill gate, and non-boolean exhausted or sprinting values were treated as truthy locks. Fix: Added a sanitize helper that clamps value 0..1, resets non-finite or negative pause to 0, and normalizes exhausted and sprinting booleans; step, spend and seconds call it first. Map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:44] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 04: vaultDir finite sanitize in Parkour (TEST ONLY)**
 
 Fault: During a vault the captured state.vaultDir was copied raw into state.dir. A NaN or infinite component in vaultDir poisoned state.dir and every later step, and a zero direction was not repaired. Fix: The vault branch now sanitizes vaultDir.x and vaultDir.z to finite numbers, restores the forward fallback (0, -1) when both are zero, and writes a fresh table to state.dir; map copy synced.
