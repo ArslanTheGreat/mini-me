@@ -101,3 +101,10 @@
 - Fix: Add PickaxeJuice.hitStreakScale(streak) clamped to 0..0.24 and 1.0..1.1, scale the impact frame scale by it before the impact token bump, and keep the pass 7 round 14 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round14.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 15: Streak spark wave
+
+- Fault: Hit streak kept the spark wave at the base amplitude, so the streak burst spread no wider.
+- Fix: Add PickaxeJuice.hitStreakWave(streak) clamped to 0..0.24 and 1.0..1.3, widen waveAmp by it before sizeJitter, and keep the pass 7 round 15 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round15.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
