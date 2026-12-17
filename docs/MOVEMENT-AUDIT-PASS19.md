@@ -107,3 +107,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 12 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 13 - PlayerMoves.isGrounded excludes non-ground humanoid states (fix)
+**Roasted:** isGrounded only rejected Freefall, Jumping and Dead. Climbing, Swimming, Seated, PlatformStanding, Physics and FallingDown all counted as grounded, so vault, slide, roll, dash and climb gates could fire on a body that was not standing on the floor.
+**Fixed:** isGrounded now also rejects Climbing, Swimming, Seated, PlatformStanding, Physics and FallingDown.
+**Verified:** TEST ONLY. Round 13 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

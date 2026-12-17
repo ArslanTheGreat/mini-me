@@ -1,5 +1,11 @@
 ### [2026-12-17 01:49] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 13: PlayerMoves.isGrounded excludes non-ground humanoid states (TEST ONLY)**
+
+isGrounded now also rejects Climbing, Swimming, Seated, PlatformStanding, Physics and FallingDown.
+
+### [2026-12-17 01:49] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 12: Locomotion.pick stops mislabelling parkour moves as run (TEST ONLY)**
 
 Locomotion.pick now reads HG_ParkourMode and returns walk for slide, roll, dash, wallrun, vault, climb and mantle, and suppresses the sprint/run label for crouch and prone.

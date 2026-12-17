@@ -170,3 +170,10 @@ class MovementPass19Test(unittest.TestCase):
         self.assertIn('return "walk"', l)
         self.assertIn('local sprint = (mode ~= "crouch" and mode ~= "prone") and (player:GetAttribute("HG_Sprint") == true', l)
         self.same_map_copy(LOCO, MAP_LOCO)
+
+    def test_round13_isgrounded_excludes_non_ground_states(self) -> None:
+        m = self.moves
+        block = m.split("local function isGrounded(hum)", 1)[1].split("end", 1)[0]
+        for state in ("Climbing", "Swimming", "Seated", "PlatformStanding", "Physics", "FallingDown"):
+            self.assertIn("Enum.HumanoidStateType." + state, block)
+        self.same_map_copy(MOVES, MAP_MOVES)

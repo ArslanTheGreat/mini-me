@@ -183,7 +183,10 @@ end
 local function isGrounded(hum)
 	local state = hum:GetState()
 	return state ~= Enum.HumanoidStateType.Freefall and state ~= Enum.HumanoidStateType.Jumping
-		and state ~= Enum.HumanoidStateType.Dead
+		and state ~= Enum.HumanoidStateType.Dead and state ~= Enum.HumanoidStateType.Climbing
+		and state ~= Enum.HumanoidStateType.Swimming and state ~= Enum.HumanoidStateType.Seated
+		and state ~= Enum.HumanoidStateType.PlatformStanding and state ~= Enum.HumanoidStateType.Physics
+		and state ~= Enum.HumanoidStateType.FallingDown
 end
 
 -- Pass 169: one cached RaycastParams per character for the vault and climb probes.
