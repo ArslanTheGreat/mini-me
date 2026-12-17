@@ -1,0 +1,60 @@
+{
+  "pass": 4,
+  "stage": "final-check",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "rounds": 20,
+  "ledger_rows": 20,
+  "highest_round_commit": "95e80ee77dc09889aa11b7e6e776c517e7275661",
+  "checks": [
+    {
+      "name": "pass4_focused_tests",
+      "command": "python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass4_round*.py'",
+      "exit": 0,
+      "tests": 20,
+      "note": "20 pass 4 round tests pass"
+    },
+    {
+      "name": "proof_ledger",
+      "command": "python3 scripts/proof_ledger.py --check",
+      "exit": 0,
+      "note": "PLAY FRAME 0, PC ONLY 4, TEST ONLY 293"
+    },
+    {
+      "name": "queue_check",
+      "command": "python3 scripts/queue_check.py",
+      "exit": 0,
+      "note": "queues 4, all with DONE, NOW and NEXT"
+    },
+    {
+      "name": "day_page",
+      "command": "python3 scripts/day_page.py --check",
+      "exit": 0,
+      "note": ""
+    },
+    {
+      "name": "truth_check",
+      "command": "python3 tools/truth_check.py",
+      "exit": 0,
+      "note": "13 names on the place side, 146 scripts in the repo, drift 0"
+    },
+    {
+      "name": "diff_check",
+      "command": "git diff --check",
+      "exit": 0,
+      "note": ""
+    },
+    {
+      "name": "full_suite",
+      "command": "python3 -m unittest discover -s scripts/test",
+      "exit": 1,
+      "tests": 2375,
+      "note": "at check time on shared main: 25 failures outside pass 4 (map pass 4-9, count mirror, deploy, place contract, project tree, save safety, named-red test_every_push_posts and test_standing_rules board-silent); 5 skipped; no pass 4 test fails"
+    }
+  ],
+  "result": "pass_test_only"
+}

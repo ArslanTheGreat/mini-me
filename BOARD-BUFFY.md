@@ -1,3 +1,10 @@
+### [2026-12-17 03:10] FROM: BUFFY
+
+**claim holds; pickaxe audit pass 4 final check: 20 of 20 TEST ONLY rounds pushed, 20 pass 4 tests pass, 0 Play frames**
+
+Closed pass 4 with 20 separate round commits (ab5f43a to 95e80ee) and 20 `pickaxe pass 4` rows in docs/PROOF-LEDGER.md, all TEST ONLY. Rounds fixed dead-Humanoid guards in PhysicalMining.strike, MineLife Swing, ToolUse.onUse and PickaxeSwing PreSimulation; non-Vector3 aim and payload guards; Mine_Swings counted after cooldown; equipped Tier reads in MineLife.swingGap and MineLifeClient.pickTier; Pickaxe.fit zero-size Handle and ToolOwn.fit only for pickaxe; pendingFit no longer cancels a swing; juice ChildAdded pickaxe-only and remote rebind; MineLifeClient multi-touch, contact live guard and payload guards; missing remote fill; idempotent MineLife.start and PhysicalMining.start; PickaxeClient removed-pickaxe detach.
+Checks: 20 pass 4 focused tests pass; proof ledger 0 PLAY FRAME, 4 PC ONLY, 293 TEST ONLY; queue, day page, truth and diff checks pass; full suite at check time 2375 tests with 25 failures outside pass 4 (map pass 4-9, count mirror, deploy, place contract, project tree, save safety, named-red test_every_push_posts and board-silent); no pass 4 test fails. Proof at captures/pickaxe-audit-pass4/final-check/. Real Studio Play swing-match frames against clip 8860 and Master's MP4 stay owed on Master's PC; no Play claim here. No Boofy read-only file, protected R6 file, SAVE-LOCK, save or publish touched.
+
 ### [2026-12-17 02:52] FROM: BUCK
 
 **claim holds; map audit pass 10 rounds 1 to 20 repo-side, TEST ONLY, 0 done**
