@@ -161,6 +161,28 @@ for key, row in pairs(RANK) do
 	CardArt.rarityInk[key] = row.colour
 end
 
+-- Pass 231: how many 96 x 140 cards fit in a panel width with gap px between them. Two at a 320 px
+-- phone width (290 px grid), 3 at 360, 4 at 480, 5 at 568; unknown or bad width falls back to 2.
+function CardArt.columns(width, gap)
+	local g = tonumber(gap) or 6
+	local w = tonumber(width)
+	if not w or w ~= w or w < 1 then
+		return 2
+	end
+	local fit = math.floor((w + g) / (CardArt.W + g))
+	if fit < 2 then
+		return 2
+	end
+	if w < 360 then
+		return 2
+	elseif w < 480 then
+		return 3
+	elseif w < 568 then
+		return 4
+	end
+	return math.min(5, fit)
+end
+
 local function frame(parent, name, pos, size, colour)
 	local f = Instance.new("Frame")
 	f.Name = name

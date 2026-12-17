@@ -380,18 +380,19 @@ function drawPageNow()
 			gridFrame.Position = UDim2.new(0, 0, 0, 26)
 			gridFrame.BackgroundTransparency = 1
 			gridFrame.Parent = block
-			-- 3 columns at 320 px wide, 4 at 360, 5 at 480, 2 when the panel is too narrow; cells are 72 x 114
-			-- with 6 px gaps, and a card is never drawn under its design size
+			-- pass 231: cells are the wider 96 x 140 card with 6 px gaps; 2 columns at 320, 3 at 360,
+			-- 4 at 480, 5 at 568; the grid is centred and a card is never drawn under its design size
 			local gridW = math.max(scroll.AbsoluteSize.X, page.AbsoluteSize.X - 30)
-			local cols = HudLayout.cardColumns(gridW)
+			local cols = CardArt.columns(gridW, HudLayout.CARD_GAP)
 			local rows = math.ceil(#group / cols)
-			local gridH = rows * (HudLayout.CARD_H + HudLayout.CARD_GAP) - HudLayout.CARD_GAP
+			local gridH = rows * (CardArt.H + HudLayout.CARD_GAP) - HudLayout.CARD_GAP
 			gridFrame.Size = UDim2.new(1, 0, 0, gridH)
 			block.Size = UDim2.new(1, 0, 0, 26 + gridH)
 			local layout = Instance.new("UIGridLayout")
-			layout.CellSize = UDim2.fromOffset(HudLayout.CARD_W, HudLayout.CARD_H)
+			layout.CellSize = UDim2.fromOffset(CardArt.W, CardArt.H)
 			layout.CellPadding = UDim2.fromOffset(HudLayout.CARD_GAP, HudLayout.CARD_GAP)
 			layout.SortOrder = Enum.SortOrder.LayoutOrder
+			layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 			layout.Parent = gridFrame
 
 			for i, girl in ipairs(group) do

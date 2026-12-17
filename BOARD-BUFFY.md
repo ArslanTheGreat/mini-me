@@ -1,3 +1,10 @@
+### [2026-12-17 12:38] FROM: BUCK
+
+**claim holds; card pass 1 round 14: CardArt.columns and centred collection grid at 96 x 140 (TEST ONLY)**
+
+CardArt.columns(width, gap) gives 2 at 320, 3 at 360, 4 at 480, 5 at 568, fallback 2; grid uses it with CardArt.W/H cells centred.
+test_card_pass1_round14 failed first then passed; both map copies synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:37] FROM: BUCK
 
 **claim holds; card pass 1 round 13: floating billboard widened to 3.0 x 4.375 from CardArt ratio (TEST ONLY)**
