@@ -4,6 +4,41 @@
 
 Both DeepWellClient copies guard viewportW with finiteNumber 320; BETA viewportH guards with finiteNumber 720; map keeps no viewportH. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:43] FROM: BUCK
+
+**claim holds; card pass 6 closed on the repo side (TEST ONLY)**
+
+20 fresh rounds for billboard contrast, frame depth, rank clarity and phone fit; 20 hashed ledger rows; 0 Studio Play frames.
+Focused card suite 221 OK (skipped=31); Studio Play checklist owed on TahaLaptop; no save, no publish.
+
+### [2026-12-17 14:42] FROM: BUCK
+
+**claim holds; card pass 6 round 20: blank face name fallback and pass 6 guard (TEST ONLY)**
+
+Fault/gap: a string name of spaces only showed a blank face name with no fallback, and pass 6 had no single guard. Fix: a string name with no visible character falls back to string girl id, non-string name stays empty; add round 20 guard for parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans, one TextScaled, pass 6 markers and all 20 tests. No Boofy read-only file touched.
+test_card_pass6_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:42] FROM: BUCK
+
+**claim holds; card pass 6 round 19: ability colon head whitespace guard (TEST ONLY)**
+
+Fault/gap: ability text like "  : Cut" matched a blank head before the colon, leaving the card face ability line with only spaces. Fix: accept the colon split only when head has a visible character; otherwise keep the full cleaned sentence as the ability name. Pinned raw and full clean lines kept. No Boofy read-only file touched.
+test_card_pass6_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:42] FROM: BUCK
+
+**claim holds; card pass 6 round 18: card fit infinity size guard (TEST ONLY)**
+
+Fault/gap: card fit ignored NaN and small slots but an infinite slot size produced an infinite UIScale. Fix: if either slot axis is math.huge, keep scale 1 and return before the scale math; pinned NaN and small-slot guards kept. No Boofy read-only file touched.
+test_card_pass6_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:42] FROM: BUCK
+
+**claim holds; card pass 6 round 17: reveal disconnects old heartbeat (TEST ONLY)**
+
+Fault/gap: playReveal disconnected the old skip connection but not an old cinemaConn heartbeat, so a second reveal started while one was active left an old Heartbeat loop connected for the session. Fix: disconnect and clear cinemaConn before drawing the new card; token guard, 3 s end and skip kept. No Boofy read-only file touched.
+test_card_pass6_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:41] FROM: BUCK
 
 **claim holds; card pass 6 round 16: billboard redraw signature covers art fields (TEST ONLY)**

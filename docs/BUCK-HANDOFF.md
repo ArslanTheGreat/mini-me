@@ -3,6 +3,16 @@
 - **Round 3:** BETA/map `DeepWellClient.luau` viewportW uses finiteNumber 320 and BETA viewportH uses finiteNumber 720; map has no viewportH; test_world_pass4_round3 failed first then 2 OK.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
+## Update 2026-12-17 14:43 Central (Thursday) (BUCK) - card pass 6 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files edited.
+
+**Card pass 6 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/CARD-AUDIT-PASS6.md`, 20 ledger rows `TEST ONLY` with round hashes. R1 billboard `Back drop edge`; R2-R4 card `Frame side`, tap page `Page rank badge` and `Bond track edge`; R5 `safeText` helper in `text()` and `line()`; R6 `clothOf`/`trimOf` stone fallbacks; R7 party edge height cap below title; R8 filter width 320 fallback; R9 tier header truncation; R10-R12 reveal Escape skip, blank name id fallback, chip width clamp; R13 blank heritage skip; R14 `Frame top` bevel; R15 reveal name size steps on narrow phones; R16 billboard redraw signature fields; R17 reveal old heartbeat disconnect; R18 card fit infinity guard; R19 ability colon blank head guard; R20 blank string name fallback and pass 6 guard.
+
+**Checks:** 20 focused pass 6 tests fail-first then OK; focused card suite 221 tests OK (skipped=31); full discovery count 4224; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS6.md`; billboard rim and redraws, frame side/top depth, tap page rank badge and empty bond rim, bad-label/colour/name/heritage/ability fallbacks, small-phone party edge and filter layout and reveal chip/title size, tall-phone grid and reveal placement, reveal skip and heartbeat cleanup, performance and cleanup.
+
 ## Update 2026-12-17 14:40 Central (Thursday) (BUCK) - world audit pass 4 round 2 (TEST ONLY)
 
 - **Round 2:** BETA `src/client/DeepWellClient.luau` findWait bounded (tries, nil return) with 30-try remotes early return and 5-try remote waits matching map; test_world_pass4_round2 failed first then 2 OK.

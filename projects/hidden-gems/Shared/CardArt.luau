@@ -367,7 +367,7 @@ local function abilityParts(g)
 	local raw = type(g.ability) == "string" and g.ability or ""
 	local full = string.gsub(raw, "%c+", " ")
 	local head, rest = string.match(full, "^([^:]+):%s*(.+)$")
-	if head and rest then
+	if head and rest and string.find(head, "%S") then
 		return head, rest
 	end
 	return full, ""
@@ -559,6 +559,9 @@ function CardArt.draw(parent, g, opts)
 	if type(g.name) ~= "string" then
 		displayName = ""
 	end
+	if type(g.name) == "string" and not string.find(displayName, "%S") then
+		displayName = type(g.id) == "string" and g.id or ""
+	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
 	local attackName, attackText = abilityParts(g)
@@ -625,6 +628,10 @@ function CardArt.draw(parent, g, opts)
 			return
 		end
 		if slot.X < 1 or slot.Y < 1 then
+			scale.Scale = 1
+			return
+		end
+		if slot.X == math.huge or slot.Y == math.huge then
 			scale.Scale = 1
 			return
 		end

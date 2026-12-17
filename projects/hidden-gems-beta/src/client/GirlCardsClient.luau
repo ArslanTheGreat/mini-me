@@ -629,6 +629,10 @@ playReveal = function(girlId)
 		skipConn:Disconnect()
 		skipConn = nil
 	end
+	if cinemaConn then
+		cinemaConn:Disconnect()
+		cinemaConn = nil
+	end
 	cinemaCard:ClearAllChildren()
 	CardArt.draw(cinemaCard, CardArt.byId[girl.id] or girl, { met = true, bond = 1 })
 	local revealName = type(girl.name) == "string" and girl.name or ""
