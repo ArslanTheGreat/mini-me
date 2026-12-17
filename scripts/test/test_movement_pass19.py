@@ -129,3 +129,9 @@ class MovementPass19Test(unittest.TestCase):
         self.assertIn("or not Parkour.canWallRun(wall) then", p)
         self.assertIn("if wall.normal ~= nil and Parkour.wallTilt(wall) > 30 then", p)
         self.same_map_copy(PARKOUR, MAP_PARKOUR)
+
+    def test_round07_playermoves_wires_slide_input_speed_and_lift(self) -> None:
+        m = self.moves
+        for needle in ("Enum.KeyCode.LeftControl", "local slideHeld = false", "slideHeld = true", "slideHeld = false", "slide = slideHeld and sprintReady", 'local sliding = plan.mode == "slide"', "HG_Slide", "HG_SlideHeight", "sliding", "local lift = tonumber(plan.lift) or 0"):
+            self.assertIn(needle, m)
+        self.same_map_copy(MOVES, MAP_MOVES)

@@ -71,3 +71,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 06 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 07 - PlayerMoves wires slide input, speed, height and slide jump lift (fix)
+**Roasted:** Parkour had slide rules but PlayerMoves never sent a slide input, never applied slide speed or height, never published HG_Slide, and never applied the slide jump lift. Slide was unreachable in play.
+**Fixed:** PlayerMoves now tracks Ctrl as slideHeld, passes slide = slideHeld and sprintReady to Parkour.step, forces slide speed and clears sprint, publishes HG_Slide and HG_SlideHeight, and applies plan.lift to vertical velocity for slide and wall jumps.
+**Verified:** TEST ONLY. Round 07 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

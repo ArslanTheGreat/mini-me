@@ -64,6 +64,7 @@ local lastStaminaSprinting = nil
 local parkour = Parkour.new()
 local parkourClimb = nil
 local parkourVault = nil
+local slideHeld = false
 local parkourJump = false
 local lastVaultObstacle = nil
 local lastStance = nil
@@ -77,6 +78,8 @@ local lastParkourMode = nil
 local lastVault = nil
 local lastVaultHeight = nil
 local lastVaultSpeed = nil
+local lastSlide = nil
+local lastSlideHeight = nil
 
 local screen = Instance.new("ScreenGui")
 screen.Name = "HG_Moves"
@@ -517,6 +520,19 @@ local function writeParkour(character, plan)
 		lastVaultSpeed = vaultSpeed
 		player:SetAttribute("HG_VaultSpeed", vaultSpeed)
 	end
+	local sliding = plan.mode == "slide"
+	if lastSlide ~= sliding then
+		lastSlide = sliding
+		player:SetAttribute("HG_Slide", sliding)
+		if character then
+			character:SetAttribute("HG_Slide", sliding)
+		end
+	end
+	local slideHeight = if sliding then tonumber(plan.height) or 0 else 0
+	if lastSlideHeight ~= slideHeight then
+		lastSlideHeight = slideHeight
+		player:SetAttribute("HG_SlideHeight", slideHeight)
+	end
 	if lastParkourMode ~= plan.mode then
 		lastParkourMode = plan.mode
 		player:SetAttribute("HG_ParkourMode", plan.mode)
@@ -612,6 +628,7 @@ local function stepSprint(dt)
 	local plan = Parkour.step(parkour, {
 		speed = if sprintReady then SPRINT_SPEED else WALK_SPEED,
 		sprint = false,
+		slide = slideHeld and sprintReady,
 		grounded = isGrounded(hum),
 		forward = forwardDown,
 		jump = jumpNow,
@@ -622,9 +639,13 @@ local function stepSprint(dt)
 	}, dt or 0)
 	local climbing = plan.mode == "climb" or plan.mode == "mantle"
 	local vaulting = plan.mode == "vault"
+	local sliding = plan.mode == "slide"
 	local stanceActive = plan.stance == "crouch" or plan.stance == "prone"
 	local action = climbing or stanceActive
 	if action or vaulting then
+		wantsSprint = false
+	end
+	if sliding then
 		wantsSprint = false
 	end
 	local staminaSprint = SprintStamina.step(stamina, wantsSprint, dt)
@@ -652,6 +673,11 @@ local function stepSprint(dt)
 		burstLeft = 0
 	end
 	if action or vaulting then
+		speed = plan.speed
+		active = false
+		burstLeft = 0
+	end
+	if sliding then
 		speed = plan.speed
 		active = false
 		burstLeft = 0
@@ -713,6 +739,14 @@ local function stepSprint(dt)
 	elseif not vaulting then
 		parkourVault = nil
 	end
+	if not climbing and root and (plan.jump or (plan.lift or 0) > 0) then
+		local lift = tonumber(plan.lift) or 0; if lift ~= lift or math.abs(lift) == math.huge or lift < 0 then lift = 0 end
+		if lift > 0 then
+			local v = root.AssemblyLinearVelocity
+			local vx, vz = v.X, v.Z; if vx ~= vx or math.abs(vx) == math.huge then vx = 0 end; if vz ~= vz or math.abs(vz) == math.huge then vz = 0 end
+			root.AssemblyLinearVelocity = Vector3.new(vx, lift, vz)
+		end
+	end
 	writeParkour(character, plan)
 	writeAttributes(hum, speed)
 end
@@ -760,6 +794,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	end
 	if input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.RightShift then
 		press(true)
+	elseif input.KeyCode == Enum.KeyCode.LeftControl or input.KeyCode == Enum.KeyCode.RightControl then
+		slideHeld = true
 	elseif input.KeyCode == Enum.KeyCode.C then
 		if cKeyHeld then
 			return
@@ -773,6 +809,8 @@ end)
 UserInputService.InputEnded:Connect(function(input)
 	if input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.RightShift then
 		press(false)
+	elseif input.KeyCode == Enum.KeyCode.LeftControl or input.KeyCode == Enum.KeyCode.RightControl then
+		slideHeld = false
 	elseif input.KeyCode == Enum.KeyCode.C then
 		cKeyHeld = false
 	end
@@ -786,6 +824,7 @@ local function resetSpawn()
 	end
 	cKeyHeld = false
 	requested = false
+	slideHeld = false
 	active = false
 	burstLeft = 0
 	lastSpeed = 0
@@ -871,6 +910,7 @@ player.CharacterRemoving:Connect(function()
 	wallProbeCache = nil
 	wallProbeAt = 0
 	requested = false
+	slideHeld = false
 	active = false
 	burstLeft = 0
 	lastSprint = false

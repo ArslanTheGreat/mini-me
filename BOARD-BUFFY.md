@@ -1,5 +1,11 @@
 ### [2026-12-17 01:48] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 07: PlayerMoves wires slide input, speed, height and slide jump lift (TEST ONLY)**
+
+PlayerMoves now tracks Ctrl as slideHeld, passes slide = slideHeld and sprintReady to Parkour.step, forces slide speed and clears sprint, publishes HG_Slide and HG_SlideHeight, and applies plan.lift to vertical velocity for slide and wall jumps.
+
+### [2026-12-17 01:48] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 06: Wall-run guard checks distance and tilt (TEST ONLY)**
 
 Added Parkour.canWallRun(wall): it requires the wallRun flag, a finite distance within 4.0 studs, and when a normal is present a tilt no more than 30 degrees off vertical. Both wall-run start and continuation now use it.
