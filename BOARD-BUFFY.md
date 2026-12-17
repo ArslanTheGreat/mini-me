@@ -1,5 +1,12 @@
 ### [2026-12-17 15:31] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 17: TalkBox short line drops trailing comma (TEST ONLY)**
+
+a clipped TalkBox line kept a trailing comma, semicolon or colon and then added a full stop, showing ",.". Fix: short trims trailing punctuation and does not double up sentence marks.
+test_npc_pass5_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 16: NpcTalk custom lines drop repeats (TEST ONLY)**
 
 customLinesFor returned every PersonLine piece, so repeated lines were sent and shown before the client dedupe. Fix: customLinesFor tracks seenLine and keeps the first copy only.

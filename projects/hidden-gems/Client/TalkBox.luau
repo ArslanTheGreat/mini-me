@@ -75,7 +75,12 @@ local function short(text)
 		if space and #space > 0 then
 			cut = space
 		end
-		one = cut .. "."
+		cut = string.gsub(cut, "[,;:]+$", "")
+		if string.match(cut, "[%.%!%?]$") then
+			one = cut
+		else
+			one = cut .. "."
+		end
 	end
 	return one
 end
