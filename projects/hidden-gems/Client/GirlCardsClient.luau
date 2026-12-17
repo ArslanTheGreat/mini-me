@@ -441,7 +441,9 @@ function drawPageNow()
 	end
 	local byId = {}
 	for _, g in ipairs(girls) do
-		byId[g.id] = g
+		if g.id ~= nil and not (type(g.id) == "number" and g.id ~= g.id) then
+			byId[g.id] = g
+		end
 	end
 	local metCount, total = 0, 0
 	for _, g in ipairs(girls) do
