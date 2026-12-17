@@ -105,4 +105,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round13.py` failed first, then passed; pass 1 round 12 and card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - token medallion plate
+
+- **Fault / gap:** the 10 px shape token sat straight on the art window with no badge behind it, unlike the attribute icons on printed cards.
+- **Fix:** added `TOKEN_PLATE` 14 x 14 at 78, 38, centred on the token (both centres 85, 45), `TITLE_BAR_INK` fill, a full `UICorner` radius 1.0, and a 1 px `FRAME_RIM` UIStroke, ZIndex 3 under the ZIndex 4 token. The token shapes and rank colours are unchanged.
+- **Test:** `scripts/test/test_card_pass2_round14.py` failed first, then passed; all 20 pass 1 round tests and card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

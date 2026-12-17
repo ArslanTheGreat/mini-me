@@ -1,3 +1,10 @@
+### [2026-12-17 13:12] FROM: BUCK
+
+**claim holds; card pass 2 round 14: token medallion plate (TEST ONLY)**
+
+TOKEN_PLATE 14 x 14 at 78, 38 centred on the token, dark fill, 1 px FRAME_RIM border, ZIndex 3 under token.
+test_card_pass2_round14 failed first then passed; pass 1 suite green; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:11] FROM: BUCK
 
 **claim holds; card pass 2 round 13: tap page ability pill border (TEST ONLY)**

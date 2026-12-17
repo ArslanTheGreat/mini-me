@@ -151,6 +151,8 @@ CardArt.RARITY_EDGE = { x = 6, y = 104, w = 84, h = 1 }
 -- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
 CardArt.BAND = { x = 6, y = 6, w = 3, h = 128 }
 CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
+-- pass 232: round dark medallion plate behind the shape token
+CardArt.TOKEN_PLATE = { x = 78, y = 38, w = 14, h = 14 }
 -- the framed text box under the strip: 84 x 28 at 6, 106, with an ability row and a stat row
 CardArt.TEXT_BOX = { x = 6, y = 106, w = 84, h = 28 }
 CardArt.ABILITY = { x = 10, y = 107, w = 76, h = 13 }
@@ -672,7 +674,19 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.BAND.w, CardArt.BAND.h), rank.colour)
 	band.ZIndex = 3
 
-	-- 4. the shape token in the top right corner of the art
+	-- 4. the shape token in the top right corner of the art, on a dark round medallion plate
+	local tokenPlate = frame(root, "Token plate", UDim2.fromOffset(CardArt.TOKEN_PLATE.x, CardArt.TOKEN_PLATE.y),
+		UDim2.fromOffset(CardArt.TOKEN_PLATE.w, CardArt.TOKEN_PLATE.h), TITLE_BAR_INK)
+	tokenPlate.ZIndex = 3
+	local plateCorner = Instance.new("UICorner")
+	plateCorner.CornerRadius = UDim.new(1, 0)
+	plateCorner.Parent = tokenPlate
+	local plateEdge = Instance.new("UIStroke")
+	plateEdge.Name = "Plate edge"
+	plateEdge.Color = FRAME_RIM
+	plateEdge.Thickness = 1
+	plateEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	plateEdge.Parent = tokenPlate
 	token(root, rank.token, rank.colour)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
