@@ -1,5 +1,12 @@
 ### [2026-12-17 14:18] FROM: BUCK
 
+**claim holds; card pass 5 round 02: unknown rarity word fallback (TEST ONLY)**
+
+CardArt shows ROUGH in the rarity row when the rarity key has no RANK entry.
+test_card_pass5_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:18] FROM: BUCK
+
 **claim holds; card pass 5 round 01: billboard card back soft drop backing (TEST ONLY)**
 
 GirlCompanions adds a soft dark Back drop behind the billboard Card back for bright world areas.

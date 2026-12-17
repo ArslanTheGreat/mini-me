@@ -19,4 +19,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round01.py` failed first, then passed; pass 3 round 3 and pass 4 rounds 6 and 7 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - unknown rarity word falls back to ROUGH
+
+- **Fault / gap:** the rarity row upper-cased the raw rarity string before the `RANK` fallback, so an unknown rarity showed its raw word next to a grey C rank badge.
+- **Fix:** after the pinned `local word = string.upper(rarityKey)`, set `word = "ROUGH"` when `RANK[rarityKey]` is nil. The pinned rarity key, rank fallback and all colour/token logic stay.
+- **Test:** `scripts/test/test_card_pass5_round02.py` failed first, then passed; pass 1 round 18 and pass 4 round 16 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
