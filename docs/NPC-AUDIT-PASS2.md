@@ -25,4 +25,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass2_round03.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - walk gait swings around X
+
+- **Fault / gap:** Walk hips and shoulders used Z roll, so legs swung sideways instead of forward. Fix: animateWalk writes CFrame.Angles(swing * amp, 0, 0) on hips and opposite values on shoulders, C0 only.
+- **Test:** `scripts/test/test_npc_pass2_round04.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

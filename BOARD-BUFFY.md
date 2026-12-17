@@ -1,5 +1,12 @@
 ### [2026-12-17 13:21] FROM: BUCK
 
+**claim holds; NPC pass 2 v794 round 04: walk gait swings around X (TEST ONLY)**
+
+Walk hips and shoulders used Z roll, so legs swung sideways instead of forward. Fix: animateWalk writes CFrame.Angles(swing * amp, 0, 0) on hips and opposite values on shoulders, C0 only.
+test_npc_pass2_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:21] FROM: BUCK
+
 **claim holds; NPC pass 2 v794 round 03: head look-at uses offset and Y yaw (TEST ONLY)**
 
 Idle head look-at turned the neck around Z (roll) and fed a world position into VectorToObjectSpace. Fix: subtract entry.root.Position from nearest, clamp yaw to 0.9, and write Neck C0 with CFrame.Angles(0, headYaw, 0).

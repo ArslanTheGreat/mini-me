@@ -375,16 +375,16 @@ local function animateWalk(entry, dt: number, moving: boolean)
 	local swing = math.sin(entry.walkPhase or 0)
 	local amp = if moving then 0.62 else 0.05
 	if rig.leftHip then
-		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(0, 0, swing * amp)
+		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(swing * amp, 0, 0)
 	end
 	if rig.rightHip then
-		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, -swing * amp)
+		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(-swing * amp, 0, 0)
 	end
 	if rig.leftShoulder then
-		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(0, 0, -swing * amp * 0.7)
+		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(-swing * amp * 0.7, 0, 0)
 	end
 	if rig.rightShoulder then
-		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, swing * amp * 0.7)
+		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, 0)
 	end
 	if rig.neck then
 		rig.neck.joint.C0 = rig.neck.base
