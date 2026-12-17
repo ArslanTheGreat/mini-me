@@ -27,3 +27,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** jump once; the jump clip plays through once and does not restart while still in the air; idle, walk, run and fall still loop.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 04 - MovePoseRunner easeFov and detach write base FOV when camera FieldOfView is non-finite (fix)
+**Roasted:** easeFov and detach compared math.abs(camera.FieldOfView - target) > 0.05. A NaN FieldOfView made that comparison false, so the camera kept NaN; a string FieldOfView would error before the comparison.
+**Fixed:** Both sites now check that camera.FieldOfView is a finite number first and write the target when it is not. The existing difference check stays for normal values. The runner stays 735 lines and pins 193/194 and 535/536 are unchanged.
+**Verified:** TEST ONLY. Round 04 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk, sprint and stop, then corrupt camera.FieldOfView to NaN or inf via probe; HG_PoseFov stays finite and the camera FieldOfView returns to 70 or the sprint target.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

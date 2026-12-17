@@ -321,7 +321,7 @@ function MovePoseRunner.easeFov(character, state, dt)
 	MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)
 	MovePoseRunner.fovKick = MovePose.ease(MovePoseRunner.fovKick or 0, (MovePose.FOV.kick or 4) * (tonumber(player:GetAttribute("HG_SprintBurst")) or 0), dt or 1 / 60, MovePose.FOV.kickSeconds or 0.25)
 	local shown = MovePoseRunner.fov + MovePoseRunner.fovKick; state.outFov = shown
-	if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end
+	if type(camera.FieldOfView) ~= "number" or camera.FieldOfView ~= camera.FieldOfView or math.abs(camera.FieldOfView) == math.huge then camera.FieldOfView = shown end; if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end
 	return shown
 end
 
@@ -432,7 +432,7 @@ function MovePoseRunner.detach(character)
 	if align then align:Destroy(); runner["turn" .. "Align"] = nil end
 	local attach = runner["turn" .. "Attach"]
 	if attach then attach:Destroy(); runner["turn" .. "Attach"] = nil end
-	if MovePoseRunner.fovCharacter == character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; MovePoseRunner.fovCharacter = nil; local camera = workspace.CurrentCamera; if camera and math.abs(camera.FieldOfView - MovePose.FOV.base) > 0.05 then camera.FieldOfView = MovePose.FOV.base end end; MovePoseRunner.clearTracks(character); return true
+	if MovePoseRunner.fovCharacter == character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; MovePoseRunner.fovCharacter = nil; local camera = workspace.CurrentCamera; if camera and (type(camera.FieldOfView) ~= "number" or camera.FieldOfView ~= camera.FieldOfView or math.abs(camera.FieldOfView) == math.huge) then camera.FieldOfView = MovePose.FOV.base end; if camera and math.abs(camera.FieldOfView - MovePose.FOV.base) > 0.05 then camera.FieldOfView = MovePose.FOV.base end end; MovePoseRunner.clearTracks(character); return true
 end
 
 -- One frame for one character: read the move, step the pose, and write it only while the character moves.

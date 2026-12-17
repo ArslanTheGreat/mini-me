@@ -110,3 +110,28 @@ class MovementPass24Test(unittest.TestCase):
         self.assertTrue(looped["idle"] and looped["walk"] and looped["run"] and looped["fall"])
         self.same_map_copy("client/MovePoseRunner.luau")
         self.baseline_ok()
+
+    def test_round04_moveposerunner_fov_writes_when_camera_fov_nonfinite(self) -> None:
+        raw = (SRC / "client" / "MovePoseRunner.luau").read_text(encoding="utf-8")
+        lines = raw.splitlines()
+        self.assertEqual(735, len(lines))
+        self.assertEqual("cameraYaw = math.deg(math.atan2(-look.X, -look.Z))", lines[192].strip())
+        self.assertEqual("else cameraYaw = MovePoseRunner.flatYaw(camera, cameraYaw) end", lines[193].strip())
+        self.assertEqual("MovePoseRunner.turn(runner, moveX, moveZ, dt)", lines[534].strip())
+        self.assertEqual("MovePoseRunner.walkReverse(runner)", lines[535].strip())
+        r = code(SRC / "client" / "MovePoseRunner.luau")
+        fov = self.section(r, "function MovePoseRunner.easeFov", "local function publish")
+        self.assertIn('if type(camera.FieldOfView) ~= "number" or camera.FieldOfView ~= camera.FieldOfView or math.abs(camera.FieldOfView) == math.huge then camera.FieldOfView = shown end', fov)
+        self.assertIn("if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end", fov)
+        self.assertIn('if camera and (type(camera.FieldOfView) ~= "number" or camera.FieldOfView ~= camera.FieldOfView or math.abs(camera.FieldOfView) == math.huge) then camera.FieldOfView = MovePose.FOV.base end', r)
+        def write_fov(current, shown):
+            if not isinstance(current, (int, float)) or current != current or abs(current) == math.inf:
+                return shown
+            if abs(current - shown) > 0.05:
+                return shown
+            return current
+        self.assertEqual(70.0, write_fov(float("nan"), 70.0))
+        self.assertEqual(70.0, write_fov(math.inf, 70.0))
+        self.assertEqual(78.0, write_fov(70.0, 78.0))
+        self.same_map_copy("client/MovePoseRunner.luau")
+        self.baseline_ok()
