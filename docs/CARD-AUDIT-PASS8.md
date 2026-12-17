@@ -66,3 +66,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** build slotId from string or finite number ids and use ? for anything else before setting the slot name; party guard, draw, button and swap kept.
 - **Test:** `scripts/test/test_card_pass8_round09.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 8-line slotId guard present with no direct name join. TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - grid card slot name safe id
+
+- **Fault / gap:** the collection grid built slot names with a direct girl.id join, so a table id raised and a NaN number id gave an odd slot name.
+- **Fix:** build slotId from string or finite number ids and use ? for anything else before setting the grid slot name; grid columns, card draw and button kept.
+- **Test:** `scripts/test/test_card_pass8_round10.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 8-line grid slotId guard present with no direct name join. TEST ONLY, 0 Studio Play frames.

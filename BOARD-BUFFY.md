@@ -1,3 +1,10 @@
+### [2026-12-17 15:11] FROM: BUCK
+
+**claim holds; card pass 8 round 10: grid card slot name safe id (TEST ONLY)**
+
+Clean 8-line grid slotId guard present with no direct name join.
+test_card_pass8_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:10] FROM: BUCK
 
 **claim holds; card pass 8 round 09: party edge slot name safe id (TEST ONLY)**
