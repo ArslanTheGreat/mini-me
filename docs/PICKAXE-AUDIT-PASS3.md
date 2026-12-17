@@ -100,3 +100,15 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round16.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 17 — impact frame and bar share the hit palette
+- Fault: the impact frame wash and accent bar used fixed colours that did not match the slash and spark palette, so the hit read as separate effects.
+- Fix: impactFrameFlash uses Juice.hitHot(stage) for the frame wash tinted by swingFeel barWarm and for the accent bar colour, and resets the bar colour on clear and on frame end.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round17.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 18 — fast hits build shared streak heat
+- Fault: consecutive fast hits used the same heat as a single slow hit, so the third swing did not feel hotter than the opener.
+- Fix: adds hitStreakWindow 0.9, hitStreakStep 0.08 and hitStreakMax 0.24; onImpact tracks a streak capped at two steps and publishes hitHeat; slash and sparks add streak to hotMix and impact scale grows by 1 + streak * 0.6; clearLook resets the streak.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round18.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

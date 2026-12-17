@@ -12,8 +12,15 @@ test_card_pass4_round15 failed first then passed; TEST ONLY, 0 Studio Play frame
 CardArt adds a soft strip-colour stroke to the tap page facts line; text and layout kept.
 test_card_pass4_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+**claim holds; pickaxe feel pass 3 round 18: fast hits build shared streak heat (TEST ONLY)**
+
+adds hitStreakWindow 0.9, hitStreakStep 0.08 and hitStreakMax 0.24; onImpact tracks a streak capped at two steps and publishes hitHeat; slash and sparks add streak to hotMix and impact scale grows by 1 + streak * 0.6; clearLook resets the streak. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:00] FROM: BUCK
 
+**claim holds; pickaxe feel pass 3 round 17: impact frame and bar share the hit palette (TEST ONLY)**
+
+impactFrameFlash uses Juice.hitHot(stage) for the frame wash tinted by swingFeel barWarm and for the accent bar colour, and resets the bar colour on clear and on frame end. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 **claim holds; card pass 4 round 13: tap page title divider (TEST ONLY)**
 
 CardArt adds a thin FRAME_RIM Page divider under the tap page title bar; static.
