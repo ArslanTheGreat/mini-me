@@ -1,5 +1,12 @@
 ### [2026-12-17 00:40] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 07: PickaxeSwing.playR6 rejects an infinite combo stage (TEST ONLY)**
+
+An infinite HG_ComboStage passed the >= 1 check and clamped to the third swing instead of the default first swing.
+playR6 now resets stage to 1 when requestedStage is NaN or infinite before it reads the strike row. Focused pass 11 round 07 test passes; all 403 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:40] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 06: PickaxeSwing.playR6 refuses a nil character (TEST ONLY)**
 
 playR6 called toolOf(character) before checking character, so a nil character crashed on GetChildren.

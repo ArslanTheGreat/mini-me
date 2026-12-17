@@ -1,0 +1,38 @@
+{
+  "pass": 11,
+  "round": 7,
+  "title": "PickaxeSwing.playR6 rejects an infinite combo stage",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "An infinite HG_ComboStage passed the >= 1 check and clamped to the third swing instead of the default first swing.",
+  "fix": "playR6 now resets stage to 1 when requestedStage is NaN or infinite before it reads the strike row.",
+  "test_file": "scripts/test/test_pickaxe_pass11_round07.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass11_round07",
+  "pickaxe_tests": 403,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 403 pickaxe tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass11/round-07/checks.log",
+    "captures/pickaxe-audit-pass11/round-07/evidence.json",
+    "captures/pickaxe-audit-pass11/round-07/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+    "projects/hidden-gems/Shared/PickaxeSwing.luau",
+    "scripts/test/test_pickaxe_pass11_round07.py"
+  ]
+}
