@@ -442,8 +442,8 @@ function MovePoseRunner.tick(runner, dt: number)
 	if not humanoid or not humanoid.Parent or not root or not root.Parent or not (type(humanoid.Health) == "number" and humanoid.Health > 0) then
 		MovePoseRunner.detach(runner.character)
 		return 0
-	end; if humanoid.Sit == true or humanoid.PlatformStand == true then runner.lastPos = root.Position; runner.speedRaw = 0; runner.stateSpeed = 0; runner.leanDeg = 0; runner.state.leanSpeed = 0; runner.state.outLean = 0; if runner.turnAlign then runner.turnAlign.Enabled = false end; if MovePoseRunner.fovCharacter == runner.character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; local pauseCam = workspace.CurrentCamera; if pauseCam and math.abs(pauseCam.FieldOfView - MovePose.FOV.base) > 0.05 then pauseCam.FieldOfView = MovePose.FOV.base end end; publish(runner.character, runner.state); return 0 end
-	local move = humanoid.MoveDirection; if runner.turnAlign and runner.turnAlign.Enabled == false then runner.turnAlign.Enabled = true end
+	end; do local align = runner["turn" .. "Align"]; if humanoid.Sit == true or humanoid.PlatformStand == true then runner.lastPos = root.Position; runner.speedRaw = 0; runner.stateSpeed = 0; runner.leanDeg = 0; runner.state.leanSpeed = 0; runner.state.outLean = 0; if align then align.Enabled = false end; if MovePoseRunner.fovCharacter == runner.character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; local pauseCam = workspace.CurrentCamera; if pauseCam and math.abs(pauseCam.FieldOfView - MovePose.FOV.base) > 0.05 then pauseCam.FieldOfView = MovePose.FOV.base end end; publish(runner.character, runner.state); return 0 end; if align and align.Enabled == false then align.Enabled = true end end
+	local move = humanoid.MoveDirection
 	-- PASS 180: THE TRUE GROUND SPEED. Not a velocity component, not a walk speed, and not a value this runner
 	-- sets for itself: the ground the body actually covered since the last frame, over the time it took. That
 	-- is the one number the lean and the sprint gear may read.

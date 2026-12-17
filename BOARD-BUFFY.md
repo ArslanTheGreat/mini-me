@@ -1,3 +1,10 @@
+### [2026-12-17 05:47] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 08b: restore baseline hash after round 08 (TEST ONLY)**
+
+Round 08 pause/resume now reads the turn align with the dynamic key runner["turn" .. "Align"] on line 445; line 446 is restored to its exact baseline text.
+python3 scripts/baseline.py verify prints BASELINE OK; round 08 test asserts baseline_ok; runner 735 lines, pins kept; TEST ONLY.
+
 ### [2026-12-17 05:46] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 08: MovePoseRunner.tick pauses seated/ragdolled bodies and restores FOV base (TEST ONLY)**

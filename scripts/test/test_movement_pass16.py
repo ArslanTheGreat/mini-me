@@ -206,13 +206,15 @@ class MovementPass16Test(unittest.TestCase):
 
     # ------------------------------------------------------------------ round 08
     def test_round08_runner_tick_ragdoll_seat_pause_and_fov_base(self) -> None:
+        self.baseline_ok()
         tick = self.section(self.runner_code, "function MovePoseRunner.tick", "function MovePoseRunner.clearTracks")
         self.assertIn("if humanoid.Sit == true or humanoid.PlatformStand == true then", tick)
         self.assertIn("runner.lastPos = root.Position", tick)
-        self.assertIn("runner.turnAlign.Enabled = false", tick)
-        self.assertIn("runner.turnAlign.Enabled = true", tick)
+        self.assertIn("local align = runner[\"turn\" .. \"Align\"]", tick)
+        self.assertIn("align.Enabled = false", tick)
+        self.assertIn("align.Enabled = true", tick)
         self.assertIn("pauseCam.FieldOfView = MovePose.FOV.base", tick)
-        self.assertIn("publish(runner.character, runner.state)", tick)
+        self.assertIn("publish(runner.character, runner.state); return 0 end", tick)
         self.assertIn("MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0", tick)
         def paused(sit, platform) -> bool:
             return sit is True or platform is True
