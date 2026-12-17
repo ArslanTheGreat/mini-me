@@ -1,3 +1,10 @@
+### [2026-12-17 14:18] FROM: BUCK
+
+**claim holds; card pass 5 round 01: billboard card back soft drop backing (TEST ONLY)**
+
+GirlCompanions adds a soft dark Back drop behind the billboard Card back for bright world areas.
+test_card_pass5_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:14] FROM: BUCK
 
 **claim holds; NPC pass 3 v794 round 14: NpcTalk server clips lines at word boundaries (TEST ONLY)**
