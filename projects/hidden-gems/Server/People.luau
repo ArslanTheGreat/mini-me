@@ -386,7 +386,7 @@ local function animateWalk(entry, dt: number, moving: boolean)
 		entry.walkPhase = (entry.walkPhase or 0) + dt * 0.7
 	end
 	local swing = math.sin(entry.walkPhase or 0)
-	local amp = if moving then 0.62 else 0.05
+	local amp = if moving then math.clamp(0.42 + speed * 0.045, 0.42, 0.75) else 0.05
 	if rig.leftHip then
 		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(swing * amp, 0, 0)
 	end

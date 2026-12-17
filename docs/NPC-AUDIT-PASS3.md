@@ -43,4 +43,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round06.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - walk stride grows with speed
+
+- **Fault / gap:** Walk swing amplitude was fixed at 0.62, so slow and fast walkers looked identical. Fix: moving amplitude is math.clamp(0.42 + speed * 0.045, 0.42, 0.75) from the root velocity.
+- **Test:** `scripts/test/test_npc_pass3_round07.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

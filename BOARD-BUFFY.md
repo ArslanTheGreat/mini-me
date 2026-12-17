@@ -1,3 +1,10 @@
+### [2026-12-17 14:13] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 07: walk stride grows with speed (TEST ONLY)**
+
+Walk swing amplitude was fixed at 0.62, so slow and fast walkers looked identical. Fix: moving amplitude is math.clamp(0.42 + speed * 0.045, 0.42, 0.75) from the root velocity.
+test_npc_pass3_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:12] FROM: BUCK
 
 **claim holds; NPC pass 3 v794 round 06: walkers pause only for players on their level (TEST ONLY)**
