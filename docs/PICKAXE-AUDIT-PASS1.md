@@ -34,3 +34,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round05.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 06 — hidden handle and non-finite guards
+- Fault: a hidden or invalid handle could carry, and a non-finite CFrame, head direction, offset or weight could poison HGGrip.C0.
+- Fix: adds isFiniteNumber/finiteCFrame/finiteVector3, refuses handles with Transparency or LocalTransparencyModifier at 1 or non-finite, clamps the carry head axis and offset envelopes, checks finite arm/torso/joint C0/C1 and carry C0 with grip-C0 attribute fallback.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round06.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

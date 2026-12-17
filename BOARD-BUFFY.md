@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 06: hidden handle and finite guards (TEST ONLY)**
+
+Fault: a hidden or invalid handle could carry, and a non-finite CFrame, head direction, offset or weight could poison HGGrip.C0. Fix: adds isFiniteNumber/finiteCFrame/finiteVector3, refuses handles with Transparency or LocalTransparencyModifier at 1 or non-finite, clamps the carry head axis and offset envelopes, checks finite arm/torso/joint C0/C1 and carry C0 with grip-C0 attribute fallback.
+Focus test test_pickaxe_anim_pass1_round06 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 05: carry guards tool handle body rig (TEST ONLY)**
 
 Fault: the carry loop could read or carry a disabled tool, hidden handle, dead body, seated or fallen humanoid, or a mismatched HGGrip joint. Fix: targetFor and attach refuse disabled tools, unparented or invalid handles, missing or non-finite health, missing Right Arm or Torso, Sit/PlatformStand and SeatPart; resolve checks BasePart arm/torso/handle and HGGrip Part0 Right Arm and Part1 Handle.

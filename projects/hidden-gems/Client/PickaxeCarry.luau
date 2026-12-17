@@ -21,6 +21,28 @@ PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
 PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)
 PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit
 
+local function isFiniteNumber(n): boolean
+	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
+end
+
+local function finiteCFrame(cf): boolean
+	if typeof(cf) ~= "CFrame" then
+		return false
+	end
+	local pos = cf.Position
+	return isFiniteNumber(pos.X) and isFiniteNumber(pos.Y) and isFiniteNumber(pos.Z)
+end
+
+local function finiteVector3(v): (boolean, Vector3?)
+	if typeof(v) ~= "Vector3" then
+		return false, nil
+	end
+	if not (isFiniteNumber(v.X) and isFiniteNumber(v.Y) and isFiniteNumber(v.Z)) then
+		return false, nil
+	end
+	return true, v
+end
+
 local function clearAttributes(character, tool)
 	if character then
 		pcall(function()
@@ -66,6 +88,14 @@ function PickaxeCarry.targetFor(tool, character): number
 	if handle.Parent ~= tool then
 		return 0
 	end
+	local visT, visM = handle.Transparency, handle.LocalTransparencyModifier
+	if type(visT) ~= "number" or visT ~= visT or type(visM) ~= "number" or visM ~= visM
+		or math.abs(visT) == math.huge or math.abs(visM) == math.huge then
+		return 0
+	end
+	if visT >= 1 or visM >= 1 then
+		return 0
+	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
 	if not hum then
 		return 0
@@ -100,10 +130,30 @@ local function restore(st)
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame): CFrame
-	local armPos = armCFrame.Position
-	local torsoPos = torsoCFrame.Position
-	local shoulder = torsoPos + PickaxeCarry.CARRY_OFFSET
-	local headEnd = shoulder + PickaxeCarry.CARRY_HEAD_DIR * 1.15
+	local okHead, rawHead = finiteVector3(PickaxeCarry.CARRY_HEAD_DIR)
+	local headAxis = if okHead and rawHead then rawHead else Vector3.new(0.25, 0.86, 0.44).Unit
+	if headAxis.Magnitude < 0.05 then
+		headAxis = Vector3.new(0.25, 0.86, 0.44).Unit
+	else
+		headAxis = headAxis.Unit
+	end
+	local headEnvelope = headAxis.Y >= 0.55 and headAxis.Z >= 0.15 and math.abs(headAxis.X) <= 0.55
+	if not headEnvelope then
+		headAxis = Vector3.new(0.25, 0.86, 0.44).Unit
+	end
+	local ok, offset = finiteVector3(PickaxeCarry.CARRY_OFFSET)
+	local safeOffset = if ok and offset then offset else Vector3.new(0.35, 0.75, 0.65)
+	if safeOffset.Magnitude > 3 then
+		safeOffset = Vector3.new(0.35, 0.75, 0.65)
+	end
+	local offsetAxisValid = safeOffset.X >= -0.1 and safeOffset.X <= 1.2 and safeOffset.Y >= 0 and safeOffset.Y <= 1.6 and safeOffset.Z >= 0.1 and safeOffset.Z <= 1.4
+	if not offsetAxisValid then
+		safeOffset = Vector3.new(0.35, 0.75, 0.65)
+	end
+	local armPos = if finiteCFrame(armCFrame) then armCFrame.Position else Vector3.zero
+	local torsoPos = if finiteCFrame(torsoCFrame) then torsoCFrame.Position else armPos
+	local shoulder = torsoPos + safeOffset
+	local headEnd = shoulder + headAxis * 1.15
 	local carryInTorso = CFrame.lookAt(shoulder, headEnd)
 	return armCFrame:Inverse() * carryInTorso
 end
@@ -136,7 +186,13 @@ local function resolve(st)
 	st.arm = arm
 	st.torso = torso
 	st.joint = joint
-	if not st.restC0 then
+	local attr = joint:GetAttribute("GripC0")
+	if finiteCFrame(attr) then
+		st.restC0 = attr
+	elseif not finiteCFrame(st.restC0) then
+		if not finiteCFrame(joint.C0) then
+			return nil
+		end
 		st.restC0 = joint.C0
 	end
 	return joint
@@ -169,7 +225,15 @@ function PickaxeCarry.step(dt)
 	end
 	local weight = st.weight
 	local eased = weight * weight * (3 - 2 * weight)
+	if not finiteCFrame(st.arm.CFrame) or not finiteCFrame(st.torso.CFrame) or not finiteCFrame(joint.C1) then
+		restore(st)
+		return
+	end
 	local carryC0 = carryBasis(st.arm.CFrame, st.torso.CFrame)
+	if not finiteCFrame(carryC0) then
+		restore(st)
+		return
+	end
 	joint.C0 = st.restC0:Lerp(carryC0, eased)
 	st.character:SetAttribute("HG_PickCarry", target)
 	st.tool:SetAttribute("HG_PickCarry", target)
@@ -209,6 +273,14 @@ function PickaxeCarry.attach(tool, character)
 	if handle.Parent ~= tool then
 		return nil
 	end
+	local visT, visM = handle.Transparency, handle.LocalTransparencyModifier
+	if type(visT) ~= "number" or visT ~= visT or type(visM) ~= "number" or visM ~= visM
+		or math.abs(visT) == math.huge or math.abs(visM) == math.huge then
+		return nil
+	end
+	if visT >= 1 or visM >= 1 then
+		return nil
+	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
 	if not hum then
 		return nil
@@ -221,6 +293,14 @@ function PickaxeCarry.attach(tool, character)
 	if not joint or not joint:IsA("Motor6D") then
 		return nil
 	end
+	local attr = joint:GetAttribute("GripC0")
+	local rest = if finiteCFrame(attr) then attr else nil
+	if not rest and finiteCFrame(joint.C0) then
+		rest = joint.C0
+	end
+	if not rest then
+		return nil
+	end
 	if state then
 		PickaxeCarry.detach(state.tool, state.character)
 	end
@@ -229,7 +309,7 @@ function PickaxeCarry.attach(tool, character)
 		tool = tool,
 		handle = handle,
 		joint = joint,
-		restC0 = joint.C0,
+		restC0 = rest,
 		weight = 0,
 	}
 	state = st
