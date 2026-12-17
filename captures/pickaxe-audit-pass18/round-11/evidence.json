@@ -1,0 +1,39 @@
+{
+  "pass": 18,
+  "round": 11,
+  "title": "MineLife creature swing refuses a non-nil SeatPart",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "The creature swing listener checked Sit and PlatformStand only, so a body attached to a SeatPart before Sit flipped could still swing at creatures.",
+  "fix": "The listener now refuses a non-nil Humanoid.SeatPart right after the seated or ragdolled guard and before the cooldown work with the same refusal print and return.",
+  "test_file": "scripts/test/test_pickaxe_pass18_round11.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass18_round11",
+  "pickaxe_tests": 563,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 563 pickaxe/carry tests pass after the pass 18 fixes (543 before pass 18 plus 20 new round tests)",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass18/round-11/checks.log",
+    "captures/pickaxe-audit-pass18/round-11/evidence.json",
+    "captures/pickaxe-audit-pass18/round-11/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/server/MineLife.luau",
+    "projects/hidden-gems/Server/MineLife.luau",
+    "scripts/test/test_pickaxe_pass18_round11.py"
+  ]
+}

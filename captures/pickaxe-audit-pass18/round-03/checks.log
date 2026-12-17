@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 18 ROUND 03
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass18_round03.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round03  # before fix
+F
+======================================================================
+FAIL: test_swing_attach_rejects_non_finite_transparency (scripts.test.test_pickaxe_pass18_round03.PickaxePass18Round03Test.test_swing_attach_rejects_non_finite_transparency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d5cc3782ab89e5006e8d663a/scripts/test/test_pickaxe_pass18_round03.py", line 20, in test_swing_attach_rejects_non_finite_transparency
+    self.assertIn(guard, fn)
+AssertionError: 'if type(handle.Transparency) ~= "number" or handle.Transparency ~= handle.Transparency or type(handle.LocalTransparencyModifier) ~= "number" or handle.LocalTransparencyModifier ~= handle.LocalTransparencyModifier then' not found in 'function PickaxeSwing.attach(tool, character)\n\tif not character or not tool or not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\treturn nil\n\tend\n\t\n\tif not character.Parent then\n\t\treturn nil\n\tend\n\t\n\tif tool.Enabled == false then\n\t\treturn nil\n\tend\n\t\n\tif tool.Parent ~= character then\n\t\treturn nil\n\tend\n\tlocal handle = tool:FindFirstChild("Handle")\n\tif not handle or not handle:IsA("BasePart") then\n\t\treturn nil\n\tend\n\tlocal joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)\n\t\n\tif (handle.Transparency or 0) >= 1 or (handle.LocalTransparencyModifier or 0) >= 1 then\n\t\treturn nil\n\tend\n\t\n\tlocal hum = character:FindFirstChildOfClass("Humanoid")\n\tif hum then\n\t\tlocal health = hum.Health\n\t\tif type(health) ~= "number" or not (health > 0) or health == math.huge then\n\t\t\treturn nil\n\t\tend\n\tend\n\t\n\tlocal runArms = if type(character.GetAttribute) == "function" then character:GetAttribute("HG_RunArmsWeight") else nil\n\t\n\tif joint and anchors[character] ~= nil and anchorJoints[character] ~= joint then\n\t\tanchors[character] = nil\n\t\tanchorJoints[character] = nil\n\tend\n\tif joint and anchors[character] == nil and type(runArms) == "number" and runArms == runArms and math.abs(runArms) ~= math.huge and runArms > 0.002 then\n\t\treturn nil\n\tend\n\tif joint and anchors[character] == nil then\n\t\tanchors[character] = joint.C0\n\t\tanchorJoints[character] = joint\n\tend\n\t\n\tif joint and (not finiteCFrame(joint.C0) or not finiteCFrame(anchors[character])) then\n\t\tanchors[character] = nil\n\t\tanchorJoints[character] = nil\n\t\treturn nil\n\tend\n\treturn joint\nend\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round03  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 18 fixes
+.......................................................s.......s...................................................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 563 tests in 0.294s
+
+OK (skipped=33)

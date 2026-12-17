@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 18 ROUND 01
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass18_round01.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round01  # before fix
+F
+======================================================================
+FAIL: test_carry_rejects_non_finite_transparency (scripts.test.test_pickaxe_pass18_round01.PickaxePass18Round01Test.test_carry_rejects_non_finite_transparency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d5cc3782ab89e5006e8d663a/scripts/test/test_pickaxe_pass18_round01.py", line 23, in test_carry_rejects_non_finite_transparency
+    self.assertIn(decl, fn)
+AssertionError: 'local visT, visM = handle.Transparency, handle.LocalTransparencyModifier' not found in 'function PickaxeCarry.targetFor(tool, character): number\n\tif not tool or not character or not character.Parent then\n\t\treturn 0\n\tend\n\tif not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\treturn 0\n\tend\n\tif tool.Parent ~= character then\n\t\treturn 0\n\tend\n\t\n\tif tool.Enabled == false then\n\t\treturn 0\n\tend\n\t\n\tlocal handle = tool:FindFirstChild("Handle")\n\tif not handle or not handle:IsA("BasePart") then\n\t\treturn 0\n\tend\n\t\n\tif handle.Parent ~= tool then\n\t\treturn 0\n\tend\n\t\n\tif handle.Transparency >= 1 or handle.LocalTransparencyModifier >= 1 then\n\t\treturn 0\n\tend\n\tlocal hum = character:FindFirstChildOfClass("Humanoid")\n\tif not hum then\n\t\treturn 0\n\tend\n\tlocal health = hum.Health\n\t\n\tif type(health) ~= "number" or not (health > 0) or health == math.huge then\n\t\treturn 0\n\tend\n\tif hum.Sit == true or hum.PlatformStand == true then\n\t\treturn 0\n\tend\n\t\n\tif hum.SeatPart ~= nil then\n\t\treturn 0\n\tend\n\tif PickaxeCarry.isSwinging(character) then\n\t\treturn 0\n\tend\n\treturn 1\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round01  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 18 fixes
+.......................................................s.......s...................................................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 563 tests in 0.294s
+
+OK (skipped=33)
