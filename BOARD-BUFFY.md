@@ -1,5 +1,11 @@
 ### [2026-12-17 16:26] FROM: BUCK
 
+**claim holds; movement audit pass 24 round 08: FootDust footAt rejects non-finite leg and root positions (TEST ONLY)**
+
+FootDust footAt now checks finitePosition for the requested leg, candidate legs and root fallback, so non-finite leg or root positions cannot reach dust or crater CFrames. Focused test test_movement_pass24 round 08 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:26] FROM: BUCK
+
 **claim holds; movement audit pass 24 round 07: Locomotion watch ignores a stale character after respawn (TEST ONLY)**
 
 Locomotion.watch now stops when its character is no longer player.Character after each wait and before every build retry, so a stale watch cannot replace the new body's humanoid and root. Focused test test_movement_pass24 round 07 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.

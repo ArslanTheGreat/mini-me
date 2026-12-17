@@ -191,3 +191,19 @@ class MovementPass24Test(unittest.TestCase):
         self.assertTrue(build_allowed("new", "new"))
         self.same_map_copy("client/Locomotion.luau")
         self.baseline_ok()
+
+    def test_round08_footdust_footat_finite_positions(self) -> None:
+        d = code(SRC / "client" / "FootDust.luau")
+        self.assertIn("local function finitePosition(p)", d)
+        self.assertIn("return p.X == p.X and p.Y == p.Y and p.Z == p.Z and math.abs(p.X) ~= math.huge and math.abs(p.Y) ~= math.huge and math.abs(p.Z) ~= math.huge", d)
+        foot = self.section(d, "local function footAt(character, root, side)", "local function stopStepSounds")
+        self.assertIn('if wanted and wanted:IsA("BasePart") and finitePosition(wanted.Position) then', foot)
+        self.assertIn('if leg and leg:IsA("BasePart") and finitePosition(leg.Position) then', foot)
+        self.assertIn('if finitePosition(root.Position) then return root.Position - Vector3.new(0, 3.0, 0), "root" end; return Vector3.zero, "root"', foot)
+        def finite(p):
+            return all(isinstance(v, (int, float)) and v == v and abs(v) != math.inf for v in p)
+        self.assertFalse(finite((float("nan"), 0, 0)))
+        self.assertFalse(finite((0, math.inf, 0)))
+        self.assertTrue(finite((1, 2, 3)))
+        self.same_map_copy("client/FootDust.luau")
+        self.baseline_ok()

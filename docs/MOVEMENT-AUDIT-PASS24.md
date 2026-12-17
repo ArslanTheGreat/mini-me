@@ -55,3 +55,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** respawn during the first second after join; the old watch stops, HG_MoveState follows the new body and the old body no longer drives HG_MoveWalkSpeed or HG_MoveWanted.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 08 - FootDust footAt rejects non-finite leg and root positions (fix)
+**Roasted:** FootDust footAt read leg.Position and root.Position without checking them. A NaN or infinite leg position went straight into dust host CFrame and crater position, and the root fallback could also be non-finite.
+**Fixed:** footAt now checks finitePosition for the requested leg, each candidate leg and the root fallback. A non-finite leg is skipped and a non-finite root falls back to Vector3.zero.
+**Verified:** TEST ONLY. Round 08 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk and land, then corrupt a leg or root position via probe; foot dust and crater stay at finite coordinates and no NaN CFrame or attribute appears.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

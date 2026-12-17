@@ -356,18 +356,22 @@ end
 
 -- the foot asked for by the contact frame (right at 0.25, left at 0.75), or the leg with the lower Y
 -- when there is no contact side (a landing). Its sole is the point the dust starts from.
+local function finitePosition(p)
+	return p.X == p.X and p.Y == p.Y and p.Z == p.Z and math.abs(p.X) ~= math.huge and math.abs(p.Y) ~= math.huge and math.abs(p.Z) ~= math.huge
+end
+
 local function footAt(character, root, side): (Vector3, string)
 	if side then
 		local wantedName = side .. " Leg"
 		local wanted = character:FindFirstChild(wantedName)
-		if wanted and wanted:IsA("BasePart") then
+		if wanted and wanted:IsA("BasePart") and finitePosition(wanted.Position) then
 			return wanted.Position - Vector3.new(0, wanted.Size.Y * 0.5, 0) + Vector3.new(0, 0.08, 0), wantedName
 		end
 	end
 	local best, name = nil, "none"
 	for _, legName in ipairs({ "Left Leg", "Right Leg" }) do
 		local leg = character:FindFirstChild(legName)
-		if leg and leg:IsA("BasePart") then
+		if leg and leg:IsA("BasePart") and finitePosition(leg.Position) then
 			if not best or leg.Position.Y < best.Position.Y then
 				best, name = leg, legName
 			end
@@ -376,7 +380,7 @@ local function footAt(character, root, side): (Vector3, string)
 	if best then
 		return best.Position - Vector3.new(0, best.Size.Y * 0.5, 0) + Vector3.new(0, 0.08, 0), name
 	end
-	return root.Position - Vector3.new(0, 3.0, 0), "root"
+	if finitePosition(root.Position) then return root.Position - Vector3.new(0, 3.0, 0), "root" end; return Vector3.zero, "root"
 end
 
 local function stopStepSounds(): ()
