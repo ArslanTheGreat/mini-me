@@ -92,4 +92,25 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round11.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - Travel door lamp brightness lowered below glare
+
+- **Fault / gap:** `server/TravelDoors.luau` set every door lintel gem PointLight to Brightness 1.4 at Range 20 in both BETA and map copies, making the door gem bloom hot at night instead of reading as a quiet rift-coloured marker.
+- **Fix:** Lowered the travel door lamp Brightness to 1.15 in both BETA and map copies; kept Range 20, `Cfg.code.gem` colour, shadows off, non-colliding/non-touch gem and the TravelPrompt contract unchanged.
+- **Test:** `scripts/test/test_world_pass2_round12.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - Deep Well portal lights lowered below glare
+
+- **Fault / gap:** `server/DeepWell.luau` ran the portal face PointLight at Brightness 2.4 and the beam PointLight at Brightness 1.6 in both BETA and map copies, well above the rest of the night palette, so the Deep Well portal bloomed white and washed out the violet stone frame and glass beam.
+- **Fix:** Lowered the portal face light to Brightness 1.25 and the beam light to Brightness 1.15 in both BETA and map copies; kept Range 30/40, violet colours, transparency and non-colliding portal geometry unchanged.
+- **Test:** `scripts/test/test_world_pass2_round13.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - Map Ride hover gem light lowered below glare
+
+- **Fault / gap:** Map-only `Server/Ride.luau` gave the hover ride a warm `RideLight` inside the gem at Brightness 1.4 and Range 8, so the gem bloomed too hot while riding at night. The map has no BETA copy of Ride.luau.
+- **Fix:** Lowered the hover ride `RideLight` Brightness to 1.15 in the map `Server/Ride.luau`; kept Range 8, warm colour, shadows off, the hover pane and the separate reli-bike light (Range 12, Brightness 1.1) unchanged.
+- **Test:** `scripts/test/test_world_pass2_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

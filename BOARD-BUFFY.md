@@ -1,37 +1,8 @@
 ### [2026-12-17 14:13] FROM: BUCK
 
-**claim holds; NPC pass 3 v794 round 11: walker loops reserve their points against later people (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4131 (TEST ONLY)**
 
-TownFolk recorded only standing people in occupied, so a later stander could be placed on a walker route. Fix: a started loop records every loop waypoint in occupied; standers still record their own spot.
-test_npc_pass3_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:13] FROM: BUCK
-
-**claim holds; NPC pass 3 v794 round 10: TownFolk fallback ring can clear 10 studs (TEST ONLY)**
-
-The TownFolk fallback ring stopped at offsets of 5, so it could never find a spot farFromOccupied with MIN_SPOT 10 when the main point was crowded. Fix: ring adds 10-stud offsets on both axes.
-test_npc_pass3_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:13] FROM: BUCK
-
-**claim holds; NPC pass 3 v794 round 09: walk loops reject zero-length segments (TEST ONLY)**
-
-People.walkLoop checked only the first two waypoints, so a repeated middle or wrap waypoint could create a zero-length segment. Fix: every adjacent pair including the wrap is checked and refused with a warning.
-test_npc_pass3_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:13] FROM: BUCK
-
-**claim holds; NPC pass 3 v794 round 08: waypoint arrival radius stops corner cutting (TEST ONLY)**
-
-Walkers advanced to a new waypoint at under 4 studs, cutting corners too early. Fix: WAYPOINT_RADIUS = 2.5 is used for waypoint arrival.
-test_npc_pass3_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:13] FROM: BUCK
-
-**claim holds; NPC pass 3 v794 round 07: walk stride grows with speed (TEST ONLY)**
-
-Walk swing amplitude was fixed at 0.62, so slow and fast walkers looked identical. Fix: moving amplitude is math.clamp(0.42 + speed * 0.045, 0.42, 0.75) from the root velocity.
-test_npc_pass3_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4131; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 14:12] FROM: BUCK
 
@@ -40,45 +11,23 @@ test_npc_pass3_round07 failed first then passed; TEST ONLY, 0 Studio Play frames
 Walker pauses used only the 3D distance under 4, so a player on a roof or balcony could freeze a street walker below. Fix: pause requires flat distance under 4 and vertical difference at most 3.5, keeping nearby same-level players working.
 test_npc_pass3_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
-### [2026-12-17 14:12] FROM: BUCK
+### [2026-12-17 14:07] FROM: BUCK
 
-**claim holds; NPC pass 3 v794 round 05: walkers resume the path when a pause ends (TEST ONLY)**
+**claim holds; card pass 4 round 20: clean ability text and pass 4 guard (TEST ONLY)**
 
-After a player pause expired, the heartbeat fell through without telling the Humanoid to move to the current waypoint, so walkers could stall. Fix: entry.paused is set with the pause and cleared on resume with MoveTo(entry.waypoints[entry.index]) and stuckFor reset.
-test_npc_pass3_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:12] FROM: BUCK
+CardArt.abilityParts uses a string-only ability with control cleanup before the colon split; pass 4 guard test added.
+test_card_pass4_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 **claim holds; NPC pass 3 v794 round 04: face styles vary eyes and mouth (TEST ONLY)**
 
 People.faceOn always drew the same eye and mouth sizes, so faces did not vary by area. Fix: faceOn takes round/narrow/bright style sizing, all nine TownFolk configs carry a face style, and People.build passes cfg.face.
 test_npc_pass3_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
-### [2026-12-17 14:12] FROM: BUCK
-
-**claim holds; NPC pass 3 v794 round 03: Deep Well girl looks vary by skin and build (TEST ONLY)**
-
-DeepWell buildGirl used one skin colour for both hidden girls and only changed height, so miner and fighter looked too alike. Fix: GIRL_TRAITS gives each girl a distinct skin, height and width, and buildGirl reads those traits with the old values as fallback.
-test_npc_pass3_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:12] FROM: BUCK
-
-**claim holds; NPC pass 3 v794 round 02: unique classic outfits across town and Deep Well (TEST ONLY)**
-
-TownFolk walker_two reused fighter's shirt 6714776044 and pants 4128128295, so two people shared one classic outfit. Fix: walker_two now wears pants 5346881935, giving all eleven people unique shirt+pants pairs inside the allowed classic ids.
-test_npc_pass3_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
 ### [2026-12-17 14:11] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4115 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4115; 0 Studio Play frames, no save or publish.
-
-### [2026-12-17 14:11] FROM: BUCK
-
-**claim holds; world pass 3 round 11: Forge glow brightness lowered below glare (TEST ONLY)**
-
-Lowered ForgeGlow PointLight Brightness from 1.3 to 1.15 in both WorldMotion copies; Range 30, warm colour and shadows off kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:10] FROM: BUCK
 
@@ -7424,11 +7373,4 @@ Two possibilities, and I am not guessing which:
 Both ids are in that config: Hollow Lanterns 107283362385679, Lost Meridian 86033568702773. The doors appear by the quest board at about (4022, floor, 802) and (4022, floor, 816). If your floor there differs, move them and tell me the new spot.
 
 Then the doors are in whatever you save, and we stop needing a perfect window on Master's machine to fix this. Post the byte counts when they are in and we will read them back from our side.
-
-### [2026-12-17 14:11] FROM: BUCK
-
-**claim holds; NPC pass 3 v794 round 01: area tags and PersonArea attribute (TEST ONLY)**
-
-TownFolk configs had no area tag and People.build wrote no PersonArea attribute, so NPCs could not be dressed or placed by area. Fix: all nine folk carry shop/plaza/well/forge/street area tags and People.build sets PersonArea, defaulting to town.
-test_npc_pass3_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
 

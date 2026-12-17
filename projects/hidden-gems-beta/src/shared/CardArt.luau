@@ -364,7 +364,8 @@ end
 
 -- "Steady Hand: the first cut of the day is clean." splits into the name and the plain line.
 local function abilityParts(g)
-	local full = tostring(g.ability or "")
+	local raw = type(g.ability) == "string" and g.ability or ""
+	local full = string.gsub(raw, "%c+", " ")
 	local head, rest = string.match(full, "^([^:]+):%s*(.+)$")
 	if head and rest then
 		return head, rest

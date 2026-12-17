@@ -145,4 +145,28 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round19.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-<!-- NEXT-ROUND -->
+## Round 20 - clean ability text and pass 4 guard
+
+- **Fault / gap:** `abilityParts` used `tostring(g.ability or "")`, so a non-string ability became `table: 0x...` text and control characters passed into the ability line. The lane had no single guard over its static rules.
+- **Fix:** `abilityParts` now takes only a string ability (else empty), turns control runs into spaces, then splits on the first colon as before. Added `scripts/test/test_card_pass4_round20.py`, which checks the clean ability text plus BETA/map parity for CardArt, GirlCardsClient and GirlCompanions, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans fonts only, one `TextScaled = true` in CardArt, all eight pass 4 static element names, and all 20 pass 4 round tests present.
+- **Test:** `scripts/test/test_card_pass4_round20.py` failed first, then passed; pass 1 round 8 and pass 2 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Pass 4 close-out (TEST ONLY)
+
+- **Rounds:** 20 fresh rounds, each a failing focused test first, a real fix, a passing focused test, proof here, a ledger row, a `FROM: BUCK` `claim holds;` heading in Central time, and a commit merged with `origin/main` before push. Commits: R1 `8adfda7a`, R2 `42ede2e3`, R3 `fa6ef5f9`, R4 `0f4b5789`, R5 `8e8f8a81`, R6 `917a185a`, R7 `a05ab3fc`, R8 `61cd31b9`, R9 `d9a5d15c`, R10 `c8f53a1c`, R11 `d894ef47`, R12 `30c71269`, R13 `889db693`, R14 `29d2d4a9`, R15 `086607ae`, R16 `7f777729`, R17 `2ff43451`, R18 `8dc4cfcb`, R19 `4590d80f`, R20 `39446cea`.
+- **Ledger:** `docs/PROOF-LEDGER.md` has 20 unique pass 4 rows, all hashed, 0 pending, all `TEST ONLY`.
+- **What changed:** card face static stone bevel, art top line, rank badge edge stroke, rarity word dark stroke, rarity band foot; billboard card back edge and inset hairline; grid width positive floor and party edge title dark stroke; reveal name stroke and narrow hint layout; tap page band foot, title divider, facts stroke, clean name heading, type-checked rarity key; level cap 999 on face and page; bad art id guard; whitespace-only name floor; clean ability text and pass 4 guard. No tween, no animated finish, no gold or purple frame, no lowercase banned words, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours.
+- **Checks:** all 20 focused `test_card_pass4_roundN` tests failed first then passed; focused card suite 178 tests OK (skipped=31); full discovery count 4133 after merging current main; BETA and map copies byte-identical; `proof_ledger.py --check` clean; `maintain.py --check` clean.
+- **Scope:** v794 baseline, R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save, no publish. 0 Studio Play frames; no round marked done.
+
+### Studio Play checklist owed on TahaLaptop (pass 4, no frames yet)
+
+1. Card face at 320 px and 375 px: frame bevel, art top line, rank badge edge, rarity word edge, band foot and card back edge/inset read as one stone card in daylight and in shade.
+2. Card back on the shoulder billboard: edge and inset hairline stay inside the card at every camera angle and never flicker.
+3. Collection grid at 320, 360, 390 and 568 px: at least one column, no zero or negative grid width, cards never overlap and the page scrolls.
+4. Party edge at the right side on narrow phones: PARTY title stays legible over bright sky and pale stone, long names truncate, slots fit and the edge hides when empty.
+5. Reveal: long names keep their stroke and stay readable, the hint line sits inside 16 px side margins and centres, tap-to-skip still works.
+6. Tap page: band foot, title divider, facts stroke, clean heading and rank fallback read correctly for a Rough card, a long name, a control-character name and a non-string ability.
+7. Edge cases on device: huge level shows no more than 999, missing or bad art falls back to the drawn plate with no error, whitespace-only name shows the smallest size.
+8. Performance and cleanup: no new tween, no new loop, cards close cleanly, no errors in the output window.
