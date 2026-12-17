@@ -118,3 +118,27 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round19.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 20 — Pass 4 close-out
+- Fault: The carry and hit feel pass ended without a pass 4 summary, ready print, close-out proof or Studio Play checklist.
+- Fix: Set FEEL_PASS 4 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 4 ready prints, update the pass 2 and pass 3 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round20.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+
+## Close-out
+
+- Pass 4 is TEST ONLY: 20 fresh rounds, each a failing test first, a real fix, a passing focused test, proof here, a ledger row, and a commit pushed to main after merging origin/main. 0 Studio Play frames.
+- Locked contract kept: one hit per click, three-swing pattern (down/left/right), bare hand nothing, 30 fps, 20 frames, contact frame 7 (7/30 s), trail/aura/flash false, no trail/aura/pointlight/attachment on the tool. R6 only, joint C0 only, never Right Shoulder.Transform, no R15.
+- Scope kept: SAVE-LOCK.md and Boofy 13 read-only files untouched; NPC, world/HUD/map and floating card lanes untouched; no save and no publish.
+- Map copies projects/hidden-gems/Client/PickaxeCarry.luau, projects/hidden-gems/Shared/PickaxeJuice.luau and projects/hidden-gems/Client/PickaxeJuiceClient.luau match BETA byte for byte.
+- Helper scripts used for proof, merge and ledger updates are untracked and removed after close-out.
+
+## Studio Play checklist (owed on TahaLaptop)
+
+- [ ] Equip the pickaxe and stand still: carry drifts slowly on two axes (R4).
+- [ ] Walk, stop, start and sprint: speed-scaled bob rates (R7), sprint blend (R5) and accel lag (R3) read smoothly.
+- [ ] Jump and land: landing dip, hold and rebound (R1, R2, R6) compress and settle the shoulder carry.
+- [ ] Swing down, left, right: return rhythm, return hold, release urgency and swing drop differ per stage (R8, R9, R11, R12).
+- [ ] Hit a seam three times: sparks reach, impact bar width, hit sound pitch, slash afterglow and impact warmth build with the streak (R13-R17).
+- [ ] Unequip, die and respawn: carry attributes HG_PickCarryLand, HG_PickCarryAccel and HG_PickCarryDrop clear and re-equip starts clean (R18, R19).
+- [ ] Confirm the locked contract in Play: three-swing pattern, bare hand nothing, no trail/aura/flash on the tool.
