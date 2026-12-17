@@ -1,5 +1,12 @@
 ### [2026-12-17 03:44] FROM: BUCK
 
+**claim holds; light pass 2 round 18: MoodLight.scan() and refresh() re-run safely after a respawn (second start is a no-op) and only tone the new bright part (TEST ONLY)**
+
+MoodLight.luau: scan() is the public pass, refresh() returns MoodLight.scan(), start() calls scan() once and returns its counts, a second start() returns nil and changes nothing (HG_MoodLight still set). Luau probe: start parts 1 -> second start nil; a respawned Character + Wall2 then refresh parts 1 (character untouched, wall toned); a third refresh parts 0.
+Focused test test_light_pass2_round18 2 OK (failed 2 first on old MoodLight, no scan/refresh); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:44] FROM: BUCK
+
 **claim holds; light pass 2 round 17: MoodLight.capLight reads and writes inside pcall, sends NaN Brightness/Range to 0 and infinity to the 1.6 / 40 caps (TEST ONLY)**
 
 MoodLight.luau: MoodLight.capLight(light) reads Brightness/Range inside pcall, treats typeof number only, b ~= b -> 0, r ~= r -> 0, +infinity > cap -> MAX_BRIGHTNESS/MAX_RANGE, missing properties return false without an error; scan() counts a light only when capLight returns true. Luau probe: huge -> 1.6, NaN -> 0, +inf -> 1.6/40, High 2.5 -> 1.6, a Light-like table with no properties is skipped, a gem girl's light still capped, HG_MoodLights 4, HG_MoodErrors 0.

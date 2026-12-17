@@ -174,3 +174,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round17 -v` — passing: Ran 2 tests in 0.044s — OK; failing-first: Ran 2 tests in 0.039s — FAILED (failures=2).
 - **Map copies:** BETA `server/MoodLight.luau` and map copy byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 18 — MoodLight scan/refresh public and idempotent; second start() is a no-op
+
+- **Topic:** 5 (re-run on respawn)
+- **Fault (failing test first):** MoodLight had one private boot pass; start() returned after the first call and there was no public way to re-scan after a character respawn or a rebuilt map except a second full start that was a no-op.
+- **Fix:** MoodLight.luau: public MoodLight.scan() returning counts and setting HG_Mood* attributes; refresh() returns scan(); start() calls scan() once, keeps the idempotent guard and returns counts; BETA and map copy byte-identical.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round18 -v` — passing: Ran 2 tests in 0.043s — OK; failing-first: Ran 2 tests in 0.044s — FAILED (failures=2).
+- **Map copies:** BETA `server/MoodLight.luau` and map copy byte-identical.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
