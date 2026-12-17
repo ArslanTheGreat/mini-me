@@ -27,3 +27,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** Added `scripts/test/test_movement_pass18.py` with 20 planned fresh round methods and `docs/MOVEMENT-AUDIT-PASS18.md`; added the ledger row. Round 01 test fails first when the report is missing, then passes with the tree pins, priors and baseline intact.
 **Verified:** TEST ONLY. Round 01 test failed first with `docs/MOVEMENT-AUDIT-PASS18.md is missing`, then passed after the report and ledger row. `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 02 - Parkour rejects non-finite wall fields (fix)
+**Roasted:** A NaN wall normal, distance, top, height or clear value slipped through every comparison because `NaN < 0` and `NaN > reach` are both false. The climb and vault gates could accept a wall with no numeric position or height.
+**Fixed:** Added finite guards in Parkour.wallTilt, Parkour.canClimb and Parkour.canVault for normal, distance, top, height and clear fields, returning false/90 before arithmetic; synced projects/hidden-gems/Shared/Parkour.luau.
+**Verified:** TEST ONLY. Round 02 test `test_round02_parkour_climb_vault_reject_nonfinite_wall_fields` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; test_vault_wire and climb/crouch behaviour stay with finite normal shapes. No Studio Play frames yet; Play debt stays open.

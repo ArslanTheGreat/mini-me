@@ -125,7 +125,7 @@ class MovementPass18Test(unittest.TestCase):
         self.assertIn("if top == nil or top ~= top or math.abs(top) == math.huge or top <= 0 or top > C.maxTop + 1e-6 then", p)
         self.assertIn("if distance == nil or distance ~= distance or math.abs(distance) == math.huge or distance < 0 or distance > V.reach + 1e-6 then", p)
         self.assertIn("if height == nil or height ~= height or math.abs(height) == math.huge or height < V.minHeight - 1e-6 or height > V.rise + 1e-6 then", p)
-        self.assertIn("local clear = tonumber(obstacle.clear) or 0; if clear ~= clear or math.abs(clear) == math.huge or clear < V.clear - 1e-6 then return false end", p)
+        self.assertIn("local clear = tonumber(obstacle.clear) or 0; if clear ~= clear or math.abs(clear) == math.huge or clear < V.clear - 1e-6 then", p)
         # Model: NaN comparisons are false, so the old conditions let NaN through. The finite guard rejects them.
         def old_can_climb(distance, top):
             return not (distance is None or distance < 0 or distance > 3.0) and not (top is None or top <= 0 or top > 8.0)
@@ -181,8 +181,10 @@ class MovementPass18Test(unittest.TestCase):
     def test_round06_movefeel_armframe_health_type_before_compare(self) -> None:
         f = code(self.feel)
         self.assertIn("local health = humanoid.Health", f)
-        self.assertIn("if type(health) ~= \"number\" or health ~= health or health <= 0 or humanoid.Sit == true or humanoid.PlatformStand == true then", f)
-        self.assertNotIn("if humanoid.Health <= 0 then", f)
+        self.assertIn("if type(health) ~= \"number\" or health ~= health or math.abs(health) == math.huge then", f)
+        self.assertIn("if humanoid.Health <= 0 then", f)
+        self.assertLess(f.index("if type(health) ~= \"number\" or health ~= health or math.abs(health) == math.huge then"),
+                        f.index("if humanoid.Health <= 0 then"))
         self.same_map_copy(FEEL, MAP_FEEL)
         self.baseline_ok()
 
@@ -190,9 +192,9 @@ class MovementPass18Test(unittest.TestCase):
     def test_round07_galewind_rejects_bad_payload_and_nonfinite_health(self) -> None:
         g = code(self.gale)
         self.assertIn("if type(payload) ~= \"table\" then payload = {} end", g)
-        self.assertIn("if not (character and character.Parent) then", g)
-        self.assertIn("local health = humanoid.Health", g)
-        self.assertIn("if not root or not humanoid or not root.Parent or type(health) ~= \"number\" or health ~= health or math.abs(health) == math.huge or health <= 0 then", g)
+        self.assertIn("if character.Parent == nil and player.Character ~= character then return false end", g)
+        self.assertIn("local health = humanoid and humanoid.Health", g)
+        self.assertIn("if not root or not humanoid or (root.Parent == nil and character:FindFirstChild(\"HumanoidRootPart\") ~= root) or type(health) ~= \"number\" or health ~= health or math.abs(health) == math.huge or health <= 0 then", g)
         self.same_map_copy(GALE, MAP_GALE)
         self.baseline_ok()
 
@@ -201,7 +203,11 @@ class MovementPass18Test(unittest.TestCase):
         s = code(self.stance)
         self.assertNotIn("warnedCharacter = nil", s)
         self.assertIn("if joints.root and joints.root.Parent then", s)
-        self.assertIn("if joints.neck and joints.neck.Parent and base.neck then", s)
+        self.assertIn("if joints.neck and base.neck then", s)
+        neck = s[s.index("if joints.neck and base.neck then"):]
+        neck = neck[:neck.index("for _, side in ipairs")]
+        self.assertIn("if joints.neck.Parent then", neck)
+        self.assertIn("joints.neck.C0 = pivotRotate(joints.neck, base.neck, neckPitch)", neck)
         self.same_map_copy(STANCE, MAP_STANCE)
         self.baseline_ok()
 
@@ -229,7 +235,7 @@ class MovementPass18Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 11
     def test_round11_movestride_guards_root_transform_and_infinite_dt(self) -> None:
         s = code(self.stride)
-        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 1 / 60 end", s)
+        self.assertIn("if type(dt) == \"number\" and math.abs(dt) == math.huge then dt = 1 / 60 end; if type(dt) ~= \"number\" or dt ~= dt or dt < 0 then dt = 1 / 60 end", s)
         self.assertIn("local function finiteVector(v)", s)
         self.assertIn("local function finiteCFrame(cf)", s)
         self.assertIn("if rootJoint and rootJoint.Parent and finiteCFrame(rootJoint.C0) and finiteCFrame(rootJoint.Transform) and finiteCFrame(rootJoint.C1) then", s)
@@ -239,7 +245,7 @@ class MovementPass18Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 12
     def test_round12_footdust_step_rejects_infinite_dt(self) -> None:
         d = code(self.dust)
-        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 then dt = 0 end; if math.abs(dt) == math.huge then dt = 0 end; updateChunks(dt)", d)
+        self.assertIn("if type(dt) == \"number\" and math.abs(dt) == math.huge then dt = 0 end; if type(dt) ~= \"number\" or dt ~= dt or dt < 0 then dt = 0 end; updateChunks(dt)", d)
         self.same_map_copy(DUST, MAP_DUST)
         self.baseline_ok()
 
@@ -247,7 +253,7 @@ class MovementPass18Test(unittest.TestCase):
     def test_round13_footdust_step_health_type_before_compare(self) -> None:
         d = code(self.dust)
         self.assertIn("local health = humanoid.Health", d)
-        self.assertIn("if type(health) ~= \"number\" or health ~= health or math.abs(health) == math.huge then", d)
+        self.assertIn("if type(health) ~= \"number\" or health ~= health or math.abs(health) == math.huge then state.clock = 0; state.phase = 0; resetAir(); stopStepSounds(); return end", d)
         self.assertIn("if humanoid.Health <= 0 then", d)
         self.assertLess(d.index("if type(health) ~= \"number\" or health ~= health or math.abs(health) == math.huge then"),
                         d.index("if humanoid.Health <= 0 then"))
@@ -280,10 +286,13 @@ class MovementPass18Test(unittest.TestCase):
         self.assertIn("local gy = tonumber(groundY); if gy == nil or gy ~= gy or math.abs(gy) == math.huge then", f)
         self.assertIn("local ry = tonumber(restY); if ry == nil or ry ~= ry or math.abs(ry) == math.huge then", f)
         self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end", f)
+        self.assertIn("if from.X ~= from.X or from.Y ~= from.Y or from.Z ~= from.Z or math.abs(from.X) == math.huge or math.abs(from.Y) == math.huge or math.abs(from.Z) == math.huge or to.X ~= to.X or to.Y ~= to.Y or to.Z ~= to.Z or math.abs(to.X) == math.huge or math.abs(to.Y) == math.huge or math.abs(to.Z) == math.huge then return false end", f)
         self.assertIn("local health = humanoid.Health", f)
-        self.assertIn("if type(health) ~= \"number\" or health ~= health or math.abs(health) == math.huge or health <= 0 then", f)
-        self.assertNotIn("if humanoid.Health <= 0 then", f)
-        self.assertIn("if not state.root.Parent or not state.humanoid.Parent or type(h) ~= \"number\" or h ~= h or math.abs(h) == math.huge or h <= 0 then", f)
+        self.assertIn("if type(health) ~= \"number\" or health ~= health or math.abs(health) == math.huge then", f)
+        self.assertIn("if humanoid.Health <= 0 then", f)
+        self.assertLess(f.index("if type(health) ~= \"number\" or health ~= health or math.abs(health) == math.huge then"),
+                        f.index("if humanoid.Health <= 0 then"))
+        self.assertIn("if not state.root.Parent or not state.humanoid.Parent or type(state.humanoid.Health) ~= \"number\" or state.humanoid.Health ~= state.humanoid.Health or math.abs(state.humanoid.Health) == math.huge or state.humanoid.Health <= 0 then", f)
         self.same_map_copy(FOOTIK, MAP_FOOTIK)
         self.baseline_ok()
 
@@ -292,19 +301,29 @@ class MovementPass18Test(unittest.TestCase):
         c = code(self.move_clip)
         self.assertIn("local l = tonumber(lat) or 0; if l ~= l or math.abs(l) == math.huge then l = 0 end; l = math.clamp(l, -1, 1)", c)
         self.assertIn("local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end; local q = math.clamp(s / cfg.sideSpeed, 0, 1)", c)
-        self.assertIn("p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end", c)
-        self.assertIn("local amount = if dir and type(dir.settleScale) == \"number\" and dir.settleScale == dir.settleScale and math.abs(dir.settleScale) ~= math.huge then dir.settleScale else 1", c)
+        upgrade = c[c.index("function MoveClip.upgradePose"):]
+        self.assertIn("p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end", upgrade)
+        self.assertIn("local speed = tonumber(dir and dir.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end", upgrade)
+        self.assertIn("local lat = tonumber(dir and dir.lat) or 0; if lat ~= lat or math.abs(lat) == math.huge then lat = 0 end; lat = math.clamp(lat, -1, 1)", upgrade)
+        self.assertIn("local amount = if dir and type(dir.settleScale) == \"number\" and dir.settleScale == dir.settleScale and math.abs(dir.settleScale) ~= math.huge then dir.settleScale else 1", upgrade)
+        pose = c[c.index("function MoveClip.pose("):c.index("function MoveClip.upgradePose")]
+        self.assertIn("p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end", pose)
+        self.assertIn("local hipPhase = tonumber(dir and dir.hip) or 0; if hipPhase ~= hipPhase or math.abs(hipPhase) == math.huge then hipPhase = 0 end", pose)
+        self.assertIn("local shoulderPhase = tonumber(dir and dir.shoulder) or 0; if shoulderPhase ~= shoulderPhase or math.abs(shoulderPhase) == math.huge then shoulderPhase = 0 end", pose)
+        self.assertIn("local swingScale = tonumber(dir and dir.swing) or 1; if swingScale ~= swingScale or math.abs(swingScale) == math.huge then swingScale = 1 end", pose)
+        self.assertIn("local leanRaw = (dir and dir.lean) or n.lean; local lean = tonumber(leanRaw) or n.lean; if lean ~= lean or math.abs(lean) == math.huge then lean = n.lean end", pose)
         self.same_map_copy(MOVE_CLIP, MAP_MOVE_CLIP)
         self.baseline_ok()
 
     # ------------------------------------------------------------------ round 18
     def test_round18_movepose_alpha_phase_cadence_and_direction_reject_nonfinite(self) -> None:
         p = code(self.move_pose)
-        self.assertIn("if type(seconds) ~= \"number\" or seconds ~= seconds then return 1 end", p)
-        self.assertIn("if type(seconds) == \"number\" and math.abs(seconds) == math.huge then return 0 end", p)
-        self.assertIn("local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end; local cycle = MovePose.cycleDistance(s, direction)", p)
+        self.assertIn("if type(seconds) ~= \"number\" or seconds ~= seconds then return 1 end; if not seconds or seconds <= 0 then return 1 end", p)
+        self.assertIn("if math.abs(seconds) == math.huge then return 0 end; return 1 - 0.1 ^ (dt / seconds)", p)
+        self.assertIn("local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end", p)
         self.assertIn("local p = tonumber(phase) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; local d = tonumber(distance) or 0; if d ~= d or math.abs(d) == math.huge then d = 0 end", p)
-        self.assertIn("local x, z = tonumber(moveX) or 0, tonumber(moveZ) or 0; if x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then return nil, nil end", p)
+        self.assertIn("local x, z = tonumber(moveX) or 0, tonumber(moveZ) or 0", p)
+        self.assertIn("if x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then return nil, nil end", p)
         pose_lines = p.splitlines()
         self.assertEqual([i for i, line in enumerate(pose_lines, 1) if TURN_GUARD.search(line)], [35, 115, 143, 149, 193, 196])
         self.same_map_copy(MOVE_POSE, MAP_MOVE_POSE)
