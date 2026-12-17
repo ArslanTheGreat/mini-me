@@ -85,7 +85,7 @@ Locomotion labels (round 12).
 
 ### Round 09 - PlayerMoves wires dash input and dash flag (fix)
 **Roasted:** Parkour had dash rules with two uses and a cooldown, but PlayerMoves never sent a dash press and never published HG_Dash. Dash was unreachable in play.
-**Fixed:** PlayerMoves now captures Q as a one-frame parkourDash edge, passes dash = dashNow to Parkour.step, forces dash speed and clears sprint, publishes HG_Dash, and resets the edge on spawn and removal.
+**Fixed:** PlayerMoves now captures J as a one-frame parkourDash edge, passes dash = dashNow to Parkour.step, forces dash speed and clears sprint, publishes HG_Dash, and resets the edge on spawn and removal.
 **Verified:** TEST ONLY. Round 09 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
@@ -97,7 +97,7 @@ Locomotion labels (round 12).
 
 ### Round 11 - PlayerMoves wires boost input and boost flag (fix)
 **Roasted:** Parkour had boost rules that raise the top speed to 36 while held, but PlayerMoves never sent boost input, never applied the boosted plan speed, and never published HG_Boost.
-**Fixed:** Parkour.step now returns boosting = state.boosting; PlayerMoves tracks E as boostHeld, passes boost = boostHeld, forces the boosted plan speed and clears sprint, publishes HG_Boost, and resets the input on spawn and removal.
+**Fixed:** Parkour.step now returns boosting = state.boosting; PlayerMoves tracks L as boostHeld, passes boost = boostHeld, forces the boosted plan speed and clears sprint, publishes HG_Boost, and resets the input on spawn and removal.
 **Verified:** TEST ONLY. Round 11 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
@@ -167,7 +167,7 @@ Open owner calls unchanged: sprint lean 30-35 vs 18-20, `BACKWARD_DOT -0.2`, tie
 prompt, 320 px HUD overlap, canonical names, 7 notyet girls, Boofy authorship, old
 headingless commits. Boofy's 13 read-only files untouched (`HudLayout.luau` included).
 `docs/BUCK-HANDOFF.md` and `docs/WHERE-WE-ARE.md` updated in Central time.
-**full suite on the closure tree:** 3289 tests expected; FULL_SUITE_RESULT. Movement-side failures and count
+**full suite on the closure tree:** 3309 tests expected; Ran 3309 tests in 123.909s; FAILED (failures=9, skipped=309); failures: test_every_push_from_this_date_forward_posts_a_heading, test_every_beta_source_file_has_a_map_copy, test_only_named_map_files_differ_from_beta, test_finite_guard_before_floor, test_rush_line_simulation_survives_nan, test_secs_uses_finite_guard, test_every_name_the_code_looks_up_is_in_the_tree, test_rush_hud_writes_only_when_values_change, test_the_boards_are_not_silent. Movement-side failures and count
 mirrors are fixed; remaining failures are outside the movement lane: `test_hl_lm_parity`
 (map parity 2, `HudLayout.luau` map copy), `test_every_name_the_code_looks_up_is_in_the_tree`
 (GemkinGuidebook lookup), four map pass 15 / Rush tests, `test_every_push_posts` (old

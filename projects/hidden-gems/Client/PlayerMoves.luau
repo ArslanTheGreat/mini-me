@@ -898,9 +898,9 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		slideHeld = true
 	elseif input.KeyCode == Enum.KeyCode.LeftAlt or input.KeyCode == Enum.KeyCode.RightAlt then
 		rollHeld = true
-	elseif input.KeyCode == Enum.KeyCode.Q then
+	elseif input.KeyCode == Enum.KeyCode.J then
 		parkourDash = true
-	elseif input.KeyCode == Enum.KeyCode.E then
+	elseif input.KeyCode == Enum.KeyCode.L then
 		boostHeld = true
 	elseif input.KeyCode == Enum.KeyCode.C then
 		if cKeyHeld then
@@ -919,7 +919,7 @@ UserInputService.InputEnded:Connect(function(input)
 		slideHeld = false
 	elseif input.KeyCode == Enum.KeyCode.LeftAlt or input.KeyCode == Enum.KeyCode.RightAlt then
 		rollHeld = false
-	elseif input.KeyCode == Enum.KeyCode.E then
+	elseif input.KeyCode == Enum.KeyCode.L then
 		boostHeld = false
 	elseif input.KeyCode == Enum.KeyCode.C then
 		cKeyHeld = false

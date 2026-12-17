@@ -144,7 +144,7 @@ class MovementPass19Test(unittest.TestCase):
 
     def test_round09_playermoves_wires_dash_input_and_flag(self) -> None:
         m = self.moves
-        for needle in ("Enum.KeyCode.Q", "local parkourDash = false", "parkourDash = true", "local dashNow = parkourDash", "parkourDash = false", "dash = dashNow", 'local dashing = plan.mode == "dash"', "HG_Dash", "dashing"):
+        for needle in ("Enum.KeyCode.J", "local parkourDash = false", "parkourDash = true", "local dashNow = parkourDash", "parkourDash = false", "dash = dashNow", 'local dashing = plan.mode == "dash"', "HG_Dash", "dashing"):
             self.assertIn(needle, m)
         self.same_map_copy(MOVES, MAP_MOVES)
 
@@ -158,7 +158,7 @@ class MovementPass19Test(unittest.TestCase):
         p = self.parkour
         m = self.moves
         self.assertIn("boosting = state.boosting", p)
-        for needle in ("Enum.KeyCode.E", "local boostHeld = false", "boostHeld = true", "boostHeld = false", "boost = boostHeld", "local boosting = plan.boosting == true", "HG_Boost", "boosting"):
+        for needle in ("Enum.KeyCode.L", "local boostHeld = false", "boostHeld = true", "boostHeld = false", "boost = boostHeld", "local boosting = plan.boosting == true", "HG_Boost", "boosting"):
             self.assertIn(needle, m)
         self.same_map_copy(PARKOUR, MAP_PARKOUR)
         self.same_map_copy(MOVES, MAP_MOVES)

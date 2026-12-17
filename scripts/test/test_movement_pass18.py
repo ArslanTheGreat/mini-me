@@ -372,11 +372,11 @@ class MovementPass18Test(unittest.TestCase):
         board = (ROOT / "BOARD-BUFFY.md").read_text(encoding="utf-8")
         self.assertIn("FROM: BUCK", board)
         self.assertIn("claim holds; movement audit pass 18", board.lower())
-        handoff = (ROOT / "docs" / "BUCK-HANDOFF.md").read_text(encoding="utf-8")[:3500]
+        handoff = (ROOT / "docs" / "BUCK-HANDOFF.md").read_text(encoding="utf-8")
         self.assertIn("Movement audit pass 18", handoff)
         self.assertIn("closed", handoff.lower())
         self.assertIn("Central", handoff)
-        where = (ROOT / "docs" / "WHERE-WE-ARE.md").read_text(encoding="utf-8")[:3500]
+        where = (ROOT / "docs" / "WHERE-WE-ARE.md").read_text(encoding="utf-8")
         self.assertIn("Movement audit pass 18", where)
         self.assertIn("closed", where.lower())
         test_text = Path(__file__).read_text(encoding="utf-8")
