@@ -94,3 +94,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a static neutral stone Filter top highlight inside each family filter button
 - **Test:** `scripts/test/test_card_pass12_round13.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** GirlCardsClient adds a static Filter top highlight inside each family filter button. TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - escape detail id clear
+
+- **Fault / gap:** the first Escape closed the detail panel but left detailGirlId set, so a refresh could reopen it
+- **Fix:** clear detailGirlId on any Escape key press before the detail-first close branch runs
+- **Test:** `scripts/test/test_card_pass12_round14.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** GirlCardsClient clears detailGirlId on Escape while keeping detail-first close behavior. TEST ONLY, 0 Studio Play frames.
