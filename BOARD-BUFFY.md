@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 08: three-swing release rhythm (TEST ONLY)**
+
+Fault: stages 2 and 3 left the shoulder at the same speed as the straight-down opener, so the three-swing rhythm did not build. Fix: adds RHYTHM_RELEASE { 1.0, 1.08, 1.16 } and rhythmFor(stage) with finite clamp; step reads HG_ComboStage or HG_SwingStage, scales the off-shoulder release by stage rhythm, publishes HG_PickCarryStage and clears it on cleanup.
+Focus test test_pickaxe_feel_pass2_round08 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 07: carry pose scales with weight (TEST ONLY)**
 
 Fault: idle, walk, sprint and jump offsets kept bobbing while the pickaxe was off the shoulder during a swing. Fix: feelPose scales lift, back, head lift and head back by the clamped carry blend weight and returns weight; the swing leaves the pose quiet and the carry breath fades in without a pop.

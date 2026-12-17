@@ -46,3 +46,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round07.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 08 — three-swing release rhythm
+- Fault: stages 2 and 3 left the shoulder at the same speed as the straight-down opener, so the three-swing rhythm did not build.
+- Fix: adds RHYTHM_RELEASE { 1.0, 1.08, 1.16 } and rhythmFor(stage) with finite clamp; step reads HG_ComboStage or HG_SwingStage, scales the off-shoulder release by stage rhythm, publishes HG_PickCarryStage and clears it on cleanup.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round08.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

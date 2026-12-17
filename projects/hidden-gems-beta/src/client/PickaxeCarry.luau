@@ -17,6 +17,7 @@ PickaxeCarry.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 11
 PickaxeCarry.BLEND_SECONDS = 0.2
 PickaxeCarry.OFF_BLEND_SECONDS = 0.12
 PickaxeCarry.RETURN_BLEND_SECONDS = 0.24
+PickaxeCarry.RHYTHM_RELEASE = { 1.0, 1.08, 1.16 }
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
@@ -67,6 +68,7 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryState", nil)
 			character:SetAttribute("HG_PickCarryMotion", nil)
 			character:SetAttribute("HG_PickCarryPace", nil)
+		character:SetAttribute("HG_PickCarryStage", nil)
 		end)
 	end
 	if tool then
@@ -146,6 +148,20 @@ local function restore(st)
 			st.joint.C0 = st.restC0
 		end)
 	end
+end
+
+function PickaxeCarry.rhythmFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local rows = PickaxeCarry.RHYTHM_RELEASE
+	local value = if type(rows) == "table" and rows[n] ~= nil then tonumber(rows[n]) else 1.0
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 1.0
+	end
+	return math.clamp(value, 0.85, 1.3)
 end
 
 function PickaxeCarry.idleLift(clock: number): number
@@ -403,6 +419,9 @@ function PickaxeCarry.step(dt)
 		blend = 0.2
 	end
 	local target = PickaxeCarry.targetFor(st.tool, st.character)
+	local rawStage = character:GetAttribute("HG_ComboStage") or character:GetAttribute("HG_SwingStage") or 1
+	local rhythm = PickaxeCarry.rhythmFor(rawStage)
+	local rhythmScale = if target == 0 then rhythm else 1.0
 	if type(st.weight) ~= "number" or st.weight ~= st.weight or math.abs(st.weight) == math.huge then
 		st.weight = 0
 	end
@@ -420,7 +439,7 @@ function PickaxeCarry.step(dt)
 		end
 		local offStep = math.min(step, offBlend / 2)
 		local offExtra = offStep / offBlend * 0.75
-		st.weight = math.max(0, st.weight - offExtra)
+		st.weight = math.max(0, st.weight - offExtra * rhythmScale)
 	end
 	if target == 1 and st.weight < 1 then
 		local returnBlend = tonumber(PickaxeCarry.RETURN_BLEND_SECONDS)
@@ -451,6 +470,11 @@ function PickaxeCarry.step(dt)
 	local motion = if feel and feel.air and feel.air > 0.5 then "air" elseif feel and feel.run and feel.run > 0.35 then "sprint" elseif feel and feel.pace and feel.pace > 0.25 then "walk" else "idle"
 	character:SetAttribute("HG_PickCarryMotion", motion)
 	character:SetAttribute("HG_PickCarryPace", math.floor((feel and feel.pace or 0) * 100) / 100)
+	local stageShown = tonumber(rawStage) or 1
+	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
+		stageShown = 1
+	end
+	character:SetAttribute("HG_PickCarryStage", math.clamp(math.floor(stageShown), 1, 3))
 end
 
 local bound = false
