@@ -52,3 +52,10 @@
 - Fix: Add BACK_SETTLE 0.016 and BACK_SETTLE_BLEND 0.10, detect the backpedal dropping below 0.05 from above 0.15 into decaying st.backSettle, add the settle push to back, expose backSettle in the pose and HG_PickCarryBackSettle, and reset the field in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round07.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 08: Idle drift move cut
+
+- Fault: Idle side and bend drift kept full amplitude while moving, so it fought the walk sway.
+- Fix: Add IDLE_DRIFT_MOVE_CUT 0.7 and scale idleDrift and idleBend by driftCut = clamp(1 - (pace + run) * idleDriftMoveCut, 0.2, 1); update the pass 4 round 4 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round08.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

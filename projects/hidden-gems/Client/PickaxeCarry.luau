@@ -112,6 +112,7 @@ PickaxeCarry.LAND_MOVE_CUT = 0.35
 PickaxeCarry.AIR_STRAFE_LEAN = 0.02
 PickaxeCarry.BACK_SETTLE = 0.016
 PickaxeCarry.BACK_SETTLE_BLEND = 0.10
+PickaxeCarry.IDLE_DRIFT_MOVE_CUT = 0.7
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -856,8 +857,13 @@ local function feelPose(st, clock, weight)
 		idleBendAmp = 0.012
 	end
 	local idleBend = math.cos(t * idleDriftRate) * idleBendAmp
-	side = side + idleDrift * carryWeight
-	bend = bend + idleBend * carryWeight
+	local idleDriftMoveCut = tonumber(PickaxeCarry.IDLE_DRIFT_MOVE_CUT) or 0.7
+	if not isFiniteNumber(idleDriftMoveCut) or idleDriftMoveCut < 0 then
+		idleDriftMoveCut = 0.7
+	end
+	local driftCut = math.clamp(1 - (pace + run) * idleDriftMoveCut, 0.2, 1)
+	side = side + idleDrift * carryWeight * driftCut
+	bend = bend + idleBend * carryWeight * driftCut
 	side = side + strafeWave * strafeSway * carryWeight
 	lift = lift + math.abs(strafeWave) * strafeBob * carryWeight
 	local airCut = tonumber(PickaxeCarry.AIR_STRAFE_CUT) or 0.35

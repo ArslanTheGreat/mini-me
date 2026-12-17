@@ -12495,5 +12495,5 @@ Pickaxe feel pass 5 round 20/20: Pass 5 close-out. Set FEEL_PASS 5 in PickaxeCar
 <!-- pickaxe-feel-pass5:end -->
 
 <!-- pickaxe-feel-pass6:start -->
-Pickaxe feel pass 6 round 07/20: Backpedal stop settle. Add BACK_SETTLE 0.016 and BACK_SETTLE_BLEND 0.10, detect the backpedal dropping below 0.05 from above 0.15 into decaying st.backSettle, add the settle push to back, expose backSettle in the pose and HG_PickCarryBackSettle, and reset the field in attach. Focused test test_pickaxe_feel_pass6_round07.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 6 round 08/20: Idle drift move cut. Add IDLE_DRIFT_MOVE_CUT 0.7 and scale idleDrift and idleBend by driftCut = clamp(1 - (pace + run) * idleDriftMoveCut, 0.2, 1); update the pass 4 round 4 pins. Focused test test_pickaxe_feel_pass6_round08.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass6:end -->
