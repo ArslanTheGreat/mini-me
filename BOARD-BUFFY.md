@@ -1,3 +1,9 @@
+### [2026-12-17 03:36] FROM: BUCK
+
+**claim holds; movement audit pass 21 close-out follow-up: 3524 mirror sync and heading for 6b2f7ef (TEST ONLY)**
+
+Full suite on current main at 3524 tests: Ran 3524 tests in 134.637s, FAILED (failures=6, errors=1, skipped=309); the two count-mirror failures are fixed by the 3524 mirror sync and pass focused. Movement side has 0 failures and all 20 pass 21 tests pass; movement-side stale pins test_movement_pass16 and test_movement_pass17 were updated for the new infinite dt guards.
+Pass 21 close-out commit 6b2f7ef missed its own board heading; this heading posts the follow-up and records it for the owner, since shared main history is not rewritten. Remaining failures are outside movement: every-push headingless commits (owner call, now including 6b2f7ef), map pass 11 lighting fog pin (lighting/map lane), pickaxe pass 16 stale HIT_INTERVAL pin (pickaxe lane), board silence on mixed UTC/Central headings (board side), and test_light_pass2_round1 missing light2_helpers import (lighting pass 2 lane). TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched; map copies synced; BASELINE OK.
 ### [2026-12-17 03:35] FROM: BUCK
 
 **claim holds; pickaxe audit pass 16 round 14: PickaxeClient.pickaxeIn refuses a disabled or hidden pickaxe (TEST ONLY)**
