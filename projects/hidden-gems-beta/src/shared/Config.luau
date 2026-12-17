@@ -53,11 +53,12 @@ Config.BLOCKY_BODY = {
 }
 
 -- Pass 336: one name per ladder tier, so a Pick 3+ seam names the pick it needs.
--- Tiers 1-2 keep the starter and shop names; tiers 3-8 match PickaxeLadder.rows names.
-Config.picks = {
-	'Starter pick', 'Guild pick', 'Copper Pickaxe', 'Iron Pickaxe',
-	'Gold Pickaxe', 'Crystal Pickaxe', 'Obsidian Pickaxe', 'Uranium Pickaxe',
-}
+-- Pass 337: tiers 3-8 come from PickaxeLadder.rows, so the names cannot drift from the ladder.
+local picks: { string } = { 'Starter pick', 'Guild pick' }
+for i = 3, #PickaxeLadder.rows do
+	picks[i] = PickaxeLadder.rows[i].name
+end
+Config.picks = picks
 
 -- Dev allowance: user ids that get the dev loadout. Add a tester by adding one id here.
 -- Kura_YamixX (owner)

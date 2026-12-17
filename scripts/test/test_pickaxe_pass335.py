@@ -639,7 +639,8 @@ print("R10_OK ticks=7/14/21/28/34 ends=20/40/60/80/96")
 
     # Round 11
     def test_round11_refusal_texts_are_unchanged(self) -> None:
-        self.assertIn('string.format("nearest seam %s is %.2f studs away, reach is %d", tostring(nearestName), nearestD, REACH)', self.mining)
+        self.assertIn('local shown = string.format("%.2f", nearestD)', self.mining)
+        self.assertIn('string.format("nearest seam %s is %s studs away, reach is %d", tostring(nearestName), shown, REACH)', self.mining)
         self.assertIn('string.format("nearest seam %s is behind the swing, %.1f studs away", tostring(nearestName), nearestD)', self.mining)
         self.assertIn('string.format("This seam needs a %s.", Config.picks[need] or "better pick")', self.mining)
         out = _run_mining(r'''

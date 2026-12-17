@@ -461,3 +461,40 @@ BUCK with topic starting `claim holds;`. New problems: rows 7 and 10 OPEN, Minin
 profile-vs-tool tier gate, Config.picks duplicates six ladder names (test guarded), two-decimal
 reach text rounds inside 13.005, and 39 map specs failing under Luau on origin/main 8231eeb9.
 Final rebase onto b71eea92 (map pass 12, test-only) before push: mirror 2691 tests; focused pass 336/335/pass 7 round 7/count_mirror and maintain/ledger checks pass; full suite not rerun after that test-only rebase.
+
+## Pass 337: Pickaxe audit pass 337 (pickaxe chop audit pass 337) - Config.picks derived, prompt need normalization, adaptive reach text (TEST ONLY)
+
+Owner: pickaxe stream (Buffy), same chat as pass 336. Repo-side audit only, TEST ONLY, no Studio
+Play ran in this chat; docs/R6-ACCEPTANCE.md rows 7 and 10 stay OPEN. Started from the pass 336
+new problems and fixed the three repo-side ones with the smallest honest change; movement files,
+RusticShapes.luau, SAVE-LOCK.md, BOARD-BOOFY.md, parked work, contact pose and Studio untouched.
+
+- **Config.picks derived:** tiers 3-8 now come from PickaxeLadder.rows instead of six duplicated
+  string literals; tier 1 Starter pick, tier 2 Guild pick, tier 9 nil -> better pick. Real Config +
+  PickaxeLadder test confirms all eight names equal the ladder.
+- **Prompt refusal text and normalization:** MiningService.onPrompt now normalizes the raw Pick
+  attribute exactly like PhysicalMining.strike (tonumber, not (need >= 1), math.max(1,
+  math.floor(need))) and shares Config.picks, the Iron/Obsidian `an` article and `better pick`
+  fallback. The gate rule is unchanged: prompt still checks `(profile.pick or 1) < need`; strike
+  still checks equipped tier through `PickaxeHit.powerMeets(tierPick, need)`. This is recorded as
+  the owner call and this pass does not choose the authoritative gate.
+- **Reach text precision:** adaptive decimals start at two and add places only while the printed
+  value is not above REACH: 13.01 reads 13.01, 13.256 reads 13.26, 13.004 reads 13.004, 13.0004
+  reads 13.0004, and 13.00 still lands. Behind text stays %.1f.
+- **Re-verified:** pass 335 swing clock frame 7 at 30/60/90/120/144 fps and NaN clamp; pass 336
+  fresh-server first swing, Pick 3+ names/articles and range precision; pass 337 flatAimYaw/faceAim
+  and PickaxeJuice flash = false; PickaxeHit reach 13 / facing > 0.1 / level gate / one hit per
+  click; locked pose/grip and contact study/Acceptance rows 7 and 10 OPEN.
+
+Report: docs/PICKAXE-AUDIT-PASS337.md (20 rounds). Tests: scripts/test/test_pickaxe_pass337.py (20).
+Baseline on rebased bef2a909: 2691 tests, 254.925 s, failures=41, skipped=14 (test_every_push_posts,
+test_standing_rules and 39 map specs under .tools/luau; none pickaxe). Focused pass 337: 20 pass.
+Final rebase onto 90a1067c (keeping both sides on shared docs, 40 remote commits during the pass;
+map spec alignment 1967d5dd fixed 37 of the 39 baseline map failures and c7348dc3 fixed the last
+two): full suite 2889 tests in 137.024s with 13 failures (test_every_push_posts, test_standing_rules,
+ten stale map specs carried on main by map pass 13 under .tools/luau (pass 4 round10, pass6
+round19/20, pass7 round19/2), and movement pass13 round19 because its movement report pins 2809;
+movement pass12 round19 now keeps historical 2789 and passes; movement/map docs left untouched for
+scope) and 14 skipped; no pickaxe or pass 337 test fails; maintain --check --tests 2889 and
+proof_ledger --check pass; board heading posted FROM: BUCK with
+topic starting `claim holds;`.

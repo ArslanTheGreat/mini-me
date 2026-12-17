@@ -285,8 +285,9 @@ print("R05_OK")
 
     # Round 06
     def test_round06_config_picks_names_all_eight_tiers_fix(self) -> None:
-        self.assertIn("Config.picks = {", self.config)
-        self.assertIn("'Uranium Pickaxe'", self.config)
+        self.assertIn("Config.picks = picks", self.config)
+        self.assertIn("for i = 3, #PickaxeLadder.rows do", self.config)
+        self.assertNotIn("'Uranium Pickaxe'", self.config)
         out = _run_config(r'''
 want(type(Config.picks) == "table", "picks is a table")
 want(#Config.picks == 8, "eight tier names, got " .. tostring(#Config.picks))
@@ -388,8 +389,10 @@ print("R08_OK")
 
     # Round 10
     def test_round10_range_refusal_precision_fix(self) -> None:
-        self.assertIn('string.format("nearest seam %s is %.2f studs away, reach is %d", tostring(nearestName), nearestD, REACH)',
+        self.assertIn('local shown = string.format("%.2f", nearestD)', self.mining_raw)
+        self.assertIn('string.format("nearest seam %s is %s studs away, reach is %d", tostring(nearestName), shown, REACH)',
                       self.mining_raw)
+        self.assertIn('shown = string.format("%." .. decimals .. "f", nearestD)', self.mining_raw)
         self.assertNotIn("is %.1f studs away, reach is", self.mining)
         out = _run_mining(r'''
 local s2 = makeSeam("Seam_at1301", 4, 1)
@@ -525,7 +528,7 @@ print("R11_OK")
         # This pass touched no contact pose/bloom file: its edits are the hit gate, config,
         # refusals, study main text and tests.
         self.assertIn("local last = lastSwing[player]", self.mining)
-        self.assertIn("'Uranium Pickaxe'", self.config)
+        self.assertIn("Config.picks = picks", self.config)
 
     # Round 15
     def test_round15_locked_pose_and_grip_values_untouched(self) -> None:
@@ -586,7 +589,8 @@ print("R16_OK")
         self.assertIn("nearest seam Seam_at1301 is 13.01 studs away", p335)
         self.assertIn("nearest seam Seam_far is 13.01 studs away", p335)
         self.assertIn("This seam needs a Copper Pickaxe.", p335)
-        self.assertIn("is %.2f studs away, reach is %d", p335)
+        self.assertIn("local shown = string.format(\"%.2f\", nearestD)", p335)
+        self.assertIn("studs away, reach is %d", p335)
         self.assertIn('"pickaxe chop audit pass 335" in topic.lower()', p335)
         self.assertNotIn("nearest seam Seam_at1301 is 13.0 studs away", p335)
         self.assertNotIn("This seam needs a better pick.\",\n    \"Pick 3 refusal", p335)

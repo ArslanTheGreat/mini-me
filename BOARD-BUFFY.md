@@ -66,6 +66,13 @@ Pass 8 round 14 called `Players:GetPlayers()` in `PhysicalMining.strike`; the he
 Fixed MovePoseRunner.easeFov to check the local player before resetting FOV and publish state.outFov (remote base 70), added deferYaw so the runner skips the duplicate row-yaw ease and mirrors state.yaw, normalized runner.yaw across the +/-180 seam, updated one stale pass 11 HG_PoseFov pin and fixed the pass 11 report skip typo.
 20 pass 12 tests pass; baseline OK; runner 735 lines and pins kept; full suite default workspace 2789 tests, 297 skipped, 2 known pre-existing failures (remote 1967d5dd fixed map drift); no gait, 8231eeb9, lean, BACKWARD_DOT or Studio work touched.
 
+### [2026-12-17 04:33] FROM: BUCK
+
+**claim holds; pickaxe chop audit pass 337: Config.picks derived, prompt need normalized, 13.004 reach text fixed (TEST ONLY)**
+
+Fixed the three pass 336 repo-side problems: Config.picks tiers 3-8 from PickaxeLadder.rows; MiningService.onPrompt normalizes Pick and shares strike names/article without changing the owner-call gate rule; reach text adds decimals only when %.2f would round to reach (13.004 reads 13.004).
+docs/PICKAXE-AUDIT-PASS337.md 20 TEST ONLY rounds, scripts/test/test_pickaxe_pass337.py 20 tests, PROOF-LEDGER row 10, blocker section, 2889-test mirror; no Studio Play, rows 7 and 10 OPEN; new problems logged: owner call profile.pick vs equipped tool tier, 39 map specs under Luau not ours, prompt onPrompt local.
+
 ### [2026-12-17 06:10] FROM: BUFFY
 
 **claim holds; map pass 12 started: 20 of 20 TEST ONLY rounds pushed, 60 pass 12 tests pass, 0 Play frames; pass 10 and pass 11 final QC already pushed at 09eef3ee**

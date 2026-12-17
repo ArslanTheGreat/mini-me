@@ -983,7 +983,16 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number, strin
 	end
 	if nearestD > REACH then
 		-- Pass 336: two decimals so a 13.01 reach refusal reads 13.01, not 13.0 next to reach is 13.
-		return nil, 0, string.format("nearest seam %s is %.2f studs away, reach is %d", tostring(nearestName), nearestD, REACH), nil
+		-- Pass 337: if two decimals would round a refused distance down to the reach itself
+		-- (13.004 -> 13.00), add decimals until the printed number is above reach.
+		local shown = string.format("%.2f", nearestD)
+		for decimals = 3, 9 do
+			if (tonumber(shown) or 0) > REACH then
+				break
+			end
+			shown = string.format("%." .. decimals .. "f", nearestD)
+		end
+		return nil, 0, string.format("nearest seam %s is %s studs away, reach is %d", tostring(nearestName), shown, REACH), nil
 	end
 	return nil, 0, string.format("nearest seam %s is behind the swing, %.1f studs away", tostring(nearestName), nearestD), nil
 end

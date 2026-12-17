@@ -189,7 +189,14 @@ local function onPrompt(player, model, quiet)
 		return
 	end
 	local profile = Save.profile(player)
-	local need = model:GetAttribute('Pick') or 1
+	-- Pass 337: normalize the requirement the same way PhysicalMining.strike does, so a
+	-- fractional, string, zero or NaN Pick attribute names the same pick on both prompt paths.
+	-- The gate rule is unchanged: it still compares saved profile.pick with the requirement.
+	local need = tonumber(model:GetAttribute('Pick')) or 1
+	if not (need >= 1) then
+		need = 1
+	end
+	need = math.max(1, math.floor(need))
 	if (profile.pick or 1) < need then
 		-- Pass 336: same article rule as PhysicalMining.strike (Iron and Obsidian take "an").
 		local picked = Config.picks[need]
