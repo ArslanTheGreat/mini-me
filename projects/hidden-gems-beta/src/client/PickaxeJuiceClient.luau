@@ -378,6 +378,8 @@ local function clearLook()
 	state.hitHeat = 0
 	state.hitStreak = 0
 	state.lastHitClock = nil
+	state.nextSlash = 0
+	table.clear(impactTimes)
 	if state.barTween then
 		state.barTween:Cancel()
 		state.barTween = nil
