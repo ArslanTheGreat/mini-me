@@ -801,6 +801,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 3 round 4: Stop pooled hit sounds on death and respawn — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-04/`; test `scripts/test/test_pickaxe_pass3_round04.py`.
 - Pass 3 round 3: Ignore late Impact events after death or respawn — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-03/`; test `scripts/test/test_pickaxe_pass3_round03.py`.
 - Pass 3 round 2: Dedupe the second Impact event on a break hit — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-02/`; test `scripts/test/test_pickaxe_pass3_round02.py`.
 - Pass 3 round 1: Gate juice hit shake behind the opt-in /shake attribute — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-01/`; test `scripts/test/test_pickaxe_pass3_round01.py`.

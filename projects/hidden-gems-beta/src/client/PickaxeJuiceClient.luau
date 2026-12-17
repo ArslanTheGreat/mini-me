@@ -171,10 +171,12 @@ local function keepRemote(connection)
 end
 
 local clearBanner = function() end
+local stopHitSounds = function() end
 
 local function clearLook()
 	-- PASS 307: the hit pool stays; its slots go back out of sight, so the pool is made once per session
 	clearBanner()
+	stopHitSounds()
 	local p = hitPool
 	if p then
 		if p.flash then
@@ -320,6 +322,18 @@ end
 local hitSoundRoot = nil
 local hitSounds = {}
 local hitSoundIndex = 0
+
+-- Pass 3 round 4: death and respawn stop the pooled ticks instead of letting them ring into the next life.
+stopHitSounds = function()
+	for _, sound in ipairs(hitSounds) do
+		pcall(function()
+			sound:Stop()
+		end)
+	end
+	hitSounds = {}
+	hitSoundRoot = nil
+	hitSoundIndex = 0
+end
 
 local function ensureHitSounds(root)
 	if hitSoundRoot ~= root or #hitSounds == 0 or not hitSounds[1].Parent then
