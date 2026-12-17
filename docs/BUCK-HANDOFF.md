@@ -35,7 +35,7 @@
 
 **NPC pass 5 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/NPC-AUDIT-PASS5.md`, 20 ledger rows `TEST ONLY` with round hashes. Changes: trimmed area tags; area default faces and unknown face sanitizing; Deep Well girl area; area fallback outfit colours; double blink; attentive still idle sway; speed-scaled walk head bob; area head scan range; shoulder C0 roll; door clearance scales with door size; 7.5-stud fallback ring; walk loop minimum segment; TalkBox hide attribute cleanup and open-only close notify; NpcTalk custom line dedupe; TalkBox clipped punctuation cleanup; trimmed People lines, display name, PersonName and PersonRole.
 
-**Checks:** pass 5 focused 20 OK; pass 1-5 NPC regression 100 OK; map copies byte-identical; proof_ledger clean; merged current main before each push; final merged-tree full suite: __FULL_SUITE__; 0 NPC failures; mirror synced with maintain.
+**Checks:** pass 5 focused 20 OK; pass 1-5 NPC regression 100 OK; map copies byte-identical; proof_ledger clean; merged current main before each push; final merged-tree full suite: `Ran 4434 tests in 82.065s`, `FAILED (failures=10, errors=4, skipped=1783)`; two failures were stale count mirrors (fixed by maintain sync), the remaining 8 failures and 4 errors are outside the NPC lane (world pass1 rounds 8/9/17/20 map-copy pins, world pass2 rounds 10/11, world pass3 round17 card layout, map pass8 round10 width pin, map pass3 round5 errors x3, world pass2 round11 show-text error) and were left untouched; 0 NPC failures.; 0 NPC failures; mirror synced with maintain.
 
 **Commits:** round fix commits `dbca52d3`..`c987b71a` on top of `origin/main`; close-out commit on top.
 
