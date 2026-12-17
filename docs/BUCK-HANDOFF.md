@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:11 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4115 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 14:11 Central (Thursday) (BUCK) - world audit pass 2 round 11 (TEST ONLY)
 
 - **Round 11:** WorldMotion `ForgeGlow` in BETA and map now uses Brightness 1.15 (was 1.3), Range 30 and warm colour kept; copies stay identical; test_world_pass3_round11 failed first then 2 OK.
@@ -7,6 +11,12 @@
 
 - **Round 10:** UndergroundLight BETA now saves/restores `Atmosphere` density, haze and colour on cave exit like map (`client/UndergroundLight.luau`); test_world_pass3_round10 failed first then 2 OK.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:08 Central (Thursday) (BUFFY) - guardian sweep 4 (TEST ONLY)
+
+- **Scope:** `64fe82c2` -> `4590d80f` on `origin/main`. Pass 2 close-outs pickaxe `33cab67c`, world `c10719f4`, NPC `4222be19`, card `04f237d2` are in main; pickaxe feel pass 3 rounds 01-19, card pass 4 rounds 01-19, world pass 3 prep and round 1 are in main.
+- **Worktrees:** no unpushed commits; all clean except untracked guardian temp folders and 20 active NPC pass 3 test files in `.tmp_npc/pass3-wt` (no pushed NPC pass 3 commits yet, flagged).
+- **Checks:** full suite `Ran 4092 tests` on `88d9cb92`, only 2 count-mirror failures fixed by mirroring 4092; named pins `test_npc_pass1_round19`, `test_pickaxe_feel_pass2_round07`, `test_pickaxe_assets` (chip pin) and `test_map_pass9_round12` all OK. `SAVE-LOCK.md` read only, no save, no publish, backups present.
 
 ## Update 2026-12-17 14:08 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
