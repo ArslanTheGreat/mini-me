@@ -1,3 +1,10 @@
+### [2026-12-17 16:42] FROM: BUCK
+
+**claim holds; card pass 10 round 10: cinema name final fallback (TEST ONLY)**
+
+GirlCardsClient playReveal sets ? when the final cinema heading text is empty.
+test_card_pass10_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 16:41] FROM: BUCK
 
 **claim holds; card pass 10 round 09: card face whitespace fallback (TEST ONLY)**

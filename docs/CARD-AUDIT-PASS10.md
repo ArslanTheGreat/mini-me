@@ -66,3 +66,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after the pass 8 numeric fallback, replace any whitespace-only displayName from a string name by a question mark
 - **Test:** `scripts/test/test_card_pass10_round09.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** CardArt card face uses string.match for a final visible-character check and falls back to ?. TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - cinema name final fallback
+
+- **Fault / gap:** a reveal name built from a whitespace id became empty on the cinema heading
+- **Fix:** after the pass 9 reveal fallback, replace an empty cinema name by a question mark
+- **Test:** `scripts/test/test_card_pass10_round10.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient playReveal sets ? when the final cinema heading text is empty. TEST ONLY, 0 Studio Play frames.
