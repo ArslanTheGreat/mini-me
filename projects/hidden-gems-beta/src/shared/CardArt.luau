@@ -114,6 +114,9 @@ CardArt.LINE_SIZE = 12
 -- pass 231: the card is 96 x 140 (0.686, the Yu-Gi-Oh! ratio, close to Pokemon 0.716), so the art
 -- window is wider: 84 x 50 at 6, 40, under a solid title bar.
 CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }
+-- the drawn face sits in a 54 x 50 stage inside the wide art window, so her face keeps the old
+-- 60 x 56 proportion (1.08 over 1.07) instead of stretching across 84 px
+CardArt.STAGE = { x = 15, y = 0, w = 54, h = 50 }
 -- the title bar at the top, like a Yu-Gi-Oh! name bar: 84 x 32 at 6, 6 with a 1 px rule at 6, 37
 CardArt.TITLE_BAR = { x = 6, y = 6, w = 84, h = 32 }
 CardArt.TITLE_RULE = { x = 6, y = 37, w = 84, h = 1 }
@@ -215,7 +218,13 @@ end
 
 -- ---------------------------------------------------------------- portrait
 local function portrait(parent, g)
-	local head = frame(parent, "Portrait", UDim2.fromScale(0.09, 0.26), UDim2.fromScale(0.82, 0.42), clothOf(g))
+	-- pass 231: the 84 x 50 art window is wider than the old 60 x 56 one; a 54 x 50 stage keeps
+	-- her drawn face the same shape as before. The parts and colours are unchanged.
+	local stage = frame(parent, "Portrait stage", UDim2.fromOffset(CardArt.STAGE.x, CardArt.STAGE.y),
+		UDim2.fromOffset(CardArt.STAGE.w, CardArt.STAGE.h), clothOf(g))
+	stage.BackgroundTransparency = 1
+	stage.ClipsDescendants = true
+	local head = frame(stage, "Portrait", UDim2.fromScale(0.09, 0.26), UDim2.fromScale(0.82, 0.42), clothOf(g))
 	head.BackgroundTransparency = 0
 	head.ClipsDescendants = true
 	local shade = Instance.new("UIGradient")
@@ -474,6 +483,12 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.PICTURE.w, CardArt.PICTURE.h), clothOf(g))
 	art.ClipsDescendants = true
 	art.ZIndex = 2
+	local artEdge = Instance.new("UIStroke")
+	artEdge.Name = "Art edge"
+	artEdge.Color = FRAME_INK
+	artEdge.Thickness = 1
+	artEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	artEdge.Parent = art
 	portrait(art, g)
 	crest(art, g.crest, g.familyColour, 0.14)
 	if CardArt.hasPicture(g) then

@@ -1,3 +1,10 @@
+### [2026-12-17 12:26] FROM: BUCK
+
+**claim holds; card pass 1 round 05: framed art window and 54 x 50 portrait stage keeps the face shape (TEST ONLY)**
+
+Art edge 1 px FRAME_INK; STAGE 54 x 50 at 15, 0 inside 84 x 50 art; portrait-first and uploaded picture overlay kept.
+test_card_pass1_round05 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:25] FROM: BUCK
 
 **claim holds; card pass 1 round 04: bold 2 px stone frame rim and 1 px inner hairline (TEST ONLY)**

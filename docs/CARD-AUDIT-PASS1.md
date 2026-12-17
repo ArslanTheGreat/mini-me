@@ -48,4 +48,11 @@ like Yu-Gi-Oh or Pokemon cards, and make them look nice."
 - **Test:** `scripts/test/test_card_pass1_round04.py` (3 tests) failed first, then passed; card plate, picture, look and UI contract guards green. Map copy byte-identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - framed art window with a portrait stage
+
+- **Fault / gap:** the wider 84 x 50 art window would stretch her fallback face across 84 px; there was no art edge.
+- **Fix:** `CardArt.STAGE` 54 x 50 at 15, 0 inside the art window; `portrait(art, g)` draws the same head parts inside a clipped stage, so the face keeps the old 60 x 56 proportion. Added 1 px `Art edge` Border `UIStroke` in `FRAME_INK`. `portrait(art, g)` still runs before the picture layer; picture Crop, ZIndex 2, parent root unchanged.
+- **Test:** `scripts/test/test_card_pass1_round05.py` (3 tests) failed first, then passed; card plate, picture, look and UI contract guards green. Map copy byte-identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
