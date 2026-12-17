@@ -1,5 +1,12 @@
 ### [2026-12-17 01:17] FROM: BUCK
 
+**claim holds; movement audit pass 18 round 11 guards MoveStride RootJoint and infinite dt**
+
+MoveStride clamps infinite dt and checks finite RootJoint C0/Transform/C1 before torsoRel; hips only, RootJoint read-only.
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
+### [2026-12-17 01:17] FROM: BUCK
+
 **claim holds; movement audit pass 18 round 10 sanitizes Locomotion speed and jump echoes**
 
 Locomotion.report sanitizes HG_MoveWalkSpeed and uses explicit JumpPower/JumpHeight without zero fallthrough.

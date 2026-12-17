@@ -81,3 +81,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** report computes walk from finite nonnegative tonumber(humanoid.WalkSpeed) or Config.walkSpeed/18, publishes and stores walk, computes jump with an explicit if-expression, and sanitizes jump to finite or 0 before HG_MoveJump; map copy synced.
 **Verified:** TEST ONLY. Round 10 test `test_round10_locomotion_report_sanitizes_walk_speed_and_jump` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; normal 18/26 WalkSpeed and jump settings publish unchanged. No Studio Play frames yet; Play debt stays open.
+
+### Round 11 - MoveStride guards non-finite RootJoint transform and infinite dt (fix)
+**Roasted:** An infinite dt made step infinite and speed zero/NaN paths ambiguous while the frame guard only rejected NaN and negative values. pinHips trusted RootJoint.Transform without checking its components, so one NaN transform made torsoRel NaN and every hip write NaN.
+**Fixed:** Moved an infinite-dt clamp ahead of the existing guard (which stays intact for pass 16 pin), and added finiteVector/finiteCFrame checks on RootJoint C0, Transform and C1 before torsoRel; BETA and map copy synced.
+**Verified:** TEST ONLY. Round 11 test `test_round11_movestride_guards_root_transform_and_infinite_dt` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; GAIT R3 torso compensation and RootJoint read-only behavior stay untouched. No Studio Play frames yet; Play debt stays open.
