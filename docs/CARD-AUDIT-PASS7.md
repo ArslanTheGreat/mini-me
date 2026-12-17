@@ -74,4 +74,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round10.py` failed first, then passed; test_card_pass4_round08, test_card_pass5_round11 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - R rotation party table guard
+
+- **Fault / gap:** the R party rotate key read `#state.party` and cloned it, so a bad party value raised on key press.
+- **Fix:** the R key branch now requires `type(state.party) == "table"` and more than one id before cloning and rotating.
+- **Test:** `scripts/test/test_card_pass7_round11.py` failed first, then passed; test_card_pass1_round15, test_card_pass5_round20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

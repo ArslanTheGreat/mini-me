@@ -732,7 +732,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	if input.KeyCode == Enum.KeyCode.Escape and page.Visible then
 		page.Visible = false
 	elseif input.KeyCode == Enum.KeyCode.R then
-		if #state.party > 1 then
+		if type(state.party) == "table" and #state.party > 1 then
 			local list = table.clone(state.party)
 			local first = table.remove(list, 1)
 			table.insert(list, first)
