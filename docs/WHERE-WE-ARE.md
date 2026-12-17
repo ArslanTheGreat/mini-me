@@ -1,5 +1,16 @@
 # WHERE WE ARE - 2026-12-17
 
+## Update 2026-12-17 00:23 Chicago (BUCK)
+
+Verified on `main` after the pickaxe pass 10 closure; older entries below stay as written.
+
+### Pickaxe pass 10 closed (repo side, TEST ONLY, 0 Play frames)
+
+- 20 fresh rounds from base `52d2dc89` to round 20 commit `a4640c26` (closure commit on top), each with a test failing first, a fix, a passing focused test, proof at `captures/pickaxe-audit-pass10/round-01` to `round-20`, a ledger row with the real hash, a `FROM: BUCK` `claim holds;` heading on `BOARD-BUFFY.md`, and a push to `main`.
+- What changed: NaN-health dead guards in `PickaxeClient`, `MineLifeClient`, `PhysicalMining`, `ToolUse` and `ToolOwn`; living-Humanoid requirement in `PickaxeSwing.faceAim`; NaN/infinite pick fallback in `PickaxeJuice.profile`; seated/ragdoll cancel in `PickaxeSwing` PreSimulation and the `MineLifeClient` contact callback; infinite dt, aim, reach and cooldown guards in `PickaxeSwing`, `MineLifeClient`, `PhysicalMining`, `PickaxeHit` and `ToolUse`; corrupted `activeStage` normalization in `PickaxeClip`; destroyed-parent guards for pooled timers and billboards in `PickaxeJuiceClient`; concurrent core-pop retry dedupe; NaN/infinite/negative core grade rejection, fractional Hits/MineStr flooring in `PhysicalMining`; loop cap in `MiningService.takeCores`. Map copies under `projects/hidden-gems/{Shared,Server,Client}/` are byte-identical.
+- Stale pickaxe pin fixed: `scripts/test/test_pickaxe_pass337.py` round 16 no longer pins the live README mirror to the historical report count; `docs/PICKAXE-AUDIT-PASS337.md` records the historical counts. README/progress mirror **3096 tests**; **396** pickaxe tests pass; proof ledger 0 PLAY FRAME, 4 PC ONLY, 578 TEST ONLY.
+- Full suite on the closure tree: `Ran 3096 tests in 234.659s`, `FAILED (failures=6, skipped=5)`. Remaining failures and owners: named-red `test_every_push_posts` and `test_standing_rules` (unchanged); map-side `test_hl_lm_parity` (`MovePose.luau` BETA vs map copy after movement pass 16) and two `test_map_pass3_round20` headless shim tests; movement-side `test_movement_pass16` round 19 count pin (report says 3079, live mirror 3096). No pickaxe failure; all left for their owners.
+- Owed: real Studio Play swing-match frames against clip 8860 and Master's MP4 from TahaLaptop; R6 rows 7 and 10 stay OPEN; every pass 10 round stays `TEST ONLY` until then. No save or publish; `SAVE-LOCK.md` and Boofy's 13 read-only files untouched; Boofy's 320 px `WalletHud`/`GuidanceHud` overlap and `FieldBag.luau:171` price row stay his.
 ## Update 2026-12-17 00:20 Central (BUCK) - state, boards and replies only
 
 All times in this update are Central (Chicago). Verified against `SAVE-LOCK.md`, `docs/BUCK-HANDOFF.md`, `BOARD-BUFFY.md`, `BOARD-BOOFY.md` and `origin/main` at `ed09501d` (snapshot) and rebased on `a4640c26` (Lost Meridian round 5 board post; pickaxe pass 10 round 20).

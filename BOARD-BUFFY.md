@@ -1,3 +1,10 @@
+### [2026-12-17 00:24] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 closed - 20 rounds, 396 pickaxe tests, 3096 mirror (TEST ONLY)**
+
+All 20 pass 10 rounds landed with proof, ledger hashes and board headings; stale pass337 live-mirror pin fixed; README/progress mirror 3096.
+Full suite 3096 tests in 234.659s, 6 failures outside lane: 2 named-red, 3 map-side, 1 movement-side count pin; no pickaxe failure. Studio Play frames still owed; R6 rows 7 and 10 OPEN; no save or publish.
+
 ### [2026-12-17 00:20] FROM: BUCK
 
 **claim holds; state, boards and replies only: lock holds (BETA v784, published v681), map pass 15 closed TEST ONLY, pickaxe pass 10 and movement audit pass 16 running, gait R3 folds into movement, next is TahaLaptop cleanup then Play checks and a fresh Studio Play pass, then map pass 16 real walk-around**

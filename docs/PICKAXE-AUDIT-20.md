@@ -1,4 +1,4 @@
-# Pickaxe audit - nine 20-round passes
+# Pickaxe audit - ten 20-round passes
 
 Owner: pickaxe stream (Buffy). Repo: `ArslanTheGreat/mini-me`, BETA project `projects/hidden-gems-beta`.
 No place save, no publish, no Studio edit. None of Boofy's 13 read-only files are touched:
@@ -19,7 +19,7 @@ No place save, no publish, no Studio edit. None of Boofy's 13 read-only files ar
 Roblox Studio is not reachable from this cloud chat. No round can capture real Studio Play frames,
 so no round may claim Play proof and no fake frame is committed. Each round is `TEST ONLY`:
 
-- proof folder: `captures/pickaxe-audit-pass1/round-NN/`, `captures/pickaxe-audit-pass2/round-NN/`, `captures/pickaxe-audit-pass3/round-NN/`, `captures/pickaxe-audit-pass4/round-NN/`, `captures/pickaxe-audit-pass5/round-NN/`, `captures/pickaxe-audit-pass6/round-NN/` or `captures/pickaxe-audit-pass7/round-NN/`
+- proof folder: `captures/pickaxe-audit-pass1/round-NN/` through `captures/pickaxe-audit-pass10/round-NN/`
 - files: `report.md`, `evidence.json`, `checks.log`
 - every report says the round is test-only and that no Studio Play comparison was made
 - the reference clip files in the repo (`captures/p124/swing.mp4` and `captures/p124/swing-01..04.jpg`,
@@ -672,3 +672,16 @@ Newest first. Every row is `TEST ONLY`; no real Play frame exists from this clou
 - **Map-side note:** origin map pass 14 fixed the earlier 13 map-pass failures and fixed 10 stale map specs; no map-side test or shim was edited here. The only map-tree edits are copies of the BETA compatibility follow-ups required by the parity test; the remaining `MovePoseRunner.luau` parity failure and the `test_map_pass3_round20` shim are left for the map stream.
 - **Open Play gap:** real Studio Play swing-match frames against clip 8860 and Master's MP4 stay owed on Master's PC.
 - **Boofy read-only note:** `HudButtons.luau:694` says "Pickaxe tier: %d of 6" for an 8-tier ladder, and `Config.picks` tier 1 and 2 names differ from the ladder names; not edited.
+
+## Pass 10 final check - 20 rounds (TEST ONLY)
+
+- **Status:** `TEST ONLY`; Studio Play is not reachable from this cloud chat; no fake Play claim and no Play frame.
+- **Rounds:** 20 fresh pass 10 rounds landed as separate commits, each with a test failing first, a fix, a passing focused test, proof in `captures/pickaxe-audit-pass10/round-01` to `round-20`, a ledger row with the real short hash, a `FROM: BUCK` `claim holds;` board heading and a push to `main`. Round 20 commit `a4640c26`; pass 9 closed at `52d2dc89`.
+- **Rounds fixed:** R1 `PickaxeClient` NaN-health notice and watch guard; R2 `PickaxeSwing.faceAim` requires a living Humanoid; R3 `PickaxeJuice.profile` rejects NaN and infinite pick ids; R4 PreSimulation cancels a swing on Sit or PlatformStand; R5 PreSimulation rejects positive infinite dt; R6 `PickaxeClip.patternTap`/`patternStep` normalize corrupted `activeStage`; R7 `flatAimYaw` rejects infinite X or Z; R8 `MineLifeClient.startStrike` rejects infinite camera aim; R9 `PhysicalMining.strike` rejects infinite aim before Unit; R10 contact callback stops a seated or ragdolled blast; R11 `PickaxeJuiceClient` late pooled timers skip destroyed parts; R12 `clearLook` guards a destroyed pooled billboard; R13 `onCorePop` dedupes concurrent retry points; R14 `popCore`/`spawnCore` reject NaN, negative or infinite grades; R15 `strike` floors fractional Hits and MineStr; R16 `strike` refuses NaN health; R17 `takeCores` caps the loop to the cores present; R18 `PickaxeHit.inRange` rejects negative or non-finite distance, facing and reach; R19 `ToolUse.onUse` refuses NaN health and caps an infinite Cooldown; R20 `ToolOwn.equip` and `handBack` treat NaN health as dead.
+- **Map parity:** every changed BETA file has a byte-identical copy in `projects/hidden-gems/{Shared,Server,Client}/`; `test_hl_lm_parity` passes for every pickaxe file.
+- **Stale pin fixed:** `scripts/test/test_pickaxe_pass337.py` round 16 no longer pins the live README mirror to a historical report count, and `docs/PICKAXE-AUDIT-PASS337.md` records the historical counts; other streams adding tests no longer break the pickaxe suite.
+- **Ledger:** 20 `pickaxe pass 10` rows in `docs/PROOF-LEDGER.md`, all `TEST ONLY` with actual commit hashes; proof ledger counts 0 PLAY FRAME, 4 PC ONLY, 578 TEST ONLY.
+- **Checks passed:** 20 focused pass 10 tests; all 396 pickaxe tests; proof ledger, queue, day page, truth, maintain with 3096 tests, count mirror and `git diff --check`; proof at `captures/pickaxe-audit-pass10/final-check/`.
+- **Full suite on the closure tree:** 3096 tests in 234.659 s, 6 failures outside pass 10, 5 skipped; no pass 10 or pickaxe test fails. The 6: 2 named-red (`test_every_push_posts`, `test_standing_rules`), 3 map-side (`test_hl_lm_parity` on `MovePose.luau` BETA vs map copy after movement pass 16; two `test_map_pass3_round20` headless shim tests lacking `GetAttributeChangedSignal`), and 1 movement-side (`test_movement_pass16` round 19 expects the current mirror 3096 in its report, which says 3079). All are left with their owners.
+- **Open Play gap:** real Studio Play swing-match frames against clip 8860 and Master's MP4 stay owed from TahaLaptop; R6 rows 7 and 10 stay OPEN; no save or publish; `SAVE-LOCK.md` untouched.
+- **Boofy read-only note:** `HudButtons.luau:694` tier count and `Config.picks` names vs the ladder remain his calls; the 320 px `WalletHud`/`GuidanceHud` overlap and `FieldBag.luau:171` price row remain his open fixes.
