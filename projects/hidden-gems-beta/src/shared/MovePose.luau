@@ -191,15 +191,15 @@ function MovePose.step(state, input, dt: number)
 
 	-- 1. the facing: the body turns the short way toward the move, it does not snap
 	local name, yaw = MovePose.directionOf(input.moveX, input.moveZ)
-	if name then
+	if name and not (type(input.heading) == "string" and MovePose.ANGLES[input.heading]) then
 		state.direction = name
 		state.yaw = MovePose.turnToward(state.yaw, yaw, dt, MovePose.EASE.turn)
 	end
-	-- pass 8: the runner supplies the camera-relative heading row; pass 9: ease yaw the short way toward that row
+	-- pass 8: the runner supplies the camera-relative heading row; pass 9: ease yaw toward that row; pass 10: skip the world ease when a valid heading row is given
 	if type(input.heading) == "string" and MovePose.ANGLES[input.heading] then
 		state.direction = input.heading
 		local targetYaw = MovePose.ANGLES[input.heading].yaw
-		state.yaw = state.yaw + MovePose.shortest(state.yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"])
+		state.yaw = MovePose.easeHeadingYaw(state.yaw, targetYaw, dt)
 	end
 
 	-- 2. the sprint amount and its beat: a lean in on the rising edge of the sprint, a settle when it stops.
@@ -230,13 +230,17 @@ function MovePose.step(state, input, dt: number)
 	-- The body has no sideways bank. A turn keeps the body upright; the lean is travel pitch only.
 	state.turnBank = 0
 
-	-- 4. the pose angles ease toward the direction's numbers: in over 0.30 s, out over 0.35 s
+	-- 4. the pose angles ease toward the direction's numbers: in over 0.30 s, out over 0.35 s.
+	-- Pass 10: the runner defers these five rows to MovePoseRunner.turn, which eases them from the
+	-- captured pre-step values toward the same-frame heading row, so step does not ease them twice.
 	local angles = MovePose.ANGLES[state.direction] or MovePose.ANGLES.forward
-	state.lean = MovePose.easePose(state.lean, angles.lean, dt)
-	state.bank = MovePose.easePose(state.bank, angles.bank, dt)
-	state.waist = MovePose.easePose(state.waist, angles.waist, dt)
-	state.armOpen = MovePose.easePose(state.armOpen, angles.armOpen, dt)
-	state.stride = MovePose.easePose(state.stride, angles.stride, dt)
+	if not input.deferRows then
+		state.lean = MovePose.easePose(state.lean, angles.lean, dt)
+		state.bank = MovePose.easePose(state.bank, angles.bank, dt)
+		state.waist = MovePose.easePose(state.waist, angles.waist, dt)
+		state.armOpen = MovePose.easePose(state.armOpen, angles.armOpen, dt)
+		state.stride = MovePose.easePose(state.stride, angles.stride, dt)
+	end
 
 	-- 5. the pose the joints get. The speed lean and the sprint beat count while moving.
 	state.outYaw = state.yaw
@@ -255,6 +259,11 @@ function MovePose.step(state, input, dt: number)
 	return state
 end
 
+-- Pass 10: one place reads the heading yaw ease key, so a rename of the EASE turn key has one site.
+function MovePose.easeHeadingYaw(yaw: number, targetYaw: number, dt: number): number
+	return yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"])
+end
+
 -- PASS 308: THE FEEL-PASS NUMBERS.
 --   STEP_LIFT  root lift 0.18 studs for a flat step 0.15 to 0.6 studs higher, found 1.1 studs ahead (never more
 --              than 1.2 ahead), eased up in 0.08 s and down in 0.12 s. Slopes give no lift and no tilt.
@@ -262,6 +271,9 @@ MovePose.STEP_LIFT = { height = 0.18, rise = 0.08, fall = 0.12, minRise = 0.15, 
 
 -- Every pose angle eases in over 0.30 s and back out over 0.35 s.
 function MovePose.easePose(current: number, target: number, dt: number): number
+	if current == target then
+		return current
+	end
 	local pose = MovePose.EASE.pose
 	local seconds = if math.abs(target) >= math.abs(current) then pose.enter else pose.leave
 	return MovePose.ease(current, target, dt, seconds)

@@ -458,7 +458,8 @@ class MovementPass9Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 03 (fix: state.yaw ease)
     def test_state_yaw_eases_short_way_after_override(self) -> None:
         self.assertIn("local targetYaw = MovePose.ANGLES[input.heading].yaw", self.n.pose_code)
-        self.assertIn('state.yaw = state.yaw + MovePose.shortest(state.yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"])',
+        self.assertIn('state.yaw = MovePose.easeHeadingYaw(state.yaw, targetYaw, dt)', self.n.pose_code)
+        self.assertIn('return yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"])',
                       self.n.pose_code)
         self.assertNotIn("state.yaw = MovePose.ANGLES[input.heading].yaw", self.n.pose_code,
                          "the pass 8 one-frame yaw snap must be gone")
@@ -471,7 +472,7 @@ class MovementPass9Test(unittest.TestCase):
         self.assertIn("state.direction = input.heading", block)
         self.assertIn("local targetYaw = MovePose.ANGLES[input.heading].yaw", block)
         self.assertLess(block.index("state.direction = input.heading"), block.index("local targetYaw"))
-        self.assertLess(block.index("local targetYaw"), block.index("state.yaw = state.yaw + MovePose.shortest"))
+        self.assertLess(block.index("local targetYaw"), block.index("state.yaw = MovePose.easeHeadingYaw"))
         self.assertAlmostEqual(0.18, self.n.ease_turn, places=6)
         sys.path.insert(0, str(ROOT / "scripts"))
         import baseline
@@ -491,15 +492,15 @@ class MovementPass9Test(unittest.TestCase):
         turn = self.turn_section()
         for needle in (
             "runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading;",
-            "runner.state.lean = MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt);",
-            "runner.state.bank = MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt);",
-            "runner.state.waist = MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt);",
-            "runner.state.armOpen = MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt)",
+            "runner.state.lean = if strideRow.lean ~= 0 or (runner.prevLean or runner.state.lean) ~= 0 then MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt) else 0;",
+            "runner.state.bank = if strideRow.bank ~= 0 or (runner.prevBank or runner.state.bank) ~= 0 then MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt) else 0;",
+            "runner.state.waist = if strideRow.waist ~= 0 or (runner.prevWaist or runner.state.waist) ~= 0 then MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt) else 0;",
+            "runner.state.armOpen = if strideRow.armOpen ~= 0 or (runner.prevArmOpen or runner.state.armOpen) ~= 0 then MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) else 0",
         ):
             self.assertIn(needle, turn)
         self.assertLess(turn.index("runner.state.direction = runner.heading"),
-                        turn.index("runner.state.lean = MovePose.easePose"))
-        self.assertLess(turn.index("runner.state.armOpen = MovePose.easePose"), turn.index("return angle"))
+                        turn.index("runner.state.lean = if strideRow.lean"))
+        self.assertLess(turn.index("runner.state.armOpen = if strideRow.armOpen"), turn.index("return angle"))
         self.assertEqual(735, len(self.runner_lines))
         # Synthetic nonzero row control: camera yaw 90 W reads world left in step, heading forward in turn.
         move = stick_vector(90.0, 0.0)
@@ -912,10 +913,10 @@ class MovementPass9Test(unittest.TestCase):
                  "runner.state.outYaw = runner.headingSigned",
                  "runner.state.outStride = runner.state.stride",
                  "runner.state.direction = runner.heading",
-                 "runner.state.lean = MovePose.easePose",
-                 "runner.state.bank = MovePose.easePose",
-                 "runner.state.waist = MovePose.easePose",
-                 "runner.state.armOpen = MovePose.easePose",
+                 "runner.state.lean = if strideRow.lean",
+                 "runner.state.bank = if strideRow.bank",
+                 "runner.state.waist = if strideRow.waist",
+                 "runner.state.armOpen = if strideRow.armOpen",
                  "return angle"]
         positions = [turn.index(item) for item in order]
         self.assertEqual(sorted(positions), positions, "turn attribute/angle order changed")

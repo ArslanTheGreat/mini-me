@@ -77,7 +77,19 @@ previous `lean`, `bank`, `waist` and `armOpen` (`runner.prevLean`, `prevBank`, `
 same frame after it writes `state.direction`; `state.yaw` now eases the short way toward the
 row yaw with the 0.18 s turn ease (`MovePose.EASE["turn"]`, reached with a string key so no
 guarded token is added) instead of snapping. The world-axis fallback stays the documented path
-for direct callers without `input.heading`.
+for direct callers without `input.heading`. Pass 10 closes the lane problems pass 9 logged:
+a valid `input.heading` row now skips the world-axis yaw ease, so `state.yaw` eases once
+instead of twice on the same frame; the heading yaw ease key has one helper site,
+`MovePose.easeHeadingYaw`, so the string key `MovePose.EASE["turn"]` lives on one line; the
+runner passes `deferRows = true` on its existing `MovePose.step` call line and `step` skips
+the five duplicate row eases for the runner while direct callers still get the single ease;
+the four zero-row angle re-eases in `MovePoseRunner.turn` skip the `easePose` call when both
+target and captured value are zero, and `MovePose.easePose` returns early when `current ==
+target`. For the current all-zero direction rows the runner drops from 12 `easePose` calls
+per frame to 3; the CPU time itself was not measured here. `test_movement_pass10.py` guards
+these changes (20 TEST ONLY tests); a fresh Play on current main after pass 10 is still owed
+for the proof attributes and gait rows. The world-axis fallback for direct callers without
+`input.heading` stays documented and now eases yaw once.
 
 ## Lean per speed
 

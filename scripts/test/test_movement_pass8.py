@@ -605,7 +605,8 @@ class MovementPass8Test(unittest.TestCase):
         for needle in ("one-frame", "lag", "state.yaw", "input.heading"):
             self.assertIn(needle, report)
         self.assertIn("local targetYaw = MovePose.ANGLES[input.heading].yaw", self.n.pose_code)
-        self.assertIn("MovePose.shortest(state.yaw, targetYaw)", self.n.pose_code)
+        self.assertIn("MovePose.easeHeadingYaw(state.yaw, targetYaw, dt)", self.n.pose_code)
+        self.assertIn("MovePose.shortest(yaw, targetYaw)", self.n.pose_code)
 
     # ------------------------------------------------------------------ round 08 (stride path unchanged)
     def test_stride_ease_path_unchanged_after_direction_fix(self) -> None:

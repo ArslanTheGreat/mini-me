@@ -12,6 +12,13 @@ Checks: 20 pass 6 focused tests pass; proof ledger 0 PLAY FRAME, 4 PC ONLY, 354 
 test_pickaxe_pass335 round 19 now matches the pass 335 heading by 'pickaxe chop audit pass 335' instead of any heading with pickaxe and 335, so the 21:28 handoff heading no longer counts as a second pass 335 heading.
 Focused pass 335 run: 20 tests OK, 10 skipped. No game code changed.
 
+### [2026-12-17 03:43] FROM: BUCK
+
+**claim holds; movement audit pass 10: single yaw ease, deferRows, zero-row turn skip and first Play record (TEST ONLY)**
+
+Pass 10 fixed the pass 9 pose-runner lane items: state.yaw eases once with a valid input.heading row, MovePose.easeHeadingYaw is the one EASE turn string-key site, the runner defers the five duplicate step row eases, zero-row turn re-eases skip easePose calls and easePose short-circuits equal values; runner 735 lines, pinned lines and baseline hashes kept, BASELINE OK.
+First real Play (proof 1d98f4fa, tested 97a3d8bf): shots 01/02/08/10 and hit check PASS; gait failures (walk planted 0.057/separation 4.16/sole 2.48; sprint planted 0.196/separation 4.18/sole 3.06/slide 0.069/start overshoot 29; rotated 4.10/3.89/4.17/3.41; back 4.18; back diag 3.41; stride pop 1.29; legs splay ~4.1) recorded as overlap with Gait Play Proof Fix chat c33e6298, not changed; added docs/MOVEMENT-AUDIT-PASS10.md and 20 pass 10 tests; sprint lean owner call unchanged; fresh Play owed. Suite 2578 tests, 280 skipped: 2 known pre-existing (test_every_push_posts, test_standing_rules); remote test_pickaxe_pass335 handoff-heading drift fixed on main by 9465c9de; count mirror 2578.
+
 ### [2026-12-17 03:40] FROM: BUCK
 
 **claim holds; map audit pass 11 carry-list follow-up rounds 1 to 20 repo-side, TEST ONLY, 0 done**
