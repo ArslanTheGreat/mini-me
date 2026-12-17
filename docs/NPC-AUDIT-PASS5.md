@@ -37,4 +37,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round05.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - double blink every other cycle
+
+- **Fault / gap:** blinkEyes used a 4.2 second cycle with one blink, so NPCs blinked at one steady beat. Fix: an 8.8 second cycle keeps the 4.06 blink and adds a shorter second blink at 8.7.
+- **Test:** `scripts/test/test_npc_pass5_round06.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

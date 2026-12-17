@@ -116,8 +116,8 @@ local function blinkEyes(entry)
 	if not eyes or #eyes == 0 then
 		return
 	end
-	local cycle = ((entry.clock or 0) + (entry.phase or 0) * 0.7) % 4.2
-	local shut = cycle > 4.05
+	local cycle = ((entry.clock or 0) + (entry.phase or 0) * 0.7) % 8.8
+	local shut = (cycle > 4.05 and cycle < 4.2) or cycle > 8.7
 	for _, eye in ipairs(eyes) do
 		eye.frame.Size = UDim2.fromScale(eye.width, if shut then 0.02 else eye.height)
 	end

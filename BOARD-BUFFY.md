@@ -1,5 +1,12 @@
 ### [2026-12-17 15:29] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 06: double blink every other cycle (TEST ONLY)**
+
+blinkEyes used a 4.2 second cycle with one blink, so NPCs blinked at one steady beat. Fix: an 8.8 second cycle keeps the 4.06 blink and adds a shorter second blink at 8.7.
+test_npc_pass5_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:29] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 05: area fallback outfit colours (TEST ONLY)**
 
 People.build used the same blue shirt and grey trousers when cfg.shirt or cfg.trousers was missing, so area outfits did not vary. Fix: AREA_SHIRT and AREA_TROUSERS palettes fill missing colours while explicit colours still win.
