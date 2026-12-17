@@ -1,3 +1,10 @@
+### [2026-12-17 13:05] FROM: BUCK
+
+**claim holds; card pass 2 round 07: measured stat line fallback for small screens (TEST ONLY)**
+
+statText measures LV n - BOND p% against STAT.w; short LV n - p% fallback fits at 100% bond.
+test_card_pass2_round07 failed first then passed; pass 1 round 9 green; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:03] FROM: BUCK
 
 **claim holds; card pass 2 round 06: rarity strip short sheen line (TEST ONLY)**

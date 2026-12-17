@@ -56,4 +56,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round06.py` failed first, then passed; card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - measured stat line for small screens
+
+- **Fault / gap:** `LV 1 - BOND 100%` at 12 px ExtraBold is about 100 px wide in a 76 px stat label, so the bond number was cut off on every card at 100%.
+- **Fix:** added `statText(level, bondPercent)` (also `CardArt.statText`): it measures the full `LV %d - BOND %d%%` line with `TextService:GetTextSize` inside `pcall` against `CardArt.STAT.w`; if it does not fit, it returns the compact `LV %d - %d%%` form (at most 11 chars for a one-digit level, 100% bond). Draw uses `playerStat`. The full format string is still in one place and pass 1 round 9 stays green.
+- **Test:** `scripts/test/test_card_pass2_round07.py` failed first, then passed; pass 1 round 9 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
