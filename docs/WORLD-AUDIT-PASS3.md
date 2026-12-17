@@ -120,4 +120,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round15.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - VaultFix shaft spotlight lowered and log readout synced
+
+- **Fault / gap:** `server/VaultFix.luau` capped the vault shaft SpotLight at Brightness 1.3 (Range 28) in both BETA and map copies, so the narrow-room shaft still bloomed; its server log also printed the stale `1.3` value.
+- **Fix:** Lowered `sl.Brightness` to 1.15 in both BETA and map VaultFix copies, kept Angle 26 and Range 28, and updated the shaft log line to print `1.15, range 28`; kept the small prop lights (0.9, Range 14), shaft size and chamber positioning unchanged.
+- **Test:** `scripts/test/test_world_pass2_round16.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

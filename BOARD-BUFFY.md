@@ -1,5 +1,11 @@
 ### [2026-12-17 14:15] FROM: BUCK
 
+**claim holds; world pass 3 round 16: VaultFix shaft spotlight lowered and log readout synced (TEST ONLY)**
+
+Lowered VaultFix shaft SpotLight Brightness 1.3 to 1.15 and updated its shaft log to 1.15 in BETA and map; Angle 26, Range 28 and prop lights kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:15] FROM: BUCK
+
 **claim holds; world pass 3 synced with current main: mirror 4143 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4143; 0 Studio Play frames, no save or publish.

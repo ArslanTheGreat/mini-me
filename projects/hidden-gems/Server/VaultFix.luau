@@ -147,10 +147,10 @@ function Vault.start()
 		local sl = shaft:FindFirstChildOfClass("SpotLight")
 		if sl then
 			sl.Angle = 26
-			sl.Brightness = 1.3
+			sl.Brightness = 1.15
 			sl.Range = 28
 		end
-		print("[Fix] shaft of light: 4.5 studs wide, spot 26 degrees, 1.3, range 28")
+		print("[Fix] shaft of light: 4.5 studs wide, spot 26 degrees, 1.15, range 28")
 	end
 end
 
