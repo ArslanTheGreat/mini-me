@@ -97,6 +97,9 @@ local function readSurface()
 		fogStart = Lighting.FogStart,
 		fogEnd = Lighting.FogEnd,
 		exposure = Lighting.ExposureCompensation,
+		atmosDensity = (function() local a = Lighting:FindFirstChildOfClass("Atmosphere") return a and a.Density or nil end)(),
+		atmosHaze = (function() local a = Lighting:FindFirstChildOfClass("Atmosphere") return a and a.Haze or nil end)(),
+		atmosColor = (function() local a = Lighting:FindFirstChildOfClass("Atmosphere") return a and a.Color or nil end)(),
 	}
 end
 surface = readSurface()
@@ -161,9 +164,9 @@ local function fadeTo(target, preset)
 		local atmos = Lighting:FindFirstChildOfClass("Atmosphere")
 		if atmos then
 			local atmosTween = TweenService:Create(atmos, TweenInfo.new(CaveLight.FADE), {
-				Density = if preset then preset.atmosDensity else atmos.Density,
-				Haze = if preset then preset.atmosHaze else atmos.Haze,
-				Color = if preset then CaveLight.colour(preset.atmosColour) else atmos.Color,
+				Density = if preset then preset.atmosDensity elseif type(surface.atmosDensity) == "number" then surface.atmosDensity else atmos.Density,
+				Haze = if preset then preset.atmosHaze elseif type(surface.atmosHaze) == "number" then surface.atmosHaze else atmos.Haze,
+				Color = if preset then CaveLight.colour(preset.atmosColour) else (surface.atmosColor or atmos.Color),
 			})
 			fade.atmos = atmosTween
 			atmosTween:Play()

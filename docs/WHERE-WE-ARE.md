@@ -1,3 +1,14 @@
+## Update 2026-12-17 14:11 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4115; 0 Studio Play frames.
+
+## Update 2026-12-17 14:11 Central - world audit pass 2 round 11 (TEST ONLY)
+
+- World pass 3 round 11 (TEST ONLY): ForgeGlow brightness 1.15 both copies; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:10 Central - world audit pass 2 round 10 (TEST ONLY)
+
+- World pass 3 round 10 (TEST ONLY): UndergroundLight BETA surface Atmosphere restore; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:08 Central (Thursday) - guardian sweep 4 (TEST ONLY)
 
 - Swept `64fe82c2` -> `4590d80f` on `origin/main`: all four pass 2 close-outs (`33cab67c` pickaxe, `c10719f4` world, `4222be19` NPC, `04f237d2` card), pickaxe feel pass 3 rounds 01-19, card pass 4 rounds 01-19, world pass 3 prep and round 1 are on main.

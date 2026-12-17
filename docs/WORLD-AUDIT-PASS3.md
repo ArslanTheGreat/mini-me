@@ -78,4 +78,18 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round9.py` failed first (2 tests, 1 error), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - UndergroundLight BETA restores surface Atmosphere on cave exit
+
+- **Fault / gap:** BETA `client/UndergroundLight.luau` saved only light/fog/exposure before a cave and tweened Atmosphere Density, Haze and Color back to the current values, which were still the cave preset. Leaving a cave could keep the cave haze and tint instead of the surface atmosphere.
+- **Fix:** Ported the map copy's Atmosphere save/restore to BETA: readSurface saves the current Atmosphere Density, Haze and Color; leaving a cave restores those saved values when present, with the existing current-value fallback when no Atmosphere was saved. Cave presets unchanged.
+- **Test:** `scripts/test/test_world_pass2_round10.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - Forge glow brightness lowered below glare
+
+- **Fault / gap:** `client/WorldMotion.luau` created a `ForgeGlow` PointLight at Range 30 and Brightness 1.3 in both BETA and map copies, making the forge bloom too hot next to the rustic palette and other capped lights.
+- **Fix:** Lowered the ForgeGlow Brightness to 1.15 in both BETA and map WorldMotion copies; kept Range 30, warm colour `255,146,62`, shadows off and the existing lantern/crystal handling unchanged.
+- **Test:** `scripts/test/test_world_pass2_round11.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
