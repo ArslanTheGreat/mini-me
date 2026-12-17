@@ -1,3 +1,10 @@
+### [2026-12-17 13:15] FROM: BUCK
+
+**claim holds; card pass 2 round 17: art window floor shadow (TEST ONLY)**
+
+ART_FLOOR 84 x 2 at 6, 88 in FRAME_INK at 0.35 transparency, ZIndex 3, static.
+test_card_pass2_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:14] FROM: BUCK
 
 **claim holds; card pass 2 round 16: brighter text inks raise contrast (TEST ONLY)**

@@ -126,4 +126,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round16.py` failed first, then passed; all 20 pass 1 round tests and card plate / pictures / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - art window floor shadow
+
+- **Fault / gap:** the portrait and picture ran straight into the rarity strip with no grounded bottom edge.
+- **Fix:** added `ART_FLOOR` 84 x 2 at 6, 88 in `FRAME_INK` at 0.35 transparency, ZIndex 3, over the last 2 px of the 84 x 50 art window. It grounds the art like a printed card art box; static, no tween.
+- **Test:** `scripts/test/test_card_pass2_round17.py` failed first, then passed; card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

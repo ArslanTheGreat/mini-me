@@ -128,6 +128,8 @@ CardArt.LINE_SIZE = 12
 CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }
 -- pass 232: 1 px inset hairline inside the art window, 2 px from each edge
 CardArt.ART_INSET = { x = 2, y = 2, w = 80, h = 46 }
+-- pass 232: 2 px dark floor line at the bottom of the art window
+CardArt.ART_FLOOR = { x = 6, y = 88, w = 84, h = 2 }
 -- the drawn face sits in a 54 x 50 stage inside the wide art window, so her face keeps the old
 -- 60 x 56 proportion (1.08 over 1.07) instead of stretching across 84 px
 CardArt.STAGE = { x = 15, y = 0, w = 54, h = 50 }
@@ -633,6 +635,10 @@ function CardArt.draw(parent, g, opts)
 	artInsetLine.Thickness = 1
 	artInsetLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	artInsetLine.Parent = artInset
+	local artFloor = frame(root, "Art floor", UDim2.fromOffset(CardArt.ART_FLOOR.x, CardArt.ART_FLOOR.y),
+		UDim2.fromOffset(CardArt.ART_FLOOR.w, CardArt.ART_FLOOR.h), FRAME_INK)
+	artFloor.BackgroundTransparency = 0.35
+	artFloor.ZIndex = 3
 
 	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
