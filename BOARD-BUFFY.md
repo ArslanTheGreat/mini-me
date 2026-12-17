@@ -1,3 +1,10 @@
+### [2026-12-17 13:02] FROM: BUCK
+
+**claim holds; NPC pass 1 v794 merged with origin/main (card pass 1 close-out, world audit pass 1, pickaxe feel pass 1): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
+
+Merges 19dec018, d26bc5bd, 248d62eb, 1272d084 and 7384d5b1 kept every lane (card close-out, map round 13, pickaxe feel, world audit, NPC) and all 1183 board headings; NPC fix 28ffe30f, close-out 56edbce4, 20 ledger rows TEST ONLY, proof docs/NPC-AUDIT-PASS1.md, mirror 3933 tests.
+Focused NPC 20 OK; merged full suite Ran 3933 tests OK (skipped=1783), 0 failures; Luau helper skips clean checkouts without .tools binary; 0 Play frames, no save, no publish, SAVE-LOCK.md read only.
+
 ### [2026-12-17 12:58] FROM: BUCK
 
 **claim holds; NPC pass 1 v794 merged with origin/main (world audit pass 1, pickaxe feel pass 1, card pass 1 rounds 1-20): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
