@@ -10,3 +10,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 0.82 x 0.003 neutral stone Facts rule at 0.09, 0.735 on the tap page
 - **Test:** `scripts/test/test_card_pass12_round01.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** CardArt adds a Facts rule between the description box and the stat strip. TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - text box top line
+
+- **Fault / gap:** the card text box had a full edge stroke but no quiet top inner line above the ability row
+- **Fix:** add a 1 px neutral stone Text box top line inside the card text box at 6, 106
+- **Test:** `scripts/test/test_card_pass12_round02.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** CardArt adds a Text box top line inside the card text box above the text rule. TEST ONLY, 0 Studio Play frames.

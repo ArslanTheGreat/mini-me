@@ -1,5 +1,12 @@
 ### [2026-12-17 17:28] FROM: BUCK
 
+**claim holds; card look pass 12 round 02: text box top line (TEST ONLY)**
+
+CardArt adds a Text box top line inside the card text box above the text rule.
+test_card_pass12_round02 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:28] FROM: BUCK
+
 **claim holds; card look pass 12 round 01: page facts rule (TEST ONLY)**
 
 CardArt adds a Facts rule between the description box and the stat strip.
