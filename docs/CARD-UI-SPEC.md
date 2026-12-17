@@ -357,3 +357,18 @@ Pass 8 keeps every pass 1 to 7 number and adds distance shadow and lip lines, qu
 | proof | pass 8 proof is `docs/CARD-AUDIT-PASS8.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
 
 The proof for pass 8 is `docs/CARD-AUDIT-PASS8.md`; it is TEST ONLY, 0 Studio Play frames.
+
+## 21. Pass 9 - sky and stone edges, plate finish, narrow edge and odd-data safety (TEST ONLY)
+
+Pass 9 keeps every pass 1 to 8 number and adds outer shadow and plate edge lines, a narrow-viewport party edge guard and safe fallbacks for more odd rows and ids.
+
+| area | pass 9 decision |
+|---|---|
+| billboard and frame | `Back shadow edge` neutral stone UIStroke 1 px on Back shadow at 0.85 transparency; card `Frame base edge` 84 x 1 FRAME_INK at 6, 137, 0.5 transparency; `Title base` 84 x 1 FRAME_INK at 6, 38, 0.55 transparency |
+| plates | card `Badge foot` 12 x 1 FRAME_INK inside rankBadge at 1, 12, 0.55 transparency; page `Page rank foot` 0.84 x 0.12 scale TITLE_BAR_INK at 0.08, 0.8, 0.55 transparency; `Bond fill top` 1 px inside bondFill, 0.55 transparency; `Page title base` 0.88 x 0.004 at 0.06, 0.164; `Page band cap` 0.025 x 0.005 at 0.02, 0.04; `Page stat top` 0.92 x 0.1 at 0.04, 0.08; `Description top` 0.92 x 0.02 at 0.04, 0.04 |
+| narrow phone edge | party edge reads viewW with NaN, below 1 and math.huge guards, then clears cards when viewW < CardArt.W + 4 + HudLayout.MARGIN after maxFit trim and before the short-height clear |
+| safe rows and ids | `safeRow` checks short `trim` and `eye` as well as the long and short colour fields; page heading fallback for non-string names; reveal cinema fallback and chip fallback safe for whitespace or table ids; announceCard rejects NaN or infinite numeric ids; blank string slot ids use `Slot ?` and `Card slot ?`; uploaded art ids normalized to finite positive whole numbers at load; blank family, role and zone use `?` |
+| guard | pass 9 round 20 checks BETA/map parity, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans only, one `TextScaled = true`, pass 9 markers and all 20 round tests |
+| proof | pass 9 proof is `docs/CARD-AUDIT-PASS9.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
+
+The proof for pass 9 is `docs/CARD-AUDIT-PASS9.md`; it is TEST ONLY, 0 Studio Play frames.
