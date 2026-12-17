@@ -1,3 +1,10 @@
+### [2026-12-17 13:00] FROM: BUCK
+
+**claim holds; card pass 2 round 02: title bar top bevel highlight (TEST ONLY)**
+
+TITLE_HIGHLIGHT 84 x 1 at 6, 6 in neutral stone #4E463E, ZIndex 2; title rule kept.
+test_card_pass2_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:59] FROM: BUCK
 
 **claim holds; card pass 2 round 01: 1 px divider between ability and stat rows (TEST ONLY)**

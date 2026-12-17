@@ -132,6 +132,8 @@ CardArt.STAGE = { x = 15, y = 0, w = 54, h = 50 }
 -- the title bar at the top, like a Yu-Gi-Oh! name bar: 84 x 32 at 6, 6 with a 1 px rule at 6, 37
 CardArt.TITLE_BAR = { x = 6, y = 6, w = 84, h = 32 }
 CardArt.TITLE_RULE = { x = 6, y = 37, w = 84, h = 1 }
+-- pass 232: a 1 px stony highlight along the top of the title bar for a bevel
+CardArt.TITLE_HIGHLIGHT = { x = 6, y = 6, w = 84, h = 1 }
 CardArt.NAME = { x = 10, y = 6, w = 76, h = 32 }
 -- the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 CardArt.RARITY_BAR = { x = 6, y = 91, w = 84, h = 14 }
@@ -154,6 +156,7 @@ local FRAME_RIM = Color3.fromRGB(110, 103, 92) -- #6E675C, the 2 px rim and the 
 local FRAME_INK = Color3.fromRGB(23, 19, 16) -- #171310, the inner hairline and box edges
 local FOOTER_INK = Color3.fromRGB(28, 25, 22) -- #1C1916, the footer plate: one step up from the card
 local TITLE_BAR_INK = Color3.fromRGB(42, 36, 32) -- #2A2420, the title bar at the top
+local TITLE_HIGHLIGHT_INK = Color3.fromRGB(78, 70, 62) -- #4E463E, top bevel highlight
 local RARITY_BAR_INK = Color3.fromRGB(25, 22, 20) -- #191614, the rarity strip
 local TEXT_BOX_INK = Color3.fromRGB(22, 19, 17) -- #161311, the framed text box
 local PAPER = Color3.fromRGB(245, 241, 230) -- #F5F1E6, the name
@@ -550,6 +553,9 @@ function CardArt.draw(parent, g, opts)
 	local titleBar = frame(root, "Title bar", UDim2.fromOffset(CardArt.TITLE_BAR.x, CardArt.TITLE_BAR.y),
 		UDim2.fromOffset(CardArt.TITLE_BAR.w, CardArt.TITLE_BAR.h), TITLE_BAR_INK)
 	titleBar.ZIndex = 1
+	local titleTop = frame(root, "Title highlight", UDim2.fromOffset(CardArt.TITLE_HIGHLIGHT.x, CardArt.TITLE_HIGHLIGHT.y),
+		UDim2.fromOffset(CardArt.TITLE_HIGHLIGHT.w, CardArt.TITLE_HIGHLIGHT.h), TITLE_HIGHLIGHT_INK)
+	titleTop.ZIndex = 2
 	local titleRule = frame(root, "Title rule", UDim2.fromOffset(CardArt.TITLE_RULE.x, CardArt.TITLE_RULE.y),
 		UDim2.fromOffset(CardArt.TITLE_RULE.w, CardArt.TITLE_RULE.h), FRAME_RIM)
 	titleRule.ZIndex = 2

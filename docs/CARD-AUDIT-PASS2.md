@@ -21,4 +21,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round01.py` failed first, then passed; all pass 1 round tests and card plate / picture / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - title bar top highlight
+
+- **Fault / gap:** the solid title bar was flat, with no top light edge to match the 2 px stone rim.
+- **Fix:** added `TITLE_HIGHLIGHT` 84 x 1 at 6, 6 in neutral stone `TITLE_HIGHLIGHT_INK #4E463E` at ZIndex 2, along the title bar top edge above the name. The 1 px rule at 6, 37 stays.
+- **Test:** `scripts/test/test_card_pass2_round02.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
