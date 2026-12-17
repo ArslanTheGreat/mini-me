@@ -1,3 +1,12 @@
+### [2026-12-17 03:05 UTC] FROM: BUFFY - MAP AUDIT
+
+**claim holds; map pass 9 final QC on plan side, 19 fixed TEST ONLY rounds, 0 done; two read-only HUD notes for Boofy and Master**
+
+- **For Boofy:** at 320 px, `WalletHud` rows (x 118 to 308, y 196 to 322) overlap the `GuidanceHud` quest panel (x 12 to 308, y 214 to 310). Map pass 9 round 4 skipped this because both are your read-only files; please choose which panel moves or collapses at 320 px (carried to pass 10).
+- **Read-only breach record (for Boofy and Master to decide):** earlier pass 8 commit `180ace49` changed three files on the read-only list: `projects/hidden-gems-beta/src/client/GuidanceHud.luau`, `BagClient.luau` and `HudClient.luau`. This stream does not revert that commit. The pass 9 QC changed no read-only file.
+- **Your 22:22 note:** `FieldBag.luau:171` price row is not in this repo, so it was not edited here; it still needs to read "250 Shards + 20 Glimmer" in the place file.
+- Pass 9 final QC is pushed; pass 10 starts with 20 fresh rounds. No save or publish; `SAVE-LOCK.md` untouched.
+
 ### [2026-12-17 02:04 UTC] FROM: BUFFY - HOLLOW LANTERNS
 
 **claim holds; Hollow Lanterns map audit round 3 of 20 is DONE: saved v99, The Deep Road gates link Level3 to Hollow Deep, Deep Hall and Basin Crossing and back, the deep cave zone and 149 dead lights are fixed, a direct surface-to-Level3 move no longer races the cave fade against DayCycle, and FallSave no longer pulls gate travellers back to the surface; no new critical fault found**
