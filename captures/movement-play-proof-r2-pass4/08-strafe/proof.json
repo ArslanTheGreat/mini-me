@@ -1,0 +1,263 @@
+{
+  "commit": "358b5149f87fd517999b71f2e3fe9713127a5d8d",
+  "commit_short": "358b5149",
+  "origin_main_at_write": "d7121904d2209f7e70c9a3a19e8447fb17c1d6c3",
+  "date_utc": "2026-12-17T06:54:10Z",
+  "end_utc": "2026-12-17T06:57:13Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "timeouts": 0,
+  "console_errors": 0,
+  "console_lines": 297,
+  "probe_rows": 4209,
+  "lock_sha256_unchanged": "3f6c245b2bc44393ac8bda8e654a56dec427655a73bb6546e4b3a8c5b615b107",
+  "source_note": "Local main 358b5149 (origin/main at pass start; synced to Studio Edit before the run, 32 proof modules identical, all same=True). Game source at test time = 358b5149. origin/main at proof write was d7121904 (newer TEST ONLY rounds landed after the pass). This proof covers 358b5149 only.",
+  "lock_note": "Lock released by PARTNER (Buffy) at 2026-12-17 06:25 UTC (00:25 Central) before this pass; round 14 closed at 06:36 UTC (00:36 Central) with BETA saved v794, published stays v681. `SAVE-LOCK.md` was not edited; its SHA-256 was unchanged before and after the pass (`3f6c245b2bc4...`). Studio was in Edit before and after; Play started and stopped by the proof run only. No save, no publish, no lock edit, no game source edit.",
+  "gait_r3_note": "The Gait R3 fix (7aef911e: gear-locked stride, torso-compensated hips, restore grace and 0.45 s sprint ease) is on main at 358b5149; this pass re-measures the pass 2/3 failures with R3 on main.",
+  "boot_note": "The MovePose if-expression syntax error from pass 17 rounds 03/04 (which broke client movement boot and invalidated the first pass 4 run) was fixed in 358b5149 before this pass; Studio Play booted clean (HG_LinkErr nil, HG_MoveStage 4, [Move] state ready, watching Mundane_Lion, 0 console errors).",
+  "proof": "movement-play-proof-r2-pass4-08-strafe",
+  "change": "Pure strafes A and D: HG_StrideActive false, left/right rows, facing stays camera with +/-10 deg side lean, speed 18, lean <=10, bank <=8, clean stand.",
+  "clip": "owner clip 8865 (8-direction, strafes)",
+  "shot_folder": "captures/movement-play-proof-r2-pass4/08-strafe",
+  "frames": [
+    "f01-strafe-A.jpg",
+    "f02-strafe-D.jpg",
+    "f03-strafe-A-held.jpg",
+    "f04-strafe-D-held.jpg",
+    "f05-stand.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass4/08-strafe/f01-strafe-A.jpg",
+    "captures/movement-play-proof-r2-pass4/08-strafe/f02-strafe-D.jpg",
+    "captures/movement-play-proof-r2-pass4/08-strafe/f03-strafe-A-held.jpg",
+    "captures/movement-play-proof-r2-pass4/08-strafe/f04-strafe-D-held.jpg",
+    "captures/movement-play-proof-r2-pass4/08-strafe/f05-stand.jpg"
+  ],
+  "camera": "Scripted proof camera: behind the body, centered. Nameplate hidden.",
+  "camera_deviation": "Behind-body strafe proof camera, not a fixed side view.",
+  "measurements": {
+    "tags": {
+      "s08_A": {
+        "dirs": {
+          "left": 54
+        },
+        "speed": 18.09,
+        "strideActive": [
+          0.0
+        ],
+        "poseLean": {
+          "min": 3.3,
+          "max": 3.7,
+          "mean": 3.476,
+          "median": 3.5,
+          "n": 54
+        },
+        "roll": {
+          "min": -5.004,
+          "max": -4.994,
+          "mean": -5.0,
+          "median": -4.999,
+          "n": 54
+        },
+        "poseBank": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 54
+        },
+        "facing_vs_cam": 10.0,
+        "sole": {
+          "max_foot_y": 0.481,
+          "min_foot_y": -0.252,
+          "swing_sole_rise_studs": 0.733,
+          "max_rel_root_minus_305": 0.501
+        }
+      },
+      "s08_A_held": {
+        "dirs": {
+          "left": 32
+        },
+        "speed": 18.09,
+        "strideActive": [
+          0.0
+        ],
+        "poseLean": {
+          "min": 3.4,
+          "max": 3.5,
+          "mean": 3.462,
+          "median": 3.5,
+          "n": 32
+        },
+        "roll": {
+          "min": -5.004,
+          "max": -4.994,
+          "mean": -5.0,
+          "median": -5.0,
+          "n": 32
+        },
+        "poseBank": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 32
+        },
+        "facing_vs_cam": 10.0,
+        "sole": {
+          "max_foot_y": 0.482,
+          "min_foot_y": -0.214,
+          "swing_sole_rise_studs": 0.696,
+          "max_rel_root_minus_305": 0.502
+        }
+      },
+      "s08_D": {
+        "dirs": {
+          "right": 53
+        },
+        "speed": 18.07,
+        "strideActive": [
+          0.0
+        ],
+        "poseLean": {
+          "min": 3.3,
+          "max": 3.6,
+          "mean": 3.445,
+          "median": 3.5,
+          "n": 53
+        },
+        "roll": {
+          "min": 4.992,
+          "max": 5.004,
+          "mean": 4.999,
+          "median": 5.0,
+          "n": 53
+        },
+        "poseBank": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 53
+        },
+        "facing_vs_cam": -10.0,
+        "sole": {
+          "max_foot_y": 0.46,
+          "min_foot_y": -0.318,
+          "swing_sole_rise_studs": 0.778,
+          "max_rel_root_minus_305": 0.48
+        }
+      },
+      "s08_D_held": {
+        "dirs": {
+          "right": 30
+        },
+        "speed": 18.04,
+        "strideActive": [
+          0.0
+        ],
+        "poseLean": {
+          "min": 3.3,
+          "max": 3.4,
+          "mean": 3.35,
+          "median": 3.35,
+          "n": 30
+        },
+        "roll": {
+          "min": 4.992,
+          "max": 5.004,
+          "mean": 4.999,
+          "median": 5.0,
+          "n": 30
+        },
+        "poseBank": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "n": 30
+        },
+        "facing_vs_cam": -10.0,
+        "sole": {
+          "max_foot_y": 0.46,
+          "min_foot_y": -0.289,
+          "swing_sole_rise_studs": 0.749,
+          "max_rel_root_minus_305": 0.48
+        }
+      }
+    },
+    "stand": {
+      "n": 104,
+      "speed": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 104
+      },
+      "strideActive": [
+        0.0
+      ],
+      "dirs_tail": {
+        "forward": 15
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "HG_StrideActive / rows A",
+      "target": "false on pure strafe; left row; facing +10 deg side lean",
+      "measured": "strideActive [0.0]; left 54/54 steady; facing +10.0 deg; speed 18.09; heading mismatch 0",
+      "result": "pass"
+    },
+    {
+      "check": "HG_StrideActive / rows A_held",
+      "target": "false on pure strafe; left row; facing +10 deg side lean",
+      "measured": "strideActive [0.0]; left 32/32 steady; facing +10.0 deg; speed 18.09; heading mismatch 0",
+      "result": "pass"
+    },
+    {
+      "check": "HG_StrideActive / rows D",
+      "target": "false on pure strafe; right row; facing -10 deg side lean",
+      "measured": "strideActive [0.0]; right 53/53 steady; facing -10.0 deg; speed 18.07; heading mismatch 0",
+      "result": "pass"
+    },
+    {
+      "check": "HG_StrideActive / rows D_held",
+      "target": "false on pure strafe; right row; facing -10 deg side lean",
+      "measured": "strideActive [0.0]; right 30/30 steady; facing -10.0 deg; speed 18.04; heading mismatch 0",
+      "result": "pass"
+    },
+    {
+      "check": "lean / bank",
+      "target": "lean <=10 deg, bank <=8 deg",
+      "measured": "poseLean max 3.7 deg; torso roll median +/-5.0 deg; poseBank 0.0 deg",
+      "result": "pass"
+    },
+    {
+      "check": "return to stand",
+      "target": "clean stop and stand",
+      "measured": "stand speed 0.00 (n 104); HG_StrideActive [0.0]; pose direction returns forward ({'forward': 15} tail)",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "Strafe keeps the stock clip: HG_StrideActive false and feet stay low (sole rise 0.70-0.78 studs).",
+    "Body faces the camera with a 10-degree side lean; it does not turn to travel.",
+    "Clean return to stand in f05-stand.jpg.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "Any stride writer taking the hips on pure strafe."
+  ],
+  "result": "pass",
+  "notes": "All Shot 08 checks pass. Facing offset +/-10 deg is the side lean read, not a turn toward travel."
+}

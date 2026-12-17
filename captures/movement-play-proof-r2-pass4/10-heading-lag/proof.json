@@ -1,0 +1,94 @@
+{
+  "commit": "358b5149f87fd517999b71f2e3fe9713127a5d8d",
+  "commit_short": "358b5149",
+  "origin_main_at_write": "d7121904d2209f7e70c9a3a19e8447fb17c1d6c3",
+  "date_utc": "2026-12-17T06:54:10Z",
+  "end_utc": "2026-12-17T06:57:13Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "timeouts": 0,
+  "console_errors": 0,
+  "console_lines": 297,
+  "probe_rows": 4209,
+  "lock_sha256_unchanged": "3f6c245b2bc44393ac8bda8e654a56dec427655a73bb6546e4b3a8c5b615b107",
+  "source_note": "Local main 358b5149 (origin/main at pass start; synced to Studio Edit before the run, 32 proof modules identical, all same=True). Game source at test time = 358b5149. origin/main at proof write was d7121904 (newer TEST ONLY rounds landed after the pass). This proof covers 358b5149 only.",
+  "lock_note": "Lock released by PARTNER (Buffy) at 2026-12-17 06:25 UTC (00:25 Central) before this pass; round 14 closed at 06:36 UTC (00:36 Central) with BETA saved v794, published stays v681. `SAVE-LOCK.md` was not edited; its SHA-256 was unchanged before and after the pass (`3f6c245b2bc4...`). Studio was in Edit before and after; Play started and stopped by the proof run only. No save, no publish, no lock edit, no game source edit.",
+  "gait_r3_note": "The Gait R3 fix (7aef911e: gear-locked stride, torso-compensated hips, restore grace and 0.45 s sprint ease) is on main at 358b5149; this pass re-measures the pass 2/3 failures with R3 on main.",
+  "boot_note": "The MovePose if-expression syntax error from pass 17 rounds 03/04 (which broke client movement boot and invalidated the first pass 4 run) was fixed in 358b5149 before this pass; Studio Play booted clean (HG_LinkErr nil, HG_MoveStage 4, [Move] state ready, watching Mundane_Lion, 0 console errors).",
+  "proof": "movement-play-proof-r2-pass4-10-heading-lag",
+  "change": "Read HG_Heading vs HG_PoseDirection on W->W+A and W+A->A change frames and in steady motion.",
+  "clip": "owner clip 8865 (8-direction)",
+  "shot_folder": "captures/movement-play-proof-r2-pass4/10-heading-lag",
+  "frames": [
+    "f01-lag-W.jpg",
+    "f02-lag-WA-first.jpg",
+    "f03-lag-WA-steady.jpg",
+    "f04-lag-A-first.jpg",
+    "f05-lag-A-steady.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass4/10-heading-lag/f01-lag-W.jpg",
+    "captures/movement-play-proof-r2-pass4/10-heading-lag/f02-lag-WA-first.jpg",
+    "captures/movement-play-proof-r2-pass4/10-heading-lag/f03-lag-WA-steady.jpg",
+    "captures/movement-play-proof-r2-pass4/10-heading-lag/f04-lag-A-first.jpg",
+    "captures/movement-play-proof-r2-pass4/10-heading-lag/f05-lag-A-steady.jpg"
+  ],
+  "camera": "Scripted proof camera: hip-height rear-quarter follow. Nameplate hidden.",
+  "camera_deviation": "Rear-quarter follow, not fixed side-on.",
+  "measurements": {
+    "W_steady": {
+      "forward": 38
+    },
+    "WA_first": {
+      "pose_switch_s": 0.134,
+      "heading_switch_s": 0.134,
+      "mismatch_dts": []
+    },
+    "A_first": {
+      "pose_switch_s": 0.133,
+      "heading_switch_s": 0.133,
+      "mismatch_dts": []
+    },
+    "WA_steady": {
+      "n": 39,
+      "dirs": {
+        "forwardLeft": 39
+      },
+      "mismatch": 0
+    },
+    "A_steady": {
+      "n": 58,
+      "dirs": {
+        "left": 42,
+        "forward": 16
+      },
+      "mismatch": 0
+    }
+  },
+  "checks": [
+    {
+      "check": "HG_Heading vs HG_PoseDirection on change frame",
+      "target": "lag at most one frame; agree in steady motion; fail if disagree >1 frame or stay stale",
+      "measured": "no disagree rows in 30 Hz probe on either change (W->WA mismatch rows 0; WA->A 0); both attributes switch in the same probe row (W->WA at +0.134 s; WA->A at +0.133 s); steady disagreement 0 / 0",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "HG_Heading and HG_PoseDirection read the same row in every moving probe sample through both changes.",
+    "No stale heading and no disagreement beyond zero frames at the 30 Hz probe rate.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "A one-frame 60 Hz lag; a 30 Hz probe can miss a single 60 Hz frame."
+  ],
+  "result": "pass",
+  "notes": "Pass by the recorded criterion (no disagreement beyond one frame; steady agrees). The known one-frame lag was not observed at 30 Hz probe sampling."
+}

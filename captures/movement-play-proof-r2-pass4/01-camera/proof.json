@@ -1,0 +1,99 @@
+{
+  "commit": "358b5149f87fd517999b71f2e3fe9713127a5d8d",
+  "commit_short": "358b5149",
+  "origin_main_at_write": "d7121904d2209f7e70c9a3a19e8447fb17c1d6c3",
+  "date_utc": "2026-12-17T06:54:10Z",
+  "end_utc": "2026-12-17T06:57:13Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "timeouts": 0,
+  "console_errors": 0,
+  "console_lines": 297,
+  "probe_rows": 4209,
+  "lock_sha256_unchanged": "3f6c245b2bc44393ac8bda8e654a56dec427655a73bb6546e4b3a8c5b615b107",
+  "source_note": "Local main 358b5149 (origin/main at pass start; synced to Studio Edit before the run, 32 proof modules identical, all same=True). Game source at test time = 358b5149. origin/main at proof write was d7121904 (newer TEST ONLY rounds landed after the pass). This proof covers 358b5149 only.",
+  "lock_note": "Lock released by PARTNER (Buffy) at 2026-12-17 06:25 UTC (00:25 Central) before this pass; round 14 closed at 06:36 UTC (00:36 Central) with BETA saved v794, published stays v681. `SAVE-LOCK.md` was not edited; its SHA-256 was unchanged before and after the pass (`3f6c245b2bc4...`). Studio was in Edit before and after; Play started and stopped by the proof run only. No save, no publish, no lock edit, no game source edit.",
+  "gait_r3_note": "The Gait R3 fix (7aef911e: gear-locked stride, torso-compensated hips, restore grace and 0.45 s sprint ease) is on main at 358b5149; this pass re-measures the pass 2/3 failures with R3 on main.",
+  "boot_note": "The MovePose if-expression syntax error from pass 17 rounds 03/04 (which broke client movement boot and invalidated the first pass 4 run) was fixed in 358b5149 before this pass; Studio Play booted clean (HG_LinkErr nil, HG_MoveStage 4, [Move] state ready, watching Mundane_Lion, 0 console errors).",
+  "proof": "movement-play-proof-r2-pass4-01-camera",
+  "change": "Clear proof camera: nameplate/GUI out of frame, full body head to feet in walk, sprint, strafe, back and crouch.",
+  "clip": "owner clips 8865-8867 movement reference",
+  "shot_folder": "captures/movement-play-proof-r2-pass4/01-camera",
+  "frames": [
+    "f01-walk-clear.jpg",
+    "f02-sprint-clear.jpg",
+    "f03-strafe-clear.jpg",
+    "f04-back-clear.jpg",
+    "f05-crouch-clear.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass4/01-camera/f01-walk-clear.jpg",
+    "captures/movement-play-proof-r2-pass4/01-camera/f02-sprint-clear.jpg",
+    "captures/movement-play-proof-r2-pass4/01-camera/f03-strafe-clear.jpg",
+    "captures/movement-play-proof-r2-pass4/01-camera/f04-back-clear.jpg",
+    "captures/movement-play-proof-r2-pass4/01-camera/f05-crouch-clear.jpg"
+  ],
+  "camera": "Scripted proof camera. Rear-quarter hip-height follow for walk/sprint/back/crouch; behind-body for strafe. Nameplate and GUI hidden by the proof camera script.",
+  "camera_deviation": "Not a fixed camera: it followed the character at rear-quarter height.",
+  "measurements": {
+    "nameplate_in_frame": false,
+    "modes_seen": [
+      "walk",
+      "sprint",
+      "strafe",
+      "back",
+      "crouch"
+    ],
+    "speed_max": {
+      "walk": 17.997,
+      "sprint": 26.0,
+      "strafe": 18.0,
+      "back": 18.0
+    }
+  },
+  "checks": [
+    {
+      "check": "nameplate out of frame",
+      "target": "all 5 frames",
+      "measured": "no nameplate in any of the 5 frames (f01 and f05 viewed; proof camera hides nameplate)",
+      "result": "pass"
+    },
+    {
+      "check": "full body head to feet visible",
+      "target": "all 5 frames",
+      "measured": "head to feet in frame in f01; crouched body in frame in f05 with folded feet under torso",
+      "result": "pass"
+    },
+    {
+      "check": "modes shown",
+      "target": "walk, sprint, strafe, back, crouch",
+      "measured": "all five modes seen and named in f01-f05",
+      "result": "pass"
+    },
+    {
+      "check": "camera recorded",
+      "target": "height and angle recorded",
+      "measured": "rear-quarter hip-height follow for walk/sprint/back/crouch; behind-body for strafe",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "No nameplate or HUD card over the body in the five frames.",
+    "Walk, sprint, strafe, back and crouch each show the character in frame.",
+    "Crouch folds the legs under the torso; toes are partly hidden by the body."
+  ],
+  "did_not_see": [
+    "A fixed side-on camera; the proof camera followed the character.",
+    "Owner clips 8865/8866/8867 side by side with the game window."
+  ],
+  "result": "pass",
+  "notes": "Clearance pass only. Camera is a rear-quarter follow camera, not a fixed camera. Same script as pass 2."
+}

@@ -1,0 +1,200 @@
+{
+  "commit": "358b5149f87fd517999b71f2e3fe9713127a5d8d",
+  "commit_short": "358b5149",
+  "origin_main_at_write": "d7121904d2209f7e70c9a3a19e8447fb17c1d6c3",
+  "date_utc": "2026-12-17T06:54:10Z",
+  "end_utc": "2026-12-17T06:57:13Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "timeouts": 0,
+  "console_errors": 0,
+  "console_lines": 297,
+  "probe_rows": 4209,
+  "lock_sha256_unchanged": "3f6c245b2bc44393ac8bda8e654a56dec427655a73bb6546e4b3a8c5b615b107",
+  "source_note": "Local main 358b5149 (origin/main at pass start; synced to Studio Edit before the run, 32 proof modules identical, all same=True). Game source at test time = 358b5149. origin/main at proof write was d7121904 (newer TEST ONLY rounds landed after the pass). This proof covers 358b5149 only.",
+  "lock_note": "Lock released by PARTNER (Buffy) at 2026-12-17 06:25 UTC (00:25 Central) before this pass; round 14 closed at 06:36 UTC (00:36 Central) with BETA saved v794, published stays v681. `SAVE-LOCK.md` was not edited; its SHA-256 was unchanged before and after the pass (`3f6c245b2bc4...`). Studio was in Edit before and after; Play started and stopped by the proof run only. No save, no publish, no lock edit, no game source edit.",
+  "gait_r3_note": "The Gait R3 fix (7aef911e: gear-locked stride, torso-compensated hips, restore grace and 0.45 s sprint ease) is on main at 358b5149; this pass re-measures the pass 2/3 failures with R3 on main.",
+  "boot_note": "The MovePose if-expression syntax error from pass 17 rounds 03/04 (which broke client movement boot and invalidated the first pass 4 run) was fixed in 358b5149 before this pass; Studio Play booted clean (HG_LinkErr nil, HG_MoveStage 4, [Move] state ready, watching Mundane_Lion, 0 console errors).",
+  "proof": "movement-play-proof-r2-pass4-05-rotated-camera",
+  "change": "Camera yaw turned 90 degrees on the flat plane; read W, S, W+A, S+A, A direction rows, scaled contact separation, and heading agreement.",
+  "clip": "owner clip 8865 (8-direction)",
+  "shot_folder": "captures/movement-play-proof-r2-pass4/05-rotated-camera",
+  "frames": [
+    "f01-yaw90-W.jpg",
+    "f02-yaw90-S.jpg",
+    "f03-yaw90-WA.jpg",
+    "f04-yaw90-SA.jpg",
+    "f05-yaw90-A.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass4/05-rotated-camera/f01-yaw90-W.jpg",
+    "captures/movement-play-proof-r2-pass4/05-rotated-camera/f02-yaw90-S.jpg",
+    "captures/movement-play-proof-r2-pass4/05-rotated-camera/f03-yaw90-WA.jpg",
+    "captures/movement-play-proof-r2-pass4/05-rotated-camera/f04-yaw90-SA.jpg",
+    "captures/movement-play-proof-r2-pass4/05-rotated-camera/f05-yaw90-A.jpg"
+  ],
+  "camera": "Scripted proof camera looking +Z (camera yaw -180 deg, 90 deg from the prior -90 deg look +X). Nameplate hidden.",
+  "camera_deviation": "Yaw change was set by the proof camera script, not by menu or right-stick turn.",
+  "measurements": {
+    "W": {
+      "dirs": {
+        "forward": 26
+      },
+      "matching_expected": 26,
+      "wrong_dir": 0,
+      "contact_near": 2.568,
+      "contact_near_n": 1,
+      "stride_sep_attr": 2.04,
+      "speed": 18.13,
+      "facing": 0.0
+    },
+    "S": {
+      "dirs": {
+        "back": 25
+      },
+      "matching_expected": 25,
+      "wrong_dir": 0,
+      "contact_near": 1.613,
+      "contact_near_n": 5,
+      "stride_sep_attr": 1.53,
+      "speed": 18.03,
+      "facing": 0.0
+    },
+    "WA": {
+      "dirs": {
+        "forwardLeft": 28
+      },
+      "matching_expected": 28,
+      "wrong_dir": 0,
+      "contact_near": 1.892,
+      "contact_near_n": 3,
+      "stride_sep_attr": 1.94,
+      "speed": 18.11,
+      "facing": 45.0
+    },
+    "SA": {
+      "dirs": {
+        "backLeft": 26
+      },
+      "matching_expected": 26,
+      "wrong_dir": 0,
+      "contact_near": 1.568,
+      "contact_near_n": 2,
+      "stride_sep_attr": 1.63,
+      "speed": 18.06,
+      "facing": 7.1
+    },
+    "A": {
+      "dirs": {
+        "left": 25
+      },
+      "matching_expected": 25,
+      "wrong_dir": 0,
+      "contact_near": null,
+      "contact_near_n": 0,
+      "stride_sep_attr": 1.63,
+      "speed": 18.14,
+      "facing": 10.0
+    }
+  },
+  "checks": [
+    {
+      "check": "HG_PoseDirection W",
+      "target": "forward row",
+      "measured": "forward 26/26 steady rows; wrong 0; heading mismatch 0",
+      "result": "pass"
+    },
+    {
+      "check": "contact separation W",
+      "target": "2.040 +/-0.15 (1.890-2.190)",
+      "measured": "near-contact median 2.568 studs (range 2.568-2.568, n 1); strideSep attr 2.04",
+      "result": "fail"
+    },
+    {
+      "check": "speed / facing W",
+      "target": "18 walk; facing keeps camera row",
+      "measured": "18.13 studs/s; facing offset 0.0 deg | cam",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection S",
+      "target": "back row",
+      "measured": "back 25/25 steady rows; wrong 0; heading mismatch 0",
+      "result": "pass"
+    },
+    {
+      "check": "contact separation S",
+      "target": "1.530 +/-0.15 (1.380-1.680)",
+      "measured": "near-contact median 1.613 studs (range 1.442-1.823, n 5); strideSep attr 1.53",
+      "result": "pass"
+    },
+    {
+      "check": "speed / facing S",
+      "target": "18 walk; facing keeps camera row",
+      "measured": "18.03 studs/s; facing offset 0.0 deg | cam",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection WA",
+      "target": "forwardLeft row",
+      "measured": "forwardLeft 28/28 steady rows; wrong 0; heading mismatch 0",
+      "result": "pass"
+    },
+    {
+      "check": "contact separation WA",
+      "target": "1.938 +/-0.15 (1.788-2.088)",
+      "measured": "near-contact median 1.892 studs (range 1.847-2.188, n 3); strideSep attr 1.94",
+      "result": "pass"
+    },
+    {
+      "check": "speed / facing WA",
+      "target": "18 walk; facing keeps camera row",
+      "measured": "18.11 studs/s; facing offset 45.0 deg | cam",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection SA",
+      "target": "backLeft row",
+      "measured": "backLeft 26/26 steady rows; wrong 0; heading mismatch 0",
+      "result": "pass"
+    },
+    {
+      "check": "contact separation SA",
+      "target": "1.632 +/-0.15 (1.482-1.782)",
+      "measured": "near-contact median 1.568 studs (range 1.457-1.678, n 2); strideSep attr 1.63",
+      "result": "pass"
+    },
+    {
+      "check": "speed / facing SA",
+      "target": "18 walk; facing keeps camera row",
+      "measured": "18.06 studs/s; facing offset 7.1 deg | cam",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection / speed A (stock strafe)",
+      "target": "left row, 18 walk",
+      "measured": "{'left': 25} steady rows; wrong 0; speed 18.14; facing 10.0 deg",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "All five direction names follow the rotated camera, not the world axes.",
+    "S (1.613), W+A (1.892) and S+A (1.568) contact separations read inside band this pass.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "Manual right-stick yaw turn (scripted camera).",
+    "W near-contact median inside 1.89-2.19; the one near-contact sample is 2.568 while strideSep attr 2.04 is in band.",
+    "A near-contact sample (stock strafe; n 0)."
+  ],
+  "result": "fail",
+  "notes": "Direction wiring and heading agreement pass under yaw 90. S (1.613), W+A (1.892; pass 2 was 1.704) and S+A (1.568; pass 2 was 1.804) are in band. W near-contact is a single sample 2.568, above 2.19 (strideSep attr 2.04 in band), so W contact fails. W+A and S+A each carry one trailing transition row (left) after the steady rows."
+}

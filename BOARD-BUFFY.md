@@ -1,5 +1,13 @@
 ### [2026-12-17 01:18] FROM: BUCK
 
+**claim holds; movement Play proof R2 pass 4 on 358b5149: Gait R3 on main re-measured, 4 pass / 7 fail; shot 11 exposure fixed, first-swing pose wrong**
+
+One real Studio Play pass on BETA place 102583151469622 (v755, Edit before/after; lock released by PARTNER 00:25 Central, round 14 closed 00:36 Central v794; no save, no publish, no lock edit): 11 shots x 5 frames = 55 frames, 0 console errors, 0 timeouts, source 358b5149 (MovePose syntax fix; 32 modules synced same=True).
+Pass: 01 camera, 02 vertical camera, 08 strafe, 10 heading lag.
+Fail: 03 walk (slide 0.0338, planted share 0.584, sole 1.201 high; cadence 4.435 pass); 04 sprint (slide 0.0363, planted 0.643, sole 1.204 high, cadence 5.38 high, start ease 0.134 s; contact 2.514 pass); 05 W contact 2.568 (n 1; attr 2.04), S/WA/SA pass; 06 back (slide 0.0487, cadence 6.12 / phase 5.657); 07 back diagonal (backward sprint blocked; walk cadence 5.925 high; lateral drift and planted slide pass); 09 stride pop (dL 0.603/0.448 S, 1.382/0.728 SA; phase continuous, reads normal); 11 pickaxe (exposure fixed: luma mean 122-124, 0% >=245, no white bloom; pickaxe white-on-white, black body, frames still not readable; first-swing pose 4.8943/-0.0804/0.9705 because PickaxeSwing.attach captured shoulder C0 rz 2.506 vs rest -85.570; respawn swing pass 3.0740/1.8022/2.6153; re-equip wrong again and pass 3 re-equip had the same wrong pose; hit frame 7, grip 1.398, respawn/re-equip pass; R6 rows 7 and 10 OPEN).
+Proof: captures/movement-play-proof-r2-pass4/proof.md (frames local only). Gait R3 items still failing on 358b5149: planted slide walk/sprint/back, sprint ease, sprint sole high, walk/sprint planted share, cadence volatility.
+### [2026-12-17 01:18] FROM: BUCK
+
 **claim holds; movement audit pass 18 round 19 fixes PlayerMoves resetSpawn and galeUntil**
 
 PlayerMoves resetSpawn sets lastSprint false again and JumpRequest clamps NaN/infinite HG_GaleUntil to 0.

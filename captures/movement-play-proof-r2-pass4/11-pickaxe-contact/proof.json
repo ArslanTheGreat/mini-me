@@ -1,0 +1,265 @@
+{
+  "commit": "358b5149f87fd517999b71f2e3fe9713127a5d8d",
+  "commit_short": "358b5149",
+  "origin_main_at_write": "d7121904d2209f7e70c9a3a19e8447fb17c1d6c3",
+  "date_utc": "2026-12-17T06:54:10Z",
+  "end_utc": "2026-12-17T06:57:13Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "timeouts": 0,
+  "console_errors": 0,
+  "console_lines": 297,
+  "probe_rows": 4209,
+  "lock_sha256_unchanged": "3f6c245b2bc44393ac8bda8e654a56dec427655a73bb6546e4b3a8c5b615b107",
+  "source_note": "Local main 358b5149 (origin/main at pass start; synced to Studio Edit before the run, 32 proof modules identical, all same=True). Game source at test time = 358b5149. origin/main at proof write was d7121904 (newer TEST ONLY rounds landed after the pass). This proof covers 358b5149 only.",
+  "lock_note": "Lock released by PARTNER (Buffy) at 2026-12-17 06:25 UTC (00:25 Central) before this pass; round 14 closed at 06:36 UTC (00:36 Central) with BETA saved v794, published stays v681. `SAVE-LOCK.md` was not edited; its SHA-256 was unchanged before and after the pass (`3f6c245b2bc4...`). Studio was in Edit before and after; Play started and stopped by the proof run only. No save, no publish, no lock edit, no game source edit.",
+  "gait_r3_note": "The Gait R3 fix (7aef911e: gear-locked stride, torso-compensated hips, restore grace and 0.45 s sprint ease) is on main at 358b5149; this pass re-measures the pass 2/3 failures with R3 on main.",
+  "boot_note": "The MovePose if-expression syntax error from pass 17 rounds 03/04 (which broke client movement boot and invalidated the first pass 4 run) was fixed in 358b5149 before this pass; Studio Play booted clean (HG_LinkErr nil, HG_MoveStage 4, [Move] state ready, watching Mundane_Lion, 0 console errors).",
+  "proof": "movement-play-proof-r2-pass4-11-pickaxe-contact",
+  "change": "Stand at StarterRock seam, over-the-right-shoulder camera, one real left click: contact pose frame 7, body faces aim, no white bloom, exposure-fixed stills, pick head near stock-rig model 2.99/1.91/2.60, grip 1.398, head up, one hit at frame 7, duplicate click ignored, respawn/re-equip, frame readability.",
+  "clip": "owner clip 8860 (pickaxe chop)",
+  "shot_folder": "captures/movement-play-proof-r2-pass4/11-pickaxe-contact",
+  "frames": [
+    "f01-pick-start.jpg",
+    "f02-pick-raise-f4.jpg",
+    "f03-pick-contact-f7.jpg",
+    "f04-pick-follow-f12.jpg",
+    "f05-pick-rest.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass4/11-pickaxe-contact/f01-pick-start.jpg",
+    "captures/movement-play-proof-r2-pass4/11-pickaxe-contact/f02-pick-raise-f4.jpg",
+    "captures/movement-play-proof-r2-pass4/11-pickaxe-contact/f03-pick-contact-f7.jpg",
+    "captures/movement-play-proof-r2-pass4/11-pickaxe-contact/f04-pick-follow-f12.jpg",
+    "captures/movement-play-proof-r2-pass4/11-pickaxe-contact/f05-pick-rest.jpg"
+  ],
+  "camera": "Scripted proof camera from (4009.80, 6.55, 825.12) looking at seam face point (4006.60, 5.05, 813.90), FOV 52. Nameplate hidden.",
+  "camera_deviation": "Proof camera aimed at the seam; body turns to camera aim at swing start (facingDotSeam 0.9617 at start/contact/follow/rest; pre-swing -0.1662 before first click). Client-side exposure grade added for the proof stills only (ColorCorrectionEffect HG_ProofGrade Brightness -0.22, Contrast 0.12, Saturation -0.05; GemGradePost Bloom Intensity 0.06, Threshold 1.8; restored after stop).",
+  "measurements": {
+    "contact_frame": "7",
+    "contact_time_s": 0.23333333333333334,
+    "pick_head_above_sole_studs": 4.8943,
+    "pick_head_ahead_hip_studs": -0.0804,
+    "pick_head_ahead_facing_studs": 0.9705,
+    "stock_rig_model_studs": {
+      "above_sole": 2.99,
+      "aheadT": 1.91,
+      "aheadF": 2.6
+    },
+    "stock_rig_diff_studs": {
+      "above_sole": 1.9043,
+      "aheadT": -1.9904,
+      "aheadF": -1.6295000000000002
+    },
+    "respawn_contact_studs": [
+      3.074,
+      1.8022,
+      2.6153
+    ],
+    "reequip_contact_studs": [
+      5.2173,
+      -0.0318,
+      1.0524
+    ],
+    "shoulder_c0_rz_deg": {
+      "pre": -85.57,
+      "start_f0": 2.506,
+      "raise_f4": 2.506
+    },
+    "seam_distance_studs": 4.2196,
+    "seam_distance_face_studs": 5.0532,
+    "fist_to_handle_studs": [
+      1.3979,
+      1.398,
+      1.3981,
+      1.3979,
+      1.398,
+      1.398
+    ],
+    "head_above_hand_studs": {
+      "pre": "2.2748",
+      "start_f0": "2.0353",
+      "raise_f4": "-0.9275",
+      "contact_f7": "2.5356",
+      "follow_f12": "2.7338",
+      "rest": "2.2505"
+    },
+    "handle_up_angle_deg": {
+      "pre": 44.06,
+      "start_f0": 45.66,
+      "raise_f4": 74.65,
+      "contact_f7": 32.55,
+      "follow_f12": 23.82,
+      "rest": 44.74
+    },
+    "body_facing_dot_seam": {
+      "pre": -0.1662,
+      "start_f0": 0.9617,
+      "contact_f7": 0.9617,
+      "follow_f12": 0.9617,
+      "rest": 0.9617
+    },
+    "camera_aim_facing_dot_seam": 0.9617,
+    "fx_samples": [
+      "[]"
+    ],
+    "hitFlashSeen": 1,
+    "hitFlashActive": 0,
+    "duplicate_clicks_ignored": 5,
+    "duplicate_cooldown_s": [
+      0.9,
+      0.55,
+      0.55,
+      0.9,
+      0.9
+    ],
+    "server_after": [
+      1,
+      "CRACKED",
+      "false"
+    ],
+    "respawn_server_after": [
+      2,
+      "CHIPPED",
+      "false"
+    ],
+    "reequip_server_after": [
+      3,
+      "BROKEN",
+      "true"
+    ],
+    "luminance": [
+      {
+        "file": "f01-pick-start.jpg",
+        "mean": 124,
+        "pct_ge_245": 0.0,
+        "pct_le_15": 14.0
+      },
+      {
+        "file": "f02-pick-raise-f4.jpg",
+        "mean": 124,
+        "pct_ge_245": 0.0,
+        "pct_le_15": 13.3
+      },
+      {
+        "file": "f03-pick-contact-f7.jpg",
+        "mean": 123,
+        "pct_ge_245": 0.0,
+        "pct_le_15": 14.5
+      },
+      {
+        "file": "f04-pick-follow-f12.jpg",
+        "mean": 123,
+        "pct_ge_245": 0.0,
+        "pct_le_15": 14.3
+      },
+      {
+        "file": "f05-pick-rest.jpg",
+        "mean": 122,
+        "pct_ge_245": 0.0,
+        "pct_le_15": 15.0
+      }
+    ]
+  },
+  "checks": [
+    {
+      "check": "no white bloom / exposure fix",
+      "target": "no white HG_HitFlash ball or glow; stills not overexposed (luma mean < 150, 0% >=245)",
+      "measured": "fx ['[]'] in all 10 samples; hitFlashSeen 1, hitFlashActive ['0']; proof camera grade applied (Brightness -0.22, Contrast 0.12, Saturation -0.05; Bloom 0.06, Threshold 1.8); stills mean luma 122-124, 0.0% pixels >=245 (pass 3: 167-170, 24.5-26.1%); no white ball or glow halo in frames",
+      "result": "pass"
+    },
+    {
+      "check": "body facing dot near goal and aim > 0.9",
+      "target": "facing dot near goal, aim > 0.9",
+      "measured": "facingDotSeam 0.9617 at start/contact/follow/rest; pre-swing -0.1662 before first click; camAimDotSeam 0.9617",
+      "result": "pass"
+    },
+    {
+      "check": "pick head near stock-rig model (contact f7)",
+      "target": "2.99 above sole / 1.91 aheadT / 2.60 aheadF (near +/-0.30)",
+      "measured": "4.8943 above sole / -0.0804 aheadT / 0.9705 aheadF; diffs +1.904 / -1.990 / -1.630; shoulderBaseC0 rz 2.506 vs rest -85.570 (rotated ~88 deg); respawn contact 3.0740/1.8022/2.6153 diffs +0.084/-0.108/+0.015 pass; re-equip contact 5.2173/-0.0318/1.0524 diffs +2.227/-1.942/-1.548 fail",
+      "result": "fail"
+    },
+    {
+      "check": "pick head clip row 7 targets (runbook)",
+      "target": "+0.64 +/-0.15 above sole; +2.87 +/-0.15 ahead of hip",
+      "measured": "4.8943 above sole; -0.0804 aheadT (0.9705 aheadF); fails old clip row 7 targets; R6-ACCEPTANCE rows 7 and 10 stay OPEN",
+      "result": "fail"
+    },
+    {
+      "check": "seam distance at contact",
+      "target": "clearly closer than old 5.40, crack appears on seam face",
+      "measured": "4.2196 studs to nearest seam point, 5.0532 to face plane (pass 3: 2.9257/2.9304); seam state INTACT -> CRACKED (stat hit) but pick head does not reach the seam and crack is not readable in frames",
+      "result": "fail"
+    },
+    {
+      "check": "grip",
+      "target": "Right Arm -> Handle; fist-to-handle constant 1.398 in all samples",
+      "measured": "Right Arm -> Handle; [1.3979, 1.398, 1.3981, 1.3979, 1.398, 1.398]; gripOk true",
+      "result": "pass"
+    },
+    {
+      "check": "head up",
+      "target": "pick head above fist in all samples, shaft upright in fist",
+      "measured": "headAboveHand -0.9275 to 2.7338 (2.5356 at contact; raise_f4 -0.9275 negative); handle upAngle 23.8-74.7 deg",
+      "result": "fail"
+    },
+    {
+      "check": "timing and one hit at frame 7",
+      "target": "contact frame 7 at 0.2333 s; one click one hit; MineStr 0->1; INTACT->CRACKED; LastRefusal empty",
+      "measured": "frameNow 7, impactFrame 7, impactAt 0.2333 s, contactFrame 7; server MineStr 0->1, Stage INTACT->CRACKED, LastRefusal empty; 5 [Mining] swing lines; 6 [Swing] click lines start; 3 contact lines",
+      "result": "pass"
+    },
+    {
+      "check": "duplicate click ignored",
+      "target": "duplicate click ignored; one hit per click",
+      "measured": "5 ignored lines total; cooldowns 0.90 / 0.55 / 0.55 / 0.90 / 0.90 s; one hit per accepted click",
+      "result": "pass"
+    },
+    {
+      "check": "shoulder pose at frames 4 / 7 / 12",
+      "target": "pitch +60/-30/-30; roll 0/-40/0; HG_SwingElbow -45 at contact; HG_SwingWrist +10 at contact; HG_SwingRootTwist +30 at contact; cleared at rest",
+      "measured": "raise f4 pitch 60.0 roll 0.0 elbow -45.0 wrist -15.0; contact f7 pitch -30.0 roll -40.0 elbow -45.0 wrist 10.0 rootTwist 30.0 rootPitch 8.0; follow f12 pitch -30.0 roll 0.0 elbow -65.0 wrist 16.0; rest cleared done true",
+      "result": "pass"
+    },
+    {
+      "check": "respawn / re-equip",
+      "target": "respawn and re-equip keep tool, grip and frame 7 hit",
+      "measured": "respawn auto-equipped already|Wood Pickaxe|wood, grip ok, contact frame 7 MineStr 1->2 CHIPPED; unequip unequipped then re-equip equipped|Wood Pickaxe|wood, grip ok, contact frame 7 MineStr 2->3 BROKEN, Spent true; core pops True; seam broke in 3 hits True",
+      "result": "pass"
+    },
+    {
+      "check": "frame readability",
+      "target": "pick head, fist, hip line and seam hit point readable; crack appears on seam face",
+      "measured": "exposure fixed (mean luma 122-124, 0% >=245) but body is a black silhouette and pickaxe is white-on-white: readable only in f02 as a vertical white stick with head at bottom (wrong raise plane); f01/f03/f04/f05 pickaxe mostly hidden/white-on-white; pick head, fist, hip line and seam hit point not readable; crack not visible",
+      "result": "fail"
+    }
+  ],
+  "saw": [
+    "No white hit-flash ball or glow halo in the frames; fx ['[]'] and hitFlashActive 0 in all samples.",
+    "Exposure fix worked numerically: stills luma mean 122-124, 0.0% pixels >=245 (pass 3: 167-170, 24.5-26.1%).",
+    "Body faces the camera aim at swing start: facingDotSeam 0.9617 and camAimDotSeam 0.9617 at start/contact/follow/rest.",
+    "First swing pose is wrong: shoulderBaseC0 captured at swing start has rz 2.506 vs rest -85.570 (rotated ~88 deg), so the arm raises in the wrong plane; contact pick head is 4.8943 above sole, -0.0804 aheadT, 0.9705 aheadF.",
+    "Respawn swing is correct: contact 3.0740 above sole, 1.8022 aheadT, 2.6153 aheadF, headAboveHand 0.8487, upAngle 75.9 deg.",
+    "Re-equip swing is wrong the same way as the first swing (5.2173/-0.0318/1.0524, headAboveHand 2.5771, upAngle 31.2 deg); pass 3 re-equip had the same wrong pose.",
+    "Grip stays 1.398 studs and the pick head stays above the fist in every sample except raise_f4 (-0.9275).",
+    "Contact happened at frame 7, 0.2333 s; one click made one hit: MineStr 0->1, INTACT->CRACKED, LastRefusal empty; duplicate clicks ignored.",
+    "Respawn auto-equipped the pickaxe (MineStr 1->2 CHIPPED); re-equip kept grip and hit at frame 7 (MineStr 2->3 BROKEN, Spent true, core pops, seam broke in 3 hits).",
+    "Frames: body is a black silhouette; pickaxe readable only in f02 as a vertical white stick with head at bottom; f01/f03/f04/f05 pickaxe mostly hidden/white-on-white; scene still has bright white glow areas."
+  ],
+  "did_not_see": [
+    "Old clip row 7 targets (+0.64 above sole, +2.87 ahead of hip); measured 4.8943 / -0.0804.",
+    "Stock-rig near model on the first swing (diffs +1.904 / -1.990 / -1.630); it passes on the respawn swing only.",
+    "A readable view of the pick head, fist, hip line and seam hit point in the frames; crack not visible in stills."
+  ],
+  "result": "fail",
+  "notes": "Hit path, no white bloom, exposure fix (luma mean 122-124, 0.0% >=245), facing, grip 1.398, frame 7 timing, duplicate-click ignore, shoulder pose values and respawn/re-equip hit pass. First-swing pose fails: at swing start `PickaxeSwing.playR6` uses `anchors[character]` captured at equip, and the captured Right Shoulder C0 has rz 2.506 instead of the rest -85.570 (~88 deg rotated), so contact is 4.8943 above sole / -0.0804 aheadT / 0.9705 aheadF (stock-rig diffs +1.904 / -1.990 / -1.630), headAboveHand is -0.9275 at raise_f4 and upAngle is 32.5 deg at contact. The respawn swing (fresh character, clean capture) is correct (3.0740/1.8022/2.6153). Re-equip captured the bad base again and repeats the wrong pose; pass 3 re-equip had the same wrong pose (5.2173/-0.0318), so the equip-time capture is a pre-existing race that hit the first equip in this pass. Old clip row 7 targets fail; seam distance is 4.2196 nearest / 5.0532 face (not clearly closer, crack not readable); frames still not readable (black body, white pickaxe on bright scene); R6-ACCEPTANCE rows 7 and 10 stay OPEN."
+}
