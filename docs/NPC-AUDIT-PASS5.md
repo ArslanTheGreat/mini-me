@@ -19,4 +19,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round02.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - unknown face style falls back to area
+
+- **Fault / gap:** People.build stored any non-empty face text, so an unknown or upper-case style became PersonFace and faceOn silently used round. Fix: FACE_STYLES validates lower-case styles and falls back to the area default.
+- **Test:** `scripts/test/test_npc_pass5_round03.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

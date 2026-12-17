@@ -63,6 +63,8 @@ local AREA_FACE = {
 	town = "round",
 }
 
+local FACE_STYLES = { round = true, narrow = true, bright = true }
+
 local MAX_CLOTHING_ID = 1e15
 
 local function clothingId(value: any): number?
@@ -165,7 +167,12 @@ function People.build(cfg): Model?
 	if not areaName or areaName == "" then
 		areaName = "town"
 	end
-	local faceStyle = if type(cfg.face) == "string" and cfg.face ~= "" then cfg.face else (AREA_FACE[areaName] or "round")
+	local areaFace = AREA_FACE[areaName] or "round"
+	if not FACE_STYLES[areaFace] then
+		areaFace = "round"
+	end
+	local asked = if type(cfg.face) == "string" then string.lower(trimmed(cfg.face) or "") else ""
+	local faceStyle = if FACE_STYLES[asked] then asked else areaFace
 
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = skin
