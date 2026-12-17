@@ -413,7 +413,7 @@ function CardArt.safeRow(g)
 	if type(g) ~= "table" then
 		return g
 	end
-	local fields = { "clothColour", "cloth", "familyColour", "trimColour", "skinColour", "skin", "hairColour", "hair", "eyeColour" }
+	local fields = { "clothColour", "cloth", "familyColour", "trimColour", "skinColour", "skin", "hairColour", "hair", "eyeColour", "trim", "eye" }
 	local needsCopy = false
 	for _, field in ipairs(fields) do
 		if g[field] ~= nil and typeof(g[field]) ~= "Color3" then

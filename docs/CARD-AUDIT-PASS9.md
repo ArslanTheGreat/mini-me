@@ -45,3 +45,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after the pinned maxFit cap and trim, read viewport width with NaN, below 1 and math.huge guards, then clear the party edge cards when viewW is less than CardArt.W + 4 + HudLayout.MARGIN before the pinned short-height clear; height guards, fitSlots, maxFit and the three-card cap stay the same.
 - **Test:** `scripts/test/test_card_pass9_round06.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean viewW guard and narrow clear present after maxFit trim and before the short-height clear. TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - safeRow covers short trim and eye colours
+
+- **Fault / gap:** CardArt.safeRow checked the long colour names and hair, skin and cloth short names, but not the short row fields trim and eye, so a bad short trim or eye colour stayed on the copied row.
+- **Fix:** append trim and eye to the safeRow colour field list while keeping the pinned first fields and copy logic; draw and page still copy the row and nil bad colour values.
+- **Test:** `scripts/test/test_card_pass9_round07.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean fields list with trim and eye present and the pinned copy tokens kept. TEST ONLY, 0 Studio Play frames.
