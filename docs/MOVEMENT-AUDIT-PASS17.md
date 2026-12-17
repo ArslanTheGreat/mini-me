@@ -151,3 +151,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 13 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
 **New problems:** None new; SprintWind direction guards are round 14.
 
+### Round 14 - SprintWind direction, follow and buildHost reject non-finite root and velocity (fix)
+**Roasted:** `SprintWind.movementDirection` read raw velocity and look vectors; an infinite or NaN component made `flat.Magnitude > 0.5` true for infinity and `flat.Unit` non-finite. `follow` built `CFrame.lookAt(root.Position, root.Position + dir)` from a raw root position, and `buildHost` copied `root.CFrame` and set `owner` before checking the position or look vector, so a NaN root built a NaN host CFrame. The pass 17 round 14 test failed first on the old helpers.
+**Fixed:** Edited `projects/hidden-gems-beta/src/client/SprintWind.luau`: velocity and look X/Z are numeric finite (else 0) before the flat checks; `follow` returns on a non-finite root position before `CFrame.lookAt(rp, rp + dir)`; `buildHost` returns false on a non-finite root position or LookVector before setting owner or the host CFrame.
+**Verified:** TEST ONLY. Pass 17 round 14 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
+**New problems:** None new; MoveFeel shoulder pitch guards are round 15.
+

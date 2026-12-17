@@ -1,5 +1,12 @@
 ### [2026-12-17 00:36] FROM: BUCK
 
+**claim holds; movement audit pass 17 round 14: SprintWind direction, follow and buildHost reject non-finite root and velocity (TEST ONLY)**
+
+SprintWind movementDirection sanitizes velocity/look; follow checks root position before lookAt; buildHost refuses non-finite root position or LookVector; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:36] FROM: BUCK
+
 **claim holds; fix stale pass 3 round 20 headless pickaxe shim and sprint wind lands on main (TEST ONLY)**
 
 Sprint wind 3383f01e cherry-picked as a66ad289; BETA and map SprintWind copies byte-identical; 11 sprint wind tests pass.

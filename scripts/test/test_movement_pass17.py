@@ -382,6 +382,38 @@ class MovementPass17Test(unittest.TestCase):
         self.assertIsNone(probe(True, float("nan"), float("nan"), float("nan"), float("nan")))
         self.assertEqual((0.0, -1.0), probe(True, 0, -1, float("nan"), 0))
 
+    # ------------------------------------------------------------------ round 14
+    def test_round14_sprintwind_direction_follow_and_buildhost_reject_nonfinite_root(self) -> None:
+        md = self.section(self.wind_code, "local function movementDirection", "local function follow")
+        self.assertIn("local vx = velocity.X; local vz = velocity.Z; if vx ~= vx or vz ~= vz or math.abs(vx) == math.huge or math.abs(vz) == math.huge then vx, vz = 0, 0 end; local flat = Vector3.new(vx, 0, vz)", md)
+        self.assertIn("local lx = look.X; local lz = look.Z; if lx ~= lx or lz ~= lz or math.abs(lx) == math.huge or math.abs(lz) == math.huge then lx, lz = 0, 0 end; local flatLook = Vector3.new(lx, 0, lz)", md)
+        fl = self.section(self.wind_code, "local function follow", "local function startFollow")
+        self.assertIn("local rp = root.Position; if rp.X ~= rp.X or rp.Y ~= rp.Y or rp.Z ~= rp.Z or math.abs(rp.X) == math.huge or math.abs(rp.Y) == math.huge or math.abs(rp.Z) == math.huge then return end", fl)
+        self.assertIn("host.CFrame = CFrame.lookAt(rp, rp + dir)", fl)
+        bh = self.section(self.wind_code, "local function buildHost", "local function movementDirection")
+        self.assertIn("local rp = root.Position; if rp.X ~= rp.X or rp.Y ~= rp.Y or rp.Z ~= rp.Z or math.abs(rp.X) == math.huge or math.abs(rp.Y) == math.huge or math.abs(rp.Z) == math.huge then return false end", bh)
+        self.assertIn("local rl = root.CFrame.LookVector; if rl.X ~= rl.X or rl.Y ~= rl.Y or rl.Z ~= rl.Z or math.abs(rl.X) == math.huge or math.abs(rl.Y) == math.huge or math.abs(rl.Z) == math.huge then return false end", bh)
+
+        def direction(vx, vz, lx, lz):
+            def ok(v):
+                return isinstance(v, (int, float)) and v == v and abs(v) != math.inf
+            if not ok(vx) or not ok(vz):
+                vx, vz = 0.0, 0.0
+            mag = (vx * vx + vz * vz) ** 0.5
+            if mag > 0.5:
+                return (vx / mag, vz / mag)
+            if not ok(lx) or not ok(lz):
+                lx, lz = 0.0, 0.0
+            lmag = (lx * lx + lz * lz) ** 0.5
+            if lmag > 0.001:
+                return (lx / lmag, lz / lmag)
+            return (0.0, -1.0)
+
+        self.assertEqual((0.0, -1.0), direction(math.inf, 0, 0, -1))
+        self.assertEqual((0.0, -1.0), direction(float("nan"), float("nan"), 0, -1))
+        self.assertEqual((0.0, -1.0), direction(0, float("nan"), 0, -1))
+        self.assertEqual((0.0, -1.0), direction(0, 0, float("nan"), float("nan")))
+
 
 if __name__ == "__main__":
     unittest.main()

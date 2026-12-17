@@ -134,6 +134,8 @@ local function buildHost(character)
 	if not (character and root) then
 		return false
 	end
+	local rp = root.Position; if rp.X ~= rp.X or rp.Y ~= rp.Y or rp.Z ~= rp.Z or math.abs(rp.X) == math.huge or math.abs(rp.Y) == math.huge or math.abs(rp.Z) == math.huge then return false end
+	local rl = root.CFrame.LookVector; if rl.X ~= rl.X or rl.Y ~= rl.Y or rl.Z ~= rl.Z or math.abs(rl.X) == math.huge or math.abs(rl.Y) == math.huge or math.abs(rl.Z) == math.huge then return false end
 	owner = character
 	host = Instance.new("Part")
 	host.Name = "HG_SprintWind"
@@ -222,12 +224,12 @@ end
 -- If the character is not moving yet, fall back to the character's own flat facing.
 local function movementDirection(root)
 	local velocity = root.AssemblyLinearVelocity
-	local flat = Vector3.new(velocity.X, 0, velocity.Z)
+	local vx = velocity.X; local vz = velocity.Z; if vx ~= vx or vz ~= vz or math.abs(vx) == math.huge or math.abs(vz) == math.huge then vx, vz = 0, 0 end; local flat = Vector3.new(vx, 0, vz)
 	if flat.Magnitude > 0.5 then
 		return flat.Unit
 	end
 	local look = root.CFrame.LookVector
-	local flatLook = Vector3.new(look.X, 0, look.Z)
+	local lx = look.X; local lz = look.Z; if lx ~= lx or lz ~= lz or math.abs(lx) == math.huge or math.abs(lz) == math.huge then lx, lz = 0, 0 end; local flatLook = Vector3.new(lx, 0, lz)
 	if flatLook.Magnitude > 0.001 then
 		return flatLook.Unit
 	end
@@ -238,8 +240,9 @@ local function follow()
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if host and host.Parent == character and root then
+		local rp = root.Position; if rp.X ~= rp.X or rp.Y ~= rp.Y or rp.Z ~= rp.Z or math.abs(rp.X) == math.huge or math.abs(rp.Y) == math.huge or math.abs(rp.Z) == math.huge then return end
 		local dir = movementDirection(root)
-		host.CFrame = CFrame.lookAt(root.Position, root.Position + dir)
+		host.CFrame = CFrame.lookAt(rp, rp + dir)
 	end
 end
 
