@@ -1,3 +1,12 @@
+## Update 2026-12-17 13:41 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4043 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:41 Central (Thursday) (BUCK) - world audit pass 2 round 17 (TEST ONLY)
+
+- **Round 17:** SeamFloor BETA now shares the map copy's FloorY/finiteNumber, floorParams RespectCanCollide, existing-floor skip, top-flush geometry and started guard while map keeps `HG_Beta_PlaceInfo` (`server/SeamFloor.luau`); test_world_pass2_round17 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:40 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4040 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

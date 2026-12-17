@@ -7,6 +7,16 @@ test_card_pass3_round15 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:41] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 4043 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4043; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:41] FROM: BUCK
+
+**claim holds; world pass 2 round 17: Seam floor uses started guard, FloorY and flush top in BETA (TEST ONLY)**
+
+Ported the shared map SeamFloor logic to BETA: floorParams RespectCanCollide, finiteNumber FloorY, floorTop from attr/existing/seam Y, skip when real floor is within 1 stud, top-flush slab/trim, params rays and started guard; HG_Beta_PlaceInfo guard stays map-only. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 **claim holds; card pass 3 round 14: rarity shine notch polish (TEST ONLY)**
 
 CardArt adds a 1 x 4 rank-colour Rarity notch at 0.55 transparency meeting the sheen; static, one Rarity shine kept.
