@@ -89,3 +89,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** start a climb on a wall with a valid top: mantle lift and forward stay on the wall top as before; set climbTop or climbDistance to math.huge or NaN with a probe: the mantle lift and forward stay finite and capped, the body does not launch; call Parkour.clear with a string: returns false with no error.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 12 - MoveClip pose and upgradePose guard a non-table direction argument (fix)
+**Roasted:** MoveClip.pose and MoveClip.upgradePose read dir.hip, dir.shoulder, dir.lean and dir.settleScale after a truthy check only; when a caller passed a string, number or boolean direction the indexing raised and stopped the pose frame.
+**Fixed:** Both functions now end their p guard with if type(dir) ~= table then dir = nil end before reading any direction field, so a non-table direction uses the row defaults; the existing per-field finite guards stay.
+**Verified:** TEST ONLY. Round 12 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk, turn, slide or vault while a probe calls MoveClip.pose or MoveClip.upgradePose with dir = bad: the pose returns its default row CFrame tables with no error; normal table direction values are unchanged.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

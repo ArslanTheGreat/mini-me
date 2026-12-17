@@ -195,6 +195,7 @@ function MoveClip.pose(name: string, p: number, dir)
 		return nil
 	end
 	p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end
+	if type(dir) ~= "table" then dir = nil end
 	local tau = math.pi * 2
 	local c = math.cos(tau * p)
 	-- PASS 236: THE AXIS IS Z, NOT X. Read off the live rig: Left Hip and Left Shoulder both carry C0rot 0/-90/0
@@ -246,6 +247,7 @@ function MoveClip.upgradePose(name: string, p: number, dir)
 		return nil
 	end
 	p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end
+	if type(dir) ~= "table" then dir = nil end
 	local tau = math.pi * 2
 	local u = MoveClip.warpPhase(p)
 	local swing = MoveClip.swingAt(p)

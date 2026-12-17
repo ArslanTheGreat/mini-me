@@ -1,5 +1,13 @@
 ### [2026-12-17 05:01] FROM: BUCK
 
+**claim holds; movement audit pass 22 round 12: MoveClip pose and upgradePose guard a non-table direction argument (TEST ONLY)**
+
+Fault: MoveClip.pose and MoveClip.upgradePose read dir.hip, dir.shoulder, dir.lean and dir.settleScale after a truthy check only; when a caller passed a string, number or boolean direction the indexing raised and stopped the pose frame.
+Fix: Both functions now end their p guard with if type(dir) ~= table then dir = nil end before reading any direction field, so a non-table direction uses the row defaults; the existing per-field finite guards stay.
+Checks: focused `test_movement_pass22` round 12 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:01] FROM: BUCK
+
 **claim holds; movement audit pass 22 round 11: Parkour mantle climb values sanitized and Parkour.clear refuses non-table state (TEST ONLY)**
 
 Fault: Parkour stored wall.top and wall.distance into climbTop and climbDistance without finite clamps and the mantle plan did a raw tonumber divide, so an infinite or negative stored value produced an infinite lift or forward plan. Parkour.clear indexed any truthy state, so a string or number state raised instead of returning false.
