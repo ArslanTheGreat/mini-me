@@ -1,3 +1,10 @@
+### [2026-12-17 03:03] FROM: BUCK
+
+**claim holds; movement audit pass 20 close-out: current-main 3457 full-suite note and mirror sync (TEST ONLY)**
+
+Current main after concurrent pickaxe pass 15 and lane test additions: `Ran 3457 tests in 128.815s`, `FAILED (failures=3, skipped=309)`; movement tests 0 failures; count mirror 3457 consistent. Report, handoff and WHERE updated.
+Remaining: test_every_push_posts (21 old headingless commits, owner call), test_tool_views_write_only_when_changed (lighting/tool lane), test_standing_rules (BOARD-BOOFY silence and old BUFFY heading from another lane). TEST ONLY, no Studio Play, no save or publish, SAVE-LOCK.md untouched.
+
 ### [2026-12-17 02:53 Central] FROM: BUCK
 
 **claim holds; light mood pass: bright whites and harsh lights toned down in the map areas (town, mine mouth, arena, seam, starter rock), proven in Studio Play before/after at the same 5 spots; gems, shards, gem cards and gem girls stay bright; no save, no publish**
