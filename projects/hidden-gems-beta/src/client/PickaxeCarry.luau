@@ -26,6 +26,8 @@ PickaxeCarry.RETURN_HOLD_SECONDS = 0.04
 PickaxeCarry.RETURN_HOLD_STAGE = { 0.04, 0.03, 0.055 }
 PickaxeCarry.RETURN_BLEND_STAGE = { 1.0, 0.92, 1.12 }
 PickaxeCarry.WEIGHT_SNAP = 0.12
+PickaxeCarry.STAGE_LEAN = { 0, -0.012, 0.012 }
+PickaxeCarry.LEAN_BLEND = 0.09
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
@@ -138,6 +140,7 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryFlip", nil)
 			character:SetAttribute("HG_PickCarryLandBoost", nil)
 			character:SetAttribute("HG_PickCarryBackStart", nil)
+			character:SetAttribute("HG_PickCarryLean", nil)
 
 		end)
 	end
@@ -297,6 +300,19 @@ function PickaxeCarry.swingDropFor(stage): number
 		value = 0
 	end
 	return math.clamp(value, 0, 0.05)
+end
+
+function PickaxeCarry.swingLeanFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.STAGE_LEAN[n]
+	if not isFiniteNumber(value) then
+		value = 0
+	end
+	return math.clamp(value, -0.03, 0.03)
 end
 
 function PickaxeCarry.easeWeight(weight): number
@@ -772,6 +788,8 @@ local function feelPose(st, clock, weight)
 		strafeFlipSway = 0.022
 	end
 	side = side + strafeFlip * (if strafe >= 0 then 1 else -1) * strafeFlipSway * carryWeight
+	local swingLean = if isFiniteNumber(st.swingLean) then math.clamp(st.swingLean, -0.03, 0.03) else 0
+	side = side + swingLean * carryWeight
 	local pivot = if isFiniteNumber(st.pivot) then math.clamp(st.pivot, 0, 1) else 0
 	local pivotDip = tonumber(PickaxeCarry.PIVOT_DIP) or 0.025
 	if not isFiniteNumber(pivotDip) then
@@ -801,7 +819,7 @@ local function feelPose(st, clock, weight)
 	dip = dip + shift * shiftDip * carryWeight
 	local swingDrop = if isFiniteNumber(st.drop) then math.clamp(st.drop, 0, 0.05) else 0
 	lift = lift - swingDrop * carryWeight
-	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart }
+	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart, lean = swingLean }
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
@@ -929,6 +947,12 @@ function PickaxeCarry.step(dt)
 		dropBlend = 0.10
 	end
 	st.drop = smoothValue(st.drop, dropTarget, step, dropBlend)
+	local leanTarget = if target == 0 then PickaxeCarry.swingLeanFor(rawStage) else 0
+	local leanBlend = tonumber(PickaxeCarry.LEAN_BLEND) or 0.09
+	if not isFiniteNumber(leanBlend) or leanBlend <= 0 then
+		leanBlend = 0.09
+	end
+	st.swingLean = smoothValue(st.swingLean, leanTarget, stepClamped, leanBlend)
 	local doneFlag = character:GetAttribute("HG_SwingDone") == true
 	if target == 1 and doneFlag then
 		if type(st.returnHold) ~= "number" or st.returnHold ~= st.returnHold or math.abs(st.returnHold) == math.huge then
@@ -1010,6 +1034,7 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryFlip", math.floor((feel and feel.flip or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryLandBoost", math.floor((feel and feel.landBoost or 1) * 100) / 100)
 	character:SetAttribute("HG_PickCarryBackStart", math.floor((feel and feel.backStart or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarryLean", math.floor((feel and feel.lean or 0) * 100) / 100)
 	local stageShown = tonumber(rawStage) or 1
 	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
 		stageShown = 1
@@ -1123,6 +1148,7 @@ function PickaxeCarry.attach(tool, character)
 		landBoost = 1,
 		backStart = 0,
 		lastBack = nil,
+		swingLean = 0,
 		lastWalkTarget = nil,
 		lastRunTarget = nil,
 		returnHold = 0,
