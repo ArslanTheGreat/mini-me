@@ -90,4 +90,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round11.py` failed first, then passed; pass 2 rounds 8 and 9 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - tap page title bevel gradient
+
+- **Fault / gap:** the tap page title bar was a flat dark strip while the card face title carried a subtle bevel.
+- **Fix:** added a static `UIGradient` named `Page title bevel` on `Page title bar`, neutral `Color3.fromRGB(58, 50, 44)` to `Color3.fromRGB(38, 33, 29)`, rotation 90, no tween. Title highlight, name, no TextScaled rule and the single card-face `Title bevel` stay.
+- **Test:** `scripts/test/test_card_pass3_round12.py` failed first, then passed; pass 1 round 12 and pass 2 round 9 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

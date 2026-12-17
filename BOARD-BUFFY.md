@@ -1,3 +1,10 @@
+### [2026-12-17 13:39] FROM: BUCK
+
+**claim holds; card pass 3 round 12: tap page title bevel gradient (TEST ONLY)**
+
+CardArt adds a static neutral Page title bevel UIGradient to Page title bar; no tween, title highlight and name kept.
+test_card_pass3_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:38] FROM: BUCK
 
 **claim holds; card pass 3 round 11: tap page rounded bond bar caps (TEST ONLY)**

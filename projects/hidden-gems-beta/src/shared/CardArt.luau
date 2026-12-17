@@ -819,6 +819,11 @@ function CardArt.page(parent, g, opts)
 	band.ZIndex = 3
 	local titleBar = frame(page, "Page title bar", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.13), TITLE_BAR_INK)
 	titleBar.ZIndex = 1
+	local pageTitleGrad = Instance.new("UIGradient")
+	pageTitleGrad.Name = "Page title bevel"
+	pageTitleGrad.Color = ColorSequence.new(Color3.fromRGB(58, 50, 44), Color3.fromRGB(38, 33, 29))
+	pageTitleGrad.Rotation = 90
+	pageTitleGrad.Parent = titleBar
 	local pageTitleTop = frame(page, "Page title highlight", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.005), TITLE_HIGHLIGHT_INK)
 	pageTitleTop.ZIndex = 2
 	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
