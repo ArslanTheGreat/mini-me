@@ -102,11 +102,27 @@ local function inOwnFX(part: Instance): boolean
 	return fx ~= nil and part:IsDescendantOf(fx)
 end
 
+local function underHumanoidRig(part: Instance): boolean
+	local p = part.Parent
+	while p and p ~= workspace do
+		if p:IsA("Model") and p:FindFirstChildOfClass("Humanoid") then
+			return true
+		end
+		p = p.Parent
+	end
+	return false
+end
+
 local function addPart(d)
 	if not d:IsA("BasePart") then
 		return
 	end
 	if inOwnFX(d) then
+		return
+	end
+	-- HL round 1 fix: a tool or accessory welded to a rig (BETA_Pick has a part named "Head") must
+	-- never be treated as a townsperson head: writing its CFrame pins the rig to one spot.
+	if underHumanoidRig(d) then
 		return
 	end
 	local n = string.lower(d.Name)
@@ -120,7 +136,7 @@ local function addPart(d)
 	elseif (string.find(n, "flame") or string.find(n, "brazier") or string.find(n, "cage lamp")) and want("fire", d.Position) then
 		add(d, "fire", 1)
 		note(d.Position)
-	elseif (d.Name == "Head" or d.Name == "Head ") and d.Parent and d.Parent:IsA("Model")
+	elseif (d.Name == "Head" or d.Name == "Head ") and d.Parent and d.Parent:IsA("Model") and d.Anchored
 		-- Humanoid rigs own their parts. Writing Head.CFrame on a player or NPC rig pins the Head
 		-- to the CFrame saved at collect time and drags the whole character back to spawn.
 		and not d.Parent:FindFirstChildOfClass("Humanoid")

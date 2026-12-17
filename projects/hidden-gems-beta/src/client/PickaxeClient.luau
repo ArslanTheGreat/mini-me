@@ -96,7 +96,7 @@ local KNOWN = { pickaxe = true, sack = true, lantern = true, spyglass = true, sh
 local function sweep(char)
 	local removed = 0
 	for _, child in ipairs(char:GetChildren()) do
-		if child:IsA("Model") and child.Name == "Pickaxe welded" then
+		if child:IsA("Model") and (child.Name == "Pickaxe welded" or child.Name == "BETA_Pick") then
 			removed += 1
 			child:Destroy()
 		end
@@ -172,7 +172,9 @@ local function refresh()
 			tools += 1
 		end
 	end
-	notice.Visible = tool == nil and tierNow() > 0 and os.clock() >= noticeMutedUntil
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	local inBag = backpack ~= nil and pickaxeIn(backpack) ~= nil
+	notice.Visible = tool == nil and not inBag and tierNow() > 0 and os.clock() >= noticeMutedUntil
 	if tool then
 		bindTool(tool)
 		if not fitDone[tool] and not pendingFit[tool] then
@@ -233,6 +235,7 @@ player.CharacterAdded:Connect(function(char)
 	end
 	watch(char)
 	task.delay(0.5, refresh)
+	task.delay(1.2, refresh)
 end)
 player.CharacterRemoving:Connect(function()
 	notice.Visible = false
