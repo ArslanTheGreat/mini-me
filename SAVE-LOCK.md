@@ -3,10 +3,13 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 14:55 UTC
-RELEASED BY: PARTNER (Buffy) 2026-12-17 17:31 UTC
+SINCE: 2026-12-17 17:37 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Lock from PARTNER (Buffy), 2026-12-17 17:37 UTC
+Lock taken for map audit round 11 (look and beauty) on Lost Meridian place 86033568702773 only: reload saved v115 and confirm the round 10 content; take real in-zone screenshots of the spawn terrace with the new Outfitters stall, the Vault, the Deep Hall and the Sunken Shrine Dais with the character inside each zone so that zone lighting applies; judge each shot for brightness, glow and colour with numbers and pass or fail; fix what reads too dark or flat and clear visual faults while keeping the Vault altar look (mean 65.2, no wash out); look at the new Dais stairs and bridge parts, the new stall and the two talk-prompt girls in Play and fix any finish or placement fault; give the best shot per zone; save once with save_place, release the lock, post round 11 at the top of BOARD-BOOFY.md and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-17 17:31 UTC
 Saved Lost Meridian place 86033568702773 as v115 with save_place (not published; from v112, Team Create added intermediate versions and the save ACK was lost when the Studio connection dropped during the save; a second save_place call answered "The place has no unsaved changes" and the Edit session reads PlaceVersion 115). Round 10 of 20 is in: pick_up use equips the owned pick (Wood Pickaxe in hand; bought Stone Pickaxe in hand); DW_Shards follows every wallet change and a spend lowers it (274 -> 24 on a real buy, DeepWell label 24 SHARDS) and the Deep Well copy moves with it (DeepWell.spendSync); 320 px cards page is clear of HUD chips, Rush banner and touch controls (DisplayOrder 80, TouchGui off), the 7 filters show in two rows, bag rows are one column and the Outfitters sheet fits both card rows with no scroll; Lost Meridian has its own Outfitters stall on the spawn terrace (prompt Shop, real mouse tap on BUY spent 70 -> 60) and NpcTalk starts in the map place (Mica Vale, Pippa Posy); Sunken Shrine Dais gets 2 bridging steps and north/south 6-step stairs (1-stud risers, 1.6-stud treads) and real walking reaches the Dais at root y -216. Lock is free.
