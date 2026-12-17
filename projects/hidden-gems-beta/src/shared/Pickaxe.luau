@@ -199,6 +199,12 @@ function Pickaxe.grip(tool, character)
 	if not hand or not handle or not handle:IsA("BasePart") then
 		return nil
 	end
+	-- Pass 22 round 1: a non-finite Handle Size must not write a NaN C0/C1 or joint.
+	local size = handle.Size
+	local longest = math.max(size.X, size.Y, size.Z)
+	if longest ~= longest or math.abs(longest) == math.huge or longest <= 0 then
+		return nil
+	end
 	-- the engine makes a `RightGrip` weld on equip, and it can arrive a frame after Tool.Equipped fires. So every
 	-- weld called RightGrip on the hand, the handle or the tool goes, and the caller grips again a moment later.
 	local dropped = 0
