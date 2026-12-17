@@ -1133,6 +1133,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 6 round 18: ToolOwn.equip refuses overlapping Equip calls for one player — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-18/`; test `scripts/test/test_pickaxe_pass6_round18.py`.
 - Pass 6 round 17: PickaxeJuiceClient.ensurePool rebuilds when a pooled part is missing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-17/`; test `scripts/test/test_pickaxe_pass6_round17.py`.
 - Pass 6 round 16: PickaxeJuiceClient.onImpact ignores a late Impact with no pickaxe bound — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-16/`; test `scripts/test/test_pickaxe_pass6_round16.py`.
 - Pass 6 round 15: PhysicalMining.ensurePool rebuilds when a pooled slot part is missing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-15/`; test `scripts/test/test_pickaxe_pass6_round15.py`.

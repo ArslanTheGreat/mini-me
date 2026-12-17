@@ -146,6 +146,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 6 round 18** - ToolOwn.equip refuses overlapping Equip calls for one player. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round18.py`. Proof: `captures/pickaxe-audit-pass6/round-18/`.
+
 - **Pass 6 round 17** - PickaxeJuiceClient.ensurePool rebuilds when a pooled part is missing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round17.py`. Proof: `captures/pickaxe-audit-pass6/round-17/`.
 
 - **Pass 6 round 16** - PickaxeJuiceClient.onImpact ignores a late Impact with no pickaxe bound. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round16.py`. Proof: `captures/pickaxe-audit-pass6/round-16/`.

@@ -361,38 +361,53 @@ end
 
 -- Pass 128: the tool row asks the server to put a tool in the hand. A client-side EquipTool call is dropped
 -- when the row holds an instance the owner has already replaced, so the owner of the tools does the equipping.
+local equipBusy = {}
+
 function ToolOwn.equip(player, id): string
-	local char = player.Character
-	local humanoid = char and char:FindFirstChildOfClass("Humanoid")
-	if not humanoid then
-		return "no humanoid"
+	-- Pass 6 round 18: a hostile client cannot overlap two Equip calls on one player.
+	if equipBusy[player] then
+		return "equip busy"
 	end
-	-- Pass 5 round 1: a dead body cannot hold or equip a tool.
-	if type(humanoid.Health) == "number" and humanoid.Health <= 0 then
-		return "dead humanoid"
+	equipBusy[player] = true
+	local ok, result = pcall(function()
+		local char = player.Character
+		local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+		if not humanoid then
+			return "no humanoid"
+		end
+		-- Pass 5 round 1: a dead body cannot hold or equip a tool.
+		if type(humanoid.Health) == "number" and humanoid.Health <= 0 then
+			return "dead humanoid"
+		end
+		local tool = findOne(player, id)
+		if tool and id == "pickaxe" and not pickaxeCurrent(player, id, tool) then
+			-- BETA_Pick changed or the borrowed template changed: rebuild before putting it in hand
+			tool = nil
+		end
+		if not tool then
+			ToolOwn.sync(player)
+			tool = findOne(player, id)
+		end
+		if not tool then
+			print(string.format("[ToolOwn] %s equip %s -> no tool", player.Name, tostring(id)))
+			return "no tool " .. tostring(id)
+		end
+		if tool.Parent ~= char then
+			humanoid:UnequipTools()
+			humanoid:EquipTool(tool)
+		end
+		task.wait(0.05)
+		local hand = ToolOwn.equipped(player, id)
+		local line = if hand then ("in hand " .. hand.Name) else "not in the hand"
+		print(string.format("[ToolOwn] %s equip %s -> %s", player.Name, tostring(id), line))
+		return line
+	end)
+	equipBusy[player] = nil
+	if not ok then
+		print(string.format("[ToolOwn] %s equip %s failed: %s", player.Name, tostring(id), tostring(result)))
+		return "equip failed"
 	end
-	local tool = findOne(player, id)
-	if tool and id == "pickaxe" and not pickaxeCurrent(player, id, tool) then
-		-- BETA_Pick changed or the borrowed template changed: rebuild before putting it in hand
-		tool = nil
-	end
-	if not tool then
-		ToolOwn.sync(player)
-		tool = findOne(player, id)
-	end
-	if not tool then
-		print(string.format("[ToolOwn] %s equip %s -> no tool", player.Name, tostring(id)))
-		return "no tool " .. tostring(id)
-	end
-	if tool.Parent ~= char then
-		humanoid:UnequipTools()
-		humanoid:EquipTool(tool)
-	end
-	task.wait(0.05)
-	local hand = ToolOwn.equipped(player, id)
-	local line = if hand then ("in hand " .. hand.Name) else "not in the hand"
-	print(string.format("[ToolOwn] %s equip %s -> %s", player.Name, tostring(id), line))
-	return line
+	return result
 end
 
 local started = false
@@ -477,6 +492,9 @@ function ToolOwn.start()
 		hook(player)
 	end
 	Players.PlayerAdded:Connect(hook)
+	Players.PlayerRemoving:Connect(function(leaving)
+		equipBusy[leaving] = nil
+	end)
 
 	print("[ToolOwn] ready: " .. table.concat(Tools.IDS, ", ") .. ", equip remote up")
 	return "ToolOwn ready"
