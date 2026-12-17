@@ -222,3 +222,24 @@ restored v794 baseline. Research is in `docs/CARD-LOOK-RESEARCH.md` (fresh sourc
 
 The proof for pass 1 is `docs/CARD-AUDIT-PASS1.md` with synthetic SVG mockups in
 `captures/card-audit-pass1/`; it is TEST ONLY, 0 Studio Play frames.
+
+## 14. Changes in pass 232 - floating cards pass 2 polish (TEST ONLY)
+
+Pass 2 keeps every pass 1 rect, 96 x 140 face, one 8 px frame shape, one `TextScaled = true` in
+the page `text()` helper, and the neutral stone rules. It adds quiet card polish:
+
+| property | value |
+|---|---|
+| text-box divider | `TEXT_RULE` 76 x 1 at 10, 120 in `FRAME_INK`, between ability (ends 120) and stat (starts 121) |
+| title bar depth | `TITLE_HIGHLIGHT` 84 x 1 at 6, 6 in neutral `#4E463E`; static `Title bevel` `UIGradient` on the title bar (`#3A322C` to `#26211D`, rotation 90) |
+| frame foot / art | `FRAME_FOOT` 84 x 1 at 6, 135 in `FRAME_INK`; `ART_INSET` 80 x 46 at 2, 2 with 1 px `FRAME_RIM` hairline; static `Art depth` gradient `clothOf(g)` to `INK`; `ART_FLOOR` 84 x 2 at 6, 88 at 0.35 transparency |
+| rarity strip | `RANK_BADGE` 14 x 14 at 72, 91, 12 px `BuilderSansBold` rank letter (`C` / `B` / `A` / `S` / `SS`); `SHINE_TIP` 20 x 1 at 70, 104 at 0.55 transparency; `RARITY_EDGE` 84 x 1 at 6, 104 in `FRAME_INK`; static `Rarity bevel` gradient (`#201C19` to `#141210`, rotation 0) |
+| token | `TOKEN_PLATE` 14 x 14 at 78, 38, `TITLE_BAR_INK`, radius 1.0, 1 px `FRAME_RIM` border, ZIndex 3 under the 10 x 10 token |
+| text inks | name `PAPER #FCF8EE` (252, 248, 238), stat `LINE_INK #E0D9CE` (224, 217, 206); name stroke `TITLE_BAR_INK` at 0.6 transparency; rank colours unchanged |
+| small-screen stat | `statText(level, bondPercent)` measures `LV n - BOND p%` with `TextService:GetTextSize` (pcall) against `STAT.w` (76); short fallback `LV n - p%` (fits 100%) |
+| tap page | level / bond guards, `Bond track` 0.82 x 0.022 at 0.09, 0.86 `RARITY_BAR_INK`, `Bond fill` clamped raw bond in rank colour, `Bond line` `LV n - BOND p%` at 0.09, 0.888 in `BuilderSansBold` `PAPER`; heritage at 0.09, 0.94 size 0.82 x 0.05; 1 px rank-colour `Ability pill edge`; `Page title highlight` at 0.06, 0.04 size 0.88 x 0.005; 1 px `FRAME_RIM` `Page stat strip edge` |
+| grid guard | `CardArt.columns(width, gap)` keeps pinned `tonumber(gap) or 6`, then NaN / infinite / negative gap falls back to 6; `math.huge` width returns 2 |
+| finish | all polish is static: no tween, no animated finish, no gold / purple frame / rainbow / halo / glow; `captures/card-audit-pass2/` synthetic proof optional, no Play frames |
+
+The proof for pass 2 is `docs/CARD-AUDIT-PASS2.md`; it is TEST ONLY, 0 Studio Play frames, with the
+Studio Play checklist still owed on TahaLaptop.
