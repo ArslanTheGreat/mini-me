@@ -1,3 +1,9 @@
+### [2026-12-17 13:55] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 13: impact frame and bar hold scale by stage (TEST ONLY)**
+
+impactFrameFlash reads swingFeel(stage).frameHold and scales both the frame hold and the accent bar hold; left clears quicker, right holds longer. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:54] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 12: slash stage core heat uses a valid stage row (TEST ONLY)**

@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:55 Central (Thursday) - pickaxe feel pass 3 round 13 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 13 (TEST ONLY): impact frame and bar hold scale by stage; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:54 Central (Thursday) - pickaxe feel pass 3 round 12 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 12 (TEST ONLY): slash stage core heat uses a valid stage row; focused test OK; 0 Studio Play frames.

@@ -76,3 +76,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round12.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 13 — impact frame and bar hold scale by stage
+- Fault: the impact frame and accent bar stayed on one fixed hold for all three swings, so the impact did not grow with the third hit or snap off quicker on the left.
+- Fix: impactFrameFlash reads swingFeel(stage).frameHold and scales both the frame hold and the accent bar hold; left clears quicker, right holds longer.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round13.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
