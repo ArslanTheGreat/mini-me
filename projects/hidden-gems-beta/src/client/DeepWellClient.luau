@@ -401,6 +401,9 @@ local function applyState(s)
 	state = s
 	costLabel.Text = "COST 50 PER PULL"
 	local dust = s.dust or 0
+	if type(dust) ~= "number" or dust ~= dust or dust == math.huge or dust == -math.huge then
+		dust = 0
+	end
 	shownDust = dust
 	dustLabel.Text = string.format("%d SHARDS", dust)
 	dustChip.Visible = (math.floor(dust) > 0)

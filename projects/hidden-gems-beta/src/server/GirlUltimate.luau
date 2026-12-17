@@ -355,7 +355,6 @@ function GirlUltimate.start()
 	if GirlUltimate._started then
 		return GirlUltimate
 	end
-	GirlUltimate._started = true
 	local remote = ReplicatedStorage:FindFirstChild(GirlUltimate.REMOTE)
 	if not remote then
 		remote = Instance.new("RemoteEvent")
@@ -396,6 +395,11 @@ function GirlUltimate.start()
 			return
 		end
 		watching[model] = true
+		model.AncestryChanged:Connect(function(_, parent)
+			if not parent then
+				watching[model] = nil
+			end
+		end)
 		model:GetAttributeChangedSignal(attribute):Connect(function()
 			local value = model:GetAttribute(attribute)
 			if not isEvent(value) then
@@ -449,6 +453,7 @@ function GirlUltimate.start()
 	workspace:SetAttribute("HG_UltContract", string.format("cut %d, fight %d, cap %d, cooldown %d s, cinematic %.1f s",
 		Ultimate.CHARGE.cut, Ultimate.CHARGE.fight, Ultimate.CHARGE.cap, Ultimate.COOLDOWN, Ultimate.CINEMATIC))
 	print("[Ultimate] contract live: " .. tostring(workspace:GetAttribute("HG_UltContract")))
+	GirlUltimate._started = true
 	return GirlUltimate
 end
 

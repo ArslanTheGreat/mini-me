@@ -38,14 +38,20 @@ NpcTalk.LINES = {
 
 NpcTalk.DEFAULT = { "Morning.", "Mind the seams on the way down." }
 
+-- The order a name is matched in, so a name that holds two role words always picks the same one.
+local ROLE_ORDER = { "smith", "shopkeeper", "queue", "well_keeper", "sweeper", "sitter", "walker", "miner", "fighter" }
+
 -- The lines for a person. Every line is cut at MAX_LINE and there are never more than MAX_LINES.
 function NpcTalk.linesFor(name: string): { string }
 	local lower = string.lower(name)
 	local chosen = NpcTalk.DEFAULT
-	for role, lines in pairs(NpcTalk.LINES) do
+	for _, role in ipairs(ROLE_ORDER) do
 		if string.find(lower, role, 1, true) then
-			chosen = lines
-			break
+			local lines = NpcTalk.LINES[role]
+			if lines then
+				chosen = lines
+				break
+			end
 		end
 	end
 	local out = {}

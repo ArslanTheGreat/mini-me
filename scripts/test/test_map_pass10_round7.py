@@ -22,7 +22,9 @@ class MapPass10Round7(unittest.TestCase):
         self.assertIn("return", self.head)
         self.assertIn("started = true", self.head)
         self.assertLess(self.head.index("if started then"), self.head.index("started = true"))
-        self.assertLess(self.head.index("started = true"), self.head.index("if cavern and cavern.TIERS then"))
+        self.assertLess(self.head.index("if cavern and cavern.TIERS then"), self.head.index("started = true"))
+        self.assertLess(self.head.index("if not cavernTiers then"), self.head.index("started = true"))
+        self.assertLess(self.head.index("started = true"), self.start.index("Players.PlayerRemoving:Connect"))
         self.assertEqual(1, self.raw.count('control.Name = "RushControl"'))
 
     def test_second_start_is_a_no_op(self) -> None:

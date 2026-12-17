@@ -242,12 +242,12 @@ function Dresser.start()
 	if started then
 		return
 	end
-	started = true
 	local folder = workspace:FindFirstChild("TownFolk")
 	if not folder then
 		print("[Folk] no TownFolk folder, nothing dressed")
 		return
 	end
+	started = true
 	props = {}
 	local dressed = 0
 	for _, entry in ipairs(DRESS) do

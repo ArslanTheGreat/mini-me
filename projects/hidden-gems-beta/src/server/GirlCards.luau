@@ -143,7 +143,11 @@ function Cards.addBond(player: Player, girlId: string, amount, source: string)
 	end
 	local bar = g.bondMax or BOND_MAX
 	local before = s.bond[girlId] or 0
-	local after = math.clamp(before + (tonumber(amount) or 0), 0, bar)
+	local delta = tonumber(amount) or 0
+	if delta ~= delta or delta == math.huge or delta == -math.huge then
+		delta = 0
+	end
+	local after = math.clamp(before + delta, 0, bar)
 	s.bond[girlId] = after
 	print(string.format("[Cards] bond %s %d -> %d of %d src=%s player=%s",
 		g.name, before, after, bar, tostring(source), player.Name))
@@ -403,7 +407,7 @@ end
 function Cards.start()
 	-- Pass 127: a second start must not pull the remotes out from under a client that is already waiting.
 	local folder = ReplicatedStorage:FindFirstChild("GirlCardRemotes")
-	if folder and folder:FindFirstChild("State") and folder:FindFirstChild("SetParty") and folder:FindFirstChild("Reveal") then
+	if folder and folder:FindFirstChild("State") and folder:FindFirstChild("SetParty") and folder:FindFirstChild("Reveal") and folder:FindFirstChild("Changed") then
 		print("[Cards] remotes already in place, start skipped")
 		return "Cards already started"
 	end

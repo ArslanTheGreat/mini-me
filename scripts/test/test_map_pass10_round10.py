@@ -20,9 +20,9 @@ class MapPass10Round10(unittest.TestCase):
         self.assertTrue(pre.endswith("local started = false"))
         self.assertIn("if started then", self.head)
         self.assertIn("return", self.head)
-        self.assertIn("started = true", self.head)
-        self.assertLess(self.head.index("if started then"), self.head.index("started = true"))
-        self.assertLess(self.head.index("started = true"), self.start.index("for _, entry in ipairs(DRESS) do"))
+        self.assertLess(self.head.index("if started then"), self.start.index("if not folder then"))
+        self.assertLess(self.start.index("if not folder then"), self.start.index("started = true"))
+        self.assertLess(self.start.index("started = true"), self.start.index("for _, entry in ipairs(DRESS) do"))
 
     def test_second_start_does_not_dress_or_connect_motion_again(self) -> None:
         started = False

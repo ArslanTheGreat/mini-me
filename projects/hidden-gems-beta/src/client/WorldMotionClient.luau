@@ -175,9 +175,14 @@ workspace.DescendantAdded:Connect(function(d)
 end)
 
 local function tick(t)
-	for _, m in ipairs(moving) do
+	for i = #moving, 1, -1 do
+		local m = moving[i]
 		local p = m.part
-		if p.Parent then
+		if not p.Parent then
+			seen[p] = nil
+			counts[m.kind] = math.max(0, (counts[m.kind] or 1) - 1)
+			table.remove(moving, i)
+		else
 			local s = math.sin(t * 0.9 + m.phase)
 			if m.kind == "water" then
 				p.CFrame = m.base * CFrame.new(0, s * 0.12 * m.amp, 0)

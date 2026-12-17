@@ -96,8 +96,12 @@ function MineMap.start()
 			end
 		end
 	end
-	print(string.format("[Mine] mouth at (%.0f, %.0f, %.0f), deep tier at (%.0f, %.0f, %.0f), drop %.0f studs",
-		mouth.X, mouth.Y, mouth.Z, deep.X, deep.Y, deep.Z, mouth.Y - deep.Y))
+	local deepText = "unknown (no seam cores)"
+	if #seams > 0 then
+		deepText = string.format("(%.0f, %.0f, %.0f), drop %.0f studs", deep.X, deep.Y, deep.Z, mouth.Y - deep.Y)
+	end
+	print(string.format("[Mine] mouth at (%.0f, %.0f, %.0f), deep tier %s",
+		mouth.X, mouth.Y, mouth.Z, deepText))
 	print(string.format("[Mine] stair, ramp or lift parts between the mouth and the deep tier: %d", #links))
 	if #links == 0 then
 		print("[Mine] REACHABILITY: no walking link found. The deep tier is a real floor but a player cannot walk to it from the mouth.")

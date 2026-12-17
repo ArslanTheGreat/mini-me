@@ -11,7 +11,8 @@ local Board = {}
 local OWNER_ID = 12141030203
 -- pass 131: the board speed and the walk it returns to come from Config
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
-local BOARD_SPEED = Config.boardSpeed or 34
+local boardSpeedRaw = tonumber(Config.boardSpeed)
+local BOARD_SPEED = if boardSpeedRaw and boardSpeedRaw == boardSpeedRaw and boardSpeedRaw ~= math.huge and boardSpeedRaw ~= -math.huge and boardSpeedRaw > 0 then boardSpeedRaw else 34
 local DECK_Y = -2.6
 
 local P = {

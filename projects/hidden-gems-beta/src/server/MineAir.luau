@@ -42,6 +42,7 @@ local function make()
 		if #slots > 0 then
 			return
 		end
+		existing:Destroy()
 	end
 	folder = Instance.new("Folder")
 	folder.Name = "MineAir"
@@ -203,6 +204,12 @@ end
 
 -- the hum of a loose core, one sound on the core itself; the loop sets its volume
 function MineAir.hum(core: BasePart, tier: string?, _tint: Color3?): ()
+	for _, hum in ipairs(hums) do
+		if hum.sound.Parent == core then
+			hum.sound.PlaybackSpeed = 0.28 * (PITCH[tostring(tier)] or 1)
+			return
+		end
+	end
 	local sound = Instance.new("Sound")
 	sound.Name = "Hum"
 	sound.SoundId = CLIP

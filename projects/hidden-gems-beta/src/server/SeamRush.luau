@@ -364,9 +364,7 @@ local function close(reason: string)
 	end
 	local a = active
 	active = nil
-	for _, player in ipairs(Players:GetPlayers()) do
-		publish("", 0, "", false)
-	end
+	publish("", 0, "", false)
 	if a.model and a.model.Parent then
 		a.model:Destroy()
 	end
@@ -529,10 +527,13 @@ function SeamRush.start(cavern)
 	if started then
 		return
 	end
-	started = true
 	if cavern and cavern.TIERS then
 		cavernTiers = cavern.TIERS
 	end
+	if not cavernTiers then
+		return
+	end
+	started = true
 	Players.PlayerRemoving:Connect(function(player)
 		dropCarryPart(player)
 		carrier[player] = nil

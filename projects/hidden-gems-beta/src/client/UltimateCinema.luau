@@ -36,6 +36,9 @@ end
 function Cinema.play(opts: any): boolean
 	opts = opts or {}
 	local seconds = tonumber(opts.seconds) or Cinema.SECONDS
+	if seconds ~= seconds or seconds == math.huge or seconds == -math.huge or seconds <= 0 then
+		seconds = Cinema.SECONDS
+	end
 	if playing then
 		return false
 	end

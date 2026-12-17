@@ -105,9 +105,21 @@ local function shoot(name, distance, height, angle)
 		print("[Shot] no part named " .. tostring(name))
 		return false
 	end
-	distance = tonumber(distance) or 20
-	height = tonumber(height) or 1.6
-	angle = math.rad(tonumber(angle) or 0)
+	local distanceN = tonumber(distance)
+	if distanceN == nil or distanceN ~= distanceN or distanceN == math.huge or distanceN == -math.huge or distanceN <= 0 then
+		distanceN = 20
+	end
+	distance = distanceN
+	local heightN = tonumber(height)
+	if heightN == nil or heightN ~= heightN or heightN == math.huge or heightN == -math.huge then
+		heightN = 1.6
+	end
+	height = heightN
+	local angleN = tonumber(angle)
+	if angleN == nil or angleN ~= angleN or angleN == math.huge or angleN == -math.huge then
+		angleN = 0
+	end
+	angle = math.rad(angleN)
 	local tp = target.Position
 	local dirFlat = Vector3.new(math.cos(angle), 0, math.sin(angle))
 	local camXZ = tp + dirFlat * distance

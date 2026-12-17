@@ -203,7 +203,11 @@ DayCycle.MOUTH_Y = -6 -- kept for the tools that read it; the zone test lives in
 
 -- The capture rig calls this: HG_HoldHour freezes the clock at one hour so a proof shot is never dark.
 function DayCycle.setHour(hour, hold)
-	local h = math.clamp(tonumber(hour) or 12, 0, 24)
+	local wanted = tonumber(hour)
+	if wanted == nil or wanted ~= wanted or wanted == math.huge or wanted == -math.huge then
+		wanted = 12
+	end
+	local h = math.clamp(wanted, 0, 24)
 	hourNow = h % 24
 	if hold ~= false then
 		workspace:SetAttribute(DayCycle.HOLD_ATTRIBUTE, hourNow)
