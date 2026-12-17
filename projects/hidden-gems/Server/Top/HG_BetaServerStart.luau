@@ -1,0 +1,3 @@
+-- Hollow Lanterns used to boot Save, MiningService and Inventory here.
+-- BETA's ServerScriptService.BetaServer.Boot now does that, so this script is empty
+-- on purpose: one boot, not two. Do not add code back.

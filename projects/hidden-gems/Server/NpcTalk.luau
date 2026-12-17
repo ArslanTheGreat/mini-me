@@ -1,0 +1,174 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/NpcTalk
+-- Pass 147: one voice for the people of Wellmouth, in short lines.
+--
+-- Every person is the standard R15 rig with a Humanoid (`People.luau` names them `Person_<role>` and
+-- `Girl_<role>`). This module ADDS one prompt and one remote and nothing else: no part is moved, made or
+-- deleted.
+--
+-- The owner's rule: no wall of text. One press shows at most THREE short lines, each at most 46 letters.
+-- A second press on the same person within 12 s sends an empty list, which is the "…" press that closes the
+-- box. Nothing here shows a fifth page of lore.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local NpcTalk = {}
+
+NpcTalk.REMOTE = "HG_Talk"
+NpcTalk.REACH = 10
+NpcTalk.MAX_LINES = 3
+NpcTalk.MAX_LINE = 46
+NpcTalk.SECOND_PRESS = 12
+-- Set by start, read by a second start's guard; declared here so the table shape is complete.
+NpcTalk.dressed = 0
+
+-- One to three short lines a role. The first role word in the model name picks the lines.
+NpcTalk.LINES = {
+	smith = { "Iron wants a slow hand.", "Swing fast and you lose the edge." },
+	shopkeeper = { "Good ore buys good gear.", "Bring me a core and we will talk." },
+	queue = { "We wait our turn.", "The board calls us when it is ready." },
+	well_keeper = { "The well is deep.", "The water is cold. Do not lean too far." },
+	sweeper = { "Dust everywhere.", "It hides the shine in the seams." },
+	sitter = { "Sit a while.", "The sun on these stones is worth it." },
+	walker = { "I walk the ring twice a day.", "It keeps my knees honest." },
+	miner = { "Every seam has a grain.", "Find it and the core comes free.", "The dark ones fight back." },
+	fighter = { "Guard your back in the dark.", "The bats do not ask first." },
+}
+
+NpcTalk.DEFAULT = { "Morning.", "Mind the seams on the way down." }
+
+-- The order a name is matched in, so a name that holds two role words always picks the same one.
+local ROLE_ORDER = { "smith", "shopkeeper", "queue", "well_keeper", "sweeper", "sitter", "walker", "miner", "fighter" }
+
+-- The lines for a person. Every line is cut at MAX_LINE and there are never more than MAX_LINES.
+function NpcTalk.linesFor(name: string): { string }
+	local lower = string.lower(name)
+	local chosen = NpcTalk.DEFAULT
+	for _, role in ipairs(ROLE_ORDER) do
+		if string.find(lower, role, 1, true) then
+			local lines = NpcTalk.LINES[role]
+			if lines then
+				chosen = lines
+				break
+			end
+		end
+	end
+	local out = {}
+	for index = 1, math.min(#chosen, NpcTalk.MAX_LINES) do
+		local line = tostring(chosen[index])
+		if #line > NpcTalk.MAX_LINE then
+			line = string.sub(line, 1, NpcTalk.MAX_LINE - 1) .. "."
+		end
+		out[index] = line
+	end
+	return out
+end
+
+-- The people: a model with a Humanoid that is not a player's character.
+local function isPerson(model): boolean
+	if not model:IsA("Model") or not model:FindFirstChildOfClass("Humanoid") then
+		return false
+	end
+	return Players:GetPlayerFromCharacter(model) == nil
+end
+
+local started = false
+
+function NpcTalk.start()
+	-- Pass 8 round 8: a second start must not stack another Triggered handler on each prompt.
+	if started then
+		return NpcTalk.dressed or 0
+	end
+	started = true
+	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
+	if not remote then
+		remote = Instance.new("RemoteEvent")
+		remote.Name = NpcTalk.REMOTE
+		remote.Parent = ReplicatedStorage
+	end
+
+	local last = {}
+	-- Pass 8 round 9: drop the per-player click memory when the player leaves.
+	Players.PlayerRemoving:Connect(function(player)
+		last[player] = nil
+	end)
+	local dressed, prompts, closed = 0, 0, 0
+	local function dressModel(model)
+		if not isPerson(model) or model:GetAttribute("HG_TalkDressed") then
+			return false
+		end
+		model:SetAttribute("HG_TalkDressed", true)
+		local humanoid = model:FindFirstChildOfClass("Humanoid")
+		local displayName = humanoid and humanoid.DisplayName or ""
+		if type(displayName) ~= "string" or displayName == "" or displayName == "Humanoid" then
+			displayName = string.gsub(model.Name, "^Person_", "")
+			displayName = string.gsub(displayName, "^Girl_", "")
+			displayName = string.gsub(displayName, "_", " ")
+		end
+		local prompt = model:FindFirstChild("HG_TalkPrompt")
+		if not prompt then
+			prompt = Instance.new("ProximityPrompt")
+			prompt.Name = "HG_TalkPrompt"
+			prompt.ActionText = "Talk"
+			prompt.ObjectText = displayName
+			prompt.HoldDuration = 0
+			prompt.MaxActivationDistance = NpcTalk.REACH
+			prompt.RequiresLineOfSight = false
+			prompt.KeyboardKeyCode = Enum.KeyCode.E
+			prompt.Parent = model
+			prompts += 1
+		end
+		prompt.ObjectText = displayName
+		local said = model:FindFirstChild("HG_LastLine")
+		if not said then
+			said = Instance.new("StringValue")
+			said.Name = "HG_LastLine"
+			said.Value = ""
+			said.Parent = model
+		end
+		local lines = NpcTalk.linesFor(model.Name)
+		prompt.Triggered:Connect(function(player)
+			if remote:IsA("RemoteEvent") then
+				-- the same person pressed again inside the window: the "…" press closes the box
+				local previous = last[player]
+				local now = os.clock()
+				if previous and previous.who == model.Name and now - previous.at < NpcTalk.SECOND_PRESS then
+					last[player] = nil
+					remote:FireClient(player, model.Name, {})
+					model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
+					closed += 1
+					workspace:SetAttribute("HG_TalkClosed", closed)
+					return
+				end
+				last[player] = { who = model.Name, at = now }
+				said.Value = table.concat(lines, " / ")
+				model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
+				remote:FireClient(player, model.Name, lines)
+			end
+		end)
+		dressed += 1
+		return true
+	end
+	for _, model in ipairs(workspace:GetDescendants()) do
+		dressModel(model)
+	end
+	-- Pass 9 round 3: a person model added after start gets the same prompt and handler.
+	workspace.DescendantAdded:Connect(function(part)
+		local model = if part:IsA("Model") then part else part.Parent
+		if model and dressModel(model) then
+			workspace:SetAttribute("HG_TalkPrompts", prompts)
+			workspace:SetAttribute("HG_TalkClosed", closed)
+			NpcTalk.dressed = dressed
+		end
+	end)
+	workspace:SetAttribute("HG_TalkPrompts", prompts)
+	workspace:SetAttribute("HG_TalkClosed", closed)
+	NpcTalk.dressed = dressed
+	print(string.format("[NpcTalk] %d people have a Talk prompt, %d prompts made, %d lines at most",
+		dressed, prompts, NpcTalk.MAX_LINES))
+	return dressed
+end
+
+return NpcTalk
+

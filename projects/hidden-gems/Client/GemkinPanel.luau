@@ -1,0 +1,284 @@
+--!nonstrict
+-- StarterPlayerScripts/BetaClient/GemkinPanel
+-- Pass 168: the Gemkin screen. One button, 128 x 44 px, sits above the bottom row. It opens a panel that
+-- lists every Gemkin the player holds: her name, the copies in the bag, her step, and what the next step
+-- gives, in plain words. Every step is bought in copies.
+-- The screen only asks. The server checks the copies, spends them and keeps the step; this file draws
+-- what the server answers and never decides a reward.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local gui = player:WaitForChild("PlayerGui")
+local snipe = gui:WaitForChild("SnipeHud", 30)
+if not snipe then
+	return "GemkinPanel: no SnipeHud"
+end
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local HudLayout = require(Shared:WaitForChild("HudLayout"))
+local CloseButton = require(Shared:WaitForChild("CloseButton"))
+
+local PANEL_W = 296
+local PANEL_H = 380
+local ROW_H = 124
+local TOUCH = 44
+
+local ink = Color3.fromRGB(246, 240, 230)
+local soft = Color3.fromRGB(206, 198, 186)
+local mint = Color3.fromRGB(150, 214, 190)
+local gold = Color3.fromRGB(186, 146, 84)
+
+local function corner(part, radius)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, radius or 10)
+	c.Parent = part
+	return c
+end
+
+local function label(parent, name, text, size, colour, font)
+	local t = Instance.new("TextLabel")
+	t.Name = name
+	t.BackgroundTransparency = 1
+	t.Font = font or Enum.Font.BuilderSans
+	t.TextSize = size
+	t.TextColor3 = colour
+	t.Text = text
+	t.TextXAlignment = Enum.TextXAlignment.Left
+	t.TextYAlignment = Enum.TextYAlignment.Top
+	t.TextTruncate = Enum.TextTruncate.AtEnd
+	t.Parent = parent
+	return t
+end
+
+local function percent(x)
+	return math.floor(x * 100 + 0.5)
+end
+
+-- ---------------------------------------------------------------- the button
+local button = Instance.new("TextButton")
+button.Name = "GEMKIN"
+button.BackgroundColor3 = Color3.fromRGB(16, 19, 24)
+button.BackgroundTransparency = 0
+button.AutoButtonColor = false
+button.Text = "GEMKIN"
+button.Font = Enum.Font.BuilderSansBold
+button.TextSize = 12
+button.TextScaled = false
+button.TextColor3 = mint
+button.Size = UDim2.fromOffset(128, TOUCH)
+button.Visible=false -- Gemkin is reached from FieldBag
+button.Parent = snipe
+corner(button, 12)
+local ring = Instance.new("UIStroke")
+ring.Color = gold
+ring.Thickness = 1.2
+ring.Parent = button
+
+-- The button stands in the band the layout keeps clear: above the talk box (TALK_H plus TALK_GAP), below
+-- the guide card and clear of the bottom row. On a 360 x 640 phone that band is about y 405, and no HUD
+-- panel, talk box or row covers it.
+local function placeButton()
+	local size = snipe.AbsoluteSize
+	local vp = HudLayout.viewport(size.X, size.Y)
+	local bar = HudLayout.bottomBar(vp)
+	local y = bar.row.y - HudLayout.TALK_GAP - HudLayout.TALK_H - HudLayout.TALK_GAP - TOUCH
+	-- a short landscape window drops the guide card into that band; the button then stands above the card
+	if HudLayout.crosses(HudLayout.rect(HudLayout.MARGIN, y, 128, TOUCH), HudLayout.guideRect()) then
+		y = HudLayout.guideRect().y - HudLayout.TALK_GAP - TOUCH
+	end
+	button.Position = UDim2.fromOffset(HudLayout.MARGIN, math.max(HudLayout.MARGIN, y))
+end
+
+-- ---------------------------------------------------------------- the panel
+local panel = Instance.new("Frame")
+panel.Name = "HG_Gemkin"
+panel.AnchorPoint = Vector2.new(0.5, 0.5)
+panel.Position = UDim2.fromScale(0.5, 0.5)
+panel.Size = UDim2.fromOffset(PANEL_W, PANEL_H)
+panel.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
+panel.BorderSizePixel = 0
+panel.Visible = false
+panel.Parent = snipe
+corner(panel, 12)
+local frameRing = Instance.new("UIStroke")
+frameRing.Color = gold
+frameRing.Parent = panel
+
+local title = label(panel, "Title", "GEMKIN", 16, ink, Enum.Font.BuilderSansBold)
+title.Position = UDim2.fromOffset(14, 8)
+title.Size = UDim2.new(1, -140, 0, 22)
+
+local note = label(panel, "Note", "Reading your Gemkin…", 12, soft)
+note.Position = UDim2.fromOffset(14, 32)
+note.Size = UDim2.new(1, -28, 0, 16)
+
+local list = Instance.new("ScrollingFrame")
+list.Name = "List"
+list.BackgroundTransparency = 1
+list.BorderSizePixel = 0
+list.Position = UDim2.fromOffset(14, 52)
+list.Size = UDim2.new(1, -28, 1, -64)
+list.ScrollBarThickness = 6
+list.ScrollBarImageColor3 = gold
+list.CanvasSize = UDim2.new()
+list.AutomaticCanvasSize = Enum.AutomaticSize.Y
+list.Parent = panel
+local stack = Instance.new("UIListLayout")
+stack.SortOrder = Enum.SortOrder.LayoutOrder
+stack.Padding = UDim.new(0, 8)
+stack.Parent = list
+
+local close = CloseButton.make(panel)
+
+local busy = false
+local focus = nil
+
+-- At boot the shop publishes its remotes a moment after the player arrives, so the screen waits for
+-- the folder instead of telling the player it is missing.
+local function ask(id)
+	local remotes = ReplicatedStorage:FindFirstChild("ShopRemotes") or ReplicatedStorage:WaitForChild("ShopRemotes", 6)
+	local fn = remotes and (remotes:FindFirstChild("Gemkin") or remotes:WaitForChild("Gemkin", 6))
+	if not fn then
+		return nil, "The Gemkin list is not up yet"
+	end
+	local ok, answer = pcall(function()
+		return fn:InvokeServer(id)
+	end)
+	if not ok or type(answer) ~= "table" then
+		return nil, "Try again in a moment"
+	end
+	return answer
+end
+
+local function draw(answer)
+	for _, child in ipairs(list:GetChildren()) do
+		if child:IsA("Frame") or child:IsA("TextButton") then
+			child:Destroy()
+		end
+	end
+	local rows = answer.gemkin or {}
+	local focusIndex = nil
+	if #rows == 0 then
+		local empty = label(list, "Empty", "No Gemkin yet. Break a seam to find a copy.", 12, soft)
+		empty.Size = UDim2.new(1, -6, 0, 34)
+		empty.TextWrapped = true
+		return
+	end
+	for index, entry in ipairs(rows) do
+		if focus and entry.id == focus then
+			focusIndex = index
+		end
+		local row = Instance.new("Frame")
+		row.Name = entry.id
+		row.LayoutOrder = index
+		row.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
+		row.BorderSizePixel = 0
+		row.Size = UDim2.new(1, -6, 0, ROW_H)
+		row.Parent = list
+		corner(row, 10)
+
+		local name = label(row, "Name", tostring(entry.name), 16, ink, Enum.Font.BuilderSansBold)
+		name.Position = UDim2.fromOffset(10, 4)
+		name.Size = UDim2.new(1, -20, 0, 20)
+
+		local held = label(row, "Held", string.format("%d copies  ·  step %d of %d",
+			entry.copies or 0, entry.level or 0, entry.maxLevel or 0), 12, soft)
+		held.Position = UDim2.fromOffset(10, 24)
+		held.Size = UDim2.new(1, -20, 0, 16)
+
+		local gain = label(row, "Gain", "", 12, mint)
+		gain.TextWrapped = true
+		gain.Position = UDim2.fromOffset(10, 40)
+		gain.Size = UDim2.new(1, -20, 0, 32)
+		if entry.cost then
+			gain.Text = string.format("Next step: %d copies, for +%d%% mining share and a %d%% shorter seam wait",
+				entry.cost, percent(entry.shareStep or 0), percent(entry.refillStep or 0))
+		else
+			gain.Text = string.format("Top step: +%d%% mining share, seam wait %d%% shorter",
+				percent(entry.share or 0), percent(entry.refill or 0))
+		end
+
+		local action = Instance.new("TextButton")
+		action.Name = "Upgrade"
+		action.BackgroundColor3 = if entry.canUpgrade then gold else Color3.fromRGB(44, 48, 56)
+		action.AutoButtonColor = false
+		action.TextSize = 13
+		action.TextScaled = false
+		action.Font = Enum.Font.BuilderSansBold
+		action.TextColor3 = if entry.canUpgrade then Color3.fromRGB(24, 20, 16) else soft
+		action.Text = if entry.cost == nil then "TOP STEP"
+			elseif entry.canUpgrade then "UPGRADE"
+			else string.format("NEED %d MORE", entry.cost - (entry.copies or 0))
+		action.Position = UDim2.fromOffset(10, 76)
+		action.Size = UDim2.new(1, -20, 0, TOUCH)
+		action.Parent = row
+		corner(action, 10)
+
+		if entry.canUpgrade then
+			action.Activated:Connect(function()
+				if busy then return end
+				busy = true
+				action.Text = "ASKING…"
+				local answer2, why = ask(entry.id)
+				busy = false
+				if not answer2 then
+					note.Text = why
+					action.Text = "UPGRADE"
+					return
+				end
+				draw(answer2)
+				note.Text = answer2.line or ""
+				print(string.format("[Gemkin] %s -> %s", entry.id, tostring(answer2.line)))
+			end)
+		end
+	end
+	if focusIndex then
+		list.CanvasPosition = Vector2.new(0, (focusIndex - 1) * (ROW_H + 8))
+	end
+end
+
+local function closePanel()
+	panel.Visible = false
+	_G.HG_gemkinOpen = false
+end
+
+local function openPanel(id)
+	focus = type(id) == "string" and id or nil
+	panel.Visible = true
+	_G.HG_gemkinOpen = true
+	note.Text = "Reading your Gemkin…"
+	local answer, why = ask(nil)
+	if not answer then
+		note.Text = why
+		return
+	end
+	draw(answer)
+	note.Text = answer.line or string.format("%d Gemkin in your bag", #(answer.gemkin or {}))
+end
+
+close.Activated:Connect(closePanel)
+button.Activated:Connect(function()
+	if panel.Visible then
+		closePanel()
+	else
+		openPanel()
+	end
+end)
+
+_G.HG_openGemkin = openPanel
+_G.HG_closeGemkin = closePanel
+
+placeButton()
+snipe:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeButton)
+task.defer(function()
+	task.wait(1)
+	placeButton()
+end)
+local camera = workspace.CurrentCamera
+if camera then
+	camera:GetPropertyChangedSignal("ViewportSize"):Connect(placeButton)
+end
+print("[Gemkin] button ready above the bottom row, panel hidden")
+return "GemkinPanel ready"

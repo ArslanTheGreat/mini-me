@@ -1,0 +1,851 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/TravelDoors  (also runs as a Script in the two map places)
+-- Pass 120: the doors now point at the two live copies inside BETA's universe, so a real jump is possible.
+--   Wellmouth       102583151469622  (BETA, the village)
+--   Hollow Lanterns 107283362385679
+--   Lost Meridian   86033568702773
+-- Every id comes from ReplicatedStorage.Shared.Config.Warp.Places. The two old map ids are separate
+-- experiences now, are not in that table, and are never used.
+--
+-- In BETA the pair stands east of the quest board. In each map the pair stands either side of the path
+-- between the spawn and the return gate, facing the player who walks up from the spawn.
+--
+-- A prompt on a door saves the player first, then calls TeleportAsync with TeleportOptions. A refusal is
+-- retried up to the docs' five attempts, then the player is told the plain truth. See
+-- docs/ROBLOX-PLACE-LINKING.md.
+
+local Players = game:GetService("Players")
+local TeleportService = game:GetService("TeleportService")
+
+local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+
+-- BETA has the Save module next to this file. A map place does not, so the save step is skipped there and the
+-- log says so; the doors still work.
+local Save = nil
+do
+	local ok, mod = pcall(function()
+		return require(script.Parent:WaitForChild("Save", 5))
+	end)
+	if ok then
+		Save = mod
+	end
+end
+
+local Doors = {}
+
+local Warp = Config.Warp
+local Places = Warp.Places
+
+local Cfg = {
+	-- Where the pair stands in each place. `here` is the ground point under the middle of the frame;
+	-- `yaw` turns the frame so its face looks at the player who walks up. `colour` is the rift of that
+	-- place: gold in Wellmouth, green-teal in Hollow Lanterns, blue-violet in Lost Meridian.
+	byPlace = {
+		[Places.Wellmouth] = {
+			colour = Color3.fromRGB(255, 196, 96),
+			yaw = 90, -- faces west, into the plaza
+			doors = {
+				{ key = "HollowLanterns", name = "HOLLOW LANTERNS", here = Vector3.new(4022, 0.6, 802) },
+				{ key = "LostMeridian", name = "LOST MERIDIAN", here = Vector3.new(4022, 0.6, 816) },
+			},
+		},
+		[Places.HollowLanterns] = {
+			colour = Color3.fromRGB(64, 214, 176),
+			yaw = 0, -- faces south, at the player who walks up from the spawn
+			-- Pass 3 round 7: every arrival stands in front of the door faces, never behind them or
+			-- on the return pad. The ground raycast sets the exact floor height.
+			arrival = Vector3.new(0, 0.6, 0),
+			lookAt = Vector3.new(0, 0.6, 4),
+			doors = {
+				{ key = "Wellmouth", name = "WELLMOUTH", here = Vector3.new(-7, 1.9, 4) },
+				{ key = "LostMeridian", name = "LOST MERIDIAN", here = Vector3.new(7, 1.9, 4) },
+			},
+		},
+		[Places.LostMeridian] = {
+			colour = Color3.fromRGB(126, 112, 255),
+			yaw = 0,
+			arrival = Vector3.new(0, 0.6, 0),
+			lookAt = Vector3.new(0, 0.6, 4),
+			doors = {
+				{ key = "Wellmouth", name = "WELLMOUTH", here = Vector3.new(-7, 1.1, 4) },
+				{ key = "HollowLanterns", name = "HOLLOW LANTERNS", here = Vector3.new(7, 1.1, 4) },
+			},
+		},
+	},
+
+	width = 8, -- studs across the frame
+	height = 9.6, -- studs from the ground to the top of the lintel: lintel bottom 8.40, clear height 8.00
+	post = 1.2,
+	panelHeight = 7, -- unchanged: the portal surface is the same plate, same place, now not solid
+	lintel = 1.2,
+	gemSize = 0.7,
+
+	-- Pass 134: the portal. The rift fills the opening the frame already has and the brightness is one step
+	-- at 12 studs (never a slide).
+	-- Pass 145: no spiral. Three cross-pieces read as a swirl, so the surface now turns with two blades at
+	-- the rim, 180 degrees apart, around the middle of the oval. Visible parts per door: 10 (sill, 2 posts,
+	-- lintel, rift, 2 blades, spill, sign, gem); the old three bands are set aside, hidden, not deleted.
+	portal = {
+		blades = 2,
+		nearStuds = 12,
+		rimFar = 1.2,
+		rimNear = 3.0, -- one step, x2.5
+		floorFar = 0.6,
+		floorNear = 1.8, -- one step, x3
+		rimRange = 22,
+		floorRange = 20, -- the spill reads about 8 studs out: 1.8 x (1 - 8/20) = 1.08
+		turnDeg = 18, -- degrees a band turns each second: 36.0 in 2 s
+		humFar = 0.03,
+		humNear = 0.22,
+		humRange = 30,
+	},
+
+	code = {
+		stone = Color3.fromRGB(158, 140, 116),
+		stoneDark = Color3.fromRGB(132, 130, 124),
+		timber = Color3.fromRGB(126, 94, 64),
+		timberDark = Color3.fromRGB(96, 70, 48),
+		gem = Color3.fromRGB(255, 196, 120),
+		text = Color3.fromRGB(240, 226, 200),
+	},
+
+	prompt = {
+		action = "Travel",
+		distance = 12,
+		hold = 0,
+	},
+
+	cooldown = Warp.CooldownSeconds,
+	attempts = 5, -- the docs' cap
+	retryDelay = 1,
+	floodDelay = 15,
+	settleDelay = 6,
+
+	message = "This route is not open yet.",
+	noSaveMessage = "This door cannot save your progress here yet. Use a door in Wellmouth.",
+	saveFailedMessage = "Your progress could not be saved, so the door stayed shut. Try again.",
+
+	folder = "HG_TravelDoors",
+}
+
+local lastTry = {}
+local busy = {}
+local tokens = {}
+
+-- One fixed slot per rift. The one loop below reads this table; nothing here is made after the build.
+local rifts = {}
+local watchersBound = false
+local arrivalBound = false
+
+-- ---------------------------------------------------------------- the build
+local function _corral(parent: Instance, name: string, size: Vector3, at: Vector3, colour: Color3, material: Enum.Material)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Anchored = true
+	p.Size = size
+	p.Position = at
+	p.Color = colour
+	p.Material = material
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
+local function groundAt(x: number, z: number, fallback: number, ignore: Instance?): number
+	local ray = RaycastParams.new()
+	ray.FilterType = Enum.RaycastFilterType.Exclude
+	local skip = { workspace:FindFirstChild(Cfg.folder) }
+	if ignore then
+		table.insert(skip, ignore)
+	end
+	ray.FilterDescendantsInstances = skip
+	local hit = workspace:Raycast(Vector3.new(x, fallback + 40, z), Vector3.new(0, -80, 0), ray)
+	if hit then
+		return hit.Position.Y
+	end
+	return fallback
+end
+
+-- One part of a door. A part already on the model with that name is adopted and re-shaped; otherwise it
+-- is made. Either way the last call decides what stands in the place, so a frame made by an older
+-- TravelDoors is brought up to the current shape instead of being left alone.
+local function piece(model: Instance, name: string, size: Vector3, at: CFrame, colour: Color3, material: Enum.Material)
+	local found = model:FindFirstChild(name)
+	if found and not found:IsA("BasePart") then
+		found.Name = name .. "_legacy" -- set aside, never deleted
+		found = nil
+	end
+	local p = found
+	if not p then
+		local made = Instance.new("Part")
+		made.Name = name
+		p = made
+	end
+	p.Anchored = true
+	p.Size = size
+	p.CFrame = at
+	p.Color = colour
+	p.Material = material
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	if p.Parent ~= model then
+		p.Parent = model
+	end
+	return p
+end
+
+local function buildDoor(holder: Instance, door, index: number, yaw: number)
+	-- Adopt: a door with this name is kept and re-shaped, never skipped and never doubled.
+	local model = holder:FindFirstChild("Door_" .. door.key)
+	local fresh = false
+	if model and not model:IsA("Model") then
+		model.Name = model.Name .. "_legacy" -- set aside, never deleted
+		model = nil
+	end
+	if not model then
+		model = Instance.new("Model")
+		model.Name = "Door_" .. door.key
+		fresh = true
+	end
+	model:SetAttribute("TravelPlaceId", Places[door.key])
+	model:SetAttribute("TravelName", door.name)
+	model:SetAttribute("TravelIndex", index)
+	model.Parent = holder
+
+	local w, h = Cfg.width, Cfg.height
+	local post = Cfg.post
+	-- Built from the ground up in world space. The old code placed the finished model with PivotTo, which
+	-- used the model's bounding centre: the sill sank 4.25 studs and the clear height under the lintel came
+	-- out at 2.95 studs (measured pass 132). The frame is now placed from the ground raycast, so it stands.
+	local ground = groundAt(door.here.X, door.here.Z, door.here.Y)
+	local root = CFrame.new(Vector3.new(door.here.X, ground, door.here.Z)) * CFrame.Angles(0, math.rad(yaw), 0)
+	local function at(x: number, y: number, z: number): CFrame
+		return root * CFrame.new(x, y, z)
+	end
+
+	local sill = piece(model, "Sill", Vector3.new(w, 0.4, post * 1.6), at(0, 0.2, 0),
+		Cfg.code.stoneDark, Enum.Material.Slate)
+	sill:SetAttribute("TravelDoorPart", true)
+
+	for _, side in ipairs({ -1, 1 }) do
+		local postPart = piece(model, if side < 0 then "PostLeft" else "PostRight",
+			Vector3.new(post, h - Cfg.lintel, post),
+			at(side * (w / 2 - post / 2), 0.4 + (h - Cfg.lintel) / 2, 0),
+			Cfg.code.stone, Enum.Material.Slate)
+		postPart:SetAttribute("TravelDoorPart", true)
+	end
+
+	-- The lintel bottom is h - Cfg.lintel above the ground: 8.40 studs, so the clear height over the sill
+	-- top is 8.00 studs. A 5-stud character and the old 7.3 rule both fit under it.
+	piece(model, "Lintel", Vector3.new(w, Cfg.lintel, post), at(0, h - Cfg.lintel / 2, 0),
+		Cfg.code.stone, Enum.Material.Slate)
+
+	-- Pass 134: the doorway is a portal. The timber panel, its braces and the handle are set aside -
+	-- renamed and made invisible, never deleted - and an open rift fills the opening the frame has.
+	for _, name in ipairs({ "Panel", "BraceLeft", "BraceRight", "Brace", "Handle" }) do
+		local old = model:FindFirstChild(name)
+		if old and old:IsA("BasePart") then
+			old.Name = name .. "_legacy"
+			old.Transparency = 1
+			old.CanCollide = false
+			old.CanQuery = false
+			old.CanTouch = false
+			local stale = old:FindFirstChildWhichIsA("ProximityPrompt")
+			if stale then
+				stale.Enabled = false -- the prompt lives on the rift now
+			end
+		end
+	end
+
+	local openingW = w - post * 2 -- 5.60
+	local openingH = h - Cfg.lintel - 0.4 -- 8.00, sill top to lintel bottom
+	local openingY = 0.4 + openingH / 2 -- 4.40
+	-- Pass 141: the rift wears the colour of the place it LEADS TO, not the one you stand in. Gold is
+	-- Wellmouth's, green-teal is Hollow Lanterns', blue-violet is Lost Meridian's, so the two arches in
+	-- Wellmouth show green-teal and blue-violet, and every arch back to Wellmouth shows gold. One build,
+	-- one colour apart.
+	local lead = Cfg.byPlace[Places[door.key]]
+	local colour = (lead and lead.colour) or Cfg.code.gem
+	local bright = colour:Lerp(Color3.fromRGB(255, 255, 255), 0.35)
+
+	-- the oval: one ellipsoid filling the opening. No collider, so the 8.00 clear height stays clear.
+	local rift = piece(model, "Rift", Vector3.new(openingW, openingH, 1.2), at(0, openingY, 0), colour, Enum.Material.Neon)
+	rift.Shape = Enum.PartType.Ball
+	rift.Transparency = 0.35
+	rift.CanCollide = false
+	rift.CanQuery = false
+	rift.CanTouch = false
+	rift.CastShadow = false
+	rift:SetAttribute("RiftWidth", openingW)
+	rift:SetAttribute("RiftHeight", openingH)
+
+	-- Pass 145: the surface turns. No spiral: two blades at the rim, 180 degrees apart, turn around the middle
+	-- of the oval, so the rift reads as moving without a swirl. Two parts per door, one pivot per frame.
+	local oldSwirl = model:FindFirstChild("RiftSwirl")
+	if oldSwirl then
+		-- the pass-134 bands are set aside, hidden and never deleted: no spiral is left on screen.
+		oldSwirl.Name = "RiftSwirl_legacy"
+		for _, old in ipairs(oldSwirl:GetDescendants()) do
+			if old:IsA("BasePart") then
+				old.Transparency = 1
+				old.CanCollide = false
+				old.CanQuery = false
+				old.CanTouch = false
+				old.CastShadow = false
+			end
+		end
+	end
+	local turn = model:FindFirstChild("RiftTurn")
+	if turn and not turn:IsA("Model") then
+		turn.Name = "RiftTurn_legacy"
+		turn = nil
+	end
+	if not turn then
+		turn = Instance.new("Model")
+		turn.Name = "RiftTurn"
+		turn.Parent = model
+	end
+	local bandCentre = at(0, openingY, -0.35)
+	for i = 1, Cfg.portal.blades do
+		local blade = piece(turn, "Blade" .. i, Vector3.new(0.5, 2.1, 0.28),
+			bandCentre * CFrame.Angles(0, 0, math.rad((i - 1) * 180)) * CFrame.new(0, openingH / 2 - 1.4, 0),
+			bright, Enum.Material.Neon)
+		blade.Transparency = 0.15
+		blade.CanCollide = false
+		blade.CanQuery = false
+		blade.CanTouch = false
+		blade.CastShadow = false
+	end
+	-- The two blades turn about the middle of the oval, not about one blade. A PrimaryPart makes
+	-- `PivotTo` use Blade1's own CFrame as the pivot, so the first tick snaps it from the rim to the
+	-- centre and the pair no longer sits at the rim. WorldPivot holds the shared centre instead.
+	turn.PrimaryPart = nil
+	turn.WorldPivot = bandCentre
+
+	-- a bright rim on the oval, and the light that goes with it
+	local rim = rift:FindFirstChild("RiftRim")
+	if not (rim and rim:IsA("Highlight")) then
+		if rim then rim.Name = "RiftRim_legacy" end
+		rim = Instance.new("Highlight")
+		rim.Name = "RiftRim"
+		rim.Parent = rift
+	end
+	rim.FillTransparency = 1
+	rim.OutlineTransparency = 0.05
+	rim.OutlineColor = bright
+	rim.DepthMode = Enum.HighlightDepthMode.Occluded
+
+	local rimLight = rift:FindFirstChild("RimLight")
+	if not (rimLight and rimLight:IsA("PointLight")) then
+		if rimLight then rimLight.Name = "RimLight_legacy" end
+		rimLight = Instance.new("PointLight")
+		rimLight.Name = "RimLight"
+		rimLight.Parent = rift
+	end
+	rimLight.Color = colour
+	rimLight.Range = Cfg.portal.rimRange
+	rimLight.Brightness = Cfg.portal.rimFar
+	rimLight.Shadows = false
+
+	-- the spill: a faint disc on the floor about 4.5 studs out, lit from the door line so it dies away
+	local spill = piece(model, "Spill", Vector3.new(6, 0.06, 6), at(0, 0.06, -4.5), colour, Enum.Material.Neon)
+	spill.Transparency = 0.82
+	spill.CanCollide = false
+	spill.CanQuery = false
+	spill.CanTouch = false
+	spill.CastShadow = false
+	local floorLight = sill:FindFirstChild("FloorLight")
+	if not (floorLight and floorLight:IsA("PointLight")) then
+		if floorLight then floorLight.Name = "FloorLight_legacy" end
+		floorLight = Instance.new("PointLight")
+		floorLight.Name = "FloorLight"
+		floorLight.Parent = sill
+	end
+	floorLight.Color = colour
+	floorLight.Range = Cfg.portal.floorRange
+	floorLight.Brightness = Cfg.portal.floorFar
+	floorLight.Shadows = false
+
+	-- the hum: one sound per rift, in a fixed slot, its volume set by the one loop
+	local hum = rift:FindFirstChild("Hum")
+	if not (hum and hum:IsA("Sound")) then
+		if hum then hum.Name = "Hum_legacy" end
+		hum = Instance.new("Sound")
+		hum.Name = "Hum"
+		hum.Parent = rift
+	end
+	hum.SoundId = "rbxassetid://6895079853"
+	hum.Looped = true
+	hum.PlaybackSpeed = 0.3
+	hum.Volume = 0
+	hum.RollOffMinDistance = 40 -- the loop sets the volume, so the engine must not fade it too
+	if not hum.IsPlaying then
+		hum:Play()
+	end
+
+	for name, value in pairs({
+		RiftNearStuds = Cfg.portal.nearStuds,
+		RimFar = Cfg.portal.rimFar,
+		RimNear = Cfg.portal.rimNear,
+		FloorFar = Cfg.portal.floorFar,
+		FloorNear = Cfg.portal.floorNear,
+		TurnDegPerSecond = Cfg.portal.turnDeg,
+	}) do
+		model:SetAttribute(name, value)
+	end
+
+	-- the sign over the door: a timber plate on the lintel face, with the name cut into it
+	local sign = piece(model, "Sign", Vector3.new(w - 2.2, 1.1, 0.25),
+		at(0, h - Cfg.lintel / 2, -0.62), Cfg.code.timber, Enum.Material.WoodPlanks)
+	sign.CanCollide = false
+	sign.CanQuery = false
+	local face = sign:FindFirstChild("SignFace")
+	if not (face and face:IsA("SurfaceGui")) then
+		if face then face.Name = "SignFace_legacy" end
+		face = Instance.new("SurfaceGui")
+		face.Name = "SignFace"
+		face.Parent = sign
+	end
+	face.Face = Enum.NormalId.Front
+	face.CanvasSize = Vector2.new(500, 100)
+	face.LightInfluence = 0
+	local label = face:FindFirstChild("Name")
+	if not (label and label:IsA("TextLabel")) then
+		if label then label.Name = "Name_legacy" end
+		label = Instance.new("TextLabel")
+		label.Name = "Name"
+		label.Parent = face
+	end
+	label.BackgroundTransparency = 1
+	label.Size = UDim2.fromScale(1, 1)
+	label.Font = Enum.Font.GothamBold
+	label.TextScaled = true
+	label.TextColor3 = Cfg.code.text
+	label.Text = door.name
+
+	-- one lit gem on the lintel, so both doors read at night
+	-- Pass 141: the gem is the door's own rift colour. A fixed gold gem put a gold plate on every
+	-- door, and gold belongs only to the arch that leads to Wellmouth.
+	local gem = piece(model, "Gem", Vector3.new(Cfg.gemSize, Cfg.gemSize, Cfg.gemSize),
+		at(0, h + Cfg.gemSize / 2, 0), colour, Enum.Material.Neon)
+	gem.Shape = Enum.PartType.Ball
+	gem.CanCollide = false
+	gem.CanQuery = false
+	gem.CanTouch = false
+	local lamp = gem:FindFirstChild("PointLight")
+	if not (lamp and lamp:IsA("PointLight")) then
+		if lamp then lamp.Name = "PointLight_legacy" end
+		lamp = Instance.new("PointLight")
+		lamp.Parent = gem
+	end
+	lamp.Brightness = 1.4
+	lamp.Range = 20
+	lamp.Color = Cfg.code.gem
+	lamp.Shadows = false
+
+	-- The prompt hangs on the rift, out in front of the surface, so it is never drawn inside the stone and
+	-- a player who walks up to the oval can press it.
+	local prompt = rift:FindFirstChild("TravelPrompt")
+	if not (prompt and prompt:IsA("ProximityPrompt")) then
+		if prompt then prompt.Name = "TravelPrompt_legacy" end
+		prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "TravelPrompt"
+		prompt.Parent = rift
+	end
+	prompt.ObjectText = door.name
+	prompt.ActionText = Cfg.prompt.action
+	prompt.MaxActivationDistance = Cfg.prompt.distance
+	prompt.HoldDuration = Cfg.prompt.hold
+	prompt.RequiresLineOfSight = false
+	prompt.Enabled = true
+
+	model:SetAttribute("TravelGroundY", ground)
+	model:SetAttribute("ClearHeight", h - Cfg.lintel - 0.4)
+
+	-- the slot the one loop turns and brightens
+	table.insert(rifts, {
+		door = door,
+		rift = rift,
+		turn = turn,
+		centre = bandCentre,
+		rimLight = rimLight,
+		floorLight = floorLight,
+		hum = hum,
+		angle = 0,
+	})
+	return model, fresh
+end
+
+-- ---------------------------------------------------------------- arrival
+-- Pass 3 round 7: the door sends { from, door } as teleport data, so each map reads it on join and puts
+-- the character at its own arrival point in front of the pair. This does not depend on a SpawnLocation that
+-- can drift behind the doors or over a void, and a respawn in a map comes back to the same front spot.
+local function joinSource(player: Player): (number, string)
+	local from, doorKey = 0, ""
+	local ok, data = pcall(function()
+		return player:GetJoinData()
+	end)
+	if not ok or type(data) ~= "table" then
+		return from, doorKey
+	end
+	local tele = data.TeleportData
+	if type(tele) == "table" then
+		from = tonumber(tele.from) or 0
+		if type(tele.door) == "string" then
+			doorKey = tele.door
+		end
+	end
+	if from == 0 then
+		from = tonumber(data.SourcePlaceId) or 0
+	end
+	return from, doorKey
+end
+
+local function placeOnArrival(player: Player, char: Model, layout): boolean
+	local root = char:FindFirstChild("HumanoidRootPart")
+	if not (root and root:IsA("BasePart")) then
+		return false
+	end
+	local p = layout.arrival
+	if not p then
+		return false
+	end
+	local ground = groundAt(p.X, p.Z, p.Y, char)
+	local at = Vector3.new(p.X, ground + 3, p.Z)
+	local look = Vector3.new(layout.lookAt.X, at.Y, layout.lookAt.Z)
+	if (look - at).Magnitude < 0.1 then
+		return false
+	end
+	root.AssemblyLinearVelocity = Vector3.zero
+	root.CFrame = CFrame.lookAt(at, look)
+	print(string.format("[TravelDoors] arrival %s at %.1f,%.1f,%.1f facing the door pair",
+		player.Name, at.X, at.Y, at.Z))
+	return true
+end
+
+local function watchArrival(player: Player, layout)
+	local from, doorKey = joinSource(player)
+	player:SetAttribute("BETA_ArrivalFrom", from)
+	player:SetAttribute("BETA_ArrivalDoor", doorKey)
+	local function arrived(char: Model)
+		if player.Parent ~= Players then
+			return
+		end
+		local root = char:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			placeOnArrival(player, char, layout)
+			return
+		end
+		task.defer(function()
+			if player.Parent ~= Players then
+				return
+			end
+			local late = char:WaitForChild("HumanoidRootPart", 5)
+			if late and char.Parent == player then
+				placeOnArrival(player, char, layout)
+			end
+		end)
+	end
+	player.CharacterAdded:Connect(arrived)
+	if player.Character then
+		arrived(player.Character)
+	end
+end
+
+-- ---------------------------------------------------------------- the jump
+local function refusalOf(err: any): string
+	local text = tostring(err)
+	text = string.gsub(text, "^.-:%d+:%s*", "") -- strip the file:line prefix the engine puts in front
+	return text
+end
+
+local function say(player: Player, text: string)
+	if Save then
+		pcall(function()
+			Save.toast(player, text)
+		end)
+	end
+	player:SetAttribute("BETA_TravelNote", text)
+	player:SetAttribute("BETA_TravelAt", os.clock())
+end
+
+local function optionsFor(door): TeleportOptions
+	local options = Instance.new("TeleportOptions")
+	-- Only an id and a name: teleport data is visible to the client, and the docs say keep it non-secure.
+	options:SetTeleportData({ from = game.PlaceId, door = door.key })
+	return options
+end
+
+local function nextToken(player: Player): number
+	tokens[player] = (tokens[player] or 0) + 1
+	return tokens[player]
+end
+
+local function finish(player: Player, door, reason: string, token: number?, text: string?)
+	if token and tokens[player] ~= token then
+		return
+	end
+	busy[player] = nil
+	player:SetAttribute("BETA_TravelState", "refused")
+	player:SetAttribute("BETA_TravelLast", reason)
+	print(string.format("[TravelDoors] REFUSED %s -> %s (%d): %s", player.Name, door.name, Places[door.key], reason))
+	say(player, text or Cfg.message)
+end
+
+local attempt
+
+local function succeed(player: Player, door, token: number?)
+	local myToken = token or tokens[player]
+	if not myToken or tokens[player] ~= myToken then
+		return
+	end
+	player:SetAttribute("BETA_TravelState", "asked")
+	print(string.format("[TravelDoors] asked Roblox to move %s to %s (%d)", player.Name, door.name, Places[door.key]))
+	-- The docs say a call can be accepted and still fail without an error. If the player is still here after
+	-- the settle delay and no retry has taken over this attempt, treat it as a refusal.
+	task.delay(Cfg.settleDelay, function()
+		if player.Parent == Players and tokens[player] == myToken and busy[player] == door
+			and player:GetAttribute("BETA_TravelState") == "asked" then
+			finish(player, door, "the player is still in this server after the call, so the jump did not happen", myToken)
+		end
+	end)
+end
+
+function attempt(player: Player, door, count: number, options: TeleportOptions?, token: number?)
+	local myToken = token or tokens[player]
+	if not myToken or tokens[player] ~= myToken then
+		return
+	end
+	if player.Parent ~= Players then
+		return
+	end
+	if count > Cfg.attempts then
+		finish(player, door, string.format("stopped after %d attempts, the docs' cap", Cfg.attempts), myToken)
+		return
+	end
+	local opts = options or optionsFor(door)
+	local ok, err = pcall(function()
+		return TeleportService:TeleportAsync(Places[door.key], { player }, opts)
+	end)
+	if ok then
+		succeed(player, door, myToken)
+		return
+	end
+	local reason = refusalOf(err)
+	player:SetAttribute("BETA_TravelLast", reason)
+	player:SetAttribute("BETA_TravelState", "trying")
+	print(string.format("[TravelDoors] attempt %d/%d refused %s -> %s (%d): %s",
+		count, Cfg.attempts, player.Name, door.name, Places[door.key], reason))
+	task.delay(Cfg.retryDelay, function()
+		if tokens[player] == myToken then
+			attempt(player, door, count + 1, opts, myToken)
+		end
+	end)
+end
+
+local function travel(player: Player, door)
+	local now = os.clock()
+	if lastTry[player] and now - lastTry[player] < Cfg.cooldown then
+		return
+	end
+	if busy[player] then
+		return
+	end
+	lastTry[player] = now
+	nextToken(player)
+	busy[player] = door
+	player:SetAttribute("BETA_TravelState", "trying")
+
+	-- Save first, then jump. The docs discard all local data at the teleport, so the profile must be written
+	-- before the call. Pass 5 round 14: when this place has no Save module, refuse the trip instead of
+	-- silently skipping the write and losing progress on the way through the door.
+	if not Save then
+		finish(player, door, "no Save module in this place, so the pre-travel save cannot run", nil, Cfg.noSaveMessage)
+		return
+	end
+	local ok, saved = pcall(function()
+		return Save.save(player)
+	end)
+	print(string.format("[TravelDoors] save before travel for %s: ok=%s saved=%s", player.Name, tostring(ok), tostring(saved)))
+	-- Pass 7 round 3: a failed or refused pre-travel save refuses the jump instead of risking lost progress.
+	if not ok or saved == false then
+		local why = if not ok then "pre-travel save failed: " .. tostring(saved) else "pre-travel save returned false"
+		finish(player, door, why, nil, Cfg.saveFailedMessage)
+		return
+	end
+
+	attempt(player, door, 1, nil)
+end
+
+-- ---------------------------------------------------------------- the portal loop
+-- Same shape as MineAir: fixed slots, one Heartbeat, nothing created while it runs. The bands turn every
+-- frame (one pivot per door); the brightness step and the hum are read four times a second.
+local function startPortalLoop(holder: Instance)
+	if workspace:GetAttribute("HG_PortalLoop") then
+		return
+	end
+	workspace:SetAttribute("HG_PortalLoop", true)
+	local RunService = game:GetService("RunService")
+	local turn = math.rad(Cfg.portal.turnDeg)
+	local slow = 0
+	local ticks, cpu, elapsed = 0, 0, 0
+	RunService.Heartbeat:Connect(function(dt)
+		if #rifts == 0 then
+			return
+		end
+		local t0 = os.clock()
+		ticks += 1
+		elapsed += dt
+		for _, r in ipairs(rifts) do
+			r.angle += turn * dt
+			if r.turn then
+				r.turn:PivotTo(r.centre * CFrame.Angles(0, 0, r.angle))
+			end
+		end
+		slow += dt
+		if slow >= 0.25 then
+			slow = 0
+				-- Pass 141: the step reads the NEAREST player, not the first one in the list. The brightness is
+			-- still set on the server, so every player sees the same glow; one player walking up lights it
+			-- for the room instead of the room lighting it for player one only.
+			for _, r in ipairs(rifts) do
+				local d = 1e6
+				for _, player in ipairs(Players:GetPlayers()) do
+					local char = player.Character
+					local root = char and char:FindFirstChild("HumanoidRootPart")
+					if root then
+						d = math.min(d, (r.centre.Position - (root :: any).Position).Magnitude)
+					end
+				end
+				local near = d <= Cfg.portal.nearStuds
+				r.rimLight.Brightness = if near then Cfg.portal.rimNear else Cfg.portal.rimFar
+				r.floorLight.Brightness = if near then Cfg.portal.floorNear else Cfg.portal.floorFar
+				local close = math.clamp(1 - d / Cfg.portal.humRange, 0, 1)
+				r.hum.Volume = Cfg.portal.humFar + (Cfg.portal.humNear - Cfg.portal.humFar) * close
+				r.near = near
+			end
+			holder:SetAttribute("PortalTicks", ticks)
+			holder:SetAttribute("PortalCpu", cpu)
+			holder:SetAttribute("PortalSeconds", elapsed)
+		end
+		cpu += os.clock() - t0
+	end)
+	print(string.format("[TravelDoors] portal loop: %d rifts, bands turn %.0f deg/s, step at %d studs",
+		#rifts, Cfg.portal.turnDeg, Cfg.portal.nearStuds))
+end
+
+-- ---------------------------------------------------------------- the start
+function Doors.start()
+	local layout = Cfg.byPlace[game.PlaceId]
+	if not layout then
+		print(string.format("[TravelDoors] place %d has no door layout, nothing built", game.PlaceId))
+		return nil
+	end
+
+	local holder = workspace:FindFirstChild(Cfg.folder)
+	if not holder then
+		holder = Instance.new("Folder")
+		holder.Name = Cfg.folder
+		holder.Parent = workspace
+	end
+	holder:SetAttribute("TravelMessage", Cfg.message)
+
+	-- Pass 5 round 13: the rift slots are module-global, so a second start must clear them before the
+	-- door loop adds this start's entries; otherwise old lights and blades stay in the portal loop twice.
+	for i = #rifts, 1, -1 do
+		rifts[i] = nil
+	end
+
+	local built = 0
+	local adopted = 0
+	for index, door in ipairs(layout.doors) do
+		local model, fresh = buildDoor(holder, door, index, layout.yaw)
+		local prompt = nil
+		for _, candidate in ipairs(model:GetDescendants()) do
+			if candidate:IsA("ProximityPrompt") and candidate.Name == "TravelPrompt" and candidate.Enabled then
+				prompt = candidate
+				break
+			end
+		end
+		if not prompt then
+			prompt = model:FindFirstChild("TravelPrompt", true)
+		end
+		if prompt and not prompt:GetAttribute("TravelWired") then
+			prompt:SetAttribute("TravelWired", true)
+			prompt.Triggered:Connect(function(player)
+				travel(player, door)
+			end)
+		end
+		if fresh then
+			built += 1
+		else
+			adopted += 1
+		end
+		print(string.format("[TravelDoors] %s %s at %s -> place %d, clear height %.2f studs",
+			door.name, if fresh then "built" else "adopted", tostring(door.here), Places[door.key],
+							tonumber(model:GetAttribute("ClearHeight")) or 0))
+	end
+
+	-- Pass 6 round 1: a second Doors.start must not connect a second set of watchers; duplicate
+	-- TeleportInitFailed and PlayerAdded handlers would retry and place arrivals twice.
+	if not watchersBound then
+		watchersBound = true
+		-- The docs: TeleportInitFailed fires on the server and the client when a request fails and the player does
+		-- not leave. It hands back options made to retry the same destination.
+		TeleportService.TeleportInitFailed:Connect(function(player, result, message, placeId, options)
+			local text = string.format("result=%s placeId=%s message=%s", tostring(result), tostring(placeId), tostring(message))
+			print("[TravelDoors] TeleportInitFailed on the server: " .. player.Name .. " " .. text)
+			player:SetAttribute("BETA_TravelLast", text)
+			local door = busy[player]
+			if options and door then
+				local token = nextToken(player)
+				player:SetAttribute("BETA_TravelState", "trying")
+				local wait = if result == Enum.TeleportResult.Flooded then Cfg.floodDelay else Cfg.retryDelay
+				task.delay(wait, function()
+					if player.Parent == Players and busy[player] == door and tokens[player] == token then
+						attempt(player, door, 2, options, token)
+					end
+				end)
+			end
+		end)
+
+		Players.PlayerRemoving:Connect(function(player)
+			lastTry[player] = nil
+			busy[player] = nil
+			tokens[player] = nil
+		end)
+	end
+
+	if layout.arrival and not arrivalBound then
+		arrivalBound = true
+		for _, player in ipairs(Players:GetPlayers()) do
+			watchArrival(player, layout)
+		end
+		Players.PlayerAdded:Connect(function(player)
+			watchArrival(player, layout)
+		end)
+	end
+
+	holder:SetAttribute("RiftCount", #rifts)
+	startPortalLoop(holder)
+	print(string.format("[TravelDoors] place %d: %d built, %d adopted, %d standing",
+		game.PlaceId, built, adopted, #holder:GetChildren()))
+	return holder
+end
+
+Doors.Config = Cfg
+
+-- In BETA this file is a ModuleScript and VillageCavern starts it. In the two map places it is a Script,
+-- so it starts itself.
+if script:IsA("Script") then
+	task.defer(function()
+		local ok, err = pcall(Doors.start)
+		if not ok then
+			print("[TravelDoors] did not start: " .. tostring(err))
+		end
+	end)
+end
+
+return Doors

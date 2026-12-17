@@ -1,0 +1,94 @@
+--!nonstrict
+-- ServerScriptService/HG_DeepGate  (Hollow Lanterns only)
+-- The Deep Road: stone gates that carry the player between the Level 3 landing and the deep
+-- cavern (shaft landing, then Deep Hall). No long tunnel is cut through the rock; the gate is
+-- the link. Each gate model in Workspace.HG_DeepGate has Target, ArrivePos and ArriveYaw.
+
+local Players = game:GetService("Players")
+
+local holder = workspace:WaitForChild("HG_DeepGate", 10)
+local cooldown = {}
+
+local zoneLight = nil
+do
+	local ok, mod = pcall(function()
+		return require(game:GetService("ServerScriptService").BetaServer:WaitForChild("ZoneLight", 5))
+	end)
+	if ok then
+		zoneLight = mod
+	end
+end
+
+local function refreshZone()
+	if zoneLight and type(zoneLight.refresh) == "function" then
+		pcall(zoneLight.refresh)
+	end
+end
+
+local function gateCount()
+	local n = 0
+	for _, m in ipairs(holder and holder:GetChildren() or {}) do
+		if m:IsA("Model") and m:GetAttribute("Target") then
+			n += 1
+		end
+	end
+	return n
+end
+
+local function send(player, gate)
+	local targetName = gate:GetAttribute("Target")
+	local target = type(targetName) == "string" and holder and holder:FindFirstChild(targetName)
+	if not target then
+		return
+	end
+	local pos = target:GetAttribute("ArrivePos")
+	local yaw = target:GetAttribute("ArriveYaw") or 0
+	if typeof(pos) ~= "Vector3" then
+		return
+	end
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not (root and humanoid and humanoid.Health > 0) then
+		return
+	end
+	local now = os.clock()
+	local last = cooldown[player]
+	if last and now - last < 1.5 then
+		return
+	end
+	cooldown[player] = now
+	-- FallSave sees this and forgets the old ground, so the gate drop is not treated as a fall.
+	player:SetAttribute("HG_DeepGateAt", now)
+	root.AssemblyLinearVelocity = Vector3.zero
+	root.AssemblyAngularVelocity = Vector3.zero
+	root.CFrame = CFrame.new(pos) * CFrame.Angles(0, math.rad(yaw), 0)
+	refreshZone()
+	print(string.format("[HG_DeepGate] %s %s -> %s at %.1f, %.1f, %.1f",
+		player.Name, gate.Name, target.Name, pos.X, pos.Y, pos.Z))
+end
+
+if holder then
+	local wired = 0
+	for _, gate in ipairs(holder:GetChildren()) do
+		if gate:IsA("Model") and gate:GetAttribute("Target") then
+			local prompt = gate:FindFirstChild("DeepPrompt", true)
+			if prompt and prompt:IsA("ProximityPrompt") then
+				prompt.Triggered:Connect(function(player)
+					send(player, gate)
+				end)
+				wired += 1
+			else
+				warn("[HG_DeepGate] gate " .. gate.Name .. " has no DeepPrompt")
+			end
+		end
+	end
+	print(string.format("[HG_DeepGate] ready: %d gates wired of %d", wired, gateCount()))
+else
+	warn("[HG_DeepGate] no HG_DeepGate holder found")
+end
+
+Players.PlayerRemoving:Connect(function(player)
+	cooldown[player] = nil
+end)
+

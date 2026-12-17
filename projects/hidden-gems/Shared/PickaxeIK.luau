@@ -1,0 +1,36 @@
+--!nonstrict
+-- ReplicatedStorage/Shared/PickaxeIK
+-- R6-only compatibility stub. Stock R6 has one arm block (`Right Arm`) with no elbow or hand
+-- chain, so the swing is written directly on the `Right Shoulder` Motor6D by `PickaxeSwing.playR6`.
+-- The old multi-part IK route is gone; kept as a disabled module so old loads do nothing.
+
+local PickaxeIK = {}
+
+PickaxeIK.ENABLED = false
+PickaxeIK.CHAIN = { "Right Arm" }
+PickaxeIK.TARGET_NAME = "HG_IKTarget"
+PickaxeIK.CONTROL_NAME = "HG_IKControl"
+PickaxeIK.CLIP_FRAMES = 20
+PickaxeIK.CLIP_SECONDS = 20 / 30
+
+function PickaxeIK.attach(character)
+	return nil, "disabled: R6 swing uses PickaxeSwing.playR6"
+end
+
+function PickaxeIK.clear(character)
+	if not character then
+		return
+	end
+	local root = character:FindFirstChild("HumanoidRootPart")
+	local target = root and root:FindFirstChild(PickaxeIK.TARGET_NAME)
+	if target then
+		target:Destroy()
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local control = humanoid and humanoid:FindFirstChild(PickaxeIK.CONTROL_NAME)
+	if control then
+		control:Destroy()
+	end
+end
+
+return PickaxeIK

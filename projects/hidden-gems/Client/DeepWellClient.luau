@@ -1,0 +1,774 @@
+-- StarterPlayerScripts/BetaClient/DeepWellClient
+-- The Deep Well summon screen: banner, pull buttons, reveal card, collection tab and the Gem
+-- Shards chip. It never decides a result: the server returns the roll and this script draws it.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
+local function findWait(parent: Instance, name: string)
+	local found = parent:FindFirstChild(name)
+	while not found do
+		task.wait(0.5)
+		found = parent:FindFirstChild(name)
+	end
+	return found
+end
+local remotes = findWait(ReplicatedStorage, "DeepWellRemotes")
+local getState = findWait(remotes, "GetState")
+local pullRemote = findWait(remotes, "Pull")
+local openRemote = findWait(remotes, "Open")
+
+-- the bible rank colours, identical to the seams, the tags and the drops
+local RANK_COLORS = {
+	C = Color3.fromRGB(206, 212, 214),
+	B = Color3.fromRGB(138, 206, 120),
+	A = Color3.fromRGB(78, 224, 230),
+	S = Color3.fromRGB(176, 132, 242),
+	SS = Color3.fromRGB(255, 255, 255),
+}
+local PULL_TIME = 3.5
+
+local function viewportW(): number
+	local camera = workspace.CurrentCamera
+	-- Pass 5 round 19: a missing camera must fall back to a 320 px phone, never a 1280 desktop.
+	return camera and camera.ViewportSize.X or 320
+end
+local function fit(cap: number): number
+	return math.min(cap, math.max(280, viewportW() - 24))
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "DeepWellGui"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = false
+gui.DisplayOrder = 5
+gui.Parent = playerGui
+
+local function corner(parent, r)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r)
+	c.Parent = parent
+end
+local function stroke(parent, t, color)
+	local s = Instance.new("UIStroke")
+	s.Thickness = t
+	s.Color = color
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = parent
+end
+local function label(parent, text, size, pos, font, color)
+	local l = Instance.new("TextLabel")
+	l.BackgroundTransparency = 1
+	l.Text = text
+	l.TextSize = size
+	l.Position = pos
+	l.Size = UDim2.fromScale(1, 1)
+	l.Font = font or Enum.Font.GothamBold
+	l.TextColor3 = color or Color3.fromRGB(255, 255, 255)
+	l.TextXAlignment = Enum.TextXAlignment.Left
+	l.Parent = parent
+	return l
+end
+
+-- 1. Shards chip, under the top bar the mine HUD already draws
+local dustChip = Instance.new("Frame")
+dustChip.Name = "DustChip"
+dustChip.AnchorPoint = Vector2.new(1, 0)
+dustChip.Position = UDim2.new(1, -12, 0, 68)
+dustChip.Size = UDim2.fromOffset(170, 38)
+dustChip.BackgroundColor3 = Color3.fromRGB(30, 22, 46)
+dustChip.Parent = gui
+corner(dustChip, 10)
+stroke(dustChip, 3, Color3.fromRGB(190, 140, 255))
+
+local dustIcon = Instance.new("Frame")
+dustIcon.Size = UDim2.fromOffset(16, 16)
+dustIcon.Position = UDim2.fromOffset(10, 11)
+dustIcon.Rotation = 45
+dustIcon.BackgroundColor3 = Color3.fromRGB(200, 160, 255)
+dustIcon.Parent = dustChip
+corner(dustIcon, 2)
+
+local dustLabel = label(dustChip, "0 SHARDS", 18, UDim2.fromOffset(36, 0), Enum.Font.GothamBold, Color3.fromRGB(235, 220, 255))
+dustLabel.Size = UDim2.new(1, -42, 1, 0)
+
+-- 2. Banner screen
+local screen = Instance.new("Frame")
+screen.Name = "Banner"
+screen.AnchorPoint = Vector2.new(0.5, 0.5)
+screen.Position = UDim2.fromScale(0.5, 0.5)
+screen.Size = UDim2.fromOffset(fit(600), 440)
+screen.BackgroundColor3 = Color3.fromRGB(20, 18, 30)
+screen.BackgroundTransparency = 0.04
+screen.Visible = false
+screen.Parent = gui
+corner(screen, 16)
+stroke(screen, 4, Color3.fromRGB(120, 90, 190))
+
+local art = Instance.new("Frame")
+art.Name = "Art"
+art.Position = UDim2.fromOffset(14, 14)
+art.Size = UDim2.fromOffset(572, 132)
+art.BackgroundColor3 = Color3.fromRGB(70, 40, 120)
+art.ClipsDescendants = true
+art.Parent = screen
+corner(art, 12)
+local grad = Instance.new("UIGradient")
+grad.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(60, 30, 120)),
+	ColorSequenceKeypoint.new(0.55, Color3.fromRGB(120, 70, 210)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(40, 170, 190)),
+})
+grad.Rotation = 25
+grad.Parent = art
+
+local ring = Instance.new("Frame")
+ring.Name = "Ring"
+ring.AnchorPoint = Vector2.new(0.5, 0.5)
+ring.Position = UDim2.fromScale(0.82, 0.5)
+ring.Size = UDim2.fromOffset(104, 104)
+ring.BackgroundTransparency = 1
+ring.Parent = art
+corner(ring, 60)
+	stroke(ring, 8, Color3.fromRGB(210, 180, 255))
+
+local artTitle = label(art, "DEEP WELL", 34, UDim2.fromOffset(22, 18), Enum.Font.GothamBlack, Color3.fromRGB(255, 240, 210))
+artTitle.Size = UDim2.new(0.7, 0, 0, 40)
+local artSub = label(art, "SUMMON THE GIRLS OF THE WELL", 18, UDim2.fromOffset(24, 62), Enum.Font.GothamBold, Color3.fromRGB(225, 210, 255))
+artSub.Size = UDim2.new(0.7, 0, 0, 20)
+
+-- Pass 144: the one close button, 100 x 26 in the top right corner, from Shared/CloseButton
+local closeBtn = CloseButton.make(screen, "Close")
+
+local balanceLabel = label(screen, "SHARDS 0", 20, UDim2.fromOffset(20, 158), Enum.Font.GothamBold, Color3.fromRGB(215, 190, 255))
+balanceLabel.Size = UDim2.new(1, -40, 0, 26)
+local costLabel = label(screen, "COST 50 PER PULL", 18, UDim2.fromOffset(20, 186), Enum.Font.GothamMedium, Color3.fromRGB(200, 195, 215))
+costLabel.Size = UDim2.new(1, -40, 0, 22)
+local oddsLabel = label(screen, "C 60%   B 28%   A 9%   S 2.5%   SS 0.5%", 15, UDim2.fromOffset(20, 210), Enum.Font.GothamMedium, Color3.fromRGB(170, 165, 190))
+oddsLabel.Size = UDim2.new(1, -40, 0, 20)
+local pityLabel = label(screen, "PITY  0/40 A+    0/200 S+", 15, UDim2.fromOffset(20, 232), Enum.Font.GothamMedium, Color3.fromRGB(170, 165, 190))
+pityLabel.Size = UDim2.new(1, -40, 0, 20)
+
+local function makeButton(text, x, color, enabled)
+	local b = Instance.new("TextButton")
+	b.Name = text
+	b.Position = UDim2.fromOffset(x, 268)
+	b.Size = UDim2.fromOffset(264, 62)
+	b.BackgroundColor3 = color
+	b.Text = text
+	b.Font = Enum.Font.GothamBlack
+	b.TextSize = 22
+	b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.AutoButtonColor = false
+	b.Parent = screen
+	corner(b, 12)
+	stroke(b, 3, Color3.fromRGB(0, 0, 0))
+	local scale = Instance.new("UIScale")
+	scale.Parent = b
+	if not enabled then
+		b.BackgroundColor3 = Color3.fromRGB(48, 48, 58)
+		b.TextColor3 = Color3.fromRGB(140, 140, 155)
+		b.Text = text .. "  COMING SOON"
+		b.TextSize = 18
+	end
+	b.MouseEnter:Connect(function()
+		if enabled then TweenService:Create(scale, TweenInfo.new(0.12), { Scale = 1.05 }):Play() end
+	end)
+	b.MouseLeave:Connect(function()
+		if enabled then TweenService:Create(scale, TweenInfo.new(0.12), { Scale = 1 }):Play() end
+	end)
+	b.MouseButton1Down:Connect(function()
+		if enabled then TweenService:Create(scale, TweenInfo.new(0.06), { Scale = 0.94 }):Play() end
+	end)
+	b.MouseButton1Up:Connect(function()
+		if enabled then TweenService:Create(scale, TweenInfo.new(0.1), { Scale = 1.05 }):Play() end
+	end)
+	return b
+end
+
+local pull1 = makeButton("PULL x1", 24, Color3.fromRGB(120, 70, 200), true)
+local pull10 = makeButton("PULL x10   450", 312, Color3.fromRGB(190, 120, 60), true)
+
+local collectionTab = Instance.new("TextButton")
+collectionTab.Name = "CollectionTab"
+collectionTab.Position = UDim2.fromOffset(24, 344)
+collectionTab.Size = UDim2.fromOffset(200, 40)
+collectionTab.BackgroundColor3 = Color3.fromRGB(44, 40, 58)
+collectionTab.Text = "COLLECTION"
+collectionTab.Font = Enum.Font.GothamBlack
+collectionTab.TextSize = 18
+collectionTab.TextColor3 = Color3.fromRGB(220, 215, 235)
+collectionTab.AutoButtonColor = false
+collectionTab.Parent = screen
+corner(collectionTab, 10)
+
+local collectionList = Instance.new("TextLabel")
+collectionList.BackgroundTransparency = 1
+collectionList.Position = UDim2.fromOffset(24, 388)
+collectionList.Size = UDim2.new(1, -48, 0, 44)
+collectionList.Font = Enum.Font.GothamMedium
+collectionList.TextSize = 18
+collectionList.TextXAlignment = Enum.TextXAlignment.Left
+collectionList.TextYAlignment = Enum.TextYAlignment.Top
+collectionList.TextWrapped = true
+collectionList.TextColor3 = Color3.fromRGB(210, 205, 225)
+collectionList.Text = "Collection: empty"
+collectionList.Parent = screen
+
+local function layoutBanner()
+	local w = fit(600)
+	local inner = w - 40
+	local stacked = w < 580
+	screen.Size = UDim2.fromOffset(w, if stacked then 506 else 452)
+	art.Size = UDim2.fromOffset(w - 28, 132)
+	artTitle.Size = UDim2.new(1, -44, 0, 40)
+	artTitle.TextSize = if stacked then 28 else 34
+	artSub.Size = UDim2.new(1, -44, 0, 20)
+	artSub.TextSize = if stacked then 14 else 18
+	if stacked then
+		pull1.Position = UDim2.fromOffset(20, 268)
+		pull1.Size = UDim2.fromOffset(inner, 56)
+		pull10.Position = UDim2.fromOffset(20, 332)
+		pull10.Size = UDim2.fromOffset(inner, 56)
+		collectionTab.Position = UDim2.fromOffset(20, 398)
+		collectionTab.Size = UDim2.fromOffset(inner, 44)
+		collectionList.Position = UDim2.fromOffset(20, 448)
+		collectionList.Size = UDim2.new(1, -40, 0, 44)
+	else
+		pull1.Position = UDim2.fromOffset(24, 268)
+		pull1.Size = UDim2.fromOffset(264, 62)
+		pull10.Position = UDim2.fromOffset(312, 268)
+		pull10.Size = UDim2.fromOffset(264, 62)
+		collectionTab.Position = UDim2.fromOffset(24, 344)
+		collectionTab.Size = UDim2.fromOffset(200, 44)
+		collectionList.Position = UDim2.fromOffset(24, 392)
+		collectionList.Size = UDim2.new(1, -48, 0, 44)
+	end
+end
+
+-- 3. Reveal card
+local reveal = Instance.new("TextButton")
+reveal.Text = ""
+reveal.AutoButtonColor = false
+reveal.Name = "Reveal"
+reveal.Size = UDim2.fromScale(1, 1)
+reveal.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+reveal.BackgroundTransparency = 0.35
+reveal.Visible = false
+reveal.Parent = gui
+
+local card = Instance.new("Frame")
+card.AnchorPoint = Vector2.new(0.5, 0.5)
+card.Position = UDim2.fromScale(0.5, 0.5)
+card.Size = UDim2.fromOffset(fit(380), 500)
+card.BackgroundColor3 = Color3.fromRGB(22, 20, 32)
+card.Parent = reveal
+corner(card, 18)
+stroke(card, 4, Color3.fromRGB(255, 255, 255))
+
+local band = Instance.new("Frame")
+band.Position = UDim2.fromOffset(0, 0)
+band.Size = UDim2.fromOffset(fit(380), 86)
+band.BackgroundColor3 = Color3.fromRGB(200, 200, 200)
+band.Parent = card
+corner(band, 18)
+
+local rankLabel = label(band, "A", 44, UDim2.fromOffset(20, 16), Enum.Font.GothamBlack, Color3.fromRGB(20, 20, 30))
+rankLabel.Size = UDim2.fromOffset(120, 54)
+local dupLabel = label(band, "DUPLICATE +25 SHARDS", 18, UDim2.fromOffset(20, 56), Enum.Font.GothamBold, Color3.fromRGB(40, 40, 50))
+dupLabel.Size = UDim2.new(1, -40, 0, 20)
+
+local nameLabel = label(card, "Mica Vale", 36, UDim2.fromOffset(20, 98), Enum.Font.GothamBlack, Color3.fromRGB(255, 240, 210))
+nameLabel.Size = UDim2.new(1, -40, 0, 44)
+local roleLabel = label(card, "MINER", 18, UDim2.fromOffset(22, 144), Enum.Font.GothamBold, Color3.fromRGB(190, 180, 220))
+roleLabel.Size = UDim2.new(1, -44, 0, 24)
+local lineLabel = label(card, "", 16, UDim2.fromOffset(22, 176), Enum.Font.GothamMedium, Color3.fromRGB(220, 215, 235))
+lineLabel.Size = UDim2.new(1, -44, 0, 80)
+lineLabel.TextWrapped = true
+lineLabel.TextYAlignment = Enum.TextYAlignment.Top
+
+local figure = Instance.new("Frame")
+figure.AnchorPoint = Vector2.new(0.5, 0)
+figure.Position = UDim2.fromScale(0.5, 0.52)
+figure.Size = UDim2.fromOffset(math.min(150, fit(380) - 80), math.min(150, fit(380) - 80))
+figure.BackgroundColor3 = Color3.fromRGB(40, 36, 56)
+figure.Parent = card
+corner(figure, 90)
+
+local figureHead = Instance.new("Frame")
+figureHead.AnchorPoint = Vector2.new(0.5, 0.5)
+figureHead.Position = UDim2.fromScale(0.5, 0.36)
+figureHead.Size = UDim2.fromOffset(56, 56)
+figureHead.BackgroundColor3 = Color3.fromRGB(232, 196, 168)
+figureHead.Parent = figure
+corner(figureHead, 10)
+local figureBody = Instance.new("Frame")
+figureBody.AnchorPoint = Vector2.new(0.5, 0.5)
+figureBody.Position = UDim2.fromScale(0.5, 0.78)
+figureBody.Size = UDim2.fromOffset(84, 70)
+figureBody.BackgroundColor3 = Color3.fromRGB(110, 140, 200)
+figureBody.Parent = figure
+corner(figureBody, 8)
+
+-- the girl card opens the gear panel: three sockets, the grades and the two weak buttons
+local shownGirl = "miner"
+local gearBtn = Instance.new("TextButton")
+gearBtn.Name = "Gear"
+gearBtn.Position = UDim2.fromOffset(16, 420)
+gearBtn.Size = UDim2.fromOffset(fit(380) - 32, 44)
+gearBtn.BackgroundColor3 = Color3.fromRGB(64, 56, 92)
+gearBtn.Text = "GEAR"
+gearBtn.Font = Enum.Font.GothamBlack
+gearBtn.TextSize = 17
+gearBtn.TextColor3 = Color3.fromRGB(235, 228, 250)
+gearBtn.AutoButtonColor = false
+gearBtn.Parent = card
+local gearCorner = Instance.new("UICorner")
+gearCorner.CornerRadius = UDim.new(0, 10)
+gearCorner.Parent = gearBtn
+local gearOpen = ReplicatedStorage:WaitForChild("GearOpen", 20)
+local deepWellOpen = ReplicatedStorage:WaitForChild("DeepWellOpen", 20)
+gearBtn.Activated:Connect(function()
+	-- Pass 4 round 16: the gear panel opens, so the Deep Well closes first.
+	screen.Visible = false
+	if gearOpen then
+		gearOpen:Fire(shownGirl)
+	end
+end)
+
+local skipLabel = label(card, "click to skip", 18, UDim2.new(0, 0, 1, -24), Enum.Font.GothamMedium, Color3.fromRGB(160, 155, 175))
+skipLabel.Size = UDim2.new(1, 0, 0, 18)
+skipLabel.TextXAlignment = Enum.TextXAlignment.Center
+
+local function layoutCard()
+	local w = fit(380)
+	card.Size = UDim2.fromOffset(w, 500)
+	band.Size = UDim2.fromOffset(w, 86)
+	nameLabel.Position = UDim2.fromOffset(20, 98)
+	roleLabel.Position = UDim2.fromOffset(22, 144)
+	lineLabel.Position = UDim2.fromOffset(22, 176)
+	local fig = math.min(150, w - 80)
+	figure.Size = UDim2.fromOffset(fig, fig)
+	figure.Position = UDim2.fromScale(0.5, 0.52)
+	gearBtn.Position = UDim2.fromOffset(16, 420)
+	gearBtn.Size = UDim2.fromOffset(w - 32, 44)
+end
+
+local flash = Instance.new("Frame")
+flash.Size = UDim2.fromScale(1, 1)
+flash.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+flash.BackgroundTransparency = 1
+flash.Visible = false
+flash.Parent = gui
+
+local state = { dust = 0, cost = 50, pityA = 0, pityS = 0, collection = {} }
+local shownDust = 0
+local revealToken = 0
+
+local function hideReveal()
+	revealToken += 1
+	reveal.Visible = false
+	flash.Visible = false
+end
+
+local dustToken = 0
+local function tickDust(from, to)
+	-- Pass 8 round 20: a new pull cancels the old counter tick, so a late tick never writes an
+	-- older balance over the newer one.
+	dustToken += 1
+	local token = dustToken
+	local n = 0
+	task.spawn(function()
+		while n < 12 do
+			if token ~= dustToken then return end
+			n += 1
+			dustLabel.Text = string.format("%d SHARDS", math.floor(from + (to - from) * (n / 12)))
+			dustChip.Visible = (math.floor(to) > 0)
+			task.wait(0.03)
+		end
+		if token ~= dustToken then return end
+		dustLabel.Text = string.format("%d SHARDS", to)
+		dustChip.Visible = (math.floor(to) > 0)
+	end)
+end
+
+local function applyState(s)
+	if type(s) ~= "table" then return end
+	state = s
+	costLabel.Text = "COST 50 PER PULL"
+	local dust = s.dust or 0
+	if type(dust) ~= "number" or dust ~= dust or dust == math.huge or dust == -math.huge then
+		dust = 0
+	end
+	shownDust = dust
+	dustLabel.Text = string.format("%d SHARDS", dust)
+	dustChip.Visible = (math.floor(dust) > 0)
+	balanceLabel.Text = string.format("SHARDS %d", s.dust or 0)
+	-- a currency is only on the HUD once the player has held some of it
+	balanceLabel.Visible = (s.dust or 0) > 0
+	pityLabel.Text = string.format("PITY  %d/40 A+    %d/200 S+", s.pityA or 0, s.pityS or 0)
+	local collection = s.collection or {}
+	local owned = {}
+	for id, count in pairs(collection) do
+		if count and count > 0 then
+			table.insert(owned, string.format("%s x%d", string.upper(id), count))
+		end
+	end
+	table.sort(owned)
+	collectionList.Text = #owned > 0 and ("Collection: " .. table.concat(owned, "   ")) or "Collection: empty"
+end
+
+dustLabel.Text = "0 SHARDS"
+dustChip.Visible = false
+task.spawn(function()
+	local ok, s = pcall(function()
+		return getState:InvokeServer()
+	end)
+	if ok then applyState(s) end
+end)
+
+openRemote.OnClientEvent:Connect(function(s)
+	-- Pass 4 round 16: opening the Deep Well closes the gear panel before it shows.
+	if deepWellOpen then
+		deepWellOpen:Fire()
+	end
+	applyState(s)
+	screen.Visible = true
+	art.Position = UDim2.fromOffset(-60, 14)
+	art.BackgroundTransparency = 0.5
+	TweenService:Create(art, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromOffset(14, 14), BackgroundTransparency = 0 }):Play()
+end)
+
+closeBtn.Activated:Connect(function()
+	screen.Visible = false
+end)
+
+collectionTab.Activated:Connect(function()
+	collectionList.Visible = not collectionList.Visible
+end)
+
+-- Pass 3 round 19: one paid pull at a time. A fast second tap waits for the first answer instead of
+-- sending a second paid InvokeServer and spending Shards twice while the first reveal is still in flight.
+local pulling = false
+local summary
+
+local function beginPull(): boolean
+	if pulling then
+		return false
+	end
+	pulling = true
+	pull1.Text = "..."
+	pull10.Text = "..."
+	-- Pass 4 round 15: a new pull closes any old overlay before the next result opens.
+	if summary then
+		summary.Visible = false
+	end
+	hideReveal()
+	return true
+end
+
+local function endPull()
+	pull1.Text = "PULL x1"
+	pull10.Text = "PULL x10   450"
+	pulling = false
+end
+
+local refreshToken = 0
+local function retryRefresh()
+	-- Pass 9 round 2: a failed refusal refresh retries, 1 s apart. Pass 11 round 3: ten tries.
+	-- Pass 12 round 3: keep retrying until a reply lands or a newer refresh supersedes this token.
+	-- Pass 12 round 4: a nil or non-table reply is not a state, so it retries too.
+	refreshToken += 1
+	local token = refreshToken
+	local function step()
+		task.delay(1, function()
+			if token ~= refreshToken then return end
+			local ok, fresh = pcall(function()
+				return getState:InvokeServer()
+			end)
+			if ok and type(fresh) == "table" then
+				applyState(fresh)
+				return
+			end
+			step()
+		end)
+	end
+	step()
+end
+
+pull1.Activated:Connect(function()
+	if not beginPull() then
+		return
+	end
+	local ok, result = pcall(function()
+		return pullRemote:InvokeServer(1)
+	end)
+	pcall(function()
+		if not ok or type(result) ~= "table" then return end
+		if not result.ok then
+			local okState, fresh = pcall(function()
+				return getState:InvokeServer()
+			end)
+			if okState then
+				applyState(fresh)
+			else
+				retryRefresh()
+			end
+			costLabel.Text = "NEED " .. tostring(state.cost or 50) .. " SHARDS  (" .. tostring(result.dust or 0) .. ")"
+			return
+		end
+		-- the server decided; this only draws it
+		local before = state.dust or 0
+		local okState, fresh = pcall(function()
+			return getState:InvokeServer()
+		end)
+		if okState then
+			applyState(fresh)
+		else
+			applyState({ dust = result.dust, cost = 50, pityA = result.pityAfter.A, pityS = result.pityAfter.S, collection = result.collection or state.collection })
+		end
+		tickDust(before, result.dust)
+		shownDust = result.dust
+		local color = RANK_COLORS[result.rank] or RANK_COLORS.C
+		band.BackgroundColor3 = color
+		stroke(card, 4, color)
+		rankLabel.Text = result.rank
+		dupLabel.Text = result.duplicate and ("DUPLICATE  +" .. tostring(result.refund) .. " SHARDS") or "NEW"
+		nameLabel.Text = result.girl.name
+		shownGirl = result.girl.id
+		roleLabel.Text = result.girl.role
+		lineLabel.Text = result.girl.line
+		skipLabel.Text = string.format("rank %s   |   pity %d/40   |   %d/200   |   click to skip", result.rank, result.pityAfter.A, result.pityAfter.S)
+
+					summary.Visible = false
+			hideReveal()
+			reveal.Visible = true
+			flash.Visible = true
+		flash.BackgroundTransparency = 0.05
+		TweenService:Create(flash, TweenInfo.new(0.45), { BackgroundTransparency = 1 }):Play()
+		card.Position = UDim2.fromScale(0.5, 0.62)
+		TweenService:Create(card, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromScale(0.5, 0.5) }):Play()
+		revealToken += 1
+		local token = revealToken
+		task.delay(PULL_TIME, function()
+			if token == revealToken then
+				reveal.Visible = false
+				flash.Visible = false
+			end
+		end)
+	end)
+	endPull()
+end)
+
+reveal.Activated:Connect(function()
+	hideReveal()
+end)
+
+player:GetAttributeChangedSignal("DW_Shards"):Connect(function()
+	local d = player:GetAttribute("DW_Shards")
+	if type(d) == "number" then
+		state.dust = d
+		balanceLabel.Text = string.format("SHARDS %d", d)
+		tickDust(shownDust, d)
+		shownDust = d
+	end
+end)
+
+
+-- PULL x10: ten rolls in one server call, then a ten-card summary
+summary = Instance.new("TextButton")
+summary.Name = "Bulk"
+summary.Size = UDim2.fromScale(1, 1)
+summary.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+summary.BackgroundTransparency = 0.35
+summary.Text = ""
+summary.AutoButtonColor = false
+summary.Visible = false
+summary.Parent = gui
+
+local summaryCard = Instance.new("Frame")
+summaryCard.AnchorPoint = Vector2.new(0.5, 0.5)
+summaryCard.Position = UDim2.fromScale(0.5, 0.5)
+summaryCard.Size = UDim2.fromOffset(fit(470), 480)
+summaryCard.BackgroundColor3 = Color3.fromRGB(22, 20, 32)
+summaryCard.Parent = summary
+corner(summaryCard, 18)
+stroke(summaryCard, 4, Color3.fromRGB(190, 140, 255))
+
+local summaryTitle = label(summaryCard, "TEN PULLS", 30, UDim2.fromOffset(20, 14), Enum.Font.GothamBlack, Color3.fromRGB(255, 240, 210))
+summaryTitle.Size = UDim2.new(1, -40, 0, 36)
+
+local summaryBody = label(summaryCard, "", 17, UDim2.fromOffset(20, 58), Enum.Font.GothamMedium, Color3.fromRGB(228, 222, 242))
+summaryBody.Size = UDim2.new(1, -40, 0, 370)
+summaryBody.TextYAlignment = Enum.TextYAlignment.Top
+summaryBody.TextWrapped = true
+
+local summaryFoot = label(summaryCard, "click to close", 18, UDim2.new(0, 0, 1, -26), Enum.Font.GothamMedium, Color3.fromRGB(160, 155, 175))
+summaryFoot.Size = UDim2.new(1, 0, 0, 18)
+summaryFoot.TextXAlignment = Enum.TextXAlignment.Center
+
+pull10.Activated:Connect(function()
+	if not beginPull() then
+		return
+	end
+	local ok, result = pcall(function()
+		return pullRemote:InvokeServer(10)
+	end)
+	pcall(function()
+		if not ok or type(result) ~= "table" then
+			return
+		end
+		if not result.ok then
+			-- Pass 7 round 14: a refused ten pull refreshes state through getState like the single pull.
+			local okState, fresh = pcall(function()
+				return getState:InvokeServer()
+			end)
+			if okState then
+				applyState(fresh)
+			else
+				retryRefresh()
+			end
+			costLabel.Text = "NEED " .. tostring(result.cost or 450) .. " SHARDS  (" .. tostring(result.dust or 0) .. ")"
+			return
+		end
+		local before = state.dust or 0
+		local order = { C = 1, B = 2, A = 3, S = 4, SS = 5 }
+		local lines = {}
+		local best = "C"
+		for i, r in ipairs(result.results) do
+			table.insert(lines, string.format("%2d.  %s   %s   %s", i, r.rank, r.girl.name, r.duplicate and "DUPLICATE" or "NEW"))
+			if order[r.rank] > order[best] then
+				best = r.rank
+			end
+		end
+		table.insert(lines, "")
+		table.insert(lines, string.format("cost 450   Shards %d   pity %d/40   %d/200", result.dust, result.pityAfter.A, result.pityAfter.S))
+		table.insert(lines, "best rank " .. best)
+					summaryBody.Text = table.concat(lines, "\n")
+			hideReveal()
+			summary.Visible = true
+		stroke(summaryCard, 4, RANK_COLORS[best] or RANK_COLORS.C)
+		local okState, fresh = pcall(function()
+			return getState:InvokeServer()
+		end)
+		if okState then
+			applyState(fresh)
+		else
+			-- Pass 7 round 13: draw the bulk result's dust and pity when getState fails.
+			local after = result.pityAfter or {}
+			applyState({ dust = result.dust, cost = 450, pityA = after.A or 0, pityS = after.S or 0, collection = result.collection or state.collection })
+		end
+		tickDust(before, result.dust)
+		shownDust = result.dust
+	end)
+	endPull()
+end)
+
+summary.Activated:Connect(function()
+	summary.Visible = false
+end)
+
+-- Pass 4 round 16: opening the gear panel closes every Deep Well overlay.
+local function closeDeepWell()
+	screen.Visible = false
+	if summary then
+		summary.Visible = false
+	end
+	hideReveal()
+end
+if gearOpen then
+	gearOpen.Event:Connect(function()
+		closeDeepWell()
+	end)
+end
+
+-- The well calls out when the balance first covers a pull.
+local readyToast = nil
+local readyToken = 0
+local readyFolder = game:GetService("ReplicatedStorage"):FindFirstChild("DeepWellRemotes")
+if readyFolder then
+	local readyEvent = readyFolder:FindFirstChild("Ready")
+	local toast = Instance.new("TextLabel")
+	toast.Name = "Ready"
+	toast.AnchorPoint = Vector2.new(0.5, 0)
+	toast.Position = UDim2.new(0.5, 0, 0, 134)
+	toast.Size = UDim2.fromOffset(fit(560), 56)
+	toast.BackgroundColor3 = Color3.fromRGB(28, 20, 46)
+	toast.BackgroundTransparency = 0.08
+	toast.Font = Enum.Font.GothamBlack
+	toast.TextSize = 16
+	toast.TextWrapped = true
+	toast.TextYAlignment = Enum.TextYAlignment.Center
+	toast.TextColor3 = Color3.fromRGB(255, 240, 210)
+	toast.Text = "THE DEEP WELL IS READY"
+	toast.Visible = false
+	toast.Parent = gui
+	readyToast = toast
+	corner(toast, 12)
+	stroke(toast, 3, Color3.fromRGB(176, 132, 242))
+	if readyEvent then
+		readyEvent.OnClientEvent:Connect(function(dust)
+			-- Pass 4 round 17: each ready event gets its own token, so an older fade cannot hide a newer toast.
+			readyToken += 1
+			local token = readyToken
+			toast.Text = "THE DEEP WELL IS READY - " .. tostring(dust) .. " SHARDS"
+			toast.Visible = true
+			toast.TextTransparency = 0
+			task.delay(4, function()
+				if token ~= readyToken then
+					return
+				end
+				for i = 1, 10 do
+					if token ~= readyToken then
+						return
+					end
+					toast.TextTransparency = i / 10
+					task.wait(0.08)
+				end
+				if token ~= readyToken then
+					return
+				end
+				toast.Visible = false
+				toast.TextTransparency = 0
+			end)
+		end)
+	end
+end
+
+local function layoutAll()
+	layoutBanner()
+	layoutCard()
+	summaryCard.Size = UDim2.fromOffset(fit(470), 480)
+	if readyToast then
+		readyToast.Size = UDim2.fromOffset(fit(560), 56)
+	end
+end
+local boundCamera = nil
+local hasBound = false
+local viewportConnection = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if hasBound and camera == boundCamera then
+		return
+	end
+	hasBound = true
+	if viewportConnection then
+		viewportConnection:Disconnect()
+		viewportConnection = nil
+	end
+	boundCamera = camera
+	if camera and camera.GetPropertyChangedSignal then
+		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutAll)
+	end
+	layoutAll()
+end
+if workspace.GetPropertyChangedSignal then
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+end
+bindCamera()
+
+return "DeepWellClient ready"

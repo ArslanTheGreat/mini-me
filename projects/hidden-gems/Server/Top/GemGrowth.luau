@@ -1,0 +1,155 @@
+local Shared = game.ReplicatedStorage.Shared
+local Config = require(Shared.Config)
+local Roster = require(Shared.Roster)
+local C = Config.outfitters
+local E = Config.economy
+local Growth = {}
+
+local function copiesOf(p,id)
+	return p.inventory["copy:"..id] or 0
+end
+
+-- A step (a level) is stored on the profile as p.gemkin[id]. It is only ever bought: Growth.upgrade spends
+-- the copies and writes the step, and this function only reads that number. Nothing is inferred from the
+-- copy count, so the step a player sees is the step the server bought for them.
+function Growth.level(p,id)
+	if p.gemkin and type(p.gemkin[id]) == "number" then
+		return p.gemkin[id]
+	end
+	return 0
+end
+
+function Growth.progress(p,id)
+	local level = Growth.level(p,id)
+	return level, copiesOf(p,id), C.steps[level+1]
+end
+
+-- what the next step costs in copies, or nil at the top step
+function Growth.cost(p,id)
+	local level = Growth.level(p,id)
+	if level >= C.maxLevel then return nil end
+	return C.levelCost[level+1]
+end
+
+-- effect one: her share of the seam rate. 1 at step 0, + C.rateStep per step.
+function Growth.share(p,id)
+	return E.idleWorkRate * (1 + C.rateStep*Growth.level(p,id))
+end
+
+-- effect two: the wait before a spent idle seam comes back, from the crew's best step.
+function Growth.refill(p)
+	local best = 0
+	for _,worker in ipairs(p.team or {}) do
+		local level = Growth.level(p,worker.id)
+		if level > best then best = level end
+	end
+	return math.max(C.refillFloor, 1 - C.refillStep*best)
+end
+
+function Growth.cut(p,node,q)
+	local chance = 0
+	for _,worker in ipairs(p.team or {}) do
+		local id = worker.id
+		local row = Roster.byId[id]
+		if row and p.cards and p.cards.met[id] and E.idleGrades[Roster.tierRank[row.rarity]] >= q then
+			chance += C.gradeStep*Growth.level(p,id)
+		end
+	end
+	local grade = q
+	if q < #Config.gradeNames and math.random() < math.min(chance,C.gradeCap) then grade += 1 end
+	local key = "gem:"..node:GetAttribute("Variant")..":"..Config.gradeNames[grade]
+	p.inventory[key] = (p.inventory[key] or 0)+1
+end
+
+function Growth.bag(p)
+	local fragments,gems = {},{}
+	for key,count in p.inventory do
+		if type(key)~="string" or type(count)~="number" or count<=0 then continue end
+		local family = key:match("^fragment:(.+)$")
+		if family then fragments[family]=count end
+		local variant,grade = key:match("^gem:(.+):([IV]+)$")
+		if variant then gems[variant.." · "..grade]=count end
+	end
+	for _,core in ipairs(p.cores or {}) do
+		local key=(core.variant or core.Variant or "Core").." · "..(core.gradeName or Config.gradeNames[core.grade] or "—")
+		gems[key]=(gems[key] or 0)+1
+	end
+	return {shards=p.wallet.shards,fragments=fragments,gems=gems}
+end
+
+-- ---------------------------------------------------------------- the screen
+-- One row per Gemkin the player holds. Numbers only: the client prints them and never decides one.
+function Growth.row(p,id)
+	local row = Roster.byId[id]
+	if not row then return nil end
+	local level = Growth.level(p,id)
+	local count = copiesOf(p,id)
+	local cost = Growth.cost(p,id)
+	return {
+		id = id,
+		name = row.name or row[2] or id,
+		family = row.family or row[3] or "",
+		copies = count,
+		level = level,
+		maxLevel = C.maxLevel,
+		cost = cost,
+		canUpgrade = cost ~= nil and count >= cost,
+		share = C.rateStep*level,
+		shareStep = C.rateStep,
+		refill = C.refillStep*level,
+		refillStep = C.refillStep,
+	}
+end
+
+function Growth.owned(p)
+	local seen, ids = {}, {}
+	for key in p.inventory do
+		local id = if type(key) == "string" then key:match("^copy:(.+)$") else nil
+		if id and not seen[id] and Roster.byId[id] then
+			seen[id] = true
+			table.insert(ids,id)
+		end
+	end
+	for id, level in p.gemkin or {} do
+		if not seen[id] and tonumber(level) and tonumber(level) > 0 and Roster.byId[id] then
+			seen[id] = true
+			table.insert(ids,id)
+		end
+	end
+	table.sort(ids,function(a,b)
+		return tostring(Roster.byId[a].name or a) < tostring(Roster.byId[b].name or b)
+	end)
+	local out = {}
+	for _,id in ipairs(ids) do
+		local row = Growth.row(p,id)
+		if row then table.insert(out,row) end
+	end
+	return out
+end
+
+function Growth.screen(p)
+	local list = Growth.owned(p)
+	local held = 0
+	for _,row in ipairs(list) do held += 1 end
+	return { gemkin = list, held = held }
+end
+
+-- The one write the client can ask for: check the copies, spend them, raise the step. Server only.
+function Growth.upgrade(p,id)
+	local row = if type(id) == "string" then Roster.byId[id] else nil
+	if not row then return false, "No such Gemkin" end
+	local name = tostring(row.name or id)
+	local level = Growth.level(p,id)
+	if level >= C.maxLevel then return false, name.." is at the top step" end
+	local cost = C.levelCost[level+1]
+	local count = copiesOf(p,id)
+	if count < cost then
+		return false, string.format("%d more copies for %s", cost-count, name)
+	end
+	p.inventory["copy:"..id] = count-cost
+	p.gemkin = p.gemkin or {}
+	p.gemkin[id] = level+1
+	return true, string.format("%s is now step %d of %d, %d copies spent", name, level+1, C.maxLevel, cost)
+end
+
+return Growth

@@ -1,0 +1,311 @@
+--!nonstrict
+-- StarterPlayerScripts/BetaClient/ToolInput
+-- Pass 111: one input path for every tool except the pickaxe. The pickaxe keeps its own `HG_Swing` binding in
+-- MineLifeClient, so this file never binds the pickaxe and never binds a second time.
+--
+-- Owner's rule, given twice: no SWING button, no SPRINT button, no BOARD button. The same applies to every
+-- tool here. `BindAction(..., false, ...)` is the important argument: false means no touch button is created.
+-- A tap anywhere in the world uses the tool in the hand.
+--
+-- The server owns the truth: it checks the cooldown and sets `LanternOn`, `SpyglassOn` and `Blocking` on the
+-- player. This file only makes those three read on screen, and never trusts a local timer for the hit.
+--
+-- Pass 169: the three views are event driven. There is no Heartbeat: the character and tool children, the
+-- ToolId/BaseColour tool attributes and the three player attributes call sync(), and each property is only
+-- written when its value changes.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ContextActionService = game:GetService("ContextActionService")
+
+local player = Players.LocalPlayer
+
+-- the five tools this file drives, in the order the HUD checker expects
+local TOOLS = { "sack", "lantern", "spyglass", "shield", "bandage" }
+
+local function isToolId(id: string): boolean
+	for _, name in ipairs(TOOLS) do
+		if name == id then
+			return true
+		end
+	end
+	return false
+end
+
+-- the tool in her hand that this file owns, never the pickaxe
+local function equippedTool(): Tool?
+	local char = player.Character
+	if not char then
+		return nil
+	end
+	for _, child in ipairs(char:GetChildren()) do
+		if child:IsA("Tool") then
+			local id = child:GetAttribute("ToolId")
+			if type(id) == "string" and isToolId(id) then
+				return child
+			end
+		end
+	end
+	return nil
+end
+
+local function cooldownOf(tool: Tool): number
+	local cd = tool:GetAttribute("Cooldown")
+	if type(cd) ~= "number" or cd <= 0 then
+		return 0.4
+	end
+	return cd
+end
+
+local lastUse: { [string]: number } = {}
+
+local function ready(id: string, tool: Tool): boolean
+	local now = os.clock()
+	local last = lastUse[id] or -100
+	if now - last < cooldownOf(tool) then
+		return false
+	end
+	lastUse[id] = now
+	return true
+end
+
+-- Pass 8 round 2: useTool refreshes the tool view first, so a camera swap without the CurrentCamera
+-- signal catches up on the next tap instead of waiting for a spyglass toggle.
+local syncHook: (() -> ())? = nil
+
+-- one place that decides what a use means on this client, so the binding and Tool.Activated cannot drift
+local function useTool(source: string)
+	if syncHook then
+		syncHook()
+	end
+	local tool = equippedTool()
+	if not tool then
+		return
+	end
+	local id = tool:GetAttribute("ToolId")
+	if type(id) ~= "string" then
+		return
+	end
+	if not ready(id, tool) then
+		return
+	end
+	-- the server opens HG_ToolUse in ReplicatedStorage; a folder of the same name is accepted too
+	local use = ReplicatedStorage:FindFirstChild("HG_ToolUse")
+	if not use then
+		local folder = ReplicatedStorage:FindFirstChild("HG_ToolRemotes")
+		use = folder and folder:FindFirstChild("HG_ToolUse")
+	end
+	if use and use:IsA("RemoteEvent") then
+		use:FireServer(id)
+	end
+	-- one line so the log shows the tap reached us
+	print(string.format("[Tool] %s used from %s", id, source))
+end
+
+local function onAction(_name: string, state: Enum.UserInputState)
+	if state == Enum.UserInputState.Begin then
+		useTool("binding")
+	end
+	return Enum.ContextActionResult.Pass
+end
+
+-- false: no touch button. This is the owner's rule, and it is the only safe value here.
+-- Pass 168: Q stays free for the world TakePrompt; right click and ButtonY only.
+ContextActionService:BindAction("HG_Use", onAction, false,
+	Enum.UserInputType.MouseButton2, Enum.KeyCode.ButtonY)
+
+-- the desktop second trigger, hooked once per tool so a re-equip does not stack connections
+local hooked: { [Tool]: boolean } = {}
+
+local function hookTool(tool: Instance)
+	if not tool:IsA("Tool") or hooked[tool] then
+		return
+	end
+	local id = tool:GetAttribute("ToolId")
+	if type(id) ~= "string" or not isToolId(id) then
+		return
+	end
+	hooked[tool] = true
+	tool.Activated:Connect(function()
+		useTool("activated")
+	end)
+end
+
+-- ---------------------------------------------------------------- what the server says, shown on the client
+local function handleOf(tool: Tool): BasePart?
+	local h = tool:FindFirstChild("Handle")
+	if h and h:IsA("BasePart") then
+		return h
+	end
+	return nil
+end
+
+local lanternLight: PointLight? = nil
+local spyglassBase: number? = nil
+local spyglassCamera: Camera? = nil
+local shieldHandle: BasePart? = nil
+local shieldTool: Tool? = nil
+local shieldBase: Color3? = nil
+
+local function showLantern(onNow: boolean)
+	local tool = if onNow then equippedTool() else nil
+	local id = tool and tool:GetAttribute("ToolId")
+	local handle = if id == "lantern" then handleOf(tool) else nil
+	if not handle then
+		if lanternLight then
+			lanternLight:Destroy()
+			lanternLight = nil
+		end
+		return
+	end
+	if lanternLight and lanternLight.Parent == handle then
+		if not lanternLight.Enabled or lanternLight.Brightness ~= 1.4 then
+			lanternLight.Enabled = true
+			lanternLight.Brightness = 1.4
+		end
+		return
+	end
+	if lanternLight then
+		lanternLight:Destroy()
+	end
+	local light = Instance.new("PointLight")
+	light.Name = "HG_LanternLight"
+	light.Color = Color3.fromRGB(255, 214, 150)
+	light.Brightness = 1.4
+	light.Range = 22
+	light.Shadows = false
+	light.Enabled = true
+	light.Parent = handle
+	lanternLight = light
+end
+
+local function showSpyglass(onNow: boolean)
+	local camera = workspace.CurrentCamera
+	if onNow and camera then
+		-- Pass 7 round 4: follow the live camera. A camera swap restores the old camera and saves the
+		-- new camera's own base FOV before zooming it, so neither camera is left wrong.
+		if spyglassCamera ~= camera then
+			if spyglassCamera and spyglassBase then
+				spyglassCamera.FieldOfView = spyglassBase
+			end
+			spyglassCamera = camera
+			spyglassBase = camera.FieldOfView
+		elseif not spyglassBase then
+			spyglassBase = camera.FieldOfView
+		end
+		if camera.FieldOfView ~= 24 then
+			camera.FieldOfView = 24
+		end
+	elseif spyglassBase then
+		local cam = spyglassCamera or camera or workspace.CurrentCamera
+		if cam then
+			cam.FieldOfView = spyglassBase
+		end
+		spyglassBase = nil
+		spyglassCamera = nil
+	end
+end
+
+local function restoreShield()
+	if shieldHandle then
+		local base = if shieldTool then shieldTool:GetAttribute("BaseColour") else nil
+		if typeof(base) ~= "Color3" then
+			base = shieldBase
+		end
+		if shieldHandle.Parent and typeof(base) == "Color3" and shieldHandle.Color ~= base then
+			shieldHandle.Color = base
+		end
+	end
+	shieldHandle = nil
+	shieldTool = nil
+	shieldBase = nil
+end
+
+local function showShield(blocking: boolean)
+	local tool = equippedTool()
+	local id = tool and tool:GetAttribute("ToolId")
+	local handle = if id == "shield" then handleOf(tool) else nil
+	local base = if tool then tool:GetAttribute("BaseColour") else nil
+	if not handle or not tool or typeof(base) ~= "Color3" then
+		-- Pass 7 round 5: unequipping or swapping away from a blocking shield restores the old handle.
+		restoreShield()
+		return
+	end
+	if shieldHandle ~= handle then
+		restoreShield()
+		shieldHandle = handle
+		shieldTool = tool
+		shieldBase = base
+	end
+	local wanted = if blocking then Color3.fromRGB(206, 214, 226) else base
+	if handle.Color ~= wanted then
+		handle.Color = wanted
+	end
+end
+
+local function sync()
+	local tool = equippedTool()
+	local id = if tool then tool:GetAttribute("ToolId") else nil
+	showLantern(id == "lantern" and player:GetAttribute("LanternOn") == true)
+	showSpyglass(id == "spyglass" and player:GetAttribute("SpyglassOn") == true)
+	showShield(id == "shield" and player:GetAttribute("Blocking") == true)
+end
+syncHook = sync
+
+-- ---------------------------------------------------------------- event wiring
+local watched: { [Tool]: boolean } = {}
+
+local function watchTool(tool: Instance)
+	if not tool:IsA("Tool") or watched[tool] then
+		return
+	end
+	watched[tool] = true
+	hookTool(tool)
+	tool:GetAttributeChangedSignal("ToolId"):Connect(function()
+		hookTool(tool)
+		sync()
+	end)
+	tool:GetAttributeChangedSignal("BaseColour"):Connect(sync)
+end
+
+local watchedChar: Model? = nil
+
+local function watchCharacter(char: Model?)
+	if watchedChar == char then
+		return
+	end
+	watchedChar = char
+	if char then
+		for _, child in ipairs(char:GetChildren()) do
+			watchTool(child)
+		end
+		char.ChildAdded:Connect(function(child)
+			watchTool(child)
+			sync()
+		end)
+		char.ChildRemoved:Connect(function()
+			sync()
+		end)
+	end
+	sync()
+end
+
+player:GetAttributeChangedSignal("LanternOn"):Connect(sync)
+player:GetAttributeChangedSignal("SpyglassOn"):Connect(sync)
+player:GetAttributeChangedSignal("Blocking"):Connect(sync)
+if workspace.GetPropertyChangedSignal then
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(sync)
+end
+
+player.CharacterAdded:Connect(watchCharacter)
+if player.Character then
+	watchCharacter(player.Character)
+end
+player.CharacterRemoving:Connect(function()
+	showLantern(false)
+	showSpyglass(false)
+	showShield(false)
+end)
+
+print("[Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing")
+return "ToolInput ready"

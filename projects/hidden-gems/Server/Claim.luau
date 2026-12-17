@@ -1,0 +1,870 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/Claim
+-- The claim: a row of small plots past the shop. A player claims one for free, the sign post shows
+-- the owner's name, the best gem and the best girl, a three-tier shelf shows them to everyone, the
+-- shelf pays a small Shards trickle while the owner plays, a hoist arm rises with each payment, and up
+-- to eight hours of trickle wait for the owner while they are away.
+-- Nothing here touches the seams, the rush, the chain, the creatures, the girls or the HUD.
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local DataStoreService = game:GetService("DataStoreService")
+
+-- A core carries gradeName ('I' to 'V') and grade (1 to 5). Reading the number against names never
+-- matched, so the rule is shared with Shop in one pure module.
+local GradeLabel = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("GradeLabel"))
+
+local Claim = {}
+
+Claim.PLOT_COUNT = 6
+Claim.PLOT_SIZE = 20
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config"))
+local Economy = Config.economy
+
+Claim.TRICKLE_CAP = Economy.claimTrickleCap -- Shards per minute, never more
+Claim.OFFLINE_CAP = Economy.claimOfflineCapHours * 3600 -- hours of trickle at most
+Claim.PAY_EVERY = 30
+
+local STORE = "HiddenGemsBetaClaim1"
+local store = nil
+local holder = nil
+local plots = {}
+local byPlayer = {}
+local lastSeen = {}
+local savedOwner = {}
+local setPendingText
+
+local function corner()
+	return Enum.Material.SmoothPlastic
+end
+
+local function part(parent, name, size, cf, colour, material, extra)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = cf
+	p.Color = colour
+	p.Material = material or corner()
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.CastShadow = false
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	if extra then
+		for k, v in pairs(extra) do
+			p[k] = v
+		end
+	end
+	p.Parent = parent
+	return p
+end
+
+local function board(parent, name, size, cf, faces, lines)
+	local b = part(parent, name, size, cf, Color3.fromRGB(26, 22, 18), Enum.Material.SmoothPlastic, { CanQuery = true })
+	for _, face in ipairs(faces) do
+		local gui = Instance.new("SurfaceGui")
+		gui.Name = "Text"
+		gui.Face = face
+		gui.CanvasSize = Vector2.new(640, 320)
+		gui.Parent = b
+		local list = Instance.new("Frame")
+		list.BackgroundTransparency = 1
+		list.Size = UDim2.fromScale(1, 1)
+		list.Parent = gui
+		local layout = Instance.new("UIListLayout")
+		layout.FillDirection = Enum.FillDirection.Vertical
+		layout.Padding = UDim.new(0, 4)
+		layout.SortOrder = Enum.SortOrder.LayoutOrder
+		layout.Parent = list
+		local out = {}
+		for index, spec in ipairs(lines) do
+			local label = Instance.new("TextLabel")
+			label.Name = "Line" .. index
+			label.LayoutOrder = index
+			label.BackgroundTransparency = 1
+			label.Size = UDim2.new(1, 0, 0, spec.height or 60)
+			label.Font = spec.font or Enum.Font.GothamBold
+			label.TextScaled = true
+			label.TextXAlignment = spec.align or Enum.TextXAlignment.Center
+			label.TextColor3 = spec.color or Color3.fromRGB(240, 236, 226)
+			label.Text = spec.text or ""
+			label.Parent = list
+			table.insert(out, label)
+		end
+		_ = out
+	end
+	return b
+end
+
+local function setLine(signBoard, index: number, text: string, colour: Color3?)
+	if not signBoard then
+		return
+	end
+	for _, d in ipairs(signBoard:GetDescendants()) do
+		if d:IsA("TextLabel") and d.Name == "Line" .. index then
+			d.Text = text
+			if colour then
+				d.TextColor3 = colour
+			end
+		end
+	end
+end
+
+-- ---------------------------------------------------------------- where the plots go
+local function scanSpots(): { Vector3 }
+	local rp = RaycastParams.new()
+	rp.FilterType = Enum.RaycastFilterType.Exclude
+	rp.FilterDescendantsInstances = { holder, workspace:FindFirstChild("BETA_Nodes"), workspace:FindFirstChild("TownFolk") }
+	local op = OverlapParams.new()
+	op.FilterType = Enum.RaycastFilterType.Exclude
+	op.FilterDescendantsInstances = rp.FilterDescendantsInstances
+	local found = {}
+	for x = 4210, 4520, 5 do
+		for z = 650, 826, 5 do
+			local hit = workspace:Raycast(Vector3.new(x, 40, z), Vector3.new(0, -70, 0), rp)
+			if hit and hit.Position.Y > -1 and hit.Position.Y < 4 then
+				local box = workspace:GetPartBoundsInBox(CFrame.new(x, hit.Position.Y + 5, z), Vector3.new(17, 10, 17), op)
+				local tall = 0
+				for _, other in ipairs(box) do
+					if other:IsA("BasePart") and other.Size.Y > 2 then
+						tall += 1
+					end
+				end
+				if tall == 0 then
+					table.insert(found, Vector3.new(x, hit.Position.Y, z))
+				end
+			end
+		end
+	end
+	-- a row: greedy, keep the spacing, and stay on one band so the plots line up
+	local row = {}
+	for _, spot in ipairs(found) do
+		local ok = true
+		for _, other in ipairs(row) do
+			if (other - spot).Magnitude < Claim.PLOT_SIZE + 2 then
+				ok = false
+				break
+			end
+		end
+		for _, other in ipairs(row) do
+			if math.abs(other.Z - spot.Z) > 12 then
+				ok = false
+				break
+			end
+		end
+		if ok then
+			table.insert(row, spot)
+		end
+		if #row >= Claim.PLOT_COUNT then
+			break
+		end
+	end
+	return row
+end
+
+-- ---------------------------------------------------------------- one plot
+local function buildPlot(index: number, centre: Vector3)
+	local model = Instance.new("Model")
+	model.Name = "Claim_" .. index
+	local base = CFrame.new(centre + Vector3.new(0, 0, 0))
+	local half = Claim.PLOT_SIZE / 2
+
+	-- a soft stone pad, so the plot reads as a plot from the street
+	part(model, "Pad", Vector3.new(Claim.PLOT_SIZE, 0.4, Claim.PLOT_SIZE), base + Vector3.new(0, 0.2, 0),
+		Color3.fromRGB(212, 202, 186), Enum.Material.Slate)
+
+	-- low fence: corner posts stand, rails lie low and do not collide
+	for _, cornerSpec in ipairs({
+		{ -half, -half }, { half, -half }, { -half, half }, { half, half },
+	}) do
+		part(model, "Fence post", Vector3.new(0.8, 2.6, 0.8), base + Vector3.new(cornerSpec[1], 1.3, cornerSpec[2]),
+			Color3.fromRGB(150, 112, 68), Enum.Material.WoodPlanks, { CanCollide = true, CanQuery = true })
+	end
+	for _, rail in ipairs({
+		{ 0, -half, Claim.PLOT_SIZE, 0.35 }, { 0, half, Claim.PLOT_SIZE, 0.35 },
+	}) do
+		part(model, "Fence rail", Vector3.new(rail[3], 0.3, 0.25), base + Vector3.new(rail[1], 1.2, rail[2]),
+			Color3.fromRGB(178, 136, 84), Enum.Material.WoodPlanks)
+	end
+	for _, rail in ipairs({
+		{ -half, 0 }, { half, 0 },
+	}) do
+		part(model, "Fence rail", Vector3.new(0.25, 0.3, Claim.PLOT_SIZE), base + Vector3.new(rail[1], 1.2, rail[2]),
+			Color3.fromRGB(178, 136, 84), Enum.Material.WoodPlanks)
+	end
+
+	-- the shelf: three tiers, six sockets, two per tier
+	local shelfAt = (base * CFrame.new(-3.6, 0, 2.6)).Position
+	for tier = 1, 3 do
+		local y = 0.9 + (tier - 1) * 1.5
+		part(model, "Shelf tier", Vector3.new(6.4, 0.25, 1.9), CFrame.new(shelfAt + Vector3.new(0, y, 0)),
+			Color3.fromRGB(126, 92, 58), Enum.Material.WoodPlanks)
+		for _, side in ipairs({ -1.5, 1.5 }) do
+			part(model, "Shelf back", Vector3.new(2.6, 1.3, 0.2), CFrame.new(shelfAt + Vector3.new(side, y + 0.5, 0.85)),
+				Color3.fromRGB(92, 68, 44), Enum.Material.WoodPlanks)
+		end
+	end
+	for _, side in ipairs({ -1, 1 }) do
+		part(model, "Shelf post", Vector3.new(0.3, 5.2, 0.3), CFrame.new(shelfAt + Vector3.new(side * 3.3, 2.6, 0)),
+			Color3.fromRGB(110, 80, 50), Enum.Material.WoodPlanks)
+	end
+
+	-- the hoist: two uprights, a crossbar and an arm that rises
+	local hoistAt = base * CFrame.new(4.2, 0, -3.4)
+	for _, side in ipairs({ -1, 1 }) do
+		part(model, "Hoist post", Vector3.new(0.7, 8.6, 0.7), hoistAt + Vector3.new(side * 1.8, 4.3, 0),
+			Color3.fromRGB(96, 74, 58), Enum.Material.WoodPlanks, { CanCollide = true, CanQuery = true })
+	end
+	part(model, "Hoist bar", Vector3.new(4.6, 0.6, 0.6), hoistAt + Vector3.new(0, 8.6, 0),
+		Color3.fromRGB(120, 92, 70), Enum.Material.WoodPlanks)
+	-- the arm pivots at its inboard end, so a payment really lifts its tip and the hook
+	local armPivot = Vector3.new(hoistAt.Position.X - 1.1, hoistAt.Position.Y + 8.4, hoistAt.Position.Z)
+	local armBase = CFrame.new(armPivot) * CFrame.Angles(0, 0, math.rad(-2)) * CFrame.new(3.7, 0, 0)
+	local arm = part(model, "Hoist arm", Vector3.new(7.4, 0.5, 0.6), armBase,
+		Color3.fromRGB(168, 128, 84), Enum.Material.WoodPlanks)
+	local hook = part(model, "Hoist hook", Vector3.new(0.7, 0.7, 0.7), hoistAt + Vector3.new(6.2, 7.5, 0),
+		Color3.fromRGB(212, 186, 120), Enum.Material.Metal)
+	local rope = part(model, "Hoist rope", Vector3.new(0.12, 2.6, 0.12), armBase * CFrame.new(3.6, -0.6, 0),
+		Color3.fromRGB(60, 52, 44), Enum.Material.SmoothPlastic)
+
+	-- the sign post, with the owner board
+	local signAt = base * CFrame.new(0, 0, -half + 1.4)
+	part(model, "Sign post", Vector3.new(0.8, 7.4, 0.8), signAt + Vector3.new(0, 3.7, 0),
+		Color3.fromRGB(150, 112, 68), Enum.Material.WoodPlanks, { CanCollide = true, CanQuery = true })
+	local sign = board(model, "Sign board", Vector3.new(9, 4.5, 0.3), signAt + Vector3.new(0, 8.2, 0),
+		{ Enum.NormalId.Front, Enum.NormalId.Back }, {
+			{ text = "PLOT " .. index .. " - UNCLAIMED", height = 74, color = Color3.fromRGB(255, 236, 190) },
+			{ text = "step on the pad to claim", height = 46, font = Enum.Font.GothamMedium, color = Color3.fromRGB(196, 208, 220) },
+			{ text = "", height = 42, font = Enum.Font.GothamMedium, color = Color3.fromRGB(255, 214, 120) },
+			{ text = "", height = 42, font = Enum.Font.GothamMedium, color = Color3.fromRGB(180, 230, 200) },
+		})
+
+	-- thick tap pads, because a prompt on a thin part never reaches the client here
+	local claimPad = part(model, "Claim pad", Vector3.new(8, 1.2, 5), base + Vector3.new(0, 0.5, -half - 3),
+		Color3.fromRGB(226, 196, 140), Enum.Material.WoodPlanks, { CanQuery = true, CanTouch = true })
+	local claimPrompt = Instance.new("ProximityPrompt")
+	claimPrompt.Name = "ClaimPrompt"
+	claimPrompt.ActionText = "Claim plot"
+	claimPrompt.ObjectText = "Plot " .. index
+	claimPrompt.HoldDuration = 0
+	claimPrompt.MaxActivationDistance = 14
+	claimPrompt.RequiresLineOfSight = false
+	claimPrompt.Parent = claimPad
+
+	local collectPad = part(model, "Collect pad", Vector3.new(4, 1.2, 3), base + Vector3.new(4.2, 0.5, -half - 3),
+		Color3.fromRGB(255, 214, 120), Enum.Material.WoodPlanks, { CanQuery = true, CanTouch = true })
+	local collectPrompt = Instance.new("ProximityPrompt")
+	collectPrompt.Name = "CollectPrompt"
+	collectPrompt.ActionText = "Collect"
+	collectPrompt.ObjectText = "Offline Shards"
+	collectPrompt.HoldDuration = 0
+	collectPrompt.MaxActivationDistance = 14
+	collectPrompt.RequiresLineOfSight = false
+	collectPrompt.Enabled = false
+	collectPrompt.Parent = collectPad
+
+	model.Parent = holder
+
+	local plot = {
+		index = index,
+		base = base,
+		model = model,
+		shelfAt = shelfAt,
+		sign = sign,
+		arm = arm,
+		hook = hook,
+		rope = rope,
+		claimPrompt = claimPrompt,
+		collectPrompt = collectPrompt,
+		owner = nil,
+		ownerName = nil,
+		rate = 0,
+		pending = 0,
+		slots = {},
+		armBase = armBase,
+		armPivot = armPivot,
+	}
+	table.insert(plots, plot)
+
+	claimPrompt.Triggered:Connect(function(player)
+		Claim.claim(player, plot)
+	end)
+	collectPrompt.Triggered:Connect(function(player)
+		Claim.collect(player, plot)
+	end)
+	return plot
+end
+
+-- ---------------------------------------------------------------- the shelf
+local GRADE_COLOURS = {
+	C = Color3.fromRGB(206, 212, 214),
+	B = Color3.fromRGB(138, 206, 120),
+	A = Color3.fromRGB(78, 224, 230),
+	S = Color3.fromRGB(176, 132, 242),
+	SS = Color3.fromRGB(255, 255, 255),
+}
+local GRADES = { "C", "B", "A", "S", "SS" }
+
+local function bestGem(player: Player)
+	local ok, Save = pcall(function()
+		return require(script.Parent:WaitForChild("Save"))
+	end)
+	if not ok or not Save then
+		return nil
+	end
+	local profile = nil
+	pcall(function()
+		profile = Save.profile(player)
+	end)
+	if not profile or not profile.cores then
+		return nil
+	end
+	local best, bestRung = nil, 0
+	for _, core in ipairs(profile.cores) do
+		local grade = GradeLabel.of(core)
+		local rung = 0
+		for i, name in ipairs({ "I", "II", "III", "IV", "V" }) do
+			if grade == name then
+				rung = i
+			end
+		end
+		if rung >= bestRung then
+			best, bestRung = core, rung
+		end
+	end
+	return best, bestRung
+end
+
+local function bestGirl(player: Player)
+	local ok, DeepWell = pcall(function()
+		return require(script.Parent:WaitForChild("DeepWell"))
+	end)
+	if not ok or not DeepWell then
+		return nil
+	end
+	local state = nil
+	pcall(function()
+		state = DeepWell.state(player)
+	end)
+	if not state then
+		return nil
+	end
+	for _, girl in ipairs(DeepWell.GIRLS) do
+		if (state.collection[girl.id] or 0) > 0 then
+			return girl
+		end
+	end
+	return nil
+end
+
+local function clearShelf(plot)
+	for _, slot in ipairs(plot.slots) do
+		if slot and slot.Parent then
+			slot:Destroy()
+		end
+	end
+	plot.slots = {}
+end
+
+local function addSlot(plot, tier: number, side: number, kind: string, colour: Color3)
+	local at = plot.shelfAt + Vector3.new(side * 1.5, 1.05 + (tier - 1) * 1.5, 0)
+	local holderSlot = Instance.new("Model")
+	holderSlot.Name = "Slot"
+	local gemPart = part(holderSlot, "Gem", Vector3.new(1.2, 1.2, 1.2), CFrame.new(at + Vector3.new(0, 0.6, 0)),
+		colour, Enum.Material.Neon)
+	gemPart.Shape = Enum.PartType.Ball
+	gemPart.CanQuery = true
+	if kind == "girl" then
+		part(holderSlot, "Body", Vector3.new(1.1, 1.6, 0.7), CFrame.new(at + Vector3.new(0, 0.9, 0)),
+			colour, Enum.Material.SmoothPlastic, { CanQuery = true })
+		local head = part(holderSlot, "Head", Vector3.new(0.8, 0.8, 0.8), CFrame.new(at + Vector3.new(0, 2.0, 0)),
+			Color3.fromRGB(232, 196, 168), Enum.Material.SmoothPlastic, { CanQuery = true })
+		_ = head
+	end
+	local light = Instance.new("PointLight")
+	light.Color = colour
+	light.Range = 10
+	light.Brightness = 0.8
+	light.Parent = gemPart
+	holderSlot.Parent = plot.model
+	table.insert(plot.slots, holderSlot)
+end
+
+local function refreshShelf(plot)
+	clearShelf(plot)
+	local rate = 0
+	local gem, rung = nil, 0
+	local girl = nil
+	local player = nil
+	for _, p in ipairs(Players:GetPlayers()) do
+		if plot.owner and p.UserId == plot.owner then
+			player = p
+		end
+	end
+	if player then
+		gem, rung = bestGem(player)
+		girl = bestGirl(player)
+	end
+	-- top tier: the best gem, if there is one
+	if gem then
+		local letter = GRADES[math.clamp(rung, 1, #GRADES)]
+		addSlot(plot, 1, -1.5, "gem", GRADE_COLOURS[letter] or GRADE_COLOURS.C)
+		rate += 0.4 * math.clamp(rung, 1, 5)
+	end
+	-- middle tier: the best girl
+	if girl then
+		addSlot(plot, 2, -1.5, "girl", girl.accent)
+		rate += 1.2
+	end
+	-- bottom tier: a second gem look, so an empty plot still shows what a shelf can hold
+	addSlot(plot, 3, -1.5, "gem", GRADE_COLOURS.B)
+	rate = math.min(Claim.TRICKLE_CAP, 1 + rate)
+	plot.rate = rate
+	-- the sign carries what is on the shelf, so a passer by reads the best gem and the best girl
+	if plot.sign then
+		if gem then
+			local letter = GRADES[math.clamp(rung, 1, #GRADES)]
+			setLine(plot.sign, 2, tostring(gem.label or string.format("grade %s core", letter)),
+				Color3.fromRGB(196, 208, 220))
+		else
+			setLine(plot.sign, 2, "shelf of finds", Color3.fromRGB(196, 208, 220))
+		end
+		if girl then
+			setLine(plot.sign, 4, "girl " .. tostring(girl.name), Color3.fromRGB(180, 230, 200))
+		else
+			setLine(plot.sign, 4, "", nil)
+		end
+	end
+	return rate
+end
+
+-- ---------------------------------------------------------------- claiming
+local function savePlot(plot)
+	if not Config.savePlots or not store then
+		return
+	end
+	pcall(function()
+		store:SetAsync("plot_" .. plot.index, { owner = plot.owner, name = plot.ownerName, last = os.time() })
+	end)
+end
+
+-- Plot persistence sits behind one value, Config.savePlots. It is false for now, so Studio keeps
+-- working without DataStore, and the owner turns saving on by changing that one line.
+function Claim.restorePlots()
+	if not (Config.savePlots and store) then
+		print("[Claim] plot saving is off (Config.savePlots = false); plots live for this session only")
+		return
+	end
+	local restored = 0
+	for _, plot in ipairs(plots) do
+		local ok, saved = pcall(function()
+			return store:GetAsync("plot_" .. plot.index)
+		end)
+		if ok and type(saved) == "table" and saved.owner then
+			plot.owner = saved.owner
+			plot.ownerName = saved.name
+			lastSeen[saved.owner] = saved.last or os.time()
+			restored += 1
+		end
+	end
+	print(string.format("[Claim] plots restored from DataStore: %d of %d", restored, #plots))
+end
+
+function Claim.claim(player: Player, plot)
+	if plot.owner and plot.owner ~= player.UserId then
+		return false
+	end
+	if plot.owner == player.UserId then
+		return false
+	end
+	for _, other in ipairs(plots) do
+		if other.owner == player.UserId then
+			return false
+		end
+	end
+	plot.owner = player.UserId
+	plot.ownerName = player.DisplayName
+	byPlayer[player] = plot
+	savedOwner[plot.index] = { owner = player.UserId, name = player.DisplayName }
+	-- Pass 9 round 14: a new owner starts with no pending crew Shards or old pending sign line.
+	plot.pending = 0
+	setPendingText(plot)
+	plot.claimPrompt.Enabled = false
+	setLine(plot.sign, 1, plot.ownerName .. " - PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
+	local rate = refreshShelf(plot)
+	setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", rate), Color3.fromRGB(255, 214, 120))
+	savePlot(plot)
+	player:SetAttribute("Claim_Index", plot.index)
+	player:SetAttribute("Claim_Rate", rate)
+	player:SetAttribute("Claim_Pending", 0)
+	if plot.collectPrompt then
+		plot.collectPrompt.Enabled = false
+	end
+	print(string.format("[Claim] %s claimed plot %d at %.0f,%.0f,%.0f, trickle %.1f Shards a minute (cap %d)", player.Name,
+		plot.index, plot.base.Position.X, plot.base.Position.Y, plot.base.Position.Z, rate, Claim.TRICKLE_CAP))
+	return true
+end
+
+-- ---------------------------------------------------------------- the trickle and the hoist
+local function payTrickle(plot)
+	if not plot.owner then
+		return
+	end
+	local amount = plot.rate * (Claim.PAY_EVERY / 60)
+	local player = nil
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p.UserId == plot.owner then
+			player = p
+		end
+	end
+	if not player then
+		plot.pending = math.min(plot.pending + amount, plot.rate * (Claim.OFFLINE_CAP / 60))
+		return
+	end
+	-- Pass 6 round 18: a failed DeepWell payout must not vanish; add the unpaid trickle back to
+	-- pending so collect or the next cycle can pay it.
+	local beforeDust = tonumber(player:GetAttribute("DW_Shards")) or 0
+	local ok, total = pcall(function()
+		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
+		return DeepWell.addDust(player, amount)
+	end)
+	if not (ok and type(total) == "number" and total > beforeDust) then
+		plot.pending = math.min((plot.pending or 0) + amount, plot.rate * (Claim.OFFLINE_CAP / 60))
+		print(string.format("[Claim] plot %d trickle %.2f Shards failed, kept in pending %.2f", plot.index, amount, plot.pending))
+		return false
+	end
+	-- the hoist arm rises with the payment, then settles back
+	local goal = CFrame.new(plot.armPivot) * CFrame.Angles(0, 0, math.rad(16)) * CFrame.new(3.7, 0, 0)
+	local tipBase = plot.armBase.Position.Y
+	local tipUp = goal.Position.Y
+	TweenService:Create(plot.arm, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		CFrame = goal,
+	}):Play()
+	local hookGoal = goal * CFrame.new(3.6, -1.6, 0)
+	local ropeGoal = goal * CFrame.new(3.6, -0.6, 0)
+	TweenService:Create(plot.hook, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		CFrame = hookGoal,
+	}):Play()
+	TweenService:Create(plot.rope, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		CFrame = ropeGoal,
+	}):Play()
+	task.delay(2.4, function()
+		if plot.arm.Parent then
+			TweenService:Create(plot.arm, TweenInfo.new(1.4, Enum.EasingStyle.Sine), { CFrame = plot.armBase }):Play()
+			TweenService:Create(plot.hook, TweenInfo.new(1.4, Enum.EasingStyle.Sine), {
+				CFrame = plot.armBase * CFrame.new(3.6, -1.6, 0),
+			}):Play()
+			TweenService:Create(plot.rope, TweenInfo.new(1.4, Enum.EasingStyle.Sine), {
+				CFrame = plot.armBase * CFrame.new(3.6, -0.6, 0),
+			}):Play()
+		end
+	end)
+	print(string.format("[Claim] plot %d paid %.2f Shards (%.1f a minute), hoist arm from y %.1f to y %.1f, hook y %.1f",
+		plot.index, amount, plot.rate, tipBase, tipUp, hookGoal.Position.Y))
+	return true
+end
+
+function Claim.payNow(index: number?)
+	local failed = 0
+	local attempted = 0
+	for _, plot in ipairs(plots) do
+		if not index or plot.index == index then
+			attempted += 1
+			-- Pass 7 round 20: report a refused or failed trickle instead of always saying paid.
+			if payTrickle(plot) == false then
+				failed += 1
+			end
+		end
+	end
+	if failed > 0 then
+		print(string.format("[Claim] payNow failed for %d of %d plot(s)", failed, attempted))
+		return "failed"
+	end
+	return "paid"
+end
+
+-- ---------------------------------------------------------------- offline crew
+setPendingText = function(plot)
+	if not plot.owner then
+		return
+	end
+	if plot.pending and plot.pending >= 0.5 then
+		local hours = math.min(8, plot.pending / math.max(0.1, plot.rate * 60))
+		local pid = plot.owner
+		local player = nil
+		for _, p in ipairs(Players:GetPlayers()) do
+			if p.UserId == pid then
+				player = p
+			end
+		end
+		local shown = math.max(1, math.floor(plot.pending))
+		local text = string.format("%.0f h of Shards waiting: %d", math.max(1, math.floor(hours + 0.5)), shown)
+		setLine(plot.sign, 4, text, Color3.fromRGB(180, 230, 200))
+		if player then
+			player:SetAttribute("Claim_Pending", shown)
+		end
+		if plot.collectPrompt then
+			plot.collectPrompt.Enabled = true
+			plot.collectPrompt.ActionText = "Collect " .. shown
+		end
+	else
+		setLine(plot.sign, 4, "", nil)
+		-- Pass 8 round 15: clear the HUD chip too, not only the sign and prompt.
+		local pid = plot.owner
+		for _, p in ipairs(Players:GetPlayers()) do
+			if p.UserId == pid then
+				p:SetAttribute("Claim_Pending", 0)
+			end
+		end
+		if plot.collectPrompt then
+			plot.collectPrompt.Enabled = false
+		end
+	end
+end
+
+function Claim.collect(player: Player, plot)
+	if not plot.owner or plot.owner ~= player.UserId then
+		return false
+	end
+	if not plot.pending or plot.pending < 0.5 then
+		return false
+	end
+	local pending = plot.pending
+	-- Pass 7 round 11: a sub-Shard pending between 0.5 and 1 pays 1 instead of flooring to 0 and
+	-- failing collect forever; whole Shard amounts keep the old floor.
+	local amount = math.max(1, math.floor(pending))
+	-- Pass 6 round 17: keep pending until the payout succeeds; a failed DeepWell add restores it and
+	-- reports false so the prompt can try again.
+	local beforeDust = tonumber(player:GetAttribute("DW_Shards")) or 0
+	local ok, total = pcall(function()
+		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
+		return DeepWell.addDust(player, amount)
+	end)
+	if ok and type(total) == "number" and total > beforeDust then
+		plot.pending = 0
+		setPendingText(plot)
+		print(string.format("[Claim] %s collected %d Shards of offline crew, Shards now %s", player.Name, amount, tostring(total)))
+		return true
+	end
+	plot.pending = pending
+	setPendingText(plot)
+	print(string.format("[Claim] %s collect failed for %d Shards, pending kept at %d", player.Name, amount, math.floor(plot.pending)))
+	return false
+end
+
+-- Test hook: register one lightweight plot for a headless payout test without building the world.
+function Claim._testAttachPlot(player: Player, plot)
+	plot.index = plot.index or 1
+	plot.owner = player.UserId
+	plot.ownerName = player.DisplayName or player.Name
+	plot.rate = plot.rate or 1
+	plot.pending = plot.pending or 0
+	table.insert(plots, plot)
+	byPlayer[player] = plot
+	return plot
+end
+
+-- Test hook: pretend the owner was away for some hours, so the eight hour cap can be printed.
+function Claim.simulateReturn(player: Player, hours: number)
+	local plot = byPlayer[player]
+	if not plot then
+		return "no plot"
+	end
+	local capped = math.min(hours, Claim.OFFLINE_CAP / 3600)
+	plot.pending = plot.rate * capped * 60
+	setPendingText(plot)
+	print(string.format("[Claim] plot %d simulated a return after %.1f h: %.1f Shards a minute x %.0f min = %d waiting (cap %d h)",
+		plot.index, hours, plot.rate, capped * 60, math.floor(plot.pending), Claim.OFFLINE_CAP / 3600))
+	return string.format("pending %d", math.floor(plot.pending))
+end
+
+function Claim.report(): string
+	local bits = {}
+	for _, plot in ipairs(plots) do
+		table.insert(bits, string.format("plot %d owner=%s rate=%.1f pending=%d", plot.index,
+			tostring(plot.ownerName), plot.rate, math.floor(plot.pending)))
+	end
+	return table.concat(bits, " | ")
+end
+
+-- ---------------------------------------------------------------- the loops
+local function onPlayerAdded(player)
+	if not byPlayer[player] then
+		for _, plot in ipairs(plots) do
+			if plot.owner == player.UserId then
+				byPlayer[player] = plot
+				plot.ownerName = player.DisplayName
+				plot.claimPrompt.Enabled = false
+				setLine(plot.sign, 1, player.DisplayName .. " - PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
+				refreshShelf(plot)
+				setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", plot.rate), Color3.fromRGB(255, 214, 120))
+				local ago = math.min(Claim.OFFLINE_CAP, math.max(0, os.time() - (lastSeen[player.UserId] or os.time())))
+				if ago > 60 and plot.rate > 0 then
+					-- Pass 8 round 16: add offline time to any pending already waiting, under the cap.
+					local cap = plot.rate * (Claim.OFFLINE_CAP / 60)
+					plot.pending = math.min((plot.pending or 0) + math.min(Claim.OFFLINE_CAP, ago) / 60 * plot.rate, cap)
+					setPendingText(plot)
+					print(string.format("[Claim] %s came back after %.1f h, %d Shards waiting", player.Name, ago / 3600,
+						math.floor(plot.pending)))
+				end
+			end
+		end
+	end
+end
+
+local started = false
+
+function Claim.start()
+	-- Pass 9 round 15: a second start must not rebuild the holder while players hold plots.
+	if started then
+		return
+	end
+	started = true
+	store = nil
+	pcall(function()
+		store = DataStoreService:GetDataStore(STORE)
+	end)
+	holder = workspace:FindFirstChild("ClaimPlots")
+	if holder then
+		holder:Destroy()
+	end
+	holder = Instance.new("Folder")
+	holder.Name = "ClaimPlots"
+	holder.Parent = workspace
+
+	plots = {}
+	byPlayer = {}
+	local spots = scanSpots()
+	for index, spot in ipairs(spots) do
+		buildPlot(index, spot)
+	end
+	Claim.restorePlots()
+	local doors = {}
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("BasePart") and (d.Name:find("Door") or d.Name:find("doorway")) then
+			table.insert(doors, d)
+		end
+	end
+	for _, plot in ipairs(plots) do
+		local nearest, best = "none", 1e9
+		for _, d in ipairs(doors) do
+			local dist = (d.Position - plot.base.Position).Magnitude
+			if dist < best then
+				best, nearest = dist, d.Name
+			end
+		end
+		print(string.format("[Claim] plot %d at %.0f,%.0f,%.0f clear of the nearest doorway %s %.0f studs", plot.index,
+			plot.base.Position.X, plot.base.Position.Y, plot.base.Position.Z, nearest, best))
+	end
+	print(string.format("[Claim] %d plots built past the shop, cap %d Shards a minute, offline cap %d h", #plots,
+		Claim.TRICKLE_CAP, Claim.OFFLINE_CAP / 3600))
+
+	Players.PlayerAdded:Connect(function(player)
+		task.wait(1)
+		onPlayerAdded(player)
+	end)
+	Players.PlayerRemoving:Connect(function(player)
+		lastSeen[player.UserId] = os.time()
+		local plot = byPlayer[player]
+		if plot then
+			savePlot(plot)
+			-- Credit elapsed offline time on return from lastSeen, not the full cap on leave.
+			print(string.format("[Claim] %s left, plot %d has %d Shards pending", player.Name, plot.index, math.floor(plot.pending)))
+		end
+		byPlayer[player] = nil
+	end)
+	for _, player in ipairs(Players:GetPlayers()) do
+		onPlayerAdded(player)
+		if byPlayer[player] == nil then
+			player:SetAttribute("Claim_Index", 0)
+		end
+	end
+
+	task.spawn(function()
+		while true do
+			task.wait(Claim.PAY_EVERY)
+			for _, plot in ipairs(plots) do
+				if plot.owner then
+					payTrickle(plot)
+					if plot.pending > 0 then
+						setPendingText(plot)
+					end
+				end
+			end
+		end
+	end)
+	-- a small hook so a Studio session can drive the real plots
+	local store_ = game:GetService("ServerStorage")
+	local previous = store_:FindFirstChild("ClaimControl")
+	if previous then
+		previous:Destroy()
+	end
+	local control = Instance.new("Folder")
+	control.Name = "ClaimControl"
+	local function hook(name, fn)
+		local fnObj = Instance.new("BindableFunction")
+		fnObj.Name = name
+		fnObj.OnInvoke = fn
+		fnObj.Parent = control
+	end
+	hook("Report", function()
+		return Claim.report()
+	end)
+	hook("Claim", function(index)
+		local player = Players:GetPlayers()[1]
+		if not player then
+			return "no player"
+		end
+		return if Claim.claimFor(player, tonumber(index) or 1) then "claimed" else "not claimed"
+	end)
+	hook("Refresh", function()
+		local player = Players:GetPlayers()[1]
+		local plot = player and byPlayer[player]
+		if not plot then
+			return "no plot"
+		end
+		local rate = refreshShelf(plot)
+		setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", rate), Color3.fromRGB(255, 214, 120))
+		return string.format("rate %.1f", rate)
+	end)
+	hook("Pay", function()
+		for _, plot in ipairs(plots) do
+			if plot.owner then
+				payTrickle(plot)
+			end
+		end
+		return "paid"
+	end)
+	hook("Simulate", function(hours)
+		local player = Players:GetPlayers()[1]
+		if not player then
+			return "no player"
+		end
+		return Claim.simulateReturn(player, tonumber(hours) or 8)
+	end)
+	hook("Collect", function()
+		local player = Players:GetPlayers()[1]
+		local plot = player and byPlayer[player]
+		if not plot then
+			return "no plot"
+		end
+		return if Claim.collect(player, plot) then "collected" else "nothing"
+	end)
+	control.Parent = store_
+	print("[Claim] the claim is open")
+end
+
+-- Test hook: claim a plot without a real prompt press, and hand it to a player.
+function Claim.claimFor(player: Player, index: number)
+	for _, plot in ipairs(plots) do
+		if plot.index == index then
+			return Claim.claim(player, plot)
+		end
+	end
+	return false
+end
+
+return Claim
+

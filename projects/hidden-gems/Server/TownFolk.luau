@@ -1,0 +1,353 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/TownFolk
+-- The nine people of the Wellmouth, built by People.build on the standard R15 character with a real
+-- Humanoid, so the stock idle, walk and sit animations run. No part-built body. Names, lines, walk
+-- loops and clearance checks are the ones from pass 48. None of them is targetable, breakable or
+-- counted as a creature, and every part they carry is non-colliding.
+
+local TownFolk = {}
+local People = require(script.Parent:WaitForChild("People"))
+
+local SKIN = {
+	Color3.fromRGB(232, 196, 168),
+	Color3.fromRGB(198, 152, 116),
+	Color3.fromRGB(150, 106, 74),
+	Color3.fromRGB(112, 78, 56),
+	Color3.fromRGB(244, 212, 188),
+}
+
+local HAIR = {
+	Color3.fromRGB(56, 38, 28),
+	Color3.fromRGB(96, 60, 36),
+	Color3.fromRGB(140, 96, 58),
+	Color3.fromRGB(34, 30, 34),
+	Color3.fromRGB(178, 140, 96),
+	Color3.fromRGB(112, 44, 36),
+}
+
+local CLOTH = {
+	Color3.fromRGB(198, 84, 72),
+	Color3.fromRGB(72, 104, 148),
+	Color3.fromRGB(86, 128, 96),
+	Color3.fromRGB(206, 158, 84),
+	Color3.fromRGB(126, 92, 140),
+	Color3.fromRGB(64, 70, 84),
+	Color3.fromRGB(214, 206, 190),
+}
+
+local HAT = {
+	Color3.fromRGB(60, 66, 82),
+	Color3.fromRGB(150, 112, 68),
+	Color3.fromRGB(190, 176, 150),
+	Color3.fromRGB(96, 74, 58),
+	Color3.fromRGB(70, 96, 88),
+}
+
+local TROUSER = {
+	Color3.fromRGB(58, 62, 74),
+	Color3.fromRGB(78, 68, 56),
+	Color3.fromRGB(64, 72, 90),
+	Color3.fromRGB(90, 84, 70),
+	Color3.fromRGB(50, 54, 62),
+}
+
+local FOLK = {
+	{
+		id = "shopkeeper",
+		name = "Marlow",
+		role = "shop",
+		x = 4232,
+		z = 791,
+		face = Vector3.new(4200, 0, 780),
+		skin = SKIN[1],
+		shirt = CLOTH[2],
+		trousers = TROUSER[1],
+		hair = HAIR[2],
+		hairStyle = "short",
+		hat = "brim",
+		hatColour = HAT[2],
+		height = 1.02,
+		width = 1.03,
+		lines = { "Tools, lanterns and a fair price in Shards." },
+	},
+	{
+		id = "queue_one",
+		name = "Ida",
+		role = "queue",
+		x = 4222,
+		z = 796,
+		face = Vector3.new(4232, 0, 791),
+		skin = SKIN[2],
+		shirt = CLOTH[4],
+		trousers = TROUSER[4],
+		hair = HAIR[5],
+		hairStyle = "bun",
+		hat = "none",
+		height = 0.94,
+		width = 0.94,
+		lines = { "The Cutting House opens early. I queue early." },
+	},
+	{
+		id = "queue_two",
+		name = "Nell",
+		role = "queue",
+		x = 4222,
+		z = 800,
+		face = Vector3.new(4232, 0, 791),
+		skin = SKIN[3],
+		shirt = CLOTH[5],
+		trousers = TROUSER[2],
+		hair = HAIR[1],
+		hairStyle = "braid",
+		hat = "straw",
+		hatColour = HAT[3],
+		height = 1.08,
+		width = 0.96,
+		lines = { "One lantern and a handful of Glimmer." },
+	},
+	{
+		id = "well_keeper",
+		name = "Sedge",
+		role = "well",
+		x = 4188,
+		z = 776,
+		face = Vector3.new(4195, 0, 782),
+		skin = SKIN[4],
+		shirt = CLOTH[3],
+		trousers = TROUSER[5],
+		hair = HAIR[4],
+		hairStyle = "short",
+		hat = "hood",
+		hatColour = HAT[5],
+		height = 1.12,
+		width = 1.06,
+		lines = { "Lumen opens the Deep Well.", "Girls come out and stand beside you." },
+	},
+	{
+		id = "smith",
+		name = "Bram",
+		role = "forge",
+		x = 4180,
+		z = 800,
+		face = Vector3.new(4188, 0, 824),
+		skin = SKIN[2],
+		shirt = CLOTH[6],
+		trousers = TROUSER[3],
+		hair = HAIR[6],
+		hairStyle = "short",
+		hat = "cap",
+		hatColour = HAT[1],
+		height = 1.1,
+		width = 1.12,
+		lines = { "Cut your cores at the bench. I take the rest." },
+	},
+	{
+		id = "walker_one",
+		name = "Toby",
+		role = "walk",
+		x = 4100,
+		z = 800,
+		face = Vector3.new(4100, 0, 780),
+		skin = SKIN[5],
+		shirt = CLOTH[1],
+		trousers = TROUSER[2],
+		hair = HAIR[3],
+		hairStyle = "short",
+		hat = "cap",
+		hatColour = HAT[4],
+		height = 0.98,
+		width = 0.98,
+		lines = { "Fine day in Wellmouth. Dry, for once." },
+		loop = {
+			Vector3.new(4100, 0, 800),
+			Vector3.new(4140, 0, 800),
+			Vector3.new(4140, 0, 770),
+			Vector3.new(4100, 0, 770),
+		},
+	},
+	{
+		id = "walker_two",
+		name = "Rowe",
+		role = "walk",
+		x = 4000,
+		z = 800,
+		face = Vector3.new(4000, 0, 780),
+		skin = SKIN[1],
+		shirt = CLOTH[3],
+		trousers = TROUSER[4],
+		hair = HAIR[6],
+		hairStyle = "braid",
+		hat = "straw",
+		hatColour = HAT[2],
+		height = 1.04,
+		width = 0.95,
+		lines = { "The falls are loud over Wellmouth today." },
+		loop = {
+			Vector3.new(4000, 0, 806),
+			Vector3.new(4060, 0, 806),
+			Vector3.new(4060, 0, 782),
+			Vector3.new(4000, 0, 782),
+		},
+	},
+	{
+		id = "sweeper",
+		name = "Pip",
+		role = "sweep",
+		x = 4212,
+		z = 806,
+		face = Vector3.new(4232, 0, 795),
+		skin = SKIN[3],
+		shirt = CLOTH[4],
+		trousers = TROUSER[1],
+		hair = HAIR[5],
+		hairStyle = "bun",
+		hat = "none",
+		height = 0.9,
+		width = 0.92,
+		lines = { "Somebody keeps this Wellmouth street clean. Me." },
+	},
+	{
+		id = "sitter",
+		name = "Ottilie",
+		role = "sit",
+		x = 4210,
+		z = 795,
+		face = Vector3.new(4195, 0, 782),
+		skin = SKIN[5],
+		shirt = CLOTH[5],
+		trousers = TROUSER[2],
+		hair = HAIR[3],
+		hairStyle = "long",
+		hat = "hood",
+		hatColour = HAT[5],
+		height = 0.96,
+		width = 0.94,
+		lines = { "Good spot to watch the Deep Well." },
+	},
+}
+
+local function floorAt(x: number, z: number, fromY: number): number?
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { workspace:FindFirstChild("TownFolk") }
+	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)
+	return if hit then hit.Position.Y else nil
+end
+
+local function clearAt(x: number, y: number, z: number): boolean
+	local params = OverlapParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { workspace:FindFirstChild("TownFolk") }
+	local parts = workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(2.4, 4.2, 2.4), params)
+	return #parts == 0
+end
+
+local doors: { BasePart } = {}
+local function cacheDoors()
+	doors = {}
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("BasePart") and (d.Name:find("Door") or d.Name:find("doorway")) then
+			table.insert(doors, d)
+		end
+	end
+	print(string.format("[Folk] %d doorways on record", #doors))
+end
+
+local function nearestDoorway(pos: Vector3): (string, number)
+	local best, bestDist = "none", 1e9
+	for _, d in ipairs(doors) do
+		local dist = (d.Position - pos).Magnitude
+		if dist < bestDist then
+			bestDist = dist
+			best = d.Name
+		end
+	end
+	return best, bestDist
+end
+
+local function findSpot(x: number, z: number): (number, number)
+	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 } }
+	for _, off in ipairs(ring) do
+		local cx, cz = x + off[1], z + off[2]
+		local fy = floorAt(cx, cz, 20)
+		if fy and clearAt(cx, fy, cz) then
+			return cx, cz
+		end
+	end
+	return x, z
+end
+
+local started = false
+local builtFolder = nil
+
+function TownFolk.start()
+	-- Pass 11 round 6: a second start keeps the live TownFolk folder instead of destroying the built
+	-- rigs and making nine new people under live gear and talk links.
+	if started and builtFolder and builtFolder.Parent then
+		return builtFolder
+	end
+	started = true
+	local holder = workspace:FindFirstChild("TownFolk")
+	if holder then
+		holder:Destroy()
+	end
+	holder = Instance.new("Folder")
+	holder.Name = "TownFolk"
+	holder.Parent = workspace
+	builtFolder = holder
+
+	cacheDoors()
+	local built = 0
+
+	for _, cfg in ipairs(FOLK) do
+		local x, z = cfg.x, cfg.z
+		if cfg.loop then
+			local path = {}
+			for _, wp in ipairs(cfg.loop) do
+				local y = floorAt(wp.X, wp.Z, 20) or 0
+				table.insert(path, string.format("%.0f,%.0f,%.0f", wp.X, y, wp.Z))
+			end
+			print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(path, " -> ")))
+		else
+			x, z = findSpot(cfg.x, cfg.z)
+		end
+
+		local model = People.build(cfg)
+		if not model then
+			continue
+		end
+		model.Parent = holder
+		local floorY = floorAt(x, z, 20) or 0
+		local spot = Vector3.new(x, floorY + 3.0, z)
+		local look = CFrame.lookAt(spot, Vector3.new(cfg.face.X, floorY + 3.0, cfg.face.Z))
+
+		if cfg.role == "sit" then
+			People.sit(model, look * CFrame.new(0, -1.2, 0))
+		elseif cfg.loop then
+			local path = {}
+			for _, wp in ipairs(cfg.loop) do
+				local y = floorAt(wp.X, wp.Z, 20) or 0
+				table.insert(path, Vector3.new(wp.X, y + 3.0, wp.Z))
+			end
+			People.walkLoop(model, path, 4.5)
+		else
+			People.stand(model, look)
+		end
+
+		local doorName, doorDist = nearestDoorway(spot)
+		local clear = clearAt(x, floorY, z)
+		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R15", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
+		built += 1
+	end
+
+	local humans = 0
+	for _, d in ipairs(holder:GetDescendants()) do
+		if d:IsA("Humanoid") then
+			humans += 1
+		end
+	end
+	print(string.format("[Folk] %d people built on R15, %d Humanoids, %d parts", built, humans, #holder:GetDescendants()))
+end
+
+TownFolk.FOLK = FOLK
+return TownFolk

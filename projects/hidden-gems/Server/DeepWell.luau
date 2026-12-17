@@ -1,0 +1,794 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/DeepWell
+-- The Deep Well summon: portal, Shards, server-authoritative rolls, pity, collection, and two
+-- girls built from parts. Everything that matters happens here, on the server. The client only
+-- draws what this module sends it.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local DataStoreService = game:GetService("DataStoreService")
+
+local DeepWell = {}
+DeepWell.onReady = nil :: any
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Economy = Config.economy
+
+DeepWell.PORTAL = Vector3.new(4240, 0, 800)
+DeepWell.COST = Economy.wellPull
+DeepWell.BULK_COST = Economy.wellPullBulk
+DeepWell.DUST_PER_SEAM = Economy.shardsPerSeam
+DeepWell.DUPLICATE_REFUND = Economy.duplicateRefund
+DeepWell.PULL_COOLDOWN = 0.5
+DeepWell.RANKS = { "C", "B", "A", "S", "SS" }
+DeepWell.RATES = { C = 60, B = 28, A = 9, S = 2.5, SS = 0.5 }
+DeepWell.GIRLS = {
+	{
+		id = "miner",
+		name = "Mica Vale",
+		family = "Verdant",
+		starter = "verdant",
+		role = "MINER",
+		line = "Works the seams. Every seam you break gives one more Shards.",
+		accent = Color3.fromRGB(255, 190, 96),
+	},
+	{
+		id = "fighter",
+		name = "Pippa Posy",
+		family = "Radiant",
+		starter = "radiant",
+		role = "FIGHTER",
+		line = "Guards the Deep Well. Her weapon stays holstered until the fight pass.",
+		accent = Color3.fromRGB(120, 200, 255),
+	},
+}
+
+local STORE = "HiddenGemsBetaSummon1"
+local profiles = {}
+local unsafe = {}
+local busy = {}
+local nextPullAt = {}
+local store = nil
+
+local function blank()
+	return { dust = 0, pityA = 0, pityS = 0, pulls = 0, collection = {}, bonus = 0, refundOwed = 0 }
+end
+
+local function keyOf(player: Player): string
+	return "dw_" .. tostring(player.UserId)
+end
+
+local function saveProfile(player: Player)
+	local p = profiles[player]
+	if not p or unsafe[player] then return end
+	local data = {
+		dust = p.dust,
+		pityA = p.pityA,
+		pityS = p.pityS,
+		pulls = p.pulls,
+		collection = p.collection,
+		-- Pass 7 round 12: an unpaid duplicate refund is kept and saved for retry.
+		refundOwed = p.refundOwed or 0,
+	}
+	if store then
+		pcall(function()
+			store:SetAsync(keyOf(player), data)
+		end)
+	end
+end
+
+local function WalletModule()
+	return require(script.Parent:WaitForChild("Wallet"))
+end
+
+local function walletShards(player: Player)
+	local ok, balance = pcall(function()
+		return WalletModule().balance(player, "shards")
+	end)
+	return if ok then balance else 0
+end
+
+local function push(player: Player)
+	local p = profiles[player]
+	if not p then return end
+	p.dust = walletShards(player)
+	local before = p.lastDust or 0
+	p.lastDust = p.dust
+	player:SetAttribute("DW_Shards", p.dust)
+	player:SetAttribute("DW_PityA", p.pityA)
+	player:SetAttribute("DW_PityS", p.pityS)
+	player:SetAttribute("DW_Pulls", p.pulls)
+	local parts = {}
+	for _, girl in ipairs(DeepWell.GIRLS) do
+		table.insert(parts, girl.id .. ":" .. tostring(p.collection[girl.id] or 0))
+	end
+	player:SetAttribute("DW_Collection", table.concat(parts, ","))
+	-- the first time the balance covers a pull, the well calls out
+	if before < DeepWell.COST and p.dust >= DeepWell.COST and DeepWell.onReady then
+		DeepWell.onReady(player, p.dust)
+	end
+end
+
+function DeepWell.state(player: Player)
+	local p = profiles[player]
+	if not p then
+		return { dust = 0, cost = DeepWell.COST, pityA = 0, pityS = 0, pulls = 0, collection = {} }
+	end
+	return {
+		dust = walletShards(player),
+		cost = DeepWell.COST,
+		pityA = p.pityA,
+		pityS = p.pityS,
+		pulls = p.pulls,
+		collection = p.collection,
+	}
+end
+
+-- One door for every Shards payout that already exists. The wallet owns the number.
+function DeepWell.addDust(player: Player, amount: number)
+	local p = profiles[player]
+	if not p then
+		-- Pass 80: a seam paid 10 and the counter read 0, because this module had no profile for the
+		-- player. The wallet is the owner of Shards, so pay it even when the well is not running.
+		-- Pass 8 round 7: Wallet.add returns ok, balance. Capture both so a successful add pays the
+		-- real balance and a refused add is never counted as paid.
+		local callOk, added, balance = pcall(function()
+			return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust (no well profile)")
+		end)
+		if callOk and added ~= false and type(balance) == "number" then
+			return balance
+		end
+		if callOk and added == false and type(balance) == "number" then
+			return balance
+		end
+		if callOk and added ~= false then
+			local balOk, bal = pcall(function()
+				return WalletModule().balance(player, "shards")
+			end)
+			if balOk and type(bal) == "number" then
+				return bal
+			end
+		end
+		return 0
+	end
+	-- the Miner girl is the small mining bonus: one more Shards on every seam
+	if (p.collection["miner"] or 0) > 0 then
+		amount += 1
+	end
+	local callOk, added, balance = pcall(function()
+		return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust")
+	end)
+	if not callOk or added == false then
+		return p.dust
+	end
+	if type(balance) ~= "number" then
+		balance = walletShards(player)
+	end
+	p.dust = balance
+	push(player)
+	saveProfile(player)
+	return p.dust
+end
+
+local function rollRank(rng: Random): string
+	local roll = rng:NextNumber(0, 100)
+	local run = 0
+	for _, rank in ipairs(DeepWell.RANKS) do
+		run += DeepWell.RATES[rank]
+		if roll <= run then
+			return rank
+		end
+	end
+	return "C"
+end
+
+local function rankAtLeast(rank: string, floorLetter: string): boolean
+	local order = { C = 1, B = 2, A = 3, S = 4, SS = 5 }
+	return order[rank] >= order[floorLetter]
+end
+
+-- Pass 7 round 12: a duplicate refund the Wallet refused is kept as refundOwed and retried on the
+-- next roll instead of being reported as paid and saved away.
+local function payOwedRefund(player: Player, p)
+	local owed = tonumber(p.refundOwed) or 0
+	if owed <= 0 then
+		return 0
+	end
+	local called, added = pcall(function()
+		return WalletModule().add(player, "shards", owed, "deepwell duplicate")
+	end)
+	if called and added ~= false and added ~= nil then
+		p.refundOwed = 0
+		return owed
+	end
+	warn("[DeepWell] owed duplicate refund still unpaid: " .. tostring(added))
+	return 0
+end
+
+-- One server roll. Costs nothing; the callers charge for it. Pity is applied here.
+local function rollOnce(player: Player)
+	local p = profiles[player]
+	payOwedRefund(player, p)
+	local pityBefore = { A = p.pityA, S = p.pityS }
+	p.pulls += 1
+	p.pityA += 1
+	p.pityS += 1
+
+	local rng = Random.new(os.time() + p.pulls * 7919 + player.UserId)
+	local rank = rollRank(rng)
+	local pityUsed = nil
+	if p.pityS >= 200 then
+		if not rankAtLeast(rank, "S") then
+			rank = "S"
+		end
+		pityUsed = "S"
+	elseif p.pityA >= 40 then
+		if not rankAtLeast(rank, "A") then
+			rank = "A"
+		end
+		pityUsed = "A"
+	end
+	if rankAtLeast(rank, "A") then
+		p.pityA = 0
+	end
+	if rankAtLeast(rank, "S") then
+		p.pityS = 0
+	end
+
+	local girl = DeepWell.GIRLS[rng:NextInteger(1, #DeepWell.GIRLS)]
+	local owned = p.collection[girl.id] or 0
+	local duplicate = owned > 0
+	p.collection[girl.id] = owned + 1
+	if duplicate then
+		-- Pass 4 round 7: the refund goes through the Wallet once; push() then mirrors the new balance.
+		local called, added = pcall(function()
+			return WalletModule().add(player, "shards", DeepWell.DUPLICATE_REFUND, "deepwell duplicate")
+		end)
+		if not called or added == false then
+			-- Pass 7 round 12: keep a refused refund owed so the next roll retries it.
+			p.refundOwed = (tonumber(p.refundOwed) or 0) + DeepWell.DUPLICATE_REFUND
+			warn("[DeepWell] duplicate refund failed, kept owed: " .. tostring(added))
+		end
+	end
+
+	return {
+		rank = rank,
+		girl = { id = girl.id, name = girl.name, role = girl.role, line = girl.line },
+		duplicate = duplicate,
+		refund = if duplicate then DeepWell.DUPLICATE_REFUND else 0,
+		pityBefore = pityBefore,
+		pityAfter = { A = p.pityA, S = p.pityS },
+		pityUsed = pityUsed,
+		pulls = p.pulls,
+	}
+end
+
+-- Pass 4 round 6: one paid pull per player at a time, with a short cooldown after a paid pull.
+local function beginPaidPull(player: Player): (boolean, string?, number?)
+	if busy[player] then
+		return false, "busy", 0
+	end
+	local now = os.clock()
+	local readyAt = nextPullAt[player] or 0
+	if now < readyAt then
+		return false, "cooldown", readyAt - now
+	end
+	busy[player] = true
+	return true, nil, 0
+end
+
+local function endPaidPull(player: Player, charged: boolean)
+	busy[player] = nil
+	if charged then
+		nextPullAt[player] = os.clock() + DeepWell.PULL_COOLDOWN
+	end
+end
+
+local function paidPull(player: Player, cost: number, run: () -> any)
+	local allowed, why, wait = beginPaidPull(player)
+	if not allowed then
+		return { ok = false, reason = why, wait = wait, dust = walletShards(player), cost = cost }
+	end
+	local ok, result = pcall(run)
+	endPaidPull(player, ok and type(result) == "table" and result.ok == true)
+	if not ok then
+		warn("[DeepWell] pull failed: " .. tostring(result))
+		return { ok = false, reason = "pull failed", dust = walletShards(player), cost = cost }
+	end
+	return result
+end
+
+-- Server-authoritative single pull. Returns the whole result, pity before and after included.
+function DeepWell.pull(player: Player)
+	local p = profiles[player]
+	if not p then
+		return { ok = false, reason = "no profile" }
+	end
+	return paidPull(player, DeepWell.COST, function()
+		local balance = walletShards(player)
+		if balance < DeepWell.COST then
+			return { ok = false, reason = "not enough shards", dust = balance, cost = DeepWell.COST }
+		end
+		-- Pass 7 round 1: check both the pcall and Wallet.spend's own result; a refused spend must
+		-- never grant a free pull.
+		local spendOk, spent = pcall(function()
+			return WalletModule().spend(player, "shards", DeepWell.COST, "deepwell pull")
+		end)
+		if not spendOk or spent == false then
+			return { ok = false, reason = "wallet refused", dust = balance, cost = DeepWell.COST }
+		end
+		-- a pull pays Lumen at the Config price
+		pcall(function()
+			WalletModule().add(player, "lumen", Config.economy.lumen.perPull, "deepwell pull")
+		end)
+		p.dust = walletShards(player)
+		local r = rollOnce(player)
+		push(player)
+		saveProfile(player)
+		r.ok = true
+		r.dust = p.dust
+		-- Pass 8 round 3: carry the collection so a client fallback never keeps an old list.
+		r.collection = p.collection
+		return r
+	end)
+end
+
+-- Ten pulls for 450: ten for the price of nine. Same rolls, same pity, same refunds.
+function DeepWell.pullMany(player: Player, count: number)
+	local p = profiles[player]
+	if not p then
+		return { ok = false, reason = "no profile" }
+	end
+	if count ~= 10 then
+		return { ok = false, reason = "bulk size is ten" }
+	end
+	return paidPull(player, DeepWell.BULK_COST, function()
+		local cost = DeepWell.BULK_COST
+		local balance = walletShards(player)
+		if balance < cost then
+			return { ok = false, reason = "not enough shards", dust = balance, cost = cost }
+		end
+		-- Pass 7 round 1: check both the pcall and Wallet.spend's own result; a refused spend must
+		-- never grant a free ten pull.
+		local spendOk, spent = pcall(function()
+			return WalletModule().spend(player, "shards", cost, "deepwell ten pull")
+		end)
+		if not spendOk or spent == false then
+			return { ok = false, reason = "wallet refused", dust = balance, cost = cost }
+		end
+		pcall(function()
+			WalletModule().add(player, "lumen", Config.economy.lumen.perPull * count, "deepwell ten pull")
+		end)
+		p.dust = walletShards(player)
+		local results = {}
+		for i = 1, count do
+			table.insert(results, rollOnce(player))
+		end
+		push(player)
+		saveProfile(player)
+		return { ok = true, bulk = true, results = results, dust = p.dust, cost = cost, pityAfter = { A = p.pityA, S = p.pityS }, collection = p.collection }
+	end)
+end
+
+-- ---------------------------------------------------------------- the portal
+local function part(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material, extra: { [string]: any }?)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material
+	p.Anchored = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	if extra then
+		for k, v in pairs(extra) do
+			(p :: any)[k] = v
+		end
+	end
+	p.Parent = parent
+	return p
+end
+
+local function buildPortal(): Model
+	local old = workspace:FindFirstChild("DeepWellPortal")
+	if old then old:Destroy() end
+	local model = Instance.new("Model")
+	model.Name = "DeepWellPortal"
+
+	local centre = DeepWell.PORTAL
+	local stone = Color3.fromRGB(150, 146, 138)
+	local deep = Color3.fromRGB(70, 60, 96)
+
+	-- a standing stone ring: sixteen cut blocks on a 7.2 stud circle
+	for i = 0, 15 do
+		local a = (i / 16) * math.pi * 2
+		local cf = CFrame.new(centre + Vector3.new(math.cos(a) * 7.2, 7.6 + math.sin(a) * 7.2, 0))
+			* CFrame.Angles(0, 0, a + math.pi / 2)
+		part(model, "Ring stone", Vector3.new(3.6, 2.6, 2.2), cf, stone, Enum.Material.Limestone)
+	end
+	-- two feet and a step so the ring reads as built, not floating
+	for _, side in ipairs({ -1, 1 }) do
+		part(model, "Ring foot", Vector3.new(4.4, 2.4, 4.4), CFrame.new(centre + Vector3.new(side * 7.2, 1.2, 0)), stone, Enum.Material.Limestone)
+	end
+	-- A kerb, not a lip. It was 0.80 studs high and a walk north stopped dead at its edge: four stalls in
+	-- nine seconds at z 795.8 (measured pass 132). The top now sits 0.30 over the street, sunk 0.20 into it,
+	-- so there is no gap beside it and no riser to catch the foot.
+	part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)
+
+	-- the glowing surface
+	local face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35 })
+	local faceLight = Instance.new("PointLight")
+	faceLight.Name = "PortalGlow"
+	faceLight.Color = Color3.fromRGB(150, 110, 255)
+	faceLight.Range = 30
+	faceLight.Brightness = 2.4
+	faceLight.Parent = face
+
+	-- a beam that can be seen from the street
+	local beam = part(model, "Portal beam", Vector3.new(80, 9, 9), CFrame.new(centre + Vector3.new(0, 40, 0)) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(160, 120, 255), Enum.Material.Neon, { Transparency = 0.86, CanCollide = false })
+	local beamLight = Instance.new("PointLight")
+	beamLight.Color = Color3.fromRGB(160, 120, 255)
+	beamLight.Range = 40
+	beamLight.Brightness = 1.6
+	beamLight.Parent = beam
+
+	-- sign
+	-- Two posts, one each side of the lane. A single post at the centre stood in the walkway: a walk north
+	-- crossed the step and stopped on it at z 795.77, 0.53 from the post face (measured pass 132).
+	for _, side in ipairs({ -1, 1 }) do
+		part(model, "Sign post", Vector3.new(0.6, 10, 0.6), CFrame.new(centre + Vector3.new(side * 5, 5, -3.4)), Color3.fromRGB(90, 64, 44), Enum.Material.Wood)
+	end
+	local board = part(model, "Sign board", Vector3.new(11, 3.4, 0.5), CFrame.new(centre + Vector3.new(0, 15.4, -3.2)), Color3.fromRGB(38, 30, 48), Enum.Material.Wood)
+	local gui = Instance.new("SurfaceGui")
+	gui.Face = Enum.NormalId.Front
+	gui.CanvasSize = Vector2.new(440, 140)
+	gui.Parent = board
+	local label = Instance.new("TextLabel")
+	label.BackgroundTransparency = 1
+	label.Size = UDim2.fromScale(1, 1)
+	label.Font = Enum.Font.GothamBlack
+	label.TextScaled = true
+	label.TextColor3 = Color3.fromRGB(255, 226, 160)
+	label.Text = "DEEP WELL"
+	label.Parent = gui
+	local signLight = Instance.new("SurfaceLight")
+	signLight.Face = Enum.NormalId.Front
+	signLight.Range = 18
+	signLight.Brightness = 1.2
+	signLight.Color = Color3.fromRGB(255, 214, 150)
+	signLight.Parent = board
+
+	-- rune stones on the step
+	for i = 1, 4 do
+		local a = (i / 4) * math.pi * 2 + 0.4
+		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)
+	end
+
+	local rim = Instance.new("Highlight")
+	rim.Name = "Rim"
+	rim.FillTransparency = 1
+	rim.OutlineColor = Color3.fromRGB(180, 150, 255)
+	rim.OutlineTransparency = 0.05
+	rim.Parent = model
+
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "Summon"
+	prompt.ActionText = "Summon"
+	prompt.ObjectText = "DEEP WELL"
+	prompt.HoldDuration = 0
+	prompt.MaxActivationDistance = 14
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = model:FindFirstChild("Portal step")
+
+	model.Parent = workspace
+	-- slow colour movement, so the surface never looks like a still image
+	task.spawn(function()
+		local a = Color3.fromRGB(130, 90, 240)
+		local b = Color3.fromRGB(90, 210, 220)
+		local t = 0
+		while model.Parent do
+			t += 1 / 30
+			local k = (math.sin(t * 0.9) + 1) / 2
+			face.Color = a:Lerp(b, k)
+			faceLight.Color = a:Lerp(b, k)
+			beam.Color = a:Lerp(b, 1 - k)
+			task.wait(1 / 30)
+		end
+	end)
+	return model
+end
+
+-- ---------------------------------------------------------------- the girls
+-- The girls use the same standard R15 rig as the player and the Wellmouth, so their scale and their
+-- animations match. They keep their gem colour on the shirt and on a small gem on the chest.
+local People = require(script.Parent:WaitForChild("People"))
+
+local function buildGirl(girl): Model?
+	local model = People.build({
+		id = girl.id,
+		name = girl.name,
+		role = "girl",
+		skin = Color3.fromRGB(232, 196, 168),
+		shirt = girl.accent,
+		trousers = Color3.fromRGB(48, 52, 66),
+		hair = if girl.id == "miner" then Color3.fromRGB(96, 60, 36) else Color3.fromRGB(38, 32, 40),
+		hairStyle = if girl.id == "miner" then "short" else "long",
+		hat = if girl.id == "miner" then "cap" else "none",
+		hatColour = Color3.fromRGB(240, 196, 70),
+		height = if girl.id == "miner" then 0.98 else 1.06,
+		width = 0.94,
+		accent = girl.accent,
+		lines = { girl.line },
+	})
+	if not model then
+		return nil
+	end
+	-- the name MineLife and the palette sweep look for
+	model.Name = "Girl_" .. girl.id
+
+	-- the gem, in her own colour, on the chest
+	local torso = model:FindFirstChild("UpperTorso")
+	if torso then
+		local gem = Instance.new("Part")
+		gem.Name = "Gem"
+		gem.Shape = Enum.PartType.Ball
+		gem.Size = Vector3.new(0.42, 0.42, 0.28)
+		gem.Color = girl.accent
+		gem.Material = Enum.Material.Neon
+		gem.Anchored = false
+		gem.CanCollide = false
+		gem.CanQuery = false
+		gem.CanTouch = false
+		gem.Massless = true
+		gem.CFrame = torso.CFrame * CFrame.new(0, 0.25, -0.62)
+		gem.Parent = model
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = torso
+		weld.Part1 = gem
+		weld.Parent = gem
+	end
+
+	model:SetAttribute("GirlId", girl.id)
+	model:SetAttribute("GirlName", girl.name)
+	model:SetAttribute("GirlLine", girl.line)
+	model:SetAttribute("GirlRole", girl.role)
+	return model
+end
+
+DeepWell.girls = {}
+
+local function spawnGirls()
+	local old = workspace:FindFirstChild("DeepWellGirls")
+	if old then old:Destroy() end
+	local folder = Instance.new("Folder")
+	folder.Name = "DeepWellGirls"
+	folder.Parent = workspace
+	local spots = { miner = Vector3.new(-9, 0, 7), fighter = Vector3.new(9, 0, 7) }
+	for _, girl in ipairs(DeepWell.GIRLS) do
+		local model = buildGirl(girl)
+		if not model then
+			continue
+		end
+		local spot = DeepWell.PORTAL + spots[girl.id]
+		model.Parent = folder
+		model:SetAttribute("Home", spot)
+		DeepWell.girls[girl.id] = model
+		People.stand(model, CFrame.lookAt(spot, spot + Vector3.new(0, 0, 10)))
+	end
+end
+
+-- A short, warm pulse on the portal so a player at 50 Shards sees where to walk.
+function DeepWell.pulse()
+	local portal = workspace:FindFirstChild("DeepWellPortal")
+	if not portal then return end
+	local face = portal:FindFirstChild("Portal face")
+	local beam = portal:FindFirstChild("Portal beam")
+	local _light = face and face:FindFirstChild("PortalGlow")
+	local rings = {}
+	for _, child in ipairs(portal:GetChildren()) do
+		if child.Name == "Ring stone" and child:IsA("BasePart") then
+			table.insert(rings, child)
+		end
+	end
+	local function bump(part, from, to)
+		if part and part:IsA("BasePart") then
+			part:SetAttribute("PulseFrom", from)
+			part:SetAttribute("PulseTo", to)
+		end
+	end
+	bump(face, 1, 1.6)
+	if beam and beam:IsA("BasePart") then
+		bump(beam, 0.86, 0.7)
+	end
+	local function bumpLight(parent, add: number)
+		local item = parent and parent:FindFirstChildOfClass("PointLight")
+		if not item then return end
+		local was = item.Brightness
+		item.Brightness = was + add
+		task.delay(1.4, function()
+			if item.Parent then
+				item.Brightness = was
+			end
+		end)
+	end
+	bumpLight(face, 2.5)
+	bumpLight(beam, 1.4)
+	for _, ring in ipairs(rings) do
+		local was = ring.Color
+		ring.Color = Color3.fromRGB(255, 236, 200)
+		task.delay(0.7, function()
+			if ring.Parent then
+				ring.Color = was
+			end
+		end)
+	end
+	print("[DeepWell] portal pulses for the pull price")
+end
+
+function DeepWell.cheer(girlId: string)
+	local model = DeepWell.girls[girlId]
+	if model then
+		model:SetAttribute("CheerUntil", os.clock() + 3.5)
+	end
+end
+
+-- ---------------------------------------------------------------- start
+local started = false
+
+function DeepWell.start()
+	-- Pass 9 round 16: a second start must not replace the remotes under live players.
+	if started then
+		return
+	end
+	started = true
+	-- Studio test door, the same pattern as CuttingControl: fire one pull with no portal walk
+	local control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl")
+	if not control then
+		control = Instance.new("BindableFunction")
+		control.Name = "DeepWellControl"
+		control.Parent = game:GetService("ServerStorage")
+	end
+	control.OnInvoke = function(action, player)
+		local who = player or game:GetService("Players"):GetPlayers()[1]
+		if action == "Pull" then
+			local result = DeepWell.pull(who)
+			return string.format("ok=%s reason=%s shards=%s", tostring(result.ok), tostring(result.reason), tostring(result.dust))
+		end
+		if action == "Seed" then
+			-- test profile: 60 Shards in the live wallet, so one pull can be paid for
+			local seedWho = player or game:GetService("Players"):GetPlayers()[1]
+			pcall(function()
+				WalletModule().add(seedWho, "shards", 60, "test seed")
+			end)
+			return tostring(walletShards(seedWho))
+		end
+		if action == "State" then
+			return tostring(DeepWell.state(who).dust)
+		end
+		return "unknown"
+	end
+
+	pcall(function()
+		store = DataStoreService:GetDataStore(STORE)
+	end)
+
+	local remotes = ReplicatedStorage:FindFirstChild("DeepWellRemotes")
+	if remotes then remotes:Destroy() end
+	remotes = Instance.new("Folder")
+	remotes.Name = "DeepWellRemotes"
+	remotes.Parent = ReplicatedStorage
+
+	local getState = Instance.new("RemoteFunction")
+	getState.Name = "GetState"
+	getState.Parent = remotes
+	local pull = Instance.new("RemoteFunction")
+	pull.Name = "Pull"
+	pull.Parent = remotes
+	local open = Instance.new("RemoteEvent")
+	open.Name = "Open"
+	open.Parent = remotes
+	local reveal = Instance.new("RemoteEvent")
+	reveal.Name = "Reveal"
+	reveal.Parent = remotes
+	local ready = Instance.new("RemoteEvent")
+	ready.Name = "Ready"
+	ready.Parent = remotes
+	DeepWell.onReady = function(player, dust)
+		pcall(function()
+			DeepWell.pulse()
+			ready:FireClient(player, dust)
+		end)
+	end
+
+	local portal = buildPortal()
+	local prompt = portal:FindFirstChild("Portal step") and portal["Portal step"]:FindFirstChild("Summon")
+	if prompt then
+		(prompt :: ProximityPrompt).Triggered:Connect(function(player)
+			open:FireClient(player, DeepWell.state(player))
+		end)
+	end
+
+	getState.OnServerInvoke = function(player)
+		return DeepWell.state(player)
+	end
+
+	pull.OnServerInvoke = function(player, count)
+		local result = if count == 10 then DeepWell.pullMany(player, 10) else DeepWell.pull(player)
+		if result.ok and result.bulk then
+			for _, r in ipairs(result.results) do
+				if r.rank == "S" or r.rank == "SS" then
+					DeepWell.cheer(r.girl.id)
+				end
+			end
+			return result
+		end
+		if result.ok then
+			DeepWell.cheer(result.girl.id)
+			reveal:FireClient(player, result)
+		end
+		return result
+	end
+
+	local function load(player: Player)
+		local ok, data = true, nil
+		if store then
+			ok, data = pcall(function()
+				return store:GetAsync(keyOf(player))
+			end)
+		end
+		if player.Parent ~= Players then
+			return
+		end
+		-- Pass 4 round 8: a failed load keeps the session in memory but never writes blank data over
+		-- the stored collection and pity; saveProfile skips unsafe players for the whole session.
+		if not ok or (data ~= nil and type(data) ~= "table") then
+			unsafe[player] = true
+			warn("[DeepWell] load failed for " .. player.Name .. "; saving is off for this session")
+		else
+			unsafe[player] = nil
+		end
+		local p = blank()
+		if type(data) == "table" then
+			p.dust = tonumber(data.dust) or 0
+			p.pityA = tonumber(data.pityA) or 0
+			p.pityS = tonumber(data.pityS) or 0
+			p.pulls = tonumber(data.pulls) or 0
+			p.collection = type(data.collection) == "table" and data.collection or {}
+			p.refundOwed = tonumber(data.refundOwed) or 0
+		end
+		profiles[player] = p
+		push(player)
+	end
+
+	for _, player in ipairs(Players:GetPlayers()) do
+		task.spawn(load, player)
+	end
+	Players.PlayerAdded:Connect(function(player)
+		load(player)
+		open:FireClient(player, DeepWell.state(player))
+	end)
+	Players.PlayerRemoving:Connect(function(player)
+		saveProfile(player)
+		profiles[player] = nil
+		unsafe[player] = nil
+		busy[player] = nil
+		nextPullAt[player] = nil
+	end)
+
+	spawnGirls()
+	-- the girls turn to players through People.stand now
+	-- periodic save, so a crash does not lose a pull
+	task.spawn(function()
+		while true do
+			task.wait(60)
+			for player in pairs(profiles) do
+				saveProfile(player)
+			end
+		end
+	end)
+	print("[DeepWell] portal at", DeepWell.PORTAL, "girls", #DeepWell.GIRLS)
+end
+
+return DeepWell

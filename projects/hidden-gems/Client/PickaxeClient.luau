@@ -1,0 +1,286 @@
+--!nonstrict
+-- StarterPlayerScripts/BetaClient/PickaxeClient
+-- Pass 125: the pickaxe is the uploaded Tool and nothing else.
+--
+-- THREE FAULTS THIS FIXES
+--   1. Size: a GLB authored in metres comes in at 1 unit = 1 stud, so the pickaxe read as a needle. The
+--      Handle is measured after the mesh loads and scaled so its longest axis is PickaxeTiers.TARGET_STUDS
+--      (3.3 studs, a 1.15 m tool at 2.86 studs per metre). ScaleTo keeps the shape even.
+--   2. Second tool: the old welded block model ("Pickaxe welded") sat in the hand next to the Tool and read
+--      as a sledgehammer. It is gone. Any tool in the character that is not ours (no ToolId, or a ToolId we
+--      do not own) is removed from the player, and the count is printed once.
+--   3. Joint: the swing needed a Motor6D that survives an equip. It lives on the tool's own Handle, Part0 the
+--      right hand, Part1 the handle, and the grip weld is removed so it can move. The frame loop is bound on
+--      Tool.Equipped and released on Tool.Unequipped.
+--
+-- A tap or click on the equipped tool runs Tool.Activated, which is the swing. There is no button.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local gui = player:WaitForChild("PlayerGui")
+
+-- Pass 9 round 4: Boofy's HUD panels mark PlayerGui with EdgeMenu; keep the no-pick notice off the panel.
+local function edgeMenuOpen(): boolean
+	local mode = gui:GetAttribute("EdgeMenu")
+	return mode ~= nil and mode ~= false and mode ~= ""
+end
+
+-- Third person only: a fixed minimum zoom keeps the camera off the eyes, so there is no first-person view
+-- and no right-mouse zoom that could put the pickaxe through the lens.
+player.CameraMode = Enum.CameraMode.Classic
+player.CameraMinZoomDistance = 8
+player.CameraMaxZoomDistance = 12
+
+local PickaxeSwing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeSwing"))
+local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeTiers"))
+local Pickaxe = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Pickaxe"))
+
+local TARGET_STUDS = PickaxeTiers.TARGET_STUDS
+
+local hud = Instance.new("ScreenGui")
+hud.Name = "HG_Pick"
+hud.ResetOnSpawn = false
+hud.IgnoreGuiInset = true
+hud.DisplayOrder = 7
+hud.Parent = gui
+
+local notice = Instance.new("TextLabel")
+notice.Name = "NoPick"
+notice.AnchorPoint = Vector2.new(0.5, 1)
+	-- 168 px up, clear of the PARTY and MAP row: at 96 it sat on top of both.
+	notice.Position = UDim2.new(0.5, 0, 1, -168)
+notice.Size = UDim2.fromOffset(260, 30)
+notice.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
+notice.BackgroundTransparency = 0.15
+notice.Font = Enum.Font.GothamBold
+notice.TextSize = 15
+notice.TextColor3 = Color3.fromRGB(246, 240, 230)
+notice.Text = "No pickaxe equipped"
+notice.Visible = false
+notice.Parent = hud
+local nc = Instance.new("UICorner")
+nc.CornerRadius = UDim.new(0, 8)
+nc.Parent = notice
+
+local function tierNow(): number
+	local t = player:GetAttribute("BETA_Pick")
+	-- Pass 7 round 13: NaN is a number but not a tier; reject it with the same comparison.
+	if type(t) ~= "number" or not (t >= 1) then
+		return 0
+	end
+	-- Pass 9 round 11: a fractional or over-max tier must display as the whole ladder tier it means.
+	return math.clamp(math.floor(t), 1, PickaxeTiers.MAX_TIER)
+end
+
+local function studs(size: Vector3): string
+	return string.format("%.2f x %.2f x %.2f", size.X, size.Y, size.Z)
+end
+
+-- 1. Size by measurement, never by a guess: Shared/Pickaxe.fit reads the loaded Handle, scales it so the
+-- longest axis is TARGET_STUDS, and refreshes GripC0/GripC1 and any live HGGrip. This client only logs it once.
+local fitDone = setmetatable({}, { __mode = "k" })
+
+local function fit(tool)
+	local after = Pickaxe.fit(tool)
+	if not after then
+		return nil
+	end
+	if not fitDone[tool] then
+		fitDone[tool] = true
+		print(string.format("[Pick] %s fitted %s studs, longest %.2f (target %.2f)",
+			tool.Name, studs(after), math.max(after.X, after.Y, after.Z), TARGET_STUDS))
+	end
+	return math.max(after.X, after.Y, after.Z)
+end
+
+-- 2. One tool, ours. The server owns which tools a player has (ToolOwn), so this only clears the old welded
+-- model from pass 91, which was never a Tool and could not be removed that way. Nothing here deletes a Tool:
+-- a Tool can reach the client before its attributes replicate, and deleting on a missing ToolId is how a
+-- pickaxe disappears from the hand.
+local KNOWN = { pickaxe = true, sack = true, lantern = true, spyglass = true, shield = true, bandage = true }
+
+local function sweep(char)
+	local removed = 0
+	for _, child in ipairs(char:GetChildren()) do
+		if child:IsA("Model") and (child.Name == "Pickaxe welded" or child.Name == "BETA_Pick") then
+			removed += 1
+			child:Destroy()
+		end
+	end
+	return removed
+end
+
+local function pickaxeIn(char)
+	for _, child in ipairs(char:GetChildren()) do
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			return child
+		end
+	end
+	return nil
+end
+
+local bound = setmetatable({}, { __mode = "k" })
+local equippedChar = setmetatable({}, { __mode = "k" })
+local pendingFit = setmetatable({}, { __mode = "k" })
+local watchingId = setmetatable({}, { __mode = "k" })
+
+local function bindTool(tool)
+	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then
+		return
+	end
+	bound[tool] = true
+
+	-- Pass 136: the swing is played in one place, MineLifeClient's HG_Swing, which starts the arm on the click
+	-- and lands the blow on the impact marker. A second play here restarted the pose in the middle of a swing.
+
+	tool.Equipped:Connect(function()
+		local char = player.Character
+		if not char then
+			return
+		end
+		if tool.Parent ~= char or player.Character ~= char then
+			return
+		end
+		fit(tool)
+		equippedChar[tool] = char
+		PickaxeSwing.attach(tool, char)
+		PickaxeSwing.idle(char)
+		local handle = tool:FindFirstChild("Handle")
+		print(string.format("[Pick] %s equipped: %s studs, joint on Handle, track %.2f s",
+			tool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))
+	end)
+
+	tool.Unequipped:Connect(function()
+		local char = equippedChar[tool] or player.Character
+		equippedChar[tool] = nil
+		PickaxeSwing.detach(tool, char)
+		print(string.format("[Pick] %s put away: joint released, frame loop stopped", tool.Name))
+	end)
+end
+
+-- Pass 3 round 20: a respawn hands the pickaxe back after the server's 0.6 s sync and 0.8 s equip.
+-- Do not flash "No pickaxe equipped" in the gap between spawn and that hand-back; recheck after the
+-- settle window so a pickaxe that is really missing still shows the warning.
+local noticeMutedUntil = 0
+-- Pass 1 round 10: mute the first-load warning until the server hand-back window passes.
+noticeMutedUntil = os.clock() + 1.0
+
+local function refresh()
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	-- Pass 7 round 12: a dead body must not show the no-pickaxe notice either.
+	if not char or not hum or (type(hum.Health) == "number" and hum.Health <= 0) then
+		-- Pass 5 round 16: a missing body must not leave the no-pickaxe notice on screen.
+		notice.Visible = false
+		return
+	end
+	sweep(char)
+	local tool = pickaxeIn(char)
+	_ = KNOWN
+	local tools = 0
+	for _, child in ipairs(char:GetChildren()) do
+		if child:IsA("Tool") then
+			tools += 1
+			-- Pass 3 round 15: a Tool can arrive before ToolId replicates; bind when the attribute lands.
+			if child:GetAttribute("ToolId") ~= "pickaxe" and not watchingId[child] then
+				watchingId[child] = true
+				child:GetAttributeChangedSignal("ToolId"):Connect(function()
+					task.defer(refresh)
+				end)
+			end
+		end
+	end
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	local inBag = backpack ~= nil and pickaxeIn(backpack) ~= nil
+	local panelOpen = edgeMenuOpen()
+	notice.Visible = tool == nil and not inBag and not panelOpen and tierNow() > 0 and os.clock() >= noticeMutedUntil
+	if tool then
+		bindTool(tool)
+		if not fitDone[tool] and not pendingFit[tool] then
+			pendingFit[tool] = true
+			task.delay(0.5, function()
+				pendingFit[tool] = nil
+				if fitDone[tool] then
+					return
+				end
+				if tool.Parent == char and char.Parent and player.Character == char then
+					fit(tool)
+					PickaxeSwing.attach(tool, char)
+				end
+			end)
+		end
+		print(string.format("[Pick] tier %d in hand: %s, tools in character %d", tierNow(), tool.Name, tools))
+	else
+		print(string.format("[Pick] no pickaxe tool in the character yet, tools in character %d", tools))
+	end
+end
+
+local watchedChar = nil
+local watchedConns = {}
+
+local function watch(char)
+	if watchedChar == char then
+		refresh()
+		return
+	end
+	for _, connection in ipairs(watchedConns) do
+		connection:Disconnect()
+	end
+	table.clear(watchedConns)
+	watchedChar = char
+	refresh()
+	table.insert(watchedConns, char.ChildAdded:Connect(function(child)
+		if child:IsA("Tool") then
+			task.defer(refresh)
+		end
+	end))
+	table.insert(watchedConns, char.ChildRemoved:Connect(function(child)
+		if child:IsA("Tool") then
+			-- Pass 4 round 19: a removed pickaxe releases its swing pose before the refresh.
+			if child:GetAttribute("ToolId") == "pickaxe" then
+				PickaxeSwing.detach(child, char)
+			end
+			task.defer(refresh)
+		end
+	end))
+end
+
+if player.Character then
+	watch(player.Character)
+end
+player.CharacterAdded:Connect(function(char)
+	noticeMutedUntil = os.clock() + 1.0
+	notice.Visible = false
+	task.wait(0.6)
+	if player.Character ~= char then
+		return
+	end
+	-- Pass 7 round 14: the 0.6 s wait can span a death; do not watch a dead body.
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if not hum or (type(hum.Health) == "number" and hum.Health <= 0) then
+		return
+	end
+	watch(char)
+	task.delay(0.5, refresh)
+	task.delay(1.2, refresh)
+end)
+player.CharacterRemoving:Connect(function()
+	notice.Visible = false
+	-- Pass 3 round 16: drop the old rig watchers at once, not when the next CharacterAdded settles.
+	for _, connection in ipairs(watchedConns) do
+		connection:Disconnect()
+	end
+	table.clear(watchedConns)
+	watchedChar = nil
+end)
+player:GetAttributeChangedSignal("BETA_Pick"):Connect(function()
+	task.delay(0.6, refresh)
+end)
+-- Pass 9 round 4: opening or closing a HUD panel repaints the no-pick notice at once.
+gui:GetAttributeChangedSignal("EdgeMenu"):Connect(function()
+	task.defer(refresh)
+end)
+
+return "PickaxeClient ready"

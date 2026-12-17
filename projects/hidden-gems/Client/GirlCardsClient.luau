@@ -1,0 +1,696 @@
+--!nonstrict
+-- StarterPlayerScripts/BetaClient/GirlCardsClient
+-- Pass 59: the card is the companion. One card floats at the right shoulder and turns to the camera
+-- by itself, and the rest of the party shows as
+-- small cards at the right edge, and the collection is one page of cards.
+-- Phone first: large type, calm panels, nothing new at the top right.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local HudLayout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("HudLayout"))
+local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
+local CardArt = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CardArt"))
+local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
+-- Pass 127: the server may start after this client, so wait with a timeout and keep asking. A single failed
+-- boot must not leave the cards dead for the whole session.
+local function waitForRemotes(timeout, tries)
+	for attempt = 1, tries do
+		local found = ReplicatedStorage:FindFirstChild("GirlCardRemotes")
+		if found and found:FindFirstChild("State") and found:FindFirstChild("Reveal") then
+			print(string.format("[Cards] remotes found on attempt %d", attempt))
+			return found
+		end
+		task.wait(timeout)
+	end
+	return nil
+end
+
+local remotes = waitForRemotes(1, 60)
+if not remotes then
+	print("[Cards] no GirlCardRemotes after 60 s: card controls stay off, the rest of the HUD is unaffected")
+	return "GirlCardsClient: no remotes"
+end
+local StateFn = remotes:WaitForChild("State")
+local PartyFn = remotes:WaitForChild("SetParty")
+local ChangedEv = remotes:WaitForChild("Changed")
+local RevealEv = remotes:WaitForChild("Reveal")
+
+local state = { girls = {}, party = { "mica" } }
+local shoulder = nil
+
+-- Forward declarations: makeFilter and the edge cards are built above these two, so the calls
+-- inside those closures need the names in scope before the bodies are defined.
+local refreshAllNow
+local drawPageNow
+local applyParty
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "GirlCards"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local function girlById(id)
+	for _, g in ipairs(state.girls) do
+		if g.id == id then
+			return g
+		end
+	end
+	return nil
+end
+
+
+local function refreshCompanion()
+	-- Pass 60: the companion is GirlCompanions now: her card trailing at the right shoulder.
+	-- This module keeps the collection, the edge stack and the reveal.
+	return
+end
+
+-- ---------------------------------------------------------------- the party edge
+local edge = Instance.new("Frame")
+edge.Name = "Party edge"
+edge.AnchorPoint = Vector2.new(1, 0)
+edge.Position = UDim2.new(1, -HudLayout.MARGIN, 0, 96)
+edge.Size = UDim2.new(0, HudLayout.CARD_W + 4, 0, HudLayout.CARD_H + 4)
+edge.BackgroundTransparency = 1
+edge.Parent = gui
+
+local edgeTitle = Instance.new("TextLabel")
+edgeTitle.Name = "Title"
+edgeTitle.BackgroundTransparency = 1
+edgeTitle.Size = UDim2.new(1, 0, 0, 16)
+edgeTitle.Font = Enum.Font.BuilderSansBold
+edgeTitle.TextSize = 12
+edgeTitle.TextColor3 = Color3.fromRGB(214, 201, 176)
+-- Pass 123: a display name, never a raw key hint. HudLayout.displayName turns "Party [Q]" into "Party".
+edgeTitle.Text = HudLayout.displayName("PARTY")
+edgeTitle.Parent = edge
+
+local edgeCards = {}
+
+local function drawEdge()
+	for _, f in ipairs(edgeCards) do
+		f:Destroy()
+	end
+	edgeCards = {}
+	local others = {}
+	for i = 2, #state.party do
+		local g = girlById(state.party[i])
+		if g then
+			table.insert(others, g)
+		end
+	end
+	for i, girl in ipairs(others) do
+		local slot = Instance.new("Frame")
+		slot.Name = "Slot " .. girl.id
+		-- margin from the edge, gap between the cards: two never touch and never clip
+		slot.AnchorPoint = Vector2.new(1, 0)
+		slot.Position = UDim2.new(1, 0, 0, 20 + (i - 1) * (HudLayout.CARD_H + 10))
+		slot.Size = UDim2.fromOffset(HudLayout.CARD_W, HudLayout.CARD_H)
+		slot.BackgroundTransparency = 1
+		slot.Parent = edge
+		local inner = Instance.new("Frame")
+		inner.Size = UDim2.fromScale(1, 1)
+		inner.BackgroundTransparency = 1
+		inner.Parent = slot
+		CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
+		local button = Instance.new("TextButton")
+		button.Size = UDim2.fromScale(1, 1)
+		button.BackgroundTransparency = 1
+		button.Text = ""
+		button.Parent = slot
+		button.Activated:Connect(function()
+			local list = table.clone(state.party)
+			local mine = table.find(list, girl.id)
+			if mine then
+				list[1], list[mine] = list[mine], list[1]
+				applyParty(list)
+			end
+		end)
+		table.insert(edgeCards, slot)
+	end
+end
+
+-- ---------------------------------------------------------------- the collection page
+-- Grouped by rarity, top tier first, with a family filter and a count per tier. Phone first.
+local page = Instance.new("Frame")
+page.Name = "Collection"
+page.Size = UDim2.fromScale(1, 1)
+page.BackgroundColor3 = Color3.fromRGB(14, 12, 16)
+page.BackgroundTransparency = 0
+page.Visible = false
+page.ZIndex = 30
+page.Parent = gui
+
+local pageTitle = Instance.new("TextLabel")
+pageTitle.BackgroundTransparency = 1
+-- docs/CARD-UI-SPEC.md: the page title is 16 px BuilderSansBold, 20 px tall, 12 px from the top
+pageTitle.Position = UDim2.new(0, HudLayout.MARGIN, 0, 12)
+-- Pass 3 round 5: leave room for the shared 100 px CLOSE button at 6 px inside the right edge.
+pageTitle.Size = UDim2.new(1, -(HudLayout.MARGIN + CloseButton.W + CloseButton.INSET + 6), 0, 20)
+pageTitle.Font = Enum.Font.BuilderSansBold
+pageTitle.TextSize = 16
+pageTitle.TextScaled = false
+pageTitle.TextXAlignment = Enum.TextXAlignment.Left
+pageTitle.TextColor3 = Color3.fromRGB(246, 240, 230)
+pageTitle.Text = "YOUR CARDS"
+pageTitle.ZIndex = 31
+pageTitle.Parent = page
+
+local countLabel = Instance.new("TextLabel")
+countLabel.Name = "Count"
+countLabel.BackgroundTransparency = 1
+countLabel.AnchorPoint = Vector2.new(1, 0)
+-- Pass 3 round 5: the count shares the hint row at 320 px so it never runs under CLOSE.
+countLabel.Position = UDim2.new(1, -HudLayout.MARGIN, 0, 33)
+countLabel.Size = UDim2.new(0, 100, 0, 16)
+countLabel.Font = Enum.Font.BuilderSansBold
+countLabel.TextSize = 12
+countLabel.TextScaled = false
+countLabel.TextXAlignment = Enum.TextXAlignment.Right
+countLabel.TextColor3 = Color3.fromRGB(186, 146, 84)
+countLabel.Text = "0 / 43 met"
+countLabel.ZIndex = 31
+countLabel.Parent = page
+
+local pageHint = Instance.new("TextLabel")
+pageHint.BackgroundTransparency = 1
+pageHint.Position = UDim2.new(0, HudLayout.MARGIN, 0, 34)
+pageHint.Size = UDim2.new(1, -(HudLayout.MARGIN * 2 + 108), 0, 16)
+pageHint.Font = Enum.Font.BuilderSans
+pageHint.TextSize = 12
+pageHint.TextScaled = false
+pageHint.TextTruncate = Enum.TextTruncate.AtEnd
+pageHint.TextXAlignment = Enum.TextXAlignment.Left
+pageHint.TextColor3 = Color3.fromRGB(186, 146, 84)
+pageHint.Text = "tap a card to lead with her"
+pageHint.ZIndex = 31
+pageHint.Parent = page
+
+-- Pass 3 round 5: the bag's CARDS page opens full screen and C now cycles stance, so a phone needs
+-- the one shared CLOSE button, 100 x 26, top right, 6 px inside.
+local pageClose = CloseButton.make(page)
+pageClose.ZIndex = 32
+pageClose.Activated:Connect(function()
+	page.Visible = false
+end)
+
+-- family filter
+local filterBar = Instance.new("Frame")
+filterBar.Name = "Filters"
+-- the filter row: 12 px BuilderSans, a 44 px tap height, 6 px gaps
+filterBar.Position = UDim2.new(0, HudLayout.MARGIN, 0, 52)
+filterBar.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, 44)
+filterBar.BackgroundTransparency = 1
+filterBar.ZIndex = 31
+filterBar.Parent = page
+local FILTER_H = 44
+local FILTER_GAP = 6
+local FILTER_MIN_W = 58
+-- Pass 3 round 5: seven 84 px buttons in one row need 600 px. A grid wraps them so every family
+-- stays reachable at 320 px wide, with 44 px of tap height and at least 58 px of width.
+local filterLayout = Instance.new("UIGridLayout")
+filterLayout.FillDirection = Enum.FillDirection.Horizontal
+filterLayout.SortOrder = Enum.SortOrder.LayoutOrder
+filterLayout.CellSize = UDim2.fromOffset(84, FILTER_H)
+filterLayout.CellPadding = UDim2.fromOffset(FILTER_GAP, FILTER_GAP)
+filterLayout.Parent = filterBar
+
+local familyFilter = "ALL"
+local filterButtons = {}
+local filterOrder = {}
+
+local function makeFilter(name, label)
+	local b = Instance.new("TextButton")
+	b.Name = "Filter " .. name
+	b.Size = UDim2.fromOffset(84, FILTER_H)
+	b.LayoutOrder = #filterOrder + 1
+	b.TextTruncate = Enum.TextTruncate.AtEnd
+	b.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
+	b.BackgroundTransparency = 0.15
+	b.Font = Enum.Font.BuilderSans
+	b.TextSize = 12
+	b.TextScaled = false
+	b.TextColor3 = Color3.fromRGB(214, 201, 176)
+	b.Text = label
+	b.ZIndex = 32
+	b.Parent = filterBar
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 6)
+	c.Parent = b
+	local st = Instance.new("UIStroke")
+	st.Color = (name == "ALL") and Color3.fromRGB(186, 146, 84) or Color3.fromRGB(70, 62, 58)
+	st.Thickness = 1.2
+	st.Parent = b
+	b.Activated:Connect(function()
+		familyFilter = name
+		for fname, fb in pairs(filterButtons) do
+			local stroke = fb:FindFirstChildOfClass("UIStroke")
+			if stroke then
+				stroke.Color = (fname == familyFilter) and Color3.fromRGB(186, 146, 84) or Color3.fromRGB(70, 62, 58)
+			end
+		end
+		drawPageNow()
+	end)
+	filterButtons[name] = b
+	table.insert(filterOrder, b)
+	return b
+end
+
+makeFilter("ALL", "ALL")
+for _, fam in ipairs(Roster.families) do
+	makeFilter(fam, string.upper(fam))
+end
+
+local scroll = Instance.new("ScrollingFrame")
+scroll.Name = "Scroll"
+-- the grid: 12 px margins, a 60 px clear band at the bottom for the bar, a 4 px scroll bar
+scroll.Position = UDim2.new(0, HudLayout.MARGIN, 0, 100)
+scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 1, -160)
+scroll.BackgroundTransparency = 0.25
+scroll.BorderSizePixel = 0
+scroll.BackgroundColor3 = Color3.fromRGB(10, 9, 12)
+scroll.ScrollBarThickness = 4
+scroll.ScrollBarImageColor3 = Color3.fromRGB(120, 104, 88)
+local scrollPad = Instance.new("UIPadding")
+scrollPad.PaddingRight = UDim.new(0, 6)
+scrollPad.Parent = scroll
+scroll.ScrollBarImageColor3 = Color3.fromRGB(120, 104, 88)
+scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+scroll.ZIndex = 31
+scroll.Parent = page
+local scrollList = Instance.new("UIListLayout")
+scrollList.Padding = UDim.new(0, 12)
+scrollList.SortOrder = Enum.SortOrder.LayoutOrder
+scrollList.Parent = scroll
+
+local function layoutFilters()
+	local camera = workspace.CurrentCamera
+	local screenW = math.max(page.AbsoluteSize.X, (camera and camera.ViewportSize.X) or 320)
+	local width = math.max(FILTER_MIN_W, screenW - HudLayout.MARGIN * 2)
+	local count = math.max(1, #filterOrder)
+	local cols = math.max(1, math.min(count, math.floor((width + FILTER_GAP) / (FILTER_MIN_W + FILTER_GAP))))
+	local cellW = math.floor((width - FILTER_GAP * (cols - 1)) / cols)
+	local rows = math.ceil(count / cols)
+	local barH = rows * FILTER_H + (rows - 1) * FILTER_GAP
+	filterLayout.CellSize = UDim2.fromOffset(cellW, FILTER_H)
+	filterBar.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, barH)
+	for _, b in ipairs(filterOrder) do
+		b.Size = UDim2.fromOffset(cellW, FILTER_H)
+	end
+	local scrollY = 52 + barH + 4
+	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
+	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 1, -(scrollY + 60))
+end
+-- Pass 6 round 10: the filter grid and scroll box follow the live camera, so a late or replaced
+-- camera re-layouts at 320 px instead of keeping the load-time screen size.
+local filterCamera = nil
+local filterCameraConn = nil
+local hasFilterCamera = false
+local function bindFilterCamera()
+	local camera = workspace.CurrentCamera
+	if hasFilterCamera and camera == filterCamera then
+		return
+	end
+	hasFilterCamera = true
+	if filterCameraConn then
+		filterCameraConn:Disconnect()
+		filterCameraConn = nil
+	end
+	filterCamera = camera
+	if camera then
+		filterCameraConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutFilters)
+	end
+	layoutFilters()
+end
+if workspace.GetPropertyChangedSignal then
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindFilterCamera)
+end
+bindFilterCamera()
+layoutFilters()
+
+task.spawn(function()
+	bindFilterCamera()
+end)
+
+function drawPageNow()
+	for _, c in ipairs(scroll:GetChildren()) do
+		if c:IsA("Frame") then
+			c:Destroy()
+		end
+	end
+	local byId = {}
+	for _, g in ipairs(state.girls) do
+		byId[g.id] = g
+	end
+	local metCount, total = 0, 0
+	for _, g in ipairs(state.girls) do
+		if g.met then
+			metCount += 1
+		end
+		total += 1
+	end
+	countLabel.Text = string.format("%d / %d met", metCount, total)
+
+	local order = 0
+	for _, tier in ipairs(Roster.tiers) do
+		local group = {}
+		for _, g in ipairs(state.girls) do
+			if g.rarity == tier and (familyFilter == "ALL" or g.family == familyFilter) then
+				table.insert(group, g)
+			end
+		end
+		if #group > 0 then
+			order += 1
+			-- owned / total for the tier, from the full roster
+			local owned, ofTier = 0, 0
+			for _, g in ipairs(state.girls) do
+				if g.rarity == tier then
+					ofTier += 1
+					if g.met then
+						owned += 1
+					end
+				end
+			end
+			local block = Instance.new("Frame")
+			block.Name = "Tier " .. tier
+			block.LayoutOrder = order
+			block.BackgroundTransparency = 1
+			block.Parent = scroll
+
+			local head = Instance.new("TextLabel")
+			head.Name = "Header"
+			head.BackgroundTransparency = 1
+			-- the section header: 12 px BuilderSansBold, 18 px tall, 8 px above the grid
+			head.Size = UDim2.new(1, 0, 0, 18)
+			head.Font = Enum.Font.BuilderSansBold
+			head.TextSize = 12
+			head.TextScaled = false
+			head.TextXAlignment = Enum.TextXAlignment.Left
+			head.TextColor3 = CardArt.rarityInk[tier] or Color3.fromRGB(214, 201, 176)
+			head.Text = string.format("%s   %d / %d", string.upper(tier), owned, ofTier)
+			head.Parent = block
+
+			local gridFrame = Instance.new("Frame")
+			gridFrame.Name = "Grid"
+			gridFrame.Position = UDim2.new(0, 0, 0, 26)
+			gridFrame.BackgroundTransparency = 1
+			gridFrame.Parent = block
+			-- 3 columns at 320 px wide, 4 at 360, 5 at 480, 2 when the panel is too narrow; cells are 72 x 114
+			-- with 6 px gaps, and a card is never drawn under its design size
+			local gridW = math.max(scroll.AbsoluteSize.X, page.AbsoluteSize.X - 30)
+			local cols = HudLayout.cardColumns(gridW)
+			local rows = math.ceil(#group / cols)
+			local gridH = rows * (HudLayout.CARD_H + HudLayout.CARD_GAP) - HudLayout.CARD_GAP
+			gridFrame.Size = UDim2.new(1, 0, 0, gridH)
+			block.Size = UDim2.new(1, 0, 0, 26 + gridH)
+			local layout = Instance.new("UIGridLayout")
+			layout.CellSize = UDim2.fromOffset(HudLayout.CARD_W, HudLayout.CARD_H)
+			layout.CellPadding = UDim2.fromOffset(HudLayout.CARD_GAP, HudLayout.CARD_GAP)
+			layout.SortOrder = Enum.SortOrder.LayoutOrder
+			layout.Parent = gridFrame
+
+			for i, girl in ipairs(group) do
+				local slot = Instance.new("Frame")
+				slot.Name = "Card slot " .. girl.id
+				slot.LayoutOrder = i
+				slot.BackgroundTransparency = 1
+				slot.Parent = gridFrame
+				local inner = Instance.new("Frame")
+				inner.Size = UDim2.fromScale(1, 1)
+				inner.BackgroundTransparency = 1
+				inner.Parent = slot
+				CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
+				if girl.met then
+					local button = Instance.new("TextButton")
+					button.Size = UDim2.fromScale(1, 1)
+					button.BackgroundTransparency = 1
+					button.Text = ""
+					button.Parent = slot
+					button.Activated:Connect(function()
+						local list = { girl.id }
+						for _, id in ipairs(state.party) do
+							if id ~= girl.id and #list < 3 then
+								table.insert(list, id)
+							end
+						end
+						applyParty(list)
+					end)
+				end
+			end
+		end
+	end
+end
+
+-- ---------------------------------------------------------------- the reveal cinematic
+local cinema = Instance.new("Frame")
+cinema.Name = "Reveal"
+cinema.Size = UDim2.fromScale(1, 1)
+cinema.BackgroundColor3 = Color3.fromRGB(8, 6, 10)
+cinema.BackgroundTransparency = 0.15
+cinema.Visible = false
+cinema.ZIndex = 40
+cinema.Parent = gui
+
+local cinemaCard = Instance.new("Frame")
+cinemaCard.Name = "Card"
+cinemaCard.AnchorPoint = Vector2.new(0.5, 0.5)
+cinemaCard.Position = UDim2.fromScale(0.5, 0.46)
+cinemaCard.Size = UDim2.new(0, 260, 0, 390)
+cinemaCard.BackgroundTransparency = 1
+cinemaCard.ZIndex = 41
+cinemaCard.Parent = cinema
+
+local cinemaName = Instance.new("TextLabel")
+cinemaName.BackgroundTransparency = 1
+cinemaName.Position = UDim2.new(0, 0, 1, -74)
+cinemaName.Size = UDim2.new(1, 0, 0, 30)
+cinemaName.Font = Enum.Font.BuilderSansBold
+cinemaName.TextSize = 26
+cinemaName.TextColor3 = Color3.fromRGB(246, 240, 230)
+cinemaName.ZIndex = 41
+cinemaName.Parent = cinema
+
+local cinemaLine = Instance.new("TextLabel")
+cinemaLine.BackgroundTransparency = 1
+cinemaLine.Position = UDim2.new(0, 0, 1, -42)
+cinemaLine.Size = UDim2.new(1, 0, 0, 20)
+cinemaLine.Font = Enum.Font.BuilderSans
+cinemaLine.TextSize = 14
+cinemaLine.TextColor3 = Color3.fromRGB(186, 146, 84)
+cinemaLine.Text = "her card is yours  -  tap to skip"
+cinemaLine.ZIndex = 41
+cinemaLine.Parent = cinema
+
+-- Pass 126: the full-screen reveal opened by itself at spawn and read as "the HUD is gone". A card now only
+-- opens from a small chip in the bottom-right corner, and only when the player taps that chip.
+local revealChip = Instance.new("TextButton")
+revealChip.Name = "CardChip"
+revealChip.AnchorPoint = Vector2.new(1, 1)
+revealChip.Position = UDim2.new(1, -14, 1, -132)
+revealChip.Size = UDim2.fromOffset(196, 42)
+revealChip.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
+revealChip.BackgroundTransparency = 0.1
+revealChip.Font = Enum.Font.BuilderSansBold
+revealChip.TextSize = 14
+revealChip.TextColor3 = Color3.fromRGB(246, 240, 216)
+revealChip.Text = "New card"
+revealChip.Visible = false
+revealChip.ZIndex = 39
+revealChip.Parent = gui
+local chipCorner = Instance.new("UICorner")
+chipCorner.CornerRadius = UDim.new(0, 10)
+chipCorner.Parent = revealChip
+
+local pendingGirl = nil
+local playReveal -- defined below, after the reveal UI
+
+local function announceCard(girlId)
+	local girl = girlById(girlId)
+	pendingGirl = girlId
+	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
+	revealChip.Text = "New card: " .. ((girl and girl.name) or tostring(girlId)) .. "  -  tap"
+	revealChip.Visible = true
+	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
+end
+
+local cinemaToken = 0
+local cinemaConn = nil
+local skipConn = nil
+
+local function endReveal()
+	cinemaToken += 1
+	cinema.Visible = false
+	cinemaCard:ClearAllChildren()
+	if cinemaConn then
+		cinemaConn:Disconnect()
+		cinemaConn = nil
+	end
+	if skipConn then
+		skipConn:Disconnect()
+		skipConn = nil
+	end
+end
+
+playReveal = function(girlId)
+	local girl = girlById(girlId)
+	if not girl then
+		return
+	end
+	cinemaToken += 1
+	local token = cinemaToken
+	if skipConn then
+		skipConn:Disconnect()
+		skipConn = nil
+	end
+	cinemaCard:ClearAllChildren()
+	CardArt.draw(cinemaCard, CardArt.byId[girl.id] or girl, { met = true, bond = 1 })
+	cinemaName.Text = string.upper(girl.name)
+	cinema.Visible = true
+	cinema.BackgroundTransparency = 0.85
+	cinemaCard.Size = UDim2.new(0, 150, 0, 225)
+	local t0 = os.clock()
+	cinemaConn = RunService.Heartbeat:Connect(function()
+		if token ~= cinemaToken then
+			return
+		end
+		local t = os.clock() - t0
+		local grow = math.min(1, t / 0.45)
+		cinemaCard.Size = UDim2.new(0, 150 + 110 * grow, 0, 225 + 165 * grow)
+		cinema.BackgroundTransparency = 0.85 - 0.7 * grow
+		if t > 3 then
+			endReveal()
+		end
+	end)
+	skipConn = UserInputService.InputBegan:Connect(function(input, processed)
+		if processed or UserInputService:GetFocusedTextBox() ~= nil then
+			return
+		end
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch
+			or input.KeyCode == Enum.KeyCode.Space then
+			if token == cinemaToken then
+				endReveal()
+			end
+		end
+	end)
+end
+
+revealChip.Activated:Connect(function()
+	revealChip.Visible = false
+	local id = pendingGirl
+	pendingGirl = nil
+	if id then
+		playReveal(id)
+	end
+end)
+
+-- ---------------------------------------------------------------- wiring
+local function redraw()
+	refreshCompanion()
+	drawEdge()
+	drawPageNow()
+end
+
+function refreshAllNow()
+	state = StateFn:InvokeServer() or state
+	redraw()
+end
+
+-- Pass 5 round 3: one party change at a time. A fast double-tap must not send two SetParty
+-- calls, and a late reply must not overwrite a newer state pushed by Changed/Reveal.
+local partyBusy = false
+local partyRevision = 0
+applyParty = function(list)
+	if partyBusy then
+		return
+	end
+	partyBusy = true
+	partyRevision += 1
+	local token = partyRevision
+	local ok, fresh = pcall(function()
+		return PartyFn:InvokeServer(list)
+	end)
+	partyBusy = false
+	if ok and token == partyRevision and fresh then
+		state = fresh
+		redraw()
+	end
+end
+
+-- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
+local function togglePage(on)
+	page.Visible = (on ~= nil) and on or not page.Visible
+	if page.Visible then
+		layoutFilters()
+		drawPageNow()
+	end
+end
+
+-- Pass 90: the bag's CARDS slot calls this, and there is no button on the game view. C belongs to PlayerMoves
+-- (crouch/prone/stand), so this client no longer listens for C.
+_G.HG_openCards = togglePage
+
+-- Pass 169: R rotates the party. Q belongs to the world TakePrompt alone.
+UserInputService.InputBegan:Connect(function(input, processed)
+	if processed or UserInputService:GetFocusedTextBox() ~= nil then
+		return
+	end
+	if input.KeyCode == Enum.KeyCode.Escape and page.Visible then
+		page.Visible = false
+	elseif input.KeyCode == Enum.KeyCode.R then
+		if #state.party > 1 then
+			local list = table.clone(state.party)
+			local first = table.remove(list, 1)
+			table.insert(list, first)
+			applyParty(list)
+		end
+	end
+end)
+
+ChangedEv.OnClientEvent:Connect(function(fresh)
+	partyRevision += 1
+	if fresh then
+		state = fresh
+	end
+	redraw()
+end)
+
+RevealEv.OnClientEvent:Connect(function(fresh, girlId)
+	partyRevision += 1
+	if fresh then
+		state = fresh
+	end
+	redraw()
+	announceCard(girlId)
+end)
+
+player.CharacterAdded:Connect(function()
+	-- Pass 4 round 13: a respawn closes the collection page and any reveal, like the other panels.
+	page.Visible = false
+	endReveal()
+	task.wait(0.6)
+	shoulder = nil
+	refreshAllNow()
+end)
+
+task.spawn(function()
+	state = StateFn:InvokeServer() or state
+	refreshCompanion()
+	drawEdge()
+	drawPageNow()
+	-- gentle bob on the shoulder card, so it floats and never sits still
+	local t0 = os.clock()
+	RunService.Heartbeat:Connect(function()
+		if shoulder and shoulder.Parent then
+			local t = os.clock() - t0
+			shoulder.StudsOffset = Vector3.new(2.2, 4.0 + math.sin(t * 1.8) * 0.09, 0)
+		end
+	end)
+	print(string.format("[Cards] client ready: %d girls, party %s", #state.girls, table.concat(state.party, ",")))
+end)
