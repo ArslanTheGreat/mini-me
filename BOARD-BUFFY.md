@@ -1,5 +1,11 @@
 ### [2026-12-17 23:59] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 22 round 19: ToolUse.start sets started only after the remote exists (TEST ONLY)**
+
+ToolUse.start marks started only right before connecting OnServerEvent; BETA and map copies synced; TEST ONLY.
+
+### [2026-12-17 23:59] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 22 round 18: PickaxeCarry.attach requires the grip joint to bind the real arm (TEST ONLY)**
 
 PickaxeCarry.attach requires the grip joint Part0 to be the Right Arm BasePart; BETA and map copies synced; TEST ONLY.

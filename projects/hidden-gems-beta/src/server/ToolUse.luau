@@ -183,7 +183,6 @@ function ToolUse.start()
 	if started then
 		return "ToolUse already started"
 	end
-	started = true
 	local folder = ReplicatedStorage:FindFirstChild(REMOTE_FOLDER)
 	-- Pass 20 round 1: a same-named child that is not a Folder must not be used as the remotes container.
 	if folder and not folder:IsA("Folder") then
@@ -206,6 +205,8 @@ function ToolUse.start()
 		remote.Name = REMOTE_NAME
 		remote.Parent = folder
 	end
+	-- Pass 22 round 19: a failed setup must not leave ToolUse marked started with no connection.
+	started = true
 	remote.OnServerEvent:Connect(onUse)
 	Players.PlayerRemoving:Connect(function(player)
 		lastUse[player] = nil
