@@ -100,3 +100,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round16.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 17 — spark burst wave shape and varied sizes
+- Fault: all twelve sparks started at the same radius with the same size, so the burst looked like a uniform star.
+- Fix: adds sparkWave 0.10 and sparkSizeJitter 0.35; each spark gets a three-way wave offset, a deterministic size scale from about 0.825 to 1.175, and a matching start distance.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round17.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

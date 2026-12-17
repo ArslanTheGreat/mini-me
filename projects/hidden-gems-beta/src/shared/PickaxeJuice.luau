@@ -101,6 +101,8 @@ PickaxeJuice.CONFIG = {
 	slashTailAlpha = 0.38,
 	sparkHotMix = 0.55,
 	sparkSpinDeg = 95,
+	sparkWave = 0.10,
+	sparkSizeJitter = 0.35,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
