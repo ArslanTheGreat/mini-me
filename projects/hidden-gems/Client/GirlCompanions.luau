@@ -42,10 +42,23 @@ local cards = {} -- { part, gui, girlId, offset (CFrame), slot, sig }
 local smoothed = {} -- trail CFrame per card slot, cleared when cards rebuild
 local lastParty = ""
 
+local function partyList()
+	return type(state.party) == "table" and state.party or {}
+end
+
+local function partyKey()
+	local parts = {}
+	for _, id in ipairs(partyList()) do
+		table.insert(parts, tostring(id))
+	end
+	return table.concat(parts, ",")
+end
+
 
 local function girlById(id)
-	for _, g in ipairs(state.girls) do
-		if g.id == id then
+	local list = type(state.girls) == "table" and state.girls or {}
+	for _, g in ipairs(list) do
+		if type(g) == "table" and g.id == id then
 			return g
 		end
 	end
@@ -118,6 +131,25 @@ local function makeCard(slot, girl)
 	backEdge.Transparency = 0.6
 	backEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	backEdge.Parent = back
+	local backRim = Instance.new("Frame")
+	backRim.Name = "Back rim line"
+	backRim.AnchorPoint = Vector2.new(0.5, 0.5)
+	backRim.Position = UDim2.fromScale(0.5, 0.5)
+	backRim.Size = UDim2.fromScale(0.985, 0.99)
+	backRim.BackgroundTransparency = 1
+	backRim.BorderSizePixel = 0
+	backRim.ZIndex = 0
+	backRim.Parent = back
+	local backRimCorner = Instance.new("UICorner")
+	backRimCorner.CornerRadius = UDim.new(0.07, 0)
+	backRimCorner.Parent = backRim
+	local backRimEdge = Instance.new("UIStroke")
+	backRimEdge.Name = "Back rim edge"
+	backRimEdge.Color = Color3.fromRGB(110, 103, 92)
+	backRimEdge.Thickness = 1
+	backRimEdge.Transparency = 0.55
+	backRimEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	backRimEdge.Parent = backRim
 	local backInset = Instance.new("Frame")
 	backInset.Name = "Back inset"
 	backInset.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -160,8 +192,8 @@ local function rebuildCards()
 	end
 	cards = {}
 	table.clear(smoothed)
-	lastParty = table.concat(state.party or {}, ",")
-	for i, id in ipairs(state.party) do
+	lastParty = partyKey()
+	for i, id in ipairs(partyList()) do
 		local girl = girlById(id)
 		if girl and i <= 3 then
 			table.insert(cards, makeCard(i, girl))
@@ -195,8 +227,11 @@ end
 
 -- ---------------------------------------------------------------- refresh
 local function refresh()
-	state = StateFn:InvokeServer() or state
-	local key = table.concat(state.party or {}, ",")
+	local fresh = StateFn:InvokeServer()
+	if type(fresh) == "table" then
+		state = fresh
+	end
+	local key = partyKey()
 	if key ~= lastParty or #cards == 0 then
 		rebuildCards()
 	end
@@ -221,7 +256,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 end)
 
 changedEvent.OnClientEvent:Connect(function(fresh)
-	if fresh then
+	if type(fresh) == "table" then
 		state = fresh
 	end
 	refresh()

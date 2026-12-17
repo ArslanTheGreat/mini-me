@@ -237,10 +237,12 @@ function TalkBox.say(name, lines)
 		return
 	end
 	shown = {}
+	local seenLine = {}
 	for index = 1, MAX_LINES do
 		if type(lines[index]) == "string" then
 			local line = short(lines[index])
-			if line ~= "" then
+			if line ~= "" and not seenLine[line] then
+				seenLine[line] = true
 				shown[#shown + 1] = line
 			end
 		end
@@ -252,7 +254,10 @@ function TalkBox.say(name, lines)
 	for index = 1, MAX_LINES do
 		rows[index].Text = shown[index] or ""
 	end
-	local shownName = short(name)
+	local shownName = ""
+	if type(name) == "string" then
+		shownName = short(name)
+	end
 	if shownName == "" then
 		shownName = "Villager"
 	end

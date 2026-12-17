@@ -104,6 +104,7 @@ local BENCH_SPOT = Vector3.new(4148, 5.4, 764)
 
 local state = {}   -- player -> one record of counts and step
 local prompts = {} -- every quest giver's prompt
+local wired = {} -- prompts wired once
 local builtGivers = false
 
 local function now()
@@ -305,6 +306,12 @@ local function legacyKind(profile: any): string?
 	if type(profile.cores) == "table" and #profile.cores > 0 then
 		return "took"
 	end
+	-- Pass 5 round 17: a save round trip can turn core keys into strings, where #cores is 0.
+	if type(profile.cores) == "table" then
+		for _ in pairs(profile.cores) do
+			return "took"
+		end
+	end
 	local wallet = type(profile.wallet) == "table" and profile.wallet or {}
 	for _, kind in ipairs({ "shards", "glimmer", "lumen" }) do
 		if (tonumber(wallet[kind]) or 0) > 0 then
@@ -488,6 +495,7 @@ end
 local function publishDaily(player: Player)
 	local s = record(player)
 	local t = now()
+	local reset = false
 	for index, task in ipairs(DAILY) do
 		local slot = s.daily[index]
 		local win = math.floor(t / task.period)
@@ -495,11 +503,16 @@ local function publishDaily(player: Player)
 			slot.win = win
 			slot.have = 0
 			slot.paid = false
+			reset = true
 		end
 		local left = task.period - (t % task.period)
 		setIf(player, "Q_D" .. index .. "_Text", task.title)
 		setIf(player, "Q_D" .. index .. "_Prog", math.min(slot.have, task.goal) .. "/" .. task.goal)
 		setIf(player, "Q_D" .. index .. "_Time", wordsLeft(left))
+	end
+	-- Pass 4 round 12: a new daily window is a real state change, so save it once.
+	if reset then
+		stash(player, s, true)
 	end
 end
 
@@ -867,8 +880,15 @@ local function attach(inst: Instance?, label: string)
 		prompt.ObjectText = label
 		prompt.HoldDuration = 0
 		prompt.RequiresLineOfSight = false
+		prompt.MaxActivationDistance = 20
 		prompt.KeyboardKeyCode = Enum.KeyCode.G
 		prompt.Enabled = false
+		if not wired[prompt] then
+			wired[prompt] = true
+			prompt.Triggered:Connect(function(player)
+				Guidance.accept(player)
+			end)
+		end
 		table.insert(prompts, prompt)
 		return prompt
 	end
@@ -882,6 +902,7 @@ local function attach(inst: Instance?, label: string)
 	prompt.KeyboardKeyCode = Enum.KeyCode.G
 	prompt.Enabled = false
 	prompt.Parent = inst
+	wired[prompt] = true
 	prompt.Triggered:Connect(function(player)
 		Guidance.accept(player)
 	end)
@@ -968,14 +989,14 @@ local function tick()
 	for _, player in ipairs(Players:GetPlayers()) do
 		local s = record(player)
 		local dust = player:GetAttribute(DUST_ATTR)
-		if type(dust) == "number" then
+		if type(dust) == "number" and dust == dust and dust ~= math.huge and dust ~= -math.huge then
 			if dust > s.lastDust then
 				s.earned += dust - s.lastDust
 			end
 			s.lastDust = dust
 		end
 		local pulls = player:GetAttribute(PULL_ATTR)
-		if type(pulls) == "number" then
+		if type(pulls) == "number" and pulls == pulls and pulls ~= math.huge and pulls ~= -math.huge then
 			s.pulls = pulls
 		end
 					local pick = player:GetAttribute("BETA_Pick")

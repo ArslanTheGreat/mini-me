@@ -44,4 +44,74 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round5.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - BETA FallControl returns safe values when no player exists
+
+- **Fault / gap:** BETA `FallSave.luau` FallControl used `Players:GetPlayers()[1]` without a nil check, so calling Count or Forget with no player passed nil into FallSave helpers instead of returning a safe value.
+- **Fix:** Added the map's `if not who then` guard in BETA FallControl: Count returns 0 and other actions return nil before the normal Count/Forget branches.
+- **Test:** `scripts/test/test_world_pass4_round6.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - BETA UndergroundLight leave rejects non-finite surface hour
+
+- **Fault / gap:** BETA `UndergroundLight.luau` leave restored `Lighting.ClockTime` from any number `HG_Hour`, so a NaN or infinite hour attribute could set an invalid surface clock.
+- **Fix:** BETA leave now requires `type(hour) == "number"` plus self-equality and finite-bounds checks before writing `Lighting.ClockTime`, matching the map copy.
+- **Test:** `scripts/test/test_world_pass4_round7.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - BETA UndergroundLight remembers and holds its cave preset clock
+
+- **Fault / gap:** BETA `UndergroundLight.luau` did not store the active cave preset or restore its clock when a surface write slipped in, so the sun and sky could drift during a cave visit on the BETA client.
+- **Fix:** Added `local activePreset = nil`, set it in enter, cleared it in leave, and added the map's heart-beat clock hold restoring `activePreset.clock` when `Lighting.ClockTime` drifts by more than 0.01.
+- **Test:** `scripts/test/test_world_pass4_round8.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - BETA UndergroundLight respects area list backoff
+
+- **Fault / gap:** BETA `UndergroundLight.luau` passed `freshAreas()` straight into `CaveLight.pick`, so while the shared area list was on its 10 s backoff nil looked like the surface and could make the client leave the cave lighting early.
+- **Fix:** Added the map's `local areasNow = freshAreas()` with `if not areasNow then return end` before `CaveLight.pick(position, areasNow)`, keeping the current area during backoff.
+- **Test:** `scripts/test/test_world_pass4_round9.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - BETA cavern lantern cage and core no longer block movement
+
+- **Fault / gap:** BETA `VillageCavern.luau` built the lantern cage and seam core without collision/query/touch flags, so players could bump or snag on decorative cave lanterns and cores while jumping and moving.
+- **Fix:** Added `{ CanCollide = false, CanQuery = false, CanTouch = false }` to the BETA lantern cage and kept the core's Transparency 0.1 with the same non-blocking flags, matching the map copy.
+- **Test:** `scripts/test/test_world_pass4_round10.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - BETA cavern rail, sleeper and ore heap no longer block movement
+
+- **Fault / gap:** BETA `VillageCavern.luau` left the timber rail, sleepers and ore heap collidable/queryable, so decorative mine-cart pieces could snag players walking and jumping through the cavern.
+- **Fix:** Added `{ CanCollide = false, CanQuery = false, CanTouch = false }` to BETA Rail, Sleeper and Ore heap lines, keeping Ore heap Transparency 0.1 and the cart parts, matching the map copy.
+- **Test:** `scripts/test/test_world_pass4_round11.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - BETA cavern arena matches the map muted floor, inset and rim
+
+- **Fault / gap:** BETA `VillageCavern.luau` still built the vault boss arena with bright floor/inset colours, a neon violet rim at Transparency 0.35 and colliding inset/rim parts, so the live BETA arena glared and could snag movement unlike the muted map arena.
+- **Fix:** Changed BETA Arena floor to RGB 112/116/122 Slate, Arena inset to 132/136/142 Cobblestone with non-blocking flags, and Arena rims to 110/92/160 Glass Transparency 0.55 with non-blocking flags, matching the map copy; stage light kept.
+- **Test:** `scripts/test/test_world_pass4_round12.py` failed first (2 tests, 2 failures), then passed (2 tests OK; map floor/light mood tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - BETA Guidance legacyKind detects string-keyed cores
+
+- **Fault / gap:** BETA `Guidance.luau` legacyKind only checked `#profile.cores > 0`, so an old save whose core keys became strings after a round trip looked empty and restarted the player at TAKE THE CORE.
+- **Fix:** Added the map's `pairs(profile.cores)` fallback returning `took` for any non-empty core table before the wallet check, keeping existing tutorial/pick/#cores evidence.
+- **Test:** `scripts/test/test_world_pass4_round13.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - BETA Guidance saves a reset daily window once
+
+- **Fault / gap:** BETA `Guidance.luau` publishDaily reset daily slots in memory but never saved the reset, so a new daily window could be lost until some other save happened.
+- **Fix:** Added the map's `local reset = false` flag, set it when a daily window changes, and called `stash(player, s, true)` once after the loop when reset.
+- **Test:** `scripts/test/test_world_pass4_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - BETA Guidance tick ignores non-finite dust and pulls
+
+- **Fault / gap:** BETA `Guidance.luau` tick accepted any number dust or pulls attribute, so NaN or infinite attributes could poison earned totals or pull counts.
+- **Fix:** Added self-equality and finite-bounds checks to BETA tick's dust and pulls guards, matching the map copy and keeping dust earning/lastDust/pulls updates.
+- **Test:** `scripts/test/test_world_pass4_round15.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

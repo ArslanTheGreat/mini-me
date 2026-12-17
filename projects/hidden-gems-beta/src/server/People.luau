@@ -57,13 +57,45 @@ local function clothingId(value: any): number?
 	return id
 end
 
+local function eyesOf(model: Model)
+	local style = model:GetAttribute("PersonFace")
+	local eyeWidth, eyeHeight = 0.1, 0.14
+	if style == "narrow" then
+		eyeWidth, eyeHeight = 0.09, 0.1
+	elseif style == "bright" then
+		eyeWidth, eyeHeight = 0.11, 0.16
+	end
+	local eyes = {}
+	for _, d in ipairs(model:GetDescendants()) do
+		if d.Name == "EyeLeft" or d.Name == "EyeRight" then
+			table.insert(eyes, { frame = d, width = eyeWidth, height = eyeHeight })
+		end
+	end
+	return eyes
+end
+
+local function blinkEyes(entry)
+	local eyes = entry.eyes
+	if not eyes or #eyes == 0 then
+		return
+	end
+	local cycle = ((entry.clock or 0) + (entry.phase or 0) * 0.7) % 4.2
+	local shut = cycle > 4.05
+	for _, eye in ipairs(eyes) do
+		eye.frame.Size = UDim2.fromScale(eye.width, if shut then 0.02 else eye.height)
+	end
+end
+
 local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style: string?)
 	style = style or "round"
 	local eyeWidth, eyeHeight, mouthWidth = 0.1, 0.14, 0.2
+	local eyeY, mouthY = 0.38, 0.66
 	if style == "narrow" then
 		eyeWidth, eyeHeight, mouthWidth = 0.09, 0.1, 0.16
+		eyeY, mouthY = 0.40, 0.68
 	elseif style == "bright" then
 		eyeWidth, eyeHeight, mouthWidth = 0.11, 0.16, 0.24
+		eyeY, mouthY = 0.36, 0.64
 	end
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "Face"
@@ -75,7 +107,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 		e.Name = if x < 0.5 then "EyeLeft" else "EyeRight"
 		e.BackgroundColor3 = Color3.fromRGB(48, 36, 34)
 		e.BorderSizePixel = 0
-		e.Position = UDim2.fromScale(x, 0.38)
+		e.Position = UDim2.fromScale(x, eyeY)
 		e.Size = UDim2.fromScale(eyeWidth, eyeHeight)
 		e.Parent = gui
 		local c = Instance.new("UICorner")
@@ -85,7 +117,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 		brow.Name = if x < 0.5 then "BrowLeft" else "BrowRight"
 		brow.BackgroundColor3 = browColour
 		brow.BorderSizePixel = 0
-		brow.Position = UDim2.fromScale(x - 0.02, 0.29)
+		brow.Position = UDim2.fromScale(x - 0.02, eyeY - 0.09)
 		brow.Size = UDim2.fromScale(0.14, 0.035)
 		brow.Parent = gui
 	end
@@ -93,7 +125,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 	mouth.Name = "Mouth"
 	mouth.BackgroundColor3 = accent
 	mouth.BorderSizePixel = 0
-	mouth.Position = UDim2.fromScale(0.4, 0.66)
+	mouth.Position = UDim2.fromScale(0.4, mouthY)
 	mouth.Size = UDim2.fromScale(mouthWidth, 0.05)
 	mouth.Parent = gui
 	local c = Instance.new("UICorner")
@@ -210,6 +242,9 @@ function People.build(cfg): Model?
 	model:SetAttribute("PersonName", if type(cfg.name) == "string" and cfg.name ~= "" then cfg.name else cfg.id)
 	model:SetAttribute("PersonRole", if type(cfg.role) == "string" then cfg.role else "idle")
 	model:SetAttribute("PersonArea", if type(cfg.area) == "string" and cfg.area ~= "" then cfg.area else "town")
+	local faceStyle = if type(cfg.face) == "string" and cfg.face ~= "" then cfg.face else "round"
+	model:SetAttribute("PersonFace", faceStyle)
+	model:SetAttribute("PersonOutfit", tostring(clothingId(cfg.shirtId) or 0) .. ":" .. tostring(clothingId(cfg.pantsId) or 0))
 	model:SetAttribute("PersonRig", "R6")
 	model:SetAttribute("PersonLine", table.concat(lines, " / "))
 	return model
@@ -290,6 +325,7 @@ function People.stand(model: Model, home: CFrame)
 		home = home,
 		root = root,
 		rig = rigOf(model),
+		eyes = eyesOf(model),
 		phase = math.random() * math.pi * 2,
 		clock = 0,
 		headYaw = 0,
@@ -353,6 +389,8 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		model = model,
 		root = root,
 		rig = rigOf(model),
+		eyes = eyesOf(model),
+		clock = 0,
 		phase = math.random() * math.pi * 2,
 		walkPhase = 0,
 		humanoid = humanoid,
@@ -372,6 +410,7 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 		return
 	end
 	entry.clock = (entry.clock or 0) + dt
+	blinkEyes(entry)
 	local breath = math.sin((entry.clock or 0) * 1.6 + (entry.phase or 0))
 	if rig.leftShoulder then
 		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(0, 0, math.rad(2.0) * breath)
@@ -379,14 +418,15 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	if rig.rightShoulder then
 		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, math.rad(-2.0) * breath)
 	end
+	local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0))
 	if rig.leftHip then
-		rig.leftHip.joint.C0 = rig.leftHip.base
+		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
 	end
 	if rig.rightHip then
-		rig.rightHip.joint.C0 = rig.rightHip.base
+		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
 	end
-	local wantedYaw = 0
-	if nearest and best < 12 and entry.root then
+	local wantedYaw = math.sin((entry.clock or 0) * 0.35 + (entry.phase or 0)) * 0.28
+	if nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4 then
 		local offset = nearest - entry.root.Position
 		local localPoint = entry.root.CFrame:VectorToObjectSpace(offset)
 		wantedYaw = math.clamp(math.atan2(-localPoint.X, -localPoint.Z), -0.9, 0.9)
@@ -403,6 +443,8 @@ local function animateWalk(entry, dt: number, moving: boolean)
 	if not rig then
 		return
 	end
+	entry.clock = (entry.clock or 0) + dt
+	blinkEyes(entry)
 	local speed = 0
 	local velocity = entry.root and entry.root.AssemblyLinearVelocity
 	if velocity and finite(velocity.Magnitude) then
@@ -428,7 +470,7 @@ local function animateWalk(entry, dt: number, moving: boolean)
 		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, 0)
 	end
 	if rig.neck then
-		rig.neck.joint.C0 = rig.neck.base
+		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(math.rad(2.2) * math.abs(swing), 0, 0)
 	end
 end
 
@@ -438,7 +480,7 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 		return
 	end
 	local target = nil
-	if nearest and best < 7 then
+	if nearest and best < 7 and math.abs(nearest.Y - root.Position.Y) <= 3.5 then
 		local dx, dz = nearest.X - root.Position.X, nearest.Z - root.Position.Z
 		if dx * dx + dz * dz > 0.04 then
 			target = CFrame.lookAt(root.Position, Vector3.new(nearest.X, root.Position.Y, nearest.Z))
@@ -494,6 +536,17 @@ RunService.Heartbeat:Connect(function(dt)
 				entry.humanoid:MoveTo(entry.waypoints[entry.index])
 				entry.stuckFor = 0
 			end
+			if (entry.rest or 0) > 0 then
+				entry.rest = entry.rest - dt
+				if entry.rest > 0 then
+					entry.humanoid:MoveTo(root.Position)
+				else
+					entry.rest = nil
+					entry.humanoid:MoveTo(entry.waypoints[entry.index])
+					entry.stuckFor = 0
+				end
+				animateWalk(entry, dt, false)
+			else
 			local target = entry.waypoints[entry.index]
 			if waypointOk(target) then
 				local gap = (root.Position - target).Magnitude
@@ -501,7 +554,7 @@ RunService.Heartbeat:Connect(function(dt)
 					print(string.format("[People] %s reached waypoint %d at %.0f,%.0f,%.0f",
 						tostring(model:GetAttribute("PersonName")), entry.index, target.X, target.Y, target.Z))
 					entry.index = entry.index % #entry.waypoints + 1
-					entry.humanoid:MoveTo(entry.waypoints[entry.index])
+					entry.rest = 0.35
 					entry.stuckFor = 0
 				else
 					local velocity = root.AssemblyLinearVelocity
@@ -529,6 +582,7 @@ RunService.Heartbeat:Connect(function(dt)
 					end
 					animateWalk(entry, dt, moving)
 				end
+			end
 			end
 			end
 		elseif entry.rig then

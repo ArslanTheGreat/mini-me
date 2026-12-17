@@ -1,9 +1,9 @@
-name: tmp-lm-r11-lock
+name: tmp-lm-r12-lock
 on:
   push:
     branches: [main]
     paths:
-      - '.github/entries/lm_r11_lock.txt'
+      - '.github/entries/lm_r12_lock.txt'
 permissions:
   contents: write
 jobs:
@@ -21,7 +21,7 @@ jobs:
           python3 - <<'PY'
           import re, subprocess, sys, time
           from pathlib import Path
-          lines = Path(".github/entries/lm_r11_lock.txt").read_text(encoding="utf-8").split("\n")
+          lines = Path(".github/entries/lm_r12_lock.txt").read_text(encoding="utf-8").split("\n")
           mode = lines[0].strip().lower()
           when = lines[1].strip()
           body = "\n".join(lines[2:]).strip()
@@ -59,11 +59,11 @@ jobs:
           for attempt in range(10):
               subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
               subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], check=True)
-              subprocess.run(["git", "rm", "-q", "--ignore-unmatch", ".github/entries/lm_r11_lock.txt"], check=True)
+              subprocess.run(["git", "rm", "-q", "--ignore-unmatch", ".github/entries/lm_r12_lock.txt"], check=True)
               if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
                   print("no marker")
                   break
-              subprocess.run(["git", "commit", "-q", "-m", "Remove Lost Meridian round 11 lock marker"], check=True)
+              subprocess.run(["git", "commit", "-q", "-m", "Remove Lost Meridian round 12 lock marker"], check=True)
               if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0:
                   print("marker removed attempt", attempt)
                   break

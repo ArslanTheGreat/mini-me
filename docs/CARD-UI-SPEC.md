@@ -324,3 +324,20 @@ Pass 6 keeps every pass 1 to 5 number and adds static depth lines, contrast rims
 | proof | pass 6 proof is `docs/CARD-AUDIT-PASS6.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
 
 The proof for pass 6 is `docs/CARD-AUDIT-PASS6.md`; it is TEST ONLY, 0 Studio Play frames.
+
+## 19. Pass 7 - card back rim, rank plate, phone fit and bad data guards (TEST ONLY)
+
+Pass 7 keeps every pass 1 to 6 number and adds a visible card back rim, a solid rank plate, a scroll bottom clamp and wider bad-data guards.
+
+| area | pass 7 decision |
+|---|---|
+| billboard back | `Back rim line` inside `Card back` at 0.985 x 0.99 scale, corner 0.07, `Back rim edge` neutral RGB 110, 103, 92 1 px stroke at 0.55 transparency, after `Back edge` and before `Back inset` |
+| rank badge | `rankBadge` gets `TITLE_BAR_INK` fill at 0 transparency and a 2 px `UICorner` after `rankBadge.ZIndex = 5`, keeping the rank edge, 10 px double-letter size and dark stroke |
+| numbers | `bondFraction` returns 0 for values that are not string or number; `safeNumber` accepts numbers and numeric strings for draw count and bond; tap page copies `opts` with bad `count` or `bond` set to nil before pinned lines; `columns` sets gap 6 unless string or number |
+| state | Changed and Reveal events and companion Changed replace state only for a table; State fetch replaces state only for a table; companion `partyList` returns a table or empty and `partyKey` stringifies ids; `girlById` in both clients uses a table or empty girls list and skips non-table rows; `drawPageNow` builds a clean girls list; `drawEdge` and R rotate guard party tables |
+| phone width | `layoutFilters` treats infinite height as 480 and clamps `scrollY` to `max(52, screenH - 140)` before computing scroll height; party edge caps `maxFit` at 3 slots; button `AutoButtonColor = false` on party edge and grid card buttons |
+| reveal | `announceCard` returns early when girl id is not string or number |
+| guard | pass 7 round 20 checks gap guard plus BETA/map parity, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans only, one `TextScaled = true` in `CardArt`, pass 7 markers and all 20 round tests |
+| proof | pass 7 proof is `docs/CARD-AUDIT-PASS7.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
+
+The proof for pass 7 is `docs/CARD-AUDIT-PASS7.md`; it is TEST ONLY, 0 Studio Play frames.

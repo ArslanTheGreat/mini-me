@@ -209,6 +209,9 @@ end
 -- Pass 231: how many 96 x 140 cards fit in a panel width with gap px between them. Two at a 320 px
 -- phone width (290 px grid), 3 at 360, 4 at 480, 5 at 568; unknown or bad width falls back to 2.
 function CardArt.columns(width, gap)
+	if type(gap) ~= "string" and type(gap) ~= "number" then
+		gap = 6
+	end
 	local g = tonumber(gap) or 6
 	if g ~= g or g == math.huge or g == -math.huge or g < 0 then
 		g = 6
@@ -374,6 +377,17 @@ local function abilityParts(g)
 end
 CardArt.abilityParts = abilityParts
 
+-- pass 7: bad option or state values are accepted only as numbers or numeric strings
+local function safeNumber(value)
+	if type(value) == "number" then
+		return value
+	end
+	if type(value) == "string" then
+		return tonumber(value)
+	end
+	return nil
+end
+
 -- pass 6: every card label takes text through this helper so a table, nil, NaN or infinity never lands in .Text
 local function safeText(value)
 	if type(value) == "string" then
@@ -465,6 +479,9 @@ CardArt.statText = statText
 
 -- pass 5: state bond is 0..100; bad, NaN or infinite values fall to 0 and clamp 0..1
 function CardArt.bondFraction(value)
+	if type(value) ~= "string" and type(value) ~= "number" then
+		return 0
+	end
 	local raw = tonumber(value) or 0
 	if raw ~= raw or raw == math.huge or raw == -math.huge then
 		raw = 0
@@ -565,13 +582,13 @@ function CardArt.draw(parent, g, opts)
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
 	local attackName, attackText = abilityParts(g)
-	local rawCount = tonumber(opts.count) or tonumber(g.level) or 0
+	local rawCount = safeNumber(opts.count) or safeNumber(g.level) or 0
 	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then
 		rawCount = 0
 	end
 	local level = math.max(1, math.floor(rawCount))
 	if level > 999 then level = 999 end
-	local rawBond = tonumber(opts.bond) or 0
+	local rawBond = safeNumber(opts.bond) or 0
 	if rawBond ~= rawBond or rawBond == math.huge or rawBond == -math.huge then
 		rawBond = 0
 	end
@@ -823,6 +840,11 @@ function CardArt.draw(parent, g, opts)
 	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
 	rankBadge.ZIndex = 5
+	rankBadge.BackgroundColor3 = TITLE_BAR_INK
+	rankBadge.BackgroundTransparency = 0
+	local rankBadgeCorner = Instance.new("UICorner")
+	rankBadgeCorner.CornerRadius = UDim.new(0, 2)
+	rankBadgeCorner.Parent = rankBadge
 	if #rank.rank > 1 then
 		rankBadge.TextSize = 10
 	end
@@ -889,6 +911,12 @@ function CardArt.page(parent, g, opts)
 		if c:IsA("Frame") or c:IsA("TextLabel") then
 			c:Destroy()
 		end
+	end
+	if type(opts.count) ~= "number" and type(opts.count) ~= "string" then
+		opts = { count = nil, bond = opts.bond, met = opts.met }
+	end
+	if type(opts.bond) ~= "number" and type(opts.bond) ~= "string" then
+		opts = { count = opts.count, bond = nil, met = opts.met }
 	end
 	local rarityKey = type(g.rarity) == "string" and g.rarity or "Rough"
 	local rank = RANK[rarityKey] or RANK.Rough
