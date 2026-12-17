@@ -12495,5 +12495,5 @@ Pickaxe feel pass 5 round 20/20: Pass 5 close-out. Set FEEL_PASS 5 in PickaxeCar
 <!-- pickaxe-feel-pass5:end -->
 
 <!-- pickaxe-feel-pass6:start -->
-Pickaxe feel pass 6 round 05/20: Landing move cut. Add LAND_MOVE_CUT 0.35 and clamp the landing dip by landMove = clamp(1 - (pace + run) * landMoveCut, 0.4, 1); update the pass 5 round 4 pin. Focused test test_pickaxe_feel_pass6_round05.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 6 round 06/20: Air strafe lean. Add AIR_STRAFE_LEAN 0.02 and add strafe * air * airStrafeLean * carryWeight to side after the air cut so air steering keeps a small lean. Focused test test_pickaxe_feel_pass6_round06.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass6:end -->

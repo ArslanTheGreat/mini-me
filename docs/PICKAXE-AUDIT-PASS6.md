@@ -38,3 +38,10 @@
 - Fix: Add LAND_MOVE_CUT 0.35 and clamp the landing dip by landMove = clamp(1 - (pace + run) * landMoveCut, 0.4, 1); update the pass 5 round 4 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round05.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 06: Air strafe lean
+
+- Fault: Air strafe cut removed the side sway completely, so steering in the air read dead.
+- Fix: Add AIR_STRAFE_LEAN 0.02 and add strafe * air * airStrafeLean * carryWeight to side after the air cut so air steering keeps a small lean.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round06.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
