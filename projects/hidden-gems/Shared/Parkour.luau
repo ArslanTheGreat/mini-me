@@ -231,23 +231,6 @@ function Parkour.canWallRun(wall): boolean
 	return true
 end
 
--- Can this wall start or hold a wall run? It must be within reach and, when a normal is given, no more than
--- 30 degrees off vertical. A missing normal keeps the older plain-wall API working.
-function Parkour.canWallRun(wall): boolean
-	local W = Parkour.CFG.wallRun
-	if not W.on or type(wall) ~= "table" then
-		return false
-	end
-	local distance = tonumber(wall.distance)
-	if distance == nil or distance ~= distance or math.abs(distance) == math.huge or distance < 0 or distance > 4.0 then
-		return false
-	end
-	if wall.normal ~= nil and Parkour.wallTilt(wall) > 30 then
-		return false
-	end
-	return true
-end
-
 -- One frame. `input` is a plain table:
 --   sprint, jump, dive (a direction press), boost (held), dash (pressed this frame),
 --   grounded, speed, fallSpeed, move = {x, z}, obstacle, wall = {distance, normal = {x, y, z}, top},

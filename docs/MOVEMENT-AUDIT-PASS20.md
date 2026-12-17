@@ -1,0 +1,14 @@
+# Movement audit pass 20 (TEST ONLY)
+
+Pass 20 for `projects/hidden-gems-beta`, started from `main` at `45d6f17a` (after pass 19 closure `733e5abd` and map pass 17 `45d6f17a`; rebased on pickaxe pass 14 commits while the pass ran). This cloud chat cannot reach Studio: **no Studio Play, no save, no publish**, `SAVE-LOCK.md` untouched. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Master's rule: "address all movement whether thats walking sprinting jumping crawling or vaulting".
+
+**State coverage:** idle (round 20 pick, round 09 arm restore), walking and striding (10, 11, 18), sprinting (02, 05, 09, 19), jumping (takeoff 03/06, air and tuck 03/18, landing 14/15/16/17), crouch/crawl (08, 12, 13), slide (03, 07), roll (07, 08, 13), vaulting (04, 07, 08), dashing (07, 08), wall running (01, 08), boost (02, 07), backward and strafing (08, 20; PlayerMoves BACKWARD_DOT and MoveStride pure-strafe gate unchanged). Each state keeps its own switch or guard and no state breaks another. Gait R3 (`7aef911e`) and `8231eeb9` untouched; MovePose guarded lines [35,115,143,149,193,196]; MovePoseRunner 735 lines with pins 193/194 and 535/536; `BASELINE OK`.
+
+Every round is TEST ONLY: each test failed first on old source, then passed after the fix; proof here, ledger row, `FROM: BUCK` board heading in Central time, push to `main`.
+
+### Round 01 - Parkour.canWallRun duplicate definition removed (fix)
+**Roasted:** Parkour.canWallRun was defined twice with identical bodies. The second definition shadowed the first, so an edit to the first guard would silently do nothing and the wall-run switch was split across two sites.
+**Fixed:** Removed the duplicate Parkour.canWallRun definition and kept one guard with the wallRun switch, finite distance 0..4.0 and 30-degree tilt check; map copy synced.
+**Verified:** TEST ONLY. Round 01 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** wall run starts and holds only at a reachable vertical wall; far wall or sloped floor does not start or hold it, and jump leaves the wall.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

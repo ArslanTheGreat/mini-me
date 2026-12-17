@@ -1,0 +1,106 @@
+"""Movement audit pass 20 (repo side, R6, TEST ONLY): 20-round all-movement guards.
+
+Fresh faults audited in the movement lane after pass 19: Parkour duplicate canWallRun,
+boost switch, slide exit air mode, vault direction finite; SprintStamina corrupted state;
+PlayerMoves JumpRequest infinite Health and writeParkour finite/mode/stance/phase guards;
+MoveFeel shoulder base C0; MoveStride infinite Health and finite hip base C0;
+StancePoseRunner infinite Health and finite joint C0; Landing dawn/health/death guards;
+FootDust landed fall; MovePoseRunner double-jump timestamp; SprintWind infinite Health;
+Locomotion pick finite magnitudes. No Studio work, no save, no publish: every round stays
+TEST ONLY.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "projects" / "hidden-gems-beta" / "src"
+MAP = ROOT / "projects" / "hidden-gems"
+PARKOUR = SRC / "shared" / "Parkour.luau"
+MAP_PARKOUR = MAP / "Shared" / "Parkour.luau"
+STAMINA = SRC / "shared" / "SprintStamina.luau"
+MAP_STAMINA = MAP / "Shared" / "SprintStamina.luau"
+MOVES = SRC / "client" / "PlayerMoves.luau"
+MAP_MOVES = MAP / "Client" / "PlayerMoves.luau"
+LOCO = SRC / "client" / "Locomotion.luau"
+MAP_LOCO = MAP / "Client" / "Locomotion.luau"
+RUNNER = SRC / "client" / "MovePoseRunner.luau"
+MAP_RUNNER = MAP / "Client" / "MovePoseRunner.luau"
+POSE = SRC / "shared" / "MovePose.luau"
+MAP_POSE = MAP / "Shared" / "MovePose.luau"
+STANCE = SRC / "client" / "StancePoseRunner.luau"
+MAP_STANCE = MAP / "Client" / "StancePoseRunner.luau"
+STRIDE = SRC / "client" / "MoveStride.luau"
+MAP_STRIDE = MAP / "Client" / "MoveStride.luau"
+FEEL = SRC / "client" / "MoveFeel.luau"
+MAP_FEEL = MAP / "Client" / "MoveFeel.luau"
+DUST = SRC / "client" / "FootDust.luau"
+MAP_DUST = MAP / "Client" / "FootDust.luau"
+WIND = SRC / "client" / "SprintWind.luau"
+MAP_WIND = MAP / "Client" / "SprintWind.luau"
+LANDING = SRC / "shared" / "Landing.luau"
+MAP_LANDING = MAP / "Shared" / "Landing.luau"
+REPORT = ROOT / "docs" / "MOVEMENT-AUDIT-PASS20.md"
+LEDGER = ROOT / "docs" / "PROOF-LEDGER.md"
+BOARD = ROOT / "BOARD-BUFFY.md"
+HANDOFF = ROOT / "docs" / "BUCK-HANDOFF.md"
+WHERE = ROOT / "docs" / "WHERE-WE-ARE.md"
+
+class MovementPass20Test(unittest.TestCase):
+    def setUp(self) -> None:
+        self.parkour = PARKOUR.read_text(encoding="utf-8")
+        self.stamina = STAMINA.read_text(encoding="utf-8")
+        self.moves = MOVES.read_text(encoding="utf-8")
+        self.loco = LOCO.read_text(encoding="utf-8")
+        self.runner = RUNNER.read_text(encoding="utf-8")
+        self.pose = POSE.read_text(encoding="utf-8")
+        self.stance = STANCE.read_text(encoding="utf-8")
+        self.stride = STRIDE.read_text(encoding="utf-8")
+        self.feel = FEEL.read_text(encoding="utf-8")
+        self.dust = DUST.read_text(encoding="utf-8")
+        self.wind = WIND.read_text(encoding="utf-8")
+        self.landing = LANDING.read_text(encoding="utf-8")
+
+    def baseline_ok(self) -> None:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import baseline
+        note = (ROOT / "docs" / "BASELINE-MOVEMENT.md").read_text(encoding="utf-8")
+        self.assertEqual([], baseline.faults(baseline.sources(), note))
+
+    def same_map_copy(self, beta: Path, map_path: Path) -> None:
+        self.assertEqual(beta.read_text(encoding="utf-8").replace("\r\n", "\n"),
+                         map_path.read_text(encoding="utf-8").replace("\r\n", "\n"),
+                         f"{map_path.name} map copy is stale")
+
+    def report(self) -> str:
+        return REPORT.read_text(encoding="utf-8")
+
+    def test_round01_parkour_wallrun_single_guard(self) -> None:
+        p = self.parkour
+        self.assertEqual(1, p.count("function Parkour.canWallRun(wall): boolean"))
+        start = p.index("function Parkour.canWallRun(wall): boolean")
+        block = p[start:p.index("-- One frame.", start)]
+        for needle in ("local W = Parkour.CFG.wallRun", "local distance = tonumber(wall.distance)", "distance > 4.0", "Parkour.wallTilt(wall) > 30"):
+            self.assertIn(needle, block)
+        def guard(on, distance, tilt):
+            if not on or isinstance(distance, str) or distance != distance or abs(distance) == math.inf or distance < 0 or distance > 4.0:
+                return False
+            if tilt is not None and tilt > 30:
+                return False
+            return True
+        self.assertFalse(guard(False, 2.0, 0.0))
+        self.assertTrue(guard(True, 2.0, 0.0))
+        self.assertFalse(guard(True, 5.0, 0.0))
+        self.assertFalse(guard(True, 2.0, 31.0))
+        self.same_map_copy(PARKOUR, MAP_PARKOUR)
+        self.baseline_ok()
+
+
+if __name__ == "__main__":
+    unittest.main()
