@@ -65,9 +65,11 @@ local function customLinesFor(model): { string }?
 		return nil
 	end
 	local out = {}
+	local seenLine = {}
 	for piece in string.gmatch(raw, "([^/]+)") do
 		local line = clipLine(piece)
-		if line ~= "" then
+		if line ~= "" and not seenLine[line] then
+			seenLine[line] = true
 			table.insert(out, line)
 			if #out >= NpcTalk.MAX_LINES then
 				break

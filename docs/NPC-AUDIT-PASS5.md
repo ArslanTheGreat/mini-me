@@ -55,4 +55,76 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round08.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - head scan range varies by area
+
+- **Fault / gap:** every idle NPC scanned with the same 0.28 head turn. Fix: stand reads PersonArea into scanScale (street 1.3, plaza/town 1, shop/well/deepwell 0.8, forge 0.6) and animateIdle scales the scan.
+- **Test:** `scripts/test/test_npc_pass5_round09.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - walk shoulders roll with the stride
+
+- **Fault / gap:** walkers swung arms only on X, with no shoulder roll. Fix: the shoulders add a small opposite Z roll around their C0 while walking.
+- **Test:** `scripts/test/test_npc_pass5_round10.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - door clearance scales with door size
+
+- **Fault / gap:** clearOfDoors used a fixed 4.5 stud radius, so wide doorways could still be blocked by a person. Fix: the radius grows with the larger door size while keeping at least 4.5 studs.
+- **Test:** `scripts/test/test_npc_pass5_round11.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - fallback ring fills the 7.5 gap
+
+- **Fault / gap:** findSpot jumped from 5 stud offsets to 10 stud offsets, so a blocked spot could jump far away or fail. Fix: the fallback ring adds axis and diagonal offsets at 7.5 studs before the 10 stud ring.
+- **Test:** `scripts/test/test_npc_pass5_round12.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - walk loops refuse tiny segments
+
+- **Fault / gap:** People.walkLoop only refused segments under 0.01 studs, so two waypoints 0.2 studs apart could make a walker ping-pong and bunch. Fix: MIN_SEGMENT = 0.5 guards the first segment and every loop segment.
+- **Test:** `scripts/test/test_npc_pass5_round13.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - TalkBox hide clears stale talk attributes
+
+- **Fault / gap:** TalkBox.hide only cleared TalkOpen, leaving last TalkLines, TalkWho and TalkText on the box. Fix: hide resets those attributes to empty values.
+- **Test:** `scripts/test/test_npc_pass5_round14.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - TalkBox hide only tells the server when open
+
+- **Fault / gap:** TalkBox.hide always fired the closed remote, even when the box was already hidden, resetting the server second-press state for no reason. Fix: hide records wasOpen and sends closed only for an open box.
+- **Test:** `scripts/test/test_npc_pass5_round15.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - NpcTalk custom lines drop repeats
+
+- **Fault / gap:** customLinesFor returned every PersonLine piece, so repeated lines were sent and shown before the client dedupe. Fix: customLinesFor tracks seenLine and keeps the first copy only.
+- **Test:** `scripts/test/test_npc_pass5_round16.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - TalkBox short line drops trailing comma
+
+- **Fault / gap:** a clipped TalkBox line kept a trailing comma, semicolon or colon and then added a full stop, showing ",.". Fix: short trims trailing punctuation and does not double up sentence marks.
+- **Test:** `scripts/test/test_npc_pass5_round17.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - People lines trim and skip blanks
+
+- **Fault / gap:** People.build stored whitespace-only and padded lines in PersonLine, so talk lists started with blank pieces. Fix: trimmed skips blank lines and trims each kept line.
+- **Test:** `scripts/test/test_npc_pass5_round18.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - humanoid display name trimmed
+
+- **Fault / gap:** People.build copied cfg.name into humanoid.DisplayName without trimming, so padded or blank names showed raw spaces. Fix: shownName trims cfg.name and falls back to id.
+- **Test:** `scripts/test/test_npc_pass5_round19.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - PersonName and PersonRole whitespace trimmed
+
+- **Fault / gap:** People.build kept padding spaces in PersonName and PersonRole attributes. Fix: trimmed nameText and roleText values feed the attributes with the old fallbacks.
+- **Test:** `scripts/test/test_npc_pass5_round20.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

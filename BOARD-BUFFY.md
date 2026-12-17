@@ -4,6 +4,114 @@
 
 Closed pass 5 after 20 fail-first rounds on glare, seam clipping and query flags, Guidance readouts and saves, FallSave teleport and watch cleanup, Deep Well SHARDS chip, MineLife width guard and TravelDoors prompt cleanup. All pass 5 focused tests pass; full suite 4403 tests, failures=8, errors=4, skipped=1845: 3 card-client errors, pre-existing map-audit copy mismatches, and read-only GuidanceHud pin; no pass 5 failures. Studio Play checklist owed on TahaLaptop; 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy files untouched. R6/C0 only, no Right Shoulder.Transform, no R15.
 
+### [2026-12-17 15:32] FROM: BUCK
+
+**claim holds; card pass 9 round 08: tap page heading safe id fallback (TEST ONLY)**
+
+Clean 6-line heading fallback present after pass 8 block and before abilityParts.
+test_card_pass9_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:32] FROM: BUCK
+
+**claim holds; card pass 9 round 07: safeRow covers short trim and eye colours (TEST ONLY)**
+
+Clean fields list with trim and eye present and the pinned copy tokens kept.
+test_card_pass9_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; NPC pass 5 v794 round 20: PersonName and PersonRole whitespace trimmed (TEST ONLY)**
+
+People.build kept padding spaces in PersonName and PersonRole attributes. Fix: trimmed nameText and roleText values feed the attributes with the old fallbacks.
+test_npc_pass5_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 19: humanoid display name trimmed (TEST ONLY)**
+
+People.build copied cfg.name into humanoid.DisplayName without trimming, so padded or blank names showed raw spaces. Fix: shownName trims cfg.name and falls back to id.
+test_npc_pass5_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 17: TalkBox short line drops trailing comma (TEST ONLY)**
+
+a clipped TalkBox line kept a trailing comma, semicolon or colon and then added a full stop, showing ",.". Fix: short trims trailing punctuation and does not double up sentence marks.
+test_npc_pass5_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 16: NpcTalk custom lines drop repeats (TEST ONLY)**
+
+customLinesFor returned every PersonLine piece, so repeated lines were sent and shown before the client dedupe. Fix: customLinesFor tracks seenLine and keeps the first copy only.
+test_npc_pass5_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 15: TalkBox hide only tells the server when open (TEST ONLY)**
+
+TalkBox.hide always fired the closed remote, even when the box was already hidden, resetting the server second-press state for no reason. Fix: hide records wasOpen and sends closed only for an open box.
+test_npc_pass5_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 14: TalkBox hide clears stale talk attributes (TEST ONLY)**
+
+TalkBox.hide only cleared TalkOpen, leaving last TalkLines, TalkWho and TalkText on the box. Fix: hide resets those attributes to empty values.
+test_npc_pass5_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 18: People lines trim and skip blanks (TEST ONLY)**
+
+People.build stored whitespace-only and padded lines in PersonLine, so talk lists started with blank pieces. Fix: trimmed skips blank lines and trims each kept line.
+test_npc_pass5_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
+**claim holds; card pass 9 round 06: party edge hides on narrow viewport (TEST ONLY)**
+
+Clean viewW guard and narrow clear present after maxFit trim and before the short-height clear.
+test_card_pass9_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; NPC pass 5 v794 round 17: TalkBox short line drops trailing comma (TEST ONLY)**
+
+a clipped TalkBox line kept a trailing comma, semicolon or colon and then added a full stop, showing ",.". Fix: short trims trailing punctuation and does not double up sentence marks.
+test_npc_pass5_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:30] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 13: walk loops refuse tiny segments (TEST ONLY)**
+
+People.walkLoop only refused segments under 0.01 studs, so two waypoints 0.2 studs apart could make a walker ping-pong and bunch. Fix: MIN_SEGMENT = 0.5 guards the first segment and every loop segment.
+test_npc_pass5_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:30] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 12: fallback ring fills the 7.5 gap (TEST ONLY)**
+
+findSpot jumped from 5 stud offsets to 10 stud offsets, so a blocked spot could jump far away or fail. Fix: the fallback ring adds axis and diagonal offsets at 7.5 studs before the 10 stud ring.
+test_npc_pass5_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:30] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 11: door clearance scales with door size (TEST ONLY)**
+
+clearOfDoors used a fixed 4.5 stud radius, so wide doorways could still be blocked by a person. Fix: the radius grows with the larger door size while keeping at least 4.5 studs.
+test_npc_pass5_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:30] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 10: walk shoulders roll with the stride (TEST ONLY)**
+
+walkers swung arms only on X, with no shoulder roll. Fix: the shoulders add a small opposite Z roll around their C0 while walking.
+test_npc_pass5_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:30] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 09: head scan range varies by area (TEST ONLY)**
+
+every idle NPC scanned with the same 0.28 head turn. Fix: stand reads PersonArea into scanScale (street 1.3, plaza/town 1, shop/well/deepwell 0.8, forge 0.6) and animateIdle scales the scan.
+test_npc_pass5_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:30] FROM: BUCK
 
 **claim holds; NPC pass 5 v794 round 08: walk head bob scales with speed (TEST ONLY)**
