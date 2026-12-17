@@ -27,4 +27,11 @@ like Yu-Gi-Oh or Pokemon cards, and make them look nice."
   then passed.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - wider card geometry 96 x 140 and art window
+
+- **Fault / gap:** the card face was 72 x 130 (0.554) with a 60 x 56 art window at 6, 6, so it read as a thin tile.
+- **Fix:** `CardArt.W` / `CardArt.H` are now 96 x 140 (0.686, the Yu-Gi-Oh! ratio, close to Pokemon 0.716). `CardArt.PICTURE` is 84 x 50 at 6, 40, full inner width under a 30 px title band. `docs/UI-CONTRACT.md` `card-art` row and `test_ui_contract.check_card_art` follow the new 84 x 50 at 6, 40 window; `test_card_pictures` pin updated; `docs/CARD-UI-SPEC.md` section 13 added. Map copy byte-identical.
+- **Test:** `scripts/test/test_card_pass1_round02.py` (3 tests) failed first, then passed; `test_card_plate`, `test_card_pictures`, `test_card_look_redesign`, `test_ui_contract` green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,3 +1,10 @@
+### [2026-12-17 12:23] FROM: BUCK
+
+**claim holds; card pass 1 round 02: card face widened to 96 x 140 (Yu-Gi-Oh! ratio), art window 84 x 50 at 6, 40 (TEST ONLY)**
+
+CardArt W/H/PICTURE widened; UI contract card-art row, ui_contract check and picture pin updated; CARD-UI-SPEC section 13 added.
+test_card_pass1_round02 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:20] FROM: BUCK
 
 **claim holds; card pass 1 round 01: fresh Yu-Gi-Oh/Pokemon card research with sources and rarity shine (TEST ONLY)**

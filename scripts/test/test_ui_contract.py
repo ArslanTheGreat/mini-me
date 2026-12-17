@@ -315,16 +315,16 @@ def check_card_size() -> tuple[bool, str]:
 
 
 def check_card_art() -> tuple[bool, str]:
-    """The art window is 60 x 56 at 6, 6: the full width inside the padding, the top two thirds."""
+    """The wider art window is 84 x 50 at 6, 40: full width inside the padding, under the title bar."""
     found = re.search(r"CardArt\.PICTURE = \{ x = ([0-9.]+), y = ([0-9.]+), w = ([0-9.]+), h = ([0-9.]+) \}",
                       text(CARDART))
     if not found:
         return False, "CardArt.PICTURE is missing"
     x, y, w, h = (float(v) for v in found.groups())
-    pad = numbers(r"HudLayout\.CARD_PAD = ([0-9.]+)", text(HUD), "CARD_PAD")[0]
-    card_w = numbers(r"HudLayout\.CARD_W = ([0-9.]+)", text(HUD), "CARD_W")[0]
-    ok = (x, y, w, h) == (6.0, 6.0, 60.0, 56.0) and w == card_w - pad * 2
-    return ok, "%.0f x %.0f at %.0f, %.0f (agreed 60 x 56 at 6, 6)" % (w, h, x, y)
+    pad = numbers(r"CardArt\.PAD = ([0-9.]+)", text(CARDART), "CardArt.PAD")[0]
+    card_w = numbers(r"CardArt\.W = ([0-9.]+)", text(CARDART), "CardArt.W")[0]
+    ok = (x, y, w, h) == (6.0, 40.0, 84.0, 50.0) and w == card_w - pad * 2
+    return ok, "%.0f x %.0f at %.0f, %.0f (agreed 84 x 50 at 6, 40)" % (w, h, x, y)
 
 
 def check_exit_bag_key() -> tuple[bool, str]:

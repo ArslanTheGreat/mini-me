@@ -100,8 +100,8 @@ end
 -- ---------------------------------------------------------------- the numbers, from the spec
 -- Every number below is a row in docs/CARD-UI-SPEC.md at 320 px wide. The card is drawn at this size and a
 -- UIScale fills whatever slot it is given, so the grid, the party edge and the reveal share one design.
-CardArt.W = 72
-CardArt.H = 130
+CardArt.W = 96
+CardArt.H = 140
 CardArt.PAD = 6
 CardArt.RADIUS = 8
 CardArt.NAME_SIZE = 16
@@ -110,8 +110,9 @@ CardArt.NAME_MIN = 13
 -- whichever size fits all of it inside the row.
 CardArt.NAME_SIZES = { 16, 14, 13 }
 CardArt.LINE_SIZE = 12
--- the art window: 60 x 56 at 6, 6 inside the card, the full width and the top two thirds
-CardArt.PICTURE = { x = 6, y = 6, w = 60, h = 56 }
+-- pass 231: the card is 96 x 140 (0.686, the Yu-Gi-Oh! ratio, close to Pokemon 0.716), so the art
+-- window is wider: 84 x 50 at 6, 40, under a solid title bar.
+CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }
 -- the footer under the art: a quiet plate, then three rows - the name (two lines), the rarity word, the level
 CardArt.FOOTER = { x = 6, y = 62, w = 60, h = 62 }
 CardArt.NAME = { x = 10, y = 62, w = 56, h = 34 }
