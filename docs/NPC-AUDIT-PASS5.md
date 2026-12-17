@@ -55,4 +55,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round08.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - head scan range varies by area
+
+- **Fault / gap:** every idle NPC scanned with the same 0.28 head turn. Fix: stand reads PersonArea into scanScale (street 1.3, plaza/town 1, shop/well/deepwell 0.8, forge 0.6) and animateIdle scales the scan.
+- **Test:** `scripts/test/test_npc_pass5_round09.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

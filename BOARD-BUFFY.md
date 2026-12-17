@@ -1,5 +1,12 @@
 ### [2026-12-17 15:30] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 09: head scan range varies by area (TEST ONLY)**
+
+every idle NPC scanned with the same 0.28 head turn. Fix: stand reads PersonArea into scanScale (street 1.3, plaza/town 1, shop/well/deepwell 0.8, forge 0.6) and animateIdle scales the scan.
+test_npc_pass5_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:30] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 08: walk head bob scales with speed (TEST ONLY)**
 
 walkers had the same fixed head bob at every speed. Fix: the neck bob multiplies by a speed factor clamped from 0.8 to 1.2.

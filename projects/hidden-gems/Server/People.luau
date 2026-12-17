@@ -366,12 +366,22 @@ function People.stand(model: Model, home: CFrame)
 		end
 	end
 	place(model, home)
+	local scanScale = 1
+	local area = model:GetAttribute("PersonArea")
+	if area == "street" then
+		scanScale = 1.3
+	elseif area == "forge" then
+		scanScale = 0.6
+	elseif area == "shop" or area == "well" or area == "deepwell" then
+		scanScale = 0.8
+	end
 	local entry = {
 		model = model,
 		home = home,
 		root = root,
 		rig = rigOf(model),
 		eyes = eyesOf(model),
+		scanScale = scanScale,
 		phase = math.random() * math.pi * 2,
 		clock = 0,
 		headYaw = 0,
@@ -475,7 +485,8 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	if rig.rightHip then
 		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
 	end
-	local wantedYaw = math.sin((entry.clock or 0) * 0.35 + (entry.phase or 0)) * 0.28
+	local scanScale = entry.scanScale or 1
+	local wantedYaw = math.sin((entry.clock or 0) * 0.35 + (entry.phase or 0)) * 0.28 * scanScale
 	if nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4 then
 		local offset = nearest - entry.root.Position
 		local localPoint = entry.root.CFrame:VectorToObjectSpace(offset)
