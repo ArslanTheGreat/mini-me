@@ -1,5 +1,12 @@
 ### [2026-12-17 04:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 11: MineLifeClient.startStrike normalizes a non-number or infinite swing length (TEST ONLY)**
+
+Fault: The rollback guard `if not swingLength or swingLength <= 0 then` let a NaN, infinite or non-number swingArm result through, so a refused play could still consume the pattern stage and cooldown. Fix: startStrike now normalizes a non-number, NaN or infinite swingLength to 0 before the existing rollback guard, so the rollback runs.
+Focused pass 17 round 11 test passes; all 534 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 10: MineLifeClient.swing bare-hand refusal clears the click cooldown (TEST ONLY)**
 
 Fault: The bare-hand branch in swing reset the pattern and stopped the loop but left nextSwingAt from an earlier click, so a click right after picking the pickaxe up was ignored by a stale cooldown. Fix: The bare-hand refusal now clears nextSwingAt = 0 after it publishes the idle pattern and before it returns.

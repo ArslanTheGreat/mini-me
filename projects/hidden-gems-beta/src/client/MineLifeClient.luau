@@ -499,6 +499,10 @@ local function startStrike(stage: number)
 			print("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")
 		end
 	end)
+	-- Pass 17 round 11: a non-number or infinite swing length is a refused play; normalize it so the rollback runs.
+	if type(swingLength) ~= "number" or swingLength ~= swingLength or math.abs(swingLength) == math.huge then
+		swingLength = 0
+	end
 	-- Pass 16 round 15: a refused R6 play must not consume the pattern stage or the click cooldown.
 	if not swingLength or swingLength <= 0 then
 		PickaxeClip.patternReset(pattern)

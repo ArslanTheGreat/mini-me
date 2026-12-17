@@ -1,0 +1,39 @@
+{
+  "pass": 17,
+  "round": 11,
+  "title": "MineLifeClient.startStrike normalizes a non-number or infinite swing length",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "The rollback guard `if not swingLength or swingLength <= 0 then` let a NaN, infinite or non-number swingArm result through, so a refused play could still consume the pattern stage and cooldown.",
+  "fix": "startStrike now normalizes a non-number, NaN or infinite swingLength to 0 before the existing rollback guard, so the rollback runs.",
+  "test_file": "scripts/test/test_pickaxe_pass17_round11.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass17_round11",
+  "pickaxe_tests": 534,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 534 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass17/round-11/checks.log",
+    "captures/pickaxe-audit-pass17/round-11/evidence.json",
+    "captures/pickaxe-audit-pass17/round-11/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau",
+    "scripts/test/test_pickaxe_pass17_round11.py"
+  ]
+}
