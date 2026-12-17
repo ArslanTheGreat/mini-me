@@ -65,4 +65,32 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round8.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - BETA seam cut face dark formula
+
+- **Fault / gap:** BETA seam Cut face still lerped toward white (255,255,255 at 0.45); the map copy used dark 72,74,80 at 0.70.
+- **Fix:** Matched BETA seam pale formula to the map dark target, removing the white lerp.
+- **Test:** `scripts/test/test_world_pass5_round9.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - BETA surface seam base rock and FloorY
+
+- **Fault / gap:** BETA surface seams sat at y offset 2.2 with no Base rock or FloorY, so they could sink or leave a gap; the map copy raised them to 3.4 and added floor data.
+- **Fix:** Matched BETA surface seams to the map: raised offset 3.4, set FloorY ground.Y, added non-blocking Base rock under each seam.
+- **Test:** `scripts/test/test_world_pass5_round10.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - BETA seam nodes nil guards
+
+- **Fault / gap:** BETA VillageCavern assumed the seam nodes folder existed when marking old nodes and moving new seams to a stash; the map copy guarded both with if nodes.
+- **Fix:** Added the map nil guard around old seam marking and the seam stash block in BETA.
+- **Test:** `scripts/test/test_world_pass5_round11.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - BETA Guidance accept toasts
+
+- **Fault / gap:** BETA Guidance.accept returned silently when a step was active or accepted; the map copy set BETA_Toast for accepted quests and the already-active starter step.
+- **Fix:** Ported the map accept feedback into BETA: accepted toast and already-active first_seam toast with BETA_ToastAt.
+- **Test:** `scripts/test/test_world_pass5_round12.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

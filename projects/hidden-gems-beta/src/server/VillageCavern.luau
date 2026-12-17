@@ -448,7 +448,7 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 
 	-- Pass 139: 0.45, not 0.62. A near-white face under a 2.6 lamp washed out to one pale block; a face
 	-- midway to white keeps the cut reading as stone and lets the bright crack lines carry the eye.
-	local pale = tier.seamColor:Lerp(Color3.fromRGB(255, 255, 255), 0.45)
+	local pale = tier.seamColor:Lerp(Color3.fromRGB(72, 74, 80), 0.70)
 	local face = part(model, "Cut face", Vector3.new(4.6, 4.2, 0.7), cf * CFrame.new(0, 1.5, 1.05), pale, Enum.Material.Slate)
 	face.CanCollide = false
 	face.CanQuery = false
@@ -831,7 +831,10 @@ local function surfaceSeams(holder: Instance, nodes: Instance, MiningService: an
 		local hit = workspace:Raycast(Vector3.new(x, origin.Y + 80, z), Vector3.new(0, -160, 0), params)
 		local ground = if hit and hit.Normal.Y > 0.55 then hit.Position else Vector3.new(x, origin.Y + 1, z)
 		if hit ~= nil or ground.Y > -1000 then
-			local seamModel = seam(holder, def, 200 + i, CFrame.new(ground + Vector3.new(0, 2.2, 0)))
+			local seamModel = seam(holder, def, 200 + i, CFrame.new(ground + Vector3.new(0, 3.4, 0)))
+			-- the whole seam box stays above the floor, and its root rock fills the gap down to the ground
+			seamModel:SetAttribute("FloorY", ground.Y)
+			part(seamModel, "Base rock", Vector3.new(5.4, 2, 5.4), CFrame.new(ground.X, ground.Y + 1, ground.Z), def.rock, def.rockMaterial, { CanCollide = false, CanQuery = false, CanTouch = false })
 			-- the very first seam a player meets takes three hits, not four
 			seamModel:SetAttribute("Hits", 3)
 			seamModel.Name = "VillageOutcrop_" .. i
@@ -1078,8 +1081,10 @@ function Cavern.start()
 
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local oldNodes = {}
-	for _, c in ipairs(nodes:GetChildren()) do
-		oldNodes[c] = true
+	if nodes then
+		for _, c in ipairs(nodes:GetChildren()) do
+			oldNodes[c] = true
+		end
 	end
 	local MiningService = require(script.Parent:WaitForChild("MiningService"))
 	-- Start one regrow loop before the seams below are built; regrow reads the folder children each second.
@@ -1503,24 +1508,26 @@ function Cavern.start()
 	end
 	-- Round 7: Boot clears the old BETA_Nodes children right after this function returns.
 	-- Hold the new seam models outside the folder for that cleanup, then put them back.
-	local stash = Instance.new("Folder")
-	stash.Name = "SeamStash"
-	stash.Parent = holder
-	for _, c in ipairs(nodes:GetChildren()) do
-		if not oldNodes[c] then
-			c.Parent = stash
-		end
-	end
-	task.defer(function()
-		if nodes and nodes.Parent then
-			for _, c in ipairs(stash:GetChildren()) do
-				c.Parent = nodes
+	if nodes then
+		local stash = Instance.new("Folder")
+		stash.Name = "SeamStash"
+		stash.Parent = holder
+		for _, c in ipairs(nodes:GetChildren()) do
+			if not oldNodes[c] then
+				c.Parent = stash
 			end
 		end
-		if stash.Parent then
-			stash:Destroy()
-		end
-	end)
+		task.defer(function()
+			if nodes and nodes.Parent then
+				for _, c in ipairs(stash:GetChildren()) do
+					c.Parent = nodes
+				end
+			end
+			if stash.Parent then
+				stash:Destroy()
+			end
+		end)
+	end
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder
 end

@@ -1,3 +1,27 @@
+### [2026-12-17 15:23] FROM: BUCK
+
+**claim holds; world pass 5 round 12: accept toast feedback (TEST ONLY)**
+
+Ported the map accept feedback into BETA: accepted toast and already-active first_seam toast with BETA_ToastAt.
+
+### [2026-12-17 15:23] FROM: BUCK
+
+**claim holds; world pass 5 round 11: seam nodes nil guard (TEST ONLY)**
+
+Added the map nil guard around old seam marking and the seam stash block in BETA.
+
+### [2026-12-17 15:23] FROM: BUCK
+
+**claim holds; world pass 5 round 10: surface seam base rock and FloorY (TEST ONLY)**
+
+Matched BETA surface seams to the map: raised offset 3.4, set FloorY ground.Y, added non-blocking Base rock under each seam.
+
+### [2026-12-17 15:23] FROM: BUCK
+
+**claim holds; world pass 5 round 9: seam cut face dark formula (TEST ONLY)**
+
+Matched BETA seam pale formula to the map dark target, removing the white lerp.
+
 ### [2026-12-17 15:22] FROM: BUCK
 
 **claim holds; world pass 5 round 8: seam face/shard/crack non-query (TEST ONLY)**
