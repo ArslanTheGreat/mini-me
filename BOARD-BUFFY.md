@@ -801,6 +801,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 3 round 13: Rebind Impact, CorePop and Pickup when remotes are rebuilt — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-13/`; test `scripts/test/test_pickaxe_pass3_round13.py`.
 - Pass 3 round 12: Park pooled CorePop flashes on death and respawn — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-12/`; test `scripts/test/test_pickaxe_pass3_round12.py`.
 - Pass 3 round 11: Clear the pickup hint on death and respawn — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-11/`; test `scripts/test/test_pickaxe_pass3_round11.py`.
 - Pass 3 round 10: Turn the legacy trail and aura switches off — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-10/`; test `scripts/test/test_pickaxe_pass3_round10.py`.

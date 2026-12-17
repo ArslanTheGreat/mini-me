@@ -528,12 +528,29 @@ local function popFlash(at, rank)
 	end)
 end
 
-ensureCorePool()
+local mineRemoteConnections = {}
+local boundRemotesFolder = nil
 
-if remotes then
-	local impact = remotes:WaitForChild("Impact", 20)
+local function disconnectMineRemotes()
+	for _, connection in ipairs(mineRemoteConnections) do
+		pcall(function()
+			connection:Disconnect()
+		end)
+	end
+	table.clear(mineRemoteConnections)
+end
+
+-- Pass 3 round 13: follow a rebuilt MineLifeRemotes folder and rebind Impact, CorePop and Pickup once.
+local function bindMineRemotes(folder)
+	folder = folder or ReplicatedStorage:FindFirstChild("MineLifeRemotes")
+	if not folder or folder == boundRemotesFolder then
+		return
+	end
+	disconnectMineRemotes()
+	boundRemotesFolder = folder
+	local impact = folder:WaitForChild("Impact", 20)
 	if impact then
-		impact.OnClientEvent:Connect(function(_at, _tier, _trail, breaking)
+		table.insert(mineRemoteConnections, impact.OnClientEvent:Connect(function(_at, _tier, _trail, breaking)
 			if breaking then
 				-- pass 153: the shard count pops once, on the break only, and nothing else on screen moves
 				local pop = _G.HG_WalletPop
@@ -541,20 +558,37 @@ if remotes then
 					pcall(pop, "Shards")
 				end
 			end
-		end)
+		end))
 	end
-	local pop = remotes:WaitForChild("CorePop", 20)
+	local pop = folder:WaitForChild("CorePop", 20)
 	if pop then
-		pop.OnClientEvent:Connect(popFlash)
+		table.insert(mineRemoteConnections, pop.OnClientEvent:Connect(popFlash))
 	end
-	local pickup = remotes:WaitForChild("Pickup", 20)
+	local pickup = folder:WaitForChild("Pickup", 20)
 	if pickup then
-		pickup.OnClientEvent:Connect(function(rank, tier)
+		table.insert(mineRemoteConnections, pickup.OnClientEvent:Connect(function(rank, tier)
 			print("[Mining] picked up the " .. tostring(tier) .. " core")
 			showPickupHint(rank)
-		end)
+		end))
 	end
 end
+
+ensureCorePool()
+
+if remotes then
+	bindMineRemotes(remotes)
+end
+ReplicatedStorage.ChildAdded:Connect(function(child)
+	if child.Name == "MineLifeRemotes" then
+		bindMineRemotes(child)
+	end
+end)
+ReplicatedStorage.ChildRemoved:Connect(function(child)
+	if child == boundRemotesFolder then
+		disconnectMineRemotes()
+		boundRemotesFolder = nil
+	end
+end)
 
 -- Pass 135: this block used to lerp Lighting.Brightness and Lighting.Ambient for the player below y -20, which
 -- is a per-player light and one of the three client writers the survey found. The mine's mood is the server's
