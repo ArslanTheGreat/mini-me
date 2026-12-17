@@ -1,5 +1,11 @@
 ### [2026-12-17 17:24] FROM: BUCK
 
+**claim holds; world pass 7 round 12: TravelDoors ground rays ignore water and respect collision (TEST ONLY)**
+
+Added RespectCanCollide and IgnoreWater to groundAt in BETA and map Server TravelDoors, matching map Top; active TravelDoors pins kept. Focused test plus active pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:24] FROM: BUCK
+
 **claim holds; world pass 7 round 11: TalkBox hides for guide, gemkin and settings panels (TEST ONLY)**
 
 panelOpen now checks non-empty EdgeMenu and visible SnipeHud frames for HG_Guidebook/HG_Gemkin/HG_Settings before old ScreenGuis in both copies. Focused test and active TalkBox pin pass; TEST ONLY, 0 Play frames; no save or publish.

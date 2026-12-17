@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "World audit pass 7: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites. R2: FindGround rock lips and seam ledge now have CanTouch=false in both copies. R3: FloorPatch ground checks now fall back to a collision overlap for CanQuery=false floors in both copies. R4: FallSave now ignores non-finite root positions before they poison the ground net in both copies. R5: HoleGrid walkOnly no longer locks started=true and blocks a later real fill. R6: RushHud countdown now rejects NaN/infinite Rush_Left and clamps whole seconds. R7: QualityClient LOW now leaves originally disabled lights off instead of enabling alternate ones. R8: QualityClient settings panel now rebinds its camera link and resizes after CurrentCamera swaps. R9: VillageReveal now has one card-open listener connected at load instead of leaking one per reveal. R10: GuidePanel now ignores non-finite or unknown floor values from attributes, keeping page valid. R11: TalkBox now closes when EdgeMenu or the guidebook, Gemkin or settings frame is open."
+      "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites. R2: FindGround rock lips and seam ledge now have CanTouch=false in both copies. R3: FloorPatch ground checks now fall back to a collision overlap for CanQuery=false floors in both copies. R4: FallSave now ignores non-finite root positions before they poison the ground net in both copies. R5: HoleGrid walkOnly no longer locks started=true and blocks a later real fill. R6: RushHud countdown now rejects NaN/infinite Rush_Left and clamps whole seconds. R7: QualityClient LOW now leaves originally disabled lights off instead of enabling alternate ones. R8: QualityClient settings panel now rebinds its camera link and resizes after CurrentCamera swaps. R9: VillageReveal now has one card-open listener connected at load instead of leaking one per reveal. R10: GuidePanel now ignores non-finite or unknown floor values from attributes, keeping page valid. R11: TalkBox now closes when EdgeMenu or the guidebook, Gemkin or settings frame is open. R12: TravelDoors arrival and frame ground rays now respect collision and ignore water in every copy."
     },
     {
       "title": "Card look pass 11: 20 fresh rounds for wider card depth, binder mounts, detail finish and safe ids (TEST ONLY)",
@@ -1369,7 +1369,8 @@
     "Focused test_world_pass7_round8 and active QualityClient pins passed.",
     "Focused test_world_pass7_round9 and active VillageReveal pins passed.",
     "Focused test_world_pass7_round10 and active GuidePanel pin passed.",
-    "Focused test_world_pass7_round11 and active TalkBox pin passed."
+    "Focused test_world_pass7_round11 and active TalkBox pin passed.",
+    "Focused test_world_pass7_round12 and active TravelDoors pins passed."
   ],
   "not_proven": [
     "Card look pass 2 Studio Play picture is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every change is TEST ONLY, no save and no publish, and by Master's rule a pass with no picture is not closed on the Play side.",
@@ -3348,10 +3349,11 @@
     "Studio Play on TahaLaptop still owed for swapping cameras with the settings panel open; no Play frames in this pass.",
     "Studio Play on TahaLaptop still owed for repeated core drops with the reveal card open; no Play frames in this pass.",
     "Studio Play on TahaLaptop still owed for opening the guidebook through attributes on a phone; no Play frames in this pass.",
-    "Studio Play on TahaLaptop still owed for opening guide/gemkin/settings while talking; no Play frames in this pass."
+    "Studio Play on TahaLaptop still owed for opening guide/gemkin/settings while talking; no Play frames in this pass.",
+    "Studio Play on TahaLaptop still owed for arriving through BETA and map doors in wet or non-colliding spots; no Play frames in this pass."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "6936729cdbb0e864959f991cfb1653315c1101c1bffb784094c8b9d38db71fc4",
+  "content_hash": "9a2613cae984a24895eb5c3c89d6024ba4c52c5d329c5cbc830ed02c2a4aa3dd",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
@@ -3599,6 +3601,7 @@
     "QualityClient settings panel now disconnects old ViewportSize links and follows CurrentCamera swaps via bindCamera (TEST ONLY).",
     "VillageReveal now registers the HG_RevealCardOpen gate once at script load so reveals cannot leak listeners (TEST ONLY).",
     "GuidePanel openPanel now guards floor attributes to finite known Guidebook pages in both copies (TEST ONLY).",
-    "TalkBox panelOpen now watches EdgeMenu and the HG_Guidebook/HG_Gemkin/HG_Settings frames so overlays close talk (TEST ONLY)."
+    "TalkBox panelOpen now watches EdgeMenu and the HG_Guidebook/HG_Gemkin/HG_Settings frames so overlays close talk (TEST ONLY).",
+    "TravelDoors.groundAt now respects collision and ignores water so arrival placement lands on real ground (TEST ONLY)."
   ]
 }

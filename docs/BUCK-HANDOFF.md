@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:24 Central (Thursday) (BUCK) - world audit pass 7 round 12 (TEST ONLY)
+
+- TravelDoors.groundAt now sets RespectCanCollide and IgnoreWater in BETA and map Server copies; map Top remains aligned.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:24 Central (Thursday) (BUCK) - world audit pass 7 round 11 (TEST ONLY)
 
 - TalkBox.panelOpen now detects EdgeMenu and visible guidebook/Gemkin/settings frames so those panels close the talk box; viewport pins kept.

@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:24 Central - world audit pass 7 round 12 (TEST ONLY)
+
+- TravelDoors ground ray flags added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:24 Central - world audit pass 7 round 11 (TEST ONLY)
 
 - TalkBox overlay panel detection expanded (TEST ONLY).

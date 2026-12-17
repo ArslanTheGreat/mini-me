@@ -84,4 +84,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round11.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - TravelDoors ground ray flags
+
+- **Fault / gap:** BETA and the map Server TravelDoors.groundAt ray had no RespectCanCollide or IgnoreWater flags, unlike the map Top copy, so arrival ground could land on water or non-colliding parts.
+- **Fix:** Set ray.RespectCanCollide = true and ray.IgnoreWater = true in groundAt for BETA and map Server TravelDoors; map Top already had both.
+- **Test:** `scripts/test/test_world_pass6_round12.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

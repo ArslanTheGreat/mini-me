@@ -1804,4 +1804,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 7 | 8 | QualityClient settings panel rebinds camera on CurrentCamera swaps | a97cd6bc | TEST ONLY |
 | world pass 7 | 9 | VillageReveal registers HG_RevealCardOpen listener once outside show | 8f1bbda7 | TEST ONLY |
 | world pass 7 | 10 | GuidePanel openPanel accepts only finite known floor pages | a56809cc | TEST ONLY |
-| world pass 7 | 11 | TalkBox panelOpen checks EdgeMenu and guide/gemkin/settings frames | pending | TEST ONLY |
+| world pass 7 | 11 | TalkBox panelOpen checks EdgeMenu and guide/gemkin/settings frames | 0d34b64a | TEST ONLY |
+| world pass 7 | 12 | TravelDoors.groundAt sets RespectCanCollide and IgnoreWater in all copies | pending | TEST ONLY |
