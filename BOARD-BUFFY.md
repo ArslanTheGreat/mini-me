@@ -1,3 +1,10 @@
+### [2026-12-17 00:11] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 round 11: PickaxeJuiceClient late pooled timers skip destroyed parts (TEST ONLY)**
+
+Late flash, chip and hit-number timers wrote to pooled parts after the pool folder was destroyed, with no Parent guard.
+Each late timer now checks that its pooled part still exists and has a Parent before writing, and the number timer also checks the billboard. Focused pass 10 round 11 test passes; all 387 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:10] FROM: BUCK
 
 **claim holds; pickaxe audit pass 10 round 10: MineLifeClient contact callback stops a mid-swing seated or ragdolled blow (TEST ONLY)**

@@ -330,7 +330,8 @@ local function flash(at: Vector3, colour: Color3)
 	})
 	slot.tween:Play()
 	task.delay(CONFIG.flashSeconds + 0.05, function()
-		if slot.token == token then
+		-- Pass 10 round 11: a destroyed pooled flash part must not be written by a late timer.
+		if slot.token == token and ball and ball.Parent then
 			ball.Transparency = 1
 			ball.CFrame = PARK
 		end
@@ -363,7 +364,8 @@ local function chips(at: Vector3, colour: Color3)
 		})
 		slot.tween:Play()
 		task.delay(CONFIG.chipSeconds + 0.05, function()
-			if slot.token == token then
+			-- Pass 10 round 11: a destroyed pooled chip must not be written by a late timer.
+			if slot.token == token and chip and chip.Parent then
 				chip.Transparency = 1
 				chip.CFrame = PARK
 			end
@@ -492,9 +494,12 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 	})
 	slot.labelTween:Play()
 	task.delay(CONFIG.numberSeconds + 0.1, function()
-		if slot.token == token then
+		-- Pass 10 round 11: a destroyed pooled number host or billboard must not be written by a late timer.
+		if slot.token == token and host and host.Parent then
 			host.CFrame = PARK
-			slot.billboard.Enabled = false
+			if slot.billboard and slot.billboard.Parent then
+				slot.billboard.Enabled = false
+			end
 		end
 	end)
 end

@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 10 ROUND 11
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass10_round11.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round11  # before fix
+F
+======================================================================
+FAIL: test_late_pool_timers_guard_parents (scripts.test.test_pickaxe_pass10_round11.PickaxePass10Round11Test.test_late_pool_timers_guard_parents)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass10_round11.py", line 19, in test_late_pool_timers_guard_parents
+    self.assertIn("if slot.token == token and ball and ball.Parent then", flash)
+AssertionError: 'if slot.token == token and ball and ball.Parent then' not found in 'local function flash(at: Vector3, colour: Color3)\n\tif not Juice.on("flash") then\n\t\treturn\n\tend\n\tlocal slot = ensurePool().flash\n\tlocal ball = slot.part\n\tslot.token += 1\n\tlocal token = slot.token\n\tif slot.tween then\n\t\tslot.tween:Cancel()\n\t\tslot.tween = nil\n\tend\n\tball.Size = Vector3.new(CONFIG.flashSize, CONFIG.flashSize, CONFIG.flashSize)\n\tball.CFrame = CFrame.new(at)\n\tball.Color = colour\n\tball.Transparency = 0.15\n\tslot.tween = TweenService:Create(ball, TweenInfo.new(CONFIG.flashSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {\n\t\tTransparency = 1,\n\t\tSize = Vector3.new(CONFIG.flashSize * 1.9, CONFIG.flashSize * 1.9, CONFIG.flashSize * 1.9),\n\t})\n\tslot.tween:Play()\n\ttask.delay(CONFIG.flashSeconds + 0.05, function()\n\t\tif slot.token == token then\n\t\t\tball.Transparency = 1\n\t\t\tball.CFrame = PARK\n\t\tend\n\tend)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round11  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after fix
+----------------------------------------------------------------------
+Ran 387 tests in 0.316s
+
+OK
