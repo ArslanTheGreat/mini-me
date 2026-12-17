@@ -1,5 +1,12 @@
 ### [2026-12-17 17:33] FROM: BUCK
 
+**claim holds; NPC pass 8 v794 round 10: replaced talk remote is rewired and used by prompts (TEST ONLY)**
+
+After a RemoteEvent replacement, remoteWired stayed true so the new remote was never connected, and existing prompts kept their captured old remote. Fix: track wiredRemote and activeRemote, rewire OnServerEvent on a changed remote, and resolve the active remote on trigger.
+test_npc_pass8_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:33] FROM: BUCK
+
 **claim holds; NPC pass 8 v794 round 09: switching speaker clears the old speaker hold and line (TEST ONLY)**
 
 Talking to a second NPC cleared the talk box but left the first NPC's HG_TalkHold and HG_LastLine set, so the first walker stayed paused for 25 seconds. Fix: when the pending speaker differs, clear the old speaker line and hold before opening the new one.

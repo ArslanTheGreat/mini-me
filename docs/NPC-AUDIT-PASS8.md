@@ -61,4 +61,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass8_round09.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - replaced talk remote is rewired and used by prompts
+
+- **Fault / gap:** After a RemoteEvent replacement, remoteWired stayed true so the new remote was never connected, and existing prompts kept their captured old remote. Fix: track wiredRemote and activeRemote, rewire OnServerEvent on a changed remote, and resolve the active remote on trigger.
+- **Test:** `scripts/test/test_npc_pass8_round10.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

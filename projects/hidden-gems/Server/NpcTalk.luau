@@ -197,6 +197,9 @@ end
 local started = false
 local wiredPrompts = {}
 local remoteWired = false
+local wiredRemote: any = nil
+local activeRemote: any = nil
+local playersWired = false
 local last = {}
 local closed = 0
 
@@ -212,9 +215,14 @@ function NpcTalk.start()
 		remote.Parent = ReplicatedStorage
 	end
 
+	activeRemote = remote
+	if wiredRemote ~= nil and wiredRemote ~= remote then
+		remoteWired = false
+	end
 	if not remoteWired then
 		remoteWired = true
-		if Players.PlayerRemoving and Players.PlayerRemoving.Connect then
+		if not playersWired and Players.PlayerRemoving and Players.PlayerRemoving.Connect then
+			playersWired = true
 			Players.PlayerRemoving:Connect(function(player)
 				local previous = last[player]
 				if previous and previous.who then
@@ -227,6 +235,7 @@ function NpcTalk.start()
 				last[player] = nil
 			end)
 		end
+		wiredRemote = remote
 		remote.OnServerEvent:Connect(function(player, action)
 			if action == "closed" then
 				local previous = last[player]
@@ -293,6 +302,7 @@ function NpcTalk.start()
 			if not wiredPrompts[prompt] then
 				wiredPrompts[prompt] = true
 				prompt.Triggered:Connect(function(player)
+				local remote = activeRemote or remote
 				if not remote:IsA("RemoteEvent") then
 					return
 				end
