@@ -75,6 +75,83 @@ Focused test test_light_pass2_round2 3 OK (failed 1 first); test_map_pass11_roun
 DayCycle day keys 9.0/12.0/15.0: den 0.30/0.28/0.30 -> 0.34/0.35/0.34, haze 2.3/2.1/2.3 -> 2.9/3.0/2.9, decay 100,88,84 / 106,94,88 / 102,88,82 -> 84,76,72 / 86,78,72 / 84,76,70, atmo colour -> 138,128,116 / 132,122,110 / 136,126,114; BETA and map copies identical; noon brightness 1.12, exp 0.00, out 118,108,98, fog 104,96,88, warm top 214,184,152 unchanged.
 Focused test test_light_pass2_round1 4 OK (failed 2 first); test_light_mood 28 OK; test_day_cycle OK; test_map_pass11_round1 3 OK with the Luau mock now running. TEST ONLY, no Studio Play yet, no save or publish.
 
+### [2026-12-17 03:40] FROM: BUCK
+
+**claim holds; movement audit pass 21 final close-out note: 3555-test full suite on 6c120a7f and 3580 mirror sync (TEST ONLY)**
+
+Final full suite on pass 21 close-out tree 6c120a7f at 3555 tests: Ran 3555 tests in 137.574s, FAILED (failures=3, skipped=309). Movement side 0 failures; all 20 pass 21 tests pass; movement-side stale pins updated in test_movement_pass16 and test_movement_pass17. Remaining failures outside movement on that tree: every-push headingless commits (owner call; includes 6b2f7ef), pickaxe pass 16 stale HIT_INTERVAL pin (pickaxe lane), board silence on mixed UTC/Central headings (board side). Map pass 11 fog pin and light_pass2 import error from the 3524 checkpoint passed on 6c120a7f.
+Concurrent pickaxe and lighting commits continued after 6c120a7f; README and progress count mirrors are synced to the live count 3580 at this push. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched; map copies synced; BASELINE OK.
+
+### [2026-12-17 03:38] FROM: BUCK
+
+**claim holds; light pass 2 round 10: map hoverboard underglow clamps the read-only shared Config glowBrightness 2.2 to 1.5 at the light builder (TEST ONLY)**
+
+projects/hidden-gems/Server/ItemVisuals.luau: light.Brightness = spec.glowBrightness -> math.min(spec.glowBrightness, 1.5); shared Config.luau (BETA and map, read-only) and map Outfitters.luau (read-only, belt lantern reads C.brightness = 2) are untouched; the belt lantern stays capped at runtime by MoodLight at 1.6.
+Focused test test_light_pass2_round10 3 OK (failed 1 first). TEST ONLY, no save or publish. Owner note: the belt lantern light is created inside read-only Outfitters.luau from read-only Config brightness = 2; only MoodLight can cap it without touching Boofy's files.
+
+### [2026-12-17 03:38] FROM: BUCK
+
+**claim holds; light pass 2 round 9: Claim and Collect pads drop from pale plank colours to muted wood under the world-part cap (TEST ONLY)**
+
+Claim.luau: Claim pad 226,196,140 (luma 0.78) -> 140,112,82 (luma 0.46), Collect pad 255,214,120 (luma 0.85) -> 146,118,86 (luma 0.49); WoodPlanks material and both prompts kept; sign text colours untouched; BETA and map copies byte-identical.
+Focused test test_light_pass2_round9 4 OK (failed 2 first); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:38] FROM: BUCK
+
+**claim holds; light pass 2 round 8: window glass in WorldPaint and RusticLook drops from luma 0.63 to 0.53, under the world-part cap (TEST ONLY)**
+
+WorldPaint.classifyBuilt + PALETTE_LIST and RusticLook glass rule: Color3.fromRGB(132,168,156) -> Color3.fromRGB(112,142,132) (luma 0.63 -> 0.53), material stays Glass; water 86,110,104 and flame 195,146,82 kept; BETA and map copies byte-identical.
+Focused test test_light_pass2_round8 4 OK (failed 1 first); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:38] FROM: BUCK
+
+**claim holds; light pass 2 round 7: VillageCavern lantern bulb, crest, brazier bowl, mouth lamp and shaft lantern are Glass in source; Neon stays only on the Core and Crack glow (TEST ONLY)**
+
+VillageCavern: enum Neon -> Glass on the Lantern bulb, Crest, Brazier bowl, Mouth lamp and Shaft lantern; Neon in the source now sits only on the seam Core (gem) and the Crack glow strips (effect), in BETA and the patched map copy.
+Focused test test_light_pass2_round7 4 OK (failed 3 first); test_light_mood 28 OK; test_mine_light 12 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:37] FROM: BUCK
+
+**claim holds; light pass 2 round 6: VillageCavern lantern light drops from 1.3/26 to 1.0/22 so the stair and mouth lanterns stop washing the seam entry wall (TEST ONLY)**
+
+VillageCavern lantern helper: light.Brightness 1.3 -> 1.0, light.Range 26 -> 22; colour 195,150,100, no shadows and the Glass bulb are kept; the same values are in BETA and in the patched HL/LM map copy (map branch kept, copies not byte-identical by design).
+Focused test test_light_pass2_round6 4 OK (failed 3 first); test_light_mood 28 OK; test_mine_light 12 OK; test_map_floor_faults 20 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:34] FROM: BUCK
+
+**claim holds; light pass 2 round 5: WorldPaint low walls get the dark warm stoneLow rule so the seam entry wall stops glaring cream (TEST ONLY)**
+
+WorldPaint: new stoneLow 84,78,70 (luma 0.31) in the palette and PALETTE_LIST; classifyBuilt returns stoneLow, Slate for any part named low wall before the generic stone rules; Tier_vault and Cut face guards stay; BETA and map copies identical.
+Focused test test_light_pass2_round5 5 OK (failed 2 + 1 error first); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:34] FROM: BUCK
+
+**claim holds; light pass 2 round 4: night, dawn and dusk keys hazier (density 0.34-0.36, haze 3.3-3.8) and still readable (TEST ONLY)**
+
+DayCycle KEYS: night 0.0/21.5/24.0 den 0.36 haze 3.8, pre-dawn 4.5 den 0.35 haze 3.5, dawn 6.0 den 0.36 haze 3.3, dusk 18.1 den 0.36 haze 3.4, evening 20.0 den 0.34 haze 3.4; brightness, ambient and outdoor ambient floors unchanged (night B 0.92-0.94, out min 74+, amb min 48+); BETA and map copies identical.
+Focused test test_light_pass2_round4 5 OK (failed 3 first); test_light_mood 28 OK; test_day_cycle OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:33] FROM: BUCK
+
+**claim holds; light pass 2 round 3: sun arc lowered with GeographicLatitude 52 so noon keeps warm long dusk light instead of a blue midday sky (TEST ONLY)**
+
+DayCycle apply(): Lighting.GeographicLatitude 24 -> 52 and the drift check moved to 52; the low-arc comment stays; BETA and map copies identical. Old pass 11 round 1 mock pin updated to 52.
+Focused test test_light_pass2_round3 4 OK (failed 2 first); test_map_pass11_round1 3 OK; test_day_cycle OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:26] FROM: BUCK
+
+**claim holds; light pass 2 round 2: environment diffuse and specular fill lowered to 0.20 and 0.14 with drift checks moved with them (TEST ONLY)**
+
+DayCycle apply(): Lighting.EnvironmentDiffuseScale 0.28 -> 0.20 and EnvironmentSpecularScale 0.22 -> 0.14; drift checks follow both values; BETA and map copies identical. Old pass 11 round 1 mock pins updated to 0.20/0.14 and its Luau mock test now runs on this PC (.tools/luau.exe found).
+Focused test test_light_pass2_round2 3 OK (failed 1 first); test_map_pass11_round1 3 OK (mock ran); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:26] FROM: BUCK
+
+**claim holds; light pass 2 round 1: noon air denser, hazier and warmer so the town sky stops reading as blue daylight (TEST ONLY)**
+
+DayCycle day keys 9.0/12.0/15.0: den 0.30/0.28/0.30 -> 0.34/0.35/0.34, haze 2.3/2.1/2.3 -> 2.9/3.0/2.9, decay 100,88,84 / 106,94,88 / 102,88,82 -> 84,76,72 / 86,78,72 / 84,76,70, atmo colour -> 138,128,116 / 132,122,110 / 136,126,114; BETA and map copies identical; noon brightness 1.12, exp 0.00, out 118,108,98, fog 104,96,88, warm top 214,184,152 unchanged.
+Focused test test_light_pass2_round1 4 OK (failed 2 first); test_light_mood 28 OK; test_day_cycle OK; test_map_pass11_round1 3 OK with the Luau mock now running. TEST ONLY, no Studio Play yet, no save or publish.
+
 ### [2026-12-17 03:37] FROM: BUCK
 
 **claim holds; pickaxe audit pass 16 round 20: PickaxeClient Equipped and Unequipped hooks ignore a Tool whose ToolId is no longer pickaxe (TEST ONLY)**
