@@ -88,4 +88,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round12.py` failed first, then passed; test_card_pass3_round09, test_card_pass5_round14 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - blank heritage skipped on tap page
+
+- **Fault / gap:** a heritage value made only of spaces passed the non-empty test and drew an empty heritage rule and label.
+- **Fix:** after `heritageText` is cleaned, a `string.find(heritageText, "%S")` check returns the page early when no visible character remains.
+- **Test:** `scripts/test/test_card_pass6_round13.py` failed first, then passed; test_card_pass5_round09, test_card_pass1_round12 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

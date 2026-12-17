@@ -1,5 +1,12 @@
 ### [2026-12-17 14:41] FROM: BUCK
 
+**claim holds; card pass 6 round 13: blank heritage skipped on tap page (TEST ONLY)**
+
+Fault/gap: a heritage value of spaces only passed the non-empty check and drew an empty Heritage rule and label. Fix: after cleaning, if heritageText has no non-space character return page before the rule; pinned heritage guard, clean and trim label kept. No Boofy read-only file touched.
+test_card_pass6_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
 **claim holds; card pass 6 round 12: reveal chip width clamp on narrow phones (TEST ONLY)**
 
 Fault/gap: the reveal chip had a fixed 220 px width, so on a phone under 248 px wide its left edge went off screen. Fix: on announce, measure camera width with 320 fallback and set chip width clamp 140..220 at width - 28; pinned declaration size and 42 px height kept. No Boofy read-only file touched.
