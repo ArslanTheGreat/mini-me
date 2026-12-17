@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 7 ROUND 19
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass7_round19.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round19  # before fix
+F
+======================================================================
+FAIL: test_publish_pattern_clears_swing_stage (scripts.test.test_pickaxe_pass7_round19.PickaxePass7Round19Test.test_publish_pattern_clears_swing_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass7_round19.py", line 20, in test_publish_pattern_clears_swing_stage
+    self.assertIn(f'target:SetAttribute("{key}", nil)', else_branch, key)
+AssertionError: 'target:SetAttribute("HG_SwingStage", nil)' not found in '\t\telse\n\t\t\t\n\t\t\t\n\t\t\ttarget:SetAttribute("HG_ComboName", nil)\n\t\t\ttarget:SetAttribute("HG_SwingId", nil)\n\t\t\ttarget:SetAttribute("HG_ContactFrame", nil)\n\t\t\ttarget:SetAttribute("HG_ContactTime", nil)\n\t\t\ttarget:SetAttribute("HG_ComboHold", nil)\n\t\t\ttarget:SetAttribute("HG_ComboStageFrames", nil)\n\t\t\ttarget:SetAttribute("HG_ComboFollowFrame", nil)\n\t\t\ttarget:SetAttribute("HG_ComboLoop", nil)\n\t\tend\n\tend\nend\n\n' : HG_SwingStage
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round19  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

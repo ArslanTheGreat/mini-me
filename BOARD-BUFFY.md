@@ -1161,6 +1161,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 7 round 19: MineLifeClient.publishPattern clears the stale PickaxeSwing attributes on idle — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-19/`; test `scripts/test/test_pickaxe_pass7_round19.py`.
 - Pass 7 round 18: MineLifeClient.clearCoreFlashes guards a destroyed pooled part — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-18/`; test `scripts/test/test_pickaxe_pass7_round18.py`.
 - Pass 7 round 17: MineLifeClient.ensureCorePool rebuilds when a pooled slot part is missing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-17/`; test `scripts/test/test_pickaxe_pass7_round17.py`.
 - Pass 7 round 16: PickaxeJuiceClient remote binding requires RemoteEvent remote children — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-16/`; test `scripts/test/test_pickaxe_pass7_round16.py`.

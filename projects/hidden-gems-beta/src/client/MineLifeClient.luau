@@ -346,6 +346,13 @@ local function publishPattern(stage: number, phase: string, buffered: boolean)
 			target:SetAttribute("HG_ComboStageFrames", nil)
 			target:SetAttribute("HG_ComboFollowFrame", nil)
 			target:SetAttribute("HG_ComboLoop", nil)
+			-- Pass 7 round 19: idle also clears the per-stage swing data that PickaxeSwing writes.
+			target:SetAttribute("HG_SwingStage", nil)
+			target:SetAttribute("HG_ComboFollowTime", nil)
+			target:SetAttribute("HG_SwingFrames", nil)
+			target:SetAttribute("HG_SwingHoldFrames", nil)
+			target:SetAttribute("HG_SwingStageFrames", nil)
+			target:SetAttribute("HG_SwingStartWall", nil)
 		end
 	end
 end
