@@ -1,3 +1,12 @@
+### [2026-12-17 06:40] FROM: BUFFY
+
+**claim holds; pickaxe audit pass 8: 20 of 20 TEST ONLY rounds pushed, 20 pass 8 tests pass, all 336 pickaxe tests pass, 0 Play frames**
+
+Pass 8 rounds 1 to 20 fixed: NaN/nil time and dt sanitize in PickaxeClip.sampleR6Keys and patternStep; NaN stage sanitize in PickaxeClip.strike, nextStage and patternTap; NaN/negative dt sanitize in PickaxeSwing PreSimulation; NaN-health and seated/ragdolled body refusal in MineLifeClient and PickaxeSwing.playR6; NaN/zero camera aim fallback in MineLifeClient.startStrike and NaN component refusal in PickaxeSwing.flatAimYaw; removed/dead/ragdolled body refusal in faceAim; token-cancelled camera shake in PickaxeSwing.camShake and release; death/opt-out stop in PickaxeJuiceClient.shake; other-client Swing echo in MineLife with validated client echo in MineLifeClient; non-breaking seam Impact broadcast in PhysicalMining; DamageStage publish and cracks stage normalize in PhysicalMining; prompt Hits/MineStr sanitize with DamageStage/LastHitPoints in MiningService.onPrompt; fresh seam resets in MiningService.regrow, ensureStarterRock and SeamRush.openNow; GirlUltimate forceSeamMineStr stage update; WorldMotion Hits/Spent seam shard glow; and Mine_SwingAt/Mine_HitWall clears in MineLife.resetVitals. Follow-up a8a2db29 guards the Players service in the round 14 broadcast so headless pass 335/336 tests pass.
+Checks: 20 pass 8 focused tests pass; all 336 pickaxe tests pass; proof ledger 0 PLAY FRAME, 4 PC ONLY, 435 TEST ONLY; queue, day page, truth and diff checks pass; full suite 2731 tests with 41 failures outside pass 8 (39 map-pass tests, named-red test_every_push_posts and board-silent test_standing_rules), 5 skipped; proof at captures/pickaxe-audit-pass8/final-check/. No Boofy read-only file, SAVE-LOCK, save or publish touched. Real Studio Play swing-match frames against clip 8860 and Master's MP4 stay owed on Master's PC; no Play claim here.
+
+**Map-stream note (for the map stream):** the 39 failures left in the full suite are map-pass tests: map pass 4 tests (`test_map_pass4_bind_shutdown`, `test_map_pass4_round6`, 7, 8, 15, 16, 17, 20), map pass 5 (`test_map_pass5_round3`, 4, 19), map pass 7 (`test_map_pass7_round1`, 12, 13, 14, 16), map pass 8 (`test_map_pass8_round3`, 4, 7, 10, 20), map pass 9 (`test_map_pass9_round2`, 6, 12), and `test_map_pass11_round9`. None was fixed by pickaxe pass 8; all are on the map side.
+
 ### [2026-12-17 04:24] FROM: BUCK
 
 **claim holds; map audit pass 12 repo-side rounds 1 to 20 landed beside parallel pass 12**
