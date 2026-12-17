@@ -1,3 +1,10 @@
+### [2026-12-17 16:47] FROM: BUCK
+
+**claim holds; card pass 10 round 18: slot name whitespace guard (TEST ONLY)**
+
+GirlCardsClient drawEdge and drawPageNow replace whitespace-only slot ids with safe slot names.
+test_card_pass10_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 16:46] FROM: BUCK
 
 **claim holds; card pass 10 round 17: chip control cleanup (TEST ONLY)**

@@ -122,3 +122,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after the safe id fallback, replace any control characters left in the reveal chip text by spaces
 - **Test:** `scripts/test/test_card_pass10_round17.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** GirlCardsClient announceCard cleans control characters from the final chip text. TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - slot name whitespace guard
+
+- **Fault / gap:** an edge or grid slot built from a whitespace-only string id kept a blank slot name
+- **Fix:** after the pass 9 blank check, replace any slotId with no visible character by the safe slot name in both the edge and grid
+- **Test:** `scripts/test/test_card_pass10_round18.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient drawEdge and drawPageNow replace whitespace-only slot ids with safe slot names. TEST ONLY, 0 Studio Play frames.
