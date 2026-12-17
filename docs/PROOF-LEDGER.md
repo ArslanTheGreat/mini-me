@@ -1571,4 +1571,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 6 | 16 | Fault: BETA farAway used VILLAGE_SPAWN. Fix: measure from good.Position like map. | cd9fafc2 | TEST ONLY |
 | world pass 6 | 17 | Fault: BETA canAccept used record(player). Fix: map state lookup with nil guard. | 6d9db00f | TEST ONLY |
 | world pass 6 | 18 | Fault: BETA second seam cut kept transparent CastShadow. Fix: map transparency rule. | c399b08c | TEST ONLY |
-| world pass 6 | 19 | Fault: BETA VillageCavern lacked Save.bindShutdown. Fix: bind it like map. | pending | TEST ONLY |
+| world pass 6 | 19 | Fault: BETA VillageCavern lacked Save.bindShutdown. Fix: bind it like map. | 9ac7da6e | TEST ONLY |
+| world pass 6 | 20 | Fault: travel prompts always Enabled true. Fix: enable only for real other-place destination. | pending | TEST ONLY |

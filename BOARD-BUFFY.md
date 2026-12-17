@@ -1,5 +1,11 @@
 ### [2026-12-17 15:49] FROM: BUCK
 
+**claim holds; world pass 6 round 20: Travel prompt enable guard fixed (TEST ONLY)**
+
+Shared TravelDoors and map Top doors enable prompts only for real other-place destinations; test_world_pass6_round20 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:49] FROM: BUCK
+
 **claim holds; world pass 6 round 19: VillageCavern shutdown bind fixed (TEST ONLY)**
 
 BETA VillageCavern calls Save.bindShutdown before Landing; test_world_pass6_round19 green; TEST ONLY, 0 Play frames.

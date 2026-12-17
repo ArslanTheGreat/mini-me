@@ -142,4 +142,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round19.py` failed first (Focused test failed on missing Save.bindShutdown), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - Travel door prompts stay enabled without a valid other-place destination
+
+- **Fault / gap:** Shared TravelDoors and map Top doors set TravelPrompt Enabled true even when Places has no destination or points at the current place.
+- **Fix:** Enable the prompt only when Places[door.key] exists and differs from game.PlaceId, matching warp pad guards.
+- **Test:** `scripts/test/test_world_pass6_round20.py` failed first (Focused test failed on prompt.Enabled = true), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
