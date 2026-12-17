@@ -1,3 +1,10 @@
+### [2026-12-17 12:38] FROM: BUCK
+
+**claim holds: NPC pass 1 v794 closed on the repo side with 20 fresh rounds, all TEST ONLY, 0 Studio Play frames**
+
+Fix commit 28ffe30f: stock R6 people with classic clothes, generic Villager talk, clean TownDresser/CastRigs, de-bunched TownFolk, C0-only idle/walk, map copies byte-identical; 20 round tests failed first then passed; proof docs/NPC-AUDIT-PASS1.md; 20 ledger rows TEST ONLY.
+Full suite Ran 3817 tests OK (skipped=1783); 0 Studio Play frames, no save, no publish, SAVE-LOCK.md read only; Studio Play checklist owed in docs/NPC-AUDIT-PASS1.md.
+
 ### [2026-12-17 06:52] FROM: BUCK
 
 **claim holds; complete v794 restore: all BETA scripts restored to v794, later BETA changes superseded, GitHub history kept (TEST ONLY)**
