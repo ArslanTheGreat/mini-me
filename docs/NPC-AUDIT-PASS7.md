@@ -37,4 +37,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round05.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - walkers keep apart instead of bunching
+
+- **Fault / gap:** Two walkers on overlapping loops both kept walking through the same space and bunched up. Fix: a walker pauses when another walker is within 3 studs on the same level, with a model name tie-break so only one of the pair stops.
+- **Test:** `scripts/test/test_npc_pass7_round06.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -641,6 +641,19 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 	end
 end
 
+local function nearWalker(entry, anchor): boolean
+	for _, other in ipairs(tracked) do
+		if other ~= entry and other.waypoints and other.root and other.root.Parent then
+			local delta = other.root.Position - anchor
+			local flat = delta.X * delta.X + delta.Z * delta.Z
+			if math.abs(delta.Y) <= 3 and flat < 9 and other.model.Name < entry.model.Name then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 RunService.Heartbeat:Connect(function(dt)
 	if not finite(dt) or dt < 0 then
 		dt = 0
@@ -673,6 +686,10 @@ RunService.Heartbeat:Connect(function(dt)
 					entry.pause = 1.2
 					entry.paused = true
 				end
+			end
+			if nearWalker(entry, anchor) then
+				entry.pause = math.max(entry.pause or 0, 0.6)
+				entry.paused = true
 			end
 			if (entry.pause or 0) > 0 then
 				entry.pause = entry.pause - dt
