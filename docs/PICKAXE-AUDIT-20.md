@@ -146,6 +146,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 6 round 08** - MineLifeClient.bindMineRemotes ignores a non-Folder remotes child. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round08.py`. Proof: `captures/pickaxe-audit-pass6/round-08/`.
+
 - **Pass 6 round 07** - MineLifeClient.CharacterRemoving resets the swing pattern and stops the loop. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round07.py`. Proof: `captures/pickaxe-audit-pass6/round-07/`.
 
 - **Pass 6 round 06** - MineLifeClient.popFlash ignores a malformed rank payload. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round06.py`. Proof: `captures/pickaxe-audit-pass6/round-06/`.

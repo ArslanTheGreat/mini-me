@@ -591,6 +591,10 @@ end
 -- Pass 3 round 13: follow a rebuilt MineLifeRemotes folder and rebind Impact, CorePop and Pickup once.
 local function bindMineRemotes(folder)
 	folder = folder or ReplicatedStorage:FindFirstChild("MineLifeRemotes")
+	-- Pass 6 round 8: a same-named child that is not a Folder must not be bound as the remotes folder.
+	if folder and not folder:IsA("Folder") then
+		return
+	end
 	if not folder or folder == boundRemotesFolder then
 		return
 	end

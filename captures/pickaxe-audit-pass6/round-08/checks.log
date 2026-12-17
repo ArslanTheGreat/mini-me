@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 08
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round08.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round08  # before fix
+F
+======================================================================
+FAIL: test_mine_remotes_require_folder (scripts.test.test_pickaxe_pass6_round08.PickaxePass6Round08Test.test_mine_remotes_require_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round08.py", line 18, in test_mine_remotes_require_folder
+    self.assertIn('if folder and not folder:IsA("Folder") then', fn)
+AssertionError: 'if folder and not folder:IsA("Folder") then' not found in 'local function bindMineRemotes(folder)\n\tfolder = folder or ReplicatedStorage:FindFirstChild("MineLifeRemotes")\n\tif not folder or folder == boundRemotesFolder then\n\t\treturn\n\tend\n\tdisconnectMineRemotes()\n\tboundRemotesFolder = folder\n\tlocal impact = folder:WaitForChild("Impact", 20)\n\tif impact then\n\t\ttable.insert(mineRemoteConnections, impact.OnClientEvent:Connect(function(_at, _tier, _trail, breaking)\n\t\t\tif breaking then\n\t\t\t\t\n\t\t\t\tlocal pop = _G.HG_WalletPop\n\t\t\t\tif type(pop) == "function" then\n\t\t\t\t\tpcall(pop, "Shards")\n\t\t\t\tend\n\t\t\tend\n\t\tend))\n\tend\n\tlocal pop = folder:WaitForChild("CorePop", 20)\n\tif pop then\n\t\ttable.insert(mineRemoteConnections, pop.OnClientEvent:Connect(popFlash))\n\tend\n\tlocal pickup = folder:WaitForChild("Pickup", 20)\n\tif pickup then\n\t\ttable.insert(mineRemoteConnections, pickup.OnClientEvent:Connect(function(rank, tier)\n\t\t\t\n\t\t\tif typeof(rank) ~= "Color3" then\n\t\t\t\treturn\n\t\t\tend\n\t\t\tprint("[Mining] picked up the " .. tostring(tier) .. " core")\n\t\t\tshowPickupHint(rank)\n\t\tend))\n\tend\nend\n\nensureCorePool()\n\nif remotes then\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round08  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
