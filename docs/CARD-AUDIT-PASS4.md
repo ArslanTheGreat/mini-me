@@ -89,4 +89,18 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round11.py` failed first, then passed; pass 3 rounds 9 and 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - tap page band foot
+
+- **Fault / gap:** the tap page rank band ran the full inner height and stopped square at the bottom, unlike the band foot now on the card face.
+- **Fix:** added a `Page band foot` frame at scale (0.02, 0.955) size (0.025, 0.005) in `rank.colour` at 0.4 transparency, ZIndex 3, after the band. Band position, page rim, hairline and layout stay.
+- **Test:** `scripts/test/test_card_pass4_round12.py` failed first, then passed; pass 2 round 8 and pass 3 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - tap page title divider
+
+- **Fault / gap:** the tap page title bar and the ability pill sat apart with no divider, so the page read as loose blocks.
+- **Fix:** added a `Page divider` frame at scale (0.06, 0.178) size (0.88, 0.004) in `FRAME_RIM` at 0.45 transparency, ZIndex 2, under the title bar and above the pill. Title bevel, highlight, name, pill and layout stay.
+- **Test:** `scripts/test/test_card_pass4_round13.py` failed first, then passed; pass 3 rounds 12 and 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
