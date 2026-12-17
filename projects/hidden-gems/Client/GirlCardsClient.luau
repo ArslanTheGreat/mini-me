@@ -55,8 +55,9 @@ gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = player:WaitForChild("PlayerGui")
 
 local function girlById(id)
-	for _, g in ipairs(state.girls) do
-		if g.id == id then
+	local list = type(state.girls) == "table" and state.girls or {}
+	for _, g in ipairs(list) do
+		if type(g) == "table" and g.id == id then
 			return g
 		end
 	end
@@ -112,8 +113,9 @@ local function drawEdge()
 	end
 	edgeCards = {}
 	local others = {}
-	for i = 2, #state.party do
-		local g = girlById(state.party[i])
+	local party = type(state.party) == "table" and state.party or {}
+	for i = 2, #party do
+		local g = girlById(party[i])
 		if g then
 			table.insert(others, g)
 		end
@@ -130,6 +132,12 @@ local function drawEdge()
 	end
 	local edgeTop = 96 + 20
 	local maxFit = math.max(1, math.floor((viewH - edgeTop - CardArt.H) / (CardArt.H + 10)) + 1)
+	while #others > maxFit do
+		table.remove(others)
+	end
+	if maxFit > 3 then
+		maxFit = 3
+	end
 	while #others > maxFit do
 		table.remove(others)
 	end
@@ -151,9 +159,10 @@ local function drawEdge()
 		button.Size = UDim2.fromScale(1, 1)
 		button.BackgroundTransparency = 1
 		button.Text = ""
+		button.AutoButtonColor = false
 		button.Parent = slot
 		button.Activated:Connect(function()
-			local list = table.clone(state.party)
+			local list = table.clone(type(state.party) == "table" and state.party or {})
 			local mine = table.find(list, girl.id)
 			if mine then
 				list[1], list[mine] = list[mine], list[1]
@@ -345,7 +354,15 @@ local function layoutFilters()
 	if screenH ~= screenH or screenH < 1 then
 		screenH = 480
 	end
+	if screenH == math.huge then
+		screenH = 480
+	end
 	local scrollH = math.max(80, screenH - scrollY - 60)
+	local maxScrollY = math.max(52, screenH - 80 - 60)
+	if scrollY > maxScrollY then
+		scrollY = maxScrollY
+		scrollH = math.max(80, screenH - scrollY - 60)
+	end
 	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
 	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, scrollH)
 end
@@ -381,12 +398,19 @@ function drawPageNow()
 			c:Destroy()
 		end
 	end
+	local list = type(state.girls) == "table" and state.girls or {}
+	local girls = {}
+	for _, g in ipairs(list) do
+		if type(g) == "table" then
+			table.insert(girls, g)
+		end
+	end
 	local byId = {}
-	for _, g in ipairs(state.girls) do
+	for _, g in ipairs(girls) do
 		byId[g.id] = g
 	end
 	local metCount, total = 0, 0
-	for _, g in ipairs(state.girls) do
+	for _, g in ipairs(girls) do
 		if g.met then
 			metCount += 1
 		end
@@ -397,7 +421,7 @@ function drawPageNow()
 	local order = 0
 	for _, tier in ipairs(Roster.tiers) do
 		local group = {}
-		for _, g in ipairs(state.girls) do
+		for _, g in ipairs(girls) do
 			if g.rarity == tier and (familyFilter == "ALL" or g.family == familyFilter) then
 				table.insert(group, g)
 			end
@@ -406,7 +430,7 @@ function drawPageNow()
 			order += 1
 			-- owned / total for the tier, from the full roster
 			local owned, ofTier = 0, 0
-			for _, g in ipairs(state.girls) do
+			for _, g in ipairs(girls) do
 				if g.rarity == tier then
 					ofTier += 1
 					if g.met then
@@ -482,6 +506,7 @@ function drawPageNow()
 					button.Size = UDim2.fromScale(1, 1)
 					button.BackgroundTransparency = 1
 					button.Text = ""
+					button.AutoButtonColor = false
 					button.Parent = slot
 					button.Activated:Connect(function()
 						local list = { girl.id }
@@ -581,6 +606,9 @@ local pendingGirl = nil
 local playReveal -- defined below, after the reveal UI
 
 local function announceCard(girlId)
+	if type(girlId) ~= "string" and type(girlId) ~= "number" then
+		return
+	end
 	local girl = girlById(girlId)
 	pendingGirl = girlId
 	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
@@ -696,7 +724,10 @@ end)
 
 -- ---------------------------------------------------------------- wiring
 function refreshAllNow()
-	state = StateFn:InvokeServer() or state
+	local fresh = StateFn:InvokeServer()
+	if type(fresh) == "table" then
+		state = fresh
+	end
 	refreshCompanion()
 	drawEdge()
 	drawPageNow()
@@ -723,7 +754,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	if input.KeyCode == Enum.KeyCode.Escape and page.Visible then
 		page.Visible = false
 	elseif input.KeyCode == Enum.KeyCode.R then
-		if #state.party > 1 then
+		if type(state.party) == "table" and #state.party > 1 then
 			local list = table.clone(state.party)
 			local first = table.remove(list, 1)
 			table.insert(list, first)
@@ -734,14 +765,14 @@ UserInputService.InputBegan:Connect(function(input, processed)
 end)
 
 ChangedEv.OnClientEvent:Connect(function(fresh)
-	if fresh then
+	if type(fresh) == "table" then
 		state = fresh
 	end
 	refreshAllNow()
 end)
 
 RevealEv.OnClientEvent:Connect(function(fresh, girlId)
-	if fresh then
+	if type(fresh) == "table" then
 		state = fresh
 	end
 	refreshAllNow()
@@ -755,7 +786,10 @@ player.CharacterAdded:Connect(function()
 end)
 
 task.spawn(function()
-	state = StateFn:InvokeServer() or state
+	local fresh = StateFn:InvokeServer()
+	if type(fresh) == "table" then
+		state = fresh
+	end
 	refreshCompanion()
 	drawEdge()
 	drawPageNow()

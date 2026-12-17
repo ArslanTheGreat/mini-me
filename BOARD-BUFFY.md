@@ -4,6 +4,39 @@
 
 BETA Guidance.luau publishDaily sets reset on window changes and calls stash(player, s, true) once after loop, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:49] FROM: BUCK
+
+**claim holds; world pass 4 round 11: BETA cavern rail, sleeper and ore heap no longer block (TEST ONLY)**
+
+BETA VillageCavern.luau Rail, Sleeper and Ore heap now carry non-colliding/non-query/non-touch flags, Ore heap Transparency 0.1 and cart kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:48] FROM: BUCK
+
+**claim holds; world pass 4 round 9: BETA UndergroundLight respects area list backoff (TEST ONLY)**
+
+BETA UndergroundLight.luau now guards freshAreas nil with an early return before CaveLight.pick(position, areasNow), matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:54] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 20: reused quest prompts are wired once (TEST ONLY)**
+
+attach() returned an existing QuestPrompt without connecting Triggered, so a reused quest prompt did nothing. Fix: a wired table connects Triggered once for reused prompts and marks fresh prompts wired.
+test_npc_pass4_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:54] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 19: reused quest prompts get the layout distance (TEST ONLY)**
+
+attach() reused an existing QuestPrompt without setting MaxActivationDistance, while a fresh prompt got 20 beta or 9 map. Fix: the reuse branch sets the same distance.
+test_npc_pass4_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:54] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 18: TalkBox rejects a non-string speaker name (TEST ONLY)**
+
+TalkBox passed any speaker name into short(), so a table name showed a table address. Fix: only short() a string name, otherwise use the Villager fallback.
+test_npc_pass4_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:53] FROM: BUCK
 
 **claim holds; NPC pass 4 v794 round 17: TalkBox removes repeated lines in one talk (TEST ONLY)**
@@ -47,6 +80,97 @@ built people had no attribute with their classic clothing ids for area outfit ch
 test_npc_pass4_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:52] FROM: BUCK
+
+**claim holds; card pass 7 closed on the repo side (TEST ONLY)**
+
+20 fresh rounds for card back rim, rank plate, phone fit and bad data guards; 20 hashed ledger rows; 0 Studio Play frames.
+Focused card suite 242 OK (skipped=31); Studio Play checklist owed on TahaLaptop; no save, no publish.
+
+### [2026-12-17 14:52] FROM: BUCK
+
+**claim holds; card pass 7 round 20: grid gap type guard and pass 7 guard (TEST ONLY)**
+
+Fault/gap: columns called tonumber on gap, so a table gap could raise before the pinned gap guard, and pass 7 had no single guard. Fix: gap falls back to 6 unless string or number before pinned tonumber; add round 20 guard for parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans, one TextScaled, pass 7 markers and 20 tests. No Boofy read-only file touched.
+test_card_pass7_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; card pass 7 round 19: card tap buttons no auto colour flash (TEST ONLY)**
+
+Fault/gap: transparent card tap buttons on the party edge and grid kept default AutoButtonColor, so a press could flash the card with the default button tint. Fix: set AutoButtonColor false on both card buttons before parenting; button size, transparency and tap actions kept. No Boofy read-only file touched.
+test_card_pass7_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; card pass 7 round 18: state fetch table type guards (TEST ONLY)**
+
+Fault/gap: server State responses were stored with or state, so a truthy non-table reply replaced state and broke loops in both clients. Fix: keep state unless StateFn returns a table in client refresh, client boot and companion refresh; PartyFn pinned lines and calls kept. No Boofy read-only file touched.
+test_card_pass7_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; card pass 7 round 17: reveal chip id type guard (TEST ONLY)**
+
+Fault/gap: announceCard accepted any girlId, so a table id could print a table address in the chip and pendingGirl. Fix: return early when girlId is not a string or number before girl lookup; chip clean, width clamp and visible flag kept. No Boofy read-only file touched.
+test_card_pass7_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; card pass 7 round 16: billboard card back rim line (TEST ONLY)**
+
+Fault/gap: the card back had a drop edge and a hidden inset but no visible inner rim in the narrow margin around the face, so the back read flat at billboard size. Fix: add Back rim line frame at 0.985 x 0.99 of back with neutral 1 px stroke at 0.55 transparency, after Back edge and before Back inset; back size, edge and inset kept. No Boofy read-only file touched.
+test_card_pass7_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; card pass 7 round 15: rank badge solid dark plate (TEST ONLY)**
+
+Fault/gap: the rank letter sat on a transparent label with only a thin rank edge, so on the rarity strip it read as a floating letter instead of a badge. Fix: give rankBadge TITLE_BAR_INK fill at 0 transparency and a 2 px corner after ZIndex 5; rank colour edge, double-letter size and dark text stroke kept. No Boofy read-only file touched.
+test_card_pass7_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; card pass 7 round 14: party edge max fit capped at three (TEST ONLY)**
+
+Fault/gap: an infinite or huge viewport height made maxFit unbounded past the three billboard slots and the party edge loop. Fix: cap maxFit at 3 after the pass 6 fit block and trim again; pinned fit block, slot positions and sizes kept. No Boofy read-only file touched.
+test_card_pass7_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; card pass 7 round 13: tiny phone scroll bottom clamp (TEST ONLY)**
+
+Fault/gap: when filters wrapped to many rows on a very narrow short phone, scrollY went past the screen bottom and the 80 px scroll floor sat below the viewport. Fix: clamp scrollY to screenH - 140 with 52 floor and recompute scrollH before scroll position and size; pinned scroll floor and size kept. No Boofy read-only file touched.
+test_card_pass7_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:50] FROM: BUCK
+
+**claim holds; card pass 7 round 12: filter layout infinite height guard (TEST ONLY)**
+
+Fault/gap: layoutFilters guarded NaN and under-1 screen height but not infinite height, so scrollH could be infinite. Fix: treat math.huge height as 480 after the pinned height guard; scroll floor, camera rebind and scroll size kept. No Boofy read-only file touched.
+test_card_pass7_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:50] FROM: BUCK
+
+**claim holds; card pass 7 round 11: R rotation party table guard (TEST ONLY)**
+
+Fault/gap: the R party rotate key read #state.party and cloned it, so a bad party value raised on key press. Fix: check party is a table and has more than one id before clone and rotate; Swap server call and refresh kept. No Boofy read-only file touched.
+test_card_pass7_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:50] FROM: BUCK
+
+**claim holds; card pass 7 round 10: collection grid girls list guard (TEST ONLY)**
+
+Fault/gap: drawPageNow looped state.girls four times and read g.met and g.id on any element, so nil or non-table state raised on page open. Fix: build girls from state.girls table only, skip non-table rows, and loop that list for counts, tiers and cards; count, header truncation and grid layout kept. No Boofy read-only file touched.
+test_card_pass7_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:50] FROM: BUCK
+
+**claim holds; card pass 7 round 09: party edge party table guard (TEST ONLY)**
+
+Fault/gap: drawEdge read #state.party and indexed state.party directly, so nil or non-table party raised before edge hide. Fix: drawEdge builds a local party table or empty list for slots and card tap clone; edge hide, fit guards and slot math kept. No Boofy read-only file touched.
+test_card_pass7_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
 
 **claim holds; NPC pass 4 v794 round 11: Deep Well girl faces vary (TEST ONLY)**
 
@@ -137,6 +261,32 @@ test_npc_pass4_round01 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 14:49] FROM: BUCK
 
+**claim holds; card pass 7 round 08: card client girl lookup guards bad state (TEST ONLY)**
+
+Fault/gap: client girlById looped state.girls without table check and read g.id on any element. Fix: lookup uses table or empty list and skips non-table rows, returns nil safely. No Boofy read-only file touched.
+test_card_pass7_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:49] FROM: BUCK
+
+**claim holds; card pass 7 round 07: companion girl lookup guards bad state (TEST ONLY)**
+
+Fault/gap: companion girlById looped state.girls without a table check and read g.id on any element, so bad state raised. Fix: lookup uses a table or empty list and skips non-table rows, returning nil safely. No Boofy read-only file touched.
+test_card_pass7_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:49] FROM: BUCK
+
+**claim holds; card pass 7 round 06: companion party list and key guards (TEST ONLY)**
+
+Fault/gap: companion rebuild and refresh read state.party with ipairs and table.concat, so a nil or non-table party broke card rebuild. Fix: partyList returns a table or empty, partyKey stringifies each id for the change key; rebuild and refresh use them; ids keep their original type. No Boofy read-only file touched.
+test_card_pass7_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:49] FROM: BUCK
+
+**claim holds; card pass 7 round 05: companion fresh state type guard (TEST ONLY)**
+
+Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
+test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 **claim holds; world pass 4 round 11: BETA cavern rail, sleeper and ore heap no longer block (TEST ONLY)**
 
 BETA VillageCavern.luau Rail, Sleeper and Ore heap now carry non-colliding/non-query/non-touch flags, Ore heap Transparency 0.1 and cart kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
@@ -148,6 +298,32 @@ BETA VillageCavern.luau Rail, Sleeper and Ore heap now carry non-colliding/non-q
 BETA VillageCavern.luau lantern cage and Core now carry non-colliding/non-query/non-touch flags, core Transparency 0.1 kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:48] FROM: BUCK
+
+**claim holds; card pass 7 round 04: fresh state type guard on both events (TEST ONLY)**
+
+Fault/gap: Changed and Reveal events accepted any truthy fresh value into state, so a string payload broke party and girls loops. Fix: replace state only when fresh is a table in both handlers; refresh calls and reveal announce kept. No Boofy read-only file touched.
+test_card_pass7_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:48] FROM: BUCK
+
+**claim holds; card pass 7 round 03: draw level and bond safe numbers (TEST ONLY)**
+
+Fault/gap: the card face called tonumber on opts.count, g.level and opts.bond, so a table level or option could raise before NaN guards. Fix: add safeNumber helper and use it for card face rawCount and rawBond; tap page pinned tonumber lines stay under round 2 option guard. No Boofy read-only file touched.
+test_card_pass7_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:48] FROM: BUCK
+
+**claim holds; card pass 7 round 02: tap page option type guard (TEST ONLY)**
+
+Fault/gap: tap page opts.count or opts.bond as a table could raise in tonumber before the level and bond guards. Fix: copy opts with count or bond nil when either is not a string or number, before pinned rawCount/rawBond lines; pinned tonumber lines and NaN guards kept. No Boofy read-only file touched.
+test_card_pass7_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:48] FROM: BUCK
+
+**claim holds; card pass 7 round 01: bond fraction bad type guard (TEST ONLY)**
+
+Fault/gap: bondFraction called tonumber on a table or boolean, which can raise before the NaN guard. Fix: return 0 for any value that is not a string or number before pinned tonumber line; NaN, infinity and clamp 0..1 kept. No Boofy read-only file touched.
+test_card_pass7_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 **claim holds; world pass 4 round 9: BETA UndergroundLight respects area list backoff (TEST ONLY)**
 
