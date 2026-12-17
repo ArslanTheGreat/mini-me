@@ -45,3 +45,10 @@
 - Fix: Add AIR_STRAFE_LEAN 0.02 and add strafe * air * airStrafeLean * carryWeight to side after the air cut so air steering keeps a small lean.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round06.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 07: Backpedal stop settle
+
+- Fault: Stopping a backpedal ended the pull with no settle beat.
+- Fix: Add BACK_SETTLE 0.016 and BACK_SETTLE_BLEND 0.10, detect the backpedal dropping below 0.05 from above 0.15 into decaying st.backSettle, add the settle push to back, expose backSettle in the pose and HG_PickCarryBackSettle, and reset the field in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round07.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
