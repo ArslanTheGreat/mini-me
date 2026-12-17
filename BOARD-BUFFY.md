@@ -1,5 +1,12 @@
 ### [2026-12-17 02:01] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 17: PickaxeClient clears equippedChar when the pickaxe leaves the character (TEST ONLY)**
+
+When the pickaxe was removed from the character, the watcher detached swing and carry but kept equippedChar[tool] pointing at the old character, so a later Unequipped could detach against a stale body.
+The character ChildRemoved watcher now clears equippedChar[child] before it detaches swing and carry. Focused pass 13 round 17 test passes; all 460 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 16: PickaxeSwing.attach requires the pickaxe to be equipped in the character (TEST ONLY)**
 
 PickaxeSwing.attach accepted a pickaxe Tool sitting in the Backpack or elsewhere, so it anchored the shoulder grip from an unequipped tool.

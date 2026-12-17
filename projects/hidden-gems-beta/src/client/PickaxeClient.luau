@@ -271,6 +271,8 @@ local function watch(char)
 		if child:IsA("Tool") then
 			-- Pass 4 round 19: a removed pickaxe releases its swing pose before the refresh.
 			if child:GetAttribute("ToolId") == "pickaxe" then
+				-- Pass 13 round 17: drop the old character link when the pickaxe leaves the body.
+				equippedChar[child] = nil
 				PickaxeSwing.detach(child, char)
 				PickaxeCarry.detach(child, char)
 			end

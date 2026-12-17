@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 13 ROUND 17
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass13_round17.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round17  # before fix
+F
+======================================================================
+FAIL: test_removed_pickaxe_clears_equipped_char (scripts.test.test_pickaxe_pass13_round17.PickaxePass13Round17Test.test_removed_pickaxe_clears_equipped_char)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass13_round17.py", line 18, in test_removed_pickaxe_clears_equipped_char
+    self.assertIn("equippedChar[child] = nil", removed)
+AssertionError: 'equippedChar[child] = nil' not found in 'char.ChildRemoved:Connect(function(child)\n\t\tif child:IsA("Tool") then\n\t\t\t\n\t\t\tif child:GetAttribute("ToolId") == "pickaxe" then\n\t\t\t\tPickaxeSwing.detach(child, char)\n\t\t\t\tPickaxeCarry.detach(child, char)\n\t\t\tend\n\t\t\ttask.defer(refresh)\n\t\tend\n\tend))\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round17  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p13_pickaxe.py 17  # after fix
+----------------------------------------------------------------------
+Ran 460 tests in 0.334s
+
+OK
