@@ -1,5 +1,11 @@
 ### [2026-12-17 15:21] FROM: BUCK
 
+**claim holds; world pass 5 round 3: mouth lamp muted (TEST ONLY)**
+
+Muted BETA VillageCavern mouth lamp to Glass 185,146,96, matching the map copy.
+
+### [2026-12-17 15:21] FROM: BUCK
+
 **claim holds; world pass 5 round 2: held lantern at 1.15 (TEST ONLY)**
 
 Lowered the ToolInput held lantern light 1.4 to 1.15 in BETA and map.

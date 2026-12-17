@@ -988,11 +988,11 @@ function Cavern.start()
 	part(mouthModel, "Landing", Vector3.new(12, 0.8, 11), CFrame.new(Cavern.ENTRY.X, mouthY - 0.4, Cavern.ENTRY.Z + 3.5), STONE, Enum.Material.Cobblestone)
 	-- Above the walk, under the chipped lintel: at y 5.90..7.30 it stood at head height over the mouth floor
 	-- and a walk north stopped on it at z 872.77 (measured pass 132). Now 10.50..11.90, 7.50 of headroom.
-	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, mouthY + 8.2, Cavern.ENTRY.Z + 3.5), Color3.fromRGB(255, 200, 140), Enum.Material.Neon)
+	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, mouthY + 8.2, Cavern.ENTRY.Z + 3.5), Color3.fromRGB(185, 146, 96), Enum.Material.Glass)
 	local ml = Instance.new("PointLight")
 	ml.Range = 28
 	ml.Brightness = 1.1
-	ml.Color = Color3.fromRGB(255, 198, 140)
+	ml.Color = Color3.fromRGB(185, 146, 96)
 	ml.Shadows = false
 	ml.Parent = mouthLamp
 	walkway(holder, Cavern.ENTRY.X, Cavern.ENTRY.Z - 12, Cavern.ENTRY.Z - 1, mouthY, 10)

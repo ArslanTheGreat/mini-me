@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "World audit pass 5: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 5 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15. R2: Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard."
+      "detail": "Master's 2026-12-17 world pass 5 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15. R2: Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard. R3: Fault: BETA mouth lamp was Neon and warm bright. Fix: BETA matches map Glass 185,146,96 part and light."
     },
     {
       "title": "World audit pass 4: 20 fresh walk-around rounds for HUD, readouts, lights, clipping and doors (TEST ONLY)",
@@ -1246,7 +1246,8 @@
     "World pass 4 round 20 (TEST ONLY): BETA/map VillageCavern crestLight Brightness 1.15, Range 28/colour/shadows kept, pinned glow tiers untouched; 2 tests failed first (1 failure) then OK.",
     "World pass 4 close-out (TEST ONLY): 20 of 20 rounds fixed with proof and ledger rows, R1 07afbcea through R20 cd44905b; full suite on merged c885a8d9 4326 tests in 63.974s with errors=3 (outside-lane test_map_pass3_round5 GirlCardsClient) and 1838 skipped; stale DeepWellClient map pin updated and passes; 0 Studio Play frames.",
     "pass5 round 1 focused test test_world_pass5_round1.py OK; both RusticLook copies set 1.15",
-    "pass5 round 2 focused test test_world_pass5_round2.py OK; both ToolInput copies set lantern 1.15"
+    "pass5 round 2 focused test test_world_pass5_round2.py OK; both ToolInput copies set lantern 1.15",
+    "pass5 round 3 focused test test_world_pass5_round3.py OK; BETA and map mouth lamp Glass 185,146,96"
   ],
   "not_proven": [
     "NPC audit pass 2 (TEST ONLY, no Studio Play): rounds 01 to 20 are fixed with tests only; real Studio Play frames on TahaLaptop are owed for varied R6 heights/outfits and faces, Y-yaw idle head look, X-pitch walk, walker player pause, safe stuck recovery, de-bunched town and Deep Well girl spacing, R6 clearance and path sampling, non-colliding standers, talk prompts (E talk, G quest), one prompt per model, fresh lines, per-model memory, VILLAGER name fallback, word-safe line trim, hidden girls away from portal, walker_two spawn clearance, no Right Shoulder.Transform and zero Output errors; checklist in docs/NPC-AUDIT-PASS2.md. SAVE-LOCK.md read only; Studio not driven by this lane.",
@@ -3165,7 +3166,8 @@
     "Crest light brightness is source-tested only; check on TahaLaptop that the cavern mouth still reads clearly without a wide glare at night.",
     "World pass 4 is source-tested only with 0 Studio Play frames; TahaLaptop Play checklist covers top/DeepWell doors and screens, FallRig/FallSave/FallControl, UndergroundLight/Guidance, cavern clipping/arena, and lowered lights.",
     "Studio Play glare check owed on TahaLaptop; no Play frames",
-    "Studio Play held-lantern glare check owed on TahaLaptop; 0 Play frames"
+    "Studio Play held-lantern glare check owed on TahaLaptop; 0 Play frames",
+    "Studio Play mouth-lamp glare check owed on TahaLaptop; 0 Play frames"
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
   "content_hash": "44bcb212df3243af3b8d645adac446cc4ece6c84e0d4cf21b28dfc24a07f4cfd",
@@ -3295,6 +3297,7 @@
     "World pass 4 round 20 (TEST ONLY): VillageCavern crest light lowered 1.2 to 1.15 in both copies; 2 tests failed first then OK; 0 Studio Play frames.",
     "World pass 4 close-out (TEST ONLY): 20 rounds fixed and pushed, full suite 4321 tests with 3 outside-lane card-page errors, Studio Play checklist owed on TahaLaptop, 0 Play frames.",
     "RusticLook post lights no longer glare at 1.25",
-    "Held lantern light lowered to 1.15 in both copies"
+    "Held lantern light lowered to 1.15 in both copies",
+    "VillageCavern mouth lamp no longer bright Neon in BETA"
   ]
 }

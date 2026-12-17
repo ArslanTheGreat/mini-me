@@ -23,4 +23,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round2.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - BETA mouth lamp muted Glass
+
+- **Fault / gap:** BETA VillageCavern still built the mouth lamp as Neon 255,200,140 with light 255,198,140; the map copy had already muted it to Glass 185,146,96.
+- **Fix:** Matched BETA mouth lamp to the map: Glass part and PointLight colour 185,146,96, keeping Brightness 1.1.
+- **Test:** `scripts/test/test_world_pass5_round3.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:21 Central - world audit pass 5 round 3 (TEST ONLY)
+
+- Fault: BETA mouth lamp was Neon and warm bright. Fix: BETA matches map Glass 185,146,96 part and light.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:21 Central - world audit pass 5 round 2 (TEST ONLY)
 
 - Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard.
