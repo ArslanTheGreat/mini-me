@@ -122,3 +122,10 @@
 - Fix: Add PickaxeJuice.hitStreakTail(streak) clamped to 0..0.24 and 0.85..1.0 and scale tailAlpha by it in PickaxeJuiceClient, keeping the pass 2 round 12 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round17.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 18: Unequip hit cleanup
+
+- Fault: Unequipping mid-hit left the impact frame, bar, tint, slash cursor and hit-window stamps live.
+- Fix: Reset impactToken, nextSlash, impactTimes, hitHeat, hitStreak and lastHitClock in releaseTool, hide the impact frame and bar, and disable the impact tint; keep the pass 3 round 17 and pass 4 round 15 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round18.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

@@ -1275,6 +1275,17 @@ end
 
 local function releaseTool()
 	state.shakeToken += 1
+	state.impactToken += 1
+	state.nextSlash = 0
+	table.clear(impactTimes)
+	state.hitHeat = 0
+	state.hitStreak = 0
+	state.lastHitClock = nil
+	impactFrame.Visible = false
+	impactFrame.BackgroundTransparency = 1
+	impactBar.Visible = false
+	impactBar.BackgroundTransparency = 1
+	impactTint.Enabled = false
 	state.tool = nil
 end
 
