@@ -1,3 +1,10 @@
+### [2026-12-17 05:55] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 18: MoveFeel, StancePoseRunner and FootDust reject NaN, dead, seated and ragdolled bodies (TEST ONLY)**
+
+MoveFeel forgets the arm overlay, StancePoseRunner restores and publishes stand, and FootDust resets clock/phase/air and stops step sounds for NaN/non-number Health, Sit and PlatformStand; FootDust sanitizes NaN or negative dt on the updateChunks line.
+Pinned Health <= 0 literals kept, FootDust config untouched; focused round 18 test passes; baseline OK; TEST ONLY.
+
 ### [2026-12-17 05:54] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 17: SprintWind publishes stale clear and stops dead/ragdolled wind (TEST ONLY)**

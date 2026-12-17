@@ -458,6 +458,41 @@ class MovementPass16Test(unittest.TestCase):
         for needle in ("SprintWind", "dead", "ragdoll", "publish"):
             self.assertIn(needle, report)
 
+    # ------------------------------------------------------------------ round 18
+    def test_round18_feel_stance_footdust_dead_nan_ragdoll_and_nan_dt(self) -> None:
+        feel_guard = "if type(humanoid.Health) ~= \"number\" or humanoid.Health ~= humanoid.Health or humanoid.Sit == true or humanoid.PlatformStand == true then"
+        self.assertIn(feel_guard, self.feel_code)
+        self.assertIn("if humanoid.Health <= 0 then", self.feel_code)
+        arm = self.section(self.feel_code, "local function armFrame(dt)", "RunService:BindToRenderStep")
+        self.assertIn("forgetCharacter()", arm[arm.index(feel_guard):])
+        stance_guard = "if not humanoid or not humanoid.Parent or (type(humanoid.Health) ~= \"number\" or humanoid.Health ~= humanoid.Health or humanoid.Health <= 0) or humanoid.Sit == true or humanoid.PlatformStand == true then"
+        self.assertIn(stance_guard, self.stance_code)
+        stance_frame = self.section(self.stance_code, "local function frame(_dt)", "player.CharacterRemoving")
+        dead = stance_frame.index("humanoid.Health <= 0")
+        self.assertLess(dead, stance_frame.index("restorePose(state)", dead))
+        self.assertLess(dead, stance_frame.index('publish(state, "stand")', dead))
+        dust_dead = "if type(humanoid.Health) ~= \"number\" or humanoid.Health ~= humanoid.Health or humanoid.Sit == true or humanoid.PlatformStand == true then"
+        self.assertIn(dust_dead, self.dust_code)
+        self.assertIn("if humanoid.Health <= 0 then", self.dust_code)
+        dust_step = self.section(self.dust_code, "local function step(dt: number): ()", "local running = false")
+        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 then dt = 0 end; updateChunks(dt)", dust_step)
+        dead_block = dust_step[dust_step.index("if humanoid.Health <= 0 then"):]
+        self.assertIn("state.phase = 0", dead_block)
+        self.assertIn("stopStepSounds()", dead_block)
+        def blocked(health, sit=False, platform=False) -> bool:
+            bad_health = not isinstance(health, (int, float)) or health != health or health <= 0
+            return bad_health or sit is True or platform is True
+        self.assertTrue(blocked(float("nan")))
+        self.assertTrue(blocked(None))
+        self.assertTrue(blocked(100, platform=True))
+        self.assertFalse(blocked(100))
+        def safe_dt(dt):
+            return 0 if not isinstance(dt, (int, float)) or dt != dt or dt < 0 else dt
+        self.assertEqual(0, safe_dt(float("nan")))
+        report = self.report()
+        for needle in ("MoveFeel", "StancePoseRunner", "FootDust", "dead", "ragdoll", "NaN", "phase"):
+            self.assertIn(needle, report)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -145,6 +145,10 @@ local function armFrame(dt)
 		forgetCharacter()
 		return
 	end
+	if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or humanoid.Sit == true or humanoid.PlatformStand == true then
+		forgetCharacter()
+		return
+	end
 	if armState.character ~= character then
 		forgetCharacter()
 		local left, right = r6Shoulders(character)

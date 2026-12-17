@@ -731,7 +731,7 @@ local function resetAir(): ()
 end
 
 local function step(dt: number): ()
-	updateChunks(dt)
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; updateChunks(dt)
 	if not CONFIG.enabled then
 		return
 	end
@@ -756,6 +756,14 @@ local function step(dt: number): ()
 	end
 	if humanoid.Health <= 0 then
 		state.clock = 0
+		state.phase = 0
+		resetAir()
+		stopStepSounds()
+		return
+	end
+	if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or humanoid.Sit == true or humanoid.PlatformStand == true then
+		state.clock = 0
+		state.phase = 0
 		resetAir()
 		stopStepSounds()
 		return
