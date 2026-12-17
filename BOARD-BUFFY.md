@@ -1,5 +1,12 @@
 ### [2026-12-17 00:13] FROM: BUCK
 
+**claim holds; pickaxe audit pass 2 round 1 record: proof ledger row and count mirror 1979**
+
+Added the pickaxe clip 8860 round 2 proof ledger row for b6939802 with TEST ONLY proof; pass 331 stays TEST ONLY with R6-ACCEPTANCE rows 7 and 10 OPEN.
+Synced README and progress feed to 1979 tests; full suite ran 1979 tests with 3 failures (2 count mirror fixed here, 1 BOARD-BOOFY silent) and 198 skips.
+
+### [2026-12-17 00:13] FROM: BUCK
+
 **claim holds; pickaxe audit pass 2 round 1: clip 8860 pose re-check (TEST ONLY)**
 
 PickaxeClip R6 shoulder pitch +60/-30/-30 and contact roll -40 verified; locked grip, timing and hit unchanged from db177a50.
