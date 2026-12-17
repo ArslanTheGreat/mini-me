@@ -1,5 +1,12 @@
 ### [2026-12-17 02:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 07: PickaxeSwing cancels a swing when the pickaxe is unequipped or disabled (TEST ONLY)**
+
+PreSimulation never rechecked toolOf, so unequipping or disabling the pickaxe mid-swing still finished the pose and fired the contact.
+PreSimulation now releases the swing and clears active state when toolOf returns nil, before the swing clock advances. Focused pass 14 round 07 test passes; all 470 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 06: PickaxeSwing releases a swing when Health stops being a number (TEST ONLY)**
 
 The PreSimulation loop only checked numeric Health, so a mid-swing Health type change kept the pose and let the contact blow fire.

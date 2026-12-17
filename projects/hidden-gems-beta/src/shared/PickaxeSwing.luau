@@ -451,6 +451,12 @@ RunService.PreSimulation:Connect(function(dt)
 			active[character] = nil
 			continue
 		end
+		-- Pass 14 round 7: a pickaxe unequipped or disabled mid-swing cancels the swing at once.
+		if not toolOf(character) then
+			PickaxeSwing.release(character)
+			active[character] = nil
+			continue
+		end
 		-- Pass 8 round 5: a NaN or negative dt must not poison the swing clock.
 		local step = tonumber(dt)
 		if not step or step ~= step or step < 0 then

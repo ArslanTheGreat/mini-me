@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 14 ROUND 07
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass14_round07.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round07  # before fix
+F
+======================================================================
+FAIL: test_presim_cancels_without_usable_tool (scripts.test.test_pickaxe_pass14_round07.PickaxePass14Round07Test.test_presim_cancels_without_usable_tool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass14_round07.py", line 18, in test_presim_cancels_without_usable_tool
+    self.assertIn(guard, loop)
+AssertionError: 'if not toolOf(character) then' not found in 'RunService.PreSimulation:Connect(function(dt)\n\tfor character, state in pairs(active) do\n\t\tif not character.Parent then\n\t\t\tPickaxeSwing.release(character)\n\t\t\tactive[character] = nil\n\t\t\tanchors[character] = nil\n\t\t\tcontinue\n\t\tend\n\t\t\n\t\t\n\t\tlocal hum = character:FindFirstChildOfClass("Humanoid")\n\t\tif not hum then\n\t\t\tPickaxeSwing.release(character)\n\t\t\tactive[character] = nil\n\t\t\tcontinue\n\t\tend\n\t\t\n\t\tif hum and type(hum.Health) ~= "number" then\n\t\t\tPickaxeSwing.release(character)\n\t\t\tactive[character] = nil\n\t\t\tcontinue\n\t\tend\n\t\tif hum and type(hum.Health) == "number" and hum.Health <= 0 then\n\t\t\tPickaxeSwing.release(character)\n\t\t\tactive[character] = nil\n\t\t\tcontinue\n\t\tend\n\t\t\n\t\tif hum and type(hum.Health) == "number" and not (hum.Health > 0) then\n\t\t\tPickaxeSwing.release(character)\n\t\t\tactive[character] = nil\n\t\t\tcontinue\n\t\tend\n\t\t\n\t\tif hum.Sit == true or hum.PlatformStand == true then\n\t\t\tPickaxeSwing.release(character)\n\t\t\tactive[character] = nil\n\t\t\tcontinue\n\t\tend\n\t\t\n\t\tlocal step = tonumber(dt)\n\t\tif not step or step ~= step or step < 0 then\n\t\t\tstep = 0\n\t\tend\n\t\t\n\t\tif step == math.huge then\n\t\t\tstep = 0\n\t\tend\n\t\tstate.elapsed += step\n\t\tlocal hold = holdTime(character)\n\t\tif hold and state.elapsed > hold then\n\t\t\tstate.elapsed = hold\n\t\tend\n\t\t\n\t\tlocal contactAt = state.contactTime or PickaxeClip.CONTACT_TIME\n\t\tif not state.fired and state.elapsed >= contactAt - PickaxeSwing.CLOCK_EPS\n\t\t\tand state.elapsed - contactAt > 1 / PickaxeClip.FPS then\n\t\t\tstate.elapsed = contactAt\n\t\tend\n\t\tlocal pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)\n\t\tstate.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))\n\t\tstate.rootPose = CFrame.Angles(math.rad(pose.rootPitch), math.rad(pose.twist or 0), 0)\n\t\tcharacter:SetAttribute("HG_SwingFrameNow", pose.frame)\n\t\tcharacter:SetAttribute("HG_SwingPitch", pose.pitch)\n\t\tcharacter:SetAttribute("HG_SwingRoll", pose.roll)\n\t\tcharacter:SetAttribute("HG_SwingRootPitch", pose.rootPitch)\n\t\tcharacter:SetAttribute("HG_SwingRootTwist", pose.twist or 0)\n\t\tcharacter:SetAttribute("HG_SwingElbow", pose.elbow or 0)\n\t\tcharacter:SetAttribute("HG_SwingWrist", pose.wrist or 0)\n\t\tif state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) - PickaxeSwing.CLOCK_EPS and not state.fired then\n\t\t\tfireImpact(character, state)\n\t\t\tstate.measureContact = true\n\t\tend\n\t\tif state.elapsed >= PickaxeClip.LENGTH - PickaxeSwing.CLOCK_EPS then\n\t\t\tcharacter:SetAttribute("HG_SwingDone", state.fired)\n\t\t\tPickaxeSwing.release(character)\n\t\tend\n\tend\nend)\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round07  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 captures/p14_pickaxe.py 7  # after fix
+----------------------------------------------------------------------
+Ran 470 tests in 0.777s
+
+OK
