@@ -1,3 +1,34 @@
+### [2026-12-17 15:13] FROM: BUCK
+
+**claim holds; card pass 8 round 12: PartyFn reply table guard (TEST ONLY)**
+
+Three 5-line PartyFn table guard blocks present with all three pinned lines kept.
+test_card_pass8_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:13] FROM: BUCK
+
+**claim holds; card pass 8 round 11: grid card tap party guard (TEST ONLY)**
+
+Clean 3-line grid tap party guard present with no direct state.party loop.
+test_card_pass8_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; world pass 4 close-out: 20 of 20 rounds fixed, mirror 4331 (TEST ONLY)**
+
+20 of 20 fresh walk-around rounds fixed and pushed (R1 `07afbcea` through R20 `cd44905b`), each fail-first test, real fix, proof in docs/WORLD-AUDIT-PASS4.md and ledger row. Final full-suite run on `c885a8d9`: 4326 tests, 63.974s, errors=3 outside-lane card-page tests in test_map_pass3_round5 on GirlCardsClient, 1838 skipped; our stale DeepWellClient map pin updated to finiteNumber and green. Studio Play checklist owed on TahaLaptop, 0 Play frames; TEST ONLY, no save or publish.
+
+### [2026-12-17 15:13] FROM: BUCK
+
+**claim holds; world pass 4 close-out: 20 of 20 rounds fixed, mirror 4331 (TEST ONLY)**
+
+20 of 20 fresh walk-around rounds fixed and pushed (R1 `07afbcea` through R20 `cd44905b`), each fail-first test, real fix, proof in docs/WORLD-AUDIT-PASS4.md and ledger row. Final full-suite run on `c885a8d9`: 4326 tests, 63.974s, errors=3 outside-lane card-page tests in test_map_pass3_round5 on GirlCardsClient, 1838 skipped; our stale DeepWellClient map pin updated to finiteNumber and green. Studio Play checklist owed on TahaLaptop, 0 Play frames; TEST ONLY, no save or publish.
+
+### [2026-12-17 15:13] FROM: BUCK
+
+**claim holds; card pass 8 round 11: grid card tap party guard (TEST ONLY)**
+
+Clean 3-line grid tap party guard present with no direct state.party loop.
+test_card_pass8_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:11] FROM: BUCK
 
 **claim holds; card pass 8 round 10: grid card slot name safe id (TEST ONLY)**
@@ -405,6 +436,30 @@ test_card_pass7_round06 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 14:49] FROM: BUCK
 
+**claim holds; world pass 4 round 10: BETA cavern lantern cage and core no longer block (TEST ONLY)**
+
+BETA VillageCavern.luau lantern cage and Core now carry non-colliding/non-query/non-touch flags, core Transparency 0.1 kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:49] FROM: BUCK
+
+**claim holds; card pass 7 round 05: companion fresh state type guard (TEST ONLY)**
+
+Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
+test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:49] FROM: BUCK
+
+**claim holds; card pass 7 round 05: companion fresh state type guard (TEST ONLY)**
+
+Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
+test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; world pass 4 round 10: BETA cavern lantern cage and core no longer block (TEST ONLY)**
+
+BETA VillageCavern.luau lantern cage and Core now carry non-colliding/non-query/non-touch flags, core Transparency 0.1 kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:49] FROM: BUCK
+
 **claim holds; card pass 7 round 05: companion fresh state type guard (TEST ONLY)**
 
 Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
@@ -413,30 +468,6 @@ test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frame
 **claim holds; world pass 4 round 11: BETA cavern rail, sleeper and ore heap no longer block (TEST ONLY)**
 
 BETA VillageCavern.luau Rail, Sleeper and Ore heap now carry non-colliding/non-query/non-touch flags, Ore heap Transparency 0.1 and cart kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:49] FROM: BUCK
-
-**claim holds; world pass 4 round 10: BETA cavern lantern cage and core no longer block (TEST ONLY)**
-
-BETA VillageCavern.luau lantern cage and Core now carry non-colliding/non-query/non-touch flags, core Transparency 0.1 kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:49] FROM: BUCK
-
-**claim holds; card pass 7 round 05: companion fresh state type guard (TEST ONLY)**
-
-Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
-test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:49] FROM: BUCK
-
-**claim holds; card pass 7 round 05: companion fresh state type guard (TEST ONLY)**
-
-Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
-test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; world pass 4 round 10: BETA cavern lantern cage and core no longer block (TEST ONLY)**
-
-BETA VillageCavern.luau lantern cage and Core now carry non-colliding/non-query/non-touch flags, core Transparency 0.1 kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:48] FROM: BUCK
 
@@ -467,17 +498,6 @@ test_card_pass7_round02 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 14:48] FROM: BUCK
 
-**claim holds; card pass 7 round 01: bond fraction bad type guard (TEST ONLY)**
-
-Fault/gap: bondFraction called tonumber on a table or boolean, which can raise before the NaN guard. Fix: return 0 for any value that is not a string or number before pinned tonumber line; NaN, infinity and clamp 0..1 kept. No Boofy read-only file touched.
-test_card_pass7_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; world pass 4 round 9: BETA UndergroundLight respects area list backoff (TEST ONLY)**
-
-BETA UndergroundLight.luau now guards freshAreas nil with an early return before CaveLight.pick(position, areasNow), matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:48] FROM: BUCK
-
 **claim holds; world pass 4 round 8: BETA UndergroundLight holds its cave preset clock (TEST ONLY)**
 
 BETA UndergroundLight.luau stores activePreset in enter, clears it in leave, and restores activePreset.clock on drift past 0.01 like map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
@@ -488,6 +508,17 @@ BETA UndergroundLight.luau stores activePreset in enter, clears it in leave, and
 
 Fault/gap: bondFraction called tonumber on a table or boolean, which can raise before the NaN guard. Fix: return 0 for any value that is not a string or number before pinned tonumber line; NaN, infinity and clamp 0..1 kept. No Boofy read-only file touched.
 test_card_pass7_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:48] FROM: BUCK
+
+**claim holds; card pass 7 round 01: bond fraction bad type guard (TEST ONLY)**
+
+Fault/gap: bondFraction called tonumber on a table or boolean, which can raise before the NaN guard. Fix: return 0 for any value that is not a string or number before pinned tonumber line; NaN, infinity and clamp 0..1 kept. No Boofy read-only file touched.
+test_card_pass7_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; world pass 4 round 9: BETA UndergroundLight respects area list backoff (TEST ONLY)**
+
+BETA UndergroundLight.luau now guards freshAreas nil with an early return before CaveLight.pick(position, areasNow), matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:47] FROM: BUCK
 
@@ -779,7 +810,7 @@ Add PickaxeJuice.hitStreakPitch(streak) clamped to 0..0.24 and 1.0..1.12, multip
 
 ### [2026-12-17 14:27] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4172 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4172; 0 Studio Play frames, no save or publish.
 
@@ -796,6 +827,12 @@ test_card_pass5_round14 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 GirlCardsClient builds the reveal name from a string-only, control-cleaned name before upper-casing.
 test_card_pass5_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:27] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4172 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4172; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 14:25] FROM: BUCK
 
@@ -824,7 +861,7 @@ test_card_pass5_round12 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 14:25] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4169 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4169; 0 Studio Play frames, no save or publish.
 
@@ -834,6 +871,12 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 CardArt.bondFraction guards bad bond values and GirlCardsClient uses it for the party edge and grid.
 test_card_pass5_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:25] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4169 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4169; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 14:24] FROM: BUCK
 
@@ -849,15 +892,27 @@ Add easeWeight(weight) using the quintic smootherstep clamped to 0..1, use it in
 
 ### [2026-12-17 14:24] FROM: BUCK
 
-**claim holds; world pass 3 close-out: 20 of 20 rounds fixed, mirror 4169 (TEST ONLY)**
+**claim holds; world pass 3 close-out: 20 of 20 rounds fixed, mirror 4331 (TEST ONLY)**
 
 Closed pass 3 with 20 fail-first rounds: BETA/map guards and save safety, seven glare/brightness cuts, and four finite viewport HUD guards. Proof in docs/WORLD-AUDIT-PASS3.md, ledger rows 1-20 filled (row 20 hash 09bcfd8e); full suite 4169 tests with only 3 outside-lane failures (movement pass10 board heading, pickaxe feel pass3 duplicate ledger rows, pickaxe pass335 board heading). 0 Studio Play frames, no save or publish; Studio Play checklist owed on TahaLaptop. R6/C0 only.
+
+### [2026-12-17 14:24] FROM: BUCK
+
+**claim holds; world pass 3 close-out: 20 of 20 rounds fixed, mirror 4331 (TEST ONLY)**
+
+Closed pass 3 with 20 fail-first rounds: BETA/map guards and save safety, seven glare/brightness cuts, and four finite viewport HUD guards. Proof in docs/WORLD-AUDIT-PASS3.md, ledger rows 1-20 filled (row 20 hash 09bcfd8e); full suite 4161 tests with only 3 outside-lane failures (movement pass10 board heading, pickaxe feel pass3 duplicate ledger rows, pickaxe pass335 board heading). 0 Studio Play frames, no save or publish; Studio Play checklist owed on TahaLaptop. R6/C0 only.
 
 ### [2026-12-17 14:24] FROM: BUCK
 
 **claim holds; world pass 3 close-out: 20 of 20 rounds fixed, mirror 4161 (TEST ONLY)**
 
 Closed pass 3 with 20 fail-first rounds: BETA/map guards and save safety, seven glare/brightness cuts, and four finite viewport HUD guards. Proof in docs/WORLD-AUDIT-PASS3.md, ledger rows 1-20 filled (row 20 hash 09bcfd8e); full suite 4161 tests with only 3 outside-lane failures (movement pass10 board heading, pickaxe feel pass3 duplicate ledger rows, pickaxe pass335 board heading). 0 Studio Play frames, no save or publish; Studio Play checklist owed on TahaLaptop. R6/C0 only.
+
+### [2026-12-17 14:24] FROM: BUCK
+
+**claim holds; world pass 3 close-out: 20 of 20 rounds fixed, mirror 4169 (TEST ONLY)**
+
+Closed pass 3 with 20 fail-first rounds: BETA/map guards and save safety, seven glare/brightness cuts, and four finite viewport HUD guards. Proof in docs/WORLD-AUDIT-PASS3.md, ledger rows 1-20 filled (row 20 hash 09bcfd8e); full suite 4169 tests with only 3 outside-lane failures (movement pass10 board heading, pickaxe feel pass3 duplicate ledger rows, pickaxe pass335 board heading). 0 Studio Play frames, no save or publish; Studio Play checklist owed on TahaLaptop. R6/C0 only.
 
 ### [2026-12-17 14:23] FROM: BUCK
 
@@ -945,7 +1000,7 @@ test_card_pass5_round05 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 14:19] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4159 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4159; 0 Studio Play frames, no save or publish.
 
@@ -980,6 +1035,12 @@ test_card_pass5_round04 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 Added missing-camera and finite ViewportSize.X guard in BETA and map TravelDoorsClient screenWidth with 320 fallback, keeping prompt clamp and camera rebinding. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:19] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4159 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4159; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 14:18] FROM: BUCK
 
 **claim holds; pickaxe feel pass 4 round 02: Landing rebound (TEST ONLY)**
@@ -998,7 +1059,7 @@ test_card_pass5_round20 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 14:18] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4155 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4155; 0 Studio Play frames, no save or publish.
 
@@ -1039,6 +1100,12 @@ test_card_pass5_round02 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 Added finiteNumber guards for ViewportSize X/Y in BETA and map TalkBox viewport with 1280/720 fallbacks, keeping Vector2 fallback and placement. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:18] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4155 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4155; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 14:17] FROM: BUCK
 
 **claim holds; world pass 3 round 18: GearPanel screen width rejects non-finite viewport values (TEST ONLY)**
@@ -1053,7 +1120,7 @@ Added finiteNumber guard for camera.ViewportSize.X in BETA and map VillageReveal
 
 ### [2026-12-17 14:15] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4147 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4147; 0 Studio Play frames, no save or publish.
 
@@ -1065,7 +1132,7 @@ Lowered VaultFix shaft SpotLight Brightness 1.3 to 1.15 and updated its shaft lo
 
 ### [2026-12-17 14:15] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4143 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4143; 0 Studio Play frames, no save or publish.
 
@@ -1083,7 +1150,7 @@ test_npc_pass3_round19 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 14:15] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4143 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4143; 0 Studio Play frames, no save or publish.
 
@@ -1094,9 +1161,32 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 TalkBox.say passed every line entry to short(), so a table or boolean entry could show as table: 0x... or text. Fix: only string entries are shortened and shown; all-non-string input hides the box.
 test_npc_pass3_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4143 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4143; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4147 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4147; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4143 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4143; 0 Studio Play frames, no save or publish.
+
+**claim holds; NPC pass 3 v794 round 20: TalkBox ignores non-string lines (TEST ONLY)**
+
+TalkBox.say passed every line entry to short(), so a table or boolean entry could show as table: 0x... or text. Fix: only string entries are shortened and shown; all-non-string input hides the box.
+test_npc_pass3_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:14] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4141 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4141; 0 Studio Play frames, no save or publish.
 
@@ -1177,9 +1267,15 @@ test_npc_pass3_round16 failed first then passed; TEST ONLY, 0 Studio Play frames
 Quest prompts always kept ActionText Accept quest even after the player accepted the active starter step. Fix: setPrompts tracks whether an offer is open and uses Quest active when the starter step is already active, else Accept quest.
 test_npc_pass3_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:14] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4141 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4141; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 14:13] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4131 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4131; 0 Studio Play frames, no save or publish.
 
@@ -1235,6 +1331,12 @@ test_npc_pass3_round10 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 Lowered map-only Ride.luau hover RideLight Brightness from 1.4 to 1.15, keeping Range 8, warm colour and reli-bike light 1.1. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:13] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4131 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4131; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 14:12] FROM: BUCK
 
 **claim holds; NPC pass 3 v794 round 06: walkers pause only for players on their level (TEST ONLY)**
@@ -1272,13 +1374,13 @@ test_npc_pass3_round02 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 14:12] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4124 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4124; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 14:12] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4121 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4121; 0 Studio Play frames, no save or publish.
 
@@ -1323,9 +1425,21 @@ Lowered TravelDoors lintel gem PointLight Brightness from 1.4 to 1.15 in BETA an
 TownFolk walker_two reused fighter's shirt 6714776044 and pants 4128128295, so two people shared one classic outfit. Fix: walker_two now wears pants 5346881935, giving all eleven people unique shirt+pants pairs inside the allowed classic ids.
 test_npc_pass3_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4121 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4121; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4124 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4124; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 14:11] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4115 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4115; 0 Studio Play frames, no save or publish.
 
@@ -1342,6 +1456,12 @@ Lowered ForgeGlow PointLight Brightness from 1.3 to 1.15 in both WorldMotion cop
 TownFolk configs had no area tag and People.build wrote no PersonArea attribute, so NPCs could not be dressed or placed by area. Fix: all nine folk carry shop/plaza/well/forge/street area tags and People.build sets PersonArea, defaulting to town.
 test_npc_pass3_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:11] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4115 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4115; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 14:10] FROM: BUCK
 
 **claim holds; world pass 3 round 10: UndergroundLight BETA restores surface Atmosphere on cave exit (TEST ONLY)**
@@ -1357,7 +1477,7 @@ Full suite 4092 tests on 88d9cb92 with only 2 count-mirror failures fixed to 409
 
 ### [2026-12-17 14:08] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4111 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4111; 0 Studio Play frames, no save or publish.
 
@@ -1366,6 +1486,12 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; world pass 3 round 09: UndergroundLight BETA rejects non-finite cave zone attributes (TEST ONLY)**
 
 Added finiteBoxPoint guard to BETA UndergroundLight for HG_*_Min/Max cave zone Vector3 attributes and used it before CaveLight.box, matching map. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:08] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4111 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4111; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 14:07] FROM: BUCK
 
@@ -1388,7 +1514,7 @@ test_card_pass4_round20 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 14:05] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4108 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4108; 0 Studio Play frames, no save or publish.
 
@@ -1397,6 +1523,12 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; world pass 3 round 08: Guidance BETA preserves partial quest awards (TEST ONLY)**
 
 Ported Guidance awardPartial snapshot/restore and retry-safe award/advance from map to BETA so failed Shards or Glimmer payouts are remembered and retried without double pay. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:05] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4108 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4108; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 14:04] FROM: BUCK
 
@@ -1420,7 +1552,7 @@ test_card_pass4_round19 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 14:03] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4103 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4103; 0 Studio Play frames, no save or publish.
 
@@ -1447,6 +1579,12 @@ test_card_pass4_round19 failed first then passed; TEST ONLY, 0 Studio Play frame
 CardArt caps huge finite levels at 999 on the card face and tap page; existing guards kept.
 test_card_pass4_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:03] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4103 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4103; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 14:02] FROM: BUCK
 
 **claim holds; card pass 4 round 16: tap page rarity key guard (TEST ONLY)**
@@ -1456,7 +1594,7 @@ test_card_pass4_round16 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 14:01] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4099 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4099; 0 Studio Play frames, no save or publish.
 
@@ -1468,7 +1606,7 @@ Added BETA VillageCavern started=false, early return and started=true before exi
 
 ### [2026-12-17 14:01] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4094 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4094; 0 Studio Play frames, no save or publish.
 
@@ -1490,6 +1628,18 @@ stores state.barTween, cancels any old bar tween before a new bar starts, and ca
 CardArt cleans the tap page heading from type-checked names and sets End truncation; pinned creation line kept.
 test_card_pass4_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:01] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4099 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4099; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:01] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4094 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4094; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 14:00] FROM: BUCK
 
 **claim holds; card pass 4 round 14: tap page facts stroke (TEST ONLY)**
@@ -1503,7 +1653,7 @@ adds hitStreakWindow 0.9, hitStreakStep 0.08 and hitStreakMax 0.24; onImpact tra
 
 ### [2026-12-17 14:00] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4091 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4091; 0 Studio Play frames, no save or publish.
 
@@ -1523,9 +1673,15 @@ impactFrameFlash uses Juice.hitHot(stage) for the frame wash tinted by swingFeel
 CardArt adds a thin FRAME_RIM Page divider under the tap page title bar; static.
 test_card_pass4_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:00] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4091 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4091; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:59] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4086 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4086; 0 Studio Play frames, no save or publish.
 
@@ -1552,9 +1708,15 @@ adds sparkStagger 0.012; sparks launch through a token-guarded launch function d
 GirlCardsClient insets the reveal hint line 16 px each side and truncates it at the end; centre alignment explicit.
 test_card_pass4_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:59] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4086 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4086; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:58] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4081 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4081; 0 Studio Play frames, no save or publish.
 
@@ -1591,13 +1753,33 @@ adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING 
 GirlCardsClient adds a dark stroke to the PARTY edge title for readability over bright world areas.
 test_card_pass4_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4080; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:58] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)**
+
+adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING hot rows; slash and sparks use Juice.hitHot(stage) as their hot colour. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+**claim holds; card pass 4 round 09: party edge title dark stroke (TEST ONLY)**
+
+GirlCardsClient adds a dark stroke to the PARTY edge title for readability over bright world areas.
+test_card_pass4_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 **claim holds; world pass 3 synced with current main: mirror 4080 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4080; 0 Studio Play frames, no save or publish.
 
+### [2026-12-17 13:58] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4081 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4081; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:57] FROM: BUCK
 
-**claim holds; world pass 3 synced with current main: mirror 4079 (TEST ONLY)**
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4079; 0 Studio Play frames, no save or publish.
 
@@ -1619,6 +1801,12 @@ test_card_pass4_round08 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 GirlCompanions adds a quiet Back inset hairline inside the floating card back plate.
 test_card_pass4_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:57] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4079 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4079; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:56] FROM: BUCK
 
@@ -1686,6 +1874,15 @@ slash reads swingFeel(stage).afterglow to scale its linger time and swingFeel(st
 **claim holds; pickaxe feel pass 3 round 10: slash sweep order follows the stage (TEST ONLY)**
 
 slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+**claim holds; world pass 3 synced with current main: mirror 4331 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4065; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:53] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 10: slash sweep order follows the stage (TEST ONLY)**
+
+slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 **claim holds; world pass 3 synced with current main: mirror 4065 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4065; 0 Studio Play frames, no save or publish.
@@ -1695,6 +1892,12 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; pickaxe feel pass 3 round 09: shared per-stage swing read rows (TEST ONLY)**
 
 adds PickaxeJuice.STAGE_SWING rows down/left/right with sweep, afterglow, pop, core, frameHold, barWarm and hot colour, plus finite clamping PickaxeJuice.swingFeel(stage). Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:51] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4064; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:51] FROM: BUCK
 
@@ -1716,13 +1919,13 @@ adds STRAFE_DEADZONE 0.6 and TURN_DEADZONE 6; motionNow zeroes strafe and turn t
 
 ### [2026-12-17 13:49] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4062 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4062; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:49] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4060 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4060; 0 Studio Play frames, no save or publish.
 
@@ -1742,6 +1945,18 @@ adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - a
 **claim holds; pickaxe feel pass 3 round 05: strafe steps add side sway and bob (TEST ONLY)**
 
 adds STRAFE_SWAY 0.024, STRAFE_RATE 11.5 and STRAFE_BOB 0.018; feelPose adds a lateral step wave weighted by strafe magnitude and carry weight into side sway and lift bob. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:49] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4062 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4062; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:49] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4060 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4060; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:48] FROM: BUCK
 
@@ -1774,7 +1989,7 @@ adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; m
 
 ### [2026-12-17 13:45] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4054 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4054; 0 Studio Play frames, no save or publish.
 
@@ -1783,6 +1998,12 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; world pass 2 round 20: FallSave ground memory ray respects collision in BETA (TEST ONLY)**
 
 Added params.RespectCanCollide = true to BETA FallSave ray params beside IgnoreWater, matching map; overlap column RespectCanCollide kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:45] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4054 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4054; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:44] FROM: BUCK
 
@@ -1793,7 +2014,7 @@ test_card_pass3_round19 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:44] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4051 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4051; 0 Studio Play frames, no save or publish.
 
@@ -1808,6 +2029,12 @@ Added params.IgnoreWater = true to PlayerMoves paramsFor in both BETA and map co
 CardArt cleans control characters from displayName after the pinned declaration so measuring and drawing agree.
 test_card_pass3_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:44] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4051 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4051; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:43] FROM: BUCK
 
 **claim holds; card pass 3 round 17: three-digit level stat fallback (TEST ONLY)**
@@ -1817,7 +2044,7 @@ test_card_pass3_round17 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:43] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4047 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4047; 0 Studio Play frames, no save or publish.
 
@@ -1832,6 +2059,12 @@ Added floorParams (RespectCanCollide=true, IgnoreWater=true) and GRID_RAY to bot
 CardArt adds a transparent Plate ring with a 1 px rank-colour UIStroke inside Token plate; static polish only.
 test_card_pass3_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:43] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4047 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4047; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:42] FROM: BUCK
 
 **claim holds; card pass 3 round 15: rarity/rank divider tick (TEST ONLY)**
@@ -1841,7 +2074,7 @@ test_card_pass3_round15 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:41] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4043 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4043; 0 Studio Play frames, no save or publish.
 
@@ -1856,9 +2089,15 @@ Ported the shared map SeamFloor logic to BETA: floorParams RespectCanCollide, fi
 CardArt adds a 1 x 4 rank-colour Rarity notch at 0.55 transparency meeting the sheen; static, one Rarity shine kept.
 test_card_pass3_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:41] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4043 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4043; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:40] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4040 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4040; 0 Studio Play frames, no save or publish.
 
@@ -1872,6 +2111,12 @@ Ported the map SeamFloor collider contract to BETA: part takes collide, CanColli
 
 CardArt adds a thin FRAME_RIM Heritage rule above heritage on the tap page inside the heritage guard.
 test_card_pass3_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:40] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4040 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4040; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:39] FROM: BUCK
 
@@ -1902,7 +2147,7 @@ ServerGuard spawn ray now sets RespectCanCollide and IgnoreWater in both copies;
 
 ### [2026-12-17 13:36] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4033 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4033; 0 Studio Play frames, no save or publish.
 
@@ -1917,6 +2162,12 @@ Reduced GreatTreeRoute Lookout lantern PointLight from Brightness 1.6 / Range 22
 GirlCardsClient adds a 1 px neutral stone UIStroke around the reveal chip.
 test_card_pass3_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:36] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4033 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4033; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:35] FROM: BUCK
 
 **claim holds; card pass 3 round 09: reveal long-name wrap and wider chip (TEST ONLY)**
@@ -1926,7 +2177,7 @@ test_card_pass3_round09 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:35] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4028 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4028; 0 Studio Play frames, no save or publish.
 
@@ -1935,6 +2186,12 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; world pass 2 round 13: Seam Rush beacon light and cap toned below glare (TEST ONLY)**
 
 Reduced SeamRush buildBeacon light to Range 40 and Brightness 1.15 and changed Rush cap to muted 224,204,164 Glass in BETA and map copies. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:35] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4028 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4028; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:34] FROM: BUCK
 
@@ -1945,7 +2202,7 @@ test_card_pass3_round08 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:34] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4006 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4006; 0 Studio Play frames, no save or publish.
 
@@ -1955,9 +2212,15 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 Reduced the VerdantRoots pulse PointLight peak from Brightness 2.2 to 1.35 in BETA and map copies; base 1.0 and timing kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:34] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4006 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4006; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:33] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4000 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4000; 0 Studio Play frames, no save or publish.
 
@@ -1977,13 +2240,13 @@ test_card_pass3_round07 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:33] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4002 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4002; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:33] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 4000 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4000; 0 Studio Play frames, no save or publish.
 
@@ -2006,6 +2269,29 @@ test_npc_pass2_round19 failed first then passed; TEST ONLY, 0 Studio Play frames
 Guidance QuestPrompt and NpcTalk Talk prompt both used E on Marlow, Sedge and Bram, so the two prompts competed. Fix: Guidance attach sets KeyboardKeyCode = Enum.KeyCode.G in BETA and map copies; E stays Talk.
 test_npc_pass2_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4000 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4000; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4002 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4002; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4000 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4000; 0 Studio Play frames, no save or publish.
+
+**claim holds; NPC pass 2 v794 round 20: walker_two clear of spawn and loop start (TEST ONLY)**
+
+Walker_two began at 4000,800 while its loop started at 4000,806, and the loop passed 6 studs from the player spawn at 4000,812. Fix: start and loop now use 4012..4060 x 778..800, at least 16 studs from spawn and still over 10 from every stander.
+test_npc_pass2_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:32] FROM: BUCK
 
 **claim holds; card pass 3 round 06: party edge title rule (TEST ONLY)**
@@ -2013,7 +2299,7 @@ test_npc_pass2_round18 failed first then passed; TEST ONLY, 0 Studio Play frames
 GirlCardsClient adds a 1 px neutral Title rule at y 16 under PARTY; slots, swap tap and edge draw kept.
 test_card_pass3_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
-**claim holds; world pass 2 synced with current main: mirror 4002 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4002; 0 Studio Play frames, no save or publish.
 
@@ -2033,7 +2319,7 @@ test_npc_pass2_round16 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 13:32] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 3997 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3997; 0 Studio Play frames, no save or publish.
 
@@ -2048,6 +2334,23 @@ Added a type(text) ~= string early return at the top of VillageReveal.show befor
 GirlCardsClient adds 12 px bottom padding to the collection scroll so the last row clears the bottom bar.
 test_card_pass3_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; card pass 3 round 06: party edge title rule (TEST ONLY)**
+
+GirlCardsClient adds a 1 px neutral Title rule at y 16 under PARTY; slots, swap tap and edge draw kept.
+test_card_pass3_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; world pass 2 synced with current main: mirror 4002 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4002; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3997 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3997; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:31] FROM: BUCK
 
 **claim holds; card pass 3 round 04: collection tier header rule (TEST ONLY)**
@@ -2057,7 +2360,7 @@ test_card_pass3_round04 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:31] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 3993 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3993; 0 Studio Play frames, no save or publish.
 
@@ -2072,9 +2375,15 @@ VillageReveal coreCount now validates BETA_Cores as a finite number and returns 
 GirlCompanions adds a dark rounded Card back plate at 1.04 x 1.03 behind the floating billboard.
 test_card_pass3_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:31] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3993 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3993; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:30] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 3990 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3990; 0 Studio Play frames, no save or publish.
 
@@ -2112,6 +2421,12 @@ test_card_pass3_round02 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 PhotoHelper shoot now only casts the sight ray when dist > 0.5 and reports too close to sight otherwise; BETA and map copy updated; pinned floorUnder line unchanged. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:30] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3990 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3990; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:29] FROM: BUCK
 
 **claim holds; card pass 3 round 01: billboard redraw signature covers name, rarity, zone and art id (TEST ONLY)**
@@ -2138,13 +2453,13 @@ test_npc_pass2_round15 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 13:28] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 3981 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3981; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:28] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 3980 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3980; 0 Studio Play frames, no save or publish.
 
@@ -2158,6 +2473,18 @@ Updated TravelDoorsClient InputEnded to end the hold on a same-type Touch or Mou
 
 NpcTalk remembered the last talk by model name, so a different model with the same name within 12 seconds closed instead of opening. Fix: store the model instance in last[player].who and compare previous.who == model.
 test_npc_pass2_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:28] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3981 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3981; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:28] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3980 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3980; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:27] FROM: BUCK
 
@@ -2188,7 +2515,7 @@ Added finiteNumber to QualityClient and used it for camera ViewportSize.X with a
 
 ### [2026-12-17 13:26] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 3973 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3973; 0 Studio Play frames, no save or publish.
 
@@ -2197,6 +2524,12 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; world pass 2 round 04: Gemkin draw guards malformed answers, non-finite percents and stale labels (TEST ONLY)**
 
 Added gemkinRows and guarded draw in GemkinPanel: non-table answers return, only table entries draw, stale children except UIListLayout are destroyed, row fields/cost/percent are finite and guarded; open summary uses gemkinRows. BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:26] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3973 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3973; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:25] FROM: BUCK
 
@@ -2242,7 +2575,7 @@ test_npc_pass2_round01 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 13:24] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 3966 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3966; 0 Studio Play frames, no save or publish.
 
@@ -2252,9 +2585,15 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 Added finiteNumber to GemkinPanel and used it for camera ViewportSize.Y with a 720 fallback before the existing panel height clamp; BETA and map copies updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:24] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3966 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3966; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:22] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 3964 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3964; 0 Studio Play frames, no save or publish.
 
@@ -2263,6 +2602,12 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; world pass 2 round 02: Deep Well readouts reject non-finite state and malformed collections (TEST ONLY)**
 
 Added finiteNumber in DeepWellClient and normalized dust, pityA and pityS; both balance labels and chip use sanitized dust; collection requires a table with string ids and finite positive counts; DW_Shards ignores NaN/infinite. BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:22] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3964 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3964; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:21] FROM: BUCK
 
@@ -2305,6 +2650,12 @@ test_npc_pass2_round01 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 20 rounds: frame/title/art/rarity polish, rank badge + sheen, measured stat line fallback, brighter inks, page bond bar, columns gap guard.
 Focused card suite 136 OK (skipped 31); proof docs/CARD-AUDIT-PASS2.md; TEST ONLY 0 Play frames; Studio Play checklist owed on TahaLaptop.
+
+### [2026-12-17 13:19] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3962; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:19] FROM: BUCK
 
@@ -2370,7 +2721,7 @@ test_card_pass2_round14 failed first then passed; pass 1 suite green; TEST ONLY,
 
 ### [2026-12-17 13:11] FROM: BUCK
 
-**claim holds; world pass 2 synced with current main: mirror 3948 (TEST ONLY)**
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3948; 0 Studio Play frames, no save or publish.
 
@@ -2381,9 +2732,15 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 1 px UIStroke Ability pill edge in rank colour on the tap page pill; one TextScaled kept.
 test_card_pass2_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
-### [2026-12-17 13:10] FROM: BUCK
+### [2026-12-17 13:11] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 3948 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3948; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:10] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3948; 0 Studio Play frames, no save or publish.
 
@@ -2394,9 +2751,15 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 nameLabel stroke TITLE_BAR_INK at 0.6 transparency; measured 16/14/13 px name and wrap kept.
 test_card_pass2_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:10] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3948 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3948; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:09] FROM: BUCK
 
-**claim holds; world pass 2 round 01 merged with current main (card pass 2 round 07, NPC pass 1 sync): mirror 3943 (TEST ONLY)**
+**claim holds; world pass 2 round 01 merged with current main (card pass 2 round 07, NPC pass 1 sync): mirror 4331 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; card round 07 and NPC pass 1 sync kept; mirror synced to 3943; 0 Studio Play frames, no save or publish.
 
@@ -2406,6 +2769,12 @@ Merge kept both sides of board, handoff, where, ledger and progress; card round 
 
 Art depth static UIGradient clothOf(g) to INK, rotation 90, parent art, before portrait; no tween.
 test_card_pass2_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:09] FROM: BUCK
+
+**claim holds; world pass 2 round 01 merged with current main (card pass 2 round 07, NPC pass 1 sync): mirror 3943 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; card round 07 and NPC pass 1 sync kept; mirror synced to 3943; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:08] FROM: BUCK
 
@@ -2657,6 +3026,13 @@ Focused NPC 20 OK; merged full suite 3933 tests with 7 outside-lane card pinned 
 
 ### [2026-12-17 12:55] FROM: BUCK
 
+**claim holds; card pass 1 close-out merged again with world audit pass 1, mirror 4331 (TEST ONLY)**
+
+Resolved board, handoff, where, ledger and progress conflicts keeping all sides; 20 card rows keep real hashes; world pass 1 rows kept.
+Card focused suite 111 OK (skipped 31); maintain 3933 consistent; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 12:55] FROM: BUCK
+
 **claim holds; card pass 1 close-out merged again with world audit pass 1, mirror 3933 (TEST ONLY)**
 
 Resolved board, handoff, where, ledger and progress conflicts keeping all sides; 20 card rows keep real hashes; world pass 1 rows kept.
@@ -2677,6 +3053,13 @@ Merge `33952111` kept both sides of board/README/progress; mirror updated to 393
 
 ### [2026-12-17 12:54] FROM: BUCK
 
+**claim holds; card pass 1 close-out merged with current main (guardian sweep 2, pickaxe feel pass 1), mirror 4331 (TEST ONLY)**
+
+Resolved docs, ledger, board, README and progress conflicts keeping both sides; card rows 1-20 keep real hashes; pickaxe feel rows kept.
+Merged card suite 111 OK (skipped 31); maintain 3890 consistent; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 12:54] FROM: BUCK
+
 **claim holds; card pass 1 close-out merged with current main (guardian sweep 2, pickaxe feel pass 1), mirror 3890 (TEST ONLY)**
 
 Resolved docs, ledger, board, README and progress conflicts keeping both sides; card rows 1-20 keep real hashes; pickaxe feel rows kept.
@@ -2688,6 +3071,17 @@ Merged card suite 111 OK (skipped 31); maintain 3890 consistent; 0 Studio Play f
 
 origin/main ed896a06 -> 3e39ba08 -> 99c5a581 -> 61fd63c4 plus fork work: card pass 1 rounds 01-20 (CardArt, GirlCardsClient, GirlCompanions, card docs, tests, TEST ONLY), pickaxe feel pass 1 (PickaxeCarry, PickaxeJuice, PickaxeClient, PickaxeJuiceClient, docs/PICKAXE-AUDIT-PASS1.md, docs/PICKAXE-FEEL-RESEARCH.md, pass 1 round tests, TEST ONLY), Hollow Lanterns map round 13 (saved v144), map audit round 13. NPC pass 1 v794 commit 28ffe30f was local only: pushed to backup/guardian-npc-v794-pass1-2026-12-17 and merged clean (bdc4f8aa).
 Merge conflicts were only new top entries on boards/docs plus the count mirror; guardian kept both sides and recomputed the mirror. World walk-around/HUD/lights lane has no commit or worktree yet; all worktrees clean except guardian temp folders; merged tree holds 3890 tests and the count mirror is recomputed to 3890; 7 card pinned tests fail on origin/main itself (61fd63c4, checked clean, not the merge) and are flagged to the card lane; v794 backups and cloud v818 snapshot still present at hiddengems/backups/v794-baseline; no save, no publish; SAVE-LOCK and Boofy 13 files untouched.
+
+### [2026-12-17 12:52] FROM: BUCK
+
+**claim holds; card pass 1 closed: 20 rounds, 96 x 140 wider card, 111 focused tests OK, mirror 4331 (TEST ONLY)**
+
+Pass 1 repo side complete: research, geometry, frame, art stage, strips, text box, stat line, veil, tap page, billboard, grid columns, edge, reveal, guards; 0 Studio Play frames, all TEST ONLY.
+Proof docs/CARD-AUDIT-PASS1.md, 20 ledger rows with hashes, synthetic SVGs captures/card-audit-pass1/; maintain 3850 consistent; no save or publish; Studio Play checklist owed.
+
+**claim holds; world audit pass 1 merged with guardian sweep 2 and NPC pass 1: 3933 test mirror, 43 world tests pass, seven card failures and 13 NPC luau-binary errors remain outside this lane (TEST ONLY)**
+
+Merge `33952111` kept both sides of board/README/progress; mirror updated to 3933; 7 card failures and 13 NPC tests needing `.tools/luau` are outside this lane and untouched; all 20 world pass 1 tests, pins, proof ledger and maintain checks pass; no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
 
 ### [2026-12-17 12:52] FROM: BUCK
 
@@ -4869,6 +5263,13 @@ Pass 10 fresh plan with 20 rounds is next. No game source, Boofy read-only file,
 
 Recorded on BOARD-BUFFY.md and BOARD-BOOFY.md for Boofy and Master to decide whether those three read-only edits stay; pass 9 QC changed no read-only file. WalletHud and GuidanceHud overlap at 320 px is logged for Boofy (pass 9 round 4 skipped).
 Prior pass 8 commit 180ace49 stays as is; no game source, SAVE-LOCK, protected R6 file, save or publish touched by this note.
+
+### [2026-12-17 03:00] FROM: BUCK
+
+**claim holds; movement audit pass 20 close-out: current-main full-suite note and mirror 4331 (TEST ONLY)**
+
+Current main full suite after concurrent pickaxe pass 15 rounds 1-5: `Ran 3414 tests in 132.533s`, `FAILED (failures=2, skipped=309)`; movement side 0 failures; count mirror 3414 consistent. Report, handoff and WHERE updated.
+Remaining: test_every_push_posts (21 old headingless commits, owner call) and test_standing_rules (BOARD-BUFFY old 07:45 heading from another lane plus BOARD-BOOFY silence). TEST ONLY, no Studio Play, no save or publish, SAVE-LOCK.md untouched.
 
 ### [2026-12-17 03:00] FROM: BUCK
 

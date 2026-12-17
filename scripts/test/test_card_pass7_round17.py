@@ -27,7 +27,7 @@ class CardPass7Round17(unittest.TestCase):
         self.assertIn(clean, body)
         block = body[body.index("local function announceCard(girlId)"):body.index("local cinemaToken = 0")]
         self.assertLess(block.index('type(girlId) ~= "string"'), block.index("pendingGirl = girlId"))
-        self.assertIn("revealChip.Visible = true", block)
+        self.assertIn("revealChip.Visible = not cinema.Visible", block)
         self.assertEqual(body.count('type(girlId) ~= "string" and type(girlId) ~= "number"'), 1)
         self.assertEqual(CLIENT.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
 

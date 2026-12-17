@@ -285,7 +285,7 @@ class MapPass5Round19(unittest.TestCase):
 
     def test_320_fallback_and_camera_rebind_are_present(self) -> None:
         for phrase in (
-            "return camera and camera.ViewportSize.X or 320",
+            "return finiteNumber(camera and camera.ViewportSize.X, 320)",
             "local boundCamera = nil",
             "local hasBound = false",
             "if hasBound and camera == boundCamera then",
