@@ -22,3 +22,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round03.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 04 — Idle drift
+- Fault: Standing still froze the carry in place, so the shoulder read posed instead of alive.
+- Fix: Add IDLE_DRIFT 0.018, IDLE_DRIFT_RATE 0.7, IDLE_DRIFT_BEND 0.012 and feed slow sin/cos drift into side and bend scaled by carryWeight.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round04.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

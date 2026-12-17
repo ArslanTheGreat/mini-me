@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:19 Central (Thursday) - pickaxe feel pass 4 round 04 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 04 (TEST ONLY): Idle drift; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:19 Central (Thursday) - pickaxe feel pass 4 round 03 (TEST ONLY)
 
 - Pickaxe feel pass 4 round 03 (TEST ONLY): Acceleration lag; focused test OK; 0 Studio Play frames.

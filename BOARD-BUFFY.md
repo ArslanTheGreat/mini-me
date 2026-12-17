@@ -1,5 +1,11 @@
 ### [2026-12-17 14:19] FROM: BUCK
 
+**claim holds; pickaxe feel pass 4 round 04: Idle drift (TEST ONLY)**
+
+Add IDLE_DRIFT 0.018, IDLE_DRIFT_RATE 0.7, IDLE_DRIFT_BEND 0.012 and feed slow sin/cos drift into side and bend scaled by carryWeight. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:19] FROM: BUCK
+
 **claim holds; pickaxe feel pass 4 round 03: Acceleration lag (TEST ONLY)**
 
 Add ACCEL_SPEED 24, ACCEL_SWAY 0.03, ACCEL_BLEND 0.12, ACCEL_DEADZONE 4, track lastSpeed and smoothed st.accel in motionNow, shift back by accel * accelSway * carryWeight, expose accel in the pose and HG_PickCarryAccel, and clear it on detach. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
