@@ -1,6 +1,6 @@
 # NPC audit - pass 5 on the v794 baseline (2026-12-17, BUCK)
 
-**Status: IN PROGRESS - TEST ONLY, 0 Studio Play frames.** No save, no publish.
+**Status: CLOSED ON THE REPO SIDE - TEST ONLY, 0 Studio Play frames.** No save, no publish.
 `SAVE-LOCK.md` read only, never edited. Pass 5 keeps R6 only, joint C0 only, never
 `Right Shoulder.Transform`, no R15, no Boofy read-only file edit and no other lane edit.
 Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
@@ -127,4 +127,13 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round20.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-<!-- NEXT-ROUND -->
+## Close-out
+
+- **20 fresh rounds:** `scripts/test/test_npc_pass5_round01.py` .. `test_npc_pass5_round20.py` each failed first on the old source, then passed after its fix; combined pass 5 run `Ran 20 tests OK`. Pass 1 + pass 2 + pass 3 + pass 4 + pass 5 NPC regression `Ran 100 tests OK`.
+- **What pass 5 changed:** trimmed area tags with a town fallback; area default faces (`AREA_FACE`) passed through `faceOn`, with unknown or upper-case styles sanitized by `FACE_STYLES` and falling back to the area default; Deep Well girls tagged `deepwell`; area fallback shirt and trouser colours (`AREA_SHIRT`, `AREA_TROUSERS`) with explicit colours still winning; double-blink 8.8 s cycle (4.06 blink plus short 8.7 blink); idle sway goes still near a same-level player within 12 studs; walk neck bob scaled by speed 0.8-1.2; idle head scan scale per area (street 1.3, plaza/town 1.0, shop/well/deepwell 0.8, forge 0.6); walk shoulder C0 roll on Z with the stride; door clearance grows with door width while keeping at least 4.5 studs; 7.5-stud axis and diagonal fallback ring spots before the 10-stud ring; `People.walkLoop` refuses segments under `MIN_SEGMENT = 0.5`; TalkBox hide clears `TalkLines`, `TalkWho` and `TalkText`; hide only notifies the server when the box was open; NpcTalk custom `PersonLine` pieces drop repeats; TalkBox clipped lines trim trailing comma/semicolon/colon and avoid doubled sentence marks; `People.build` trims and skips blank lines; trims `humanoid.DisplayName`, `PersonName` and `PersonRole` with the old fallbacks.
+- **Scope / safety:** R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, no `LoadAnimation`; `SAVE-LOCK.md` never edited; Boofy's 13 read-only files and other lanes untouched. Shared BETA files match their map copies byte for byte where shared; Guidance keeps its BETA 20 / map 9 activation distances.
+- **Proof rows:** 20 `npc pass 5 v794` rows in `docs/PROOF-LEDGER.md`, all `TEST ONLY`, each updated from pending to its fix commit. Fix hashes: 01 `dbca52d3`, 02 `a61e5ab8`, 03 `e4ff4b1f`, 04 `baebab27`, 05 `c42196f2`, 06 `590707fb`, 07 `9f8ebadf`, 08 `07f08caa`, 09 `4fce691d`, 10 `cb696d9d`, 11 `4620fbed`, 12 `c668a03b`, 13 `db85feed`, 14 `4b83933a`, 15 `b90abeb7`, 16 `31f4a3eb`, 17 `b5d24eaf`, 18 `fc8554c4`, 19 `b3c26b41`, 20 `c987b71a`.
+- **Merges:** merged current `origin/main` before each push without force or reset; per-round merges kept other lanes' board and ledger rows.
+- **Checks run:** pass 5 focused tests 20 OK, pass 1-5 NPC regression 100 OK, proof ledger clean, map copies byte-identical, maintain mirror synced. Final merged-tree full suite: `Ran 4434 tests in 82.065s`, `FAILED (failures=10, errors=4, skipped=1783)`; two failures were stale count mirrors (fixed by maintain sync), the remaining 8 failures and 4 errors are outside the NPC lane (world pass1 rounds 8/9/17/20 map-copy pins, world pass2 rounds 10/11, world pass3 round17 card layout, map pass8 round10 width pin, map pass3 round5 errors x3, world pass2 round11 show-text error) and were left untouched; 0 NPC failures.
+- **Studio Play still owed on TahaLaptop:** open a real Studio Play session and check, with frames: area tags, default faces and outfit colours on town/Deep Well people and explicit colours still winning; double blink, idle sway still near a same-level player, scan range per area; speed-scaled walk head bob and shoulder roll with C0 only; wider doorway clearance, 7.5-stud fallback spacing, and tiny walk loops refused so walkers never bunch or block; TalkBox hide clearing stale attributes without a stray server close, repeat custom lines dropped, clipped line punctuation cleaned; trimmed display/attribute names, roles and lines; zero Output errors. Studio was not driven by this lane (0 Play frames).
+
