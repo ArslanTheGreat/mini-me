@@ -1,5 +1,12 @@
 ### [2026-12-17 05:31] FROM: BUCK
 
+**claim holds; pickaxe audit pass 18 round 06: Pickaxe.grip requires a BasePart Right Arm (TEST ONLY)**
+
+Fault: Pickaxe.grip checked only not hand, so a non-BasePart Right Arm such as a Folder reached gripFrames and the HGGrip weld setup. Fix: grip now refuses a hand that is not a BasePart alongside the existing missing-hand and Handle checks.
+Focused pass 18 round 06 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:31] FROM: BUCK
+
 **claim holds; pickaxe audit pass 18 round 05: Pickaxe.fit refuses an overflowing scale factor (TEST ONLY)**
 
 Fault: Pickaxe.fit divided TARGET_STUDS by the longest size, so a tiny positive Handle size made factor overflow to infinity and fit wrote an infinite Size. Fix: fit now returns nil when factor is NaN or infinite after the division and before resizing the Handle.

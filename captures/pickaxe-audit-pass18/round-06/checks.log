@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 18 ROUND 06
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass18_round06.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round06  # before fix
+F
+======================================================================
+FAIL: test_grip_requires_basepart_hand (scripts.test.test_pickaxe_pass18_round06.PickaxePass18Round06Test.test_grip_requires_basepart_hand)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d5cc3782ab89e5006e8d663a/scripts/test/test_pickaxe_pass18_round06.py", line 19, in test_grip_requires_basepart_hand
+    self.assertIn(guard, grip)
+AssertionError: 'if not hand or not hand:IsA("BasePart") or not handle or not handle:IsA("BasePart") then' not found in 'function Pickaxe.grip(tool, character)\n\tif not tool or not character then\n\t\treturn nil\n\tend\n\tif tool.Parent ~= character then\n\t\treturn nil\n\tend\n\tlocal hand = character:FindFirstChild("Right Arm")\n\tlocal handle = tool:FindFirstChild("Handle")\n\tif not hand or not handle or not handle:IsA("BasePart") then\n\t\treturn nil\n\tend\n\t\n\t\n\tlocal dropped = 0\n\tfor _, holder in ipairs({ hand, handle, tool }) do\n\t\tfor _, child in ipairs(holder:GetChildren()) do\n\t\t\tif child.Name == "RightGrip" and (child:IsA("Weld") or child:IsA("Motor6D")) then\n\t\t\t\tchild:Destroy()\n\t\t\t\tdropped += 1\n\t\t\tend\n\t\tend\n\tend\n\tlocal c0, c1 = Pickaxe.gripFrames(handle, hand)\n\ttool:SetAttribute("GripC0", c0)\n\ttool:SetAttribute("GripC1", c1)\n\tlocal existing = hand:FindFirstChild("HGGrip")\n\tif existing and existing:IsA("Motor6D") and existing.Part1 == handle then\n\t\t\n\t\t\n\t\texisting.Part0 = hand\n\t\texisting.C0 = c0\n\t\texisting.C1 = c1\n\t\ttool:SetAttribute("GripKind", "Motor6D")\n\t\treturn existing\n\tend\n\tif existing then\n\t\texisting:Destroy()\n\tend\n\tlocal joint = Instance.new("Motor6D")\n\tjoint.Name = "HGGrip"\n\tjoint.Part0 = hand\n\tjoint.Part1 = handle\n\tjoint.C0 = c0\n\tjoint.C1 = c1\n\tjoint.Parent = hand\n\ttool:SetAttribute("GripKind", "Motor6D")\n\tprint(string.format("[Pick] gripped %s: Motor6D %s -> %s, C0 %s, C1 %.3f,%.3f,%.3f, handle %.2f x %.2f x %.2f studs, %d RightGrip weld(s) removed",\n\t\ttool.Name, hand.Name, handle.Name, tostring(c0), c1.Position.X, c1.Position.Y, c1.Position.Z,\n\t\thandle.Size.X, handle.Size.Y, handle.Size.Z, dropped))\n\treturn joint\nend\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round06  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 18 fixes
+.......................................................s.......s...................................................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 563 tests in 0.294s
+
+OK (skipped=33)

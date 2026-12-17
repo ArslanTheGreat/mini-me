@@ -196,7 +196,7 @@ function Pickaxe.grip(tool, character)
 	end
 	local hand = character:FindFirstChild("Right Arm")
 	local handle = tool:FindFirstChild("Handle")
-	if not hand or not handle or not handle:IsA("BasePart") then
+	if not hand or not hand:IsA("BasePart") or not handle or not handle:IsA("BasePart") then
 		return nil
 	end
 	-- the engine makes a `RightGrip` weld on equip, and it can arrive a frame after Tool.Equipped fires. So every
