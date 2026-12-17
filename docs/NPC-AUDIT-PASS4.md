@@ -43,4 +43,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round06.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - waypoint rest pause
+
+- **Fault / gap:** walkers turned straight on at each waypoint without a beat. Fix: reaching a waypoint starts a short 0.35 second rest, holds position, then walks on to the next waypoint.
+- **Test:** `scripts/test/test_npc_pass4_round07.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

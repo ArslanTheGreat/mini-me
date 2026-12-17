@@ -1,3 +1,10 @@
+### [2026-12-17 14:52] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 07: waypoint rest pause (TEST ONLY)**
+
+walkers turned straight on at each waypoint without a beat. Fix: reaching a waypoint starts a short 0.35 second rest, holds position, then walks on to the next waypoint.
+test_npc_pass4_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:51] FROM: BUCK
 
 **claim holds; NPC pass 4 v794 round 05: walk head bob (TEST ONLY)**
