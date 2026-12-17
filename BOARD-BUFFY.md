@@ -1,3 +1,10 @@
+### [2026-12-17 14:00] FROM: BUCK
+
+**claim holds; card pass 4 round 13: tap page title divider (TEST ONLY)**
+
+CardArt adds a thin FRAME_RIM Page divider under the tap page title bar; static.
+test_card_pass4_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:59] FROM: BUCK
 
 **claim holds; card pass 4 round 12: tap page band foot (TEST ONLY)**
