@@ -69,4 +69,11 @@ like Yu-Gi-Oh or Pokemon cards, and make them look nice."
 - **Test:** `scripts/test/test_card_pass1_round07.py` (3 tests) failed first, then passed; card plate, picture, look and UI contract guards green. Map copy byte-identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - framed text box with ability line
+
+- **Fault / gap:** the card had no text box; the lower half was just footer rows.
+- **Fix:** added `TEXT_BOX` 84 x 28 at 6, 106 (`TEXT_BOX_INK #161311`) with 1 px `Text box edge` Border `UIStroke` in `FRAME_RIM`; `ABILITY` 76 x 13 at 10, 107 and `STAT` 76 x 13 at 10, 121. Ability line is the short name from `abilityParts(g)` at 12 px BuilderSansBold in paper white; the full sentence stays on the tap page.
+- **Test:** `scripts/test/test_card_pass1_round08.py` (3 tests) failed first, then passed; card plate, picture, look and UI contract guards green. Map copy byte-identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

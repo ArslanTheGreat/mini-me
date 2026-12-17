@@ -127,6 +127,10 @@ CardArt.RARITY = { x = 10, y = 91, w = 76, h = 14 }
 -- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
 CardArt.BAND = { x = 6, y = 6, w = 3, h = 128 }
 CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
+-- the framed text box under the strip: 84 x 28 at 6, 106, with an ability row and a stat row
+CardArt.TEXT_BOX = { x = 6, y = 106, w = 84, h = 28 }
+CardArt.ABILITY = { x = 10, y = 107, w = 76, h = 13 }
+CardArt.STAT = { x = 10, y = 121, w = 76, h = 13 }
 CardArt.LEVEL = { x = 10, y = 110, w = 56, h = 14 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
@@ -136,6 +140,7 @@ local FRAME_INK = Color3.fromRGB(23, 19, 16) -- #171310, the inner hairline and 
 local FOOTER_INK = Color3.fromRGB(28, 25, 22) -- #1C1916, the footer plate: one step up from the card
 local TITLE_BAR_INK = Color3.fromRGB(42, 36, 32) -- #2A2420, the title bar at the top
 local RARITY_BAR_INK = Color3.fromRGB(25, 22, 20) -- #191614, the rarity strip
+local TEXT_BOX_INK = Color3.fromRGB(22, 19, 17) -- #161311, the framed text box
 local PAPER = Color3.fromRGB(245, 241, 230) -- #F5F1E6, the name
 local LINE_INK = Color3.fromRGB(206, 198, 186) -- #CEC6BA
 local PAGE_INK = Color3.fromRGB(246, 240, 230)
@@ -409,6 +414,7 @@ function CardArt.draw(parent, g, opts)
 	local met = opts.met ~= false
 	local word = string.upper(tostring(g.rarity or "Rough"))
 	local count = tonumber(opts.count) or tonumber(g.level) or 0
+	local attackName, attackText = abilityParts(g)
 
 	local root = Instance.new("Frame")
 	root.Name = "Card"
@@ -509,6 +515,17 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.RARITY_BAR.w, CardArt.RARITY_BAR.h), RARITY_BAR_INK)
 	rarityStrip.ZIndex = 1
 
+	-- 2c. the framed text box: 84 x 28 at 6, 106, 1 px border, down to the inner bottom pad
+	local textBox = frame(root, "Text box", UDim2.fromOffset(CardArt.TEXT_BOX.x, CardArt.TEXT_BOX.y),
+		UDim2.fromOffset(CardArt.TEXT_BOX.w, CardArt.TEXT_BOX.h), TEXT_BOX_INK)
+	textBox.ZIndex = 1
+	local textBoxEdge = Instance.new("UIStroke")
+	textBoxEdge.Name = "Text box edge"
+	textBoxEdge.Color = FRAME_RIM
+	textBoxEdge.Thickness = 1
+	textBoxEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	textBoxEdge.Parent = textBox
+
 	-- 3. the rarity edge band: 3 x 128 at 6, 6, full inner height inside the padding
 	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),
 		UDim2.fromOffset(CardArt.BAND.w, CardArt.BAND.h), rank.colour)
@@ -530,6 +547,11 @@ function CardArt.draw(parent, g, opts)
 	local wordLabel = line(root, "Rarity", CardArt.RARITY.x, CardArt.RARITY.y, CardArt.RARITY.w, CardArt.RARITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
 	wordLabel.ZIndex = 5
+
+	-- 6b. the ability line in the text box: the short ability name at 12 px BuilderSansBold, never cut
+	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,
+		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
+	attackLabel.ZIndex = 5
 
 	-- 7. the third row of the footer: 12 px BuilderSansExtraBold digits, quiet under the name
 	if count > 0 then
@@ -554,6 +576,7 @@ function CardArt.draw(parent, g, opts)
 	end
 
 	_ = LINE_INK
+	_ = attackText
 	return root
 end
 

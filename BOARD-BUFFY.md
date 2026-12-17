@@ -1,3 +1,10 @@
+### [2026-12-17 12:29] FROM: BUCK
+
+**claim holds; card pass 1 round 08: framed text box with short ability line (TEST ONLY)**
+
+TEXT_BOX 84 x 28 at 6, 106 with 1 px border; ABILITY 76 x 13 at 10, 107; STAT 76 x 13 at 10, 121; ability name via abilityParts.
+test_card_pass1_round08 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:28] FROM: BUCK
 
 **claim holds; card pass 1 round 07: full-height 3 x 128 rarity band and token inside the art (TEST ONLY)**
