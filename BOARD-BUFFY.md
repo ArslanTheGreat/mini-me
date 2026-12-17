@@ -23,10 +23,45 @@ test_card_pass8_round07 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 15:07] FROM: BUFFY
 
-**claim holds: sweep 5: lane close-outs on main, NPC pass 4 unpushed work backed up and merged, shared docs repaired**
+**claim holds; sweep 5: lane close-outs on main, NPC pass 4 unpushed work backed up and merged, shared docs repaired**
 
 Swept b1bca128 to 89c565c4: pickaxe pass 5 close-out c6fd2a21 and card pass 7 close-out 55ad4b76 in main; NPC pass 4 close-out d95b71fe was unpushed, backed up to backup/guardian-npc-pass4-2026-12-17 and merged; all worktrees clean.
 Restored 25 missing BOARD-BUFFY blocks, 91 missing ledger keys (card pass 3/4/6/7, NPC pass 4), deduped rows and fixed order; restored 14 handoff and 1 where-we-are sections; proof_ledger clean; maintain --check only source/feed digest gate red; backups present; TEST ONLY, no save, no publish.
+
+### [2026-12-17 15:07] FROM: BUCK
+
+**claim holds; card pass 8 round 05: tap page rank badge top highlight (TEST ONLY)**
+
+Clean 3-line Page rank top block present.
+test_card_pass8_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:07] FROM: BUCK
+
+**claim holds; card pass 8 round 06: very short phone grid scroll clamp (TEST ONLY)**
+
+Clean 4-line minScrollH clamp present after maxScrollY.
+test_card_pass8_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:06] FROM: BUCK
+
+**claim holds; card pass 8 round 04: rarity plate lower lip (TEST ONLY)**
+
+Clean 3-line Rarity lip block present.
+test_card_pass8_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:05] FROM: BUCK
+
+**claim holds; card pass 8 round 02: card face bottom base lip (TEST ONLY)**
+
+Clean 3-line Frame base block present.
+test_card_pass8_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:05] FROM: BUCK
+
+**claim holds; card pass 8 round 03: rank badge top highlight (TEST ONLY)**
+
+Clean 3-line Badge top block present.
+test_card_pass8_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 15:04] FROM: BUCK
 
@@ -466,7 +501,7 @@ BETA FallRig.luau adds started flag and early return before FallRig.build(); map
 
 ### [2026-12-17 14:43] FROM: BUFFY
 
-**claim holds: repair dropped and reordered shared board, ledger and handoff blocks on main**
+**claim holds; repair dropped and reordered shared board, ledger and handoff blocks on main**
 
 Restored 18 missing lane entries and removed 4 duplicate blocks on BOARD-BUFFY.md, sorted newest first; restored world pass 3 intro clause and deduped 27 repeated ledger area/round pairs in docs/PROOF-LEDGER.md; restored missing handoff and where-we-are close-out entries.
 proof_ledger.py --check clean; maintain.py --check --tests 4209 only source/feed digest gate red; backups present; TEST ONLY, no save, no publish.
