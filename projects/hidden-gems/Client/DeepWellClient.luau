@@ -42,6 +42,13 @@ local RANK_COLORS = {
 }
 local PULL_TIME = 3.5
 
+local function finiteNumber(value, fallback: number): number
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+		return fallback
+	end
+	return value
+end
+
 local function viewportW(): number
 	local camera = workspace.CurrentCamera
 	-- Pass 5 round 19: a missing camera must fall back to a 320 px phone, never a 1280 desktop.
@@ -414,22 +421,24 @@ local function applyState(s)
 	if type(s) ~= "table" then return end
 	state = s
 	costLabel.Text = "COST 50 PER PULL"
-	local dust = s.dust or 0
-	if type(dust) ~= "number" or dust ~= dust or dust == math.huge or dust == -math.huge then
-		dust = 0
-	end
+	local dust = finiteNumber(s.dust, 0)
 	shownDust = dust
 	dustLabel.Text = string.format("%d SHARDS", dust)
 	dustChip.Visible = (math.floor(dust) > 0)
-	balanceLabel.Text = string.format("SHARDS %d", s.dust or 0)
+	balanceLabel.Text = string.format("SHARDS %d", dust)
 	-- a currency is only on the HUD once the player has held some of it
-	balanceLabel.Visible = (s.dust or 0) > 0
-	pityLabel.Text = string.format("PITY  %d/40 A+    %d/200 S+", s.pityA or 0, s.pityS or 0)
-	local collection = s.collection or {}
+	balanceLabel.Visible = dust > 0
+	local pityA = finiteNumber(s.pityA, 0)
+	local pityS = finiteNumber(s.pityS, 0)
+	pityLabel.Text = string.format("PITY  %d/40 A+    %d/200 S+", pityA, pityS)
+	local collection = type(s.collection) == "table" and s.collection or {}
 	local owned = {}
 	for id, count in pairs(collection) do
-		if count and count > 0 then
-			table.insert(owned, string.format("%s x%d", string.upper(id), count))
+		if type(id) == "string" then
+			local n = finiteNumber(count, 0)
+			if n > 0 then
+				table.insert(owned, string.format("%s x%d", string.upper(id), math.floor(n)))
+			end
 		end
 	end
 	table.sort(owned)
@@ -584,7 +593,7 @@ end)
 
 player:GetAttributeChangedSignal("DW_Shards"):Connect(function()
 	local d = player:GetAttribute("DW_Shards")
-	if type(d) == "number" then
+	if type(d) == "number" and d == d and d ~= math.huge and d ~= -math.huge then
 		state.dust = d
 		balanceLabel.Text = string.format("SHARDS %d", d)
 		tickDust(shownDust, d)
