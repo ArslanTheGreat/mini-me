@@ -1,5 +1,12 @@
 ### [2026-12-17 02:34] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 12: PickaxeSwing.attach requires a parented character (TEST ONLY)**
+
+attach checked the Tool parent but not the character parent, so a detached or destroyed character could store a swing anchor.
+PickaxeSwing.attach now returns nil when character.Parent is nil before it validates the tool. Focused pass 14 round 12 test passes; all 475 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:34] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 11: PickaxeSwing.attach refuses a disabled pickaxe (TEST ONLY)**
 
 attach accepted a disabled or locked pickaxe, so it stored the equip anchor and returned the shoulder joint for a tool that cannot swing.
