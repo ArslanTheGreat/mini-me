@@ -1,5 +1,12 @@
 ### [2026-12-17 14:51] FROM: BUCK
 
+**claim holds; card pass 7 round 14: party edge max fit capped at three (TEST ONLY)**
+
+Fault/gap: an infinite or huge viewport height made maxFit unbounded past the three billboard slots and the party edge loop. Fix: cap maxFit at 3 after the pass 6 fit block and trim again; pinned fit block, slot positions and sizes kept. No Boofy read-only file touched.
+test_card_pass7_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
 **claim holds; card pass 7 round 13: tiny phone scroll bottom clamp (TEST ONLY)**
 
 Fault/gap: when filters wrapped to many rows on a very narrow short phone, scrollY went past the screen bottom and the 80 px scroll floor sat below the viewport. Fix: clamp scrollY to screenH - 140 with 52 floor and recompute scrollH before scroll position and size; pinned scroll floor and size kept. No Boofy read-only file touched.

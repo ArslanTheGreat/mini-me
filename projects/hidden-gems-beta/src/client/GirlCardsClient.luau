@@ -135,6 +135,12 @@ local function drawEdge()
 	while #others > maxFit do
 		table.remove(others)
 	end
+	if maxFit > 3 then
+		maxFit = 3
+	end
+	while #others > maxFit do
+		table.remove(others)
+	end
 	for i, girl in ipairs(others) do
 		local slot = Instance.new("Frame")
 		slot.Name = "Slot " .. girl.id

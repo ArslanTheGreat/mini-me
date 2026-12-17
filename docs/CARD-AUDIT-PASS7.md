@@ -95,4 +95,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round13.py` failed first, then passed; test_card_pass5_round16, test_card_pass6_round08 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - party edge max fit capped at three
+
+- **Fault / gap:** an infinite or very large viewport height let `maxFit` grow past the three party slots.
+- **Fix:** after the pass 6 fit block, `maxFit` is capped at 3 and the party slots are trimmed to the cap again before drawing.
+- **Test:** `scripts/test/test_card_pass7_round14.py` failed first, then passed; test_card_pass6_round07, test_card_pass5_round15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
