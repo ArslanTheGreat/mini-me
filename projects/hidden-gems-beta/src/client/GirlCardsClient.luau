@@ -1199,7 +1199,7 @@ function refreshAllNow()
 	refreshCompanion()
 	drawEdge()
 	drawPageNow()
-	if detail and detail.Visible and detailGirlId ~= nil then
+	if detail and detail.Visible and detailGirlId ~= nil and (type(detailGirlId) == "string" or (type(detailGirlId) == "number" and detailGirlId == detailGirlId and detailGirlId ~= math.huge and detailGirlId ~= -math.huge)) then
 		openDetail(detailGirlId)
 	end
 end

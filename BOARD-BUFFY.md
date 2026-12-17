@@ -1,5 +1,12 @@
 ### [2026-12-17 17:31] FROM: BUCK
 
+**claim holds; card look pass 12 round 16: detail refresh valid id (TEST ONLY)**
+
+GirlCardsClient refreshAllNow checks detailGirlId is a string or finite number before reopening detail.
+test_card_pass12_round16 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:31] FROM: BUCK
+
 **claim holds; card look pass 12 round 15: detail bad row cleanup (TEST ONLY)**
 
 GirlCardsClient cleans detail state when openDetail resolves a non-table row.

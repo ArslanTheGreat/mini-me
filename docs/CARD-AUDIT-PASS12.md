@@ -108,3 +108,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** clear detailGirlId, reset the title and hide the panel when the resolved row is not a table
 - **Test:** `scripts/test/test_card_pass12_round15.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** GirlCardsClient cleans detail state when openDetail resolves a non-table row. TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - detail refresh valid id
+
+- **Fault / gap:** refreshAllNow reopened the detail panel for any non-nil detailGirlId, including a bad non-finite numeric id
+- **Fix:** reopen detail on refresh only when detailGirlId is a string or finite number
+- **Test:** `scripts/test/test_card_pass12_round16.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** GirlCardsClient refreshAllNow checks detailGirlId is a string or finite number before reopening detail. TEST ONLY, 0 Studio Play frames.
