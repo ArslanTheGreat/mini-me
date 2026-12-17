@@ -1,60 +1,78 @@
-# CARD-LOOK-RESEARCH — what makes a card read as a real card
+# CARD-LOOK-RESEARCH - how Yu-Gi-Oh! and Pokemon cards are built, and what our cards take
 
-Read date: 2026-12-17. Master's words: "maybe that chat can make the card look better not the
-picture of the girl but like how the card looks" and "the card is too thin idk maybe look more
-like a Pokemon or yugioh or u could do research into games on roblox and come up wit something".
-
-This page is the research step before the card look redesign. It reads published guides and
-Roblox Creator documentation; no Roblox game was opened live from this cloud chat, so the
-Roblox game rows below are what those guides and pages describe, not a screen measured here.
-The number each rule turns into is in `docs/CARD-UI-SPEC.md` section 12 and in
+Read date: 2026-12-17. Master's words of 17 Dec 2026: "the floating cards need an update. Make
+them wider and more like Yu-Gi-Oh or Pokemon cards, and make them look nice." This page is the
+research step before the floating-card redesign. It reads published guides and Roblox Creator
+documentation; no Roblox game was opened live from this cloud chat, so the Roblox game rows
+below are what those guides and pages describe, not a screen measured here. The numbers this
+page turns into are in `docs/CARD-UI-SPEC.md` section 13 and in
 `projects/hidden-gems-beta/src/shared/CardArt.luau`.
 
 ## 1. Pokemon TCG
 
-Sources: [Zukan, How to read a Pokemon card](https://getzukan.com/academy/guides/how-to-read-a-pokemon-card)
-(read 2026-12-17); [MyDex TCG, How to Read Pokemon Cards](https://www.mydextcg.com/blog/how-to-read-pokemon-cards-complete-anatomy-guide);
-[TCG Protectors, Pokemon Card Anatomy & Rarity Guide](https://tcgprotectors.com/blogs/pokemon-blog/pokemon-card-anatomy-rarity-guide);
-[PokeMasters, How to Read a Pokemon Card](https://pokemasterstcg.com/article/147-how-to-read-a-pokemon-card);
-[Pokemon Support, Trading Card Game database](https://support.pokemon.com/hc/en-us/articles/360001025274-How-do-I-use-the-Trading-Card-Game-database).
+Sources (read 2026-12-17): [Zukan, How to read a Pokemon card](https://getzukan.com/academy/guides/how-to-read-a-pokemon-card);
+[TCG Protectors, 2025 Pokemon Card Anatomy & Rarity Guide](https://tcgprotectors.com/blogs/pokemon-blog/pokemon-card-anatomy-rarity-guide)
+(updated 7 Oct 2026 for the Mega Evolution layout); [MyDex TCG, How to Read Pokemon Cards](https://www.mydextcg.com/blog/how-to-read-pokemon-cards-complete-anatomy-guide)
+(checked 27 Aug 2026, expanded 9 Oct 2026); [GetCardex, How to Read a Pokemon Card](https://getcardex.app/guides/how-to-read-a-pokemon-card)
+(17 Sep 2026); [UltraBall, How to Read a Pokemon Card](https://ultraball.com/guides/how-to-read-a-pokemon-card)
+(8 Dec 2026); [TurnZero HQ, How to Read a Pokemon Card](https://turnzerohq.com/pokemon/how-to-read-a-pokemon-card)
+(27 Sep 2026); [PokeMasters, How to Read a Pokemon Card](https://pokemasterstcg.com/article/147-how-to-read-a-pokemon-card)
+(22 Jun 2026); [TechTroTree, How to Read a Pokemon Card](https://techtrotree.co.uk/guides/how-to-read-a-pokemon-card)
+(16 Oct 2026).
 
 | part | where it sits | what the guides say it does |
 |---|---|---|
 | border / frame | all around the card | frames the whole face and separates it from the table or screen behind it |
-| name and stage | top left, in the title bar | the name is the first thing read; stage sits with it |
-| HP and type symbol | top right | the one number and the coloured type icon, on the same top line as the name |
-| art window | upper half, under the title bar | the artwork, the biggest single area of the card |
-| ability and attacks | middle, under the artwork | a framed text area: ability/attack name, energy cost, damage and effect |
+| stage, name, HP, type | top band: stage + name top left, HP + type symbol top right | the first line read; HP is the one big number, type is a coloured symbol |
+| art window | upper middle, under the title band | the artwork, the largest single area of the card |
+| ability and attacks | middle, under the artwork | a framed text area: ability name in colour, then each attack with energy cost, attack name, damage and effect |
 | weakness, resistance, retreat cost | a row along the bottom of the text box | the small stat strip that reads at a glance |
-| rarity symbol, set code, collector number, regulation mark | bottom small print | the rarity is a **symbol** (circle, diamond, star), not only a colour |
+| species bar | a thin line under the artwork on modern cards | Pokedex number, category, height and weight; flavour, no rules |
+| rarity symbol, set code, collector number, regulation mark | bottom small print, bottom left | the rarity is a **symbol** (circle, diamond, star) plus colour and finish, not only a colour |
 
-Read order: top to bottom (name/HP -> art -> attacks -> stat strip -> small print). Every part
-has its own boxed home; the rarity has a shape token as well as colour.
+Rarity shine: TCG Protectors (7 Oct 2026) lists the 2026 symbols as circle Common, diamond
+Uncommon, star Rare, black double star Double Rare, silver double star Ultra Rare, one gold
+star Illustration Rare, two gold stars Special Illustration Rare and three gold stars Hyper
+Rare. The shine itself is a printed finish on the card: a holographic picture (holo), the
+reverse-holo pattern, textured full art and gold stars for the top rarities. The layout does
+not change shape with rarity: the symbol and the finish carry the rarity.
+
+Read order: top to bottom (name/HP/type -> art -> attacks -> stat strip -> small print).
 
 ## 2. Yu-Gi-Oh!
 
-Sources: [Yugipedia, Card layout](https://yugipedia.com/wiki/Card_layout) and
-[Yugipedia, Card text](https://yugipedia.com/wiki/Card_text) (read 2026-12-17);
-[Zukan, How to read Yu-Gi-Oh! cards](https://getzukan.com/academy/guides/how-to-read-yugioh-cards);
-[TurnZero HQ, How to Read a Yu-Gi-Oh! Card](https://turnzerohq.com/yugioh/how-to-read-a-yugioh-card);
-[The Ludarium, How to Read a Yu-Gi-Oh! Card](https://theludarium.com/academy/yugioh/how-to-read-a-yugioh-card);
-[Out of Games, Card Anatomy 101](https://outof.games/realms/yugioh/guides/146-understanding-how-yu-gi-oh-cards-are-layed-out-card-anatomy-101/);
-[Samurai Sword Tokyo, How to Read a Japanese Yu-Gi-Oh! Card](https://samuraiswordtokyo.com/blogs/news/how-to-read-japanese-yugioh-cards).
+Sources (read 2026-12-17): [Yugipedia, Card layout](https://yugipedia.com/wiki/Card_layout),
+[Yugipedia, Rarity](https://yugipedia.com/wiki/Rarity), [Yugipedia, Ultimate Rare](https://yugipedia.com/wiki/Ultimate_Rare)
+and [Yugipedia, Secret Rare](https://yugipedia.com/wiki/Secret_Rare);
+[Zukan, How to read Yu-Gi-Oh! cards](https://getzukan.com/academy/guides/how-to-read-yugioh-cards)
+(11 Nov 2026); [TurnZero HQ, How to Read a Yu-Gi-Oh! Card](https://turnzerohq.com/yugioh/how-to-read-a-yugioh-card)
+(27 Sep 2026); [Misprint.com, How to Read a Yu-Gi-Oh Card](https://www.misprint.com/posts/how-to-read-a-yugioh-card)
+(25 Jun 2026); [CollectorDream, Yu-Gi-Oh! Card Rarities Explained](https://collectordream.com/blog/yu-gi-oh-card-rarities-explained)
+(29 Oct 2026); [rip.fan, Yu-Gi-Oh! Rarities Explained](https://rip.fan/guides/yu-gi-oh-rarities-explained)
+(11 Oct 2026).
 
 | part | where it sits | what the guides say it does |
 |---|---|---|
-| frame | the whole card around art and text | its colour names the card type (monster, spell, trap and the extra-deck kinds); one frame shape, many colours |
+| frame | the whole card around art and text | its colour names the card type; one frame shape, many colours |
 | name bar | a bar across the top | the card name starts at the left |
-| attribute symbol | round icon at the top right | seventh cue that works at a glance |
-| level stars | a row under the name, right aligned | the level, as repeated small symbols |
+| attribute symbol | round icon at the top right of the name bar | one of seven attributes; works at a glance |
+| level / rank stars | a row under the name, right aligned for Level | the level as repeated small symbols; Xyz rank sits left |
 | artwork | a boxed window with a card image border | the art sits inside its own bordered window |
-| card number | right side, just under the artwork | a short strip between art and text box |
-| type line + text box | top of the bordered description box, then the effect or flavour text | the first line in square brackets is the type; the rest is the description |
+| card number and edition | a short strip just under the artwork | set code, edition and card number |
+| type line + text box | top of the bordered description box, then the effect or flavour text | the first line is the type; the rest is the effect or lore |
 | ATK / DEF | bottom right of the text box | the two numbers in a stat strip at the bottom |
 | passcode, copyright, hologram | bottom edge | small print under the stat strip |
 
-Every text area has a visible border. The card reads frame -> name bar -> level -> art window ->
-type line -> description box -> stat numbers.
+Rarity shine: CollectorDream (29 Oct 2026) and rip.fan (11 Oct 2026) describe the finish
+ladder. Common has no foil. Rare has a silver foil name. Super Rare has a holofoil artwork
+(modern ones also foil the level and attribute icons). Ultra Rare adds a gold foil name.
+Secret Rare adds rainbow foil on the name and a diagonal foil pattern on the artwork.
+Ultimate Rare is embossed with a raised 3D varnish. Ghost Rare has silver-ish art with a
+ghostly look. Starlight Rare lays a lattice holo over almost the whole card, border
+included. The frame shape stays the same; the finish and the name treatment carry the rarity.
+
+Read order: frame -> name bar -> attribute and level -> art window -> card number strip ->
+type line and text box -> ATK/DEF -> bottom small print.
 
 ## 3. Roblox card and inventory games
 
@@ -63,19 +81,19 @@ and [the same repo's game index](https://github.com/MarkRuiz00/RbxUiStudio/blob/
 [Playqub, Roblox Card Pack Games](https://playqub.it/blog/roblox-card-pack-games) (11 Nov 2026);
 [TCG Shop DB, The card display object](https://tcgshopdb.com/entries/the-card-display-object);
 [Roblox, Pet Simulator Shop GUI example](https://robloxguimaker.dev/examples/pet-simulator-shop-gui);
-[Telamon: Card Shop Simulator](https://www.roblox.com/games/74057093569146/Telamon-Card-Shop-Simulator) and
-[Card Collectors](https://www.roblox.com/games/96682842174906/Card-Collectors) game pages.
-The older screens in `docs/CARD-UI-RULES.md` (Fisch, Pet Simulator 99, Anime Vanguards, Sol's RNG,
-Grow a Garden, Clash Royale, Marvel Snap) are still the measured reference for tile density and
-text size and were re-read for this page.
+[Telamon: Card Shop Simulator](https://www.roblox.com/games/74057093569146/Telamon-Card-Shop-Simulator)
+and [Card Collectors](https://www.roblox.com/games/96682842174906/Card-Collectors) game pages.
+The older screens in `docs/CARD-UI-RULES.md` (Fisch, Pet Simulator 99, Anime Vanguards, Sol's
+RNG, Grow a Garden, Clash Royale, Marvel Snap) are still the measured reference for tile
+density and text size and were re-read for this page.
 
 | source | pattern worth taking |
 |---|---|
 | Pet Simulator 99 notes | a collectible tile shows the **object first**, with the count/value in a corner; the tooltip card repeats the name and prints the rarity in colour |
-| RbxUiStudio game index | "the same rarity ladder everywhere": players read one rarity language across the inventory, the tooltip and the shop; cards in the grid share one template |
+| RbxUiStudio game index | "the same rarity ladder everywhere": one rarity language across the inventory, the tooltip and the shop; cards in the grid share one template |
 | Playqub card-pack survey (39 games, Nov 2026) | Roblox card games borrow booster packs, binders, shinies and graded slabs; rarity tiers (common up to secret/void) are the main hook, and most games add a rarer version of the same card |
 | TCG Shop DB card display | a card is built from separate pieces: a centre frame, a border, an art background and a description background, fade bars and text on the face |
-| Roblox UI docs | `UIStroke` gives a border with adjustable thickness and `ApplyStrokeMode = Border`; `UICorner` rounds corners and turns a box into a pill past half its short side; `UIAspectRatioConstraint` keeps a card's ratio fixed |
+| Roblox UI docs | `UIStroke` gives a border with adjustable thickness and `ApplyStrokeMode = Border`; `UICorner` rounds corners and turns a box into a pill past half its short side; `UIAspectRatioConstraint` keeps a ratio fixed |
 
 Roblox's own Creator Hub pages used for the UI limits:
 [UI appearance modifiers](https://create.roblox.com/docs/ui/appearance-modifiers),
@@ -84,52 +102,68 @@ Roblox's own Creator Hub pages used for the UI limits:
 
 ## 4. What all the references agree on: six parts of a card
 
-1. **Frame** — one continuous border around the whole object. It is the same rounded shape for
-   every card; rarity or type changes a strip or a symbol, not the outline.
-2. **Art window** — a boxed window in the upper part with its own edge, and the largest area.
-3. **Name bar** — a solid bar that carries the name in the heaviest type on the card.
-4. **Rarity or type strip** — a thin solid strip that names the rank or the type in words, with a
+1. **Frame** - one continuous border around the whole object. It is the same rounded shape
+   for every card; rarity changes a strip, a symbol or a finish, not the outline.
+2. **Art window** - a boxed window in the upper part with its own edge, and a large area.
+3. **Title bar** - a solid bar at the top that carries the name in the heaviest type.
+4. **Rarity or type strip** - a thin solid strip that names the rank or the type, with a
    colour and a shape or symbol so it survives colour blindness and a compressed video.
-5. **Stat strip** — a solid row with the numbers or labels at a glance (level, HP, ATK/DEF,
-   weakness and retreat).
-6. **Description box / page** — a framed text area for the ability or lore: a box on the card
-   face, and the expanded page under the card when it is opened.
+5. **Stats** - a solid row or box with the numbers at a glance (level, HP, ATK/DEF).
+6. **Text box / description page** - a framed text area for the ability, plus the expanded
+   page under the card when it is opened.
 
-## 5. What we take to Hidden Gems, at 72 x 130
+## 5. What we take to Hidden Gems, at 96 x 140
 
-Our card is **72 x 130** px in `HudLayout.CARD_W` / `CARD_H` (read-only, Boofy's file) and in the
-locked `card-size` row of `docs/UI-CONTRACT.md`. A real Pokemon or Yu-Gi-Oh card is proportionally
-wider (about 0.68 to 0.72 width over height); ours is 0.55. The collection grid, the party edge
-and the reveal are all built on 72 x 130 and "a card never draws under that size", so the look
-redesign keeps the locked size and adds frame weight and card anatomy inside that box. The art
-window stays **60 x 56 at 6, 6** (`card-art` row, locked) and her portrait art is untouched.
+Master asked for wider cards. A real Yu-Gi-Oh! card is about **59 x 86 mm (0.686 width over
+height)** and a Pokemon card is about **63 x 88 mm (0.716)**. Our old card face was 72 x 130
+(**0.554**), which is why it read as a thin tile. The new card face is **96 x 140 (0.686)**:
+the same height category, 24 px wider, on the Yu-Gi-Oh! ratio and close to Pokemon. The
+collection grid drops to **two columns at 320 px** (2 x 96 + 6 = 198 px inside the 296 px
+area) instead of three thin columns; 3 columns fit at 360 px and wider, 4 at 480 px, 5 at
+568 px. A card never scales under its design size.
 
-| card part | our design at 72 x 130 | bible check |
+| card part | our design at 96 x 140 | bible check |
 |---|---|---|
-| **frame** | card face `#362F28`, 2 px rim `UIStroke` `#6E675C`, 1 px inner hairline `#171310`, rounded corner 8 px | one rounded shape for every girl, no halo, no gold, no purple, no rainbow |
-| **art window** | 60 x 56 at 6, 6 with a 1 px `#171310` edge; her drawn face, crest and the uploaded picture layer unchanged | the same art as before, fallback face still drawn under the picture |
-| **name bar** | 60 x 34 solid bar at 6, 62 (`#2A2420`) with a 1 px rule under it; name 16 / 14 / 13 px `BuilderSansBold`, wrapped, measured, never cut | name still 16 px first, 12 px floor |
-| **rarity strip** | 60 x 14 solid strip at 6, 96 (`#191614`); rarity word 12 px `BuilderSans` in the rank colour; keeps the 3 px rank edge band at x 6..9 and the 10 x 10 shape token at 56, 6 | subtle rarity cue: band + token + word; no distinct frame shapes |
-| **stat strip** | 60 x 14 solid strip at 6, 110 (`#131110`); `LEVEL n` 12 px `BuilderSansExtraBold` `#CEC6BA` | 12 px smallest label, fixed size, never `TextScaled` |
-| **description page** | framed page: name bar with rank band, ability pill, framed description box, stat strip (gem/family/trade/rank and level/bond), heritage line | expanded description sits under the girl card; no new colours |
+| **frame** | card face `#362F28`, 2 px rim `#6E675C`, 1 px inner hairline `#171310`, 8 px corner | one rounded shape for every girl; no gold, no purple frame, no rainbow, no halo |
+| **Title bar** | 84 x 32 at 6, 6, solid `#2A2420` with a 1 px rule at y 37; name 16 / 14 / 13 px `BuilderSansBold` in a 76 x 32 row at 10, 6, wrapped, measured, never cut | name still 16 px first, 12 px floor |
+| **Art window** | 84 x 50 at 6, 40 with a 1 px edge; her drawn face, crest and the uploaded picture layer unchanged; a 54 x 50 portrait stage keeps her face from stretching | the same art as before, fallback face still drawn under the picture |
+| **Rarity strip** | 84 x 14 at 6, 91, solid `#191614`; rarity word 12 px `BuilderSans` in the rank colour; static 1 px `Rarity shine` line at 6, 91 in the rank colour (35% transparent) | subtle rarity cue: band + token + word + static top line; no distinct frame shapes |
+| **Stats** | inside the text box: `LV n` and `BOND p%` at 12 px `BuilderSansExtraBold` `#CEC6BA` on its bottom row | 12 px smallest label, fixed size, never `TextScaled` |
+| **Text box** | 84 x 28 at 6, 106, solid `#131110` with a 1 px border; ability name 12 px `BuilderSansBold` on the first row, stats on the second | reads like a Yu-Gi-Oh! effect box; full sentence stays on the description page |
+| **rarity cue** | 3 px rank edge band at 6, 6 (84 x 128 area height 128), 10 x 10 shape token at 80, 40 on the art corner, rarity word, static shine line | no gold, no purple frame, no rainbow foil, no halo, no animated effect |
+| **Description page** | `CardArt.page`: 2 px rim, title bar with rank band, ability pill, framed description box, stat strip (facts + `LV n - BOND p%`), heritage line | expanded description sits under the card; no new colours |
 
-Roblox UI limits checked for this build: `UIStroke` with `ApplyStrokeMode = Border` for the rim
-and the box edges, `UICorner` at 8 px (well under half of the 72 px width, so it stays a rounded
-rectangle), and no `UIAspectRatioConstraint` because the locked 72 x 130 frame already has its
-ratio.
+Rarity shine, the Hidden Gems way: the real games use foil, gold names, rainbow foil and
+lattice holo for top rarities. Our card bible bans gold, purple frames, rainbow and halos,
+so we take only the **placement** of the finish: a static 1 px highlight line along the top
+of the rarity strip in the girl's rank colour, at 35% transparency. It has one shape, no
+animation, no gradient, no extra frame and works for every rarity. The rank cue stays the
+three approved pieces: 3 px band, shape token, rarity word.
+
+Roblox UI limits checked for this build: `UIStroke` with `ApplyStrokeMode = Border` for the
+rim and box edges, `UICorner` at 8 px (well under half of the 96 px width, so it stays a
+rounded rectangle), and no `UIAspectRatioConstraint` because the design itself carries the
+96 x 140 ratio.
 
 ## 6. Sources (all read 2026-12-17)
 
-- Pokemon TCG anatomy: https://getzukan.com/academy/guides/how-to-read-a-pokemon-card ;
-  https://www.mydextcg.com/blog/how-to-read-pokemon-cards-complete-anatomy-guide ;
+- Pokemon TCG anatomy and rarity: https://getzukan.com/academy/guides/how-to-read-a-pokemon-card ;
   https://tcgprotectors.com/blogs/pokemon-blog/pokemon-card-anatomy-rarity-guide ;
+  https://www.mydextcg.com/blog/how-to-read-pokemon-cards-complete-anatomy-guide ;
+  https://getcardex.app/guides/how-to-read-a-pokemon-card ;
+  https://ultraball.com/guides/how-to-read-a-pokemon-card ;
+  https://turnzerohq.com/pokemon/how-to-read-a-pokemon-card ;
   https://pokemasterstcg.com/article/147-how-to-read-a-pokemon-card ;
+  https://techtrotree.co.uk/guides/how-to-read-a-pokemon-card ;
   https://support.pokemon.com/hc/en-us/articles/360001025274-How-do-I-use-the-Trading-Card-Game-database
-- Yu-Gi-Oh anatomy: https://yugipedia.com/wiki/Card_layout ; https://yugipedia.com/wiki/Card_text ;
+- Yu-Gi-Oh! layout and rarity shine: https://yugipedia.com/wiki/Card_layout ;
+  https://yugipedia.com/wiki/Card_text ; https://yugipedia.com/wiki/Rarity ;
+  https://yugipedia.com/wiki/Ultimate_Rare ; https://yugipedia.com/wiki/Secret_Rare ;
   https://getzukan.com/academy/guides/how-to-read-yugioh-cards ;
   https://turnzerohq.com/yugioh/how-to-read-a-yugioh-card ;
-  https://theludarium.com/academy/yugioh/how-to-read-a-yugioh-card ;
-  https://outof.games/realms/yugioh/guides/146-understanding-how-yu-gi-oh-cards-are-layed-out-card-anatomy-101/ ;
+  https://www.misprint.com/posts/how-to-read-a-yugioh-card ;
+  https://collectordream.com/blog/yu-gi-oh-card-rarities-explained ;
+  https://rip.fan/guides/yu-gi-oh-rarities-explained ;
   https://samuraiswordtokyo.com/blogs/news/how-to-read-japanese-yugioh-cards
 - Roblox card and inventory games: https://github.com/MarkRuiz00/RbxUiStudio/blob/main/juegos/pet-simulator-99.md ;
   https://github.com/MarkRuiz00/RbxUiStudio/blob/main/juegos/README.md ;

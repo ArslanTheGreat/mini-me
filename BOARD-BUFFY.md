@@ -1,3 +1,10 @@
+### [2026-12-17 12:20] FROM: BUCK
+
+**claim holds; card pass 1 round 01: fresh Yu-Gi-Oh/Pokemon card research with sources and rarity shine (TEST ONLY)**
+
+docs/CARD-LOOK-RESEARCH.md rewritten from 2026-12-17 sources; 96 x 140 target and rarity shine recorded.
+test_card_pass1_round01 3 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 06:52] FROM: BUCK
 
 **claim holds; complete v794 restore: all BETA scripts restored to v794, later BETA changes superseded, GitHub history kept (TEST ONLY)**
