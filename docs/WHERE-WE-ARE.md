@@ -1,6 +1,6 @@
 ## Update 2026-12-17 16:53 Central (Thursday) - card pass 10 closed on the repo side (TEST ONLY)
 
-- 20 fresh pass 10 rounds closed on the repo side: `Art base`, `Rarity start`/`Rarity end`, `Frame left`, `Plate top`, `Back shadow base`, `cinemaLine` stroke, `Page stat foot`, `Description foot`, `Page base`, `Page top`; short-screen filter hide; nil/NaN `byId` guard; boolean-only `togglePage`; whitespace name/id fallbacks; chip control cleanup; whitespace `EdgeMenu` guard; pass 10 guard. Focused card suite OK (skipped=31); full discovery count 4562; 0 Studio Play frames; checklist owed on TahaLaptop. `test_map_pass3_round5` fixed outside lane and passes.
+- 20 fresh pass 10 rounds closed on the repo side: `Art base`, `Rarity start`/`Rarity end`, `Frame left`, `Plate top`, `Back shadow base`, `cinemaLine` stroke, `Page stat foot`, `Description foot`, `Page base`, `Page top`; short-screen filter hide; nil/NaN `byId` guard; boolean-only `togglePage`; whitespace name/id fallbacks; chip control cleanup; whitespace `EdgeMenu` guard; pass 10 guard. Focused card suite OK (skipped=31); full discovery count 4576; 0 Studio Play frames; checklist owed on TahaLaptop. `test_map_pass3_round5` fixed outside lane and passes.
 
 ## Update 2026-12-17 16:51 Central - NPC pass 6 v794 closed on the repo side (TEST ONLY)
 

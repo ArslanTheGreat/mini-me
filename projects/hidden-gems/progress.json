@@ -1106,7 +1106,7 @@
     }
   ],
   "checks": [
-    "Card pass 10 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass10_roundN tests failed first then passed; focused card suite OK (skipped=31); full discovery count 4562; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
+    "Card pass 10 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass10_roundN tests failed first then passed; focused card suite OK (skipped=31); full discovery count 4576; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
     "The source/content digest gate and local docs/link gate pass through maintain.py with 4576 Python tests mirrored.",
     "Card look pass 2 repo checks (TEST ONLY, 0 Studio Play frames): test_card_look_pass2.py 12 OK; test_card*.py 315 OK (skipped=34); test_ui_contract.py 2 OK; BETA/map CardArt, GirlCardsClient and GirlCompanions byte-identical; proof_ledger.py --check and queue_check clean; maintain mirror synced to the full-suite count.",
     "Pickaxe feel pass 8 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 723 tests OK (skipped=223); full suite Ran 4467 tests, FAILED (failures=1, errors=3, skipped=1855) with all 4 outside-lane world/map failures untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
@@ -3305,8 +3305,8 @@
     "0 Studio Play frames; runtime travel prompt not viewed in Studio.",
     "NPC pass 6 area outfits/faces/skin/accent and invalid colour/id fallbacks, role breathing, area sway, paused walker stillness, root C0 roll, speed-scaled shoulder roll, case-insensitive doorway clearance, 12.5-stud fallback spacing, dt stuck nudge, clipped line punctuation, title-cased fallback names, TalkBox hide/scan cleanup and Guidance prompt prune/dedupe are source/headless-tested only; check on TahaLaptop in real Studio Play with frames and zero Output errors."
   ],
-  "source_hash": "11cdc36029c34eadc35bd8ba179a5300d71fa0e450f915131c79f75480d9baf9",
-  "content_hash": "e114531246e8b20ef38509b796ad7ac30cbb7922ec6a3e2cc75333cc292d01f8",
+  "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
+  "content_hash": "b596aa960e4f410b29f88de9d44defb38cc2fa23b608960c4fb037f80fb6f422",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],

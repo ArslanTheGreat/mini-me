@@ -4,7 +4,7 @@
 
 **Card pass 10 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/CARD-AUDIT-PASS10.md`, 20 ledger rows `TEST ONLY` with round hashes. Added `Art base`, `Rarity start`, `Rarity end`, `Frame left`, `Plate top`, `Back shadow base`, `cinemaLine` stroke, `Page stat foot`, `Description foot`, `Page base`, `Page top`; short-screen filter bar hide on overlap; nil/NaN `byId` guard; boolean-only `togglePage`; whitespace-only name/id fallbacks on card face, page heading, reveal cinema and slots; chip control cleanup; whitespace `EdgeMenu` guard; pass 10 guard.
 
-**Checks:** 20 focused pass 10 tests fail-first then OK; focused card suite OK (skipped=31); full discovery count 4562; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean. `test_map_pass3_round5` is fixed outside this lane and passes 3 tests.
+**Checks:** 20 focused pass 10 tests fail-first then OK; focused card suite OK (skipped=31); full discovery count 4576; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean. `test_map_pass3_round5` is fixed outside this lane and passes 3 tests.
 
 **Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS10.md`; card face and plate caps, tap page feet and top, billboard base and reveal hint stroke, short-phone filter hide, bad row/name/id and chip cleanup, performance and cleanup.
 
