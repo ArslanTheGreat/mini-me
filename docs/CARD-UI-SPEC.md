@@ -239,7 +239,7 @@ the page `text()` helper, and the neutral stone rules. It adds quiet card polish
 | small-screen stat | `statText(level, bondPercent)` measures `LV n - BOND p%` with `TextService:GetTextSize` (pcall) against `STAT.w` (76); short fallback `LV n - p%` (fits 100%) |
 | tap page | level / bond guards, `Bond track` 0.82 x 0.022 at 0.09, 0.86 `RARITY_BAR_INK`, `Bond fill` clamped raw bond in rank colour, `Bond line` `LV n - BOND p%` at 0.09, 0.888 in `BuilderSansBold` `PAPER`; heritage at 0.09, 0.94 size 0.82 x 0.05; 1 px rank-colour `Ability pill edge`; `Page title highlight` at 0.06, 0.04 size 0.88 x 0.005; 1 px `FRAME_RIM` `Page stat strip edge` |
 | grid guard | `CardArt.columns(width, gap)` keeps pinned `tonumber(gap) or 6`, then NaN / infinite / negative gap falls back to 6; `math.huge` width returns 2 |
-| finish | all polish is static: no tween, no animated finish, no gold / purple frame / rainbow / halo / glow; `captures/card-audit-pass2/` synthetic proof optional, no Play frames |
+| finish | all polish is static: no tween, no animated finish, no gold / purple frame / rainbow / halo / glow; pass 2 proof is text and tests only, no Play frames |
 
 The proof for pass 2 is `docs/CARD-AUDIT-PASS2.md`; it is TEST ONLY, 0 Studio Play frames, with the
 Studio Play checklist still owed on TahaLaptop.

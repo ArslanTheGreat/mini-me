@@ -35,7 +35,14 @@ local function safeWalkSpeed(speed: any): number
 	return 5
 end
 
-local function faceOn(head: BasePart, accent: Color3)
+local function safeScale(value: any): number
+	if finite(value) then
+		return math.clamp(value, 0.9, 1.15)
+	end
+	return 1
+end
+
+local function faceOn(head: BasePart, accent: Color3, browColour: Color3)
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "Face"
 	gui.Face = Enum.NormalId.Front
@@ -43,6 +50,7 @@ local function faceOn(head: BasePart, accent: Color3)
 	gui.Parent = head
 	for _, x in ipairs({ 0.31, 0.59 }) do
 		local e = Instance.new("Frame")
+		e.Name = if x < 0.5 then "EyeLeft" else "EyeRight"
 		e.BackgroundColor3 = Color3.fromRGB(48, 36, 34)
 		e.BorderSizePixel = 0
 		e.Position = UDim2.fromScale(x, 0.38)
@@ -51,8 +59,16 @@ local function faceOn(head: BasePart, accent: Color3)
 		local c = Instance.new("UICorner")
 		c.CornerRadius = UDim.new(1, 0)
 		c.Parent = e
+		local brow = Instance.new("Frame")
+		brow.Name = if x < 0.5 then "BrowLeft" else "BrowRight"
+		brow.BackgroundColor3 = browColour
+		brow.BorderSizePixel = 0
+		brow.Position = UDim2.fromScale(x - 0.02, 0.29)
+		brow.Size = UDim2.fromScale(0.14, 0.035)
+		brow.Parent = gui
 	end
 	local mouth = Instance.new("Frame")
+	mouth.Name = "Mouth"
 	mouth.BackgroundColor3 = accent
 	mouth.BorderSizePixel = 0
 	mouth.Position = UDim2.fromScale(0.4, 0.66)
@@ -80,9 +96,9 @@ function People.build(cfg): Model?
 	desc.RightArmColor = shirt
 	desc.LeftLegColor = trousers
 	desc.RightLegColor = trousers
-	desc.HeightScale = 1
-	desc.WidthScale = 1
-	desc.DepthScale = 1
+	desc.HeightScale = safeScale(cfg.height)
+	desc.WidthScale = safeScale(cfg.width)
+	desc.DepthScale = safeScale(cfg.width)
 	desc.HeadScale = 1
 	desc.BodyTypeScale = 0
 	desc.ProportionScale = 0
@@ -133,7 +149,7 @@ function People.build(cfg): Model?
 		end
 	end
 	if head and head:IsA("BasePart") then
-		faceOn(head, cfg.accent or shirt)
+		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt)
 	end
 
 	for _, d in ipairs(model:GetDescendants()) do
