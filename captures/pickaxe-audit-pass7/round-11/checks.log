@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 7 ROUND 11
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass7_round11.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round11  # before fix
+F
+======================================================================
+FAIL: test_mine_air_pooled_sounds_stop_before_replay (scripts.test.test_pickaxe_pass7_round11.PickaxePass7Round11Test.test_mine_air_pooled_sounds_stop_before_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass7_round11.py", line 20, in test_mine_air_pooled_sounds_stop_before_replay
+    self.assertIn("slot.sound:Stop()", fn)
+AssertionError: 'slot.sound:Stop()' not found in 'function MineAir.hit(at: Vector3, tier: string?, tint: Color3?): ()\n\tlocal slot = slotFor()\n\tslot.host.CFrame = CFrame.new(at)\n\tif tint then\n\t\tslot.emitter.Color = ColorSequence.new(tint)\n\tend\n\tslot.emitter:Emit(12)\n\tslot.sound.PlaybackSpeed = PITCH[tostring(tier)] or 1\n\tslot.sound.Volume = 0.22\n\tslot.sound:Play()\n\temits += 1\n\tplays += 1\n\tif folder then\n\t\tfolder:SetAttribute("Emits", emits)\n\t\tfolder:SetAttribute("Played", plays)\n\tend\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round11  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

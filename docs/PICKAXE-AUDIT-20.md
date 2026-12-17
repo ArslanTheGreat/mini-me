@@ -169,6 +169,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 7 round 11** - MineAir.hit and settle stop a pooled slot before replaying it. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round11.py`. Proof: `captures/pickaxe-audit-pass7/round-11/`.
+
 - **Pass 7 round 10** - PickaxeJuiceClient.hitSound stops a pooled tick before replaying it. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round10.py`. Proof: `captures/pickaxe-audit-pass7/round-10/`.
 
 - **Pass 7 round 09** - PhysicalMining.sound checks the parent before its delayed destroy. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round09.py`. Proof: `captures/pickaxe-audit-pass7/round-09/`.

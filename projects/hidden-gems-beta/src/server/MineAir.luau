@@ -167,6 +167,9 @@ function MineAir.hit(at: Vector3, tier: string?, tint: Color3?): ()
 	slot.emitter:Emit(12)
 	slot.sound.PlaybackSpeed = PITCH[tostring(tier)] or 1
 	slot.sound.Volume = 0.22
+	-- Pass 7 round 11: a pooled slot reused while still playing must restart the strike.
+	slot.sound:Stop()
+	slot.sound.TimePosition = 0
 	slot.sound:Play()
 	emits += 1
 	plays += 1
@@ -186,6 +189,9 @@ function MineAir.settle(at: Vector3, tint: Color3?): ()
 	slot.emitter:Emit(6)
 	slot.sound.PlaybackSpeed = 0.45
 	slot.sound.Volume = 0.12
+	-- Pass 7 round 11: a pooled slot reused while still playing must restart the settle.
+	slot.sound:Stop()
+	slot.sound.TimePosition = 0
 	slot.sound:Play()
 	emits += 1
 	plays += 1
