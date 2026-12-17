@@ -25,6 +25,13 @@ local PANEL_H = 380
 local ROW_H = 124
 local TOUCH = 44
 
+local function finiteNumber(value, fallback: number): number
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+		return fallback
+	end
+	return value
+end
+
 local ink = Color3.fromRGB(246, 240, 230)
 local soft = Color3.fromRGB(206, 198, 186)
 local mint = Color3.fromRGB(150, 214, 190)
@@ -138,7 +145,7 @@ local focus = nil
 
 local function fitPanel()
 	local camera = workspace.CurrentCamera
-	local vh = camera and camera.ViewportSize.Y or 720
+	local vh = finiteNumber(camera and camera.ViewportSize.Y, 720)
 	panel.Size = UDim2.fromOffset(PANEL_W, math.min(PANEL_H, math.max(220, vh - 16)))
 end
 

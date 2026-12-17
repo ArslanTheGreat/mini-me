@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:24 Central (Thursday) (BUCK) - world audit pass 2 round 03 (TEST ONLY)
+
+- **Round 3:** GemkinPanel fitPanel now uses finiteNumber with a 720 fallback for non-finite camera viewport height in BETA and map copies (`client/GemkinPanel.luau`); test_world_pass2_round3 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:22 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 3964 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
