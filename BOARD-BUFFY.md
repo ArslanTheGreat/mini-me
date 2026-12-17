@@ -1,3 +1,11 @@
+### [2026-12-17 04:59] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 05: MoveFeel camera roll resets on clear, death, seat and non-local player and clamps finite (TEST ONLY)**
+
+Fault: The restored rollFrame wrote roll for any character, kept a stale MoveFeel.roll through respawn and death, and did not clamp or reject a non-finite roll or non-local player before the camera write.
+Fix: MoveFeel.clear now sets MoveFeel.roll = 0 beside the HG_CameraRoll zero attributes. rollFrame returns via clear(character) for a non-local player, a missing character or Humanoid, dead or non-finite Health, Sit and PlatformStand; after easing it forces a non-finite roll to 0 and clamps to plus or minus ROLL.max (6.5). MovePoseRunner pause reset runner.state.turnBank = 0 and HG_PoseTurnBank publish are unchanged.
+Checks: focused `test_movement_pass22` round 05 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 04:58] FROM: BUCK
 
 **claim holds; movement audit pass 22 round 04: MoveFeel restores camera roll 3 walk and 5 sprint into the turn plus 1.5 travel roll (TEST ONLY)**

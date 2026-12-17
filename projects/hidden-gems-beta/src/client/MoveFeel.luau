@@ -48,6 +48,7 @@ local armState = {
 }
 
 local function clear(character)
+	MoveFeel.roll = 0
 	player:SetAttribute("HG_CameraRoll", 0)
 	if character then
 		character:SetAttribute("HG_CameraRoll", 0)
@@ -234,12 +235,22 @@ end
 
 local function rollFrame(dt)
 	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
+	if player ~= Players.LocalPlayer then
+		clear(player.Character)
+		return
+	end
 	local character = player.Character
 	if not character or not character.Parent then
+		clear(character)
 		return
 	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
+		clear(character)
+		return
+	end
+	if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or math.abs(humanoid.Health) == math.huge or humanoid.Health <= 0 or humanoid.Sit == true or humanoid.PlatformStand == true then
+		clear(character)
 		return
 	end
 	local turnBank = tonumber(character:GetAttribute("HG_PoseTurnBank")) or 0
@@ -248,6 +259,8 @@ local function rollFrame(dt)
 	local target = MoveFeel.targetRoll(turnBank, sprint, side)
 	local seconds = if math.abs(target) >= math.abs(MoveFeel.roll) then ROLL.enter else ROLL.leave
 	MoveFeel.roll = MovePose.ease(MoveFeel.roll, target, dt, seconds)
+	if MoveFeel.roll ~= MoveFeel.roll or math.abs(MoveFeel.roll) == math.huge then MoveFeel.roll = 0 end
+	MoveFeel.roll = math.clamp(MoveFeel.roll, -ROLL.max, ROLL.max)
 	local shown = MovePose.roundProof(MoveFeel.roll, 100)
 	player:SetAttribute("HG_CameraRoll", shown)
 	character:SetAttribute("HG_CameraRoll", shown)

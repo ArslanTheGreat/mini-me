@@ -40,3 +40,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk a turn and watch the camera roll up to 3 degrees into the turn; sprint a turn and watch up to 5 degrees; strafe and watch a small 1.5 degree travel roll; straight walk keeps the camera level; compare the horizon tilt with clip sheets 8865-8868. Read HG_CameraRoll on the character.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 05 - MoveFeel camera roll resets on clear, death, seat and non-local player and clamps finite (fix)
+**Roasted:** The restored rollFrame wrote roll for any character, kept a stale MoveFeel.roll through respawn and death, and did not clamp or reject a non-finite roll or non-local player before the camera write.
+**Fixed:** MoveFeel.clear now sets MoveFeel.roll = 0 beside the HG_CameraRoll zero attributes. rollFrame returns via clear(character) for a non-local player, a missing character or Humanoid, dead or non-finite Health, Sit and PlatformStand; after easing it forces a non-finite roll to 0 and clamps to plus or minus ROLL.max (6.5). MovePoseRunner pause reset runner.state.turnBank = 0 and HG_PoseTurnBank publish are unchanged.
+**Verified:** TEST ONLY. Round 05 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk a turn and sit in a seat or enter PlatformStand: camera roll resets to 0 and HG_CameraRoll reads 0; die and respawn: roll resets on clear, no stale tilt; non-finite roll cannot reach HG_CameraRoll or the camera.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
