@@ -1,0 +1,17 @@
+# WORLD-AUDIT-PASS7 - world / walk-around lane, Pass 7
+
+Pass 7 of the world / walk-around lane, starting from current main after pass 6 close-out. All passes stay TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Baseline:** v794, R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15.
+- **Method:** 20 fresh rounds in scope: HUD, buttons, solid collision, too-bright white lights (spawn and seams), prompts, travel doors and FallSave. Each round writes a failing test first, makes a real fix, runs the focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a `FROM: BUCK` `claim holds;` heading in Central time, and pushes to `main`.
+
+## Round 1 - BETA VillageCavern MoodLight boot
+
+- **Fault / gap:** BETA VillageCavern boot started RusticLook and the matte seam pass but never started MoodLight, while the module exists in both places and the map starts it. The finished BETA town kept bright white map surfaces and uncapped lights.
+- **Fix:** BETA VillageCavern now requires MoodLight after RusticLook and calls MoodLight.start() before the matte seam pass, matching the map.
+- **Test:** `scripts/test/test_world_pass6_round1.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->

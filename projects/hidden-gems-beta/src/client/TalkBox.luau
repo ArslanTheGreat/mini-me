@@ -29,6 +29,7 @@ local TalkBox = {}
 
 local MAX_LINES = 3
 local MAX_LINE = 46
+local MAX_NAME = 18
 local IDLE_SECONDS = 20
 local FONT = Enum.Font.BuilderSansBold
 local TEXT = HudLayout.CARD_NAME
@@ -44,6 +45,7 @@ local hideAt = 0
 local savedWalk = nil
 local savedHumanoid = nil
 local remote = nil
+local quietClose = false
 
 local function humanoid()
 	local character = player.Character
@@ -69,6 +71,13 @@ local function short(text)
 	local one = string.gsub(tostring(text or ""), "%s+", " ")
 	one = string.gsub(one, "^%s+", "")
 	one = string.gsub(one, "%s+$", "")
+	local clean = string.gsub(one, "[,;:]+$", "")
+	if clean ~= one then
+		one = clean
+		if not string.match(one, "[%.%!%?]$") then
+			one = one .. "."
+		end
+	end
 	if #one > MAX_LINE then
 		local cut = string.sub(one, 1, MAX_LINE - 1)
 		local space = string.match(cut, "^(.*)%s")
@@ -81,6 +90,16 @@ local function short(text)
 		else
 			one = cut .. "."
 		end
+	end
+	return one
+end
+
+local function shortName(text)
+	local one = string.gsub(tostring(text or ""), "%s+", " ")
+	one = string.gsub(one, "^%s+", "")
+	one = string.gsub(one, "%s+$", "")
+	if #one > MAX_NAME then
+		one = string.sub(one, 1, MAX_NAME) .. "..."
 	end
 	return one
 end
@@ -126,9 +145,11 @@ function TalkBox.hide()
 	hideAt = 0
 	-- Tell the server the box was closed by hand, so the next E press opens fresh lines.
 	if wasOpen and remote and type(remote.FireServer) == "function" then
-		pcall(function()
-			remote:FireServer("closed")
-		end)
+		if not quietClose then
+			pcall(function()
+				remote:FireServer("closed")
+			end)
+		end
 	end
 	giveWalkBack()
 	box:SetAttribute("TalkOpen", false)
@@ -248,7 +269,9 @@ function TalkBox.say(name, lines)
 		return
 	end
 	if type(lines) ~= "table" or #lines == 0 then
+		quietClose = true
 		TalkBox.hide()
+		quietClose = false
 		return
 	end
 	shown = {}
@@ -266,7 +289,9 @@ function TalkBox.say(name, lines)
 		end
 	end
 	if #shown == 0 then
+		quietClose = true
 		TalkBox.hide()
+		quietClose = false
 		return
 	end
 	for index = 1, MAX_LINES do
@@ -274,7 +299,7 @@ function TalkBox.say(name, lines)
 	end
 	local shownName = ""
 	if type(name) == "string" then
-		shownName = short(name)
+		shownName = shortName(name)
 	end
 	if shownName == "" then
 		shownName = "Villager"

@@ -18,7 +18,7 @@ class NpcPass1Round07(unittest.TestCase):
     def test_folk_are_debunched_and_faced(self) -> None:
         town = H.text(H.BETA / "server" / "TownFolk.luau")
         folk = town[town.index("local FOLK = {"):town.index("local function floorAt")]
-        rows = re.findall(r'id = "([^"]+)".*?x = (\d+),\s*z = (\d+),.*?face = Vector3\.new\((\d+), 0, (\d+)\)', folk, re.S)
+        rows = re.findall(r'id = "([^"]+)".*?x = (\d+),\s*z = (\d+),.*?look = Vector3\.new\((\d+), 0, (\d+)\)', folk, re.S)
         self.assertEqual(9, len(rows), rows)
         spots = {}
         for ident, x, z, fx, fz in rows:

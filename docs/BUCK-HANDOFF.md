@@ -8,6 +8,11 @@
 
 **Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS11.md`; card back and billboard depth, binder rule and mounts, detail panel lines and mount sleeve, detail title and scroll, Escape and close paths, title caps and long text, odd id safety and cleanup.
 
+## Update 2026-12-17 17:12 Central (Thursday) (BUCK) - world audit pass 7 round 1 (TEST ONLY)
+
+- BETA VillageCavern boot now starts MoodLight after RusticLook, matching the map; bright white map surfaces and lights are capped at boot.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:05 Central (Thursday) (BUFFY) - guardian sweep 7: card pass 10, NPC pass 6, world pass 6 and pickaxe pass 19 on main, shared docs repaired (TEST ONLY)
 
 - Card pass 10 (rounds 1-20 plus close-out), NPC pass 6 (rounds 1-20 plus close-out), world pass 6 (rounds 1-20 plus close-out), pickaxe pass 19 rounds 1-20 with proof files, and movement audit pass 24 close-out are on main. NPC pass 6 worktree closed clean; `.tmp_npc/pass7-wt` started clean at `48c629fb`.
