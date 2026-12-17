@@ -1,3 +1,9 @@
+### [2026-12-17 17:16] FROM: BUCK
+
+**claim holds; world pass 7 round 2: FindGround lips and seam ledge set CanTouch=false (TEST ONLY)**
+
+Both generated Find lip parts and the Seam ledge now set CanTouch=false in BETA and map FindGround. Focused test fails first then passes; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 17:13] FROM: BUCK
 
 **claim holds; NPC pass 7 v794 round 20: TalkBox server-ended talk skips the extra closed handshake (TEST ONLY)**
