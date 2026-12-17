@@ -1,5 +1,12 @@
 ### [2026-12-17 17:31] FROM: BUCK
 
+**claim holds; NPC pass 8 v794 round 02: unknown area tag falls back to town (TEST ONLY)**
+
+People.build used the town colour fallbacks for an unknown area but still stored the unknown name in PersonArea, so area scans and talk read a place that does not exist. Fix: resolve any area not present in AREA_SKIN to town.
+test_npc_pass8_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:31] FROM: BUCK
+
 **claim holds; NPC pass 8 v794 round 01: People.build dedupes stored talk lines (TEST ONLY)**
 
 People.build stored every non-empty cfg.lines entry even when the same trimmed line repeated, so PersonLine carried duplicate talk text. Fix: keep a seenLine set in build and insert each trimmed line once.

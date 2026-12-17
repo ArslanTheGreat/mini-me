@@ -13,4 +13,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass8_round01.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - unknown area tag falls back to town
+
+- **Fault / gap:** People.build used the town colour fallbacks for an unknown area but still stored the unknown name in PersonArea, so area scans and talk read a place that does not exist. Fix: resolve any area not present in AREA_SKIN to town.
+- **Test:** `scripts/test/test_npc_pass8_round02.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

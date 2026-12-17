@@ -216,6 +216,9 @@ function People.build(cfg): Model?
 	if not areaName or areaName == "" then
 		areaName = "town"
 	end
+	if areaName ~= "town" and not AREA_SKIN[areaName] then
+		areaName = "town"
+	end
 	local skin = cfg.skin or AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)
 	local shirt = cfg.shirt or AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
 	local trousers = cfg.trousers or AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
