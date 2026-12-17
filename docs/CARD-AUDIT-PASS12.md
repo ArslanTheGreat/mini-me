@@ -31,3 +31,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px neutral stone Page title start cap at the left edge of the tap page title bar
 - **Test:** `scripts/test/test_card_pass12_round04.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** CardArt adds a Page title start cap at the left of the tap page title bar. TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - page title end cap
+
+- **Fault / gap:** the tap page title bar had a left start cap but no right end cap to close the stone bar
+- **Fix:** add a 1 px dark Page title end cap at the right edge of the tap page title bar
+- **Test:** `scripts/test/test_card_pass12_round05.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** CardArt adds a Page title end cap at the right of the tap page title bar. TEST ONLY, 0 Studio Play frames.
