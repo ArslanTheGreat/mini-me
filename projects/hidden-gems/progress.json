@@ -1281,7 +1281,6 @@
     "pass5 round 19 test OK; both MineLifeClient copies guard finite viewport width",
     "pass5 round 20 test OK; both TravelDoorsClient copies clear prompt button on disable/destroy",
     "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 08/20; focused test scripts/test/test_pickaxe_feel_pass7_round08.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4418 Python tests mirrored.",
     "pass5 close-out: 20 of 20 rounds fixed; full suite 4403 tests, failures=8, errors=4, skipped=1845; 3 out-of-lane card errors plus pre-existing map-audit copy mismatches and read-only GuidanceHud pin; Studio Play checklist owed on TahaLaptop; 0 Play frames"
   ],
   "not_proven": [
@@ -3225,7 +3224,7 @@
     "Studio Play checklist for pass 5 is owed on TahaLaptop; 0 Play frames."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "",
+  "content_hash": "73387729a7ed11db12514a7b6c3086b582eade8aae9e79f02631bb2dfee490ca",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
