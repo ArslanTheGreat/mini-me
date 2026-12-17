@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "World audit pass 2: 20 fresh walk-around rounds for HUD, touch buttons, readouts, lights and solidity (TEST ONLY)",
+      "detail": "Master's 2026-12-17 world pass 2 order: 20 fresh walk-around rounds on the real map, each a failing test first, a real fix, focused test, proof in docs/WORLD-AUDIT-PASS2.md, ledger row, commit and push; all TEST ONLY, 0 Studio Play frames. R1: Deep Well pull buttons use InputBegan/InputEnded filtered to Touch or MouseButton1 for press feedback instead of mouse-only handlers (both BETA and map copies)."
+    },
+    {
       "title": "Floating cards pass 1: wider 96 x 140 card face, Yu-Gi-Oh! / Pokemon layout (TEST ONLY)",
       "detail": "Master's 2026-12-17 floating-cards order: research online first, then 20-round passes. Pass 1 closed on the repo side from the v794 baseline: docs/CARD-LOOK-RESEARCH.md rewritten from 2026-12-17 Pokemon TCG, Yu-Gi-Oh! and Roblox sources; card face widened from 72 x 130 to 96 x 140 (0.686), art window 84 x 50 at 6, 40 with a 54 x 50 portrait stage, solid title bar 84 x 32 at 6, 6 with measured 16 / 14 / 13 name row 76 x 32 at 10, 6, 2 px stone rim + 1 px inner hairline, rarity strip 84 x 14 at 6, 91 with static 1 px shine line, band 3 x 128 at 6, 6, token 10 x 10 at 80, 40, framed text box 84 x 28 at 6, 106 with ability row and LV n - BOND p% stat row, centred NOT MET veil, framed description tap page; GirlCompanions billboard 3.0 x 4.375, CardArt.columns grid 2 / 3 / 4 / 5 with 96 x 140 centred cells, party edge CardArt.W + 4 x CardArt.H + 4, reveal 150 -> 264 on card aspect; guarded getNameSize, opts / fields, cleanArtId and parent guard. 20 round tests + card plate / picture / look / UI contract 111 tests OK (skipped 31); proof docs/CARD-AUDIT-PASS1.md; 20 ledger rows TEST ONLY; synthetic SVGs captures/card-audit-pass1/; 0 Studio Play frames, no save, no publish; Boofy 13 read-only files untouched (HudLayout 72 x 130); mirror 3933 after world audit merge."
     },
@@ -913,10 +917,6 @@
     {
       "title": "NPC pass 1 v794: stock R6 people, generic Villager talk, clean dressers/cast and de-bunched placement (TEST ONLY)",
       "detail": "Fresh 20-round pass on the restored v794 baseline (fix commit 28ffe30f, start 99b0e966). Research rewritten in docs/NPC-RESEARCH.md from The Forge, Blox Fruits, Roblox ProximityPrompt/HumanoidDescription/dialog sources, with 13 public classic Shirt/Pants ids verified live on 2026-12-17. People builds stock blocky R6 with classic clothing, no R15, no welded hair/hat/apron/props/stool/gem, no NameBoard/BubbleBoard/name/health display, and joint C0-only idle/turn/walk. TownFolk de-bunched to seven standers >=10 studs apart with faces and solid-floor/spot guards; NpcTalk uses generic Villager prompt, own lines, real name only after talk, hidden Girl_/DeepWellGirls skipped, closed clears server memory, existing prompt normalized, wrong-class remote replaced. TownDresser and CastRigs are clean no-ops; WorldMotionClient skips People and writes C0 only; DeepWell girls use classic R6 clothes without a gem weld; TalkBox close notifies server and restores late humanoid walk speed; Guidance quest prompts read Villager. BETA and map copies byte-identical; 20 new round tests failed first on old v794 source then passed; proof in docs/NPC-AUDIT-PASS1.md and 20 ledger rows, all TEST ONLY, 0 Studio Play frames. Merged origin/main on 2026-12-17 (card pass 1 rounds 1-20, map round 13, progress guardian, pickaxe feel pass 1, world audit pass 1) into this branch; README and progress mirrors synced to the merged tree's 3946 Python tests."
-    },
-    {
-      "title": "World audit pass 2: 20 fresh walk-around rounds for HUD, touch buttons, readouts, lights and solidity (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 2 order: 20 fresh walk-around rounds on the real map, each a failing test first, a real fix, focused test, proof in docs/WORLD-AUDIT-PASS2.md, ledger row, commit and push; all TEST ONLY, 0 Studio Play frames. R1: Deep Well pull buttons use InputBegan/InputEnded filtered to Touch or MouseButton1 for press feedback instead of mouse-only handlers (both BETA and map copies).."
     }
   ],
   "nature": [
@@ -1078,11 +1078,8 @@
     "Upright R6 grip: arm frame 1 x 2 x 1, fist offset -0.82 from arm centre; head direction (0.137, 0.966, -0.207) in arm frame (up 0.966, out 0.137, forward 0.207); butt below the hand; test_pickaxe_upright_grip 3 pass.",
     "Map pass 18: 20 fresh rounds fixed with tests only; all 43 pass 18 tests pass; full suite 3498 tests with 10 failures + 1 error outside pass 18 (old proof/save 9, board/timezone 1, DejaVu font error 1); movement pass 20 now passes; map-side stale test_round5_audit lantern Brightness pin updated to 1.0; 20 new ledger rows pending TEST ONLY; ledger 863 TEST ONLY; read-only HUD items logged on BOARD-BOOFY only.",
     "Pickaxe audit pass 17 repo checks: all 20 focused test_pickaxe_pass17_roundN pass after failing first; all 543 pickaxe/carry tests pass; proof_ledger.py --check clean (0 PLAY FRAME, 4 PC ONLY, 963 TEST ONLY); queue check OK; map copies byte-identical; merged with map pass 19 and card look redesign so the full suite runs 3682 tests; count mirror updated to 3682 and verified focused; 1 outside-lane board failure remains; 0 Play frames.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 3682 Python tests mirrored.",
     "NPC pass 1 v794: 20 fresh round tests in scripts/test/test_npc_pass1_round01..20.py failed first on old v794 source and pass (Ran 20 tests OK); 59 focused existing tests OK (skipped=43); 17 changed Luau files parse with Luau; map copies byte-identical; 20 TEST ONLY ledger rows; proof in docs/NPC-AUDIT-PASS1.md with 3941 Python tests after merging origin/main.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 3946 Python tests mirrored.",
     "NPC pass 1 v794: 20 fresh round tests in scripts/test/test_npc_pass1_round01..20.py failed first on old v794 source and pass (Ran 20 tests OK); 59 focused existing tests OK (skipped=43); 17 changed Luau files parse with Luau; map copies byte-identical; 20 TEST ONLY ledger rows; proof in docs/NPC-AUDIT-PASS1.md with 3946 Python tests after merging origin/main.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 3784 Python tests mirrored.",
     "World pass 2 round 01 (TEST ONLY): Deep Well pull buttons now use InputBegan/InputEnded filtered to Touch or MouseButton1; focused test failed first (2 failures) then passed (2 OK); map copy keeps its layout differences."
   ],
   "not_proven": [
@@ -1324,7 +1321,7 @@
     "World audit pass 2 round 01: Deep Well pull button touch press feedback is source-tested only; check on TahaLaptop that tapping PULL x1 and PULL x10 gives the 0.94 press / 1.05 release scale feedback on touch and mouse. TEST ONLY, 0 Studio Play frames; real Studio Play verification remains owed on TahaLaptop."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "b082f2548824002bcac9792d49aa9461176d2af6267dcfc7d8f3216858c28a6d",
+  "content_hash": "e860f3e20650e2c5273d84fce8109ab095166099da7ebb7b110fc811d3a2d668",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],

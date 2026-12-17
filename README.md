@@ -84,8 +84,6 @@ cp .env.example .env          # fill in only what you have; everything is option
 python3 scripts/lead.py init  # create the ledger
 python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run
 # 3948 tests, stdlib only; this gate also runs the suite
-
-# 3946 tests, stdlib only; this gate also runs the suite
 python3 scripts/maintain.py --check
 python3 scripts/discord.py progress --post       # build/nature report into #roblox
 python3 scripts/discord.py listen --post-changes # answer !progress and announce changes

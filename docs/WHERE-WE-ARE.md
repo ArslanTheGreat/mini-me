@@ -4,7 +4,7 @@
 
 ## Update 2026-12-17 13:10 Central - world audit pass 2 merge sync (TEST ONLY)
 
-- Merged current main keeping both sides; mirror 3784; 0 Studio Play frames.
+- Merged current main keeping both sides; mirror 3948; 0 Studio Play frames.
 
 ## Update 2026-12-17 13:09 Central - World audit pass 2 round 01 merged with current main: card pass 2 round 07 and NPC pass 1 sync kept; mirror 3943; TEST ONLY.
 
