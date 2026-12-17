@@ -6,12 +6,12 @@
 -- session has not seen, so an older session can never write over a newer one.
 -- The module also publishes ReplicatedStorage.BetaClient, the folder the clients wait for.
 
-local Config = require(game:GetService('ReplicatedStorage').Shared.Config)
+local Config = require((game:GetService('ReplicatedStorage') :: any).Shared.Config)
 local DataStoreService = game:GetService('DataStoreService')
 local ReplicatedStorage = game:GetService('ReplicatedStorage')
 local HttpService = game:GetService('HttpService')
 
-local Save = {}
+local Save: any = {}
 
 -- One profile per connection. The saved revision protects a newer session from stale writes.
 local sessions = setmetatable({}, { __mode = "k" })
@@ -22,7 +22,7 @@ if not studioTest then
 	local ok, result = pcall(function() return DataStoreService:GetDataStore(Config.save.storeName) end)
 	if ok then store = result end
 end
-local Logic = require(game.ReplicatedStorage.Shared.WalletLogic)
+local Logic = require((game :: any).ReplicatedStorage.Shared.WalletLogic)
 
 -- writes the store refused, keyed by user id: { key, expected, snapshot, attempts }
 local pending = {}

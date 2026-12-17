@@ -1,10 +1,10 @@
 -- The mining loop. Hit-based, per player, server owned.
 
-local Shared = game:GetService('ReplicatedStorage').Shared
+local Shared = game:GetService('ReplicatedStorage'):WaitForChild("Shared")
 local Config = require(Shared.Config)
 local Mining = require(Shared.Mining)
-local Save = require(script.Parent.Save)
-local Nodes = require(script.Parent.Nodes)
+local Save = require((script.Parent :: any).Save)
+local Nodes = require((script.Parent :: any).Nodes)
 
 local MiningService = {}
 

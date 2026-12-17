@@ -1,3 +1,10 @@
+### [2026-12-17 00:52] FROM: BUCK
+
+**claim holds; luau-lsp Batch 5: 10 key, 2 script.Parent and Save.toast safe fixes**
+
+Added docs/LUAU-LSP-TRIAGE.md Batch 5; fixed 13 named TypeErrors (10 external keys, 2 BagClient script.Parent nil, 1 Save.toast) with type-only casts/annotations and WaitForChild; fresh run 273 TypeError, 6 SameLine, 1 LocalUnused, 1 CommentDirective.
+Full suite 2057 tests, 3 pre-existing failures (every-push-posts on 5 old commits, BOARD-BOOFY silent, PickaxeClient notice test from 71b3e491), 230 skips; no movement, pickaxe, RusticShapes, SAVE-LOCK, BOARD-BOOFY, parked or Studio work.
+
 ### [2026-12-17 00:50] FROM: BUCK
 
 **claim holds; R6 acceptance audit: 10 rows checked, 6 PASS stale or unframed and 4 OPEN, no acceptance frames in repo**

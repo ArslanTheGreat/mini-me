@@ -383,3 +383,86 @@ syntax errors.
   They add no runtime check; keep that map-node assumption if the node is ever rebuilt.
 - The remaining 274 require/sourcemap findings and 12 external-key findings stay for Batch 5 or a
   sourcemap/baseline. Do not mass-rewrite requires just to silence the analyzer.
+
+## Batch 5 - remaining non-noise TypeError triage (2026-12-17)
+
+Fresh `luau-lsp` **1.70.1** run on the synced tree before this batch, with the same command as
+above (no sourcemap): exit 1, **142 `.luau` files** scanned, **302 findings**: **294
+`TypeError`**, 6 `SameLineStatement`, 1 `LocalUnused` (`PhotoModeClient` `watchedGui`, still
+left alone because it is pinned by the movement test) and 1 `CommentDirective`. The two extra
+TypeError findings against Batch 4's 292 come from the two local movement-audit commits already
+on this worktree (`7ad278c3`, `4bbdcfc7`), which add `MoveStride.luau` as the 142nd file and
+require/sourcemap noise; no movement file was edited in this batch.
+
+Pre-batch `TypeError` split: **276 require/sourcemap noise** (135 `Unknown require` + 141
+`Value of type 'Instance?' could be nil` on require lines), **4 `script.Parent` nilability**
+(`BagClient` 2, `PhysicalMining` 2), **12 external-type keys**, **1 `Tween?` narrowing**
+(`MineLifeClient:159`) and **1 `Save.toast` false positive**.
+
+### Checked groups and decisions
+
+| Group | Findings | Decision |
+| --- | ---: | --- |
+| `script.Parent` nilability | 4 | Fixed 2 in `BagClient.luau:34` with a type-only cast; left 2 in `PhysicalMining.luau:116,119` as an open item (false positive; pickaxe-stream file and line 119 is pinned by `test_ore_grades.py`). |
+| External-type keys | 12 | Fixed 10 with type-only casts or `:WaitForChild` style; left 2 in `Config.luau:6` and `Mining.luau:6` as open items (exact lines pinned by tests; `Mining.luau` is byte-pinned to the recovered file). |
+| `Tween?` narrowing | 1 | Left unchanged as an open item: false positive, and `MineLifeClient.luau` is in the pickaxe stream. |
+| `Save.toast` false positive | 1 | Fixed with a type-only annotation on `local Save`; the call site and `Save.toast` function stay where the tests slice them. |
+| Require/sourcemap noise | 276 | Not targeted. No sourcemap or require-path rewrite was made for this group. |
+
+### Batch 5 fixes (13 named findings cleared)
+
+| File:line | Change | Findings cleared |
+| --- | --- | ---: |
+| `client/BagClient.luau:34` | `(script.Parent :: any).Parent:FindFirstChild("FieldBag")` type-only cast | 2 (`script.Parent` nilability) |
+| `client/HudButtons.luau:810` | `require((script.Parent :: any).Parent.FieldBag)` type-only cast | 3 (key + 2 paired nil) |
+| `client/HudClient.luau:1` | `game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("HudLayout")` | 1 (external key) |
+| `client/HudClient.luau:2` | `require((script.Parent :: any).HudNotices)` type-only cast | 2 (key + 1 paired nil) |
+| `client/VillageSnipeHud.luau:1` | `game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("HudLayout")` | 1 (external key) |
+| `client/VillageSnipeHud.luau:2` | `require((script.Parent :: any).HudNotices)` type-only cast | 2 (key + 1 paired nil) |
+| `server/MiningService.luau:3` | `game:GetService('ReplicatedStorage'):WaitForChild("Shared")` | 1 (external key) |
+| `server/MiningService.luau:6` | `require((script.Parent :: any).Save)` type-only cast | 2 (key + 1 paired nil) |
+| `server/MiningService.luau:7` | `require((script.Parent :: any).Nodes)` type-only cast | 2 (key + 1 paired nil) |
+| `server/Save.luau:9` | `require((game:GetService('ReplicatedStorage') :: any).Shared.Config)` type-only cast | 1 (external key) |
+| `server/Save.luau:25` | `require((game :: any).ReplicatedStorage.Shared.WalletLogic)` type-only cast | 1 (external key) |
+| `server/Save.luau:14` | `local Save: any = {}` type-only annotation so `Save.toast` is visible to `Save.load` | 1 (`Save.toast`) |
+
+All changes are type-only casts/annotations or service/child wait style: type assertions and
+annotations are erased at runtime, and `:WaitForChild(...)` on an existing child returns that
+same child. No movement, pickaxe, `RusticShapes.luau`, `SAVE-LOCK.md`, `BOARD-BOOFY.md`, parked
+chibis/mine or Studio work was touched.
+
+### Counts after Batch 5
+
+The fresh run on this tree has **281 findings**: **273 `TypeError`**, 6 `SameLineStatement`,
+1 `LocalUnused`, 1 `CommentDirective`. The 273 TypeError split is **268 require/sourcemap
+noise** (133 `Unknown require` + 135 `Instance?` nil on require lines), **2 `script.Parent`
+nilability** (`PhysicalMining:116,119`), **2 external-type keys** (`Config:6`, `Mining:6`; each
+also keeps its paired nil message in the 135) and **1 `Tween?` narrowing** (`MineLifeClient:159`).
+
+21 TypeError findings cleared in total: the 13 named findings above plus 8 same-line
+require/sourcemap findings that the casts on those lines also cleared (6 paired `Instance?`
+nilability messages on the four `script.Parent` require lines and 2 `Unknown require` messages on
+`Save.luau:9,25`). The require/sourcemap group was not edited as a batch and no sourcemap or
+require-path rewrite was made.
+
+### Open items after Batch 5
+
+- **No confirmed real game bug in this set.** All remaining findings are static type checks or
+  tooling/analysis noise; no gameplay logic was changed.
+- `server/PhysicalMining.luau:116,119` `script.Parent` nilability: false positive (a running
+  script has a parent). Left unchanged because the file is in the pickaxe stream and line 119 is
+  pinned by `scripts/test/test_ore_grades.py` (`script.Parent:WaitForChild(name, SIBLING_TIMEOUT)`).
+  A cast or typed local would need a coordinated test change.
+- `client/MineLifeClient.luau:159` `pickupTween:Play()`: optional-type false positive; the tween
+  is assigned immediately before `:Play()`. Left unchanged because the file is in the pickaxe
+  stream. A cast such as `(pickupTween :: Tween):Play()` would clear it when that stream is open.
+- `shared/Config.luau:6` and `shared/Mining.luau:6`: external-type key plus paired nilability
+  false positives on `script.Parent` require lines. Tests pin the exact strings (`test_module_contract`
+  asserts `require(script.Parent.Config)` and byte-pins `Mining.luau` to the recovered file;
+  `test_first_two_minutes_audit` and `test_bare_hands` replace the exact `PickaxeLadder`/`Config`
+  require lines), so they are left for a sourcemap/baseline or a test-coordinated change.
+- `server/Save.luau:172` `Save.toast`: false positive fixed with `local Save: any = {}`; do not
+  move `function Save.toast` above `Save.load`, because `scripts/test/test_map_pass6_round6.py`
+  slices `Save.push` at `function Save.toast(player, text)`.
+- The remaining 268 require/sourcemap findings stay for a sourcemap/baseline or a later focused
+  batch. Do not mass-rewrite requires just to silence the analyzer.

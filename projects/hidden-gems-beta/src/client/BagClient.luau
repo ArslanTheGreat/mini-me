@@ -31,7 +31,7 @@ end
 -- corner, and every row is 52 px tall (44 px is the floor), all from the owner's word of 13 Dec 2026 and
 -- docs/CARD-UI-SPEC.md. It fits the screen: 340 px on a normal phone, 296 px at 320 px.
 
-local field = script.Parent.Parent:FindFirstChild("FieldBag")
+local field = (script.Parent :: any).Parent:FindFirstChild("FieldBag")
 if field then require(field).bind(snipe) return end
 
 local PANEL_H = 260

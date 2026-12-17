@@ -1,5 +1,5 @@
-local H = require(game.ReplicatedStorage.Shared.HudLayout)
-local Notices = require(script.Parent.HudNotices)
+local H = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("HudLayout"))
+local Notices = require((script.Parent :: any).HudNotices)
 -- Snipe-For-Animals HUD for the Hidden Gems mine.
 -- Reads real seams from workspace.BETA_Nodes and the real pick from BETA_Pick.
 -- Draws every icon from frames: no letters, no uploaded images. Never writes to the server.

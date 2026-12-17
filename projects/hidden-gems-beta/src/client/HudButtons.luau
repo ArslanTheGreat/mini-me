@@ -807,7 +807,7 @@ local function bind(name, action)
 	return true
 end
 
-local field = require(script.Parent.Parent.FieldBag)
+local field = require((script.Parent :: any).Parent.FieldBag)
 bind("GEMS", drawGems)
 -- Activated hands the handler an InputObject, so drawShop must be called with no answer, not with that object.
 bind("SHOP", function()
