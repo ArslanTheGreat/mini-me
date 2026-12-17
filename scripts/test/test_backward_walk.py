@@ -23,7 +23,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "projects" / "hidden-gems-beta" / "src"
 BASELINE = ROOT / "docs" / "BASELINE-MOVEMENT.md"
-SNAPSHOT = ROOT / "baseline" / "movement-v635"
+SNAPSHOT = ROOT / "baseline" / "movement-v794"
 SNAPSHOT_FILES = (
     "client/MovePoseRunner.luau",
     "client/Locomotion.luau",
@@ -33,7 +33,7 @@ SNAPSHOT_FILES = (
     "shared/LocomotionSet.luau",
 )
 
-# The four things that would break the locked movement baseline (BETA v635). Each maps to the
+# The four things that would break the locked movement baseline (BETA v794). Each maps to the
 # files and the pattern that select its non-comment lines; the note holds a short hash of them.
 BASELINE_ITEMS = {
     "turn": (("shared/MovePose.luau", "client/MovePoseRunner.luau"),
@@ -181,8 +181,8 @@ class BackwardWalk(unittest.TestCase):
         missing = [name for name in SNAPSHOT_FILES if not (SNAPSHOT / name).is_file()]
         if missing:
             self.skipTest(
-                "v635 baseline snapshot is missing: baseline/movement-v635 holds %d of %d files; "
-                "the repo's movement code predates v635, so the backward-walk check cannot be made "
+                "v794 baseline snapshot is missing: baseline/movement-v794 holds %d of %d files; "
+                "the repo's movement code predates v794, so the backward-walk check cannot be made "
                 "true from the desk" % (len(SNAPSHOT_FILES) - len(missing), len(SNAPSHOT_FILES))
             )
         found = backward_faults(self.files)
@@ -193,8 +193,8 @@ class BackwardWalk(unittest.TestCase):
         pinned = dict(re.findall(r"^\|\s*([^|]+?)\s*\|\s*`([0-9a-f]{12})`\s*\|", text, re.M))
         missing = [item for item in BASELINE_ITEMS if item not in pinned]
         self.assertEqual([], missing, "docs/BASELINE-MOVEMENT.md does not pin: %s" % ", ".join(missing))
-        for needle in ("v635", "d76e238", "4f8732d", "MovePoseRunner.turn", "walkReverse",
-                       "turnAlign.RigidityEnabled", "walk clip id", "Master"):
+        for needle in ("v794", "102583151469622", "MovePoseRunner.turn", "walkReverse",
+                       "turnAlign.RigidityEnabled", "walk clip id", "Master", "passes 17-23"):
             self.assertIn(needle, text, "docs/BASELINE-MOVEMENT.md lost %s" % needle)
 
     def test_a_movement_change_without_a_note_edit_fails(self) -> None:

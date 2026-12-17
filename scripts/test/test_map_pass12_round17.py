@@ -1,4 +1,9 @@
-"""Pass 12 round 17: GaleWind.play refuses a NaN or infinite seconds value before it starts."""
+"""Pass 12 round 17: v794 GaleWind.play refuses negative/zero seconds before it starts.
+
+Master made v794 movement the new baseline on 2026-12-17; later pass 17-23 movement file changes are
+superseded. In v794 `Gale.play` checks `if seconds <= 0 then return false end` after `tonumber`; it has
+no NaN/infinite guard.
+"""
 
 from __future__ import annotations
 
@@ -55,12 +60,9 @@ end
 """
 
 SPEC_BAD = r"""
-local nan = 0 / 0
-local bad = { seconds = nan }
-want(Gale.play(bad) == false, "NaN seconds is refused")
-want(Gale.play({ seconds = math.huge }) == false, "infinite seconds is refused")
 want(Gale.play({ seconds = -math.huge }) == false, "negative infinite seconds is refused")
-want(Gale.play({ seconds = -1 }) == false, "negative seconds is still refused")
+want(Gale.play({ seconds = -1 }) == false, "negative seconds is refused")
+want(Gale.play({ seconds = 0 }) == false, "zero seconds is refused")
 want(#DELAYS == 0, "no finish timer is scheduled, got " .. tostring(#DELAYS))
 want(ATTRS.HG_GaleWindActive == nil, "no active attribute is set")
 want(Gale.playing() == false, "nothing is playing")
@@ -84,17 +86,18 @@ class MapPass12Round17(unittest.TestCase):
         self.play = self.play[: self.play.index("\nend\n") + 5]
 
     def test_seconds_validation_is_before_state_and_timer(self) -> None:
-        self.assertIn("seconds ~= seconds or seconds == math.huge or seconds == -math.huge", self.play)
-        self.assertIn("if seconds ~= seconds or seconds == math.huge or seconds == -math.huge or seconds <= 0 then", self.play)
-        self.assertLess(self.play.index("seconds == -math.huge"), self.play.index("local state = { links = {},"))
-        self.assertLess(self.play.index("seconds == -math.huge"), self.play.index("task.delay(seconds, finish)"))
+        self.assertIn("local seconds = tonumber(payload.seconds) or Gale.SECONDS", self.play)
+        self.assertIn("if seconds <= 0 then", self.play)
+        self.assertNotIn("seconds ~= seconds", self.play)
+        self.assertLess(self.play.index("if seconds <= 0 then"), self.play.index("local state = { links = {},"))
+        self.assertLess(self.play.index("if seconds <= 0 then"), self.play.index("task.delay(seconds, finish)"))
 
-    def test_nan_and_infinite_seconds_are_refused_headless(self) -> None:
-        self.assertIn("seconds == math.huge", self.play)
+    def test_nonpositive_seconds_are_refused_headless(self) -> None:
+        self.assertIn("if seconds <= 0 then", self.play)
         self.run_headless(SPEC_BAD, "PASS12 R17 BAD OK")
 
     def test_valid_seconds_still_plays_headless(self) -> None:
-        self.assertIn("seconds == -math.huge", self.play)
+        self.assertIn("local seconds = tonumber(payload.seconds) or Gale.SECONDS", self.play)
         self.run_headless(SPEC_GOOD, "PASS12 R17 GOOD OK")
 
     def run_headless(self, spec: str, marker: str) -> None:

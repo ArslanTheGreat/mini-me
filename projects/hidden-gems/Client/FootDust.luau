@@ -107,8 +107,7 @@ local function canStep(speed: number, grounded: boolean): boolean
 	if not grounded then
 		return false
 	end
-	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge or s < 0 then s = 0 end
-	return s >= CONFIG.minStepSpeed
+	return (tonumber(speed) or 0) >= CONFIG.minStepSpeed
 end
 
 -- PASS 328: THE INDENTATION AND THE CHUNKS. The old big dark CrackedLava disc is gone. The pooled slot
@@ -575,20 +574,12 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 	if not build() or not position or not normal then
 		return false
 	end
-	if position.X ~= position.X or position.Y ~= position.Y or position.Z ~= position.Z or math.abs(position.X) == math.huge or math.abs(position.Y) == math.huge or math.abs(position.Z) == math.huge then return false end
-	if normal.X ~= normal.X or normal.Y ~= normal.Y or normal.Z ~= normal.Z or math.abs(normal.X) == math.huge or math.abs(normal.Y) == math.huge or math.abs(normal.Z) == math.huge then return false end
-	if type(fallHeight) ~= "number" or fallHeight ~= fallHeight or math.abs(fallHeight) == math.huge or fallHeight < CRATER.minFall then
+	if fallHeight < CRATER.minFall then
 		return false
 	end
 	if normal.Y < math.cos(math.rad(CRATER.maxTiltDegrees)) then
 		return false
 	end
-	local nScale = math.max(math.abs(normal.X), math.abs(normal.Y), math.abs(normal.Z))
-	if nScale < 1e-6 then return false end
-	local nUnit = Vector3.new(normal.X / nScale, normal.Y / nScale, normal.Z / nScale)
-	local nMag = math.sqrt(nUnit.X * nUnit.X + nUnit.Y * nUnit.Y + nUnit.Z * nUnit.Z)
-	if nMag ~= nMag or nMag < 1e-6 or math.abs(nMag) == math.huge then return false end
-	normal = Vector3.new(nUnit.X / nMag, nUnit.Y / nMag, nUnit.Z / nMag)
 	if os.clock() - (state.spawnedAt or 0) < CRATER.respawnSkip then
 		return false
 	end
@@ -695,9 +686,6 @@ end
 
 -- One landing callback drives the dust, the sound and the crater together. No second listener.
 local function landed(fallHeight: number, position: Vector3?, normal: Vector3?, material: Enum.Material?): ()
-	local rawFall = tonumber(fallHeight) or 0
-	if rawFall ~= rawFall or math.abs(rawFall) == math.huge or rawFall < 0 then rawFall = 0 end
-	fallHeight = rawFall
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not (character and root) then
@@ -743,7 +731,7 @@ local function resetAir(): ()
 end
 
 local function step(dt: number): ()
-	if type(dt) == "number" and math.abs(dt) == math.huge then dt = 0 end; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; updateChunks(dt)
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; updateChunks(dt)
 	if not CONFIG.enabled then
 		return
 	end
@@ -766,8 +754,6 @@ local function step(dt: number): ()
 		resetAir()
 		stopStepSounds()
 	end
-	local health = humanoid.Health
-	if type(health) ~= "number" or health ~= health or math.abs(health) == math.huge then state.clock = 0; state.phase = 0; resetAir(); stopStepSounds(); return end
 	if humanoid.Health <= 0 then
 		state.clock = 0
 		state.phase = 0
@@ -782,7 +768,6 @@ local function step(dt: number): ()
 		stopStepSounds()
 		return
 	end
-	local rp = root.Position; if rp.X ~= rp.X or rp.Y ~= rp.Y or rp.Z ~= rp.Z or math.abs(rp.X) == math.huge or math.abs(rp.Y) == math.huge or math.abs(rp.Z) == math.huge then state.clock = 0; state.phase = 0; resetAir(); stopStepSounds(); return end
 	local hstate = humanoid:GetState()
 	local onFloor = humanoid.FloorMaterial ~= Enum.Material.Air
 	local air = hstate == Enum.HumanoidStateType.Jumping or hstate == Enum.HumanoidStateType.Freefall or not onFloor
@@ -813,7 +798,7 @@ local function step(dt: number): ()
 	end
 
 	local velocity = root.AssemblyLinearVelocity
-	local speed = (velocity * Vector3.new(1, 0, 1)).Magnitude; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
+	local speed = (velocity * Vector3.new(1, 0, 1)).Magnitude
 	if not grounded or not canStep(speed, grounded) then
 		state.clock = 0
 		state.phase = 0

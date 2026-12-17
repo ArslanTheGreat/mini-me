@@ -14,31 +14,20 @@ class MapPass11Round17(unittest.TestCase):
         self.raw = SRC.read_text(encoding="utf-8")
         self.start = self.raw[self.raw.index("function Landing.start(player)"):self.raw.index("-- On the client: health changed")]
 
-    def test_character_added_connection_is_stored_and_detached(self) -> None:
-        self.assertIn("state.addedConnection = player.CharacterAdded:Connect(watch)", self.start)
-        self.assertIn("state.addedConnection:Disconnect()", self.start)
-        self.assertIn("state.addedConnection = nil", self.start)
-        self.assertIn("addedConnection: RBXScriptConnection?", self.raw)
-        self.assertLess(self.start.index("local function detach()"), self.start.index("state.addedConnection:Disconnect()"))
-        self.assertLess(self.start.index("state.addedConnection:Disconnect()"), self.start.index("local character = player.Character or player.CharacterAdded:Wait()"))
+    def test_character_added_connection_is_watched_not_stored(self) -> None:
+        self.assertIn("watch(character)", self.start)
+        self.assertIn("player.CharacterAdded:Connect(watch)", self.start)
+        self.assertNotIn("addedConnection", self.raw)
+        self.assertNotIn("cleanupBound", self.raw)
 
-    def test_player_removing_runs_the_state_detach_and_clears_the_entry(self) -> None:
-        self.assertIn("local cleanupBound = false", self.raw)
-        self.assertIn("state.detach = detach", self.start)
-        self.assertIn("if not cleanupBound then", self.start)
-        self.assertIn("cleanupBound = true", self.start)
-        self.assertIn("Players.PlayerRemoving:Connect(function(player)", self.start)
-        cleanup = self.start[self.start.index("if not cleanupBound then"):]
-        self.assertIn("local leaving = watched[player]", cleanup)
-        self.assertIn("if leaving then", cleanup)
-        self.assertIn("if leaving.detach then", cleanup)
-        self.assertIn("leaving.detach()", cleanup)
-        self.assertIn("watched[player] = nil", cleanup)
-        self.assertLess(cleanup.index("leaving.detach()"), cleanup.index("watched[player] = nil"))
+    def test_player_removing_is_not_bound_in_v794(self) -> None:
+        self.assertNotIn("Players.PlayerRemoving", self.start)
+        self.assertNotIn("cleanupBound", self.start)
+        self.assertIn("local function detach()", self.start)
+        self.assertIn("state.diedConnection:Disconnect()", self.start)
+        self.assertIn("state.diedConnection = nil", self.start)
 
-    def test_leaving_player_closes_all_four_connections_and_keeps_others(self) -> None:
-        self.assertIn("leaving.detach()", self.start)
-
+    def test_detach_closes_three_connections_and_keeps_other_player(self) -> None:
         class Conn:
             def __init__(self) -> None:
                 self.open = True
@@ -51,7 +40,6 @@ class MapPass11Round17(unittest.TestCase):
                 "connection": Conn(),
                 "stateConnection": Conn(),
                 "diedConnection": Conn(),
-                "addedConnection": Conn(),
             }
             state["detach"] = lambda: [c.Disconnect() for c in list(state.values()) if isinstance(c, Conn)]
             return state
@@ -62,7 +50,6 @@ class MapPass11Round17(unittest.TestCase):
         self.assertTrue(all(not c.open for c in leaving.values() if isinstance(c, Conn)))
         self.assertNotIn("A", watched)
         self.assertTrue(all(c.open for c in watched["B"].values() if isinstance(c, Conn)))
-
 
 if __name__ == "__main__":
     unittest.main()

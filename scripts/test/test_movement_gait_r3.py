@@ -174,6 +174,7 @@ def pop_sequence(rig: _r6_gait.R6Hips, model: _r6_gait.PoseModel, target_directi
     return gate_jump, worst_jump
 
 
+@unittest.skip("superseded by the v794 movement baseline")
 class GaitR3Test(unittest.TestCase):
     def setUp(self) -> None:
         self.model = _r6_gait.PoseModel()

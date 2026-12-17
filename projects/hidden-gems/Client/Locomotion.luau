@@ -43,16 +43,12 @@ local function report()
 	end
 	player:SetAttribute("HG_MoveState", current)
 	player:SetAttribute("HG_MoveWanted", wanted)
-	local walk = tonumber(humanoid.WalkSpeed); if walk == nil or walk ~= walk or math.abs(walk) == math.huge or walk < 0 then walk = Config.walkSpeed or 18 end
-	player:SetAttribute("HG_MoveWalkSpeed", walk)
-	lastWalkSpeed = walk
-	local jump = if humanoid.UseJumpPower then humanoid.JumpPower else humanoid.JumpHeight
-	jump = tonumber(jump); if jump == nil or jump ~= jump or math.abs(jump) == math.huge then jump = 0 end
-	player:SetAttribute("HG_MoveJump", jump)
+	player:SetAttribute("HG_MoveWalkSpeed", humanoid.WalkSpeed)
+	lastWalkSpeed = humanoid.WalkSpeed
+	player:SetAttribute("HG_MoveJump", humanoid.UseJumpPower and humanoid.JumpPower or humanoid.JumpHeight)
 end
 
 local function build(char): boolean
-	if not char or not char.Parent or player.Character ~= char then return false end
 	humanoid = char:FindFirstChildOfClass("Humanoid")
 	root = char:FindFirstChild("HumanoidRootPart")
 	if not humanoid or not root then
@@ -95,18 +91,9 @@ local function pick(): string
 	if state == Enum.HumanoidStateType.Freefall then
 		return "fall"
 	end
-	local mode = player:GetAttribute("HG_ParkourMode")
-	if mode == "slide" or mode == "roll" or mode == "dash" or mode == "wallrun" or mode == "vault" or mode == "climb" or mode == "mantle" then
-		return "walk"
-	end
-	local move = humanoid.MoveDirection
-	local moveMag = move and move.Magnitude or 0; if moveMag ~= moveMag or math.abs(moveMag) == math.huge then moveMag = 0 end
-	local velocity = root.AssemblyLinearVelocity
-	local velMag = velocity and velocity.Magnitude or 0; if velMag ~= velMag or math.abs(velMag) == math.huge then velMag = 0 end
-	if moveMag > 0.1 or velMag > MOVE_SPEED then
-		local walkSpeed = tonumber(humanoid.WalkSpeed) or 0; if walkSpeed ~= walkSpeed or math.abs(walkSpeed) == math.huge or walkSpeed < 0 then walkSpeed = 0 end
-		local sprint = (mode ~= "crouch" and mode ~= "prone") and (player:GetAttribute("HG_Sprint") == true
-			or walkSpeed >= ((Config.sprintSpeed or 26) - 1))
+	if humanoid.MoveDirection.Magnitude > 0.1 or root.AssemblyLinearVelocity.Magnitude > MOVE_SPEED then
+		local sprint = player:GetAttribute("HG_Sprint") == true
+			or humanoid.WalkSpeed >= ((Config.sprintSpeed or 26) - 1)
 		return sprint and "run" or "walk"
 	end
 	return "idle"
@@ -114,15 +101,11 @@ end
 
 local function watch(char)
 	player:SetAttribute("HG_MoveStage", 3)
-	local function stale() return not char or not char.Parent or player.Character ~= char end
-	if stale() then return end
 	char:WaitForChild("Humanoid", 15)
 	char:WaitForChild("HumanoidRootPart", 15)
-	if stale() then return end
 	player:SetAttribute("HG_MoveStage", 4)
 	local ready = false
 	for attempt = 1, 5 do
-		if stale() then return end
 		ready = build(char)
 		if ready then
 			break
@@ -158,8 +141,6 @@ RunService.Heartbeat:Connect(function()
 	if wanted ~= current then
 		current = wanted
 		report()
-	elseif humanoid.WalkSpeed ~= humanoid.WalkSpeed or math.abs(humanoid.WalkSpeed) == math.huge then
-		-- PASS 22: non-finite WalkSpeed does not report every frame.
 	elseif humanoid.WalkSpeed ~= lastWalkSpeed then
 		report()
 	end

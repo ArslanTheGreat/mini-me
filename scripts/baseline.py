@@ -1,8 +1,8 @@
-"""The locked movement baseline at BETA v635: verify it, show it, restore it.
+"""The locked movement baseline at BETA v794: verify it, show it, restore it.
 
     python3 scripts/baseline.py verify
     python3 scripts/baseline.py show
-    python3 scripts/baseline.py restore --to baseline/movement-v635
+    python3 scripts/baseline.py restore --to baseline/movement-v794
 
 `verify` never touches a file. `restore` copies a snapshot over the working tree only when the
 snapshot folder holds all six files; a missing or short snapshot exits 1 and changes nothing.
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "projects" / "hidden-gems-beta" / "src"
 NOTE = ROOT / "docs" / "BASELINE-MOVEMENT.md"
 
-# The six files a v635 movement snapshot must hold, keyed by their path from `src`.
+# The six files a v794 movement snapshot must hold, keyed by their path from `src`.
 EXPECTED = {
     "client/MovePoseRunner.luau": "runner: the tick, the clips, the turn, the lean write and foot dust hooks",
     "client/Locomotion.luau": "starts the runner, picks the clip from the humanoid state, publishes HG_MoveJump",
@@ -143,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if verb == "restore":
         if len(args) < 3 or args[1] != "--to":
-            print("usage: python3 scripts/baseline.py restore --to baseline/movement-v635")
+            print("usage: python3 scripts/baseline.py restore --to baseline/movement-v794")
             return 2
         replaced, refused = restore(Path(args[2]), SRC)
         if refused:

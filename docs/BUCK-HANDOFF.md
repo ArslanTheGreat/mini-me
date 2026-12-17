@@ -505,3 +505,13 @@ Sprint lean number (repo 30-35, handoff 18-20, rig Play read 8, earlier Play 31.
 
 - Check the board top, `SAVE-LOCK.md`, `docs/CURRENT-STATE.md` and `docs/PROOF-LEDGER.md`, then take the next item that does not wait on the owner or the Studio lock.
 - Save point rule: update this file at each good save point or before limits.
+
+
+## Master's call, 17 Dec 2026 - v794 movement is the new repo baseline
+
+Master made exact v794 movement the new baseline. It supersedes passes 17-23 movement file changes.
+The v794 movement files from cloud BETA place `102583151469622` are restored in `projects/hidden-gems-beta/src`
+and the byte-identical map copies; `docs/BASELINE-MOVEMENT.md`, `baseline/movement-v794` and
+`scripts/baseline.py` now name v794. All non-movement work from NPC pass 1, lighting pass 2, pickaxe pass 16,
+map passes and Dream-keeper phone UI stays. Cloud restore upload is waiting in the Saved-upload retry loop
+(Studio stays closed until HTTP 200); no publish and no further save.

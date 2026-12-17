@@ -20,9 +20,7 @@ class MovementPass1Round06Test(unittest.TestCase):
         code = strip_comments(LOCO.read_text(encoding="utf-8"))
         self.assertIn("local lastWalkSpeed = nil", code)
         report = code[code.index("local function report()"):code.index("local function build")]
-        self.assertIn("lastWalkSpeed = walk", report)
-        self.assertIn("local walk = tonumber(humanoid.WalkSpeed)", report)
-        self.assertIn('player:SetAttribute("HG_MoveWalkSpeed", walk)', report)
+        self.assertIn("lastWalkSpeed = humanoid.WalkSpeed", report)
         heartbeat = code[code.index("RunService.Heartbeat:Connect"):code.index("Locomotion.state = function")]
         self.assertIn("if humanoid.WalkSpeed ~= lastWalkSpeed then", heartbeat)
         self.assertIn("report()", heartbeat)

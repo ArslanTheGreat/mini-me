@@ -346,8 +346,7 @@ class MovementPass11Test(unittest.TestCase):
                     'MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180')
         self.assertIn(expected, pose)
         helper = pose[pose.index("function MovePose.easeHeadingYaw"):pose.index("MovePose.STEP_LIFT")]
-        self.assertTrue(helper.strip().splitlines()[1].strip().endswith(expected))
-        self.assertIn('if yaw ~= yaw or math.abs(yaw) == math.huge', helper)
+        self.assertEqual(expected, helper.strip().splitlines()[1].strip())
         for line in helper.splitlines():
             self.assertNotRegex(line, TURN_GUARD, f"guarded token in helper: {line}")
         for start, target in ((170.0, -170.0), (180.0, -45.0), (-180.0, 0.0), (-90.0, 135.0)):
@@ -430,8 +429,7 @@ class MovementPass11Test(unittest.TestCase):
         pose = self.n.pose_code
         self.assertIn("if current == target then", pose)
         self.assertIn("return current", pose)
-        # Pass 22 adds the eased turn bank in step, so the pose file has 9 easePose calls.
-        self.assertEqual(9, pose.count("MovePose.easePose("))
+        self.assertEqual(8, pose.count("MovePose.easePose("))
         # The current call count reduction: turn has one stride ease; step has lean/outLean; tick has leanDeg.
         turn = self.turn_section()
         self.assertIn("runner.state.stride = MovePose.easePose(runner.prevStride", turn)
@@ -449,10 +447,9 @@ class MovementPass11Test(unittest.TestCase):
         self.assertIn("MovePose.FOV.seconds", fov)
         self.assertIn("MovePose.FOV.kickSeconds or 0.25", fov)
         self.assertIn("MovePose.FOV.kick or 4", fov)
-        self.assertIn("MovePoseRunner.fovKick = MovePose.ease(kick0, (MovePose.FOV.kick or 4) * burst, safeDt, MovePose.FOV.kickSeconds or 0.25)", fov)
-        self.assertIn("if type(kick0) ~= \"number\" or kick0 ~= kick0 or math.abs(kick0) == math.huge then kick0 = 0 end", fov)
+        self.assertIn("MovePoseRunner.fovKick = MovePose.ease(MovePoseRunner.fovKick or 0,", fov)
         self.assertNotIn("MovePose.FOV.kick or 2", fov)
-        target_line = next(line for line in fov.splitlines() if "local target =" in line)
+        target_line = next(line for line in fov.splitlines() if line.strip().startswith("local target ="))
         self.assertNotIn("FOV.kick", target_line, "the kick must not share the 0.40 s sprint ease")
         # Model: at 0.25 s the kick component reaches 90% (3.6), while the old 0.40 s ease reaches only ~3.05.
         new_kick = 0.0
@@ -485,7 +482,7 @@ class MovementPass11Test(unittest.TestCase):
         self.assertIn("return shown", fov)
         self.assertIn("HG_PoseFov\", MovePose.roundProof(state.outFov or MovePose.FOV.base, 10))",
                       self.n.runner_code)
-        self.assertIn("MovePoseRunner.fov = MovePose.ease(fov0, target, safeDt, MovePose.FOV.seconds)",
+        self.assertIn("MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)",
                       fov)
         self.assertEqual(735, len(self.n.runner_lines))
         # Model reset: old character had a kick, new character starts at base + zero kick.
@@ -578,7 +575,7 @@ class MovementPass11Test(unittest.TestCase):
         self.assertAlmostEqual(4.016, self.n.stride_for(26.0, "backLeft"), places=4)
         self.assertAlmostEqual(1.632, self.n.stride_for(18.0, "backLeft") / 2, places=4)
         self.assertAlmostEqual(2.008, self.n.stride_for(26.0, "backLeft") / 2, places=4)
-        self.assertIn("backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint",
+        self.assertIn("backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint",
                       CLIP_SPEC.read_text(encoding="utf-8"))
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("[est], midpoint", "0.80", "3.264", "4.016", "Play"):
@@ -686,9 +683,8 @@ class MovementPass11Test(unittest.TestCase):
         self.assertEqual(20, len(re.findall(r"^    def test_", pass10, re.M)))
         pass1 = (ROOT / "scripts" / "test" / "test_movement_pass1_round16.py").read_text(encoding="utf-8")
         r6 = (ROOT / "scripts" / "test" / "test_r6_audit_round2.py").read_text(encoding="utf-8")
-        self.assertIn("MovePoseRunner.fov = MovePose.ease(fov0, target, safeDt, MovePose.FOV.seconds)", pass1)
-        self.assertIn("MovePose.ease(fov0, target, safeDt, MovePose.FOV.seconds)", r6)
-        self.assertIn("fov0 ~= fov0 or math.abs(fov0) == math.huge then fov0 = MovePose.FOV.base end", r6)
+        self.assertIn("MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)", pass1)
+        self.assertIn("MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)", r6)
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("test_movement_pass9.py", "test_movement_pass10.py", "stale", "65"):
             self.assertIn(needle, report)

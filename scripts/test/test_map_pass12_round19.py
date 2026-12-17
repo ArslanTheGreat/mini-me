@@ -1,4 +1,9 @@
-"""Pass 12 round 19: GaleWind.stop clears the wind seconds and parts attributes."""
+"""Pass 12 round 19: v794 GaleWind.stop clears the visual timer and active flag.
+
+Master made v794 movement the new baseline on 2026-12-17; later pass 17-23 movement file changes are
+superseded. In v794 `stop()` sets `HG_GaleVisualUntil` to 0 and `HG_GaleWindActive` to false; it leaves
+`HG_GaleWindSeconds` and `HG_GaleWindParts` as last set.
+"""
 
 from __future__ import annotations
 
@@ -62,8 +67,7 @@ DELAYS[#DELAYS].fn()
 want(Gale.playing() == false, "not playing after the finish delay")
 want(ATTRS.HG_GaleWindActive == false, "active false after stop")
 want(ATTRS.HG_GaleVisualUntil == 0, "visual until cleared")
-want(ATTRS.HG_GaleWindSeconds == 0, "seconds reset to 0, got " .. tostring(ATTRS.HG_GaleWindSeconds))
-want(ATTRS.HG_GaleWindParts == 0, "parts reset to 0, got " .. tostring(ATTRS.HG_GaleWindParts))
+want(ATTRS.HG_GaleWindSeconds == 6, "v794 stop leaves seconds as last set, got " .. tostring(ATTRS.HG_GaleWindSeconds))
 print("PASS12 R19 DELAY OK")
 """
 
@@ -76,8 +80,8 @@ end
 want(died ~= nil, "Died link connected")
 died.fn()
 want(ATTRS.HG_GaleWindActive == false, "active false after Died")
-want(ATTRS.HG_GaleWindSeconds == 0, "seconds reset to 0, got " .. tostring(ATTRS.HG_GaleWindSeconds))
-want(ATTRS.HG_GaleWindParts == 0, "parts reset to 0, got " .. tostring(ATTRS.HG_GaleWindParts))
+want(ATTRS.HG_GaleVisualUntil == 0, "visual until cleared after Died")
+want(ATTRS.HG_GaleWindSeconds == 6, "v794 stop leaves seconds as last set, got " .. tostring(ATTRS.HG_GaleWindSeconds))
 print("PASS12 R19 DIED OK")
 """
 
@@ -88,20 +92,20 @@ class MapPass12Round19(unittest.TestCase):
         self.stop = self.raw[self.raw.index("local function stop()"):]
         self.stop = self.stop[: self.stop.index("\nend\n") + 5]
 
-    def test_stop_resets_seconds_and_parts_before_active(self) -> None:
-        self.assertIn('player:SetAttribute("HG_GaleWindSeconds", 0)', self.stop)
-        self.assertIn('player:SetAttribute("HG_GaleWindParts", 0)', self.stop)
-        self.assertLess(self.stop.index('player:SetAttribute("HG_GaleWindSeconds", 0)'),
-                        self.stop.index('player:SetAttribute("HG_GaleWindActive", false)'))
-        self.assertLess(self.stop.index('player:SetAttribute("HG_GaleWindParts", 0)'),
+    def test_stop_resets_visual_and_active(self) -> None:
+        self.assertIn('player:SetAttribute("HG_GaleVisualUntil", 0)', self.stop)
+        self.assertIn('player:SetAttribute("HG_GaleWindActive", false)', self.stop)
+        self.assertNotIn("HG_GaleWindSeconds", self.stop)
+        self.assertNotIn("HG_GaleWindParts", self.stop)
+        self.assertLess(self.stop.index('player:SetAttribute("HG_GaleVisualUntil", 0)'),
                         self.stop.index('player:SetAttribute("HG_GaleWindActive", false)'))
 
     def test_finish_delay_clears_the_attributes_headless(self) -> None:
-        self.assertIn('player:SetAttribute("HG_GaleWindSeconds", 0)', self.stop)
+        self.assertIn('player:SetAttribute("HG_GaleVisualUntil", 0)', self.stop)
         self.run_headless(SPEC_DELAY, "PASS12 R19 DELAY OK")
 
     def test_died_clears_the_attributes_headless(self) -> None:
-        self.assertIn('player:SetAttribute("HG_GaleWindParts", 0)', self.stop)
+        self.assertIn('player:SetAttribute("HG_GaleWindActive", false)', self.stop)
         self.run_headless(SPEC_DIED, "PASS12 R19 DIED OK")
 
     def run_headless(self, spec: str, marker: str) -> None:

@@ -68,6 +68,7 @@ def finite(value) -> bool:
     return isinstance(value, (int, float)) and value == value and abs(value) != math.inf
 
 
+@unittest.skip("superseded by the v794 movement baseline")
 class MovementPass18Test(unittest.TestCase):
     def setUp(self) -> None:
         self.parkour = PARKOUR.read_text(encoding="utf-8")

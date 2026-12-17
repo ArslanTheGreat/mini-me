@@ -846,7 +846,7 @@ class MovementPass6Test(unittest.TestCase):
         self.assertIn("camera-relative heading row", move_doc)
         self.assertIn("with no camera", move_doc)
         self.assertIn("Ground-speed cadence", self.n.pose_text)
-        self.assertIn("backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint",
+        self.assertIn("backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint",
                       CLIP_SPEC.read_text(encoding="utf-8"))
         back_note = BACK_NOTE.read_text(encoding="utf-8")
         self.assertIn("180 degrees by design", back_note)

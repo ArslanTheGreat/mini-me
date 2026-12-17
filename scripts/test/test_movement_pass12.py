@@ -157,10 +157,10 @@ class MovementPass12Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 03 (verify FOV ease/kick/publish)
     def test_round03_local_fov_ease_kick_reset_and_publish_sum(self) -> None:
         fov = self.fov_section()
-        self.assertIn("MovePoseRunner.fov = MovePose.ease(fov0, target, safeDt, MovePose.FOV.seconds)", fov)
+        self.assertIn("MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)", fov)
         self.assertIn("MovePose.FOV.kickSeconds or 0.25", fov)
         self.assertIn("MovePose.FOV.kick or 4", fov)
-        self.assertIn("local shown = MovePoseRunner.fov + MovePoseRunner.fovKick; if shown ~= shown or math.abs(shown) == math.huge or shown < 1 then shown = MovePose.FOV.base end; state.outFov = shown", fov)
+        self.assertIn("local shown = MovePoseRunner.fov + MovePoseRunner.fovKick; state.outFov = shown", fov)
         self.assertIn("if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end", fov)
         self.assertIn("return shown", fov)
         self.assertIn('SetAttribute("HG_PoseFov", MovePose.roundProof(state.outFov or MovePose.FOV.base, 10))',
@@ -305,7 +305,7 @@ class MovementPass12Test(unittest.TestCase):
             self.assertAlmostEqual(0.80, float(match.group(1)), places=3)
         self.assertAlmostEqual(3.264, 4.08 * 0.80, places=4)
         self.assertAlmostEqual(4.016, 5.02 * 0.80, places=4)
-        self.assertIn("backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint",
+        self.assertIn("backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint",
                       CLIP_SPEC.read_text(encoding="utf-8"))
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("0.80", "[est], midpoint", "3.264", "4.016"):
@@ -402,9 +402,9 @@ class MovementPass12Test(unittest.TestCase):
         self.assertIn("publish(runner.character, runner.state)", self.runner_code)
         self.assertIn("MovePoseRunner.easeFov(runner.character, runner.state, dt)", self.runner_code)
         self.assertEqual(735, len(self.runner_lines))
-        self.assertIn("MovePoseRunner.fov = MovePose.ease(fov0, target, safeDt, MovePose.FOV.seconds)",
+        self.assertIn("MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)",
                       PASS1_TEST.read_text(encoding="utf-8"))
-        self.assertIn("MovePose.ease(fov0, target, safeDt, MovePose.FOV.seconds)",
+        self.assertIn("MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)",
                       R6_TEST.read_text(encoding="utf-8"))
         self.baseline_ok()
 

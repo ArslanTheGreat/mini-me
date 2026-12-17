@@ -52,22 +52,22 @@ MovePose.DIRECTIONS = {
 }
 
 -- The pose per direction, in degrees, on top of the walk or run clip. All small on purpose:
---   lean     torso pitch, positive tips forward. A run's 9 degrees and a sprint's 32 are the SPEED lean,
---            and the direction rows add only the small strafe/back pitch.
---   bank     torso roll, positive rolls left; PASS 22 restored diagonal 4, strafe 8, back-diagonal 4 (3d9c0208 removed them).
---   waist    torso twist, positive turns the chest to the left: 6 diagonals, 10 strafes (PASS 22).
+--   lean     torso pitch, positive tips forward. PASS 180: the three forward rows are 0. A run's 9 degrees and a
+--            sprint's 32 are the SPEED lean, and a fixed 4 on top of them read 13 at a run and 35 at a sprint.
+--   bank     torso roll, positive rolls toward the character's left
+--   waist    torso twist, positive turns the chest to the left
 --   armOpen  the shoulder's Z, how far the arms come off the body. CLIP-SPEC part 1 reads 0 in every
 --            direction: the clip's strafe does not open the arms, and an open here was read as the fold.
 --   stride   how much of the clip's stride this direction keeps, 1 is the full forward stride
 MovePose.ANGLES = {
 	forward = { yaw = 0, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 1.00 },
-	forwardLeft = { yaw = 45, lean = 0, bank = 4, waist = 6, armOpen = 0, stride = 0.95 },
-	left = { yaw = 90, lean = 2, bank = 8, waist = 10, armOpen = 0, stride = 0.85 },
-	backLeft = { yaw = 135, lean = -3, bank = 4, waist = 6, armOpen = 0, stride = 0.80 },
-	back = { yaw = 180, lean = -4, bank = 0, waist = 0, armOpen = 0, stride = 0.75 },
-	backRight = { yaw = -135, lean = -3, bank = -4, waist = -6, armOpen = 0, stride = 0.80 },
-	right = { yaw = -90, lean = 2, bank = -8, waist = -10, armOpen = 0, stride = 0.85 },
-	forwardRight = { yaw = -45, lean = 0, bank = -4, waist = -6, armOpen = 0, stride = 0.95 },
+	forwardLeft = { yaw = 45, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.95 },
+	left = { yaw = 90, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.85 },
+	backLeft = { yaw = 135, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.80 },
+	back = { yaw = 180, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.75 },
+	backRight = { yaw = -135, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.80 },
+	right = { yaw = -90, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.85 },
+	forwardRight = { yaw = -45, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.95 },
 }
 
 -- The lean a speed adds, in degrees: 3 at a walk and 8 at a sprint, smooth between. The clips show a
@@ -91,29 +91,29 @@ MovePose.ORDER = { "forward", "forwardLeft", "left", "backLeft", "back", "backRi
 
 -- How much of the way to go in `dt`, reaching 90% after `seconds`.
 function MovePose.alpha(dt: number, seconds: number): number
-	if not dt or dt ~= dt or dt <= 0 or math.abs(dt) == math.huge then
+	if not dt or dt ~= dt or dt <= 0 then
 		return 0
 	end
-	if type(seconds) ~= "number" or seconds ~= seconds then
+	if not seconds or seconds <= 0 then
 		return 1
 	end
-	if not seconds or seconds <= 0 then return 1 end; if math.abs(seconds) == math.huge then return 0 end; return 1 - 0.1 ^ (dt / seconds)
+	return 1 - 0.1 ^ (dt / seconds)
 end
 
 function MovePose.ease(current: number, target: number, dt: number, seconds: number): number
-		if current ~= current or math.abs(current) == math.huge then current = target; if target ~= target or math.abs(target) == math.huge then current = 0 end end; if target ~= target or math.abs(target) == math.huge then target = current end; return current + (target - current) * MovePose.alpha(dt, seconds)
+	return current + (target - current) * MovePose.alpha(dt, seconds)
 end
 
 -- The short way round from one yaw to another, in degrees, between -180 and 180.
 function MovePose.shortest(from: number, to: number): number
-		if from ~= from or to ~= to or math.abs(from) == math.huge or math.abs(to) == math.huge then return 0 end; local delta = to - from; if delta ~= delta or math.abs(delta) == math.huge then return 0 end; return (delta + 180) % 360 - 180
+	return (to - from + 180) % 360 - 180
 end
 
 -- PASS 315: the three comment lines below keep the v635 baseline line anchors in place after the lean
 -- table got shorter. The guarded turn code itself is unchanged; only the line number must stay pinned.
 --
 function MovePose.turnToward(from: number, to: number, dt: number, seconds: number): number
-	if from ~= from or math.abs(from) == math.huge then from = if to == to and math.abs(to) ~= math.huge then to else 0 end; if to ~= to or math.abs(to) == math.huge then to = from end; local next = from + MovePose.shortest(from, to) * MovePose.alpha(dt, seconds)
+	local next = from + MovePose.shortest(from, to) * MovePose.alpha(dt, seconds)
 	return (next + 180) % 360 - 180
 end
 
@@ -121,7 +121,7 @@ end
 function MovePose.leanFor(speed: number): number
 	local walk = MovePose.WALK_SPEED
 	local sprint = MovePose.SPRINT_SPEED
-	if not speed or speed ~= speed or math.abs(speed) == math.huge or speed <= walk then
+	if not speed or speed ~= speed or speed <= walk then
 		return MovePose.LEAN.walk
 	end
 	if speed >= sprint then
@@ -141,8 +141,8 @@ end
 --
 -- The nearest of the 8 directions for a world-space move vector, and the yaw that goes with it.
 function MovePose.directionOf(moveX: number, moveZ: number)
-	local x, z = tonumber(moveX) or 0, tonumber(moveZ) or 0
-	if x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then return nil, nil end
+	local x, z = moveX or 0, moveZ or 0
+	if x ~= x or z ~= z then return nil, nil end
 	if x * x + z * z < 0.0001 then
 		return nil, nil
 	end
@@ -178,14 +178,14 @@ function MovePose.newState()
 		outSprint = 0,
 		outDirection = "forward",
 		outSpeed = 0,
-		outTuck = 0, turnBank = 0, tuckLegsWritten = false,
+		outTuck = 0, tuckLegsWritten = false,
 	}
 end
 -- One frame. `input` is { moveX, moveZ, speed, sprint, heading }; heading is the camera-relative ANGLES
 -- row from the runner, and without it the world-axis directionOf row is the fallback for direct callers.
 function MovePose.step(state, input, dt: number)
-	input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
-	local speed = tonumber(input.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end; local rawX = tonumber(input.moveX) or 0; local rawZ = tonumber(input.moveZ) or 0; input.moveX = if rawX == rawX and math.abs(rawX) ~= math.huge then rawX else 0; input.moveZ = if rawZ == rawZ and math.abs(rawZ) ~= math.huge then rawZ else 0
+	input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end
+	local speed = input.speed or 0
 	local sprint = input.sprint == true
 	local moving = (input.moveX or 0) * (input.moveX or 0) + (input.moveZ or 0) * (input.moveZ or 0) > 0.0001
 
@@ -225,21 +225,12 @@ function MovePose.step(state, input, dt: number)
 	end
 
 	-- 3. THE TRUE SPEED AND THE LEAN IT BRINGS.
-	-- GAIT R3: the Play sprint start read 0.13-0.17 s because the pose speed rose with EASE.speed
-	-- 0.14 instead of the sprint ease 0.45. Use EASE.sprint while the body speeds up into sprint
-	-- (or the Shift input is held); walk start and slowing keep 0.14 s.
 	state.trueSpeed = speed
-	local speedEase = if (sprint or sprintInput) and speed > (state.speed or 0) then MovePose.EASE.sprint else MovePose.EASE.speed
-	state.speed = MovePose.ease(state.speed or 0, speed, dt, speedEase)
+	state.speed = MovePose.ease(state.speed, speed, dt, MovePose.EASE.speed)
 	local leanTarget = if state.trueSpeed > 0.6 then MovePose.leanFor(state.trueSpeed) else 0
 	state.leanSpeed = MovePose.easePose(state.leanSpeed, leanTarget, dt)
-	-- PASS 22: lean into turns restored (removed by baseline 3d9c0208). A turn banks the body into the
-	-- turn: 6 degrees at walk, 9 at sprint, from the yaw error to the heading row clamped to 12.
-	local bankYaw = if type(input.heading) == "string" and MovePose.ANGLES[input.heading] then MovePose.ANGLES[input.heading].yaw else state.yaw
-	local bankError = math.clamp(MovePose.shortest(state.yaw, bankYaw), -MovePose.TURN_BANK.clamp, MovePose.TURN_BANK.clamp)
-	local bankSprint = math.clamp((speed - MovePose.WALK_SPEED) / (MovePose.SPRINT_SPEED - MovePose.WALK_SPEED), 0, 1)
-	local bankTarget = if moving then (bankError / MovePose.TURN_BANK.clamp) * (MovePose.TURN_BANK.walk + (MovePose.TURN_BANK.sprint - MovePose.TURN_BANK.walk) * bankSprint) else 0
-	state.turnBank = MovePose.easePose(state.turnBank or 0, bankTarget, dt)
+	-- The body has no sideways bank. A turn keeps the body upright; the lean is travel pitch only.
+	state.turnBank = 0
 
 	-- 4. the pose angles ease toward the direction's numbers: in over 0.30 s, out over 0.35 s.
 	-- Pass 10: the runner defers these five rows to MovePoseRunner.turn, which eases them from the
@@ -259,7 +250,6 @@ function MovePose.step(state, input, dt: number)
 	local leanNow = (state.leanSpeed + beat) * (if moving then moving01 else 0)
 	state.outLean = MovePose.easePose(state.outLean or 0, leanNow, dt)
 	state.outBank = state.bank * (if moving then moving01 else 0)
-	state.outBank = if moving then math.clamp(state.outBank + state.turnBank, -MovePose.TURN_BANK.max, MovePose.TURN_BANK.max) else 0
 	state.outWaist = state.waist * (if moving then moving01 else 0)
 	state.outArmOpen = state.armOpen * (if moving then moving01 else 0)
 	state.outStride = state.stride
@@ -273,7 +263,7 @@ end
 
 -- Pass 10: one place reads the heading yaw ease key, so a rename of the EASE turn key has one site.
 function MovePose.easeHeadingYaw(yaw: number, targetYaw: number, dt: number): number
-	if yaw ~= yaw or math.abs(yaw) == math.huge or targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then if yaw ~= yaw or math.abs(yaw) == math.huge then yaw = if targetYaw == targetYaw and math.abs(targetYaw) ~= math.huge then targetYaw else 0 end; if targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then targetYaw = yaw end end; return (yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180
+	return (yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180
 end
 
 -- PASS 308: THE FEEL-PASS NUMBERS.
@@ -317,7 +307,7 @@ MovePose.TUCK = {
 
 function MovePose.tuckAt(elapsed: number): number
 	local cfg = MovePose.TUCK
-	elapsed = tonumber(elapsed) or 0; if elapsed ~= elapsed or elapsed <= 0 or elapsed >= cfg.seconds then
+	if not elapsed or elapsed ~= elapsed or elapsed <= 0 or elapsed >= cfg.seconds then
 		return 0
 	end
 	local k
@@ -380,21 +370,6 @@ function MovePose.strideFor(speed: number, direction: string?): number
 	return stride * MovePose.strideScaleFor(direction)
 end
 
--- GAIT R3: THE GEAR-LOCKED STRIDE. The second Play pass measured slide 0.0413 walk / 0.0592
--- sprint / 0.0636 back and cadence 4.23 walk / 5.47 sprint / 5.60 back / 5.95 back-diagonal walk.
--- The root speed jitters from frame to frame, so feeding the raw speed into the nonlinear
--- strideFor changed the stride every frame: stance phase no longer matched the ground and the
--- cadence biased low below 18 and high above 26. The gait locks its stride to the gear the body
--- is in; 22 sits far from both steady speeds (18 and 26) so jitter cannot cross it.
-MovePose.STRIDE_GEAR = 22
-function MovePose.gearSpeed(speed: number): number
-	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end
-	if s >= MovePose.STRIDE_GEAR then
-		return MovePose.SPRINT_SPEED
-	end
-	return MovePose.WALK_SPEED
-end
-
 -- The ground distance one full gait cycle covers: one clip stride (two steps) at the direction's kept
 -- row, so each stance foot sweeps one step.
 function MovePose.cycleDistance(speed: number, direction: string?): number
@@ -405,7 +380,7 @@ end
 -- On a back diagonal the body keeps the camera facing, so the real phase cadence is the lower
 -- along-facing rate MoveStride publishes (pass 3 round 06); this helper is not called there.
 function MovePose.cadenceFor(speed: number, direction: string?): number
-	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end
+	local s = tonumber(speed) or 0
 	local cycle = MovePose.cycleDistance(s, direction)
 	if cycle <= 0 then
 		return 0
@@ -417,11 +392,10 @@ end
 -- point whatever the speed does. `distance` is the signed forward distance the body covered this frame.
 function MovePose.gaitPhase(phase: number, distance: number, speed: number, direction: string?): number
 	local cycle = MovePose.cycleDistance(speed, direction)
-	local p = tonumber(phase) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; local d = tonumber(distance) or 0; if d ~= d or math.abs(d) == math.huge then d = 0 end
 	if cycle <= 0 then
-		return p % 1
+		return (tonumber(phase) or 0) % 1
 	end
-	return (p + d / cycle) % 1
+	return ((tonumber(phase) or 0) + (tonumber(distance) or 0) / cycle) % 1
 end
 
 -- One leg's fore-aft foot offset from the hip line, in studs, at gait phase `q` in [0, 1).
@@ -479,11 +453,10 @@ function MovePose.travelAxis(along: number, lateral: number): (number, number)
 		f = -f
 		r = -r
 	end
-	local scale = math.max(math.abs(f), math.abs(r))
-	if scale <= 1e-6 then
+	local mag = math.sqrt(f * f + r * r)
+	if mag <= 1e-6 then
 		return 0, 1
 	end
-	local mag = scale * math.sqrt((f / scale) ^ 2 + (r / scale) ^ 2)
 	return r / mag, f / mag
 end
 
@@ -497,11 +470,10 @@ function MovePose.axisStep(right: number, forward: number, targetRight: number, 
 	local targetF = tonumber(targetForward) or 1; if targetF ~= targetF or math.abs(targetF) == math.huge then targetF = 1 end
 	local r = r0 + (targetR - r0) * alpha
 	local f = f0 + (targetF - f0) * alpha
-	local scale = math.max(math.abs(r), math.abs(f))
-	if scale <= 1e-6 then
+	local mag = math.sqrt(r * r + f * f)
+	if mag <= 1e-6 then
 		return 0, 1
 	end
-	local mag = scale * math.sqrt((r / scale) ^ 2 + (f / scale) ^ 2)
 	return r / mag, f / mag
 end
 
@@ -535,14 +507,10 @@ function MovePose.legDirection(offset: number, lifted: number, axisRight: number
 	return sinA * axR, -math.cos(angle), -sinA * axF
 end
 
--- PASS 22: lean-into-turn restoration. Turn bank: 6 at walk, 9 at sprint, yaw error clamped to 12
--- degrees; speed bank and turn bank add and the hip Z bank is clamped to 14 degrees.
-MovePose.TURN_BANK = { walk = 6, sprint = 9, clamp = 12, max = 14 }
-
 -- PASS 13: symmetric proof rounding. Half-way ties move away from zero on both signs,
 -- while non-tie values keep the same one-decimal / two-decimal result as before.
 function MovePose.roundProof(value: number, scale: number?): number
-	local factor = tonumber(scale) or 10; if factor ~= factor or math.abs(factor) == math.huge or factor <= 0 then factor = 10 end; local scaled = (tonumber(value) or 0) * factor; if scaled ~= scaled or math.abs(scaled) == math.huge then scaled = 0 end
+	local factor = scale or 10; local scaled = (tonumber(value) or 0) * factor; if scaled ~= scaled or math.abs(scaled) == math.huge then scaled = 0 end
 	if scaled < 0 then
 		return -math.floor(-scaled + 0.5) / factor
 	end

@@ -101,16 +101,16 @@ class DirectionTest(unittest.TestCase):
         self.assertEqual((self.pose.directions["forward"] + self.pose.directions["left"]) // 2, row["yaw"])
         self.assertNotEqual(self.pose.angles["forward"], row)
         self.assertNotEqual(self.pose.angles["left"], row)
-        self.assertEqual(4, row["bank"], "pass 22 restored the diagonal bank 4 (removed by 3d9c0208)")
+        self.assertEqual(0, row["bank"], "the lean table carries no fixed bank now")
         self.assertEqual(0, row["arm_open"], "CLIP-SPEC part 1: a strafe does not open the arms")
-        self.assertEqual(6, row["waist"], "pass 22 restored the diagonal waist twist 6")
+        self.assertEqual(0, row["waist"])
         self.assertEqual(0.95, row["stride"])
 
     def test_left_keeps_its_own_stride_and_a_straight_chest(self) -> None:
         row = self.pose.angles["left"]
         self.assertEqual(90, self.pose.directions["left"])
-        self.assertEqual(8, row["bank"], "pass 22 restored the strafe bank 8")
-        self.assertEqual(10, row["waist"], "pass 22 restored the strafe waist twist 10")
+        self.assertEqual(0, row["bank"])
+        self.assertEqual(0, row["waist"])
         self.assertEqual(0.85, row["stride"])
         self.assertLess(row["stride"], self.pose.angles["forward"]["stride"])
 
@@ -118,15 +118,14 @@ class DirectionTest(unittest.TestCase):
         row = self.pose.angles["backLeft"]
         self.assertEqual(135, self.pose.directions["backLeft"])
         self.assertEqual((self.pose.directions["left"] + self.pose.directions["back"]) // 2, row["yaw"])
-        self.assertEqual(-3, row["lean"], "pass 22 restored the back-diagonal lean -3")
-        self.assertEqual(4, row["bank"], "pass 22 restored the back-diagonal bank 4")
-        self.assertEqual(6, row["waist"], "pass 22 restored the back-diagonal waist twist 6")
+        self.assertEqual(0, row["lean"], "the speed lean is travel pitch only, not a fixed pose angle")
+        self.assertEqual(0, row["bank"])
         self.assertEqual(0.80, row["stride"])
 
     def test_back_is_its_own_pose_and_never_spins(self) -> None:
         row = self.pose.angles["back"]
         self.assertEqual(180, self.pose.directions["back"])
-        self.assertEqual(-4, row["lean"], "pass 22 restored the back lean -4")
+        self.assertEqual(0, row["lean"])
         self.assertEqual(0, row["waist"], "going backwards does not twist the chest")
         self.assertEqual(0.75, row["stride"])
 
@@ -150,8 +149,7 @@ class DirectionTest(unittest.TestCase):
         row = self.pose.angles["forwardRight"]
         self.assertEqual(-45, self.pose.directions["forwardRight"])
         self.assertEqual((self.pose.directions["forward"] + self.pose.directions["right"]) // 2, row["yaw"])
-        self.assertEqual(-4, row["bank"], "pass 22 restored the forward-right bank -4")
-        self.assertEqual(-6, row["waist"], "pass 22 restored the forward-right waist twist -6")
+        self.assertEqual(0, row["bank"])
         self.assertEqual(0.95, row["stride"])
         self.assertNotIn(row, (self.pose.angles["forward"], self.pose.angles["right"]))
 

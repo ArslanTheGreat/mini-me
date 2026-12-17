@@ -1,14 +1,19 @@
-# BASELINE-MOVEMENT - movement at BETA v635, locked
+# BASELINE-MOVEMENT - movement at BETA v794, locked
 
-Master tested movement and called it perfect. Movement at **BETA v635** is the locked baseline.
-**Do not change movement code unless Master asks in his own words.**
+Master made the v794 movement the new movement baseline on 2026-12-17. Movement at **BETA v794** is the
+locked baseline. **Do not change movement code unless Master asks in his own words.**
 
-Both commits are in the build chat and not on GitHub, so each keeps `-` in `docs/SAVE-ACKS.md`:
+v794 is saved BETA place `102583151469622`, version 794. The exact v794 movement scripts are copied into
+`projects/hidden-gems-beta/src` and the byte-identical map copies. `baseline/movement-v794` holds the
+six-file snapshot (`python3 scripts/baseline.py restore --to baseline/movement-v794`). Master's call
+supersedes movement file changes in audit passes 17-23; all non-movement work (NPC pass 1, lighting pass 2,
+pickaxe pass 16, map passes, Dream-keeper phone UI) stays in place.
 
-| version | build-chat commit | what it did |
+| version | commit / source | what it did |
 | --- | --- | --- |
-| v634 | `4f8732d` | the earlier turn commit: `turnAlign.RigidityEnabled = true`, the turn is engine-rigid on the root |
-| v635 | `d76e238` | the backward-walk fix in `client/MovePoseRunner.luau`: the turn now measures input against camera forward, and `walkReverse` plays `WalkAnim` at -1.24 on backward input |
+| v634 | `4f8732d` | the earlier build-chat turn commit: `turnAlign.RigidityEnabled = true`, the turn is engine-rigid on the root |
+| v635 | `d76e238` | the build-chat backward-walk fix in `client/MovePoseRunner.luau`: the turn measures input against camera forward, and `walkReverse` plays `WalkAnim` at -1.24 on backward input |
+| v794 | place `102583151469622` | exact saved v794 movement restored as the new repo baseline on 2026-12-17; supersedes passes 17-23 movement file changes |
 
 ## The behaviour, from the build chat's proof
 
@@ -21,7 +26,8 @@ Both commits are in the build chat and not on GitHub, so each keeps `-` in `docs
 
 The rest of the lock: walk 18, sprint 26, rigid turn on the root, foot dust, grass footstep. The
 build chat's proof stills and numbers are in that chat; this table holds what its v634 and v635
-messages record, and the 45° comes from `MovePose.DIRECTIONS.forwardLeft` here.
+messages record, and the 45° comes from `MovePose.DIRECTIONS.forwardLeft` here. The exact v794
+scripts keep the same four guarded items and hashes below.
 
 ## What breaks the lock
 
@@ -37,7 +43,4 @@ hash below, saying which one changed and that the note changes only when Master 
 | turnAlign.RigidityEnabled | `17ab552d0fdd` |
 | walk clip id | `5681e6583765` |
 
-The repo's `MovePoseRunner.luau` is older than v635: it has no `walkReverse` and no `turnAlign`
-yet, so those two rows hash the word `absent` and share one hash. If the build chat's v635 code
-is ever pushed here, the test goes red on those two rows. That red is the signal to put the
-v635 code in this note, with Master's word.
+The v794 source in `projects/hidden-gems-beta/src` and `baseline/movement-v794` matches all four rows.

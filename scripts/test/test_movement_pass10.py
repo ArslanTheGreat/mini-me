@@ -746,7 +746,7 @@ class MovementPass10Test(unittest.TestCase):
         self.assertAlmostEqual(4.016, self.n.stride_for(26.0, "backLeft"), places=4)
         self.assertAlmostEqual(1.632, self.n.stride_for(18.0, "backLeft") / 2, places=4)
         self.assertAlmostEqual(2.008, self.n.stride_for(26.0, "backLeft") / 2, places=4)
-        self.assertIn("backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint",
+        self.assertIn("backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint",
                       CLIP_SPEC.read_text(encoding="utf-8"))
         # No-backward-sprint gate: S+A and S+D dot the flat camera forward at -0.7071, below BACKWARD_DOT -0.2.
         self.assertAlmostEqual(-0.2, self.n.backward_dot, places=6)

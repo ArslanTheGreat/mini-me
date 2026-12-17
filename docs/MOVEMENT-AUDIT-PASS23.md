@@ -166,3 +166,13 @@ Pass 23 for `projects/hidden-gems-beta` and the mirrored map copies, run from `m
 5. Pause/reset: pause while turning and confirm `HG_PoseTurnBank`, `HG_PoseBank`, `HG_PoseWaist`, `HG_PoseLean` and `HG_PoseArmOpen` reset upright/closed and `HG_Stride` resets, then resume and turn again. Die, sit, enter PlatformStand, and spectate/non-local: `MoveFeel.roll` and `HG_CameraRoll` return to 0, arm and stance pose reset upright, and no roll is applied to a non-local player's camera.
 6. Pass 23 guard probes: while moving through walk, sprint, jump, crouch/crawl, slide, roll, vault, dash, wall run, boost, backward and strafing, probe the new non-finite guards (MovePose gearSpeed/shortest/tuckAt/roundProof, MovePoseRunner pause/publishFeel/stepLiftTarget/turn, FootDust.showCrater normal, Parkour climb normal and strict true flags, PlayerMoves climb state/wall-probe cache/probeClimbWall/vault baseY, MoveFeel dead reset, StancePoseRunner dead reset, FootIK weight/orientation). Normal play must keep the same feel; bad values must fall back without NaN, a stale pose or a throw.
 7. Regression guards: yaw turn choice, `walkReverse`, `turnAlign.RigidityEnabled`, walk clip id and `MovePose.EASE.turn = 0.18` behave as before; forward walk/run/sprint speed lean still shows 30-35 sprint vs 18-20 walk as before. Record real Play frames and results; no save, no publish. Pass 23 stays TEST ONLY until these frames exist.
+
+
+### Master's call, 2026-12-17 - v794 movement is the new baseline
+
+Master made the v794 movement the new repo baseline and it supersedes passes 17-23 movement file changes.
+The exact v794 movement scripts from saved BETA place `102583151469622` v794 are now in
+`projects/hidden-gems-beta/src` and the byte-identical map copies. `docs/BASELINE-MOVEMENT.md`,
+`baseline/movement-v794`, `scripts/baseline.py` and the pinned movement tests/docs now record v794 values.
+All non-movement work from other owners (NPC pass 1, lighting pass 2, pickaxe pass 16, map passes,
+Dream-keeper phone UI) stays intact. TEST ONLY; no publish and no further save.

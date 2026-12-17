@@ -38,8 +38,7 @@ class R6Round2Audit(unittest.TestCase):
         self.assertIn('attach:Destroy(); runner["turn" .. "Attach"] = nil', detach)
         fov = block(code, "function MovePoseRunner.easeFov(", "\nlocal function publish")
         self.assertIn("function MovePoseRunner.easeFov(character, state, dt)", code)
-        self.assertIn("MovePose.ease(fov0, target, safeDt, MovePose.FOV.seconds)", fov)
-        self.assertIn("if type(fov0) ~= \"number\" or fov0 ~= fov0 or math.abs(fov0) == math.huge then fov0 = MovePose.FOV.base end", fov)
+        self.assertIn("MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)", fov)
         self.assertIn("MovePoseRunner.easeFov(runner.character, runner.state, dt)", code)
         self.assertNotIn("MovePoseRunner.easeFov(runner.character, runner.state)\n", code)
 

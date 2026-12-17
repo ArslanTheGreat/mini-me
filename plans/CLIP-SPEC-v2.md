@@ -187,21 +187,20 @@ and each direction adds these five numbers to it.
 | direction | yaw | bank | waist twist | shoulder Z | stride kept | tag |
 | --- | --- | --- | --- | --- | --- | --- |
 | forward | 0° | 0° | 0° | **0°** | 1.00 | yaw [read ±10°] at `a-8865` `f3` |
-| forwardLeft | +45° | 4° | 6° | **0°** | 0.95 | yaw [read ±12°] at `f5`-`f8` |
-| left | +90° | 8° | 10° | **0°** | 0.85 | yaw [read ±10°] at `f11`-`f12` |
-| backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint |
+| forwardLeft | +45° | 0° | 0° | **0°** | 0.95 | yaw [read ±12°] at `f5`-`f8` |
+| left | +90° | 0° | 0° | **0°** | 0.85 | yaw [read ±10°] at `f11`-`f12` |
+| backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint |
 | back | 180° | 0° | 0° | **0°** | 0.75 | yaw [read ±10°] at `f15`-`f16` |
-| backRight | −135° | −4° | −6° | **0°** | 0.80 | [est], midpoint |
-| right | −90° | −8° | −10° | **0°** | 0.85 | [read ±10°] at `f11`-`f12`, mirrored |
-| forwardRight | −45° | −4° | −6° | **0°** | 0.95 | [read ±12°], mirrored |
+| backRight | −135° | 0° | 0° | **0°** | 0.80 | [est], midpoint |
+| right | −90° | 0° | 0° | **0°** | 0.85 | [read ±10°] at `f11`-`f12`, mirrored |
+| forwardRight | −45° | 0° | 0° | **0°** | 0.95 | [read ±12°], mirrored |
 
-These are the numbers `MovePose` holds after pass 22: yaw and stride as read above; bank 4° and waist twist 6° on
-the forward and back diagonals, bank 8° and waist twist 10° on the strafes, and shoulder Z still 0° in every
-direction. Pass 22 restored the diagonal and strafe bank and waist rows that baseline commit `3d9c0208` had zeroed
-(the lean into turns); the clip's strafe still does not open the arms, and the speed lean stays travel pitch only.
-The stride scale is what a diagonal keeps: `0.95` at 45°, `0.85` across, `0.75` at the back, so the feet do not
-skate further than forward. `MovePose` also holds the direction lean rows (0 forward/diagonals, 2 strafes, -4
-back, -3 back diagonals) and the computed turn bank (6 walk / 9 sprint, clamped 12, hip Z clamped 14).
+These are the numbers `MovePose` holds in the v794 movement baseline: yaw and stride as read above; lean, bank,
+waist twist and shoulder Z are 0° in every direction. Master made the v794 movement the new baseline on
+2026-12-17; it supersedes passes 17-23 movement file changes. The clip's strafe still does not open the arms, and
+the speed lean stays travel pitch only. The stride scale is what a diagonal keeps: `0.95` at 45°, `0.85` across,
+`0.75` at the back, so the feet do not skate further than forward. `MovePose` keeps the speed lean (3 walk / 8
+sprint) and has no computed turn bank.
 
 ### Walk 18: one stride, 20 rows, 30 fps
 

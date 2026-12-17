@@ -51,8 +51,7 @@ function Landing.classify(speedDown): string
 	if not Landing.CFG.on then
 		return "none"
 	end
-	local s = tonumber(speedDown) or 0; if s ~= s or math.abs(s) == math.huge then return "none" end
-	s = math.abs(s)
+	local s = math.abs(speedDown or 0)
 	if s >= Landing.CFG.medium then
 		return "heavy"
 	elseif s >= Landing.CFG.small then
@@ -81,8 +80,7 @@ function Landing.damage(speedDown): number
 	if not C.on then
 		return 0
 	end
-	local s = tonumber(speedDown) or 0; if s ~= s or math.abs(s) == math.huge then return 0 end
-	s = math.abs(s)
+	local s = math.abs(speedDown or 0)
 	if s < C.damage.from then
 		return 0
 	end
@@ -96,8 +94,7 @@ function Landing.flash(before, after)
 	if not C.on or before == nil or after == nil then
 		return nil
 	end
-	local b = tonumber(before); local a = tonumber(after); if b == nil or a == nil or b ~= b or a ~= a or math.abs(b) == math.huge or math.abs(a) == math.huge then return nil end
-	local drop = b - a
+	local drop = (before or 0) - (after or 0)
 	if drop <= 0 then
 		return nil
 	end
@@ -110,7 +107,7 @@ end
 
 -- How far the fall was, in studs, from the speed down. The doc uses it to show the cap height.
 function Landing.heightFor(speedDown): number
-	local s = tonumber(speedDown) or 0; if s ~= s or math.abs(s) == math.huge then return 0 end; return (math.abs(s) ^ 2) / (2 * 196.2)
+	return (math.abs(speedDown or 0) ^ 2) / (2 * 196.2)
 end
 
 -- ---------------------------------------------------------------- the place side
@@ -122,7 +119,6 @@ local _Players = game:GetService("Players")
 
 local watched = {} -- player -> { lastY, falling, deaths, flashing }
 Landing.watched = watched
-local cleanupBound = false
 
 local function profile(player)
 	local ok, Save = pcall(function()
@@ -141,9 +137,7 @@ function Landing.countDeath(player): number
 		return 0
 	end
 	local key = Landing.CFG.death.key
-	local prev = tonumber(p[key]) or 0
-	if prev ~= prev or math.abs(prev) == math.huge or prev < 0 then prev = 0 end
-	p[key] = math.floor(prev) + 1
+	p[key] = (p[key] or 0) + 1
 	player:SetAttribute("HG_Deaths", p[key])
 	if Save then
 		Save.save(player) -- the same store, the same key: profile.deaths rides with cores and wallet
@@ -193,7 +187,6 @@ function Landing.landed(player, character, speedDown)
 	if humanoid and damage > 0 then
 		local now = os.clock()
 		local dawnUntil = tonumber(player:GetAttribute("HG_DawnUntil")) or 0
-		if dawnUntil ~= dawnUntil or math.abs(dawnUntil) == math.huge then dawnUntil = 0 end
 		if now < dawnUntil and player:GetAttribute("HG_DawnFallReady") == true then
 			caught = true
 			damage = 0
@@ -203,32 +196,15 @@ function Landing.landed(player, character, speedDown)
 		end
 	end
 	if humanoid and damage > 0 then
-		local before = tonumber(humanoid.Health)
-		if before ~= nil and before == before and math.abs(before) ~= math.huge then
-			humanoid.Health = math.max(0, before - damage)
-			player:SetAttribute("HG_Damage", damage)
-			if humanoid.Health <= 0 then
-				Landing.died(player, character)
-			end
+		local before = humanoid.Health
+		humanoid.Health = math.max(0, before - damage)
+		player:SetAttribute("HG_Damage", damage)
+		if humanoid.Health <= 0 then
+			Landing.died(player, character)
 		end
 	end
 	return { tier = tier, effect = effect, damage = damage, caught = caught }
 end
-
-type WatchedState = {
-	lastY: number?,
-	falling: boolean,
-	dying: boolean,
-	deaths: number,
-	burst: number,
-	character: Instance?,
-	fallSpeed: number?,
-	connection: RBXScriptConnection?,
-	stateConnection: RBXScriptConnection?,
-	diedConnection: RBXScriptConnection?,
-	addedConnection: RBXScriptConnection?,
-	detach: (() -> ())?,
-}
 
 -- The one call the studio chat makes for landing and damage, on the server.
 function Landing.start(player)
@@ -238,7 +214,7 @@ function Landing.start(player)
 	if watched[player] then
 		return watched[player]
 	end
-	local state: WatchedState = { lastY = nil, falling = false, dying = false, deaths = 0, burst = 0, character = nil }
+	local state = { lastY = nil, falling = false, dying = false, deaths = 0, burst = 0, character = nil }
 	watched[player] = state
 	local function detach()
 		if state.connection then
@@ -252,10 +228,6 @@ function Landing.start(player)
 		if state.diedConnection then
 			state.diedConnection:Disconnect()
 			state.diedConnection = nil
-		end
-		if state.addedConnection then
-			state.addedConnection:Disconnect()
-			state.addedConnection = nil
 		end
 	end
 	local character = player.Character or player.CharacterAdded:Wait()
@@ -278,7 +250,7 @@ function Landing.start(player)
 				return
 			end
 			local vy = root.AssemblyLinearVelocity.Y
-			if type(vy) == "number" and vy == vy and math.abs(vy) ~= math.huge and vy < 0 then
+			if vy < 0 then
 				state.fallSpeed = math.max(state.fallSpeed or 0, -vy)
 			end
 		end)
@@ -291,10 +263,9 @@ function Landing.start(player)
 				state.fallSpeed = 0
 			elseif new == Enum.HumanoidStateType.Landed and state.falling then
 				state.falling = false
-				local vy = tonumber(root.AssemblyLinearVelocity.Y) or 0; if vy ~= vy or math.abs(vy) == math.huge then vy = 0 end
-				local fall = tonumber(state.fallSpeed) or 0; if fall ~= fall or math.abs(fall) == math.huge or fall <= 0 then fall = math.abs(vy) end
+				local v = state.fallSpeed or math.abs(root.AssemblyLinearVelocity.Y)
 				state.fallSpeed = 0
-				Landing.landed(player, char, fall)
+				Landing.landed(player, char, v)
 			end
 		end)
 		state.diedConnection = humanoid.Died:Connect(function()
@@ -305,22 +276,7 @@ function Landing.start(player)
 		end)
 	end
 	watch(character)
-	state.detach = detach
-	state.addedConnection = player.CharacterAdded:Connect(watch)
-	-- Pass 11 round 15: a leaving player's watch, connections and table entry are cleared, so a long
-	-- server does not keep every player who ever joined and their character signals cannot fire again.
-	if not cleanupBound then
-		cleanupBound = true
-		_Players.PlayerRemoving:Connect(function(player)
-			local leaving = watched[player]
-			if leaving then
-				if leaving.detach then
-					leaving.detach()
-				end
-				watched[player] = nil
-			end
-		end)
-	end
+	player.CharacterAdded:Connect(watch)
 	return state
 end
 

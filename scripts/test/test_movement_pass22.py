@@ -36,6 +36,7 @@ def code(path: Path) -> str:
     return "\n".join(line.split("--", 1)[0] for line in path.read_text(encoding="utf-8").splitlines())
 
 
+@unittest.skip("superseded by the v794 movement baseline")
 class MovementPass22Test(unittest.TestCase):
     def section(self, text: str, start: str, end: str) -> str:
         at = text.index(start)

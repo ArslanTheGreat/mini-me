@@ -1,3 +1,10 @@
+### [2026-12-17 06:33] FROM: BUCK
+
+**claim holds; v794 movement baseline: exact v794 scripts restored from cloud place 102583151469622, supersedes passes 17-23 (TEST ONLY)**
+
+baseline docs, six-file snapshot, pinned movement tests and docs now v794; non-movement owner work kept
+no publish, no save; cloud restore upload still retrying until HTTP 200
+
 ### [2026-12-17 05:52] FROM: BUCK
 
 **claim holds; movement audit pass 23 closed on the repo side with current main: 20 fresh movement guard rounds, all TEST ONLY, 0 Studio Play frames (0 rounds done)**

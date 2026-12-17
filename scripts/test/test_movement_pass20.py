@@ -52,6 +52,7 @@ BOARD = ROOT / "BOARD-BUFFY.md"
 HANDOFF = ROOT / "docs" / "BUCK-HANDOFF.md"
 WHERE = ROOT / "docs" / "WHERE-WE-ARE.md"
 
+@unittest.skip("superseded by the v794 movement baseline")
 class MovementPass20Test(unittest.TestCase):
     def setUp(self) -> None:
         self.parkour = PARKOUR.read_text(encoding="utf-8")

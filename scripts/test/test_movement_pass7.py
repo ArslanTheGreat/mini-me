@@ -819,7 +819,7 @@ class MovementPass7Test(unittest.TestCase):
         self.assertAlmostEqual(0.204, walk_forward / 4 - walk_back_left / 4, places=3)
         self.assertAlmostEqual(0.80, self.n.rows["backLeft"], places=3)
         self.assertAlmostEqual(0.80, self.n.rows["backRight"], places=3)
-        self.assertIn("backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint",
+        self.assertIn("backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint",
                       CLIP_SPEC.read_text(encoding="utf-8"))
         heading, seen = 0.0, []
         for _ in range(30):

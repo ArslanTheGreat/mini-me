@@ -32,7 +32,6 @@ local JOINT_KEYS = {
 }
 
 local function round2(value: number): number
-	if type(value) ~= "number" or value ~= value or math.abs(value) == math.huge then return 0 end
 	return math.floor(value * 100 + 0.5) / 100
 end
 
@@ -49,22 +48,11 @@ local function findJoints(character)
 	return found
 end
 
-local function finiteVector(v)
-	if not v then return false end
-	return v.X == v.X and v.Y == v.Y and v.Z == v.Z and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
-end
-
-local function finiteCFrame(cf)
-	if not cf then return false end
-	return finiteVector(cf.Position) and finiteVector(cf.XVector) and finiteVector(cf.YVector) and finiteVector(cf.ZVector)
-end
-
 local function capture(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
 		return nil
 	end
-	local hip = humanoid.HipHeight; if type(hip) ~= "number" or hip ~= hip or math.abs(hip) == math.huge then return nil end
 	local joints = findJoints(character)
 	if not (joints.root and joints.leftHip and joints.rightHip) then
 		if warnedCharacter ~= character then
@@ -75,9 +63,6 @@ local function capture(character)
 	end
 	local baseC0 = {}
 	for key, joint in pairs(joints) do
-		if not finiteCFrame(joint.C0) then
-			return nil
-		end
 		baseC0[key] = joint.C0
 	end
 	return {
@@ -85,7 +70,7 @@ local function capture(character)
 		humanoid = humanoid,
 		joints = joints,
 		baseC0 = baseC0,
-		baseHipHeight = hip,
+		baseHipHeight = humanoid.HipHeight,
 		active = false,
 		stance = "stand",
 		wrote = {},
@@ -123,19 +108,17 @@ local function applyPose(entry, key, row)
 	local joints = entry.joints
 	local base = entry.baseC0
 
-	if joints.root and joints.root.Parent then
+	if joints.root then
 		joints.root.C0 = pivotRotate(joints.root, base.root, -math.rad(row.torsoPitch))
 		joints.root.Transform = CFrame.identity
 		entry.wrote.root = true
 	end
 	if joints.neck and base.neck then
 		-- Every stance pins the neck; prone has neckPitch 0 and must still stop the Animator head nod.
-		if joints.neck.Parent then
-			local neckPitch = if row.neckPitch ~= 0 then math.rad(row.neckPitch) else 0
-			joints.neck.C0 = pivotRotate(joints.neck, base.neck, neckPitch)
-			joints.neck.Transform = CFrame.identity
-			entry.wrote.neck = true
-		end
+		local neckPitch = if row.neckPitch ~= 0 then math.rad(row.neckPitch) else 0
+		joints.neck.C0 = pivotRotate(joints.neck, base.neck, neckPitch)
+		joints.neck.Transform = CFrame.identity
+		entry.wrote.neck = true
 	end
 	for _, side in ipairs({ "leftHip", "rightHip" }) do
 		local joint = joints[side]
@@ -149,8 +132,7 @@ local function applyPose(entry, key, row)
 
 	local targetHip = entry.baseHipHeight + row.hipOffset
 	if entry.humanoid and entry.humanoid.Parent then
-		local liveHip = entry.humanoid.HipHeight
-		if type(liveHip) ~= "number" or liveHip ~= liveHip or math.abs(liveHip) == math.huge or math.abs(liveHip - targetHip) > 0.0001 then
+		if math.abs(entry.humanoid.HipHeight - targetHip) > 0.0001 then
 			entry.humanoid.HipHeight = targetHip
 		end
 		entry.wroteHip = true
@@ -172,21 +154,13 @@ local function readStance(character): string
 	if player:GetAttribute("HG_Climb") == true or character:GetAttribute("HG_Climb") == true then
 		return "stand"
 	end
-	-- Vault, slide, roll, dash and wall run own the body too; stand aside for each.
-	if player:GetAttribute("HG_Vault") == true or character:GetAttribute("HG_Vault") == true
-		or player:GetAttribute("HG_Slide") == true or character:GetAttribute("HG_Slide") == true
-		or player:GetAttribute("HG_Roll") == true or character:GetAttribute("HG_Roll") == true
-		or player:GetAttribute("HG_Dash") == true or character:GetAttribute("HG_Dash") == true
-		or player:GetAttribute("HG_WallRun") == true or character:GetAttribute("HG_WallRun") == true then
-		return "stand"
-	end
 	return key
 end
 
 local function publish(entry, key)
 	local character = entry.character
 	local metrics = StancePose.metrics(key)
-	local currentHip = if entry.humanoid and entry.humanoid.Parent then entry.humanoid.HipHeight else entry.baseHipHeight; if type(currentHip) ~= "number" or currentHip ~= currentHip or math.abs(currentHip) == math.huge then currentHip = entry.baseHipHeight or 0 end
+	local currentHip = if entry.humanoid and entry.humanoid.Parent then entry.humanoid.HipHeight else entry.baseHipHeight
 	local signature = string.format("%s|%.3f", key, currentHip)
 	if entry.published == signature then
 		return
@@ -217,6 +191,7 @@ local function frame(_dt)
 		if state and state.active then
 			restorePose(state)
 		end
+		warnedCharacter = nil
 		state = capture(character)
 		if not state then
 			return
@@ -224,20 +199,6 @@ local function frame(_dt)
 	end
 	local humanoid = state.humanoid
 	if not humanoid or not humanoid.Parent or (type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or humanoid.Health <= 0) or humanoid.Sit == true or humanoid.PlatformStand == true then
-		if state.active then
-			restorePose(state)
-		end
-		publish(state, "stand")
-		return
-	end
-	if humanoid and type(humanoid.Health) == "number" and math.abs(humanoid.Health) == math.huge then
-		if state.active then
-			restorePose(state)
-		end
-		publish(state, "stand")
-		return
-	end
-	if humanoid:GetState() == Enum.HumanoidStateType.Dead then
 		if state.active then
 			restorePose(state)
 		end

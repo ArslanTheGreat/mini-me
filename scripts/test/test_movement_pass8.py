@@ -475,15 +475,9 @@ class MovementPass8Test(unittest.TestCase):
             self.assertEqual(world_name, step_heading_row(self.n, move, None))
             self.assertEqual(heading_name, step_heading_row(self.n, move, heading_name))
             self.assertNotAlmostEqual(self.n.rows[world_name], self.n.rows[heading_name], places=3)
-        # Pass 22 restored the pre-3d9c0208 direction rows (lean into turns); armOpen stays 0.
-        restored = {
-            "forward": (0.0, 0.0, 0.0, 0.0), "forwardLeft": (0.0, 4.0, 6.0, 0.0),
-            "left": (2.0, 8.0, 10.0, 0.0), "backLeft": (-3.0, 4.0, 6.0, 0.0),
-            "back": (-4.0, 0.0, 0.0, 0.0), "backRight": (-3.0, -4.0, -6.0, 0.0),
-            "right": (2.0, -8.0, -10.0, 0.0), "forwardRight": (0.0, -4.0, -6.0, 0.0),
-        }
-        for name, values in self.n.row_angles.items():
-            self.assertEqual(restored[name], values, name)
+        # Every direction row keeps its zero lean/bank/waist/armOpen rows.
+        for name, (lean, bank, waist, arm_open) in self.n.row_angles.items():
+            self.assertEqual((0.0, 0.0, 0.0, 0.0), (lean, bank, waist, arm_open), name)
         sys.path.insert(0, str(ROOT / "scripts"))
         import baseline
         note = (ROOT / "docs" / "BASELINE-MOVEMENT.md").read_text(encoding="utf-8")
@@ -874,7 +868,7 @@ class MovementPass8Test(unittest.TestCase):
         self.assertAlmostEqual(0.204, walk_forward / 4 - walk_back_left / 4, places=3)
         self.assertAlmostEqual(0.80, self.n.rows["backLeft"], places=3)
         self.assertAlmostEqual(0.80, self.n.rows["backRight"], places=3)
-        self.assertIn("backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint",
+        self.assertIn("backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint",
                       CLIP_SPEC.read_text(encoding="utf-8"))
         self.assertNotIn("MovePose.ease", self.n.stride_code,
                          "MoveStride must not smooth the stride scale (recorded stride pop)")
@@ -896,7 +890,7 @@ class MovementPass8Test(unittest.TestCase):
         for needle in ('"Left Hip"', '"Right Hip"', 'IsA("Motor6D")', "Enum.HumanoidRigType.R6",
                        "joint.Transform = CFrame.identity", "joint.C0 = base"):
             self.assertIn(needle, self.n.stride_code)
-        for bad in ("Left Leg", "Right Leg", "Shoulder", "Neck", "LoadAnimation",
+        for bad in ("Left Leg", "Right Leg", "Shoulder", "RootJoint", "Neck", "LoadAnimation",
                     "Instance.new", "rbxassetid", "Camera", "WalkSpeed"):
             self.assertNotIn(bad, self.n.stride_code)
         for gone in (".C0 =", ".Transform ="):

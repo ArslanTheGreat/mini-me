@@ -208,10 +208,10 @@ class MovementPass13Test(unittest.TestCase):
         self.assertIn("local player = Players.LocalPlayer", fov)
         self.assertIn("state.outFov = MovePose.FOV.base; return state.outFov", fov)
         self.assertIn("MovePoseRunner.fovCharacter ~= character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; MovePoseRunner.fovCharacter = character", fov)
-        self.assertIn("MovePose.ease(fov0, target, safeDt, MovePose.FOV.seconds)", fov)
+        self.assertIn("MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)", fov)
         self.assertIn("MovePose.FOV.kickSeconds or 0.25", fov)
         self.assertIn("MovePose.FOV.kick or 4", fov)
-        self.assertIn("local shown = MovePoseRunner.fov + MovePoseRunner.fovKick; if shown ~= shown or math.abs(shown) == math.huge or shown < 1 then shown = MovePose.FOV.base end; state.outFov = shown", fov)
+        self.assertIn("local shown = MovePoseRunner.fov + MovePoseRunner.fovKick; state.outFov = shown", fov)
         self.assertIn("if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end", fov)
         self.assertIn("return shown", fov)
         self.assertIn('SetAttribute("HG_PoseFov", MovePose.roundProof(state.outFov or MovePose.FOV.base, 10))', self.runner_code)
@@ -269,17 +269,9 @@ class MovementPass13Test(unittest.TestCase):
         rows = re.findall(r"^\s*\w+\s*=\s*\{[^}]*\}", self.pose_code, re.M)
         angle_rows = [r for r in rows if "armOpen" in r]
         self.assertEqual(8, len(angle_rows))
-        # Pass 22 restored the pre-3d9c0208 lean-into-turn rows (diagonals bank 4 / waist 6,
-        # strafes lean 2 / bank 8 / waist 10, back lean -4, back diagonals lean -3 / bank 4 / waist 6).
-        restored = {
-            "forward": (0, 0, 0), "forwardLeft": (0, 4, 6), "left": (2, 8, 10), "backLeft": (-3, 4, 6),
-            "back": (-4, 0, 0), "backRight": (-3, -4, -6), "right": (2, -8, -10), "forwardRight": (0, -4, -6),
-        }
         for row in angle_rows:
-            name = re.match(r"\s*(\w+)\s*=", row).group(1)
-            got = tuple(int(re.search(rf"{key}\s*=\s*(-?\d+)", row).group(1)) for key in ("lean", "bank", "waist"))
-            self.assertEqual(restored[name], got, f"pass 22 restored rows: {name}")
-            self.assertRegex(row, r"armOpen\s*=\s*0\b")
+            for key in ("lean", "bank", "waist", "armOpen"):
+                self.assertRegex(row, rf"{key}\s*=\s*0\b")
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("one-frame", "bank", "waist", "armOpen", "logged"):
             self.assertIn(needle, report)
@@ -358,7 +350,7 @@ class MovementPass13Test(unittest.TestCase):
         self.assertAlmostEqual(4.016, 5.02 * 0.80, places=4)
         self.assertAlmostEqual(1.632, 2.04 * 0.80, places=4)
         self.assertAlmostEqual(2.008, 2.51 * 0.80, places=4)
-        self.assertIn("backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint",
+        self.assertIn("backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint",
                       CLIP_SPEC.read_text(encoding="utf-8"))
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("0.80", "[est], midpoint", "3.264", "4.016"):

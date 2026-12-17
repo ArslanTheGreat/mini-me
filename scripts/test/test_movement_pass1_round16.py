@@ -23,7 +23,7 @@ class MovementPass1Round16Test(unittest.TestCase):
         self.assertIn("MovePoseRunner.fovCharacter ~= character", fov)
         self.assertIn("MovePoseRunner.fov = MovePose.FOV.base", fov)
         self.assertIn("MovePoseRunner.fovCharacter = character", fov)
-        self.assertIn("MovePoseRunner.fov = MovePose.ease(fov0, target, safeDt, MovePose.FOV.seconds)", fov)
+        self.assertIn("MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)", fov)
 
 
 if __name__ == "__main__":

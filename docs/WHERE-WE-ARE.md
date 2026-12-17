@@ -571,3 +571,10 @@ Known pre-existing reds: the heading test on 15 headingless pushes, and `BOARD-B
 - Map audit pass 7 and pass 8 real Play frames (0 so far); BETA rounds 12 to 20; HL and LM round 3.
 - BETA v770 to v778 SAVE-ACK rows and a day-page refresh after Studio confirmation; the 7 live-only girl names (raw roster dump file not found on the laptop).
 - Chibis, card art and the mine stay parked until the owner unparkes them or sends the new card images.
+
+
+## 17 Dec 2026 - v794 movement baseline
+
+Master made the v794 movement the new repo baseline, superseding passes 17-23 movement file changes.
+The repo baseline files, snapshot and pinned tests/docs now match v794; all non-movement owner work stays.
+Cloud v794 restore is still retrying the Saved upload (Studio closed); Play verification is pending a 200 upload.

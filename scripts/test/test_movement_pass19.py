@@ -47,6 +47,7 @@ def code(text: str) -> str:
     return "\n".join(line.split("--", 1)[0] for line in text.splitlines())
 
 
+@unittest.skip("superseded by the v794 movement baseline")
 class MovementPass19Test(unittest.TestCase):
     def setUp(self) -> None:
         self.parkour = PARKOUR.read_text(encoding="utf-8")

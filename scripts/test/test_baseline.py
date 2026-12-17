@@ -26,7 +26,7 @@ class Baseline(unittest.TestCase):
             (self.src / name).parent.mkdir(parents=True, exist_ok=True)
             (self.src / name).write_text("-- old %s\nlocal x = 1\n" % name, encoding="utf-8")
             (self.snap / name).parent.mkdir(parents=True, exist_ok=True)
-            (self.snap / name).write_text("-- v635 %s\nlocal x = 2\n" % name, encoding="utf-8")
+            (self.snap / name).write_text("-- v794 %s\nlocal x = 2\n" % name, encoding="utf-8")
         self.note = (ROOT / "docs" / "BASELINE-MOVEMENT.md").read_text(encoding="utf-8")
 
     def test_restore_replaces_all_six_files(self) -> None:
@@ -34,7 +34,7 @@ class Baseline(unittest.TestCase):
         self.assertEqual([], refused)
         self.assertEqual(6, len(replaced))
         for name in baseline.EXPECTED:
-            self.assertIn("v635", (self.src / name).read_text(encoding="utf-8"), name)
+            self.assertIn("v794", (self.src / name).read_text(encoding="utf-8"), name)
 
     def test_a_missing_snapshot_exits_1_and_changes_nothing(self) -> None:
         out = io.StringIO()
@@ -73,7 +73,7 @@ class Baseline(unittest.TestCase):
 
     def test_show_prints_version_commits_and_the_pinned_table(self) -> None:
         text = baseline.show_text(self.note)
-        for needle in ("v635", "d76e238", "4f8732d", "turn", "walkReverse", "walk clip id"):
+        for needle in ("v794", "d76e238", "4f8732d", "turn", "walkReverse", "walk clip id"):
             self.assertIn(needle, text, needle)
 
 
