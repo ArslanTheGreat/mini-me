@@ -1,5 +1,12 @@
 ### [2026-12-17 14:41] FROM: BUCK
 
+**claim holds; card pass 6 round 10: reveal Escape skip (TEST ONLY)**
+
+Fault/gap: the reveal could be skipped by tap or Space but not Escape, so keyboard players had no quick skip. Fix: add Escape to the skip condition beside Space; tap skip and 3 s auto end kept. No Boofy read-only file touched.
+test_card_pass6_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
 **claim holds; card pass 6 round 09: tier header end truncation (TEST ONLY)**
 
 Fault/gap: the collection tier header had a fixed 18 px height but no end truncation, so a long tier label or count could clip hard at narrow widths. Fix: head.TextTruncate = Enum.TextTruncate.AtEnd after head.Text before parent; header size, font, colour and rule kept. No Boofy read-only file touched.

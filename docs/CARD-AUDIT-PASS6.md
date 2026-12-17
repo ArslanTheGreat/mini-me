@@ -67,4 +67,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round09.py` failed first, then passed; test_card_pass1_round15, test_card_pass4_round08 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - reveal Escape skip
+
+- **Fault / gap:** the reveal skip accepted tap and Space but not Escape, so a keyboard player had no quick skip key.
+- **Fix:** added `or input.KeyCode == Enum.KeyCode.Escape` to the reveal skip condition beside Space.
+- **Test:** `scripts/test/test_card_pass6_round10.py` failed first, then passed; test_card_pass4_round11, test_card_pass5_round13 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

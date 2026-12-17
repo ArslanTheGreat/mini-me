@@ -658,7 +658,7 @@ playReveal = function(girlId)
 			return
 		end
 		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch
-			or input.KeyCode == Enum.KeyCode.Space then
+			or input.KeyCode == Enum.KeyCode.Space or input.KeyCode == Enum.KeyCode.Escape then
 			if token == cinemaToken then
 				endReveal()
 			end
