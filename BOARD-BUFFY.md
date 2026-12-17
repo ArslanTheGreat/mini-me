@@ -14,6 +14,9 @@ test_card_pass4_round10 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:58] FROM: BUCK
 
+**claim holds; pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)**
+
+adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING hot rows; slash and sparks use Juice.hitHot(stage) as their hot colour. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 **claim holds; card pass 4 round 09: party edge title dark stroke (TEST ONLY)**
 
 GirlCardsClient adds a dark stroke to the PARTY edge title for readability over bright world areas.

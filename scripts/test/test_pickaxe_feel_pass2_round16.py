@@ -15,7 +15,7 @@ class Round16SparkLook(unittest.TestCase):
         sp = c[c.index("local function sparks"):c.index("local function impactFrameFlash")]
         self.assertIn("local hotMix = math.clamp(finiteNumber(CONFIG.sparkHotMix, 0.55), 0, 0.95)", sp)
         self.assertIn("local spinDeg = math.clamp(finiteNumber(CONFIG.sparkSpinDeg, 95), 0, 180)", sp)
-        self.assertIn("local hotColour = Color3.fromRGB(255, 250, 236)", sp)
+        self.assertIn("local hotColour = Juice.hitHot(stage)", sp)
         self.assertIn("spark.Color = safeColour", sp)
         self.assertIn("local heat = math.clamp(hotMix * (0.6 + 0.4 * (1 - i / count)), 0, 0.95)", sp)
         self.assertIn("spark.Color = safeColour:Lerp(hotColour, heat)", sp)

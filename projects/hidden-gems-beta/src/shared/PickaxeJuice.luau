@@ -188,6 +188,22 @@ function PickaxeJuice.swingFeel(stage): any
 	return PickaxeJuice.STAGE_SWING[n]
 end
 
+function PickaxeJuice.hitHot(stage): Color3
+	local row = PickaxeJuice.swingFeel(stage)
+	local c = if type(row) == "table" then row.hot else nil
+	local function channel(v, fallback)
+		local n = tonumber(v)
+		if not n or n ~= n or n == math.huge or n == -math.huge then
+			return fallback
+		end
+		return math.clamp(math.floor(n), 0, 255)
+	end
+	if type(c) ~= "table" then
+		return Color3.fromRGB(255, 246, 228)
+	end
+	return Color3.fromRGB(channel(c[1], 255), channel(c[2], 246), channel(c[3], 228))
+end
+
 function PickaxeJuice.feelSummary(): string
 	return string.format("pass %d: carry idle/walk/sprint/air, stage feel 1-3, sparks %d, slash %.2f s",
 		PickaxeJuice.FEEL_PASS,
