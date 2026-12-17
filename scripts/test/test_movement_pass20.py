@@ -228,6 +228,34 @@ class MovementPass20Test(unittest.TestCase):
         self.assertEqual("default", safe("bad", "default"))
         self.same_map_copy(MOVES, MAP_MOVES)
 
+    def test_round08_moves_writeparkour_mode_guard(self) -> None:
+        m = self.moves
+        block = m[m.index("local function writeParkour"):m.index("local function stepSprint")]
+        for needle in (
+            'if type(plan) ~= "table" then plan = {} end',
+            "local mode = plan.mode",
+            'if type(mode) ~= "string" or not table.find(Parkour.MODES, mode) then mode = "ground" end',
+            'if stance ~= "stand" and stance ~= "crouch" and stance ~= "prone" then stance = "stand" end',
+            'if phase ~= "climb" and phase ~= "mantle" and phase ~= "none" then phase = "none" end',
+            'local climbing = mode == "climb" or mode == "mantle"',
+            'local vaulting = mode == "vault"',
+            'local sliding = mode == "slide"',
+            'local rolling = mode == "roll"',
+            'local dashing = mode == "dash"',
+            'local wallrunning = mode == "wallrun"',
+            'player:SetAttribute("HG_ParkourMode", mode)',
+        ):
+            self.assertIn(needle, block)
+        self.assertNotIn('local stance = plan.stance or "stand"', block)
+        self.assertNotIn('plan.mode == "slide"', block)
+        modes = {"ground", "air", "slide", "roll", "vault", "dash", "wallrun", "climb", "mantle", "crouch", "prone", "off"}
+        def clean_mode(v):
+            return v if isinstance(v, str) and v in modes else "ground"
+        self.assertEqual("roll", clean_mode("roll"))
+        self.assertEqual("ground", clean_mode("flying"))
+        self.assertEqual("ground", clean_mode(None))
+        self.same_map_copy(MOVES, MAP_MOVES)
+
 
 if __name__ == "__main__":
     unittest.main()

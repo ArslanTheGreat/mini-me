@@ -54,3 +54,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 07 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** drive slide/vault/climb with NaN or infinite plan values; HG_StanceHeight, HG_StanceSpeed, HG_StanceStamina, HG_ClimbTop, HG_VaultHeight, HG_VaultSpeed and HG_SlideHeight are finite (0 fallback).
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 08 - PlayerMoves writeParkour guards mode, stance and climb phase so states cannot leak (fix)
+**Roasted:** writeParkour trusted plan.stance, plan.mode and plan.climbPhase. An invalid or non-string stance was published as-is to HG_Stance, an invalid mode was published to HG_ParkourMode while every state flag read false, and an invalid climb phase could mislabel the climb HUD.
+**Fixed:** writeParkour now accepts only Parkour.MODES with a ground fallback, maps unknown stances to stand, accepts only climb/mantle/none phases, and uses the sanitized mode for every parkour state flag and HG_ParkourMode; map copy synced.
+**Verified:** TEST ONLY. Round 08 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** request invalid stance/mode/phase; HG_Stance is stand, HG_ParkourMode is a valid Parkour mode and exactly the matching state flag is true.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

@@ -478,7 +478,11 @@ local function safeNumber(value, fallback)
 end
 
 local function writeParkour(character, plan)
-	local stance = plan.stance or "stand"
+	if type(plan) ~= "table" then plan = {} end
+	local stance = plan.stance
+	if stance ~= "stand" and stance ~= "crouch" and stance ~= "prone" then stance = "stand" end
+	local mode = plan.mode
+	if type(mode) ~= "string" or not table.find(Parkour.MODES, mode) then mode = "ground" end
 	if lastStance ~= stance then
 		lastStance = stance
 		player:SetAttribute("HG_Stance", stance)
@@ -504,7 +508,7 @@ local function writeParkour(character, plan)
 		lastStanceStamina = staminaScale
 		player:SetAttribute("HG_StanceStamina", staminaScale)
 	end
-	local climbing = plan.mode == "climb" or plan.mode == "mantle"
+	local climbing = mode == "climb" or mode == "mantle"
 	if lastClimb ~= climbing then
 		lastClimb = climbing
 		player:SetAttribute("HG_Climb", climbing)
@@ -512,7 +516,8 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Climb", climbing)
 		end
 	end
-	local phase = plan.climbPhase or "none"
+	local phase = plan.climbPhase
+	if phase ~= "climb" and phase ~= "mantle" and phase ~= "none" then phase = "none" end
 	if lastClimbPhase ~= phase then
 		lastClimbPhase = phase
 		player:SetAttribute("HG_ClimbPhase", phase)
@@ -522,7 +527,7 @@ local function writeParkour(character, plan)
 		lastClimbTop = top
 		player:SetAttribute("HG_ClimbTop", top)
 	end
-	local vaulting = plan.mode == "vault"
+	local vaulting = mode == "vault"
 	if lastVault ~= vaulting then
 		lastVault = vaulting
 		player:SetAttribute("HG_Vault", vaulting)
@@ -540,7 +545,7 @@ local function writeParkour(character, plan)
 		lastVaultSpeed = vaultSpeed
 		player:SetAttribute("HG_VaultSpeed", vaultSpeed)
 	end
-	local sliding = plan.mode == "slide"
+	local sliding = mode == "slide"
 	if lastSlide ~= sliding then
 		lastSlide = sliding
 		player:SetAttribute("HG_Slide", sliding)
@@ -553,7 +558,7 @@ local function writeParkour(character, plan)
 		lastSlideHeight = slideHeight
 		player:SetAttribute("HG_SlideHeight", slideHeight)
 	end
-	local rolling = plan.mode == "roll"
+	local rolling = mode == "roll"
 	if lastRoll ~= rolling then
 		lastRoll = rolling
 		player:SetAttribute("HG_Roll", rolling)
@@ -561,7 +566,7 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Roll", rolling)
 		end
 	end
-	local dashing = plan.mode == "dash"
+	local dashing = mode == "dash"
 	if lastDash ~= dashing then
 		lastDash = dashing
 		player:SetAttribute("HG_Dash", dashing)
@@ -569,7 +574,7 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Dash", dashing)
 		end
 	end
-	local wallrunning = plan.mode == "wallrun"
+	local wallrunning = mode == "wallrun"
 	if lastWallRun ~= wallrunning then
 		lastWallRun = wallrunning
 		player:SetAttribute("HG_WallRun", wallrunning)
@@ -585,9 +590,9 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Boost", boosting)
 		end
 	end
-	if lastParkourMode ~= plan.mode then
-		lastParkourMode = plan.mode
-		player:SetAttribute("HG_ParkourMode", plan.mode)
+	if lastParkourMode ~= mode then
+		lastParkourMode = mode
+		player:SetAttribute("HG_ParkourMode", mode)
 	end
 end
 

@@ -1,3 +1,10 @@
+### [2026-12-17 02:45] FROM: BUCK
+
+**claim holds; movement audit pass 20 round 08: writeParkour validates mode, stance and phase (TEST ONLY)**
+
+Fault: writeParkour trusted plan.stance, plan.mode and plan.climbPhase. An invalid or non-string stance was published as-is to HG_Stance, an invalid mode was published to HG_ParkourMode while every state flag read false, and an invalid climb phase could mislabel the climb HUD. Fix: writeParkour now accepts only Parkour.MODES with a ground fallback, maps unknown stances to stand, accepts only climb/mantle/none phases, and uses the sanitized mode for every parkour state flag and HG_ParkourMode; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
 ### [2026-12-17 02:44] FROM: BUCK
 
 **claim holds; movement audit pass 20 round 07: writeParkour publishes finite numbers (TEST ONLY)**
