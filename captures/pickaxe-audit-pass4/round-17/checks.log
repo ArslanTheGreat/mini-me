@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 4 ROUND 17
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass4_round17.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass4_round17  # before fix
+F
+======================================================================
+FAIL: test_tooluse_dead_humanoid_guard (scripts.test.test_pickaxe_pass4_round17.PickaxePass4Round17Test.test_tooluse_dead_humanoid_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass4_round17.py", line 18, in test_tooluse_dead_humanoid_guard
+    self.assertIn("local char = player.Character", onuse)
+AssertionError: 'local char = player.Character' not found in 'local function onUse(player, id)\n\tif type(id) ~= "string" or not known(id) then\n\t\tprint(string.format("[ToolUse] %s sent an unknown tool id: %s", player.Name, tostring(id)))\n\t\treturn\n\tend\n\tlocal tool = ToolOwn.equipped(player, id)\n\tif not tool then\n\t\tprint(string.format("[ToolUse] %s used %s but it is not in the hand", player.Name, id))\n\t\treturn\n\tend\n\tif tool:GetAttribute("ToolId") ~= id then\n\t\tprint(string.format("[ToolUse] %s tool id mismatch: sent %s, tool says %s", player.Name, id, tostring(tool:GetAttribute("ToolId"))))\n\t\treturn\n\tend\n\tlocal gap = tonumber(tool:GetAttribute("Cooldown")) or 1\n\tlocal now = os.clock()\n\tlocal mine = lastUse[player]\n\tif not mine then\n\t\tmine = {}\n\t\tlastUse[player] = mine\n\tend\n\tif now - (mine[id] or -1) < gap then\n\t\treturn\n\tend\n\tlocal job = JOBS[id]\n\tif not job then\n\t\treturn\n\tend\n\tif job(player, tool) then\n\t\tmine[id] = now\n\tend\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass4_round17 scripts.test.test_pickaxe_pass2_round07 scripts.test.test_map_pass7_round16 scripts.test.test_map_pass7_round17  # after fix
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.009s
+
+OK
+EXIT=0

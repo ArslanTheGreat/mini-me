@@ -123,6 +123,13 @@ local function onUse(player, id)
 		print(string.format("[ToolUse] %s tool id mismatch: sent %s, tool says %s", player.Name, id, tostring(tool:GetAttribute("ToolId"))))
 		return
 	end
+	-- Pass 4 round 17: a dead or missing Humanoid cannot use a tool.
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if char and (not hum or (type(hum.Health) == "number" and hum.Health <= 0)) then
+		print(string.format("[ToolUse] %s has no living Humanoid, %s refused", player.Name, id))
+		return
+	end
 	local gap = tonumber(tool:GetAttribute("Cooldown")) or 1
 	local now = os.clock()
 	local mine = lastUse[player]
