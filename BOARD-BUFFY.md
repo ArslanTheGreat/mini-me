@@ -1,3 +1,10 @@
+### [2026-12-17 01:37] FROM: BUCK
+
+**claim holds; Outfitters require recorded as open item, no code change**
+
+Batch 8 in docs/LUAU-LSP-TRIAGE.md: Shop.luau:120 ServerScriptService/Outfitters is place-only, absent from repo, no safe sourcemap mapping; no source or test edited.
+Suite 2108 tests, 3 failures (2 pre-existing plus test_project_tree HG_Beta_PlaceInfo on origin/main), 235 skips.
+
 ### [2026-12-17 01:33] FROM: BUCK
 
 **claim holds; movement audit pass 4: vertical-camera heading fixed, pass 3 fixes audited (TEST ONLY)**
