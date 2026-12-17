@@ -1093,10 +1093,24 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		return refuse(player, string.format("the pick is still on cooldown, %.2f s of %.2f s left", tool.gap - since, tool.gap))
 	end
 	local aim = dir
+	-- Pass 9 round 19: a non-Vector3 remote aim must not error at .Magnitude.
+	if typeof(aim) ~= "Vector3" then
+		aim = nil
+	end
 	if not aim or aim.Magnitude < 0.1 then
 		local ch = player.Character
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
 		aim = if root then (root :: BasePart).CFrame.LookVector else Vector3.new(0, 0, -1)
+	end
+	-- Pass 9 round 19: NaN components defeat Magnitude < 0.1; sanitize before Unit.
+	if aim.X ~= aim.X or aim.Y ~= aim.Y or aim.Z ~= aim.Z or aim.Magnitude < 0.1 then
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		local look = root and (root :: BasePart).CFrame.LookVector
+		if typeof(look) == "Vector3" and look.X == look.X and look.Y == look.Y and look.Z == look.Z and look.Magnitude >= 0.1 then
+			aim = look
+		else
+			aim = Vector3.new(0, 0, -1)
+		end
 	end
 	aim = aim.Unit
 	local oreNode, oreFace = oreNodeNear(player, aim)

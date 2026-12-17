@@ -1287,6 +1287,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 9 round 19: PhysicalMining.strike sanitizes a non-Vector3 or NaN aim — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-19/`; test `scripts/test/test_pickaxe_pass9_round19.py`.
 - Pass 9 round 18: takePrompt reports an addCores error separately from a full bag — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-18/`; test `scripts/test/test_pickaxe_pass9_round18.py`.
 - Pass 9 round 17: takeCores sanitizes a NaN or fractional count — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-17/`; test `scripts/test/test_pickaxe_pass9_round17.py`.
 - Pass 9 round 16: addCores rejects a nil or malformed core before the bag or save — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-16/`; test `scripts/test/test_pickaxe_pass9_round16.py`.
