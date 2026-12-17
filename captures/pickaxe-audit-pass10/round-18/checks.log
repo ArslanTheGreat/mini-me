@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 10 ROUND 18
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass10_round18.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round18  # before fix
+F
+======================================================================
+FAIL: test_in_range_rejects_negative_and_non_finite (scripts.test.test_pickaxe_pass10_round18.PickaxePass10Round18Test.test_in_range_rejects_negative_and_non_finite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass10_round18.py", line 18, in test_in_range_rejects_negative_and_non_finite
+    self.assertIn("if maxReach == math.huge then", fn)
+AssertionError: 'if maxReach == math.huge then' not found in 'function PickaxeHit.inRange(distance: any, facing: any, reach: any?): boolean\n\tlocal maxReach = tonumber(reach)\n\t\n\tif not maxReach or not (maxReach > 0) then\n\t\tmaxReach = PickaxeHit.REACH\n\tend\n\tlocal d = tonumber(distance)\n\tlocal f = tonumber(facing)\n\tif not d or not f then\n\t\treturn false\n\tend\n\treturn d <= maxReach and f > PickaxeHit.FACING_MIN\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round18  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after fix
+----------------------------------------------------------------------
+Ran 394 tests in 0.360s
+
+OK

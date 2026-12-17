@@ -1,3 +1,10 @@
+### [2026-12-17 00:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 round 18: PickaxeHit.inRange rejects negative and non-finite inputs (TEST ONLY)**
+
+A negative distance or infinite reach, distance or facing passed the nil check and could count as a hit.
+inRange now falls back to the default reach when reach is infinite and returns false for negative, NaN or infinite distance or facing before the hit comparisons. Focused pass 10 round 18 test passes; all 394 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:14] FROM: BUCK
 
 **claim holds; pickaxe audit pass 10 round 17: MiningService.takeCores caps the loop to the cores present (TEST ONLY)**

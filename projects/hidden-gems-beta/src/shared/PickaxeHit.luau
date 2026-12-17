@@ -43,9 +43,17 @@ function PickaxeHit.inRange(distance: any, facing: any, reach: any?): boolean
 	if not maxReach or not (maxReach > 0) then
 		maxReach = PickaxeHit.REACH
 	end
+	-- Pass 10 round 18: an infinite reach must fall back to the default reach.
+	if maxReach == math.huge then
+		maxReach = PickaxeHit.REACH
+	end
 	local d = tonumber(distance)
 	local f = tonumber(facing)
 	if not d or not f then
+		return false
+	end
+	-- Pass 10 round 18: negative, NaN or infinite distance or facing is not a hit.
+	if d ~= d or f ~= f or d < 0 or d == math.huge or d == -math.huge or f == math.huge or f == -math.huge then
 		return false
 	end
 	return d <= maxReach and f > PickaxeHit.FACING_MIN
