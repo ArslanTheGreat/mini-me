@@ -190,6 +190,13 @@ test_card_pass11_round11 failed first then passed; TEST ONLY, 0 Studio Play fram
 GirlCardsClient openDetail requires a valid string or finite number id and closes the detail otherwise.
 test_card_pass11_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 17:05] FROM: BUCK
+
+**claim holds; card look pass 11 round 14: description sentence truncate guard (TEST ONLY)**
+
+CardArt sets TextTruncate AtEnd on the ability sentence so long text stays inside its box.
+test_card_pass11_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:04] FROM: BUCK
 
 **claim holds; card look pass 11 round 10: detail title shows safe girl name (TEST ONLY)**
@@ -468,18 +475,6 @@ test_npc_pass6_round04 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 People.build fell back to the shirt colour for mouth and brow when cfg.accent and cfg.hair were absent, so area faces had no palette of their own. Fix: AREA_ACCENT supplies the default face colour; explicit accent or hair still wins.
 test_npc_pass6_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:43] FROM: BUCK
-
-**claim holds; card pass 10 round 11: toggle page boolean guard (TEST ONLY)**
-
-GirlCardsClient togglePage accepts only a boolean argument and toggles otherwise.
-test_card_pass10_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; NPC pass 6 v794 round 08: idle sway scale by area (TEST ONLY)**
-
-Every idle person swayed the same 1.4 degrees regardless of area, so a forge smith and a plaza sitter looked equally loose. Fix: People.stand stores swayScale by area and animateIdle scales the sway wave by it while attentive people still hold still.
-test_npc_pass6_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 16:42] FROM: BUCK
 
