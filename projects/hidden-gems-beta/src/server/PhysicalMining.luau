@@ -1211,7 +1211,14 @@ end
 PhysicalMining.ensureStarterRock = ensureStarterRock
 
 -- The remotes exist from boot, and again whenever the folder is rebuilt, so the client never waits for one.
+local started = false
+
 function PhysicalMining.start()
+	-- Pass 4 round 16: a second start must not connect the folder watcher twice.
+	if started then
+		return "PhysicalMining already started"
+	end
+	started = true
 	ensurePool()
 	bindSwing()
 	ensureStarterRock()

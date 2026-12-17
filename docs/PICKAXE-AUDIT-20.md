@@ -100,6 +100,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 4 round 16** - Make PhysicalMining.start idempotent. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round16.py`. Proof: `captures/pickaxe-audit-pass4/round-16/`.
+
 - **Pass 4 round 15** - Make MineLife.start idempotent. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round15.py`. Proof: `captures/pickaxe-audit-pass4/round-15/`.
 
 - **Pass 4 round 14** - Fill missing remotes in an existing MineLifeRemotes folder. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round14.py`. Proof: `captures/pickaxe-audit-pass4/round-14/`.
