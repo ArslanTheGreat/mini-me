@@ -1,5 +1,12 @@
 ### [2026-12-17 01:27] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 19: PickaxeCarry.clearAttributes survives a destroyed character or tool (TEST ONLY)**
+
+clearAttributes called SetAttribute directly on character and tool, so a destroyed instance during unequip or respawn could raise an error out of the cleanup path.
+clearAttributes now wraps the character and tool attribute clears in pcall, so cleanup is safe on destroyed instances. Focused pass 12 round 19 test passes; all 442 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:27] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 18: PickaxeCarry clears the carry when the Humanoid dies (TEST ONLY)**
 
 A dead body kept its slung carry until respawn or unequip, because nothing detached the state on Humanoid.Died.

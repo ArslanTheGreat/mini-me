@@ -164,11 +164,16 @@ local state = nil
 
 local function clearAttributes(character, tool)
 	if character then
-		character:SetAttribute("HG_PickCarry", nil)
-		character:SetAttribute("HG_PickCarryState", nil)
+		-- Pass 12 round 19: destroyed instances during respawn must not break cleanup.
+		pcall(function()
+			character:SetAttribute("HG_PickCarry", nil)
+			character:SetAttribute("HG_PickCarryState", nil)
+		end)
 	end
 	if tool then
-		tool:SetAttribute("HG_PickCarry", nil)
+		pcall(function()
+			tool:SetAttribute("HG_PickCarry", nil)
+		end)
 	end
 end
 

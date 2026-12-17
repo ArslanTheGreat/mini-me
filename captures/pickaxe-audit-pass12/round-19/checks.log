@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 12 ROUND 19
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass12_round19.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round19  # before fix
+F
+======================================================================
+FAIL: test_clear_attributes_is_safe_on_destroyed_instances (scripts.test.test_pickaxe_pass12_round19.PickaxePass12Round19Test.test_clear_attributes_is_safe_on_destroyed_instances)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass12_round19.py", line 17, in test_clear_attributes_is_safe_on_destroyed_instances
+    self.assertEqual(2, block.count("pcall(function()"))
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round19  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p12_pickaxe.py 19  # after fix
+----------------------------------------------------------------------
+Ran 442 tests in 0.399s
+
+OK
