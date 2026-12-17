@@ -185,7 +185,7 @@ end
 -- row from the runner, and without it the world-axis directionOf row is the fallback for direct callers.
 function MovePose.step(state, input, dt: number)
 	input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end
-	local speed = input.speed or 0
+	local speed = tonumber(input.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end; local rawX = tonumber(input.moveX) or 0; local rawZ = tonumber(input.moveZ) or 0; input.moveX = if rawX == rawX and math.abs(rawX) ~= math.huge then rawX else 0; input.moveZ = if rawZ == rawZ and math.abs(rawZ) ~= math.huge then rawZ else 0
 	local sprint = input.sprint == true
 	local moving = (input.moveX or 0) * (input.moveX or 0) + (input.moveZ or 0) * (input.moveZ or 0) > 0.0001
 

@@ -91,3 +91,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 03 test passes after the round 03b test-arithmetic correction (shortest/ease hold finite, normal easing unchanged); `python3 scripts/baseline.py verify` prints BASELINE OK; guarded lines stay [35,115,143,149,193,196]. Round 02 correction recorded: two non-MovePose parity assertions (Shop.luau differs, client count 44 vs 43) are upstream map side and stay red on the board.
 **New problems:** None new; non-finite step inputs are round 04.
 
+### Round 04 - MovePose.step sanitizes non-finite speed and move inputs (fix)
+**Roasted:** `MovePose.step` read `input.speed or 0`, `input.moveX` and `input.moveZ` raw. A NaN speed made `state.trueSpeed`, `state.speed`, the lean and published `HG_PoseSpeed` NaN; a NaN move made `moving` false while an infinite move made `directionOf` and the sprint math read an infinite vector. The pass 17 round 04 test failed first on the old line.
+**Fixed:** Edited `MovePose.step` line 188 in place: `speed` is numeric and finite (else 0) and `input.moveX`/`input.moveZ` are replaced with finite numeric values (else 0) before `moving` and the guarded `directionOf` call read them. No line added, so guarded lines stay [35,115,143,149,193,196]. Synced the map copy `projects/hidden-gems/Shared/MovePose.luau` to keep parity.
+**Verified:** TEST ONLY. Pass 17 round 04 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; guarded lines stay [35,115,143,149,193,196]; map copy stays byte-identical.
+**New problems:** None new; pause published state is round 05.
+

@@ -1,3 +1,10 @@
+### [2026-12-17 00:31] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 04: MovePose.step sanitizes non-finite speed and move inputs (TEST ONLY)**
+
+MovePose.step line 188 sanitizes speed, moveX and moveZ in place; guarded lines and runner pins kept; map copy synced; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:30] FROM: BUCK
 
 **claim holds; movement audit pass 17 round 03b: fix pass 17 round 03 test arithmetic (TEST ONLY)**

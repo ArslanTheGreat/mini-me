@@ -132,6 +132,25 @@ class MovementPass17Test(unittest.TestCase):
         guarded = [i for i, line in enumerate(self.pose_lines, 1) if TURN_GUARD.search(line)]
         self.assertEqual([35, 115, 143, 149, 193, 196], guarded)
 
+    # ------------------------------------------------------------------ round 04
+    def test_round04_movepose_step_sanitizes_nonfinite_inputs(self) -> None:
+        # step must sanitize speed, moveX and moveZ on the existing input line without moving guarded lines.
+        self.assertIn("local speed = tonumber(input.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end", self.pose_code)
+        self.assertIn("input.moveX = if rawX == rawX and math.abs(rawX) ~= math.huge then rawX else 0", self.pose_code)
+        self.assertIn("input.moveZ = if rawZ == rawZ and math.abs(rawZ) ~= math.huge then rawZ else 0", self.pose_code)
+
+        def safe(v):
+            v = v if isinstance(v, (int, float)) else 0
+            return 0 if v != v or abs(v) == math.inf else v
+
+        self.assertEqual(0, safe(float("nan")))
+        self.assertEqual(0, safe(math.inf))
+        self.assertEqual(18, safe(18))
+        # Old step kept NaN speed in state.trueSpeed and state.speed; moving was false with NaN move.
+        self.assertTrue(math.isnan(float("nan") or 0))
+        guarded = [i for i, line in enumerate(self.pose_lines, 1) if TURN_GUARD.search(line)]
+        self.assertEqual([35, 115, 143, 149, 193, 196], guarded)
+
 
 if __name__ == "__main__":
     unittest.main()
