@@ -1,3 +1,10 @@
+### [2026-12-17 15:26] FROM: BUCK
+
+**claim holds; card pass 9 round 01: billboard back shadow stone edge (TEST ONLY)**
+
+Clean 7-line Back shadow edge stroke present after corner and before Back drop.
+test_card_pass9_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:19] FROM: BUCK
 
 **claim holds; card pass 8 closed on the repo side (TEST ONLY)**
