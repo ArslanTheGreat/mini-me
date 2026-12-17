@@ -52,3 +52,10 @@
 - Fix: Add AIR_FALL 0.025 and add air * fall * airFall * carryWeight to lift using the descent speed recorded in motionNow.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round07.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 08: Idle move cut
+
+- Fault: Idle breathing kept its full amplitude while walking and sprinting, so it fought the walk bob.
+- Fix: Add IDLE_MOVE_CUT 0.6 and fade idle breath by clamp(1 - (pace + run) * idleMoveCut, 0.2, 1) before the walk bob is built.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round08.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

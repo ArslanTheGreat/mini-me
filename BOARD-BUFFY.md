@@ -12007,5 +12007,5 @@ is already in place.
 
 
 <!-- pickaxe-feel-pass5:start -->
-Pickaxe feel pass 5 round 07/20: Air fall float. Add AIR_FALL 0.025 and add air * fall * airFall * carryWeight to lift using the descent speed recorded in motionNow. Focused test test_pickaxe_feel_pass5_round07.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 5 round 08/20: Idle move cut. Add IDLE_MOVE_CUT 0.6 and fade idle breath by clamp(1 - (pace + run) * idleMoveCut, 0.2, 1) before the walk bob is built. Focused test test_pickaxe_feel_pass5_round08.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass5:end -->
