@@ -785,6 +785,35 @@ if remotes then
 	end
 end
 
+-- Pass 4 round 10: follow a rebuilt MineLifeRemotes folder and rebind Impact and CorePop once.
+local boundJuiceRemotes = remotes
+local function bindJuiceRemotes(folder)
+	if not folder or folder == boundJuiceRemotes then
+		return
+	end
+	close(state.remoteConnections)
+	boundJuiceRemotes = folder
+	local impact = folder:WaitForChild("Impact", 20)
+	if impact then
+		keepRemote(impact.OnClientEvent:Connect(onImpact))
+	end
+	local pop = folder:WaitForChild("CorePop", 20)
+	if pop then
+		keepRemote(pop.OnClientEvent:Connect(onCorePop))
+	end
+end
+ReplicatedStorage.ChildAdded:Connect(function(child)
+	if child.Name == "MineLifeRemotes" then
+		bindJuiceRemotes(child)
+	end
+end)
+ReplicatedStorage.ChildRemoved:Connect(function(child)
+	if child == boundJuiceRemotes then
+		close(state.remoteConnections)
+		boundJuiceRemotes = nil
+	end
+end)
+
 if player.Character then
 	watchCharacter(player.Character)
 end
