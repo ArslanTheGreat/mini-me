@@ -1,5 +1,12 @@
 ### [2026-12-17 14:14] FROM: BUCK
 
+**claim holds; NPC pass 3 v794 round 16: existing quest prompts are normalized and reused (TEST ONLY)**
+
+Guidance.attach returned nil when a QuestPrompt child already existed, so a stale or disabled prompt stayed unnormalized. Fix: attach destroys a wrong-class QuestPrompt, reuses a valid one with normalized text, distance, key and enabled state, and keeps the BETA 20 and map 9 activation distances.
+test_npc_pass3_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:14] FROM: BUCK
+
 **claim holds; NPC pass 3 v794 round 15: NpcTalk sends the current name at trigger time (TEST ONLY)**
 
 NpcTalk captured displayName before the Triggered handler was connected, so a late PersonName change sent the stale name. Fix: nameFor(model) runs inside the Triggered handler.
