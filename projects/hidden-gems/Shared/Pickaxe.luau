@@ -305,7 +305,14 @@ function Pickaxe.fit(tool)
 	tool:SetAttribute("StudsLongest", math.max(after.X, after.Y, after.Z))
 	-- Pass 5 round 20: a fallback pickaxe carries its head in a separate Head part, so read that span.
 	local head = tool:FindFirstChild("Head")
-	local headSpan = if head and head:IsA("BasePart") then math.max(head.Size.X, head.Size.Y, head.Size.Z) else after.Z
+	local headSpan = after.Z
+	if head and head:IsA("BasePart") then
+		local headLongest = math.max(head.Size.X, head.Size.Y, head.Size.Z)
+		-- Pass 22 round 2: a non-finite fallback Head Size must not become a NaN HeadSpanStuds.
+		if headLongest == headLongest and math.abs(headLongest) ~= math.huge and headLongest > 0 then
+			headSpan = headLongest
+		end
+	end
 	tool:SetAttribute("HeadSpanStuds", headSpan)
 	print(string.format("[Pick] fit %s: handle %.2f x %.2f x %.2f studs, longest %.2f, scale x%.2f, head span %.2f, grip at x %.2f",
 		tool.Name, after.X, after.Y, after.Z, math.max(after.X, after.Y, after.Z), factor, after.Z, c1.Position.X))
