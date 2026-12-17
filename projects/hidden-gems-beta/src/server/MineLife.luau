@@ -688,6 +688,11 @@ local function startRemotes()
 	-- holding a dead folder, so the arm swung and the Swing remote was nil. Reuse the folder, make only
 	-- missing remotes, and wire the Swing listener once for each Swing event.
 	local remotes = ReplicatedStorage:FindFirstChild("MineLifeRemotes")
+	-- Pass 20 round 8: a same-named child that is not a Folder must not be used as the remotes folder.
+	if remotes and not remotes:IsA("Folder") then
+		remotes:Destroy()
+		remotes = nil
+	end
 	if not remotes then
 		remotes = Instance.new("Folder")
 		remotes.Name = "MineLifeRemotes"
