@@ -273,6 +273,10 @@ function Pickaxe.fit(tool)
 	if longest <= 0 then
 		return nil
 	end
+	-- Pass 11 round 5: a NaN or infinite Handle size cannot be fitted either.
+	if longest ~= longest or longest == math.huge then
+		return nil
+	end
 	local factor = 1
 	if longest > 0 and math.abs(longest - PickaxeTiers.TARGET_STUDS) > 0.05 then
 		factor = PickaxeTiers.TARGET_STUDS / longest

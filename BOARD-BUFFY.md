@@ -1,5 +1,12 @@
 ### [2026-12-17 00:40] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 05: Pickaxe.fit rejects non-finite handle size (TEST ONLY)**
+
+fit accepted a NaN or infinite Handle size because the zero-size guard only checked longest <= 0.
+fit now returns nil for a NaN or infinite longest side before it computes a scale or writes attributes. Focused pass 11 round 05 test passes; all 401 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:40] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 04: PickaxeClip.patternStep rejects infinite dt (TEST ONLY)**
 
 patternStep accepted an infinite dt and finished the swing or tripped the pause reset immediately.

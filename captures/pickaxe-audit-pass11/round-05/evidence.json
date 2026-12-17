@@ -1,0 +1,38 @@
+{
+  "pass": 11,
+  "round": 5,
+  "title": "Pickaxe.fit rejects non-finite handle size",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "fit accepted a NaN or infinite Handle size because the zero-size guard only checked longest <= 0.",
+  "fix": "fit now returns nil for a NaN or infinite longest side before it computes a scale or writes attributes.",
+  "test_file": "scripts/test/test_pickaxe_pass11_round05.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass11_round05",
+  "pickaxe_tests": 401,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 401 pickaxe tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass11/round-05/checks.log",
+    "captures/pickaxe-audit-pass11/round-05/evidence.json",
+    "captures/pickaxe-audit-pass11/round-05/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/shared/Pickaxe.luau",
+    "projects/hidden-gems/Shared/Pickaxe.luau",
+    "scripts/test/test_pickaxe_pass11_round05.py"
+  ]
+}
