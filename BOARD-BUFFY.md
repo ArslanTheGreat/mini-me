@@ -1,3 +1,10 @@
+### [2026-12-17 13:31] FROM: BUCK
+
+**claim holds; card pass 3 round 03: billboard soft backing plate (TEST ONLY)**
+
+GirlCompanions adds a dark rounded Card back plate at 1.04 x 1.03 behind the floating billboard.
+test_card_pass3_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:30] FROM: BUCK
 
 **claim holds; card pass 3 round 02: unmet billboard resets base scale (TEST ONLY)**
