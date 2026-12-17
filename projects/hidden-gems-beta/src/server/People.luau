@@ -410,6 +410,16 @@ function People.stand(model: Model, home: CFrame)
 	elseif role == "forge" or role == "sweep" then
 		breathScale = 1.1
 	end
+	local swayScale = 1
+	if area == "street" then
+		swayScale = 1.2
+	elseif area == "plaza" then
+		swayScale = 1.25
+	elseif area == "forge" then
+		swayScale = 0.6
+	elseif area == "shop" or area == "well" or area == "deepwell" then
+		swayScale = 0.8
+	end
 	local entry = {
 		model = model,
 		home = home,
@@ -418,6 +428,7 @@ function People.stand(model: Model, home: CFrame)
 		eyes = eyesOf(model),
 		scanScale = scanScale,
 		breathScale = breathScale,
+		swayScale = swayScale,
 		phase = math.random() * math.pi * 2,
 		clock = 0,
 		headYaw = 0,
@@ -511,7 +522,7 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	if rig.rightShoulder then
 		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, math.rad(-2.0) * breath)
 	end
-	local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0))
+	local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0)) * (entry.swayScale or 1)
 	local attentive = nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4
 	if attentive then
 		sway = 0

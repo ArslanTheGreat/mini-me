@@ -1,5 +1,12 @@
 ### [2026-12-17 16:43] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 08: idle sway scale by area (TEST ONLY)**
+
+Every idle person swayed the same 1.4 degrees regardless of area, so a forge smith and a plaza sitter looked equally loose. Fix: People.stand stores swayScale by area and animateIdle scales the sway wave by it while attentive people still hold still.
+test_npc_pass6_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 07: shoulder roll scales with speed (TEST ONLY)**
 
 The walk shoulder roll used one fixed 1.2 degrees at every speed, so slow walkers and fast walkers rolled the same. Fix: shoulder roll multiplies by a speed clamp while keeping the pinned math.rad(1.2) * swing base.
