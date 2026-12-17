@@ -1,9 +1,9 @@
 # NPC audit - pass 2 on the v794 baseline (2026-12-17, BUCK)
 
-**Status: IN PROGRESS - TEST ONLY, 0 Studio Play frames.** No save, no publish.
+**Status: COMPLETE on the repo side - TEST ONLY, 0 Studio Play frames.** No save, no publish.
 `SAVE-LOCK.md` read only, never edited. Pass 2 keeps R6 only, joint C0 only, never
 `Right Shoulder.Transform`, no R15, no Boofy read-only file edit and no other lane edit.
-Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
+All 20 rounds are fixed, tested and pushed; Studio Play stays owed on TahaLaptop.
 
 ## Rounds
 
@@ -127,4 +127,13 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass2_round20.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-<!-- NEXT-ROUND -->
+
+## Close-out
+
+- **20 fresh rounds:** `scripts/test/test_npc_pass2_round01.py` .. `test_npc_pass2_round20.py` each failed first on the old v794 source, then passed after its fix; combined run `Ran 20 tests OK`. The pass 1 20-file NPC suite also passes (`Ran 40 tests OK` together with pass 2).
+- **What pass 2 changed:** varied R6 heights/widths (0.90-1.15) and named mouth/brows from hair/accent; idle head look on Y yaw from the nearest offset; walk gait swinging around X; walkers pause 1.2 s inside 4 studs of a player; safe stuck recovery with `CFrame.lookAt`; TownFolk 10-stud occupied spacing; 4.2 x 4.8 x 4.2 R6 clearance box; walker paths sampled every 4 studs; anchored standers set non-colliding; client creature idle skips people and hidden girls; talk prompts only for real people, fresh lines at trigger, one valid prompt per person, per-model talk memory; TalkBox empty-name `VILLAGER` fallback and word-safe line trim; Guidance quest prompt key `G` while NpcTalk keeps `E`; hidden Deep Well girls moved to portal +-13, 11 (26 apart, about 17 from the centre); walker_two starts at its first loop point (4012, 800) and keeps 16+ studs from player spawn and 10+ from standers.
+- **Scope / safety:** R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15, no `LoadAnimation`; `SAVE-LOCK.md` never edited; Boofy's 13 read-only files and other lanes untouched. Shared BETA files match their map copies byte for byte (People, TownFolk, NpcTalk, WorldMotionClient, TalkBox, DeepWell; Guidance key set in both layouts).
+- **Proof rows:** 20 `npc pass 2 v794` rows in `docs/PROOF-LEDGER.md`, all `TEST ONLY`, each updated from pending to its fix commit. Round 14 source landed together with round 15 in `ef83d11d`; round 14's test and proof landed in `e58c998f` after a script import error.
+- **Merges:** merged current `origin/main` before each push without force or reset; final merge `2832f0fa` kept card/world pass work on both sides. Final mirror count is 4002 tests.
+- **Checks run:** proof ledger clean, 45 focused NPC/claim tests OK, map parity and forbidden-pattern grep clean. Full suite after merging card/world/pickaxe lane work (4058 tests): Ran 4058 tests in 71.424s, FAILED (failures=2, skipped=1783); both failures are outside the NPC lane and were left untouched: test_map_pass9_round12 (world lane DeepWell finiteNumber pin) and test_pickaxe_feel_pass2_round07 (pickaxe lane feelPose weight pin). Maintain mirror stayed consistent at each merged count.
+- **Studio Play still owed on TahaLaptop:** open a real Studio Play session and check, with frames: varied R6 heights/outfits and faces; head turn and walk cycle with C0 only; walkers pausing for the player and stepping cleanly when stuck; town spacing and walker path clearance; standers not blocking narrow paths; hidden girls not bobbing and spaced away from the portal; talk prompts (E talk, G quest) on real villagers only; one prompt per person; fresh lines and per-model memory; `VILLAGER` fallback and word trim; walker_two clear of spawn; zero Output errors. Studio was not driven by this lane (0 Play frames).
