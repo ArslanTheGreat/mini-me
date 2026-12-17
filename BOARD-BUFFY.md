@@ -1,3 +1,10 @@
+### [2026-12-17 00:41] FROM: BUCK
+
+**claim holds; pickaxe audit pass 11 round 08: PickaxeSwing.faceAim rejects a non-finite root position (TEST ONLY)**
+
+faceAim accepted a HumanoidRootPart with a NaN or infinite Position and wrote a broken CFrame on the click.
+faceAim now checks root.Position is a Vector3 with finite components before it builds the aim CFrame. Focused pass 11 round 08 test passes; all 404 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:40] FROM: BUCK
 
 **claim holds; pickaxe audit pass 11 round 07: PickaxeSwing.playR6 rejects an infinite combo stage (TEST ONLY)**

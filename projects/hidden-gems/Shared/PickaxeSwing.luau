@@ -582,6 +582,13 @@ function PickaxeSwing.faceAim(character, aim): boolean
 	if not root or not root:IsA("BasePart") then
 		return false
 	end
+	-- Pass 11 round 8: a NaN or infinite root position cannot be aimed.
+	local rootPos = root.Position
+	if rootPos.X ~= rootPos.X or rootPos.Y ~= rootPos.Y or rootPos.Z ~= rootPos.Z
+		or rootPos.X == math.huge or rootPos.X == -math.huge or rootPos.Y == math.huge or rootPos.Y == -math.huge
+		or rootPos.Z == math.huge or rootPos.Z == -math.huge then
+		return false
+	end
 	local deg = PickaxeSwing.flatAimYaw(aim)
 	if deg == nil then
 		return false
