@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 17 ROUND 15
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass17_round15.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round15  # before fix
+F
+======================================================================
+FAIL: test_infinite_seam_hits_falls_back (scripts.test.test_pickaxe_pass17_round15.PickaxePass17Round15Test.test_infinite_seam_hits_falls_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/079a0275b0144ba96f9a45ce/scripts/test/test_pickaxe_pass17_round15.py", line 19, in test_infinite_seam_hits_falls_back
+    self.assertIn(guard, fn)
+AssertionError: 'if needed == math.huge or needed == -math.huge then' not found in 'local needed = seam:GetAttribute("Hits") or 4\n\t\n\tif type(needed) ~= "number" or not (needed >= 1) then\n\t\tneeded = 4\n\tend\n\t\n\tneeded = math.floor(needed)\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round15  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 -m unittest scripts.test.test_pickaxe*  # after fix
+.......................................................s.......s..........................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 538 tests in 0.270s
+
+OK (skipped=33)

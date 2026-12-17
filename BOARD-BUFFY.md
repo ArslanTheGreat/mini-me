@@ -1,5 +1,12 @@
 ### [2026-12-17 04:50] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 15: PhysicalMining.strike resets an infinite seam Hits count to 4 (TEST ONLY)**
+
+Fault: The Hits guard refused NaN and negative counts but let positive infinity through, and math.floor(math.huge) left needed at infinity so the seam could never break. Fix: strike now falls back needed to 4 when the Hits count is positive or negative infinity, before it floors needed.
+Focused pass 17 round 15 test passes; all 538 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:50] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 14: PhysicalMining.strike rejects an aim whose Magnitude overflows to infinity (TEST ONLY)**
 
 Fault: The infinite component check only looked at X, Y and Z. A huge finite aim vector passed it, then aim.Magnitude overflowed to infinity and aim.Unit returned a broken direction instead of the safe forward fallback. Fix: strike now reads aim.Magnitude after the component check and falls back to Vector3.new(0, 0, -1) when it is not at least 0.1, infinite or NaN before aim.Unit.
