@@ -13,8 +13,8 @@ class Round18SlashPop(unittest.TestCase):
         c = code(CLIENT)
         sl = c[c.index("local function slash"):c.index("local function sparks")]
         self.assertIn("local scaleFrom = math.clamp(finiteNumber(CONFIG.slashScaleFrom, 1.12), 1, 1.4)", sl)
-        self.assertIn("arc.Size = Vector3.new(length * scaleFrom, thin * scaleFrom, CONFIG.slashDepth * scaleFrom)", sl)
-        self.assertIn("local baseSize = Vector3.new(length, thin, CONFIG.slashDepth)", sl)
+        self.assertIn("arc.Size = Vector3.new(length * scaleFrom, thin * scaleFrom, slashDepth * scaleFrom)", sl)
+        self.assertIn("local baseSize = Vector3.new(length, thin, slashDepth)", sl)
         self.assertIn("Size = baseSize,", sl)
         self.assertIn("arc.Size = Vector3.new(CONFIG.slashLength, CONFIG.slashThickness, CONFIG.slashDepth)", sl)
         self.assertGreaterEqual(c.count("arc.Size = Vector3.new(CONFIG.slashLength, CONFIG.slashThickness, CONFIG.slashDepth)"), 2)

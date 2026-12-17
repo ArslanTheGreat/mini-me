@@ -1,5 +1,12 @@
 ### [2026-12-17 22:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 19 round 13: PickaxeJuiceClient.slash sanitizes slash shape config (TEST ONLY)**
+
+slash now reads all five shape values through a finite number guard with clamped positive fallbacks before computing the span, radius, length, thickness, Size and CFrame. Test scripts/test/test_pickaxe_pass19_round13.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 19 round 12: PickaxeJuiceClient.shake sanitizes shake seconds and amplitude (TEST ONLY)**
 
 shake now reads the row seconds and amplitude as numbers, falls back to the heavy or light defaults on invalid values, rejects non-positive seconds, and uses those locals in the loop and offset. Test scripts/test/test_pickaxe_pass19_round12.py fails first then passes; map copy synced.
