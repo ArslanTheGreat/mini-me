@@ -1,3 +1,10 @@
+### [2026-12-17 15:27] FROM: BUCK
+
+**claim holds; card pass 9 round 03: card rank badge lower foot (TEST ONLY)**
+
+Clean 3-line Badge foot present between Badge top and the SS size check.
+test_card_pass9_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:26] FROM: BUCK
 
 **claim holds; card pass 9 round 02: card face frame base edge hairline (TEST ONLY)**

@@ -17,3 +17,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a static neutral FRAME_INK hairline Frame base edge 84 x 1 at 6, 137 with 0.5 transparency and ZIndex 2 after Frame base and before Frame side; all existing frame lines stay unchanged.
 - **Test:** `scripts/test/test_card_pass9_round02.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line Frame base edge present between Frame base and Frame side. TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - card rank badge lower foot
+
+- **Fault / gap:** the rank badge had a quiet top highlight but no lower line, so the 14 x 14 plate looked open at the bottom against the dark rarity strip at small size.
+- **Fix:** add a static neutral FRAME_INK line Badge foot 12 x 1 inside rankBadge at 1, 12 with 0.55 transparency and ZIndex 6 after Badge top; rank letter, badge edge and SS TextSize kept.
+- **Test:** `scripts/test/test_card_pass9_round03.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Badge foot present between Badge top and the SS size check. TEST ONLY, 0 Studio Play frames.
