@@ -254,6 +254,7 @@ local state = {
 	lastHitClock = nil,
 	hitStreak = 0,
 	hitHeat = 0,
+	barTween = nil,
 }
 
 local function close(list)
@@ -377,6 +378,10 @@ local function clearLook()
 	state.hitHeat = 0
 	state.hitStreak = 0
 	state.lastHitClock = nil
+	if state.barTween then
+		state.barTween:Cancel()
+		state.barTween = nil
+	end
 end
 
 -- ---------------------------------------------------------------- the tier look
@@ -666,6 +671,10 @@ local function impactFrameFlash()
 	local warm = math.clamp((scale - 1) * 1.6 + finiteNumber(swing and swing.barWarm, 0), 0, 0.55)
 	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228):Lerp(hot, warm)
 	if Juice.on("impactBar") then
+		if state.barTween then
+			state.barTween:Cancel()
+			state.barTween = nil
+		end
 		local barWidth = math.clamp(finiteNumber(feel and feel.barWidth, finiteNumber(CONFIG.impactBarWidth, 0.72)), 0.2, 0.95)
 		local barHeight = math.clamp(finiteNumber(CONFIG.impactBarHeight, 0.012), 0.004, 0.05)
 		local barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold
@@ -675,15 +684,20 @@ local function impactFrameFlash()
 		impactBar.BackgroundColor3 = barColour:Lerp(hot, 0.5)
 		impactBar.BackgroundTransparency = 0.2
 		impactBar.Visible = true
-		TweenService:Create(impactBar, TweenInfo.new(barSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		state.barTween = TweenService:Create(impactBar, TweenInfo.new(barSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			Size = UDim2.new(barWidth * 1.15 * scale, 0, barHeight * 0.35, 0),
 			BackgroundTransparency = 1,
-		}):Play()
+		})
+		state.barTween:Play()
 	end
 	TweenService:Create(impactFrame, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
 	task.delay(seconds, function()
 		if state.impactToken ~= token then
 			return
+		end
+		if state.barTween then
+			state.barTween:Cancel()
+			state.barTween = nil
 		end
 		impactFrame.Visible = false
 		impactFrame.BackgroundTransparency = 1

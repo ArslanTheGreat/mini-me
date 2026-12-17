@@ -1,5 +1,11 @@
 ### [2026-12-17 14:03] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4103 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4103; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:03] FROM: BUCK
+
 **claim holds; world pass 3 round 07: Guidance BETA restore rejects non-finite quest counters (TEST ONLY)**
 
 Ported Guidance finiteNumber to BETA and used it for saved step, breaks, counters, lastDust and daily fields like map; bad-save blank fallback kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
@@ -28,6 +34,21 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 Added BETA ServerGuard PlayerRemoving cleanup setting deaths[player] and fixes[player] to nil like map; start guard and spawn fix kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+
+### [2026-12-17 14:02] FROM: BUCK
+
+**claim holds; card pass 4 round 16: tap page rarity key guard (TEST ONLY)**
+
+CardArt.page uses a type-checked rarityKey before the rank lookup, matching the card face.
+test_card_pass4_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:01] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 19: impact bar tween is cancelled on the next hit (TEST ONLY)**
+
+stores state.barTween, cancels any old bar tween before a new bar starts, and cancels and clears it on frame end and in clearLook. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:01] FROM: BUCK
 **claim holds; card pass 4 round 15: tap page heading clean name (TEST ONLY)**
 
 CardArt cleans the tap page heading from type-checked names and sets End truncation; pinned creation line kept.

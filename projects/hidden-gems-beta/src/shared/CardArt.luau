@@ -826,7 +826,8 @@ function CardArt.page(parent, g, opts)
 			c:Destroy()
 		end
 	end
-	local rank = RANK[g.rarity] or RANK.Rough
+	local rarityKey = type(g.rarity) == "string" and g.rarity or "Rough"
+	local rank = RANK[rarityKey] or RANK.Rough
 	-- pass 232: same level and bond guards as the card face, shown on the page as a bond bar
 	local rawCount = tonumber(opts.count) or tonumber(g.level) or 0
 	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then
