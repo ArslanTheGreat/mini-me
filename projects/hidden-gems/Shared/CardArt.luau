@@ -911,6 +911,7 @@ function CardArt.page(parent, g, opts)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
 	heading.ZIndex = 5
 	heading.Text = string.gsub(type(g.name) == "string" and g.name or tostring(g.name or ""), "%c+", " ")
+	if not (type(g.name) == "string") then heading.Text = "" end
 	heading.TextTruncate = Enum.TextTruncate.AtEnd
 
 	local abilityName = abilityParts(g)

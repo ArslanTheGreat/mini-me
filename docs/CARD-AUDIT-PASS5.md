@@ -54,4 +54,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round06.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - non-string tap page heading
+
+- **Fault / gap:** the tap page heading cleanup still used `tostring` for non-string names, so a table name showed `table: 0x...` in the title bar.
+- **Fix:** after the pinned pass 4 heading cleanup line, add a one-line guard that sets `heading.Text = ""` when `not (type(g.name) == "string")`. The pinned creation and cleanup lines stay.
+- **Test:** `scripts/test/test_card_pass5_round07.py` failed first, then passed; pass 4 round 15 and pass 5 round 5 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
