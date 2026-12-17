@@ -128,6 +128,8 @@ CardArt.LINE_SIZE = 12
 CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }
 -- pass 232: 1 px inset hairline inside the art window, 2 px from each edge
 CardArt.ART_INSET = { x = 2, y = 2, w = 80, h = 46 }
+-- pass 232: 2 px dark floor line at the bottom of the art window
+CardArt.ART_FLOOR = { x = 6, y = 88, w = 84, h = 2 }
 -- the drawn face sits in a 54 x 50 stage inside the wide art window, so her face keeps the old
 -- 60 x 56 proportion (1.08 over 1.07) instead of stretching across 84 px
 CardArt.STAGE = { x = 15, y = 0, w = 54, h = 50 }
@@ -151,6 +153,8 @@ CardArt.RARITY_EDGE = { x = 6, y = 104, w = 84, h = 1 }
 -- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
 CardArt.BAND = { x = 6, y = 6, w = 3, h = 128 }
 CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
+-- pass 232: round dark medallion plate behind the shape token
+CardArt.TOKEN_PLATE = { x = 78, y = 38, w = 14, h = 14 }
 -- the framed text box under the strip: 84 x 28 at 6, 106, with an ability row and a stat row
 CardArt.TEXT_BOX = { x = 6, y = 106, w = 84, h = 28 }
 CardArt.ABILITY = { x = 10, y = 107, w = 76, h = 13 }
@@ -169,8 +173,8 @@ local TITLE_BAR_INK = Color3.fromRGB(42, 36, 32) -- #2A2420, the title bar at th
 local TITLE_HIGHLIGHT_INK = Color3.fromRGB(78, 70, 62) -- #4E463E, top bevel highlight
 local RARITY_BAR_INK = Color3.fromRGB(25, 22, 20) -- #191614, the rarity strip
 local TEXT_BOX_INK = Color3.fromRGB(22, 19, 17) -- #161311, the framed text box
-local PAPER = Color3.fromRGB(245, 241, 230) -- #F5F1E6, the name
-local LINE_INK = Color3.fromRGB(206, 198, 186) -- #CEC6BA
+local PAPER = Color3.fromRGB(252, 248, 238) -- #FCF8EE, the name (pass 232: brighter for small screens)
+local LINE_INK = Color3.fromRGB(224, 217, 206) -- #E0D9CE, stat line (pass 232: brighter contrast)
 local PAGE_INK = Color3.fromRGB(246, 240, 230)
 
 -- Rank per rarity: the band colour and the shape token that carries the rank when colour cannot.
@@ -192,8 +196,14 @@ end
 -- phone width (290 px grid), 3 at 360, 4 at 480, 5 at 568; unknown or bad width falls back to 2.
 function CardArt.columns(width, gap)
 	local g = tonumber(gap) or 6
+	if g ~= g or g == math.huge or g == -math.huge or g < 0 then
+		g = 6
+	end
 	local w = tonumber(width)
 	if not w or w ~= w or w < 1 then
+		return 2
+	end
+	if w == math.huge then
 		return 2
 	end
 	local fit = math.floor((w + g) / (CardArt.W + g))
@@ -631,11 +641,20 @@ function CardArt.draw(parent, g, opts)
 	artInsetLine.Thickness = 1
 	artInsetLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	artInsetLine.Parent = artInset
+	local artFloor = frame(root, "Art floor", UDim2.fromOffset(CardArt.ART_FLOOR.x, CardArt.ART_FLOOR.y),
+		UDim2.fromOffset(CardArt.ART_FLOOR.w, CardArt.ART_FLOOR.h), FRAME_INK)
+	artFloor.BackgroundTransparency = 0.35
+	artFloor.ZIndex = 3
 
 	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
 		UDim2.fromOffset(CardArt.RARITY_BAR.w, CardArt.RARITY_BAR.h), RARITY_BAR_INK)
 	rarityStrip.ZIndex = 1
+	local rarityGrad = Instance.new("UIGradient")
+	rarityGrad.Name = "Rarity bevel"
+	rarityGrad.Color = ColorSequence.new(Color3.fromRGB(32, 28, 25), Color3.fromRGB(20, 18, 16))
+	rarityGrad.Rotation = 0
+	rarityGrad.Parent = rarityStrip
 	local rarityEdge = frame(root, "Rarity edge", UDim2.fromOffset(CardArt.RARITY_EDGE.x, CardArt.RARITY_EDGE.y),
 		UDim2.fromOffset(CardArt.RARITY_EDGE.w, CardArt.RARITY_EDGE.h), FRAME_INK)
 	rarityEdge.ZIndex = 2
@@ -672,7 +691,19 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.BAND.w, CardArt.BAND.h), rank.colour)
 	band.ZIndex = 3
 
-	-- 4. the shape token in the top right corner of the art
+	-- 4. the shape token in the top right corner of the art, on a dark round medallion plate
+	local tokenPlate = frame(root, "Token plate", UDim2.fromOffset(CardArt.TOKEN_PLATE.x, CardArt.TOKEN_PLATE.y),
+		UDim2.fromOffset(CardArt.TOKEN_PLATE.w, CardArt.TOKEN_PLATE.h), TITLE_BAR_INK)
+	tokenPlate.ZIndex = 3
+	local plateCorner = Instance.new("UICorner")
+	plateCorner.CornerRadius = UDim.new(1, 0)
+	plateCorner.Parent = tokenPlate
+	local plateEdge = Instance.new("UIStroke")
+	plateEdge.Name = "Plate edge"
+	plateEdge.Color = FRAME_RIM
+	plateEdge.Thickness = 1
+	plateEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	plateEdge.Parent = tokenPlate
 	token(root, rank.token, rank.colour)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
@@ -788,6 +819,8 @@ function CardArt.page(parent, g, opts)
 	band.ZIndex = 3
 	local titleBar = frame(page, "Page title bar", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.13), TITLE_BAR_INK)
 	titleBar.ZIndex = 1
+	local pageTitleTop = frame(page, "Page title highlight", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.005), TITLE_HIGHLIGHT_INK)
+	pageTitleTop.ZIndex = 2
 	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
 	heading.ZIndex = 5
@@ -799,6 +832,12 @@ function CardArt.page(parent, g, opts)
 	local pillCorner = Instance.new("UICorner")
 	pillCorner.CornerRadius = UDim.new(0.5, 0)
 	pillCorner.Parent = pill
+	local pillEdge = Instance.new("UIStroke")
+	pillEdge.Name = "Ability pill edge"
+	pillEdge.Color = rank.colour
+	pillEdge.Thickness = 1
+	pillEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	pillEdge.Parent = pill
 	local pillText = text(pill, "Ability name", { x = 0.06, y = 0.06, w = 0.88, h = 0.88 }, Enum.Font.BuilderSansBold, PAGE_INK, abilityName)
 	pillText.ZIndex = 5
 
@@ -818,6 +857,12 @@ function CardArt.page(parent, g, opts)
 
 	local statStrip = frame(page, "Page stat strip", UDim2.fromScale(0.06, 0.76), UDim2.fromScale(0.88, 0.09), RARITY_BAR_INK)
 	statStrip.ZIndex = 1
+	local statEdge = Instance.new("UIStroke")
+	statEdge.Name = "Page stat strip edge"
+	statEdge.Color = FRAME_RIM
+	statEdge.Thickness = 1
+	statEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	statEdge.Parent = statStrip
 	local facts = text(page, "Facts", { x = 0.09, y = 0.765, w = 0.82, h = 0.08 }, Enum.Font.BuilderSans, rank.colour,
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left

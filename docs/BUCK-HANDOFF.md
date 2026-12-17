@@ -1,3 +1,24 @@
+## Update 2026-12-17 13:19 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 3957 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:11 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 3948 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:10 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 3948 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:09 Central (Thursday) (BUCK) - world audit pass 2 round 01 merged with current main (3943 mirror) (TEST ONLY)
+
+- Kept both sides of board, handoff, where, ledger and progress; card pass 2 round 07 and NPC pass 1 sync kept; merged test count 3943 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:07 Central (Thursday) (BUCK) - world audit pass 2 round 01 (TEST ONLY)
+
+- **Round 1:** Deep Well pull button feedback uses InputBegan/InputEnded filtered to Touch or MouseButton1 in BETA and map copies (`client/DeepWellClient.luau`), so phone taps animate the buttons; test_world_pass2_round1 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 12:52 Central (Thursday) (BUFFY) - progress guardian sweep 2: card pass 1 rounds 01-20, pickaxe feel pass 1, NPC pass 1 v794 preserved and merged
 
 - **Repo after guardian merge:** `origin/main` carries card pass 1 rounds 01-20 (`20cbf1a3`), pickaxe feel pass 1 (`c4d3bff2`, follow-up `e227f221`, merges `d632ff44`, `e778011`), Hollow Lanterns map round 13 (saved v144), map audit round 13, and NPC pass 1 v794 (`28ffe30f` via `bdc4f8aa`). All lane work `TEST ONLY`, 0 Studio Play frames; no save, no publish.
