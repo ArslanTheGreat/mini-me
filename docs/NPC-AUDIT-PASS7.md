@@ -25,4 +25,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round03.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - attentive stander breathing calms
+
+- **Fault / gap:** An idle person near a player stopped swaying and turned to face the player, but kept the same full shoulder breath. Fix: compute attentive before the breath wave and scale the breath by 0.45 near a player.
+- **Test:** `scripts/test/test_npc_pass7_round04.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

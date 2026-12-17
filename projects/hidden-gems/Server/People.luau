@@ -550,7 +550,8 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	end
 	entry.clock = (entry.clock or 0) + dt
 	blinkEyes(entry)
-	local breath = math.sin((entry.clock or 0) * 1.6 + (entry.phase or 0)) * (entry.breathScale or 1)
+	local attentive = nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4
+	local breath = math.sin((entry.clock or 0) * 1.6 + (entry.phase or 0)) * (entry.breathScale or 1) * (if attentive then 0.45 else 1)
 	if rig.leftShoulder then
 		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(0, 0, math.rad(2.0) * breath)
 	end
@@ -558,7 +559,6 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, math.rad(-2.0) * breath)
 	end
 	local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0)) * (entry.swayScale or 1)
-	local attentive = nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4
 	if attentive then
 		sway = 0
 	end

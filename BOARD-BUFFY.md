@@ -1,5 +1,12 @@
 ### [2026-12-17 17:09] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 04: attentive stander breathing calms (TEST ONLY)**
+
+An idle person near a player stopped swaying and turned to face the player, but kept the same full shoulder breath. Fix: compute attentive before the breath wave and scale the breath by 0.45 near a player.
+test_npc_pass7_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:09] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 03: hair colour alone keeps area mouth accent (TEST ONLY)**
 
 When a person had hair colour but no accent, faceOn used the hair colour for the mouth as well, so a forge brow and mouth shared one dark tone. Fix: when accent is absent but hair is valid, the mouth takes AREA_ACCENT while the brow keeps the hair colour.
