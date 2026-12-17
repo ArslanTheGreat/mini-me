@@ -1,0 +1,161 @@
+# Pickaxe feel research (v794 baseline, 17 Dec 2026)
+
+Owner: pickaxe lane (Buffy). Read on 17 Dec 2026 for pickaxe feel pass 1 on the restored
+v794 baseline (repo commit `cdca180f`, docs `7ee64fc4`). This note records public sources
+and the numbers used by pass 1. Closed-source games (The Forge, Mining Simulator, Treasure
+Quest) publish no VFX timings; their public pages confirm the mining loop and controls only,
+so every number below comes from Roblox docs, DevForum threads and open Roblox VFX/game-feel
+guides, not from those titles.
+
+## Master's ask
+
+- The pickaxe rests on the shoulder when idle, walking, running or just moving around. It
+  comes off the shoulder when hitting something.
+- More animation on hit: sparks, impact frames, and a visible slash that lingers about a
+  second.
+- Keep the locked pickaxe rules: R6 only, joint `C0` only, never `Right Shoulder.Transform`,
+  no R15, one hit per click, three-swing pattern (down, left diagonal, right diagonal), bare
+  hand does nothing, contact frame 7 at 30 fps (`7/30 = 0.2333 s`), 20 frames (0.667 s).
+
+## 1. Swing timing and hit feel
+
+- A Roblox game-feel knowledge base gives the 60 fps frame budget: anticipation 60-100 ms
+  (light) to 250-400 ms (heavy); hitstop 2-3 frames (35-50 ms light), 4-5 frames (70-85 ms
+  medium), 6-8 frames (100-130 ms heavy); flash 50/80/120 ms; popup life 0.5/0.7/1.0 s. It
+  also gives the structure: wind-up 80-200 ms, impact frame with hitstop + white flash +
+  shake + particle burst, follow-through 300-800 ms.
+  <https://github.com/AntB08/Roblox/blob/claude/roblox-knowledge-base/knowledge/05-game-feel-vfx-audio-animation.md>
+- A second Roblox game-feel reference gives hitstop tiers: light 0.04-0.06 s, heavy/crit
+  0.08-0.12 s, parry 0.12-0.16 s, and warns that hitstop outside 60-150 ms reads as lag.
+  It says to fire one impact per landed hit, not per body part.
+  <https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-code/references/snippets/FeelConfig.luau>
+  <https://raw.githubusercontent.com/ishsharm0/roblox-gamesmith/main/references/game-feel.md>
+- Roblox has no global time scale. The community hitstop pattern is `AnimationTrack:AdjustSpeed`
+  on the attacker and victim, saving each track speed once and capping chained freezes at
+  0.2 s. Hitstop is presentational; server damage is never delayed.
+  <https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-code/references/snippets/Juice.client.luau>
+  <http://roclicks.gg/resources/animation/hit-feel>
+- For our 20-frame, 30 fps swing the contact is frame 7 at 0.2333 s and the follow-through
+  starts at frame 12 at 0.4000 s (`PickaxeClip`). A full 0.06-0.12 s hitstop would eat most
+  of the follow-through, so pass 1 keeps the locked 20-frame clip untouched and uses a
+  short impact frame (about 0.06 s) plus a spark burst and a slash; no freeze of the swing.
+
+## 2. Impact frames and screen flash
+
+- Community values for impact frames: a black frame (ColorCorrection Contrast 2-3,
+  Saturation -1) and a white frame (Brightness 1, Saturation -1), 1-3 frames long, about
+  0.15 s apart; "use them on big moments only - on every hit they become noise".
+  <http://roclicks.gg/resources/animation/hit-feel>
+- A concrete module signature: `ScreenFlash.impactFrame(0.05)` and a short color/brightness
+  impact (`duration = 0.18, contrast = 0.2, bloom = 1.2, blur = 6`) gated to critical hits.
+  Flash lifetime is 0.03-0.15 s; accessibility cap 3 flashes per second (WCAG 2.3.1).
+  <https://raw.githubusercontent.com/Willikk/Roblox/main/skills/roblox-mesh-vfx/src/shared/VFX/Effects/ImpactBurst.luau>
+  <https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-code/references/snippets/FeelConfig.luau>
+- Pass 1 maps this to a brief warm impact flash on the local screen at hit (a full-screen
+  frame plus a short `ColorCorrectionEffect` boost), 0.06 s long, restored to the original
+  values, capped to 3 per second, and gated by `PickaxeJuice.CONFIG.impactFrames`.
+
+## 3. Camera shake
+
+- Trauma model (Squirrel Eiserloh, GDC 2016, "Juicing Your Cameras With Math"): trauma in
+  0..1, linear decay about 1/s, shake = trauma^2 or ^3, smooth `math.noise` offsets, not
+  per-frame `math.random`. Typical values: jab 0.08-0.12, heavy hit 0.25-0.35, ground slam
+  0.4-0.6.
+  <https://raw.githubusercontent.com/Willikk/Roblox/main/skills/roblox-mesh-vfx/references/hitstop_and_camera.md>
+- Mining feedback on Roblox asks for weaker shake than combat: "the camera shake is really
+  strong on mining... nerf it a bit, because it is a bit annoying to readjust the camera
+  angle". Existing Hidden Gems shake stays opt-in through `/shake` (`HG_CamShake`), so pass 1
+  does not add automatic camera shake.
+  <https://devforum.roblox.com/t/feedback-bug-test-for-caverns-before-release/4744773>
+
+## 4. Sparks and slash arcs (no uploaded assets)
+
+- Spark recipe guidance: about 20 sparks per hit is plenty; `Emit` 16, Lifetime 0.25-0.45 s,
+  Speed 25-40, Drag 6, `Orientation = VelocityParallel`, `LightEmission = 1`, `ZOffset` 1.
+  One-shot emitters: `Enabled = false`, `Rate = 0`, then `Emitter:Emit(n)`. Engine cap is
+  400 particles/s per emitter on desktop and 100/s on mobile.
+  <https://github.com/Willikk/Roblox/blob/main/skills/roblox-mesh-vfx/references/particles_beams_trails.md>
+  <https://create.roblox.com/docs/effects/particle-emitters>
+- Built-in textures exist (for example `rbxasset://textures/particles/fire_sparks_main.dds`
+  and `sparkles_main.dds`), but an engine engineer on the DevForum warns `rbxasset://` paths
+  are hard-coded in C++ with no promise to keep working; a 2020 thread shows a built-in
+  texture removed without warning. Pass 1 therefore uses pooled anchored Neon parts and no
+  texture path or upload.
+  <https://raw.githubusercontent.com/Frxctured/roblox-vfxmith/main/kit/TEXTURES.md>
+  <https://devforum.roblox.com/t/the-smoke-texture-i-was-using-is-gone/45917>
+  <https://create.roblox.com/docs/reference/engine/classes/Beam>
+- Slash arc with no mesh: sweep a Trail through an arc, or use a Beam whose `CurveSize0` and
+  `CurveSize1` bend the ribbon; `FaceCamera = true` keeps a ribbon readable from any angle.
+  Trail settings for a sword swing: Lifetime 0.15-0.3 s, taper 1 to 0, `MaxLength` capped,
+  `Clear()` after a teleport, Enabled only during the swing. Pass 1 avoids a Trail/Beam on
+  the tool (locked rule: no trail or aura on the pickaxe) and instead shows a temporary
+  pooled arc of anchored parts at the hit point, camera-facing, fading over 1.0 s.
+  <http://roclicks.gg/resources/vfx/beams-trails-projectiles>
+  <https://github.com/AntB08/Roblox/blob/claude/roblox-knowledge-base/knowledge/05-game-feel-vfx-audio-animation.md>
+- How long slash VFX usually lingers: flashes and impact frames 0.03-0.15 s; crescents and
+  slashes 0.15-0.4 s; explosion bodies 0.35-1.2 s; rings and debris 0.4-1.4 s. Master asked
+  for a visible slash that lingers about a second, so pass 1 sets the slash lifetime to
+  1.0 s (longer than the usual 0.15-0.4 s crescent) and fades it over that full second.
+  <http://roclicks.gg/resources/animation/hit-feel>
+- Mining-specific flipbook packs ("Ore Mining Hit" 0.9 s loop; "Pickaxe Mining Hit" 0.7 s
+  loop, 6 emitters, 21 frames at 30 fps) describe the layer stack as impact star + flash +
+  ring, hot sparks that bounce, rock chunks and a dust puff. Our existing chips and rare
+  banner stay; pass 1 adds hot sparks and the slash arc.
+  <https://particlefx.studio/effects/ore-mining-hit>
+  <https://particlefx.studio/effects/pickaxe-mining-hit>
+
+## 5. Shoulder carry pose and procedural R6
+
+- Public Roblox tutorials animate a tool by replacing the automatic `RightGrip` weld with a
+  `Motor6D` from the arm to the Handle. That is already what Hidden Gems does (`Pickaxe.grip`
+  builds `HGGrip` on `Right Arm` to `Handle`).
+  <https://devforum.roblox.com/t/how-to-animate-your-tool-using-motor6d-fully-customizeable-idle-unsheathing-multiple-attacks-inspect-animations-and-sound-effects/3026706>
+- Procedural R6 notes: the Animator writes `Transform`; PreSimulation runs after the Animator;
+  R15 shoulders can use `AnimationConstraint`, and code written for `Motor6D` skips them
+  without an error. Hidden Gems is R6 only and the locked rule is joint `C0` only, never
+  `Right Shoulder.Transform`. Pass 1 therefore moves only the existing tool grip joint
+  `HGGrip.C0` (a Motor6D on the R6 `Right Arm`) between the rest grip and a shoulder sling;
+  it never writes `Right Shoulder.Transform` and never adds parts or R15 joints.
+  <http://roclicks.gg/resources/animation/procedural-r6-animation>
+- Pickaxe animation critique threads ask for body weight in the swing (hips and torso) and a
+  cleaner return; the locked clip already has the waist twist on `RootJoint`, so pass 1
+  leaves the clip and shoulder keys untouched.
+  <https://devforum.roblox.com/t/made-pickaxe-swinging-animations/1844345>
+- Mining-game feedback threads ask for feedback on every hit (VFX and SFX): "There needs to
+  be feedback to the player when mining something, like vfx and sfx" and "the SFX... need
+  stronger impact and feedback". Pass 1 keeps the existing hit sound and number and adds
+  sparks, impact frame and slash.
+  <https://devforum.roblox.com/t/mining-system-feedback-and-suggestions/1758695>
+  <https://devforum.roblox.com/t/game-feedback-mining-quest-pt-2/4562310>
+
+## 6. Mobile performance budget
+
+- Particle rate at most 100/s per emitter on mobile; roughly 300-500 live particles on
+  screen; FX flashes `Shadows = false`; trails `MaxLength` set and disabled when not moving;
+  dynamic lights mostly non-shadowed.
+  <https://github.com/AntB08/Roblox/blob/claude/roblox-knowledge-base/knowledge/05-game-feel-vfx-audio-animation.md>
+- Pass 1 keeps one pooled effects folder (`HG_Juice`): existing flash/chips/numbers plus a
+  small spark pool (12 slim Neon parts), 2 slash arc slots (7 arc parts each) and one
+  full-screen impact frame with one `ColorCorrectionEffect`. No per-hit `Instance.new`; all
+  parts are anchored, CanCollide/CanQuery/CanTouch false, CastShadow false.
+
+## 7. Mapping to pass 1 numbers
+
+| Item | Value | Source |
+| --- | --- | --- |
+| Shoulder sling | Handle behind torso at (0.35, 0.75, 0.65), head up/back/right | new pose for this pass; mechanism from Motor6D tool tutorials |
+| Carry blend | 0.2 s smoothstep, capped at one third of the blend per frame | inside the 0.2333 s contact window |
+| Swing-off-shoulder gate | `HG_SwingFrameNow` or `HG_ComboPhase == "active"`, ended by `HG_SwingDone` | existing `PickaxeSwing` / `MineLifeClient` attributes |
+| Slash lifetime | 1.0 s fade, 7-part arc, 2 pooled slots | Master asked "about a second"; usual crescent 0.15-0.4 s |
+| Sparks | 12 pooled Neon parts, 0.38 s outward flight | spark recipe 16 / 0.25-0.45 s, scaled for mobile |
+| Impact frame | 0.06 s full-screen flash + ColorCorrection boost, max 3/s | flash 0.03-0.15 s, WCAG 3/s cap |
+| Camera shake | unchanged opt-in `/shake` only | mining feedback says keep shake subtle |
+| No uploads | pooled parts only, no `rbxasset://` texture, no Trail/Beam on tool | built-in texture warning; locked no trail/aura rule |
+
+## What was not verified
+
+- No closed-source Roblox mining title (including The Forge) publishes its VFX numbers.
+- The `rbxasset://` built-in texture paths are not used in pass 1 because their stability is
+  not guaranteed.
+- All pass 1 work is repo-side and `TEST ONLY`: 0 Studio Play frames. The feel of the carry
+  blend, slash, sparks and impact frame still needs real Studio Play frames on TahaLaptop.

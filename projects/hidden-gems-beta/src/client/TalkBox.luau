@@ -43,6 +43,7 @@ local shown = {}
 local hideAt = 0
 local savedWalk = nil
 local savedHumanoid = nil
+local remote = nil
 
 local function humanoid()
 	local character = player.Character
@@ -67,12 +68,19 @@ end
 
 local function stopWalk()
 	local hum = humanoid()
-	if hum and hum.WalkSpeed > 0 then
-		savedWalk = hum.WalkSpeed
-		savedHumanoid = hum
-		hum.WalkSpeed = 0
-		box:SetAttribute("TalkWalk", 0)
+	if not hum then
+		return
 	end
+	if not savedHumanoid then
+		savedHumanoid = hum
+		if type(hum.WalkSpeed) == "number" and hum.WalkSpeed == hum.WalkSpeed and hum.WalkSpeed > 0 and hum.WalkSpeed ~= math.huge then
+			savedWalk = hum.WalkSpeed
+		end
+	end
+	if hum.WalkSpeed ~= 0 then
+		hum.WalkSpeed = 0
+	end
+	box:SetAttribute("TalkWalk", 0)
 end
 
 local function giveWalkBack()
@@ -96,6 +104,12 @@ function TalkBox.hide()
 		catcher.Visible = false
 	end
 	hideAt = 0
+	-- Tell the server the box was closed by hand, so the next E press opens fresh lines.
+	if remote and type(remote.FireServer) == "function" then
+		pcall(function()
+			remote:FireServer("closed")
+		end)
+	end
 	giveWalkBack()
 	box:SetAttribute("TalkOpen", false)
 end
@@ -283,6 +297,12 @@ local function watch()
 		TalkBox.hide()
 		return
 	end
+	if hum and not savedHumanoid then
+		savedHumanoid = hum
+		if type(hum.WalkSpeed) == "number" and hum.WalkSpeed == hum.WalkSpeed and hum.WalkSpeed > 0 and hum.WalkSpeed ~= math.huge then
+			savedWalk = hum.WalkSpeed
+		end
+	end
 	if hum and hum.WalkSpeed ~= 0 then
 		hum.WalkSpeed = 0
 	end
@@ -295,7 +315,7 @@ local function watch()
 		or HudLayout.crosses(mine, bag)))
 end
 
-local remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
+remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
 if remote and remote:IsA("RemoteEvent") then
 	remote.OnClientEvent:Connect(TalkBox.say)
 end

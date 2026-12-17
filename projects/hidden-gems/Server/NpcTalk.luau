@@ -1,14 +1,14 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/NpcTalk
--- Pass 147: one voice for the people of Wellmouth, in short lines.
+-- NPC pass 1: one voice for the people of Wellmouth, in short lines.
 --
--- Every person is the standard R15 rig with a Humanoid (`People.luau` names them `Person_<role>` and
--- `Girl_<role>`). This module ADDS one prompt and one remote and nothing else: no part is moved, made or
--- deleted.
+-- Every person is a stock R6 model from People.luau (Person_<role>). The card-only Deep Well
+-- girls (Girl_ models in DeepWellGirls) are hidden card models and get no talk prompt. This
+-- module adds one generic Villager prompt per townsperson and one remote, and nothing else.
 --
--- The owner's rule: no wall of text. One press shows at most THREE short lines, each at most 46 letters.
--- A second press on the same person within 12 s sends an empty list, which is the "…" press that closes the
--- box. Nothing here shows a fifth page of lore.
+-- The prompt never shows the name. The name is revealed in TalkBox only after the player presses
+-- Talk. Manual close sends "closed" so the next press opens fresh lines. Each townsperson speaks
+-- their own TownFolk line (PersonLine attribute), with a short role line as fallback.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -20,8 +20,9 @@ NpcTalk.REACH = 10
 NpcTalk.MAX_LINES = 3
 NpcTalk.MAX_LINE = 46
 NpcTalk.SECOND_PRESS = 12
+NpcTalk.PROMPT = "Villager"
+NpcTalk.dressed = 0
 
--- One to three short lines a role. The first role word in the model name picks the lines.
 NpcTalk.LINES = {
 	smith = { "Iron wants a slow hand.", "Swing fast and you lose the edge." },
 	shopkeeper = { "Good ore buys good gear.", "Bring me a core and we will talk." },
@@ -36,50 +37,132 @@ NpcTalk.LINES = {
 
 NpcTalk.DEFAULT = { "Morning.", "Mind the seams on the way down." }
 
--- The lines for a person. Every line is cut at MAX_LINE and there are never more than MAX_LINES.
-function NpcTalk.linesFor(name: string): { string }
-	local lower = string.lower(name)
-	local chosen = NpcTalk.DEFAULT
-	for role, lines in pairs(NpcTalk.LINES) do
-		if string.find(lower, role, 1, true) then
-			chosen = lines
-			break
-		end
+local ROLE_ORDER = { "smith", "shopkeeper", "queue", "well_keeper", "sweeper", "sitter", "walker", "miner", "fighter" }
+
+local function trim(value: string): string
+	local one = string.gsub(value, "%s+", " ")
+	one = string.gsub(one, "^%s+", "")
+	one = string.gsub(one, "%s+$", "")
+	return one
+end
+
+local function clipLine(value: any): string
+	local line = trim(tostring(value or ""))
+	if #line > NpcTalk.MAX_LINE then
+		line = string.sub(line, 1, NpcTalk.MAX_LINE - 1) .. "."
+	end
+	return line
+end
+
+local function customLinesFor(model): { string }?
+	local raw = model:GetAttribute("PersonLine")
+	if type(raw) ~= "string" then
+		return nil
 	end
 	local out = {}
-	for index = 1, math.min(#chosen, NpcTalk.MAX_LINES) do
-		local line = tostring(chosen[index])
-		if #line > NpcTalk.MAX_LINE then
-			line = string.sub(line, 1, NpcTalk.MAX_LINE - 1) .. "."
+	for piece in string.gmatch(raw, "([^/]+)") do
+		local line = clipLine(piece)
+		if line ~= "" then
+			table.insert(out, line)
+			if #out >= NpcTalk.MAX_LINES then
+				break
+			end
 		end
-		out[index] = line
+	end
+	if #out == 0 then
+		return nil
 	end
 	return out
 end
 
--- The people: a model with a Humanoid that is not a player's character.
+-- The lines for a person. Own PersonLine text wins; otherwise the first role word picks lines.
+function NpcTalk.linesFor(name: string, model: any?): { string }
+	if model then
+		local custom = customLinesFor(model)
+		if custom then
+			return custom
+		end
+	end
+	local lower = string.lower(tostring(name or ""))
+	local chosen = NpcTalk.DEFAULT
+	for _, role in ipairs(ROLE_ORDER) do
+		if string.find(lower, role, 1, true) then
+			local lines = NpcTalk.LINES[role]
+			if lines then
+				chosen = lines
+				break
+			end
+		end
+	end
+	local out = {}
+	for index = 1, math.min(#chosen, NpcTalk.MAX_LINES) do
+		local line = clipLine(chosen[index])
+		if line ~= "" then
+			table.insert(out, line)
+		end
+	end
+	if #out == 0 then
+		return { "Morning." }
+	end
+	return out
+end
+
+-- The people: a model with a Humanoid that is not a player's character. Card-only girls are skipped.
 local function isPerson(model): boolean
 	if not model:IsA("Model") or not model:FindFirstChildOfClass("Humanoid") then
 		return false
 	end
+	if string.sub(model.Name, 1, 5) == "Girl_" then
+		return false
+	end
+	local parent = model.Parent
+	while parent do
+		if parent.Name == "DeepWellGirls" then
+			return false
+		end
+		parent = parent.Parent
+	end
 	return Players:GetPlayerFromCharacter(model) == nil
 end
 
--- Round 13: show the person's name, never the rig name (Person_shopkeeper, Girl_miner).
-local function displayNameFor(model)
+-- The real name to reveal in the talk box after the player presses Talk.
+local function nameFor(model): string
+	local attr = model:GetAttribute("PersonName")
+	if type(attr) == "string" then
+		local shown = trim(attr)
+		if shown ~= "" then
+			return shown
+		end
+	end
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	local shown = humanoid and humanoid.DisplayName
-	if type(shown) == "string" and shown ~= "" and shown ~= "Humanoid" then
-		return shown
+	local displayName = humanoid and humanoid.DisplayName or ""
+	if type(displayName) == "string" then
+		local shown = trim(displayName)
+		if shown ~= "" and shown ~= "Humanoid" and shown ~= model.Name then
+			return shown
+		end
 	end
 	local label = string.gsub(model.Name, "^Person_", "")
 	label = string.gsub(label, "^Girl_", "")
 	label = string.gsub(label, "_", " ")
+	label = trim(label)
+	if label == "" then
+		return NpcTalk.PROMPT
+	end
 	return label
 end
 
+local started = false
+
 function NpcTalk.start()
+	if started then
+		return NpcTalk.dressed or 0
+	end
 	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
+	if remote and not remote:IsA("RemoteEvent") then
+		remote:Destroy()
+		remote = nil
+	end
 	if not remote then
 		remote = Instance.new("RemoteEvent")
 		remote.Name = NpcTalk.REMOTE
@@ -87,58 +170,83 @@ function NpcTalk.start()
 	end
 
 	local last = {}
+	if Players.PlayerRemoving and Players.PlayerRemoving.Connect then
+		Players.PlayerRemoving:Connect(function(player)
+			last[player] = nil
+		end)
+	end
+	remote.OnServerEvent:Connect(function(player, action)
+		if action == "closed" then
+			last[player] = nil
+		end
+	end)
+
 	local dressed, prompts, closed = 0, 0, 0
 	for _, model in ipairs(workspace:GetDescendants()) do
 		if isPerson(model) then
+			model:SetAttribute("HG_TalkDressed", true)
 			local prompt = model:FindFirstChild("HG_TalkPrompt")
+			if prompt and not prompt:IsA("ProximityPrompt") then
+				prompt:Destroy()
+				prompt = nil
+			end
 			if not prompt then
 				prompt = Instance.new("ProximityPrompt")
 				prompt.Name = "HG_TalkPrompt"
-				prompt.ActionText = "Talk"
-				prompt.ObjectText = displayNameFor(model)
-				prompt.HoldDuration = 0
-				prompt.MaxActivationDistance = NpcTalk.REACH
-				prompt.RequiresLineOfSight = false
-				prompt.KeyboardKeyCode = Enum.KeyCode.E
 				prompt.Parent = model
 				prompts += 1
 			end
-			prompt.ObjectText = displayNameFor(model)
+			prompt.ActionText = "Talk"
+			prompt.ObjectText = NpcTalk.PROMPT
+			prompt.HoldDuration = 0
+			prompt.MaxActivationDistance = NpcTalk.REACH
+			prompt.RequiresLineOfSight = false
+			prompt.KeyboardKeyCode = Enum.KeyCode.E
+			prompt.Enabled = true
+
 			local said = model:FindFirstChild("HG_LastLine")
+			if said and not said:IsA("StringValue") then
+				said:Destroy()
+				said = nil
+			end
 			if not said then
 				said = Instance.new("StringValue")
 				said.Name = "HG_LastLine"
 				said.Value = ""
 				said.Parent = model
 			end
-			local lines = NpcTalk.linesFor(model.Name)
+
+			local lines = NpcTalk.linesFor(model.Name, model)
+			local displayName = nameFor(model)
 			prompt.Triggered:Connect(function(player)
-				if remote:IsA("RemoteEvent") then
-					-- the same person pressed again inside the window: the "…" press closes the box
-					local previous = last[player]
-					local now = os.clock()
-					if previous and previous.who == model.Name and now - previous.at < NpcTalk.SECOND_PRESS then
-						last[player] = nil
-						remote:FireClient(player, model.Name, {})
-						model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
-						closed += 1
-						return
-					end
-					last[player] = { who = model.Name, at = now }
-					said.Value = table.concat(lines, " / ")
-					model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
-					remote:FireClient(player, model.Name, lines)
+				if not remote:IsA("RemoteEvent") then
+					return
 				end
+				local previous = last[player]
+				local now = os.clock()
+				if previous and previous.who == model.Name and now - previous.at < NpcTalk.SECOND_PRESS then
+					last[player] = nil
+					remote:FireClient(player, displayName, {})
+					model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
+					closed += 1
+					workspace:SetAttribute("HG_TalkClosed", closed)
+					return
+				end
+				last[player] = { who = model.Name, at = now }
+				said.Value = table.concat(lines, " / ")
+				model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
+				remote:FireClient(player, displayName, lines)
 			end)
 			dressed += 1
 		end
 	end
 	workspace:SetAttribute("HG_TalkPrompts", prompts)
 	workspace:SetAttribute("HG_TalkClosed", closed)
+	NpcTalk.dressed = dressed
+	started = true
 	print(string.format("[NpcTalk] %d people have a Talk prompt, %d prompts made, %d lines at most",
 		dressed, prompts, NpcTalk.MAX_LINES))
 	return dressed
 end
 
 return NpcTalk
-
