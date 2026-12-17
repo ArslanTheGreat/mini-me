@@ -25,6 +25,7 @@ PickaxeCarry.DROP_BLEND = 0.10
 PickaxeCarry.RETURN_HOLD_SECONDS = 0.04
 PickaxeCarry.RETURN_HOLD_STAGE = { 0.04, 0.03, 0.055 }
 PickaxeCarry.RETURN_BLEND_STAGE = { 1.0, 0.92, 1.12 }
+PickaxeCarry.WEIGHT_SNAP = 0.12
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
@@ -968,6 +969,13 @@ function PickaxeCarry.step(dt)
 		end
 		local soften = math.clamp(blend / (returnBlend * stageReturn), 0.5, 1)
 		st.weight = math.max(0, st.weight - rate * (1 - soften) * rhythmReturn)
+	end
+	local weightSnap = tonumber(PickaxeCarry.WEIGHT_SNAP) or 0.12
+	if not isFiniteNumber(weightSnap) or weightSnap < 0 then
+		weightSnap = 0.12
+	end
+	if target == 1 and st.weight > 1 - weightSnap then
+		st.weight = 1
 	end
 	local weight = st.weight
 	local eased = PickaxeCarry.easeWeight(weight)
