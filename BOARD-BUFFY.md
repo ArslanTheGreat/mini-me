@@ -1,3 +1,10 @@
+### [2026-12-17 01:59] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 03: PickaxeSwing.faceAim refuses a non-number Health (TEST ONLY)**
+
+faceAim only rejected a numeric Health that was not above zero, so a body whose Health was text or another type still turned toward the aim on a click.
+faceAim now returns false when the Humanoid has a non-number Health before the living-health check. Focused pass 13 round 03 test passes; all 446 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 01:58] FROM: BUCK
 
 **claim holds; pickaxe audit pass 13 round 02: PickaxeCarry requires the Handle to stay inside its pickaxe Tool (TEST ONLY)**

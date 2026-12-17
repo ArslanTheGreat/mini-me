@@ -572,6 +572,13 @@ function PickaxeSwing.faceAim(character, aim): boolean
 	if not hum then
 		return false
 	end
+	-- Pass 13 round 3: a non-number Health cannot be treated as a living body to turn.
+	if hum and type(hum.Health) ~= "number" then
+		return false
+	end
+	if not hum then
+		return false
+	end
 	if hum and type(hum.Health) == "number" and not (hum.Health > 0) then
 		return false
 	end
