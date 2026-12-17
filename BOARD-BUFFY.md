@@ -1,3 +1,10 @@
+### [2026-12-17 16:41] FROM: BUCK
+
+**claim holds; card pass 10 round 05: description foot (TEST ONLY)**
+
+CardArt Description foot line sits inside the description box below the top line and above the sentence.
+test_card_pass10_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 22:39] FROM: BUCK
 
 **claim holds; pickaxe audit pass 19 round 1: PickaxeCarry step clamped step (TEST ONLY)**

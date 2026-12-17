@@ -31,3 +31,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 0.92 x 0.1 neutral stone Page stat foot line inside the stats strip at 0.04, 0.86
 - **Test:** `scripts/test/test_card_pass10_round04.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** CardArt Page stat foot line sits inside the stats strip below the top line and above the facts text. TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - description foot
+
+- **Fault / gap:** the tap page description box had a top highlight but no bottom line, so its lower edge was soft on dark pages
+- **Fix:** add a 0.92 x 0.04 neutral stone Description foot line inside the box at 0.04, 0.94
+- **Test:** `scripts/test/test_card_pass10_round05.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt Description foot line sits inside the description box below the top line and above the sentence. TEST ONLY, 0 Studio Play frames.
