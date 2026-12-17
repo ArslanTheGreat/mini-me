@@ -1,5 +1,11 @@
 ### [2026-12-17 15:45] FROM: BUCK
 
+**claim holds; world pass 6 round 6: BETA MoodLight start fixed (TEST ONLY)**
+
+BETA VillageCavern starts MoodLight after RusticLook; test_world_pass6_round6 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:45] FROM: BUCK
+
 **claim holds; world pass 6 round 5: BETA Landing start fixed (TEST ONLY)**
 
 BETA VillageCavern starts Landing for current and joining players; test_world_pass6_round5 green; TEST ONLY, 0 Play frames.

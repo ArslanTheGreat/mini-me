@@ -1510,6 +1510,13 @@ function Cavern.start()
 			print("[Light] reapplied after the look pass, the rig owns the baseline")
 		end
 	end)
+	-- pass 17: the mood pass. Caps every map light and tones every white surface; gems, shards and
+	-- effects keep their glow. Runs after the look pass so it sees the finished town.
+	task.wait()
+	pcall(function()
+		local MoodLight = require(script.Parent:WaitForChild("MoodLight"))
+		MoodLight.start()
+	end)
 	-- The lamp rule runs once the whole mine stands, then again after the passes that walk it later.
 	local lamps, extras = Cavern.lightSeams(holder)
 	local buried = Cavern.clearBuriedLanterns()

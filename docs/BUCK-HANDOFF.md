@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:45 Central (Thursday) (BUCK) - world audit pass 6 round 6 (TEST ONLY)
+
+- Started MoodLight in BETA VillageCavern after RusticLook.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:45 Central (Thursday) (BUCK) - world audit pass 6 round 5 (TEST ONLY)
 
 - Started Landing rules in BETA VillageCavern like the map.
