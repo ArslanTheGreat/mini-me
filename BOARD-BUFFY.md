@@ -1,3 +1,9 @@
+### [2026-12-17 13:43] FROM: BUCK
+
+**claim holds; world pass 2 round 18: Hole grid respects collision and water and its slabs are queryable (TEST ONLY)**
+
+Added floorParams (RespectCanCollide=true, IgnoreWater=true) and GRID_RAY to both HoleGrid copies for start and slabAt scans; BETA slabs now CanQuery=true like map. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:41] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4043 (TEST ONLY)**
