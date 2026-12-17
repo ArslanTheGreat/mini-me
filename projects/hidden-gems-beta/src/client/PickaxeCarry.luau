@@ -28,6 +28,8 @@ PickaxeCarry.RETURN_BLEND_STAGE = { 1.0, 0.92, 1.12 }
 PickaxeCarry.WEIGHT_SNAP = 0.12
 PickaxeCarry.STAGE_LEAN = { 0, -0.012, 0.012 }
 PickaxeCarry.LEAN_BLEND = 0.09
+PickaxeCarry.STAGE_LIFT = { 0, -0.006, 0.010 }
+PickaxeCarry.SWING_LIFT_BLEND = 0.08
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
@@ -141,6 +143,7 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryLandBoost", nil)
 			character:SetAttribute("HG_PickCarryBackStart", nil)
 			character:SetAttribute("HG_PickCarryLean", nil)
+			character:SetAttribute("HG_PickCarrySwingLift", nil)
 
 		end)
 	end
@@ -313,6 +316,18 @@ function PickaxeCarry.swingLeanFor(stage): number
 		value = 0
 	end
 	return math.clamp(value, -0.03, 0.03)
+end
+
+function PickaxeCarry.swingLiftFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.STAGE_LIFT[n]
+	if not isFiniteNumber(value) then
+		value = 0
+	end
+	return math.clamp(value, -0.02, 0.02)
 end
 
 function PickaxeCarry.easeWeight(weight): number
@@ -819,7 +834,9 @@ local function feelPose(st, clock, weight)
 	dip = dip + shift * shiftDip * carryWeight
 	local swingDrop = if isFiniteNumber(st.drop) then math.clamp(st.drop, 0, 0.05) else 0
 	lift = lift - swingDrop * carryWeight
-	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart, lean = swingLean }
+	local swingLift = if isFiniteNumber(st.swingLift) then math.clamp(st.swingLift, -0.02, 0.02) else 0
+	lift = lift + swingLift * carryWeight
+	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart, lean = swingLean, swingLift = swingLift }
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
@@ -953,6 +970,12 @@ function PickaxeCarry.step(dt)
 		leanBlend = 0.09
 	end
 	st.swingLean = smoothValue(st.swingLean, leanTarget, stepClamped, leanBlend)
+	local liftTarget = if target == 0 then PickaxeCarry.swingLiftFor(rawStage) else 0
+	local liftBlend = tonumber(PickaxeCarry.SWING_LIFT_BLEND) or 0.08
+	if not isFiniteNumber(liftBlend) or liftBlend <= 0 then
+		liftBlend = 0.08
+	end
+	st.swingLift = smoothValue(st.swingLift, liftTarget, stepClamped, liftBlend)
 	local doneFlag = character:GetAttribute("HG_SwingDone") == true
 	if target == 1 and doneFlag then
 		if type(st.returnHold) ~= "number" or st.returnHold ~= st.returnHold or math.abs(st.returnHold) == math.huge then
@@ -1035,6 +1058,7 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryLandBoost", math.floor((feel and feel.landBoost or 1) * 100) / 100)
 	character:SetAttribute("HG_PickCarryBackStart", math.floor((feel and feel.backStart or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryLean", math.floor((feel and feel.lean or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarrySwingLift", math.floor((feel and feel.swingLift or 0) * 100) / 100)
 	local stageShown = tonumber(rawStage) or 1
 	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
 		stageShown = 1
@@ -1149,6 +1173,7 @@ function PickaxeCarry.attach(tool, character)
 		backStart = 0,
 		lastBack = nil,
 		swingLean = 0,
+		swingLift = 0,
 		lastWalkTarget = nil,
 		lastRunTarget = nil,
 		returnHold = 0,
