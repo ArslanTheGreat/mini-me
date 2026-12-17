@@ -121,4 +121,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round19.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - reused quest prompts are wired once
+
+- **Fault / gap:** attach() returned an existing QuestPrompt without connecting Triggered, so a reused quest prompt did nothing. Fix: a wired table connects Triggered once for reused prompts and marks fresh prompts wired.
+- **Test:** `scripts/test/test_npc_pass4_round20.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -104,6 +104,7 @@ local BENCH_SPOT = Vector3.new(4148, 5.4, 764)
 
 local state = {}   -- player -> one record of counts and step
 local prompts = {} -- every quest giver's prompt
+local wired = {} -- prompts wired once
 local builtGivers = false
 
 local function now()
@@ -876,6 +877,12 @@ local function attach(inst: Instance?, label: string)
 		prompt.MaxActivationDistance = 20
 		prompt.KeyboardKeyCode = Enum.KeyCode.G
 		prompt.Enabled = false
+		if not wired[prompt] then
+			wired[prompt] = true
+			prompt.Triggered:Connect(function(player)
+				Guidance.accept(player)
+			end)
+		end
 		table.insert(prompts, prompt)
 		return prompt
 	end
@@ -889,6 +896,7 @@ local function attach(inst: Instance?, label: string)
 	prompt.KeyboardKeyCode = Enum.KeyCode.G
 	prompt.Enabled = false
 	prompt.Parent = inst
+	wired[prompt] = true
 	prompt.Triggered:Connect(function(player)
 		Guidance.accept(player)
 	end)

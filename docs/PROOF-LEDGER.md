@@ -1379,6 +1379,8 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 
 | npc pass 4 v794 | 18 | Fault: TalkBox passed any speaker name into short(), so a table name showed a table address. Fix: only short() a string name, otherwise use the Villager fallback. | pending | TEST ONLY |
 | npc pass 4 v794 | 19 | Fault: attach() reused an existing QuestPrompt without setting MaxActivationDistance, while a fresh prompt got 20 beta or 9 map. Fix: the reuse branch sets the same distance. | pending | TEST ONLY |
+
+| npc pass 4 v794 | 20 | Fault: attach() returned an existing QuestPrompt without connecting Triggered, so a reused quest prompt did nothing. Fix: a wired table connects Triggered once for reused prompts and marks fresh prompts wired. | pending | TEST ONLY |
 | card pass 3 | 1 | Fault/gap: billboard redraw signature covered met/bond only. Fix: include name, rarity, zoneName and artId in refreshCardArt signature; one draw path kept. No Boofy read-only file touched. | 02a2a29e | TEST ONLY |
 | card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | e7ffc7ba | TEST ONLY |
 | card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | 6bc92853 | TEST ONLY |
