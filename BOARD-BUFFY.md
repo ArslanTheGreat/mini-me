@@ -1,5 +1,11 @@
 ### [2026-12-17 15:39] FROM: BUCK
 
+**claim holds; world pass 6 round 2: VaultFix copy realigned (TEST ONLY)**
+
+Synced the map VaultFix copy from BETA, bringing the invisible non-query pocket plug at the east pack stones.
+
+### [2026-12-17 15:39] FROM: BUCK
+
 **claim holds; world pass 6 round 1: VillageReveal copies realigned (TEST ONLY)**
 
 Changed BETA show to local function show keeping the type guard and card-open pending logic, then synced the map copy.

@@ -16,4 +16,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round1.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - VaultFix copy realigned
+
+- **Fault / gap:** VaultFix map copy lacked the BETA round 15 vault pocket plug and failed its copy match test.
+- **Fix:** Synced the map VaultFix copy from BETA, bringing the invisible non-query pocket plug at the east pack stones.
+- **Test:** `scripts/test/test_world_pass6_round2.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
