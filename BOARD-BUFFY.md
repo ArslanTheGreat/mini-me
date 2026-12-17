@@ -1,8 +1,47 @@
 ### [2026-12-17 14:13] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4131 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4131; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:13] FROM: BUCK
+
 **claim holds; world pass 3 round 14: Map Ride hover gem light lowered below glare (TEST ONLY)**
 
 Lowered map-only Ride.luau hover RideLight Brightness from 1.4 to 1.15, keeping Range 8, warm colour and reli-bike light 1.1. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; NPC pass 3 v794 round 10: TownFolk fallback ring can clear 10 studs (TEST ONLY)**
+
+The TownFolk fallback ring stopped at offsets of 5, so it could never find a spot farFromOccupied with MIN_SPOT 10 when the main point was crowded. Fix: ring adds 10-stud offsets on both axes.
+test_npc_pass3_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:13] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 09: walk loops reject zero-length segments (TEST ONLY)**
+
+People.walkLoop checked only the first two waypoints, so a repeated middle or wrap waypoint could create a zero-length segment. Fix: every adjacent pair including the wrap is checked and refused with a warning.
+test_npc_pass3_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:13] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 08: waypoint arrival radius stops corner cutting (TEST ONLY)**
+
+Walkers advanced to a new waypoint at under 4 studs, cutting corners too early. Fix: WAYPOINT_RADIUS = 2.5 is used for waypoint arrival.
+test_npc_pass3_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:13] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 07: walk stride grows with speed (TEST ONLY)**
+
+Walk swing amplitude was fixed at 0.62, so slow and fast walkers looked identical. Fix: moving amplitude is math.clamp(0.42 + speed * 0.045, 0.42, 0.75) from the root velocity.
+test_npc_pass3_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 06: walkers pause only for players on their level (TEST ONLY)**
+
+Walker pauses used only the 3D distance under 4, so a player on a roof or balcony could freeze a street walker below. Fix: pause requires flat distance under 4 and vertical difference at most 3.5, keeping nearby same-level players working.
+test_npc_pass3_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:12] FROM: BUCK
 
