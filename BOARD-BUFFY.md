@@ -1,3 +1,10 @@
+### [2026-12-17 12:49] FROM: BUCK
+
+**claim holds; NPC pass 1 v794 merged with origin/main (card pass 1 rounds 1-19): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
+
+Merges 19dec018 and d26bc5bd kept card pass 1 rounds 1-19, map round 13 and NPC pass 1 both sides; NPC fix 28ffe30f, close-out 56edbce4, 20 ledger rows TEST ONLY, proof docs/NPC-AUDIT-PASS1.md, mirror 3867 tests.
+Focused NPC 20 OK; merged full suite 3867 tests with 5 outside-lane card test failures unchanged from origin/main, skipped 1783; 0 Play frames, no save, no publish, SAVE-LOCK.md read only.
+
 ### [2026-12-17 12:44] FROM: BUCK
 
 **claim holds; NPC pass 1 v794 merged with origin/main: 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
