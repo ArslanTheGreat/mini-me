@@ -74,4 +74,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round10.py` failed first, then passed; test_card_pass4_round11, test_card_pass5_round13 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - reveal blank name fallback
+
+- **Fault / gap:** a girl with a missing or space-only name opened the reveal with an empty title line over the card.
+- **Fix:** added a `string.find(revealName, "%S")` check after the pinned upper-case line; if the name has no visible character, `cinemaName.Text` falls back to the upper-cased girl id.
+- **Test:** `scripts/test/test_card_pass6_round11.py` failed first, then passed; test_card_pass5_round13, test_card_pass3_round09 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

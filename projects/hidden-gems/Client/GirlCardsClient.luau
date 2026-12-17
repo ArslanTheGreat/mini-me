@@ -628,6 +628,9 @@ playReveal = function(girlId)
 	local revealName = type(girl.name) == "string" and girl.name or ""
 	revealName = string.gsub(revealName, "%c+", " ")
 	cinemaName.Text = string.upper(revealName)
+	if not string.find(revealName, "%S") then
+		cinemaName.Text = string.upper(tostring(girl.id))
+	end
 	cinema.Visible = true
 	cinema.BackgroundTransparency = 0.85
 	cinemaCard.Size = UDim2.new(0, CINEMA_START_W, 0, CINEMA_START_W * CardArt.H / CardArt.W)
