@@ -620,7 +620,8 @@ local function popFlash(at, rank)
 	slot.tween = TweenService:Create(flash, TweenInfo.new(0.5), { Transparency = 1, Size = Vector3.new(7, 7, 7) })
 	slot.tween:Play()
 	task.delay(0.6, function()
-		if slot.token == token then
+		-- Pass 9 round 10: a destroyed pooled flash must not be written by the late hide.
+		if slot.token == token and flash and flash.Parent then
 			flash.Transparency = 1
 			flash.CFrame = CORE_PARK
 		end
