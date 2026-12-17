@@ -613,7 +613,7 @@ local function buildMouth(parent: Instance, ledgeY: number, floorY: number)
 	local crest = part(mouth, "Crest", Vector3.new(8.6, 2.4, 0.6), CFrame.new(x, base + 13.4, z - 1.5), Color3.fromRGB(185, 148, 84), Enum.Material.Glass)
 	local crestLight = Instance.new("PointLight")
 	crestLight.Range = 28
-	crestLight.Brightness = 1.2
+	crestLight.Brightness = 1.15
 	crestLight.Color = Color3.fromRGB(185, 148, 90)
 	crestLight.Shadows = false
 	crestLight.Parent = crest

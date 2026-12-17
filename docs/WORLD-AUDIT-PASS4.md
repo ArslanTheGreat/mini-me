@@ -142,4 +142,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round19.py` failed first (2 tests, 2 failures (one test pin typo)), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - VillageCavern crest light lowered to 1.15 in both copies
+
+- **Fault / gap:** Both `VillageCavern.luau` copies built the mouth Crest PointLight at Brightness 1.2 with Range 28, leaving a wide warm glow around the cavern entrance.
+- **Fix:** Lowered `crestLight.Brightness` from 1.2 to 1.15 in BETA and map copies; kept Range 28, colour 185/148/90, shadows off, crest mesh/parent and pinned tier glowBrightness values unchanged.
+- **Test:** `scripts/test/test_world_pass4_round20.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

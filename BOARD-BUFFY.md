@@ -1,3 +1,9 @@
+### [2026-12-17 15:01] FROM: BUCK
+
+**claim holds; world pass 4 round 20: VillageCavern crest light lowered to 1.15 (TEST ONLY)**
+
+Both VillageCavern copies lower crestLight Brightness 1.2 to 1.15, Range 28, colour and shadows kept; pinned glow tiers untouched. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:00] FROM: BUCK
 
 **claim holds; world pass 4 round 19: DeepWell sign light lowered to 1.15 (TEST ONLY)**

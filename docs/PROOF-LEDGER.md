@@ -1372,4 +1372,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 4 | 16 | Fault: BETA Guidance accepted infinite BETA_Pick. Fix: inner finite pick guard before bought/accept, matching map. | c36c00c8 | TEST ONLY |
 | world pass 4 | 17 | Fault: RusticLook brazier ran Brightness/flicker 1.25. Fix: lowered both to 1.15 in BETA/map, Range 22 kept. | 221e708d | TEST ONLY |
 | world pass 4 | 18 | Fault: RusticLook hanging lantern ran Brightness/flicker 1.2. Fix: lowered both to 1.15 in BETA/map, Range 12 kept. | 0195281e | TEST ONLY |
-| world pass 4 | 19 | Fault: DeepWell sign SurfaceLight ran Brightness 1.2. Fix: lowered signLight to 1.15 in BETA/map, Range 18/colour kept; face light pinned 1.25 untouched. | pending | TEST ONLY |
+| world pass 4 | 19 | Fault: DeepWell sign SurfaceLight ran Brightness 1.2. Fix: lowered signLight to 1.15 in BETA/map, Range 18/colour kept; face light pinned 1.25 untouched. | e5792e87 | TEST ONLY |
+| world pass 4 | 20 | Fault: VillageCavern crest PointLight ran Brightness 1.2. Fix: lowered crestLight to 1.15 in BETA/map, Range 28/colour kept; pinned glow tiers untouched. | pending | TEST ONLY |
