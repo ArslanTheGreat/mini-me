@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:59 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 16: sparks leave in a staggered burst (TEST ONLY)
+
+- **Round 16:** all twelve sparks started on the same frame, so the burst read as one flat star instead of a fan that follows the slash. adds sparkStagger 0.012; sparks launch through a token-guarded launch function delayed by index so the burst rolls out from the first spark to the last. Focused test `scripts/test/test_pickaxe_feel_pass3_round16.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)
 
 - **Round 15:** slash and sparks each used one fixed warm white, so the hit colour did not follow the stage palette. adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING hot rows; slash and sparks use Juice.hitHot(stage) as their hot colour. Focused test `scripts/test/test_pickaxe_feel_pass3_round15.py` failed first then passed.

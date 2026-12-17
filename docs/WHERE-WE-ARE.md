@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:59 Central (Thursday) - pickaxe feel pass 3 round 16 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 16 (TEST ONLY): sparks leave in a staggered burst; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:58 Central (Thursday) - pickaxe feel pass 3 round 15 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 15 (TEST ONLY): shared hit palette tints slash and sparks; focused test OK; 0 Studio Play frames.

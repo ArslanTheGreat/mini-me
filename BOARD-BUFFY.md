@@ -1,3 +1,9 @@
+### [2026-12-17 13:59] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 16: sparks leave in a staggered burst (TEST ONLY)**
+
+adds sparkStagger 0.012; sparks launch through a token-guarded launch function delayed by index so the burst rolls out from the first spark to the last. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:58] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)**
