@@ -1,3 +1,9 @@
+### [2026-12-17 14:19] FROM: BUCK
+
+**claim holds; world pass 3 round 20: TravelDoorsClient screen width rejects non-finite viewport values (TEST ONLY)**
+
+Added missing-camera and finite ViewportSize.X guard in BETA and map TravelDoorsClient screenWidth with 320 fallback, keeping prompt clamp and camera rebinding. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:18] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4155 (TEST ONLY)**

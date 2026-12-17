@@ -1400,6 +1400,7 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 
 | npc pass 3 v794 | 19 | Fault: People.walkLoop left default CanCollide on body parts, so walkers could block narrow paths. Fix: walkLoop sets CanCollide false on every BasePart before it starts moving. | pending | TEST ONLY |
 | npc pass 3 v794 | 20 | Fault: TalkBox.say passed every line entry to short(), so a table or boolean entry could show as table: 0x... or text. Fix: only string entries are shortened and shown; all-non-string input hides the box. | pending | TEST ONLY |
-| world pass 3 | 19 | Fault: TalkBox viewport used raw size.X/size.Y, so non-finite values broke layout. Fix: finiteNumber guards with 1280/720 fallbacks in BETA and map. | pending | TEST ONLY |
+| world pass 3 | 19 | Fault: TalkBox viewport used raw size.X/size.Y, so non-finite values broke layout. Fix: finiteNumber guards with 1280/720 fallbacks in BETA and map. | 28dd862a | TEST ONLY |
 
 | card pass 5 | 2 | Fault/gap: unknown rarity showed raw word next to Rough C badge. Fix: after pinned word = string.upper(rarityKey), set word = "ROUGH" when RANK[rarityKey] is nil; pinned key and rank fallback kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| world pass 3 | 20 | Fault: TravelDoorsClient screenWidth returned raw ViewportSize.X, so non-finite values broke prompt width. Fix: inline finite guard with 320 fallback in BETA and map. | pending | TEST ONLY |

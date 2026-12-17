@@ -148,4 +148,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round19.py` failed first (2 tests, 1 error), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - TravelDoorsClient screen width rejects non-finite viewport values
+
+- **Fault / gap:** `client/TravelDoorsClient.luau` returned raw `camera.ViewportSize.X` from `screenWidth()`, so a NaN or infinite viewport width reached `panelWidth()` and could collapse or overrun the custom travel prompt button and refusal line. Both BETA and map copies had the raw read.
+- **Fix:** Split `screenWidth()` in both BETA and map TravelDoorsClient copies into a missing-camera 320 return, an explicit `local screen = camera.ViewportSize.X` read with a non-number/NaN/+/-huge guard returning 320, then `return screen`; kept the 320 fallback text, 340/160 clamp, 24 px inset and camera ViewportSize rebinding unchanged.
+- **Test:** `scripts/test/test_world_pass2_round20.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
