@@ -1170,6 +1170,11 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if aim.X == math.huge or aim.X == -math.huge or aim.Y == math.huge or aim.Y == -math.huge or aim.Z == math.huge or aim.Z == -math.huge then
 		aim = Vector3.new(0, 0, -1)
 	end
+	-- Pass 17 round 14: huge finite aim components can overflow Magnitude to infinity; fall back before Unit.
+	local aimMag = aim.Magnitude
+	if not (aimMag >= 0.1) or aimMag == math.huge or aimMag ~= aimMag then
+		aim = Vector3.new(0, 0, -1)
+	end
 	aim = aim.Unit
 	local oreNode, oreFace = oreNodeNear(player, aim)
 	if oreNode then
