@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:35 Central (Thursday) (BUCK) - world audit pass 2 round 13 (TEST ONLY)
+
+- **Round 13:** SeamRush buildBeacon light lowered to Range 40 / Brightness 1.15 and cap to muted Glass in BETA and map copies (`server/SeamRush.luau`); test_world_pass2_round13 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:34 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4006 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

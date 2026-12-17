@@ -1,3 +1,9 @@
+### [2026-12-17 13:35] FROM: BUCK
+
+**claim holds; world pass 2 round 13: Seam Rush beacon light and cap toned below glare (TEST ONLY)**
+
+Reduced SeamRush buildBeacon light to Range 40 and Brightness 1.15 and changed Rush cap to muted 224,204,164 Glass in BETA and map copies. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:34] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4006 (TEST ONLY)**
