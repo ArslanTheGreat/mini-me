@@ -30,4 +30,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round3.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - DayCycle copy realigned
+
+- **Fault / gap:** DayCycle map copy used brighter noon rows and did not match BETA daylight tables.
+- **Fix:** Synced the map DayCycle copy from BETA with dimmer noon row b 1.12 exposure 0.00.
+- **Test:** `scripts/test/test_world_pass6_round4.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
