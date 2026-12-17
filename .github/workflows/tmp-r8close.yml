@@ -1,5 +1,7 @@
 name: tmp-r8close
 on: push
+permissions:
+  contents: write
 jobs:
   close:
     runs-on: ubuntu-latest
