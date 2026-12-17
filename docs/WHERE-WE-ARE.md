@@ -18,6 +18,15 @@
 - Added BETA Landing start for current and joining players; focused test green.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
+## Update 2026-12-17 15:43 Central (Thursday) - card pass 9 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 9 rounds closed on the repo side: billboard `Back shadow edge`, card base/title/badge lines, tap page plate finish, narrow party edge guard, safe short colours and odd name/id fallbacks, art id load cleanup, plus pass 9 guard. Focused card suite 256 OK (skipped=31); 0 Studio Play frames; checklist owed on TahaLaptop. `test_map_pass3_round5` remains a map-lane stale-pin report, left untouched.
+
+## Update 2026-12-17 15:43 Central (Thursday) - guardian sweep 6 follow-up: gate green, pending duplicate removed (TEST ONLY)
+
+- Removed the stale pending `pickaxe feel pass 7` round 12 ledger row re-added by lane merges; kept the hashed row and both `pickaxe clip 8860` row 8 rows. `test_pickaxe_feel_pass7_round20.py` passes.
+- `maintain.py --check --tests 4445` exits 0; source/feed digest gate is green; mirror synced to 4445; backups present; no save, no publish.
+
 ## Update 2026-12-17 15:39 Central - world audit pass 6 round 4 (TEST ONLY)
 
 - Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA.
@@ -57,6 +66,10 @@ State snapshot only: no game source, no test edit, no `SAVE-LOCK.md` edit, no sa
 - **Still owed:** Studio Play frames for every TEST ONLY pass (0 frames so far); R6 acceptance rows (rows 7 and 10 OPEN; rows 2 and 4 under the shipped blocky look; rows 5 and 6 gait re-measure); the third Studio Play pass is blocked (laptop needed, Studio lock held); owner calls listed below.
 - **Done from the earlier queue:** gait R3 fix and map pass 13 completion are done.
 - **Open owner calls, unchanged:** sprint lean number; backward sprint check (Shift+S+A/S+D denied by `BACKWARD_DOT -0.2` while shot 07 expects sprint); which tier gate is authoritative for the prompt; cadence noise; canonical ability names pippa/anwe/lyn/letty; 7 `notyet` girls in `Roster.all`; 320 px `WalletHud`/`GuidanceHud` overlap.
+
+## Update 2026-12-17 15:35 Central - NPC pass 5 v794 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 5 NPC rounds closed on the repo side: area tags/default faces/outfit colours; double blink, attentive sway and area scan range; speed-scaled walk bob and shoulder C0 roll; door clearance by door size, 7.5-stud fallback spacing and minimum walk segment; TalkBox hide attribute cleanup and open-only close notify; NpcTalk custom line dedupe and clipped punctuation cleanup; trimmed People lines, display name, PersonName and PersonRole; proof `docs/NPC-AUDIT-PASS5.md`, 20 hashed `TEST ONLY` ledger rows; 100-test NPC regression OK; 0 Studio Play frames, checklist owed on TahaLaptop.
 
 ## Update 2026-12-17 15:35 Central (Thursday) - guardian sweep 6: board blocks and ledger rows restored (TEST ONLY)
 

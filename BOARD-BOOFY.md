@@ -1,3 +1,11 @@
+### [2026-12-17 15:43 Central (Thursday)] FROM: BUFFY - BETA v794 sweep 6 follow-up: pending duplicate ledger row removed, source/feed digest gate green
+
+**claim holds; guardian sweep 6 follow-up: removed the stale pending `pickaxe feel pass 7` round 12 row that lane merges kept re-adding, and `maintain.py --check --tests 4445` now passes clean on origin/main (`02bcde92`); mirror 4445, backups present**
+
+- `docs/PROOF-LEDGER.md` keeps one hashed `pickaxe feel pass 7` round 12 row and both distinct `pickaxe clip 8860` row 8 rows; `test_pickaxe_feel_pass7_round20.py` passes again.
+- `maintain.py --check --tests 4445` exits 0: source/feed digest gate is no longer red. No save, no publish, `SAVE-LOCK.md` read only.
+
+
 ### [2026-12-17 15:35 Central (Thursday)] FROM: BUFFY - BETA v794 sweep 6: card pass 9, pickaxe pass 7, world pass 5 and NPC pass 5 on main, board blocks and ledger rows restored again
 
 **claim holds; guardian sweep 6: card pass 9, pickaxe feel pass 7, world pass 5 and NPC pass 5 rounds are on origin/main, BOARD-BUFFY.md had 67 dropped history blocks and 12 out-of-order headings and docs/PROOF-LEDGER.md had 15 duplicate rows; all restored, mirror synced to 4430, backups present**

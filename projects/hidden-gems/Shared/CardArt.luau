@@ -625,6 +625,9 @@ function CardArt.draw(parent, g, opts)
 	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
+	if not string.find(zoneName, "%S") then
+		zoneName = "?"
+	end
 	local attackName, attackText = abilityParts(g)
 	local rawCount = safeNumber(opts.count) or safeNumber(g.level) or 0
 	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then
@@ -1020,6 +1023,9 @@ function CardArt.page(parent, g, opts)
 
 	local band = frame(page, "Page band", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.92), rank.colour)
 	band.ZIndex = 3
+	local pageBandCap = frame(page, "Page band cap", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.005), rank.colour)
+	pageBandCap.BackgroundTransparency = 0.4
+	pageBandCap.ZIndex = 3
 	local pageBandFoot = frame(page, "Page band foot", UDim2.fromScale(0.02, 0.955), UDim2.fromScale(0.025, 0.005), rank.colour)
 	pageBandFoot.BackgroundTransparency = 0.4
 	pageBandFoot.ZIndex = 3
@@ -1032,6 +1038,9 @@ function CardArt.page(parent, g, opts)
 	pageTitleGrad.Parent = titleBar
 	local pageTitleTop = frame(page, "Page title highlight", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.005), TITLE_HIGHLIGHT_INK)
 	pageTitleTop.ZIndex = 2
+	local pageTitleBase = frame(page, "Page title base", UDim2.fromScale(0.06, 0.164), UDim2.fromScale(0.88, 0.004), FRAME_INK)
+	pageTitleBase.BackgroundTransparency = 0.55
+	pageTitleBase.ZIndex = 2
 	local pageDivider = frame(page, "Page divider", UDim2.fromScale(0.06, 0.178), UDim2.fromScale(0.88, 0.004), FRAME_RIM)
 	pageDivider.BackgroundTransparency = 0.45
 	pageDivider.ZIndex = 2
@@ -1097,6 +1106,9 @@ function CardArt.page(parent, g, opts)
 	sentenceEdge.Thickness = 1
 	sentenceEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	sentenceEdge.Parent = sentenceBox
+	local sentenceTop = frame(sentenceBox, "Description top", UDim2.fromScale(0.04, 0.04), UDim2.fromScale(0.92, 0.02), TITLE_HIGHLIGHT_INK)
+	sentenceTop.BackgroundTransparency = 0.5
+	sentenceTop.ZIndex = 2
 	local sentenceRaw = type(g.ability) == "string" and g.ability or ""
 	local sentenceText = string.gsub(sentenceRaw, "%c+", " ")
 	local sentence = text(page, "Ability sentence", { x = 0.09, y = 0.36, w = 0.82, h = 0.34 }, Enum.Font.BuilderSans,
@@ -1113,6 +1125,9 @@ function CardArt.page(parent, g, opts)
 	statEdge.Thickness = 1
 	statEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	statEdge.Parent = statStrip
+	local statTop = frame(statStrip, "Page stat top", UDim2.fromScale(0.04, 0.08), UDim2.fromScale(0.92, 0.1), TITLE_HIGHLIGHT_INK)
+	statTop.BackgroundTransparency = 0.5
+	statTop.ZIndex = 2
 	local facts = text(page, "Facts", { x = 0.09, y = 0.765, w = 0.82, h = 0.08 }, Enum.Font.BuilderSans, rank.colour,
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left

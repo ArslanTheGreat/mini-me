@@ -678,6 +678,13 @@ local function announceCard(girlId)
 		local chipFallback = (type(girlId) == "string" or type(girlId) == "number") and tostring(girlId) or ""
 		revealChip.Text = "New card: " .. chipFallback .. "  -  tap"
 	end
+	if not string.find(chipName, "%S") then
+		local chipId = (type(girlId) == "string" or (type(girlId) == "number" and girlId == girlId and girlId ~= math.huge and girlId ~= -math.huge)) and tostring(girlId) or ""
+		if not string.find(chipId, "%S") then
+			chipId = "?"
+		end
+		revealChip.Text = "New card: " .. chipId .. "  -  tap"
+	end
 	local chipViewW = (workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize.X) or 320
 	if chipViewW ~= chipViewW or chipViewW < 1 then
 		chipViewW = 320

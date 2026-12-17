@@ -18,6 +18,23 @@
 - Started Landing rules in BETA VillageCavern like the map.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
+## Update 2026-12-17 15:43 Central (Thursday) (BUCK) - card pass 9 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files, card tests, card docs and feed edited.
+
+**Card pass 9 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/CARD-AUDIT-PASS9.md`, 20 ledger rows `TEST ONLY` with round hashes. Added billboard `Back shadow edge`; card `Frame base edge`, `Title base`, `Badge foot`; tap page `Page rank foot`, `Bond fill top`, `Page title base`, `Page band cap`, `Page stat top`, `Description top`; party edge narrow viewport guard; `safeRow` short `trim` and `eye`; page heading, reveal cinema and chip safe fallbacks; announceCard rejects non-finite numeric ids; blank slot id names; uploaded art id load cleanup; blank family, role and zone fallbacks; pass 9 guard.
+
+**Outside-lane report:** `test_map_pass3_round5` (map-lane test file) still errors 3 times on stale `GirlCardsClient` `layoutFilters` pins. Its setUp pin expects the old `layoutFilters()\n\ntask.spawn` shape and its scroll size pin expects the old vertical scale line; the second conflicts with card pass 5 round 16. Left untouched because it is not a card file.
+
+**Checks:** 20 focused pass 9 tests fail-first then OK; focused card suite 256 tests OK (skipped=31); full discovery count 4447; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS9.md`; billboard shadow edge, frame and title depth, page plate finish, narrow party edge hide, bad row and odd name fallbacks, performance and cleanup.
+
+## Update 2026-12-17 15:43 Central (Thursday) (BUFFY) - guardian sweep 6 follow-up: gate green, pending duplicate removed (TEST ONLY)
+
+- Removed the stale pending `pickaxe feel pass 7` round 12 ledger row re-added by lane merges; kept the hashed row and both `pickaxe clip 8860` row 8 rows. `test_pickaxe_feel_pass7_round20.py` passes.
+- `maintain.py --check --tests 4445` exits 0; source/feed digest gate is green; mirror synced to 4445; backups present; no save, no publish.
+
 ## Update 2026-12-17 15:39 Central (Thursday) (BUCK) - world audit pass 6 round 4 (TEST ONLY)
 
 - Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA.
@@ -48,6 +65,18 @@
 - **Queue items done:** the earlier gait R3 fix and map pass 13 completion are already landed.
 - **Still owed:** Studio Play frames for every TEST ONLY pass; R6 acceptance rows (rows 7 and 10 OPEN; rows 2 and 4 under the shipped blocky look; rows 5 and 6 gait re-measure); open owner calls unchanged (sprint lean number, backward sprint check, tier gate, cadence noise, ability names, 7 `notyet` girls, 320 px HUD overlap).
 - **This block:** docs only; no game source, no test edit, no `SAVE-LOCK.md` edit, no Boofy file, no save, no publish.
+
+## Update 2026-12-17 15:35 Central (Thursday) (BUCK) - NPC pass 5 v794 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched.
+
+**NPC pass 5 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/NPC-AUDIT-PASS5.md`, 20 ledger rows `TEST ONLY` with round hashes. Changes: trimmed area tags; area default faces and unknown face sanitizing; Deep Well girl area; area fallback outfit colours; double blink; attentive still idle sway; speed-scaled walk head bob; area head scan range; shoulder C0 roll; door clearance scales with door size; 7.5-stud fallback ring; walk loop minimum segment; TalkBox hide attribute cleanup and open-only close notify; NpcTalk custom line dedupe; TalkBox clipped punctuation cleanup; trimmed People lines, display name, PersonName and PersonRole.
+
+**Checks:** pass 5 focused 20 OK; pass 1-5 NPC regression 100 OK; map copies byte-identical; proof_ledger clean; merged current main before each push; final merged-tree full suite: `Ran 4434 tests in 82.065s`, `FAILED (failures=10, errors=4, skipped=1783)`; two failures were stale count mirrors (fixed by maintain sync), the remaining 8 failures and 4 errors are outside the NPC lane (world pass1 rounds 8/9/17/20 map-copy pins, world pass2 rounds 10/11, world pass3 round17 card layout, map pass8 round10 width pin, map pass3 round5 errors x3, world pass2 round11 show-text error) and were left untouched; 0 NPC failures; mirror synced with maintain.
+
+**Commits:** round fix commits `dbca52d3`..`c987b71a` on top of `origin/main`; close-out commit on top.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/NPC-AUDIT-PASS5.md`; area faces/outfits, double blink/sway/scan, speed-scaled bob and shoulder roll, wider doorway clearance and 7.5-stud spacing, tiny loop refusal, talk hide/dedupe/punctuation and trimmed names/lines, zero Output errors.
 
 ## Update 2026-12-17 15:35 Central (Thursday) (BUFFY) - guardian sweep 6: board blocks and ledger rows restored (TEST ONLY)
 

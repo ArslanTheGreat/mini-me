@@ -101,3 +101,63 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a static neutral FRAME_INK hairline Title base 84 x 1 at 6, 38 with 0.55 transparency and ZIndex 2 after Title rule and before the art window; title bevel, highlight and rule kept.
 - **Test:** `scripts/test/test_card_pass9_round14.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line Title base present between Title rule and the art window comment. TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - tap page title base hairline
+
+- **Fault / gap:** the tap page title bar had a top highlight but no lower shadow line before the divider, so at page size the title block ended flat.
+- **Fix:** add a static neutral FRAME_INK Page title base line at 0.06, 0.164 scale width 0.88 height 0.004 with 0.55 transparency and ZIndex 2 after Page title highlight and before Page divider; title bevel and heading kept.
+- **Test:** `scripts/test/test_card_pass9_round15.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Page title base present between Page title highlight and Page divider. TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - tap page band top cap
+
+- **Fault / gap:** the tap page rank band had a foot at the bottom only, so its top end stopped square against the stone frame.
+- **Fix:** add a static Page band cap 0.025 x 0.005 scale rank-colour line at 0.02, 0.04 with 0.4 transparency and ZIndex 3 after Page band and before Page band foot; the long band and foot stay unchanged.
+- **Test:** `scripts/test/test_card_pass9_round16.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Page band cap present between Page band and Page band foot. TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - tap page stat strip top highlight
+
+- **Fault / gap:** the tap page stat strip had a rim stroke and no inside highlight, so the gem, trade and rarity words sat in a flat dark plate.
+- **Fix:** add a static neutral TITLE_HIGHLIGHT_INK Page stat top line inside statStrip at 0.04, 0.08 scale width 0.92 height 0.1 with 0.5 transparency and ZIndex 2 after the strip edge and before the facts label; strip size, edge and facts kept.
+- **Test:** `scripts/test/test_card_pass9_round17.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Page stat top block present inside statStrip before the facts label. TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - not-met veil blank zone fallback
+
+- **Fault / gap:** a row with a table, number or space-only zoneName left the not-met veil Where line blank, so a locked card showed her tag with no place beside it.
+- **Fix:** after cleaning control characters from zoneName, replace a name with no visible text by ?; the short string guard, Where line layout and veil opacity stay the same.
+- **Test:** `scripts/test/test_card_pass9_round18.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line zoneName placeholder guard present after control clean and before the Where line. TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - reveal chip whitespace id fallback
+
+- **Fault / gap:** a girlId that was a whitespace-only string or a girl with no name left the reveal chip reading New card with blank text, because the pass 8 chip guard ran only when the girl row existed.
+- **Fix:** after the pinned pass 8 chip guard, when chipName still has no visible text build a safe id value, use ? when it is also blank, and rewrite the chip label; chip width clamp and visible flag kept.
+- **Test:** `scripts/test/test_card_pass9_round19.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 8-line chipId fallback present after pass 8 chip guard and before chipViewW. TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - description box top and pass 9 guard
+
+- **Fault / gap:** the tap page description box had a rim stroke and no inside highlight so its top edge blended into the dark page; pass 9 also had no single guard for parity, polish rules, markers and all round tests.
+- **Fix:** add a static neutral TITLE_HIGHLIGHT_INK Description top line inside sentenceBox at 0.04, 0.04 scale width 0.92 height 0.02 with 0.5 transparency and ZIndex 2 after the box edge and before the sentence; add the pass 9 round 20 guard for BETA/map parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans only, one TextScaled, all pass 9 markers and all 20 round tests.
+- **Test:** `scripts/test/test_card_pass9_round20.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Description top block present plus the full pass 9 guard green. TEST ONLY, 0 Studio Play frames.
+
+## Pass 9 close-out (TEST ONLY)
+
+- **Rounds:** 20 fresh rounds, each a failing focused test first, a real fix, a passing focused test, proof here, one ledger row, a `FROM: BUCK` `claim holds;` heading in Central time, and a commit merged with `origin/main` before push. Commits: R1 `18b7ce41`, R2 `19c5b35d`, R3 `73d37e63`, R4 `63ae9a36`, R5 `bff57110`, R6 `c29141a5`, R7 `96f42375`, R8 `14259e6c`, R9 `4226a003`, R10 `2242e639`, R11 `74c56fb9`, R12 `f451db60`, R13 `1aa710a6`, R14 `7a1dcbf2`, R15 `8fb0be78`, R16 `bcd0f5ad`, R17 `aaee08dc`, R18 `4a63abe2`, R19 `cd9ec7d9`, R20 `90ab2191`.
+- **Ledger:** `docs/PROOF-LEDGER.md` has 20 unique pass 9 rows, all hashed, no pending pass 9 row, all `TEST ONLY`.
+- **What changed:** billboard outer shadow gets a neutral stone `Back shadow edge`; card face gets `Frame base edge`, rank badge gets `Badge foot`, tap page rank badge gets `Page rank foot`, bond fill gets `Bond fill top`, card title bar gets `Title base`, tap page title bar gets `Page title base`, page rank band gets `Page band cap`, page stat strip gets `Page stat top` and description box gets `Description top`; party edge hides on a narrow viewport that cannot hold the edge card; `safeRow` also covers short `trim` and `eye` fields; tap page heading falls back to a safe id for non-string names; reveal cinema name and reveal chip use safe id fallbacks and reject non-finite numeric ids; blank string slot ids get `Slot ?` and `Card slot ?` names; uploaded art ids are cleaned at load; blank family, role and zone names fall back to `?`; pass 9 round 20 guard checks parity, static polish rules, markers and all 20 tests.
+- **Map test note:** `test_map_pass3_round5` is a map-lane test file, not a card file, and was left untouched. It reads the card-owned `GirlCardsClient`. Its setUp pin `layoutFilters()\n\ntask.spawn` is stale because card pass 5 round 20 added `bindCamera()`, and its scroll size pin `scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 1, -(scrollY + 60))` is stale because card passes 5 to 8 replaced that line with the offset height clamp. The second pin conflicts with the card pass 5 round 16 pin, so it cannot be restored in card source without breaking a card pin. Reported, not edited.
+- **Checks:** all 20 focused `test_card_pass9_roundN` tests failed first then passed; focused card suite 256 tests OK (skipped=31); full discovery count 4447 after merging current main; BETA and map copies byte-identical; `proof_ledger.py --check` clean; `maintain.py --check` clean.
+- **Scope:** v794 baseline, R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file edited, no save, no publish. No tween, no animated finish, no gold or purple frame, no banned words, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours. 0 Studio Play frames; no round marked done.
+
+### Studio Play checklist owed on TahaLaptop (pass 9, no frames yet)
+
+1. Billboard against sky and stone: outer `Back shadow edge` plus `Back shadow`, `Back drop`, `Back edge`, `Back rim line` and `Back inset` read as layered depth at distance; cards still turn and trail.
+2. Card frame depth: card face `Frame base edge` under `Frame base`; rank badge `Badge foot`; card `Title base`; no flashy colours or animation.
+3. Tap page plate finish: `Page rank foot`, `Bond fill top`, `Page title base`, `Page band cap`, `Page stat top`, `Description top`; rank and rarity words stay aligned at page size and on a phone.
+4. Party edge on a narrow viewport: edge hides cleanly instead of clipping off the left; on short screens it still hides as in pass 8.
+5. Bad rows and odd names: non-string or blank names fall back to safe ids on page heading, reveal cinema and reveal chip; non-finite numeric ids do not open a chip; blank slot ids read `Slot ?` and `Card slot ?`; blank family, role and zone show `?`; bad short colour fields fall back to stone; bad uploaded art ids stay drawn cards.
+6. Performance and cleanup: no new tween or loop; cards close cleanly; output window has no errors when a card is met, tapped, swapped, revealed or rotated.
