@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 12
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round12.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round12  # before fix
+F
+======================================================================
+FAIL: test_hit_creature_sanitizes_root_timer (scripts.test.test_pickaxe_pass6_round12.PickaxePass6Round12Test.test_hit_creature_sanitizes_root_timer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round12.py", line 18, in test_hit_creature_sanitizes_root_timer
+    self.assertIn('if type(rootedUntil) ~= "number" or not (rootedUntil >= 0) then', fn)
+AssertionError: 'if type(rootedUntil) ~= "number" or not (rootedUntil >= 0) then' not found in 'local rootedUntil = tonumber(c.model:GetAttribute("HG_RootUntil")) or 0\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round12  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

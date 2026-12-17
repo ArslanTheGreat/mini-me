@@ -280,6 +280,10 @@ function hitCreature(index: number, amount: number, player: Player?, by: string)
 	end
 	-- a small shove away from the hitter; rooted targets stay held in place
 	local rootedUntil = tonumber(c.model:GetAttribute("HG_RootUntil")) or 0
+	-- Pass 6 round 12: a NaN root timer must not root a creature forever.
+	if type(rootedUntil) ~= "number" or not (rootedUntil >= 0) then
+		rootedUntil = 0
+	end
 	if os.clock() >= rootedUntil then
 		local pivot = c.model:GetPivot()
 		-- Pass 5 round 5: measure before Unit so a zero-length shove cannot become NaN.
