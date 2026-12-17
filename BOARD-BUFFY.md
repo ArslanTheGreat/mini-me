@@ -173,6 +173,13 @@ test_card_pass11_round18 failed first then passed; TEST ONLY, 0 Studio Play fram
 GirlCardsClient clears detailGirlId when the detail panel closes so refresh does not reopen it.
 test_card_pass11_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 17:07] FROM: BUCK
+
+**claim holds; card look pass 11 round 19: title end cap (TEST ONLY)**
+
+CardArt adds a Title end cap line at the right end of the wider card title bar.
+test_card_pass11_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:06] FROM: BUCK
 
 **claim holds; card look pass 11 round 16: grid tap valid id guard (TEST ONLY)**
