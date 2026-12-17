@@ -512,10 +512,10 @@ local function impactFrameFlash()
 	if not Juice.on("impactFrames") then
 		return
 	end
-	local now = os.clock()
+	local clockNow = os.clock()
 	local kept = {}
 	for _, stamp in ipairs(impactTimes) do
-		if now - stamp < 1 then
+		if clockNow - stamp < 1 then
 			table.insert(kept, stamp)
 		end
 	end
@@ -523,7 +523,7 @@ local function impactFrameFlash()
 	if #impactTimes >= CONFIG.impactFrameMaxPerSecond then
 		return
 	end
-	table.insert(impactTimes, now)
+	table.insert(impactTimes, clockNow)
 	local seconds = Juice.linger("impactFrameSeconds", 0.06)
 	state.impactToken += 1
 	local token = state.impactToken
@@ -1023,7 +1023,10 @@ local function onImpact(at, _tier, hitColour, breaking)
 		return
 	end
 	-- Pass 6 round 16: a late Impact after the pickaxe is put away must not play hit juice.
-	if not state.tool or state.tool.Parent ~= character then
+	if not state.tool then
+		return
+	end
+	if state.tool.Parent ~= character then
 		state.tool = nil
 		return
 	end

@@ -23,15 +23,15 @@ class Round15ImpactFrameRate(unittest.TestCase):
         self.assertIn("local impactTimes = {}", top)
         end = c.index("local function shake")
         fn = c[c.index("local function impactFrameFlash"):end]
-        self.assertIn("local now = os.clock()", fn)
-        self.assertIn("if now - stamp < 1 then", fn)
+        self.assertIn("local clockNow = os.clock()", fn)
+        self.assertIn("if clockNow - stamp < 1 then", fn)
         self.assertIn("if #impactTimes >= CONFIG.impactFrameMaxPerSecond then", fn)
-        self.assertIn("table.insert(impactTimes, now)", fn)
+        self.assertIn("table.insert(impactTimes, clockNow)", fn)
         self.assertIn("impactTint.Brightness = impactBase.Brightness", fn)
         self.assertIn("impactTint.Contrast = impactBase.Contrast", fn)
         self.assertIn("impactTint.Saturation = impactBase.Saturation", fn)
         self.assertIn("impactTint.Enabled = false", fn)
-        self.assertLess(fn.index("table.insert(impactTimes, now)"), fn.index("state.impactToken += 1"))
+        self.assertLess(fn.index("table.insert(impactTimes, clockNow)"), fn.index("state.impactToken += 1"))
         self.assertLess(fn.index("TweenInfo.new("), fn.index("impactTint.Brightness = impactBase.Brightness"))
 
 

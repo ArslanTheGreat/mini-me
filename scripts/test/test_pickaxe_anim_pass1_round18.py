@@ -22,9 +22,10 @@ class Round18ToolGuard(unittest.TestCase):
         self.assertIn('print(string.format("[Juice] %s failed: %s", name, tostring(err)))', helper)
 
         on = c[c.index("local function onImpact"):c.index("local function bindTool")]
-        self.assertIn("if not state.tool or state.tool.Parent ~= character then", on)
+        self.assertIn("if not state.tool then", on)
+        self.assertIn("if state.tool.Parent ~= character then", on)
         self.assertIn("state.tool = nil", on)
-        self.assertNotIn("if not state.tool then", on)
+        self.assertLess(on.index("if state.tool.Parent ~= character then"), on.index("state.tool = nil"))
         self.assertIn('runFx("slash", slash, at, colour)', on)
         self.assertIn('runFx("sparks", sparks, at, colour)', on)
         self.assertIn('runFx("impact frame", impactFrameFlash)', on)
