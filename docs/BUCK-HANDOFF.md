@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:40 Central (Thursday) (BUCK) - world audit pass 4 round 2 (TEST ONLY)
+
+- **Round 2:** BETA `src/client/DeepWellClient.luau` findWait bounded (tries, nil return) with 30-try remotes early return and 5-try remote waits matching map; test_world_pass4_round2 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:35 Central (Thursday) (BUCK) - world audit pass 4 round 1 (TEST ONLY)
 
 - **Round 1:** Map-only `Server/Top/HG_TravelDoors.luau` door lamp now uses Brightness 1.15 (was 1.4), Range 20 and prompt kept; test_world_pass4_round1 failed first then 2 OK.

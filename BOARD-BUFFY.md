@@ -54,6 +54,12 @@ test_card_pass6_round10 failed first then passed; TEST ONLY, 0 Studio Play frame
 Fault/gap: the collection tier header had a fixed 18 px height but no end truncation, so a long tier label or count could clip hard at narrow widths. Fix: head.TextTruncate = Enum.TextTruncate.AtEnd after head.Text before parent; header size, font, colour and rule kept. No Boofy read-only file touched.
 test_card_pass6_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:40] FROM: BUCK
+
+**claim holds; world pass 4 round 2: BETA DeepWellClient bounded findWait and early return (TEST ONLY)**
+
+BETA DeepWellClient.luau now uses a bounded findWait returning nil, exits after 30 remotes tries with a print, and waits 5 tries for GetState/Pull/Open like the map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:39] FROM: BUCK
 
 **claim holds; card pass 6 round 08: filter layout width floor (TEST ONLY)**

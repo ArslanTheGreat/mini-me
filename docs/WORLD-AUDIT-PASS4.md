@@ -16,4 +16,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round1.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - BETA DeepWellClient bounded findWait and remotes early return
+
+- **Fault / gap:** BETA `DeepWellClient.luau` still used an unbounded `while not found do` loop for `findWait`, so a missing `DeepWellRemotes` or remote could hang the client forever instead of leaving the rest of the HUD running.
+- **Fix:** Replaced BETA `findWait` with the map's bounded `tries` loop returning nil, added the 30-try `DeepWellRemotes` early return and 5-try waits for GetState/Pull/Open, matching the map copy.
+- **Test:** `scripts/test/test_world_pass4_round2.py` failed first (2 tests failed first), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
