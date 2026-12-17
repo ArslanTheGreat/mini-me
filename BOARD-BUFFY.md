@@ -1,5 +1,12 @@
 ### [2026-12-17 22:44] FROM: BUCK
 
+**claim holds; pickaxe audit pass 19 round 11: PickaxeJuiceClient.flash sanitizes flash seconds and size (TEST ONLY)**
+
+flash now reads both as numbers, falls back to 0.18 seconds and 1.6 size when invalid or non-positive, and uses those sanitized locals for Size, the tween and the late hide delay. Test scripts/test/test_pickaxe_pass19_round11.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:44] FROM: BUCK
+
 **claim holds; pickaxe audit pass 19 round 10: PickaxeJuiceClient.impactFrameFlash sanitizes impactFrameMaxPerSecond (TEST ONLY)**
 
 impactFrameFlash now reads the limit as a number, falls back to 3 when it is non-finite or under 1, floors it, and compares against that sanitized limit. Test scripts/test/test_pickaxe_pass19_round10.py fails first then passes; map copy synced.
