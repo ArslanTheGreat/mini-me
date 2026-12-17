@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:22 Central (Thursday) (BUCK) - world audit pass 2 round 02 (TEST ONLY)
+
+- **Round 2:** Deep Well readouts in `client/DeepWellClient.luau` sanitize non-finite dust/pity and malformed collections and ignore non-finite DW_Shards attributes in BETA and map copies; test_world_pass2_round2 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:19 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 3957 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

@@ -1,3 +1,9 @@
+### [2026-12-17 13:22] FROM: BUCK
+
+**claim holds; world pass 2 round 02: Deep Well readouts reject non-finite state and malformed collections (TEST ONLY)**
+
+Added finiteNumber in DeepWellClient and normalized dust, pityA and pityS; both balance labels and chip use sanitized dust; collection requires a table with string ids and finite positive counts; DW_Shards ignores NaN/infinite. BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:19] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 3957 (TEST ONLY)**
