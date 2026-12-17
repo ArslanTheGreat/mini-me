@@ -121,3 +121,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 08 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; runner 735 lines and pins kept.
 **New problems:** None new; MoveClip helper guards are round 09.
 
+### Round 09 - MoveClip helpers reject non-finite angles, phase and settle time (fix)
+**Roasted:** `MoveClip.directionFor` used raw `angleDegrees`, so a NaN angle indexed `DIRECTION_ORDER` with NaN and returned nil; `phaseStep` multiplied a raw `dt` and speed into the phase, turning a NaN dt, speed or phase into NaN; `warpPhase` and `swingAt` passed NaN phase into `sin`; and `settleScale` tested `if not t or t <= 0`, which a NaN passes, so it returned NaN. The pass 17 round 09 test failed first on the old helpers.
+**Fixed:** Edited `projects/hidden-gems-beta/src/shared/MoveClip.luau`: `directionFor` sanitizes the angle (else 0, forward fallback); `phaseStep` sanitizes phase, dt (finite non-negative) and speed; `warpPhase` sanitizes phase to 0; `settleScale` returns 1 for a non-number or NaN time and keeps 0 for times at or past the settle window. Synced the map copy `projects/hidden-gems/Shared/MoveClip.luau`.
+**Verified:** TEST ONLY. Pass 17 round 09 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; map copy stays byte-identical.
+**New problems:** None new; PlayerMoves sprintAllowed guards are round 10.
+

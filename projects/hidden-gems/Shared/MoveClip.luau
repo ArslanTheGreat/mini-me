@@ -124,6 +124,7 @@ end
 -- ITEM 12: ease in and out. Warp the phase so the swing slows near full stride and speeds through contact.
 function MoveClip.warpPhase(p: number): number
 	local cfg = MoveClip.UPGRADE_CFG
+	local p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end
 	return p + cfg.warp * math.sin(4 * math.pi * p)
 end
 
@@ -140,7 +141,8 @@ end
 function MoveClip.settleScale(t: number): number
 	local cfg = MoveClip.UPGRADE_CFG
 	local seconds = cfg.settleSeconds
-	if not t or t <= 0 then
+	if type(t) ~= "number" or t ~= t then return 1 end
+	if t <= 0 then
 		return 1
 	end
 	if t >= seconds then
@@ -165,12 +167,15 @@ function MoveClip.strideFor(name: string): number
 end
 
 function MoveClip.phaseStep(phase: number, dt: number, speed: number, name: string): number
+	local p0 = tonumber(phase) or 0; if p0 ~= p0 or math.abs(p0) == math.huge then p0 = 0 end
+	local stepDt = tonumber(dt) or 0; if stepDt ~= stepDt or math.abs(stepDt) == math.huge or stepDt < 0 then stepDt = 0 end
+	local spd = tonumber(speed) or 0; if spd ~= spd or math.abs(spd) == math.huge then spd = 0 end
 	local stride = MoveClip.strideFor(name)
 	if not stride or stride <= 0 then
-		return phase
+		return p0
 	end
-	local step = (tonumber(speed) or 0) / stride * dt
-	return (phase + step) % 1
+	local step = spd / stride * stepDt
+	return (p0 + step) % 1
 end
 
 -- The pose for one state at one phase: a table of joint name -> CFrame.
@@ -286,7 +291,8 @@ MoveClip.DIRECTION_ORDER = { "forward", "forwardLeft", "left", "backLeft", "back
 -- `right` and not `left`: measured with the absolute angle only, right, back-right and forward-right all fell on
 -- their left-hand names.
 function MoveClip.directionFor(angleDegrees: number): string
-	local index = (math.floor(angleDegrees / 45 + 0.5) % 8) + 1
+	local angle = tonumber(angleDegrees) or 0; if angle ~= angle or math.abs(angle) == math.huge then angle = 0 end
+	local index = (math.floor(angle / 45 + 0.5) % 8) + 1
 	return MoveClip.DIRECTION_ORDER[index]
 end
 

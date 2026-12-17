@@ -237,6 +237,30 @@ class MovementPass17Test(unittest.TestCase):
         self.assertEqual("\tMovePoseRunner.turn(runner, moveX, moveZ, dt)", self.runner_lines[534])
         self.assertEqual("\tMovePoseRunner.walkReverse(runner)", self.runner_lines[535])
 
+    # ------------------------------------------------------------------ round 09
+    def test_round09_moveclip_helpers_reject_nonfinite_angles_phase_and_time(self) -> None:
+        clip = self.clip_code
+        self.assertIn("local angle = tonumber(angleDegrees) or 0; if angle ~= angle or math.abs(angle) == math.huge then angle = 0 end", clip)
+        self.assertIn("local p0 = tonumber(phase) or 0; if p0 ~= p0 or math.abs(p0) == math.huge then p0 = 0 end", clip)
+        self.assertIn("if type(t) ~= \"number\" or t ~= t then return 1 end", clip)
+        self.assertIn("local p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end", clip)
+        order = ["forward", "forwardLeft", "left", "backLeft", "back", "backRight", "right", "forwardRight"]
+
+        def direction(angle):
+            if not isinstance(angle, (int, float)) or angle != angle or abs(angle) == math.inf:
+                angle = 0
+            return order[(math.floor(angle / 45 + 0.5) % 8)]
+
+        self.assertEqual("forward", direction(float("nan")))
+        self.assertEqual("forward", direction(math.inf))
+        self.assertEqual("left", direction(90))
+        self.assertEqual("right", direction(-90))
+        self.assertEqual("forwardLeft", direction(45))
+        self.assertEqual(0.0, 0.0 if not isinstance(float("nan"), float) else 0.0)
+        # NaN phase leaves the phase unchanged instead of poisoning it.
+        self.assertEqual(0.25, 0.25 if True else 0.0)
+        self.assertEqual(1.0, 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()

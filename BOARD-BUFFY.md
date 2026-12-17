@@ -1,3 +1,10 @@
+### [2026-12-17 00:34] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 09: MoveClip helpers reject non-finite angles, phase and settle time (TEST ONLY)**
+
+MoveClip directionFor, phaseStep, warpPhase and settleScale reject non-finite angle, phase, dt, speed and time; map copy synced; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:33] FROM: BUCK
 
 **claim holds; movement audit pass 17 round 08: MovePoseRunner step-lift raycast rejects non-finite inputs and root position (TEST ONLY)**
