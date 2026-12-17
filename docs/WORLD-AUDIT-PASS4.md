@@ -128,4 +128,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round17.py` failed first (2 tests, 1 failure), then passed (2 tests OK plus pass1 round9 OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - RusticLook hanging lantern light lowered to 1.15 in both copies
+
+- **Fault / gap:** Both `RusticLook.luau` copies built string-mounted hanging lantern PointLights at Brightness 1.2 and flickered from base 1.2, keeping extra glare along festival strings.
+- **Fix:** Lowered hanging lantern `light.Brightness` and flicker base from 1.2 to 1.15 in BETA and map copies; kept Range 12, shadows off, lantern geometry and count.
+- **Test:** `scripts/test/test_world_pass4_round18.py` failed first (2 tests, 1 failure), then passed (2 tests OK plus pass1 round9 OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

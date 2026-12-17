@@ -1370,4 +1370,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 4 | 14 | Fault: BETA publishDaily did not save daily window resets. Fix: track reset flag and stash once after loop, matching map. | 38e05895 | TEST ONLY |
 | world pass 4 | 15 | Fault: BETA Guidance tick accepted NaN/inf dust and pulls. Fix: finite guards on both attributes, matching map. | 0131e95d | TEST ONLY |
 | world pass 4 | 16 | Fault: BETA Guidance accepted infinite BETA_Pick. Fix: inner finite pick guard before bought/accept, matching map. | c36c00c8 | TEST ONLY |
-| world pass 4 | 17 | Fault: RusticLook brazier ran Brightness/flicker 1.25. Fix: lowered both to 1.15 in BETA/map, Range 22 kept. | pending | TEST ONLY |
+| world pass 4 | 17 | Fault: RusticLook brazier ran Brightness/flicker 1.25. Fix: lowered both to 1.15 in BETA/map, Range 22 kept. | 221e708d | TEST ONLY |
+| world pass 4 | 18 | Fault: RusticLook hanging lantern ran Brightness/flicker 1.2. Fix: lowered both to 1.15 in BETA/map, Range 12 kept. | pending | TEST ONLY |

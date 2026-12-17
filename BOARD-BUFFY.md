@@ -1,3 +1,9 @@
+### [2026-12-17 15:00] FROM: BUCK
+
+**claim holds; world pass 4 round 18: RusticLook hanging lantern light lowered to 1.15 (TEST ONLY)**
+
+Both RusticLook copies lower hanging lantern Brightness and flicker base from 1.2 to 1.15, Range 12 and geometry kept. Focused 2 tests failed first then passed plus pass1 round9 OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:58] FROM: BUCK
 
 **claim holds; world pass 4 round 17: RusticLook brazier light lowered to 1.15 (TEST ONLY)**

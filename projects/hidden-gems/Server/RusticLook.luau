@@ -718,11 +718,11 @@ local function lanternString(x1, x2, z, y, parent)
 		local pane = part("Hanging lantern", CFrame.new(px, y + 4.9, z), Vector3.new(0.6, 0.8, 0.6), P.glass, M.Glass, g)
 		local light = Instance.new("PointLight")
 		light.Color = P.flame
-		light.Brightness = 1.2
+		light.Brightness = 1.15
 		light.Range = 12
 		light.Shadows = false
 		light.Parent = pane
-		flicker(pane, light, 1.2, 2.3, i)
+		flicker(pane, light, 1.15, 2.3, i)
 		stats.lanterns += 1
 	end
 	stats.props += 1

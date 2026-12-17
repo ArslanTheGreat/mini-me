@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:00 Central (Thursday) (BUCK) - world audit pass 4 round 18 (TEST ONLY)
+
+- **Round 18:** BETA/map `RusticLook.luau` hanging lantern Brightness and flicker base 1.15 (was 1.2); test_world_pass4_round18 failed first then 2 OK plus pass1 round9 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:58 Central (Thursday) (BUCK) - world audit pass 4 round 17 (TEST ONLY)
 
 - **Round 17:** BETA/map `RusticLook.luau` brazier Brightness and flicker base 1.15 (was 1.25); test_world_pass4_round17 failed first then 2 OK plus pass1 round9 OK.
