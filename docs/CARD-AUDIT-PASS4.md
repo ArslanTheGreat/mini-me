@@ -33,4 +33,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round03.py` failed first, then passed; pass 2 round 9 and pass 3 round 15 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - rarity word dark stroke
+
+- **Fault / gap:** the rarity word was flat rank colour on the dark strip with no edge, so thin letters lost clarity on bright ranks.
+- **Fix:** added a dark `TITLE_BAR_INK` stroke on `wordLabel` at 0.7 transparency after its ZIndex. Font, size, colour, rank tick and badge stay.
+- **Test:** `scripts/test/test_card_pass4_round04.py` failed first, then passed; pass 3 rounds 15 and 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

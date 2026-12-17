@@ -1,3 +1,10 @@
+### [2026-12-17 13:56] FROM: BUCK
+
+**claim holds; card pass 4 round 04: rarity word dark stroke (TEST ONLY)**
+
+CardArt adds a dark text stroke to the rarity word at 0.7 transparency; font and colours kept.
+test_card_pass4_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:55] FROM: BUCK
 
 **claim holds; card pass 4 round 03: rank badge outline (TEST ONLY)**
