@@ -2,6 +2,13 @@
 
 - **Round 10:** all three swings faded their slash segments in the same order, so the left diagonal did not sweep into the right diagonal. slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger. Focused test `scripts/test/test_pickaxe_feel_pass3_round10.py` failed first then passed.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+## Update 2026-12-17 13:53 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4065 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:51 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4064 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
 
 ## Update 2026-12-17 13:52 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 09: shared per-stage swing read rows (TEST ONLY)
 

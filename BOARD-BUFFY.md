@@ -3,6 +3,15 @@
 **claim holds; pickaxe feel pass 3 round 10: slash sweep order follows the stage (TEST ONLY)**
 
 slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+**claim holds; world pass 3 synced with current main: mirror 4065 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4065; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:51] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4064 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4064; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 13:52] FROM: BUCK
 

@@ -1,6 +1,13 @@
 ## Update 2026-12-17 13:53 Central (Thursday) - pickaxe feel pass 3 round 10 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 10 (TEST ONLY): slash sweep order follows the stage; focused test OK; 0 Studio Play frames.
+## Update 2026-12-17 13:53 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4065; 0 Studio Play frames.
+
+## Update 2026-12-17 13:51 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4064; 0 Studio Play frames.
 
 ## Update 2026-12-17 13:52 Central (Thursday) - pickaxe feel pass 3 round 09 (TEST ONLY)
 
