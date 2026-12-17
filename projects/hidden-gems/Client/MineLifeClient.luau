@@ -107,7 +107,8 @@ end
 local lastShown = 100
 local function drawHealth()
 	local h = player:GetAttribute("Mine_Health")
-	if type(h) ~= "number" then h = 100 end
+	-- Pass 21 round 14: a NaN Mine_Health must read as full, not stall the bar on a stale value.
+	if type(h) ~= "number" or h ~= h then h = 100 end
 	h = math.clamp(h, 0, 100)
 	if math.abs(h - lastShown) > 0.01 then
 		lastShown = h
