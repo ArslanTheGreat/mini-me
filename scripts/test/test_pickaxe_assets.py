@@ -244,7 +244,7 @@ class CardTest(unittest.TestCase):
 
     def test_the_chip_is_small_and_in_the_corner(self) -> None:
         self.assertIn('revealChip.Name = "CardChip"', self.src)
-        self.assertIn("UDim2.fromOffset(196, 42)", self.src)
+        self.assertIn("UDim2.fromOffset(220, 42)", self.src)
         self.assertIn("revealChip.AnchorPoint = Vector2.new(1, 1)", self.src)
         self.assertIn("revealChip.Activated:Connect", self.src)
 
