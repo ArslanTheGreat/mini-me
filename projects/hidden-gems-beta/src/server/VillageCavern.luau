@@ -448,7 +448,7 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 
 	-- Pass 139: 0.45, not 0.62. A near-white face under a 2.6 lamp washed out to one pale block; a face
 	-- midway to white keeps the cut reading as stone and lets the bright crack lines carry the eye.
-	local pale = tier.seamColor:Lerp(Color3.fromRGB(255, 255, 255), 0.45)
+	local pale = tier.seamColor:Lerp(Color3.fromRGB(72, 74, 80), 0.70)
 	local face = part(model, "Cut face", Vector3.new(4.6, 4.2, 0.7), cf * CFrame.new(0, 1.5, 1.05), pale, Enum.Material.Slate)
 	face.CanCollide = false
 	face.CanQuery = false

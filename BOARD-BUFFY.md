@@ -1,3 +1,9 @@
+### [2026-12-17 15:23] FROM: BUCK
+
+**claim holds; world pass 5 round 9: seam cut face dark formula (TEST ONLY)**
+
+Matched BETA seam pale formula to the map dark target, removing the white lerp.
+
 ### [2026-12-17 15:22] FROM: BUCK
 
 **claim holds; world pass 5 round 8: seam face/shard/crack non-query (TEST ONLY)**

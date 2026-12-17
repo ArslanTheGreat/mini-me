@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:23 Central - world audit pass 5 round 9 (TEST ONLY)
+
+- Fault: BETA pale lerped to white 0.45. Fix: BETA uses map dark 72,74,80 lerp 0.70.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:22 Central - world audit pass 5 round 8 (TEST ONLY)
 
 - Fault: BETA seam face/shards/cracks answered queries and touches. Fix: all three get CanQuery and CanTouch false like map.

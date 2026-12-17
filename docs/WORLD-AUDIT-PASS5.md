@@ -65,4 +65,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round8.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - BETA seam cut face dark formula
+
+- **Fault / gap:** BETA seam Cut face still lerped toward white (255,255,255 at 0.45); the map copy used dark 72,74,80 at 0.70.
+- **Fix:** Matched BETA seam pale formula to the map dark target, removing the white lerp.
+- **Test:** `scripts/test/test_world_pass5_round9.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
