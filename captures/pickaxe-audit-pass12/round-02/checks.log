@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 12 ROUND 02
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass12_round02.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round02  # before fix
+F
+======================================================================
+FAIL: test_is_swinging_ends_on_done_attribute (scripts.test.test_pickaxe_pass12_round02.PickaxePass12Round02Test.test_is_swinging_ends_on_done_attribute)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass12_round02.py", line 17, in test_is_swinging_ends_on_done_attribute
+    self.assertIn('if character:GetAttribute("HG_SwingDone") == true then', fn)
+AssertionError: 'if character:GetAttribute("HG_SwingDone") == true then' not found in 'function PickaxeCarry.isSwinging(character): boolean\n\tif not character then\n\t\treturn false\n\tend\n\tif character:GetAttribute(PickaxeCarry.SWING_FRAME_ATTR) ~= nil then\n\t\t\n\t\tlocal frame = character:GetAttribute(PickaxeCarry.SWING_FRAME_ATTR)\n\t\tif type(frame) == "number" and frame == frame and frame >= 0 and frame ~= math.huge then\n\t\t\treturn true\n\t\tend\n\tend\n\treturn character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR) == PickaxeCarry.COMBO_ACTIVE\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round02  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p12_pickaxe.py 2  # after fix
+----------------------------------------------------------------------
+Ran 425 tests in 0.319s
+
+OK

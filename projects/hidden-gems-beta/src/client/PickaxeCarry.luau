@@ -58,6 +58,10 @@ function PickaxeCarry.isSwinging(character): boolean
 	if not character then
 		return false
 	end
+	-- Pass 12 round 2: a completed swing ends the carry gate even if stale attributes remain.
+	if character:GetAttribute("HG_SwingDone") == true then
+		return false
+	end
 	if character:GetAttribute(PickaxeCarry.SWING_FRAME_ATTR) ~= nil then
 		-- Pass 12 round 1: only a finite, non-negative frame number is a live swing.
 		local frame = character:GetAttribute(PickaxeCarry.SWING_FRAME_ATTR)

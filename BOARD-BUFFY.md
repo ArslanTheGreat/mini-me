@@ -1,5 +1,12 @@
 ### [2026-12-17 01:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 02: PickaxeCarry.isSwinging ends when HG_SwingDone is true (TEST ONLY)**
+
+A stale HG_SwingFrameNow or active combo phase kept the swing gate true even after HG_SwingDone was set, so the pickaxe never returned to the shoulder carry.
+isSwinging now returns false first when HG_SwingDone is true. Focused pass 12 round 02 test passes; all 425 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 01: PickaxeCarry.isSwinging rejects a non-finite or invalid swing frame (TEST ONLY)**
 
 isSwinging treated any non-nil HG_SwingFrameNow value as a live swing, so a boolean, text, negative, NaN or infinite value locked the pickaxe in the swing grip for ever.
