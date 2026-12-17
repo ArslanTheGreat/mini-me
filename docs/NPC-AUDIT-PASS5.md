@@ -61,4 +61,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round09.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - walk shoulders roll with the stride
+
+- **Fault / gap:** walkers swung arms only on X, with no shoulder roll. Fix: the shoulders add a small opposite Z roll around their C0 while walking.
+- **Test:** `scripts/test/test_npc_pass5_round10.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

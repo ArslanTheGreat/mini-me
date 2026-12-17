@@ -1518,3 +1518,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 5 v794 | 07 | Fault: idle NPCs kept swaying their hips even when a same-level player stood close, so they looked distracted. Fix: animateIdle sets attentive and zeroes the sway within 12 studs on the same level. | pending | TEST ONLY |
 | npc pass 5 v794 | 08 | Fault: walkers had the same fixed head bob at every speed. Fix: the neck bob multiplies by a speed factor clamped from 0.8 to 1.2. | pending | TEST ONLY |
 | npc pass 5 v794 | 09 | Fault: every idle NPC scanned with the same 0.28 head turn. Fix: stand reads PersonArea into scanScale (street 1.3, plaza/town 1, shop/well/deepwell 0.8, forge 0.6) and animateIdle scales the scan. | pending | TEST ONLY |
+| npc pass 5 v794 | 10 | Fault: walkers swung arms only on X, with no shoulder roll. Fix: the shoulders add a small opposite Z roll around their C0 while walking. | pending | TEST ONLY |

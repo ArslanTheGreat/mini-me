@@ -1,5 +1,12 @@
 ### [2026-12-17 15:30] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 10: walk shoulders roll with the stride (TEST ONLY)**
+
+walkers swung arms only on X, with no shoulder roll. Fix: the shoulders add a small opposite Z roll around their C0 while walking.
+test_npc_pass5_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:30] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 09: head scan range varies by area (TEST ONLY)**
 
 every idle NPC scanned with the same 0.28 head turn. Fix: stand reads PersonArea into scanScale (street 1.3, plaza/town 1, shop/well/deepwell 0.8, forge 0.6) and animateIdle scales the scan.
