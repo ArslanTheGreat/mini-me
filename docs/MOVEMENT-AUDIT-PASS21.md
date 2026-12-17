@@ -61,3 +61,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 08 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** strafe, backpedal and diagonal walk with large finite move values; HG_Stride axis stays finite and unit length, never (0, 0).
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 09 - PlayerMoves wall run velocity guard (fix)
+**Roasted:** While wall running, PlayerMoves copied root.AssemblyLinearVelocity.X and Z straight into a new velocity with Y zero. A NaN or infinite horizontal component was written straight back every frame, so the wall run kept a poisoned velocity instead of falling back to zero.
+**Fixed:** The wall run block now checks X, Y and Z for NaN or infinite values and replaces a corrupt velocity with Vector3.zero before the existing Vector3.new(v.X, 0, v.Z) write; the pinned wall run write line is unchanged.
+**Verified:** TEST ONLY. Round 09 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** wall run with a probe forcing a NaN or infinite horizontal velocity; the horizontal velocity resets to zero and the run continues finite with no NaN position.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

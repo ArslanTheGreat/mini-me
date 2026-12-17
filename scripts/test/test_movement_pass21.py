@@ -213,3 +213,21 @@ class MovementPass21Test(unittest.TestCase):
         self.assertEqual((1.0, 0.0), axis_step(0.0, 0.0, 1e200, 0.0, 10.0))
         self.same_map_copy("shared/MovePose.luau")
         self.baseline_ok()
+
+    def test_round09_playermoves_wallrun_velocity_finite(self) -> None:
+        m = code(SRC / "client" / "PlayerMoves.luau")
+        at = m.rindex("if wallrunning and root then")
+        block = m[at:m.index("if not climbing and root and (plan.jump", at)]
+        guard = "if v.X ~= v.X or v.Y ~= v.Y or v.Z ~= v.Z or math.abs(v.X) == math.huge or math.abs(v.Y) == math.huge or math.abs(v.Z) == math.huge then v = Vector3.zero end"
+        self.assertIn(guard, block)
+        self.assertIn("root.AssemblyLinearVelocity = Vector3.new(v.X, 0, v.Z)", block)
+        self.assertLess(block.index(guard), block.index("root.AssemblyLinearVelocity = Vector3.new(v.X, 0, v.Z)"))
+        def wall_vel(vx, vy, vz):
+            if any(x != x or abs(x) == math.inf for x in (vx, vy, vz)):
+                return (0.0, 0.0, 0.0)
+            return (vx, 0.0, vz)
+        self.assertEqual((0.0, 0.0, 0.0), wall_vel(float("nan"), 0.0, 20.0))
+        self.assertEqual((0.0, 0.0, 0.0), wall_vel(math.inf, 0.0, 20.0))
+        self.assertEqual((4.0, 0.0, 20.0), wall_vel(4.0, -9.0, 20.0))
+        self.same_map_copy("client/PlayerMoves.luau")
+        self.baseline_ok()

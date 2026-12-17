@@ -1,5 +1,13 @@
 ### [2026-12-17 03:22] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 09: PlayerMoves wall run velocity copy rejects non-finite components (TEST ONLY)**
+
+Fault: PlayerMoves wall run block copied raw velocity X and Z into Vector3.new(v.X, 0, v.Z); a NaN or infinite component stayed in the velocity.
+Fix: wall run branch now replaces a non-finite velocity vector with Vector3.zero before the existing Vector3.new(v.X, 0, v.Z) assignment.
+Focused pass 21 round 09 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 08: MovePose travelAxis and axisStep normalize huge finite inputs (TEST ONLY)**
 
 Fault: MovePose.travelAxis and axisStep overflowed magnitude on huge finite components and returned (0, 0) instead of a normalized axis.

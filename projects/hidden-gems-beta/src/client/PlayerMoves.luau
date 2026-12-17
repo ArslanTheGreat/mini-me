@@ -851,6 +851,7 @@ local function stepSprint(dt)
 	end
 	if wallrunning and root then
 		local v = root.AssemblyLinearVelocity
+		if v.X ~= v.X or v.Y ~= v.Y or v.Z ~= v.Z or math.abs(v.X) == math.huge or math.abs(v.Y) == math.huge or math.abs(v.Z) == math.huge then v = Vector3.zero end
 		root.AssemblyLinearVelocity = Vector3.new(v.X, 0, v.Z)
 	end
 	if not climbing and root and (plan.jump or (plan.lift or 0) > 0) then
