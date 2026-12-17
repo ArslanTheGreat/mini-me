@@ -269,6 +269,10 @@ function Pickaxe.fit(tool)
 	end)
 	local before = handle.Size
 	local longest = math.max(before.X, before.Y, before.Z)
+	-- Pass 4 round 7: a zero-size Handle cannot be fitted; leave it alone so the client retries.
+	if longest <= 0 then
+		return nil
+	end
 	local factor = 1
 	if longest > 0 and math.abs(longest - PickaxeTiers.TARGET_STUDS) > 0.05 then
 		factor = PickaxeTiers.TARGET_STUDS / longest

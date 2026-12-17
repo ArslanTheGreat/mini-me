@@ -100,6 +100,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 4 round 07** - Return nil from Pickaxe.fit for a zero-size Handle. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round07.py`. Proof: `captures/pickaxe-audit-pass4/round-07/`.
+
 - **Pass 4 round 06** - Run Pickaxe.fit only for the pickaxe in ToolOwn.sync. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round06.py`. Proof: `captures/pickaxe-audit-pass4/round-06/`.
 
 - **Pass 4 round 05** - Read the equipped pickaxe Tier in MineLife.swingGap. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round05.py`. Proof: `captures/pickaxe-audit-pass4/round-05/`.
