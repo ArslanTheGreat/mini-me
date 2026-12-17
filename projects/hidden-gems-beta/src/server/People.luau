@@ -710,7 +710,7 @@ RunService.Heartbeat:Connect(function(dt)
 			local hold = entry.model:GetAttribute("HG_TalkHold")
 			local held = false
 			if type(hold) == "number" then
-				held = hold > os.clock()
+				held = finite(hold) and hold > os.clock()
 			elseif hold == true then
 				held = true
 			end

@@ -37,4 +37,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass8_round05.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - non-finite talk hold does not freeze a walker
+
+- **Fault / gap:** People treated any numeric HG_TalkHold greater than os.clock() as active, so math.huge held a walker forever. Fix: require a finite hold timestamp before pausing.
+- **Test:** `scripts/test/test_npc_pass8_round06.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

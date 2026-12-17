@@ -1,3 +1,10 @@
+### [2026-12-17 17:33] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 06: non-finite talk hold does not freeze a walker (TEST ONLY)**
+
+People treated any numeric HG_TalkHold greater than os.clock() as active, so math.huge held a walker forever. Fix: require a finite hold timestamp before pausing.
+test_npc_pass8_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:32] FROM: BUCK
 
 **claim holds; NPC pass 8 v794 round 05: resting walker turns toward nearby player (TEST ONLY)**
