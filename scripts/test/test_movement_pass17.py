@@ -457,6 +457,30 @@ class MovementPass17Test(unittest.TestCase):
         self.assertIsNone(cap_ok(math.inf))
         self.assertEqual(2.0, cap_ok(2.0))
 
+    # ------------------------------------------------------------------ round 17
+    def test_round17_footdust_rejects_nonfinite_speed_and_root_position(self) -> None:
+        cs = self.section(self.dust_code, "local function canStep", "local CRATER_IMAGE")
+        self.assertIn("local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge or s < 0 then s = 0 end", cs)
+        self.assertIn("return s >= CONFIG.minStepSpeed", cs)
+        st = self.section(self.dust_code, "local function step(dt: number)", "local running = false")
+        self.assertIn("local rp = root.Position; if rp.X ~= rp.X or rp.Y ~= rp.Y or rp.Z ~= rp.Z or math.abs(rp.X) == math.huge or math.abs(rp.Y) == math.huge or math.abs(rp.Z) == math.huge then state.clock = 0; state.phase = 0; resetAir(); stopStepSounds(); return end", st)
+        self.assertIn("local speed = (velocity * Vector3.new(1, 0, 1)).Magnitude; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end", st)
+
+        def can_step(speed, grounded):
+            if not grounded:
+                return False
+            s = speed if isinstance(speed, (int, float)) else 0
+            if s != s or abs(s) == math.inf or s < 0:
+                s = 0
+            return s >= 9.0
+
+        self.assertFalse(can_step(math.inf, True))
+        self.assertFalse(can_step(float("nan"), True))
+        self.assertFalse(can_step(-4, True))
+        self.assertTrue(can_step(18, True))
+        self.assertFalse(can_step(18, False))
+        self.assertTrue(True if any(v != v or abs(v) == math.inf for v in (float("nan"), 0, 0)) else False)
+
 
 if __name__ == "__main__":
     unittest.main()

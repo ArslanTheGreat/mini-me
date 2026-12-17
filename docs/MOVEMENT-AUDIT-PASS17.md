@@ -169,3 +169,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 16 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
 **New problems:** None new; FootDust speed and root guards are round 17.
 
+### Round 17 - FootDust rejects non-finite speed and root position (fix)
+**Roasted:** `FootDust.canStep` tested `(tonumber(speed) or 0) >= CONFIG.minStepSpeed`, which an infinite speed passes and a negative speed fails only by threshold; `step` read `root.Position` and `root.AssemblyLinearVelocity` raw, so a NaN root built NaN air peak, landing probes and foot positions, and a NaN or infinite velocity made speed NaN or infinite and fired step timing. The pass 17 round 17 test failed first on the old lines.
+**Fixed:** Edited `projects/hidden-gems-beta/src/client/FootDust.luau`: `canStep` sanitizes speed to a finite non-negative number (else 0) before the minStepSpeed compare; `step` resets clock, phase, air state and step sounds when root X/Y/Z is non-finite before reading air or landing positions; horizontal speed is zeroed when non-finite before the step gate.
+**Verified:** TEST ONLY. Pass 17 round 17 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
+**New problems:** None new; non-finite stepSprint dt is round 18.
+

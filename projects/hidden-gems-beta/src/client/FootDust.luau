@@ -107,7 +107,8 @@ local function canStep(speed: number, grounded: boolean): boolean
 	if not grounded then
 		return false
 	end
-	return (tonumber(speed) or 0) >= CONFIG.minStepSpeed
+	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge or s < 0 then s = 0 end
+	return s >= CONFIG.minStepSpeed
 end
 
 -- PASS 328: THE INDENTATION AND THE CHUNKS. The old big dark CrackedLava disc is gone. The pooled slot
@@ -768,6 +769,7 @@ local function step(dt: number): ()
 		stopStepSounds()
 		return
 	end
+	local rp = root.Position; if rp.X ~= rp.X or rp.Y ~= rp.Y or rp.Z ~= rp.Z or math.abs(rp.X) == math.huge or math.abs(rp.Y) == math.huge or math.abs(rp.Z) == math.huge then state.clock = 0; state.phase = 0; resetAir(); stopStepSounds(); return end
 	local hstate = humanoid:GetState()
 	local onFloor = humanoid.FloorMaterial ~= Enum.Material.Air
 	local air = hstate == Enum.HumanoidStateType.Jumping or hstate == Enum.HumanoidStateType.Freefall or not onFloor
@@ -798,7 +800,7 @@ local function step(dt: number): ()
 	end
 
 	local velocity = root.AssemblyLinearVelocity
-	local speed = (velocity * Vector3.new(1, 0, 1)).Magnitude
+	local speed = (velocity * Vector3.new(1, 0, 1)).Magnitude; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
 	if not grounded or not canStep(speed, grounded) then
 		state.clock = 0
 		state.phase = 0

@@ -1,3 +1,10 @@
+### [2026-12-17 00:38] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 17: FootDust rejects non-finite speed and root position (TEST ONLY)**
+
+FootDust canStep sanitizes speed; step resets on non-finite root position and zeroes non-finite speed; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:37] FROM: BUCK
 
 **claim holds; movement audit pass 17 round 16: StancePoseRunner capture and round2 reject non-finite HipHeight (TEST ONLY)**
