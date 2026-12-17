@@ -1,5 +1,12 @@
 ### [2026-12-17 02:57] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 15: MineLifeClient.hookTool resets the pattern when ToolId changes (TEST ONLY)**
+
+Pattern reset only ran on Equipped or Unequipped while the ToolId was already pickaxe, so a ToolId swap or late ToolId left the old pattern stage and cooldown active.
+hookTool now connects a ToolId attribute watcher that resets the pattern, stops the pattern loop, publishes idle and clears nextSwingAt on any ToolId change. Focused pass 15 round 15 test passes; all 498 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 14: MineLifeClient.startStrike rejects an aim whose magnitude overflows (TEST ONLY)**
 
 startStrike rejected infinite components and tiny aim, but huge finite camera components made aim.Magnitude infinite and still passed the overflowed aim to faceAim, the log and the Swing remote.

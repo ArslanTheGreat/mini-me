@@ -879,6 +879,13 @@ local function hookTool(tool: Instance)
 	end
 	hooked[tool] = true
 	local asTool = tool :: Tool
+	-- Pass 15 round 15: a ToolId swap or late ToolId must reset the pattern to straight down at once.
+	tool:GetAttributeChangedSignal("ToolId"):Connect(function()
+		PickaxeClip.patternReset(pattern)
+		stopPatternLoop()
+		publishPattern(0, "idle", false)
+		nextSwingAt = 0
+	end)
 	asTool.Activated:Connect(function()
 		if tool:GetAttribute("ToolId") == "pickaxe" then
 			swing()

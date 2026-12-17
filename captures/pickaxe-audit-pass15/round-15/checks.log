@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 15 ROUND 15
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass15_round15.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round15  # before fix
+F
+======================================================================
+FAIL: test_hook_tool_tool_id_watcher_resets_pattern (scripts.test.test_pickaxe_pass15_round15.PickaxePass15Round15Test.test_hook_tool_tool_id_watcher_resets_pattern)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass15_round15.py", line 18, in test_hook_tool_tool_id_watcher_resets_pattern
+    self.assertIn(watcher, hook)
+AssertionError: 'tool:GetAttributeChangedSignal("ToolId"):Connect(function()' not found in 'local function hookTool(tool: Instance)\n\tif not tool:IsA("Tool") or hooked[tool] then\n\t\treturn\n\tend\n\thooked[tool] = true\n\tlocal asTool = tool :: Tool\n\tasTool.Activated:Connect(function()\n\t\tif tool:GetAttribute("ToolId") == "pickaxe" then\n\t\t\tswing()\n\t\tend\n\tend)\n\tasTool.Equipped:Connect(function()\n\t\tif tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tPickaxeClip.patternReset(pattern)\n\t\tstopPatternLoop()\n\t\tpublishPattern(0, "idle", false)\n\t\tnextSwingAt = 0\n\t\tlocal mark = tool:FindFirstChild("toolanim")\n\t\tprint(string.format("[Swing] %s equipped, pattern reset to straight down, swing mark %s", tool.Name,\n\t\t\tif mark and mark:IsA("StringValue") then mark.Value else "none, the Animator clip swings the arm"))\n\tend)\n\tasTool.Unequipped:Connect(function()\n\t\tif tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\t\treturn\n\t\tend\n\t\t\n\t\t\n\t\t\n\t\tPickaxeClip.patternReset(pattern)\n\t\tstopPatternLoop()\n\t\tpublishPattern(0, "idle", false)\n\t\tnextSwingAt = 0\n\t\tprint(string.format("[Swing] %s put away", tool.Name))\n\tend)\n\tprint(string.format("[Swing] tool hooked: %s, Handle %s, RequiresHandle %s", tool.Name,\n\t\ttostring(tool:FindFirstChild("Handle") ~= nil), tostring(asTool.RequiresHandle)))\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round15  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p15_pickaxe.py 15  # after fix
+----------------------------------------------------------------------
+Ran 498 tests in 0.445s
+
+OK
