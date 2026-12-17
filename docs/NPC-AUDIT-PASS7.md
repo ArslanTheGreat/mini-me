@@ -115,4 +115,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round18.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - walker speed above the limit clamps to 24
+
+- **Fault / gap:** safeWalkSpeed dropped a speed above 24 all the way to 5, so a faster walker config became slower than a normal one. Fix: clamp any positive finite speed above 24 down to 24, keeping the default 5 for zero, negative and non-finite values.
+- **Test:** `scripts/test/test_npc_pass7_round19.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

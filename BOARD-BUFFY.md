@@ -1,5 +1,12 @@
 ### [2026-12-17 17:13] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 19: walker speed above the limit clamps to 24 (TEST ONLY)**
+
+safeWalkSpeed dropped a speed above 24 all the way to 5, so a faster walker config became slower than a normal one. Fix: clamp any positive finite speed above 24 down to 24, keeping the default 5 for zero, negative and non-finite values.
+test_npc_pass7_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:13] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 18: TownFolk reserves walker loops before stander fallback spots (TEST ONLY)**
 
 TownFolk built people in FOLK order, so standers ran findSpot before walker loops reserved their points and a fallback spot could land on a path. Fix: build in two passes, walkers first, then standers, with the same loop reserved before any stander fallback.
