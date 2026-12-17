@@ -243,6 +243,11 @@ function Market.request(player,id,action)
 	if action=="buy" or id=="anchor" or id=="hoverboard" then task.spawn(Save.save,player) end
 	local data=Market.state(player)
 	data.line=message
+	-- Round 15: refresh the HUD toast on a purchase so an old line (Took Tier 1 core...) is replaced.
+	if action=="buy" then
+		local okToast,errToast=pcall(Save.toast,player,string.gsub(message,"^bought ","Bought "))
+		if not okToast then print("[Shop] toast update failed: "..tostring(errToast)) end
+	end
 	return data
 end
 function Market.stall()

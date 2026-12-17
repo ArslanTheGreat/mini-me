@@ -108,28 +108,29 @@ local function boundsOf(instance: any)
 	end
 	local minX, maxX, minY, maxY, minZ, maxZ = math.huge, -math.huge, math.huge, -math.huge, math.huge, -math.huge
 	local found = false
-	local function take(centre, extent)
-		minX = math.min(minX, centre.X - extent.X / 2)
-		maxX = math.max(maxX, centre.X + extent.X / 2)
-		minY = math.min(minY, centre.Y - extent.Y / 2)
-		maxY = math.max(maxY, centre.Y + extent.Y / 2)
-		minZ = math.min(minZ, centre.Z - extent.Z / 2)
-		maxZ = math.max(maxZ, centre.Z + extent.Z / 2)
+	local function takePart(part: any)
+		local cf, sz = part.CFrame, part.Size
+		for _, sx in ipairs({ -1, 1 }) do
+			for _, sy in ipairs({ -1, 1 }) do
+				for _, sz2 in ipairs({ -1, 1 }) do
+					local v = cf:PointToWorldSpace(Vector3.new(sx * sz.X / 2, sy * sz.Y / 2, sz2 * sz.Z / 2))
+					minX = math.min(minX, v.X)
+					maxX = math.max(maxX, v.X)
+					minY = math.min(minY, v.Y)
+					maxY = math.max(maxY, v.Y)
+					minZ = math.min(minZ, v.Z)
+					maxZ = math.max(maxZ, v.Z)
+				end
+			end
+		end
 		found = true
 	end
-	if instance:IsA("Model") then
-		local ok, centre, extent = pcall(function()
-			return instance:GetBoundingBox()
-		end)
-		if ok and centre then
-			take(centre, extent)
-		end
-	elseif instance:IsA("BasePart") then
-		take(instance.Position, instance.Size)
+	if instance:IsA("BasePart") then
+		takePart(instance)
 	else
 		for _, part in ipairs(instance:GetDescendants()) do
 			if part:IsA("BasePart") then
-				take(part.Position, part.Size)
+				takePart(part)
 			end
 		end
 	end
@@ -208,6 +209,12 @@ function CaveLight.measure(): { any }
 		boundsOf(holder and holder:FindFirstChild("Pocket_timber")),
 		boundsOf(holder and holder:FindFirstChild("Pocket_dark")),
 	})
+	if mine then
+		-- Round 15: the mine mouth sits at the surface and the town stands above the tiers. The street is
+		-- not a cave: the Bank and the other surface buildings are above y 0, so the mine look stops at
+		-- ground level and only starts when the player steps down into the shaft.
+		mine.maxY = math.min(mine.maxY, 0)
+	end
 	local vault = union({
 		boundsOf(holder and holder:FindFirstChild("Tier_vault")),
 		boundsOf(holder and holder:FindFirstChild("Pocket_vault")),
