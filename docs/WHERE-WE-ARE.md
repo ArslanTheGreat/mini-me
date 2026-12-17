@@ -1,3 +1,11 @@
+## Update 2026-12-17 14:04 Central (Thursday) - pickaxe feel pass 3 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 3 rounds closed on the repo side: carry turn/strafe/backpedal/pivot/air/deadzone/snap guard; STAGE_SWING rows and swingFeel; slash sweep/afterglow/pop/core heat; impact hold; spark core heat and stagger; shared hit palette, streak heat, bar tween guard; FEEL_PASS 3. 623 pickaxe tests OK; 0 Studio Play frames; checklist owed on TahaLaptop.
+
+## Update 2026-12-17 14:03 Central (Thursday) - pickaxe feel pass 3 round 20 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 20 (TEST ONLY): pass 3 summary, proof doc, ledger rows, parity and scope; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:01 Central (Thursday) - pickaxe feel pass 3 round 19 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 19 (TEST ONLY): impact bar tween is cancelled on the next hit; focused test OK; 0 Studio Play frames.

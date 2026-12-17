@@ -118,3 +118,27 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round19.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 20 — pass 3 summary, proof doc, ledger rows, parity and scope
+- Fault: pass 3 had no single ready summary, no closed proof document or ledger rows, and no final parity and scope guard.
+- Fix: sets FEEL_PASS 3 in PickaxeCarry and PickaxeJuice, updates feelSummary and the carry and juice pass 3 ready prints, and guards BETA and map copies byte-identical with the locked contract and no .Transform, no R15, no trail, aura, flash, pointlight or attachment.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round20.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Close-out (TEST ONLY, 0 Studio Play frames)
+- Baseline: v794, R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15, no save, no publish, `SAVE-LOCK.md` read only, Boofy read-only files and other lanes' files (NPC, world/HUD/map, floating cards) untouched.
+- Locked contract kept: one hit per click, three-swing pattern, bare hand nothing, 30 fps, 20 frames, contact frame 7 (`7/30 s`), trail/aura/flash false, no tool trail/aura/pointlight/attachment.
+- Rounds 1-8: shoulder carry through turning and strafing: strafe lean, backpedal pull, turn bank and head lag, sharp pivot dip, strafe step sway and bob, air cut, motion deadzones, yaw snap guard for teleports.
+- Rounds 9-14: per-stage swing read: shared STAGE_SWING rows and `swingFeel`, left/right slash sweep order, stage afterglow and pop, slash stage core heat (with stage read before hot mix), stage impact frame and bar hold, stage spark core heat.
+- Rounds 15-19: hit together: shared `hitHot` palette for slash, sparks, impact frame and accent bar; staggered spark burst; streak heat shared by slash, sparks and impact; tracked impact bar tween cancelled on the next hit.
+- Round 20: FEEL_PASS 3, feelSummary, carry and juice pass 3 ready prints, BETA/map parity and locked contract scope guard.
+- Ledger: 20 `pickaxe feel pass 3` rows, all TEST ONLY.
+- Checks: all 20 focused tests failed first then passed; `test_pickaxe*.py` clean after the pass 3 updates; `maintain.py` mirror clean; `proof_ledger.py --check` clean; map copies byte-identical.
+
+## Studio Play checklist owed on TahaLaptop (no frames from this cloud VM)
+- [ ] Idle carry still sits on the right shoulder and breathes subtly; strafe left/right leans and bends the handle with the step; backpedal pulls it toward the chest.
+- [ ] Turning left/right banks the pickaxe with head lag; sharp stationary pivot dips it near the shoulder and settles; small drift does not jitter the carry; teleport/respawn does not throw the carry.
+- [ ] Jump/landing cuts strafe lean and step sway; check `HG_PickCarryStrafe`, `HG_PickCarryBack`, `HG_PickCarryTurn`, `HG_PickCarryPivot`.
+- [ ] Three-swing read: down opener neutral; left diagonal sweeps the other way, lands quicker with a smaller pop; right diagonal lingers longer, burns hotter and pops bigger; check slash direction, afterglow, core colour and impact/spark heat.
+- [ ] Hit together: slash, impact frame wash, accent bar and staggered sparks share the stage palette and streak heat on fast hits; rapid hits keep the bar alive; check no bar flicker and clean pooled reset.
+- [ ] Locked contract on device: one hit per click, three-swing pattern, bare hand nothing, 30 fps/20 frames/contact frame 7, no trail/aura/pointlight/attachment on the tool, no `Right Shoulder.Transform`, no R15; death/unequip/respawn cleanup; mobile performance; pass 3 ready prints in Output.
+- [ ] Save the Studio Play frames on TahaLaptop before any round is marked done. No save and no publish by this lane.
