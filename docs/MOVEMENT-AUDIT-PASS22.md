@@ -145,3 +145,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk while a probe sets Humanoid.WalkSpeed to NaN or math.huge for a second: HG_MoveWalkSpeed stays the sanitized Config walk speed and report does not run every frame; normal 18 and 26 speed changes still refresh HG_MoveWalkSpeed.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 20 - PlayerMoves CharacterAdded clears parkour, slide, roll, dash, wall run and boost attributes and caches at once (fix)
+**Roasted:** On a new character PlayerMoves cleared stance and climb attributes at once but left HG_Vault, HG_VaultHeight, HG_VaultSpeed, HG_Slide, HG_SlideHeight, HG_Roll, HG_Dash, HG_WallRun and HG_Boost plus lastSlide, lastSlideHeight, lastRoll, lastDash, lastWallRun and lastBoost from the old life until the 0.6 s resetSpawn settle, so a fresh body could start in a stale vault, slide, roll, dash, wall run or boost state.
+**Fixed:** The CharacterAdded handler now clears all nine parkour attributes on the player and the new character to false or 0 before preserveStanceOnSettle and task.wait(0.6), and sets lastSlide, lastSlideHeight, lastRoll, lastDash, lastWallRun and lastBoost to nil so the next write publishes a fresh false or 0 even if the value matches the default.
+**Verified:** TEST ONLY. Round 20 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** die or respawn during a slide, roll, dash, vault, wall run or boost and read the new character attributes immediately: HG_Vault, HG_Slide, HG_Roll, HG_Dash, HG_WallRun and HG_Boost read false, HG_VaultHeight, HG_VaultSpeed and HG_SlideHeight read 0, and after the 0.6 s settle the body stands and walks normally.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

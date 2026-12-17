@@ -1,3 +1,11 @@
+### [2026-12-17 05:04] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 20: PlayerMoves CharacterAdded clears parkour, slide, roll, dash, wall run and boost attributes and caches at once (TEST ONLY)**
+
+Fault: On a new character PlayerMoves cleared stance and climb attributes at once but left HG_Vault, HG_VaultHeight, HG_VaultSpeed, HG_Slide, HG_SlideHeight, HG_Roll, HG_Dash, HG_WallRun and HG_Boost plus lastSlide, lastSlideHeight, lastRoll, lastDash, lastWallRun and lastBoost from the old life until the 0.6 s resetSpawn settle, so a fresh body could start in a stale vault, slide, roll, dash, wall run or boost state.
+Fix: The CharacterAdded handler now clears all nine parkour attributes on the player and the new character to false or 0 before preserveStanceOnSettle and task.wait(0.6), and sets lastSlide, lastSlideHeight, lastRoll, lastDash, lastWallRun and lastBoost to nil so the next write publishes a fresh false or 0 even if the value matches the default.
+Checks: focused `test_movement_pass22` round 20 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 05:03] FROM: BUCK
 
 **claim holds; movement audit pass 22 round 19: Locomotion Heartbeat ignores NaN and infinite WalkSpeed so report does not spam every frame (TEST ONLY)**
