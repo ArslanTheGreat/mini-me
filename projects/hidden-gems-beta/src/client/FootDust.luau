@@ -732,7 +732,7 @@ local function resetAir(): ()
 end
 
 local function step(dt: number): ()
-	if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; updateChunks(dt)
+	if type(dt) == "number" and math.abs(dt) == math.huge then dt = 0 end; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; updateChunks(dt)
 	if not CONFIG.enabled then
 		return
 	end

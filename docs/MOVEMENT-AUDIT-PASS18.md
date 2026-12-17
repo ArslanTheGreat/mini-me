@@ -87,3 +87,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** Moved an infinite-dt clamp ahead of the existing guard (which stays intact for pass 16 pin), and added finiteVector/finiteCFrame checks on RootJoint C0, Transform and C1 before torsoRel; BETA and map copy synced.
 **Verified:** TEST ONLY. Round 11 test `test_round11_movestride_guards_root_transform_and_infinite_dt` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; GAIT R3 torso compensation and RootJoint read-only behavior stay untouched. No Studio Play frames yet; Play debt stays open.
+
+### Round 12 - FootDust step rejects infinite dt before updateChunks (fix)
+**Roasted:** The dt guard rejected NaN and negatives but not math.huge, so an infinite frame advanced state.phase to NaN and handed infinite dt to updateChunks. Every later canStep and chunk check then stayed false.
+**Fixed:** Added a finite type-number infinite-dt clamp to 0 before the existing dt guard and updateChunks call, preserving the pass 16 pinned substring; map copy synced.
+**Verified:** TEST ONLY. Round 12 test `test_round12_footdust_step_rejects_infinite_dt` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; 60 fps phase, seconds, and chunk update timing stay unchanged. No Studio Play frames yet; Play debt stays open.
