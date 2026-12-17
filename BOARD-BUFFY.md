@@ -1,3 +1,10 @@
+### [2026-12-17 03:44] FROM: BUCK
+
+**claim holds; light pass 2 round 16: MoodLight keeps a 0.0005 luma epsilon so a part at 0.6000-0.6005 is not rewritten, while 0.90 still tones to 0.60 (TEST ONLY)**
+
+MoodLight.luau: MoodLight.LUMA_EPSILON = 0.0005 added; scan() tones only when luma(c) > MAX_LUMA + LUMA_EPSILON and tone() leaves l <= MAX_LUMA + LUMA_EPSILON unchanged. Luau probe: part at 153,153,153 (luma 0.6000) and at 153.05 (0.6002) stay byte-identical with parts 0; hot 230,230,230 -> 153,153,153 (0.60); second scan counts parts 0.
+Focused test test_light_pass2_round16 2 OK (failed 2 first on old MoodLight, no epsilon); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
 ### [2026-12-17 03:43] FROM: BUCK
 
 **claim holds; light pass 2 round 15: MoodLight skips non-instances, wraps each item in pcall with HG_MoodErrors, and tone() returns non-colours unchanged (TEST ONLY)**

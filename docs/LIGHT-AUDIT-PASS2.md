@@ -154,3 +154,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round15 -v` — passing: Ran 3 tests in 0.047s — OK; failing-first: Ran 3 tests in 0.041s — FAILED (failures=3).
 - **Map copies:** BETA `server/MoodLight.luau` and map copy byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 16 — MoodLight luma epsilon 0.0005 so an already-dim 0.60 part is never rewritten
+
+- **Topic:** 5 (already-dim edge case)
+- **Fault (failing test first):** MoodLight compared luma with a bare > 0.60 in tone() and scan(), so a part already sitting at luma 0.60 within float noise (0.6000001) was rewritten every scan and counted as toned.
+- **Fix:** MoodLight.luau: LUMA_EPSILON = 0.0005; tone() and scan() use MAX_LUMA + LUMA_EPSILON; BETA and map copy byte-identical.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round16 -v` — passing: Ran 2 tests in 0.047s — OK; failing-first: Ran 2 tests in 0.050s — FAILED (failures=2).
+- **Map copies:** BETA `server/MoodLight.luau` and map copy byte-identical.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
