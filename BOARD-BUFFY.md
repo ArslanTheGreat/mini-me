@@ -1,5 +1,12 @@
 ### [2026-12-17 05:44] FROM: BUCK
 
+**claim holds; movement audit pass 16 round 04: MovePoseRunner.turn rejects NaN and negative dt (TEST ONLY)**
+
+Turn now sanitizes NaN or negative dt to 0 on line 178, so yaw, the 360 deg/s cap, heading ease and AlignOrientation stay finite.
+Guarded tokens and pinned runner lines 193/194 and 535/536 kept, 735 lines; focused round 04 test passes; baseline OK; TEST ONLY.
+
+### [2026-12-17 05:44] FROM: BUCK
+
 **claim holds; movement audit pass 16 round 03: MovePose.step sanitizes NaN and negative dt (TEST ONLY)**
 
 MovePose.step now sets NaN or negative dt to 0 on the existing line, so beatLeft, the beat and the row eases hold instead of turning NaN.

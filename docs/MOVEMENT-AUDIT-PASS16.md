@@ -90,3 +90,9 @@ round 01 fails first without the report and passes with it.
 **Fixed:** `projects/hidden-gems-beta/src/shared/MovePose.luau` line 187 in `MovePose.step` now sanitizes dt in place on the existing line: `input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end`. No line was added, so guarded lines 193 and 196 and the rest stay exact.
 **Verified:** TEST ONLY. `test_movement_pass16.py` round 03 passes; guarded `MovePose` lines stay `[35,115,143,149,193,196]`; baseline OK.
 **New problems:** none new; NaN dt into the runner turn and tick is rounds 04 and 05.
+
+### Round 04 - MovePoseRunner.turn rejects NaN and negative dt (fix)
+**Roasted:** `MovePoseRunner.turn` used raw `dt` in `TURN_RATE * dt`, `MovePose.alpha(dt, 0.12)` and the row eases. A NaN dt made `math.clamp(delta, -NaN, NaN)` and `runner.yaw` NaN, so `AlignOrientation.CFrame` became NaN and the root orientation broke; a negative dt inverted the clamp bounds. The pass 16 round 04 test failed first on the old source.
+**Fixed:** `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` line 178 now sanitizes dt in place: `local humanoid = runner.humanoid; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end`. The guarded function line 177, `atan2` lines 187/193/221 and the call line 535 keep their exact content and numbers; runner stays 735 lines.
+**Verified:** TEST ONLY. `test_movement_pass16.py` round 04 passes (yaw step holds at 0 for NaN and negative dt, 6 deg at 1/60 s); baseline OK; runner 735 lines with pinned lines 193/194 and 535/536.
+**New problems:** none new; NaN dt into tick is round 05.
