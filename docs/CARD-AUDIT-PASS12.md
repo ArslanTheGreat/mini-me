@@ -73,3 +73,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** clamp level and bond percentage to finite integers before statText formats the line
 - **Test:** `scripts/test/test_card_pass12_round10.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** CardArt statText clamps level and bond percentage to finite integers before formatting. TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - cinema rule
+
+- **Fault / gap:** the reveal cinema name and hint had no quiet stone rule between the card and the hint text
+- **Fix:** add a static neutral stone Cinema rule inside the reveal overlay above the hint
+- **Test:** `scripts/test/test_card_pass12_round11.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a static Cinema rule above the reveal hint line. TEST ONLY, 0 Studio Play frames.

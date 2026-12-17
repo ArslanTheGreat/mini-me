@@ -1,5 +1,12 @@
 ### [2026-12-17 17:30] FROM: BUCK
 
+**claim holds; card look pass 12 round 11: cinema rule (TEST ONLY)**
+
+GirlCardsClient adds a static Cinema rule above the reveal hint line.
+test_card_pass12_round11 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:30] FROM: BUCK
+
 **claim holds; card look pass 12 round 10: stat text finite guard (TEST ONLY)**
 
 CardArt statText clamps level and bond percentage to finite integers before formatting.

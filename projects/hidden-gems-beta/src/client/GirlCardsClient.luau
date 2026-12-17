@@ -968,6 +968,16 @@ cinemaLine.TextStrokeColor3 = Color3.fromRGB(8, 6, 10)
 cinemaLine.TextStrokeTransparency = 0.4
 cinemaLine.ZIndex = 41
 cinemaLine.Parent = cinema
+local cinemaRule = Instance.new("Frame")
+cinemaRule.Name = "Cinema rule"
+cinemaRule.AnchorPoint = Vector2.new(0.5, 0.5)
+cinemaRule.Position = UDim2.new(0.5, 0, 1, -58)
+cinemaRule.Size = UDim2.fromOffset(140, 1)
+cinemaRule.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+cinemaRule.BackgroundTransparency = 0.6
+cinemaRule.BorderSizePixel = 0
+cinemaRule.ZIndex = 41
+cinemaRule.Parent = cinema
 
 -- Pass 126: the full-screen reveal opened by itself at spawn and read as "the HUD is gone". A card now only
 -- opens from a small chip in the bottom-right corner, and only when the player taps that chip.
