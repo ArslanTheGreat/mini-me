@@ -1,3 +1,13 @@
+## Update 2026-12-17 17:12 Central (Thursday) (BUCK) - card look pass 11 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files, card tests, card docs and feed edited.
+
+**Card look pass 11 (v794 baseline, wider Yu-Gi-Oh/Pokemon card style, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/CARD-AUDIT-PASS11.md`, 20 ledger rows `TEST ONLY` with round hashes. Added `Back inset top`, `Back drop base`, `Binder rule`, `Mount base`, `Mount top`, `Detail top`, `Detail rule`, `Detail foot`, `Detail mount`, Escape detail-first close, safe `CARD - name` title and dark stroke, detail scroll reset, safe detail id guard, grid tap id guard, `detailGirlId` cleanup, title reset on rejected target, sentence `TextTruncate.AtEnd`, `Title end` and `Title start` caps, pass 11 guard.
+
+**Checks:** 20 focused pass 11 tests fail-first then OK; focused card suite 339 OK (skipped=34); full suite Ran 4598 tests OK (skipped=1871); BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean. `test_map_pass3_round5` is fixed outside this lane and was not edited here.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS11.md`; card back and billboard depth, binder rule and mounts, detail panel lines and mount sleeve, detail title and scroll, Escape and close paths, title caps and long text, odd id safety and cleanup.
+
 ## Update 2026-12-17 17:05 Central (Thursday) (BUFFY) - guardian sweep 7: card pass 10, NPC pass 6, world pass 6 and pickaxe pass 19 on main, shared docs repaired (TEST ONLY)
 
 - Card pass 10 (rounds 1-20 plus close-out), NPC pass 6 (rounds 1-20 plus close-out), world pass 6 (rounds 1-20 plus close-out), pickaxe pass 19 rounds 1-20 with proof files, and movement audit pass 24 close-out are on main. NPC pass 6 worktree closed clean; `.tmp_npc/pass7-wt` started clean at `48c629fb`.

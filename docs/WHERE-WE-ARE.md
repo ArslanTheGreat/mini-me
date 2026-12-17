@@ -1,3 +1,7 @@
+## Update 2026-12-17 17:12 Central (Thursday) - card look pass 11 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 11 rounds closed on the repo side for wider Yu-Gi-Oh/Pokemon floating card look: `Back inset top`, `Back drop base`, `Binder rule`, `Mount base`/`Mount top`, `Detail top`/`Detail rule`/`Detail foot`/`Detail mount`, Escape closes detail first, safe `CARD - name` title and dark stroke, detail scroll reset, safe detail and grid ids, `detailGirlId` cleanup, title reset on bad target, sentence text truncate, `Title start`/`Title end` caps and pass 11 guard. Focused card suite OK (skipped=39); full discovery count 4598; 0 Studio Play frames; checklist owed on TahaLaptop. `test_map_pass3_round5` fixed outside lane and passes.
+
 ## Update 2026-12-17 17:05 Central (Thursday) - guardian sweep 7: card pass 10, NPC pass 6, world pass 6 and pickaxe pass 19 on main, shared docs repaired (TEST ONLY)
 
 - Card pass 10 (rounds 1-20 plus close-out), NPC pass 6 (rounds 1-20 plus close-out), world pass 6 (rounds 1-20 plus close-out), pickaxe pass 19 rounds 1-20 with proof files, and movement audit pass 24 close-out are on main. NPC pass 6 worktree closed clean; `.tmp_npc/pass7-wt` started clean at `48c629fb`.
