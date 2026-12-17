@@ -831,7 +831,10 @@ local function surfaceSeams(holder: Instance, nodes: Instance, MiningService: an
 		local hit = workspace:Raycast(Vector3.new(x, origin.Y + 80, z), Vector3.new(0, -160, 0), params)
 		local ground = if hit and hit.Normal.Y > 0.55 then hit.Position else Vector3.new(x, origin.Y + 1, z)
 		if hit ~= nil or ground.Y > -1000 then
-			local seamModel = seam(holder, def, 200 + i, CFrame.new(ground + Vector3.new(0, 2.2, 0)))
+			local seamModel = seam(holder, def, 200 + i, CFrame.new(ground + Vector3.new(0, 3.4, 0)))
+			-- the whole seam box stays above the floor, and its root rock fills the gap down to the ground
+			seamModel:SetAttribute("FloorY", ground.Y)
+			part(seamModel, "Base rock", Vector3.new(5.4, 2, 5.4), CFrame.new(ground.X, ground.Y + 1, ground.Z), def.rock, def.rockMaterial, { CanCollide = false, CanQuery = false, CanTouch = false })
 			-- the very first seam a player meets takes three hits, not four
 			seamModel:SetAttribute("Hits", 3)
 			seamModel.Name = "VillageOutcrop_" .. i

@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:23 Central (Thursday) (BUCK) - world audit pass 5 round 10 (TEST ONLY)
+
+- Fault: BETA surface seams lacked base rock/FloorY. Fix: BETA matches map 3.4 offset, FloorY and Base rock.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:23 Central (Thursday) (BUCK) - world audit pass 5 round 9 (TEST ONLY)
 
 - Fault: BETA pale lerped to white 0.45. Fix: BETA uses map dark 72,74,80 lerp 0.70.

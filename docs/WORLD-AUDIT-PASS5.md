@@ -72,4 +72,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round9.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - BETA surface seam base rock and FloorY
+
+- **Fault / gap:** BETA surface seams sat at y offset 2.2 with no Base rock or FloorY, so they could sink or leave a gap; the map copy raised them to 3.4 and added floor data.
+- **Fix:** Matched BETA surface seams to the map: raised offset 3.4, set FloorY ground.Y, added non-blocking Base rock under each seam.
+- **Test:** `scripts/test/test_world_pass5_round10.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

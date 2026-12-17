@@ -1490,4 +1490,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 5 | 6 | Fault: BETA quest board colours were too bright. Fix: BETA matches map muted marker and post colours. | 63585903 | TEST ONLY |
 | world pass 5 | 7 | Fault: BETA brazier bowl was Neon bright. Fix: BETA matches map muted Glass bowl and fire colour. | 52bbc2f6 | TEST ONLY |
 | world pass 5 | 8 | Fault: BETA seam face/shards/cracks answered queries and touches. Fix: all three get CanQuery and CanTouch false like map. | b9c84ce2 | TEST ONLY |
-| world pass 5 | 9 | Fault: BETA pale lerped to white 0.45. Fix: BETA uses map dark 72,74,80 lerp 0.70. | pending | TEST ONLY |
+| world pass 5 | 9 | Fault: BETA pale lerped to white 0.45. Fix: BETA uses map dark 72,74,80 lerp 0.70. | 25d9ee13 | TEST ONLY |
+| world pass 5 | 10 | Fault: BETA surface seams lacked base rock/FloorY. Fix: BETA matches map 3.4 offset, FloorY and Base rock. | pending | TEST ONLY |
