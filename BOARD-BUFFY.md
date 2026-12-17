@@ -1,5 +1,11 @@
 ### [2026-12-17 15:49] FROM: BUCK
 
+**claim holds; world pass 6 round 18: VillageCavern shadow rule fixed (TEST ONLY)**
+
+BETA second seam cut uses map transparent CastShadow rule; test_world_pass6_round18 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:49] FROM: BUCK
+
 **claim holds; world pass 6 round 17: Guidance canAccept guard fixed (TEST ONLY)**
 
 BETA Guidance.canAccept uses state[player] nil guard; test_world_pass6_round17 green; TEST ONLY, 0 Play frames.

@@ -128,4 +128,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round17.py` failed first (Focused test failed on record(player)), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - VillageCavern second seam cut casts transparent shadows
+
+- **Fault / gap:** BETA VillageCavern second seam cut copied CastShadow directly from transparent source parts; map disables shadows when transparency exceeds 0.05.
+- **Fix:** Apply the map transparency CastShadow rule to the second seam cut.
+- **Test:** `scripts/test/test_world_pass6_round18.py` failed first (Focused test failed on plain CastShadow), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

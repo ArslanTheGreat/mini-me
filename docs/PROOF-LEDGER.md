@@ -1569,4 +1569,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 6 | 14 | Fault: BETA FallSave ignored HG_DeepGateAt. Fix: sync map finite byGate guard. | 75b92a75 | TEST ONLY |
 | world pass 6 | 15 | Fault: BETA stuck rescue used unchecked SPOTS. Fix: sync map checked safe ground and st.n clear. | 1e717b99 | TEST ONLY |
 | world pass 6 | 16 | Fault: BETA farAway used VILLAGE_SPAWN. Fix: measure from good.Position like map. | cd9fafc2 | TEST ONLY |
-| world pass 6 | 17 | Fault: BETA canAccept used record(player). Fix: map state lookup with nil guard. | pending | TEST ONLY |
+| world pass 6 | 17 | Fault: BETA canAccept used record(player). Fix: map state lookup with nil guard. | 6d9db00f | TEST ONLY |
+| world pass 6 | 18 | Fault: BETA second seam cut kept transparent CastShadow. Fix: map transparency rule. | pending | TEST ONLY |

@@ -381,7 +381,7 @@ local function openMouth(): number
 						p.CanCollide = true
 						p.CanQuery = d.CanQuery
 						p.CanTouch = d.CanTouch
-						p.CastShadow = d.CastShadow
+						p.CastShadow = d.CastShadow and d.Transparency <= 0.05 and d.Transparency <= 0.05
 						p.CollisionGroup = d.CollisionGroup
 						p.Parent = parent
 					end
