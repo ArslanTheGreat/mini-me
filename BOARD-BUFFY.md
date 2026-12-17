@@ -1,5 +1,11 @@
 ### [2026-12-17 23:58] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 22 round 8: MineLife.loopCritter sanitizes a non-finite HG_RootSlowUntil (TEST ONLY)**
+
+MineLife.loopCritter resets a NaN or infinite HG_RootSlowUntil to 0; BETA and map copies synced; TEST ONLY.
+
+### [2026-12-17 23:58] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 22 round 7: MineLife.pickaxeInHand ignores a disabled or hidden pickaxe (TEST ONLY)**
 
 MineLife.pickaxeInHand ignores a disabled tool or hidden Handle; BETA and map copies synced; TEST ONLY.

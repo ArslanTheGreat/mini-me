@@ -548,6 +548,10 @@ local function loopCritter(creature, points: { Vector3 }, speed: number, hover: 
 			local now = os.clock()
 			local rootUntil = tonumber(creature.model:GetAttribute("HG_RootUntil")) or 0
 			local slowUntil = tonumber(creature.model:GetAttribute("HG_RootSlowUntil")) or 0
+			-- Pass 22 round 8: a non-finite slow timer must not hold the creature slow forever.
+			if not slowUntil or slowUntil ~= slowUntil or math.abs(slowUntil) == math.huge then
+				slowUntil = 0
+			end
 			if now < rootUntil then
 				-- held by Verdant roots: no movement while locked
 			else
