@@ -1,0 +1,38 @@
+{
+  "pass": 15,
+  "round": 4,
+  "title": "PickaxeCarry.step clears the carrying flag on invalid arm, torso or C1 CFrames",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "The invalid arm/torso CFrame and joint C1 CFrame branches restored grip and attributes but left st.carrying true from the earlier blend step.",
+  "fix": "Both fallback branches now set st.carrying = false before restoring the rest C0 and returning.",
+  "test_file": "scripts/test/test_pickaxe_pass15_round04.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass15_round04",
+  "pickaxe_tests": 487,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 487 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass15/round-04/checks.log",
+    "captures/pickaxe-audit-pass15/round-04/evidence.json",
+    "captures/pickaxe-audit-pass15/round-04/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "scripts/test/test_pickaxe_pass15_round04.py"
+  ]
+}

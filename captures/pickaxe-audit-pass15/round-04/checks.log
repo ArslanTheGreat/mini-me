@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 15 ROUND 04
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass15_round04.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round04  # before fix
+F
+======================================================================
+FAIL: test_carry_invalid_cframe_clears_carrying (scripts.test.test_pickaxe_pass15_round04.PickaxePass15Round04Test.test_carry_invalid_cframe_clears_carrying)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass15_round04.py", line 21, in test_carry_invalid_cframe_clears_carrying
+    self.assertIn("st.carrying = false", block)
+AssertionError: 'st.carrying = false' not found in 'if not finiteCFrame(st.arm.CFrame) or not finiteCFrame(st.torso.CFrame) then\n\t\tjoint.C0 = st.restC0\n\t\tcharacter:SetAttribute("HG_PickCarry", 0)\n\t\tcharacter:SetAttribute("HG_PickCarryState", "grip")\n\t\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round04  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p15_pickaxe.py 4  # after fix
+----------------------------------------------------------------------
+Ran 487 tests in 0.353s
+
+OK

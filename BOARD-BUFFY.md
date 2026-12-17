@@ -1,5 +1,12 @@
 ### [2026-12-17 02:55] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 04: PickaxeCarry.step clears the carrying flag on invalid arm, torso or C1 CFrames (TEST ONLY)**
+
+The invalid arm/torso CFrame and joint C1 CFrame branches restored grip and attributes but left st.carrying true from the earlier blend step.
+Both fallback branches now set st.carrying = false before restoring the rest C0 and returning. Focused pass 15 round 04 test passes; all 487 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:55] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 03: PickaxeCarry.step refuses a non-finite carry C0 product (TEST ONLY)**
 
 step built carryC0 from finite arm, torso and joint inputs, but their product can overflow to a non-finite CFrame that was then lerped into the grip joint.

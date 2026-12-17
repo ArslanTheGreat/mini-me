@@ -360,6 +360,7 @@ function PickaxeCarry.step(dt)
 	end
 	-- Pass 12 round 9: a NaN or infinite arm or torso CFrame must not write a broken sling C0.
 	if not finiteCFrame(st.arm.CFrame) or not finiteCFrame(st.torso.CFrame) then
+		st.carrying = false
 		joint.C0 = st.restC0
 		character:SetAttribute("HG_PickCarry", 0)
 		character:SetAttribute("HG_PickCarryState", "grip")
@@ -367,6 +368,7 @@ function PickaxeCarry.step(dt)
 	end
 	-- Pass 12 round 10: a NaN or infinite joint C1 must not write a broken sling C0.
 	if not finiteCFrame(joint.C1) then
+		st.carrying = false
 		joint.C0 = st.restC0
 		character:SetAttribute("HG_PickCarry", 0)
 		character:SetAttribute("HG_PickCarryState", "grip")
