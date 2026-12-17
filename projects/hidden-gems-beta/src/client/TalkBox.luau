@@ -43,6 +43,15 @@ local shown = {}
 local hideAt = 0
 local savedWalk = nil
 local savedHumanoid = nil
+local FALLBACK_WALK = 16
+
+local function finiteWalk(value): number?
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		return nil
+	end
+	return n
+end
 
 local function humanoid()
 	local character = player.Character
@@ -68,8 +77,20 @@ end
 
 local function stopWalk()
 	local hum = humanoid()
-	if hum and hum.WalkSpeed > 0 then
+	if not hum then
+		return
+	end
+	local speed = finiteWalk(hum.WalkSpeed)
+	if speed and speed > 0 then
 		savedWalk = hum.WalkSpeed
+		if type(savedWalk) ~= "number" then
+			savedWalk = speed
+		end
+		savedHumanoid = hum
+		hum.WalkSpeed = 0
+		box:SetAttribute("TalkWalk", 0)
+	elseif not speed then
+		savedWalk = FALLBACK_WALK
 		savedHumanoid = hum
 		hum.WalkSpeed = 0
 		box:SetAttribute("TalkWalk", 0)

@@ -739,6 +739,8 @@ function Guidance.accept(player: Player)
 	s.accepted = true
 	stash(player, s, true)
 	setPrompts()
+	player:SetAttribute("BETA_Toast", "Quest accepted: " .. step.title)
+	player:SetAttribute("BETA_ToastAt", os.clock())
 	print(string.format("[Guide] %s accepted step %d %s", player.Name, s.step, step.key))
 	questToast(player, "Quest accepted: " .. tostring(step.title))
 	publish(player)

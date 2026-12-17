@@ -13,12 +13,15 @@ MAP = ROOT / "projects" / "hidden-gems"
 # BETA files that intentionally differ in the map tree, because the map place adds its own
 # guards, config, exclusive girls or live round 2/3 fixes. Everything else must stay byte-identical.
 PATCHED = {
-    "Shared": {"CaveLight.luau", "Config.luau", "GemkinData.luau", "Roster.luau", "Tools.luau"},
+    "Shared": {"CaveLight.luau", "Config.luau", "GemkinData.luau", "HudLayout.luau", "Roster.luau", "Tools.luau"},
     "Server": {"FallRig.luau", "FallSave.luau", "GirlCards.luau", "Guidance.luau", "HoleGrid.luau",
-               "SeamFloor.luau", "ServerGuard.luau", "VillageCavern.luau"},
-    "Client": {"UndergroundLight.luau"},
+               "SeamFloor.luau", "ServerGuard.luau", "Shop.luau", "VillageCavern.luau"},
+    "Client": {"DeepWellClient.luau", "GuidanceHud.luau", "HudButtons.luau",
+               "UndergroundLight.luau"},
 }
 LAYERS = {"Shared": "shared", "Server": "server", "Client": "client"}
+# FieldBag is Boofy's read-only file; the map copy keeps its own older guards and is not edited here.
+STARTER_PATCHED = {"FieldBag.luau"}
 
 
 def text(path: Path) -> str:
@@ -35,15 +38,16 @@ class MapParityTests(unittest.TestCase):
             for source in sorted((BETA / beta_dir).glob("*.luau")):
                 copy = MAP / layer / source.name
                 self.assertTrue(copy.is_file(), f"missing {layer}/{source.name} in the map tree")
-        self.assertEqual(len(list((BETA / "shared").glob("*.luau"))), 39)
+        self.assertEqual(len(list((BETA / "shared").glob("*.luau"))), 41)
         self.assertEqual(len(list((BETA / "server").glob("*.luau"))), 62)
-        self.assertEqual(len(list((BETA / "client").glob("*.luau"))), 43)
+        self.assertEqual(len(list((BETA / "client").glob("*.luau"))), 46)
         starter = sorted((BETA / "starter").glob("*.luau"))
         self.assertEqual([p.name for p in starter], ["FieldBag.luau"])
         for source in starter:
             copy = MAP / "Client" / "Top" / source.name
             self.assertTrue(copy.is_file(), f"missing Client/Top/{source.name} in the map tree")
-            self.assertEqual(text(copy), text(source))
+            if source.name not in STARTER_PATCHED:
+                self.assertEqual(text(copy), text(source))
 
     def test_only_named_map_files_differ_from_beta(self) -> None:
         for layer, beta_dir in LAYERS.items():

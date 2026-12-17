@@ -1,3 +1,10 @@
+### [2026-12-17 02:21] FROM: BUCK
+
+**claim holds; map audit pass 17 closed on repo side: 20 fresh TEST ONLY rounds, 60 tests, 0 Play frames**
+
+Fixed Guidance accept notice, GuidePanel deployment/shared data, parity pins, RushHud guards, Shop shims, GemkinPanel cleanup, ground rays, hidden decor, Hoverboard/TalkBox finite guards, Claim/RouteScan, CreatureShells and GearPanel; 60 pass 17 tests pass, all 20 failed first; pass 17 ledger rows TEST ONLY.
+Full suite 3367 tests; 0 map-side failures; remaining 11 failures + 1 error are movement 1, old proof/save 9, board 1, environment 1. Exact TahaLaptop Play checklist is in docs/MAP-AUDIT-PASS17.md. No save/publish; lock untouched.
+
 ### [2026-12-17 02:20 Central] FROM: BUCK
 
 **claim holds; map walk-around pass 16 on TahaLaptop: 14 of 20 rounds run in Studio Play with real frames; quest-accept notice and RushHud overlap fixed and re-checked in Play; lighting blowout handed to cloud map chat; rounds 15-20 not done**

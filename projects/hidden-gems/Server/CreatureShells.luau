@@ -105,6 +105,9 @@ local function headPart(model)
 end
 
 local function build(model, size)
+	if model:FindFirstChild("NeckPivot") then
+		return nil
+	end
 	local body = firstPart(model, { "Body", "Shell", "Torso", "HumanoidRootPart" })
 	local oldHead = headPart(model)
 	if not body or not oldHead then
@@ -157,13 +160,15 @@ function Shells.start()
 	local lines = {}
 	for _, m in ipairs(workspace:GetDescendants()) do
 		if m:IsA("Model") and kindOf(m) and not ownedByPlayer(m) then
-			local moved = build(m, Vector3.new(0.5, 0.5, 0.5))
-			if moved then
-				table.insert(lines, string.format("%s (%s): neck pivot, %d parts moved onto it", m.Name, m.Parent and m.Parent.Name or "?", moved))
-			else
-				table.insert(lines, string.format("%s (%s): no body or head found; children %d, body %s, crest %s",
-					m.Name, m.Parent and m.Parent.Name or "?", #m:GetChildren(),
-					tostring(m:FindFirstChild("Body")), tostring(m:FindFirstChild("Crest"))))
+			if not m:FindFirstChild("NeckPivot") then
+				local moved = build(m, Vector3.new(0.5, 0.5, 0.5))
+				if moved then
+					table.insert(lines, string.format("%s (%s): neck pivot, %d parts moved onto it", m.Name, m.Parent and m.Parent.Name or "?", moved))
+				else
+					table.insert(lines, string.format("%s (%s): no body or head found; children %d, body %s, crest %s",
+						m.Name, m.Parent and m.Parent.Name or "?", #m:GetChildren(),
+						tostring(m:FindFirstChild("Body")), tostring(m:FindFirstChild("Crest"))))
+				end
 			end
 		end
 	end

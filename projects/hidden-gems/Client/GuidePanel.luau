@@ -342,12 +342,19 @@ end
 closePanel = function()
 	panel.Visible = false
 	_G.HG_guideOpen = false
+	if gui:GetAttribute("EdgeMenu") == "GUIDE" then
+		gui:SetAttribute("EdgeMenu", nil)
+	end
 end
 
 openPanel = function(floor)
 	if _G.HG_closePanels then
 		_G.HG_closePanels()
 	end
+	if _G.HG_bagOpen and _G.HG_openBag then
+		_G.HG_openBag()
+	end
+	gui:SetAttribute("EdgeMenu", "GUIDE")
 	if floor then
 		page = floor
 	end
@@ -364,6 +371,17 @@ openPanel = function(floor)
 	draw()
 end
 
+local function syncEdge()
+	local edge = gui:GetAttribute("EdgeMenu")
+	local hide = type(edge) == "string" and edge ~= "" and edge ~= "GUIDE"
+	button.Visible = not hide
+	if hide then
+		panel.Visible = false
+		_G.HG_guideOpen = false
+	end
+end
+gui:GetAttributeChangedSignal("EdgeMenu"):Connect(syncEdge)
+task.defer(syncEdge)
 close.Activated:Connect(closePanel)
 button.Activated:Connect(function()
 	if panel.Visible then

@@ -50,6 +50,8 @@ function RouteScan.run(fill: boolean?)
 				local params = RaycastParams.new()
 				params.FilterType = Enum.RaycastFilterType.Exclude
 				params.FilterDescendantsInstances = {}
+				params.RespectCanCollide = true
+				params.IgnoreWater = true
 				local hit = workspace:Raycast(Vector3.new(x, floor + up + 12, z), Vector3.new(0, -(up + 40), 0), params)
 				local ok = hit and math.abs(hit.Position.Y - floor) <= TOLERANCE
 				if not ok then

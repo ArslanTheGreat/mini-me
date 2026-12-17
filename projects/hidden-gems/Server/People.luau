@@ -333,6 +333,7 @@ local function place(model: Model, floorCF: CFrame)
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { model }
 	params.IgnoreWater = true
+	params.RespectCanCollide = true
 	local floorY = floorCF.Position.Y
 	local hit = workspace:Raycast(Vector3.new(floorCF.X, floorCF.Y + 6, floorCF.Z), Vector3.new(0, -40, 0), params)
 	if hit and math.abs(hit.Position.Y - floorY) <= 4 then

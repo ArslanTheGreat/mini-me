@@ -181,6 +181,7 @@ local function dressOne(name, cfg, model, humanoid)
 		sash.Anchored = false
 		sash.CanCollide = false
 		sash.CanQuery = false
+		sash.CanTouch = false
 		sash.Massless = true
 		sash.CFrame = torso.CFrame * CFrame.new(0, -0.2, 0)
 		sash.Parent = model

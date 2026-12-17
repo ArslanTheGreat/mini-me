@@ -1,3 +1,47 @@
+## Update 2026-12-17 02:21 Central (BUCK) - map audit pass 17 closed on repo side (TEST ONLY)
+
+Verified on `main`; all times Central (Chicago). `SAVE-LOCK.md` was not touched; no save or publish by this run. The 00:38 handoff records BETA saved **v794**, published **v681** after PARTNER closed round 14 at 00:36 Central; check the lock fresh before any Studio pass.
+
+### Pass 17 closed on repo side (TEST ONLY, 0 Play frames)
+
+- 20 fresh rounds, 60 new tests (`test_map_pass17_round1` to `round20`), all pass; every round failed first on old source (60 tests, 41 failures); **0 Studio Play frames**, **0 rounds done**. No round repeats `96286ff7` floor/seam faults or passes 6 to 16.
+- What changed (BETA + mirrored HL/LM `Server`/`Client` copies, patched map guards kept): Guidance accept sets `BETA_Toast` `Quest accepted: <title>` and `BETA_ToastAt` before publish/advance (1); GuidePanel moved from starter to client with shared `GemkinGuidebook`/`GemkinPools` and map copy synced (2); HL/LM parity counts shared 41/client 46, real PATCHED differences and read-only FieldBag starter exception (3); RushHud finite and `nowOpen ~= open` guards restored (4); headless Shop `GemGrowth` shims (5); GemkinPanel stale `Empty` cleanup (6); TownFolk/People/CuttingHouse/Claim/RouteScan `RespectCanCollide` ground rays and collidable filters (7-9, 17-18); CuttingHouse finite Shards/Glimmer/sellAll (10); RusticShapes/RusticFinish hidden flags cleared and climb decorations non-colliding (11-13); TownDresser sash non-touching (14); Hoverboard finite health/base/jump (15); TalkBox non-finite WalkSpeed guard (16); CreatureShells duplicate `NeckPivot` skip (19); GearPanel bounded `findWait` (20).
+- Proof: `docs/MAP-AUDIT-PASS17.md`; `docs/PROOF-LEDGER.md` 20 new `pending` / `TEST ONLY` rows (ledger 0 PLAY FRAME, 4 PC ONLY, 783 TEST ONLY); `progress.json` feature, not-proven and feed; README/progress mirror **3367 tests**; `proof_ledger.py --check` and `maintain.py --check --tests 3367` pass; `test_all_luau_parse` 150 BETA source files, 0 syntax errors.
+- Pass-17-caused old map pins fixed: `test_hl_lm_parity` counts/PATCHED/FieldBag exception, `test_project_tree` built GuidePanel/shared data, `test_map_pass15_round10` and `test_round6_audit` RushHud guards, `test_first_two_minutes_audit` and `test_map_pass3_round16` GemGrowth shims, `test_map_pass2_round11` Hoverboard sanitized restore pins. After rebase onto map walk-around pass 16 and movement pass 19 follow-up, the RushHud map copy was synced to BETA with the walk-around layout, `test_c_stance_key`/`test_round3_audit` already match current main (dash J, boost L, Q only TakePrompt), and `test_hl_lm_parity`/`test_map_pass17_round3` drop `MovePoseRunner` after its map copy was synced. All pass.
+
+### Full suite and remaining failures
+
+`Ran 3367 tests in 128.198s`, `FAILED (failures=11, errors=1, skipped=308)`; **0 map-side failures**. Rebased onto map walk-around pass 16 and movement pass 19 follow-up; the RushHud map copy was synced to BETA with the walk-around layout, and `test_c_stance_key`/`test_round3_audit` already match current main (dash J, boost L, Q only TakePrompt). Remaining **11 failures + 1 error**, all outside pass 17 and left alone:
+- **Movement side (1):** `test_movement_pass19` round 20 report count pin 3327 vs live mirror 3367.
+- **Old proof/save rows (9):** `test_proof_contract` 8 named old commits not in this repo; `test_save_gap` BETA v300 hash `30fd8b5` not in this repo.
+- **Board/timezone side (1):** `test_standing_rules` (`BOARD-BOOFY.md` 00:20 heading old against queued work).
+- **Environment error (1):** `test_card_render` (no DejaVu fonts on this VM). 
+
+### TahaLaptop Play walk-around checklist (exact, BETA and shared HL/LM)
+
+1. Quest accept: accept a quest at the board; `Quest accepted: ...` notice appears on HUD and quest shows on left tracker.
+2. GuidePanel: GUIDE opens guidebook in BETA and map places; floor pages load; no missing-module error.
+3. Map parity: walk BETA and shared HL/LM places; guidebook, HUD and FieldBag load; no missing script or duplicate UI.
+4. RushHud: open Seam Rush and carry a heavy core; banner/carry line show normal values, hide under EdgeMenu/guide, no 320 px overlap.
+5. Shop: open shop; Stone Pickaxe row shows 250 Shards + 20 Glimmer and buys once; no GemGrowth error.
+6. GemkinPanel: open with no copies, close, open with copies; old `No Gemkin yet` line is gone.
+7. TownFolk: NPCs stand on solid street/deck, not leaves/decor; no NPC in a prop.
+8. People: standing/walking NPC feet on solid ground; no float on non-colliding decor.
+9. CuttingHouse placement: bench and house sit on plaza solid surface, not decor.
+10. CuttingHouse pay: cut a normal core and sell all; pay once, no infinite/NaN wallet, normal cut saves.
+11. RusticShapes hidden parts: walk old hidden crown/ball and cliff-garden moss footprints; no invisible blocks or query/touch snags.
+12. RusticFinish hidden parts: walk old hidden dome/sweep ball footprints; no invisible blocks or query/touch snags.
+13. RusticFinish climb: walk bridge planks/decks; rail returns, plank ends, deck roofs and roof posts do not snag feet.
+14. TownDresser sash: touch/brush NPC sashes; no touch-trigger or physics nudge.
+15. Hoverboard: mount/dismount alive; dead or NaN-health character refused; walk/jump speed restores finite.
+16. TalkBox: talk to NPC while walking; speed stops and restores; non-finite WalkSpeed stops and restores to 16, not 0.
+17. Claim plots: plots land on solid ground, not decor; tall non-colliding decor does not block a plot.
+18. RouteScan: route scan reports real ground gaps, not decor; no slabs on non-colliding decoration.
+19. CreatureShells: reload/rejoin; each creature has one NeckPivot/HeadTurn, no duplicate head welds.
+20. GearPanel: open Gear with normal remotes; panel opens; if GearRemotes is absent, Output warns once and script returns instead of hanging.
+21. Earlier `96286ff7` and pass 16 checks (still owed): walk seams on timber `-34`, dark `-76`, vault `-118`; walk decay shards/cracks/core faces; walk rails/sleepers/cart and vault arena; break starter rock and confirm `CorePop`; walk vault/surface patch routes; pass 16 spawn/door/fall rescue/portal/vault dressing/find plinths/mine air/rush vein/area lights.
+22. Proof to bring back: real Studio Play frames/clips for all 20 pass 17 rounds and earlier checks, exact place/version walked, and any `[Guide]`/`[Cutting]`/`[Folk]`/`[Route]` output lines. Until then pass 17 and passes 7 to 16 stay `TEST ONLY`.
+
 ## Update 2026-12-17 02:20 Chicago (BUCK) - Map walk-around pass 16 on TahaLaptop (14 of 20 rounds in Play)
 
 - **Play:** 14 of 20 rounds run in real Studio Play on BETA with frames in `captures/map-walkaround-pass16/round-01..14/`; report `docs/MAP-AUDIT-WALKAROUND.md`. Walked spawn, starter rock, quest board, timber/dark/vault floors and seams, full mine stair descent, outcrop 1 hit point, vault landing, town street and travel rifts, bag/shop (Stone Pickaxe bought), arena and Deep Well portal, ore node survey, pocket seams, landing toward arena, surface trail deck. No fall-through; 59.7 fps; boot 0 errors.
