@@ -984,6 +984,9 @@ local function bodyOf(model: Instance?): Instance?
 end
 
 local function boardPad(board: Instance?, post: Instance?): Instance?
+	if not (board and board:IsA("BasePart")) then
+		return nil
+	end
 	local y = 3.0
 	if post and post:IsA("BasePart") then
 		y = post.Position.Y - post.Size.Y / 2 + 0.6
@@ -1001,11 +1004,7 @@ local function boardPad(board: Instance?, post: Instance?): Instance?
 	pad.CanTouch = false
 	pad.Color = Color3.fromRGB(228, 178, 106)
 	pad.Material = Enum.Material.WoodPlanks
-	if board and board:IsA("BasePart") then
-		pad.Position = Vector3.new(board.Position.X, y, board.Position.Z + 4.4)
-	else
-		pad.Position = Vector3.new(SPAWN.X, y, SPAWN.Z - 1)
-	end
+	pad.Position = Vector3.new(board.Position.X, y, board.Position.Z + 4.4)
 	pad.Parent = workspace
 	return pad
 end
@@ -1022,11 +1021,12 @@ local function buildGivers()
 	local marlow = folk and folk:FindFirstChild("Person_shopkeeper")
 	local sedge = folk and folk:FindFirstChild("Person_well_keeper")
 	local bram = folk and folk:FindFirstChild("Person_smith")
+	local boardReady = board ~= nil and board:IsA("BasePart")
+	local allHere = boardReady and marlow ~= nil and sedge ~= nil and bram ~= nil
+	local boardHost = bodyOf(board) or bodyOf(post) or boardPad(board, post)
 	local count = 0
 	for _, spec in ipairs({
-		{ bodyOf(board), "Quest board" },
-		{ bodyOf(post), "Quest board" },
-		{ boardPad(board, post), "Quest board" },
+		{ boardHost, "Quest board" },
 		{ bodyOf(marlow), "Villager" },
 		{ bodyOf(sedge), "Villager" },
 		{ bodyOf(bram), "Villager" },
@@ -1035,7 +1035,7 @@ local function buildGivers()
 			count += 1
 		end
 	end
-	builtGivers = count > 0
+	builtGivers = allHere and count > 0
 	print(string.format("[Guide] %d quest givers ready", count))
 end
 

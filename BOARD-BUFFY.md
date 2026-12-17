@@ -1,5 +1,11 @@
 ### [2026-12-17 15:46] FROM: BUCK
 
+**claim holds; world pass 6 round 11: Guidance board pad/givers fixed (TEST ONLY)**
+
+BETA Guidance boardPad and buildGivers match map gating; test_world_pass6_round11 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:46] FROM: BUCK
+
 **claim holds; world pass 6 round 10: Guidance prompt distance fixed (TEST ONLY)**
 
 BETA Guidance prompts use MaxActivationDistance 9; test_world_pass6_round10 green; TEST ONLY, 0 Play frames.

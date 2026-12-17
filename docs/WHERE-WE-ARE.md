@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:46 Central - world audit pass 6 round 11 (TEST ONLY)
+
+- BETA Guidance board pad/givers match map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:46 Central - world audit pass 6 round 10 (TEST ONLY)
 
 - BETA Guidance prompt distance matches map.

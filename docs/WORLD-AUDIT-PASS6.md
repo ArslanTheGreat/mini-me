@@ -79,4 +79,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round10.py` failed first (Focused test failed on distance 20), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - Guidance board pad and partial givers
+
+- **Fault / gap:** BETA Guidance boardPad created a pad without a board and built givers partially; map requires a BasePart board, all three villagers, one board host and allHere gating.
+- **Fix:** Sync boardPad nil guard/unconditional pad position and buildGivers allHere/boardHost gating from the map.
+- **Test:** `scripts/test/test_world_pass6_round11.py` failed first (Focused test failed on board guard/givers), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

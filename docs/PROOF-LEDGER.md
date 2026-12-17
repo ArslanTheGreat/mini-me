@@ -1562,4 +1562,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 6 | 7 | Fault: BETA lacked seam Cut face matte loop. Fix: set Slate and FaceTint like map. | 49985d23 | TEST ONLY |
 | world pass 6 | 8 | Fault: BETA quest post used sx. Fix: use spawnX like map. | 30337915 | TEST ONLY |
 | world pass 6 | 9 | Fault: BETA Guidance pick line lacked price. Fix: match map price wording. | c098ea29 | TEST ONLY |
-| world pass 6 | 10 | Fault: BETA Guidance prompt distance 20. Fix: both prompts use 9. | pending | TEST ONLY |
+| world pass 6 | 10 | Fault: BETA Guidance prompt distance 20. Fix: both prompts use 9. | ae064bcd | TEST ONLY |
+| world pass 6 | 11 | Fault: BETA boardPad/givers unsafe and partial. Fix: sync map boardPad and allHere/boardHost gating. | pending | TEST ONLY |
