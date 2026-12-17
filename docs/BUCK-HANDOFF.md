@@ -1,3 +1,30 @@
+## Update 2026-12-17 14:17 Central (Thursday) (BUCK) - world audit pass 2 round 17 (TEST ONLY)
+
+- **Round 17:** VillageReveal `cardWidth` in BETA and map now wraps ViewportSize.X in `finiteNumber(..., 320)`; copies identical; test_world_pass3_round17 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:15 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4147 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:15 Central (Thursday) (BUCK) - world audit pass 2 round 16 (TEST ONLY)
+
+- **Round 16:** VaultFix shaft `sl.Brightness` in BETA and map is 1.15 (was 1.3) and the shaft log prints 1.15; Angle 26/Range 28 and prop lights kept; test_world_pass3_round16 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:15 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4143 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:14 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4141 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:14 Central (Thursday) (BUCK) - world audit pass 2 round 15 (TEST ONLY)
+
+- **Round 15:** VaultDress seam `ll` and fill-gap `l` lights in BETA and map now use Brightness 1.15 (was 1.3), ranges 16/20 and fill 1.1/shelf 0.9 kept; test_world_pass3_round15 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:10 Central (Thursday) (BUCK) - card pass 4 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files, other lanes' files and card files are the only lane files touched.

@@ -113,4 +113,25 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - VaultDress seam and fill-gap lights lowered below glare
+
+- **Fault / gap:** `server/VaultDress.luau` ran the vault seam lantern PointLight at Brightness 1.3 and the fill-gap PointLight at Brightness 1.3 in both BETA and map copies, making the vault walls bloom and flatten the fill/shelf layering.
+- **Fix:** Lowered the seam lantern `ll.Brightness` and the fill-gap `l.Brightness` from 1.3 to 1.15 in both BETA and map VaultDress copies; kept their ranges 16/20 and the fill (1.1, Range 28) and shelf (0.9, Range 28) lights unchanged.
+- **Test:** `scripts/test/test_world_pass2_round15.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - VaultFix shaft spotlight lowered and log readout synced
+
+- **Fault / gap:** `server/VaultFix.luau` capped the vault shaft SpotLight at Brightness 1.3 (Range 28) in both BETA and map copies, so the narrow-room shaft still bloomed; its server log also printed the stale `1.3` value.
+- **Fix:** Lowered `sl.Brightness` to 1.15 in both BETA and map VaultFix copies, kept Angle 26 and Range 28, and updated the shaft log line to print `1.15, range 28`; kept the small prop lights (0.9, Range 14), shaft size and chamber positioning unchanged.
+- **Test:** `scripts/test/test_world_pass2_round16.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - VillageReveal card width rejects non-finite viewport values
+
+- **Fault / gap:** `client/VillageReveal.luau` computed the reveal card width from raw `camera.ViewportSize.X`; a NaN or infinite viewport value made `screen - 24` non-finite and could collapse or break the card layout. Both BETA and map copies had the raw read.
+- **Fix:** Added the standard `finiteNumber` helper to both BETA and map VillageReveal copies and wrapped the `camera and camera.ViewportSize.X or 320` read so non-numbers, NaN and +/-huge fall back to 320 before the existing 240-320 clamp and `screen - 24` inset stay unchanged.
+- **Test:** `scripts/test/test_world_pass2_round17.py` failed first (2 tests, 1 error), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

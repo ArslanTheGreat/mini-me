@@ -598,15 +598,22 @@ end
 
 local function setPrompts()
 	local open = false
+	local offered = false
 	for _, player in ipairs(Players:GetPlayers()) do
 		if canAccept(player) then
 			open = true
-			break
+			local s = state[player]
+			local step = s and STEPS[s.step]
+			if not (s and s.accepted and step and step.key == "first_seam") then
+				offered = true
+			end
 		end
 	end
+	local action = if open and not offered then "Quest active" else "Accept quest"
 	for _, prompt in ipairs(prompts) do
 		if prompt.Parent then
 			prompt.Enabled = open
+			prompt.ActionText = action
 		end
 	end
 end
@@ -953,10 +960,34 @@ end
 
 -- ---------------------------------------------------------------- quest givers
 local function attach(inst: Instance?, label: string)
-	if not inst or inst:FindFirstChild("QuestPrompt") then
+	if not inst then
 		return nil
 	end
-	local prompt = Instance.new("ProximityPrompt")
+	local prompt = nil
+	local children = {}
+	for _, child in ipairs(inst:GetChildren()) do
+		table.insert(children, child)
+	end
+	for _, child in ipairs(children) do
+		if child.Name == "QuestPrompt" then
+			if child:IsA("ProximityPrompt") and prompt == nil then
+				prompt = child
+			else
+				child:Destroy()
+			end
+		end
+	end
+	if prompt then
+		prompt.ActionText = "Accept quest"
+		prompt.ObjectText = label
+		prompt.HoldDuration = 0
+		prompt.RequiresLineOfSight = false
+		prompt.KeyboardKeyCode = Enum.KeyCode.G
+		prompt.Enabled = false
+		table.insert(prompts, prompt)
+		return prompt
+	end
+	prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "QuestPrompt"
 	prompt.ActionText = "Accept quest"
 	prompt.ObjectText = label

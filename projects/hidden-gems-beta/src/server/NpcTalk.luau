@@ -248,11 +248,11 @@ function NpcTalk.start()
 				said.Parent = model
 			end
 
-			local displayName = nameFor(model)
 			prompt.Triggered:Connect(function(player)
 				if not remote:IsA("RemoteEvent") then
 					return
 				end
+				local displayName = nameFor(model)
 				local previous = last[player]
 				local now = os.clock()
 				if previous and previous.who == model and now - previous.at < NpcTalk.SECOND_PRESS then

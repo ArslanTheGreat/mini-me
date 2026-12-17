@@ -5,6 +5,80 @@
 GirlCompanions adds a soft dark Back drop behind the billboard Card back for bright world areas.
 test_card_pass5_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:17] FROM: BUCK
+
+**claim holds; world pass 3 round 17: VillageReveal card width rejects non-finite viewport values (TEST ONLY)**
+
+Added finiteNumber guard for camera.ViewportSize.X in BETA and map VillageReveal cardWidth with 320 fallback, keeping clamp, inset and camera rebinding. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4147 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4147; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; world pass 3 round 16: VaultFix shaft spotlight lowered and log readout synced (TEST ONLY)**
+
+Lowered VaultFix shaft SpotLight Brightness 1.3 to 1.15 and updated its shaft log to 1.15 in BETA and map; Angle 26, Range 28 and prop lights kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4143 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4143; 0 Studio Play frames, no save or publish.
+
+**claim holds; NPC pass 3 v794 round 20: TalkBox ignores non-string lines (TEST ONLY)**
+
+TalkBox.say passed every line entry to short(), so a table or boolean entry could show as table: 0x... or text. Fix: only string entries are shortened and shown; all-non-string input hides the box.
+test_npc_pass3_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 19: walkers turn collision off so they cannot block paths (TEST ONLY)**
+
+People.walkLoop left default CanCollide on body parts, so walkers could block narrow paths. Fix: walkLoop sets CanCollide false on every BasePart before it starts moving.
+test_npc_pass3_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:14] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4141 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4141; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:14] FROM: BUCK
+
+**claim holds; world pass 3 round 15: VaultDress seam and fill-gap lights lowered below glare (TEST ONLY)**
+
+Lowered VaultDress seam lantern and fill-gap PointLights from Brightness 1.3 to 1.15 in BETA and map; ranges 16/20 and fill/shelf lights kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; NPC pass 3 v794 round 18: active starter quest prompts say Quest active (TEST ONLY)**
+
+Quest prompts always kept ActionText Accept quest even after the player accepted the active starter step. Fix: setPrompts tracks whether an offer is open and uses Quest active when the starter step is already active, else Accept quest.
+test_npc_pass3_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:14] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 17: duplicate quest prompts are cleaned up (TEST ONLY)**
+
+A second or wrong-class QuestPrompt child could remain beside the valid prompt. Fix: attach snapshots children, keeps the first valid ProximityPrompt named QuestPrompt, and destroys wrong-class or extra duplicates.
+test_npc_pass3_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:14] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 16: existing quest prompts are normalized and reused (TEST ONLY)**
+
+Guidance.attach returned nil when a QuestPrompt child already existed, so a stale or disabled prompt stayed unnormalized. Fix: attach destroys a wrong-class QuestPrompt, reuses a valid one with normalized text, distance, key and enabled state, and keeps the BETA 20 and map 9 activation distances.
+test_npc_pass3_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:14] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 15: NpcTalk sends the current name at trigger time (TEST ONLY)**
+
+NpcTalk captured displayName before the Triggered handler was connected, so a late PersonName change sent the stale name. Fix: nameFor(model) runs inside the Triggered handler.
+test_npc_pass3_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:14] FROM: BUCK
 
 **claim holds; NPC pass 3 v794 round 14: NpcTalk server clips lines at word boundaries (TEST ONLY)**
