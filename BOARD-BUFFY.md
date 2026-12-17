@@ -1,3 +1,9 @@
+### [2026-12-17 05:49] FROM: BUCK
+
+**claim holds; sprint wind simplified to 8 thin side/back air lines (TEST ONLY)**
+
+SprintWind now runs one chest row of 8 thin quick lines (3 left, 3 right, 2 back), 55-75 studs/s, life 0.16-0.24 s, LightEmission 0, no glow/trail/aura; Gale reuse and 1 part / 3 attachments / 3 emitters / 1 sound kept; map copy synced; README/progress mirror untouched.
+test_sprint_wind (11 tests) fails on old heavy source (6 fail) and passes after; related wind, gale, round16, pass13, footsteps and auto_pull tests pass; docs/SPRINT-WIND-SIDES.md added. TEST ONLY, 0 Play frames; Play check still owed. SAVE-LOCK, BOARD-BOOFY, Boofy read-only and protected R6 untouched.
 ### [2026-12-17 05:48] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 10: local HG_Sprint read only for local character (TEST ONLY)**
