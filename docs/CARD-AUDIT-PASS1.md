@@ -41,4 +41,11 @@ like Yu-Gi-Oh or Pokemon cards, and make them look nice."
 - **Test:** `scripts/test/test_card_pass1_round03.py` (3 tests) failed first, then passed; card plate, picture, look and UI contract guards green. Map copy byte-identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - bold stone frame, 2 px rim and 1 px hairline
+
+- **Fault / gap:** the old card had a flat 1 px sketch look; the new card needs the bold continuous frame a trading card has.
+- **Fix:** added `CardArt.FRAME_W = 2`; neutral stone colours `FRAME #362F28`, `FRAME_RIM #6E675C`, `FRAME_INK #171310`, `TITLE_BAR_INK #2A2420`; root uses `FRAME`; 2 px Border `UIStroke` `Rim`; 1 px inner hairline frame at 2, 2 of 92 x 136 (`Frame line`); title rule now `FRAME_RIM`. One 8 px rounded shape, no gold, no purple frame, no banned finish words.
+- **Test:** `scripts/test/test_card_pass1_round04.py` (3 tests) failed first, then passed; card plate, picture, look and UI contract guards green. Map copy byte-identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

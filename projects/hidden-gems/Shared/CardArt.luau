@@ -104,6 +104,7 @@ CardArt.W = 96
 CardArt.H = 140
 CardArt.PAD = 6
 CardArt.RADIUS = 8
+CardArt.FRAME_W = 2
 CardArt.NAME_SIZE = 16
 CardArt.NAME_MIN = 13
 -- pass 151: her name is never cut. The row holds two lines, and the name takes 16 px, then 14, then 13,
@@ -123,6 +124,9 @@ CardArt.RARITY = { x = 10, y = 96, w = 56, h = 14 }
 CardArt.LEVEL = { x = 10, y = 110, w = 56, h = 14 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
+local FRAME = Color3.fromRGB(54, 47, 40) -- #362F28, the stone frame plate
+local FRAME_RIM = Color3.fromRGB(110, 103, 92) -- #6E675C, the 2 px rim and the title rule
+local FRAME_INK = Color3.fromRGB(23, 19, 16) -- #171310, the inner hairline and box edges
 local FOOTER_INK = Color3.fromRGB(28, 25, 22) -- #1C1916, the footer plate: one step up from the card
 local TITLE_BAR_INK = Color3.fromRGB(42, 36, 32) -- #2A2420, the title bar at the top
 local PAPER = Color3.fromRGB(245, 241, 230) -- #F5F1E6, the name
@@ -397,7 +401,7 @@ function CardArt.draw(parent, g, opts)
 	root.AnchorPoint = Vector2.new(0.5, 0.5)
 	root.Position = UDim2.fromScale(0.5, 0.5)
 	root.Size = UDim2.fromOffset(CardArt.W, CardArt.H)
-	root.BackgroundColor3 = INK
+	root.BackgroundColor3 = FRAME
 	root.BackgroundTransparency = 0
 	root.BorderSizePixel = 0
 	root:SetAttribute("Rank", rank.rank)
@@ -407,6 +411,24 @@ function CardArt.draw(parent, g, opts)
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, CardArt.RADIUS)
 	corner.Parent = root
+
+	-- 0. the bold stone frame: 2 px rim and a 1 px inner hairline; one shape for every girl
+	local rim = Instance.new("UIStroke")
+	rim.Name = "Rim"
+	rim.Color = FRAME_RIM
+	rim.Thickness = CardArt.FRAME_W
+	rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	rim.Parent = root
+	local inner = frame(root, "Frame", UDim2.fromOffset(CardArt.FRAME_W, CardArt.FRAME_W),
+		UDim2.fromOffset(CardArt.W - CardArt.FRAME_W * 2, CardArt.H - CardArt.FRAME_W * 2), FRAME)
+	inner.BackgroundTransparency = 1
+	inner.ZIndex = 1
+	local innerLine = Instance.new("UIStroke")
+	innerLine.Name = "Frame line"
+	innerLine.Color = FRAME_INK
+	innerLine.Thickness = 1
+	innerLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	innerLine.Parent = inner
 
 	-- the design is 72 x 114: a bigger slot is the same card, and a smaller one never scales the card down.
 	-- A card under its design size loses its words, so the floor is 1 and the panel gives two columns instead.
@@ -438,7 +460,7 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.TITLE_BAR.w, CardArt.TITLE_BAR.h), TITLE_BAR_INK)
 	titleBar.ZIndex = 1
 	local titleRule = frame(root, "Title rule", UDim2.fromOffset(CardArt.TITLE_RULE.x, CardArt.TITLE_RULE.y),
-		UDim2.fromOffset(CardArt.TITLE_RULE.w, CardArt.TITLE_RULE.h), FOOTER_INK)
+		UDim2.fromOffset(CardArt.TITLE_RULE.w, CardArt.TITLE_RULE.h), FRAME_RIM)
 	titleRule.ZIndex = 2
 
 	-- 1b. the footer plate: 60 x 62 at 6, 62, one step lighter than the card, under the three word rows

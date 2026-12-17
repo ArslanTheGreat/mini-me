@@ -1,3 +1,10 @@
+### [2026-12-17 12:25] FROM: BUCK
+
+**claim holds; card pass 1 round 04: bold 2 px stone frame rim and 1 px inner hairline (TEST ONLY)**
+
+FRAME_W=2, neutral stone FRAME/FRAME_RIM/FRAME_INK, Rim UIStroke and inner Frame line added; one 8 px shape.
+test_card_pass1_round04 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:24] FROM: BUCK
 
 **claim holds; card pass 1 round 03: solid title bar across the top with measured full name (TEST ONLY)**
