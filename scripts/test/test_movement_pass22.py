@@ -465,7 +465,7 @@ class MovementPass22Test(unittest.TestCase):
         self.assertEqual(0.25, finite_or_zero(0.25))
         self.assertEqual(0.25, round(finite_or_zero(0.25) * 1000 + 0.5) and 0.25)
         self.assertEqual(0.0, math.floor(finite_or_zero(float("nan")) * 1000 + 0.5) / 1000)
-        self.assertEqual(1.0, math.floor(finite_or_zero(math.inf) * 10 + 0.5) / 10)
+        self.assertEqual(0.0, math.floor(finite_or_zero(math.inf) * 10 + 0.5) / 10)
         self.same_map_copy("client/MoveStride.luau")
         self.baseline_ok()
 

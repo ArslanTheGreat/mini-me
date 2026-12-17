@@ -1,5 +1,13 @@
 ### [2026-12-17 05:02] FROM: BUCK
 
+**claim holds; movement audit pass 22 round 14: MoveStride.publish guards non-finite phase, separation, cadence and speed (TEST ONLY)**
+
+Fault: MoveStride.publish rounded phase, separation, cadence and speed straight into character attributes; a NaN or infinite stride value wrote NaN or inf into HG_StridePhase, HG_StrideSeparation, HG_StrideCadence and HG_StrideSpeed.
+Fix: MoveStride adds finiteOr0(v) returning 0 for a non-number, NaN or infinite value, and publish passes all four values through it before rounding. Test model for the infinity case corrected to 0 before commit.
+Checks: focused `test_movement_pass22` round 14 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:02] FROM: BUCK
+
 **claim holds; movement audit pass 22 round 13: MoveStride.capture checks hip C1 and RootJoint C0 and C1 finite (TEST ONLY)**
 
 Fault: MoveStride.capture checked only the left and right hip C0 frames; legAnchor reads the hip C1 and restRel reads RootJoint C0 and C1, so a NaN or infinite C1 or RootJoint frame passed capture and poisoned the foot anchors and root stride plane.

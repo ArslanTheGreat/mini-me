@@ -115,6 +115,13 @@ local function finiteCFrame(cf)
 	return finiteVector(cf.Position) and finiteVector(cf.XVector) and finiteVector(cf.YVector) and finiteVector(cf.ZVector)
 end
 
+local function finiteOr0(v): number
+	if type(v) ~= "number" or v ~= v or math.abs(v) == math.huge then
+		return 0
+	end
+	return v
+end
+
 local function capture(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
@@ -182,10 +189,10 @@ local function publish(character, active: boolean, phase: number?, separation: n
 	end
 	character:SetAttribute("HG_StrideActive", active)
 	if active then
-		character:SetAttribute("HG_StridePhase", math.floor((phase or 0) * 1000 + 0.5) / 1000)
-		character:SetAttribute("HG_StrideSeparation", math.floor((separation or 0) * 100 + 0.5) / 100)
-		character:SetAttribute("HG_StrideCadence", math.floor((cadence or 0) * 100 + 0.5) / 100)
-		character:SetAttribute("HG_StrideSpeed", math.floor((speed or 0) * 10 + 0.5) / 10)
+		character:SetAttribute("HG_StridePhase", math.floor(finiteOr0(phase) * 1000 + 0.5) / 1000)
+		character:SetAttribute("HG_StrideSeparation", math.floor(finiteOr0(separation) * 100 + 0.5) / 100)
+		character:SetAttribute("HG_StrideCadence", math.floor(finiteOr0(cadence) * 100 + 0.5) / 100)
+		character:SetAttribute("HG_StrideSpeed", math.floor(finiteOr0(speed) * 10 + 0.5) / 10)
 	end
 end
 

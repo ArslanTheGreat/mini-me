@@ -103,3 +103,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk while a probe sets Left Hip.C1 or RootJoint.C0 to NaN: MoveStride refuses capture, restores the stock feet and logs no stride write; with normal finite frames the stride writer still plants the feet as before.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 14 - MoveStride.publish guards non-finite phase, separation, cadence and speed (fix)
+**Roasted:** MoveStride.publish rounded phase, separation, cadence and speed straight into character attributes; a NaN or infinite stride value wrote NaN or inf into HG_StridePhase, HG_StrideSeparation, HG_StrideCadence and HG_StrideSpeed.
+**Fixed:** MoveStride adds finiteOr0(v) returning 0 for a non-number, NaN or infinite value, and publish passes all four values through it before rounding. Test model for the infinity case corrected to 0 before commit.
+**Verified:** TEST ONLY. Round 14 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** slide, dash, vault or walk while a probe feeds a NaN phase: HG_StridePhase, HG_StrideSeparation, HG_StrideCadence and HG_StrideSpeed stay finite numbers and the feet keep their planted stride; normal phase values are unchanged.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
