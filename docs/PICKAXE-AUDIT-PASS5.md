@@ -129,3 +129,10 @@
 - Fix: Reset state.nextSlash to 0 and clear impactTimes in clearLook so death and respawn start with a clean hit window; update the pass 3 round 4 pivot blend pin.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round18.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 19: Teleport guard and cleanup
+
+- Fault: A teleport or respawn move could read as a huge speed spike and fire walk, sprint and air carry motion.
+- Fix: Add TELEPORT_DIST 60 and skip the motion sample when the torso jump exceeds it; verify all pass 5 carry attributes clear and attach resets every pass 5 state field.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round19.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

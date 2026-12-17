@@ -12007,5 +12007,5 @@ is already in place.
 
 
 <!-- pickaxe-feel-pass5:start -->
-Pickaxe feel pass 5 round 18/20: Death and respawn cleanup. Reset state.nextSlash to 0 and clear impactTimes in clearLook so death and respawn start with a clean hit window; update the pass 3 round 4 pivot blend pin. Focused test test_pickaxe_feel_pass5_round18.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 5 round 19/20: Teleport guard and cleanup. Add TELEPORT_DIST 60 and skip the motion sample when the torso jump exceeds it; verify all pass 5 carry attributes clear and attach resets every pass 5 state field. Focused test test_pickaxe_feel_pass5_round19.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass5:end -->
