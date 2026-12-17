@@ -1,3 +1,49 @@
+### [2026-12-17 14:28] FROM: BUCK
+
+**claim holds; card pass 5 round 15: party edge height fit (TEST ONLY)**
+
+GirlCardsClient trims party edge slots to the viewport height so the lowest slot stays on a short phone.
+test_card_pass5_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:27] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4172 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4172; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:27] FROM: BUCK
+
+**claim holds; card pass 5 round 14: reveal chip label safe cleanup (TEST ONLY)**
+
+GirlCardsClient builds the reveal chip label from a string-only cleaned name with a girlId fallback.
+test_card_pass5_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:27] FROM: BUCK
+
+**claim holds; card pass 5 round 13: reveal name safe cleanup (TEST ONLY)**
+
+GirlCardsClient builds the reveal name from a string-only, control-cleaned name before upper-casing.
+test_card_pass5_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:25] FROM: BUCK
+
+**claim holds; card pass 5 round 12: billboard bond fraction guard (TEST ONLY)**
+
+GirlCompanions billboard refresh uses CardArt.bondFraction for the bond option; sig stays.
+test_card_pass5_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:25] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4169 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4169; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:24] FROM: BUCK
+
+**claim holds; world pass 3 close-out: 20 of 20 rounds fixed, mirror 4169 (TEST ONLY)**
+
+Closed pass 3 with 20 fail-first rounds: BETA/map guards and save safety, seven glare/brightness cuts, and four finite viewport HUD guards. Proof in docs/WORLD-AUDIT-PASS3.md, ledger rows 1-20 filled (row 20 hash 09bcfd8e); full suite 4169 tests with only 3 outside-lane failures (movement pass10 board heading, pickaxe feel pass3 duplicate ledger rows, pickaxe pass335 board heading). 0 Studio Play frames, no save or publish; Studio Play checklist owed on TahaLaptop. R6/C0 only.
+
 ### [2026-12-17 14:25] FROM: BUCK
 
 **claim holds; card pass 5 round 11: bond fraction helper (TEST ONLY)**
@@ -48,6 +94,16 @@ CardArt shows an empty name instead of a table address when g.name is not a stri
 test_card_pass5_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:19] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4159 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4159; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:19] FROM: BUCK
+
+**claim holds; world pass 3 round 20: TravelDoorsClient screen width rejects non-finite viewport values (TEST ONLY)**
+
+Added missing-camera and finite ViewportSize.X guard in BETA and map TravelDoorsClient screenWidth with 320 fallback, keeping prompt clamp and camera rebinding. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 **claim holds; card pass 5 round 04: rank badge text stroke (TEST ONLY)**
 

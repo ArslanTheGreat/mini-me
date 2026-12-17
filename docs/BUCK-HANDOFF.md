@@ -1,3 +1,11 @@
+## Update 2026-12-17 14:27 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4172 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4169 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - NPC pass 3 v794 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched.
@@ -9,6 +17,21 @@
 **Commits:** round fix commits `4edad6b1`..`5e54db34` on top of `origin/main` `a3dbd01f` (HEAD before closeout `5e54db34`); close-out commit on top.
 
 **Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/NPC-AUDIT-PASS3.md`; area clothing/outfit/face variety and Deep Well girl looks, natural C0 idle/walk, level-aware walker pause and resume, speed-scaled stride, 2.5-stud waypoint turns, clear walker loops/spacing/spawn, non-blocking walkers, word-safe talk lines and fresh names, normalized single quest prompts with Quest active/Accept quest, non-string talk lines ignored, zero Output errors.
+
+## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - world audit pass 3 close-out (TEST ONLY)
+
+- **Pass 3 close-out:** 20 of 20 world/walk-around rounds fixed (guards/save safety, glare cuts, finite viewport HUD guards); proof `docs/WORLD-AUDIT-PASS3.md`, ledger rows 1-20 filled (row 20 `09bcfd8e`); old forge pin updated to 1.15; 4169 tests mirrored.
+- **Full suite / outside lane:** 4169 tests, only 3 outside-lane failures on current main (movement pass10 board heading, pickaxe feel pass3 duplicate ledger rows 32 vs 20, pickaxe pass335 board heading); reported, not fixed here.
+- **Lock / Play:** `SAVE-LOCK.md` read only, Boofy's 13 read-only files and other lane sources untouched. No save, no publish, 0 Studio Play frames, TEST ONLY; Studio Play checklist owed on TahaLaptop. R6/C0 only.
+
+## Update 2026-12-17 14:19 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4159 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:19 Central (Thursday) (BUCK) - world audit pass 2 round 20 (TEST ONLY)
+
+- **Round 20:** TravelDoorsClient `screenWidth` in BETA and map now falls back 320 for missing camera and rejects NaN/inf `ViewportSize.X`, keeping existing `or 320` phrase and rebind; copies identical; test_world_pass3_round20 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
 ## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 

@@ -119,6 +119,15 @@ local function drawEdge()
 		end
 	end
 	edge.Visible = #others > 0
+	local camera = workspace.CurrentCamera
+	local viewH = (camera and camera.ViewportSize.Y) or 0
+	if viewH ~= viewH or viewH < 1 then
+		viewH = 480
+	end
+	local fitSlots = math.max(1, math.floor((viewH - 30) / (CardArt.H + 10)))
+	while #others > fitSlots do
+		table.remove(others)
+	end
 	for i, girl in ipairs(others) do
 		local slot = Instance.new("Frame")
 		slot.Name = "Slot " .. girl.id
@@ -540,7 +549,12 @@ local function announceCard(girlId)
 	local girl = girlById(girlId)
 	pendingGirl = girlId
 	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
-	revealChip.Text = "New card: " .. ((girl and girl.name) or tostring(girlId)) .. "  -  tap"
+	local chipName = girl and type(girl.name) == "string" and girl.name or ""
+	chipName = string.gsub(chipName, "%c+", " ")
+	if chipName == "" then
+		chipName = tostring(girlId)
+	end
+	revealChip.Text = "New card: " .. chipName .. "  -  tap"
 	revealChip.Visible = true
 	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
 end
@@ -576,7 +590,9 @@ playReveal = function(girlId)
 	end
 	cinemaCard:ClearAllChildren()
 	CardArt.draw(cinemaCard, CardArt.byId[girl.id] or girl, { met = true, bond = 1 })
-	cinemaName.Text = string.upper(girl.name)
+	local revealName = type(girl.name) == "string" and girl.name or ""
+	revealName = string.gsub(revealName, "%c+", " ")
+	cinemaName.Text = string.upper(revealName)
 	cinema.Visible = true
 	cinema.BackgroundTransparency = 0.85
 	cinemaCard.Size = UDim2.new(0, CINEMA_START_W, 0, CINEMA_START_W * CardArt.H / CardArt.W)

@@ -17,7 +17,7 @@ class WorldMotionForgeLightTest(unittest.TestCase):
     def test_forge_light_is_capped(self) -> None:
         src = read(BETA)
         self.assertIn("light.Range = 30", src)
-        self.assertIn("light.Brightness = 1.3", src)
+        self.assertIn("light.Brightness = 1.15", src)
         self.assertIn(
             "forgeLight.Brightness = if d < 220 then 1.05 + math.sin(clock * 2.2) * 0.18 + math.sin(clock * 5.7) * 0.06 else 0",
             src,
