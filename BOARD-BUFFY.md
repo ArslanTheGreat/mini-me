@@ -1,5 +1,12 @@
 ### [2026-12-17 17:12] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 13: talk sets and clears a walker hold (TEST ONLY)**
+
+An open talk did not mark the speaker as busy, so a walking NPC could leave while the player read its lines. Fix: NpcTalk sets HG_TalkHold for 25 seconds on a talk, and clears it on second-press close or manual close.
+test_npc_pass7_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:12] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 12: manual talk close clears stored last line (TEST ONLY)**
 
 When the player closed the talk box by hand, the server dropped last[player] but left the old HG_LastLine text on the model. Fix: the closed remote handler clears that model's HG_LastLine before clearing the pending last entry.

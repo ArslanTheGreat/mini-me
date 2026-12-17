@@ -79,4 +79,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round12.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - talk sets and clears a walker hold
+
+- **Fault / gap:** An open talk did not mark the speaker as busy, so a walking NPC could leave while the player read its lines. Fix: NpcTalk sets HG_TalkHold for 25 seconds on a talk, and clears it on second-press close or manual close.
+- **Test:** `scripts/test/test_npc_pass7_round13.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

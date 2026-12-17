@@ -20,6 +20,7 @@ NpcTalk.REACH = 10
 NpcTalk.MAX_LINES = 3
 NpcTalk.MAX_LINE = 46
 NpcTalk.SECOND_PRESS = 12
+NpcTalk.HOLD_SECONDS = 25
 NpcTalk.PROMPT = "Villager"
 NpcTalk.dressed = 0
 
@@ -217,6 +218,7 @@ function NpcTalk.start()
 					if said and said:IsA("StringValue") then
 						said.Value = ""
 					end
+					previous.who:SetAttribute("HG_TalkHold", nil)
 				end
 				last[player] = nil
 			end
@@ -283,6 +285,7 @@ function NpcTalk.start()
 				if previous and previous.who == model and now - previous.at < NpcTalk.SECOND_PRESS then
 					last[player] = nil
 					said.Value = ""
+					model:SetAttribute("HG_TalkHold", nil)
 					remote:FireClient(player, displayName, {})
 					model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
 					closed += 1
@@ -290,6 +293,7 @@ function NpcTalk.start()
 					return
 				end
 				last[player] = { who = model, at = now }
+				model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
 				local lines = NpcTalk.linesFor(model.Name, model)
 				said.Value = table.concat(lines, " / ")
 				model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
