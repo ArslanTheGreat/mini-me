@@ -195,10 +195,16 @@ end
 
 -- cfg: id, name, role, skin, shirt, trousers, accent, shirtId, pantsId, lines { }
 function People.build(cfg): Model?
-	if type(cfg) ~= "table" or type(cfg.id) ~= "string" or cfg.id == "" then
+	if type(cfg) ~= "table" or type(cfg.id) ~= "string" then
 		warn("[People] refused a missing or malformed person cfg")
 		return nil
 	end
+	local idText = trimmed(cfg.id) or ""
+	if idText == "" then
+		warn("[People] refused a missing or malformed person cfg")
+		return nil
+	end
+	cfg.id = idText
 	local areaName = if type(cfg.area) == "string" then trimmed(cfg.area) else nil
 	if areaName then
 		areaName = string.lower(areaName)
