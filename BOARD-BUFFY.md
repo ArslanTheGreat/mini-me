@@ -1,5 +1,12 @@
 ### [2026-12-17 02:55] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 02: PickaxeCarry.carryBasis keeps the sling head up and back inside a tighter envelope (TEST ONLY)**
+
+carryBasis accepted any head axis with Y over 0.1 and Z over -0.05, so a shallow or sideways axis still swung the pickaxe head across the head and camera.
+carryBasis now checks the head axis Y, Z and sideways X bounds after headClear and falls back to the designed up-back sling axis when it leaves the envelope. Focused pass 15 round 02 test passes; all 485 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:55] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 01: PickaxeCarry.carryHandleCFrame keeps the sling offset inside a shoulder envelope (TEST ONLY)**
 
 carryHandleCFrame accepted any offset whose magnitude was 3 or less, so a far-side, behind or buried offset could clip the camera and the shoulder.

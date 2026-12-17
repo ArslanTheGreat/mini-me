@@ -81,6 +81,11 @@ local function carryBasis(): CFrame
 	local rawAxis = if headValid then rawHead.Unit else nil
 	local headClear = rawAxis ~= nil and rawAxis.Y > 0.1 and rawAxis.Z > -0.05
 	local headAxis = if headClear then rawAxis else Vector3.new(0.25, 0.86, 0.44).Unit
+	-- Pass 15 round 2: a sideways or shallow head direction would cross the head or lens; keep the up-back envelope.
+	local headEnvelope = headAxis.Y >= 0.55 and headAxis.Z >= 0.15 and math.abs(headAxis.X) <= 0.55
+	if not headEnvelope then
+		headAxis = Vector3.new(0.25, 0.86, 0.44).Unit
+	end
 	local buttAxis = -headAxis
 	local tipsAxis = Vector3.new(0, 0, 1) - headAxis * headAxis.Z
 	if tipsAxis.Magnitude < 0.01 then
