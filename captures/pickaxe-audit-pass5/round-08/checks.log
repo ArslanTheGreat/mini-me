@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 08
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round08.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round08  # before fix
+F
+======================================================================
+FAIL: test_starter_rock_clears_stale_marks (scripts.test.test_pickaxe_pass5_round08.PickaxePass5Round08Test.test_starter_rock_clears_stale_marks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round08.py", line 18, in test_starter_rock_clears_stale_marks
+    self.assertIn('local oldCracks = rock:FindFirstChild("Cracks")', fn)
+AssertionError: 'local oldCracks = rock:FindFirstChild("Cracks")' not found in 'local function ensureStarterRock(): boolean\n\t\n\t\n\tlocal starterFolder = "BETA_Nodes"\n\tlocal nodes = workspace:FindFirstChild(starterFolder)\n\tlocal rock = nodes and nodes:FindFirstChild("StarterRock")\n\tif not rock or not rock:IsA("Model") then\n\t\tprint("[Mining] starter rock: no workspace.BETA_Nodes.StarterRock, nothing to register (no rock is rebuilt here)")\n\t\treturn false\n\tend\n\tlocal changed = {}\n\tlocal function setAttr(name: string, value: any)\n\t\tif rock:GetAttribute(name) ~= value then\n\t\t\trock:SetAttribute(name, value)\n\t\t\ttable.insert(changed, name .. "=" .. tostring(value))\n\t\tend\n\tend\n\tsetAttr("Cavern", true)\n\tif rock:GetAttribute("SeamTier") == nil then\n\t\tsetAttr("SeamTier", "tutorial")\n\tend\n\tsetAttr("Kind", "tutorial")\n\tsetAttr("Hits", 3)\n\tsetAttr("Pick", 1)\n\tlocal regrow = 5\n\tif Config.nodes and Config.nodes.tutorial and Config.nodes.tutorial.regrow then\n\t\tregrow = Config.nodes.tutorial.regrow\n\tend\n\tsetAttr("Regrow", regrow)\n\tif rock:GetAttribute("Grade") == nil then\n\t\tsetAttr("Grade", "I")\n\tend\n\tif rock:GetAttribute("GradeName") == nil then\n\t\tsetAttr("GradeName", "I")\n\tend\n\tsetAttr("Spent", false)\n\tsetAttr("MineStr", 0)\n\tsetAttr("Stage", 0)\n\tsetAttr("StageName", "INTACT")\n\tif rock:GetAttribute("PaidDust") ~= nil then\n\t\trock:SetAttribute("PaidDust", nil)\n\t\ttable.insert(changed, "PaidDust=nil")\n\tend\n\tif rock.PrimaryPart == nil then\n\t\tlocal body = rock:FindFirstChild("Body")\n\t\tif body and body:IsA("BasePart") then\n\t\t\trock.PrimaryPart = body\n\t\t\ttable.insert(changed, "PrimaryPart=Body")\n\t\tend\n\tend\n\tlocal detail = if #changed > 0 then " (" .. table.concat(changed, ", ") .. ")" else " (already set)"\n\tprint("[Mining] starter rock ready" .. detail)\n\treturn true\nend\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round08 scripts.test.test_starter_rock scripts.test.test_shop_pickaxe  # after fix
+......ss........
+----------------------------------------------------------------------
+Ran 16 tests in 0.009s
+
+OK (skipped=2)
+EXIT=0

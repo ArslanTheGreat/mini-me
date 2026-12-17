@@ -1280,6 +1280,16 @@ local function ensureStarterRock(): boolean
 		rock:SetAttribute("PaidDust", nil)
 		table.insert(changed, "PaidDust=nil")
 	end
+	-- Pass 5 round 8: a reset starter rock must not keep old crack marks or the last hit count.
+	local oldCracks = rock:FindFirstChild("Cracks")
+	if oldCracks then
+		oldCracks.Parent = nil
+		table.insert(changed, "Cracks=nil")
+	end
+	if rock:GetAttribute("LastHitPoints") ~= nil then
+		rock:SetAttribute("LastHitPoints", nil)
+		table.insert(changed, "LastHitPoints=nil")
+	end
 	if rock.PrimaryPart == nil then
 		local body = rock:FindFirstChild("Body")
 		if body and body:IsA("BasePart") then
