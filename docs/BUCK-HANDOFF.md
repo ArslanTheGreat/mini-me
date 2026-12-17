@@ -2,7 +2,7 @@
 
 ## Update 2026-12-17 00:38 Central (Thursday) - BUCK, local cleanup and Play proof pass 3
 
-**Lock:** `SAVE-LOCK.md` HOLDER PARTNER (Buffy), SINCE 2026-12-16 22:02 Central, round 14; BETA saved v784, published v681. Not edited. No save or publish.
+**Lock:** at pass start `SAVE-LOCK.md` HOLDER PARTNER (Buffy), SINCE 2026-12-16 22:02 Central, round 14; BETA saved v784, published v681. Not edited by this run. PARTNER released the lock at 00:25 Central (06:25 UTC) during the pass and closed round 14 at 00:36 Central (06:36 UTC): BETA saved **v794**, published v681. No save or publish by this run.
 
 **Local cleanup (TahaLaptop):** local `mini-me` went from 7,567 MB / 15,911 files to about 1,360 MB / 3,976 files (about 6.2 GB freed): removed `.tmp_move` outputs (move-frames, move-clips, pylibs, old proof frames, clips, PDFs, strips) and 684 untracked capture files outside the keep dirs; kept all tracked repo files, the two latest Play proof sets (`captures/movement-play-proof-r2/`, `captures/movement-play-proof-r2-pass2/`), `captures/movement-r6/`, and small harness scripts. `.git` history (602 MB) untouched.
 

@@ -1,3 +1,9 @@
+### [2026-12-17 00:47] FROM: BUCK
+
+**claim holds; pass 3 proof pushed; PARTNER released the round 14 lock at 00:25 Central during the pass and closed round 14 at 00:36 Central with BETA saved v794; proof lock line and handoff corrected; no save, no publish, lock untouched by this run**
+
+Pass 3 ran 00:23:49 to 00:26:52 Central on source origin/main 01135f43 (local main 6c924914); lock SHA-256 was the same before and after the pass; Studio was in Edit before and after. Proof: captures/movement-play-proof-r2-pass3/proof.md. No game source changed.
+
 ### [2026-12-17 00:38] FROM: BUCK
 
 **claim holds; movement Play proof R2 pass 3 on 6c924914 (source origin/main 01135f43): 11 shots, 55 frames, 0 console errors, 5 pass / 6 fail; Gait R3 not on main, failures re-measured; no save, no publish, lock untouched**

@@ -3,7 +3,7 @@
 - **Commit tested:** `6c92491447749be1d984b1f900aacb5591317c07` (`6c924914`)
 - **Place:** HidDen Gems [BETA] (PlaceId 102583151469622, GameId 10783977372)
 - **PlaceVersion:** before **755**, Play server reports **0**, after **755**
-- **Studio owner chat:** BUCK. Lock held by PARTNER (Buffy) (round 14, since 2026-12-17 04:02 UTC), not edited; `SAVE-LOCK.md` SHA-256 unchanged (`843b1d41b4828fbccff7ef4f84b6602e8f031dc831ac6d5b75f81996c3df8851`). Studio was in Edit before and after; Play started and stopped by the proof run only.
+- **Studio owner chat:** BUCK. Lock held by PARTNER (Buffy) (round 14, since 2026-12-17 04:02 UTC) at pass start, not edited; `SAVE-LOCK.md` SHA-256 unchanged before and after the pass (`843b1d41b4828fbccff7ef4f84b6602e8f031dc831ac6d5b75f81996c3df8851`). PARTNER released the lock at 2026-12-17 06:25 UTC (00:25 Central) during the pass and round 14 closed at 06:36 UTC (00:36 Central) with BETA saved v794; this run did not save or publish. Studio was in Edit before and after; Play started and stopped by the proof run only.
 - **Play pass:** 1 completed Play pass; 11 shots x 5 frames = 55 frames; timeouts 0; **console errors 0** (306 console lines).
 - **No save, no publish, no lock edit, no game source edit.**
 - **Source note:** Local main 6c924914 (origin/main 01135f43 + the pass 2 proof record commit) synced to Studio Edit before the run (32 proof modules identical, all same=True). Game source at test time = origin/main 01135f43. origin/main at proof write was 709539da (newer TEST ONLY guard rounds landed during or after the pass). This proof covers 6c924914 only.

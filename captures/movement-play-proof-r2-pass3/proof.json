@@ -1735,5 +1735,6 @@
   "frames_missing": [],
   "result": "fail",
   "notes": "One completed Play pass on 6c924914; no save, no publish, no lock edit, no game source edit. origin/main was 709539da at proof write. Frames local only, not committed. Gait R3 fixes are NOT on main at this commit; this pass re-measures the pass 2 failures on current main.",
-  "rebase_note": "Play pass ran with local main 6c924914 (origin/main 01135f43 + pass 2 proof record commit); rebased onto newer origin/main as 71f2eff2 before push; game source at test time = origin/main 01135f43."
+  "rebase_note": "Play pass ran with local main 6c924914 (origin/main 01135f43 + pass 2 proof record commit); rebased onto newer origin/main as 71f2eff2 before push; game source at test time = origin/main 01135f43.",
+  "lock_note": "Lock held by PARTNER (Buffy) round 14 at pass start; SHA-256 unchanged before and after the pass; PARTNER released the lock at 2026-12-17 06:25 UTC (00:25 Central) during the pass; round 14 closed 06:36 UTC with BETA saved v794; this run did not save or publish."
 }
