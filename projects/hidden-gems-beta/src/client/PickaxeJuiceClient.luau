@@ -420,6 +420,8 @@ local function hitSound()
 	sound.SoundId = CONFIG.soundId
 	sound.Volume = CONFIG.soundVolume
 	sound.PlaybackSpeed = Juice.pitch()
+	-- Pass 7 round 10: a pooled tick already playing must stop before it restarts from the top.
+	sound:Stop()
 	sound.TimePosition = 0
 	sound:Play()
 end
