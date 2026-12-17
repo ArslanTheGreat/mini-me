@@ -104,12 +104,13 @@ local first = totalLine()
 want(first ~= nil, "first start prints a total")
 want(string.find(first, "total lights: 24,", 1, true) ~= nil, "first start reports 24 rig lights, got " .. tostring(first))
 local firstParts = #LAST_FOLDER:GetChildren()
+local firstFolder = LAST_FOLDER
 OUT = {}
 Light.start()
 local second = totalLine()
-want(second ~= nil, "second start prints a total")
-want(second == first, "second start reports the same total: " .. tostring(first) .. " vs " .. tostring(second))
-want(#LAST_FOLDER:GetChildren() == firstParts, "second start builds the same number of folder children, got " .. tostring(#LAST_FOLDER:GetChildren()) .. " vs " .. tostring(firstParts))
+want(second == nil, "second start returns before rebuilding or printing a new total, got " .. tostring(second))
+want(LAST_FOLDER == firstFolder, "second start keeps the first HG_AreaLight folder")
+want(#LAST_FOLDER:GetChildren() == firstParts, "second start keeps the same number of folder children, got " .. tostring(#LAST_FOLDER:GetChildren()) .. " vs " .. tostring(firstParts))
 print("PASS10 R3 COUNTER OK")
 """
 
