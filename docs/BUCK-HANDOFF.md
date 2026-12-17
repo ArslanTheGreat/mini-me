@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:35 Central (Thursday) (BUCK) - world audit pass 4 round 1 (TEST ONLY)
+
+- **Round 1:** Map-only `Server/Top/HG_TravelDoors.luau` door lamp now uses Brightness 1.15 (was 1.4), Range 20 and prompt kept; test_world_pass4_round1 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:30 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 20: Pass 4 close-out (TEST ONLY)
 
 - **Round 20:** The carry and hit feel pass ended without a pass 4 summary, ready print, close-out proof or Studio Play checklist. Set FEEL_PASS 4 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 4 ready prints, update the pass 2 and pass 3 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist. Focused test `scripts/test/test_pickaxe_feel_pass4_round20.py` failed first then passed.
@@ -120,7 +125,7 @@
 
 **NPC pass 3 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/NPC-AUDIT-PASS3.md`, 20 ledger rows `TEST ONLY` with round hashes. Changes: area tags and `PersonArea`; unique classic outfits across 9 town folk and 2 Deep Well girls; distinct `GIRL_TRAITS` skin/height/width; `round/narrow/bright` face sizing; walker resume after pause; level-aware pause; speed-scaled stride; 2.5-stud waypoint radius; zero-length loop segment refusal; TownFolk ring to 10 studs; walker loops in `occupied`; player spawn reserved; clothing id guard; NpcTalk word-safe clip; name read at trigger; Guidance existing-prompt normalize, duplicate cleanup, `Quest active`/`Accept quest` ActionText; non-colliding walkers; TalkBox non-string line skip.
 
-**Checks:** pass 3 focused 20 OK; pass 1 + pass 2 + pass 3 NPC regression 60 OK; map copies byte-identical; proof_ledger clean; merged current main before each push; repaired shared board/ledger merge damage (restored missing board blocks, removed duplicate ledger rows) so movement pass 10, pickaxe pass 335 and pickaxe feel pass 3 checks pass; full suite on merged tree before closeout `Ran 4143 tests in 74.563s` with old outside-lane pins `test_map_pass9_round12` and `test_pickaxe_feel_pass2_round07` now passing; final merged-tree full suite after merging card pass 5/world pass 3 `Ran 4165 tests in 73.255s` with two stale count mirrors fixed by syncing to 4165 and only the outside-lane `test_world_pass1_round13` (world lane forge light source pin) failing, left untouched; mirror synced to 4165.
+**Checks:** pass 3 focused 20 OK; pass 1 + pass 2 + pass 3 NPC regression 60 OK; map copies byte-identical; proof_ledger clean; merged current main before each push; repaired shared board/ledger merge damage (restored missing board blocks, removed duplicate ledger rows) so movement pass 10, pickaxe pass 335 and pickaxe feel pass 3 checks pass; full suite on merged tree before closeout `Ran 4143 tests in 74.563s` with old outside-lane pins `test_map_pass9_round12` and `test_pickaxe_feel_pass2_round07` now passing; final merged-tree full suite after merging card pass 5/world pass 3 `Ran 4179 tests in 71.930s` with two stale count mirrors fixed by syncing to 4179 and 4 outside-lane errors (`test_card_pass5_round16`, three `test_map_pass3_round5` filters), left untouched; 0 NPC failures; mirror synced to 4179.
 
 **Commits:** round fix commits `4edad6b1`..`5e54db34` on top of `origin/main` `a3dbd01f` (HEAD before closeout `5e54db34`); close-out commit on top.
 

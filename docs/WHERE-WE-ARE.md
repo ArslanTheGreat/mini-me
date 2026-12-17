@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:35 Central - world audit pass 4 round 1 (TEST ONLY)
+
+- World pass 4 round 1 (TEST ONLY): map Top travel door lamp 1.15; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:30 Central (Thursday) - pickaxe feel pass 4 round 20 (TEST ONLY)
 
 - Pickaxe feel pass 4 round 20 (TEST ONLY): Pass 4 close-out; focused test OK; 0 Studio Play frames.
