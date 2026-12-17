@@ -742,6 +742,10 @@ local function onImpact(at, _tier, hitColour, breaking)
 	end
 	local character = state.character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	-- Pass 17 round 18: a non-number or infinite Health body is not a living body; ignore the impact.
+	if humanoid and (type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or math.abs(humanoid.Health) == math.huge) then
+		return
+	end
 	if not character or player.Character ~= character or not humanoid or humanoid.Health <= 0 then
 		return
 	end

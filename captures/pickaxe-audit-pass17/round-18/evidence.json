@@ -1,0 +1,39 @@
+{
+  "pass": 17,
+  "round": 18,
+  "title": "PickaxeJuiceClient.onImpact ignores a non-number or infinite Health body",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "onImpact compared humanoid.Health <= 0 directly and its NaN guard only covered numeric health, so a non-number Health could error and a positive infinite Health still played hit juice.",
+  "fix": "onImpact now returns before the dead check when the Humanoid Health is not a number, is NaN or is positive or negative infinity.",
+  "test_file": "scripts/test/test_pickaxe_pass17_round18.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass17_round18",
+  "pickaxe_tests": 541,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 541 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass17/round-18/checks.log",
+    "captures/pickaxe-audit-pass17/round-18/evidence.json",
+    "captures/pickaxe-audit-pass17/round-18/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+    "projects/hidden-gems/Client/PickaxeJuiceClient.luau",
+    "scripts/test/test_pickaxe_pass17_round18.py"
+  ]
+}

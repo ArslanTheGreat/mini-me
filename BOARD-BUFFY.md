@@ -1,5 +1,12 @@
 ### [2026-12-17 04:50] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 18: PickaxeJuiceClient.onImpact ignores a non-number or infinite Health body (TEST ONLY)**
+
+Fault: onImpact compared humanoid.Health <= 0 directly and its NaN guard only covered numeric health, so a non-number Health could error and a positive infinite Health still played hit juice. Fix: onImpact now returns before the dead check when the Humanoid Health is not a number, is NaN or is positive or negative infinity.
+Focused pass 17 round 18 test passes; all 541 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:50] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 17: PhysicalMining.strike resets an infinite seam Pick requirement to 1 (TEST ONLY)**
 
 Fault: The seam Pick guard refused NaN and negative requirements but let positive infinity through, and math.floor(math.huge) kept the requirement infinite so the seam could never be cut. Fix: strike now falls back need to 1 when the seam Pick requirement is positive or negative infinity, before it floors need.
