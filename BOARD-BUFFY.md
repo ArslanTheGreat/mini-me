@@ -1,5 +1,12 @@
 ### [2026-12-17 02:34] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 13: PickaxeSwing.attach rejects a non-finite shoulder C0 anchor (TEST ONLY)**
+
+attach stored joint.C0 as the swing anchor without checking its components, so a NaN or infinite shoulder C0 poisoned every later swing write.
+attach now has a finiteCFrame check and refuses a non-finite live C0 or stored anchor instead of returning the joint. Focused pass 14 round 13 test passes; all 476 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:34] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 12: PickaxeSwing.attach requires a parented character (TEST ONLY)**
 
 attach checked the Tool parent but not the character parent, so a detached or destroyed character could store a swing anchor.

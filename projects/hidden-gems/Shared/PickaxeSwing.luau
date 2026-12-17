@@ -31,6 +31,24 @@ PickaxeSwing.R6_WRITER = "shoulder C0 in BindToRenderStep after Animator"
 local active = {} -- character -> state
 local anchors = {} -- character -> the joint pose at equip, so a swing cannot build on a swing
 
+local function finiteCFrame(cf): boolean
+	if typeof(cf) ~= "CFrame" then
+		return false
+	end
+	local ok, x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22 = pcall(function()
+		return cf:GetComponents()
+	end)
+	if not ok then
+		return false
+	end
+	for _, n in ipairs({ x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22 }) do
+		if type(n) ~= "number" or n ~= n or n == math.huge or n == -math.huge then
+			return false
+		end
+	end
+	return true
+end
+
 local function handOf(character)
 	return character:FindFirstChild("Right Arm")
 end
@@ -230,6 +248,11 @@ function PickaxeSwing.attach(tool, character)
 	local joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)
 	if joint and anchors[character] == nil then
 		anchors[character] = joint.C0
+	end
+	-- Pass 14 round 13: a non-finite shoulder C0 cannot become the swing anchor or writer base.
+	if joint and (not finiteCFrame(joint.C0) or not finiteCFrame(anchors[character])) then
+		anchors[character] = nil
+		return nil
 	end
 	return joint
 end
