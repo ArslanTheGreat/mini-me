@@ -19,4 +19,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round02.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - Deep Well girl looks vary by skin and build
+
+- **Fault / gap:** DeepWell buildGirl used one skin colour for both hidden girls and only changed height, so miner and fighter looked too alike. Fix: GIRL_TRAITS gives each girl a distinct skin, height and width, and buildGirl reads those traits with the old values as fallback.
+- **Test:** `scripts/test/test_npc_pass3_round03.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
