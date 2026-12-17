@@ -47,6 +47,8 @@ local playerGui = player:WaitForChild("PlayerGui")
 -- inside those closures need the names in scope before the bodies are defined.
 local refreshAllNow
 local drawPageNow
+local detail
+local openDetail
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "GirlCards"
@@ -169,6 +171,9 @@ local function drawEdge()
 		if slotId == "" then
 			slot.Name = "Slot ?"
 		end
+		if string.match(slotId, "%S") == nil then
+			slot.Name = "Slot" .. " ?"
+		end
 		-- margin from the edge, gap between the cards: two never touch and never clip
 		slot.AnchorPoint = Vector2.new(1, 0)
 		slot.Position = UDim2.new(1, 0, 0, 20 + (i - 1) * (CardArt.H + 10))
@@ -213,6 +218,11 @@ page.BackgroundTransparency = 0
 page.Visible = false
 page.ZIndex = 30
 page.Parent = gui
+local pageGrad = Instance.new("UIGradient")
+pageGrad.Name = "Binder depth"
+pageGrad.Color = ColorSequence.new(Color3.fromRGB(18, 15, 18), Color3.fromRGB(10, 9, 12))
+pageGrad.Rotation = 90
+pageGrad.Parent = page
 
 local pageTitle = Instance.new("TextLabel")
 pageTitle.BackgroundTransparency = 1
@@ -255,7 +265,7 @@ pageHint.TextScaled = false
 pageHint.TextTruncate = Enum.TextTruncate.AtEnd
 pageHint.TextXAlignment = Enum.TextXAlignment.Left
 pageHint.TextColor3 = Color3.fromRGB(186, 146, 84)
-pageHint.Text = "tap a card to lead with her"
+pageHint.Text = "tap a card to flip"
 pageHint.ZIndex = 31
 pageHint.Parent = page
 
@@ -265,6 +275,11 @@ local pageClose = CloseButton.make(page)
 pageClose.ZIndex = 32
 pageClose.Activated:Connect(function()
 	page.Visible = false
+end)
+pageClose.Activated:Connect(function()
+	if detail then
+		detail.Visible = false
+	end
 end)
 
 -- family filter
@@ -426,6 +441,199 @@ task.spawn(function()
 	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
 end)
 
+-- ---------------------------------------------------------------- the card flip / description view
+-- Pass 11: tap a card to flip open her full card above the expanded description page.
+local DETAIL_MAX_W = 420
+local DETAIL_MAX_H = 700
+local DETAIL_MARGIN = 12
+local DETAIL_PAD = 12
+local DETAIL_HEADER_H = 36
+local DETAIL_GAP = 8
+local DETAIL_CARD_MAX = 192
+local DETAIL_PAGE_MIN = 280
+local DETAIL_PAGE_MAX = 360
+local detailGirlId = nil
+local detailPanel
+local detailScroll
+local detailContent
+local detailCard
+local detailPage
+local layoutDetail
+
+detail = Instance.new("TextButton")
+detail.Name = "Card detail"
+detail.Text = ""
+detail.AutoButtonColor = false
+detail.Size = UDim2.fromScale(1, 1)
+detail.BackgroundColor3 = Color3.fromRGB(8, 7, 9)
+detail.BackgroundTransparency = 0.25
+detail.Visible = false
+detail.ZIndex = 36
+detail.Parent = page
+detail.Activated:Connect(function()
+	detail.Visible = false
+end)
+
+detailPanel = Instance.new("TextButton")
+detailPanel.Name = "Card detail panel"
+detailPanel.Text = ""
+detailPanel.AutoButtonColor = false
+detailPanel.AnchorPoint = Vector2.new(0.5, 0.5)
+detailPanel.Position = UDim2.fromScale(0.5, 0.5)
+detailPanel.BackgroundColor3 = Color3.fromRGB(54, 47, 40)
+detailPanel.BorderSizePixel = 0
+detailPanel.ZIndex = 37
+detailPanel.Parent = detail
+detailPanel.Activated:Connect(function() end)
+local detailCorner = Instance.new("UICorner")
+detailCorner.CornerRadius = UDim.new(0, 8)
+detailCorner.Parent = detailPanel
+local detailRim = Instance.new("UIStroke")
+detailRim.Name = "Detail rim"
+detailRim.Color = Color3.fromRGB(110, 103, 92)
+detailRim.Thickness = 2
+detailRim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+detailRim.Parent = detailPanel
+local detailInner = Instance.new("Frame")
+detailInner.Name = "Detail inner"
+detailInner.Position = UDim2.fromOffset(2, 2)
+detailInner.Size = UDim2.new(1, -4, 1, -4)
+detailInner.BackgroundTransparency = 1
+detailInner.ZIndex = 37
+detailInner.Parent = detailPanel
+local detailInnerLine = Instance.new("UIStroke")
+detailInnerLine.Color = Color3.fromRGB(23, 19, 16)
+detailInnerLine.Thickness = 1
+detailInnerLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+detailInnerLine.Parent = detailInner
+
+local detailTitle = Instance.new("TextLabel")
+detailTitle.Name = "Detail title"
+detailTitle.BackgroundTransparency = 1
+detailTitle.Position = UDim2.fromOffset(DETAIL_PAD, 10)
+detailTitle.Size = UDim2.new(1, -(DETAIL_PAD * 2 + CloseButton.W + CloseButton.INSET), 0, 16)
+detailTitle.Font = Enum.Font.BuilderSansBold
+detailTitle.TextSize = 12
+detailTitle.TextScaled = false
+detailTitle.TextXAlignment = Enum.TextXAlignment.Left
+detailTitle.TextColor3 = Color3.fromRGB(246, 240, 230)
+detailTitle.Text = "CARD"
+detailTitle.TextTruncate = Enum.TextTruncate.AtEnd
+detailTitle.ZIndex = 39
+detailTitle.Parent = detailPanel
+
+local detailClose = CloseButton.make(detailPanel)
+detailClose.Name = "Detail close"
+detailClose.ZIndex = 39
+detailClose.Activated:Connect(function()
+	detail.Visible = false
+end)
+
+detailScroll = Instance.new("ScrollingFrame")
+detailScroll.Name = "Detail scroll"
+detailScroll.Position = UDim2.fromOffset(0, DETAIL_HEADER_H)
+detailScroll.Size = UDim2.new(1, 0, 1, -DETAIL_HEADER_H)
+detailScroll.BackgroundTransparency = 1
+detailScroll.BorderSizePixel = 0
+detailScroll.ScrollBarThickness = 4
+detailScroll.ScrollBarImageColor3 = Color3.fromRGB(120, 104, 88)
+detailScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+detailScroll.ZIndex = 38
+detailScroll.Parent = detailPanel
+
+detailContent = Instance.new("Frame")
+detailContent.Name = "Detail content"
+detailContent.BackgroundTransparency = 1
+detailContent.Position = UDim2.fromOffset(DETAIL_PAD, 0)
+detailContent.ZIndex = 38
+detailContent.Parent = detailScroll
+
+detailCard = Instance.new("Frame")
+detailCard.Name = "Card holder"
+detailCard.BackgroundTransparency = 1
+detailCard.ZIndex = 38
+detailCard.Parent = detailContent
+
+detailPage = Instance.new("Frame")
+detailPage.Name = "Page holder"
+detailPage.BackgroundTransparency = 1
+detailPage.ZIndex = 38
+detailPage.Parent = detailContent
+
+local function detailMetrics(viewW, viewH)
+	if type(viewW) ~= "number" or viewW ~= viewW or viewW < 1 or viewW == math.huge then
+		viewW = 320
+	end
+	if type(viewH) ~= "number" or viewH ~= viewH or viewH < 1 or viewH == math.huge then
+		viewH = 480
+	end
+	local panelW = math.min(DETAIL_MAX_W, math.max(200, viewW - DETAIL_MARGIN * 2))
+	local panelH = math.max(160, math.min(DETAIL_MAX_H, viewH - DETAIL_MARGIN * 2))
+	local innerW = panelW - DETAIL_PAD * 2 - 4
+	local cardW = math.clamp(math.floor(innerW * 0.48), CardArt.W, DETAIL_CARD_MAX)
+	local cardH = math.floor(cardW * CardArt.H / CardArt.W + 0.5)
+	local pageH = math.min(DETAIL_PAGE_MAX, math.max(DETAIL_PAGE_MIN, math.floor(innerW * 0.85)))
+	local pageY = DETAIL_PAD + cardH + DETAIL_GAP
+	local contentH = pageY + pageH + DETAIL_PAD
+	return {
+		panelW = panelW,
+		panelH = panelH,
+		innerW = innerW,
+		cardW = cardW,
+		cardH = cardH,
+		pageH = pageH,
+		pageY = pageY,
+		contentH = contentH,
+	}
+end
+
+layoutDetail = function()
+	local camera = workspace.CurrentCamera
+	local viewW = (camera and camera.ViewportSize.X) or 320
+	local viewH = (camera and camera.ViewportSize.Y) or 480
+	local m = detailMetrics(viewW, viewH)
+	detailPanel.Size = UDim2.fromOffset(m.panelW, m.panelH)
+	detailScroll.Size = UDim2.new(1, 0, 1, -DETAIL_HEADER_H)
+	detailContent.Size = UDim2.fromOffset(m.innerW, m.contentH)
+	detailScroll.CanvasSize = UDim2.new(0, 0, 0, m.contentH)
+	detailCard.Position = UDim2.fromOffset(math.floor((m.innerW - m.cardW) / 2), DETAIL_PAD)
+	detailCard.Size = UDim2.fromOffset(m.cardW, m.cardH)
+	detailPage.Position = UDim2.fromOffset(0, m.pageY)
+	detailPage.Size = UDim2.fromOffset(m.innerW, m.pageH)
+end
+
+page:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+	if detail and detail.Visible then
+		layoutDetail()
+	end
+end)
+
+openDetail = function(target)
+	local girl = nil
+	if type(target) == "table" then
+		girl = target
+	elseif type(target) == "string" or type(target) == "number" then
+		girl = girlById(target)
+	end
+	if type(girl) ~= "table" or girl.id == nil then
+		detailGirlId = nil
+		if detail then
+			detail.Visible = false
+		end
+		return
+	end
+	local row = CardArt.byId[girl.id] or girl
+	if type(row) ~= "table" then
+		return
+	end
+	detailGirlId = girl.id
+	detail.Visible = true
+	layoutDetail()
+	local bondValue = CardArt.bondFraction(girl.bond)
+	CardArt.draw(detailCard, row, { met = girl.met, bond = bondValue })
+	CardArt.page(detailPage, row, { met = girl.met, bond = bondValue, count = girl.level })
+end
+
 function drawPageNow()
 	for _, c in ipairs(scroll:GetChildren()) do
 		if c:IsA("Frame") then
@@ -453,6 +661,7 @@ function drawPageNow()
 		total += 1
 	end
 	countLabel.Text = string.format("%d / %d met", metCount, total)
+	local leadId = type(state.party) == "table" and state.party[1] or nil
 
 	local order = 0
 	for _, tier in ipairs(Roster.tiers) do
@@ -542,9 +751,37 @@ function drawPageNow()
 				if slotId == "" then
 					slot.Name = "Card slot ?"
 				end
+				if string.match(slotId, "%S") == nil then
+					slot.Name = "Card slot" .. " ?"
+				end
 				slot.LayoutOrder = i
 				slot.BackgroundTransparency = 1
 				slot.Parent = gridFrame
+				-- pass 11: a binder sleeve behind each card, with a brighter rim on the girl who leads
+				local mount = Instance.new("Frame")
+				mount.Name = "Card mount"
+				mount.Position = UDim2.fromOffset(-2, -2)
+				mount.Size = UDim2.fromOffset(CardArt.W + 4, CardArt.H + 4)
+				mount.BackgroundColor3 = Color3.fromRGB(26, 22, 20)
+				mount.BackgroundTransparency = 0.08
+				mount.BorderSizePixel = 0
+				mount.ZIndex = 0
+				mount.Parent = slot
+				local mountCorner = Instance.new("UICorner")
+				mountCorner.CornerRadius = UDim.new(0, 10)
+				mountCorner.Parent = mount
+				local mountEdge = Instance.new("UIStroke")
+				mountEdge.Name = "Mount edge"
+				mountEdge.Color = Color3.fromRGB(110, 103, 92)
+				mountEdge.Thickness = 1
+				mountEdge.Transparency = 0.35
+				mountEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+				mountEdge.Parent = mount
+				if leadId ~= nil and girl.id == leadId then
+					mountEdge.Color = Color3.fromRGB(246, 240, 230)
+					mountEdge.Thickness = 2
+					mountEdge.Transparency = 0.05
+				end
 				local inner = Instance.new("Frame")
 				inner.Size = UDim2.fromScale(1, 1)
 				inner.BackgroundTransparency = 1
@@ -571,6 +808,7 @@ function drawPageNow()
 							state = previousState
 						end
 						refreshAllNow()
+						openDetail(girl)
 					end)
 				end
 			end
@@ -829,6 +1067,9 @@ function refreshAllNow()
 	refreshCompanion()
 	drawEdge()
 	drawPageNow()
+	if detail and detail.Visible and detailGirlId ~= nil then
+		openDetail(detailGirlId)
+	end
 end
 
 -- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
@@ -841,6 +1082,8 @@ local function togglePage(on)
 	if page.Visible then
 		layoutFilters()
 		drawPageNow()
+	elseif detail then
+		detail.Visible = false
 	end
 end
 
@@ -855,6 +1098,9 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	end
 	if input.KeyCode == Enum.KeyCode.Escape and page.Visible then
 		page.Visible = false
+		if detail then
+			detail.Visible = false
+		end
 	elseif input.KeyCode == Enum.KeyCode.R then
 		if type(state.party) == "table" and #state.party > 1 then
 			local list = table.clone(state.party)

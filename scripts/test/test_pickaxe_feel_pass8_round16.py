@@ -20,6 +20,6 @@ class Round16StreakTilt(unittest.TestCase):
         self.assertIn(old, sl)
         self.assertIn(new, sl)
         self.assertLess(sl.index(old), sl.index(new))
-        self.assertLess(sl.index(new), sl.index("local radius = CONFIG.slashRadius * feel.radiusScale"))
+        self.assertLess(sl.index(new), sl.index("local radius = slashRadius * feel.radiusScale"))
 if __name__ == "__main__":
     unittest.main()

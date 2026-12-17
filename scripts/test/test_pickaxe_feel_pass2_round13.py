@@ -9,7 +9,7 @@ class Round13ImpactStage(unittest.TestCase):
     def test_impact_frame_scales_by_stage(self):
         c = code(CLIENT)
         fn = c[c.index("local function impactFrameFlash"):c.index("local function shake")]
-        self.assertIn("impactTint.Brightness = CONFIG.impactFrameBrightness", fn)
+        self.assertIn("impactTint.Brightness = math.clamp(finiteNumber(CONFIG.impactFrameBrightness, 0.08), 0, 0.6)", fn)
         self.assertIn("impactTint.Enabled = true", fn)
         self.assertIn("state.character:GetAttribute(\"HG_ImpactStage\") or state.character:GetAttribute(\"HG_ComboStage\")", fn)
         self.assertIn("local feel = Juice.stageFeel(stage)", fn)

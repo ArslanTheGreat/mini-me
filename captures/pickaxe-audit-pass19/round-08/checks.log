@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 08
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round08.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round08  # before fix
+F
+======================================================================
+FAIL: test_hit_points_floors_pick_and_hits (scripts.test.test_pickaxe_pass19_round08.PickaxePass19Round08Test.test_hit_points_floors_pick_and_hits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round08.py", line 18, in test_hit_points_floors_pick_and_hits
+    self.assertIn("p = math.floor(p)", fn)
+AssertionError: 'p = math.floor(p)' not found in 'function PickaxeJuice.hitPoints(pick, hits): number\n\tlocal p = tonumber(pick) or 1\n\tlocal h = tonumber(hits) or 0\n\tif p >= 2 and h > 0 and h % 3 == 0 then\n\t\treturn 2\n\tend\n\treturn 1\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round08  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 rounds 1 to 20 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.................................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 743 tests in 0.331s
+
+OK (skipped=223)
+
+COMMIT: 37c1c263 (round 8 fix, test, ledger and heading commit on main)

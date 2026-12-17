@@ -17,7 +17,7 @@ class PickaxePass8Round12Test(unittest.TestCase):
         fn = code[code.index("local function shake(heavy: boolean)"):code.index("local function flash(")]
         self.assertIn("player:GetAttribute(\"HG_CamShake\") ~= true", fn)
         self.assertIn("(type(humanoid.Health) == \"number\" and not (humanoid.Health > 0))", fn)
-        self.assertLess(fn.index("player:GetAttribute(\"HG_CamShake\") ~= true"), fn.index("local k = 1 - (os.clock() - started) / row.seconds"))
+        self.assertLess(fn.index("player:GetAttribute(\"HG_CamShake\") ~= true"), fn.index("local k = 1 - (os.clock() - started) / rowSeconds"))
 
 
 if __name__ == "__main__":

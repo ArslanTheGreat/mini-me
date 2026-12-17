@@ -372,3 +372,18 @@ Pass 9 keeps every pass 1 to 8 number and adds outer shadow and plate edge lines
 | proof | pass 9 proof is `docs/CARD-AUDIT-PASS9.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
 
 The proof for pass 9 is `docs/CARD-AUDIT-PASS9.md`; it is TEST ONLY, 0 Studio Play frames.
+
+## 22. Card look pass 2 - art corners, binder mounts, flip detail (TEST ONLY)
+
+Master's card look job, repo side only (0 Studio Play frames; real Play picture still owed on
+TahaLaptop). Extra research is in `docs/CARD-LOOK-RESEARCH.md` section 7; close-out is
+`docs/CARD-LOOK-REDESIGN.md`.
+
+| area | pass 2 decision |
+|---|---|
+| card face | four static `Art corner` brackets in `FRAME_RIM` at 0.35 transparency inside the 84 x 50 art window; all existing 96 x 140 anatomy, 8 px frame shape, portrait fallback and 22 picture ids kept |
+| collection | `Card mount` binder sleeve behind each grid card, `CardArt.W + 4` x `CardArt.H + 4` at -2, -2, dark neutral fill, 10 px sleeve corner, 1 px stone rim; lead girl gets a 2 px cream rim; page `Binder depth` gradient; hint "tap a card to flip" |
+| flip detail | tap a met girl leads with her and opens `Card detail`: stone panel, 2 px rim, 1 px hairline, CLOSE button, scrolling body, full card on top and `CardArt.page` below with an 8 px gap; tap outside, CLOSE and Escape close |
+| 320 / 720 fit | `detailMetrics(viewW, viewH)`: 320 x 568 -> panel 296 x 544, card 128 x 187, page 268 x 280; 720 x 1024 -> panel 420 x 700, card 188 x 274, page 392 x 333; card never under 96 x 140, page never under 267 px tall (bond row >= 12 px), shorter screens scroll |
+| companion | `local cardsOn = false` in `GirlCompanions` (BETA and map); B toggles; hidden by default |
+| proof | `scripts/test/test_card_look_pass2.py` 12 tests OK; card suite 315 OK (skipped=34); UI contract 2 OK; full suite 4542 OK before late lane merges (skipped=1863), 4559 tests after merge; synthetic mockups in `captures/card-look-redesign/`; TEST ONLY, 0 Studio Play frames |

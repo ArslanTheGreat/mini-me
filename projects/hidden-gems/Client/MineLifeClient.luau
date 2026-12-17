@@ -569,22 +569,35 @@ local function ensureCorePool()
 		folder.Name = "HG_CorePool"
 		folder.Parent = workspace
 	end
+	-- Pass 19 round 19: reuse existing HG_CoreFlash parts in HG_CorePool before creating new ones.
+	local existing = {}
+	for _, child in ipairs(folder:GetChildren()) do
+		if child.Name == "HG_CoreFlash" and child:IsA("BasePart") then
+			table.insert(existing, child)
+		end
+	end
 	local made = { folder = folder, slots = {} }
-	for _ = 1, CORE_SLOTS do
-		local flash = Instance.new("Part")
-		flash.Name = "HG_CoreFlash"
-		flash.Shape = Enum.PartType.Ball
-		flash.Size = Vector3.new(2, 2, 2)
-		flash.CFrame = CORE_PARK
-		flash.Material = Enum.Material.Neon
-		flash.Transparency = 1
-		flash.Anchored = true
-		flash.CanCollide = false
-		flash.CanQuery = false
-		flash.CanTouch = false
-		flash.CastShadow = false
-		flash.Parent = folder
+	for i = 1, CORE_SLOTS do
+		local flash = existing[i]
+		if not flash then
+			flash = Instance.new("Part")
+			flash.Name = "HG_CoreFlash"
+			flash.Shape = Enum.PartType.Ball
+			flash.Size = Vector3.new(2, 2, 2)
+			flash.CFrame = CORE_PARK
+			flash.Material = Enum.Material.Neon
+			flash.Transparency = 1
+			flash.Anchored = true
+			flash.CanCollide = false
+			flash.CanQuery = false
+			flash.CanTouch = false
+			flash.CastShadow = false
+			flash.Parent = folder
+		end
 		table.insert(made.slots, { part = flash, token = 0, tween = nil })
+	end
+	for i = CORE_SLOTS + 1, #existing do
+		existing[i]:Destroy()
 	end
 	corePool = made
 	return made

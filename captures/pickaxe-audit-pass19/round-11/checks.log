@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 11
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round11.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round11  # before fix
+F
+======================================================================
+FAIL: test_flash_sanitizes_seconds_and_size (scripts.test.test_pickaxe_pass19_round11.PickaxePass19Round11Test.test_flash_sanitizes_seconds_and_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round11.py", line 22, in test_flash_sanitizes_seconds_and_size
+    self.assertIn(piece, fn)
+AssertionError: 'local flashSeconds = tonumber(CONFIG.flashSeconds) or 0.18' not found in 'local function flash(at: Vector3, colour: Color3)\n\tif not Juice.on("flash") then\n\t\treturn\n\tend\n\tlocal slot = ensurePool().flash\n\tlocal ball = slot.part\n\tslot.token += 1\n\tlocal token = slot.token\n\tif slot.tween then\n\t\tslot.tween:Cancel()\n\t\tslot.tween = nil\n\tend\n\tball.Size = Vector3.new(CONFIG.flashSize, CONFIG.flashSize, CONFIG.flashSize)\n\tball.CFrame = CFrame.new(at)\n\tball.Color = colour\n\tball.Transparency = 0.15\n\tslot.tween = TweenService:Create(ball, TweenInfo.new(CONFIG.flashSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {\n\t\tTransparency = 1,\n\t\tSize = Vector3.new(CONFIG.flashSize * 1.9, CONFIG.flashSize * 1.9, CONFIG.flashSize * 1.9),\n\t})\n\tslot.tween:Play()\n\ttask.delay(CONFIG.flashSeconds + 0.05, function()\n\t\t\n\t\tif slot.token == token and ball and ball.Parent then\n\t\t\tball.Transparency = 1\n\t\t\tball.CFrame = PARK\n\t\tend\n\tend)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round11  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 rounds 1 to 20 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.................................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 743 tests in 0.331s
+
+OK (skipped=223)
+
+COMMIT: 83b00694 (round 11 fix, test, ledger and heading commit on main)
