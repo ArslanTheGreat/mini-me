@@ -889,7 +889,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 3158 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 3162 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -1169,8 +1169,7 @@
     "Movement audit pass 17: rounds 1 to 20 are fixed with tests only (20 pass 17 tests); TEST ONLY; no Studio Play frames and no round marked done; pass 17 and earlier movement TEST ONLY rounds still owe real Studio Play frames on the laptop; NaN/infinite guards, 735-line runner pins, 8231eeb9 fix value and MoveClip/MovePose map parity are repo-side only."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "e990e1bbbc139c1ef360c596fceb3851598ef2e59da647f9e1ec91baf55af6cb",
-  "content_hash": "7c527a65094c90d8b8bff4166f5515155e257ee6e651ec215954a739a7204748",
+  "content_hash": "0c85c11453de77022da417704f07276e843820138f6859287d872f33fecf5931",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],

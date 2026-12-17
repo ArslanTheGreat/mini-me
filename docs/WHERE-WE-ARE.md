@@ -1,5 +1,16 @@
 # WHERE WE ARE - 2026-12-17
 
+
+## Update 2026-12-17 00:57 Chicago (BUCK) - Movement audit pass 17 closed (TEST ONLY)
+
+Verified on `main` after rebasing over concurrent pickaxe pass 11 and map floor commits; older entries below stay as written.
+
+### Movement audit pass 17 closed (repo side, TEST ONLY, 0 Play frames)
+- 20 fresh rounds in `projects/hidden-gems-beta`, each with a test failing first, a fix, a passing focused test, proof in `docs/MOVEMENT-AUDIT-PASS17.md`, a ledger row, and a push; round 19 `c76390c0`, round 20 close-out commit on top. 20 pass 17 tests pass.
+- What changed: `MovePose.luau` BETA/map parity and NaN/infinite guards; `MoveClip.luau` guards + map copy; `MovePoseRunner` pause/FOV/WalkSpeed/step-lift guards; `PlayerMoves` sprint look/move, jump connection cleanup, JumpRequest/probe/stepSprint/touch dt guards; `SprintWind`, `MoveFeel`, `StancePoseRunner`, `FootDust` guards. Round 19 fixed 11 stale movement test pins and the count mirror; round 20 removed a duplicate README count line and mirrored **3162 tests** with `maintain.py`. Runner 735 lines, pins 193/194 and 535/536 kept; baseline OK; gait R3 and `8231eeb9` value untouched; R6 joint C0 only, no Right Shoulder.Transform, no R15; Boofy's 13 read-only files and `SAVE-LOCK.md` untouched.
+- Full suite on closure: 3162 tests, 309 skipped, 9 failures outside movement after the round 20 fix: map parity 2 (`Shop.luau` differs, client count 44 vs 43; `MovePose`/`MoveClip` map copies identical), `GemkinGuidebook` starter lookup (map/project tree), 4 Rush/Map pass 15 tests, `test_every_push_from_this_date_forward_posts_a_heading` (old headingless commits, owner call), `test_standing_rules`/`test_the_boards_are_not_silent` (BOARD-BOOFY silence, Boofy/timezone side). Left for owners.
+- Owed: real Studio Play frames on Master's MP4 clips for all pass 17 rounds; every round is **TEST ONLY** until then. Open owner calls unchanged (sprint lean 30-35 vs 18-20, backward sprint block `BACKWARD_DOT -0.2`, tier gate, 320 px HUD overlap, canonical names, 7 notyet girls, Boofy authorship, old headingless commits). Final state also in `docs/BUCK-HANDOFF.md`.
+
 ## Update 2026-12-17 00:23 Chicago (BUCK)
 
 Verified on `main` after the pickaxe pass 10 closure; older entries below stay as written.

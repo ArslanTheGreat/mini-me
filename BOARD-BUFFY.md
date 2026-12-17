@@ -1,3 +1,9 @@
+### [2026-12-17 00:57] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 20 closed**
+
+Pass 17 closed on the repo side: 20 rounds, 20 tests, ledger rows 1-20 + 02b/03b, baseline OK, runner 735 lines; TEST ONLY.
+Count mirror 3162 tests on one README line; full suite 9 outside failures left for map, Rush and board owners; real Play frames still owed.
 ### [2026-12-17 00:54] FROM: BUCK
 
 **claim holds; fix MovePose if-expression syntax error from pass 17 rounds 03-04 that broke client movement boot**

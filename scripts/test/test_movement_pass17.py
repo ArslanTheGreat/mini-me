@@ -532,6 +532,51 @@ class MovementPass17Test(unittest.TestCase):
         pass14 = (ROOT / "scripts" / "test" / "test_movement_pass14.py").read_text(encoding="utf-8")
         self.assertNotIn("self.assertIn(str(count), report)", pass14)
 
+    # ------------------------------------------------------------------ round 20
+    def test_round20_close_out_20_rounds_ledger_board_handoff_and_play_debt(self) -> None:
+        self.baseline_ok()
+        text = self.report()
+        rounds = list(re.finditer(r"^### Round (\d{2}) - .+$", text, re.M))
+        self.assertEqual([f"{i:02d}" for i in range(1, 21)], [m.group(1) for m in rounds])
+        for index, match in enumerate(rounds):
+            end = rounds[index + 1].start() if index + 1 < len(rounds) else len(text)
+            block = text[match.start():end]
+            for label in ("**Roasted:**", "**Fixed:**", "**Verified:**", "**New problems:**", "TEST ONLY"):
+                self.assertIn(label, block, f"round {match.group(1)} misses {label}")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        match = re.search(r"# (\d+) tests, stdlib only", readme)
+        self.assertIsNotNone(match)
+        count = int(match.group(1))
+        self.assertGreaterEqual(count, 3162)
+        # One count mirror line only: the rebase conflict left a stale second line.
+        self.assertEqual(1, len(re.findall(r"^# \d+ tests, stdlib only", readme, re.M)))
+        self.assertIn(str(count), text)
+        for needle in ("closed on the repo side", "TEST ONLY", "no Studio Play", "Play frames", "BASELINE OK",
+                       "735", "535/536", "193/194", "8231eeb9", "BACKWARD_DOT", "30-35", "18-20", "R6", "C0",
+                       "Right Shoulder.Transform", "NaN", "MovePose map copy", "MoveClip", "test_hl_lm_parity",
+                       "test_every_push_posts", "test_standing_rules", "Shop.luau", "outside", "full suite",
+                       "docs/BUCK-HANDOFF.md", "docs/WHERE-WE-ARE.md"):
+            self.assertIn(needle, text)
+        ledger = LEDGER.read_text(encoding="utf-8")
+        rows = re.findall(r"^\| movement pass 17 \| ([0-9a-z]+) \|", ledger, re.M)
+        for number in range(1, 21):
+            self.assertTrue(f"{number:02d}" in rows or str(number) in rows, f"missing ledger row {number}")
+        self.assertIn("02b", rows)
+        self.assertIn("03b", rows)
+        self.assertGreaterEqual(len(rows), 22)
+        board = (ROOT / "BOARD-BUFFY.md").read_text(encoding="utf-8")
+        self.assertIn("FROM: BUCK", board)
+        self.assertIn("claim holds; movement audit pass 17", board.lower())
+        handoff = (ROOT / "docs" / "BUCK-HANDOFF.md").read_text(encoding="utf-8")[:3500]
+        self.assertIn("Movement audit pass 17", handoff)
+        self.assertIn("closed", handoff.lower())
+        self.assertIn("Central", handoff)
+        where = (ROOT / "docs" / "WHERE-WE-ARE.md").read_text(encoding="utf-8")[:3500]
+        self.assertIn("Movement audit pass 17", where)
+        self.assertIn("closed", where.lower())
+        test_text = Path(__file__).read_text(encoding="utf-8")
+        self.assertEqual(20, len(re.findall(r"^    def test_round\d{2}_", test_text, re.M)))
+
 
 if __name__ == "__main__":
     unittest.main()
