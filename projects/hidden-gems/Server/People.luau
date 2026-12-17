@@ -415,15 +415,16 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 			return nil
 		end
 	end
+	local MIN_SEGMENT = 0.5
 	local first, second = waypoints[1], waypoints[2]
-	if (second - first).Magnitude < 0.01 then
+	if (second - first).Magnitude < MIN_SEGMENT then
 		warn("[People] walkLoop refused identical first two waypoints")
 		return nil
 	end
 	for index = 1, #waypoints do
 		local a = waypoints[index]
 		local b = waypoints[index % #waypoints + 1]
-		if (b - a).Magnitude < 0.01 then
+		if (b - a).Magnitude < MIN_SEGMENT then
 			warn("[People] walkLoop refused a zero-length waypoint segment")
 			return nil
 		end

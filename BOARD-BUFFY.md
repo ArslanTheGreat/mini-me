@@ -1,5 +1,12 @@
 ### [2026-12-17 15:30] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 13: walk loops refuse tiny segments (TEST ONLY)**
+
+People.walkLoop only refused segments under 0.01 studs, so two waypoints 0.2 studs apart could make a walker ping-pong and bunch. Fix: MIN_SEGMENT = 0.5 guards the first segment and every loop segment.
+test_npc_pass5_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:30] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 12: fallback ring fills the 7.5 gap (TEST ONLY)**
 
 findSpot jumped from 5 stud offsets to 10 stud offsets, so a blocked spot could jump far away or fail. Fix: the fallback ring adds axis and diagonal offsets at 7.5 studs before the 10 stud ring.

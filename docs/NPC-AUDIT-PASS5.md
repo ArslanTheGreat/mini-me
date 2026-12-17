@@ -79,4 +79,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round12.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - walk loops refuse tiny segments
+
+- **Fault / gap:** People.walkLoop only refused segments under 0.01 studs, so two waypoints 0.2 studs apart could make a walker ping-pong and bunch. Fix: MIN_SEGMENT = 0.5 guards the first segment and every loop segment.
+- **Test:** `scripts/test/test_npc_pass5_round13.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
