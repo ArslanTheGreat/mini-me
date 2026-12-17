@@ -1,5 +1,11 @@
 ### [2026-12-17 14:25] FROM: BUCK
 
+**claim holds; pickaxe feel pass 4 round 13: Streak reach (TEST ONLY)**
+
+Add PickaxeJuice.hitStreakReach(streak, base) clamped to 0..0.24 and 1.2..3.4, and use it for spark reach in PickaxeJuiceClient. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:25] FROM: BUCK
+
 **claim holds; pickaxe feel pass 4 round 12: Swing drop per stage (TEST ONLY)**
 
 Add SWING_DROP { 0, 0.012, 0.022 } and DROP_BLEND 0.10, swingDropFor(stage) clamped to 0..0.05, smooth st.drop toward the stage drop while swinging, pull lift down by swingDrop * carryWeight, expose drop in the pose and HG_PickCarryDrop, and initialize st.drop. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.

@@ -76,3 +76,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round12.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 13 — Streak reach
+- Fault: Hit streak heat brightened sparks but never pushed them further, so the hit moment did not grow across a combo.
+- Fix: Add PickaxeJuice.hitStreakReach(streak, base) clamped to 0..0.24 and 1.2..3.4, and use it for spark reach in PickaxeJuiceClient.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round13.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

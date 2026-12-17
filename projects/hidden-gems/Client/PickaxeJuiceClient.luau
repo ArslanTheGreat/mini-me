@@ -595,7 +595,7 @@ local function sparks(at: Vector3, colour: Color3)
 			local heat = math.clamp(hotMix * (0.6 + 0.4 * (1 - i / count)), 0, 0.95)
 			spark.Color = safeColour:Lerp(hotColour, heat)
 			spark.Transparency = 0
-			local reach = finiteNumber(CONFIG.sparkReach, 2.4)
+			local reach = Juice.hitStreakReach(streak, finiteNumber(CONFIG.sparkReach, 2.4))
 			local endPos = at + dir * reach
 			local endCF = CFrame.lookAt(endPos, endPos + dir) * CFrame.Angles(0, 0, math.rad(spinDeg * (if i % 2 == 0 then 1 else -1)))
 			local delay = (i - 1) * stagger

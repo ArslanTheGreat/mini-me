@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 13: Streak reach (TEST ONLY)
+
+- **Round 13:** Hit streak heat brightened sparks but never pushed them further, so the hit moment did not grow across a combo. Add PickaxeJuice.hitStreakReach(streak, base) clamped to 0..0.24 and 1.2..3.4, and use it for spark reach in PickaxeJuiceClient. Focused test `scripts/test/test_pickaxe_feel_pass4_round13.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 12: Swing drop per stage (TEST ONLY)
 
 - **Round 12:** All three swings left the shoulder at the same height, so left and right diagonals lacked a deeper swing drop. Add SWING_DROP { 0, 0.012, 0.022 } and DROP_BLEND 0.10, swingDropFor(stage) clamped to 0..0.05, smooth st.drop toward the stage drop while swinging, pull lift down by swingDrop * carryWeight, expose drop in the pose and HG_PickCarryDrop, and initialize st.drop. Focused test `scripts/test/test_pickaxe_feel_pass4_round12.py` failed first then passed.
