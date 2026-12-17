@@ -88,3 +88,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round14.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 15 — shared hit palette tints slash and sparks
+- Fault: slash and sparks each used one fixed warm white, so the hit colour did not follow the stage palette.
+- Fix: adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING hot rows; slash and sparks use Juice.hitHot(stage) as their hot colour.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round15.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

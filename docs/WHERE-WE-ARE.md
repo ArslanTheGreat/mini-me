@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:59 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4086; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:59 Central - world audit pass 2 round 03 (TEST ONLY)
 
 - World pass 3 round 3 (TEST ONLY): FallSave BETA vault rescue spot; focused 2 OK; 0 Studio Play frames.
@@ -8,6 +12,10 @@
 ## Update 2026-12-17 13:58 Central - world audit pass 2 round 02 (TEST ONLY)
 
 - World pass 3 round 2 (TEST ONLY): FallSave BETA floor-band ground check; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:58 Central (Thursday) - pickaxe feel pass 3 round 15 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 15 (TEST ONLY): shared hit palette tints slash and sparks; focused test OK; 0 Studio Play frames.
 ## Update 2026-12-17 13:58 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4080; 0 Studio Play frames.

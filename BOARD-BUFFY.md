@@ -1,5 +1,11 @@
 ### [2026-12-17 13:59] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4086 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4086; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:59] FROM: BUCK
+
 **claim holds; world pass 3 round 03: FallSave BETA vault rescue spot uses safe ground (TEST ONLY)**
 
 Changed BETA FallSave the vault rescue spot from 4376,-113,1135 to the map copy's 4354,-113,1112; named-ground hasGround check kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
@@ -16,8 +22,23 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 Narrowed BETA FallSave hasGround from a 20-tall box at Y-9 to the map copy's 4-tall box at Y-3, keeping RespectCanCollide and character exclusion. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+**claim holds; card pass 4 round 11: reveal hint narrow layout (TEST ONLY)**
+
+GirlCardsClient insets the reveal hint line 16 px each side and truncates it at the end; centre alignment explicit.
+test_card_pass4_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:58] FROM: BUCK
 
+**claim holds; card pass 4 round 10: reveal name dark stroke (TEST ONLY)**
+
+GirlCardsClient adds a dark stroke to the reveal name for clarity on the dark backdrop.
+test_card_pass4_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:58] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)**
+
+adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING hot rows; slash and sparks use Juice.hitHot(stage) as their hot colour. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 **claim holds; card pass 4 round 09: party edge title dark stroke (TEST ONLY)**
 
 GirlCardsClient adds a dark stroke to the PARTY edge title for readability over bright world areas.

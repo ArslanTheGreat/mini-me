@@ -436,7 +436,7 @@ local function slash(at: Vector3, colour: Color3)
 	local afterglow = math.clamp(finiteNumber(swing and swing.afterglow, 1), 0.7, 1.3)
 	seconds = seconds * afterglow
 	local core = math.clamp(finiteNumber(swing and swing.core, 0.45), 0, 0.95)
-	local hotColour = Color3.fromRGB(255, 250, 236)
+	local hotColour = Juice.hitHot(stage)
 	local hotMix = math.clamp(finiteNumber(CONFIG.slashHotMix, 0.45) * (if feel and feel.hotMix then feel.hotMix / 0.45 else 1), 0, 0.95)
 	hotMix = math.clamp(hotMix + (core - 0.45), 0, 0.95)
 	state.nextSlash = state.nextSlash % #made.slash + 1
@@ -553,7 +553,7 @@ local function sparks(at: Vector3, colour: Color3)
 	local spinDeg = math.clamp(finiteNumber(CONFIG.sparkSpinDeg, 95), 0, 180)
 	local waveAmp = math.clamp(finiteNumber(CONFIG.sparkWave, 0.10), 0, 0.35)
 	local sizeJitter = math.clamp(finiteNumber(CONFIG.sparkSizeJitter, 0.35), 0, 0.8)
-	local hotColour = Color3.fromRGB(255, 250, 236)
+	local hotColour = Juice.hitHot(stage)
 	for i = 1, count do
 		local slot = made.sparks[i]
 		if slot then

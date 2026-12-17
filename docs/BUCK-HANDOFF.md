@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:59 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4086 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 13:59 Central (Thursday) (BUCK) - world audit pass 2 round 03 (TEST ONLY)
 
 - **Round 3:** FallSave BETA vault rescue spot now matches map at 4354,-113,1112 (`server/FallSave.luau`) so the stuck fallback does not use the old ledge; test_world_pass3_round3 failed first then 2 OK.
@@ -10,6 +14,10 @@
 ## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - world audit pass 2 round 02 (TEST ONLY)
 
 - **Round 2:** FallSave BETA hasGround now uses the map floor band (`cf.Position.Y - 3`, `Vector3.new(2.5, 4, 2.5)`) so overhead rock/void is not counted as floor; test_world_pass3_round2 failed first then 2 OK.
+
+## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)
+
+- **Round 15:** slash and sparks each used one fixed warm white, so the hit colour did not follow the stage palette. adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING hot rows; slash and sparks use Juice.hitHot(stage) as their hot colour. Focused test `scripts/test/test_pickaxe_feel_pass3_round15.py` failed first then passed.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
 ## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)

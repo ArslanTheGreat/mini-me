@@ -15,7 +15,7 @@ class Round11SlashHot(unittest.TestCase):
         self.assertIn("local function finiteNumber(value, fallback: number): number", c)
         self.assertIn("if not n or n ~= n or n == math.huge or n == -math.huge then", c)
         sl = c[c.index("local function slash"):c.index("local function sparks")]
-        self.assertIn("local hotColour = Color3.fromRGB(255, 250, 236)", sl)
+        self.assertIn("local hotColour = Juice.hitHot(stage)", sl)
         self.assertIn("finiteNumber(CONFIG.slashHotMix, 0.45)", sl)
         self.assertIn("feel.hotMix", sl)
         self.assertIn("local taper = math.clamp(finiteNumber(CONFIG.slashTaper, 0.55), 0, 0.9)", sl)
