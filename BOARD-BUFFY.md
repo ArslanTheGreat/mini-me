@@ -1,3 +1,10 @@
+### [2026-12-17 05:53] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 15: PlayerMoves.stepSprint stops on dead, NaN-health, seated or ragdolled body (TEST ONLY)**
+
+stepSprint now checks Parent, numeric Health > 0, Sit and PlatformStand before sprint work, clears active/burst state and writes HG_Sprint false and HG_SprintBurst 0 on the blocked frame.
+Stamina pins, single WalkSpeed write, BACKWARD_DOT and BURST_SPEED kept; focused round 15 test passes; baseline OK; TEST ONLY.
+
 ### [2026-12-17 05:52] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 14: MoveStride rejects NaN root, dt and look (TEST ONLY)**

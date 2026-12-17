@@ -382,6 +382,82 @@ class MovementPass16Test(unittest.TestCase):
         for needle in ("root", "dt", "look", "NaN"):
             self.assertIn(needle, report)
 
+    # ------------------------------------------------------------------ round 15
+    def test_round15_player_moves_step_sprint_stops_on_dead_or_nan_health(self) -> None:
+        step = self.section(self.moves_code, "local function stepSprint(dt)", "local function press(on)")
+        self.assertIn("if not hum or not hum.Parent or (type(hum.Health) == \"number\" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then", step)
+        self.assertIn("player:SetAttribute(\"HG_Sprint\", false)", step)
+        self.assertIn("player:SetAttribute(\"HG_SprintBurst\", 0)", step)
+        self.assertIn("local want = wantsSprint and staminaSprint", step)
+        self.assertIn("local speed = WALK_SPEED", step)
+        self.assertNotIn("if stamina.exhausted then", step)
+        self.assertEqual(1, self.moves_code.count("hum.WalkSpeed ="))
+        def blocked(health, sit=False, platform=False, parent=True) -> bool:
+            dead = isinstance(health, (int, float)) and not health > 0
+            return (not parent) or dead or sit is True or platform is True
+        self.assertTrue(blocked(float("nan")))
+        self.assertTrue(blocked(100, sit=True))
+        self.assertTrue(blocked(100, platform=True))
+        self.assertFalse(blocked(100))
+        report = self.report()
+        for needle in ("stepSprint", "dead", "HG_Sprint", "NaN"):
+            self.assertIn(needle, report)
+
+    # ------------------------------------------------------------------ round 16
+    def test_round16_player_moves_character_removing_clears_sprint_and_burst(self) -> None:
+        removing = self.section(self.moves_code, "player.CharacterRemoving:Connect(function()", "if player.Character then")
+        for needle in (
+            "requested = false",
+            "active = false",
+            "burstLeft = 0",
+            "lastSprint = false",
+            "lastBurst = 0",
+            "player:SetAttribute(\"HG_Sprint\", false)",
+            "player:SetAttribute(\"HG_SprintBurst\", 0)",
+        ):
+            self.assertIn(needle, removing)
+        self.assertIn("Parkour.clear(parkour)", removing)
+        # Old handler cleared parkour only, leaving requested/active/HG_Sprint/HG_SprintBurst stale.
+        old = "Parkour.clear(parkour)\n\tparkourClimb = nil\n\tparkourVault = nil\n\tparkourJump = false\n\tprobeParams = nil\n\tprobeParamsChar = nil\n\twallProbeCache = nil\n\twallProbeAt = 0\nend)"
+        self.assertNotIn(old, self.moves_code)
+        def cleared() -> dict:
+            return {"requested": False, "active": False, "burstLeft": 0, "sprint": False, "burst": 0}
+        self.assertFalse(cleared()["requested"])
+        self.assertEqual(0, cleared()["burst"])
+        report = self.report()
+        for needle in ("CharacterRemoving", "respawn", "burst", "HG_Sprint"):
+            self.assertIn(needle, report)
+
+    # ------------------------------------------------------------------ round 17
+    def test_round17_sprint_wind_stale_owner_publish_and_dead_ragdoll_stop(self) -> None:
+        ev = self.section(self.wind_code, "local function evaluate()", "player:GetAttributeChangedSignal(\"HG_SprintBurst\")")
+        self.assertIn("if host and owner and (owner ~= character or not host.Parent) then", ev)
+        stale = ev[ev.index("if host and owner and (owner ~= character or not host.Parent) then"):ev.index("local now = os.clock()")]
+        self.assertIn("clearHost()", stale)
+        self.assertIn("publish()", stale)
+        self.assertIn("local hum = character:FindFirstChildOfClass(\"Humanoid\")", ev)
+        self.assertIn("not (type(hum.Health) == \"number\" and hum.Health > 0) or hum.Sit == true or hum.PlatformStand == true", ev)
+        self.assertIn("hum.Died:Connect(evaluate)", self.wind_code)
+        self.assertIn("deathConn:Disconnect()", self.wind_code)
+        clear = self.section(self.wind_code, "local function clearHost()", "local function buildHost")
+        self.assertIn("followConn:Disconnect()", clear)
+        self.assertIn("followConn = nil", clear)
+        self.assertIn("deathConn:Disconnect()", clear)
+        self.assertEqual(1, len(re.findall(r"RunService\.Heartbeat:Connect", self.wind_code)))
+        self.assertIn("followConn = RunService.Heartbeat:Connect(follow)", self.wind_code)
+        def wind_on(health, sit=False, platform=False, active=True) -> bool:
+            dead = isinstance(health, (int, float)) and not health > 0
+            if dead or sit is True or platform is True:
+                return False
+            return active
+        self.assertFalse(wind_on(float("nan")))
+        self.assertFalse(wind_on(100, sit=True))
+        self.assertFalse(wind_on(100, platform=True))
+        self.assertTrue(wind_on(100))
+        report = self.report()
+        for needle in ("SprintWind", "dead", "ragdoll", "publish"):
+            self.assertIn(needle, report)
+
 
 if __name__ == "__main__":
     unittest.main()

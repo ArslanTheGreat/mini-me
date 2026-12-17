@@ -516,7 +516,13 @@ end
 
 local function stepSprint(dt)
 	local hum = humanoid()
-	if not hum then
+	if not hum or not hum.Parent or (type(hum.Health) == "number" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then
+		active = false
+		burstLeft = 0
+		lastSprint = false
+		lastBurst = 0
+		player:SetAttribute("HG_Sprint", false)
+		player:SetAttribute("HG_SprintBurst", 0)
 		return
 	end
 	local character = player.Character
