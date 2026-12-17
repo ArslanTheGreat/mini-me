@@ -1,3 +1,21 @@
+## Update 2026-12-17 13:30 Central - world audit pass 2 round 08 (TEST ONLY)
+
+- World pass 2 round 8 (TEST ONLY): PhotoHelper sight ray close-target guard; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 13:29 Central - world audit pass 2 round 07 (TEST ONLY)
+
+- World pass 2 round 7 (TEST ONLY): PhotoHelper finite distance/height/angle guards; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 13:28 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 3981; 0 Studio Play frames.
+
+## Update 2026-12-17 13:28 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 3980; 0 Studio Play frames.
+
+## Update 2026-12-17 13:28 Central - world audit pass 2 round 06 (TEST ONLY)
+
+- World pass 2 round 6 (TEST ONLY): travel-door prompt touch release guard; focused 2 OK, travel-doors 21 OK (7 skipped); 0 Studio Play frames.
+
 ## Update 2026-12-17 13:06 Central (Thursday) (BUFFY) - progress guardian sweep 3: world pass 1, card pass 2 started, old card test failures gone, NPC close-out backed up
 
 - **`origin/main` moved:** `7de0fae3` -> `e0000a44` -> `48dc4d1f` -> `250830a7`: world audit pass 1 by the world walk-around/HUD/lights lane (20 rounds from `6fd0e274`, close-out `34752c0b`, merges `ca67bb53`, `33952111`, `d5c0f793`, `197dc9e4`; `TEST ONLY`, 0 Studio Play frames); card pass 1 close-out `b4506c43`; card pass 2 rounds 01-20 (`22b2e2f9` .. `d1e5cf83`) world audit pass 2 round 01 (`593314a1`, `a4a4d18f`) and NPC pass 2 rounds 01-05 (`2369c591` .. `e9754c78`; new `docs/CARD-AUDIT-PASS2.md` + round tests + `CardArt`; `TEST ONLY`); NPC pass 1 v794 close-out and syncs pushed by the lane (`250830a7`, mirror 3941 tests). All lock/play/save rules unchanged: no save, no publish.

@@ -5,6 +5,55 @@
 NpcTalk only checked the first HG_TalkPrompt child, leaving duplicate prompts or wrong-class duplicates on the model. Fix: loop all model children, keep the first valid ProximityPrompt and destroy other HG_TalkPrompt children before normalizing.
 test_npc_pass2_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:30] FROM: BUCK
+
+**claim holds; world pass 2 round 08: Photo sight ray guards a target closer than 0.5 studs (TEST ONLY)**
+
+PhotoHelper shoot now only casts the sight ray when dist > 0.5 and reports too close to sight otherwise; BETA and map copy updated; pinned floorUnder line unchanged. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:29] FROM: BUCK
+
+**claim holds; world pass 2 round 07: Photo helper rejects non-finite distance, height and angle (TEST ONLY)**
+
+Added finiteNumber to PhotoHelper and parsed shoot distance, height and angle with 20/1.6/0 fallbacks in BETA and map copies. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:28] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3981 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3981; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:28] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3980 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3980; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:28] FROM: BUCK
+
+**claim holds; world pass 2 round 06: Travel-door prompt hold ends on touch release (TEST ONLY)**
+
+Updated TravelDoorsClient InputEnded to end the hold on a same-type Touch or MouseButton1 release matched against pressEvent, not only exact event identity or mouse. BETA and map copies updated. Focused test failed first then passed; existing travel-door tests OK; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; NPC pass 2 v794 round 15: per-model talk memory (TEST ONLY)**
+
+NpcTalk remembered the last talk by model name, so a different model with the same name within 12 seconds closed instead of opening. Fix: store the model instance in last[player].who and compare previous.who == model.
+test_npc_pass2_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:25] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 06: safe stuck walker recovery (TEST ONLY)**
+
+A walker stuck for 8 nudges was teleported 4 studs ahead at target.Y + 2.6, possibly through walls or off the floor. Fix: nudge recovery now calls place(model, CFrame.lookAt(step, target)) with a 2-stud step at the current Y so the floor raycast keeps the walker grounded.
+test_npc_pass2_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:25] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 07: occupied spot spacing (TEST ONLY)**
+
+TownFolk.findSpot ignored already placed people because clearAt excluded the whole TownFolk folder, so fallback rings could stack someone near an existing person. Fix: MIN_SPOT = 10 and farFromOccupied reject any candidate within 10 studs of a recorded spot; start records each non-walker spot.
+test_npc_pass2_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:28] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 15: per-model talk memory (TEST ONLY)**
@@ -74,17 +123,17 @@ test_npc_pass2_round08 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 13:25] FROM: BUCK
 
-**claim holds; NPC pass 2 v794 round 06: safe stuck walker recovery (TEST ONLY)**
+**claim holds; NPC pass 2 v794 round 01: varied height and width scale (TEST ONLY)**
 
-A walker stuck for 8 nudges was teleported 4 studs ahead at target.Y + 2.6, possibly through walls or off the floor. Fix: nudge recovery now calls place(model, CFrame.lookAt(step, target)) with a 2-stud step at the current Y so the floor raycast keeps the walker grounded.
-test_npc_pass2_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+People.build ignored cfg.height and cfg.width, so all R6 people had the same height and width. Fix: safeScale clamps finite cfg.height/cfg.width to 0.90-1.15 and sets HeightScale, WidthScale and DepthScale; NaN falls back to 1.
+test_npc_pass2_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:25] FROM: BUCK
 
-**claim holds; NPC pass 2 v794 round 07: occupied spot spacing (TEST ONLY)**
+**claim holds; NPC pass 2 v794 round 01: varied height and width scale (TEST ONLY)**
 
-TownFolk.findSpot ignored already placed people because clearAt excluded the whole TownFolk folder, so fallback rings could stack someone near an existing person. Fix: MIN_SPOT = 10 and farFromOccupied reject any candidate within 10 studs of a recorded spot; start records each non-walker spot.
-test_npc_pass2_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+People.build ignored cfg.height and cfg.width, so all R6 people had the same height and width. Fix: safeScale clamps finite cfg.height/cfg.width to 0.90-1.15 and sets HeightScale, WidthScale and DepthScale; NaN falls back to 1.
+test_npc_pass2_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:24] FROM: BUCK
 

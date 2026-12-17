@@ -1,3 +1,26 @@
+## Update 2026-12-17 13:30 Central (Thursday) (BUCK) - world audit pass 2 round 08 (TEST ONLY)
+
+- **Round 8:** PhotoHelper sight ray guards targets closer than 0.5 studs with a too close to sight label in BETA and map copies (`client/PhotoHelper.luau`); test_world_pass2_round8 failed first then 2 OK; movement pass 1 round 17 pin green.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:29 Central (Thursday) (BUCK) - world audit pass 2 round 07 (TEST ONLY)
+
+- **Round 7:** PhotoHelper shoot now uses finiteNumber for distance, height and angle in BETA and map copies (`client/PhotoHelper.luau`); test_world_pass2_round7 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:28 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 3981 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:28 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 3980 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:28 Central (Thursday) (BUCK) - world audit pass 2 round 06 (TEST ONLY)
+
+- **Round 6:** TravelDoorsClient prompt hold now finishes on Touch or MouseButton1 InputEnded matched to pressEvent.UserInputType in BETA and map copies (`client/TravelDoorsClient.luau`); test_world_pass2_round6 failed first then 2 OK; test_travel_doors 21 OK (skipped=7).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:06 Central (Thursday) (BUFFY) - progress guardian sweep 3: world pass 1, card pass 2 started, old card test failures gone, NPC close-out backed up
 
 - **Repo after sweep 3:** `origin/main` moved `7de0fae3` -> `e0000a44` -> `48dc4d1f` -> `250830a7`: world audit pass 1 (20 walk-around rounds, close-out `34752c0b`, merges `ca67bb53` / `33952111` / `d5c0f793` / `197dc9e4`), card pass 1 close-out `b4506c43`, card pass 2 rounds 01-20 (`22b2e2f9` .. `d1e5cf83`) world audit pass 2 round 01 (`593314a1`, `a4a4d18f`) and NPC pass 2 rounds 01-05 (`2369c591` .. `e9754c78`), NPC pass 1 v794 close-out and syncs pushed by the lane (`250830a7`, mirror 3941 tests). All `TEST ONLY`, 0 Studio Play frames; no save, no publish.

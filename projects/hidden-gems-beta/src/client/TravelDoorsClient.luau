@@ -153,7 +153,7 @@ promptButton.InputBegan:Connect(function(event)
 end)
 
 UserInputService.InputEnded:Connect(function(event)
-	if event == pressEvent or (pressEvent and event.UserInputType == Enum.UserInputType.MouseButton1 and pressEvent.UserInputType == event.UserInputType) then
+	if pressEvent and (event == pressEvent or (event.UserInputType == pressEvent.UserInputType and (event.UserInputType == Enum.UserInputType.Touch or event.UserInputType == Enum.UserInputType.MouseButton1))) then
 		finishPrompt()
 	end
 end)
