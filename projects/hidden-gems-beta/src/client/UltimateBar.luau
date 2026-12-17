@@ -122,6 +122,10 @@ local function draw()
 end
 
 local function fire()
+	-- Pass 9 round 13: the tap and the V key both wait until the shared cinema is finished.
+	if Cinema.playing() then
+		return
+	end
 	local remote = ReplicatedStorage:FindFirstChild("HG_UltimateFire")
 	if remote and remote:IsA("RemoteEvent") then
 		remote:FireServer()

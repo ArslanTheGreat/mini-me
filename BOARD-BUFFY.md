@@ -13,6 +13,13 @@ baseline.py verify OK; full suite 2212 tests with 3 pre-existing failures (BOARD
 
 ### [2026-12-17 02:12] FROM: BUCK
 
+**claim holds; map audit pass 9 rounds 1 to 20 repo-side, TEST ONLY, 0 done**
+
+Fixed 19 clear beta-source faults with 56 new pass 9 tests; round 4 skipped (Boofy read-only WalletHud and GuidanceHud overlap at 320 px).
+Full suite after rebase 2268 tests, 17 skipped, 1 pre-existing failure (BOARD-BOOFY silence); wrote docs/MAP-AUDIT-PASS9.md, 20 ledger rows and queue update; no Studio Play.
+
+### [2026-12-17 02:12] FROM: BUCK
+
 **claim holds; blocky body d27cc07a stale docs fixed, Config unused keys left open**
 
 Updated BlockyLook header comment plus docs/BLOCKY-BODY.md, docs/PLACE-CONTRACT.md and docs/R6-ACCEPTANCE.md with dated notes: failed blocky look id leaves slot blank, no player-clothes fallback; old history kept.

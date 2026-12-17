@@ -86,50 +86,65 @@ function NpcTalk.start()
 		last[player] = nil
 	end)
 	local dressed, prompts, closed = 0, 0, 0
-	for _, model in ipairs(workspace:GetDescendants()) do
-		if isPerson(model) then
-			local prompt = model:FindFirstChild("HG_TalkPrompt")
-			if not prompt then
-				prompt = Instance.new("ProximityPrompt")
-				prompt.Name = "HG_TalkPrompt"
-				prompt.ActionText = "Talk"
-				prompt.ObjectText = model.Name
-				prompt.HoldDuration = 0
-				prompt.MaxActivationDistance = NpcTalk.REACH
-				prompt.RequiresLineOfSight = false
-				prompt.KeyboardKeyCode = Enum.KeyCode.E
-				prompt.Parent = model
-				prompts += 1
-			end
-			local said = model:FindFirstChild("HG_LastLine")
-			if not said then
-				said = Instance.new("StringValue")
-				said.Name = "HG_LastLine"
-				said.Value = ""
-				said.Parent = model
-			end
-			local lines = NpcTalk.linesFor(model.Name)
-			prompt.Triggered:Connect(function(player)
-				if remote:IsA("RemoteEvent") then
-					-- the same person pressed again inside the window: the "…" press closes the box
-					local previous = last[player]
-					local now = os.clock()
-					if previous and previous.who == model.Name and now - previous.at < NpcTalk.SECOND_PRESS then
-						last[player] = nil
-						remote:FireClient(player, model.Name, {})
-						model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
-						closed += 1
-						return
-					end
-					last[player] = { who = model.Name, at = now }
-					said.Value = table.concat(lines, " / ")
-					model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
-					remote:FireClient(player, model.Name, lines)
-				end
-			end)
-			dressed += 1
+	local function dressModel(model)
+		if not isPerson(model) or model:GetAttribute("HG_TalkDressed") then
+			return false
 		end
+		local prompt = model:FindFirstChild("HG_TalkPrompt")
+		if not prompt then
+			prompt = Instance.new("ProximityPrompt")
+			prompt.Name = "HG_TalkPrompt"
+			prompt.ActionText = "Talk"
+			prompt.ObjectText = model.Name
+			prompt.HoldDuration = 0
+			prompt.MaxActivationDistance = NpcTalk.REACH
+			prompt.RequiresLineOfSight = false
+			prompt.KeyboardKeyCode = Enum.KeyCode.E
+			prompt.Parent = model
+			prompts += 1
+		end
+		local said = model:FindFirstChild("HG_LastLine")
+		if not said then
+			said = Instance.new("StringValue")
+			said.Name = "HG_LastLine"
+			said.Value = ""
+			said.Parent = model
+		end
+		local lines = NpcTalk.linesFor(model.Name)
+		prompt.Triggered:Connect(function(player)
+			if remote:IsA("RemoteEvent") then
+				-- the same person pressed again inside the window: the "…" press closes the box
+				local previous = last[player]
+				local now = os.clock()
+				if previous and previous.who == model.Name and now - previous.at < NpcTalk.SECOND_PRESS then
+					last[player] = nil
+					remote:FireClient(player, model.Name, {})
+					model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
+					closed += 1
+					return
+				end
+				last[player] = { who = model.Name, at = now }
+				said.Value = table.concat(lines, " / ")
+				model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
+				remote:FireClient(player, model.Name, lines)
+			end
+		end)
+		model:SetAttribute("HG_TalkDressed", true)
+		dressed += 1
+		return true
 	end
+	for _, model in ipairs(workspace:GetDescendants()) do
+		dressModel(model)
+	end
+	-- Pass 9 round 3: a person model added after start gets the same prompt and handler.
+	workspace.DescendantAdded:Connect(function(part)
+		local model = if part:IsA("Model") then part else part.Parent
+		if model and dressModel(model) then
+			workspace:SetAttribute("HG_TalkPrompts", prompts)
+			workspace:SetAttribute("HG_TalkClosed", closed)
+			NpcTalk.dressed = dressed
+		end
+	end)
 	workspace:SetAttribute("HG_TalkPrompts", prompts)
 	workspace:SetAttribute("HG_TalkClosed", closed)
 	NpcTalk.dressed = dressed

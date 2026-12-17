@@ -39,7 +39,10 @@ function WalletLogic.add(wallet: { [string]: number }, kind: string, amount: num
 	if wallet[kind] == nil then
 		return false, 0
 	end
-	if type(amount) ~= "number" or amount ~= amount or amount <= 0 then
+	if type(amount) ~= "number" or amount ~= amount then
+		return false, wallet[kind] or 0
+	end
+	if amount <= 0 or amount == math.huge or amount == -math.huge then
 		return false, wallet[kind] or 0
 	end
 	wallet[kind] = (wallet[kind] or 0) + math.floor(amount)

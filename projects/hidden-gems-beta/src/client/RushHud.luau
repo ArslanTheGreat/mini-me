@@ -138,6 +138,16 @@ local lastLine = nil
 local lastSpark = nil
 local lastCarry = nil
 local lastCarryText = nil
+local lastGuideOpen = false
+
+-- Pass 9 round 6: the carry line gives way while the field guide panel is open over it.
+local function guideOpen(): boolean
+	local guide = playerGui:FindFirstChild("GuideHud")
+	if not guide then return false end
+	if guide:GetAttribute("FieldGuide") == true then return true end
+	local field = guide:FindFirstChild("FieldGuide")
+	return field ~= nil and field.Visible == true
+end
 
 local function drawLine()
 	local left = player:GetAttribute("Rush_Left")
@@ -167,11 +177,14 @@ local function refresh()
 		drawLine()
 	end
 	local hasCore = player:GetAttribute("Rush_Carry") == true
-	if hasCore ~= lastCarry then
-		lastCarry = hasCore
-		carry.Visible = hasCore
+	local blocked = guideOpen()
+	lastGuideOpen = blocked
+	local showCarry = hasCore and not blocked
+	if showCarry ~= lastCarry then
+		lastCarry = showCarry
+		carry.Visible = showCarry
 	end
-	if hasCore then
+	if hasCore and not blocked then
 		local text = tostring(player:GetAttribute("Rush_CarryText") or "HEAVY CORE")
 		if text ~= lastCarryText then
 			lastCarryText = text
@@ -180,14 +193,28 @@ local function refresh()
 	end
 end
 
+local guideBound = nil
+local function watchGuide()
+	local guide = playerGui:FindFirstChild("GuideHud")
+	if guide and guide ~= guideBound then
+		guideBound = guide
+		guide:GetAttributeChangedSignal("FieldGuide"):Connect(refresh)
+	end
+end
+
 for _, name in ipairs({ "Rush_Open", "Rush_Left", "Rush_Name", "Rush_Carry", "Rush_CarryText" }) do
 	player:GetAttributeChangedSignal(name):Connect(refresh)
 end
+watchGuide()
 refresh()
 
 task.spawn(function()
 	while true do
 		task.wait(0.25)
+		watchGuide()
+		if guideOpen() ~= lastGuideOpen then
+			refresh()
+		end
 		if open then
 			drawLine()
 		end

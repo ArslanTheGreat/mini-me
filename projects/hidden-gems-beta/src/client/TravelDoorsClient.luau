@@ -27,6 +27,11 @@ local function panelWidth(): number
 end
 
 local function wording(): string
+	-- Pass 9 round 18: a per-player note (save failure, for example) is more exact than the shared message.
+	local note = player:GetAttribute("BETA_TravelNote")
+	if type(note) == "string" and note ~= "" then
+		return note
+	end
 	local holder = workspace:FindFirstChild("HG_TravelDoors")
 	local text = holder and holder:GetAttribute("TravelMessage")
 	if type(text) == "string" and text ~= "" then

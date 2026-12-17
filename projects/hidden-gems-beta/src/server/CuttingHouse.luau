@@ -138,8 +138,13 @@ function CuttingHouse.cut(player)
 		print("[Cutting] cut failed, core restored")
 		return false, "wallet refused"
 	end
-		if glimmer > 0 then
-		Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))
+		local paidGlimmer = 0
+	if glimmer > 0 then
+		local okGlimmer, afterGlimmer = Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))
+		if okGlimmer then
+			paidGlimmer = glimmer
+		end
+		_ = afterGlimmer
 	end
 	local paidGrade = CuttingHouse.gradeNameFor(core, cutBonus)
 	if cutBonus > 0 then
@@ -148,7 +153,7 @@ function CuttingHouse.cut(player)
 		print(string.format("[Cutting] %s Dawn Hold: next cut pays one grade higher (%s)", player.Name, paidGrade))
 	end
 	local line = string.format("Cut %s: +%d Shards%s", tostring(paidGrade), shards,
-		if glimmer > 0 then string.format(" +%d Glimmer", glimmer) else "" )
+		if paidGlimmer > 0 then string.format(" +%d Glimmer", paidGlimmer) else "" )
 	toast(line)
 	-- Pass 92: save the moment the cut lands, so a phone closing the app keeps the wallet.
 	local saved = SaveMod.save(player)
@@ -156,7 +161,7 @@ function CuttingHouse.cut(player)
 	player:SetAttribute("Cut_Result", line)
 	player:SetAttribute("Cut_ResultAt", os.clock())
 	print(string.format("[Cutting] %s cut tier %s grade %s for %d Shards, %d Glimmer, cores left %d, wallet %s",
-		player.Name, tostring(core.tier), tostring(core.gradeName), shards, glimmer, #Mining.cores(player), Wallet_.summary(player)))
+		player.Name, tostring(core.tier), tostring(core.gradeName), shards, paidGlimmer, #Mining.cores(player), Wallet_.summary(player)))
 	pcall(function()
 		local okGuide, Guidance = pcall(function()
 			return require(script.Parent:WaitForChild("Guidance"))
@@ -184,6 +189,9 @@ function CuttingHouse.sellAll(player, limit)
 	end
 	if sold == 0 then
 		return false, reason
+	end
+	if reason ~= "no cores" and sold > 0 then
+		return false, string.format("Sold %d cores, stopped: %s", sold, reason)
 	end
 	return true, string.format("Sold %d cores", sold)
 end

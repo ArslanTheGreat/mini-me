@@ -391,6 +391,10 @@ end
 local function applyState(s)
 	if type(s) ~= "table" then return end
 	state = s
+	local dust = s.dust or 0
+	shownDust = dust
+	dustLabel.Text = string.format("%d SHARDS", dust)
+	dustChip.Visible = (math.floor(dust) > 0)
 	balanceLabel.Text = string.format("SHARDS %d", s.dust or 0)
 	-- a currency is only on the HUD once the player has held some of it
 	balanceLabel.Visible = (s.dust or 0) > 0
@@ -463,18 +467,27 @@ end
 
 local refreshToken = 0
 local function retryRefresh()
-	-- Pass 8 round 4: a failed refusal refresh tries getState once more after a short delay.
+	-- Pass 9 round 2: a failed refusal refresh retries up to three times, 1 s apart.
 	refreshToken += 1
 	local token = refreshToken
-	task.delay(1, function()
-		if token ~= refreshToken then return end
-		local ok, fresh = pcall(function()
-			return getState:InvokeServer()
+	local attempt = 0
+	local function step()
+		attempt += 1
+		task.delay(1, function()
+			if token ~= refreshToken then return end
+			local ok, fresh = pcall(function()
+				return getState:InvokeServer()
+			end)
+			if ok then
+				applyState(fresh)
+				return
+			end
+			if attempt < 3 then
+				step()
+			end
 		end)
-		if ok then
-			applyState(fresh)
-		end
-	end)
+	end
+	step()
 end
 
 pull1.Activated:Connect(function()
@@ -509,6 +522,7 @@ pull1.Activated:Connect(function()
 			applyState({ dust = result.dust, cost = 50, pityA = result.pityAfter.A, pityS = result.pityAfter.S, collection = result.collection or state.collection })
 		end
 		tickDust(before, result.dust)
+		shownDust = result.dust
 		local color = RANK_COLORS[result.rank] or RANK_COLORS.C
 		band.BackgroundColor3 = color
 		stroke(card, 4, color)
@@ -639,6 +653,7 @@ pull10.Activated:Connect(function()
 			applyState({ dust = result.dust, cost = 450, pityA = after.A or 0, pityS = after.S or 0, collection = result.collection or state.collection })
 		end
 		tickDust(before, result.dust)
+		shownDust = result.dust
 	end)
 	endPull()
 end)

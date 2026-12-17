@@ -635,7 +635,14 @@ function DeepWell.cheer(girlId: string)
 end
 
 -- ---------------------------------------------------------------- start
+local started = false
+
 function DeepWell.start()
+	-- Pass 9 round 16: a second start must not replace the remotes under live players.
+	if started then
+		return
+	end
+	started = true
 	-- Studio test door, the same pattern as CuttingControl: fire one pull with no portal walk
 	local control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl")
 	if not control then

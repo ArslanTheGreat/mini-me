@@ -27,7 +27,7 @@ class MapPass8Round9(unittest.TestCase):
 
     def test_click_memory_still_updates_for_live_players(self) -> None:
         self.assertIn("last[player] = { who = model.Name, at = now }", self.start)
-        self.assertIn("last[player] = nil\n\t\t\t\t\t\tremote:FireClient(player, model.Name, {})", self.start)
+        self.assertIn("last[player] = nil\n\t\t\t\t\tremote:FireClient(player, model.Name, {})", self.start)
 
 
 if __name__ == "__main__":

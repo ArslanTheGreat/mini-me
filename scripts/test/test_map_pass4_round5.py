@@ -206,7 +206,7 @@ class MapPass4Round5(unittest.TestCase):
 
     def test_fieldbag_detection_and_prompt_clear_are_in_talkbox(self) -> None:
         for phrase in (
-            'local panels = { "HG_Bag", "HG_Gems", "HG_Shop" }',
+            'local panels = { "HG_Bag", "HG_Gems", "HG_Shop", "GearGui" }',
             "local function fieldBagOpen(): boolean",
             "if _G.HG_bagOpen == true then",
             'local gui = playerGui:FindFirstChild("FieldBag")',

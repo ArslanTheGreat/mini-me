@@ -130,7 +130,7 @@ class TalkBoxLayoutTest(unittest.TestCase):
     def test_four_ways_out(self) -> None:
         self.assertIn("catcher.Activated:Connect(TalkBox.hide)", self.src, "a tap outside closes it")
         self.assertIn("Enum.KeyCode.Escape", self.src, "Escape closes it")
-        self.assertIn('panels = { "HG_Bag", "HG_Gems", "HG_Shop" }', self.src,
+        self.assertIn('panels = { "HG_Bag", "HG_Gems", "HG_Shop", "GearGui" }', self.src,
                       "the bag key opens the bag and the box gives way")
         self.assertEqual(self.src.count("TalkBox.hide"), self.src.count("TalkBox.hide"), "sanity")
         self.assertGreaterEqual(self.src.count("TalkBox.hide"), 4)

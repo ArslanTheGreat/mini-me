@@ -241,3 +241,23 @@ One row per map pass 3 round (1 to 20), one row per map pass 4 round (1 to 20), 
 | pickaxe pass 3 | 18 | PhysicalMining kept a stale TRAIL_COLOURS copy that did not match PickaxeLadder glow for stone, copper, iron and gold, so Impact sent the wrong flash colour. Fix: TOOL.trail now reads PickaxeLadder.rows[i].glow through ladderTrailColour. | c67304e | TEST ONLY |
 | pickaxe pass 3 | 19 | PhysicalMining.sound and breakSound parented Sound instances to the seam Model, so hit ticks were not emitted from a BasePart. Fix: voiceHost picks the seam PrimaryPart or first BasePart as the sound host. | 9bf12e9 | TEST ONLY |
 | pickaxe pass 3 | 20 | ToolUse.start connected remote.OnServerEvent and Players.PlayerRemoving on every call, so a second boot or retry doubled tool uses. Fix: a started guard returns ToolUse already started before any connection. | 0f24863 | TEST ONLY |
+| map pass 9 | 1 | Fault: Save retry worker and flush dropped conflict pending without marking the session unwritable or HG_SaveState conflict. Fix: markConflict loops matching sessions, sets writable false and HG_SaveState conflict before publish. | pending | TEST ONLY |
+| map pass 9 | 2 | Fault: DeepWellClient refusal refresh retried getState only once. Fix: bounded three-attempt retry chain with token guard and success stop. | pending | TEST ONLY |
+| map pass 9 | 3 | Fault: NpcTalk.start never dressed person models added after first start. Fix: idempotent dressModel helper scanned at start and on workspace DescendantAdded with count updates. | pending | TEST ONLY |
+| map pass 9 | 4 | SKIPPED - WalletHud and GuidanceHud 320 px overlap; both files are Boofy read-only, no edit or test. | none | TEST ONLY |
+| map pass 9 | 5 | Fault: CuttingHouse.sellAll returned true after a partial sale and hid the later refusal. Fix: partial sale returns false with Sold N cores, stopped: reason. | pending | TEST ONLY |
+| map pass 9 | 6 | Fault: RushHud carry line sat under the open GuidanceHud field guide panel. Fix: guideOpen reads FieldGuide attribute or frame; carry hides while open and returns on close. | pending | TEST ONLY |
+| map pass 9 | 7 | Fault: WalletLogic.add accepted math.huge and corrupted the balance. Fix: refuse infinity and negative infinity before floor. | pending | TEST ONLY |
+| map pass 9 | 8 | Fault: Hoverboard.equip mounted a dead character. Fix: refuse hum.Health <= 0 before build and mount. | pending | TEST ONLY |
+| map pass 9 | 9 | Fault: Hoverboard.start had no started guard and stacked watchers and remotes. Fix: started guard before old remote lookup. | pending | TEST ONLY |
+| map pass 9 | 10 | Fault: FallSave.start had no started guard and connected a second Heartbeat and watchers. Fix: started guard before fixStraySpawns. | pending | TEST ONLY |
+| map pass 9 | 11 | Fault: FallSave CharacterAdded cleared memory after 1 s without checking current character. Fix: capture char and return when player.Character ~= char. | pending | TEST ONLY |
+| map pass 9 | 12 | Fault: DeepWellClient applyState never updated dust chip text, visibility or shownDust. Fix: applyState sets dust label, chip and shownDust; both pull paths update shownDust. | pending | TEST ONLY |
+| map pass 9 | 13 | Fault: UltimateBar tap fired during the ultimate cinema while the V key was guarded. Fix: fire returns while Cinema.playing before remote lookup. | pending | TEST ONLY |
+| map pass 9 | 14 | Fault: Claim.claim left old plot.pending and pending sign line for the new owner. Fix: reset pending to 0 and clear sign line 4 before refreshShelf. | pending | TEST ONLY |
+| map pass 9 | 15 | Fault: Claim.start had no started guard and rebuilt ClaimPlots under live plots. Fix: started guard before store reset. | pending | TEST ONLY |
+| map pass 9 | 16 | Fault: DeepWell.start had no started guard and replaced live remotes. Fix: started guard before control and remote setup. | pending | TEST ONLY |
+| map pass 9 | 17 | Fault: CuttingHouse.cut ignored a refused Glimmer add and still advertised and printed it. Fix: paidGlimmer from add result gates line, toast, Cut_Result and log. | pending | TEST ONLY |
+| map pass 9 | 18 | Fault: TravelDoorsClient wording always used shared TravelMessage and hid per-player BETA_TravelNote. Fix: return non-empty note first, then holder message, then fallback. | pending | TEST ONLY |
+| map pass 9 | 19 | Fault: ToolOwn.sync kept the current tool but never retired duplicate copies. Fix: retireExtra(player, id, existing) in current branch. | pending | TEST ONLY |
+| map pass 9 | 20 | Fault: TalkBox panel list omitted GearGui so gear panel overlapped the talk box. Fix: add GearGui to panels and keep closed panel from closing the box. | pending | TEST ONLY |

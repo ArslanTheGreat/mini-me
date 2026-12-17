@@ -487,6 +487,9 @@ function Claim.claim(player: Player, plot)
 	plot.ownerName = player.DisplayName
 	byPlayer[player] = plot
 	savedOwner[plot.index] = { owner = player.UserId, name = player.DisplayName }
+	-- Pass 9 round 14: a new owner starts with no pending crew Shards or old pending sign line.
+	plot.pending = 0
+	setLine(plot.sign, 4, "", nil)
 	plot.claimPrompt.Enabled = false
 	setLine(plot.sign, 1, plot.ownerName .. " - PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
 	local rate = refreshShelf(plot)
@@ -710,7 +713,14 @@ local function onPlayerAdded(player)
 	end
 end
 
+local started = false
+
 function Claim.start()
+	-- Pass 9 round 15: a second start must not rebuild the holder while players hold plots.
+	if started then
+		return
+	end
+	started = true
 	store = nil
 	pcall(function()
 		store = DataStoreService:GetDataStore(STORE)

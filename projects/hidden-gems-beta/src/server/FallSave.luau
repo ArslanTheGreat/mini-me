@@ -206,12 +206,21 @@ local function fixStraySpawns()
 	print(string.format("[Spawn] stray spawns under the map: %d disabled", n))
 end
 
+local started = false
+
 function FallSave.start()
+	if started then
+		return
+	end
+	started = true
 	fixStraySpawns()
 	RunService.Heartbeat:Connect(step)
 	local function watchPlayer(player: Player)
-		player.CharacterAdded:Connect(function()
+		player.CharacterAdded:Connect(function(char)
 			task.wait(1)
+			if player.Character ~= char then
+				return
+			end
 			last[player] = nil
 			cool[player] = nil
 			stuck[player] = nil

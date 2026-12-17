@@ -311,6 +311,17 @@ function Save.save(player)
 	return false
 end
 
+-- Pass 9 round 1: a conflict stops the matching session from writing and tells the player, even
+-- when the conflict is found by the retry worker or the shutdown flush.
+local function markConflict(key)
+	for player, session in pairs(sessions) do
+		if session.key == key then
+			session.writable = false
+			player:SetAttribute("HG_SaveState", "conflict")
+		end
+	end
+end
+
 -- The retry worker. A refused write is never dropped: it is tried again every 5 s until the store takes
 -- it, or until the store says a newer profile is there, which is the one case where writing would lose data.
 task.spawn(function()
@@ -325,6 +336,7 @@ task.spawn(function()
 					print(string.format("[Save] retry wrote %s after %d attempt(s)", key, entry.attempts + 1))
 				elseif why == "newer profile" then
 					pending[key] = nil
+					markConflict(key)
 					publish("conflict")
 					warn(string.format("[Save] dropped a retry for %s: the store holds a newer profile", key))
 				else
@@ -363,6 +375,7 @@ function Save.flush()
 				print(string.format("[Save] shutdown retry wrote %s after %d attempt(s)", key, entry.attempts + 1))
 			elseif why == "newer profile" then
 				pending[key] = nil
+				markConflict(key)
 				publish("conflict")
 				warn(string.format("[Save] dropped a shutdown retry for %s: the store holds a newer profile", key))
 			else

@@ -300,6 +300,8 @@ function ToolOwn.sync(player): string
 		end
 		if current then
 			tool = existing
+			-- Pass 9 round 19: keep one current tool and retire any duplicate copies of it.
+			retiredTotal += retireExtra(player, id, existing)
 			table.insert(lines, string.format("%s(%s)", id, tier))
 		else
 			if existing then

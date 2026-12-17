@@ -287,7 +287,7 @@ end)
 
 -- The bag, the gems page, the shop and FieldBag all take the screen; when one opens the box gives way,
 -- which is what the bag key does when a player presses it while talking.
-local panels = { "HG_Bag", "HG_Gems", "HG_Shop" }
+local panels = { "HG_Bag", "HG_Gems", "HG_Shop", "GearGui" }
 
 local function fieldBagOpen(): boolean
 	if _G.HG_bagOpen == true then

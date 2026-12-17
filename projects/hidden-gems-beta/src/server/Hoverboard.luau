@@ -109,6 +109,9 @@ function Board.equip(player)
 	if not hr or not hum then
 		return false, "no character"
 	end
+	if hum.Health <= 0 then
+		return false, "dead"
+	end
 	if riding[player] then
 		return true, "already riding"
 	end
@@ -156,7 +159,13 @@ function Board.toggle(player)
 	return Board.equip(player)
 end
 
+local started = false
+
 function Board.start()
+	if started then
+		return
+	end
+	started = true
 	local old = ReplicatedStorage:FindFirstChild("HGBoard")
 	if old then
 		old:Destroy()
