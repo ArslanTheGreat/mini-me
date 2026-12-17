@@ -145,3 +145,22 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
 <!-- NEXT-ROUND -->
+
+## Pass 6 close-out (TEST ONLY)
+
+- **Rounds:** 20 fresh rounds, each a failing focused test first, a real fix, a passing focused test, proof here, a ledger row, a `FROM: BUCK` `claim holds;` heading in Central time, and a commit merged with `origin/main` before push. Commits: R1 `cf80a246`, R2 `81c916bb`, R3 `20f19627`, R4 `17d9f0a1`, R5 `0be05c92`, R6 `67cf26e9`, R7 `6ed71768`, R8 `b5607b53`, R9 `532b2bcb`, R10 `1bf9d603`, R11 `dc8adfbd`, R12 `57c2338d`, R13 `90df3232`, R14 `30479112`, R15 `cea8e1b0`, R16 `7ac282c0`, R17 `d6b0ce5e`, R18 `398efcd4`, R19 `c9141e9f`, R20 `b7353404`.
+- **Ledger:** `docs/PROOF-LEDGER.md` has 20 unique pass 6 rows, all hashed, 0 pending, all `TEST ONLY`.
+- **What changed:** billboard `Back drop edge` rim for sky and stone contrast; billboard redraw signature covers family, role, crest, style, ability, level and colours; card frame gets static right `Frame side` and top `Frame top` depth lines; tap page gets a bordered `Page rank badge` with rank letter and a `Bond track edge`; shared `safeText` helper protects every label from table, nil and non-finite values; `clothOf` and `trimOf` fall back to stone colours; party edge counts its 96 px top and 20 px title gap before trimming; filter layout falls back to 320 on zero, negative or infinite width; tier headers end-truncate; reveal skips on Escape, falls back to the girl id for a blank name, clamps chip width, steps name size down on narrow phones and disconnects an old heartbeat; blank heritage is skipped; `abilityParts` rejects a blank head before a colon; card fit keeps scale 1 on infinite slot size; blank string face name falls back to the girl id and non-string name stays empty. No tween, no animated finish, no gold or purple frame, no lowercase banned words, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours.
+- **Checks:** all 20 focused `test_card_pass6_roundN` tests failed first then passed; focused card suite 221 tests OK (skipped=31); full discovery count 4224 after merging current main; BETA and map copies byte-identical; `proof_ledger.py --check` clean; `maintain.py --check` clean.
+- **Scope:** v794 baseline, R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save, no publish. 0 Studio Play frames; no round marked done.
+
+### Studio Play checklist owed on TahaLaptop (pass 6, no frames yet)
+
+1. Billboard against sky and stone: `Back drop edge` gives the drop a clean rim; card faces redraw after family, role, crest, style, ability, level or colour changes.
+2. Frame depth: right inner `Frame side` and top `Frame top` lines read as a quiet bevel with the foot line and left band; no new shape and no glow.
+3. Rank clarity: tap page `Page rank badge` shows the same rank letter and colour edge as the card face, including `SS`; empty bond track keeps a visible rim.
+4. Bad input: table or NaN labels show empty, not errors; a row with no cloth or trim colour keeps stone colours; a space-only string name shows the girl id while a non-string name stays empty; a blank heritage draws no rule; `  : Cut` ability keeps the full sentence on the face.
+5. Small phone: party edge shows only slots that end above the bottom edge; filter bar does not stack to seven rows before the camera is ready; tier headers end-truncate; reveal title steps to 23 or 20 px and the chip clamps its width.
+6. Tall phone: grid columns, centred rows, scroll height and reveal vertical placement read clean.
+7. Reveal controls: Escape, Space and tap all skip; a second reveal does not leave an old heartbeat; blank name falls back to id; the 3 s auto end still closes.
+8. Performance and cleanup: no new tween, no new loop, cards close cleanly, no errors in the output window.
