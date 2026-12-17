@@ -1,5 +1,28 @@
 # BUCK-HANDOFF - repo-side state for the next model
 
+Updated 2026-12-16 20:34 Chicago (2026-12-17 02:34 UTC). Written by buck (Buffy) at a save point.
+
+Read first: `BOARD-BUFFY.md` top, `SAVE-LOCK.md` header, `docs/CURRENT-STATE.md`, `docs/PROOF-LEDGER.md`.
+BETA place 102583151469622 is saved at **v778** (map audit round 11, 01:39 UTC 17 Dec); Studio last answered Edit at PlaceVersion 755 on the 20:09 UTC probe. Published stays **v681**. `SAVE-ACKS.md` still has BETA **v757**; rows for v770, v772, v775, v777 and v778 wait on Studio confirmation. Suite on main: **2268 tests**, 2 known failures (`test_every_push_posts` older headingless commits, `test_standing_rules` BOARD-BOOFY silence).
+
+## Landed since the 19:40 handoff, 16 Dec 2026 (verified on origin/main)
+
+1. **Forge-style pickaxe hit** `e2e51918`: new `projects/hidden-gems-beta/src/shared/PickaxeHit.luau` (`inRange`, `powerMeets`, `canHit`); `PhysicalMining.strike` and `nearestSeam` use it. Reach 13, facing > 0.1, pick level vs seam `Pick` attribute, contact timing from `PickaxeClip` frame 7. Locked pose and grip untouched. Tests `test_pickaxe_forge_hit.py`. TEST ONLY; rows 7 and 10 stay OPEN until Play.
+2. **Movement pass 6** `ea5c7d08`: `HG_PoseStride` eases from the camera-relative heading row; `HG_PoseSide` reads world forward with no camera so strafes read +1/-1; camera roll at the exact pole recorded only. `test_movement_pass6.py` (20 tests). TEST ONLY.
+3. **Map audit pass 9** `2b1bb556`: 19 clear faults fixed in 15 beta source files (Save, DeepWellClient, NpcTalk, CuttingHouse, RushHud, WalletLogic, Hoverboard, FallSave, UltimateBar, Claim, DeepWell, TravelDoorsClient, ToolOwn, TalkBox), 19 new test files, 56 tests. Round 4 skipped (Boofy read-only WalletHud / GuidanceHud). 0 rounds done; every round needs Studio Play. Open: 320 px WalletHud/GuidanceHud overlap needs a Boofy decision.
+4. **Day cycle test fix** `dda8c1ed`: DeepHall cave brightness moved 0.50 to 0.80 in `6d077724` (Hollow Lanterns round 3); test updated. Suite cleared back to the 2 known failures.
+5. **Blocky body stale notes** `0f3ca222`: BlockyLook comment, docs/BLOCKY-BODY.md, PLACE-CONTRACT.md, R6-ACCEPTANCE.md supersede notes, BLOCKY-BODY-PLAY-RUNBOOK.md status (items 1,2,3,5 closed, item 4 open). Unused `BLOCKY_BODY` keys in Config.luau noted as an open item (Config is read-only for us).
+6. **Docs**: runbooks `docs/PICKAXE-TIERS-PLAY-RUNBOOK.md`, `docs/BLOCKY-BODY-PLAY-RUNBOOK.md`; `docs/GIRLS-ABILITY-NAME-DIFFS.md`; `docs/WHERE-WE-ARE.md`; daily page 16 Dec refreshed `9fa51d62`.
+
+## Running now (02:34 UTC)
+
+- **Local Part (laptop, desktop project)**: the one real Studio Play proof pass, sent 20:12 Chicago. No save, no publish, lock untouched. 11 shots per `docs/MOVEMENT-PLAY-PROOF-R2.md` (5 frames f01 to f05 each), pickaxe clip 8860 contact checks, and one Forge-hit check (one click = one hit at contact frame 7).
+- **Cloud**: Pickaxe Chop Audit Pass 335, Movement Audit Pass 7, Map Audit Pass 10, Live Mining Wiring Fix (owner said go on 20:30).
+
+## Studio lock
+
+`SAVE-LOCK.md` on main still reads HOLDER: PARTNER (Buffy), SINCE 2026-12-17 01:39 UTC. No Dream-keeper commits since 01:39 UTC and Studio reads idle in Edit. The Play pass runs without saving. Always check the lock file and Studio fresh before saying free or locked.
+
 Updated 2026-12-16 19:40 Chicago (2026-12-17 01:40 UTC). Written by buck (Buffy) at a save point.
 
 Read first: `BOARD-BUFFY.md` top, `SAVE-LOCK.md` header, `docs/CURRENT-STATE.md`, `docs/PROOF-LEDGER.md`.
