@@ -46,4 +46,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round06.py` failed first, then passed; test_card_pass3_round01, test_card_pass3_round02 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - companion girl lookup guards bad state
+
+- **Fault / gap:** companion `girlById` looped `state.girls` without a table check and read `g.id` on any element, so bad state could raise.
+- **Fix:** `girlById` now uses a table or empty list for `state.girls` and skips non-table rows before comparing `g.id`.
+- **Test:** `scripts/test/test_card_pass7_round07.py` failed first, then passed; test_card_pass3_round01, test_card_pass5_round12 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

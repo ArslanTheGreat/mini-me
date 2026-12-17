@@ -1,5 +1,12 @@
 ### [2026-12-17 14:49] FROM: BUCK
 
+**claim holds; card pass 7 round 07: companion girl lookup guards bad state (TEST ONLY)**
+
+Fault/gap: companion girlById looped state.girls without a table check and read g.id on any element, so bad state raised. Fix: lookup uses a table or empty list and skips non-table rows, returning nil safely. No Boofy read-only file touched.
+test_card_pass7_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:49] FROM: BUCK
+
 **claim holds; card pass 7 round 06: companion party list and key guards (TEST ONLY)**
 
 Fault/gap: companion rebuild and refresh read state.party with ipairs and table.concat, so a nil or non-table party broke card rebuild. Fix: partyList returns a table or empty, partyKey stringifies each id for the change key; rebuild and refresh use them; ids keep their original type. No Boofy read-only file touched.

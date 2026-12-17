@@ -56,8 +56,9 @@ end
 
 
 local function girlById(id)
-	for _, g in ipairs(state.girls) do
-		if g.id == id then
+	local list = type(state.girls) == "table" and state.girls or {}
+	for _, g in ipairs(list) do
+		if type(g) == "table" and g.id == id then
 			return g
 		end
 	end
