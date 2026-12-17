@@ -1,4 +1,9 @@
-"""Pass 10 round 10: TownDresser.start has no started guard, so a second call stacks Heartbeat loops and props."""
+"""Pass 10 round 10 (updated by NPC pass 1): TownDresser.start keeps one guard and adds no welded parts.
+
+NPC pass 1 replaced the pass 57 R15 welded sash, held props, paint and facing loop with a no-op
+boot hook, because the classic R6 look now belongs to People.luau. This keeps the old guard and
+retry rules: one start only, started set after the TownFolk folder check, and no second loop.
+"""
 
 from __future__ import annotations
 
@@ -15,35 +20,19 @@ class MapPass10Round10(unittest.TestCase):
         self.start = self.raw[self.raw.index("function Dresser.start()"):]
         self.head = self.start[:self.start.index('local folder = workspace:FindFirstChild("TownFolk")')]
 
-    def test_guard_sits_before_dress_pass_and_facing_loop(self) -> None:
+    def test_guard_sits_before_the_folder_check(self) -> None:
         pre = self.raw[:self.raw.index("function Dresser.start()")].rstrip()
         self.assertTrue(pre.endswith("local started = false"))
         self.assertIn("if started then", self.head)
         self.assertIn("return", self.head)
         self.assertLess(self.head.index("if started then"), self.start.index("if not folder then"))
         self.assertLess(self.start.index("if not folder then"), self.start.index("started = true"))
-        self.assertLess(self.start.index("started = true"), self.start.index("for _, entry in ipairs(DRESS) do"))
 
-    def test_second_start_does_not_dress_or_connect_motion_again(self) -> None:
-        started = False
-        dressed = 0
-        motion_loops = 0
-        facing_loops = 0
-
-        def start() -> None:
-            nonlocal started, dressed, motion_loops, facing_loops
-            if started:
-                return
-            started = True
-            dressed += 9
-            motion_loops += 1
-            facing_loops += 1
-
-        start()
-        start()
-        self.assertEqual(9, dressed)
-        self.assertEqual(1, motion_loops)
-        self.assertEqual(1, facing_loops)
+    def test_start_adds_no_parts_welds_or_loops(self) -> None:
+        for phrase in ("Weld", "WeldConstraint", "Instance.new(\"Part\")", "Heartbeat", "dressOne",
+                       "startMotion", "startFacing", "Transform =", "for _, entry in ipairs(DRESS) do"):
+            self.assertNotIn(phrase, self.start, phrase)
+        self.assertIn("no welded parts added", self.start)
 
 
 if __name__ == "__main__":

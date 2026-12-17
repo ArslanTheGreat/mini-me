@@ -21,6 +21,21 @@ local function respawnSeconds(m)
 	end
 	return n
 end
+local function qualityOf(m)
+	local raw = m and m:GetAttribute("Quality")
+	local n = tonumber(raw) or 1
+	if n ~= n or n == math.huge or n == -math.huge then
+		n = 1
+	end
+	n = math.floor(n)
+	local count = type(Config.gradeNames) == "table" and #Config.gradeNames or 5
+	if n < 1 then
+		n = 1
+	elseif n > count then
+		n = count
+	end
+	return n
+end
 local function near(player, t)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
@@ -479,7 +494,7 @@ for _,m in (oreFolder and oreFolder:GetChildren() or {}) do
 			if v:IsA("BasePart") and v:GetAttribute("OreType") then t=v break end
 		end
 	end
-	local s={m=m,t=t,q=m:GetAttribute("Quality")}
+	local s={m=m,t=t,q=qualityOf(m)}
 	s.visible=Art.dress(m,t,s.q)
 	states[m],index[m.Name]=s,s
 	respawn(s)

@@ -242,6 +242,10 @@ function DayCycle.start()
 		local dt = now - t0
 		t0 = now
 		local held = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE))
+		-- Pass 20 round 14: a NaN or infinite hold value is not a hold; the clock must keep running.
+		if held ~= nil and (held ~= held or held == math.huge or held == -math.huge) then
+			held = nil
+		end
 		if held then
 			if DayCycle.apply(held, false) then
 				written += 1

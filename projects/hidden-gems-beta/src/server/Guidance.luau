@@ -1013,9 +1013,9 @@ local function buildGivers()
 	local count = 0
 	for _, spec in ipairs({
 		{ boardHost, "Quest board" },
-		{ bodyOf(marlow), "Marlow" },
-		{ bodyOf(sedge), "Sedge" },
-		{ bodyOf(bram), "Bram" },
+		{ bodyOf(marlow), "Villager" },
+		{ bodyOf(sedge), "Villager" },
+		{ bodyOf(bram), "Villager" },
 	}) do
 		if attach(spec[1], spec[2]) then
 			count += 1
@@ -1042,13 +1042,16 @@ local function tick()
 		end
 					local pick = player:GetAttribute("BETA_Pick")
 			if type(pick) == "number" and pick >= 2 then
-				s.bought = true
-				-- Pass 3 round 10: buying the pickaxe in SHOP completes the step even when the offer was
-				-- still open, so the player does not have to walk back to a giver and accept a done step.
-				local boughtStep = STEPS[s.step]
-				if boughtStep and boughtStep.key == "buy_pick" and not s.accepted then
-					s.accepted = true
-					stash(player, s, true)
+				-- Pass 20 round 15: an infinite pick count must not complete the buy step.
+				if pick == pick and pick ~= math.huge and pick ~= -math.huge then
+					s.bought = true
+					-- Pass 3 round 10: buying the pickaxe in SHOP completes the step even when the offer was
+					-- still open, so the player does not have to walk back to a giver and accept a done step.
+					local boughtStep = STEPS[s.step]
+					if boughtStep and boughtStep.key == "buy_pick" and not s.accepted then
+						s.accepted = true
+						stash(player, s, true)
+					end
 				end
 			end
 		local ch = player.Character

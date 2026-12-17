@@ -44,6 +44,7 @@ local hideAt = 0
 local savedWalk = nil
 local savedHumanoid = nil
 local FALLBACK_WALK = 16
+local remote = nil
 
 local function finiteWalk(value): number?
 	local n = tonumber(value)
@@ -132,6 +133,12 @@ function TalkBox.hide()
 		box:SetAttribute("TalkWho", "")
 		box:SetAttribute("TalkText", "")
 		box:SetAttribute("TalkLines", 0)
+	end
+	-- NPC pass 1: tell the server the box was closed by hand, so the next E press opens fresh lines.
+	if remote and type(remote.FireServer) == "function" then
+		pcall(function()
+			remote:FireServer("closed")
+		end)
 	end
 	giveWalkBack()
 end
@@ -366,7 +373,7 @@ local function watch()
 		or HudLayout.crosses(mine, bag)))
 end
 
-local remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
+remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
 if remote and remote:IsA("RemoteEvent") then
 	remote.OnClientEvent:Connect(TalkBox.say)
 end

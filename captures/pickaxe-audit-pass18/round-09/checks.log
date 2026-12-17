@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 18 ROUND 09
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass18_round09.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round09  # before fix
+F
+======================================================================
+FAIL: test_server_swing_gap_rejects_infinite_gap (scripts.test.test_pickaxe_pass18_round09.PickaxePass18Round09Test.test_server_swing_gap_rejects_infinite_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d5cc3782ab89e5006e8d663a/scripts/test/test_pickaxe_pass18_round09.py", line 19, in test_server_swing_gap_rejects_infinite_gap
+    self.assertIn(tool_guard, gap)
+AssertionError: 'if cooldown and cooldown > 0 and cooldown ~= math.huge and cooldown ~= -math.huge then' not found in 'local function swingGap(player: Player): number\n\tlocal ch = player.Character\n\tif ch then\n\t\tfor _, child in ipairs(ch:GetChildren()) do\n\t\t\tif child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then\n\t\t\t\tlocal handle = child:FindFirstChild("Handle")\n\t\t\t\tif handle and handle:IsA("BasePart") then\n\t\t\t\t\tlocal cooldown = tonumber(child:GetAttribute("Cooldown"))\n\t\t\t\t\tif cooldown and cooldown > 0 then\n\t\t\t\t\t\treturn cooldown\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend\n\t\n\t\n\tlocal gaps = Config.economy and Config.economy.toolSwingGap\n\tif type(gaps) == "table" and #gaps > 0 then\n\t\tlocal pick = nil\n\t\tlocal ch2 = player.Character\n\t\tif ch2 then\n\t\t\tfor _, child in ipairs(ch2:GetChildren()) do\n\t\t\t\tif child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then\n\t\t\t\t\tlocal key = child:GetAttribute("Tier")\n\t\t\t\t\tif type(key) == "string" and type(PickaxeLadder.byKey) == "function" then\n\t\t\t\t\t\tlocal _, keyPick = PickaxeLadder.byKey(key)\n\t\t\t\t\t\tif type(keyPick) == "number" then\n\t\t\t\t\t\t\tpick = keyPick\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\t\tbreak\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\t\tif type(pick) ~= "number" then\n\t\t\tpick = tonumber(player:GetAttribute("BETA_Pick")) or 1\n\t\tend\n\t\tif pick ~= pick or pick == math.huge or pick == -math.huge then\n\t\t\tpick = 1\n\t\tend\n\t\tlocal pickIndex = math.clamp(math.floor(pick), 1, #gaps)\n\t\tlocal fallback = tonumber(gaps[pickIndex])\n\t\tif fallback and fallback > 0 then\n\t\t\treturn fallback\n\t\tend\n\tend\n\treturn PickaxeLadder.GAP_BASE\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round09  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 18 fixes
+.......................................................s.......s...................................................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 563 tests in 0.294s
+
+OK (skipped=33)

@@ -284,12 +284,19 @@ local function finishAction(token)
 end
 
 local function applyState(s)
-	if type(s) ~= "table" or not s.girls then
+	if type(s) ~= "table" or type(s.girls) ~= "table" then
 		return
 	end
+	local girls = {}
+	for _, girl in ipairs(s.girls) do
+		if type(girl) == "table" and girl.id ~= nil then
+			table.insert(girls, girl)
+		end
+	end
+	s.girls = girls
 	state = s
 	-- the tabs match the girls the server sent
-	for _, girl in ipairs(s.girls) do
+	for _, girl in ipairs(girls) do
 		if not tabs[girl.id] then
 			makeTab(girl)
 		end
@@ -307,7 +314,7 @@ local function applyState(s)
 		end
 	end
 	local girl = nil
-	for _, g in ipairs(s.girls) do
+	for _, g in ipairs(girls) do
 		if g.id == activeGirl then
 			girl = g
 		end

@@ -84,8 +84,17 @@ function FloorPatch.start()
 	local ok, Cards = pcall(function()
 		return require(script.Parent:WaitForChild("GirlCards"))
 	end)
-	if ok and Cards then
-		for _, f in ipairs(Cards.finds()) do
+	local found = {}
+	if ok and type(Cards) == "table" and type(Cards.finds) == "function" then
+		local okFinds, listed = pcall(Cards.finds)
+		if okFinds and type(listed) == "table" then
+			found = listed
+		end
+	end
+	for _, f in ipairs(found) do
+		if type(f) == "table" and typeof(f.pos) == "Vector3"
+			and f.pos.X == f.pos.X and f.pos.Y == f.pos.Y and f.pos.Z == f.pos.Z
+			and math.abs(f.pos.X) ~= math.huge and math.abs(f.pos.Y) ~= math.huge and math.abs(f.pos.Z) ~= math.huge then
 			if f.pos.Y < -60 and f.pos.Z > 1000 then
 				table.insert(spots, f.pos)
 			end

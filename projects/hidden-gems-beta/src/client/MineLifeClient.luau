@@ -274,7 +274,7 @@ end
 local function reachNow(): number
 	local tool = toolOnCharacter()
 	local r = tool and tool:GetAttribute("Reach")
-	if type(r) == "number" and r > 0 then
+	if type(r) == "number" and r > 0 and r == r and math.abs(r) ~= math.huge then
 		return r
 	end
 	return 13

@@ -1,72 +1,34 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/People
--- One builder for every person in the build: the nine Wellmouth folk and the Deep Well girls. Each one is
--- the standard R15 character with a real Humanoid, so the stock Roblox animations run (idle, walk,
--- sit). Looks come from body colour, a face, hair, a hat and a role prop, all in the bible palette.
--- Nobody here is targetable by the pickaxe, breakable, or counted as a creature.
+-- NPC pass 1: one builder for every person in the build. Every model is an NPC model that People
+-- built, never a player. Each one is the stock blocky R6 character from
+-- CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6), with a real Humanoid.
+--
+-- Look: flat classic clothing from public Roblox catalog Shirt and Pants ids (asset type 11 and
+-- 12), stock R6 body colours and default blocky scale. No R15 parts, no welded hair, hat, apron,
+-- prop or stool, no NameBoard or BubbleBoard, no name or health over the head. The name is in
+-- the PersonName attribute and is only shown by TalkBox after a talk.
+--
+-- Idle: R6 joint C0 only. A light shoulder sway and a head turn to a nearby player, plus a
+-- smooth body turn when the player is close. Walkers use the R6 hips and shoulders through C0.
+-- Nothing here is targetable by the pickaxe, breakable, or counted as a creature.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local People = {}
 
--- the stock R15 animation ids from the default Roblox character
-People.ANIM = {
-	idle = "rbxassetid://507766666",
-	walk = "rbxassetid://507777826",
-	sit = "rbxassetid://2506281703",
-	cheer = "rbxassetid://507770677",
-}
-
 local tracked: { any } = {}
 
-local function weld(parent: Instance, target: BasePart, name: string, size: Vector3, offset: CFrame, colour: Color3, material: Enum.Material, shape: Enum.PartType?): Part
-	local p = Instance.new("Part")
-	p.Name = name
-	p.Size = size
-	p.Color = colour
-	p.Material = material
-	p.Anchored = false
-	p.CanCollide = false
-	p.CanQuery = false
-	p.CanTouch = false
-	p.CastShadow = false
-	p.Massless = true
-	p.TopSurface = Enum.SurfaceType.Smooth
-	p.BottomSurface = Enum.SurfaceType.Smooth
-	if shape then
-		p.Shape = shape
-	end
-	p.CFrame = target.CFrame * offset
-	p.Parent = parent
-	local joint = Instance.new("WeldConstraint")
-	joint.Part0 = target
-	joint.Part1 = p
-	joint.Parent = p
-	return p
-end
-
-local function board(parent: Instance, target: BasePart, name: string, size: Vector3, offset: CFrame, colour: Color3, text: string, textColour: Color3, rows: number): Part
-	local p = weld(parent, target, name, size, offset, colour, Enum.Material.SmoothPlastic)
-	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
-		local gui = Instance.new("SurfaceGui")
-		gui.Name = "Text"
-		gui.Face = face
-		gui.CanvasSize = Vector2.new(400, math.max(60, 70 * rows))
-		gui.Parent = p
-		local label = Instance.new("TextLabel")
-		label.Size = UDim2.fromScale(0.94, 0.9)
-		label.Position = UDim2.fromScale(0.03, 0.05)
-		label.BackgroundTransparency = 1
-		label.Font = Enum.Font.GothamMedium
-		label.TextSize = 40
-		label.TextWrapped = true
-		label.TextColor3 = textColour
-		label.Text = text
-		label.Parent = gui
-	end
-	return p
-end
+-- R6 Motor6D joints. C0 is the only transform this module writes.
+local JOINT_NAMES = {
+	root = "RootJoint",
+	neck = "Neck",
+	leftShoulder = "Left Shoulder",
+	rightShoulder = "Right Shoulder",
+	leftHip = "Left Hip",
+	rightHip = "Right Hip",
+}
 
 local function faceOn(head: BasePart, accent: Color3)
 	local gui = Instance.new("SurfaceGui")
@@ -96,61 +58,9 @@ local function faceOn(head: BasePart, accent: Color3)
 	c.Parent = mouth
 end
 
-local function nameTag(model: Model, head: BasePart, name: string)
-	local p = weld(model, head, "NameBoard", Vector3.new(1.7, 0.36, 0.06), CFrame.new(0, 1.15, 0), Color3.fromRGB(42, 38, 36), Enum.Material.SmoothPlastic)
-	p.CastShadow = false
-	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
-		local gui = Instance.new("SurfaceGui")
-		gui.Name = "NameText"
-		gui.Face = face
-		gui.CanvasSize = Vector2.new(170, 36)
-		gui.Parent = p
-		local label = Instance.new("TextLabel")
-		label.Size = UDim2.fromScale(1, 1)
-		label.BackgroundTransparency = 1
-		label.Font = Enum.Font.GothamBold
-		label.TextSize = 30
-		label.TextColor3 = Color3.fromRGB(255, 250, 238)
-		label.TextStrokeColor3 = Color3.fromRGB(30, 26, 24)
-		label.TextStrokeTransparency = 0.25
-		label.Text = name
-		label.Parent = gui
-	end
-end
-
-local function dressHair(model: Model, head: BasePart, style: string, colour: Color3)
-	if style == "none" then
-		return
-	end
-	weld(model, head, "Hair", Vector3.new(1.15, 0.42, 1.15), CFrame.new(0, 0.55, 0.02), colour, Enum.Material.Fabric)
-	if style == "short" then
-		weld(model, head, "Hair back", Vector3.new(1.1, 0.5, 0.22), CFrame.new(0, 0.25, 0.55), colour, Enum.Material.Fabric)
-	elseif style == "bun" then
-		weld(model, head, "Hair bun", Vector3.new(0.5, 0.5, 0.5), CFrame.new(0, 0.72, 0.5), colour, Enum.Material.Fabric, Enum.PartType.Ball)
-	elseif style == "braid" then
-		weld(model, head, "Hair braid", Vector3.new(0.28, 0.85, 0.28), CFrame.new(0, -0.1, 0.58), colour, Enum.Material.Fabric)
-	elseif style == "long" then
-		weld(model, head, "Hair back", Vector3.new(1.1, 1.1, 0.26), CFrame.new(0, 0.02, 0.56), colour, Enum.Material.Fabric)
-	end
-end
-
-local function dressHat(model: Model, head: BasePart, hat: string, colour: Color3)
-	if hat == "cap" then
-		weld(model, head, "Hat", Vector3.new(1.12, 0.3, 1.12), CFrame.new(0, 0.62, 0), colour, Enum.Material.Fabric)
-		weld(model, head, "Hat peak", Vector3.new(1.05, 0.1, 0.5), CFrame.new(0, 0.5, -0.62), colour, Enum.Material.Fabric)
-	elseif hat == "brim" then
-		weld(model, head, "Hat", Vector3.new(1.1, 0.34, 1.1), CFrame.new(0, 0.66, 0), colour, Enum.Material.Fabric)
-		weld(model, head, "Hat brim", Vector3.new(1.55, 0.09, 1.55), CFrame.new(0, 0.5, 0), colour, Enum.Material.Fabric)
-	elseif hat == "straw" then
-		weld(model, head, "Hat", Vector3.new(1.08, 0.3, 1.08), CFrame.new(0, 0.64, 0), colour, Enum.Material.Fabric)
-		weld(model, head, "Hat brim", Vector3.new(1.75, 0.08, 1.75), CFrame.new(0, 0.5, 0), colour, Enum.Material.Fabric)
-	elseif hat == "hood" then
-		weld(model, head, "Hood", Vector3.new(1.35, 0.75, 1.35), CFrame.new(0, 0.5, 0.1), colour, Enum.Material.Fabric)
-	end
-end
-
--- cfg: id, name, role, skin, shirt, trousers, hair, hairStyle, hat, hatColour, accent,
---      height (0.85..1.15), width (0.9..1.1), lines { }
+-- cfg: id, name, role, skin, shirt, trousers, accent, shirtId, pantsId, lines { }
+-- height, width, hair and hat fields from the old R15 table are accepted and ignored: R6 stays
+-- stock blocky, and hair and hats are not welded parts.
 function People.build(cfg): Model?
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = cfg.skin
@@ -159,18 +69,26 @@ function People.build(cfg): Model?
 	desc.RightArmColor = cfg.shirt
 	desc.LeftLegColor = cfg.trousers
 	desc.RightLegColor = cfg.trousers
-	desc.HeightScale = math.clamp(cfg.height or 1, 0.84, 1.16)
-	desc.WidthScale = math.clamp(cfg.width or 1, 0.86, 1.14)
-	desc.BodyTypeScale = cfg.body or 0
-	desc.HeadScale = cfg.head or 1
+	desc.HeightScale = 1
+	desc.WidthScale = 1
 	desc.DepthScale = 1
+	desc.HeadScale = 1
+	desc.BodyTypeScale = 0
 	desc.ProportionScale = 0
+	desc.GraphicTShirt = 0
+	if type(cfg.shirtId) == "number" and cfg.shirtId > 0 then
+		desc.Shirt = cfg.shirtId
+	end
+	if type(cfg.pantsId) == "number" and cfg.pantsId > 0 then
+		desc.Pants = cfg.pantsId
+	end
 
 	local ok, model = pcall(function()
-		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)
+		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)
 	end)
 	if not ok or not model then
-		warn("[People] rig failed for " .. tostring(cfg.id) .. ": " .. tostring(model))
+		warn("[People] R6 rig failed for " .. tostring(cfg.id) .. ": " .. tostring(model))
+		desc:Destroy()
 		return nil
 	end
 	desc:Destroy()
@@ -178,63 +96,40 @@ function People.build(cfg): Model?
 	model.Name = "Person_" .. cfg.id
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 	local head = model:FindFirstChild("Head")
-	local torso = model:FindFirstChild("UpperTorso") or model:FindFirstChild("Torso")
+	local torso = model:FindFirstChild("Torso")
 	local root = model:FindFirstChild("HumanoidRootPart")
+	if root then
+		model.PrimaryPart = root
+	end
 
-	-- hands and feet: skin and boot, so the body reads as a person in normal clothes
-	for _, name in ipairs({ "LeftHand", "RightHand" }) do
+	-- Stock R6 body colours: head and bare arms are skin, covered by the classic shirt and pants.
+	for _, name in ipairs({ "Head", "Left Arm", "Right Arm" }) do
 		local p = model:FindFirstChild(name)
-		if p then
+		if p and p:IsA("BasePart") then
 			p.Color = cfg.skin
+			p.Material = Enum.Material.SmoothPlastic
 		end
 	end
-	for _, name in ipairs({ "LeftFoot", "RightFoot", "LeftLowerLeg", "RightLowerLeg" }) do
+	if torso and torso:IsA("BasePart") then
+		torso.Color = cfg.shirt
+		torso.Material = Enum.Material.SmoothPlastic
+	end
+	for _, name in ipairs({ "Left Leg", "Right Leg" }) do
 		local p = model:FindFirstChild(name)
-		if p then
-			p.Color = if name:find("Foot") then Color3.fromRGB(64, 50, 40) else cfg.trousers
+		if p and p:IsA("BasePart") then
+			p.Color = cfg.trousers
+			p.Material = Enum.Material.SmoothPlastic
 		end
 	end
-	for _, name in ipairs({ "LeftLowerArm", "RightLowerArm" }) do
-		local p = model:FindFirstChild(name)
-		if p then
-			p.Color = cfg.skin
-		end
+	if head and head:IsA("BasePart") then
+		faceOn(head, cfg.accent or cfg.shirt or Color3.fromRGB(120, 92, 80))
 	end
 
-	if head then
-		faceOn(head, cfg.accent or cfg.shirt)
-		nameTag(model, head, cfg.name or cfg.id)
-		dressHair(model, head, cfg.hairStyle or "short", cfg.hair or Color3.fromRGB(60, 42, 32))
-		dressHat(model, head, cfg.hat or "none", cfg.hatColour or Color3.fromRGB(90, 80, 70))
-		-- the line, in a small board above the head, shown only when a player is close
-		local bubble = board(model, head, "BubbleBoard", Vector3.new(2.3, 0.95, 0.08), CFrame.new(0, 2.05, -0.02), Color3.fromRGB(252, 248, 238), table.concat(cfg.lines or { "" }, "\n"), Color3.fromRGB(38, 32, 30), #(cfg.lines or { "" }))
-		bubble.Transparency = 1
-	end
-
-	if torso then
-		if cfg.role == "shop" then
-			weld(model, torso, "Apron", Vector3.new(1.1, 1.2, 0.12), CFrame.new(0, -0.15, -0.62), Color3.fromRGB(120, 92, 64), Enum.Material.Fabric)
-		elseif cfg.role == "forge" then
-			local hand = model:FindFirstChild("RightHand")
-			if hand then
-				weld(model, hand, "Hammer handle", Vector3.new(0.14, 1.3, 0.14), CFrame.new(0, -0.5, -0.1), Color3.fromRGB(150, 110, 70), Enum.Material.Wood)
-				weld(model, hand, "Hammer head", Vector3.new(0.55, 0.4, 0.3), CFrame.new(0, -1.1, -0.1), Color3.fromRGB(140, 146, 152), Enum.Material.Metal)
-			end
-		elseif cfg.role == "sweep" then
-			local hand = model:FindFirstChild("RightHand")
-			if hand then
-				weld(model, hand, "Broom handle", Vector3.new(0.14, 2.6, 0.14), CFrame.new(0.1, -0.9, -0.3) * CFrame.Angles(math.rad(18), 0, math.rad(-10)), Color3.fromRGB(160, 120, 78), Enum.Material.Wood)
-				weld(model, hand, "Broom head", Vector3.new(0.7, 0.22, 0.34), CFrame.new(0.5, -2.05, -0.75), Color3.fromRGB(206, 176, 112), Enum.Material.Fabric)
-			end
-		elseif cfg.role == "well" then
-			local hand = model:FindFirstChild("LeftHand")
-			if hand then
-				weld(model, hand, "Lantern", Vector3.new(0.42, 0.55, 0.42), CFrame.new(0, -0.55, -0.15), Color3.fromRGB(255, 200, 120), Enum.Material.Neon)
-			end
-		elseif cfg.role == "sit" then
-			-- a stool she sits on
-			local stool = weld(model, root or torso, "Stool", Vector3.new(1.5, 0.9, 1.5), CFrame.new(0, -2.4, 0.2), Color3.fromRGB(150, 142, 128), Enum.Material.Slate)
-			stool.CanCollide = false
+	-- No default Animate script from any source; movement and idle are owned below through C0.
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.CanQuery = false
+			d.CanTouch = false
 		end
 	end
 
@@ -243,26 +138,22 @@ function People.build(cfg): Model?
 		humanoid.Health = 1e6
 		humanoid.BreakJointsOnDeath = false
 		humanoid.DisplayName = cfg.name or cfg.id
-		humanoid.NameDisplayDistance = 45
+		humanoid.NameDisplayDistance = 0
 		humanoid.HealthDisplayDistance = 0
-		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.Viewer
+		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 		humanoid.WalkSpeed = 5
 		humanoid.AutoRotate = true
 		humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
 		humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
 		humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
-	end
-
-	for _, d in ipairs(model:GetDescendants()) do
-		if d:IsA("BasePart") then
-			d.CanQuery = false
-			d.CanTouch = false
-		end
+		humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
+		humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, false)
 	end
 
 	model:SetAttribute("PersonId", cfg.id)
 	model:SetAttribute("PersonName", cfg.name or cfg.id)
 	model:SetAttribute("PersonRole", cfg.role or "idle")
+	model:SetAttribute("PersonRig", "R6")
 	model:SetAttribute("PersonLine", table.concat(cfg.lines or { "" }, " / "))
 	return model
 end
@@ -270,56 +161,21 @@ end
 ------------------------------------------------------------------------------
 -- animation and behaviour, one loop for everybody
 
-local function tracks(model: Model)
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
-	if not animator then
-		return nil
-	end
-	local set = {}
-	for key, id in pairs(People.ANIM) do
-		local anim = Instance.new("Animation")
-		anim.AnimationId = id
-		local ok, track = pcall(function()
-			return animator:LoadAnimation(anim)
-		end)
-		if ok and track then
-			track.Looped = true
-			track.Priority = if key == "idle" then Enum.AnimationPriority.Idle else Enum.AnimationPriority.Movement
-			set[key] = track
+local function rigOf(model: Model): { [string]: { joint: Motor6D, base: CFrame } }
+	local rig = {}
+	for key, name in pairs(JOINT_NAMES) do
+		local joint = model:FindFirstChild(name, true)
+		if joint and joint:IsA("Motor6D") then
+			rig[key] = { joint = joint, base = joint.C0 }
 		end
 	end
-	return set
-end
-
-local function play(model: Model, wanted: string)
-	local entry
-	for _, t in ipairs(tracked) do
-		if t.model == model then
-			entry = t
-			break
-		end
-	end
-	if not entry then
-		return
-	end
-	if entry.current == wanted then
-		return
-	end
-	for key, track in pairs(entry.tracks) do
-		if key == wanted then
-			track:Play(0.2)
-		else
-			track:Stop(0.2)
-		end
-	end
-	entry.current = wanted
+	return rig
 end
 
 -- put the feet of a rig on the floor and face a direction
 local function place(model: Model, floorCF: CFrame)
 	local root = model:FindFirstChild("HumanoidRootPart")
-	local foot = model:FindFirstChild("LeftFoot") or model:FindFirstChild("RightFoot")
+	local foot = model:FindFirstChild("Left Leg") or model:FindFirstChild("Right Leg") or model:FindFirstChild("LeftFoot") or model:FindFirstChild("RightFoot")
 	if not root or not foot then
 		model:PivotTo(floorCF)
 		return
@@ -352,23 +208,25 @@ function People.stand(model: Model, home: CFrame)
 		root.Anchored = true
 	end
 	place(model, home)
-	local entry = { model = model, home = home, tracks = tracks(model), current = nil, idle = true }
+	local entry = {
+		model = model,
+		home = home,
+		root = root,
+		rig = rigOf(model),
+		phase = math.random() * math.pi * 2,
+		headYaw = 0,
+		idle = true,
+	}
 	table.insert(tracked, entry)
-	play(model, "idle")
 	return entry
 end
 
+-- A sitter stands at the spot: there is no welded stool, and no fake sit part.
 function People.sit(model: Model, seat: CFrame)
-	local entry = People.stand(model, seat)
-	play(model, "sit")
-	if entry then
-		entry.current = "sit"
-		entry.sitting = true
-	end
-	return entry
+	return People.stand(model, seat)
 end
 
--- a person who walks a round loop with the standard walk animation
+-- a person who walks a round loop with the R6 walk gait
 function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?)
 	if type(waypoints) ~= "table" or #waypoints < 2 then
 		return nil
@@ -378,24 +236,114 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?)
 	if not humanoid or not root then
 		return nil
 	end
+	-- Pass 20 round 19: a NaN, infinite or negative walk speed falls back to 5.
+	local rate = tonumber(speed)
+	if rate == nil or rate ~= rate or rate == math.huge or rate == -math.huge or rate <= 0 then
+		rate = 5
+	end
 	root.Anchored = false
-	humanoid.WalkSpeed = speed or 5
+	humanoid.WalkSpeed = rate
 	place(model, CFrame.lookAt(waypoints[1], waypoints[2]))
 	local entry = {
 		model = model,
-		tracks = tracks(model),
-		current = nil,
-		humanoid = humanoid,
 		root = root,
+		rig = rigOf(model),
+		phase = math.random() * math.pi * 2,
+		walkPhase = 0,
+		humanoid = humanoid,
 		waypoints = waypoints,
 		index = 2,
 		moving = false,
 	}
 	table.insert(tracked, entry)
-	play(model, "idle")
 	humanoid:MoveTo(waypoints[entry.index])
 	entry.moving = true
 	return entry
+end
+
+local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
+	local rig = entry.rig
+	if not rig then
+		return
+	end
+	local t = os.clock()
+	local breath = math.sin(t * 1.6 + (entry.phase or 0))
+	-- A light shoulder sway, not a frozen pose: about 2 degrees, opposite on each arm.
+	if rig.leftShoulder then
+		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(0, 0, math.rad(2.0) * breath)
+	end
+	if rig.rightShoulder then
+		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, math.rad(-2.0) * breath)
+	end
+	if rig.leftHip then
+		rig.leftHip.joint.C0 = rig.leftHip.base
+	end
+	if rig.rightHip then
+		rig.rightHip.joint.C0 = rig.rightHip.base
+	end
+	local wantedYaw = 0
+	if nearest and best < 12 and entry.root then
+		local localPoint = entry.root.CFrame:VectorToObjectSpace(nearest)
+		wantedYaw = math.clamp(math.atan2(-localPoint.X, -localPoint.Z), -1.05, 1.05)
+	end
+	local blend = math.clamp(dt * 5, 0, 1)
+	entry.headYaw = (entry.headYaw or 0) + (wantedYaw - (entry.headYaw or 0)) * blend
+	if rig.neck then
+		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(0, 0, entry.headYaw or 0)
+	end
+end
+
+local function animateWalk(entry, dt: number, moving: boolean)
+	local rig = entry.rig
+	if not rig then
+		return
+	end
+	local speed = 0
+	if entry.root and entry.root.AssemblyLinearVelocity then
+		speed = math.min(entry.root.AssemblyLinearVelocity.Magnitude, 12)
+	end
+	if moving then
+		entry.walkPhase = (entry.walkPhase or 0) + dt * (5.2 + speed * 0.45)
+	else
+		entry.walkPhase = (entry.walkPhase or 0) + dt * 0.7
+	end
+	local swing = math.sin(entry.walkPhase or 0)
+	local amp = if moving then 0.62 else 0.05
+	if rig.leftHip then
+		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(0, 0, swing * amp)
+	end
+	if rig.rightHip then
+		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, -swing * amp)
+	end
+	if rig.leftShoulder then
+		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(0, 0, -swing * amp * 0.7)
+	end
+	if rig.rightShoulder then
+		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, swing * amp * 0.7)
+	end
+	if rig.neck then
+		rig.neck.joint.C0 = rig.neck.base
+	end
+end
+
+-- Turn the whole body toward a player who comes close, and back to the home facing when alone.
+local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
+	local root = entry.root
+	if not root or not root.Parent then
+		return
+	end
+	local target = nil
+	if nearest and best < 7 then
+		local dx, dz = nearest.X - root.Position.X, nearest.Z - root.Position.Z
+		if dx * dx + dz * dz > 0.04 then
+			target = CFrame.lookAt(root.Position, Vector3.new(nearest.X, root.Position.Y, nearest.Z))
+		end
+	elseif entry.home then
+		target = CFrame.lookAt(root.Position, root.Position + entry.home.LookVector)
+	end
+	if target then
+		root.CFrame = root.CFrame:Lerp(target, math.clamp(dt * 4, 0, 1))
+	end
 end
 
 -- the bubble boards, the look-at and the walkers, at 10 Hz
@@ -412,67 +360,59 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 	for _, entry in ipairs(tracked) do
 		local model = entry.model
-		local bubble = model:FindFirstChild("BubbleBoard")
+		local root = entry.root
+		local anchor = if root and root.Parent then root.Position else model:GetPivot().Position
 		local nearest, best = nil, 1e9
 		for _, player in ipairs(Players:GetPlayers()) do
 			local ch = player.Character
 			local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
 			if hrp then
-				local d = (hrp.Position - model:GetPivot().Position).Magnitude
+				local d = (hrp.Position - anchor).Magnitude
 				if d < best then
 					nearest, best = hrp.Position, d
 				end
 			end
 		end
-		if bubble then
-			bubble.Transparency = if best < 11 then 0 else 1
-		end
 
 		if entry.humanoid and entry.waypoints then
 			local target = entry.waypoints[entry.index]
-			local gap = (entry.root.Position - target).Magnitude
+			local gap = (root.Position - target).Magnitude
 			if gap < 4 then
 				print(string.format("[People] %s reached waypoint %d at %.0f,%.0f,%.0f", model:GetAttribute("PersonName"), entry.index, target.X, target.Y, target.Z))
 				entry.index = entry.index % #entry.waypoints + 1
 				entry.humanoid:MoveTo(entry.waypoints[entry.index])
 				entry.stuckFor = 0
 			else
-				local moving = entry.root.AssemblyLinearVelocity.Magnitude > 0.6
+				local moving = root.AssemblyLinearVelocity.Magnitude > 0.6
 				-- a humanoid can give up a few studs short: nudge it back on the line
 				if not moving then
 					entry.stuckFor = (entry.stuckFor or 0) + 0.1
 					if entry.stuckFor > 0.8 then
 						entry.stuckFor = 0
-						local dir = target - entry.root.Position
+						local dir = target - root.Position
 						local flat = Vector3.new(dir.X, 0, dir.Z)
 						if flat.Magnitude > 0.1 then
 							-- try a step three studs on, on the line to the waypoint
-							entry.humanoid:MoveTo(entry.root.Position + flat.Unit * 3)
+							entry.humanoid:MoveTo(root.Position + flat.Unit * 3)
 						end
 						entry.nudges = (entry.nudges or 0) + 1
 						if entry.nudges > 8 then
 							-- eight nudges without a waypoint: step him onto the line
 							entry.nudges = 0
-							local here = entry.root.Position
+							local here = root.Position
 							local step = Vector3.new(here.X + flat.Unit.X * 4, target.Y + 2.6, here.Z + flat.Unit.Z * 4)
-							entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))
+							root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))
 							entry.humanoid:MoveTo(target)
 						end
 					end
 				else
 					entry.stuckFor = 0
 				end
-				play(model, if moving then "walk" else "idle")
+				animateWalk(entry, dt, moving)
 			end
-		elseif (model:GetAttribute("CheerUntil") or 0) > os.clock() then
-			play(model, "cheer")
-		elseif entry.sitting then
-			-- nothing to do: the stock sit animation holds the pose
-		elseif nearest and best < 12 and entry.home then
-			local home = entry.home
-			place(model, CFrame.lookAt(home.Position, Vector3.new(nearest.X, home.Position.Y, nearest.Z)))
-		elseif entry.home then
-			place(model, entry.home)
+		elseif entry.rig then
+			animateIdle(entry, dt, nearest, best)
+			turnBody(entry, dt, nearest, best)
 		end
 	end
 end)

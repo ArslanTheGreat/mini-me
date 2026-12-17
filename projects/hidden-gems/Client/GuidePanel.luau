@@ -161,6 +161,18 @@ for _, floor in ipairs(Guidebook.floorOrder) do
 end
 page = Guidebook.floorOrder[1] or 0
 
+-- Pass 20 round 6: only a whole floor the guidebook really has may become the open page.
+local function validFloor(value): number?
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) then
+		return nil
+	end
+	if Guidebook.floors[n] == nil then
+		return nil
+	end
+	return n
+end
+
 -- the panel fits a phone: the bag's width rule, and at most 72 per cent of the screen height
 local function fit()
 	local viewport = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(360, 640)
@@ -355,8 +367,9 @@ openPanel = function(floor)
 		_G.HG_openBag()
 	end
 	gui:SetAttribute("EdgeMenu", "GUIDE")
-	if floor then
-		page = floor
+	local wanted = validFloor(floor)
+	if wanted then
+		page = wanted
 	end
 	fit()
 	panel.Visible = true
@@ -395,7 +408,12 @@ end)
 player:GetAttributeChangedSignal("HG_OpenGuide"):Connect(function()
 	local open = player:GetAttribute("HG_OpenGuide")
 	if type(open) == "number" then
-		openPanel(open)
+		local wanted = validFloor(open)
+		if wanted then
+			openPanel(wanted)
+		else
+			openPanel()
+		end
 	elseif open == true then
 		openPanel()
 	elseif open == false then

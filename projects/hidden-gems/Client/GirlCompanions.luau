@@ -38,10 +38,31 @@ local cards = {} -- { part, gui, girlId, offset (CFrame), slot, sig }
 local smoothed = {} -- trail CFrame per card slot, cleared when cards rebuild
 local lastParty = ""
 
+local function tableOf(value)
+	return if type(value) == "table" then value else {}
+end
+
+local function partyList()
+	local party = {}
+	for _, id in ipairs(tableOf(state.party)) do
+		if type(id) == "string" or type(id) == "number" then
+			table.insert(party, tostring(id))
+		end
+	end
+	return party
+end
+
+local function sanitizeState()
+	if type(state) ~= "table" then
+		state = { girls = {}, party = { "miner" } }
+	end
+	state.girls = tableOf(state.girls)
+	state.party = partyList()
+end
 
 local function girlById(id)
-	for _, g in ipairs(state.girls) do
-		if g.id == id then
+	for _, g in ipairs(tableOf(state.girls)) do
+		if type(g) == "table" and g.id == id then
 			return g
 		end
 	end
@@ -97,6 +118,7 @@ local function rebuildCards()
 	end
 	cards = {}
 	table.clear(smoothed)
+	sanitizeState()
 	lastParty = table.concat(state.party or {}, ",")
 	for i, id in ipairs(state.party) do
 		local girl = girlById(id)
@@ -125,6 +147,7 @@ end
 -- ---------------------------------------------------------------- refresh
 -- Pass 11 round 20: a push already carries fresh state, so redraw it without a second State call.
 local function redraw()
+	sanitizeState()
 	local key = table.concat(state.party or {}, ",")
 	if key ~= lastParty or #cards == 0 then
 		rebuildCards()
@@ -136,7 +159,10 @@ local function redraw()
 end
 
 local function refresh()
-	state = StateFn:InvokeServer() or state
+	local fresh = StateFn:InvokeServer()
+	if type(fresh) == "table" then
+		state = fresh
+	end
 	redraw()
 end
 
@@ -155,7 +181,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 end)
 
 changedEvent.OnClientEvent:Connect(function(fresh)
-	if fresh then
+	if type(fresh) == "table" then
 		state = fresh
 	end
 	redraw()

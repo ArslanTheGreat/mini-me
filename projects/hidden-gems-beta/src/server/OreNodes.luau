@@ -20,6 +20,14 @@ local OreNodes = {}
 OreNodes.LETTERS = Config.gradeNames -- { 'I', 'II', 'III', 'IV', 'V' }
 OreNodes.SIX = 6
 
+local function validCount(value, fallback)
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n < 1 then
+		return fallback
+	end
+	return math.floor(n)
+end
+
 -- The letter a node wears. A node already wearing a letter keeps it; one that does not gets the next letter
 -- in order, so six nodes cover I to V and one letter twice.
 function OreNodes.letter(index: number): string
@@ -68,8 +76,19 @@ function OreNodes.dress(node: any, index: number): string
 		end
 		node:SetAttribute("Pick", math.max(1, math.floor(need)))
 	end
+	-- Pass 20 round 12: a pre-set Pick or Hits must still be a finite positive count.
+	local pick = node:GetAttribute("Pick")
+	local safePick = validCount(pick, 1)
+	if safePick ~= pick then
+		node:SetAttribute("Pick", safePick)
+	end
 	if node:GetAttribute("Hits") == nil then
 		node:SetAttribute("Hits", Config.seamHits)
+	end
+	local hits = node:GetAttribute("Hits")
+	local safeHits = validCount(hits, validCount(Config.seamHits, 1))
+	if safeHits ~= hits then
+		node:SetAttribute("Hits", safeHits)
 	end
 	-- Pass 149: a place may already say what its nodes are, and the owner's word keeps a map node at
 	-- `stone`. The boot writes a default only when there is nothing there.

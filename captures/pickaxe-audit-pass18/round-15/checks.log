@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 18 ROUND 15
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass18_round15.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round15  # before fix
+F
+======================================================================
+FAIL: test_server_pickaxe_in_hand_requires_enabled_visible_pickaxe (scripts.test.test_pickaxe_pass18_round15.PickaxePass18Round15Test.test_server_pickaxe_in_hand_requires_enabled_visible_pickaxe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d5cc3782ab89e5006e8d663a/scripts/test/test_pickaxe_pass18_round15.py", line 20, in test_server_pickaxe_in_hand_requires_enabled_visible_pickaxe
+    self.assertIn(cond, fn)
+AssertionError: 'if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then' not found in 'local function pickaxeInHand(player: Player): Tool?\n\tlocal char = player.Character\n\tif not char then\n\t\treturn nil\n\tend\n\tfor _, child in ipairs(char:GetChildren()) do\n\t\tif child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then\n\t\t\tlocal handle = child:FindFirstChild("Handle")\n\t\t\tif handle and handle:IsA("BasePart") then\n\t\t\t\treturn child\n\t\t\tend\n\t\tend\n\tend\n\treturn nil\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round15  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 18 fixes
+.......................................................s.......s...................................................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 563 tests in 0.294s
+
+OK (skipped=33)

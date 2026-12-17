@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 18 ROUND 04
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass18_round04.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round04  # before fix
+F
+======================================================================
+FAIL: test_ladder_row_rejects_infinite_index (scripts.test.test_pickaxe_pass18_round04.PickaxePass18Round04Test.test_ladder_row_rejects_infinite_index)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d5cc3782ab89e5006e8d663a/scripts/test/test_pickaxe_pass18_round04.py", line 20, in test_ladder_row_rejects_infinite_index
+    self.assertIn(guard, fn)
+AssertionError: 'if n == math.huge then' not found in 'function PickaxeLadder.row(index: number)\n\t\n\tlocal n = tonumber(index)\n\tif not n or not (n >= 1) then\n\t\tn = 1\n\tend\n\tlocal i = math.clamp(math.floor(n), 1, #PickaxeLadder.rows)\n\treturn PickaxeLadder.rows[i], i\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round04  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 18 fixes
+.......................................................s.......s...................................................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 563 tests in 0.294s
+
+OK (skipped=33)
