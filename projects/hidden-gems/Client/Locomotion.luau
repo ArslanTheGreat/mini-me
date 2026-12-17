@@ -99,7 +99,11 @@ local function pick(): string
 	if mode == "slide" or mode == "roll" or mode == "dash" or mode == "wallrun" or mode == "vault" or mode == "climb" or mode == "mantle" then
 		return "walk"
 	end
-	if humanoid.MoveDirection.Magnitude > 0.1 or root.AssemblyLinearVelocity.Magnitude > MOVE_SPEED then
+	local move = humanoid.MoveDirection
+	local moveMag = move and move.Magnitude or 0; if moveMag ~= moveMag or math.abs(moveMag) == math.huge then moveMag = 0 end
+	local velocity = root.AssemblyLinearVelocity
+	local velMag = velocity and velocity.Magnitude or 0; if velMag ~= velMag or math.abs(velMag) == math.huge then velMag = 0 end
+	if moveMag > 0.1 or velMag > MOVE_SPEED then
 		local sprint = (mode ~= "crouch" and mode ~= "prone") and (player:GetAttribute("HG_Sprint") == true
 			or humanoid.WalkSpeed >= ((Config.sprintSpeed or 26) - 1))
 		return sprint and "run" or "walk"

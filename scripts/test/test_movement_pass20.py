@@ -443,6 +443,68 @@ class MovementPass20Test(unittest.TestCase):
         self.assertIn("publish()", ev[ev.index(old):])
         self.same_map_copy(WIND, MAP_WIND)
 
+    def test_round20_locomotion_pick_finite_and_close_out(self) -> None:
+        l = self.loco
+        pick = l[l.index("local function pick(): string"):l.index("local function watch(char)")]
+        for needle in (
+            "local move = humanoid.MoveDirection",
+            "local moveMag = move and move.Magnitude or 0; if moveMag ~= moveMag or math.abs(moveMag) == math.huge then moveMag = 0 end",
+            "local velocity = root.AssemblyLinearVelocity",
+            "local velMag = velocity and velocity.Magnitude or 0; if velMag ~= velMag or math.abs(velMag) == math.huge then velMag = 0 end",
+            "if moveMag > 0.1 or velMag > MOVE_SPEED then",
+        ):
+            self.assertIn(needle, pick)
+        self.assertNotIn("if humanoid.MoveDirection.Magnitude > 0.1 or root.AssemblyLinearVelocity.Magnitude > MOVE_SPEED then", pick)
+        self.assertIn('if mode == "slide" or mode == "roll" or mode == "dash" or mode == "wallrun" or mode == "vault" or mode == "climb" or mode == "mantle" then', pick)
+        self.assertIn('local sprint = (mode ~= "crouch" and mode ~= "prone") and (player:GetAttribute("HG_Sprint") == true', pick)
+        self.assertIn("return sprint and \"run\" or \"walk\"", pick)
+        self.assertIn("local BACKWARD_DOT = -0.2", self.moves)
+        self.assertIn("return move:Dot(flat.Unit) > BACKWARD_DOT", self.moves)
+        self.same_map_copy(LOCO, MAP_LOCO)
+        self.baseline_ok()
+
+        # Close-out checks: 20 rounds, docs, ledger, board, feed and Play debt.
+        text = self.report()
+        rounds = list(re.finditer(r"^### Round (\d{2}) - .+$", text, re.M))
+        self.assertEqual([f"{i:02d}" for i in range(1, 21)], [m.group(1) for m in rounds])
+        for index, match in enumerate(rounds):
+            end = rounds[index + 1].start() if index + 1 < len(rounds) else len(text)
+            block = text[match.start():end]
+            for label in ("**Roasted:**", "**Fixed:**", "**Verified:**", "**New problems:**", "TEST ONLY"):
+                self.assertIn(label, block, f"round {match.group(1)} misses {label}")
+        for needle in ("closed on the repo side", "TEST ONLY", "no Studio Play", "Play frames", "BASELINE OK",
+                       "R6", "C0", "Right Shoulder.Transform", "R15", "NaN", "3389", "full suite",
+                       "docs/BUCK-HANDOFF.md", "docs/WHERE-WE-ARE.md", "MovePose", "MoveClip",
+                       "Boofy", "HudLayout.luau", "Play checks", "pass 20", "idle", "walking", "sprinting",
+                       "jumping", "crouch", "slide", "roll", "vault", "dash", "wall run", "backward", "strafe"):
+            self.assertIn(needle, text)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        match = re.search(r"# (\d+) tests, stdlib only", readme)
+        self.assertIsNotNone(match)
+        count = int(match.group(1))
+        self.assertGreaterEqual(count, 3389)
+        self.assertEqual(1, len(re.findall(r"^# \d+ tests, stdlib only", readme, re.M)))
+        ledger = LEDGER.read_text(encoding="utf-8")
+        rows = re.findall(r"^\| movement pass 20 \| ([0-9a-z]+) \|", ledger, re.M)
+        for number in range(1, 21):
+            self.assertTrue(f"{number:02d}" in rows or str(number) in rows, f"missing ledger row {number}")
+        self.assertGreaterEqual(len(rows), 20)
+        board = BOARD.read_text(encoding="utf-8")
+        self.assertIn("FROM: BUCK", board)
+        self.assertIn("claim holds; movement audit pass 20", board.lower())
+        handoff = HANDOFF.read_text(encoding="utf-8")
+        self.assertIn("Movement audit pass 20", handoff)
+        self.assertIn("closed", handoff.lower())
+        self.assertIn("Central", handoff)
+        where = WHERE.read_text(encoding="utf-8")
+        self.assertIn("Movement audit pass 20", where)
+        self.assertIn("closed", where.lower())
+        feed = json.loads((ROOT / "projects" / "hidden-gems" / "progress.json").read_text(encoding="utf-8"))
+        self.assertTrue(any("Movement audit pass 20" in row.get("title", "") for row in feed.get("features", [])))
+        self.assertTrue(any("Movement audit pass 20" in note for note in feed.get("not_proven", [])))
+        test_text = Path(__file__).read_text(encoding="utf-8")
+        self.assertEqual(20, len(re.findall(r"^    def test_round\d{2}_", test_text, re.M)))
+
 
 if __name__ == "__main__":
     unittest.main()

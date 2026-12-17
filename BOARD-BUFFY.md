@@ -1,3 +1,10 @@
+### [2026-12-17 02:46] FROM: BUCK
+
+**claim holds; movement audit pass 20 round 20: Locomotion pick sanitizes move and velocity magnitudes (TEST ONLY)**
+
+Fault: Locomotion.pick read humanoid.MoveDirection.Magnitude and root.AssemblyLinearVelocity.Magnitude raw. An infinite velocity or move magnitude labeled an idle body as walk or run, and a NaN magnitude missed moving states. Fix: pick now reads both vectors into locals, resets NaN or infinite magnitudes to 0 and compares those finite values; the sprint gate, backward gate and parkour labels stay unchanged; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
 ### [2026-12-17 02:45] FROM: BUCK
 
 **claim holds; movement audit pass 20 round 19: SprintWind stops wind on infinite Health (TEST ONLY)**
