@@ -1,4 +1,4 @@
-# Pickaxe audit - six 20-round passes
+# Pickaxe audit - seven 20-round passes
 
 Owner: pickaxe stream (Buffy). Repo: `ArslanTheGreat/mini-me`, BETA project `projects/hidden-gems-beta`.
 No place save, no publish, no Studio edit. None of Boofy's 13 read-only files are touched:
@@ -19,7 +19,7 @@ No place save, no publish, no Studio edit. None of Boofy's 13 read-only files ar
 Roblox Studio is not reachable from this cloud chat. No round can capture real Studio Play frames,
 so no round may claim Play proof and no fake frame is committed. Each round is `TEST ONLY`:
 
-- proof folder: `captures/pickaxe-audit-pass1/round-NN/`, `captures/pickaxe-audit-pass2/round-NN/`, `captures/pickaxe-audit-pass3/round-NN/`, `captures/pickaxe-audit-pass4/round-NN/`, `captures/pickaxe-audit-pass5/round-NN/` or `captures/pickaxe-audit-pass6/round-NN/`
+- proof folder: `captures/pickaxe-audit-pass1/round-NN/`, `captures/pickaxe-audit-pass2/round-NN/`, `captures/pickaxe-audit-pass3/round-NN/`, `captures/pickaxe-audit-pass4/round-NN/`, `captures/pickaxe-audit-pass5/round-NN/`, `captures/pickaxe-audit-pass6/round-NN/` or `captures/pickaxe-audit-pass7/round-NN/`
 - files: `report.md`, `evidence.json`, `checks.log`
 - every report says the round is test-only and that no Studio Play comparison was made
 - the reference clip files in the repo (`captures/p124/swing.mp4` and `captures/p124/swing-01..04.jpg`,
@@ -164,6 +164,29 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 18. `ToolOwn.equip` refuses overlapping Equip calls for one player.
 19. `MiningService` uses the same 4-hit default as `PhysicalMining`.
 20. `PhysicalMining.strike` sanitizes a NaN or negative `Pick` requirement.
+
+## Pass 7 - tier and progression, sound hooks, hostile remotes, respawn and Map pass 10/11 contracts (20 rounds)
+
+1. `PickaxeLadder.row` sanitizes a NaN index before the clamp.
+2. `Pickaxe.tierFor` rejects a NaN pick level instead of returning wood.
+3. `PickaxeHit.inRange` falls back to `REACH` on a NaN or non-positive reach.
+4. `ToolOwn.sync` skips a build when the Backpack is missing.
+5. `ToolOwn.equip` rechecks the body after the 0.05 s wait.
+6. `ToolUse.onUse` sanitizes a NaN or non-positive `Cooldown`.
+7. `PhysicalMining.strike` clears `lastSwing` when the body changes after respawn.
+8. `PhysicalMining` cut prompt pcalls `payLooseCore` and resets `taken` on error.
+9. `PhysicalMining.sound` checks the host parent before its delayed destroy.
+10. `PickaxeJuiceClient.hitSound` stops a pooled tick before replaying it.
+11. `MineAir.hit` and `MineAir.settle` stop and rewind a pooled slot before replay.
+12. `PickaxeClient.refresh` hides the no-pickaxe notice on a dead Humanoid.
+13. `PickaxeClient.tierNow` rejects a NaN tier.
+14. `PickaxeClient` delayed `CharacterAdded` ignores a dead body.
+15. `MineLifeClient.bindMineRemotes` requires `RemoteEvent` remote children.
+16. `PickaxeJuiceClient` initial and rebind remote wiring requires `RemoteEvent` remote children.
+17. `MineLifeClient.ensureCorePool` rebuilds when a pooled slot part is missing.
+18. `MineLifeClient.clearCoreFlashes` guards a destroyed pooled part.
+19. `MineLifeClient.publishPattern` clears stale `PickaxeSwing` attributes on idle.
+20. `MineLife.resetVitals` clears `HG_LastRefusal` on respawn.
 
 ## Round log
 
@@ -510,5 +533,15 @@ Newest first. Every row is `TEST ONLY`; no real Play frame exists from this clou
   `captures/pickaxe-audit-pass6/round-01` to `round-20`.
 - 20 `pickaxe pass 6` rows appended to `docs/PROOF-LEDGER.md` with actual commit hashes, all `TEST ONLY`.
 - Final check: 20 pass 6 focused tests pass; proof ledger (0 PLAY FRAME, 4 PC ONLY, 354 TEST ONLY), queue, day page, truth and diff checks pass; full suite 2519 tests with 20 failures outside pass 6 and no pass 6 test failing; proof at `captures/pickaxe-audit-pass6/final-check/`.
+- Real Studio Play side-by-side frames against Master's MP4 and clip 8860 remain a PC-side Play gap,
+  not claimed here.
+
+## Pass 7 final check
+
+- Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim.
+- 20 pass 7 rounds landed as separate commits, each with report.md, evidence.json and checks.log under
+  `captures/pickaxe-audit-pass7/round-01` to `round-20`.
+- 20 `pickaxe pass 7` rows appended to `docs/PROOF-LEDGER.md` with actual commit hashes, all `TEST ONLY`.
+- Final check: 20 pass 7 focused tests pass; proof ledger, queue, day page, truth and diff checks pass; full suite result and every out-of-pass failure are in `captures/pickaxe-audit-pass7/final-check/`.
 - Real Studio Play side-by-side frames against Master's MP4 and clip 8860 remain a PC-side Play gap,
   not claimed here.

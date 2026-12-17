@@ -1,0 +1,119 @@
+{
+  "pass": 7,
+  "stage": "final-check",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "rounds": 20,
+  "ledger_rows": 20,
+  "highest_round_commit": "5a620019f3676e04806b354f281d575b6497cbfe",
+  "checks": [
+    {
+      "name": "pass7_focused_tests",
+      "command": "python3 -m unittest discover -s scripts/test -p test_pickaxe_pass7_round*.py",
+      "exit": 0,
+      "tests": 20,
+      "note": "20 pass 7 round tests pass"
+    },
+    {
+      "name": "all_pickaxe_tests",
+      "command": "python3 -m unittest discover -s scripts/test -p test_pickaxe*.py",
+      "exit": 0,
+      "tests": 296,
+      "note": "all 296 pickaxe tests pass"
+    },
+    {
+      "name": "map_pass11_round3",
+      "command": "python3 -m unittest scripts.test.test_map_pass11_round3",
+      "exit": 0,
+      "tests": 3,
+      "note": "green on the rebased tree after the concurrent map QC change"
+    },
+    {
+      "name": "proof_ledger",
+      "command": "python3 scripts/proof_ledger.py --check",
+      "exit": 0,
+      "note": "PLAY FRAME 0, PC ONLY 4, TEST ONLY 394"
+    },
+    {
+      "name": "queue_check",
+      "command": "python3 scripts/queue_check.py",
+      "exit": 0,
+      "note": "queues 4, all with DONE, NOW and NEXT"
+    },
+    {
+      "name": "day_page",
+      "command": "python3 scripts/day_page.py --check",
+      "exit": 0,
+      "note": ""
+    },
+    {
+      "name": "truth_check",
+      "command": "python3 tools/truth_check.py",
+      "exit": 0,
+      "note": "13 names on the place side, 146 scripts in the repo, drift 0"
+    },
+    {
+      "name": "diff_check",
+      "command": "git diff --check",
+      "exit": 0,
+      "note": ""
+    },
+    {
+      "name": "full_suite",
+      "command": "python3 -m unittest discover -s scripts/test",
+      "exit": 1,
+      "tests": 2611,
+      "skipped": 5,
+      "failures": 41,
+      "note": "41 failures outside pass 7: 38 map pass 4-9 tests, 1 map pass 11 round 9 test, named-red test_every_push_posts and board-silent test_standing_rules; 5 skipped; no pass 7 test fails and no pickaxe test fails"
+    }
+  ],
+  "failures_outside_pass7": [
+    "test_every_push_posts.EveryPushPosts.test_every_push_from_this_date_forward_posts_a_heading",
+    "test_map_pass11_round9.MapPass11Round11.test_existing_open_events_are_reused_and_still_open_the_panel",
+    "test_map_pass4_bind_shutdown.MapPass4BindShutdown.test_bind_shutdown_registers_one_callback_and_calls_flush",
+    "test_map_pass4_bind_shutdown.MapPass4BindShutdown.test_bind_shutdown_waits_for_bind_to_close_and_binds_once",
+    "test_map_pass4_round15.MapPass4Round15.test_bulk_pull_finishes_while_single_reveal_is_open",
+    "test_map_pass4_round15.MapPass4Round15.test_single_reveal_closes_bulk_summary_before_opening",
+    "test_map_pass4_round16.MapPass4Round16.test_gear_button_in_deep_well_closes_deep_well",
+    "test_map_pass4_round16.MapPass4Round16.test_k_and_gear_open_close_deep_well_and_deep_well_closes_gear",
+    "test_map_pass4_round17.MapPass4Round17.test_second_ready_during_first_fade_cancels_the_old_fade",
+    "test_map_pass4_round17.MapPass4Round17.test_two_ready_events_in_a_row_keep_the_second_toast",
+    "test_map_pass4_round20.MapPass4Round20.test_gear_panel_at_320_with_no_camera_keeps_status_above_buttons",
+    "test_map_pass4_round6.MapPass4Round6.test_overlapping_bulk_pull_holds_the_busy_lock",
+    "test_map_pass4_round6.MapPass4Round6.test_two_pulls_in_the_same_frame_charge_once",
+    "test_map_pass4_round7.MapPass4Round7.test_bulk_duplicate_refunds_reach_wallet_once_each",
+    "test_map_pass4_round7.MapPass4Round7.test_duplicate_pull_refund_shows_in_wallet_balance",
+    "test_map_pass4_round8.MapPass4Round8.test_failed_load_then_periodic_save_keeps_old_values",
+    "test_map_pass4_round8.MapPass4Round8.test_failed_load_then_player_removing_keeps_old_values",
+    "test_map_pass5_round19.MapPass5Round19.test_camera_swap_and_viewport_resize_fit_the_screen",
+    "test_map_pass5_round19.MapPass5Round19.test_no_camera_falls_back_to_320_and_all_controls_fit",
+    "test_map_pass5_round3.MapPass5Round3.test_gear_fast_taps_send_one_request_and_lock_releases",
+    "test_map_pass5_round4.MapPass5Round4.test_player_removing_runs_save_leave_and_writes_the_profile",
+    "test_map_pass5_round4.MapPass5Round4.test_repeated_bind_does_not_double_hook_and_unknown_player_is_safe",
+    "test_map_pass7_round1.MapPass7Round1.test_refused_bulk_spend_grants_no_ten_pull_and_retry_works",
+    "test_map_pass7_round1.MapPass7Round1.test_refused_single_spend_grants_no_pull_and_retry_works",
+    "test_map_pass7_round12.MapPass7Round12.test_failed_refund_is_owed_then_paid_on_the_next_roll",
+    "test_map_pass7_round12.MapPass7Round12.test_saved_owed_refund_is_retried_after_reload",
+    "test_map_pass7_round13.MapPass7Round13.test_bulk_getstate_failure_still_draws_dust_and_pity",
+    "test_map_pass7_round13.MapPass7Round13.test_bulk_getstate_success_draws_the_fresh_state",
+    "test_map_pass7_round14.MapPass7Round14.test_refused_ten_pull_applies_fresh_state",
+    "test_map_pass7_round14.MapPass7Round14.test_refused_ten_pull_survives_a_failed_refresh",
+    "test_map_pass7_round16.MapPass7Round16.test_second_lantern_use_holds_for_its_full_duration",
+    "test_map_pass8_round10.MapPass8Round10.test_camera_swap_and_resize_rebind_layout",
+    "test_map_pass8_round10.MapPass8Round10.test_width_is_clamped_to_the_viewport_with_a_margin",
+    "test_map_pass8_round20.MapPass8Round20.test_late_old_tick_does_not_overwrite_the_newest_balance",
+    "test_map_pass8_round3.MapPass8Round3.test_bulk_fallback_draws_the_new_collection_list",
+    "test_map_pass8_round4.MapPass8Round4.test_failed_refusal_refresh_retries_and_draws_fresh_state",
+    "test_map_pass8_round7.MapPass8Round7.test_no_profile_and_refused_profile_add_are_handled",
+    "test_map_pass9_round12.MapPass9Round12.test_apply_state_draws_and_hides_the_dust_chip",
+    "test_map_pass9_round2.MapPass9Round2.test_failed_refusal_refresh_retries_twice_then_draws",
+    "test_map_pass9_round6.MapPass9Round6.test_open_field_guide_hides_and_close_restores_the_carry_line",
+    "test_standing_rules.StandingRules.test_the_boards_are_not_silent"
+  ],
+  "result": "pass_test_only"
+}

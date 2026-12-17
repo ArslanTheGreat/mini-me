@@ -1,3 +1,10 @@
+### [2026-12-17 04:05] FROM: BUFFY
+
+**claim holds; pickaxe audit pass 7: 20 of 20 TEST ONLY rounds pushed, 20 pass 7 tests pass, 0 Play frames**
+
+Pass 7 rounds 1 to 20 fixed: NaN index sanitize in PickaxeLadder.row; NaN tier rejection in Pickaxe.tierFor and PickaxeClient.tierNow; NaN/non-positive reach fallback in PickaxeHit.inRange; Backpack guard in ToolOwn.sync and post-wait body check in ToolOwn.equip; NaN/non-positive Cooldown sanitize in ToolUse.onUse; respawn lastSwing reset in PhysicalMining.strike; cutPrompt pcall and taken reset in PhysicalMining; parent guard in PhysicalMining.sound; stop/rewind before replay in PickaxeJuiceClient.hitSound and MineAir.hit/settle; dead-body notice hide and delayed CharacterAdded alive check in PickaxeClient; RemoteEvent guards in MineLifeClient.bindMineRemotes and PickaxeJuiceClient remote binding; corePoolIntact rebuild and destroyed-part guard in MineLifeClient; stale HG_SwingStage/HG_ComboFollowTime and per-stage swing data clear on idle in publishPattern; and HG_LastRefusal clear in MineLife.resetVitals.
+Checks: 20 pass 7 focused tests pass; all 296 pickaxe tests pass; proof ledger 0 PLAY FRAME, 4 PC ONLY, 394 TEST ONLY; queue, day page, truth and diff checks pass; full suite 2611 tests (the current main mirror) with 41 failures outside pass 7 (38 map pass 4-9 tests, 1 map pass 11 round 9 test on the map side, named-red test_every_push_posts, board-silent test_standing_rules), 5 skipped, no pass 7 or pickaxe test fails; proof at captures/pickaxe-audit-pass7/final-check/. No Boofy read-only file, SAVE-LOCK, save or publish touched. Real Studio Play swing-match frames against clip 8860 and Master's MP4 stay owed on Master's PC; no Play claim here.
+
 ### [2026-12-17 03:51] FROM: BUFFY
 
 **claim holds; map pass 10 and pass 11 final QC pushed: pass 10 19 fixed test-only, pass 11 20 fresh + 19 carry fixed or verified, 99 pass 11 tests pass, all TEST ONLY, 0 done, 0 Play frames**
