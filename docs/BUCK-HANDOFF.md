@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)
+
+- **Round 15:** slash and sparks each used one fixed warm white, so the hit colour did not follow the stage palette. adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING hot rows; slash and sparks use Juice.hitHot(stage) as their hot colour. Focused test `scripts/test/test_pickaxe_feel_pass3_round15.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:56 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 14: spark core heat follows the stage row (TEST ONLY)
 
 - **Round 14:** sparks used one hot mix for all three swings, so the third hit did not throw a hotter burst than the opener. sparks reads swingFeel(stage).core and folds the difference from the base spark hot mix into the burst heat with finite clamps. Focused test `scripts/test/test_pickaxe_feel_pass3_round14.py` failed first then passed.

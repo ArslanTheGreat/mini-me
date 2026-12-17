@@ -1,3 +1,9 @@
+### [2026-12-17 13:58] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)**
+
+adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING hot rows; slash and sparks use Juice.hitHot(stage) as their hot colour. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:56] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 14: spark core heat follows the stage row (TEST ONLY)**
