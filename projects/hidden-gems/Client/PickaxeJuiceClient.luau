@@ -207,7 +207,9 @@ local function ensurePool()
 		label.Size = UDim2.fromScale(1, 1)
 		label.BackgroundTransparency = 1
 		label.Font = Enum.Font.GothamBlack
-		label.TextSize = CONFIG.numberSize
+		-- Pass 21 round 10: a corrupted numberSize must fall back before the pooled label TextSize.
+		local poolNumberSize = math.clamp(finiteNumber(CONFIG.numberSize, 26), 8, 72)
+		label.TextSize = poolNumberSize
 		label.TextColor3 = Color3.fromRGB(246, 240, 230)
 		label.TextStrokeTransparency = 1
 		label.TextTransparency = 1

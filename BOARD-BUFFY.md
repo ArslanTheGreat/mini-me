@@ -1,5 +1,11 @@
 ### [2026-12-17 23:43] FROM: BUCK
 
+**claim holds; pickaxe audit pass 21 round 10 (TEST ONLY)**
+
+PickaxeJuiceClient.ensurePool sanitizes the number label TextSize; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.
+
+### [2026-12-17 23:43] FROM: BUCK
+
 **claim holds; pickaxe audit pass 21 round 9 (TEST ONLY)**
 
 PickaxeJuiceClient.ensurePool sanitizes the flash ball Size; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.
