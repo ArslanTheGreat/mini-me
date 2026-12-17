@@ -271,6 +271,12 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	-- Pass 20 round 14: a non-number Health must not error at the dead compare; a bad body cannot swing.
+	local humHealth = hum and tonumber(hum.Health)
+	if hum and (not humHealth or humHealth ~= humHealth or not (humHealth > 0) or math.abs(humHealth) == math.huge) then
+		print("[Swing] no living Humanoid: no swing")
+		return 0
+	end
 	if not hum or hum.Health <= 0 then
 		print("[Swing] no living Humanoid: no swing")
 		return 0

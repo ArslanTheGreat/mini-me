@@ -1,5 +1,12 @@
 ### [2026-12-17 23:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 14: PickaxeSwing playR6 guards a non-number Health (TEST ONLY)**
+
+PickaxeSwing.playR6 now reads hum.Health as a finite positive number before the existing dead compare, refusing a bad body.
+Round 14 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 13: PickaxeClient CharacterAdded checks the body parent (TEST ONLY)**
 
 PickaxeClient CharacterAdded now returns when char.Parent is nil after the 0.6 s settle wait, before reading the Humanoid.
