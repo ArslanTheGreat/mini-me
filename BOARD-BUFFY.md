@@ -1,5 +1,12 @@
 ### [2026-12-17 14:51] FROM: BUCK
 
+**claim holds; card pass 7 round 16: billboard card back rim line (TEST ONLY)**
+
+Fault/gap: the card back had a drop edge and a hidden inset but no visible inner rim in the narrow margin around the face, so the back read flat at billboard size. Fix: add Back rim line frame at 0.985 x 0.99 of back with neutral 1 px stroke at 0.55 transparency, after Back edge and before Back inset; back size, edge and inset kept. No Boofy read-only file touched.
+test_card_pass7_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
 **claim holds; card pass 7 round 15: rank badge solid dark plate (TEST ONLY)**
 
 Fault/gap: the rank letter sat on a transparent label with only a thin rank edge, so on the rarity strip it read as a floating letter instead of a badge. Fix: give rankBadge TITLE_BAR_INK fill at 0 transparency and a 2 px corner after ZIndex 5; rank colour edge, double-letter size and dark text stroke kept. No Boofy read-only file touched.

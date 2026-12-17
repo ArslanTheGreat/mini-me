@@ -109,4 +109,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round15.py` failed first, then passed; test_card_pass5_round03, test_card_pass5_round04 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - billboard card back rim line
+
+- **Fault / gap:** the billboard card back had a drop edge but no visible inner rim in the narrow margin around the face, so the back read flat at billboard size.
+- **Fix:** added `Back rim line` inside `back` at 0.985 x 0.99 scale with a neutral 1 px `Back rim edge` stroke at 0.55 transparency, after `Back edge` and before `Back inset`.
+- **Test:** `scripts/test/test_card_pass7_round16.py` failed first, then passed; test_card_pass4_round07, test_card_pass6_round01 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
