@@ -1,5 +1,12 @@
 ### [2026-12-17 04:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 05: ToolOwn.gripOnEquip ignores a Tool whose ToolId is no longer pickaxe (TEST ONLY)**
+
+Fault: ToolOwn.gripOnEquip connected an Equipped handler and a delayed retry with no ToolId check, so a Tool repurposed away from pickaxe still installed the pickaxe HGGrip Motor6D. Fix: Both the Equipped handler and its 0.3 s retry now require tool:GetAttribute("ToolId") == "pickaxe" before Pickaxe.grip runs.
+Focused pass 17 round 05 test passes; all 528 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 04: PickaxeClient.bindTool Equipped hook skips a disabled pickaxe (TEST ONLY)**
 
 Fault: The already-equipped bind path refused a disabled Tool, but the Tool.Equipped hook still ran fit, set equippedChar and attached swing and carry for a pickaxe whose Tool.Enabled was false. Fix: The Equipped hook now returns before it reads the character, fits or attaches when tool.Enabled == false.

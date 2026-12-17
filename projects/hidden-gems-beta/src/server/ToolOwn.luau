@@ -137,12 +137,16 @@ local function gripOnEquip(tool, player)
 	gripped[tool] = true
 	local lastChar = nil
 	tool.Equipped:Connect(function()
+		-- Pass 17 round 5: a repurposed Tool is not the pickaxe and cannot install its grip.
+		if tool:GetAttribute("ToolId") ~= "pickaxe" then
+			return
+		end
 		local char = player.Character
 		lastChar = char
 		Pickaxe.grip(tool, char)
 		-- the engine's RightGrip weld can arrive a frame after this signal, so grip once more after it
 		task.delay(0.3, function()
-			if char and tool.Parent == char and char.Parent and player.Character == char then
+			if char and tool:GetAttribute("ToolId") == "pickaxe" and tool.Parent == char and char.Parent and player.Character == char then
 				Pickaxe.grip(tool, char)
 			end
 		end)
