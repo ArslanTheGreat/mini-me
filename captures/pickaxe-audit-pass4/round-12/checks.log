@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 4 ROUND 12
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass4_round12.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass4_round12  # before fix
+F
+======================================================================
+FAIL: test_multi_touch_guard (scripts.test.test_pickaxe_pass4_round12.PickaxePass4Round12Test.test_multi_touch_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass4_round12.py", line 18, in test_multi_touch_guard
+    self.assertIn("local touchInput = nil", fn)
+AssertionError: 'local touchInput = nil' not found in 'local TOUCH_TAP_SLOP = 18\nlocal touchStart = nil\n\nlocal function onSwingAction(_name: string, state: Enum.UserInputState, input)\n\tif state == Enum.UserInputState.Begin then\n\t\tif input and input.UserInputType == Enum.UserInputType.Touch then\n\t\t\ttouchStart = input.Position\n\t\t\treturn Enum.ContextActionResult.Pass\n\t\tend\n\t\tswing()\n\telseif state == Enum.UserInputState.End then\n\t\tif touchStart then\n\t\t\tlocal moved = if input and input.Position then (input.Position - touchStart).Magnitude else math.huge\n\t\t\ttouchStart = nil\n\t\t\tif moved <= TOUCH_TAP_SLOP then\n\t\t\t\tswing()\n\t\t\tend\n\t\tend\n\telseif state == Enum.UserInputState.Cancel then\n\t\ttouchStart = nil\n\tend\n\t\n\treturn Enum.ContextActionResult.Pass\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass4_round12 scripts.test.test_pickaxe_pass3_round14  # after fix
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+EXIT=0
