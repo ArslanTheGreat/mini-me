@@ -56,7 +56,9 @@ local function clipLine(value: any): string
 			cut = space
 		end
 		cut = string.gsub(cut, "[,;:]+$", "")
-		if string.match(cut, "[%.%!%?]$") then
+		if cut == "" then
+			line = ""
+		elseif string.match(cut, "[%.%!%?]$") then
 			line = cut
 		else
 			line = cut .. "."
@@ -66,8 +68,10 @@ local function clipLine(value: any): string
 		local tail = string.gsub(line, "[,;:]+$", "")
 		if tail ~= line then
 			line = tail
-			if not string.match(line, "[%.%!%?]$") then
-				line = line .. "."
+			if line ~= "" then
+				if not string.match(line, "[%.%!%?]$") then
+					line = line .. "."
+				end
 			end
 		end
 	end

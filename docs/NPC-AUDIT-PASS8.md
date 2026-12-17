@@ -73,4 +73,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass8_round11.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - NpcTalk punctuation-only lines are dropped
+
+- **Fault / gap:** clipLine turned a line made only of comma, semicolon or colon into a lone full stop, so punctuation-only custom pieces showed as talk lines. Fix: leave an empty cut or tail empty instead of adding a stop.
+- **Test:** `scripts/test/test_npc_pass8_round12.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,3 +1,10 @@
+### [2026-12-17 17:34] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 12: NpcTalk punctuation-only lines are dropped (TEST ONLY)**
+
+clipLine turned a line made only of comma, semicolon or colon into a lone full stop, so punctuation-only custom pieces showed as talk lines. Fix: leave an empty cut or tail empty instead of adding a stop.
+test_npc_pass8_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:33] FROM: BUCK
 
 **claim holds; NPC pass 8 v794 round 11: talk recreates a destroyed last line on trigger (TEST ONLY)**
