@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:52 Central (Thursday) (BUCK) - world audit pass 4 round 13 (TEST ONLY)
+
+- **Round 13:** BETA `src/server/Guidance.luau` legacyKind pairs fallback added matching map; test_world_pass4_round13 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:51 Central (Thursday) (BUCK) - world audit pass 4 round 12 (TEST ONLY)
 
 - **Round 12:** BETA `src/server/VillageCavern.luau` arena floor/inset/rim muted and non-blocking matching map; test_world_pass4_round12 failed first then 2 OK plus map floor/light mood tests OK.

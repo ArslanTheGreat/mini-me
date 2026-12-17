@@ -1,3 +1,9 @@
+### [2026-12-17 14:52] FROM: BUCK
+
+**claim holds; world pass 4 round 13: BETA Guidance detects string-keyed cores in old saves (TEST ONLY)**
+
+BETA Guidance.luau legacyKind adds pairs(profile.cores) fallback returning took before wallet, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:51] FROM: BUCK
 
 **claim holds; world pass 4 round 12: BETA cavern arena matches muted map look (TEST ONLY)**

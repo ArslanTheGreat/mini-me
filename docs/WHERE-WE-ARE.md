@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:52 Central - world audit pass 4 round 13 (TEST ONLY)
+
+- World pass 4 round 13 (TEST ONLY): BETA Guidance string-keyed cores fallback; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:51 Central - world audit pass 4 round 12 (TEST ONLY)
 
 - World pass 4 round 12 (TEST ONLY): BETA cavern arena matches map muted look; focused 2 OK; 0 Studio Play frames.
