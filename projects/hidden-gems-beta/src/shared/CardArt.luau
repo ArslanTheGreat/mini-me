@@ -609,17 +609,39 @@ function CardArt.page(parent, g, opts)
 			c:Destroy()
 		end
 	end
-	local page = frame(parent, "Page", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), INK)
-	page.BackgroundTransparency = 0.04
+	local rank = RANK[g.rarity] or RANK.Rough
+	-- the framed description page: same stone frame, rank band and title bar as the card face
+	local page = frame(parent, "Page", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), FRAME)
+	page.BackgroundTransparency = 0
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, CardArt.RADIUS)
 	corner.Parent = page
+	local rim = Instance.new("UIStroke")
+	rim.Name = "Page rim"
+	rim.Color = FRAME_RIM
+	rim.Thickness = CardArt.FRAME_W
+	rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	rim.Parent = page
+	local inner = frame(page, "Page frame", UDim2.fromOffset(CardArt.FRAME_W, CardArt.FRAME_W),
+		UDim2.new(1, -CardArt.FRAME_W * 2, 1, -CardArt.FRAME_W * 2), FRAME)
+	inner.BackgroundTransparency = 1
+	inner.ZIndex = 1
+	local innerLine = Instance.new("UIStroke")
+	innerLine.Color = FRAME_INK
+	innerLine.Thickness = 1
+	innerLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	innerLine.Parent = inner
 
-	local heading = text(page, "Name", { x = 0.07, y = 0.05, w = 0.86, h = 0.16 }, DISPLAY, PAGE_INK, g.name)
+	local band = frame(page, "Page band", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.92), rank.colour)
+	band.ZIndex = 3
+	local titleBar = frame(page, "Page title bar", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.13), TITLE_BAR_INK)
+	titleBar.ZIndex = 1
+	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
+	heading.ZIndex = 5
 
 	local abilityName = abilityParts(g)
-	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.24), UDim2.fromScale(0.56, 0.10),
+	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
 		tint(Color3.fromRGB(40, 34, 36), clothOf(g), 0.30))
 	pill.ZIndex = 4
 	local pillCorner = Instance.new("UICorner")
@@ -628,20 +650,33 @@ function CardArt.page(parent, g, opts)
 	local pillText = text(pill, "Ability name", { x = 0.06, y = 0.06, w = 0.88, h = 0.88 }, Enum.Font.BuilderSansBold, PAGE_INK, abilityName)
 	pillText.ZIndex = 5
 
-	local sentence = text(page, "Ability sentence", { x = 0.07, y = 0.37, w = 0.86, h = 0.36 }, Enum.Font.BuilderSans,
+	local sentenceBox = frame(page, "Description box", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.38), TEXT_BOX_INK)
+	sentenceBox.ZIndex = 1
+	local sentenceEdge = Instance.new("UIStroke")
+	sentenceEdge.Name = "Description box edge"
+	sentenceEdge.Color = FRAME_RIM
+	sentenceEdge.Thickness = 1
+	sentenceEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	sentenceEdge.Parent = sentenceBox
+	local sentence = text(page, "Ability sentence", { x = 0.09, y = 0.36, w = 0.82, h = 0.34 }, Enum.Font.BuilderSans,
 		Color3.fromRGB(228, 222, 212), g.ability)
 	sentence.TextWrapped = true
 	sentence.TextYAlignment = Enum.TextYAlignment.Top
+	sentence.ZIndex = 5
 
-	local facts = text(page, "Facts", { x = 0.07, y = 0.78, w = 0.86, h = 0.09 }, Enum.Font.BuilderSans, trimOf(g),
+	local statStrip = frame(page, "Page stat strip", UDim2.fromScale(0.06, 0.76), UDim2.fromScale(0.88, 0.09), RARITY_BAR_INK)
+	statStrip.ZIndex = 1
+	local facts = text(page, "Facts", { x = 0.09, y = 0.765, w = 0.82, h = 0.08 }, Enum.Font.BuilderSans, rank.colour,
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
+	facts.ZIndex = 5
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
-		local heritageLine = text(page, "Heritage", { x = 0.07, y = 0.87, w = 0.86, h = 0.07 }, Enum.Font.BuilderSans,
+		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.88, w = 0.82, h = 0.07 }, Enum.Font.BuilderSans,
 			trimOf(g), g.heritage)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left
 		heritageLine.TextTransparency = 0.25
+		heritageLine.ZIndex = 5
 	end
 	return page
 end

@@ -1,3 +1,10 @@
+### [2026-12-17 12:36] FROM: BUCK
+
+**claim holds; card pass 1 round 12: framed description tap page matching the card frame (TEST ONLY)**
+
+Page rim 2 px + inner hairline, rank band, title bar, cloth pill, framed description box, stat strip, heritage; still one TextScaled helper.
+test_card_pass1_round12 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:34] FROM: BUCK
 
 **claim holds; card pass 1 round 11: static 1 px rarity shine line and banned finish guard (TEST ONLY)**
