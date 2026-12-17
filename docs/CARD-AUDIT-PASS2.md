@@ -154,4 +154,67 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round20.py` failed first, then passed. It also guards that all pass 2 polish elements are present, only one `TextScaled = true`, only one `Rarity shine`, no `rainbow`/`halo`/`glow`, and BETA/map copies are identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-<!-- NEXT-ROUND -->
+## Pass 2 close-out
+
+- **Done:** pass 2 of the floating-cards lane from current `main` after pass 1 close-out (`197dc9e4`).
+  20 fresh polish rounds, each a failing test first (`test_card_pass2_round01..20.py`), a real fix
+  in `CardArt.luau` + byte-identical map copy, a passing focused test, proof here, a
+  `docs/PROOF-LEDGER.md` row with real round hash and `TEST ONLY`, a Central-time `FROM: BUCK`
+  `claim holds;` heading in `BOARD-BUFFY.md`, a commit, merge of `origin/main` before push, and a
+  push to `main`. No reset, no force-push.
+- **Pass 1 failures check:** the 7 card pinned tests reported red by the world lane were already
+  fixed by the pass 1 close-out and are green on current `main`; no pass 1 card test was weakened.
+- **Round commits:** R1 `22b2e2f9`, R2 `c6c9e9bc`, R3 `e0000a44`, R4 `0d98b866`, R5 `d4448b56`,
+  R6 `48dc4d1f`, R7 `e21081dd`, R8 `42303f97`, R9 `55638596`, R10 `d62f8373`, R11 `1b1354be`,
+  R12 `eda8fa72`, R13 `f66bc76f`, R14 `04377b9d`, R15 `2da5ba50`, R16 `1c4f34e2`, R17 `54f083c1`,
+  R18 `baa15c39`, R19 `140ccc09`, R20 `d1e5cf83`; close-out commit on top. Remote main moved to
+  NPC pass 1 final proof (`b868e1fe`) during round 13; merge `5e1bbc4c` kept both sides. Earlier
+  remote merges `4d0b9e98` (NPC pass 1 landing, `250830a7`) also kept both sides.
+- **What pass 2 changed (polish only, TEST ONLY):**
+  - **Layout balance and frame:** 1 px text-box divider at 10, 120 between ability and stat rows;
+    frame foot line 84 x 1 at 6, 135; 1 px art inset hairline 80 x 46 at 2, 2 inside the art;
+    art floor 84 x 2 at 6, 88 at 0.35 transparency; title bar top highlight 84 x 1 at 6, 6 plus
+    static stone `Title bevel` gradient; rarity strip bottom edge 84 x 1 at 6, 104 plus static
+    `Rarity bevel` gradient; art depth static gradient `clothOf(g)` to `INK`.
+  - **Rarity shine and card-game feel:** right-side rank badge (`C`, `B`, `A`, `S`, `SS`) 14 x 14
+    at 72, 91 in rank colour; short static `Rarity sheen` 20 x 1 at 70, 104 at 0.55 transparency;
+    round dark `Token plate` medallion 14 x 14 at 78, 38 behind the 10 x 10 shape token; all
+    static, no tween, no gold / purple frame / rainbow / halo / glow, one 8 px frame shape.
+  - **Small-screen readability:** measured `statText` keeps `LV n - BOND p%` only when it fits
+    `STAT.w`, otherwise uses compact `LV n - p%` (fits 100% bond in 76 px); brighter neutral inks
+    `PAPER #FCF8EE` (14.44:1 on title bar) and `LINE_INK #E0D9CE` (13.20:1 on text box); dark
+    name text stroke at 0.6 transparency; `CardArt.columns(width, gap)` sanitises NaN / infinite /
+    negative gap to 6 px and rejects infinite width.
+  - **Tap page:** bond bar (`Bond track` 0.82 x 0.022 at 0.09, 0.86, `Bond fill` clamped raw bond
+    in rank colour) plus `Bond line` `LV n - BOND p%` at 0.09, 0.888; heritage moved to y 0.94
+    h 0.05; 1 px rank-colour `Ability pill edge`; `Page title highlight` at 0.06, 0.04 size
+    0.88 x 0.005; 1 px `FRAME_RIM` `Page stat strip edge`. One `TextScaled = true` remains in the
+    page `text()` helper.
+- **Checks:** all 20 pass 2 round tests + all 20 pass 1 round tests + `test_card_plate`,
+  `test_card_pictures`, `test_card_look_redesign`, `test_ui_contract`,
+  `test_card_ui_rules_captures` -> `Ran 136 tests ... OK (skipped=31)`. BETA and map copies of
+  `CardArt.luau` are byte-identical. `proof_ledger.py --check` clean; mirror and source/content
+  digest synced with `maintain.py --ack-source --write --tests 3966` after merge of current
+  `origin/main`; merged test count is 3966 by `unittest` discovery loader (after NPC pass 2
+  rounds 03-05 and world pass 2 rounds 02-03). The full discovery run did not finish inside the
+  cloud VM 300 s command limit; focused card suite 136 OK (skipped=31) and
+  `maintain.py --check --tests 3966` are the gate evidence for this close-out.
+- **Lock / rules:** `SAVE-LOCK.md` never edited. Boofy's 13 read-only files untouched
+  (`HudLayout` stays 72 x 130). Other lanes' files and tests untouched. No save, no publish.
+  R6/C0 only, never `Right Shoulder.Transform`, no R15. All 20 rounds `TEST ONLY`, **0 Studio
+  Play frames**, 0 rounds marked done.
+
+### Owed Studio Play checklist (TahaLaptop, after pass 2; TEST ONLY until then)
+
+1. Open the place in Studio Play on TahaLaptop (R6/C0 only) and check zero console errors.
+2. Collection at 320 / 360 / 480 / 568 widths: 96 x 140 cards, 2 / 3 / 4 / 5 centred columns,
+   no overlap, text not cut; at 100% bond the stat row shows the compact `LV n - p%` form whole.
+3. Card face polish: title top highlight + stone bevel, text-box divider between ability and stat,
+   frame foot line, art inset hairline, art depth and floor line, token medallion plate, rarity
+   rank badge C / B / A / S / SS, short sheen + strip bottom edge, name stroke; static only.
+4. Tap page polish: bond bar and `LV n - BOND p%` line, ability pill border, page title highlight,
+   stat strip border, heritage at y 0.94 with no overlap; sentence still readable at phone size.
+5. All five rarities: rank colours, token shapes, word and badge; contrast passes on phone.
+6. Party edge, companion billboard 3.0 x 4.375 with B toggle, reveal 150 -> 264 on card aspect
+   with 3 s / Space / tap close; long / odd names, bad art id fallback, NOT MET veil.
+7. Take Play frames and record them before any round is marked done. No save, no publish.

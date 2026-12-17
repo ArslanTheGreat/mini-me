@@ -67,9 +67,6 @@ local BASE_CF = { tag = "base_cf" }
 
 local function vec(x, y, z)
   local v = { X = x or 0, Y = y or 0, Z = z or 0 }
-  function v.Unit()
-    return v
-  end
   setmetatable(v, {
     __add = function(a, b) return vec(a.X + b.X, a.Y + b.Y, a.Z + b.Z) end,
     __sub = function(a, b) return vec(a.X - b.X, a.Y - b.Y, a.Z - b.Z) end,
@@ -77,8 +74,14 @@ local function vec(x, y, z)
       if type(b) == "number" then return vec(a.X * b, a.Y * b, a.Z * b) end
       return vec(a.X * b.X, a.Y * b.Y, a.Z * b.Z)
     end,
+    __call = function(self) return self end,
     __index = function(t, k)
       if k == "Magnitude" then return math.sqrt(t.X * t.X + t.Y * t.Y + t.Z * t.Z) end
+      if k == "Unit" then
+        local m = math.sqrt(t.X * t.X + t.Y * t.Y + t.Z * t.Z)
+        if m < 0.0001 then return vec(0, 0, -1) end
+        return vec(t.X / m, t.Y / m, t.Z / m)
+      end
       return nil
     end,
   })

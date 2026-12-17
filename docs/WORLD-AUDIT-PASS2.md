@@ -28,4 +28,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round2.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - Gemkin panel height rejects non-finite viewport height
+
+- **Fault / gap:** `client/GemkinPanel.luau` `fitPanel` computed `panel.Size` from raw `camera.ViewportSize.Y`; a NaN or infinite viewport height produced an invalid panel height instead of the 720 px fallback.
+- **Fix:** Added a shared `finiteNumber(value, fallback)` helper and changed `fitPanel` to use `finiteNumber(camera and camera.ViewportSize.Y, 720)` before clamping the panel height to `PANEL_H` and 220 px. Applied identically to BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass2_round3.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
