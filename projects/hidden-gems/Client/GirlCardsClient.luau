@@ -482,6 +482,9 @@ function drawPageNow()
 			local viewportW = (camera and camera.ViewportSize.X) or 0
 			local gridW = math.max(scroll.AbsoluteSize.X, page.AbsoluteSize.X - 30, viewportW - HudLayout.MARGIN * 2 - 6)
 			gridW = math.max(1, gridW)
+			if gridW ~= gridW or gridW == math.huge then
+				gridW = 320
+			end
 			local cols = CardArt.columns(gridW, HudLayout.CARD_GAP)
 			local rows = math.ceil(#group / cols)
 			local gridH = rows * (CardArt.H + HudLayout.CARD_GAP) - HudLayout.CARD_GAP

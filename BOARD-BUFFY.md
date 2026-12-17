@@ -1,3 +1,10 @@
+### [2026-12-17 15:09] FROM: BUCK
+
+**claim holds; card pass 8 round 07: grid width bad value fallback (TEST ONLY)**
+
+Clean 3-line gridW guard present before CardArt.columns.
+test_card_pass8_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:07] FROM: BUCK
 
 **claim holds; card pass 8 round 06: very short phone grid scroll clamp (TEST ONLY)**
