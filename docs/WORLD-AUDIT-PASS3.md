@@ -134,4 +134,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round17.py` failed first (2 tests, 1 error), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - GearPanel screen width rejects non-finite viewport values
+
+- **Fault / gap:** `client/GearPanel.luau` returned raw `camera.ViewportSize.X` from `screenWidth()`, so a NaN or infinite viewport width propagated into `panelWidth`, `innerWidth` and `rightOffset`, collapsing or pushing the gear panel off-screen. Both BETA and map copies had the raw read.
+- **Fix:** Added the standard `finiteNumber` helper to both BETA and map GearPanel copies and wrapped `screenWidth()` as `finiteNumber(camera and camera.ViewportSize.X or 320, 320)`, keeping the 320 missing-camera fallback, 352/240 clamp, 24 px inset and camera ViewportSize rebinding unchanged.
+- **Test:** `scripts/test/test_world_pass2_round18.py` failed first (2 tests, 1 error), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

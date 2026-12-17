@@ -53,10 +53,17 @@ local function text(parent, value, size, color, font)
 	return l
 end
 
+local function finiteNumber(value, fallback: number): number
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+		return fallback
+	end
+	return value
+end
+
 local function screenWidth(): number
 	local camera = workspace.CurrentCamera
 	-- A missing camera early in load must not assume a 1280 screen: a 320 phone then gets a 296 px panel.
-	return camera and camera.ViewportSize.X or 320
+	return finiteNumber(camera and camera.ViewportSize.X or 320, 320)
 end
 local function panelWidth(): number
 	return math.min(352, math.max(240, screenWidth() - 24))

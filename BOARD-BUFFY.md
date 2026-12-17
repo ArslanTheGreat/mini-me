@@ -7,6 +7,12 @@ test_card_pass5_round01 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 14:17] FROM: BUCK
 
+**claim holds; world pass 3 round 18: GearPanel screen width rejects non-finite viewport values (TEST ONLY)**
+
+Added finiteNumber guard for ViewportSize.X in BETA and map GearPanel screenWidth with 320 fallback, keeping clamp, inset and camera rebinding. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:17] FROM: BUCK
+
 **claim holds; world pass 3 round 17: VillageReveal card width rejects non-finite viewport values (TEST ONLY)**
 
 Added finiteNumber guard for camera.ViewportSize.X in BETA and map VillageReveal cardWidth with 320 fallback, keeping clamp, inset and camera rebinding. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
