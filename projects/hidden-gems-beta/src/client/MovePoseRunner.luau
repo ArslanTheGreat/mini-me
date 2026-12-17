@@ -593,11 +593,11 @@ function MovePoseRunner.stepLiftTarget(runner, moveX, moveZ, speed)
 	end
 	local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
 	local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
-	local len = math.sqrt(x * x + z * z)
-	if len < 0.0001 then
-		return 0
-	end
-	local unit = Vector3.new(x / len, 0, z / len)
+			local scale = math.max(math.abs(x), math.abs(z))
+		if scale < 0.0001 then return 0 end
+		local nx, nz = x / scale, z / scale
+		local m = math.sqrt(nx * nx + nz * nz); if m < 0.0001 then return 0 end; local len = scale * m
+		local unit = Vector3.new(nx / m, 0, nz / m)
 	local lift = MovePose.STEP_LIFT
 	local reach = math.min(lift.ahead, lift.reach)
 	local params = RaycastParams.new()
@@ -634,8 +634,8 @@ function MovePoseRunner.publishFeel(runner, moveX, moveZ)
 	local camera = workspace.CurrentCamera
 	local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
 	local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
-	local len = math.sqrt(x * x + z * z)
-	if len > 0.0001 then
+			local scale = math.max(math.abs(x), math.abs(z)); local nx, nz = (if scale > 0 then x / scale else 0), (if scale > 0 then z / scale else 0); local m = math.sqrt(nx * nx + nz * nz)
+		if m > 0.0001 then
 		local flat
 		if camera then
 			local look = camera.CFrame.LookVector
@@ -651,7 +651,7 @@ function MovePoseRunner.publishFeel(runner, moveX, moveZ)
 		end
 		flat = flat.Unit
 		local left = Vector3.new(0, 1, 0):Cross(flat)
-		side = (x / len) * left.X + (z / len) * left.Z
+					side = (nx / m) * left.X + (nz / m) * left.Z
 	end
 	character:SetAttribute("HG_PoseSide", MovePose.roundProof(side, 100))
 end

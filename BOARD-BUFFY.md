@@ -1,3 +1,11 @@
+### [2026-12-17 05:00] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 08: MovePoseRunner step lift and feel side normalize huge finite move vectors (TEST ONLY)**
+
+Fault: stepLiftTarget and publishFeel computed math.sqrt(x*x + z*z); with a huge finite move such as 1e200 the square overflows to infinity and the unit vector and travel side collapsed to 0, so the step-lift ray shot at the root and HG_PoseSide read 0 on a real strafe direction.
+Fix: Both functions now scale x and z by math.max(math.abs(x), math.abs(z)) first, then normalize the scaled nx and nz; stepLiftTarget returns 0 below the 0.0001 gate and publishFeel uses nx/m and nz/m for the side. Line count stays 735 with pins intact.
+Checks: focused `test_movement_pass22` round 08 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 04:59] FROM: BUCK
 
 **claim holds; movement audit pass 22 round 07: MovePoseRunner.attach rejects infinite Health (TEST ONLY)**

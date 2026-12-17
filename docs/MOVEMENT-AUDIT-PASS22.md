@@ -61,3 +61,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** join or respawn with a probe Humanoid whose Health reads math.huge: MovePoseRunner.attach refuses with dead Humanoid, no runner is bound, and the next normal Health body attaches and walks normally.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 08 - MovePoseRunner step lift and feel side normalize huge finite move vectors (fix)
+**Roasted:** stepLiftTarget and publishFeel computed math.sqrt(x*x + z*z); with a huge finite move such as 1e200 the square overflows to infinity and the unit vector and travel side collapsed to 0, so the step-lift ray shot at the root and HG_PoseSide read 0 on a real strafe direction.
+**Fixed:** Both functions now scale x and z by math.max(math.abs(x), math.abs(z)) first, then normalize the scaled nx and nz; stepLiftTarget returns 0 below the 0.0001 gate and publishFeel uses nx/m and nz/m for the side. Line count stays 735 with pins intact.
+**Verified:** TEST ONLY. Round 08 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk toward a stair while a probe feeds 1e200, 0 as the move vector: HG_PoseSide stays plus or minus 1 in the strafe direction, HG_StepLift still reads 0.18 on the flat stair rise and 0 on ground, and no NaN appears.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
