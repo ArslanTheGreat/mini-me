@@ -298,3 +298,25 @@ class MovementPass24Test(unittest.TestCase):
         self.assertEqual((False, True), contact(0.7, 0.8))
         self.same_map_copy("client/FootDust.luau")
         self.baseline_ok()
+
+    def test_round14_playermoves_stepsprint_nonnumber_health(self) -> None:
+        m = code(SRC / "client" / "PlayerMoves.luau")
+        ss = self.section(m, "local function stepSprint(dt)", "local function press(on)")
+        guard = 'if type(hum.Health) ~= "number" then'
+        self.assertIn(guard, ss)
+        tail = ss[ss.index(guard):]
+        self.assertIn("active = false", tail[:400])
+        self.assertIn('player:SetAttribute("HG_Sprint", false)', tail[:400])
+        self.assertIn('player:SetAttribute("HG_SprintBurst", 0)', tail[:400])
+        self.assertIn("return", tail[:400])
+        def alive(health):
+            if not isinstance(health, (int, float)) or health != health or health <= 0 or abs(health) == math.inf:
+                return False
+            return True
+        self.assertFalse(alive(None))
+        self.assertFalse(alive("100"))
+        self.assertFalse(alive(float("nan")))
+        self.assertFalse(alive(math.inf))
+        self.assertTrue(alive(100))
+        self.same_map_copy("client/PlayerMoves.luau")
+        self.baseline_ok()

@@ -97,3 +97,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk and sprint; right and left footsteps still fire at phase 0.25 and 0.75. A probe NaN or inf step phase skips that frame's contacts with no error.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 14 - PlayerMoves stepSprint rejects non-number Health before sprint (fix)
+**Roasted:** stepSprint's first guard only rejected a numeric Health that was not above zero. A nil or string Health passed it, so sprint state, speed writes and stamina calls stayed active on a body with no valid Health.
+**Fixed:** stepSprint now has a non-number Health guard right after the first guard. It clears active, burstLeft, lastSprint, lastBurst, HG_Sprint and HG_SprintBurst and returns before Parkour, sprint, stamina or speed work.
+**Verified:** TEST ONLY. Round 14 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** force Humanoid.Health to nil or a string via probe while sprinting; HG_Sprint and HG_SprintBurst clear, WalkSpeed stops being driven and no error is thrown.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

@@ -1,5 +1,11 @@
 ### [2026-12-17 16:26] FROM: BUCK
 
+**claim holds; movement audit pass 24 round 14: PlayerMoves stepSprint rejects non-number Health before sprint (TEST ONLY)**
+
+PlayerMoves stepSprint now rejects non-number Health after the first guard, clearing HG_Sprint and HG_SprintBurst and returning before speed or stamina work. Focused test test_movement_pass24 round 14 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:26] FROM: BUCK
+
 **claim holds; movement audit pass 24 round 13: FootDust contactFrames rejects non-finite gait phases (TEST ONLY)**
 
 FootDust contactFrames now returns false, false for a non-number, NaN or infinite prev or curr gait phase before contact checks. Focused test test_movement_pass24 round 13 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.

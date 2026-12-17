@@ -526,6 +526,15 @@ local function stepSprint(dt)
 		player:SetAttribute("HG_SprintBurst", 0)
 		return
 	end
+	if type(hum.Health) ~= "number" then
+		active = false
+		burstLeft = 0
+		lastSprint = false
+		lastBurst = 0
+		player:SetAttribute("HG_Sprint", false)
+		player:SetAttribute("HG_SprintBurst", 0)
+		return
+	end
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local allowed = sprintAllowed(hum)
