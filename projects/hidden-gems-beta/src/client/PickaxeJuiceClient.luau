@@ -454,6 +454,7 @@ local function slash(at: Vector3, colour: Color3)
 	hotMix = math.clamp(hotMix + (core - 0.45), 0, 0.95)
 	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)
 	hotMix = math.clamp(hotMix + streak, 0, 0.95)
+	hotMix = math.clamp(hotMix * Juice.hitStreakHot(state.hitHeat), 0, 0.95)
 	state.nextSlash = state.nextSlash % #made.slash + 1
 	local slot = made.slash[state.nextSlash]
 	slot.token += 1
