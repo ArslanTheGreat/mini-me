@@ -738,6 +738,9 @@ function DeepWell.start()
 				return store:GetAsync(keyOf(player))
 			end)
 		end
+		if player.Parent ~= Players then
+			return
+		end
 		-- Pass 4 round 8: a failed load keeps the session in memory but never writes blank data over
 		-- the stored collection and pity; saveProfile skips unsafe players for the whole session.
 		if not ok or (data ~= nil and type(data) ~= "table") then

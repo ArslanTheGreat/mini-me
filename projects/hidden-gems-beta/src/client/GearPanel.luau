@@ -334,6 +334,12 @@ local function applyState(s)
 			else
 				row.stat.Text = string.format("%d carried", data.carried or 0)
 			end
+		else
+			row.part.Text = "SOCKET"
+			row.grade.Text = "--"
+			row.chip.BackgroundColor3 = Color3.fromRGB(70, 68, 80)
+			row.item.Text = "empty"
+			row.stat.Text = ""
 		end
 	end
 	status.Text = string.format("%s  |  health %d  |  charge %d  |  tool +%d a hit", girl.name, girl.health, girl.charge,

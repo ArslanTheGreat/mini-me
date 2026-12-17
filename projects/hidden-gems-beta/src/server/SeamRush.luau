@@ -500,7 +500,13 @@ function SeamRush.report(): string
 end
 
 -- ---------------------------------------------------------------- the loops
+local started = false
+
 function SeamRush.start(cavern)
+	if started then
+		return
+	end
+	started = true
 	if cavern and cavern.TIERS then
 		cavernTiers = cavern.TIERS
 	end

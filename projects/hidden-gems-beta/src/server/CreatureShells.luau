@@ -145,7 +145,13 @@ local function build(model, size)
 	return moved
 end
 
+local started = false
+
 function Shells.start()
+	if started then
+		return
+	end
+	started = true
 	heads = {}
 	local _wanted = WANTED
 	local lines = {}

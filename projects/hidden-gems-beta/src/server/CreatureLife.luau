@@ -465,7 +465,6 @@ local function step(entry, dt, now)
 		local toward = (player.HumanoidRootPart.Position - here)
 		if toward.Magnitude > 0.1 then
 			local hop = CFrame.lookAt(here + Vector3.new(0, kind.lift + 0.35, 0), here + toward.Unit * 4)
-			local drop = CFrame.lookAt(here + Vector3.new(0, kind.lift, 0), here + toward.Unit * 4)
 			if entry.root and entry.root.Parent then
 				entry.root.CFrame = hop
 			else
@@ -473,10 +472,12 @@ local function step(entry, dt, now)
 			end
 			task.delay(0.25, function()
 				if model.Parent then
+					local at = model:GetPivot().Position
+					local landed = CFrame.lookAt(at + Vector3.new(0, kind.lift, 0), at + toward.Unit * 4)
 					if entry.root and entry.root.Parent then
-						entry.root.CFrame = drop
+						entry.root.CFrame = landed
 					else
-						model:PivotTo(drop)
+						model:PivotTo(landed)
 					end
 				end
 			end)
@@ -531,7 +532,13 @@ local function capsStep(now)
 	end
 end
 
+local started = false
+
 function CreatureLife.start()
+	if started then
+		return
+	end
+	started = true
 	collect()
 	collectCaps()
 	local accumulator = 0

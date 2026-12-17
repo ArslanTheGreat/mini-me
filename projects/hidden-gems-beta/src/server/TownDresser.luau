@@ -236,7 +236,13 @@ local function startFacing()
 	end)
 end
 
+local started = false
+
 function Dresser.start()
+	if started then
+		return
+	end
+	started = true
 	local folder = workspace:FindFirstChild("TownFolk")
 	if not folder then
 		print("[Folk] no TownFolk folder, nothing dressed")

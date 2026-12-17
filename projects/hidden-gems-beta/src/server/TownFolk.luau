@@ -290,6 +290,7 @@ function TownFolk.start()
 	local built = 0
 
 	for _, cfg in ipairs(FOLK) do
+		local x, z = cfg.x, cfg.z
 		if cfg.loop then
 			local path = {}
 			for _, wp in ipairs(cfg.loop) do
@@ -298,7 +299,7 @@ function TownFolk.start()
 			end
 			print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(path, " -> ")))
 		else
-			cfg.x, cfg.z = findSpot(cfg.x, cfg.z)
+			x, z = findSpot(cfg.x, cfg.z)
 		end
 
 		local model = People.build(cfg)
@@ -306,8 +307,8 @@ function TownFolk.start()
 			continue
 		end
 		model.Parent = holder
-		local floorY = floorAt(cfg.x, cfg.z, 20) or 0
-		local spot = Vector3.new(cfg.x, floorY + 3.0, cfg.z)
+		local floorY = floorAt(x, z, 20) or 0
+		local spot = Vector3.new(x, floorY + 3.0, z)
 		local look = CFrame.lookAt(spot, Vector3.new(cfg.face.X, floorY + 3.0, cfg.face.Z))
 
 		if cfg.role == "sit" then
@@ -324,7 +325,7 @@ function TownFolk.start()
 		end
 
 		local doorName, doorDist = nearestDoorway(spot)
-		local clear = clearAt(cfg.x, floorY, cfg.z)
+		local clear = clearAt(x, floorY, z)
 		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R15", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
 		built += 1
 	end

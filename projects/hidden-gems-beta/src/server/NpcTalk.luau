@@ -92,6 +92,7 @@ function NpcTalk.start()
 		if not isPerson(model) or model:GetAttribute("HG_TalkDressed") then
 			return false
 		end
+		model:SetAttribute("HG_TalkDressed", true)
 		local prompt = model:FindFirstChild("HG_TalkPrompt")
 		if not prompt then
 			prompt = Instance.new("ProximityPrompt")
@@ -123,6 +124,7 @@ function NpcTalk.start()
 					remote:FireClient(player, model.Name, {})
 					model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
 					closed += 1
+					workspace:SetAttribute("HG_TalkClosed", closed)
 					return
 				end
 				last[player] = { who = model.Name, at = now }
@@ -131,7 +133,6 @@ function NpcTalk.start()
 				remote:FireClient(player, model.Name, lines)
 			end
 		end)
-		model:SetAttribute("HG_TalkDressed", true)
 		dressed += 1
 		return true
 	end

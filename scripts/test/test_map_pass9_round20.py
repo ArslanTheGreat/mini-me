@@ -50,7 +50,7 @@ class MapPass9Round20(unittest.TestCase):
         block = self.raw[self.raw.index("local function panelOpen(): boolean"):self.raw.index("local function watch()")]
         self.assertIn("if fieldBagOpen() then", block)
         self.assertIn("for _, name in ipairs(panels) do", block)
-        self.assertIn('if gui and gui:IsA("ScreenGui") then', block)
+        self.assertIn('if gui and gui:IsA("ScreenGui") and gui.Enabled == true then', block)
         self.assertIn("child.Visible and child.AbsoluteSize.Y > 200", block)
         self.assertLess(block.index("if fieldBagOpen() then"), block.index("for _, name in ipairs(panels) do"))
 

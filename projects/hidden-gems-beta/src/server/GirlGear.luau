@@ -612,7 +612,13 @@ function GirlGear.state(player: Player)
 end
 
 -- ---------------------------------------------------------------- start
+local started = false
+
 function GirlGear.start()
+	if started then
+		return
+	end
+	started = true
 	local remotes = ReplicatedStorage:FindFirstChild("GearRemotes")
 	if remotes then
 		remotes:Destroy()

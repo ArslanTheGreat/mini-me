@@ -391,6 +391,7 @@ end
 local function applyState(s)
 	if type(s) ~= "table" then return end
 	state = s
+	costLabel.Text = "COST 50 PER PULL"
 	local dust = s.dust or 0
 	shownDust = dust
 	dustLabel.Text = string.format("%d SHARDS", dust)

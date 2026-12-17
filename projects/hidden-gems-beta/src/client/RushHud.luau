@@ -144,6 +144,7 @@ local lastGuideOpen = false
 local function guideOpen(): boolean
 	local guide = playerGui:FindFirstChild("GuideHud")
 	if not guide then return false end
+	if guide.Enabled ~= true then return false end
 	if guide:GetAttribute("FieldGuide") == true then return true end
 	local field = guide:FindFirstChild("FieldGuide")
 	return field ~= nil and field.Visible == true

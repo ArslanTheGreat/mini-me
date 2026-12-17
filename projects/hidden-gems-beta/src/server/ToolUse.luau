@@ -85,6 +85,10 @@ local JOBS = {
 			print(string.format("[ToolUse] %s bandage: no Humanoid, nothing healed", player.Name))
 			return false
 		end
+		if hum.Health <= 0 then
+			print(string.format("[ToolUse] %s bandage: already down, nothing healed", player.Name))
+			return false
+		end
 		hum.Health = math.min(hum.MaxHealth, hum.Health + 25)
 		setFor(player, "Bandaged", 8)
 		print(string.format("[ToolUse] %s bandage heals 25, health now %.0f", player.Name, hum.Health))

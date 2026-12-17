@@ -378,7 +378,13 @@ function CuttingHouse.build(solidGroundY)
 	return holder
 end
 
+local started = false
+
 function CuttingHouse.start()
+	if started then
+		return
+	end
+	started = true
 	local y = 4
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude

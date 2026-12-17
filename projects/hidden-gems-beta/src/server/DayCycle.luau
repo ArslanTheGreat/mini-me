@@ -199,6 +199,8 @@ function DayCycle.setHour(hour, hold)
 	hourNow = h % 24
 	if hold ~= false then
 		workspace:SetAttribute(DayCycle.HOLD_ATTRIBUTE, hourNow)
+	else
+		workspace:SetAttribute(DayCycle.HOLD_ATTRIBUTE, nil)
 	end
 	DayCycle.apply(hourNow, true)
 	print(string.format("[Day] held at %.2f, brightness %.2f, dusk to night is still %d minutes", hourNow,

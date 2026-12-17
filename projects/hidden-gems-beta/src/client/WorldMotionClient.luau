@@ -153,7 +153,7 @@ local function collect()
 		elseif d:IsA("Model") and d:FindFirstChildOfClass("Humanoid") and not string.find(d.Name, "Person_") then
 			local root = d:FindFirstChild("HumanoidRootPart") or d:FindFirstChild("Head") or d.PrimaryPart
 			if root and root:IsA("BasePart") and root.Anchored then
-				table.insert(creatures, { part = root, base = root.CFrame, phase = math.random() * 6 })
+				table.insert(creatures, { part = root, model = d, offset = d:GetPivot():ToObjectSpace(root.CFrame), phase = math.random() * 6 })
 			end
 		end
 	end
@@ -269,7 +269,8 @@ local function tickCast(t)
 	end
 	for _, c in ipairs(creatures) do
 		if c.part.Parent then
-			c.part.CFrame = c.base * CFrame.new(0, math.sin(t * 1.4 + c.phase) * 0.12, 0)
+			local pivot = c.model:GetPivot()
+			c.part.CFrame = pivot * c.offset * CFrame.new(0, math.sin(t * 1.4 + c.phase) * 0.12, 0)
 				* CFrame.Angles(0, math.sin(t * 0.6 + c.phase) * 0.12, 0)
 		end
 	end

@@ -303,7 +303,7 @@ local function panelOpen(): boolean
 	end
 	for _, name in ipairs(panels) do
 		local gui = playerGui:FindFirstChild(name)
-		if gui and gui:IsA("ScreenGui") then
+		if gui and gui:IsA("ScreenGui") and gui.Enabled == true then
 			for _, child in ipairs(gui:GetDescendants()) do
 				if child:IsA("GuiObject") and child.Visible and child.AbsoluteSize.Y > 200 then
 					return true
