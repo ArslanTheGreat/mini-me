@@ -1,5 +1,12 @@
 ### [2026-12-17 03:32] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 02: Pickaxe.cooldown rejects a non-finite or non-positive tier gap (TEST ONLY)**
+
+Pickaxe.cooldown returned a tier record gap even when it was NaN, infinity or non-positive, so the click cooldown broke or blocked every swing.
+cooldown now checks the tier gap as a finite positive number and falls back to a finite positive HIT_INTERVAL, or 0.66 as the last resort. Focused pass 16 round 02 test passes; all 505 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:32] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 01: Pickaxe.tierFor rejects an infinite pick level instead of clamping it to a tier (TEST ONLY)**
 
 Pickaxe.tierFor let math.huge through the `n >= 1` check, so an infinite pick level became the highest tier instead of no tier.

@@ -327,7 +327,16 @@ function Pickaxe.cooldown(tier)
 		record = PickaxeTiers.forPick(tier)
 	end
 	record = record or PickaxeTiers.tiers[1]
-	return record.gap or PickaxeTiers.HIT_INTERVAL
+	-- Pass 16 round 2: a corrupt tier gap must fall back to a finite positive cooldown.
+	local gap = record and record.gap
+	if type(gap) ~= "number" or gap ~= gap or gap <= 0 or math.abs(gap) == math.huge then
+		local fallback = tonumber(PickaxeTiers.HIT_INTERVAL)
+		if not fallback or fallback ~= fallback or fallback <= 0 or math.abs(fallback) == math.huge then
+			return 0.66
+		end
+		return fallback
+	end
+	return gap
 end
 
 function Pickaxe.triangles(tier)
