@@ -1,0 +1,18 @@
+name: tmp-r10close
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/r10close.py'
+      - '.github/workflows/tmp-r10close.yml'
+permissions:
+  contents: write
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run close script
+        run: python .github/r10close.py
