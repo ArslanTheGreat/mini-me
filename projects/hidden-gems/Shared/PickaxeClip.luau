@@ -397,6 +397,12 @@ function PickaxeClip.patternStep(state, dt: number)
 		elapsed = 0
 	end
 	state.elapsed = elapsed
+	-- Pass 21 round 2: a corrupted idle clock must not error or lose the pause reset.
+	local idle = tonumber(state.idle)
+	if not idle or idle ~= idle or idle < 0 or math.abs(idle) == math.huge then
+		idle = 0
+	end
+	state.idle = idle
 	state.idle += step
 	if state.activeStage ~= 0 then
 		local fromStage = state.activeStage
