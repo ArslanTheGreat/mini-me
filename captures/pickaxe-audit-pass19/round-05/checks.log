@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 05
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round05.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round05  # before fix
+F
+======================================================================
+FAIL: test_pattern_step_sanitizes_resets_counter (scripts.test.test_pickaxe_pass19_round05.PickaxePass19Round05Test.test_pattern_step_sanitizes_resets_counter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round05.py", line 18, in test_pattern_step_sanitizes_resets_counter
+    self.assertNotIn(old, step)
+AssertionError: 'state.resets = (state.resets or 0) + 1' unexpectedly found in 'function PickaxeClip.patternStep(state, dt: number)\n\tif not state then\n\t\treturn "idle", 0, 0\n\tend\n\t\n\tlocal step = tonumber(dt)\n\tif not step or step ~= step or step < 0 then\n\t\tstep = 0\n\tend\n\t\n\tlocal activeStage = tonumber(state.activeStage)\n\tif not activeStage or not (activeStage >= 0) or activeStage == math.huge then\n\t\tactiveStage = 0\n\tend\n\tstate.activeStage = math.floor(activeStage)\n\tstate.idle += step\n\tif state.activeStage ~= 0 then\n\t\tlocal fromStage = state.activeStage\n\t\tlocal row = PickaxeClip.strike(fromStage)\n\t\tlocal totalTime = row.totalFrames / PickaxeClip.FPS\n\t\tstate.elapsed += step\n\t\tif state.elapsed >= totalTime - PATTERN_EPS then\n\t\t\tstate.activeStage = 0\n\t\t\tstate.elapsed = 0\n\t\t\tstate.loops = (state.loops or 0) + 1\n\t\t\tstate.lastAction = "end"\n\t\t\treturn "end", 0, fromStage\n\t\tend\n\t\treturn "run", fromStage, fromStage\n\tend\n\tif state.nextStage ~= 1 and state.idle >= PickaxeClip.PATTERN_RESET_SECONDS - PATTERN_EPS then\n\t\tstate.nextStage = 1\n\t\tstate.resets = (state.resets or 0) + 1\n\t\tstate.lastAction = "reset"\n\t\treturn "reset", 1, 0\n\tend\n\tstate.lastAction = "idle"\n\treturn "idle", 0, 0\nend\n\nreturn PickaxeClip'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round05  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 729 tests in 0.321s
+
+OK (skipped=223)
+
+COMMIT: 4a304c78 (round 5 fix, test, ledger and heading commit on main)

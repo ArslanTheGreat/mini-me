@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 03
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round03.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round03  # before fix
+F
+======================================================================
+FAIL: test_target_for_and_attach_require_a_tool (scripts.test.test_pickaxe_pass19_round03.PickaxePass19Round03Test.test_target_for_and_attach_require_a_tool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round03.py", line 20, in test_target_for_and_attach_require_a_tool
+    self.assertIn(t_guard, target)
+AssertionError: 'if not tool:IsA("Tool") then' not found in 'function PickaxeCarry.targetFor(tool, character): number\n\tif not tool or not character or not character.Parent then\n\t\treturn 0\n\tend\n\tif tool.Enabled == false then\n\t\treturn 0\n\tend\n\tif tool.Parent ~= character then\n\t\treturn 0\n\tend\n\tlocal handle = tool:FindFirstChild("Handle")\n\tif not handle or not handle:IsA("BasePart") then\n\t\treturn 0\n\tend\n\tif handle.Parent ~= tool then\n\t\treturn 0\n\tend\n\tlocal visT, visM = handle.Transparency, handle.LocalTransparencyModifier\n\tif type(visT) ~= "number" or visT ~= visT or type(visM) ~= "number" or visM ~= visM\n\t\tor math.abs(visT) == math.huge or math.abs(visM) == math.huge then\n\t\treturn 0\n\tend\n\tif visT >= 1 or visM >= 1 then\n\t\treturn 0\n\tend\n\tlocal hum = character:FindFirstChildOfClass("Humanoid")\n\tif not hum then\n\t\treturn 0\n\tend\n\tlocal health = hum.Health\n\tif type(health) ~= "number" or not (health > 0) or health == math.huge or health == -math.huge then\n\t\treturn 0\n\tend\n\tif character:FindFirstChild("Right Arm") == nil or character:FindFirstChild("Torso") == nil then\n\t\treturn 0\n\tend\n\tif hum.Sit == true or hum.PlatformStand == true then\n\t\treturn 0\n\tend\n\tif hum.SeatPart ~= nil then\n\t\treturn 0\n\tend\n\tif PickaxeCarry.isSwinging(character) then\n\t\treturn 0\n\tend\n\treturn 1\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round03  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 729 tests in 0.321s
+
+OK (skipped=223)
+
+COMMIT: 633818e8 (round 3 fix, test, ledger and heading commit on main)

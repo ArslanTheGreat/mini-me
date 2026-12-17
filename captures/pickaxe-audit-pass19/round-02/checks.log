@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 02
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round02.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round02  # before fix
+F
+======================================================================
+FAIL: test_carry_finds_hggrip_on_handle_or_right_arm (scripts.test.test_pickaxe_pass19_round02.PickaxePass19Round02Test.test_carry_finds_hggrip_on_handle_or_right_arm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round02.py", line 23, in test_carry_finds_hggrip_on_handle_or_right_arm
+    self.assertIn(r_lookup, resolve)
+AssertionError: 'local joint = handle:FindFirstChild("HGGrip") or arm:FindFirstChild("HGGrip")' not found in 'local function resolve(st)\n\tlocal tool = st.tool\n\tlocal handle = tool:FindFirstChild("Handle")\n\tif not handle or not handle:IsA("BasePart") then\n\t\treturn nil\n\tend\n\tif handle.Parent ~= tool then\n\t\treturn nil\n\tend\n\tlocal arm = st.character:FindFirstChild("Right Arm")\n\tlocal torso = st.character:FindFirstChild("Torso")\n\tif not arm or not torso then\n\t\treturn nil\n\tend\n\tif not arm:IsA("BasePart") or not torso:IsA("BasePart") then\n\t\treturn nil\n\tend\n\tlocal joint = handle:FindFirstChild("HGGrip")\n\tif not joint or not joint:IsA("Motor6D") then\n\t\treturn nil\n\tend\n\tif joint.Part1 ~= handle or joint.Part0 ~= arm then\n\t\treturn nil\n\tend\n\tst.handle = handle\n\tst.arm = arm\n\tst.torso = torso\n\tst.joint = joint\n\tlocal attr = joint:GetAttribute("GripC0")\n\tif finiteCFrame(attr) then\n\t\tst.restC0 = attr\n\telseif not finiteCFrame(st.restC0) then\n\t\tif not finiteCFrame(joint.C0) then\n\t\t\treturn nil\n\t\tend\n\t\tst.restC0 = joint.C0\n\tend\n\treturn joint\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round02  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 729 tests in 0.321s
+
+OK (skipped=223)
+
+COMMIT: 5969c7cf (round 2 fix, test, ledger and heading commit on main)
