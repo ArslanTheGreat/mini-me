@@ -1,5 +1,12 @@
 ### [2026-12-17 04:50] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 17: PhysicalMining.strike resets an infinite seam Pick requirement to 1 (TEST ONLY)**
+
+Fault: The seam Pick guard refused NaN and negative requirements but let positive infinity through, and math.floor(math.huge) kept the requirement infinite so the seam could never be cut. Fix: strike now falls back need to 1 when the seam Pick requirement is positive or negative infinity, before it floors need.
+Focused pass 17 round 17 test passes; all 540 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:50] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 16: PhysicalMining.strike resets an infinite seam MineStr to 0 (TEST ONLY)**
 
 Fault: The MineStr guard refused NaN and negative counts but let positive infinity through, so math.min(math.huge, needed) broke the seam on the first hit. Fix: strike now resets hits to 0 when the MineStr count is positive or negative infinity, before it floors hits and adds a point.
