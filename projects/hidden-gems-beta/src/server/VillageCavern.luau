@@ -56,10 +56,10 @@ Cavern.TIERS = {
 		kind = "tier1",
 		pick = 1,
 		regrow = 45,
-		seamColor = Color3.fromRGB(206, 212, 214),
+		seamColor = Color3.fromRGB(170, 182, 188),
 		glowRange = 20,
-		glowBrightness = 2.2,
-		fillBrightness = 1.00,
+		glowBrightness = 1.1,
+		fillBrightness = 0.70,
 		gradeBand = { 1, 2 },
 	},
 	{
@@ -81,10 +81,10 @@ Cavern.TIERS = {
 		seamColor = Color3.fromRGB(138, 206, 120),
 		glowRange = 22,
 		-- Pass 139: one lamp rule for the whole cluster. All sixteen dark seams take this one value; a lamp
-		-- higher than the vault's blew the wall out instead of showing the cut face. 2.6 at range 22 reads
+		-- higher than the vault's blew the wall out instead of showing the cut face. 1.5 at range 22 reads
 		-- the seam without turning the tunnel white.
-		glowBrightness = 2.6,
-		fillBrightness = 0.90, -- pass 139: was 0.50, and the tunnel floor did not read between the lamps
+		glowBrightness = 1.5,
+		fillBrightness = 0.65, -- pass 139: was 0.50, and the tunnel floor did not read between the lamps
 		gradeBand = { 2, 4 },
 	},
 	{
@@ -105,15 +105,15 @@ Cavern.TIERS = {
 		regrow = 60,
 		seamColor = Color3.fromRGB(176, 132, 242),
 		glowRange = 22,
-		glowBrightness = 2.6,
-		fillBrightness = 0.60,
+		glowBrightness = 1.5,
+		fillBrightness = 0.50,
 		gradeBand = { 3, 5 },
 	},
 }
 
 local WOOD = Color3.fromRGB(92, 64, 44)
 local PLANK = Color3.fromRGB(120, 92, 64)
-local STONE = Color3.fromRGB(196, 188, 170)
+local STONE = Color3.fromRGB(142, 136, 122)
 local IRON = Color3.fromRGB(120, 122, 126)
 local DARK = Color3.fromRGB(34, 34, 38)
 
@@ -124,6 +124,32 @@ local DARK = Color3.fromRGB(34, 34, 38)
 -- not collide with. Nothing is moved, deleted, re-coloured or resized; only their collision
 -- group changes, and they are the buried mass, not any surface a player walks on.
 local function clearBedrock(): number
+	local SURFACE_CLIFF_TOP = -12
+	local PROTECTED_CLIFF_PARENTS: { [string]: boolean } = {
+		HG_CliffFoundations = true,
+		HG_RimGeology = true,
+	}
+	local function buriedMass(d: BasePart): boolean
+		local name = string.lower(d.Name)
+		local isBedrock = string.find(name, "bedrock", 1, true) ~= nil
+		local isCliff = string.find(name, "cliff", 1, true) ~= nil
+		if not isBedrock and not isCliff then
+			return false
+		end
+		if isCliff then
+			if d.Position.Y >= SURFACE_CLIFF_TOP then
+				return false
+			end
+			local p: Instance? = d.Parent
+			while p do
+				if PROTECTED_CLIFF_PARENTS[p.Name] then
+					return false
+				end
+				p = p.Parent
+			end
+		end
+		return true
+	end
 	local PhysicsService = game:GetService("PhysicsService")
 	pcall(function()
 		PhysicsService:RegisterCollisionGroup("CavernSolid")
@@ -133,7 +159,7 @@ local function clearBedrock(): number
 	end)
 	local count = 0
 	for _, d in ipairs(workspace:GetDescendants()) do
-		if d:IsA("BasePart") and (d.Name:find("Bedrock") or d.Name:find("cliff")) then
+		if d:IsA("BasePart") and buriedMass(d) then
 			local c = d.Position
 			if math.abs(c.X - Cavern.ENTRY.X) < 420 and math.abs(c.Z - 1020) < 420 then
 				d.CollisionGroup = "CavernSolid"
@@ -166,24 +192,24 @@ local function applyPalette()
 		grade.Parent = Lighting
 		local cc = Instance.new("ColorCorrectionEffect")
 		cc.Name = "GemGrade"
-		cc.Saturation = 0.15
-		cc.Contrast = 0.2
-		cc.Brightness = -0.02
-		cc.TintColor = Color3.fromRGB(255, 242, 228)
+		cc.Saturation = 0.10
+		cc.Contrast = 0.12
+		cc.Brightness = -0.04
+		cc.TintColor = Color3.fromRGB(236, 224, 206)
 		cc.Parent = grade
 		local bloom = Instance.new("BloomEffect")
 		bloom.Name = "GemGrade"
-		bloom.Intensity = 0.32
-		bloom.Size = 22
-		bloom.Threshold = 1.35
+		bloom.Intensity = 0.16
+		bloom.Size = 18
+		bloom.Threshold = 1.75
 		bloom.Parent = grade
 		local atmo = Instance.new("Atmosphere")
 		atmo.Name = "GemGradeAir"
-		atmo.Density = 0.18
-		atmo.Haze = 0.45
-		atmo.Glare = 0.12
-		atmo.Color = Color3.fromRGB(212, 190, 170)
-		atmo.Decay = Color3.fromRGB(74, 60, 52)
+		atmo.Density = 0.24
+		atmo.Haze = 0.70
+		atmo.Glare = 0.06
+		atmo.Color = Color3.fromRGB(158, 140, 124)
+		atmo.Decay = Color3.fromRGB(62, 50, 44)
 		atmo.Parent = Lighting
 	end
 end
@@ -367,11 +393,11 @@ local function openMouth(): number
 end
 
 local function lantern(parent: Instance, cf: CFrame)
-	local bulb = part(parent, "Lantern", Vector3.new(0.8, 1.2, 0.8), cf, Color3.fromRGB(255, 190, 110), Enum.Material.Neon, { Transparency = 0.15 })
+	local bulb = part(parent, "Lantern", Vector3.new(0.8, 1.2, 0.8), cf, Color3.fromRGB(195, 146, 82), Enum.Material.Glass, { Transparency = 0.15, CanCollide = false, CanQuery = false, CanTouch = false })
 	local light = Instance.new("PointLight")
-	light.Range = 26
-	light.Brightness = 2.2
-	light.Color = Color3.fromRGB(255, 196, 132)
+	light.Range = 22
+	light.Brightness = 1.0
+	light.Color = Color3.fromRGB(195, 150, 100)
 	light.Shadows = false
 	light.Parent = bulb
 	part(parent, "Lantern cage", Vector3.new(1.2, 0.3, 1.2), cf * CFrame.new(0, 0.85, 0), IRON, Enum.Material.CorrodedMetal)
@@ -584,11 +610,11 @@ local function buildMouth(parent: Instance, ledgeY: number, floorY: number)
 
 	-- The mouth must read as a game object from the terrace 100 studs away: a warm crest over the
 	-- opening, two banner poles, and an outline that survives the dusk light.
-	local crest = part(mouth, "Crest", Vector3.new(8.6, 2.4, 0.6), CFrame.new(x, base + 13.4, z - 1.5), Color3.fromRGB(255, 206, 120), Enum.Material.Neon)
+	local crest = part(mouth, "Crest", Vector3.new(8.6, 2.4, 0.6), CFrame.new(x, base + 13.4, z - 1.5), Color3.fromRGB(185, 148, 84), Enum.Material.Glass)
 	local crestLight = Instance.new("PointLight")
-	crestLight.Range = 40
-	crestLight.Brightness = 1.8
-	crestLight.Color = Color3.fromRGB(255, 200, 130)
+	crestLight.Range = 28
+	crestLight.Brightness = 1.2
+	crestLight.Color = Color3.fromRGB(185, 148, 90)
 	crestLight.Shadows = false
 	crestLight.Parent = crest
 	for _, side in ipairs({ -1, 1 }) do
@@ -678,14 +704,14 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 
 	-- fill so the rock texture reads. Tier 1 is amber, tier 2 a cold blue-white and brighter.
 	local fill = Instance.new("PointLight")
-	fill.Range = math.max(w, length) + 14
+	fill.Range = math.min(28, math.max(w, length) + 14)
 	fill.Color = if tier.id == "timber"
-		then Color3.fromRGB(255, 186, 112)
-		elseif tier.id == "dark" then Color3.fromRGB(186, 212, 255)
-		else Color3.fromRGB(255, 214, 170)
+		then Color3.fromRGB(200, 146, 88)
+		elseif tier.id == "dark" then Color3.fromRGB(150, 170, 205)
+		else Color3.fromRGB(200, 168, 132)
 	fill.Brightness = tier.fillBrightness
 	fill.Shadows = false
-	fill.Parent = part(model, "Fill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(x, y + h - 2.2, zc), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
+	fill.Parent = part(model, "Fill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(x, y + h - 2.2, zc), Color3.fromRGB(120, 116, 110), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
 
 	if tier.id == "timber" then
 		local railX = w / 2 - 5
@@ -733,8 +759,8 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 			part(model, "Arena rim", Vector3.new(0.5, 0.66, 24), CFrame.new(x + edge * 12, y + 0.34, stageZ), Color3.fromRGB(150, 120, 220), Enum.Material.Neon, { Transparency = 0.35 })
 		end
 		local stageLight = Instance.new("PointLight")
-		stageLight.Range = 34
-		stageLight.Brightness = 1.0
+		stageLight.Range = 28
+		stageLight.Brightness = 0.35
 		stageLight.Color = Color3.fromRGB(190, 170, 255)
 		stageLight.Shadows = false
 		stageLight.Parent = model:FindFirstChild("Arena floor")
@@ -742,8 +768,8 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 			part(model, "Brazier", Vector3.new(1.6, 5, 1.6), CFrame.new(x + side * 14, y + 2.5, stageZ + 14), IRON, Enum.Material.CorrodedMetal)
 			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(255, 120, 60), Enum.Material.Neon)
 			local fire = Instance.new("PointLight")
-			fire.Range = 30
-			fire.Brightness = 1.2
+			fire.Range = 28
+			fire.Brightness = 0.9
 			fire.Color = Color3.fromRGB(255, 130, 70)
 			fire.Shadows = false
 			fire.Parent = bowl
@@ -958,8 +984,8 @@ function Cavern.start()
 	-- and a walk north stopped on it at z 872.77 (measured pass 132). Now 10.50..11.90, 7.50 of headroom.
 	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, mouthY + 8.2, Cavern.ENTRY.Z + 3.5), Color3.fromRGB(255, 200, 140), Enum.Material.Neon)
 	local ml = Instance.new("PointLight")
-	ml.Range = 34
-	ml.Brightness = 1.5
+	ml.Range = 28
+	ml.Brightness = 1.1
 	ml.Color = Color3.fromRGB(255, 198, 140)
 	ml.Shadows = false
 	ml.Parent = mouthLamp
@@ -1178,7 +1204,7 @@ function Cavern.start()
 					local function beam(name: string, x: number, y: number, z: number, colour: Color3)
 			local pillar = part(beacon, name, Vector3.new(4.2, 170, 4.2), CFrame.new(x, y + 80, z), colour, Enum.Material.SmoothPlastic, { Transparency = 0.62, CanCollide = false })
 			local glow = Instance.new("PointLight")
-			glow.Range = 44
+			glow.Range = 28
 			glow.Brightness = 0.5
 			glow.Color = colour
 			glow.Parent = pillar
@@ -1200,7 +1226,7 @@ function Cavern.start()
 			text.Text = (name:gsub("Beam ", "")):upper()
 			text.Parent = label
 			local capLight = Instance.new("PointLight")
-			capLight.Range = 90
+			capLight.Range = 28
 			capLight.Brightness = 0.6
 			capLight.Color = colour
 			capLight.Parent = cap
@@ -1505,8 +1531,8 @@ function Cavern.open_pocket(holder: Instance, tierId: string): boolean
 		local glow = child:FindFirstChild("Core")
 		local light = glow and glow:FindFirstChild("Glow")
 		if light and light:IsA("PointLight") then
-			light.Range = math.max(light.Range, 40)
-			light.Brightness = math.max(light.Brightness, 6)
+			light.Range = math.max(light.Range, 30)
+			light.Brightness = math.max(light.Brightness, 1.3)
 		end
 	end
 	return true

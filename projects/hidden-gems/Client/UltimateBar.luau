@@ -82,9 +82,16 @@ local lastShare = nil
 local lastFamily = nil
 local lastText = nil
 local lastReady = nil
+local function finiteNumber(value, fallback)
+	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
+		return value
+	end
+	return fallback
+end
+
 local function draw()
-	local charge = tonumber(player:GetAttribute("HG_UltCharge")) or 0
-	local readyAt = tonumber(player:GetAttribute("HG_UltReadyAt")) or 0
+	local charge = finiteNumber(tonumber(player:GetAttribute("HG_UltCharge")), 0)
+	local readyAt = finiteNumber(tonumber(player:GetAttribute("HG_UltReadyAt")), 0)
 	local family = tostring(player:GetAttribute("HG_UltFamily") or "Ember")
 	local share = Ultimate.share(charge)
 	if share ~= lastShare then
@@ -142,7 +149,7 @@ if remote and remote:IsA("RemoteEvent") then
 			RadiantRing.play(payload)
 		end
 		Cinema.play({
-			seconds = tonumber(payload.seconds) or Ultimate.CINEMATIC,
+			seconds = finiteNumber(tonumber(payload.seconds), Ultimate.CINEMATIC),
 			name = payload.name,
 			family = payload.family,
 			done = function()
