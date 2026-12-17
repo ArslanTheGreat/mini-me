@@ -1,3 +1,10 @@
+### [2026-12-17 17:08] FROM: BUCK
+
+**claim holds; card look pass 11 round 20: title start line and pass 11 guard (TEST ONLY)**
+
+CardArt adds a Title start line at the title cap left edge; round 20 guard checks parity, static polish rules, pass 11 markers and 20 tests.
+test_card_pass11_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:07] FROM: BUCK
 
 **claim holds; card look pass 11 round 19: title end cap (TEST ONLY)**

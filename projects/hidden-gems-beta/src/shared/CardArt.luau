@@ -738,6 +738,9 @@ function CardArt.draw(parent, g, opts)
 	local titleEnd = frame(root, "Title end", UDim2.fromOffset(89, 7), UDim2.fromOffset(1, 30), FRAME_INK)
 	titleEnd.BackgroundTransparency = 0.5
 	titleEnd.ZIndex = 2
+	local titleStart = frame(root, "Title start", UDim2.fromOffset(6, 7), UDim2.fromOffset(1, 30), FRAME_RIM)
+	titleStart.BackgroundTransparency = 0.6
+	titleStart.ZIndex = 2
 
 	-- 2. the art window: 60 x 56 at 6, 6. Her drawn head is always built, and a picture is laid over it, so a
 	-- picture that fails to load leaves her face instead of an empty window.
