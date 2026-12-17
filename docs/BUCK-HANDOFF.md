@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:47 Central (Thursday) (BUCK) - world audit pass 6 round 13 (TEST ONLY)
+
+- Added idempotent started guard to BETA Guidance.start.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:46 Central (Thursday) (BUCK) - world audit pass 6 round 12 (TEST ONLY)
 
 - Synced BETA Guidance seamBroke/creatureDown changed stash.

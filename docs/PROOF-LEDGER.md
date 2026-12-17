@@ -1564,4 +1564,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 6 | 9 | Fault: BETA Guidance pick line lacked price. Fix: match map price wording. | c098ea29 | TEST ONLY |
 | world pass 6 | 10 | Fault: BETA Guidance prompt distance 20. Fix: both prompts use 9. | ae064bcd | TEST ONLY |
 | world pass 6 | 11 | Fault: BETA boardPad/givers unsafe and partial. Fix: sync map boardPad and allHere/boardHost gating. | 0c1338af | TEST ONLY |
-| world pass 6 | 12 | Fault: BETA seamBroke/creatureDown did not stash daily changes. Fix: sync changed/stash from map. | pending | TEST ONLY |
+| world pass 6 | 12 | Fault: BETA seamBroke/creatureDown did not stash daily changes. Fix: sync changed/stash from map. | a7b41b0c | TEST ONLY |
+| world pass 6 | 13 | Fault: BETA Guidance.start lacked idempotent guard. Fix: add map started guard. | pending | TEST ONLY |

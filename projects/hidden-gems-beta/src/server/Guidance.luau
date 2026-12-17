@@ -1108,7 +1108,13 @@ function Guidance.report(player: Player?): string
 	return table.concat(bits, "\n")
 end
 
+local started = false
+
 function Guidance.start()
+	if started then
+		return
+	end
+	started = true
 	Players.PlayerAdded:Connect(function(player)
 		record(player)
 		publish(player)

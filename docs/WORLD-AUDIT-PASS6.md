@@ -93,4 +93,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round12.py` failed first (Focused test failed on missing changed/stash), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - Guidance.start not idempotent
+
+- **Fault / gap:** BETA Guidance.start could connect duplicate loops and prompts on a second call; map uses a started guard.
+- **Fix:** Add the map started guard to Guidance.start in BETA.
+- **Test:** `scripts/test/test_world_pass6_round13.py` failed first (Focused test failed on missing start guard), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

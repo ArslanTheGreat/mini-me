@@ -1,3 +1,9 @@
+### [2026-12-17 15:47] FROM: BUCK
+
+**claim holds; world pass 6 round 13: Guidance start guard fixed (TEST ONLY)**
+
+BETA Guidance.start has idempotent started guard; test_world_pass6_round13 green; TEST ONLY, 0 Play frames.
+
 ### [2026-12-17 15:46] FROM: BUCK
 
 **claim holds; world pass 6 round 12: Guidance seam/creature stash fixed (TEST ONLY)**
