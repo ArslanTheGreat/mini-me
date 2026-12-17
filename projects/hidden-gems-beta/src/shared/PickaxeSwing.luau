@@ -609,6 +609,10 @@ function PickaxeSwing.faceAim(character, aim): boolean
 	if hum and type(hum.Health) == "number" and not (hum.Health > 0) then
 		return false
 	end
+	-- Pass 14 round 9: an infinite Health is not a living body to turn.
+	if hum and type(hum.Health) == "number" and (hum.Health == math.huge or hum.Health == -math.huge) then
+		return false
+	end
 	if hum and (hum.Sit == true or hum.PlatformStand == true) then
 		return false
 	end

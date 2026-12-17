@@ -1,5 +1,12 @@
 ### [2026-12-17 02:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 09: PickaxeSwing.faceAim refuses infinite Health (TEST ONLY)**
+
+faceAim accepted a positive infinite Health as living, so a click could turn a body with corrupted Health.
+faceAim now returns false for an infinite Health after the dead/NaN guard and before the seated check. Focused pass 14 round 09 test passes; all 472 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 08: PickaxeSwing.playR6 refuses infinite Health (TEST ONLY)**
 
 playR6 accepted a positive infinite Health as a living body, so a corrupted Health value could start a swing.
