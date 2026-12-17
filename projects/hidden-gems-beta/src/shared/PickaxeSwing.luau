@@ -412,6 +412,12 @@ RunService.PreSimulation:Connect(function(dt)
 			active[character] = nil
 			continue
 		end
+		-- Pass 9 round 5: NaN health mid-swing is not a living body; release at once.
+		if hum and type(hum.Health) == "number" and not (hum.Health > 0) then
+			PickaxeSwing.release(character)
+			active[character] = nil
+			continue
+		end
 		-- Pass 8 round 5: a NaN or negative dt must not poison the swing clock.
 		local step = tonumber(dt)
 		if not step or step ~= step or step < 0 then
