@@ -192,6 +192,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 8 round 06** - MineLifeClient swing input refuses dead/NaN health and seated or ragdolled bodies. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round06.py`. Proof: `captures/pickaxe-audit-pass8/round-06/`.
+
 - **Pass 8 round 05** - PickaxeSwing PreSimulation sanitizes a NaN or negative dt. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round05.py`. Proof: `captures/pickaxe-audit-pass8/round-05/`.
 
 - **Pass 8 round 04** - PickaxeClip.patternTap sanitizes a corrupted nextStage. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round04.py`. Proof: `captures/pickaxe-audit-pass8/round-04/`.

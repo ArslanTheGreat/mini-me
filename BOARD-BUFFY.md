@@ -1205,6 +1205,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 8 round 6: MineLifeClient swing input refuses dead/NaN health and seated or ragdolled bodies — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-06/`; test `scripts/test/test_pickaxe_pass8_round06.py`.
 - Pass 8 round 5: PickaxeSwing PreSimulation sanitizes a NaN or negative dt — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-05/`; test `scripts/test/test_pickaxe_pass8_round05.py`.
 - Pass 8 round 4: PickaxeClip.patternTap sanitizes a corrupted nextStage — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-04/`; test `scripts/test/test_pickaxe_pass8_round04.py`.
 - Pass 8 round 3: PickaxeClip.strike and nextStage reject a NaN stage — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-03/`; test `scripts/test/test_pickaxe_pass8_round03.py`.

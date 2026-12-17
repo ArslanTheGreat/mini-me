@@ -376,7 +376,8 @@ local startPatternLoop, stopPatternLoop
 local function startStrike(stage: number)
 	local ch = player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
-	if not hum or hum.Health <= 0 then
+	-- Pass 8 round 6: a dead/NaN health body or a seated/ragdolled body must not start a swing.
+	if not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
 		publishPattern(0, "idle", false)
@@ -438,7 +439,11 @@ end
 local function swing()
 	local ch = player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
-	if not hum or hum.Health <= 0 then
+	-- Pass 8 round 6: dead/NaN health and seated/ragdolled input must do nothing before the pattern advances.
+	if not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) then
+		return
+	end
+	if hum.Sit == true or hum.PlatformStand == true then
 		return
 	end
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
