@@ -68,7 +68,7 @@ function ZoneLight.start(DayCycle)
 		for _, player in ipairs(Players:GetPlayers()) do
 			local ch = player.Character
 			local root = ch and ch:FindFirstChild("HumanoidRootPart")
-			local area = root and zoneOf((root :: BasePart).Position) or nil
+			local area = root and root:IsA("BasePart") and zoneOf(root.Position) or nil
 			if player:GetAttribute(ZoneLight.AREA_ATTRIBUTE) ~= area then
 				player:SetAttribute(ZoneLight.AREA_ATTRIBUTE, area)
 			end

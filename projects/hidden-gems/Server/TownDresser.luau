@@ -73,6 +73,7 @@ local function buildProp(model, kind, accent, dark)
 	end
 	local offset = CFrame.new(0, -0.6, -0.3)
 	local part, weld
+	local extra = nil
 	if kind == "ledger" then
 		part, weld = weldPart(hand, "Ledger", Vector3.new(0.9, 0.12, 0.65), offset * CFrame.new(0, 0, -0.4), dark, Enum.Material.Fabric)
 	elseif kind == "basket" then
@@ -89,19 +90,26 @@ local function buildProp(model, kind, accent, dark)
 		light.Parent = part
 	elseif kind == "hammer" then
 		part, weld = weldPart(hand, "Hammer", Vector3.new(0.22, 1.5, 0.22), offset * CFrame.new(0, -0.3, -0.7), P.timberMid, Enum.Material.WoodPlanks)
-		weldPart(hand, "Hammer head", Vector3.new(0.8, 0.4, 0.4), offset * CFrame.new(0, -1.05, -0.7), P.rust, Enum.Material.CorrodedMetal)
+		local _, headWeld = weldPart(hand, "Hammer head", Vector3.new(0.8, 0.4, 0.4), offset * CFrame.new(0, -1.05, -0.7), P.rust, Enum.Material.CorrodedMetal)
+		extra = headWeld
 	elseif kind == "rope" then
 		part, weld = weldPart(hand, "Rope", Vector3.new(0.6, 0.6, 0.6), offset * CFrame.new(0, -0.3, -0.6), P.stoneWarm, Enum.Material.Fabric)
 	elseif kind == "keys" then
 		part, weld = weldPart(hand, "Key ring", Vector3.new(0.5, 0.5, 0.1), offset * CFrame.new(0, -0.4, -0.6), P.brass, Enum.Material.Metal)
 	elseif kind == "broom" then
 		part, weld = weldPart(hand, "Broom", Vector3.new(0.18, 2.2, 0.18), offset * CFrame.new(0, -0.5, -0.8), P.timberMid, Enum.Material.WoodPlanks)
-		weldPart(hand, "Broom head", Vector3.new(1.0, 0.5, 0.3), offset * CFrame.new(0, -1.55, -0.8), P.moss, Enum.Material.LeafyGrass)
+		local _, headWeld = weldPart(hand, "Broom head", Vector3.new(1.0, 0.5, 0.3), offset * CFrame.new(0, -1.55, -0.8), P.moss, Enum.Material.LeafyGrass)
+		extra = headWeld
 	elseif kind == "pot" then
 		part, weld = weldPart(hand, "Pot", Vector3.new(0.9, 0.8, 0.9), offset * CFrame.new(0, -0.3, -0.7), P.copper, Enum.Material.Metal)
 	end
 	if part and weld then
-		table.insert(props, { weld = weld, base = weld.C0, kind = kind, phase = math.random() * 6.28, accent = accent })
+		local phase = math.random() * 6.28
+		table.insert(props, { weld = weld, base = weld.C0, kind = kind, phase = phase, accent = accent })
+		-- Pass 20 round 10: every part of a two-part tool swings together, not only the shaft.
+		if extra then
+			table.insert(props, { weld = extra, base = extra.C0, kind = kind, phase = phase, accent = accent })
+		end
 	end
 	return part
 end

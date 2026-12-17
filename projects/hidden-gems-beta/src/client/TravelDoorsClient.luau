@@ -19,7 +19,15 @@ local PENDING = "The route is still opening. Trying again."
 
 local function screenWidth(): number
 	local camera = workspace.CurrentCamera
-	return camera and camera.ViewportSize.X or 320
+	if not camera then
+		return camera and camera.ViewportSize.X or 320
+	end
+	local screen = camera.ViewportSize.X
+	-- Pass 20 round 5: a NaN or infinite viewport must not make the panel NaN wide.
+	if type(screen) ~= "number" or screen ~= screen or screen == math.huge or screen == -math.huge then
+		return 320
+	end
+	return screen
 end
 
 local function panelWidth(): number

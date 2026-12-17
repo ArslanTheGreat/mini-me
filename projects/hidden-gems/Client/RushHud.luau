@@ -19,10 +19,18 @@ gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = false
 gui.Parent = playerGui
 
+local function finiteNumber(value, fallback)
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+		return fallback
+	end
+	return value
+end
+
 local function clampedWidth(cap: number): number
 	local camera = workspace.CurrentCamera
 	-- A missing camera early in load must not assume a 1280 screen: a 320 phone then gets 296 px lines.
 	local screen = camera and camera.ViewportSize.X or 320
+	screen = finiteNumber(screen, 320)
 	return math.min(cap, math.max(220, screen - 24))
 end
 
@@ -110,8 +118,8 @@ local function layout()
 	-- screen is tall enough, otherwise beside the button on the same row, and keep the carry line
 	-- under it.
 	local camera = workspace.CurrentCamera
-	local screenW = camera and camera.ViewportSize.X or 320
-	local screenH = camera and camera.ViewportSize.Y or 600
+	local screenW = finiteNumber(camera and camera.ViewportSize.X or 320, 320)
+	local screenH = finiteNumber(camera and camera.ViewportSize.Y or 600, 600)
 	local bx, by, bw, bh = 12, 320, 150, 32
 	local guide = playerGui:FindFirstChild("GuideHud")
 	local button = guide and guide:IsA("ScreenGui") and guide.Enabled and guide:FindFirstChild("GuideButton", true)

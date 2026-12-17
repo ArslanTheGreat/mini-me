@@ -28,6 +28,15 @@ local Doors = {}
 local Warp = Config.Warp
 local Places = Warp.Places
 
+-- Pass 20 round 17: a NaN or non-positive cooldown would allow spam or block travel forever.
+local function cooldownSeconds(value)
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n <= 0 then
+		return 8
+	end
+	return n
+end
+
 local Cfg = {
 	-- Where the pair stands in each place. `here` is the ground point under the middle of the frame;
 	-- `yaw` turns the frame so its face looks at the player who walks up.
@@ -77,7 +86,7 @@ local Cfg = {
 		hold = 0,
 	},
 
-	cooldown = Warp.CooldownSeconds,
+	cooldown = cooldownSeconds(Warp.CooldownSeconds),
 	attempts = 5, -- the docs' cap
 	retryDelay = 1,
 	floodDelay = 15,
@@ -110,6 +119,9 @@ local function groundAt(x: number, z: number, fallback: number): number
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
 	ray.FilterDescendantsInstances = { workspace:FindFirstChild(Cfg.folder) }
+	-- Pass 20 round 16: only solid, non-water ground may plant a travel door.
+	ray.RespectCanCollide = true
+	ray.IgnoreWater = true
 	local hit = workspace:Raycast(Vector3.new(x, fallback + 40, z), Vector3.new(0, -80, 0), ray)
 	if hit then
 		return hit.Position.Y

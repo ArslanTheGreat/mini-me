@@ -159,13 +159,26 @@ local function ask(id)
 	return answer
 end
 
+local function gemkinRows(answer)
+	local rows = {}
+	if type(answer) ~= "table" or type(answer.gemkin) ~= "table" then
+		return rows
+	end
+	for _, entry in ipairs(answer.gemkin) do
+		if type(entry) == "table" then
+			table.insert(rows, entry)
+		end
+	end
+	return rows
+end
+
 local function draw(answer)
 	for _, child in ipairs(list:GetChildren()) do
 		if child ~= stack then
 			child:Destroy()
 		end
 	end
-	local rows = answer.gemkin or {}
+	local rows = gemkinRows(answer)
 	local focusIndex = nil
 	if #rows == 0 then
 		local empty = label(list, "Empty", "No Gemkin yet. Break a seam to find a copy.", 12, soft)
@@ -178,7 +191,7 @@ local function draw(answer)
 			focusIndex = index
 		end
 		local row = Instance.new("Frame")
-		row.Name = entry.id
+		row.Name = tostring(entry.id or "")
 		row.LayoutOrder = index
 		row.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
 		row.BorderSizePixel = 0
@@ -273,7 +286,7 @@ local function openPanel(id)
 		return
 	end
 	draw(answer)
-	note.Text = answer.line or string.format("%d Gemkin in your bag", #(answer.gemkin or {}))
+	note.Text = answer.line or string.format("%d Gemkin in your bag", #gemkinRows(answer))
 end
 
 close.Activated:Connect(closePanel)
