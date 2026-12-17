@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 04: jump carry tuck (TEST ONLY)**
+
+Fault: jumping kept the carry pose upright and loose instead of tucking the pickaxe near the shoulder. Fix: adds AIR_TUCK 0.10, AIR_HEAD 0.08 and AIR_BLEND 0.16; motionNow detects Jumping/Freefall states or fast vertical rise and smooths air; feelPose tucks the handle down and back and tilts the head while airborne, landing eases back.
+Focus test test_pickaxe_feel_pass2_round04 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 03: sprint lean and fast bob (TEST ONLY)**
 
 Fault: sprinting used the same slow bob and upright head as walking. Fix: adds SPRINT_SPEED 18, SPRINT_BOB 0.055, SPRINT_RATE 13.0, SPRINT_LEAN 0.06 and SPRINT_HEAD -0.055; motionNow smooths run from speed above sprint threshold; feelPose adds faster bob, stronger back lean and lowered head scaled by run.

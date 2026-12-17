@@ -22,3 +22,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round03.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 04 — jump carry tuck
+- Fault: jumping kept the carry pose upright and loose instead of tucking the pickaxe near the shoulder.
+- Fix: adds AIR_TUCK 0.10, AIR_HEAD 0.08 and AIR_BLEND 0.16; motionNow detects Jumping/Freefall states or fast vertical rise and smooths air; feelPose tucks the handle down and back and tilts the head while airborne, landing eases back.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round04.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

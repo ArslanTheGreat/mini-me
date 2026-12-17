@@ -32,6 +32,9 @@ PickaxeCarry.SPRINT_BOB = 0.055
 PickaxeCarry.SPRINT_RATE = 13.0
 PickaxeCarry.SPRINT_LEAN = 0.06
 PickaxeCarry.SPRINT_HEAD = -0.055
+PickaxeCarry.AIR_TUCK = 0.10
+PickaxeCarry.AIR_HEAD = 0.08
+PickaxeCarry.AIR_BLEND = 0.16
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -215,9 +218,13 @@ local function motionNow(st, step)
 	if not isFiniteNumber(blend) then
 		blend = 0.14
 	end
+	local airBlend = tonumber(PickaxeCarry.AIR_BLEND) or 0.16
+	if not isFiniteNumber(airBlend) then
+		airBlend = 0.16
+	end
 	st.pace = smoothValue(st.pace, walkTarget, stepClamped, blend)
 	st.run = smoothValue(st.run, runTarget, stepClamped, blend)
-	st.air = smoothValue(st.air, airTarget, stepClamped, blend)
+	st.air = smoothValue(st.air, airTarget, stepClamped, airBlend)
 	return speed
 end
 
@@ -265,6 +272,18 @@ local function feelPose(st, clock, weight)
 	back = back + (0.5 + 0.5 * math.abs(sprintWave)) * sprintLean * run
 	headLift = headLift + sprintHead * run
 	headBack = headBack - sprintLean * 0.4 * run
+	local airTuck = tonumber(PickaxeCarry.AIR_TUCK) or 0.10
+	if not isFiniteNumber(airTuck) then
+		airTuck = 0.10
+	end
+	local airHead = tonumber(PickaxeCarry.AIR_HEAD) or 0.08
+	if not isFiniteNumber(airHead) then
+		airHead = 0.08
+	end
+	lift = lift - airTuck * air
+	back = back + airTuck * 0.35 * air
+	headLift = headLift + airHead * air
+	headBack = headBack + airHead * 0.5 * air
 	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air }
 end
 
