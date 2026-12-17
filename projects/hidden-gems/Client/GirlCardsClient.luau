@@ -854,5 +854,14 @@ task.spawn(function()
 			shoulder.StudsOffset = Vector3.new(2.2, 4.0 + math.sin(t * 1.8) * 0.09, 0)
 		end
 	end)
-	print(string.format("[Cards] client ready: %d girls, party %s", #state.girls, table.concat(state.party, ",")))
+	local girlCount = type(state.girls) == "table" and #state.girls or 0
+	local partyParts = {}
+	if type(state.party) == "table" then
+		for _, id in ipairs(state.party) do
+			if type(id) == "string" or type(id) == "number" then
+				table.insert(partyParts, tostring(id))
+			end
+		end
+	end
+	print(string.format("[Cards] client ready: %d girls, party %s", girlCount, table.concat(partyParts, ",")))
 end)
