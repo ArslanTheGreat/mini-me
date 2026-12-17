@@ -38,3 +38,31 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a static neutral Page rank top line inside pageRank at 0.08, 0.08 scale width 0.84 height 0.12 with 0.35 transparency and ZIndex 6 after the rank letter; page rank plate and stroke kept.
 - **Test:** `scripts/test/test_card_pass8_round05.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line Page rank top block present. TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - very short phone grid scroll clamp
+
+- **Fault / gap:** on screens under 132 px tall the 80 px scroll height floor still pushed the grid bottom past the screen after the pass 7 scroll position clamp.
+- **Fix:** add a second scroll height clamp of max(24, screenH - scrollY - 16) after the pinned pass 7 clamp and before scroll position and size; all earlier filter guards kept.
+- **Test:** `scripts/test/test_card_pass8_round06.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line minScrollH clamp present after maxScrollY. TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - grid width bad value fallback
+
+- **Fault / gap:** a NaN or infinite scroll or viewport width reached CardArt.columns and could make the grid width guard meaningless on a bad layout reply.
+- **Fix:** set gridW to 320 when it is NaN or math.huge after the 1 px floor and before CardArt.columns; cell size and column thresholds kept.
+- **Test:** `scripts/test/test_card_pass8_round07.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line gridW guard present before CardArt.columns. TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - party edge hides on very short screens
+
+- **Fault / gap:** when the viewport was shorter than the 116 px edge top plus a 140 px card, one edge slot still drew off the bottom of the screen.
+- **Fix:** clear the edge list and hide the edge when viewH is under edgeTop + CardArt.H after the maxFit trim and before the draw loop; fit guards, three-slot cap and slot math kept.
+- **Test:** `scripts/test/test_card_pass8_round08.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line short-screen edge hide block present. TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - party edge slot name safe id
+
+- **Fault / gap:** slot.Name joined girl.id directly, so a table id raised on concatenation and a NaN number id printed an odd slot name.
+- **Fix:** build slotId from string or finite number ids and use ? for anything else before setting the slot name; party guard, draw, button and swap kept.
+- **Test:** `scripts/test/test_card_pass8_round09.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 8-line slotId guard present with no direct name join. TEST ONLY, 0 Studio Play frames.
