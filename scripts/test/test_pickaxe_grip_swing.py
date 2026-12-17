@@ -150,7 +150,7 @@ class PickaxeGripSwingTest(unittest.TestCase):
 
     def test_swing_uses_the_r6_strike_keys_and_contact_frame_seven(self) -> None:
         self.assertIn("PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", self.swing)
-        self.assertIn("if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired then", self.swing)
+        self.assertIn("if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) - PickaxeSwing.CLOCK_EPS and not state.fired then", self.swing)
         self.assertIn("fireImpact(character, state)", self.swing)
         self.assertIn("PickaxeClip.CONTACT_FRAME = 7", self.clip)
         self.assertIn("PickaxeClip.CONTACT_TIME = 7 / 30", self.clip)

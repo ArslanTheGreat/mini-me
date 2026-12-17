@@ -399,3 +399,32 @@ changed. Full suite on rebased origin/main (`d63b8c83`): `Ran 2168 tests in 164.
 `FAILED (failures=2, skipped=247)`; both failures are pre-existing (`test_every_push_posts`
 15 older in-window headingless pushes; `test_standing_rules` BOARD-BOOFY.md silence).
 `test_project_tree` now passes on origin/main; focused pickaxe pose/audit tests: 8 pass.
+
+## Pass 335: pickaxe chop audit pass 335 - Forge hit audited, swing clock frame 7 and NaN clamp fixed (TEST ONLY)
+
+Repo-side 20-round audit (see `docs/PICKAXE-AUDIT-PASS335.md` and
+`scripts/test/test_pickaxe_pass335.py`). No Studio Play ran in this chat; rows 7 and 10 of
+`docs/R6-ACCEPTANCE.md` stay OPEN for the laptop Play frames.
+
+**Forge hit verified.** `Shared/PickaxeHit` (called by `PhysicalMining.strike` and
+`nearestSeam`): reach 13 to the nearest seam box point (pivot far, face at 13 hits, 13.01
+refused), facing dot strictly `> 0.1`, pick level vs seam `Pick` attribute with default 1 and
+whole-number clamp, timing from `PickaxeClip` (30 fps, 20 frames, contact frame 7 = 7/30 s),
+one hit per gap and one hit per click, refusal texts and locked pose/grip values unchanged,
+hit separate from the pick head.
+
+**Two real fixes.** `PickaxeSwing.CLOCK_EPS = 1e-6` on the contact and length comparisons:
+accumulating `dt = 1/30` seven times gave `0.2333333333333333 < 7/30`, so contact fired on tick
+8 (frame 8 at 30 fps) instead of frame 7, with matching late ticks at 60/90/120 fps and a late
+clip end at 90 fps; now contact fires once on frame 7 and the clip ends on frame 20 at
+30/60/90/120 fps (144 fps lands on the first frame at/after 7/30). `PickaxeHit.powerOf` now
+clamps NaN to 1 with `not (n >= 1)`, matching the old `math.max(1, math.floor(...))` clamp
+instead of returning NaN.
+
+**Open debt (recorded, not changed).** Rows 7 and 10 need real Play frames; a fresh server's
+first ~0.9 s can refuse the first swing as cooldown (`os.clock()` near zero vs
+`lastSwing[player] or 0`); `Config.picks` has only two tier names so `Pick` 3+ refusals read
+`better pick`; the contact study main text keeps pre-audit numbers beside the pass 334
+corrections; the reach refusal prints `13.0` next to `reach is 13` for a 13.01 refusal.
+
+Full suite on rebased origin/main (`7beb725a`, keeping both sides of shared docs): `Ran 2393 tests`, 17 failures: 2 known pre-existing (`test_every_push_posts` older headingless pushes, `test_standing_rules` BOARD-BOOFY.md silence) plus 13 upstream map pass 4/7/8/9 tests broken by map pass 10 (`7beb725a`), 14 skipped with `.tools/luau` installed; the upstream `test_day_cycle` CaveLight fix already landed. Focused pass 335: 20 pass; focused pickaxe/related 227 pass.

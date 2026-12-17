@@ -26,9 +26,11 @@ PickaxeHit.REACH = 13
 PickaxeHit.FACING_MIN = 0.1
 
 -- A pick level or requirement as a whole number, never under 1. The same clamp the strike used.
+-- Pass 335: `not (n >= 1)` also catches NaN, so a malformed value still clamps to 1 as the old
+-- `math.max(1, math.floor(...))` strike clamp did instead of returning NaN.
 function PickaxeHit.powerOf(value: any): number
 	local n = tonumber(value)
-	if not n or n < 1 then
+	if not n or not (n >= 1) then
 		return 1
 	end
 	return math.floor(n)

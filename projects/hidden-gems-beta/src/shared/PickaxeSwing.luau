@@ -18,6 +18,10 @@ PickaxeSwing.FPS = PickaxeClip.FPS
 PickaxeSwing.CONTACT_FRAME = PickaxeClip.CONTACT_FRAME
 PickaxeSwing.CONTACT_TIME = PickaxeClip.CONTACT_TIME
 PickaxeSwing.LENGTH = PickaxeClip.LENGTH
+-- Pass 335: the PreSimulation clock adds dt frame by frame, so at 30/60/90/120 fps the sum can sit one
+-- floating-point step below 7/30 or 20/30 on the exact frame. The same 1e-6 tolerance as
+-- PickaxeClip.patternStep keeps contact on frame 7 and the end of the clip on frame 20, not one tick late.
+PickaxeSwing.CLOCK_EPS = 1e-6
 PickaxeSwing.CLIP_ID = PickaxeClip.CLIP_ID
 -- PASS 329: the visible shoulder write runs after the Animator and after MoveFeel's sprint arms.
 PickaxeSwing.RENDER_NAME = "HG_PickaxeSwing_R6"
@@ -393,11 +397,11 @@ RunService.PreSimulation:Connect(function(dt)
 		character:SetAttribute("HG_SwingRootTwist", pose.twist or 0)
 		character:SetAttribute("HG_SwingElbow", pose.elbow or 0)
 		character:SetAttribute("HG_SwingWrist", pose.wrist or 0)
-		if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired then
+		if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) - PickaxeSwing.CLOCK_EPS and not state.fired then
 			fireImpact(character, state)
 			state.measureContact = true
 		end
-		if state.elapsed >= PickaxeClip.LENGTH then
+		if state.elapsed >= PickaxeClip.LENGTH - PickaxeSwing.CLOCK_EPS then
 			character:SetAttribute("HG_SwingDone", state.fired)
 			PickaxeSwing.release(character)
 		end

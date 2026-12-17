@@ -411,6 +411,10 @@ if bad > 0 then error("bare hands spec failed") end
 
 
 def _run_spec() -> str:
+    return _run_luau_spec(SPEC)
+
+
+def _run_luau_spec(spec_text: str) -> str:
     binary = _luau()
     if not binary:
         raise unittest.SkipTest("no luau binary: run bash scripts/setup_tools.sh luau")
@@ -467,7 +471,7 @@ end)()
         "local PickaxeHitMod = (function()\n" + hit + "\nend)()\n"
         "local Harness = (function()\n" + harness + "\nend)()\n"
     )
-    spec = SPEC.replace('local Mining = require("./Harness")', modules + "local Mining = Harness")
+    spec = spec_text.replace('local Mining = require("./Harness")', modules + "local Mining = Harness")
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         (folder / "spec.luau").write_text(spec, encoding="utf-8")

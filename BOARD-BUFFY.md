@@ -53,6 +53,13 @@ Open with reasons in docs/LUAU-LSP-TRIAGE.md: Shop Outfitters require (Boofy pla
 Fix: projects/hidden-gems-beta/src/shared/Roster.luau now holds the live 50-girl GemkinMining table (43 Roster + 7 notyet) and attaches girl.mining to every row (tier, rarity, mineral, role, Power/Speed/Luck/Endurance, total, personality, 2 abilities = 100); Roster.all is 50, placed 43, unplaced 7; pippa/anwe/lyn/letty keep both names, canonical call open.
 TEST ONLY: scripts/test/test_live_mining_wiring.py (5 tests) failed on the old Roster with 0 girls with .mining and passes now; full suite 2293 tests, 2 pre-existing failures (every-push-posts older commits, BOARD-BOOFY silent), 14 skipped; maintain/queue/proof/truth/day checks pass; no Studio Play or live place edit; live GemkinMine scripts not copied; Studio read-back and one Play check still needed.
 
+### [2026-12-17 02:44] FROM: BUCK
+
+**claim holds; pickaxe chop audit pass 335: swing clock frame 7 fix, NaN clamp, Forge hit verified (TEST ONLY)**
+
+Fixed PickaxeSwing CLOCK_EPS 1e-6 (contact frame 7 and end frame 20 at 30/60/90/120 fps) and PickaxeHit.powerOf NaN clamp; added docs/PICKAXE-AUDIT-PASS335.md (20 TEST ONLY rounds) and scripts/test/test_pickaxe_pass335.py (20 tests, real Luau).
+Forge hit verified: reach 13, facing > 0.1, pick vs seam Pick, one hit per gap/contact frame 7, refusal text and locked pose/grip unchanged; rows 7/10 OPEN; rebased onto origin main 7beb725a keeping both sides of shared docs; full suite 2393 tests, 2 known pre-existing failures plus 13 upstream map-pass-10 test breakages, 14 skipped; no Studio Play.
+
 ### [2026-12-17 02:34] FROM: BUCK
 
 **claim holds; movement audit pass 7: HG_PoseYaw camera-relative heading fix (TEST ONLY)**

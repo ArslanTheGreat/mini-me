@@ -64,7 +64,7 @@ class R6Round10Audit(unittest.TestCase):
         self.assertEqual(3, len(times))
         for value in times:
             self.assertEqual("contactTime = 7 / PickaxeClip.FPS,", value)
-        self.assertIn("state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired",
+        self.assertIn("state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) - PickaxeSwing.CLOCK_EPS and not state.fired",
                       self.swing)
         self.assertIn("local pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", self.swing)
         self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0",

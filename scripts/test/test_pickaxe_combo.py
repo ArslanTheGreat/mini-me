@@ -258,10 +258,10 @@ class PickaxePatternTest(unittest.TestCase):
         self.assertIn('character:SetAttribute("HG_ContactWall", contactWall)', swing)
         self.assertIn('character:SetAttribute("HG_SwingStartWall", startedWall)', swing)
         # The blow fires on the swing's own contact time, once, from the PreSimulation clock.
-        self.assertIn("if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired then", swing)
+        self.assertIn("if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) - PickaxeSwing.CLOCK_EPS and not state.fired then", swing)
         self.assertIn("if state.fired then", swing)
         self.assertIn("fireImpact(character, state)", swing)
-        self.assertIn("if state.elapsed >= PickaxeClip.LENGTH then", swing)
+        self.assertIn("if state.elapsed >= PickaxeClip.LENGTH - PickaxeSwing.CLOCK_EPS then", swing)
         self.assertNotIn("nextStage", swing, "PickaxeSwing plays one click and never chains")
         self.assertEqual(swing.count("RunService.PreSimulation:Connect"), 1)
         self.assertNotIn("RunService.RenderStepped:Connect", swing)

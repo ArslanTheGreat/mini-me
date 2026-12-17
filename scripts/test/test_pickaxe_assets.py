@@ -151,7 +151,7 @@ class SwingTest(unittest.TestCase):
         self.assertEqual(record["moderation_state"], "Approved")
 
     def test_the_blow_lands_once_on_the_contact_frame(self) -> None:
-        self.assertIn("state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired", self.src)
+        self.assertIn("state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) - PickaxeSwing.CLOCK_EPS and not state.fired", self.src)
         self.assertIn("if state.fired then", self.src)
         self.assertIn("fireImpact(character, state)", self.src)
 

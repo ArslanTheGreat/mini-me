@@ -183,7 +183,7 @@ class ForgeHitSourceTest(unittest.TestCase):
         self.assertNotIn("Right Arm", strike)
         # The swing pose is sampled in PickaxeSwing, and the hit fires on the contact callback.
         self.assertIn("local pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", self.swing)
-        self.assertIn("if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired then", self.swing)
+        self.assertIn("if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) - PickaxeSwing.CLOCK_EPS and not state.fired then", self.swing)
         self.assertIn("if state.fired then", self.swing)
         self.assertIn('character:SetAttribute("HG_ImpactFrame", contactFrame)', self.swing)
 

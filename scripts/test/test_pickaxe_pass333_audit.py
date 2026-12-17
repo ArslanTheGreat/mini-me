@@ -77,7 +77,7 @@ class PickaxePass333Audit(unittest.TestCase):
         # Every end and reset path reaches release.
         presim = self.swing[self.swing.index("RunService.PreSimulation:Connect"):
                             self.swing.index("function PickaxeSwing.stop(")]
-        self.assertIn("if state.elapsed >= PickaxeClip.LENGTH then", presim)
+        self.assertIn("if state.elapsed >= PickaxeClip.LENGTH - PickaxeSwing.CLOCK_EPS then", presim)
         self.assertIn("PickaxeSwing.release(character)", presim)
         tail = self.swing[self.swing.index("local function forget(character)"):]
         self.assertIn("PickaxeSwing.release(character)", tail)
