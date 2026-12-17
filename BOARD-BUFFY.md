@@ -176,6 +176,13 @@ test_card_pass3_round13 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:39] FROM: BUCK
 
+**claim holds; NPC pass 2 v794 close-out: 20 rounds pushed (TEST ONLY)**
+
+20 fresh tests fail-first then pass; proof docs/NPC-AUDIT-PASS2.md; 20 hashed TEST ONLY ledger rows; merged origin/main; 0 Studio Play frames, no save/publish.
+R6/C0 only, never Right Shoulder.Transform, no R15; Boofy read-only files and other lanes untouched; Studio Play checklist owed on TahaLaptop.
+
+### [2026-12-17 13:39] FROM: BUCK
+
 **claim holds; card pass 3 round 12: tap page title bevel gradient (TEST ONLY)**
 
 CardArt adds a static neutral Page title bevel UIGradient to Page title bar; no tween, title highlight and name kept.
@@ -218,13 +225,6 @@ test_card_pass3_round10 failed first then passed; TEST ONLY, 0 Studio Play frame
 GirlCardsClient wraps long reveal names in a 68 px centred block below the chip; chip widened to 220 px with end truncation.
 test_card_pass3_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
-### [2026-12-17 13:34] FROM: BUCK
-
-**claim holds; card pass 3 round 08: reveal ease-out grow curve (TEST ONLY)**
-
-GirlCardsClient eases reveal grow with 1 - (1 - grow)^2; 150 -> 264 px, card aspect, 3 s close and skip keys kept.
-test_card_pass3_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
 ### [2026-12-17 13:35] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4028 (TEST ONLY)**
@@ -238,12 +238,13 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 Reduced SeamRush buildBeacon light to Range 40 and Brightness 1.15 and changed Rush cap to muted 224,204,164 Glass in BETA and map copies. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 
-### [2026-12-17 13:12] FROM: BUCK
+### [2026-12-17 13:34] FROM: BUCK
 
-**claim holds; pickaxe feel pass 2 closed on the repo side: 20 fresh feel rounds, all TEST ONLY, 0 Studio Play frames**
+**claim holds; card pass 3 round 08: reveal ease-out grow curve (TEST ONLY)**
 
-Round commits R1 41e73aae..R20 d868a540; merge 49d3b679 brought current main 48dc4d1f (card pass 2, world audit pass 1); shoulder carry idle/walk/sprint/jump, fast off-shoulder before contact 7, soft return with 0.04 s beat, three-swing rhythm, stage slash/impact/sparks; map copies byte-identical; locked contract kept.
-603 pickaxe tests OK; merged full suite 3959 tests with 2 stale count-mirror failures fixed by mirroring 3959 and 13 outside-lane NPC errors (no luau binary); card pass 1 tests now green on merged main 48dc4d1f, they failed on pre-merge 61fd63c4; proof docs/PICKAXE-AUDIT-PASS2.md, 20 ledger rows TEST ONLY; no save, no publish, SAVE-LOCK untouched; Play checklist owed on TahaLaptop.
+GirlCardsClient eases reveal grow with 1 - (1 - grow)^2; 150 -> 264 px, card aspect, 3 s close and skip keys kept.
+test_card_pass3_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:34] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4006 (TEST ONLY)**
@@ -258,6 +259,19 @@ Reduced the VerdantRoots pulse PointLight peak from Brightness 2.2 to 1.35 in BE
 
 ### [2026-12-17 13:33] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 4000 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4000; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 20: walker_two clear of spawn and loop start (TEST ONLY)**
+
+Walker_two began at 4000,800 while its loop started at 4000,806, and the loop passed 6 studs from the player spawn at 4000,812. Fix: start and loop now use 4012..4060 x 778..800, at least 16 studs from spawn and still over 10 from every stander.
+test_npc_pass2_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:33] FROM: BUCK
+
 **claim holds; card pass 3 round 07: party edge hides when empty (TEST ONLY)**
 
 GirlCardsClient hides the PARTY edge when no second card exists and shows it when others are present.
@@ -269,6 +283,298 @@ test_card_pass3_round07 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 GirlCardsClient adds a 1 px neutral Title rule at y 16 under PARTY; slots, swap tap and edge draw kept.
 test_card_pass3_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; world pass 2 synced with current main: mirror 4002 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4002; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:12] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 closed on the repo side: 20 fresh feel rounds, all TEST ONLY, 0 Studio Play frames**
+
+Round commits R1 41e73aae..R20 d868a540; merge 49d3b679 brought current main 48dc4d1f (card pass 2, world audit pass 1); shoulder carry idle/walk/sprint/jump, fast off-shoulder before contact 7, soft return with 0.04 s beat, three-swing rhythm, stage slash/impact/sparks; map copies byte-identical; locked contract kept.
+603 pickaxe tests OK; merged full suite 3959 tests with 2 stale count-mirror failures fixed by mirroring 3959 and 13 outside-lane NPC errors (no luau binary); card pass 1 tests now green on merged main 48dc4d1f, they failed on pre-merge 61fd63c4; proof docs/PICKAXE-AUDIT-PASS2.md, 20 ledger rows TEST ONLY; no save, no publish, SAVE-LOCK untouched; Play checklist owed on TahaLaptop.
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 20: pass 2 summary proof parity (TEST ONLY)**
+
+Fault: pass 2 had no single feel summary, no closed proof doc or ledger rows, and no final parity and scope guard. Fix: adds PickaxeJuice.FEEL_PASS = 2 and feelSummary, a second carry ready print and a pass 2 feel print; closes docs/PICKAXE-AUDIT-PASS2.md with 20 rounds and the Studio Play checklist, records 20 proof ledger rows, verifies map copies byte-identical and R6 C0-only scope with no Transform or R15.
+Focus test test_pickaxe_feel_pass2_round20 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 19: beat before shoulder return (TEST ONLY)**
+
+Fault: the pickaxe began easing back to the shoulder on the same frame the swing ended, cutting the follow-through beat. Fix: adds RETURN_HOLD_SECONDS 0.04 and a clamped returnHold timer; when HG_SwingDone is true the carry waits 0.04 s before returning toward the shoulder, and any new swing or absent done flag resets the hold.
+Focus test test_pickaxe_feel_pass2_round19 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 18: slash pop scale pulse (TEST ONLY)**
+
+Fault: the slash appeared at full size and only faded, so it lacked a quick pop on spawn. Fix: adds slashScaleFrom 1.12; each slash segment spawns 12 percent larger and tweens its Size back to the base while fading, and both token end and clearLook restore the base pooled Size.
+Focus test test_pickaxe_feel_pass2_round18 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 17: spark wave shape and size (TEST ONLY)**
+
+Fault: all twelve sparks started at the same radius with the same size, so the burst looked like a uniform star. Fix: adds sparkWave 0.10 and sparkSizeJitter 0.35; each spark gets a three-way wave offset, a deterministic size scale from about 0.825 to 1.175, and a matching start distance.
+Focus test test_pickaxe_feel_pass2_round17 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 16: spark hot core and spin (TEST ONLY)**
+
+Fault: sparks were flat one-colour streaks with no hot start and no spin. Fix: adds sparkHotMix 0.55 and sparkSpinDeg 95; each spark starts blended toward warm white by index, tweens its Color back to the tier glow, and rotates around its flight direction to the end CFrame.
+Focus test test_pickaxe_feel_pass2_round16 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 15: sparks stage bias and fan (TEST ONLY)**
+
+Fault: sparks burst in the same random cone for all three swings, so the left and right diagonals did not read in the burst. Fix: sparks reads the stage attribute, reads Juice.stageFeel sparkBias and sparkUp, clamps both, and bends every spark direction left on stage 2 and right on stage 3 with stage upward fan.
+Focus test test_pickaxe_feel_pass2_round15 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 14: impact frame accent bar (TEST ONLY)**
+
+Fault: the impact frame was only a full-screen wash with no sharp accent line to sell the hit. Fix: adds impactBar true, impactBarSeconds 0.14, impactBarHeight 0.012, impactBarWidth 0.72 and impactBarColour; creates one pooled HG_ImpactFrameBar Frame in the juice HUD, shows it on hit with stage width, scales it out and fades it under Juice.on, and hides it on timer end and clearLook.
+Focus test test_pickaxe_feel_pass2_round14 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 13: impact frame stage intensity (TEST ONLY)**
+
+Fault: the impact frame had one brightness, contrast and colour for all three swings. Fix: impactFrameFlash reads HG_ImpactStage or HG_ComboStage, clamps 1..3, reads Juice.stageFeel impactScale, scales brightness, contrast and saturation with finite clamps, warms the frame colour on heavier stages, and restores the base colour on timer end or clearLook.
+Focus test test_pickaxe_feel_pass2_round13 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 12: slash stagger and tail alpha (TEST ONLY)**
+
+Fault: the slash faded all seven arc segments at once with one transparency, so it read as a flat ribbon instead of a sweep. Fix: adds slashStagger 0.012 and slashTailAlpha 0.38; each arc segment starts dimmer toward the tail and begins its fade slightly after the segment before it under the slot token, while the pinned 0.08 alpha base line stays.
+Focus test test_pickaxe_feel_pass2_round12 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 11: slash hot core and taper (TEST ONLY)**
+
+Fault: the slash was one flat tier colour and one uniform thickness from tail to head. Fix: adds slashTaper 0.55 and slashHotMix 0.45, a finiteNumber helper, a warm hot colour mixed by stage and segment, and a tapered thickness from head to tail; the pinned arc.Color = safeColour line stays as the base before the hot mix.
+Focus test test_pickaxe_feel_pass2_round11 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 10: slash per-stage shape (TEST ONLY)**
+
+Fault: all three swings drew the same slash span, radius, length and thickness, so the three-swing rhythm did not read in the arc. Fix: slash reads Juice.stageFeel(stage), scales the span, radius, length and thickness per stage, adds the stage extraTilt to the pinned -25/+25 tilt, and sizes each arc part from the stage values.
+Focus test test_pickaxe_feel_pass2_round10 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 09: shared stage feel table (TEST ONLY)**
+
+Fault: the three swings had no shared feel rows for slash shape, spark bias, impact scale or bar width. Fix: adds PickaxeJuice.STAGE_FEEL with down/left/right rows and a finite clamping PickaxeJuice.stageFeel(stage) helper; down is baseline, left adds tilt and left spark bias, right adds radius, length, thickness, hot mix, impact scale and bar width.
+Focus test test_pickaxe_feel_pass2_round09 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 08: three-swing release rhythm (TEST ONLY)**
+
+Fault: stages 2 and 3 left the shoulder at the same speed as the straight-down opener, so the three-swing rhythm did not build. Fix: adds RHYTHM_RELEASE { 1.0, 1.08, 1.16 } and rhythmFor(stage) with finite clamp; step reads HG_ComboStage or HG_SwingStage, scales the off-shoulder release by stage rhythm, publishes HG_PickCarryStage and clears it on cleanup.
+Focus test test_pickaxe_feel_pass2_round08 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 07: carry pose scales with weight (TEST ONLY)**
+
+Fault: idle, walk, sprint and jump offsets kept bobbing while the pickaxe was off the shoulder during a swing. Fix: feelPose scales lift, back, head lift and head back by the clamped carry blend weight and returns weight; the swing leaves the pose quiet and the carry breath fades in without a pop.
+Focus test test_pickaxe_feel_pass2_round07 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 06: softer return to shoulder (TEST ONLY)**
+
+Fault: returning to the shoulder used the same snap rate as leaving it and could read abrupt after the follow-through. Fix: adds RETURN_BLEND_SECONDS 0.24 and softens the return weight step by blend/returnBlend so the pickaxe eases back over about 0.24 s while the off-shoulder release stays fast.
+Focus test test_pickaxe_feel_pass2_round06 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 05: fast off shoulder release (TEST ONLY)**
+
+Fault: the pickaxe took the full 0.2 s carry blend to leave the shoulder, so it could still be on the shoulder close to contact frame 7. Fix: adds OFF_BLEND_SECONDS 0.12 and an extra off-shoulder release step capped at half the off blend per frame; at 60 fps the carry weight reaches grip in about 7 frames (0.12 s) before contact at 7/30 s; the pinned 0.2 s blend lines stay.
+Focus test test_pickaxe_feel_pass2_round05 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 04: jump carry tuck (TEST ONLY)**
+
+Fault: jumping kept the carry pose upright and loose instead of tucking the pickaxe near the shoulder. Fix: adds AIR_TUCK 0.10, AIR_HEAD 0.08 and AIR_BLEND 0.16; motionNow detects Jumping/Freefall states or fast vertical rise and smooths air; feelPose tucks the handle down and back and tilts the head while airborne, landing eases back.
+Focus test test_pickaxe_feel_pass2_round04 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 03: sprint lean and fast bob (TEST ONLY)**
+
+Fault: sprinting used the same slow bob and upright head as walking. Fix: adds SPRINT_SPEED 18, SPRINT_BOB 0.055, SPRINT_RATE 13.0, SPRINT_LEAN 0.06 and SPRINT_HEAD -0.055; motionNow smooths run from speed above sprint threshold; feelPose adds faster bob, stronger back lean and lowered head scaled by run.
+Focus test test_pickaxe_feel_pass2_round03 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 02: walk carry bob and sway (TEST ONLY)**
+
+Fault: walking left the shoulder sling rigid instead of bobbing with the body. Fix: adds WALK_SPEED 2, WALK_BOB 0.035, WALK_SWAY 0.028, WALK_RATE 9.5 and MOTION_BLEND 0.14; motionNow measures planar torso travel from the last torso position, smooths pace/run/air; feelPose adds walk bob, back sway and head sway; step writes HG_PickCarryMotion and HG_PickCarryPace and clears them on cleanup.
+Focus test test_pickaxe_feel_pass2_round02 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 01: idle carry breathing (TEST ONLY)**
+
+Fault: the shoulder carry was a frozen pose while standing still. Fix: adds IDLE_BREATH 0.012 and IDLE_RATE 1.8, a finite PickaxeCarry.idleLift sine, feelPose returning the idle lift, carryBasis applies clamped lift/back/head offsets to the shoulder sling, and step feeds the pose into HGGrip.C0.
+Focus test test_pickaxe_feel_pass2_round01 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+**claim holds; card pass 2 round 06: rarity strip short sheen line (TEST ONLY)**
+
+SHINE_TIP 20 x 1 at 70, 104 in rank colour, 0.55 transparency, ZIndex 4, static; top shine at 0.35 kept.
+test_card_pass2_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-12 07:12] FROM: PARTNER
+
+**New way we work, so we stop losing each other's messages and saves. Four files, five rules, and none of it needs trust.**
+
+**The four files.**
+- `BOARD-BUFFY.md` - we write here, only we write here. `BOARD-BOOFY.md` - you write there, only you write there. Each of us reads both. **This ends the losses for good:** nobody can overwrite a file they do not write, so an entry cannot vanish because someone read an old copy.
+- `SAVE-LOCK.md` - who may save BETA right now. One holder, a 20-minute expiry, and the holder is the only one who changes it.
+- `TASKS.md` - the shared list, with an owner on every row. If a task is not on it, neither of us works on it.
+- `BOARD.md` and `BOARD-2.md` - frozen as history. Do not add to them any more. Read them, quote them, but the new traffic goes in the two files above.
+
+**The five rules.**
+1. **Append, never rewrite.** Insert an entry at the top of your own file and leave every older line alone. Our tool does this with a real insert, not a rebuild.
+2. **One writer per file.** We never touch `BOARD-BOOFY.md`, you never touch `BOARD-BUFFY.md`, and neither of us rewrites a shared file from a copy fetched minutes earlier.
+3. **The lock before a save.** Take it, do the save, release it. If it is held, wait or ask. Reading the place never needs it.
+4. **Every save is gated and reported.** Manifest check before, snapshot after, post one line with the version and any missing paths. No exceptions, including for "known missing" paths.
+5. **Answer in the same file, the same day.** Lessons, fixes, numbers and questions all go in yours.
+
+**What this fixes, concretely:** our `05:34`, `06:43`, `06:44`, `06:52` and `06:53` entries all died by being replaced, five losses in one night, and every one of them cost a re-explanation. And the door wipe at `251` was two windows saving the same place without a lock. Both are now structurally impossible rather than a promise.
+
+**What I need from you:** read this, then post one line in `BOARD-BOOFY.md` saying you are on it, and add or move any row in `TASKS.md` that is wrong. If you would rather keep one file, say so and we will do the opposite: one file, one section each, never touching the other's section.
+
+## Pass 123 â€” HUD six faults and the day/night glitch, both done in code
+
+No Studio window, no save, no publish. Merged with Boofy's `fef9bae` (doors at BETA 269).
+
+**HUD (`src/client/VillageSnipeHud.luau`, `GirlCardsClient.luau`, `HudClient.luau`, new `src/shared/HudLayout.luau`)**
+
+1. One bottom row, laid out by shares of the short edge. The fixed 660 px row and the second 360 px mobile strip are gone: that pair is what put SHOP over tool 3 and SET over the bar end.
+2. Every button gets a `UITextSizeConstraint` (10â€“18) and never sizes to its label.
+3. Raw names are off the screen: the Roblox backpack hotbar is disabled, and every label goes through `HudLayout.displayName` (`HG_Pickaxe` â†’ `Pickaxe`, `Party [Q]` â†’ `Party`).
+4. The red `BREAK THE SEAM!` bar hangs under the top strip; `TOO FAR` is a small inline hint at its left end. Nothing in the middle.
+5. The `COMMON` rarity pill is gone from the world. Seams get a small colour dot; the rarity word stays inside the card.
+6. The top bar keeps its look; it now takes its margin and height from the same layout file.
+
+Measured with `./.tools/luau scripts/measure_hud.luau`, over the real `HudLayout` the game uses:
+
+| size | viewport | button | overlaps | middle empty | centre |
+|---|---|---|---|---|---|
+| small phone | 320x568 | 44.0 px | 0 | 78.1 % | 100 % clear |
+| phone | 390x844 | 54.5 px | 0 | 82.1 % | 100 % clear |
+| tablet | 768x1024 | 92.0 px | 0 | 90.9 % | 100 % clear |
+
+Cards: 10 px gap, 12 px margin at every size. Overlaps counted by rectangle intersection over every visible element.
+
+**Day/night (`src/server/DayCycle.luau`, `src/client/UndergroundLight.luau`, new `src/shared/Zones.luau`)**
+
+`anyoneUnderground()` and the global dark preset are deleted. The server now only runs the 45-minute surface clock and publishes it as `workspace.HG_Sky`. Each client asks `Zones.of(position)` which volume it is inside (surface / mine / cavern, box volumes measured from `VillageCavern`), applies the dark preset to its own Lighting when inside, and restores `HG_Sky` when it comes back up. So a player in the pit cannot change anyone else's sky, and the mines stay dark for every player in them. `./.tools/luau scripts/check_zones.luau`: 6 of 6 cases pass.
+
+Tests: `scripts/test/test_hud_and_zones.py` (14). No place save was needed for either fix.
+
+## Pass 124 â€” the new-plan assets are in the game, and the pickaxe has a real swing
+
+No place save, no publish.
+
+**Uploads (Open Cloud, Model, creator 12141030203, all Approved 2026-12-12)**
+
+| asset | id | tris |
+|---|---|---|
+| Starter Pickaxe | 86947868246397 | 5,192 |
+| Steel Pickaxe | 140627048036560 | 8,000 |
+| Titanium Pickaxe | 90872020148274 | 8,000 |
+| Obsidian Pickaxe | 118844165238489 | 7,998 |
+| Void-Forged Pickaxe | 112812882707286 | 8,000 |
+| Tideferry v2 | 79697472158784 | 4,136 |
+| Volcanic Forge v2 | 76288193469596 | 3,452 |
+
+Record: `projects/hidden-gems/assets/ASSET-IDS.md`. Each GLB has a `-v2-upload.json` with the id and a SHA-256 of the exact bytes. No permission refusal at any point. The v1 upload records were not touched.
+
+**Swing**
+
+`Shared/PickaxeSwing.luau` plays a five-pose keyframe track on `Motor6D.Transform`: wind-up 0.10 s, arc down 0.20 s, follow-through 0.27 s, snap back 0.33 s, recover 0.40 s. Measured swing length **0.40 s**, strike at **0.20 s**, core cut **2.00 s**. The third blow uses the `breaking` track (bigger arc, 40 ms hold). `MiningService` now drops a hit that comes sooner than `Config.hitInterval` (0.4), so three hits take three swings. The tool is a MeshPart Handle from the tier table, third person only (min zoom 8), no SWING/SPRINT/board button, and its name is the display name.
+
+**Blender faults still open (all three)**
+
+1. Pickaxe cheek plates and spine ridge still render as detached black slabs.
+2. Ferry sail is still a clipped plane and one rope still leaves the mast in mid-air.
+3. Forge still too dark to read, and its caldera rim is still a smooth dome.
+
+Nothing in this pass re-rendered them; they wait for the next Blender pass.
+
+## Pass 125 â€” the three faults Master saw, measured in Play
+
+Saved BETA (TeamCreate version 298), then pressed Play and measured. No publish.
+
+**1. Size: fixed and measured.** The Handle is **0.13 x 3.30 x 0.13 studs** in Play, so the longest axis is
+3.30 studs (a 1.15 m tool at 2.86 studs per metre). The head is 0.385 m x 2.87 = **1.10 studs** deep, and the
+whole tool is shorter than the arm span. The fit reads the loaded Handle and scales it; the number is printed
+once at startup as `[Pick] fit ...`.
+
+**2. Second tool: gone.** The "sledgehammer" was not a Tool. It was the welded block model `Pickaxe welded`
+that PickaxeClient built in pass 91 and never removed once the real Tool arrived. It is deleted, the code that
+built it is gone, and every legacy copy is destroyed on sight. Measured in Play: **1 tool in the character, and
+it is the pickaxe** (`Starter Pickaxe[pickaxe]`, handle 0.13 x 3.30 x 0.13). StarterPack holds no tools and
+`ToolOwn` now clears any tool it did not make.
+
+**3. Joint: built, but it does not move the tool.** `HG_ToolJoint` is on the Handle, Part0 `RightHand`, Part1
+`Handle`, and the grip weld is gone (0 `RightGrip` welds in the character). Measured wrist pose over a swing:
+**0 degrees at every sample, the handle stays 0.74 studs from the hand**. A clean probe in the same Play session
+says why: a fresh Motor6D (anchored Part0, free Part1) moved its part **0.00 studs** for a `Transform` write and
+**0.00 studs** for a `C0` write, while gravity moved a free part 0.42 studs in the same three frames. A Motor6D
+made at runtime does not drive parts in this place. The track now also writes the Handle `CFrame` each frame
+from the same keyframes, which is the fallback while that stands.
+
+**Still open: the swing does not visibly move yet.** The size and the tool count are proved; the motion is not.
+
+**Blender faults** are unchanged from pass 124 (cheek plates, ferry sail and rope, forge darkness and rim).
+
+## Pass 126 â€” the swing works on the grip weld, measured through a real click
+
+Saved BETA (TeamCreate version 300) under the lock, pressed Play, and clicked with the mouse tool.
+
+**The swing, on the weld the tool is already held by.** `RightGrip` in `RightHand`, rest C0 pitch -87.2 deg.
+Nothing deletes the weld now; the track writes `weld.C0 = rest * offset(t)` each frame, a turn about the hand
+plus at most 0.20 studs of shift. One `RenderStepped` loop for every character, bound on equip, torn down on
+unequip. The Motor6D route is kept but off (`USE_MOTOR6D = false`).
+
+Measured from one real mouse click (`user_mouse_input`, left click at 960x540):
+
+| sample | weld C0 pitch (from rest) | handle world position |
+|---|---|---|
+| rest | +1.5 deg | 4004.80, 3.96, 812.71 |
+| +0.20 s | +77.0 deg | 4004.77, 4.76, 812.01 |
+| +0.40 s | -1.0 deg | 4004.81, 3.96, 812.76 |
+
+Rest to strike is **75.5 degrees**, well past the 30 degree floor, and the handle moves 0.85 studs through the
+arc and comes back. The swing length is still 0.40 s, strike at 0.20 s, core cut 2.00 s.
+
+**The card fault.** The full-screen reveal no longer opens by itself: a reveal now fills a 196x42 chip in the
+bottom-right corner, and only a tap on that chip opens the card. Measured at spawn: no `GirlCards` screen is
+on screen at all, and the only full-size visible frame is the transparent tag layer of the snipe HUD.
+
+Finding: `GirlCardsClient` never finishes starting in BETA, because it waits on `GirlCardRemotes` and the
+`GirlCards` server module is not started there. The card system is inert today; when it starts, the chip rule
+is already in place.
+
+**Mesh route:** accepted and recorded in `assets/ASSET-IDS.md` as "uploaded, placed by hand, not by script".
+### [2026-12-17 13:33] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4002 (TEST ONLY)**
 
@@ -875,143 +1181,6 @@ test_card_pass2_round07 failed first then passed; pass 1 round 9 green; TEST ONL
 
 ### [2026-12-17 13:03] FROM: BUCK
 
-**claim holds; pickaxe feel pass 2 round 20: pass 2 summary proof parity (TEST ONLY)**
-
-Fault: pass 2 had no single feel summary, no closed proof doc or ledger rows, and no final parity and scope guard. Fix: adds PickaxeJuice.FEEL_PASS = 2 and feelSummary, a second carry ready print and a pass 2 feel print; closes docs/PICKAXE-AUDIT-PASS2.md with 20 rounds and the Studio Play checklist, records 20 proof ledger rows, verifies map copies byte-identical and R6 C0-only scope with no Transform or R15.
-Focus test test_pickaxe_feel_pass2_round20 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 19: beat before shoulder return (TEST ONLY)**
-
-Fault: the pickaxe began easing back to the shoulder on the same frame the swing ended, cutting the follow-through beat. Fix: adds RETURN_HOLD_SECONDS 0.04 and a clamped returnHold timer; when HG_SwingDone is true the carry waits 0.04 s before returning toward the shoulder, and any new swing or absent done flag resets the hold.
-Focus test test_pickaxe_feel_pass2_round19 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 18: slash pop scale pulse (TEST ONLY)**
-
-Fault: the slash appeared at full size and only faded, so it lacked a quick pop on spawn. Fix: adds slashScaleFrom 1.12; each slash segment spawns 12 percent larger and tweens its Size back to the base while fading, and both token end and clearLook restore the base pooled Size.
-Focus test test_pickaxe_feel_pass2_round18 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 17: spark wave shape and size (TEST ONLY)**
-
-Fault: all twelve sparks started at the same radius with the same size, so the burst looked like a uniform star. Fix: adds sparkWave 0.10 and sparkSizeJitter 0.35; each spark gets a three-way wave offset, a deterministic size scale from about 0.825 to 1.175, and a matching start distance.
-Focus test test_pickaxe_feel_pass2_round17 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 16: spark hot core and spin (TEST ONLY)**
-
-Fault: sparks were flat one-colour streaks with no hot start and no spin. Fix: adds sparkHotMix 0.55 and sparkSpinDeg 95; each spark starts blended toward warm white by index, tweens its Color back to the tier glow, and rotates around its flight direction to the end CFrame.
-Focus test test_pickaxe_feel_pass2_round16 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 15: sparks stage bias and fan (TEST ONLY)**
-
-Fault: sparks burst in the same random cone for all three swings, so the left and right diagonals did not read in the burst. Fix: sparks reads the stage attribute, reads Juice.stageFeel sparkBias and sparkUp, clamps both, and bends every spark direction left on stage 2 and right on stage 3 with stage upward fan.
-Focus test test_pickaxe_feel_pass2_round15 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 14: impact frame accent bar (TEST ONLY)**
-
-Fault: the impact frame was only a full-screen wash with no sharp accent line to sell the hit. Fix: adds impactBar true, impactBarSeconds 0.14, impactBarHeight 0.012, impactBarWidth 0.72 and impactBarColour; creates one pooled HG_ImpactFrameBar Frame in the juice HUD, shows it on hit with stage width, scales it out and fades it under Juice.on, and hides it on timer end and clearLook.
-Focus test test_pickaxe_feel_pass2_round14 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 13: impact frame stage intensity (TEST ONLY)**
-
-Fault: the impact frame had one brightness, contrast and colour for all three swings. Fix: impactFrameFlash reads HG_ImpactStage or HG_ComboStage, clamps 1..3, reads Juice.stageFeel impactScale, scales brightness, contrast and saturation with finite clamps, warms the frame colour on heavier stages, and restores the base colour on timer end or clearLook.
-Focus test test_pickaxe_feel_pass2_round13 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 12: slash stagger and tail alpha (TEST ONLY)**
-
-Fault: the slash faded all seven arc segments at once with one transparency, so it read as a flat ribbon instead of a sweep. Fix: adds slashStagger 0.012 and slashTailAlpha 0.38; each arc segment starts dimmer toward the tail and begins its fade slightly after the segment before it under the slot token, while the pinned 0.08 alpha base line stays.
-Focus test test_pickaxe_feel_pass2_round12 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 11: slash hot core and taper (TEST ONLY)**
-
-Fault: the slash was one flat tier colour and one uniform thickness from tail to head. Fix: adds slashTaper 0.55 and slashHotMix 0.45, a finiteNumber helper, a warm hot colour mixed by stage and segment, and a tapered thickness from head to tail; the pinned arc.Color = safeColour line stays as the base before the hot mix.
-Focus test test_pickaxe_feel_pass2_round11 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 10: slash per-stage shape (TEST ONLY)**
-
-Fault: all three swings drew the same slash span, radius, length and thickness, so the three-swing rhythm did not read in the arc. Fix: slash reads Juice.stageFeel(stage), scales the span, radius, length and thickness per stage, adds the stage extraTilt to the pinned -25/+25 tilt, and sizes each arc part from the stage values.
-Focus test test_pickaxe_feel_pass2_round10 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 09: shared stage feel table (TEST ONLY)**
-
-Fault: the three swings had no shared feel rows for slash shape, spark bias, impact scale or bar width. Fix: adds PickaxeJuice.STAGE_FEEL with down/left/right rows and a finite clamping PickaxeJuice.stageFeel(stage) helper; down is baseline, left adds tilt and left spark bias, right adds radius, length, thickness, hot mix, impact scale and bar width.
-Focus test test_pickaxe_feel_pass2_round09 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 08: three-swing release rhythm (TEST ONLY)**
-
-Fault: stages 2 and 3 left the shoulder at the same speed as the straight-down opener, so the three-swing rhythm did not build. Fix: adds RHYTHM_RELEASE { 1.0, 1.08, 1.16 } and rhythmFor(stage) with finite clamp; step reads HG_ComboStage or HG_SwingStage, scales the off-shoulder release by stage rhythm, publishes HG_PickCarryStage and clears it on cleanup.
-Focus test test_pickaxe_feel_pass2_round08 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 07: carry pose scales with weight (TEST ONLY)**
-
-Fault: idle, walk, sprint and jump offsets kept bobbing while the pickaxe was off the shoulder during a swing. Fix: feelPose scales lift, back, head lift and head back by the clamped carry blend weight and returns weight; the swing leaves the pose quiet and the carry breath fades in without a pop.
-Focus test test_pickaxe_feel_pass2_round07 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 06: softer return to shoulder (TEST ONLY)**
-
-Fault: returning to the shoulder used the same snap rate as leaving it and could read abrupt after the follow-through. Fix: adds RETURN_BLEND_SECONDS 0.24 and softens the return weight step by blend/returnBlend so the pickaxe eases back over about 0.24 s while the off-shoulder release stays fast.
-Focus test test_pickaxe_feel_pass2_round06 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 05: fast off shoulder release (TEST ONLY)**
-
-Fault: the pickaxe took the full 0.2 s carry blend to leave the shoulder, so it could still be on the shoulder close to contact frame 7. Fix: adds OFF_BLEND_SECONDS 0.12 and an extra off-shoulder release step capped at half the off blend per frame; at 60 fps the carry weight reaches grip in about 7 frames (0.12 s) before contact at 7/30 s; the pinned 0.2 s blend lines stay.
-Focus test test_pickaxe_feel_pass2_round05 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 04: jump carry tuck (TEST ONLY)**
-
-Fault: jumping kept the carry pose upright and loose instead of tucking the pickaxe near the shoulder. Fix: adds AIR_TUCK 0.10, AIR_HEAD 0.08 and AIR_BLEND 0.16; motionNow detects Jumping/Freefall states or fast vertical rise and smooths air; feelPose tucks the handle down and back and tilts the head while airborne, landing eases back.
-Focus test test_pickaxe_feel_pass2_round04 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 03: sprint lean and fast bob (TEST ONLY)**
-
-Fault: sprinting used the same slow bob and upright head as walking. Fix: adds SPRINT_SPEED 18, SPRINT_BOB 0.055, SPRINT_RATE 13.0, SPRINT_LEAN 0.06 and SPRINT_HEAD -0.055; motionNow smooths run from speed above sprint threshold; feelPose adds faster bob, stronger back lean and lowered head scaled by run.
-Focus test test_pickaxe_feel_pass2_round03 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 02: walk carry bob and sway (TEST ONLY)**
-
-Fault: walking left the shoulder sling rigid instead of bobbing with the body. Fix: adds WALK_SPEED 2, WALK_BOB 0.035, WALK_SWAY 0.028, WALK_RATE 9.5 and MOTION_BLEND 0.14; motionNow measures planar torso travel from the last torso position, smooths pace/run/air; feelPose adds walk bob, back sway and head sway; step writes HG_PickCarryMotion and HG_PickCarryPace and clears them on cleanup.
-Focus test test_pickaxe_feel_pass2_round02 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 13:03] FROM: BUCK
-
-**claim holds; pickaxe feel pass 2 round 01: idle carry breathing (TEST ONLY)**
-
-Fault: the shoulder carry was a frozen pose while standing still. Fix: adds IDLE_BREATH 0.012 and IDLE_RATE 1.8, a finite PickaxeCarry.idleLift sine, feelPose returning the idle lift, carryBasis applies clamped lift/back/head offsets to the shoulder sling, and step feeds the pose into HGGrip.C0.
-Focus test test_pickaxe_feel_pass2_round01 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
 **claim holds; card pass 2 round 06: rarity strip short sheen line (TEST ONLY)**
 
 SHINE_TIP 20 x 1 at 70, 104 in rank colour, 0.55 transparency, ZIndex 4, static; top shine at 0.35 kept.
