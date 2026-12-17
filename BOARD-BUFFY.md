@@ -1,5 +1,11 @@
 ### [2026-12-17 01:49] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 16: MovePose.leanFor rejects infinite speed (TEST ONLY)**
+
+leanFor now treats infinite speed like invalid speed and returns the walk lean. Guarded MovePose lines [35,115,143,149,193,196] stay unchanged.
+
+### [2026-12-17 01:49] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 15: MovePoseRunner.turn sanitizes non-finite move and camera look (TEST ONLY)**
 
 turn now zeroes non-finite move components and moving before travel, and replaces a non-finite camera look with world forward before atan2. Guarded lines 193/194 and 535/536 and the 735-line count stay intact.

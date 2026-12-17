@@ -125,3 +125,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 15 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 16 - MovePose.leanFor rejects infinite speed (fix)
+**Roasted:** MovePose.leanFor rejected NaN and non-positive speed but accepted infinite speed: speed >= sprint returned the full sprint lean for a teleport or corrupted velocity.
+**Fixed:** leanFor now treats infinite speed like invalid speed and returns the walk lean. Guarded MovePose lines [35,115,143,149,193,196] stay unchanged.
+**Verified:** TEST ONLY. Round 16 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

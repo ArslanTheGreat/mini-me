@@ -195,3 +195,10 @@ class MovementPass19Test(unittest.TestCase):
         self.assertEqual("MovePoseRunner.turn(runner, moveX, moveZ, dt)", self.runner_lines[534].strip())
         self.assertEqual("MovePoseRunner.walkReverse(runner)", self.runner_lines[535].strip())
         self.baseline_ok()
+
+    def test_round16_movepose_leanfor_rejects_infinite_speed(self) -> None:
+        p = self.pose
+        self.assertIn("if not speed or speed ~= speed or math.abs(speed) == math.huge or speed <= walk then", p)
+        self.assertEqual([35, 115, 143, 149, 193, 196], [i for i, line in enumerate(code(p).splitlines(), 1) if TURN_GUARD.search(line)])
+        self.same_map_copy(POSE, MAP_POSE)
+        self.baseline_ok()
