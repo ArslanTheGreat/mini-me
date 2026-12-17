@@ -391,6 +391,12 @@ function PickaxeClip.patternStep(state, dt: number)
 		activeStage = 0
 	end
 	state.activeStage = math.floor(activeStage)
+	-- Pass 21 round 1: a corrupted elapsed clock must not error or poison the active swing timer.
+	local elapsed = tonumber(state.elapsed)
+	if not elapsed or elapsed ~= elapsed or elapsed < 0 or math.abs(elapsed) == math.huge then
+		elapsed = 0
+	end
+	state.elapsed = elapsed
 	state.idle += step
 	if state.activeStage ~= 0 then
 		local fromStage = state.activeStage
