@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:28 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 16: Streak afterglow (TEST ONLY)
+
+- **Round 16:** Slash linger stayed the same during a hit streak, so the streak did not extend the arc. Add PickaxeJuice.hitStreakAfterglow(streak) clamped to 0..0.24 and 1.0..1.14, and multiply slash seconds by it after the stage afterglow. Focused test `scripts/test/test_pickaxe_feel_pass4_round16.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:27 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 15: Streak pitch (TEST ONLY)
 
 - **Round 15:** Hit sounds stayed at the same flat pitch through a streak, so rapid hits did not lift. Add PickaxeJuice.hitStreakPitch(streak) clamped to 0..0.24 and 1.0..1.12, multiply the hit sound pitch by it in PickaxeJuiceClient, and update the pass 2 round 16 reach pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round15.py` failed first then passed.
