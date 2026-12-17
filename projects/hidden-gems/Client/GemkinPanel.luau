@@ -294,14 +294,32 @@ task.defer(function()
 	task.wait(1)
 	placeButton()
 end)
-local camera = workspace.CurrentCamera
-if camera then
-	camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-		placeButton()
-		if panel.Visible then
-			fitPanel()
-		end
-	end)
+local boundCamera = nil
+local viewportConn = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if camera == boundCamera then
+		return
+	end
+	if viewportConn then
+		viewportConn:Disconnect()
+		viewportConn = nil
+	end
+	boundCamera = camera
+	if camera then
+		viewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			placeButton()
+			if panel.Visible then
+				fitPanel()
+			end
+		end)
+	end
+	placeButton()
+	if panel.Visible then
+		fitPanel()
+	end
 end
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+bindCamera()
 print("[Gemkin] button ready above the bottom row, panel hidden")
 return "GemkinPanel ready"

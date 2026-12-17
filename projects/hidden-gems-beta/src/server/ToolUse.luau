@@ -91,9 +91,19 @@ local JOBS = {
 			print(string.format("[ToolUse] %s bandage: no Humanoid, nothing healed", player.Name))
 			return false
 		end
+		local health = tonumber(hum.Health)
+		if health == nil or health ~= health or health == math.huge or health == -math.huge then
+			print(string.format("[ToolUse] %s bandage: health is not finite, nothing healed", player.Name))
+			return false
+		end
 		if hum.Health <= 0 then
 			print(string.format("[ToolUse] %s bandage: already down, nothing healed", player.Name))
 			return false
+		end
+		local maxHealth = tonumber(hum.MaxHealth)
+		if maxHealth == nil or maxHealth ~= maxHealth or maxHealth == math.huge or maxHealth == -math.huge or maxHealth <= 0 then
+			maxHealth = 100
+			hum.MaxHealth = maxHealth
 		end
 		hum.Health = math.min(hum.MaxHealth, hum.Health + 25)
 		setFor(player, "Bandaged", 8)

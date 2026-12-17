@@ -35,6 +35,14 @@ local function gateCount()
 	return n
 end
 
+local function yawOf(gate)
+	local raw = gate:GetAttribute("ArriveYaw")
+	if type(raw) ~= "number" or raw ~= raw or raw == math.huge or raw == -math.huge then
+		return 0
+	end
+	return raw
+end
+
 local function send(player, gate)
 	local targetName = gate:GetAttribute("Target")
 	local target = type(targetName) == "string" and holder and holder:FindFirstChild(targetName)
@@ -42,7 +50,7 @@ local function send(player, gate)
 		return
 	end
 	local pos = target:GetAttribute("ArrivePos")
-	local yaw = target:GetAttribute("ArriveYaw") or 0
+	local yaw = yawOf(target)
 	if typeof(pos) ~= "Vector3" then
 		return
 	end
