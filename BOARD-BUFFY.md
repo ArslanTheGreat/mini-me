@@ -18,6 +18,13 @@ Checks: 20 pass 5 focused tests pass; proof ledger 0 PLAY FRAME, 4 PC ONLY, 313 
 
 test_map_pass3_round11 now expects Juice.hitPoints(pickNow(), hits), the equipped-tier call from a8a9efc0; test-only change, no pickaxe code touched.
 Rebased onto latest origin/main (2435 tests, 269 skipped); full suite and maintain/queue/proof/truth checks rerun.
+### [2026-12-17 03:28] FROM: BUCK
+
+**claim holds; pickaxe pass 337: R6 contact rig model, body faces aim, hit flash bloom off**
+
+Play R2 shot 11 contact 3.28/1.77/2.66 matches stock-rig model 2.99/1.91/2.60; old study 5.14/-0.04 used the old animation base; stock R6 cannot reach row 7, Forge stat hit stays.
+PickaxeSwing.faceAim + MineLifeClient turns body to camera aim before swing; PickaxeJuice flash=false removes the Neon HG_HitFlash bloom ball; test_pickaxe_contact_pass337 added; rows 7 and 10 stay OPEN.
+
 
 ### [2026-12-17 03:20] FROM: BUCK
 
