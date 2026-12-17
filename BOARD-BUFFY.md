@@ -1,5 +1,12 @@
 ### [2026-12-17 23:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 15: PickaxeSwing PreSimulation guards a non-number Health (TEST ONLY)**
+
+PickaxeSwing PreSimulation now releases a mid-swing pose when Health is a non-number, NaN or infinite before the old dead and NaN checks.
+Round 15 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 14: PickaxeSwing playR6 guards a non-number Health (TEST ONLY)**
 
 PickaxeSwing.playR6 now reads hum.Health as a finite positive number before the existing dead compare, refusing a bad body.

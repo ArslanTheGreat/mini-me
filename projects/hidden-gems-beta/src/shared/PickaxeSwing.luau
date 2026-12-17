@@ -417,6 +417,12 @@ RunService.PreSimulation:Connect(function(dt)
 			active[character] = nil
 			continue
 		end
+		-- Pass 20 round 15: a non-number, NaN or infinite Health mid-swing releases the pose at once.
+		if hum and (type(hum.Health) ~= "number" or hum.Health ~= hum.Health or math.abs(hum.Health) == math.huge) then
+			PickaxeSwing.release(character)
+			active[character] = nil
+			continue
+		end
 		if hum and type(hum.Health) == "number" and hum.Health <= 0 then
 			PickaxeSwing.release(character)
 			active[character] = nil
