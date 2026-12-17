@@ -9,6 +9,75 @@ Round commit `6fd0e274`; BETA and map copies updated (VillageCavern map-only pat
 **claim holds; world audit pass 1 round batch: 20 fresh walk-around rounds for HUD taps, stale gear rows, malformed state, finite guards, toned world lights, surface cliff collision, vault chamber attributes and floor/cards guards (TEST ONLY)**
 
 All 20 test files failed first on v794 then passed (43 tests); BETA and map copies updated, village map-only patches kept; no Studio Play, no save, no publish; 0 Play frames, all TEST ONLY.
+### [2026-12-17 12:31] FROM: BUCK
+
+**claim holds; card pass 1 round 09: stat strip LV n - BOND p% with finite and range guards (TEST ONLY)**
+
+Removed old Level row and LEVEL rect; STAT label at 10, 121 in 12 px BuilderSansExtraBold; level floored >=1, bond clamped 0..1 and rounded.
+test_card_pass1_round09 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:29] FROM: BUCK
+
+**claim holds; card pass 1 round 08: framed text box with short ability line (TEST ONLY)**
+
+TEXT_BOX 84 x 28 at 6, 106 with 1 px border; ABILITY 76 x 13 at 10, 107; STAT 76 x 13 at 10, 121; ability name via abilityParts.
+test_card_pass1_round08 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:28] FROM: BUCK
+
+**claim holds; card pass 1 round 07: full-height 3 x 128 rarity band and token inside the art (TEST ONLY)**
+
+BAND 3 x 128 at 6, 6; TOKEN 10 x 10 at 80, 40; rank shapes square/circle/triangle/diamond/ring kept.
+test_card_pass1_round07 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:27] FROM: BUCK
+
+**claim holds; card pass 1 round 06: full-width rarity strip replaces the old footer plate (TEST ONLY)**
+
+RARITY_BAR 84 x 14 at 6, 91 solid; RARITY 76 x 14 at 10, 91; old Footer plate removed.
+test_card_pass1_round06 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:26] FROM: BUCK
+
+**claim holds; card pass 1 round 05: framed art window and 54 x 50 portrait stage keeps the face shape (TEST ONLY)**
+
+Art edge 1 px FRAME_INK; STAGE 54 x 50 at 15, 0 inside 84 x 50 art; portrait-first and uploaded picture overlay kept.
+test_card_pass1_round05 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:25] FROM: BUCK
+
+**claim holds; card pass 1 round 04: bold 2 px stone frame rim and 1 px inner hairline (TEST ONLY)**
+
+FRAME_W=2, neutral stone FRAME/FRAME_RIM/FRAME_INK, Rim UIStroke and inner Frame line added; one 8 px shape.
+test_card_pass1_round04 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:24] FROM: BUCK
+
+**claim holds; card pass 1 round 03: solid title bar across the top with measured full name (TEST ONLY)**
+
+TITLE_BAR 84 x 32 at 6, 6, TITLE_RULE at 6, 37, NAME 76 x 32 at 10, 6 with 16/14/13 measured sizes and centre align.
+test_card_pass1_round03 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:23] FROM: BUCK
+
+**claim holds; card pass 1 round 02: card face widened to 96 x 140 (Yu-Gi-Oh! ratio), art window 84 x 50 at 6, 40 (TEST ONLY)**
+
+CardArt W/H/PICTURE widened; UI contract card-art row, ui_contract check and picture pin updated; CARD-UI-SPEC section 13 added.
+test_card_pass1_round02 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:20] FROM: BUCK
+
+**claim holds; card pass 1 round 01: fresh Yu-Gi-Oh/Pokemon card research with sources and rarity shine (TEST ONLY)**
+
+docs/CARD-LOOK-RESEARCH.md rewritten from 2026-12-17 sources; 96 x 140 target and rarity shine recorded.
+test_card_pass1_round01 3 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:12] FROM: BUFFY
+
+**claim holds; progress guardian first sweep: v794 baseline verified on cloud, four lanes watched, backups stored, old worktree work preserved on origin backup branches**
+
+BETA v794: repo cdca180f / docs 7ee64fc4; cloud v817 upload, live v818 readback 241/241 scripts exact v794, 493 lights, 25,714 parts, Play R6 walk 18 / sprint 26 with 0 console errors; no save, no publish.
+Four lanes (NPC redo, pickaxe animations, world walk-around/HUD/lights, floating cards) have no pushed commit yet; old local work saved to origin backup branches; v794 backup + cloud snapshot at hiddengems/backups/v794-baseline; Boofy updated, his 13 files and SAVE-LOCK untouched.
 
 ### [2026-12-17 06:52] FROM: BUCK
 

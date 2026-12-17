@@ -7,6 +7,12 @@
 **Checks:** fail-first `Ran 43 tests in 0.008s`, `FAILED (failures=25)` with every round failing; focused post-fix `Ran 43 tests in 0.006s`, `OK`; stale in-lane pins in `test_map_pass4_round19` and `test_stamina` updated and focused `Ran 7 tests`, `OK (skipped=3)`; pre-mirror full suite `Ran 3840 tests in 62.647s`, `FAILED (failures=4, skipped=1787)` where only 2 count-mirror and the 2 fixed pins failed; `proof_ledger.py --check` clean after 20 rows; `maintain.py --ack-source --write --tests 3840` mirrors 3840 tests; final full suite after mirror `Ran 3840 tests in 62.694s`, `OK (skipped=1787)`; proof ledger clean (0 PLAY FRAME, 4 PC ONLY, 1094 TEST ONLY).
 
 **Owed Play:** all 20 pass 1 rounds and earlier map/world TEST ONLY work remain owed; exact TahaLaptop Studio Play checklist is in `docs/WORLD-AUDIT-PASS1.md` close-out. No round marked done until real Studio Play frames exist.
+## Update 2026-12-17 12:10 Central (Thursday) (BUFFY) - progress guardian first sweep: v794 baseline, four lanes, backups
+
+- **Source of truth:** `origin/main`; baseline restore `cdca180f` / docs `7ee64fc4` present; tip `99b0e966` is Lost Meridian / Hollow Lanterns only. `baseline.py verify` -> `BASELINE OK`. Cloud BETA reads v818 (upload v817 at 15:16 UTC): 241/241 scripts exact v794, 493 lights, 25,714 parts, manifest 11/14 (known `HG_TravelDoors` gap), Play R6 loaded with 0 console errors, walk 18 / sprint 26, `HG_PoseLean` 0 -> 8.9, turn-bank / bank / waist / camera-roll attributes present at 0. No save, no publish.
+- **Four lanes from v794:** NPC redo, pickaxe animations, world walk-around/HUD/lights, floating cards. At 12:10 Central none has a pushed commit on `origin/main` yet; guardian sweep flags this.
+- **Preserved old work:** pushed to `origin` backup branches `backup/guardian-local-main-2026-12-17` (`547e15fd`), `backup/guardian-npc-pass2-2026-12-17` (`f59b19b9`), `backup/guardian-pass18-wip-2026-12-17` (`67bae8f0`), plus `backup/local-round6-f19e8ee3`, `backup/pre-pull-24fa3f9`, `pc-local-movement-5ec75ed`; no reset, no force-push, not merged into `main`.
+- **Backups:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (v794 RBXL copies, 241-script manifest, fresh cloud v818 snapshot, WIP patches, stash patches); details in `docs/WHERE-WE-ARE.md` top. Boofy updated at top of `BOARD-BOOFY.md`; `SAVE-LOCK.md` and his 13 read-only files untouched.
 
 ## Update 2026-12-17 05:52 Central (Thursday) - movement audit pass 23 closed on the repo side (TEST ONLY)
 
