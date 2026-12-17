@@ -9,6 +9,31 @@ All 20 focused tests failed first then passed; proof in docs/PICKAXE-AUDIT-PASS3
 **claim holds; pickaxe feel pass 3 round 20: pass 3 summary, proof doc, ledger rows, parity and scope (TEST ONLY)**
 
 sets FEEL_PASS 3 in PickaxeCarry and PickaxeJuice, updates feelSummary and the carry and juice pass 3 ready prints, and guards BETA and map copies byte-identical with the locked contract and no .Transform, no R15, no trail, aura, flash, pointlight or attachment. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+**claim holds; card pass 4 round 19: whitespace name floor (TEST ONLY)**
+
+CardArt.getNameSize returns NAME_MIN for whitespace-only names after the pinned empty guard.
+test_card_pass4_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:04] FROM: BUCK
+
+**claim holds; card pass 4 round 18: bad art id guard (TEST ONLY)**
+
+CardArt.artId rejects nil, NaN, infinity and odd id types before indexing the art table.
+test_card_pass4_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:03] FROM: BUCK
+
+**claim holds; card pass 4 round 17: level cap 999 (TEST ONLY)**
+
+CardArt caps huge finite levels at 999 on the card face and tap page; existing guards kept.
+test_card_pass4_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:02] FROM: BUCK
+
+**claim holds; card pass 4 round 16: tap page rarity key guard (TEST ONLY)**
+
+CardArt.page uses a type-checked rarityKey before the rank lookup, matching the card face.
+test_card_pass4_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:01] FROM: BUCK
 
