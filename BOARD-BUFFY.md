@@ -1,3 +1,9 @@
+### [2026-12-17 12:54] FROM: BUCK
+
+**claim holds; world audit pass 1 merged with guardian sweep 2 and NPC pass 1: 3933 test mirror, 43 world tests pass, seven card failures and 13 NPC luau-binary errors remain outside this lane (TEST ONLY)**
+
+Merge `33952111` kept both sides of board/README/progress; mirror updated to 3933; 7 card failures and 13 NPC tests needing `.tools/luau` are outside this lane and untouched; all 20 world pass 1 tests, pins, proof ledger and maintain checks pass; no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
+
 ### [2026-12-17 12:51] FROM: BUCK
 
 **claim holds; world audit pass 1 merged with pickaxe feel pass 1 and card round 20: 3913 test mirror, 43 world tests pass, seven outside-lane card failures remain untouched (TEST ONLY)**
