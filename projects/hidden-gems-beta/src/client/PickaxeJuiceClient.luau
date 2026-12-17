@@ -1030,7 +1030,8 @@ end
 local function bannerWidth(): number
 	local camera = workspace.CurrentCamera
 	local screen = camera and camera.ViewportSize.X or 0
-	if type(screen) ~= "number" or screen <= 0 then
+	-- Pass 19 round 18: NaN and infinite viewport widths must use the 320 fallback.
+	if type(screen) ~= "number" or screen ~= screen or screen <= 0 or math.abs(screen) == math.huge then
 		screen = 320
 	end
 	return math.min(520, math.max(220, screen - 24))
@@ -1119,7 +1120,12 @@ local function showBannerNow(text: string)
 	end
 	bannerTween = TweenService:Create(banner, TweenInfo.new(0.18), { TextTransparency = 0, BackgroundTransparency = 0.12 })
 	bannerTween:Play()
-	task.delay(CONFIG.bannerSeconds, function()
+	-- Pass 19 round 17: a corrupted banner seconds value must fall back before task.delay.
+	local bannerSeconds = tonumber(CONFIG.bannerSeconds) or 2.4
+	if bannerSeconds ~= bannerSeconds or bannerSeconds <= 0 or math.abs(bannerSeconds) == math.huge then
+		bannerSeconds = 2.4
+	end
+	task.delay(bannerSeconds, function()
 		if token ~= bannerToken then
 			return
 		end

@@ -1,3 +1,10 @@
+### [2026-12-17 22:50] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 17: PickaxeJuiceClient.showBannerNow sanitizes banner seconds (TEST ONLY)**
+
+showBannerNow now reads bannerSeconds as a number, falls back to 2.4 when it is non-finite or not positive, and passes that sanitized local to task.delay. Test scripts/test/test_pickaxe_pass19_round17.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
 ### [2026-12-17 22:49] FROM: BUCK
 
 **claim holds; pickaxe audit pass 19 round 16: PickaxeJuiceClient.floatNumber sanitizes number timing, rise and sizes (TEST ONLY)**
