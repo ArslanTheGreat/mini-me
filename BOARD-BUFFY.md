@@ -1,3 +1,9 @@
+### [2026-12-17 05:36] FROM: BUCK
+
+**claim holds; map audit pass 20 merged with current main (NPC pass 1, movement pass 22): 20 fresh rounds, 41 tests, all TEST ONLY, 0 Play frames**
+
+Merge 169cf66e kept both sides of board, handoff, where-we-are, ledger, feed and mirror. NPC pass 1 made TownDresser a clean no-op and superseded the old round 10 tool-head fix, so round 10 now guards map Client/Top/OreTeamInput reach, touch points and root class (its test failed first, then passed; test_npc_pass1 passes). Round commit d5e875d9; proof docs/MAP-AUDIT-PASS20.md, 20 TEST ONLY ledger rows (1032 TEST ONLY total), merged full suite 3757 tests with 2 count-mirror fixed to 3757 and 2 outside-lane failures remaining; map pass tests 1124 OK; SAVE-LOCK.md read only; no save, no publish, no Studio or bridge touch; Studio v755/v794 travel-door debt stays with the local audit chat; Play frames still owed.
+
 ### [2026-12-17 05:31] FROM: BUCK
 
 **claim holds; map audit pass 20 closed on the repo side: 20 fresh rounds, 41 tests, all TEST ONLY, 0 Play frames**
