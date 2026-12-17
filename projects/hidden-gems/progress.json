@@ -15,6 +15,10 @@
       "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites."
     },
     {
+      "title": "World audit pass 7: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
+      "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites. R2: FindGround rock lips and seam ledge now have CanTouch=false in both copies."
+    },
+    {
       "title": "Pickaxe audit pass 19: 20 fresh TEST ONLY rounds for carry, swing, pickaxe juice, core pool and Regrow guards",
       "detail": "TEST ONLY, 0 Studio Play frames, no save or publish. 20 fresh pass 19 rounds in projects/hidden-gems-beta with byte-identical map copies, each with a test failing first, a fix, a passing focused test, proof in captures/pickaxe-audit-pass19/round-01..20 with a real commit hash, a pickaxe pass 19 TEST ONLY ledger row and a Central-time FROM: BUCK claim-holds board heading. Fixed carry stepClamped blend dt, HGGrip joint found on Right Arm as well as Handle, Tool class check in targetFor/attach, loops and resets counter sanitize in patternStep, measure hand BasePart guard, pitch spread bounds, fractional hitPoints floor, clip FPS trail window, impactFrameMaxPerSecond, flash seconds/size, shake row seconds/amplitude, slash shape config, impact frame tween cancel on new hit/reset, impact tint config, floatNumber config, banner seconds, bannerWidth non-finite width, HG_CorePool reuse of existing HG_CoreFlash parts and Regrow attribute sanitize in MiningService.onPrompt. Stale pins updated in earlier pickaxe tests. All 743 pickaxe/carry tests pass; full suite 4577 tests OK (skipped=1871); R6 C0 only, never Right Shoulder.Transform, no R15; SAVE-LOCK.md and Boofy read-only files untouched; hit stays stat-driven at contact frame 7 and pick head stays visual only."
     },
@@ -1119,7 +1123,7 @@
   ],
   "checks": [
     "Card look pass 11 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass11_roundN tests failed first then passed; focused card suite 339 OK (skipped=34); full suite Ran 4598 tests OK (skipped=1871); BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4628 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4633 Python tests mirrored.",
     "Pickaxe audit pass 19 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 743 tests OK (skipped=223); full suite Ran 4577 tests, OK (skipped=1871); proof_ledger check, queue_check and maintain check pass with mirror 4577; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 10 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass10_roundN tests failed first then passed; focused card suite OK (skipped=31); full discovery count 4576; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
     "Card look pass 2 repo checks (TEST ONLY, 0 Studio Play frames): test_card_look_pass2.py 12 OK; test_card*.py 315 OK (skipped=34); test_ui_contract.py 2 OK; BETA/map CardArt, GirlCardsClient and GirlCompanions byte-identical; proof_ledger.py --check and queue_check clean; maintain mirror synced to the full-suite count.",
@@ -1354,7 +1358,8 @@
     "NPC pass 6 v794 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_npc_pass6_roundN tests failed first then passed; pass 1-6 NPC regression 120 OK; proof_ledger.py --check clean; People/TownFolk/NpcTalk/TalkBox BETA-map copies byte-identical; maintain mirror clean; full-suite verdict in docs/NPC-AUDIT-PASS6.md; 0 NPC failures, out-of-lane movement pass 24 failures left untouched; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "python3 scripts/maintain.py --check --tests 4515 and proof_ledger.py --check passed for world pass 6 close-out.",
     "python3 scripts/maintain.py --check passed at 4547 tests after world pass 6 close-out merge; proof_ledger.py --check passed.",
-    "Focused test_world_pass7_round1 passed; R1-R10 tests fail-first checked."
+    "Focused test_world_pass7_round1 passed; R1-R10 tests fail-first checked.",
+    "Focused test_world_pass7_round2 passed; R11-R15 fail-first checked."
   ],
   "not_proven": [
     "Card look pass 2 Studio Play picture is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every change is TEST ONLY, no save and no publish, and by Master's rule a pass with no picture is not closed on the Play side.",
@@ -3322,10 +3327,11 @@
     "0 Studio Play frames; runtime travel prompt not viewed in Studio.",
     "NPC pass 6 area outfits/faces/skin/accent and invalid colour/id fallbacks, role breathing, area sway, paused walker stillness, root C0 roll, speed-scaled shoulder roll, case-insensitive doorway clearance, 12.5-stud fallback spacing, dt stuck nudge, clipped line punctuation, title-cased fallback names, TalkBox hide/scan cleanup and Guidance prompt prune/dedupe are source/headless-tested only; check on TahaLaptop in real Studio Play with frames and zero Output errors.",
     "Studio Play checklist remains owed on TahaLaptop; 0 Studio Play frames in pass 6.",
-    "Studio Play on TahaLaptop still owed for the BETA spawn/seam look; no Play frames in this pass."
+    "Studio Play on TahaLaptop still owed for the BETA spawn/seam look; no Play frames in this pass.",
+    "Studio Play on TahaLaptop still owed for walking over the find steps and seam ledge; no Play frames in this pass."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "e9f4983062331a5562d49f457a5814183098c64af2f8ad02835ae627b45a993f",
+  "content_hash": "585149bd23454ab39c80a28d2e6502ddcd6653345360d8e52330a5c2a964d4af",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
@@ -3562,6 +3568,7 @@
     "World pass 6 R6: BETA VillageCavern strict cut-piece and spawn types match map.",
     "World pass 6 close-out: 20 of 20 rounds fixed, mirror 4515 (TEST ONLY).",
     "World pass 6 close-out: 20 of 20 rounds fixed, mirror 4547 (TEST ONLY); map Guidance prompt guards/prune landed.",
-    "BETA VillageCavern boot now runs MoodLight after RusticLook to tone bright whites and cap map lights (TEST ONLY)."
+    "BETA VillageCavern boot now runs MoodLight after RusticLook to tone bright whites and cap map lights (TEST ONLY).",
+    "FindGround lips and seam ledge now disable touch like the steps (TEST ONLY)."
   ]
 }

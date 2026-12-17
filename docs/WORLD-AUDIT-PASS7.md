@@ -14,4 +14,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round1.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - FindGround lips and seam ledge touch flags
+
+- **Fault / gap:** FindGround set CanCollide and CanQuery on its generated rock lips and seam ledge but left CanTouch at the default true, unlike its steps, so touch probes and touch events could still fire on the trim.
+- **Fix:** Set CanTouch = false on both generated Find lip parts and the Seam ledge in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass6_round2.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

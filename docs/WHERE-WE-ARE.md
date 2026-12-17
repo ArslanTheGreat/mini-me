@@ -2,6 +2,11 @@
 
 - 20 fresh pass 11 rounds closed on the repo side for wider Yu-Gi-Oh/Pokemon floating card look: `Back inset top`, `Back drop base`, `Binder rule`, `Mount base`/`Mount top`, `Detail top`/`Detail rule`/`Detail foot`/`Detail mount`, Escape closes detail first, safe `CARD - name` title and dark stroke, detail scroll reset, safe detail and grid ids, `detailGirlId` cleanup, title reset on bad target, sentence text truncate, `Title start`/`Title end` caps and pass 11 guard. Focused card suite OK (skipped=39); full discovery count 4598; 0 Studio Play frames; checklist owed on TahaLaptop. `test_map_pass3_round5` fixed outside lane and passes.
 
+## Update 2026-12-17 17:16 Central - world audit pass 7 round 2 (TEST ONLY)
+
+- FindGround lips and seam ledge touch flags fixed (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:12 Central - world audit pass 7 round 1 (TEST ONLY)
 
 - BETA VillageCavern boot now starts MoodLight after RusticLook (TEST ONLY).
