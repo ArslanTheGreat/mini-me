@@ -1,0 +1,29 @@
+# Movement audit pass 18 (R6, TEST ONLY)
+
+Started 2026-12-17 (Central, Chicago time). Repo base on `main`: pass 17 closed at
+`e7b2b835`; pass 18 starts after a fresh clone of `ArslanTheGreat/mini-me`.
+Movement chat only. This cloud chat has no Studio: **every round stays TEST ONLY**
+until real Studio Play frames prove it. No save, no publish, `SAVE-LOCK.md` is never
+touched. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Motion
+is matched to Master's MP4 clips, not only numbers.
+
+**Rules kept:** fresh faults only, not repeats of passes 1 to 17. Boofy's 13
+read-only files stay untouched (`HudLayout`, `HudButtons`, `HudClient`,
+`VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`, `HudNotices`, `BagClient`,
+`Config`, `GuidanceHud`, `WalletHud`, `Boot`). Other runs' work and tests stay
+alone. Gait R3 (`7aef911e`) and pass 17 fixes stay in place. Open owner calls stay
+open: sprint lean 30-35 vs 18-20, backward sprint block `BACKWARD_DOT -0.2`, tier
+gate prompt, 320 px HUD overlap, canonical names, 7 notyet girls, Boofy authorship,
+old headingless commits.
+
+**Tree pins held all pass:** `MovePoseRunner.luau` 735 lines, lines 193/194 and
+535/536; guarded `MovePose.luau` lines `[35,115,143,149,193,196]`; baseline four
+guards (`turn`, `walkReverse`, `turnAlign.RigidityEnabled`, walk clip id).
+`MovePose` and `MoveClip` map copies stay byte-identical (MovePose map copy,
+MoveClip map copy); other movement map copies are synced with their BETA fixes.
+
+### Round 01 - report scaffold, pass 17 base and prior counts (test)
+**Roasted:** Pass 17 stood at `e7b2b835`, but pass 18 started with no test file, no report, no ledger rows and no fresh fail-first round. The movement lane could regress into the same non-finite faults because nothing checked Health ordering, infinite dt, non-finite wall fields, stale retry loops or attribute echoes. The prior report list also needed proof that passes 1 to 17 stayed intact.
+**Fixed:** Added `scripts/test/test_movement_pass18.py` with 20 planned fresh round methods and `docs/MOVEMENT-AUDIT-PASS18.md`; added the ledger row. Round 01 test fails first when the report is missing, then passes with the tree pins, priors and baseline intact.
+**Verified:** TEST ONLY. Round 01 test failed first with `docs/MOVEMENT-AUDIT-PASS18.md is missing`, then passed after the report and ledger row. `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

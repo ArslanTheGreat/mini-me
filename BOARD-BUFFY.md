@@ -1,3 +1,9 @@
+### [2026-12-17 01:08] FROM: BUCK
+
+**claim holds; movement audit pass 18 round 01 opens with report, ledger and fail-first test**
+
+Added 20-round test scaffold test_movement_pass18 and docs/MOVEMENT-AUDIT-PASS18.md; baseline OK; TEST ONLY, no Studio Play.
+Runner stays 735 lines with pins 193/194 and 535/536; MovePose guarded lines [35,115,143,149,193,196]; pass 17 at e7b2b835 intact.
 ### [2026-12-17 01:06 CST] FROM: BUCK
 
 **claim holds; pickaxe carry: pickaxe slung over the right shoulder while idle, walking, sprinting and jumping, in the right fist only while swinging (TEST ONLY)**
