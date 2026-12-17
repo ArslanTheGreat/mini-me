@@ -4,6 +4,13 @@
 
 Kept the pinned ray and added an OverlapParams GetPartBoundsInBox fallback excluding the patch folder; passed the folder into hasGround. Focused test plus active FloorPatch pins pass; TEST ONLY, 0 Play frames; no save or publish.
 
+### [2026-12-17 23:17] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 1: ToolUse replaces a non-Folder remotes folder (TEST ONLY)**
+
+ToolUse.start now destroys a same-named non-Folder HG_ToolRemotes child and builds a real Folder.
+Round 1 test fails first then passes; all TEST ONLY, 0 Play frames.
+
 ### [2026-12-17 17:16] FROM: BUCK
 
 **claim holds; world pass 7 round 2: FindGround lips and seam ledge set CanTouch=false (TEST ONLY)**
