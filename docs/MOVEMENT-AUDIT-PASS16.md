@@ -78,3 +78,9 @@ existed.
 **Verified:** TEST ONLY. Baseline OK; prior reports intact; `test_movement_pass16.py`
 round 01 fails first without the report and passes with it.
 **New problems:** none from the tree; fresh faults are audited in rounds 02 to 18.
+
+### Round 02 - MovePose.alpha rejects NaN dt (fix)
+**Roasted:** `MovePose.alpha(dt, seconds)` tested `if not dt or dt <= 0`, which a NaN dt passes because every comparison with NaN is false. `0.1 ^ (NaN / seconds)` then returned NaN, so a single NaN dt poisoned `MovePose.ease`, `easeHeadingYaw`, `turnToward`, `easePose` and `easeLift`: yaw, lean, stride and FOV all became NaN instead of holding. The pass 16 guard test failed first on the old source: it `assertIn` the NaN guard and models `alpha(NaN, 0.18)` = 0 against the old NaN.
+**Fixed:** `projects/hidden-gems-beta/src/shared/MovePose.luau` line 94 now reads `if not dt or dt ~= dt or dt <= 0 then`; a NaN dt returns 0 (hold), zero/negative still return 0, and a positive dt keeps the same 90% ease. No guarded line or line count moved.
+**Verified:** TEST ONLY. `test_movement_pass16.py` round 02 passes; `python3 scripts/baseline.py verify` OK; guarded `MovePose` lines stay `[35,115,143,149,193,196]`.
+**New problems:** none new; NaN dt into the step, runner turn and runner tick is handled in rounds 03 to 05.

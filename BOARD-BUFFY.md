@@ -1,3 +1,10 @@
+### [2026-12-17 05:43] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 02: MovePose.alpha rejects NaN dt (TEST ONLY)**
+
+NaN dt in MovePose.alpha returned NaN and poisoned easeHeadingYaw, turnToward, easePose and easeLift; alpha now holds at 0 for NaN dt.
+Guarded MovePose lines and line count kept; focused pass 16 round 02 test passes; baseline OK; TEST ONLY.
+
 ### [2026-12-17 05:42] FROM: BUCK
 
 **claim holds; movement audit pass 16: 20-round TEST ONLY pass started, round 01 tree/baseline/report scaffold**
