@@ -199,9 +199,10 @@ local function onPrompt(player, model, quiet)
 		end
 	end
 	s.lastHit[player.UserId] = now
-	local needed = model:GetAttribute('Hits') or 2
+	-- Pass 6 round 19: the default Hits count must match PhysicalMining's 4-hit default.
+	local needed = model:GetAttribute('Hits') or 4
 	if type(needed) ~= 'number' or needed < 1 then
-		needed = 2
+		needed = 4
 	end
 	local hits
 	if quiet then

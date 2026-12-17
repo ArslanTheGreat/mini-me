@@ -146,6 +146,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 6 round 19** - MiningService uses the same 4-hit default as PhysicalMining. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round19.py`. Proof: `captures/pickaxe-audit-pass6/round-19/`.
+
 - **Pass 6 round 18** - ToolOwn.equip refuses overlapping Equip calls for one player. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round18.py`. Proof: `captures/pickaxe-audit-pass6/round-18/`.
 
 - **Pass 6 round 17** - PickaxeJuiceClient.ensurePool rebuilds when a pooled part is missing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round17.py`. Proof: `captures/pickaxe-audit-pass6/round-17/`.
