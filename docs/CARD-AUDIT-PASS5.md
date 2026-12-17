@@ -47,4 +47,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round05.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - NOT MET zone label control cleanup
+
+- **Fault / gap:** the zone name on the NOT MET veil was type-guarded but control characters passed raw into the label, so newlines and tabs could break the line.
+- **Fix:** after the pinned `local zoneName`, add `zoneName = string.gsub(zoneName, "%c+", " ")`. The pinned guard, veil, tag and Where layout stay.
+- **Test:** `scripts/test/test_card_pass5_round06.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

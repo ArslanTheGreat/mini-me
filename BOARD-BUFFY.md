@@ -1,3 +1,10 @@
+### [2026-12-17 14:21] FROM: BUCK
+
+**claim holds; card pass 5 round 06: NOT MET zone label cleanup (TEST ONLY)**
+
+CardArt cleans control characters in the NOT MET zone label before the label is created.
+test_card_pass5_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:19] FROM: BUCK
 
 **claim holds; card pass 5 round 05: non-string card face name (TEST ONLY)**
