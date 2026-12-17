@@ -1,5 +1,12 @@
 ### [2026-12-17 01:27] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 18: PickaxeCarry clears the carry when the Humanoid dies (TEST ONLY)**
+
+A dead body kept its slung carry until respawn or unequip, because nothing detached the state on Humanoid.Died.
+attach now connects Humanoid.Died to detach the tool, and detach and reset disconnect and clear that handler. Focused pass 12 round 18 test passes; all 441 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:27] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 17: PickaxeCarry.step clears stale flags when the grip joint is missing (TEST ONLY)**
 
 When the handle or HGGrip joint disappeared while the tool stayed in the character, step returned without clearing HG_PickCarry, leaving a false carry readback.

@@ -172,6 +172,15 @@ local function clearAttributes(character, tool)
 	end
 end
 
+local function disconnectDied(st)
+	if st and st.diedConn then
+		pcall(function()
+			st.diedConn:Disconnect()
+		end)
+		st.diedConn = nil
+	end
+end
+
 local function restore(st)
 	if st and st.joint and st.joint.Parent and st.restC0 then
 		pcall(function()
@@ -346,6 +355,7 @@ function PickaxeCarry.attach(tool, character)
 		return state
 	end
 	if state then
+		disconnectDied(state)
 		restore(state)
 		clearAttributes(state.character, state.tool)
 	end
@@ -360,7 +370,17 @@ function PickaxeCarry.attach(tool, character)
 		torso = nil,
 		handle = nil,
 		joint = nil,
+		diedConn = nil,
 	}
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	if hum then
+		state.diedConn = hum.Died:Connect(function()
+			-- Pass 12 round 18: death clears the slung carry at once instead of leaving it on the body.
+			if state and state.tool == tool and state.character == character then
+				PickaxeCarry.detach(tool, character)
+			end
+		end)
+	end
 	ensureBound()
 	return state
 end
@@ -368,6 +388,7 @@ end
 function PickaxeCarry.detach(tool, character)
 	local st = state
 	if st and (not tool or st.tool == tool) and (not character or st.character == character) then
+		disconnectDied(st)
 		state = nil
 		restore(st)
 		clearAttributes(st.character, st.tool)
@@ -385,6 +406,7 @@ function PickaxeCarry.reset()
 	local st = state
 	state = nil
 	if st then
+		disconnectDied(st)
 		restore(st)
 		clearAttributes(st.character, st.tool)
 	end
