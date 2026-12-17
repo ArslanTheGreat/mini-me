@@ -131,3 +131,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 18 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** fall and land, including a frame where state.fallSpeed is still 0; Landing.landed gets the real downward speed, damage and crater tiers match the fall, and HG_Damage is finite.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 19 - FootDust crater surface finite guards (fix)
+**Roasted:** FootDust.showCrater accepted a landing normal, position and fall height without finite checks. A NaN or infinite normal passed normal.Y < cos(maxTilt) because NaN comparisons are false, then hit CFrame.lookAt or normal:Cross with invalid vectors; NaN fall height sized and threw chunks from non-finite values.
+**Fixed:** showCrater now rejects non-finite position components, non-finite normal components and a non-number, NaN, infinite or below-minFall fallHeight before the tilt and crater pool work.
+**Verified:** TEST ONLY. Round 19 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** land on a flat top with a corrupt normal, position or fall height via probe; no crater or chunks are created and no error or NaN part size appears; a normal landing still makes the crater.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

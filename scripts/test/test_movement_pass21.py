@@ -455,3 +455,31 @@ class MovementPass21Test(unittest.TestCase):
         self.assertEqual(0.0, fall_value(float("nan"), float("nan")))
         self.same_map_copy("shared/Landing.luau")
         self.baseline_ok()
+
+    def test_round19_footdust_crater_normal_position_finite(self) -> None:
+        d = code(SRC / "client" / "FootDust.luau")
+        block = self.section(d, "local function showCrater", "local slot = craterSlots[index]")
+        pos = "if position.X ~= position.X or position.Y ~= position.Y or position.Z ~= position.Z or math.abs(position.X) == math.huge or math.abs(position.Y) == math.huge or math.abs(position.Z) == math.huge then return false end"
+        nor = "if normal.X ~= normal.X or normal.Y ~= normal.Y or normal.Z ~= normal.Z or math.abs(normal.X) == math.huge or math.abs(normal.Y) == math.huge or math.abs(normal.Z) == math.huge then return false end"
+        self.assertIn(pos, block)
+        self.assertIn(nor, block)
+        self.assertIn("type(fallHeight) ~= \"number\" or fallHeight ~= fallHeight or math.abs(fallHeight) == math.huge or fallHeight < CRATER.minFall", block)
+        self.assertLess(block.index(nor), block.index("normal.Y < math.cos(math.rad(CRATER.maxTiltDegrees))"))
+        self.assertLess(block.index(pos), block.index("craterAt = craterAt % CRATER.slots + 1"))
+        def crater_ok(fh, position, normal):
+            if position is None or normal is None:
+                return False
+            if any(not isinstance(v, (int, float)) or v != v or abs(v) == math.inf for v in (*position, *normal)):
+                return False
+            if not isinstance(fh, (int, float)) or fh != fh or abs(fh) == math.inf or fh < 8.0:
+                return False
+            if normal[1] < math.cos(math.radians(60)):
+                return False
+            return True
+        self.assertFalse(crater_ok(12.0, (0, 0, 0), (float("nan"), 1, 0)))
+        self.assertFalse(crater_ok(12.0, (math.inf, 0, 0), (0, 1, 0)))
+        self.assertFalse(crater_ok(float("nan"), (0, 0, 0), (0, 1, 0)))
+        self.assertFalse(crater_ok(12.0, (0, 0, 0), (0, -1, 0)))
+        self.assertTrue(crater_ok(12.0, (0, 0, 0), (0, 1, 0)))
+        self.same_map_copy("client/FootDust.luau")
+        self.baseline_ok()
