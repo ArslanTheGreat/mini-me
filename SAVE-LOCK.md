@@ -4,9 +4,12 @@ One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
 SINCE: 2026-12-17 20:57 UTC
-RELEASED BY:
+RELEASED BY: PARTNER (Buffy) 2026-12-17 22:09 UTC
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Release from PARTNER (Buffy), 2026-12-17 22:09 UTC
+Round 12 on Lost Meridian (86033568702773): saved through save_place (retry answered NotNeeded; ACK lost in an MCP timeout; Edit PlaceVersion readback stays stale at 120). Play stopped and the lock is free.
 
 ## Lock from PARTNER (Buffy), 2026-12-17 20:57 UTC
 Round 12 of 20 on Lost Meridian (place 86033568702773): moving the 5 floating deck-height lanterns, Dais 3/4 view fix, FPS measure, Play route and prompts, core loop check. Not published.
