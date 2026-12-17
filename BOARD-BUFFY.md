@@ -1,5 +1,12 @@
 ### [2026-12-17 16:46] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 20: People id whitespace trimmed and rejected (TEST ONLY)**
+
+People.build accepted whitespace-only ids and built Person_  mica   names from padded ids. Fix: trim cfg.id, refuse blank text, and store the trimmed id before model.Name and attributes use it.
+test_npc_pass6_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:46] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 19: Guidance attach avoids duplicate prompt entries (TEST ONLY)**
 
 Every attach call inserted its prompt again, even when an existing prompt was reused or already listed, so prompts doubled on repeated refreshes. Fix: guard both insert sites with table.find(prompts, prompt) == nil. Quest prompt wiring stays single.
