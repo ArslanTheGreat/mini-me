@@ -1517,6 +1517,16 @@ function Cavern.start()
 		local MoodLight = require(script.Parent:WaitForChild("MoodLight"))
 		MoodLight.start()
 	end)
+	-- Pass 17: the seam break faces stay matte stone; the tier's core and crack lines carry the glow.
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("BasePart") and d.Name == "Cut face" and d.Parent and d.Parent:GetAttribute("Cavern") then
+			d.Material = Enum.Material.Slate
+			local tint = d.Parent:GetAttribute("FaceTint")
+			if typeof(tint) == "Color3" then
+				d.Color = tint
+			end
+		end
+	end
 	-- The lamp rule runs once the whole mine stands, then again after the passes that walk it later.
 	local lamps, extras = Cavern.lightSeams(holder)
 	local buried = Cavern.clearBuriedLanterns()

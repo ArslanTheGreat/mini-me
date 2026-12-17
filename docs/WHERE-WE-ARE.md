@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:45 Central - world audit pass 6 round 7 (TEST ONLY)
+
+- Added matte Cut face loop to BETA; focused test green.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:45 Central - world audit pass 6 round 6 (TEST ONLY)
 
 - Added MoodLight.start after RusticLook in BETA; focused test green.
