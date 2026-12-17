@@ -112,3 +112,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round18.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 19 — clean beat before shoulder return
+- Fault: the pickaxe began easing back to the shoulder on the same frame the swing ended, cutting the follow-through beat.
+- Fix: adds RETURN_HOLD_SECONDS 0.04 and a clamped returnHold timer; when HG_SwingDone is true the carry waits 0.04 s before returning toward the shoulder, and any new swing or absent done flag resets the hold.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round19.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

@@ -18,6 +18,7 @@ PickaxeCarry.BLEND_SECONDS = 0.2
 PickaxeCarry.OFF_BLEND_SECONDS = 0.12
 PickaxeCarry.RETURN_BLEND_SECONDS = 0.24
 PickaxeCarry.RHYTHM_RELEASE = { 1.0, 1.08, 1.16 }
+PickaxeCarry.RETURN_HOLD_SECONDS = 0.04
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
@@ -422,6 +423,22 @@ function PickaxeCarry.step(dt)
 	local rawStage = character:GetAttribute("HG_ComboStage") or character:GetAttribute("HG_SwingStage") or 1
 	local rhythm = PickaxeCarry.rhythmFor(rawStage)
 	local rhythmScale = if target == 0 then rhythm else 1.0
+	local doneFlag = character:GetAttribute("HG_SwingDone") == true
+	if target == 1 and doneFlag then
+		if type(st.returnHold) ~= "number" or st.returnHold ~= st.returnHold or math.abs(st.returnHold) == math.huge then
+			st.returnHold = 0
+		end
+		st.returnHold += step
+		local hold = tonumber(PickaxeCarry.RETURN_HOLD_SECONDS) or 0.04
+		if not hold or hold ~= hold or hold <= 0 or math.abs(hold) == math.huge then
+			hold = 0.04
+		end
+		if st.returnHold < hold then
+			target = 0
+		end
+	else
+		st.returnHold = 0
+	end
 	if type(st.weight) ~= "number" or st.weight ~= st.weight or math.abs(st.weight) == math.huge then
 		st.weight = 0
 	end
@@ -563,6 +580,7 @@ function PickaxeCarry.attach(tool, character)
 		pace = 0,
 		run = 0,
 		air = 0,
+		returnHold = 0,
 	}
 	state = st
 	ensureBound()

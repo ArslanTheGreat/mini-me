@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 19: beat before shoulder return (TEST ONLY)**
+
+Fault: the pickaxe began easing back to the shoulder on the same frame the swing ended, cutting the follow-through beat. Fix: adds RETURN_HOLD_SECONDS 0.04 and a clamped returnHold timer; when HG_SwingDone is true the carry waits 0.04 s before returning toward the shoulder, and any new swing or absent done flag resets the hold.
+Focus test test_pickaxe_feel_pass2_round19 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 18: slash pop scale pulse (TEST ONLY)**
 
 Fault: the slash appeared at full size and only faded, so it lacked a quick pop on spawn. Fix: adds slashScaleFrom 1.12; each slash segment spawns 12 percent larger and tweens its Size back to the base while fading, and both token end and clearLook restore the base pooled Size.
