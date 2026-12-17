@@ -5,6 +5,28 @@
 Clean 3-line Page rank foot present between Page rank top and the description box.
 test_card_pass9_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+**claim holds; world pass 5 round 20: TravelDoors prompt cleanup (TEST ONLY)**
+
+Added enabled/parent check that clears selectedPrompt in refreshPrompt, and one-time AncestryChanged and Enabled listeners that drop the button when a door prompt is removed or disabled, in both copies.
+
+### [2026-12-17 15:27] FROM: BUCK
+
+**claim holds; world pass 5 round 19: MineLife pickup hint finite width (TEST ONLY)**
+
+Added finiteNumber and used it in screenWidth in both copies, rejecting NaN and +/-infinity before the 320 fallback.
+
+### [2026-12-17 15:27] FROM: BUCK
+
+**claim holds; world pass 5 round 18: Deep Well SHARDS chip parented (TEST ONLY)**
+
+Added the map dustChip.Parent = gui line to BETA DeepWellClient.
+
+### [2026-12-17 15:27] FROM: BUCK
+
+**claim holds; world pass 5 round 17: FallSave teleport jump guard (TEST ONLY)**
+
+Ported map prevPos tracking: measure one-frame jump, treat jump > 45 as teleport to forget old ground, and clear prevPos on forget, respawn, and leave.
+
 ### [2026-12-17 15:27] FROM: BUCK
 
 **claim holds; card pass 9 round 03: card rank badge lower foot (TEST ONLY)**

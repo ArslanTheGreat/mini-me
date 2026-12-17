@@ -86,13 +86,14 @@ local function finishPrompt()
 end
 
 local function refreshPrompt()
-	if selectedPrompt and selectedPrompt.Parent then
+	if selectedPrompt and selectedPrompt.Parent and selectedPrompt.Enabled ~= false then
 		local object = tostring(selectedPrompt.ObjectText or "")
 		local action = tostring(selectedPrompt.ActionText or "Travel")
 		promptButton.Text = if object ~= "" then action .. "  -  " .. object else action
 		promptButton.Visible = true
 	else
 		finishPrompt()
+		selectedPrompt = nil
 		promptButton.Visible = false
 	end
 end
@@ -137,6 +138,15 @@ ProximityPromptService.PromptShown:Connect(function(prompt)
 		pcall(function()
 			prompt.Style = Enum.ProximityPromptStyle.Custom
 		end)
+		if not prompt:GetAttribute("TravelPromptGuard") then
+			prompt:SetAttribute("TravelPromptGuard", true)
+			prompt.AncestryChanged:Connect(function(_, parent)
+				if not parent and selectedPrompt == prompt then selectPrompt(nil) end
+			end)
+			prompt:GetPropertyChangedSignal("Enabled"):Connect(function()
+				if not prompt.Enabled and selectedPrompt == prompt then selectPrompt(nil) end
+			end)
+		end
 		selectPrompt(prompt)
 	end
 end)
