@@ -357,8 +357,9 @@ function ToolOwn.equipped(player, id)
 	if tool and tool:IsA("Tool") and not tool.Name:find("_retired_") then
 		return tool
 	end
+	-- Pass 11 round 18: the fallback scan must skip retired tools too.
 	for _, child in ipairs(char:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == id then
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == id and not child.Name:find("_retired_") then
 			return child
 		end
 	end

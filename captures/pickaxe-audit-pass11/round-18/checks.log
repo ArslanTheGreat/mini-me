@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 11 ROUND 18
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass11_round18.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round18  # before fix
+F
+======================================================================
+FAIL: test_equipped_skips_retired_tool_in_fallback (scripts.test.test_pickaxe_pass11_round18.PickaxePass11Round18Test.test_equipped_skips_retired_tool_in_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass11_round18.py", line 18, in test_equipped_skips_retired_tool_in_fallback
+    self.assertIn('child:GetAttribute("ToolId") == id and not child.Name:find("_retired_")', fallback)
+AssertionError: 'child:GetAttribute("ToolId") == id and not child.Name:find("_retired_")' not found in 'for _, child in ipairs(char:GetChildren()) do\n\t\tif child:IsA("Tool") and child:GetAttribute("ToolId") == id then\n\t\t\treturn child\n\t\tend\n\tend\n\treturn nil\nend\n\n\n\nlocal equipBusy = {}\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round18  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p11_pickaxe.py 18  # after fix
+----------------------------------------------------------------------
+Ran 414 tests in 0.331s
+
+OK

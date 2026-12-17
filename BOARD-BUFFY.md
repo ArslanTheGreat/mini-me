@@ -1,5 +1,12 @@
 ### [2026-12-17 00:42] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 18: ToolOwn.equipped skips retired tools in fallback (TEST ONLY)**
+
+The fallback scan in equipped could return a tool renamed with _retired_ and carrying the matching ToolId.
+equipped now skips retired names in its fallback scan, as the name lookup already did. Focused pass 11 round 18 test passes; all 414 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:42] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 17: ToolUse sack sanitizes Haul count (TEST ONLY)**
 
 The sack job added one to a NaN or infinite Haul attribute and then printed a non-integer count.
