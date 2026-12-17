@@ -256,7 +256,8 @@ local function toolOnCharacter(): Instance?
 		return nil
 	end
 	for _, child in ipairs(ch:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+		-- Pass 13 round 12: a disabled pickaxe is bare-hand: no swing.
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then
 			-- Pass 6 round 5: a pickaxe without a Handle BasePart cannot swing; bare hand does nothing.
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then

@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 13 ROUND 12
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass13_round12.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round12  # before fix
+F
+======================================================================
+FAIL: test_tool_on_character_refuses_disabled_pickaxe (scripts.test.test_pickaxe_pass13_round12.PickaxePass13Round12Test.test_tool_on_character_refuses_disabled_pickaxe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass13_round12.py", line 17, in test_tool_on_character_refuses_disabled_pickaxe
+    self.assertIn('if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then', fn)
+AssertionError: 'if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then' not found in 'local function toolOnCharacter(): Instance?\n\tlocal ch = player.Character\n\tif not ch then\n\t\treturn nil\n\tend\n\tfor _, child in ipairs(ch:GetChildren()) do\n\t\tif child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then\n\t\t\t\n\t\t\tlocal handle = child:FindFirstChild("Handle")\n\t\t\tif handle and handle:IsA("BasePart") then\n\t\t\t\treturn child\n\t\t\tend\n\t\tend\n\tend\n\treturn nil\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round12  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p13_pickaxe.py 12  # after fix
+----------------------------------------------------------------------
+Ran 455 tests in 0.334s
+
+OK

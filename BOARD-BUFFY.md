@@ -1,5 +1,12 @@
 ### [2026-12-17 02:00] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 12: MineLifeClient refuses to swing a disabled pickaxe (TEST ONLY)**
+
+toolOnCharacter accepted a pickaxe with Tool.Enabled false, so F or context-action input still swung a disabled or locked pickaxe.
+toolOnCharacter now requires child.Enabled ~= false with ToolId pickaxe and a BasePart Handle. Focused pass 13 round 12 test passes; all 455 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 11: PickaxeSwing.toolOf refuses a disabled pickaxe (TEST ONLY)**
 
 toolOf accepted a pickaxe with Tool.Enabled false, so a direct swing or the swing tool measure could still use a disabled pickaxe.
