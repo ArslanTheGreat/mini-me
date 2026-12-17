@@ -1,5 +1,12 @@
 ### [2026-12-17 15:31] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 18: People lines trim and skip blanks (TEST ONLY)**
+
+People.build stored whitespace-only and padded lines in PersonLine, so talk lists started with blank pieces. Fix: trimmed skips blank lines and trims each kept line.
+test_npc_pass5_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 17: TalkBox short line drops trailing comma (TEST ONLY)**
 
 a clipped TalkBox line kept a trailing comma, semicolon or colon and then added a full stop, showing ",.". Fix: short trims trailing punctuation and does not double up sentence marks.

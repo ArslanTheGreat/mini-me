@@ -280,8 +280,9 @@ function People.build(cfg): Model?
 	local lines = {}
 	if type(cfg.lines) == "table" then
 		for _, line in ipairs(cfg.lines) do
-			if type(line) == "string" and line ~= "" then
-				table.insert(lines, line)
+			local one = trimmed(line) or ""
+			if one ~= "" then
+				table.insert(lines, one)
 			end
 		end
 	end
