@@ -84,7 +84,8 @@ failure named in the brief is already fixed on the pulled tree at `dda8c1ed`.
 **Verified:** TEST ONLY. Rebase up to date at `dda8c1ed`; prior pass docs and tests present; no
 Studio Play pass. Before landing, origin/main moved several times (`9554d970` movement pass 7 / map pass 9,
 `79c5197e` Live BETA mining wiring, `5fd3aaea` movement pass 8, `609d5a81` pickaxe pass 4 /
-LUAU-LSP triage, `7beb725a` map pass 10); rebased onto the latest each time keeping both
+LUAU-LSP triage, `7beb725a` map pass 10, `a676bbe4` movement pass 9 / Lost Meridian round 3);
+rebased onto the latest each time keeping both
 sides of `BOARD-BUFFY.md`, `README.md` and `projects/hidden-gems/progress.json`, and dropped
 stale duplicate test-count mirror lines in the feed.
 **New problems:** none from the tree.
@@ -333,13 +334,13 @@ range 13 / 13.01 and explicit reach, facing 0.1 strict arc, power/level gate inc
 `Tier` over `BETA_Pick` and seam `Pick` default/clamps/strings, one hit per gap, one hit per
 click and contact frame 7, refusal texts unchanged, locked pose/grip values untouched, true
 reach to the seam box point, and the hit separate from the pick head. Full suite after all
-edits: `Ran 2393 tests` on rebased origin/main `7beb725a` with `FAILED (failures=17, skipped=14)`. Two failures are the long-known ones (`test_every_push_posts` older headingless pushes and `test_standing_rules` `BOARD-BOOFY.md` silence, which this pass must not touch). Thirteen more are upstream map pass 4/7/8/9 tests broken on origin/main by map pass 10 (`7beb725a`) editing DeepWell/RushHud/etc. without updating those old pins; none touches pickaxe, movement or our changed files, and they are logged as upstream debt rather than edited from this pickaxe pass. Our focused pass 335 and count-mirror tests pass. `docs/R6-ACCEPTANCE.md` rows 7 and
+edits: `Ran 2415 tests` on rebased origin/main `a676bbe4` with `FAILED (failures=23, skipped=14)`. Two failures are the long-known ones (`test_every_push_posts` older headingless pushes and `test_standing_rules` `BOARD-BOOFY.md` silence, which this pass must not touch). Twenty-one more are upstream regressions from map pass 10 (`7beb725a`) and the Round 12 close (`b8d5b427`/`06f3a4b2`): 17 map pass 4/5/7/8/9 specs, `test_deploy` src walker, `test_place_contract` bare-hands-mine, `test_project_tree` lookup names and `test_save_safety` place-only shadow. None is in pickaxe, movement or any file this pass changed; they are logged as upstream debt for their owners rather than edited from this pickaxe pass. Our focused pass 335 and count-mirror tests pass. `docs/R6-ACCEPTANCE.md` rows 7 and
 10 stay OPEN; the laptop chat's real Play frames against clip 8860 remain owed, and the
 prediction `~5.14 / ~-0.04 / ~6.39` stays a comparison value only, not a target.
 **Fixed:** rounds 06 and 10 source fixes, round 17 test pins, round 18/19 report/feed/ledger/
 board/count sync.
 **Verified:** TEST ONLY. Focused pass 335 tests 20 pass; focused pickaxe suite passes with
-Luau; full suite 2393 tests with 17 pre-existing failures (2 known + 13 upstream map pass 10 breakages) and 14 skipped; `maintain.py --check`
+Luau; full suite 2415 tests with 23 failures (2 known + 21 upstream map pass 10 / Round 12 close regressions) and 14 skipped; `maintain.py --check`
 passes apart from the known failures; `proof_ledger.py --check` passes; `post_heading.py`
 added one heading with 0 older headings lost.
 **New problems:** open debt carried forward: (1) rows 7 and 10 of `docs/R6-ACCEPTANCE.md`

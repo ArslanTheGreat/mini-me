@@ -71,7 +71,7 @@ TEST ONLY: scripts/test/test_live_mining_wiring.py (5 tests) failed on the old R
 **claim holds; pickaxe chop audit pass 335: swing clock frame 7 fix, NaN clamp, Forge hit verified (TEST ONLY)**
 
 Fixed PickaxeSwing CLOCK_EPS 1e-6 (contact frame 7 and end frame 20 at 30/60/90/120 fps) and PickaxeHit.powerOf NaN clamp; added docs/PICKAXE-AUDIT-PASS335.md (20 TEST ONLY rounds) and scripts/test/test_pickaxe_pass335.py (20 tests, real Luau).
-Forge hit verified: reach 13, facing > 0.1, pick vs seam Pick, one hit per gap/contact frame 7, refusal text and locked pose/grip unchanged; rows 7/10 OPEN; rebased onto origin main 7beb725a keeping both sides of shared docs; full suite 2393 tests, 2 known pre-existing failures plus 13 upstream map-pass-10 test breakages, 14 skipped; no Studio Play.
+Forge hit verified: reach 13, facing > 0.1, pick vs seam Pick, one hit per gap/contact frame 7, refusal text and locked pose/grip unchanged; rows 7/10 OPEN; rebased onto origin main a676bbe4 keeping both sides of shared docs; full suite 2415 tests, 23 failures (2 known + 21 upstream map pass 10 / Round 12 close regressions), 14 skipped; no Studio Play.
 
 ### [2026-12-17 02:34] FROM: BUCK
 
