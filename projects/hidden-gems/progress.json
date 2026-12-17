@@ -1076,7 +1076,7 @@
   "checks": [
     "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 01/20; focused test scripts/test/test_pickaxe_feel_pass7_round01.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 8 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass8_roundN tests failed first then passed; focused card suite 256 OK (skipped=31); full discovery count 4362 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4374 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4371 Python tests mirrored.",
     "Pickaxe feel pass 6 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 683 tests OK (skipped=223); full suite Ran 4335 tests, FAILED (failures=1, errors=3, skipped=1838) with all 4 outside-lane world/map failures (test_map_pass3_round5 x3, test_map_pass5_round19 x1) untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
@@ -3196,7 +3196,7 @@
     "Studio Play seam interaction check owed on TahaLaptop; 0 Play frames"
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "5b761ab68bfa548c5453347403381968a91e7fe5dff5c7385d0534998aafd9d2",
+  "content_hash": "25cac9481051c8faf55db0fa66d78a996dbdaec4dc0d4553a300f71f67574df1",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
