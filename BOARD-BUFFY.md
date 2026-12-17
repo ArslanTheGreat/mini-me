@@ -1,3 +1,10 @@
+### [2026-12-17 01:47] FROM: BUCK
+
+**claim holds; movement Play proof R2 runbook added for one laptop Play pass**
+
+Added docs/MOVEMENT-PLAY-PROOF-R2.md: 11 shots with five frames each, targets and pass/fail for planted share 0.70, contact split 2.04/2.51, swing sole 1.03 +/-0.15, cadence rows, rotated/vertical camera, sprint 26 held 8 s, back diagonal 0.80 [est], strafe stock clip, stride pop, heading lag and pickaxe clip 8860 frame 7.
+Repo/doc side only, TEST ONLY: no game source, no Studio, no save, no publish; existing docs untouched.
+
 ### [2026-12-17 01:43] FROM: BUCK
 
 **claim holds; The Forge and Roblox pickaxe research added to docs**
