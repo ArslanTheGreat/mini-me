@@ -108,3 +108,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px dark Page base line across the lower page above the bottom edge
 - **Test:** `scripts/test/test_card_pass10_round15.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** CardArt adds a Page base line inside the tap page before the band. TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - rarity start cap
+
+- **Fault / gap:** the rarity plate had a right end cap but its left end stayed open next to the text box
+- **Fix:** add a 1 px neutral stone Rarity start line at 6, 92 inside the left end of the rarity strip
+- **Test:** `scripts/test/test_card_pass10_round16.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt adds a Rarity start line at the left end of the rarity strip. TEST ONLY, 0 Studio Play frames.

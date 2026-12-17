@@ -801,6 +801,9 @@ function CardArt.draw(parent, g, opts)
 	local rarityEdge = frame(root, "Rarity edge", UDim2.fromOffset(CardArt.RARITY_EDGE.x, CardArt.RARITY_EDGE.y),
 		UDim2.fromOffset(CardArt.RARITY_EDGE.w, CardArt.RARITY_EDGE.h), FRAME_INK)
 	rarityEdge.ZIndex = 2
+	local rarityStart = frame(root, "Rarity start", UDim2.fromOffset(6, 92), UDim2.fromOffset(1, 12), FRAME_RIM)
+	rarityStart.BackgroundTransparency = 0.55
+	rarityStart.ZIndex = 4
 	local rarityLip = frame(root, "Rarity lip", UDim2.fromOffset(6, 103), UDim2.fromOffset(84, 1), FRAME_RIM)
 	rarityLip.BackgroundTransparency = 0.6
 	rarityLip.ZIndex = 4
