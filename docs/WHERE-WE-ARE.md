@@ -1,3 +1,11 @@
+## Update 2026-12-17 13:35 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4028; 0 Studio Play frames.
+
+## Update 2026-12-17 13:35 Central - world audit pass 2 round 13 (TEST ONLY)
+
+- World pass 2 round 13 (TEST ONLY): SeamRush beacon glare reduced (Range 40, Brightness 1.15, muted Glass cap); focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:12 Central (Thursday) (BUCK) - Pickaxe feel pass 2 closed on the repo side (TEST ONLY)
 
 - **Done:** 20 fresh pickaxe feel pass 2 rounds from main `61fd63c4`, each test failed first then fixed and passed; proof `docs/PICKAXE-AUDIT-PASS2.md`, 20 ledger rows `TEST ONLY` with round hashes, Central-time `FROM: BUCK` `claim holds;` headings. Shoulder carry idle breath, walk bob/sway, sprint lean/fast bob, jump tuck, weight-scaled carry pose; 0.12 s off-shoulder release before contact 7, 0.24 s soft return and 0.04 s hold after `HG_SwingDone`; three-swing release rhythm `{1.0, 1.08, 1.16}`; shared `STAGE_FEEL`/`stageFeel`; stage slash shape/tilt/taper/hot core/stagger/tail alpha/pop scale; stage impact frame intensity and accent bar; stage spark bias/hot core/spin/wave/size; pass 2 ready prints and `FEEL_PASS = 2`. BETA and map copies byte-identical; Boofy 13 read-only, other lanes, card files and `SAVE-LOCK.md` untouched.

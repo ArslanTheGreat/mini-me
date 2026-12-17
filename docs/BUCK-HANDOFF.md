@@ -1,3 +1,13 @@
+## Update 2026-12-17 13:35 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4028 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:35 Central (Thursday) (BUCK) - world audit pass 2 round 13 (TEST ONLY)
+
+- **Round 13:** SeamRush buildBeacon light lowered to Range 40 / Brightness 1.15 and cap to muted Glass in BETA and map copies (`server/SeamRush.luau`); test_world_pass2_round13 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+
 ## Update 2026-12-17 13:12 Central (Thursday) - pickaxe feel pass 2 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play. **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files, other lanes' files and card files untouched.

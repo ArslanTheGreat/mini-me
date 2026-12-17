@@ -98,4 +98,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round12.py` failed first (2 tests, 1 failure), then passed (2 tests OK; existing verdant roots tests pass).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - Seam Rush beacon light and cap toned below glare
+
+- **Fault / gap:** `server/SeamRush.luau` `buildBeacon` used `light.Range = 60`, `light.Brightness = 1.6` and a near-white `Color3.fromRGB(255, 236, 190)` Neon cap, so the sky beam ended in a bright white glare slab that clashed with the dark palette.
+- **Fix:** Reduced the beacon light to `Range = 40` and `Brightness = 1.15`, and changed the Rush cap to muted `Color3.fromRGB(224, 204, 164)` Glass. The amber beam and sign stay unchanged. Applied identically to BETA and the map copy; no other light or rush logic changed.
+- **Test:** `scripts/test/test_world_pass2_round13.py` failed first (2 tests, 1 failure), then passed (2 tests OK; light mood focused suite 30 OK (skipped=28)).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
