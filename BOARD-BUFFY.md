@@ -1,3 +1,10 @@
+### [2026-12-17 02:58] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 17: MineLifeClient.swingGap sanitizes a bad HIT_INTERVAL fallback (TEST ONLY)**
+
+swingGap ended with PickaxeTiers.HIT_INTERVAL or 0.66, so a NaN, zero, negative or infinite HIT_INTERVAL removed or poisoned the swing cooldown.
+swingGap now reads tonumber(PickaxeTiers.HIT_INTERVAL) first and returns 0.66 when that fallback is missing, NaN, non-positive or infinite, while keeping the old final return line for valid values. Focused pass 15 round 17 test passes; all 500 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 02:57] FROM: BUCK
 
 **claim holds; pickaxe audit pass 15 round 16: MineLifeClient CharacterAdded skips a dead or invalid body before watchTools (TEST ONLY)**

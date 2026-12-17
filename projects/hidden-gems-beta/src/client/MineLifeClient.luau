@@ -492,6 +492,11 @@ local function swingGap(): number
 	if type(gap) == "number" and gap > 0 then
 		return gap
 	end
+	-- Pass 15 round 17: a non-positive, NaN or infinite HIT_INTERVAL must not remove the swing cooldown.
+	local fallback = tonumber(PickaxeTiers.HIT_INTERVAL)
+	if not fallback or fallback ~= fallback or fallback <= 0 or fallback == math.huge then
+		return 0.66
+	end
 	return PickaxeTiers.HIT_INTERVAL or 0.66
 end
 
