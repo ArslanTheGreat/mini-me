@@ -1148,6 +1148,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
 	local fx = remotes and remotes:FindFirstChild("Impact")
+	-- Pass 5 round 13: a non-RemoteEvent child named Impact must not error the strike.
+	if fx and not fx:IsA("RemoteEvent") then
+		fx = nil
+	end
 	if fx and hasPickaxe then
 		fx:FireClient(player, face, tier, tool.trail, false)
 	end

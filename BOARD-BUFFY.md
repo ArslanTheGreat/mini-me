@@ -1090,6 +1090,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 5 round 13: Guard the Impact remote class in PhysicalMining.strike — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-13/`; test `scripts/test/test_pickaxe_pass5_round13.py`.
 - Pass 5 round 12: Recover the take prompt when addCores errors — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-12/`; test `scripts/test/test_pickaxe_pass5_round12.py`.
 - Pass 5 round 11: Use PickaxeHit.inRange for ore nodes in PhysicalMining — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-11/`; test `scripts/test/test_pickaxe_pass5_round11.py`.
 - Pass 5 round 10: Sanitize a NaN or negative MineStr in PhysicalMining.strike — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-10/`; test `scripts/test/test_pickaxe_pass5_round10.py`.
