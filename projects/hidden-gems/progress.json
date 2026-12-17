@@ -1056,7 +1056,7 @@
   "checks": [
     "Pickaxe feel pass 5 repo checks (TEST ONLY, 0 Studio Play frames): closed all 20 rounds; all 20 focused test_pickaxe_feel_pass5_roundN tests failed first then passed; test_pickaxe*.py 663 OK (skipped=223); full suite at close-out Ran 4250 tests (errors=3 test_map_pass3_round5 and failure=1 test_map_pass5_round19, all outside lane in world/map; skipped=1825); map copies byte-identical; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish. Studio Play checklist owed on TahaLaptop.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4313 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4315 Python tests mirrored.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "Card pass 4 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass4_roundN tests failed first then passed; focused card suite 178 OK (skipped=31); full discovery count 4133 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
@@ -1231,7 +1231,6 @@
     "World pass 4 round 15 (TEST ONLY): BETA Guidance finite dust/pulls guards match map, dust accounting and pulls updates kept; 2 tests failed first (1 failure) then OK.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4280 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "World pass 4 round 16 (TEST ONLY): BETA Guidance finite pick guard before s.bought matching map, numeric >=2 guard and stash kept; 2 tests failed first (1 failure) then OK.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4295 Python tests mirrored.",
     "World pass 4 round 17 (TEST ONLY): BETA/map RusticLook brazier Brightness and flicker base 1.15, Range 22 kept; 2 tests failed first (1 failure) then OK, pass1 round9 OK."
   ],
   "not_proven": [
@@ -3147,7 +3146,7 @@
     "Brazier brightness is source-tested only; check on TahaLaptop that plaza braziers still read warm without glare at night."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "",
+  "content_hash": "9287ae44f97216d6a7784367c43ea162a7d9606d6c71db2ceb229befeafeb888",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
