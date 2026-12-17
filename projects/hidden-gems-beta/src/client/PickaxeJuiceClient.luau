@@ -595,6 +595,7 @@ local function sparks(at: Vector3, colour: Color3)
 			dir = (dir + Vector3.new(bias * 0.55, (up - 1) * 0.8, 0)).Unit
 			local wave = ((i % 3) - 1) * waveAmp
 			local scale = 1 + sizeJitter * ((((i * 37) % 11) / 10) - 0.5)
+		scale = scale * Juice.hitStreakSize(streak)
 			spark.Size = Vector3.new(0.07 * scale, 0.07 * scale, 0.42 * scale)
 			spark.CFrame = CFrame.lookAt(at + dir * (0.15 + math.abs(wave)), at + dir * (0.65 + math.abs(wave)))
 			spark.Color = safeColour
