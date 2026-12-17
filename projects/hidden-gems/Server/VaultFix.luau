@@ -49,6 +49,18 @@ function Vault.start()
 	if not t then
 		return
 	end
+	-- Pass 18 round 3: read the real vault chamber attributes instead of the old 4348, 1143 guess.
+	local function attrNumber(name: string, fallback: number): number
+		local value = t:GetAttribute(name)
+		if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+			return fallback
+		end
+		return value
+	end
+	local cx = attrNumber("ChamberX", 4360)
+	local cz = attrNumber("ChamberZ", 1140)
+	local floorY = attrNumber("FloorY", -118)
+	local DOORWAY_Z = 1135
 	started = true
 	brightest("before")
 
@@ -101,7 +113,6 @@ function Vault.start()
 	local folder = Instance.new("Folder")
 	folder.Name = "HG_Narrow"
 	folder.Parent = workspace
-	local cx, cz, floorY = 4348, 1143, -118
 	local made = 0
 	local function block(name, cf, size, col, mat)
 		local p = Instance.new("Part")
@@ -121,12 +132,18 @@ function Vault.start()
 	for side = -1, 1, 2 do
 		for i = 0, 9 do
 			local z = cz - 25 + i * 5
+			if side == 1 and math.abs(z - DOORWAY_Z) <= 2.6 then
+				continue
+			end
 			block("Pack wall", CFrame.new(cx + side * 15, floorY + 5, z) * CFrame.Angles(0, math.rad((i % 5) * 3), 0),
 				Vector3.new(1.6, 10, 4.6), (i % 2 == 0) and Color3.fromRGB(62, 58, 54) or Color3.fromRGB(74, 70, 66), M.Slate)
 		end
 	end
 	for _, z in ipairs({ cz - 24, cz - 8, cz + 8, cz + 24 }) do
 		block("Narrow prop", CFrame.new(cx - 12, floorY + 4, z), Vector3.new(0.8, 8, 0.8), Color3.fromRGB(74, 56, 40), M.Wood)
+		if math.abs(z - DOORWAY_Z) <= 5 then
+			continue
+		end
 		block("Narrow prop", CFrame.new(cx + 12, floorY + 4, z), Vector3.new(0.8, 8, 0.8), Color3.fromRGB(74, 56, 40), M.Wood)
 		block("Narrow beam", CFrame.new(cx, floorY + 8, z), Vector3.new(24, 0.7, 0.7), Color3.fromRGB(66, 50, 36), M.Wood)
 	end
@@ -137,7 +154,7 @@ function Vault.start()
 	local shaft = dress and dress:FindFirstChild("Shaft of light")
 	if shaft then
 		shaft.Size = Vector3.new(4.5, 26, 4.5)
-		shaft.CFrame = CFrame.new(4348, floorY + 13, 1140)
+		shaft.CFrame = CFrame.new(cx, floorY + 13, cz)
 		local sl = shaft:FindFirstChildOfClass("SpotLight")
 		if sl then
 			sl.Angle = 26

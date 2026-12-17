@@ -127,7 +127,7 @@ class MapPass3Round4(unittest.TestCase):
         self.assertEqual(["hit", "hit", "paid break"], [break_once(), break_once(), break_once()])
 
     def test_timing_comes_from_each_seam_regrow_value(self) -> None:
-        self.assertIn("model:GetAttribute('Regrow') or 45", self.service)
+        self.assertIn("tonumber(model:GetAttribute('Regrow')) or 45", self.service)
         self.assertIn("now >= s.respawnAt", self.regrow)
         for phrase in ("regrow = 45", "regrow = 75", "regrow = 60"):
             self.assertIn(phrase, (SRC / "server" / "VillageCavern.luau").read_text(encoding="utf-8"))

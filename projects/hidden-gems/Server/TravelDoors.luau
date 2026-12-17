@@ -112,7 +112,7 @@ local Cfg = {
 
 	prompt = {
 		action = "Travel",
-		distance = 12,
+		distance = 6,
 		hold = 0,
 	},
 
@@ -162,6 +162,7 @@ local function groundAt(x: number, z: number, fallback: number, ignore: Instance
 	end
 	ray.FilterDescendantsInstances = skip
 	ray.RespectCanCollide = true
+	ray.IgnoreWater = true
 	local hit = workspace:Raycast(Vector3.new(x, fallback + 40, z), Vector3.new(0, -80, 0), ray)
 	if hit then
 		return hit.Position.Y

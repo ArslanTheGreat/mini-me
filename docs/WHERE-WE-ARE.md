@@ -1,3 +1,54 @@
+## Update 2026-12-17 02:47 Central (BUCK) - map audit pass 18 closed on repo side (TEST ONLY)
+
+Verified on `main`; all times Central (Chicago). `SAVE-LOCK.md` was not touched; no save or publish by this run. Check the lock fresh before any Studio pass.
+
+### Pass 18 closed on repo side (TEST ONLY, 0 Play frames)
+
+- 20 fresh rounds, 43 new tests (`test_map_pass18_round1` to `round20`), all 43 pass; all 20 test files failed first on old source; **0 Studio Play frames**, **0 rounds done**. No round repeats `96286ff7` floor/seam faults or passes 6 to 17.
+- What changed (BETA + mirrored HL/LM `Server`/`Client` copies, patched map guards kept): GirlCompanions card default off with B toggle kept (1); VaultDress Pack stones non-colliding (2); VaultFix attribute centre, east doorway `DOORWAY_Z = 1135`, prop skip and shaft (3); loose core 180 s floor (4); ore pick-tier toast hint (5); Guidance range 9 and one board host (6); TravelDoors prompt range 6 and water-ignoring ground ray (7, 13); DeepWellClient bounded 30-try wait (8); DeepWell join no longer opens banner (9); VillageCavern Quest post uses `spawnX` (10); FallSave floor-band `hasGround` (11); MiningService Regrow sanitize fallback 45 (12); map Guidance already-active toast without Save dependency (14); OreNodes Pick default from grade (15); map OreRevamp `respawnSeconds` fallback 60 (16); SeamRush freeSpot checks shared seams (17); GirlCardsClient reveal queue (18); RusticForms hide only built trees and skip collidable spheres (19-20).
+- Proof: `docs/MAP-AUDIT-PASS18.md`; `docs/PROOF-LEDGER.md` 20 new `pending` / `TEST ONLY` rows (ledger 0 PLAY FRAME, 4 PC ONLY, 863 TEST ONLY); `progress.json` feature, not-proven, check and feed; README/progress mirror **3498 tests**; `proof_ledger.py --check` and `maintain.py --check --tests 3498` pass. Focused: 43 pass 18 tests OK; all `test_map_pass*.py` 1049 OK (skipped=208); `test_round5_audit.py` map-side stale lantern Brightness pin updated to 1.0 and 3 OK; `test_pickaxe_pass6_round20` 1 OK; `test_all_luau_parse` 3 OK (skipped=3 on this VM, no syntax claim).
+- Pass-18-caused map pins fixed: `test_map_pass16_round10` (VaultFix attributes), `test_map_pass3_round4` and `test_map_pass5_round7` (sanitized Regrow). `test_pickaxe_pass6_round20` was left untouched and passes after the local `required` rename.
+
+### Full suite and remaining failures
+
+`Ran 3498 tests in 138.908s`, `FAILED (failures=10, errors=1, skipped=308)`; **0 pass 18 or map-side failures**. Rebased onto current `origin/main`, keeping the lighting mood pass, pickaxe pass 15 (rounds 1 to 20 and closeout) and movement pass 20 closeout; all shared-file conflicts kept both sides and origin's `VillageCavern` lighting colour was kept with our `spawnX` fix. `test_movement_pass20` now passes 20 tests. Remaining **10 failures + 1 error**, all outside pass 18 and left alone:
+- **Old proof/save rows (9):** `test_proof_contract` 8 named old commits not in this repo; `test_save_gap` BETA v300 hash `30fd8b5` not in this repo.
+- **Board/timezone side (1):** `test_standing_rules` reads mixed UTC/Central board headings against this VM's UTC clock; the fresh 02:53 `BOARD-BUFFY.md` and 02:47 `BOARD-BOOFY.md` notes pass under `TZ=America/Chicago`.
+- **Environment error (1):** `test_card_render` (no DejaVu fonts on this VM).
+
+### Read-only HUD handoffs (logged on `BOARD-BOOFY.md` only, no Boofy file edited)
+
+- Stale `BETA_Toast` after a shop buy: read-only `Shop`/`Outfitters`/`FieldBag`/`HudNotices` lane.
+- Duplicate shard readouts (`HG_Hud`, `WalletHud` rows, large SHARDS pill): read-only `HudLayout`/`WalletHud`/`GuidanceHud` lane.
+- `FieldBag` shop price `250 Shards + 20 Glimmer` wraps to two lines in TOOLS; `FieldBag` read-only.
+- `WalletHud`/`GuidanceHud` 320 px overlap still open, not re-verified in Play this pass.
+- Arena dark at night (luma 42) is the TahaLaptop lighting lane, skipped.
+
+### TahaLaptop Play checklist (exact, BETA and shared HL/LM)
+
+1. GirlCompanions: no Mica Vale card on normal spawn, no return after dismissal, no overlap with Tier 1 core card; B still toggles.
+2. VaultDress: Pack stones at the vault landing do not block walking.
+3. VaultFix: walk from landing `(4376, -115, 1135)` toward the arena; no stall at `(4376.2, -114.95, 1135.4)`; east doorway open.
+4. Loose core stays at least 180 s; Output prints `[Mining] loose core gone after 180 s` or higher.
+5. Refused higher-tier ore node shows `This seam needs ...` pick hint.
+6. Spawn has one Quest board prompt (range 9) plus Marlow/Sedge/Bram only.
+7. Travel rift prompts range 6 and do not overlap between doors 14 apart.
+8. Missing `DeepWellRemotes` warns and returns, no hang.
+9. Rejoin does not auto-open the Deep Well banner; portal prompt still opens it.
+10. Quest post at spawn x; map place branch still loads the right place.
+11. FallSave floor-band ground; no false rescue on rock overhead; Lost Meridian spots work.
+12. Regrow invalid values fall back to 45; normal respawn works.
+13. TravelDoors ground ray ignores water.
+14. Map Guidance already-active notice shows `Quest already active: <title>` without Save dependency.
+15. Dressed ore nodes have finite Pick matching grade.
+16. OreRevamp respawn/refill use finite fallback 60.
+17. SeamRush no longer spawns on shared seam models.
+18. Two card reveals queue; second appears after first dismissed.
+19. Old trees hidden only where replacement built.
+20. Collidable cliff spheres stay; only decorative spheres break.
+21. Pass 16 read-only HUD items above and arena night lighting; earlier `96286ff7`, pass 16 and pass 17 checks still owed.
+22. Bring back real Studio Play frames/clips for all 20 pass 18 rounds and earlier checks, exact place/version, and `[Mining]`/`[Guide]`/`[Shop]`/`[DeepWell]` output. Until then pass 18 and passes 7 to 17 stay `TEST ONLY`.
+
 ## Update 2026-12-17 03:05 Chicago (BUCK) - pickaxe audit pass 15 closed with carry and pickaxe audit (TEST ONLY)
 
 Verified on `main`; older entries below stay as written. `SAVE-LOCK.md` read only; no save, no publish, no Studio edit; Studio unreachable.

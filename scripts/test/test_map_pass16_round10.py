@@ -22,7 +22,9 @@ class MapPass16Round10(unittest.TestCase):
 
     def test_narrow_floor_matches_vault_floor(self) -> None:
         for start in self.starts:
-            self.assertIn("local cx, cz, floorY = 4348, 1143, -118", start)
+            self.assertIn('local cx = attrNumber("ChamberX", 4360)', start)
+            self.assertIn('local cz = attrNumber("ChamberZ", 1140)', start)
+            self.assertIn('local floorY = attrNumber("FloorY", -118)', start)
 
     def test_old_floor_height_is_gone(self) -> None:
         for start in self.starts:
@@ -31,7 +33,7 @@ class MapPass16Round10(unittest.TestCase):
 
     def test_wall_and_shaft_sit_on_floor_simulation(self) -> None:
         for start in self.starts:
-            self.assertIn("floorY = 4348, 1143, -118", start)
+            self.assertIn('local floorY = attrNumber("FloorY", -118)', start)
         floor_y = -118
         wall_bottom = floor_y + 5 - 10 / 2
         beam_bottom = floor_y + 8 - 0.7 / 2

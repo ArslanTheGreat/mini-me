@@ -747,7 +747,15 @@ end
 function Guidance.accept(player: Player)
 	local s = record(player)
 	local step = STEPS[s.step]
-	if not step or s.accepted then
+	if not step then
+		return false
+	end
+	if s.accepted then
+		-- Pass 18 round 14: the starter step is active from spawn; pressing a giver says it is already active.
+		if step.key == "first_seam" and not (s.awarded[1] == true) then
+			player:SetAttribute("BETA_Toast", "Quest already active: " .. tostring(step.title))
+			player:SetAttribute("BETA_ToastAt", os.clock())
+		end
 		return false
 	end
 	s.accepted = true
@@ -953,7 +961,7 @@ local function attach(inst: Instance?, label: string)
 	prompt.ActionText = "Accept quest"
 	prompt.ObjectText = label
 	prompt.HoldDuration = 0
-	prompt.MaxActivationDistance = 20
+	prompt.MaxActivationDistance = 9
 	prompt.RequiresLineOfSight = false
 	prompt.Enabled = false
 	prompt.Parent = inst
@@ -1022,11 +1030,10 @@ local function buildGivers()
 	local bram = folk and folk:FindFirstChild("Person_smith")
 	local boardReady = board ~= nil and board:IsA("BasePart")
 	local allHere = boardReady and marlow ~= nil and sedge ~= nil and bram ~= nil
+	local boardHost = bodyOf(board) or bodyOf(post) or boardPad(board, post)
 	local count = 0
 	for _, spec in ipairs({
-		{ bodyOf(board), "Quest board" },
-		{ bodyOf(post), "Quest board" },
-		{ boardPad(board, post), "Quest board" },
+		{ boardHost, "Quest board" },
 		{ bodyOf(marlow), "Marlow" },
 		{ bodyOf(sedge), "Sedge" },
 		{ bodyOf(bram), "Bram" },

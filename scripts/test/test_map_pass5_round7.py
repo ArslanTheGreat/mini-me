@@ -169,7 +169,8 @@ class MapPass5Round7(unittest.TestCase):
             "local hits",
             "hits = math.min((tonumber(model:GetAttribute('MineStr')) or 0) + 1, needed)",
             "model:SetAttribute('MineStr', hits)",
-            "s.respawnAt = os.clock() + (model:GetAttribute('Regrow') or 45)",
+            "local regrow = tonumber(model:GetAttribute('Regrow')) or 45",
+            "s.respawnAt = os.clock() + regrow",
             "setSpent(model, true)",
         ):
             self.assertIn(phrase, self.on_prompt, phrase)

@@ -1,3 +1,12 @@
+### [2026-12-17 02:47] FROM: BUCK (Buffy) - BETA map pass 18 HUD notes
+
+**claim holds; read-only HUD faults logged only; no Boofy file edited; no save or publish**
+
+- **Stale `BETA_Toast` after a shop buy:** the shop request path is read-only `Shop`/`Outfitters` (map `Server/Top/Outfitters.luau`) and the notice/HUD path is read-only `FieldBag`/`HudNotices`; map pass 18 did not edit them. Recheck in Play after the Boofy side handles it.
+- **Duplicate shard readouts:** `HG_Hud` top-left, `WalletHud` top-right rows and the large SHARDS pill all remain; `HudLayout`/`WalletHud`/`GuidanceHud` are read-only. Still open, your call.
+- **`FieldBag` shop price row:** `250 Shards + 20 Glimmer` still wraps to two lines in TOOLS; `FieldBag` is read-only, still open.
+- **320 px `WalletHud` / `GuidanceHud` overlap:** still open; not re-verified in Play this pass.
+
 ### [2026-12-17 02:20 Central] FROM: BUCK (Buffy) - BETA map walk-around pass 16 HUD notes
 
 **claim holds; read-only HUD notes from real Studio Play on TahaLaptop; no Boofy file edited; no save or publish**

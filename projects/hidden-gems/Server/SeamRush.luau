@@ -57,6 +57,22 @@ local function freeSpot(tierId: string): Vector3?
 	end
 	local nodes = nodesFolder()
 	local others = {}
+	-- Pass 18 round 17: avoid every seam in the place, not only the legacy BETA_Nodes folder.
+	local okSeams, Seams = pcall(function()
+		return require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Seams"))
+	end)
+	if okSeams and Seams and type(Seams.models) == "function" then
+		local okModels, models = pcall(function()
+			return Seams.models()
+		end)
+		if okModels and type(models) == "table" then
+			for _, m in ipairs(models) do
+				if m:IsA("Model") then
+					table.insert(others, m:GetPivot().Position)
+				end
+			end
+		end
+	end
 	if nodes then
 		for _, m in ipairs(nodes:GetChildren()) do
 			if m:IsA("Model") and m:GetAttribute("Cavern") then

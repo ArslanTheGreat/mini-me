@@ -1322,7 +1322,7 @@ function Cavern.start()
 			line.Text = "VIOLET: MINE    TURQUOISE: DEEP WELL"
 			line.Parent = gui
 		end
-		part(beacon, "Quest post", Vector3.new(0.7, 8, 0.7), CFrame.new(sx, sy + 4, sz - 4), Color3.fromRGB(180, 140, 84), Enum.Material.WoodPlanks, { CanCollide = false })
+		part(beacon, "Quest post", Vector3.new(0.7, 8, 0.7), CFrame.new(spawnX, sy + 4, sz - 4), Color3.fromRGB(180, 140, 84), Enum.Material.WoodPlanks, { CanCollide = false })
 		beacon.Parent = holder
 	end
 

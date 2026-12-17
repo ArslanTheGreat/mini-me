@@ -776,7 +776,6 @@ function DeepWell.start()
 	end
 	Players.PlayerAdded:Connect(function(player)
 		load(player)
-		open:FireClient(player, DeepWell.state(player))
 	end)
 	Players.PlayerRemoving:Connect(function(player)
 		saveProfile(player)
