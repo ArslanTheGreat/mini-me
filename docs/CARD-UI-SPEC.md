@@ -243,3 +243,25 @@ the page `text()` helper, and the neutral stone rules. It adds quiet card polish
 
 The proof for pass 2 is `docs/CARD-AUDIT-PASS2.md`; it is TEST ONLY, 0 Studio Play frames, with the
 Studio Play checklist still owed on TahaLaptop.
+
+## 15. Changes in pass 3 - floating cards in the world, grid, edge, reveal and page polish (TEST ONLY)
+
+Pass 3 keeps every pass 1 and pass 2 rect, the 96 x 140 face, one 8 px frame shape, one
+`TextScaled = true` in the page `text()` helper, BuilderSans fonts only, neutral stone inks and
+the static polish rules (no tween, no animated finish, no gold / purple frame / rainbow / halo /
+glow). It adds:
+
+| property | value |
+|---|---|
+| billboard (`GirlCompanions`) | redraw signature includes name, rarity, zone and `CardArt.artId(girl)`; unmet card resets to base `CARD_W_SCALE` x `CARD_H_SCALE` (3.0 x 4.375); static `Card back` plate 1.04 x 1.03 centred at 0.5, 0.5, `#12100E` at 0.35 transparency, radius 0.08, ZIndex 0 behind the holder |
+| collection grid | `Header rule` 1 px at y 20, full width, `#463E3A` at 0.25 transparency, ZIndex 31 between header and grid; `scrollPad.PaddingBottom = UDim.new(0, 12)` beside 6 px right pad; `gridW` also falls back to `ViewportSize.X - MARGIN * 2 - 6` (290 / 330 / 450 / 538 at 320 / 360 / 480 / 568) |
+| party edge | `Title rule` 1 px at y 16 across the edge, `#6E675C` at 0.35 transparency, ZIndex 1; initial `edge.Visible = false`, `drawEdge` sets `edge.Visible = #others > 0`; `edgeTitle.TextTruncate = Enum.TextTruncate.AtEnd` |
+| reveal | ease-out `grow = 1 - (1 - grow) * (1 - grow)` after the 0.45 s base, 150 -> 264 px width kept; name block 68 px at y -112 to -44, 32 px side inset, `TextWrapped = true`, bottom-centred, 20 px below chip; chip 220 x 42 with `TextTruncate.AtEnd` and 1 px `#6E675C` `UIStroke` at 0.25 transparency |
+| tap page | `Bond track` and `Bond fill` full `UICorner` radius `UDim.new(1, 0)`; static `Page title bevel` `UIGradient` on `Page title bar` (`#3A322C` to `#26211D`, rotation 90); `Heritage rule` scale (0.09, 0.934) size (0.82, 0.004) in `FRAME_RIM`, ZIndex 3, only inside the heritage guard |
+| rarity shine / badge | `SHINE_NOTCH` 1 x 4 at 69, 100 in rank colour at 0.55 transparency, ZIndex 4, meeting the sheen at y 104; `Rank tick` 1 x 8 at 69, 94 in `FRAME_RIM` at 0.4 transparency, ZIndex 4, between rarity word and `Rank` badge; single `Rarity shine` kept |
+| token | transparent `Plate ring` 10 x 10 at 2, 2 inside `Token plate` (14 x 14 at 78, 38), ZIndex 4, 1 px `rank.colour` `UIStroke` at 0.65 transparency, Border mode |
+| stat / names | `statText` returns `L%d %d%%` when `level > 99`, keeping measured `LV n - BOND p%` and compact `LV %d - %d%%`; `displayName` is cleaned with `string.gsub(displayName, "%c+", " ")` before measuring and drawing |
+| guard | pass 3 round 20 checks BETA / map parity for all three card files, no lowercase `rainbow` / `halo` / `glow`, no `TweenService` / `TweenInfo`, no `UITextSizeConstraint` instance, BuilderSans only, one `TextScaled = true` in `CardArt`, 20 round tests present |
+| proof | pass 3 proof is `docs/CARD-AUDIT-PASS3.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
+
+The proof for pass 3 is `docs/CARD-AUDIT-PASS3.md`; it is TEST ONLY, 0 Studio Play frames.
