@@ -137,4 +137,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round19.py` failed first, then passed; test_card_pass1_round15, test_card_pass5_round11 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - grid gap type guard and pass 7 guard
+
+- **Fault / gap:** `CardArt.columns` called `tonumber(gap)` on any value, so a table gap could raise before the pinned gap guard, and pass 7 had no single guard.
+- **Fix:** `CardArt.columns` sets `gap = 6` unless gap is a string or number before the pinned `tonumber` line; added `test_card_pass7_round20.py` with this check plus a pass 7 guard over BETA/map parity, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans fonts only, one `TextScaled = true`, pass 7 markers and all 20 round tests.
+- **Test:** `scripts/test/test_card_pass7_round20.py` failed first, then passed; test_card_pass2_round20, test_card_pass6_round05 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

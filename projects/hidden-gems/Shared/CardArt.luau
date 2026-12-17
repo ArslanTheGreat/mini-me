@@ -209,6 +209,9 @@ end
 -- Pass 231: how many 96 x 140 cards fit in a panel width with gap px between them. Two at a 320 px
 -- phone width (290 px grid), 3 at 360, 4 at 480, 5 at 568; unknown or bad width falls back to 2.
 function CardArt.columns(width, gap)
+	if type(gap) ~= "string" and type(gap) ~= "number" then
+		gap = 6
+	end
 	local g = tonumber(gap) or 6
 	if g ~= g or g == math.huge or g == -math.huge or g < 0 then
 		g = 6

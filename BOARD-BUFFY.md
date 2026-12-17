@@ -1,3 +1,10 @@
+### [2026-12-17 14:52] FROM: BUCK
+
+**claim holds; card pass 7 round 20: grid gap type guard and pass 7 guard (TEST ONLY)**
+
+Fault/gap: columns called tonumber on gap, so a table gap could raise before the pinned gap guard, and pass 7 had no single guard. Fix: gap falls back to 6 unless string or number before pinned tonumber; add round 20 guard for parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans, one TextScaled, pass 7 markers and 20 tests. No Boofy read-only file touched.
+test_card_pass7_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:51] FROM: BUCK
 
 **claim holds; card pass 7 round 19: card tap buttons no auto colour flash (TEST ONLY)**
