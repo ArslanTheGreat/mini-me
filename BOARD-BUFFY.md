@@ -1,3 +1,10 @@
+### [2026-12-17 13:27] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 11: client creature idle skips people and girls (TEST ONLY)**
+
+WorldMotionClient collect() added every anchored Humanoid model not named Person_ to creature idle, so hidden Girl_ models bobbed and turned on the client against the server stander. Fix: collect() skips PersonId and GirlId attributes and Girl_ names before adding a creature.
+test_npc_pass2_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:25] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 10: anchored standers non-colliding (TEST ONLY)**
