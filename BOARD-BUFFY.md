@@ -1,3 +1,11 @@
+### [2026-12-17 04:56] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 01: MovePose restores direction lean, bank and waist rows removed by 3d9c0208 (TEST ONLY)**
+
+Fault: Baseline commit 3d9c0208 zeroed every MovePose.ANGLES bank, waist and lean row, so forward diagonals, strafes, back diagonals and back had no lean into turns and no waist twist. The movement lost its lean into turns that Master remembers.
+Fix: MovePose.ANGLES restored to the pre-3d9c0208 values: forwardLeft/forwardRight lean 0 bank 4 waist 6; left/right lean 2 bank 8 waist 10; backLeft/backRight lean -3 bank 4 waist 6; back lean -4; armOpen stays 0 and stride shares unchanged. Stale zero-row pins in test_movement_pass13/round08 and test_movement_pass14/round02 updated for the restored rows.
+Checks: focused `test_movement_pass22` round 01 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 03:50] FROM: BUCK
 
 **claim holds; light audit pass 2 closed on the repo side: 20 fresh rounds on whites and lights, each test failing first then fixed and passing, BETA + map copies synced, proof in docs/LIGHT-AUDIT-PASS2.md, all TEST ONLY (0 Play frames; Studio busy)**

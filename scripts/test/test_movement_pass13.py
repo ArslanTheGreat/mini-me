@@ -269,9 +269,17 @@ class MovementPass13Test(unittest.TestCase):
         rows = re.findall(r"^\s*\w+\s*=\s*\{[^}]*\}", self.pose_code, re.M)
         angle_rows = [r for r in rows if "armOpen" in r]
         self.assertEqual(8, len(angle_rows))
+        # Pass 22 restored the pre-3d9c0208 lean-into-turn rows (diagonals bank 4 / waist 6,
+        # strafes lean 2 / bank 8 / waist 10, back lean -4, back diagonals lean -3 / bank 4 / waist 6).
+        restored = {
+            "forward": (0, 0, 0), "forwardLeft": (0, 4, 6), "left": (2, 8, 10), "backLeft": (-3, 4, 6),
+            "back": (-4, 0, 0), "backRight": (-3, -4, -6), "right": (2, -8, -10), "forwardRight": (0, -4, -6),
+        }
         for row in angle_rows:
-            for key in ("lean", "bank", "waist", "armOpen"):
-                self.assertRegex(row, rf"{key}\s*=\s*0\b")
+            name = re.match(r"\s*(\w+)\s*=", row).group(1)
+            got = tuple(int(re.search(rf"{key}\s*=\s*(-?\d+)", row).group(1)) for key in ("lean", "bank", "waist"))
+            self.assertEqual(restored[name], got, f"pass 22 restored rows: {name}")
+            self.assertRegex(row, r"armOpen\s*=\s*0\b")
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("one-frame", "bank", "waist", "armOpen", "logged"):
             self.assertIn(needle, report)

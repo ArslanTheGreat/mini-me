@@ -52,22 +52,22 @@ MovePose.DIRECTIONS = {
 }
 
 -- The pose per direction, in degrees, on top of the walk or run clip. All small on purpose:
---   lean     torso pitch, positive tips forward. PASS 180: the three forward rows are 0. A run's 9 degrees and a
---            sprint's 32 are the SPEED lean, and a fixed 4 on top of them read 13 at a run and 35 at a sprint.
---   bank     torso roll, positive rolls toward the character's left
---   waist    torso twist, positive turns the chest to the left
+--   lean     torso pitch, positive tips forward. A run's 9 degrees and a sprint's 32 are the SPEED lean,
+--            and the direction rows add only the small strafe/back pitch.
+--   bank     torso roll, positive rolls left; PASS 22 restored diagonal 4, strafe 8, back-diagonal 4 (3d9c0208 removed them).
+--   waist    torso twist, positive turns the chest to the left: 6 diagonals, 10 strafes (PASS 22).
 --   armOpen  the shoulder's Z, how far the arms come off the body. CLIP-SPEC part 1 reads 0 in every
 --            direction: the clip's strafe does not open the arms, and an open here was read as the fold.
 --   stride   how much of the clip's stride this direction keeps, 1 is the full forward stride
 MovePose.ANGLES = {
 	forward = { yaw = 0, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 1.00 },
-	forwardLeft = { yaw = 45, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.95 },
-	left = { yaw = 90, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.85 },
-	backLeft = { yaw = 135, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.80 },
-	back = { yaw = 180, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.75 },
-	backRight = { yaw = -135, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.80 },
-	right = { yaw = -90, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.85 },
-	forwardRight = { yaw = -45, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.95 },
+	forwardLeft = { yaw = 45, lean = 0, bank = 4, waist = 6, armOpen = 0, stride = 0.95 },
+	left = { yaw = 90, lean = 2, bank = 8, waist = 10, armOpen = 0, stride = 0.85 },
+	backLeft = { yaw = 135, lean = -3, bank = 4, waist = 6, armOpen = 0, stride = 0.80 },
+	back = { yaw = 180, lean = -4, bank = 0, waist = 0, armOpen = 0, stride = 0.75 },
+	backRight = { yaw = -135, lean = -3, bank = -4, waist = -6, armOpen = 0, stride = 0.80 },
+	right = { yaw = -90, lean = 2, bank = -8, waist = -10, armOpen = 0, stride = 0.85 },
+	forwardRight = { yaw = -45, lean = 0, bank = -4, waist = -6, armOpen = 0, stride = 0.95 },
 }
 
 -- The lean a speed adds, in degrees: 3 at a walk and 8 at a sprint, smooth between. The clips show a
