@@ -31,3 +31,10 @@
 - Fix: Add STRAFE_STOP 0.015 and STRAFE_STOP_BLEND 0.11, detect strafe magnitude dropping below 0.1 from above 0.2 into decaying st.strafeSettle, add the settle sway with the last strafe sign, expose strafeSettle in the pose and HG_PickCarryStrafeSettle, and reset the fields in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round04.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 05: Landing move cut
+
+- Fault: Landing while running or walking used the full standing dip depth, so moving landings read too heavy.
+- Fix: Add LAND_MOVE_CUT 0.35 and clamp the landing dip by landMove = clamp(1 - (pace + run) * landMoveCut, 0.4, 1); update the pass 5 round 4 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round05.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
