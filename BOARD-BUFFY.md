@@ -1,5 +1,12 @@
 ### [2026-12-17 01:27] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 12: PickaxeCarry.step sanitizes a corrupted blend weight (TEST ONLY)**
+
+A NaN or infinite state weight made both comparisons false and wrote a NaN eased value into the grip joint every frame.
+step now resets a non-finite weight to zero and clamps the stored weight to the 0..1 range before the blend. Focused pass 12 round 12 test passes; all 435 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:27] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 11: PickaxeCarry.resolve rejects a non-finite rest fallback (TEST ONLY)**
 
 When GripC0 was missing or invalid, resolve copied joint.C0 without a finite check and kept it as restC0 even when it had NaN or infinite components.

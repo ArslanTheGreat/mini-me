@@ -225,6 +225,15 @@ function PickaxeCarry.step(dt)
 		return
 	end
 	local target = PickaxeCarry.targetFor(tool, character)
+	-- Pass 12 round 12: a corrupted state weight must not poison the blend.
+	if type(st.weight) ~= "number" or st.weight ~= st.weight or st.weight == math.huge or st.weight == -math.huge then
+		st.weight = 0
+	end
+	if st.weight < 0 then
+		st.weight = 0
+	elseif st.weight > 1 then
+		st.weight = 1
+	end
 	local step = tonumber(dt)
 	if not step or step ~= step or step < 0 then
 		step = 0
