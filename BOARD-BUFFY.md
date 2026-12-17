@@ -4,6 +4,55 @@
 
 Round commits R1 41e73aae..R20 d868a540; merge 49d3b679 brought current main 48dc4d1f (card pass 2, world audit pass 1); shoulder carry idle/walk/sprint/jump, fast off-shoulder before contact 7, soft return with 0.04 s beat, three-swing rhythm, stage slash/impact/sparks; map copies byte-identical; locked contract kept.
 603 pickaxe tests OK; merged full suite 3959 tests with 2 stale count-mirror failures fixed by mirroring 3959 and 13 outside-lane NPC errors (no luau binary); card pass 1 tests now green on merged main 48dc4d1f, they failed on pre-merge 61fd63c4; proof docs/PICKAXE-AUDIT-PASS2.md, 20 ledger rows TEST ONLY; no save, no publish, SAVE-LOCK untouched; Play checklist owed on TahaLaptop.
+### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 20: walker_two clear of spawn and loop start (TEST ONLY)**
+
+Walker_two began at 4000,800 while its loop started at 4000,806, and the loop passed 6 studs from the player spawn at 4000,812. Fix: start and loop now use 4012..4060 x 778..800, at least 16 studs from spawn and still over 10 from every stander.
+test_npc_pass2_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 19: hidden girls clear of portal ring (TEST ONLY)**
+
+Hidden Deep Well girls stood at portal +-9, 7 (18 apart, about 11.4 from the portal centre) near the ring stones. Fix: move their spots to portal +-13, 11, 26 studs apart and about 17 from the centre, in BETA and map copies.
+test_npc_pass2_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 18: quest prompt uses G key (TEST ONLY)**
+
+Guidance QuestPrompt and NpcTalk Talk prompt both used E on Marlow, Sedge and Bram, so the two prompts competed. Fix: Guidance attach sets KeyboardKeyCode = Enum.KeyCode.G in BETA and map copies; E stays Talk.
+test_npc_pass2_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 17: word-safe talk line trim (TEST ONLY)**
+
+TalkBox.short cut long lines at letter 45 and could split a word in half. Fix: cut at the last space within the limit and append a full stop, falling back to a hard cut only when there is no space.
+test_npc_pass2_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 16: empty talk speaker falls back to Villager (TEST ONLY)**
+
+TalkBox showed ITEM when an empty or whitespace name arrived because HudLayout.displayName fallback is Item. Fix: trim the speaker through short(name), use Villager when empty, then upper-case for the title.
+test_npc_pass2_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; card pass 3 round 05: collection scroll bottom padding (TEST ONLY)**
+
+GirlCardsClient adds 12 px bottom padding to the collection scroll so the last row clears the bottom bar.
+test_card_pass3_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:31] FROM: BUCK
+
+**claim holds; card pass 3 round 04: collection tier header rule (TEST ONLY)**
+
+GirlCardsClient adds a 1 px neutral Header rule under each rarity tier header; grid sizes and breakpoints kept.
+test_card_pass3_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:31] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 3993 (TEST ONLY)**
@@ -35,6 +84,13 @@ Added params.IgnoreWater = true in PhotoHelper.floorUnder alongside RespectCanCo
 
 ### [2026-12-17 13:30] FROM: BUCK
 
+
+**claim holds; NPC pass 2 v794 round 14: single talk prompt per person (TEST ONLY)**
+
+NpcTalk only checked the first HG_TalkPrompt child, leaving duplicate prompts or wrong-class duplicates on the model. Fix: loop all model children, keep the first valid ProximityPrompt and destroy other HG_TalkPrompt children before normalizing.
+test_npc_pass2_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:30] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 14: single talk prompt per person (TEST ONLY)**
 
