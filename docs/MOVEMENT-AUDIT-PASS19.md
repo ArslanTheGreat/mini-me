@@ -47,3 +47,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 02 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 03 - Climb start requires grounded (fix)
+**Roasted:** Climb started from state.mode air as well as ground, crouch and prone. Holding forward into a wall in mid-air grabbed the wall and stole the air state before wall running could use it.
+**Fixed:** The climb start gate now requires grounded and only accepts ground, crouch or prone; an airborne wall contact stays in air for wall running or falling.
+**Verified:** TEST ONLY. Round 03 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

@@ -413,7 +413,7 @@ function Parkour.step(state, input, dt)
 	-- Climb starts when forward is held into a valid wall. It comes before the other ground moves so holding
 	-- forward at a wall always climbs; no extra key is needed to enter the mantle.
 	if state.ended == nil and CFG.climb.on and input.forward == true and Parkour.canClimb(input.wall)
-		and (state.mode == "ground" or state.mode == "air" or state.mode == "crouch" or state.mode == "prone") then
+		and grounded and (state.mode == "ground" or state.mode == "crouch" or state.mode == "prone") then
 		local C = CFG.climb
 		local wall = input.wall
 		local nx, ny, nz = wallNormal(wall)

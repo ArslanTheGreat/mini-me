@@ -99,3 +99,10 @@ class MovementPass19Test(unittest.TestCase):
         ):
             self.assertIn(needle, p)
         self.same_map_copy(PARKOUR, MAP_PARKOUR)
+
+    def test_round03_climb_start_requires_grounded(self) -> None:
+        p = self.parkour
+        self.assertIn('and grounded and (state.mode == "ground" or state.mode == "crouch" or state.mode == "prone")', p)
+        climb = p.split("if state.ended == nil and CFG.climb.on and input.forward == true and Parkour.canClimb(input.wall)", 1)[1].split("local C = CFG.climb", 1)[0]
+        self.assertNotIn('state.mode == "air"', climb)
+        self.same_map_copy(PARKOUR, MAP_PARKOUR)
