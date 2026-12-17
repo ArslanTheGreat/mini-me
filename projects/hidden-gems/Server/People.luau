@@ -15,6 +15,8 @@ local RunService = game:GetService("RunService")
 local People = {}
 local tracked: { any } = {}
 
+local WAYPOINT_RADIUS = 2.5
+
 local JOINT_NAMES = {
 	root = "RootJoint",
 	neck = "Neck",
@@ -42,7 +44,27 @@ local function safeScale(value: any): number
 	return 1
 end
 
-local function faceOn(head: BasePart, accent: Color3, browColour: Color3)
+local MAX_CLOTHING_ID = 1e15
+
+local function clothingId(value: any): number?
+	if not finite(value) or value <= 0 or value > MAX_CLOTHING_ID then
+		return nil
+	end
+	local id = math.floor(value)
+	if id < 1 then
+		return nil
+	end
+	return id
+end
+
+local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style: string?)
+	style = style or "round"
+	local eyeWidth, eyeHeight, mouthWidth = 0.1, 0.14, 0.2
+	if style == "narrow" then
+		eyeWidth, eyeHeight, mouthWidth = 0.09, 0.1, 0.16
+	elseif style == "bright" then
+		eyeWidth, eyeHeight, mouthWidth = 0.11, 0.16, 0.24
+	end
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "Face"
 	gui.Face = Enum.NormalId.Front
@@ -54,7 +76,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3)
 		e.BackgroundColor3 = Color3.fromRGB(48, 36, 34)
 		e.BorderSizePixel = 0
 		e.Position = UDim2.fromScale(x, 0.38)
-		e.Size = UDim2.fromScale(0.1, 0.14)
+		e.Size = UDim2.fromScale(eyeWidth, eyeHeight)
 		e.Parent = gui
 		local c = Instance.new("UICorner")
 		c.CornerRadius = UDim.new(1, 0)
@@ -72,7 +94,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3)
 	mouth.BackgroundColor3 = accent
 	mouth.BorderSizePixel = 0
 	mouth.Position = UDim2.fromScale(0.4, 0.66)
-	mouth.Size = UDim2.fromScale(0.2, 0.05)
+	mouth.Size = UDim2.fromScale(mouthWidth, 0.05)
 	mouth.Parent = gui
 	local c = Instance.new("UICorner")
 	c.CornerRadius = UDim.new(1, 0)
@@ -103,10 +125,10 @@ function People.build(cfg): Model?
 	desc.BodyTypeScale = 0
 	desc.ProportionScale = 0
 	desc.GraphicTShirt = 0
-	if finite(cfg.shirtId) and cfg.shirtId > 0 then
+	if clothingId(cfg.shirtId) then
 		desc.Shirt = math.floor(cfg.shirtId)
 	end
-	if finite(cfg.pantsId) and cfg.pantsId > 0 then
+	if clothingId(cfg.pantsId) then
 		desc.Pants = math.floor(cfg.pantsId)
 	end
 
@@ -149,7 +171,7 @@ function People.build(cfg): Model?
 		end
 	end
 	if head and head:IsA("BasePart") then
-		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt)
+		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt, cfg.face)
 	end
 
 	for _, d in ipairs(model:GetDescendants()) do
@@ -187,6 +209,7 @@ function People.build(cfg): Model?
 	model:SetAttribute("PersonId", cfg.id)
 	model:SetAttribute("PersonName", if type(cfg.name) == "string" and cfg.name ~= "" then cfg.name else cfg.id)
 	model:SetAttribute("PersonRole", if type(cfg.role) == "string" then cfg.role else "idle")
+	model:SetAttribute("PersonArea", if type(cfg.area) == "string" and cfg.area ~= "" then cfg.area else "town")
 	model:SetAttribute("PersonRig", "R6")
 	model:SetAttribute("PersonLine", table.concat(lines, " / "))
 	return model
@@ -305,12 +328,25 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		warn("[People] walkLoop refused identical first two waypoints")
 		return nil
 	end
+	for index = 1, #waypoints do
+		local a = waypoints[index]
+		local b = waypoints[index % #waypoints + 1]
+		if (b - a).Magnitude < 0.01 then
+			warn("[People] walkLoop refused a zero-length waypoint segment")
+			return nil
+		end
+	end
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 	local root = model:FindFirstChild("HumanoidRootPart")
 	if not humanoid or not root or not root:IsA("BasePart") then
 		return nil
 	end
 	root.Anchored = false
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.CanCollide = false
+		end
+	end
 	humanoid.WalkSpeed = safeWalkSpeed(speed)
 	place(model, CFrame.lookAt(first, second))
 	local entry = {
@@ -378,7 +414,7 @@ local function animateWalk(entry, dt: number, moving: boolean)
 		entry.walkPhase = (entry.walkPhase or 0) + dt * 0.7
 	end
 	local swing = math.sin(entry.walkPhase or 0)
-	local amp = if moving then 0.62 else 0.05
+	local amp = if moving then math.clamp(0.42 + speed * 0.045, 0.42, 0.75) else 0.05
 	if rig.leftHip then
 		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(swing * amp, 0, 0)
 	end
@@ -442,17 +478,26 @@ RunService.Heartbeat:Connect(function(dt)
 		end
 		if entry.humanoid and entry.waypoints and root and root.Parent then
 			if nearest and best < 4 then
-				entry.pause = 1.2
+				local flat = Vector3.new(nearest.X - anchor.X, 0, nearest.Z - anchor.Z).Magnitude
+				if math.abs(nearest.Y - anchor.Y) <= 3.5 and flat < 4 then
+					entry.pause = 1.2
+					entry.paused = true
+				end
 			end
 			if (entry.pause or 0) > 0 then
 				entry.pause = entry.pause - dt
 				entry.humanoid:MoveTo(root.Position)
 				animateWalk(entry, dt, false)
 			else
+			if entry.paused then
+				entry.paused = false
+				entry.humanoid:MoveTo(entry.waypoints[entry.index])
+				entry.stuckFor = 0
+			end
 			local target = entry.waypoints[entry.index]
 			if waypointOk(target) then
 				local gap = (root.Position - target).Magnitude
-				if gap < 4 then
+				if gap < WAYPOINT_RADIUS then
 					print(string.format("[People] %s reached waypoint %d at %.0f,%.0f,%.0f",
 						tostring(model:GetAttribute("PersonName")), entry.index, target.X, target.Y, target.Z))
 					entry.index = entry.index % #entry.waypoints + 1

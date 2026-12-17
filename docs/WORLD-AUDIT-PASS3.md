@@ -92,4 +92,53 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round11.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - Travel door lamp brightness lowered below glare
+
+- **Fault / gap:** `server/TravelDoors.luau` set every door lintel gem PointLight to Brightness 1.4 at Range 20 in both BETA and map copies, making the door gem bloom hot at night instead of reading as a quiet rift-coloured marker.
+- **Fix:** Lowered the travel door lamp Brightness to 1.15 in both BETA and map copies; kept Range 20, `Cfg.code.gem` colour, shadows off, non-colliding/non-touch gem and the TravelPrompt contract unchanged.
+- **Test:** `scripts/test/test_world_pass2_round12.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - Deep Well portal lights lowered below glare
+
+- **Fault / gap:** `server/DeepWell.luau` ran the portal face PointLight at Brightness 2.4 and the beam PointLight at Brightness 1.6 in both BETA and map copies, well above the rest of the night palette, so the Deep Well portal bloomed white and washed out the violet stone frame and glass beam.
+- **Fix:** Lowered the portal face light to Brightness 1.25 and the beam light to Brightness 1.15 in both BETA and map copies; kept Range 30/40, violet colours, transparency and non-colliding portal geometry unchanged.
+- **Test:** `scripts/test/test_world_pass2_round13.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - Map Ride hover gem light lowered below glare
+
+- **Fault / gap:** Map-only `Server/Ride.luau` gave the hover ride a warm `RideLight` inside the gem at Brightness 1.4 and Range 8, so the gem bloomed too hot while riding at night. The map has no BETA copy of Ride.luau.
+- **Fix:** Lowered the hover ride `RideLight` Brightness to 1.15 in the map `Server/Ride.luau`; kept Range 8, warm colour, shadows off, the hover pane and the separate reli-bike light (Range 12, Brightness 1.1) unchanged.
+- **Test:** `scripts/test/test_world_pass2_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - VaultDress seam and fill-gap lights lowered below glare
+
+- **Fault / gap:** `server/VaultDress.luau` ran the vault seam lantern PointLight at Brightness 1.3 and the fill-gap PointLight at Brightness 1.3 in both BETA and map copies, making the vault walls bloom and flatten the fill/shelf layering.
+- **Fix:** Lowered the seam lantern `ll.Brightness` and the fill-gap `l.Brightness` from 1.3 to 1.15 in both BETA and map VaultDress copies; kept their ranges 16/20 and the fill (1.1, Range 28) and shelf (0.9, Range 28) lights unchanged.
+- **Test:** `scripts/test/test_world_pass2_round15.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - VaultFix shaft spotlight lowered and log readout synced
+
+- **Fault / gap:** `server/VaultFix.luau` capped the vault shaft SpotLight at Brightness 1.3 (Range 28) in both BETA and map copies, so the narrow-room shaft still bloomed; its server log also printed the stale `1.3` value.
+- **Fix:** Lowered `sl.Brightness` to 1.15 in both BETA and map VaultFix copies, kept Angle 26 and Range 28, and updated the shaft log line to print `1.15, range 28`; kept the small prop lights (0.9, Range 14), shaft size and chamber positioning unchanged.
+- **Test:** `scripts/test/test_world_pass2_round16.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - VillageReveal card width rejects non-finite viewport values
+
+- **Fault / gap:** `client/VillageReveal.luau` computed the reveal card width from raw `camera.ViewportSize.X`; a NaN or infinite viewport value made `screen - 24` non-finite and could collapse or break the card layout. Both BETA and map copies had the raw read.
+- **Fix:** Added the standard `finiteNumber` helper to both BETA and map VillageReveal copies and wrapped the `camera and camera.ViewportSize.X or 320` read so non-numbers, NaN and +/-huge fall back to 320 before the existing 240-320 clamp and `screen - 24` inset stay unchanged.
+- **Test:** `scripts/test/test_world_pass2_round17.py` failed first (2 tests, 1 error), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - GearPanel screen width rejects non-finite viewport values
+
+- **Fault / gap:** `client/GearPanel.luau` returned raw `camera.ViewportSize.X` from `screenWidth()`, so a NaN or infinite viewport width propagated into `panelWidth`, `innerWidth` and `rightOffset`, collapsing or pushing the gear panel off-screen. Both BETA and map copies had the raw read.
+- **Fix:** Added the standard `finiteNumber` helper to both BETA and map GearPanel copies and wrapped `screenWidth()` as `finiteNumber(camera and camera.ViewportSize.X or 320, 320)`, keeping the 320 missing-camera fallback, 352/240 clamp, 24 px inset and camera ViewportSize rebinding unchanged.
+- **Test:** `scripts/test/test_world_pass2_round18.py` failed first (2 tests, 1 error), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

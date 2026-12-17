@@ -64,6 +64,8 @@ local FOLK = {
 		id = "shopkeeper",
 		name = "Marlow",
 		role = "shop",
+		area = "shop",
+		face = "round",
 		x = 4232,
 		z = 791,
 		face = Vector3.new(4200, 0, 791),
@@ -84,6 +86,8 @@ local FOLK = {
 		id = "queue_one",
 		name = "Ida",
 		role = "queue",
+		area = "plaza",
+		face = "bright",
 		x = 4200,
 		z = 790,
 		face = Vector3.new(4232, 0, 795),
@@ -103,6 +107,8 @@ local FOLK = {
 		id = "queue_two",
 		name = "Nell",
 		role = "queue",
+		area = "plaza",
+		face = "narrow",
 		x = 4200,
 		z = 808,
 		face = Vector3.new(4232, 0, 798),
@@ -123,6 +129,8 @@ local FOLK = {
 		id = "well_keeper",
 		name = "Sedge",
 		role = "well",
+		area = "well",
+		face = "round",
 		x = 4188,
 		z = 776,
 		face = Vector3.new(4195, 0, 782),
@@ -143,6 +151,8 @@ local FOLK = {
 		id = "smith",
 		name = "Bram",
 		role = "forge",
+		area = "forge",
+		face = "narrow",
 		x = 4170,
 		z = 785,
 		face = Vector3.new(4148, 0, 764),
@@ -163,6 +173,8 @@ local FOLK = {
 		id = "walker_one",
 		name = "Toby",
 		role = "walk",
+		area = "street",
+		face = "bright",
 		x = 4100,
 		z = 800,
 		face = Vector3.new(4100, 0, 780),
@@ -189,13 +201,15 @@ local FOLK = {
 		id = "walker_two",
 		name = "Rowe",
 		role = "walk",
+		area = "street",
+		face = "round",
 		x = 4012,
 		z = 800,
 		face = Vector3.new(4012, 0, 778),
 		skin = SKIN[1],
 		shirt = CLOTH[3],
 		shirtId = 6714776044,
-		pantsId = 4128128295,
+		pantsId = 5346881935,
 		trousers = TROUSER[4],
 		hair = HAIR[6],
 		hairStyle = "braid",
@@ -215,6 +229,8 @@ local FOLK = {
 		id = "sweeper",
 		name = "Pip",
 		role = "sweep",
+		area = "plaza",
+		face = "narrow",
 		x = 4176,
 		z = 812,
 		face = Vector3.new(4140, 0, 800),
@@ -234,6 +250,8 @@ local FOLK = {
 		id = "sitter",
 		name = "Ottilie",
 		role = "sit",
+		area = "plaza",
+		face = "bright",
 		x = 4218,
 		z = 786,
 		face = Vector3.new(4240, 0, 800),
@@ -334,7 +352,7 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 		or math.abs(x) == math.huge or math.abs(z) == math.huge then
 		return nil, nil
 	end
-	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 } }
+	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 }, { 10, 0 }, { -10, 0 }, { 0, 10 }, { 0, -10 } }
 	for _, off in ipairs(ring) do
 		local cx, cz = x + off[1], z + off[2]
 		local fy = floorAt(cx, cz, 20)
@@ -388,7 +406,7 @@ function TownFolk.start()
 	builtFolder = holder
 
 	cacheDoors()
-	local occupied = {}
+	local occupied = { { x = 4000, z = 812 } }
 	local built = 0
 
 	for _, cfg in ipairs(FOLK) do
@@ -454,7 +472,11 @@ function TownFolk.start()
 		local doorName, doorDist = nearestDoorway(spot)
 		local clear = clearAt(x, floorY, z)
 		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
-		if not cfg.loop then
+		if cfg.loop and loopPath then
+			for _, wp in ipairs(loopPath) do
+				table.insert(occupied, { x = wp.X, z = wp.Z })
+			end
+		else
 			table.insert(occupied, { x = x, z = z })
 		end
 		built += 1

@@ -34,9 +34,16 @@ gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
 gui.Parent = playerGui
 
+local function finiteNumber(value, fallback: number): number
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+		return fallback
+	end
+	return value
+end
+
 local function cardWidth(): number
 	local camera = workspace.CurrentCamera
-	local screen = camera and camera.ViewportSize.X or 320
+	local screen = finiteNumber(camera and camera.ViewportSize.X or 320, 320)
 	return math.min(320, math.max(240, screen - 24))
 end
 

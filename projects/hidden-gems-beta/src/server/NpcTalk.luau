@@ -49,7 +49,12 @@ end
 local function clipLine(value: any): string
 	local line = trim(tostring(value or ""))
 	if #line > NpcTalk.MAX_LINE then
-		line = string.sub(line, 1, NpcTalk.MAX_LINE - 1) .. "."
+		local cut = string.sub(line, 1, NpcTalk.MAX_LINE - 1)
+		local space = string.match(cut, "^(.*)%s")
+		if space and space ~= "" then
+			cut = space
+		end
+		line = cut .. "."
 	end
 	return line
 end
@@ -243,11 +248,11 @@ function NpcTalk.start()
 				said.Parent = model
 			end
 
-			local displayName = nameFor(model)
 			prompt.Triggered:Connect(function(player)
 				if not remote:IsA("RemoteEvent") then
 					return
 				end
+				local displayName = nameFor(model)
 				local previous = last[player]
 				local now = os.clock()
 				if previous and previous.who == model and now - previous.at < NpcTalk.SECOND_PRESS then
