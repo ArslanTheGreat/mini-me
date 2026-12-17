@@ -160,3 +160,10 @@
 - [ ] Hit a seam three times: spark stagger (R13), impact glow (R14), slash heat (R15), spark lift (R16) and hit volume (R17) build with the streak.
 - [ ] Die, respawn and teleport: hit window and slash slot reset (R18), carry attributes clear (R19) and the teleport guard (R19) skips motion spikes.
 - [ ] Confirm the locked contract in Play: three-swing pattern, bare hand nothing, no trail/aura/flash on the tool.
+
+## Final checks
+
+- Pickaxe tests: Ran 663 tests, OK (skipped=223).
+- Full suite at close-out: Ran 4250 tests, FAILED (failures=1, errors=3, skipped=1825); all 4 are outside lane in the world/map lane (test_map_pass3_round5 x3 and test_map_pass5_round19 x1) and were not touched.
+- Ledger: 20 pass 5 rows with round hashes, all TEST ONLY.
+- Mirrors: PickaxeCarry.luau, PickaxeJuice.luau and PickaxeJuiceClient.luau byte-identical between BETA and map.
