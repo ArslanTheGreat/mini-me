@@ -194,7 +194,10 @@ local function collectCast()
 	for _, f in ipairs(workspace:GetChildren()) do
 		if f.Name == "TownFolk" then
 			for _, m in ipairs(f:GetChildren()) do
-				if m:IsA("Model") then
+				-- NPC pass 1: stock R6 People models own idle/walk through joint C0 on the server.
+				-- This client loop must not touch them, and never writes a joint Transform.
+				local person = m:IsA("Model") and (m:GetAttribute("PersonId") ~= nil or m:GetAttribute("HG_TalkDressed") == true)
+				if m:IsA("Model") and not person then
 					local role = string.lower(m.Name)
 					local cfg = nil
 					for key, c in pairs(ROLE) do
@@ -216,9 +219,9 @@ local function collectCast()
 						end
 					end
 					if work then
-						table.insert(cast, { model = m, joint = work, base = work.Transform, cfg = cfg, phase = math.random() * 6 })
+						table.insert(cast, { model = m, joint = work, base = work.C0, cfg = cfg, phase = math.random() * 6 })
 					elseif joint then
-						table.insert(cast, { model = m, joint = joint, base = joint.Transform, cfg = cfg, phase = math.random() * 6 })
+						table.insert(cast, { model = m, joint = joint, base = joint.C0, cfg = cfg, phase = math.random() * 6 })
 					else
 						-- no motor: turn the arm part itself, if it is anchored
 						local arm = m:FindFirstChild("RightUpperArm") or m:FindFirstChild("LeftUpperArm")
@@ -245,9 +248,9 @@ end
 local function tickCast(t)
 	for _, c in ipairs(cast) do
 		local s = math.sin(t * c.cfg.speed + c.phase)
-		if c.joint and c.joint.Parent then
-			c.joint.Transform = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
-		elseif c.part and c.part.Parent then
+					if c.joint and c.joint.Parent then
+				c.joint.C0 = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
+			elseif c.part and c.part.Parent then
 			c.part.CFrame = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
 		end
 	end
