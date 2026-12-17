@@ -38,3 +38,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 0.92 x 0.04 neutral stone Description foot line inside the box at 0.04, 0.94
 - **Test:** `scripts/test/test_card_pass10_round05.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** CardArt Description foot line sits inside the description box below the top line and above the sentence. TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - hide filters on overlap
+
+- **Fault / gap:** on a short screen the scroll area moved up over the family filter bar, so the filter buttons were covered
+- **Fix:** hide the filter bar when scrollY is less than its natural bottom, and show it again when there is room
+- **Test:** `scripts/test/test_card_pass10_round06.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient layoutFilters hides the filter bar only when the scroll starts above the bar bottom. TEST ONLY, 0 Studio Play frames.

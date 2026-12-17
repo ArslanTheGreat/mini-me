@@ -396,6 +396,7 @@ local function layoutFilters()
 	if scrollH > minScrollH then
 		scrollH = minScrollH
 	end
+	filterBar.Visible = scrollY >= 52 + barH + 4
 	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
 	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, scrollH)
 end
