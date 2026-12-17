@@ -5,7 +5,7 @@
   made, and no fake frame or Play claim is stored in this round.
 - **Reference:** Master's clip files `captures/p124/swing.mp4` and `captures/p124/swing-01..04.jpg`
   plus the measured reference tables in `docs/` were read as reference numbers only.
-- **Fault found:** PickaxeClient.refresh showed the NoPick notice without checking EdgeMenu, so it could draw over Boofy's open panel; refresh now hides it while a panel is open and repaints on EdgeMenu changes.
+- **Fault found:** PickaxeClient.refresh showed the NoPick notice without checking EdgeMenu, so it could draw over Boofy's open panel; refresh keeps the pass 3 round 20 pinned notice line and then hides it while a panel is open, and repaints on EdgeMenu changes.
 - **Fix:** applied in the source and proved by the focused test below.
 - **Proof method:** the new test was run first on the pre-fix tree and failed, then the fix was applied
   and the same test (plus focused older pickaxe tests) passed. This is a code/test proof, not Play proof.

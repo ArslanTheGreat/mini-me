@@ -19,8 +19,10 @@ class PickaxePass9Round04Test(unittest.TestCase):
         tail = code[code.index('player:GetAttributeChangedSignal("BETA_Pick")'):]
         self.assertIn('local mode = gui:GetAttribute("EdgeMenu")', helper)
         self.assertIn('return mode ~= nil and mode ~= false and mode ~= ""', helper)
-        self.assertIn("local panelOpen = edgeMenuOpen()", refresh)
-        self.assertIn("notice.Visible = tool == nil and not inBag and not panelOpen and tierNow() > 0 and os.clock() >= noticeMutedUntil", refresh)
+        self.assertIn("notice.Visible = tool == nil and not inBag and tierNow() > 0 and os.clock() >= noticeMutedUntil", refresh)
+        self.assertIn("if edgeMenuOpen() then", refresh)
+        self.assertLess(refresh.index("notice.Visible = tool == nil and not inBag and tierNow() > 0 and os.clock() >= noticeMutedUntil"), refresh.index("if edgeMenuOpen() then"))
+        self.assertIn("notice.Visible = false", refresh[refresh.index("if edgeMenuOpen() then"):])
         self.assertIn('gui:GetAttributeChangedSignal("EdgeMenu"):Connect(function()', tail)
         self.assertIn("task.defer(refresh)", tail)
 

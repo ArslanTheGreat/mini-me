@@ -194,8 +194,11 @@ local function refresh()
 	end
 	local backpack = player:FindFirstChildOfClass("Backpack")
 	local inBag = backpack ~= nil and pickaxeIn(backpack) ~= nil
-	local panelOpen = edgeMenuOpen()
-	notice.Visible = tool == nil and not inBag and not panelOpen and tierNow() > 0 and os.clock() >= noticeMutedUntil
+	notice.Visible = tool == nil and not inBag and tierNow() > 0 and os.clock() >= noticeMutedUntil
+	-- Pass 9 round 4: keep the no-pick notice off Boofy's open HUD panel without moving the pass 3 round 20 line.
+	if edgeMenuOpen() then
+		notice.Visible = false
+	end
 	if tool then
 		bindTool(tool)
 		if not fitDone[tool] and not pendingFit[tool] then

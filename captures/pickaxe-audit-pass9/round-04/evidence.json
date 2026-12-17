@@ -15,7 +15,7 @@
     "captures/p124/swing-03.jpg",
     "captures/p124/swing-04.jpg"
   ],
-  "fault": "PickaxeClient.refresh showed the NoPick notice without checking EdgeMenu, so it could draw over Boofy's open panel; refresh now hides it while a panel is open and repaints on EdgeMenu changes.",
+  "fault": "PickaxeClient.refresh showed the NoPick notice without checking EdgeMenu, so it could draw over Boofy's open panel; refresh keeps the pass 3 round 20 pinned notice line and then hides it while a panel is open, and repaints on EdgeMenu changes.",
   "test_file": "scripts/test/test_pickaxe_pass9_round04.py",
   "test_methods": 1,
   "baseline_exit": 1,

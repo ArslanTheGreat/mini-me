@@ -1,0 +1,39 @@
+PICKAXE PASS 9 FINAL CHECK
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass9_round*.py'
+Ran 20 tests in 0.005s
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_*.py'
+Ran 376 tests in 0.412s
+OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 516 rows
+
+$ python3 scripts/queue_check.py
+QUEUE OK
+
+$ python3 scripts/day_page.py --check
+DAY PAGE OK - every place row matches its newest SAVE ACK
+
+$ python3 tools/truth_check.py
+TRUTH OK
+
+$ python3 scripts/maintain.py --check --tests 2996
+maintain: 2996 tests; progress feed, docs and links are consistent
+
+$ git diff --check
+OK
+
+$ python3 -m unittest discover -s scripts/test
+Ran 2996 tests in 227.836s
+FAILED (failures=6, skipped=5)
+FAILURES OUTSIDE PASS 9 (6):
+FAIL: test_every_push_posts.EveryPushPosts.test_every_push_from_this_date_forward_posts_a_heading
+FAIL: test_hl_lm_parity.MapParityTests.test_only_named_map_files_differ_from_beta
+FAIL: test_map_pass3_round20.MapPass3Round20.test_headless_missing_pickaxe_warns_after_window_and_hides_on_remove
+FAIL: test_map_pass3_round20.MapPass3Round20.test_headless_respawn_window_stays_quiet
+FAIL: test_movement_pass14.MovementPass14Test.test_round19_count_mirror_and_full_suite_counts
+FAIL: test_standing_rules.StandingRules.test_the_boards_are_not_silent

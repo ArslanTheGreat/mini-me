@@ -1,4 +1,4 @@
-# Pickaxe audit - eight 20-round passes
+# Pickaxe audit - nine 20-round passes
 
 Owner: pickaxe stream (Buffy). Repo: `ArslanTheGreat/mini-me`, BETA project `projects/hidden-gems-beta`.
 No place save, no publish, no Studio edit. None of Boofy's 13 read-only files are touched:
@@ -187,6 +187,29 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 18. `MineLifeClient.clearCoreFlashes` guards a destroyed pooled part.
 19. `MineLifeClient.publishPattern` clears stale `PickaxeSwing` attributes on idle.
 20. `MineLife.resetVitals` clears `HG_LastRefusal` on respawn.
+
+## Pass 9 - server timing, panel guards, pooled visuals and full-bag handoff (20 rounds)
+
+1. `MineLifeClient.swing` returns while `PlayerGui.EdgeMenu` is open, so a HUD panel tap cannot swing or reset the pattern.
+2. `MineLifeClient.startStrike` rechecks `EdgeMenu` in the contact callback and cancels a blow if a panel opened during wind-up.
+3. `MineLifeClient.onSwingAction` ignores Touch Begin while `EdgeMenu` is open and clears the touch state.
+4. `PickaxeClient.refresh` hides the NoPick notice while a panel is open and repaints on `EdgeMenu` changes.
+5. `PickaxeSwing` PreSimulation releases a sway when Humanoid health is NaN (not `Health > 0`).
+6. `MineLifeClient.startStrike` contact callback rejects NaN health before sending.
+7. `PickaxeSwing.fireImpact` caps `firedAt` and `HG_ImpactAt` at contact time under lag.
+8. `PickaxeSwing` PreSimulation clamps a lag frame that jumps over contact to the contact pose before follow-through.
+9. `MineLifeClient` Pickup handler rejects a missing or non-string tier name.
+10. `MineLifeClient.popFlash` late hide checks the pooled flash parent.
+11. `PickaxeClient.tierNow` floors and clamps to `PickaxeTiers.MAX_TIER`.
+12. `PickaxeJuiceClient.onImpact` rejects NaN health before playing juice.
+13. `PickaxeJuiceClient.clearLook` guards destroyed pooled parts and the number billboard.
+14. `PickaxeJuiceClient.onImpact` treats a break echo after long lag as the same hit via `lastImpactBreaking`.
+15. `MiningService.onPrompt` sanitizes `profile.pick` through a local profile view while keeping the pinned pass 337 gate line.
+16. `MiningService.addCores` rejects nil or malformed cores before the bag or save.
+17. `MiningService.takeCores` sanitizes the requested count.
+18. `PhysicalMining.takePrompt` separates an addCores error from a full bag.
+19. `PhysicalMining.strike` rejects non-Vector3 and NaN aim before `Unit` and falls back safely.
+20. `PhysicalMining` debris and dust late timers guard destroyed pooled chip and mote parts.
 
 ## Round log
 
@@ -636,3 +659,16 @@ Newest first. Every row is `TEST ONLY`; no real Play frame exists from this clou
 - Full suite on the final rebased tree: 2769 tests, 4 failures outside pass 8, 5 skipped; no pass 8 or pickaxe test fails.
 - Map-pass failures left for the map stream: 2 (`test_map_pass6_round19` and `test_map_pass7_round2`); the other 2 are named-red `test_every_push_posts` and `test_standing_rules`. None is touched by pickaxe pass 8.
 - Real Studio Play side-by-side frames against Master's MP4 and clip 8860 remain a PC-side Play gap, not claimed here.
+
+## Pass 9 final check - 20 rounds (TEST ONLY)
+
+- **Status:** `TEST ONLY`; Studio Play is not reachable from this cloud chat; no Play frame claimed.
+- **Rounds:** 20 pass 9 rounds landed as separate commits with proof in `captures/pickaxe-audit-pass9/round-01` to `round-20`.
+- **Follow-up:** `ce75d3cf` on the rebased tree keeps older source pins (pass 337 prompt gate line, pass 17 `popFlash` token line and pass 3 round 20 notice line) while keeping the pass 9 guards, copies those BETA follow-ups into the map source tree for HL/LM parity, and resyncs the README/progress mirror and pass 337 report to the discovered 2996 tests.
+- **Ledger:** 20 `pickaxe pass 9` rows in `docs/PROOF-LEDGER.md`, all `TEST ONLY`; proof ledger counts 0 PLAY FRAME, 4 PC ONLY, 516 TEST ONLY (origin map pass 14 added 20 map rows).
+- **Checks passed:** 20 focused pass 9 tests; all 376 pickaxe tests; proof ledger, queue, day page, truth, maintain and `git diff --check`.
+- **Full suite on the final rebased tree:** 2996 tests in 227.836 s, 6 failures outside pass 9, 5 skipped; no pass 9 or pickaxe test fails.
+- **Failures outside pass 9:** 3 map-side (`test_hl_lm_parity.MapParityTests.test_only_named_map_files_differ_from_beta` on `MovePoseRunner.luau` BETA vs map copy after movement pass 14; two `test_map_pass3_round20` headless shim tests lacking `GetAttributeChangedSignal`, while its source-pin test passes), 1 movement-side (`test_movement_pass14.test_round19_count_mirror_and_full_suite_counts` expects mirror 2996 in its report; report says 2994), and 2 named-red (`test_every_push_posts` lists 21 older heading-less commits; `test_standing_rules` reports `BOARD-BOOFY.md` silence). All left for their owners; see `captures/pickaxe-audit-pass9/final-check/`.
+- **Map-side note:** origin map pass 14 fixed the earlier 13 map-pass failures and fixed 10 stale map specs; no map-side test or shim was edited here. The only map-tree edits are copies of the BETA compatibility follow-ups required by the parity test; the remaining `MovePoseRunner.luau` parity failure and the `test_map_pass3_round20` shim are left for the map stream.
+- **Open Play gap:** real Studio Play swing-match frames against clip 8860 and Master's MP4 stay owed on Master's PC.
+- **Boofy read-only note:** `HudButtons.luau:694` says "Pickaxe tier: %d of 6" for an 8-tier ladder, and `Config.picks` tier 1 and 2 names differ from the ladder names; not edited.
