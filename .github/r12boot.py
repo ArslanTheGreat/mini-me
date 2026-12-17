@@ -28,6 +28,7 @@ for _ in range(30):
         subprocess.run(["git", "fetch", "origin", "main"], cwd=ROOT, check=True)
         subprocess.run(["git", "rebase", "origin/main"], cwd=ROOT, check=True)'''
 data["r12close.py"] = data["r12close.py"].replace(old_loop, new_loop, 1)
+data["r12close.py"] = data["r12close.py"].replace('"git", "rm", "-q", h', '"git", "rm", "-q", "-f", h')
 for name, content in data.items():
     (GH / name).write_text(content, encoding="utf-8", newline="")
 subprocess.run(["git", "add", "-A", ".github"], check=True)
