@@ -3,10 +3,13 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 11:29 UTC
-RELEASED BY: PARTNER (Buffy) 2026-12-17 12:44 UTC
+SINCE: 2026-12-17 12:47 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Lock from PARTNER (Buffy), 2026-12-17 12:47 UTC
+Lock taken for map audit round 8 on Lost Meridian place 86033568702773 only: reload saved v109 and confirm the round 7 content; retire the two old travel scripts (HG_TravelDoors and TravelDoors) and keep only BetaServer.TravelDoors, move the pad binding into it, and make sure no door, sign or prompt is lost; re-test the warp pad, return prompt and Hollow Lanterns rift with a real hold, confirm the WELLMOUTH rift is wired the same way; check the Vault and DeepHall FX (particles, beams, highlights) and lower counts/rates where the look stays right, then re-measure frame time; check the 320 px title trim and that FIELD GUIDE shows the full title; take a screenshot look-over of the Sunken Shrine and DeepHall and fix visual faults; save once with save_place, release the lock, post round 8 at the top of BOARD-BOOFY.md and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-17 12:44 UTC
 Saved Lost Meridian place 86033568702773 as v109 with save_place at 12:41 UTC (not published). Round 7 of 20 is in: DeepHall ceiling centre has a warm hanging lamp (CenterLantern, CenterLanternLight) and the hall sits in a 7-part rock casing so no sky shows around the shell; long notices shorten to whole words (The Monolith, not THE) and the step title trims with ... at 320 px wide; DW_SessionEarned and Guidance use the same rule (Shards paid in this session only; step and field rewards excluded); the visible Rift prompts are wired (TravelDoors.start wires the Rift prompt, not the hidden Handle_legacy one). Lock is free.
