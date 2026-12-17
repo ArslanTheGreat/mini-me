@@ -508,15 +508,26 @@ local chipCorner = Instance.new("UICorner")
 chipCorner.CornerRadius = UDim.new(0, 10)
 chipCorner.Parent = revealChip
 
-local pendingGirl = nil
+local pendingCards = {}
 local playReveal -- defined below, after the reveal UI
 
-local function announceCard(girlId)
-	local girl = girlById(girlId)
-	pendingGirl = girlId
+local function updateChip()
+	local id = pendingCards[1]
+	if not id then
+		revealChip.Visible = false
+		revealChip.Text = "New card"
+		return
+	end
+	local girl = girlById(id)
 	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
-	revealChip.Text = "New card: " .. ((girl and girl.name) or tostring(girlId)) .. "  -  tap"
+	revealChip.Text = "New card: " .. ((girl and girl.name) or tostring(id)) .. "  -  tap"
 	revealChip.Visible = true
+end
+
+local function announceCard(girlId)
+	-- Pass 18 round 18: queue each reveal so a second card is not lost while the chip is already up.
+	table.insert(pendingCards, girlId)
+	updateChip()
 	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
 end
 
@@ -582,12 +593,11 @@ playReveal = function(girlId)
 end
 
 revealChip.Activated:Connect(function()
-	revealChip.Visible = false
-	local id = pendingGirl
-	pendingGirl = nil
+	local id = table.remove(pendingCards, 1)
 	if id then
 		playReveal(id)
 	end
+	updateChip()
 end)
 
 -- ---------------------------------------------------------------- wiring

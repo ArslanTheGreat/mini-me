@@ -47,8 +47,9 @@ overlapParams.RespectCanCollide = true
 
 local function hasGround(cf: CFrame, character): boolean
 	overlapParams.FilterDescendantsInstances = { character }
-	local parts = workspace:GetPartBoundsInBox(CFrame.new(cf.Position.X, cf.Position.Y - 9, cf.Position.Z),
-		Vector3.new(2.5, 20, 2.5), overlapParams)
+	-- Pass 18 round 11: check only the floor band under the feet, not rock overhead or deep void.
+	local parts = workspace:GetPartBoundsInBox(CFrame.new(cf.Position.X, cf.Position.Y - 3, cf.Position.Z),
+		Vector3.new(2.5, 4, 2.5), overlapParams)
 	return #parts > 0
 end
 

@@ -91,7 +91,7 @@ MovePose.ORDER = { "forward", "forwardLeft", "left", "backLeft", "back", "backRi
 
 -- How much of the way to go in `dt`, reaching 90% after `seconds`.
 function MovePose.alpha(dt: number, seconds: number): number
-	if not dt or dt ~= dt or dt <= 0 then
+	if not dt or dt ~= dt or dt <= 0 or math.abs(dt) == math.huge then
 		return 0
 	end
 	if type(seconds) ~= "number" or seconds ~= seconds then
@@ -184,7 +184,7 @@ end
 -- One frame. `input` is { moveX, moveZ, speed, sprint, heading }; heading is the camera-relative ANGLES
 -- row from the runner, and without it the world-axis directionOf row is the fallback for direct callers.
 function MovePose.step(state, input, dt: number)
-	input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end
+	input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
 	local speed = tonumber(input.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end; local rawX = tonumber(input.moveX) or 0; local rawZ = tonumber(input.moveZ) or 0; input.moveX = if rawX == rawX and math.abs(rawX) ~= math.huge then rawX else 0; input.moveZ = if rawZ == rawZ and math.abs(rawZ) ~= math.huge then rawZ else 0
 	local sprint = input.sprint == true
 	local moving = (input.moveX or 0) * (input.moveX or 0) + (input.moveZ or 0) * (input.moveZ or 0) > 0.0001
@@ -473,10 +473,11 @@ function MovePose.travelAxis(along: number, lateral: number): (number, number)
 		f = -f
 		r = -r
 	end
-	local mag = math.sqrt(f * f + r * r)
-	if mag <= 1e-6 then
+	local scale = math.max(math.abs(f), math.abs(r))
+	if scale <= 1e-6 then
 		return 0, 1
 	end
+	local mag = scale * math.sqrt((f / scale) ^ 2 + (r / scale) ^ 2)
 	return r / mag, f / mag
 end
 
@@ -490,10 +491,11 @@ function MovePose.axisStep(right: number, forward: number, targetRight: number, 
 	local targetF = tonumber(targetForward) or 1; if targetF ~= targetF or math.abs(targetF) == math.huge then targetF = 1 end
 	local r = r0 + (targetR - r0) * alpha
 	local f = f0 + (targetF - f0) * alpha
-	local mag = math.sqrt(r * r + f * f)
-	if mag <= 1e-6 then
+	local scale = math.max(math.abs(r), math.abs(f))
+	if scale <= 1e-6 then
 		return 0, 1
 	end
+	local mag = scale * math.sqrt((r / scale) ^ 2 + (f / scale) ^ 2)
 	return r / mag, f / mag
 end
 

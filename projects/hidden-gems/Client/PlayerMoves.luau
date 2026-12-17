@@ -305,6 +305,7 @@ UserInputService.JumpRequest:Connect(function()
 	if jumpPressToken == usedJumpPress then
 		return
 	end
+	usedJumpPress = jumpPressToken
 	local now = os.clock()
 	local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0; if galeUntil ~= galeUntil or math.abs(galeUntil) == math.huge then galeUntil = 0 end
 	if galeUntil ~= lastGaleUntil then
@@ -608,6 +609,15 @@ local function stepSprint(dt)
 		player:SetAttribute("HG_SprintBurst", 0)
 		return
 	end
+	if hum and type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then
+		active = false
+		burstLeft = 0
+		lastSprint = false
+		lastBurst = 0
+		player:SetAttribute("HG_Sprint", false)
+		player:SetAttribute("HG_SprintBurst", 0)
+		return
+	end
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if root then
@@ -851,6 +861,7 @@ local function stepSprint(dt)
 	end
 	if wallrunning and root then
 		local v = root.AssemblyLinearVelocity
+		if v.X ~= v.X or v.Y ~= v.Y or v.Z ~= v.Z or math.abs(v.X) == math.huge or math.abs(v.Y) == math.huge or math.abs(v.Z) == math.huge then v = Vector3.zero end
 		root.AssemblyLinearVelocity = Vector3.new(v.X, 0, v.Z)
 	end
 	if not climbing and root and (plan.jump or (plan.lift or 0) > 0) then
@@ -1000,6 +1011,17 @@ player.CharacterAdded:Connect(function(character)
 	if character then
 		character:SetAttribute("HG_Stance", "stand")
 		character:SetAttribute("HG_Climb", false)
+	end
+	player:SetAttribute("HG_StanceHeight", 0)
+	player:SetAttribute("HG_StanceSpeed", 0)
+	player:SetAttribute("HG_StanceStamina", 0)
+	player:SetAttribute("HG_ClimbPhase", "none")
+	player:SetAttribute("HG_ClimbTop", 0)
+	player:SetAttribute("HG_ParkourMode", "ground")
+	if character then
+		character:SetAttribute("HG_StanceHeight", 0)
+		character:SetAttribute("HG_ClimbPhase", "none")
+		character:SetAttribute("HG_ClimbTop", 0)
 	end
 	Parkour.clear(parkour)
 	parkourClimb = nil

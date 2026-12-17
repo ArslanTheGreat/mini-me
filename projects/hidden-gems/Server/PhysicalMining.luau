@@ -797,10 +797,15 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		if not owner then return end
 		owner:SetAttribute("BETA_Toast", "Loose core: E cuts it, Q takes it")
 	end)
-	-- ORE-DROPS.md: a revealed core lives 60 s
-	task.delay(Config.coreSeconds or 60, function()
+	-- Pass 18 round 4: a revealed core lives at least 180 s, so a player who walks to it keeps it.
+	local CORE_MIN_SECONDS = 180
+	local coreSeconds = tonumber(Config.coreSeconds) or CORE_MIN_SECONDS
+	if coreSeconds ~= coreSeconds or coreSeconds == math.huge or coreSeconds == -math.huge or coreSeconds < CORE_MIN_SECONDS then
+		coreSeconds = CORE_MIN_SECONDS
+	end
+	task.delay(coreSeconds, function()
 		if core.Parent then
-			print(string.format("[Mining] loose core gone after %d s", Config.coreSeconds or 60))
+			print(string.format("[Mining] loose core gone after %d s", coreSeconds))
 			core:Destroy()
 		end
 	end)
@@ -1071,6 +1076,33 @@ local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
 	return best, bestFace
 end
 
+-- Pass 18 round 5: tell the player which pick an ore node needs instead of a generic refusal.
+local function orePickHint(player: Player, node: Model, pick: number): string?
+	local grade = tonumber(node:GetAttribute("GradeNumber"))
+	if not grade or grade ~= grade or grade == math.huge or grade == -math.huge then
+		local shown = node:GetAttribute("Grade")
+		if type(shown) == "string" then
+			grade = GradeLabel.number(shown)
+		end
+	end
+	if not grade then
+		return nil
+	end
+	grade = math.clamp(math.floor(grade), 1, #Config.gradeNames)
+	local rows = Config.economy and Config.economy.pickByGrade
+	local required = type(rows) == "table" and tonumber(rows[grade]) or 1
+	if not required or required ~= required or required == math.huge or required == -math.huge then
+		required = 1
+	end
+	required = math.max(1, math.floor(required))
+	if math.max(1, math.floor(pick)) >= required then
+		return nil
+	end
+	local picked = Config.picks[required] or "better pick"
+	local article = if string.sub(picked, 1, 1) == "I" or string.sub(picked, 1, 1) == "O" then "an" else "a"
+	return string.format("This seam needs %s %s.", article, picked)
+end
+
 function PhysicalMining.strike(player: Player, dir: Vector3?)
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
 	local hasPickaxe = pickaxeInHand(player) ~= nil
@@ -1140,6 +1172,16 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 			landed = okHit and answer == true
 		end
 		if not landed then
+			local hint = orePickHint(player, oreNode, pick)
+			if hint then
+				local Save = sibling("Save")
+				if Save and type(Save.toast) == "function" then
+					pcall(Save.toast, player, hint)
+				end
+				player:SetAttribute("BETA_Toast", hint)
+				player:SetAttribute("BETA_ToastAt", os.clock())
+				return refuse(player, hint)
+			end
 			return refuse(player, string.format("the ore node %s took no hit (pick too low, too far, or spent)", oreNode.Name))
 		end
 		lastSwing[player] = now

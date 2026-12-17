@@ -9,18 +9,28 @@ local TweenService = game:GetService("TweenService")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
-local function findWait(parent: Instance, name: string)
-	local found = parent:FindFirstChild(name)
-	while not found do
+local function findWait(parent: Instance, name: string, tries: number?)
+	for _ = 1, tries or 30 do
+		local found = parent:FindFirstChild(name)
+		if found then
+			return found
+		end
 		task.wait(0.5)
-		found = parent:FindFirstChild(name)
 	end
-	return found
+	return nil
 end
-local remotes = findWait(ReplicatedStorage, "DeepWellRemotes")
-local getState = findWait(remotes, "GetState")
-local pullRemote = findWait(remotes, "Pull")
-local openRemote = findWait(remotes, "Open")
+local remotes = findWait(ReplicatedStorage, "DeepWellRemotes", 30)
+if not remotes then
+	print("[DeepWell] no DeepWellRemotes after 30 tries: screen stays off, the rest of the HUD is unaffected")
+	return "DeepWellClient: no DeepWellRemotes after 30 tries"
+end
+local getState = findWait(remotes, "GetState", 5)
+local pullRemote = findWait(remotes, "Pull", 5)
+local openRemote = findWait(remotes, "Open", 5)
+if not (getState and pullRemote and openRemote) then
+	print("[DeepWell] remotes incomplete: screen stays off")
+	return "DeepWellClient: remotes incomplete"
+end
 
 -- the bible rank colours, identical to the seams, the tags and the drops
 local RANK_COLORS = {

@@ -1,0 +1,79 @@
+{
+  "pass": 15,
+  "status": "TEST ONLY",
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "time_central": "2026-12-17 03:05",
+  "round_base": "1ecf6934",
+  "rebased_onto": "8156c7cc",
+  "round_20": "b9113bfd",
+  "round_hashes": {
+    "1": "2c652bbc",
+    "2": "ed0f791f",
+    "3": "6343d127",
+    "4": "a8c03190",
+    "5": "7e9d3fdd",
+    "6": "a2319258",
+    "7": "122c63b1",
+    "8": "bc0020e2",
+    "9": "bf9bb8e0",
+    "10": "15b18063",
+    "11": "e7bc0e5b",
+    "12": "b0a78125",
+    "13": "a96f115b",
+    "14": "04d9617c",
+    "15": "a1775b9b",
+    "16": "f6fc382b",
+    "17": "20b26e47",
+    "18": "fd6fd828",
+    "19": "b8740929",
+    "20": "b9113bfd"
+  },
+  "faults_fixed": 20,
+  "pickaxe_tests": 503,
+  "pass15_tests": 20,
+  "parity_files": [
+    "PickaxeCarry.luau",
+    "PickaxeClient.luau",
+    "PickaxeSwing.luau",
+    "PickaxeClip.luau",
+    "MineLifeClient.luau"
+  ],
+  "full_suite": {
+    "ran": 3457,
+    "seconds": 204.287,
+    "failures": 3,
+    "skipped": 5,
+    "count_mirror_fixed": 0,
+    "movement_pass20_closeout_doc_fixed": 1,
+    "outside_lane_failures": 3,
+    "remaining_failures": [
+      "test_every_push_posts",
+      "test_tool_views_write_only_when_changed",
+      "test_the_boards_are_not_silent"
+    ],
+    "pass15_pickaxe_or_carry_failures": [],
+    "note": "Rebased closure tree at 3457 tests after concurrent lighting/tool lane additions; the movement pass 20 close-out doc case was fixed and verified with its focused test; remaining 3 are outside pass 15."
+  },
+  "ledger": {
+    "play_frame_rows": 0,
+    "pc_only_rows": 4,
+    "test_only_rows": 843
+  },
+  "stale_pin_fixed": "PickaxeSwing finiteJointC0 accepts finite headless mock CFrames while finiteCFrame checks real CFrame GetComponents",
+  "movement_doc_note": "docs/MOVEMENT-AUDIT-PASS20.md lowercase full suite for its own close-out test; test and source untouched",
+  "count_mirror_fixed": "README.md and projects/hidden-gems/progress.json mirror 3457 tests on current main",
+  "owed_play": [
+    "clip 8860 swing-match frames",
+    "Master's MP4 comparison",
+    "carry idle/walk/sprint/jump/crouch/slide/roll/vault/dash/wall-run/boost",
+    "~0.2 s blend into all three swings and back",
+    "camera clipping of shoulder offset and sling envelopes",
+    "sprint wind plus carry shoulder anchor",
+    "hidden/disabled/unusable tool mid-swing and at contact",
+    "ToolId swap and late ToolId pattern reset",
+    "death mid-swing and unequip/backpack/respawn with no floating pickaxe",
+    "R6 rows 7 and 10 OPEN"
+  ]
+}

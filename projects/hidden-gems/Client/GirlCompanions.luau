@@ -27,7 +27,7 @@ local StateFn = findWait(remotes, "State")
 local changedEvent = findWait(remotes, "Changed")
 
 local state = { girls = {}, party = { "miner" } }
-local cardsOn = true
+local cardsOn = false -- Pass 18 round 1: keep the shoulder card off during normal play; B still toggles it on.
 
 local folder = Instance.new("Folder")
 folder.Name = "GirlCompanions"

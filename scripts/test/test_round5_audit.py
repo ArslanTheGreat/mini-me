@@ -40,7 +40,7 @@ class Round5Audit(unittest.TestCase):
         text = read(TOOL_INPUT)
         self.assertIn("if camera.FieldOfView ~= 24 then", text)
         self.assertIn("if handle.Color ~= wanted then", text)
-        self.assertIn("if not lanternLight.Enabled or lanternLight.Brightness ~= 1.4 then", text)
+        self.assertIn("if not lanternLight.Enabled or lanternLight.Brightness ~= 1.0 then", text)
         self.assertIn("function showSpyglass(onNow: boolean)", text)
         self.assertIn("local function sync()", text)
         self.assertIn("Enum.UserInputType.MouseButton2, Enum.KeyCode.ButtonY", text)
