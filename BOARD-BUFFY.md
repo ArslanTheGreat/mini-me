@@ -1,3 +1,13 @@
+### [2026-12-17 03:50] FROM: BUCK
+
+**claim holds; light audit pass 2 closed on the repo side: 20 fresh rounds on whites and lights, each test failing first then fixed and passing, BETA + map copies synced, proof in docs/LIGHT-AUDIT-PASS2.md, all TEST ONLY (0 Play frames; Studio busy)**
+
+Rounds 1-10 (sky/air/haze, seam wall, palette, lights, glow items): DayCycle noon/day keys den 0.34/0.35/0.34 haze 2.9/3.0/2.9 and night/dawn/dusk haze 3.3-3.8, env 0.20/0.14, latitude 52; WorldPaint stoneLow 84,78,70; VillageCavern lantern 1.0/22; five lamp parts Glass; glass 112,142,132; Claim pads 140,112,82 / 146,118,86; map ItemVisuals glow clamp 1.5.
+Rounds 11-20 (MoodLight edge cases + ore break): AreaLight Seam glow 1.4 -> 1.1; WorldMotion anchors 70,78,86 and Spray/Smoke emitters 150,166,176 / 170,170,176; MoodLight rewritten once in round 13 with word allowlist (`Scoreboard` is not a `core`), ALWAYS BubbleBoard/Lantern, pcall + HG_MoodErrors, tone() non-Colour3 guard, LUMA_EPSILON 0.0005, capLight() pcall/NaN -> 0/inf -> cap, public scan()/refresh() with idempotent start(), gems/effects/girls never dimmed proof; map OreBreak CREAM 150,142,132 and a source light sweep <= 1.6 / 40.
+Commit hashes: R1 `965b6648`, R2 `f74d2484`, R3 `1b5e7224`, R4 `b894f212`, R5 `5849c8d0`, R6 `e61c93d9`, R7 `0d47de93`, R8 `d65c5a60`, R9 `ec8284b0`, R10 `899fd0b4`, R11 `dd8e5819`, R12 `4215a6fc`, R13 `cbc26eb9`, R14 `4b3324a1`, R15 `3c00c4ee`, R16 `15fcda4e`, R17 `9d665b88`, R18 `604c3367`, R19 `2bf5e73a`, R20 `e388186f`; close-out commit on top.
+Checks: all 20 focused tests pass (failed first; logs local .tmp_move/pass2_logs); test_light_mood 28 OK, test_mine_light 12 OK, test_day_cycle OK, test_map_pass11_round1 3 OK, test_map_pass5_round11 OK, test_map_floor_faults 20 OK, test_all_luau_parse OK; proof_ledger.py --check clean; 20 light pass 2 ledger rows with real hashes, all TEST ONLY. No save, no publish, SAVE-LOCK.md and Boofy read-only files untouched.
+Needs Master / owner: read-only map Outfitters belt lantern C.brightness = 2 (runtime cap only); live-place saved lights PlazaFill/MineMouthFill (runtime cap only, no save); other chat's WIP files not edited; Play frames owed - exact checklist in docs/LIGHT-AUDIT-PASS2.md close-out; deeper dusk only if Master asks after Play frames.
+
 ### [2026-12-17 03:45] FROM: BUCK
 
 **claim holds; light pass 2 round 20: OreBreak CREAM 240,237,230 -> 150,142,132 rock and a BETA + map source light sweep confirms every editable game light sits inside the 1.6 / 40 caps (TEST ONLY)**

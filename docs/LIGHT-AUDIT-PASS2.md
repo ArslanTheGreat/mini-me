@@ -204,3 +204,104 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round20 -v` — passing: Ran 4 tests in 0.775s — OK; failing-first: Ran 4 tests in 1.336s — FAILED (failures=2).
 - **Map copies:** Map-only `Server/Top/OreBreak.luau` (no BETA file); sweep covers BETA + map copies.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Pass 2 close-out — 20 rounds on whites and lights (repo side, TEST ONLY)
+
+Closed 2026-12-17 (Central). Base before round 1 was `main` after the closed light mood pass
+(`c8c914e6`, Play-proven in `captures/light-mood-proof/proof.md`); no round repeats that pass.
+All 20 rounds failed their focused test first, then fixed the source, then passed. No save, no
+publish. **0 Studio Play frames for pass 2**; every round is `TEST ONLY` until the Play checklist
+below is run in Studio Play.
+
+| Round | Commit | What it fixed | Topic |
+| --- | --- | --- | --- |
+| 1 | `965b6648` | Noon air is denser, hazier and warmer (day keys 9.0, 12.0, 15.0) | 1 (town sky reads blue daylight) |
+| 2 | `f74d2484` | Environment fill lowered (diffuse 0.20, specular 0.14) | 1 (surface dusk) |
+| 3 | `1b5e7224` | Sun arc lowered (GeographicLatitude 24 -> 52) | 1 (blue daylight sky) |
+| 4 | `b894f212` | Night, dawn and dusk air stays readable and gets hazier | 6 (day, night and dawn readable and hazy) |
+| 5 | `5849c8d0` | WorldPaint low walls get stoneLow (seam entry wall glare) | 2 (seam entry wall glare) |
+| 6 | `e61c93d9` | Stair lantern light 1.3/26 -> 1.0/22 (seam glare) | 2 (seam entry wall glare) |
+| 7 | `0d47de93` | Lamp parts are Glass, not Neon, in VillageCavern source | 4 (leftover hot surfaces) |
+| 8 | `d65c5a60` | Window glass palette 132,168,156 -> 112,142,132 (luma 0.63 -> 0.53) | 4 (leftover hot surfaces) |
+| 9 | `ec8284b0` | Claim plot pads muted (226,196,140 -> 140,112,82; 255,214,120 -> 146,118,86) | 4 (town palette hot surfaces) |
+| 10 | `899fd0b4` | Map ItemVisuals underglow clamps the shared Config glowBrightness 2.2 to 1.5 | 3 (game-created lights inside cap in source, BETA + HL/LM) |
+| 11 | `dd8e5819` | AreaLight Seam glow 1.4 -> 1.1 | 2 (seam glare) |
+| 12 | `4215a6fc` | WorldMotion white anchors and bright mist/smoke colours muted | 4 (mist, smoke and props) |
+| 13 | `cbc26eb9` | MoodLight allowlist matches whole words (Scoreboard is not a core) | 5 (gems and effects never dimmed; allowlist edge case) |
+| 14 | `4b3324a1` | MoodLight tones prop boards and held lanterns on characters (BubbleBoard, Lantern) | 5 (characters and props edge case) |
+| 15 | `3c00c4ee` | MoodLight survives nil/non-instance entries and a broken instance; tone() guards non-colours | 5 (nil or non-part instances edge case) |
+| 16 | `15fcda4e` | MoodLight luma epsilon 0.0005 so an already-dim 0.60 part is never rewritten | 5 (already-dim edge case) |
+| 17 | `9d665b88` | MoodLight capLight pcall read/write, NaN -> 0 and infinity -> cap | 5 (Lights with missing properties edge case) |
+| 18 | `604c3367` | MoodLight scan/refresh public and idempotent; second start() is a no-op | 5 (re-run on respawn) |
+| 19 | `2bf5e73a` | MoodLight never dims gems, shards, effects, gem girls or gem cards (proof) | 5 (gems and effects never dimmed) |
+| 20 | `e388186f` | OreBreak break chunks muted rock and source light sweep | 4 (ore nodes, props, rifts, portals) |
+
+**Note on commits 13-19:** `MoodLight.luau` was rewritten once, in the round 13 commit, with all
+pass-2 MoodLight changes (word allowlist, ALWAYS, per-item pcall, epsilon, capLight, scan/refresh).
+Each of rounds 14-19 adds its own focused test (all failed first against the old MoodLight) and
+its own proof and ledger row; the source is already in round 13. BETA `server/MoodLight.luau` and
+`projects/hidden-gems/Server/MoodLight.luau` are byte-identical.
+
+### What changed, grouped by Master's rule
+
+- **Sky, air and haze (rounds 1-4):** `DayCycle` noon/day keys now read dim and hazy, not blue
+  daylight (den 0.34/0.35/0.34, haze 2.9/3.03/2.9), night/dawn/dusk haze 3.3-3.8 with readable
+  keys, env scales 0.20/0.14, latitude 52 so the sun stays low and warm rather than overhead blue.
+- **Seam and walls (rounds 5, 8, 11):** `WorldPaint.stoneLow` 84,78,70 for low walls; glass
+  112,142,132 in `WorldPaint` and `RusticLook`; `AreaLight` Seam glow 1.4 -> 1.1 (Range 16 kept).
+- **Palette sweep (rounds 7, 9, 12, 20):** `VillageCavern` lantern 1.0/22 and five lamp parts
+  Neon -> Glass; `Claim` pads 140,112,82 / 146,118,86; `WorldMotion` anchor parts 70,78,86 and
+  Spray/Smoke emitters 150,166,176 / 170,170,176; map `OreBreak` CREAM 150,142,132.
+- **Source lights and glow items (round 10, 20):** map `ItemVisuals` glow clamp 1.5; sweep test
+  over every editable source light in BETA + map copies inside 1.6 Brightness / 40 Range.
+- **MoodLight edge cases (rounds 13-19):** whole-word/phrase allowlist (`Scoreboard` is not a
+  `core`), `ALWAYS = { BubbleBoard, Lantern }` for props under characters (skin/clothes skipped),
+  non-instance skip + per-item pcall with `HG_MoodErrors`, `tone()` non-Colour3 guard,
+  `LUMA_EPSILON = 0.0005`, `capLight()` pcall + NaN -> 0 + inf -> cap, public `scan()`/`refresh()`
+  with idempotent `start()`, and a proof that gems, shards, effects, gem cards and gem girls are
+  never dimmed.
+
+### Checks
+
+- All 20 focused tests: `test_light_pass2_round1` to `test_light_pass2_round20` pass (failed first;
+  logs in `.tmp_move/pass2_logs/rN_fail.txt` / `rN_pass.txt`, local only).
+- Existing lighting tests kept green: `test_light_mood` 28 OK, `test_mine_light` 12 OK,
+  `test_day_cycle` OK, `test_map_pass11_round1` 3 OK, `test_map_pass5_round11` OK,
+  `test_map_floor_faults` 20 OK, `test_all_luau_parse` OK (skipped on this VM, no syntax claim).
+- `docs/PROOF-LEDGER.md`: 20 `light pass 2` rows with real commit hashes, all `TEST ONLY`.
+
+### Play checklist (owed; TahaLaptop Studio Play, BETA place 102583151469622)
+
+1. Spawn + town at day/noon: sky and air read dim and hazy, not blue daylight; day, night and dawn
+   all stay readable with no blown-out white areas. Record mean luma and white share.
+2. Seam entry wall and seam area: mean luma is not brighter than the old dark frame and there is no
+   glare patch; Seam glow reads soft (1.1 / 16).
+3. VillageCavern: lantern light 1.0 / 22; five lamp parts are Glass, only Core and Crack glow stay
+   Neon.
+4. WorldMotion: water spray and smoke read muted grey-blue, no white anchor or bright mist.
+5. Ore node break: stump and slabs are warm muted rock, not cream / near-white.
+6. MoodLight in Play Output: `[MoodLight] toned ... lights ... errors`; workspace attributes
+   `HG_MoodParts`, `HG_MoodNeon`, `HG_MoodShiny`, `HG_MoodLights`, `HG_MoodErrors` (Errors 0).
+   Respawn / rejoin: second start is a no-op; `MoodLight.refresh()` re-tones only new bright parts.
+7. NPCs (People): white BubbleBoard and held Lantern tone down while skin and clothes keep their
+   look; gems, shard models, gem cards and gem girls stay bright (colour, Neon, glow).
+8. Saved place lights (`PlazaFill`, `MineMouthFill`, other live-place fills): confirm at runtime
+   HG_MoodLights caps them to <= 1.6 / 40; they are capped only at runtime, not in saved source.
+9. Map Outfitters belt lantern (read-only file, source `C.brightness = 2`): confirm runtime cap
+   holds and ask owner whether to lower the saved source value.
+
+### Needs owner / Master decision
+
+- **Read-only map `Outfitters.luau` belt lantern `C.brightness = 2`** stays over cap in source;
+  `MoodLight` caps it at runtime. Owner call: lower the source value or rely on runtime cap.
+- **Live-place saved lights** (`PlazaFill`, `MineMouthFill`, and others) and any saved place parts
+  are over cap in place source and capped only at runtime by `MoodLight`; lowering them permanently
+  needs a Studio save, which this pass did not do.
+- **Other chat's uncommitted WIP files** (`People`, `BibleSweep`, `Clutter`, `GirlCards`, etc.) were
+  not edited; any near-white props there are handled by `MoodLight` at runtime (BubbleBoard and
+  Lantern explicitly) but their source is untouched.
+- **Sky tone:** rounds 1-4 tune toward the dim, hazy look Master asked for; if Master wants a
+  deeper dusk, the next pass can push the noon keys further after Play frames.
+- **Play frames** for pass 2 do not exist yet (Studio was in use by the map walk-around chat; the
+  local bridge probe timed out). Run the checklist and attach frames to close `TEST ONLY`.
