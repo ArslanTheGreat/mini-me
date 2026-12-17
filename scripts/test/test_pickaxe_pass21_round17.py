@@ -13,7 +13,7 @@ def code_only(text: str) -> str:
 class PickaxePass21Round17Test(unittest.TestCase):
     def test_tool_of_non_finite_pick(self) -> None:
         code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index("local function toolOf(player: Player)"):code.index("-- Pass 3 round 19")]
+        fn = code[code.index("local function toolOf(player: Player)"):code.index("local function voiceHost(seam: Instance?)")]
         kind = 'if type(pick) ~= "number" then'
         guard = "if pick ~= pick or math.abs(pick) == math.huge then"
         index = "local index = math.clamp(math.floor(pick), 1, #TOOL)"

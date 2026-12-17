@@ -230,6 +230,10 @@ local function toolOf(player: Player)
 	if type(pick) ~= "number" then
 		pick = 1
 	end
+	-- Pass 21 round 17: a non-finite pick level must read as the first pick.
+	if pick ~= pick or math.abs(pick) == math.huge then
+		pick = 1
+	end
 	local index = math.clamp(math.floor(pick), 1, #TOOL)
 	return TOOL[index] or TOOL[1], index
 end
