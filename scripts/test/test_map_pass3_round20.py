@@ -124,7 +124,7 @@ task = {
 local function newChar()
   local ch = { _children = {}, ChildAdded = signal(), ChildRemoved = signal() }
   function ch:GetChildren() return self._children end
-  function ch:FindFirstChildOfClass(class) return class == "Humanoid" and { _class = "Humanoid" } or nil end
+  function ch:FindFirstChildOfClass(class) return class == "Humanoid" and { _class = "Humanoid", Health = 100 } or nil end
   function ch:IsA(class) return class == "Model" end
   return ch
 end

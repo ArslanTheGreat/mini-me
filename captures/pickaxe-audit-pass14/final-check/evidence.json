@@ -1,0 +1,82 @@
+{
+  "pass": 14,
+  "status": "TEST ONLY",
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "time_central": "2026-12-17 02:41",
+  "round_base": "45d6f17a",
+  "round_20": "250d1c4a",
+  "round_hashes": {
+    "1": "138631b2",
+    "2": "88c0657b",
+    "3": "6a5a49a1",
+    "4": "10d49594",
+    "5": "4742e35d",
+    "6": "f14691ce",
+    "7": "1c3f7bb6",
+    "8": "a82c6ec3",
+    "9": "fefa9f1d",
+    "10": "f0a1f07d",
+    "11": "dc17b92d",
+    "12": "9ea5e622",
+    "13": "ac5cdf69",
+    "14": "a8bf23b5",
+    "15": "005e5be0",
+    "16": "b140dc62",
+    "17": "e676eeb3",
+    "18": "a9f78a51",
+    "19": "95f9e4ef",
+    "20": "250d1c4a"
+  },
+  "faults_fixed": 20,
+  "pickaxe_tests": 483,
+  "pass14_tests": 20,
+  "parity_files": [
+    "PickaxeCarry.luau",
+    "PickaxeClient.luau",
+    "PickaxeSwing.luau",
+    "PickaxeClip.luau",
+    "MineLifeClient.luau"
+  ],
+  "full_suite": {
+    "ran": 3389,
+    "seconds": 250.223,
+    "failures": 6,
+    "skipped": 5,
+    "count_mirror_fixed": 2,
+    "pickaxe_side_stale_mock_fixed": 1,
+    "movement_pass19_count_window_fixed": 1,
+    "outside_lane_failures": 2,
+    "remaining_failures": [
+      "test_every_push_posts",
+      "test_the_boards_are_not_silent"
+    ],
+    "pass14_pickaxe_or_carry_failures": []
+  },
+  "ledger": {
+    "play_frame_rows": 0,
+    "pc_only_rows": 4,
+    "test_only_rows": 803
+  },
+  "stale_pin_fixed": "scripts/test/test_map_pass3_round20.py headless Humanoid mock Health = 100",
+  "count_mirror_fixed": "docs/MOVEMENT-AUDIT-PASS19.md current mirror 3389 tests",
+  "owed_play": [
+    "clip 8860 swing-match frames",
+    "Master's MP4 comparison",
+    "carry idle/walk/sprint/jump/crouch/slide/roll/vault/dash/wall-run/boost",
+    "~0.2 s blend into all three swings and back",
+    "hidden/disabled/unusable tool mid-swing and at contact",
+    "reparented Handle / ToolId change",
+    "unequip/backpack/death/respawn with no floating pickaxe",
+    "R6 rows 7 and 10 OPEN"
+  ],
+  "unchanged": [
+    "SAVE-LOCK.md",
+    "Boofy 13 read-only files",
+    "gait R3 7aef911e",
+    "sprint wind a66ad289",
+    "EXCUSED",
+    "movement pass19 test"
+  ]
+}

@@ -174,3 +174,5 @@ mirrors are fixed; remaining failures are outside the movement lane: `test_hl_lm
 headingless commits, owner call) and `test_standing_rules` / `test_the_boards_are_not_silent`
 (`BOARD-BOOFY.md` silence, Boofy/timezone side). `MovePose` map copy and `MoveClip` map
 copy are byte-identical. Play frames owed on Master's MP4 clips for every round.
+
+Current full-suite count mirror after pickaxe pass 14 closure: **3389 tests** (README/progress mirror).
