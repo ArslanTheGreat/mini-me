@@ -1,5 +1,12 @@
 ### [2026-12-17 00:10] FROM: BUCK
 
+**claim holds; pickaxe audit pass 10 round 10: MineLifeClient contact callback stops a mid-swing seated or ragdolled blow (TEST ONLY)**
+
+A body that sat or ragdolled after the tap still sent the contact-frame blow to the server.
+The contact callback now returns before sent when liveHum.Sit or liveHum.PlatformStand is true, after the NaN health guard. Focused pass 10 round 10 test passes; all 386 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:10] FROM: BUCK
+
 **claim holds; pickaxe audit pass 10 round 09: PhysicalMining.strike rejects infinite aim before Unit (TEST ONLY)**
 
 An infinite aim vector passed the finite NaN guard because its Magnitude is infinite, so aim.Unit produced NaN components.

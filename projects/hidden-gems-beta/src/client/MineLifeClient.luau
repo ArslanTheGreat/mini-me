@@ -428,6 +428,10 @@ local function startStrike(stage: number)
 		if type(liveHum.Health) == "number" and not (liveHum.Health > 0) then
 			return
 		end
+		-- Pass 10 round 10: a body that sits or ragdolls mid-swing does not send the contact blow.
+		if liveHum.Sit == true or liveHum.PlatformStand == true then
+			return
+		end
 		-- Pass 9 round 2: if a HUD panel opened after the tap, the contact blow is cancelled too.
 		if edgeMenuOpen() then
 			return
