@@ -253,6 +253,10 @@ local function onPrompt(player, model, quiet)
 	if not shared or not (shared >= 0) then
 		shared = 0
 	end
+	-- Pass 21 round 19: an infinite MineStr count on the prompt path must fall back to 0.
+	if shared == math.huge then
+		shared = 0
+	end
 	shared = math.floor(shared)
 	model:SetAttribute('MineStr', shared)
 	local hits
