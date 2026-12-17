@@ -136,3 +136,27 @@
 - Fix: Add TELEPORT_DIST 60 and skip the motion sample when the torso jump exceeds it; verify all pass 5 carry attributes clear and attach resets every pass 5 state field.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round19.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 20: Pass 5 close-out
+
+- Fault: The carry transition and hit feel pass ended without a pass 5 summary, ready prints, close-out proof or Studio Play checklist.
+- Fix: Set FEEL_PASS 5 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 5 ready prints, update the pass 2, pass 3 and pass 4 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round20.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
+
+## Close-out
+
+- Pass 5 is TEST ONLY: 20 fresh rounds, each a failing test first, a real fix, a passing focused test, proof here, a ledger row, and a commit pushed to main after merging origin/main. 0 Studio Play frames.
+- Locked contract kept: one hit per click, three-swing pattern (down/left/right), bare hand nothing, 30 fps, 20 frames, contact frame 7 (7/30 s), trail/aura/flash false, no trail/aura/pointlight/attachment on the tool. R6 only, joint C0 only, never Right Shoulder.Transform, no R15.
+- Scope kept: SAVE-LOCK.md and Boofy 13 read-only files untouched; NPC, world/HUD/map and floating card lanes untouched; no save and no publish. The 3 test_map_pass3_round5 errors are world lane and were not touched.
+- Map copies projects/hidden-gems/Client/PickaxeCarry.luau, projects/hidden-gems/Shared/PickaxeJuice.luau and projects/hidden-gems/Client/PickaxeJuiceClient.luau match BETA byte for byte.
+
+## Studio Play checklist (owed on TahaLaptop)
+
+- [ ] Idle to walk to sprint transitions: motion shift dip (R1) and idle breath fade (R8) read smooth.
+- [ ] Turns and strafes: turn lead lift (R2), strafe flip accent (R3), pivot recover (R6) and backpedal start (R5) read clean.
+- [ ] Jump, fall and land: air fall float (R7) and fall-scaled landing dip (R4) settle the shoulder carry.
+- [ ] Swing down, left, right: return blend (R9), weight snap (R10), stage lean (R11) and stage lift (R12) differ by stage.
+- [ ] Hit a seam three times: spark stagger (R13), impact glow (R14), slash heat (R15), spark lift (R16) and hit volume (R17) build with the streak.
+- [ ] Die, respawn and teleport: hit window and slash slot reset (R18), carry attributes clear (R19) and the teleport guard (R19) skips motion spikes.
+- [ ] Confirm the locked contract in Play: three-swing pattern, bare hand nothing, no trail/aura/flash on the tool.

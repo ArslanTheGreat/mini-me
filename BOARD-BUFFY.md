@@ -12007,5 +12007,5 @@ is already in place.
 
 
 <!-- pickaxe-feel-pass5:start -->
-Pickaxe feel pass 5 round 19/20: Teleport guard and cleanup. Add TELEPORT_DIST 60 and skip the motion sample when the torso jump exceeds it; verify all pass 5 carry attributes clear and attach resets every pass 5 state field. Focused test test_pickaxe_feel_pass5_round19.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 5 round 20/20: Pass 5 close-out. Set FEEL_PASS 5 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 5 ready prints, update the pass 2, pass 3 and pass 4 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist. Focused test test_pickaxe_feel_pass5_round20.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass5:end -->
