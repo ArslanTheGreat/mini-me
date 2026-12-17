@@ -60,6 +60,7 @@ PickaxeCarry.STRAFE_BOB = 0.018
 PickaxeCarry.AIR_STRAFE_CUT = 0.35
 PickaxeCarry.STRAFE_DEADZONE = 0.6
 PickaxeCarry.TURN_DEADZONE = 6
+PickaxeCarry.TURN_SNAP_DEG = 70
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -235,12 +236,16 @@ local function motionNow(st, step)
 		local torsoCF = if torso and finiteCFrame(torso.CFrame) then torso.CFrame else nil
 		local look = if torsoCF then torsoCF.LookVector else nil
 		if look and finiteVector3(look) then
+			local turnSnap = tonumber(PickaxeCarry.TURN_SNAP_DEG) or 70
+			if not isFiniteNumber(turnSnap) or turnSnap <= 0 then
+				turnSnap = 70
+			end
 			local prevLook = st.lastTorsoLook
 			if finiteVector3(prevLook) then
 				local crossY = prevLook.X * look.Z - prevLook.Z * look.X
 				local dotY = prevLook.X * look.X + prevLook.Z * look.Z
 				local stepAngle = math.atan2(crossY, dotY) * 180 / math.pi
-				if isFiniteNumber(stepAngle) then
+				if isFiniteNumber(stepAngle) and math.abs(stepAngle) <= turnSnap then
 					yawRate = stepAngle / stepClamped
 				end
 			end

@@ -2,6 +2,10 @@
 
 - Floating-cards lane pass 3 closed after 20 fresh rounds from `43042e76`, each failing test first then fixed and passed; proof in `docs/CARD-AUDIT-PASS3.md`, 20 TEST ONLY ledger rows with real round hashes, `docs/CARD-UI-SPEC.md` section 15. Changed billboard (redraw signature, unmet base scale, dark `Card back` plate), collection grid (tier `Header rule`, 12 px bottom pad, viewport width fallback), party edge (`Title rule`, hide when empty, title end truncation), reveal (ease-out grow, wrapped name block, wider bordered chip), tap page (rounded bond bar, `Page title bevel`, `Heritage rule`), face polish (`Rarity notch`, `Rank tick`, token `Plate ring`), and small-screen / long-name edges (`L100 100%` stat fallback, control-character cleaning). Focused card suite 157 tests OK (skipped=31); BETA and map copies byte-identical; merged test count 4063 synced with `maintain.py`; 0 Studio Play frames, no save, no publish; Studio Play checklist owed on TahaLaptop. R6/C0 only, never `Right Shoulder.Transform`, no R15; Boofy's 13 read-only files and other lanes' files untouched.
 
+## Update 2026-12-17 13:50 Central (Thursday) - pickaxe feel pass 3 round 08 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 08 (TEST ONLY): yaw snap guard ignores teleports; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:49 Central (Thursday) - pickaxe feel pass 3 round 07 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 07 (TEST ONLY): deadzone stops carry jitter; focused test OK; 0 Studio Play frames.
