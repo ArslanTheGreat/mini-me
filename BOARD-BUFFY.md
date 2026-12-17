@@ -1,5 +1,12 @@
 ### [2026-12-17 23:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 20: PickaxeJuiceClient hit sounds sanitize soundVolume (TEST ONLY)**
+
+PickaxeJuiceClient hit sound setup and playback now fall back to 0.18 when CONFIG.soundVolume is a non-number, NaN, infinite or negative.
+Round 20 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 19: MineLife swingReach rejects a non-finite aim (TEST ONLY)**
 
 MineLife.swingReach now falls back to the root LookVector when aim has a NaN or infinite component before the flat Unit.
