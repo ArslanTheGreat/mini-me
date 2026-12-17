@@ -90,6 +90,7 @@ PickaxeCarry.LAND_FALL_MAX = 22
 PickaxeCarry.LAND_FALL_BOOST = 0.35
 PickaxeCarry.BACK_START = 0.02
 PickaxeCarry.BACK_START_BLEND = 0.10
+PickaxeCarry.PIVOT_RECOVER = 0.16
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -570,7 +571,12 @@ local function motionNow(st, step)
 		pivotBlend = 0.10
 	end
 	local pivotTarget = math.clamp((math.abs(yawRate) - pivotAt) / 120, 0, 1) * (1 - math.min(1, speed / 4))
-	st.pivot = smoothValue(st.pivot, pivotTarget, stepClamped, pivotBlend)
+	local pivotRecover = tonumber(PickaxeCarry.PIVOT_RECOVER) or 0.16
+	if not isFiniteNumber(pivotRecover) or pivotRecover <= 0 then
+		pivotRecover = 0.16
+	end
+	local pivotSeconds = if (isFiniteNumber(st.pivot) and st.pivot > pivotTarget) then pivotRecover else pivotBlend
+	st.pivot = smoothValue(st.pivot, pivotTarget, stepClamped, pivotSeconds)
 	return speed
 end
 
