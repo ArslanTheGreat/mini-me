@@ -275,6 +275,11 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	-- Pass 13 round 15: non-number Health cannot be compared with zero; refuse it safely.
+	if hum and type(hum.Health) ~= "number" then
+		print("[Swing] no living Humanoid: no swing")
+		return 0
+	end
 	if not hum or hum.Health <= 0 then
 		print("[Swing] no living Humanoid: no swing")
 		return 0

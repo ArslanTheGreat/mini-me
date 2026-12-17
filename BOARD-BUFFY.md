@@ -1,5 +1,12 @@
 ### [2026-12-17 02:01] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 15: PickaxeSwing.playR6 rejects a non-number Health before comparing (TEST ONLY)**
+
+playR6 compared hum.Health <= 0 before checking the type, so a non-number Health could raise a comparison error out of a click instead of refusing the swing.
+playR6 now refuses a Humoid whose Health is not a number before the existing dead-health check. Focused pass 13 round 15 test passes; all 458 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 14: PickaxeClip rejects an infinite stage and next-stage value (TEST ONLY)**
 
 normalizeStage and patternTap treated an infinite stage or nextStage as a valid number, so math.floor/math.clamp chose a diagonal swing instead of the straight-down fallback.
