@@ -12007,5 +12007,5 @@ is already in place.
 
 
 <!-- pickaxe-feel-pass5:start -->
-Pickaxe feel pass 5 round 16/20: Streak spark lift. Add PickaxeJuice.hitStreakSparkUp(streak) clamped to 0..0.24 and 1.0..1.3, lift the spark up bias by it in PickaxeJuiceClient. Focused test test_pickaxe_feel_pass5_round16.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 5 round 17/20: Streak hit volume. Add PickaxeJuice.hitStreakVolume(streak) clamped to 0..0.24 and 1.0..1.2, and scale hit sound volume by it in PickaxeJuiceClient. Focused test test_pickaxe_feel_pass5_round17.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass5:end -->

@@ -115,3 +115,10 @@
 - Fix: Add PickaxeJuice.hitStreakSparkUp(streak) clamped to 0..0.24 and 1.0..1.3, lift the spark up bias by it in PickaxeJuiceClient.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round16.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 17: Streak hit volume
+
+- Fault: Hit sound volume stayed flat through a streak, so rapid hits did not gain weight in the ear.
+- Fix: Add PickaxeJuice.hitStreakVolume(streak) clamped to 0..0.24 and 1.0..1.2, and scale hit sound volume by it in PickaxeJuiceClient.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round17.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

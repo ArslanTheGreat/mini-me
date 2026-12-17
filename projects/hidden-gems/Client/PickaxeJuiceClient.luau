@@ -878,7 +878,7 @@ local function hitSound()
 	hitSoundIndex = hitSoundIndex % #sounds + 1
 	local sound = sounds[hitSoundIndex]
 	sound.SoundId = CONFIG.soundId
-	sound.Volume = CONFIG.soundVolume
+	sound.Volume = CONFIG.soundVolume * Juice.hitStreakVolume(state.hitHeat)
 	sound.PlaybackSpeed = Juice.pitch() * Juice.hitStreakPitch(state.hitHeat)
 	-- Pass 7 round 10: a pooled tick already playing must stop before it restarts from the top.
 	sound:Stop()
