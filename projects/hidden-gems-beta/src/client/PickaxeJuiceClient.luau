@@ -55,9 +55,27 @@ end
 local PARK = CFrame.new(0, -500, 0)
 local hitPool = nil
 
+-- Pass 6 round 17: a pool with a destroyed part must be rebuilt, not reused.
+local function poolIntact(): boolean
+	if not hitPool or not hitPool.flash or not hitPool.flash.part or not hitPool.flash.part.Parent then
+		return false
+	end
+	for _, slot in ipairs(hitPool.chips) do
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
+	for _, slot in ipairs(hitPool.numbers) do
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
+	return true
+end
+
 local function ensurePool()
 	local folder = fxFolder()
-	if hitPool and hitPool.folder == folder then
+	if hitPool and hitPool.folder == folder and poolIntact() then
 		return hitPool
 	end
 	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0 }
