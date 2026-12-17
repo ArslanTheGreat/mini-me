@@ -1378,6 +1378,7 @@ function PickaxeCarry.step(dt)
 		return
 	end
 	local step = if type(dt) == "number" and dt == dt and dt > 0 and dt ~= math.huge then math.min(dt, 0.1) else (1 / 60)
+	local stepClamped = step
 	local blend = tonumber(PickaxeCarry.BLEND_SECONDS)
 	if not blend or blend ~= blend or blend <= 0 or math.abs(blend) == math.huge then
 		blend = 0.2
