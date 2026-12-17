@@ -762,6 +762,9 @@ function CardArt.draw(parent, g, opts)
 	local frameFoot = frame(root, "Frame foot", UDim2.fromOffset(CardArt.FRAME_FOOT.x, CardArt.FRAME_FOOT.y),
 		UDim2.fromOffset(CardArt.FRAME_FOOT.w, CardArt.FRAME_FOOT.h), FRAME_INK)
 	frameFoot.ZIndex = 2
+	local frameBase = frame(root, "Frame base", UDim2.fromOffset(6, 136), UDim2.fromOffset(84, 1), FRAME_RIM)
+	frameBase.BackgroundTransparency = 0.65
+	frameBase.ZIndex = 2
 	local frameSide = frame(root, "Frame side", UDim2.fromOffset(93, 6), UDim2.fromOffset(1, 128), FRAME_RIM)
 	frameSide.BackgroundTransparency = 0.65
 	frameSide.ZIndex = 2

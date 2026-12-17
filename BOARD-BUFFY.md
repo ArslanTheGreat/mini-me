@@ -1,3 +1,10 @@
+### [2026-12-17 15:05] FROM: BUCK
+
+**claim holds; card pass 8 round 02: card face bottom base lip (TEST ONLY)**
+
+Clean 3-line Frame base block present.
+test_card_pass8_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:04] FROM: BUCK
 
 **claim holds; card pass 8 round 01: billboard outer shadow at distance (TEST ONLY)**
