@@ -207,7 +207,23 @@ local function disconnectDied(st)
 	end
 end
 
-local function restore(st)
+	local function rebindDied(st)
+		local hum = st.character and st.character:FindFirstChildOfClass("Humanoid")
+		if st.hum == hum then
+			return
+		end
+		disconnectDied(st)
+		st.hum = hum
+		if hum then
+			st.diedConn = hum.Died:Connect(function()
+				if state and state.tool == st.tool and state.character == st.character then
+					PickaxeCarry.detach(st.tool, st.character)
+				end
+			end)
+		end
+	end
+
+	local function restore(st)
 	if st and st.joint and st.joint.Parent and st.restC0 then
 		pcall(function()
 			st.joint.C0 = st.restC0
@@ -286,6 +302,8 @@ function PickaxeCarry.step(dt)
 		end
 		return
 	end
+	-- Pass 13 round 20: a Humanoid added later or replaced gets the death cleanup connection.
+	rebindDied(st)
 	local target = PickaxeCarry.targetFor(tool, character)
 	-- Pass 12 round 12: a corrupted state weight must not poison the blend.
 	if type(st.weight) ~= "number" or st.weight ~= st.weight or st.weight == math.huge or st.weight == -math.huge then
@@ -421,8 +439,10 @@ function PickaxeCarry.attach(tool, character)
 		handle = nil,
 		joint = nil,
 		diedConn = nil,
+		hum = nil,
 	}
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	state.hum = hum
 	if hum then
 		state.diedConn = hum.Died:Connect(function()
 			-- Pass 12 round 18: death clears the slung carry at once instead of leaving it on the body.

@@ -1,5 +1,12 @@
 ### [2026-12-17 02:01] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 20: PickaxeCarry rebinds the death listener when the Humanoid changes (TEST ONLY)**
+
+attach connected Died only to the Humanoid present at attach, and step never rechecked it, so a Humanoid added later or replaced left the carry without a death cleanup connection.
+step now calls rebindDied(st), which disconnects the old Died connection and connects the current Humanoid whenever st.hum changes. Focused pass 13 round 20 test passes; all 463 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 19: PickaxeCarry.resolve rejects a tool whose ToolId is no longer pickaxe (TEST ONLY)**
 
 resolve only checked the Tool's parent, so a reused Tool whose ToolId changed away from pickaxe kept its carry animation state and blended out slowly instead of releasing at once.
