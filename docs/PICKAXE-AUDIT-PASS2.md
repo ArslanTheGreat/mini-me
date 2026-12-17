@@ -70,3 +70,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round11.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 12 — slash stagger sweep and tail alpha
+- Fault: the slash faded all seven arc segments at once with one transparency, so it read as a flat ribbon instead of a sweep.
+- Fix: adds slashStagger 0.012 and slashTailAlpha 0.38; each arc segment starts dimmer toward the tail and begins its fade slightly after the segment before it under the slot token, while the pinned 0.08 alpha base line stays.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round12.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

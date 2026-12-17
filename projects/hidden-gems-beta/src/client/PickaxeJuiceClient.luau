@@ -456,11 +456,25 @@ local function slash(at: Vector3, colour: Color3)
 		local segmentMix = 0.45 + 0.55 * math.abs(t - 0.5) * 2
 		arc.Color = safeColour:Lerp(hotColour, math.clamp(hotMix * segmentMix, 0, 0.95))
 		arc.Transparency = 0.08
-		local tween = TweenService:Create(arc, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-			Transparency = 1,
-		})
-		table.insert(slot.tweens, tween)
-		tween:Play()
+		local tailAlpha = math.clamp(finiteNumber(CONFIG.slashTailAlpha, 0.38), 0.08, 0.9)
+		arc.Transparency = math.min(1, arc.Transparency + (tailAlpha - arc.Transparency) * (1 - t))
+		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
+		local delay = (i - 1) * stagger
+		local function startFade()
+			if slot.token ~= token then
+				return
+			end
+			local tween = TweenService:Create(arc, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Transparency = 1,
+			})
+			table.insert(slot.tweens, tween)
+			tween:Play()
+		end
+		if delay > 0 then
+			task.delay(delay, startFade)
+		else
+			startFade()
+		end
 	end
 	task.delay(seconds + 0.05, function()
 		if slot.token == token then

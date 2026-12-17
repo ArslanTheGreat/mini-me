@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 12: slash stagger and tail alpha (TEST ONLY)**
+
+Fault: the slash faded all seven arc segments at once with one transparency, so it read as a flat ribbon instead of a sweep. Fix: adds slashStagger 0.012 and slashTailAlpha 0.38; each arc segment starts dimmer toward the tail and begins its fade slightly after the segment before it under the slot token, while the pinned 0.08 alpha base line stays.
+Focus test test_pickaxe_feel_pass2_round12 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 11: slash hot core and taper (TEST ONLY)**
 
 Fault: the slash was one flat tier colour and one uniform thickness from tail to head. Fix: adds slashTaper 0.55 and slashHotMix 0.45, a finiteNumber helper, a warm hot colour mixed by stage and segment, and a tapered thickness from head to tail; the pinned arc.Color = safeColour line stays as the base before the hot mix.
