@@ -15,6 +15,76 @@ Round commit `6fd0e274`; BETA and map copies updated (VillageCavern map-only pat
 **claim holds; world audit pass 1 round batch: 20 fresh walk-around rounds for HUD taps, stale gear rows, malformed state, finite guards, toned world lights, surface cliff collision, vault chamber attributes and floor/cards guards (TEST ONLY)**
 
 All 20 test files failed first on v794 then passed (43 tests); BETA and map copies updated, village map-only patches kept; no Studio Play, no save, no publish; 0 Play frames, all TEST ONLY.
+### [2026-12-17 12:44] FROM: BUCK
+
+**claim holds; card pass 1 round 19: art ids must be finite, whole and positive or fall back (TEST ONLY)**
+
+cleanArtId rejects nil/0/negative/fractional/NaN/infinite ids; artId non-table returns 0; usesArt and hasPicture use clean id.
+test_card_pass1_round19 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:43] FROM: BUCK
+
+**claim holds; card pass 1 round 18: guarded opts and safe string fields for cards (TEST ONLY)**
+
+Non-table opts becomes {}, non-table girl returns nil in draw and page; rarity/name/zone fall back to safe strings; bond clamp/round kept.
+test_card_pass1_round18 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:41] FROM: BUCK
+
+**claim holds; card pass 1 round 17: guarded, sanitised getNameSize inside pcall (TEST ONLY)**
+
+Name sanitised, empty fallback, pcall measurement, result range guard, NAME 76 x 32 bounds; label wrap and centre kept.
+test_card_pass1_round17 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:40] FROM: BUCK
+
+**claim holds; card pass 1 round 16: reveal cinema box grows on the 96 x 140 aspect (TEST ONLY)**
+
+CINEMA_START_W 150 to CINEMA_FULL_W 264; height derived from CardArt.H / CardArt.W; old 150 x 225 and 260 x 390 removed.
+test_card_pass1_round16 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:39] FROM: BUCK
+
+**claim holds; card pass 1 round 15: party edge stack uses 96 x 140 CardArt sizes (TEST ONLY)**
+
+Edge box CardArt.W+4 x CardArt.H+4; slots CardArt.W x CardArt.H stepping CardArt.H+10; HudLayout card sizes no longer read in client.
+test_card_pass1_round15 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:38] FROM: BUCK
+
+**claim holds; card pass 1 round 14: CardArt.columns and centred collection grid at 96 x 140 (TEST ONLY)**
+
+CardArt.columns(width, gap) gives 2 at 320, 3 at 360, 4 at 480, 5 at 568, fallback 2; grid uses it with CardArt.W/H cells centred.
+test_card_pass1_round14 failed first then passed; both map copies synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; card pass 1 round 13: floating billboard widened to 3.0 x 4.375 from CardArt ratio (TEST ONLY)**
+
+GirlCompanions CARD_W_SCALE 3.0 and CARD_H_SCALE = 3.0 * H / W; gui.Size and breathe loop use them; old 2.6/3.9 removed.
+test_card_pass1_round13 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:36] FROM: BUCK
+
+**claim holds; card pass 1 round 12: framed description tap page matching the card frame (TEST ONLY)**
+
+Page rim 2 px + inner hairline, rank band, title bar, cloth pill, framed description box, stat strip, heritage; still one TextScaled helper.
+test_card_pass1_round12 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:34] FROM: BUCK
+
+**claim holds; card pass 1 round 11: static 1 px rarity shine line and banned finish guard (TEST ONLY)**
+
+SHINE 84 x 1 at 6, 91 in rank colour at 35% transparency, built once, no tween or rotation.
+test_card_pass1_round11 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:33] FROM: BUCK
+
+**claim holds; card pass 1 round 10: NOT MET veil recentred inside the 84 x 50 art window (TEST ONLY)**
+
+Tag 84 x 16 at 6, 48; Where 84 x 16 at 6, 64; both centred inside 6..90, 40..90; veil still 96 x 140 at 45%.
+test_card_pass1_round10 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:31] FROM: BUCK
 
 **claim holds; card pass 1 round 09: stat strip LV n - BOND p% with finite and range guards (TEST ONLY)**

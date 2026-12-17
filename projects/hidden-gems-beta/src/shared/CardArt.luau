@@ -61,8 +61,20 @@ else
 end
 
 -- 0 for every girl means every card is drawn, not photographed. This is the one switch the art changes.
+-- pass 231: only a finite, whole, positive id counts; anything else is 0, so a bad upload falls back
+local function cleanArtId(value)
+	local id = tonumber(value)
+	if not id or id ~= id or id == math.huge or id == -math.huge or id <= 0 or math.floor(id) ~= id then
+		return 0
+	end
+	return id
+end
+
 function CardArt.artId(g)
-	return (g and CardArt.ART[g.id]) or 0
+	if type(g) ~= "table" then
+		return 0
+	end
+	return cleanArtId(CardArt.ART[g.id])
 end
 
 function CardArt.usesArt(g)
@@ -79,7 +91,7 @@ CardArt.PENDING = {
 
 -- true when this girl has a picture to show
 function CardArt.hasPicture(g)
-	return g ~= nil and CardArt.artId(g) ~= 0
+	return CardArt.artId(g) ~= 0
 end
 
 -- true when her painted card is finished but the image is not uploaded yet: the plate draws alone, never empty
@@ -124,6 +136,8 @@ CardArt.NAME = { x = 10, y = 6, w = 76, h = 32 }
 -- the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 CardArt.RARITY_BAR = { x = 6, y = 91, w = 84, h = 14 }
 CardArt.RARITY = { x = 10, y = 91, w = 76, h = 14 }
+-- one static 1 px shine line on the top edge of the rarity strip, at 35% transparency
+CardArt.SHINE = { x = 6, y = 91, w = 84, h = 1 }
 -- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
 CardArt.BAND = { x = 6, y = 6, w = 3, h = 128 }
 CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
@@ -157,6 +171,28 @@ CardArt.RANK = RANK
 CardArt.rarityInk = {}
 for key, row in pairs(RANK) do
 	CardArt.rarityInk[key] = row.colour
+end
+
+-- Pass 231: how many 96 x 140 cards fit in a panel width with gap px between them. Two at a 320 px
+-- phone width (290 px grid), 3 at 360, 4 at 480, 5 at 568; unknown or bad width falls back to 2.
+function CardArt.columns(width, gap)
+	local g = tonumber(gap) or 6
+	local w = tonumber(width)
+	if not w or w ~= w or w < 1 then
+		return 2
+	end
+	local fit = math.floor((w + g) / (CardArt.W + g))
+	if fit < 2 then
+		return 2
+	end
+	if w < 360 then
+		return 2
+	elseif w < 480 then
+		return 3
+	elseif w < 568 then
+		return 4
+	end
+	return math.min(5, fit)
 end
 
 local function frame(parent, name, pos, size, colour)
@@ -325,18 +361,30 @@ local DISPLAY = Enum.Font.BuilderSansExtraBold
 local getNameSize = nil
 
 getNameSize = function(name: string): number
-	local TextService = game:GetService("TextService")
-	for _, size in ipairs(CardArt.NAME_SIZES) do
-		local bounds = TextService:GetTextSize(name, size, Enum.Font.BuilderSansBold,
-			Vector2.new(CardArt.NAME.w, 1000))
-		local widest = 0
-		for word in string.gmatch(name, "%S+") do
-			local one = TextService:GetTextSize(word, size, Enum.Font.BuilderSansBold, Vector2.new(1000, 1000))
-			widest = math.max(widest, one.X)
+	-- pass 231: measure inside pcall so a TextService error never breaks a card; control characters
+	-- are turned into spaces first, and an empty name falls back to the smallest size
+	local safe = string.gsub(tostring(name or ""), "%c+", " ")
+	if safe == "" then
+		return CardArt.NAME_MIN
+	end
+	local ok, size = pcall(function()
+		local TextService = game:GetService("TextService")
+		for _, candidate in ipairs(CardArt.NAME_SIZES) do
+			local bounds = TextService:GetTextSize(safe, candidate, Enum.Font.BuilderSansBold,
+				Vector2.new(CardArt.NAME.w, 1000))
+			local widest = 0
+			for word in string.gmatch(safe, "%S+") do
+				local one = TextService:GetTextSize(word, candidate, Enum.Font.BuilderSansBold, Vector2.new(1000, 1000))
+				widest = math.max(widest, one.X)
+			end
+			if bounds.X <= CardArt.NAME.w + 0.5 and bounds.Y <= CardArt.NAME.h + 0.5 and widest <= CardArt.NAME.w + 0.5 then
+				return candidate
+			end
 		end
-		if bounds.X <= CardArt.NAME.w + 0.5 and bounds.Y <= CardArt.NAME.h + 0.5 and widest <= CardArt.NAME.w + 0.5 then
-			return size
-		end
+		return CardArt.NAME_MIN
+	end)
+	if ok and type(size) == "number" and size >= CardArt.NAME_MIN and size <= CardArt.NAME_SIZE then
+		return size
 	end
 	return CardArt.NAME_MIN
 end
@@ -401,7 +449,13 @@ local fits = setmetatable({}, { __mode = "k" })
 
 function CardArt.draw(parent, g, opts)
 	opts = opts or {}
+	if type(opts) ~= "table" then
+		opts = {}
+	end
 	if not g then
+		return nil
+	end
+	if type(g) ~= "table" then
 		return nil
 	end
 	for _, c in ipairs(parent:GetChildren()) do
@@ -409,9 +463,12 @@ function CardArt.draw(parent, g, opts)
 			c:Destroy()
 		end
 	end
-	local rank = RANK[g.rarity] or RANK.Rough
+	local rarityKey = type(g.rarity) == "string" and g.rarity or "Rough"
+	local rank = RANK[rarityKey] or RANK.Rough
 	local met = opts.met ~= false
-	local word = string.upper(tostring(g.rarity or "Rough"))
+	local word = string.upper(rarityKey)
+	local displayName = type(g.name) == "string" and g.name or tostring(g.name or "")
+	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	local attackName, attackText = abilityParts(g)
 	local rawCount = tonumber(opts.count) or tonumber(g.level) or 0
 	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then
@@ -535,6 +592,12 @@ function CardArt.draw(parent, g, opts)
 	textBoxEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	textBoxEdge.Parent = textBox
 
+	-- 2d. one static 1 px shine line in the rank colour, on the top edge of the strip: quiet, no tween
+	local shine = frame(root, "Rarity shine", UDim2.fromOffset(CardArt.SHINE.x, CardArt.SHINE.y),
+		UDim2.fromOffset(CardArt.SHINE.w, CardArt.SHINE.h), rank.colour)
+	shine.BackgroundTransparency = 0.35
+	shine.ZIndex = 4
+
 	-- 3. the rarity edge band: 3 x 128 at 6, 6, full inner height inside the padding
 	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),
 		UDim2.fromOffset(CardArt.BAND.w, CardArt.BAND.h), rank.colour)
@@ -545,7 +608,7 @@ function CardArt.draw(parent, g, opts)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
 	local nameLabel = line(root, "Name", CardArt.NAME.x, CardArt.NAME.y, CardArt.NAME.w, CardArt.NAME.h,
-		getNameSize(g.name), Enum.Font.BuilderSansBold, PAPER, g.name)
+		getNameSize(displayName), Enum.Font.BuilderSansBold, PAPER, displayName)
 	nameLabel.TextWrapped = true
 	nameLabel.TextTruncate = Enum.TextTruncate.None
 	nameLabel.TextYAlignment = Enum.TextYAlignment.Center
@@ -573,12 +636,13 @@ function CardArt.draw(parent, g, opts)
 		local veil = frame(root, "Not met", UDim2.fromOffset(0, 0), UDim2.fromOffset(CardArt.W, CardArt.H), Color3.fromRGB(12, 10, 14))
 		veil.BackgroundTransparency = 0.45
 		veil.ZIndex = 7
-		-- pass 150: both veil lines sit inside the art window (6..62), so they never land on the footer rows
-		local tag = line(veil, "Tag", 6, 30, 60, 16, 12, Enum.Font.BuilderSansBold,
+		-- pass 231: both veil lines sit centred inside the 84 x 50 art window (6..90, 40..90), so they
+		-- never land on the title bar, rarity strip or text box
+		local tag = line(veil, "Tag", 6, 48, 84, 16, 12, Enum.Font.BuilderSansBold,
 			Color3.fromRGB(196, 186, 172), "NOT MET", true)
 		tag.ZIndex = 8
-		local where = line(veil, "Where", 6, 46, 60, 16, 12, Enum.Font.BuilderSans,
-			Color3.fromRGB(140, 130, 120), g.zoneName or "", true)
+		local where = line(veil, "Where", 6, 64, 84, 16, 12, Enum.Font.BuilderSans,
+			Color3.fromRGB(140, 130, 120), zoneName, true)
 		where.ZIndex = 8
 	end
 
@@ -592,7 +656,13 @@ end
 -- trade and rarity in one quiet line. Same numbers as the plate, so the two always agree.
 function CardArt.page(parent, g, opts)
 	opts = opts or {}
+	if type(opts) ~= "table" then
+		opts = {}
+	end
 	if not g then
+		return nil
+	end
+	if type(g) ~= "table" then
 		return nil
 	end
 	for _, c in ipairs(parent:GetChildren()) do
@@ -600,17 +670,39 @@ function CardArt.page(parent, g, opts)
 			c:Destroy()
 		end
 	end
-	local page = frame(parent, "Page", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), INK)
-	page.BackgroundTransparency = 0.04
+	local rank = RANK[g.rarity] or RANK.Rough
+	-- the framed description page: same stone frame, rank band and title bar as the card face
+	local page = frame(parent, "Page", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), FRAME)
+	page.BackgroundTransparency = 0
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, CardArt.RADIUS)
 	corner.Parent = page
+	local rim = Instance.new("UIStroke")
+	rim.Name = "Page rim"
+	rim.Color = FRAME_RIM
+	rim.Thickness = CardArt.FRAME_W
+	rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	rim.Parent = page
+	local inner = frame(page, "Page frame", UDim2.fromOffset(CardArt.FRAME_W, CardArt.FRAME_W),
+		UDim2.new(1, -CardArt.FRAME_W * 2, 1, -CardArt.FRAME_W * 2), FRAME)
+	inner.BackgroundTransparency = 1
+	inner.ZIndex = 1
+	local innerLine = Instance.new("UIStroke")
+	innerLine.Color = FRAME_INK
+	innerLine.Thickness = 1
+	innerLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	innerLine.Parent = inner
 
-	local heading = text(page, "Name", { x = 0.07, y = 0.05, w = 0.86, h = 0.16 }, DISPLAY, PAGE_INK, g.name)
+	local band = frame(page, "Page band", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.92), rank.colour)
+	band.ZIndex = 3
+	local titleBar = frame(page, "Page title bar", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.13), TITLE_BAR_INK)
+	titleBar.ZIndex = 1
+	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
+	heading.ZIndex = 5
 
 	local abilityName = abilityParts(g)
-	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.24), UDim2.fromScale(0.56, 0.10),
+	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
 		tint(Color3.fromRGB(40, 34, 36), clothOf(g), 0.30))
 	pill.ZIndex = 4
 	local pillCorner = Instance.new("UICorner")
@@ -619,20 +711,33 @@ function CardArt.page(parent, g, opts)
 	local pillText = text(pill, "Ability name", { x = 0.06, y = 0.06, w = 0.88, h = 0.88 }, Enum.Font.BuilderSansBold, PAGE_INK, abilityName)
 	pillText.ZIndex = 5
 
-	local sentence = text(page, "Ability sentence", { x = 0.07, y = 0.37, w = 0.86, h = 0.36 }, Enum.Font.BuilderSans,
+	local sentenceBox = frame(page, "Description box", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.38), TEXT_BOX_INK)
+	sentenceBox.ZIndex = 1
+	local sentenceEdge = Instance.new("UIStroke")
+	sentenceEdge.Name = "Description box edge"
+	sentenceEdge.Color = FRAME_RIM
+	sentenceEdge.Thickness = 1
+	sentenceEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	sentenceEdge.Parent = sentenceBox
+	local sentence = text(page, "Ability sentence", { x = 0.09, y = 0.36, w = 0.82, h = 0.34 }, Enum.Font.BuilderSans,
 		Color3.fromRGB(228, 222, 212), g.ability)
 	sentence.TextWrapped = true
 	sentence.TextYAlignment = Enum.TextYAlignment.Top
+	sentence.ZIndex = 5
 
-	local facts = text(page, "Facts", { x = 0.07, y = 0.78, w = 0.86, h = 0.09 }, Enum.Font.BuilderSans, trimOf(g),
+	local statStrip = frame(page, "Page stat strip", UDim2.fromScale(0.06, 0.76), UDim2.fromScale(0.88, 0.09), RARITY_BAR_INK)
+	statStrip.ZIndex = 1
+	local facts = text(page, "Facts", { x = 0.09, y = 0.765, w = 0.82, h = 0.08 }, Enum.Font.BuilderSans, rank.colour,
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
+	facts.ZIndex = 5
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
-		local heritageLine = text(page, "Heritage", { x = 0.07, y = 0.87, w = 0.86, h = 0.07 }, Enum.Font.BuilderSans,
+		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.88, w = 0.82, h = 0.07 }, Enum.Font.BuilderSans,
 			trimOf(g), g.heritage)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left
 		heritageLine.TextTransparency = 0.25
+		heritageLine.ZIndex = 5
 	end
 	return page
 end
