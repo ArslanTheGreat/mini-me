@@ -1,5 +1,13 @@
 ### [2026-12-17 03:21] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 05: Parkour dash, slide, roll and wall run starts clear boosting (TEST ONLY)**
+
+Fault: Parkour dash, slide, roll and wall run starts did not clear state.boosting, so boost top speed could stay active into those moves.
+Fix: dash, slide, dive roll, landing roll and wall run start branches now each set state.boosting = false.
+Focused pass 21 round 05 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:21] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 04: Parkour vault switch off or expiry no longer raises speed (TEST ONLY)**
 
 Fault: Parkour vault branch applied V.speed and vaultDir steering before checking V.on and state.t, so switch off or expiry still changed speed and direction.

@@ -33,3 +33,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 04 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** vault an obstacle, then switch CFG.vault.on off mid-vault or let the arc timer end; the plan speed is not raised and vault attrs clear when it ends.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 05 - Parkour move starts clear boost (fix)
+**Roasted:** Vault, climb and stance starts cleared state.boosting, but dash, slide, roll (dive and landing) and wall run starts did not. A held L boost stayed true into those moves and its top speed could override the move plan speed.
+**Fixed:** Every remaining move start in the priority block now clears state.boosting: dash, slide, dive roll, landing roll and wall run. Boost is re-entered only by the held boost block on a later frame.
+**Verified:** TEST ONLY. Round 05 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** hold L boost then press J dash, Ctrl slide, Alt roll, fall-land roll or enter a wall run; HG_Boost clears for the new move and its own speed is used, not boost top speed.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

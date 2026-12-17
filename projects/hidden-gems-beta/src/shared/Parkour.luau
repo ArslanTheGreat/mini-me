@@ -517,29 +517,34 @@ function Parkour.step(state, input, dt)
 			state.uses = state.uses - 1
 			state.cooldown.dash = CFG.dash.cooldown
 			state.speed = math.max(state.speed, CFG.dash.speed)
+			state.boosting = false
 		elseif CFG.slide.on and state.mode == "ground" and grounded and (input.slide == true or input.sprint == true)
 			and state.speed >= CFG.slide.minSpeed and state.cooldown.slide <= 0 then
 			state.mode = "slide"
 			state.t = CFG.slide.time
 			state.speed = math.max(state.speed, CFG.slide.speed)
 			state.height = CFG.slide.height
+			state.boosting = false
 		elseif CFG.roll.on and state.mode == "ground" and grounded and input.dive and state.cooldown.roll <= 0
 			and state.speed >= CFG.roll.minSpeed then
 			state.mode = "roll"
 			state.t = CFG.roll.time
 			state.cooldown.roll = CFG.roll.cooldown
 			state.height = 0
+			state.boosting = false
 		elseif CFG.roll.on and state.mode == "ground" and grounded and landed
 			and fallSpeed >= CFG.roll.minFall and state.cooldown.roll <= 0 then
 			state.mode = "roll"
 			state.t = CFG.roll.time
 			state.cooldown.roll = CFG.roll.cooldown
 			state.height = 0
+			state.boosting = false
 		elseif CFG.wallRun.on and state.mode == "air" and not grounded and Parkour.canWallRun(input.wall)
 			and state.speed >= CFG.wallRun.minSpeed and state.cooldown.wallrun <= 0 then
 			state.mode = "wallrun"
 			state.t = CFG.wallRun.time
 			state.height = 0
+			state.boosting = false
 		end
 	end
 

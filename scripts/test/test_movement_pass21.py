@@ -108,3 +108,22 @@ class MovementPass21Test(unittest.TestCase):
         self.assertEqual(30.0, vault_step(20.0, True, 0.2))
         self.same_map_copy("shared/Parkour.luau")
         self.baseline_ok()
+
+    def test_round05_parkour_move_starts_clear_boost(self) -> None:
+        p = code(SRC / "shared" / "Parkour.luau")
+        block = self.section(p, "local fallSpeed = tonumber(input.fallSpeed)", "local planSpeed = state.speed")
+        chunks = block.split("elseif ")
+        for label, minimum in (('state.mode = "dash"', 1), ('state.mode = "slide"', 1), ('state.mode = "roll"', 2), ('state.mode = "wallrun"', 1)):
+            picked = [chunk for chunk in chunks if label in chunk]
+            self.assertGreaterEqual(len(picked), minimum, label)
+            for chunk in picked:
+                self.assertIn("state.boosting = false", chunk, label)
+        def started(boosting, mode):
+            if mode in ("dash", "slide", "roll", "wallrun"):
+                return False
+            return boosting
+        for mode in ("dash", "slide", "roll", "wallrun"):
+            self.assertFalse(started(True, mode))
+        self.assertTrue(started(True, "ground"))
+        self.same_map_copy("shared/Parkour.luau")
+        self.baseline_ok()
