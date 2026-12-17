@@ -172,6 +172,17 @@ local function fireImpact(character, state)
 	local stage = state.swingStage or 1
 	local swingName = state.swingName or state.kind or "swing"
 	local contactWall = workspace:GetServerTimeNow()
+	-- Pass 16 round 6: validate the wall clock at contact and keep the delay non-negative.
+	if type(contactWall) ~= "number" or contactWall ~= contactWall or math.abs(contactWall) == math.huge then
+		contactWall = state.startedWall or 0
+	end
+	local startedWall = state.startedWall
+	if type(startedWall) ~= "number" or startedWall ~= startedWall or math.abs(startedWall) == math.huge then
+		startedWall = nil
+	end
+	if startedWall and contactWall < startedWall then
+		contactWall = startedWall
+	end
 	character:SetAttribute("HG_ImpactFrame", contactFrame)
 	character:SetAttribute("HG_ImpactStage", stage)
 	character:SetAttribute("HG_ImpactName", swingName)
@@ -180,7 +191,7 @@ local function fireImpact(character, state)
 	character:SetAttribute("HG_MarkerWall", contactWall)
 	character:SetAttribute("HG_ContactFrame", contactFrame)
 	character:SetAttribute("HG_ContactWall", contactWall)
-	character:SetAttribute("HG_ContactDelay", if state.startedWall then contactWall - state.startedWall else impactAt)
+	character:SetAttribute("HG_ContactDelay", if startedWall then contactWall - startedWall else impactAt)
 	character:SetAttribute("HG_ContactFrames", PickaxeClip.contactFramesText())
 	print(string.format("[Swing] contact: stage %d %s frame %d at %.4f s (%s)",
 		stage, swingName, contactFrame, impactAt, state.source))
@@ -442,6 +453,10 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	end
 	local strike = PickaxeClip.strike(stage)
 	local startedWall = workspace:GetServerTimeNow()
+	-- Pass 16 round 6: a non-finite server clock must not poison swing timing or proof.
+	if type(startedWall) ~= "number" or startedWall ~= startedWall or math.abs(startedWall) == math.huge then
+		startedWall = nil
+	end
 	local state = {
 		kind = kind or "swing",
 		tool = tool,

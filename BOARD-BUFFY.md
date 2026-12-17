@@ -1,5 +1,12 @@
 ### [2026-12-17 03:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 06: PickaxeSwing validates server wall time and keeps contact delay non-negative (TEST ONLY)**
+
+A non-finite GetServerTimeNow result at start or contact poisoned HG_SwingStartWall, HG_MarkerWall and HG_ContactDelay, and a rolled-back wall clock could publish a negative contact delay.
+playR6 clears a non-finite startedWall and fireImpact validates contactWall, falls back to the finite start wall, clamps contactWall forward and computes HG_ContactDelay from the validated start wall. Focused pass 16 round 06 test passes; all 509 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 05: PickaxeSwing.playR6 refuses a rig with no Right Arm BasePart (TEST ONLY)**
 
 playR6 could start and anchor a swing when Right Arm was missing or not a BasePart, leaving no R6 fist to hold the pickaxe while the shoulder joint still raised.
