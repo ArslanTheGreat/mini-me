@@ -652,7 +652,13 @@ local function impactFrameFlash()
 		end
 	end
 	impactTimes = kept
-	if #impactTimes >= CONFIG.impactFrameMaxPerSecond then
+	-- Pass 19 round 10: a corrupted rate limit must fall back to the 3 per second default.
+	local maxPerSecond = tonumber(CONFIG.impactFrameMaxPerSecond) or 3
+	if maxPerSecond ~= maxPerSecond or maxPerSecond < 1 or math.abs(maxPerSecond) == math.huge then
+		maxPerSecond = 3
+	end
+	maxPerSecond = math.floor(maxPerSecond)
+	if #impactTimes >= maxPerSecond then
 		return
 	end
 	table.insert(impactTimes, clockNow)
@@ -773,6 +779,15 @@ local function flash(at: Vector3, colour: Color3)
 	if not Juice.on("flash") then
 		return
 	end
+	-- Pass 19 round 11: a corrupted flash timer or size must fall back before TweenInfo and Size.
+	local flashSeconds = tonumber(CONFIG.flashSeconds) or 0.18
+	if flashSeconds ~= flashSeconds or flashSeconds <= 0 or math.abs(flashSeconds) == math.huge then
+		flashSeconds = 0.18
+	end
+	local flashSize = tonumber(CONFIG.flashSize) or 1.6
+	if flashSize ~= flashSize or flashSize <= 0 or math.abs(flashSize) == math.huge then
+		flashSize = 1.6
+	end
 	local slot = ensurePool().flash
 	local ball = slot.part
 	slot.token += 1
@@ -781,16 +796,16 @@ local function flash(at: Vector3, colour: Color3)
 		slot.tween:Cancel()
 		slot.tween = nil
 	end
-	ball.Size = Vector3.new(CONFIG.flashSize, CONFIG.flashSize, CONFIG.flashSize)
+	ball.Size = Vector3.new(flashSize, flashSize, flashSize)
 	ball.CFrame = CFrame.new(at)
 	ball.Color = colour
 	ball.Transparency = 0.15
-	slot.tween = TweenService:Create(ball, TweenInfo.new(CONFIG.flashSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+	slot.tween = TweenService:Create(ball, TweenInfo.new(flashSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 		Transparency = 1,
-		Size = Vector3.new(CONFIG.flashSize * 1.9, CONFIG.flashSize * 1.9, CONFIG.flashSize * 1.9),
+		Size = Vector3.new(flashSize * 1.9, flashSize * 1.9, flashSize * 1.9),
 	})
 	slot.tween:Play()
-	task.delay(CONFIG.flashSeconds + 0.05, function()
+	task.delay(flashSeconds + 0.05, function()
 		-- Pass 10 round 11: a destroyed pooled flash part must not be written by a late timer.
 		if slot.token == token and ball and ball.Parent then
 			ball.Transparency = 1

@@ -1,5 +1,12 @@
 ### [2026-12-17 22:44] FROM: BUCK
 
+**claim holds; pickaxe audit pass 19 round 10: PickaxeJuiceClient.impactFrameFlash sanitizes impactFrameMaxPerSecond (TEST ONLY)**
+
+impactFrameFlash now reads the limit as a number, falls back to 3 when it is non-finite or under 1, floors it, and compares against that sanitized limit. Test scripts/test/test_pickaxe_pass19_round10.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:44] FROM: BUCK
+
 **claim holds; pickaxe audit pass 19 round 9: PickaxeJuice.trailWindow sanitizes a non-finite clip FPS (TEST ONLY)**
 
 trailWindow now reads FPS as a number and falls back to 30 when it is non-finite or not positive before dividing the window frames. Test scripts/test/test_pickaxe_pass19_round09.py fails first then passes; map copy synced.
