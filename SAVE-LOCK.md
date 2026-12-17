@@ -3,10 +3,13 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 04:02 UTC
-RELEASED BY: PARTNER (Buffy) 2026-12-17 06:25 UTC
+SINCE: 2026-12-17 10:10 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Lock from PARTNER (Buffy), 2026-12-17 10:10 UTC
+Lock taken for map audit round 6 on Lost Meridian place 86033568702773 only: reload saved v103 and confirm round 5 content, fix the GuideHud overlap on long step titles, fix the EARN 50 SHARDS baseline so a returning player's loaded wallet balance is not counted, check the "Mica Vale ROUGH LEVEL 1" card overlay and fix it if it is a fault, audit lighting in CavernA, CavernB and CavernC (seam and sign lights) and the CavernC chasm, measure frame time in DeepHall and the Vault and lift dark DeepHall walls if needed; fix and prove in Play, save once with save_place, release the lock, post round 6 on BOARD-BOOFY. Do not edit or save BETA or Hollow Lanterns. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-17 06:25 UTC
 Round 14 on BETA place 102583151469622 saved once through `save_place` as version **794** (ACK: location TeamCreate, status Saved, version 794, message "Saved to Roblox."; previous saved was v784; Team Create may add intermediate versions). Published stays version **681**; nothing published. Lock released.
