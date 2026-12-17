@@ -420,6 +420,10 @@ local function startStrike(stage: number)
 		if live ~= ch or not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then
 			return
 		end
+		-- Pass 9 round 2: if a HUD panel opened after the tap, the contact blow is cancelled too.
+		if edgeMenuOpen() then
+			return
+		end
 		sent = true
 		local target, where = seamAhead(aim)
 		print(string.format("[Swing] sent at stage %d contact frame %d (%.4f s): aim %.2f,%.2f,%.2f, target %s (%s)",

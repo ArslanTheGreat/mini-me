@@ -1,0 +1,36 @@
+{
+  "pass": 9,
+  "round": 2,
+  "title": "A HUD panel opened during wind-up no longer sends the contact blow",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "MineLifeClient.startStrike's contact callback did not check EdgeMenu, so a panel opened after the tap still fired Swing:FireServer at contact; the callback now checks EdgeMenu before sending.",
+  "test_file": "scripts/test/test_pickaxe_pass9_round02.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass9_round02 scripts.test.test_pickaxe_pass3_round14 scripts.test.test_pickaxe_pass4_round12",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass9/round-02/checks.log",
+    "captures/pickaxe-audit-pass9/round-02/evidence.json",
+    "captures/pickaxe-audit-pass9/round-02/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass9_round02.py"
+  ],
+  "test_count_mirror": 2891
+}

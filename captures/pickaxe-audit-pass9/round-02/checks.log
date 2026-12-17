@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 9 ROUND 02
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round02.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round02  # before fix
+F
+======================================================================
+FAIL: test_edge_menu_guard_on_contact (scripts.test.test_pickaxe_pass9_round02.PickaxePass9Round02Test.test_edge_menu_guard_on_contact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round02.py", line 19, in test_edge_menu_guard_on_contact
+    self.assertIn("if edgeMenuOpen() then", cb)
+AssertionError: 'if edgeMenuOpen() then' not found in 'swingArm(function()\n\t\tif sent then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tlocal live = player.Character\n\t\tlocal liveHum = live and live:FindFirstChildOfClass("Humanoid")\n\t\tif live ~= ch or not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then\n\t\t\treturn\n\t\tend\n\t\tsent = true\n\t\tlocal target, where = seamAhead(aim)\n\t\tprint(string.format("[Swing] sent at stage %d contact frame %d (%.4f s): aim %.2f,%.2f,%.2f, target %s (%s)",\n\t\t\tstage, row.contactFrame, row.contactTime, aim.X, aim.Y, aim.Z, target, where))\n\t\tlocal ev = liveSwingRemote()\n\t\tif ev then\n\t\t\tev:FireServer(aim)\n\t\telse\n\t\t\tprint("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")\n\t\tend\n\tend)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round02 scripts.test.test_pickaxe_pass3_round14 scripts.test.test_pickaxe_pass4_round12  # after fix
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+EXIT=0
