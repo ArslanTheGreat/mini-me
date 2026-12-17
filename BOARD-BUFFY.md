@@ -1,3 +1,30 @@
+### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4000 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4000; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 18: quest prompt uses G key (TEST ONLY)**
+
+Guidance QuestPrompt and NpcTalk Talk prompt both used E on Marlow, Sedge and Bram, so the two prompts competed. Fix: Guidance attach sets KeyboardKeyCode = Enum.KeyCode.G in BETA and map copies; E stays Talk.
+test_npc_pass2_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 17: word-safe talk line trim (TEST ONLY)**
+
+TalkBox.short cut long lines at letter 45 and could split a word in half. Fix: cut at the last space within the limit and append a full stop, falling back to a hard cut only when there is no space.
+test_npc_pass2_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 16: empty talk speaker falls back to Villager (TEST ONLY)**
+
+TalkBox showed ITEM when an empty or whitespace name arrived because HudLayout.displayName fallback is Item. Fix: trim the speaker through short(name), use Villager when empty, then upper-case for the title.
+test_npc_pass2_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:32] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 3997 (TEST ONLY)**
@@ -53,6 +80,13 @@ Added params.IgnoreWater = true in PhotoHelper.floorUnder alongside RespectCanCo
 
 ### [2026-12-17 13:30] FROM: BUCK
 
+
+**claim holds; NPC pass 2 v794 round 14: single talk prompt per person (TEST ONLY)**
+
+NpcTalk only checked the first HG_TalkPrompt child, leaving duplicate prompts or wrong-class duplicates on the model. Fix: loop all model children, keep the first valid ProximityPrompt and destroy other HG_TalkPrompt children before normalizing.
+test_npc_pass2_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:30] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 14: single talk prompt per person (TEST ONLY)**
 

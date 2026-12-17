@@ -1227,8 +1227,13 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 | card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | world pass 2 | 10 | Fault: VillageReveal coreCount printed NaN/infinite or negative fractional BETA_Cores. Fix: coreCount rejects non-number/non-finite values with 0 and floors/clamps the rest with math.max(0, ...) in BETA and map copies. | e88cef5f | TEST ONLY |
 
+| npc pass 2 v794 | 16 | Fault: TalkBox showed ITEM when an empty or whitespace name arrived because HudLayout.displayName fallback is Item. Fix: trim the speaker through short(name), use Villager when empty, then upper-case for the title. | pending | TEST ONLY |
+| world pass 2 | 10 | Fault: VillageReveal coreCount printed NaN/infinite or negative fractional BETA_Cores. Fix: coreCount rejects non-number/non-finite values with 0 and floors/clamps the rest with math.max(0, ...) in BETA and map copies. | pending | TEST ONLY |
+
 | card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | world pass 2 | 11 | Fault: VillageReveal.show called string.match on a non-string argument. Fix: added a type(text) ~= string early return before matching in BETA and map copies. | pending | TEST ONLY |
 
 | card pass 3 | 4 | Fault/gap: rarity tier headers ran into card grids. Fix: Header rule 1 px at y 20, full width, #463E3A at 0.25 transparency, ZIndex 31; grid sizes and breakpoints kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 5 | Fault/gap: last card row sat tight against scroll bottom. Fix: scrollPad.PaddingBottom 12 px beside 6 px right pad; grid and layout filters kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| npc pass 2 v794 | 17 | Fault: TalkBox.short cut long lines at letter 45 and could split a word in half. Fix: cut at the last space within the limit and append a full stop, falling back to a hard cut only when there is no space. | pending | TEST ONLY |
+| npc pass 2 v794 | 18 | Fault: Guidance QuestPrompt and NpcTalk Talk prompt both used E on Marlow, Sedge and Bram, so the two prompts competed. Fix: Guidance attach sets KeyboardKeyCode = Enum.KeyCode.G in BETA and map copies; E stays Talk. | pending | TEST ONLY |

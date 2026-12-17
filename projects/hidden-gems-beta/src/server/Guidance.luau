@@ -768,6 +768,7 @@ local function attach(inst: Instance?, label: string)
 	prompt.HoldDuration = 0
 	prompt.MaxActivationDistance = 20
 	prompt.RequiresLineOfSight = false
+	prompt.KeyboardKeyCode = Enum.KeyCode.G
 	prompt.Enabled = false
 	prompt.Parent = inst
 	prompt.Triggered:Connect(function(player)
