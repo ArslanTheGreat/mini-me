@@ -73,4 +73,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass2_round11.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - talk only prompts real people
+
+- **Fault / gap:** NpcTalk.isPerson accepted any Humanoid model that was not a player or hidden girl, so a humanoid creature could get a Villager Talk prompt. Fix: inTownFolk helper and PersonName attribute check skip models that are not real people.
+- **Test:** `scripts/test/test_npc_pass2_round12.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

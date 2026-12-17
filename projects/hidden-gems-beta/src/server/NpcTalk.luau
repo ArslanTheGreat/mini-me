@@ -108,11 +108,25 @@ function NpcTalk.linesFor(name: string, model: any?): { string }
 end
 
 -- The people: a model with a Humanoid that is not a player's character. Card-only girls are skipped.
+local function inTownFolk(model): boolean
+	local parent = model.Parent
+	while parent do
+		if parent.Name == "TownFolk" then
+			return true
+		end
+		parent = parent.Parent
+	end
+	return false
+end
+
 local function isPerson(model): boolean
 	if not model:IsA("Model") or not model:FindFirstChildOfClass("Humanoid") then
 		return false
 	end
 	if string.sub(model.Name, 1, 5) == "Girl_" then
+		return false
+	end
+	if model:GetAttribute("PersonName") == nil and not inTownFolk(model) then
 		return false
 	end
 	local parent = model.Parent
