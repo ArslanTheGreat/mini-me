@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 14 ROUND 18
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass14_round18.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round18  # before fix
+F
+======================================================================
+FAIL: test_contact_refuses_invalid_health (scripts.test.test_pickaxe_pass14_round18.PickaxePass14Round18Test.test_contact_refuses_invalid_health)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass14_round18.py", line 20, in test_contact_refuses_invalid_health
+    self.assertIn(guard, cb)
+AssertionError: 'if type(liveHum.Health) ~= "number" or liveHum.Health == math.huge or liveHum.Health == -math.huge then' not found in 'swingArm(function()\n\t\tif sent then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tlocal live = player.Character\n\t\tlocal liveHum = live and live:FindFirstChildOfClass("Humanoid")\n\t\tif live ~= ch or not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tif type(liveHum.Health) == "number" and not (liveHum.Health > 0) then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tif liveHum.Sit == true or liveHum.PlatformStand == true then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tif edgeMenuOpen() then\n\t\t\treturn\n\t\tend\n\t\tsent = true\n\t\tlocal target, where = seamAhead(aim)\n\t\tprint(string.format("[Swing] sent at stage %d contact frame %d (%.4f s): aim %.2f,%.2f,%.2f, target %s (%s)",\n\t\t\tstage, row.contactFrame, row.contactTime, aim.X, aim.Y, aim.Z, target, where))\n\t\tlocal ev = liveSwingRemote()\n\t\tif ev then\n\t\t\tev:FireServer(aim)\n\t\telse\n\t\t\tprint("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")\n\t\tend\n\tend)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round18  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 captures/p14_pickaxe.py 18  # after fix
+----------------------------------------------------------------------
+Ran 481 tests in 0.621s
+
+OK

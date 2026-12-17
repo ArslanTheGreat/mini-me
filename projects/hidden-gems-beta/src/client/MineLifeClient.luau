@@ -434,6 +434,10 @@ local function startStrike(stage: number)
 		if live ~= ch or not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then
 			return
 		end
+		-- Pass 14 round 18: a non-number or infinite Health at contact is not a living body.
+		if type(liveHum.Health) ~= "number" or liveHum.Health == math.huge or liveHum.Health == -math.huge then
+			return
+		end
 		-- Pass 9 round 6: NaN health at contact is not a living body either; do not send the blow.
 		if type(liveHum.Health) == "number" and not (liveHum.Health > 0) then
 			return

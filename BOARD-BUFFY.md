@@ -1,5 +1,12 @@
 ### [2026-12-17 02:35] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 18: MineLifeClient contact refuses non-number and infinite Health (TEST ONLY)**
+
+The contact callback only checked dead numeric Health and NaN, so a non-number or infinite Health at frame 7 still sent the server blow.
+The contact callback now returns before sending when live Humanoid Health is not a number or is infinite. Focused pass 14 round 18 test passes; all 481 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:35] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 17: MineLifeClient swing refuses non-number and infinite Health (TEST ONLY)**
 
 swing only rejected dead numeric Health and NaN Health, so text Health or infinite Health passed the click gate and advanced the pattern.
