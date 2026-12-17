@@ -21,6 +21,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui")
 
+-- Pass 9 round 4: Boofy's HUD panels mark PlayerGui with EdgeMenu; keep the no-pick notice off the panel.
+local function edgeMenuOpen(): boolean
+	local mode = gui:GetAttribute("EdgeMenu")
+	return mode ~= nil and mode ~= false and mode ~= ""
+end
+
 -- Third person only: a fixed minimum zoom keeps the camera off the eyes, so there is no first-person view
 -- and no right-mouse zoom that could put the pickaxe through the lens.
 player.CameraMode = Enum.CameraMode.Classic
@@ -187,7 +193,8 @@ local function refresh()
 	end
 	local backpack = player:FindFirstChildOfClass("Backpack")
 	local inBag = backpack ~= nil and pickaxeIn(backpack) ~= nil
-	notice.Visible = tool == nil and not inBag and tierNow() > 0 and os.clock() >= noticeMutedUntil
+	local panelOpen = edgeMenuOpen()
+	notice.Visible = tool == nil and not inBag and not panelOpen and tierNow() > 0 and os.clock() >= noticeMutedUntil
 	if tool then
 		bindTool(tool)
 		if not fitDone[tool] and not pendingFit[tool] then
@@ -269,6 +276,10 @@ player.CharacterRemoving:Connect(function()
 end)
 player:GetAttributeChangedSignal("BETA_Pick"):Connect(function()
 	task.delay(0.6, refresh)
+end)
+-- Pass 9 round 4: opening or closing a HUD panel repaints the no-pick notice at once.
+gui:GetAttributeChangedSignal("EdgeMenu"):Connect(function()
+	task.defer(refresh)
 end)
 
 return "PickaxeClient ready"

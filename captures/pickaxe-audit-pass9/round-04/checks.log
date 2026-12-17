@@ -1,0 +1,28 @@
+PICKAXE AUDIT PASS 9 ROUND 04
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round04.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round04  # before fix
+E
+======================================================================
+ERROR: test_notice_respects_edge_menu (scripts.test.test_pickaxe_pass9_round04.PickaxePass9Round04Test.test_notice_respects_edge_menu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round04.py", line 17, in test_notice_respects_edge_menu
+    helper = code[code.index("local function edgeMenuOpen(): boolean"):code.index("player.CameraMode = Enum.CameraMode.Classic")]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round04 scripts.test.test_pickaxe_pass7_round12 scripts.test.test_pickaxe_pass3_round15  # after fix
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+EXIT=0
