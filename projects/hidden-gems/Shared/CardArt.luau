@@ -465,6 +465,9 @@ CardArt.statText = statText
 
 -- pass 5: state bond is 0..100; bad, NaN or infinite values fall to 0 and clamp 0..1
 function CardArt.bondFraction(value)
+	if type(value) ~= "string" and type(value) ~= "number" then
+		return 0
+	end
 	local raw = tonumber(value) or 0
 	if raw ~= raw or raw == math.huge or raw == -math.huge then
 		raw = 0

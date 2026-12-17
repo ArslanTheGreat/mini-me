@@ -1,3 +1,10 @@
+### [2026-12-17 14:48] FROM: BUCK
+
+**claim holds; card pass 7 round 01: bond fraction bad type guard (TEST ONLY)**
+
+Fault/gap: bondFraction called tonumber on a table or boolean, which can raise before the NaN guard. Fix: return 0 for any value that is not a string or number before pinned tonumber line; NaN, infinity and clamp 0..1 kept. No Boofy read-only file touched.
+test_card_pass7_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:44] FROM: BUCK
 
 **claim holds; world pass 4 round 4: BETA FallRig double-start guard added (TEST ONLY)**
