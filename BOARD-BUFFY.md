@@ -1,5 +1,11 @@
 ### [2026-12-17 15:47] FROM: BUCK
 
+**claim holds; world pass 6 round 15: FallSave stuck rescue fixed (TEST ONLY)**
+
+BETA FallSave stuck rescue uses nearestSafeGround and clears st.n; test_world_pass6_round15 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:47] FROM: BUCK
+
 **claim holds; world pass 6 round 14: FallSave deep gate guard fixed (TEST ONLY)**
 
 BETA FallSave checks finite HG_DeepGateAt and forgets ground after gate; test_world_pass6_round14 green; TEST ONLY, 0 Play frames.

@@ -113,18 +113,15 @@ local function rescue(player, root, rec, character)
 	-- Pass 99: the rig is a test place. It never sends a character to the village.
 	local rigDistance = (rigPoint - root.Position).Magnitude
 	if st.n >= 2 and rigDistance > 80 and root.Position.Y < 300 then
-		local best, bestD = nil, 1e9
-		for _, spot in ipairs(SPOTS) do
-			local d = (spot[2] - root.Position).Magnitude
-			if d < bestD then
-				best, bestD = spot, d
-			end
+		-- Pass 12 round 20: keep the old spot name for the log before rec points at the new ground.
+		local previousSpot = rec.spot
+		local safe = nearestSafeGround(root.Position, character)
+		if safe then
+			rec = { cf = safe, spot = "named ground (checked)" }
+			print(string.format("[FallSave] stuck at %s, moving %s to safe ground %.0f,%.0f,%.0f", tostring(previousSpot), player.Name, safe.Position.X, safe.Position.Y, safe.Position.Z))
 		end
-		if best then
-			rec = { cf = CFrame.new(best[2] + Vector3.new(0, 3.2, 0)), spot = best[1] .. " (safe ground)" }
-			st.n = 0
-			print(string.format("[FallSave] stuck at %s, moving %s to %s", tostring(rec.spot), player.Name, best[1]))
-		end
+		-- Pass 11 round 9: clear the stuck count even when no safe named ground exists.
+		st.n = 0
 	end
 	player:SetAttribute("HG_SaveAt", os.clock())
 	-- the client fades out, we move, the client fades back in: one second in all

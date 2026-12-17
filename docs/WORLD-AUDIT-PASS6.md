@@ -107,4 +107,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round14.py` failed first (Focused test failed on missing gate guard), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - FallSave stuck rescue uses unchecked nearest spot
+
+- **Fault / gap:** BETA FallSave stuck rescue picked the nearest SPOTS entry without checking ground and cleared st.n only when a spot existed; map uses checked nearestSafeGround and always clears st.n.
+- **Fix:** Sync the map stuck rescue checked safe ground and unconditional st.n clear into BETA FallSave.
+- **Test:** `scripts/test/test_world_pass6_round15.py` failed first (Focused test failed on old stuck rescue), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
