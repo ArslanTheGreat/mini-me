@@ -229,10 +229,28 @@ end
 
 _G.HG_openBag = toggle
 
--- a rotated screen or a window resize re-measures the width while the bag is open
-workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+-- a rotated screen, a window resize or a camera swap re-measures the width while the bag is open
+local boundCamera = nil
+local cameraConnection = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if camera == boundCamera and (cameraConnection or camera == nil) then
+		return
+	end
+	if cameraConnection then
+		cameraConnection:Disconnect()
+		cameraConnection = nil
+	end
+	boundCamera = camera
+	if camera and camera.GetPropertyChangedSignal then
+		cameraConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(fitWidth)
+	end
 	fitWidth()
-end)
+end
+if workspace.GetPropertyChangedSignal then
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+end
+bindCamera()
 
 
 return "BagClient ready"

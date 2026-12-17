@@ -607,6 +607,13 @@ local function setPendingText(plot)
 		end
 	else
 		setLine(plot.sign, 4, "", nil)
+		-- Pass 8 round 15: clear the HUD chip too, not only the sign and prompt.
+		local pid = plot.owner
+		for _, p in ipairs(Players:GetPlayers()) do
+			if p.UserId == pid then
+				p:SetAttribute("Claim_Pending", 0)
+			end
+		end
 		if plot.collectPrompt then
 			plot.collectPrompt.Enabled = false
 		end
@@ -691,7 +698,9 @@ local function onPlayerAdded(player)
 				setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", plot.rate), Color3.fromRGB(255, 214, 120))
 				local ago = math.min(Claim.OFFLINE_CAP, math.max(0, os.time() - (lastSeen[player.UserId] or os.time())))
 				if ago > 60 and plot.rate > 0 then
-					plot.pending = math.min(Claim.OFFLINE_CAP, ago) / 60 * plot.rate
+					-- Pass 8 round 16: add offline time to any pending already waiting, under the cap.
+					local cap = plot.rate * (Claim.OFFLINE_CAP / 60)
+					plot.pending = math.min((plot.pending or 0) + math.min(Claim.OFFLINE_CAP, ago) / 60 * plot.rate, cap)
 					setPendingText(plot)
 					print(string.format("[Claim] %s came back after %.1f h, %d Shards waiting", player.Name, ago / 3600,
 						math.floor(plot.pending)))

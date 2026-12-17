@@ -367,15 +367,22 @@ local function hideReveal()
 	flash.Visible = false
 end
 
+local dustToken = 0
 local function tickDust(from, to)
+	-- Pass 8 round 20: a new pull cancels the old counter tick, so a late tick never writes an
+	-- older balance over the newer one.
+	dustToken += 1
+	local token = dustToken
 	local n = 0
 	task.spawn(function()
 		while n < 12 do
+			if token ~= dustToken then return end
 			n += 1
 			dustLabel.Text = string.format("%d SHARDS", math.floor(from + (to - from) * (n / 12)))
-		dustChip.Visible = (math.floor(to) > 0)
+			dustChip.Visible = (math.floor(to) > 0)
 			task.wait(0.03)
 		end
+		if token ~= dustToken then return end
 		dustLabel.Text = string.format("%d SHARDS", to)
 		dustChip.Visible = (math.floor(to) > 0)
 	end)
@@ -454,6 +461,22 @@ local function endPull()
 	pulling = false
 end
 
+local refreshToken = 0
+local function retryRefresh()
+	-- Pass 8 round 4: a failed refusal refresh tries getState once more after a short delay.
+	refreshToken += 1
+	local token = refreshToken
+	task.delay(1, function()
+		if token ~= refreshToken then return end
+		local ok, fresh = pcall(function()
+			return getState:InvokeServer()
+		end)
+		if ok then
+			applyState(fresh)
+		end
+	end)
+end
+
 pull1.Activated:Connect(function()
 	if not beginPull() then
 		return
@@ -469,6 +492,8 @@ pull1.Activated:Connect(function()
 			end)
 			if okState then
 				applyState(fresh)
+			else
+				retryRefresh()
 			end
 			costLabel.Text = "NEED " .. tostring(state.cost or 50) .. " SHARDS  (" .. tostring(result.dust or 0) .. ")"
 			return
@@ -481,7 +506,7 @@ pull1.Activated:Connect(function()
 		if okState then
 			applyState(fresh)
 		else
-			applyState({ dust = result.dust, cost = 50, pityA = result.pityAfter.A, pityS = result.pityAfter.S, collection = state.collection })
+			applyState({ dust = result.dust, cost = 50, pityA = result.pityAfter.A, pityS = result.pityAfter.S, collection = result.collection or state.collection })
 		end
 		tickDust(before, result.dust)
 		local color = RANK_COLORS[result.rank] or RANK_COLORS.C
@@ -580,6 +605,8 @@ pull10.Activated:Connect(function()
 			end)
 			if okState then
 				applyState(fresh)
+			else
+				retryRefresh()
 			end
 			costLabel.Text = "NEED " .. tostring(result.cost or 450) .. " SHARDS  (" .. tostring(result.dust or 0) .. ")"
 			return
@@ -609,7 +636,7 @@ pull10.Activated:Connect(function()
 		else
 			-- Pass 7 round 13: draw the bulk result's dust and pity when getState fails.
 			local after = result.pityAfter or {}
-			applyState({ dust = result.dust, cost = 450, pityA = after.A or 0, pityS = after.S or 0, collection = state.collection })
+			applyState({ dust = result.dust, cost = 450, pityA = after.A or 0, pityS = after.S or 0, collection = result.collection or state.collection })
 		end
 		tickDust(before, result.dust)
 	end)

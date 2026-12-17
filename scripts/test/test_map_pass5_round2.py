@@ -183,7 +183,7 @@ class MapPass5Round2(unittest.TestCase):
             "return nil, \"full\"",
             "function CuttingHouse.sellAll(player, limit)",
             "CuttingHouse.sell = CuttingHouse.sellAll",
-            "local ok = CuttingHouse.cut(player)",
+            "local ok, why = CuttingHouse.cut(player)",
             "return true, string.format(\"Sold %d cores\", sold)",
         ):
             self.assertIn(phrase, self.mining + self.cutting, phrase)

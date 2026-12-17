@@ -131,11 +131,24 @@ function DeepWell.addDust(player: Player, amount: number)
 	if not p then
 		-- Pass 80: a seam paid 10 and the counter read 0, because this module had no profile for the
 		-- player. The wallet is the owner of Shards, so pay it even when the well is not running.
-		local ok, balance = pcall(function()
+		-- Pass 8 round 7: Wallet.add returns ok, balance. Capture both so a successful add pays the
+		-- real balance and a refused add is never counted as paid.
+		local callOk, added, balance = pcall(function()
 			return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust (no well profile)")
 		end)
-		if ok and type(balance) == "number" then
+		if callOk and added ~= false and type(balance) == "number" then
 			return balance
+		end
+		if callOk and added == false and type(balance) == "number" then
+			return balance
+		end
+		if callOk and added ~= false then
+			local balOk, bal = pcall(function()
+				return WalletModule().balance(player, "shards")
+			end)
+			if balOk and type(bal) == "number" then
+				return bal
+			end
 		end
 		return 0
 	end
@@ -143,11 +156,14 @@ function DeepWell.addDust(player: Player, amount: number)
 	if (p.collection["miner"] or 0) > 0 then
 		amount += 1
 	end
-	local ok, balance = pcall(function()
+	local callOk, added, balance = pcall(function()
 		return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust")
 	end)
-	if not ok then
+	if not callOk or added == false then
 		return p.dust
+	end
+	if type(balance) ~= "number" then
+		balance = walletShards(player)
 	end
 	p.dust = balance
 	push(player)
@@ -312,6 +328,8 @@ function DeepWell.pull(player: Player)
 		saveProfile(player)
 		r.ok = true
 		r.dust = p.dust
+		-- Pass 8 round 3: carry the collection so a client fallback never keeps an old list.
+		r.collection = p.collection
 		return r
 	end)
 end
@@ -349,7 +367,7 @@ function DeepWell.pullMany(player: Player, count: number)
 		end
 		push(player)
 		saveProfile(player)
-		return { ok = true, bulk = true, results = results, dust = p.dust, cost = cost, pityAfter = { A = p.pityA, S = p.pityS } }
+		return { ok = true, bulk = true, results = results, dust = p.dust, cost = cost, pityAfter = { A = p.pityA, S = p.pityS }, collection = p.collection }
 	end)
 end
 

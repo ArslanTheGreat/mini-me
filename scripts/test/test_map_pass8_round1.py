@@ -41,6 +41,19 @@ print("PASS8 R1 RETRY OK")
 """
 
 
+SPEC_READY = r"""
+FAIL_NEXT = 1
+local refused = Save.save(player)
+want(refused == false, "first save is refused and queued")
+local co = WAITING[1]
+local ok, why = coroutine.resume(co)
+want(ok, "retry worker resume ok: " .. tostring(why))
+want(DATA["Player_101"].wallet.shards == 450, "retry wrote 450, got " .. tostring(DATA["Player_101"] and DATA["Player_101"].wallet.shards))
+want(player:GetAttribute("HG_SaveState") == "ready", "retry leaves save state ready, got " .. tostring(player:GetAttribute("HG_SaveState")))
+print("PASS8 R1 READY OK")
+"""
+
+
 class MapPass8Round1(unittest.TestCase):
     def setUp(self) -> None:
         self.raw = SAVE.read_text(encoding="utf-8")
@@ -69,6 +82,34 @@ class MapPass8Round1(unittest.TestCase):
 
     def test_failed_retry_keeps_state_until_a_retry_succeeds(self) -> None:
         self.run_headless(SPEC_RETRY_FAIL_THEN_OK, "PASS8 R1 RETRY OK")
+
+
+    def test_retry_sets_the_live_session_player_to_ready(self) -> None:
+        retry = self.raw[self.raw.index("local function retryPending"):self.raw.index("-- Serialize writers.")]
+        self.assertIn('session.player:SetAttribute("HG_SaveState", "ready")', retry)
+        self.assertIn("if session.player then", retry)
+        self.assertLess(retry.index("session.expected = revision"), retry.index('session.player:SetAttribute("HG_SaveState", "ready")'))
+        self.assertLess(retry.index('session.player:SetAttribute("HG_SaveState", "ready")'), retry.index('return true, "ok"'))
+
+    def test_session_keeps_a_reference_to_its_player(self) -> None:
+        load = self.raw[self.raw.index("function Save.load"):self.raw.index("Save.profile = Save.load")]
+        self.assertIn("key = Config.save.keyPrefix .. player.UserId, player = player", load)
+        self.assertIn("player:SetAttribute(\"HG_SaveState\", state)", load)
+
+    def run_headless(self, spec: str, marker: str) -> None:
+        binary = base.luau_binary()
+        if not binary:
+            self.skipTest("no luau binary: run bash scripts/setup_tools.sh luau")
+        source = base.SETUP.replace("__SAVE_SOURCE__", self.raw) + spec
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "save81.spec.luau"
+            path.write_text(base.SHIM + "\n" + source, encoding="utf-8")
+            run = subprocess.run([binary, str(path)], cwd=folder, capture_output=True, text=True, timeout=30)
+        self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+        self.assertIn(marker, run.stdout)
+
+    def test_successful_retry_puts_save_state_back_to_ready(self) -> None:
+        self.run_headless(SPEC_READY, "PASS8 R1 READY OK")
 
 
 if __name__ == "__main__":

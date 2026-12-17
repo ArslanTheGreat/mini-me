@@ -138,7 +138,7 @@ function Save.load(player)
 		return s.profile
 	end
 	if closing or player.Parent == nil then return blank() end
-	s = { loading = true, profile = blank(), writable = false, key = Config.save.keyPrefix .. player.UserId }
+	s = { loading = true, profile = blank(), writable = false, key = Config.save.keyPrefix .. player.UserId, player = player }
 	sessions[player] = s
 	local ok, value = pcall(function()
 		if not store then return nil end
@@ -271,6 +271,9 @@ local function retryPending(key, entry): (boolean, string)
 				-- instead of leaving HG_SaveState at retry until the next Save.save or publish.
 				if player and player.SetAttribute then
 					player:SetAttribute("HG_SaveState", "ready")
+				end
+				if session.player then
+					session.player:SetAttribute("HG_SaveState", "ready")
 				end
 			end
 		end

@@ -36,7 +36,12 @@ end
 -- The grade a core pays: Radiant - Dawn Hold's next cut lifts it by one letter.
 function CuttingHouse.gradeNameFor(core, gradeBonus)
 	local letters = Config.gradeNames or { "I", "II", "III", "IV", "V" }
-	local name = core and core.gradeName or "I"
+	local name = core and core.gradeName
+	-- Pass 8 round 13: a core without gradeName still pays by its numeric grade, never as I.
+	if type(name) ~= "string" or name == "" then
+		local at = math.clamp(math.floor(tonumber(core and core.grade) or 1), 1, #letters)
+		name = letters[at] or "I"
+	end
 	local at = 1
 	for index, value in ipairs(letters) do
 		if value == tostring(name) then
@@ -168,15 +173,17 @@ function CuttingHouse.sellAll(player, limit)
 	local Mining = require(script.Parent:WaitForChild("MiningService"))
 	local cap = tonumber(limit) or math.huge
 	local sold = 0
+	local reason = "no cores"
 	while sold < cap and #Mining.cores(player) > 0 do
-		local ok = CuttingHouse.cut(player)
+		local ok, why = CuttingHouse.cut(player)
 		if not ok then
+			reason = why or reason
 			break
 		end
 		sold += 1
 	end
 	if sold == 0 then
-		return false, "no cores"
+		return false, reason
 	end
 	return true, string.format("Sold %d cores", sold)
 end

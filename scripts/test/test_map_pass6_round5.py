@@ -50,13 +50,14 @@ class MapPass6Round5(unittest.TestCase):
         self.idle = IDLE.read_text(encoding="utf-8")
 
     def test_all_three_modules_map_beetle_and_rockbeetle_to_geodegrub(self) -> None:
+        shared = (ROOT / "projects" / "hidden-gems-beta" / "src" / "shared" / "CreatureKinds.luau").read_text(encoding="utf-8")
+        for phrase in ('beetle = "GeodeGrub"', 'rockbeetle = "GeodeGrub"', 'grub = "GeodeGrub"'):
+            self.assertIn(phrase, shared)
         for name, source in (("CreatureLife", self.life), ("CreatureShells", self.shells), ("CreatureIdle", self.idle)):
-            self.assertIn('beetle = "GeodeGrub"', source, name)
-            self.assertIn('rockbeetle = "GeodeGrub"', source, name)
-            self.assertIn('grub = "GeodeGrub"', source, name)
+            self.assertIn('require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CreatureKinds"))', source, name)
+            self.assertIn("CreatureKinds", source, name)
             self.assertNotIn('beetle = "RockBeetle"', source, name)
             self.assertNotIn('rockbeetle = "RockBeetle"', source, name)
-        self.assertIn("RockBeetle is", self.idle, "the old BETA model name is documented once")
 
     def run_life(self) -> None:
         binary = life_base.luau_binary()

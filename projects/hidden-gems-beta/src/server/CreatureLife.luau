@@ -12,6 +12,7 @@
 
 local RunService = game:GetService("RunService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 -- Pass 147: where a body may step. Pure numbers, so the choice of a slide is tested headless.
 local SeamWalk = require(script.Parent:WaitForChild("SeamWalk"))
@@ -50,16 +51,10 @@ local KINDS = {
 	Mundane_Lion = { speed = 6, range = 16, lift = 0.0 },
 }
 
--- Every name a place may use for a kind. Lower case, spaces and underscores dropped, so 'Moth', 'moth' and
--- 'GlowMoth' all land on the lantern moth.
-local ALIASES = {
-	moth = "LanternMoth", lanternmoth = "LanternMoth", glowmoth = "LanternMoth",
-	crab = "CaveCrab", cavecrab = "CaveCrab", crystalcrab = "CaveCrab",
-	skitter = "SandSkitter", sandskitter = "SandSkitter",
-	grub = "GeodeGrub", geodegrub = "GeodeGrub", beetle = "GeodeGrub", rockbeetle = "GeodeGrub",
-	bat = "CaveBat", cavebat = "CaveBat",
-	mundanelion = "Mundane_Lion",
-}
+-- Pass 8 round 6: every name a place may use for a kind lives in Shared/CreatureKinds, so the
+-- server and client modules cannot drift. Lower case, spaces and underscores are dropped.
+local CreatureKinds = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CreatureKinds"))
+local ALIASES = CreatureKinds.ALIASES
 
 local function slug(text): string
 	return string.gsub(string.lower(tostring(text)), "[%s_%-]", "")

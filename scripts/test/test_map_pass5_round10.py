@@ -98,7 +98,18 @@ workspace = {
   CurrentCamera = CAM,
 }
 local RunService = { Heartbeat = signal() }
-game = { GetService = function(_, name) if name == "RunService" then return RunService end return {} end }
+local CreatureKindsMock = { ALIASES = {
+  bat = "CaveBat", cavebat = "CaveBat",
+  moth = "LanternMoth", glowmoth = "LanternMoth", lanternmoth = "LanternMoth",
+  beetle = "GeodeGrub", rockbeetle = "GeodeGrub", grub = "GeodeGrub", geodegrub = "GeodeGrub",
+  crab = "CaveCrab", cavecrab = "CaveCrab", crystalcrab = "CaveCrab",
+  skitter = "SandSkitter", sandskitter = "SandSkitter",
+  mundanelion = "Mundane_Lion",
+} }
+local SharedMock = { WaitForChild = function(_, name) if name == "CreatureKinds" then return CreatureKindsMock end error("no shared " .. tostring(name)) end }
+local RSMock = { WaitForChild = function(_, name) if name == "Shared" then return SharedMock end error("no rs " .. tostring(name)) end }
+require = function(mod) return mod end
+game = { GetService = function(_, name) if name == "RunService" then return RunService end if name == "ReplicatedStorage" then return RSMock end return {} end }
 local DEFERRED = {}
 task = {
   spawn = function(fn) table.insert(DEFERRED, fn) end,
@@ -164,7 +175,7 @@ class MapPass5Round10(unittest.TestCase):
 
     def test_creature_idle_matches_suffix_and_kind(self) -> None:
         for phrase in (
-            "local KIND_ALIASES = {",
+            "local KIND_ALIASES = CreatureKinds.ALIASES",
             "local function creatureKind(model): string?",
             'model:GetAttribute("Kind")',
             'string.sub(name, -#alias) == alias',

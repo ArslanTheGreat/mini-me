@@ -99,6 +99,8 @@ function Cinema.play(opts: any): boolean
 		finished = true
 		playing = false
 		why = reason or why
+		-- Pass 8 round 5: follow a camera swap that landed between the last frame and finish.
+		bindLiveCamera()
 		for _, link in ipairs(links) do
 			pcall(function()
 				link:Disconnect()

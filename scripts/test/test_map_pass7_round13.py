@@ -65,7 +65,7 @@ class MapPass7Round13(unittest.TestCase):
     def test_bulk_getstate_failure_has_a_result_fallback(self) -> None:
         pull10 = self.raw[self.raw.index("pull10.Activated:Connect"):self.raw.index("summary.Activated:Connect")]
         self.assertIn("local after = result.pityAfter or {}", pull10)
-        self.assertIn("applyState({ dust = result.dust, cost = 450, pityA = after.A or 0, pityS = after.S or 0, collection = state.collection })", pull10)
+        self.assertIn("applyState({ dust = result.dust, cost = 450, pityA = after.A or 0, pityS = after.S or 0, collection = result.collection or state.collection })", pull10)
         self.assertLess(pull10.index("if okState then"), pull10.index("local after = result.pityAfter or {}"))
         self.assertLess(pull10.index("local after = result.pityAfter or {}"), pull10.index("tickDust(before, result.dust)"))
 

@@ -443,6 +443,11 @@ function Guard.start()
 		return
 	end
 	started = true
+	-- Pass 8 round 17: death and fix records belong to one player and are cleared on leave.
+	Players.PlayerRemoving:Connect(function(player)
+		deaths[player] = nil
+		fixes[player] = nil
+	end)
 	Guard.fixSpawns()
 	-- the spawns are fixed once more as each player arrives: a spawn script may have re-enabled one since boot
 	Players.PlayerAdded:Connect(function(player)

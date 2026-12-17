@@ -39,7 +39,7 @@ class Round12Audit(unittest.TestCase):
         motion = read(CLIENT / "WorldMotion.luau")
         self.assertIn("entry.m:PivotTo(entry.base * CFrame.Angles(lean, 0, wave * entry.amp))", motion)
         self.assertIn("DescendantAdded:Connect(consider)", motion)
-        creatures = read(CLIENT / "CreatureIdle.luau")
+        creatures = read(CLIENT / "CreatureIdle.luau") + read(ROOT / "projects" / "hidden-gems-beta" / "src" / "shared" / "CreatureKinds.luau")
         for name in ("CaveBat", "LanternMoth", "RockBeetle", "Mundane_Lion"):
             self.assertIn(name, creatures)
 

@@ -52,7 +52,8 @@ class MapPass2Round15(unittest.TestCase):
             pending = min(cap_hours * 3600, ago) / 60 * rate if ago > 60 else 0.0
             self.assertEqual(expected, pending)
         self.assertIn("local ago = math.min(Claim.OFFLINE_CAP, math.max(0, os.time() - (lastSeen[player.UserId] or os.time())))", self.added)
-        self.assertIn("plot.pending = math.min(Claim.OFFLINE_CAP, ago) / 60 * plot.rate", self.added)
+        self.assertIn("local cap = plot.rate * (Claim.OFFLINE_CAP / 60)", self.added)
+        self.assertIn("plot.pending = math.min((plot.pending or 0) + math.min(Claim.OFFLINE_CAP, ago) / 60 * plot.rate, cap)", self.added)
 
 
 if __name__ == "__main__":

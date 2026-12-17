@@ -171,6 +171,40 @@ guideLines.Parent = guidePanel
 -- Pass 144: the one close button, 100 x 26 in the top right corner, from Shared/CloseButton
 local guideClose = CloseButton.make(guidePanel)
 
+-- Pass 8 round 10: fit the three panels inside a 320 px phone and rebind on camera swap.
+local function layout()
+	local camera = workspace.CurrentCamera
+	local viewport = camera and camera.ViewportSize or Vector2.new(320, 568)
+	local width = math.min(566, math.max(280, viewport.X - 24))
+	local guideHeight = math.min(250, math.max(150, viewport.Y - 360 - 12))
+	panel.Size = UDim2.fromOffset(width, 96)
+	field.Size = UDim2.fromOffset(width, 118)
+	guidePanel.Size = UDim2.fromOffset(width, guideHeight)
+	guideLines.Size = UDim2.new(1, -32, 0, math.min(160, math.max(80, guideHeight - 50)))
+end
+
+local boundCamera = nil
+local cameraConnection = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if camera == boundCamera and cameraConnection then
+		return
+	end
+	if cameraConnection then
+		cameraConnection:Disconnect()
+		cameraConnection = nil
+	end
+	boundCamera = camera
+	if camera and camera.GetPropertyChangedSignal then
+		cameraConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
+	end
+	layout()
+end
+if workspace.GetPropertyChangedSignal then
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+end
+bindCamera()
+
 local GUIDE_LINES = {
 	"1. Swing at a seam three times to break it.",
 	"2. A revealed core: E cuts it for Shards, Q takes it whole.",
@@ -309,7 +343,8 @@ local function setBeam(name: string)
 		return
 	end
 	for part, home in pairs(beamHome) do
-		if home ~= "name" and part.Parent then
+		-- Pass 8 round 18: the sentinel key is part == "name", not the value of the name key.
+		if part ~= "name" and part.Parent then
 			part.Transparency = home.transparency
 			part.Size = home.size
 		end

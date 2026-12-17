@@ -82,7 +82,8 @@ _ = labelLike
 -- the carry line: a heavy core in hand
 local carry = Instance.new("Frame")
 carry.Name = "CarryLine"
-carry.Position = UDim2.fromOffset(12, 350)
+-- Pass 8 round 19: the carry line sits below the field guide button (y 320 to 352).
+carry.Position = UDim2.fromOffset(12, 384)
 carry.Size = UDim2.fromOffset(clampedWidth(430), 38)
 carry.BackgroundColor3 = GOLD
 carry.BackgroundTransparency = 0.05

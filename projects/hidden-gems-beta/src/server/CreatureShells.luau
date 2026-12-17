@@ -5,6 +5,7 @@
 
 local Shells = {}
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 -- PASS 229: A NAME MATCH MUST NEVER REACH A PLAYER. `start()` walks every descendant of Workspace for a model
 -- called CaveBat, GlowMoth, RockBeetle or Mundane_Lion, and `Mundane_Lion` is also the test player's username, so
@@ -42,15 +43,9 @@ end
 -- Pass 5 round 11: the same kind lookup as CreatureLife. A Kind attribute or a prefixed W02/W03
 -- name (HG_Creature_W03_02_crab) gets a NeckPivot and HeadTurn, not only the four exact BETA names.
 local WANTED = { CaveBat = true, GlowMoth = true, LanternMoth = true, RockBeetle = true, CaveCrab = true, SandSkitter = true, GeodeGrub = true, Mundane_Lion = true }
-local KIND_ALIASES = {
-	bat = "CaveBat", cavebat = "CaveBat",
-	-- Pass 7 round 10: one kind name for the moth in all three modules, matching CreatureLife.
-	moth = "LanternMoth", glowmoth = "LanternMoth", lanternmoth = "LanternMoth",
-	beetle = "GeodeGrub", rockbeetle = "GeodeGrub", grub = "GeodeGrub", geodegrub = "GeodeGrub",
-	crab = "CaveCrab", cavecrab = "CaveCrab", crystalcrab = "CaveCrab",
-	skitter = "SandSkitter", sandskitter = "SandSkitter",
-	mundanelion = "Mundane_Lion",
-}
+-- Pass 8 round 6: the alias table is shared with CreatureLife and CreatureIdle.
+local CreatureKinds = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CreatureKinds"))
+local KIND_ALIASES = CreatureKinds.ALIASES
 local function slug(text): string
 	return string.gsub(string.lower(tostring(text)), "[%s_%-]", "")
 end

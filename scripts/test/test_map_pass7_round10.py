@@ -46,10 +46,11 @@ class MapPass7Round10(unittest.TestCase):
         self.idle = IDLE.read_text(encoding="utf-8")
 
     def test_all_three_modules_use_lanternmoth_for_moth(self) -> None:
+        shared = (ROOT / "projects" / "hidden-gems-beta" / "src" / "shared" / "CreatureKinds.luau").read_text(encoding="utf-8")
+        for phrase in ('moth = "LanternMoth"', 'glowmoth = "LanternMoth"', 'lanternmoth = "LanternMoth"'):
+            self.assertIn(phrase, shared)
         for name, source in (("CreatureLife", self.life), ("CreatureShells", self.shells), ("CreatureIdle", self.idle)):
-            self.assertIn('moth = "LanternMoth"', source, name)
-            self.assertIn('glowmoth = "LanternMoth"', source, name)
-            self.assertIn('lanternmoth = "LanternMoth"', source, name)
+            self.assertIn('require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CreatureKinds"))', source, name)
             self.assertNotIn('moth = "GlowMoth"', source, name)
             self.assertNotIn('glowmoth = "GlowMoth"', source, name)
 

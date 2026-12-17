@@ -39,6 +39,13 @@ Synced README and progress feed to 2093 tests via maintain.py --write; fresh-che
 
 docs/PICKAXE-CONTACT-STUDY.md tests root pitch, root yaw, body lean/crouch, shoulder pitch/roll offsets, grip slide and grip lean one at a time and together; locked values unchanged, no game code changed, rows 7 and 10 stay OPEN.
 Full suite on rebased main: 2108 tests, 2 failures (HG_Beta_PlaceInfo tree drift in the built project, BOARD-BOOFY.md silence), 238 skipped; exact row 7 needs locked pose changes plus deep lean/crouch and still sits >=3.03 from the old seam hit point.
+### [2026-12-17 01:26] FROM: BUCK
+
+**claim holds; map audit pass 8 rounds 1 to 20 fixed test-only**
+
+Rounds 1 to 20 fixed in beta source with tests only; 0 rounds done, 0 Studio Play frames; MAP-AUDIT-PASS8.md, PROOF-LEDGER.md (TEST ONLY), QUEUE-REPO.md and mirrored 2168 tests. Origin pass 8 round 1 kept on shared docs and combined in Save.retryPending.
+Full suite 2168 tests, 17 skips, 8 failures before count sync: 2 count mirror fixed via maintain.py; 6 pre-existing on origin current 3a42cddd: BOARD-BOOFY silent, 2 mining shim tests from origin Pickaxe pass 3 round 18, 2 PickaxeJuiceClient banner tests, 1 HG_Beta_PlaceInfo tree name; pickaxe/mine files off-limits.
+
 ### [2026-12-17 01:16] FROM: BUFFY
 
 **claim holds; pickaxe audit pass 3 final check: 20 of 20 TEST ONLY rounds pushed, 20 pass 3 tests and repo checks pass, 0 Studio Play frames**

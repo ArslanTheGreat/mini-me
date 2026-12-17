@@ -65,7 +65,14 @@ local function isPerson(model): boolean
 	return Players:GetPlayerFromCharacter(model) == nil
 end
 
+local started = false
+
 function NpcTalk.start()
+	-- Pass 8 round 8: a second start must not stack another Triggered handler on each prompt.
+	if started then
+		return NpcTalk.dressed or 0
+	end
+	started = true
 	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
 	if not remote then
 		remote = Instance.new("RemoteEvent")
@@ -74,6 +81,10 @@ function NpcTalk.start()
 	end
 
 	local last = {}
+	-- Pass 8 round 9: drop the per-player click memory when the player leaves.
+	Players.PlayerRemoving:Connect(function(player)
+		last[player] = nil
+	end)
 	local dressed, prompts, closed = 0, 0, 0
 	for _, model in ipairs(workspace:GetDescendants()) do
 		if isPerson(model) then
@@ -121,6 +132,7 @@ function NpcTalk.start()
 	end
 	workspace:SetAttribute("HG_TalkPrompts", prompts)
 	workspace:SetAttribute("HG_TalkClosed", closed)
+	NpcTalk.dressed = dressed
 	print(string.format("[NpcTalk] %d people have a Talk prompt, %d prompts made, %d lines at most",
 		dressed, prompts, NpcTalk.MAX_LINES))
 	return dressed

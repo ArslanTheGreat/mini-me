@@ -122,7 +122,8 @@ end
 
 local function wirePops()
 	-- Pass 90: SWING, CARDS and QUALITY are gone from the game view, so they leave this list too
-	local names = { "BAG", "GEMS", "PARTY", "MAP", "SHOP", "SET" }
+	-- Pass 8 round 12: the MAP button is RIDE now, so the pop wiring follows the label.
+	local names = { "BAG", "GEMS", "PARTY", "RIDE", "SHOP", "SET" }
 	for _, g in ipairs(gui:GetChildren()) do
 		if g:IsA("ScreenGui") then
 			for _, d in ipairs(g:GetDescendants()) do

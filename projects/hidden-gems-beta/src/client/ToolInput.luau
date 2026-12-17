@@ -69,8 +69,15 @@ local function ready(id: string, tool: Tool): boolean
 	return true
 end
 
+-- Pass 8 round 2: useTool refreshes the tool view first, so a camera swap without the CurrentCamera
+-- signal catches up on the next tap instead of waiting for a spyglass toggle.
+local syncHook: (() -> ())? = nil
+
 -- one place that decides what a use means on this client, so the binding and Tool.Activated cannot drift
 local function useTool(source: string)
+	if syncHook then
+		syncHook()
+	end
 	local tool = equippedTool()
 	if not tool then
 		return
@@ -243,6 +250,7 @@ local function sync()
 	showSpyglass(id == "spyglass" and player:GetAttribute("SpyglassOn") == true)
 	showShield(id == "shield" and player:GetAttribute("Blocking") == true)
 end
+syncHook = sync
 
 -- ---------------------------------------------------------------- event wiring
 local watched: { [Tool]: boolean } = {}

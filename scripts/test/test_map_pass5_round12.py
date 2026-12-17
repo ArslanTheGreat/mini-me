@@ -115,9 +115,20 @@ local SeamWalk = {
   pullOut = function(x, z) return x, z, 99 end,
 }
 script = { Parent = { WaitForChild = function(_, name) if name == "SeamWalk" then return SeamWalk end error("no " .. tostring(name)) end } }
+local CreatureKindsMock = { ALIASES = {
+  bat = "CaveBat", cavebat = "CaveBat",
+  moth = "LanternMoth", glowmoth = "LanternMoth", lanternmoth = "LanternMoth",
+  beetle = "GeodeGrub", rockbeetle = "GeodeGrub", grub = "GeodeGrub", geodegrub = "GeodeGrub",
+  crab = "CaveCrab", cavecrab = "CaveCrab", crystalcrab = "CaveCrab",
+  skitter = "SandSkitter", sandskitter = "SandSkitter",
+  mundanelion = "Mundane_Lion",
+} }
+local SharedMock = { WaitForChild = function(_, name) if name == "CreatureKinds" then return CreatureKindsMock end error("no shared " .. tostring(name)) end }
+local RSMock = { WaitForChild = function(_, name) if name == "Shared" then return SharedMock end error("no rs " .. tostring(name)) end }
 game = { GetService = function(_, name)
   if name == "Players" then return Players end
   if name == "RunService" then return RunService end
+  if name == "ReplicatedStorage" then return RSMock end
   return {}
 end }
 require = function(mod) return mod end

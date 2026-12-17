@@ -4,21 +4,15 @@
 -- Client only, one slow tick, so nothing replicates.
 
 local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local TICK = 0.12
 
 -- Pass 5 round 10: find a creature by its Kind attribute or by a suffix of its name, so prefixed
 -- W02/W03 models (HG_Creature_W02_02_moth) and Kind models (Kind = "crab") idle like BETA's four.
-local KIND_ALIASES = {
-	bat = "CaveBat", cavebat = "CaveBat",
-	-- Pass 7 round 10: the moth uses LanternMoth, the same kind name as CreatureLife and CreatureShells.
-	moth = "LanternMoth", glowmoth = "LanternMoth", lanternmoth = "LanternMoth",
-	-- Pass 6 round 5: beetle and grub use the same GeodeGrub kind as CreatureLife. RockBeetle is
-	-- the BETA model name for this creature, not a second kind.
-	beetle = "GeodeGrub", rockbeetle = "GeodeGrub", grub = "GeodeGrub", geodegrub = "GeodeGrub",
-	crab = "CaveCrab", cavecrab = "CaveCrab", crystalcrab = "CaveCrab",
-	skitter = "SandSkitter", sandskitter = "SandSkitter",
-}
+-- Pass 8 round 6: the alias table is shared with CreatureLife and CreatureShells.
+local CreatureKinds = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CreatureKinds"))
+local KIND_ALIASES = CreatureKinds.ALIASES
 local function slug(text): string
 	return string.gsub(string.lower(tostring(text)), "[%s_%-]", "")
 end
