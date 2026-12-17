@@ -22,6 +22,27 @@ Added the map dustChip.Parent = gui line to BETA DeepWellClient.
 
 Ported map prevPos tracking: measure one-frame jump, treat jump > 45 as teleport to forget old ground, and clear prevPos on forget, respawn, and leave.
 
+### [2026-12-17 15:27] FROM: BUCK
+
+**claim holds; card pass 9 round 03: card rank badge lower foot (TEST ONLY)**
+
+Clean 3-line Badge foot present between Badge top and the SS size check.
+test_card_pass9_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:26] FROM: BUCK
+
+**claim holds; card pass 9 round 02: card face frame base edge hairline (TEST ONLY)**
+
+Clean 3-line Frame base edge present between Frame base and Frame side.
+test_card_pass9_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:26] FROM: BUCK
+
+**claim holds; card pass 9 round 01: billboard back shadow stone edge (TEST ONLY)**
+
+Clean 7-line Back shadow edge stroke present after corner and before Back drop.
+test_card_pass9_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:25] FROM: BUCK
 
 **claim holds; world pass 5 round 16: FallSave watch connection cleanup (TEST ONLY)**
