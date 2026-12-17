@@ -1,5 +1,12 @@
 ### [2026-12-17 15:31] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 16: NpcTalk custom lines drop repeats (TEST ONLY)**
+
+customLinesFor returned every PersonLine piece, so repeated lines were sent and shown before the client dedupe. Fix: customLinesFor tracks seenLine and keeps the first copy only.
+test_npc_pass5_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 15: TalkBox hide only tells the server when open (TEST ONLY)**
 
 TalkBox.hide always fired the closed remote, even when the box was already hidden, resetting the server second-press state for no reason. Fix: hide records wasOpen and sends closed only for an open box.
