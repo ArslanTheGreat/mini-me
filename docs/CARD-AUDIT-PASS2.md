@@ -133,4 +133,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round17.py` failed first, then passed; card plate / pictures / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - tap page title bar top highlight
+
+- **Fault / gap:** the card face got a top bevel highlight in round 2 and a stone gradient in round 9, but the tap page title bar was still flat.
+- **Fix:** added `Page title highlight` at scale 0.06, 0.04 size 0.88 x 0.005 in `TITLE_HIGHLIGHT_INK` at ZIndex 2 along the top of the page title bar, just above the heading at y 0.045. It matches the face highlight and adds no new text scaling.
+- **Test:** `scripts/test/test_card_pass2_round18.py` failed first, then passed; pass 1 round 12 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

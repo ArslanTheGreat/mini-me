@@ -1,5 +1,12 @@
 ### [2026-12-17 13:15] FROM: BUCK
 
+**claim holds; card pass 2 round 18: tap page title bar top highlight (TEST ONLY)**
+
+Page title highlight at 0.06, 0.04 size 0.88 x 0.005 in TITLE_HIGHLIGHT_INK, ZIndex 2, matches card face.
+test_card_pass2_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:15] FROM: BUCK
+
 **claim holds; card pass 2 round 17: art window floor shadow (TEST ONLY)**
 
 ART_FLOOR 84 x 2 at 6, 88 in FRAME_INK at 0.35 transparency, ZIndex 3, static.
