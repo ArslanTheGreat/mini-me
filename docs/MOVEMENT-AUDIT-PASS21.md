@@ -124,3 +124,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 17 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** walk and sprint with a probe passing huge finite speed or dt; HG_StridePhase and MoveClip phase stay at the previous finite value with no NaN or infinite phase.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 18 - Landing landed fall speed fallback (fix)
+**Roasted:** Landing.start's Landed handler used local v = state.fallSpeed or math.abs(root.AssemblyLinearVelocity.Y). In Luau zero is truthy, and an invalid saved value was not cleaned, so a landing frame where the Heartbeat accumulator had not yet run or held NaN passed 0 or NaN to Landing.landed instead of the downward root velocity.
+**Fixed:** The Landed handler now sanitizes root velocity Y, uses state.fallSpeed only when it is a finite positive number, otherwise falls back to math.abs(vy), resets state.fallSpeed to 0 and passes the cleaned fall speed to Landing.landed.
+**Verified:** TEST ONLY. Round 18 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** fall and land, including a frame where state.fallSpeed is still 0; Landing.landed gets the real downward speed, damage and crater tiers match the fall, and HG_Damage is finite.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

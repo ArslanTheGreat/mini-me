@@ -434,3 +434,24 @@ class MovementPass21Test(unittest.TestCase):
         self.assertAlmostEqual(0.7, phase_step(0.25, 0.1, 18.0, 4.0))
         self.same_map_copy("shared/MoveClip.luau")
         self.baseline_ok()
+
+    def test_round18_landing_landed_fallspeed_zero_fallback(self) -> None:
+        l = code(SRC / "shared" / "Landing.luau")
+        at = l.index("state.stateConnection = humanoid.StateChanged:Connect")
+        block = l[at:l.index("state.diedConnection", at)]
+        self.assertIn("local vy = tonumber(root.AssemblyLinearVelocity.Y) or 0; if vy ~= vy or math.abs(vy) == math.huge then vy = 0 end", block)
+        self.assertIn("local fall = tonumber(state.fallSpeed) or 0; if fall ~= fall or math.abs(fall) == math.huge or fall <= 0 then fall = math.abs(vy) end", block)
+        self.assertIn("Landing.landed(player, char, fall)", block)
+        self.assertNotIn("local v = state.fallSpeed or math.abs(root.AssemblyLinearVelocity.Y)", block)
+        def fall_value(saved, vy):
+            if not isinstance(vy, (int, float)) or vy != vy or abs(vy) == math.inf:
+                vy = 0
+            if not isinstance(saved, (int, float)) or saved != saved or abs(saved) == math.inf or saved <= 0:
+                saved = abs(vy)
+            return saved
+        self.assertEqual(45.0, fall_value(0, -45.0))
+        self.assertEqual(30.0, fall_value(30.0, -45.0))
+        self.assertEqual(12.0, fall_value(math.inf, -12.0))
+        self.assertEqual(0.0, fall_value(float("nan"), float("nan")))
+        self.same_map_copy("shared/Landing.luau")
+        self.baseline_ok()
