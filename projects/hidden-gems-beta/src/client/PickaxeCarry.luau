@@ -90,7 +90,10 @@ end
 
 function PickaxeCarry.carryHandleCFrame(): CFrame
 	local ok, offset = finiteVector3(PickaxeCarry.CARRY_OFFSET)
-	local safeOffset = if ok and offset then offset else Vector3.new(0.35, 0.75, 0.65)
+	-- Pass 13 round 7: a huge finite offset must not float the pickaxe far from the shoulder.
+	local offsetMag = if offset then offset.Magnitude else 0
+	local offsetValid = ok and offset and isFiniteNumber(offsetMag) and offsetMag <= 3
+	local safeOffset = if offsetValid then offset else Vector3.new(0.35, 0.75, 0.65)
 	return CFrame.new(safeOffset) * carryBasis()
 end
 

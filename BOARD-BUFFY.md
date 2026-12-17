@@ -1,5 +1,12 @@
 ### [2026-12-17 02:00] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 07: PickaxeCarry caps the sling offset magnitude (TEST ONLY)**
+
+carryHandleCFrame accepted any finite CARRY_OFFSET, so a huge finite offset floated the pickaxe far from the shoulder and camera.
+carryHandleCFrame now accepts the offset only when its magnitude is finite and at most 3 studs, otherwise it uses the designed sling offset. Focused pass 13 round 07 test passes; all 450 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 06: PickaxeCarry.carryBasis rejects a head vector whose magnitude overflows (TEST ONLY)**
 
 carryBasis only checked rawHead.Magnitude > 0.0001 before Unit, so a finite vector with huge components could overflow its magnitude to infinity and make a zero or NaN carry basis.
