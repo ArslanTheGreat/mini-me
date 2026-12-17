@@ -96,3 +96,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk, turn, slide or vault while a probe calls MoveClip.pose or MoveClip.upgradePose with dir = bad: the pose returns its default row CFrame tables with no error; normal table direction values are unchanged.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 13 - MoveStride.capture checks hip C1 and RootJoint C0 and C1 finite (fix)
+**Roasted:** MoveStride.capture checked only the left and right hip C0 frames; legAnchor reads the hip C1 and restRel reads RootJoint C0 and C1, so a NaN or infinite C1 or RootJoint frame passed capture and poisoned the foot anchors and root stride plane.
+**Fixed:** capture now refuses when either hip C1 is non-finite beside the C0 check, and refuses when RootJoint exists with a non-finite C0 or C1. Stale capture pin in test_movement_pass20/round11 updated for the wider guard.
+**Verified:** TEST ONLY. Round 13 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk while a probe sets Left Hip.C1 or RootJoint.C0 to NaN: MoveStride refuses capture, restores the stock feet and logs no stride write; with normal finite frames the stride writer still plants the feet as before.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

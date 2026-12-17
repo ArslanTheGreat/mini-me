@@ -289,8 +289,8 @@ class MovementPass20Test(unittest.TestCase):
         self.assertEqual(1, s.count("local function finiteCFrame(cf)"))
         self.assertLess(s.index("local function finiteCFrame(cf)"), s.index("local function capture(character)"))
         cap = s[s.index("local function capture(character)"):s.index("local function publish(")]
-        self.assertIn("if not (finiteCFrame(joints.left.C0) and finiteCFrame(joints.right.C0)) then", cap)
-        self.assertLess(cap.index("if not (finiteCFrame(joints.left.C0) and finiteCFrame(joints.right.C0)) then"), cap.index("local anchors ="))
+        self.assertIn("if not (finiteCFrame(joints.left.C0) and finiteCFrame(joints.right.C0) and finiteCFrame(joints.left.C1) and finiteCFrame(joints.right.C1)) then", cap)
+        self.assertLess(cap.index("if not (finiteCFrame(joints.left.C0)"), cap.index("local anchors ="))
         self.same_map_copy(STRIDE, MAP_STRIDE)
         self.baseline_ok()
 

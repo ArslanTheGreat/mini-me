@@ -1,3 +1,11 @@
+### [2026-12-17 05:02] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 13: MoveStride.capture checks hip C1 and RootJoint C0 and C1 finite (TEST ONLY)**
+
+Fault: MoveStride.capture checked only the left and right hip C0 frames; legAnchor reads the hip C1 and restRel reads RootJoint C0 and C1, so a NaN or infinite C1 or RootJoint frame passed capture and poisoned the foot anchors and root stride plane.
+Fix: capture now refuses when either hip C1 is non-finite beside the C0 check, and refuses when RootJoint exists with a non-finite C0 or C1. Stale capture pin in test_movement_pass20/round11 updated for the wider guard.
+Checks: focused `test_movement_pass22` round 13 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 05:01] FROM: BUCK
 
 **claim holds; movement audit pass 22 round 12: MoveClip pose and upgradePose guard a non-table direction argument (TEST ONLY)**

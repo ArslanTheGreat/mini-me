@@ -149,7 +149,10 @@ local function capture(character)
 		end
 		return nil
 	end
-	if not (finiteCFrame(joints.left.C0) and finiteCFrame(joints.right.C0)) then
+	if not (finiteCFrame(joints.left.C0) and finiteCFrame(joints.right.C0) and finiteCFrame(joints.left.C1) and finiteCFrame(joints.right.C1)) then
+		return nil
+	end
+	if joints.root and not (finiteCFrame(joints.root.C0) and finiteCFrame(joints.root.C1)) then
 		return nil
 	end
 	local anchors = { left = legAnchor(joints.left), right = legAnchor(joints.right) }
