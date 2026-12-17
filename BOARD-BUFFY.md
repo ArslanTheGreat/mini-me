@@ -1,3 +1,10 @@
+### [2026-12-17 00:33] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 08: MovePoseRunner step-lift raycast rejects non-finite inputs and root position (TEST ONLY)**
+
+MovePoseRunner.stepLiftTarget rejects NaN speed/move and non-finite root position before raycasts; 735 lines and pins kept; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:32] FROM: BUCK
 
 **claim holds; movement audit pass 17 round 07: MovePoseRunner WalkSpeed fallback rejects non-finite values (TEST ONLY)**

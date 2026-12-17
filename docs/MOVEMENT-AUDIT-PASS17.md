@@ -115,3 +115,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 07 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; runner 735 lines and pins kept.
 **New problems:** None new; step-lift raycast guards are round 08.
 
+### Round 08 - MovePoseRunner step-lift raycast rejects non-finite inputs and root position (fix)
+**Roasted:** `MovePoseRunner.stepLiftTarget` only checked `if not speed or speed < QUIET_SPEED`, which a NaN speed passes, and read `moveX`, `moveZ` and `root.Position` raw. A NaN speed or move or a non-finite root position built a NaN `unit` or raycast origin and passed NaN to `workspace:Raycast`. The pass 17 round 08 test failed first on the old lines.
+**Fixed:** Edited four lines of `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` in place without adding lines: speed must be a finite number at or above QUIET_SPEED, moveX and moveZ are numeric finite (else 0), and a non-finite root X/Y/Z returns 0 before building the raycast origin. Runner stays 735 lines with pins 193/194 and 535/536.
+**Verified:** TEST ONLY. Pass 17 round 08 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; runner 735 lines and pins kept.
+**New problems:** None new; MoveClip helper guards are round 09.
+

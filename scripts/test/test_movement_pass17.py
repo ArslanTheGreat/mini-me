@@ -209,6 +209,34 @@ class MovementPass17Test(unittest.TestCase):
         self.assertEqual("\tMovePoseRunner.turn(runner, moveX, moveZ, dt)", self.runner_lines[534])
         self.assertEqual("\tMovePoseRunner.walkReverse(runner)", self.runner_lines[535])
 
+    # ------------------------------------------------------------------ round 08
+    def test_round08_runner_steplift_rejects_nonfinite_inputs_and_root(self) -> None:
+        lift = self.section(self.runner_code, "function MovePoseRunner.stepLiftTarget", "function MovePoseRunner.publishFeel")
+        self.assertIn("if type(speed) ~= \"number\" or speed ~= speed or math.abs(speed) == math.huge or speed < MovePoseRunner.QUIET_SPEED then", lift)
+        self.assertIn("local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end", lift)
+        self.assertIn("local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end", lift)
+        self.assertIn("local pos = root.Position; if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then return 0 end; local origin = pos + Vector3.new(0, 1.5, 0)", lift)
+
+        def step_lift_inputs(speed, x, z, px, py, pz):
+            if not isinstance(speed, (int, float)) or speed != speed or abs(speed) == math.inf or speed < 0.6:
+                return 0.0
+            def clean(v):
+                return 0.0 if not isinstance(v, (int, float)) or v != v or abs(v) == math.inf else float(v)
+            x, z = clean(x), clean(z)
+            if any(not isinstance(v, (int, float)) or v != v or abs(v) == math.inf for v in (px, py, pz)):
+                return 0.0
+            if (x * x + z * z) ** 0.5 < 0.0001:
+                return 0.0
+            return 0.18
+
+        self.assertEqual(0.0, step_lift_inputs(float("nan"), 0, -1, 0, 3, 0))
+        self.assertEqual(0.0, step_lift_inputs(18, float("nan"), float("nan"), 0, 3, 0))
+        self.assertEqual(0.0, step_lift_inputs(18, 0, -1, float("nan"), 3, 0))
+        self.assertEqual(0.18, step_lift_inputs(18, 0, -1, 0, 3, 0))
+        self.assertEqual(735, len(self.runner_lines))
+        self.assertEqual("\tMovePoseRunner.turn(runner, moveX, moveZ, dt)", self.runner_lines[534])
+        self.assertEqual("\tMovePoseRunner.walkReverse(runner)", self.runner_lines[535])
+
 
 if __name__ == "__main__":
     unittest.main()

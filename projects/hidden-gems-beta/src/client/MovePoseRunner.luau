@@ -588,11 +588,11 @@ function MovePoseRunner.stepLiftTarget(runner, moveX, moveZ, speed)
 	if not character or not root then
 		return 0
 	end
-	if not speed or speed < MovePoseRunner.QUIET_SPEED then
+	if type(speed) ~= "number" or speed ~= speed or math.abs(speed) == math.huge or speed < MovePoseRunner.QUIET_SPEED then
 		return 0
 	end
-	local x = moveX or 0
-	local z = moveZ or 0
+	local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
 	local len = math.sqrt(x * x + z * z)
 	if len < 0.0001 then
 		return 0
@@ -603,7 +603,7 @@ function MovePoseRunner.stepLiftTarget(runner, moveX, moveZ, speed)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { character }
-	local origin = root.Position + Vector3.new(0, 1.5, 0)
+	local pos = root.Position; if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then return 0 end; local origin = pos + Vector3.new(0, 1.5, 0)
 	local rootHit = workspace:Raycast(origin, Vector3.new(0, -10, 0), params)
 	local aheadHit = workspace:Raycast(origin + unit * reach, Vector3.new(0, -10, 0), params)
 	if not rootHit or not aheadHit then
@@ -632,8 +632,8 @@ function MovePoseRunner.publishFeel(runner, moveX, moveZ)
 	character:SetAttribute("HG_PoseLift", MovePose.roundProof(state.outLift or 0, 100))
 	local side = 0
 	local camera = workspace.CurrentCamera
-	local x = moveX or 0
-	local z = moveZ or 0
+	local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
 	local len = math.sqrt(x * x + z * z)
 	if len > 0.0001 then
 		local flat
