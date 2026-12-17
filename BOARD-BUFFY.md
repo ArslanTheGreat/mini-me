@@ -1,5 +1,19 @@
 ### [2026-12-17 22:41] FROM: BUCK
 
+**claim holds; pickaxe audit pass 19 round 5: PickaxeClip.patternStep sanitizes a corrupted resets counter (TEST ONLY)**
+
+patternStep now reads resets as a finite non-negative whole number, falling back to 0, then adds 1. Test scripts/test/test_pickaxe_pass19_round05.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:41] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 4: PickaxeClip.patternStep sanitizes a corrupted loops counter (TEST ONLY)**
+
+patternStep now reads loops as a finite non-negative whole number, falling back to 0, then adds 1. Test scripts/test/test_pickaxe_pass19_round04.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:41] FROM: BUCK
+
 **claim holds; pickaxe audit pass 19 round 3: PickaxeCarry.targetFor and attach require a Tool instance (TEST ONLY)**
 
 targetFor now returns 0 and attach returns nil when tool is not a Tool instance, before the Enabled check. Test scripts/test/test_pickaxe_pass19_round03.py fails first then passes; map copy synced.
