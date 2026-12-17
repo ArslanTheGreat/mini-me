@@ -78,6 +78,19 @@ local function makeCard(slot, girl)
 	gui.MaxDistance = 120
 	gui.Adornee = part
 	gui.Parent = part
+	local back = Instance.new("Frame")
+	back.Name = "Card back"
+	back.AnchorPoint = Vector2.new(0.5, 0.5)
+	back.Position = UDim2.fromScale(0.5, 0.5)
+	back.Size = UDim2.fromScale(1.04, 1.03)
+	back.BackgroundColor3 = Color3.fromRGB(18, 16, 14)
+	back.BackgroundTransparency = 0.35
+	back.BorderSizePixel = 0
+	back.ZIndex = 0
+	back.Parent = gui
+	local backCorner = Instance.new("UICorner")
+	backCorner.CornerRadius = UDim.new(0.08, 0)
+	backCorner.Parent = back
 	local holder = Instance.new("Frame")
 	holder.Name = "Card holder"
 	holder.Size = UDim2.fromScale(1, 1)
@@ -117,6 +130,8 @@ local function refreshCardArt()
 		local holder = c.gui:FindFirstChild("Card holder")
 		if girl and holder then
 			local sig = tostring(girl.met) .. "|" .. tostring(girl.bond or 0)
+				.. "|" .. tostring(girl.name or "") .. "|" .. tostring(girl.rarity or "")
+				.. "|" .. tostring(girl.zoneName or "") .. "|" .. tostring(CardArt.artId(girl))
 			if sig ~= c.sig then
 				c.sig = sig
 				holder:ClearAllChildren()
@@ -185,6 +200,8 @@ task.spawn(function()
 			if girl and girl.met then
 				local breathe = 1 + math.sin(t * 1.1 + i) * 0.012
 				c.gui.Size = UDim2.fromScale(CARD_W_SCALE * breathe, CARD_H_SCALE * breathe)
+			elseif girl then
+				c.gui.Size = UDim2.fromScale(CARD_W_SCALE, CARD_H_SCALE)
 			end
 		end
 		for i, c in ipairs(cards) do

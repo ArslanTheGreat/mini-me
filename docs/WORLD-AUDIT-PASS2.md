@@ -63,4 +63,25 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round7.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - Photo sight ray guards a target closer than 0.5 studs
+
+- **Fault / gap:** `client/PhotoHelper.luau` `shoot` always cast the sight ray with `toTarget.Unit * (dist - 0.5)`. When the camera was at or within 0.5 studs of the target, `toTarget.Unit` was zero or the ray length was negative, giving a bogus sight result.
+- **Fix:** Guarded the sight ray with `if dist > 0.5 then ... else nil`, and when the target is that close the sight label reads `too close to sight` instead of running the ray. Applied identically to BETA and the map copy; the floorUnder line pinned by movement pass 1 round 17 is unchanged.
+- **Test:** `scripts/test/test_world_pass2_round8.py` failed first (2 tests, 1 failure), then passed (2 tests OK; movement pass 1 round 17 pin still passes).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - Photo floor ray ignores water
+
+- **Fault / gap:** `client/PhotoHelper.luau` `floorUnder` set `RespectCanCollide` but not `IgnoreWater`, so a proof camera placed over water could use the water surface as its floor height and sit below the intended bank.
+- **Fix:** Added `params.IgnoreWater = true` to the `floorUnder` RaycastParams while keeping `RespectCanCollide = true` and the target-Y fallback. Applied identically to BETA and the map copy; the line pinned by movement pass 1 round 17 is unchanged.
+- **Test:** `scripts/test/test_world_pass2_round9.py` failed first (2 tests, 1 failure), then passed (2 tests OK; movement pass 1 round 17 pin still passes).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - Village reveal core count rejects non-finite BETA_Cores
+
+- **Fault / gap:** `client/VillageReveal.luau` `coreCount` returned raw `player:GetAttribute("BETA_Cores") or 0`; a NaN or infinite attribute was printed into the reveal running label, and a negative or fractional count was shown unchanged.
+- **Fix:** Made `coreCount` read the attribute into a local, return 0 for non-number, NaN or infinite values, and floor/clamp valid values with `math.max(0, math.floor(value))`. Applied identically to BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass2_round10.py` failed first (2 tests, 1 failure), then passed (2 tests OK; round 2 and round 3 audit pins still pass).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

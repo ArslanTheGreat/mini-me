@@ -67,6 +67,7 @@ end
 local function floorUnder(x, z, fromY, fallbackY)
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
+	params.IgnoreWater = true
 	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -400, 0), params)
 	return hit and hit.Position.Y or (fallbackY or fromY)
 end
@@ -126,8 +127,8 @@ local function shoot(name, distance, height, angle)
 	local headRoom = head and head.Instance.Name or "clear"
 	local toTarget = tp - camPos
 	local dist = toTarget.Magnitude
-	local ray = workspace:Raycast(camPos, toTarget.Unit * (dist - 0.5), params)
-	local sight = ray and ("blocked by " .. ray.Instance.Name) or "clear sight"
+	local ray = if dist > 0.5 then workspace:Raycast(camPos, toTarget.Unit * (dist - 0.5), params) else nil
+	local sight = ray and ("blocked by " .. ray.Instance.Name) or (dist <= 0.5 and "too close to sight" or "clear sight")
 	_G.HG_CAM = { pos = camPos, look = tp }
 	holdCamera()
 	print(string.format("[Shot] %s | camera (%.1f, %.1f, %.1f), %.1f above floor y %.1f | %.1f studs to target | %s | head room %s",
