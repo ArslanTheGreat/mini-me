@@ -1,5 +1,12 @@
 ### [2026-12-17 16:46] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 16: Guidance setPrompts prunes destroyed prompts (TEST ONLY)**
+
+setPrompts walked a forward list and skipped prompts without a parent, so destroyed quest prompts stayed in the list forever. Fix: walk backward and remove parentless prompts while updating the rest.
+test_npc_pass6_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:46] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 15: TalkBox finds unique lines past the first three (TEST ONLY)**
 
 TalkBox.say scanned only the first MAX_LINES input entries, so {"Hello.", "Hello.", "Hello.", "Second."} showed one line and dropped Second. Fix: scan all input lines, dedupe, and stop when three unique lines are shown.
