@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:18 Central (Thursday) - pickaxe feel pass 4 round 01 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 01 (TEST ONLY): Landing dip; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:11 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4115; 0 Studio Play frames.

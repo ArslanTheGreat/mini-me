@@ -1,0 +1,12 @@
+# Pickaxe feel audit pass 4 (v794 baseline)
+
+Owner: pickaxe lane (Buffy). Baseline: v794 restore on current main (started from pass 3 tip `130d907e`, merged with other lanes before push).
+Pass 3 proof: [PICKAXE-AUDIT-PASS3.md](PICKAXE-AUDIT-PASS3.md); research: [PICKAXE-FEEL-RESEARCH.md](PICKAXE-FEEL-RESEARCH.md).
+Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, no publish. Locked contract kept: R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15; one hit per click, three-swing pattern, bare hand nothing, 30 fps, 20 frames, contact frame 7 (`7/30 s`), trail/aura/flash false, no tool trail/aura/pointlight/attachment.
+
+## Round 01 — Landing dip
+- Fault: Landing added no dip at all: the shoulder carry snapped flat on touchdown, so drops and jumps read weightless.
+- Fix: Add LAND_DIP 0.06 and LAND_RECOVER 0.22, track wasAir in motionNow, ease st.land back to 0 after touchdown, fold land * landDip * carryWeight into dip, expose land in the pose and HG_PickCarryLand, and clear it on detach.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round01.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

@@ -61,6 +61,8 @@ PickaxeCarry.AIR_STRAFE_CUT = 0.35
 PickaxeCarry.STRAFE_DEADZONE = 0.6
 PickaxeCarry.TURN_DEADZONE = 6
 PickaxeCarry.TURN_SNAP_DEG = 70
+PickaxeCarry.LAND_DIP = 0.06
+PickaxeCarry.LAND_RECOVER = 0.22
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -96,6 +98,7 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryBack", nil)
 			character:SetAttribute("HG_PickCarryTurn", nil)
 			character:SetAttribute("HG_PickCarryPivot", nil)
+			character:SetAttribute("HG_PickCarryLand", nil)
 
 		end)
 	end
@@ -282,6 +285,25 @@ local function motionNow(st, step)
 	end
 	if isFiniteNumber(rise) and rise > 8 then
 		airborne = true
+	end
+	if st.wasAir == nil then
+		st.wasAir = false
+	end
+	local landed = false
+	if airborne then
+		st.wasAir = true
+	elseif st.wasAir then
+		st.wasAir = false
+		landed = true
+	end
+	local landRecover = tonumber(PickaxeCarry.LAND_RECOVER) or 0.22
+	if not isFiniteNumber(landRecover) or landRecover <= 0 then
+		landRecover = 0.22
+	end
+	if landed then
+		st.land = 1
+	else
+		st.land = smoothValue(st.land, 0, stepClamped, landRecover)
 	end
 	local walkAt = tonumber(PickaxeCarry.WALK_SPEED) or 2
 	local sprintAt = tonumber(PickaxeCarry.SPRINT_SPEED) or 18
@@ -483,7 +505,14 @@ local function feelPose(st, clock, weight)
 		pivotDip = 0.025
 	end
 	local dip = pivot * pivotDip * carryWeight
-	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot }
+	local land = if isFiniteNumber(st.land) then math.clamp(st.land, 0, 1) else 0
+	local landDip = tonumber(PickaxeCarry.LAND_DIP) or 0.06
+	if not isFiniteNumber(landDip) then
+		landDip = 0.06
+	end
+	local landDrop = land * landDip * carryWeight
+	dip = dip + landDrop
+	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land }
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
@@ -670,6 +699,7 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryBack", math.floor((feel and feel.backpedal or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryTurn", math.floor((feel and feel.turn or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryPivot", math.floor((feel and feel.pivot or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarryLand", math.floor((feel and feel.land or 0) * 100) / 100)
 	local stageShown = tonumber(rawStage) or 1
 	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
 		stageShown = 1
@@ -768,6 +798,8 @@ function PickaxeCarry.attach(tool, character)
 		turn = 0,
 		lastTorsoLook = nil,
 		pivot = 0,
+		land = 0,
+		wasAir = false,
 		returnHold = 0,
 	}
 	state = st
