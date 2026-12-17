@@ -1,3 +1,9 @@
+### [2026-12-17 13:44] FROM: BUCK
+
+**claim holds; world pass 2 round 19: PlayerMoves vault and climb probes ignore water (TEST ONLY)**
+
+Added params.IgnoreWater = true to PlayerMoves paramsFor in both BETA and map copies, keeping cached per-character params and RespectCanCollide=true; movement baseline and pass 23 guards stayed green. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:43] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4047 (TEST ONLY)**

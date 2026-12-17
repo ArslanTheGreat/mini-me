@@ -1,3 +1,6 @@
+## Update 2026-12-17 13:44 Central - world audit pass 2 round 19 (TEST ONLY)
+
+- World pass 2 round 19 (TEST ONLY): PlayerMoves paramsFor IgnoreWater in both copies; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 13:43 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4047; 0 Studio Play frames.
