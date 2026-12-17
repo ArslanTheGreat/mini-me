@@ -98,6 +98,10 @@ function PickaxeLadder.row(index: number)
 	if not n or not (n >= 1) then
 		n = 1
 	end
+	-- Pass 22 round 17: +inf passes n >= 1 but math.floor(+inf) is still +inf.
+	if n == math.huge or n == -math.huge then
+		n = 1
+	end
 	local i = math.clamp(math.floor(n), 1, #PickaxeLadder.rows)
 	return PickaxeLadder.rows[i], i
 end

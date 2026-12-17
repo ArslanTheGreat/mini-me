@@ -1,5 +1,11 @@
 ### [2026-12-17 23:59] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 22 round 17: PickaxeLadder.row clamps an infinite index to 1 (TEST ONLY)**
+
+PickaxeLadder.row clamps an infinite index to 1; BETA and map copies synced; TEST ONLY.
+
+### [2026-12-17 23:59] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 22 round 16: MineLifeClient.popFlash ignores a non-finite rank Colour (TEST ONLY)**
 
 MineLifeClient.popFlash ignores a NaN or infinite rank Colour channel; BETA and map copies synced; TEST ONLY.
