@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 13 ROUND 19
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass13_round19.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round19  # before fix
+F
+======================================================================
+FAIL: test_resolve_requires_pickaxe_tool_id (scripts.test.test_pickaxe_pass13_round19.PickaxePass13Round19Test.test_resolve_requires_pickaxe_tool_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass13_round19.py", line 17, in test_resolve_requires_pickaxe_tool_id
+    self.assertIn('if tool:GetAttribute("ToolId") ~= "pickaxe" then', res)
+AssertionError: 'if tool:GetAttribute("ToolId") ~= "pickaxe" then' not found in 'local function resolve(st)\n\tlocal character, tool = st.character, st.tool\n\tif not character or not character.Parent or not tool or tool.Parent ~= character then\n\t\treturn nil\n\tend\n\t\n\tif handle.Parent ~= tool then\n\t\treturn nil\n\tend\n\tlocal arm = character:FindFirstChild("Right Arm")\n\tlocal torso = character:FindFirstChild("Torso")\n\tlocal handle = tool:FindFirstChild("Handle")\n\tlocal joint = arm and arm:FindFirstChild("HGGrip")\n\tif not arm or not torso or not handle or not handle:IsA("BasePart")\n\t\tor not joint or not joint:IsA("Motor6D") or joint.Part1 ~= handle then\n\t\treturn nil\n\tend\n\t\n\tif not arm:IsA("BasePart") or not torso:IsA("BasePart") then\n\t\treturn nil\n\tend\n\t\n\tif joint.Part0 ~= arm then\n\t\treturn nil\n\tend\n\tst.arm = arm\n\tst.torso = torso\n\tst.handle = handle\n\tst.joint = joint\n\tlocal attr = tool:GetAttribute("GripC0")\n\t\n\tif finiteCFrame(attr) then\n\t\tst.restC0 = attr\n\telseif not finiteCFrame(st.restC0) then\n\t\t\n\t\tlocal raw = joint.C0\n\t\tst.restC0 = if finiteCFrame(raw) then raw else nil\n\tend\n\tif not finiteCFrame(st.restC0) then\n\t\treturn nil\n\tend\n\treturn joint\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round19  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p13_pickaxe.py 19  # after fix
+----------------------------------------------------------------------
+Ran 462 tests in 0.344s
+
+OK

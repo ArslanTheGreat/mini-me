@@ -224,6 +224,10 @@ local function resolve(st)
 	if handle.Parent ~= tool then
 		return nil
 	end
+	-- Pass 13 round 19: a tool whose ToolId changed is no longer our pickaxe; release the carry.
+	if tool:GetAttribute("ToolId") ~= "pickaxe" then
+		return nil
+	end
 	local arm = character:FindFirstChild("Right Arm")
 	local torso = character:FindFirstChild("Torso")
 	local handle = tool:FindFirstChild("Handle")

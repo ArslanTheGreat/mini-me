@@ -1,5 +1,12 @@
 ### [2026-12-17 02:01] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 19: PickaxeCarry.resolve rejects a tool whose ToolId is no longer pickaxe (TEST ONLY)**
+
+resolve only checked the Tool's parent, so a reused Tool whose ToolId changed away from pickaxe kept its carry animation state and blended out slowly instead of releasing at once.
+resolve now returns nil when the Tool's ToolId is not pickaxe, so step restores the rest grip and clears the carry flags. Focused pass 13 round 19 test passes; all 462 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 18: PickaxeCarry.attach requires a parented character (TEST ONLY)**
 
 PickaxeCarry.attach checked tool.Parent == character but not character.Parent, so it could bind carry state and a Died connection to a detached or destroyed character.
