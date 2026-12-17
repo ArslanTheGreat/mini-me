@@ -131,3 +131,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 16 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 17 - StancePoseRunner and MoveStride step aside for parkour moves (fix)
+**Roasted:** StancePoseRunner only stood aside for HG_Climb, and MoveStride.stanceAllows only rejected HG_Climb and HG_Vault. A crouched or prone body kept its bent pose over slide, roll, dash and wall run.
+**Fixed:** StancePoseRunner.readStance now returns stand for HG_Vault, HG_Slide, HG_Roll, HG_Dash and HG_WallRun as well as climb; MoveStride.stanceAllows rejects slide, roll, dash and wall run too.
+**Verified:** TEST ONLY. Round 17 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

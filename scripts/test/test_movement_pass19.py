@@ -202,3 +202,13 @@ class MovementPass19Test(unittest.TestCase):
         self.assertEqual([35, 115, 143, 149, 193, 196], [i for i, line in enumerate(code(p).splitlines(), 1) if TURN_GUARD.search(line)])
         self.same_map_copy(POSE, MAP_POSE)
         self.baseline_ok()
+
+    def test_round17_stance_steps_aside_for_parkour_moves(self) -> None:
+        s = self.stance
+        for attr in ("HG_Vault", "HG_Slide", "HG_Roll", "HG_Dash", "HG_WallRun"):
+            self.assertIn('player:GetAttribute("' + attr + '") == true or character:GetAttribute("' + attr + '") == true', s)
+        st = self.stride
+        for attr in ("HG_Slide", "HG_Roll", "HG_Dash", "HG_WallRun"):
+            self.assertIn('player:GetAttribute("' + attr + '") == true or character:GetAttribute("' + attr + '") == true', st)
+        self.same_map_copy(STANCE, MAP_STANCE)
+        self.same_map_copy(STRIDE, MAP_STRIDE)

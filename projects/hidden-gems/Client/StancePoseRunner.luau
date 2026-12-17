@@ -158,6 +158,14 @@ local function readStance(character): string
 	if player:GetAttribute("HG_Climb") == true or character:GetAttribute("HG_Climb") == true then
 		return "stand"
 	end
+	-- Vault, slide, roll, dash and wall run own the body too; stand aside for each.
+	if player:GetAttribute("HG_Vault") == true or character:GetAttribute("HG_Vault") == true
+		or player:GetAttribute("HG_Slide") == true or character:GetAttribute("HG_Slide") == true
+		or player:GetAttribute("HG_Roll") == true or character:GetAttribute("HG_Roll") == true
+		or player:GetAttribute("HG_Dash") == true or character:GetAttribute("HG_Dash") == true
+		or player:GetAttribute("HG_WallRun") == true or character:GetAttribute("HG_WallRun") == true then
+		return "stand"
+	end
 	return key
 end
 

@@ -1,5 +1,11 @@
 ### [2026-12-17 01:49] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 17: StancePoseRunner and MoveStride step aside for parkour moves (TEST ONLY)**
+
+StancePoseRunner.readStance now returns stand for HG_Vault, HG_Slide, HG_Roll, HG_Dash and HG_WallRun as well as climb; MoveStride.stanceAllows rejects slide, roll, dash and wall run too.
+
+### [2026-12-17 01:49] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 16: MovePose.leanFor rejects infinite speed (TEST ONLY)**
 
 leanFor now treats infinite speed like invalid speed and returns the walk lean. Guarded MovePose lines [35,115,143,149,193,196] stay unchanged.

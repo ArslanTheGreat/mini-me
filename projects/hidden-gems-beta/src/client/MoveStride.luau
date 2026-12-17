@@ -208,6 +208,18 @@ local function stanceAllows(character): boolean
 	if player:GetAttribute("HG_Vault") == true or character:GetAttribute("HG_Vault") == true then
 		return false
 	end
+	if player:GetAttribute("HG_Slide") == true or character:GetAttribute("HG_Slide") == true then
+		return false
+	end
+	if player:GetAttribute("HG_Roll") == true or character:GetAttribute("HG_Roll") == true then
+		return false
+	end
+	if player:GetAttribute("HG_Dash") == true or character:GetAttribute("HG_Dash") == true then
+		return false
+	end
+	if player:GetAttribute("HG_WallRun") == true or character:GetAttribute("HG_WallRun") == true then
+		return false
+	end
 	return true
 end
 
