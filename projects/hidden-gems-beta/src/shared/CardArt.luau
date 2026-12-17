@@ -782,6 +782,9 @@ function CardArt.draw(parent, g, opts)
 	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
 	rankBadge.ZIndex = 5
+	if #rank.rank > 1 then
+		rankBadge.TextSize = 10
+	end
 	local badgeEdge = Instance.new("UIStroke")
 	badgeEdge.Name = "Badge edge"
 	badgeEdge.Color = rank.colour
