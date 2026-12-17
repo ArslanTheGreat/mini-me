@@ -121,3 +121,11 @@ class MovementPass19Test(unittest.TestCase):
         block = p.split('elseif CFG.roll.on and state.mode == "ground" and grounded and landed', 1)[1].split("elseif CFG.wallRun.on", 1)[0]
         self.assertIn("state.height = 0", block)
         self.same_map_copy(PARKOUR, MAP_PARKOUR)
+
+    def test_round06_wallrun_guard_checks_distance_and_tilt(self) -> None:
+        p = self.parkour
+        self.assertIn("function Parkour.canWallRun(wall): boolean", p)
+        self.assertIn("and Parkour.canWallRun(input.wall)", p)
+        self.assertIn("or not Parkour.canWallRun(wall) then", p)
+        self.assertIn("if wall.normal ~= nil and Parkour.wallTilt(wall) > 30 then", p)
+        self.same_map_copy(PARKOUR, MAP_PARKOUR)

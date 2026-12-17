@@ -65,3 +65,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 05 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 06 - Wall-run guard checks distance and tilt (fix)
+**Roasted:** Wall running started and continued on any non-nil wall table. A wall far outside reach or a floor-like normal could start or hold a wall run, and the start did not use a shared guard.
+**Fixed:** Added Parkour.canWallRun(wall): it requires the wallRun flag, a finite distance within 4.0 studs, and when a normal is present a tilt no more than 30 degrees off vertical. Both wall-run start and continuation now use it.
+**Verified:** TEST ONLY. Round 06 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

@@ -1,5 +1,11 @@
 ### [2026-12-17 01:48] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 06: Wall-run guard checks distance and tilt (TEST ONLY)**
+
+Added Parkour.canWallRun(wall): it requires the wallRun flag, a finite distance within 4.0 studs, and when a normal is present a tilt no more than 30 degrees off vertical. Both wall-run start and continuation now use it.
+
+### [2026-12-17 01:48] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 05: Roll start sanitizes fall speed and clears height (TEST ONLY)**
 
 Parkour.step now sanitizes input.fallSpeed to a finite number before the move starts, uses that value for the landing roll gate, and clears state.height in the landing roll branch.

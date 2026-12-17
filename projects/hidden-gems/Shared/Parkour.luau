@@ -214,6 +214,40 @@ function Parkour.canVault(obstacle): boolean
 	return true
 end
 
+-- Can this wall start or hold a wall run? It must be within reach and, when a normal is given, no more than
+-- 30 degrees off vertical. A missing normal keeps the older plain-wall API working.
+function Parkour.canWallRun(wall): boolean
+	local W = Parkour.CFG.wallRun
+	if not W.on or type(wall) ~= "table" then
+		return false
+	end
+	local distance = tonumber(wall.distance)
+	if distance == nil or distance ~= distance or math.abs(distance) == math.huge or distance < 0 or distance > 4.0 then
+		return false
+	end
+	if wall.normal ~= nil and Parkour.wallTilt(wall) > 30 then
+		return false
+	end
+	return true
+end
+
+-- Can this wall start or hold a wall run? It must be within reach and, when a normal is given, no more than
+-- 30 degrees off vertical. A missing normal keeps the older plain-wall API working.
+function Parkour.canWallRun(wall): boolean
+	local W = Parkour.CFG.wallRun
+	if not W.on or type(wall) ~= "table" then
+		return false
+	end
+	local distance = tonumber(wall.distance)
+	if distance == nil or distance ~= distance or math.abs(distance) == math.huge or distance < 0 or distance > 4.0 then
+		return false
+	end
+	if wall.normal ~= nil and Parkour.wallTilt(wall) > 30 then
+		return false
+	end
+	return true
+end
+
 -- One frame. `input` is a plain table:
 --   sprint, jump, dive (a direction press), boost (held), dash (pressed this frame),
 --   grounded, speed, fallSpeed, move = {x, z}, obstacle, wall = {distance, normal = {x, y, z}, top},
@@ -378,7 +412,7 @@ function Parkour.step(state, input, dt)
 	elseif state.mode == "wallrun" then
 		local W = CFG.wallRun
 		local wall = input.wall
-		if not W.on or state.t <= 0 or grounded or wall == nil then
+		if not W.on or state.t <= 0 or grounded or not Parkour.canWallRun(wall) then
 			state.mode = if grounded then "ground" else "air"
 			state.cooldown.wallrun = W.cooldown
 			state.ended = "wallrun"
@@ -508,7 +542,7 @@ function Parkour.step(state, input, dt)
 			state.t = CFG.roll.time
 			state.cooldown.roll = CFG.roll.cooldown
 			state.height = 0
-		elseif CFG.wallRun.on and state.mode == "air" and not grounded and input.wall
+		elseif CFG.wallRun.on and state.mode == "air" and not grounded and Parkour.canWallRun(input.wall)
 			and state.speed >= CFG.wallRun.minSpeed and state.cooldown.wallrun <= 0 then
 			state.mode = "wallrun"
 			state.t = CFG.wallRun.time
