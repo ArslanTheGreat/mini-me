@@ -1,3 +1,10 @@
+### [2026-12-17 05:48] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 09: MovePoseRunner.attach refuses dead or NaN-health Humanoid (TEST ONLY)**
+
+Attach now refuses a dead or NaN-health Humanoid with reason dead Humanoid after the no Humanoid guard, so no turn align or connections are built on a corpse.
+no Humanoid/no HumanoidRootPart kept, runner 735 lines and baseline OK; focused round 09 test passes; TEST ONLY.
+
 ### [2026-12-17 05:47] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 08b: restore baseline hash after round 08 (TEST ONLY)**
