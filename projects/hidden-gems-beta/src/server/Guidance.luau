@@ -851,17 +851,31 @@ end
 
 local function payDaily(player: Player)
 	local s = record(player)
+	local paid = false
+	local well = deepWell()
+	if not well then
+		-- no well means no payout yet; leave completed slots unpaid so the next tick pays once.
+		return
+	end
 	for index, task in ipairs(DAILY) do
 		local slot = s.daily[index]
 		if not slot.paid and slot.have >= task.goal then
-			slot.paid = true
-			local well = deepWell()
-			if well then
-				local total = well.addDust(player, task.reward)
-				s.lastDust = player:GetAttribute(DUST_ATTR) or s.lastDust
+			local beforeDust = tonumber(player:GetAttribute(DUST_ATTR)) or s.lastDust or 0
+			local ok, total = pcall(function()
+				return well.addDust(player, task.reward)
+			end)
+			if ok and type(total) == "number" and total > beforeDust then
+				slot.paid = true
+				paid = true
+				s.lastDust = player:GetAttribute(DUST_ATTR) or total
 				print(string.format("[Guide] %s finished field work %s, paid %d Shards, Shards now %d", player.Name, task.key, task.reward, total))
+			else
+				print(string.format("[Guide] %s field work %s reward failed, will retry", player.Name, task.key))
 			end
 		end
+	end
+	if paid then
+		stash(player, s, true)
 	end
 end
 

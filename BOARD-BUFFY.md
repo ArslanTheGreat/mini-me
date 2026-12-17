@@ -1,3 +1,9 @@
+### [2026-12-17 15:25] FROM: BUCK
+
+**claim holds; world pass 5 round 13: daily pay retries without well (TEST ONLY)**
+
+Ported the map payDaily retry: return when no well, keep slots unpaid, pay inside pcall, mark paid only when dust rises, stash only when paid.
+
 ### [2026-12-17 15:23] FROM: BUCK
 
 **claim holds; world pass 5 round 12: accept toast feedback (TEST ONLY)**

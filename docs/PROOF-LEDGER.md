@@ -1494,4 +1494,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 5 | 9 | Fault: BETA pale lerped to white 0.45. Fix: BETA uses map dark 72,74,80 lerp 0.70. | 25d9ee13 | TEST ONLY |
 | world pass 5 | 10 | Fault: BETA surface seams lacked base rock/FloorY. Fix: BETA matches map 3.4 offset, FloorY and Base rock. | 4ac5d062 | TEST ONLY |
 | world pass 5 | 11 | Fault: BETA errored or skipped setup if nodes folder was missing. Fix: guard oldNodes and stash with if nodes like map. | a550660b | TEST ONLY |
-| world pass 5 | 12 | Fault: BETA accept had no toast feedback. Fix: BETA sets accepted and already-active starter toasts like map. | pending | TEST ONLY |
+| world pass 5 | 12 | Fault: BETA accept had no toast feedback. Fix: BETA sets accepted and already-active starter toasts like map. | edf82766 | TEST ONLY |
+| world pass 5 | 13 | Fault: BETA payDaily lost rewards with no well or failed addDust. Fix: BETA ports map retry and paid guard. | pending | TEST ONLY |

@@ -93,4 +93,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round12.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - Guidance daily pay retries without well
+
+- **Fault / gap:** BETA Guidance payDaily marked a daily slot paid before checking the Deep Well and ignored addDust failures; the map copy returned without a well and only marked paid after dust rose.
+- **Fix:** Ported the map payDaily retry: return when no well, keep slots unpaid, pay inside pcall, mark paid only when dust rises, stash only when paid.
+- **Test:** `scripts/test/test_world_pass5_round13.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
