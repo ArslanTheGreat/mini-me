@@ -596,6 +596,11 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.PICTURE.w, CardArt.PICTURE.h), clothOf(g))
 	art.ClipsDescendants = true
 	art.ZIndex = 2
+	local artGrad = Instance.new("UIGradient")
+	artGrad.Name = "Art depth"
+	artGrad.Color = ColorSequence.new(clothOf(g), INK)
+	artGrad.Rotation = 90
+	artGrad.Parent = art
 	local artEdge = Instance.new("UIStroke")
 	artEdge.Name = "Art edge"
 	artEdge.Color = FRAME_INK

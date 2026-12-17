@@ -84,4 +84,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round10.py` failed first, then passed; pass 1 round 6 and card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - art window depth gradient
+
+- **Fault / gap:** the art window was one flat `clothOf(g)` fill under the portrait, so the drawn fallback face and crest sat on a plain colour block.
+- **Fix:** added a static `UIGradient` named `Art depth` parented to `art`, colour `ColorSequence.new(clothOf(g), INK)`, rotation 90. It deepens the art window toward the bottom while the portrait, crest and picture stay on top. No tween.
+- **Test:** `scripts/test/test_card_pass2_round11.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
