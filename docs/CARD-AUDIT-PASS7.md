@@ -39,4 +39,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round05.py` failed first, then passed; test_card_pass3_round01, test_card_pass1_round13 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - companion party list and key guards
+
+- **Fault / gap:** companion rebuild and refresh read `state.party` directly with `ipairs` and `table.concat`, so a nil or non-table party broke card rebuild.
+- **Fix:** added `partyList()` (table or empty) and `partyKey()` (stringified key with `tostring` per id), and used them in `rebuildCards` and `refresh` while keeping original id types for lookup.
+- **Test:** `scripts/test/test_card_pass7_round06.py` failed first, then passed; test_card_pass3_round01, test_card_pass3_round02 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

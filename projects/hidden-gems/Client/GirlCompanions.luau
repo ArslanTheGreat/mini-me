@@ -42,6 +42,18 @@ local cards = {} -- { part, gui, girlId, offset (CFrame), slot, sig }
 local smoothed = {} -- trail CFrame per card slot, cleared when cards rebuild
 local lastParty = ""
 
+local function partyList()
+	return type(state.party) == "table" and state.party or {}
+end
+
+local function partyKey()
+	local parts = {}
+	for _, id in ipairs(partyList()) do
+		table.insert(parts, tostring(id))
+	end
+	return table.concat(parts, ",")
+end
+
 
 local function girlById(id)
 	for _, g in ipairs(state.girls) do
@@ -160,8 +172,8 @@ local function rebuildCards()
 	end
 	cards = {}
 	table.clear(smoothed)
-	lastParty = table.concat(state.party or {}, ",")
-	for i, id in ipairs(state.party) do
+	lastParty = partyKey()
+	for i, id in ipairs(partyList()) do
 		local girl = girlById(id)
 		if girl and i <= 3 then
 			table.insert(cards, makeCard(i, girl))
@@ -196,7 +208,7 @@ end
 -- ---------------------------------------------------------------- refresh
 local function refresh()
 	state = StateFn:InvokeServer() or state
-	local key = table.concat(state.party or {}, ",")
+	local key = partyKey()
 	if key ~= lastParty or #cards == 0 then
 		rebuildCards()
 	end

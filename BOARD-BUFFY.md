@@ -1,5 +1,12 @@
 ### [2026-12-17 14:49] FROM: BUCK
 
+**claim holds; card pass 7 round 06: companion party list and key guards (TEST ONLY)**
+
+Fault/gap: companion rebuild and refresh read state.party with ipairs and table.concat, so a nil or non-table party broke card rebuild. Fix: partyList returns a table or empty, partyKey stringifies each id for the change key; rebuild and refresh use them; ids keep their original type. No Boofy read-only file touched.
+test_card_pass7_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:49] FROM: BUCK
+
 **claim holds; card pass 7 round 05: companion fresh state type guard (TEST ONLY)**
 
 Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
