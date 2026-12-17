@@ -139,4 +139,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round18.py` failed first, then passed; pass 1 round 9 and pass 2 round 7 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - party edge title end truncation
+
+- **Fault / gap:** the party edge title is a single 16 px row; with a long saved display name or large text setting it could draw past the edge width and over its border.
+- **Fix:** set `edgeTitle.TextTruncate = Enum.TextTruncate.AtEnd` before parenting. Title size, 12 px BuilderSansBold, colour, y 16 rule, slot layout, swap tap and hide-when-empty stay.
+- **Test:** `scripts/test/test_card_pass3_round19.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

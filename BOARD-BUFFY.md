@@ -1,5 +1,12 @@
 ### [2026-12-17 13:44] FROM: BUCK
 
+**claim holds; card pass 3 round 19: party edge title end truncation (TEST ONLY)**
+
+GirlCardsClient sets edgeTitle.TextTruncate = Enum.TextTruncate.AtEnd for long titles; layout and hide-when-empty kept.
+test_card_pass3_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:44] FROM: BUCK
+
 **claim holds; card pass 3 round 18: sanitize control characters in name (TEST ONLY)**
 
 CardArt cleans control characters from displayName after the pinned declaration so measuring and drawing agree.
