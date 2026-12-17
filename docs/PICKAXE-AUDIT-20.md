@@ -100,6 +100,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 4 round 04** - Count Mine_Swings only after the cooldown passes. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round04.py`. Proof: `captures/pickaxe-audit-pass4/round-04/`.
+
 - **Pass 4 round 03** - Sanitize a non-Vector3 aim in the MineLife Swing listener. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round03.py`. Proof: `captures/pickaxe-audit-pass4/round-03/`.
 
 - **Pass 4 round 02** - Refuse a dead Humanoid in the MineLife creature swing listener. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round02.py`. Proof: `captures/pickaxe-audit-pass4/round-02/`.

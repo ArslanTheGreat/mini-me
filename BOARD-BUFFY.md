@@ -1035,6 +1035,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 4 round 4: Count Mine_Swings only after the cooldown passes — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-04/`; test `scripts/test/test_pickaxe_pass4_round04.py`.
 - Pass 4 round 3: Sanitize a non-Vector3 aim in the MineLife Swing listener — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-03/`; test `scripts/test/test_pickaxe_pass4_round03.py`.
 - Pass 4 round 2: Refuse a dead Humanoid in the MineLife creature swing listener — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-02/`; test `scripts/test/test_pickaxe_pass4_round02.py`.
 - Pass 4 round 1: Refuse a dead Humanoid in PhysicalMining.strike — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-01/`; test `scripts/test/test_pickaxe_pass4_round01.py`.

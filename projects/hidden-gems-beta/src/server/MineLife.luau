@@ -661,12 +661,13 @@ local function startRemotes()
 			print("[MineLife] dead body swing refused")
 			return
 		end
-		player:SetAttribute("Mine_Swings", (player:GetAttribute("Mine_Swings") or 0) + 1)
 		-- Pass 161: the seam hit moved to PhysicalMining, which binds its own listener on the same Swing remote.
 		-- One swing, one strike, and a place with no MineLife still gets a hit and a reason when it is refused.
 		local now = os.clock()
 		if now - (swingAt[player] or -1) < swingGap(player) then return end
 		swingAt[player] = now
+		-- Pass 4 round 4: count only swings that pass the cooldown, not taps that were dropped.
+		player:SetAttribute("Mine_Swings", (player:GetAttribute("Mine_Swings") or 0) + 1)
 		-- Pass 4 round 3: only a Vector3 aim reaches swingReach; a malformed payload falls back to facing.
 		if dir ~= nil and typeof(dir) ~= "Vector3" then
 			dir = nil
