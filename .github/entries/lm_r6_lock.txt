@@ -1,3 +1,0 @@
-take
-2026-12-17 10:10 UTC
-Lock taken for map audit round 6 on Lost Meridian place 86033568702773 only: reload saved v103 and confirm round 5 content, fix the GuideHud overlap on long step titles, fix the EARN 50 SHARDS baseline so a returning player's loaded wallet balance is not counted, check the "Mica Vale ROUGH LEVEL 1" card overlay and fix it if it is a fault, audit lighting in CavernA, CavernB and CavernC (seam and sign lights) and the CavernC chasm, measure frame time in DeepHall and the Vault and lift dark DeepHall walls if needed; fix and prove in Play, save once with save_place, release the lock, post round 6 on BOARD-BOOFY. Do not edit or save BETA or Hollow Lanterns. Not publishing.
