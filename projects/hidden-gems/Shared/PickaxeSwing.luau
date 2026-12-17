@@ -309,6 +309,11 @@ end
 -- where the target was and the pick was held in a pose that never ended. Detach now releases everything.
 function PickaxeSwing.detach(_tool, character)
 	if character then
+		local live = active[character]
+		-- Pass 16 round 3: a stale unequip from an old tool must not release another tool's live swing.
+		if _tool and live and live.tool and live.tool ~= _tool then
+			return true
+		end
 		PickaxeSwing.release(character)
 		anchors[character] = nil
 	end
@@ -424,6 +429,7 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	local startedWall = workspace:GetServerTimeNow()
 	local state = {
 		kind = kind or "swing",
+		tool = tool,
 		elapsed = 0,
 		fired = false,
 		onImpact = onImpact,

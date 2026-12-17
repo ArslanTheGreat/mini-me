@@ -1,3 +1,10 @@
+### [2026-12-17 03:33] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 03: PickaxeSwing.detach ignores a stale unequip from another tool (TEST ONLY)**
+
+PickaxeSwing.detach ignored its tool argument, so a late Unequipped event from an old pickaxe released a live swing started by the new pickaxe.
+playR6 records the active tool and detach returns early when the passed tool does not match the live swing's tool. Focused pass 16 round 03 test passes; all 506 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 03:32] FROM: BUCK
 
 **claim holds; pickaxe audit pass 16 round 02: Pickaxe.cooldown rejects a non-finite or non-positive tier gap (TEST ONLY)**
