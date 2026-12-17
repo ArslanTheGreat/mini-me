@@ -89,14 +89,26 @@ function PickaxeCarry.step(dt)
 	if not joint then
 		return
 	end
-	local target = PickaxeCarry.targetFor(st.tool, st.character)
-	local weight = if target == 1 then 1 else 0
-	local carryC0 = carryBasis(st.arm.CFrame, st.torso.CFrame)
-	if target == 1 then
-		joint.C0 = st.restC0:Lerp(carryC0, weight)
-	else
-		joint.C0 = st.restC0
+	local step = if type(dt) == "number" and dt == dt and dt > 0 and dt ~= math.huge then math.min(dt, 0.1) else (1 / 60)
+	local blend = tonumber(PickaxeCarry.BLEND_SECONDS)
+	if not blend or blend ~= blend or blend <= 0 or math.abs(blend) == math.huge then
+		blend = 0.2
 	end
+	local target = PickaxeCarry.targetFor(st.tool, st.character)
+	if type(st.weight) ~= "number" or st.weight ~= st.weight or math.abs(st.weight) == math.huge then
+		st.weight = 0
+	end
+	local blendStep = math.min(step, blend / 3)
+	local rate = blendStep / blend
+	if target == 1 then
+		st.weight = math.min(1, st.weight + rate)
+	else
+		st.weight = math.max(0, st.weight - rate)
+	end
+	local weight = st.weight
+	local eased = weight * weight * (3 - 2 * weight)
+	local carryC0 = carryBasis(st.arm.CFrame, st.torso.CFrame)
+	joint.C0 = st.restC0:Lerp(carryC0, eased)
 	st.character:SetAttribute("HG_PickCarry", target)
 	st.tool:SetAttribute("HG_PickCarry", target)
 end

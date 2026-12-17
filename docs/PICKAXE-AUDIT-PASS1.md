@@ -16,3 +16,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round02.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 03 — smooth 0.2 s carry blend
+- Fault: the carry pose snapped in one frame instead of easing between fist and shoulder.
+- Fix: step blends weight over BLEND_SECONDS 0.2 with smoothstep, caps one frame at one third of the blend, sanitizes dt/blend/weight and keeps grip or carry at the ends.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round03.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

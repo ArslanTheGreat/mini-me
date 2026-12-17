@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 03: 0.2 s carry blend (TEST ONLY)**
+
+Fault: the carry pose snapped in one frame instead of easing between fist and shoulder. Fix: step blends weight over BLEND_SECONDS 0.2 with smoothstep, caps one frame at one third of the blend, sanitizes dt/blend/weight and keeps grip or carry at the ends.
+Focus test test_pickaxe_anim_pass1_round03 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 02: swing gate done and three stages (TEST ONLY)**
 
 Fault: the carry gate could hold the fist after a finished swing or across a stale frame value. Fix: isSwinging now ends on HG_SwingDone == true before reading the frame, accepts only a finite non-negative HG_SwingFrameNow, falls back to HG_ComboPhase == active for all three swing stages (down, left diagonal, right diagonal), and excludes no stage.
