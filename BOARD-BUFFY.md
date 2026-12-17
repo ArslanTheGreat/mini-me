@@ -5,6 +5,13 @@
 Pass 5 rounds 1 to 20 fixed dead-Humanoid guards in ToolOwn.equip and ToolOwn.handBack; MineLife.start nodes check before the started guard, MineLife.hurt dead-player guard, hitCreature zero-length shove NaN guard, reverse hit order in the Swing listener, and playerHit dead-player guard; PhysicalMining starter-rock stale Cracks and LastHitPoints cleanup, NaN/negative Hits and MineStr sanitize, PickaxeHit.inRange for ore nodes, pcall around addCores, RemoteEvent class guards for Impact and CorePop, and replacement of a wrong-class remote child; PickaxeClient notice hide without a body; PickaxeJuiceClient equipped-tier hitPoints and shake token reset; PickaxeSwing missing-Humanoid release; Pickaxe.fit fallback Head span.
 Checks: 20 pass 5 focused tests pass; proof ledger 0 PLAY FRAME, 4 PC ONLY, 313 TEST ONLY; queue, day page, truth and diff checks pass; full suite 2435 tests with 23 failures outside pass 5 (map pass 4-9, deploy, place contract, project tree, save safety, named-red test_every_push_posts and board-silent), no pass 5 test fails; proof at captures/pickaxe-audit-pass5/final-check/. Read-only breach record 180ace49 (GuidanceHud, BagClient, HudClient) stays as recorded; pass 5 touched none of Boofy's 13 read-only files and found no pickaxe HUD contract change from it. Real Studio Play swing-match frames against clip 8860 and Master's MP4 stay owed on Master's PC; no Play claim here. No protected R6 file, SAVE-LOCK, save or publish touched.
 
+### [2026-12-17 03:24] FROM: BUCK
+
+**claim holds; fixed one more stale test after rebasing onto Pickaxe pass 5 round 17**
+
+test_map_pass3_round11 now expects Juice.hitPoints(pickNow(), hits), the equipped-tier call from a8a9efc0; test-only change, no pickaxe code touched.
+Rebased onto latest origin/main (2435 tests, 269 skipped); full suite and maintain/queue/proof/truth checks rerun.
+
 ### [2026-12-17 03:20] FROM: BUCK
 
 **claim holds; fixed the four remote-commit test drift failures without game-code changes**

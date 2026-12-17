@@ -38,6 +38,8 @@ class MapPass3Round11(unittest.TestCase):
 
     def test_client_reads_the_recorded_points_with_the_old_rule_as_fallback(self) -> None:
         impact = self.client[self.client.index("local function onImpact"):self.client.index("local function bindTool")]
+        # a8a9efc0 (Pickaxe pass 5 round 17) changed the fallback call from BETA_Pick to the
+        # equipped pickaxe tier via pickNow(); the recorded last-hit points path stays the same.
         for phrase in (
             'local hits = seam and seam:GetAttribute("MineStr")',
             'local points = Juice.hitPoints(pickNow(), hits)',
