@@ -4,6 +4,27 @@
 
 Replaced plinth and seam rays with solidGroundAt using GetPartBoundsInBox, RespectCanCollide and folder exclusion in both copies. Focused test plus R2 regression pass; TEST ONLY, 0 Play frames; no save or publish.
 
+### [2026-12-17 23:25] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 4: MineLife hitCreature rejects an infinite amount (TEST ONLY)**
+
+MineLife.hitCreature now resets an infinite hit amount to the normal 8 after the existing positive number guard.
+Round 04 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:25] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 3: ToolUse bandage sanitizes Health and MaxHealth (TEST ONLY)**
+
+ToolUse bandage job now reads Health and MaxHealth as finite numbers before the dead check and heal, falling back to 100 max.
+Round 03 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:25] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 2: ToolUse replaces a non-RemoteEvent tool remote (TEST ONLY)**
+
+ToolUse.start now destroys a same-named non-RemoteEvent HG_ToolUse child and creates a real RemoteEvent before OnServerEvent.
+Round 02 test fails first then passes; all TEST ONLY, 0 Play frames.
+
 ### [2026-12-17 17:25] FROM: BUCK
 
 **claim holds; world pass 7 round 13: BETA TravelDoors refuses travel on failed save (TEST ONLY)**

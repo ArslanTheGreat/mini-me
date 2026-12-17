@@ -262,6 +262,10 @@ function hitCreature(index: number, amount: number, player: Player?, by: string)
 	if type(amount) ~= "number" or not (amount > 0) then
 		amount = 8
 	end
+	-- Pass 20 round 4: a positive infinite amount must not break a creature in one hit.
+	if amount == math.huge then
+		amount = 8
+	end
 	c.hp -= amount
 	c.hitAt = os.clock()
 	c.model:SetAttribute("HP", math.max(0, c.hp))
