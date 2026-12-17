@@ -387,7 +387,12 @@ local function startStrike(stage: number)
 	local row = PickaxeClip.strike(stage)
 	local tier = pickTier()
 	local camera = workspace.CurrentCamera
-	local aim = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+	local rawAim = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+	-- Pass 8 round 8: a NaN or zero camera look vector must fall back to a safe forward aim.
+	local aim = rawAim
+	if typeof(aim) ~= "Vector3" or aim.X ~= aim.X or aim.Y ~= aim.Y or aim.Z ~= aim.Z or aim.Magnitude < 0.1 then
+		aim = Vector3.new(0, 0, -1)
+	end
 	-- PASS 337: face the body along the flat camera aim before the swing, so the torso faces the
 	-- seam the hit uses (Play shot 11 had body dot seam -0.1653 while camera aim dot seam was 0.94).
 	PickaxeSwing.faceAim(ch, aim)

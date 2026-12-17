@@ -1,0 +1,36 @@
+{
+  "pass": 8,
+  "round": 8,
+  "title": "MineLifeClient.startStrike falls back from a NaN or zero camera aim",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "MineLifeClient.startStrike used camera.CFrame.LookVector directly; a NaN or zero look vector was passed to faceAim, seamAhead and FireServer, poisoning the server aim and facing math.",
+  "test_file": "scripts/test/test_pickaxe_pass8_round08.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass8_round08",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass8/round-08/checks.log",
+    "captures/pickaxe-audit-pass8/round-08/evidence.json",
+    "captures/pickaxe-audit-pass8/round-08/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass8_round08.py"
+  ],
+  "test_count_mirror": 2719
+}
