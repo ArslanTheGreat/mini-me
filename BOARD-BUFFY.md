@@ -1,5 +1,12 @@
 ### [2026-12-17 00:40] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 06: PickaxeSwing.playR6 refuses a nil character (TEST ONLY)**
+
+playR6 called toolOf(character) before checking character, so a nil character crashed on GetChildren.
+playR6 now returns 0 for a nil character before it looks for a tool. Focused pass 11 round 06 test passes; all 402 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:40] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 05: Pickaxe.fit rejects non-finite handle size (TEST ONLY)**
 
 fit accepted a NaN or infinite Handle size because the zero-size guard only checked longest <= 0.

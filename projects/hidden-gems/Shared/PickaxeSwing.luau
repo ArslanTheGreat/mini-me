@@ -263,6 +263,10 @@ end
 local writerBound = false
 
 function PickaxeSwing.playR6(character, kind, onImpact)
+	-- Pass 11 round 6: a nil character has no tool or rig to swing.
+	if not character then
+		return 0
+	end
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
 	local tool = toolOf(character)
 	if not tool then

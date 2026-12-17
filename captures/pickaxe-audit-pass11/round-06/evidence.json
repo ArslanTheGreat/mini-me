@@ -1,0 +1,38 @@
+{
+  "pass": 11,
+  "round": 6,
+  "title": "PickaxeSwing.playR6 refuses a nil character",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "playR6 called toolOf(character) before checking character, so a nil character crashed on GetChildren.",
+  "fix": "playR6 now returns 0 for a nil character before it looks for a tool.",
+  "test_file": "scripts/test/test_pickaxe_pass11_round06.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass11_round06",
+  "pickaxe_tests": 402,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 402 pickaxe tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass11/round-06/checks.log",
+    "captures/pickaxe-audit-pass11/round-06/evidence.json",
+    "captures/pickaxe-audit-pass11/round-06/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+    "projects/hidden-gems/Shared/PickaxeSwing.luau",
+    "scripts/test/test_pickaxe_pass11_round06.py"
+  ]
+}
