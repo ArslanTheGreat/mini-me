@@ -49,6 +49,12 @@ local impactTint = Instance.new("ColorCorrectionEffect")
 impactTint.Name = "HG_ImpactFrameTint"
 impactTint.Enabled = false
 impactTint.Parent = Lighting
+local impactBase = {
+	Brightness = impactTint.Brightness,
+	Contrast = impactTint.Contrast,
+	Saturation = impactTint.Saturation,
+}
+local impactTimes = {}
 
 -- one folder for every part this file makes, so cleanup is one destroy
 local function fxFolder(): Folder
@@ -337,6 +343,9 @@ local function clearLook()
 	state.impactToken += 1
 	impactFrame.Visible = false
 	impactFrame.BackgroundTransparency = 1
+	impactTint.Brightness = impactBase.Brightness
+	impactTint.Contrast = impactBase.Contrast
+	impactTint.Saturation = impactBase.Saturation
 	impactTint.Enabled = false
 end
 
@@ -476,6 +485,18 @@ local function impactFrameFlash()
 	if not Juice.on("impactFrames") then
 		return
 	end
+	local now = os.clock()
+	local kept = {}
+	for _, stamp in ipairs(impactTimes) do
+		if now - stamp < 1 then
+			table.insert(kept, stamp)
+		end
+	end
+	impactTimes = kept
+	if #impactTimes >= CONFIG.impactFrameMaxPerSecond then
+		return
+	end
+	table.insert(impactTimes, now)
 	state.impactToken += 1
 	local token = state.impactToken
 	impactFrame.Visible = true
@@ -491,6 +512,9 @@ local function impactFrameFlash()
 		end
 		impactFrame.Visible = false
 		impactFrame.BackgroundTransparency = 1
+		impactTint.Brightness = impactBase.Brightness
+		impactTint.Contrast = impactBase.Contrast
+		impactTint.Saturation = impactBase.Saturation
 		impactTint.Enabled = false
 	end)
 end

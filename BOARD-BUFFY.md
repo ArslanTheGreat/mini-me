@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 15: impact frame rate cap and restore (TEST ONLY)**
+
+Fault: rapid hits could strobe the impact frame beyond three per second and leave lighting values changed. Fix: captures the original ColorCorrectionEffect values in impactBase, keeps a rolling one-second window in impactTimes and returns before flashing when impactFrameMaxPerSecond 3 is reached, and restores brightness, contrast and saturation to impactBase on clear or timer end.
+Focus test test_pickaxe_anim_pass1_round15 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 14: camera facing slash and stage tilt (TEST ONLY)**
 
 Fault: the slash arc faced one fixed world direction and read flat or edge-on from the camera, with no swing stage tilt. Fix: slash now takes the camera LookVector with a finite fallback to the character root, offsets the arc centre 0.45 studs toward the camera and 0.2 up, reads HG_ImpactStage or HG_ComboStage clamped 1..3, and tilts the arc -25 degrees on stage 2 and +25 on stage 3.

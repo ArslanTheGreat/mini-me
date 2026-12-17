@@ -88,3 +88,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round14.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 15 — impact frame rate cap and base tint restore
+- Fault: rapid hits could strobe the impact frame beyond three per second and leave lighting values changed.
+- Fix: captures the original ColorCorrectionEffect values in impactBase, keeps a rolling one-second window in impactTimes and returns before flashing when impactFrameMaxPerSecond 3 is reached, and restores brightness, contrast and saturation to impactBase on clear or timer end.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round15.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
