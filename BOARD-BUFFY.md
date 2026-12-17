@@ -1,5 +1,12 @@
 ### [2026-12-17 14:13] FROM: BUCK
 
+**claim holds; NPC pass 3 v794 round 10: TownFolk fallback ring can clear 10 studs (TEST ONLY)**
+
+The TownFolk fallback ring stopped at offsets of 5, so it could never find a spot farFromOccupied with MIN_SPOT 10 when the main point was crowded. Fix: ring adds 10-stud offsets on both axes.
+test_npc_pass3_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:13] FROM: BUCK
+
 **claim holds; NPC pass 3 v794 round 09: walk loops reject zero-length segments (TEST ONLY)**
 
 People.walkLoop checked only the first two waypoints, so a repeated middle or wrap waypoint could create a zero-length segment. Fix: every adjacent pair including the wrap is checked and refused with a warning.

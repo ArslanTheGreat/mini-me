@@ -61,4 +61,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round09.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - TownFolk fallback ring can clear 10 studs
+
+- **Fault / gap:** The TownFolk fallback ring stopped at offsets of 5, so it could never find a spot farFromOccupied with MIN_SPOT 10 when the main point was crowded. Fix: ring adds 10-stud offsets on both axes.
+- **Test:** `scripts/test/test_npc_pass3_round10.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
