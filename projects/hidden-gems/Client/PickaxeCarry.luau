@@ -95,6 +95,25 @@ local function finiteVector3(v): (boolean, Vector3?)
 	return true, v
 end
 
+-- Pass 16 round 10: keep the third-person camera outside the shoulder sling.
+local function protectCarryCamera()
+	local p = Players.LocalPlayer
+	if not p then
+		return
+	end
+	pcall(function()
+		if p.CameraMode ~= Enum.CameraMode.Classic then
+			p.CameraMode = Enum.CameraMode.Classic
+		end
+		if type(p.CameraMinZoomDistance) ~= "number" or p.CameraMinZoomDistance ~= 8 then
+			p.CameraMinZoomDistance = 8
+		end
+		if type(p.CameraMaxZoomDistance) ~= "number" or p.CameraMaxZoomDistance ~= 12 then
+			p.CameraMaxZoomDistance = 12
+		end
+	end)
+end
+
 local function carryBasis(): CFrame
 	local okHead, rawHead = finiteVector3(PickaxeCarry.CARRY_HEAD_DIR)
 	-- Pass 12 round 15: a zero or non-finite head direction falls back to the designed sling axis.
@@ -382,6 +401,10 @@ function PickaxeCarry.step(dt)
 		st.weight = math.max(0, st.weight - rate)
 	end
 	local weight = st.weight
+	-- Pass 16 round 10: never render the sling while a camera can sit first-person or inside the shoulder.
+	if weight > 0 then
+		protectCarryCamera()
+	end
 	local eased = weight * weight * (3 - 2 * weight)
 	st.carrying = target == 1 and weight > 0
 	if weight <= 0 then

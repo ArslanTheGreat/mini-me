@@ -1,5 +1,12 @@
 ### [2026-12-17 03:34] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 10: PickaxeCarry protects third-person camera bounds while the shoulder carry renders (TEST ONLY)**
+
+Another script or player setting could put the camera in Classic-free first person or inside the 8-12 stud third-person range while the shoulder sling was active, clipping the pickaxe into the lens.
+PickaxeCarry.step now calls a pure-range camera guard while carry weight is above zero that restores Classic mode and the 8/12 zoom bounds only when they differ. Focused pass 16 round 10 test passes; all 513 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:34] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 09: PickaxeCarry.carryHandleCFrame shifts the sling clear of a hat or hair accessory (TEST ONLY)**
 
 The carry offset always used the bare-head sling offset, so a hat or hair accessory on the head could intersect the pickaxe head and lens side of the sling.
