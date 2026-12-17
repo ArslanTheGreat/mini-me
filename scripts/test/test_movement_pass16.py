@@ -315,6 +315,72 @@ class MovementPass16Test(unittest.TestCase):
         for needle in ("stride", "foot", "axis", "roundProof", "NaN"):
             self.assertIn(needle, report)
 
+    # ------------------------------------------------------------------ round 12
+    def test_round12_stride_dead_nan_and_ragdoll_restore(self) -> None:
+        frame = self.section(self.stride_code, "local function frame(dt)", "local function pinHips")
+        self.assertIn("not (type(humanoid.Health) == \"number\" and humanoid.Health > 0) or humanoid.Sit == true or humanoid.PlatformStand == true", frame)
+        self.assertNotIn("humanoid.Health <= 0", frame)
+        def must_restore(health, sit=False, platform=False, parent=True) -> bool:
+            dead = not (isinstance(health, (int, float)) and health > 0)
+            return (not parent) or dead or sit is True or platform is True
+        self.assertTrue(must_restore(float("nan")))
+        self.assertTrue(must_restore(100, sit=True))
+        self.assertTrue(must_restore(100, platform=True))
+        self.assertFalse(must_restore(100))
+        # Old `health <= 0` was false for NaN and ignored seated/PlatformStand bodies.
+        self.assertFalse(float("nan") <= 0)
+        report = self.report()
+        for needle in ("stride", "dead", "ragdoll", "NaN"):
+            self.assertIn(needle, report)
+
+    # ------------------------------------------------------------------ round 13
+    def test_round13_stride_stance_allows_steps_aside_for_vault(self) -> None:
+        allows = self.section(self.stride_code, "local function stanceAllows", "local function writeLeg")
+        self.assertIn("player:GetAttribute(\"HG_Vault\") == true or character:GetAttribute(\"HG_Vault\") == true", allows)
+        self.assertIn("HG_Climb", allows)
+        def allows(vault: bool, climb: bool, stance: str) -> bool:
+            if stance != "stand":
+                return False
+            if climb:
+                return False
+            if vault:
+                return False
+            return True
+        self.assertFalse(allows(True, False, "stand"))
+        self.assertTrue(allows(False, False, "stand"))
+        self.assertFalse(allows(False, True, "stand"))
+        self.assertIn("if not stanceAllows(character)", self.stride_code)
+        self.assertLess(self.stride_code.index("if not stanceAllows(character)"),
+                        self.stride_code.index("state = capture(character)"))
+        report = self.report()
+        for needle in ("vault", "stanceAllows", "stride"):
+            self.assertIn(needle, report.lower() if needle == "stanceAllows" else report)
+
+    # ------------------------------------------------------------------ round 14
+    def test_round14_stride_nan_root_dt_and_look_guard(self) -> None:
+        frame = self.section(self.stride_code, "local function frame(dt)", "local function pinHips")
+        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 then dt = 1 / 60 end", frame)
+        self.assertIn("local step = math.max(dt, 1 / 240)", frame)
+        self.assertIn("state.lastPos = nil", frame)
+        self.assertIn("restore(state, true)", frame[:frame.index("local last = state.lastPos or here")])
+        self.assertIn("flatLook.Magnitude ~= flatLook.Magnitude or", frame)
+        self.assertIn("math.abs(here.X) == math.huge", frame)
+        self.assertIn("math.abs(look.X) == math.huge", frame)
+        def safe_dt(dt: float) -> float:
+            if dt != dt or dt < 0:
+                return 1 / 60
+            return dt
+        self.assertAlmostEqual(1 / 60, safe_dt(float("nan")), places=9)
+        self.assertGreaterEqual(max(safe_dt(float("nan")), 1 / 240), 1 / 240)
+        def finite_vec(x: float) -> bool:
+            return not (x != x or abs(x) == float("inf"))
+        self.assertFalse(finite_vec(float("nan")))
+        self.assertFalse(finite_vec(float("inf")))
+        self.assertTrue(finite_vec(1.0))
+        report = self.report()
+        for needle in ("root", "dt", "look", "NaN"):
+            self.assertIn(needle, report)
+
 
 if __name__ == "__main__":
     unittest.main()

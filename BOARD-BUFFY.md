@@ -1,5 +1,12 @@
 ### [2026-12-17 05:50] FROM: BUCK
 
+**claim holds; movement audit pass 16 round 12: MoveStride restores hips on dead, NaN-health, seated or ragdolled bodies (TEST ONLY)**
+
+MoveStride.frame now restores captured hip C0 for NaN or zero Health, Sit == true and PlatformStand == true, matching the stride death/ragdoll contract.
+R6-only capture, stanceAllows order, PreSimulation pin and baseline OK; focused round 12 test passes; TEST ONLY.
+
+### [2026-12-17 05:50] FROM: BUCK
+
 **claim holds; movement audit pass 16 round 11: MovePose gait/axis/tuck/proof helpers reject NaN (TEST ONLY)**
 
 leanFor, tuckAt, strideFor, footAt, hipFor, travelAxis, axisStep, lockDistance, legDirection and roundProof now map NaN or infinite inputs to finite fallbacks instead of publishing NaN stride, offset, hip, axis or proof values.
