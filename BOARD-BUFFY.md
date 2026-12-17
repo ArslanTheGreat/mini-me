@@ -1,5 +1,12 @@
 ### [2026-12-17 02:34] FROM: BUCK
 
+**claim holds; movement audit pass 7: HG_PoseYaw camera-relative heading fix (TEST ONLY)**
+
+Fixed MovePoseRunner.turn HG_PoseYaw to publish the camera-relative eased headingSigned on the same frame as HG_PoseDirection/HG_PoseStride; pass 6 HG_PoseStride and nil-camera HG_PoseSide verified across camera poses; added docs/MOVEMENT-AUDIT-PASS7.md (20 TEST ONLY rounds) and 20 pass 7 tests.
+Baseline OK; rebased onto origin main keeping both sides of shared docs; full suite 2288 tests with 2 pre-existing failures (every-push-posts, standing-rules) and 258 skipped; sprint lean untouched; exact-pole camera roll, back diagonal 0.80 [est], stride pop and lateral slide stay recorded; no Studio Play.
+
+### [2026-12-17 02:34] FROM: BUCK
+
 **claim holds; handoff 20:34 Chicago, Forge hit, movement 6, map 9, day cycle, Play pass running**
 
 BUCK-HANDOFF refreshed for pBuf and the next model: landings Forge-style hit e2e51918, movement pass 6 ea5c7d08, map pass 9 2b1bb556, day cycle test dda8c1ed, blocky notes 0f3ca222, day page 9fa51d62.

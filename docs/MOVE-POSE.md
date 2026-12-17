@@ -59,8 +59,12 @@ the pinned baseline line numbers kept. `HG_PoseStride` eases from the camera-rel
 (the `HG_PoseDirection` row, 1.00 forward, 0.95 forward diagonal, 0.85 strafe, 0.80 back diagonal,
 0.75 back) instead of the world-axis `MovePose.directionOf` row, so a rotated camera no longer
 shows a mismatch between `HG_PoseStride` and `HG_PoseDirection`; the gait still reads
-`HG_PoseDirection` and `HG_StrideScale`. At the exact camera pole camera roll and heading are one
-degree of freedom and the flat heading still rotates with the roll (recorded, not changed).
+`HG_PoseDirection` and `HG_StrideScale`. `HG_PoseYaw` is also written in `turn` from that same
+camera-relative eased heading (`headingSigned`), so under a rotated camera it matches the
+`HG_PoseDirection` row yaw (0 forward, 45 forward diagonal, 90 strafe, 135/-135 back diagonal,
+180 back) instead of the world-axis travel yaw; at the exact camera pole camera roll and heading
+are one degree of freedom and the flat heading still rotates with the roll (recorded, not
+changed).
 
 ## Lean per speed
 
