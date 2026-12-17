@@ -62,4 +62,25 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round07.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - reveal ease-out grow curve
+
+- **Fault / gap:** the reveal card grew linearly and stopped hard at full size, so the entrance felt mechanical.
+- **Fix:** after the existing `grow = math.min(1, t / 0.45)` line, eased it with `grow = 1 - (1 - grow) * (1 - grow)` so width, height and backdrop settle smoothly. 150 -> 264 px width, card aspect, 3 s close and skip keys stay.
+- **Test:** `scripts/test/test_card_pass3_round08.py` failed first, then passed; pass 1 round 16 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - reveal long-name layout and wider chip
+
+- **Fault / gap:** a long girl name on the reveal card stayed on one 26 px line and clipped off the card edge; the chip also cut off long names badly at 196 px.
+- **Fix:** the name label now spans y -112 to -44 (68 px tall, 32 px side inset), wraps at `TextSize = 26` and bottom-aligns centred, keeping a 20 px gap below the chip at -132. The chip widened to 220 px and uses `Enum.TextTruncate.AtEnd`. Reveal timing, keys and card aspect stay.
+- **Test:** `scripts/test/test_card_pass3_round09.py` failed first, then passed; pass 1 round 16 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - reveal chip neutral stone border
+
+- **Fault / gap:** the reveal chip was a flat dark pill with a corner but no edge, so on the dark reveal backdrop its outline disappeared.
+- **Fix:** added a `UIStroke` on `revealChip` in neutral stone `Color3.fromRGB(110, 103, 92)`, thickness 1, transparency 0.25. Chip size, label, tap and corner stay.
+- **Test:** `scripts/test/test_card_pass3_round10.py` failed first, then passed; pass 1 round 16 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
