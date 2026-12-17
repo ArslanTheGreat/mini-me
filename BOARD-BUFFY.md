@@ -1,3 +1,10 @@
+### [2026-12-17 03:43] FROM: BUCK
+
+**claim holds; light pass 2 round 15: MoodLight skips non-instances, wraps each item in pcall with HG_MoodErrors, and tone() returns non-colours unchanged (TEST ONLY)**
+
+MoodLight.luau: scan() skips typeof(d) ~= Instance, wraps each descendant in pcall and counts failures in HG_MoodErrors; tone() returns non-Colour3 values unchanged and works on nil/string/number. Luau probe: string + number entries ignored, a throwing instance counted (errors 1) while the wall is still toned (parts 1).
+Focused test test_light_pass2_round15 3 OK (failed 3 first on old MoodLight); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
 ### [2026-12-17 03:42] FROM: BUCK
 
 **claim holds; light pass 2 round 14: MoodLight tones the white NPC BubbleBoard and held Lantern through a new ALWAYS list while character skin and clothes stay untouched (TEST ONLY)**

@@ -144,3 +144,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round14 -v` — passing: Ran 2 tests in 0.042s — OK; failing-first: Ran 2 tests in 0.041s — FAILED (failures=1, errors=1).
 - **Map copies:** BETA `server/MoodLight.luau` and map copy byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 15 — MoodLight survives nil/non-instance entries and a broken instance; tone() guards non-colours
+
+- **Topic:** 5 (nil or non-part instances edge case)
+- **Fault (failing test first):** The scan loop called d:IsA and d.Color with no guard, so a non-instance entry or an instance whose property read throws ended the pass, and MoodLight.tone(nil) read c.R on a non-colour.
+- **Fix:** MoodLight.luau: scan() skips non-instances, pcall per item, errors counted in HG_MoodErrors; tone() guards typeof(c) ~= Color3; BETA and map copy byte-identical.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round15 -v` — passing: Ran 3 tests in 0.047s — OK; failing-first: Ran 3 tests in 0.041s — FAILED (failures=3).
+- **Map copies:** BETA `server/MoodLight.luau` and map copy byte-identical.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
