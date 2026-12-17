@@ -1,3 +1,83 @@
+## Update 2026-12-17 15:25 Central (Thursday) (BUCK) - world audit pass 5 round 16 (TEST ONLY)
+
+- Fault: BETA FallSave leaked CharacterAdded connections and old callbacks could clear new state. Fix: BETA ports map watchConns guard and cleanup.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:25 Central (Thursday) (BUCK) - world audit pass 5 round 15 (TEST ONLY)
+
+- Fault: BETA counted early descent before dark_tier accept. Fix: BETA requires accepted dark_tier step like map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:25 Central (Thursday) (BUCK) - world audit pass 5 round 14 (TEST ONLY)
+
+- Fault: BETA sweepCheck skipped Seams.all and did not stash changes. Fix: BETA ports map Seams.all sweep and stash.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:25 Central (Thursday) (BUCK) - world audit pass 5 round 13 (TEST ONLY)
+
+- Fault: BETA payDaily lost rewards with no well or failed addDust. Fix: BETA ports map retry and paid guard.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:23 Central (Thursday) (BUCK) - world audit pass 5 round 12 (TEST ONLY)
+
+- Fault: BETA accept had no toast feedback. Fix: BETA sets accepted and already-active starter toasts like map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:23 Central (Thursday) (BUCK) - world audit pass 5 round 11 (TEST ONLY)
+
+- Fault: BETA errored or skipped setup if nodes folder was missing. Fix: guard oldNodes and stash with if nodes like map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:23 Central (Thursday) (BUCK) - world audit pass 5 round 10 (TEST ONLY)
+
+- Fault: BETA surface seams lacked base rock/FloorY. Fix: BETA matches map 3.4 offset, FloorY and Base rock.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:23 Central (Thursday) (BUCK) - world audit pass 5 round 9 (TEST ONLY)
+
+- Fault: BETA pale lerped to white 0.45. Fix: BETA uses map dark 72,74,80 lerp 0.70.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:22 Central (Thursday) (BUCK) - world audit pass 5 round 8 (TEST ONLY)
+
+- Fault: BETA seam face/shards/cracks answered queries and touches. Fix: all three get CanQuery and CanTouch false like map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:22 Central (Thursday) (BUCK) - world audit pass 5 round 7 (TEST ONLY)
+
+- Fault: BETA brazier bowl was Neon bright. Fix: BETA matches map muted Glass bowl and fire colour.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:22 Central (Thursday) (BUCK) - world audit pass 5 round 6 (TEST ONLY)
+
+- Fault: BETA quest board colours were too bright. Fix: BETA matches map muted marker and post colours.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:22 Central (Thursday) (BUCK) - world audit pass 5 round 5 (TEST ONLY)
+
+- Fault: BETA beacon cap was Neon 0.45. Fix: BETA matches map Glass cap Transparency 0.70.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:21 Central (Thursday) (BUCK) - world audit pass 5 round 4 (TEST ONLY)
+
+- Fault: BETA shaft lanterns were Neon with 1.15 glow. Fix: BETA matches map Glass colour and 0.9 glow.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:21 Central (Thursday) (BUCK) - world audit pass 5 round 3 (TEST ONLY)
+
+- Fault: BETA mouth lamp was Neon and warm bright. Fix: BETA matches map Glass 185,146,96 part and light.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:21 Central (Thursday) (BUCK) - world audit pass 5 round 2 (TEST ONLY)
+
+- Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:21 Central (Thursday) (BUCK) - world audit pass 5 round 1 (TEST ONLY)
+
+- Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:19 Central (Thursday) (BUCK) - card pass 8 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files, card tests, card docs and feed edited.

@@ -448,9 +448,11 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 
 	-- Pass 139: 0.45, not 0.62. A near-white face under a 2.6 lamp washed out to one pale block; a face
 	-- midway to white keeps the cut reading as stone and lets the bright crack lines carry the eye.
-	local pale = tier.seamColor:Lerp(Color3.fromRGB(255, 255, 255), 0.45)
+	local pale = tier.seamColor:Lerp(Color3.fromRGB(72, 74, 80), 0.70)
 	local face = part(model, "Cut face", Vector3.new(4.6, 4.2, 0.7), cf * CFrame.new(0, 1.5, 1.05), pale, Enum.Material.Slate)
 	face.CanCollide = false
+	face.CanQuery = false
+	face.CanTouch = false
 
 	for k = 1, 6 do
 		local shard = Instance.new(if k % 2 == 0 then "WedgePart" else "Part")
@@ -461,6 +463,8 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 			shardPart.Color = if k % 2 == 0 then tier.seamColor else tier.rock
 			shardPart.Transparency = if k % 2 == 0 then 0.2 else 0.05
 			shardPart.CanCollide = false
+		shardPart.CanQuery = false
+		shardPart.CanTouch = false
 			shardPart.CastShadow = false
 			shardPart.CFrame = cf
 				* CFrame.new(rng:NextNumber(-1.6, 1.6), rng:NextNumber(0.4, 2.6), rng:NextNumber(-1.6, 1.6))
@@ -481,6 +485,8 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 			{ Transparency = 0.05 }
 		)
 		crack.CanCollide = false
+	crack.CanQuery = false
+	crack.CanTouch = false
 		crack.CastShadow = false
 	end
 
@@ -766,11 +772,11 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		stageLight.Parent = model:FindFirstChild("Arena floor")
 		for _, side in ipairs({ -1, 1 }) do
 			part(model, "Brazier", Vector3.new(1.6, 5, 1.6), CFrame.new(x + side * 14, y + 2.5, stageZ + 14), IRON, Enum.Material.CorrodedMetal)
-			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(255, 120, 60), Enum.Material.Neon)
+			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(190, 100, 55), Enum.Material.Glass)
 			local fire = Instance.new("PointLight")
 			fire.Range = 28
 			fire.Brightness = 0.9
-			fire.Color = Color3.fromRGB(255, 130, 70)
+			fire.Color = Color3.fromRGB(190, 105, 60)
 			fire.Shadows = false
 			fire.Parent = bowl
 			local m = Instance.new("Fire")
@@ -825,7 +831,10 @@ local function surfaceSeams(holder: Instance, nodes: Instance, MiningService: an
 		local hit = workspace:Raycast(Vector3.new(x, origin.Y + 80, z), Vector3.new(0, -160, 0), params)
 		local ground = if hit and hit.Normal.Y > 0.55 then hit.Position else Vector3.new(x, origin.Y + 1, z)
 		if hit ~= nil or ground.Y > -1000 then
-			local seamModel = seam(holder, def, 200 + i, CFrame.new(ground + Vector3.new(0, 2.2, 0)))
+			local seamModel = seam(holder, def, 200 + i, CFrame.new(ground + Vector3.new(0, 3.4, 0)))
+			-- the whole seam box stays above the floor, and its root rock fills the gap down to the ground
+			seamModel:SetAttribute("FloorY", ground.Y)
+			part(seamModel, "Base rock", Vector3.new(5.4, 2, 5.4), CFrame.new(ground.X, ground.Y + 1, ground.Z), def.rock, def.rockMaterial, { CanCollide = false, CanQuery = false, CanTouch = false })
 			-- the very first seam a player meets takes three hits, not four
 			seamModel:SetAttribute("Hits", 3)
 			seamModel.Name = "VillageOutcrop_" .. i
@@ -988,11 +997,11 @@ function Cavern.start()
 	part(mouthModel, "Landing", Vector3.new(12, 0.8, 11), CFrame.new(Cavern.ENTRY.X, mouthY - 0.4, Cavern.ENTRY.Z + 3.5), STONE, Enum.Material.Cobblestone)
 	-- Above the walk, under the chipped lintel: at y 5.90..7.30 it stood at head height over the mouth floor
 	-- and a walk north stopped on it at z 872.77 (measured pass 132). Now 10.50..11.90, 7.50 of headroom.
-	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, mouthY + 8.2, Cavern.ENTRY.Z + 3.5), Color3.fromRGB(255, 200, 140), Enum.Material.Neon)
+	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, mouthY + 8.2, Cavern.ENTRY.Z + 3.5), Color3.fromRGB(185, 146, 96), Enum.Material.Glass)
 	local ml = Instance.new("PointLight")
 	ml.Range = 28
 	ml.Brightness = 1.1
-	ml.Color = Color3.fromRGB(255, 198, 140)
+	ml.Color = Color3.fromRGB(185, 146, 96)
 	ml.Shadows = false
 	ml.Parent = mouthLamp
 	walkway(holder, Cavern.ENTRY.X, Cavern.ENTRY.Z - 12, Cavern.ENTRY.Z - 1, mouthY, 10)
@@ -1015,7 +1024,7 @@ function Cavern.start()
 
 	-- Round 13: warm lanterns on the long stairs so no step is more than 22 studs from a light.
 	for _, stop in ipairs({ { -40, 964 }, { -55, 979 }, { -70, 994 }, { -86, 1068 }, { -102, 1084 } }) do
-		local lamp = part(shaft, "Shaft lantern", Vector3.new(0.8, 1.0, 0.8), CFrame.new(Cavern.ENTRY.X + 5.5, stop[1] + 5, stop[2]), Color3.fromRGB(255, 204, 132), Enum.Material.Neon)
+		local lamp = part(shaft, "Shaft lantern", Vector3.new(0.8, 1.0, 0.8), CFrame.new(Cavern.ENTRY.X + 5.5, stop[1] + 5, stop[2]), Color3.fromRGB(185, 148, 92), Enum.Material.Glass)
 		lamp.Anchored = true
 		lamp.CanCollide = false
 		lamp.CanQuery = false
@@ -1024,8 +1033,8 @@ function Cavern.start()
 		local glow = Instance.new("PointLight")
 		glow.Name = "ShaftGlow"
 		glow.Range = 22
-		glow.Brightness = 1.15
-		glow.Color = Color3.fromRGB(255, 198, 132)
+		glow.Brightness = 0.9
+		glow.Color = Color3.fromRGB(185, 148, 96)
 		glow.Shadows = false
 		glow.Parent = lamp
 	end
@@ -1072,8 +1081,10 @@ function Cavern.start()
 
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local oldNodes = {}
-	for _, c in ipairs(nodes:GetChildren()) do
-		oldNodes[c] = true
+	if nodes then
+		for _, c in ipairs(nodes:GetChildren()) do
+			oldNodes[c] = true
+		end
 	end
 	local MiningService = require(script.Parent:WaitForChild("MiningService"))
 	-- Start one regrow loop before the seams below are built; regrow reads the folder children each second.
@@ -1214,7 +1225,7 @@ function Cavern.start()
 			glow.Brightness = 0.5
 			glow.Color = colour
 			glow.Parent = pillar
-			local cap = part(beacon, name .. " cap", Vector3.new(7, 7, 7), CFrame.new(x, y + 168, z), colour, Enum.Material.Neon, { Transparency = 0.45, CanCollide = false })
+			local cap = part(beacon, name .. " cap", Vector3.new(7, 7, 7), CFrame.new(x, y + 168, z), colour, Enum.Material.Glass, { Transparency = 0.70, CanCollide = false })
 			-- the sun washes the neon beam out, so the name is written on it too
 			local label = Instance.new("BillboardGui")
 			label.Size = UDim2.fromOffset(320, 90)
@@ -1247,7 +1258,7 @@ function Cavern.start()
 		local spawnX = if sp then sp.Position.X else 4000
 		local sy = if sp then sp.Position.Y else 0
 		local sz = if sp then sp.Position.Z else 812
-		local board = part(beacon, "Quest marker", Vector3.new(11, 4.4, 0.4), CFrame.new(spawnX, sy + 9.5, sz - 4), Color3.fromRGB(250, 244, 230), Enum.Material.SmoothPlastic, { CanCollide = false })
+		local board = part(beacon, "Quest marker", Vector3.new(11, 4.4, 0.4), CFrame.new(spawnX, sy + 9.5, sz - 4), Color3.fromRGB(160, 152, 136), Enum.Material.SmoothPlastic, { CanCollide = false })
 		for _, face in ipairs({ Enum.NormalId.Back, Enum.NormalId.Front }) do
 			local gui = Instance.new("SurfaceGui")
 			gui.Name = "QuestText"
@@ -1272,7 +1283,7 @@ function Cavern.start()
 			line.Text = "VIOLET: MINE    TURQUOISE: DEEP WELL"
 			line.Parent = gui
 		end
-		part(beacon, "Quest post", Vector3.new(0.7, 8, 0.7), CFrame.new(sx, sy + 4, sz - 4), Color3.fromRGB(228, 178, 106), Enum.Material.WoodPlanks, { CanCollide = false })
+		part(beacon, "Quest post", Vector3.new(0.7, 8, 0.7), CFrame.new(sx, sy + 4, sz - 4), Color3.fromRGB(180, 140, 84), Enum.Material.WoodPlanks, { CanCollide = false })
 		beacon.Parent = holder
 	end
 
@@ -1497,24 +1508,26 @@ function Cavern.start()
 	end
 	-- Round 7: Boot clears the old BETA_Nodes children right after this function returns.
 	-- Hold the new seam models outside the folder for that cleanup, then put them back.
-	local stash = Instance.new("Folder")
-	stash.Name = "SeamStash"
-	stash.Parent = holder
-	for _, c in ipairs(nodes:GetChildren()) do
-		if not oldNodes[c] then
-			c.Parent = stash
-		end
-	end
-	task.defer(function()
-		if nodes and nodes.Parent then
-			for _, c in ipairs(stash:GetChildren()) do
-				c.Parent = nodes
+	if nodes then
+		local stash = Instance.new("Folder")
+		stash.Name = "SeamStash"
+		stash.Parent = holder
+		for _, c in ipairs(nodes:GetChildren()) do
+			if not oldNodes[c] then
+				c.Parent = stash
 			end
 		end
-		if stash.Parent then
-			stash:Destroy()
-		end
-	end)
+		task.defer(function()
+			if nodes and nodes.Parent then
+				for _, c in ipairs(stash:GetChildren()) do
+					c.Parent = nodes
+				end
+			end
+			if stash.Parent then
+				stash:Destroy()
+			end
+		end)
+	end
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder
 end

@@ -409,7 +409,7 @@ local function lanternAt(cf, parent, big)
 	local pane = part("Lantern pane", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.5, 0.7, 0.5), P.glass, M.Glass, wood)
 	local light = Instance.new("PointLight")
 	light.Color = P.flame
-	light.Brightness = big and 1.25 or 1.15
+	light.Brightness = big and 1.15 or 1.15
 	light.Range = big and 20 or 17
 	light.Shadows = false
 	light.Parent = pane

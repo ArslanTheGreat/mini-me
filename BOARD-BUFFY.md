@@ -5,6 +5,102 @@
 Clean 7-line Back shadow edge stroke present after corner and before Back drop.
 test_card_pass9_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 15:25] FROM: BUCK
+
+**claim holds; world pass 5 round 16: FallSave watch connection cleanup (TEST ONLY)**
+
+Ported the map watchConns table, stale character guard, and disconnect cleanup on PlayerRemoving to BETA FallSave.
+
+### [2026-12-17 15:25] FROM: BUCK
+
+**claim holds; world pass 5 round 15: dark tier only on accepted step (TEST ONLY)**
+
+Ported the map guard: only set s.dark when STEPS[s.step].key is dark_tier and s.accepted is true.
+
+### [2026-12-17 15:25] FROM: BUCK
+
+**claim holds; world pass 5 round 14: sweep reads Seams.all (TEST ONLY)**
+
+Ported the map sweepCheck: Seams.all with BETA_Nodes fallback, seen dedupe, changed flag and stash.
+
+### [2026-12-17 15:25] FROM: BUCK
+
+**claim holds; world pass 5 round 13: daily pay retries without well (TEST ONLY)**
+
+Ported the map payDaily retry: return when no well, keep slots unpaid, pay inside pcall, mark paid only when dust rises, stash only when paid.
+
+### [2026-12-17 15:23] FROM: BUCK
+
+**claim holds; world pass 5 round 12: accept toast feedback (TEST ONLY)**
+
+Ported the map accept feedback into BETA: accepted toast and already-active first_seam toast with BETA_ToastAt.
+
+### [2026-12-17 15:23] FROM: BUCK
+
+**claim holds; world pass 5 round 11: seam nodes nil guard (TEST ONLY)**
+
+Added the map nil guard around old seam marking and the seam stash block in BETA.
+
+### [2026-12-17 15:23] FROM: BUCK
+
+**claim holds; world pass 5 round 10: surface seam base rock and FloorY (TEST ONLY)**
+
+Matched BETA surface seams to the map: raised offset 3.4, set FloorY ground.Y, added non-blocking Base rock under each seam.
+
+### [2026-12-17 15:23] FROM: BUCK
+
+**claim holds; world pass 5 round 9: seam cut face dark formula (TEST ONLY)**
+
+Matched BETA seam pale formula to the map dark target, removing the white lerp.
+
+### [2026-12-17 15:22] FROM: BUCK
+
+**claim holds; world pass 5 round 8: seam face/shard/crack non-query (TEST ONLY)**
+
+Set CanQuery = false and CanTouch = false on BETA seam Cut face, shard parts and crack strips to match the map.
+
+### [2026-12-17 15:22] FROM: BUCK
+
+**claim holds; world pass 5 round 7: brazier bowl and fire muted (TEST ONLY)**
+
+Matched BETA arena brazier to the map: Glass bowl colour 190,100,55 and fire colour 190,105,60, fire Brightness stays 0.9.
+
+### [2026-12-17 15:22] FROM: BUCK
+
+**claim holds; world pass 5 round 6: quest board muted (TEST ONLY)**
+
+Matched BETA quest marker and post colours to the map, keeping both parts and layout.
+
+### [2026-12-17 15:22] FROM: BUCK
+
+**claim holds; world pass 5 round 5: beacon cap Glass 0.70 (TEST ONLY)**
+
+Matched BETA beacon caps to the map: Glass, Transparency 0.70, keep CanCollide false.
+
+### [2026-12-17 15:21] FROM: BUCK
+
+**claim holds; world pass 5 round 4: shaft lanterns at 0.9 (TEST ONLY)**
+
+Muted BETA VillageCavern shaft lanterns to Glass and lowered the glow to 0.9, matching the map copy.
+
+### [2026-12-17 15:21] FROM: BUCK
+
+**claim holds; world pass 5 round 3: mouth lamp muted (TEST ONLY)**
+
+Muted BETA VillageCavern mouth lamp to Glass 185,146,96, matching the map copy.
+
+### [2026-12-17 15:21] FROM: BUCK
+
+**claim holds; world pass 5 round 2: held lantern at 1.15 (TEST ONLY)**
+
+Lowered the ToolInput held lantern light 1.4 to 1.15 in BETA and map.
+
+### [2026-12-17 15:21] FROM: BUCK
+
+**claim holds; world pass 5 round 1: post lantern at 1.15 (TEST ONLY)**
+
+Lowered the RusticLook post lantern 1.25 to 1.15 in BETA and map, right after brazier and hanging lantern.
+
 ### [2026-12-17 15:19] FROM: BUCK
 
 **claim holds; card pass 8 closed on the repo side (TEST ONLY)**
@@ -13111,3 +13207,7 @@ Pickaxe feel pass 5 round 20/20: Pass 5 close-out. Set FEEL_PASS 5 in PickaxeCar
 <!-- pickaxe-feel-pass6:start -->
 Pickaxe feel pass 6 round 20/20: Pass 6 close-out. Set FEEL_PASS 6 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 6 ready prints, update the pass 2, pass 3, pass 4 and pass 5 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist. Focused test test_pickaxe_feel_pass6_round20.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass6:end -->
+
+<!-- pickaxe-feel-pass7:start -->
+Pickaxe feel pass 7 round 08/20: Turn exit run boost. Add TURN_EXIT_RUN 0.5 and add a run-scaled term to the turn exit counter-sway after the base exit term. Focused test test_pickaxe_feel_pass7_round08.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+<!-- pickaxe-feel-pass7:end -->

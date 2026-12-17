@@ -203,9 +203,13 @@ function FallSave.start()
 	started = true
 	fixStraySpawns()
 	RunService.Heartbeat:Connect(step)
+	local watchConns = {}
 	local function watchPlayer(player: Player)
-		player.CharacterAdded:Connect(function()
+		watchConns[player] = player.CharacterAdded:Connect(function(char)
 			task.wait(1)
+			if player.Character ~= char then
+				return
+			end
 			last[player] = nil
 			cool[player] = nil
 			stuck[player] = nil
@@ -216,6 +220,11 @@ function FallSave.start()
 	end
 	Players.PlayerAdded:Connect(watchPlayer)
 	Players.PlayerRemoving:Connect(function(player)
+		local conn = watchConns[player]
+		if conn then
+			conn:Disconnect()
+		end
+		watchConns[player] = nil
 		last[player] = nil
 		cool[player] = nil
 		saves[player] = nil
