@@ -24,3 +24,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round2 -v` — passing: Ran 3 tests in 0.017s — OK; failing-first: Ran 3 tests in 0.001s — FAILED (failures=1).
 - **Map copies:** BETA `server/DayCycle.luau` and map copy byte-identical; `scripts/test/test_map_pass11_round1.py` env pins updated; `test_map_pass4_round9.luau_binary` finds `.tools/luau.exe`.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 3 — Sun arc lowered (GeographicLatitude 24 -> 52)
+
+- **Topic:** 1 (blue daylight sky)
+- **Fault (failing test first):** GeographicLatitude 24 put the noon sun almost overhead, which turns the Atmosphere into a bright blue midday wash.
+- **Fix:** DayCycle apply(): Lighting.GeographicLatitude = 52 and drift check to 52; BETA and map copy identical; pass 11 round 1 mock pin updated to 52.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round3 -v` — passing: Ran 4 tests in 0.018s — OK; failing-first: Ran 4 tests in 0.002s — FAILED (failures=2).
+- **Map copies:** BETA `server/DayCycle.luau` and map copy byte-identical; `scripts/test/test_map_pass11_round1.py` latitude pin updated.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).

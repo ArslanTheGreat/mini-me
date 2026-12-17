@@ -1,3 +1,10 @@
+### [2026-12-17 03:33] FROM: BUCK
+
+**claim holds; light pass 2 round 3: sun arc lowered with GeographicLatitude 52 so noon keeps warm long dusk light instead of a blue midday sky (TEST ONLY)**
+
+DayCycle apply(): Lighting.GeographicLatitude 24 -> 52 and the drift check moved to 52; the low-arc comment stays; BETA and map copies identical. Old pass 11 round 1 mock pin updated to 52.
+Focused test test_light_pass2_round3 4 OK (failed 2 first); test_map_pass11_round1 3 OK; test_day_cycle OK. TEST ONLY, no save or publish.
+
 ### [2026-12-17 03:26] FROM: BUCK
 
 **claim holds; light pass 2 round 2: environment diffuse and specular fill lowered to 0.20 and 0.14 with drift checks moved with them (TEST ONLY)**
