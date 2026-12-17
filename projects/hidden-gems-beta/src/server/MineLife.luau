@@ -400,6 +400,8 @@ local function resetVitals(player: Player)
 	-- Pass 11 round 16: the swing clock belongs to the old life too, so a respawned player can swing
 	-- at once instead of waiting out the cooldown from before the death.
 	swingAt[player] = nil
+	-- Pass 7 round 20: a refusal from the old life must not stick on the respawned player.
+	player:SetAttribute("HG_LastRefusal", nil)
 end
 
 local function startHealthLoop()

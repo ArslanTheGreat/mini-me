@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 7 ROUND 20
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass7_round20.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round20  # before fix
+F
+======================================================================
+FAIL: test_reset_vitals_clears_refusal (scripts.test.test_pickaxe_pass7_round20.PickaxePass7Round20Test.test_reset_vitals_clears_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass7_round20.py", line 18, in test_reset_vitals_clears_refusal
+    self.assertIn('player:SetAttribute("HG_LastRefusal", nil)', reset)
+AssertionError: 'player:SetAttribute("HG_LastRefusal", nil)' not found in 'local function resetVitals(player: Player)\n\tplayer:SetAttribute("Mine_Health", MAX_HEALTH)\n\tplayer:SetAttribute("Mine_LastHit", 0)\n\tlastHit[player] = nil\n\t\n\t\n\tswingAt[player] = nil\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round20  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
