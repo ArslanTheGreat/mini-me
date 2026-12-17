@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:23 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 08: Return rhythm (TEST ONLY)
+
+- **Round 08:** Every swing returned to the shoulder at the same pace, so left and right diagonals lost their timing identity. Add RHYTHM_RETURN { 1.0, 0.94, 1.06 } and returnRhythmFor(stage) clamped to 0.85..1.25, scale the softened return pull by rhythmReturn in step, and update the pass 2 round 6 pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round08.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:20 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 07: Speed-scaled bob rates (TEST ONLY)
 
 - **Round 07:** Walk and sprint bob rates stayed fixed, so the cadence stopped tracking how fast the player actually moved. Add WALK_RATE_SPEED 0.35 and SPRINT_RATE_SPEED 0.25 and scale walkRate by pace and sprintRate by run before the waves are computed. Focused test `scripts/test/test_pickaxe_feel_pass4_round07.py` failed first then passed.

@@ -1,3 +1,9 @@
+### [2026-12-17 14:23] FROM: BUCK
+
+**claim holds; pickaxe feel pass 4 round 08: Return rhythm (TEST ONLY)**
+
+Add RHYTHM_RETURN { 1.0, 0.94, 1.06 } and returnRhythmFor(stage) clamped to 0.85..1.25, scale the softened return pull by rhythmReturn in step, and update the pass 2 round 6 pin. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:20] FROM: BUCK
 
 **claim holds; pickaxe feel pass 4 round 07: Speed-scaled bob rates (TEST ONLY)**

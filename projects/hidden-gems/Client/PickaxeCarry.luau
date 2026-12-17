@@ -18,6 +18,7 @@ PickaxeCarry.BLEND_SECONDS = 0.2
 PickaxeCarry.OFF_BLEND_SECONDS = 0.12
 PickaxeCarry.RETURN_BLEND_SECONDS = 0.24
 PickaxeCarry.RHYTHM_RELEASE = { 1.0, 1.08, 1.16 }
+PickaxeCarry.RHYTHM_RETURN = { 1.0, 0.94, 1.06 }
 PickaxeCarry.RETURN_HOLD_SECONDS = 0.04
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
@@ -206,6 +207,19 @@ function PickaxeCarry.rhythmFor(stage): number
 		value = 1.0
 	end
 	return math.clamp(value, 0.85, 1.3)
+end
+
+function PickaxeCarry.returnRhythmFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.RHYTHM_RETURN[n]
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 1.0
+	end
+	return math.clamp(value, 0.85, 1.25)
 end
 
 function PickaxeCarry.idleLift(clock: number): number
@@ -719,6 +733,7 @@ function PickaxeCarry.step(dt)
 	local target = PickaxeCarry.targetFor(st.tool, st.character)
 	local rawStage = character:GetAttribute("HG_ComboStage") or character:GetAttribute("HG_SwingStage") or 1
 	local rhythm = PickaxeCarry.rhythmFor(rawStage)
+	local rhythmReturn = PickaxeCarry.returnRhythmFor(rawStage)
 	local rhythmScale = if target == 0 then rhythm else 1.0
 	local doneFlag = character:GetAttribute("HG_SwingDone") == true
 	if target == 1 and doneFlag then
@@ -761,7 +776,7 @@ function PickaxeCarry.step(dt)
 			returnBlend = 0.24
 		end
 		local soften = math.clamp(blend / returnBlend, 0.5, 1)
-		st.weight = math.max(0, st.weight - rate * (1 - soften))
+		st.weight = math.max(0, st.weight - rate * (1 - soften) * rhythmReturn)
 	end
 	local weight = st.weight
 	local eased = weight * weight * (3 - 2 * weight)

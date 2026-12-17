@@ -215,8 +215,7 @@ function PickaxeCarry.returnRhythmFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
-	local rows = PickaxeCarry.RHYTHM_RETURN
-	local value = if type(rows) == "table" and rows[n] ~= nil then tonumber(rows[n]) else 1.0
+	local value = PickaxeCarry.RHYTHM_RETURN[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
 	end
