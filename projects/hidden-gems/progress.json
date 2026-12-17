@@ -1007,7 +1007,7 @@
   ],
   "checks": [
     "NPC pass 2 v794: 20 fresh tests in test_npc_pass2_round01..20 failed first then passed (Ran 20 tests OK); pass 1 + pass 2 NPC regression Ran 40 tests OK; map copies byte-identical; proof ledger and maintain checks clean; full suite recorded in closeout; maintain/tests mirror 4047; final merged full suite Ran 4047 tests, 2 outside-lane pin failures (test_map_pass9_round12 world, test_pickaxe_assets card), skipped 1783, left untouched.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4002 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4058 Python tests mirrored.",
     "The source/content digest gate and local docs/link gate pass through maintain.py with 4062 Python tests mirrored.",
     "World pass 2 round 19 (TEST ONLY): PlayerMoves paramsFor sets IgnoreWater + RespectCanCollide in both copies and copies stay identical; focused test failed first (1 failure, 1 pass) then passed; baseline + pass 23 + round 18 33 OK (skipped=20).",
     "World pass 2 round 20 (TEST ONLY): FallSave BETA and map ray params RespectCanCollide + IgnoreWater and overlap column RespectCanCollide; focused test failed first (2 failures) then passed; round 19 4 OK.",
@@ -1383,8 +1383,8 @@
     "World audit pass 2 round 17: SeamFloor BETA floor top and started fixes are source-tested only; check on TahaLaptop that the seam floor sits flush with the tier floor, repeated starts do not rebuild it, and no duplicate slab appears. TEST ONLY, 0 Studio Play frames; real Studio Play verification remains owed on TahaLaptop.",
     "World audit pass 2 round 18: HoleGrid params and slab query change are source-tested only; check on TahaLaptop that non-colliding decorations and water do not hide holes and that hole-grid slabs support floor rays. TEST ONLY, 0 Studio Play frames; real Studio Play verification remains owed on TahaLaptop."
   ],
-  "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "06620c215145722d1ed87b28e50c34fe487e74d3db5415525a49dce2b576504d",
+  "source_hash": "11cdc36029c34eadc35bd8ba179a5300d71fa0e450f915131c79f75480d9baf9",
+  "content_hash": "9435a6576e522ce9ce43a4d2b2b2e3683f26986a7c1e6d3063bf199a396013ef",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
