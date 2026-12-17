@@ -388,13 +388,14 @@ local function debris(seam: Model, tier: string, rank: Color3, count: number, at
 		piece.AssemblyLinearVelocity = Vector3.new(math.random(-14, 14), math.random(10, 22), math.random(-14, 14))
 		piece.AssemblyAngularVelocity = Vector3.new(math.random(-12, 12), math.random(-12, 12), math.random(-12, 12))
 		task.delay(0.9, function()
-			if slot.token == token then
+			-- Pass 9 round 20: a destroyed pooled chip must not be written by the late fade.
+			if slot.token == token and piece and piece.Parent then
 				slot.tween = TweenService:Create(piece, TweenInfo.new(0.5), { Transparency = 1 })
 				slot.tween:Play()
 			end
 		end)
 		task.delay(1.5, function()
-			if slot.token == token then
+			if slot.token == token and piece and piece.Parent then
 				if slot.tween then
 					slot.tween:Cancel()
 					slot.tween = nil
@@ -431,7 +432,8 @@ local function dust(at: Vector3, colour: Color3)
 		})
 		slot.tween:Play()
 		task.delay(0.5, function()
-			if slot.token == token then
+			-- Pass 9 round 20: a destroyed pooled mote must not be written by the late hide.
+			if slot.token == token and mote and mote.Parent then
 				if slot.tween then
 					slot.tween:Cancel()
 					slot.tween = nil

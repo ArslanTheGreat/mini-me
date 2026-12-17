@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 9 ROUND 20
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round20.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round20  # before fix
+F
+======================================================================
+FAIL: test_pooled_hit_timers_guard_parent (scripts.test.test_pickaxe_pass9_round20.PickaxePass9Round20Test.test_pooled_hit_timers_guard_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round20.py", line 18, in test_pooled_hit_timers_guard_parent
+    self.assertEqual(2, fn.count("if slot.token == token and piece and piece.Parent then"))
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round20  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+EXIT=0

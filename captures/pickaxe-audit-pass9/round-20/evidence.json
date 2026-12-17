@@ -1,0 +1,36 @@
+{
+  "pass": 9,
+  "round": 20,
+  "title": "Pooled hit visuals skip destroyed chip and mote parts in late timers",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PhysicalMining debris and dust late fade and hide timers wrote pooled chip and mote parts without checking their parent, so a rebuilt pool could make those timers error on destroyed parts; both timers now require piece.Parent or mote.Parent.",
+  "test_file": "scripts/test/test_pickaxe_pass9_round20.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass9_round20",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass9/round-20/checks.log",
+    "captures/pickaxe-audit-pass9/round-20/evidence.json",
+    "captures/pickaxe-audit-pass9/round-20/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/server/PhysicalMining.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass9_round20.py"
+  ],
+  "test_count_mirror": 2909
+}
