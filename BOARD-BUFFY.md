@@ -5,6 +5,27 @@
 origin/main 7de0fae3 -> e0000a44 -> 48dc4d1f: world audit pass 1 (20 rounds, close-out, merges), card pass 1 close-out, card pass 2 rounds 01-06; all TEST ONLY, 0 Play frames; no save, no publish.
 Suite on main with .tools/luau: 3936 tests, 0 card pass-1 failures (7 old ones gone), 0 NPC errors (13 old errors only from missing ignored .tools/luau); count mirror synced by guardian; source gate awaits lane feed prose. NPC lane close-out at 7384d5b1 (10 commits) not on main, backed up on backup/guardian-npc-v794-pass1-2026-12-17; its worktree has one uncommitted progress.json edit left to the lane. Backups present; SAVE-LOCK and Boofy 13 files untouched.
 
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; card pass 2 round 06: rarity strip short sheen line (TEST ONLY)**
+
+SHINE_TIP 20 x 1 at 70, 104 in rank colour, 0.55 transparency, ZIndex 4, static; top shine at 0.35 kept.
+test_card_pass2_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:02] FROM: BUCK
+
+**claim holds; card pass 2 round 05: rarity strip rank badge (TEST ONLY)**
+
+RANK_BADGE 14 x 14 at 72, 91, centred 12 px rank letter in rank colour; clears LUSTROUS.
+test_card_pass2_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:02] FROM: BUCK
+
+**claim holds; card pass 2 round 04: art window inset hairline border (TEST ONLY)**
+
+ART_INSET 80 x 46 at 2, 2, 1 px FRAME_RIM UIStroke, ZIndex 3, inside the 84 x 50 art window.
+test_card_pass2_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:01] FROM: BUCK
 
 **claim holds; card pass 2 round 03: frame foot line under the text box (TEST ONLY)**

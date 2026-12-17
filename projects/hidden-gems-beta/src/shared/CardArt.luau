@@ -126,6 +126,8 @@ CardArt.LINE_SIZE = 12
 -- pass 231: the card is 96 x 140 (0.686, the Yu-Gi-Oh! ratio, close to Pokemon 0.716), so the art
 -- window is wider: 84 x 50 at 6, 40, under a solid title bar.
 CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }
+-- pass 232: 1 px inset hairline inside the art window, 2 px from each edge
+CardArt.ART_INSET = { x = 2, y = 2, w = 80, h = 46 }
 -- the drawn face sits in a 54 x 50 stage inside the wide art window, so her face keeps the old
 -- 60 x 56 proportion (1.08 over 1.07) instead of stretching across 84 px
 CardArt.STAGE = { x = 15, y = 0, w = 54, h = 50 }
@@ -138,8 +140,12 @@ CardArt.NAME = { x = 10, y = 6, w = 76, h = 32 }
 -- the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 CardArt.RARITY_BAR = { x = 6, y = 91, w = 84, h = 14 }
 CardArt.RARITY = { x = 10, y = 91, w = 76, h = 14 }
+-- pass 232: right-side rank badge in the rarity strip, 14 x 14 at 72, 91
+CardArt.RANK_BADGE = { x = 72, y = 91, w = 14, h = 14 }
 -- one static 1 px shine line on the top edge of the rarity strip, at 35% transparency
 CardArt.SHINE = { x = 6, y = 91, w = 84, h = 1 }
+-- pass 232: short static sheen line on the bottom right of the rarity strip
+CardArt.SHINE_TIP = { x = 70, y = 104, w = 20, h = 1 }
 -- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
 CardArt.BAND = { x = 6, y = 6, w = 3, h = 128 }
 CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
@@ -588,6 +594,16 @@ function CardArt.draw(parent, g, opts)
 		picture.ZIndex = 2
 		picture.Parent = root
 	end
+	local artInset = frame(art, "Art inset", UDim2.fromOffset(CardArt.ART_INSET.x, CardArt.ART_INSET.y),
+		UDim2.fromOffset(CardArt.ART_INSET.w, CardArt.ART_INSET.h), FRAME_INK)
+	artInset.BackgroundTransparency = 1
+	artInset.ZIndex = 3
+	local artInsetLine = Instance.new("UIStroke")
+	artInsetLine.Name = "Art inset line"
+	artInsetLine.Color = FRAME_RIM
+	artInsetLine.Thickness = 1
+	artInsetLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	artInsetLine.Parent = artInset
 
 	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
@@ -616,6 +632,10 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.SHINE.w, CardArt.SHINE.h), rank.colour)
 	shine.BackgroundTransparency = 0.35
 	shine.ZIndex = 4
+	local sheen = frame(root, "Rarity sheen", UDim2.fromOffset(CardArt.SHINE_TIP.x, CardArt.SHINE_TIP.y),
+		UDim2.fromOffset(CardArt.SHINE_TIP.w, CardArt.SHINE_TIP.h), rank.colour)
+	sheen.BackgroundTransparency = 0.55
+	sheen.ZIndex = 4
 
 	-- 3. the rarity edge band: 3 x 128 at 6, 6, full inner height inside the padding
 	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),
@@ -638,6 +658,9 @@ function CardArt.draw(parent, g, opts)
 	local wordLabel = line(root, "Rarity", CardArt.RARITY.x, CardArt.RARITY.y, CardArt.RARITY.w, CardArt.RARITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
 	wordLabel.ZIndex = 5
+	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
+		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
+	rankBadge.ZIndex = 5
 
 	-- 6b. the ability line in the text box: the short ability name at 12 px BuilderSansBold, never cut
 	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,

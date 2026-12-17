@@ -35,4 +35,25 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round03.py` failed first, then passed; card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - art window inset hairline
+
+- **Fault / gap:** the art window had one dark 1 px outer stroke only, so pictures and the drawn fallback blended into the strip.
+- **Fix:** added `ART_INSET` 80 x 46 at 2, 2 inside the 84 x 50 art window with a 1 px `FRAME_RIM` UIStroke (`Art inset`), transparent fill, ZIndex 3. This gives a double card-art border like a printed card frame, over both portrait and picture.
+- **Test:** `scripts/test/test_card_pass2_round04.py` failed first, then passed; card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - rarity strip rank badge
+
+- **Fault / gap:** the rarity strip showed only the word at left, leaving the right end empty and the rank letter hidden in the token tooltip only.
+- **Fix:** added `RANK_BADGE` 14 x 14 at 72, 91 at ZIndex 5, a centred 12 px `BuilderSansBold` rank letter (`C`, `B`, `A`, `S`, `SS`) in the rank colour, right-aligned inside the strip with 4 px right pad and clearance after the longest word `LUSTROUS`. This matches attribute badges on printed cards.
+- **Test:** `scripts/test/test_card_pass2_round05.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - rarity strip short sheen
+
+- **Fault / gap:** one 84 px shine line at the strip top was the only rarity foil cue, so high ranks did not feel more special.
+- **Fix:** added `SHINE_TIP` 20 x 1 at 70, 104 in the rank colour with 0.55 transparency at ZIndex 4, a short static sheen line on the bottom right of the 14 px strip. The 1 px top shine at 0.35 stays and there is still no tween or animation. This gives a quiet foil corner without banned finishes.
+- **Test:** `scripts/test/test_card_pass2_round06.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
