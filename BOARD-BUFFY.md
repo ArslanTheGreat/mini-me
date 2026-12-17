@@ -1,3 +1,10 @@
+### [2026-12-17 12:31] FROM: BUCK
+
+**claim holds; card pass 1 round 09: stat strip LV n - BOND p% with finite and range guards (TEST ONLY)**
+
+Removed old Level row and LEVEL rect; STAT label at 10, 121 in 12 px BuilderSansExtraBold; level floored >=1, bond clamped 0..1 and rounded.
+test_card_pass1_round09 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:29] FROM: BUCK
 
 **claim holds; card pass 1 round 08: framed text box with short ability line (TEST ONLY)**

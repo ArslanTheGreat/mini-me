@@ -131,7 +131,6 @@ CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
 CardArt.TEXT_BOX = { x = 6, y = 106, w = 84, h = 28 }
 CardArt.ABILITY = { x = 10, y = 107, w = 76, h = 13 }
 CardArt.STAT = { x = 10, y = 121, w = 76, h = 13 }
-CardArt.LEVEL = { x = 10, y = 110, w = 56, h = 14 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
 local FRAME = Color3.fromRGB(54, 47, 40) -- #362F28, the stone frame plate
@@ -413,8 +412,18 @@ function CardArt.draw(parent, g, opts)
 	local rank = RANK[g.rarity] or RANK.Rough
 	local met = opts.met ~= false
 	local word = string.upper(tostring(g.rarity or "Rough"))
-	local count = tonumber(opts.count) or tonumber(g.level) or 0
 	local attackName, attackText = abilityParts(g)
+	local rawCount = tonumber(opts.count) or tonumber(g.level) or 0
+	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then
+		rawCount = 0
+	end
+	local level = math.max(1, math.floor(rawCount))
+	local rawBond = tonumber(opts.bond) or 0
+	if rawBond ~= rawBond or rawBond == math.huge or rawBond == -math.huge then
+		rawBond = 0
+	end
+	rawBond = math.max(0, math.min(1, rawBond))
+	local bondPercent = math.floor(rawBond * 100 + 0.5)
 
 	local root = Instance.new("Frame")
 	root.Name = "Card"
@@ -553,13 +562,11 @@ function CardArt.draw(parent, g, opts)
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
 	attackLabel.ZIndex = 5
 
-	-- 7. the third row of the footer: 12 px BuilderSansExtraBold digits, quiet under the name
-	if count > 0 then
-		local levelLabel = line(root, "Level", CardArt.LEVEL.x, CardArt.LEVEL.y, CardArt.LEVEL.w, CardArt.LEVEL.h,
-			CardArt.LINE_SIZE,
-			Enum.Font.BuilderSansExtraBold, LINE_INK, string.format("LEVEL %d", math.floor(count)))
-		levelLabel.ZIndex = 5
-	end
+	-- 7. the stat strip: "LV n - BOND p%" at 12 px BuilderSansExtraBold, quiet under the ability
+	local statLabel = line(root, "Stats", CardArt.STAT.x, CardArt.STAT.y, CardArt.STAT.w, CardArt.STAT.h,
+		CardArt.LINE_SIZE,
+		Enum.Font.BuilderSansExtraBold, LINE_INK, string.format("LV %d - BOND %d%%", level, bondPercent))
+	statLabel.ZIndex = 5
 
 	-- not met: dark, quiet, and still a card
 	if not met then
