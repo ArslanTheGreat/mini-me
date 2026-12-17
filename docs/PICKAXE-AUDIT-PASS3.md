@@ -28,3 +28,15 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round04.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 05 — strafe steps add side sway and bob
+- Fault: sideways steps kept the same vertical walk bob as forward walking, so the shoulder carry did not rock with the step.
+- Fix: adds STRAFE_SWAY 0.024, STRAFE_RATE 11.5 and STRAFE_BOB 0.018; feelPose adds a lateral step wave weighted by strafe magnitude and carry weight into side sway and lift bob.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round05.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 06 — air cuts strafe lean and step sway
+- Fault: jumping kept the full strafe lean and lateral step sway, so the carry stayed tilted in the air instead of easing back.
+- Fix: adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - air * cut and removes the same fraction of strafe step bob while airborne.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round06.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

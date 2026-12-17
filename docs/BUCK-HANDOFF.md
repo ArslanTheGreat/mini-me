@@ -1,5 +1,9 @@
 ## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
+- Merged current main keeping both sides; merged test count 4062 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
 - Merged current main keeping both sides; merged test count 4060 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
 
 ## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - world audit pass 2 close-out (TEST ONLY)
@@ -8,6 +12,16 @@
 - **Full suite:** 4054 tests, 3 failures: our stale DeepWell pin updated and green focused (`test_map_pass9_round12`); remaining outside-lane failures `test_npc_pass1_round19` and `test_pickaxe_assets` card chip pin. Optional Pillow missing in cloud VM.
 - **Owed:** Studio Play checklist in `docs/WORLD-AUDIT-PASS2.md` stays owed on TahaLaptop; 0 Studio Play frames here. `SAVE-LOCK.md` read only, no save, no publish, Boofy 13 read-only files and other-lane sources untouched; R6/C0 only, no R15.
 
+
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 06: air cuts strafe lean and step sway (TEST ONLY)
+
+- **Round 06:** jumping kept the full strafe lean and lateral step sway, so the carry stayed tilted in the air instead of easing back. adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - air * cut and removes the same fraction of strafe step bob while airborne. Focused test `scripts/test/test_pickaxe_feel_pass3_round06.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 05: strafe steps add side sway and bob (TEST ONLY)
+
+- **Round 05:** sideways steps kept the same vertical walk bob as forward walking, so the shoulder carry did not rock with the step. adds STRAFE_SWAY 0.024, STRAFE_RATE 11.5 and STRAFE_BOB 0.018; feelPose adds a lateral step wave weighted by strafe magnitude and carry weight into side sway and lift bob. Focused test `scripts/test/test_pickaxe_feel_pass3_round05.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
 ## Update 2026-12-17 13:48 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 04: sharp pivot dips the carry (TEST ONLY)
 

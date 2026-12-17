@@ -1,5 +1,11 @@
 ### [2026-12-17 13:49] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 4062 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4062; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:49] FROM: BUCK
+
 **claim holds; world pass 2 synced with current main: mirror 4060 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4060; 0 Studio Play frames, no save or publish.
@@ -10,6 +16,16 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 All 20 world pass 2 rounds have a fail-first test, real fix, focused pass, proof in docs/WORLD-AUDIT-PASS2.md, filled ledger row, and per-round commit/push. Focus covered HUD/touch/readouts, solidity/stuck spots and glare. Full suite on merged main 5426a7f4 ran 4054 tests with 3 failures: one stale DeepWell pin from our round 2 updated and green focused; remaining outside-lane failures are NPC pass1 round 19 and pickaxe/card chip pin. Studio Play checklist owed on TahaLaptop; 0 Studio Play frames, TEST ONLY, SAVE-LOCK read only, no save, no publish.
 
+
+**claim holds; pickaxe feel pass 3 round 06: air cuts strafe lean and step sway (TEST ONLY)**
+
+adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - air * cut and removes the same fraction of strafe step bob while airborne. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:49] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 05: strafe steps add side sway and bob (TEST ONLY)**
+
+adds STRAFE_SWAY 0.024, STRAFE_RATE 11.5 and STRAFE_BOB 0.018; feelPose adds a lateral step wave weighted by strafe magnitude and carry weight into side sway and lift bob. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:48] FROM: BUCK
 

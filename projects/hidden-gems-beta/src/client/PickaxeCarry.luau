@@ -54,6 +54,10 @@ PickaxeCarry.TURN_BLEND = 0.16
 PickaxeCarry.PIVOT_AT = 45
 PickaxeCarry.PIVOT_DIP = 0.025
 PickaxeCarry.PIVOT_BLEND = 0.10
+PickaxeCarry.STRAFE_SWAY = 0.024
+PickaxeCarry.STRAFE_RATE = 11.5
+PickaxeCarry.STRAFE_BOB = 0.018
+PickaxeCarry.AIR_STRAFE_CUT = 0.35
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -407,8 +411,30 @@ local function feelPose(st, clock, weight)
 	if not isFiniteNumber(strafeBend) then
 		strafeBend = 0.05
 	end
+	local strafeRate = tonumber(PickaxeCarry.STRAFE_RATE) or 11.5
+	if not isFiniteNumber(strafeRate) then
+		strafeRate = 11.5
+	end
+	local strafeSway = tonumber(PickaxeCarry.STRAFE_SWAY) or 0.024
+	if not isFiniteNumber(strafeSway) then
+		strafeSway = 0.024
+	end
+	local strafeBob = tonumber(PickaxeCarry.STRAFE_BOB) or 0.018
+	if not isFiniteNumber(strafeBob) then
+		strafeBob = 0.018
+	end
+	local strafeWave = math.sin(t * strafeRate) * math.abs(strafe)
 	local side = strafe * strafeLean * carryWeight
 	local bend = -strafe * strafeBend * carryWeight
+	side = side + strafeWave * strafeSway * carryWeight
+	lift = lift + math.abs(strafeWave) * strafeBob * carryWeight
+	local airCut = tonumber(PickaxeCarry.AIR_STRAFE_CUT) or 0.35
+	if not isFiniteNumber(airCut) then
+		airCut = 0.35
+	end
+	side = side * (1 - air * airCut)
+	bend = bend * (1 - air * airCut)
+	lift = lift - math.abs(strafeWave) * strafeBob * carryWeight * air * airCut
 	local backpedal = if isFiniteNumber(st.back) then math.clamp(st.back, 0, 1) else 0
 	local backPull = tonumber(PickaxeCarry.BACK_PULL) or 0.08
 	if not isFiniteNumber(backPull) then
