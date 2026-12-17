@@ -106,7 +106,13 @@ function CFrame.lookAt(a, b)
 end
 cfMul = function(a, b)
   if a and a.tag == "angles" then return makeCF(0, 0, 0, vec(0, 0, -1)) end
-  return makeCF(a and a.X or 0, a and a.Y or 0, a and a.Z or 0, a and a.LookVector or vec(0, 0, -1))
+  local out = makeCF(a and a.X or 0, a and a.Y or 0, a and a.Z or 0, a and a.LookVector or vec(0, 0, -1))
+  if b and b.tag == "angles" then
+    out.RX = b.rx or 0
+    out.RY = b.ry or 0
+    out.RZ = b.rz or 0
+  end
+  return out
 end
 BASE_CF = makeCF(0, 0, 0)
 
@@ -178,7 +184,10 @@ local function newInstance(class)
   function o:PivotTo(cf)
     rawset(self, "_pivot", cf)
     local root = self:FindFirstChild("HumanoidRootPart")
-    if root then rawset(root, "CFrame", cf) end
+    if root then
+      rawset(root, "CFrame", cf)
+      rawset(root, "Position", cf.Position or vec(cf.X, cf.Y, cf.Z))
+    end
   end
   function o:GetPivot()
     return rawget(self, "_pivot") or CFrame.new(0, 0, 0)

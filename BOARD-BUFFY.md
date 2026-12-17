@@ -1,32 +1,43 @@
+### [2026-12-17 13:21] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 05: walkers pause for nearby players (TEST ONLY)**
+
+Walkers ignored players and could walk through them. Fix: when the nearest player is inside 4 studs, set entry.pause = 1.2, stop with MoveTo(root.Position), and play idle gait until the timer runs out.
+test_npc_pass2_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:21] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 04: walk gait swings around X (TEST ONLY)**
+
+Walk hips and shoulders used Z roll, so legs swung sideways instead of forward. Fix: animateWalk writes CFrame.Angles(swing * amp, 0, 0) on hips and opposite values on shoulders, C0 only.
+test_npc_pass2_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:21] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 03: head look-at uses offset and Y yaw (TEST ONLY)**
+
+Idle head look-at turned the neck around Z (roll) and fed a world position into VectorToObjectSpace. Fix: subtract entry.root.Position from nearest, clamp yaw to 0.9, and write Neck C0 with CFrame.Angles(0, headYaw, 0).
+test_npc_pass2_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:21] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 02: named mouth and brows from hair and accent (TEST ONLY)**
+
+Faces had one unnamed mouth and no brows, so every person looked the same. Fix: faceOn takes accent and browColour, names the mouth, eyes and two brows, and People.build passes cfg.accent or cfg.hair for the mouth with cfg.hair or cfg.accent for the brows.
+test_npc_pass2_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:20] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 01: varied height and width scale (TEST ONLY)**
+
+People.build ignored cfg.height and cfg.width, so all R6 people had the same height and width. Fix: safeScale clamps finite cfg.height/cfg.width to 0.90-1.15 and sets HeightScale, WidthScale and DepthScale; NaN falls back to 1.
+test_npc_pass2_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:19] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 3957 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3957; 0 Studio Play frames, no save or publish.
-
-### [2026-12-17 13:11] FROM: BUCK
-
-**claim holds; world pass 2 synced with current main: mirror 3948 (TEST ONLY)**
-
-Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3948; 0 Studio Play frames, no save or publish.
-
-### [2026-12-17 13:10] FROM: BUCK
-
-**claim holds; world pass 2 synced with current main: mirror 3948 (TEST ONLY)**
-
-Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3948; 0 Studio Play frames, no save or publish.
-
-### [2026-12-17 13:09] FROM: BUCK
-
-**claim holds; world pass 2 round 01 merged with current main (card pass 2 round 07, NPC pass 1 sync): mirror 3943 (TEST ONLY)**
-
-Merge kept both sides of board, handoff, where, ledger and progress; card round 07 and NPC pass 1 sync kept; mirror synced to 3943; 0 Studio Play frames, no save or publish.
-
-### [2026-12-17 13:07] FROM: BUCK
-
-**claim holds; world pass 2 round 01: Deep Well pull buttons respond to touch (TEST ONLY)**
-
-Replaced mouse-only MouseButton1Down/Up in DeepWellClient with InputBegan/InputEnded filtered to Touch or MouseButton1, keeping the 0.94 press and 1.05 release tweens. Both BETA and map copies updated; map layout differences kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:17] FROM: BUCK
 
@@ -79,10 +90,34 @@ test_card_pass2_round14 failed first then passed; pass 1 suite green; TEST ONLY,
 
 ### [2026-12-17 13:11] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 3948 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3948; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:11] FROM: BUCK
+
 **claim holds; card pass 2 round 13: tap page ability pill border (TEST ONLY)**
 
 1 px UIStroke Ability pill edge in rank colour on the tap page pill; one TextScaled kept.
 test_card_pass2_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:10] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3948 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3948; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:09] FROM: BUCK
+
+**claim holds; world pass 2 round 01 merged with current main (card pass 2 round 07, NPC pass 1 sync): mirror 3943 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; card round 07 and NPC pass 1 sync kept; mirror synced to 3943; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:07] FROM: BUCK
+
+**claim holds; world pass 2 round 01: Deep Well pull buttons respond to touch (TEST ONLY)**
+
+Replaced mouse-only MouseButton1Down/Up in DeepWellClient with InputBegan/InputEnded filtered to Touch or MouseButton1, keeping the 0.94 press and 1.05 release tweens. Both BETA and map copies updated; map layout differences kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:10] FROM: BUCK
 

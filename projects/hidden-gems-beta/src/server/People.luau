@@ -35,7 +35,14 @@ local function safeWalkSpeed(speed: any): number
 	return 5
 end
 
-local function faceOn(head: BasePart, accent: Color3)
+local function safeScale(value: any): number
+	if finite(value) then
+		return math.clamp(value, 0.9, 1.15)
+	end
+	return 1
+end
+
+local function faceOn(head: BasePart, accent: Color3, browColour: Color3)
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "Face"
 	gui.Face = Enum.NormalId.Front
@@ -43,6 +50,7 @@ local function faceOn(head: BasePart, accent: Color3)
 	gui.Parent = head
 	for _, x in ipairs({ 0.31, 0.59 }) do
 		local e = Instance.new("Frame")
+		e.Name = if x < 0.5 then "EyeLeft" else "EyeRight"
 		e.BackgroundColor3 = Color3.fromRGB(48, 36, 34)
 		e.BorderSizePixel = 0
 		e.Position = UDim2.fromScale(x, 0.38)
@@ -51,8 +59,16 @@ local function faceOn(head: BasePart, accent: Color3)
 		local c = Instance.new("UICorner")
 		c.CornerRadius = UDim.new(1, 0)
 		c.Parent = e
+		local brow = Instance.new("Frame")
+		brow.Name = if x < 0.5 then "BrowLeft" else "BrowRight"
+		brow.BackgroundColor3 = browColour
+		brow.BorderSizePixel = 0
+		brow.Position = UDim2.fromScale(x - 0.02, 0.29)
+		brow.Size = UDim2.fromScale(0.14, 0.035)
+		brow.Parent = gui
 	end
 	local mouth = Instance.new("Frame")
+	mouth.Name = "Mouth"
 	mouth.BackgroundColor3 = accent
 	mouth.BorderSizePixel = 0
 	mouth.Position = UDim2.fromScale(0.4, 0.66)
@@ -80,9 +96,9 @@ function People.build(cfg): Model?
 	desc.RightArmColor = shirt
 	desc.LeftLegColor = trousers
 	desc.RightLegColor = trousers
-	desc.HeightScale = 1
-	desc.WidthScale = 1
-	desc.DepthScale = 1
+	desc.HeightScale = safeScale(cfg.height)
+	desc.WidthScale = safeScale(cfg.width)
+	desc.DepthScale = safeScale(cfg.width)
 	desc.HeadScale = 1
 	desc.BodyTypeScale = 0
 	desc.ProportionScale = 0
@@ -133,7 +149,7 @@ function People.build(cfg): Model?
 		end
 	end
 	if head and head:IsA("BasePart") then
-		faceOn(head, cfg.accent or shirt)
+		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt)
 	end
 
 	for _, d in ipairs(model:GetDescendants()) do
@@ -330,13 +346,14 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	end
 	local wantedYaw = 0
 	if nearest and best < 12 and entry.root then
-		local localPoint = entry.root.CFrame:VectorToObjectSpace(nearest)
-		wantedYaw = math.clamp(math.atan2(-localPoint.X, -localPoint.Z), -1.05, 1.05)
+		local offset = nearest - entry.root.Position
+		local localPoint = entry.root.CFrame:VectorToObjectSpace(offset)
+		wantedYaw = math.clamp(math.atan2(-localPoint.X, -localPoint.Z), -0.9, 0.9)
 	end
 	local blend = math.clamp(dt * 5, 0, 1)
 	entry.headYaw = (entry.headYaw or 0) + (wantedYaw - (entry.headYaw or 0)) * blend
 	if rig.neck then
-		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(0, 0, entry.headYaw or 0)
+		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(0, entry.headYaw or 0, 0)
 	end
 end
 
@@ -358,16 +375,16 @@ local function animateWalk(entry, dt: number, moving: boolean)
 	local swing = math.sin(entry.walkPhase or 0)
 	local amp = if moving then 0.62 else 0.05
 	if rig.leftHip then
-		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(0, 0, swing * amp)
+		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(swing * amp, 0, 0)
 	end
 	if rig.rightHip then
-		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, -swing * amp)
+		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(-swing * amp, 0, 0)
 	end
 	if rig.leftShoulder then
-		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(0, 0, -swing * amp * 0.7)
+		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(-swing * amp * 0.7, 0, 0)
 	end
 	if rig.rightShoulder then
-		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, swing * amp * 0.7)
+		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, 0)
 	end
 	if rig.neck then
 		rig.neck.joint.C0 = rig.neck.base
@@ -419,6 +436,14 @@ RunService.Heartbeat:Connect(function(dt)
 			end
 		end
 		if entry.humanoid and entry.waypoints and root and root.Parent then
+			if nearest and best < 4 then
+				entry.pause = 1.2
+			end
+			if (entry.pause or 0) > 0 then
+				entry.pause = entry.pause - dt
+				entry.humanoid:MoveTo(root.Position)
+				animateWalk(entry, dt, false)
+			else
 			local target = entry.waypoints[entry.index]
 			if waypointOk(target) then
 				local gap = (root.Position - target).Magnitude
@@ -454,6 +479,7 @@ RunService.Heartbeat:Connect(function(dt)
 					end
 					animateWalk(entry, dt, moving)
 				end
+			end
 			end
 		elseif entry.rig then
 			animateIdle(entry, dt, nearest, best)
