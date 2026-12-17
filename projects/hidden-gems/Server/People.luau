@@ -224,6 +224,12 @@ function People.build(cfg): Model?
 	end
 	local asked = if type(cfg.face) == "string" then string.lower(trimmed(cfg.face) or "") else ""
 	local faceStyle = if FACE_STYLES[asked] then asked else areaFace
+	if not validColour(cfg.accent) then
+		cfg.accent = nil
+	end
+	if not validColour(cfg.hair) then
+		cfg.hair = nil
+	end
 	if cfg.accent == nil and cfg.hair == nil then
 		cfg.accent = AREA_ACCENT[areaName] or shirt
 	end

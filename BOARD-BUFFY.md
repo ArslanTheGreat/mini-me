@@ -1,5 +1,12 @@
 ### [2026-12-17 16:46] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 18: People invalid face colours fall back (TEST ONLY)**
+
+People.build passed invalid cfg.accent or cfg.hair straight into faceOn, so a string accent or numeric hair became a bad frame colour. Fix: validColour clears bad accent and hair values before the AREA_ACCENT fallback; the pinned faceOn call is unchanged.
+test_npc_pass6_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:46] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 17: People invalid colour values fall back (TEST ONLY)**
 
 People.build trusted cfg.skin, cfg.shirt and cfg.trousers even when they were strings or numbers, so descriptions got non-colour values. Fix: validColour checks the R channel and invalid values fall back to the area palette or old default, keeping the pinned fallback lines.
