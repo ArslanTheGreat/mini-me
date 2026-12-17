@@ -504,6 +504,10 @@ local function clearCoreFlashes()
 end
 
 local function popFlash(at, rank)
+	-- Pass 4 round 11: a malformed CorePop payload is ignored before any pooled flash moves.
+	if typeof(at) ~= "Vector3" then
+		return
+	end
 	local made = ensureCorePool()
 	nextCore = nextCore % #made.slots + 1
 	local slot = made.slots[nextCore]
@@ -567,6 +571,10 @@ local function bindMineRemotes(folder)
 	local pickup = folder:WaitForChild("Pickup", 20)
 	if pickup then
 		table.insert(mineRemoteConnections, pickup.OnClientEvent:Connect(function(rank, tier)
+			-- Pass 4 round 11: a malformed Pickup payload is ignored before the hint reads its colour.
+			if typeof(rank) ~= "Color3" then
+				return
+			end
 			print("[Mining] picked up the " .. tostring(tier) .. " core")
 			showPickupHint(rank)
 		end))

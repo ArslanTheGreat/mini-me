@@ -100,6 +100,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 4 round 11** - Validate CorePop and Pickup payloads in MineLifeClient. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round11.py`. Proof: `captures/pickaxe-audit-pass4/round-11/`.
+
 - **Pass 4 round 10** - Rebind PickaxeJuiceClient remotes when the folder is rebuilt. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round10.py`. Proof: `captures/pickaxe-audit-pass4/round-10/`.
 
 - **Pass 4 round 09** - Ignore non-pickaxe Tools in PickaxeJuiceClient ChildAdded. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round09.py`. Proof: `captures/pickaxe-audit-pass4/round-09/`.
