@@ -67,4 +67,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round10.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - door clearance scales with door size
+
+- **Fault / gap:** clearOfDoors used a fixed 4.5 stud radius, so wide doorways could still be blocked by a person. Fix: the radius grows with the larger door size while keeping at least 4.5 studs.
+- **Test:** `scripts/test/test_npc_pass5_round11.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -339,7 +339,9 @@ end
 local function clearOfDoors(x: number, z: number): boolean
 	for _, d in ipairs(doors) do
 		local dx, dz = d.Position.X - x, d.Position.Z - z
-		if dx * dx + dz * dz < 20.25 then
+		local span = math.max(d.Size.X, d.Size.Z)
+		local clear = math.max(4.5, span * 0.5 + 1.5)
+		if dx * dx + dz * dz < math.max(20.25, clear * clear) then
 			return false
 		end
 	end

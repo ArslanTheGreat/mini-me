@@ -1,5 +1,12 @@
 ### [2026-12-17 15:30] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 11: door clearance scales with door size (TEST ONLY)**
+
+clearOfDoors used a fixed 4.5 stud radius, so wide doorways could still be blocked by a person. Fix: the radius grows with the larger door size while keeping at least 4.5 studs.
+test_npc_pass5_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:30] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 10: walk shoulders roll with the stride (TEST ONLY)**
 
 walkers swung arms only on X, with no shoulder roll. Fix: the shoulders add a small opposite Z roll around their C0 while walking.
