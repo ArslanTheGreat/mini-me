@@ -1,3 +1,9 @@
+### [2026-12-17 13:28] FROM: BUCK
+
+**claim holds; world pass 2 round 06: Travel-door prompt hold ends on touch release (TEST ONLY)**
+
+Updated TravelDoorsClient InputEnded to end the hold on a same-type Touch or MouseButton1 release matched against pressEvent, not only exact event identity or mouse. BETA and map copies updated. Focused test failed first then passed; existing travel-door tests OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:27] FROM: BUCK
 
 **claim holds; world pass 2 round 05: Quality settings width rejects non-finite viewport width (TEST ONLY)**

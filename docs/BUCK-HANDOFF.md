@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:28 Central (Thursday) (BUCK) - world audit pass 2 round 06 (TEST ONLY)
+
+- **Round 6:** TravelDoorsClient prompt hold now finishes on Touch or MouseButton1 InputEnded matched to pressEvent.UserInputType in BETA and map copies (`client/TravelDoorsClient.luau`); test_world_pass2_round6 failed first then 2 OK; test_travel_doors 21 OK (skipped=7).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:27 Central (Thursday) (BUCK) - world audit pass 2 round 05 (TEST ONLY)
 
 - **Round 5:** QualityClient panelWidth now uses finiteNumber with a 1280 fallback for non-finite camera viewport width in BETA and map copies (`client/QualityClient.luau`); test_world_pass2_round5 failed first then 2 OK.

@@ -1,3 +1,6 @@
+## Update 2026-12-17 13:28 Central - world audit pass 2 round 06 (TEST ONLY)
+
+- World pass 2 round 6 (TEST ONLY): travel-door prompt touch release guard; focused 2 OK, travel-doors 21 OK (7 skipped); 0 Studio Play frames.
 ## Update 2026-12-17 13:27 Central - world audit pass 2 round 05 (TEST ONLY)
 
 - World pass 2 round 5 (TEST ONLY): Quality settings panelWidth finite viewport width guard; focused 2 OK; 0 Studio Play frames.
