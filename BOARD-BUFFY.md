@@ -1,3 +1,9 @@
+### [2026-12-17 14:01] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 18: fast hits build shared streak heat (TEST ONLY)**
+
+adds hitStreakWindow 0.9, hitStreakStep 0.08 and hitStreakMax 0.24; onImpact tracks a streak capped at two steps and publishes hitHeat; slash and sparks add streak to hotMix and impact scale grows by 1 + streak * 0.6; clearLook resets the streak. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:00] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 17: impact frame and bar share the hit palette (TEST ONLY)**

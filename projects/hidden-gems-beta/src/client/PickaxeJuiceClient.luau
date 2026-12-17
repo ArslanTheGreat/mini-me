@@ -251,6 +251,9 @@ local state = {
 	nextSlash = 0,
 	impactToken = 0,
 	shakeToken = 0,
+	lastHitClock = nil,
+	hitStreak = 0,
+	hitHeat = 0,
 }
 
 local function close(list)
@@ -371,6 +374,9 @@ local function clearLook()
 	impactTint.Contrast = impactBase.Contrast
 	impactTint.Saturation = impactBase.Saturation
 	impactTint.Enabled = false
+	state.hitHeat = 0
+	state.hitStreak = 0
+	state.lastHitClock = nil
 end
 
 -- ---------------------------------------------------------------- the tier look
@@ -440,6 +446,8 @@ local function slash(at: Vector3, colour: Color3)
 	local hotColour = Juice.hitHot(stage)
 	local hotMix = math.clamp(finiteNumber(CONFIG.slashHotMix, 0.45) * (if feel and feel.hotMix then feel.hotMix / 0.45 else 1), 0, 0.95)
 	hotMix = math.clamp(hotMix + (core - 0.45), 0, 0.95)
+	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)
+	hotMix = math.clamp(hotMix + streak, 0, 0.95)
 	state.nextSlash = state.nextSlash % #made.slash + 1
 	local slot = made.slash[state.nextSlash]
 	slot.token += 1
@@ -551,6 +559,8 @@ local function sparks(at: Vector3, colour: Color3)
 	local up = math.clamp(finiteNumber(feel and feel.sparkUp, 1), 0.5, 1.5)
 	local hotMix = math.clamp(finiteNumber(CONFIG.sparkHotMix, 0.55), 0, 0.95)
 	hotMix = math.clamp(hotMix + (core - 0.55), 0, 0.95)
+	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)
+	hotMix = math.clamp(hotMix + streak, 0, 0.95)
 	local spinDeg = math.clamp(finiteNumber(CONFIG.sparkSpinDeg, 95), 0, 180)
 	local waveAmp = math.clamp(finiteNumber(CONFIG.sparkWave, 0.10), 0, 0.35)
 	local sizeJitter = math.clamp(finiteNumber(CONFIG.sparkSizeJitter, 0.35), 0, 0.8)
@@ -640,6 +650,8 @@ local function impactFrameFlash()
 	seconds = seconds * frameHold
 	local hot = Juice.hitHot(stage)
 	local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)
+	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)
+	scale = math.clamp(scale * (1 + streak * 0.6), 0.75, 1.6)
 	state.impactToken += 1
 	local token = state.impactToken
 	impactFrame.Visible = true
@@ -1189,6 +1201,14 @@ local function onImpact(at, _tier, hitColour, breaking)
 	if DEBUG then
 		print(string.format("[Juice] event type %s value %s", typeof(at), tostring(at)))
 	end
+	local streakWindow = math.clamp(finiteNumber(CONFIG.hitStreakWindow, 0.9), 0.2, 3)
+	if state.lastHitClock and (now - state.lastHitClock) <= streakWindow then
+		state.hitStreak = math.min(2, (state.hitStreak or 0) + 1)
+	else
+		state.hitStreak = 0
+	end
+	state.lastHitClock = now
+	state.hitHeat = math.min(finiteNumber(CONFIG.hitStreakMax, 0.24), (state.hitStreak or 0) * finiteNumber(CONFIG.hitStreakStep, 0.08))
 	local colour = if typeof(hitColour) == "Color3" then hitColour else profileNow().glow
 	flash(at, colour)
 	runFx("slash", slash, at, colour)
