@@ -76,3 +76,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round12.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 13 — finite impact point and effect cleanup
+- Fault: a non-finite impact point could reach the new effects, and death or respawn left slash, spark and impact frame state running.
+- Fix: onImpact refuses NaN or infinite impact coordinates; clearLook cancels slash and spark tweens, increments tokens, parks all pooled arc and spark parts, bumps impactToken and hides the impact frame and tint.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round13.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

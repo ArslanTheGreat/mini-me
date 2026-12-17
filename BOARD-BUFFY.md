@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 13: finite impact point and cleanup (TEST ONLY)**
+
+Fault: a non-finite impact point could reach the new effects, and death or respawn left slash, spark and impact frame state running. Fix: onImpact refuses NaN or infinite impact coordinates; clearLook cancels slash and spark tweens, increments tokens, parks all pooled arc and spark parts, bumps impactToken and hides the impact frame and tint.
+Focus test test_pickaxe_anim_pass1_round13 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 12: impact frame flash (TEST ONLY)**
 
 Fault: hits had no impact frame on the local screen. Fix: adds one full-screen HG_ImpactFrame Frame in the juice HUD and one HG_ImpactFrameTint ColorCorrectionEffect in Lighting; impactFrameFlash brightens and raises contrast with lower saturation for impactFrameSeconds 0.06, fades the frame out and turns the tint off under a token, called from onImpact after the sparks.

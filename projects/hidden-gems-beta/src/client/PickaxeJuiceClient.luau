@@ -307,7 +307,37 @@ local function clearLook()
 				end
 			end
 		end
+		for _, slot in ipairs(p.slash or {}) do
+			slot.token += 1
+			for _, tween in ipairs(slot.tweens) do
+				pcall(function()
+					tween:Cancel()
+				end)
+			end
+			table.clear(slot.tweens)
+			for _, arc in ipairs(slot.parts) do
+				if arc.Parent then
+					arc.Transparency = 1
+					arc.CFrame = PARK
+				end
+			end
+		end
+		for _, slot in ipairs(p.sparks or {}) do
+			slot.token += 1
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			if slot.part and slot.part.Parent then
+				slot.part.Transparency = 1
+				slot.part.CFrame = PARK
+			end
+		end
 	end
+	state.impactToken += 1
+	impactFrame.Visible = false
+	impactFrame.BackgroundTransparency = 1
+	impactTint.Enabled = false
 end
 
 -- ---------------------------------------------------------------- the tier look
@@ -901,6 +931,9 @@ local function onImpact(at, _tier, hitColour, breaking)
 		return
 	end
 	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
 		return
 	end
 	local character = state.character
