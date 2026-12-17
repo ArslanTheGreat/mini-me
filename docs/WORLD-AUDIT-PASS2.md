@@ -63,4 +63,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round7.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - Photo sight ray guards a target closer than 0.5 studs
+
+- **Fault / gap:** `client/PhotoHelper.luau` `shoot` always cast the sight ray with `toTarget.Unit * (dist - 0.5)`. When the camera was at or within 0.5 studs of the target, `toTarget.Unit` was zero or the ray length was negative, giving a bogus sight result.
+- **Fix:** Guarded the sight ray with `if dist > 0.5 then ... else nil`, and when the target is that close the sight label reads `too close to sight` instead of running the ray. Applied identically to BETA and the map copy; the floorUnder line pinned by movement pass 1 round 17 is unchanged.
+- **Test:** `scripts/test/test_world_pass2_round8.py` failed first (2 tests, 1 failure), then passed (2 tests OK; movement pass 1 round 17 pin still passes).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
