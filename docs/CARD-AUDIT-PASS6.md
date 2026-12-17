@@ -130,4 +130,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round18.py` failed first, then passed; test_card_pass5_round17, test_card_pass1_round04 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - ability colon head whitespace guard
+
+- **Fault / gap:** ability text like "  : Cut" matched a blank head before the colon, so the card face ability line held only spaces.
+- **Fix:** the colon split in `abilityParts` now requires `string.find(head, "%S")`; a blank head keeps the full cleaned sentence as the ability name.
+- **Test:** `scripts/test/test_card_pass6_round19.py` failed first, then passed; test_card_pass4_round20, test_card_pass1_round08 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
