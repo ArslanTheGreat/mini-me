@@ -24,6 +24,8 @@ local PickaxeLadder = require(script.Parent:WaitForChild("PickaxeLadder"))
 
 local PickaxeJuice = {}
 
+PickaxeJuice.FEEL_PASS = 2
+
 PickaxeJuice.CONFIG = {
 	-- one switch for the whole pass: false and every effect below stops, with no other edit
 	enabled = true,
@@ -82,6 +84,11 @@ PickaxeJuice.CONFIG = {
 	impactFrameBrightness = 0.08,
 	impactFrameContrast = 0.25,
 	impactFrameSaturation = -0.25,
+	impactBar = true,
+	impactBarSeconds = 0.14,
+	impactBarHeight = 0.012,
+	impactBarWidth = 0.72,
+	impactBarColour = Color3.fromRGB(255, 238, 196),
 	slashSeconds = 1.0,
 	slashSegments = 7,
 	slashRadius = 2.0,
@@ -90,6 +97,15 @@ PickaxeJuice.CONFIG = {
 	slashThickness = 0.16,
 	slashDepth = 0.12,
 	slashSlots = 2,
+	slashTaper = 0.55,
+	slashHotMix = 0.45,
+	slashStagger = 0.012,
+	slashTailAlpha = 0.38,
+	slashScaleFrom = 1.12,
+	sparkHotMix = 0.55,
+	sparkSpinDeg = 95,
+	sparkWave = 0.10,
+	sparkSizeJitter = 0.35,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
@@ -135,6 +151,30 @@ function PickaxeJuice.fxSummary(): string
 		math.floor(tonumber(PickaxeJuice.CONFIG.sparkCount) or 0),
 		if PickaxeJuice.on("impactFrames") then "on" else "off",
 		PickaxeJuice.linger("impactFrameSeconds", 0.06),
+		PickaxeJuice.linger("slashSeconds", 1.0))
+end
+
+-- Pickaxe feel pass 2: one shared feel row for each of the three swings.
+-- Straight down opens, left diagonal sweeps harder, right diagonal finishes with the widest and brightest hit.
+PickaxeJuice.STAGE_FEEL = {
+	{ key = "down", extraTilt = 0, spanScale = 1.08, radiusScale = 1.02, lengthScale = 1.05, thicknessScale = 1.08, hotMix = 0.34, sparkBias = 0.0, sparkUp = 1.05, impactScale = 1.0, barWidth = 0.62 },
+	{ key = "left", extraTilt = -3, spanScale = 0.94, radiusScale = 1.0, lengthScale = 0.98, thicknessScale = 1.0, hotMix = 0.46, sparkBias = -0.34, sparkUp = 1.0, impactScale = 1.18, barWidth = 0.72 },
+	{ key = "right", extraTilt = 3, spanScale = 0.94, radiusScale = 1.08, lengthScale = 1.12, thicknessScale = 1.12, hotMix = 0.58, sparkBias = 0.34, sparkUp = 0.92, impactScale = 1.34, barWidth = 0.82 },
+}
+
+function PickaxeJuice.stageFeel(stage): any
+	local n = tonumber(stage) or 1
+	if not n or n ~= n or n == math.huge or n == -math.huge then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, #PickaxeJuice.STAGE_FEEL)
+	return PickaxeJuice.STAGE_FEEL[n]
+end
+
+function PickaxeJuice.feelSummary(): string
+	return string.format("pass %d: carry idle/walk/sprint/air, stage feel 1-3, sparks %d, slash %.2f s",
+		PickaxeJuice.FEEL_PASS,
+		math.floor(tonumber(PickaxeJuice.CONFIG.sparkCount) or 0),
 		PickaxeJuice.linger("slashSeconds", 1.0))
 end
 

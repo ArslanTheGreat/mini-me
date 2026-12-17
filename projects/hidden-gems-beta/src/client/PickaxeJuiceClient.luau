@@ -29,6 +29,14 @@ local Juice = require(Shared:WaitForChild("PickaxeJuice"))
 local CONFIG = Juice.CONFIG
 local DEBUG = false
 
+local function finiteNumber(value, fallback: number): number
+	local n = tonumber(value)
+	if not n or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Juice"
 gui.ResetOnSpawn = false
@@ -49,6 +57,17 @@ local impactTint = Instance.new("ColorCorrectionEffect")
 impactTint.Name = "HG_ImpactFrameTint"
 impactTint.Enabled = false
 impactTint.Parent = Lighting
+local impactBar = Instance.new("Frame")
+impactBar.Name = "HG_ImpactFrameBar"
+impactBar.AnchorPoint = Vector2.new(0.5, 0.5)
+impactBar.Position = UDim2.fromScale(0.5, 0.5)
+impactBar.Size = UDim2.new(0.72, 0, 0.012, 0)
+impactBar.BackgroundColor3 = Color3.fromRGB(255, 238, 196)
+impactBar.BackgroundTransparency = 1
+impactBar.BorderSizePixel = 0
+impactBar.Visible = false
+impactBar.Active = false
+impactBar.Parent = gui
 local impactBase = {
 	Brightness = impactTint.Brightness,
 	Contrast = impactTint.Contrast,
@@ -325,6 +344,7 @@ local function clearLook()
 				if arc.Parent then
 					arc.Transparency = 1
 					arc.CFrame = PARK
+					arc.Size = Vector3.new(CONFIG.slashLength, CONFIG.slashThickness, CONFIG.slashDepth)
 				end
 			end
 		end
@@ -343,6 +363,9 @@ local function clearLook()
 	state.impactToken += 1
 	impactFrame.Visible = false
 	impactFrame.BackgroundTransparency = 1
+	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
+	impactBar.Visible = false
+	impactBar.BackgroundTransparency = 1
 	impactTint.Brightness = impactBase.Brightness
 	impactTint.Contrast = impactBase.Contrast
 	impactTint.Saturation = impactBase.Saturation
@@ -397,6 +420,8 @@ local function slash(at: Vector3, colour: Color3)
 		seconds = 1.0
 	end
 	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
+	local hotColour = Color3.fromRGB(255, 250, 236)
+	local hotMix = math.clamp(finiteNumber(CONFIG.slashHotMix, 0.45) * (if feel and feel.hotMix then feel.hotMix / 0.45 else 1), 0, 0.95)
 	state.nextSlash = state.nextSlash % #made.slash + 1
 	local slot = made.slash[state.nextSlash]
 	slot.token += 1
@@ -426,20 +451,48 @@ local function slash(at: Vector3, colour: Color3)
 		end
 		stage = math.clamp(math.floor(stage), 1, 3)
 	end
+	local feel = Juice.stageFeel(stage)
+	span = span * feel.spanScale
 	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
+	tiltDeg = tiltDeg + feel.extraTilt
+	local radius = CONFIG.slashRadius * feel.radiusScale
+	local length = CONFIG.slashLength * feel.lengthScale
+	local thickness = CONFIG.slashThickness * feel.thicknessScale
 	local basis = CFrame.lookAt(center, center + look) * CFrame.Angles(0, 0, math.rad(tiltDeg))
 	for i, arc in ipairs(slot.parts) do
 		local t = if count > 1 then (i - 1) / (count - 1) else 0.5
 		local theta = -span / 2 + span * t
 		local radial = Vector3.new(math.sin(theta), math.cos(theta), 0)
-		arc.CFrame = basis * CFrame.new(radial.X * CONFIG.slashRadius, radial.Y * CONFIG.slashRadius, -0.08) * CFrame.Angles(0, 0, -theta)
+		local taper = math.clamp(finiteNumber(CONFIG.slashTaper, 0.55), 0, 0.9)
+		local thin = thickness * (1 - taper * (1 - t))
+		local scaleFrom = math.clamp(finiteNumber(CONFIG.slashScaleFrom, 1.12), 1, 1.4)
+		arc.Size = Vector3.new(length * scaleFrom, thin * scaleFrom, CONFIG.slashDepth * scaleFrom)
+		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
 		arc.Color = safeColour
+		local segmentMix = 0.45 + 0.55 * math.abs(t - 0.5) * 2
+		arc.Color = safeColour:Lerp(hotColour, math.clamp(hotMix * segmentMix, 0, 0.95))
 		arc.Transparency = 0.08
-		local tween = TweenService:Create(arc, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-			Transparency = 1,
-		})
-		table.insert(slot.tweens, tween)
-		tween:Play()
+		local tailAlpha = math.clamp(finiteNumber(CONFIG.slashTailAlpha, 0.38), 0.08, 0.9)
+		arc.Transparency = math.min(1, arc.Transparency + (tailAlpha - arc.Transparency) * (1 - t))
+		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
+		local delay = (i - 1) * stagger
+		local function startFade()
+			if slot.token ~= token then
+				return
+			end
+			local baseSize = Vector3.new(length, thin, CONFIG.slashDepth)
+			local tween = TweenService:Create(arc, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Transparency = 1,
+				Size = baseSize,
+			})
+			table.insert(slot.tweens, tween)
+			tween:Play()
+		end
+		if delay > 0 then
+			task.delay(delay, startFade)
+		else
+			startFade()
+		end
 	end
 	task.delay(seconds + 0.05, function()
 		if slot.token == token then
@@ -447,6 +500,7 @@ local function slash(at: Vector3, colour: Color3)
 				if arc.Parent then
 					arc.Transparency = 1
 					arc.CFrame = PARK
+					arc.Size = Vector3.new(CONFIG.slashLength, CONFIG.slashThickness, CONFIG.slashDepth)
 				end
 			end
 		end
@@ -474,6 +528,20 @@ local function sparks(at: Vector3, colour: Color3)
 		seconds = 0.38
 	end
 	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
+	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
+	local stage = tonumber(rawStage) or 1
+	if stage ~= stage or stage == math.huge or stage == -math.huge then
+		stage = 1
+	end
+	stage = math.clamp(math.floor(stage), 1, 3)
+	local feel = Juice.stageFeel(stage)
+	local bias = math.clamp(finiteNumber(feel and feel.sparkBias, 0), -1, 1)
+	local up = math.clamp(finiteNumber(feel and feel.sparkUp, 1), 0.5, 1.5)
+	local hotMix = math.clamp(finiteNumber(CONFIG.sparkHotMix, 0.55), 0, 0.95)
+	local spinDeg = math.clamp(finiteNumber(CONFIG.sparkSpinDeg, 95), 0, 180)
+	local waveAmp = math.clamp(finiteNumber(CONFIG.sparkWave, 0.10), 0, 0.35)
+	local sizeJitter = math.clamp(finiteNumber(CONFIG.sparkSizeJitter, 0.35), 0, 0.8)
+	local hotColour = Color3.fromRGB(255, 250, 236)
 	for i = 1, count do
 		local slot = made.sparks[i]
 		if slot then
@@ -489,12 +557,21 @@ local function sparks(at: Vector3, colour: Color3)
 				dir = Vector3.new(0, 1, 0)
 			end
 			dir = dir.Unit
-			spark.Size = Vector3.new(0.07, 0.07, 0.42)
-			spark.CFrame = CFrame.lookAt(at + dir * 0.15, at + dir * 0.65)
+			dir = (dir + Vector3.new(bias * 0.55, (up - 1) * 0.8, 0)).Unit
+			local wave = ((i % 3) - 1) * waveAmp
+			local scale = 1 + sizeJitter * ((((i * 37) % 11) / 10) - 0.5)
+			spark.Size = Vector3.new(0.07 * scale, 0.07 * scale, 0.42 * scale)
+			spark.CFrame = CFrame.lookAt(at + dir * (0.15 + math.abs(wave)), at + dir * (0.65 + math.abs(wave)))
 			spark.Color = safeColour
+			local heat = math.clamp(hotMix * (0.6 + 0.4 * (1 - i / count)), 0, 0.95)
+			spark.Color = safeColour:Lerp(hotColour, heat)
 			spark.Transparency = 0
+			local reach = finiteNumber(CONFIG.sparkReach, 2.4)
+			local endPos = at + dir * reach
+			local endCF = CFrame.lookAt(endPos, endPos + dir) * CFrame.Angles(0, 0, math.rad(spinDeg * (if i % 2 == 0 then 1 else -1)))
 			slot.tween = TweenService:Create(spark, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-				CFrame = CFrame.lookAt(at + dir * CONFIG.sparkReach, at + dir * (CONFIG.sparkReach + 0.5)),
+				CFrame = endCF,
+				Color = safeColour,
 				Transparency = 1,
 			})
 			slot.tween:Play()
@@ -533,6 +610,32 @@ local function impactFrameFlash()
 	impactTint.Contrast = CONFIG.impactFrameContrast
 	impactTint.Saturation = CONFIG.impactFrameSaturation
 	impactTint.Enabled = true
+	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
+	local stage = tonumber(rawStage) or 1
+	if stage ~= stage or stage == math.huge or stage == -math.huge then
+		stage = 1
+	end
+	stage = math.clamp(math.floor(stage), 1, 3)
+	local feel = Juice.stageFeel(stage)
+	local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)
+	impactTint.Brightness = math.clamp(impactTint.Brightness * scale, 0, 0.6)
+	impactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)
+	impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)
+	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228):Lerp(Color3.fromRGB(255, 228, 176), math.clamp((scale - 1) * 1.6, 0, 0.55))
+	if Juice.on("impactBar") then
+		local barWidth = math.clamp(finiteNumber(feel and feel.barWidth, finiteNumber(CONFIG.impactBarWidth, 0.72)), 0.2, 0.95)
+		local barHeight = math.clamp(finiteNumber(CONFIG.impactBarHeight, 0.012), 0.004, 0.05)
+		local barSeconds = Juice.linger("impactBarSeconds", 0.14)
+		impactBar.Position = UDim2.fromScale(0.5, 0.5)
+		impactBar.Size = UDim2.new(barWidth * scale, 0, barHeight, 0)
+		impactBar.BackgroundColor3 = if typeof(CONFIG.impactBarColour) == "Color3" then CONFIG.impactBarColour else Color3.fromRGB(255, 238, 196)
+		impactBar.BackgroundTransparency = 0.2
+		impactBar.Visible = true
+		TweenService:Create(impactBar, TweenInfo.new(barSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Size = UDim2.new(barWidth * 1.15 * scale, 0, barHeight * 0.35, 0),
+			BackgroundTransparency = 1,
+		}):Play()
+	end
 	TweenService:Create(impactFrame, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
 	task.delay(seconds, function()
 		if state.impactToken ~= token then
@@ -540,6 +643,9 @@ local function impactFrameFlash()
 		end
 		impactFrame.Visible = false
 		impactFrame.BackgroundTransparency = 1
+		impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
+		impactBar.Visible = false
+		impactBar.BackgroundTransparency = 1
 		impactTint.Brightness = impactBase.Brightness
 		impactTint.Contrast = impactBase.Contrast
 		impactTint.Saturation = impactBase.Saturation
@@ -1209,5 +1315,6 @@ end)
 print(string.format("[Juice] ready: %s, hit juice only, %d tier profiles",
 	if CONFIG.enabled then "on" else "off", #Juice.ORDER))
 print("[Juice] feel ready: " .. Juice.fxSummary())
+print("[Juice] feel pass 2 ready: " .. Juice.feelSummary())
 
 return "PickaxeJuiceClient ready"
