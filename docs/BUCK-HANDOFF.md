@@ -1,3 +1,11 @@
+## Update 2026-12-17 16:33 CST (Thursday) (BUCK) - movement audit pass 24 full-suite close-out (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play. Boofy's 13 read-only files and the 5 protected R6 files untouched.
+
+**Pass 24 close-out:** 20 fresh movement rounds remain `TEST ONLY` with 0 Studio Play frames. Full suite after the round fixes: `Ran 4507 tests in 79.151s`, `OK (skipped=1855)`, 0 failures. Four movement-side stale pins were updated after the first full run: FootDust isHard keeps the old hardMaterials material.Name pin inside pcall; GaleWind uses `not (seconds == seconds)` to keep the pass 12 pin while rejecting NaN; pass 14 detach FOV pin matches the non-finite guard; round 7 audit wall probe pin matches the 0.1 s refresh. No remaining test failures. `BASELINE OK`; R6/C0 only, never `Right Shoulder.Transform`, no R15; gait R3 untouched; MovePoseRunner 735 lines pins 193/194 and 535/536; map copies synced. Pass 22 and pass 23 not overwritten.
+
+**Open:** All 20 pass 24 Play checks in `docs/MOVEMENT-AUDIT-PASS24.md` are owed on TahaLaptop Studio (Master's MP4 clips); v794 restore remains owed and blocked from this cloud chat (`docs/BETA-RESTORE-POINT.md`).
+
 ## Update 2026-12-17 16:28 Central (Thursday) - movement audit pass 24 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play. Boofy's 13 read-only files and protected R6 files untouched.

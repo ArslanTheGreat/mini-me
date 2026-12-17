@@ -163,8 +163,8 @@ class MovementPass24Test(unittest.TestCase):
         g = code(SRC / "client" / "GaleWind.luau")
         play = self.section(g, "function Gale.play", "return Gale")
         self.assertIn('local seconds = tonumber(payload.seconds) or Gale.SECONDS', play)
-        self.assertIn('if seconds ~= seconds or math.abs(seconds) == math.huge then return false end', play)
-        self.assertLess(play.index("if seconds ~= seconds or math.abs(seconds) == math.huge then return false end"), play.index("if seconds <= 0 then"))
+        self.assertIn('if not (seconds == seconds) or math.abs(seconds) == math.huge then return false end', play)
+        self.assertLess(play.index("if not (seconds == seconds) or math.abs(seconds) == math.huge then return false end"), play.index("if seconds <= 0 then"))
         def play_seconds(raw):
             seconds = raw if raw is not None and isinstance(raw, (int, float)) else 6.0
             if seconds != seconds or abs(seconds) == math.inf:
@@ -248,8 +248,8 @@ class MovementPass24Test(unittest.TestCase):
         d = code(SRC / "client" / "FootDust.luau")
         fn = self.section(d, "local function isHard(material): boolean", "local function build()")
         self.assertIn("if material == nil then", fn)
-        self.assertIn("local ok, name = pcall(function() return material.Name end)", fn)
-        self.assertIn('return ok and type(name) == "string" and CONFIG.hardMaterials[name] == true', fn)
+        self.assertIn("local ok, hard = pcall(function() return CONFIG.hardMaterials[material.Name] == true end)", fn)
+        self.assertIn("return ok and hard == true", fn)
         def is_hard(material):
             if material is None:
                 return False

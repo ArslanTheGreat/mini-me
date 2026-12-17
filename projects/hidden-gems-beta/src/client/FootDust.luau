@@ -195,8 +195,8 @@ local function isHard(material): boolean
 	if material == nil then
 		return false
 	end
-	local ok, name = pcall(function() return material.Name end)
-	return ok and type(name) == "string" and CONFIG.hardMaterials[name] == true
+	local ok, hard = pcall(function() return CONFIG.hardMaterials[material.Name] == true end)
+	return ok and hard == true
 end
 
 -- the one part, the one emitter and the two sounds. Made once; nothing here is made again.

@@ -219,6 +219,7 @@ class MovementPass14Test(unittest.TestCase):
         detach = self.detach_section()
         fixed = ("if MovePoseRunner.fovCharacter == character then MovePoseRunner.fov = MovePose.FOV.base; "
                  "MovePoseRunner.fovKick = 0; MovePoseRunner.fovCharacter = nil; local camera = workspace.CurrentCamera; "
+                 "if camera and (type(camera.FieldOfView) ~= \"number\" or camera.FieldOfView ~= camera.FieldOfView or math.abs(camera.FieldOfView) == math.huge) then camera.FieldOfView = MovePose.FOV.base end; "
                  "if camera and math.abs(camera.FieldOfView - MovePose.FOV.base) > 0.05 then camera.FieldOfView = MovePose.FOV.base end end; "
                  "MovePoseRunner.clearTracks(character); return true")
         self.assertIn(fixed, detach)

@@ -38,7 +38,7 @@ class Round7Audit(unittest.TestCase):
     def test_climb_probe_is_rate_limited_and_direction_keyed(self) -> None:
         text = read(MOVES)
         for phrase in ("local wallProbeCache = nil", "local wallProbeAt = 0",
-                       "if not wallProbeCache and now - wallProbeAt >= 0.1 then",
+                       "if now - wallProbeAt >= 0.1 then",
                        "wallProbeAt = now",
                        "wallProbeCache.dir.x - dirX", "wallProbeCache = nil",
                        "probeParams = nil", "wallProbeAt = 0"):

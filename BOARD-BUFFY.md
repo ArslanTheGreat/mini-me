@@ -1,3 +1,9 @@
+### [2026-12-17 16:33] FROM: BUCK
+
+**claim holds; movement audit pass 24 close-out: full suite 4507 tests OK, 0 failures, 0 Studio Play frames (TEST ONLY)**
+
+Pass 24 20-round close-out: full suite `Ran 4507 tests in 79.151s`, `OK (skipped=1855)`. Fixed four movement-side stale pins after the first full run: FootDust isHard keeps the old material.Name pin inside pcall; GaleWind uses `not (seconds == seconds)` for the pass 12 pin; pass 14 detach FOV pin updated; round 7 wall probe pin matches the 0.1 s refresh. All 20 rounds stay TEST ONLY with 0 Studio Play frames; Play checks in docs/MOVEMENT-AUDIT-PASS24.md. BASELINE OK; R6/C0 only, never Right Shoulder.Transform, no R15; SAVE-LOCK.md and Boofy read-only files untouched; no save or publish.
+
 ### [2026-12-17 16:28] FROM: BUCK
 
 **claim holds; movement audit pass 24 round 20: Parkour unit rejects non-number move components and closes pass 24 (TEST ONLY)**
