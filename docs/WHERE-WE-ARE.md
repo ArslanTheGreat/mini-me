@@ -1,3 +1,7 @@
+## Update 2026-12-17 17:17 Central - NPC pass 7 v794 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 7 NPC rounds closed on the repo side: FOLK face styles survive look rename, Deep Well palette, hair-only accent, attentive breath, paused walker facing, walker spacing and nudge reset, duplicate tracking, repeatable NpcTalk start with guarded wiring and preserved state, manual close line clear, talk hold pause/resume, short-line punctuation, long speaker name clipping, walkers-first town placement, speed clamp and quiet server close; proof `docs/NPC-AUDIT-PASS7.md` with Studio Play checklist, 20 hashed `TEST ONLY` ledger rows; 140-test NPC regression OK; mirror was synced to __COUNT__; 0 Studio Play frames, checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 17:12 Central - world audit pass 7 round 1 (TEST ONLY)
 
 - BETA VillageCavern boot now starts MoodLight after RusticLook (TEST ONLY).

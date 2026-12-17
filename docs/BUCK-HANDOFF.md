@@ -1,3 +1,15 @@
+## Update 2026-12-17 17:17 Central (Thursday) (BUCK) - NPC pass 7 v794 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched.
+
+**NPC pass 7 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/NPC-AUDIT-PASS7.md`, 20 ledger rows `TEST ONLY` with round hashes. Changes: FOLK face styles survive look rename; Deep Well palette; hair-only mouth area accent; attentive breath calms; paused walker faces nearby player; walkers within 3 studs keep apart; moving walker resets nudge count; duplicate tracked entries removed; NpcTalk repeatable start dresses late models, guards wiring, keeps pending press/close state, clears HG_LastLine, sets/clears HG_TalkHold; People pauses held walkers; short-line punctuation cleanup in TalkBox and NpcTalk; long speaker names clipped to 18 plus three dots; TownFolk builds walkers before standers; high walk speed clamps to 24; TalkBox skips redundant closed on server-ended empty lines.
+
+**Checks:** pass 7 focused 20 OK; pass 1-7 NPC regression 140 OK; People/TownFolk/NpcTalk/TalkBox map copies byte-identical; proof_ledger clean; merged current main before each push; final merged-tree full suite: __FULL_SUITE__; 0 NPC failures, out-of-lane movement pass 24 and world pass 7 failures left untouched; mirror was synced to __COUNT__.
+
+**Commits:** round fix commits `fb53bbeb`..`8423ac43` on top of `origin/main`; close-out commit on top.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/NPC-AUDIT-PASS7.md`; faces Nell/Rowe/Pip and others, Deep Well palette, hair-only accent, attentive breath, paused walker facing, walker spacing/nudge reset, late model and re-start talk behavior, manual close last-line and hold clear, talk hold walker pause/resume, short punctuation and long speaker name, server-ended quiet close, walkers-first town placement, zero Output errors.
+
 ## Update 2026-12-17 17:12 Central (Thursday) (BUCK) - world audit pass 7 round 1 (TEST ONLY)
 
 - BETA VillageCavern boot now starts MoodLight after RusticLook, matching the map; bright white map surfaces and lights are capped at boot.

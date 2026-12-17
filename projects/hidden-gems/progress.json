@@ -1041,6 +1041,10 @@
     {
       "title": "NPC audit pass 6: 20 fresh v794 rounds for area outfits, faces and colours, idle and walk C0 life, doorway clearance and trail spacing, and talk/name/prompt cleanup (TEST ONLY)",
       "detail": "TEST ONLY, 0 Studio Play frames, no save or publish. 20 fresh rounds on the current v794 baseline; tests in scripts/test/test_npc_pass6_round01..20.py failed first on old source then passed after real fixes in BETA and synced map copies. Fixes: People.build lowercases trimmed area tags; AREA_SKIN skin palette with explicit skin winning and town default kept; AREA_ACCENT face colour when accent and hair are absent; role-scaled idle breathing; paused walker stride clears leg swing, shoulder roll and neck bob; small RootJoint C0 Z roll on walks without touching Transform; speed-scaled shoulder roll; area-scaled idle sway; case-insensitive door cache; dt-based walker stuck timer; 12.5-stud axis and diagonal fallback spots after the 10-stud ring; NpcTalk clipped line strips trailing comma/semicolon/colon and avoids doubled sentence marks; NpcTalk fallback labels title-cased; TalkBox hide clears speaker and line text; TalkBox scans all input lines for up to three unique lines; Guidance setPrompts prunes destroyed prompts backward; People.build rejects invalid skin/shirt/trousers colours and falls back; invalid accent/hair falls back to AREA_ACCENT with pinned faceOn call; Guidance attach avoids duplicate prompt entries; People.build trims ids and refuses blank ids. Proof docs/NPC-AUDIT-PASS6.md with Studio Play checklist; 20 hashed TEST ONLY ledger rows. R6/C0 only, never Right Shoulder.Transform, no R15; SAVE-LOCK.md read only; Boofy read-only and other lane files untouched. Final closeout mirror synced to 4576. Closeout sync e235e78c."
+    },
+    {
+      "title": "NPC audit pass 7: 20 fresh v794 rounds for faces, Deep Well palette, hair accents, attentive breathing, walker spacing/look/hold, talk state, punctuation and speaker name (TEST ONLY)",
+      "detail": "TEST ONLY, 0 Studio Play frames, no save or publish. 20 fresh rounds on the current v794 baseline; tests in scripts/test/test_npc_pass7_round01..20.py failed first on old source then passed after real fixes in BETA and synced map copies. Fixes: TownFolk FOLK face styles survive by renaming the look target to look; Deep Well AREA_SKIN/AREA_ACCENT/AREA_SHIRT/AREA_TROUSERS palette; hair-only mouth area accent; attentive idle breath scales by 0.45; paused walker turns to nearby player; walkers within 3 studs keep apart with deterministic tie-break; moving walker resets nudge count; stand/walkLoop untrack duplicate model entries; NpcTalk.start dresses late models, guards prompt/remote wiring once while normalizing, keeps last/closed state at module level; manual close clears HG_LastLine; HG_TalkHold set for 25 seconds and cleared on close/second press; People pauses a held walker and resumes when expired; TalkBox and NpcTalk short lines clean trailing comma/semicolon/colon; TalkBox shortName caps speaker names at 18 plus three dots; TownFolk builds walkers before standers so loops reserve before fallback; safeWalkSpeed clamps high speed to 24; TalkBox quietClose skips redundant closed on server-ended empty lines. Proof docs/NPC-AUDIT-PASS7.md with Studio Play checklist; 20 hashed TEST ONLY ledger rows. R6/C0 only, never Right Shoulder.Transform, no R15; SAVE-LOCK.md read only; Boofy read-only and other lane files untouched. Final closeout mirror synced to __COUNT__."
     }
   ],
   "nature": [
@@ -1349,7 +1353,8 @@
     "NPC pass 6 v794 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_npc_pass6_roundN tests failed first then passed; pass 1-6 NPC regression 120 OK; proof_ledger.py --check clean; People/TownFolk/NpcTalk/TalkBox BETA-map copies byte-identical; maintain mirror clean; full-suite verdict in docs/NPC-AUDIT-PASS6.md; 0 NPC failures, out-of-lane movement pass 24 failures left untouched; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "python3 scripts/maintain.py --check --tests 4515 and proof_ledger.py --check passed for world pass 6 close-out.",
     "python3 scripts/maintain.py --check passed at 4547 tests after world pass 6 close-out merge; proof_ledger.py --check passed.",
-    "Focused test_world_pass7_round1 passed; R1-R10 tests fail-first checked."
+    "Focused test_world_pass7_round1 passed; R1-R10 tests fail-first checked.",
+    "NPC pass 7 v794 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_npc_pass7_roundN tests failed first then passed; pass 1-7 NPC regression 140 OK; proof_ledger.py --check clean; People/TownFolk/NpcTalk/TalkBox BETA-map copies byte-identical; maintain mirror clean; full-suite verdict in docs/NPC-AUDIT-PASS7.md; 0 NPC failures, out-of-lane movement pass 24 and world pass 7 failures left untouched; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish."
   ],
   "not_proven": [
     "Card look pass 2 Studio Play picture is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every change is TEST ONLY, no save and no publish, and by Master's rule a pass with no picture is not closed on the Play side.",
@@ -3317,7 +3322,8 @@
     "0 Studio Play frames; runtime travel prompt not viewed in Studio.",
     "NPC pass 6 area outfits/faces/skin/accent and invalid colour/id fallbacks, role breathing, area sway, paused walker stillness, root C0 roll, speed-scaled shoulder roll, case-insensitive doorway clearance, 12.5-stud fallback spacing, dt stuck nudge, clipped line punctuation, title-cased fallback names, TalkBox hide/scan cleanup and Guidance prompt prune/dedupe are source/headless-tested only; check on TahaLaptop in real Studio Play with frames and zero Output errors.",
     "Studio Play checklist remains owed on TahaLaptop; 0 Studio Play frames in pass 6.",
-    "Studio Play on TahaLaptop still owed for the BETA spawn/seam look; no Play frames in this pass."
+    "Studio Play on TahaLaptop still owed for the BETA spawn/seam look; no Play frames in this pass.",
+    "NPC pass 7 face styles, Deep Well palette, hair-only mouth accent, attentive breath, paused walker facing, walker separation and nudge reset, duplicate tracking, NpcTalk late dress/rewire/state/line/hold cleanup, People talk hold pause/resume, short-line punctuation, long speaker name clipping, walkers-first town placement, speed clamp and quiet server close are source/headless-tested only; check on TahaLaptop in real Studio Play with frames and zero Output errors."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
   "content_hash": "dd2c8c898ea666b5a161a9d2f37031cd6bc7bd72168893ae9e13b6a6144cdf6c",
@@ -3556,6 +3562,7 @@
     "World pass 6 R6: BETA VillageCavern strict cut-piece and spawn types match map.",
     "World pass 6 close-out: 20 of 20 rounds fixed, mirror 4515 (TEST ONLY).",
     "World pass 6 close-out: 20 of 20 rounds fixed, mirror 4547 (TEST ONLY); map Guidance prompt guards/prune landed.",
-    "BETA VillageCavern boot now runs MoodLight after RusticLook to tone bright whites and cap map lights (TEST ONLY)."
+    "BETA VillageCavern boot now runs MoodLight after RusticLook to tone bright whites and cap map lights (TEST ONLY).",
+    "NPC pass 7 v794 closed on the repo side: 20 fresh rounds from current v794 main, tests failed first then passed (20 tests in scripts/test/test_npc_pass7_round01..20.py), source fixes in BETA and synced map copies; proof docs/NPC-AUDIT-PASS7.md including Studio Play checklist and 20 hashed TEST ONLY ledger rows; all TEST ONLY, 0 Studio Play frames; no save, no publish, SAVE-LOCK.md read only, Boofy read-only files and other lanes untouched; Studio Play checklist owed on TahaLaptop."
   ]
 }
