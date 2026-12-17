@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 02
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round02.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round02  # before fix
+F
+======================================================================
+FAIL: test_creature_listener_refuses_seated_or_ragdolled (scripts.test.test_pickaxe_pass6_round02.PickaxePass6Round02Test.test_creature_listener_refuses_seated_or_ragdolled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round02.py", line 18, in test_creature_listener_refuses_seated_or_ragdolled
+    self.assertIn("if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then", listener)
+AssertionError: 'if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then' not found in 'swing.OnServerEvent:Connect(function(player, dir)\n\t\t\n\t\tif not pickaxeInHand(player) then\n\t\t\tprint("[MineLife] bare hand swing refused: no pickaxe in hand")\n\t\t\treturn\n\t\tend\n\t\t\n\t\tlocal body = player.Character\n\t\tlocal bodyHum = body and body:FindFirstChildOfClass("Humanoid")\n\t\tif bodyHum and type(bodyHum.Health) == "number" and bodyHum.Health <= 0 then\n\t\t\tprint("[MineLife] dead body swing refused")\n\t\t\treturn\n\t\tend\n\t\t\n\t\t\n\t\tlocal now = os.clock()\n\t\tif now - (swingAt[player] or -1) < swingGap(player) then return end\n\t\tswingAt[player] = now\n\t\t\n\t\tplayer:SetAttribute("Mine_Swings", (player:GetAttribute("Mine_Swings") or 0) + 1)\n\t\t\n\t\tif dir ~= nil and typeof(dir) ~= "Vector3" then\n\t\t\tdir = nil\n\t\tend\n\t\tlocal hits = swingReach(player, dir)\n\t\tlocal ch = player.Character\n\t\tlocal handPart = ch and (ch:FindFirstChild("Right Arm") or ch:FindFirstChild("HumanoidRootPart"))\n\t\tlocal spot = handPart and (handPart :: BasePart).Position or Vector3.new()\n\t\tlocal took = false\n\t\t\n\t\tfor idx = #hits, 1, -1 do\n\t\t\thitCreature(hits[idx], SWING_DAMAGE, player, "swing")\n\t\t\ttook = true\n\t\tend\n\t\tif took then\n\t\t\tfor _, other in ipairs(Players:GetPlayers()) do\n\t\t\t\tif other ~= player then\n\t\t\t\t\t\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\t\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round02  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+EXIT=0

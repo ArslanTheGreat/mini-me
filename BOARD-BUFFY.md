@@ -1133,6 +1133,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 6 round 2: MineLife Swing listener refuses a seated or ragdolled Humanoid — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-02/`; test `scripts/test/test_pickaxe_pass6_round02.py`.
 - Pass 6 round 1: MineLife.startRemotes replaces non-RemoteEvent remote children — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-01/`; test `scripts/test/test_pickaxe_pass6_round01.py`.
 - Pass 5 round 20: Read the fallback Head part span in Pickaxe.fit — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-20/`; test `scripts/test/test_pickaxe_pass5_round20.py`.
 - Pass 5 round 19: Release a swing when the Humanoid is removed mid-swing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-19/`; test `scripts/test/test_pickaxe_pass5_round19.py`.

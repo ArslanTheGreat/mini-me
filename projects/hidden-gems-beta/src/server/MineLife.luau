@@ -706,6 +706,11 @@ local function startRemotes()
 			print("[MineLife] dead body swing refused")
 			return
 		end
+		-- Pass 6 round 2: a seated or ragdolled body cannot swing at creatures.
+		if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then
+			print("[MineLife] seated or ragdolled swing refused")
+			return
+		end
 		-- Pass 161: the seam hit moved to PhysicalMining, which binds its own listener on the same Swing remote.
 		-- One swing, one strike, and a place with no MineLife still gets a hit and a reason when it is refused.
 		local now = os.clock()
