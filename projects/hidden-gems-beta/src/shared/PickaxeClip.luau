@@ -210,7 +210,12 @@ local function wristOf(key)
 end
 
 local function sampleR6Keys(keys, time: number)
-	local t = math.clamp(time, 0, PickaxeClip.LENGTH)
+	-- Pass 8 round 1: a nil or NaN time must not leave `out` nil and crash at `out.frame`.
+	local t = tonumber(time)
+	if not t or t ~= t then
+		t = 0
+	end
+	t = math.clamp(t, 0, PickaxeClip.LENGTH)
 	local frame = t * PickaxeClip.FPS
 	local function row(k)
 		return {

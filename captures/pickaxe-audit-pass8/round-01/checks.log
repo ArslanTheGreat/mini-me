@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 8 ROUND 01
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass8_round01.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round01  # before fix
+F
+======================================================================
+FAIL: test_sample_r6_keys_sanitizes_nan_time (scripts.test.test_pickaxe_pass8_round01.PickaxePass8Round01Test.test_sample_r6_keys_sanitizes_nan_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass8_round01.py", line 18, in test_sample_r6_keys_sanitizes_nan_time
+    self.assertIn("local t = tonumber(time)", fn)
+AssertionError: 'local t = tonumber(time)' not found in 'local function sampleR6Keys(keys, time: number)\n\tlocal t = math.clamp(time, 0, PickaxeClip.LENGTH)\n\tlocal frame = t * PickaxeClip.FPS\n\tlocal function row(k)\n\t\treturn {\n\t\t\tpitch = math.clamp(k.RightShoulder or 0, -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG),\n\t\t\troll = k.RightShoulderRoll or 0,\n\t\t\trootPitch = math.clamp(k.Waist or 0, -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG),\n\t\t\ttwist = k.Waist or 0,\n\t\t\tshoulder = k.RightShoulder or 0,\n\t\t\telbow = k.RightElbow or 0,\n\t\t\twrist = wristOf(k),\n\t\t\twaist = k.Waist or 0,\n\t\t}\n\tend\n\n\tlocal out\n\tif frame <= keys[1].frame then\n\t\tout = row(keys[1])\n\telseif frame >= keys[#keys].frame then\n\t\tout = row(keys[#keys])\n\telse\n\t\tfor i = 1, #keys - 1 do\n\t\t\tlocal a = keys[i]\n\t\t\tlocal b = keys[i + 1]\n\t\t\tif frame >= a.frame and frame <= b.frame then\n\t\t\t\tlocal span = b.frame - a.frame\n\t\t\t\tlocal k = if span > 0 then (frame - a.frame) / span else 1\n\t\t\t\tk = k * k * (3 - 2 * k)\n\t\t\t\tlocal ra = row(a)\n\t\t\t\tlocal rb = row(b)\n\t\t\t\tout = {\n\t\t\t\t\tpitch = ra.pitch + (rb.pitch - ra.pitch) * k,\n\t\t\t\t\troll = ra.roll + (rb.roll - ra.roll) * k,\n\t\t\t\t\trootPitch = ra.rootPitch + (rb.rootPitch - ra.rootPitch) * k,\n\t\t\t\t\ttwist = ra.twist + (rb.twist - ra.twist) * k,\n\t\t\t\t\tshoulder = ra.shoulder + (rb.shoulder - ra.shoulder) * k,\n\t\t\t\t\telbow = ra.elbow + (rb.elbow - ra.elbow) * k,\n\t\t\t\t\twrist = ra.wrist + (rb.wrist - ra.wrist) * k,\n\t\t\t\t\twaist = ra.waist + (rb.waist - ra.waist) * k,\n\t\t\t\t}\n\t\t\t\tbreak\n\t\t\tend\n\t\tend\n\tend\n\tout.frame = frame\n\treturn out\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round01  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
