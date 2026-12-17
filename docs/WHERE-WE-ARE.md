@@ -4,6 +4,71 @@
 - No unpushed commits in any worktree; `.tmp_npc/pass3-wt` has 20 untracked active NPC pass 3 test files and no pushed commits yet (left alone).
 - Full suite on `88d9cb92`: 4092 tests, only 2 count-mirror failures (4093 vs 4092); guardian mirrored 4092. Named pins green: `test_npc_pass1_round19`, `test_pickaxe_feel_pass2_round07`, `test_pickaxe_assets` card chip pin, `test_map_pass9_round12`. Backups present; no save, no publish.
 
+## Update 2026-12-17 14:08 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4111; 0 Studio Play frames.
+
+## Update 2026-12-17 14:08 Central - world audit pass 2 round 09 (TEST ONLY)
+
+- World pass 3 round 9 (TEST ONLY): UndergroundLight BETA finite cave zone guard; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:05 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4108; 0 Studio Play frames.
+
+## Update 2026-12-17 14:05 Central - world audit pass 2 round 08 (TEST ONLY)
+
+- World pass 3 round 8 (TEST ONLY): Guidance BETA partial quest awards; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:03 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4103; 0 Studio Play frames.
+
+## Update 2026-12-17 14:03 Central - world audit pass 2 round 07 (TEST ONLY)
+
+- World pass 3 round 7 (TEST ONLY): Guidance BETA finite restore guards; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:01 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4099; 0 Studio Play frames.
+
+## Update 2026-12-17 14:01 Central - world audit pass 2 round 06 (TEST ONLY)
+
+- World pass 3 round 6 (TEST ONLY): VillageCavern BETA started guard; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:01 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4094; 0 Studio Play frames.
+
+## Update 2026-12-17 14:01 Central - world audit pass 2 round 05 (TEST ONLY)
+
+- World pass 3 round 5 (TEST ONLY): ServerGuard BETA leave cleanup; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:00 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4091; 0 Studio Play frames.
+
+## Update 2026-12-17 14:00 Central - world audit pass 2 round 04 (TEST ONLY)
+
+- World pass 3 round 4 (TEST ONLY): ServerGuard BETA delayed fix guard; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 13:59 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4086; 0 Studio Play frames.
+
+## Update 2026-12-17 13:59 Central - world audit pass 2 round 03 (TEST ONLY)
+
+- World pass 3 round 3 (TEST ONLY): FallSave BETA vault rescue spot; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 13:58 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4081; 0 Studio Play frames.
+
+## Update 2026-12-17 13:58 Central - world audit pass 2 round 02 (TEST ONLY)
+
+- World pass 3 round 2 (TEST ONLY): FallSave BETA floor-band ground check; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:04 Central (Thursday) - pickaxe feel pass 3 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 3 rounds closed on the repo side: carry turn/strafe/backpedal/pivot/air/deadzone/snap guard; STAGE_SWING rows and swingFeel; slash sweep/afterglow/pop/core heat; impact hold; spark core heat and stagger; shared hit palette, streak heat, bar tween guard; FEEL_PASS 3. 623 pickaxe tests OK; 0 Studio Play frames; checklist owed on TahaLaptop.
+
+## Update 2026-12-17 14:03 Central (Thursday) - pickaxe feel pass 3 round 20 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 20 (TEST ONLY): pass 3 summary, proof doc, ledger rows, parity and scope; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:01 Central (Thursday) - pickaxe feel pass 3 round 19 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 19 (TEST ONLY): impact bar tween is cancelled on the next hit; focused test OK; 0 Studio Play frames.

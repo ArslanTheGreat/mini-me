@@ -5,8 +5,78 @@
 Swept 64fe82c2 to 4590d80f: pickaxe/world/NPC/card pass 2 close-outs in main; pickaxe feel pass 3 rounds 01-19, card pass 4 rounds 01-19, world pass 3 round 1 in main; no unpushed worktree commits; NPC pass 3 worktree has 20 untracked tests and no pushed commits yet.
 Full suite 4092 tests on 88d9cb92 with only 2 count-mirror failures fixed to 4092; test_npc_pass1_round19, test_pickaxe_feel_pass2_round07, test_pickaxe_assets chip pin and test_map_pass9_round12 all pass; backups present; TEST ONLY, no save, no publish.
 
+### [2026-12-17 14:08] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4111 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4111; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:08] FROM: BUCK
+
+**claim holds; world pass 3 round 09: UndergroundLight BETA rejects non-finite cave zone attributes (TEST ONLY)**
+
+Added finiteBoxPoint guard to BETA UndergroundLight for HG_*_Min/Max cave zone Vector3 attributes and used it before CaveLight.box, matching map. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:05] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4108 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4108; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:05] FROM: BUCK
+
+**claim holds; world pass 3 round 08: Guidance BETA preserves partial quest awards (TEST ONLY)**
+
+Ported Guidance awardPartial snapshot/restore and retry-safe award/advance from map to BETA so failed Shards or Glimmer payouts are remembered and retried without double pay. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:03] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4103 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4103; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:03] FROM: BUCK
+
+**claim holds; world pass 3 round 07: Guidance BETA restore rejects non-finite quest counters (TEST ONLY)**
+
+Ported Guidance finiteNumber to BETA and used it for saved step, breaks, counters, lastDust and daily fields like map; bad-save blank fallback kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:01] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4099 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4099; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:01] FROM: BUCK
+
+**claim holds; world pass 3 round 06: VillageCavern BETA started guard stops village rebuilds (TEST ONLY)**
+
+Added BETA VillageCavern started=false, early return and started=true before existing-village lookup like map; map place guard kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:01] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4094 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4094; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:01] FROM: BUCK
+
+**claim holds; world pass 3 round 05: ServerGuard BETA clears death and fix records on leave (TEST ONLY)**
+
+Added BETA ServerGuard PlayerRemoving cleanup setting deaths[player] and fixes[player] to nil like map; start guard and spawn fix kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+
 ### [2026-12-17 14:04] FROM: BUCK
 
+**claim holds; pickaxe feel pass 3 closed on the repo side: 20 fresh rounds, carry turn/strafe, stage swing read, hit together (TEST ONLY)**
+
+All 20 focused tests failed first then passed; proof in docs/PICKAXE-AUDIT-PASS3.md with 20 TEST ONLY ledger rows and round hashes; test_pickaxe*.py 623 OK; 0 Studio Play frames, no save or publish; Play checklist owed on TahaLaptop.
+
+### [2026-12-17 14:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 20: pass 3 summary, proof doc, ledger rows, parity and scope (TEST ONLY)**
+
+sets FEEL_PASS 3 in PickaxeCarry and PickaxeJuice, updates feelSummary and the carry and juice pass 3 ready prints, and guards BETA and map copies byte-identical with the locked contract and no .Transform, no R15, no trail, aura, flash, pointlight or attachment. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 **claim holds; card pass 4 round 19: whitespace name floor (TEST ONLY)**
 
 CardArt.getNameSize returns NAME_MIN for whitespace-only names after the pinned empty guard.
@@ -57,6 +127,42 @@ test_card_pass4_round14 failed first then passed; TEST ONLY, 0 Studio Play frame
 adds hitStreakWindow 0.9, hitStreakStep 0.08 and hitStreakMax 0.24; onImpact tracks a streak capped at two steps and publishes hitHeat; slash and sparks add streak to hotMix and impact scale grows by 1 + streak * 0.6; clearLook resets the streak. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:00] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4091 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4091; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:00] FROM: BUCK
+
+**claim holds; world pass 3 round 04: ServerGuard BETA delayed spawn fix stops when the player leaves (TEST ONLY)**
+
+Changed BETA ServerGuard delayed spawn-fix guard to `not player.Parent or player.Character ~= char` matching map; pcall LoadCharacter kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:59] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4086 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4086; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:59] FROM: BUCK
+
+**claim holds; world pass 3 round 03: FallSave BETA vault rescue spot uses safe ground (TEST ONLY)**
+
+Changed BETA FallSave the vault rescue spot from 4376,-113,1135 to the map copy's 4354,-113,1112; named-ground hasGround check kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:58] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4081 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4081; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:58] FROM: BUCK
+
+**claim holds; world pass 3 round 02: FallSave BETA checks only the floor band under the feet (TEST ONLY)**
+
+Narrowed BETA FallSave hasGround from a 20-tall box at Y-9 to the map copy's 4-tall box at Y-3, keeping RespectCanCollide and character exclusion. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+
 
 **claim holds; pickaxe feel pass 3 round 17: impact frame and bar share the hit palette (TEST ONLY)**
 
