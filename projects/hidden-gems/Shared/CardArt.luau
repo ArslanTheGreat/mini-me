@@ -1032,6 +1032,9 @@ function CardArt.page(parent, g, opts)
 	pageTitleGrad.Parent = titleBar
 	local pageTitleTop = frame(page, "Page title highlight", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.005), TITLE_HIGHLIGHT_INK)
 	pageTitleTop.ZIndex = 2
+	local pageTitleBase = frame(page, "Page title base", UDim2.fromScale(0.06, 0.164), UDim2.fromScale(0.88, 0.004), FRAME_INK)
+	pageTitleBase.BackgroundTransparency = 0.55
+	pageTitleBase.ZIndex = 2
 	local pageDivider = frame(page, "Page divider", UDim2.fromScale(0.06, 0.178), UDim2.fromScale(0.88, 0.004), FRAME_RIM)
 	pageDivider.BackgroundTransparency = 0.45
 	pageDivider.ZIndex = 2

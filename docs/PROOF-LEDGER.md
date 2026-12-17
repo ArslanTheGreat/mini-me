@@ -1554,3 +1554,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 6 | 2 | Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. | 1867e54f | TEST ONLY |
 | world pass 6 | 3 | Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. | fb643b09 | TEST ONLY |
 | world pass 6 | 4 | Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. | pending | TEST ONLY |
+| card pass 9 | 15 | Fault/gap: the tap page title bar had a top highlight but no lower shadow line before the divider, so at page size the title block ended flat. Fix: add a static neutral FRAME_INK Page title base line at 0.06, 0.164 scale width 0.88 height 0.004 with 0.55 transparency and ZIndex 2 after Page title highlight and before Page divider; title bevel and heading kept. No Boofy read-only file touched. | pending | TEST ONLY |

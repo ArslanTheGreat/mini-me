@@ -101,3 +101,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a static neutral FRAME_INK hairline Title base 84 x 1 at 6, 38 with 0.55 transparency and ZIndex 2 after Title rule and before the art window; title bevel, highlight and rule kept.
 - **Test:** `scripts/test/test_card_pass9_round14.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line Title base present between Title rule and the art window comment. TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - tap page title base hairline
+
+- **Fault / gap:** the tap page title bar had a top highlight but no lower shadow line before the divider, so at page size the title block ended flat.
+- **Fix:** add a static neutral FRAME_INK Page title base line at 0.06, 0.164 scale width 0.88 height 0.004 with 0.55 transparency and ZIndex 2 after Page title highlight and before Page divider; title bevel and heading kept.
+- **Test:** `scripts/test/test_card_pass9_round15.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Page title base present between Page title highlight and Page divider. TEST ONLY, 0 Studio Play frames.
