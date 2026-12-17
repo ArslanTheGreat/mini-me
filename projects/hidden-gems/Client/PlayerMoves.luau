@@ -85,6 +85,7 @@ local lastSlide = nil
 local lastSlideHeight = nil
 local lastRoll = nil
 local lastDash = nil
+local lastWallRun = nil
 
 local screen = Instance.new("ScreenGui")
 screen.Name = "HG_Moves"
@@ -554,6 +555,14 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Dash", dashing)
 		end
 	end
+	local wallrunning = plan.mode == "wallrun"
+	if lastWallRun ~= wallrunning then
+		lastWallRun = wallrunning
+		player:SetAttribute("HG_WallRun", wallrunning)
+		if character then
+			character:SetAttribute("HG_WallRun", wallrunning)
+		end
+	end
 	if lastParkourMode ~= plan.mode then
 		lastParkourMode = plan.mode
 		player:SetAttribute("HG_ParkourMode", plan.mode)
@@ -639,9 +648,8 @@ local function stepSprint(dt)
 			wallProbeCache = probeClimbWall(hum, root, character)
 		end
 		wallProbe = wallProbeCache
-		-- Only a wall that passes the climb rule reaches Parkour here, so the old wall-run switch can never
-		-- fire from our probe while only Item 5 is wired.
-		if wallProbe and not Parkour.canClimb(wallProbe) then
+		-- A wall that passes either the climb rule or the wall-run guard reaches Parkour.
+		if wallProbe and not Parkour.canClimb(wallProbe) and not Parkour.canWallRun(wallProbe) then
 			wallProbe = nil
 		end
 	else
@@ -675,6 +683,7 @@ local function stepSprint(dt)
 	local sliding = plan.mode == "slide"
 	local rolling = plan.mode == "roll"
 	local dashing = plan.mode == "dash"
+	local wallrunning = plan.mode == "wallrun"
 	local stanceActive = plan.stance == "crouch" or plan.stance == "prone"
 	local action = climbing or stanceActive
 	if action or vaulting then
@@ -687,6 +696,9 @@ local function stepSprint(dt)
 		wantsSprint = false
 	end
 	if dashing then
+		wantsSprint = false
+	end
+	if wallrunning then
 		wantsSprint = false
 	end
 	local staminaSprint = SprintStamina.step(stamina, wantsSprint, dt)
@@ -729,6 +741,11 @@ local function stepSprint(dt)
 		burstLeft = 0
 	end
 	if dashing then
+		speed = plan.speed
+		active = false
+		burstLeft = 0
+	end
+	if wallrunning then
 		speed = plan.speed
 		active = false
 		burstLeft = 0
@@ -789,6 +806,10 @@ local function stepSprint(dt)
 		parkourVault = nil
 	elseif not vaulting then
 		parkourVault = nil
+	end
+	if wallrunning and root then
+		local v = root.AssemblyLinearVelocity
+		root.AssemblyLinearVelocity = Vector3.new(v.X, 0, v.Z)
 	end
 	if not climbing and root and (plan.jump or (plan.lift or 0) > 0) then
 		local lift = tonumber(plan.lift) or 0; if lift ~= lift or math.abs(lift) == math.huge or lift < 0 then lift = 0 end

@@ -1,3 +1,9 @@
+### [2026-12-17 01:49] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 10: PlayerMoves wires wall-run probe, height hold and wall jump (TEST ONLY)**
+
+The wall probe now reaches Parkour when canClimb or canWallRun passes, wall running forces plan speed and clears sprint, holds vertical velocity at zero while on the wall, uses the existing plan.lift for the wall jump, and publishes HG_WallRun.
+
 ### [2026-12-17 01:48] FROM: BUCK
 
 **claim holds; movement audit pass 19 round 09: PlayerMoves wires dash input and dash flag (TEST ONLY)**

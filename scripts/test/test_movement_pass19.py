@@ -147,3 +147,9 @@ class MovementPass19Test(unittest.TestCase):
         for needle in ("Enum.KeyCode.Q", "local parkourDash = false", "parkourDash = true", "local dashNow = parkourDash", "parkourDash = false", "dash = dashNow", 'local dashing = plan.mode == "dash"', "HG_Dash", "dashing"):
             self.assertIn(needle, m)
         self.same_map_copy(MOVES, MAP_MOVES)
+
+    def test_round10_playermoves_wires_wallrun_probe_height_and_jump(self) -> None:
+        m = self.moves
+        for needle in ("Parkour.canWallRun(wallProbe)", 'local wallrunning = plan.mode == "wallrun"', "HG_WallRun", "wallrunning", "root.AssemblyLinearVelocity = Vector3.new(v.X, 0, v.Z)"):
+            self.assertIn(needle, m)
+        self.same_map_copy(MOVES, MAP_MOVES)

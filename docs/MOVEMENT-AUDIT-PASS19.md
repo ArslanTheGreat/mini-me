@@ -89,3 +89,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 09 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 10 - PlayerMoves wires wall-run probe, height hold and wall jump (fix)
+**Roasted:** PlayerMoves only let a wall probe reach Parkour when canClimb passed, so a tall wall that could not be climbed never reached wall running. It also never held height during wall run or published HG_WallRun.
+**Fixed:** The wall probe now reaches Parkour when canClimb or canWallRun passes, wall running forces plan speed and clears sprint, holds vertical velocity at zero while on the wall, uses the existing plan.lift for the wall jump, and publishes HG_WallRun.
+**Verified:** TEST ONLY. Round 10 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
