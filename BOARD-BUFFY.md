@@ -1,5 +1,12 @@
 ### [2026-12-17 00:42] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 19: MiningService.onPrompt rejects infinite Hits and MineStr (TEST ONLY)**
+
+Infinite Hits made the prompt seam never break, and an infinite shared MineStr broke it on the next hit.
+onPrompt now falls back to 4 for infinite Hits and resets infinite shared MineStr to 0 before quiet or prompt hits. Focused pass 11 round 19 test passes; all 415 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:42] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 18: ToolOwn.equipped skips retired tools in fallback (TEST ONLY)**
 
 The fallback scan in equipped could return a tool renamed with _retired_ and carrying the matching ToolId.

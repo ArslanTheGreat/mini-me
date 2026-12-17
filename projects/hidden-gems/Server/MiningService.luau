@@ -240,11 +240,19 @@ local function onPrompt(player, model, quiet)
 	end
 	-- Pass 8 round 16: a fractional or NaN Hits/MineStr must not poison the shared hit count.
 	needed = math.max(1, math.floor(needed))
+	-- Pass 11 round 19: an infinite Hits count falls back to 4.
+	if needed == math.huge then
+		needed = 4
+	end
 	local shared = tonumber(model:GetAttribute('MineStr'))
 	if not shared or not (shared >= 0) then
 		shared = 0
 	end
 	shared = math.floor(shared)
+	-- Pass 11 round 19: an infinite shared hit count resets to 0.
+	if shared == math.huge then
+		shared = 0
+	end
 	model:SetAttribute('MineStr', shared)
 	local hits
 	if quiet then
