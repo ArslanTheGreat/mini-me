@@ -1,3 +1,10 @@
+### [2026-12-17 14:50] FROM: BUCK
+
+**claim holds; card pass 7 round 09: party edge party table guard (TEST ONLY)**
+
+Fault/gap: drawEdge read #state.party and indexed state.party directly, so nil or non-table party raised before edge hide. Fix: drawEdge builds a local party table or empty list for slots and card tap clone; edge hide, fit guards and slot math kept. No Boofy read-only file touched.
+test_card_pass7_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:49] FROM: BUCK
 
 **claim holds; card pass 7 round 08: card client girl lookup guards bad state (TEST ONLY)**

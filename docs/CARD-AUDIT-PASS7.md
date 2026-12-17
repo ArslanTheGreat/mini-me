@@ -60,4 +60,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round08.py` failed first, then passed; test_card_pass5_round11, test_card_pass5_round20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - party edge party table guard
+
+- **Fault / gap:** `drawEdge` read `#state.party` and indexed `state.party` directly, so a nil or non-table party raised before the edge could hide.
+- **Fix:** `drawEdge` now builds a local `party` table or empty list for the slot loop, and the card tap clone uses the same guard.
+- **Test:** `scripts/test/test_card_pass7_round09.py` failed first, then passed; test_card_pass5_round15, test_card_pass6_round07 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

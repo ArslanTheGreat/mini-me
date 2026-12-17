@@ -113,8 +113,9 @@ local function drawEdge()
 	end
 	edgeCards = {}
 	local others = {}
-	for i = 2, #state.party do
-		local g = girlById(state.party[i])
+	local party = type(state.party) == "table" and state.party or {}
+	for i = 2, #party do
+		local g = girlById(party[i])
 		if g then
 			table.insert(others, g)
 		end
@@ -154,7 +155,7 @@ local function drawEdge()
 		button.Text = ""
 		button.Parent = slot
 		button.Activated:Connect(function()
-			local list = table.clone(state.party)
+			local list = table.clone(type(state.party) == "table" and state.party or {})
 			local mine = table.find(list, girl.id)
 			if mine then
 				list[1], list[mine] = list[mine], list[1]
