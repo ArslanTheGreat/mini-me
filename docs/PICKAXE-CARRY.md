@@ -1,0 +1,83 @@
+# Pickaxe carry: slung over the right shoulder unless swinging (TEST ONLY)
+
+Master's words: "the pickaxe should be kept slung over the shoulder when just walking around
+and moving but not while swinging".
+
+**Status: TEST ONLY. 0 Studio Play frames. No save, no publish. `SAVE-LOCK.md` untouched.**
+No Boofy read-only file touched. No gait, swing timing, hit frame, reach, one-hit-per-click or
+owner call changed.
+
+## What was built
+
+- New small client module `projects/hidden-gems-beta/src/client/PickaxeCarry.luau` (and the
+  byte-identical HL/LM map copy `projects/hidden-gems/Client/PickaxeCarry.luau`). It moves only
+  the existing R6 `HGGrip` Motor6D `C0` on `Right Arm -> Handle`: the handle centre sits behind
+  the torso at `(0.35, 0.75, 0.65)` in Torso space, with the steel head up, back and over the
+  right shoulder and the butt down across the back, a diagonal sling. The carry pose is held
+  when the pickaxe is equipped and the body is idle, walking, sprinting or jumping: the carry
+  target does not depend on movement state.
+- **Only while swinging it returns to the right fist grip:** `PickaxeCarry.isSwinging` reads
+  `HG_SwingFrameNow ~= nil` or `HG_ComboPhase == "active"` (all three stages: 1 straight down,
+  2 left diagonal, 3 right diagonal). `PickaxeSwing.luau` is not edited: the shoulder `C0`
+  swing, 20-frame clock, contact frame 7, reach and one-hit-per-click rule are unchanged.
+- **Smooth blend:** `PickaxeCarry.BLEND_SECONDS = 0.2` (between 0.15 and 0.25 s). The carry
+  weight eases with smoothstep between the rest grip `GripC0` and the carry `C0`, so there is
+  no snap or pop into a swing and back to carry after the sequence ends. At 60 fps the blend is
+  about 12 frames; the pickaxe reaches the grip before contact frame 7 (0.233 s) and returns to
+  the sling about 0.2 s after the swing ends.
+- **R6 joint `C0` only:** the only joint write is `HGGrip.C0`; never `Right Shoulder.Transform`,
+  no `Right Shoulder` write, no R15, no welded fake part, no trail or aura. `Handle.CFrame` is
+  never assigned: the handle follows the existing `HGGrip` joint.
+- **Cleanup:** `PickaxeClient.luau` has the small wiring: require the module (with a headless
+  fallback), `attach` on equip / delayed fit, `detach` on unequip and removed pickaxe, and
+  `reset` on `CharacterRemoving`. The module also restores the rest grip `C0` and clears
+  `HG_PickCarry` / `HG_PickCarryState` on unequip, tool loss and respawn. Dead, NaN-health,
+  seated or ragdolled bodies drop the carry target; a bare hand has no tool so it does nothing.
+- **Proof attributes for the Play pass:** `HG_PickCarry` (number 0..1 carry weight) and
+  `HG_PickCarryState` (`"carry"`, `"blend"`, `"swing"`, `"grip"`).
+- **Files:** new `PickaxeCarry.luau` + map copy; small edits in `PickaxeClient.luau` + map
+  copy; no edit in `PickaxeSwing.luau` and none in any Boofy read-only file.
+
+## Tests
+
+`scripts/test/test_pickaxe_carry.py` (7 tests, written first: 6 failures and 1 error on the
+old source, then all pass):
+
+- carry pose geometry: diagonal sling over the right shoulder, head up behind the shoulder,
+  butt down across the back, 0.2 s blend, render step after `PickaxeSwing` and before
+  `MoveStride` (priority +11, so the last hip writer is unchanged);
+- carry target for idle, walking, sprinting and jumping (no movement gate);
+- all three swings disable carry and return to carry after the sequence, no snap, blend model;
+- bare hand does nothing and no fake parts or effects are made;
+- unequip and respawn clear the carry pose and restore the rest grip `C0`;
+- R6 joint `C0` only, no `Right Shoulder.Transform`, no R15, no direct handle write;
+- map copy parity for `PickaxeCarry.luau` and the wired `PickaxeClient.luau`.
+
+All 423 pickaxe tests pass (33 skipped on this VM because the luau binary is absent). Final full suite on the rebased `main` with this work: **3169 tests in 126.421 s, 309 skipped, 9 failures**, all outside this lane: `test_hl_lm_parity` (2: BETA client count `45 != 43`, and `HudLayout.luau` map parity), `test_project_tree` (`GemkinGuidebook` starter lookup), four map pass 15 / Rush tests (`test_finite_guard_before_floor`, `test_rush_line_simulation_survives_nan`, `test_secs_uses_finite_guard`, `test_rush_hud_writes_only_when_values_change`), `test_every_push_posts` (old headingless commits) and `test_standing_rules` (`BOARD-BOOFY.md` silent). No pickaxe or pickaxe carry test fails. `python3 scripts/maintain.py --check --tests 3169` passes with the count mirrored in `README.md` and `projects/hidden-gems/progress.json`; `baseline.py verify` prints BASELINE OK; `proof_ledger.py --check` passes (0 PLAY FRAME, 4 PC ONLY, 643 TEST ONLY); `queue_check.py` prints QUEUE OK. The render step uses `Enum.RenderPriority.Character.Value + 11`, after `PickaxeSwing` (+10) and before `MoveStride` (+12), so the last hip writer is unchanged and the movement writer-scope tests pass.
+
+## What the TahaLaptop Play pass must check
+
+Run Studio Play on current `main` with the pickaxe equipped and look at the rig from the
+third-person camera (front, side and back):
+
+1. **Idle carry:** pickaxe rests slung over the right shoulder, diagonal across the back,
+   head up behind the right shoulder, handle/butt down across the back; it reads carried, not
+   gripped for a hit. `HG_PickCarry` is 1 and `HG_PickCarryState` is `carry`.
+2. **Walk carry:** walk forward, backward and diagonally; pickaxe stays slung over the
+   shoulder and does not jump into the fist.
+3. **Sprint carry:** sprint; pickaxe stays slung over the shoulder.
+4. **Jump carry:** jump and land; pickaxe stays slung over the shoulder.
+5. **Blend into each swing:** click three times and check all three swings in order (1
+   straight down, 2 left diagonal, 3 right diagonal). Each click moves the pickaxe from the
+   sling to the right fist grip smoothly (about 0.2 s, no snap), swings as before, and the hit
+   still lands once on contact frame 7. No carry pose stays on the pickaxe during the swing.
+6. **Blend back to carry:** after each swing ends (and after the three-swing sequence), the
+   pickaxe returns smoothly to the slung carry pose in about 0.2 s.
+7. **Cleanup:** unequip/put the pickaxe in the Backpack and respawn; the slung pose clears
+   and no floating or stuck pickaxe remains; a bare hand does nothing; re-equip returns it to
+   carry. Check `HG_PickCarryState` clears on unequip/respawn.
+8. **Clean Output:** no red errors or warnings in the Studio Output; look for the one
+   `[Pick] carry ready: pickaxe slung over the right shoulder unless swinging` line and no
+   `attempt to index nil` or module-require errors.
+9. **Scope check:** no trail, aura, welded fake part, R15 part or `Right Shoulder.Transform`
+   write appears; the R6 walk/sprint gait is unchanged.

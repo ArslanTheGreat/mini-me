@@ -1,0 +1,304 @@
+--!nonstrict
+-- StarterPlayerScripts/BetaClient/PickaxeCarry
+-- Master: the pickaxe is kept slung over the shoulder when just walking around and moving, but is
+-- in the right fist only while swinging.
+--
+-- The pickaxe is already held by the R6 tool's own HGGrip Motor6D (Right Arm -> Handle). This module
+-- moves only that joint's C0: it places the handle diagonally across the back, head up behind the
+-- right shoulder and butt down across the back, whenever the pickaxe is equipped and no swing is
+-- active (idle, walking, sprinting and jumping alike). The right shoulder, the handle CFrame and the
+-- swing timing are never touched.
+--
+-- Swing starts are read from the attributes PickaxeSwing and MineLifeClient already publish:
+-- `HG_SwingFrameNow` is set on every live swing frame and `HG_ComboPhase` is "active" from the click
+-- until the click's 20-frame swing ends (all three stages: straight down, left diagonal, right
+-- diagonal). On a swing the carry weight blends to 0 so the pickaxe returns to the right-hand grip;
+-- after the swing ends it blends back over 0.2 s. The blend never snaps and never changes the hit
+-- frame, reach or one-hit-per-click rule.
+--
+-- R6 only: the only write here is joint C0 (HGGrip.C0). Never Right Shoulder.Transform, no R15,
+-- no welded fake part, no trail or aura.
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local PickaxeCarry = {}
+
+PickaxeCarry.RENDER_NAME = "HG_PickaxeCarry"
+-- After MoveFeel and PickaxeSwing (+10), before MoveStride (+12), so MoveStride stays the last hip writer.
+PickaxeCarry.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 11
+PickaxeCarry.BLEND_SECONDS = 0.2
+-- Handle centre in Torso space: +X right, +Y up, +Z back. The 3.3-stud handle runs from the lower
+-- back (butt) up behind the right shoulder (head), a clear diagonal sling, not an upright fist grip.
+PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)
+-- Direction from the handle centre to the steel head (-X on the handle): up, back and right.
+PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit
+PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
+PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
+PickaxeCarry.COMBO_ACTIVE = "active"
+
+-- The handle frame in Torso space, matching Pickaxe.r6GripBasis: handle +X is the butt, -X the head.
+local function carryBasis(): CFrame
+	local headAxis = PickaxeCarry.CARRY_HEAD_DIR
+	local buttAxis = -headAxis
+	local tipsAxis = Vector3.new(0, 0, 1) - headAxis * headAxis.Z
+	if tipsAxis.Magnitude < 0.01 then
+		tipsAxis = Vector3.new(1, 0, 0)
+	end
+	tipsAxis = tipsAxis.Unit
+	local acrossAxis = tipsAxis:Cross(buttAxis)
+	return CFrame.fromMatrix(Vector3.zero, buttAxis, acrossAxis, tipsAxis)
+end
+
+function PickaxeCarry.carryHandleCFrame(): CFrame
+	return CFrame.new(PickaxeCarry.CARRY_OFFSET) * carryBasis()
+end
+
+function PickaxeCarry.isSwinging(character): boolean
+	if not character then
+		return false
+	end
+	if character:GetAttribute(PickaxeCarry.SWING_FRAME_ATTR) ~= nil then
+		return true
+	end
+	return character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR) == PickaxeCarry.COMBO_ACTIVE
+end
+
+local function toolIn(character)
+	if not character then
+		return nil
+	end
+	for _, child in ipairs(character:GetChildren()) do
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			local handle = child:FindFirstChild("Handle")
+			if handle and handle:IsA("BasePart") then
+				return child, handle
+			end
+		end
+	end
+	return nil
+end
+
+-- 1 means slung over the shoulder. Idle, walking, sprinting and jumping all leave this at 1: the
+-- only reasons to drop the carry pose are no pickaxe in hand (bare hand), a swing, a dead/NaN body
+-- or a seated/ragdolled body.
+function PickaxeCarry.targetFor(tool, character): number
+	if not tool or not character or not character.Parent then
+		return 0
+	end
+	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
+		return 0
+	end
+	if tool.Parent ~= character then
+		return 0
+	end
+	if not tool:FindFirstChild("Handle") then
+		return 0
+	end
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	if not hum then
+		return 0
+	end
+	local health = hum.Health
+	if type(health) == "number" and not (health > 0) then
+		return 0
+	end
+	if hum.Sit == true or hum.PlatformStand == true then
+		return 0
+	end
+	if PickaxeCarry.isSwinging(character) then
+		return 0
+	end
+	return 1
+end
+
+local state = nil
+
+local function clearAttributes(character, tool)
+	if character then
+		character:SetAttribute("HG_PickCarry", nil)
+		character:SetAttribute("HG_PickCarryState", nil)
+	end
+	if tool then
+		tool:SetAttribute("HG_PickCarry", nil)
+	end
+end
+
+local function restore(st)
+	if st and st.joint and st.joint.Parent and st.restC0 then
+		pcall(function()
+			st.joint.C0 = st.restC0
+		end)
+	end
+end
+
+local function resolve(st)
+	local character, tool = st.character, st.tool
+	if not character or not character.Parent or not tool or tool.Parent ~= character then
+		return nil
+	end
+	local arm = character:FindFirstChild("Right Arm")
+	local torso = character:FindFirstChild("Torso")
+	local handle = tool:FindFirstChild("Handle")
+	local joint = arm and arm:FindFirstChild("HGGrip")
+	if not arm or not torso or not handle or not handle:IsA("BasePart")
+		or not joint or not joint:IsA("Motor6D") or joint.Part1 ~= handle then
+		return nil
+	end
+	st.arm = arm
+	st.torso = torso
+	st.handle = handle
+	st.joint = joint
+	local attr = tool:GetAttribute("GripC0")
+	if typeof(attr) == "CFrame" then
+		st.restC0 = attr
+	elseif not st.restC0 then
+		st.restC0 = joint.C0
+	end
+	return joint
+end
+
+function PickaxeCarry.step(dt)
+	local st = state
+	if not st then
+		return
+	end
+	local character, tool = st.character, st.tool
+	if not character or not tool then
+		state = nil
+		return
+	end
+	local joint = resolve(st)
+	if not joint then
+		if tool.Parent ~= character or not character.Parent then
+			restore(st)
+			state = nil
+			clearAttributes(character, tool)
+		end
+		return
+	end
+	local target = PickaxeCarry.targetFor(tool, character)
+	local step = tonumber(dt)
+	if not step or step ~= step or step < 0 then
+		step = 0
+	end
+	if step == math.huge then
+		step = 0
+	end
+	local rate = dt and (step / PickaxeCarry.BLEND_SECONDS) or 0
+	rate = if type(rate) == "number" and rate == rate and rate ~= math.huge then rate else 0
+	if target > st.weight then
+		st.weight = math.min(1, st.weight + rate)
+	elseif target < st.weight then
+		st.weight = math.max(0, st.weight - rate)
+	end
+	local weight = st.weight
+	local eased = weight * weight * (3 - 2 * weight)
+	st.carrying = target == 1 and weight > 0
+	if weight <= 0 then
+		joint.C0 = st.restC0
+		character:SetAttribute("HG_PickCarry", 0)
+		character:SetAttribute("HG_PickCarryState", "grip")
+		return
+	end
+	local carryC0 = st.arm.CFrame:Inverse() * st.torso.CFrame * PickaxeCarry.carryHandleCFrame() * joint.C1
+	joint.C0 = st.restC0:Lerp(carryC0, eased)
+	local pose = if weight <= 0 then "grip" elseif target == 1 and weight >= 1 then "carry" elseif target == 1 then "blend" else "swing"
+	character:SetAttribute("HG_PickCarry", weight)
+	character:SetAttribute("HG_PickCarryState", pose)
+end
+
+local bound = false
+
+local function frame(dt)
+	PickaxeCarry.step(dt)
+end
+
+local function ensureBound()
+	if bound then
+		return
+	end
+	if type(RunService.BindToRenderStep) ~= "function" then
+		return
+	end
+	bound = true
+	RunService:BindToRenderStep(PickaxeCarry.RENDER_NAME, PickaxeCarry.RENDER_PRIORITY, frame)
+end
+
+function PickaxeCarry.attach(tool, character)
+	if not tool or not character then
+		return nil
+	end
+	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
+		return nil
+	end
+	if tool.Parent ~= character then
+		return nil
+	end
+	local attr = tool:GetAttribute("GripC0")
+	local rest = if typeof(attr) == "CFrame" then attr else nil
+	if state and state.tool == tool and state.character == character then
+		if rest then
+			state.restC0 = rest
+		end
+		return state
+	end
+	if state then
+		restore(state)
+		clearAttributes(state.character, state.tool)
+	end
+	state = {
+		tool = tool,
+		character = character,
+		weight = 0,
+		target = 1,
+		carrying = false,
+		restC0 = rest,
+		arm = nil,
+		torso = nil,
+		handle = nil,
+		joint = nil,
+	}
+	ensureBound()
+	return state
+end
+
+function PickaxeCarry.detach(tool, character)
+	local st = state
+	if st and (not tool or st.tool == tool) and (not character or st.character == character) then
+		state = nil
+		restore(st)
+		clearAttributes(st.character, st.tool)
+	elseif character then
+		character:SetAttribute("HG_PickCarry", nil)
+		character:SetAttribute("HG_PickCarryState", nil)
+	end
+	if tool then
+		tool:SetAttribute("HG_PickCarry", nil)
+	end
+	return true
+end
+
+function PickaxeCarry.reset()
+	local st = state
+	state = nil
+	if st then
+		restore(st)
+		clearAttributes(st.character, st.tool)
+	end
+	return true
+end
+
+local player = Players.LocalPlayer
+if player then
+	player.CharacterRemoving:Connect(function()
+		PickaxeCarry.reset()
+	end)
+	player.CharacterAdded:Connect(function()
+		PickaxeCarry.reset()
+	end)
+end
+
+print("[Pick] carry ready: pickaxe slung over the right shoulder unless swinging")
+
+return PickaxeCarry

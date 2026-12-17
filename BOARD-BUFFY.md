@@ -1,3 +1,12 @@
+### [2026-12-17 01:06 CST] FROM: BUCK
+
+**claim holds; pickaxe carry: pickaxe slung over the right shoulder while idle, walking, sprinting and jumping, in the right fist only while swinging (TEST ONLY)**
+
+Master's words: "the pickaxe should be kept slung over the shoulder when just walking around and moving but not while swinging".
+
+Built `PickaxeCarry.luau` (client module + HL/LM map copy) that moves only the existing R6 `HGGrip` Motor6D `C0`: diagonal sling across the back, head up behind the right shoulder, butt down across the back, held for idle, walk, sprint and jump. Swinging (all three stages: down, left diagonal, right diagonal) reads `HG_SwingFrameNow` / `HG_ComboPhase == "active"` and blends to the right fist grip over 0.2 s, then blends back to carry after the sequence; no snap, no swing timing, hit frame 7, reach or one-hit-per-click change. `PickaxeClient` has the small wiring for equip, delayed fit, unequip, removed tool and respawn; `PickaxeSwing` and gait R3 are untouched. R6 joint `C0` only (`HGGrip.C0`); no `Right Shoulder.Transform`, no R15, no welded fake part, no trail or aura. Boofy read-only files, `SAVE-LOCK.md` and open owner calls untouched.
+
+Checks: `scripts/test/test_pickaxe_carry.py` 7 tests written first (6 failures + 1 error on old source) then pass; all 423 pickaxe tests pass (33 skipped without the luau binary); map copies match BETA; all rows `TEST ONLY`, 0 Play frames; full suite on rebased `main` 3169 tests, 309 skipped, 9 outside failures left for map/Rush/project-tree/board owners (no pickaxe or carry failure). Fresh Studio Play still owed for carry in idle/walk/sprint/jump, the blend into each of the three swings and back, cleanup on unequip/respawn, and a clean Output. No save, no publish.
 ### [2026-12-17 01:05] FROM: BUCK
 
 **claim holds; sprint wind on main and pickaxe pass 11 closed (TEST ONLY)**
