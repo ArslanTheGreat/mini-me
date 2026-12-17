@@ -1,5 +1,13 @@
 ### [2026-12-17 04:59] FROM: BUCK
 
+**claim holds; movement audit pass 22 round 07: MovePoseRunner.attach rejects infinite Health (TEST ONLY)**
+
+Fault: MovePoseRunner.attach refused a Health of 0 or less and NaN because not (Health > 0) is true, but Health = math.huge passed and attached a runner to an invalid body.
+Fix: The attach dead-Humanoid guard now also refuses math.abs(humanoid.Health) == math.huge: if type(humanoid.Health) == number and (not (humanoid.Health > 0) or math.abs(humanoid.Health) == math.huge) then refuse dead Humanoid. Line count stays 735.
+Checks: focused `test_movement_pass22` round 07 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:59] FROM: BUCK
+
 **claim holds; movement audit pass 22 round 06: MovePoseRunner.tick rejects infinite dt (TEST ONLY)**
 
 Fault: MovePoseRunner.tick accepted an infinite Heartbeat dt because the guard checked NaN and negative only; a huge dt poisoned the speed, beat and FOV eases and the stride timing.

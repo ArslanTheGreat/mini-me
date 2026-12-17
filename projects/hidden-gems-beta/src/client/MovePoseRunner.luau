@@ -360,7 +360,7 @@ function MovePoseRunner.attach(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
 		return refuse(character, "no Humanoid")
-	end; if type(humanoid.Health) == "number" and not (humanoid.Health > 0) then return refuse(character, "dead Humanoid") end
+	end; if type(humanoid.Health) == "number" and (not (humanoid.Health > 0) or math.abs(humanoid.Health) == math.huge) then return refuse(character, "dead Humanoid") end
 	local root = character:FindFirstChild("HumanoidRootPart")
 	if not root then
 		return refuse(character, "no HumanoidRootPart")

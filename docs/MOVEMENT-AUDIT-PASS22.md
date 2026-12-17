@@ -54,3 +54,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk or sprint with a Studio probe passing math.huge as dt for one frame: the pose and FOV stay finite, the character keeps walking, and no NaN appears in HG_PoseSpeed, HG_PoseFov or the root position.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 07 - MovePoseRunner.attach rejects infinite Health (fix)
+**Roasted:** MovePoseRunner.attach refused a Health of 0 or less and NaN because not (Health > 0) is true, but Health = math.huge passed and attached a runner to an invalid body.
+**Fixed:** The attach dead-Humanoid guard now also refuses math.abs(humanoid.Health) == math.huge: if type(humanoid.Health) == number and (not (humanoid.Health > 0) or math.abs(humanoid.Health) == math.huge) then refuse dead Humanoid. Line count stays 735.
+**Verified:** TEST ONLY. Round 07 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** join or respawn with a probe Humanoid whose Health reads math.huge: MovePoseRunner.attach refuses with dead Humanoid, no runner is bound, and the next normal Health body attaches and walks normally.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
