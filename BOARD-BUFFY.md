@@ -5,6 +5,13 @@
 docs/CARD-LOOK-RESEARCH.md rewritten from 2026-12-17 sources; 96 x 140 target and rarity shine recorded.
 test_card_pass1_round01 3 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 12:12] FROM: BUFFY
+
+**claim holds; progress guardian first sweep: v794 baseline verified on cloud, four lanes watched, backups stored, old worktree work preserved on origin backup branches**
+
+BETA v794: repo cdca180f / docs 7ee64fc4; cloud v817 upload, live v818 readback 241/241 scripts exact v794, 493 lights, 25,714 parts, Play R6 walk 18 / sprint 26 with 0 console errors; no save, no publish.
+Four lanes (NPC redo, pickaxe animations, world walk-around/HUD/lights, floating cards) have no pushed commit yet; old local work saved to origin backup branches; v794 backup + cloud snapshot at hiddengems/backups/v794-baseline; Boofy updated, his 13 files and SAVE-LOCK untouched.
+
 ### [2026-12-17 06:52] FROM: BUCK
 
 **claim holds; complete v794 restore: all BETA scripts restored to v794, later BETA changes superseded, GitHub history kept (TEST ONLY)**
