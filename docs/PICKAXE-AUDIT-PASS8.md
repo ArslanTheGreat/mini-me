@@ -122,3 +122,10 @@
 - Fix: Add PickaxeJuice.hitStreakBarHeight(streak) clamped to 0..0.24 and 1.0..1.2, scale barHeight by it before barSeconds, and keep the pass 7 round 17 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round17.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 18: Detach tool cleanup
+
+- Fault: Detaching cleared only the active tool attributes, so another pickaxe tool on the character could keep stale carry attributes.
+- Fix: Clear attributes on every pickaxe tool in the character during both detach paths while keeping the pass 7 round 18 reset cleanup pin.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round18.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

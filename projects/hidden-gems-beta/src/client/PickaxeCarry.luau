@@ -1702,6 +1702,13 @@ function PickaxeCarry.detach(tool, character)
 	end
 	if st.tool ~= tool or (character and st.character ~= character) then
 		clearAttributes(character, tool)
+		if character then
+			for _, child in ipairs(character:GetChildren()) do
+				if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+					clearAttributes(character, child)
+				end
+			end
+		end
 		return
 	end
 	restore(st)
@@ -1712,6 +1719,11 @@ function PickaxeCarry.detach(tool, character)
 		st.diedConn = nil
 	end
 	clearAttributes(st.character, st.tool)
+	for _, child in ipairs(st.character:GetChildren()) do
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			clearAttributes(st.character, child)
+		end
+	end
 	state = nil
 end
 
