@@ -65,6 +65,14 @@ local AREA_FACE = {
 
 local FACE_STYLES = { round = true, narrow = true, bright = true }
 
+local AREA_SKIN = {
+	shop = Color3.fromRGB(226, 184, 148),
+	plaza = Color3.fromRGB(214, 170, 132),
+	well = Color3.fromRGB(200, 152, 116),
+	forge = Color3.fromRGB(214, 170, 134),
+	street = Color3.fromRGB(228, 188, 154),
+}
+
 local AREA_SHIRT = {
 	shop = Color3.fromRGB(148, 96, 72),
 	plaza = Color3.fromRGB(96, 148, 116),
@@ -183,7 +191,7 @@ function People.build(cfg): Model?
 	if not areaName or areaName == "" then
 		areaName = "town"
 	end
-	local skin = cfg.skin or Color3.fromRGB(232, 196, 168)
+	local skin = cfg.skin or AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)
 	local shirt = cfg.shirt or AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
 	local trousers = cfg.trousers or AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
 	local areaFace = AREA_FACE[areaName] or "round"

@@ -13,4 +13,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round01.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - area skin palette
+
+- **Fault / gap:** People.build used one default skin everywhere, so forge, shop, well, plaza and street folk shared the same tone unless each config named a skin. Fix: AREA_SKIN gives each area its own default while explicit skin still wins and town keeps 232,196,168.
+- **Test:** `scripts/test/test_npc_pass6_round02.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

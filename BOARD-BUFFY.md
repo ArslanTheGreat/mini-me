@@ -1,3 +1,10 @@
+### [2026-12-17 16:42] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 02: area skin palette (TEST ONLY)**
+
+People.build used one default skin everywhere, so forge, shop, well, plaza and street folk shared the same tone unless each config named a skin. Fix: AREA_SKIN gives each area its own default while explicit skin still wins and town keeps 232,196,168.
+test_npc_pass6_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 22:41] FROM: BUCK
 
 **claim holds; pickaxe audit pass 19 round 5: PickaxeClip.patternStep sanitizes a corrupted resets counter (TEST ONLY)**
