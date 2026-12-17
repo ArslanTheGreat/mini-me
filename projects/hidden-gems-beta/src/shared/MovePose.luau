@@ -184,7 +184,7 @@ end
 -- One frame. `input` is { moveX, moveZ, speed, sprint, heading }; heading is the camera-relative ANGLES
 -- row from the runner, and without it the world-axis directionOf row is the fallback for direct callers.
 function MovePose.step(state, input, dt: number)
-	input = input or {}
+	input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end
 	local speed = input.speed or 0
 	local sprint = input.sprint == true
 	local moving = (input.moveX or 0) * (input.moveX or 0) + (input.moveZ or 0) * (input.moveZ or 0) > 0.0001

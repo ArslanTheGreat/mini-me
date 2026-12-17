@@ -84,3 +84,9 @@ round 01 fails first without the report and passes with it.
 **Fixed:** `projects/hidden-gems-beta/src/shared/MovePose.luau` line 94 now reads `if not dt or dt ~= dt or dt <= 0 then`; a NaN dt returns 0 (hold), zero/negative still return 0, and a positive dt keeps the same 90% ease. No guarded line or line count moved.
 **Verified:** TEST ONLY. `test_movement_pass16.py` round 02 passes; `python3 scripts/baseline.py verify` OK; guarded `MovePose` lines stay `[35,115,143,149,193,196]`.
 **New problems:** none new; NaN dt into the step, runner turn and runner tick is handled in rounds 03 to 05.
+
+### Round 03 - MovePose.step sanitizes NaN and negative dt (fix)
+**Roasted:** `MovePose.step` took `dt` straight into the beat (`state.beatLeft - dt`), the wraps and the row eases. With round 02 the eases hold, but `math.max(0, beatLeft - NaN)` still poisoned `beatLeft` and a negative dt reversed the beat subtraction. The pass 16 round 03 test failed first on the old source: it `assertIn` the sanitize and models `safe(NaN)` = 0 against the old `max(0, 0.25 - NaN)`.
+**Fixed:** `projects/hidden-gems-beta/src/shared/MovePose.luau` line 187 in `MovePose.step` now sanitizes dt in place on the existing line: `input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end`. No line was added, so guarded lines 193 and 196 and the rest stay exact.
+**Verified:** TEST ONLY. `test_movement_pass16.py` round 03 passes; guarded `MovePose` lines stay `[35,115,143,149,193,196]`; baseline OK.
+**New problems:** none new; NaN dt into the runner turn and tick is rounds 04 and 05.

@@ -1,3 +1,10 @@
+### [2026-12-17 05:44] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 03: MovePose.step sanitizes NaN and negative dt (TEST ONLY)**
+
+MovePose.step now sets NaN or negative dt to 0 on the existing line, so beatLeft, the beat and the row eases hold instead of turning NaN.
+Guarded MovePose lines 193/196 kept; focused pass 16 round 03 test passes; baseline OK; TEST ONLY.
+
 ### [2026-12-17 05:43] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 02: MovePose.alpha rejects NaN dt (TEST ONLY)**
