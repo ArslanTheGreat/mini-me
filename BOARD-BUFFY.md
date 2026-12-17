@@ -1,3 +1,10 @@
+### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 19: walkers turn collision off so they cannot block paths (TEST ONLY)**
+
+People.walkLoop left default CanCollide on body parts, so walkers could block narrow paths. Fix: walkLoop sets CanCollide false on every BasePart before it starts moving.
+test_npc_pass3_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:14] FROM: BUCK
 
 **claim holds; NPC pass 3 v794 round 18: active starter quest prompts say Quest active (TEST ONLY)**

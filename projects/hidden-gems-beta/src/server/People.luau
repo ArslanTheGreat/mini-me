@@ -342,6 +342,11 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		return nil
 	end
 	root.Anchored = false
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.CanCollide = false
+		end
+	end
 	humanoid.WalkSpeed = safeWalkSpeed(speed)
 	place(model, CFrame.lookAt(first, second))
 	local entry = {
