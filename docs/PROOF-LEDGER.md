@@ -1196,22 +1196,13 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 
 
 | pickaxe feel pass 3 | 01 | Fault: strafing did not move the shoulder carry, so the pickaxe stayed rigid and upright while the player stepped sideways. Fix: adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; motionNow reads torso-lateral speed into smoothed strafe; feelPose adds side offset and opposite head bend scaled by carry weight; carryBasis applies clamped side and bend; HG_PickCarryStrafe is published and cleared. Focused test: scripts/test/test_pickaxe_feel_pass3_round01.py failed first then passed. | 31ddaa54 | TEST ONLY |
-
-
-
-
-
-
-
 | pickaxe feel pass 3 | 02 | Fault: walking backward left the pickaxe at the same depth as forward walking, so the carry did not read as a pull toward the chest. Fix: adds BACK_SPEED 3, BACK_PULL 0.08 and BACK_BLEND 0.14; motionNow reads torso-forward speed into smoothed backpedal; feelPose adds a clamped pull toward the chest scaled by carry weight; carryBasis subtracts pull from the shoulder depth; HG_PickCarryBack is published and cleared. Focused test: scripts/test/test_pickaxe_feel_pass3_round02.py failed first then passed. | 42348f01 | TEST ONLY |
 | pickaxe feel pass 3 | 03 | Fault: turning left the shoulder carry fixed in torso space, so the pickaxe snapped with the body instead of banking and letting the head lag behind. Fix: adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared. Focused test: scripts/test/test_pickaxe_feel_pass3_round03.py failed first then passed. | 27c243e7 | TEST ONLY |
 | pickaxe feel pass 3 | 04 | Fault: a sharp stationary turn kept the pickaxe high and loose instead of planting it near the shoulder for the pivot. Fix: adds PIVOT_AT 45, PIVOT_DIP 0.025 and PIVOT_BLEND 0.10; motionNow reads rapid yaw while nearly still into smoothed pivot; feelPose adds a dip scaled by carry weight; carryBasis subtracts the clamped dip from shoulder lift; HG_PickCarryPivot is published and cleared. Focused test: scripts/test/test_pickaxe_feel_pass3_round04.py failed first then passed. | a6a93bf1 | TEST ONLY |
 | pickaxe feel pass 3 | 05 | Fault: sideways steps kept the same vertical walk bob as forward walking, so the shoulder carry did not rock with the step. Fix: adds STRAFE_SWAY 0.024, STRAFE_RATE 11.5 and STRAFE_BOB 0.018; feelPose adds a lateral step wave weighted by strafe magnitude and carry weight into side sway and lift bob. Focused test: scripts/test/test_pickaxe_feel_pass3_round05.py failed first then passed. | f4a0fade | TEST ONLY |
-
 | pickaxe feel pass 3 | 06 | Fault: jumping kept the full strafe lean and lateral step sway, so the carry stayed tilted in the air instead of easing back. Fix: adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - air * cut and removes the same fraction of strafe step bob while airborne. Focused test: scripts/test/test_pickaxe_feel_pass3_round06.py failed first then passed. | 0b062c48 | TEST ONLY |
 | pickaxe feel pass 3 | 07 | Fault: small torso drift and slow camera turns kept nudging the strafe lean and turn bank, so the carry shivered at rest. Fix: adds STRAFE_DEADZONE 0.6 and TURN_DEADZONE 6; motionNow zeroes strafe and turn targets inside the deadzones before smoothing so tiny motion never moves the carry. Focused test: scripts/test/test_pickaxe_feel_pass3_round07.py failed first then passed. | 1cf3254d | TEST ONLY |
 | pickaxe feel pass 3 | 08 | Fault: a respawn or teleport jump between torso looks could spike yaw rate and throw a false turn bank and pivot dip on the carry. Fix: adds TURN_SNAP_DEG 70; motionNow ignores any single-frame yaw step larger than 70 degrees so teleports and camera snaps never drive turn bank or pivot. Focused test: scripts/test/test_pickaxe_feel_pass3_round08.py failed first then passed. | 370fdb55 | TEST ONLY |
-
 | pickaxe feel pass 3 | 09 | Fault: the three swings had no shared row for sweep direction, afterglow, pop, core heat, impact hold or hit palette, so each effect guessed on its own. Fix: adds PickaxeJuice.STAGE_SWING rows down/left/right with sweep, afterglow, pop, core, frameHold, barWarm and hot colour, plus finite clamping PickaxeJuice.swingFeel(stage). Focused test: scripts/test/test_pickaxe_feel_pass3_round09.py failed first then passed. | 9a5d9adf | TEST ONLY |
 | pickaxe feel pass 3 | 10 | Fault: all three swings faded their slash segments in the same order, so the left diagonal did not sweep into the right diagonal. Fix: slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger. Focused test: scripts/test/test_pickaxe_feel_pass3_round10.py failed first then passed. | 40659a5c | TEST ONLY |
 | pickaxe feel pass 3 | 11 | Fault: the slash kept one linger time and one pop scale for all three swings, so the left and right hits did not read quicker or heavier. Fix: slash reads swingFeel(stage).afterglow to scale its linger time and swingFeel(stage).pop to scale its spawn pop; left lands quicker with a smaller pop and right lingers longer with a bigger pop. Focused test: scripts/test/test_pickaxe_feel_pass3_round11.py failed first then passed. | ea167905 | TEST ONLY |
@@ -1224,6 +1215,15 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | pickaxe feel pass 3 | 18 | Fault: consecutive fast hits used the same heat as a single slow hit, so the third swing did not feel hotter than the opener. Fix: adds hitStreakWindow 0.9, hitStreakStep 0.08 and hitStreakMax 0.24; onImpact tracks a streak capped at two steps and publishes hitHeat; slash and sparks add streak to hotMix and impact scale grows by 1 + streak * 0.6; clearLook resets the streak. Focused test: scripts/test/test_pickaxe_feel_pass3_round18.py failed first then passed. | 60c48269 | TEST ONLY |
 | pickaxe feel pass 3 | 19 | Fault: the impact bar tween was not tracked, so a quick second hit could inherit the old fade and vanish early. Fix: stores state.barTween, cancels any old bar tween before a new bar starts, and cancels and clears it on frame end and in clearLook. Focused test: scripts/test/test_pickaxe_feel_pass3_round19.py failed first then passed. | pending | TEST ONLY |
 | pickaxe feel pass 3 | 20 | Fault: pass 3 had no single ready summary, no closed proof document or ledger rows, and no final parity and scope guard. Fix: sets FEEL_PASS 3 in PickaxeCarry and PickaxeJuice, updates feelSummary and the carry and juice pass 3 ready prints, and guards BETA and map copies byte-identical with the locked contract and no .Transform, no R15, no trail, aura, flash, pointlight or attachment. Focused test: scripts/test/test_pickaxe_feel_pass3_round20.py failed first then passed. | 9c00fb38 | TEST ONLY |
+
+
+
+
+
+
+
+
+
 
 
 
