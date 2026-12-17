@@ -288,6 +288,10 @@ function hitCreature(index: number, amount: number, player: Player?, by: string)
 	if type(rootedUntil) ~= "number" or not (rootedUntil >= 0) then
 		rootedUntil = 0
 	end
+	-- Pass 18 round 14: an infinite root timer must not root the creature forever.
+	if rootedUntil == math.huge or rootedUntil == -math.huge then
+		rootedUntil = 0
+	end
 	if os.clock() >= rootedUntil then
 		local pivot = c.model:GetPivot()
 		-- Pass 5 round 5: measure before Unit so a zero-length shove cannot become NaN.
@@ -537,6 +541,10 @@ local function loopCritter(creature, points: { Vector3 }, speed: number, hover: 
 		while creature.model.Parent do
 			local now = os.clock()
 			local rootUntil = tonumber(creature.model:GetAttribute("HG_RootUntil")) or 0
+			-- Pass 18 round 14: an infinite root timer must not root the critter forever.
+			if rootUntil ~= rootUntil or rootUntil == math.huge or rootUntil == -math.huge then
+				rootUntil = 0
+			end
 			local slowUntil = tonumber(creature.model:GetAttribute("HG_RootSlowUntil")) or 0
 			if now < rootUntil then
 				-- held by Verdant roots: no movement while locked
@@ -924,6 +932,10 @@ local function startBatBites()
 			for _, c in ipairs(alive) do
 				local now = os.clock()
 				local rootUntil = tonumber(c.model:GetAttribute("HG_RootUntil")) or 0
+				-- Pass 18 round 14: an infinite root timer must not root the bat forever.
+				if rootUntil ~= rootUntil or rootUntil == math.huge or rootUntil == -math.huge then
+					rootUntil = 0
+				end
 				if c.kind == "bat" and os.clock() - c.hitAt > 2.2 and now >= rootUntil then
 					for _, player in ipairs(Players:GetPlayers()) do
 						local ch = player.Character

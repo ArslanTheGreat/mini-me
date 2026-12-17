@@ -1,5 +1,12 @@
 ### [2026-12-17 05:32] FROM: BUCK
 
+**claim holds; pickaxe audit pass 18 round 14: MineLife clears an infinite HG_RootUntil root timer (TEST ONLY)**
+
+Fault: hitCreature, loopCritter and startBatBites read HG_RootUntil as a number and accepted positive or negative infinity, rooting creatures or bats forever. Fix: Each root timer read is now reset to 0 when NaN or positive or negative infinity (hitCreature rootedUntil after its existing guard; loopCritter and startBatBites rootUntil once per read) before the clock comparison.
+Focused pass 18 round 14 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
 **claim holds; pickaxe audit pass 18 round 13: MineLife.healthOf falls back to full health on an infinite Mine_Health (TEST ONLY)**
 
 Fault: healthOf accepted any numeric non-NaN Mine_Health, so positive or negative infinite health was returned and poisoned the hurt and bar math. Fix: healthOf now returns MAX_HEALTH when the numeric health is positive or negative infinity inside the existing guard, before returning h.
