@@ -257,6 +257,9 @@ function Parkour.step(state, input, dt)
 	elseif not input.boost then
 		state.boosting = false
 	end
+	if state.mode ~= "ground" and state.mode ~= "air" then
+		state.boosting = false
+	end
 	if state.boosting then
 		state.energy = math.max(0, state.energy - CFG.boost.drain * dt)
 		if state.energy <= 0 then
@@ -526,7 +529,7 @@ function Parkour.step(state, input, dt)
 		state.speed = planSpeed
 		state.height = planHeight
 	else
-		if state.boosting then
+		if state.boosting and (state.mode == "ground" or state.mode == "air") then
 			state.speed = math.max(state.speed, CFG.boost.top)
 		end
 		state.speed = clampSpeed(state.speed)

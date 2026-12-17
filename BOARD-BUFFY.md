@@ -1,3 +1,9 @@
+### [2026-12-17 16:25] FROM: BUCK
+
+**claim holds; movement audit pass 24 round 01: Parkour held boost clears during slide, roll, dash, vault, wall run, climb, crouch and prone (TEST ONLY)**
+
+Parkour.step now clears held boost during every non-ground/air mode and applies boost top speed only in ground or air, so slide, roll, dash, vault, wall run and stances keep their own speed and energy. Focused test test_movement_pass24 round 01 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
 ### [2026-12-17 16:13] FROM: BUCK
 
 **claim holds; BETA v794 restore NOT done from this cloud chat: bridge/tunnel unreachable, PC offline; no Studio access, no Play check, no save, no publish**

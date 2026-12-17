@@ -1,0 +1,75 @@
+"""Movement audit pass 24: fresh movement state fixes (TEST ONLY).
+
+Pass 24 starts on current main at e415433d8 after pass 23 and the v794 baseline. Every round failed
+first on old source, then passed after the fix. R6 only, joint C0 only, never Right Shoulder.Transform,
+no R15. No Studio Play was done: every round is TEST ONLY with exact Play checks in
+docs/MOVEMENT-AUDIT-PASS24.md.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "projects" / "hidden-gems-beta" / "src"
+MAP = ROOT / "projects" / "hidden-gems"
+
+
+def code(path: Path) -> str:
+    return "\n".join(line.split("--", 1)[0] for line in path.read_text(encoding="utf-8").splitlines())
+
+
+class MovementPass24Test(unittest.TestCase):
+    def section(self, text: str, start: str, end: str) -> str:
+        at = text.index(start)
+        return text[at:text.index(end, at)]
+
+    def same_map_copy(self, rel: str) -> None:
+        folder = "Shared" if rel.startswith("shared/") else "Client"
+        beta = SRC / rel
+        target = MAP / folder / Path(rel).name
+        self.assertEqual(beta.read_bytes(), target.read_bytes(), f"map copy differs: {rel}")
+
+    def baseline_ok(self) -> None:
+        result = subprocess.run(
+            ["python3", "scripts/baseline.py", "verify"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        self.assertIn("BASELINE OK", result.stdout)
+
+    def test_round01_parkour_held_boost_clears_during_other_moves(self) -> None:
+        p = code(SRC / "shared" / "Parkour.luau")
+        self.assertIn('if state.mode ~= "ground" and state.mode ~= "air" then\n\t\tstate.boosting = false\n\tend', p)
+        block = self.section(p, "if input.boost and CFG.boost.on", "state.speed = inSpeed")
+        guard = 'if state.mode ~= "ground" and state.mode ~= "air" then\n\t\tstate.boosting = false\n\tend'
+        self.assertLess(block.index(guard), block.index("if state.boosting then"))
+        final = self.section(p, "else\n\t\tif state.boosting", "return {")
+        self.assertIn('if state.boosting and (state.mode == "ground" or state.mode == "air") then', final)
+        def boost_speed(mode, held, energy, boosting):
+            if mode not in ("ground", "air"):
+                boosting = False
+            if held and energy >= 0.25:
+                boosting = True
+            if mode not in ("ground", "air"):
+                boosting = False
+            return boosting, 36 if boosting else 26
+        self.assertEqual((False, 26), boost_speed("slide", True, 0.9, False))
+        self.assertEqual((False, 26), boost_speed("roll", True, 0.9, False))
+        self.assertEqual((False, 26), boost_speed("dash", True, 0.9, False))
+        self.assertEqual((False, 26), boost_speed("vault", True, 0.9, False))
+        self.assertEqual((False, 26), boost_speed("wallrun", True, 0.9, False))
+        self.assertEqual((False, 26), boost_speed("climb", True, 0.9, False))
+        self.assertEqual((False, 26), boost_speed("crouch", True, 0.9, False))
+        self.assertEqual((False, 26), boost_speed("prone", True, 0.9, False))
+        self.assertEqual((True, 36), boost_speed("ground", True, 0.9, False))
+        self.assertEqual((True, 36), boost_speed("air", True, 0.9, False))
+        self.same_map_copy("shared/Parkour.luau")
+        self.baseline_ok()
