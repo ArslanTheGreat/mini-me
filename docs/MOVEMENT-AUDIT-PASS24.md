@@ -139,3 +139,14 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk and sprint over steps; each step cuts the previous sound and stops at the window end. A probe NaN or string sound token does not leave a sound playing or raise.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 20 - Parkour unit rejects non-number move components and closes pass 24 (fix)
+**Roasted:** Parkour.unit read move.x and move.z raw. A string component failed inside math.sqrt, a NaN or infinite component slipped past the magnitude check and returned a NaN direction, so Parkour.step received a NaN move direction.
+**Fixed:** Parkour.unit converts both components with tonumber, resets non-number, NaN or infinite values to 0, then keeps the normal magnitude and unit result. Pass 24 closes on the repo side with docs, ledger, board, handoff and where updated.
+**Verified:** TEST ONLY. Round 20 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk, sprint, strafe, backpedal, slide, roll, vault, dash, wall run and crawl; direction attributes stay finite. A probe string or NaN move component gives no direction instead of NaN.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+
+## Close-out (TEST ONLY)
+
+Pass 24 closed on the repo side with 20 fresh rounds. Every round failed first on old source, then passed after the fix; all 20 pass 24 tests pass; map copies synced; `BASELINE OK`; R6/C0 only, never `Right Shoulder.Transform`, no R15; gait R3 (`7aef911e`, `8231eeb9`) untouched; Boofy's 13 read-only files untouched; `SAVE-LOCK.md` untouched; no save or publish. 0 Studio Play frames; every round stays TEST ONLY. Play checks are listed in each round above and owed on TahaLaptop Studio. Pass 22 and pass 23 are not overwritten. Full suite result and remaining failures are recorded in docs/BUCK-HANDOFF.md and docs/WHERE-WE-ARE.md after the final run.

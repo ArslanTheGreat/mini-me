@@ -128,8 +128,8 @@ function Parkour.clear(state)
 end
 
 local function unit(move)
-	local x = (move and move.x) or 0
-	local z = (move and move.z) or 0
+	local x = tonumber(move and move.x) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	local z = tonumber(move and move.z) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
 	local m = math.sqrt(x * x + z * z)
 	if m < 0.01 then
 		return nil

@@ -1,5 +1,11 @@
 ### [2026-12-17 16:28] FROM: BUCK
 
+**claim holds; movement audit pass 24 round 20: Parkour unit rejects non-number move components and closes pass 24 (TEST ONLY)**
+
+Parkour.unit now converts move.x and move.z with tonumber and resets non-finite values to 0, so a bad move component gives no direction instead of NaN; pass 24 closes on the repo side (TEST ONLY). Focused test test_movement_pass24 round 20 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:28] FROM: BUCK
+
 **claim holds; movement audit pass 24 round 19: FootDust stopStepSounds sanitizes a corrupted sound token (TEST ONLY)**
 
 FootDust stopStepSounds now sanitizes a non-number, NaN or infinite sound token before incrementing, so delayed step sound stops still match. Focused test test_movement_pass24 round 19 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
