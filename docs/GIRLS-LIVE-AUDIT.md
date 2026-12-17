@@ -91,3 +91,18 @@ Live-only active scripts that are not in the repo:
 
 - No game code, config, Studio save or publish.
 - No existing doc was edited. This is one new file only.
+
+## Update - 2026-12-17 (repo-side)
+
+Source: owner planning file `GEMKIN-ROSTER-DUMP-2026-12-16.txt`. Header says the dump is from the live BETA place Edit window (50-girl table at `ServerStorage.HG_TempCheck.Roster`) and notes it matches saved v689. It is still not in the repo and was not re-read from v757.
+
+Resolved unknowns:
+
+- Live first-ability names for the 4 different rows: `pippa` Spark Chorus (conditional, quality 16, +35% crew progress on paired cuts, offline yes); `anwe` Bark Wrap (conditional, 10, +10% full efficiency time in tangled roots, offline yes); `lyn` Low Cradle (conditional, 11, +18% intact yield from low seams, offline yes); `letty` Hearth Bloom (conditional, 17, +36% dust conversion yield near heat, offline yes). Repo `Roster.luau` keeps Brave Stand, Bark Skin, Low Guard, Hearth Guard.
+- The 7 live-only girls have full live rows (family, band_rarity, rank, tier, mining_rarity, mineral, mining_role, four stats, two abilities, personality, colours): `roselle` Roselle, Ember, Polished / 1 / Uncommon, Quartz, prospecting, 66 total, Bead Light + Rosehip Charm; `isolde` Isolde, Umbra, Lustrous / 2 / Rare, Obsidian, excavation, 168, Obsidian Edge + Ember Grip; `nellmoon` Nell, Tide, Lustrous / 1 / Rare, Moonstone, surveying, 79, Crescent Lantern + Moon Sheen; `sakura` Sakura, Verdant, Lustrous / 1 / Epic, Rhodonite, preservation, 97, Petal Press + Curator Wrap; `oren` Oren, Radiant, Radiant / 2 / Legendary, Amber, prospecting, 214, Resin Cast + Deep Pocket; `vireo` Vireo, Verdant, Prism / 2 / Mythical, Serpentine, endurance, 259, Serpent Scale + Gold Vein; `halo` Halo, Radiant, Prism / 3 / Diamond, Diamond, precision, 638, Diamond Set + White Measure.
+- All 7 `notyet` girls have zone `notyet`, zone name `not placed yet`, no card art id and no pool rows in the dump.
+- The 50-girl table carries the mining fields for all 50 rows (the 43 live girls plus the 7 `notyet` girls). Live `ReplicatedStorage.Roster` still has 43 girls with no `.mining` field, and live `GemkinPools` requires that Roster, so its rows resolve to 0 girls at runtime (same wiring bug, confirmed in the dump header).
+- Current gemkin and mechanics summary (repo source + live facts): `docs/GEMKINS.md`; written origins table: `docs/GEMKIN-ORIGINS.md`.
+
+Still unknown: live state after v689/v755; whether the live-only rows and 4 ability names move into repo `Roster.luau`; who owns the live `.mining` fix; full list of the 62 live-only active scripts (only 10 are named); live state of the Hollow Lanterns map girls beyond the 3 ids; authorship of the live abilities.
+

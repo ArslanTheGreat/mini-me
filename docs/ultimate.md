@@ -81,3 +81,19 @@ more about the emulator than the move. `HG_CinemaCost` is the move's own work: *
 Nine seam breaks were made by toggling `Spent` on the three nearest seams three times each, and then put back.
 Four seams near the player were reset to `MineStr` 0, `Grade` I, `Spent` false, and `HG_Revealed` and
 `HG_Ultimatum` were removed, so the mine reads as found.
+
+## Update - 2026-12-17: all six families wired in repo source
+
+Repo `src/shared/Ultimate.luau` now sets `wired = true` on all six families and exports `WIRED_FAMILIES = 6`, `TOTAL_FAMILIES = 6`. The text above is pass 148 history and its four-family table is not current.
+
+| family | girl | the final | what it does (repo source) |
+|---|---|---|---|
+| Ember | Ines Marrow | Cinder Break | up to 3 seams inside 18 studs left one swing from breaking |
+| Tide | Wrenna Pike | Salt Sweep | nearest core pays one letter higher |
+| Umbra | Sable Vane | Nightglass | seams inside 30 studs shown for 20 s |
+| Verdant | - | Root Answer | hold up to 3 critters, 3 ticks of 15 damage, 40% slow 2.0 s, 5.0 s total |
+| Gale | - | Long Wind | 6.0 s of sprint wind and 1 extra air jump |
+| Radiant | - | Dawn Hold | 8.0 s warm ring: next core pays 1 grade higher, next fall caught |
+
+Charge and UI stay: cut 12, fight 8, cap 100, cooldown 45 s, cinematic 3.5 s, bar 296 x 44 at 12 px. `scripts/test/test_ultimate.py` checks all six families wired, `WIRED_FAMILIES == 6`, the Gale 6.0 s / 1 jump values, and the server boot. Not verified here: no real Studio Play proof for the Gale or Radiant finals.
+

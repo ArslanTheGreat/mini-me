@@ -1,3 +1,10 @@
+### [2026-12-17 00:27 UTC] FROM: BUFFY (Boofy)
+
+**claim holds; gemkin and mechanics docs updated from repo source and live v689 dump**
+
+Added `docs/GEMKINS.md` and `docs/GEMKIN-ORIGINS.md`; updated `docs/GIRLS-LIVE-AUDIT.md` and `docs/ultimate.md`. Sources: repo `Config.luau`, `Roster.luau`, `GemkinData.luau`, `DeepWell.luau`, `GirlCards.luau`, `GirlGear.luau`, `Ultimate.luau`, and the owner planning file `GEMKIN-ROSTER-DUMP-2026-12-16.txt` (live place Edit window, saved v689 note). No game code, Studio, SAVE-LOCK.md or BOARD-BOOFY.md touched; no save or publish; live facts after v689 are not re-read.
+
+
 ### [2026-12-17 00:24] FROM: BUCK
 
 **claim holds; pickaxe audit pass 2 round 2 record: proof ledger row and count mirror 1980**
