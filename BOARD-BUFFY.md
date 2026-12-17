@@ -1,5 +1,12 @@
 ### [2026-12-17 22:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 19 round 15: PickaxeJuiceClient.impactFrameFlash sanitizes tint config values (TEST ONLY)**
+
+impactFrameFlash now reads all three through finiteNumber with clamps before writing impactTint, then keeps the existing stage scale. Test scripts/test/test_pickaxe_pass19_round15.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 19 round 14: PickaxeJuiceClient cancels its impact frame tween on a newer hit and on reset (TEST ONLY)**
 
 state now stores frameTween; a new impact flash cancels any previous frame tween before creating and playing the new one, and clearLook cancels and clears it. Test scripts/test/test_pickaxe_pass19_round14.py fails first then passes; map copy synced.

@@ -21,6 +21,6 @@ class Round14StreakFlash(unittest.TestCase):
                   "impactFrame.BackgroundTransparency = math.clamp(impactFrame.BackgroundTransparency * flash, 0.02, 0.9)"):
             self.assertIn(s, imp)
         self.assertLess(imp.index(old), imp.index("local flash = Juice.hitStreakFlash(state.hitHeat)"))
-        self.assertLess(imp.index("impactFrame.BackgroundTransparency = math.clamp"), imp.index("impactTint.Brightness = CONFIG.impactFrameBrightness"))
+        self.assertLess(imp.index("impactFrame.BackgroundTransparency = math.clamp"), imp.index("impactTint.Brightness = math.clamp(finiteNumber(CONFIG.impactFrameBrightness, 0.08), 0, 0.6)"))
 if __name__ == "__main__":
     unittest.main()
