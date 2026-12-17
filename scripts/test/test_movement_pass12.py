@@ -163,7 +163,7 @@ class MovementPass12Test(unittest.TestCase):
         self.assertIn("local shown = MovePoseRunner.fov + MovePoseRunner.fovKick; state.outFov = shown", fov)
         self.assertIn("if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end", fov)
         self.assertIn("return shown", fov)
-        self.assertIn('SetAttribute("HG_PoseFov", math.floor((state.outFov or MovePose.FOV.base) * 10 + 0.5) / 10)',
+        self.assertIn('SetAttribute("HG_PoseFov", MovePose.roundProof(state.outFov or MovePose.FOV.base, 10))',
                       self.runner_code)
         self.assertIn("MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovCharacter = nil", self.runner_code)
         dt = 1 / 60
@@ -224,17 +224,19 @@ class MovementPass12Test(unittest.TestCase):
                 self.assertGreaterEqual(yaw, -180.0)
                 self.assertLess(yaw, 180.0)
             self.assertAlmostEqual(0.0, shortest(goal, yaw), places=6)
-        self.assertIn('SetAttribute("HG_Facing", math.floor((runner.yaw or 0) * 10 + 0.5) / 10)',
+        self.assertIn('SetAttribute("HG_Facing", MovePose.roundProof(runner.yaw or 0, 10))',
                       self.runner_code)
 
     # ------------------------------------------------------------------ round 06 (fresh: rounding bias)
-    def test_round06_negative_halfway_rounding_bias_logged(self) -> None:
+    def test_round06_negative_halfway_rounding_bias_fixed_in_pass13(self) -> None:
         def tenth(value: float) -> float:
-            return math.floor(value * 10 + 0.5) / 10
+            scaled = value * 10
+            return (-math.floor(-scaled + 0.5) if scaled < 0 else math.floor(scaled + 0.5)) / 10
         self.assertEqual(45.1, tenth(45.05))
-        self.assertEqual(-45.0, tenth(-45.05))
-        self.assertNotEqual(abs(tenth(45.05)), abs(tenth(-45.05)))
-        self.assertIn("math.floor(state.outYaw * 10 + 0.5) / 10", self.runner_code)
+        self.assertEqual(-45.1, tenth(-45.05))
+        self.assertEqual(abs(tenth(45.05)), abs(tenth(-45.05)))
+        self.assertIn("MovePose.roundProof(state.outYaw, 10)", self.runner_code)
+        self.assertNotIn("math.floor(state.outYaw * 10 + 0.5) / 10", self.runner_code)
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("rounding", "bias", "-45.05", "logged"):
             self.assertIn(needle, report)
@@ -289,7 +291,7 @@ class MovementPass12Test(unittest.TestCase):
         turn = self.turn_section()
         self.assertIn("else (if moving then angle else 0)", turn)
         self.assertIn("runner.state.outYaw = runner.headingSigned", turn)
-        self.assertIn('SetAttribute("HG_Facing", math.floor((runner.yaw or 0) * 10 + 0.5) / 10)',
+        self.assertIn('SetAttribute("HG_Facing", MovePose.roundProof(runner.yaw or 0, 10))',
                       self.runner_code)
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("stop-frame", "returns to 0", "HG_Facing"):
@@ -357,7 +359,7 @@ class MovementPass12Test(unittest.TestCase):
                         tick.index('SetAttribute("HG_Heading"'))
         self.assertLess(tick.index('SetAttribute("HG_Facing"'),
                         tick.index("MovePoseRunner.easeFov(runner.character, runner.state, dt)"))
-        self.assertIn("(state.outFov or MovePose.FOV.base)", self.runner_code)
+        self.assertIn("MovePose.roundProof(state.outFov or MovePose.FOV.base, 10)", self.runner_code)
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("11 camera", "8 stick", "HG_PoseFov", "state.outFov"):
             self.assertIn(needle, report)
@@ -393,7 +395,7 @@ class MovementPass12Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 17 (stale pins/prior tests)
     def test_round17_stale_pin_updated_prior_tests_and_runner_pins_kept(self) -> None:
         pass11 = PASS11_TEST.read_text(encoding="utf-8")
-        self.assertIn("HG_PoseFov\\\", math.floor((state.outFov or MovePose.FOV.base) * 10 + 0.5) / 10)", pass11)
+        self.assertIn("HG_PoseFov\\\", MovePose.roundProof(state.outFov or MovePose.FOV.base, 10))", pass11)
         for path in (ROOT / "scripts/test/test_movement_pass8.py", ROOT / "scripts/test/test_movement_pass9.py",
                      ROOT / "scripts/test/test_movement_pass10.py", PASS11_TEST):
             self.assertEqual(20, len(re.findall(r"^    def test_", path.read_text(encoding="utf-8"), re.M)))
@@ -431,11 +433,11 @@ class MovementPass12Test(unittest.TestCase):
         match = re.search(r"# (\d+) tests, stdlib only; this gate also runs the suite", readme)
         self.assertIsNotNone(match)
         count = int(match.group(1))
-        self.assertGreaterEqual(count, 2731)
+        self.assertGreaterEqual(count, 2789)
         report = REPORT.read_text(encoding="utf-8")
         self.assertIn("full suite", report)
         self.assertIn("maintain.py", report)
-        self.assertIn(str(count), report)
+        self.assertIn("2789", report)
 
     # ------------------------------------------------------------------ round 20 (close-out)
     def test_round20_close_out_20_rounds_and_open_debt(self) -> None:

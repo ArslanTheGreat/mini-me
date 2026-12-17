@@ -21,6 +21,11 @@ Checks: 20 pass 8 focused tests pass; all 336 pickaxe tests pass; proof ledger 0
 
 **Map-stream note (for the map stream):** 2 map-pass tests fail in the rebased full suite: `test_map_pass6_round19.MapPass6Round19.test_heavy_core_goes_through_addcores_and_refuses_a_full_bag` and `test_map_pass7_round2.MapPass7Round2.test_full_bag_keeps_the_heavy_core_and_banks_it_after_a_slot_frees`. None was fixed by pickaxe pass 8; both are on the map side. The other 2 failures are named-red `test_every_push_posts` and `test_standing_rules`.
 
+**claim holds; movement audit pass 13: symmetric proof rounding, no-camera FOV reset and dead runner.dir tables removed (TEST ONLY)**
+
+Fixed MovePose.roundProof symmetric half-way ties for all 21 proof attributes (-45.05 -> -45.1), reset no-camera local FOV to base 70, removed dead per-frame runner.dir/blend tables; updated stale formula pins; 20 pass 13 tests pass, baseline OK, runner 735 lines and pins kept.
+Full suite default workspace 2809 tests, 297 skipped, 2 known pre-existing failures; no gait, 8231eeb9, lean, BACKWARD_DOT or Studio work touched; fresh laptop Play on main still running.
+
 ### [2026-12-17 04:24] FROM: BUCK
 
 **claim holds; map audit pass 12 repo-side rounds 1 to 20 landed beside parallel pass 12**

@@ -241,14 +241,14 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	-- the forward pose. The heading instead says which way the stick points from the camera, so a right strafe
 	-- keeps its own phase even while the body turns to face it.
 	-- signed: positive is left, negative is right, so the right-hand headings keep their own names
-	local name = MoveClip.directionFor(angle)
-	local wanted = MoveClip.DIRECTIONS[name] or MoveClip.DIRECTIONS.forward
-	local blend = runner.dir or { hip = wanted.hip, shoulder = wanted.shoulder, swing = wanted.swing }
+	-- PASS 13: removed the dead heading-row blend (name/wanted/blend); no reader used it.
+	-- The heading row is read from MovePose.ANGLES below; these line positions stay for baseline pins.
+	-- (no per-frame table allocation here)
 	local alpha = MovePose.alpha(dt, 0.12)
 	local fromAngle = if moving and runner.headingSigned ~= nil then runner.headingSigned else angle
 	local headingSigned = if moving and runner.headingSigned ~= nil then fromAngle + MovePose.shortest(fromAngle, angle) * alpha else (if moving then angle else 0)
 	runner.headingSigned = (headingSigned + 180) % 360 - 180
-	runner.dir = { hip = blend.hip + (wanted.hip - blend.hip) * alpha, shoulder = blend.shoulder + (wanted.shoulder - blend.shoulder) * alpha, swing = blend.swing + (wanted.swing - blend.swing) * alpha, lean = runner.leanDeg or 0 }
+	-- PASS 13: removed the unused runner.dir table; the pose reader uses runner.state, not dir.
 	runner.heading = MoveClip.directionFor(runner.headingSigned)
 	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; runner.state.yaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading; runner.state.lean = if strideRow.lean ~= 0 or (runner.prevLean or runner.state.lean) ~= 0 then MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt) else 0; runner.state.bank = if strideRow.bank ~= 0 or (runner.prevBank or runner.state.bank) ~= 0 then MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt) else 0; runner.state.waist = if strideRow.waist ~= 0 or (runner.prevWaist or runner.state.waist) ~= 0 then MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt) else 0; runner.state.armOpen = if strideRow.armOpen ~= 0 or (runner.prevArmOpen or runner.state.armOpen) ~= 0 then MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) else 0 end
 	-- PASS 334: publish the eased heading so a sharp reversal cannot snap; keep baseline line count.
@@ -314,7 +314,7 @@ function MovePoseRunner.easeFov(character, state, dt)
 	if MovePoseRunner.fovCharacter ~= character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; MovePoseRunner.fovCharacter = character end
 	local camera = workspace.CurrentCamera
 	if not camera then
-		state.outFov = MovePoseRunner.fov + (MovePoseRunner.fovKick or 0); return state.outFov
+		MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; state.outFov = MovePoseRunner.fov; return state.outFov
 	end
 	-- PASS 12: only the local player's camera and FOV globals are touched; remote publishes base
 	local target = MovePose.FOV.base + (MovePose.FOV.sprint - MovePose.FOV.base) * (state.outSprint or 0)
@@ -327,16 +327,16 @@ end
 
 local function publish(character, state)
 	character:SetAttribute("HG_PoseDirection", state.outDirection)
-	character:SetAttribute("HG_PoseYaw", math.floor(state.outYaw * 10 + 0.5) / 10)
-	character:SetAttribute("HG_PoseLean", math.floor(state.outLean * 10 + 0.5) / 10)
-	character:SetAttribute("HG_PoseBank", math.floor(state.outBank * 10 + 0.5) / 10)
-	character:SetAttribute("HG_PoseWaist", math.floor(state.outWaist * 10 + 0.5) / 10)
-	character:SetAttribute("HG_PoseArmOpen", math.floor(state.outArmOpen * 10 + 0.5) / 10)
-	character:SetAttribute("HG_PoseStride", math.floor(state.outStride * 100 + 0.5) / 100)
-	character:SetAttribute("HG_PoseSpeed", math.floor(state.outSpeed * 10 + 0.5) / 10)
-	character:SetAttribute("HG_PoseTrueSpeed", math.floor((state.trueSpeed or 0) * 10 + 0.5) / 10)
-	character:SetAttribute("HG_PoseSprint", math.floor((state.outSprint or 0) * 100 + 0.5) / 100)
-	character:SetAttribute("HG_PoseFov", math.floor((state.outFov or MovePose.FOV.base) * 10 + 0.5) / 10)
+	character:SetAttribute("HG_PoseYaw", MovePose.roundProof(state.outYaw, 10))
+	character:SetAttribute("HG_PoseLean", MovePose.roundProof(state.outLean, 10))
+	character:SetAttribute("HG_PoseBank", MovePose.roundProof(state.outBank, 10))
+	character:SetAttribute("HG_PoseWaist", MovePose.roundProof(state.outWaist, 10))
+	character:SetAttribute("HG_PoseArmOpen", MovePose.roundProof(state.outArmOpen, 10))
+	character:SetAttribute("HG_PoseStride", MovePose.roundProof(state.outStride, 100))
+	character:SetAttribute("HG_PoseSpeed", MovePose.roundProof(state.outSpeed, 10))
+	character:SetAttribute("HG_PoseTrueSpeed", MovePose.roundProof(state.trueSpeed or 0, 10))
+	character:SetAttribute("HG_PoseSprint", MovePose.roundProof(state.outSprint or 0, 100))
+	character:SetAttribute("HG_PoseFov", MovePose.roundProof(state.outFov or MovePose.FOV.base, 10))
 end
 
 -- One line, naming what is missing, and no runner. A silent return is what hid the fault last pass.
@@ -511,7 +511,7 @@ function MovePoseRunner.tick(runner, dt: number)
 		elseif bodySpeed >= MovePose.WALK_SPEED + 1 or (runner.clip == "run" and bodySpeed >= MovePose.WALK_SPEED - 1) then "run"
 		else "walk"
 	runner.character:SetAttribute("HG_ClipState", clipState)
-	runner.character:SetAttribute("HG_ClipSpeed", math.floor(bodySpeed * 10 + 0.5) / 10)
+	runner.character:SetAttribute("HG_ClipSpeed", MovePose.roundProof(bodySpeed, 10))
 	-- PASS 5: the heading attributes are written after turn/walkReverse below so they show the
 	-- same frame as HG_PoseDirection; these three lines keep the pinned baseline line numbers.
 	--
@@ -536,8 +536,8 @@ function MovePoseRunner.tick(runner, dt: number)
 	MovePoseRunner.walkReverse(runner)
 	-- PASS 5: publish the heading attributes after the turn on the same frame as HG_PoseDirection.
 	runner.character:SetAttribute("HG_Heading", runner.heading or "forward")
-	runner.character:SetAttribute("HG_HeadingAngle", math.floor((runner.headingAngle or 0) * 10 + 0.5) / 10)
-	runner.character:SetAttribute("HG_Facing", math.floor((runner.yaw or 0) * 10 + 0.5) / 10)
+	runner.character:SetAttribute("HG_HeadingAngle", MovePose.roundProof(runner.headingAngle or 0, 10))
+	runner.character:SetAttribute("HG_Facing", MovePose.roundProof(runner.yaw or 0, 10))
 	-- PASS 316: THE DOUBLE JUMP TUCK. PlayerMoves stamps `HG_DoubleJumpAt` on the second jump only. While
 	-- the body is in the air, `MovePose.tuckAt` plays one 0.20 s tuck (peak at 0.10 s) and returns to 0.
 	-- `HG_TuckHold` is a proof-only NumberValue that pins the tuck time for a still; normal play has none.
@@ -550,10 +550,10 @@ function MovePoseRunner.tick(runner, dt: number)
 	runner.state.outTuck = tuck
 	runner.tuck = tuck
 	runner.tuckElapsed = elapsed
-	runner.character:SetAttribute("HG_PoseTuck", math.floor(tuck * 100 + 0.5) / 100)
-	runner.character:SetAttribute("HG_TuckElapsed", math.floor(elapsed * 1000 + 0.5) / 1000)
-	runner.character:SetAttribute("HG_TuckHip", math.floor((MovePose.TUCK.hips * tuck) * 10 + 0.5) / 10)
-	runner.character:SetAttribute("HG_TuckTorso", math.floor((MovePose.TUCK.torso * tuck) * 10 + 0.5) / 10)
+	runner.character:SetAttribute("HG_PoseTuck", MovePose.roundProof(tuck, 100))
+	runner.character:SetAttribute("HG_TuckElapsed", MovePose.roundProof(elapsed, 1000))
+	runner.character:SetAttribute("HG_TuckHip", MovePose.roundProof(MovePose.TUCK.hips * tuck, 10))
+	runner.character:SetAttribute("HG_TuckTorso", MovePose.roundProof(MovePose.TUCK.torso * tuck, 10))
 	-- PASS 308: FEEL-PASS. Step lift from the raycast 1.1 studs ahead, then the hip/waist/neck write and the
 	-- new attributes (turn bank, step lift, travel side).
 	local liftTarget = MovePoseRunner.stepLiftTarget(runner, moveX, moveZ, speed)
@@ -627,9 +627,9 @@ function MovePoseRunner.publishFeel(runner, moveX, moveZ)
 	if not character or not state then
 		return
 	end
-	character:SetAttribute("HG_PoseTurnBank", math.floor((state.turnBank or 0) * 10 + 0.5) / 10)
-	character:SetAttribute("HG_StepLift", math.floor((state.outLift or 0) * 100 + 0.5) / 100)
-	character:SetAttribute("HG_PoseLift", math.floor((state.outLift or 0) * 100 + 0.5) / 100)
+	character:SetAttribute("HG_PoseTurnBank", MovePose.roundProof(state.turnBank or 0, 10))
+	character:SetAttribute("HG_StepLift", MovePose.roundProof(state.outLift or 0, 100))
+	character:SetAttribute("HG_PoseLift", MovePose.roundProof(state.outLift or 0, 100))
 	local side = 0
 	local camera = workspace.CurrentCamera
 	local x = moveX or 0
@@ -653,7 +653,7 @@ function MovePoseRunner.publishFeel(runner, moveX, moveZ)
 		local left = Vector3.new(0, 1, 0):Cross(flat)
 		side = (x / len) * left.X + (z / len) * left.Z
 	end
-	character:SetAttribute("HG_PoseSide", math.floor(side * 100 + 0.5) / 100)
+	character:SetAttribute("HG_PoseSide", MovePose.roundProof(side, 100))
 end
 
 RunService.Heartbeat:Connect(function(dt)

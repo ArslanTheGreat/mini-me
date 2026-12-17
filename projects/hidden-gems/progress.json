@@ -7,6 +7,10 @@
  "experience_url": "https://www.roblox.com/games/10782124458",
  "features": [
   {
+   "title": "Movement audit pass 13: symmetric proof rounding, no-camera FOV reset and dead heading-row tables removed (TEST ONLY)",
+   "detail": "TEST ONLY, no Studio Play claim. Pass 13 started from pass 12 open items and fresh pose-runner roasting. (1) Added MovePose.roundProof(value, scale) symmetric half-away-from-zero rounding at the end of MovePose.luau; all 21 numeric proof attributes in MovePoseRunner use it, so -45.05 publishes -45.1 beside 45.05 -> 45.1 and non-tie values stay the same; no math.floor remains in the runner. (2) MovePoseRunner.easeFov no-camera branch now resets fov to base 70, fovKick to 0 and publishes base 70 instead of a stale sum; remote base 70 and local 0.4 s / 0.25 s eases unchanged. (3) Removed dead per-frame runner.dir/blend/wanted heading-row table allocations in turn with PASS 13 comment lines, keeping runner 735 lines and pins 193/194 and 535/536. (4) Updated stale exact formula pins in pass 6 to 12 and R6 round 19; pass 12 round 06 checks the fix; prior test counts kept. Recorded: stop-frame HG_PoseYaw returns to 0 while HG_Facing holds facing (semantic), row bank/waist/armOpen one-frame lag if non-zero rows arrive, dead stateSpeed/leanDeg eases, detach leaves FOV to next reset, carried 0.7888 / 0.80 [est], midpoint / exact pole / EASE[\"turn\"] / direct fallback / backpedal. No gait value, 8231eeb9 fix value, sprint lean, BACKWARD_DOT or Studio work changed; baseline OK; runner 735 lines; full suite 2809 tests, 297 skipped, 2 known pre-existing failures; fresh laptop Play on current main still running."
+  },
+  {
    "title": "Luau LSP Batch 9 final cleanup: NpcTalk dressed field declared (TEST ONLY)",
    "detail": "Re-ran make sourcemap and make lint (luau-lsp 1.70.1) on origin/main 79c5197e: 6 unique findings in 5 files before, 5 unique findings in 4 files after. projects/hidden-gems-beta/src/server/NpcTalk.luau now declares NpcTalk.dressed = 0 beside the other fields before NpcTalk.start reads it in the second-start guard, clearing the table-shape TypeError with no runtime change; scripts/test/test_luau_lsp_batch9.py added. The remaining findings are recorded open with reasons in docs/LUAU-LSP-TRIAGE.md: Shop Outfitters require (Boofy place-only, not in repo), PhotoModeClient watchedGui and MovePoseRunner flatYaw x2 (movement stream), MineLifeClient Tween? (pickaxe stream). No movement, pickaxe, RusticShapes, SAVE-LOCK, BOARD-BOOFY, parked or Studio work touched."
   },
@@ -853,7 +857,7 @@
   "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
   "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
   "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-  "The source/content digest gate and local docs/link gate pass through maintain.py with 2789 Python tests mirrored.",
+  "The source/content digest gate and local docs/link gate pass through maintain.py with 2809 Python tests mirrored.",
   "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
   "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
   "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -921,6 +925,7 @@
   "Upright R6 grip: arm frame 1 x 2 x 1, fist offset -0.82 from arm centre; head direction (0.137, 0.966, -0.207) in arm frame (up 0.966, out 0.137, forward 0.207); butt below the hand; test_pickaxe_upright_grip 3 pass."
  ],
  "not_proven": [
+  "Movement audit pass 13: TEST ONLY, no Studio Play; symmetric MovePose.roundProof fixes negative half-way rounding for all 21 proof attributes (-45.05 -> -45.1, 45.05 -> 45.1), no-camera FOV resets and publishes base 70, dead runner.dir tables removed keeping runner 735 lines and pins; stop-frame yaw semantic, row lag, dead stateSpeed/leanDeg, carried records; no gait, 8231eeb9, lean, BACKWARD_DOT or Studio work touched; full suite 2809 tests, 297 skipped, 2 known pre-existing failures; fresh laptop Play still owed.",
   "Live BETA mining wiring: Roster.luau now carries .mining for all 50 girls and 100 abilities (TEST ONLY); the live place was not edited and GemkinMine stats/swing/cutsText, Party mining rarity/tier and HudButtons crystalCard were not read in Studio Play.",
   "Pass 119: the jump itself. The two maps are in other universes, so the refusal is the Studio answer; a published server would give its own answer, and that has not been seen.",
   "Pass 115: the 22 supplied ids are Decal assets and do not load in an ImageLabel (mica, bree and kit all IsLoaded=false while two public image ids load true in the same session; rbxthumb Asset/Image/Decal and the raw rbxassetid are false too). The cards are wired and fall back to the drawn portrait, so no card is empty, but no painted picture is visible until the underlying Image ids are supplied.",
@@ -1123,7 +1128,7 @@
   "Movement audit pass 12: FOV reset and publish made local-only (remote HG_PoseFov publishes base 70, state.outFov stores the shown value), deferYaw skips the duplicate runner row-yaw ease with state.yaw mirror, runner.yaw seam normalized, pass 11 skip-count typo fixed; carried records included no gait, 8231eeb9, sprint lean or BACKWARD_DOT change; TEST ONLY, no Studio Play pass in this chat; a fresh laptop Play pass on current main is running outside this chat; full suite 2789 tests, 297 skipped, 2 known pre-existing failures (remote 1967d5dd fixed the map drift on rebase); runner 735 lines; open records: single EASE[\"turn\"] string key, direct-caller world-axis fallback, backpedal HG_PoseYaw +/-180 vs HG_Facing 0 semantic, back diagonal 0.80 [est], midpoint, lateral 0.7888, exact-pole roll, stop-frame HG_PoseYaw returns to 0, negative half-way rounding tie bias, fresh Play owed."
  ],
  "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
- "content_hash": "41694bf05ccc517561a75cd8cae486c7cb052527f04b85b22a19f7373f0e1282",
+ "content_hash": "ae5dfa37359eea7d56aaaf124b201687ac012e2f8c9c1572864a6763a84ac5d1",
  "notes": [
   "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
  ],

@@ -53,7 +53,7 @@ class R6Round19Audit(unittest.TestCase):
         self.assertNotIn("runner.headingAngle = math.abs(angle)", turn,
                          "the published heading angle must come from the eased heading")
         self.assertIn('SetAttribute("HG_Heading", runner.heading or "forward")', self.code)
-        self.assertIn('SetAttribute("HG_HeadingAngle", math.floor((runner.headingAngle or 0) * 10 + 0.5) / 10)', self.code)
+        self.assertIn('SetAttribute("HG_HeadingAngle", MovePose.roundProof(runner.headingAngle or 0, 10))', self.code)
         # The blend stays inside the turn function so guarded baseline line pins do not move.
         self.assertGreaterEqual(turn.count("headingSigned"), 4)
 

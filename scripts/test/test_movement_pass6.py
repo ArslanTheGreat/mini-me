@@ -745,7 +745,7 @@ class MovementPass6Test(unittest.TestCase):
                         turn.index("runner.state.outStride = runner.state.stride"))
         self.assertLess(turn.index("runner.state.outStride = runner.state.stride"),
                         turn.index("return angle"))
-        self.assertIn('SetAttribute("HG_PoseStride", math.floor(state.outStride * 100 + 0.5) / 100)',
+        self.assertIn('SetAttribute("HG_PoseStride", MovePose.roundProof(state.outStride, 100))',
                       self.n.runner_code)
         self.assertEqual("\tMovePoseRunner.turn(runner, moveX, moveZ, dt)", self.runner_lines[534])
         self.assertEqual("\tMovePoseRunner.walkReverse(runner)", self.runner_lines[535])

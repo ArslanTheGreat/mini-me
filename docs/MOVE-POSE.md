@@ -267,6 +267,21 @@ fitting the R6 leg, the 50-60 degree swing lift and sole rise, and the writer's 
 **TEST ONLY**: no Studio Play pass was run here, and the locked baseline (walk 18, sprint 26, turn,
 walkReverse, rigidity, walk clip id) is unchanged (`scripts/baseline.py verify` passes).
 
+Pass 13 fixes the signed half-way rounding bias on proof attributes with
+`MovePose.roundProof(value, scale)`: positive values use `math.floor(scaled + 0.5) /
+factor` and negative values use `-math.floor(-scaled + 0.5) / factor`, so `-45.05` publishes
+`-45.1` beside `45.05 -> 45.1` while non-tie values stay the same. All 21 numeric proof
+writes in `MovePoseRunner` call that helper. The local no-camera `easeFov` branch now
+resets `fov` to base, `fovKick` to 0 and publishes base 70 instead of a stale sum; the
+remote base-70 branch and the 0.4 s / 0.25 s local eases are unchanged. The dead per-frame
+`runner.dir`/`blend`/`wanted` heading-row tables in `turn` are removed with comments kept
+in place, so the runner stays 735 lines with pinned lines 193/194 and 535/536. The
+stop-frame `HG_PoseYaw = 0` while `HG_Facing` holds body facing stays a recorded semantic
+split; row `bank`/`waist`/`armOpen` one-frame lag if non-zero rows arrive and dead
+`stateSpeed`/`leanDeg` eases are logged new problems. `test_movement_pass13.py` guards
+these changes (20 TEST ONLY tests); no gait value, `8231eeb9` fix value, sprint lean,
+`BACKWARD_DOT` or Studio work changed. A fresh laptop Play pass is running on current main.
+
 ## What the tests prove, and what they do not
 
 `scripts/test/test_move_pose.py` reads this module's tables and re-applies the formulas stated above. It runs with

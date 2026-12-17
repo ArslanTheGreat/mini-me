@@ -480,7 +480,7 @@ class MovementPass11Test(unittest.TestCase):
         self.assertIn("local shown = MovePoseRunner.fov + MovePoseRunner.fovKick", fov)
         self.assertIn("if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end", fov)
         self.assertIn("return shown", fov)
-        self.assertIn("HG_PoseFov\", math.floor((state.outFov or MovePose.FOV.base) * 10 + 0.5) / 10)",
+        self.assertIn("HG_PoseFov\", MovePose.roundProof(state.outFov or MovePose.FOV.base, 10))",
                       self.n.runner_code)
         self.assertIn("MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)",
                       fov)
@@ -522,7 +522,7 @@ class MovementPass11Test(unittest.TestCase):
     def test_round09_camera_rows_and_yaw_attributes_all_poses(self) -> None:
         turn = self.turn_section()
         self.assertIn("runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned;", turn)
-        self.assertIn('SetAttribute("HG_PoseYaw", math.floor(state.outYaw * 10 + 0.5) / 10)', self.n.runner_code)
+        self.assertIn('SetAttribute("HG_PoseYaw", MovePose.roundProof(state.outYaw, 10))', self.n.runner_code)
         for label, camera in ALL_CAMERAS:
             camera_yaw = resolve_camera_yaw(camera)
             for name, angle in STICK_ANGLES.items():

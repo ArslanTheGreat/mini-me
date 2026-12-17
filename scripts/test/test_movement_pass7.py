@@ -483,7 +483,7 @@ class MovementPass7Test(unittest.TestCase):
                         turn.index("runner.state.outYaw = runner.headingSigned"))
         self.assertLess(turn.index("runner.state.outYaw = runner.headingSigned"),
                         turn.index("runner.state.outStride = runner.state.stride"))
-        self.assertIn('SetAttribute("HG_PoseYaw", math.floor(state.outYaw * 10 + 0.5) / 10)',
+        self.assertIn('SetAttribute("HG_PoseYaw", MovePose.roundProof(state.outYaw, 10))',
                       self.n.runner_code)
         # The camera-relative heading value matches every row yaw in MovePose.ANGLES.
         for camera in (None, camera_frame(0.0, -20.0), camera_frame(45.0, -20.0),

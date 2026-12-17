@@ -501,4 +501,15 @@ function MovePose.legDirection(offset: number, lifted: number, axisRight: number
 	return sinA * (tonumber(axisRight) or 0), -math.cos(angle), -sinA * (tonumber(axisForward) or 1)
 end
 
+-- PASS 13: symmetric proof rounding. Half-way ties move away from zero on both signs,
+-- while non-tie values keep the same one-decimal / two-decimal result as before.
+function MovePose.roundProof(value: number, scale: number?): number
+	local factor = scale or 10
+	local scaled = (value or 0) * factor
+	if scaled < 0 then
+		return -math.floor(-scaled + 0.5) / factor
+	end
+	return math.floor(scaled + 0.5) / factor
+end
+
 return MovePose

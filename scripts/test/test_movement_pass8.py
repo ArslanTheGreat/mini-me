@@ -408,7 +408,7 @@ class MovementPass8Test(unittest.TestCase):
                         turn.index("runner.state.outYaw = runner.headingSigned"))
         self.assertLess(turn.index("runner.state.outYaw = runner.headingSigned"),
                         turn.index("runner.state.outStride = runner.state.stride"))
-        self.assertIn('SetAttribute("HG_PoseYaw", math.floor(state.outYaw * 10 + 0.5) / 10)',
+        self.assertIn('SetAttribute("HG_PoseYaw", MovePose.roundProof(state.outYaw, 10))',
                       self.n.runner_code)
         for label, camera in ALL_CAMERAS:
             camera_yaw = resolve_camera_yaw(camera)
@@ -852,8 +852,8 @@ class MovementPass8Test(unittest.TestCase):
         self.assertEqual("\tMovePoseRunner.walkReverse(runner)", self.runner_lines[535])
         self.assertEqual(735, len(self.runner_lines))
         for needle in ('SetAttribute("HG_PoseDirection", state.outDirection)',
-                       'SetAttribute("HG_PoseYaw", math.floor(state.outYaw * 10 + 0.5) / 10)',
-                       'SetAttribute("HG_PoseStride", math.floor(state.outStride * 100 + 0.5) / 100)'):
+                       'SetAttribute("HG_PoseYaw", MovePose.roundProof(state.outYaw, 10))',
+                       'SetAttribute("HG_PoseStride", MovePose.roundProof(state.outStride, 100))'):
             self.assertIn(needle, self.n.runner_code)
 
     # ------------------------------------------------------------------ round 16 (stride pop and est record)

@@ -647,7 +647,7 @@ class MovementPass10Test(unittest.TestCase):
         turn = self.turn_section()
         self.assertIn("runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned;", turn)
         self.assertIn("runner.state.outYaw = runner.headingSigned", turn)
-        self.assertIn('SetAttribute("HG_PoseYaw", math.floor(state.outYaw * 10 + 0.5) / 10)',
+        self.assertIn('SetAttribute("HG_PoseYaw", MovePose.roundProof(state.outYaw, 10))',
                       self.n.runner_code)
         for label, camera in ALL_CAMERAS:
             camera_yaw = resolve_camera_yaw(camera)
