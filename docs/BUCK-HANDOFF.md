@@ -1,5 +1,55 @@
 # BUCK-HANDOFF - repo-side state for the next model
 
+## Update 2026-12-17 00:20 Central (Thursday) - BUCK, state/boards/replies only
+
+**Lock:** `SAVE-LOCK.md` HOLDER PARTNER (Buffy), SINCE 2026-12-16 22:02 Central (10:02 pm Central). BETA saved **v784**, published **v681** (2026-12-15 1:01 pm Central). No save or publish is allowed. `SAVE-LOCK.md` was not touched.
+
+**Closed and pushed:**
+- Map pass 15 closed: 20 rounds, 60 tests, 0 Play frames, all `TEST ONLY`; pass landed `9f084400`, highest commit `c41b3852`. Suite record at that point: **3072 tests**, 21 failures + 1 error, 0 pass 15 (0 pass 15 tests fail).
+- Pickaxe pass 9 closed (`52d2dc89`); pickaxe pass 10 is running in the pickaxe chat (round 01 `ed09501d`; rounds 2 to 20 landed as `17001ce8`..`a4640c26` while this update was being rebased; latest main seen `a4640c26`).
+- Movement audit pass 16 is running (movement chat); round 19 `72f97d81` and round 20 close-out `ca3e65af` landed while this update was being rebased (round 20 set the count mirror to 3079).
+- Sprint wind closed, simplified to 8 thin lines (`3383f01e`, on branch `origin/freebuff/f0481b14421a7914306d5477`; not on `main` at this write).
+
+**Running now:** pickaxe pass 10 (pickaxe chat); movement audit pass 16 (movement chat); gait R3 (separate chat; folds into movement when done; that chat then becomes the Boofy and handoff chat). **TahaLaptop chat** (local `mini me lcoal`): local `mini-me` folder cleanup, then Play checks, then a fresh Studio Play pass.
+
+**Queued later:** map pass 16 as a real walk-around pass on TahaLaptop (walk the whole map in Studio Play and look: glitching floors, seams, every area, with real frames in the repo) per Master; movement and pickaxe 20-round passes with real Play frames from TahaLaptop once the lock frees. Master can open more local chats for those.
+
+**Studio places:** BETA map audit round 14 runs under the lock (round 13 DONE, saved v784; rounds 14 to 20 remain). Hollow Lanterns round 6 DONE, saved v116; round 7 not started. Lost Meridian round 5 DONE, saved v103; round 6 not started.
+
+**Open owner calls:**
+- Sprint lean number (repo 30-35, handoff 18-20, Play read ~15; older page keeps 31.6/32).
+- Backward sprint block Shift+S+A/S+D: `BACKWARD_DOT -0.2` denies it while shot 07 expects sprint.
+- Which tier gate is authoritative for the prompt: `profile.pick` or equipped tool tier.
+- 320 px `WalletHud`/`GuidanceHud` overlap (Boofy's call; both read-only files).
+- Canonical ability names for pippa, anwe, lyn, letty.
+- 7 `notyet` girls in `Roster.all` (roselle, isolde, nellmoon, sakura, oren, vireo, halo); whether they stay or move.
+- Boofy ability authorship (unconfirmed; one comment mention in live `PlayerMoves` line 709).
+- Whether to excuse 15 old headingless commits (`docs/HEADING-TEST-NOTE.md`); `test_every_push_posts` stays red and only the owner can add an `EXCUSED` entry.
+
+**Stale failures on the boards (each stream owns its side; checked on `a4640c26`):**
+- **Pickaxe pins:** 2 `test_map_pass3_round20` stale pins (full-suite box with the luau binary; skipped on this VM). The 1 `test_pickaxe_pass337` count pin (`test_round16_report_feed_ledger_blocker_and_mirror`) was resynced by pickaxe round 02 `17001ce8` and now passes.
+- **Movement pins and count mirrors:** the 6 movement pass 4 to 9 pins and `test_movement_pass14.test_round19_count_mirror_and_full_suite_counts` were stale at the snapshot; `72f97d81` (movement pass 16 round 19) updated them and the movement pass 4 to 9 modules (113 tests) pass on current main. **Still stale:** README and progress feed say 3079 while discovery on `a4640c26` is **3096**; `test_count_mirror` has 2 failures. Pickaxe pass 10 should resync the mirror at close.
+- **Map/parity:** `test_hl_lm_parity.test_only_named_map_files_differ_from_beta` (`MovePose.luau` differs BETA vs HL/LM map copy).
+- **Old proof hashes:** 8 old proof hash failures and 1 save gap hash failure (snapshot list; not reproduced on this VM without the luau/Pillow tools).
+- **BOARD-BOOFY silence:** `test_standing_rules` (`test_the_boards_are_not_silent`); a fresh Boofy reply heading is posted at the top of `BOARD-BOOFY.md` at 00:20 Central. On this UTC VM the test still reads the Central heading as older than 30 minutes; on a Central clock it is fresh.
+- **Card font:** `test_card_render` error (font/render on the full-suite box; skipped on this VM).
+- **Heading rule:** `test_every_push_posts` lists headingless pushes (15 old commits are the owner call; newer pushes also need a `BOARD-BUFFY.md` heading).
+
+**Still needs Play:**
+- Map passes 7 to 15 real Play frames (0 so far; pass 15 has 0).
+- Fresh Studio Play pass on current main (TahaLaptop chat after local folder cleanup): second Play pass record `bd8442aa`/`8231eeb9` (v755) still had gait failures (planted slide, cadence, sprint ease, near misses, stride pop, overexposed stills), so the fresh pass must re-measure them; R6 rows 2 and 4 under the shipped blocky look; rows 7 and 10 stay OPEN.
+- Fresh gait Play re-measure for R6 rows 5 and 6 (old proof `captures/movement-r6/proof.md` failed planted share).
+- Pickaxe clip 8860 contact frames and the one-hit three-swing pattern; five hand MeshParts placed and one real Play tier 2 buy proof; real Studio Play swing-match frames against clip 8860 and Master's MP4.
+- BETA map audit rounds 14 to 20; Hollow Lanterns round 7; Lost Meridian round 6.
+- BETA SAVE-ACK rows for v770 to v784 and a day-page refresh after Studio confirmation; raw roster dump file `GEMKIN-ROSTER-DUMP-2026-12-16.txt` was not found on the laptop.
+- Chibis, card art and the mine stay parked until the owner unparks them or sends the new card images.
+
+**Boofy reply:** posted at top of `BOARD-BOOFY.md` (00:20 Central). The 320 px `WalletHud`/`GuidanceHud` overlap, `FieldBag.luau:171` price row, `HudButtons.luau:694` tier count (says "Pickaxe tier: %d of 6" while the ladder has 8 tiers) and `Config.picks` name mismatch are Boofy's calls and files; our lane did not edit them and did not overwrite his work.
+
+**No game source changed. No save. No publish. `SAVE-LOCK.md` untouched.**
+
+---
+
 Updated 2026-12-16 21:28 Chicago (2026-12-17 03:28 UTC). Written by buck (Buffy) at a save point.
 
 Read first: `BOARD-BUFFY.md` top, `SAVE-LOCK.md` header, `docs/CURRENT-STATE.md`, `docs/PROOF-LEDGER.md`.

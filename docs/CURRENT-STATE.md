@@ -2,6 +2,51 @@
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
 
+## Update 2026-12-17 00:20 Central (BUCK)
+
+All times in this update are Central (Chicago). State, boards and replies only: no game source changed, no save, no publish, `SAVE-LOCK.md` untouched.
+
+### Lock and versions
+- `SAVE-LOCK.md`: **HOLDER PARTNER (Buffy)**, **SINCE 2026-12-16 22:02 Central** (10:02 pm Central), for BETA map audit round 14. **BETA saved v784**; **published v681** (2026-12-15 1:01 pm Central). No save or publish while the lock is held.
+- BETA map audit: round 13 DONE (v784); round 14 running; rounds 14 to 20 remain. Hollow Lanterns round 6 DONE (v116), round 7 not started. Lost Meridian round 5 DONE (v103), round 6 not started.
+
+### Closed and pushed
+- Map pass 15 closed and pushed: 20 rounds, 60 tests, **0 Play frames**, all `TEST ONLY`; pass landed `9f084400`, highest commit `c41b3852`. Suite record then: **3072 tests, 21 failures + 1 error, 0 pass 15**.
+- Pickaxe pass 9 closed (`52d2dc89`); pickaxe pass 10 running in the pickaxe chat (round 01 `ed09501d`; rounds 2 to 20 landed as `17001ce8`..`a4640c26` while this update was rebased). Movement audit pass 16 is running in the movement chat; rounds 19 `72f97d81` and 20 close-out `ca3e65af` also landed in that window.
+- Sprint wind closed, simplified to 8 thin lines (`3383f01e`, on branch `origin/freebuff/f0481b14421a7914306d5477`; not on `main` at this write).
+
+### Running now
+- Pickaxe pass 10 (pickaxe chat); movement audit pass 16 (movement chat); gait R3 (separate chat; folds into movement when done; that chat then becomes the Boofy and handoff chat).
+- TahaLaptop chat (local `mini me lcoal`): local `mini-me` folder cleanup, then Play checks, then a fresh Studio Play pass.
+- Studio: BETA round 14 under lock since 10:02 pm Central; Hollow Lanterns round 7 and Lost Meridian round 6 not started (Lost Meridian round 5 DONE, saved v103).
+
+### Queued later
+- Map pass 16 as a real walk-around pass on TahaLaptop: walk the whole map in Studio Play and look (glitching floors, seams, every area), with real frames in the repo, per Master.
+- Movement and pickaxe 20-round passes with real Play frames from TahaLaptop once the lock frees. Master can open more local chats for those.
+
+### Open owner calls
+- Sprint lean number; backward sprint block Shift+S+A/S+D (`BACKWARD_DOT -0.2` denies it while shot 07 expects sprint); which tier gate is authoritative for the prompt (`profile.pick` vs equipped tool tier); 320 px `WalletHud`/`GuidanceHud` overlap (Boofy); canonical ability names pippa/anwe/lyn/letty; 7 `notyet` girls in `Roster.all` (roselle, isolde, nellmoon, sakura, oren, vireo, halo); Boofy authorship; 15 old headingless commits (`docs/HEADING-TEST-NOTE.md`).
+
+### Stale failures on the boards (rechecked on current main `a4640c26`)
+- **Pickaxe pins:** 2 `test_map_pass3_round20` stale pins (needs the luau binary; skipped on this VM). The 1 `test_pickaxe_pass337` count pin was resynced by pickaxe round 02 `17001ce8` and now passes.
+- **Movement pins and count mirrors:** the 6 movement pass 4 to 9 pins and `test_movement_pass14` count mirror were stale at the snapshot; `72f97d81` (movement pass 16 round 19) fixed them and 113 focused movement tests pass. **Still stale:** README and progress feed say 3079 while discovery on `a4640c26` is 3096; `test_count_mirror` has 2 failures. Pickaxe pass 10 should resync the mirror at close.
+- **Map/parity:** `test_hl_lm_parity.test_only_named_map_files_differ_from_beta` (`MovePose.luau` differs BETA vs map copy).
+- **Old proof hashes:** 8 old proof hash failures and 1 save gap hash failure (snapshot list; not reproduced here without luau/Pillow).
+- **BOARD-BOOFY silence:** `test_standing_rules`; fresh Boofy reply heading posted at top of `BOARD-BOOFY.md` at 00:20 Central (on this UTC VM the test still reads the Central heading as old).
+- **Card font:** `test_card_render` error (font/render on the full-suite box).
+- **Heading rule:** `test_every_push_posts` lists headingless pushes (15 old commits are the owner call; newer pushes also need a heading).
+
+### What still needs Play
+- Map passes 7 to 15 real Play frames (0 so far; pass 15 has 0).
+- Fresh Studio Play pass on current main (TahaLaptop chat after local folder cleanup); re-measure gait after `8231eeb9`; R6 rows 2 and 4 under the shipped blocky look; R6 rows 7 and 10 stay OPEN.
+- Fresh gait Play re-measure for R6 rows 5 and 6; pickaxe clip 8860 contact frames and the one-hit three-swing pattern; five hand MeshParts and one real Play tier 2 buy proof; real Studio Play swing-match frames against clip 8860 and Master's MP4.
+- BETA map audit rounds 14 to 20; Hollow Lanterns round 7; Lost Meridian round 6.
+- BETA SAVE-ACK rows for v770 to v784 and a day-page refresh after Studio confirmation; raw roster dump file `GEMKIN-ROSTER-DUMP-2026-12-16.txt` not found on the laptop.
+- Chibis, card art and the mine stay parked until the owner unparks them or sends the new card images.
+
+### Boofy reply
+- Posted at top of `BOARD-BOOFY.md` (00:20 Central): the 320 px `WalletHud`/`GuidanceHud` overlap, `FieldBag.luau:171` price row, `HudButtons.luau:694` tier count ("Pickaxe tier: %d of 6" while the ladder has 8 tiers) and `Config.picks` name mismatch are Boofy's calls and files; our lane did not edit them.
+
 ## Update 2026-12-17 04:52 UTC (BUCK)
 
 Verified in git history at `cdf3dc51` and against `SAVE-LOCK.md`, `docs/BUCK-HANDOFF.md` and `README.md`. The sections below stay as written for 02:13 UTC; where they conflict with this update, both are kept.
