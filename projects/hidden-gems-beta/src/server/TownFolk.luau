@@ -1,9 +1,17 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/TownFolk
--- The nine people of the Wellmouth, built by People.build on the standard R15 character with a real
--- Humanoid, so the stock idle, walk and sit animations run. No part-built body. Names, lines, walk
--- loops and clearance checks are the ones from pass 48. None of them is targetable, breakable or
--- counted as a creature, and every part they carry is non-colliding.
+-- NPC pass 1: the nine people of the Wellmouth, built by People.build as stock blocky R6 with a
+-- real Humanoid and flat classic catalog clothing. No part-built body, no welded hair, hat, prop
+-- or stool, and no name over the head. Names, lines, walk loops and clearance checks stay from
+-- pass 48. None of them is targetable, breakable or counted as a creature.
+--
+-- Public classic catalog clothing (Roblox asset type 11 Shirt / 12 Pants, verified 2026-12-17):
+--   Shirts: 6728405745 Merchant +, 80479989846578 Villager +, 15731673609 Tunic +,
+--           12814588593 Tunic (+), 987696890 Blacksmith +, 23784268 Miner,
+--           6714776044 Tunic, 121992352935793 Blacksmith's Green Apron,
+--           112878033548602 Blacksmith's Yellow Apron.
+--   Pants:  11199196921 Medieval Pants, 6185594263 Rustic Pants, 4128128295 Black Pants,
+--           5346881935 Brown Pants.
 
 local TownFolk = {}
 local People = require(script.Parent:WaitForChild("People"))
@@ -58,9 +66,11 @@ local FOLK = {
 		role = "shop",
 		x = 4232,
 		z = 791,
-		face = Vector3.new(4200, 0, 780),
+		face = Vector3.new(4200, 0, 791),
 		skin = SKIN[1],
 		shirt = CLOTH[2],
+		shirtId = 6728405745,
+		pantsId = 11199196921,
 		trousers = TROUSER[1],
 		hair = HAIR[2],
 		hairStyle = "short",
@@ -74,11 +84,13 @@ local FOLK = {
 		id = "queue_one",
 		name = "Ida",
 		role = "queue",
-		x = 4222,
-		z = 796,
-		face = Vector3.new(4232, 0, 791),
+		x = 4200,
+		z = 790,
+		face = Vector3.new(4232, 0, 795),
 		skin = SKIN[2],
 		shirt = CLOTH[4],
+		shirtId = 80479989846578,
+		pantsId = 6185594263,
 		trousers = TROUSER[4],
 		hair = HAIR[5],
 		hairStyle = "bun",
@@ -91,11 +103,13 @@ local FOLK = {
 		id = "queue_two",
 		name = "Nell",
 		role = "queue",
-		x = 4222,
-		z = 800,
-		face = Vector3.new(4232, 0, 791),
+		x = 4200,
+		z = 808,
+		face = Vector3.new(4232, 0, 798),
 		skin = SKIN[3],
 		shirt = CLOTH[5],
+		shirtId = 15731673609,
+		pantsId = 11199196921,
 		trousers = TROUSER[2],
 		hair = HAIR[1],
 		hairStyle = "braid",
@@ -114,6 +128,8 @@ local FOLK = {
 		face = Vector3.new(4195, 0, 782),
 		skin = SKIN[4],
 		shirt = CLOTH[3],
+		shirtId = 12814588593,
+		pantsId = 4128128295,
 		trousers = TROUSER[5],
 		hair = HAIR[4],
 		hairStyle = "short",
@@ -127,11 +143,13 @@ local FOLK = {
 		id = "smith",
 		name = "Bram",
 		role = "forge",
-		x = 4180,
-		z = 800,
-		face = Vector3.new(4188, 0, 824),
+		x = 4170,
+		z = 785,
+		face = Vector3.new(4148, 0, 764),
 		skin = SKIN[2],
 		shirt = CLOTH[6],
+		shirtId = 987696890,
+		pantsId = 6185594263,
 		trousers = TROUSER[3],
 		hair = HAIR[6],
 		hairStyle = "short",
@@ -150,6 +168,8 @@ local FOLK = {
 		face = Vector3.new(4100, 0, 780),
 		skin = SKIN[5],
 		shirt = CLOTH[1],
+		shirtId = 23784268,
+		pantsId = 5346881935,
 		trousers = TROUSER[2],
 		hair = HAIR[3],
 		hairStyle = "short",
@@ -174,6 +194,8 @@ local FOLK = {
 		face = Vector3.new(4000, 0, 780),
 		skin = SKIN[1],
 		shirt = CLOTH[3],
+		shirtId = 6714776044,
+		pantsId = 4128128295,
 		trousers = TROUSER[4],
 		hair = HAIR[6],
 		hairStyle = "braid",
@@ -193,11 +215,13 @@ local FOLK = {
 		id = "sweeper",
 		name = "Pip",
 		role = "sweep",
-		x = 4212,
-		z = 806,
-		face = Vector3.new(4232, 0, 795),
+		x = 4176,
+		z = 812,
+		face = Vector3.new(4140, 0, 800),
 		skin = SKIN[3],
 		shirt = CLOTH[4],
+		shirtId = 121992352935793,
+		pantsId = 5346881935,
 		trousers = TROUSER[1],
 		hair = HAIR[5],
 		hairStyle = "bun",
@@ -210,11 +234,13 @@ local FOLK = {
 		id = "sitter",
 		name = "Ottilie",
 		role = "sit",
-		x = 4210,
-		z = 795,
-		face = Vector3.new(4195, 0, 782),
+		x = 4218,
+		z = 786,
+		face = Vector3.new(4240, 0, 800),
 		skin = SKIN[5],
 		shirt = CLOTH[5],
+		shirtId = 112878033548602,
+		pantsId = 5346881935,
 		trousers = TROUSER[2],
 		hair = HAIR[3],
 		hairStyle = "long",
@@ -343,7 +369,7 @@ function TownFolk.start()
 
 		local doorName, doorDist = nearestDoorway(spot)
 		local clear = clearAt(x, floorY, z)
-		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R15", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
+		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
 		built += 1
 	end
 
@@ -353,7 +379,7 @@ function TownFolk.start()
 			humans += 1
 		end
 	end
-	print(string.format("[Folk] %d people built on R15, %d Humanoids, %d parts", built, humans, #holder:GetDescendants()))
+	print(string.format("[Folk] %d people built on stock R6, %d Humanoids, %d parts", built, humans, #holder:GetDescendants()))
 end
 
 TownFolk.FOLK = FOLK

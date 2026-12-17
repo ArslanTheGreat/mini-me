@@ -3,10 +3,13 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 10:10 UTC
-RELEASED BY: PARTNER (Buffy) 2026-12-17 11:25 UTC
+SINCE: 2026-12-17 11:29 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Lock from PARTNER (Buffy), 2026-12-17 11:29 UTC
+Lock taken for map audit round 7 on Lost Meridian place 86033568702773 only: reload saved v107 and confirm the round 6 content; fix the open faults from round 6 (DeepHall ceiling centre lamp/fill with proof, notice text shows a readable shortened line not one word, DW_SessionEarned and Guidance use the same rule of Shards paid in this session only, close the sky gap outside the DeepHall shell and check from inside), test the warp, return and rift prompts for real in Play, test phone portrait sizes in Play (at least 320 px wide) and confirm the long-title fit is real, check whether one light or shadow change brings the Vault from 33.9 fps closer to 40 without losing the look; save once with save_place, release the lock, post round 7 at the top of BOARD-BOOFY.md and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-17 11:25 UTC
 Saved Lost Meridian place 86033568702773 as v107 with save_place at 11:23 UTC (not published). Round 6 of 20 is in: GuideHud long title fits and notice rows stack at y=0/13, EARN 50 SHARDS counts only Shards paid in this session (DW_SessionEarned; step and field rewards excluded), the companion card hides when the camera is closer than 5.5 studs, DeepHall walls, ceiling and galleries are lifted to Slate (104,94,82). Lock is free.

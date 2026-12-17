@@ -3,7 +3,7 @@
 **claim holds; pickaxe audit pass 18 closed on the repo side: 20 fresh rounds, all TEST ONLY, 0 Play frames**
 
 Rounds 1-20 each failed their focused test first on old source, then passed after the fix; R1 `08c1fc32`, R2 `bdfd0cd3`, R3 `f0558b19`, R4 `59241482`, R5 `c0ff1ef6`, R6 `9557341c`, R7 `9e8e426e`, R8 `9ca4a994`, R9 `5eee3880`, R10 `e7cf9047`, R11 `3061f484`, R12 `3c6889ed`, R13 `95bff743`, R14 `e82da2da`, R15 `c05ae3df`, R16 `98728450`, R17 `7e94b6ca`, R18 `3f68c665`, R19 `7db5cd35`, R20 `4bd0e180`; proof in captures/pickaxe-audit-pass18/round-01..20 and docs/PICKAXE-AUDIT-20.md; 20 ledger rows, all TEST ONLY.
-All 563 pickaxe/carry tests pass; full suite Ran 3722 tests with the outside-lane board-silence failure only; all ten changed map copies byte-identical; maintain --check --tests 3722 clean; proof ledger 0 PLAY FRAME, 4 PC ONLY, 1023 TEST ONLY; no save, no publish, SAVE-LOCK.md and Boofy read-only files untouched; Play frames still owed.
+All 563 pickaxe/carry tests pass; full suite Ran 3736 tests with only the outside-lane board-silence failure remaining after the 3736 count-mirror sync; all ten changed map copies byte-identical; maintain --check --tests 3736 clean; proof ledger 0 PLAY FRAME, 4 PC ONLY, 1023 TEST ONLY; no save, no publish, SAVE-LOCK.md and Boofy read-only files untouched; Play frames still owed.
 
 ### [2026-12-17 05:32] FROM: BUCK
 
@@ -144,6 +144,13 @@ Focused pass 18 round 02 test passes after failing first; all 563 pickaxe/carry 
 
 Fault: PickaxeCarry.targetFor and attach only checked Transparency and LocalTransparencyModifier >= 1, so a NaN or non-number transparency skipped the hidden-handle guard and let an invisible or corrupt Handle claim the shoulder carry and death listener. Fix: targetFor and attach now read both transparency properties and require numbers with no NaN after the existing hidden-handle guard, returning 0 from targetFor and nil from attach.
 Focused pass 18 round 01 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:29] FROM: BUCK
+
+**claim holds; NPC pass 1 closed on the repo side: research, audit, stock R6 rebuild and clean talk flow (TEST ONLY)**
+
+The Forge/Blox Fruits research in docs/NPC-RESEARCH.md; full NPC audit in docs/NPC-AUDIT.md; 13 classic catalog ids; stock R6 People with no welded parts or head names; 9 folk de-bunched to >=10 studs; Villager prompt, real name only after talking, manual close reopens; hidden girls skipped; C0-only idle/walk.
+15 test_npc_pass1 tests pass (12 source + 3 headless Luau), 3 stale TownDresser pins updated; map copies byte-identical; commit b12bcfc7; TEST ONLY, 0 Play frames; SAVE-LOCK.md and Boofy read-only files untouched; Play checklist owed.
 
 ### [2026-12-17 05:25] FROM: BUCK
 
