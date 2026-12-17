@@ -181,6 +181,10 @@ local function armFrame(dt)
 		forgetCharacter()
 		return
 	end
+	if humanoid:GetState() == Enum.HumanoidStateType.Dead then
+		forgetCharacter()
+		return
+	end
 	if armState.character ~= character then
 		forgetCharacter()
 		local left, right = r6Shoulders(character)
@@ -250,6 +254,10 @@ local function rollFrame(dt)
 		return
 	end
 	if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or math.abs(humanoid.Health) == math.huge or humanoid.Health <= 0 or humanoid.Sit == true or humanoid.PlatformStand == true then
+		clear(character)
+		return
+	end
+	if humanoid:GetState() == Enum.HumanoidStateType.Dead then
 		clear(character)
 		return
 	end

@@ -37,7 +37,7 @@ class R6Round5Audit(unittest.TestCase):
                         self.foot.index("function FootIK.start(character)")]
         climb = step.index("if wanted == 1 then")
         asleep = step.index("elseif wanted == state[leg.name", climb)
-        fade = step.index("target.CFrame = foot.CFrame", asleep)
+        fade = step.index("target.CFrame = if footFrameOk then footCFrame", asleep)
         self.assertLess(asleep, fade, "fade-out branch must move the target after the asleep guard")
         self.assertLess(fade, step.index("local weight = state[leg.name", fade),
                         "target follows the foot before the weight fade")

@@ -324,7 +324,7 @@ function Parkour.step(state, input, dt)
 	-- phases run on their own, so one held forward press never needs a second touch.
 	if state.mode == "climb" or state.mode == "mantle" then
 		local C = CFG.climb
-		if not C.on or input.jump or input.forward ~= true then
+		if not C.on or input.jump == true or input.forward ~= true then
 			state.mode = if grounded then "ground" else "air"
 			state.height = 0
 			state.t = 0
@@ -421,7 +421,7 @@ function Parkour.step(state, input, dt)
 			state.mode = if grounded then "ground" else "air"
 			state.cooldown.wallrun = W.cooldown
 			state.ended = "wallrun"
-		elseif input.jump then
+		elseif input.jump == true then
 			jumpOut = true
 			lift = CFG.slideJump.up * 0.8
 			state.mode = "air"
@@ -457,6 +457,8 @@ function Parkour.step(state, input, dt)
 		local C = CFG.climb
 		local wall = input.wall
 		local nx, ny, nz = wallNormal(wall)
+		local wScale = math.max(math.abs(nx), math.abs(ny), math.abs(nz))
+		if wScale > 1e-6 then nx, ny, nz = nx / wScale, ny / wScale, nz / wScale else nx, ny, nz = 0, 0, 0 end
 		local flat = math.sqrt(nx * nx + nz * nz)
 		if flat > 1e-6 then
 			state.dir = { x = -nx / flat, z = -nz / flat }
@@ -522,7 +524,7 @@ function Parkour.step(state, input, dt)
 	-- starting a move, in priority order: dash, slide, roll
 	local fallSpeed = tonumber(input.fallSpeed) or 0; if fallSpeed ~= fallSpeed or math.abs(fallSpeed) == math.huge then fallSpeed = 0 end
 	if state.ended == nil then
-		if CFG.dash.on and (state.mode == "ground" or state.mode == "air") and input.dash
+		if CFG.dash.on and (state.mode == "ground" or state.mode == "air") and input.dash == true
 			and state.uses > 0 and state.cooldown.dash <= 0 then
 			state.mode = "dash"
 			state.t = CFG.dash.time
@@ -537,7 +539,7 @@ function Parkour.step(state, input, dt)
 			state.speed = math.max(state.speed, CFG.slide.speed)
 			state.height = CFG.slide.height
 			state.boosting = false
-		elseif CFG.roll.on and state.mode == "ground" and grounded and input.dive and state.cooldown.roll <= 0
+		elseif CFG.roll.on and state.mode == "ground" and grounded and input.dive == true and state.cooldown.roll <= 0
 			and state.speed >= CFG.roll.minSpeed then
 			state.mode = "roll"
 			state.t = CFG.roll.time

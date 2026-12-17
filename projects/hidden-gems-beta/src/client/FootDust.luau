@@ -583,6 +583,12 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 	if normal.Y < math.cos(math.rad(CRATER.maxTiltDegrees)) then
 		return false
 	end
+	local nScale = math.max(math.abs(normal.X), math.abs(normal.Y), math.abs(normal.Z))
+	if nScale < 1e-6 then return false end
+	local nUnit = Vector3.new(normal.X / nScale, normal.Y / nScale, normal.Z / nScale)
+	local nMag = math.sqrt(nUnit.X * nUnit.X + nUnit.Y * nUnit.Y + nUnit.Z * nUnit.Z)
+	if nMag ~= nMag or nMag < 1e-6 or math.abs(nMag) == math.huge then return false end
+	normal = Vector3.new(nUnit.X / nMag, nUnit.Y / nMag, nUnit.Z / nMag)
 	if os.clock() - (state.spawnedAt or 0) < CRATER.respawnSkip then
 		return false
 	end

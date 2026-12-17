@@ -418,6 +418,7 @@ local function probeClimbWall(hum, root, character)
 	local pos = root.Position; if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then return nil end
 	local move = hum.MoveDirection
 	local mx = move.X; local mz = move.Z; if mx ~= mx or mz ~= mz or math.abs(mx) == math.huge or math.abs(mz) == math.huge then mx, mz = 0, 0 end; local flat = Vector3.new(mx, 0, mz)
+	local moveScale = math.max(math.abs(mx), math.abs(mz)); if moveScale > 0 then flat = Vector3.new(mx / moveScale, 0, mz / moveScale) end
 	local dir
 	if flat.Magnitude > 0.1 then
 		dir = flat.Unit
@@ -425,6 +426,7 @@ local function probeClimbWall(hum, root, character)
 		local look = root.CFrame.LookVector
 		if look.X ~= look.X or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Z) == math.huge then return nil end
 		flat = Vector3.new(look.X, 0, look.Z)
+		local lookScale = math.max(math.abs(look.X), math.abs(look.Z)); if lookScale > 0 then flat = Vector3.new(look.X / lookScale, 0, look.Z / lookScale) end
 		if flat.Magnitude ~= flat.Magnitude or flat.Magnitude < 0.01 then
 			return nil
 		end
@@ -437,12 +439,14 @@ local function probeClimbWall(hum, root, character)
 	if not hit then
 		return nil
 	end
-	if dir:Dot(hit.Normal) > -0.05 then
+	local hp, hn = hit.Position, hit.Normal
+	if hp.X ~= hp.X or hp.Y ~= hp.Y or hp.Z ~= hp.Z or math.abs(hp.X) == math.huge or math.abs(hp.Y) == math.huge or math.abs(hp.Z) == math.huge or hn.X ~= hn.X or hn.Y ~= hn.Y or hn.Z ~= hn.Z or math.abs(hn.X) == math.huge or math.abs(hn.Y) == math.huge or math.abs(hn.Z) == math.huge then return nil end
+	if dir:Dot(hn) > -0.05 then
 		return nil
 	end
-	local flatDelta = Vector3.new(hit.Position.X - root.Position.X, 0, hit.Position.Z - root.Position.Z)
+	local flatDelta = Vector3.new(hp.X - root.Position.X, 0, hp.Z - root.Position.Z)
 	local distance = flatDelta.Magnitude
-	if distance > reach then
+	if distance ~= distance or math.abs(distance) == math.huge or distance > reach then
 		return nil
 	end
 	local topY = hit.Position.Y
@@ -456,13 +460,16 @@ local function probeClimbWall(hum, root, character)
 			topY = boxCf.Position.Y + boxSize.Y * 0.5
 		end
 	end
+	if topY ~= topY or math.abs(topY) == math.huge then return nil end
 	local floor = workspace:Raycast(root.Position, Vector3.new(0, -30, 0), params)
 	-- The floor ray gives the feet height on the ground. In the air (no floor hit) use a rig-free fallback of
 	-- 3 studs below the root; nothing here reads RigType, HipHeight or any rig part.
 	local feetY = if floor then floor.Position.Y else root.Position.Y - 3.0
+	if feetY ~= feetY or math.abs(feetY) == math.huge then feetY = root.Position.Y - 3.0 end
+	local top = topY - feetY; if top ~= top or math.abs(top) == math.huge then return nil end
 	return {
 		distance = distance,
-		top = topY - feetY,
+		top = top,
 		topY = topY,
 		feetY = feetY,
 		normal = { x = hit.Normal.X, y = hit.Normal.Y, z = hit.Normal.Z },
@@ -667,15 +674,25 @@ local function stepSprint(dt)
 	if root and not currentlyClimbing and not currentlyVaulting and forwardDown and not jumpNow then
 		-- Pass 169: probe a wall at most 10 times a second, and only again when the facing direction changed.
 		local now = os.clock()
-		local dirX, dirZ = hum.MoveDirection.X, hum.MoveDirection.Z
+		local moveDir = hum.MoveDirection
+		local dirX, dirZ = moveDir.X, moveDir.Z
+		if dirX ~= dirX or dirZ ~= dirZ or math.abs(dirX) == math.huge or math.abs(dirZ) == math.huge then dirX, dirZ = 0, 0 end
+		local dirScale = math.max(math.abs(dirX), math.abs(dirZ))
+		if dirScale > 0 then dirX, dirZ = dirX / dirScale, dirZ / dirScale end
 		local flatMag = math.sqrt(dirX * dirX + dirZ * dirZ)
 		if flatMag <= 0.1 then
 			local look = root.CFrame.LookVector
 			dirX, dirZ = look.X, look.Z
+			if dirX ~= dirX or dirZ ~= dirZ or math.abs(dirX) == math.huge or math.abs(dirZ) == math.huge then dirX, dirZ = 0, 0 end
+			local lookScale = math.max(math.abs(dirX), math.abs(dirZ))
+			if lookScale > 0 then dirX, dirZ = dirX / lookScale, dirZ / lookScale end
 			flatMag = math.sqrt(dirX * dirX + dirZ * dirZ)
 		end
 		if flatMag > 0.01 then
 			dirX, dirZ = dirX / flatMag, dirZ / flatMag
+		else
+			dirX, dirZ = 0, 0
+			wallProbeCache = nil
 		end
 		if wallProbeCache and (math.abs(wallProbeCache.dir.x - dirX) > 0.05 or math.abs(wallProbeCache.dir.z - dirZ) > 0.05) then
 			wallProbeCache = nil
@@ -799,23 +816,28 @@ local function stepSprint(dt)
 	end
 	if climbing and root then
 		if not parkourClimb then
+			local climbDir = plan.dir
 			parkourClimb = {
-				dir = plan.dir,
+				dir = { x = safeNumber(climbDir and climbDir.x, 0), z = safeNumber(climbDir and climbDir.z, -1) },
 				climbed = 0,
-				top = if wallProbe then wallProbe.top else (plan.climbTop or 0),
+				top = safeNumber((if wallProbe then wallProbe.top else plan.climbTop), 0),
 			}
 		end
 		local moveDt = dt or 0
-		local dy = (plan.lift or 0) * moveDt
-		local remain = (parkourClimb.top or 0) - (parkourClimb.climbed or 0)
+		local liftRate = safeNumber(plan.lift, 0); if liftRate < 0 then liftRate = 0 end
+		local dy = liftRate * moveDt
+		local climbTop = safeNumber(parkourClimb.top, 0)
+		local climbed = safeNumber(parkourClimb.climbed, 0)
+		local remain = climbTop - climbed
 		if remain < 0 then
 			remain = 0
 		end
 		dy = math.min(dy, remain)
-		parkourClimb.climbed = (parkourClimb.climbed or 0) + dy
+		parkourClimb.climbed = climbed + dy
 		local dir = plan.dir or parkourClimb.dir or { x = 0, z = -1 }
-		local df = (plan.climbForward or 0) * moveDt
-		root.CFrame = root.CFrame + Vector3.new(dir.x * df, dy, dir.z * df)
+		local dirX = safeNumber(dir and dir.x, 0); local dirZ = safeNumber(dir and dir.z, -1)
+		local df = safeNumber(plan.climbForward, 0) * moveDt
+		root.CFrame = root.CFrame + Vector3.new(dirX * df, dy, dirZ * df)
 		root.AssemblyLinearVelocity = Vector3.zero
 	elseif not climbing then
 		parkourClimb = nil
@@ -825,7 +847,7 @@ local function stepSprint(dt)
 			local obs = vaultObstacle or lastVaultObstacle
 			local dir = plan.dir or (obs and obs.dir) or { x = 0, z = -1 }
 			parkourVault = {
-				baseY = root.Position.Y,
+				baseY = safeNumber(root.Position.Y, 0),
 				height = tonumber(plan.vaultHeight) or (obs and tonumber(obs.height)) or Parkour.CFG.vault.rise,
 				dir = { x = dir.x, z = dir.z },
 				speed = tonumber(plan.speed) or Parkour.CFG.vault.speed,
@@ -854,7 +876,8 @@ local function stepSprint(dt)
 		end
 	elseif parkourVault and plan.ended == "vault" and root then
 		-- The arc has already travelled its full 0.45 s; land on the starting floor level and let go.
-		root.CFrame = root.CFrame + Vector3.new(0, parkourVault.baseY - root.Position.Y, 0)
+		local landingBaseY = safeNumber(parkourVault.baseY, safeNumber(root.Position.Y, 0))
+		root.CFrame = root.CFrame + Vector3.new(0, landingBaseY - root.Position.Y, 0)
 		parkourVault = nil
 	elseif not vaulting then
 		parkourVault = nil

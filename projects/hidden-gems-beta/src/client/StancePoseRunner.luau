@@ -237,6 +237,13 @@ local function frame(_dt)
 		publish(state, "stand")
 		return
 	end
+	if humanoid:GetState() == Enum.HumanoidStateType.Dead then
+		if state.active then
+			restorePose(state)
+		end
+		publish(state, "stand")
+		return
+	end
 
 	local key = readStance(character)
 	if key == "stand" then

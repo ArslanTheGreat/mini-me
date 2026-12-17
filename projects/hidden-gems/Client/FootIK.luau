@@ -111,6 +111,15 @@ local function rayFilter(character)
 	return filter
 end
 
+local function finiteFootCFrame(cf)
+	if not cf then return false end
+	local p = cf.Position; local x = cf.XVector; local y = cf.YVector; local z = cf.ZVector
+	for _, v in ipairs({ p.X, p.Y, p.Z, x.X, x.Y, x.Z, y.X, y.Y, y.Z, z.X, z.Y, z.Z }) do
+		if type(v) ~= "number" or v ~= v or math.abs(v) == math.huge then return false end
+	end
+	return true
+end
+
 -- One frame for one leg: the plan, the target, and the weight. Returns true when it wrote something.
 function FootIK.step(state, leg, dt: number): boolean
 	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
@@ -130,6 +139,7 @@ function FootIK.step(state, leg, dt: number): boolean
 	local from = root.Position
 	local to = foot.Position
 	if from.X ~= from.X or from.Y ~= from.Y or from.Z ~= from.Z or math.abs(from.X) == math.huge or math.abs(from.Y) == math.huge or math.abs(from.Z) == math.huge or to.X ~= to.X or to.Y ~= to.Y or to.Z ~= to.Z or math.abs(to.X) == math.huge or math.abs(to.Y) == math.huge or math.abs(to.Z) == math.huge then return false end
+	local footCFrame = foot.CFrame; local footFrameOk = finiteFootCFrame(footCFrame)
 	-- A lowered stance can put the root below the next stair tread; start at least one step-up above the
 	-- foot so the tread over the foot is still sampled instead of the lower floor under it.
 	if to.Y + FootIK.STEP_UP > from.Y then
@@ -151,7 +161,7 @@ function FootIK.step(state, leg, dt: number): boolean
 	local sole = state[leg.name .. "Sole"]; if type(sole) ~= "number" or sole ~= sole or math.abs(sole) == math.huge or sole < 0 then sole = nil end
 	local groundY = hit and hit.Position.Y or nil
 	local delta, reason = FootIK.plan(to.Y, groundY, sole)
-	local weightNow = state[leg.name .. "Weight"] or 0
+	local weightNow = tonumber(state[leg.name .. "Weight"]) or 0; if weightNow ~= weightNow or math.abs(weightNow) == math.huge then weightNow = 0 end
 	local airborne = state.humanoid ~= nil and FootIK.airborne(state.humanoid:GetState())
 	if airborne then
 		-- Jumping, falling, climbing, swimming or dead: do not plant a foot on the ground.
@@ -164,13 +174,13 @@ function FootIK.step(state, leg, dt: number): boolean
 	local wanted = if delta then 1 else 0
 	if wanted == 1 then
 		local place = FootIK.targetFor(to, delta)
-		target.CFrame = CFrame.new(place) * (foot.CFrame - foot.CFrame.Position)
+		target.CFrame = if footFrameOk then CFrame.new(place) * (footCFrame - footCFrame.Position) else CFrame.new(place)
 	elseif wanted == state[leg.name .. "Weight"] and state[leg.name .. "Weight"] == 0 then
 		-- flat ground and already asleep: write nothing at all
 		return false
 	else
 		-- fading out: follow the animated foot instead of holding the old step target
-		target.CFrame = foot.CFrame
+		target.CFrame = if footFrameOk then footCFrame else CFrame.new(foot.Position)
 	end
 
 	-- the fade, so a step eases in and out instead of snapping

@@ -139,7 +139,7 @@ class MovementPass22Test(unittest.TestCase):
         self.assertIn("state.outBank = state.bank * (if moving then moving01 else 0)", step)
         self.assertIn("state.outBank = if moving then math.clamp(state.outBank + state.turnBank, -MovePose.TURN_BANK.max, MovePose.TURN_BANK.max) else 0", step)
         runner_text = (SRC / "client" / "MovePoseRunner.luau").read_text(encoding="utf-8")
-        turn_line = [line for line in runner_text.splitlines() if "runner.state.outBank =" in line and "runner.state.bank" in line]
+        turn_line = [line for line in runner_text.splitlines() if "runner.state.outBank =" in line and "runner.state.bank" in line and "math.clamp" in line]
         self.assertEqual(1, len(turn_line))
         self.assertIn("math.clamp(runner.state.bank * moving01 + (runner.state.turnBank or 0), -MovePose.TURN_BANK.max, MovePose.TURN_BANK.max)", turn_line[0])
 

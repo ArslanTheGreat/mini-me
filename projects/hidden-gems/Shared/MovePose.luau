@@ -106,7 +106,7 @@ end
 
 -- The short way round from one yaw to another, in degrees, between -180 and 180.
 function MovePose.shortest(from: number, to: number): number
-		if from ~= from or to ~= to or math.abs(from) == math.huge or math.abs(to) == math.huge then return 0 end; return (to - from + 180) % 360 - 180
+		if from ~= from or to ~= to or math.abs(from) == math.huge or math.abs(to) == math.huge then return 0 end; local delta = to - from; if delta ~= delta or math.abs(delta) == math.huge then return 0 end; return (delta + 180) % 360 - 180
 end
 
 -- PASS 315: the three comment lines below keep the v635 baseline line anchors in place after the lean
@@ -317,7 +317,7 @@ MovePose.TUCK = {
 
 function MovePose.tuckAt(elapsed: number): number
 	local cfg = MovePose.TUCK
-	if not elapsed or elapsed ~= elapsed or elapsed <= 0 or elapsed >= cfg.seconds then
+	elapsed = tonumber(elapsed) or 0; if elapsed ~= elapsed or elapsed <= 0 or elapsed >= cfg.seconds then
 		return 0
 	end
 	local k
@@ -388,7 +388,7 @@ end
 -- is in; 22 sits far from both steady speeds (18 and 26) so jitter cannot cross it.
 MovePose.STRIDE_GEAR = 22
 function MovePose.gearSpeed(speed: number): number
-	local s = tonumber(speed) or 0
+	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end
 	if s >= MovePose.STRIDE_GEAR then
 		return MovePose.SPRINT_SPEED
 	end
@@ -542,7 +542,7 @@ MovePose.TURN_BANK = { walk = 6, sprint = 9, clamp = 12, max = 14 }
 -- PASS 13: symmetric proof rounding. Half-way ties move away from zero on both signs,
 -- while non-tie values keep the same one-decimal / two-decimal result as before.
 function MovePose.roundProof(value: number, scale: number?): number
-	local factor = scale or 10; local scaled = (tonumber(value) or 0) * factor; if scaled ~= scaled or math.abs(scaled) == math.huge then scaled = 0 end
+	local factor = tonumber(scale) or 10; if factor ~= factor or math.abs(factor) == math.huge or factor <= 0 then factor = 10 end; local scaled = (tonumber(value) or 0) * factor; if scaled ~= scaled or math.abs(scaled) == math.huge then scaled = 0 end
 	if scaled < 0 then
 		return -math.floor(-scaled + 0.5) / factor
 	end

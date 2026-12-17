@@ -281,7 +281,7 @@ class MovementPass16Test(unittest.TestCase):
         self.baseline_ok()
         checks = (
             "if not speed or speed ~= speed or math.abs(speed) == math.huge or speed <= walk then",
-            "if not elapsed or elapsed ~= elapsed or elapsed <= 0 or elapsed >= cfg.seconds then",
+            "elapsed = tonumber(elapsed) or 0; if elapsed ~= elapsed or elapsed <= 0 or elapsed >= cfg.seconds then",
             "local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end",
             "local p = tonumber(q) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; p = p % 1",
             "local lifted = math.sin(math.pi * k); if lifted ~= lifted then lifted = 0 end",
@@ -297,7 +297,7 @@ class MovementPass16Test(unittest.TestCase):
             "local liftedNow = tonumber(lifted) or 0; if liftedNow ~= liftedNow or math.abs(liftedNow) == math.huge then liftedNow = 0 end; local degrees = MovePose.hipFor(offset) + MovePose.GAIT.lift * liftedNow",
             "local axR = tonumber(axisRight) or 0; if axR ~= axR or math.abs(axR) == math.huge then axR = 0 end",
             "local axF = tonumber(axisForward) or 1; if axF ~= axF or math.abs(axF) == math.huge then axF = 1 end",
-            "local factor = scale or 10; local scaled = (tonumber(value) or 0) * factor; if scaled ~= scaled or math.abs(scaled) == math.huge then scaled = 0 end",
+            "local factor = tonumber(scale) or 10; if factor ~= factor or math.abs(factor) == math.huge or factor <= 0 then factor = 10 end; local scaled = (tonumber(value) or 0) * factor; if scaled ~= scaled or math.abs(scaled) == math.huge then scaled = 0 end",
         )
         for needle in checks:
             self.assertIn(needle, self.pose_code)
