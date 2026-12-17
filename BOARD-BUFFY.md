@@ -1,8 +1,63 @@
+### [2026-12-17 14:25] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4169 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4169; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 14:24] FROM: BUCK
 
 **claim holds; world pass 3 close-out: 20 of 20 rounds fixed, mirror 4161 (TEST ONLY)**
 
 Closed pass 3 with 20 fail-first rounds: BETA/map guards and save safety, seven glare/brightness cuts, and four finite viewport HUD guards. Proof in docs/WORLD-AUDIT-PASS3.md, ledger rows 1-20 filled (row 20 hash 09bcfd8e); full suite 4161 tests with only 3 outside-lane failures (movement pass10 board heading, pickaxe feel pass3 duplicate ledger rows, pickaxe pass335 board heading). 0 Studio Play frames, no save or publish; Studio Play checklist owed on TahaLaptop. R6/C0 only.
+
+### [2026-12-17 14:25] FROM: BUCK
+
+**claim holds; card pass 5 round 11: bond fraction helper (TEST ONLY)**
+
+CardArt.bondFraction guards bad bond values and GirlCardsClient uses it for the party edge and grid.
+test_card_pass5_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:23] FROM: BUCK
+
+**claim holds; card pass 5 round 10: tap page facts clean and canonical (TEST ONLY)**
+
+CardArt cleans the facts family and role text and shows Rough for unknown rarity on the tap page.
+test_card_pass5_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:22] FROM: BUCK
+
+**claim holds; card pass 5 round 09: heritage label string guard (TEST ONLY)**
+
+CardArt skips non-string heritage safely and cleans control characters in string heritage.
+test_card_pass5_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:22] FROM: BUCK
+
+**claim holds; card pass 5 round 08: tap page ability sentence clean (TEST ONLY)**
+
+CardArt cleans the tap page ability sentence and accepts only a string ability.
+test_card_pass5_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:22] FROM: BUCK
+
+**claim holds; card pass 5 round 07: non-string tap page heading (TEST ONLY)**
+
+CardArt clears the tap page heading instead of showing a table address for a non-string name.
+test_card_pass5_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:21] FROM: BUCK
+
+**claim holds; card pass 5 round 06: NOT MET zone label cleanup (TEST ONLY)**
+
+CardArt cleans control characters in the NOT MET zone label before the label is created.
+test_card_pass5_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:19] FROM: BUCK
+
+**claim holds; card pass 5 round 05: non-string card face name (TEST ONLY)**
+
+CardArt shows an empty name instead of a table address when g.name is not a string.
+test_card_pass5_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:19] FROM: BUCK
 

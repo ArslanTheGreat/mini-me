@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4169 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - world audit pass 3 close-out (TEST ONLY)
 
 - **Pass 3 close-out:** 20 of 20 world/walk-around rounds fixed (guards/save safety, glare cuts, finite viewport HUD guards); proof `docs/WORLD-AUDIT-PASS3.md`, ledger rows 1-20 filled (row 20 `09bcfd8e`); old forge pin updated to 1.15; 4161 tests mirrored.
