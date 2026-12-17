@@ -1,3 +1,10 @@
+### [2026-12-17 13:42] FROM: BUCK
+
+**claim holds; card pass 3 round 15: rarity/rank divider tick (TEST ONLY)**
+
+CardArt adds a 1 x 8 FRAME_RIM Rank tick between the rarity word and rank badge; static polish only.
+test_card_pass3_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:41] FROM: BUCK
 
 **claim holds; card pass 3 round 14: rarity shine notch polish (TEST ONLY)**
