@@ -79,4 +79,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass2_round12.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - fresh lines at trigger time
+
+- **Fault / gap:** NpcTalk read PersonLine once at start, so later line changes sent stale text. Fix: move linesFor into the Triggered handler so each talk sends the current PersonLine or role lines.
+- **Test:** `scripts/test/test_npc_pass2_round13.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

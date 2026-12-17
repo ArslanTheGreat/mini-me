@@ -230,7 +230,6 @@ function NpcTalk.start()
 				said.Parent = model
 			end
 
-			local lines = NpcTalk.linesFor(model.Name, model)
 			local displayName = nameFor(model)
 			prompt.Triggered:Connect(function(player)
 				if not remote:IsA("RemoteEvent") then
@@ -247,6 +246,7 @@ function NpcTalk.start()
 					return
 				end
 				last[player] = { who = model.Name, at = now }
+				local lines = NpcTalk.linesFor(model.Name, model)
 				said.Value = table.concat(lines, " / ")
 				model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
 				remote:FireClient(player, displayName, lines)
