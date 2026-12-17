@@ -429,6 +429,20 @@ class MovementPass20Test(unittest.TestCase):
         self.same_map_copy(RUNNER, MAP_RUNNER)
         self.baseline_ok()
 
+    def test_round19_sprintwind_infinite_health(self) -> None:
+        w = self.wind
+        ev = w[w.index("local function evaluate()"):w.index('player:GetAttributeChangedSignal("HG_SprintBurst")')]
+        old = 'if not hum or not hum.Parent or not (type(hum.Health) == "number" and hum.Health > 0) or hum.Sit == true or hum.PlatformStand == true then'
+        new = 'if hum and type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then hum = nil end'
+        self.assertIn(old, ev)
+        self.assertIn(new, ev)
+        self.assertLess(ev.index('local hum = character:FindFirstChildOfClass("Humanoid")'), ev.index(new))
+        self.assertLess(ev.index(new), ev.index(old))
+        self.assertIn("stopBurst()", ev[ev.index(old):])
+        self.assertIn("setGaleRate(false)", ev[ev.index(old):])
+        self.assertIn("publish()", ev[ev.index(old):])
+        self.same_map_copy(WIND, MAP_WIND)
+
 
 if __name__ == "__main__":
     unittest.main()

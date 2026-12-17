@@ -131,3 +131,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 18 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** double jump then watch the 0.20 s tuck; HG_TuckElapsed and HG_PoseTuck stay finite and tuck returns to 0.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 19 - SprintWind evaluate stops burst and gale wind on infinite Health (fix)
+**Roasted:** SprintWind evaluate accepted numeric Health > 0 and treated infinite Health as alive. An infinite-health body kept wind and gale active instead of stopping the burst, gale rate and publish.
+**Fixed:** evaluate now nulls hum when Health is numeric and infinite, so the existing dead/seated/PlatformStand guard stops burst and gale and publishes; the existing guard line is kept; map copy synced.
+**Verified:** TEST ONLY. Round 19 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** sprint burst or Gale active, then set Health to inf; wind stops, HG_SprintBurst is 0 and gale attrs turn off.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

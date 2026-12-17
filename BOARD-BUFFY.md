@@ -1,5 +1,12 @@
 ### [2026-12-17 02:45] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 19: SprintWind stops wind on infinite Health (TEST ONLY)**
+
+Fault: SprintWind evaluate accepted numeric Health > 0 and treated infinite Health as alive. An infinite-health body kept wind and gale active instead of stopping the burst, gale rate and publish. Fix: evaluate now nulls hum when Health is numeric and infinite, so the existing dead/seated/PlatformStand guard stops burst and gale and publishes; the existing guard line is kept; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:45] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 18: MovePoseRunner sanitizes HG_DoubleJumpAt (TEST ONLY)**
 
 Fault: MovePoseRunner read HG_DoubleJumpAt with tonumber(...) or 0. NaN stayed NaN and infinite timestamps stayed infinite, so the air tuck elapsed time and published HG_TuckElapsed could be non-finite. Fix: The double-jump timestamp line now rejects NaN, infinite and negative values and falls back to 0; line count stays 735 and pinned lines 193/194 and 535/536 are unchanged; map copy synced.
