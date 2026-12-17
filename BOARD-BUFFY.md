@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 16: spark hot core and spin (TEST ONLY)**
+
+Fault: sparks were flat one-colour streaks with no hot start and no spin. Fix: adds sparkHotMix 0.55 and sparkSpinDeg 95; each spark starts blended toward warm white by index, tweens its Color back to the tier glow, and rotates around its flight direction to the end CFrame.
+Focus test test_pickaxe_feel_pass2_round16 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 15: sparks stage bias and fan (TEST ONLY)**
 
 Fault: sparks burst in the same random cone for all three swings, so the left and right diagonals did not read in the burst. Fix: sparks reads the stage attribute, reads Juice.stageFeel sparkBias and sparkUp, clamps both, and bends every spark direction left on stage 2 and right on stage 3 with stage upward fan.

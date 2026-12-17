@@ -532,6 +532,9 @@ local function sparks(at: Vector3, colour: Color3)
 	local feel = Juice.stageFeel(stage)
 	local bias = math.clamp(finiteNumber(feel and feel.sparkBias, 0), -1, 1)
 	local up = math.clamp(finiteNumber(feel and feel.sparkUp, 1), 0.5, 1.5)
+	local hotMix = math.clamp(finiteNumber(CONFIG.sparkHotMix, 0.55), 0, 0.95)
+	local spinDeg = math.clamp(finiteNumber(CONFIG.sparkSpinDeg, 95), 0, 180)
+	local hotColour = Color3.fromRGB(255, 250, 236)
 	for i = 1, count do
 		local slot = made.sparks[i]
 		if slot then
@@ -551,9 +554,15 @@ local function sparks(at: Vector3, colour: Color3)
 			spark.Size = Vector3.new(0.07, 0.07, 0.42)
 			spark.CFrame = CFrame.lookAt(at + dir * 0.15, at + dir * 0.65)
 			spark.Color = safeColour
+			local heat = math.clamp(hotMix * (0.6 + 0.4 * (1 - i / count)), 0, 0.95)
+			spark.Color = safeColour:Lerp(hotColour, heat)
 			spark.Transparency = 0
+			local reach = finiteNumber(CONFIG.sparkReach, 2.4)
+			local endPos = at + dir * reach
+			local endCF = CFrame.lookAt(endPos, endPos + dir) * CFrame.Angles(0, 0, math.rad(spinDeg * (if i % 2 == 0 then 1 else -1)))
 			slot.tween = TweenService:Create(spark, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-				CFrame = CFrame.lookAt(at + dir * CONFIG.sparkReach, at + dir * (CONFIG.sparkReach + 0.5)),
+				CFrame = endCF,
+				Color = safeColour,
 				Transparency = 1,
 			})
 			slot.tween:Play()

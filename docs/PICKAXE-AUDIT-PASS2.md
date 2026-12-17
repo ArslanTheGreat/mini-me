@@ -94,3 +94,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round15.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 16 — spark hot core and spin
+- Fault: sparks were flat one-colour streaks with no hot start and no spin.
+- Fix: adds sparkHotMix 0.55 and sparkSpinDeg 95; each spark starts blended toward warm white by index, tweens its Color back to the tier glow, and rotates around its flight direction to the end CFrame.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round16.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
