@@ -216,6 +216,13 @@ local function frame(_dt)
 		publish(state, "stand")
 		return
 	end
+	if humanoid and type(humanoid.Health) == "number" and math.abs(humanoid.Health) == math.huge then
+		if state.active then
+			restorePose(state)
+		end
+		publish(state, "stand")
+		return
+	end
 
 	local key = readStance(character)
 	if key == "stand" then

@@ -82,3 +82,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 11 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** walk with a corrupt hip C0; MoveStride refuses capture and writes no hip pose/NaN.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 12 - StancePoseRunner frame restores and stands down on infinite Health (fix)
+**Roasted:** The StancePoseRunner frame guard rejected non-number, NaN and non-positive Health but not +infinite Health. A corrupted infinite-health body kept its crouch or prone pose and published the stance pose attributes.
+**Fixed:** StancePoseRunner frame now restores the pose when active, publishes stand and returns for numeric infinite Health, right after the existing dead/seated/PlatformStand guard. Map copy synced.
+**Verified:** TEST ONLY. Round 12 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** crouch then prone; force infinite Health; pose restores to stand and HG_StancePose reads stand.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

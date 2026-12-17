@@ -294,6 +294,21 @@ class MovementPass20Test(unittest.TestCase):
         self.same_map_copy(STRIDE, MAP_STRIDE)
         self.baseline_ok()
 
+    def test_round12_stance_frame_infinite_health(self) -> None:
+        s = self.stance
+        frame = s[s.index("local function frame(_dt)"):s.index("player.CharacterRemoving")]
+        lines = [l.strip() for l in frame.splitlines()]
+        old = 'if not humanoid or not humanoid.Parent or (type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or humanoid.Health <= 0) or humanoid.Sit == true or humanoid.PlatformStand == true then'
+        new = 'if humanoid and type(humanoid.Health) == "number" and math.abs(humanoid.Health) == math.huge then'
+        self.assertIn(old, lines)
+        self.assertIn(new, lines)
+        self.assertLess(lines.index(old), lines.index(new))
+        tail = frame[frame.index(new):]
+        self.assertIn("restorePose(state)", tail)
+        self.assertIn('publish(state, "stand")', tail)
+        self.assertIn("return", tail)
+        self.same_map_copy(STANCE, MAP_STANCE)
+
 
 if __name__ == "__main__":
     unittest.main()

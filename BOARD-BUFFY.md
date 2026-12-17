@@ -1,5 +1,12 @@
 ### [2026-12-17 02:45] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 12: StancePoseRunner stands down on infinite Health (TEST ONLY)**
+
+Fault: The StancePoseRunner frame guard rejected non-number, NaN and non-positive Health but not +infinite Health. A corrupted infinite-health body kept its crouch or prone pose and published the stance pose attributes. Fix: StancePoseRunner frame now restores the pose when active, publishes stand and returns for numeric infinite Health, right after the existing dead/seated/PlatformStand guard. Map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:45] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 11: MoveStride refuses non-finite hip base C0 (TEST ONLY)**
 
 Fault: MoveStride capture stored joints.left.C0 and joints.right.C0 as baseC0 without checking finiteness. A NaN or infinite hip base C0 then poisoned every stride C0 write and could never be restored cleanly. Fix: Moved finiteVector/finiteCFrame above capture, refused capture when either hip C0 is non-finite, and kept the PreSimulation finite checks unchanged; map copy synced.
