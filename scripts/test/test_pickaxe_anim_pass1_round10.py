@@ -32,8 +32,8 @@ class Round10SlashArc(unittest.TestCase):
         self.assertIn("arc.CanQuery = false", ensure)
         self.assertIn("arc.CanTouch = false", ensure)
         self.assertIn("arc.CastShadow = false", ensure)
-        self.assertIn("for _ = 1, CONFIG.slashSlots do", ensure)
-        self.assertIn("for _ = 1, CONFIG.slashSegments do", ensure)
+        self.assertIn("for _ = 1, slashSlots do", ensure)
+        self.assertIn("for _ = 1, slashSegments do", ensure)
         self.assertIn("Vector3.new(CONFIG.slashLength, CONFIG.slashThickness, CONFIG.slashDepth)", ensure)
 
         slash = c[c.index("local function slash"):c.index("local function impactFrameFlash") if "local function impactFrameFlash" in c else c.index("local function shake")]

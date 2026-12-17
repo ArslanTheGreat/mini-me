@@ -26,7 +26,7 @@ class Round11Sparks(unittest.TestCase):
         ensure_start = c.index("local function ensurePool()")
         ensure = c[ensure_start:c.index("\nensurePool()\n", ensure_start)]
         self.assertIn('spark.Name = "HG_HitSpark"', ensure)
-        self.assertIn("for _ = 1, CONFIG.sparkCount do", ensure)
+        self.assertIn("for _ = 1, sparkCount do", ensure)
         self.assertIn("spark.Material = Enum.Material.Neon", ensure)
         self.assertIn("spark.Anchored = true", ensure)
         self.assertIn("spark.CanCollide = false", ensure)
