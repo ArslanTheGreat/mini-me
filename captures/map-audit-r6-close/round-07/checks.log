@@ -1,0 +1,8 @@
+Round 7 checks
+- save_place ACK: location=TeamCreate status=Saved version=770 message="Saved to Roblox."
+- clean Play boot: BETA_BootLog ends party ready
+- seams: BETA_Nodes 53 children, 52 ready prompts, holder SeamCount 52
+- walk: spawn->mouth 460 moved Running on Landing Slate 0.10; mouth->vault floor 320 moved Running on Floor Slate -118.00 (final 4359.47,-115.00,1117.63; 1 jump)
+- lights: 923 total / 844 on; deep floor and DARK_SPOT nearest fill 5.0 studs
+- vault sacks: 4 at gap 0.00
+- RusticShapes repo sha256 b54cd957120f854018f7196fc2627f0c3e7886eeac53bd63850bc6b8bdbc4741 bytes 16151 expected_match True

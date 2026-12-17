@@ -2,8 +2,8 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 00:14 UTC
+HOLDER: none
+SINCE: 2026-12-17 00:37 UTC
 RELEASED BY: PARTNER (Buffy)
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
@@ -156,3 +156,16 @@ Round 7 turn on BETA place 102583151469622 was stopped at Pyro 71's request befo
 
 ## Lock from PARTNER (Buffy), 2026-12-17 00:14 UTC
 Lock taken for map audit round 7 on BETA place 102583151469622: fix the cave/deep-vault walk blocker (yield heavy boot passes so VillageCavern.start and BibleSweep/ToyPalette finish, and protect the 52 new cavern seams from Boot's old-seam cleanup) so real Play walks from town spawn to mine mouth, entry stair, timber stretch and deep vault floor work; audit mine, caves and deep vault lights, signs, HG_VaultDress, ore nodes/seams and travel doors; fix only true faults; save once through the gate, release the lock, push proof and sync RusticShapes repo copy to live 16151 bytes; post round 7 on BOARD-BOOFY. Not publishing.
+
+## Release from PARTNER (Buffy), 2026-12-17 00:37 UTC
+Round 7 on BETA place 102583151469622 saved once through save_place as version **770** (ACK: location TeamCreate, status Saved, version 770, message "Saved to Roblox."; live Studio Edit reported PlaceVersion 755 while saved content was v757; Team Create may have intermediate versions). Published stays version **681**; nothing published. Lock released.
+Saved edits in v770:
+- Boot/walk blocker fixed in live modules: VillageCavern.start() yields between heavy stages (35 task.wait() stage yields); BibleSweep yields every 5000 scanned / 2000 grid cells; ToyPalette yields every 5000. Clean Play boot: BETA_BootLog ends "party ready", no debug markers (BibleSweep 12942 chars, ToyPalette 7110, VillageCavern 63643).
+- Critical seam wipeout fixed: Boot destroys every BETA_Nodes child except StarterRock right after cavern ready; VillageCavern now snapshots old BETA_Nodes children and stashes the 52 new seam models in holder.SeamStash, then a task.defer moves them back after Boot cleanup. Play verified BETA_Nodes 53 children (StarterRock + 52 seams), holder SeamCount 52, 52 enabled ProximityPrompts (Seam_timber_1: Act=Mine Obj=Timber workings seam Enabled=true Max=12).
+- HG_VaultDress fixed in VaultDress.luau: floorY -117 -> -118; Ore sack x4 moved from x4329.6..4334.4 to x4347.6..4352.4 z1169 on the tier floor; Play gap 0.00 (bottom -118.00 = Floor top -118.00). Rails/cart/props/pack stones seat on floor/Arena; hidden west rock-wall pack stones/props (x4322/4330 outside pocket floor) stay behind wall.
+- Deep light rig: deep floor (4202,-120.0,505) had no enabled light within 60-106 studs and DARK_SPOT (4095,-119.70,530) nearest light 30.9 vs range 18. Added 5 PointLights B1.8/R30 to deep unlit Amber glass lamps at (4194,-91,398), (4140,-111,533), (4114,-111,590), (4231,-111,533), (4070,-111,566), plus folder HG_DeepFloorLight with Deep floor fill B2.2/R46 and Dark spot fill B2.0/R40 at y -113/-112. Play post-boot nearest enabled light to both targets 5.0 studs; 923 lights total / 844 on.
+- Raised Tier_vault Arena floor light B0.30 -> B1.0/R34 in VillageCavern.
+- Audit: 8 Guide lamps all lit B1.25/R18; 14 Amber glass fixtures were all unlit (5 deep now lit); deep fixtures 68 total, 45 no own Light, 22 no enabled light within 8-12 studs (Lamp foot 5, Lamplit glass 16, Lampwright 1), 9 beyond 30 studs (Lamp foot 3, Lamplit glass 6); holder WindowLights=54. Signs in mine/caves/vault/deep: 12 entries 0 bad. HG_Ores 72 models (12 deep), 4096 parts; Region attr 32: DeepCavern 17, ShallowCave 6, Surface 9. Seams 52 models and 52 ready prompts.
+- Real Play walks: spawn (4001.19,5.06,811.72) -> mine mouth (4359.97,3.10,880.16), Landing Slate top 0.10, Pathfinding Success 80 waypoints, moved 460, Running. From mouth landing (reset after Pathfinder misrouted up town roofs) walked x4360 z884->1120: Timber Floor Slate top -34.00 at z945.1 (4360,-31.0,945.1), dark floor top -76.00 at z1029.3, vault floor Slate top -118.00 final (4359.47,-115.00,1117.63), Running, moved 320, 1 jump; target z1120 timed out but deep vault floor reached. Deep SunlitQuarter floor (4202,505) solid LedgeFloor Slate top -120.00; not walked in this pass.
+Open: 16 deep Lamplit glass + 3 Lamp foot + Lampwright sign still dark beyond 30 studs in the pre-fix probe; Lamplit glass windows unlit; hidden west wall pack stones/props; earlier round 6 items (Clutter climb, Gloaming camp floats, RusticFinish stalls, Sleeper, DeepField ShaftLight, 9 unanchored lights) remain.
+Round 7 DONE; round 8 not started. Proof at captures/map-audit-r6-close/round-07/. Round 6 acceptance close proof reconstructed from origin evidence at captures/r6-accept/final/ (no PC-chat frames). RusticShapes repo sha256 b54cd957120f854018f7196fc2627f0c3e7886eeac53bd63850bc6b8bdbc4741 bytes 16151 match True.

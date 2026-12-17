@@ -1,0 +1,178 @@
+{
+  "round": 7,
+  "place_id": 102583151469622,
+  "date_utc": "2026-12-17 00:37 UTC",
+  "saved_version": 770,
+  "save_ack": {
+    "location": "TeamCreate",
+    "status": "Saved",
+    "version": 770,
+    "message": "Saved to Roblox."
+  },
+  "before_saved_version": 757,
+  "live_edit_place_version_reported": 755,
+  "published_version": 681,
+  "published": false,
+  "lock": {
+    "holder": "PARTNER (Buffy)",
+    "taken_utc": "2026-12-17 00:14 UTC",
+    "released_utc": "2026-12-17 00:37 UTC",
+    "released_to": "none"
+  },
+  "boot_log": "start > requires > save > mining > inventory > loaded > started > players ready > done > village cavern > cavern ready > old seams cleared > tools > tools ready > tool use ready > shop > shop ready > rides > rides ready > cards > cards ready > guidebook > guidebook ready > party > party ready",
+  "module_sizes": {
+    "VillageCavern": 63643,
+    "BibleSweep": 12942,
+    "ToyPalette": 7110,
+    "RusticShapes": 16151,
+    "VaultDress": 9881
+  },
+  "rustic_shapes": {
+    "bytes": 16151,
+    "sha256": "b54cd957120f854018f7196fc2627f0c3e7886eeac53bd63850bc6b8bdbc4741",
+    "expected": "b54cd957120f854018f7196fc2627f0c3e7886eeac53bd63850bc6b8bdbc4741",
+    "repo_match": true
+  },
+  "seams": {
+    "beta_nodes_children": 53,
+    "starter_rock": true,
+    "seam_models_with_prompt": 52,
+    "holder_seam_count": 52,
+    "prompt_ready": 52,
+    "sample": "Seam_timber_1 Act=Mine Obj=Timber workings seam En=true Max=12"
+  },
+  "walk": {
+    "leg_a": {
+      "from": [
+        4001.19,
+        5.06,
+        811.72
+      ],
+      "to": [
+        4359.97,
+        3.1,
+        880.16
+      ],
+      "ground": "Landing",
+      "material": "Slate",
+      "floor_top": 0.1,
+      "path_status": "Success",
+      "waypoints": 80,
+      "moved": 460,
+      "state": "Running"
+    },
+    "leg_b": {
+      "reset_to_mouth_after_pathfinder_misroute": true,
+      "start": [
+        4360,
+        2.5,
+        881
+      ],
+      "final": [
+        4359.47,
+        -115.0,
+        1117.63
+      ],
+      "ground": "Floor",
+      "material": "Slate",
+      "floor_top": -118.0,
+      "moved": 320,
+      "jumps": 1,
+      "stuck_z": 1120,
+      "state": "Running",
+      "timber_floor": -34.0,
+      "dark_floor": -76.0,
+      "vault_floor": -118.0
+    },
+    "deep_sunlit_floor": {
+      "point": [
+        4202,
+        -118,
+        505
+      ],
+      "ground": "LedgeFloor",
+      "material": "Slate",
+      "floor_top": -120.0,
+      "walked": false
+    }
+  },
+  "lights_deep": {
+    "before": {
+      "deep_floor_near_60": "none",
+      "dark_spot_floor_top": -119.7,
+      "dark_spot_nearest": "Guide lamp 30.9 B1.25 R18"
+    },
+    "after": {
+      "deep_floor_nearest": "Deep floor fill 5.0 B2.20 R46",
+      "dark_spot_nearest": "Dark spot fill 5.0 B2.00 R40",
+      "lights_total": 923,
+      "lights_on": 844
+    },
+    "guide_lamps": 8,
+    "amber_glass_lit_deep": 5,
+    "deep_fixtures": 68,
+    "deep_no_own_light": 45,
+    "deep_dark_within_12": 22,
+    "deep_dark_beyond_30": 9
+  },
+  "vault_dress": {
+    "ore_sacks": 4,
+    "sack_positions": [
+      [
+        4347.6,
+        -117.45,
+        1169
+      ],
+      [
+        4349.2,
+        -117.45,
+        1169
+      ],
+      [
+        4350.8,
+        -117.45,
+        1169
+      ],
+      [
+        4352.4,
+        -117.45,
+        1169
+      ]
+    ],
+    "sack_bottom": -118.0,
+    "floor_top": -118.0,
+    "sack_gap": 0.0,
+    "west_no_floor_pack_stones": 10,
+    "west_no_floor_props": 3
+  },
+  "ores": {
+    "models": 72,
+    "deep_models": 12,
+    "parts": 4096,
+    "regions": {
+      "DeepCavern": 17,
+      "ShallowCave": 6,
+      "Surface": 9
+    }
+  },
+  "signs_mine_caves_vault_deep": {
+    "entries": 12,
+    "bad": 0
+  },
+  "travel_doors_deep": {
+    "door_jambs": 8,
+    "jambs_y": -114.93
+  },
+  "open": [
+    "16 deep Lamplit glass windows unlit",
+    "3 Lamp foot + Lampwright sign dark beyond 30 studs pre-fix",
+    "hidden west-wall VaultDress pack stones/props",
+    "earlier round 6 open items remain"
+  ],
+  "debug_markers_remaining": {
+    "VillageCavern": 0,
+    "BibleSweep": 0
+  },
+  "round7_done": true,
+  "round8_started": false
+}

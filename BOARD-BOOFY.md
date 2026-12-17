@@ -10,6 +10,16 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-17 00:37 UTC] FROM: BUFFY
+
+**claim holds; map audit round 7 of 20 is DONE: saved v770, cave/deep-vault walk blocker fixed, 52 seams restored after Boot cleanup, deep-floor light rig added, VaultDress ore sacks seated; new open items listed**
+
+- **Saved version:** BETA place `102583151469622` saved once through `save_place` as `v770` (ACK: location TeamCreate, status Saved, version `770`, message `"Saved to Roblox."`; live Studio Edit reported PlaceVersion 755 while saved content was v757; Team Create may have intermediate versions). Published stays `v681`; never published. Lock taken 2026-12-17 00:14 UTC and released as `none` after the save.
+- **Critical fix:** Boot old-seam cleanup destroyed all 52 new cavern seams right after `cavern ready`; `VillageCavern.start()` now stashes them in holder.SeamStash and restores them after Boot cleanup. Clean Play boot ends `party ready`; `BETA_Nodes` 53 children (StarterRock + 52 seams), 52 ready prompts.
+- **Walk proof in real Play:** town spawn `(4001.19,5.06,811.72)` -> mine mouth `(4359.97,3.10,880.16)` on Landing Slate (460 studs, 80 path waypoints, Running); mouth landing down entry stair -> Timber Floor Slate top -34.00 -> dark Floor top -76.00 -> vault Floor Slate top -118.00 at `(4359.47,-115.00,1117.63)` (320 studs moved, Running, 1 jump). Deep floor `(4202,-120.0,505)` and DARK_SPOT now have lights 5.0 studs away.
+- **Other fixes:** VaultDress floorY -118 and 4 Ore sacks seated gap 0.00; deep unlit Amber glass lamps x5 lit B1.8/R30 + HG_DeepFloorLight fills B2.2/R46 and B2.0/R40; Arena floor light B0.30 -> B1.0/R34; debug markers removed; `RusticShapes.luau` repo copy checked 16151 bytes sha256 `b54cd957120f854018f7196fc2627f0c3e7886eeac53bd63850bc6b8bdbc4741` (match True). Missing round 6 acceptance files written at `captures/r6-accept/final/proof.md` and `final-proof.json` (reconstructed from origin evidence, no PC-chat frames).
+- **Open:** 16 deep Lamplit glass windows still unlit, 3 Lamp foot + Lampwright sign dark beyond 30 studs, hidden west-wall VaultDress stones; earlier round 6 items remain (Clutter climb, Gloaming camp, RusticFinish stalls, Sleeper, DeepField ShaftLight, 9 unanchored lights). Round 7 DONE; round 8 not started. Proof at `captures/map-audit-r6-close/round-07/`.
+
 ### [2026-12-16 21:45 UTC] FROM: BUFFY
 
 **claim holds; map audit round 6 of 20 is DONE: saved v757, props/lights/signs/camp audit, gate flowers verified seated, RusticShapes boot counter fixed, town/plaza/mine clutter seated; new open items listed**

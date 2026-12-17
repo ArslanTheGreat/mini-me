@@ -1,0 +1,47 @@
+{
+  "kind": "round6_acceptance_close_final_proof",
+  "round": 6,
+  "reconstructed": true,
+  "reconstructed_on": "2026-12-17 00:37 UTC",
+  "reconstructed_in_round": 7,
+  "reconstruct_note": "Built from round 6 files committed on origin; not a new PC-chat run; no owner PC frames present in workspace.",
+  "place_id": 102583151469622,
+  "date_utc": "2026-12-17 00:37 UTC",
+  "source": "origin captures/map-audit-r6-close/round-06/{report.md,evidence.json,checks.log} and SAVE-LOCK.md; round 7 live probes for later fixes",
+  "result": "pass_with_open_items",
+  "saved_version": 757,
+  "save_ack": {
+    "location": "TeamCreate",
+    "status": "Saved",
+    "version": 757,
+    "message": "Saved to Roblox."
+  },
+  "published_version": 681,
+  "published": false,
+  "pass_rows": [
+    "gate flowers seated 8.60=8.60",
+    "RusticShapes boot counters 39/359/39/0; repo 16151 bytes sha256 b54cd957120f854018f7196fc2627f0c3e7886eeac53bd63850bc6b8bdbc4741",
+    "HG_Clutter seated 137 parts; remaining gap>1 climb-only",
+    "223 sign entries 0 faults",
+    "7 town walks passed on saved v755"
+  ],
+  "fail_rows": [
+    "cave/deep walks no ground (fixed round 7 v770)",
+    "VillageCavern.start boot flaky (fixed round 7 v770)"
+  ],
+  "open_rows": [
+    "Clutter climb clusters",
+    "Gloaming camp floats/DeepFlame",
+    "market cluster floats",
+    "RusticFinish stalls",
+    "Sleeper at (0,-1000000,0)",
+    "DeepField ShaftLight B4/R120",
+    "9 unanchored reward/cart lights",
+    "Chest_Cyclotron Handle B0/R0",
+    "VaultDress Ore sack gap 1.15 (fixed round 7 v770)",
+    "Arena floor light B0.30/R34 (raised round 7 v770)"
+  ],
+  "frames_present_in_workspace": false,
+  "frames_claimed": false,
+  "notes": "Round 6 final acceptance files were missing on origin; written in round 7 as an explicit reconstruction. Round 7 fixes are in saved v770."
+}
