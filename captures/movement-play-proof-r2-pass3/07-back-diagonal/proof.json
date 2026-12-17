@@ -1,0 +1,396 @@
+{
+  "commit": "6c92491447749be1d984b1f900aacb5591317c07",
+  "commit_short": "6c924914",
+  "origin_main_at_write": "709539da2c470578c64f6c1d253c5cc36455524c",
+  "date_utc": "2026-12-17T06:23:49Z",
+  "end_utc": "2026-12-17T06:26:52Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "timeouts": 0,
+  "console_errors": 0,
+  "console_lines": 306,
+  "probe_rows": 4218,
+  "lock_sha256_unchanged": "843b1d41b4828fbccff7ef4f84b6602e8f031dc831ac6d5b75f81996c3df8851",
+  "source_note": "Local main 6c924914 (origin/main 01135f43 + the pass 2 proof record commit) synced to Studio Edit before the run (32 proof modules identical, all same=True). Game source at test time = origin/main 01135f43. origin/main at proof write was 709539da (newer TEST ONLY guard rounds landed during or after the pass). This proof covers 6c924914 only.",
+  "proof": "movement-play-proof-r2-pass3-07-back-diagonal",
+  "change": "S+A walk and Shift+S+A / Shift+S+D sprint attempts: back diagonal row 0.80, contact separation, cadence, lateral slide, facing stays camera.",
+  "clip": "owner clip 8865 (8-direction, back diagonals)",
+  "shot_folder": "captures/movement-play-proof-r2-pass3/07-back-diagonal",
+  "frames": [
+    "f01-bd-rest.jpg",
+    "f02-bd-WA-walk.jpg",
+    "f03-bd-SA-sprint.jpg",
+    "f04-bd-SD-sprint.jpg",
+    "f05-bd-stop.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass3/07-back-diagonal/f01-bd-rest.jpg",
+    "captures/movement-play-proof-r2-pass3/07-back-diagonal/f02-bd-WA-walk.jpg",
+    "captures/movement-play-proof-r2-pass3/07-back-diagonal/f03-bd-SA-sprint.jpg",
+    "captures/movement-play-proof-r2-pass3/07-back-diagonal/f04-bd-SD-sprint.jpg",
+    "captures/movement-play-proof-r2-pass3/07-back-diagonal/f05-bd-stop.jpg"
+  ],
+  "camera": "Scripted proof camera: rear three-quarter follow. Nameplate hidden.",
+  "camera_deviation": "Rear three-quarter follow, not fixed side-on.",
+  "measurements": {
+    "SA_walk": {
+      "dirs": {
+        "backLeft": 27
+      },
+      "contact": {
+        "max_foot_separation_studs": 2.407,
+        "median_foot_separation_studs": 1.571,
+        "near_contact_tol_cycles": 0.02,
+        "near_contact_n": 1,
+        "near_contact_median_studs": 1.814,
+        "near_contact_min_studs": 1.814,
+        "near_contact_max_studs": 1.814,
+        "stride_sep_attr_median": 1.64
+      },
+      "cadence": 5.69,
+      "phase": 5.363,
+      "planted": {
+        "pairs": 16,
+        "planted_share": 0.75,
+        "share_L": 1.0,
+        "share_R": 0.667,
+        "median_slip_ratio": 0.109,
+        "planted_runs": 3,
+        "net_drift_median_studs": 0.0763,
+        "net_drift_max_studs": 0.0892,
+        "net_slide_of_step_median": 0.0468,
+        "net_slide_of_step_max": 0.0546,
+        "path_slide_of_step_median": 0.0494
+      },
+      "lateral_planted": {
+        "runs": 3,
+        "median_lateral_drift_studs": 0.026,
+        "mean_abs_studs": 0.038,
+        "max_abs_studs": 0.081,
+        "median_total_drift_studs": 0.081,
+        "median_lateral_speed_studs_s": 0.36,
+        "median_of_step": 0.0158,
+        "runs_detail": [
+          [
+            2,
+            -0.007,
+            0.081
+          ],
+          [
+            2,
+            -0.081,
+            0.09
+          ],
+          [
+            2,
+            -0.026,
+            0.056
+          ]
+        ]
+      },
+      "lateral_all": {
+        "runs": 4,
+        "median_lateral_drift_studs": 0.819,
+        "mean_abs_studs": 0.899,
+        "max_abs_studs": 1.627,
+        "median_total_drift_studs": 1.223,
+        "median_lateral_speed_studs_s": 0.85,
+        "median_of_step": 0.5017,
+        "runs_detail": [
+          [
+            3,
+            -0.448,
+            0.715
+          ],
+          [
+            3,
+            -1.627,
+            2.309
+          ],
+          [
+            3,
+            -1.19,
+            1.731
+          ],
+          [
+            2,
+            -0.331,
+            0.591
+          ]
+        ]
+      },
+      "speed": 18.24
+    },
+    "SA_sprint_attempt": {
+      "dirs": {
+        "backLeft": 29
+      },
+      "contact": {
+        "max_foot_separation_studs": 2.262,
+        "median_foot_separation_studs": 1.604,
+        "near_contact_tol_cycles": 0.02,
+        "near_contact_n": 4,
+        "near_contact_median_studs": 1.479,
+        "near_contact_min_studs": 1.404,
+        "near_contact_max_studs": 1.665,
+        "stride_sep_attr_median": 1.64
+      },
+      "cadence": 5.67,
+      "phase": 5.308,
+      "planted": {
+        "pairs": 15,
+        "planted_share": 0.733,
+        "share_L": 0.75,
+        "share_R": 0.727,
+        "median_slip_ratio": 0.131,
+        "planted_runs": 3,
+        "net_drift_median_studs": 0.1088,
+        "net_drift_max_studs": 0.2227,
+        "net_slide_of_step_median": 0.0542,
+        "net_slide_of_step_max": 0.1109,
+        "path_slide_of_step_median": 0.0643
+      },
+      "lateral_planted": {
+        "runs": 3,
+        "median_lateral_drift_studs": 0.032,
+        "mean_abs_studs": 0.077,
+        "max_abs_studs": 0.186,
+        "median_total_drift_studs": 0.129,
+        "median_lateral_speed_studs_s": 1.17,
+        "median_of_step": 0.0158,
+        "runs_detail": [
+          [
+            2,
+            -0.014,
+            0.047
+          ],
+          [
+            2,
+            0.032,
+            0.129
+          ],
+          [
+            2,
+            -0.186,
+            0.223
+          ]
+        ]
+      },
+      "lateral_all": {
+        "runs": 5,
+        "median_lateral_drift_studs": 1.02,
+        "mean_abs_studs": 0.914,
+        "max_abs_studs": 1.695,
+        "median_total_drift_studs": 1.636,
+        "median_lateral_speed_studs_s": 1.83,
+        "median_of_step": 0.5079,
+        "runs_detail": [
+          [
+            2,
+            -0.014,
+            0.047
+          ],
+          [
+            3,
+            -1.02,
+            1.636
+          ],
+          [
+            2,
+            -1.695,
+            2.44
+          ],
+          [
+            2,
+            -0.186,
+            0.223
+          ],
+          [
+            2,
+            -1.656,
+            2.642
+          ]
+        ]
+      },
+      "speed": 18.11,
+      "poseSprint_max": 0.08
+    },
+    "SD_sprint_attempt": {
+      "dirs": {
+        "backRight": 27
+      },
+      "contact": {
+        "max_foot_separation_studs": 2.29,
+        "median_foot_separation_studs": 1.495,
+        "near_contact_tol_cycles": 0.02,
+        "near_contact_n": 1,
+        "near_contact_median_studs": 1.69,
+        "near_contact_min_studs": 1.69,
+        "near_contact_max_studs": 1.69,
+        "stride_sep_attr_median": 1.66
+      },
+      "cadence": 5.8,
+      "phase": 5.163,
+      "planted": {
+        "pairs": 16,
+        "planted_share": 0.562,
+        "share_L": 0.636,
+        "share_R": 0.4,
+        "median_slip_ratio": 0.217,
+        "planted_runs": 3,
+        "net_drift_median_studs": 0.0822,
+        "net_drift_max_studs": 0.1328,
+        "net_slide_of_step_median": 0.0409,
+        "net_slide_of_step_max": 0.0661,
+        "path_slide_of_step_median": 0.079
+      },
+      "lateral_planted": {
+        "runs": 3,
+        "median_lateral_drift_studs": 0.054,
+        "mean_abs_studs": 0.062,
+        "max_abs_studs": 0.105,
+        "median_total_drift_studs": 0.159,
+        "median_lateral_speed_studs_s": 2.06,
+        "median_of_step": 0.0267,
+        "runs_detail": [
+          [
+            2,
+            0.054,
+            0.159
+          ],
+          [
+            2,
+            -0.026,
+            0.195
+          ],
+          [
+            2,
+            -0.105,
+            0.134
+          ]
+        ]
+      },
+      "lateral_all": {
+        "runs": 5,
+        "median_lateral_drift_studs": 0.877,
+        "mean_abs_studs": 0.906,
+        "max_abs_studs": 1.463,
+        "median_total_drift_studs": 1.243,
+        "median_lateral_speed_studs_s": 2.89,
+        "median_of_step": 0.4367,
+        "runs_detail": [
+          [
+            3,
+            1.12,
+            1.652
+          ],
+          [
+            3,
+            0.282,
+            0.648
+          ],
+          [
+            3,
+            1.463,
+            2.313
+          ],
+          [
+            2,
+            0.787,
+            1.119
+          ],
+          [
+            2,
+            0.877,
+            1.243
+          ]
+        ]
+      },
+      "speed": 18.11,
+      "poseSprint_max": 0.0
+    }
+  },
+  "checks": [
+    {
+      "check": "HG_PoseDirection",
+      "target": "backLeft / backRight; kept row 0.80",
+      "measured": "backLeft 27/27 walk and 29/29 sprint attempt; backRight 27/27 sprint attempt; poseStride 0.8 all; stride target median 0.80 / 0.80 / 0.80",
+      "result": "pass"
+    },
+    {
+      "check": "contact separation walk",
+      "target": "1.632 +/-0.15 (1.482-1.782)",
+      "measured": "near-contact median 1.814 studs (range 1.814-1.814, n 1); strideSep attr 1.64",
+      "result": "fail"
+    },
+    {
+      "check": "contact separation sprint",
+      "target": "2.008 +/-0.15 (1.858-2.158)",
+      "measured": "sprint did not start (speed 18.11, HG_Sprint 0, poseSprint max 0.08, WalkAnim); measured near-contact 1.479 S+A (n 4) and 1.690 S+D (n 1)",
+      "result": "fail"
+    },
+    {
+      "check": "HG_StrideCadence walk back diagonal",
+      "target": "5.51 cycles/s (pass 5.3-5.7)",
+      "measured": "attr median 5.69, mean 5.83; phase cadence 5.363",
+      "result": "pass"
+    },
+    {
+      "check": "HG_StrideCadence sprint back diagonal",
+      "target": "6.47 cycles/s (pass 6.2-6.7)",
+      "measured": "sprint did not start; measured median 5.67 S+A and 5.80 S+D (walk cadence)",
+      "result": "fail"
+    },
+    {
+      "check": "lateral diagonal slide (planted runs)",
+      "target": "<= 0.02 of a step (<= 0.02 studs at the contact lock)",
+      "measured": "planted-run median lateral drift 0.026 studs SA walk (max 0.081), 0.032 SA sprint attempt (max 0.186), 0.054 SD sprint attempt (max 0.105); median of step 0.0158 / 0.0158 / 0.0267",
+      "result": "fail"
+    },
+    {
+      "check": "lateral drift, all lower-foot runs (record)",
+      "target": "record only",
+      "measured": "median drift 0.819 / 1.020 / 0.877 studs; max 1.627 / 1.695 / 1.463; median of step 0.5017 / 0.5079 / 0.4367",
+      "result": "pass"
+    },
+    {
+      "check": "planted foot slide (record)",
+      "target": "<= 0.02 of one body step",
+      "measured": "median 0.0468 SA walk, 0.0542 SA attempt, 0.0409 SD attempt; planted share 0.750 / 0.733 / 0.562",
+      "result": "fail"
+    },
+    {
+      "check": "facing",
+      "target": "body keeps camera facing plus +/-10 deg side lean; SIDE_LEAN 10",
+      "measured": "facing offset +7.1 deg SA, -7.1 deg SD; body does not turn to face travel",
+      "result": "pass"
+    },
+    {
+      "check": "speed",
+      "target": "walk 18",
+      "measured": "18.24 / 18.11 / 18.11 studs/s",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "Back diagonal rows read backLeft/backRight and carry the 0.80 row in the stride target attribute.",
+    "Shift+S+A and Shift+S+D did not sprint: speed stayed 18, HG_Sprint stayed 0, poseSprint max 0.08, WalkAnim played.",
+    "Frames show a normal back-diagonal step; legs do not splay wide.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "A backward sprint: PlayerMoves blocks sprint when moving backward (MoveDirection Dot camera.LookVector <= -0.2), so sprint contact and sprint cadence were not reached.",
+    "Planted-run lateral drift at or below 0.02 studs; medians 0.026 / 0.032 / 0.054.",
+    "Near-contact contact separation inside band for SA walk (1.814, n 1) and planted slide at or below 0.02."
+  ],
+  "result": "fail",
+  "notes": "Direction name, 0.80 row, facing, speed and walk cadence pass (attr 5.69, phase 5.363; pass 2 attr was 5.95). Backward sprint is blocked by PlayerMoves; sprint checks fail as not reached. SA walk contact 1.814 (single near-contact sample) is 0.032 above 1.782 while strideSep attr 1.64 is in band. Planted-run lateral drift medians 0.026 / 0.032 / 0.054 studs are below pass 2 (0.040/0.023) on two of three legs but still above 0.02. Planted slide 0.0468 / 0.0542 / 0.0409 and planted share 0.750 / 0.733 / 0.562 are recorded; plant share SD 0.562 is below 0.70."
+}

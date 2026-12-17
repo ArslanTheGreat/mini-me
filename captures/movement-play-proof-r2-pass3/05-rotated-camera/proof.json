@@ -1,0 +1,198 @@
+{
+  "commit": "6c92491447749be1d984b1f900aacb5591317c07",
+  "commit_short": "6c924914",
+  "origin_main_at_write": "709539da2c470578c64f6c1d253c5cc36455524c",
+  "date_utc": "2026-12-17T06:23:49Z",
+  "end_utc": "2026-12-17T06:26:52Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "timeouts": 0,
+  "console_errors": 0,
+  "console_lines": 306,
+  "probe_rows": 4218,
+  "lock_sha256_unchanged": "843b1d41b4828fbccff7ef4f84b6602e8f031dc831ac6d5b75f81996c3df8851",
+  "source_note": "Local main 6c924914 (origin/main 01135f43 + the pass 2 proof record commit) synced to Studio Edit before the run (32 proof modules identical, all same=True). Game source at test time = origin/main 01135f43. origin/main at proof write was 709539da (newer TEST ONLY guard rounds landed during or after the pass). This proof covers 6c924914 only.",
+  "proof": "movement-play-proof-r2-pass3-05-rotated-camera",
+  "change": "Camera yaw turned 90 degrees on the flat plane; read W, S, W+A, S+A, A direction rows, scaled contact separation, and heading agreement.",
+  "clip": "owner clip 8865 (8-direction)",
+  "shot_folder": "captures/movement-play-proof-r2-pass3/05-rotated-camera",
+  "frames": [
+    "f01-yaw90-W.jpg",
+    "f02-yaw90-S.jpg",
+    "f03-yaw90-WA.jpg",
+    "f04-yaw90-SA.jpg",
+    "f05-yaw90-A.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass3/05-rotated-camera/f01-yaw90-W.jpg",
+    "captures/movement-play-proof-r2-pass3/05-rotated-camera/f02-yaw90-S.jpg",
+    "captures/movement-play-proof-r2-pass3/05-rotated-camera/f03-yaw90-WA.jpg",
+    "captures/movement-play-proof-r2-pass3/05-rotated-camera/f04-yaw90-SA.jpg",
+    "captures/movement-play-proof-r2-pass3/05-rotated-camera/f05-yaw90-A.jpg"
+  ],
+  "camera": "Scripted proof camera looking +Z (camera yaw -180 deg, 90 deg from the prior -90 deg look +X). Nameplate hidden.",
+  "camera_deviation": "Yaw change was set by the proof camera script, not by menu or right-stick turn.",
+  "measurements": {
+    "W": {
+      "dirs": {
+        "forward": 29
+      },
+      "matching_expected": 29,
+      "wrong_dir": 0,
+      "contact_near": null,
+      "contact_near_n": 0,
+      "stride_sep_attr": 2.12,
+      "speed": 18.27,
+      "facing": 0.0
+    },
+    "S": {
+      "dirs": {
+        "back": 26
+      },
+      "matching_expected": 26,
+      "wrong_dir": 0,
+      "contact_near": 1.457,
+      "contact_near_n": 2,
+      "stride_sep_attr": 1.555,
+      "speed": 18.12,
+      "facing": 0.0
+    },
+    "WA": {
+      "dirs": {
+        "forwardLeft": 28,
+        "left": 1
+      },
+      "matching_expected": 28,
+      "wrong_dir": 1,
+      "contact_near": 1.989,
+      "contact_near_n": 2,
+      "stride_sep_attr": 1.94,
+      "speed": 18.14,
+      "facing": 45.0
+    },
+    "SA": {
+      "dirs": {
+        "backLeft": 26,
+        "left": 1
+      },
+      "matching_expected": 26,
+      "wrong_dir": 1,
+      "contact_near": 1.624,
+      "contact_near_n": 2,
+      "stride_sep_attr": 1.63,
+      "speed": 18.17,
+      "facing": 7.1
+    },
+    "A": {
+      "dirs": {
+        "left": 25
+      },
+      "matching_expected": 25,
+      "wrong_dir": 0,
+      "contact_near": null,
+      "contact_near_n": 0,
+      "stride_sep_attr": 1.75,
+      "speed": 18.19,
+      "facing": 10.0
+    }
+  },
+  "checks": [
+    {
+      "check": "HG_PoseDirection W",
+      "target": "forward row",
+      "measured": "forward 29/29 steady rows; wrong 0; heading mismatch 0",
+      "result": "pass"
+    },
+    {
+      "check": "contact separation W",
+      "target": "2.040 +/-0.15 (1.890-2.190)",
+      "measured": "near-contact not sampled (n 0); strideSep attr median 2.12 (band 1.890-2.190)",
+      "result": "pass"
+    },
+    {
+      "check": "speed / facing W",
+      "target": "18 walk; facing keeps camera row",
+      "measured": "18.27 studs/s; facing offset 0.0 deg | cam",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection S",
+      "target": "back row",
+      "measured": "back 26/26 steady rows; wrong 0; heading mismatch 0",
+      "result": "pass"
+    },
+    {
+      "check": "contact separation S",
+      "target": "1.530 +/-0.15 (1.380-1.680)",
+      "measured": "near-contact median 1.457 studs (range 1.385-1.529, n 2); strideSep attr 1.55",
+      "result": "pass"
+    },
+    {
+      "check": "speed / facing S",
+      "target": "18 walk; facing keeps camera row",
+      "measured": "18.12 studs/s; facing offset 0.0 deg | cam",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection WA",
+      "target": "forwardLeft row",
+      "measured": "forwardLeft 28/29 steady rows; wrong 1; heading mismatch 0",
+      "result": "pass"
+    },
+    {
+      "check": "contact separation WA",
+      "target": "1.938 +/-0.15 (1.788-2.088)",
+      "measured": "near-contact median 1.989 studs (range 1.949-2.030, n 2); strideSep attr 1.94",
+      "result": "pass"
+    },
+    {
+      "check": "speed / facing WA",
+      "target": "18 walk; facing keeps camera row",
+      "measured": "18.14 studs/s; facing offset 45.0 deg | cam",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection SA",
+      "target": "backLeft row",
+      "measured": "backLeft 26/27 steady rows; wrong 1; heading mismatch 0",
+      "result": "pass"
+    },
+    {
+      "check": "contact separation SA",
+      "target": "1.632 +/-0.15 (1.482-1.782)",
+      "measured": "near-contact median 1.624 studs (range 1.540-1.708, n 2); strideSep attr 1.63",
+      "result": "pass"
+    },
+    {
+      "check": "speed / facing SA",
+      "target": "18 walk; facing keeps camera row",
+      "measured": "18.17 studs/s; facing offset 7.1 deg | cam",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection / speed A (stock strafe)",
+      "target": "left row, 18 walk",
+      "measured": "{'left': 25} steady rows; wrong 0; speed 18.19; facing 10.0 deg",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "All five direction names follow the rotated camera, not the world axes.",
+    "Every diagonal contact separation reads inside band in this pass (W+A 1.989, S+A 1.624 near-contact median).",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "Manual right-stick yaw turn (scripted camera).",
+    "A near-contact sample for W (n 0) and A (stock strafe); strideSep attributes are reported beside the near-contact medians."
+  ],
+  "result": "pass",
+  "notes": "Direction wiring and heading agreement pass under yaw 90. Contact separation is inside band for S (1.457), W+A (1.989; pass 2 was 1.704) and S+A (1.624; pass 2 was 1.804); W has no near-contact sample and its strideSep attr 2.12 is in band. W+A and S+A each carry one trailing transition row (left) after the steady rows."
+}

@@ -1,5 +1,19 @@
 # BUCK-HANDOFF - repo-side state for the next model
 
+## Update 2026-12-17 00:38 Central (Thursday) - BUCK, local cleanup and Play proof pass 3
+
+**Lock:** `SAVE-LOCK.md` HOLDER PARTNER (Buffy), SINCE 2026-12-16 22:02 Central, round 14; BETA saved v784, published v681. Not edited. No save or publish.
+
+**Local cleanup (TahaLaptop):** local `mini-me` went from 7,567 MB / 15,911 files to about 1,360 MB / 3,976 files (about 6.2 GB freed): removed `.tmp_move` outputs (move-frames, move-clips, pylibs, old proof frames, clips, PDFs, strips) and 684 untracked capture files outside the keep dirs; kept all tracked repo files, the two latest Play proof sets (`captures/movement-play-proof-r2/`, `captures/movement-play-proof-r2-pass2/`), `captures/movement-r6/`, and small harness scripts. `.git` history (602 MB) untouched.
+
+**Fresh Play pass (pass 3):** one real Studio Play pass on BETA, local Studio bridge, source = origin/main `01135f43` (local main `6c924914`, rebased to `71f2eff2` before push), 32 proof modules synced same=True. 11 shots x 5 frames = 55 frames, timeouts 0, console errors 0 (306 lines), PlaceVersion 755 before/after, Play server 0, lock SHA-256 unchanged. Proof: `captures/movement-play-proof-r2-pass3/proof.md` + `proof.json` + 11 shot folders (frames local only). **5 pass / 6 fail.**
+- Pass: 01 camera, 02 vertical camera, 05 rotated camera (W+A 1.989, S+A 1.624 now in band), 08 strafe, 10 heading lag.
+- Fail: 03 walk (slide 0.0396, cadence attr 4.59 high / phase 4.295 pass); 04 sprint (slide 0.0722, contact 2.265, sole 0.873, start ease 0.135 s; speed hold and cadence 5.29 pass); 06 back (slide 0.0729, cadence attr 6.22 high / phase 5.656 low, planted share 0.608); 07 back diagonal (walk contact 1.814 n 1, lateral planted drift 0.026/0.032/0.054, backward sprint blocked by PlayerMoves, walk cadence 5.69 pass); 09 stride pop (row-change dL 0.621/0.717 vs recorded 0.255/0.204, below pass 2; phase continuous, reads normal); 11 pickaxe (old clip row 7 targets fail, stills overexposed luma mean 167-170 / 24.5-26.1% >=245; hit path, frame 7, grip 1.398, respawn/re-equip pass; R6 rows 7 and 10 stay OPEN).
+
+**Gait R3 status:** the Gait R3 fix list is NOT on main at `01135f43` (cloud gait chat owns it; movement pass 17 rounds 01-12 and pickaxe pass 10 landed TEST ONLY NaN guards only). Pass 3 re-measures the pass 2 failures on current main; none of the listed failures is fixed in code yet. Cadence and shot 05 contacts moved in and out of band between passes (MoveStride uses instantaneous root-delta speed: jitter).
+
+**Still blocked:** owner calls (sprint lean, backward sprint block, tier gate for the prompt, 320 px HUD overlap, ability names, notyet girls, Boofy authorship, old headingless commits); BETA map audit round 14 lock (PARTNER) and rounds 14-20; Gait R3 code; real Play frames for map passes 7-15, pickaxe clip 8860 contact frames, R6 rows 2/4/5/6 re-measure.
+
 ## Update 2026-12-17 00:20 Central (Thursday) - BUCK, state/boards/replies only
 
 **Lock:** `SAVE-LOCK.md` HOLDER PARTNER (Buffy), SINCE 2026-12-16 22:02 Central (10:02 pm Central). BETA saved **v784**, published **v681** (2026-12-15 1:01 pm Central). No save or publish is allowed. `SAVE-LOCK.md` was not touched.

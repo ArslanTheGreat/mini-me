@@ -1,0 +1,91 @@
+{
+  "commit": "6c92491447749be1d984b1f900aacb5591317c07",
+  "commit_short": "6c924914",
+  "origin_main_at_write": "709539da2c470578c64f6c1d253c5cc36455524c",
+  "date_utc": "2026-12-17T06:23:49Z",
+  "end_utc": "2026-12-17T06:26:52Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "timeouts": 0,
+  "console_errors": 0,
+  "console_lines": 306,
+  "probe_rows": 4218,
+  "lock_sha256_unchanged": "843b1d41b4828fbccff7ef4f84b6602e8f031dc831ac6d5b75f81996c3df8851",
+  "source_note": "Local main 6c924914 (origin/main 01135f43 + the pass 2 proof record commit) synced to Studio Edit before the run (32 proof modules identical, all same=True). Game source at test time = origin/main 01135f43. origin/main at proof write was 709539da (newer TEST ONLY guard rounds landed during or after the pass). This proof covers 6c924914 only.",
+  "proof": "movement-play-proof-r2-pass3-10-heading-lag",
+  "change": "Read HG_Heading vs HG_PoseDirection on W->W+A and W+A->A change frames and in steady motion.",
+  "clip": "owner clip 8865 (8-direction)",
+  "shot_folder": "captures/movement-play-proof-r2-pass3/10-heading-lag",
+  "frames": [
+    "f01-lag-W.jpg",
+    "f02-lag-WA-first.jpg",
+    "f03-lag-WA-steady.jpg",
+    "f04-lag-A-first.jpg",
+    "f05-lag-A-steady.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass3/10-heading-lag/f01-lag-W.jpg",
+    "captures/movement-play-proof-r2-pass3/10-heading-lag/f02-lag-WA-first.jpg",
+    "captures/movement-play-proof-r2-pass3/10-heading-lag/f03-lag-WA-steady.jpg",
+    "captures/movement-play-proof-r2-pass3/10-heading-lag/f04-lag-A-first.jpg",
+    "captures/movement-play-proof-r2-pass3/10-heading-lag/f05-lag-A-steady.jpg"
+  ],
+  "camera": "Scripted proof camera: hip-height rear-quarter follow. Nameplate hidden.",
+  "camera_deviation": "Rear-quarter follow, not fixed side-on.",
+  "measurements": {
+    "W_steady": {
+      "forward": 41
+    },
+    "WA_first": {
+      "pose_switch_s": 0.1,
+      "heading_switch_s": 0.1,
+      "mismatch_dts": []
+    },
+    "A_first": {
+      "pose_switch_s": 0.133,
+      "heading_switch_s": 0.133,
+      "mismatch_dts": []
+    },
+    "WA_steady": {
+      "n": 39,
+      "dirs": {
+        "forwardLeft": 39
+      },
+      "mismatch": 0
+    },
+    "A_steady": {
+      "n": 57,
+      "dirs": {
+        "left": 41,
+        "forward": 16
+      },
+      "mismatch": 0
+    }
+  },
+  "checks": [
+    {
+      "check": "HG_Heading vs HG_PoseDirection on change frame",
+      "target": "lag at most one frame; agree in steady motion; fail if disagree >1 frame or stay stale",
+      "measured": "no disagree rows in 30 Hz probe on either change (W->WA mismatch rows 0; WA->A 0); both attributes switch in the same probe row (W->WA at +0.100 s; WA->A at +0.133 s); steady disagreement 0 / 0",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "HG_Heading and HG_PoseDirection read the same row in every moving probe sample through both changes.",
+    "No stale heading and no disagreement beyond zero frames at the 30 Hz probe rate.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "A one-frame 60 Hz lag; a 30 Hz probe can miss a single 60 Hz frame."
+  ],
+  "result": "pass",
+  "notes": "Pass by the recorded criterion (no disagreement beyond one frame; steady agrees). The known one-frame lag was not observed at 30 Hz probe sampling."
+}

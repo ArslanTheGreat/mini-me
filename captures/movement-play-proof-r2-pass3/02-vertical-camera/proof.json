@@ -1,0 +1,141 @@
+{
+  "commit": "6c92491447749be1d984b1f900aacb5591317c07",
+  "commit_short": "6c924914",
+  "origin_main_at_write": "709539da2c470578c64f6c1d253c5cc36455524c",
+  "date_utc": "2026-12-17T06:23:49Z",
+  "end_utc": "2026-12-17T06:26:52Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "timeouts": 0,
+  "console_errors": 0,
+  "console_lines": 306,
+  "probe_rows": 4218,
+  "lock_sha256_unchanged": "843b1d41b4828fbccff7ef4f84b6602e8f031dc831ac6d5b75f81996c3df8851",
+  "source_note": "Local main 6c924914 (origin/main 01135f43 + the pass 2 proof record commit) synced to Studio Edit before the run (32 proof modules identical, all same=True). Game source at test time = origin/main 01135f43. origin/main at proof write was 709539da (newer TEST ONLY guard rounds landed during or after the pass). This proof covers 6c924914 only.",
+  "proof": "movement-play-proof-r2-pass3-02-vertical-camera",
+  "change": "Under a straight-down pole camera: W forward, S back, A left, D right; S keeps camera facing; A/D keep stock strafe clip.",
+  "clip": "owner clip 8865 (8-direction)",
+  "shot_folder": "captures/movement-play-proof-r2-pass3/02-vertical-camera",
+  "frames": [
+    "f01-pole-rest.jpg",
+    "f02-pole-W.jpg",
+    "f03-pole-S.jpg",
+    "f04-pole-A.jpg",
+    "f05-pole-D.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass3/02-vertical-camera/f01-pole-rest.jpg",
+    "captures/movement-play-proof-r2-pass3/02-vertical-camera/f02-pole-W.jpg",
+    "captures/movement-play-proof-r2-pass3/02-vertical-camera/f03-pole-S.jpg",
+    "captures/movement-play-proof-r2-pass3/02-vertical-camera/f04-pole-A.jpg",
+    "captures/movement-play-proof-r2-pass3/02-vertical-camera/f05-pole-D.jpg"
+  ],
+  "camera": "Pole camera pitched straight down. Nameplate/GUI hidden.",
+  "camera_deviation": "Scripted pole camera; not a right-stick or menu pitch.",
+  "measurements": {
+    "rows": {
+      "s02_W": {
+        "dirs": {
+          "forward": 65
+        },
+        "speed": 18.14,
+        "facing": 0.0,
+        "strideActive": [
+          0.0,
+          1.0
+        ]
+      },
+      "s02_S": {
+        "dirs": {
+          "forward": 1,
+          "right": 1,
+          "backRight": 2,
+          "back": 63
+        },
+        "speed": 18.1,
+        "facing": 0.0,
+        "strideActive": [
+          0.0,
+          1.0
+        ]
+      },
+      "s02_A": {
+        "dirs": {
+          "forward": 1,
+          "forwardLeft": 1,
+          "left": 66
+        },
+        "speed": 18.18,
+        "facing": 10.0,
+        "strideActive": [
+          0.0
+        ]
+      },
+      "s02_D": {
+        "dirs": {
+          "forwardRight": 2,
+          "right": 64
+        },
+        "speed": 18.17,
+        "facing": -10.0,
+        "strideActive": [
+          0.0
+        ]
+      }
+    },
+    "rest": {
+      "n": 73,
+      "speed": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 73
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "HG_PoseDirection / stride forward",
+      "target": "forward row, stride active",
+      "measured": "forward 65/65 steady rows (other rows 0, start ease); speed 18.14; facing median 0.0 deg; heading mismatch 0; strideActive [0.0, 1.0]",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection / stride back",
+      "target": "back row, stride active",
+      "measured": "back 63/67 steady rows (other rows 4, start ease); speed 18.10; facing median 0.0 deg; heading mismatch 0; strideActive [0.0, 1.0]",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection / stride left",
+      "target": "left row, stock clip (stride inactive)",
+      "measured": "left 66/68 steady rows (other rows 2, start ease); speed 18.18; facing median 10.0 deg; heading mismatch 0; strideActive [0.0]",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection / stride right",
+      "target": "right row, stock clip (stride inactive)",
+      "measured": "right 64/66 steady rows (other rows 2, start ease); speed 18.17; facing median -10.0 deg; heading mismatch 0; strideActive [0.0]",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "Input names match camera-relative rows under the straight-down pole camera.",
+    "S reads back and does not spin the body.",
+    "A and D keep HG_StrideActive false; the body leans 10 degrees but does not face travel."
+  ],
+  "did_not_see": [
+    "A manual stick pitch; the camera was scripted."
+  ],
+  "result": "pass",
+  "notes": "Pole camera proved the four direction rows. Steady rows match 100%."
+}

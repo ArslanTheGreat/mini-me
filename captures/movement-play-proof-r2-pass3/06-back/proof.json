@@ -1,0 +1,193 @@
+{
+  "commit": "6c92491447749be1d984b1f900aacb5591317c07",
+  "commit_short": "6c924914",
+  "origin_main_at_write": "709539da2c470578c64f6c1d253c5cc36455524c",
+  "date_utc": "2026-12-17T06:23:49Z",
+  "end_utc": "2026-12-17T06:26:52Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "timeouts": 0,
+  "console_errors": 0,
+  "console_lines": 306,
+  "probe_rows": 4218,
+  "lock_sha256_unchanged": "843b1d41b4828fbccff7ef4f84b6602e8f031dc831ac6d5b75f81996c3df8851",
+  "source_note": "Local main 6c924914 (origin/main 01135f43 + the pass 2 proof record commit) synced to Studio Edit before the run (32 proof modules identical, all same=True). Game source at test time = origin/main 01135f43. origin/main at proof write was 709539da (newer TEST ONLY guard rounds landed during or after the pass). This proof covers 6c924914 only.",
+  "proof": "movement-play-proof-r2-pass3-06-back",
+  "change": "Forward then S: back speed 18 with no sprint, reversal ease and 180 by design, back row, contact separation, cadence, walkReverse rate.",
+  "clip": "owner clip 8865 (8-direction, back)",
+  "shot_folder": "captures/movement-play-proof-r2-pass3/06-back",
+  "frames": [
+    "f01-fwd.jpg",
+    "f02-reversal-start.jpg",
+    "f03-back-mid.jpg",
+    "f04-back-contact.jpg",
+    "f05-settle-stop.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass3/06-back/f01-fwd.jpg",
+    "captures/movement-play-proof-r2-pass3/06-back/f02-reversal-start.jpg",
+    "captures/movement-play-proof-r2-pass3/06-back/f03-back-mid.jpg",
+    "captures/movement-play-proof-r2-pass3/06-back/f04-back-contact.jpg",
+    "captures/movement-play-proof-r2-pass3/06-back/f05-settle-stop.jpg"
+  ],
+  "camera": "Scripted proof camera: behind and slightly above the character. Nameplate hidden.",
+  "camera_deviation": "Proof camera followed the character from behind; not a fixed side-on camera.",
+  "measurements": {
+    "ground_speed": {
+      "speed": 18.19,
+      "dist": 51.57,
+      "time": 2.84,
+      "n": 85,
+      "t0": 3805.887,
+      "t1": 3808.722
+    },
+    "contact": {
+      "max_foot_separation_studs": 2.056,
+      "median_foot_separation_studs": 1.546,
+      "near_contact_tol_cycles": 0.02,
+      "near_contact_n": 6,
+      "near_contact_median_studs": 1.536,
+      "near_contact_min_studs": 1.332,
+      "near_contact_max_studs": 1.952,
+      "stride_sep_attr_median": 1.56
+    },
+    "sole": {
+      "max_foot_y": 1.068,
+      "min_foot_y": -0.002,
+      "swing_sole_rise_studs": 1.07,
+      "max_rel_root_minus_305": 1.102
+    },
+    "cadence": {
+      "min": 2.15,
+      "max": 6.88,
+      "mean": 5.975,
+      "median": 6.22,
+      "n": 85
+    },
+    "phase": {
+      "phase_cadence_cycles_s": 5.656,
+      "phase_elapsed_s": 2.835,
+      "phase_cycles": 16.04,
+      "max_phase_step": 0.216,
+      "backward_steps": 0
+    },
+    "planted": {
+      "pairs": 51,
+      "planted_share": 0.608,
+      "share_L": 0.556,
+      "share_R": 0.667,
+      "median_slip_ratio": 0.12,
+      "planted_runs": 2,
+      "net_drift_median_studs": 0.1116,
+      "net_drift_max_studs": 0.113,
+      "net_slide_of_step_median": 0.0729,
+      "net_slide_of_step_max": 0.0738,
+      "path_slide_of_step_median": 0.101
+    },
+    "track": {
+      "names": [
+        "WalkAnim"
+      ],
+      "speed": {
+        "min": -1.235,
+        "max": -1.235,
+        "mean": -1.235,
+        "median": -1.235,
+        "n": 85
+      }
+    },
+    "facing_vs_travel_angle": {
+      "min": 180.0,
+      "max": 180.0,
+      "mean": 180.0,
+      "median": 180.0,
+      "n": 85
+    },
+    "stop": {
+      "first_zero_s": 0.133,
+      "stride_inactive_s": 0.169,
+      "root_slide_studs": 0.0,
+      "first_zero_from_stop_tag_s": 0.1,
+      "tail_speed_max": 0.002,
+      "first_stop_speed": 18.0,
+      "last_move_speed": 18.0,
+      "stop_rows": 123
+    }
+  },
+  "checks": [
+    {
+      "check": "real back speed",
+      "target": "18 locked (17.5-18.5), no backward sprint (HG_Sprint false)",
+      "measured": "18.19 studs/s ground; speed attr 18.0; HG_Sprint [0.0]; poseSprint max 0.07 in 85 steady rows",
+      "result": "pass"
+    },
+    {
+      "check": "reversal",
+      "target": "heading eases; steady backpedal 180 facing-vs-travel; no sustained 46 residual",
+      "measured": "back row first +0.200 s; heading back first +0.200 s; turn first +0.100 s; facing-vs-travel 180 steady; sustained 46 span 0.0 s; no 180 body spin",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection / row",
+      "target": "back, kept row 0.75",
+      "measured": "back 85/85; strideSep attr median 1.56",
+      "result": "pass"
+    },
+    {
+      "check": "contact separation",
+      "target": "1.53 studs (pass 1.38-1.68)",
+      "measured": "near-contact median 1.536 studs (range 1.332-1.952, n 6); strideSep attr median 1.56",
+      "result": "pass"
+    },
+    {
+      "check": "HG_StrideCadence",
+      "target": "5.88 cycles/s (pass 5.7-6.1)",
+      "measured": "attr median 6.22, mean 5.97 cycles/s; phase cadence 5.656",
+      "result": "fail"
+    },
+    {
+      "check": "walkReverse clip",
+      "target": "walk clip reversed, rate about -1.24",
+      "measured": "WalkAnim track, speed -1.235",
+      "result": "pass"
+    },
+    {
+      "check": "swing sole rise / planted share (record)",
+      "target": "record only",
+      "measured": "sole 1.070 studs above ground; planted share 0.608 (left 0.556, right 0.667)",
+      "result": "pass"
+    },
+    {
+      "check": "planted foot slide (record)",
+      "target": "<= 0.02 of one body step",
+      "measured": "median 0.0729 of a step (0.1116 studs), max 0.0738, path 0.1010; 2 planted runs",
+      "result": "fail"
+    },
+    {
+      "check": "stop after release",
+      "target": "clean stop, stride inactive, no slide",
+      "measured": "speed zero +0.100 s after stop tag (+0.133 s after last moving sample); stride inactive +0.169 s; root slide 0.0 studs",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "Back speed is 18 and no backward sprint starts.",
+    "Reversal turns the pose row to back in 0.100 s; steady backpedal keeps camera facing and moves backward (180 by design).",
+    "Back legs swing about 1.5 studs apart at contact; soles lift about 1.07 studs.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "Cadence inside 5.7-6.1; attribute median 6.22 is above 6.1 and phase 5.656 is below 5.7.",
+    "Planted slide at or below 0.02 of a step; measured 0.0729 median."
+  ],
+  "result": "fail",
+  "notes": "Reversal, speed, row, contact separation, walkReverse and stop pass. Cadence attribute 6.22 overshoots 6.1 (pass 2 was 5.60 low) and phase 5.656 is low; stride/cadence uses instantaneous root-delta speed, so render timing jitter moves it off band. Planted slide 0.0729 fails the 0.02 contract; planted share 0.608 is below 0.70 (record)."
+}
