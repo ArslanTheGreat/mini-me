@@ -24,8 +24,15 @@ end
 
 function MiningService.cores(player)
 	local list = _G.HG_CORES[player.UserId]
+	-- Pass 22 round 9: a non-table saved cores value must not reach pairs or the bag.
+	if list ~= nil and type(list) ~= "table" then
+		list = nil
+	end
 	if not list then
-		list = profile(player).cores or {}
+		list = profile(player).cores
+		if type(list) ~= "table" then
+			list = {}
+		end
 		profile(player).cores = list
 		_G.HG_CORES[player.UserId] = list
 	end

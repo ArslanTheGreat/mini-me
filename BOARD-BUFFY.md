@@ -1,5 +1,11 @@
 ### [2026-12-17 23:58] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 22 round 9: MiningService.cores replaces a non-table saved cores value (TEST ONLY)**
+
+MiningService.cores replaces a non-table cached or saved cores value with an empty table; BETA and map copies synced; TEST ONLY.
+
+### [2026-12-17 23:58] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 22 round 8: MineLife.loopCritter sanitizes a non-finite HG_RootSlowUntil (TEST ONLY)**
 
 MineLife.loopCritter resets a NaN or infinite HG_RootSlowUntil to 0; BETA and map copies synced; TEST ONLY.
