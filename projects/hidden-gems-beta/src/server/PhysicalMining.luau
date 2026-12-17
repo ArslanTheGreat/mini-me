@@ -1075,7 +1075,8 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		tier = "timber"
 	end
 	local needed = seam:GetAttribute("Hits") or 4
-	if type(needed) ~= "number" then
+	-- Pass 5 round 9: NaN or a negative Hits count must fall back to 4, not block the break.
+	if type(needed) ~= "number" or not (needed >= 1) then
 		needed = 4
 	end
 	local hits = seam:GetAttribute("MineStr") or 0

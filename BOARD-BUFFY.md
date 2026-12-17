@@ -1090,6 +1090,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 5 round 9: Sanitize a NaN or negative Hits count in PhysicalMining.strike — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-09/`; test `scripts/test/test_pickaxe_pass5_round09.py`.
 - Pass 5 round 8: Clear stale Cracks and LastHitPoints in ensureStarterRock — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-08/`; test `scripts/test/test_pickaxe_pass5_round08.py`.
 - Pass 5 round 7: Refuse a dead player in MineLife.playerHit — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-07/`; test `scripts/test/test_pickaxe_pass5_round07.py`.
 - Pass 5 round 6: Hit creatures from the end in the MineLife Swing listener — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass5/round-06/`; test `scripts/test/test_pickaxe_pass5_round06.py`.
