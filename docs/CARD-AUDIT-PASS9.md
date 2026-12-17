@@ -87,3 +87,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** normalize each loaded asset id to a finite positive whole number or 0 before storing and count only nonzero ids; cleanArtId, artId, hasPicture and awaitsPicture stay unchanged.
 - **Test:** `scripts/test/test_card_pass9_round12.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean load-time guard present in the IDS loop and no raw tonumber assignment left. TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - tap page facts blank family role fallback
+
+- **Fault / gap:** a row with a table, number or space-only family or role left the tap page facts line as gem and trade labels with empty words beside them.
+- **Fix:** keep the pinned facts line and add a fallback after it: replace a family or role with no visible text by ?, and redraw the facts line when either fell back; rarity fallback, text stroke and layout kept.
+- **Test:** `scripts/test/test_card_pass9_round13.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 10-line family and role placeholder fallback present after the pinned facts line and before Bond track. TEST ONLY, 0 Studio Play frames.

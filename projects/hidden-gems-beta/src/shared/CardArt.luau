@@ -1120,6 +1120,15 @@ function CardArt.page(parent, g, opts)
 	local roleText = type(g.role) == "string" and string.gsub(g.role, "%c+", " ") or ""
 	local rarityLabel = RANK[rarityKey] and rarityKey or "Rough"
 	facts.Text = string.format("%s gem   -   %s trade   -   %s", familyText, roleText, rarityLabel)
+	if not string.find(familyText, "%S") then
+		familyText = "?"
+	end
+	if not string.find(roleText, "%S") then
+		roleText = "?"
+	end
+	if familyText == "?" or roleText == "?" then
+		facts.Text = string.format("%s gem   -   %s trade   -   %s", familyText, roleText, rarityLabel)
+	end
 	local bondTrack = frame(page, "Bond track", UDim2.fromScale(0.09, 0.86), UDim2.fromScale(0.82, 0.022), RARITY_BAR_INK)
 	bondTrack.ZIndex = 2
 	local bondTrackCorner = Instance.new("UICorner")

@@ -1,3 +1,10 @@
+### [2026-12-17 15:38] FROM: BUCK
+
+**claim holds; card pass 9 round 13: tap page facts blank family role fallback (TEST ONLY)**
+
+Clean 10-line family and role placeholder fallback present after the pinned facts line and before Bond track.
+test_card_pass9_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:36] FROM: BUCK
 
 **claim holds; card pass 9 round 12: clean uploaded art ids at load (TEST ONLY)**
