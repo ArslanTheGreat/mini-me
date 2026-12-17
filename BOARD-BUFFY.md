@@ -1,5 +1,11 @@
 ### [2026-12-17 01:48] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 09: PlayerMoves wires dash input and dash flag (TEST ONLY)**
+
+PlayerMoves now captures Q as a one-frame parkourDash edge, passes dash = dashNow to Parkour.step, forces dash speed and clears sprint, publishes HG_Dash, and resets the edge on spawn and removal.
+
+### [2026-12-17 01:48] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 08: PlayerMoves wires roll input, fall speed and roll flag (TEST ONLY)**
 
 PlayerMoves now tracks Alt as rollHeld, passes dive = rollHeld, tracks peak downward velocity in parkourFallSpeed and passes fallSpeed, forces roll speed and clears sprint, publishes HG_Roll, and resets the new state on spawn and removal.

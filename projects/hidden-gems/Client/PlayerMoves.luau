@@ -66,6 +66,7 @@ local parkourClimb = nil
 local parkourVault = nil
 local slideHeld = false
 local rollHeld = false
+local parkourDash = false
 local parkourJump = false
 local parkourFallSpeed = 0
 local lastVaultObstacle = nil
@@ -83,6 +84,7 @@ local lastVaultSpeed = nil
 local lastSlide = nil
 local lastSlideHeight = nil
 local lastRoll = nil
+local lastDash = nil
 
 local screen = Instance.new("ScreenGui")
 screen.Name = "HG_Moves"
@@ -544,6 +546,14 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Roll", rolling)
 		end
 	end
+	local dashing = plan.mode == "dash"
+	if lastDash ~= dashing then
+		lastDash = dashing
+		player:SetAttribute("HG_Dash", dashing)
+		if character then
+			character:SetAttribute("HG_Dash", dashing)
+		end
+	end
 	if lastParkourMode ~= plan.mode then
 		lastParkourMode = plan.mode
 		player:SetAttribute("HG_ParkourMode", plan.mode)
@@ -588,6 +598,8 @@ local function stepSprint(dt)
 	local currentlyVaulting = parkour.mode == "vault"
 	local jumpNow = parkourJump
 	parkourJump = false
+	local dashNow = parkourDash
+	parkourDash = false
 	local vaultObstacle = nil
 	-- Pass 169: probe a vault only on jump intent while grounded and moving forward, not every frame.
 	if root and jumpNow and isGrounded(hum) and not currentlyClimbing and not currentlyVaulting and forwardDown then
@@ -648,6 +660,7 @@ local function stepSprint(dt)
 		slide = slideHeld and sprintReady,
 		dive = rollHeld,
 		fallSpeed = parkourFallSpeed,
+		dash = dashNow,
 		grounded = isGrounded(hum),
 		forward = forwardDown,
 		jump = jumpNow,
@@ -661,6 +674,7 @@ local function stepSprint(dt)
 	local vaulting = plan.mode == "vault"
 	local sliding = plan.mode == "slide"
 	local rolling = plan.mode == "roll"
+	local dashing = plan.mode == "dash"
 	local stanceActive = plan.stance == "crouch" or plan.stance == "prone"
 	local action = climbing or stanceActive
 	if action or vaulting then
@@ -670,6 +684,9 @@ local function stepSprint(dt)
 		wantsSprint = false
 	end
 	if rolling then
+		wantsSprint = false
+	end
+	if dashing then
 		wantsSprint = false
 	end
 	local staminaSprint = SprintStamina.step(stamina, wantsSprint, dt)
@@ -707,6 +724,11 @@ local function stepSprint(dt)
 		burstLeft = 0
 	end
 	if rolling then
+		speed = plan.speed
+		active = false
+		burstLeft = 0
+	end
+	if dashing then
 		speed = plan.speed
 		active = false
 		burstLeft = 0
@@ -827,6 +849,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		slideHeld = true
 	elseif input.KeyCode == Enum.KeyCode.LeftAlt or input.KeyCode == Enum.KeyCode.RightAlt then
 		rollHeld = true
+	elseif input.KeyCode == Enum.KeyCode.Q then
+		parkourDash = true
 	elseif input.KeyCode == Enum.KeyCode.C then
 		if cKeyHeld then
 			return
@@ -859,6 +883,7 @@ local function resetSpawn()
 	requested = false
 	slideHeld = false
 	rollHeld = false
+	parkourDash = false
 	parkourFallSpeed = 0
 	active = false
 	burstLeft = 0
@@ -947,6 +972,7 @@ player.CharacterRemoving:Connect(function()
 	requested = false
 	slideHeld = false
 	rollHeld = false
+	parkourDash = false
 	parkourFallSpeed = 0
 	active = false
 	burstLeft = 0

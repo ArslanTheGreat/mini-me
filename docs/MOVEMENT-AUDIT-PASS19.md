@@ -83,3 +83,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 08 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 09 - PlayerMoves wires dash input and dash flag (fix)
+**Roasted:** Parkour had dash rules with two uses and a cooldown, but PlayerMoves never sent a dash press and never published HG_Dash. Dash was unreachable in play.
+**Fixed:** PlayerMoves now captures Q as a one-frame parkourDash edge, passes dash = dashNow to Parkour.step, forces dash speed and clears sprint, publishes HG_Dash, and resets the edge on spawn and removal.
+**Verified:** TEST ONLY. Round 09 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
