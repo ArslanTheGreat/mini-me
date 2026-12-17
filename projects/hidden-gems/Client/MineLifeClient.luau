@@ -129,7 +129,8 @@ end
 
 local function screenWidth(): number
 	local camera = workspace.CurrentCamera
-	local width = finiteNumber(camera and camera.ViewportSize.X, 0)
+	local width = camera and camera.ViewportSize.X or 0
+	width = finiteNumber(width, 0)
 	if width <= 0 then
 		return 320
 	end

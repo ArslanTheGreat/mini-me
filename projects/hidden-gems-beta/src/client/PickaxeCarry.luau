@@ -23,23 +23,27 @@ PickaxeCarry.RELEASE_URGENCY = { 1.0, 1.06, 1.14 }
 PickaxeCarry.SWING_DROP = { 0, 0.012, 0.022 }
 PickaxeCarry.DROP_BLEND = 0.10
 PickaxeCarry.DROP_BLEND_STAGE = { 1.0, 0.85, 1.15 }
+PickaxeCarry.DROP_DEPTH_STAGE = { 1.0, 0.88, 1.18 }
 PickaxeCarry.RETURN_HOLD_SECONDS = 0.04
 PickaxeCarry.RETURN_HOLD_STAGE = { 0.04, 0.03, 0.055 }
 PickaxeCarry.RETURN_BLEND_STAGE = { 1.0, 0.92, 1.12 }
 PickaxeCarry.RETURN_HOLD_MOVE_CUT = 0.35
+PickaxeCarry.RETURN_HOLD_STRAFE_CUT = 0.2
 PickaxeCarry.WEIGHT_SNAP = 0.12
 PickaxeCarry.STAGE_LEAN = { 0, -0.012, 0.012 }
 PickaxeCarry.LEAN_BLEND = 0.09
 PickaxeCarry.LEAN_BLEND_STAGE = { 1.0, 1.15, 0.9 }
+PickaxeCarry.LEAN_DEPTH_STAGE = { 1.0, 1.1, 0.9 }
 PickaxeCarry.STAGE_LIFT = { 0, -0.006, 0.010 }
 PickaxeCarry.SWING_LIFT_BLEND = 0.08
 PickaxeCarry.SWING_LIFT_STAGE = { 1.0, 0.9, 1.15 }
+PickaxeCarry.LIFT_DEPTH_STAGE = { 1.0, 0.92, 1.12 }
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
 PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)
 PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit
-PickaxeCarry.FEEL_PASS = 6
+PickaxeCarry.FEEL_PASS = 7
 PickaxeCarry.IDLE_BREATH = 0.012
 PickaxeCarry.IDLE_RATE = 1.8
 PickaxeCarry.WALK_SPEED = 2
@@ -345,6 +349,19 @@ function PickaxeCarry.dropBlendFor(stage): number
 	return math.clamp(value, 0.7, 1.3)
 end
 
+function PickaxeCarry.dropDepthFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.DROP_DEPTH_STAGE[n]
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 1.0
+	end
+	return math.clamp(value, 0.75, 1.25)
+end
+
 function PickaxeCarry.swingDropFor(stage): number
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
@@ -384,6 +401,19 @@ function PickaxeCarry.leanBlendFor(stage): number
 	return math.clamp(value, 0.75, 1.3)
 end
 
+function PickaxeCarry.leanDepthFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.LEAN_DEPTH_STAGE[n]
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 1.0
+	end
+	return math.clamp(value, 0.75, 1.25)
+end
+
 function PickaxeCarry.swingLiftFor(stage): number
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
@@ -407,6 +437,19 @@ function PickaxeCarry.swingLiftBlendFor(stage): number
 		value = 1.0
 	end
 	return math.clamp(value, 0.75, 1.3)
+end
+
+function PickaxeCarry.liftDepthFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.LIFT_DEPTH_STAGE[n]
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 1.0
+	end
+	return math.clamp(value, 0.75, 1.25)
 end
 
 function PickaxeCarry.easeWeight(weight): number
@@ -1242,6 +1285,8 @@ function PickaxeCarry.step(dt)
 	local stageDrop = PickaxeCarry.dropBlendFor(rawStage)
 	local rhythmScale = if target == 0 then rhythm else 1.0
 	local dropTarget = if target == 0 then PickaxeCarry.swingDropFor(rawStage) else 0
+	local stageDepth = PickaxeCarry.dropDepthFor(rawStage)
+	dropTarget = dropTarget * stageDepth
 	local dropBlend = tonumber(PickaxeCarry.DROP_BLEND) or 0.10
 	if not isFiniteNumber(dropBlend) or dropBlend <= 0 then
 		dropBlend = 0.10
@@ -1249,6 +1294,8 @@ function PickaxeCarry.step(dt)
 	dropBlend = dropBlend * stageDrop
 	st.drop = smoothValue(st.drop, dropTarget, step, dropBlend)
 	local leanTarget = if target == 0 then PickaxeCarry.swingLeanFor(rawStage) else 0
+	local leanDepth = PickaxeCarry.leanDepthFor(rawStage)
+	leanTarget = leanTarget * leanDepth
 	local stageLean = PickaxeCarry.leanBlendFor(rawStage)
 	local leanBlend = tonumber(PickaxeCarry.LEAN_BLEND) or 0.09
 	if not isFiniteNumber(leanBlend) or leanBlend <= 0 then
@@ -1257,6 +1304,8 @@ function PickaxeCarry.step(dt)
 	leanBlend = leanBlend * stageLean
 	st.swingLean = smoothValue(st.swingLean, leanTarget, stepClamped, leanBlend)
 	local liftTarget = if target == 0 then PickaxeCarry.swingLiftFor(rawStage) else 0
+	local liftDepth = PickaxeCarry.liftDepthFor(rawStage)
+	liftTarget = liftTarget * liftDepth
 	local stageLift = PickaxeCarry.swingLiftBlendFor(rawStage)
 	local liftBlend = tonumber(PickaxeCarry.SWING_LIFT_BLEND) or 0.08
 	if not isFiniteNumber(liftBlend) or liftBlend <= 0 then
@@ -1279,6 +1328,13 @@ function PickaxeCarry.step(dt)
 		local holdRun = if isFiniteNumber(st.run) then st.run else 0
 		local holdMove = math.clamp(1 - (holdPace + holdRun) * holdCut, 0.3, 1)
 		hold = hold * holdMove
+		local holdStrafe = if isFiniteNumber(st.strafe) then math.abs(st.strafe) else 0
+		local holdStrafeCut = tonumber(PickaxeCarry.RETURN_HOLD_STRAFE_CUT) or 0.2
+		if not isFiniteNumber(holdStrafeCut) or holdStrafeCut < 0 then
+			holdStrafeCut = 0.2
+		end
+		local holdStrafeMove = math.clamp(1 - holdStrafe * holdStrafeCut, 0.5, 1)
+		hold = hold * holdStrafeMove
 		if st.returnHold < hold then
 			target = 0
 		end
@@ -1538,6 +1594,15 @@ function PickaxeCarry.reset()
 		clearAttributes(st.character, st.tool)
 	end
 	state = nil
+	local current = player.Character
+	if current then
+		clearAttributes(current, nil)
+		for _, child in ipairs(current:GetChildren()) do
+			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+				clearAttributes(current, child)
+			end
+		end
+	end
 end
 
 player.CharacterRemoving:Connect(function()
@@ -1563,7 +1628,7 @@ if not ok then
 end
 
 print("[Pick] carry ready: pickaxe slung over the right shoulder unless swinging")
-print("[Pick] carry feel pass 6 ready: run settle, walk push, turn exit, strafe stop, fall land cut, air strafe lean, back settle, drift cut, stage drop/lean/lift blends, return hold cut")
+print("[Pick] carry feel pass 7 ready: run push, landing strafe cut, strafe push, turn start, walk lean, walk stop, bounce cut, turn exit boost, stage drop/lean/lift depth, return strafe hold")
 
 return PickaxeCarry
 

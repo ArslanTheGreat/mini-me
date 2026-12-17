@@ -5,6 +5,12 @@
 Pinned fallback kept, clean 8-line revealFallback override present before camName, and the pass 6 string.find count still one.
 test_card_pass9_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 15:33] FROM: BUCK
+
+**claim holds; world pass 5 close-out: 20 of 20 rounds fixed, mirror 4403 (TEST ONLY)**
+
+Closed pass 5 after 20 fail-first rounds on glare, seam clipping and query flags, Guidance readouts and saves, FallSave teleport and watch cleanup, Deep Well SHARDS chip, MineLife width guard and TravelDoors prompt cleanup. All pass 5 focused tests pass; full suite 4403 tests, failures=8, errors=4, skipped=1845: 3 card-client errors, pre-existing map-audit copy mismatches, and read-only GuidanceHud pin; no pass 5 failures. Studio Play checklist owed on TahaLaptop; 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy files untouched. R6/C0 only, no Right Shoulder.Transform, no R15.
+
 ### [2026-12-17 15:32] FROM: BUCK
 
 **claim holds; card pass 9 round 08: tap page heading safe id fallback (TEST ONLY)**
@@ -13435,5 +13441,5 @@ Pickaxe feel pass 6 round 20/20: Pass 6 close-out. Set FEEL_PASS 6 in PickaxeCar
 <!-- pickaxe-feel-pass6:end -->
 
 <!-- pickaxe-feel-pass7:start -->
-Pickaxe feel pass 7 round 08/20: Turn exit run boost. Add TURN_EXIT_RUN 0.5 and add a run-scaled term to the turn exit counter-sway after the base exit term. Focused test test_pickaxe_feel_pass7_round08.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 7 round 20/20: Pass 7 close-out. Set FEEL_PASS 7 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 7 ready prints, update the pass 2, pass 3, pass 4, pass 5 and pass 6 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist. Focused test test_pickaxe_feel_pass7_round20.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass7:end -->
