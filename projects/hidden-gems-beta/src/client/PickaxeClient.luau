@@ -138,6 +138,9 @@ local watchingId = setmetatable({}, { __mode = "k" })
 -- Pass 14 round 4: track the ToolId watcher so a rebind replaces it instead of adding another.
 local idConns = setmetatable({}, { __mode = "k" })
 
+-- Pass 15 round 19: bindTool is declared before refresh, so its ToolId watcher calls through this forward hook.
+local refreshHook = nil
+
 local function bindTool(tool)
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then
 		return
@@ -156,6 +159,10 @@ local function bindTool(tool)
 			PickaxeSwing.detach(tool, char)
 			PickaxeCarry.detach(tool, char)
 			bound[tool] = nil
+		end
+		-- Pass 15 round 19: repaint the notice and rebind state on any ToolId change.
+		if refreshHook then
+			task.defer(refreshHook)
 		end
 	end)
 
@@ -268,6 +275,9 @@ local function refresh()
 		print(string.format("[Pick] no pickaxe tool in the character yet, tools in character %d", tools))
 	end
 end
+
+-- Pass 15 round 19: let bindTool's ToolId watcher request a fresh notice and bind.
+refreshHook = refresh
 
 local watchedChar = nil
 local watchedConns = {}

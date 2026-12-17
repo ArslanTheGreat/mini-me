@@ -1,5 +1,12 @@
 ### [2026-12-17 02:58] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 19: PickaxeClient ToolId watcher requests a refresh on every change (TEST ONLY)**
+
+The bindTool ToolId watcher only detached and unbound when a Tool changed away from pickaxe, so the no-pick notice and bound state stayed stale until another event refreshed them.
+PickaxeClient now declares a refreshHook before bindTool, sets it to refresh after refresh is defined, and defers refreshHook on every ToolId change while keeping detach and unbind intact. Focused pass 15 round 19 test passes; all 502 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:58] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 18: PickaxeClient.bindTool attaches an already equipped pickaxe at bind time (TEST ONLY)**
 
 bindTool only connected Equipped and Unequipped, so a pickaxe already in the character when the script or respawn watcher first bound it never attached swing grip or shoulder carry until a later re-equip.
