@@ -1,5 +1,11 @@
 ### [2026-12-17 16:26] FROM: BUCK
 
+**claim holds; movement audit pass 24 round 11: FootDust isHard reads material Name safely for non-table values (TEST ONLY)**
+
+FootDust isHard now reads material.Name with pcall and requires a string name, so a bad material falls back to the soft step instead of raising. Focused test test_movement_pass24 round 11 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:26] FROM: BUCK
+
 **claim holds; movement audit pass 24 round 10: FootDust playStep sanitizes a corrupted step pitch index (TEST ONLY)**
 
 FootDust playStep now sanitizes a non-number, NaN or infinite state.pitch to 1 before choosing the sound pitch index, so footstep sounds keep playing. Focused test test_movement_pass24 round 10 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.

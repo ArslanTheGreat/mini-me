@@ -76,3 +76,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk and sprint over steps with a probe state.pitch of NaN or inf; step sounds still play and no error stops the FootDust loop.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 11 - FootDust isHard reads material Name safely for non-table values (fix)
+**Roasted:** isHard indexed material.Name directly. A string, number or plain table without Name raised or passed a nil index, so a bad material value could break the step handler instead of using the soft step.
+**Fixed:** isHard now reads material.Name inside pcall and returns false for nil, non-string names or errors. Stone and wood tables still return true; all other surfaces stay soft.
+**Verified:** TEST ONLY. Round 11 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk over stone, wood and grass; hard steps stay hard and soft steps stay soft. A probe non-table material falls back to soft instead of raising.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

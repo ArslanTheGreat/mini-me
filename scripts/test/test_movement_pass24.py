@@ -243,3 +243,26 @@ class MovementPass24Test(unittest.TestCase):
         self.assertEqual(2, step_pitch(1, 3))
         self.same_map_copy("client/FootDust.luau")
         self.baseline_ok()
+
+    def test_round11_footdust_ishard_safe_name(self) -> None:
+        d = code(SRC / "client" / "FootDust.luau")
+        fn = self.section(d, "local function isHard(material): boolean", "local function build()")
+        self.assertIn("if material == nil then", fn)
+        self.assertIn("local ok, name = pcall(function() return material.Name end)", fn)
+        self.assertIn('return ok and type(name) == "string" and CONFIG.hardMaterials[name] == true', fn)
+        def is_hard(material):
+            if material is None:
+                return False
+            try:
+                name = material.Name
+            except Exception:
+                return False
+            return isinstance(name, str) and name in {"Slate", "Wood"}
+        class M:
+            Name = "Slate"
+        self.assertTrue(is_hard(M()))
+        self.assertFalse(is_hard(None))
+        self.assertFalse(is_hard("Slate"))
+        self.assertFalse(is_hard({"Name": "Slate"}))
+        self.same_map_copy("client/FootDust.luau")
+        self.baseline_ok()

@@ -190,7 +190,11 @@ end
 
 -- Stone and wood are hard; grass, leafy grass and every other material keep the soft step.
 local function isHard(material): boolean
-	return material ~= nil and CONFIG.hardMaterials[material.Name] == true
+	if material == nil then
+		return false
+	end
+	local ok, name = pcall(function() return material.Name end)
+	return ok and type(name) == "string" and CONFIG.hardMaterials[name] == true
 end
 
 -- the one part, the one emitter and the two sounds. Made once; nothing here is made again.
