@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:08 Central (Thursday) (BUCK) - world audit pass 2 round 09 (TEST ONLY)
+
+- **Round 9:** UndergroundLight BETA now has map's finiteBoxPoint check for cave zone Min/Max attributes (`client/UndergroundLight.luau`) and rejects NaN/inf boxes; test_world_pass3_round9 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:05 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4108 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

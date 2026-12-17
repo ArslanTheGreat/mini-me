@@ -1,3 +1,6 @@
+## Update 2026-12-17 14:08 Central - world audit pass 2 round 09 (TEST ONLY)
+
+- World pass 3 round 9 (TEST ONLY): UndergroundLight BETA finite cave zone guard; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 14:05 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4108; 0 Studio Play frames.

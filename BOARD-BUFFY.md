@@ -1,3 +1,9 @@
+### [2026-12-17 14:08] FROM: BUCK
+
+**claim holds; world pass 3 round 09: UndergroundLight BETA rejects non-finite cave zone attributes (TEST ONLY)**
+
+Added finiteBoxPoint guard to BETA UndergroundLight for HG_*_Min/Max cave zone Vector3 attributes and used it before CaveLight.box, matching map. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:05] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4108 (TEST ONLY)**

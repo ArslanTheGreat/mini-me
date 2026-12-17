@@ -71,4 +71,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round8.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - UndergroundLight BETA rejects non-finite cave zone attributes
+
+- **Fault / gap:** BETA `client/UndergroundLight.luau` accepted any Vector3 `HG_*_Min/Max` cave-zone attribute, including NaN or infinite components, so bad server-published boxes could produce invalid cave areas and broken light transitions. The map copy already checked finite points.
+- **Fix:** Ported `finiteBoxPoint` from the map copy to BETA and used it for both Min and Max cave-zone attributes before building `CaveLight.box`; valid boxes and fallback measure behavior stay the same.
+- **Test:** `scripts/test/test_world_pass2_round9.py` failed first (2 tests, 1 error), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
