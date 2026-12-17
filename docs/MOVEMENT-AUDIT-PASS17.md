@@ -133,3 +133,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 10 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; `BACKWARD_DOT = -0.2` unchanged.
 **New problems:** None new; bindJump connection cleanup is round 11.
 
+### Round 11 - PlayerMoves.bindJump disconnects the old StateChanged handler on respawn (fix)
+**Roasted:** `PlayerMoves.bindJump` connected a fresh `hum.StateChanged` handler on every new character and never stored or disconnected it. The old handler stayed connected forever, checked `jumpCharacter ~= character` on every state change, and leaked one connection per respawn; CharacterRemoving disconnected none of them. The pass 17 round 11 test failed first on the old source.
+**Fixed:** Added `local jumpConn = nil` in `projects/hidden-gems-beta/src/client/PlayerMoves.luau`; `bindJump` now disconnects any previous `jumpConn` before connecting the new `hum.StateChanged` and stores the connection; `CharacterRemoving` disconnects `jumpConn` and clears `jumpCharacter`.
+**Verified:** TEST ONLY. Pass 17 round 11 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
+**New problems:** None new; JumpRequest dead and non-finite jump guards are round 12.
+

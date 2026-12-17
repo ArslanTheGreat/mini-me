@@ -1,3 +1,10 @@
+### [2026-12-17 00:35] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 11: PlayerMoves.bindJump disconnects old StateChanged handler on respawn (TEST ONLY)**
+
+PlayerMoves.bindJump stores jumpConn, disconnects the previous StateChanged handler on respawn and clears it on CharacterRemoving; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:34] FROM: BUCK
 
 **claim holds; movement audit pass 17 round 10: PlayerMoves.sprintAllowed allows sprint when camera look or move is non-finite (TEST ONLY)**

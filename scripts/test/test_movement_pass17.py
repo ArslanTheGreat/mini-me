@@ -285,6 +285,36 @@ class MovementPass17Test(unittest.TestCase):
         self.assertTrue(allowed(0, -1, 0, -1))
         self.assertIn("local BACKWARD_DOT = -0.2", self.moves_code)
 
+    # ------------------------------------------------------------------ round 11
+    def test_round11_player_moves_bindjump_disconnects_old_state_changed(self) -> None:
+        self.assertIn("local jumpConn = nil", self.moves_code)
+        bind = self.section(self.moves_text, "local function bindJump", "-- ITEM 8: shared input")
+        self.assertIn("if jumpConn and jumpConn.Disconnect then jumpConn:Disconnect() end; jumpConn = nil", bind)
+        self.assertIn("jumpConn = hum.StateChanged:Connect(function(_old, new)", bind)
+        removing = self.section(self.moves_text, "player.CharacterRemoving:Connect(function()", "if player.Character then")
+        self.assertIn("if jumpConn then jumpConn:Disconnect(); jumpConn = nil end; jumpCharacter = nil", removing)
+
+        class Sig:
+            def __init__(self):
+                self.live = []
+            def connect(self, fn):
+                self.live.append(fn)
+                return fn
+            def close(self, fn):
+                if fn in self.live:
+                    self.live.remove(fn)
+
+        sig = Sig(); conn = None
+        def bind():
+            nonlocal conn
+            if conn is not None:
+                sig.close(conn); conn = None
+            conn = sig.connect(lambda *a: None)
+        bind(); bind()
+        self.assertEqual(1, len(sig.live))
+        sig.close(conn); conn = None
+        self.assertEqual(0, len(sig.live))
+
 
 if __name__ == "__main__":
     unittest.main()

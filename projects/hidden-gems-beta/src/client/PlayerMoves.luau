@@ -101,6 +101,7 @@ local DOUBLE_JUMP = {
 local jumpsUsed = 0
 local lastAirJumpAt = -math.huge
 local jumpCharacter = nil
+local jumpConn = nil
 -- Gale - Long Wind gives one extra air jump inside its 6.0 s window; walk 18 and sprint 26 stay unchanged.
 local galeJumpUsed = false
 local lastGaleUntil = 0
@@ -129,6 +130,7 @@ local function bindJump(character)
 	if not hum then
 		return
 	end
+	if jumpConn and jumpConn.Disconnect then jumpConn:Disconnect() end; jumpConn = nil
 	jumpCharacter = character
 	jumpsUsed = 0
 	lastAirJumpAt = -math.huge
@@ -137,7 +139,7 @@ local function bindJump(character)
 	player:SetAttribute("HG_GaleJumpUsed", false)
 	character:SetAttribute("HG_DoubleJumpAt", 0)
 	setJumps(character)
-	hum.StateChanged:Connect(function(_old, new)
+	jumpConn = hum.StateChanged:Connect(function(_old, new)
 		if jumpCharacter ~= character then
 			return
 		end
@@ -865,6 +867,7 @@ player.CharacterRemoving:Connect(function()
 	burstLeft = 0
 	lastSprint = false
 	lastBurst = 0
+	if jumpConn then jumpConn:Disconnect(); jumpConn = nil end; jumpCharacter = nil
 	player:SetAttribute("HG_Sprint", false)
 	player:SetAttribute("HG_SprintBurst", 0)
 end)
