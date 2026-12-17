@@ -10,3 +10,10 @@
 - Fix: Add RUN_PUSH 0.022 and RUN_PUSH_BLEND 0.09, set st.runPush on the run target crossing into sprint, dip lift by it, expose runPush in the pose and HG_PickCarryRunPush, and reset the fields in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round01.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 02: Landing strafe cut
+
+- Fault: Landing while strafing kept the full moving landing dip, so side landings read as heavy as forward ones.
+- Fix: Add LAND_STRAFE_CUT 0.25 and multiply landMove by clamp(1 - strafe * landStrafeCut, 0.5, 1) after the forward move cut, keeping the pass 6 round 5 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round02.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

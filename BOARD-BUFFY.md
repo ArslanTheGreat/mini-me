@@ -13130,5 +13130,5 @@ Pickaxe feel pass 6 round 20/20: Pass 6 close-out. Set FEEL_PASS 6 in PickaxeCar
 <!-- pickaxe-feel-pass6:end -->
 
 <!-- pickaxe-feel-pass7:start -->
-Pickaxe feel pass 7 round 01/20: Run start push. Add RUN_PUSH 0.022 and RUN_PUSH_BLEND 0.09, set st.runPush on the run target crossing into sprint, dip lift by it, expose runPush in the pose and HG_PickCarryRunPush, and reset the fields in attach. Focused test test_pickaxe_feel_pass7_round01.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 7 round 02/20: Landing strafe cut. Add LAND_STRAFE_CUT 0.25 and multiply landMove by clamp(1 - strafe * landStrafeCut, 0.5, 1) after the forward move cut, keeping the pass 6 round 5 pin. Focused test test_pickaxe_feel_pass7_round02.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass7:end -->
