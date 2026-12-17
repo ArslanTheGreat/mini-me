@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 3 round 20** - Make ToolUse.start idempotent. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round20.py`. Proof: `captures/pickaxe-audit-pass3/round-20/`.
+
 - **Pass 3 round 19** - Parent server hit and break sounds to a seam BasePart. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round19.py`. Proof: `captures/pickaxe-audit-pass3/round-19/`.
 
 - **Pass 3 round 18** - Read the server hit flash colour from PickaxeLadder glow. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round18.py`. Proof: `captures/pickaxe-audit-pass3/round-18/`.

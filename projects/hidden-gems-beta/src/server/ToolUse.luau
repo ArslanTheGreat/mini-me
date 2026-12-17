@@ -142,7 +142,14 @@ local function onUse(player, id)
 	end
 end
 
+local started = false
+
 function ToolUse.start()
+	-- Pass 3 round 20: a second start must not connect OnServerEvent and PlayerRemoving twice.
+	if started then
+		return "ToolUse already started"
+	end
+	started = true
 	local folder = ReplicatedStorage:FindFirstChild(REMOTE_FOLDER)
 	if not folder then
 		folder = Instance.new("Folder")
