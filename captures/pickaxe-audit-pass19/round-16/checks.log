@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 16
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round16.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round16  # before fix
+F
+======================================================================
+FAIL: test_float_number_sanitizes_config (scripts.test.test_pickaxe_pass19_round16.PickaxePass19Round16Test.test_float_number_sanitizes_config)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round16.py", line 29, in test_float_number_sanitizes_config
+    self.assertIn(line, fn)
+AssertionError: 'local numberSeconds = tonumber(CONFIG.numberSeconds) or 0.7' not found in 'local function floatNumber(at: Vector3, points: number, critical: boolean)\n\tif not Juice.on("numbers") then\n\t\treturn\n\tend\n\tlocal made = ensurePool()\n\tmade.nextNumber = made.nextNumber % #made.numbers + 1\n\tlocal slot = made.numbers[made.nextNumber]\n\tlocal host, label = slot.part, slot.label\n\tslot.token += 1\n\tlocal token = slot.token\n\tif slot.tween then\n\t\tslot.tween:Cancel()\n\t\tslot.tween = nil\n\tend\n\tif slot.labelTween then\n\t\tslot.labelTween:Cancel()\n\t\tslot.labelTween = nil\n\tend\n\thost.CFrame = CFrame.new(at)\n\tslot.billboard.Enabled = true\n\tlabel.TextSize = if critical then CONFIG.criticalSize else CONFIG.numberSize\n\tlabel.TextColor3 = if critical then CONFIG.criticalColour else Color3.fromRGB(246, 240, 230)\n\tlabel.TextStrokeTransparency = 0.35\n\tlabel.TextTransparency = 0\n\tlabel.Text = if critical then "CRITICAL " .. tostring(points) else tostring(points)\n\tslot.tween = TweenService:Create(host, TweenInfo.new(CONFIG.numberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {\n\t\tCFrame = host.CFrame * CFrame.new(0, CONFIG.numberRise, 0),\n\t})\n\tslot.tween:Play()\n\tslot.labelTween = TweenService:Create(label, TweenInfo.new(CONFIG.numberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {\n\t\tTextTransparency = 1,\n\t\tTextStrokeTransparency = 1,\n\t})\n\tslot.labelTween:Play()\n\ttask.delay(CONFIG.numberSeconds + 0.1, function()\n\t\t\n\t\tif slot.token == token and host and host.Parent then\n\t\t\thost.CFrame = PARK\n\t\t\tif slot.billboard and slot.billboard.Parent then\n\t\t\t\tslot.billboard.Enabled = false\n\t\t\tend\n\t\tend\n\tend)\nend\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round16  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 rounds 1 to 20 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.................................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 743 tests in 0.331s
+
+OK (skipped=223)
+
+COMMIT: 1eb8093d (round 16 fix, test, ledger and heading commit on main)

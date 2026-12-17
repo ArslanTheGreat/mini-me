@@ -26,7 +26,7 @@ class Round17SlashSanitize(unittest.TestCase):
         self.assertIn("arc.Color = safeColour", sl)
         self.assertIn("TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)", sl)
         self.assertIn("task.delay(seconds + 0.05, function()", sl)
-        self.assertLess(sl.index("local seconds ="), sl.index("local span = math.rad(CONFIG.slashSpanDeg)"))
+        self.assertLess(sl.index("local seconds ="), sl.index("local span = math.rad(slashSpanDeg)"))
 
 
 if __name__ == "__main__":

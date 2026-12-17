@@ -1,0 +1,33 @@
+{
+  "pass": 19,
+  "round": 13,
+  "title": "PickaxeJuiceClient.slash sanitizes slash shape config",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "slash built its arc from raw CONFIG slash span, radius, length, thickness and depth, so a non-finite or non-number value errored the CFrame math or produced an invalid arc Size.",
+  "fix": "slash now reads all five shape values through a finite number guard with clamped positive fallbacks before computing the span, radius, length, thickness, Size and CFrame.",
+  "test_file": "scripts/test/test_pickaxe_pass19_round13.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass19_round13",
+  "pickaxe_tests": 743,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 743 pickaxe/carry tests pass after the pass 19 rounds 1 to 20 fixes",
+  "changed_files": [
+    "captures/pickaxe-audit-pass19/round-13/checks.log",
+    "captures/pickaxe-audit-pass19/round-13/evidence.json",
+    "captures/pickaxe-audit-pass19/round-13/report.md"
+  ]
+}

@@ -79,7 +79,7 @@ class StrikeWindowTest(unittest.TestCase):
         self.assertIn("PickaxeClip.CONTACT_FRAME = 7", self.clip)
         self.assertIn("PickaxeClip.FOLLOW_FRAME = 12", self.clip)
         self.assertIn("local endFrame = PickaxeClip.FOLLOW_FRAME", self.juice)
-        self.assertIn("local fps = PickaxeClip.FPS or 30", self.juice)
+        self.assertIn("local fps = tonumber(PickaxeClip.FPS) or 30", self.juice)
         # no hard-coded frame window and no hard-coded second in the window
         self.assertNotIn("trailToFrame", self.juice)
         self.assertNotIn("0.4000", self.juice.split("CONFIG")[-1])
@@ -119,7 +119,7 @@ class HitFeedbackTest(unittest.TestCase):
         self.assertIn('soundId = "rbxassetid://6895079853"', self.juice)
         self.assertIn("6895079853", self.mining)
         self.assertIn("sound.PlaybackSpeed = Juice.pitch()", self.client)
-        self.assertIn("math.random() * (c.soundPitchHigh - c.soundPitchLow)", self.juice)
+        self.assertIn("math.random() * (high - low)", self.juice)
 
     def test_the_heavy_slam_shakes_more_than_the_light_sweep(self) -> None:
         light = re.search(r"shakeLight = \{ amplitude = ([\d.]+), seconds = ([\d.]+) \}", self.juice)

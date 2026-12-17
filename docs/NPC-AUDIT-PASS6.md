@@ -1,6 +1,6 @@
 # NPC audit - pass 6 on the v794 baseline (2026-12-17, BUCK)
 
-**Status: IN PROGRESS - TEST ONLY, 0 Studio Play frames.** No save, no publish.
+**Status: CLOSED ON THE REPO SIDE - TEST ONLY, 0 Studio Play frames.** No save, no publish.
 `SAVE-LOCK.md` read only, never edited. Pass 6 keeps R6 only, joint C0 only, never
 `Right Shoulder.Transform`, no R15, no Boofy read-only file edit and no other lane edit.
 Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
@@ -127,4 +127,24 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round20.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-<!-- NEXT-ROUND -->
+## Close-out
+
+- **20 fresh rounds:** `scripts/test/test_npc_pass6_round01.py` .. `test_npc_pass6_round20.py` each failed first on the old source, then passed after its fix; combined pass 6 run `Ran 20 tests OK`. Pass 1 + pass 2 + pass 3 + pass 4 + pass 5 + pass 6 NPC regression `Ran 120 tests OK`.
+- **What pass 6 changed:** lowercased trimmed area tags so `"  Forge  "` resolves to forge; area skin palette `AREA_SKIN` with explicit skin winning and town keeping 232,196,168; area face accent `AREA_ACCENT` when accent and hair are both absent with explicit colours winning; role-scaled idle breathing (`breathScale`: sitter 0.65, walker 1.15, forge/sweep 1.1, default 1); paused walkers clear stride so leg swing, shoulder roll and neck bob stop; small root `RootJoint` C0 Z roll on walks (never `Transform`); walk shoulder roll scales with speed via a 0.7-1.2 clamp; area-scaled idle sway (`swayScale`: plaza 1.25, street 1.2, shop/well/deepwell 0.8, forge 0.6, town 1.0); case-insensitive doorway cache matching any `door` name; walker stuck timer adds real heartbeat `dt`; fallback ring adds eight 12.5-stud axis and diagonal spots after the 10-stud ring; `NpcTalk.clipLine` strips trailing comma/semicolon/colon and avoids doubled sentence punctuation; NpcTalk fallback speaker labels are title-cased (`Person_well_keeper` -> `Well Keeper`); `TalkBox.hide` clears speaker and line text as well as attributes; `TalkBox.say` scans all input lines for up to three unique lines; `Guidance.setPrompts` prunes destroyed prompts backward; `People.build` rejects invalid skin/shirt/trousers colours via `validColour` and falls back to area palette or old default; invalid accent/hair colours fall back to `AREA_ACCENT` with the pinned `faceOn` call kept; `Guidance.attach` guards both insert sites against duplicate prompt entries; `People.build` trims ids, refuses whitespace-only ids and stores the trimmed id.
+- **Scope / safety:** R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, no `LoadAnimation`; `SAVE-LOCK.md` never edited; Boofy's 13 read-only files and other lanes untouched. People, TownFolk, NpcTalk and TalkBox BETA/map copies are byte-identical; Guidance edits were applied to both copies while keeping their existing map-specific differences. No save and no publish.
+- **Proof rows:** 20 `npc pass 6 v794` rows in `docs/PROOF-LEDGER.md`, all `TEST ONLY`, each updated from pending to its fix commit. Fix hashes: 01 `81bd3087`, 02 `a8d3b6f2`, 03 `396b425b`, 04 `39cd11a4`, 05 `d6e3eb4e`, 06 `01f50352`, 07 `910ae09c`, 08 `d9c18e8d`, 09 `a8e1d070`, 10 `6d9de5ad`, 11 `585e76ed`, 12 `c14aa9b8`, 13 `2b0e1e6c`, 14 `ab2c68b0`, 15 `0dc92e41`, 16 `05bf5660`, 17 `333e05f7`, 18 `33f3377b`, 19 `6bd57c97`, 20 `a3be7305`.
+- **Merges:** merged current `origin/main` before each push without force or reset; per-round merges kept other lanes' board and ledger rows.
+- **Checks run:** pass 6 focused tests 20 OK, pass 1-6 NPC regression 120 OK, proof ledger clean, shared map copies byte-identical, maintain mirror synced. Final merged-tree full suite before the closeout sync: `Ran 4546 tests in 93.084s`, `FAILED (failures=22, skipped=1783)` (2 stale count-mirror failures fixed by the closeout sync, 20 out-of-lane movement pass 24 failures left untouched; 0 NPC failures).
+- **Out-of-lane suite failures left untouched:** movement pass 24 rounds 1-20 (`test_movement_pass24`); no NPC tests failed.
+
+## Studio Play checklist owed on TahaLaptop
+
+- [ ] Open a real Studio Play session on TahaLaptop, record frames and check Output shows zero errors. This lane did not drive Studio (0 Play frames).
+- [ ] Check area tags and outfits: `"  Forge  "` area becomes `forge`; forge/shop/well/plaza/street skin palette colours show; explicit skin, shirt and trousers still win; town keeps default skin 232,196,168 and old outfit colours.
+- [ ] Check area faces and colours: forge area accent mouth/brows show when accent and hair are absent; explicit accent and hair still win; invalid skin, shirt, trousers, accent or hair values do not break the build and fall back to palette/default.
+- [ ] Check invalid ids and whitespace: a whitespace-only id refuses to build; `"  mica  "` builds `Person_mica` with id, name and display name `mica`.
+- [ ] Check idle life: sitter breathes less than walker, walker breathes more than sitter; forge sway is smaller than plaza sway; idle sway still holds near a same-level player; head scan range and double blink still look right.
+- [ ] Check walk life with C0 only: paused/slow walker stops leg swing, shoulder roll and neck bob; moving walker has a small RootJoint C0 roll at the passing pose and returns to zero; faster walker rolls shoulders more than slower walker; no joint `Transform` is written and no R15 is used.
+- [ ] Check doorway clearance and trail spacing: door parts named `Door`, `DOOR`, `door` and `Doorway` all stay clear; 12.5-stud fallback spots appear only after the 10-stud ring; stalled walkers nudge after the dt-based stuck window; folk do not bunch or block doorways.
+- [ ] Check talk, name and prompt cleanup: clipped long server lines lose trailing comma/semicolon/colon and never double a stop; fallback speaker `Person_well_keeper` shows `Well Keeper`; TalkBox hide clears speaker and line text; input `Hello., Hello., Hello., Second.` shows `Hello. | Second.`; Guidance prunes destroyed prompts and does not duplicate prompt entries; quest prompt wiring stays single.
+
