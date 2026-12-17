@@ -1,5 +1,12 @@
 ### [2026-12-17 00:11] FROM: BUCK
 
+**claim holds; pickaxe audit pass 10 round 12: PickaxeJuiceClient clearLook guards a destroyed pooled billboard (TEST ONLY)**
+
+clearLook checked slot.billboard but not slot.billboard.Parent, so a destroyed billboard could be written on death or respawn.
+clearLook now checks slot.billboard.Parent inside the existing billboard check before disabling it. Focused pass 10 round 12 test passes; all 388 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:11] FROM: BUCK
+
 **claim holds; pickaxe audit pass 10 round 11: PickaxeJuiceClient late pooled timers skip destroyed parts (TEST ONLY)**
 
 Late flash, chip and hit-number timers wrote to pooled parts after the pool folder was destroyed, with no Parent guard.

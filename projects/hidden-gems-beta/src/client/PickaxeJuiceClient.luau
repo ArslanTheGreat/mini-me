@@ -236,7 +236,10 @@ local function clearLook()
 				slot.part.CFrame = PARK
 			end
 			if slot.billboard then
-				slot.billboard.Enabled = false
+				-- Pass 10 round 12: a destroyed pooled billboard must not be written on death or respawn.
+				if slot.billboard.Parent then
+					slot.billboard.Enabled = false
+				end
 			end
 		end
 	end

@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 10 ROUND 12
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass10_round12.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round12  # before fix
+F
+======================================================================
+FAIL: test_clear_look_guards_billboard_parent (scripts.test.test_pickaxe_pass10_round12.PickaxePass10Round12Test.test_clear_look_guards_billboard_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass10_round12.py", line 18, in test_clear_look_guards_billboard_parent
+    self.assertIn("if slot.billboard.Parent then", clear)
+AssertionError: 'if slot.billboard.Parent then' not found in 'local function clearLook()\n\t\n\tclearBanner()\n\tstopHitSounds()\n\tlocal p = hitPool\n\tif p then\n\t\tif p.flash then\n\t\t\tif p.flash.tween then\n\t\t\t\tp.flash.tween:Cancel()\n\t\t\t\tp.flash.tween = nil\n\t\t\tend\n\t\t\tp.flash.token += 1\n\t\t\t\n\t\t\tif p.flash.part and p.flash.part.Parent then\n\t\t\t\tp.flash.part.Transparency = 1\n\t\t\t\tp.flash.part.CFrame = PARK\n\t\t\tend\n\t\tend\n\t\tfor _, slot in ipairs(p.chips) do\n\t\t\tif slot.tween then\n\t\t\t\tslot.tween:Cancel()\n\t\t\t\tslot.tween = nil\n\t\t\tend\n\t\t\tslot.token += 1\n\t\t\t\n\t\t\tif slot.part and slot.part.Parent then\n\t\t\t\tslot.part.Transparency = 1\n\t\t\t\tslot.part.CFrame = PARK\n\t\t\tend\n\t\tend\n\t\tfor _, slot in ipairs(p.numbers) do\n\t\t\tif slot.tween then\n\t\t\t\tslot.tween:Cancel()\n\t\t\t\tslot.tween = nil\n\t\t\tend\n\t\t\tif slot.labelTween then\n\t\t\t\tslot.labelTween:Cancel()\n\t\t\t\tslot.labelTween = nil\n\t\t\tend\n\t\t\tslot.token += 1\n\t\t\t\n\t\t\tif slot.part and slot.part.Parent then\n\t\t\t\tslot.part.CFrame = PARK\n\t\t\tend\n\t\t\tif slot.billboard then\n\t\t\t\tslot.billboard.Enabled = false\n\t\t\tend\n\t\tend\n\tend\nend\n\n\n\n\nlocal function pickNow(): number\n\tlocal character = player.Character\n\tif character then\n\t\tfor _, child in ipairs(character:GetChildren()) do\n\t\t\tif child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then\n\t\t\t\tlocal key = child:GetAttribute("Tier")\n\t\t\t\tif type(key) == "string" then\n\t\t\t\t\tfor index, rowKey in ipairs(Juice.ORDER) do\n\t\t\t\t\t\tif rowKey == key then\n\t\t\t\t\t\t\treturn index\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\t\tbreak\n\t\t\tend\n\t\tend\n\tend\n\treturn player:GetAttribute("BETA_Pick")\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round12  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after fix
+----------------------------------------------------------------------
+Ran 388 tests in 0.395s
+
+OK
