@@ -1,0 +1,40 @@
+# WORLD-AUDIT-PASS5 - world / walk-around lane, Pass 5
+
+Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, after pass 4 close-out `fe128117`). All passes stay TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Baseline:** v794 (`99b0e966`), R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15.
+- **Method:** 20 fresh rounds. Each round writes a failing test first, makes a real fix, runs the
+  focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a
+  `FROM: BUCK` `claim holds;` heading in Central time, and pushes to `main`.
+
+## Round 1 - RusticLook post lantern down to 1.15
+
+- **Fault / gap:** BETA and map RusticLook kept the big lantern post at Brightness 1.25, above the 1.15 glare band lowered in pass 4 for braziers and hanging lanterns.
+- **Fix:** Lowered the big post lantern to 1.15 in both RusticLook copies while keeping the range and flicker rule.
+- **Test:** `scripts/test/test_world_pass5_round1.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - ToolInput lantern light down to 1.15
+
+- **Fault / gap:** The held lantern PointLight in BETA and map ToolInput ran Brightness 1.4, above the 1.15 light band.
+- **Fix:** Lowered the held lantern light and its equality guard from 1.4 to 1.15 in both ToolInput copies.
+- **Test:** `scripts/test/test_world_pass5_round2.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - BETA mouth lamp muted Glass
+
+- **Fault / gap:** BETA VillageCavern still built the mouth lamp as Neon 255,200,140 with light 255,198,140; the map copy had already muted it to Glass 185,146,96.
+- **Fix:** Matched BETA mouth lamp to the map: Glass part and PointLight colour 185,146,96, keeping Brightness 1.1.
+- **Test:** `scripts/test/test_world_pass5_round3.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - BETA shaft lanterns muted Glass 0.9
+
+- **Fault / gap:** BETA VillageCavern shaft lanterns were Neon 255,204,132 with glow 1.15 and colour 255,198,132; the map copy had Glass 185,148,92 and glow 0.9.
+- **Fix:** Matched BETA shaft lanterns to the map: Glass part colour 185,148,92, glow 0.9 and glow colour 185,148,96.
+- **Test:** `scripts/test/test_world_pass5_round4.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->

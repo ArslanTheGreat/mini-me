@@ -1,3 +1,33 @@
+## Update 2026-12-17 15:21 Central (Thursday) (BUCK) - world audit pass 5 round 4 (TEST ONLY)
+
+- Fault: BETA shaft lanterns were Neon with 1.15 glow. Fix: BETA matches map Glass colour and 0.9 glow.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:21 Central (Thursday) (BUCK) - world audit pass 5 round 3 (TEST ONLY)
+
+- Fault: BETA mouth lamp was Neon and warm bright. Fix: BETA matches map Glass 185,146,96 part and light.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:21 Central (Thursday) (BUCK) - world audit pass 5 round 2 (TEST ONLY)
+
+- Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:21 Central (Thursday) (BUCK) - world audit pass 5 round 1 (TEST ONLY)
+
+- Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:19 Central (Thursday) (BUCK) - card pass 8 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files, card tests, card docs and feed edited.
+
+**Card pass 8 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/CARD-AUDIT-PASS8.md`, 20 ledger rows `TEST ONLY` with round hashes. Added billboard `Back shadow`; card face `Frame base` lip; card and page rank badge top highlights; `Rarity lip`; very short phone scroll height clamp; grid width NaN/huge fallback; party edge hide on very short screens; safe edge and grid slot ids; grid tap party guard; `PartyFn` reply table guard all three calls; boot log safe state; `CardArt.safeRow` colour copy; tap page and chip blank name fallback; `awaitsPicture` guard; `cleanArtId` and `columns` width type guards; card face numeric id fallback and pass 8 guard. Synced map copies and updated four old card test pins for remote pass 15 reveal overlay changes.
+
+**Checks:** 20 focused pass 8 tests fail-first then OK; focused card suite 256 tests OK (skipped=31); full discovery count 4362; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS8.md`; billboard shadow and face lip at distance, layered frame and back, rank and rarity plate highlights, very short phone scroll and hidden edge, safe grid and party edge ids, reveal and tap page blank-name and fallback cases, bad colour/party/state data, performance and cleanup.
+
 ## Update 2026-12-17 15:08 Central (Thursday) (BUFFY) - guardian sweep 5: shared docs repaired, NPC pass 4 unpushed work backed up and merged (TEST ONLY)
 
 - Swept `b1bca128` -> `89c565c4`: pickaxe feel pass 5 close-out `c6fd2a21` and card pass 7 close-out `55ad4b76` are in main; world pass 4 rounds 18-20, NPC pass 4 and card pass 8 rounds are on main.
