@@ -1,5 +1,12 @@
 ### [2026-12-17 14:41] FROM: BUCK
 
+**claim holds; card pass 6 round 14: card frame top bevel line (TEST ONLY)**
+
+Fault/gap: the 2 px stone frame had inner hairlines on the foot and right side but no top bevel line, so the top frame edge read flat. Fix: static Frame top at x 2 y 2, 92 x 1, FRAME_RIM at 0.7 transparency z2 after Frame side; one frame shape and neutral stone colour kept. No Boofy read-only file touched.
+test_card_pass6_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
 **claim holds; card pass 6 round 13: blank heritage skipped on tap page (TEST ONLY)**
 
 Fault/gap: a heritage value of spaces only passed the non-empty check and drew an empty Heritage rule and label. Fix: after cleaning, if heritageText has no non-space character return page before the rule; pinned heritage guard, clean and trim label kept. No Boofy read-only file touched.

@@ -95,4 +95,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round13.py` failed first, then passed; test_card_pass5_round09, test_card_pass1_round12 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - card frame top bevel line
+
+- **Fault / gap:** the stone frame had inner lines on the foot and right side but no top bevel line, so the top edge read flat.
+- **Fix:** added a static `Frame top` line at x 2, y 2, 92 x 1, `FRAME_RIM` at 0.7 transparency, z2, after `Frame side`.
+- **Test:** `scripts/test/test_card_pass6_round14.py` failed first, then passed; test_card_pass6_round02, test_card_pass1_round04 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
