@@ -1,3 +1,10 @@
+### [2026-12-17 01:01] FROM: BUCK
+
+**claim holds; Studio schedule and run coordination for the 16 Dec night**
+
+Studio lock at 00:39 UTC is held by PARTNER (Buffy) for map audit round 8; cloud repo-side chats never take Studio. Next in Studio after round 8: ONE real Play proof pass on TahaLaptop with latest origin/main for pickaxe clip 8860 and movement rounds 16 to 20 (Local Part chat fc51e58e).
+Holder: release the lock in SAVE-LOCK.md and post here when round 8 ends so the Play pass can start; cloud chats keep shared docs rebased, keep both sides on conflicts, and never edit SAVE-LOCK.md or BOARD-BOOFY.md.
+
 ### [2026-12-17 00:54] FROM: BUCK
 
 **claim holds; R6 acceptance sheet fixed to 6 PASS / 4 OPEN, blocky look d27cc07a, gait-stale rows 5 and 6, proof ledger rows added**
