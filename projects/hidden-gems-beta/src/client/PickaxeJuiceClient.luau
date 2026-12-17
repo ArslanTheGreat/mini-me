@@ -697,6 +697,8 @@ end
 -- Pass 3 round 2: the server sends a second Impact event (breaking = true) for the same break hit.
 -- Keep one set of flash, chips, sound and number for that hit; the break event only upgrades the shake.
 local lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = nil, nil, nil, nil
+-- Pass 9 round 14: remember whether the last impact was the break echo, even after a lag longer than 0.05 s.
+local lastImpactBreaking = nil
 
 local function onImpact(at, _tier, hitColour, breaking)
 	if not CONFIG.enabled then
@@ -719,9 +721,16 @@ local function onImpact(at, _tier, hitColour, breaking)
 		return
 	end
 	local now = os.clock()
+	-- Pass 9 round 14: a late break echo for the last normal hit is the same hit, not a second burst of juice.
+	local breakEcho = breaking == true and lastImpactBreaking == false
+		and lastImpactAt == at and lastImpactTier == _tier and lastImpactColour == hitColour
 	local duplicate = lastImpactAt == at and lastImpactTier == _tier and lastImpactColour == hitColour
 		and lastImpactClock ~= nil and (now - lastImpactClock) < 0.05
 	lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = at, _tier, hitColour, now
+	lastImpactBreaking = breaking == true
+	if breakEcho then
+		duplicate = true
+	end
 	if duplicate then
 		if breaking == true then
 			shake(true)

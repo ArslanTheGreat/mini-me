@@ -1287,6 +1287,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 9 round 14: A break echo after more than 0.05 s of lag does not replay hit juice — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-14/`; test `scripts/test/test_pickaxe_pass9_round14.py`.
 - Pass 9 round 13: clearLook guards destroyed pooled hit parts and number labels — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-13/`; test `scripts/test/test_pickaxe_pass9_round13.py`.
 - Pass 9 round 12: PickaxeJuiceClient.onImpact ignores a NaN health body — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-12/`; test `scripts/test/test_pickaxe_pass9_round12.py`.
 - Pass 9 round 11: PickaxeClient.tierNow floors and clamps to the ladder tier — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-11/`; test `scripts/test/test_pickaxe_pass9_round11.py`.
