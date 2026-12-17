@@ -94,6 +94,15 @@ local function seamsNear(position: Vector3, radius: number): { Model }
 	return list
 end
 
+local function forceSeamMineStr(seam, needed)
+	-- Pass 8 round 18: forcing MineStr near the break must also update the visible stage.
+	seam:SetAttribute("MineStr", needed)
+	local stage = math.clamp(needed, 0, 3)
+	seam:SetAttribute("Stage", stage)
+	seam:SetAttribute("DamageStage", stage)
+	seam:SetAttribute("StageName", if stage >= 3 then "BROKEN" elseif stage == 2 then "CHIPPED" elseif stage == 1 then "CRACKED" else "INTACT")
+end
+
 local ROOT_KINDS = { beetle = true, moth = true, crab = true, bat = true }
 
 local function mineLife()
@@ -260,7 +269,7 @@ function GirlUltimate.apply(player: Player, family: string, origin: Vector3): (s
 		for index = 1, math.min(row.seams, #seams) do
 			local seam = seams[index]
 			local needed = seam:GetAttribute("Hits") or 3
-			seam:SetAttribute("MineStr", needed)
+			forceSeamMineStr(seam, needed)
 			seam:SetAttribute("HG_Ultimatum", os.clock())
 			touched += 1
 		end
@@ -282,7 +291,7 @@ function GirlUltimate.apply(player: Player, family: string, origin: Vector3): (s
 		end
 		local seam = seams[1]
 		local needed = seam:GetAttribute("Hits") or 3
-		seam:SetAttribute("MineStr", needed)
+		forceSeamMineStr(seam, needed)
 		seam:SetAttribute("HG_Ultimatum", os.clock())
 	end
 	workspace:SetAttribute("HG_UltLast", string.format("%s: %s, %d seam(s)", family, row.name, touched))
