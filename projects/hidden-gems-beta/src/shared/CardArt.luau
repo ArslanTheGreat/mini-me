@@ -638,6 +638,11 @@ function CardArt.draw(parent, g, opts)
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
 		UDim2.fromOffset(CardArt.RARITY_BAR.w, CardArt.RARITY_BAR.h), RARITY_BAR_INK)
 	rarityStrip.ZIndex = 1
+	local rarityGrad = Instance.new("UIGradient")
+	rarityGrad.Name = "Rarity bevel"
+	rarityGrad.Color = ColorSequence.new(Color3.fromRGB(32, 28, 25), Color3.fromRGB(20, 18, 16))
+	rarityGrad.Rotation = 0
+	rarityGrad.Parent = rarityStrip
 	local rarityEdge = frame(root, "Rarity edge", UDim2.fromOffset(CardArt.RARITY_EDGE.x, CardArt.RARITY_EDGE.y),
 		UDim2.fromOffset(CardArt.RARITY_EDGE.w, CardArt.RARITY_EDGE.h), FRAME_INK)
 	rarityEdge.ZIndex = 2

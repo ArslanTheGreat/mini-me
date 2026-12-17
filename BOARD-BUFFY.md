@@ -1,3 +1,10 @@
+### [2026-12-17 13:13] FROM: BUCK
+
+**claim holds; card pass 2 round 15: rarity strip static stone gradient (TEST ONLY)**
+
+Rarity bevel UIGradient, neutral #201C19 to #141210, rotation 0, parent rarityStrip; no tween.
+test_card_pass2_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:12] FROM: BUCK
 
 **claim holds; card pass 2 round 14: token medallion plate (TEST ONLY)**

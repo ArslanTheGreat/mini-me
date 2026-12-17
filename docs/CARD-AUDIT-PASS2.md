@@ -112,4 +112,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round14.py` failed first, then passed; all 20 pass 1 round tests and card plate / pictures / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - rarity strip static stone gradient
+
+- **Fault / gap:** the rarity strip was a flat dark bar while the title bar got a stone bevel in round 9.
+- **Fix:** added a static `UIGradient` named `Rarity bevel` on `rarityStrip`, colour `ColorSequence` from neutral `#201C19` to `#141210`, rotation 0, before the bottom edge. It is a quiet horizontal stone bevel, no tween.
+- **Test:** `scripts/test/test_card_pass2_round15.py` failed first, then passed; pass 1 round 6 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
