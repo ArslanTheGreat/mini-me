@@ -1,5 +1,11 @@
 ### [2026-12-17 23:57] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 22 round 4: PickaxeSwing.playR6 falls back from a non-string kind (TEST ONLY)**
+
+PickaxeSwing.playR6 falls back to swing for a non-string or empty kind; BETA and map copies synced; TEST ONLY.
+
+### [2026-12-17 23:57] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 22 round 3: PickaxeSwing.measure ignores a non-finite Handle Size (TEST ONLY)**
 
 PickaxeSwing.measure skips proof attributes on a NaN or infinite Handle Size; BETA and map copies synced; TEST ONLY.

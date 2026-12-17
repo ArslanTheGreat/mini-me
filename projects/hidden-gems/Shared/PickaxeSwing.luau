@@ -321,10 +321,12 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	if type(requestedStage) == "number" and math.abs(requestedStage) == math.huge then
 		stage = 1
 	end
+	-- Pass 22 round 4: a non-string kind must not reach the %s log format.
+	local swingKind = if type(kind) == "string" and kind ~= "" then kind else "swing"
 	local strike = PickaxeClip.strike(stage)
 	local startedWall = workspace:GetServerTimeNow()
 	local state = {
-		kind = kind or "swing",
+		kind = swingKind,
 		elapsed = 0,
 		fired = false,
 		onImpact = onImpact,
