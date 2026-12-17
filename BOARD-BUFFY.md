@@ -1,5 +1,12 @@
 ### [2026-12-17 17:12] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 15: TalkBox short lines clean trailing punctuation (TEST ONLY)**
+
+TalkBox short() only cleaned trailing comma, semicolon and colon when a long line was clipped, so a short line ending in a comma was shown with the comma. Fix: clean trailing punctuation on every line and add a full stop when punctuation was removed.
+test_npc_pass7_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:12] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 14: People pauses a walker held in talk (TEST ONLY)**
 
 People's heartbeat ignored the HG_TalkHold attribute, so a speaker being talked to could keep walking away. Fix: a walker pauses while HG_TalkHold is a future timestamp or true, and resumes when the hold expires or clears.
