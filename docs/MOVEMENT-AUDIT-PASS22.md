@@ -110,3 +110,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** slide, dash, vault or walk while a probe feeds a NaN phase: HG_StridePhase, HG_StrideSeparation, HG_StrideCadence and HG_StrideSpeed stay finite numbers and the feet keep their planted stride; normal phase values are unchanged.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 15 - StancePoseRunner.applyPose writes target HipHeight when live value is non-finite (fix)
+**Roasted:** StancePoseRunner.applyPose compared math.abs(liveHip - targetHip) > 0.0001; when the live HipHeight was NaN or infinite the comparison was false and the writer skipped, leaving a poisoned HipHeight on a crouch or prone pose.
+**Fixed:** applyPose now reads liveHip and writes targetHip when liveHip is not a number, is NaN, is infinite, or differs by more than 0.0001; normal within-tolerance heights are still not rewritten.
+**Verified:** TEST ONLY. Round 15 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** crouch and prone with a probe setting Humanoid.HipHeight to NaN or math.huge and read HG_StancePoseHipHeight: it reads the target crouch/prone height, the body settles to the stance height, and Stand restores the base HipHeight as before.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

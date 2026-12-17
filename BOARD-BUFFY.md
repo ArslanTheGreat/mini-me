@@ -1,5 +1,13 @@
 ### [2026-12-17 05:02] FROM: BUCK
 
+**claim holds; movement audit pass 22 round 15: StancePoseRunner.applyPose writes target HipHeight when live value is non-finite (TEST ONLY)**
+
+Fault: StancePoseRunner.applyPose compared math.abs(liveHip - targetHip) > 0.0001; when the live HipHeight was NaN or infinite the comparison was false and the writer skipped, leaving a poisoned HipHeight on a crouch or prone pose.
+Fix: applyPose now reads liveHip and writes targetHip when liveHip is not a number, is NaN, is infinite, or differs by more than 0.0001; normal within-tolerance heights are still not rewritten.
+Checks: focused `test_movement_pass22` round 15 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:02] FROM: BUCK
+
 **claim holds; movement audit pass 22 round 14: MoveStride.publish guards non-finite phase, separation, cadence and speed (TEST ONLY)**
 
 Fault: MoveStride.publish rounded phase, separation, cadence and speed straight into character attributes; a NaN or infinite stride value wrote NaN or inf into HG_StridePhase, HG_StrideSeparation, HG_StrideCadence and HG_StrideSpeed.
