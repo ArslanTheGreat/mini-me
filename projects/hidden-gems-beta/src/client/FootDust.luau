@@ -183,6 +183,8 @@ end
 
 -- The two contacts in one gait cycle: right foot at frame 6 of 24 (phase 0.25), left at 18 (phase 0.75).
 local function contactFrames(prev: number, curr: number): (boolean, boolean)
+	if type(prev) ~= "number" or prev ~= prev or math.abs(prev) == math.huge then return false, false end
+	if type(curr) ~= "number" or curr ~= curr or math.abs(curr) == math.huge then return false, false end
 	local rightAt = CONFIG.walk.contacts[1] / CONFIG.walk.frames
 	local leftAt = CONFIG.walk.contacts[2] / CONFIG.walk.frames
 	return crossed(prev, curr, rightAt), crossed(prev, curr, leftAt)
@@ -190,7 +192,11 @@ end
 
 -- Stone and wood are hard; grass, leafy grass and every other material keep the soft step.
 local function isHard(material): boolean
-	return material ~= nil and CONFIG.hardMaterials[material.Name] == true
+	if material == nil then
+		return false
+	end
+	local ok, hard = pcall(function() return CONFIG.hardMaterials[material.Name] == true end)
+	return ok and hard == true
 end
 
 -- the one part, the one emitter and the two sounds. Made once; nothing here is made again.
@@ -356,18 +362,22 @@ end
 
 -- the foot asked for by the contact frame (right at 0.25, left at 0.75), or the leg with the lower Y
 -- when there is no contact side (a landing). Its sole is the point the dust starts from.
+local function finitePosition(p)
+	return p.X == p.X and p.Y == p.Y and p.Z == p.Z and math.abs(p.X) ~= math.huge and math.abs(p.Y) ~= math.huge and math.abs(p.Z) ~= math.huge
+end
+
 local function footAt(character, root, side): (Vector3, string)
 	if side then
 		local wantedName = side .. " Leg"
 		local wanted = character:FindFirstChild(wantedName)
-		if wanted and wanted:IsA("BasePart") then
+		if wanted and wanted:IsA("BasePart") and finitePosition(wanted.Position) then
 			return wanted.Position - Vector3.new(0, wanted.Size.Y * 0.5, 0) + Vector3.new(0, 0.08, 0), wantedName
 		end
 	end
 	local best, name = nil, "none"
 	for _, legName in ipairs({ "Left Leg", "Right Leg" }) do
 		local leg = character:FindFirstChild(legName)
-		if leg and leg:IsA("BasePart") then
+		if leg and leg:IsA("BasePart") and finitePosition(leg.Position) then
 			if not best or leg.Position.Y < best.Position.Y then
 				best, name = leg, legName
 			end
@@ -376,11 +386,11 @@ local function footAt(character, root, side): (Vector3, string)
 	if best then
 		return best.Position - Vector3.new(0, best.Size.Y * 0.5, 0) + Vector3.new(0, 0.08, 0), name
 	end
-	return root.Position - Vector3.new(0, 3.0, 0), "root"
+	if finitePosition(root.Position) then return root.Position - Vector3.new(0, 3.0, 0), "root" end; return Vector3.zero, "root"
 end
 
 local function stopStepSounds(): ()
-	state.soundToken += 1
+	local token = tonumber(state.soundToken) or 0; if token ~= token or math.abs(token) == math.huge then token = 0 end; state.soundToken = token + 1
 	if sound and sound.IsPlaying then
 		sound:Stop()
 	end
@@ -401,7 +411,7 @@ local function playStep(hard: boolean): ()
 	stopStepSounds()
 	local token = state.soundToken
 	local pitches = if chosen == hardSound then CONFIG.hardPitch else CONFIG.soundPitch
-	state.pitch = state.pitch % #pitches + 1
+	local pitch = tonumber(state.pitch) or 1; if pitch ~= pitch or math.abs(pitch) == math.huge then pitch = 1 end; state.pitch = pitch % #pitches + 1
 	chosen.PlaybackSpeed = pitches[state.pitch]
 	chosen.TimePosition = 0
 	chosen:Play()
@@ -448,6 +458,9 @@ end
 
 -- The surface under the landing, read from one downward raycast. Never writes to the hit instance.
 local function landingSurface(character, root): (Vector3?, Vector3?, Enum.Material?)
+	if not root or not finitePosition(root.Position) then
+		return nil, nil, nil
+	end
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { character }
@@ -465,6 +478,8 @@ local function throwChunks(position: Vector3, normal: Vector3, root): number
 	end
 	local right = root.CFrame.RightVector
 	local forward = root.CFrame.LookVector
+	if right.X ~= right.X or right.Y ~= right.Y or right.Z ~= right.Z or math.abs(right.X) == math.huge or math.abs(right.Y) == math.huge or math.abs(right.Z) == math.huge then right = Vector3.new(1, 0, 0) end
+	if forward.X ~= forward.X or forward.Y ~= forward.Y or forward.Z ~= forward.Z or math.abs(forward.X) == math.huge or math.abs(forward.Y) == math.huge or math.abs(forward.Z) == math.huge then forward = Vector3.new(0, 0, -1) end
 	right = right - normal * right:Dot(normal)
 	if right.Magnitude < 0.001 then
 		right = Vector3.new(1, 0, 0)

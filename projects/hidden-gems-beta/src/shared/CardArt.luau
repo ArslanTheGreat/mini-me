@@ -623,6 +623,9 @@ function CardArt.draw(parent, g, opts)
 	if type(g.name) == "string" and displayName == "" and type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge then
 		displayName = tostring(g.id)
 	end
+	if type(g.name) == "string" and string.match(displayName, "%S") == nil then
+		displayName = "?"
+	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
 	if not string.find(zoneName, "%S") then
@@ -782,6 +785,9 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.PICTURE.w, 1), FRAME_RIM)
 	artTop.BackgroundTransparency = 0.55
 	artTop.ZIndex = 3
+	local artBase = frame(root, "Art base", UDim2.fromOffset(6, 89), UDim2.fromOffset(84, 1), FRAME_INK)
+	artBase.BackgroundTransparency = 0.55
+	artBase.ZIndex = 3
 
 	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
@@ -798,6 +804,9 @@ function CardArt.draw(parent, g, opts)
 	local rarityLip = frame(root, "Rarity lip", UDim2.fromOffset(6, 103), UDim2.fromOffset(84, 1), FRAME_RIM)
 	rarityLip.BackgroundTransparency = 0.6
 	rarityLip.ZIndex = 4
+	local rarityEnd = frame(root, "Rarity end", UDim2.fromOffset(89, 92), UDim2.fromOffset(1, 12), FRAME_INK)
+	rarityEnd.BackgroundTransparency = 0.5
+	rarityEnd.ZIndex = 4
 
 	-- 2c. the framed text box: 84 x 28 at 6, 106, 1 px border, down to the inner bottom pad
 	local textBox = frame(root, "Text box", UDim2.fromOffset(CardArt.TEXT_BOX.x, CardArt.TEXT_BOX.y),
@@ -827,6 +836,9 @@ function CardArt.draw(parent, g, opts)
 	local frameTop = frame(root, "Frame top", UDim2.fromOffset(2, 2), UDim2.fromOffset(92, 1), FRAME_RIM)
 	frameTop.BackgroundTransparency = 0.7
 	frameTop.ZIndex = 2
+	local frameLeft = frame(root, "Frame left", UDim2.fromOffset(2, 6), UDim2.fromOffset(1, 128), FRAME_RIM)
+	frameLeft.BackgroundTransparency = 0.7
+	frameLeft.ZIndex = 2
 
 	-- 2d. one static 1 px shine line in the rank colour, on the top edge of the strip: quiet, no tween
 	local shine = frame(root, "Rarity shine", UDim2.fromOffset(CardArt.SHINE.x, CardArt.SHINE.y),
@@ -1060,6 +1072,10 @@ function CardArt.page(parent, g, opts)
 		end
 	end
 
+	if string.match(heading.Text, "%S") == nil then
+		heading.Text = "?"
+	end
+
 	local abilityName = abilityParts(g)
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
 		tint(Color3.fromRGB(40, 34, 36), clothOf(g), 0.30))
@@ -1109,6 +1125,9 @@ function CardArt.page(parent, g, opts)
 	local sentenceTop = frame(sentenceBox, "Description top", UDim2.fromScale(0.04, 0.04), UDim2.fromScale(0.92, 0.02), TITLE_HIGHLIGHT_INK)
 	sentenceTop.BackgroundTransparency = 0.5
 	sentenceTop.ZIndex = 2
+	local sentenceFoot = frame(sentenceBox, "Description foot", UDim2.fromScale(0.04, 0.94), UDim2.fromScale(0.92, 0.04), FRAME_RIM)
+	sentenceFoot.BackgroundTransparency = 0.6
+	sentenceFoot.ZIndex = 2
 	local sentenceRaw = type(g.ability) == "string" and g.ability or ""
 	local sentenceText = string.gsub(sentenceRaw, "%c+", " ")
 	local sentence = text(page, "Ability sentence", { x = 0.09, y = 0.36, w = 0.82, h = 0.34 }, Enum.Font.BuilderSans,
@@ -1128,6 +1147,9 @@ function CardArt.page(parent, g, opts)
 	local statTop = frame(statStrip, "Page stat top", UDim2.fromScale(0.04, 0.08), UDim2.fromScale(0.92, 0.1), TITLE_HIGHLIGHT_INK)
 	statTop.BackgroundTransparency = 0.5
 	statTop.ZIndex = 2
+	local statFoot = frame(statStrip, "Page stat foot", UDim2.fromScale(0.04, 0.86), UDim2.fromScale(0.92, 0.1), FRAME_INK)
+	statFoot.BackgroundTransparency = 0.55
+	statFoot.ZIndex = 2
 	local facts = text(page, "Facts", { x = 0.09, y = 0.765, w = 0.82, h = 0.08 }, Enum.Font.BuilderSans, rank.colour,
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left

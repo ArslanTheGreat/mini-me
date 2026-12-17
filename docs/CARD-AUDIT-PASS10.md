@@ -1,0 +1,75 @@
+# Floating-cards pass 10 - next plate depth, phone edges and odd-data safety (TEST ONLY)
+
+Pass 10 follows pass 9 on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test, records proof here and one ledger row, adds a `FROM: BUCK` heading in Central time, commits, merges `origin/main` and pushes.
+
+Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish. Static polish rules kept: no tween, no animated finish, no gold or purple frame, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours. All rounds TEST ONLY, 0 Studio Play frames. `test_map_pass3_round5` is handled outside this lane and is left untouched.
+
+## Round 1 - card art base lip
+
+- **Fault / gap:** the card art window had a floor line and a top highlight but no bottom lip under the picture
+- **Fix:** add a 1 px neutral stone Art base line at 6, 89 under the art floor
+- **Test:** `scripts/test/test_card_pass10_round01.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt Art base line sits below the art inset and before the rarity strip. TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - rarity end cap
+
+- **Fault / gap:** the rarity plate had a top shine and bottom lip but its right end was open
+- **Fix:** add a 1 px neutral stone Rarity end line at 89, 92 inside the rarity strip
+- **Test:** `scripts/test/test_card_pass10_round02.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt Rarity end line closes the right end of the rarity plate. TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - frame left depth
+
+- **Fault / gap:** the card frame had a right side and top edge but no left side line, so the frame depth was uneven
+- **Fix:** add a 1 px neutral stone Frame left line at 2, 6 down the left side
+- **Test:** `scripts/test/test_card_pass10_round03.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt Frame left line balances the existing Frame side line. TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - page stat foot
+
+- **Fault / gap:** the tap page stat strip had a top highlight but no bottom line, so its lower edge blended into the page
+- **Fix:** add a 0.92 x 0.1 neutral stone Page stat foot line inside the stats strip at 0.04, 0.86
+- **Test:** `scripts/test/test_card_pass10_round04.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt Page stat foot line sits inside the stats strip below the top line and above the facts text. TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - description foot
+
+- **Fault / gap:** the tap page description box had a top highlight but no bottom line, so its lower edge was soft on dark pages
+- **Fix:** add a 0.92 x 0.04 neutral stone Description foot line inside the box at 0.04, 0.94
+- **Test:** `scripts/test/test_card_pass10_round05.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt Description foot line sits inside the description box below the top line and above the sentence. TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - hide filters on overlap
+
+- **Fault / gap:** on a short screen the scroll area moved up over the family filter bar, so the filter buttons were covered
+- **Fix:** hide the filter bar when scrollY is less than its natural bottom, and show it again when there is room
+- **Test:** `scripts/test/test_card_pass10_round06.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient layoutFilters hides the filter bar only when the scroll starts above the bar bottom. TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - nil and NaN girl id guard
+
+- **Fault / gap:** drawPageNow wrote every girl id into a lookup table, so a nil id or NaN number id would raise an error and stop the page redraw
+- **Fix:** write the lookup entry only when g.id is not nil and not NaN
+- **Test:** `scripts/test/test_card_pass10_round07.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient drawPageNow guards the byId write against nil and NaN keys. TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - page heading whitespace fallback
+
+- **Fault / gap:** a page heading built from a whitespace-only name and a whitespace-only string id stayed blank
+- **Fix:** after the pass 9 fallback, replace any heading with no visible character by a question mark
+- **Test:** `scripts/test/test_card_pass10_round08.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt page heading uses string.match for a final visible-character check and falls back to ?. TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - card face whitespace fallback
+
+- **Fault / gap:** a card face with a whitespace-only name and a whitespace-only string id drew an empty name line
+- **Fix:** after the pass 8 numeric fallback, replace any whitespace-only displayName from a string name by a question mark
+- **Test:** `scripts/test/test_card_pass10_round09.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt card face uses string.match for a final visible-character check and falls back to ?. TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - cinema name final fallback
+
+- **Fault / gap:** a reveal name built from a whitespace id became empty on the cinema heading
+- **Fix:** after the pass 9 reveal fallback, replace an empty cinema name by a question mark
+- **Test:** `scripts/test/test_card_pass10_round10.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient playReveal sets ? when the final cinema heading text is empty. TEST ONLY, 0 Studio Play frames.

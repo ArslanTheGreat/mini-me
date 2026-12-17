@@ -102,10 +102,13 @@ end
 local function watch(char)
 	player:SetAttribute("HG_MoveStage", 3)
 	char:WaitForChild("Humanoid", 15)
+	if player.Character ~= char then return end
 	char:WaitForChild("HumanoidRootPart", 15)
+	if player.Character ~= char then return end
 	player:SetAttribute("HG_MoveStage", 4)
 	local ready = false
 	for attempt = 1, 5 do
+		if player.Character ~= char then return end
 		ready = build(char)
 		if ready then
 			break

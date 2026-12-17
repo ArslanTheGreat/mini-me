@@ -396,6 +396,7 @@ local function layoutFilters()
 	if scrollH > minScrollH then
 		scrollH = minScrollH
 	end
+	filterBar.Visible = scrollY >= 52 + barH + 4
 	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
 	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, scrollH)
 end
@@ -440,7 +441,9 @@ function drawPageNow()
 	end
 	local byId = {}
 	for _, g in ipairs(girls) do
-		byId[g.id] = g
+		if g.id ~= nil and not (type(g.id) == "number" and g.id ~= g.id) then
+			byId[g.id] = g
+		end
 	end
 	local metCount, total = 0, 0
 	for _, g in ipairs(girls) do
@@ -745,6 +748,9 @@ playReveal = function(girlId)
 			revealFallback = ""
 		end
 		cinemaName.Text = string.upper(revealFallback)
+	end
+	if cinemaName.Text == "" then
+		cinemaName.Text = "?"
 	end
 	local camName = workspace.CurrentCamera
 	local nameW = (camName and camName.ViewportSize.X) or 320

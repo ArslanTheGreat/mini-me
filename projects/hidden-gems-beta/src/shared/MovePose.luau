@@ -184,7 +184,7 @@ end
 -- One frame. `input` is { moveX, moveZ, speed, sprint, heading }; heading is the camera-relative ANGLES
 -- row from the runner, and without it the world-axis directionOf row is the fallback for direct callers.
 function MovePose.step(state, input, dt: number)
-	input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end
+	input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; if type(state.yaw) ~= "number" or state.yaw ~= state.yaw or math.abs(state.yaw) == math.huge then state.yaw = 0 end
 	local speed = input.speed or 0
 	local sprint = input.sprint == true
 	local moving = (input.moveX or 0) * (input.moveX or 0) + (input.moveZ or 0) * (input.moveZ or 0) > 0.0001
@@ -273,6 +273,8 @@ MovePose.STEP_LIFT = { height = 0.18, rise = 0.08, fall = 0.12, minRise = 0.15, 
 
 -- Every pose angle eases in over 0.30 s and back out over 0.35 s.
 function MovePose.easePose(current: number, target: number, dt: number): number
+	if type(current) ~= "number" or current ~= current or math.abs(current) == math.huge then current = 0 end
+	if type(target) ~= "number" or target ~= target or math.abs(target) == math.huge then target = 0 end
 	if current == target then
 		return current
 	end

@@ -341,6 +341,9 @@ local function sprintAllowed(hum)
 end
 
 local function burstSpeed(left)
+	if type(left) ~= "number" or left ~= left or math.abs(left) == math.huge or left < 0 then
+		return SPRINT_SPEED
+	end
 	if left > BURST_EASE then
 		return BURST_SPEED
 	end
@@ -526,6 +529,15 @@ local function stepSprint(dt)
 		player:SetAttribute("HG_SprintBurst", 0)
 		return
 	end
+	if type(hum.Health) ~= "number" then
+		active = false
+		burstLeft = 0
+		lastSprint = false
+		lastBurst = 0
+		player:SetAttribute("HG_Sprint", false)
+		player:SetAttribute("HG_SprintBurst", 0)
+		return
+	end
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local allowed = sprintAllowed(hum)
@@ -580,7 +592,7 @@ local function stepSprint(dt)
 		if wallProbeCache and (math.abs(wallProbeCache.dir.x - dirX) > 0.05 or math.abs(wallProbeCache.dir.z - dirZ) > 0.05) then
 			wallProbeCache = nil
 		end
-		if not wallProbeCache and now - wallProbeAt >= 0.1 then
+		if now - wallProbeAt >= 0.1 then
 			wallProbeAt = now
 			wallProbeCache = probeClimbWall(hum, root, character)
 		end

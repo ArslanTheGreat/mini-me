@@ -128,8 +128,8 @@ function Parkour.clear(state)
 end
 
 local function unit(move)
-	local x = (move and move.x) or 0
-	local z = (move and move.z) or 0
+	local x = tonumber(move and move.x) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	local z = tonumber(move and move.z) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
 	local m = math.sqrt(x * x + z * z)
 	if m < 0.01 then
 		return nil
@@ -257,6 +257,9 @@ function Parkour.step(state, input, dt)
 	elseif not input.boost then
 		state.boosting = false
 	end
+	if state.mode ~= "ground" and state.mode ~= "air" then
+		state.boosting = false
+	end
 	if state.boosting then
 		state.energy = math.max(0, state.energy - CFG.boost.drain * dt)
 		if state.energy <= 0 then
@@ -355,7 +358,7 @@ function Parkour.step(state, input, dt)
 	elseif state.mode == "wallrun" then
 		local W = CFG.wallRun
 		local wall = input.wall
-		if not W.on or state.t <= 0 or grounded or wall == nil then
+		if not W.on or state.t <= 0 or grounded or type(wall) ~= "table" then
 			state.mode = if grounded then "ground" else "air"
 			state.cooldown.wallrun = W.cooldown
 			state.ended = "wallrun"
@@ -483,7 +486,7 @@ function Parkour.step(state, input, dt)
 			state.mode = "roll"
 			state.t = CFG.roll.time
 			state.cooldown.roll = CFG.roll.cooldown
-		elseif CFG.wallRun.on and state.mode == "air" and not grounded and input.wall
+		elseif CFG.wallRun.on and state.mode == "air" and not grounded and type(input.wall) == "table"
 			and state.speed >= CFG.wallRun.minSpeed and state.cooldown.wallrun <= 0 then
 			state.mode = "wallrun"
 			state.t = CFG.wallRun.time
@@ -526,7 +529,7 @@ function Parkour.step(state, input, dt)
 		state.speed = planSpeed
 		state.height = planHeight
 	else
-		if state.boosting then
+		if state.boosting and (state.mode == "ground" or state.mode == "air") then
 			state.speed = math.max(state.speed, CFG.boost.top)
 		end
 		state.speed = clampSpeed(state.speed)
