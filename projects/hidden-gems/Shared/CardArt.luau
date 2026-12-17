@@ -126,6 +126,8 @@ CardArt.LINE_SIZE = 12
 -- pass 231: the card is 96 x 140 (0.686, the Yu-Gi-Oh! ratio, close to Pokemon 0.716), so the art
 -- window is wider: 84 x 50 at 6, 40, under a solid title bar.
 CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }
+-- pass 232: 1 px inset hairline inside the art window, 2 px from each edge
+CardArt.ART_INSET = { x = 2, y = 2, w = 80, h = 46 }
 -- the drawn face sits in a 54 x 50 stage inside the wide art window, so her face keeps the old
 -- 60 x 56 proportion (1.08 over 1.07) instead of stretching across 84 px
 CardArt.STAGE = { x = 15, y = 0, w = 54, h = 50 }
@@ -588,6 +590,16 @@ function CardArt.draw(parent, g, opts)
 		picture.ZIndex = 2
 		picture.Parent = root
 	end
+	local artInset = frame(art, "Art inset", UDim2.fromOffset(CardArt.ART_INSET.x, CardArt.ART_INSET.y),
+		UDim2.fromOffset(CardArt.ART_INSET.w, CardArt.ART_INSET.h), FRAME_INK)
+	artInset.BackgroundTransparency = 1
+	artInset.ZIndex = 3
+	local artInsetLine = Instance.new("UIStroke")
+	artInsetLine.Name = "Art inset line"
+	artInsetLine.Color = FRAME_RIM
+	artInsetLine.Thickness = 1
+	artInsetLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	artInsetLine.Parent = artInset
 
 	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),

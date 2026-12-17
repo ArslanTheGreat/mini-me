@@ -1,3 +1,10 @@
+### [2026-12-17 13:02] FROM: BUCK
+
+**claim holds; card pass 2 round 04: art window inset hairline border (TEST ONLY)**
+
+ART_INSET 80 x 46 at 2, 2, 1 px FRAME_RIM UIStroke, ZIndex 3, inside the 84 x 50 art window.
+test_card_pass2_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:01] FROM: BUCK
 
 **claim holds; card pass 2 round 03: frame foot line under the text box (TEST ONLY)**

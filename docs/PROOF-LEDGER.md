@@ -1149,3 +1149,4 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 | card pass 2 | 1 | Fault/gap: flat text box with no ability/stat divider. Fix: TEXT_RULE 76 x 1 at 10, 120 in FRAME_INK, ZIndex 4, between ABILITY and STAT. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 2 | 2 | Fault/gap: flat title bar with no top bevel. Fix: TITLE_HIGHLIGHT 84 x 1 at 6, 6 in neutral TITLE_HIGHLIGHT_INK #4E463E, ZIndex 2; rule at 6, 37 kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 2 | 3 | Fault/gap: blank strip under text box. Fix: FRAME_FOOT 84 x 1 at 6, 135 in FRAME_INK, ZIndex 2, inside inner frame. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 2 | 4 | Fault/gap: art window lacked an inner border. Fix: ART_INSET 80 x 46 at 2, 2, 1 px FRAME_RIM UIStroke, ZIndex 3, over portrait/picture. No Boofy read-only file touched. | pending | TEST ONLY |

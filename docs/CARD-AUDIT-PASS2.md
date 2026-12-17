@@ -35,4 +35,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round03.py` failed first, then passed; card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - art window inset hairline
+
+- **Fault / gap:** the art window had one dark 1 px outer stroke only, so pictures and the drawn fallback blended into the strip.
+- **Fix:** added `ART_INSET` 80 x 46 at 2, 2 inside the 84 x 50 art window with a 1 px `FRAME_RIM` UIStroke (`Art inset`), transparent fill, ZIndex 3. This gives a double card-art border like a printed card frame, over both portrait and picture.
+- **Test:** `scripts/test/test_card_pass2_round04.py` failed first, then passed; card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
