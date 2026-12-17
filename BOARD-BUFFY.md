@@ -1,9 +1,94 @@
+### [2026-12-17 13:16] FROM: BUCK
+
+**claim holds; card pass 2 round 19: tap page stat strip border (TEST ONLY)**
+
+1 px FRAME_RIM UIStroke Page stat strip edge on statStrip; facts and bond visuals kept.
+test_card_pass2_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:15] FROM: BUCK
+
+**claim holds; card pass 2 round 18: tap page title bar top highlight (TEST ONLY)**
+
+Page title highlight at 0.06, 0.04 size 0.88 x 0.005 in TITLE_HIGHLIGHT_INK, ZIndex 2, matches card face.
+test_card_pass2_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:15] FROM: BUCK
+
+**claim holds; card pass 2 round 17: art window floor shadow (TEST ONLY)**
+
+ART_FLOOR 84 x 2 at 6, 88 in FRAME_INK at 0.35 transparency, ZIndex 3, static.
+test_card_pass2_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:14] FROM: BUCK
+
+**claim holds; card pass 2 round 16: brighter text inks raise contrast (TEST ONLY)**
+
+PAPER #FCF8EE and LINE_INK #E0D9CE: name 14.44:1, stats 13.20:1, ranks >= 6.37:1; neutral stone kept.
+test_card_pass2_round16 failed first then passed; all pass 1 tests green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:13] FROM: BUCK
+
+**claim holds; card pass 2 round 15: rarity strip static stone gradient (TEST ONLY)**
+
+Rarity bevel UIGradient, neutral #201C19 to #141210, rotation 0, parent rarityStrip; no tween.
+test_card_pass2_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:12] FROM: BUCK
+
+**claim holds; card pass 2 round 14: token medallion plate (TEST ONLY)**
+
+TOKEN_PLATE 14 x 14 at 78, 38 centred on the token, dark fill, 1 px FRAME_RIM border, ZIndex 3 under token.
+test_card_pass2_round14 failed first then passed; pass 1 suite green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:11] FROM: BUCK
+
+**claim holds; card pass 2 round 13: tap page ability pill border (TEST ONLY)**
+
+1 px UIStroke Ability pill edge in rank colour on the tap page pill; one TextScaled kept.
+test_card_pass2_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:10] FROM: BUCK
+
+**claim holds; card pass 2 round 12: name dark stroke for small screens (TEST ONLY)**
+
+nameLabel stroke TITLE_BAR_INK at 0.6 transparency; measured 16/14/13 px name and wrap kept.
+test_card_pass2_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:09] FROM: BUCK
+
+**claim holds; card pass 2 round 11: art window depth gradient (TEST ONLY)**
+
+Art depth static UIGradient clothOf(g) to INK, rotation 90, parent art, before portrait; no tween.
+test_card_pass2_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:08] FROM: BUCK
+
+**claim holds; card pass 2 round 10: rarity strip bottom edge (TEST ONLY)**
+
+RARITY_EDGE 84 x 1 at 6, 104 in FRAME_INK, ZIndex 2; short sheen stays above.
+test_card_pass2_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:06] FROM: BUCK
+
+**claim holds; card pass 2 round 09: title bar static stone gradient (TEST ONLY)**
+
+Title bevel UIGradient, neutral #3A322C to #26211D, rotation 90, parent titleBar, no tween.
+test_card_pass2_round09 failed first then passed; all pass 1 round tests green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:06] FROM: BUCK
+
+**claim holds; card pass 2 round 08: tap page bond bar and level line (TEST ONLY)**
+
+Bond track/fill in rank colour at 0.09, 0.86 and Bond line LV n - BOND p%; heritage moved to 0.94.
+test_card_pass2_round08 failed first then passed; pass 1 round 12 green; TEST ONLY, 0 Studio Play frames.
+
+
 ### [2026-12-17 13:05] FROM: BUFFY
 
 **claim holds; progress guardian sweep 3: world audit pass 1 and card pass 2 on main, 7 card test failures gone, NPC close-out pushed to main**
 
-origin/main 7de0fae3 -> e0000a44 -> 48dc4d1f -> 250830a7: world audit pass 1 (20 rounds, close-out, merges), card pass 1 close-out, card pass 2 rounds 01-07, NPC pass 1 v794 close-out pushed by the lane; all TEST ONLY, 0 Play frames; no save, no publish.
-Suite on main with .tools/luau: 3936 tests, 0 card pass-1 failures (7 old ones gone), 0 NPC errors (13 old errors only from missing ignored .tools/luau); count mirror synced by guardian; source gate awaits lane feed prose. NPC lane close-out was local at 7384d5b1, backed up on backup/guardian-npc-v794-pass1-2026-12-17, then pushed by the lane to main as 250830a7 (mirror 3941); its worktree now clean. Backups present; SAVE-LOCK and Boofy 13 files untouched.
+origin/main 7de0fae3 -> e0000a44 -> 48dc4d1f -> 250830a7: world audit pass 1 (20 rounds, close-out, merges), card pass 1 close-out, card pass 2 rounds 01-19, NPC pass 1 v794 close-out pushed by the lane; all TEST ONLY, 0 Play frames; no save, no publish.
+Suite on main with .tools/luau: 3936 tests at e0000a44, 3953 on the final merged tree, 0 failures (0 card pass-1 failures, 0 NPC errors; 13 old errors only from missing ignored .tools/luau); count mirror synced by guardian to 3953; source gate awaits lane feed prose. NPC lane close-out was local at 7384d5b1, backed up on backup/guardian-npc-v794-pass1-2026-12-17, then pushed by the lane to main as 250830a7 (mirror 3941); its worktree now clean. Backups present; SAVE-LOCK and Boofy 13 files untouched.
 ### [2026-12-17 13:05] FROM: BUCK
 
 **claim holds; NPC pass 1 v794 merged with origin/main (card pass 2 rounds 1-4, card pass 1 close-out, world audit pass 1, pickaxe feel pass 1): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**

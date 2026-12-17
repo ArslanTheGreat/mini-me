@@ -63,4 +63,88 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round07.py` failed first, then passed; pass 1 round 9 and card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - tap page bond bar and level line
+
+- **Fault / gap:** the tap page showed gem, trade and rarity only; level and bond were readable only in the small card-face stat strip. On small screens the page had no clear bond readout.
+- **Fix:** `CardArt.page` now applies the same finite and range guards as `draw`, then draws a `Bond track` 0.82 x 0.022 at 0.09, 0.86 in `RARITY_BAR_INK`, a `Bond fill` sized by `math.clamp(rawBond, 0, 1)` in rank colour, and a `Bond line` `LV %d - BOND %d%%` at 0.09, 0.888 in `BuilderSansBold` `PAPER`. Heritage moves from y 0.88 h 0.07 to y 0.94 h 0.05 so nothing overlaps. One `TextScaled = true` remains.
+- **Test:** `scripts/test/test_card_pass2_round08.py` failed first, then passed; pass 1 rounds 9 and 12 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - title bar static stone gradient
+
+- **Fault / gap:** even with the top highlight, the title bar fell off as a flat dark block against the 2 px rim.
+- **Fix:** added a static `UIGradient` named `Title bevel` on the title bar, colour `ColorSequence` from neutral stone `#3A322C` to `#26211D`, rotation 90, parent `titleBar`. It is a quiet stone bevel, not an animated finish; no tween.
+- **Test:** `scripts/test/test_card_pass2_round09.py` failed first, then passed; all 20 pass 1 round tests and card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - rarity strip bottom edge
+
+- **Fault / gap:** the rarity strip had no bottom border, so the short sheen and rank badge floated at the strip edge.
+- **Fix:** added `RARITY_EDGE` 84 x 1 at 6, 104 in `FRAME_INK` at ZIndex 2, full strip width along the bottom row; the rank-colour sheen at ZIndex 4 still sits over it.
+- **Test:** `scripts/test/test_card_pass2_round10.py` failed first, then passed; pass 1 round 6 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - art window depth gradient
+
+- **Fault / gap:** the art window was one flat `clothOf(g)` fill under the portrait, so the drawn fallback face and crest sat on a plain colour block.
+- **Fix:** added a static `UIGradient` named `Art depth` parented to `art`, colour `ColorSequence.new(clothOf(g), INK)`, rotation 90. It deepens the art window toward the bottom while the portrait, crest and picture stay on top. No tween.
+- **Test:** `scripts/test/test_card_pass2_round11.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - name text stroke for small screens
+
+- **Fault / gap:** white name letters on the dark title bar had no edge treatment, so thin stems looked soft on small phone screens.
+- **Fix:** added `nameLabel.TextStrokeColor3 = TITLE_BAR_INK` and `TextStrokeTransparency = 0.6`; the name is still `BuilderSansBold` at the measured 16/14/13 px size, wrapped, never scaled.
+- **Test:** `scripts/test/test_card_pass2_round12.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - tap page ability pill border
+
+- **Fault / gap:** the cloth-tinted ability pill on the tap page had no border, so it read as a soft blob next to the crisp framed description box.
+- **Fix:** added a 1 px `UIStroke` named `Ability pill edge` in `rank.colour` on the pill, after its 0.5 corner. It ties the pill to the rank band and frame. One `TextScaled = true` remains.
+- **Test:** `scripts/test/test_card_pass2_round13.py` failed first, then passed; pass 1 round 12 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - token medallion plate
+
+- **Fault / gap:** the 10 px shape token sat straight on the art window with no badge behind it, unlike the attribute icons on printed cards.
+- **Fix:** added `TOKEN_PLATE` 14 x 14 at 78, 38, centred on the token (both centres 85, 45), `TITLE_BAR_INK` fill, a full `UICorner` radius 1.0, and a 1 px `FRAME_RIM` UIStroke, ZIndex 3 under the ZIndex 4 token. The token shapes and rank colours are unchanged.
+- **Test:** `scripts/test/test_card_pass2_round14.py` failed first, then passed; all 20 pass 1 round tests and card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - rarity strip static stone gradient
+
+- **Fault / gap:** the rarity strip was a flat dark bar while the title bar got a stone bevel in round 9.
+- **Fix:** added a static `UIGradient` named `Rarity bevel` on `rarityStrip`, colour `ColorSequence` from neutral `#201C19` to `#141210`, rotation 0, before the bottom edge. It is a quiet horizontal stone bevel, no tween.
+- **Test:** `scripts/test/test_card_pass2_round15.py` failed first, then passed; pass 1 round 6 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - contrast pass for readable text
+
+- **Fault / gap:** name and stat inks were readable but left contrast on the table for small phone screens: `PAPER #F5F1E6` on the title bar was about 13.6:1 and `LINE_INK #CEC6BA` on the text box about 10.9:1.
+- **Fix:** brightened the neutral inks to `PAPER #FCF8EE` (252, 248, 238) and `LINE_INK #E0D9CE` (224, 217, 206); both stay neutral stone (range <= 24). Contrast now measures 14.44:1 for the name, 13.20:1 for the stat line, and every rank colour stays >= 6.37:1 on the rarity strip. Rank colours were not changed (pinned by `test_card_plate`).
+- **Test:** `scripts/test/test_card_pass2_round16.py` failed first, then passed; all 20 pass 1 round tests and card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - art window floor shadow
+
+- **Fault / gap:** the portrait and picture ran straight into the rarity strip with no grounded bottom edge.
+- **Fix:** added `ART_FLOOR` 84 x 2 at 6, 88 in `FRAME_INK` at 0.35 transparency, ZIndex 3, over the last 2 px of the 84 x 50 art window. It grounds the art like a printed card art box; static, no tween.
+- **Test:** `scripts/test/test_card_pass2_round17.py` failed first, then passed; card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - tap page title bar top highlight
+
+- **Fault / gap:** the card face got a top bevel highlight in round 2 and a stone gradient in round 9, but the tap page title bar was still flat.
+- **Fix:** added `Page title highlight` at scale 0.06, 0.04 size 0.88 x 0.005 in `TITLE_HIGHLIGHT_INK` at ZIndex 2 along the top of the page title bar, just above the heading at y 0.045. It matches the face highlight and adds no new text scaling.
+- **Test:** `scripts/test/test_card_pass2_round18.py` failed first, then passed; pass 1 round 12 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - tap page stat strip border
+
+- **Fault / gap:** the tap page stat strip was a flat dark bar with no border, unlike the framed description box above it.
+- **Fix:** added a 1 px `FRAME_RIM` `UIStroke` named `Page stat strip edge` on `statStrip`, Border mode. Facts and bond visuals stay on top; one `TextScaled = true` remains.
+- **Test:** `scripts/test/test_card_pass2_round19.py` failed first, then passed; pass 1 round 12 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
