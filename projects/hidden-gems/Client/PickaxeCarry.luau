@@ -246,7 +246,9 @@ function PickaxeCarry.step(dt)
 	if not blend or blend ~= blend or blend <= 0 or blend == math.huge then
 		blend = 0.2
 	end
-	local rate = dt and (step / blend) or 0
+	-- Pass 12 round 14: a long frame cannot snap the carry pose in one step.
+	local blendStep = math.min(step, blend / 3)
+	local rate = dt and (blendStep / blend) or 0
 	rate = if type(rate) == "number" and rate == rate and rate ~= math.huge then rate else 0
 	if target > st.weight then
 		st.weight = math.min(1, st.weight + rate)

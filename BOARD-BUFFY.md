@@ -1,5 +1,12 @@
 ### [2026-12-17 01:27] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 14: PickaxeCarry.step caps the blend step on a long frame (TEST ONLY)**
+
+A frame with dt at or above BLEND_SECONDS moved the carry weight from 0 to 1 in one step, so a lag spike snapped the pickaxe between carry and grip.
+step now caps the blend step at one third of BLEND_SECONDS, so a long frame still blends over at least three frames while 30 and 60 fps stay about 0.2 s. Focused pass 12 round 14 test passes; all 437 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:27] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 13: PickaxeCarry.step handles an invalid BLEND_SECONDS (TEST ONLY)**
 
 step divided by PickaxeCarry.BLEND_SECONDS directly, so a zero, negative, NaN or infinite blend time produced a broken rate and weight.
