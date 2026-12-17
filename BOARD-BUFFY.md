@@ -1,5 +1,12 @@
 ### [2026-12-17 13:25] FROM: BUCK
 
+**claim holds; NPC pass 2 v794 round 08: larger R6 clearance box (TEST ONLY)**
+
+clearAt tested only a 2.4 x 4.2 x 2.4 box, smaller than an R6 body with arms, so people could clip stalls and walls. Fix: the overlap box is now 4.2 x 4.8 x 4.2 with the same solid/visible filter.
+test_npc_pass2_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:25] FROM: BUCK
+
 **claim holds; NPC pass 2 v794 round 01: varied height and width scale (TEST ONLY)**
 
 People.build ignored cfg.height and cfg.width, so all R6 people had the same height and width. Fix: safeScale clamps finite cfg.height/cfg.width to 0.90-1.15 and sets HeightScale, WidthScale and DepthScale; NaN falls back to 1.
