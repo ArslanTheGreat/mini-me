@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 10 ROUND 16
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass10_round16.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round16  # before fix
+F
+======================================================================
+FAIL: test_strike_refuses_nan_health (scripts.test.test_pickaxe_pass10_round16.PickaxePass10Round16Test.test_strike_refuses_nan_health)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass10_round16.py", line 20, in test_strike_refuses_nan_health
+    self.assertIn(guard, strike)
+AssertionError: 'if bodyHum and type(bodyHum.Health) == "number" and not (bodyHum.Health > 0) then' not found in 'function PhysicalMining.strike(player: Player, dir: Vector3?)\n\t\n\tlocal hasPickaxe = pickaxeInHand(player) ~= nil\n\tif not hasPickaxe then\n\t\treturn refuse(player, "a bare hand cannot cut a seam; hold a pickaxe")\n\tend\n\t\n\tlocal body = player.Character\n\tlocal bodyHum = body and body:FindFirstChildOfClass("Humanoid")\n\tif bodyHum and type(bodyHum.Health) == "number" and bodyHum.Health <= 0 then\n\t\treturn refuse(player, "a dead hand cannot cut a seam")\n\tend\n\t\n\tif bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then\n\t\treturn refuse(player, "a seated or ragdolled hand cannot cut a seam")\n\tend\n\t\n\tlocal bodyChar = player.Character\n\tif lastChar[player] ~= bodyChar then\n\t\tlastChar[player] = bodyChar\n\t\tlastSwing[player] = nil\n\tend\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round16  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after fix
+----------------------------------------------------------------------
+Ran 392 tests in 0.356s
+
+OK

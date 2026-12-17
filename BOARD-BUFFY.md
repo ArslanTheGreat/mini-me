@@ -1,3 +1,10 @@
+### [2026-12-17 00:14] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 round 16: PhysicalMining.strike refuses NaN health (TEST ONLY)**
+
+strike accepted a body with NaN health because its dead guard only checked Health <= 0.
+strike now refuses a Humanoid whose health is a non-positive NaN value as a dead hand, after the old dead guard and before the seated check. Focused pass 10 round 16 test passes; all 392 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:13] FROM: BUCK
 
 **claim holds; pickaxe audit pass 10 round 15: PhysicalMining.strike floors fractional Hits and MineStr (TEST ONLY)**
