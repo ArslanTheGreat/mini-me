@@ -1,18 +1,17 @@
-# CURRENT STATE - 2026-12-17 00:37 UTC
+# CURRENT STATE - 2026-12-17 00:48 UTC
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
 
 ## BETA (place 102583151469622)
-- Saved version: **v770** (map audit round 7, 2026-12-17 00:37 UTC). Published stays **v681**. Not published.
-- Map audit: rounds 1 to 7 DONE. **Round 8 is running now.**
-- Round 7 fixed: cave/deep-vault boot and walk blocker (VillageCavern.start yields, BibleSweep/ToyPalette yield); Boot old-seam cleanup no longer destroys the 52 new cavern seams; VaultDress floorY -118 and Ore sacks on the main floor; deep floor and DARK_SPOT lights; arena floor light; RusticShapes repo copy verified 16151 bytes. Real Play walks: town spawn to mine mouth, and entry stair down to the vault floor. Not proven: one continuous spawn-to-vault walk, and the deep SunlitQuarter floor walk.
-- Open after round 7: 16 deep Lamplit glass windows unlit; 3 Lamp foot and Lampwright sign far from light; hidden west-wall VaultDress stones with no floor; earlier round 6 items (HG_Clutter climb clusters, Gloaming camp gaps and DeepFlame, Ore sack gaps, market cluster, RusticFinish overhang, Sleeper leftover, Sunlit lights, ShaftLight, 9 unanchored lights).
-- SAVE-LOCK.md: HOLDER none, released 2026-12-17 00:37 UTC.
-- Rounds 9 to 20 remain.
+- Saved version: **v772** (map audit round 8, 2026-12-17 00:48 UTC). Published stays **v681**. Not published.
+- Map audit: rounds 1 to 8 DONE. **Round 9 is running now.**
+- Round 8 fixed: 16 deep Lamplit glass windows lit; Lampwright sign and Lamp foot lights; VaultDress west stones outside the pocket skipped; HG_Clutter climb clusters seated; Gloaming camp gaps and DeepFlame; market cluster gaps; RusticFinish stall goods; Sleeper leftover removed; ShaftLight and Chest_Cyclotron Handle light; 2 static reward lights anchored. Audit: boot ends party ready, 52/52 seam prompts ready, 939 lights (864 on, 0 enabled dead), 28 deep fixtures all within 30 studs. No new critical fault found.
+- SAVE-LOCK.md: HOLDER none, released 2026-12-17 00:45 UTC.
+- Rounds 10 to 20 remain.
 
 ## Hollow Lanterns (place 107283362385679)
 - Last seen version: **v85**.
-- Map audit round 1 is restarting. Known fault from real Play: the player spawns but cannot walk. Likely causes: mixed old movement scripts (MoveFeel missing, PlayerMoves is an old short copy), R6 body vs R15 scripts, and ServerGuard turning off the SpawnLocation. No round 1 edits saved yet.
+- Map audit round 1 is running. Known fault from real Play: the player spawns but cannot walk. Likely causes: mixed old movement scripts (MoveFeel missing, PlayerMoves is an old short copy), R6 body vs R15 scripts, and ServerGuard turning off the SpawnLocation. Movement scripts and spawn guard updated; Play check in progress.
 - Own save key HiddenGemsHL / hl_profile_. Exclusive girls: Tam Wick, Nessa Gill, Oriel Tallow.
 
 ## Lost Meridian (place 86033568702773)
@@ -30,4 +29,4 @@ This page is the quick current-state check. If an older page disagrees with this
 - `docs/WHERE-WE-ARE.md` still says BETA saved v683 (2026-12-15).
 - `docs/BUCK-HANDOFF.md` still says round 7 lock taken 21:37 UTC and lock text in SAVE-LOCK.md.
 - `docs/OPEN-LOOSE-ENDS.md` counts are from 2026-12-16 02:15 UTC.
-- `docs/MAP-AUDIT-R6-CLOSE.md` says rounds 7 to 20 NOT STARTED; round 7 is now done.
+- `docs/MAP-AUDIT-R6-CLOSE.md` says rounds 7 to 20 NOT STARTED; round 7 and 8 are now done.
