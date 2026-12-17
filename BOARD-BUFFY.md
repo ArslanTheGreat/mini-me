@@ -12495,5 +12495,5 @@ Pickaxe feel pass 5 round 20/20: Pass 5 close-out. Set FEEL_PASS 5 in PickaxeCar
 <!-- pickaxe-feel-pass5:end -->
 
 <!-- pickaxe-feel-pass6:start -->
-Pickaxe feel pass 6 round 18/20: Unequip hit cleanup. Reset impactToken, nextSlash, impactTimes, hitHeat, hitStreak and lastHitClock in releaseTool, hide the impact frame and bar, and disable the impact tint; keep the pass 3 round 17 and pass 4 round 15 pins. Focused test test_pickaxe_feel_pass6_round18.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 6 round 19/20: Teleport look reset. Reset st.lastTorsoLook, st.turnLead and st.runSettle when jumpDist exceeds teleportDist, keep the new attributes cleared and state reset, and keep the pass 5 round 17 pin. Focused test test_pickaxe_feel_pass6_round19.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass6:end -->

@@ -129,3 +129,10 @@
 - Fix: Reset impactToken, nextSlash, impactTimes, hitHeat, hitStreak and lastHitClock in releaseTool, hide the impact frame and bar, and disable the impact tint; keep the pass 3 round 17 and pass 4 round 15 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round18.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 19: Teleport look reset
+
+- Fault: A teleport jump skipped motion sampling but kept the old torso look, turn lead and run settle, so the next frame lerped from the far side.
+- Fix: Reset st.lastTorsoLook, st.turnLead and st.runSettle when jumpDist exceeds teleportDist, keep the new attributes cleared and state reset, and keep the pass 5 round 17 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round19.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
