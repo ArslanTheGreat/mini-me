@@ -83,6 +83,8 @@ local function buildTool(kind, handCF)
 end
 
 function CastRigs.start()
+	-- Pass 11 round 19: count this build, not the sum of every earlier start.
+	made = 0
 	local old = workspace:FindFirstChild("HG_CastRigs")
 	if old then
 		old:Destroy()

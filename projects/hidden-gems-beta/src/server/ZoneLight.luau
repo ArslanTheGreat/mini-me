@@ -41,7 +41,6 @@ function ZoneLight.start(DayCycle)
 	if workspace:GetAttribute("HG_ZoneLight") then
 		return
 	end
-	workspace:SetAttribute("HG_ZoneLight", true)
 	areas = CaveLight.measure()
 	-- The boxes are published, so the client paints from the same geometry the server measures. One
 	-- measurement, one rule, no drift between the two sides.
@@ -120,6 +119,9 @@ function ZoneLight.start(DayCycle)
 		accrued = 0
 		syncZones()
 	end)
+	-- Pass 11 round 2: the guard is set last, after measure and wiring succeed, so a throw
+	-- leaves the module retryable instead of stuck with no boxes, no sync and no loop.
+	workspace:SetAttribute("HG_ZoneLight", true)
 end
 
 function ZoneLight.report(): string

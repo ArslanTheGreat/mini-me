@@ -8,11 +8,18 @@ local RunService = game:GetService("RunService")
 
 local TICK = 0.12 -- about eight updates a second
 local moving = {} -- { part, base, kind, phase, amp }
+-- Pass 11 round 11: one entry per part. DescendantAdded and the delayed collect() can both reach a
+-- part that streamed in during the first 3 s, so the seen map keeps it to one moving row and one cap.
+local seen = setmetatable({}, { __mode = "k" })
 local counts = {}
 local cast = {}
 local creatures = {}
 
 local function add(part, kind, amp)
+	if seen[part] then
+		return
+	end
+	seen[part] = true
 	table.insert(moving, {
 		part = part,
 		base = part.CFrame,
@@ -115,6 +122,9 @@ end
 
 local function addPart(d)
 	if not d:IsA("BasePart") then
+		return
+	end
+	if seen[d] then
 		return
 	end
 	if inOwnFX(d) then

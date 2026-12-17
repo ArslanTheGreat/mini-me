@@ -448,7 +448,7 @@ end
 
 -- ---------------------------------------------------------------- equip, refuse, clear
 local function bestIn(player: Player, socket: string)
-	local list = bagOf(player)[socket]
+	local list = bagOf(player)[socket] or {}
 	local best = nil
 	for _, item in ipairs(list) do
 		if not best or item.value > best.value then
@@ -460,6 +460,9 @@ end
 
 -- the item must match the socket: a helmet will not go in the hands socket
 local function fit(player: Player, girlId: string, socket: string): (boolean, string)
+	if not GirlGear.VALUE[socket] then
+		return false, string.format("No such socket: %s.", tostring(socket))
+	end
 	local girl = girlById(girlId)
 	local name = girl and girl.name or string.upper(girlId)
 	local bag = bagOf(player)

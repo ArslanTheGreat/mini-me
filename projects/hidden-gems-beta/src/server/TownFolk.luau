@@ -277,7 +277,16 @@ local function findSpot(x: number, z: number): (number, number)
 	return x, z
 end
 
+local started = false
+local builtFolder = nil
+
 function TownFolk.start()
+	-- Pass 11 round 6: a second start keeps the live TownFolk folder instead of destroying the built
+	-- rigs and making nine new people under live gear and talk links.
+	if started and builtFolder and builtFolder.Parent then
+		return builtFolder
+	end
+	started = true
 	local holder = workspace:FindFirstChild("TownFolk")
 	if holder then
 		holder:Destroy()
@@ -285,6 +294,7 @@ function TownFolk.start()
 	holder = Instance.new("Folder")
 	holder.Name = "TownFolk"
 	holder.Parent = workspace
+	builtFolder = holder
 
 	cacheDoors()
 	local built = 0

@@ -53,6 +53,8 @@ session, so the mid-run still was not taken. Try the capture again from a fresh 
 
 **Map audit pass 9 (build stream, closed on plan side; no round is done):** `docs/MAP-AUDIT-PASS9.md` has 20 attempted rounds; rounds 1 to 3 and 5 to 20 are fixed with tests only, round 4 is skipped because `WalletHud` and `GuidanceHud` are Boofy read-only files; final QC passed (56 pass 9 tests, parse, beta Rojo build, maintain, day, queue, baseline, ledger). All 20 pass 9 rows are `TEST ONLY` in `docs/PROOF-LEDGER.md`; 0 done and 0 Studio Play frames. Pass 10 plan is next.
 
+**Map audit pass 11 (build stream, closed on plan side; no round is done):** `docs/MAP-AUDIT-PASS11.md` has 20 fresh rounds (none repeat passes 6 to 10); all 20 are fixed with tests only. 60 pass 11 tests pass, parse 0 rejected, beta Rojo build ok, maintain/day/queue/baseline/ledger green. All 20 pass 11 rows are `TEST ONLY` in `docs/PROOF-LEDGER.md`; 0 done and 0 Studio Play frames. Pass 10 was opened on `main` by a parallel map stream (rounds 2 to 20 fixed, round 1 skipped read-only); both plans are kept. Needs Master's PC Studio Play frames for every round; Boofy's fixes stay the 320 px `WalletHud`/`GuidanceHud` overlap and the open `FieldBag.luau:171` price row.
+
 ## NEXT
 
 1. **Reconcile `Config.nodes` with the place's 23 ore nodes.** The place count and the code table must agree

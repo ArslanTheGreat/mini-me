@@ -32,6 +32,7 @@ local KINDS = {
 }
 
 local crests = {}
+local started = false
 
 local function closest(base, options)
 	local best, bestD = options[1], 1e9
@@ -123,6 +124,12 @@ local function scan()
 end
 
 function Skin.start()
+	-- Pass 11 round 5: a second start returns the crest count instead of adding a second watcher
+	-- and a second Heartbeat loop on the same crests.
+	if started then
+		return #crests
+	end
+	started = true
 	scan()
 	workspace.DescendantAdded:Connect(function(d)
 		if d:IsA("Model") and d:GetAttribute("Kind") and d:GetAttribute("MaxHP") and not d:FindFirstChildOfClass("Humanoid") then

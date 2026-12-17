@@ -119,6 +119,7 @@ local _Players = game:GetService("Players")
 
 local watched = {} -- player -> { lastY, falling, deaths, flashing }
 Landing.watched = watched
+local cleanupBound = false
 
 local function profile(player)
 	local ok, Save = pcall(function()
@@ -217,6 +218,8 @@ type WatchedState = {
 	connection: RBXScriptConnection?,
 	stateConnection: RBXScriptConnection?,
 	diedConnection: RBXScriptConnection?,
+	addedConnection: RBXScriptConnection?,
+	detach: (() -> ())?,
 }
 
 -- The one call the studio chat makes for landing and damage, on the server.
@@ -241,6 +244,10 @@ function Landing.start(player)
 		if state.diedConnection then
 			state.diedConnection:Disconnect()
 			state.diedConnection = nil
+		end
+		if state.addedConnection then
+			state.addedConnection:Disconnect()
+			state.addedConnection = nil
 		end
 	end
 	local character = player.Character or player.CharacterAdded:Wait()
@@ -289,7 +296,22 @@ function Landing.start(player)
 		end)
 	end
 	watch(character)
-	player.CharacterAdded:Connect(watch)
+	state.detach = detach
+	state.addedConnection = player.CharacterAdded:Connect(watch)
+	-- Pass 11 round 15: a leaving player's watch, connections and table entry are cleared, so a long
+	-- server does not keep every player who ever joined and their character signals cannot fire again.
+	if not cleanupBound then
+		cleanupBound = true
+		_Players.PlayerRemoving:Connect(function(player)
+			local leaving = watched[player]
+			if leaving then
+				if leaving.detach then
+					leaving.detach()
+				end
+				watched[player] = nil
+			end
+		end)
+	end
 	return state
 end
 

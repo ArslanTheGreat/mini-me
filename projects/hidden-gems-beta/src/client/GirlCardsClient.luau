@@ -591,11 +591,15 @@ revealChip.Activated:Connect(function()
 end)
 
 -- ---------------------------------------------------------------- wiring
-function refreshAllNow()
-	state = StateFn:InvokeServer() or state
+local function redraw()
 	refreshCompanion()
 	drawEdge()
 	drawPageNow()
+end
+
+function refreshAllNow()
+	state = StateFn:InvokeServer() or state
+	redraw()
 end
 
 -- Pass 5 round 3: one party change at a time. A fast double-tap must not send two SetParty
@@ -615,7 +619,7 @@ applyParty = function(list)
 	partyBusy = false
 	if ok and token == partyRevision and fresh then
 		state = fresh
-		refreshAllNow()
+		redraw()
 	end
 end
 
@@ -654,7 +658,7 @@ ChangedEv.OnClientEvent:Connect(function(fresh)
 	if fresh then
 		state = fresh
 	end
-	refreshAllNow()
+	redraw()
 end)
 
 RevealEv.OnClientEvent:Connect(function(fresh, girlId)
@@ -662,7 +666,7 @@ RevealEv.OnClientEvent:Connect(function(fresh, girlId)
 	if fresh then
 		state = fresh
 	end
-	refreshAllNow()
+	redraw()
 	announceCard(girlId)
 end)
 

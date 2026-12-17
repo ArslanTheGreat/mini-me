@@ -126,6 +126,14 @@ function DayCycle.apply(hour, force)
 		or not colourClose(Lighting.ColorShift_Bottom, p.colourShiftBottom)
 		or math.abs(Lighting.ExposureCompensation - p.exposure) > 0.01
 		or not colourClose(Lighting.FogColor, p.fogColour)
+		-- Pass 11 round 1: every field apply writes is part of the drift test, so an outside writer
+		-- on the fog end, the environment scales or the ground shadow numbers is put back.
+		or math.abs(Lighting.FogEnd - 1200) > 0.5
+		or math.abs(Lighting.EnvironmentDiffuseScale - 0.35) > 0.01
+		or math.abs(Lighting.EnvironmentSpecularScale - 0.30) > 0.01
+		or Lighting.GlobalShadows ~= true
+		or math.abs(Lighting.ShadowSoftness - 0.3) > 0.01
+		or math.abs(Lighting.GeographicLatitude - 24) > 0.1
 	local liveAtmos = Lighting:FindFirstChildOfClass("Atmosphere")
 	if not liveAtmos then
 		drift = true

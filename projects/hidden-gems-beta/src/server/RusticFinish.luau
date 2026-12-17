@@ -75,7 +75,9 @@ function Finish.domes()
 	local hidden, built, done = 0, 0, 0
 	local found = {}
 	for _, d in ipairs(workspace:GetDescendants()) do
-		if d:IsA("Part") and d.Shape == Enum.PartType.Ball and DOME_NAMES[d.Name] then
+		-- Pass 11 round 17: a dome already hidden by an earlier start is not capped again, so a restart
+		-- does not stack a second set of roof bands on the same dome.
+		if d:IsA("Part") and d.Shape == Enum.PartType.Ball and DOME_NAMES[d.Name] and d.Transparency < 0.9 then
 			local before = added
 			cap(d.Position, math.max(d.Size.X, d.Size.Z) / 2, seed(d.Position))
 			built += added - before
@@ -234,6 +236,8 @@ function Finish.start()
 	if old then
 		old:Destroy()
 	end
+	-- Pass 11 round 17: count this start's parts, not every part a previous start made.
+	added = 0
 	folder = Instance.new("Folder")
 	folder.Name = "HG_RusticFinish"
 	folder.Parent = workspace

@@ -262,11 +262,40 @@ local function isDropToast(text: any): boolean
 	return type(text) == "string" and string.find(text, "^Found a Tier %d+ core %(%w+%)$") ~= nil
 end
 
+-- Pass 11 round 13: Save.toast writes BETA_Toast and then BETA_ToastAt. Two identical drops in a row
+-- leave BETA_Toast unchanged, so the time attribute is watched too and one drop still opens one card.
+local shownToastText = nil
+local shownToastAt = nil
+local pendingAt = false
+
 player.AttributeChanged:Connect(function(name)
-	if name == "BETA_Toast" then
+	if name == "BETA_Toast" or name == "BETA_ToastAt" then
 		local text = player:GetAttribute("BETA_Toast")
+		local at = player:GetAttribute("BETA_ToastAt")
 		if isDropToast(text) then
-			show(text :: string)
+			if name == "BETA_ToastAt" then
+				if pendingAt then
+					pendingAt = false
+					shownToastAt = at
+					if shownToastText == text then
+						return
+					end
+				end
+				if shownToastText == text and shownToastAt == at then
+					return
+				end
+				shownToastText = text
+				shownToastAt = at
+				show(text :: string)
+			else
+				if shownToastText == text and shownToastAt == at and not pendingAt then
+					return
+				end
+				shownToastText = text
+				shownToastAt = at
+				pendingAt = true
+				show(text :: string)
+			end
 		end
 	elseif name == "BETA_Cores" then
 		running.Text = "Cores " .. tostring(coreCount())

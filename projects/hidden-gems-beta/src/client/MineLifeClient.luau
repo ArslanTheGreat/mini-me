@@ -331,6 +331,17 @@ local function publishPattern(stage: number, phase: string, buffered: boolean)
 			target:SetAttribute("HG_ComboStageFrames", row.totalFrames)
 			target:SetAttribute("HG_ComboFollowFrame", row.followFrame)
 			target:SetAttribute("HG_ComboLoop", pattern.loops or 0)
+		else
+			-- Pass 11 round 14: idle or reset clears the last swing's name, id and contact timing, so a
+			-- reader never sees a stale HG_SwingId or HG_ContactFrame after the swing has ended.
+			target:SetAttribute("HG_ComboName", nil)
+			target:SetAttribute("HG_SwingId", nil)
+			target:SetAttribute("HG_ContactFrame", nil)
+			target:SetAttribute("HG_ContactTime", nil)
+			target:SetAttribute("HG_ComboHold", nil)
+			target:SetAttribute("HG_ComboStageFrames", nil)
+			target:SetAttribute("HG_ComboFollowFrame", nil)
+			target:SetAttribute("HG_ComboLoop", nil)
 		end
 	end
 end

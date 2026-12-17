@@ -32,9 +32,13 @@ class Round9Audit(unittest.TestCase):
                        "if key ~= lastParty or #cards == 0 then",
                        "lastParty = table.concat(state.party or {}, \",\")"):
             self.assertIn(phrase, text)
+        # Pass 11 round 20: refresh calls State once then redraw(); redraw owns the rebuild.
+        redraw = text[text.index("local function redraw()"):text.index("local function refresh()")]
+        self.assertIn("rebuildCards()", redraw)
+        self.assertEqual(1, redraw.count("rebuildCards()"))
         refresh = text[text.index("local function refresh()"):text.index("UserInputService.InputBegan")]
-        self.assertIn("rebuildCards()", refresh)
-        self.assertEqual(1, refresh.count("rebuildCards()"))
+        self.assertIn("redraw()", refresh)
+        self.assertEqual(1, refresh.count("StateFn:InvokeServer()"))
 
     def test_smoothed_is_keyed_by_slot_and_cleared_on_rebuild(self) -> None:
         text = read(COMPANIONS)

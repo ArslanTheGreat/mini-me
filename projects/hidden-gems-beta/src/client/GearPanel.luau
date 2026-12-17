@@ -396,12 +396,18 @@ close.Activated:Connect(function()
 end)
 
 -- opened from the girl card, or with K (G belongs to QualityClient)
-local openEvent = Instance.new("BindableEvent")
-openEvent.Name = "GearOpen"
-openEvent.Parent = ReplicatedStorage
-local deepOpenEvent = Instance.new("BindableEvent")
-deepOpenEvent.Name = "DeepWellOpen"
-deepOpenEvent.Parent = ReplicatedStorage
+local openEvent = ReplicatedStorage:FindFirstChild("GearOpen")
+if not (openEvent and openEvent:IsA("BindableEvent")) then
+	openEvent = Instance.new("BindableEvent")
+	openEvent.Name = "GearOpen"
+	openEvent.Parent = ReplicatedStorage
+end
+local deepOpenEvent = ReplicatedStorage:FindFirstChild("DeepWellOpen")
+if not (deepOpenEvent and deepOpenEvent:IsA("BindableEvent")) then
+	deepOpenEvent = Instance.new("BindableEvent")
+	deepOpenEvent.Name = "DeepWellOpen"
+	deepOpenEvent.Parent = ReplicatedStorage
+end
 -- Pass 4 round 16: opening the Deep Well closes the gear panel before it shows.
 deepOpenEvent.Event:Connect(function()
 	panel.Visible = false

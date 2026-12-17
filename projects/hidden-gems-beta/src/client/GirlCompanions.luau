@@ -115,8 +115,8 @@ local function refreshCardArt()
 end
 
 -- ---------------------------------------------------------------- refresh
-local function refresh()
-	state = StateFn:InvokeServer() or state
+-- Pass 11 round 20: a push already carries fresh state, so redraw it without a second State call.
+local function redraw()
 	local key = table.concat(state.party or {}, ",")
 	if key ~= lastParty or #cards == 0 then
 		rebuildCards()
@@ -125,6 +125,11 @@ local function refresh()
 	for _, c in ipairs(cards) do
 		c.gui.Enabled = cardsOn
 	end
+end
+
+local function refresh()
+	state = StateFn:InvokeServer() or state
+	redraw()
 end
 
 -- ---------------------------------------------------------------- keys
@@ -145,7 +150,7 @@ changedEvent.OnClientEvent:Connect(function(fresh)
 	if fresh then
 		state = fresh
 	end
-	refresh()
+	redraw()
 end)
 
 player.CharacterAdded:Connect(function()

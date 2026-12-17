@@ -81,6 +81,8 @@ local function mist(pos, size, transparency)
 end
 
 function Light.start()
+	-- Pass 11 round 3: count the rig this start builds, not the sum of every earlier start.
+	lights = 0
 	local old = workspace:FindFirstChild("HG_AreaLight")
 	if old then
 		old:Destroy()

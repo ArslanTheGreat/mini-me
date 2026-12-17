@@ -173,6 +173,9 @@ rustle.Parent = rustleHost
 local clock = 0
 local acc = 0
 local lastPos = nil
+-- Pass 11 round 12: the walk check remembers which root lastPos came from. A respawn puts a new root
+-- far away, so the first tick after it must not measure that gap as walking speed and rustle leaves.
+local lastRoot = nil
 
 local function tick(dt)
 	clock += dt
@@ -181,6 +184,10 @@ local function tick(dt)
 	local root = char and char:FindFirstChild("HumanoidRootPart")
 	if not cam or not root then
 		return
+	end
+	if lastRoot ~= root then
+		lastRoot = root
+		lastPos = nil
 	end
 	local camPos = cam.CFrame.Position
 	prune()
@@ -229,6 +236,11 @@ local function tick(dt)
 		end
 	end
 end
+
+player.CharacterRemoving:Connect(function()
+	lastPos = nil
+	lastRoot = nil
+end)
 
 RunService.Heartbeat:Connect(function(dt)
 	acc += dt

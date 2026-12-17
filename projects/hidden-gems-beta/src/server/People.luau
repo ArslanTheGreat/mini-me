@@ -398,11 +398,16 @@ end
 local clock = 0
 RunService.Heartbeat:Connect(function(dt)
 	clock += dt
+	-- Pass 11 round 7: a destroyed model leaves the tracked list instead of only being skipped, so
+	-- every TownFolk rebuild does not leave nine dead entries in the loop forever.
+	for index = #tracked, 1, -1 do
+		local entry = tracked[index]
+		if not entry.model.Parent then
+			table.remove(tracked, index)
+		end
+	end
 	for _, entry in ipairs(tracked) do
 		local model = entry.model
-		if not model.Parent then
-			continue
-		end
 		local bubble = model:FindFirstChild("BubbleBoard")
 		local nearest, best = nil, 1e9
 		for _, player in ipairs(Players:GetPlayers()) do

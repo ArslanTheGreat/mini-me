@@ -410,6 +410,8 @@ function Clutter.start()
 	if old then
 		old:Destroy()
 	end
+	-- Pass 11 round 18: count this rebuild's parts, not the parts a previous start already added.
+	added = 0
 	folder = Instance.new("Folder")
 	folder.Name = "HG_Clutter"
 	folder.Parent = workspace

@@ -383,6 +383,9 @@ local function resetVitals(player: Player)
 	player:SetAttribute("Mine_Health", MAX_HEALTH)
 	player:SetAttribute("Mine_LastHit", 0)
 	lastHit[player] = nil
+	-- Pass 11 round 16: the swing clock belongs to the old life too, so a respawned player can swing
+	-- at once instead of waiting out the cooldown from before the death.
+	swingAt[player] = nil
 end
 
 local function startHealthLoop()
