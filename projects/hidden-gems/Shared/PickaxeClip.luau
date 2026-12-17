@@ -217,16 +217,24 @@ local function sampleR6Keys(keys, time: number)
 	end
 	t = math.clamp(t, 0, PickaxeClip.LENGTH)
 	local frame = t * PickaxeClip.FPS
+	-- Pass 21 round 3: a corrupted key angle must not error math.clamp or poison the sample.
+	local function angle(value)
+		local n = tonumber(value)
+		if not n or n ~= n or math.abs(n) == math.huge then
+			return 0
+		end
+		return n
+	end
 	local function row(k)
 		return {
-			pitch = math.clamp(k.RightShoulder or 0, -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG),
-			roll = k.RightShoulderRoll or 0,
-			rootPitch = math.clamp(k.Waist or 0, -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG),
-			twist = k.Waist or 0,
-			shoulder = k.RightShoulder or 0,
-			elbow = k.RightElbow or 0,
+			pitch = math.clamp(angle(k.RightShoulder), -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG),
+			roll = angle(k.RightShoulderRoll),
+			rootPitch = math.clamp(angle(k.Waist), -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG),
+			twist = angle(k.Waist),
+			shoulder = angle(k.RightShoulder),
+			elbow = angle(k.RightElbow),
 			wrist = wristOf(k),
-			waist = k.Waist or 0,
+			waist = angle(k.Waist),
 		}
 	end
 

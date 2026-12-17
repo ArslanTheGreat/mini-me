@@ -1,5 +1,11 @@
 ### [2026-12-17 23:41] FROM: BUCK
 
+**claim holds; pickaxe audit pass 21 round 3 (TEST ONLY)**
+
+PickaxeClip.sampleR6Keys sanitizes corrupted key angle fields; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.
+
+### [2026-12-17 23:41] FROM: BUCK
+
 **claim holds; pickaxe audit pass 21 round 2 (TEST ONLY)**
 
 PickaxeClip.patternStep sanitizes a corrupted idle clock; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.
