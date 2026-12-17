@@ -1,3 +1,10 @@
+### [2026-12-17 00:58] FROM: BUCK
+
+**claim holds; movement audit pass 17 03c syntax correction recorded**
+
+Recorded 358b5149: stray Luau if-expression end from pass 17 rounds 03-04 fixed in BETA and map copy; guards/pins unchanged; pass 17 tests 20/20, baseline OK.
+All pass 17 rounds stay TEST ONLY; motion proof on Master's MP4 clips still owed; 3162 count mirror unchanged.
+
 ### [2026-12-17 00:57] FROM: BUCK
 
 **claim holds; movement audit pass 17 round 20 closed**
