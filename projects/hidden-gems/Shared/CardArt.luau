@@ -710,6 +710,15 @@ function CardArt.draw(parent, g, opts)
 	plateEdge.Thickness = 1
 	plateEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	plateEdge.Parent = tokenPlate
+	local plateRing = frame(tokenPlate, "Plate ring", UDim2.fromOffset(2, 2), UDim2.fromOffset(10, 10), INK)
+	plateRing.BackgroundTransparency = 1
+	plateRing.ZIndex = 4
+	local plateRingLine = Instance.new("UIStroke")
+	plateRingLine.Color = rank.colour
+	plateRingLine.Thickness = 1
+	plateRingLine.Transparency = 0.65
+	plateRingLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	plateRingLine.Parent = plateRing
 	token(root, rank.token, rank.colour)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
