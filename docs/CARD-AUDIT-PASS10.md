@@ -24,3 +24,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px neutral stone Frame left line at 2, 6 down the left side
 - **Test:** `scripts/test/test_card_pass10_round03.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** CardArt Frame left line balances the existing Frame side line. TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - page stat foot
+
+- **Fault / gap:** the tap page stat strip had a top highlight but no bottom line, so its lower edge blended into the page
+- **Fix:** add a 0.92 x 0.1 neutral stone Page stat foot line inside the stats strip at 0.04, 0.86
+- **Test:** `scripts/test/test_card_pass10_round04.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt Page stat foot line sits inside the stats strip below the top line and above the facts text. TEST ONLY, 0 Studio Play frames.

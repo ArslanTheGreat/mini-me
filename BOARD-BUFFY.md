@@ -1,5 +1,12 @@
 ### [2026-12-17 15:53] FROM: BUCK
 
+**claim holds; card pass 10 round 04: page stat foot (TEST ONLY)**
+
+CardArt Page stat foot line sits inside the stats strip below the top line and above the facts text.
+test_card_pass10_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:53] FROM: BUCK
+
 **claim holds; card pass 10 round 03: frame left depth (TEST ONLY)**
 
 CardArt Frame left line balances the existing Frame side line.
