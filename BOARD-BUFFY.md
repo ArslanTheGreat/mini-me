@@ -1,5 +1,12 @@
 ### [2026-12-17 17:02] FROM: BUCK
 
+**claim holds; card look pass 11 round 03: mount base line (TEST ONLY)**
+
+GirlCardsClient adds a Mount base line inside the Card mount before the lead rim check.
+test_card_pass11_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:02] FROM: BUCK
+
 **claim holds; card look pass 11 round 02: binder header rule (TEST ONLY)**
 
 GirlCardsClient adds a Binder rule across the collection page above the filters.

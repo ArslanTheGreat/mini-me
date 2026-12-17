@@ -786,6 +786,15 @@ function drawPageNow()
 				mountEdge.Transparency = 0.35
 				mountEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 				mountEdge.Parent = mount
+				local mountBase = Instance.new("Frame")
+				mountBase.Name = "Mount base"
+				mountBase.Position = UDim2.fromOffset(2, CardArt.H + 2)
+				mountBase.Size = UDim2.fromOffset(CardArt.W, 1)
+				mountBase.BackgroundColor3 = Color3.fromRGB(23, 19, 16)
+				mountBase.BackgroundTransparency = 0.55
+				mountBase.BorderSizePixel = 0
+				mountBase.ZIndex = 1
+				mountBase.Parent = mount
 				if leadId ~= nil and girl.id == leadId then
 					mountEdge.Color = Color3.fromRGB(246, 240, 230)
 					mountEdge.Thickness = 2

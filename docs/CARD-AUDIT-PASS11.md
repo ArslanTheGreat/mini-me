@@ -17,3 +17,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px quiet stone Binder rule under the hint row at y 51
 - **Test:** `scripts/test/test_card_pass11_round02.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient adds a Binder rule across the collection page above the filters. TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - mount base line
+
+- **Fault / gap:** the binder card mount had a sleeve edge but no bottom base line, so the sleeve depth read flat
+- **Fix:** add a 1 px dark Mount base line at the bottom inside each Card mount sleeve
+- **Test:** `scripts/test/test_card_pass11_round03.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a Mount base line inside the Card mount before the lead rim check. TEST ONLY, 0 Studio Play frames.
