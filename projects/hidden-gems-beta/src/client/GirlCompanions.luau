@@ -117,6 +117,8 @@ local function refreshCardArt()
 		local holder = c.gui:FindFirstChild("Card holder")
 		if girl and holder then
 			local sig = tostring(girl.met) .. "|" .. tostring(girl.bond or 0)
+				.. "|" .. tostring(girl.name or "") .. "|" .. tostring(girl.rarity or "")
+				.. "|" .. tostring(girl.zoneName or "") .. "|" .. tostring(CardArt.artId(girl))
 			if sig ~= c.sig then
 				c.sig = sig
 				holder:ClearAllChildren()

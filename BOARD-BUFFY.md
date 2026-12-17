@@ -1,3 +1,10 @@
+### [2026-12-17 13:29] FROM: BUCK
+
+**claim holds; card pass 3 round 01: billboard redraw signature covers name, rarity, zone and art id (TEST ONLY)**
+
+GirlCompanions refreshCardArt signature now includes name, rarity, zoneName and CardArt.artId; one draw path kept.
+test_card_pass3_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:25] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 10: anchored standers non-colliding (TEST ONLY)**

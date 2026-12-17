@@ -1,0 +1,23 @@
+# CARD-AUDIT-PASS3 - floating cards in the world, grid, edge, reveal and page polish, Pass 3
+
+Pass 3 of the floating-cards lane, starting from current `main` after pass 2 close-out
+(`43042e76`, merged through NPC pass 2 `11ccb7ee` and later `08f17a07`).
+Master's order of 17 Dec 2026: keep going with pass 3; focus on card look and feel in the world
+(billboard, collection grid, party edge, reveal), the tap page, token / badge / rarity shine
+polish, small-screen and long-name edge cases, with static polish rules kept. All passes stay
+TEST ONLY; Studio Play stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Method:** 20 fresh rounds. Each round writes a failing test first, makes a real fix, runs the
+  focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a
+  `FROM: BUCK` `claim holds;` heading in Central time, commits, and pushes to `main`.
+
+## Round 1 - billboard redraw signature covers all card fields
+
+- **Fault / gap:** the floating billboard redrew only on `met` or `bond` changes, so a changed name, rarity, zone or art id stayed stale until the party changed.
+- **Fix:** extended the cache signature in `GirlCompanions.refreshCardArt` to include `girl.name`, `girl.rarity`, `girl.zoneName` and `CardArt.artId(girl)` while keeping the single draw path and the same card face.
+- **Test:** `scripts/test/test_card_pass3_round01.py` failed first, then passed; pass 1 rounds 13 and 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->
