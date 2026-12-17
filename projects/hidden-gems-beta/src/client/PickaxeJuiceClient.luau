@@ -1327,7 +1327,9 @@ local function onImpact(at, _tier, hitColour, breaking)
 	end
 	local character = state.character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not character or player.Character ~= character or not humanoid or humanoid.Health <= 0 then
+	-- Pass 22 round 12: a non-number or infinite Health body must not play hit juice.
+	local liveHealth = humanoid and tonumber(humanoid.Health)
+	if not character or player.Character ~= character or not humanoid or not liveHealth or liveHealth ~= liveHealth or liveHealth <= 0 or math.abs(liveHealth) == math.huge then
 		return
 	end
 	-- Pass 9 round 12: NaN health is a number but not a living body; ignore the impact.
