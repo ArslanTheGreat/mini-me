@@ -862,7 +862,14 @@ local function startBatBites()
 	end)
 end
 
+local started = false
+
 function MineLife.start(Cavern, nodes)
+	-- Pass 4 round 15: a second start must not connect the player hooks twice.
+	if started then
+		return "MineLife already started"
+	end
+	started = true
 	local holder = workspace:FindFirstChild("VillageCavern")
 	if holder then
 		local old = holder:FindFirstChild("MineLife")
