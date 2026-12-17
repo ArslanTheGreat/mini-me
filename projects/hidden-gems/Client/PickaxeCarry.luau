@@ -332,7 +332,13 @@ local function ensureBound()
 		return
 	end
 	bound = true
-	RunService:BindToRenderStep(PickaxeCarry.RENDER_NAME, PickaxeCarry.RENDER_PRIORITY, frame)
+	-- Pass 12 round 20: a failed render bind must reset the guard so a later attach can retry.
+	local ok = pcall(function()
+		RunService:BindToRenderStep(PickaxeCarry.RENDER_NAME, PickaxeCarry.RENDER_PRIORITY, frame)
+	end)
+	if not ok then
+		bound = false
+	end
 end
 
 function PickaxeCarry.attach(tool, character)

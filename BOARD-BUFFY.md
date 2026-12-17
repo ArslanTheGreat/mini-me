@@ -1,5 +1,12 @@
 ### [2026-12-17 01:27] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 20: PickaxeCarry.ensureBound retries a failed render bind (TEST ONLY)**
+
+ensureBound set bound true before calling BindToRenderStep, so a failed bind threw out of attach and stopped any later retry.
+ensureBound now wraps BindToRenderStep in pcall and resets bound to false on failure so a later attach can retry. Focused pass 12 round 20 test passes; all 443 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:27] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 19: PickaxeCarry.clearAttributes survives a destroyed character or tool (TEST ONLY)**
 
 clearAttributes called SetAttribute directly on character and tool, so a destroyed instance during unequip or respawn could raise an error out of the cleanup path.
