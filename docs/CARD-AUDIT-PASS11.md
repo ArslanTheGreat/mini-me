@@ -129,3 +129,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** reset the detail title to CARD when openDetail rejects a bad target
 - **Test:** `scripts/test/test_card_pass11_round18.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient resets the detail title to CARD on a rejected detail target. TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - title end cap
+
+- **Fault / gap:** the wide card title bar had a left bevel and base rule but its right end was open against the frame
+- **Fix:** add a 1 px dark Title end line at the right end of the title bar
+- **Test:** `scripts/test/test_card_pass11_round19.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** CardArt adds a Title end cap line at the right end of the wider card title bar. TEST ONLY, 0 Studio Play frames.
