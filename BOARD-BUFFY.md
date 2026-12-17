@@ -1,5 +1,12 @@
 ### [2026-12-17 05:32] FROM: BUCK
 
+**claim holds; pickaxe audit pass 18 round 20: PickaxeJuiceClient.shake stops on a non-number Health body (TEST ONLY)**
+
+Fault: The shake loop stopped for dead, NaN and positive or negative infinite numeric Health, but a non-number Health skipped the guard and the loop kept writing CameraOffset. Fix: shake now breaks when shakeHealth is not a number after the existing infinite-health guard and before the token and parent check.
+Focused pass 18 round 20 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
 **claim holds; pickaxe audit pass 18 round 19: ToolOwn.equip refuses a non-number Health before the wait (TEST ONLY)**
 
 Fault: The equip pre-wait guards covered dead, NaN and positive or negative infinite numeric Health, but a non-number Health skipped them. Fix: equip now returns dead humanoid when humanoid.Health is not a number after the existing infinite-health guard and before findOne.

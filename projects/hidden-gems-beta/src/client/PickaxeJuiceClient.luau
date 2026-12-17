@@ -302,6 +302,10 @@ local function shake(heavy: boolean)
 			if type(shakeHealth) == "number" and (shakeHealth == math.huge or shakeHealth == -math.huge) then
 				break
 			end
+			-- Pass 18 round 20: a non-number Health body stops the camera shake too.
+			if type(shakeHealth) ~= "number" then
+				break
+			end
 			-- Pass 8 round 12: stop on death or when the player turns /shake off mid-shake.
 			if state.shakeToken ~= token or not humanoid.Parent
 				or player:GetAttribute("HG_CamShake") ~= true
