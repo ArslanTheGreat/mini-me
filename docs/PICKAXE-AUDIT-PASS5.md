@@ -80,3 +80,10 @@
 - Fix: Add STAGE_LEAN { 0, -0.012, 0.012 } and LEAN_BLEND 0.09, swingLeanFor(stage) clamped to -0.03..0.03, smooth st.swingLean while swinging, add lean to side, expose lean in the pose and HG_PickCarryLean, and reset the field in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round11.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 12: Stage swing lift
+
+- Fault: All swings left the shoulder at one height with no per-stage loft, so left and right diagonals lacked a small lift.
+- Fix: Add STAGE_LIFT { 0, -0.006, 0.010 } and SWING_LIFT_BLEND 0.08, swingLiftFor(stage) clamped to -0.02..0.02, smooth st.swingLift while swinging, add lift to the pose, expose swingLift in the pose and HG_PickCarrySwingLift, and reset the field in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round12.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

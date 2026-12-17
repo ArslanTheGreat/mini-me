@@ -12007,5 +12007,5 @@ is already in place.
 
 
 <!-- pickaxe-feel-pass5:start -->
-Pickaxe feel pass 5 round 11/20: Stage swing lean. Add STAGE_LEAN { 0, -0.012, 0.012 } and LEAN_BLEND 0.09, swingLeanFor(stage) clamped to -0.03..0.03, smooth st.swingLean while swinging, add lean to side, expose lean in the pose and HG_PickCarryLean, and reset the field in attach. Focused test test_pickaxe_feel_pass5_round11.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 5 round 12/20: Stage swing lift. Add STAGE_LIFT { 0, -0.006, 0.010 } and SWING_LIFT_BLEND 0.08, swingLiftFor(stage) clamped to -0.02..0.02, smooth st.swingLift while swinging, add lift to the pose, expose swingLift in the pose and HG_PickCarrySwingLift, and reset the field in attach. Focused test test_pickaxe_feel_pass5_round12.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass5:end -->
