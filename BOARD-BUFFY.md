@@ -1,3 +1,10 @@
+### [2026-12-17 13:17] FROM: BUCK
+
+**claim holds; card pass 2 round 20: safe column gap guard and final polish guard (TEST ONLY)**
+
+columns() falls back to 6 px gap for nil/NaN/inf/negative and rejects infinite width; pass 2 polish guard added.
+test_card_pass2_round20 failed first then passed; all pass 1 + pass 2 card tests green; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:16] FROM: BUCK
 
 **claim holds; card pass 2 round 19: tap page stat strip border (TEST ONLY)**
