@@ -1,0 +1,173 @@
+--- a/projects/hidden-gems-beta/src/shared/CaveLight.luau
++++ b/projects/hidden-gems-beta/src/shared/CaveLight.luau
+@@ -52,11 +52,11 @@
+ 		clock = 14.5,
+-		brightness = 0.50,
+-		ambient = { 40, 34, 30 },
+-		outdoor = { 34, 30, 28 },
++		brightness = 0.80,
++		ambient = { 62, 54, 46 },
++		outdoor = { 46, 40, 34 },
+ 		fog = { 48, 44, 40 },
+ 		fogStart = 0,
+-		fogEnd = 200,
+-		exposure = 0.06,
+-		atmosDensity = 0.18,
+-		atmosHaze = 0.50,
++		fogEnd = 220,
++		exposure = 0.12,
++		atmosDensity = 0.15,
++		atmosHaze = 0.45,
+ 		atmosColour = { 132, 116, 96 },
+@@ -235,3 +235,9 @@
+ 		if level3 then vault = level3 end
+-		deepHall = nil
++		-- Deep cavern: all deep parts below the surface line, plus the hall and basin set pieces.
++		-- Parts above y -8 are the surface pads and signs, so the spawn and surface lanes stay day.
++		deepHall = union({
++			boundsBelow(workspace:FindFirstChild("HG_Hollow_Deep"), -8, 2),
++			boundsOf(workspace:FindFirstChild("HG_DeepHall_C")),
++			boundsOf(workspace:FindFirstChild("HG_BasinCrossing")),
++		})
+ 	end
+--- a/projects/hidden-gems-beta/src/server/ZoneLight.luau
++++ b/projects/hidden-gems-beta/src/server/ZoneLight.luau
+@@ -28,2 +28,3 @@
+ ZoneLight.STEP_SECONDS = 0.25
++ZoneLight.refresh = nil
+ 
+@@ -65,9 +66,3 @@
+ 
+-	local accrued = 0
+-	RunService.Heartbeat:Connect(function(dt)
+-		accrued += dt
+-		if accrued < ZoneLight.STEP_SECONDS then
+-			return
+-		end
+-		accrued = 0
++	local function syncZones()
+ 		local here = nil
+@@ -94,8 +89,34 @@
+ 			print("[ZoneLight] the last player left the workings; the surface clock takes the light back")
+-							if DayCycle then
+-									pcall(function()
+-											DayCycle.apply(DayCycle.hour(), true)
+-									end)
+-								end
++			if DayCycle then
++				pcall(function()
++					DayCycle.apply(DayCycle.hour(), true)
++				end)
++			end
+ 		end
++	end
++
++	-- A client asks for this the moment its own fade starts, so the surface clock is held before
++	-- DayCycle's next tick even after a straight teleport from the surface into a cave.
++	ZoneLight.refresh = syncZones
++	local sync = ReplicatedStorage:FindFirstChild("HG_CaveSync")
++	if not sync then
++		sync = Instance.new("RemoteEvent")
++		sync.Name = "HG_CaveSync"
++		sync.Parent = ReplicatedStorage
++	end
++	if sync:IsA("RemoteEvent") then
++		sync.OnServerEvent:Connect(function()
++			syncZones()
++		end)
++	end
++	syncZones()
++
++	local accrued = 0
++	RunService.Heartbeat:Connect(function(dt)
++		accrued += dt
++		if accrued < ZoneLight.STEP_SECONDS then
++			return
++		end
++		accrued = 0
++		syncZones()
+ 	end)
+--- a/projects/hidden-gems-beta/src/client/UndergroundLight.luau
++++ b/projects/hidden-gems-beta/src/client/UndergroundLight.luau
+@@ -27,2 +27,20 @@
+ 
++local caveSync = ReplicatedStorage:FindFirstChild("HG_CaveSync")
++if not caveSync then
++	local ok, found = pcall(function()
++		return ReplicatedStorage:WaitForChild("HG_CaveSync", 5)
++	end)
++	if ok then
++		caveSync = found
++	end
++end
++
++local function askServer()
++	if caveSync and caveSync:IsA("RemoteEvent") then
++		pcall(function()
++			caveSync:FireServer()
++		end)
++	end
++end
++
+ local player = Players.LocalPlayer
+@@ -111,2 +129,3 @@
+ local area = nil
++local activePreset = nil
+ local fading = false
+@@ -180,2 +199,3 @@
+ 	end
++	activePreset = preset
+ 	fadeTo({
+@@ -194,2 +214,3 @@
+ local function leave(name)
++	activePreset = nil
+ 	fadeTo(surface, nil)
+@@ -208,2 +229,8 @@
+ RunService.Heartbeat:Connect(function(dt)
++	-- The server holds its surface clock when a cave starts. If a surface write slipped in before the
++	-- hold (for example on a straight teleport), put the preset clock back at once so the sun and sky
++	-- match the cave light already fading in.
++	if area and activePreset and math.abs(Lighting.ClockTime - activePreset.clock) > 0.01 then
++		Lighting.ClockTime = activePreset.clock
++	end
+ 	accrued += dt
+@@ -232,2 +259,3 @@
+ 	workspace:SetAttribute("HG_Zone", if here then "cavern" else "surface")
++	askServer()
+ 	if here then
+--- a/projects/hidden-gems-beta/src/server/FallSave.luau
++++ b/projects/hidden-gems-beta/src/server/FallSave.luau
+@@ -18,2 +18,3 @@
+ local stuck = {}           -- [player] = { n = saves in a row, at = os.clock }
++local prevPos = {}          -- [player] = last frame position, to spot a teleport
+ 
+@@ -29,2 +30,5 @@
+ 	{ "fall rig", Vector3.new(6000, 400, 6000) },
++	{ "Hollow shaft landing", Vector3.new(-12, -24, -460) },
++	{ "Hollow deep hall", Vector3.new(-250, -282, -760) },
++	{ "Hollow lantern vault", Vector3.new(35, -120, 296) },
+ }
+@@ -149,2 +153,6 @@
+ 			local rec = last[player]
++			local pos = root.Position
++			local oldPos = prevPos[player]
++			local jump = if oldPos then (pos - oldPos).Magnitude else 0
++			prevPos[player] = pos
+ 			-- Pass 99: a single step of more than 60 studs sideways or up is a teleport, not a fall. Forget the
+@@ -154,4 +162,10 @@
+ 				local moved = (root.Position - rec.cf.Position).Magnitude
+-				if moved > 60 and root.Position.Y > rec.cf.Position.Y - DROP then
+-					print(string.format("[FallSave] forgot ground after a move of %.1f studs", moved))
++				-- Hollow Lanterns: the Deep Road gate and any straight warp move the player in one frame.
++				-- That is a door, not a fall: forget the old ground so the rescue does not pull him back.
++				local gateAt = player:GetAttribute("HG_DeepGateAt")
++				local byGate = type(gateAt) == "number" and (now - gateAt) < 2
++				local byJump = jump > 45
++				if byGate or byJump or (moved > 60 and root.Position.Y > rec.cf.Position.Y - DROP) then
++					local how = if byGate then "deep gate" elseif byJump then "teleport" else "move"
++					print(string.format("[FallSave] forgot ground after a %s of %.1f studs", how, moved))
+ 					last[player] = nil
+@@ -214,2 +228,3 @@
+ 		stuck[player] = nil
++		prevPos[player] = nil
+ 	end)
