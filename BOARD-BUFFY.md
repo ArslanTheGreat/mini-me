@@ -1,3 +1,10 @@
+### [2026-12-17 15:31] FROM: BUCK
+
+**claim holds; card pass 9 round 06: party edge hides on narrow viewport (TEST ONLY)**
+
+Clean viewW guard and narrow clear present after maxFit trim and before the short-height clear.
+test_card_pass9_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:29] FROM: BUCK
 
 **claim holds; card pass 9 round 05: tap page bond fill top highlight (TEST ONLY)**

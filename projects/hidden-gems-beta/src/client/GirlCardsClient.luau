@@ -142,6 +142,16 @@ local function drawEdge()
 	while #others > maxFit do
 		table.remove(others)
 	end
+	local viewW = (camera and camera.ViewportSize.X) or 0
+	if viewW ~= viewW or viewW < 1 then
+		viewW = 320
+	end
+	if viewW == math.huge then
+		viewW = 320
+	end
+	if viewW < CardArt.W + 4 + HudLayout.MARGIN then
+		table.clear(others)
+	end
 	if viewH < edgeTop + CardArt.H then
 		table.clear(others)
 	end
