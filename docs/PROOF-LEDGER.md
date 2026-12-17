@@ -1360,4 +1360,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 4 | 6 | Fault: BETA FallControl could pass nil player. Fix: missing-player guard returns 0 for Count and nil otherwise before normal branches. | 1597204d | TEST ONLY |
 | world pass 4 | 7 | Fault: BETA UndergroundLight.leave accepted NaN/inf HG_Hour. Fix: finite hour guard before clock restore, matching map. | d7b0b3f9 | TEST ONLY |
 | world pass 4 | 8 | Fault: BETA UndergroundLight had no activePreset clock hold. Fix: store/clear activePreset and restore preset clock on drift like map. | 98d0b38c | TEST ONLY |
-| world pass 4 | 9 | Fault: BETA UndergroundLight treated freshAreas nil as surface. Fix: guard areasNow with early return before pick like map. | pending | TEST ONLY |
+| world pass 4 | 9 | Fault: BETA UndergroundLight treated freshAreas nil as surface. Fix: guard areasNow with early return before pick like map. | 4602314d | TEST ONLY |
+| world pass 4 | 10 | Fault: BETA lantern cage and core blocked/queryable. Fix: non-blocking flags on cage and core (Transparency 0.1 kept), matching map. | pending | TEST ONLY |

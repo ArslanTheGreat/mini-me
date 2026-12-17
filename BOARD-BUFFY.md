@@ -1,3 +1,9 @@
+### [2026-12-17 14:49] FROM: BUCK
+
+**claim holds; world pass 4 round 10: BETA cavern lantern cage and core no longer block (TEST ONLY)**
+
+BETA VillageCavern.luau lantern cage and Core now carry non-colliding/non-query/non-touch flags, core Transparency 0.1 kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:48] FROM: BUCK
 
 **claim holds; world pass 4 round 9: BETA UndergroundLight respects area list backoff (TEST ONLY)**

@@ -400,7 +400,7 @@ local function lantern(parent: Instance, cf: CFrame)
 	light.Color = Color3.fromRGB(195, 150, 100)
 	light.Shadows = false
 	light.Parent = bulb
-	part(parent, "Lantern cage", Vector3.new(1.2, 0.3, 1.2), cf * CFrame.new(0, 0.85, 0), IRON, Enum.Material.CorrodedMetal)
+	part(parent, "Lantern cage", Vector3.new(1.2, 0.3, 1.2), cf * CFrame.new(0, 0.85, 0), IRON, Enum.Material.CorrodedMetal, { CanCollide = false, CanQuery = false, CanTouch = false })
 end
 
 -- The seam look is the same on every tier: a pale cut face turned to the open side, the rock shards
@@ -485,7 +485,7 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 	end
 
 	-- the core sits proud of the face and carries the cluster's one light
-	local core = part(model, "Core", Vector3.new(1.1, 2.6, 1.1), cf * CFrame.new(0, 1.5, 1.5), tier.seamColor, Enum.Material.Neon, { Transparency = 0.1 })
+	local core = part(model, "Core", Vector3.new(1.1, 2.6, 1.1), cf * CFrame.new(0, 1.5, 1.5), tier.seamColor, Enum.Material.Neon, { Transparency = 0.1, CanCollide = false, CanQuery = false, CanTouch = false })
 	model.PrimaryPart = core
 	local light = Instance.new("PointLight")
 	light.Name = "Glow"
