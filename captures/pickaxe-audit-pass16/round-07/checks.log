@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 16 ROUND 07
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass16_round07.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round07  # before fix
+F
+======================================================================
+FAIL: test_attach_refuses_invalid_health (scripts.test.test_pickaxe_pass16_round07.PickaxePass16Round07Test.test_attach_refuses_invalid_health)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass16_round07.py", line 23, in test_attach_refuses_invalid_health
+    self.assertIn(guard, fn)
+AssertionError: 'if type(health) ~= "number" or not (health > 0) or health == math.huge then' not found in 'function PickaxeCarry.attach(tool, character)\n\tif not tool or not character then\n\t\treturn nil\n\tend\n\t\n\tif not character.Parent then\n\t\treturn nil\n\tend\n\tif not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\treturn nil\n\tend\n\tif tool.Parent ~= character then\n\t\treturn nil\n\tend\n\t\n\tif tool.Enabled == false then\n\t\treturn nil\n\tend\n\t\n\tlocal handle = tool:FindFirstChild("Handle")\n\tif not handle or not handle:IsA("BasePart") then\n\t\treturn nil\n\tend\n\t\n\tif handle.Parent ~= tool then\n\t\treturn nil\n\tend\n\t\n\tif handle.Transparency >= 1 or handle.LocalTransparencyModifier >= 1 then\n\t\treturn nil\n\tend\n\tlocal attr = tool:GetAttribute("GripC0")\n\t\n\tlocal rest = if finiteCFrame(attr) then attr else nil\n\tif state and state.tool == tool and state.character == character then\n\t\tif rest then\n\t\t\tstate.restC0 = rest\n\t\tend\n\t\t\n\t\tensureBound()\n\t\treturn state\n\tend\n\tif state then\n\t\tdisconnectDied(state)\n\t\trestore(state)\n\t\tclearAttributes(state.character, state.tool)\n\tend\n\tstate = {\n\t\ttool = tool,\n\t\tcharacter = character,\n\t\tweight = 0,\n\t\ttarget = 1,\n\t\tcarrying = false,\n\t\trestC0 = rest,\n\t\tarm = nil,\n\t\ttorso = nil,\n\t\thandle = nil,\n\t\tjoint = nil,\n\t\tdiedConn = nil,\n\t\thum = nil,\n\t}\n\tlocal hum = character:FindFirstChildOfClass("Humanoid")\n\tstate.hum = hum\n\tif hum then\n\t\tstate.diedConn = hum.Died:Connect(function()\n\t\t\t\n\t\t\tif state and state.tool == tool and state.character == character then\n\t\t\t\tPickaxeCarry.detach(tool, character)\n\t\t\tend\n\t\tend)\n\tend\n\tensureBound()\n\treturn state\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round07  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 captures/p16_pickaxe.py 7  # after fix
+----------------------------------------------------------------------
+Ran 510 tests in 0.586s
+
+OK

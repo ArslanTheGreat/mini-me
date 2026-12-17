@@ -444,6 +444,14 @@ function PickaxeCarry.attach(tool, character)
 	if handle.Transparency >= 1 or handle.LocalTransparencyModifier >= 1 then
 		return nil
 	end
+	-- Pass 16 round 7: a dead or non-finite Health body cannot bind shoulder carry.
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	if hum then
+		local health = hum.Health
+		if type(health) ~= "number" or not (health > 0) or health == math.huge then
+			return nil
+		end
+	end
 	local attr = tool:GetAttribute("GripC0")
 	-- Pass 12 round 8: ignore a non-finite GripC0 instead of poisoning the rest pose.
 	local rest = if finiteCFrame(attr) then attr else nil

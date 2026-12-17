@@ -1,5 +1,12 @@
 ### [2026-12-17 03:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 07: PickaxeSwing.attach and PickaxeCarry.attach refuse a dead or non-finite Health body (TEST ONLY)**
+
+Both attach functions bound a swing anchor or carry state to a Humanoid whose Health was dead, NaN, non-number or infinite, unlike their target and play gates.
+Both attach functions now read the Humanoid Health when present and return nil before anchoring or storing carry state unless Health is a finite positive number. Focused pass 16 round 07 test passes; all 510 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 06: PickaxeSwing validates server wall time and keeps contact delay non-negative (TEST ONLY)**
 
 A non-finite GetServerTimeNow result at start or contact poisoned HG_SwingStartWall, HG_MarkerWall and HG_ContactDelay, and a rolled-back wall clock could publish a negative contact delay.

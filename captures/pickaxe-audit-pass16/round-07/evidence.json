@@ -1,0 +1,40 @@
+{
+  "pass": 16,
+  "round": 7,
+  "title": "PickaxeSwing.attach and PickaxeCarry.attach refuse a dead or non-finite Health body",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "Both attach functions bound a swing anchor or carry state to a Humanoid whose Health was dead, NaN, non-number or infinite, unlike their target and play gates.",
+  "fix": "Both attach functions now read the Humanoid Health when present and return nil before anchoring or storing carry state unless Health is a finite positive number.",
+  "test_file": "scripts/test/test_pickaxe_pass16_round07.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass16_round07",
+  "pickaxe_tests": 510,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 510 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass16/round-07/checks.log",
+    "captures/pickaxe-audit-pass16/round-07/evidence.json",
+    "captures/pickaxe-audit-pass16/round-07/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "projects/hidden-gems/Shared/PickaxeSwing.luau",
+    "scripts/test/test_pickaxe_pass16_round07.py"
+  ]
+}
