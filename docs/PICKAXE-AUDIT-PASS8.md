@@ -38,3 +38,10 @@
 - Fix: Add LAND_HEAD 0.03 and subtract land * landHead * carryWeight from headLift after the landing dip.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round05.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 06: Air rise head set
+
+- Fault: Rising in the air left the carry head flat while falling had a float, so the jump read one-sided.
+- Fix: Add AIR_RISE_HEAD 0.02, compute rise from negative fall speed and subtract air * rise * airRiseHead * carryWeight from headBack after the air fall lift.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round06.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
