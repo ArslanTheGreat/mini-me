@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:12 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4121 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 14:12 Central (Thursday) (BUCK) - world audit pass 2 round 13 (TEST ONLY)
 
 - **Round 13:** DeepWell portal face/beam lights in BETA and map now use Brightness 1.25/1.15 (was 2.4/1.6), ranges and colours kept; copies identical; test_world_pass3_round13 failed first then 2 OK.
