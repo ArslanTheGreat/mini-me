@@ -3,8 +3,47 @@
 **claim holds; pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)**
 
 adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING hot rows; slash and sparks use Juice.hitHot(stage) as their hot colour. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+### [2026-12-17 13:57] FROM: BUCK
+
+**claim holds; card pass 4 round 08: grid width positive floor (TEST ONLY)**
+
+GirlCardsClient clamps gridW to at least 1 before column math; viewport fallback and columns guard kept.
+test_card_pass4_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:57] FROM: BUCK
+
+**claim holds; card pass 4 round 07: card back inset hairline (TEST ONLY)**
+
+GirlCompanions adds a quiet Back inset hairline inside the floating card back plate.
+test_card_pass4_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:56] FROM: BUCK
+
+**claim holds; card pass 4 round 06: billboard card back edge (TEST ONLY)**
+
+GirlCompanions adds a thin neutral stone Back edge UIStroke to the floating card back plate.
+test_card_pass4_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:56] FROM: BUCK
+
+**claim holds; card pass 4 round 05: rarity band foot (TEST ONLY)**
+
+CardArt adds a 3 x 1 rank-colour Band foot at 6, 134 closing the left rarity band; static.
+test_card_pass4_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:56] FROM: BUCK
+
+**claim holds; card pass 4 round 04: rarity word dark stroke (TEST ONLY)**
+
+CardArt adds a dark text stroke to the rarity word at 0.7 transparency; font and colours kept.
+test_card_pass4_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:55] FROM: BUCK
+
+**claim holds; card pass 4 round 03: rank badge outline (TEST ONLY)**
+
+CardArt adds a quiet rank-colour Badge edge UIStroke to the rank badge; box and letter kept.
+test_card_pass4_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 **claim holds; pickaxe feel pass 3 round 14: spark core heat follows the stage row (TEST ONLY)**
 

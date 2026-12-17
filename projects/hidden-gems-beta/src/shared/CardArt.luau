@@ -154,6 +154,8 @@ CardArt.SHINE_NOTCH = { x = 69, y = 100, w = 1, h = 4 }
 CardArt.RARITY_EDGE = { x = 6, y = 104, w = 84, h = 1 }
 -- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
 CardArt.BAND = { x = 6, y = 6, w = 3, h = 128 }
+-- pass 4: 3 x 1 rank-colour foot closes the bottom of the rarity band
+CardArt.BAND_FOOT = { x = 6, y = 134, w = 3, h = 1 }
 CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
 -- pass 232: round dark medallion plate behind the shape token
 CardArt.TOKEN_PLATE = { x = 78, y = 38, w = 14, h = 14 }
@@ -709,6 +711,10 @@ function CardArt.draw(parent, g, opts)
 	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),
 		UDim2.fromOffset(CardArt.BAND.w, CardArt.BAND.h), rank.colour)
 	band.ZIndex = 3
+	local bandFoot = frame(root, "Band foot", UDim2.fromOffset(CardArt.BAND_FOOT.x, CardArt.BAND_FOOT.y),
+		UDim2.fromOffset(CardArt.BAND_FOOT.w, CardArt.BAND_FOOT.h), rank.colour)
+	bandFoot.BackgroundTransparency = 0.45
+	bandFoot.ZIndex = 4
 
 	-- 4. the shape token in the top right corner of the art, on a dark round medallion plate
 	local tokenPlate = frame(root, "Token plate", UDim2.fromOffset(CardArt.TOKEN_PLATE.x, CardArt.TOKEN_PLATE.y),
@@ -750,12 +756,21 @@ function CardArt.draw(parent, g, opts)
 	local wordLabel = line(root, "Rarity", CardArt.RARITY.x, CardArt.RARITY.y, CardArt.RARITY.w, CardArt.RARITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
 	wordLabel.ZIndex = 5
+	wordLabel.TextStrokeColor3 = TITLE_BAR_INK
+	wordLabel.TextStrokeTransparency = 0.7
 	local rankTick = frame(root, "Rank tick", UDim2.fromOffset(69, 94), UDim2.fromOffset(1, 8), FRAME_RIM)
 	rankTick.BackgroundTransparency = 0.4
 	rankTick.ZIndex = 4
 	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
 	rankBadge.ZIndex = 5
+	local badgeEdge = Instance.new("UIStroke")
+	badgeEdge.Name = "Badge edge"
+	badgeEdge.Color = rank.colour
+	badgeEdge.Thickness = 1
+	badgeEdge.Transparency = 0.55
+	badgeEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	badgeEdge.Parent = rankBadge
 
 	-- 6b. the ability line in the text box: the short ability name at 12 px BuilderSansBold, never cut
 	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,

@@ -26,4 +26,46 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round02.py` failed first, then passed; pass 2 round 4 and pass 3 round 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - rank badge stone outline
+
+- **Fault / gap:** the rank badge letter had no edge of its own, so on busy ranks it blended into the rarity strip and sheen.
+- **Fix:** added a `Badge edge` `UIStroke` on `rankBadge` in `rank.colour`, thickness 1, 0.55 transparency, Border mode, after the badge ZIndex. Badge box, letter, rank tick and sheen stay.
+- **Test:** `scripts/test/test_card_pass4_round03.py` failed first, then passed; pass 2 round 9 and pass 3 round 15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - rarity word dark stroke
+
+- **Fault / gap:** the rarity word was flat rank colour on the dark strip with no edge, so thin letters lost clarity on bright ranks.
+- **Fix:** added a dark `TITLE_BAR_INK` stroke on `wordLabel` at 0.7 transparency after its ZIndex. Font, size, colour, rank tick and badge stay.
+- **Test:** `scripts/test/test_card_pass4_round04.py` failed first, then passed; pass 3 rounds 15 and 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - rarity band foot
+
+- **Fault / gap:** the 3 px rank band ran down the left edge and stopped square at the bottom, so the rarity cue ended flat.
+- **Fix:** added `CardArt.BAND_FOOT = { x = 6, y = 134, w = 3, h = 1 }` and a `Band foot` frame in `rank.colour` at 0.45 transparency, ZIndex 4, closing the band inside the frame. Band size, shape token, strip and badge stay.
+- **Test:** `scripts/test/test_card_pass4_round05.py` failed first, then passed; pass 1 round 7 and pass 3 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - billboard card back stone edge
+
+- **Fault / gap:** the card back plate had only a dark fill, so against bright sky its outline dissolved and the floating card lost its silhouette.
+- **Fix:** added a `Back edge` `UIStroke` on the `Card back` frame in neutral stone `Color3.fromRGB(110, 103, 92)`, thickness 1, 0.6 transparency, Border mode, after the corner. Back size, fill, radius and holder stay.
+- **Test:** `scripts/test/test_card_pass4_round06.py` failed first, then passed; pass 1 round 13 and pass 3 round 3 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - billboard card back inset hairline
+
+- **Fault / gap:** after the outer edge, the card back was still a plain dark plate with no inner frame, unlike the framed card face in front of it.
+- **Fix:** added a transparent `Back inset` frame inside `Card back` at scale 0.9 x 0.92, centred, radius 0.07, ZIndex 0, with a 1 px `Color3.fromRGB(54, 47, 40)` `UIStroke` at 0.5 transparency in Border mode. Outer plate, edge, holder and face stay.
+- **Test:** `scripts/test/test_card_pass4_round07.py` failed first, then passed; pass 1 round 13 and pass 3 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - grid width positive floor
+
+- **Fault / gap:** if the scroll, page and camera widths were all zero or negative on an early or odd frame, `gridW` could fall below 1 and rely on the column helper alone.
+- **Fix:** added `gridW = math.max(1, gridW)` after the viewport fallback and before `CardArt.columns`. The existing fallback line and `CardArt.columns` guard stay.
+- **Test:** `scripts/test/test_card_pass4_round08.py` failed first, then passed; pass 1 rounds 14 and 15 and pass 3 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
