@@ -813,19 +813,45 @@ local function sweepCheck(player: Player)
 	if s.step <= #STEPS then
 		return
 	end
-	local nodes = workspace:FindFirstChild("BETA_Nodes")
-	if not nodes then
-		return
-	end
 	local total, spent = {}, {}
-	for _, m in ipairs(nodes:GetChildren()) do
-		if m:IsA("Model") and m:GetAttribute("Cavern") and not m:GetAttribute("Pocket") then
-			local tier = m:GetAttribute("SeamTier")
-			if type(tier) == "string" then
-				total[tier] = (total[tier] or 0) + 1
-				if m:GetAttribute("Spent") then
-					spent[tier] = (spent[tier] or 0) + 1
-				end
+	local seen = {}
+	local function note(m)
+		if not m or seen[m] or not m:IsA("Model") then
+			return
+		end
+		if m:GetAttribute("Pocket") then
+			return
+		end
+		local tier = m:GetAttribute("SeamTier")
+		if type(tier) == "string" then
+			seen[m] = true
+			total[tier] = (total[tier] or 0) + 1
+			if m:GetAttribute("Spent") then
+				spent[tier] = (spent[tier] or 0) + 1
+			end
+		end
+	end
+	local gotAll = false
+	local okSeams, SeamList = pcall(function()
+		return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams"))
+	end)
+	if okSeams and SeamList and type(SeamList.all) == "function" then
+		local okAll, entries = pcall(SeamList.all)
+		if okAll and type(entries) == "table" then
+			gotAll = true
+			for _, entry in ipairs(entries) do
+				note(entry.model or entry)
+			end
+		end
+	end
+	if not gotAll then
+		local nodes = workspace:FindFirstChild("BETA_Nodes")
+		if not nodes then
+			return
+		end
+		for _, m in ipairs(nodes:GetChildren()) do
+			if m:IsA("Model") and m:GetAttribute("Cavern") then
+				note(m)
 			end
 		end
 	end
@@ -834,15 +860,21 @@ local function sweepCheck(player: Player)
 			local slot = s.daily[3]
 			local task = DAILY[3]
 			local win = math.floor(now() / task.period)
+			local changed = false
 			if slot.win ~= win then
 				slot.win = win
 				slot.have = 0
 				slot.paid = false
+				changed = true
 			end
 			if slot.have < 1 then
 				slot.have = 1
 				s.sweepTier = tier
+				changed = true
 				print(string.format("[Guide] %s cleared every seam in %s (%d seams)", player.Name, tier, count))
+			end
+			if changed then
+				stash(player, s, true)
 			end
 			return
 		end
@@ -851,17 +883,31 @@ end
 
 local function payDaily(player: Player)
 	local s = record(player)
+	local paid = false
+	local well = deepWell()
+	if not well then
+		-- no well means no payout yet; leave completed slots unpaid so the next tick pays once.
+		return
+	end
 	for index, task in ipairs(DAILY) do
 		local slot = s.daily[index]
 		if not slot.paid and slot.have >= task.goal then
-			slot.paid = true
-			local well = deepWell()
-			if well then
-				local total = well.addDust(player, task.reward)
-				s.lastDust = player:GetAttribute(DUST_ATTR) or s.lastDust
+			local beforeDust = tonumber(player:GetAttribute(DUST_ATTR)) or s.lastDust or 0
+			local ok, total = pcall(function()
+				return well.addDust(player, task.reward)
+			end)
+			if ok and type(total) == "number" and total > beforeDust then
+				slot.paid = true
+				paid = true
+				s.lastDust = player:GetAttribute(DUST_ATTR) or total
 				print(string.format("[Guide] %s finished field work %s, paid %d Shards, Shards now %d", player.Name, task.key, task.reward, total))
+			else
+				print(string.format("[Guide] %s field work %s reward failed, will retry", player.Name, task.key))
 			end
 		end
+	end
+	if paid then
+		stash(player, s, true)
 	end
 end
 
@@ -1025,7 +1071,9 @@ local function tick()
 		local ch = player.Character
 		local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
 		if root and (root :: BasePart).Position.Y < -55 then
-			if s.dark < 1 then
+			-- only count the dark tier while its step is accepted, so an early descent does not finish it on accept.
+			local step = STEPS[s.step]
+			if step and step.key == "dark_tier" and s.accepted and s.dark < 1 then
 				s.dark = 1
 				print("[Guide] " .. player.Name .. " reached the dark basalt tier")
 			end

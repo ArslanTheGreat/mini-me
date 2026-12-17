@@ -1,3 +1,27 @@
+### [2026-12-17 15:25] FROM: BUCK
+
+**claim holds; world pass 5 round 16: FallSave watch connection cleanup (TEST ONLY)**
+
+Ported the map watchConns table, stale character guard, and disconnect cleanup on PlayerRemoving to BETA FallSave.
+
+### [2026-12-17 15:25] FROM: BUCK
+
+**claim holds; world pass 5 round 15: dark tier only on accepted step (TEST ONLY)**
+
+Ported the map guard: only set s.dark when STEPS[s.step].key is dark_tier and s.accepted is true.
+
+### [2026-12-17 15:25] FROM: BUCK
+
+**claim holds; world pass 5 round 14: sweep reads Seams.all (TEST ONLY)**
+
+Ported the map sweepCheck: Seams.all with BETA_Nodes fallback, seen dedupe, changed flag and stash.
+
+### [2026-12-17 15:25] FROM: BUCK
+
+**claim holds; world pass 5 round 13: daily pay retries without well (TEST ONLY)**
+
+Ported the map payDaily retry: return when no well, keep slots unpaid, pay inside pcall, mark paid only when dust rises, stash only when paid.
+
 ### [2026-12-17 15:23] FROM: BUCK
 
 **claim holds; world pass 5 round 12: accept toast feedback (TEST ONLY)**

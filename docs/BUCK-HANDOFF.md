@@ -1,3 +1,23 @@
+## Update 2026-12-17 15:25 Central (Thursday) (BUCK) - world audit pass 5 round 16 (TEST ONLY)
+
+- Fault: BETA FallSave leaked CharacterAdded connections and old callbacks could clear new state. Fix: BETA ports map watchConns guard and cleanup.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:25 Central (Thursday) (BUCK) - world audit pass 5 round 15 (TEST ONLY)
+
+- Fault: BETA counted early descent before dark_tier accept. Fix: BETA requires accepted dark_tier step like map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:25 Central (Thursday) (BUCK) - world audit pass 5 round 14 (TEST ONLY)
+
+- Fault: BETA sweepCheck skipped Seams.all and did not stash changes. Fix: BETA ports map Seams.all sweep and stash.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:25 Central (Thursday) (BUCK) - world audit pass 5 round 13 (TEST ONLY)
+
+- Fault: BETA payDaily lost rewards with no well or failed addDust. Fix: BETA ports map retry and paid guard.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:23 Central (Thursday) (BUCK) - world audit pass 5 round 12 (TEST ONLY)
 
 - Fault: BETA accept had no toast feedback. Fix: BETA sets accepted and already-active starter toasts like map.
