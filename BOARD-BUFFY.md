@@ -1,5 +1,12 @@
 ### [2026-12-17 14:42] FROM: BUCK
 
+**claim holds; card pass 6 round 20: blank face name fallback and pass 6 guard (TEST ONLY)**
+
+Fault/gap: a string name of spaces only showed a blank face name with no fallback, and pass 6 had no single guard. Fix: a string name with no visible character falls back to string girl id, non-string name stays empty; add round 20 guard for parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans, one TextScaled, pass 6 markers and all 20 tests. No Boofy read-only file touched.
+test_card_pass6_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:42] FROM: BUCK
+
 **claim holds; card pass 6 round 19: ability colon head whitespace guard (TEST ONLY)**
 
 Fault/gap: ability text like "  : Cut" matched a blank head before the colon, leaving the card face ability line with only spaces. Fix: accept the colon split only when head has a visible character; otherwise keep the full cleaned sentence as the ability name. Pinned raw and full clean lines kept. No Boofy read-only file touched.

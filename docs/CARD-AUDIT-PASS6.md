@@ -137,4 +137,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round19.py` failed first, then passed; test_card_pass4_round20, test_card_pass1_round08 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - blank face name fallback and pass 6 guard
+
+- **Fault / gap:** a string name of spaces only left the card face name blank, and pass 6 had no single guard test.
+- **Fix:** a string name with no visible character now falls back to the string girl id while a non-string name stays empty; added `test_card_pass6_round20.py` with this check plus the pass 6 guard over BETA/map parity, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans fonts only, one `TextScaled = true`, pass 6 markers and all 20 round tests.
+- **Test:** `scripts/test/test_card_pass6_round20.py` failed first, then passed; test_card_pass5_round05, test_card_pass5_round01 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
