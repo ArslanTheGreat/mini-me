@@ -1380,3 +1380,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 4 v794 | 14 | Fault: animateIdle tracked any player within flat distance, so a stander looked up at someone on another level. Fix: idle head tracking only follows a player within 4 studs in height, otherwise it uses the ambient scan. | pending | TEST ONLY |
 | npc pass 4 v794 | 15 | Fault: walkers stored no eye frames and animateWalk never blinked. Fix: walkLoop stores eyes and a clock, and animateWalk calls blinkEyes. | pending | TEST ONLY |
 | npc pass 4 v794 | 16 | Fault: closing a talk left the old HG_LastLine value on the model. Fix: the second-press close branch clears HG_LastLine before sending the empty close. | pending | TEST ONLY |
+| npc pass 4 v794 | 17 | Fault: TalkBox showed the same line twice when a talk list repeated it. Fix: TalkBox tracks seenLine and keeps only the first copy of each line. | pending | TEST ONLY |
