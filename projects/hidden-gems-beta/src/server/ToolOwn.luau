@@ -500,6 +500,10 @@ function ToolOwn.start()
 				if type(hum.Health) == "number" and not (hum.Health > 0) then
 					return
 				end
+				-- Pass 18 round 18: a non-number or infinite Health body is not living.
+				if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then
+					return
+				end
 				ToolOwn.sync(player)
 				if player.Character == char and char.Parent then
 					pcall(ToolOwn.equip, player, "pickaxe")
