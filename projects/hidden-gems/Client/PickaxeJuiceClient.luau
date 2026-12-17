@@ -1022,6 +1022,14 @@ local function seamNear(at: Vector3)
 	return best
 end
 
+-- Pass 21 round 13: a corrupted criticalColour must not reach a TextColor3 write.
+local function criticalColour(): Color3
+	if typeof(CONFIG.criticalColour) == "Color3" then
+		return CONFIG.criticalColour
+	end
+	return Color3.fromRGB(255, 214, 120)
+end
+
 local function floatNumber(at: Vector3, points: number, critical: boolean)
 	if not Juice.on("numbers") then
 		return
@@ -1054,7 +1062,7 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 	host.CFrame = CFrame.new(at)
 	slot.billboard.Enabled = true
 	label.TextSize = if critical then criticalSize else numberSize
-	label.TextColor3 = if critical then CONFIG.criticalColour else Color3.fromRGB(246, 240, 230)
+	label.TextColor3 = if critical then criticalColour() else Color3.fromRGB(246, 240, 230)
 	label.TextStrokeTransparency = 0.35
 	label.TextTransparency = 0
 	label.Text = if critical then "CRITICAL " .. tostring(points) else tostring(points)
@@ -1101,7 +1109,7 @@ banner.BorderSizePixel = 0
 banner.Font = Enum.Font.GothamBlack
 banner.TextSize = 18
 banner.TextTruncate = Enum.TextTruncate.AtEnd
-banner.TextColor3 = CONFIG.criticalColour
+banner.TextColor3 = criticalColour()
 banner.Text = ""
 banner.Visible = false
 banner.Parent = gui
