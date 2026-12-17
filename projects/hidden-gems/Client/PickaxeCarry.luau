@@ -370,6 +370,10 @@ function PickaxeCarry.attach(tool, character)
 	if not tool or not character then
 		return nil
 	end
+	-- Pass 13 round 18: a detached or destroyed character cannot carry a pickaxe.
+	if not character.Parent then
+		return nil
+	end
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return nil
 	end

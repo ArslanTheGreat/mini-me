@@ -1,0 +1,38 @@
+{
+  "pass": 13,
+  "round": 18,
+  "title": "PickaxeCarry.attach requires a parented character",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PickaxeCarry.attach checked tool.Parent == character but not character.Parent, so it could bind carry state and a Died connection to a detached or destroyed character.",
+  "fix": "PickaxeCarry.attach now returns nil when character.Parent is nil.",
+  "test_file": "scripts/test/test_pickaxe_pass13_round18.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass13_round18",
+  "pickaxe_tests": 461,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 461 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass13/round-18/checks.log",
+    "captures/pickaxe-audit-pass13/round-18/evidence.json",
+    "captures/pickaxe-audit-pass13/round-18/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "scripts/test/test_pickaxe_pass13_round18.py"
+  ]
+}

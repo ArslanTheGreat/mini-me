@@ -1,5 +1,12 @@
 ### [2026-12-17 02:01] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 18: PickaxeCarry.attach requires a parented character (TEST ONLY)**
+
+PickaxeCarry.attach checked tool.Parent == character but not character.Parent, so it could bind carry state and a Died connection to a detached or destroyed character.
+PickaxeCarry.attach now returns nil when character.Parent is nil. Focused pass 13 round 18 test passes; all 461 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 17: PickaxeClient clears equippedChar when the pickaxe leaves the character (TEST ONLY)**
 
 When the pickaxe was removed from the character, the watcher detached swing and carry but kept equippedChar[tool] pointing at the old character, so a later Unequipped could detach against a stale body.
