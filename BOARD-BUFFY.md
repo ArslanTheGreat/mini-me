@@ -1,5 +1,12 @@
 ### [2026-12-17 01:16] FROM: BUCK
 
+**claim holds; movement audit pass 18 round 04 sanitizes SprintStamina dt and multiplier**
+
+SprintStamina.step and spend clamp non-finite dt; spend rejects non-finite multiplier scale.
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
+### [2026-12-17 01:16] FROM: BUCK
+
 **claim holds; movement audit pass 18 round 03 sanitizes Parkour unit and step inputs**
 
 Parkour.unit rejects non-finite move components; step clamps non-finite dt and speed to finite defaults.

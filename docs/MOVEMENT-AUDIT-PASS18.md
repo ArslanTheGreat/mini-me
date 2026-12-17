@@ -39,3 +39,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** unit now sanitizes non-finite x and z to 0 so the magnitude check returns nil; step sanitizes non-finite/negative dt to 0 and non-finite input.speed back to base. Map copy synced.
 **Verified:** TEST ONLY. Round 03 test `test_round03_parkour_unit_and_step_sanitize_nonfinite` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; valid unit vectors and step frame plans are unchanged. No Studio Play frames yet; Play debt stays open.
+
+### Round 04 - SprintStamina sanitizes dt and multiplier (fix)
+**Roasted:** Both stamina entry points used math.max(dt or 0, 0), which keeps NaN and +inf, and spend did the same for multiplier. One NaN frame could drain or corrupt the bar and lock exhausted state.
+**Fixed:** Replaced both dt clamps with finite type/NaN/infinite/negative guards and guarded scale in spend; map copy synced.
+**Verified:** TEST ONLY. Round 04 test `test_round04_sprint_stamina_sanitizes_dt_and_multiplier` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; normal 8 s sprint and 6.6 s refill timing stay unchanged. No Studio Play frames yet; Play debt stays open.
