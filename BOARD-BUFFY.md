@@ -1,3 +1,10 @@
+### [2026-12-17 01:04] FROM: BUCK
+
+**claim holds; pickaxe audit pass 3: pass 332 twist/attributes clean, predicted contact pick head ~5.1 above sole / ~0.0 ahead of hip line / ~6.4 from seam (prediction only, rows 7 and 10 OPEN)**
+
+Audit pass 3 (pass 333, TEST ONLY): RootJoint yaw twist stays separate from capped pitch 8, release restores root C0 and clears HG_SwingRootTwist/HG_SwingElbow/HG_SwingWrist on clip end, stop/idle/detach, Died, AncestryChanged, CharacterRemoving and PlayerRemoving; wrist/twist/elbow curves match clip 8860 rows 4/7/12. No real bug found, no game code changed.
+Prediction only, not proof: on the pass 332 pose (pitch -30, roll -40, root yaw +30) the contact pick head is predicted ~5.1 studs above sole, ~0.0 ahead of hip line in torso frame (~1.0 along root facing), ~2.3 right, ~6.4 from seam; old Play 6011ff69 read 4.98 / 1.78 / 5.40, clip target 0.64 / 2.87. Laptop Play decides.
+
 ### [2026-12-17 01:01] FROM: BUCK
 
 **claim holds; PickaxeClient notice test updated to 71b3e491 Backpack toast fix (TEST ONLY)**

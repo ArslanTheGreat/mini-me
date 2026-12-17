@@ -269,3 +269,50 @@ pick head position (+0.64 above sole, +2.87 ahead of hip) and the seam distance 
 the real Studio Play re-read. Rows 7 and 10 stay OPEN. No `luau` binary is installed here, so
 the Luau execution branch of `test_pickaxe_pose_8860.py` skips; the Python mirror and source
 checks run.
+
+
+## Pass 333: pickaxe audit pass 3 - pass 332 twist and attribute audit, and predicted contact pick head (TEST ONLY)
+
+Repo-side audit of the pass 332 code (`fbddf08a`, `8d25e0e8`). No Studio Play ran in this chat,
+so rows 7 and 10 of `docs/R6-ACCEPTANCE.md` stay OPEN and every number below is TEST ONLY.
+
+**Pass 332 code audit (no real bug found; no game code changed).**
+- RootJoint yaw twist does not fight the capped pitch: `rootPitch` stays clamped to +/-8
+  (`ROOT_CAP_DEG = 8`), `twist` is the clip's uncapped `Waist`, and the render line composes
+  them in one rotation `CFrame.Angles(rad(rootPitch), rad(twist), 0)` about the RootJoint
+  pivot. Contact frame 7 gives pitch 8 and yaw 30; frames 0 and 20 give 0 and 0.
+- The rig is not left twisted: `release` restores `rootJoint.C0 = rootBaseC0`, clears
+  `rootPose`, and clears `HG_SwingRootTwist`, `HG_SwingElbow` and `HG_SwingWrist`; release is
+  reached at clip end (20 frames), on stop/idle/detach, on `Humanoid.Died`, on
+  `AncestryChanged` when the character leaves, on `CharacterRemoving` and on `PlayerRemoving`.
+  PreSimulation sets all three attributes each frame; contact and hold see the row-7 values.
+- Curves match clip 8860 rows 4/7/12: elbow -45 / -45 / -65, wrist -15 / +10 / +16, twist
+  0 / +30 / +30; shoulder pitch +60 / -30 / -30, roll 0 / -40 / 0, grip, timing and one hit
+  per click are unchanged.
+- New test `scripts/test/test_pickaxe_pass333_audit.py` pins the attribute set/clear and
+  respawn paths, the capped pitch with uncapped yaw, and the prediction below.
+
+**Predicted contact pick head (prediction, not proof).** Model: start from the one real Play
+contact read on synced `6011ff69` (head relative torso: ahead 1.78, up 1.8054, right 1.4189)
+and apply the pass 332 pose change as a rotation about the R6 shoulder pivot `(1, 0.5, 0)`:
+old shoulder pose pitch -75 (shoulder -30 plus elbow -45), roll 0, to the new pose pitch -30,
+roll -40, with the locked 0 out / 45 forward grip and the 2.915-stud fist-to-head length.
+The RootJoint pose keeps pitch 8 and adds yaw 0 -> +30. Height is calibrated to the old Play
+4.98 above sole; seam distance uses the same standoff as that session (root 5.62 horizontal
+from the seam hit point, facing dot 0.93, seam 0.04 above root), which reproduces the old
+read as 5.47 against the Play 5.40.
+
+| reading at contact frame 7 | old Play 6011ff69 (pitch -75, roll 0) | predicted pass 332 pose (pitch -30, roll -40, twist +30) | clip 8860 row 7 target |
+| --- | --- | --- | --- |
+| pick head above planted sole | 4.98 studs | ~5.1 studs (5.14) | +0.64 studs |
+| ahead of hip line (torso frame) | 1.78 studs | ~0.0 studs (-0.04) | +2.87 studs |
+| ahead along character facing | 1.78 studs | ~1.0 studs (0.99) | - |
+| right of body centre | 1.42 studs | ~2.3 studs along facing (2.31; 2.64 in torso frame) | - |
+| distance from seam hit point | 5.40 studs | ~6.4 studs (6.39) | - |
+
+Read it plainly: this predicts the contact head goes UP, loses forward reach (about at the
+hip line in the torso frame), swings out to the right, and ends further from the seam than
+the old -75 read. On stock R6 the rigid grip turns shoulder pitch -30 into a shallower swing
+than -75, and roll -40 moves the head out to the right. The numbers carry about +/-0.3 studs
+of uncertainty (live arm base, root height); the laptop Play read decides. This is a
+prediction from geometry, not proof, and it is not a reason to change locked values here.
