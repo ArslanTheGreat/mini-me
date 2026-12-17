@@ -1025,6 +1025,10 @@
     {
       "title": "Card pass 9: 20 fresh rounds for sky/stone depth, plate finish, narrow party edge and odd-data safety (TEST ONLY)",
       "detail": "Master's 2026-12-17 card pass 9 order: 20 fresh rounds on the floating-cards lane from current main, each a failing test first, a real fix, focused test, proof in docs/CARD-AUDIT-PASS9.md, one ledger row, commit and push; all TEST ONLY, 0 Studio Play frames. Added billboard Back shadow edge, card Frame base edge, Title base and Badge foot, page Page rank foot, Bond fill top, Page title base, Page band cap, Page stat top and Description top, party edge narrow viewport guard, safeRow short trim and eye fields, page heading, reveal cinema and chip safe fallbacks, non-finite announceCard guard, blank slot id names, art id load cleanup, blank family role zone fallbacks and pass 9 guard. Studio Play checklist owed on TahaLaptop."
+    },
+    {
+      "title": "Card pass 10: 20 fresh rounds for plate caps, page feet, short-screen filter hide and odd-data safety (TEST ONLY)",
+      "detail": "Master's 2026-12-17 card pass 10 order: 20 fresh rounds on the floating-cards lane from current main, each a failing test first, a real fix, a focused test, proof in docs/CARD-AUDIT-PASS10.md, one ledger row, commit and push; all TEST ONLY, 0 Studio Play frames. Added Art base, Rarity start/end, Frame left, Plate top, Back shadow base, cinemaLine stroke, Page stat foot, Description foot, Page base and Page top; short-screen filter bar hide; nil/NaN byId guard; boolean-only togglePage; whitespace name/id fallbacks on card face, page heading, reveal cinema and slots; chip control cleanup; whitespace EdgeMenu guard; pass 10 guard. Studio Play checklist owed on TahaLaptop."
     }
   ],
   "nature": [
@@ -1102,7 +1106,7 @@
     "Pickaxe feel pass 8 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 723 tests OK (skipped=223); full suite Ran 4467 tests, FAILED (failures=1, errors=3, skipped=1855) with all 4 outside-lane world/map failures untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 08/20; focused test scripts/test/test_pickaxe_feel_pass7_round08.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 8 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass8_roundN tests failed first then passed; focused card suite 256 OK (skipped=31); full discovery count 4362 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4559 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4562 Python tests mirrored.",
     "Pickaxe feel pass 6 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 683 tests OK (skipped=223); full suite Ran 4335 tests, FAILED (failures=1, errors=3, skipped=1838) with all 4 outside-lane world/map failures (test_map_pass3_round5 x3, test_map_pass5_round19 x1) untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "Card pass 4 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass4_roundN tests failed first then passed; focused card suite 178 OK (skipped=31); full discovery count 4133 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
@@ -1327,7 +1331,8 @@
     "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round17.py\" passed",
     "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round18.py\" passed",
     "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round19.py\" passed",
-    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round20.py\" passed"
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round20.py\" passed",
+    "Card pass 10 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass10_roundN tests failed first then passed; focused card suite OK (skipped=31); full discovery count 4562; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes."
   ],
   "not_proven": [
     "Card look pass 2 Studio Play picture is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every change is TEST ONLY, no save and no publish, and by Master's rule a pass with no picture is not closed on the Play side.",
@@ -3292,10 +3297,11 @@
     "0 Studio Play frames; runtime prompt state not viewed in Studio.",
     "0 Studio Play frames; runtime shadows not viewed in Studio.",
     "0 Studio Play frames; runtime shutdown flush not viewed in Studio.",
-    "0 Studio Play frames; runtime travel prompt not viewed in Studio."
+    "0 Studio Play frames; runtime travel prompt not viewed in Studio.",
+    "Card pass 10: rounds 1 to 20 are TEST ONLY (20 focused tests, focused card suite OK skipped=31, 0 Studio Play frames). Studio Play on TahaLaptop is owed for card face and plate caps, tap page feet and top, billboard base and reveal hint stroke, short-phone filter hide, bad row and odd name/id cleanup, performance and cleanup."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "00c23f351b3875218390e0ac6ce5910dc20566482607f5d6ba9653938162dbd9",
+  "content_hash": "5fef669b2bd0dd5f02ddb547cd10e5e98381126c2a7a8c3a466c2dcfec47425a",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
@@ -3525,6 +3531,7 @@
     "World pass 6 R17: BETA Guidance.canAccept nil guard matches map.",
     "World pass 6 R18: BETA VillageCavern CastShadow rule matches map.",
     "World pass 6 R19: BETA VillageCavern binds Save shutdown.",
-    "World pass 6 R20: travel door prompt enable guard fixed."
+    "World pass 6 R20: travel door prompt enable guard fixed.",
+    "Card pass 10 closed on the repo side (TEST ONLY): 20 fresh rounds for Art base, Rarity start/end, Frame left, Plate top, Back shadow base, cinemaLine stroke, Page stat foot, Description foot, Page base and Page top, short-screen filter hide, nil/NaN byId guard, boolean-only togglePage, whitespace name/id fallbacks, chip control cleanup, whitespace EdgeMenu guard and pass 10 guard; focused card suite OK (skipped=31); 20 ledger rows; 0 Studio Play frames, Studio Play still owed on TahaLaptop; test_map_pass3_round5 fixed outside lane and passes."
   ]
 }

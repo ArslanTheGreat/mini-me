@@ -143,3 +143,22 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 0.88 x 0.003 neutral stone Page top line at 0.06, 0.034 and a pass 10 guard in round 20
 - **Test:** `scripts/test/test_card_pass10_round20.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** CardArt adds a Page top line and the round 20 guard checks parity, static polish rules, pass 10 markers and all 20 pass 10 tests. TEST ONLY, 0 Studio Play frames.
+
+## Pass 10 close-out (TEST ONLY)
+
+- **Rounds:** 20 fresh rounds, each a failing focused test first, a real fix, a passing focused test, proof here, one ledger row, a `FROM: BUCK` `claim holds;` heading in Central time, and a commit merged with `origin/main` before push. Commits: R1 `b2233dd9`, R2 `f3b49c18`, R3 `d6ca4b69`, R4 `9de2446e`, R5 `f16818ea`, R6 `51c820c8`, R7 `01657dcf`, R8 `4ba06bb0`, R9 `f4bb6264`, R10 `1f5a62ba`, R11 `cb543ca9` (test pin fixed to the comment before togglePage), R12 `0f9a672b`, R13 `3ef0e0dd`, R14 `a0c970bc`, R15 `3d1b3f3d`, R16 `43d27c17`, R17 `479ef85b`, R18 `770131e9`, R19 `bdb94582`, R20 `a0885eb2`.
+- **Ledger:** `docs/PROOF-LEDGER.md` has 20 unique pass 10 rows, all hashed, no pending pass 10 row, all `TEST ONLY`.
+- **What changed:** card face `Art base` line at the bottom of the art window; rarity plate `Rarity start` and `Rarity end` caps; balanced `Frame left` line; `Page stat foot` and `Description foot` lines; tap page `Page base` and `Page top` lines; `Plate top` highlight on the token medallion; billboard `Back shadow base` line and `cinemaLine` dark hint stroke; short-screen filter bar hide when the scroll would overlap it; safe `byId` writes skip nil and NaN ids; safe `togglePage` boolean handling; whitespace-only names and ids fall back to `?` on card face, tap page heading and reveal cinema; blank edge and grid slot names fall back; reveal chip text strips control characters; whitespace-only `EdgeMenu` no longer hides the cards; pass 10 round 20 guard checks parity, static polish rules, markers and all 20 tests.
+- **Outside-lane note:** `test_map_pass3_round5` is fixed on current main outside this lane; it now passes 3 tests and was not edited here.
+- **Checks:** all 20 focused `test_card_pass10_roundN` tests failed first then passed; focused card suite OK (skipped=31); full discovery count 4562; BETA and map copies byte-identical; `proof_ledger.py --check` clean; `maintain.py --check --tests 4562` clean.
+- **Scope:** v794 baseline, R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file edited, no save, no publish. No tween, no animated finish, no gold or purple frame, no banned words, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours. 0 Studio Play frames; no round marked done.
+
+### Studio Play checklist owed on TahaLaptop (pass 10, no frames yet)
+
+1. Card face depth: `Art base` under the art window, `Rarity start` and `Rarity end` caps on the rarity plate, `Frame left` balance; no flashy colours or animation.
+2. Tap page finish: `Page stat foot`, `Description foot`, `Page base`, `Page top` and token `Plate top`; read at phone size and check no text overlap.
+3. Billboard against sky and stone: `Back shadow base` and `Back shadow edge` read as quiet depth at distance; cards still turn and trail.
+4. Reveal overlay: `cinemaLine` hint text has a dark stroke on a bright scene; chip text with odd ids shows no control characters.
+5. Short phone collection page: family filter bar hides when the scroll would cover it and returns when the screen is tall enough; grid still fits at 320 wide.
+6. Bad rows, colours, ids and blank names: nil/NaN girl ids do not stop the page redraw; `HG_openCards` ignores non-boolean open values; blank or whitespace names and ids show `?` on card face, page heading and reveal; blank slot names use safe names; whitespace `EdgeMenu` does not hide cards.
+7. Performance and cleanup: no new tween or loop; cards close cleanly; output window has no errors on meet, tap, swap, reveal, rotate and narrow resize.

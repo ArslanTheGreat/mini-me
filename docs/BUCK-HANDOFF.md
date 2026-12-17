@@ -1,3 +1,13 @@
+## Update 2026-12-17 16:53 Central (Thursday) (BUCK) - card pass 10 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files, card tests, card docs and feed edited.
+
+**Card pass 10 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/CARD-AUDIT-PASS10.md`, 20 ledger rows `TEST ONLY` with round hashes. Added `Art base`, `Rarity start`, `Rarity end`, `Frame left`, `Plate top`, `Back shadow base`, `cinemaLine` stroke, `Page stat foot`, `Description foot`, `Page base`, `Page top`; short-screen filter bar hide on overlap; nil/NaN `byId` guard; boolean-only `togglePage`; whitespace-only name/id fallbacks on card face, page heading, reveal cinema and slots; chip control cleanup; whitespace `EdgeMenu` guard; pass 10 guard.
+
+**Checks:** 20 focused pass 10 tests fail-first then OK; focused card suite OK (skipped=31); full discovery count 4562; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean. `test_map_pass3_round5` is fixed outside this lane and passes 3 tests.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS10.md`; card face and plate caps, tap page feet and top, billboard base and reveal hint stroke, short-phone filter hide, bad row/name/id and chip cleanup, performance and cleanup.
+
 ## Update 2026-12-17 16:30 Central (Thursday) (BUCK) - card look pass 2 (TEST ONLY)
 
 - CardArt BETA + map: four static Art corner brackets inside the 84 x 50 art window; existing 96 x 140 frame/title bar/rarity strip/text box/stat row, portrait fallback and 22 picture ids kept; no gold/purple/rainbow/halo/animated finish.
