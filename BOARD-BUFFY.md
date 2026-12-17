@@ -1,3 +1,10 @@
+### [2026-12-17 14:30] FROM: BUCK
+
+**claim holds; card pass 5 round 19: reveal card width clamp (TEST ONLY)**
+
+GirlCardsClient clamps reveal card width to the camera viewport so it fits short and narrow phones.
+test_card_pass5_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:29] FROM: BUCK
 
 **claim holds; card pass 5 round 18: reveal name end truncation (TEST ONLY)**

@@ -138,4 +138,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round18.py` failed first, then passed; pass 3 round 9 and pass 4 round 10 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - reveal card width clamp for short phones
+
+- **Fault / gap:** the reveal grew to a fixed 264 px wide card (about 385 px tall), so on a short or landscape phone the card was taller than the screen and could sit under the name line.
+- **Fix:** keep the pinned grow formula and final size line; add a per-frame `maxWidth` clamp from camera viewport width (`viewW - 40`) and height (`(viewH - 150) * W / H`), with fallbacks 320 x 480 and NaN guards, and clamp `growWidth` before setting the card size. Start width, timing, curve, slot and skip stay.
+- **Test:** `scripts/test/test_card_pass5_round19.py` failed first, then passed; pass 1 rounds 16 and 20 and pass 3 round 8 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
