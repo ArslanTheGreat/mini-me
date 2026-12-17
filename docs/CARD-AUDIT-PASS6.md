@@ -116,4 +116,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round16.py` failed first, then passed; test_card_pass3_round01, test_card_pass5_round12 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - reveal disconnects old heartbeat
+
+- **Fault / gap:** `playReveal` disconnected the old skip connection but not an old `cinemaConn` heartbeat, so starting a second reveal while one was active left an old Heartbeat loop connected.
+- **Fix:** before clearing and drawing the reveal card, disconnect and clear `cinemaConn` beside the existing `skipConn` cleanup.
+- **Test:** `scripts/test/test_card_pass6_round17.py` failed first, then passed; test_card_pass5_round19, test_card_pass1_round16 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
