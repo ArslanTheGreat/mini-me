@@ -83,7 +83,7 @@ local function addUnderlight(glowPart, spec)
 	light.Name = 'Underglow'
 	light.Color = spec.glow
 	light.Range = spec.glowRange
-	light.Brightness = spec.glowBrightness
+	light.Brightness = math.min(spec.glowBrightness, 1.5)
 	light.Shadows = false
 	light.Parent = glowPart
 end

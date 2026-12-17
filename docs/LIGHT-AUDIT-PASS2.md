@@ -94,3 +94,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round9 -v` — passing: Ran 4 tests in 0.004s — OK; failing-first: Ran 4 tests in 0.004s — FAILED (failures=2).
 - **Map copies:** BETA `server/Claim.luau` and map copy byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 10 — Map ItemVisuals underglow clamps the shared Config glowBrightness 2.2 to 1.5
+
+- **Topic:** 3 (game-created lights inside cap in source, BETA + HL/LM)
+- **Fault (failing test first):** projects/hidden-gems/Server/ItemVisuals.luau set the underglow PointLight to spec.glowBrightness, and the read-only shared Config says 2.2, above the 1.6 cap.
+- **Fix:** Map Server/ItemVisuals.luau: light.Brightness = math.min(spec.glowBrightness, 1.5); read-only Config.luau and map Outfitters.luau untouched; belt lantern (C.brightness = 2) stays a read-only source light capped at runtime by MoodLight.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round10 -v` — passing: Ran 3 tests in 0.002s — OK; failing-first: Ran 3 tests in 0.003s — FAILED (failures=1).
+- **Map copies:** Map-only file `projects/hidden-gems/Server/ItemVisuals.luau`; shared `Config.luau` (BETA and map) left untouched as read-only.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).

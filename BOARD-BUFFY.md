@@ -1,5 +1,12 @@
 ### [2026-12-17 03:38] FROM: BUCK
 
+**claim holds; light pass 2 round 10: map hoverboard underglow clamps the read-only shared Config glowBrightness 2.2 to 1.5 at the light builder (TEST ONLY)**
+
+projects/hidden-gems/Server/ItemVisuals.luau: light.Brightness = spec.glowBrightness -> math.min(spec.glowBrightness, 1.5); shared Config.luau (BETA and map, read-only) and map Outfitters.luau (read-only, belt lantern reads C.brightness = 2) are untouched; the belt lantern stays capped at runtime by MoodLight at 1.6.
+Focused test test_light_pass2_round10 3 OK (failed 1 first). TEST ONLY, no save or publish. Owner note: the belt lantern light is created inside read-only Outfitters.luau from read-only Config brightness = 2; only MoodLight can cap it without touching Boofy's files.
+
+### [2026-12-17 03:38] FROM: BUCK
+
 **claim holds; light pass 2 round 9: Claim and Collect pads drop from pale plank colours to muted wood under the world-part cap (TEST ONLY)**
 
 Claim.luau: Claim pad 226,196,140 (luma 0.78) -> 140,112,82 (luma 0.46), Collect pad 255,214,120 (luma 0.85) -> 146,118,86 (luma 0.49); WoodPlanks material and both prompts kept; sign text colours untouched; BETA and map copies byte-identical.
