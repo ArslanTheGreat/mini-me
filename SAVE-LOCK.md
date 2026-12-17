@@ -3,10 +3,13 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 01:17 UTC
-RELEASED BY: PARTNER (Buffy)
+SINCE: 2026-12-17 01:39 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v778, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v778.
+
+## Lock from PARTNER (Buffy), 2026-12-17 01:39 UTC
+Lock taken for map audit round 12 on BETA place 102583151469622: end-to-end gameplay pass in Play (mining seam pays Shards and fragments, Gemkin drops and copies, Deep Well open and pull, shop purchase and Stone Pickaxe price row "250 Shards + 20 Glimmer", travel doors, party and ultimate flows boot clean); ensure the two round 11 code fixes are in repo source so a restore keeps them; continue audit for critical, gameplay, navigation, visual and performance faults; save once through the gate, release the lock, push proof to origin and post round 12 on BOARD-BOOFY. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-17 01:34 UTC
 Round 11 on BETA place 102583151469622 saved once through `save_place` as version **778** (ACK: location TeamCreate, status Saved, version 778, message "Saved to Roblox."; from v777; Team Create may have intermediate versions). Published stays version **681**; nothing published. Lock released.
