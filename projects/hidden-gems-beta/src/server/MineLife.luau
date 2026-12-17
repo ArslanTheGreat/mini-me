@@ -869,13 +869,16 @@ function MineLife.start(Cavern, nodes)
 	if started then
 		return "MineLife already started"
 	end
+	-- Pass 5 round 3: a call without nodes must not lock the started guard forever.
+	if not nodes then
+		return "MineLife needs nodes"
+	end
 	started = true
 	local holder = workspace:FindFirstChild("VillageCavern")
 	if holder then
 		local old = holder:FindFirstChild("MineLife")
 		if old then old:Destroy() end
 	end
-	if not nodes then return end
 	startRemotes()
 	startHealthLoop()
 	startAmbient(Cavern)

@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 03
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round03.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round03  # before fix
+F
+======================================================================
+FAIL: test_start_requires_nodes_before_guard (scripts.test.test_pickaxe_pass5_round03.PickaxePass5Round03Test.test_start_requires_nodes_before_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round03.py", line 19, in test_start_requires_nodes_before_guard
+    self.assertIn('return "MineLife needs nodes"', start)
+AssertionError: 'return "MineLife needs nodes"' not found in 'function MineLife.start(Cavern, nodes)\n\t\n\tif started then\n\t\treturn "MineLife already started"\n\tend\n\tstarted = true\n\tlocal holder = workspace:FindFirstChild("VillageCavern")\n\tif holder then\n\t\tlocal old = holder:FindFirstChild("MineLife")\n\t\tif old then old:Destroy() end\n\tend\n\tif not nodes then return end\n\tstartRemotes()\n\tstartHealthLoop()\n\tstartAmbient(Cavern)\n\tpcall(function()\n\t\tstartWorm(nodes, Cavern)\n\tend)\n\tstartBatBites()\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round03 scripts.test.test_pickaxe_pass4_round15 scripts.test.test_map_pass2_round5  # after fix
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+EXIT=0
