@@ -1550,4 +1550,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 6 | 1 | Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. | 673f6a3b | TEST ONLY |
 | world pass 6 | 2 | Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. | 1867e54f | TEST ONLY |
 | world pass 6 | 3 | Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. | fb643b09 | TEST ONLY |
-| world pass 6 | 4 | Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. | pending | TEST ONLY |
+| world pass 6 | 4 | Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. | 6521d452 | TEST ONLY |
+| world pass 6 | 5 | Fault: BETA VillageCavern did not start Landing rules. Fix: start Landing for current and joining players like map. | pending | TEST ONLY |

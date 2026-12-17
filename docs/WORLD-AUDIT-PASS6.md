@@ -37,4 +37,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round4.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - Landing rules missing in BETA VillageCavern
+
+- **Fault / gap:** BETA VillageCavern starts Landing for current and joining players like the map
+- **Fix:** BETA VillageCavern now matches the map: BETA VillageCavern starts Landing for current and joining players like the map.
+- **Test:** `scripts/test/test_world_pass6_round5.py` failed first (Local missing landingHooked/Landing.start block), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

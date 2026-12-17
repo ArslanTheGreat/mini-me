@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:45 Central - world audit pass 6 round 5 (TEST ONLY)
+
+- Added BETA Landing start for current and joining players; focused test green.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:39 Central - world audit pass 6 round 4 (TEST ONLY)
 
 - Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA.

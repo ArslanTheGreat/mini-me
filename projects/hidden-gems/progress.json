@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "World audit pass 6: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 6 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. R2: Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. R3: Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. R4: Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA."
+      "detail": "Master's 2026-12-17 world pass 6 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. R2: Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. R3: Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. R4: Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. R5: BETA VillageCavern starts Landing for current and joining players."
     },
     {
       "title": "World audit pass 5: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
@@ -1289,7 +1289,8 @@
     "pass6 round 1 test OK; BETA and map VillageReveal identical with local function show and pending card guard",
     "pass6 round 2 test OK; BETA and map VaultFix identical with HG_VaultPocketPlug",
     "pass6 round 3 test OK; BETA and map RusticLook identical dim air palette",
-    "pass6 round 4 test OK; BETA and map DayCycle identical dim noon table"
+    "pass6 round 4 test OK; BETA and map DayCycle identical dim noon table",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round5.py\" passed"
   ],
   "not_proven": [
     "Pickaxe feel pass 7 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 7 round is TEST ONLY, no save and no publish.",
@@ -3233,7 +3234,8 @@
     "Studio Play reveal card check owed on TahaLaptop; 0 Play frames",
     "Studio Play vault pocket check owed on TahaLaptop; 0 Play frames",
     "Studio Play surface haze check owed on TahaLaptop; 0 Play frames",
-    "Studio Play day/night check owed on TahaLaptop; 0 Play frames"
+    "Studio Play day/night check owed on TahaLaptop; 0 Play frames",
+    "0 Studio Play frames; runtime Landing fall behavior not viewed in Studio."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
   "content_hash": "744afbd85231bb02dc1c57a466c22139019eaf4ec158994c147316a7049dcd76",
@@ -3427,6 +3429,7 @@
     "VillageReveal copies realigned and show guard form passes",
     "VaultFix pocket plug now present in both copies",
     "RusticLook air haze now matches BETA in map copy",
-    "DayCycle map now matches BETA dim daylight"
+    "DayCycle map now matches BETA dim daylight",
+    "World pass 6 R5: BETA VillageCavern starts Landing rules (tiers, fall damage, death count)."
   ]
 }
