@@ -1,0 +1,12 @@
+# Floating-cards pass 10 - next plate depth, phone edges and odd-data safety (TEST ONLY)
+
+Pass 10 follows pass 9 on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test, records proof here and one ledger row, adds a `FROM: BUCK` heading in Central time, commits, merges `origin/main` and pushes.
+
+Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish. Static polish rules kept: no tween, no animated finish, no gold or purple frame, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours. All rounds TEST ONLY, 0 Studio Play frames. `test_map_pass3_round5` is handled outside this lane and is left untouched.
+
+## Round 1 - card art base lip
+
+- **Fault / gap:** the card art window had a floor line and a top highlight but no bottom lip under the picture
+- **Fix:** add a 1 px neutral stone Art base line at 6, 89 under the art floor
+- **Test:** `scripts/test/test_card_pass10_round01.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt Art base line sits below the art inset and before the rarity strip. TEST ONLY, 0 Studio Play frames.

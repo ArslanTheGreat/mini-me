@@ -782,6 +782,9 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.PICTURE.w, 1), FRAME_RIM)
 	artTop.BackgroundTransparency = 0.55
 	artTop.ZIndex = 3
+	local artBase = frame(root, "Art base", UDim2.fromOffset(6, 89), UDim2.fromOffset(84, 1), FRAME_INK)
+	artBase.BackgroundTransparency = 0.55
+	artBase.ZIndex = 3
 
 	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),

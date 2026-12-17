@@ -1,3 +1,10 @@
+### [2026-12-17 15:52] FROM: BUCK
+
+**claim holds; card pass 10 round 01: card art base lip (TEST ONLY)**
+
+CardArt Art base line sits below the art inset and before the rarity strip.
+test_card_pass10_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:43] FROM: BUCK
 
 **claim holds; card pass 9 closed on the repo side (TEST ONLY)**
