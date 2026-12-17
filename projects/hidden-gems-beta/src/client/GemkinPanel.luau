@@ -315,20 +315,42 @@ end)
 _G.HG_openGemkin = openPanel
 _G.HG_closeGemkin = closePanel
 
+local boundCamera = nil
+local hasBound = false
+local viewportConnection = nil
+
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if hasBound and camera == boundCamera then
+		return
+	end
+	hasBound = true
+	boundCamera = camera
+	if viewportConnection then
+		viewportConnection:Disconnect()
+		viewportConnection = nil
+	end
+	if camera then
+		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			placeButton()
+			if panel.Visible then
+				fitPanel()
+			end
+		end)
+	end
+	placeButton()
+	if panel.Visible then
+		fitPanel()
+	end
+end
+
 placeButton()
 snipe:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeButton)
 task.defer(function()
 	task.wait(1)
 	placeButton()
 end)
-local camera = workspace.CurrentCamera
-if camera then
-	camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-		placeButton()
-		if panel.Visible then
-			fitPanel()
-		end
-	end)
-end
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+bindCamera()
 print("[Gemkin] button ready above the bottom row, panel hidden")
 return "GemkinPanel ready"

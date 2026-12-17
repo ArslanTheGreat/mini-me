@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "World audit pass 7: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites. R2: FindGround rock lips and seam ledge now have CanTouch=false in both copies. R3: FloorPatch ground checks now fall back to a collision overlap for CanQuery=false floors in both copies. R4: FallSave now ignores non-finite root positions before they poison the ground net in both copies. R5: HoleGrid walkOnly no longer locks started=true and blocks a later real fill. R6: RushHud countdown now rejects NaN/infinite Rush_Left and clamps whole seconds. R7: QualityClient LOW now leaves originally disabled lights off instead of enabling alternate ones. R8: QualityClient settings panel now rebinds its camera link and resizes after CurrentCamera swaps. R9: VillageReveal now has one card-open listener connected at load instead of leaking one per reveal. R10: GuidePanel now ignores non-finite or unknown floor values from attributes, keeping page valid. R11: TalkBox now closes when EdgeMenu or the guidebook, Gemkin or settings frame is open. R12: TravelDoors arrival and frame ground rays now respect collision and ignore water in every copy. R13: BETA TravelDoors now stops before teleport if the profile save fails, matching map Top. R14: FindGround now checks plinth and seam ground with collision overlap, seeing CanQuery=false floors and excluding its own folder. R15: SeamFloor ground and stand rays now ignore water in both copies. R16: UltimateCinema now replaces bad hit durations with the 3.5 s contract before any camera move. R17: TreeDepthClient no longer counts a respawn jump as walking under a tree. R18: MoodLight.refresh now leaves the map alone when HG_MoodOff is set."
+      "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites. R2: FindGround rock lips and seam ledge now have CanTouch=false in both copies. R3: FloorPatch ground checks now fall back to a collision overlap for CanQuery=false floors in both copies. R4: FallSave now ignores non-finite root positions before they poison the ground net in both copies. R5: HoleGrid walkOnly no longer locks started=true and blocks a later real fill. R6: RushHud countdown now rejects NaN/infinite Rush_Left and clamps whole seconds. R7: QualityClient LOW now leaves originally disabled lights off instead of enabling alternate ones. R8: QualityClient settings panel now rebinds its camera link and resizes after CurrentCamera swaps. R9: VillageReveal now has one card-open listener connected at load instead of leaking one per reveal. R10: GuidePanel now ignores non-finite or unknown floor values from attributes, keeping page valid. R11: TalkBox now closes when EdgeMenu or the guidebook, Gemkin or settings frame is open. R12: TravelDoors arrival and frame ground rays now respect collision and ignore water in every copy. R13: BETA TravelDoors now stops before teleport if the profile save fails, matching map Top. R14: FindGround now checks plinth and seam ground with collision overlap, seeing CanQuery=false floors and excluding its own folder. R15: SeamFloor ground and stand rays now ignore water in both copies. R16: UltimateCinema now replaces bad hit durations with the 3.5 s contract before any camera move. R17: TreeDepthClient no longer counts a respawn jump as walking under a tree. R18: MoodLight.refresh now leaves the map alone when HG_MoodOff is set. R19: GemkinPanel now follows the live camera after swaps and resumes viewport refits."
     },
     {
       "title": "Card look pass 11: 20 fresh rounds for wider card depth, binder mounts, detail finish and safe ids (TEST ONLY)",
@@ -1376,7 +1376,8 @@
     "Focused test_world_pass7_round15 and active SeamFloor pins passed.",
     "Focused test_world_pass7_round16 and active UltimateCinema pins passed.",
     "Focused test_world_pass7_round17 and active TreeDepth audit pins passed.",
-    "Focused test_world_pass7_round18 and active MoodLight pins passed."
+    "Focused test_world_pass7_round18 and active MoodLight pins passed.",
+    "Focused test_world_pass7_round19 and active Gemkin pins passed."
   ],
   "not_proven": [
     "Card look pass 2 Studio Play picture is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every change is TEST ONLY, no save and no publish, and by Master's rule a pass with no picture is not closed on the Play side.",
@@ -3362,10 +3363,11 @@
     "Studio Play on TahaLaptop still owed for standing at the timber seam floor; no Play frames in this pass.",
     "Studio Play on TahaLaptop still owed for a full ultimate cinematic and camera return; no Play frames in this pass.",
     "Studio Play on TahaLaptop still owed for walking under trees after a respawn; no Play frames in this pass.",
-    "Studio Play on TahaLaptop still owed for turning on HG_MoodOff and refreshing after a respawn; no Play frames in this pass."
+    "Studio Play on TahaLaptop still owed for turning on HG_MoodOff and refreshing after a respawn; no Play frames in this pass.",
+    "Studio Play on TahaLaptop still owed for a camera swap while the Gemkin panel is open; no Play frames in this pass."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "b91dcdd0da599c5cd642c1c924ed65af14ffe9a1543c6ad401993e798818fcc9",
+  "content_hash": "a2cd1e7bf80d2175886faccf8d8a9dc47594c446fab19d26894ecd54ea8e01e2",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
@@ -3620,6 +3622,7 @@
     "SeamFloor ground rays now ignore water so only solid floors decide the seam slab (TEST ONLY).",
     "UltimateCinema now rejects NaN, infinite, non-positive and overlong seconds so the camera cannot be stranded (TEST ONLY).",
     "TreeDepthClient now resets its walk tracker on respawn or root swap so teleport jumps cannot trigger leaf rustles (TEST ONLY).",
-    "MoodLight.refresh now respects HG_MoodOff so a refresh cannot undo the off switch (TEST ONLY)."
+    "MoodLight.refresh now respects HG_MoodOff so a refresh cannot undo the off switch (TEST ONLY).",
+    "GemkinPanel now rebinds its viewport handler when CurrentCamera swaps so the panel keeps fitting and moving the button (TEST ONLY)."
   ]
 }

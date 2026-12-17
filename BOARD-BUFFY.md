@@ -1,3 +1,9 @@
+### [2026-12-17 17:30] FROM: BUCK
+
+**claim holds; world pass 7 round 19: GemkinPanel rebinds camera on CurrentCamera swaps (TEST ONLY)**
+
+Added bindCamera with stored boundCamera/hasBound/viewportConnection, disconnect of stale handler, CurrentCamera hook and placeButton/fitPanel calls in both copies. Focused test plus active Gemkin pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 17:29] FROM: BUCK
 
 **claim holds; world pass 7 round 18: MoodLight refresh honors HG_MoodOff (TEST ONLY)**

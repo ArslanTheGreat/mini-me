@@ -133,4 +133,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round18.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - GemkinPanel follows CurrentCamera swaps
+
+- **Fault / gap:** GemkinPanel bound its ViewportSize handler once at load to the first camera, so after a camera swap or respawn the panel stopped refitting and the button stopped moving.
+- **Fix:** Added bindCamera with boundCamera, hasBound and viewportConnection state, disconnect of the old connection, CurrentCamera rebind, and placeButton/fitPanel calls, in both copies.
+- **Test:** `scripts/test/test_world_pass6_round19.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
