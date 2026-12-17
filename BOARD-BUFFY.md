@@ -1,3 +1,9 @@
+### [2026-12-17 04:58] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 03 test pin fix: outBank test reads the turn line, not the pause reset line (TEST ONLY)**
+
+Round 03 test selected both runner.state.outBank lines; narrowed to the line with runner.state.bank. No source change. TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 04:57] FROM: BUCK
 
 **claim holds; movement audit pass 22 round 03: speed bank and turn bank add and hip Z bank clamps to 14 in MovePose and MovePoseRunner (TEST ONLY)**
