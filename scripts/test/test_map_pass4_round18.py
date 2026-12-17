@@ -134,12 +134,20 @@ local Shared = {
 TweenInfo = { new = function(...) return {} end }
 
 local function point(x, y, z)
-  return setmetatable({ X = x, Y = y, Z = z }, {
+  return setmetatable({ X = x, Y = y, Z = z, __type = "Vector3" }, {
     __sub = function(a, b)
       local dx, dy, dz = a.X - b.X, a.Y - b.Y, a.Z - b.Z
       return { Magnitude = math.sqrt(dx * dx + dy * dy + dz * dz) }
     end,
   })
+end
+
+typeof = function(v)
+  if type(v) == "table" then
+    local t = rawget(v, "__type")
+    if t then return t end
+  end
+  return type(v)
 end
 local holder = newInstance("Folder", "Cores")
 local coreA = newInstance("BasePart", "GemCore")
@@ -179,7 +187,7 @@ local PlayersMock = {
   GetPlayers = function() return { player } end,
 }
 local RunService = { RenderStepped = signal(), Heartbeat = signal() }
-local TweenService = { Create = function() return { Play = function() end } end }
+local TweenService = { Create = function() return { Play = function() end, Cancel = function() end } end }
 local CollectionService = {
   GetTagged = function(_, tag)
     if tag == "GemCore" then return CORES end

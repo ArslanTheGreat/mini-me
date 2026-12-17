@@ -552,6 +552,9 @@ def _phys_spec() -> str:
     harness = harness.replace(
         'require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Mining"))',
         "MiningMod")
+    harness = harness.replace(
+        'require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeLadder"))',
+        "PickaxeLadderMod")
     # Force the highest tier and grade roll: tutorial must override both to Tier 1, grade I.
     harness = harness.replace(
         "SharedMining.makeCore(kind, math.random(), math.random())",

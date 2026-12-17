@@ -643,3 +643,24 @@ No safe way was found:
 Open item: the 1 `Unknown require: game/ServerScriptService/Outfitters` finding stays until
 `Outfitters` exists in the repo tree by a decision outside this task (or the analyzer is given
 an external definition). No code change was made in this batch.
+
+## Batch 7 follow-up - Luau spec harness fixes (2026-12-17)
+
+Installed the pinned toolchain with `bash scripts/setup_tools.sh rojo luau luau-lsp`
+(rojo 7.7.1, luau 0.749, luau-lsp 1.70.1) and ran the 4 Luau-spec tests that fail when
+`.tools` is present. All 4 were stale test harnesses after later source commits; no game
+source bug was found and no game source was edited.
+
+| Test | Cause | Fix |
+| --- | --- | --- |
+| `test_bare_hands` | `PhysicalMining.luau:27` now requires `Shared/PickaxeLadder` (`c67304e8`) and the harness did not replace that require, so module load hit `no child Shared`. | The harness replaces the `PickaxeLadder` require with `PickaxeLadderMod`, which it already builds. |
+| `test_first_two_minutes_audit` (`test_starter_rock_pays_first_reward_and_one_fixed_core`) | Same new `PickaxeLadder` require in `PhysicalMining.luau` (`c67304e8`); `_phys_spec` did not replace it. | Same require replacement to the existing `PickaxeLadderMod`. |
+| `test_map_pass4_round18` (both specs) | `onCorePop` now rejects non-`Vector3` payloads (`19af992c`), but the shim's `point()` table had no `Vector3` type, so both drops returned early. `showBannerNow` now calls `bannerTween:Cancel()` (`ee418bf6`), but the `TweenService` mock had no `Cancel`. | `point()` carries `__type = "Vector3"`, the shim defines `typeof`, and the tween mock has a no-op `Cancel`. |
+
+No test was weakened or skipped again. The 4 target tests pass with the toolchain present.
+Full suite with the pinned toolchain present on the rebased tree: **2168 tests, 3 failures,
+9 skips**. Remaining
+failures: `test_every_push_posts` (older heading-less commits), `test_standing_rules`
+(`BOARD-BOOFY.md` silent), and `test_project_tree` (`server/ServerGuard.luau` looks up
+`ReplicatedStorage.HG_Beta_PlaceInfo`, which `default.project.json` does not build).
+The last one is pre-existing and outside these 4 harnesses.

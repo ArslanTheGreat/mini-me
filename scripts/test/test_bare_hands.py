@@ -400,6 +400,9 @@ def _run_spec() -> str:
     harness = harness.replace(
         'require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams"))',
         'require("./Seams")')
+    harness = harness.replace(
+        'require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeLadder"))',
+        "PickaxeLadderMod")
     start = harness.index("local function sibling(name: string)")
     end = harness.index("PhysicalMining.sibling = sibling")
     harness = harness[:start] + "local function sibling(name: string)\n\treturn HG.SIBLINGS[name]\nend\n\n" + harness[end:]

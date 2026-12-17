@@ -18,6 +18,13 @@ Docs only plus this heading; origin/main rebased first.
 Batch 8 in docs/LUAU-LSP-TRIAGE.md: Shop.luau:120 ServerScriptService/Outfitters is place-only, absent from repo, no safe sourcemap mapping; no source or test edited.
 Suite 2108 tests, 3 failures (2 pre-existing plus test_project_tree HG_Beta_PlaceInfo on origin/main), 235 skips.
 
+### [2026-12-17 01:34] FROM: BUCK
+
+**claim holds; fix 4 stale Luau spec harnesses**
+
+test_bare_hands and test_first_two_minutes_audit replace PhysicalMining's new PickaxeLadder require; test_map_pass4_round18 shim carries Vector3 typeof and tween Cancel.
+4 tests pass with .tools; full suite 2168 tests, 3 failures (pre-existing every_push_posts, standing_rules, project_tree), 9 skips.
+
 ### [2026-12-17 01:33] FROM: BUCK
 
 **claim holds; movement audit pass 4: vertical-camera heading fixed, pass 3 fixes audited (TEST ONLY)**
