@@ -1,3 +1,6 @@
+## Update 2026-12-17 13:29 Central - world audit pass 2 round 07 (TEST ONLY)
+
+- World pass 2 round 7 (TEST ONLY): PhotoHelper finite distance/height/angle guards; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 13:28 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3981; 0 Studio Play frames.

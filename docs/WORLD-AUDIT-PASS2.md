@@ -56,4 +56,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round6.py` failed first (2 tests, 1 failure), then passed (2 tests OK; existing travel-door tests 21 OK (skipped=7)).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - Photo helper rejects non-finite distance, height and angle
+
+- **Fault / gap:** `client/PhotoHelper.luau` `shoot` used `tonumber(distance) or 20`, `tonumber(height) or 1.6` and `math.rad(tonumber(angle) or 0)`. NaN and infinite numbers pass `tonumber`, so a bad `_G.HG_SHOT` or attribute spec produced a non-finite camera position, floor ray or sight line.
+- **Fix:** Added a `finiteNumber(value, fallback)` helper and parsed distance, height and angle through it with the existing 20, 1.6 and 0 fallbacks. Applied identically to BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass2_round7.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
