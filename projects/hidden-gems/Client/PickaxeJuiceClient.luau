@@ -500,6 +500,7 @@ local function slash(at: Vector3, colour: Color3)
 		arc.Color = safeColour:Lerp(hotColour, math.clamp(hotMix * segmentMix, 0, 0.95))
 		arc.Transparency = 0.08
 		local tailAlpha = math.clamp(finiteNumber(CONFIG.slashTailAlpha, 0.38), 0.08, 0.9)
+	tailAlpha = tailAlpha * Juice.hitStreakTail(state.hitHeat)
 		arc.Transparency = math.min(1, arc.Transparency + (tailAlpha - arc.Transparency) * (1 - t))
 		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
 		local order = if sweep < 0 then count - i else i - 1

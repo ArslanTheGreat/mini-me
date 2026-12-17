@@ -342,6 +342,15 @@ function PickaxeJuice.hitStreakHold(streak): number
 	return math.clamp(1 + (s / 0.24) * 0.12, 1.0, 1.12)
 end
 
+function PickaxeJuice.hitStreakTail(streak): number
+	local s = tonumber(streak)
+	if not s or s ~= s or math.abs(s) == math.huge then
+		s = 0
+	end
+	s = math.clamp(s, 0, 0.24)
+	return math.clamp(1 - (s / 0.24) * 0.15, 0.85, 1.0)
+end
+
 function PickaxeJuice.feelSummary(): string
 	return string.format("pass %d: landing/accel/idle/speed carry, pass 5 transition/shift/lean/lift, streak reach/bar/pitch/afterglow/warm/stagger/glow/hot/up/volume, sparks %d, slash %.2f s, impact joined on hit",
 		PickaxeJuice.FEEL_PASS,
