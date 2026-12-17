@@ -80,3 +80,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** assign only boolean arguments to page.Visible and toggle for any other value
 - **Test:** `scripts/test/test_card_pass10_round11.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** GirlCardsClient togglePage accepts only a boolean argument and toggles otherwise. TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - back shadow base line
+
+- **Fault / gap:** the billboard outer shadow had an edge stroke but no lower base line, so its bottom depth read flat against stone
+- **Fix:** add a quiet neutral stone Back shadow base line inside the outer shadow at 0.5, 0.92
+- **Test:** `scripts/test/test_card_pass10_round12.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCompanions adds a neutral Back shadow base line inside the outer shadow before the back drop. TEST ONLY, 0 Studio Play frames.
