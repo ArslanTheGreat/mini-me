@@ -1382,3 +1382,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 4 v794 | 16 | Fault: closing a talk left the old HG_LastLine value on the model. Fix: the second-press close branch clears HG_LastLine before sending the empty close. | pending | TEST ONLY |
 | npc pass 4 v794 | 17 | Fault: TalkBox showed the same line twice when a talk list repeated it. Fix: TalkBox tracks seenLine and keeps only the first copy of each line. | pending | TEST ONLY |
 | world pass 4 | 13 | Fault: BETA legacyKind missed string-keyed cores where #cores is 0. Fix: added pairs fallback returning took, matching map. | pending | TEST ONLY |
+| npc pass 4 v794 | 18 | Fault: TalkBox passed any speaker name into short(), so a table name showed a table address. Fix: only short() a string name, otherwise use the Villager fallback. | pending | TEST ONLY |
