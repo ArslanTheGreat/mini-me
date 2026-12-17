@@ -1258,9 +1258,7 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 
 | world pass 2 | 15 | Fault: ServerGuard spawn ray could hit non-colliding decor or water, and BETA HG_SpawnFloor lacked CanQuery/CanTouch. Fix: added RespectCanCollide and IgnoreWater to both spawn rays and CanQuery/CanTouch=false to the BETA plate, preserving map patches. | bcae2784 | TEST ONLY |
 
-| world pass 2 | 15 | Fault: ServerGuard spawn ray could hit non-colliding decor or water, and BETA HG_SpawnFloor lacked CanQuery/CanTouch. Fix: added RespectCanCollide and IgnoreWater to both spawn rays and CanQuery/CanTouch=false to the BETA plate, preserving map patches. | pending | TEST ONLY |
 | pickaxe feel pass 3 | 01 | Fault: strafing did not move the shoulder carry, so the pickaxe stayed rigid and upright while the player stepped sideways. Fix: adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; motionNow reads torso-lateral speed into smoothed strafe; feelPose adds side offset and opposite head bend scaled by carry weight; carryBasis applies clamped side and bend; HG_PickCarryStrafe is published and cleared. Focused test: scripts/test/test_pickaxe_feel_pass3_round01.py failed first then passed. | pending | TEST ONLY |
-| world pass 2 | 15 | Fault: ServerGuard spawn ray could hit non-colliding decor or water, and BETA HG_SpawnFloor lacked CanQuery/CanTouch. Fix: added RespectCanCollide and IgnoreWater to both spawn rays and CanQuery/CanTouch=false to the BETA plate, preserving map patches. | bcae2784 | TEST ONLY |
 | world pass 2 | 16 | Fault: BETA SeamFloor made decorative landing/steps/lips colliding and the floor non-queryable, causing stuck ledges and ray misses. Fix: added collide flag to part, only Seam floor collides/queries, trim is non-colliding in BETA (map already matched). | 9b62735a | TEST ONLY |
 
 | world pass 2 | 17 | Fault: BETA SeamFloor lacked started guard, FloorY attribute, collision-respecting floor ray and flush top, rebuilding and stacking slabs. Fix: ported shared map floorParams/finiteNumber/floorTop/existing-skip/top-flush/started logic to BETA, keeping HG_Beta_PlaceInfo map-only. | 3499c1d1 | TEST ONLY |
@@ -1269,7 +1267,7 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 
 | world pass 2 | 19 | Fault: PlayerMoves paramsFor did not ignore water, so vault/climb probes could hit water instead of a solid. Fix: added params.IgnoreWater = true in both copies. | 1d37fdc9 | TEST ONLY |
 
-| world pass 2 | 20 | Fault: BETA FallSave ground-memory ray lacked RespectCanCollide, so non-colliding decor could be remembered as ground. Fix: set params.RespectCanCollide = true in BETA beside IgnoreWater (map already had it). | pending | TEST ONLY |
+| world pass 2 | 20 | Fault: BETA FallSave ground-memory ray lacked RespectCanCollide, so non-colliding decor could be remembered as ground. Fix: set params.RespectCanCollide = true in BETA beside IgnoreWater (map already had it). | 2ab5bc47 | TEST ONLY |
 
 
 | pickaxe feel pass 3 | 02 | Fault: walking backward left the pickaxe at the same depth as forward walking, so the carry did not read as a pull toward the chest. Fix: adds BACK_SPEED 3, BACK_PULL 0.08 and BACK_BLEND 0.14; motionNow reads torso-forward speed into smoothed backpedal; feelPose adds a clamped pull toward the chest scaled by carry weight; carryBasis subtracts pull from the shoulder depth; HG_PickCarryBack is published and cleared. Focused test: scripts/test/test_pickaxe_feel_pass3_round02.py failed first then passed. | pending | TEST ONLY |
@@ -1283,7 +1281,6 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | card pass 3 | 8 | Fault/gap: linear reveal grow ended abruptly. Fix: ease-out grow = 1 - (1 - grow) * (1 - grow) after 0.45 s base; 150 -> 264 width, aspect, 3 s close and skip keys kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 9 | Fault/gap: reveal long names clipped on one line and chip truncated at 196 px. Fix: wrapped centred name block y -112..-44 with 20 px chip gap; chip 220 px with end truncation. Timing, keys and aspect kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 10 | Fault/gap: reveal chip outline vanished on dark backdrop. Fix: UIStroke #6E675C, thickness 1, transparency 0.25 on revealChip; size, label, tap and corner kept. No Boofy read-only file touched. | pending | TEST ONLY |
-| world pass 2 | 16 | Fault: BETA SeamFloor made decorative landing/steps/lips colliding and the floor non-queryable, causing stuck ledges and ray misses. Fix: added collide flag to part, only Seam floor collides/queries, trim is non-colliding in BETA (map already matched). | 9b62735a | TEST ONLY |
 
 
 
@@ -1295,7 +1292,6 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | card pass 3 | 16 | Fault/gap: token plate had only a stone edge. Fix: transparent Plate ring at (2, 2) 10 x 10 inside Token plate, ZIndex 4, 1 px rank.colour UIStroke at 0.65 transparency Border; outer edge, token shape and size kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 17 | Fault/gap: three-digit level compact line could clip 76 px stat box. Fix: statText returns L%d %d%% when level > 99; measured full line and LV n - p%% fallback kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 18 | Fault/gap: raw name meant tabs or newlines broke the name row though measuring cleaned them. Fix: displayName gsub %c+ to space after pinned declaration before measure and draw; sizes, wrapping and stroke kept. No Boofy read-only file touched. | pending | TEST ONLY |
-| world pass 2 | 20 | Fault: BETA FallSave ground-memory ray lacked RespectCanCollide, so non-colliding decor could be remembered as ground. Fix: set params.RespectCanCollide = true in BETA beside IgnoreWater (map already had it). | 2ab5bc47 | TEST ONLY |
 
 
 
