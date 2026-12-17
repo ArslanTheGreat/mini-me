@@ -450,6 +450,11 @@ local function startStrike(stage: number)
 		if edgeMenuOpen() then
 			return
 		end
+		-- Pass 14 round 20: a pickaxe disabled, hidden or unequipped before contact cancels the blow.
+		if not toolOnCharacter() then
+			print("[Swing] pickaxe no longer usable at contact: blow cancelled")
+			return
+		end
 		sent = true
 		local target, where = seamAhead(aim)
 		print(string.format("[Swing] sent at stage %d contact frame %d (%.4f s): aim %.2f,%.2f,%.2f, target %s (%s)",

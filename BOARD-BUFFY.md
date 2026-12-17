@@ -1,5 +1,12 @@
 ### [2026-12-17 02:35] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 20: MineLifeClient contact cancels when the pickaxe is no longer usable (TEST ONLY)**
+
+The contact callback sent the server blow even if the pickaxe was disabled, hidden or unequipped between the click and frame 7.
+The contact callback now checks toolOnCharacter after the edge-menu guard and returns without sending when no usable pickaxe remains. Focused pass 14 round 20 test passes; all 483 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:35] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 19: MineLifeClient swingGap rejects an infinite or NaN tier gap (TEST ONLY)**
 
 swingGap only guarded the tool Cooldown attribute, so an infinite tier record gap set nextSwingAt to infinity and blocked every later click.
