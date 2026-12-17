@@ -1,5 +1,7 @@
 # NPC audit and pass 1 fixes (2026-12-17, BUCK)
 
+Pass 2 is recorded separately in `docs/NPC-AUDIT-PASS2.md` (20 rounds, code/tests commit `d6313f6e`, TEST ONLY, 0 Play frames).
+
 Pass 1 of about 20. Pass 1 code commit `b12bcfc7`; close-out commit on top. Scope: every NPC in BETA's play path plus legacy map NPC code, as far as
 repo inspection can reach. **TEST ONLY: 0 Studio Play frames.** Studio Play is owned by the
 other chat ("Review Local File With Repo") and `SAVE-LOCK.md` (read only, never edited) names

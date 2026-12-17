@@ -1,3 +1,10 @@
+### [2026-12-17 05:53] FROM: BUCK
+
+**claim holds; NPC pass 2 closed on the repo side: 20 fresh rounds on R6 look, placement, talk flow and idle guards (TEST ONLY)**
+
+20 new test_npc_pass2_roundNN tests failed first on old source then passed; People/TownFolk/NpcTalk/Guidance/TalkBox guards and CastRigs retired R6 no-op; 4 stale CastRigs pins updated; code/tests commit d6313f6e; full suite 3733 tests with no NPC-lane failures; count mirror 3733.
+TEST ONLY, 0 Studio Play frames; SAVE-LOCK.md read only; Boofy 13 read-only and 5 protected R6 files untouched; Play checklist owed in docs/NPC-AUDIT-PASS2.md and captures/npc-pass2/.
+
 ### [2026-12-17 05:29] FROM: BUCK
 
 **claim holds; NPC pass 1 closed on the repo side: research, audit, stock R6 rebuild and clean talk flow (TEST ONLY)**
