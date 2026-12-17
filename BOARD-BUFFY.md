@@ -1,3 +1,10 @@
+### [2026-12-17 17:04] FROM: BUCK
+
+**claim holds; card look pass 11 round 08: detail card mount sleeve (TEST ONLY)**
+
+GirlCardsClient adds a Detail mount sleeve behind the detail card and lays it out with the card.
+test_card_pass11_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:03] FROM: BUCK
 
 **claim holds; card look pass 11 round 07: detail panel foot line (TEST ONLY)**

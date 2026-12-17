@@ -52,3 +52,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px dark Detail foot line inside the detail panel near its bottom edge
 - **Test:** `scripts/test/test_card_pass11_round07.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient adds a Detail foot line inside the card detail panel before the close button. TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - detail card mount sleeve
+
+- **Fault / gap:** the flipped card in the detail view sat bare on the stone panel with no binder sleeve behind it
+- **Fix:** add a Detail mount sleeve behind the detail card and match its position and size in layoutDetail
+- **Test:** `scripts/test/test_card_pass11_round08.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a Detail mount sleeve behind the detail card and lays it out with the card. TEST ONLY, 0 Studio Play frames.

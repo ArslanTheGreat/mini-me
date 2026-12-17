@@ -465,6 +465,7 @@ local detailGirlId = nil
 local detailPanel
 local detailScroll
 local detailContent
+local detailMount
 local detailCard
 local detailPage
 local layoutDetail
@@ -585,6 +586,24 @@ detailContent.Position = UDim2.fromOffset(DETAIL_PAD, 0)
 detailContent.ZIndex = 38
 detailContent.Parent = detailScroll
 
+detailMount = Instance.new("Frame")
+detailMount.Name = "Detail mount"
+detailMount.BackgroundColor3 = Color3.fromRGB(26, 22, 20)
+detailMount.BackgroundTransparency = 0.08
+detailMount.BorderSizePixel = 0
+detailMount.ZIndex = 37
+detailMount.Parent = detailContent
+local detailMountCorner = Instance.new("UICorner")
+detailMountCorner.CornerRadius = UDim.new(0, 10)
+detailMountCorner.Parent = detailMount
+local detailMountEdge = Instance.new("UIStroke")
+detailMountEdge.Name = "Detail mount edge"
+detailMountEdge.Color = Color3.fromRGB(110, 103, 92)
+detailMountEdge.Thickness = 1
+detailMountEdge.Transparency = 0.35
+detailMountEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+detailMountEdge.Parent = detailMount
+
 detailCard = Instance.new("Frame")
 detailCard.Name = "Card holder"
 detailCard.BackgroundTransparency = 1
@@ -633,6 +652,8 @@ layoutDetail = function()
 	detailScroll.Size = UDim2.new(1, 0, 1, -DETAIL_HEADER_H)
 	detailContent.Size = UDim2.fromOffset(m.innerW, m.contentH)
 	detailScroll.CanvasSize = UDim2.new(0, 0, 0, m.contentH)
+	detailMount.Position = UDim2.fromOffset(math.floor((m.innerW - m.cardW) / 2) - 2, DETAIL_PAD - 2)
+	detailMount.Size = UDim2.fromOffset(m.cardW + 4, m.cardH + 4)
 	detailCard.Position = UDim2.fromOffset(math.floor((m.innerW - m.cardW) / 2), DETAIL_PAD)
 	detailCard.Size = UDim2.fromOffset(m.cardW, m.cardH)
 	detailPage.Position = UDim2.fromOffset(0, m.pageY)
