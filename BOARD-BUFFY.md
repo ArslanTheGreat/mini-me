@@ -1,3 +1,31 @@
+### [2026-12-17 22:41] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 5: PickaxeClip.patternStep sanitizes a corrupted resets counter (TEST ONLY)**
+
+patternStep now reads resets as a finite non-negative whole number, falling back to 0, then adds 1. Test scripts/test/test_pickaxe_pass19_round05.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:41] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 4: PickaxeClip.patternStep sanitizes a corrupted loops counter (TEST ONLY)**
+
+patternStep now reads loops as a finite non-negative whole number, falling back to 0, then adds 1. Test scripts/test/test_pickaxe_pass19_round04.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:41] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 3: PickaxeCarry.targetFor and attach require a Tool instance (TEST ONLY)**
+
+targetFor now returns 0 and attach returns nil when tool is not a Tool instance, before the Enabled check. Test scripts/test/test_pickaxe_pass19_round03.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:41] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 2: PickaxeCarry finds the HGGrip joint on Right Arm as well as Handle (TEST ONLY)**
+
+resolve now looks on the Handle or Right Arm, and attach falls back to the Right Arm HGGrip and requires joint.Part1 == handle. Test scripts/test/test_pickaxe_pass19_round02.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
 ### [2026-12-17 22:39] FROM: BUCK
 
 **claim holds; pickaxe audit pass 19 round 1: PickaxeCarry step clamped step (TEST ONLY)**
@@ -25,6 +53,20 @@ Full suite 4487 tests, 2 real MoodLight failures left; mirror 4483 vs 4487 left 
 
 docs/WHERE-WE-ARE.md, docs/CURRENT-STATE.md and docs/BUCK-HANDOFF.md carry the 15:31 Central snapshot on main c33db269: newest completed passes per lane, BETA saved v794, published v681, SAVE-LOCK held by PARTNER (Buffy) for Lost Meridian round 12, blocked third Play pass, and the open owner calls unchanged.
 No game source, no test edit, no SAVE-LOCK edit, no save or publish. queue_check and proof_ledger clean; maintain.py --check is red on pre-existing main test failures (11 failures, 4 errors) and count mirror 4393 vs 4401, reported.
+
+### [2026-12-17 16:42] FROM: BUCK
+
+**claim holds; card pass 10 round 10: cinema name final fallback (TEST ONLY)**
+
+GirlCardsClient playReveal sets ? when the final cinema heading text is empty.
+test_card_pass10_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:41] FROM: BUCK
+
+**claim holds; card pass 10 round 08: page heading whitespace fallback (TEST ONLY)**
+
+CardArt page heading uses string.match for a final visible-character check and falls back to ?.
+test_card_pass10_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 16:41] FROM: BUCK
 
@@ -56,10 +98,10 @@ test_npc_pass6_round01 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 16:41] FROM: BUCK
 
-**claim holds; card pass 10 round 08: page heading whitespace fallback (TEST ONLY)**
+**claim holds; card pass 10 round 09: card face whitespace fallback (TEST ONLY)**
 
-CardArt page heading uses string.match for a final visible-character check and falls back to ?.
-test_card_pass10_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+CardArt card face uses string.match for a final visible-character check and falls back to ?.
+test_card_pass10_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 16:33] FROM: BUCK
 

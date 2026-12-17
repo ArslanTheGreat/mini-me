@@ -749,6 +749,9 @@ playReveal = function(girlId)
 		end
 		cinemaName.Text = string.upper(revealFallback)
 	end
+	if cinemaName.Text == "" then
+		cinemaName.Text = "?"
+	end
 	local camName = workspace.CurrentCamera
 	local nameW = (camName and camName.ViewportSize.X) or 320
 	if nameW ~= nameW or nameW < 1 then
