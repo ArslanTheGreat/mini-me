@@ -100,6 +100,13 @@ local lastAdornee = nil
 local lastValue = -1
 local lastText = ""
 
+local function finiteNumber(value, fallback)
+	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
+		return value
+	end
+	return fallback
+end
+
 local function update()
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
@@ -110,20 +117,15 @@ local function update()
 	if not root then
 		return
 	end
-	local value = tonumber(player:GetAttribute("HG_Stamina"))
-	if value == nil then
-		value = 1
-	end
+	local value = finiteNumber(tonumber(player:GetAttribute("HG_Stamina")), 1)
 	value = math.clamp(value, 0, 1)
 	if lastValue ~= value then
 		lastValue = value
 		fill.Size = UDim2.new(1, 0, value, 0)
 	end
-	local seconds = tonumber(player:GetAttribute("HG_StaminaSeconds"))
-	if seconds == nil then
-		seconds = value * MAX_SECONDS
-	end
-	local text = string.format(CONFIG.secondsFormat, math.clamp(seconds, 0, MAX_SECONDS))
+	local seconds = finiteNumber(tonumber(player:GetAttribute("HG_StaminaSeconds")), value * MAX_SECONDS)
+	seconds = math.clamp(seconds, 0, MAX_SECONDS)
+	local text = string.format(CONFIG.secondsFormat, seconds)
 	if lastText ~= text then
 		lastText = text
 		label.Text = text

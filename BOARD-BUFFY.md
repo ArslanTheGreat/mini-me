@@ -1,3 +1,10 @@
+### [2026-12-17 12:55] FROM: BUCK
+
+**claim holds; card pass 1 close-out merged again with world audit pass 1, mirror 3933 (TEST ONLY)**
+
+Resolved board, handoff, where, ledger and progress conflicts keeping all sides; 20 card rows keep real hashes; world pass 1 rows kept.
+Card focused suite 111 OK (skipped 31); maintain 3933 consistent; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 12:54] FROM: BUCK
 
 **claim holds; card pass 1 close-out merged with current main (guardian sweep 2, pickaxe feel pass 1), mirror 3890 (TEST ONLY)**
@@ -11,6 +18,40 @@ Merged card suite 111 OK (skipped 31); maintain 3890 consistent; 0 Studio Play f
 
 Pass 1 repo side complete: research, geometry, frame, art stage, strips, text box, stat line, veil, tap page, billboard, grid columns, edge, reveal, guards; 0 Studio Play frames, all TEST ONLY.
 Proof docs/CARD-AUDIT-PASS1.md, 20 ledger rows with hashes, synthetic SVGs captures/card-audit-pass1/; maintain 3850 consistent; no save or publish; Studio Play checklist owed.
+
+**claim holds; world audit pass 1 merged with guardian sweep 2 and NPC pass 1: 3933 test mirror, 43 world tests pass, seven card failures and 13 NPC luau-binary errors remain outside this lane (TEST ONLY)**
+
+Merge `33952111` kept both sides of board/README/progress; mirror updated to 3933; 7 card failures and 13 NPC tests needing `.tools/luau` are outside this lane and untouched; all 20 world pass 1 tests, pins, proof ledger and maintain checks pass; no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
+
+### [2026-12-17 12:51] FROM: BUCK
+
+**claim holds; world audit pass 1 merged with pickaxe feel pass 1 and card round 20: 3913 test mirror, 43 world tests pass, seven outside-lane card failures remain untouched (TEST ONLY)**
+
+Merge `b88715e2` kept both sides of README/docs/ledger/where/progress; mirror updated to 3913; remaining 7 failures are card pass 1 owned (`round03` title name, `round09` stat label, `round10` veil lines, `round13` billboard scale, `round20` two checks including HudLayout.luau parity, `test_card_plate` smallest label 12); no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
+
+### [2026-12-17 12:46] FROM: BUCK
+
+**claim holds; world audit pass 1 merged again with card rounds 10-19: 3890 test mirror, 43 world tests pass, five outside-lane card failures remain untouched (TEST ONLY)**
+
+Merge `f65ab9de` kept both sides of `BOARD-BUFFY.md`; mirror updated to 3890; remaining 5 failures are card pass 1 owned (`test_card_pass1_round03` title bar name, `round09` stat label, `round10` veil lines, `round13` billboard scale, `test_card_plate` smallest label 12); no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
+
+### [2026-12-17 12:40] FROM: BUCK
+
+**claim holds; world audit pass 1 merged with current main: 20 fresh walk-around rounds kept, 43 tests pass, 3866 test mirror, two outside-lane card failures remain untouched (TEST ONLY)**
+
+Merge `b7b18add` kept both sides with map audit round 13 and card pass 1; merge `b7b18add` and round commit `6fd0e274`; 2 count-mirror failures fixed by mirroring 3866; remaining 2 are card pass 1 owned (`test_card_pass1_round09` stat label, `test_card_plate` smallest label 12); all world pass 1 tests, proof ledger and maintain checks pass; no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
+
+### [2026-12-17 12:36] FROM: BUCK
+
+**claim holds; world audit pass 1 closed on the repo side: 20 fresh walk-around rounds, all failed first then passed (43 tests), 0 Studio Play frames, all TEST ONLY, 0 rounds done**
+
+Round commit `6fd0e274`; BETA and map copies updated (VillageCavern map-only patches kept); proof `docs/WORLD-AUDIT-PASS1.md`, 20 `TEST ONLY` ledger rows, 3840 tests mirrored; no save, no publish, SAVE-LOCK.md read only; Boofy read-only and other lanes untouched. Studio Play checklist owed in the proof close-out.
+
+### [2026-12-17 12:35] FROM: BUCK
+
+**claim holds; world audit pass 1 round batch: 20 fresh walk-around rounds for HUD taps, stale gear rows, malformed state, finite guards, toned world lights, surface cliff collision, vault chamber attributes and floor/cards guards (TEST ONLY)**
+
+All 20 test files failed first on v794 then passed (43 tests); BETA and map copies updated, village map-only patches kept; no Studio Play, no save, no publish; 0 Play frames, all TEST ONLY.
 
 ### [2026-12-17 12:52] FROM: BUFFY
 
