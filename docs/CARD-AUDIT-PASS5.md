@@ -89,4 +89,25 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round11.py` failed first, then passed; pass 2 round 20, pass 3 round 20 and pass 4 round 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - billboard bond fraction guard
+
+- **Fault / gap:** the billboard card refresh still divided `girl.bond or 0` by 100 directly, so a bad bond from state could raise before `CardArt.draw` ran.
+- **Fix:** the billboard refresh passes `bond = CardArt.bondFraction(girl.bond)`. The pinned sig line (which includes raw bond text), redraw gate, holder, offsets and breathing stay.
+- **Test:** `scripts/test/test_card_pass5_round12.py` failed first, then passed; pass 3 round 1 and pass 5 round 11 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - reveal name safe cleanup
+
+- **Fault / gap:** the reveal title used `string.upper(girl.name)` directly, so a nil, number or table name could raise or show raw control characters and a table address.
+- **Fix:** in `playReveal`, derive a string-only `revealName`, turn control runs into spaces, and upper-case that into `cinemaName.Text`. Reveal timing, card, name box, stroke and hint line stay.
+- **Test:** `scripts/test/test_card_pass5_round13.py` failed first, then passed; pass 3 round 9 and pass 4 round 10 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - reveal chip label safe cleanup
+
+- **Fault / gap:** the reveal chip joined `girl.name` straight into a string, so a table name could raise on concat and control characters reached the chip label.
+- **Fix:** in `announceCard`, build `chipName` from a string-only name, clean control runs to spaces, fall back to `tostring(girlId)` when empty, then set the chip text. Chip size, position, truncation, corner and stroke stay.
+- **Test:** `scripts/test/test_card_pass5_round14.py` failed first, then passed; pass 3 round 9 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

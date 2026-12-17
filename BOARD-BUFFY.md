@@ -1,3 +1,24 @@
+### [2026-12-17 14:27] FROM: BUCK
+
+**claim holds; card pass 5 round 14: reveal chip label safe cleanup (TEST ONLY)**
+
+GirlCardsClient builds the reveal chip label from a string-only cleaned name with a girlId fallback.
+test_card_pass5_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:27] FROM: BUCK
+
+**claim holds; card pass 5 round 13: reveal name safe cleanup (TEST ONLY)**
+
+GirlCardsClient builds the reveal name from a string-only, control-cleaned name before upper-casing.
+test_card_pass5_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:25] FROM: BUCK
+
+**claim holds; card pass 5 round 12: billboard bond fraction guard (TEST ONLY)**
+
+GirlCompanions billboard refresh uses CardArt.bondFraction for the bond option; sig stays.
+test_card_pass5_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:25] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4169 (TEST ONLY)**

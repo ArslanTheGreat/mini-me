@@ -174,7 +174,7 @@ local function refreshCardArt()
 			if sig ~= c.sig then
 				c.sig = sig
 				holder:ClearAllChildren()
-				CardArt.draw(holder, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
+				CardArt.draw(holder, CardArt.byId[girl.id] or girl, { met = girl.met, bond = CardArt.bondFraction(girl.bond) })
 			end
 		end
 	end
