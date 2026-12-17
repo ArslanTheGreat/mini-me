@@ -1424,3 +1424,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 4 | 14 | Fault: BETA publishDaily did not save daily window resets. Fix: track reset flag and stash once after loop, matching map. | 38e05895 | TEST ONLY |
 | world pass 4 | 15 | Fault: BETA Guidance tick accepted NaN/inf dust and pulls. Fix: finite guards on both attributes, matching map. | 0131e95d | TEST ONLY |
 | world pass 4 | 16 | Fault: BETA Guidance accepted infinite BETA_Pick. Fix: inner finite pick guard before bought/accept, matching map. | pending | TEST ONLY |
+| card pass 8 | 1 | Fault/gap: a bright sky or pale stone left only the single drop frame around the floating card, so the back could blend into the background at distance. Fix: add a neutral outer Back shadow frame at 1.14 x 1.12 behind Back drop with corner 0.1 and 0.72 transparency; back size, edge and inset kept. No Boofy read-only file touched. | pending | TEST ONLY |
