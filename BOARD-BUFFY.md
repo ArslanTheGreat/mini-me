@@ -1,3 +1,10 @@
+### [2026-12-17 00:37] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 15: MoveFeel clipPitch and armFrame reject non-finite Transform, dt and speed (TEST ONLY)**
+
+MoveFeel clipPitch rejects non-finite shoulder Transform X/Y and angle; armFrame sanitizes dt and infinite sprint speed; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:36] FROM: BUCK
 
 **claim holds; movement audit pass 17 round 14: SprintWind direction, follow and buildHost reject non-finite root and velocity (TEST ONLY)**

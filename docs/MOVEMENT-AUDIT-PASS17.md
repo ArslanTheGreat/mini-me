@@ -157,3 +157,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 14 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
 **New problems:** None new; MoveFeel shoulder pitch guards are round 15.
 
+### Round 15 - MoveFeel clipPitch and armFrame reject non-finite Transform, dt and speed (fix)
+**Roasted:** `MoveFeel.clipPitch` fed raw `joint.Transform.XVector` into `math.atan2`; a non-finite Transform component made the clip pitch, extra angle and shoulder C0 NaN. `armFrame` used raw `dt` in the squad weight ease, so a non-number dt could error or a NaN dt could poison it, and an infinite root velocity passed `speed >= ARMS.minSpeed` and drove target 1. The pass 17 round 15 test failed first on the old lines.
+**Fixed:** Edited `projects/hidden-gems-beta/src/client/MoveFeel.luau`: `clipPitch` reads X and Y as finite numbers and returns 0 for a non-finite component or angle; `armFrame` sanitizes dt to a finite non-negative number (else 0) and zeroes a non-finite horizontal speed before the sprint arm gate.
+**Verified:** TEST ONLY. Pass 17 round 15 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; Right Shoulder C0 only and no Right Shoulder.Transform write were added.
+**New problems:** None new; StancePoseRunner HipHeight guards are round 16.
+

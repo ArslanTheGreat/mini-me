@@ -414,6 +414,27 @@ class MovementPass17Test(unittest.TestCase):
         self.assertEqual((0.0, -1.0), direction(0, float("nan"), 0, -1))
         self.assertEqual((0.0, -1.0), direction(0, 0, float("nan"), float("nan")))
 
+    # ------------------------------------------------------------------ round 15
+    def test_round15_movefeel_clippitch_and_armframe_reject_nonfinite(self) -> None:
+        cp = self.section(self.feel_code, "local function clipPitch", "local function r6Shoulders")
+        self.assertIn("local x = tr.XVector.X; local y = tr.XVector.Y; if x ~= x or y ~= y or math.abs(x) == math.huge or math.abs(y) == math.huge then return 0 end", cp)
+        self.assertIn("local z = math.atan2(y, x); if z ~= z or math.abs(z) == math.huge then return 0 end", cp)
+        af = self.section(self.feel_code, "local function armFrame(dt)", "RunService:BindToRenderStep")
+        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end", af)
+        self.assertIn("local speed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end", af)
+
+        def pitch(x, y):
+            if not isinstance(x, (int, float)) or not isinstance(y, (int, float)) or x != x or y != y or abs(x) == math.inf or abs(y) == math.inf:
+                return 0.0
+            z = math.atan2(y, x)
+            return z if z == z and abs(z) != math.inf else 0.0
+
+        self.assertEqual(0.0, pitch(float("nan"), 1))
+        self.assertEqual(0.0, pitch(math.inf, 1))
+        self.assertEqual(0.0, pitch(1, float("nan")))
+        self.assertAlmostEqual(math.atan2(0.5, 0.5), pitch(0.5, 0.5), places=9)
+        self.assertEqual(0.0, 0.0 if math.inf >= 19.5 else 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

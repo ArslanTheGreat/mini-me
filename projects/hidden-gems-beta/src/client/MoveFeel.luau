@@ -93,7 +93,8 @@ local function clipPitch(joint, sign)
 		return 0
 	end
 	local tr = joint.Transform
-	local z = math.atan2(tr.XVector.Y, tr.XVector.X)
+	local x = tr.XVector.X; local y = tr.XVector.Y; if x ~= x or y ~= y or math.abs(x) == math.huge or math.abs(y) == math.huge then return 0 end
+	local z = math.atan2(y, x); if z ~= z or math.abs(z) == math.huge then return 0 end
 	return sign * math.deg(z)
 end
 
@@ -126,6 +127,7 @@ local function publishArms(character, weight, clipLeft, clipRight, extraLeft, ex
 end
 
 local function armFrame(dt)
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
 	local character = player.Character
 	if not character or not character.Parent then
 		if armState.character then
@@ -167,7 +169,7 @@ local function armFrame(dt)
 	local ikActive = humanoid:FindFirstChild("HG_IKControl") ~= nil
 	local rightAllowed = not carriesTool and not ikActive
 	if rightAllowed and player:GetAttribute("HG_Sprint") == true then
-		local speed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
+		local speed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
 		local state = humanoid:GetState()
 		if speed >= ARMS.minSpeed and (state == Enum.HumanoidStateType.Running or state == Enum.HumanoidStateType.Landed) then
 			target = 1
