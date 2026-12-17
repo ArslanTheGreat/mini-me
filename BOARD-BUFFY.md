@@ -1133,6 +1133,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 6 round 15: PhysicalMining.ensurePool rebuilds when a pooled slot part is missing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-15/`; test `scripts/test/test_pickaxe_pass6_round15.py`.
 - Pass 6 round 14: MineLife.hurt sanitizes a NaN or negative amount — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-14/`; test `scripts/test/test_pickaxe_pass6_round14.py`.
 - Pass 6 round 13: MineLife.healthOf sanitizes a NaN health attribute — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-13/`; test `scripts/test/test_pickaxe_pass6_round13.py`.
 - Pass 6 round 12: MineLife.hitCreature sanitizes a NaN root timer — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-12/`; test `scripts/test/test_pickaxe_pass6_round12.py`.

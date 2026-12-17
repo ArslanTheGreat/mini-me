@@ -146,6 +146,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 6 round 15** - PhysicalMining.ensurePool rebuilds when a pooled slot part is missing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round15.py`. Proof: `captures/pickaxe-audit-pass6/round-15/`.
+
 - **Pass 6 round 14** - MineLife.hurt sanitizes a NaN or negative amount. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round14.py`. Proof: `captures/pickaxe-audit-pass6/round-14/`.
 
 - **Pass 6 round 13** - MineLife.healthOf sanitizes a NaN health attribute. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round13.py`. Proof: `captures/pickaxe-audit-pass6/round-13/`.

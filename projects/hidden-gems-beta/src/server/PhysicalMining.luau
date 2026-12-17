@@ -286,8 +286,26 @@ local function parkChip(piece: BasePart)
 	piece.AssemblyAngularVelocity = Vector3.zero
 end
 
+-- Pass 6 round 15: a pool with a destroyed slot part must be rebuilt, not reused.
+local function poolIntact(): boolean
+	if #chipSlots ~= CHIP_SLOTS or #dustSlots ~= DUST_SLOTS then
+		return false
+	end
+	for _, slot in ipairs(chipSlots) do
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
+	for _, slot in ipairs(dustSlots) do
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
+	return true
+end
+
 local function ensurePool()
-	if hitPool and hitPool.Parent then
+	if hitPool and hitPool.Parent and poolIntact() then
 		return hitPool
 	end
 	local holder = workspace:FindFirstChild("VillageCavern") or workspace
