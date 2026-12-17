@@ -1,5 +1,12 @@
 ### [2026-12-17 02:57] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 09: PickaxeSwing.camShake cancels on non-number or infinite Health (TEST ONLY)**
+
+camShake cancelled dead or NaN Health, but a non-number or positive infinite Health passed and the loop kept writing CameraOffset.
+camShake now reads live.Health into liveHealth after the old guard and returns when it is non-number or infinite before the shake write. Focused pass 15 round 09 test passes; all 492 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 08: PickaxeSwing.PreSimulation releases a swing when infinite Health appears mid-swing (TEST ONLY)**
 
 The PreSimulation health guards handled non-number, zero or negative and NaN Health, but a positive infinite Health passed and kept the swing active.

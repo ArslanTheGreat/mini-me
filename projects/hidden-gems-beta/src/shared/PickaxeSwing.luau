@@ -137,6 +137,11 @@ local function camShake(character)
 			if camShakeToken[character] ~= token or not live or (type(live.Health) == "number" and not (live.Health > 0)) then
 				return
 			end
+			-- Pass 15 round 9: a non-number or infinite Health must cancel the shake too.
+			local liveHealth = live.Health
+			if type(liveHealth) ~= "number" or liveHealth == math.huge or liveHealth == -math.huge then
+				return
+			end
 			local k = (4 - frame + 1) / 4
 			live.CameraOffset = Vector3.new(0, -0.09 * k, 0)
 			RunService.RenderStepped:Wait()
