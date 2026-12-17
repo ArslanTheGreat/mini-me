@@ -457,6 +457,7 @@ local function slash(at: Vector3, colour: Color3)
 	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)
 	hotMix = math.clamp(hotMix + streak, 0, 0.95)
 	hotMix = math.clamp(hotMix * Juice.hitStreakHot(state.hitHeat), 0, 0.95)
+	hotMix = math.clamp(hotMix * Juice.hitStreakSlash(state.hitHeat), 0, 0.95)
 	state.nextSlash = state.nextSlash % #made.slash + 1
 	local slot = made.slash[state.nextSlash]
 	slot.token += 1
@@ -505,6 +506,7 @@ local function slash(at: Vector3, colour: Color3)
 		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
 		local order = if sweep < 0 then count - i else i - 1
 		local delay = order * stagger
+		delay = delay * Juice.hitStreakSlashStagger(state.hitHeat)
 		local function startFade()
 			if slot.token ~= token then
 				return
@@ -572,6 +574,7 @@ local function sparks(at: Vector3, colour: Color3)
 	hotMix = math.clamp(hotMix + (core - 0.55), 0, 0.95)
 	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)
 	hotMix = math.clamp(hotMix + streak, 0, 0.95)
+	hotMix = math.clamp(hotMix * Juice.hitStreakHeat(streak), 0, 0.95)
 	up = math.clamp(up * Juice.hitStreakSparkUp(streak), 0.5, 1.6)
 	local spinDeg = math.clamp(finiteNumber(CONFIG.sparkSpinDeg, 95), 0, 180)
 	local waveAmp = math.clamp(finiteNumber(CONFIG.sparkWave, 0.10), 0, 0.35)
@@ -670,6 +673,8 @@ local function impactFrameFlash()
 	local token = state.impactToken
 	impactFrame.Visible = true
 	impactFrame.BackgroundTransparency = 0.12 - Juice.hitStreakGlow(state.hitHeat) * 0.08
+	local flash = Juice.hitStreakFlash(state.hitHeat)
+	impactFrame.BackgroundTransparency = math.clamp(impactFrame.BackgroundTransparency * flash, 0.02, 0.9)
 	impactTint.Brightness = CONFIG.impactFrameBrightness
 	impactTint.Contrast = CONFIG.impactFrameContrast
 	impactTint.Saturation = CONFIG.impactFrameSaturation
@@ -687,6 +692,7 @@ local function impactFrameFlash()
 		local barWidth = Juice.hitStreakBar(streak, math.clamp(finiteNumber(feel and feel.barWidth, finiteNumber(CONFIG.impactBarWidth, 0.72)), 0.2, 0.95))
 		local barHeight = math.clamp(finiteNumber(CONFIG.impactBarHeight, 0.012), 0.004, 0.05)
 		local barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold
+		barSeconds = barSeconds * Juice.hitStreakBarHold(state.hitHeat)
 		impactBar.Position = UDim2.fromScale(0.5, 0.5)
 		impactBar.Size = UDim2.new(barWidth * scale, 0, barHeight, 0)
 		local barColour = if typeof(CONFIG.impactBarColour) == "Color3" then CONFIG.impactBarColour else Color3.fromRGB(255, 238, 196)
@@ -1276,6 +1282,10 @@ end
 local function releaseTool()
 	state.shakeToken += 1
 	state.impactToken += 1
+	if state.barTween then
+		state.barTween:Cancel()
+		state.barTween = nil
+	end
 	state.nextSlash = 0
 	table.clear(impactTimes)
 	state.hitHeat = 0
@@ -1283,8 +1293,12 @@ local function releaseTool()
 	state.lastHitClock = nil
 	impactFrame.Visible = false
 	impactFrame.BackgroundTransparency = 1
+	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
 	impactBar.Visible = false
 	impactBar.BackgroundTransparency = 1
+	impactBar.Size = UDim2.new(0, 0, 0, 0)
+	impactBar.Position = UDim2.fromScale(0.5, 0.5)
+	impactBar.BackgroundColor3 = Color3.fromRGB(255, 238, 196)
 	impactTint.Enabled = false
 	state.tool = nil
 end
@@ -1402,6 +1416,6 @@ end)
 print(string.format("[Juice] ready: %s, hit juice only, %d tier profiles",
 	if CONFIG.enabled then "on" else "off", #Juice.ORDER))
 print("[Juice] feel ready: " .. Juice.fxSummary())
-print("[Juice] feel pass 6 ready: " .. Juice.feelSummary())
+print("[Juice] feel pass 7 ready: " .. Juice.feelSummary())
 
 return "PickaxeJuiceClient ready"
