@@ -49,4 +49,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round07.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - walk head bob scales with speed
+
+- **Fault / gap:** walkers had the same fixed head bob at every speed. Fix: the neck bob multiplies by a speed factor clamped from 0.8 to 1.2.
+- **Test:** `scripts/test/test_npc_pass5_round08.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

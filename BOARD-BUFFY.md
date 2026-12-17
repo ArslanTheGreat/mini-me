@@ -1,3 +1,10 @@
+### [2026-12-17 15:30] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 08: walk head bob scales with speed (TEST ONLY)**
+
+walkers had the same fixed head bob at every speed. Fix: the neck bob multiplies by a speed factor clamped from 0.8 to 1.2.
+test_npc_pass5_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:29] FROM: BUCK
 
 **claim holds; NPC pass 5 v794 round 07: idle sway goes still near a player (TEST ONLY)**
