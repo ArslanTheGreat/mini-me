@@ -64,3 +64,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round10.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 11 — Release urgency
+- Fault: The later diagonals started their release with the same pull as the opener, so the combo did not build urgency.
+- Fix: Add RELEASE_URGENCY { 1.0, 1.06, 1.14 } and releaseUrgencyFor(stage) clamped to 0.9..1.25, multiply offExtra by urgency in step, and keep the pass 2 release and rhythm pins.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round11.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

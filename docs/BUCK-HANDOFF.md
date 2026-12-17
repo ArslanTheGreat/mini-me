@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 11: Release urgency (TEST ONLY)
+
+- **Round 11:** The later diagonals started their release with the same pull as the opener, so the combo did not build urgency. Add RELEASE_URGENCY { 1.0, 1.06, 1.14 } and releaseUrgencyFor(stage) clamped to 0.9..1.25, multiply offExtra by urgency in step, and keep the pass 2 release and rhythm pins. Focused test `scripts/test/test_pickaxe_feel_pass4_round11.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 10: Eased weight curve (TEST ONLY)
 
 - **Round 10:** The carry blend used a cubic smoothstep with an abrupt shoulder at both ends, so the pickaxe snapped at the start and stop of the blend. Add easeWeight(weight) using the quintic smootherstep clamped to 0..1, use it in step for eased, and update the pass 2 round 5 pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round10.py` failed first then passed.

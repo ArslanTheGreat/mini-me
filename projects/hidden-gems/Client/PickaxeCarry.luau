@@ -19,6 +19,7 @@ PickaxeCarry.OFF_BLEND_SECONDS = 0.12
 PickaxeCarry.RETURN_BLEND_SECONDS = 0.24
 PickaxeCarry.RHYTHM_RELEASE = { 1.0, 1.08, 1.16 }
 PickaxeCarry.RHYTHM_RETURN = { 1.0, 0.94, 1.06 }
+PickaxeCarry.RELEASE_URGENCY = { 1.0, 1.06, 1.14 }
 PickaxeCarry.RETURN_HOLD_SECONDS = 0.04
 PickaxeCarry.RETURN_HOLD_STAGE = { 0.04, 0.03, 0.055 }
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
@@ -234,6 +235,19 @@ function PickaxeCarry.returnHoldFor(stage): number
 		value = 0.04
 	end
 	return math.clamp(value, 0.01, 0.12)
+end
+
+function PickaxeCarry.releaseUrgencyFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.RELEASE_URGENCY[n]
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 1.0
+	end
+	return math.clamp(value, 0.9, 1.25)
 end
 
 function PickaxeCarry.easeWeight(weight): number
@@ -757,6 +771,7 @@ function PickaxeCarry.step(dt)
 	local rawStage = character:GetAttribute("HG_ComboStage") or character:GetAttribute("HG_SwingStage") or 1
 	local rhythm = PickaxeCarry.rhythmFor(rawStage)
 	local rhythmReturn = PickaxeCarry.returnRhythmFor(rawStage)
+	local urgency = PickaxeCarry.releaseUrgencyFor(rawStage)
 	local rhythmScale = if target == 0 then rhythm else 1.0
 	local doneFlag = character:GetAttribute("HG_SwingDone") == true
 	if target == 1 and doneFlag then
@@ -788,6 +803,7 @@ function PickaxeCarry.step(dt)
 		end
 		local offStep = math.min(step, offBlend / 2)
 		local offExtra = offStep / offBlend * 0.75
+		offExtra = offExtra * urgency
 		st.weight = math.max(0, st.weight - offExtra * rhythmScale)
 	end
 	if target == 1 and st.weight < 1 then

@@ -1,5 +1,11 @@
 ### [2026-12-17 14:24] FROM: BUCK
 
+**claim holds; pickaxe feel pass 4 round 11: Release urgency (TEST ONLY)**
+
+Add RELEASE_URGENCY { 1.0, 1.06, 1.14 } and releaseUrgencyFor(stage) clamped to 0.9..1.25, multiply offExtra by urgency in step, and keep the pass 2 release and rhythm pins. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:24] FROM: BUCK
+
 **claim holds; pickaxe feel pass 4 round 10: Eased weight curve (TEST ONLY)**
 
 Add easeWeight(weight) using the quintic smootherstep clamped to 0..1, use it in step for eased, and update the pass 2 round 5 pin. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
