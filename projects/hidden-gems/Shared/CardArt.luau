@@ -120,10 +120,10 @@ CardArt.STAGE = { x = 15, y = 0, w = 54, h = 50 }
 -- the title bar at the top, like a Yu-Gi-Oh! name bar: 84 x 32 at 6, 6 with a 1 px rule at 6, 37
 CardArt.TITLE_BAR = { x = 6, y = 6, w = 84, h = 32 }
 CardArt.TITLE_RULE = { x = 6, y = 37, w = 84, h = 1 }
--- the footer under the art: a quiet plate, then three rows - the name (two lines), the rarity word, the level
-CardArt.FOOTER = { x = 6, y = 62, w = 60, h = 62 }
 CardArt.NAME = { x = 10, y = 6, w = 76, h = 32 }
-CardArt.RARITY = { x = 10, y = 96, w = 56, h = 14 }
+-- the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
+CardArt.RARITY_BAR = { x = 6, y = 91, w = 84, h = 14 }
+CardArt.RARITY = { x = 10, y = 91, w = 76, h = 14 }
 CardArt.LEVEL = { x = 10, y = 110, w = 56, h = 14 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
@@ -132,6 +132,7 @@ local FRAME_RIM = Color3.fromRGB(110, 103, 92) -- #6E675C, the 2 px rim and the 
 local FRAME_INK = Color3.fromRGB(23, 19, 16) -- #171310, the inner hairline and box edges
 local FOOTER_INK = Color3.fromRGB(28, 25, 22) -- #1C1916, the footer plate: one step up from the card
 local TITLE_BAR_INK = Color3.fromRGB(42, 36, 32) -- #2A2420, the title bar at the top
+local RARITY_BAR_INK = Color3.fromRGB(25, 22, 20) -- #191614, the rarity strip
 local PAPER = Color3.fromRGB(245, 241, 230) -- #F5F1E6, the name
 local LINE_INK = Color3.fromRGB(206, 198, 186) -- #CEC6BA
 local PAGE_INK = Color3.fromRGB(246, 240, 230)
@@ -472,11 +473,6 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.TITLE_RULE.w, CardArt.TITLE_RULE.h), FRAME_RIM)
 	titleRule.ZIndex = 2
 
-	-- 1b. the footer plate: 60 x 62 at 6, 62, one step lighter than the card, under the three word rows
-	local footer = frame(root, "Footer", UDim2.fromOffset(CardArt.FOOTER.x, CardArt.FOOTER.y),
-		UDim2.fromOffset(CardArt.FOOTER.w, CardArt.FOOTER.h), FOOTER_INK)
-	footer.ZIndex = 1
-
 	-- 2. the art window: 60 x 56 at 6, 6. Her drawn head is always built, and a picture is laid over it, so a
 	-- picture that fails to load leaves her face instead of an empty window.
 	local art = frame(root, "Art", UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y),
@@ -503,6 +499,11 @@ function CardArt.draw(parent, g, opts)
 		picture.ZIndex = 2
 		picture.Parent = root
 	end
+
+	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
+	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
+		UDim2.fromOffset(CardArt.RARITY_BAR.w, CardArt.RARITY_BAR.h), RARITY_BAR_INK)
+	rarityStrip.ZIndex = 1
 
 	-- 3. the rarity edge band: x 6..9, y 6..124, 3 px wide, full height inside the padding
 	local band = frame(root, "Band", UDim2.fromOffset(6, 6), UDim2.fromOffset(3, 118), rank.colour)

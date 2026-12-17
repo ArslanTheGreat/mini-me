@@ -55,4 +55,11 @@ like Yu-Gi-Oh or Pokemon cards, and make them look nice."
 - **Test:** `scripts/test/test_card_pass1_round05.py` (3 tests) failed first, then passed; card plate, picture, look and UI contract guards green. Map copy byte-identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - rarity strip replaces the old footer plate
+
+- **Fault / gap:** the rarity word floated on the old footer plate; a trading card has a full-width strip under the art and above the text box.
+- **Fix:** removed `CardArt.FOOTER` and the `Footer` frame; added `RARITY_BAR` 84 x 14 at 6, 91 (solid `RARITY_BAR_INK #191614`) and moved `RARITY` to 76 x 14 at 10, 91. Strip is built after the art and before the band; rarity word stays 12 px BuilderSans in the rank colour.
+- **Test:** `scripts/test/test_card_pass1_round06.py` (2 tests) failed first, then passed; card plate, picture, look and UI contract guards green. Map copy byte-identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

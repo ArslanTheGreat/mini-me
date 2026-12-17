@@ -1,3 +1,10 @@
+### [2026-12-17 12:27] FROM: BUCK
+
+**claim holds; card pass 1 round 06: full-width rarity strip replaces the old footer plate (TEST ONLY)**
+
+RARITY_BAR 84 x 14 at 6, 91 solid; RARITY 76 x 14 at 10, 91; old Footer plate removed.
+test_card_pass1_round06 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:26] FROM: BUCK
 
 **claim holds; card pass 1 round 05: framed art window and 54 x 50 portrait stage keeps the face shape (TEST ONLY)**
