@@ -670,6 +670,7 @@ local function impactFrameFlash()
 	local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)
 	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)
 	scale = math.clamp(scale * (1 + streak * 0.6), 0.75, 1.6)
+	scale = math.clamp(scale * Juice.hitStreakScale(state.hitHeat), 0.75, 1.6)
 	state.impactToken += 1
 	local token = state.impactToken
 	impactFrame.Visible = true

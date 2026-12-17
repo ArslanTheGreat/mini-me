@@ -94,3 +94,10 @@
 - Fix: Add PickaxeJuice.hitStreakCore(streak) clamped to 0..0.24 and 1.0..1.12, scale the slash core by it before the hot colour mix, and keep the pass 7 round 13 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round13.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 14: Streak impact scale
+
+- Fault: Hit streak left the impact frame scale at the base streak growth, so the frame did not grow further on late hits.
+- Fix: Add PickaxeJuice.hitStreakScale(streak) clamped to 0..0.24 and 1.0..1.1, scale the impact frame scale by it before the impact token bump, and keep the pass 7 round 14 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round14.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

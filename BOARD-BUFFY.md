@@ -13634,5 +13634,5 @@ Pickaxe feel pass 7 round 20/20: Pass 7 close-out. Set FEEL_PASS 7 in PickaxeCar
 <!-- pickaxe-feel-pass7:end -->
 
 <!-- pickaxe-feel-pass8:start -->
-Pickaxe feel pass 8 round 13/20: Streak slash core. Add PickaxeJuice.hitStreakCore(streak) clamped to 0..0.24 and 1.0..1.12, scale the slash core by it before the hot colour mix, and keep the pass 7 round 13 pins. Focused test test_pickaxe_feel_pass8_round13.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 8 round 14/20: Streak impact scale. Add PickaxeJuice.hitStreakScale(streak) clamped to 0..0.24 and 1.0..1.1, scale the impact frame scale by it before the impact token bump, and keep the pass 7 round 14 pins. Focused test test_pickaxe_feel_pass8_round14.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass8:end -->
