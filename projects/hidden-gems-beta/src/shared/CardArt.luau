@@ -848,6 +848,9 @@ function CardArt.draw(parent, g, opts)
 	local rankBadgeCorner = Instance.new("UICorner")
 	rankBadgeCorner.CornerRadius = UDim.new(0, 2)
 	rankBadgeCorner.Parent = rankBadge
+	local badgeTop = frame(rankBadge, "Badge top", UDim2.fromOffset(1, 1), UDim2.fromOffset(12, 1), TITLE_HIGHLIGHT_INK)
+	badgeTop.BackgroundTransparency = 0.35
+	badgeTop.ZIndex = 6
 	if #rank.rank > 1 then
 		rankBadge.TextSize = 10
 	end
