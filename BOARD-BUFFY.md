@@ -1,5 +1,12 @@
 ### [2026-12-17 23:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 11: PickaxeJuiceClient chips sanitizes chipSeconds (TEST ONLY)**
+
+PickaxeJuiceClient.chips now reads CONFIG.chipSeconds as a finite positive number with a 0.5 s fallback before TweenInfo and the hide delay.
+Round 11 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 10: PickaxeJuiceClient sanitizes the pool sizes (TEST ONLY)**
 
 PickaxeJuiceClient gained poolCount and ensurePool/chips now clamp chip, slash, segment and spark counts to finite whole values.

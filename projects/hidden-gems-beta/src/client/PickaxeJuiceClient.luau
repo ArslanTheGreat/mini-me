@@ -867,6 +867,11 @@ local function chips(at: Vector3, colour: Color3)
 	end
 	local made = ensurePool()
 	local chipCount = poolCount(CONFIG.chipCount, 12, 32)
+	-- Pass 20 round 11: a corrupted chip timer must fall back before TweenInfo and the late hide delay.
+	local chipSeconds = tonumber(CONFIG.chipSeconds) or 0.5
+	if chipSeconds ~= chipSeconds or chipSeconds <= 0 or math.abs(chipSeconds) == math.huge then
+		chipSeconds = 0.5
+	end
 	for i = 1, chipCount do
 		made.nextChip = made.nextChip % #made.chips + 1
 		local slot = made.chips[made.nextChip]
@@ -882,12 +887,12 @@ local function chips(at: Vector3, colour: Color3)
 		chip.Color = colour
 		chip.Transparency = 0
 		local away = Vector3.new(math.random(-10, 10) / 10, math.random(2, 10) / 10, math.random(-10, 10) / 10)
-		slot.tween = TweenService:Create(chip, TweenInfo.new(CONFIG.chipSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		slot.tween = TweenService:Create(chip, TweenInfo.new(chipSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			CFrame = chip.CFrame * CFrame.new(away * 1.6),
 			Transparency = 1,
 		})
 		slot.tween:Play()
-		task.delay(CONFIG.chipSeconds + 0.05, function()
+		task.delay(chipSeconds + 0.05, function()
 			-- Pass 10 round 11: a destroyed pooled chip must not be written by a late timer.
 			if slot.token == token and chip and chip.Parent then
 				chip.Transparency = 1
