@@ -1,5 +1,12 @@
 ### [2026-12-17 14:54] FROM: BUCK
 
+**claim holds; NPC pass 4 v794 round 20: reused quest prompts are wired once (TEST ONLY)**
+
+attach() returned an existing QuestPrompt without connecting Triggered, so a reused quest prompt did nothing. Fix: a wired table connects Triggered once for reused prompts and marks fresh prompts wired.
+test_npc_pass4_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:54] FROM: BUCK
+
 **claim holds; NPC pass 4 v794 round 19: reused quest prompts get the layout distance (TEST ONLY)**
 
 attach() reused an existing QuestPrompt without setting MaxActivationDistance, while a fresh prompt got 20 beta or 9 map. Fix: the reuse branch sets the same distance.

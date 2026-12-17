@@ -1384,3 +1384,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 4 | 13 | Fault: BETA legacyKind missed string-keyed cores where #cores is 0. Fix: added pairs fallback returning took, matching map. | pending | TEST ONLY |
 | npc pass 4 v794 | 18 | Fault: TalkBox passed any speaker name into short(), so a table name showed a table address. Fix: only short() a string name, otherwise use the Villager fallback. | pending | TEST ONLY |
 | npc pass 4 v794 | 19 | Fault: attach() reused an existing QuestPrompt without setting MaxActivationDistance, while a fresh prompt got 20 beta or 9 map. Fix: the reuse branch sets the same distance. | pending | TEST ONLY |
+| npc pass 4 v794 | 20 | Fault: attach() returned an existing QuestPrompt without connecting Triggered, so a reused quest prompt did nothing. Fix: a wired table connects Triggered once for reused prompts and marks fresh prompts wired. | pending | TEST ONLY |
