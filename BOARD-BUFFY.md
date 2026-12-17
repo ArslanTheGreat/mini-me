@@ -1,5 +1,12 @@
 ### [2026-12-17 00:40] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 04: PickaxeClip.patternStep rejects infinite dt (TEST ONLY)**
+
+patternStep accepted an infinite dt and finished the swing or tripped the pause reset immediately.
+patternStep now sets an infinite dt to zero beside its NaN and negative dt guard. Focused pass 11 round 04 test passes; all 400 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:40] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 03: PickaxeClip.patternStep sanitizes corrupted elapsed and idle (TEST ONLY)**
 
 A corrupted NaN or infinite elapsed or idle counter stayed poisoned and stalled the pattern clock for ever.

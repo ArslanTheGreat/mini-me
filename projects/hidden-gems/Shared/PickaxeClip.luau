@@ -385,6 +385,10 @@ function PickaxeClip.patternStep(state, dt: number)
 	if not step or step ~= step or step < 0 then
 		step = 0
 	end
+	-- Pass 11 round 4: an infinite dt must not finish a swing or trip the pause reset at once.
+	if step == math.huge then
+		step = 0
+	end
 	-- Pass 10 round 6: a corrupted activeStage must not skip the end frame or crash the step.
 	local activeStage = tonumber(state.activeStage)
 	if not activeStage or not (activeStage >= 0) or activeStage == math.huge then
