@@ -113,7 +113,7 @@ end
 -- table got shorter. The guarded turn code itself is unchanged; only the line number must stay pinned.
 --
 function MovePose.turnToward(from: number, to: number, dt: number, seconds: number): number
-	if from ~= from or math.abs(from) == math.huge then from = if to == to and math.abs(to) ~= math.huge then to else 0 end end; if to ~= to or math.abs(to) == math.huge then to = from end; local next = from + MovePose.shortest(from, to) * MovePose.alpha(dt, seconds)
+	if from ~= from or math.abs(from) == math.huge then from = if to == to and math.abs(to) ~= math.huge then to else 0 end; if to ~= to or math.abs(to) == math.huge then to = from end; local next = from + MovePose.shortest(from, to) * MovePose.alpha(dt, seconds)
 	return (next + 180) % 360 - 180
 end
 
@@ -267,7 +267,7 @@ end
 
 -- Pass 10: one place reads the heading yaw ease key, so a rename of the EASE turn key has one site.
 function MovePose.easeHeadingYaw(yaw: number, targetYaw: number, dt: number): number
-	if yaw ~= yaw or math.abs(yaw) == math.huge or targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then if yaw ~= yaw or math.abs(yaw) == math.huge then yaw = if targetYaw == targetYaw and math.abs(targetYaw) ~= math.huge then targetYaw else 0 end end; if targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then targetYaw = yaw end end; return (yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180
+	if yaw ~= yaw or math.abs(yaw) == math.huge or targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then if yaw ~= yaw or math.abs(yaw) == math.huge then yaw = if targetYaw == targetYaw and math.abs(targetYaw) ~= math.huge then targetYaw else 0 end; if targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then targetYaw = yaw end end; return (yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180
 end
 
 -- PASS 308: THE FEEL-PASS NUMBERS.

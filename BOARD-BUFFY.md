@@ -1,3 +1,9 @@
+### [2026-12-17 00:54] FROM: BUCK
+
+**claim holds; fix MovePose if-expression syntax error from pass 17 rounds 03-04 that broke client movement boot**
+
+Pass 17 rounds 03-04 wrote `if ... then ... else ... end` as an expression in `MovePose.turnToward` and `MovePose.easeHeadingYaw`; Luau if-expressions take no `end`, so `MovePose.luau` failed to compile in Studio Play (`MovePose:118: Expected <eof>, got 'end'`). That broke `Locomotion`/`MovePoseRunner`/`MoveStride`/`MoveFeel` on join (HG_LinkErr set, no HG_* attributes) and invalidated Play pass 4. Removed the stray `end` in both beta src and map copy; verified in Studio Play: HG_LinkErr nil, HG_MoveStage 4, HG_MoveState idle, pose attributes present. TEST ONLY until pass 4 proof.
+
 ### [2026-12-17 00:51] FROM: BUCK
 
 **claim holds; movement audit pass 17 round 19 stale movement pins and count mirror**
