@@ -1,5 +1,12 @@
 ### [2026-12-17 00:30] FROM: BUCK
 
+**claim holds; movement audit pass 17 round 03b: fix pass 17 round 03 test arithmetic (TEST ONLY)**
+
+Round 03 source guards were correct; test expected 2.5 for a 0.6 ease; test now checks exact 5*(1-0.1^((1/60)/0.3)); focused test passes.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:30] FROM: BUCK
+
 **claim holds; movement audit pass 17 round 03: MovePose yaw and ease helpers reject non-finite inputs; round 02 parity correction (TEST ONLY)**
 
 MovePose shortest/turnToward/easeHeadingYaw/ease guards added in place; guarded lines and runner 735 kept; baseline OK; round 02 correction recorded (Map parity Shop.luau and client count 44 vs 43 stay map side).

@@ -126,7 +126,7 @@ class MovementPass17Test(unittest.TestCase):
         self.assertEqual(0.0, shortest(0, math.inf))
         self.assertEqual(5.0, ease(5.0, float("nan"), 1 / 60, 0.3))
         self.assertEqual(5.0, ease(float("nan"), 5.0, 1 / 60, 0.3))
-        self.assertAlmostEqual(2.5, ease(0.0, 5.0, 1 / 60, 0.3), delta=1.0)
+        self.assertAlmostEqual(5 * (1 - 0.1 ** ((1 / 60) / 0.3)), ease(0.0, 5.0, 1 / 60, 0.3), places=9)
         # Old shortest returned NaN and turned every yaw attribute into NaN.
         self.assertTrue(math.isnan((float("nan") + 180) % 360 - 180))
         guarded = [i for i, line in enumerate(self.pose_lines, 1) if TURN_GUARD.search(line)]
