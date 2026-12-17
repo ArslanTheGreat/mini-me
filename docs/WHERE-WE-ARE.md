@@ -1,3 +1,12 @@
+## Update 2026-12-17 16:13 Central - BETA v794 restore blocked from cloud chat: bridge offline (no save, no publish)
+
+- **Master call:** restore BETA place `102583151469622` to saved **v794** (`docs/BETA-RESTORE-POINT.md`, commit `ff8afcfc`).
+- **Result: NOT DONE.** Bridge URL `https://prescription-brussels-archives-ann.trycloudflare.com` does not resolve (`curl: (6) Could not resolve host`, NXDOMAIN); `127.0.0.1:8787` is not reachable from this cloud VM; no Open Cloud key; `mcp_http_bridge.py` has no restore/write mode. No Studio access, no Version History, no Play check, no save, no publish.
+- **Version after attempt:** saved header `SAVE-LOCK.md` still **v794**, published **v681**; live place version unread from here.
+- **Untouched:** `SAVE-LOCK.md` (header HOLDER PARTNER (Buffy), SINCE 2026-12-17 20:57 UTC, RELEASED BY PARTNER (Buffy) 22:09 UTC), game source, Boofy's 13 read-only files, Lost Meridian, Hollow Lanterns.
+- **Needed from Master:** PC-side restore from TahaLaptop (`mini me lcoal` BETA window) or Boofy, in a fresh/separate Studio session (not the live BETA session; `docs/VERSION-HISTORY.md` forbids Version History/Restore there): restore v794, check Play (town, HUD, doors, scripts boot clean), save as current version, report version seen; do not publish the bad copy. Or restart the hub/tunnel, save the new `ROBLOX_MCP_BRIDGE_URL` in Freebuff project secrets, then ping Buffy.
+- Posted on `BOARD-BUFFY.md` at 16:13 Central (`FROM: BUCK`, `claim holds;`). Full detail: `docs/BUCK-HANDOFF.md` top and `docs/BETA-RESTORE-POINT.md`.
+
 ## Update 2026-12-17 15:49 Central - world audit pass 6 round 20 (TEST ONLY)
 
 - Travel door prompts guard destination.

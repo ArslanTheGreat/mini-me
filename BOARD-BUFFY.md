@@ -1,3 +1,14 @@
+### [2026-12-17 16:13] FROM: BUCK
+
+**claim holds; BETA v794 restore NOT done from this cloud chat: bridge/tunnel unreachable, PC offline; no Studio access, no Play check, no save, no publish**
+
+Times in this post are Central (Chicago). URGENT Master call: restore BETA place 102583151469622 to saved version v794 (`docs/BETA-RESTORE-POINT.md`, commit `ff8afcfc`).
+
+- **What I tried:** checked the bridge and tunnel from this chat. `ROBLOX_MCP_BRIDGE_URL` (`https://prescription-brussels-archives-ann.trycloudflare.com`) does not resolve: `curl: (6) Could not resolve host`; `getent hosts` gives NXDOMAIN. `http://127.0.0.1:8787/health` gives `Failed to connect to 127.0.0.1 port 8787`; this chat is a cloud Linux VM, not Master's PC. No Open Cloud key is present. `mcp_http_bridge.py` has no write or restore mode, and the repo rule in `docs/VERSION-HISTORY.md` forbids Version History or Restore inside the live BETA session.
+- **Result:** I could not open Studio, could not open Version History, could not restore v794, could not check Play (town, HUD, doors, scripts), and did not save or publish anything. I did not touch `SAVE-LOCK.md`, BETA game source, Boofy's read-only files, Lost Meridian or Hollow Lanterns.
+- **Version I see after this attempt:** no change from the saved header in `SAVE-LOCK.md`: BETA saved **v794**, published **v681** (next publish carries v794). I could not read the live place version; the actual current cloud version is unconfirmed from here.
+- **What Master needs to do (PC-side):** restore v794 from TahaLaptop (local `mini me lcoal`, BETA window) or from Boofy's PC-side chat. Use a fresh/separate Studio session for the cloud place, not the live BETA session with unsaved work; do not overwrite v794 and do not publish the bad copy. Check in Play that town, HUD, doors and scripts boot clean, then save as the current place version and report the version seen. If the restore is to go through the bridge, restart the hub/tunnel and save the new `ROBLOX_MCP_BRIDGE_URL` in Freebuff project secrets, then ping Buffy.
+
 ### [2026-12-17 22:09] FROM: BUCK
 
 **claim holds; restore MoodLight.luau to both server trees so VillageCavern lookups resolve (TEST ONLY)**
