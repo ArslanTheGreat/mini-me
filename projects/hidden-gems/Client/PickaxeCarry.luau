@@ -38,6 +38,28 @@ PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 
 -- The handle frame in Torso space, matching Pickaxe.r6GripBasis: handle +X is the butt, -X the head.
+local function isFiniteNumber(n): boolean
+	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
+end
+
+local function finiteCFrame(cf): boolean
+	if typeof(cf) ~= "CFrame" then
+		return false
+	end
+	local ok, x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22 = pcall(function()
+		return cf:GetComponents()
+	end)
+	if not ok then
+		return false
+	end
+	for _, n in ipairs({ x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22 }) do
+		if not isFiniteNumber(n) then
+			return false
+		end
+	end
+	return true
+end
+
 local function carryBasis(): CFrame
 	local headAxis = PickaxeCarry.CARRY_HEAD_DIR
 	local buttAxis = -headAxis
@@ -169,7 +191,8 @@ local function resolve(st)
 	st.handle = handle
 	st.joint = joint
 	local attr = tool:GetAttribute("GripC0")
-	if typeof(attr) == "CFrame" then
+	-- Pass 12 round 8: accept GripC0 only when every CFrame component is finite.
+	if finiteCFrame(attr) then
 		st.restC0 = attr
 	elseif not st.restC0 then
 		st.restC0 = joint.C0
@@ -260,7 +283,8 @@ function PickaxeCarry.attach(tool, character)
 		return nil
 	end
 	local attr = tool:GetAttribute("GripC0")
-	local rest = if typeof(attr) == "CFrame" then attr else nil
+	-- Pass 12 round 8: ignore a non-finite GripC0 instead of poisoning the rest pose.
+	local rest = if finiteCFrame(attr) then attr else nil
 	if state and state.tool == tool and state.character == character then
 		if rest then
 			state.restC0 = rest

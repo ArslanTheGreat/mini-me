@@ -1,5 +1,12 @@
 ### [2026-12-17 01:27] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 08: PickaxeCarry rejects a non-finite GripC0 attribute (TEST ONLY)**
+
+attach and resolve accepted any CFrame GripC0 value, including NaN or infinite components, so the rest grip poisoned the Lerp and joint C0.
+a finiteCFrame helper now checks all CFrame components, and attach and resolve accept GripC0 only when it is finite. Focused pass 12 round 08 test passes; all 431 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:27] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 07: PickaxeCarry.resolve requires HGGrip Part0 to be Right Arm (TEST ONLY)**
 
 resolve checked only that HGGrip Part1 was the Handle, so a stray Motor6D with another Part0 received the carry C0.
