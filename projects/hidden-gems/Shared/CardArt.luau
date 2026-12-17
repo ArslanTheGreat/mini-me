@@ -124,6 +124,9 @@ CardArt.NAME = { x = 10, y = 6, w = 76, h = 32 }
 -- the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 CardArt.RARITY_BAR = { x = 6, y = 91, w = 84, h = 14 }
 CardArt.RARITY = { x = 10, y = 91, w = 76, h = 14 }
+-- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
+CardArt.BAND = { x = 6, y = 6, w = 3, h = 128 }
+CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
 CardArt.LEVEL = { x = 10, y = 110, w = 56, h = 14 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
@@ -357,10 +360,11 @@ local function line(parent, name, x, y, w, h, size, font, colour, value, centre)
 	return t
 end
 
--- The shape token: 10 x 10 at 56, 6. Square for C, circle for B, triangle for A, diamond for S, ring for SS,
--- so a player who cannot see the colour still reads the rank.
+-- The shape token: 10 x 10 at 80, 40, in the art top right. Square for C, circle for B, triangle for A,
+-- diamond for S, ring for SS, so a player who cannot see the colour still reads the rank.
 local function token(parent, kind, colour)
-	local at = frame(parent, "Token", UDim2.fromOffset(56, 6), UDim2.fromOffset(10, 10), colour)
+	local at = frame(parent, "Token", UDim2.fromOffset(CardArt.TOKEN.x, CardArt.TOKEN.y),
+		UDim2.fromOffset(CardArt.TOKEN.w, CardArt.TOKEN.h), colour)
 	at.ZIndex = 4
 	if kind == "circle" or kind == "ring" then
 		local round = Instance.new("UICorner")
@@ -505,8 +509,9 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.RARITY_BAR.w, CardArt.RARITY_BAR.h), RARITY_BAR_INK)
 	rarityStrip.ZIndex = 1
 
-	-- 3. the rarity edge band: x 6..9, y 6..124, 3 px wide, full height inside the padding
-	local band = frame(root, "Band", UDim2.fromOffset(6, 6), UDim2.fromOffset(3, 118), rank.colour)
+	-- 3. the rarity edge band: 3 x 128 at 6, 6, full inner height inside the padding
+	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),
+		UDim2.fromOffset(CardArt.BAND.w, CardArt.BAND.h), rank.colour)
 	band.ZIndex = 3
 
 	-- 4. the shape token in the top right corner of the art

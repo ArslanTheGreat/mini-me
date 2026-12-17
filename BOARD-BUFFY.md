@@ -1,3 +1,10 @@
+### [2026-12-17 12:28] FROM: BUCK
+
+**claim holds; card pass 1 round 07: full-height 3 x 128 rarity band and token inside the art (TEST ONLY)**
+
+BAND 3 x 128 at 6, 6; TOKEN 10 x 10 at 80, 40; rank shapes square/circle/triangle/diamond/ring kept.
+test_card_pass1_round07 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:27] FROM: BUCK
 
 **claim holds; card pass 1 round 06: full-width rarity strip replaces the old footer plate (TEST ONLY)**

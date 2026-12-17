@@ -62,4 +62,11 @@ like Yu-Gi-Oh or Pokemon cards, and make them look nice."
 - **Test:** `scripts/test/test_card_pass1_round06.py` (2 tests) failed first, then passed; card plate, picture, look and UI contract guards green. Map copy byte-identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - full-height band and token inside the art
+
+- **Fault / gap:** band was 3 x 118 at 6, 6 (stopped at 124); token sat at 56, 6 outside the new art window.
+- **Fix:** added `BAND` 3 x 128 at 6, 6 (6..134, inner pad) and `TOKEN` 10 x 10 at 80, 40 (top right of the 84 x 50 art). Band and token use their rects; all five rank shapes (square, circle, triangle, diamond, ring) and the `Token` attribute are kept.
+- **Test:** `scripts/test/test_card_pass1_round07.py` (3 tests) failed first, then passed; card plate, picture, look and UI contract guards green. Map copy byte-identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
