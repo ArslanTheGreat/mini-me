@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:29 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 19: Detach and reset cleanup (TEST ONLY)
+
+- **Round 19:** HG_PickCarryDrop was never cleared on detach, death or respawn, so a stale swing drop attribute could survive a life change. Clear HG_PickCarryDrop in clearAttributes so detach, reset, death and respawn remove every pass 4 carry attribute. Focused test `scripts/test/test_pickaxe_feel_pass4_round19.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:28 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 18: Equip cleanup (TEST ONLY)
 
 - **Round 18:** Re-equipping could leave carry attributes from an earlier hold or death on the character until the next step. Call clearAttributes(character, tool) in attach before the new state table so each new pickaxe session starts with clean carry attributes and fresh pass 4 state fields. Focused test `scripts/test/test_pickaxe_feel_pass4_round18.py` failed first then passed.

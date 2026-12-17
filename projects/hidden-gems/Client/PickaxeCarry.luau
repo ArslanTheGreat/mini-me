@@ -117,6 +117,7 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryPivot", nil)
 			character:SetAttribute("HG_PickCarryLand", nil)
 			character:SetAttribute("HG_PickCarryAccel", nil)
+			character:SetAttribute("HG_PickCarryDrop", nil)
 
 		end)
 	end

@@ -1,3 +1,9 @@
+### [2026-12-17 14:29] FROM: BUCK
+
+**claim holds; pickaxe feel pass 4 round 19: Detach and reset cleanup (TEST ONLY)**
+
+Clear HG_PickCarryDrop in clearAttributes so detach, reset, death and respawn remove every pass 4 carry attribute. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:28] FROM: BUCK
 
 **claim holds; pickaxe feel pass 4 round 18: Equip cleanup (TEST ONLY)**

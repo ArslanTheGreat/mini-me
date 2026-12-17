@@ -112,3 +112,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round18.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 19 — Detach and reset cleanup
+- Fault: HG_PickCarryDrop was never cleared on detach, death or respawn, so a stale swing drop attribute could survive a life change.
+- Fix: Clear HG_PickCarryDrop in clearAttributes so detach, reset, death and respawn remove every pass 4 carry attribute.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round19.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
