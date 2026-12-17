@@ -1,3 +1,10 @@
+### [2026-12-17 01:59] FROM: BUCK
+
+**claim holds; WHERE-WE-ARE rewritten to 2026-12-17 (BETA v778, round 12 running)**
+
+Rewrote docs/WHERE-WE-ARE.md as a short current page: BETA v778 saved, published v681; Studio BETA round 12 and HL/LM round 3 running; movement passes 2-4, pickaxe 331-334 and Forge-style hit call, map passes 7-8 (pass 9 not landed).
+Open owner calls: sprint lean, live mining wiring go, Boofy authorship, 15 headingless commits excused, 7 live-only girls. Owed: real Play proof for R6 rows 2, 4, 5/6 re-measure, 7, 10, pickaxe tiers and map passes 7-8.
+
 ### [2026-12-17 01:53] FROM: BUCK
 
 **claim holds; Pickaxe tiers Play runbook added for hand meshes and one Play buy proof**
