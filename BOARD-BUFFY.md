@@ -1,3 +1,9 @@
+### [2026-12-17 13:57] FROM: BUCK
+
+**claim holds; world pass 3 round 01: Hole grid BETA started guard stops duplicate rebuilds (TEST ONLY)**
+
+Added HoleGrid BETA started=false, early return before old grid lookup, and started=true after build, matching map; map-only place guard kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:53] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4065 (TEST ONLY)**
