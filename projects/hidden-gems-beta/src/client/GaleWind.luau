@@ -40,6 +40,7 @@ end
 function Gale.play(payload: any): boolean
 	payload = payload or {}
 	local seconds = tonumber(payload.seconds) or Gale.SECONDS
+	if seconds ~= seconds or math.abs(seconds) == math.huge then return false end
 	if seconds <= 0 then
 		return false
 	end

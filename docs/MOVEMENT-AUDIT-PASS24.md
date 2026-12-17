@@ -41,3 +41,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk, sprint, strafe and backpedal with a probe NaN or inf pose value; HG_PoseLean, HG_PoseBank, HG_PoseWaist and HG_PoseStride stay finite and the rig does not fold.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 06 - GaleWind.play refuses NaN and infinite seconds before scheduling the wind (fix)
+**Roasted:** GaleWind.play only rejected seconds <= 0. A NaN seconds value failed that comparison and reached os.clock() + NaN and task.delay(NaN); an infinite seconds value scheduled a timer that never ends and published an infinite HG_GaleVisualUntil.
+**Fixed:** GaleWind.play now rejects NaN and infinite seconds with false before the <= 0 check. A normal 6.0 s cast still writes the same attributes, timer and Died cleanup.
+**Verified:** TEST ONLY. Round 06 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** cast Long Wind with a normal payload; it lasts 6 s as before. Pass a probe payload seconds of NaN or inf: GaleWind.play returns false, HG_GaleWindActive stays false and no timer is scheduled.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

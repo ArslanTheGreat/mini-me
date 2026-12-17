@@ -158,3 +158,23 @@ class MovementPass24Test(unittest.TestCase):
         self.assertAlmostEqual(ease_pose(0, 6), 6 * (1 - 0.1 ** ((1/60) / 0.30)))
         self.same_map_copy("shared/MovePose.luau")
         self.baseline_ok()
+
+    def test_round06_galewind_play_rejects_nonfinite_seconds(self) -> None:
+        g = code(SRC / "client" / "GaleWind.luau")
+        play = self.section(g, "function Gale.play", "return Gale")
+        self.assertIn('local seconds = tonumber(payload.seconds) or Gale.SECONDS', play)
+        self.assertIn('if seconds ~= seconds or math.abs(seconds) == math.huge then return false end', play)
+        self.assertLess(play.index("if seconds ~= seconds or math.abs(seconds) == math.huge then return false end"), play.index("if seconds <= 0 then"))
+        def play_seconds(raw):
+            seconds = raw if raw is not None and isinstance(raw, (int, float)) else 6.0
+            if seconds != seconds or abs(seconds) == math.inf:
+                return False, None
+            if seconds <= 0:
+                return False, None
+            return True, seconds
+        self.assertEqual((False, None), play_seconds(float("nan")))
+        self.assertEqual((False, None), play_seconds(math.inf))
+        self.assertEqual((False, None), play_seconds(0))
+        self.assertEqual((True, 6.0), play_seconds(6.0))
+        self.same_map_copy("client/GaleWind.luau")
+        self.baseline_ok()

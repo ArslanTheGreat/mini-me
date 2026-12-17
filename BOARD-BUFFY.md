@@ -1,3 +1,9 @@
+### [2026-12-17 16:26] FROM: BUCK
+
+**claim holds; movement audit pass 24 round 06: GaleWind.play refuses NaN and infinite seconds before scheduling the wind (TEST ONLY)**
+
+GaleWind.play now refuses NaN and infinite seconds before the <= 0 check and before any timer or attribute write. Focused test test_movement_pass24 round 06 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
 ### [2026-12-17 16:25] FROM: BUCK
 
 **claim holds; movement audit pass 24 round 05: MovePose easePose rejects non-finite current and target values (TEST ONLY)**
