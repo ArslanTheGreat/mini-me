@@ -156,6 +156,10 @@ local function resolve(st)
 		or not joint or not joint:IsA("Motor6D") or joint.Part1 ~= handle then
 		return nil
 	end
+	-- Pass 12 round 6: a body part that is not a BasePart has no CFrame to carry against.
+	if not arm:IsA("BasePart") or not torso:IsA("BasePart") then
+		return nil
+	end
 	st.arm = arm
 	st.torso = torso
 	st.handle = handle

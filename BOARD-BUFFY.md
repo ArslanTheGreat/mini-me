@@ -1,5 +1,12 @@
 ### [2026-12-17 01:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 06: PickaxeCarry.resolve requires Right Arm and Torso BaseParts (TEST ONLY)**
+
+resolve accepted any child named Right Arm or Torso, so a folder or model there let step read a missing CFrame and break the carry render loop.
+resolve now rejects Right Arm or Torso unless both are BaseParts with finite CFrame access. Focused pass 12 round 06 test passes; all 429 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 05: PickaxeCarry.targetFor rejects non-number or infinite Health (TEST ONLY)**
 
 targetFor only rejected a numeric Health at or below zero, so a nil, text or infinite Health still produced a carry pose on a body that was not healthy.
