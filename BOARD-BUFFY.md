@@ -1,5 +1,11 @@
 ### [2026-12-17 15:22] FROM: BUCK
 
+**claim holds; world pass 5 round 7: brazier bowl and fire muted (TEST ONLY)**
+
+Matched BETA arena brazier to the map: Glass bowl colour 190,100,55 and fire colour 190,105,60, fire Brightness stays 0.9.
+
+### [2026-12-17 15:22] FROM: BUCK
+
 **claim holds; world pass 5 round 6: quest board muted (TEST ONLY)**
 
 Matched BETA quest marker and post colours to the map, keeping both parts and layout.

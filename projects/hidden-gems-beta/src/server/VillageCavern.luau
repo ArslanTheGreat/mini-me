@@ -766,11 +766,11 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		stageLight.Parent = model:FindFirstChild("Arena floor")
 		for _, side in ipairs({ -1, 1 }) do
 			part(model, "Brazier", Vector3.new(1.6, 5, 1.6), CFrame.new(x + side * 14, y + 2.5, stageZ + 14), IRON, Enum.Material.CorrodedMetal)
-			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(255, 120, 60), Enum.Material.Neon)
+			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(190, 100, 55), Enum.Material.Glass)
 			local fire = Instance.new("PointLight")
 			fire.Range = 28
 			fire.Brightness = 0.9
-			fire.Color = Color3.fromRGB(255, 130, 70)
+			fire.Color = Color3.fromRGB(190, 105, 60)
 			fire.Shadows = false
 			fire.Parent = bowl
 			local m = Instance.new("Fire")

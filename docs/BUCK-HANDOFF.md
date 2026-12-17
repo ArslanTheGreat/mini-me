@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:22 Central (Thursday) (BUCK) - world audit pass 5 round 7 (TEST ONLY)
+
+- Fault: BETA brazier bowl was Neon bright. Fix: BETA matches map muted Glass bowl and fire colour.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:22 Central (Thursday) (BUCK) - world audit pass 5 round 6 (TEST ONLY)
 
 - Fault: BETA quest board colours were too bright. Fix: BETA matches map muted marker and post colours.

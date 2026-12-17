@@ -51,4 +51,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round6.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - BETA arena brazier bowl and fire muted
+
+- **Fault / gap:** BETA arena brazier bowl was Neon 255,120,60 with orange fire 255,130,70; the map copy had Glass 190,100,55 and fire 190,105,60.
+- **Fix:** Matched BETA arena brazier to the map: Glass bowl colour 190,100,55 and fire colour 190,105,60, fire Brightness stays 0.9.
+- **Test:** `scripts/test/test_world_pass5_round7.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
