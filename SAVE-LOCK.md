@@ -4,9 +4,12 @@ One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
 SINCE: 2026-12-17 14:55 UTC
-RELEASED BY:
+RELEASED BY: PARTNER (Buffy) 2026-12-17 17:31 UTC
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Release from PARTNER (Buffy), 2026-12-17 17:31 UTC
+Saved Lost Meridian place 86033568702773 as v115 with save_place (not published; from v112, Team Create added intermediate versions and the save ACK was lost when the Studio connection dropped during the save; a second save_place call answered "The place has no unsaved changes" and the Edit session reads PlaceVersion 115). Round 10 of 20 is in: pick_up use equips the owned pick (Wood Pickaxe in hand; bought Stone Pickaxe in hand); DW_Shards follows every wallet change and a spend lowers it (274 -> 24 on a real buy, DeepWell label 24 SHARDS) and the Deep Well copy moves with it (DeepWell.spendSync); 320 px cards page is clear of HUD chips, Rush banner and touch controls (DisplayOrder 80, TouchGui off), the 7 filters show in two rows, bag rows are one column and the Outfitters sheet fits both card rows with no scroll; Lost Meridian has its own Outfitters stall on the spawn terrace (prompt Shop, real mouse tap on BUY spent 70 -> 60) and NpcTalk starts in the map place (Mica Vale, Pippa Posy); Sunken Shrine Dais gets 2 bridging steps and north/south 6-step stairs (1-stud risers, 1.6-stud treads) and real walking reaches the Dais at root y -216. Lock is free.
 
 ## Lock from PARTNER (Buffy), 2026-12-17 14:55 UTC
 Lock taken for map audit round 10 on Lost Meridian place 86033568702773 only: reload saved v112 and confirm the round 9 content; fix the pickaxe use check, the DW_Shards spend sync, the 320 px HUD overlay on the YOUR CARDS page and FieldBag slot/filter layout, and add a walkable step to the Sunken Shrine Dais; check Outfitters counter and quest giver contact (small fix if it fits, else report open); test in real Play; take one fresh Vault/DeepHall screenshot; save once with save_place, release the lock, post round 10 at the top of BOARD-BOOFY.md and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
