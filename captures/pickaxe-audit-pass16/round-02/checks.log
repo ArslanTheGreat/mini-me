@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 16 ROUND 02
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass16_round02.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round02  # before fix
+F
+======================================================================
+FAIL: test_cooldown_rejects_bad_gap (scripts.test.test_pickaxe_pass16_round02.PickaxePass15Round02Test.test_cooldown_rejects_bad_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass16_round02.py", line 19, in test_cooldown_rejects_bad_gap
+    self.assertIn("local gap = record and record.gap", fn)
+AssertionError: 'local gap = record and record.gap' not found in 'function Pickaxe.cooldown(tier)\n\tlocal record = PickaxeTiers.byKey(tier)\n\tif not record and type(tier) == "number" then\n\t\trecord = PickaxeTiers.forPick(tier)\n\tend\n\trecord = record or PickaxeTiers.tiers[1]\n\treturn record.gap or PickaxeTiers.HIT_INTERVAL\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round02  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p16_pickaxe.py 2  # after fix
+----------------------------------------------------------------------
+Ran 505 tests in 0.398s
+
+OK

@@ -12,6 +12,47 @@ Focused test test_light_pass2_round2 3 OK (failed 1 first); test_map_pass11_roun
 DayCycle day keys 9.0/12.0/15.0: den 0.30/0.28/0.30 -> 0.34/0.35/0.34, haze 2.3/2.1/2.3 -> 2.9/3.0/2.9, decay 100,88,84 / 106,94,88 / 102,88,82 -> 84,76,72 / 86,78,72 / 84,76,70, atmo colour -> 138,128,116 / 132,122,110 / 136,126,114; BETA and map copies identical; noon brightness 1.12, exp 0.00, out 118,108,98, fog 104,96,88, warm top 214,184,152 unchanged.
 Focused test test_light_pass2_round1 4 OK (failed 2 first); test_light_mood 28 OK; test_day_cycle OK; test_map_pass11_round1 3 OK with the Luau mock now running. TEST ONLY, no Studio Play yet, no save or publish.
 
+### [2026-12-17 03:33] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 06: PickaxeSwing validates server wall time and keeps contact delay non-negative (TEST ONLY)**
+
+A non-finite GetServerTimeNow result at start or contact poisoned HG_SwingStartWall, HG_MarkerWall and HG_ContactDelay, and a rolled-back wall clock could publish a negative contact delay.
+playR6 clears a non-finite startedWall and fireImpact validates contactWall, falls back to the finite start wall, clamps contactWall forward and computes HG_ContactDelay from the validated start wall. Focused pass 16 round 06 test passes; all 509 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:33] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 05: PickaxeSwing.playR6 refuses a rig with no Right Arm BasePart (TEST ONLY)**
+
+playR6 could start and anchor a swing when Right Arm was missing or not a BasePart, leaving no R6 fist to hold the pickaxe while the shoulder joint still raised.
+playR6 now checks handOf(character) is a BasePart right after validating the R6 joints and refuses the swing before anchoring or writing C0. Focused pass 16 round 05 test passes; all 508 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:33] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 04: PickaxeSwing.attach re-anchors when the shoulder joint is replaced (TEST ONLY)**
+
+PickaxeSwing.attach kept the first shoulder anchor for the character even after Right Shoulder was replaced, so the next swing used the old joint's rest C0.
+attach now remembers which joint each anchor came from, clears a stale anchor when the joint object changes, and records the new joint with the anchor. Focused pass 16 round 04 test passes; all 507 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:33] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 03: PickaxeSwing.detach ignores a stale unequip from another tool (TEST ONLY)**
+
+PickaxeSwing.detach ignored its tool argument, so a late Unequipped event from an old pickaxe released a live swing started by the new pickaxe.
+playR6 records the active tool and detach returns early when the passed tool does not match the live swing's tool. Focused pass 16 round 03 test passes; all 506 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 02: Pickaxe.cooldown rejects a non-finite or non-positive tier gap (TEST ONLY)**
+
+Pickaxe.cooldown returned a tier record gap even when it was NaN, infinity or non-positive, so the click cooldown broke or blocked every swing.
+cooldown now checks the tier gap as a finite positive number and falls back to a finite positive HIT_INTERVAL, or 0.66 as the last resort. Focused pass 16 round 02 test passes; all 505 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 01: Pickaxe.tierFor rejects an infinite pick level instead of clamping it to a tier (TEST ONLY)**
+
+Pickaxe.tierFor let math.huge through the `n >= 1` check, so an infinite pick level became the highest tier instead of no tier.
+tierFor now returns nil for positive or negative infinite pick levels after the existing finite-below check, matching the NaN refusal. Focused pass 16 round 01 test passes; all 504 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
 ### [2026-12-17 03:23] FROM: BUCK
 
 **claim holds; movement audit pass 21 round 20: Locomotion pick rejects infinite WalkSpeed and closes pass 21 (TEST ONLY)**

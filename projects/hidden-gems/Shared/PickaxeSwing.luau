@@ -30,6 +30,7 @@ PickaxeSwing.R6_WRITER = "shoulder C0 in BindToRenderStep after Animator"
 
 local active = {} -- character -> state
 local anchors = {} -- character -> the joint pose at equip, so a swing cannot build on a swing
+local anchorJoints = {} -- Pass 16 round 4: character -> the shoulder joint the anchor came from.
 
 local function finiteCFrame(cf): boolean
 	if typeof(cf) ~= "CFrame" then
@@ -171,6 +172,17 @@ local function fireImpact(character, state)
 	local stage = state.swingStage or 1
 	local swingName = state.swingName or state.kind or "swing"
 	local contactWall = workspace:GetServerTimeNow()
+	-- Pass 16 round 6: validate the wall clock at contact and keep the delay non-negative.
+	if type(contactWall) ~= "number" or contactWall ~= contactWall or math.abs(contactWall) == math.huge then
+		contactWall = state.startedWall or 0
+	end
+	local startedWall = state.startedWall
+	if type(startedWall) ~= "number" or startedWall ~= startedWall or math.abs(startedWall) == math.huge then
+		startedWall = nil
+	end
+	if startedWall and contactWall < startedWall then
+		contactWall = startedWall
+	end
 	character:SetAttribute("HG_ImpactFrame", contactFrame)
 	character:SetAttribute("HG_ImpactStage", stage)
 	character:SetAttribute("HG_ImpactName", swingName)
@@ -179,7 +191,7 @@ local function fireImpact(character, state)
 	character:SetAttribute("HG_MarkerWall", contactWall)
 	character:SetAttribute("HG_ContactFrame", contactFrame)
 	character:SetAttribute("HG_ContactWall", contactWall)
-	character:SetAttribute("HG_ContactDelay", if state.startedWall then contactWall - state.startedWall else impactAt)
+	character:SetAttribute("HG_ContactDelay", if startedWall then contactWall - startedWall else impactAt)
 	character:SetAttribute("HG_ContactFrames", PickaxeClip.contactFramesText())
 	print(string.format("[Swing] contact: stage %d %s frame %d at %.4f s (%s)",
 		stage, swingName, contactFrame, impactAt, state.source))
@@ -291,15 +303,22 @@ function PickaxeSwing.attach(tool, character)
 	end
 	-- Pass 15 round 13: sprint wind must not be captured as the swing rest anchor or the release would restore it.
 	local runArms = if type(character.GetAttribute) == "function" then character:GetAttribute("HG_RunArmsWeight") else nil
+	-- Pass 16 round 4: a replaced shoulder joint must not keep the old joint's rest anchor.
+	if joint and anchors[character] ~= nil and anchorJoints[character] ~= joint then
+		anchors[character] = nil
+		anchorJoints[character] = nil
+	end
 	if joint and anchors[character] == nil and type(runArms) == "number" and runArms == runArms and math.abs(runArms) ~= math.huge and runArms > 0.002 then
 		return nil
 	end
 	if joint and anchors[character] == nil then
 		anchors[character] = joint.C0
+		anchorJoints[character] = joint
 	end
 	-- Pass 14 round 13: a non-finite shoulder C0 cannot become the swing anchor or writer base.
 	if joint and (not finiteCFrame(joint.C0) or not finiteCFrame(anchors[character])) then
 		anchors[character] = nil
+		anchorJoints[character] = nil
 		return nil
 	end
 	return joint
@@ -309,8 +328,14 @@ end
 -- where the target was and the pick was held in a pose that never ended. Detach now releases everything.
 function PickaxeSwing.detach(_tool, character)
 	if character then
+		local live = active[character]
+		-- Pass 16 round 3: a stale unequip from an old tool must not release another tool's live swing.
+		if _tool and live and live.tool and live.tool ~= _tool then
+			return true
+		end
 		PickaxeSwing.release(character)
 		anchors[character] = nil
+		anchorJoints[character] = nil
 	end
 	return true
 end
@@ -407,6 +432,12 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		print("[Swing] non-finite root C0: no swing")
 		return 0
 	end
+	-- Pass 16 round 5: R6 needs a Right Arm BasePart to hold the pickaxe before a swing can anchor.
+	local hand = handOf(character)
+	if not hand or not hand:IsA("BasePart") then
+		print("[Swing] no Right Arm: no swing")
+		return 0
+	end
 	if anchors[character] and shoulder:IsA("Motor6D") then
 		shoulder.C0 = anchors[character]
 	end
@@ -422,8 +453,13 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	end
 	local strike = PickaxeClip.strike(stage)
 	local startedWall = workspace:GetServerTimeNow()
+	-- Pass 16 round 6: a non-finite server clock must not poison swing timing or proof.
+	if type(startedWall) ~= "number" or startedWall ~= startedWall or math.abs(startedWall) == math.huge then
+		startedWall = nil
+	end
 	local state = {
 		kind = kind or "swing",
+		tool = tool,
 		elapsed = 0,
 		fired = false,
 		onImpact = onImpact,
@@ -522,6 +558,7 @@ RunService.PreSimulation:Connect(function(dt)
 			PickaxeSwing.release(character)
 			active[character] = nil
 			anchors[character] = nil
+			anchorJoints[character] = nil
 			continue
 		end
 		-- Pass 4 round 18: a body that dies mid-swing releases the pose at once.
@@ -629,6 +666,7 @@ local function forget(character)
 	end
 	PickaxeSwing.release(character)
 	anchors[character] = nil
+	anchorJoints[character] = nil
 end
 
 local function watchCharacter(character)
@@ -649,6 +687,7 @@ local function watchPlayer(player)
 	player.CharacterAdded:Connect(function(character)
 		active[character] = nil
 		anchors[character] = nil
+		anchorJoints[character] = nil
 		watchCharacter(character)
 	end)
 	if player.Character then
