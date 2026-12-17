@@ -15,6 +15,8 @@ local RunService = game:GetService("RunService")
 local People = {}
 local tracked: { any } = {}
 
+local WAYPOINT_RADIUS = 2.5
+
 local JOINT_NAMES = {
 	root = "RootJoint",
 	neck = "Neck",
@@ -469,7 +471,7 @@ RunService.Heartbeat:Connect(function(dt)
 			local target = entry.waypoints[entry.index]
 			if waypointOk(target) then
 				local gap = (root.Position - target).Magnitude
-				if gap < 4 then
+				if gap < WAYPOINT_RADIUS then
 					print(string.format("[People] %s reached waypoint %d at %.0f,%.0f,%.0f",
 						tostring(model:GetAttribute("PersonName")), entry.index, target.X, target.Y, target.Z))
 					entry.index = entry.index % #entry.waypoints + 1

@@ -49,4 +49,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round07.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - waypoint arrival radius stops corner cutting
+
+- **Fault / gap:** Walkers advanced to a new waypoint at under 4 studs, cutting corners too early. Fix: WAYPOINT_RADIUS = 2.5 is used for waypoint arrival.
+- **Test:** `scripts/test/test_npc_pass3_round08.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

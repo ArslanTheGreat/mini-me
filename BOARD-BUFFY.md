@@ -1,5 +1,12 @@
 ### [2026-12-17 14:13] FROM: BUCK
 
+**claim holds; NPC pass 3 v794 round 08: waypoint arrival radius stops corner cutting (TEST ONLY)**
+
+Walkers advanced to a new waypoint at under 4 studs, cutting corners too early. Fix: WAYPOINT_RADIUS = 2.5 is used for waypoint arrival.
+test_npc_pass3_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:13] FROM: BUCK
+
 **claim holds; NPC pass 3 v794 round 07: walk stride grows with speed (TEST ONLY)**
 
 Walk swing amplitude was fixed at 0.62, so slow and fast walkers looked identical. Fix: moving amplitude is math.clamp(0.42 + speed * 0.045, 0.42, 0.75) from the root velocity.
