@@ -1,3 +1,9 @@
+### [2026-12-17 13:19] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3957 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3957; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:11] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 3948 (TEST ONLY)**
@@ -21,6 +27,62 @@ Merge kept both sides of board, handoff, where, ledger and progress; card round 
 **claim holds; world pass 2 round 01: Deep Well pull buttons respond to touch (TEST ONLY)**
 
 Replaced mouse-only MouseButton1Down/Up in DeepWellClient with InputBegan/InputEnded filtered to Touch or MouseButton1, keeping the 0.94 press and 1.05 release tweens. Both BETA and map copies updated; map layout differences kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:17] FROM: BUCK
+
+**claim holds; card pass 2 round 20: safe column gap guard and final polish guard (TEST ONLY)**
+
+columns() falls back to 6 px gap for nil/NaN/inf/negative and rejects infinite width; pass 2 polish guard added.
+test_card_pass2_round20 failed first then passed; all pass 1 + pass 2 card tests green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:16] FROM: BUCK
+
+**claim holds; card pass 2 round 19: tap page stat strip border (TEST ONLY)**
+
+1 px FRAME_RIM UIStroke Page stat strip edge on statStrip; facts and bond visuals kept.
+test_card_pass2_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:15] FROM: BUCK
+
+**claim holds; card pass 2 round 18: tap page title bar top highlight (TEST ONLY)**
+
+Page title highlight at 0.06, 0.04 size 0.88 x 0.005 in TITLE_HIGHLIGHT_INK, ZIndex 2, matches card face.
+test_card_pass2_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:15] FROM: BUCK
+
+**claim holds; card pass 2 round 17: art window floor shadow (TEST ONLY)**
+
+ART_FLOOR 84 x 2 at 6, 88 in FRAME_INK at 0.35 transparency, ZIndex 3, static.
+test_card_pass2_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:14] FROM: BUCK
+
+**claim holds; card pass 2 round 16: brighter text inks raise contrast (TEST ONLY)**
+
+PAPER #FCF8EE and LINE_INK #E0D9CE: name 14.44:1, stats 13.20:1, ranks >= 6.37:1; neutral stone kept.
+test_card_pass2_round16 failed first then passed; all pass 1 tests green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:13] FROM: BUCK
+
+**claim holds; card pass 2 round 15: rarity strip static stone gradient (TEST ONLY)**
+
+Rarity bevel UIGradient, neutral #201C19 to #141210, rotation 0, parent rarityStrip; no tween.
+test_card_pass2_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:12] FROM: BUCK
+
+**claim holds; card pass 2 round 14: token medallion plate (TEST ONLY)**
+
+TOKEN_PLATE 14 x 14 at 78, 38 centred on the token, dark fill, 1 px FRAME_RIM border, ZIndex 3 under token.
+test_card_pass2_round14 failed first then passed; pass 1 suite green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:11] FROM: BUCK
+
+**claim holds; card pass 2 round 13: tap page ability pill border (TEST ONLY)**
+
+1 px UIStroke Ability pill edge in rank colour on the tap page pill; one TextScaled kept.
+test_card_pass2_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:10] FROM: BUCK
 

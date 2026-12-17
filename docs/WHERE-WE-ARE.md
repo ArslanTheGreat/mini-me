@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:19 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 3957; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:11 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3948; 0 Studio Play frames.
