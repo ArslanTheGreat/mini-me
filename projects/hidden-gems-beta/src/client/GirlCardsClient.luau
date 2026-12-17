@@ -629,6 +629,8 @@ cinemaLine.TextColor3 = Color3.fromRGB(186, 146, 84)
 cinemaLine.Text = "her card is yours  -  tap to skip"
 cinemaLine.TextXAlignment = Enum.TextXAlignment.Center
 cinemaLine.TextTruncate = Enum.TextTruncate.AtEnd
+cinemaLine.TextStrokeColor3 = Color3.fromRGB(8, 6, 10)
+cinemaLine.TextStrokeTransparency = 0.4
 cinemaLine.ZIndex = 41
 cinemaLine.Parent = cinema
 

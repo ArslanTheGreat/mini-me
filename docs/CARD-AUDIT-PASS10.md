@@ -87,3 +87,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a quiet neutral stone Back shadow base line inside the outer shadow at 0.5, 0.92
 - **Test:** `scripts/test/test_card_pass10_round12.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** GirlCompanions adds a neutral Back shadow base line inside the outer shadow before the back drop. TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - cinema hint stroke
+
+- **Fault / gap:** the reveal hint line had no dark text stroke, so gold letters washed out over a bright scene
+- **Fix:** add a quiet dark text stroke to cinemaLine at 0.4 transparency
+- **Test:** `scripts/test/test_card_pass10_round13.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient cinemaLine gets a dark BuilderSans hint stroke for bright scenes. TEST ONLY, 0 Studio Play frames.

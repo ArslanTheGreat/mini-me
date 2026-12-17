@@ -1,5 +1,12 @@
 ### [2026-12-17 16:44] FROM: BUCK
 
+**claim holds; card pass 10 round 13: cinema hint stroke (TEST ONLY)**
+
+GirlCardsClient cinemaLine gets a dark BuilderSans hint stroke for bright scenes.
+test_card_pass10_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:44] FROM: BUCK
+
 **claim holds; card pass 10 round 12: back shadow base line (TEST ONLY)**
 
 GirlCompanions adds a neutral Back shadow base line inside the outer shadow before the back drop.
