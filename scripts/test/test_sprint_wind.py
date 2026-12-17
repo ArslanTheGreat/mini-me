@@ -134,6 +134,7 @@ class SprintWindTest(unittest.TestCase):
         self.assertIn("if flat.Magnitude > 0.5 then", self.code)
         self.assertIn("return flat.Unit", self.code)
         self.assertIn("local rp = root.Position; if rp.X ~= rp.X or rp.Y ~= rp.Y or rp.Z ~= rp.Z or math.abs(rp.X) == math.huge or math.abs(rp.Y) == math.huge or math.abs(rp.Z) == math.huge then return end", self.code)
+        self.assertIn("local dir = movementDirection(root)", self.code)
         self.assertIn("host.CFrame = CFrame.lookAt(rp, rp + dir)", self.code)
 
     def test_the_host_is_invisible_anchored_and_parented_to_the_character(self) -> None:

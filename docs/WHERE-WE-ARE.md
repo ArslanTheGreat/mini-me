@@ -1,6 +1,5 @@
 # WHERE WE ARE - 2026-12-17
 
-
 ## Update 2026-12-17 00:57 Chicago (BUCK) - Movement audit pass 17 closed (TEST ONLY)
 
 Verified on `main` after rebasing over concurrent pickaxe pass 11 and map floor commits; older entries below stay as written.
@@ -11,6 +10,24 @@ Verified on `main` after rebasing over concurrent pickaxe pass 11 and map floor 
 - Full suite on closure: 3162 tests, 309 skipped, 9 failures outside movement after the round 20 fix: map parity 2 (`Shop.luau` differs, client count 44 vs 43; `MovePose`/`MoveClip` map copies identical), `GemkinGuidebook` starter lookup (map/project tree), 4 Rush/Map pass 15 tests, `test_every_push_from_this_date_forward_posts_a_heading` (old headingless commits, owner call), `test_standing_rules`/`test_the_boards_are_not_silent` (BOARD-BOOFY silence, Boofy/timezone side). Left for owners.
 - Correction 03c: pass 17 rounds 03-04 left a stray `end` on Luau if-expressions in `MovePose.turnToward`/`easeHeadingYaw`; `358b5149` (another stream) fixed BETA and the map copy without changing guards/pins and records Play boot verification (`HG_LinkErr` nil, `HG_MoveStage` 4); all rounds still TEST ONLY.
 - Owed: real Studio Play frames on Master's MP4 clips for all pass 17 rounds; every round is **TEST ONLY** until then. Open owner calls unchanged (sprint lean 30-35 vs 18-20, backward sprint block `BACKWARD_DOT -0.2`, tier gate, 320 px HUD overlap, canonical names, 7 notyet girls, Boofy authorship, old headingless commits). Final state also in `docs/BUCK-HANDOFF.md`.
+
+## Update 2026-12-17 00:53 Chicago (BUCK) - sprint wind on main and pickaxe pass 11 closed (TEST ONLY)
+
+Verified on `main` after the pickaxe pass 11 work; older entries below stay as written.
+
+### Sprint wind on main
+- `3383f01e` (`Sprint wind: simplify to 8 thin side/back air lines`) came from `origin/freebuff/f0481b14421a7914306d5477` by cherry-pick as `a66ad289`; board conflicts kept both sides.
+- BETA `SprintWind.luau` and the map copy `projects/hidden-gems/Client/SprintWind.luau` are byte-identical; 8 thin lines (3 left, 3 right, 2 back), 55-75 studs/s, 0.16-0.24 s life, no glow, no trail or aura, one whoosh, no camera read or write. `docs/SPRINT-WIND-SIDES.md` added.
+- Movement pass 17 round 14 (`6bfdf034`) guarded non-finite direction in BETA; this closure synced the map copy and fixed the stale test pin; 11 sprint wind tests pass.
+
+### Pickaxe pass 11 closed (repo side, TEST ONLY, 0 Play frames)
+- Base `478c0934`; 20 fresh rounds to round 20 `845644f9` (closure commit on top), each with a failing test first, a fix, a passing focused test, proof at `captures/pickaxe-audit-pass11/round-01` to `round-20`, a ledger row with the real hash, a `FROM: BUCK` `claim holds;` heading and a push.
+- Rounds fixed: R1 `PickaxeJuice.isRare` rejects NaN and infinite grades; R2 `hitPoints` falls back to wood for NaN, infinite or below-1 pick and hits; R3 `PickaxeClip.patternStep` normalizes corrupted elapsed, idle, loops and resets; R4 sets infinite dt to zero; R5 `Pickaxe.fit` rejects NaN or infinite handle size; R6 `PickaxeSwing.playR6` refuses a nil character; R7 `playR6` resets NaN or infinite `HG_ComboStage` to 1; R8 `faceAim` rejects a non-finite root position; R9 `MineLifeClient.pickTier` falls back to 1 on a NaN, infinite or below-1 saved pick; R10 `swingGap` rejects an infinite tool `Cooldown`; R11 `popFlash` ignores a non-finite CorePop point; R12 `drawHealth` treats NaN `Mine_Health` as full; R13 `MiningService.rearm` clears `DamageStage`; R14 `PickaxeJuiceClient.poolIntact` rebuilds when a number billboard or label lost its parent; R15 `onImpact` ignores a non-finite Impact point; R16 `onImpact` clears NaN or infinite `LastHitPoints`; R17 `ToolUse` sack sanitizes `Haul` to a finite whole count; R18 `ToolOwn.equipped` skips retired names in its fallback; R19 `MiningService.onPrompt` uses 4 for infinite `Hits` and resets infinite shared `MineStr` to 0; R20 `PhysicalMining.toolOf` falls back to pick 1 for NaN, infinite or below-1 saved pick.
+- Stale pickaxe pins fixed: `test_map_pass3_round20` headless shim now has mock `gui` methods and `PickaxeTiers.MAX_TIER` (`478c0934`); old pass 333/335/336/337 report pins pass (63 tests). Map copies for every changed BETA file are byte-identical.
+- **Tests:** 20 focused pass 11 tests and all **416** pickaxe tests pass; 11 sprint wind tests pass. README/progress mirror **3162 tests**; proof ledger 0 PLAY FRAME, 4 PC ONLY, 642 TEST ONLY.
+- **Full suite on the closure tree:** `Ran 3162 tests in 135.366s`, `FAILED (failures=11, skipped=5)`. No pickaxe or sprint wind failure. Remaining failures and owners: **Named-red:** `test_every_push_posts` (older headingless commits; owner call, `EXCUSED` untouched) and `test_standing_rules` (`BOARD-BOOFY.md` silence; Boofy side / UTC test clock). **Map/Round 14 side (9):** `test_first_two_minutes_audit` Shop row spec, `test_hl_lm_parity` 2 (one extra BETA client file and `HudLayout` map diff), `test_map_pass15_round10` 3 stale pins, `test_map_pass3_round16` Buy spec missing `GemGrowth`, `test_project_tree` (`GuidePanel` asks for `GemkinGuidebook`), `test_round6_audit` `RushHud` stale pin. No pickaxe, sprint wind or movement test fails.
+- **Owed Play:** real Studio Play swing-match frames against clip 8860 and Master's MP4 from TahaLaptop; R6 rows 7 and 10 stay OPEN; sprint wind burst frames at about 0.1 s and 0.4 s; every pass 11 round stays `TEST ONLY` until then. No save or publish; `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
+
 
 ## Update 2026-12-17 00:23 Chicago (BUCK)
 

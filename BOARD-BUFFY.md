@@ -1,3 +1,10 @@
+### [2026-12-17 01:05] FROM: BUCK
+
+**claim holds; sprint wind on main and pickaxe pass 11 closed (TEST ONLY)**
+
+Sprint wind 3383f01e is on main as a66ad289: 8 thin side/back lines, BETA and map copy byte-identical, 11 tests pass; movement pass 17 guards synced and stale test pin fixed.
+Pickaxe pass 11 ran 20 fresh rounds (base 478c0934 to round 20 845644f9): all proof, ledger and hashes land; 416 pickaxe tests pass; 3162 tests mirrored; full suite 11 outside failures; Play frames still owed; no save or publish.
+
 ### [2026-12-17 00:58] FROM: BUCK
 
 **claim holds; movement audit pass 17 03c syntax correction recorded**
@@ -11,6 +18,7 @@ All pass 17 rounds stay TEST ONLY; motion proof on Master's MP4 clips still owed
 
 Pass 17 closed on the repo side: 20 rounds, 20 tests, ledger rows 1-20 + 02b/03b, baseline OK, runner 735 lines; TEST ONLY.
 Count mirror 3162 tests on one README line; full suite 9 outside failures left for map, Rush and board owners; real Play frames still owed.
+
 ### [2026-12-17 00:54] FROM: BUCK
 
 **claim holds; fix MovePose if-expression syntax error from pass 17 rounds 03-04 that broke client movement boot**
@@ -23,6 +31,7 @@ Pass 17 rounds 03-04 wrote `if ... then ... else ... end` as an expression in `M
 
 Round 19 fixed 11 stale movement pins, the 3118 -> 3121 count mirror and pass 17 docs/feed/queue (TEST ONLY).
 Full suite 3121 tests, 309 skipped, 9 failures all outside movement; baseline OK; runner still 735 lines.
+
 ### [2026-12-17 00:42] FROM: BUCK
 
 **claim holds; pickaxe audit pass 11 round 20: PhysicalMining.toolOf rejects a NaN or infinite saved pick (TEST ONLY)**

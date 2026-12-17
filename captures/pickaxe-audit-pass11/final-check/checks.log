@@ -1,0 +1,110 @@
+## focused pass 11 (20 tests)
+$ python3 -m unittest $(for n in $(seq -w 1 20); do echo scripts.test.test_pickaxe_pass11_round$n; done)
+exit 0
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+OK
+
+## all pickaxe tests (416)
+$ python3 captures/p11_pickaxe.py 20
+exit 0
+................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 416 tests in 0.311s
+
+OK
+
+## old pickaxe report pins (63)
+$ python3 -m unittest scripts.test.test_pickaxe_pass333_audit scripts.test.test_pickaxe_pass335 scripts.test.test_pickaxe_pass336 scripts.test.test_pickaxe_pass337
+exit 0
+...............................................................
+----------------------------------------------------------------------
+Ran 63 tests in 0.205s
+
+OK
+
+## map pass3 round20 shim (3)
+$ python3 -m unittest scripts.test.test_map_pass3_round20
+exit 0
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+OK
+
+## sprint wind (11)
+$ python3 -m unittest scripts.test.test_sprint_wind
+exit 0
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.003s
+
+OK
+
+## sprint wind BETA/map byte parity
+$ cmp projects/hidden-gems-beta/src/client/SprintWind.luau projects/hidden-gems/Client/SprintWind.luau && echo BYTE_IDENTICAL
+exit 0
+BYTE_IDENTICAL
+
+## proof ledger
+$ python3 scripts/proof_ledger.py --check
+exit 0
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 642 rows
+
+## queue
+$ python3 scripts/queue_check.py
+exit 0
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+## day page
+$ python3 scripts/day_page.py --check
+exit 0
+DAY PAGE OK - every place row matches its newest SAVE ACK
+
+## truth
+$ python3 tools/truth_check.py
+exit 0
+truth: 13 names on the place side, 148 scripts in the repo
+drift: 0 name(s) the place has that the repo does not
+place-only, recorded: 7
+missing: 0 script(s) the repo has that the place list does not
+TRUTH OK
+
+## count mirror
+$ python3 -m unittest scripts.test.test_count_mirror
+exit 0
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.667s
+
+OK
+
+## maintain
+$ python3 scripts/maintain.py --check --tests 3162
+exit 0
+maintain: 3162 tests; progress feed, docs and links are consistent
+
+## diff check
+$ git diff --check
+exit 0
+
+
+## full suite (closure tree rebased on origin main)
+$ python3 -m unittest discover -s scripts/test
+exit 1 (all 11 failures outside lane; no pickaxe, sprint wind or movement failure)
+FAIL: test_every_push_from_this_date_forward_posts_a_heading (test_every_push_posts.EveryPushPosts.test_every_push_from_this_date_forward_posts_a_heading)
+FAIL: test_stone_row_and_single_spend (test_first_two_minutes_audit.ShopBuyAuditTest.test_stone_row_and_single_spend)
+FAIL: test_every_beta_source_file_has_a_map_copy (test_hl_lm_parity.MapParityTests.test_every_beta_source_file_has_a_map_copy)
+FAIL: test_only_named_map_files_differ_from_beta (test_hl_lm_parity.MapParityTests.test_only_named_map_files_differ_from_beta)
+FAIL: test_finite_guard_before_floor (test_map_pass15_round10.MapPass15Round10.test_finite_guard_before_floor)
+FAIL: test_rush_line_simulation_survives_nan (test_map_pass15_round10.MapPass15Round10.test_rush_line_simulation_survives_nan)
+FAIL: test_secs_uses_finite_guard (test_map_pass15_round10.MapPass15Round10.test_secs_uses_finite_guard)
+FAIL: test_buy_works_only_with_both_currencies (test_map_pass3_round16.MapPass3Round16.test_buy_works_only_with_both_currencies)
+FAIL: test_every_name_the_code_looks_up_is_in_the_tree (test_project_tree.ProjectTree.test_every_name_the_code_looks_up_is_in_the_tree)
+FAIL: test_rush_hud_writes_only_when_values_change (test_round6_audit.Round6Audit.test_rush_hud_writes_only_when_values_change)
+FAIL: test_the_boards_are_not_silent (test_standing_rules.StandingRules.test_the_boards_are_not_silent)
+Ran 3162 tests in 135.366s
+FAILED (failures=11, skipped=5)

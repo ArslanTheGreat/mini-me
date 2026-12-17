@@ -1,0 +1,60 @@
+{
+  "pass": 11,
+  "status": "TEST ONLY",
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "time_central": "2026-12-17 01:05",
+  "sprint_wind_commit": "a66ad289",
+  "sprint_wind_source": "3383f01e",
+  "round_base": "478c0934",
+  "round_20": "845644f9",
+  "round_hashes": {
+    "1": "c9d07a68",
+    "2": "f89fe916",
+    "3": "1b9d4783",
+    "4": "58e2f197",
+    "5": "e599b3a1",
+    "6": "6b7f90a5",
+    "7": "4d2aa5b2",
+    "8": "72996683",
+    "9": "ad1fecdb",
+    "10": "1768f0dc",
+    "11": "2dc61c79",
+    "12": "45669061",
+    "13": "4cdc0524",
+    "14": "00875927",
+    "15": "9d31655d",
+    "16": "37581eee",
+    "17": "adce2e43",
+    "18": "fa09648c",
+    "19": "f579eb64",
+    "20": "845644f9"
+  },
+  "pickaxe_tests": 416,
+  "sprint_wind_tests": 11,
+  "full_suite": {
+    "ran": 3162,
+    "seconds": 135.366,
+    "failures": 11,
+    "skipped": 5,
+    "pickaxe_or_sprint_failures": []
+  },
+  "ledger": {
+    "play_frame_rows": 0,
+    "pc_only_rows": 4,
+    "test_only_rows": 642
+  },
+  "owed_play": [
+    "clip 8860 swing-match frames",
+    "Master's MP4 comparison",
+    "sprint wind burst 0.1 s and 0.4 s frames",
+    "R6 rows 7 and 10 OPEN"
+  ],
+  "unchanged": [
+    "SAVE-LOCK.md",
+    "Boofy 13 read-only files",
+    "EXCUSED",
+    "test_every_push_posts named-red"
+  ]
+}

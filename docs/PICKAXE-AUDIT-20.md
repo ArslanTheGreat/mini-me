@@ -1,4 +1,4 @@
-# Pickaxe audit - ten 20-round passes
+# Pickaxe audit - eleven 20-round passes
 
 Owner: pickaxe stream (Buffy). Repo: `ArslanTheGreat/mini-me`, BETA project `projects/hidden-gems-beta`.
 No place save, no publish, no Studio edit. None of Boofy's 13 read-only files are touched:
@@ -19,7 +19,7 @@ No place save, no publish, no Studio edit. None of Boofy's 13 read-only files ar
 Roblox Studio is not reachable from this cloud chat. No round can capture real Studio Play frames,
 so no round may claim Play proof and no fake frame is committed. Each round is `TEST ONLY`:
 
-- proof folder: `captures/pickaxe-audit-pass1/round-NN/` through `captures/pickaxe-audit-pass10/round-NN/`
+- proof folder: `captures/pickaxe-audit-pass1/round-NN/` through `captures/pickaxe-audit-pass11/round-NN/`
 - files: `report.md`, `evidence.json`, `checks.log`
 - every report says the round is test-only and that no Studio Play comparison was made
 - the reference clip files in the repo (`captures/p124/swing.mp4` and `captures/p124/swing-01..04.jpg`,
@@ -685,3 +685,15 @@ Newest first. Every row is `TEST ONLY`; no real Play frame exists from this clou
 - **Full suite on the closure tree:** 3096 tests in 234.659 s, 6 failures outside pass 10, 5 skipped; no pass 10 or pickaxe test fails. The 6: 2 named-red (`test_every_push_posts`, `test_standing_rules`), 3 map-side (`test_hl_lm_parity` on `MovePose.luau` BETA vs map copy after movement pass 16; two `test_map_pass3_round20` headless shim tests lacking `GetAttributeChangedSignal`), and 1 movement-side (`test_movement_pass16` round 19 expects the current mirror 3096 in its report, which says 3079). All are left with their owners.
 - **Open Play gap:** real Studio Play swing-match frames against clip 8860 and Master's MP4 stay owed from TahaLaptop; R6 rows 7 and 10 stay OPEN; no save or publish; `SAVE-LOCK.md` untouched.
 - **Boofy read-only note:** `HudButtons.luau:694` tier count and `Config.picks` names vs the ladder remain his calls; the 320 px `WalletHud`/`GuidanceHud` overlap and `FieldBag.luau:171` price row remain his open fixes.
+
+## Pass 11 final check - 20 rounds (TEST ONLY)
+
+- **Rounds:** 20 fresh pass 11 rounds landed as separate commits, each with a test failing first, a fix, a passing focused test, proof in `captures/pickaxe-audit-pass11/round-01` to `round-20`, a ledger row with the real hash, a `FROM: BUCK` `claim holds;` board heading and a push to `main`. Round 20 commit `845644f9`; base `478c0934` (stale map pass 3 round 20 shim fix); closure commit on top.
+- **Commits:** R1 `c9d07a68`, R2 `f89fe916`, R3 `1b9d4783`, R4 `58e2f197`, R5 `e599b3a1`, R6 `6b7f90a5`, R7 `4d2aa5b2`, R8 `72996683`, R9 `ad1fecdb`, R10 `1768f0dc`, R11 `2dc61c79`, R12 `45669061`, R13 `4cdc0524`, R14 `00875927`, R15 `9d31655d`, R16 `37581eee`, R17 `adce2e43`, R18 `fa09648c`, R19 `f579eb64`, R20 `845644f9`.
+- **Rounds fixed:** R1 `PickaxeJuice.isRare` rejects NaN and infinite grades; R2 `hitPoints` falls back to wood for NaN, infinite or below-1 pick and hits; R3 `PickaxeClip.patternStep` normalizes corrupted elapsed, idle, loops and resets; R4 sets infinite dt to zero; R5 `Pickaxe.fit` rejects NaN or infinite handle size; R6 `PickaxeSwing.playR6` refuses a nil character; R7 `playR6` resets NaN or infinite `HG_ComboStage` to 1; R8 `faceAim` rejects a non-finite root position; R9 `MineLifeClient.pickTier` falls back to 1 on a NaN, infinite or below-1 saved pick; R10 `swingGap` rejects an infinite tool `Cooldown`; R11 `popFlash` ignores a non-finite CorePop point; R12 `drawHealth` treats NaN `Mine_Health` as full; R13 `MiningService.rearm` clears `DamageStage`; R14 `PickaxeJuiceClient.poolIntact` rebuilds when a number billboard or label lost its parent; R15 `onImpact` ignores a non-finite Impact point; R16 `onImpact` clears NaN or infinite `LastHitPoints`; R17 `ToolUse` sack sanitizes `Haul` to a finite whole count; R18 `ToolOwn.equipped` skips retired names in its fallback; R19 `MiningService.onPrompt` uses 4 for infinite `Hits` and resets infinite shared `MineStr` to 0; R20 `PhysicalMining.toolOf` falls back to pick 1 for NaN, infinite or below-1 saved pick.
+- **Sprint wind on main:** `3383f01e` cherry-picked as `a66ad289`; simplified to 8 thin side/back air lines; `docs/SPRINT-WIND-SIDES.md`; BETA and map `SprintWind.luau` are byte-identical after syncing movement pass 17 round 14 guards; 11 sprint wind tests pass.
+- **Stale pins fixed:** `scripts/test/test_map_pass3_round20.py` headless shim now provides mock `gui` attribute methods and `PickaxeTiers.MAX_TIER`; all 3 pass. Old pass 333/335/336/337 report pins pass (63 tests).
+- **Ledger:** 20 `pickaxe pass 11` rows in `docs/PROOF-LEDGER.md`, all `TEST ONLY` with actual commit hashes; proof ledger counts 0 PLAY FRAME, 4 PC ONLY, 642 TEST ONLY.
+- **Checks passed:** 20 focused pass 11 tests; all 416 pickaxe tests; 11 sprint wind tests; proof ledger, queue, day page, truth, maintain with 3162 tests, count mirror and `git diff --check`; proof at `captures/pickaxe-audit-pass11/final-check/`.
+- **Full suite on the closure tree:** `Ran 3162 tests in 135.366s`, `FAILED (failures=11, skipped=5)`; no pickaxe or sprint wind failure. Remaining failures and owners: **Named-red:** `test_every_push_posts` (older headingless commits; owner call, `EXCUSED` untouched) and `test_standing_rules` (`BOARD-BOOFY.md` silence; Boofy side / UTC test clock). **Map/Round 14 side (9):** `test_first_two_minutes_audit` Shop row spec, `test_hl_lm_parity` 2 (one extra BETA client file and `HudLayout` map diff), `test_map_pass15_round10` 3 stale pins, `test_map_pass3_round16` Buy spec missing `GemGrowth`, `test_project_tree` (`GuidePanel` asks for `GemkinGuidebook`), `test_round6_audit` `RushHud` stale pin. No pickaxe, sprint wind or movement test fails.
+- **Open Play gap:** real Studio Play swing-match frames against clip 8860 and Master's MP4 stay owed from TahaLaptop; R6 rows 7 and 10 stay OPEN; sprint wind Play burst frames at about 0.1 s and 0.4 s still owed; no save or publish; `SAVE-LOCK.md` untouched.
