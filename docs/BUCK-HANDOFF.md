@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:22 Central (Thursday) (BUCK) - world audit pass 5 round 5 (TEST ONLY)
+
+- Fault: BETA beacon cap was Neon 0.45. Fix: BETA matches map Glass cap Transparency 0.70.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:21 Central (Thursday) (BUCK) - world audit pass 5 round 4 (TEST ONLY)
 
 - Fault: BETA shaft lanterns were Neon with 1.15 glow. Fix: BETA matches map Glass colour and 0.9 glow.

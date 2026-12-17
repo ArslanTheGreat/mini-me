@@ -1214,7 +1214,7 @@ function Cavern.start()
 			glow.Brightness = 0.5
 			glow.Color = colour
 			glow.Parent = pillar
-			local cap = part(beacon, name .. " cap", Vector3.new(7, 7, 7), CFrame.new(x, y + 168, z), colour, Enum.Material.Neon, { Transparency = 0.45, CanCollide = false })
+			local cap = part(beacon, name .. " cap", Vector3.new(7, 7, 7), CFrame.new(x, y + 168, z), colour, Enum.Material.Glass, { Transparency = 0.70, CanCollide = false })
 			-- the sun washes the neon beam out, so the name is written on it too
 			local label = Instance.new("BillboardGui")
 			label.Size = UDim2.fromOffset(320, 90)

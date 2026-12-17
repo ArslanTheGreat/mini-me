@@ -37,4 +37,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round4.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - BETA beacon cap muted Glass 0.70
+
+- **Fault / gap:** BETA beacon caps were Neon slabs at Transparency 0.45; the map copy already used muted Glass 0.70.
+- **Fix:** Matched BETA beacon caps to the map: Glass, Transparency 0.70, keep CanCollide false.
+- **Test:** `scripts/test/test_world_pass5_round5.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
