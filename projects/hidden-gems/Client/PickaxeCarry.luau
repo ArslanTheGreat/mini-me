@@ -100,7 +100,9 @@ function PickaxeCarry.targetFor(tool, character): number
 	if tool.Parent ~= character then
 		return 0
 	end
-	if not tool:FindFirstChild("Handle") then
+	-- Pass 12 round 3: only a real BasePart Handle can carry a pickaxe.
+	local handle = tool:FindFirstChild("Handle")
+	if not handle or not handle:IsA("BasePart") then
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")

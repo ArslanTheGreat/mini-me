@@ -1,0 +1,38 @@
+{
+  "pass": 12,
+  "round": 3,
+  "title": "PickaxeCarry.targetFor requires a BasePart Handle",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "targetFor accepted any child named Handle, so a folder or mesh object with that name returned carry 1 even though there was no part to carry.",
+  "fix": "targetFor now requires the Handle child to be a BasePart before it returns 1.",
+  "test_file": "scripts/test/test_pickaxe_pass12_round03.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass12_round03",
+  "pickaxe_tests": 426,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 426 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass12/round-03/checks.log",
+    "captures/pickaxe-audit-pass12/round-03/evidence.json",
+    "captures/pickaxe-audit-pass12/round-03/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "scripts/test/test_pickaxe_pass12_round03.py"
+  ]
+}

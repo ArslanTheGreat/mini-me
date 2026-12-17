@@ -1,5 +1,12 @@
 ### [2026-12-17 01:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 03: PickaxeCarry.targetFor requires a BasePart Handle (TEST ONLY)**
+
+targetFor accepted any child named Handle, so a folder or mesh object with that name returned carry 1 even though there was no part to carry.
+targetFor now requires the Handle child to be a BasePart before it returns 1. Focused pass 12 round 03 test passes; all 426 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 02: PickaxeCarry.isSwinging ends when HG_SwingDone is true (TEST ONLY)**
 
 A stale HG_SwingFrameNow or active combo phase kept the swing gate true even after HG_SwingDone was set, so the pickaxe never returned to the shoulder carry.
