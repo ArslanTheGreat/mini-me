@@ -121,4 +121,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round16.py` failed first (Focused test failed on fixed VILLAGE_SPAWN distance), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - Guidance canAccept creates state for missing player
+
+- **Fault / gap:** BETA Guidance.canAccept called record(player), creating state during prompt checks; map reads state[player] and returns false when missing.
+- **Fix:** Use the map nil-safe state lookup in Guidance.canAccept.
+- **Test:** `scripts/test/test_world_pass6_round17.py` failed first (Focused test failed on record(player)), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

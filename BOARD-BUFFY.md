@@ -1,3 +1,9 @@
+### [2026-12-17 15:49] FROM: BUCK
+
+**claim holds; world pass 6 round 17: Guidance canAccept guard fixed (TEST ONLY)**
+
+BETA Guidance.canAccept uses state[player] nil guard; test_world_pass6_round17 green; TEST ONLY, 0 Play frames.
+
 ### [2026-12-17 15:47] FROM: BUCK
 
 **claim holds; world pass 6 round 16: ServerGuard far spawn ref fixed (TEST ONLY)**

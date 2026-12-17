@@ -551,7 +551,10 @@ local function publish(player: Player)
 end
 
 local function canAccept(player: Player): boolean
-	local s = record(player)
+	local s = state[player]
+	if not s then
+		return false
+	end
 	local step = STEPS[s.step]
 	if step == nil then
 		return false

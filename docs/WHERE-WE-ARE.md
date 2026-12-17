@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:49 Central - world audit pass 6 round 17 (TEST ONLY)
+
+- BETA Guidance.canAccept matches map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:47 Central - world audit pass 6 round 16 (TEST ONLY)
 
 - BETA ServerGuard farAway matches map.
