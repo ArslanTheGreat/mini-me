@@ -1020,6 +1020,9 @@ function CardArt.page(parent, g, opts)
 
 	local band = frame(page, "Page band", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.92), rank.colour)
 	band.ZIndex = 3
+	local pageBandCap = frame(page, "Page band cap", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.005), rank.colour)
+	pageBandCap.BackgroundTransparency = 0.4
+	pageBandCap.ZIndex = 3
 	local pageBandFoot = frame(page, "Page band foot", UDim2.fromScale(0.02, 0.955), UDim2.fromScale(0.025, 0.005), rank.colour)
 	pageBandFoot.BackgroundTransparency = 0.4
 	pageBandFoot.ZIndex = 3
