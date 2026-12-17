@@ -34,7 +34,11 @@ class R6Round10Audit(unittest.TestCase):
                                 self.pickaxe.index("function Pickaxe.triangles(tier)")]
         self.assertIn("local record = PickaxeTiers.byKey(tier)", cooldown)
         self.assertIn("record = PickaxeTiers.forPick(tier)", cooldown)
-        self.assertIn("return record.gap or PickaxeTiers.HIT_INTERVAL", cooldown)
+        self.assertIn("local gap = record and record.gap", cooldown)
+        self.assertIn('if type(gap) ~= "number" or gap ~= gap or gap <= 0 or math.abs(gap) == math.huge then', cooldown)
+        self.assertIn("local fallback = tonumber(PickaxeTiers.HIT_INTERVAL)", cooldown)
+        self.assertIn("return fallback", cooldown)
+        self.assertIn("return 0.66", cooldown)
         self.assertIn("for i = 1, #GAP do", self.mining)
         self.assertIn("TOOL[i] = { gap = GAP[i]", self.mining)
         self.assertIn("local index = math.clamp(math.floor(pick), 1, #TOOL)", self.mining)

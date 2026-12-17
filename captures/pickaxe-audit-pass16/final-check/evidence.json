@@ -1,0 +1,78 @@
+{
+  "pass": 16,
+  "status": "TEST ONLY",
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "time_central": "2026-12-17 03:49",
+  "round_base": "14dabd31",
+  "round_20": "b32d26bb",
+  "round_hashes": {
+    "1": "eaa50902",
+    "2": "e2e0f14e",
+    "3": "26cfa33c",
+    "4": "a79a141d",
+    "5": "c3655932",
+    "6": "7b20a324",
+    "7": "e5c6b961",
+    "8": "fcd0aed2",
+    "9": "1fdb830f",
+    "10": "c354f8fe",
+    "11": "61a3d231",
+    "12": "065acffb",
+    "13": "6b894bce",
+    "14": "35806f4c",
+    "15": "9944627f",
+    "16": "1f10bb74",
+    "17": "9a2f8bd3",
+    "18": "fdba4bd7",
+    "19": "764b7fa2",
+    "20": "b32d26bb"
+  },
+  "faults_fixed": 20,
+  "pickaxe_tests": 523,
+  "pass16_tests": 20,
+  "parity_files": [
+    "Pickaxe.luau",
+    "PickaxeCarry.luau",
+    "PickaxeClient.luau",
+    "PickaxeSwing.luau",
+    "PickaxeClip.luau",
+    "MineLifeClient.luau"
+  ],
+  "full_suite": {
+    "ran": 3561,
+    "seconds": 208.362,
+    "failures": 5,
+    "skipped": 5,
+    "count_mirror_fixed": 2,
+    "pickaxe_stale_pin_fixed": 1,
+    "remaining_failures": [
+      "test_every_push_from_this_date_forward_posts_a_heading",
+      "test_the_boards_are_not_silent"
+    ],
+    "pass16_pickaxe_or_carry_failures": [],
+    "note": "Pre-closure tree at 3561 tests; 2 count-mirror failures fixed by maintain --write --tests 3561 and 1 pickaxe-owned stale pin fixed and verified focused; 2 remaining failures are outside lane. Rebased onto lighting pass 2 close-out e9380d3b; current main count mirror 3608."
+  },
+  "ledger": {
+    "play_frame_rows": 0,
+    "pc_only_rows": 4,
+    "test_only_rows": 943
+  },
+  "duplicate_ledger_row_removed": "one duplicate pickaxe pass 16 round 8 row from merge conflict resolution",
+  "stale_pin_fixed": "scripts/test/test_r6_audit_round10.py pins the finite-gap fallback cooldown from pass 16 round 2",
+  "count_mirror_fixed": "README.md and projects/hidden-gems/progress.json mirror 3608 tests on the rebased current main",
+  "owed_play": [
+    "clip 8860 swing-match frames",
+    "Master's MP4 comparison",
+    "hat/hair carry sling clearance",
+    "Classic 8/12 camera bounds during carry",
+    "seated SeatPart release",
+    "tool swap and respawn mid-swing",
+    "dead/NaN/infinite Health attach refusal",
+    "full carry states/blend/camera/tool-swap/respawn checklist",
+    "R6 rows 7 and 10 OPEN"
+  ],
+  "rebased_onto": "e9380d3b",
+  "current_suite_tests": 3608
+}

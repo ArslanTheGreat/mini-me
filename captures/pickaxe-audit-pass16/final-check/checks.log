@@ -1,0 +1,44 @@
+=== focused stale-pin and count-mirror tests (pre-rebase) ===
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.896s
+
+OK
+
+=== all pickaxe/carry tests (pre-rebase) ===
+...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 523 tests in 0.517s
+
+OK
+
+=== proof ledger check (pre-rebase) ===
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 928 rows
+
+=== queue check (pre-rebase) ===
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+=== maintain check (pre-rebase) ===
+maintain: 3561 tests; progress feed, docs and links are consistent
+
+=== baseline verify (pre-rebase) ===
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+
+=== full suite on pre-closure tree ===
+Ran 3561 tests in 208.362s
+FAILED (failures=5, skipped=5)
+Fixed focused: 2 count-mirror failures (maintain --write --tests 3561) and 1 pickaxe-owned stale pin (test_r6_audit_round10).
+Remaining outside lane: test_every_push_from_this_date_forward_posts_a_heading; test_the_boards_are_not_silent.
+=== parity cmp ===
+Pickaxe.luau, PickaxeSwing.luau, PickaxeCarry.luau, PickaxeClient.luau, PickaxeClip.luau, MineLifeClient.luau: all rc=0
+=== git diff --check ===
+rc=0
+=== rebased closure tree onto e9380d3b ===
+focused test_r6_audit_round10 + test_count_mirror: Ran 5 tests OK
+proof ledger: PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 943 rows
+queue check: QUEUE OK
+maintain --write --ack-source --tests 3608: acknowledged source 13d05e6e6765; mirrored 3608 tests
+maintain --check --tests 3608: maintain: 3608 tests; progress feed, docs and links are consistent
+baseline verify: BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+git diff --check: rc=0

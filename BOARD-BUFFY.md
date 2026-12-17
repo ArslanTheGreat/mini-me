@@ -8,6 +8,13 @@ Commit hashes: R1 `965b6648`, R2 `f74d2484`, R3 `1b5e7224`, R4 `b894f212`, R5 `5
 Checks: all 20 focused tests pass (failed first; logs local .tmp_move/pass2_logs); test_light_mood 28 OK, test_mine_light 12 OK, test_day_cycle OK, test_map_pass11_round1 3 OK, test_map_pass5_round11 OK, test_map_floor_faults 20 OK, test_all_luau_parse OK; proof_ledger.py --check clean; 20 light pass 2 ledger rows with real hashes, all TEST ONLY. No save, no publish, SAVE-LOCK.md and Boofy read-only files untouched.
 Needs Master / owner: read-only map Outfitters belt lantern C.brightness = 2 (runtime cap only); live-place saved lights PlazaFill/MineMouthFill (runtime cap only, no save); other chat's WIP files not edited; Play frames owed - exact checklist in docs/LIGHT-AUDIT-PASS2.md close-out; deeper dusk only if Master asks after Play frames.
 
+
+### [2026-12-17 03:49] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 closed with 20 fresh TEST ONLY rounds**
+
+Pass 16 closed on the repo side: 20 fresh rounds in `projects/hidden-gems-beta`, each with a test failing first, a real fix, a passing focused test, proof under `captures/pickaxe-audit-pass16/round-01` to `round-20`, and a ledger row. Round 20 `b32d26bb`. Fixes cover `Pickaxe.tierFor`/`cooldown` finite guards, stale tool detach, shoulder re-anchor, missing Right Arm, server wall time/contact delay, dead or non-finite Health attach refusal, `SeatPart` seated guards, hat/hair carry offset, carry camera bounds, corrupted `nextStage`, bindTool hook replacement and hidden Handle guards, startStrike rollbacks, ToolId watcher swing stop, contact pcall and Equipped/Unequipped ToolId recheck. All 523 pickaxe/carry tests pass; count mirror 3608 on current main; full suite before closure `Ran 3561 tests in 208.362s`, `FAILED (failures=5, skipped=5)`; 2 count-mirror failures and 1 pickaxe stale pin fixed and verified focused; 2 remaining failures are other-lane headingless commits and board silence. TEST ONLY, 0 Play frames; R6 rows 7 and 10 OPEN; no save, no publish; Boofy read-only, protected R6 files and `SAVE-LOCK.md` untouched.
+
 ### [2026-12-17 03:45] FROM: BUCK
 
 **claim holds; light pass 2 round 20: OreBreak CREAM 240,237,230 -> 150,142,132 rock and a BETA + map source light sweep confirms every editable game light sits inside the 1.6 / 40 caps (TEST ONLY)**
