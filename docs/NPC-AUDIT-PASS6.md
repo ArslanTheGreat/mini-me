@@ -1,0 +1,16 @@
+# NPC audit - pass 6 on the v794 baseline (2026-12-17, BUCK)
+
+**Status: IN PROGRESS - TEST ONLY, 0 Studio Play frames.** No save, no publish.
+`SAVE-LOCK.md` read only, never edited. Pass 6 keeps R6 only, joint C0 only, never
+`Right Shoulder.Transform`, no R15, no Boofy read-only file edit and no other lane edit.
+Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
+
+## Rounds
+
+## Round 1 - area tag lowercased
+
+- **Fault / gap:** People.build trimmed the area tag but kept its case, so "  Forge  " stored PersonArea "Forge" and missed the forge face and colour defaults. Fix: areaName is lowercased before the town fallback.
+- **Test:** `scripts/test/test_npc_pass6_round01.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->

@@ -1,5 +1,12 @@
 ### [2026-12-17 16:41] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 01: area tag lowercased (TEST ONLY)**
+
+People.build trimmed the area tag but kept its case, so "  Forge  " stored PersonArea "Forge" and missed the forge face and colour defaults. Fix: areaName is lowercased before the town fallback.
+test_npc_pass6_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:41] FROM: BUCK
+
 **claim holds; card pass 10 round 05: description foot (TEST ONLY)**
 
 CardArt Description foot line sits inside the description box below the top line and above the sentence.

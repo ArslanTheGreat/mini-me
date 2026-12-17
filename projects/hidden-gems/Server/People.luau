@@ -177,6 +177,9 @@ function People.build(cfg): Model?
 		return nil
 	end
 	local areaName = if type(cfg.area) == "string" then trimmed(cfg.area) else nil
+	if areaName then
+		areaName = string.lower(areaName)
+	end
 	if not areaName or areaName == "" then
 		areaName = "town"
 	end
