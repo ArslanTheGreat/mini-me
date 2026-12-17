@@ -16,3 +16,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round02.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 03 — turn lag banks the carry
+- Fault: turning left the shoulder carry fixed in torso space, so the pickaxe snapped with the body instead of banking and letting the head lag behind.
+- Fix: adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round03.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

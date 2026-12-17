@@ -1,3 +1,9 @@
+### [2026-12-17 13:48] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 03: turn lag banks the carry (TEST ONLY)**
+
+adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:47] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 02: backpedal pulls the carry inward (TEST ONLY)**

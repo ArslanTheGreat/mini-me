@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:48 Central (Thursday) - pickaxe feel pass 3 round 03 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 03 (TEST ONLY): turn lag banks the carry; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:47 Central (Thursday) - pickaxe feel pass 3 round 02 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 02 (TEST ONLY): backpedal pulls the carry inward; focused test OK; 0 Studio Play frames.

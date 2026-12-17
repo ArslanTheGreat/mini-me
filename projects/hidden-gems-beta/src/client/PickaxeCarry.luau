@@ -47,6 +47,10 @@ PickaxeCarry.STRAFE_BLEND = 0.12
 PickaxeCarry.BACK_SPEED = 3
 PickaxeCarry.BACK_PULL = 0.08
 PickaxeCarry.BACK_BLEND = 0.14
+PickaxeCarry.TURN_SPEED = 120
+PickaxeCarry.TURN_SWAY = 0.06
+PickaxeCarry.TURN_HEAD = 0.05
+PickaxeCarry.TURN_BLEND = 0.16
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -80,6 +84,7 @@ local function clearAttributes(character, tool)
 					character:SetAttribute("HG_PickCarryStage", nil)
 			character:SetAttribute("HG_PickCarryStrafe", nil)
 			character:SetAttribute("HG_PickCarryBack", nil)
+			character:SetAttribute("HG_PickCarryTurn", nil)
 
 		end)
 	end
@@ -205,6 +210,7 @@ local function motionNow(st, step)
 	local rise = 0
 	local strafeSpeed = 0
 	local forwardSpeed = 0
+	local yawRate = 0
 	if pos and finiteVector3(st.lastTorsoPos) then
 		local dx = pos.X - st.lastTorsoPos.X
 		local dz = pos.Z - st.lastTorsoPos.Z
@@ -219,6 +225,16 @@ local function motionNow(st, step)
 		local torsoCF = if torso and finiteCFrame(torso.CFrame) then torso.CFrame else nil
 		local look = if torsoCF then torsoCF.LookVector else nil
 		if look and finiteVector3(look) then
+			local prevLook = st.lastTorsoLook
+			if finiteVector3(prevLook) then
+				local crossY = prevLook.X * look.Z - prevLook.Z * look.X
+				local dotY = prevLook.X * look.X + prevLook.Z * look.Z
+				local stepAngle = math.atan2(crossY, dotY) * 180 / math.pi
+				if isFiniteNumber(stepAngle) then
+					yawRate = stepAngle / stepClamped
+				end
+			end
+			st.lastTorsoLook = look
 			local lx, lz = look.X, look.Z
 			local len = math.sqrt(lx * lx + lz * lz)
 			if isFiniteNumber(len) and len > 0.05 then
@@ -294,6 +310,16 @@ local function motionNow(st, step)
 	end
 	local backTarget = math.clamp((-forwardSpeed - backAt) / 4, 0, 1)
 	st.back = smoothValue(st.back, backTarget, stepClamped, backBlend)
+	local turnAt = tonumber(PickaxeCarry.TURN_SPEED) or 120
+	if not isFiniteNumber(turnAt) or turnAt <= 0 then
+		turnAt = 120
+	end
+	local turnBlend = tonumber(PickaxeCarry.TURN_BLEND) or 0.16
+	if not isFiniteNumber(turnBlend) or turnBlend <= 0 then
+		turnBlend = 0.16
+	end
+	local turnTarget = math.clamp(yawRate / turnAt, -1, 1)
+	st.turn = smoothValue(st.turn, turnTarget, stepClamped, turnBlend)
 	return speed
 end
 
@@ -375,7 +401,20 @@ local function feelPose(st, clock, weight)
 		backPull = 0.08
 	end
 	local pull = backpedal * backPull * carryWeight
-	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal }
+	local turn = if isFiniteNumber(st.turn) then math.clamp(st.turn, -1, 1) else 0
+	local turnSway = tonumber(PickaxeCarry.TURN_SWAY) or 0.06
+	if not isFiniteNumber(turnSway) then
+		turnSway = 0.06
+	end
+	local turnHead = tonumber(PickaxeCarry.TURN_HEAD) or 0.05
+	if not isFiniteNumber(turnHead) then
+		turnHead = 0.05
+	end
+	local bank = turn * turnSway * carryWeight
+	local lag = -turn * turnHead * carryWeight
+	side = side + bank
+	bend = bend + lag
+	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn }
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
@@ -559,6 +598,7 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryPace", math.floor((feel and feel.pace or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryStrafe", math.floor((feel and feel.strafe or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryBack", math.floor((feel and feel.backpedal or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarryTurn", math.floor((feel and feel.turn or 0) * 100) / 100)
 	local stageShown = tonumber(rawStage) or 1
 	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
 		stageShown = 1
@@ -654,6 +694,8 @@ function PickaxeCarry.attach(tool, character)
 		air = 0,
 		strafe = 0,
 		back = 0,
+		turn = 0,
+		lastTorsoLook = nil,
 		returnHold = 0,
 	}
 	state = st
