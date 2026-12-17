@@ -5,6 +5,37 @@
 People.build ignored cfg.height and cfg.width, so all R6 people had the same height and width. Fix: safeScale clamps finite cfg.height/cfg.width to 0.90-1.15 and sets HeightScale, WidthScale and DepthScale; NaN falls back to 1.
 test_npc_pass2_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:24] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3966 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3966; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:24] FROM: BUCK
+
+**claim holds; world pass 2 round 03: Gemkin panel height rejects non-finite viewport height (TEST ONLY)**
+
+Added finiteNumber to GemkinPanel and used it for camera ViewportSize.Y with a 720 fallback before the existing panel height clamp; BETA and map copies updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:22] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3964 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3964; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:22] FROM: BUCK
+
+**claim holds; world pass 2 round 02: Deep Well readouts reject non-finite state and malformed collections (TEST ONLY)**
+
+Added finiteNumber in DeepWellClient and normalized dust, pityA and pityS; both balance labels and chip use sanitized dust; collection requires a table with string ids and finite positive counts; DW_Shards ignores NaN/infinite. BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:19] FROM: BUCK
+
+**claim holds; card pass 2 closed on repo side: 20 polish rounds pushed (TEST ONLY)**
+
+20 rounds: frame/title/art/rarity polish, rank badge + sheen, measured stat line fallback, brighter inks, page bond bar, columns gap guard.
+Focused card suite 136 OK (skipped 31); proof docs/CARD-AUDIT-PASS2.md; TEST ONLY 0 Play frames; Studio Play checklist owed on TahaLaptop.
+
 ### [2026-12-17 13:21] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 05: walkers pause for nearby players (TEST ONLY)**
