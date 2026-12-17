@@ -263,6 +263,15 @@ local function refresh()
 				if fitDone[tool] then
 					return
 				end
+				-- Pass 15 round 20: the delayed fit must not scale or attach a Tool whose ToolId changed, disabled or lost its visible Handle.
+				local toolId = tool:GetAttribute("ToolId")
+				local handle = tool:FindFirstChild("Handle")
+				if toolId ~= "pickaxe" or tool.Enabled == false or not handle or not handle:IsA("BasePart") then
+					return
+				end
+				if (handle.Transparency or 0) >= 1 or (handle.LocalTransparencyModifier or 0) >= 1 then
+					return
+				end
 				if tool.Parent == char and char.Parent and player.Character == char then
 					fit(tool)
 					PickaxeSwing.attach(tool, char)

@@ -1,5 +1,12 @@
 ### [2026-12-17 02:58] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 20: PickaxeClient delayed pendingFit rechecks ToolId, Enabled and Handle visibility (TEST ONLY)**
+
+The 0.5 s pendingFit callback only checked parent links, so a Tool whose ToolId changed, became disabled or lost its visible Handle was still fit and passed to attach.
+The pendingFit callback now returns before fit when ToolId is not pickaxe, the Tool is disabled, the Handle is not a BasePart or the Handle is hidden. Focused pass 15 round 20 test passes; all 503 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:58] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 19: PickaxeClient ToolId watcher requests a refresh on every change (TEST ONLY)**
 
 The bindTool ToolId watcher only detached and unbound when a Tool changed away from pickaxe, so the no-pick notice and bound state stayed stale until another event refreshed them.
