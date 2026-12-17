@@ -1,5 +1,12 @@
 ### [2026-12-17 23:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 6: MineLife healthOf falls back on an infinite attribute (TEST ONLY)**
+
+MineLife.healthOf now returns MAX_HEALTH when Mine_Health is infinite, keeping the existing NaN guard.
+Round 06 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 5: MineLife hurt rejects an infinite amount (TEST ONLY)**
 
 MineLife.hurt now returns on an infinite hit amount after the existing positive number guard.

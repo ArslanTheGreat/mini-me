@@ -1815,3 +1815,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 7 | 12 | TravelDoors.groundAt sets RespectCanCollide and IgnoreWater in all copies | 71a9ffd3 | TEST ONLY |
 | world pass 7 | 13 | BETA TravelDoors refuses travel when pre-travel save fails | pending | TEST ONLY |
 | pickaxe pass 20 | 05 | Fault: MineLife.hurt accepted a positive infinite amount, so the player bar dropped straight to the floor of 10. Fix: hurt returns on amount == math.huge after the existing positive number guard. | pending | TEST ONLY |
+| pickaxe pass 20 | 06 | Fault: MineLife.healthOf returned an infinite Mine_Health attribute, poisoning the hurt math. Fix: healthOf returns h only when it is finite and otherwise MAX_HEALTH. | pending | TEST ONLY |

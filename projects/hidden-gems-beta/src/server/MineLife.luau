@@ -362,7 +362,10 @@ local function healthOf(player: Player): number
 	local h = player:GetAttribute("Mine_Health")
 	-- Pass 6 round 13: a NaN health attribute must not poison the bar or the hurt math.
 	if type(h) == "number" and h == h then
-		return h
+		-- Pass 20 round 6: an infinite Mine_Health must fall back to full, not poison the hurt math.
+		if math.abs(h) ~= math.huge then
+			return h
+		end
 	end
 	return MAX_HEALTH
 end
