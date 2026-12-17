@@ -1373,7 +1373,7 @@
     "World audit pass 2 round 11: Village reveal non-string text guard is source-tested only; check on TahaLaptop that a malformed BETA_Toast does not open the reveal card or error. TEST ONLY, 0 Studio Play frames; real Studio Play verification remains owed on TahaLaptop."
   ],
   "source_hash": "11cdc36029c34eadc35bd8ba179a5300d71fa0e450f915131c79f75480d9baf9",
-  "content_hash": "60f904f9abeac1113bb763af5c462b219bfebccf8c7f5342f40364c83a6e884e",
+  "content_hash": "55a776e826f3a5d29d61d93890db695c9959f2db6803119e5f44faa882ac7815",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
