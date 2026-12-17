@@ -194,6 +194,21 @@ local function nameFor(model): string
 	return titleName(label)
 end
 
+local function lastLineFor(model)
+	local said = model:FindFirstChild("HG_LastLine")
+	if said and not said:IsA("StringValue") then
+		said:Destroy()
+		said = nil
+	end
+	if not said then
+		said = Instance.new("StringValue")
+		said.Name = "HG_LastLine"
+		said.Value = ""
+		said.Parent = model
+	end
+	return said
+end
+
 local started = false
 local wiredPrompts = {}
 local remoteWired = false
@@ -287,17 +302,7 @@ function NpcTalk.start()
 			prompt.KeyboardKeyCode = Enum.KeyCode.E
 			prompt.Enabled = true
 
-			local said = model:FindFirstChild("HG_LastLine")
-			if said and not said:IsA("StringValue") then
-				said:Destroy()
-				said = nil
-			end
-			if not said then
-				said = Instance.new("StringValue")
-				said.Name = "HG_LastLine"
-				said.Value = ""
-				said.Parent = model
-			end
+			lastLineFor(model)
 
 			if not wiredPrompts[prompt] then
 				wiredPrompts[prompt] = true
@@ -307,6 +312,7 @@ function NpcTalk.start()
 					return
 				end
 				local displayName = nameFor(model)
+				local said = lastLineFor(model)
 				local previous = last[player]
 				local now = os.clock()
 				if previous and previous.who == model and now - previous.at < NpcTalk.SECOND_PRESS then

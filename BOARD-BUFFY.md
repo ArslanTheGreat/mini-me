@@ -1,5 +1,12 @@
 ### [2026-12-17 17:33] FROM: BUCK
 
+**claim holds; NPC pass 8 v794 round 11: talk recreates a destroyed last line on trigger (TEST ONLY)**
+
+A prompt closure kept the HG_LastLine instance found at start, so after that value was destroyed a press wrote to the old detached object and the model had no last line. Fix: lastLineFor finds, validates or creates the StringValue and the trigger calls it fresh.
+test_npc_pass8_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:33] FROM: BUCK
+
 **claim holds; NPC pass 8 v794 round 10: replaced talk remote is rewired and used by prompts (TEST ONLY)**
 
 After a RemoteEvent replacement, remoteWired stayed true so the new remote was never connected, and existing prompts kept their captured old remote. Fix: track wiredRemote and activeRemote, rewire OnServerEvent on a changed remote, and resolve the active remote on trigger.

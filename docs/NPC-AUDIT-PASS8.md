@@ -67,4 +67,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass8_round10.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - talk recreates a destroyed last line on trigger
+
+- **Fault / gap:** A prompt closure kept the HG_LastLine instance found at start, so after that value was destroyed a press wrote to the old detached object and the model had no last line. Fix: lastLineFor finds, validates or creates the StringValue and the trigger calls it fresh.
+- **Test:** `scripts/test/test_npc_pass8_round11.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
