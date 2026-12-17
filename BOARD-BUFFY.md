@@ -5,6 +5,13 @@
 GirlCompanions overlayOpen uses string.find for a visible character in the EdgeMenu attribute.
 test_card_pass10_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 16:36] FROM: BUCK
+
+**claim holds; card look pass 2: flipped detail page, binder mounts and framed art window (TEST ONLY)**
+
+CardArt BETA+map adds four subtle art corner brackets; GirlCardsClient BETA+map adds tap-to-flip detail with full card above CardArt.page, 320/720 layout fit and binder mounts with lead rim; GirlCompanions starts hidden with B toggle (TEST ONLY, no save, no publish, 0 Studio Play frames).
+test_card_look_pass2.py 12 OK; card suite 315 OK (skipped=34); full suite OK at 4542 before late lane merges (1863 skipped); 4559 tests after merge, focused/card guards OK; maintain --tests 4559 clean; proof_ledger --check and queue_check clean; real Studio Play picture still owed on TahaLaptop.
+
 ### [2026-12-17 16:47] FROM: BUCK
 
 **claim holds; card pass 10 round 18: slot name whitespace guard (TEST ONLY)**

@@ -177,3 +177,27 @@ rounded rectangle), and no `UIAspectRatioConstraint` because the design itself c
 - Roblox UI docs: https://create.roblox.com/docs/ui/appearance-modifiers ;
   https://create.roblox.com/docs/ui/size-modifiers ;
   https://create.roblox.com/docs/reference/engine/classes/UICorner.md
+
+## 7. Card look pass 2 - what we took on the second read (2026-12-17)
+
+Read again for Master's card look job (framed card, plate, layout, text page, colors; not the
+portrait art). New sources checked this pass: [Out of Games, Yu-Gi-Oh! Card Anatomy 101](https://outof.games/realms/yugioh/guides/146-understanding-how-yu-gi-oh-cards-are-laid-out-card-anatomy-101),
+[Zukan, How to read Yu-Gi-Oh! cards](https://getzukan.com/academy/guides/how-to-read-yugioh-cards),
+[TCG Protectors, Pokemon Card Anatomy & Rarity](https://tcgprotectors.com/blogs/pokemon-blog/pokemon-card-anatomy-rarity-guide),
+[MyDex TCG, How to Read Pokemon Cards](https://www.mydextcg.com/blog/how-to-read-pokemon-cards-complete-anatomy-guide),
+[Roblox, UI and UX design](https://create.roblox.com/docs/production/game-design/ui-ux-design),
+[Roblox Omniskills, rbx-ui-inventory](https://github.com/blushneybusiness-glitch/roblox-omniskills/blob/main/skills/rbx-ui-inventory/SKILL.md),
+[Roblox GUI Maker, Pet Simulator Shop GUI](https://robloxguimaker.dev/examples/pet-simulator-shop-gui),
+[Andres Pisso, Roblox game UI system](https://byandresfe.com/case/roblox-game-ui-system),
+[Elytra Studios, Anime Card Infinity](https://elytrastudios.com/portfolio/Anime-Card-Infinity).
+
+| what the TCG cards do | what our card does now |
+|---|---|
+| read top to bottom: name bar -> art window -> type/rarity strip -> effect text -> stat line | 96 x 140 face: 84 x 32 title bar at 6, 6, 84 x 50 art window at 6, 40, 84 x 14 rarity strip at 6, 91, 84 x 28 text box at 6, 106, stat row inside |
+| the art box has its own border inside the outer frame | 1 px Art edge + 2 px Art inset + 1 px floor + four static Art corner brackets in neutral stone inside the 84 x 50 window |
+| one frame shape for the whole set; rarity is a symbol, strip and finish, never a new outline | one 8 px rounded frame, 2 px rim, 1 px hairline; rank stays 3 px band + 10 x 10 shape token + rarity word + one static shine line; no gold, no purple frame, no rainbow, no halo |
+| a card is an object in a binder or on a table, not a loose tile | the collection grid puts a dark Card mount sleeve behind each 96 x 140 card (2 px reveal each side, 6 px grid gap leaves 2 px between mounts); the leading girl gets a 2 px cream rim, all other mounts keep a 1 px stone rim |
+| tapping a collectible shows a detail panel: card first, then the description and stats | tap a card to flip open the framed detail panel: her full card sits above `CardArt.page` at an 8 px gap, inside a scrollable stone panel; 320 px uses a 128 px wide card (never under the 96 px design width), 720 px uses 188 px; close button, tap outside and Escape close it |
+| inventory grids keep one reusable template and clear touch targets | the grid stays 2 columns at 320 px on full 96 x 140 cells; cards are never scaled under design size; the companion card stays hidden by default and B toggles it |
+
+The detail layout uses `detailMetrics(viewW, viewH)`: at 320 x 568 the panel is 296 x 544, the card is 128 x 187 and the page is 268 x 280 (page bond line 12.6 px tall, at or above the 12 px floor); at 720 x 1024 the panel is 420 x 700, the card is 188 x 274 and the page is 392 x 333. Both fit without card/page overlap; shorter screens scroll inside the panel instead of shrinking text or cards.
