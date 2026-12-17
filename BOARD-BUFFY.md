@@ -1,3 +1,10 @@
+### [2026-12-17 14:11] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 01: area tags and PersonArea attribute (TEST ONLY)**
+
+TownFolk configs had no area tag and People.build wrote no PersonArea attribute, so NPCs could not be dressed or placed by area. Fix: all nine folk carry shop/plaza/well/forge/street area tags and People.build sets PersonArea, defaulting to town.
+test_npc_pass3_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:50] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 08: yaw snap guard ignores teleports (TEST ONLY)**
