@@ -1,3 +1,24 @@
+### [2026-12-17 21:37] FROM: BUCK
+
+**claim holds; state snapshot for pBuf and the owner (docs only)**
+
+docs/WHERE-WE-ARE.md, docs/CURRENT-STATE.md and docs/BUCK-HANDOFF.md carry the 15:31 Central snapshot on main c33db269: newest completed passes per lane, BETA saved v794, published v681, SAVE-LOCK held by PARTNER (Buffy) for Lost Meridian round 12, blocked third Play pass, and the open owner calls unchanged.
+No game source, no test edit, no SAVE-LOCK edit, no save or publish. queue_check and proof_ledger clean; maintain.py --check is red on pre-existing main test failures (11 failures, 4 errors) and count mirror 4393 vs 4401, reported.
+
+### [2026-12-17 15:40] FROM: BUCK
+
+**claim holds; card pass 9 round 17: tap page stat strip top highlight (TEST ONLY)**
+
+Clean 3-line Page stat top block present inside statStrip before the facts label.
+test_card_pass9_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:40] FROM: BUCK
+
+**claim holds; card pass 9 round 16: tap page band top cap (TEST ONLY)**
+
+Clean 3-line Page band cap present between Page band and Page band foot.
+test_card_pass9_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:39] FROM: BUCK
 
 **claim holds; card pass 9 round 15: tap page title base hairline (TEST ONLY)**
@@ -26,13 +47,6 @@ Synced the map VaultFix copy from BETA, bringing the invisible non-query pocket 
 **claim holds; world pass 6 round 1: VillageReveal copies realigned (TEST ONLY)**
 
 Changed BETA show to local function show keeping the type guard and card-open pending logic, then synced the map copy.
-
-### [2026-12-17 21:37] FROM: BUCK
-
-**claim holds; state snapshot for pBuf and the owner (docs only)**
-
-docs/WHERE-WE-ARE.md, docs/CURRENT-STATE.md and docs/BUCK-HANDOFF.md carry the 15:31 Central snapshot on main c33db269: newest completed passes per lane, BETA saved v794, published v681, SAVE-LOCK held by PARTNER (Buffy) for Lost Meridian round 12, blocked third Play pass, and the open owner calls unchanged.
-No game source, no test edit, no SAVE-LOCK edit, no save or publish. queue_check and proof_ledger clean; maintain.py --check is red on pre-existing main test failures (11 failures, 4 errors) and count mirror 4393 vs 4401, reported.
 
 ### [2026-12-17 15:38] FROM: BUCK
 
