@@ -52,3 +52,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round08.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 09 — Return hold per stage
+- Fault: All three swings waited the same beat after HG_SwingDone, so left and right diagonals returned on the same rhythm.
+- Fix: Add RETURN_HOLD_STAGE { 0.04, 0.03, 0.055 } and returnHoldFor(stage) clamped to 0.01..0.12, use it for the return hold in step, and update the pass 2 round 19 pin.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round09.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

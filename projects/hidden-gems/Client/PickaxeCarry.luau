@@ -20,6 +20,7 @@ PickaxeCarry.RETURN_BLEND_SECONDS = 0.24
 PickaxeCarry.RHYTHM_RELEASE = { 1.0, 1.08, 1.16 }
 PickaxeCarry.RHYTHM_RETURN = { 1.0, 0.94, 1.06 }
 PickaxeCarry.RETURN_HOLD_SECONDS = 0.04
+PickaxeCarry.RETURN_HOLD_STAGE = { 0.04, 0.03, 0.055 }
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
@@ -220,6 +221,19 @@ function PickaxeCarry.returnRhythmFor(stage): number
 		value = 1.0
 	end
 	return math.clamp(value, 0.85, 1.25)
+end
+
+function PickaxeCarry.returnHoldFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.RETURN_HOLD_STAGE[n]
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 0.04
+	end
+	return math.clamp(value, 0.01, 0.12)
 end
 
 function PickaxeCarry.idleLift(clock: number): number
@@ -741,10 +755,7 @@ function PickaxeCarry.step(dt)
 			st.returnHold = 0
 		end
 		st.returnHold += step
-		local hold = tonumber(PickaxeCarry.RETURN_HOLD_SECONDS) or 0.04
-		if not hold or hold ~= hold or hold <= 0 or math.abs(hold) == math.huge then
-			hold = 0.04
-		end
+		local hold = PickaxeCarry.returnHoldFor(rawStage)
 		if st.returnHold < hold then
 			target = 0
 		end

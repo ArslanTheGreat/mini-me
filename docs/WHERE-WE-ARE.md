@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:23 Central (Thursday) - pickaxe feel pass 4 round 09 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 09 (TEST ONLY): Return hold per stage; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:23 Central (Thursday) - pickaxe feel pass 4 round 08 (TEST ONLY)
 
 - Pickaxe feel pass 4 round 08 (TEST ONLY): Return rhythm; focused test OK; 0 Studio Play frames.
