@@ -55,4 +55,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass2_round08.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - walker path sampling
+
+- **Fault / gap:** TownFolk checked only walker loop corners, so a blocked or too-close segment still started walking through props or people. Fix: pathClear samples every 4 studs along each loop segment and checks floorAt, clearAt and farFromOccupied before starting a walker.
+- **Test:** `scripts/test/test_npc_pass2_round09.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

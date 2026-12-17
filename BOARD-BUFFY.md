@@ -1,5 +1,12 @@
 ### [2026-12-17 13:25] FROM: BUCK
 
+**claim holds; NPC pass 2 v794 round 09: walker path sampling (TEST ONLY)**
+
+TownFolk checked only walker loop corners, so a blocked or too-close segment still started walking through props or people. Fix: pathClear samples every 4 studs along each loop segment and checks floorAt, clearAt and farFromOccupied before starting a walker.
+test_npc_pass2_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:25] FROM: BUCK
+
 **claim holds; NPC pass 2 v794 round 08: larger R6 clearance box (TEST ONLY)**
 
 clearAt tested only a 2.4 x 4.2 x 2.4 box, smaller than an R6 body with arms, so people could clip stalls and walls. Fix: the overlap box is now 4.2 x 4.8 x 4.2 with the same solid/visible filter.

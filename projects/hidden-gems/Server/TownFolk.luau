@@ -345,6 +345,29 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 	return nil, nil
 end
 
+local function pathClear(points: { Vector3 }, occupied: { any }): boolean
+	if type(points) ~= "table" or #points < 2 then
+		return false
+	end
+	local step = 4
+	for index = 1, #points do
+		local a = points[index]
+		local b = points[index % #points + 1]
+		local dx, dz = b.X - a.X, b.Z - a.Z
+		local length = math.sqrt(dx * dx + dz * dz)
+		local samples = math.max(1, math.ceil(length / step))
+		for s = 0, samples - 1 do
+			local t = s / samples
+			local sx, sz = a.X + dx * t, a.Z + dz * t
+			local fy = floorAt(sx, sz, 20)
+			if not fy or not clearAt(sx, fy, sz) or not farFromOccupied(sx, sz, occupied or {}) then
+				return false
+			end
+		end
+	end
+	return true
+end
+
 local started = false
 local builtFolder = nil
 
@@ -392,6 +415,10 @@ function TownFolk.start()
 			floorY = floorAt(x, z, 20)
 			if not floorY then
 				print(string.format("[Folk] %s skipped: no floor under loop start", cfg.name))
+				continue
+			end
+			if not pathClear(loopPath, occupied) then
+				print(string.format("[Folk] %s skipped: walk path blocked", cfg.name))
 				continue
 			end
 		else
