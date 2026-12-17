@@ -1,5 +1,12 @@
 ### [2026-12-17 14:48] FROM: BUCK
 
+**claim holds; card pass 7 round 04: fresh state type guard on both events (TEST ONLY)**
+
+Fault/gap: Changed and Reveal events accepted any truthy fresh value into state, so a string payload broke party and girls loops. Fix: replace state only when fresh is a table in both handlers; refresh calls and reveal announce kept. No Boofy read-only file touched.
+test_card_pass7_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:48] FROM: BUCK
+
 **claim holds; card pass 7 round 03: draw level and bond safe numbers (TEST ONLY)**
 
 Fault/gap: the card face called tonumber on opts.count, g.level and opts.bond, so a table level or option could raise before NaN guards. Fix: add safeNumber helper and use it for card face rawCount and rawBond; tap page pinned tonumber lines stay under round 2 option guard. No Boofy read-only file touched.

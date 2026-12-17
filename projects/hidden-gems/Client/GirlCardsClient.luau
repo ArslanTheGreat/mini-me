@@ -734,14 +734,14 @@ UserInputService.InputBegan:Connect(function(input, processed)
 end)
 
 ChangedEv.OnClientEvent:Connect(function(fresh)
-	if fresh then
+	if type(fresh) == "table" then
 		state = fresh
 	end
 	refreshAllNow()
 end)
 
 RevealEv.OnClientEvent:Connect(function(fresh, girlId)
-	if fresh then
+	if type(fresh) == "table" then
 		state = fresh
 	end
 	refreshAllNow()

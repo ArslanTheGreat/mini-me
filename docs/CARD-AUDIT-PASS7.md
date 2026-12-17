@@ -25,4 +25,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round03.py` failed first, then passed; test_card_pass1_round09, test_card_pass2_round08 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - fresh state type guard on both events
+
+- **Fault / gap:** the `Changed` and `Reveal` event handlers stored any truthy `fresh` value into `state`, so a string payload broke party and girl loops.
+- **Fix:** both event handlers now replace `state` only when `type(fresh) == "table"`.
+- **Test:** `scripts/test/test_card_pass7_round04.py` failed first, then passed; test_card_pass1_round15, test_card_pass5_round20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
