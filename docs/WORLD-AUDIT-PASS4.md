@@ -30,4 +30,18 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round3.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - BETA FallRig start guarded against double starts
+
+- **Fault / gap:** BETA `FallRig.luau` still had an unguarded `FallRig.start()` that rebuilt and parented the rig every call, so a repeated start could destroy and recreate the fall rig under a player.
+- **Fix:** Added the map's `local started = false` flag and `if started then return end` / `started = true` guard before `FallRig.build()` in BETA; kept the map-only `HG_Beta_PlaceInfo` guard map-only.
+- **Test:** `scripts/test/test_world_pass4_round4.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - BETA FallSave start guarded against duplicate loops
+
+- **Fault / gap:** BETA `FallSave.luau` had an unguarded `FallSave.start()`, so a second start would connect another Heartbeat step and duplicate fall/save work.
+- **Fix:** Added the map's `local started = false` flag with `if started then return end` and `started = true` before `fixStraySpawns()` and Heartbeat connect in BETA; kept spawn cleanup and heartbeat contract.
+- **Test:** `scripts/test/test_world_pass4_round5.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

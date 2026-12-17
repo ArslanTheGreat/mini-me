@@ -4,6 +4,16 @@
 - Restored missing handoff/where-we-are entries (NPC pass 3 close-out, world pass 3 close-out, pickaxe feel pass 4 round 01, card pass 4 close-out).
 - `proof_ledger.py --check` clean; `maintain.py --check --tests 4209` only source/feed digest gate red; backups present; no save, no publish.
 
+## Update 2026-12-17 14:44 Central (Thursday) (BUCK) - world audit pass 4 round 5 (TEST ONLY)
+
+- **Round 5:** BETA `src/server/FallSave.luau` FallSave.start now guarded by started flag before fixStraySpawns; test_world_pass4_round5 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:44 Central (Thursday) (BUCK) - world audit pass 4 round 4 (TEST ONLY)
+
+- **Round 4:** BETA `src/server/FallRig.luau` FallRig.start now guarded with started flag and early return; test_world_pass4_round4 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:43 Central (Thursday) (BUCK) - card pass 6 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files edited.
