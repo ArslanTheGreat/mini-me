@@ -1507,4 +1507,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 5 | 16 | Fault: BETA FallSave leaked CharacterAdded connections and old callbacks could clear new state. Fix: BETA ports map watchConns guard and cleanup. | a4e203ae | TEST ONLY |
 | world pass 5 | 17 | Fault: BETA FallSave lacked one-frame jump teleport guard. Fix: BETA ports map prevPos jump guard and resets. | a04db776 | TEST ONLY |
 | world pass 5 | 18 | Fault: BETA DustChip had no gui parent. Fix: BETA sets dustChip.Parent = gui before styling like map. | d29369ed | TEST ONLY |
-| world pass 5 | 19 | Fault: MineLife screenWidth let NaN/infinite width through. Fix: both copies use finiteNumber and keep 320 fallback. | pending | TEST ONLY |
+| world pass 5 | 19 | Fault: MineLife screenWidth let NaN/infinite width through. Fix: both copies use finiteNumber and keep 320 fallback. | da52f3ce | TEST ONLY |
+| world pass 5 | 20 | Fault: custom door prompt button could stay after prompt disable/destroy. Fix: both copies clear selected prompt on disable/destroy. | pending | TEST ONLY |

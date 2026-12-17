@@ -142,4 +142,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round19.py` failed first (1 error (finiteNumber missing)), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - TravelDoors prompt cleanup
+
+- **Fault / gap:** TravelDoorsClient kept its custom travel prompt button visible when a door prompt was disabled or destroyed without a normal PromptHidden; prompt guard connections were absent.
+- **Fix:** Added enabled/parent check that clears selectedPrompt in refreshPrompt, and one-time AncestryChanged and Enabled listeners that drop the button when a door prompt is removed or disabled, in both copies.
+- **Test:** `scripts/test/test_world_pass5_round20.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

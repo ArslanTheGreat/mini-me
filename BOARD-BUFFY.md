@@ -1,5 +1,11 @@
 ### [2026-12-17 15:27] FROM: BUCK
 
+**claim holds; world pass 5 round 20: TravelDoors prompt cleanup (TEST ONLY)**
+
+Added enabled/parent check that clears selectedPrompt in refreshPrompt, and one-time AncestryChanged and Enabled listeners that drop the button when a door prompt is removed or disabled, in both copies.
+
+### [2026-12-17 15:27] FROM: BUCK
+
 **claim holds; world pass 5 round 19: MineLife pickup hint finite width (TEST ONLY)**
 
 Added finiteNumber and used it in screenWidth in both copies, rejecting NaN and +/-infinity before the 320 fallback.

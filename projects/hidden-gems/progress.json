@@ -12,7 +12,7 @@
     },
     {
       "title": "World audit pass 5: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 5 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15. R2: Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard. R3: Fault: BETA mouth lamp was Neon and warm bright. Fix: BETA matches map Glass 185,146,96 part and light. R4: Fault: BETA shaft lanterns were Neon with 1.15 glow. Fix: BETA matches map Glass colour and 0.9 glow. R5: Fault: BETA beacon cap was Neon 0.45. Fix: BETA matches map Glass cap Transparency 0.70. R6: Fault: BETA quest board colours were too bright. Fix: BETA matches map muted marker and post colours. R7: Fault: BETA brazier bowl was Neon bright. Fix: BETA matches map muted Glass bowl and fire colour. R8: Fault: BETA seam face/shards/cracks answered queries and touches. Fix: all three get CanQuery and CanTouch false like map. R9: Fault: BETA pale lerped to white 0.45. Fix: BETA uses map dark 72,74,80 lerp 0.70. R10: Fault: BETA surface seams lacked base rock/FloorY. Fix: BETA matches map 3.4 offset, FloorY and Base rock. R11: Fault: BETA errored or skipped setup if nodes folder was missing. Fix: guard oldNodes and stash with if nodes like map. R12: Fault: BETA accept had no toast feedback. Fix: BETA sets accepted and already-active starter toasts like map. R13: Fault: BETA payDaily lost rewards with no well or failed addDust. Fix: BETA ports map retry and paid guard. R14: Fault: BETA sweepCheck skipped Seams.all and did not stash changes. Fix: BETA ports map Seams.all sweep and stash. R15: Fault: BETA counted early descent before dark_tier accept. Fix: BETA requires accepted dark_tier step like map. R16: Fault: BETA FallSave leaked CharacterAdded connections and old callbacks could clear new state. Fix: BETA ports map watchConns guard and cleanup. R17: Fault: BETA FallSave lacked one-frame jump teleport guard. Fix: BETA ports map prevPos jump guard and resets. R18: Fault: BETA DustChip had no gui parent. Fix: BETA sets dustChip.Parent = gui before styling like map. R19: Fault: MineLife screenWidth let NaN/infinite width through. Fix: both copies use finiteNumber and keep 320 fallback."
+      "detail": "Master's 2026-12-17 world pass 5 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15. R2: Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard. R3: Fault: BETA mouth lamp was Neon and warm bright. Fix: BETA matches map Glass 185,146,96 part and light. R4: Fault: BETA shaft lanterns were Neon with 1.15 glow. Fix: BETA matches map Glass colour and 0.9 glow. R5: Fault: BETA beacon cap was Neon 0.45. Fix: BETA matches map Glass cap Transparency 0.70. R6: Fault: BETA quest board colours were too bright. Fix: BETA matches map muted marker and post colours. R7: Fault: BETA brazier bowl was Neon bright. Fix: BETA matches map muted Glass bowl and fire colour. R8: Fault: BETA seam face/shards/cracks answered queries and touches. Fix: all three get CanQuery and CanTouch false like map. R9: Fault: BETA pale lerped to white 0.45. Fix: BETA uses map dark 72,74,80 lerp 0.70. R10: Fault: BETA surface seams lacked base rock/FloorY. Fix: BETA matches map 3.4 offset, FloorY and Base rock. R11: Fault: BETA errored or skipped setup if nodes folder was missing. Fix: guard oldNodes and stash with if nodes like map. R12: Fault: BETA accept had no toast feedback. Fix: BETA sets accepted and already-active starter toasts like map. R13: Fault: BETA payDaily lost rewards with no well or failed addDust. Fix: BETA ports map retry and paid guard. R14: Fault: BETA sweepCheck skipped Seams.all and did not stash changes. Fix: BETA ports map Seams.all sweep and stash. R15: Fault: BETA counted early descent before dark_tier accept. Fix: BETA requires accepted dark_tier step like map. R16: Fault: BETA FallSave leaked CharacterAdded connections and old callbacks could clear new state. Fix: BETA ports map watchConns guard and cleanup. R17: Fault: BETA FallSave lacked one-frame jump teleport guard. Fix: BETA ports map prevPos jump guard and resets. R18: Fault: BETA DustChip had no gui parent. Fix: BETA sets dustChip.Parent = gui before styling like map. R19: Fault: MineLife screenWidth let NaN/infinite width through. Fix: both copies use finiteNumber and keep 320 fallback. R20: Fault: custom door prompt button could stay after prompt disable/destroy. Fix: both copies clear selected prompt on disable/destroy."
     },
     {
       "title": "Card pass 8: 20 fresh rounds for billboard distance depth, plate highlights, very short phones and safe names (TEST ONLY)",
@@ -1278,7 +1278,8 @@
     "pass5 round 16 test OK; BETA and map track and disconnect CharacterAdded watches",
     "pass5 round 17 test OK; BETA and map prevPos jump guard and resets",
     "pass5 round 18 test OK; BETA and map parent DustChip to gui",
-    "pass5 round 19 test OK; both MineLifeClient copies guard finite viewport width"
+    "pass5 round 19 test OK; both MineLifeClient copies guard finite viewport width",
+    "pass5 round 20 test OK; both TravelDoorsClient copies clear prompt button on disable/destroy"
   ],
   "not_proven": [
     "Pickaxe feel pass 6 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 6 round is TEST ONLY, no save and no publish.",
@@ -3215,7 +3216,8 @@
     "Studio Play respawn/leave check owed on TahaLaptop; 0 Play frames",
     "Studio Play teleport/fall check owed on TahaLaptop; 0 Play frames",
     "Studio Play Deep Well chip check owed on TahaLaptop; 0 Play frames",
-    "Studio Play pickup hint layout check owed on TahaLaptop; 0 Play frames"
+    "Studio Play pickup hint layout check owed on TahaLaptop; 0 Play frames",
+    "Studio Play travel prompt check owed on TahaLaptop; 0 Play frames"
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
   "content_hash": "f3cd26946718a4f9b4a2c0d1066bf9a58133cca5333f3f33f0efa1bd4f437470",
@@ -3391,6 +3393,7 @@
     "FallSave no longer leaks respawn connections or runs stale character resets",
     "FallSave no longer pulls a teleported player back to old ground",
     "Deep Well SHARDS readout chip can show in BETA",
-    "MineLife pickup hint width cannot be corrupted by bad viewport numbers"
+    "MineLife pickup hint width cannot be corrupted by bad viewport numbers",
+    "Stale travel prompt button no longer sticks on screen after a door prompt changes"
   ]
 }
