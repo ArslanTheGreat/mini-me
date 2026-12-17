@@ -149,10 +149,19 @@ function PickaxeJuice.linger(name: string, fallback: number): number
 	return value
 end
 
+-- Pass 21 round 7: a corrupted sparkCount must not reach the %d summary format.
+local function sparkCount(): number
+	local n = tonumber(PickaxeJuice.CONFIG.sparkCount)
+	if not n or n ~= n or math.abs(n) == math.huge then
+		return 0
+	end
+	return math.max(0, math.floor(n))
+end
+
 function PickaxeJuice.fxSummary(): string
 	return string.format("sparks %s (%d), impact frame %s (%.3f s), slash %.2f s",
 		if PickaxeJuice.on("sparks") then "on" else "off",
-		math.floor(tonumber(PickaxeJuice.CONFIG.sparkCount) or 0),
+		sparkCount(),
 		if PickaxeJuice.on("impactFrames") then "on" else "off",
 		PickaxeJuice.linger("impactFrameSeconds", 0.06),
 		PickaxeJuice.linger("slashSeconds", 1.0))
@@ -444,7 +453,7 @@ end
 function PickaxeJuice.feelSummary(): string
 	return string.format("pass %d: landing/accel/idle/speed carry, pass 5 transition/shift/lean/lift, pass 6 transition/shift/lean/lift/settle, pass 7 push/settle/lean/stagger/flash/heat/hold, pass 8 core/scale/wave/tilt/barheight, streak reach/bar/pitch/afterglow/warm/stagger/glow/hot/up/volume/span/tint/size/hold/tail, sparks %d, slash %.2f s, impact joined on hit",
 		PickaxeJuice.FEEL_PASS,
-		math.floor(tonumber(PickaxeJuice.CONFIG.sparkCount) or 0),
+		sparkCount(),
 		PickaxeJuice.linger("slashSeconds", 1.0))
 end
 

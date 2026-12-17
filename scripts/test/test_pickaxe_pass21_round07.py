@@ -22,7 +22,7 @@ class PickaxePass21Round07Test(unittest.TestCase):
         self.assertLess(code.index(helper), code.index("function PickaxeJuice.fxSummary()"))
         self.assertLess(code.index(read), code.index(guard))
         self.assertLess(code.index(guard), code.index("return 0"))
-        fx = code[code.index("function PickaxeJuice.fxSummary()"):code.index("-- Pickaxe feel pass 2")]
+        fx = code[code.index("function PickaxeJuice.fxSummary()"):code.index("PickaxeJuice.STAGE_FEEL = {")]
         feel = code[code.index("function PickaxeJuice.feelSummary()"):code.index("function PickaxeJuice.profile(pick)")]
         self.assertIn("sparkCount()", fx)
         self.assertIn("sparkCount()", feel)
