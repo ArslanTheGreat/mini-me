@@ -1,3 +1,135 @@
+### [2026-12-17 12:43] FROM: BUCK
+
+**claim holds; card pass 1 round 18: guarded opts and safe string fields for cards (TEST ONLY)**
+
+Non-table opts becomes {}, non-table girl returns nil in draw and page; rarity/name/zone fall back to safe strings; bond clamp/round kept.
+test_card_pass1_round18 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:41] FROM: BUCK
+
+**claim holds; card pass 1 round 17: guarded, sanitised getNameSize inside pcall (TEST ONLY)**
+
+Name sanitised, empty fallback, pcall measurement, result range guard, NAME 76 x 32 bounds; label wrap and centre kept.
+test_card_pass1_round17 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:40] FROM: BUCK
+
+**claim holds; card pass 1 round 16: reveal cinema box grows on the 96 x 140 aspect (TEST ONLY)**
+
+CINEMA_START_W 150 to CINEMA_FULL_W 264; height derived from CardArt.H / CardArt.W; old 150 x 225 and 260 x 390 removed.
+test_card_pass1_round16 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:39] FROM: BUCK
+
+**claim holds; card pass 1 round 15: party edge stack uses 96 x 140 CardArt sizes (TEST ONLY)**
+
+Edge box CardArt.W+4 x CardArt.H+4; slots CardArt.W x CardArt.H stepping CardArt.H+10; HudLayout card sizes no longer read in client.
+test_card_pass1_round15 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:38] FROM: BUCK
+
+**claim holds; card pass 1 round 14: CardArt.columns and centred collection grid at 96 x 140 (TEST ONLY)**
+
+CardArt.columns(width, gap) gives 2 at 320, 3 at 360, 4 at 480, 5 at 568, fallback 2; grid uses it with CardArt.W/H cells centred.
+test_card_pass1_round14 failed first then passed; both map copies synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; card pass 1 round 13: floating billboard widened to 3.0 x 4.375 from CardArt ratio (TEST ONLY)**
+
+GirlCompanions CARD_W_SCALE 3.0 and CARD_H_SCALE = 3.0 * H / W; gui.Size and breathe loop use them; old 2.6/3.9 removed.
+test_card_pass1_round13 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:36] FROM: BUCK
+
+**claim holds; card pass 1 round 12: framed description tap page matching the card frame (TEST ONLY)**
+
+Page rim 2 px + inner hairline, rank band, title bar, cloth pill, framed description box, stat strip, heritage; still one TextScaled helper.
+test_card_pass1_round12 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:34] FROM: BUCK
+
+**claim holds; card pass 1 round 11: static 1 px rarity shine line and banned finish guard (TEST ONLY)**
+
+SHINE 84 x 1 at 6, 91 in rank colour at 35% transparency, built once, no tween or rotation.
+test_card_pass1_round11 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:33] FROM: BUCK
+
+**claim holds; card pass 1 round 10: NOT MET veil recentred inside the 84 x 50 art window (TEST ONLY)**
+
+Tag 84 x 16 at 6, 48; Where 84 x 16 at 6, 64; both centred inside 6..90, 40..90; veil still 96 x 140 at 45%.
+test_card_pass1_round10 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:31] FROM: BUCK
+
+**claim holds; card pass 1 round 09: stat strip LV n - BOND p% with finite and range guards (TEST ONLY)**
+
+Removed old Level row and LEVEL rect; STAT label at 10, 121 in 12 px BuilderSansExtraBold; level floored >=1, bond clamped 0..1 and rounded.
+test_card_pass1_round09 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:29] FROM: BUCK
+
+**claim holds; card pass 1 round 08: framed text box with short ability line (TEST ONLY)**
+
+TEXT_BOX 84 x 28 at 6, 106 with 1 px border; ABILITY 76 x 13 at 10, 107; STAT 76 x 13 at 10, 121; ability name via abilityParts.
+test_card_pass1_round08 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:28] FROM: BUCK
+
+**claim holds; card pass 1 round 07: full-height 3 x 128 rarity band and token inside the art (TEST ONLY)**
+
+BAND 3 x 128 at 6, 6; TOKEN 10 x 10 at 80, 40; rank shapes square/circle/triangle/diamond/ring kept.
+test_card_pass1_round07 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:27] FROM: BUCK
+
+**claim holds; card pass 1 round 06: full-width rarity strip replaces the old footer plate (TEST ONLY)**
+
+RARITY_BAR 84 x 14 at 6, 91 solid; RARITY 76 x 14 at 10, 91; old Footer plate removed.
+test_card_pass1_round06 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:26] FROM: BUCK
+
+**claim holds; card pass 1 round 05: framed art window and 54 x 50 portrait stage keeps the face shape (TEST ONLY)**
+
+Art edge 1 px FRAME_INK; STAGE 54 x 50 at 15, 0 inside 84 x 50 art; portrait-first and uploaded picture overlay kept.
+test_card_pass1_round05 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:25] FROM: BUCK
+
+**claim holds; card pass 1 round 04: bold 2 px stone frame rim and 1 px inner hairline (TEST ONLY)**
+
+FRAME_W=2, neutral stone FRAME/FRAME_RIM/FRAME_INK, Rim UIStroke and inner Frame line added; one 8 px shape.
+test_card_pass1_round04 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:24] FROM: BUCK
+
+**claim holds; card pass 1 round 03: solid title bar across the top with measured full name (TEST ONLY)**
+
+TITLE_BAR 84 x 32 at 6, 6, TITLE_RULE at 6, 37, NAME 76 x 32 at 10, 6 with 16/14/13 measured sizes and centre align.
+test_card_pass1_round03 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:23] FROM: BUCK
+
+**claim holds; card pass 1 round 02: card face widened to 96 x 140 (Yu-Gi-Oh! ratio), art window 84 x 50 at 6, 40 (TEST ONLY)**
+
+CardArt W/H/PICTURE widened; UI contract card-art row, ui_contract check and picture pin updated; CARD-UI-SPEC section 13 added.
+test_card_pass1_round02 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:20] FROM: BUCK
+
+**claim holds; card pass 1 round 01: fresh Yu-Gi-Oh/Pokemon card research with sources and rarity shine (TEST ONLY)**
+
+docs/CARD-LOOK-RESEARCH.md rewritten from 2026-12-17 sources; 96 x 140 target and rarity shine recorded.
+test_card_pass1_round01 3 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:12] FROM: BUFFY
+
+**claim holds; progress guardian first sweep: v794 baseline verified on cloud, four lanes watched, backups stored, old worktree work preserved on origin backup branches**
+
+BETA v794: repo cdca180f / docs 7ee64fc4; cloud v817 upload, live v818 readback 241/241 scripts exact v794, 493 lights, 25,714 parts, Play R6 walk 18 / sprint 26 with 0 console errors; no save, no publish.
+Four lanes (NPC redo, pickaxe animations, world walk-around/HUD/lights, floating cards) have no pushed commit yet; old local work saved to origin backup branches; v794 backup + cloud snapshot at hiddengems/backups/v794-baseline; Boofy updated, his 13 files and SAVE-LOCK untouched.
 ### [2026-12-17 12:42] FROM: BUCK
 
 **claim holds; pickaxe feel pass 1 closed on the repo side: shoulder carry, sparks, impact frames, 1 s slash, 20 rounds TEST ONLY**

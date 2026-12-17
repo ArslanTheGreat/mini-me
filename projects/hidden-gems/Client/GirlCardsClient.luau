@@ -75,7 +75,8 @@ local edge = Instance.new("Frame")
 edge.Name = "Party edge"
 edge.AnchorPoint = Vector2.new(1, 0)
 edge.Position = UDim2.new(1, -HudLayout.MARGIN, 0, 96)
-edge.Size = UDim2.new(0, HudLayout.CARD_W + 4, 0, HudLayout.CARD_H + 4)
+-- pass 231: the edge stack follows the wider 96 x 140 card face
+edge.Size = UDim2.new(0, CardArt.W + 4, 0, CardArt.H + 4)
 edge.BackgroundTransparency = 1
 edge.Parent = gui
 
@@ -109,8 +110,8 @@ local function drawEdge()
 		slot.Name = "Slot " .. girl.id
 		-- margin from the edge, gap between the cards: two never touch and never clip
 		slot.AnchorPoint = Vector2.new(1, 0)
-		slot.Position = UDim2.new(1, 0, 0, 20 + (i - 1) * (HudLayout.CARD_H + 10))
-		slot.Size = UDim2.fromOffset(HudLayout.CARD_W, HudLayout.CARD_H)
+		slot.Position = UDim2.new(1, 0, 0, 20 + (i - 1) * (CardArt.H + 10))
+		slot.Size = UDim2.fromOffset(CardArt.W, CardArt.H)
 		slot.BackgroundTransparency = 1
 		slot.Parent = edge
 		local inner = Instance.new("Frame")
@@ -380,18 +381,19 @@ function drawPageNow()
 			gridFrame.Position = UDim2.new(0, 0, 0, 26)
 			gridFrame.BackgroundTransparency = 1
 			gridFrame.Parent = block
-			-- 3 columns at 320 px wide, 4 at 360, 5 at 480, 2 when the panel is too narrow; cells are 72 x 114
-			-- with 6 px gaps, and a card is never drawn under its design size
+			-- pass 231: cells are the wider 96 x 140 card with 6 px gaps; 2 columns at 320, 3 at 360,
+			-- 4 at 480, 5 at 568; the grid is centred and a card is never drawn under its design size
 			local gridW = math.max(scroll.AbsoluteSize.X, page.AbsoluteSize.X - 30)
-			local cols = HudLayout.cardColumns(gridW)
+			local cols = CardArt.columns(gridW, HudLayout.CARD_GAP)
 			local rows = math.ceil(#group / cols)
-			local gridH = rows * (HudLayout.CARD_H + HudLayout.CARD_GAP) - HudLayout.CARD_GAP
+			local gridH = rows * (CardArt.H + HudLayout.CARD_GAP) - HudLayout.CARD_GAP
 			gridFrame.Size = UDim2.new(1, 0, 0, gridH)
 			block.Size = UDim2.new(1, 0, 0, 26 + gridH)
 			local layout = Instance.new("UIGridLayout")
-			layout.CellSize = UDim2.fromOffset(HudLayout.CARD_W, HudLayout.CARD_H)
+			layout.CellSize = UDim2.fromOffset(CardArt.W, CardArt.H)
 			layout.CellPadding = UDim2.fromOffset(HudLayout.CARD_GAP, HudLayout.CARD_GAP)
 			layout.SortOrder = Enum.SortOrder.LayoutOrder
+			layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 			layout.Parent = gridFrame
 
 			for i, girl in ipairs(group) do
@@ -437,11 +439,15 @@ cinema.Visible = false
 cinema.ZIndex = 40
 cinema.Parent = gui
 
+-- pass 231: the reveal box keeps the 96 x 140 card aspect while it grows from 150 to 264 px wide
+local CINEMA_START_W = 150
+local CINEMA_FULL_W = 264
+
 local cinemaCard = Instance.new("Frame")
 cinemaCard.Name = "Card"
 cinemaCard.AnchorPoint = Vector2.new(0.5, 0.5)
 cinemaCard.Position = UDim2.fromScale(0.5, 0.46)
-cinemaCard.Size = UDim2.new(0, 260, 0, 390)
+cinemaCard.Size = UDim2.new(0, CINEMA_FULL_W, 0, CINEMA_FULL_W * CardArt.H / CardArt.W)
 cinemaCard.BackgroundTransparency = 1
 cinemaCard.ZIndex = 41
 cinemaCard.Parent = cinema
@@ -533,7 +539,7 @@ playReveal = function(girlId)
 	cinemaName.Text = string.upper(girl.name)
 	cinema.Visible = true
 	cinema.BackgroundTransparency = 0.85
-	cinemaCard.Size = UDim2.new(0, 150, 0, 225)
+	cinemaCard.Size = UDim2.new(0, CINEMA_START_W, 0, CINEMA_START_W * CardArt.H / CardArt.W)
 	local t0 = os.clock()
 	cinemaConn = RunService.Heartbeat:Connect(function()
 		if token ~= cinemaToken then
@@ -541,7 +547,8 @@ playReveal = function(girlId)
 		end
 		local t = os.clock() - t0
 		local grow = math.min(1, t / 0.45)
-		cinemaCard.Size = UDim2.new(0, 150 + 110 * grow, 0, 225 + 165 * grow)
+		local growWidth = CINEMA_START_W + (CINEMA_FULL_W - CINEMA_START_W) * grow
+		cinemaCard.Size = UDim2.new(0, growWidth, 0, growWidth * CardArt.H / CardArt.W)
 		cinema.BackgroundTransparency = 0.85 - 0.7 * grow
 		if t > 3 then
 			endReveal()

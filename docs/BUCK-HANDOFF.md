@@ -7,6 +7,12 @@
 **Checks:** 20 focused pass 1 tests failed first then passed; `test_pickaxe*.py` 583 tests OK (skipped=223); full suite 3817 tests; count mirror synced to 3817 via `maintain.py --write --ack-source --tests 3817`, `--check --tests 3817` clean; `proof_ledger.py --check` clean; `queue_check.py` OK; map copies byte-identical.
 
 **Owed Studio Play (TahaLaptop, no frames):** shoulder carry while idle/walk/run/jump, 0.2 s blend, off-shoulder before contact 7, return after swing done, three swings, one hit per click, bare hand nothing, 12 sparks, 0.06 s impact frame cap/restore, 1.0 s camera-facing tilted slash, unequip/death/respawn cleanup, mobile performance, ready prints; full checklist in `docs/PICKAXE-AUDIT-PASS1.md` close-out. Pass 2..20 still owed after pass 1.
+## Update 2026-12-17 12:10 Central (Thursday) (BUFFY) - progress guardian first sweep: v794 baseline, four lanes, backups
+
+- **Source of truth:** `origin/main`; baseline restore `cdca180f` / docs `7ee64fc4` present; tip `99b0e966` is Lost Meridian / Hollow Lanterns only. `baseline.py verify` -> `BASELINE OK`. Cloud BETA reads v818 (upload v817 at 15:16 UTC): 241/241 scripts exact v794, 493 lights, 25,714 parts, manifest 11/14 (known `HG_TravelDoors` gap), Play R6 loaded with 0 console errors, walk 18 / sprint 26, `HG_PoseLean` 0 -> 8.9, turn-bank / bank / waist / camera-roll attributes present at 0. No save, no publish.
+- **Four lanes from v794:** NPC redo, pickaxe animations, world walk-around/HUD/lights, floating cards. At 12:10 Central none has a pushed commit on `origin/main` yet; guardian sweep flags this.
+- **Preserved old work:** pushed to `origin` backup branches `backup/guardian-local-main-2026-12-17` (`547e15fd`), `backup/guardian-npc-pass2-2026-12-17` (`f59b19b9`), `backup/guardian-pass18-wip-2026-12-17` (`67bae8f0`), plus `backup/local-round6-f19e8ee3`, `backup/pre-pull-24fa3f9`, `pc-local-movement-5ec75ed`; no reset, no force-push, not merged into `main`.
+- **Backups:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (v794 RBXL copies, 241-script manifest, fresh cloud v818 snapshot, WIP patches, stash patches); details in `docs/WHERE-WE-ARE.md` top. Boofy updated at top of `BOARD-BOOFY.md`; `SAVE-LOCK.md` and his 13 read-only files untouched.
 
 ## Update 2026-12-17 05:52 Central (Thursday) - movement audit pass 23 closed on the repo side (TEST ONLY)
 
