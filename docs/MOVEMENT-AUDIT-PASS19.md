@@ -59,3 +59,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 04 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 05 - Roll start sanitizes fall speed and clears height (fix)
+**Roasted:** The landing roll compared raw input.fallSpeed with CFG.roll.minFall, so a NaN or infinite fall speed could pass or poison the gate, and the landing roll branch did not clear state.height.
+**Fixed:** Parkour.step now sanitizes input.fallSpeed to a finite number before the move starts, uses that value for the landing roll gate, and clears state.height in the landing roll branch.
+**Verified:** TEST ONLY. Round 05 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

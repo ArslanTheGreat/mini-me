@@ -1,5 +1,11 @@
 ### [2026-12-17 01:48] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 05: Roll start sanitizes fall speed and clears height (TEST ONLY)**
+
+Parkour.step now sanitizes input.fallSpeed to a finite number before the move starts, uses that value for the landing roll gate, and clears state.height in the landing roll branch.
+
+### [2026-12-17 01:48] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 04: Slide jump sets slide cooldown (TEST ONLY)**
 
 The slide jump branch now sets state.cooldown.slide = S.cooldown before it switches to air, matching the other slide exits.

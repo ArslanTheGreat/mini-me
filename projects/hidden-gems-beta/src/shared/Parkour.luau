@@ -481,6 +481,7 @@ function Parkour.step(state, input, dt)
 	end
 
 	-- starting a move, in priority order: dash, slide, roll
+	local fallSpeed = tonumber(input.fallSpeed) or 0; if fallSpeed ~= fallSpeed or math.abs(fallSpeed) == math.huge then fallSpeed = 0 end
 	if state.ended == nil then
 		if CFG.dash.on and (state.mode == "ground" or state.mode == "air") and input.dash
 			and state.uses > 0 and state.cooldown.dash <= 0 then
@@ -502,10 +503,11 @@ function Parkour.step(state, input, dt)
 			state.cooldown.roll = CFG.roll.cooldown
 			state.height = 0
 		elseif CFG.roll.on and state.mode == "ground" and grounded and landed
-			and (input.fallSpeed or 0) >= CFG.roll.minFall and state.cooldown.roll <= 0 then
+			and fallSpeed >= CFG.roll.minFall and state.cooldown.roll <= 0 then
 			state.mode = "roll"
 			state.t = CFG.roll.time
 			state.cooldown.roll = CFG.roll.cooldown
+			state.height = 0
 		elseif CFG.wallRun.on and state.mode == "air" and not grounded and input.wall
 			and state.speed >= CFG.wallRun.minSpeed and state.cooldown.wallrun <= 0 then
 			state.mode = "wallrun"

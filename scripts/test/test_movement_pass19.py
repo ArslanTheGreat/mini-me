@@ -113,3 +113,11 @@ class MovementPass19Test(unittest.TestCase):
         self.assertIn("state.cooldown.slide = S.cooldown", block)
         self.assertGreaterEqual(p.count("state.cooldown.slide = S.cooldown"), 4)
         self.same_map_copy(PARKOUR, MAP_PARKOUR)
+
+    def test_round05_roll_start_sanitizes_fall_speed_and_clears_height(self) -> None:
+        p = self.parkour
+        self.assertIn("local fallSpeed = tonumber(input.fallSpeed) or 0; if fallSpeed ~= fallSpeed or math.abs(fallSpeed) == math.huge then fallSpeed = 0 end", p)
+        self.assertIn("fallSpeed >= CFG.roll.minFall", p)
+        block = p.split('elseif CFG.roll.on and state.mode == "ground" and grounded and landed', 1)[1].split("elseif CFG.wallRun.on", 1)[0]
+        self.assertIn("state.height = 0", block)
+        self.same_map_copy(PARKOUR, MAP_PARKOUR)
