@@ -89,4 +89,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round11.py` failed first, then passed; pass 2 round 20, pass 3 round 20 and pass 4 round 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - billboard bond fraction guard
+
+- **Fault / gap:** the billboard card refresh still divided `girl.bond or 0` by 100 directly, so a bad bond from state could raise before `CardArt.draw` ran.
+- **Fix:** the billboard refresh passes `bond = CardArt.bondFraction(girl.bond)`. The pinned sig line (which includes raw bond text), redraw gate, holder, offsets and breathing stay.
+- **Test:** `scripts/test/test_card_pass5_round12.py` failed first, then passed; pass 3 round 1 and pass 5 round 11 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

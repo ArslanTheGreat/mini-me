@@ -1,5 +1,12 @@
 ### [2026-12-17 14:25] FROM: BUCK
 
+**claim holds; card pass 5 round 12: billboard bond fraction guard (TEST ONLY)**
+
+GirlCompanions billboard refresh uses CardArt.bondFraction for the bond option; sig stays.
+test_card_pass5_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:25] FROM: BUCK
+
 **claim holds; card pass 5 round 11: bond fraction helper (TEST ONLY)**
 
 CardArt.bondFraction guards bad bond values and GirlCardsClient uses it for the party edge and grid.
