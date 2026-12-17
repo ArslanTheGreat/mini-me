@@ -16,8 +16,8 @@ class Round04IdleDrift(unittest.TestCase):
         self.assertIn("local idleDrift = math.sin(t * idleDriftRate) * idleDriftAmp", feel)
         self.assertIn("local idleBendAmp = tonumber(PickaxeCarry.IDLE_DRIFT_BEND) or 0.012", feel)
         self.assertIn("local idleBend = math.cos(t * idleDriftRate) * idleBendAmp", feel)
-        self.assertIn("side = side + idleDrift * carryWeight", feel)
-        self.assertIn("bend = bend + idleBend * carryWeight", feel)
-        self.assertLess(feel.index("local idleDrift = math.sin"), feel.index("side = side + idleDrift * carryWeight"))
+        self.assertIn("side = side + idleDrift * carryWeight * driftCut", feel)
+        self.assertIn("bend = bend + idleBend * carryWeight * driftCut", feel)
+        self.assertLess(feel.index("local idleDrift = math.sin"), feel.index("side = side + idleDrift * carryWeight * driftCut"))
 if __name__ == "__main__":
     unittest.main()

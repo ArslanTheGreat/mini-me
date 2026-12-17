@@ -108,3 +108,31 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** when g.name is a string and the cleaned heading has no visible text, show the string or finite number id (or empty) on the tap page heading; non-string name handling and all heading pins kept.
 - **Test:** `scripts/test/test_card_pass8_round15.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line tap page blank name fallback present before abilityParts. TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - awaitsPicture non-table guard
+
+- **Fault / gap:** awaitsPicture only checked g == nil and then read g.id in the pending list walk, so a string or number girl raised instead of returning false.
+- **Fix:** return false for any non-table g before the pinned nil and artId check; pending walk and comment kept.
+- **Test:** `scripts/test/test_card_pass8_round16.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line awaitsPicture type guard present before the pending walk. TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - cleanArtId non-number guard
+
+- **Fault / gap:** cleanArtId called tonumber(value) directly, so a table or boolean upload value could raise instead of falling back to 0.
+- **Fix:** return 0 for any value that is not a string or number before the pinned tonumber line in cleanArtId; finite whole positive id checks and artId kept. Pass 7 round 1 guard count is scoped to the bondFraction block now that the same type guard appears in cleanArtId.
+- **Test:** `scripts/test/test_card_pass8_round17.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line cleanArtId type guard present before tonumber. TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - reveal chip whitespace name fallback
+
+- **Fault / gap:** a string name with only spaces survived the empty-name check and put blank text in the reveal chip instead of her id.
+- **Fix:** after the pinned chip text block, replace the label with a safe string or number girlId fallback when the cleaned name has no visible text; chip width clamp and later reveal flags kept.
+- **Test:** `scripts/test/test_card_pass8_round18.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line chip whitespace fallback block present before chipViewW. TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - columns bad width type guard
+
+- **Fault / gap:** CardArt.columns called tonumber(width) on any width, so a table or boolean grid width could raise instead of falling back to 2 columns.
+- **Fix:** return 2 when width is not a string or number before the pinned tonumber and width guards; gap guard, thresholds and final minimum kept.
+- **Test:** `scripts/test/test_card_pass8_round19.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line columns width guard present before tonumber. TEST ONLY, 0 Studio Play frames.

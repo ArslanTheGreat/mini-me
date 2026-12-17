@@ -63,6 +63,9 @@ end
 -- 0 for every girl means every card is drawn, not photographed. This is the one switch the art changes.
 -- pass 231: only a finite, whole, positive id counts; anything else is 0, so a bad upload falls back
 local function cleanArtId(value)
+	if type(value) ~= "string" and type(value) ~= "number" then
+		return 0
+	end
 	local id = tonumber(value)
 	if not id or id ~= id or id == math.huge or id == -math.huge or id <= 0 or math.floor(id) ~= id then
 		return 0
@@ -106,6 +109,9 @@ end
 
 -- true when her painted card is finished but the image is not uploaded yet: the plate draws alone, never empty
 function CardArt.awaitsPicture(g)
+	if type(g) ~= "table" then
+		return false
+	end
 	if g == nil or CardArt.artId(g) ~= 0 then
 		return false
 	end
@@ -215,6 +221,9 @@ function CardArt.columns(width, gap)
 	local g = tonumber(gap) or 6
 	if g ~= g or g == math.huge or g == -math.huge or g < 0 then
 		g = 6
+	end
+	if type(width) ~= "string" and type(width) ~= "number" then
+		return 2
 	end
 	local w = tonumber(width)
 	if not w or w ~= w or w < 1 then

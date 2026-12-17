@@ -22,20 +22,24 @@ PickaxeCarry.RHYTHM_RETURN = { 1.0, 0.94, 1.06 }
 PickaxeCarry.RELEASE_URGENCY = { 1.0, 1.06, 1.14 }
 PickaxeCarry.SWING_DROP = { 0, 0.012, 0.022 }
 PickaxeCarry.DROP_BLEND = 0.10
+PickaxeCarry.DROP_BLEND_STAGE = { 1.0, 0.85, 1.15 }
 PickaxeCarry.RETURN_HOLD_SECONDS = 0.04
 PickaxeCarry.RETURN_HOLD_STAGE = { 0.04, 0.03, 0.055 }
 PickaxeCarry.RETURN_BLEND_STAGE = { 1.0, 0.92, 1.12 }
+PickaxeCarry.RETURN_HOLD_MOVE_CUT = 0.35
 PickaxeCarry.WEIGHT_SNAP = 0.12
 PickaxeCarry.STAGE_LEAN = { 0, -0.012, 0.012 }
 PickaxeCarry.LEAN_BLEND = 0.09
+PickaxeCarry.LEAN_BLEND_STAGE = { 1.0, 1.15, 0.9 }
 PickaxeCarry.STAGE_LIFT = { 0, -0.006, 0.010 }
 PickaxeCarry.SWING_LIFT_BLEND = 0.08
+PickaxeCarry.SWING_LIFT_STAGE = { 1.0, 0.9, 1.15 }
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
 PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)
 PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit
-PickaxeCarry.FEEL_PASS = 5
+PickaxeCarry.FEEL_PASS = 6
 PickaxeCarry.IDLE_BREATH = 0.012
 PickaxeCarry.IDLE_RATE = 1.8
 PickaxeCarry.WALK_SPEED = 2
@@ -100,6 +104,19 @@ PickaxeCarry.PIVOT_RECOVER = 0.16
 PickaxeCarry.AIR_FALL = 0.025
 PickaxeCarry.IDLE_MOVE_CUT = 0.6
 PickaxeCarry.TELEPORT_DIST = 60
+PickaxeCarry.SETTLE_DIP = 0.016
+PickaxeCarry.SETTLE_BLEND = 0.14
+PickaxeCarry.WALK_PUSH = 0.020
+PickaxeCarry.WALK_PUSH_BLEND = 0.10
+PickaxeCarry.TURN_EXIT = 0.018
+PickaxeCarry.TURN_EXIT_BLEND = 0.10
+PickaxeCarry.STRAFE_STOP = 0.015
+PickaxeCarry.STRAFE_STOP_BLEND = 0.11
+PickaxeCarry.LAND_MOVE_CUT = 0.35
+PickaxeCarry.AIR_STRAFE_LEAN = 0.02
+PickaxeCarry.BACK_SETTLE = 0.016
+PickaxeCarry.BACK_SETTLE_BLEND = 0.10
+PickaxeCarry.IDLE_DRIFT_MOVE_CUT = 0.7
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -139,6 +156,11 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryAccel", nil)
 			character:SetAttribute("HG_PickCarryDrop", nil)
 			character:SetAttribute("HG_PickCarryShift", nil)
+			character:SetAttribute("HG_PickCarrySettle", nil)
+			character:SetAttribute("HG_PickCarryWalkPush", nil)
+			character:SetAttribute("HG_PickCarryTurnExit", nil)
+			character:SetAttribute("HG_PickCarryStrafeSettle", nil)
+			character:SetAttribute("HG_PickCarryBackSettle", nil)
 			character:SetAttribute("HG_PickCarryTurnLead", nil)
 			character:SetAttribute("HG_PickCarryFlip", nil)
 			character:SetAttribute("HG_PickCarryLandBoost", nil)
@@ -293,6 +315,19 @@ function PickaxeCarry.returnBlendFor(stage): number
 	return math.clamp(value, 0.85, 1.25)
 end
 
+function PickaxeCarry.dropBlendFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.DROP_BLEND_STAGE[n]
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 1.0
+	end
+	return math.clamp(value, 0.7, 1.3)
+end
+
 function PickaxeCarry.swingDropFor(stage): number
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
@@ -319,6 +354,19 @@ function PickaxeCarry.swingLeanFor(stage): number
 	return math.clamp(value, -0.03, 0.03)
 end
 
+function PickaxeCarry.leanBlendFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.LEAN_BLEND_STAGE[n]
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 1.0
+	end
+	return math.clamp(value, 0.75, 1.3)
+end
+
 function PickaxeCarry.swingLiftFor(stage): number
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
@@ -329,6 +377,19 @@ function PickaxeCarry.swingLiftFor(stage): number
 		value = 0
 	end
 	return math.clamp(value, -0.02, 0.02)
+end
+
+function PickaxeCarry.swingLiftBlendFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.SWING_LIFT_STAGE[n]
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 1.0
+	end
+	return math.clamp(value, 0.75, 1.3)
 end
 
 function PickaxeCarry.easeWeight(weight): number
@@ -379,6 +440,11 @@ local function motionNow(st, step)
 			teleportDist = 60
 		end
 		local jumpDist = math.sqrt(dx * dx + dy * dy + dz * dz)
+		if isFiniteNumber(jumpDist) and jumpDist > teleportDist then
+			st.lastTorsoLook = nil
+			st.turnLead = 0
+			st.runSettle = 0
+		end
 		if isFiniteNumber(jumpDist) and jumpDist <= teleportDist then
 		local planar = math.sqrt(dx * dx + dz * dz) / stepClamped
 		if isFiniteNumber(planar) then
@@ -532,6 +598,7 @@ local function motionNow(st, step)
 	end
 	st.pace = smoothValue(st.pace, walkTarget, stepClamped, blend)
 	st.run = smoothValue(st.run, runTarget, stepClamped, runBlend)
+	local priorRunTarget = st.lastRunTarget
 	local shiftRaw = math.clamp(math.abs(walkTarget - (st.lastWalkTarget or walkTarget)) + math.abs(runTarget - (st.lastRunTarget or runTarget)), 0, 1)
 	st.lastWalkTarget = walkTarget
 	st.lastRunTarget = runTarget
@@ -540,6 +607,27 @@ local function motionNow(st, step)
 		shiftBlend = 0.09
 	end
 	st.shift = math.max(shiftRaw, smoothValue(st.shift, 0, stepClamped, shiftBlend))
+	local settleBlend = tonumber(PickaxeCarry.SETTLE_BLEND) or 0.14
+	if not isFiniteNumber(settleBlend) or settleBlend <= 0 then
+		settleBlend = 0.14
+	end
+	local runDrop = isFiniteNumber(priorRunTarget) and runTarget < priorRunTarget - 0.05 and walkTarget > 0.2
+	if runDrop then
+		st.runSettle = 1
+	else
+		st.runSettle = smoothValue(st.runSettle, 0, stepClamped, settleBlend)
+	end
+	local walkPushBlend = tonumber(PickaxeCarry.WALK_PUSH_BLEND) or 0.10
+	if not isFiniteNumber(walkPushBlend) or walkPushBlend <= 0 then
+		walkPushBlend = 0.10
+	end
+	local walkOn = walkTarget >= 0.15
+	if walkOn and st.lastWalkOn ~= true then
+		st.walkPush = 1
+	else
+		st.walkPush = smoothValue(st.walkPush, 0, stepClamped, walkPushBlend)
+	end
+	st.lastWalkOn = walkOn
 	st.air = smoothValue(st.air, airTarget, stepClamped, airBlend)
 	local strafeAt = tonumber(PickaxeCarry.STRAFE_SPEED) or 3
 	if not isFiniteNumber(strafeAt) or strafeAt <= 0 then
@@ -573,6 +661,17 @@ local function motionNow(st, step)
 	if strafeSign ~= 0 then
 		st.lastStrafeSign = strafeSign
 	end
+	local strafeSettleBlend = tonumber(PickaxeCarry.STRAFE_STOP_BLEND) or 0.11
+	if not isFiniteNumber(strafeSettleBlend) or strafeSettleBlend <= 0 then
+		strafeSettleBlend = 0.11
+	end
+	local strafeNow = if isFiniteNumber(st.strafe) then math.abs(st.strafe) else 0
+	if isFiniteNumber(st.lastStrafeMag) and st.lastStrafeMag > 0.2 and strafeNow < 0.1 then
+		st.strafeSettle = 1
+	else
+		st.strafeSettle = smoothValue(st.strafeSettle, 0, stepClamped, strafeSettleBlend)
+	end
+	st.lastStrafeMag = strafeNow
 	local backAt = tonumber(PickaxeCarry.BACK_SPEED) or 3
 	if not isFiniteNumber(backAt) or backAt <= 0 then
 		backAt = 3
@@ -592,6 +691,15 @@ local function motionNow(st, step)
 		st.backStart = 1
 	else
 		st.backStart = smoothValue(st.backStart, 0, stepClamped, backStartBlend)
+	end
+	local backSettleBlend = tonumber(PickaxeCarry.BACK_SETTLE_BLEND) or 0.10
+	if not isFiniteNumber(backSettleBlend) or backSettleBlend <= 0 then
+		backSettleBlend = 0.10
+	end
+	if isFiniteNumber(st.lastBack) and st.lastBack > 0.15 and backNow < 0.05 then
+		st.backSettle = 1
+	else
+		st.backSettle = smoothValue(st.backSettle, 0, stepClamped, backSettleBlend)
 	end
 	st.lastBack = backNow
 	local turnAt = tonumber(PickaxeCarry.TURN_SPEED) or 120
@@ -618,6 +726,16 @@ local function motionNow(st, step)
 	end
 	local turnLeadTarget = math.clamp((math.abs(yawRate) - turnAt) / 120, 0, 1) * math.min(1, speed / 8)
 	st.turnLead = smoothValue(st.turnLead, turnLeadTarget, stepClamped, turnLeadBlend)
+	local turnExitBlend = tonumber(PickaxeCarry.TURN_EXIT_BLEND) or 0.10
+	if not isFiniteNumber(turnExitBlend) or turnExitBlend <= 0 then
+		turnExitBlend = 0.10
+	end
+	if isFiniteNumber(st.turn) and math.abs(st.turn) > 0.25 and math.abs(turnTarget) < 0.1 then
+		st.turnExit = 1
+	else
+		st.turnExit = smoothValue(st.turnExit, 0, stepClamped, turnExitBlend)
+	end
+	st.lastTurnSign = if math.abs(turnTarget) > 0.05 then (if turnTarget > 0 then 1 else -1) else (if isFiniteNumber(st.lastTurnSign) then st.lastTurnSign else 0)
 	local pivotAt = tonumber(PickaxeCarry.PIVOT_AT) or 45
 	if not isFiniteNumber(pivotAt) or pivotAt <= 0 then
 		pivotAt = 45
@@ -713,6 +831,12 @@ local function feelPose(st, clock, weight)
 	back = back * carryWeight
 	headLift = headLift * carryWeight
 	headBack = headBack * carryWeight
+	local walkPush = if isFiniteNumber(st.walkPush) then math.clamp(st.walkPush, 0, 1) else 0
+	local walkPushLift = tonumber(PickaxeCarry.WALK_PUSH) or 0.020
+	if not isFiniteNumber(walkPushLift) then
+		walkPushLift = 0.020
+	end
+	lift = lift - walkPush * walkPushLift * carryWeight
 	local fall = if isFiniteNumber(st.fallSpeed) then math.clamp(st.fallSpeed / 22, 0, 1) else 0
 	local airFall = tonumber(PickaxeCarry.AIR_FALL) or 0.025
 	if not isFiniteNumber(airFall) then
@@ -725,6 +849,12 @@ local function feelPose(st, clock, weight)
 		backStartLift = 0.02
 	end
 	lift = lift - backStart * backStartLift * carryWeight
+	local backSettle = if isFiniteNumber(st.backSettle) then math.clamp(st.backSettle, 0, 1) else 0
+	local backSettlePush = tonumber(PickaxeCarry.BACK_SETTLE) or 0.016
+	if not isFiniteNumber(backSettlePush) then
+		backSettlePush = 0.016
+	end
+	back = back + backSettle * backSettlePush * carryWeight
 	local turnLead = if isFiniteNumber(st.turnLead) then math.clamp(st.turnLead, 0, 1) else 0
 	local turnLeadLift = tonumber(PickaxeCarry.TURN_LEAD) or 0.03
 	if not isFiniteNumber(turnLeadLift) then
@@ -775,8 +905,13 @@ local function feelPose(st, clock, weight)
 		idleBendAmp = 0.012
 	end
 	local idleBend = math.cos(t * idleDriftRate) * idleBendAmp
-	side = side + idleDrift * carryWeight
-	bend = bend + idleBend * carryWeight
+	local idleDriftMoveCut = tonumber(PickaxeCarry.IDLE_DRIFT_MOVE_CUT) or 0.7
+	if not isFiniteNumber(idleDriftMoveCut) or idleDriftMoveCut < 0 then
+		idleDriftMoveCut = 0.7
+	end
+	local driftCut = math.clamp(1 - (pace + run) * idleDriftMoveCut, 0.2, 1)
+	side = side + idleDrift * carryWeight * driftCut
+	bend = bend + idleBend * carryWeight * driftCut
 	side = side + strafeWave * strafeSway * carryWeight
 	lift = lift + math.abs(strafeWave) * strafeBob * carryWeight
 	local airCut = tonumber(PickaxeCarry.AIR_STRAFE_CUT) or 0.35
@@ -786,6 +921,11 @@ local function feelPose(st, clock, weight)
 	side = side * (1 - air * airCut)
 	bend = bend * (1 - air * airCut)
 	lift = lift - math.abs(strafeWave) * strafeBob * carryWeight * air * airCut
+	local airStrafeLean = tonumber(PickaxeCarry.AIR_STRAFE_LEAN) or 0.02
+	if not isFiniteNumber(airStrafeLean) then
+		airStrafeLean = 0.02
+	end
+	side = side + strafe * air * airStrafeLean * carryWeight
 	local backpedal = if isFiniteNumber(st.back) then math.clamp(st.back, 0, 1) else 0
 	local backPull = tonumber(PickaxeCarry.BACK_PULL) or 0.08
 	if not isFiniteNumber(backPull) then
@@ -805,6 +945,18 @@ local function feelPose(st, clock, weight)
 	local lag = -turn * turnHead * carryWeight
 	side = side + bank
 	bend = bend + lag
+	local turnExit = if isFiniteNumber(st.turnExit) then math.clamp(st.turnExit, 0, 1) else 0
+	local turnExitSway = tonumber(PickaxeCarry.TURN_EXIT) or 0.018
+	if not isFiniteNumber(turnExitSway) then
+		turnExitSway = 0.018
+	end
+	side = side - turnExit * (if isFiniteNumber(st.lastTurnSign) then st.lastTurnSign else 0) * turnExitSway * carryWeight
+	local strafeSettle = if isFiniteNumber(st.strafeSettle) then math.clamp(st.strafeSettle, 0, 1) else 0
+	local strafeSettleSway = tonumber(PickaxeCarry.STRAFE_STOP) or 0.015
+	if not isFiniteNumber(strafeSettleSway) then
+		strafeSettleSway = 0.015
+	end
+	side = side + strafeSettle * (if isFiniteNumber(st.lastStrafeSign) then st.lastStrafeSign else 0) * strafeSettleSway * carryWeight
 	local strafeFlip = if isFiniteNumber(st.strafeFlip) then math.clamp(st.strafeFlip, 0, 1) else 0
 	local strafeFlipSway = tonumber(PickaxeCarry.STRAFE_FLIP) or 0.022
 	if not isFiniteNumber(strafeFlipSway) then
@@ -825,7 +977,12 @@ local function feelPose(st, clock, weight)
 		landDip = 0.06
 	end
 	local landBoost = if isFiniteNumber(st.landBoost) then math.clamp(st.landBoost, 1, 1.35) else 1
-	local landDrop = land * landDip * carryWeight * landBoost
+	local landMoveCut = tonumber(PickaxeCarry.LAND_MOVE_CUT) or 0.35
+	if not isFiniteNumber(landMoveCut) or landMoveCut < 0 then
+		landMoveCut = 0.35
+	end
+	local landMove = math.clamp(1 - (pace + run) * landMoveCut, 0.4, 1)
+	local landDrop = land * landDip * carryWeight * landBoost * landMove
 	dip = dip + landDrop
 	local accelOut = accel
 	local landRebound = tonumber(PickaxeCarry.LAND_REBOUND) or 0.022
@@ -840,11 +997,17 @@ local function feelPose(st, clock, weight)
 		shiftDip = 0.018
 	end
 	dip = dip + shift * shiftDip * carryWeight
+	local runSettle = if isFiniteNumber(st.runSettle) then math.clamp(st.runSettle, 0, 1) else 0
+	local settleDip = tonumber(PickaxeCarry.SETTLE_DIP) or 0.016
+	if not isFiniteNumber(settleDip) then
+		settleDip = 0.016
+	end
+	dip = dip + runSettle * settleDip * carryWeight
 	local swingDrop = if isFiniteNumber(st.drop) then math.clamp(st.drop, 0, 0.05) else 0
 	lift = lift - swingDrop * carryWeight
 	local swingLift = if isFiniteNumber(st.swingLift) then math.clamp(st.swingLift, -0.02, 0.02) else 0
 	lift = lift + swingLift * carryWeight
-	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart, lean = swingLean, swingLift = swingLift }
+	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart, lean = swingLean, swingLift = swingLift, settle = runSettle, walkPush = walkPush, turnExit = turnExit, strafeSettle = strafeSettle, backSettle = backSettle }
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
@@ -965,24 +1128,30 @@ function PickaxeCarry.step(dt)
 	local rhythmReturn = PickaxeCarry.returnRhythmFor(rawStage)
 	local urgency = PickaxeCarry.releaseUrgencyFor(rawStage)
 	local stageReturn = PickaxeCarry.returnBlendFor(rawStage)
+	local stageDrop = PickaxeCarry.dropBlendFor(rawStage)
 	local rhythmScale = if target == 0 then rhythm else 1.0
 	local dropTarget = if target == 0 then PickaxeCarry.swingDropFor(rawStage) else 0
 	local dropBlend = tonumber(PickaxeCarry.DROP_BLEND) or 0.10
 	if not isFiniteNumber(dropBlend) or dropBlend <= 0 then
 		dropBlend = 0.10
 	end
+	dropBlend = dropBlend * stageDrop
 	st.drop = smoothValue(st.drop, dropTarget, step, dropBlend)
 	local leanTarget = if target == 0 then PickaxeCarry.swingLeanFor(rawStage) else 0
+	local stageLean = PickaxeCarry.leanBlendFor(rawStage)
 	local leanBlend = tonumber(PickaxeCarry.LEAN_BLEND) or 0.09
 	if not isFiniteNumber(leanBlend) or leanBlend <= 0 then
 		leanBlend = 0.09
 	end
+	leanBlend = leanBlend * stageLean
 	st.swingLean = smoothValue(st.swingLean, leanTarget, stepClamped, leanBlend)
 	local liftTarget = if target == 0 then PickaxeCarry.swingLiftFor(rawStage) else 0
+	local stageLift = PickaxeCarry.swingLiftBlendFor(rawStage)
 	local liftBlend = tonumber(PickaxeCarry.SWING_LIFT_BLEND) or 0.08
 	if not isFiniteNumber(liftBlend) or liftBlend <= 0 then
 		liftBlend = 0.08
 	end
+	liftBlend = liftBlend * stageLift
 	st.swingLift = smoothValue(st.swingLift, liftTarget, stepClamped, liftBlend)
 	local doneFlag = character:GetAttribute("HG_SwingDone") == true
 	if target == 1 and doneFlag then
@@ -991,6 +1160,14 @@ function PickaxeCarry.step(dt)
 		end
 		st.returnHold += step
 		local hold = PickaxeCarry.returnHoldFor(rawStage)
+		local holdCut = tonumber(PickaxeCarry.RETURN_HOLD_MOVE_CUT) or 0.35
+		if not isFiniteNumber(holdCut) or holdCut < 0 then
+			holdCut = 0.35
+		end
+		local holdPace = if isFiniteNumber(st.pace) then st.pace else 0
+		local holdRun = if isFiniteNumber(st.run) then st.run else 0
+		local holdMove = math.clamp(1 - (holdPace + holdRun) * holdCut, 0.3, 1)
+		hold = hold * holdMove
 		if st.returnHold < hold then
 			target = 0
 		end
@@ -1061,6 +1238,11 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryAccel", math.floor((feel and feel.accel or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryDrop", math.floor((feel and feel.drop or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryShift", math.floor((feel and feel.shift or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarrySettle", math.floor((feel and feel.settle or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarryWalkPush", math.floor((feel and feel.walkPush or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarryTurnExit", math.floor((feel and feel.turnExit or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarryStrafeSettle", math.floor((feel and feel.strafeSettle or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarryBackSettle", math.floor((feel and feel.backSettle or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryTurnLead", math.floor((feel and feel.turnLead or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryFlip", math.floor((feel and feel.flip or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryLandBoost", math.floor((feel and feel.landBoost or 1) * 100) / 100)
@@ -1173,6 +1355,14 @@ function PickaxeCarry.attach(tool, character)
 		lastSpeed = nil,
 		drop = 0,
 		shift = 0,
+		runSettle = 0,
+		walkPush = 0,
+		lastWalkOn = false,
+		turnExit = 0,
+		lastTurnSign = 0,
+		strafeSettle = 0,
+		lastStrafeMag = 0,
+		backSettle = 0,
 		turnLead = 0,
 		strafeFlip = 0,
 		lastStrafeSign = nil,
@@ -1250,7 +1440,7 @@ if not ok then
 end
 
 print("[Pick] carry ready: pickaxe slung over the right shoulder unless swinging")
-print("[Pick] carry feel pass 5 ready: motion shift, turn lead, strafe flip, fall landing, back start, pivot recover, air float, idle cut, stage lean, stage lift")
+print("[Pick] carry feel pass 6 ready: run settle, walk push, turn exit, strafe stop, fall land cut, air strafe lean, back settle, drift cut, stage drop/lean/lift blends, return hold cut")
 
 return PickaxeCarry
 
