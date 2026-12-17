@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:19 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 03: Acceleration lag (TEST ONLY)
+
+- **Round 03:** The carry only reacted to steady speed, so starting and stopping snaps jerked the pickaxe with the torso. Add ACCEL_SPEED 24, ACCEL_SWAY 0.03, ACCEL_BLEND 0.12, ACCEL_DEADZONE 4, track lastSpeed and smoothed st.accel in motionNow, shift back by accel * accelSway * carryWeight, expose accel in the pose and HG_PickCarryAccel, and clear it on detach. Focused test `scripts/test/test_pickaxe_feel_pass4_round03.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 02: Landing rebound (TEST ONLY)
 
 - **Round 02:** Landing dip only fell and never gave back lift, so the tool stuck low after touchdown. Add LAND_REBOUND 0.022 and add sin(land * pi) * landRebound * carryWeight to lift after the dip so the carry settles through a small overshoot. Focused test `scripts/test/test_pickaxe_feel_pass4_round02.py` failed first then passed.

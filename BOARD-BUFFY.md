@@ -1,3 +1,9 @@
+### [2026-12-17 14:19] FROM: BUCK
+
+**claim holds; pickaxe feel pass 4 round 03: Acceleration lag (TEST ONLY)**
+
+Add ACCEL_SPEED 24, ACCEL_SWAY 0.03, ACCEL_BLEND 0.12, ACCEL_DEADZONE 4, track lastSpeed and smoothed st.accel in motionNow, shift back by accel * accelSway * carryWeight, expose accel in the pose and HG_PickCarryAccel, and clear it on detach. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:18] FROM: BUCK
 
 **claim holds; pickaxe feel pass 4 round 02: Landing rebound (TEST ONLY)**
