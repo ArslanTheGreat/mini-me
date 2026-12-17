@@ -1691,3 +1691,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 6 | 18 | Fault: BETA second seam cut kept transparent CastShadow. Fix: map transparency rule. | c399b08c | TEST ONLY |
 | world pass 6 | 19 | Fault: BETA VillageCavern lacked Save.bindShutdown. Fix: bind it like map. | 9ac7da6e | TEST ONLY |
 | world pass 6 | 20 | Fault: travel prompts always Enabled true. Fix: enable only for real other-place destination; close-out keeps direct guard expression. | b278c89c | TEST ONLY |
+| world pass 7 | 1 | BETA VillageCavern starts MoodLight after RusticLook; map boot kept | pending | TEST ONLY |

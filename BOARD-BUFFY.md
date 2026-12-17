@@ -1,3 +1,9 @@
+### [2026-12-17 17:12] FROM: BUCK
+
+**claim holds; world pass 7 round 1: BETA VillageCavern starts MoodLight after RusticLook (TEST ONLY)**
+
+Added the MoodLight require and start after the look pass in BETA VillageCavern, matching the map boot. Focused test fails first then passes; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 16:47] FROM: BUCK
 
 **claim holds; world pass 6 close-out: 20 of 20 rounds fixed, mirror 4515 (TEST ONLY)**

@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "World audit pass 7: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
+      "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites."
+    },
+    {
       "title": "World audit pass 6: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
       "detail": "Master's 2026-12-17 world pass 6 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. R2: Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. R3: Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. R4: Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. R5: BETA VillageCavern starts Landing for current and joining players. R6: BETA VillageCavern cut pieces and spawn fields use map strict types. R7: BETA seam Cut faces use matte Slate and FaceTint. R8: BETA quest post uses spawnX. R9: BETA Guidance pick step shows the full price. R10: BETA Guidance quest prompts activate at distance 9. R11: BETA Guidance board pad requires board and givers gate on allHere. R12: BETA Guidance seam break and creature daily changes stash. R13: BETA Guidance.start is idempotent like map. R14: BETA FallSave forgets ground after deep gate teleports. R15: BETA FallSave stuck rescue uses checked safe ground and clears counter. R16: BETA ServerGuard far-spawn check uses actual good spawn. R17: BETA Guidance.canAccept uses nil-safe state lookup. R18: BETA VillageCavern seam cuts skip shadows on transparent parts. R19: BETA VillageCavern binds Save shutdown like map. R20: Travel door prompts enable only for a valid other-place destination. Close-out: R6 strict spawn types, R10 Guidance prompt distance 9 plus ServerGuard deep-cave limit, R20 direct travel prompt guard; 4547 tests mirrored after maintain; map Guidance prompt guards and prune loop pass."
     },
@@ -1107,7 +1111,7 @@
   ],
   "checks": [
     "Card pass 10 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass10_roundN tests failed first then passed; focused card suite OK (skipped=31); full discovery count 4576; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4577 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4587 Python tests mirrored.",
     "Card look pass 2 repo checks (TEST ONLY, 0 Studio Play frames): test_card_look_pass2.py 12 OK; test_card*.py 315 OK (skipped=34); test_ui_contract.py 2 OK; BETA/map CardArt, GirlCardsClient and GirlCompanions byte-identical; proof_ledger.py --check and queue_check clean; maintain mirror synced to the full-suite count.",
     "Pickaxe feel pass 8 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 723 tests OK (skipped=223); full suite Ran 4467 tests, FAILED (failures=1, errors=3, skipped=1855) with all 4 outside-lane world/map failures untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 08/20; focused test scripts/test/test_pickaxe_feel_pass7_round08.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
@@ -1339,7 +1343,8 @@
     "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round20.py\" passed",
     "NPC pass 6 v794 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_npc_pass6_roundN tests failed first then passed; pass 1-6 NPC regression 120 OK; proof_ledger.py --check clean; People/TownFolk/NpcTalk/TalkBox BETA-map copies byte-identical; maintain mirror clean; full-suite verdict in docs/NPC-AUDIT-PASS6.md; 0 NPC failures, out-of-lane movement pass 24 failures left untouched; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "python3 scripts/maintain.py --check --tests 4515 and proof_ledger.py --check passed for world pass 6 close-out.",
-    "python3 scripts/maintain.py --check passed at 4547 tests after world pass 6 close-out merge; proof_ledger.py --check passed."
+    "python3 scripts/maintain.py --check passed at 4547 tests after world pass 6 close-out merge; proof_ledger.py --check passed.",
+    "Focused test_world_pass7_round1 passed; R1-R10 tests fail-first checked."
   ],
   "not_proven": [
     "Card look pass 2 Studio Play picture is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every change is TEST ONLY, no save and no publish, and by Master's rule a pass with no picture is not closed on the Play side.",
@@ -3306,10 +3311,11 @@
     "0 Studio Play frames; runtime shutdown flush not viewed in Studio.",
     "0 Studio Play frames; runtime travel prompt not viewed in Studio.",
     "NPC pass 6 area outfits/faces/skin/accent and invalid colour/id fallbacks, role breathing, area sway, paused walker stillness, root C0 roll, speed-scaled shoulder roll, case-insensitive doorway clearance, 12.5-stud fallback spacing, dt stuck nudge, clipped line punctuation, title-cased fallback names, TalkBox hide/scan cleanup and Guidance prompt prune/dedupe are source/headless-tested only; check on TahaLaptop in real Studio Play with frames and zero Output errors.",
-    "Studio Play checklist remains owed on TahaLaptop; 0 Studio Play frames in pass 6."
+    "Studio Play checklist remains owed on TahaLaptop; 0 Studio Play frames in pass 6.",
+    "Studio Play on TahaLaptop still owed for the BETA spawn/seam look; no Play frames in this pass."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "1b1274b5daff2b697a8f0755105944dccc0df9d5e6a4cba4dd38129fe50aef00",
+  "content_hash": "46e151413cfc4633729eee474b00d90943bcade62477401af92b933e5d9dbc46",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
@@ -3544,6 +3550,7 @@
     "NPC pass 6 v794 closed on the repo side: 20 fresh rounds from current v794 main, tests failed first then passed (20 tests in scripts/test/test_npc_pass6_round01..20.py), source fixes in BETA and synced map copies; proof docs/NPC-AUDIT-PASS6.md including Studio Play checklist and 20 hashed TEST ONLY ledger rows; all TEST ONLY, 0 Studio Play frames; no save, no publish, SAVE-LOCK.md read only, Boofy read-only files and other lanes untouched; Studio Play checklist owed on TahaLaptop.",
     "World pass 6 R6: BETA VillageCavern strict cut-piece and spawn types match map.",
     "World pass 6 close-out: 20 of 20 rounds fixed, mirror 4515 (TEST ONLY).",
-    "World pass 6 close-out: 20 of 20 rounds fixed, mirror 4547 (TEST ONLY); map Guidance prompt guards/prune landed."
+    "World pass 6 close-out: 20 of 20 rounds fixed, mirror 4547 (TEST ONLY); map Guidance prompt guards/prune landed.",
+    "BETA VillageCavern boot now runs MoodLight after RusticLook to tone bright whites and cap map lights (TEST ONLY)."
   ]
 }
