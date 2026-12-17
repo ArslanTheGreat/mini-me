@@ -131,6 +131,11 @@ local function reward(player, model, quiet)
 	if quiet then
 		return
 	end
+	-- Pass 11 round 15: a rush seam pays through SeamRush.paid (triple Shards and a heavy
+	-- core); the normal core reward here would add a second core to the bag.
+	if model:GetAttribute('Rush') then
+		return
+	end
 	local kind = model:GetAttribute('Kind') or 'tier1'
 	local core = Mining.makeCore(kind, coin(), coin())
 	-- Pass 88: the miner owns the list, so the payout and the bench always agree.

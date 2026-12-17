@@ -405,7 +405,14 @@ local function clusterGround(fn, pos, face, s, ...)
 	return clusterOn(fn, pos, face, s, true, ...)
 end
 
+local started = false
+
 function Clutter.start()
+	if started then
+		return
+	end
+	started = true
+	added = 0
 	local old = workspace:FindFirstChild("HG_Clutter")
 	if old then
 		old:Destroy()

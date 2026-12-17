@@ -232,6 +232,7 @@ end
 local function remember(s, player)
 	pending[s.key] = {
 		key = s.key,
+		player = player,
 		userId = player and player.UserId or nil,
 		expected = s.expected,
 		snapshot = copy(s.profile),
@@ -313,12 +314,17 @@ end
 
 -- Pass 9 round 1: a conflict stops the matching session from writing and tells the player, even
 -- when the conflict is found by the retry worker or the shutdown flush.
-local function markConflict(key)
+local function markConflict(key, who)
 	for player, session in pairs(sessions) do
 		if session.key == key then
 			session.writable = false
 			player:SetAttribute("HG_SaveState", "conflict")
 		end
+	end
+	-- Pass 11 round 2: after Save.leave removed the session, the pending snapshot still carries
+	-- its player, so the conflict state reaches the client instead of being lost.
+	if who then
+		who:SetAttribute("HG_SaveState", "conflict")
 	end
 end
 
@@ -336,7 +342,7 @@ task.spawn(function()
 					print(string.format("[Save] retry wrote %s after %d attempt(s)", key, entry.attempts + 1))
 				elseif why == "newer profile" then
 					pending[key] = nil
-					markConflict(key)
+					markConflict(key, entry.player)
 					publish("conflict")
 					warn(string.format("[Save] dropped a retry for %s: the store holds a newer profile", key))
 				else
@@ -375,7 +381,7 @@ function Save.flush()
 				print(string.format("[Save] shutdown retry wrote %s after %d attempt(s)", key, entry.attempts + 1))
 			elseif why == "newer profile" then
 				pending[key] = nil
-				markConflict(key)
+				markConflict(key, entry.player)
 				publish("conflict")
 				warn(string.format("[Save] dropped a shutdown retry for %s: the store holds a newer profile", key))
 			else

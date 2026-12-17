@@ -49,7 +49,7 @@ class MapPass7Round11(unittest.TestCase):
         collect = self.raw[self.raw.index("function Claim.collect"):self.raw.index("-- Test hook: register")]
         self.assertIn("local amount = math.max(1, math.floor(pending))", collect)
         self.assertLess(collect.index("local amount = math.max(1, math.floor(pending))"), collect.index("DeepWell.addDust"))
-        pending = self.raw[self.raw.index("local function setPendingText"):self.raw.index("function Claim.collect")]
+        pending = self.raw[self.raw.index("setPendingText = function(plot)"):self.raw.index("function Claim.collect")]
         self.assertIn("plot.pending >= 0.5", pending)
         self.assertIn("local shown = math.max(1, math.floor(plot.pending))", pending)
 

@@ -231,7 +231,14 @@ function Finish.climb()
 	return
 end
 
+local started = false
+
 function Finish.start()
+	if started then
+		return
+	end
+	started = true
+	added = 0
 	local old = workspace:FindFirstChild("HG_RusticFinish")
 	if old then
 		old:Destroy()

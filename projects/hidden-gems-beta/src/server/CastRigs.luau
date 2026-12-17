@@ -82,8 +82,15 @@ local function buildTool(kind, handCF)
 	return tool
 end
 
+local started = false
+
 function CastRigs.start()
 	-- Pass 11 round 19: count this build, not the sum of every earlier start.
+	-- Pass 11 carry round 19: a second start returns before rebuilding the tools and joints.
+	if started then
+		return
+	end
+	started = true
 	made = 0
 	local old = workspace:FindFirstChild("HG_CastRigs")
 	if old then

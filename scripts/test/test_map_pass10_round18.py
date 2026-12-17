@@ -15,7 +15,7 @@ class MapPass10Round18(unittest.TestCase):
         self.guide = self.raw[self.raw.index("local function guideOpen(): boolean"):self.raw.index("local function drawLine()")]
 
     def test_disabled_guide_screen_gui_is_not_open(self) -> None:
-        self.assertIn("if guide.Enabled ~= true then return false end", self.guide)
+        self.assertIn('if not guide:IsA("ScreenGui") or guide.Enabled ~= true then return false end', self.guide)
         self.assertLess(self.guide.index("guide.Enabled ~= true"), self.guide.index('guide:GetAttribute("FieldGuide") == true'))
         self.assertIn('playerGui:FindFirstChild("GuideHud")', self.guide)
         self.assertIn('guide:FindFirstChild("FieldGuide")', self.guide)

@@ -42,12 +42,16 @@ function CuttingHouse.gradeNameFor(core, gradeBonus)
 		local at = math.clamp(math.floor(tonumber(core and core.grade) or 1), 1, #letters)
 		name = letters[at] or "I"
 	end
-	local at = 1
+	local at = nil
 	for index, value in ipairs(letters) do
 		if value == tostring(name) then
 			at = index
 			break
 		end
+	end
+	-- Pass 11 round 12: an unknown or invalid name falls back to the numeric grade, never to I.
+	if not at then
+		at = math.clamp(math.floor(tonumber(core and core.grade) or 1), 1, #letters)
 	end
 	local step = math.max(0, math.floor(tonumber(gradeBonus) or 0))
 	return letters[math.min(at + step, #letters)] or tostring(name)

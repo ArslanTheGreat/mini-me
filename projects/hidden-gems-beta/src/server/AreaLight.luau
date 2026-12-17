@@ -80,8 +80,15 @@ local function mist(pos, size, transparency)
 	return m
 end
 
+local started = false
+
 function Light.start()
 	-- Pass 11 round 3: count the rig this start builds, not the sum of every earlier start.
+	-- Pass 11 carry round 8: a second start returns before rebuilding the folder.
+	if started then
+		return
+	end
+	started = true
 	lights = 0
 	local old = workspace:FindFirstChild("HG_AreaLight")
 	if old then

@@ -32,6 +32,7 @@ local plots = {}
 local byPlayer = {}
 local lastSeen = {}
 local savedOwner = {}
+local setPendingText
 
 local function corner()
 	return Enum.Material.SmoothPlastic
@@ -489,7 +490,7 @@ function Claim.claim(player: Player, plot)
 	savedOwner[plot.index] = { owner = player.UserId, name = player.DisplayName }
 	-- Pass 9 round 14: a new owner starts with no pending crew Shards or old pending sign line.
 	plot.pending = 0
-	setLine(plot.sign, 4, "", nil)
+	setPendingText(plot)
 	plot.claimPrompt.Enabled = false
 	setLine(plot.sign, 1, plot.ownerName .. " - PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
 	local rate = refreshShelf(plot)
@@ -585,7 +586,7 @@ function Claim.payNow(index: number?)
 end
 
 -- ---------------------------------------------------------------- offline crew
-local function setPendingText(plot)
+setPendingText = function(plot)
 	if not plot.owner then
 		return
 	end

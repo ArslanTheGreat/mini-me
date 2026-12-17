@@ -915,7 +915,13 @@ function Look.clutter()
 end
 
 -- ------------------------------------------------------------------ run
+local started = false
+
 function Look.start()
+	if started then
+		return
+	end
+	started = true
 	pcall(Look.LocalAtmosphere)
 	if workspace:GetAttribute("HG_LookOff") then
 		print("[Look] HG_LookOff is set: before-frame mode, nothing painted or built; the air is still made")

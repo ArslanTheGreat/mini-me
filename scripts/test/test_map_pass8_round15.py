@@ -29,7 +29,7 @@ print("PASS8 R15 CHIP OK")
 class MapPass8Round15(unittest.TestCase):
     def setUp(self) -> None:
         self.raw = CLAIM.read_text(encoding="utf-8")
-        self.pending = self.raw[self.raw.index("local function setPendingText"):self.raw.index("function Claim.collect")]
+        self.pending = self.raw[self.raw.index("setPendingText = function(plot)"):self.raw.index("function Claim.collect")]
 
     def test_else_branch_resets_claim_pending_to_zero(self) -> None:
         else_branch = self.pending[self.pending.index("\telse"):]

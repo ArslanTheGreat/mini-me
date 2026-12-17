@@ -384,12 +384,18 @@ function BibleSweep.rims()
 end
 
 -- ---------------------------------------------------------------- run
+local started = false
+
 function BibleSweep.start()
 	-- Hollow Lanterns keeps its own cave stone, glass and lantern palette in the saved place.
 	if workspace:FindFirstChild("HollowRings") then
 		print("[BibleSweep] Hollow Lanterns map found: palette sweep skipped")
 		return
 	end
+	if started then
+		return
+	end
+	started = true
 
 	local before = BibleSweep.audit(false)
 	print(string.format("[Bible] before: parts=%d badMaterial=%d [%s] badColour=%d [%s]",

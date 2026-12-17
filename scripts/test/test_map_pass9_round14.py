@@ -21,9 +21,9 @@ class MapPass9Round14(unittest.TestCase):
         self.assertIn('player:SetAttribute("Claim_Pending", 0)', self.claim)
 
     def test_claim_clears_the_old_pending_sign_line(self) -> None:
-        self.assertIn('setLine(plot.sign, 4, "", nil)', self.claim)
-        self.assertLess(self.claim.index("plot.pending = 0"), self.claim.index('setLine(plot.sign, 4, "", nil)'))
-        self.assertLess(self.claim.index('setLine(plot.sign, 4, "", nil)'), self.claim.index("local rate = refreshShelf(plot)"))
+        self.assertIn("setPendingText(plot)", self.claim)
+        self.assertLess(self.claim.index("plot.pending = 0"), self.claim.index("setPendingText(plot)"))
+        self.assertLess(self.claim.index("setPendingText(plot)"), self.claim.index("local rate = refreshShelf(plot)"))
         self.assertIn('setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", rate)', self.claim)
 
     def test_stale_pending_simulation_is_cleared_for_the_new_owner(self) -> None:

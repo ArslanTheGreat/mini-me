@@ -85,6 +85,7 @@ function FallSave.forget(player)
 	cool[player] = nil
 	saves[player] = 0
 	stuck[player] = nil
+	prevPos[player] = nil
 end
 
 local rigPoint = Vector3.new(6000, 400, 6000)
@@ -116,9 +117,10 @@ local function rescue(player, root, rec, character)
 		local safe = nearestSafeGround(root.Position, character)
 		if safe then
 			rec = { cf = safe, spot = "named ground (checked)" }
-			st.n = 0
 			print(string.format("[FallSave] stuck at %s, moving %s to safe ground %.0f,%.0f,%.0f", tostring(rec.spot), player.Name, safe.Position.X, safe.Position.Y, safe.Position.Z))
 		end
+		-- Pass 11 round 9: clear the stuck count even when no safe named ground exists.
+		st.n = 0
 	end
 	player:SetAttribute("HG_SaveAt", os.clock())
 	-- the client fades out, we move, the client fades back in: one second in all
@@ -218,6 +220,7 @@ function FallSave.start()
 			last[player] = nil
 			cool[player] = nil
 			stuck[player] = nil
+			prevPos[player] = nil
 		end)
 	end
 	for _, player in ipairs(Players:GetPlayers()) do

@@ -90,6 +90,10 @@ local function dropBoard(player)
 		return
 	end
 	riding[player] = nil
+	if r.diedConn then
+		r.diedConn:Disconnect()
+		r.diedConn = nil
+	end
 	if r.weld then
 		r.weld:Destroy()
 	end
@@ -124,10 +128,20 @@ function Board.equip(player)
 	riding[player] = {
 		model = model,
 		weld = weld,
+		character = c,
 		base = hum.WalkSpeed,
 		useJumpPower = hum.UseJumpPower,
 		jumpPower = hum.JumpPower,
 	}
+	-- Pass 11 round 4: a rider who dies while mounted gets the board dropped at once, instead of
+	-- leaving it welded to the corpse until respawn.
+	local diedConn
+	diedConn = hum.Died:Connect(function()
+		if riding[player] and riding[player].character == c then
+			dropBoard(player)
+		end
+	end)
+	riding[player].diedConn = diedConn
 	hum.WalkSpeed = BOARD_SPEED
 	hum.UseJumpPower = true
 	hum.JumpPower = 46

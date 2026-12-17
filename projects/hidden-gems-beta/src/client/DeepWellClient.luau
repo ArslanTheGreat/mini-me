@@ -468,7 +468,8 @@ end
 
 local refreshToken = 0
 local function retryRefresh()
-	-- Pass 9 round 2: a failed refusal refresh retries up to three times, 1 s apart.
+	-- Pass 9 round 2: a failed refusal refresh retries, 1 s apart. Pass 11 round 3: up to ten
+	-- tries so a short DataStore outage does not leave the panel stuck on the old balance.
 	refreshToken += 1
 	local token = refreshToken
 	local attempt = 0
@@ -483,7 +484,7 @@ local function retryRefresh()
 				applyState(fresh)
 				return
 			end
-			if attempt < 3 then
+			if attempt < 10 then
 				step()
 			end
 		end)

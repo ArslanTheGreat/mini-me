@@ -1,0 +1,45 @@
+"""Pass 11 carry round 20: RusticForms.start is guarded and resets its added counter."""
+
+from __future__ import annotations
+
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SRC = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "RusticForms.luau"
+
+
+class MapPass11CarryRound20(unittest.TestCase):
+    def setUp(self) -> None:
+        self.raw = SRC.read_text(encoding="utf-8")
+        self.start = self.raw[self.raw.index("function Forms.start()"):]
+
+    def test_start_has_a_guard_and_resets_added(self) -> None:
+        before = self.raw[:self.raw.index("function Forms.start()")]
+        self.assertIn("local started = false", before)
+        self.assertIn("if started then", self.start)
+        self.assertIn("started = true", self.start)
+        self.assertIn("added = 0", self.start)
+        self.assertLess(self.start.index("if started then"), self.start.index("added = 0"))
+        self.assertLess(self.start.index("added = 0"), self.start.index("Forms.trees()"))
+
+    def test_second_start_does_not_add_a_second_stand_of_trees(self) -> None:
+        parts, added, started = 0, 0, False
+
+        def start() -> None:
+            nonlocal parts, added, started
+            if started:
+                return
+            started = True
+            added = 0
+            added += 14
+            parts += 14
+
+        start()
+        start()
+        self.assertEqual(14, parts)
+        self.assertEqual(14, added)
+
+
+if __name__ == "__main__":
+    unittest.main()

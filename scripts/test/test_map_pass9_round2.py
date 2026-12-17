@@ -53,10 +53,10 @@ class MapPass9Round2(unittest.TestCase):
     def test_retry_helper_is_bounded_and_repeats_until_success(self) -> None:
         self.assertIn("local attempt = 0", self.helper)
         self.assertIn("attempt += 1", self.helper)
-        self.assertIn("if attempt < 3 then", self.helper)
+        self.assertIn("if attempt < 10 then", self.helper)
         self.assertIn("step()", self.helper)
         self.assertLess(self.helper.index("local attempt = 0"), self.helper.index("task.delay(1, function()"))
-        self.assertLess(self.helper.index("if ok then"), self.helper.index("if attempt < 3 then"))
+        self.assertLess(self.helper.index("if ok then"), self.helper.index("if attempt < 10 then"))
 
     def test_retry_keeps_the_token_guard_and_pass8_phrases(self) -> None:
         for phrase in (

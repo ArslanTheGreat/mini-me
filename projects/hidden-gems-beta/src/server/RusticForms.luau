@@ -385,7 +385,14 @@ function Forms.audit()
 	return rows
 end
 
+local started = false
+
 function Forms.start()
+	if started then
+		return
+	end
+	started = true
+	added = 0
 	root = workspace:FindFirstChild("HG_RusticLook")
 	if not root then
 		root = workspace

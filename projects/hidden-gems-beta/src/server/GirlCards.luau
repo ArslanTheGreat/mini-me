@@ -68,6 +68,14 @@ local function of(player)
 	return s
 end
 
+local function persist(player)
+	local _, Save = saved(player)
+	if Save then
+		Save.push(player)
+		Save.save(player)
+	end
+end
+
 local revealEvent = nil
 local changedEvent = nil
 
@@ -166,6 +174,7 @@ function Cards.meet(player: Player, girlId: string)
 		print(string.format("[Cards] met %s at the %s", g.name, g.zoneName))
 	end
 	push(player)
+	persist(player)
 	return true
 end
 
@@ -183,6 +192,7 @@ function Cards.setParty(player: Player, list)
 	end
 	s.party = nextParty
 	push(player)
+	persist(player)
 	print(string.format("[Cards] party %s", table.concat(nextParty, ", ")))
 	return true
 end
@@ -198,6 +208,7 @@ function Cards.setMode(player: Player, girlId: string, mode: string)
 	end
 	s.mode[girlId] = mode
 	push(player)
+	persist(player)
 	print(string.format("[Cards] %s shows as a %s", Roster.byId[girlId].name, mode))
 	return true
 end

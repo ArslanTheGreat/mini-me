@@ -36,21 +36,21 @@ class MapPass9Round1(unittest.TestCase):
         self.flush = self.raw[self.raw.index("function Save.flush()"):self.raw.index("function Save.push(player)")]
 
     def test_mark_conflict_helper_clears_the_session_and_sets_the_attribute(self) -> None:
-        self.assertIn("local function markConflict(key)", self.raw)
-        helper = self.raw[self.raw.index("local function markConflict(key)"):self.raw.index("-- The retry worker.")]
+        self.assertIn("local function markConflict(key, who)", self.raw)
+        helper = self.raw[self.raw.index("local function markConflict(key, who)"):self.raw.index("-- The retry worker.")]
         self.assertIn("for player, session in pairs(sessions) do", helper)
         self.assertIn("if session.key == key then", helper)
         self.assertIn("session.writable = false", helper)
         self.assertIn('player:SetAttribute("HG_SaveState", "conflict")', helper)
-        self.assertLess(self.raw.index("local function markConflict(key)"), self.raw.index("-- The retry worker."))
+        self.assertLess(self.raw.index("local function markConflict(key, who)"), self.raw.index("-- The retry worker."))
 
     def test_retry_worker_and_shutdown_flush_mark_conflict_before_publishing(self) -> None:
         worker_conflict = self.worker[self.worker.index('elseif why == "newer profile" then'):]
-        self.assertIn("markConflict(key)", worker_conflict)
-        self.assertLess(worker_conflict.index("markConflict(key)"), worker_conflict.index('publish("conflict")'))
+        self.assertIn("markConflict(key, entry.player)", worker_conflict)
+        self.assertLess(worker_conflict.index("markConflict(key, entry.player)"), worker_conflict.index('publish("conflict")'))
         flush_conflict = self.flush[self.flush.index('elseif why == "newer profile" then'):]
-        self.assertIn("markConflict(key)", flush_conflict)
-        self.assertLess(flush_conflict.index("markConflict(key)"), flush_conflict.index('publish("conflict")'))
+        self.assertIn("markConflict(key, entry.player)", flush_conflict)
+        self.assertLess(flush_conflict.index("markConflict(key, entry.player)"), flush_conflict.index('publish("conflict")'))
 
     def run_headless(self, spec: str, marker: str) -> None:
         binary = base.luau_binary()
