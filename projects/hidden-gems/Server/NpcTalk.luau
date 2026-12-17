@@ -257,6 +257,7 @@ function NpcTalk.start()
 				local now = os.clock()
 				if previous and previous.who == model and now - previous.at < NpcTalk.SECOND_PRESS then
 					last[player] = nil
+					said.Value = ""
 					remote:FireClient(player, displayName, {})
 					model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
 					closed += 1
