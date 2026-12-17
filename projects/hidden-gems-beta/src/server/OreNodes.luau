@@ -48,9 +48,14 @@ end
 -- One node: a letter, the number behind it, the three strike values, and the stage at zero.
 function OreNodes.dress(node: any, index: number): string
 	local shown = node:GetAttribute("Grade")
-	local worked = type(shown) == "string" and (string.upper(shown) == "I" or GradeLabel.number(shown) > 1)
+	if type(shown) == "string" then
+		shown = string.upper(shown)
+	end
+	local worked = type(shown) == "string" and (shown == "I" or GradeLabel.number(shown) > 1)
 	if not worked then
 		shown = OreNodes.letter(index)
+	end
+	if node:GetAttribute("Grade") ~= shown then
 		node:SetAttribute("Grade", shown)
 	end
 	local number = GradeLabel.number(shown)

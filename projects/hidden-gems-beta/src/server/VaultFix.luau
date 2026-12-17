@@ -39,11 +39,17 @@ local function brightest(label)
 	print(table.concat(rows, "\n"))
 end
 
+local started = false
+
 function Vault.start()
+	if started then
+		return
+	end
 	local t = tier()
 	if not t then
 		return
 	end
+	started = true
 	brightest("before")
 
 	local counts = { ceiling = 0, wall = 0, floor = 0, lantern = 0, other = 0 }

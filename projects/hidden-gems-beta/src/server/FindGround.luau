@@ -8,7 +8,13 @@ local Ground = {}
 local M = Enum.Material
 local IN = { x0 = 4310, x1 = 4390, y0 = -125, y1 = -88, z0 = 1095, z1 = 1195 }
 
+local started = false
+
 function Ground.start()
+	if started then
+		return
+	end
+	started = true
 	local old = workspace:FindFirstChild("HG_FindGround")
 	if old then
 		old:Destroy()

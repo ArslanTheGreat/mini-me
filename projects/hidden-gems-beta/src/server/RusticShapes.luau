@@ -332,7 +332,13 @@ local GROUPS = {
 	{ name = "clouds", names = { "Cloud", "Soft cloud shoulder", "MistBank" }, cap = 240, build = cloud },
 }
 
+local started = false
+
 function Shapes.start()
+	if started then
+		return
+	end
+	started = true
 	local old = workspace:FindFirstChild("HG_RusticShapes")
 	if old then
 		old:Destroy()

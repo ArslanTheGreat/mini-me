@@ -45,7 +45,13 @@ local function line(from: Vector3, to: Vector3, folder, made: { number })
 	end
 end
 
+local started = false
+
 function FloorPatch.start()
+	if started then
+		return
+	end
+	started = true
 	local old = workspace:FindFirstChild("HG_FloorPatch")
 	if old then
 		old:Destroy()

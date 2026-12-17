@@ -40,12 +40,18 @@ local function seamPart()
 	return nil
 end
 
+local started = false
+
 function SeamFloor.start()
+	if started then
+		return
+	end
 	local seam = seamPart()
 	if not seam then
 		print("[Seam] no seam shard found")
 		return
 	end
+	started = true
 	local seamPos = seam.Position
 	local old = workspace:FindFirstChild("HG_SeamFloor")
 	if old then

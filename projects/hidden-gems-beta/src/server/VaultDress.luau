@@ -45,7 +45,13 @@ local function seeded(x, z)
 	return math.abs(math.floor(x * 3.7 + z * 5.1))
 end
 
+local started = false
+
 function Vault.start()
+	if started then
+		return
+	end
+	started = true
 	local old = workspace:FindFirstChild("HG_VaultDress")
 	if old then
 		old:Destroy()

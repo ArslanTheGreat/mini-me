@@ -41,6 +41,7 @@ function RouteScan.run(fill: boolean?)
 	for _, region in ipairs(REGIONS) do
 		local name, x0, x1, z0, z1, floor, up = region[1], region[2], region[3], region[4], region[5], region[6], region[7]
 		local cells, gaps = 0, 0
+		local gapCells = {}
 		local x = x0
 		while x <= x1 do
 			local z = z0
@@ -54,19 +55,20 @@ function RouteScan.run(fill: boolean?)
 				if not ok then
 					gaps += 1
 					found += 1
-					if fill then
-						local share = gaps / cells
-						if share <= FILL_SHARE_LIMIT then
-							part(x, floor, z)
-							filled += 1
-						end
-					end
+					table.insert(gapCells, { x, z })
 				end
 				z += GRID
 			end
 			x += GRID
 		end
 		local share = if cells > 0 then gaps / cells else 0
+		local allowFill = fill and share <= FILL_SHARE_LIMIT
+		if allowFill then
+			for _, cell in ipairs(gapCells) do
+				part(cell[1], floor, cell[2])
+				filled += 1
+			end
+		end
 		table.insert(report, string.format("%s cells=%d gaps=%d share=%.0f%%%s", name, cells, gaps, share * 100,
 			if fill and share > FILL_SHARE_LIMIT then " FILL REFUSED, floor guess wrong" else ""))
 	end

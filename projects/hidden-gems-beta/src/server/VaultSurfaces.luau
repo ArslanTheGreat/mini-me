@@ -47,7 +47,13 @@ local function census(label)
 		label, brightName, brightest, pinkParts, pinkName))
 end
 
+local started = false
+
 function Vault.start()
+	if started then
+		return
+	end
+	started = true
 	census("before")
 
 	local changed, dimmed = 0, 0

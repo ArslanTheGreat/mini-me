@@ -39,7 +39,13 @@ local function slabAt(at: Vector3, parent, folderName: string)
 	return true
 end
 
+local started = false
+
 function HoleGrid.start(walkOnly: boolean?)
+	if started then
+		return
+	end
+	started = true
 	local old = workspace:FindFirstChild("HG_HoleGrid")
 	if old then
 		old:Destroy()

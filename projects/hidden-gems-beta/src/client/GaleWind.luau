@@ -33,6 +33,8 @@ local function stop()
 		end)
 	end
 	player:SetAttribute("HG_GaleVisualUntil", 0)
+	player:SetAttribute("HG_GaleWindSeconds", 0)
+	player:SetAttribute("HG_GaleWindParts", 0)
 	player:SetAttribute("HG_GaleWindActive", false)
 end
 
@@ -40,7 +42,7 @@ end
 function Gale.play(payload: any): boolean
 	payload = payload or {}
 	local seconds = tonumber(payload.seconds) or Gale.SECONDS
-	if seconds <= 0 then
+	if seconds ~= seconds or seconds == math.huge or seconds == -math.huge or seconds <= 0 then
 		return false
 	end
 	local character = player.Character

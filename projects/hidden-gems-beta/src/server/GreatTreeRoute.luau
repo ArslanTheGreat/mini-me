@@ -133,7 +133,14 @@ local function buildStops()
 	return placed
 end
 
+local started = false
+
 function Route.start()
+	if started then
+		return
+	end
+	started = true
+	count = 0
 	local old = workspace:FindFirstChild("HG_TreeRoute")
 	if old then
 		old:Destroy()

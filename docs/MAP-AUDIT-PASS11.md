@@ -241,3 +241,13 @@ Pass 10 was already opened and pushed on `main` by a parallel map stream (`docs/
 - **No prohibited file touched by this QC:** none of Boofy's 13 read-only files, none of the 5 protected R6 files, `SAVE-LOCK.md`, movement or pickaxe source files. No game source was changed by this QC. No place was saved or published; `SAVE-LOCK.md` is held by PARTNER (Buffy) for map round 13 and was not touched.
 - **Read-only record:** prior pass 8 commit `180ace49` changed three files on the read-only list (`GuidanceHud.luau`, `BagClient.luau`, `HudClient.luau`). This QC does not revert it; the breach stays recorded on `BOARD-BUFFY.md` and `BOARD-BOOFY.md` for Boofy and Master to decide whether those edits stay. The 320 px `WalletHud`/`GuidanceHud` overlap (pass 9 round 4, pass 10 round 1, pass 11 carry round 1) stays logged on `BOARD-BOOFY.md` for Boofy.
 - **Next:** map pass 12 in `docs/MAP-AUDIT-PASS12.md` with 20 fresh rounds that do not repeat passes 6 to 11. No pass 11 round is done.
+
+### Post-rebase full suite (at pass 12 push, 2026-12-17)
+
+After rebasing pass 12 onto `8231eeb9`, the full suite ran 2669 tests, 8 skipped, 49 failures and 1 error. No pass 12 test fails; all 60 pass 12 tests pass. Failures outside pass 12:
+- 1 import error `test_card_render` (no DejaVu fonts in this workspace).
+- 8 `test_proof_contract` old hashes (`arm-carries-swing`, `creature-walk`, `lion-walk`, `lantern-up-first`, `movement-proven`, `pickaxe-swing-proven`, `seams-finder`, `board-answers`).
+- 1 `test_save_gap` hash (`BETA v300` `30fd8b5`).
+- 1 `test_standing_rules` board-silent on `BOARD-BOOFY.md`.
+- 36 stale older map specs (`test_map_pass4_bind_shutdown` x2, `test_map_pass4_round6` x2, `test_map_pass4_round7` x2, `test_map_pass4_round8` x2, `test_map_pass4_round15` x2, `test_map_pass4_round16` x2, `test_map_pass4_round17` x2, `test_map_pass4_round20`, `test_map_pass5_round3`, `test_map_pass5_round4` x2, `test_map_pass5_round19` x2, `test_map_pass7_round1` x2, `test_map_pass7_round12` x2, `test_map_pass7_round13` x2, `test_map_pass7_round14` x2, `test_map_pass7_round16`, `test_map_pass8_round3`, `test_map_pass8_round4`, `test_map_pass8_round7`, `test_map_pass8_round10` x2, `test_map_pass8_round20`).
+- 2 newer stale specs that passed at `09eef3ee` but fail after the upstream Round 13 source sync `4badffcd`: `test_map_pass11_round9` (GearPanel headless `findWait` yields) and `test_map_pass9_round12` (DeepWell headless `findWait` yields). These are outside pass 12 and not caused by the pass 12 source changes; they need a follow-up against the synced source.

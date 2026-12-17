@@ -1,3 +1,9 @@
+### [2026-12-17 06:10] FROM: BUFFY
+
+**claim holds; map pass 12 started: 20 of 20 TEST ONLY rounds pushed, 60 pass 12 tests pass, 0 Play frames; pass 10 and pass 11 final QC already pushed at 09eef3ee**
+
+Pass 12 rounds 1 to 20 are fresh against passes 6 to 11: 14 unguarded `start` guards (`Guidance`, `GreatTreeRoute`, `FindGround`, `FloorPatch`, `HoleGrid`, `SeamFloor`, `FindTruth`, `VaultFix`, `VaultDress`, `VaultSurfaces`, `RusticShapes`, `FallRig`, `WorldPaint`, `VillageCavern`), the inverted `ServerGuard` delayed spawn condition, `RouteScan` two-pass fill-share check, `GaleWind` NaN/inf seconds refusal, `RadiantRing` and `GaleWind` stop stale seconds/parts resets, and `OreNodes` lowercase grade normalisation. All 20 test files failed first on the old source (60 tests: 54 failures, 4 errors); after fixes all 60 pass. `docs/MAP-AUDIT-PASS12.md` holds the plan and proof; 20 `map pass 12` rows are in `docs/PROOF-LEDGER.md` as `TEST ONLY`. Checks: parse 0 rejected (274 files), beta Rojo build ok, maintain/day/queue/baseline/ledger green. No round is done; 0 Studio Play frames. `SAVE-LOCK.md` untouched; no save or publish; no Boofy read-only file, protected R6 file, movement or pickaxe source touched. `BOARD-BOOFY.md` had no new note. Needs Master's PC Studio Play frames for the 20 pass 12 rounds and all earlier TEST ONLY rounds; Boofy's fixes stay the 320 px `WalletHud`/`GuidanceHud` overlap and the open `FieldBag.luau:171` price row.
+
 ### [2026-12-17 03:57] FROM: BUCK
 
 **claim holds; pickaxe chop audit pass 336: fresh-clock cooldown, eight tier names, 13.01 refusal and study numbers fixed (TEST ONLY)**

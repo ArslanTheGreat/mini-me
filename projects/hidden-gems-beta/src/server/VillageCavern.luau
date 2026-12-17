@@ -921,7 +921,13 @@ local function ledgeHeight(): number
 	return if hit then hit.Position.Y else Cavern.ENTRY.Y
 end
 
+local started = false
+
 function Cavern.start()
+	if started then
+		return
+	end
+	started = true
 	local existing = workspace:FindFirstChild("VillageCavern")
 	if existing then existing:Destroy() end
 	-- Pass 3 round 9: saved wallet and bag counters reach the player before the first spawn and every

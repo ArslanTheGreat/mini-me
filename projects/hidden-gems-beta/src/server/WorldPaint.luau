@@ -382,7 +382,12 @@ function Paint.sweep()
 	return painted
 end
 
+local started = false
+
 function Paint.start()
+	if started then
+		return
+	end
 	if workspace:GetAttribute("HG_PaintOff") then
 		print("[Paint] HG_PaintOff is set: nothing painted")
 		return
@@ -392,6 +397,7 @@ function Paint.start()
 		print("[Paint] Hollow Lanterns map found: its cave palette is left alone")
 		return
 	end
+	started = true
 	stats.painted, stats.matched, stats.neon, stats.added = 0, 0, 0, 0
 	print("[Paint] pass 58: four batches")
 	runBatch(1, BATCH1)

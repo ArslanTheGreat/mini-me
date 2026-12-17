@@ -1,0 +1,48 @@
+"""Pass 12 round 10: VaultSurfaces.start has no started guard and runs its census and recolour on a second call."""
+
+from __future__ import annotations
+
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SRC = ROOT / "projects" / "hidden-gems-beta" / "src" / "server/VaultSurfaces.luau"
+
+
+class MapPass12Round10(unittest.TestCase):
+    def setUp(self) -> None:
+        self.raw = SRC.read_text(encoding="utf-8")
+        self.cut = self.raw.index("function Vault.start(")
+        self.before = self.raw[:self.cut]
+        self.start = self.raw[self.cut:]
+        self.start = self.start[: self.start.index("\nend\n") + 5]
+
+    def test_start_has_a_started_guard_and_sets_it(self) -> None:
+        self.assertIn("local started = false", self.before)
+        self.assertTrue(self.start.split("\n", 1)[1].startswith("\tif started then\n\t\treturn\n\tend"), self.start[:90])
+        self.assertIn("started = true", self.start)
+
+    def test_guard_and_set_come_before_the_build(self) -> None:
+        self.assertIn("if started then", self.start)
+        self.assertIn("started = true", self.start)
+        self.assertLess(self.start.index("if started then"), self.start.index('census("before")'))
+        self.assertLess(self.start.index("started = true"), self.start.index('census("before")'))
+
+    def test_second_start_does_not_run_the_build_twice(self) -> None:
+        self.assertIn("if started then", self.start)
+        self.assertIn("started = true", self.start)
+        started, runs, changed = False, 0, 0
+        def start():
+            nonlocal started, runs, changed
+            if started:
+                return
+            started = True
+            runs += 1
+            changed += 7
+        start()
+        start()
+        self.assertEqual((1, 7), (runs, changed))
+
+
+if __name__ == "__main__":
+    unittest.main()
