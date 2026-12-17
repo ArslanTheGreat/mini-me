@@ -100,4 +100,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round13.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - Guidance sweep reads all seams
+
+- **Fault / gap:** BETA Guidance sweepCheck only read BETA_Nodes and skipped when that folder was missing; the map copy also reads Shared.Seams.all and stashes changed daily state.
+- **Fix:** Ported the map sweepCheck: Seams.all with BETA_Nodes fallback, seen dedupe, changed flag and stash.
+- **Test:** `scripts/test/test_world_pass5_round14.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

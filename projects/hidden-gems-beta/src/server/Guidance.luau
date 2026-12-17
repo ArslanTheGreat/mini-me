@@ -813,19 +813,45 @@ local function sweepCheck(player: Player)
 	if s.step <= #STEPS then
 		return
 	end
-	local nodes = workspace:FindFirstChild("BETA_Nodes")
-	if not nodes then
-		return
-	end
 	local total, spent = {}, {}
-	for _, m in ipairs(nodes:GetChildren()) do
-		if m:IsA("Model") and m:GetAttribute("Cavern") and not m:GetAttribute("Pocket") then
-			local tier = m:GetAttribute("SeamTier")
-			if type(tier) == "string" then
-				total[tier] = (total[tier] or 0) + 1
-				if m:GetAttribute("Spent") then
-					spent[tier] = (spent[tier] or 0) + 1
-				end
+	local seen = {}
+	local function note(m)
+		if not m or seen[m] or not m:IsA("Model") then
+			return
+		end
+		if m:GetAttribute("Pocket") then
+			return
+		end
+		local tier = m:GetAttribute("SeamTier")
+		if type(tier) == "string" then
+			seen[m] = true
+			total[tier] = (total[tier] or 0) + 1
+			if m:GetAttribute("Spent") then
+				spent[tier] = (spent[tier] or 0) + 1
+			end
+		end
+	end
+	local gotAll = false
+	local okSeams, SeamList = pcall(function()
+		return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams"))
+	end)
+	if okSeams and SeamList and type(SeamList.all) == "function" then
+		local okAll, entries = pcall(SeamList.all)
+		if okAll and type(entries) == "table" then
+			gotAll = true
+			for _, entry in ipairs(entries) do
+				note(entry.model or entry)
+			end
+		end
+	end
+	if not gotAll then
+		local nodes = workspace:FindFirstChild("BETA_Nodes")
+		if not nodes then
+			return
+		end
+		for _, m in ipairs(nodes:GetChildren()) do
+			if m:IsA("Model") and m:GetAttribute("Cavern") then
+				note(m)
 			end
 		end
 	end
@@ -834,15 +860,21 @@ local function sweepCheck(player: Player)
 			local slot = s.daily[3]
 			local task = DAILY[3]
 			local win = math.floor(now() / task.period)
+			local changed = false
 			if slot.win ~= win then
 				slot.win = win
 				slot.have = 0
 				slot.paid = false
+				changed = true
 			end
 			if slot.have < 1 then
 				slot.have = 1
 				s.sweepTier = tier
+				changed = true
 				print(string.format("[Guide] %s cleared every seam in %s (%d seams)", player.Name, tier, count))
+			end
+			if changed then
+				stash(player, s, true)
 			end
 			return
 		end

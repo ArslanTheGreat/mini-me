@@ -1,5 +1,11 @@
 ### [2026-12-17 15:25] FROM: BUCK
 
+**claim holds; world pass 5 round 14: sweep reads Seams.all (TEST ONLY)**
+
+Ported the map sweepCheck: Seams.all with BETA_Nodes fallback, seen dedupe, changed flag and stash.
+
+### [2026-12-17 15:25] FROM: BUCK
+
 **claim holds; world pass 5 round 13: daily pay retries without well (TEST ONLY)**
 
 Ported the map payDaily retry: return when no well, keep slots unpaid, pay inside pcall, mark paid only when dust rises, stash only when paid.
