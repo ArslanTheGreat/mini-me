@@ -406,7 +406,7 @@ function TownFolk.start()
 	builtFolder = holder
 
 	cacheDoors()
-	local occupied = {}
+	local occupied = { { x = 4000, z = 812 } }
 	local built = 0
 
 	for _, cfg in ipairs(FOLK) do
@@ -472,7 +472,11 @@ function TownFolk.start()
 		local doorName, doorDist = nearestDoorway(spot)
 		local clear = clearAt(x, floorY, z)
 		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
-		if not cfg.loop then
+		if cfg.loop and loopPath then
+			for _, wp in ipairs(loopPath) do
+				table.insert(occupied, { x = wp.X, z = wp.Z })
+			end
+		else
 			table.insert(occupied, { x = x, z = z })
 		end
 		built += 1

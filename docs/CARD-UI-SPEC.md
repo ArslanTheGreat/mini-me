@@ -265,3 +265,24 @@ glow). It adds:
 | proof | pass 3 proof is `docs/CARD-AUDIT-PASS3.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
 
 The proof for pass 3 is `docs/CARD-AUDIT-PASS3.md`; it is TEST ONLY, 0 Studio Play frames.
+
+## 16. Pass 4 - depth, clarity and edge cases (TEST ONLY)
+
+Pass 4 adds only static marks on the same stone card and keeps every pass 1 to 3 number.
+
+| area | pass 4 decision |
+|---|---|
+| card frame | static `Frame bevel` `UIGradient` on the face root, `#3E3630` to `#2B2521`, rotation 90, after the corner and before the rim; no tween |
+| art window | 1 px `Art top` line at 6, 40, width 84, `FRAME_RIM` at 0.55 transparency, ZIndex 3 |
+| rank badge | `Badge edge` `UIStroke` on `rankBadge` in `rank.colour`, thickness 1, 0.55 transparency, Border mode |
+| rarity word | dark `TITLE_BAR_INK` text stroke on the rarity word at 0.7 transparency |
+| rarity band | `CardArt.BAND_FOOT = { x = 6, y = 134, w = 3, h = 1 }`, `Band foot` in `rank.colour` at 0.45 transparency, ZIndex 4 |
+| card back | neutral `#6E675C` `Back edge` `UIStroke` on `Card back`, thickness 1, 0.6 transparency, Border mode; transparent `Back inset` at 0.9 x 0.92 centred, radius 0.07, ZIndex 0, 1 px `#362F28` `UIStroke` at 0.5 transparency |
+| grid / party edge | `gridW = math.max(1, gridW)` after the viewport fallback before `CardArt.columns`; dark `#14110F` stroke on the PARTY edge title at 0.5 transparency after parent |
+| reveal | dark `#08060A` stroke on the reveal name at 0.35 transparency; hint line size `(1, -32, 0, 20)`, explicit centre alignment and `Enum.TextTruncate.AtEnd` |
+| tap page | `Page band foot` at scale (0.02, 0.955) size (0.025, 0.005) in `rank.colour` at 0.4 transparency, ZIndex 3; `Page divider` at (0.06, 0.178) size (0.88, 0.004) in `FRAME_RIM` at 0.45 transparency, ZIndex 2; `facts` stroke in `RARITY_BAR_INK` at 0.5 transparency; heading text cleaned with `%c+` to spaces and `Enum.TextTruncate.AtEnd` |
+| edge cases | tap page rarity key type-checked to `"Rough"` fallback; level capped at 999 on face and page; `artId` rejects `nil`, NaN, infinity and other non-string/non-number ids; whitespace-only names return `CardArt.NAME_MIN`; `abilityParts` takes string only and cleans control runs |
+| guard | pass 4 round 20 checks BETA/map parity for CardArt, GirlCardsClient and GirlCompanions, no lowercase `rainbow` / `halo` / `glow`, no `TweenService` / `TweenInfo`, no `UITextSizeConstraint`, BuilderSans only, one `TextScaled = true` in `CardArt`, static element names and 20 round tests |
+| proof | pass 4 proof is `docs/CARD-AUDIT-PASS4.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
+
+The proof for pass 4 is `docs/CARD-AUDIT-PASS4.md`; it is TEST ONLY, 0 Studio Play frames.

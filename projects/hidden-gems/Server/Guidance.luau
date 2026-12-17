@@ -953,10 +953,26 @@ end
 
 -- ---------------------------------------------------------------- quest givers
 local function attach(inst: Instance?, label: string)
-	if not inst or inst:FindFirstChild("QuestPrompt") then
+	if not inst then
 		return nil
 	end
-	local prompt = Instance.new("ProximityPrompt")
+	local existing = inst:FindFirstChild("QuestPrompt")
+	if existing and not existing:IsA("ProximityPrompt") then
+		existing:Destroy()
+		existing = nil
+	end
+	local prompt = existing
+	if prompt then
+		prompt.ActionText = "Accept quest"
+		prompt.ObjectText = label
+		prompt.HoldDuration = 0
+		prompt.RequiresLineOfSight = false
+		prompt.KeyboardKeyCode = Enum.KeyCode.G
+		prompt.Enabled = false
+		table.insert(prompts, prompt)
+		return prompt
+	end
+	prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "QuestPrompt"
 	prompt.ActionText = "Accept quest"
 	prompt.ObjectText = label
