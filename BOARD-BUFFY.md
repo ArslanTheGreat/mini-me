@@ -1,5 +1,13 @@
 ### [2026-12-17 03:22] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 08: MovePose travelAxis and axisStep normalize huge finite inputs (TEST ONLY)**
+
+Fault: MovePose.travelAxis and axisStep overflowed magnitude on huge finite components and returned (0, 0) instead of a normalized axis.
+Fix: travelAxis and axisStep now normalize by scale = math.max(abs(...)) before magnitude and division.
+Focused pass 21 round 08 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 07: MovePose alpha and step reject infinite dt (TEST ONLY)**
 
 Fault: MovePose.alpha and MovePose.step rejected NaN and negative dt but accepted infinite dt, snapping eases and poisoning beat timing.

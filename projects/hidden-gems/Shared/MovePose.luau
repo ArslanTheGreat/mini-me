@@ -473,10 +473,11 @@ function MovePose.travelAxis(along: number, lateral: number): (number, number)
 		f = -f
 		r = -r
 	end
-	local mag = math.sqrt(f * f + r * r)
-	if mag <= 1e-6 then
+	local scale = math.max(math.abs(f), math.abs(r))
+	if scale <= 1e-6 then
 		return 0, 1
 	end
+	local mag = scale * math.sqrt((f / scale) ^ 2 + (r / scale) ^ 2)
 	return r / mag, f / mag
 end
 
@@ -490,10 +491,11 @@ function MovePose.axisStep(right: number, forward: number, targetRight: number, 
 	local targetF = tonumber(targetForward) or 1; if targetF ~= targetF or math.abs(targetF) == math.huge then targetF = 1 end
 	local r = r0 + (targetR - r0) * alpha
 	local f = f0 + (targetF - f0) * alpha
-	local mag = math.sqrt(r * r + f * f)
-	if mag <= 1e-6 then
+	local scale = math.max(math.abs(r), math.abs(f))
+	if scale <= 1e-6 then
 		return 0, 1
 	end
+	local mag = scale * math.sqrt((r / scale) ^ 2 + (f / scale) ^ 2)
 	return r / mag, f / mag
 end
 

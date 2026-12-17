@@ -180,3 +180,36 @@ class MovementPass21Test(unittest.TestCase):
         self.assertIn("state.yaw = MovePose.turnToward(state.yaw, yaw, dt, MovePose.EASE.turn)", lines[195])
         self.same_map_copy("shared/MovePose.luau")
         self.baseline_ok()
+
+    def test_round08_movepose_travel_axis_huge_finite(self) -> None:
+        p = code(SRC / "shared" / "MovePose.luau")
+        travel = self.section(p, "function MovePose.travelAxis(along: number, lateral: number): (number, number)", "function MovePose.axisStep(")
+        self.assertIn("local scale = math.max(math.abs(f), math.abs(r))", travel)
+        self.assertIn("local mag = scale * math.sqrt((f / scale) ^ 2 + (r / scale) ^ 2)", travel)
+        axis = self.section(p, "function MovePose.axisStep(right: number, forward: number, targetRight: number, targetForward: number, dt: number): (number, number)", "function MovePose.lockDistance")
+        self.assertIn("local scale = math.max(math.abs(r), math.abs(f))", axis)
+        self.assertIn("local mag = scale * math.sqrt((r / scale) ^ 2 + (f / scale) ^ 2)", axis)
+        def travel(along, lateral):
+            f, r = along, lateral
+            if f < 0:
+                f, r = -f, -r
+            scale = max(abs(f), abs(r))
+            if scale <= 1e-6:
+                return 0, 1
+            mag = scale * math.sqrt((f / scale) ** 2 + (r / scale) ** 2)
+            return r / mag, f / mag
+        def axis_step(r0, f0, tr, tf, dt):
+            a = 1 - 0.1 ** (dt / 0.30)
+            r = r0 + (tr - r0) * a
+            f = f0 + (tf - f0) * a
+            scale = max(abs(r), abs(f))
+            if scale <= 1e-6:
+                return 0, 1
+            mag = scale * math.sqrt((r / scale) ** 2 + (f / scale) ** 2)
+            return r / mag, f / mag
+        self.assertEqual((0.0, 1.0), travel(1e200, 0.0))
+        self.assertEqual((0.0, 1.0), travel(-1e200, 0.0))
+        self.assertAlmostEqual(0.6, travel(4.0, 3.0)[0])
+        self.assertEqual((1.0, 0.0), axis_step(0.0, 0.0, 1e200, 0.0, 10.0))
+        self.same_map_copy("shared/MovePose.luau")
+        self.baseline_ok()

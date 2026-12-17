@@ -54,3 +54,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 07 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** drive walk, sprint, idle and air with a probe dt of inf; pose values stay at their prior values with no one-frame snap and no NaN attribute.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 08 - MovePose travel axis handles huge finite inputs (fix)
+**Roasted:** MovePose.travelAxis and axisStep squared f, r and the step result before taking magnitude. Huge finite move or target values overflowed to infinite magnitude and returned (0, 0) instead of a normalized swing axis, so a fast diagonal or backpedal could lose its leg swing direction.
+**Fixed:** Both helpers now scale by max(abs(right), abs(forward)) first and compute magnitude from the scaled components, keeping the 1e-6 zero fallback and returning a finite unit axis.
+**Verified:** TEST ONLY. Round 08 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** strafe, backpedal and diagonal walk with large finite move values; HG_Stride axis stays finite and unit length, never (0, 0).
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
