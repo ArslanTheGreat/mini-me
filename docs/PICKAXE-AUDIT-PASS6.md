@@ -162,3 +162,11 @@
 - [ ] Three-hit streak: slash span (R13), impact bar tint (R14), spark size (R15), impact hold (R16) and slash tail alpha (R17) build with the streak.
 - [ ] Unequip mid-hit and teleport: unequip clears the hit window, frame, bar and tint (R18); teleport resets look, turn lead and run settle (R19).
 - [ ] Confirm the locked contract in Play: three hits per click, three-swing pattern, bare hand nothing, no trail/aura/flash on the tool.
+
+## Final checks
+
+- Pickaxe tests: Ran 683 tests, OK (skipped=223).
+- Full suite at close-out: Ran 4335 tests, FAILED (failures=1, errors=3, skipped=1838); all 4 are outside lane in the world/map lane (test_map_pass3_round5 x3 and test_map_pass5_round19 x1) and were not touched.
+- Ledger: 20 pass 6 rows with round hashes, all TEST ONLY.
+- Mirrors: PickaxeCarry.luau, PickaxeJuice.luau and PickaxeJuiceClient.luau byte-identical between BETA and map.
+- Maintain check, proof_ledger check, queue_check and baseline verify pass.
