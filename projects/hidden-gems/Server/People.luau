@@ -753,6 +753,7 @@ RunService.Heartbeat:Connect(function(dt)
 					entry.index = entry.index % #entry.waypoints + 1
 					entry.rest = 0.35
 					entry.stuckFor = 0
+					entry.nudges = 0
 				else
 					local velocity = root.AssemblyLinearVelocity
 					local moving = velocity ~= nil and finite(velocity.Magnitude) and velocity.Magnitude > 0.6

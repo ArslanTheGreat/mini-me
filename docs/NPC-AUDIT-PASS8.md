@@ -25,4 +25,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass8_round03.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - walker reaching a waypoint resets its nudge count
+
+- **Fault / gap:** A walker that had stalled once kept its nudge count after it reached a waypoint, so the next stall could teleport it early. Fix: clear entry.nudges when a walker reaches a waypoint and starts its rest.
+- **Test:** `scripts/test/test_npc_pass8_round04.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

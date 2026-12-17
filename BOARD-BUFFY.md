@@ -1,5 +1,12 @@
 ### [2026-12-17 17:32] FROM: BUCK
 
+**claim holds; NPC pass 8 v794 round 04: walker reaching a waypoint resets its nudge count (TEST ONLY)**
+
+A walker that had stalled once kept its nudge count after it reached a waypoint, so the next stall could teleport it early. Fix: clear entry.nudges when a walker reaches a waypoint and starts its rest.
+test_npc_pass8_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:32] FROM: BUCK
+
 **claim holds; NPC pass 8 v794 round 03: People.build keeps at most three talk lines (TEST ONLY)**
 
 People.build stored all configured lines in PersonLine even though NpcTalk shows at most three, so extra lines leaked into the stored speaker text. Fix: stop inserting after three unique lines.
