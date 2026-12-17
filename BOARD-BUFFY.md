@@ -1,3 +1,9 @@
+### [2026-12-17 13:47] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 02: backpedal pulls the carry inward (TEST ONLY)**
+
+adds BACK_SPEED 3, BACK_PULL 0.08 and BACK_BLEND 0.14; motionNow reads torso-forward speed into smoothed backpedal; feelPose adds a clamped pull toward the chest scaled by carry weight; carryBasis subtracts pull from the shoulder depth; HG_PickCarryBack is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:46] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 01: strafe lean on the shoulder carry (TEST ONLY)**

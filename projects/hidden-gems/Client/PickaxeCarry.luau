@@ -44,6 +44,9 @@ PickaxeCarry.STRAFE_SPEED = 3
 PickaxeCarry.STRAFE_LEAN = 0.09
 PickaxeCarry.STRAFE_BEND = 0.05
 PickaxeCarry.STRAFE_BLEND = 0.12
+PickaxeCarry.BACK_SPEED = 3
+PickaxeCarry.BACK_PULL = 0.08
+PickaxeCarry.BACK_BLEND = 0.14
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -76,6 +79,7 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryPace", nil)
 					character:SetAttribute("HG_PickCarryStage", nil)
 			character:SetAttribute("HG_PickCarryStrafe", nil)
+			character:SetAttribute("HG_PickCarryBack", nil)
 
 		end)
 	end
@@ -200,6 +204,7 @@ local function motionNow(st, step)
 	local speed = 0
 	local rise = 0
 	local strafeSpeed = 0
+	local forwardSpeed = 0
 	if pos and finiteVector3(st.lastTorsoPos) then
 		local dx = pos.X - st.lastTorsoPos.X
 		local dz = pos.Z - st.lastTorsoPos.Z
@@ -221,6 +226,10 @@ local function motionNow(st, step)
 				local sideSpeed = (dx * -lz + dz * lx) / stepClamped
 				if isFiniteNumber(sideSpeed) then
 					strafeSpeed = sideSpeed
+				end
+				local fwdSpeed = (dx * lx + dz * lz) / stepClamped
+				if isFiniteNumber(fwdSpeed) then
+					forwardSpeed = fwdSpeed
 				end
 			end
 		end
@@ -275,6 +284,16 @@ local function motionNow(st, step)
 	end
 	local strafeTarget = math.clamp(strafeSpeed / strafeAt, -1, 1)
 	st.strafe = smoothValue(st.strafe, strafeTarget, stepClamped, strafeBlend)
+	local backAt = tonumber(PickaxeCarry.BACK_SPEED) or 3
+	if not isFiniteNumber(backAt) or backAt <= 0 then
+		backAt = 3
+	end
+	local backBlend = tonumber(PickaxeCarry.BACK_BLEND) or 0.14
+	if not isFiniteNumber(backBlend) or backBlend <= 0 then
+		backBlend = 0.14
+	end
+	local backTarget = math.clamp((-forwardSpeed - backAt) / 4, 0, 1)
+	st.back = smoothValue(st.back, backTarget, stepClamped, backBlend)
 	return speed
 end
 
@@ -350,7 +369,13 @@ local function feelPose(st, clock, weight)
 	end
 	local side = strafe * strafeLean * carryWeight
 	local bend = -strafe * strafeBend * carryWeight
-	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe }
+	local backpedal = if isFiniteNumber(st.back) then math.clamp(st.back, 0, 1) else 0
+	local backPull = tonumber(PickaxeCarry.BACK_PULL) or 0.08
+	if not isFiniteNumber(backPull) then
+		backPull = 0.08
+	end
+	local pull = backpedal * backPull * carryWeight
+	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal }
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
@@ -380,7 +405,8 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	local headBack = if feel and isFiniteNumber(feel.headBack) then math.clamp(feel.headBack, -0.12, 0.12) else 0
 	local side = if feel and isFiniteNumber(feel.side) then math.clamp(feel.side, -0.25, 0.25) else 0
 	local bend = if feel and isFiniteNumber(feel.bend) then math.clamp(feel.bend, -0.2, 0.2) else 0
-	safeOffset = Vector3.new(safeOffset.X + side, safeOffset.Y + lift, safeOffset.Z + back)
+	local pull = if feel and isFiniteNumber(feel.pull) then math.clamp(feel.pull, -0.2, 0.2) else 0
+	safeOffset = Vector3.new(safeOffset.X + side, safeOffset.Y + lift, safeOffset.Z + back - pull)
 	headAxis = (headAxis + Vector3.new(bend, headLift, headBack)).Unit
 	if headAxis.Y < 0.55 or headAxis.Z < 0.15 or math.abs(headAxis.X) > 0.55 then
 		headAxis = Vector3.new(0.25, 0.86, 0.44).Unit
@@ -532,6 +558,7 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryMotion", motion)
 	character:SetAttribute("HG_PickCarryPace", math.floor((feel and feel.pace or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryStrafe", math.floor((feel and feel.strafe or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarryBack", math.floor((feel and feel.backpedal or 0) * 100) / 100)
 	local stageShown = tonumber(rawStage) or 1
 	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
 		stageShown = 1
@@ -626,6 +653,7 @@ function PickaxeCarry.attach(tool, character)
 		run = 0,
 		air = 0,
 		strafe = 0,
+		back = 0,
 		returnHold = 0,
 	}
 	state = st

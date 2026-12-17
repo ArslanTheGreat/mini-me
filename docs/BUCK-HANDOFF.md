@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:47 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 02: backpedal pulls the carry inward (TEST ONLY)
+
+- **Round 02:** walking backward left the pickaxe at the same depth as forward walking, so the carry did not read as a pull toward the chest. adds BACK_SPEED 3, BACK_PULL 0.08 and BACK_BLEND 0.14; motionNow reads torso-forward speed into smoothed backpedal; feelPose adds a clamped pull toward the chest scaled by carry weight; carryBasis subtracts pull from the shoulder depth; HG_PickCarryBack is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round02.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:46 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 01: strafe lean on the shoulder carry (TEST ONLY)
 
 - **Round 01:** strafing did not move the shoulder carry, so the pickaxe stayed rigid and upright while the player stepped sideways. adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; motionNow reads torso-lateral speed into smoothed strafe; feelPose adds side offset and opposite head bend scaled by carry weight; carryBasis applies clamped side and bend; HG_PickCarryStrafe is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round01.py` failed first then passed.
