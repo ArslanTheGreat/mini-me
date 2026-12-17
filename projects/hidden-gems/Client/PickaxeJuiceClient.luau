@@ -447,6 +447,7 @@ local function slash(at: Vector3, colour: Color3)
 	local sweep = finiteNumber(swing and swing.sweep, 0)
 	local afterglow = math.clamp(finiteNumber(swing and swing.afterglow, 1), 0.7, 1.3)
 	seconds = seconds * afterglow
+	seconds = seconds * Juice.hitStreakAfterglow(state.hitHeat)
 	local core = math.clamp(finiteNumber(swing and swing.core, 0.45), 0, 0.95)
 	local hotColour = Juice.hitHot(stage)
 	local hotMix = math.clamp(finiteNumber(CONFIG.slashHotMix, 0.45) * (if feel and feel.hotMix then feel.hotMix / 0.45 else 1), 0, 0.95)
@@ -595,7 +596,7 @@ local function sparks(at: Vector3, colour: Color3)
 			local heat = math.clamp(hotMix * (0.6 + 0.4 * (1 - i / count)), 0, 0.95)
 			spark.Color = safeColour:Lerp(hotColour, heat)
 			spark.Transparency = 0
-			local reach = finiteNumber(CONFIG.sparkReach, 2.4)
+			local reach = Juice.hitStreakReach(streak, finiteNumber(CONFIG.sparkReach, 2.4))
 			local endPos = at + dir * reach
 			local endCF = CFrame.lookAt(endPos, endPos + dir) * CFrame.Angles(0, 0, math.rad(spinDeg * (if i % 2 == 0 then 1 else -1)))
 			local delay = (i - 1) * stagger
@@ -668,14 +669,14 @@ local function impactFrameFlash()
 	impactTint.Brightness = math.clamp(impactTint.Brightness * scale, 0, 0.6)
 	impactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)
 	impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)
-	local warm = math.clamp((scale - 1) * 1.6 + finiteNumber(swing and swing.barWarm, 0), 0, 0.55)
+	local warm = math.clamp((scale - 1) * 1.6 + finiteNumber(swing and swing.barWarm, 0) + Juice.hitStreakWarm(state.hitHeat), 0, 0.55)
 	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228):Lerp(hot, warm)
 	if Juice.on("impactBar") then
 		if state.barTween then
 			state.barTween:Cancel()
 			state.barTween = nil
 		end
-		local barWidth = math.clamp(finiteNumber(feel and feel.barWidth, finiteNumber(CONFIG.impactBarWidth, 0.72)), 0.2, 0.95)
+		local barWidth = Juice.hitStreakBar(streak, math.clamp(finiteNumber(feel and feel.barWidth, finiteNumber(CONFIG.impactBarWidth, 0.72)), 0.2, 0.95))
 		local barHeight = math.clamp(finiteNumber(CONFIG.impactBarHeight, 0.012), 0.004, 0.05)
 		local barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold
 		impactBar.Position = UDim2.fromScale(0.5, 0.5)
@@ -876,7 +877,7 @@ local function hitSound()
 	local sound = sounds[hitSoundIndex]
 	sound.SoundId = CONFIG.soundId
 	sound.Volume = CONFIG.soundVolume
-	sound.PlaybackSpeed = Juice.pitch()
+	sound.PlaybackSpeed = Juice.pitch() * Juice.hitStreakPitch(state.hitHeat)
 	-- Pass 7 round 10: a pooled tick already playing must stop before it restarts from the top.
 	sound:Stop()
 	sound.TimePosition = 0
@@ -1382,6 +1383,6 @@ end)
 print(string.format("[Juice] ready: %s, hit juice only, %d tier profiles",
 	if CONFIG.enabled then "on" else "off", #Juice.ORDER))
 print("[Juice] feel ready: " .. Juice.fxSummary())
-print("[Juice] feel pass 3 ready: " .. Juice.feelSummary())
+print("[Juice] feel pass 4 ready: " .. Juice.feelSummary())
 
 return "PickaxeJuiceClient ready"

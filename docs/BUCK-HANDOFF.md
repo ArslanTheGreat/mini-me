@@ -1,3 +1,101 @@
+## Update 2026-12-17 14:30 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 20: Pass 4 close-out (TEST ONLY)
+
+- **Round 20:** The carry and hit feel pass ended without a pass 4 summary, ready print, close-out proof or Studio Play checklist. Set FEEL_PASS 4 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 4 ready prints, update the pass 2 and pass 3 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist. Focused test `scripts/test/test_pickaxe_feel_pass4_round20.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:29 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 19: Detach and reset cleanup (TEST ONLY)
+
+- **Round 19:** HG_PickCarryDrop was never cleared on detach, death or respawn, so a stale swing drop attribute could survive a life change. Clear HG_PickCarryDrop in clearAttributes so detach, reset, death and respawn remove every pass 4 carry attribute. Focused test `scripts/test/test_pickaxe_feel_pass4_round19.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:28 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 18: Equip cleanup (TEST ONLY)
+
+- **Round 18:** Re-equipping could leave carry attributes from an earlier hold or death on the character until the next step. Call clearAttributes(character, tool) in attach before the new state table so each new pickaxe session starts with clean carry attributes and fresh pass 4 state fields. Focused test `scripts/test/test_pickaxe_feel_pass4_round18.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:28 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 17: Streak warmth (TEST ONLY)
+
+- **Round 17:** The impact frame tint ignored streak heat after the scale boost, so follow-up hits stayed the same temperature. Add PickaxeJuice.hitStreakWarm(streak) clamped to 0..0.24 and 0..0.42, add it to impact frame warmth, and update the pass 3 round 17 warm pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round17.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:28 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 16: Streak afterglow (TEST ONLY)
+
+- **Round 16:** Slash linger stayed the same during a hit streak, so the streak did not extend the arc. Add PickaxeJuice.hitStreakAfterglow(streak) clamped to 0..0.24 and 1.0..1.14, and multiply slash seconds by it after the stage afterglow. Focused test `scripts/test/test_pickaxe_feel_pass4_round16.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:27 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 15: Streak pitch (TEST ONLY)
+
+- **Round 15:** Hit sounds stayed at the same flat pitch through a streak, so rapid hits did not lift. Add PickaxeJuice.hitStreakPitch(streak) clamped to 0..0.24 and 1.0..1.12, multiply the hit sound pitch by it in PickaxeJuiceClient, and update the pass 2 round 16 reach pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round15.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 14: Streak bar width (TEST ONLY)
+
+- **Round 14:** The impact accent bar kept the same width during a hit streak, so the frame did not read hotter on follow-up hits. Add PickaxeJuice.hitStreakBar(streak, width) clamped to 0..0.24 and 0.2..0.95, and widen the impact bar with it in PickaxeJuiceClient. Focused test `scripts/test/test_pickaxe_feel_pass4_round14.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 13: Streak reach (TEST ONLY)
+
+- **Round 13:** Hit streak heat brightened sparks but never pushed them further, so the hit moment did not grow across a combo. Add PickaxeJuice.hitStreakReach(streak, base) clamped to 0..0.24 and 1.2..3.4, and use it for spark reach in PickaxeJuiceClient. Focused test `scripts/test/test_pickaxe_feel_pass4_round13.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 12: Swing drop per stage (TEST ONLY)
+
+- **Round 12:** All three swings left the shoulder at the same height, so left and right diagonals lacked a deeper swing drop. Add SWING_DROP { 0, 0.012, 0.022 } and DROP_BLEND 0.10, swingDropFor(stage) clamped to 0..0.05, smooth st.drop toward the stage drop while swinging, pull lift down by swingDrop * carryWeight, expose drop in the pose and HG_PickCarryDrop, and initialize st.drop. Focused test `scripts/test/test_pickaxe_feel_pass4_round12.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 11: Release urgency (TEST ONLY)
+
+- **Round 11:** The later diagonals started their release with the same pull as the opener, so the combo did not build urgency. Add RELEASE_URGENCY { 1.0, 1.06, 1.14 } and releaseUrgencyFor(stage) clamped to 0.9..1.25, multiply offExtra by urgency in step, and keep the pass 2 release and rhythm pins. Focused test `scripts/test/test_pickaxe_feel_pass4_round11.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 10: Eased weight curve (TEST ONLY)
+
+- **Round 10:** The carry blend used a cubic smoothstep with an abrupt shoulder at both ends, so the pickaxe snapped at the start and stop of the blend. Add easeWeight(weight) using the quintic smootherstep clamped to 0..1, use it in step for eased, and update the pass 2 round 5 pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round10.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:23 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 09: Return hold per stage (TEST ONLY)
+
+- **Round 09:** All three swings waited the same beat after HG_SwingDone, so left and right diagonals returned on the same rhythm. Add RETURN_HOLD_STAGE { 0.04, 0.03, 0.055 } and returnHoldFor(stage) clamped to 0.01..0.12, use it for the return hold in step, and update the pass 2 round 19 pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round09.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:23 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 08: Return rhythm (TEST ONLY)
+
+- **Round 08:** Every swing returned to the shoulder at the same pace, so left and right diagonals lost their timing identity. Add RHYTHM_RETURN { 1.0, 0.94, 1.06 } and returnRhythmFor(stage) clamped to 0.85..1.25, scale the softened return pull by rhythmReturn in step, and update the pass 2 round 6 pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round08.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:20 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 07: Speed-scaled bob rates (TEST ONLY)
+
+- **Round 07:** Walk and sprint bob rates stayed fixed, so the cadence stopped tracking how fast the player actually moved. Add WALK_RATE_SPEED 0.35 and SPRINT_RATE_SPEED 0.25 and scale walkRate by pace and sprintRate by run before the waves are computed. Focused test `scripts/test/test_pickaxe_feel_pass4_round07.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:20 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 06: Landing hold (TEST ONLY)
+
+- **Round 06:** The landing dip started recovering on the same frame it hit, so the compression never registered. Add LAND_HOLD 0.06, count st.landHold while st.land is active, and only start easing st.land back after the hold elapses. Focused test `scripts/test/test_pickaxe_feel_pass4_round06.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:20 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 05: Sprint blend (TEST ONLY)
+
+- **Round 05:** Sprint ramped on the same fast walk blend, so the carry snapped into the sprint pose. Add RUN_BLEND 0.20 and smooth st.run with its own runBlend instead of the walk blend; update the pass 2 round 3 pin to the new line. Focused test `scripts/test/test_pickaxe_feel_pass4_round05.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:19 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 04: Idle drift (TEST ONLY)
+
+- **Round 04:** Standing still froze the carry in place, so the shoulder read posed instead of alive. Add IDLE_DRIFT 0.018, IDLE_DRIFT_RATE 0.7, IDLE_DRIFT_BEND 0.012 and feed slow sin/cos drift into side and bend scaled by carryWeight. Focused test `scripts/test/test_pickaxe_feel_pass4_round04.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:19 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 03: Acceleration lag (TEST ONLY)
+
+- **Round 03:** The carry only reacted to steady speed, so starting and stopping snaps jerked the pickaxe with the torso. Add ACCEL_SPEED 24, ACCEL_SWAY 0.03, ACCEL_BLEND 0.12, ACCEL_DEADZONE 4, track lastSpeed and smoothed st.accel in motionNow, shift back by accel * accelSway * carryWeight, expose accel in the pose and HG_PickCarryAccel, and clear it on detach. Focused test `scripts/test/test_pickaxe_feel_pass4_round03.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 02: Landing rebound (TEST ONLY)
+
+- **Round 02:** Landing dip only fell and never gave back lift, so the tool stuck low after touchdown. Add LAND_REBOUND 0.022 and add sin(land * pi) * landRebound * carryWeight to lift after the dip so the carry settles through a small overshoot. Focused test `scripts/test/test_pickaxe_feel_pass4_round02.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 01: Landing dip (TEST ONLY)
+
+- **Round 01:** Landing added no dip at all: the shoulder carry snapped flat on touchdown, so drops and jumps read weightless. Add LAND_DIP 0.06 and LAND_RECOVER 0.22, track wasAir in motionNow, ease st.land back to 0 after touchdown, fold land * landDip * carryWeight into dip, expose land in the pose and HG_PickCarryLand, and clear it on detach. Focused test `scripts/test/test_pickaxe_feel_pass4_round01.py` failed first then passed.
 ## Update 2026-12-17 14:31 Central (Thursday) (BUCK) - card pass 5 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files edited.

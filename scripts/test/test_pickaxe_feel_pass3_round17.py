@@ -10,7 +10,7 @@ class Round17ImpactPalette(unittest.TestCase):
         c = code(CLIENT)
         fn = c[c.index("local function impactFrameFlash"):c.index("local function shake")]
         self.assertIn("local hot = Juice.hitHot(stage)", fn)
-        self.assertIn("local warm = math.clamp((scale - 1) * 1.6 + finiteNumber(swing and swing.barWarm, 0), 0, 0.55)", fn)
+        self.assertIn("local warm = math.clamp((scale - 1) * 1.6 + finiteNumber(swing and swing.barWarm, 0) + Juice.hitStreakWarm(state.hitHeat), 0, 0.55)", fn)
         self.assertIn("impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228):Lerp(hot, warm)", fn)
         self.assertIn("local barColour = if typeof(CONFIG.impactBarColour) == \"Color3\" then CONFIG.impactBarColour else Color3.fromRGB(255, 238, 196)", fn)
         self.assertIn("impactBar.BackgroundColor3 = barColour:Lerp(hot, 0.5)", fn)
