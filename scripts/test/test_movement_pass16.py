@@ -353,8 +353,9 @@ class MovementPass16Test(unittest.TestCase):
         self.assertLess(self.stride_code.index("if not stanceAllows(character)"),
                         self.stride_code.index("state = capture(character)"))
         report = self.report()
-        for needle in ("vault", "stanceAllows", "stride"):
-            self.assertIn(needle, report.lower() if needle == "stanceAllows" else report)
+        self.assertIn("vault", report)
+        self.assertIn("stride", report)
+        self.assertIn("stanceallows", report.lower())
 
     # ------------------------------------------------------------------ round 14
     def test_round14_stride_nan_root_dt_and_look_guard(self) -> None:

@@ -261,13 +261,18 @@ local function frame(dt)
 		restore(state, true)
 		return
 	end
-	local here = root.Position
+	local here = root.Position; if here.X ~= here.X or here.Y ~= here.Y or here.Z ~= here.Z or math.abs(here.X) == math.huge or math.abs(here.Y) == math.huge or math.abs(here.Z) == math.huge then
+		restore(state, true)
+		state.lastPos = nil
+		return
+	end
 	local last = state.lastPos or here
 	state.lastPos = here
 	local delta = here - last
 	local flat = Vector3.new(delta.X, 0, delta.Z)
 	local magnitude = flat.Magnitude
-	local step = math.max(dt or 1 / 60, 1 / 240)
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 1 / 60 end
+	local step = math.max(dt, 1 / 240)
 	local speed = magnitude / step
 	if speed > 60 then
 		-- a teleport, not movement
@@ -275,9 +280,12 @@ local function frame(dt)
 		state.lastPos = here
 		return
 	end
-	local look = root.CFrame.LookVector
+	local look = root.CFrame.LookVector; if look.X ~= look.X or look.Y ~= look.Y or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Y) == math.huge or math.abs(look.Z) == math.huge then
+		restore(state, true)
+		return
+	end
 	local flatLook = Vector3.new(look.X, 0, look.Z)
-	if flatLook.Magnitude < 0.001 then
+	if flatLook.Magnitude ~= flatLook.Magnitude or flatLook.Magnitude < 0.001 then
 		restore(state, true)
 		return
 	end

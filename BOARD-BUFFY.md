@@ -1,3 +1,10 @@
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 14: MoveStride rejects NaN root, dt and look (TEST ONLY)**
+
+MoveStride.frame now restores base hip C0 and clears lastPos on NaN/inf root, falls back to 1/60 for NaN or negative dt, restores on NaN/inf look, and rejects NaN flat-look magnitude; round 13 test assertion fixed.
+Gait values, stride rows, priority 12 and PreSimulation pin kept, baseline OK; focused round 13 and 14 tests pass; TEST ONLY.
+
 ### [2026-12-17 05:51] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 13: MoveStride.stanceAllows steps aside during vault (TEST ONLY)**
