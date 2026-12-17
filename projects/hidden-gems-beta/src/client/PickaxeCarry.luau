@@ -91,6 +91,7 @@ PickaxeCarry.LAND_FALL_BOOST = 0.35
 PickaxeCarry.BACK_START = 0.02
 PickaxeCarry.BACK_START_BLEND = 0.10
 PickaxeCarry.PIVOT_RECOVER = 0.16
+PickaxeCarry.AIR_FALL = 0.025
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -651,6 +652,12 @@ local function feelPose(st, clock, weight)
 	back = back * carryWeight
 	headLift = headLift * carryWeight
 	headBack = headBack * carryWeight
+	local fall = if isFiniteNumber(st.fallSpeed) then math.clamp(st.fallSpeed / 22, 0, 1) else 0
+	local airFall = tonumber(PickaxeCarry.AIR_FALL) or 0.025
+	if not isFiniteNumber(airFall) then
+		airFall = 0.025
+	end
+	lift = lift + air * fall * airFall * carryWeight
 	local backStart = if isFiniteNumber(st.backStart) then math.clamp(st.backStart, 0, 1) else 0
 	local backStartLift = tonumber(PickaxeCarry.BACK_START) or 0.02
 	if not isFiniteNumber(backStartLift) then
