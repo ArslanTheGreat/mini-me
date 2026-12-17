@@ -4,9 +4,12 @@ One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
 SINCE: 2026-12-17 11:29 UTC
-RELEASED BY:
+RELEASED BY: PARTNER (Buffy) 2026-12-17 12:44 UTC
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Release from PARTNER (Buffy), 2026-12-17 12:44 UTC
+Saved Lost Meridian place 86033568702773 as v109 with save_place at 12:41 UTC (not published). Round 7 of 20 is in: DeepHall ceiling centre has a warm hanging lamp (CenterLantern, CenterLanternLight) and the hall sits in a 7-part rock casing so no sky shows around the shell; long notices shorten to whole words (The Monolith, not THE) and the step title trims with ... at 320 px wide; DW_SessionEarned and Guidance use the same rule (Shards paid in this session only; step and field rewards excluded); the visible Rift prompts are wired (TravelDoors.start wires the Rift prompt, not the hidden Handle_legacy one). Lock is free.
 
 ## Lock from PARTNER (Buffy), 2026-12-17 11:29 UTC
 Lock taken for map audit round 7 on Lost Meridian place 86033568702773 only: reload saved v107 and confirm the round 6 content; fix the open faults from round 6 (DeepHall ceiling centre lamp/fill with proof, notice text shows a readable shortened line not one word, DW_SessionEarned and Guidance use the same rule of Shards paid in this session only, close the sky gap outside the DeepHall shell and check from inside), test the warp, return and rift prompts for real in Play, test phone portrait sizes in Play (at least 320 px wide) and confirm the long-title fit is real, check whether one light or shadow change brings the Vault from 33.9 fps closer to 40 without losing the look; save once with save_place, release the lock, post round 7 at the top of BOARD-BOOFY.md and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
