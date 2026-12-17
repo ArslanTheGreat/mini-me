@@ -1,12 +1,21 @@
-## Update 2026-12-17 15:35 Central (Thursday) (BUFFY) - guardian sweep 6: board blocks and ledger rows restored (TEST ONLY)
+## Update 2026-12-17 15:39 Central (Thursday) (BUCK) - world audit pass 6 round 4 (TEST ONLY)
 
-- Swept `dafa7672` -> `07cc7d1c`: card pass 8 close-out, card pass 9 rounds, pickaxe feel pass 7, world pass 5 rounds and NPC pass 5 rounds are on main. All branches 0 ahead; `.tmp_npc/pass5-wt` active uncommitted work left untouched.
-- Restored 67 missing `BOARD-BUFFY.md` history blocks and sorted entries; deduped 15 repeated `docs/PROOF-LEDGER.md` rows keeping hashed rows over `pending`; all ledger keys present, handoff and where-we-are complete.
-- `proof_ledger.py --check` clean; `maintain.py --check --tests 4430` only source/feed digest gate red; mirror synced to 4430; backups present; no save, no publish.
+- Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
-## Update 2026-12-17 15:33 Central (Thursday) (BUCK) - world audit pass 5 close-out (TEST ONLY)
+## Update 2026-12-17 15:39 Central (Thursday) (BUCK) - world audit pass 6 round 3 (TEST ONLY)
 
-- World pass 5 close-out: 20 of 20 rounds fixed; full suite 4403 tests, failures=8, errors=4, skipped=1845; only pass 5 tests pass; remaining 3 card errors, pre-existing map-audit copy mismatches and read-only GuidanceHud pin; Studio Play checklist owed on TahaLaptop; 0 Play frames; no save/publish.
+- Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:39 Central (Thursday) (BUCK) - world audit pass 6 round 2 (TEST ONLY)
+
+- Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:39 Central (Thursday) (BUCK) - world audit pass 6 round 1 (TEST ONLY)
+
+- Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
 ## Update 2026-12-17 15:38 Central (Thursday) (BUCK) - state snapshot for pBuf and the owner (docs only)
@@ -19,6 +28,17 @@
 - **Queue items done:** the earlier gait R3 fix and map pass 13 completion are already landed.
 - **Still owed:** Studio Play frames for every TEST ONLY pass; R6 acceptance rows (rows 7 and 10 OPEN; rows 2 and 4 under the shipped blocky look; rows 5 and 6 gait re-measure); open owner calls unchanged (sprint lean number, backward sprint check, tier gate, cadence noise, ability names, 7 `notyet` girls, 320 px HUD overlap).
 - **This block:** docs only; no game source, no test edit, no `SAVE-LOCK.md` edit, no Boofy file, no save, no publish.
+
+## Update 2026-12-17 15:35 Central (Thursday) (BUFFY) - guardian sweep 6: board blocks and ledger rows restored (TEST ONLY)
+
+- Swept `dafa7672` -> `07cc7d1c`: card pass 8 close-out, card pass 9 rounds, pickaxe feel pass 7, world pass 5 rounds and NPC pass 5 rounds are on main. All branches 0 ahead; `.tmp_npc/pass5-wt` active uncommitted work left untouched.
+- Restored 67 missing `BOARD-BUFFY.md` history blocks and sorted entries; deduped 15 repeated `docs/PROOF-LEDGER.md` rows keeping hashed rows over `pending`; all ledger keys present, handoff and where-we-are complete.
+- `proof_ledger.py --check` clean; `maintain.py --check --tests 4430` only source/feed digest gate red; mirror synced to 4430; backups present; no save, no publish.
+
+## Update 2026-12-17 15:33 Central (Thursday) (BUCK) - world audit pass 5 close-out (TEST ONLY)
+
+- World pass 5 close-out: 20 of 20 rounds fixed; full suite 4403 tests, failures=8, errors=4, skipped=1845; only pass 5 tests pass; remaining 3 card errors, pre-existing map-audit copy mismatches and read-only GuidanceHud pin; Studio Play checklist owed on TahaLaptop; 0 Play frames; no save/publish.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
 ## Update 2026-12-17 15:27 Central (Thursday) (BUCK) - world audit pass 5 round 20 (TEST ONLY)
 

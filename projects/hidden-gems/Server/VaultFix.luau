@@ -138,6 +138,25 @@ function Vault.start()
 	end
 	print(string.format("[Fix] narrowed the room: %d parts, about 30 wide and 50 long", made))
 
+	-- Round 15: the thin strip between the east pack stones (x 4375.3) and Tier_vault.Wall (x 4378)
+	-- was a dead-end pocket that snagged players at (4376.2, -114.95, 1135.4). Plug it completely.
+	local oldPlug = workspace:FindFirstChild("HG_VaultPocketPlug")
+	if oldPlug then
+		oldPlug:Destroy()
+	end
+	local plug = Instance.new("Part")
+	plug.Name = "HG_VaultPocketPlug"
+	plug.Anchored = true
+	plug.CanCollide = true
+	plug.CanQuery = false
+	plug.CanTouch = false
+	plug.CastShadow = false
+	plug.Transparency = 1
+	plug.Size = Vector3.new(2.4, 12, 80)
+	plug.CFrame = CFrame.new(cx + 28.9, floorY + 5, cz - 3)
+	plug.Parent = workspace
+	print(string.format("[Fix] vault pocket plug at (%.1f, %.1f, %.1f)", cx + 28.9, floorY + 5, cz - 3))
+
 	-- the shaft of light: 4.5 studs wide, falling on the seams
 	local dress = workspace:FindFirstChild("HG_VaultDress")
 	local shaft = dress and dress:FindFirstChild("Shaft of light")

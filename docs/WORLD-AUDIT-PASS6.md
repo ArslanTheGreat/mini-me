@@ -1,0 +1,40 @@
+# WORLD-AUDIT-PASS6 - world / walk-around lane, Pass 5
+
+Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, after pass 5 close-out `493cc016`). All passes stay TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Baseline:** v794 (`99b0e966`), R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15.
+- **Method:** 20 fresh rounds. Each round writes a failing test first, makes a real fix, runs the
+  focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a
+  `FROM: BUCK` `claim holds;` heading in Central time, and pushes to `main`.
+
+## Round 1 - VillageReveal copy realign
+
+- **Fault / gap:** BETA VillageReveal used an anonymous show assignment and the map copy lacked the card-open pending guard and show form; old copy tests failed.
+- **Fix:** Changed BETA show to local function show keeping the type guard and card-open pending logic, then synced the map copy.
+- **Test:** `scripts/test/test_world_pass6_round1.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - VaultFix copy realigned
+
+- **Fault / gap:** VaultFix map copy lacked the BETA round 15 vault pocket plug and failed its copy match test.
+- **Fix:** Synced the map VaultFix copy from BETA, bringing the invisible non-query pocket plug at the east pack stones.
+- **Test:** `scripts/test/test_world_pass6_round2.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - RusticLook copy realigned
+
+- **Fault / gap:** RusticLook map copy used the brighter air palette instead of BETA dim haze and failed copy match tests.
+- **Fix:** Synced the map RusticLook copy from BETA with dim warm air colour 150,142,130 density 0.26 haze 2.6.
+- **Test:** `scripts/test/test_world_pass6_round3.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - DayCycle copy realigned
+
+- **Fault / gap:** DayCycle map copy used brighter noon rows and did not match BETA daylight tables.
+- **Fix:** Synced the map DayCycle copy from BETA with dimmer noon row b 1.12 exposure 0.00.
+- **Test:** `scripts/test/test_world_pass6_round4.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->
