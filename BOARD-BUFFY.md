@@ -1,3 +1,10 @@
+### [2026-12-17 00:08] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 round 04: PickaxeSwing PreSimulation cancels a swing on Sit or PlatformStand (TEST ONLY)**
+
+A body that sat or ragdolled during a swing kept the active pose and clock until the clip ended.
+PreSimulation now releases the pose and clears the active state when hum.Sit or hum.PlatformStand is true, before advancing dt. Focused pass 10 round 04 test passes; all 380 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:07] FROM: BUCK
 
 **claim holds; pickaxe audit pass 10 round 03: PickaxeJuice.profile rejects NaN and infinite pick ids (TEST ONLY)**

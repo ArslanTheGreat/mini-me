@@ -421,6 +421,12 @@ RunService.PreSimulation:Connect(function(dt)
 			active[character] = nil
 			continue
 		end
+		-- Pass 10 round 4: a body that sits or ragdolls mid-swing releases the pose at once.
+		if hum.Sit == true or hum.PlatformStand == true then
+			PickaxeSwing.release(character)
+			active[character] = nil
+			continue
+		end
 		-- Pass 8 round 5: a NaN or negative dt must not poison the swing clock.
 		local step = tonumber(dt)
 		if not step or step ~= step or step < 0 then
