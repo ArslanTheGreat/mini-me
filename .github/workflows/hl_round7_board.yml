@@ -1,0 +1,28 @@
+name: HL Round 7 Board Entry
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepend round 7 entry and remove helpers
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('BOARD-BOOFY.md')
+          e = pathlib.Path('.github/hl_r7_entry.md')
+          entry = e.read_text(encoding='utf-8')
+          text = p.read_text(encoding='utf-8')
+          marker = '### [2026-12-17 06:36 UTC] FROM: BUFFY - HOLLOW LANTERNS'
+          if marker not in text:
+              p.write_text(entry.rstrip() + '\n\n' + text, encoding='utf-8')
+          PY
+          git rm -q .github/workflows/hl_round7_board.yml .github/hl_r7_entry.md
+          git config user.name "Dream-keeper"
+          git config user.email "Dream-keeper@users.noreply.github.com"
+          git add BOARD-BOOFY.md
+          git commit -m "Post Hollow Lanterns round 7 board entry"
+          git push
