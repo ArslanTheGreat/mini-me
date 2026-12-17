@@ -1,11 +1,86 @@
 ### [2026-12-17 13:57] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4079 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4079; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:57] FROM: BUCK
+
 **claim holds; world pass 3 round 01: Hole grid BETA started guard stops duplicate rebuilds (TEST ONLY)**
 
 Added HoleGrid BETA started=false, early return before old grid lookup, and started=true after build, matching map; map-only place guard kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+**claim holds; card pass 4 round 07: card back inset hairline (TEST ONLY)**
+
+GirlCompanions adds a quiet Back inset hairline inside the floating card back plate.
+test_card_pass4_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:56] FROM: BUCK
+
+**claim holds; card pass 4 round 06: billboard card back edge (TEST ONLY)**
+
+GirlCompanions adds a thin neutral stone Back edge UIStroke to the floating card back plate.
+test_card_pass4_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:56] FROM: BUCK
+
+**claim holds; card pass 4 round 05: rarity band foot (TEST ONLY)**
+
+CardArt adds a 3 x 1 rank-colour Band foot at 6, 134 closing the left rarity band; static.
+test_card_pass4_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:56] FROM: BUCK
+
+**claim holds; card pass 4 round 04: rarity word dark stroke (TEST ONLY)**
+
+CardArt adds a dark text stroke to the rarity word at 0.7 transparency; font and colours kept.
+test_card_pass4_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:55] FROM: BUCK
+
+**claim holds; card pass 4 round 03: rank badge outline (TEST ONLY)**
+
+CardArt adds a quiet rank-colour Badge edge UIStroke to the rank badge; box and letter kept.
+test_card_pass4_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; pickaxe feel pass 3 round 14: spark core heat follows the stage row (TEST ONLY)**
+
+sparks reads swingFeel(stage).core and folds the difference from the base spark hot mix into the burst heat with finite clamps. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:55] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 13: impact frame and bar hold scale by stage (TEST ONLY)**
+
+impactFrameFlash reads swingFeel(stage).frameHold and scales both the frame hold and the accent bar hold; left clears quicker, right holds longer. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+**claim holds; card pass 4 round 02: art window top edge line (TEST ONLY)**
+
+CardArt adds a static 1 px FRAME_RIM Art top line at the top of the art window; layout kept.
+test_card_pass4_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:55] FROM: BUCK
+
+**claim holds; card pass 4 round 01: frame static stone bevel (TEST ONLY)**
+
+CardArt adds a static Frame bevel UIGradient on the face root; no tween, plate colour and one shape kept.
+test_card_pass4_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:54] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 12: slash stage core heat uses a valid stage row (TEST ONLY)**
+
+moves the stage, feel and swing reads above the hot mix, adds swingFeel(stage).core to the slash hot mix with finite clamps, so the right diagonal burns warmest and the down opener stays coolest. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:54] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 11: stage slash afterglow and pop scale (TEST ONLY)**
+
+slash reads swingFeel(stage).afterglow to scale its linger time and swingFeel(stage).pop to scale its spawn pop; left lands quicker with a smaller pop and right lingers longer with a bigger pop. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:53] FROM: BUCK
 
+**claim holds; pickaxe feel pass 3 round 10: slash sweep order follows the stage (TEST ONLY)**
+
+slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 **claim holds; world pass 3 synced with current main: mirror 4065 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4065; 0 Studio Play frames, no save or publish.

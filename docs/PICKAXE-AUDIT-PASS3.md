@@ -58,3 +58,33 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round09.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 10 — slash sweep order follows the stage
+- Fault: all three swings faded their slash segments in the same order, so the left diagonal did not sweep into the right diagonal.
+- Fix: slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round10.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 11 — stage slash afterglow and pop scale
+- Fault: the slash kept one linger time and one pop scale for all three swings, so the left and right hits did not read quicker or heavier.
+- Fix: slash reads swingFeel(stage).afterglow to scale its linger time and swingFeel(stage).pop to scale its spawn pop; left lands quicker with a smaller pop and right lingers longer with a bigger pop.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round11.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 12 — slash stage core heat uses a valid stage row
+- Fault: slash read feel.hotMix before the stage block declared it, so the stage multiplier was lost at runtime and the slash core had no stage heat.
+- Fix: moves the stage, feel and swing reads above the hot mix, adds swingFeel(stage).core to the slash hot mix with finite clamps, so the right diagonal burns warmest and the down opener stays coolest.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round12.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 13 — impact frame and bar hold scale by stage
+- Fault: the impact frame and accent bar stayed on one fixed hold for all three swings, so the impact did not grow with the third hit or snap off quicker on the left.
+- Fix: impactFrameFlash reads swingFeel(stage).frameHold and scales both the frame hold and the accent bar hold; left clears quicker, right holds longer.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round13.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 14 — spark core heat follows the stage row
+- Fault: sparks used one hot mix for all three swings, so the third hit did not throw a hotter burst than the opener.
+- Fix: sparks reads swingFeel(stage).core and folds the difference from the base spark hot mix into the burst heat with finite clamps.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round14.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

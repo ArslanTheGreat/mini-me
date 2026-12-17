@@ -1,8 +1,37 @@
+## Update 2026-12-17 13:57 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4079 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 13:57 Central (Thursday) (BUCK) - world audit pass 2 round 01 (TEST ONLY)
 
 - **Round 1:** HoleGrid BETA now has the map copy's started guard (`server/HoleGrid.luau`) so a second start does not rebuild HG_HoleGrid; map place guard unchanged; test_world_pass3_round1 failed first then 2 OK.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
+
+## Update 2026-12-17 13:56 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 14: spark core heat follows the stage row (TEST ONLY)
+
+- **Round 14:** sparks used one hot mix for all three swings, so the third hit did not throw a hotter burst than the opener. sparks reads swingFeel(stage).core and folds the difference from the base spark hot mix into the burst heat with finite clamps. Focused test `scripts/test/test_pickaxe_feel_pass3_round14.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:55 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 13: impact frame and bar hold scale by stage (TEST ONLY)
+
+- **Round 13:** the impact frame and accent bar stayed on one fixed hold for all three swings, so the impact did not grow with the third hit or snap off quicker on the left. impactFrameFlash reads swingFeel(stage).frameHold and scales both the frame hold and the accent bar hold; left clears quicker, right holds longer. Focused test `scripts/test/test_pickaxe_feel_pass3_round13.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:54 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 12: slash stage core heat uses a valid stage row (TEST ONLY)
+
+- **Round 12:** slash read feel.hotMix before the stage block declared it, so the stage multiplier was lost at runtime and the slash core had no stage heat. moves the stage, feel and swing reads above the hot mix, adds swingFeel(stage).core to the slash hot mix with finite clamps, so the right diagonal burns warmest and the down opener stays coolest. Focused test `scripts/test/test_pickaxe_feel_pass3_round12.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:54 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 11: stage slash afterglow and pop scale (TEST ONLY)
+
+- **Round 11:** the slash kept one linger time and one pop scale for all three swings, so the left and right hits did not read quicker or heavier. slash reads swingFeel(stage).afterglow to scale its linger time and swingFeel(stage).pop to scale its spawn pop; left lands quicker with a smaller pop and right lingers longer with a bigger pop. Focused test `scripts/test/test_pickaxe_feel_pass3_round11.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:53 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 10: slash sweep order follows the stage (TEST ONLY)
+
+- **Round 10:** all three swings faded their slash segments in the same order, so the left diagonal did not sweep into the right diagonal. slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger. Focused test `scripts/test/test_pickaxe_feel_pass3_round10.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 ## Update 2026-12-17 13:53 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4065 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

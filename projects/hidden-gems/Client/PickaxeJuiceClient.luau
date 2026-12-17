@@ -420,8 +420,25 @@ local function slash(at: Vector3, colour: Color3)
 		seconds = 1.0
 	end
 	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
+	local stage = 1
+	local character = state.character
+	if character then
+		local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage")
+		stage = tonumber(rawStage) or 1
+		if stage ~= stage or stage == math.huge or stage == -math.huge then
+			stage = 1
+		end
+		stage = math.clamp(math.floor(stage), 1, 3)
+	end
+	local feel = Juice.stageFeel(stage)
+	local swing = Juice.swingFeel(stage)
+	local sweep = finiteNumber(swing and swing.sweep, 0)
+	local afterglow = math.clamp(finiteNumber(swing and swing.afterglow, 1), 0.7, 1.3)
+	seconds = seconds * afterglow
+	local core = math.clamp(finiteNumber(swing and swing.core, 0.45), 0, 0.95)
 	local hotColour = Color3.fromRGB(255, 250, 236)
 	local hotMix = math.clamp(finiteNumber(CONFIG.slashHotMix, 0.45) * (if feel and feel.hotMix then feel.hotMix / 0.45 else 1), 0, 0.95)
+	hotMix = math.clamp(hotMix + (core - 0.45), 0, 0.95)
 	state.nextSlash = state.nextSlash % #made.slash + 1
 	local slot = made.slash[state.nextSlash]
 	slot.token += 1
@@ -434,7 +451,6 @@ local function slash(at: Vector3, colour: Color3)
 	table.clear(slot.tweens)
 	local span = math.rad(CONFIG.slashSpanDeg)
 	local count = #slot.parts
-	local character = state.character
 	local camera = workspace.CurrentCamera
 	local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
 	if typeof(look) ~= "Vector3" or look.X ~= look.X or look.Y ~= look.Y or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Y) == math.huge or math.abs(look.Z) == math.huge or look.Magnitude < 0.05 then
@@ -442,16 +458,6 @@ local function slash(at: Vector3, colour: Color3)
 		look = if root then root.CFrame.LookVector else Vector3.new(0, 0, -1)
 	end
 	local center = at - look * 0.45 + Vector3.new(0, 0.2, 0)
-	local stage = 1
-	if character then
-		local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage")
-		stage = tonumber(rawStage) or 1
-		if stage ~= stage or stage == math.huge or stage == -math.huge then
-			stage = 1
-		end
-		stage = math.clamp(math.floor(stage), 1, 3)
-	end
-	local feel = Juice.stageFeel(stage)
 	span = span * feel.spanScale
 	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
 	tiltDeg = tiltDeg + feel.extraTilt
@@ -466,6 +472,8 @@ local function slash(at: Vector3, colour: Color3)
 		local taper = math.clamp(finiteNumber(CONFIG.slashTaper, 0.55), 0, 0.9)
 		local thin = thickness * (1 - taper * (1 - t))
 		local scaleFrom = math.clamp(finiteNumber(CONFIG.slashScaleFrom, 1.12), 1, 1.4)
+		local pop = math.clamp(finiteNumber(swing and swing.pop, 1), 0.7, 1.4)
+		scaleFrom = math.clamp(1 + (scaleFrom - 1) * pop, 1, 1.6)
 		arc.Size = Vector3.new(length * scaleFrom, thin * scaleFrom, CONFIG.slashDepth * scaleFrom)
 		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
 		arc.Color = safeColour
@@ -475,7 +483,8 @@ local function slash(at: Vector3, colour: Color3)
 		local tailAlpha = math.clamp(finiteNumber(CONFIG.slashTailAlpha, 0.38), 0.08, 0.9)
 		arc.Transparency = math.min(1, arc.Transparency + (tailAlpha - arc.Transparency) * (1 - t))
 		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
-		local delay = (i - 1) * stagger
+		local order = if sweep < 0 then count - i else i - 1
+		local delay = order * stagger
 		local function startFade()
 			if slot.token ~= token then
 				return
@@ -535,9 +544,12 @@ local function sparks(at: Vector3, colour: Color3)
 	end
 	stage = math.clamp(math.floor(stage), 1, 3)
 	local feel = Juice.stageFeel(stage)
+	local swing = Juice.swingFeel(stage)
+	local core = math.clamp(finiteNumber(swing and swing.core, 0.55), 0, 0.95)
 	local bias = math.clamp(finiteNumber(feel and feel.sparkBias, 0), -1, 1)
 	local up = math.clamp(finiteNumber(feel and feel.sparkUp, 1), 0.5, 1.5)
 	local hotMix = math.clamp(finiteNumber(CONFIG.sparkHotMix, 0.55), 0, 0.95)
+	hotMix = math.clamp(hotMix + (core - 0.55), 0, 0.95)
 	local spinDeg = math.clamp(finiteNumber(CONFIG.sparkSpinDeg, 95), 0, 180)
 	local waveAmp = math.clamp(finiteNumber(CONFIG.sparkWave, 0.10), 0, 0.35)
 	local sizeJitter = math.clamp(finiteNumber(CONFIG.sparkSizeJitter, 0.35), 0, 0.8)
@@ -602,6 +614,17 @@ local function impactFrameFlash()
 	end
 	table.insert(impactTimes, clockNow)
 	local seconds = Juice.linger("impactFrameSeconds", 0.06)
+	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
+	local stage = tonumber(rawStage) or 1
+	if stage ~= stage or stage == math.huge or stage == -math.huge then
+		stage = 1
+	end
+	stage = math.clamp(math.floor(stage), 1, 3)
+	local feel = Juice.stageFeel(stage)
+	local swing = Juice.swingFeel(stage)
+	local frameHold = math.clamp(finiteNumber(swing and swing.frameHold, 1), 0.75, 1.35)
+	seconds = seconds * frameHold
+	local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)
 	state.impactToken += 1
 	local token = state.impactToken
 	impactFrame.Visible = true
@@ -610,14 +633,6 @@ local function impactFrameFlash()
 	impactTint.Contrast = CONFIG.impactFrameContrast
 	impactTint.Saturation = CONFIG.impactFrameSaturation
 	impactTint.Enabled = true
-	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
-	local stage = tonumber(rawStage) or 1
-	if stage ~= stage or stage == math.huge or stage == -math.huge then
-		stage = 1
-	end
-	stage = math.clamp(math.floor(stage), 1, 3)
-	local feel = Juice.stageFeel(stage)
-	local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)
 	impactTint.Brightness = math.clamp(impactTint.Brightness * scale, 0, 0.6)
 	impactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)
 	impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)
@@ -625,7 +640,7 @@ local function impactFrameFlash()
 	if Juice.on("impactBar") then
 		local barWidth = math.clamp(finiteNumber(feel and feel.barWidth, finiteNumber(CONFIG.impactBarWidth, 0.72)), 0.2, 0.95)
 		local barHeight = math.clamp(finiteNumber(CONFIG.impactBarHeight, 0.012), 0.004, 0.05)
-		local barSeconds = Juice.linger("impactBarSeconds", 0.14)
+		local barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold
 		impactBar.Position = UDim2.fromScale(0.5, 0.5)
 		impactBar.Size = UDim2.new(barWidth * scale, 0, barHeight, 0)
 		impactBar.BackgroundColor3 = if typeof(CONFIG.impactBarColour) == "Color3" then CONFIG.impactBarColour else Color3.fromRGB(255, 238, 196)

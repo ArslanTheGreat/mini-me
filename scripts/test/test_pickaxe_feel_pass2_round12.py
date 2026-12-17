@@ -17,11 +17,11 @@ class Round12SlashSweep(unittest.TestCase):
         self.assertIn("local tailAlpha = math.clamp(finiteNumber(CONFIG.slashTailAlpha, 0.38), 0.08, 0.9)", sl)
         self.assertIn("arc.Transparency = math.min(1, arc.Transparency + (tailAlpha - arc.Transparency) * (1 - t))", sl)
         self.assertIn("local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)", sl)
-        self.assertIn("local delay = (i - 1) * stagger", sl)
+        self.assertIn("local delay = order * stagger", sl)
         self.assertIn("local function startFade()", sl)
         self.assertIn("if slot.token ~= token then", sl)
         self.assertIn("task.delay(delay, startFade)", sl)
-        self.assertLess(sl.index("local delay = (i - 1) * stagger"), sl.index("startFade()"))
+        self.assertLess(sl.index("local delay = order * stagger"), sl.index("startFade()"))
         self.assertGreater(0.38, 0.08)
 if __name__ == "__main__":
     unittest.main()
