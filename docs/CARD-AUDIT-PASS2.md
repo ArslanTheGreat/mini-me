@@ -119,4 +119,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round15.py` failed first, then passed; pass 1 round 6 and card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - contrast pass for readable text
+
+- **Fault / gap:** name and stat inks were readable but left contrast on the table for small phone screens: `PAPER #F5F1E6` on the title bar was about 13.6:1 and `LINE_INK #CEC6BA` on the text box about 10.9:1.
+- **Fix:** brightened the neutral inks to `PAPER #FCF8EE` (252, 248, 238) and `LINE_INK #E0D9CE` (224, 217, 206); both stay neutral stone (range <= 24). Contrast now measures 14.44:1 for the name, 13.20:1 for the stat line, and every rank colour stays >= 6.37:1 on the rarity strip. Rank colours were not changed (pinned by `test_card_plate`).
+- **Test:** `scripts/test/test_card_pass2_round16.py` failed first, then passed; all 20 pass 1 round tests and card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

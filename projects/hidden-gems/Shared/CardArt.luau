@@ -171,8 +171,8 @@ local TITLE_BAR_INK = Color3.fromRGB(42, 36, 32) -- #2A2420, the title bar at th
 local TITLE_HIGHLIGHT_INK = Color3.fromRGB(78, 70, 62) -- #4E463E, top bevel highlight
 local RARITY_BAR_INK = Color3.fromRGB(25, 22, 20) -- #191614, the rarity strip
 local TEXT_BOX_INK = Color3.fromRGB(22, 19, 17) -- #161311, the framed text box
-local PAPER = Color3.fromRGB(245, 241, 230) -- #F5F1E6, the name
-local LINE_INK = Color3.fromRGB(206, 198, 186) -- #CEC6BA
+local PAPER = Color3.fromRGB(252, 248, 238) -- #FCF8EE, the name (pass 232: brighter for small screens)
+local LINE_INK = Color3.fromRGB(224, 217, 206) -- #E0D9CE, stat line (pass 232: brighter contrast)
 local PAGE_INK = Color3.fromRGB(246, 240, 230)
 
 -- Rank per rarity: the band colour and the shape token that carries the rank when colour cannot.

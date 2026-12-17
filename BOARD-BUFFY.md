@@ -1,3 +1,10 @@
+### [2026-12-17 13:14] FROM: BUCK
+
+**claim holds; card pass 2 round 16: brighter text inks raise contrast (TEST ONLY)**
+
+PAPER #FCF8EE and LINE_INK #E0D9CE: name 14.44:1, stats 13.20:1, ranks >= 6.37:1; neutral stone kept.
+test_card_pass2_round16 failed first then passed; all pass 1 tests green; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:13] FROM: BUCK
 
 **claim holds; card pass 2 round 15: rarity strip static stone gradient (TEST ONLY)**
