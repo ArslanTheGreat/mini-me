@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 09: shared stage feel table (TEST ONLY)**
+
+Fault: the three swings had no shared feel rows for slash shape, spark bias, impact scale or bar width. Fix: adds PickaxeJuice.STAGE_FEEL with down/left/right rows and a finite clamping PickaxeJuice.stageFeel(stage) helper; down is baseline, left adds tilt and left spark bias, right adds radius, length, thickness, hot mix, impact scale and bar width.
+Focus test test_pickaxe_feel_pass2_round09 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 08: three-swing release rhythm (TEST ONLY)**
 
 Fault: stages 2 and 3 left the shoulder at the same speed as the straight-down opener, so the three-swing rhythm did not build. Fix: adds RHYTHM_RELEASE { 1.0, 1.08, 1.16 } and rhythmFor(stage) with finite clamp; step reads HG_ComboStage or HG_SwingStage, scales the off-shoulder release by stage rhythm, publishes HG_PickCarryStage and clears it on cleanup.

@@ -52,3 +52,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round08.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 09 — shared three-swing stage feel table
+- Fault: the three swings had no shared feel rows for slash shape, spark bias, impact scale or bar width.
+- Fix: adds PickaxeJuice.STAGE_FEEL with down/left/right rows and a finite clamping PickaxeJuice.stageFeel(stage) helper; down is baseline, left adds tilt and left spark bias, right adds radius, length, thickness, hot mix, impact scale and bar width.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round09.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

@@ -138,6 +138,23 @@ function PickaxeJuice.fxSummary(): string
 		PickaxeJuice.linger("slashSeconds", 1.0))
 end
 
+-- Pickaxe feel pass 2: one shared feel row for each of the three swings.
+-- Straight down opens, left diagonal sweeps harder, right diagonal finishes with the widest and brightest hit.
+PickaxeJuice.STAGE_FEEL = {
+	{ key = "down", extraTilt = 0, spanScale = 1.08, radiusScale = 1.02, lengthScale = 1.05, thicknessScale = 1.08, hotMix = 0.34, sparkBias = 0.0, sparkUp = 1.05, impactScale = 1.0, barWidth = 0.62 },
+	{ key = "left", extraTilt = -3, spanScale = 0.94, radiusScale = 1.0, lengthScale = 0.98, thicknessScale = 1.0, hotMix = 0.46, sparkBias = -0.34, sparkUp = 1.0, impactScale = 1.18, barWidth = 0.72 },
+	{ key = "right", extraTilt = 3, spanScale = 0.94, radiusScale = 1.08, lengthScale = 1.12, thicknessScale = 1.12, hotMix = 0.58, sparkBias = 0.34, sparkUp = 0.92, impactScale = 1.34, barWidth = 0.82 },
+}
+
+function PickaxeJuice.stageFeel(stage): any
+	local n = tonumber(stage) or 1
+	if not n or n ~= n or n == math.huge or n == -math.huge then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, #PickaxeJuice.STAGE_FEEL)
+	return PickaxeJuice.STAGE_FEEL[n]
+end
+
 function PickaxeJuice.profile(pick): any
 	local n = tonumber(pick)
 	-- Pass 10 round 3: NaN or infinite pick ids fall back to the first profile.
