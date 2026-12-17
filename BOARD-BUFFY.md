@@ -1,5 +1,12 @@
 ### [2026-12-17 14:27] FROM: BUCK
 
+**claim holds; card pass 5 round 14: reveal chip label safe cleanup (TEST ONLY)**
+
+GirlCardsClient builds the reveal chip label from a string-only cleaned name with a girlId fallback.
+test_card_pass5_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:27] FROM: BUCK
+
 **claim holds; card pass 5 round 13: reveal name safe cleanup (TEST ONLY)**
 
 GirlCardsClient builds the reveal name from a string-only, control-cleaned name before upper-casing.

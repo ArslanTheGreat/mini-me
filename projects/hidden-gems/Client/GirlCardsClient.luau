@@ -540,7 +540,12 @@ local function announceCard(girlId)
 	local girl = girlById(girlId)
 	pendingGirl = girlId
 	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
-	revealChip.Text = "New card: " .. ((girl and girl.name) or tostring(girlId)) .. "  -  tap"
+	local chipName = girl and type(girl.name) == "string" and girl.name or ""
+	chipName = string.gsub(chipName, "%c+", " ")
+	if chipName == "" then
+		chipName = tostring(girlId)
+	end
+	revealChip.Text = "New card: " .. chipName .. "  -  tap"
 	revealChip.Visible = true
 	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
 end

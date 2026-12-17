@@ -103,4 +103,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round13.py` failed first, then passed; pass 3 round 9 and pass 4 round 10 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - reveal chip label safe cleanup
+
+- **Fault / gap:** the reveal chip joined `girl.name` straight into a string, so a table name could raise on concat and control characters reached the chip label.
+- **Fix:** in `announceCard`, build `chipName` from a string-only name, clean control runs to spaces, fall back to `tostring(girlId)` when empty, then set the chip text. Chip size, position, truncation, corner and stroke stay.
+- **Test:** `scripts/test/test_card_pass5_round14.py` failed first, then passed; pass 3 round 9 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
