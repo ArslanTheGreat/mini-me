@@ -1,0 +1,12 @@
+# Floating-cards pass 8 - distance feel, frame depth, plate clarity, short phones and safe edges (TEST ONLY)
+
+Pass 8 follows pass 7 on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test, records proof here and one ledger row, adds a `FROM: BUCK` heading in Central time, commits, merges `origin/main` and pushes.
+
+Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish. Static polish rules kept: no tween, no animated finish, no gold or purple frame, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours. All rounds TEST ONLY, 0 Studio Play frames.
+
+## Round 1 - billboard outer shadow at distance
+
+- **Fault / gap:** a bright sky or pale stone left only the single drop frame around the floating card, so the back could blend into the background at distance.
+- **Fix:** add a neutral outer Back shadow frame at 1.14 x 1.12 behind Back drop with corner 0.1 and 0.72 transparency; back size, edge and inset kept.
+- **Test:** `scripts/test/test_card_pass8_round01.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 13-line back shadow block present. TEST ONLY, 0 Studio Play frames.

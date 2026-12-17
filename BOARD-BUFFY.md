@@ -1,3 +1,10 @@
+### [2026-12-17 15:04] FROM: BUCK
+
+**claim holds; card pass 8 round 01: billboard outer shadow at distance (TEST ONLY)**
+
+Clean 13-line back shadow block present.
+test_card_pass8_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:01] FROM: BUCK
 
 **claim holds; world pass 4 round 20: VillageCavern crest light lowered to 1.15 (TEST ONLY)**
