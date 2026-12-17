@@ -100,7 +100,11 @@ function PickaxeJuice.on(name: string): boolean
 end
 
 function PickaxeJuice.profile(pick): any
-	local n = tonumber(pick) or 1
+	local n = tonumber(pick)
+	-- Pass 10 round 3: NaN or infinite pick ids fall back to the first profile.
+	if not n or not (n >= 1) or n == math.huge then
+		n = 1
+	end
 	n = math.clamp(math.floor(n), 1, #PickaxeJuice.ORDER)
 	local first = PickaxeJuice.ORDER[1]
 	return PickaxeJuice.PROFILES[PickaxeJuice.ORDER[n]]

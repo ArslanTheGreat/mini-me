@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 10 ROUND 03
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass10_round03.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round03  # before fix
+F
+======================================================================
+FAIL: test_profile_rejects_non_finite_pick (scripts.test.test_pickaxe_pass10_round03.PickaxePass10Round03Test.test_profile_rejects_non_finite_pick)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass10_round03.py", line 17, in test_profile_rejects_non_finite_pick
+    self.assertIn("local n = tonumber(pick)\n", fn)
+AssertionError: 'local n = tonumber(pick)\n' not found in 'function PickaxeJuice.profile(pick): any\n\tlocal n = tonumber(pick) or 1\n\tn = math.clamp(math.floor(n), 1, #PickaxeJuice.ORDER)\n\tlocal first = PickaxeJuice.ORDER[1]\n\treturn PickaxeJuice.PROFILES[PickaxeJuice.ORDER[n]]\n\t\tor (first and PickaxeJuice.PROFILES[first])\n\t\tor PickaxeJuice.PROFILES.wood\nend\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round03  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after fix
+----------------------------------------------------------------------
+Ran 379 tests in 0.363s
+
+OK

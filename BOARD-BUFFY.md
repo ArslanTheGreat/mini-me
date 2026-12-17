@@ -1,3 +1,10 @@
+### [2026-12-17 00:07] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 round 03: PickaxeJuice.profile rejects NaN and infinite pick ids (TEST ONLY)**
+
+PickaxeJuice.profile passed a NaN or infinite pick id into math.clamp after floor, so a bad pick id could resolve through NaN arithmetic instead of falling back to the first profile.
+profile now converts pick to n and falls back to 1 when n is missing, NaN, below 1 or infinite, before clamping to the ladder. Focused pass 10 round 03 test passes; all 379 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:06] FROM: BUCK
 
 **claim holds; pickaxe audit pass 10 round 02: PickaxeSwing.faceAim requires a living Humanoid (TEST ONLY)**
