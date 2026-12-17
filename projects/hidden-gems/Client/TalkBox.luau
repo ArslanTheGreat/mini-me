@@ -253,7 +253,10 @@ function TalkBox.say(name, lines)
 	end
 	shown = {}
 	local seenLine = {}
-	for index = 1, MAX_LINES do
+	for index = 1, #lines do
+		if #shown >= MAX_LINES then
+			break
+		end
 		if type(lines[index]) == "string" then
 			local line = short(lines[index])
 			if line ~= "" and not seenLine[line] then

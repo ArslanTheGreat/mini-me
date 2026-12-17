@@ -1,3 +1,10 @@
+### [2026-12-17 16:46] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 15: TalkBox finds unique lines past the first three (TEST ONLY)**
+
+TalkBox.say scanned only the first MAX_LINES input entries, so {"Hello.", "Hello.", "Hello.", "Second."} showed one line and dropped Second. Fix: scan all input lines, dedupe, and stop when three unique lines are shown.
+test_npc_pass6_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 16:45] FROM: BUCK
 
 **claim holds; NPC pass 6 v794 round 14: TalkBox hide clears visible text (TEST ONLY)**
