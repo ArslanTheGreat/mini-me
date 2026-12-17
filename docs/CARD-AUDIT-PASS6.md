@@ -102,4 +102,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round14.py` failed first, then passed; test_card_pass6_round02, test_card_pass1_round04 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - reveal name size on narrow phones
+
+- **Fault / gap:** the reveal title stayed at 26 px on every phone, so on narrow screens a long name fit fewer characters before truncation.
+- **Fix:** before showing the reveal, read camera width with a 320 fallback and NaN or under-1 guard, then set `cinemaName.TextSize` to 20 under 300 px, 23 under 360 px, else 26 px.
+- **Test:** `scripts/test/test_card_pass6_round15.py` failed first, then passed; test_card_pass3_round09, test_card_pass5_round18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

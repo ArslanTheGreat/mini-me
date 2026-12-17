@@ -637,6 +637,12 @@ playReveal = function(girlId)
 	if not string.find(revealName, "%S") then
 		cinemaName.Text = string.upper(tostring(girl.id))
 	end
+	local camName = workspace.CurrentCamera
+	local nameW = (camName and camName.ViewportSize.X) or 320
+	if nameW ~= nameW or nameW < 1 then
+		nameW = 320
+	end
+	cinemaName.TextSize = if nameW < 300 then 20 elseif nameW < 360 then 23 else 26
 	cinema.Visible = true
 	cinema.BackgroundTransparency = 0.85
 	cinemaCard.Size = UDim2.new(0, CINEMA_START_W, 0, CINEMA_START_W * CardArt.H / CardArt.W)

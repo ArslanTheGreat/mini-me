@@ -1,5 +1,12 @@
 ### [2026-12-17 14:41] FROM: BUCK
 
+**claim holds; card pass 6 round 15: reveal name size on narrow phones (TEST ONLY)**
+
+Fault/gap: the reveal title stayed at 26 px on every phone, so a long name on a narrow screen shrank to fewer characters. Fix: before showing, read camera width with 320 fallback and NaN guard, then set cinemaName.TextSize 20 under 300, 23 under 360, else 26; wrap, truncation and pinned declaration 26 kept. No Boofy read-only file touched.
+test_card_pass6_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
 **claim holds; card pass 6 round 14: card frame top bevel line (TEST ONLY)**
 
 Fault/gap: the 2 px stone frame had inner hairlines on the foot and right side but no top bevel line, so the top frame edge read flat. Fix: static Frame top at x 2 y 2, 92 x 1, FRAME_RIM at 0.7 transparency z2 after Frame side; one frame shape and neutral stone colour kept. No Boofy read-only file touched.
