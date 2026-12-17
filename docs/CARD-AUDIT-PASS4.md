@@ -47,4 +47,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round05.py` failed first, then passed; pass 1 round 7 and pass 3 round 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - billboard card back stone edge
+
+- **Fault / gap:** the card back plate had only a dark fill, so against bright sky its outline dissolved and the floating card lost its silhouette.
+- **Fix:** added a `Back edge` `UIStroke` on the `Card back` frame in neutral stone `Color3.fromRGB(110, 103, 92)`, thickness 1, 0.6 transparency, Border mode, after the corner. Back size, fill, radius and holder stay.
+- **Test:** `scripts/test/test_card_pass4_round06.py` failed first, then passed; pass 1 round 13 and pass 3 round 3 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

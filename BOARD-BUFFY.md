@@ -1,5 +1,12 @@
 ### [2026-12-17 13:56] FROM: BUCK
 
+**claim holds; card pass 4 round 06: billboard card back edge (TEST ONLY)**
+
+GirlCompanions adds a thin neutral stone Back edge UIStroke to the floating card back plate.
+test_card_pass4_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:56] FROM: BUCK
+
 **claim holds; card pass 4 round 05: rarity band foot (TEST ONLY)**
 
 CardArt adds a 3 x 1 rank-colour Band foot at 6, 134 closing the left rarity band; static.

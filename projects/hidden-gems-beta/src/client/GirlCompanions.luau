@@ -91,6 +91,13 @@ local function makeCard(slot, girl)
 	local backCorner = Instance.new("UICorner")
 	backCorner.CornerRadius = UDim.new(0.08, 0)
 	backCorner.Parent = back
+	local backEdge = Instance.new("UIStroke")
+	backEdge.Name = "Back edge"
+	backEdge.Color = Color3.fromRGB(110, 103, 92)
+	backEdge.Thickness = 1
+	backEdge.Transparency = 0.6
+	backEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	backEdge.Parent = back
 	local holder = Instance.new("Frame")
 	holder.Name = "Card holder"
 	holder.Size = UDim2.fromScale(1, 1)
