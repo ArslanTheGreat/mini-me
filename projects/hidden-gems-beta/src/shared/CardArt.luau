@@ -1016,6 +1016,9 @@ function CardArt.page(parent, g, opts)
 	heading.Text = string.gsub(type(g.name) == "string" and g.name or tostring(g.name or ""), "%c+", " ")
 	if not (type(g.name) == "string") then heading.Text = "" end
 	heading.TextTruncate = Enum.TextTruncate.AtEnd
+	if type(g.name) == "string" and not string.find(heading.Text, "%S") then
+		heading.Text = (type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge)) and tostring(g.id) or ""
+	end
 
 	local abilityName = abilityParts(g)
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),

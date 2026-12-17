@@ -1,5 +1,12 @@
 ### [2026-12-17 15:15] FROM: BUCK
 
+**claim holds; card pass 8 round 15: tap page blank string name fallback (TEST ONLY)**
+
+Clean 3-line tap page blank name fallback present before abilityParts.
+test_card_pass8_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:15] FROM: BUCK
+
 **claim holds; card pass 8 round 14: bad colour fields safe row copy (TEST ONLY)**
 
 SafeRow helper and two draw/page calls present with bad colour fields nilled only on a copy.
