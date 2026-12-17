@@ -153,3 +153,78 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Guard test:** pass 3 static guard checks BETA and map copies byte-identical for all three card files, no `rainbow`/`halo`/`glow` lowercase substrings, no `TweenService`/`TweenInfo`, no `UITextSizeConstraint` instance, BuilderSans fonts only, exactly one `TextScaled = true` in `CardArt`, and all 20 pass 3 round tests present.
 - **Test:** `scripts/test/test_card_pass3_round20.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Pass 3 close-out (TEST ONLY)
+
+- **Status:** pass 3 closed on the repo side. 20 fresh rounds, each a failing test first, a real
+  fix, a passing focused test, proof in this file, a `docs/PROOF-LEDGER.md` row with the real
+  round commit hash and `TEST ONLY`, a Central-time `FROM: BUCK` `claim holds;` heading in
+  `BOARD-BUFFY.md`, a commit, merge of `origin/main` before push, and a push to `main`.
+  No reset, no force-push. **0 Studio Play frames**, no save, no publish. `SAVE-LOCK.md` never
+  edited. Boofy's 13 read-only files and other lanes' files untouched. R6/C0 only, never
+  `Right Shoulder.Transform`, no R15.
+- **Round commits:** R1 `02a2a29e`, R2 `e7ffc7ba`, R3 `6bc92853`, R4 `935a0511`, R5 `3627c332`,
+  R6 `bb621456`, R7 `8ebde73c`, R8 `f314aa5f`, R9 `65536e27`, R10 `51d0e9db`, R11 `4195a5b5`,
+  R12 `8c300130`, R13 `25b18f1f`, R14 `0d8eb1a8`, R15 `cb72e2e3`, R16 `aaa744b9`, R17 `665f1221`,
+  R18 `5564ccbc`, R19 `92cdddf5`, R20 `581b9ca6`; close-out commit on top.
+- **What pass 3 changed (all static polish, TEST ONLY):**
+  - **Billboard / in hand (`GirlCompanions`):** redraw signature covers name, rarity, zone and
+    art id; unmet cards reset to base 3.0 x 4.375 scale instead of holding a breathing scale;
+    soft dark `Card back` plate behind every floating card (1.04 x 1.03, `#12100E` at 0.35
+    transparency, radius 0.08, ZIndex 0).
+  - **Collection grid (`GirlCardsClient`):** 1 px `Header rule` at y 20 under each rarity tier
+    in `#463E3A` at 0.25 transparency, ZIndex 31; 12 px bottom scroll padding beside the 6 px
+    right pad; `gridW` first-draw fallback from `CurrentCamera.ViewportSize.X` minus margins and
+    pad (same 290 / 330 / 450 / 538 at 320 / 360 / 480 / 568, so 2 / 3 / 4 / 5 columns even
+    before AbsoluteSize settles).
+  - **Party edge and reveal (`GirlCardsClient`):** 1 px `Title rule` at y 16 in `#6E675C` at
+    0.35 transparency; edge hides when there is no second party card and shows again when
+    there is; edge title truncates at end for long names; reveal grow eased with
+    `1 - (1 - grow)^2` (still 150 -> 264 px over 0.45 s, 3 s close and skip keys); reveal name
+    wraps in a 68 px centred block at y -112 to -44 with a 20 px gap below the chip; chip
+    widened to 220 px with end truncation and a 1 px `#6E675C` stone border at 0.25.
+  - **Tap page (`CardArt.page`):** full rounded `UICorner` caps on `Bond track` and `Bond fill`;
+    static `Page title bevel` gradient `#3A322C` to `#26211D`, rotation 90; thin `FRAME_RIM`
+    `Heritage rule` at (0.09, 0.934) size (0.82, 0.004), ZIndex 3, inside the heritage guard.
+  - **Token / badge / rarity shine (`CardArt.draw`):** 1 x 4 rank-colour `Rarity notch` at
+    (69, 100) 0.55 transparency meeting the sheen; 1 x 8 `FRAME_RIM` `Rank tick` at (69, 94)
+    0.4 transparency between rarity word and rank badge; transparent `Plate ring` 10 x 10 at
+    (2, 2) inside `Token plate` with a 1 px rank-colour `UIStroke` at 0.65 transparency, Border
+    mode. Single `Rarity shine`, one 8 px frame shape, no gold / purple frame / rainbow / halo /
+    glow, no tween.
+  - **Small-screen and long-name edges:** `statText` returns `L%d %d%%` for levels over 99 while
+    keeping the measured full line and compact `LV %d - %d%%` fallback; card `displayName` has
+    control characters turned into spaces after the pinned declaration, before measuring and
+    drawing; edge title and reveal chip use end truncation; collection grid uses viewport width.
+- **Checks:** all 20 pass 3 round tests + all 20 pass 1 and 20 pass 2 round tests + `test_card_plate`,
+  `test_card_pictures`, `test_card_look_redesign`, `test_ui_contract`,
+  `test_card_ui_rules_captures` -> `Ran 157 tests ... OK (skipped=31)`. BETA and map copies of
+  `CardArt.luau`, `GirlCardsClient.luau` and `GirlCompanions.luau` are byte-identical. Pass 3
+  round 20 guard checks parity, no `rainbow`/`halo`/`glow` lowercase substrings, no
+  `TweenService`/`TweenInfo`, no `UITextSizeConstraint` instance, BuilderSans fonts only, one
+  `TextScaled = true` in `CardArt`, and all 20 round tests present. `proof_ledger.py --check`
+  clean; mirrored test count synced with `maintain.py --ack-source --write --tests 4064`
+  and `--check` after merging current `origin/main`. Full discovery run can exceed the cloud VM
+  300 s limit; focused card suite and `maintain.py --check` are the gate evidence.
+- **Owed Studio Play checklist (TahaLaptop; TEST ONLY until then):**
+  1. Open the place in Studio Play on TahaLaptop (R6/C0 only) and check zero console errors.
+  2. Billboard in the world: card lifts cleanly off bright sky and dark walls with its soft dark
+     back plate; met card breathes gently and unmet card sits at base size; name/rarity/zone/art
+     changes redraw without stale art.
+  3. Collection at 320 / 360 / 480 / 568 widths: 2 / 3 / 4 / 5 centred columns on first open,
+     tier header rules sit cleanly between headers and grids, last row clears the bottom bar,
+     scrolling to the end has bottom breathing room.
+  4. Party edge: title rule under PARTY; edge hidden with one party member and shown with two or
+     three; long title truncates; slots, swap tap and spacing unchanged.
+  5. Reveal: smooth ease-out grow 150 -> 264; long names wrap to two lines and stay centred below
+     the chip; chip shows long names with end truncation and a thin stone border; 3 s close and
+     skip keys still work.
+  6. Tap page: rounded bond bar caps, stone bevel on the title bar, thin divider above heritage;
+     no pinched or cut text at small sizes.
+  7. Card face: rarity notch meets the sheen, rank tick separates rarity word and badge, token
+     plate has a quiet rank-colour inner ring; all five rarities still read clearly and nothing
+     uses gold / purple frame / rainbow / halo / glow or animation.
+  8. Long-name and stat edges: very long names and names with tabs/newlines show clean spaces and
+     fit; level 100+ shows the short `L100 100%` stat; run a few small-screen taps and reveals.
+  9. Record frames and results before marking any pass 3 round done. Studio Play stays owed on
+     TahaLaptop; pass 3 remains TEST ONLY.

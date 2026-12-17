@@ -1,8 +1,20 @@
+### [2026-12-17 13:53] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4065 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4065; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:51] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4064 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4064; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:52] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 09: shared per-stage swing read rows (TEST ONLY)**
+
+adds PickaxeJuice.STAGE_SWING rows down/left/right with sweep, afterglow, pop, core, frameHold, barWarm and hot colour, plus finite clamping PickaxeJuice.swingFeel(stage). Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:50] FROM: BUCK
 
