@@ -1,5 +1,12 @@
 ### [2026-12-17 15:29] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 07: idle sway goes still near a player (TEST ONLY)**
+
+idle NPCs kept swaying their hips even when a same-level player stood close, so they looked distracted. Fix: animateIdle sets attentive and zeroes the sway within 12 studs on the same level.
+test_npc_pass5_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:29] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 05: area fallback outfit colours (TEST ONLY)**
 
 People.build used the same blue shirt and grey trousers when cfg.shirt or cfg.trousers was missing, so area outfits did not vary. Fix: AREA_SHIRT and AREA_TROUSERS palettes fill missing colours while explicit colours still win.

@@ -43,4 +43,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round06.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - idle sway goes still near a player
+
+- **Fault / gap:** idle NPCs kept swaying their hips even when a same-level player stood close, so they looked distracted. Fix: animateIdle sets attentive and zeroes the sway within 12 studs on the same level.
+- **Test:** `scripts/test/test_npc_pass5_round07.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

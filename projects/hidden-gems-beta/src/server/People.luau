@@ -465,6 +465,10 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, math.rad(-2.0) * breath)
 	end
 	local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0))
+	local attentive = nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4
+	if attentive then
+		sway = 0
+	end
 	if rig.leftHip then
 		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
 	end
