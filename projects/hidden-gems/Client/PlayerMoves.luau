@@ -101,6 +101,7 @@ local DOUBLE_JUMP = {
 local jumpsUsed = 0
 local lastAirJumpAt = -math.huge
 local jumpCharacter = nil
+local jumpConn = nil
 -- Gale - Long Wind gives one extra air jump inside its 6.0 s window; walk 18 and sprint 26 stay unchanged.
 local galeJumpUsed = false
 local lastGaleUntil = 0
@@ -129,6 +130,7 @@ local function bindJump(character)
 	if not hum then
 		return
 	end
+	if jumpConn and jumpConn.Disconnect then jumpConn:Disconnect() end; jumpConn = nil
 	jumpCharacter = character
 	jumpsUsed = 0
 	lastAirJumpAt = -math.huge
@@ -137,7 +139,7 @@ local function bindJump(character)
 	player:SetAttribute("HG_GaleJumpUsed", false)
 	character:SetAttribute("HG_DoubleJumpAt", 0)
 	setJumps(character)
-	hum.StateChanged:Connect(function(_old, new)
+	jumpConn = hum.StateChanged:Connect(function(_old, new)
 		if jumpCharacter ~= character then
 			return
 		end
@@ -194,15 +196,17 @@ end
 
 local function probeVault(hum, root, character)
 	local V = Parkour.CFG.vault
+	local pos = root.Position; if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then return nil end
 	local move = hum.MoveDirection
-	local flat = Vector3.new(move.X, 0, move.Z)
+	local mx = move.X; local mz = move.Z; if mx ~= mx or mz ~= mz or math.abs(mx) == math.huge or math.abs(mz) == math.huge then mx, mz = 0, 0 end; local flat = Vector3.new(mx, 0, mz)
 	local dir
 	if flat.Magnitude > 0.1 then
 		dir = flat.Unit
 	else
 		local look = root.CFrame.LookVector
+		if look.X ~= look.X or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Z) == math.huge then return nil end
 		flat = Vector3.new(look.X, 0, look.Z)
-		if flat.Magnitude < 0.01 then
+		if flat.Magnitude ~= flat.Magnitude or flat.Magnitude < 0.01 then
 			return nil
 		end
 		dir = flat.Unit
@@ -259,8 +263,10 @@ UserInputService.JumpRequest:Connect(function()
 	local character = player.Character
 	local hum = character and character:FindFirstChildOfClass("Humanoid")
 	if not (character and hum) then
+		parkourJump = false
 		return
 	end
+	if type(hum.Health) ~= "number" or hum.Health ~= hum.Health or hum.Health <= 0 or hum.Sit == true or hum.PlatformStand == true then parkourJump = false; return end
 	if jumpCharacter ~= character then
 		bindJump(character)
 	end
@@ -285,7 +291,7 @@ UserInputService.JumpRequest:Connect(function()
 		return
 	end
 	local now = os.clock()
-	local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0
+	local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0; if galeUntil ~= galeUntil or math.abs(galeUntil) == math.huge then galeUntil = 0 end
 	if galeUntil ~= lastGaleUntil then
 		lastGaleUntil = galeUntil
 		galeJumpUsed = false
@@ -309,12 +315,13 @@ UserInputService.JumpRequest:Connect(function()
 	character:SetAttribute("HG_DoubleJumpAt", now)
 	local root = character:FindFirstChild("HumanoidRootPart")
 	local velocity = if root then root.AssemblyLinearVelocity else Vector3.zero
+	local vx = velocity.X; local vz = velocity.Z; if vx ~= vx or math.abs(vx) == math.huge then vx = 0 end; if vz ~= vz or math.abs(vz) == math.huge then vz = 0 end
 	hum:ChangeState(Enum.HumanoidStateType.Jumping)
 	if root then
-		local jumpY = if hum.UseJumpPower then hum.JumpPower
-			else math.sqrt(2 * DOUBLE_JUMP.gravity * hum.JumpHeight)
+		local jumpY = if hum.UseJumpPower then tonumber(hum.JumpPower) or 50 else math.sqrt(2 * DOUBLE_JUMP.gravity * (tonumber(hum.JumpHeight) or 7.2))
+		if type(jumpY) ~= "number" or jumpY ~= jumpY or math.abs(jumpY) == math.huge or jumpY <= 0 then jumpY = 50 end
 		-- The fallback writes Y only: horizontal speed before the jump is kept exactly.
-		root.AssemblyLinearVelocity = Vector3.new(velocity.X, jumpY, velocity.Z)
+		root.AssemblyLinearVelocity = Vector3.new(vx, jumpY, vz)
 	end
 end)
 
@@ -332,11 +339,11 @@ local function sprintAllowed(hum)
 		return true
 	end
 	local look = camera.CFrame.LookVector
-	local flat = Vector3.new(look.X, 0, look.Z)
-	if flat.Magnitude < 0.001 then
+	if look.X ~= look.X or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Z) == math.huge then return true end; local flat = Vector3.new(look.X, 0, look.Z)
+	if flat.Magnitude ~= flat.Magnitude or flat.Magnitude < 0.001 then
 		return true
 	end
-	return hum.MoveDirection:Dot(flat.Unit) > BACKWARD_DOT
+	local move = hum.MoveDirection; if move.X ~= move.X or move.Z ~= move.Z or math.abs(move.X) == math.huge or math.abs(move.Z) == math.huge then return true end; return move:Dot(flat.Unit) > BACKWARD_DOT
 end
 
 local function burstSpeed(left)
@@ -392,15 +399,17 @@ end
 -- ITEM 5: the wall probe for climb. It returns plain numbers only, so Parkour can stay rules-only. The ray
 -- runs forward from chest height at most `reach` 3.0 studs; the top is the hit part's box top above the feet.
 local function probeClimbWall(hum, root, character)
+	local pos = root.Position; if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then return nil end
 	local move = hum.MoveDirection
-	local flat = Vector3.new(move.X, 0, move.Z)
+	local mx = move.X; local mz = move.Z; if mx ~= mx or mz ~= mz or math.abs(mx) == math.huge or math.abs(mz) == math.huge then mx, mz = 0, 0 end; local flat = Vector3.new(mx, 0, mz)
 	local dir
 	if flat.Magnitude > 0.1 then
 		dir = flat.Unit
 	else
 		local look = root.CFrame.LookVector
+		if look.X ~= look.X or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Z) == math.huge then return nil end
 		flat = Vector3.new(look.X, 0, look.Z)
-		if flat.Magnitude < 0.01 then
+		if flat.Magnitude ~= flat.Magnitude or flat.Magnitude < 0.01 then
 			return nil
 		end
 		dir = flat.Unit
@@ -515,8 +524,15 @@ local function writeParkour(character, plan)
 end
 
 local function stepSprint(dt)
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
 	local hum = humanoid()
-	if not hum then
+	if not hum or not hum.Parent or (type(hum.Health) == "number" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then
+		active = false
+		burstLeft = 0
+		lastSprint = false
+		lastBurst = 0
+		player:SetAttribute("HG_Sprint", false)
+		player:SetAttribute("HG_SprintBurst", 0)
 		return
 	end
 	local character = player.Character
@@ -773,7 +789,7 @@ local function resetSpawn()
 	active = false
 	burstLeft = 0
 	lastSpeed = 0
-	lastSprint = not false
+	lastSprint = false
 	lastBurst = -1
 	SprintStamina.reset(stamina)
 	lastStamina = -1
@@ -854,6 +870,14 @@ player.CharacterRemoving:Connect(function()
 	probeParamsChar = nil
 	wallProbeCache = nil
 	wallProbeAt = 0
+	requested = false
+	active = false
+	burstLeft = 0
+	lastSprint = false
+	lastBurst = 0
+	if jumpConn then jumpConn:Disconnect(); jumpConn = nil end; jumpCharacter = nil
+	player:SetAttribute("HG_Sprint", false)
+	player:SetAttribute("HG_SprintBurst", 0)
 end)
 if player.Character then
 	resetSpawn()
@@ -866,6 +890,7 @@ local RELEASE = 0.4
 local HOLD = 0.4
 local touchHeld = 0
 RunService.Heartbeat:Connect(function(dt)
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
 	local hum = humanoid()
 	if not hum then
 		return

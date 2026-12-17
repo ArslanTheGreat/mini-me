@@ -291,7 +291,7 @@ UserInputService.JumpRequest:Connect(function()
 		return
 	end
 	local now = os.clock()
-	local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0
+	local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0; if galeUntil ~= galeUntil or math.abs(galeUntil) == math.huge then galeUntil = 0 end
 	if galeUntil ~= lastGaleUntil then
 		lastGaleUntil = galeUntil
 		galeJumpUsed = false
@@ -789,7 +789,7 @@ local function resetSpawn()
 	active = false
 	burstLeft = 0
 	lastSpeed = 0
-	lastSprint = not false
+	lastSprint = false
 	lastBurst = -1
 	SprintStamina.reset(stamina)
 	lastStamina = -1
