@@ -58,3 +58,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round09.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 10 — slash sweep order follows the stage
+- Fault: all three swings faded their slash segments in the same order, so the left diagonal did not sweep into the right diagonal.
+- Fix: slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round10.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

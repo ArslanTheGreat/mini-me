@@ -1,3 +1,9 @@
+### [2026-12-17 13:53] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 10: slash sweep order follows the stage (TEST ONLY)**
+
+slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:52] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 09: shared per-stage swing read rows (TEST ONLY)**

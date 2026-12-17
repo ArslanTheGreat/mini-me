@@ -452,6 +452,8 @@ local function slash(at: Vector3, colour: Color3)
 		stage = math.clamp(math.floor(stage), 1, 3)
 	end
 	local feel = Juice.stageFeel(stage)
+	local swing = Juice.swingFeel(stage)
+	local sweep = finiteNumber(swing and swing.sweep, 0)
 	span = span * feel.spanScale
 	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
 	tiltDeg = tiltDeg + feel.extraTilt
@@ -475,7 +477,8 @@ local function slash(at: Vector3, colour: Color3)
 		local tailAlpha = math.clamp(finiteNumber(CONFIG.slashTailAlpha, 0.38), 0.08, 0.9)
 		arc.Transparency = math.min(1, arc.Transparency + (tailAlpha - arc.Transparency) * (1 - t))
 		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
-		local delay = (i - 1) * stagger
+		local order = if sweep < 0 then count - i else i - 1
+		local delay = order * stagger
 		local function startFade()
 			if slot.token ~= token then
 				return
