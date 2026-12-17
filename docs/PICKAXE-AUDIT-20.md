@@ -100,6 +100,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 4 round 20** - Read the equipped pickaxe Tier in MineLifeClient.pickTier. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round20.py`. Proof: `captures/pickaxe-audit-pass4/round-20/`.
+
 - **Pass 4 round 19** - Detach a removed pickaxe in PickaxeClient.watch. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round19.py`. Proof: `captures/pickaxe-audit-pass4/round-19/`.
 
 - **Pass 4 round 18** - Release a swing when the Humanoid dies mid-swing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round18.py`. Proof: `captures/pickaxe-audit-pass4/round-18/`.

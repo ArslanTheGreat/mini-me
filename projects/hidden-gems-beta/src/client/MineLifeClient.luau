@@ -211,6 +211,22 @@ local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)
 -- The pattern's timing lives in PickaxeClip: every click plays one 20-frame swing at 30 fps with contact
 -- on frame 7. The clicks repeat straight down, left diagonal, right diagonal, then straight down again.
 local function pickTier(): number
+	-- Pass 4 round 20: the equipped pickaxe Tier is the authority; BETA_Pick is only the fallback.
+	local ch = player.Character
+	if ch then
+		for _, child in ipairs(ch:GetChildren()) do
+			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+				local key = child:GetAttribute("Tier")
+				if type(key) == "string" and type(PickaxeTiers.byKey) == "function" then
+					local record = PickaxeTiers.byKey(key)
+					if record and type(record.pick) == "number" then
+						return math.clamp(math.floor(record.pick), 1, PickaxeTiers.MAX_TIER)
+					end
+				end
+				break
+			end
+		end
+	end
 	local p = player:GetAttribute("BETA_Pick")
 	if type(p) ~= "number" then
 		return 1
