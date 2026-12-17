@@ -1,5 +1,12 @@
 ### [2026-12-17 17:32] FROM: BUCK
 
+**claim holds; NPC pass 8 v794 round 05: resting walker turns toward nearby player (TEST ONLY)**
+
+A walker resting at a waypoint stopped moving but did not turn toward a nearby player, unlike a paused walker. Fix: call turnBody inside the rest branch while the walker holds on its waypoint.
+test_npc_pass8_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:32] FROM: BUCK
+
 **claim holds; NPC pass 8 v794 round 04: walker reaching a waypoint resets its nudge count (TEST ONLY)**
 
 A walker that had stalled once kept its nudge count after it reached a waypoint, so the next stall could teleport it early. Fix: clear entry.nudges when a walker reaches a waypoint and starts its rest.

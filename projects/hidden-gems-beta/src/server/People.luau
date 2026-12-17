@@ -737,6 +737,7 @@ RunService.Heartbeat:Connect(function(dt)
 				entry.rest = entry.rest - dt
 				if entry.rest > 0 then
 					entry.humanoid:MoveTo(root.Position)
+					turnBody(entry, dt, nearest, best)
 				else
 					entry.rest = nil
 					entry.humanoid:MoveTo(entry.waypoints[entry.index])

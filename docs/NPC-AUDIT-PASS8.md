@@ -31,4 +31,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass8_round04.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - resting walker turns toward nearby player
+
+- **Fault / gap:** A walker resting at a waypoint stopped moving but did not turn toward a nearby player, unlike a paused walker. Fix: call turnBody inside the rest branch while the walker holds on its waypoint.
+- **Test:** `scripts/test/test_npc_pass8_round05.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
