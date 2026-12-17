@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:00 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4091 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 14:00 Central (Thursday) (BUCK) - world audit pass 2 round 04 (TEST ONLY)
 
 - **Round 4:** ServerGuard BETA delayed spawn-death fix now returns on departed player or replaced character like map (`server/ServerGuard.luau`); test_world_pass3_round4 failed first then 2 OK.
@@ -19,6 +23,12 @@
 ## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - world audit pass 2 round 02 (TEST ONLY)
 
 - **Round 2:** FallSave BETA hasGround now uses the map floor band (`cf.Position.Y - 3`, `Vector3.new(2.5, 4, 2.5)`) so overhead rock/void is not counted as floor; test_world_pass3_round2 failed first then 2 OK.
+
+
+## Update 2026-12-17 13:59 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 16: sparks leave in a staggered burst (TEST ONLY)
+
+- **Round 16:** all twelve sparks started on the same frame, so the burst read as one flat star instead of a fan that follows the slash. adds sparkStagger 0.012; sparks launch through a token-guarded launch function delayed by index so the burst rolls out from the first spark to the last. Focused test `scripts/test/test_pickaxe_feel_pass3_round16.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
 ## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)
 

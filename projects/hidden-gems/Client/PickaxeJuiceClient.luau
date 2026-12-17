@@ -553,6 +553,7 @@ local function sparks(at: Vector3, colour: Color3)
 	local spinDeg = math.clamp(finiteNumber(CONFIG.sparkSpinDeg, 95), 0, 180)
 	local waveAmp = math.clamp(finiteNumber(CONFIG.sparkWave, 0.10), 0, 0.35)
 	local sizeJitter = math.clamp(finiteNumber(CONFIG.sparkSizeJitter, 0.35), 0, 0.8)
+	local stagger = math.clamp(finiteNumber(CONFIG.sparkStagger, 0.012), 0, 0.04)
 	local hotColour = Juice.hitHot(stage)
 	for i = 1, count do
 		local slot = made.sparks[i]
@@ -581,18 +582,30 @@ local function sparks(at: Vector3, colour: Color3)
 			local reach = finiteNumber(CONFIG.sparkReach, 2.4)
 			local endPos = at + dir * reach
 			local endCF = CFrame.lookAt(endPos, endPos + dir) * CFrame.Angles(0, 0, math.rad(spinDeg * (if i % 2 == 0 then 1 else -1)))
-			slot.tween = TweenService:Create(spark, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-				CFrame = endCF,
-				Color = safeColour,
-				Transparency = 1,
-			})
-			slot.tween:Play()
-			task.delay(seconds + 0.05, function()
-				if slot.token == token and spark and spark.Parent then
-					spark.Transparency = 1
-					spark.CFrame = PARK
+			local delay = (i - 1) * stagger
+			local function launch()
+				if slot.token ~= token or not spark or not spark.Parent then
+					return
 				end
-			end)
+				slot.tween = TweenService:Create(spark, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+					CFrame = endCF,
+					Color = safeColour,
+					Transparency = 1,
+				})
+				slot.tween:Play()
+				task.delay(seconds + 0.05, function()
+					if slot.token == token and spark and spark.Parent then
+						spark.Transparency = 1
+						spark.CFrame = PARK
+					end
+				end)
+			end
+			if delay > 0 then
+				spark.Transparency = 1
+				task.delay(delay, launch)
+			else
+				launch()
+			end
 		end
 	end
 end

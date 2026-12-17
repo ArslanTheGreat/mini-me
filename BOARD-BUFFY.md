@@ -1,5 +1,11 @@
 ### [2026-12-17 14:00] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4091 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4091; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:00] FROM: BUCK
+
 **claim holds; world pass 3 round 04: ServerGuard BETA delayed spawn fix stops when the player leaves (TEST ONLY)**
 
 Changed BETA ServerGuard delayed spawn-fix guard to `not player.Parent or player.Character ~= char` matching map; pcall LoadCharacter kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
@@ -28,6 +34,24 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 Narrowed BETA FallSave hasGround from a 20-tall box at Y-9 to the map copy's 4-tall box at Y-3, keeping RespectCanCollide and character exclusion. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+
+**claim holds; card pass 4 round 13: tap page title divider (TEST ONLY)**
+
+CardArt adds a thin FRAME_RIM Page divider under the tap page title bar; static.
+test_card_pass4_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:59] FROM: BUCK
+
+**claim holds; card pass 4 round 12: tap page band foot (TEST ONLY)**
+
+CardArt adds a short Page band foot closing the tap page rank band; static.
+test_card_pass4_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:59] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 16: sparks leave in a staggered burst (TEST ONLY)**
+
+adds sparkStagger 0.012; sparks launch through a token-guarded launch function delayed by index so the burst rolls out from the first spark to the last. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 **claim holds; card pass 4 round 11: reveal hint narrow layout (TEST ONLY)**
 
 GirlCardsClient insets the reveal hint line 16 px each side and truncates it at the end; centre alignment explicit.
