@@ -1,0 +1,36 @@
+{
+  "pass": 3,
+  "round": 10,
+  "title": "Turn the legacy trail and aura switches off",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PickaxeJuice.CONFIG still declared trail = true and aura = true although Master's rule and the client forbid trail and aura; both legacy switches are now false and no client reads them.",
+  "test_file": "scripts/test/test_pickaxe_pass3_round10.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass3_round10 scripts.test.test_pickaxe_juice",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass3/round-10/checks.log",
+    "captures/pickaxe-audit-pass3/round-10/evidence.json",
+    "captures/pickaxe-audit-pass3/round-10/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeJuice.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass3_round10.py"
+  ],
+  "test_count_mirror": 2077
+}

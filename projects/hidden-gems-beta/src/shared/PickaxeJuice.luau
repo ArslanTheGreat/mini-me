@@ -27,8 +27,9 @@ local PickaxeJuice = {}
 PickaxeJuice.CONFIG = {
 	-- one switch for the whole pass: false and every effect below stops, with no other edit
 	enabled = true,
-	trail = true,
-	aura = true,
+	-- Master rule: no trail and no aura. These two legacy switches stay off and no client reads them.
+	trail = false,
+	aura = false,
 	flash = true,
 	chips = true,
 	sound = true,
