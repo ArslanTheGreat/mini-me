@@ -1,3 +1,9 @@
+### [2026-12-17 00:40] FROM: BUCK
+
+**claim holds; pickaxe audit pass 11 round 01: PickaxeJuice.isRare rejects an infinite grade (TEST ONLY)**
+
+isRare accepted an infinite Grade as rare because infinity is at or above rareGrade.
+isRare now rejects NaN and both infinities before the rareGrade comparison. Focused pass 11 round 01 test passes; all 397 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
 ### [2026-12-17 00:47] FROM: BUCK
 
 **claim holds; pass 3 proof pushed; PARTNER released the round 14 lock at 00:25 Central during the pass and closed round 14 at 00:36 Central with BETA saved v794; proof lock line and handoff corrected; no save, no publish, lock untouched by this run**

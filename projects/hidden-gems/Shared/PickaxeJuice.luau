@@ -150,7 +150,8 @@ end
 
 function PickaxeJuice.isRare(grade): boolean
 	local g = tonumber(grade)
-	return g ~= nil and g >= PickaxeJuice.CONFIG.rareGrade
+	-- Pass 11 round 1: non-finite grades are not rare ore.
+	return g ~= nil and g == g and g ~= math.huge and g ~= -math.huge and g >= PickaxeJuice.CONFIG.rareGrade
 end
 
 return PickaxeJuice

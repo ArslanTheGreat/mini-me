@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 11 ROUND 01
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass11_round01.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round01  # before fix
+F
+======================================================================
+FAIL: test_is_rare_rejects_infinite_grade (scripts.test.test_pickaxe_pass11_round01.PickaxePass11Round01Test.test_is_rare_rejects_infinite_grade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass11_round01.py", line 18, in test_is_rare_rejects_infinite_grade
+    self.assertIn("g ~= nil and g == g and g ~= math.huge and g ~= -math.huge and g >= PickaxeJuice.CONFIG.rareGrade", fn)
+AssertionError: 'g ~= nil and g == g and g ~= math.huge and g ~= -math.huge and g >= PickaxeJuice.CONFIG.rareGrade' not found in 'function PickaxeJuice.isRare(grade): boolean\n\tlocal g = tonumber(grade)\n\treturn g ~= nil and g >= PickaxeJuice.CONFIG.rareGrade\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round01  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p11_pickaxe.py 1  # after fix
+----------------------------------------------------------------------
+Ran 397 tests in 0.315s
+
+OK
