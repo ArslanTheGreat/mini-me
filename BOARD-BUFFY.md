@@ -1,5 +1,12 @@
 ### [2026-12-17 15:30] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 12: fallback ring fills the 7.5 gap (TEST ONLY)**
+
+findSpot jumped from 5 stud offsets to 10 stud offsets, so a blocked spot could jump far away or fail. Fix: the fallback ring adds axis and diagonal offsets at 7.5 studs before the 10 stud ring.
+test_npc_pass5_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:30] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 11: door clearance scales with door size (TEST ONLY)**
 
 clearOfDoors used a fixed 4.5 stud radius, so wide doorways could still be blocked by a person. Fix: the radius grows with the larger door size while keeping at least 4.5 studs.
