@@ -35,6 +35,13 @@ local function safeWalkSpeed(speed: any): number
 	return 5
 end
 
+local function safeScale(value: any): number
+	if finite(value) then
+		return math.clamp(value, 0.9, 1.15)
+	end
+	return 1
+end
+
 local function faceOn(head: BasePart, accent: Color3)
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "Face"
@@ -80,9 +87,9 @@ function People.build(cfg): Model?
 	desc.RightArmColor = shirt
 	desc.LeftLegColor = trousers
 	desc.RightLegColor = trousers
-	desc.HeightScale = 1
-	desc.WidthScale = 1
-	desc.DepthScale = 1
+	desc.HeightScale = safeScale(cfg.height)
+	desc.WidthScale = safeScale(cfg.width)
+	desc.DepthScale = safeScale(cfg.width)
 	desc.HeadScale = 1
 	desc.BodyTypeScale = 0
 	desc.ProportionScale = 0
