@@ -376,6 +376,8 @@ local function hurt(player: Player, amount: number, from: Vector3)
 	if not root then return end
 	-- Pass 5 round 4: a dead body takes no creature damage or knockback.
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	-- Pass 20 round 17: a non-number, NaN or infinite Health body must not take creature damage.
+	if hum and (type(hum.Health) ~= "number" or hum.Health ~= hum.Health or math.abs(hum.Health) == math.huge) then return end
 	if hum and type(hum.Health) == "number" and hum.Health <= 0 then return end
 	-- Pass 6 round 14: a NaN or negative creature hit must not poison the health bar.
 	if type(amount) ~= "number" or not (amount > 0) then return end

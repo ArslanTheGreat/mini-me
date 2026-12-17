@@ -1,5 +1,12 @@
 ### [2026-12-17 23:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 17: MineLife hurt refuses a body with invalid Health (TEST ONLY)**
+
+MineLife.hurt now returns when the Humanoid Health is a non-number, NaN or infinite before the existing dead-body check.
+Round 17 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 16: MiningService onPrompt sanitizes hitInterval (TEST ONLY)**
 
 MiningService.onPrompt now reads Config.hitInterval as a finite positive number with a 0.4 s fallback before the cooldown compare.
