@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:54 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 12: slash stage core heat uses a valid stage row (TEST ONLY)
+
+- **Round 12:** slash read feel.hotMix before the stage block declared it, so the stage multiplier was lost at runtime and the slash core had no stage heat. moves the stage, feel and swing reads above the hot mix, adds swingFeel(stage).core to the slash hot mix with finite clamps, so the right diagonal burns warmest and the down opener stays coolest. Focused test `scripts/test/test_pickaxe_feel_pass3_round12.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:54 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 11: stage slash afterglow and pop scale (TEST ONLY)
 
 - **Round 11:** the slash kept one linger time and one pop scale for all three swings, so the left and right hits did not read quicker or heavier. slash reads swingFeel(stage).afterglow to scale its linger time and swingFeel(stage).pop to scale its spawn pop; left lands quicker with a smaller pop and right lingers longer with a bigger pop. Focused test `scripts/test/test_pickaxe_feel_pass3_round11.py` failed first then passed.

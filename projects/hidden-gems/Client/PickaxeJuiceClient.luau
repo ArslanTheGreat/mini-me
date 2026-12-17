@@ -420,29 +420,8 @@ local function slash(at: Vector3, colour: Color3)
 		seconds = 1.0
 	end
 	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
-	local hotColour = Color3.fromRGB(255, 250, 236)
-	local hotMix = math.clamp(finiteNumber(CONFIG.slashHotMix, 0.45) * (if feel and feel.hotMix then feel.hotMix / 0.45 else 1), 0, 0.95)
-	state.nextSlash = state.nextSlash % #made.slash + 1
-	local slot = made.slash[state.nextSlash]
-	slot.token += 1
-	local token = slot.token
-	for _, tween in ipairs(slot.tweens) do
-		pcall(function()
-			tween:Cancel()
-		end)
-	end
-	table.clear(slot.tweens)
-	local span = math.rad(CONFIG.slashSpanDeg)
-	local count = #slot.parts
-	local character = state.character
-	local camera = workspace.CurrentCamera
-	local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
-	if typeof(look) ~= "Vector3" or look.X ~= look.X or look.Y ~= look.Y or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Y) == math.huge or math.abs(look.Z) == math.huge or look.Magnitude < 0.05 then
-		local root = character and character:FindFirstChild("HumanoidRootPart")
-		look = if root then root.CFrame.LookVector else Vector3.new(0, 0, -1)
-	end
-	local center = at - look * 0.45 + Vector3.new(0, 0.2, 0)
 	local stage = 1
+	local character = state.character
 	if character then
 		local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage")
 		stage = tonumber(rawStage) or 1
@@ -456,6 +435,29 @@ local function slash(at: Vector3, colour: Color3)
 	local sweep = finiteNumber(swing and swing.sweep, 0)
 	local afterglow = math.clamp(finiteNumber(swing and swing.afterglow, 1), 0.7, 1.3)
 	seconds = seconds * afterglow
+	local core = math.clamp(finiteNumber(swing and swing.core, 0.45), 0, 0.95)
+	local hotColour = Color3.fromRGB(255, 250, 236)
+	local hotMix = math.clamp(finiteNumber(CONFIG.slashHotMix, 0.45) * (if feel and feel.hotMix then feel.hotMix / 0.45 else 1), 0, 0.95)
+	hotMix = math.clamp(hotMix + (core - 0.45), 0, 0.95)
+	state.nextSlash = state.nextSlash % #made.slash + 1
+	local slot = made.slash[state.nextSlash]
+	slot.token += 1
+	local token = slot.token
+	for _, tween in ipairs(slot.tweens) do
+		pcall(function()
+			tween:Cancel()
+		end)
+	end
+	table.clear(slot.tweens)
+	local span = math.rad(CONFIG.slashSpanDeg)
+	local count = #slot.parts
+	local camera = workspace.CurrentCamera
+	local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+	if typeof(look) ~= "Vector3" or look.X ~= look.X or look.Y ~= look.Y or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Y) == math.huge or math.abs(look.Z) == math.huge or look.Magnitude < 0.05 then
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		look = if root then root.CFrame.LookVector else Vector3.new(0, 0, -1)
+	end
+	local center = at - look * 0.45 + Vector3.new(0, 0.2, 0)
 	span = span * feel.spanScale
 	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
 	tiltDeg = tiltDeg + feel.extraTilt
