@@ -1035,6 +1035,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 4 round 8: Stop the delayed pendingFit from cancelling an active swing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-08/`; test `scripts/test/test_pickaxe_pass4_round08.py`.
 - Pass 4 round 7: Return nil from Pickaxe.fit for a zero-size Handle — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-07/`; test `scripts/test/test_pickaxe_pass4_round07.py`.
 - Pass 4 round 6: Run Pickaxe.fit only for the pickaxe in ToolOwn.sync — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-06/`; test `scripts/test/test_pickaxe_pass4_round06.py`.
 - Pass 4 round 5: Read the equipped pickaxe Tier in MineLife.swingGap — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-05/`; test `scripts/test/test_pickaxe_pass4_round05.py`.

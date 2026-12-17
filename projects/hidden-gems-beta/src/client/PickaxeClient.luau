@@ -195,7 +195,6 @@ local function refresh()
 				if tool.Parent == char and char.Parent and player.Character == char then
 					fit(tool)
 					PickaxeSwing.attach(tool, char)
-					PickaxeSwing.idle(char)
 				end
 			end)
 		end
