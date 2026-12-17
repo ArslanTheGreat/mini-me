@@ -1,5 +1,11 @@
 ### [2026-12-17 23:44] FROM: BUCK
 
+**claim holds; pickaxe audit pass 21 round 18 (TEST ONLY)**
+
+MiningService.onPrompt resets an infinite Hits count to 4; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.
+
+### [2026-12-17 23:44] FROM: BUCK
+
 **claim holds; pickaxe audit pass 21 round 17 (TEST ONLY)**
 
 PhysicalMining.toolOf treats a non-finite BETA_Pick as pick 1; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.

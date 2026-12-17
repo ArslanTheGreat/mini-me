@@ -243,6 +243,10 @@ local function onPrompt(player, model, quiet)
 	if type(needed) ~= 'number' or not (needed >= 1) then
 		needed = 4
 	end
+	-- Pass 21 round 18: an infinite Hits count on the prompt path must fall back to 4.
+	if needed == math.huge then
+		needed = 4
+	end
 	-- Pass 8 round 16: a fractional or NaN Hits/MineStr must not poison the shared hit count.
 	needed = math.max(1, math.floor(needed))
 	local shared = tonumber(model:GetAttribute('MineStr'))
