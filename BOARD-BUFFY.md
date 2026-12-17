@@ -1,5 +1,12 @@
 ### [2026-12-17 03:44] FROM: BUCK
 
+**claim holds; light pass 2 round 17: MoodLight.capLight reads and writes inside pcall, sends NaN Brightness/Range to 0 and infinity to the 1.6 / 40 caps (TEST ONLY)**
+
+MoodLight.luau: MoodLight.capLight(light) reads Brightness/Range inside pcall, treats typeof number only, b ~= b -> 0, r ~= r -> 0, +infinity > cap -> MAX_BRIGHTNESS/MAX_RANGE, missing properties return false without an error; scan() counts a light only when capLight returns true. Luau probe: huge -> 1.6, NaN -> 0, +inf -> 1.6/40, High 2.5 -> 1.6, a Light-like table with no properties is skipped, a gem girl's light still capped, HG_MoodLights 4, HG_MoodErrors 0.
+Focused test test_light_pass2_round17 2 OK (failed 2 first on old MoodLight, no capLight); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:44] FROM: BUCK
+
 **claim holds; light pass 2 round 16: MoodLight keeps a 0.0005 luma epsilon so a part at 0.6000-0.6005 is not rewritten, while 0.90 still tones to 0.60 (TEST ONLY)**
 
 MoodLight.luau: MoodLight.LUMA_EPSILON = 0.0005 added; scan() tones only when luma(c) > MAX_LUMA + LUMA_EPSILON and tone() leaves l <= MAX_LUMA + LUMA_EPSILON unchanged. Luau probe: part at 153,153,153 (luma 0.6000) and at 153.05 (0.6002) stay byte-identical with parts 0; hot 230,230,230 -> 153,153,153 (0.60); second scan counts parts 0.

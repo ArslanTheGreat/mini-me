@@ -164,3 +164,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round16 -v` — passing: Ran 2 tests in 0.047s — OK; failing-first: Ran 2 tests in 0.050s — FAILED (failures=2).
 - **Map copies:** BETA `server/MoodLight.luau` and map copy byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 17 — MoodLight capLight pcall read/write, NaN -> 0 and infinity -> cap
+
+- **Topic:** 5 (Lights with missing properties edge case)
+- **Fault (failing test first):** The inline light cap read light.Brightness and light.Range with no pcall and no NaN/infinity guard, so a Light with a missing property threw, and NaN or infinite values slipped past the > cap compare.
+- **Fix:** MoodLight.luau: public MoodLight.capLight(light) with pcall read/write, NaN -> 0, infinity -> cap, non-number skipped; scan() uses it for every Light even under skipped girls; BETA and map copy byte-identical.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round17 -v` — passing: Ran 2 tests in 0.044s — OK; failing-first: Ran 2 tests in 0.039s — FAILED (failures=2).
+- **Map copies:** BETA `server/MoodLight.luau` and map copy byte-identical.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
