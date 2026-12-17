@@ -1305,6 +1305,7 @@ local function releaseTool()
 	impactBar.Position = UDim2.fromScale(0.5, 0.5)
 	impactBar.BackgroundColor3 = Color3.fromRGB(255, 238, 196)
 	impactTint.Enabled = false
+	clearLook()
 	state.tool = nil
 end
 

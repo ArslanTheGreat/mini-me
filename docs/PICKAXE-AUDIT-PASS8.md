@@ -129,3 +129,10 @@
 - Fix: Clear attributes on every pickaxe tool in the character during both detach paths while keeping the pass 7 round 18 reset cleanup pin.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round18.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 19: Unequip slash cleanup
+
+- Fault: Unequipping cancelled the impact window but left active slash and spark tweens running.
+- Fix: Call clearLook in releaseTool before clearing state.tool so active slash and spark tweens cancel and reset, keeping the pass 7 round 19 bar cleanup pins.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round19.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
