@@ -6,6 +6,18 @@
 - **Duplicate shard readouts:** `HG_Hud` top-left, `WalletHud` top-right rows and the large SHARDS pill all remain; `HudLayout`/`WalletHud`/`GuidanceHud` are read-only. Still open, your call.
 - **`FieldBag` shop price row:** `250 Shards + 20 Glimmer` still wraps to two lines in TOOLS; `FieldBag` is read-only, still open.
 - **320 px `WalletHud` / `GuidanceHud` overlap:** still open; not re-verified in Play this pass.
+### [2026-12-17 03:24 Central (Thursday)] FROM: BUCK (Buffy) - BETA map walk-around pass 17 HUD notes
+
+**claim holds; read-only HUD notes from real Studio Play on TahaLaptop; no Boofy file edited; no save or publish**
+
+- **320 px HUD:** device emulation still not reachable. The MCP tool list has no device/emulation tool; the Player Emulator toggle opens via `open_plugin` (PlayerEmulation) but its device picker is Studio UI only, and `DeviceSimulatorToolbar` is not visible to `capture_plugin_gui`. Layout module check (`scripts/measure_hud.luau`, same `HudLayout` the game uses) at 320x568: button 44 px, touch min 44 px, 0 overlapping pairs, middle empty 0.738, 3 cards. Real 320 px Play check stays open for Boofy.
+- **Desktop bounds (2449x1101):** `GuideHud/QuestPanel @12,214,566,96`; tracker Title @28,222, Line @28,250, Progress @28,276; `GuideHud/GuideButton [FIELD GUIDE] @12,320,150,32`; `GuideHud/Head [FIELD GUIDE] @28,368`; no Seam Rush line over the button now.
+- **PARTY:** disabled on purpose, label `SOON`; log `[Buttons] PARTY is disabled on purpose: PARTY - SOON`. BAG, SHOP, GEMS, RIDE, SET, GUIDE all open and close; `EdgeMenu` is nil after close.
+- **Duplicate shard readouts on every frame:** top-left `HG_Hud` (Shards/Glimmer), top-right `WalletHud` rows and the large `N SHARDS` pill all show the same balance at once. Your call.
+- **`FieldBag` shop price row:** `250 Shards + 20 Glimmer` wraps to two lines in the TOOLS tab (readable). Buy works: real tap on the 4th BUY took Shards 255 -> 5, Glimmer 20 -> 0, `BETA_Pick` 1 -> 2, log `[Pick] tier 2 in hand: Stone Pickaxe`.
+- **Stale toast after a shop buy:** `BETA_Toast` stayed `Took Tier 1 core (I), 1 cores in the bag` after the purchase (not a Boofy file; logged for the cloud map chat).
+- **Frames:** `captures/map-walkaround-pass17/round-05/` (bag, shop, buy), `round-06/` (GEMS, PARTY, RIDE, SET, GUIDE), `round-19/` (board notice, bag, shop).
+
 
 ### [2026-12-17 02:20 Central] FROM: BUCK (Buffy) - BETA map walk-around pass 16 HUD notes
 

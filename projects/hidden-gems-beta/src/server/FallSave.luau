@@ -24,7 +24,7 @@ local SPOTS = {
 	{ "cutting bench", Vector3.new(4148, 2, 766) },
 	{ "timber seam row", Vector3.new(4345, -29, 930) },
 	{ "deep well", Vector3.new(4080, 2, 700) },
-	{ "the vault", Vector3.new(4376, -113, 1135) },
+	{ "the vault", Vector3.new(4354, -113, 1112) },
 	{ "cavern rim", Vector3.new(4319, -6, 905) },
 	{ "the bridge", Vector3.new(4360, -8, 1000) },
 	{ "fall rig", Vector3.new(6000, 400, 6000) },

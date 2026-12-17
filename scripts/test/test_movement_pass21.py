@@ -455,3 +455,93 @@ class MovementPass21Test(unittest.TestCase):
         self.assertEqual(0.0, fall_value(float("nan"), float("nan")))
         self.same_map_copy("shared/Landing.luau")
         self.baseline_ok()
+
+    def test_round19_footdust_crater_normal_position_finite(self) -> None:
+        d = code(SRC / "client" / "FootDust.luau")
+        block = self.section(d, "local function showCrater", "local slot = craterSlots[index]")
+        pos = "if position.X ~= position.X or position.Y ~= position.Y or position.Z ~= position.Z or math.abs(position.X) == math.huge or math.abs(position.Y) == math.huge or math.abs(position.Z) == math.huge then return false end"
+        nor = "if normal.X ~= normal.X or normal.Y ~= normal.Y or normal.Z ~= normal.Z or math.abs(normal.X) == math.huge or math.abs(normal.Y) == math.huge or math.abs(normal.Z) == math.huge then return false end"
+        self.assertIn(pos, block)
+        self.assertIn(nor, block)
+        self.assertIn("type(fallHeight) ~= \"number\" or fallHeight ~= fallHeight or math.abs(fallHeight) == math.huge or fallHeight < CRATER.minFall", block)
+        self.assertLess(block.index(nor), block.index("normal.Y < math.cos(math.rad(CRATER.maxTiltDegrees))"))
+        self.assertLess(block.index(pos), block.index("craterAt = craterAt % CRATER.slots + 1"))
+        def crater_ok(fh, position, normal):
+            if position is None or normal is None:
+                return False
+            if any(not isinstance(v, (int, float)) or v != v or abs(v) == math.inf for v in (*position, *normal)):
+                return False
+            if not isinstance(fh, (int, float)) or fh != fh or abs(fh) == math.inf or fh < 8.0:
+                return False
+            if normal[1] < math.cos(math.radians(60)):
+                return False
+            return True
+        self.assertFalse(crater_ok(12.0, (0, 0, 0), (float("nan"), 1, 0)))
+        self.assertFalse(crater_ok(12.0, (math.inf, 0, 0), (0, 1, 0)))
+        self.assertFalse(crater_ok(float("nan"), (0, 0, 0), (0, 1, 0)))
+        self.assertFalse(crater_ok(12.0, (0, 0, 0), (0, -1, 0)))
+        self.assertTrue(crater_ok(12.0, (0, 0, 0), (0, 1, 0)))
+        self.same_map_copy("client/FootDust.luau")
+        self.baseline_ok()
+
+    def test_round20_locomotion_pick_walkspeed_finite_closeout(self) -> None:
+        l = code(SRC / "client" / "Locomotion.luau")
+        pick = self.section(l, "local function pick(): string", "local function watch(char)")
+        self.assertIn("local walkSpeed = tonumber(humanoid.WalkSpeed) or 0; if walkSpeed ~= walkSpeed or math.abs(walkSpeed) == math.huge or walkSpeed < 0 then walkSpeed = 0 end", pick)
+        self.assertIn("or walkSpeed >= ((Config.sprintSpeed or 26) - 1))", pick)
+        self.assertNotIn("or humanoid.WalkSpeed >= ((Config.sprintSpeed or 26) - 1))", pick)
+        self.assertIn('local sprint = (mode ~= "crouch" and mode ~= "prone") and (player:GetAttribute("HG_Sprint") == true', pick)
+        def label(sprint_attr, walk_speed, mode="ground"):
+            if not isinstance(walk_speed, (int, float)) or walk_speed != walk_speed or abs(walk_speed) == math.inf or walk_speed < 0:
+                walk_speed = 0
+            sprint = mode not in ("crouch", "prone") and (sprint_attr or walk_speed >= 25)
+            return "run" if sprint else "walk"
+        self.assertEqual("walk", label(False, math.inf))
+        self.assertEqual("walk", label(False, float("nan")))
+        self.assertEqual("run", label(False, 26))
+        self.assertEqual("run", label(True, float("nan")))
+        self.assertEqual("walk", label(True, 26, "crouch"))
+        self.same_map_copy("client/Locomotion.luau")
+        self.baseline_ok()
+
+        text = (ROOT / "docs" / "MOVEMENT-AUDIT-PASS21.md").read_text(encoding="utf-8")
+        rounds = list(re.finditer(r"^### Round ([0-9]{2}) - .+$", text, re.M))
+        self.assertEqual([f"{i:02d}" for i in range(1, 21)], [m.group(1) for m in rounds])
+        for index, match in enumerate(rounds):
+            end = rounds[index + 1].start() if index + 1 < len(rounds) else len(text)
+            block = text[match.start():end]
+            for label_text in ("**Roasted:**", "**Fixed:**", "**Verified:**", "**New problems:**", "TEST ONLY"):
+                self.assertIn(label_text, block, f"round {match.group(1)} misses {label_text}")
+        for needle in ("closed on the repo side", "TEST ONLY", "no Studio Play", "Play frames", "BASELINE OK",
+                       "R6", "C0", "Right Shoulder.Transform", "R15", "NaN", "3477", "full suite",
+                       "docs/BUCK-HANDOFF.md", "docs/WHERE-WE-ARE.md", "MovePose", "MoveClip",
+                       "Boofy", "HudLayout.luau", "Play checks", "pass 21", "idle", "walking", "sprinting",
+                       "jumping", "crouch", "slide", "roll", "vault", "dash", "wall run", "backward", "strafe"):
+            self.assertIn(needle, text)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        match = re.search(r"# ([0-9]+) tests, stdlib only", readme)
+        self.assertIsNotNone(match)
+        count = int(match.group(1))
+        self.assertGreaterEqual(count, 3477)
+        self.assertEqual(1, len(re.findall(r"^# [0-9]+ tests, stdlib only", readme, re.M)))
+        ledger = (ROOT / "docs" / "PROOF-LEDGER.md").read_text(encoding="utf-8")
+        rows = [line.split("|")[2].strip() for line in ledger.splitlines() if line.startswith("| movement pass 21 |")]
+        for number in range(1, 21):
+            self.assertTrue(f"{number:02d}" in rows or str(number) in rows, f"missing ledger row {number}")
+        self.assertGreaterEqual(len(rows), 20)
+        board = (ROOT / "BOARD-BUFFY.md").read_text(encoding="utf-8")
+        self.assertIn("FROM: BUCK", board)
+        self.assertIn("claim holds; movement audit pass 21", board.lower())
+        handoff = (ROOT / "docs" / "BUCK-HANDOFF.md").read_text(encoding="utf-8")
+        self.assertIn("Movement audit pass 21", handoff)
+        self.assertIn("closed", handoff.lower())
+        self.assertIn("Central", handoff)
+        where = (ROOT / "docs" / "WHERE-WE-ARE.md").read_text(encoding="utf-8")
+        self.assertIn("Movement audit pass 21", where)
+        self.assertIn("closed", where.lower())
+        self.assertIn("Central", where)
+        feed = json.loads((ROOT / "projects" / "hidden-gems" / "progress.json").read_text(encoding="utf-8"))
+        self.assertTrue(any("Movement audit pass 21" in row.get("title", "") for row in feed.get("features", [])))
+        self.assertTrue(any("Movement audit pass 21" in note for note in feed.get("not_proven", [])))
+        test_text = Path(__file__).read_text(encoding="utf-8")
+        self.assertEqual(20, len(re.findall(r"^    def test_round[0-9]{2}_", test_text, re.M)))

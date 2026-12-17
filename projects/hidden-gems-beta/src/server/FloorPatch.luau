@@ -74,7 +74,11 @@ function FloorPatch.start()
 	end
 
 	-- 2. the vault walk route: from the landing to every vault plinth
-	local landing = Vector3.new(4376, -113, 1135)
+	-- Pass 17 walk-around: the old landing (4376, -113, 1135) sat in the pocket behind the east pack
+	-- stones (x 4372.7..4375.3, z 1135.3..1138.7) and the east wall, so a rescued player could not walk
+	-- out to the arena. The landing is now on the clear vault floor at the stair foot, 6 studs west of the
+	-- narrow prop at (4360, 1119) so the straight walk north to the arena is clear.
+	local landing = Vector3.new(4354, -113, 1112)
 	patch(landing, folder, made)
 	local spots = {}
 	local ok, Cards = pcall(function()

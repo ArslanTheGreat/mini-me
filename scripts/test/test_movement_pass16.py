@@ -95,7 +95,7 @@ class MovementPass16Test(unittest.TestCase):
 
     # ------------------------------------------------------------------ round 02
     def test_round02_movepose_alpha_rejects_nan_dt(self) -> None:
-        self.assertIn("if not dt or dt ~= dt or dt <= 0 then", self.pose_code)
+        self.assertIn("if not dt or dt ~= dt or dt <= 0 or math.abs(dt) == math.huge then", self.pose_code)
         def alpha(dt: float, seconds: float) -> float:
             if not isinstance(dt, (int, float)) or dt != dt or dt <= 0:
                 return 0.0
@@ -113,7 +113,7 @@ class MovementPass16Test(unittest.TestCase):
 
     # ------------------------------------------------------------------ round 03
     def test_round03_movepose_step_sanitizes_nan_dt(self) -> None:
-        self.assertIn("input = input or {}; if type(dt) ~= \"number\" or dt ~= dt or dt < 0 then dt = 0 end", self.pose_code)
+        self.assertIn("input = input or {}; if type(dt) ~= \"number\" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end", self.pose_code)
         def safe(dt):
             return 0 if not isinstance(dt, (int, float)) or dt != dt or dt < 0 else dt
         self.assertEqual(0, safe(float("nan")))
@@ -133,7 +133,7 @@ class MovementPass16Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 04
     def test_round04_runner_turn_rejects_nan_and_negative_dt(self) -> None:
         turn = self.section(self.runner_code, "function MovePoseRunner.turn", "function MovePoseRunner.walkReverse")
-        self.assertIn("local humanoid = runner.humanoid; if type(dt) ~= \"number\" or dt ~= dt or dt < 0 then dt = 0 end", turn)
+        self.assertIn("local humanoid = runner.humanoid; if type(dt) ~= \"number\" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end", turn)
         def yaw_step(current: float, target: float, dt: float) -> float:
             if not isinstance(dt, (int, float)) or dt != dt or dt < 0:
                 dt = 0.0
