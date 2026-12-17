@@ -14,7 +14,7 @@ class Round19ReturnHold(unittest.TestCase):
         self.assertIn("local doneFlag = character:GetAttribute(\"HG_SwingDone\") == true", step)
         self.assertIn("if target == 1 and doneFlag then", step)
         self.assertIn("st.returnHold += step", step)
-        self.assertIn("local hold = tonumber(PickaxeCarry.RETURN_HOLD_SECONDS) or 0.04", step)
+        self.assertIn("local hold = PickaxeCarry.returnHoldFor(rawStage)", step)
         self.assertIn("if st.returnHold < hold then", step)
         self.assertIn("target = 0", step)
         self.assertIn("st.returnHold = 0", step)
