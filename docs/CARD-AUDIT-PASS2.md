@@ -49,4 +49,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round05.py` failed first, then passed; card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - rarity strip short sheen
+
+- **Fault / gap:** one 84 px shine line at the strip top was the only rarity foil cue, so high ranks did not feel more special.
+- **Fix:** added `SHINE_TIP` 20 x 1 at 70, 104 in the rank colour with 0.55 transparency at ZIndex 4, a short static sheen line on the bottom right of the 14 px strip. The 1 px top shine at 0.35 stays and there is still no tween or animation. This gives a quiet foil corner without banned finishes.
+- **Test:** `scripts/test/test_card_pass2_round06.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

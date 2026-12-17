@@ -1,3 +1,10 @@
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; card pass 2 round 06: rarity strip short sheen line (TEST ONLY)**
+
+SHINE_TIP 20 x 1 at 70, 104 in rank colour, 0.55 transparency, ZIndex 4, static; top shine at 0.35 kept.
+test_card_pass2_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:02] FROM: BUCK
 
 **claim holds; card pass 2 round 05: rarity strip rank badge (TEST ONLY)**

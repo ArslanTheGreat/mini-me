@@ -1151,3 +1151,4 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 | card pass 2 | 3 | Fault/gap: blank strip under text box. Fix: FRAME_FOOT 84 x 1 at 6, 135 in FRAME_INK, ZIndex 2, inside inner frame. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 2 | 4 | Fault/gap: art window lacked an inner border. Fix: ART_INSET 80 x 46 at 2, 2, 1 px FRAME_RIM UIStroke, ZIndex 3, over portrait/picture. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 2 | 5 | Fault/gap: rarity strip right end empty. Fix: RANK_BADGE 14 x 14 at 72, 91, centred 12 px BuilderSansBold rank letter in rank.colour, ZIndex 5. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 2 | 6 | Fault/gap: single rarity shine line. Fix: SHINE_TIP 20 x 1 at 70, 104 in rank.colour, transparency 0.55, ZIndex 4, static; top shine kept. No Boofy read-only file touched. | pending | TEST ONLY |
