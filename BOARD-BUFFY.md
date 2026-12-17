@@ -1,5 +1,12 @@
 ### [2026-12-17 17:11] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 10: NpcTalk start re-normalizes without double wiring (TEST ONLY)**
+
+After start became repeatable, each call reconnected Triggered on every existing prompt and the remote handler, so one press sent duplicate lines. Fix: wire each prompt once in wiredPrompts and wire the remote once with remoteWired while still refreshing prompt text.
+test_npc_pass7_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:11] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 09: NpcTalk start dresses late models (TEST ONLY)**
 
 NpcTalk.start returned early once started was true, so a person added after the first start never got a Talk prompt. Fix: let start run again and dress every person in workspace, including late arrivals.

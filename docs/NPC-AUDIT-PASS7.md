@@ -61,4 +61,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round09.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - NpcTalk start re-normalizes without double wiring
+
+- **Fault / gap:** After start became repeatable, each call reconnected Triggered on every existing prompt and the remote handler, so one press sent duplicate lines. Fix: wire each prompt once in wiredPrompts and wire the remote once with remoteWired while still refreshing prompt text.
+- **Test:** `scripts/test/test_npc_pass7_round10.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

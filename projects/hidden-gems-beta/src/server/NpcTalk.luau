@@ -185,6 +185,8 @@ local function nameFor(model): string
 end
 
 local started = false
+local wiredPrompts = {}
+local remoteWired = false
 
 function NpcTalk.start()
 	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
@@ -199,16 +201,19 @@ function NpcTalk.start()
 	end
 
 	local last = {}
-	if Players.PlayerRemoving and Players.PlayerRemoving.Connect then
-		Players.PlayerRemoving:Connect(function(player)
-			last[player] = nil
+	if not remoteWired then
+		remoteWired = true
+		if Players.PlayerRemoving and Players.PlayerRemoving.Connect then
+			Players.PlayerRemoving:Connect(function(player)
+				last[player] = nil
+			end)
+		end
+		remote.OnServerEvent:Connect(function(player, action)
+			if action == "closed" then
+				last[player] = nil
+			end
 		end)
 	end
-	remote.OnServerEvent:Connect(function(player, action)
-		if action == "closed" then
-			last[player] = nil
-		end
-	end)
 
 	local dressed, prompts, closed = 0, 0, 0
 	for _, model in ipairs(workspace:GetDescendants()) do
@@ -258,7 +263,9 @@ function NpcTalk.start()
 				said.Parent = model
 			end
 
-			prompt.Triggered:Connect(function(player)
+			if not wiredPrompts[prompt] then
+				wiredPrompts[prompt] = true
+				prompt.Triggered:Connect(function(player)
 				if not remote:IsA("RemoteEvent") then
 					return
 				end
@@ -280,6 +287,7 @@ function NpcTalk.start()
 				model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
 				remote:FireClient(player, displayName, lines)
 			end)
+			end
 			dressed += 1
 		end
 	end
