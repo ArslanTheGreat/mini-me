@@ -1,5 +1,12 @@
 ### [2026-12-17 13:56] FROM: BUCK
 
+**claim holds; card pass 4 round 05: rarity band foot (TEST ONLY)**
+
+CardArt adds a 3 x 1 rank-colour Band foot at 6, 134 closing the left rarity band; static.
+test_card_pass4_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:56] FROM: BUCK
+
 **claim holds; card pass 4 round 04: rarity word dark stroke (TEST ONLY)**
 
 CardArt adds a dark text stroke to the rarity word at 0.7 transparency; font and colours kept.

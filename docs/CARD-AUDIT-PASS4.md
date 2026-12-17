@@ -40,4 +40,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round04.py` failed first, then passed; pass 3 rounds 15 and 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - rarity band foot
+
+- **Fault / gap:** the 3 px rank band ran down the left edge and stopped square at the bottom, so the rarity cue ended flat.
+- **Fix:** added `CardArt.BAND_FOOT = { x = 6, y = 134, w = 3, h = 1 }` and a `Band foot` frame in `rank.colour` at 0.45 transparency, ZIndex 4, closing the band inside the frame. Band size, shape token, strip and badge stay.
+- **Test:** `scripts/test/test_card_pass4_round05.py` failed first, then passed; pass 1 round 7 and pass 3 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
