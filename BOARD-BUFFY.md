@@ -1,3 +1,11 @@
+### [2026-12-17 03:23] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 18: Landing landed falls back to root velocity when state.fallSpeed is zero or invalid (TEST ONLY)**
+
+Fault: Landing Landed used state.fallSpeed or root velocity, but 0 is truthy in Luau and NaN was not cleaned, so zero or NaN fall speed was passed instead of root velocity.
+Fix: Landed now sanitizes root velocity Y and falls back to math.abs(vy) whenever state.fallSpeed is not a finite positive number.
+Focused pass 21 round 18 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 03:22] FROM: BUCK
 
 **claim holds; movement audit pass 21 round 17: MoveClip.phaseStep guards huge finite speed and dt overflow (TEST ONLY)**

@@ -291,9 +291,10 @@ function Landing.start(player)
 				state.fallSpeed = 0
 			elseif new == Enum.HumanoidStateType.Landed and state.falling then
 				state.falling = false
-				local v = state.fallSpeed or math.abs(root.AssemblyLinearVelocity.Y)
+				local vy = tonumber(root.AssemblyLinearVelocity.Y) or 0; if vy ~= vy or math.abs(vy) == math.huge then vy = 0 end
+				local fall = tonumber(state.fallSpeed) or 0; if fall ~= fall or math.abs(fall) == math.huge or fall <= 0 then fall = math.abs(vy) end
 				state.fallSpeed = 0
-				Landing.landed(player, char, v)
+				Landing.landed(player, char, fall)
 			end
 		end)
 		state.diedConnection = humanoid.Died:Connect(function()
