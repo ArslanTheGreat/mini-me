@@ -2,6 +2,89 @@
 
 - World pass 4 round 1 (TEST ONLY): map Top travel door lamp 1.15; focused 2 OK; 0 Studio Play frames.
 
+## Update 2026-12-17 14:30 Central (Thursday) - pickaxe feel pass 4 round 20 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 20 (TEST ONLY): Pass 4 close-out; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:29 Central (Thursday) - pickaxe feel pass 4 round 19 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 19 (TEST ONLY): Detach and reset cleanup; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:28 Central (Thursday) - pickaxe feel pass 4 round 18 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 18 (TEST ONLY): Equip cleanup; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:28 Central (Thursday) - pickaxe feel pass 4 round 17 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 17 (TEST ONLY): Streak warmth; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:28 Central (Thursday) - pickaxe feel pass 4 round 16 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 16 (TEST ONLY): Streak afterglow; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:27 Central (Thursday) - pickaxe feel pass 4 round 15 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 15 (TEST ONLY): Streak pitch; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:25 Central (Thursday) - pickaxe feel pass 4 round 14 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 14 (TEST ONLY): Streak bar width; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:25 Central (Thursday) - pickaxe feel pass 4 round 13 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 13 (TEST ONLY): Streak reach; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:25 Central (Thursday) - pickaxe feel pass 4 round 12 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 12 (TEST ONLY): Swing drop per stage; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:24 Central (Thursday) - pickaxe feel pass 4 round 11 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 11 (TEST ONLY): Release urgency; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:24 Central (Thursday) - pickaxe feel pass 4 round 10 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 10 (TEST ONLY): Eased weight curve; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:23 Central (Thursday) - pickaxe feel pass 4 round 09 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 09 (TEST ONLY): Return hold per stage; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:23 Central (Thursday) - pickaxe feel pass 4 round 08 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 08 (TEST ONLY): Return rhythm; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:20 Central (Thursday) - pickaxe feel pass 4 round 07 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 07 (TEST ONLY): Speed-scaled bob rates; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:20 Central (Thursday) - pickaxe feel pass 4 round 06 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 06 (TEST ONLY): Landing hold; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:20 Central (Thursday) - pickaxe feel pass 4 round 05 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 05 (TEST ONLY): Sprint blend; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:19 Central (Thursday) - pickaxe feel pass 4 round 04 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 04 (TEST ONLY): Idle drift; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:19 Central (Thursday) - pickaxe feel pass 4 round 03 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 03 (TEST ONLY): Acceleration lag; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:18 Central (Thursday) - pickaxe feel pass 4 round 02 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 02 (TEST ONLY): Landing rebound; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:18 Central (Thursday) - pickaxe feel pass 4 round 01 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 01 (TEST ONLY): Landing dip; focused test OK; 0 Studio Play frames.
+## Update 2026-12-17 14:31 Central (Thursday) - card pass 5 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 5 rounds closed on the repo side: billboard Back drop, ROUGH rarity fallback, rank badge size and stroke, safe face/page/reveal/zone text, canonical cleaned facts, bondFraction in edge/grid/billboard, party edge height fit, scroll height floor, card fit NaN guard, reveal truncation and width clamp, camera rebind and pass 5 guard. 200 focused card tests OK (skipped=31); 0 Studio Play frames; checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 14:27 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4172; 0 Studio Play frames.

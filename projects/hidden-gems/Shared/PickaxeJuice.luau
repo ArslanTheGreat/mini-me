@@ -24,7 +24,7 @@ local PickaxeLadder = require(script.Parent:WaitForChild("PickaxeLadder"))
 
 local PickaxeJuice = {}
 
-PickaxeJuice.FEEL_PASS = 3
+PickaxeJuice.FEEL_PASS = 4
 
 PickaxeJuice.CONFIG = {
 	-- one switch for the whole pass: false and every effect below stops, with no other edit
@@ -208,8 +208,61 @@ function PickaxeJuice.hitHot(stage): Color3
 	return Color3.fromRGB(channel(c[1], 255), channel(c[2], 246), channel(c[3], 228))
 end
 
+function PickaxeJuice.hitStreakReach(streak, base): number
+	local s = tonumber(streak)
+	if not s or s ~= s or math.abs(s) == math.huge then
+		s = 0
+	end
+	s = math.clamp(s, 0, 0.24)
+	local b = tonumber(base)
+	if not b or b ~= b or math.abs(b) == math.huge then
+		b = 2.4
+	end
+	return math.clamp(b * (1 + s * 0.8), 1.2, 3.4)
+end
+
+function PickaxeJuice.hitStreakBar(streak, width): number
+	local s = tonumber(streak)
+	if not s or s ~= s or math.abs(s) == math.huge then
+		s = 0
+	end
+	s = math.clamp(s, 0, 0.24)
+	local w = tonumber(width)
+	if not w or w ~= w or math.abs(w) == math.huge then
+		w = 0.72
+	end
+	return math.clamp(w * (1 + s * 1.1), 0.2, 0.95)
+end
+
+function PickaxeJuice.hitStreakPitch(streak): number
+	local s = tonumber(streak)
+	if not s or s ~= s or math.abs(s) == math.huge then
+		s = 0
+	end
+	s = math.clamp(s, 0, 0.24)
+	return math.clamp(1 + s * 0.35, 1.0, 1.12)
+end
+
+function PickaxeJuice.hitStreakAfterglow(streak): number
+	local s = tonumber(streak)
+	if not s or s ~= s or math.abs(s) == math.huge then
+		s = 0
+	end
+	s = math.clamp(s, 0, 0.24)
+	return math.clamp(1 + s * 0.5, 1.0, 1.14)
+end
+
+function PickaxeJuice.hitStreakWarm(streak): number
+	local s = tonumber(streak)
+	if not s or s ~= s or math.abs(s) == math.huge then
+		s = 0
+	end
+	s = math.clamp(s, 0, 0.24)
+	return math.clamp(s * 1.6, 0, 0.42)
+end
+
 function PickaxeJuice.feelSummary(): string
-	return string.format("pass %d: carry turn/strafe/backpedal, stage swing rows 1-3, sparks %d, slash %.2f s, impact joined on hit",
+	return string.format("pass %d: landing/accel/idle/speed carry, pass 4 streak reach/bar/pitch/afterglow/warm, sparks %d, slash %.2f s, impact joined on hit",
 		PickaxeJuice.FEEL_PASS,
 		math.floor(tonumber(PickaxeJuice.CONFIG.sparkCount) or 0),
 		PickaxeJuice.linger("slashSeconds", 1.0))

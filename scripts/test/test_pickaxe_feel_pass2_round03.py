@@ -14,7 +14,7 @@ class Round03Sprint(unittest.TestCase):
         mn = c[c.index("local function motionNow"):c.index("local function feelPose")]
         self.assertIn("local sprintAt = tonumber(PickaxeCarry.SPRINT_SPEED) or 18", mn)
         self.assertIn("local runTarget = math.clamp((speed - sprintAt) / 8, 0, 1)", mn)
-        self.assertIn("st.run = smoothValue(st.run, runTarget, stepClamped, blend)", mn)
+        self.assertIn("st.run = smoothValue(st.run, runTarget, stepClamped, runBlend)", mn)
         feel = c[c.index("local function feelPose"):c.index("local function carryBasis")]
         self.assertIn("local sprintRate = tonumber(PickaxeCarry.SPRINT_RATE) or 13.0", feel)
         self.assertIn("local sprintWave = math.sin(t * sprintRate)", feel)

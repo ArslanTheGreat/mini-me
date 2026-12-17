@@ -19,7 +19,7 @@ class Round16SparkLook(unittest.TestCase):
         self.assertIn("spark.Color = safeColour", sp)
         self.assertIn("local heat = math.clamp(hotMix * (0.6 + 0.4 * (1 - i / count)), 0, 0.95)", sp)
         self.assertIn("spark.Color = safeColour:Lerp(hotColour, heat)", sp)
-        self.assertIn("local reach = finiteNumber(CONFIG.sparkReach, 2.4)", sp)
+        self.assertIn("local reach = Juice.hitStreakReach(streak, finiteNumber(CONFIG.sparkReach, 2.4))", sp)
         self.assertIn("local endCF = CFrame.lookAt(endPos, endPos + dir) * CFrame.Angles(0, 0, math.rad(spinDeg * (if i % 2 == 0 then 1 else -1)))", sp)
         self.assertIn("CFrame = endCF,", sp)
         self.assertIn("Color = safeColour,", sp)
