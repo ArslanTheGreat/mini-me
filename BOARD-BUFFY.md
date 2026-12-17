@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 11: slash hot core and taper (TEST ONLY)**
+
+Fault: the slash was one flat tier colour and one uniform thickness from tail to head. Fix: adds slashTaper 0.55 and slashHotMix 0.45, a finiteNumber helper, a warm hot colour mixed by stage and segment, and a tapered thickness from head to tail; the pinned arc.Color = safeColour line stays as the base before the hot mix.
+Focus test test_pickaxe_feel_pass2_round11 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 10: slash per-stage shape (TEST ONLY)**
 
 Fault: all three swings drew the same slash span, radius, length and thickness, so the three-swing rhythm did not read in the arc. Fix: slash reads Juice.stageFeel(stage), scales the span, radius, length and thickness per stage, adds the stage extraTilt to the pinned -25/+25 tilt, and sizes each arc part from the stage values.

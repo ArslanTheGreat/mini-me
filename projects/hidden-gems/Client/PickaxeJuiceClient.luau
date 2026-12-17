@@ -29,6 +29,14 @@ local Juice = require(Shared:WaitForChild("PickaxeJuice"))
 local CONFIG = Juice.CONFIG
 local DEBUG = false
 
+local function finiteNumber(value, fallback: number): number
+	local n = tonumber(value)
+	if not n or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Juice"
 gui.ResetOnSpawn = false
@@ -397,6 +405,8 @@ local function slash(at: Vector3, colour: Color3)
 		seconds = 1.0
 	end
 	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
+	local hotColour = Color3.fromRGB(255, 250, 236)
+	local hotMix = math.clamp(finiteNumber(CONFIG.slashHotMix, 0.45) * (if feel and feel.hotMix then feel.hotMix / 0.45 else 1), 0, 0.95)
 	state.nextSlash = state.nextSlash % #made.slash + 1
 	local slot = made.slash[state.nextSlash]
 	slot.token += 1
@@ -438,9 +448,13 @@ local function slash(at: Vector3, colour: Color3)
 		local t = if count > 1 then (i - 1) / (count - 1) else 0.5
 		local theta = -span / 2 + span * t
 		local radial = Vector3.new(math.sin(theta), math.cos(theta), 0)
-		arc.Size = Vector3.new(length, thickness, CONFIG.slashDepth)
+		local taper = math.clamp(finiteNumber(CONFIG.slashTaper, 0.55), 0, 0.9)
+		local thin = thickness * (1 - taper * (1 - t))
+		arc.Size = Vector3.new(length, thin, CONFIG.slashDepth)
 		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
 		arc.Color = safeColour
+		local segmentMix = 0.45 + 0.55 * math.abs(t - 0.5) * 2
+		arc.Color = safeColour:Lerp(hotColour, math.clamp(hotMix * segmentMix, 0, 0.95))
 		arc.Transparency = 0.08
 		local tween = TweenService:Create(arc, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			Transparency = 1,

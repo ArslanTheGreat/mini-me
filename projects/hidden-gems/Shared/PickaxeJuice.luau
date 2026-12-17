@@ -90,6 +90,8 @@ PickaxeJuice.CONFIG = {
 	slashThickness = 0.16,
 	slashDepth = 0.12,
 	slashSlots = 2,
+	slashTaper = 0.55,
+	slashHotMix = 0.45,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the

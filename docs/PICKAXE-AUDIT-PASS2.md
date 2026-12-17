@@ -64,3 +64,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round10.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 11 — slash hot core and tapered arc
+- Fault: the slash was one flat tier colour and one uniform thickness from tail to head.
+- Fix: adds slashTaper 0.55 and slashHotMix 0.45, a finiteNumber helper, a warm hot colour mixed by stage and segment, and a tapered thickness from head to tail; the pinned arc.Color = safeColour line stays as the base before the hot mix.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round11.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
