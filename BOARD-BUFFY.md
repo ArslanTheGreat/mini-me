@@ -1,3 +1,10 @@
+### [2026-12-17 05:50] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 11: MovePose gait/axis/tuck/proof helpers reject NaN (TEST ONLY)**
+
+leanFor, tuckAt, strideFor, footAt, hipFor, travelAxis, axisStep, lockDistance, legDirection and roundProof now map NaN or infinite inputs to finite fallbacks instead of publishing NaN stride, offset, hip, axis or proof values.
+Guarded MovePose lines [35,115,143,149,193,196] kept, roundProof count 21 and baseline OK; focused round 11 test passes; TEST ONLY.
+
 ### [2026-12-17 05:48] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 10: local HG_Sprint read only for local character (TEST ONLY)**

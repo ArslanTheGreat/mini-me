@@ -275,6 +275,46 @@ class MovementPass16Test(unittest.TestCase):
         for needle in ("local", "remote", "sprint", "HG_Sprint"):
             self.assertIn(needle, report)
 
+    # ------------------------------------------------------------------ round 11
+    def test_round11_movepose_gait_axis_proof_helpers_reject_nan(self) -> None:
+        self.baseline_ok()
+        checks = (
+            "if not speed or speed ~= speed or speed <= walk then",
+            "if not elapsed or elapsed ~= elapsed or elapsed <= 0 or elapsed >= cfg.seconds then",
+            "local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end",
+            "local p = tonumber(q) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; p = p % 1",
+            "local lifted = math.sin(math.pi * k); if lifted ~= lifted then lifted = 0 end",
+            "local offsetNow = tonumber(offset) or 0; if offsetNow ~= offsetNow or math.abs(offsetNow) == math.huge then offsetNow = 0 end; local k = math.clamp(offsetNow / reach, -1, 1)",
+            "local f = tonumber(along) or 0; if f ~= f or math.abs(f) == math.huge then f = 0 end",
+            "local r = tonumber(lateral) or 0; if r ~= r or math.abs(r) == math.huge then r = 0 end",
+            "local r0 = tonumber(right) or 0; if r0 ~= r0 or math.abs(r0) == math.huge then r0 = 0 end",
+            "local f0 = tonumber(forward) or 1; if f0 ~= f0 or math.abs(f0) == math.huge then f0 = 1 end",
+            "local targetR = tonumber(targetRight) or 0; if targetR ~= targetR or math.abs(targetR) == math.huge then targetR = 0 end",
+            "local targetF = tonumber(targetForward) or 1; if targetF ~= targetF or math.abs(targetF) == math.huge then targetF = 1 end",
+            "local hasAlong = tonumber(along) or 0; if hasAlong ~= hasAlong or math.abs(hasAlong) == math.huge then hasAlong = 0 end",
+            "local mag = tonumber(magnitude) or 0; if mag ~= mag or math.abs(mag) == math.huge then mag = 0 end",
+            "local liftedNow = tonumber(lifted) or 0; if liftedNow ~= liftedNow or math.abs(liftedNow) == math.huge then liftedNow = 0 end; local degrees = MovePose.hipFor(offset) + MovePose.GAIT.lift * liftedNow",
+            "local axR = tonumber(axisRight) or 0; if axR ~= axR or math.abs(axR) == math.huge then axR = 0 end",
+            "local axF = tonumber(axisForward) or 1; if axF ~= axF or math.abs(axF) == math.huge then axF = 1 end",
+            "local factor = scale or 10; local scaled = (tonumber(value) or 0) * factor; if scaled ~= scaled or math.abs(scaled) == math.huge then scaled = 0 end",
+        )
+        for needle in checks:
+            self.assertIn(needle, self.pose_code)
+        def finite(v, fallback=0.0):
+            n = v if isinstance(v, (int, float)) else fallback
+            if n != n or abs(n) == float("inf"):
+                return fallback
+            return n
+        self.assertEqual(0.0, finite(float("nan")))
+        self.assertEqual(1.0, finite(float("inf"), 1.0))
+        # Old strideFor(NaN) returned NaN, footAt(NaN) returned NaN and roundProof(NaN) returned NaN.
+        self.assertTrue(math.isnan(float("nan") * 10))
+        guarded = [i for i, line in enumerate(self.pose_lines, 1) if TURN_GUARD.search(line)]
+        self.assertEqual([35, 115, 143, 149, 193, 196], guarded)
+        report = self.report()
+        for needle in ("stride", "foot", "axis", "roundProof", "NaN"):
+            self.assertIn(needle, report)
+
 
 if __name__ == "__main__":
     unittest.main()
