@@ -1,0 +1,99 @@
+{
+  "commit": "97a3d8bf52c737d2b67b8861423265e8c1d0c73b",
+  "commit_short": "97a3d8bf",
+  "date_utc": "2026-12-17T02:34:55Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "studio_calls": 55,
+  "timeouts": 0,
+  "console_errors": 0,
+  "source_note": "Local HEAD 97a3d8bf synced to Studio Edit before the run (32 proof modules identical). origin/main moved to 5fd3aaea while the pass ran; this proof covers 97a3d8bf only.",
+  "proof": "movement-play-proof-r2-09-stride-pop",
+  "change": "Look at direction changes: W steady to S (forward-to-back) and then S+A (forward-to-backLeft); record pop and owner look decision.",
+  "clip": "owner clips 8865-8867 direction changes",
+  "shot_folder": "captures/movement-play-proof-r2/09-stride-pop",
+  "frames": [
+    "f01-pop-fwd-contact.jpg",
+    "f02-pop-S-first.jpg",
+    "f03-pop-S-steady.jpg",
+    "f04-pop-SA-first.jpg",
+    "f05-pop-SA-steady.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2/09-stride-pop/f01-pop-fwd-contact.jpg",
+    "captures/movement-play-proof-r2/09-stride-pop/f02-pop-S-first.jpg",
+    "captures/movement-play-proof-r2/09-stride-pop/f03-pop-S-steady.jpg",
+    "captures/movement-play-proof-r2/09-stride-pop/f04-pop-SA-first.jpg",
+    "captures/movement-play-proof-r2/09-stride-pop/f05-pop-SA-steady.jpg"
+  ],
+  "camera": "Scripted proof camera: hip-height rear-quarter follow. Nameplate hidden.",
+  "camera_deviation": "Rear-quarter follow, not fixed side-on knee height.",
+  "measurements": {
+    "stride_pop_studs": {
+      "recorded_walk_fwd_to_back": 0.255,
+      "recorded_sprint_fwd_to_back": 0.314,
+      "recorded_walk_fwd_to_backLeft": 0.204,
+      "observed_fwd_to_back_frame_jump": 1.29,
+      "observed_fwd_to_back_separation_jump": 2.91,
+      "observed_fwd_to_backLeft_frame_jump": 0.85
+    },
+    "phase_circular_delta_max_cycles": {
+      "to_S": 0.216,
+      "to_SA": 0.146
+    },
+    "pose_direction_sequence_to_S": [
+      "forward",
+      "forwardRight",
+      "right",
+      "backRight",
+      "back"
+    ],
+    "pose_direction_sequence_to_SA": [
+      "forward",
+      "forwardLeft",
+      "left",
+      "backLeft"
+    ],
+    "look_decision": "reads wrong",
+    "nameplate_in_frame": false
+  },
+  "checks": [
+    {
+      "check": "forward-to-back offset jump",
+      "target": "record observed pop on screen (recorded record 0.255 walk / 0.314 sprint); no change expected",
+      "measured": "observed one-frame foot offset jump 1.29 studs (left foot) and separation jump 2.91 studs at +0.165 s when row reaches back; larger than recorded 0.255",
+      "result": "fail"
+    },
+    {
+      "check": "forward-to-backLeft jump",
+      "target": "record observed pop (recorded 0.204 walk)",
+      "measured": "observed one-frame foot offset jump 0.85 studs at +0.134 s; larger than recorded 0.204",
+      "result": "fail"
+    },
+    {
+      "check": "look decision",
+      "target": "one Play look written in proof.md with \"reads wrong / not visible\"; fail only if foot jumps much larger than recorded or body breaks pose",
+      "measured": "reads wrong: legs splay to near-horizontal (foot separation 4.1-4.2 studs) with oversized white soles; body pose breaks; snap is 3-5x the recorded offset jump",
+      "result": "fail"
+    }
+  ],
+  "saw": [
+    "Direction change shows a short transition through intermediate rows, then a large leg snap to the new row.",
+    "Frames read wrong: legs stretch far apart, white shoes look oversized, and the stance reads broken, not a short 0.2-0.3 stud stride snap.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "A short 0.204-0.255 stud pop; observed jumps are 0.85-1.29 studs and the body breaks pose.",
+    "Fixed side-on knee-height camera (rear-quarter follow used)."
+  ],
+  "result": "fail",
+  "notes": "Look decision: reads wrong. The known stride pop is much larger than the recorded 0.204-0.255 studs and the body pose breaks; this is more than the known record."
+}

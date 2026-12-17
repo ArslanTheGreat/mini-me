@@ -1,0 +1,142 @@
+{
+  "commit": "97a3d8bf52c737d2b67b8861423265e8c1d0c73b",
+  "commit_short": "97a3d8bf",
+  "date_utc": "2026-12-17T02:34:55Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "studio_calls": 55,
+  "timeouts": 0,
+  "console_errors": 0,
+  "source_note": "Local HEAD 97a3d8bf synced to Studio Edit before the run (32 proof modules identical). origin/main moved to 5fd3aaea while the pass ran; this proof covers 97a3d8bf only.",
+  "proof": "movement-play-proof-r2-05-rotated-camera",
+  "change": "Camera yaw turned 90 degrees on the flat plane; read W, S, W+A, S+A, A direction rows, scaled contact separation, and heading agreement.",
+  "clip": "owner clip 8865 (8-direction)",
+  "shot_folder": "captures/movement-play-proof-r2/05-rotated-camera",
+  "frames": [
+    "f01-yaw90-W.jpg",
+    "f02-yaw90-S.jpg",
+    "f03-yaw90-WA.jpg",
+    "f04-yaw90-SA.jpg",
+    "f05-yaw90-A.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2/05-rotated-camera/f01-yaw90-W.jpg",
+    "captures/movement-play-proof-r2/05-rotated-camera/f02-yaw90-S.jpg",
+    "captures/movement-play-proof-r2/05-rotated-camera/f03-yaw90-WA.jpg",
+    "captures/movement-play-proof-r2/05-rotated-camera/f04-yaw90-SA.jpg",
+    "captures/movement-play-proof-r2/05-rotated-camera/f05-yaw90-A.jpg"
+  ],
+  "camera": "Scripted proof camera looking +Z (camera yaw -180 deg, 90 deg from the prior -90 deg look +X). Nameplate hidden.",
+  "camera_deviation": "Yaw change was set by the proof camera script, not by menu or right-stick turn.",
+  "measurements": {
+    "pose_direction": {
+      "W": "forward",
+      "S": "back",
+      "WA": "forwardLeft",
+      "SA": "backLeft",
+      "A": "left"
+    },
+    "contact_separation_studs": {
+      "W": 4.1,
+      "S": 3.89,
+      "WA": 4.17,
+      "SA": 3.41,
+      "A_stock": 1.87
+    },
+    "stride_cadence": {
+      "W": {
+        "median": 4.655,
+        "mean": 4.469
+      },
+      "S": {
+        "median": 6.2,
+        "mean": 5.534
+      },
+      "WA": {
+        "median": 4.3,
+        "mean": 4.226
+      },
+      "SA": {
+        "median": 3.12,
+        "mean": 3.131
+      },
+      "A": {
+        "median": 3.25,
+        "mean": 3.25
+      }
+    },
+    "real_speed_studs_s": {
+      "W": 18.29,
+      "S": 17.86,
+      "WA": 18.04,
+      "SA": 17.94,
+      "A_stock": 18.0
+    },
+    "heading_vs_pose_mismatch_steady": 0,
+    "camera_yaw_deg": -180.0,
+    "nameplate_in_frame": false
+  },
+  "checks": [
+    {
+      "check": "HG_PoseDirection under yaw 90",
+      "target": "W forward(1.00), S back(0.75), WA forwardLeft(0.95), SA backLeft(0.80), A left(0.85 stock)",
+      "measured": "all steady rows match: W forward 26/26; S back 24/24; WA forwardLeft 27/27; SA backLeft 25/25; A left 24/24; wrong rows 0",
+      "result": "pass"
+    },
+    {
+      "check": "contact separation W",
+      "target": "2.04 +/-0.15",
+      "measured": "4.10 studs",
+      "result": "fail"
+    },
+    {
+      "check": "contact separation S",
+      "target": "1.53 +/-0.15",
+      "measured": "3.89 studs",
+      "result": "fail"
+    },
+    {
+      "check": "contact separation W+A",
+      "target": "1.938 +/-0.15",
+      "measured": "4.17 studs",
+      "result": "fail"
+    },
+    {
+      "check": "contact separation S+A",
+      "target": "1.632 +/-0.15",
+      "measured": "3.41 studs",
+      "result": "fail"
+    },
+    {
+      "check": "HG_Heading vs HG_PoseDirection",
+      "target": "same name in steady motion",
+      "measured": "0 mismatches in steady rows for all five inputs",
+      "result": "pass"
+    },
+    {
+      "check": "speed",
+      "target": "18 walk",
+      "measured": "18.29 / 17.86 / 18.04 / 17.94 / 18.0 studs/s",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "All five direction names follow the rotated camera, not the world axes.",
+    "Stride scaling changed the stride target attribute per row, but actual foot separation stayed about 3.4-4.2 studs.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "Contact separations near 2.04 / 1.53 / 1.938 / 1.632; all four are about double the target.",
+    "Manual right-stick yaw turn (scripted camera)."
+  ],
+  "result": "fail",
+  "notes": "Direction wiring passes under yaw 90; scaled contact separation fails on all four gait rows because the gait swings legs to about 4 studs."
+}

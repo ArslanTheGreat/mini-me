@@ -1,0 +1,103 @@
+{
+  "commit": "97a3d8bf52c737d2b67b8861423265e8c1d0c73b",
+  "commit_short": "97a3d8bf",
+  "date_utc": "2026-12-17T02:34:55Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "studio_calls": 55,
+  "timeouts": 0,
+  "console_errors": 0,
+  "source_note": "Local HEAD 97a3d8bf synced to Studio Edit before the run (32 proof modules identical). origin/main moved to 5fd3aaea while the pass ran; this proof covers 97a3d8bf only.",
+  "proof": "movement-play-proof-r2-02-vertical-camera",
+  "change": "Under a straight-down pole camera: W forward, S back, A left, D right; S keeps camera facing; A/D keep stock strafe clip.",
+  "clip": "owner clip 8865 (8-direction)",
+  "shot_folder": "captures/movement-play-proof-r2/02-vertical-camera",
+  "frames": [
+    "f01-pole-rest.jpg",
+    "f02-pole-W.jpg",
+    "f03-pole-S.jpg",
+    "f04-pole-A.jpg",
+    "f05-pole-D.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2/02-vertical-camera/f01-pole-rest.jpg",
+    "captures/movement-play-proof-r2/02-vertical-camera/f02-pole-W.jpg",
+    "captures/movement-play-proof-r2/02-vertical-camera/f03-pole-S.jpg",
+    "captures/movement-play-proof-r2/02-vertical-camera/f04-pole-A.jpg",
+    "captures/movement-play-proof-r2/02-vertical-camera/f05-pole-D.jpg"
+  ],
+  "camera": "Pole camera pitched straight down (look straight down, up = (0,0,-1)). Nameplate/GUI hidden.",
+  "camera_deviation": "Scripted pole camera; not a right-stick or menu pitch.",
+  "measurements": {
+    "pose_direction": {
+      "W": "forward",
+      "S": "back",
+      "A": "left",
+      "D": "right"
+    },
+    "stride_active": {
+      "W": true,
+      "S": true,
+      "A": false,
+      "D": false
+    },
+    "real_speed_studs_s": {
+      "W": 18.08,
+      "S": 18.04,
+      "A": 18.16,
+      "D": 18.18
+    },
+    "facing_offset_from_camera_deg": {
+      "W_median": 0.0,
+      "S_median": 0.0,
+      "A_median": 10.0,
+      "D_median": -10.0
+    },
+    "nameplate_in_frame": false
+  },
+  "checks": [
+    {
+      "check": "HG_PoseDirection under pole camera",
+      "target": "W forward, S back, A left, D right",
+      "measured": "W forward 63/63; S back 61/64 plus 3 ease rows; A left 62/64 plus 2 ease rows; D right 61/64 plus 3 ease rows",
+      "result": "pass"
+    },
+    {
+      "check": "S under pole camera",
+      "target": "back row, body keeps camera facing, no 180 spin",
+      "measured": "back row; facing median 0.0 deg; 3 ease rows right/backRight then steady back",
+      "result": "pass"
+    },
+    {
+      "check": "A / D under pole camera",
+      "target": "strafe keeps camera facing, stock clip",
+      "measured": "left/right; facing median +10.0 / -10.0 deg side lean; HG_StrideActive false; stock clip",
+      "result": "pass"
+    },
+    {
+      "check": "speed",
+      "target": "18 locked",
+      "measured": "18.08 / 18.04 / 18.16 / 18.18 studs/s",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "Input names match camera-relative rows under the straight-down pole camera.",
+    "S reads back and does not spin the body.",
+    "A and D keep HG_StrideActive false; the body leans 10 degrees but does not face travel.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "The camera was scripted; a manual stick pitch was not used."
+  ],
+  "result": "pass",
+  "notes": "Pole camera proved the four direction rows. W had one start-ease facing sample -85 deg; steady W median is 0.0 deg."
+}

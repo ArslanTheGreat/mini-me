@@ -1,0 +1,196 @@
+{
+  "commit": "97a3d8bf52c737d2b67b8861423265e8c1d0c73b",
+  "commit_short": "97a3d8bf",
+  "date_utc": "2026-12-17T02:34:55Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "studio_calls": 55,
+  "timeouts": 0,
+  "console_errors": 0,
+  "source_note": "Local HEAD 97a3d8bf synced to Studio Edit before the run (32 proof modules identical). origin/main moved to 5fd3aaea while the pass ran; this proof covers 97a3d8bf only.",
+  "proof": "movement-play-proof-r2-04-sprint-gait",
+  "change": "Sprint at 26 held for 8 s on flat lane: speed hold, planted share 0.70, contact separation 2.51, sole 1.167, cadence 5.18, lean/FOV, clean stop.",
+  "clip": "owner clip 8866 (sprint)",
+  "shot_folder": "captures/movement-play-proof-r2/04-sprint-gait",
+  "frames": [
+    "f01-sprint-start.jpg",
+    "f02-sprint-contact.jpg",
+    "f03-sprint-swing-sole.jpg",
+    "f04-sprint-held-8s.jpg",
+    "f05-sprint-stop.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2/04-sprint-gait/f01-sprint-start.jpg",
+    "captures/movement-play-proof-r2/04-sprint-gait/f02-sprint-contact.jpg",
+    "captures/movement-play-proof-r2/04-sprint-gait/f03-sprint-swing-sole.jpg",
+    "captures/movement-play-proof-r2/04-sprint-gait/f04-sprint-held-8s.jpg",
+    "captures/movement-play-proof-r2/04-sprint-gait/f05-sprint-stop.jpg"
+  ],
+  "camera": "Scripted proof camera: hip-height rear-quarter follow (look +X), FOV 58 override. Nameplate hidden.",
+  "camera_deviation": "Side-on 90-degree locked camera not reachable under camera-relative controls; rear-quarter follow used. Camera FOV fixed at 58, so the 70->78 gameplay FOV is read from HG_PoseFov only.",
+  "measurements": {
+    "pose_direction": "forward",
+    "stride_cadence": {
+      "median": 5.16,
+      "mean": 5.312,
+      "min": 2.12,
+      "max": 7.86
+    },
+    "stride_active": true,
+    "planted_share": 0.196,
+    "contact_separation_studs": 4.18,
+    "swing_sole_studs": 3.06,
+    "real_speed_studs_s": {
+      "per_second": [
+        26.54,
+        25.91,
+        26.02,
+        25.98,
+        26.01,
+        26.09,
+        26.01,
+        25.76
+      ],
+      "speed_attr": 26.0,
+      "all_move": 25.08
+    },
+    "sprint_attr_start_s": 596.349,
+    "sprint_attr_end_s": 604.285,
+    "sprint_attr_duration_s": 7.936,
+    "drop_below_25_s": 604.318,
+    "hold_to_drop_s": 7.969,
+    "start_pose_speed": [
+      [
+        0.0,
+        3.2
+      ],
+      [
+        0.03,
+        13.8
+      ],
+      [
+        0.07,
+        20.2
+      ],
+      [
+        0.1,
+        23.0
+      ],
+      [
+        0.13,
+        27.3
+      ],
+      [
+        0.17,
+        28.8
+      ],
+      [
+        0.2,
+        26.0
+      ]
+    ],
+    "planted_slide_of_step": 0.069,
+    "planted_slide_studs": 0.172,
+    "median_slip_ratio": 0.865,
+    "fov_rest_deg": 70.0,
+    "pose_fov_sprint_deg": {
+      "min": 74.4,
+      "max": 76.2,
+      "mean": 75.481
+    },
+    "camera_fov_sprint_deg": 58.0,
+    "pose_lean_deg": {
+      "mean": 7.92,
+      "max": 8.0
+    },
+    "torso_lean_deg": 15.0,
+    "pose_sprint_mean": 0.688,
+    "stop_first_zero_s": 0.067,
+    "stop_stride_inactive_s": 0.099,
+    "stop_root_slide_studs": 0.0,
+    "nameplate_in_frame": false
+  },
+  "checks": [
+    {
+      "check": "sprint speed held 8 s",
+      "target": "25.5-26.5 at every sample across 8 s; 26 locked",
+      "measured": "per-second ground speeds: 26.54, 25.91, 26.02, 25.98, 26.01, 26.09, 26.01, 25.76; speed attr 26.0; sample 1 is +0.04 over 26.5",
+      "result": "fail"
+    },
+    {
+      "check": "sprint gear start / ease",
+      "target": "25.5 start, 0.45 s ease; record at start",
+      "measured": "poseSpeed 3.2->13.8->20.2->23.0->27.3->28.8->26.0 over 0.20 s; humanoid speed 27.68->29.0->26.0 by +0.20 s; overshoot to 29.0; 0.45 s ease not seen",
+      "result": "fail"
+    },
+    {
+      "check": "planted share",
+      "target": ">= 0.70",
+      "measured": "0.196 (left 0.205, right 0.190)",
+      "result": "fail"
+    },
+    {
+      "check": "planted foot slide",
+      "target": "<= 0.02 of one body step",
+      "measured": "0.069 of a step (0.172 studs, 1 planted run); mean slip ratio 1.163",
+      "result": "fail"
+    },
+    {
+      "check": "contact separation",
+      "target": "2.51 studs (pass 2.35-2.67)",
+      "measured": "4.18 studs max front-to-back foot distance",
+      "result": "fail"
+    },
+    {
+      "check": "swing sole rise",
+      "target": "1.167 studs, flag near 1.18 (pass 0.88-1.18)",
+      "measured": "3.06 studs above ground",
+      "result": "fail"
+    },
+    {
+      "check": "HG_StrideCadence",
+      "target": "5.18 cycles/s (pass 5.0-5.3)",
+      "measured": "median 5.16, mean 5.312 cycles/s",
+      "result": "pass"
+    },
+    {
+      "check": "lean / FOV record",
+      "target": "record both reads; repo 30-35, handoff 18-20, old Play ~15; FOV 70->78",
+      "measured": "poseLean mean 7.92 max 8.0; torso lean 15.0 deg; HG_PoseFov rest 70.0 -> sprint 74.4-76.2 (mean 75.48); proof camera FOV 58 fixed",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection / HG_StrideActive",
+      "target": "forward / active",
+      "measured": "forward 203/203; active 1; stride target 5.02 median",
+      "result": "pass"
+    },
+    {
+      "check": "stop after release",
+      "target": "clean stop, stride inactive, no slide",
+      "measured": "speed zero +0.067 s; stride inactive +0.099 s; root drift 0.0 studs",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "Sprint reaches 26 studs/s and holds about 7.94 s of HG_Sprint before stamina drops speed to 18 at +7.97 s.",
+    "Legs swing far wider than the 2.51 target: foot separation reaches 4.18 studs and soles lift 3.06 studs.",
+    "Start burst overshoots to poseSpeed 28.8/29.0 in the first 0.2 s.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "A sprint speed hold that stays inside 25.5-26.5 at the first 1 s sample (26.54).",
+    "A 0.45 s smooth start ease; the start burst is about 0.2 s with overshoot.",
+    "Gameplay FOV 78 on the camera (proof camera fixed at 58); gameplay FOV read from HG_PoseFov."
+  ],
+  "result": "fail",
+  "notes": "Hold lasts 7.94 s in HG_Sprint and 7.97 s until speed drops; stamina exhaustion cuts speed to 18 while Shift+W is still held. First 1 s ground sample 26.54 fails the 25.5-26.5 hold check by 0.04."
+}

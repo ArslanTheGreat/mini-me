@@ -1,0 +1,138 @@
+{
+  "commit": "97a3d8bf52c737d2b67b8861423265e8c1d0c73b",
+  "commit_short": "97a3d8bf",
+  "date_utc": "2026-12-17T02:34:55Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "studio_calls": 55,
+  "timeouts": 0,
+  "console_errors": 0,
+  "source_note": "Local HEAD 97a3d8bf synced to Studio Edit before the run (32 proof modules identical). origin/main moved to 5fd3aaea while the pass ran; this proof covers 97a3d8bf only.",
+  "proof": "movement-play-proof-r2-03-walk-gait",
+  "change": "Walk 18 on flat lane for 8 s: planted share 0.70, planted slide <=2%, contact separation 2.04, swing sole 1.03, cadence 4.41.",
+  "clip": "owner clip 8865 (walk)",
+  "shot_folder": "captures/movement-play-proof-r2/03-walk-gait",
+  "frames": [
+    "f01-walk-rest.jpg",
+    "f02-walk-contact.jpg",
+    "f03-walk-stance.jpg",
+    "f04-walk-swing-sole.jpg",
+    "f05-walk-toeoff.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2/03-walk-gait/f01-walk-rest.jpg",
+    "captures/movement-play-proof-r2/03-walk-gait/f02-walk-contact.jpg",
+    "captures/movement-play-proof-r2/03-walk-gait/f03-walk-stance.jpg",
+    "captures/movement-play-proof-r2/03-walk-gait/f04-walk-swing-sole.jpg",
+    "captures/movement-play-proof-r2/03-walk-gait/f05-walk-toeoff.jpg"
+  ],
+  "camera": "Scripted proof camera: hip-height rear-quarter follow (look +X). Full body visible, nameplate hidden.",
+  "camera_deviation": "Side-on 90-degree locked camera is not reachable under camera-relative controls; used rear-quarter follow at hip height.",
+  "measurements": {
+    "pose_direction": "forward",
+    "stride_cadence": {
+      "median": 4.34,
+      "mean": 4.332,
+      "min": 1.35,
+      "max": 10.33
+    },
+    "stride_active": true,
+    "planted_share": 0.057,
+    "contact_separation_studs": 4.16,
+    "swing_sole_studs": 2.48,
+    "real_speed_studs_s": 18.16,
+    "walk_distance_studs": 147.73,
+    "walk_time_s": 8.13,
+    "planted_slide_of_step": null,
+    "planted_runs": 0,
+    "median_slip_ratio": 0.965,
+    "hip_deg_range": {
+      "left_min": -104.0,
+      "left_max": 99.4,
+      "right_min": -107.2,
+      "right_max": 101.4
+    },
+    "torso_lean_mean_deg": 5.0,
+    "pose_lean_mean_deg": 3.435,
+    "pose_bank_deg": 0.0,
+    "stop_first_zero_s": 0.033,
+    "stop_stride_inactive_s": 0.067,
+    "stop_root_slide_studs": 0.0,
+    "nameplate_in_frame": false
+  },
+  "checks": [
+    {
+      "check": "real walk speed",
+      "target": "18 locked (pass 17.5-18.5 over 8 s)",
+      "measured": "18.16 studs/s (147.73 studs / 8.13 s); speed attr 18.0",
+      "result": "pass"
+    },
+    {
+      "check": "planted share",
+      "target": ">= 0.70",
+      "measured": "0.057 (left 0.147, right 0.014); median slip ratio 0.965 of body speed",
+      "result": "fail"
+    },
+    {
+      "check": "planted foot slide",
+      "target": "<= 0.02 of one body step",
+      "measured": "no planted run reached 2 frames; median stance slip 0.965 of body speed; slide not measurable",
+      "result": "fail"
+    },
+    {
+      "check": "contact separation",
+      "target": "2.04 studs (pass 1.90-2.18)",
+      "measured": "4.16 studs max front-to-back foot distance",
+      "result": "fail"
+    },
+    {
+      "check": "swing sole rise",
+      "target": "1.03 +/-0.15 (0.88-1.18)",
+      "measured": "2.48 studs above ground",
+      "result": "fail"
+    },
+    {
+      "check": "HG_StrideCadence",
+      "target": "4.41 cycles/s (pass 4.3-4.5)",
+      "measured": "median 4.34, mean 4.332 cycles/s",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection / HG_StrideActive",
+      "target": "forward / active",
+      "measured": "forward 213/213; active 1; stride target 4.08 median",
+      "result": "pass"
+    },
+    {
+      "check": "hip / torso lean",
+      "target": "record only",
+      "measured": "hips -104 to +99 deg left / -107 to +101 deg right; torso lean 5.0 deg mean; poseLean 3.44 deg mean; bank 0.0",
+      "result": "pass"
+    },
+    {
+      "check": "stop after release",
+      "target": "clean stop, stride inactive, no slide",
+      "measured": "speed zero at +0.033 s; stride inactive +0.067 s; root drift 0.0 studs; tail speed 0.155 max",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "Walk reads 18 studs/s on the ground and forward.",
+    "Frames show the legs swung far wider than a 30-degree walk: feet reach about 4 studs apart and the white soles lift high.",
+    "No nameplate in frame; body stays in frame."
+  ],
+  "did_not_see": [
+    "A planted stance foot: planted share is 0.057 and there is no planted run.",
+    "Side-on 90-degree view (rear-quarter follow used)."
+  ],
+  "result": "fail",
+  "notes": "Main failures: planted share 0.057 vs 0.70, contact separation 4.16 vs 2.04, swing sole 2.48 vs 1.03. Measured foot separation uses foot points projected on travel; cadence is the HG_StrideCadence attribute."
+}

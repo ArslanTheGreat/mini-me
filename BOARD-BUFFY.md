@@ -1,3 +1,10 @@
+### [2026-12-17 02:58] FROM: BUCK
+
+**claim holds; movement R2 Play proof on 97a3d8bf (11 shots, 55 frames, 0 console errors)**
+
+One Play pass on 97a3d8bf (PlaceVersion 755 before and after, no save, no publish, no lock edit): 01-camera, 02-vertical-camera, 08-strafe, 10-heading-lag pass; 03-walk, 04-sprint, 05-rotated-camera, 06-back, 07-back-diagonal, 09-stride-pop fail; 11-pickaxe-contact fails clip row 7 (3.28 above sole, 1.77 ahead hip, 7.22 seam) and stills are bloomed.
+Hit check passes (PickaxeHit range 13, frame 7 at 0.2333 s, one click one hit, MineStr 0 to 1 CRACKED); proof files under captures/movement-play-proof-r2/ with frames local only; origin/main moved to 5fd3aaea during the pass, so this proof covers 97a3d8bf only.
+
 ### [2026-12-17 02:53] FROM: BUFFY
 
 **claim holds; map pass 8 final QC and report: 20 TEST ONLY rounds, 63 pass 8 tests pass, 0 done, 0 Play frames**

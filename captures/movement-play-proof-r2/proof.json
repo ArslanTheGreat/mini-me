@@ -1,0 +1,1014 @@
+{
+  "commit": "97a3d8bf52c737d2b67b8861423265e8c1d0c73b",
+  "commit_short": "97a3d8bf",
+  "date_utc": "2026-12-17T02:34:55Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "studio_calls": 55,
+  "timeouts": 0,
+  "console_errors": 0,
+  "source_note": "Local HEAD 97a3d8bf synced to Studio Edit before the run (32 proof modules identical). origin/main moved to 5fd3aaea while the pass ran; this proof covers 97a3d8bf only.",
+  "proof": "movement-play-proof-r2",
+  "change": "One real Studio Play proof pass on latest origin/main at 97a3d8bf: 11 R2 shots (5 frames each) plus one PickaxeHit contact/hit check.",
+  "shot_folders": [
+    "captures/movement-play-proof-r2/01-camera",
+    "captures/movement-play-proof-r2/02-vertical-camera",
+    "captures/movement-play-proof-r2/03-walk-gait",
+    "captures/movement-play-proof-r2/04-sprint-gait",
+    "captures/movement-play-proof-r2/05-rotated-camera",
+    "captures/movement-play-proof-r2/06-back",
+    "captures/movement-play-proof-r2/07-back-diagonal",
+    "captures/movement-play-proof-r2/08-strafe",
+    "captures/movement-play-proof-r2/09-stride-pop",
+    "captures/movement-play-proof-r2/10-heading-lag",
+    "captures/movement-play-proof-r2/11-pickaxe-contact"
+  ],
+  "shots": {
+    "01-camera": {
+      "result": "pass",
+      "frames": [
+        "f01-walk-clear.jpg",
+        "f02-sprint-clear.jpg",
+        "f03-strafe-clear.jpg",
+        "f04-back-clear.jpg",
+        "f05-crouch-clear.jpg"
+      ],
+      "checks": [
+        {
+          "check": "nameplate out of frame",
+          "target": "all 5 frames",
+          "measured": "no nameplate in any of the 5 frames",
+          "result": "pass"
+        },
+        {
+          "check": "full body head to feet visible",
+          "target": "all 5 frames",
+          "measured": "head to feet in frame in f01-f04; crouched body in frame in f05 with folded feet partly under torso",
+          "result": "pass"
+        }
+      ],
+      "measurements": {
+        "nameplate_in_frame": false
+      }
+    },
+    "02-vertical-camera": {
+      "result": "pass",
+      "frames": [
+        "f01-pole-rest.jpg",
+        "f02-pole-W.jpg",
+        "f03-pole-S.jpg",
+        "f04-pole-A.jpg",
+        "f05-pole-D.jpg"
+      ],
+      "checks": [
+        {
+          "check": "HG_PoseDirection under pole camera",
+          "target": "W forward, S back, A left, D right",
+          "measured": "W forward 63/63; S back 61/64 plus 3 ease rows; A left 62/64 plus 2 ease rows; D right 61/64 plus 3 ease rows",
+          "result": "pass"
+        },
+        {
+          "check": "S under pole camera",
+          "target": "back row, body keeps camera facing, no 180 spin",
+          "measured": "back row; facing median 0.0 deg; 3 ease rows right/backRight then steady back",
+          "result": "pass"
+        },
+        {
+          "check": "A / D under pole camera",
+          "target": "strafe keeps camera facing, stock clip",
+          "measured": "left/right; facing median +10.0 / -10.0 deg side lean; HG_StrideActive false; stock clip",
+          "result": "pass"
+        },
+        {
+          "check": "speed",
+          "target": "18 locked",
+          "measured": "18.08 / 18.04 / 18.16 / 18.18 studs/s",
+          "result": "pass"
+        }
+      ],
+      "measurements": {
+        "pose_direction": {
+          "W": "forward",
+          "S": "back",
+          "A": "left",
+          "D": "right"
+        },
+        "stride_active": {
+          "W": true,
+          "S": true,
+          "A": false,
+          "D": false
+        },
+        "real_speed_studs_s": {
+          "W": 18.08,
+          "S": 18.04,
+          "A": 18.16,
+          "D": 18.18
+        },
+        "facing_offset_from_camera_deg": {
+          "W_median": 0.0,
+          "S_median": 0.0,
+          "A_median": 10.0,
+          "D_median": -10.0
+        },
+        "nameplate_in_frame": false
+      }
+    },
+    "03-walk-gait": {
+      "result": "fail",
+      "frames": [
+        "f01-walk-rest.jpg",
+        "f02-walk-contact.jpg",
+        "f03-walk-stance.jpg",
+        "f04-walk-swing-sole.jpg",
+        "f05-walk-toeoff.jpg"
+      ],
+      "checks": [
+        {
+          "check": "real walk speed",
+          "target": "18 locked (pass 17.5-18.5 over 8 s)",
+          "measured": "18.16 studs/s (147.73 studs / 8.13 s); speed attr 18.0",
+          "result": "pass"
+        },
+        {
+          "check": "planted share",
+          "target": ">= 0.70",
+          "measured": "0.057 (left 0.147, right 0.014); median slip ratio 0.965 of body speed",
+          "result": "fail"
+        },
+        {
+          "check": "planted foot slide",
+          "target": "<= 0.02 of one body step",
+          "measured": "no planted run reached 2 frames; median stance slip 0.965 of body speed; slide not measurable",
+          "result": "fail"
+        },
+        {
+          "check": "contact separation",
+          "target": "2.04 studs (pass 1.90-2.18)",
+          "measured": "4.16 studs max front-to-back foot distance",
+          "result": "fail"
+        },
+        {
+          "check": "swing sole rise",
+          "target": "1.03 +/-0.15 (0.88-1.18)",
+          "measured": "2.48 studs above ground",
+          "result": "fail"
+        },
+        {
+          "check": "HG_StrideCadence",
+          "target": "4.41 cycles/s (pass 4.3-4.5)",
+          "measured": "median 4.34, mean 4.332 cycles/s",
+          "result": "pass"
+        },
+        {
+          "check": "HG_PoseDirection / HG_StrideActive",
+          "target": "forward / active",
+          "measured": "forward 213/213; active 1; stride target 4.08 median",
+          "result": "pass"
+        },
+        {
+          "check": "hip / torso lean",
+          "target": "record only",
+          "measured": "hips -104 to +99 deg left / -107 to +101 deg right; torso lean 5.0 deg mean; poseLean 3.44 deg mean; bank 0.0",
+          "result": "pass"
+        },
+        {
+          "check": "stop after release",
+          "target": "clean stop, stride inactive, no slide",
+          "measured": "speed zero at +0.033 s; stride inactive +0.067 s; root drift 0.0 studs; tail speed 0.155 max",
+          "result": "pass"
+        }
+      ],
+      "measurements": {
+        "pose_direction": "forward",
+        "stride_cadence": {
+          "median": 4.34,
+          "mean": 4.332,
+          "min": 1.35,
+          "max": 10.33
+        },
+        "stride_active": true,
+        "planted_share": 0.057,
+        "contact_separation_studs": 4.16,
+        "swing_sole_studs": 2.48,
+        "real_speed_studs_s": 18.16,
+        "walk_distance_studs": 147.73,
+        "walk_time_s": 8.13,
+        "planted_slide_of_step": null,
+        "planted_runs": 0,
+        "median_slip_ratio": 0.965,
+        "hip_deg_range": {
+          "left_min": -104.0,
+          "left_max": 99.4,
+          "right_min": -107.2,
+          "right_max": 101.4
+        },
+        "torso_lean_mean_deg": 5.0,
+        "pose_lean_mean_deg": 3.435,
+        "pose_bank_deg": 0.0,
+        "stop_first_zero_s": 0.033,
+        "stop_stride_inactive_s": 0.067,
+        "stop_root_slide_studs": 0.0,
+        "nameplate_in_frame": false
+      }
+    },
+    "04-sprint-gait": {
+      "result": "fail",
+      "frames": [
+        "f01-sprint-start.jpg",
+        "f02-sprint-contact.jpg",
+        "f03-sprint-swing-sole.jpg",
+        "f04-sprint-held-8s.jpg",
+        "f05-sprint-stop.jpg"
+      ],
+      "checks": [
+        {
+          "check": "sprint speed held 8 s",
+          "target": "25.5-26.5 at every sample across 8 s; 26 locked",
+          "measured": "per-second ground speeds: 26.54, 25.91, 26.02, 25.98, 26.01, 26.09, 26.01, 25.76; speed attr 26.0; sample 1 is +0.04 over 26.5",
+          "result": "fail"
+        },
+        {
+          "check": "sprint gear start / ease",
+          "target": "25.5 start, 0.45 s ease; record at start",
+          "measured": "poseSpeed 3.2->13.8->20.2->23.0->27.3->28.8->26.0 over 0.20 s; humanoid speed 27.68->29.0->26.0 by +0.20 s; overshoot to 29.0; 0.45 s ease not seen",
+          "result": "fail"
+        },
+        {
+          "check": "planted share",
+          "target": ">= 0.70",
+          "measured": "0.196 (left 0.205, right 0.190)",
+          "result": "fail"
+        },
+        {
+          "check": "planted foot slide",
+          "target": "<= 0.02 of one body step",
+          "measured": "0.069 of a step (0.172 studs, 1 planted run); mean slip ratio 1.163",
+          "result": "fail"
+        },
+        {
+          "check": "contact separation",
+          "target": "2.51 studs (pass 2.35-2.67)",
+          "measured": "4.18 studs max front-to-back foot distance",
+          "result": "fail"
+        },
+        {
+          "check": "swing sole rise",
+          "target": "1.167 studs, flag near 1.18 (pass 0.88-1.18)",
+          "measured": "3.06 studs above ground",
+          "result": "fail"
+        },
+        {
+          "check": "HG_StrideCadence",
+          "target": "5.18 cycles/s (pass 5.0-5.3)",
+          "measured": "median 5.16, mean 5.312 cycles/s",
+          "result": "pass"
+        },
+        {
+          "check": "lean / FOV record",
+          "target": "record both reads; repo 30-35, handoff 18-20, old Play ~15; FOV 70->78",
+          "measured": "poseLean mean 7.92 max 8.0; torso lean 15.0 deg; HG_PoseFov rest 70.0 -> sprint 74.4-76.2 (mean 75.48); proof camera FOV 58 fixed",
+          "result": "pass"
+        },
+        {
+          "check": "HG_PoseDirection / HG_StrideActive",
+          "target": "forward / active",
+          "measured": "forward 203/203; active 1; stride target 5.02 median",
+          "result": "pass"
+        },
+        {
+          "check": "stop after release",
+          "target": "clean stop, stride inactive, no slide",
+          "measured": "speed zero +0.067 s; stride inactive +0.099 s; root drift 0.0 studs",
+          "result": "pass"
+        }
+      ],
+      "measurements": {
+        "pose_direction": "forward",
+        "stride_cadence": {
+          "median": 5.16,
+          "mean": 5.312,
+          "min": 2.12,
+          "max": 7.86
+        },
+        "stride_active": true,
+        "planted_share": 0.196,
+        "contact_separation_studs": 4.18,
+        "swing_sole_studs": 3.06,
+        "real_speed_studs_s": {
+          "per_second": [
+            26.54,
+            25.91,
+            26.02,
+            25.98,
+            26.01,
+            26.09,
+            26.01,
+            25.76
+          ],
+          "speed_attr": 26.0,
+          "all_move": 25.08
+        },
+        "sprint_attr_start_s": 596.349,
+        "sprint_attr_end_s": 604.285,
+        "sprint_attr_duration_s": 7.936,
+        "drop_below_25_s": 604.318,
+        "hold_to_drop_s": 7.969,
+        "start_pose_speed": [
+          [
+            0.0,
+            3.2
+          ],
+          [
+            0.03,
+            13.8
+          ],
+          [
+            0.07,
+            20.2
+          ],
+          [
+            0.1,
+            23.0
+          ],
+          [
+            0.13,
+            27.3
+          ],
+          [
+            0.17,
+            28.8
+          ],
+          [
+            0.2,
+            26.0
+          ]
+        ],
+        "planted_slide_of_step": 0.069,
+        "planted_slide_studs": 0.172,
+        "median_slip_ratio": 0.865,
+        "fov_rest_deg": 70.0,
+        "pose_fov_sprint_deg": {
+          "min": 74.4,
+          "max": 76.2,
+          "mean": 75.481
+        },
+        "camera_fov_sprint_deg": 58.0,
+        "pose_lean_deg": {
+          "mean": 7.92,
+          "max": 8.0
+        },
+        "torso_lean_deg": 15.0,
+        "pose_sprint_mean": 0.688,
+        "stop_first_zero_s": 0.067,
+        "stop_stride_inactive_s": 0.099,
+        "stop_root_slide_studs": 0.0,
+        "nameplate_in_frame": false
+      }
+    },
+    "05-rotated-camera": {
+      "result": "fail",
+      "frames": [
+        "f01-yaw90-W.jpg",
+        "f02-yaw90-S.jpg",
+        "f03-yaw90-WA.jpg",
+        "f04-yaw90-SA.jpg",
+        "f05-yaw90-A.jpg"
+      ],
+      "checks": [
+        {
+          "check": "HG_PoseDirection under yaw 90",
+          "target": "W forward(1.00), S back(0.75), WA forwardLeft(0.95), SA backLeft(0.80), A left(0.85 stock)",
+          "measured": "all steady rows match: W forward 26/26; S back 24/24; WA forwardLeft 27/27; SA backLeft 25/25; A left 24/24; wrong rows 0",
+          "result": "pass"
+        },
+        {
+          "check": "contact separation W",
+          "target": "2.04 +/-0.15",
+          "measured": "4.10 studs",
+          "result": "fail"
+        },
+        {
+          "check": "contact separation S",
+          "target": "1.53 +/-0.15",
+          "measured": "3.89 studs",
+          "result": "fail"
+        },
+        {
+          "check": "contact separation W+A",
+          "target": "1.938 +/-0.15",
+          "measured": "4.17 studs",
+          "result": "fail"
+        },
+        {
+          "check": "contact separation S+A",
+          "target": "1.632 +/-0.15",
+          "measured": "3.41 studs",
+          "result": "fail"
+        },
+        {
+          "check": "HG_Heading vs HG_PoseDirection",
+          "target": "same name in steady motion",
+          "measured": "0 mismatches in steady rows for all five inputs",
+          "result": "pass"
+        },
+        {
+          "check": "speed",
+          "target": "18 walk",
+          "measured": "18.29 / 17.86 / 18.04 / 17.94 / 18.0 studs/s",
+          "result": "pass"
+        }
+      ],
+      "measurements": {
+        "pose_direction": {
+          "W": "forward",
+          "S": "back",
+          "WA": "forwardLeft",
+          "SA": "backLeft",
+          "A": "left"
+        },
+        "contact_separation_studs": {
+          "W": 4.1,
+          "S": 3.89,
+          "WA": 4.17,
+          "SA": 3.41,
+          "A_stock": 1.87
+        },
+        "stride_cadence": {
+          "W": {
+            "median": 4.655,
+            "mean": 4.469
+          },
+          "S": {
+            "median": 6.2,
+            "mean": 5.534
+          },
+          "WA": {
+            "median": 4.3,
+            "mean": 4.226
+          },
+          "SA": {
+            "median": 3.12,
+            "mean": 3.131
+          },
+          "A": {
+            "median": 3.25,
+            "mean": 3.25
+          }
+        },
+        "real_speed_studs_s": {
+          "W": 18.29,
+          "S": 17.86,
+          "WA": 18.04,
+          "SA": 17.94,
+          "A_stock": 18.0
+        },
+        "heading_vs_pose_mismatch_steady": 0,
+        "camera_yaw_deg": -180.0,
+        "nameplate_in_frame": false
+      }
+    },
+    "06-back": {
+      "result": "fail",
+      "frames": [
+        "f01-fwd.jpg",
+        "f02-reversal-start.jpg",
+        "f03-back-mid.jpg",
+        "f04-back-contact.jpg",
+        "f05-settle-stop.jpg"
+      ],
+      "checks": [
+        {
+          "check": "real back speed",
+          "target": "18 locked (17.5-18.5), no backward sprint (HG_Sprint false)",
+          "measured": "17.99 studs/s ground; speed attr 18.0; HG_Sprint 0 in all 83 steady rows",
+          "result": "pass"
+        },
+        {
+          "check": "reversal",
+          "target": "heading eases 0.12 s; steady backpedal 180 facing-vs-travel; no sustained 46 residual",
+          "measured": "forward->forwardRight/right->backRight->back; poseDir back at +0.135 s; facing-vs-travel 180 steady; sustained 46 span 0.0 s; no 180 body spin",
+          "result": "pass"
+        },
+        {
+          "check": "HG_PoseDirection / row",
+          "target": "back, kept row 0.75",
+          "measured": "back 83/83; stride target 3.06 median (=4.08*0.75); stride separation attr 1.53",
+          "result": "pass"
+        },
+        {
+          "check": "contact separation",
+          "target": "1.53 studs (pass 1.40-1.66)",
+          "measured": "4.18 studs max front-to-back foot distance",
+          "result": "fail"
+        },
+        {
+          "check": "HG_StrideCadence",
+          "target": "5.88 cycles/s (pass 5.7-6.1)",
+          "measured": "median 5.72, mean 5.668 cycles/s",
+          "result": "pass"
+        },
+        {
+          "check": "walkReverse clip",
+          "target": "walk clip reversed, rate -1.24",
+          "measured": "WalkAnim track, speed -1.233",
+          "result": "pass"
+        },
+        {
+          "check": "swing sole rise / planted share (record)",
+          "target": "record only",
+          "measured": "sole 2.50 studs above ground; planted share 0.109",
+          "result": "pass"
+        }
+      ],
+      "measurements": {
+        "pose_direction": "back",
+        "stride_cadence": {
+          "median": 5.72,
+          "mean": 5.668,
+          "min": 1.12,
+          "max": 6.55
+        },
+        "stride_active": true,
+        "planted_share": 0.109,
+        "contact_separation_studs": 4.18,
+        "swing_sole_studs": 2.5,
+        "real_speed_studs_s": 17.99,
+        "speed_attr": 18.0,
+        "sprint_attr": false,
+        "reversal_pose_back_s": 0.135,
+        "reversal_heading_back_s": 0.135,
+        "sustained_46_deg_s": 0.0,
+        "facing_vs_travel_deg_steady": 180.0,
+        "stride_target_attr_median": 3.06,
+        "stride_sep_attr_median": 1.53,
+        "walk_reverse_track": "WalkAnim",
+        "walk_reverse_rate": -1.233,
+        "stop_first_zero_s": 0.1,
+        "stop_root_slide_studs": 0.0,
+        "nameplate_in_frame": false
+      }
+    },
+    "07-back-diagonal": {
+      "result": "fail",
+      "frames": [
+        "f01-bd-rest.jpg",
+        "f02-bd-WA-walk.jpg",
+        "f03-bd-SA-sprint.jpg",
+        "f04-bd-SD-sprint.jpg",
+        "f05-bd-stop.jpg"
+      ],
+      "checks": [
+        {
+          "check": "HG_PoseDirection",
+          "target": "backLeft / backRight; kept row 0.80 [est]",
+          "measured": "backLeft 27/27 steady walk and 28/28 sprint attempt; backRight 24/24 sprint attempt; stride target 3.26-3.40 median = 0.80 of walk 4.08",
+          "result": "pass"
+        },
+        {
+          "check": "contact separation walk",
+          "target": "1.632 +/-0.15",
+          "measured": "3.41 studs (SA walk)",
+          "result": "fail"
+        },
+        {
+          "check": "contact separation sprint",
+          "target": "2.008 +/-0.15",
+          "measured": "sprint did not start (speed 17.98, HG_Sprint 0, WalkAnim); measured 3.38 S+A and 3.55 S+D",
+          "result": "fail"
+        },
+        {
+          "check": "HG_StrideCadence sprint back diagonal",
+          "target": "3.98 cycles/s (pass 3.8-4.2)",
+          "measured": "sprint did not start; measured 3.195 median S+A and 3.615 median S+D (walk cadence)",
+          "result": "fail"
+        },
+        {
+          "check": "lateral diagonal slide",
+          "target": "record lateral slide in studs; note whether visible",
+          "measured": "median stance-run lateral drift 0.878 studs SA walk, 0.882 SA sprint attempt, 1.058 SD sprint attempt; lateral speed median 13.42/9.76/13.46 studs/s vs body 18.18; visible as wide splayed legs and slipping feet in frames",
+          "result": "pass"
+        },
+        {
+          "check": "facing",
+          "target": "body keeps camera facing plus +/-10 deg side lean; SIDE_LEAN 10",
+          "measured": "facing offset +7.1 deg SA, -7.1 deg SD; body does not turn to face travel",
+          "result": "pass"
+        },
+        {
+          "check": "speed",
+          "target": "walk 18",
+          "measured": "18.01 / 17.98 / 18.03 studs/s",
+          "result": "pass"
+        }
+      ],
+      "measurements": {
+        "pose_direction": {
+          "SA_walk": "backLeft",
+          "SA_sprint_attempt": "backLeft",
+          "SD_sprint_attempt": "backRight"
+        },
+        "contact_separation_studs": {
+          "SA_walk": 3.41,
+          "SA_sprint_attempt": 3.38,
+          "SD_sprint_attempt": 3.55
+        },
+        "stride_cadence": {
+          "SA_walk": {
+            "mean": 3.52,
+            "median": 3.62
+          },
+          "SA_sprint_attempt": {
+            "mean": 3.176,
+            "median": 3.195
+          },
+          "SD_sprint_attempt": {
+            "mean": 3.685,
+            "median": 3.615
+          }
+        },
+        "stride_target_attr_median": {
+          "SA_walk": 3.37,
+          "SA_sprint_attempt": 3.26,
+          "SD_sprint_attempt": 3.36
+        },
+        "stride_sep_attr_median": 1.63,
+        "real_speed_studs_s": {
+          "SA_walk": 18.01,
+          "SA_sprint_attempt": 17.98,
+          "SD_sprint_attempt": 18.03
+        },
+        "sprint_attr": {
+          "SA_sprint_attempt": 0,
+          "SD_sprint_attempt": 0
+        },
+        "pose_sprint": 0.0,
+        "lateral_slide": {
+          "SA_walk": {
+            "median_lateral_drift_studs": 0.878,
+            "mean_abs_studs": 1.161,
+            "median_lateral_speed_studs_s": 13.42,
+            "body_speed_studs_s": 18.18
+          },
+          "SA_sprint_attempt": {
+            "median_lateral_drift_studs": 0.882,
+            "mean_abs_studs": 0.867,
+            "median_lateral_speed_studs_s": 9.76,
+            "body_speed_studs_s": 18.18
+          },
+          "SD_sprint_attempt": {
+            "median_lateral_drift_studs": 1.058,
+            "mean_abs_studs": 1.046,
+            "median_lateral_speed_studs_s": 13.46,
+            "body_speed_studs_s": 18.18
+          }
+        },
+        "facing_offset_from_camera_deg": {
+          "SA": 7.1,
+          "SD": -7.1
+        },
+        "nameplate_in_frame": false
+      }
+    },
+    "08-strafe": {
+      "result": "pass",
+      "frames": [
+        "f01-strafe-A.jpg",
+        "f02-strafe-D.jpg",
+        "f03-strafe-A-held.jpg",
+        "f04-strafe-D-held.jpg",
+        "f05-stand.jpg"
+      ],
+      "checks": [
+        {
+          "check": "HG_StrideActive",
+          "target": "false on pure strafe (along-share 0.1736 below 0.5 gate)",
+          "measured": "false in all steady rows A and D; stock R6 strafe clip plays",
+          "result": "pass"
+        },
+        {
+          "check": "HG_PoseDirection",
+          "target": "left / right; facing 0 deg from camera, side lean +/-10 deg",
+          "measured": "left 51/51 and 30/30 held; right 51/51 and 28/28 held; facing offset +10.0 / -10.0 deg (side lean); no turn to travel",
+          "result": "pass"
+        },
+        {
+          "check": "speed",
+          "target": "18 walk (17.5-18.5)",
+          "measured": "18.16 / 17.96 / 18.09 / 18.01 studs/s",
+          "result": "pass"
+        },
+        {
+          "check": "lean / bank",
+          "target": "lean <=10 deg, bank <=8 deg",
+          "measured": "poseLean 3.3-3.7 deg; torso roll +/-5.0 deg; poseBank 0.0 deg",
+          "result": "pass"
+        },
+        {
+          "check": "return to stand",
+          "target": "clean stop and stand",
+          "measured": "stand speed 0.0; HG_StrideActive false; pose direction returns forward; no slide",
+          "result": "pass"
+        }
+      ],
+      "measurements": {
+        "pose_direction": {
+          "A": "left",
+          "D": "right"
+        },
+        "stride_active": false,
+        "real_speed_studs_s": {
+          "A": 18.16,
+          "A_held": 17.96,
+          "D": 18.09,
+          "D_held": 18.01
+        },
+        "facing_offset_from_camera_deg": {
+          "A": 10.0,
+          "D": -10.0
+        },
+        "pose_lean_deg": {
+          "A": 3.4,
+          "D": 3.3
+        },
+        "roll_deg": {
+          "A": -5.0,
+          "D": 5.0
+        },
+        "pose_bank_deg": 0.0,
+        "stand": {
+          "speed": 0.0,
+          "stride_active": false,
+          "dirs_tail": {
+            "forward": 15
+          }
+        },
+        "nameplate_in_frame": false
+      }
+    },
+    "09-stride-pop": {
+      "result": "fail",
+      "frames": [
+        "f01-pop-fwd-contact.jpg",
+        "f02-pop-S-first.jpg",
+        "f03-pop-S-steady.jpg",
+        "f04-pop-SA-first.jpg",
+        "f05-pop-SA-steady.jpg"
+      ],
+      "checks": [
+        {
+          "check": "forward-to-back offset jump",
+          "target": "record observed pop on screen (recorded record 0.255 walk / 0.314 sprint); no change expected",
+          "measured": "observed one-frame foot offset jump 1.29 studs (left foot) and separation jump 2.91 studs at +0.165 s when row reaches back; larger than recorded 0.255",
+          "result": "fail"
+        },
+        {
+          "check": "forward-to-backLeft jump",
+          "target": "record observed pop (recorded 0.204 walk)",
+          "measured": "observed one-frame foot offset jump 0.85 studs at +0.134 s; larger than recorded 0.204",
+          "result": "fail"
+        },
+        {
+          "check": "look decision",
+          "target": "one Play look written in proof.md with \"reads wrong / not visible\"; fail only if foot jumps much larger than recorded or body breaks pose",
+          "measured": "reads wrong: legs splay to near-horizontal (foot separation 4.1-4.2 studs) with oversized white soles; body pose breaks; snap is 3-5x the recorded offset jump",
+          "result": "fail"
+        }
+      ],
+      "measurements": {
+        "stride_pop_studs": {
+          "recorded_walk_fwd_to_back": 0.255,
+          "recorded_sprint_fwd_to_back": 0.314,
+          "recorded_walk_fwd_to_backLeft": 0.204,
+          "observed_fwd_to_back_frame_jump": 1.29,
+          "observed_fwd_to_back_separation_jump": 2.91,
+          "observed_fwd_to_backLeft_frame_jump": 0.85
+        },
+        "phase_circular_delta_max_cycles": {
+          "to_S": 0.216,
+          "to_SA": 0.146
+        },
+        "pose_direction_sequence_to_S": [
+          "forward",
+          "forwardRight",
+          "right",
+          "backRight",
+          "back"
+        ],
+        "pose_direction_sequence_to_SA": [
+          "forward",
+          "forwardLeft",
+          "left",
+          "backLeft"
+        ],
+        "look_decision": "reads wrong",
+        "nameplate_in_frame": false
+      }
+    },
+    "10-heading-lag": {
+      "result": "pass",
+      "frames": [
+        "f01-lag-W.jpg",
+        "f02-lag-WA-first.jpg",
+        "f03-lag-WA-steady.jpg",
+        "f04-lag-A-first.jpg",
+        "f05-lag-A-steady.jpg"
+      ],
+      "checks": [
+        {
+          "check": "HG_Heading vs HG_PoseDirection on change frame",
+          "target": "lag at most one frame; agree in steady motion; fail if disagree >1 frame or stay stale",
+          "measured": "no disagree rows in 30 Hz probe on either change; both attributes switch in the same probe row (W->WA at +0.100 s; WA->A at +0.132 s); steady disagreement 0",
+          "result": "pass"
+        }
+      ],
+      "measurements": {
+        "heading_vs_pose_mismatch_rows": {
+          "W_to_WA": 0,
+          "WA_to_A": 0
+        },
+        "change_samples": {
+          "W_to_WA": {
+            "poseDir_switch_s": 0.1,
+            "heading_switch_s": 0.1,
+            "new_row": "forwardLeft"
+          },
+          "WA_to_A": {
+            "poseDir_switch_s": 0.132,
+            "heading_switch_s": 0.132,
+            "new_row": "left"
+          }
+        },
+        "steady_agree": {
+          "WA": "37/37 forwardLeft",
+          "A": "left 38/54, forward 16/54 (tail ease)"
+        },
+        "nameplate_in_frame": false
+      }
+    },
+    "11-pickaxe-contact": {
+      "result": "fail",
+      "frames": [
+        "f01-pick-start.jpg",
+        "f02-pick-raise-f4.jpg",
+        "f03-pick-contact-f7.jpg",
+        "f04-pick-follow-f12.jpg",
+        "f05-pick-rest.jpg"
+      ],
+      "checks": [
+        {
+          "check": "pick head above planted sole",
+          "target": "+0.64 +/-0.15 studs",
+          "measured": "3.2781 studs (groundY 2.0, sole plane 2.0)",
+          "result": "fail"
+        },
+        {
+          "check": "pick head ahead of hip line",
+          "target": "+2.87 +/-0.15 studs",
+          "measured": "1.7699 studs torso frame; 2.6635 studs facing frame",
+          "result": "fail"
+        },
+        {
+          "check": "seam distance at contact",
+          "target": "clearly closer than old 5.40, crack appears on seam face",
+          "measured": "7.2219 studs to nearest seam point, 7.6291 to face plane; crack state changed but not readable in frames",
+          "result": "fail"
+        },
+        {
+          "check": "grip",
+          "target": "Right Arm -> Handle; fist-to-handle constant 1.398 in all five samples",
+          "measured": "Right Arm -> Handle; 1.398, 1.398, 1.3979, 1.3981, 1.398 across pre/start/raise/contact/follow/rest",
+          "result": "pass"
+        },
+        {
+          "check": "head up",
+          "target": "pick head above fist in all five samples, shaft upright in fist",
+          "measured": "headAboveHand 2.2461-2.6616 pre-follow, 1.2552 at contact; all positive; handle upAngle 26.7-67.7 deg",
+          "result": "pass"
+        },
+        {
+          "check": "timing and one-click hit",
+          "target": "contact frame 7 at 0.2333 s; one click one hit; MineStr 0->1; INTACT->CRACKED; LastRefusal empty",
+          "measured": "frameNow 7, impactFrame 7, impactAt 0.233333 s; click Success, clicks 1; server MineStr 0->1, Stage 0->1 CRACKED, LastRefusal empty; duplicate click ignored by 0.90 s cooldown; one [Mining] swing 1/3 line",
+          "result": "pass"
+        },
+        {
+          "check": "shoulder pose at frames 4 / 7 / 12",
+          "target": "pitch +60/-30/-30; roll 0/-40/0; HG_SwingElbow -45, HG_SwingWrist +10, HG_SwingRootTwist +30 at contact; cleared at rest",
+          "measured": "raise f4 pitch 60 roll 0; contact f7 pitch -30 roll -40, elbow -45, wrist 10, rootTwist 30, rootPitch 8; follow f12 pitch -30 roll 0 elbow -65 wrist 16; rest attributes nil/cleared, done true",
+          "result": "pass"
+        },
+        {
+          "check": "no trail / aura; pickaxe in right hand",
+          "target": "true",
+          "measured": "fx [] in all samples; gripOk true, Right Arm -> Handle in all samples",
+          "result": "pass"
+        },
+        {
+          "check": "frame readability",
+          "target": "pick head, fist, hip line and seam hit point readable; crack appears on seam face",
+          "measured": "heavy white bloom/overexposure covers pick head, torso and seam; hip line, fist and seam hit point not readable; crack not visible in frames",
+          "result": "fail"
+        }
+      ],
+      "measurements": {
+        "contact_frame": 7,
+        "contact_time_s": 0.233333,
+        "swing_frames_at_30fps": 20,
+        "pick_head_above_sole_studs": 3.2781,
+        "pick_head_ahead_hip_studs": 1.7699,
+        "pick_head_ahead_facing_studs": 2.6635,
+        "seam_distance_studs": 7.2219,
+        "seam_distance_face_studs": 7.6291,
+        "study_comparison_only": {
+          "above_sole": 3.2781,
+          "torso_ahead_hip": 1.7699,
+          "seam_nearest": 7.2219,
+          "study_prediction": {
+            "above_sole": 5.14,
+            "torso_ahead_hip": -0.04,
+            "seam": 6.39
+          }
+        },
+        "fist_to_handle_studs": [
+          1.398,
+          1.398,
+          1.3979,
+          1.3981,
+          1.398
+        ],
+        "head_above_hand_studs": {
+          "pre": 2.2461,
+          "start_f0": 2.6084,
+          "raise_f4": 2.6616,
+          "contact_f7": 1.2552,
+          "follow_f12": 1.7842,
+          "rest": 2.2739
+        },
+        "grip": {
+          "part0": "Right Arm",
+          "part1": "Handle",
+          "gripOk_all": true
+        },
+        "shoulder_pose_frames": {
+          "raise_f4": {
+            "pitch": 60.0,
+            "roll": 0.0
+          },
+          "contact_f7": {
+            "pitch": -30.0,
+            "roll": -40.0,
+            "rootPitch": 8.0,
+            "rootTwist": 30.0,
+            "elbow": -45.0,
+            "wrist": 10.0
+          },
+          "follow_f12": {
+            "pitch": -30.0,
+            "roll": 0.0,
+            "elbow": -65.0,
+            "wrist": 16.0
+          },
+          "rest": {
+            "pitch": null,
+            "roll": null,
+            "rootPitch": null,
+            "rootTwist": null,
+            "elbow": null,
+            "wrist": null,
+            "cleared": true
+          }
+        },
+        "hit": {
+          "click": "Success",
+          "clicks": 1,
+          "MineStr_before": 0,
+          "MineStr_after": 1,
+          "Stage_before": "INTACT",
+          "Stage_after": "CRACKED",
+          "LastRefusal_after": "",
+          "hits": 3,
+          "pick": 1,
+          "spent": false
+        },
+        "body_facing_dot_seam": -0.1653,
+        "camera_aim_facing_dot_seam": 0.94,
+        "fx": [],
+        "nameplate_in_frame": false
+      }
+    }
+  },
+  "console_lines": 299,
+  "probe_rows": 4114,
+  "lock_sha256_unchanged": "565ff3696b908b8c70aef4d36d5afe65b0729f3e7c6330d0af0fe08cab78083f",
+  "result": "fail",
+  "notes": "One completed Play pass (two earlier startup aborts made no frames, fixed harness schema; stopped cleanly). Origin/main moved to 5fd3aaea while the pass ran; this proof covers 97a3d8bf only. No save, no publish, no game source edit."
+}

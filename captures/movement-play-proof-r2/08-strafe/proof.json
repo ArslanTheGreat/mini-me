@@ -1,0 +1,116 @@
+{
+  "commit": "97a3d8bf52c737d2b67b8861423265e8c1d0c73b",
+  "commit_short": "97a3d8bf",
+  "date_utc": "2026-12-17T02:34:55Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "studio_calls": 55,
+  "timeouts": 0,
+  "console_errors": 0,
+  "source_note": "Local HEAD 97a3d8bf synced to Studio Edit before the run (32 proof modules identical). origin/main moved to 5fd3aaea while the pass ran; this proof covers 97a3d8bf only.",
+  "proof": "movement-play-proof-r2-08-strafe",
+  "change": "Pure strafes A and D: HG_StrideActive false, left/right rows, facing stays camera with +/-10 deg side lean, speed 18, lean <=10, bank <=8, clean stand.",
+  "clip": "owner clip 8865 (8-direction, strafes)",
+  "shot_folder": "captures/movement-play-proof-r2/08-strafe",
+  "frames": [
+    "f01-strafe-A.jpg",
+    "f02-strafe-D.jpg",
+    "f03-strafe-A-held.jpg",
+    "f04-strafe-D-held.jpg",
+    "f05-stand.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2/08-strafe/f01-strafe-A.jpg",
+    "captures/movement-play-proof-r2/08-strafe/f02-strafe-D.jpg",
+    "captures/movement-play-proof-r2/08-strafe/f03-strafe-A-held.jpg",
+    "captures/movement-play-proof-r2/08-strafe/f04-strafe-D-held.jpg",
+    "captures/movement-play-proof-r2/08-strafe/f05-stand.jpg"
+  ],
+  "camera": "Scripted proof camera: behind the body, centered. Nameplate hidden.",
+  "camera_deviation": "Behind-body strafe proof camera, not a fixed side view.",
+  "measurements": {
+    "pose_direction": {
+      "A": "left",
+      "D": "right"
+    },
+    "stride_active": false,
+    "real_speed_studs_s": {
+      "A": 18.16,
+      "A_held": 17.96,
+      "D": 18.09,
+      "D_held": 18.01
+    },
+    "facing_offset_from_camera_deg": {
+      "A": 10.0,
+      "D": -10.0
+    },
+    "pose_lean_deg": {
+      "A": 3.4,
+      "D": 3.3
+    },
+    "roll_deg": {
+      "A": -5.0,
+      "D": 5.0
+    },
+    "pose_bank_deg": 0.0,
+    "stand": {
+      "speed": 0.0,
+      "stride_active": false,
+      "dirs_tail": {
+        "forward": 15
+      }
+    },
+    "nameplate_in_frame": false
+  },
+  "checks": [
+    {
+      "check": "HG_StrideActive",
+      "target": "false on pure strafe (along-share 0.1736 below 0.5 gate)",
+      "measured": "false in all steady rows A and D; stock R6 strafe clip plays",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection",
+      "target": "left / right; facing 0 deg from camera, side lean +/-10 deg",
+      "measured": "left 51/51 and 30/30 held; right 51/51 and 28/28 held; facing offset +10.0 / -10.0 deg (side lean); no turn to travel",
+      "result": "pass"
+    },
+    {
+      "check": "speed",
+      "target": "18 walk (17.5-18.5)",
+      "measured": "18.16 / 17.96 / 18.09 / 18.01 studs/s",
+      "result": "pass"
+    },
+    {
+      "check": "lean / bank",
+      "target": "lean <=10 deg, bank <=8 deg",
+      "measured": "poseLean 3.3-3.7 deg; torso roll +/-5.0 deg; poseBank 0.0 deg",
+      "result": "pass"
+    },
+    {
+      "check": "return to stand",
+      "target": "clean stop and stand",
+      "measured": "stand speed 0.0; HG_StrideActive false; pose direction returns forward; no slide",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "Strafe keeps the stock clip: HG_StrideActive false and feet stay low (sole rise 0.50 studs).",
+    "Body faces the camera with a 10-degree side lean; it does not turn to travel.",
+    "Clean return to stand in f05-stand.jpg.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "Any stride writer taking the hips on pure strafe."
+  ],
+  "result": "pass",
+  "notes": "All Shot 08 checks pass. Facing offset +/-10 deg is the side lean read, not a turn toward travel."
+}
