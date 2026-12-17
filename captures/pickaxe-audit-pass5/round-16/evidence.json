@@ -1,0 +1,36 @@
+{
+  "pass": 5,
+  "round": 16,
+  "title": "Hide the no-pickaxe notice when the body is missing",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PickaxeClient.refresh returned early when the character or Humanoid was missing and left the no-pickaxe notice visible; it now hides the notice before returning.",
+  "test_file": "scripts/test/test_pickaxe_pass5_round16.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass5_round16 scripts.test.test_pickaxe_pass3_round15 scripts.test.test_pickaxe_pass4_round08",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass5/round-16/checks.log",
+    "captures/pickaxe-audit-pass5/round-16/evidence.json",
+    "captures/pickaxe-audit-pass5/round-16/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/PickaxeClient.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass5_round16.py"
+  ],
+  "test_count_mirror": 2431
+}

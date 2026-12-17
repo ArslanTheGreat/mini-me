@@ -123,6 +123,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 5 round 16** - Hide the no-pickaxe notice when the body is missing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round16.py`. Proof: `captures/pickaxe-audit-pass5/round-16/`.
+
 - **Pass 5 round 15** - Replace a same-named non-RemoteEvent child in ensureRemotes. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round15.py`. Proof: `captures/pickaxe-audit-pass5/round-15/`.
 
 - **Pass 5 round 14** - Guard the CorePop remote class in PhysicalMining.popCore. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round14.py`. Proof: `captures/pickaxe-audit-pass5/round-14/`.

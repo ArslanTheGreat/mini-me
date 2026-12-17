@@ -162,6 +162,8 @@ noticeMutedUntil = os.clock() + 1.0
 local function refresh()
 	local char = player.Character
 	if not char or not char:FindFirstChildOfClass("Humanoid") then
+		-- Pass 5 round 16: a missing body must not leave the no-pickaxe notice on screen.
+		notice.Visible = false
 		return
 	end
 	sweep(char)
