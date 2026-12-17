@@ -41,3 +41,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 01 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 02 - Parkour.step sanitizes corrupted state fields (fix)
+**Roasted:** Parkour.step trusted state.mode, cooldown, uses, energy, wasGrounded, t, height, dir and boosting. A NaN cooldown or energy, a negative uses count, an unknown mode or a non-table dir could poison every later frame.
+**Fixed:** Parkour.step now normalizes mode to a known MODES entry, rebuilds a missing cooldown table, clamps each cooldown, uses, energy, t and height to finite non-negative values, restores wasGrounded and dir, and coerces boosting to a boolean before any move runs.
+**Verified:** TEST ONLY. Round 02 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

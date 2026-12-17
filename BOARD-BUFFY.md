@@ -1,5 +1,11 @@
 ### [2026-12-17 01:47] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 02: Parkour.step sanitizes corrupted state fields (TEST ONLY)**
+
+Parkour.step now normalizes mode to a known MODES entry, rebuilds a missing cooldown table, clamps each cooldown, uses, energy, t and height to finite non-negative values, restores wasGrounded and dir, and coerces boosting to a boolean before any move runs.
+
+### [2026-12-17 01:47] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 01: Parkour.clear resets dash uses, boost energy, grounding and direction (TEST ONLY)**
 
 Parkour.clear now resets uses to CFG.dash.uses, energy to 1, wasGrounded to true, dir to forward, and guards a missing cooldown table before zeroing every cooldown.

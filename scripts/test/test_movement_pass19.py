@@ -80,3 +80,22 @@ class MovementPass19Test(unittest.TestCase):
             self.assertIn(needle, p)
         self.same_map_copy(PARKOUR, MAP_PARKOUR)
         self.baseline_ok()
+
+    def test_round02_parkour_step_sanitizes_corrupted_state(self) -> None:
+        p = self.parkour
+        for needle in (
+            'if type(state.mode) ~= "string" or not table.find(Parkour.MODES, state.mode) then state.mode = "ground" end',
+            'state.cooldown = if type(state.cooldown) == "table" then state.cooldown else {}',
+            'local cd = tonumber(state.cooldown[key]) or 0; if cd ~= cd or math.abs(cd) == math.huge or cd < 0 then cd = 0 end; state.cooldown[key] = cd',
+            'local uses = tonumber(state.uses) or CFG.dash.uses; if uses ~= uses or math.abs(uses) == math.huge or uses < 0 then uses = CFG.dash.uses end; state.uses = math.floor(uses)',
+            'local energy = tonumber(state.energy) or 1; if energy ~= energy or math.abs(energy) == math.huge then energy = 1 end; state.energy = math.clamp(energy, 0, 1)',
+            'if type(state.wasGrounded) ~= "boolean" then state.wasGrounded = true end',
+            'local t = tonumber(state.t) or 0; if t ~= t or math.abs(t) == math.huge or t < 0 then t = 0 end; state.t = t',
+            'local h = tonumber(state.height) or 0; if h ~= h or math.abs(h) == math.huge or h < 0 then h = 0 end; state.height = h',
+            'if type(state.dir) ~= "table" then state.dir = { x = 0, z = -1 } end',
+            'local dx = tonumber(state.dir.x) or 0; if dx ~= dx or math.abs(dx) == math.huge then dx = 0 end',
+            'local dz = tonumber(state.dir.z) or 0; if dz ~= dz or math.abs(dz) == math.huge then dz = 0 end',
+            'if type(state.boosting) ~= "boolean" then state.boosting = false end',
+        ):
+            self.assertIn(needle, p)
+        self.same_map_copy(PARKOUR, MAP_PARKOUR)
