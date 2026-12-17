@@ -159,3 +159,16 @@ with saved frames in `captures/blocky-look-01/`.
    the player's avatar, R6 swap, no `HipHeight` write, `StarterPlayer.LoadCharacterAppearance = false`
    in `start()`; `StarterCharacter.rbxmx` 7 stock parts, 6 `Motor6D`, RigType R6;
    `default.project.json` ships both settings. No game-code bug found.
+
+## Open items status (2026-12-17 repo desk, TEST ONLY)
+
+- **Items 1, 2, 3 and 5 closed in this pass.** The `BlockyLook.luau` header comment now says a
+  failed id leaves the slot blank. `docs/BLOCKY-BODY.md`, `docs/PLACE-CONTRACT.md` and
+  `docs/R6-ACCEPTANCE.md` carry dated supersede notes (2026-12-17, `d27cc07a`) and keep the old
+  text as history. `docs/PROOF-LEDGER.md` already has the `d27cc07a` row (`r6 blocky body | 1 | ... |
+  d27cc07a | TEST ONLY`, added by `1ae92f14`, present on `origin/main`), so no duplicate row was
+  added.
+- **Item 4 stays open.** `projects/hidden-gems-beta/src/shared/Config.luau` is read-only for the
+  repo desk and was not edited. The `BLOCKY_BODY` keys `hipHeight = 2.0` and `face` (with the R15
+  rig and smile comments) are unused: `BlockyBody.luau` never reads them. This is dead config, not
+  a behaviour bug. Removing or updating those keys needs the Config owner.

@@ -37,6 +37,8 @@ repo or origin yet, and a script sync does not install the Studio R6 `StarterCha
 Rows 2 and 4 describe the earlier owner's-own-look session and now wait on those frames; no new row
 is passed under the blocky look.
 
+**Dated note (2026-12-17, `d27cc07a`):** the per-slot fallback to the player's own clothes in the `2420d4c` paragraph above is removed. `BlockyBody` applies a clean stock R6 description with stock scale, no accessories and only the checked `BlockyLook` Shirt and Pants ids; a failed id leaves that slot blank, and the player's own clothes are never read or restored. Rows 2 and 4 already describe the shipped look and stay OPEN. The `2420d4c` paragraph stays as history.
+
 **PC-chat-reported R6 re-apply Play result (2026-12-16):** `StarterPlayer.LoadCharacterAppearance = false` confirmed; `StarterPlayer.StarterCharacter` is the stock R6 model (7 parts, 6 stock `Motor6D` joints); Play showed `Humanoid.RigType = R6`, 7 body parts, 0 R15 parts, stock sizes, jacket with white cuffs and black trousers with white shoes, and the pickaxe 76.9° flat before and 43.7° standing / 24.6° contact after with the 0° out / 45° forward grip copied from the accepted `bf3381e` basis. Frames are reported at `captures/r6-reapply/01-stand-front.jpg`, `captures/r6-reapply/02-stand-side.jpg`, `captures/r6-reapply/03-walk.jpg` and `captures/r6-reapply/06-swing-contact.jpg`; that folder is absent from this repo and origin, so this desk records the report without local frame verification and does not mark new rows passed from it. The place is an unsaved Edit state, not published.
 
 | # | check in real Play | pass looks like | result (owner Play, 2026-12-16, `captures/r6-accept/`) |

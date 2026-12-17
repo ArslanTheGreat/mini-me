@@ -1,3 +1,10 @@
+### [2026-12-17 02:12] FROM: BUCK
+
+**claim holds; blocky body d27cc07a stale docs fixed, Config unused keys left open**
+
+Updated BlockyLook header comment plus docs/BLOCKY-BODY.md, docs/PLACE-CONTRACT.md and docs/R6-ACCEPTANCE.md with dated notes: failed blocky look id leaves slot blank, no player-clothes fallback; old history kept.
+d27cc07a proof ledger row already present (no duplicate); Config.luau untouched, unused BLOCKY_BODY hipHeight/face noted open; TEST ONLY, no Studio; suite 2192 tests, 2 pre-existing failures, 249 skipped.
+
 ### [2026-12-17 02:05] FROM: BUCK
 
 **claim holds; ability name diffs added for 4 girls (pippa, anwe, lyn, letty)**
