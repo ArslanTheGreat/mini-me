@@ -301,6 +301,14 @@ function PickaxeSwing.attach(tool, character)
 	if (handle.Transparency or 0) >= 1 or (handle.LocalTransparencyModifier or 0) >= 1 then
 		return nil
 	end
+	-- Pass 16 round 7: a dead or non-finite Health body cannot anchor a swing.
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	if hum then
+		local health = hum.Health
+		if type(health) ~= "number" or not (health > 0) or health == math.huge then
+			return nil
+		end
+	end
 	-- Pass 15 round 13: sprint wind must not be captured as the swing rest anchor or the release would restore it.
 	local runArms = if type(character.GetAttribute) == "function" then character:GetAttribute("HG_RunArmsWeight") else nil
 	-- Pass 16 round 4: a replaced shoulder joint must not keep the old joint's rest anchor.
