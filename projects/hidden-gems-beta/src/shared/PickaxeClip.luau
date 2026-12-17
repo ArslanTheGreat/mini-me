@@ -283,15 +283,23 @@ function PickaxeClip.describe(): string
 end
 
 -- The three pattern swings, normalised to 1..3. Stage 0 or no stage is straight down.
+local function normalizeStage(stage): number
+	-- Pass 8 round 3: NaN is truthy in Luau, so `tonumber(stage) or 1` let it through.
+	local n = tonumber(stage)
+	if not n or not (n >= 1) then
+		n = 1
+	end
+	return math.clamp(math.floor(n), 1, #PickaxeClip.STRIKES)
+end
+
 function PickaxeClip.strike(stage: number)
-	local n = tonumber(stage) or 1
-	n = math.clamp(math.floor(n), 1, #PickaxeClip.STRIKES)
+	local n = normalizeStage(stage)
 	return PickaxeClip.STRIKES[n], n
 end
 
 -- The next stage after `stage`: 1 -> 2 -> 3 -> 1, so the fourth click is straight down again.
 function PickaxeClip.nextStage(stage: number)
-	local n = math.clamp(math.floor(tonumber(stage) or 1), 1, #PickaxeClip.STRIKES)
+	local n = normalizeStage(stage)
 	return PickaxeClip.PATTERN_NEXT[n]
 end
 

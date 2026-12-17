@@ -1205,6 +1205,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 8 round 3: PickaxeClip.strike and nextStage reject a NaN stage — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-03/`; test `scripts/test/test_pickaxe_pass8_round03.py`.
 - Pass 8 round 2: PickaxeClip.patternStep sanitizes a NaN dt — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-02/`; test `scripts/test/test_pickaxe_pass8_round02.py`.
 - Pass 8 round 1: PickaxeClip.sampleR6Keys sanitizes a NaN or nil time — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-01/`; test `scripts/test/test_pickaxe_pass8_round01.py`.
 - Pass 7 round 20: MineLife.resetVitals clears the stale refusal attribute on respawn — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-20/`; test `scripts/test/test_pickaxe_pass7_round20.py`.

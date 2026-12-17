@@ -1,0 +1,28 @@
+PICKAXE AUDIT PASS 8 ROUND 03
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass8_round03.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round03  # before fix
+E
+======================================================================
+ERROR: test_strike_and_next_stage_sanitize_nan (scripts.test.test_pickaxe_pass8_round03.PickaxePass8Round03Test.test_strike_and_next_stage_sanitize_nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass8_round03.py", line 17, in test_strike_and_next_stage_sanitize_nan
+    fn = code[code.index("local function normalizeStage(stage): number"):code.index("function PickaxeClip.contactFramesText()")]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round03  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
