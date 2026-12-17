@@ -115,4 +115,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round18.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - humanoid display name trimmed
+
+- **Fault / gap:** People.build copied cfg.name into humanoid.DisplayName without trimming, so padded or blank names showed raw spaces. Fix: shownName trims cfg.name and falls back to id.
+- **Test:** `scripts/test/test_npc_pass5_round19.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

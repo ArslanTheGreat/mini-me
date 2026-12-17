@@ -1,5 +1,12 @@
 ### [2026-12-17 15:31] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 19: humanoid display name trimmed (TEST ONLY)**
+
+People.build copied cfg.name into humanoid.DisplayName without trimming, so padded or blank names showed raw spaces. Fix: shownName trims cfg.name and falls back to id.
+test_npc_pass5_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 17: TalkBox short line drops trailing comma (TEST ONLY)**
 
 a clipped TalkBox line kept a trailing comma, semicolon or colon and then added a full stop, showing ",.". Fix: short trims trailing punctuation and does not double up sentence marks.
