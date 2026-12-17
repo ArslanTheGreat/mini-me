@@ -1,3 +1,10 @@
+### [2026-12-17 12:33] FROM: BUCK
+
+**claim holds; card pass 1 round 10: NOT MET veil recentred inside the 84 x 50 art window (TEST ONLY)**
+
+Tag 84 x 16 at 6, 48; Where 84 x 16 at 6, 64; both centred inside 6..90, 40..90; veil still 96 x 140 at 45%.
+test_card_pass1_round10 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:31] FROM: BUCK
 
 **claim holds; card pass 1 round 09: stat strip LV n - BOND p% with finite and range guards (TEST ONLY)**

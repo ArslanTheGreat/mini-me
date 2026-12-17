@@ -573,11 +573,12 @@ function CardArt.draw(parent, g, opts)
 		local veil = frame(root, "Not met", UDim2.fromOffset(0, 0), UDim2.fromOffset(CardArt.W, CardArt.H), Color3.fromRGB(12, 10, 14))
 		veil.BackgroundTransparency = 0.45
 		veil.ZIndex = 7
-		-- pass 150: both veil lines sit inside the art window (6..62), so they never land on the footer rows
-		local tag = line(veil, "Tag", 6, 30, 60, 16, 12, Enum.Font.BuilderSansBold,
+		-- pass 231: both veil lines sit centred inside the 84 x 50 art window (6..90, 40..90), so they
+		-- never land on the title bar, rarity strip or text box
+		local tag = line(veil, "Tag", 6, 48, 84, 16, 12, Enum.Font.BuilderSansBold,
 			Color3.fromRGB(196, 186, 172), "NOT MET", true)
 		tag.ZIndex = 8
-		local where = line(veil, "Where", 6, 46, 60, 16, 12, Enum.Font.BuilderSans,
+		local where = line(veil, "Where", 6, 64, 84, 16, 12, Enum.Font.BuilderSans,
 			Color3.fromRGB(140, 130, 120), g.zoneName or "", true)
 		where.ZIndex = 8
 	end
