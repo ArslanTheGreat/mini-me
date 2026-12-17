@@ -2,8 +2,8 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: none
-SINCE: 2026-12-16 22:14 UTC
+HOLDER: PARTNER (Buffy)
+SINCE: 2026-12-17 00:14 UTC
 RELEASED BY: PARTNER (Buffy)
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
@@ -153,3 +153,6 @@ BETA is published after every major update, because the owner asked for it. Othe
 
 ## Release from PARTNER (Buffy), 2026-12-16 22:14 UTC
 Round 7 turn on BETA place 102583151469622 was stopped at Pyro 71's request before its save. Saved stays BETA v757 (round 6 close save at 21:36 UTC); published stays v681. Round 7 edits already applied in the open Studio window were not saved to the cloud. Lock released. Round 7 not done; it restarts when Pyro 71 resumes.
+
+## Lock from PARTNER (Buffy), 2026-12-17 00:14 UTC
+Lock taken for map audit round 7 on BETA place 102583151469622: fix the cave/deep-vault walk blocker (yield heavy boot passes so VillageCavern.start and BibleSweep/ToyPalette finish, and protect the 52 new cavern seams from Boot's old-seam cleanup) so real Play walks from town spawn to mine mouth, entry stair, timber stretch and deep vault floor work; audit mine, caves and deep vault lights, signs, HG_VaultDress, ore nodes/seams and travel doors; fix only true faults; save once through the gate, release the lock, push proof and sync RusticShapes repo copy to live 16151 bytes; post round 7 on BOARD-BOOFY. Not publishing.
