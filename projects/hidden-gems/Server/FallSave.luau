@@ -8,7 +8,7 @@ local RunService = game:GetService("RunService")
 
 local FallSave = {}
 local DROP = 40            -- studs below the remembered ground
-local FLOOR_MIN = -430     -- never remember a ground under the map
+local FLOOR_MIN = -320     -- never remember a ground under the map (pass 18: the under-map floor sits at -354)
 local COOLDOWN = 2         -- seconds between two saves for one player
 local REACH = 16           -- how far down we look for ground each frame
 
@@ -162,12 +162,19 @@ local function step()
 			-- the net pulling him back to the last place he stood.
 			if rec then
 				local moved = (root.Position - rec.cf.Position).Magnitude
+				-- Pass 18 walk-around: a sideways warp keeps its height; a fast fall off the rim moves more than
+				-- 60 studs while still above the old ground - 40, so the old rule forgot the ground mid-fall and
+				-- the player landed under the map at y -354. The move rule now needs a small drop.
+				local drop = rec.cf.Position.Y - root.Position.Y
+				local flat = Vector2.new(root.Position.X - rec.cf.Position.X, root.Position.Z - rec.cf.Position.Z).Magnitude
+				-- Pass 18 walk-around: a prone slide under the floor is in Air and must not count as a warp.
+				local byMove = flat > 60 and drop < 12 and hum.FloorMaterial ~= Enum.Material.Air
 				-- Hollow Lanterns: the Deep Road gate and any straight warp move the player in one frame.
 				-- That is a door, not a fall: forget the old ground so the rescue does not pull him back.
 				local gateAt = player:GetAttribute("HG_DeepGateAt")
 				local byGate = type(gateAt) == "number" and (now - gateAt) < 2
 				local byJump = jump > 45
-				if byGate or byJump or (moved > 60 and root.Position.Y > rec.cf.Position.Y - DROP) then
+				if byGate or byJump or byMove then
 					local how = if byGate then "deep gate" elseif byJump then "teleport" else "move"
 					print(string.format("[FallSave] forgot ground after a %s of %.1f studs", how, moved))
 					last[player] = nil
