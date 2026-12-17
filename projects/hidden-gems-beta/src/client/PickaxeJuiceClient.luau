@@ -802,11 +802,12 @@ end
 local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)
 if remotes then
 	local impact = remotes:WaitForChild("Impact", 20)
-	if impact then
+	-- Pass 7 round 16: a non-RemoteEvent child has no OnClientEvent.
+	if impact and impact:IsA("RemoteEvent") then
 		keepRemote(impact.OnClientEvent:Connect(onImpact))
 	end
 	local pop = remotes:WaitForChild("CorePop", 20)
-	if pop then
+	if pop and pop:IsA("RemoteEvent") then
 		keepRemote(pop.OnClientEvent:Connect(onCorePop))
 	end
 end
@@ -824,11 +825,11 @@ local function bindJuiceRemotes(folder)
 	close(state.remoteConnections)
 	boundJuiceRemotes = folder
 	local impact = folder:WaitForChild("Impact", 20)
-	if impact then
+	if impact and impact:IsA("RemoteEvent") then
 		keepRemote(impact.OnClientEvent:Connect(onImpact))
 	end
 	local pop = folder:WaitForChild("CorePop", 20)
-	if pop then
+	if pop and pop:IsA("RemoteEvent") then
 		keepRemote(pop.OnClientEvent:Connect(onCorePop))
 	end
 end

@@ -1161,6 +1161,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 7 round 16: PickaxeJuiceClient remote binding requires RemoteEvent remote children — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-16/`; test `scripts/test/test_pickaxe_pass7_round16.py`.
 - Pass 7 round 15: MineLifeClient.bindMineRemotes requires RemoteEvent remote children — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-15/`; test `scripts/test/test_pickaxe_pass7_round15.py`.
 - Pass 7 round 14: PickaxeClient delayed CharacterAdded ignores a dead body — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-14/`; test `scripts/test/test_pickaxe_pass7_round14.py`.
 - Pass 7 round 13: PickaxeClient.tierNow rejects a NaN tier — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-13/`; test `scripts/test/test_pickaxe_pass7_round13.py`.

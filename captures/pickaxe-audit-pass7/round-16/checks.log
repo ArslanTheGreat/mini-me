@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 7 ROUND 16
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass7_round16.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round16  # before fix
+F
+======================================================================
+FAIL: test_juice_remotes_require_remote_event (scripts.test.test_pickaxe_pass7_round16.PickaxePass7Round16Test.test_juice_remotes_require_remote_event)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass7_round16.py", line 18, in test_juice_remotes_require_remote_event
+    self.assertIn('if impact and impact:IsA("RemoteEvent") then', init)
+AssertionError: 'if impact and impact:IsA("RemoteEvent") then' not found in 'local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)\nif remotes then\n\tlocal impact = remotes:WaitForChild("Impact", 20)\n\tif impact then\n\t\tkeepRemote(impact.OnClientEvent:Connect(onImpact))\n\tend\n\tlocal pop = remotes:WaitForChild("CorePop", 20)\n\tif pop then\n\t\tkeepRemote(pop.OnClientEvent:Connect(onCorePop))\n\tend\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round16  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
