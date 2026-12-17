@@ -274,6 +274,16 @@ class MovementPass20Test(unittest.TestCase):
         self.same_map_copy(FEEL, MAP_FEEL)
         self.baseline_ok()
 
+    def test_round10_stride_frame_infinite_health(self) -> None:
+        s = self.stride
+        frame = s[s.index("local function frame(dt)"):s.index("local function pinHips")]
+        lines = [l.strip() for l in frame.splitlines()]
+        self.assertIn('if humanoid and type(humanoid.Health) == "number" and math.abs(humanoid.Health) == math.huge then', lines)
+        self.assertIn('if not humanoid or not humanoid.Parent or not (type(humanoid.Health) == "number" and humanoid.Health > 0) or humanoid.Sit == true or humanoid.PlatformStand == true then', lines)
+        self.assertLess(lines.index('if humanoid and type(humanoid.Health) == "number" and math.abs(humanoid.Health) == math.huge then'), lines.index('if not humanoid or not humanoid.Parent or not (type(humanoid.Health) == "number" and humanoid.Health > 0) or humanoid.Sit == true or humanoid.PlatformStand == true then'))
+        self.assertIn("restore(state, true)", frame)
+        self.same_map_copy(STRIDE, MAP_STRIDE)
+
 
 if __name__ == "__main__":
     unittest.main()

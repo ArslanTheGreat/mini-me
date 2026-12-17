@@ -267,6 +267,10 @@ local function frame(dt)
 		end
 	end
 	local humanoid = state.humanoid
+	if humanoid and type(humanoid.Health) == "number" and math.abs(humanoid.Health) == math.huge then
+		restore(state, true)
+		return
+	end
 	if not humanoid or not humanoid.Parent or not (type(humanoid.Health) == "number" and humanoid.Health > 0) or humanoid.Sit == true or humanoid.PlatformStand == true then
 		restore(state, true)
 		return

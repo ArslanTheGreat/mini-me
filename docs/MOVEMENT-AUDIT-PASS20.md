@@ -68,3 +68,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 09 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** sprint R6 arms: both shoulder C0 animate and restore to rest; Right Shoulder.Transform is never written.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 10 - MoveStride frame restores and stops on infinite Health (fix)
+**Roasted:** The MoveStride frame guard treated only non-positive or NaN Health as dead. An infinite Health passed the numeric > 0 test and the stride writer kept driving the hip C0 on a corrupted body.
+**Fixed:** MoveStride frame now restores the base C0 and returns when Health is numeric and infinite, before the existing dead/seated/PlatformStand guard; the old guard stays intact. Map copy synced.
+**Verified:** TEST ONLY. Round 10 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk and sprint stride: force Health to 0/inf via probe; hips restore to base C0 and the pose does not freeze or NaN.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

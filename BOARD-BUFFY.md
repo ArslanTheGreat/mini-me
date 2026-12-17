@@ -1,5 +1,12 @@
 ### [2026-12-17 02:45] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 10: MoveStride restores on infinite Health (TEST ONLY)**
+
+Fault: The MoveStride frame guard treated only non-positive or NaN Health as dead. An infinite Health passed the numeric > 0 test and the stride writer kept driving the hip C0 on a corrupted body. Fix: MoveStride frame now restores the base C0 and returns when Health is numeric and infinite, before the existing dead/seated/PlatformStand guard; the old guard stays intact. Map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:45] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 09: MoveFeel rejects non-finite shoulder base C0 (TEST ONLY)**
 
 Fault: MoveFeel captured armState.baseLeft and baseRight from the live R6 shoulder C0 without checking finiteness. A NaN or infinite base C0 then poisoned every arm C0 write on both shoulders and the published arm attributes. Fix: Added finiteCFrame and cleared baseLeft/baseRight when either captured shoulder C0 is not finite, so the existing guard returns before any joint write. Only C0 is read and written, never Right Shoulder.Transform; map copy synced.
