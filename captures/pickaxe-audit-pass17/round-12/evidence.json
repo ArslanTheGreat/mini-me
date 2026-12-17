@@ -1,0 +1,39 @@
+{
+  "pass": 17,
+  "round": 12,
+  "title": "PhysicalMining.strike refuses a body welded to a SeatPart",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PhysicalMining.strike checked Humanoid.Sit and PlatformStand but not a non-nil Humanoid.SeatPart, so a seated body whose Sit flag had not flipped yet could cut a seam or ore node on the server.",
+  "fix": "strike now refuses a non-nil SeatPart with the same seated or ragdolled refusal right after the Sit and PlatformStand check.",
+  "test_file": "scripts/test/test_pickaxe_pass17_round12.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass17_round12",
+  "pickaxe_tests": 535,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 535 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass17/round-12/checks.log",
+    "captures/pickaxe-audit-pass17/round-12/evidence.json",
+    "captures/pickaxe-audit-pass17/round-12/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/server/PhysicalMining.luau",
+    "projects/hidden-gems/Server/PhysicalMining.luau",
+    "scripts/test/test_pickaxe_pass17_round12.py"
+  ]
+}

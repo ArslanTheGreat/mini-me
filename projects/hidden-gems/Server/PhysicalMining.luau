@@ -1123,6 +1123,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then
 		return refuse(player, "a seated or ragdolled hand cannot cut a seam")
 	end
+	-- Pass 17 round 12: a non-nil SeatPart is seated even when Sit has not flipped yet.
+	if bodyHum and bodyHum.SeatPart ~= nil then
+		return refuse(player, "a seated or ragdolled hand cannot cut a seam")
+	end
 	-- Pass 7 round 7: a new body after respawn must not wait out the old life's swing clock.
 	local bodyChar = player.Character
 	if lastChar[player] ~= bodyChar then

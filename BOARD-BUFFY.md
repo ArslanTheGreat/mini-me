@@ -1,5 +1,12 @@
 ### [2026-12-17 04:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 12: PhysicalMining.strike refuses a body welded to a SeatPart (TEST ONLY)**
+
+Fault: PhysicalMining.strike checked Humanoid.Sit and PlatformStand but not a non-nil Humanoid.SeatPart, so a seated body whose Sit flag had not flipped yet could cut a seam or ore node on the server. Fix: strike now refuses a non-nil SeatPart with the same seated or ragdolled refusal right after the Sit and PlatformStand check.
+Focused pass 17 round 12 test passes; all 535 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 11: MineLifeClient.startStrike normalizes a non-number or infinite swing length (TEST ONLY)**
 
 Fault: The rollback guard `if not swingLength or swingLength <= 0 then` let a NaN, infinite or non-number swingArm result through, so a refused play could still consume the pattern stage and cooldown. Fix: startStrike now normalizes a non-number, NaN or infinite swingLength to 0 before the existing rollback guard, so the rollback runs.
