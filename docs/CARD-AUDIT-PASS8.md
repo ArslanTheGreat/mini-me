@@ -136,3 +136,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** return 2 when width is not a string or number before the pinned tonumber and width guards; gap guard, thresholds and final minimum kept.
 - **Test:** `scripts/test/test_card_pass8_round19.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 4-line columns width guard present before tonumber. TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - numeric face name fallback and pass 8 guard
+
+- **Fault / gap:** a blank string name with a numeric girl id still left the card face name empty, because the pass 6 fallback allowed only a string id; pass 8 had no single guard.
+- **Fix:** allow a finite number id to fill the blank string name on the card face after the pinned pass 6 fallback; add the pass 8 guard for parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans only, one TextScaled, pass 8 markers and all 20 round tests.
+- **Test:** `scripts/test/test_card_pass8_round20.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Numeric face fallback block present plus full pass 8 guard green. TEST ONLY, 0 Studio Play frames.
