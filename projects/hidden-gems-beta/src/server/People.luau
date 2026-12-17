@@ -244,6 +244,7 @@ function People.build(cfg): Model?
 	model:SetAttribute("PersonArea", if type(cfg.area) == "string" and cfg.area ~= "" then cfg.area else "town")
 	local faceStyle = if type(cfg.face) == "string" and cfg.face ~= "" then cfg.face else "round"
 	model:SetAttribute("PersonFace", faceStyle)
+	model:SetAttribute("PersonOutfit", tostring(clothingId(cfg.shirtId) or 0) .. ":" .. tostring(clothingId(cfg.pantsId) or 0))
 	model:SetAttribute("PersonRig", "R6")
 	model:SetAttribute("PersonLine", table.concat(lines, " / "))
 	return model

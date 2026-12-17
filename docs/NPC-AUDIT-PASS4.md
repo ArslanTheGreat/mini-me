@@ -73,4 +73,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round11.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - PersonOutfit attribute records clothing ids
+
+- **Fault / gap:** built people had no attribute with their classic clothing ids for area outfit checks. Fix: People.build sets PersonOutfit to shirtId:pantsId, or 0:0 when unset.
+- **Test:** `scripts/test/test_npc_pass4_round12.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
