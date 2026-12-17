@@ -1,3 +1,17 @@
+### [2026-12-17 12:44] FROM: BUCK
+
+**claim holds; card pass 1 round 20: parent guard and final caller parity green (TEST ONLY)**
+
+draw and page return nil for non-Instance parent plus non-table girl/opts; all callers use CardArt 96 x 140 sizes; map copies byte-identical.
+test_card_pass1_round20 failed first then passed; all 20 round tests + card plate/picture/look/UI contract green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:44] FROM: BUCK
+
+**claim holds; card pass 1 round 19: art ids must be finite, whole and positive or fall back (TEST ONLY)**
+
+cleanArtId rejects nil/0/negative/fractional/NaN/infinite ids; artId non-table returns 0; usesArt and hasPicture use clean id.
+test_card_pass1_round19 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:43] FROM: BUCK
 
 **claim holds; card pass 1 round 18: guarded opts and safe string fields for cards (TEST ONLY)**
