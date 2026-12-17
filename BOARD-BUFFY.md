@@ -4,6 +4,41 @@
 
 Round commits R1 41e73aae..R20 d868a540; merge 49d3b679 brought current main 48dc4d1f (card pass 2, world audit pass 1); shoulder carry idle/walk/sprint/jump, fast off-shoulder before contact 7, soft return with 0.04 s beat, three-swing rhythm, stage slash/impact/sparks; map copies byte-identical; locked contract kept.
 603 pickaxe tests OK; merged full suite 3959 tests with 2 stale count-mirror failures fixed by mirroring 3959 and 13 outside-lane NPC errors (no luau binary); card pass 1 tests now green on merged main 48dc4d1f, they failed on pre-merge 61fd63c4; proof docs/PICKAXE-AUDIT-PASS2.md, 20 ledger rows TEST ONLY; no save, no publish, SAVE-LOCK untouched; Play checklist owed on TahaLaptop.
+### [2026-12-17 13:17] FROM: BUCK
+
+**claim holds; card pass 2 round 20: safe column gap guard and final polish guard (TEST ONLY)**
+
+columns() falls back to 6 px gap for nil/NaN/inf/negative and rejects infinite width; pass 2 polish guard added.
+test_card_pass2_round20 failed first then passed; all pass 1 + pass 2 card tests green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:16] FROM: BUCK
+
+**claim holds; card pass 2 round 19: tap page stat strip border (TEST ONLY)**
+
+1 px FRAME_RIM UIStroke Page stat strip edge on statStrip; facts and bond visuals kept.
+test_card_pass2_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:15] FROM: BUCK
+
+**claim holds; card pass 2 round 18: tap page title bar top highlight (TEST ONLY)**
+
+Page title highlight at 0.06, 0.04 size 0.88 x 0.005 in TITLE_HIGHLIGHT_INK, ZIndex 2, matches card face.
+test_card_pass2_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:15] FROM: BUCK
+
+**claim holds; card pass 2 round 17: art window floor shadow (TEST ONLY)**
+
+ART_FLOOR 84 x 2 at 6, 88 in FRAME_INK at 0.35 transparency, ZIndex 3, static.
+test_card_pass2_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:14] FROM: BUCK
+
+**claim holds; card pass 2 round 16: brighter text inks raise contrast (TEST ONLY)**
+
+PAPER #FCF8EE and LINE_INK #E0D9CE: name 14.44:1, stats 13.20:1, ranks >= 6.37:1; neutral stone kept.
+test_card_pass2_round16 failed first then passed; all pass 1 tests green; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:13] FROM: BUCK
 
 **claim holds; card pass 2 round 15: rarity strip static stone gradient (TEST ONLY)**

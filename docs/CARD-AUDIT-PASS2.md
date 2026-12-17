@@ -119,4 +119,39 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round15.py` failed first, then passed; pass 1 round 6 and card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - contrast pass for readable text
+
+- **Fault / gap:** name and stat inks were readable but left contrast on the table for small phone screens: `PAPER #F5F1E6` on the title bar was about 13.6:1 and `LINE_INK #CEC6BA` on the text box about 10.9:1.
+- **Fix:** brightened the neutral inks to `PAPER #FCF8EE` (252, 248, 238) and `LINE_INK #E0D9CE` (224, 217, 206); both stay neutral stone (range <= 24). Contrast now measures 14.44:1 for the name, 13.20:1 for the stat line, and every rank colour stays >= 6.37:1 on the rarity strip. Rank colours were not changed (pinned by `test_card_plate`).
+- **Test:** `scripts/test/test_card_pass2_round16.py` failed first, then passed; all 20 pass 1 round tests and card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - art window floor shadow
+
+- **Fault / gap:** the portrait and picture ran straight into the rarity strip with no grounded bottom edge.
+- **Fix:** added `ART_FLOOR` 84 x 2 at 6, 88 in `FRAME_INK` at 0.35 transparency, ZIndex 3, over the last 2 px of the 84 x 50 art window. It grounds the art like a printed card art box; static, no tween.
+- **Test:** `scripts/test/test_card_pass2_round17.py` failed first, then passed; card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - tap page title bar top highlight
+
+- **Fault / gap:** the card face got a top bevel highlight in round 2 and a stone gradient in round 9, but the tap page title bar was still flat.
+- **Fix:** added `Page title highlight` at scale 0.06, 0.04 size 0.88 x 0.005 in `TITLE_HIGHLIGHT_INK` at ZIndex 2 along the top of the page title bar, just above the heading at y 0.045. It matches the face highlight and adds no new text scaling.
+- **Test:** `scripts/test/test_card_pass2_round18.py` failed first, then passed; pass 1 round 12 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - tap page stat strip border
+
+- **Fault / gap:** the tap page stat strip was a flat dark bar with no border, unlike the framed description box above it.
+- **Fix:** added a 1 px `FRAME_RIM` `UIStroke` named `Page stat strip edge` on `statStrip`, Border mode. Facts and bond visuals stay on top; one `TextScaled = true` remains.
+- **Test:** `scripts/test/test_card_pass2_round19.py` failed first, then passed; pass 1 round 12 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - safe column gap guard and final polish guard
+
+- **Fault / gap:** `CardArt.columns(width, gap)` accepted any `gap`: `NaN`, infinite or negative values (for example `-96`) could make `(w + g) / (CardArt.W + g)` divide by zero or go negative, and infinite width passed the old guard. A broken gap must fall back to 6 px like the grid default so the collection stays 2 / 3 / 4 / 5 columns and cards never overlap on small screens.
+- **Fix:** kept the pinned `local g = tonumber(gap) or 6`; if NaN, infinite or `< 0`, set `g = 6`; the width guard keeps its pinned `w < 1` line and adds a separate `w == math.huge` return 2 (`-math.huge` already returns 2 from `w < 1`).
+- **Test:** `scripts/test/test_card_pass2_round20.py` failed first, then passed. It also guards that all pass 2 polish elements are present, only one `TextScaled = true`, only one `Rarity shine`, no `rainbow`/`halo`/`glow`, and BETA/map copies are identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
