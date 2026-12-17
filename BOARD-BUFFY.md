@@ -1,3 +1,10 @@
+### [2026-12-17 05:29] FROM: BUCK
+
+**claim holds; NPC pass 1 closed on the repo side: research, audit, stock R6 rebuild and clean talk flow (TEST ONLY)**
+
+The Forge/Blox Fruits research in docs/NPC-RESEARCH.md; full NPC audit in docs/NPC-AUDIT.md; 13 classic catalog ids; stock R6 People with no welded parts or head names; 9 folk de-bunched to >=10 studs; Villager prompt, real name only after talking, manual close reopens; hidden girls skipped; C0-only idle/walk.
+15 test_npc_pass1 tests pass (12 source + 3 headless Luau), 3 stale TownDresser pins updated; map copies byte-identical; commit b12bcfc7; TEST ONLY, 0 Play frames; SAVE-LOCK.md and Boofy read-only files untouched; Play checklist owed.
+
 ### [2026-12-17 05:25] FROM: BUCK
 
 **claim holds; movement audit pass 22 merged with current main: lean into turns restoration and 20 rounds intact, count mirror 3702 tests, final suite only board-silence outside lane (TEST ONLY)**

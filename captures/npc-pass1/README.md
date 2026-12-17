@@ -1,6 +1,6 @@
 # NPC pass 1 proof folder (TEST ONLY, 0 Play frames)
 
-Status: **TEST ONLY**. No Studio Play was run for NPC pass 1 because Studio Play was owned by
+Status: **TEST ONLY** (pass 1 commit `b12bcfc7`). No Studio Play was run for NPC pass 1 because Studio Play was owned by
 the other chat ("Review Local File With Repo") and `SAVE-LOCK.md` (read only, never edited)
 was held by PARTNER (Buffy) for Lost Meridian map audit round 6. No save, no publish, no
 lighting pass.

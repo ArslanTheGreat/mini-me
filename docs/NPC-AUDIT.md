@@ -1,6 +1,6 @@
 # NPC audit and pass 1 fixes (2026-12-17, BUCK)
 
-Pass 1 of about 20. Scope: every NPC in BETA's play path plus legacy map NPC code, as far as
+Pass 1 of about 20. Pass 1 code commit `b12bcfc7`; close-out commit on top. Scope: every NPC in BETA's play path plus legacy map NPC code, as far as
 repo inspection can reach. **TEST ONLY: 0 Studio Play frames.** Studio Play is owned by the
 other chat ("Review Local File With Repo") and `SAVE-LOCK.md` (read only, never edited) names
 PARTNER Buffy for Lost Meridian map audit round 6. No Studio was opened or driven, no save, no
