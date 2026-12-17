@@ -70,4 +70,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round8.py` failed first (2 tests, 1 failure), then passed (2 tests OK; movement pass 1 round 17 pin still passes).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - Photo floor ray ignores water
+
+- **Fault / gap:** `client/PhotoHelper.luau` `floorUnder` set `RespectCanCollide` but not `IgnoreWater`, so a proof camera placed over water could use the water surface as its floor height and sit below the intended bank.
+- **Fix:** Added `params.IgnoreWater = true` to the `floorUnder` RaycastParams while keeping `RespectCanCollide = true` and the target-Y fallback. Applied identically to BETA and the map copy; the line pinned by movement pass 1 round 17 is unchanged.
+- **Test:** `scripts/test/test_world_pass2_round9.py` failed first (2 tests, 1 failure), then passed (2 tests OK; movement pass 1 round 17 pin still passes).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

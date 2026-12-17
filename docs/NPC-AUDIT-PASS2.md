@@ -2,7 +2,7 @@
 
 **Status: IN PROGRESS - TEST ONLY, 0 Studio Play frames.** No save, no publish.
 `SAVE-LOCK.md` read only, never edited. Pass 2 keeps R6 only, joint C0 only, never
-`Right Shoulder.Transform`, no R15, no Booovy read-only file edit and no other lane edit.
+`Right Shoulder.Transform`, no R15, no Boofy read-only file edit and no other lane edit.
 Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 
 ## Rounds
@@ -37,16 +37,16 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass2_round05.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-## Round 1 - varied height and width scale
+## Round 6 - safe stuck walker recovery
 
-- **Fault / gap:** People.build ignored cfg.height and cfg.width, so all R6 people had the same height and width. Fix: safeScale clamps finite cfg.height/cfg.width to 0.90-1.15 and sets HeightScale, WidthScale and DepthScale; NaN falls back to 1.
-- **Test:** `scripts/test/test_npc_pass2_round01.py` failed first on old source, then passed; focused checks green.
+- **Fault / gap:** A walker stuck for 8 nudges was teleported 4 studs ahead at target.Y + 2.6, possibly through walls or off the floor. Fix: nudge recovery now calls place(model, CFrame.lookAt(step, target)) with a 2-stud step at the current Y so the floor raycast keeps the walker grounded.
+- **Test:** `scripts/test/test_npc_pass2_round06.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-## Round 1 - varied height and width scale
+## Round 7 - occupied spot spacing
 
-- **Fault / gap:** People.build ignored cfg.height and cfg.width, so all R6 people had the same height and width. Fix: safeScale clamps finite cfg.height/cfg.width to 0.90-1.15 and sets HeightScale, WidthScale and DepthScale; NaN falls back to 1.
-- **Test:** `scripts/test/test_npc_pass2_round01.py` failed first on old source, then passed; focused checks green.
+- **Fault / gap:** TownFolk.findSpot ignored already placed people because clearAt excluded the whole TownFolk folder, so fallback rings could stack someone near an existing person. Fix: MIN_SPOT = 10 and farFromOccupied reject any candidate within 10 studs of a recorded spot; start records each non-walker spot.
+- **Test:** `scripts/test/test_npc_pass2_round07.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
 ## Round 8 - larger R6 clearance box
@@ -83,6 +83,12 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 
 - **Fault / gap:** NpcTalk read PersonLine once at start, so later line changes sent stale text. Fix: move linesFor into the Triggered handler so each talk sends the current PersonLine or role lines.
 - **Test:** `scripts/test/test_npc_pass2_round13.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - single talk prompt per person
+
+- **Fault / gap:** NpcTalk only checked the first HG_TalkPrompt child, leaving duplicate prompts or wrong-class duplicates on the model. Fix: loop all model children, keep the first valid ProximityPrompt and destroy other HG_TalkPrompt children before normalizing.
+- **Test:** `scripts/test/test_npc_pass2_round14.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
 ## Round 15 - per-model talk memory

@@ -1,3 +1,10 @@
+## Update 2026-12-17 13:30 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 3990; 0 Studio Play frames.
+
+## Update 2026-12-17 13:30 Central - world audit pass 2 round 09 (TEST ONLY)
+
+- World pass 2 round 9 (TEST ONLY): PhotoHelper floor ray IgnoreWater guard; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 13:30 Central - world audit pass 2 round 08 (TEST ONLY)
 
 - World pass 2 round 8 (TEST ONLY): PhotoHelper sight ray close-target guard; focused 2 OK; 0 Studio Play frames.
