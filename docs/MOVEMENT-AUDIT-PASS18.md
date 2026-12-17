@@ -69,3 +69,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** Removed the per-frame warnedCharacter reset so capture warns once; added joints.root.Parent guard and nested joints.neck.Parent guard around the root and neck writes while keeping the pinned `if joints.neck and base.neck then` line; map copy synced.
 **Verified:** TEST ONLY. Round 08 test `test_round08_stance_runner_warn_once_and_live_root_neck_writes` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; crouch/prone stand restore and C0 numbers are unchanged. No Studio Play frames yet; Play debt stays open.
+
+### Round 09 - Locomotion watch and build stop on stale character (fix)
+**Roasted:** A respawn during the 15 s WaitForChild or the 2.5 s retry loop let the old watch continue and call build(oldCharacter), which reassigned the module humanoid/root away from the new character. State attributes and clips could point at the dead rig.
+**Fixed:** Added local stale() (missing, detached or not player.Character) to watch with early returns before waits, after waits and inside the retry loop; build also returns false for a missing/detached/non-current character; map copy synced.
+**Verified:** TEST ONLY. Round 09 test `test_round09_locomotion_watch_stops_on_stale_character` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; fresh character path still advances HG_MoveStage 3 to 4 and builds once. No Studio Play frames yet; Play debt stays open.

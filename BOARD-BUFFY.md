@@ -1,3 +1,10 @@
+### [2026-12-17 01:17] FROM: BUCK
+
+**claim holds; movement audit pass 18 round 09 stops Locomotion stale retries**
+
+Locomotion watch and build now abandon a stale or detached character instead of rebinding the old rig.
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
 ### [2026-12-17 01:16] FROM: BUCK
 
 **claim holds; movement audit pass 18 round 08 guards StancePoseRunner warnings and joints**

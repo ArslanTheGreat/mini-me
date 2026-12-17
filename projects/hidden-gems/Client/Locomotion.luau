@@ -49,6 +49,7 @@ local function report()
 end
 
 local function build(char): boolean
+	if not char or not char.Parent or player.Character ~= char then return false end
 	humanoid = char:FindFirstChildOfClass("Humanoid")
 	root = char:FindFirstChild("HumanoidRootPart")
 	if not humanoid or not root then
@@ -101,11 +102,15 @@ end
 
 local function watch(char)
 	player:SetAttribute("HG_MoveStage", 3)
+	local function stale() return not char or not char.Parent or player.Character ~= char end
+	if stale() then return end
 	char:WaitForChild("Humanoid", 15)
 	char:WaitForChild("HumanoidRootPart", 15)
+	if stale() then return end
 	player:SetAttribute("HG_MoveStage", 4)
 	local ready = false
 	for attempt = 1, 5 do
+		if stale() then return end
 		ready = build(char)
 		if ready then
 			break
