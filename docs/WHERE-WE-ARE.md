@@ -1,3 +1,22 @@
+## Update 2026-12-17 14:27 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4172; 0 Studio Play frames.
+
+## Update 2026-12-17 14:25 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4169; 0 Studio Play frames.
+
+## Update 2026-12-17 14:24 Central - world audit pass 3 close-out (TEST ONLY)
+
+- Pass 3 closed: 20 of 20 rounds fixed TEST ONLY, 0 Studio Play frames; proof in docs/WORLD-AUDIT-PASS3.md, ledger rows 1-20 filled; 4169 tests mirrored; Studio Play checklist owed on TahaLaptop.
+
+## Update 2026-12-17 14:19 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4159; 0 Studio Play frames.
+
+## Update 2026-12-17 14:19 Central - world audit pass 2 round 20 (TEST ONLY)
+
+- World pass 3 round 20 (TEST ONLY): TravelDoorsClient finite screen width guard both copies; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 14:18 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4155; 0 Studio Play frames.
