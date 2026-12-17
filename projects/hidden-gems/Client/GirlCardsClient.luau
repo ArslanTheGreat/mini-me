@@ -341,13 +341,30 @@ local function layoutFilters()
 	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
 	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, scrollH)
 end
+local boundCamera = nil
+local viewportConn = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if camera == boundCamera then
+		return
+	end
+	boundCamera = camera
+	if viewportConn then
+		viewportConn:Disconnect()
+		viewportConn = nil
+	end
+	if camera then
+		viewportConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutFilters)
+		layoutFilters()
+	end
+end
+
 layoutFilters()
+bindCamera()
 
 task.spawn(function()
-	local camera = workspace.CurrentCamera
-	if camera then
-		camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutFilters)
-	end
+	bindCamera()
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
 end)
 
 function drawPageNow()

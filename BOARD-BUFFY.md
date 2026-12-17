@@ -1,5 +1,12 @@
 ### [2026-12-17 14:30] FROM: BUCK
 
+**claim holds; card pass 5 round 20: camera rebind and pass 5 guard (TEST ONLY)**
+
+GirlCardsClient rebinds collection filter layout to camera changes and the pass 5 guard test is added.
+test_card_pass5_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:30] FROM: BUCK
+
 **claim holds; card pass 5 round 19: reveal card width clamp (TEST ONLY)**
 
 GirlCardsClient clamps reveal card width to the camera viewport so it fits short and narrow phones.

@@ -145,4 +145,9 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round19.py` failed first, then passed; pass 1 rounds 16 and 20 and pass 3 round 8 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-<!-- NEXT-ROUND -->
+## Round 20 - camera rebind and pass 5 guard
+
+- **Fault / gap:** the collection filter layout subscribed only to the camera that existed at load. If the camera was nil or was replaced (phone rotation, respawn), filters and scroll kept the old width and never refitted. The lane also had no single guard over pass 5.
+- **Fix:** added `boundCamera`, `viewportConn` and `bindCamera()`: on a new camera it disconnects the old viewport signal, connects the new one to `layoutFilters`, and runs `layoutFilters()`; it also listens to `workspace.CurrentCamera` changes. `layoutFilters()` still runs at load. Added `scripts/test/test_card_pass5_round20.py`, which checks this rebind plus BETA/map parity for CardArt, GirlCardsClient and GirlCompanions, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans fonts only, one `TextScaled = true` in CardArt, pass 5 markers (`Back drop`, `bondFraction`, `revealName`, `chipName`, `fitSlots`, `scrollH`, `maxWidth`, `bindCamera`) and all 20 pass 5 round tests.
+- **Test:** `scripts/test/test_card_pass5_round20.py` failed first, then passed; pass 3 round 20 and pass 4 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
