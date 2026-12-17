@@ -1,5 +1,11 @@
 ### [2026-12-17 15:25] FROM: BUCK
 
+**claim holds; world pass 5 round 15: dark tier only on accepted step (TEST ONLY)**
+
+Ported the map guard: only set s.dark when STEPS[s.step].key is dark_tier and s.accepted is true.
+
+### [2026-12-17 15:25] FROM: BUCK
+
 **claim holds; world pass 5 round 14: sweep reads Seams.all (TEST ONLY)**
 
 Ported the map sweepCheck: Seams.all with BETA_Nodes fallback, seen dedupe, changed flag and stash.

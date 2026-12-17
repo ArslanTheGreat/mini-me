@@ -107,4 +107,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round14.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - Guidance dark tier only counts accepted step
+
+- **Fault / gap:** BETA Guidance set s.dark to 1 whenever a player went below y -55, even before the dark_tier step was accepted; the map copy required the accepted dark_tier step.
+- **Fix:** Ported the map guard: only set s.dark when STEPS[s.step].key is dark_tier and s.accepted is true.
+- **Test:** `scripts/test/test_world_pass5_round15.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

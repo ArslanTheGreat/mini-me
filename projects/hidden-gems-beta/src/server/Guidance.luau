@@ -1071,7 +1071,9 @@ local function tick()
 		local ch = player.Character
 		local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
 		if root and (root :: BasePart).Position.Y < -55 then
-			if s.dark < 1 then
+			-- only count the dark tier while its step is accepted, so an early descent does not finish it on accept.
+			local step = STEPS[s.step]
+			if step and step.key == "dark_tier" and s.accepted and s.dark < 1 then
 				s.dark = 1
 				print("[Guide] " .. player.Name .. " reached the dark basalt tier")
 			end

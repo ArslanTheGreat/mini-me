@@ -1496,4 +1496,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 5 | 11 | Fault: BETA errored or skipped setup if nodes folder was missing. Fix: guard oldNodes and stash with if nodes like map. | a550660b | TEST ONLY |
 | world pass 5 | 12 | Fault: BETA accept had no toast feedback. Fix: BETA sets accepted and already-active starter toasts like map. | edf82766 | TEST ONLY |
 | world pass 5 | 13 | Fault: BETA payDaily lost rewards with no well or failed addDust. Fix: BETA ports map retry and paid guard. | c212a259 | TEST ONLY |
-| world pass 5 | 14 | Fault: BETA sweepCheck skipped Seams.all and did not stash changes. Fix: BETA ports map Seams.all sweep and stash. | pending | TEST ONLY |
+| world pass 5 | 14 | Fault: BETA sweepCheck skipped Seams.all and did not stash changes. Fix: BETA ports map Seams.all sweep and stash. | 3384bf12 | TEST ONLY |
+| world pass 5 | 15 | Fault: BETA counted early descent before dark_tier accept. Fix: BETA requires accepted dark_tier step like map. | pending | TEST ONLY |

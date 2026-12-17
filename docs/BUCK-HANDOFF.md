@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:25 Central (Thursday) (BUCK) - world audit pass 5 round 15 (TEST ONLY)
+
+- Fault: BETA counted early descent before dark_tier accept. Fix: BETA requires accepted dark_tier step like map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:25 Central (Thursday) (BUCK) - world audit pass 5 round 14 (TEST ONLY)
 
 - Fault: BETA sweepCheck skipped Seams.all and did not stash changes. Fix: BETA ports map Seams.all sweep and stash.
