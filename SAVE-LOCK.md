@@ -4,9 +4,14 @@ One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
 SINCE: 2026-12-17 01:17 UTC
-RELEASED BY:
+RELEASED BY: PARTNER (Buffy)
 EXPIRES:
-PUBLISHED: BETA saved v777, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v777.
+PUBLISHED: BETA saved v778, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v778.
+
+## Release from PARTNER (Buffy), 2026-12-17 01:34 UTC
+Round 11 on BETA place 102583151469622 saved once through `save_place` as version **778** (ACK: location TeamCreate, status Saved, version 778, message "Saved to Roblox."; from v777; Team Create may have intermediate versions). Published stays version **681**; nothing published. Lock released.
+Saved edits: Sunlit edge dark samples fixed with 1 fill at (4037,-114,550) B1.4/R60; Waterfall cliff/ceiling dark samples fixed with 2 fills at (6200,40,3135) and (6170,34,3135) B1.4/R45; FieldBag shop price row now reads "250 Shards + 20 Glimmer" (single line, TextScaled, no truncation); Save.leave bound to Players.PlayerRemoving in Save.luau (Boot binding kept; Save.leave guard makes duplicate safe); waterfall checked in Play (107 beams + 480 water sheets, continuous glassy cascade with whitewater streaks, no gaps); no new critical/gameplay/navigation/visual/polish/performance fault found.
+Final Play on saved v778: lights 1009 total / 934 on / 75 off; PointLight shadows 0; SpotLight shadows 2; parts 31,794 BaseParts; transparent CastShadow 0; Highlights 83 total / 31 on; BETA_Nodes 53 children, 52/52 seam prompts ready; beams 107; signs 413 GUIs / 275 labels / 0 empty / 0 disabled; prompts 114 total / 106 enabled / 8 disabled (2 legacy travel + 6 offline shard pads); dark samples Sunlit 0/132 (avg 0.902), Waterfall 0/63 (avg 0.833), Plaza 0/55 (avg 0.868); errors only DataStore StudioAccessToApisNotAllowed.
 
 ## Lock from PARTNER (Buffy), 2026-12-17 01:17 UTC
 Lock taken for map audit round 11 on BETA place 102583151469622: fix remaining 2 Sunlit edge samples at z550 and 3 Waterfall cliff/ceiling samples at z3140 if real; check waterfall look in Play; fix FieldBag shop price row to "250 Shards + 20 Glimmer" and bind Save.leave to Players.PlayerRemoving; continue full audit for critical, gameplay, navigation, visual, polish and performance faults; save once through the gate, release the lock, push proof to origin and post round 11 on BOARD-BOOFY. Not publishing.

@@ -1,0 +1,147 @@
+{
+  "round": 11,
+  "place": 102583151469622,
+  "saved": {
+    "version": 778,
+    "from": 777,
+    "location": "TeamCreate",
+    "status": "Saved",
+    "message": "Saved to Roblox."
+  },
+  "published": {
+    "version": 681,
+    "changed": false
+  },
+  "lock": {
+    "taken_utc": "2026-12-17 01:17 UTC",
+    "released_utc": "2026-12-17 01:34 UTC"
+  },
+  "fixes": {
+    "sunlit_edge": {
+      "fill": "HG_Town_G0.HG_SunlitQuarter.HG_Round11_Fill.R11_Fill_1",
+      "pos": [
+        4037,
+        -114,
+        550
+      ],
+      "brightness": 1.4,
+      "range": 60,
+      "dark_before": "2/132",
+      "dark_after": "0/132",
+      "avg_before": 0.875,
+      "avg_after": 0.902
+    },
+    "waterfall_cliff": {
+      "fills": [
+        {
+          "name": "R11_Fill_1",
+          "pos": [
+            6200,
+            40,
+            3135
+          ],
+          "brightness": 1.4,
+          "range": 45
+        },
+        {
+          "name": "R11_Fill_2",
+          "pos": [
+            6170,
+            34,
+            3135
+          ],
+          "brightness": 1.4,
+          "range": 45
+        }
+      ],
+      "dark_before": "3/63",
+      "dark_after": "0/63",
+      "avg_before": 0.737,
+      "avg_after": 0.833
+    },
+    "fieldbag": {
+      "module": "StarterPlayer.StarterPlayerScripts.FieldBag",
+      "price_text": "250 Shards + 20 Glimmer",
+      "text_scaled": true,
+      "text_fits": true,
+      "truncate": "None",
+      "size": [
+        90,
+        24
+      ]
+    },
+    "save_leave": {
+      "module": "ServerScriptService.BetaServer.Save",
+      "binding": "Players.PlayerRemoving:Connect(function(player) Save.leave(player) end)",
+      "boot_binding_kept": true,
+      "repo_updated": "projects/hidden-gems-beta/src/server/Save.luau"
+    },
+    "waterfall_play": {
+      "beams": 107,
+      "braided_runoff": 32,
+      "flowing_whitewater": 75,
+      "water_sheets": 480,
+      "result": "continuous glassy cascade with whitewater streaks; no gaps or black faces seen"
+    }
+  },
+  "play_saved_v778": {
+    "lights": {
+      "total": 1009,
+      "on": 934,
+      "off": 75
+    },
+    "pointlight_shadows": 0,
+    "spotlight_shadows": 2,
+    "parts": 31794,
+    "transparent_cast_shadow": 0,
+    "highlights": {
+      "total": 83,
+      "on": 31
+    },
+    "beta_nodes": 53,
+    "seam_prompts": {
+      "total": 52,
+      "ready": 52
+    },
+    "beams": 107,
+    "signs": {
+      "gui": 413,
+      "labels": 275,
+      "empty": 0,
+      "disabled": 0
+    },
+    "prompts": {
+      "total": 114,
+      "enabled": 106,
+      "disabled": 8
+    },
+    "dark": {
+      "Sunlit": {
+        "dark": 0,
+        "samples": 132,
+        "avg": 0.902
+      },
+      "Waterfall": {
+        "dark": 0,
+        "samples": 63,
+        "avg": 0.833
+      },
+      "Plaza": {
+        "dark": 0,
+        "samples": 55,
+        "avg": 0.868
+      }
+    },
+    "errors": [
+      "DataStoreService: StudioAccessToApisNotAllowed"
+    ]
+  },
+  "audit": {
+    "new_critical": false,
+    "new_gameplay": false,
+    "new_navigation": false,
+    "new_visual": false,
+    "new_polish": false,
+    "new_performance": false
+  }
+}
