@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:27 Central (Thursday) (BUCK) - world audit pass 7 round 15 (TEST ONLY)
+
+- SeamFloor.floorParams now sets IgnoreWater = true in both copies so water cannot read as the seam floor; pinned ray and geometry lines kept.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:26 Central (Thursday) (BUCK) - world audit pass 7 round 14 (TEST ONLY)
 
 - FindGround now uses a folder-excluded collision overlap helper solidGroundAt for plinth grounding and the seam ledge decision, matching FallSave's rule that rays lie about CanQuery=false floors.

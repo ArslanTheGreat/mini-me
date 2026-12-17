@@ -34,6 +34,7 @@ end
 local function floorParams(exclude): RaycastParams
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
+	params.IgnoreWater = true
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = exclude or {}
 	return params

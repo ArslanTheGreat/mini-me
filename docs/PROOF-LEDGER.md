@@ -1829,4 +1829,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 7 | 11 | TalkBox panelOpen checks EdgeMenu and guide/gemkin/settings frames | 0d34b64a | TEST ONLY |
 | world pass 7 | 12 | TravelDoors.groundAt sets RespectCanCollide and IgnoreWater in all copies | 71a9ffd3 | TEST ONLY |
 | world pass 7 | 13 | BETA TravelDoors refuses travel when pre-travel save fails | f7fa508f | TEST ONLY |
-| world pass 7 | 14 | FindGround plinth and seam ground checks use collision overlap | pending | TEST ONLY |
+| world pass 7 | 14 | FindGround plinth and seam ground checks use collision overlap | 23307c47 | TEST ONLY |
+| world pass 7 | 15 | SeamFloor floorParams ignores water in both copies | pending | TEST ONLY |

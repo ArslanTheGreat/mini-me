@@ -1,3 +1,9 @@
+### [2026-12-17 17:27] FROM: BUCK
+
+**claim holds; world pass 7 round 15: SeamFloor ground rays ignore water (TEST ONLY)**
+
+Added params.IgnoreWater = true to floorParams in both SeamFloor copies while keeping RespectCanCollide, Exclude and exact ray pins. Focused test plus active SeamFloor pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 17:26] FROM: BUCK
 
 **claim holds; world pass 7 round 14: FindGround ground checks use collision overlap (TEST ONLY)**

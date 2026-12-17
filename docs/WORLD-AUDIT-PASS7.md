@@ -105,4 +105,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round14.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - SeamFloor ground rays ignore water
+
+- **Fault / gap:** SeamFloor.floorParams set RespectCanCollide and an exclude filter but not IgnoreWater, so a water part could be hit as the seam floor and suppress or misplace the slab.
+- **Fix:** Added params.IgnoreWater = true to floorParams in BETA and map SeamFloor while keeping collision, exclude and pinned ray lines.
+- **Test:** `scripts/test/test_world_pass6_round15.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
