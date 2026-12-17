@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 9 ROUND 13
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round13.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round13  # before fix
+F
+======================================================================
+FAIL: test_clear_look_guards_destroyed_pool (scripts.test.test_pickaxe_pass9_round13.PickaxePass9Round13Test.test_clear_look_guards_destroyed_pool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round13.py", line 18, in test_clear_look_guards_destroyed_pool
+    self.assertIn("if p.flash.part and p.flash.part.Parent then", clear)
+AssertionError: 'if p.flash.part and p.flash.part.Parent then' not found in 'local function clearLook()\n\t\n\tclearBanner()\n\tstopHitSounds()\n\tlocal p = hitPool\n\tif p then\n\t\tif p.flash then\n\t\t\tif p.flash.tween then\n\t\t\t\tp.flash.tween:Cancel()\n\t\t\t\tp.flash.tween = nil\n\t\t\tend\n\t\t\tp.flash.token += 1\n\t\t\tp.flash.part.Transparency = 1\n\t\t\tp.flash.part.CFrame = PARK\n\t\tend\n\t\tfor _, slot in ipairs(p.chips) do\n\t\t\tif slot.tween then\n\t\t\t\tslot.tween:Cancel()\n\t\t\t\tslot.tween = nil\n\t\t\tend\n\t\t\tslot.token += 1\n\t\t\tslot.part.Transparency = 1\n\t\t\tslot.part.CFrame = PARK\n\t\tend\n\t\tfor _, slot in ipairs(p.numbers) do\n\t\t\tif slot.tween then\n\t\t\t\tslot.tween:Cancel()\n\t\t\t\tslot.tween = nil\n\t\t\tend\n\t\t\tif slot.labelTween then\n\t\t\t\tslot.labelTween:Cancel()\n\t\t\t\tslot.labelTween = nil\n\t\t\tend\n\t\t\tslot.token += 1\n\t\t\tslot.part.CFrame = PARK\n\t\t\tslot.billboard.Enabled = false\n\t\tend\n\tend\nend\n\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round13 scripts.test.test_pickaxe_pass2_round03 scripts.test.test_pickaxe_pass3_round04  # after fix
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+EXIT=0

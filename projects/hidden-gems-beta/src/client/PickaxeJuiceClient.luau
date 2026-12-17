@@ -203,8 +203,11 @@ local function clearLook()
 				p.flash.tween = nil
 			end
 			p.flash.token += 1
-			p.flash.part.Transparency = 1
-			p.flash.part.CFrame = PARK
+			-- Pass 9 round 13: a destroyed pooled flash part must not be written on death or respawn.
+			if p.flash.part and p.flash.part.Parent then
+				p.flash.part.Transparency = 1
+				p.flash.part.CFrame = PARK
+			end
 		end
 		for _, slot in ipairs(p.chips) do
 			if slot.tween then
@@ -212,8 +215,11 @@ local function clearLook()
 				slot.tween = nil
 			end
 			slot.token += 1
-			slot.part.Transparency = 1
-			slot.part.CFrame = PARK
+			-- Pass 9 round 13: a destroyed pooled chip must not be written on death or respawn.
+			if slot.part and slot.part.Parent then
+				slot.part.Transparency = 1
+				slot.part.CFrame = PARK
+			end
 		end
 		for _, slot in ipairs(p.numbers) do
 			if slot.tween then
@@ -225,8 +231,13 @@ local function clearLook()
 				slot.labelTween = nil
 			end
 			slot.token += 1
-			slot.part.CFrame = PARK
-			slot.billboard.Enabled = false
+			-- Pass 9 round 13: guard a destroyed pooled number part and its label.
+			if slot.part and slot.part.Parent then
+				slot.part.CFrame = PARK
+			end
+			if slot.billboard then
+				slot.billboard.Enabled = false
+			end
 		end
 	end
 end
