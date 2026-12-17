@@ -256,6 +256,11 @@ function People.stand(model: Model, home: CFrame)
 	if root and root:IsA("BasePart") then
 		root.Anchored = true
 	end
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.CanCollide = false
+		end
+	end
 	place(model, home)
 	local entry = {
 		model = model,
@@ -469,8 +474,8 @@ RunService.Heartbeat:Connect(function(dt)
 							if entry.nudges > 8 then
 								entry.nudges = 0
 								local here = root.Position
-								local step = Vector3.new(here.X + flat.Unit.X * 4, target.Y + 2.6, here.Z + flat.Unit.Z * 4)
-								root.CFrame = CFrame.new(step, target)
+								local step = Vector3.new(here.X + flat.Unit.X * 2, here.Y, here.Z + flat.Unit.Z * 2)
+								place(model, CFrame.lookAt(step, Vector3.new(target.X, here.Y, target.Z)))
 								entry.humanoid:MoveTo(target)
 							end
 						end

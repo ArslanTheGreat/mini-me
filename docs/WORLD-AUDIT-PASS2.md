@@ -35,4 +35,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round3.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - Gemkin draw guards malformed answers, non-finite percents and stale labels
+
+- **Fault / gap:** `client/GemkinPanel.luau` `draw` trusted `answer.gemkin` to be an array of tables and used raw entry fields, so a malformed answer or NaN share/cost could crash the list or print invalid numbers. It also destroyed only Frame and TextButton children, leaving a stale `Empty` TextLabel above the rows after a redraw.
+- **Fix:** Added `gemkinRows(answer)` to accept only a table answer with a table `gemkin` list and table entries; `draw` returns on a non-table answer, clears every child except the UIListLayout, floors finite copies/level/maxLevel/cost, uses `percent` through `finiteNumber`, titles rows with `tostring(entry.id or "")`, requires a finite cost before upgrade, and guards `answer2.line`; the open summary uses `#gemkinRows(answer)`. Applied identically to BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass2_round4.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

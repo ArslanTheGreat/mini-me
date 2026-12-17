@@ -284,7 +284,7 @@ local function clearAt(x: number, y: number, z: number): boolean
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { workspace:FindFirstChild("TownFolk") }
-	local parts = workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(2.4, 4.2, 2.4), params)
+	local parts = workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)
 	for _, part in ipairs(parts) do
 		if part:IsA("BasePart") and (part.CanCollide or part.Transparency < 1) then
 			return false
@@ -316,7 +316,20 @@ local function nearestDoorway(pos: Vector3): (string, number)
 	return best, bestDist
 end
 
-local function findSpot(x: number, z: number): (number?, number?)
+local MIN_SPOT = 10
+
+local function farFromOccupied(x: number, z: number, occupied: { any }): boolean
+	for _, spot in ipairs(occupied or {}) do
+		local dx = x - spot.x
+		local dz = z - spot.z
+		if dx * dx + dz * dz < MIN_SPOT * MIN_SPOT then
+			return false
+		end
+	end
+	return true
+end
+
+local function findSpot(x: number, z: number, occupied: { any }?): (number?, number?)
 	if type(x) ~= "number" or type(z) ~= "number" or x ~= x or z ~= z
 		or math.abs(x) == math.huge or math.abs(z) == math.huge then
 		return nil, nil
@@ -325,11 +338,34 @@ local function findSpot(x: number, z: number): (number?, number?)
 	for _, off in ipairs(ring) do
 		local cx, cz = x + off[1], z + off[2]
 		local fy = floorAt(cx, cz, 20)
-		if fy and clearAt(cx, fy, cz) then
+		if fy and clearAt(cx, fy, cz) and farFromOccupied(cx, cz, occupied or {}) then
 			return cx, cz
 		end
 	end
 	return nil, nil
+end
+
+local function pathClear(points: { Vector3 }, occupied: { any }): boolean
+	if type(points) ~= "table" or #points < 2 then
+		return false
+	end
+	local step = 4
+	for index = 1, #points do
+		local a = points[index]
+		local b = points[index % #points + 1]
+		local dx, dz = b.X - a.X, b.Z - a.Z
+		local length = math.sqrt(dx * dx + dz * dz)
+		local samples = math.max(1, math.ceil(length / step))
+		for s = 0, samples - 1 do
+			local t = s / samples
+			local sx, sz = a.X + dx * t, a.Z + dz * t
+			local fy = floorAt(sx, sz, 20)
+			if not fy or not clearAt(sx, fy, sz) or not farFromOccupied(sx, sz, occupied or {}) then
+				return false
+			end
+		end
+	end
+	return true
 end
 
 local started = false
@@ -352,6 +388,7 @@ function TownFolk.start()
 	builtFolder = holder
 
 	cacheDoors()
+	local occupied = {}
 	local built = 0
 
 	for _, cfg in ipairs(FOLK) do
@@ -380,8 +417,12 @@ function TownFolk.start()
 				print(string.format("[Folk] %s skipped: no floor under loop start", cfg.name))
 				continue
 			end
+			if not pathClear(loopPath, occupied) then
+				print(string.format("[Folk] %s skipped: walk path blocked", cfg.name))
+				continue
+			end
 		else
-			local sx, sz = findSpot(cfg.x, cfg.z)
+			local sx, sz = findSpot(cfg.x, cfg.z, occupied)
 			if not sx then
 				print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
 				continue
@@ -413,6 +454,9 @@ function TownFolk.start()
 		local doorName, doorDist = nearestDoorway(spot)
 		local clear = clearAt(x, floorY, z)
 		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
+		if not cfg.loop then
+			table.insert(occupied, { x = x, z = z })
+		end
 		built += 1
 	end
 
