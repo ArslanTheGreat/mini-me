@@ -1,3 +1,10 @@
+### [2026-12-17 05:51] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 13: MoveStride.stanceAllows steps aside during vault (TEST ONLY)**
+
+stanceAllows now returns false when player or character HG_Vault is true, beside HG_Climb, so no stride hips are written and no base C0 is captured during a vault.
+Vault skip sits before capture, gait values and PreSimulation pin kept, baseline OK; focused round 13 test passes; TEST ONLY.
+
 ### [2026-12-17 05:50] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 12: MoveStride restores hips on dead, NaN-health, seated or ragdolled bodies (TEST ONLY)**

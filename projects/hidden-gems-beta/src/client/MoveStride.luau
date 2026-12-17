@@ -190,6 +190,9 @@ local function stanceAllows(character): boolean
 	if player:GetAttribute("HG_Climb") == true or character:GetAttribute("HG_Climb") == true then
 		return false
 	end
+	if player:GetAttribute("HG_Vault") == true or character:GetAttribute("HG_Vault") == true then
+		return false
+	end
 	return true
 end
 

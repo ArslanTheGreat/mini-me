@@ -144,4 +144,10 @@ round 01 fails first without the report and passes with it.
 **Fixed:** `projects/hidden-gems-beta/src/client/MoveStride.luau`: the frame health guard is now `not (type(humanoid.Health) == "number" and humanoid.Health > 0) or humanoid.Sit == true or humanoid.PlatformStand == true`; it calls the existing `restore(state, true)` and returns. The R6-only capture, `stanceAllows` ordering before `state = capture(character)`, `PreSimulation` pin and gait values are unchanged.
 **Verified:** TEST ONLY. `test_movement_pass16.py` round 12 passes (restore for NaN Health, zero Health, Sit, PlatformStand; live stand body keeps the gait); baseline OK; prior R6 pins kept.
 **New problems:** none new; vault skip in `stanceAllows` is round 13.
+
+### Round 13 - MoveStride.stanceAllows steps aside during a vault (fix)
+**Roasted:** `MoveStride.stanceAllows` stepped aside for `HG_Stance` not stand and for `HG_Climb` (the ladder/rung climb), but not for `HG_Vault`. The vault in `PlayerMoves` moves the rig with a CFrame write for about 0.45 s; without the vault check the stride writer kept capturing and writing both hip C0 joints while the body was vaulted over an obstacle, planting the legs under the vault arc and restoring a stale base after the vault. The pass 16 round 13 test failed first on the old source.
+**Fixed:** `projects/hidden-gems-beta/src/client/MoveStride.luau`: `stanceAllows` now also returns false when `player:GetAttribute("HG_Vault") == true or character:GetAttribute("HG_Vault") == true`, beside the existing `HG_Climb` check. The check sits before `state = capture(character)` so no base C0 is captured during a vault; gait values, `PreSimulation` pin and priority 12 are unchanged.
+**Verified:** TEST ONLY. `test_movement_pass16.py` round 13 passes (vault false, climb false, stand true, stanceAllows before capture); baseline OK.
+**New problems:** none new; NaN root/dt/look in `MoveStride.frame` is round 14.
  The first round 08 push was not baseline clean; fixed in 08b on the same day before round 09.
