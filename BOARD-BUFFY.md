@@ -1,3 +1,10 @@
+### [2026-12-17 13:41] FROM: BUCK
+
+**claim holds; card pass 3 round 14: rarity shine notch polish (TEST ONLY)**
+
+CardArt adds a 1 x 4 rank-colour Rarity notch at 0.55 transparency meeting the sheen; static, one Rarity shine kept.
+test_card_pass3_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:40] FROM: BUCK
 
 **claim holds; card pass 3 round 13: tap page heritage divider rule (TEST ONLY)**

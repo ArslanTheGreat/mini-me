@@ -148,6 +148,8 @@ CardArt.RANK_BADGE = { x = 72, y = 91, w = 14, h = 14 }
 CardArt.SHINE = { x = 6, y = 91, w = 84, h = 1 }
 -- pass 232: short static sheen line on the bottom right of the rarity strip
 CardArt.SHINE_TIP = { x = 70, y = 104, w = 20, h = 1 }
+-- pass 3: 1 x 4 static rank-colour notch meets the sheen at the right end of the rarity strip
+CardArt.SHINE_NOTCH = { x = 69, y = 100, w = 1, h = 4 }
 -- pass 232: 1 px bottom edge closes the rarity strip
 CardArt.RARITY_EDGE = { x = 6, y = 104, w = 84, h = 1 }
 -- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
@@ -685,6 +687,10 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.SHINE_TIP.w, CardArt.SHINE_TIP.h), rank.colour)
 	sheen.BackgroundTransparency = 0.55
 	sheen.ZIndex = 4
+	local notch = frame(root, "Rarity notch", UDim2.fromOffset(CardArt.SHINE_NOTCH.x, CardArt.SHINE_NOTCH.y),
+		UDim2.fromOffset(CardArt.SHINE_NOTCH.w, CardArt.SHINE_NOTCH.h), rank.colour)
+	notch.BackgroundTransparency = 0.55
+	notch.ZIndex = 4
 
 	-- 3. the rarity edge band: 3 x 128 at 6, 6, full inner height inside the padding
 	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),
