@@ -169,6 +169,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 7 round 06** - ToolUse.onUse sanitizes a NaN or non-positive Cooldown. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round06.py`. Proof: `captures/pickaxe-audit-pass7/round-06/`.
+
 - **Pass 7 round 05** - ToolOwn.equip rechecks the body after the 0.05 s wait. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round05.py`. Proof: `captures/pickaxe-audit-pass7/round-05/`.
 
 - **Pass 7 round 04** - ToolOwn.sync skips a build when the Backpack is missing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round04.py`. Proof: `captures/pickaxe-audit-pass7/round-04/`.

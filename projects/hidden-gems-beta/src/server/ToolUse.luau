@@ -135,6 +135,10 @@ local function onUse(player, id)
 		return
 	end
 	local gap = tonumber(tool:GetAttribute("Cooldown")) or 1
+	-- Pass 7 round 6: a NaN or non-positive Cooldown must not bypass the tool cooldown.
+	if type(gap) ~= "number" or not (gap > 0) then
+		gap = 1
+	end
 	local now = os.clock()
 	local mine = lastUse[player]
 	if not mine then
