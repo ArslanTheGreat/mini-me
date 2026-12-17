@@ -349,18 +349,30 @@ local DISPLAY = Enum.Font.BuilderSansExtraBold
 local getNameSize = nil
 
 getNameSize = function(name: string): number
-	local TextService = game:GetService("TextService")
-	for _, size in ipairs(CardArt.NAME_SIZES) do
-		local bounds = TextService:GetTextSize(name, size, Enum.Font.BuilderSansBold,
-			Vector2.new(CardArt.NAME.w, 1000))
-		local widest = 0
-		for word in string.gmatch(name, "%S+") do
-			local one = TextService:GetTextSize(word, size, Enum.Font.BuilderSansBold, Vector2.new(1000, 1000))
-			widest = math.max(widest, one.X)
+	-- pass 231: measure inside pcall so a TextService error never breaks a card; control characters
+	-- are turned into spaces first, and an empty name falls back to the smallest size
+	local safe = string.gsub(tostring(name or ""), "%c+", " ")
+	if safe == "" then
+		return CardArt.NAME_MIN
+	end
+	local ok, size = pcall(function()
+		local TextService = game:GetService("TextService")
+		for _, candidate in ipairs(CardArt.NAME_SIZES) do
+			local bounds = TextService:GetTextSize(safe, candidate, Enum.Font.BuilderSansBold,
+				Vector2.new(CardArt.NAME.w, 1000))
+			local widest = 0
+			for word in string.gmatch(safe, "%S+") do
+				local one = TextService:GetTextSize(word, candidate, Enum.Font.BuilderSansBold, Vector2.new(1000, 1000))
+				widest = math.max(widest, one.X)
+			end
+			if bounds.X <= CardArt.NAME.w + 0.5 and bounds.Y <= CardArt.NAME.h + 0.5 and widest <= CardArt.NAME.w + 0.5 then
+				return candidate
+			end
 		end
-		if bounds.X <= CardArt.NAME.w + 0.5 and bounds.Y <= CardArt.NAME.h + 0.5 and widest <= CardArt.NAME.w + 0.5 then
-			return size
-		end
+		return CardArt.NAME_MIN
+	end)
+	if ok and type(size) == "number" and size >= CardArt.NAME_MIN and size <= CardArt.NAME_SIZE then
+		return size
 	end
 	return CardArt.NAME_MIN
 end

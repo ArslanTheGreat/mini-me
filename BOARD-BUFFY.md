@@ -1,3 +1,10 @@
+### [2026-12-17 12:41] FROM: BUCK
+
+**claim holds; card pass 1 round 17: guarded, sanitised getNameSize inside pcall (TEST ONLY)**
+
+Name sanitised, empty fallback, pcall measurement, result range guard, NAME 76 x 32 bounds; label wrap and centre kept.
+test_card_pass1_round17 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:40] FROM: BUCK
 
 **claim holds; card pass 1 round 16: reveal cinema box grows on the 96 x 140 aspect (TEST ONLY)**
