@@ -10,3 +10,10 @@
 - Fix: Add SHIFT_DIP 0.018 and SHIFT_BLEND 0.09, detect walk/sprint target changes in motionNow into a decaying st.shift, fold shift * shiftDip * carryWeight into dip, expose shift in the pose and HG_PickCarryShift, and reset the fields in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round01.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 02: Turn lead anticipation
+
+- Fault: Turns at speed only leaned after the turn built, so the carry felt reactive instead of leading the turn.
+- Fix: Add TURN_LEAD 0.03 and TURN_LEAD_BLEND 0.08, track st.turnLead from yaw speed above turnAt in motionNow, lift the carry by turnLead * carryWeight, expose turnLead in the pose and HG_PickCarryTurnLead, and reset the field in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round02.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

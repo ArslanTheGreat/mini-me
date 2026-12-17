@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "Pickaxe feel pass 5: finer carry transitions, swing weight and stage timing, combined hit moment, cleanup (TEST ONLY)",
-      "detail": "R01: Motion shift dip. Add SHIFT_DIP 0.018 and SHIFT_BLEND 0.09, detect walk/sprint target changes in motionNow into a decaying st.shift, fold shift * shiftDip * carryWeight into dip, expose shift in the pose and HG_PickCarryShift, and reset the fields in attach."
+      "detail": "R01: Motion shift dip. Add SHIFT_DIP 0.018 and SHIFT_BLEND 0.09, detect walk/sprint target changes in motionNow into a decaying st.shift, fold shift * shiftDip * carryWeight into dip, expose shift in the pose and HG_PickCarryShift, and reset the fields in attach. R02: Turn lead anticipation. Add TURN_LEAD 0.03 and TURN_LEAD_BLEND 0.08, track st.turnLead from yaw speed above turnAt in motionNow, lift the carry by turnLead * carryWeight, expose turnLead in the pose and HG_PickCarryTurnLead, and reset the field in attach."
     },
     {
       "title": "Pickaxe feel pass 4: finer carry motion and landing, swing transition timing and weight, hit moment and cleanup (TEST ONLY)",
@@ -1046,7 +1046,7 @@
     }
   ],
   "checks": [
-    "Pickaxe feel pass 5 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 01/20; focused test scripts/test/test_pickaxe_feel_pass5_round01.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
+    "Pickaxe feel pass 5 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 02/20; focused test scripts/test/test_pickaxe_feel_pass5_round02.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 4 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass4_roundN tests failed first then passed; focused card suite 178 OK (skipped=31); full discovery count 4133 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "The source/content digest gate and local docs/link gate pass through maintain.py with 4209 Python tests mirrored.",
     "NPC pass 2 v794: 20 fresh tests in test_npc_pass2_round01..20 failed first then passed (Ran 20 tests OK); pass 1 + pass 2 NPC regression Ran 40 tests OK; map copies byte-identical; proof ledger clean; maintain mirror synced through merged counts (4058 at full-suite run, updated after latest lane merges); full suite at 4058 tests Ran 4058 tests in 71.424s with 2 outside-lane pin failures (test_map_pass9_round12 world, test_pickaxe_feel_pass2_round07 pickaxe), skipped 1783, left untouched; 0 Studio Play frames.",
@@ -3142,11 +3142,12 @@
     "Pickaxe feel pass 4: rounds 1 to 20 are TEST ONLY (0 Studio Play frames). Studio Play checklist owed on TahaLaptop: carry motion and landing, swing transition timing and weight, hit moment together, equip/death/respawn cleanup, locked contract on device, mobile performance and ready prints."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "02ad852ee9483099d08f8ba9ccc2194700c9649bdec1d3bc4a24a3d112985f88",
+  "content_hash": "6d05fae7c40e03c14e7657f226db374f78fff81e6eab3047b850a8961458254f",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
   "feed": [
+    "Pickaxe feel pass 5 round 02: Turn lead anticipation (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 5 round 01: Motion shift dip (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 4 round 20 close-out (TEST ONLY): FEEL_PASS 4, pass 4 ready prints, 20 ledger rows with hashes, proof close-out and Studio Play checklist owed on TahaLaptop; 20/20 focused tests failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 3 closed on the repo side (TEST ONLY, 0 Studio Play frames): 20 fresh rounds from current main each failing first then fixed and passing; shoulder carry turn/strafe/backpedal/pivot/air/deadzone/snap-guard, shared STAGE_SWING rows and swingFeel, slash sweep/afterglow/pop/core heat, impact frame hold, spark core heat and stagger, shared hit palette, streak heat, impact bar tween guard; FEEL_PASS 3, feelSummary and pass 3 ready prints; proof docs/PICKAXE-AUDIT-PASS3.md, 20 ledger rows TEST ONLY with round hashes; all TEST ONLY, no save, no publish, Studio Play checklist owed on TahaLaptop.",
