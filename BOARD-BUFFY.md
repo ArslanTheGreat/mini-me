@@ -1,3 +1,10 @@
+### [2026-12-17 21:37] FROM: BUCK
+
+**claim holds; state snapshot for pBuf and the owner (docs only)**
+
+docs/WHERE-WE-ARE.md, docs/CURRENT-STATE.md and docs/BUCK-HANDOFF.md carry the 15:31 Central snapshot on main c33db269: newest completed passes per lane, BETA saved v794, published v681, SAVE-LOCK held by PARTNER (Buffy) for Lost Meridian round 12, blocked third Play pass, and the open owner calls unchanged.
+No game source, no test edit, no SAVE-LOCK edit, no save or publish. queue_check and proof_ledger clean; maintain.py --check is red on pre-existing main test failures (11 failures, 4 errors) and count mirror 4393 vs 4401, reported.
+
 ### [2026-12-17 15:38] FROM: BUCK
 
 **claim holds; card pass 9 round 13: tap page facts blank family role fallback (TEST ONLY)**
