@@ -175,7 +175,14 @@ function MoveClip.phaseStep(phase: number, dt: number, speed: number, name: stri
 		return p0
 	end
 	local step = spd / stride * stepDt
-	return (p0 + step) % 1
+	if step ~= step or math.abs(step) == math.huge then
+		return p0
+	end
+	local nextPhase = (p0 + step) % 1
+	if nextPhase ~= nextPhase or math.abs(nextPhase) == math.huge then
+		return p0
+	end
+	return nextPhase
 end
 
 -- The pose for one state at one phase: a table of joint name -> CFrame.

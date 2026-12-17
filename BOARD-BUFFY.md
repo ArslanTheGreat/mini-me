@@ -1,5 +1,13 @@
 ### [2026-12-17 03:22] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 17: MoveClip.phaseStep guards huge finite speed and dt overflow (TEST ONLY)**
+
+Fault: MoveClip.phaseStep let a huge finite speed times dt overflow step to infinity and returned NaN from modulo 1.
+Fix: phaseStep now returns p0 when step or the wrapped next phase is NaN or infinite before writing the new phase.
+Focused pass 21 round 17 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 16: MoveStride capture and frame reject non-finite root and last position (TEST ONLY)**
 
 Fault: MoveStride capture did not validate root.Position for lastPos, and frame used a non-finite state.lastPos without sanitizing it before delta.

@@ -408,3 +408,29 @@ class MovementPass21Test(unittest.TestCase):
         self.assertEqual(here, last)
         self.same_map_copy("client/MoveStride.luau")
         self.baseline_ok()
+
+    def test_round17_moveclip_phasestep_overflow(self) -> None:
+        c = code(SRC / "shared" / "MoveClip.luau")
+        block = self.section(c, "function MoveClip.phaseStep(phase: number, dt: number, speed: number, name: string): number", "function MoveClip.pose(")
+        self.assertIn("if step ~= step or math.abs(step) == math.huge then", block)
+        self.assertIn("local nextPhase = (p0 + step) % 1", block)
+        self.assertIn("if nextPhase ~= nextPhase or math.abs(nextPhase) == math.huge then", block)
+        self.assertIn("return p0", block)
+        def phase_step(p0, dt, speed, stride):
+            if not isinstance(p0, (int, float)) or p0 != p0 or abs(p0) == math.inf:
+                p0 = 0
+            if not isinstance(dt, (int, float)) or dt != dt or abs(dt) == math.inf or dt < 0:
+                dt = 0
+            if not isinstance(speed, (int, float)) or speed != speed or abs(speed) == math.inf:
+                speed = 0
+            step = speed / stride * dt
+            if step != step or abs(step) == math.inf:
+                return p0
+            nxt = (p0 + step) % 1
+            if nxt != nxt or abs(nxt) == math.inf:
+                return p0
+            return nxt
+        self.assertEqual(0.25, phase_step(0.25, 1e308, 1e308, 4.0))
+        self.assertAlmostEqual(0.7, phase_step(0.25, 0.1, 18.0, 4.0))
+        self.same_map_copy("shared/MoveClip.luau")
+        self.baseline_ok()
