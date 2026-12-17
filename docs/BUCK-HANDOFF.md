@@ -3,6 +3,16 @@
 - FallSave now guards non-finite root positions before the pinned pos/jump block and clears last/prevPos so NaN cannot disable the ground net.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
+## Update 2026-12-17 17:12 Central (Thursday) (BUCK) - card look pass 11 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files, card tests, card docs and feed edited.
+
+**Card look pass 11 (v794 baseline, wider Yu-Gi-Oh/Pokemon card style, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/CARD-AUDIT-PASS11.md`, 20 ledger rows `TEST ONLY` with round hashes. Added `Back inset top`, `Back drop base`, `Binder rule`, `Mount base`, `Mount top`, `Detail top`, `Detail rule`, `Detail foot`, `Detail mount`, Escape detail-first close, safe `CARD - name` title and dark stroke, detail scroll reset, safe detail id guard, grid tap id guard, `detailGirlId` cleanup, title reset on rejected target, sentence `TextTruncate.AtEnd`, `Title end` and `Title start` caps, pass 11 guard.
+
+**Checks:** 20 focused pass 11 tests fail-first then OK; focused card suite 339 OK (skipped=34); full suite before the final main merge Ran 4598 tests OK (skipped=1871); after merging current main the suite is 4633 tests with 11 failures and 2 errors only in outside-lane world pass7 round tests, count mirror tests 2 OK; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean at 4639. `test_map_pass3_round5` is fixed outside this lane and was not edited here.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS11.md`; card back and billboard depth, binder rule and mounts, detail panel lines and mount sleeve, detail title and scroll, Escape and close paths, title caps and long text, odd id safety and cleanup.
+
 ## Update 2026-12-17 17:19 Central (Thursday) (BUCK) - world audit pass 7 round 3 (TEST ONLY)
 
 - FloorPatch.hasGround now sees collidable floors with CanQuery=false using a folder-excluded overlap fallback while keeping the pinned ray.

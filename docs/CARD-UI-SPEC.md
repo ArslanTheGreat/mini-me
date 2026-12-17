@@ -403,3 +403,20 @@ Pass 10 keeps every pass 1 to 9 number and card look pass 2 layout, and adds pla
 | proof | pass 10 proof is `docs/CARD-AUDIT-PASS10.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
 
 The proof for pass 10 is `docs/CARD-AUDIT-PASS10.md`; it is TEST ONLY, 0 Studio Play frames.
+
+## 24. Pass 11 - wider card depth, binder rule, detail finish and safe ids (TEST ONLY)
+
+Pass 11 keeps every pass 1 to 10 number and card look pass 2 layout, and adds wider Yu-Gi-Oh/Pokemon-style static depth lines, binder mounts, detail panel finish and safe id handling.
+
+| area | pass 11 decision |
+|---|---|
+| card back and billboard | `Back inset top` neutral stone line inside the card back inset; `Back drop base` quiet stone line at 0.5, 0.94 inside the billboard back drop |
+| binder page and mounts | `Binder rule` 1 px quiet stone line at y 51 under the collection hint row; `Mount base` 1 px dark line at the sleeve bottom; `Mount top` neutral highlight at the top of each `Card mount` sleeve |
+| detail panel | `Detail top` 1 px neutral stone line at 2, 2; `Detail rule` 1 px dark line under the details header at `DETAIL_HEADER_H - 1`; `Detail foot` 1 px dark line near the bottom edge; `Detail mount` sleeve behind the flipped card matches card position and size in `layoutDetail` |
+| detail title and scroll | `openDetail` shows safe `CARD - name` with control cleanup and id fallback or `CARD`; dark `detailTitle` text stroke for contrast; `detailScroll.CanvasPosition = Vector2.zero` on open; rejected target resets `detailTitle.Text = "CARD"` |
+| detail and grid safe ids | `openDetail` requires a non-empty string or finite number id and rejects nil, NaN, infinite and table ids; grid tap button attaches only for `girl.met` and a non-nil finite id; `detailGirlId` clears on detail close paths; Escape closes detail first then page on a second press |
+| title caps and text fit | `Title start` 1 x 30 neutral stone line at 6, 7 and `Title end` cap balance the title bar; ability sentence uses `TextTruncate.AtEnd` |
+| guard | pass 11 round 20 checks BETA/map parity, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans only, one `TextScaled = true`, pass 11 markers and all 20 round tests |
+| proof | pass 11 proof is `docs/CARD-AUDIT-PASS11.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
+
+The proof for pass 11 is `docs/CARD-AUDIT-PASS11.md`; it is TEST ONLY, 0 Studio Play frames.

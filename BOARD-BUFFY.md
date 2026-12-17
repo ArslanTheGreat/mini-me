@@ -4,6 +4,15 @@
 
 Added finitePosition and a pre-block guard clearing last and prevPos on NaN/inf root positions in both FallSave copies while keeping pinned lines. Focused test plus active FallSave pins pass; TEST ONLY, 0 Play frames; no save or publish.
 
+### [2026-12-17 17:12] FROM: BUCK
+
+**claim holds; card look pass 11 closed on the repo side (TEST ONLY)**
+
+20 fresh rounds for wider card look depth, binder rule and mounts, detail panel finish, safe ids and title caps; 20 hashed ledger rows.
+Focused card suite OK (skipped=39); 4598 tests mirrored; Studio Play checklist owed on TahaLaptop; 0 Studio Play frames; no save, no publish.
+
+### [2026-12-17 17:08] FROM: BUCK
+
 ### [2026-12-17 17:19] FROM: BUCK
 
 **claim holds; world pass 7 round 3: FloorPatch.hasGround adds overlap fallback for CanQuery=false floors (TEST ONLY)**

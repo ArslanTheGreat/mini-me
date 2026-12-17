@@ -11,6 +11,10 @@
       "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites. R2: FindGround rock lips and seam ledge now have CanTouch=false in both copies. R3: FloorPatch ground checks now fall back to a collision overlap for CanQuery=false floors in both copies. R4: FallSave now ignores non-finite root positions before they poison the ground net in both copies."
     },
     {
+      "title": "Card look pass 11: 20 fresh rounds for wider card depth, binder mounts, detail finish and safe ids (TEST ONLY)",
+      "detail": "Master's 2026-12-17 card look pass 11 order: 20 fresh rounds on the floating-cards lane from current main, each a failing test first, a real fix, focused test, proof in docs/CARD-AUDIT-PASS11.md, one ledger row, commit and push; all TEST ONLY, 0 Studio Play frames. Added Back inset top, Back drop base, Binder rule, Mount base/top, Detail top/rule/foot/mount, Escape closes detail first, safe CARD - name detail title and stroke, detail scroll reset, detail and grid safe id guards, detailGirlId cleanup, title reset on bad target, sentence TextTruncate.AtEnd, Title end/start caps and pass 11 guard. Studio Play checklist owed on TahaLaptop."
+    },
+    {
       "title": "Pickaxe audit pass 19: 20 fresh TEST ONLY rounds for carry, swing, pickaxe juice, core pool and Regrow guards",
       "detail": "TEST ONLY, 0 Studio Play frames, no save or publish. 20 fresh pass 19 rounds in projects/hidden-gems-beta with byte-identical map copies, each with a test failing first, a fix, a passing focused test, proof in captures/pickaxe-audit-pass19/round-01..20 with a real commit hash, a pickaxe pass 19 TEST ONLY ledger row and a Central-time FROM: BUCK claim-holds board heading. Fixed carry stepClamped blend dt, HGGrip joint found on Right Arm as well as Handle, Tool class check in targetFor/attach, loops and resets counter sanitize in patternStep, measure hand BasePart guard, pitch spread bounds, fractional hitPoints floor, clip FPS trail window, impactFrameMaxPerSecond, flash seconds/size, shake row seconds/amplitude, slash shape config, impact frame tween cancel on new hit/reset, impact tint config, floatNumber config, banner seconds, bannerWidth non-finite width, HG_CorePool reuse of existing HG_CoreFlash parts and Regrow attribute sanitize in MiningService.onPrompt. Stale pins updated in earlier pickaxe tests. All 743 pickaxe/carry tests pass; full suite 4577 tests OK (skipped=1871); R6 C0 only, never Right Shoulder.Transform, no R15; SAVE-LOCK.md and Boofy read-only files untouched; hit stays stat-driven at contact frame 7 and pick head stays visual only."
     },
@@ -1118,6 +1122,7 @@
     }
   ],
   "checks": [
+    "Card look pass 11 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass11_roundN tests failed first then passed; focused card suite 339 OK (skipped=34); full suite Ran 4598 tests OK (skipped=1871); BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
     "The source/content digest gate and local docs/link gate pass through maintain.py with 4639 Python tests mirrored.",
     "Pickaxe audit pass 19 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 743 tests OK (skipped=223); full suite Ran 4577 tests, OK (skipped=1871); proof_ledger check, queue_check and maintain check pass with mirror 4577; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 10 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass10_roundN tests failed first then passed; focused card suite OK (skipped=31); full discovery count 4576; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
@@ -3332,11 +3337,12 @@
     "Studio Play on TahaLaptop still owed for a physics NaN fall recovery; no Play frames in this pass."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "bb4f5fbc439874df229c786f0057b68769064e8cd249e58be71ffccd9b845f60",
+  "content_hash": "",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
   "feed": [
+    "Card look pass 11 closed on the repo side (TEST ONLY): 20 fresh rounds for Back inset top, Back drop base, Binder rule, Mount base/top, Detail top/rule/foot/mount, Escape closes detail first, safe CARD - name title and stroke, detail scroll reset, safe detail and grid ids, detailGirlId cleanup, title reset on bad target, sentence truncate, Title start/end caps and pass 11 guard; focused card suite OK (skipped=39); 20 hashed ledger rows; 0 Studio Play frames, Studio Play still owed on TahaLaptop; test_map_pass3_round5 fixed outside lane and passes.",
     "Card pass 10 closed on the repo side (TEST ONLY): 20 fresh rounds for Art base, Rarity start/end, Frame left, Plate top, Back shadow base, cinemaLine stroke, Page stat foot, Description foot, Page base and Page top, short-screen filter hide, nil/NaN byId guard, boolean-only togglePage, whitespace name/id fallbacks, chip control cleanup, whitespace EdgeMenu guard and pass 10 guard; focused card suite OK (skipped=31); 20 ledger rows; 0 Studio Play frames, Studio Play still owed on TahaLaptop; test_map_pass3_round5 fixed outside lane and passes.",
     "Card look pass 2: art window corner brackets, binder mount sleeves with lead rim, tap-to-flip detail with full card above CardArt.page, companion hidden by default with B; 12 focused tests, card suite 301 OK, UI contract 2 OK; TEST ONLY, 0 Studio Play frames, real Play picture still owed on TahaLaptop.",
     "Pickaxe feel pass 8 round 20: Pass 8 close-out (TEST ONLY); FEEL_PASS 8, pass 8 ready prints, 20 TEST ONLY ledger rows, proof checklist; 0 Studio Play frames, checklist owed on TahaLaptop.",
