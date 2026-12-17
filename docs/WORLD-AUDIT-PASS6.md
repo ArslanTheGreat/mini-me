@@ -72,4 +72,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round9.py` failed first (Focused test failed on missing price), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - Guidance prompts reach too far
+
+- **Fault / gap:** BETA Guidance quest prompts used MaxActivationDistance 20 while the map uses 9.
+- **Fix:** Set both quest prompt MaxActivationDistance values to 9 like the map.
+- **Test:** `scripts/test/test_world_pass6_round10.py` failed first (Focused test failed on distance 20), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
