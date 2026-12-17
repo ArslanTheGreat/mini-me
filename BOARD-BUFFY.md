@@ -1,3 +1,10 @@
+### [2026-12-17 00:12] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 round 13: PickaxeJuiceClient onCorePop dedupes concurrent retries at one point (TEST ONLY)**
+
+Two CorePop events at the same point each advanced the same corePopToken retry chain, so duplicate drops could reset retry attempts or queue the banner twice.
+onCorePop now keeps a pendingCorePops set keyed by the drop point, ignores a second call while a retry is pending, and clears the key on every exit path and in clearBanner. Focused pass 10 round 13 test passes; all 389 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:11] FROM: BUCK
 
 **claim holds; pickaxe audit pass 10 round 12: PickaxeJuiceClient clearLook guards a destroyed pooled billboard (TEST ONLY)**

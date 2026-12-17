@@ -568,6 +568,8 @@ local bannerToken = 0
 local corePopToken = 0
 local POP_RETRY_LIMIT = 5
 local popAttempts = {}
+-- Pass 10 round 13: one pending retry per drop point so concurrent duplicate drops do not collide.
+local pendingCorePops = {}
 
 clearBanner = function()
 	bannerToken += 1
@@ -583,6 +585,7 @@ clearBanner = function()
 	bannerBusy = false
 	table.clear(bannerQueue)
 	table.clear(popAttempts)
+	table.clear(pendingCorePops)
 end
 
 local function showBannerNow(text: string)
@@ -670,6 +673,12 @@ local function onCorePop(at, _rank)
 	if typeof(at) ~= "Vector3" then
 		return
 	end
+	-- Pass 10 round 13: concurrent duplicate drops at the same point share one retry chain.
+	local pendingKey = tostring(at.X) .. "," .. tostring(at.Y) .. "," .. tostring(at.Z)
+	if pendingCorePops[pendingKey] then
+		return
+	end
+	pendingCorePops[pendingKey] = true
 	local token = corePopToken
 	local tries = (popAttempts[token] or 0) + 1
 	popAttempts[token] = tries
@@ -678,20 +687,26 @@ local function onCorePop(at, _rank)
 		-- Pass 3 round 6: retry a bounded number of frame delays, not one fixed 0.2 s try.
 		if tries >= POP_RETRY_LIMIT then
 			popAttempts[token] = nil
+			pendingCorePops[pendingKey] = nil
 			return
 		end
 		task.delay(0.2, function()
 			if token ~= corePopToken then
+				pendingCorePops[pendingKey] = nil
 				return
 			end
 			local late = coreNear(at)
 			if late or tries < POP_RETRY_LIMIT then
+				pendingCorePops[pendingKey] = nil
 				onCorePop(at, _rank)
+			else
+				pendingCorePops[pendingKey] = nil
 			end
 		end)
 		return
 	end
 	popAttempts[token] = nil
+	pendingCorePops[pendingKey] = nil
 	local grade = core:GetAttribute("Grade")
 	if not Juice.isRare(grade) then
 		return
