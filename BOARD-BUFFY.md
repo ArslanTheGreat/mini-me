@@ -1,5 +1,12 @@
 ### [2026-12-17 03:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 05: PickaxeSwing.playR6 refuses a rig with no Right Arm BasePart (TEST ONLY)**
+
+playR6 could start and anchor a swing when Right Arm was missing or not a BasePart, leaving no R6 fist to hold the pickaxe while the shoulder joint still raised.
+playR6 now checks handOf(character) is a BasePart right after validating the R6 joints and refuses the swing before anchoring or writing C0. Focused pass 16 round 05 test passes; all 508 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 04: PickaxeSwing.attach re-anchors when the shoulder joint is replaced (TEST ONLY)**
 
 PickaxeSwing.attach kept the first shoulder anchor for the character even after Right Shoulder was replaced, so the next swing used the old joint's rest C0.

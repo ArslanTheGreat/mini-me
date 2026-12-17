@@ -421,6 +421,12 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		print("[Swing] non-finite root C0: no swing")
 		return 0
 	end
+	-- Pass 16 round 5: R6 needs a Right Arm BasePart to hold the pickaxe before a swing can anchor.
+	local hand = handOf(character)
+	if not hand or not hand:IsA("BasePart") then
+		print("[Swing] no Right Arm: no swing")
+		return 0
+	end
 	if anchors[character] and shoulder:IsA("Motor6D") then
 		shoulder.C0 = anchors[character]
 	end
