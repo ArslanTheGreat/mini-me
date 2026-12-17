@@ -4,9 +4,12 @@ One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
 SINCE: 2026-12-17 12:47 UTC
-RELEASED BY:
+RELEASED BY: PARTNER (Buffy) 2026-12-17 13:27 UTC
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Release from PARTNER (Buffy), 2026-12-17 13:27 UTC
+Saved Lost Meridian place 86033568702773 as v111 with save_place at 13:26 UTC (not published). Round 8 of 20 is in: the old travel scripts HG_TravelDoors and TravelDoors are retired and BetaServer.TravelDoors now builds the doors, binds the warp pad and the return gate, and stops the trip when the save fails; warp pad, return prompt and Hollow Lanterns rift fire on a real hold and pass the handler (teleport blocked by the Studio save preview); WELLMOUTH rift confirmed wired, not triggered; Vault dust and light-shaft particle rates cut and 23 small glow lights off in Vault and DeepHall (look unchanged in before/after shots, frame time stays about 33-35 fps); 320 px title trim is clean and FIELD GUIDE now shows the full title at 320 px; Sunken Shrine and DeepHall look right, no visual fault. Lock is free.
 
 ## Lock from PARTNER (Buffy), 2026-12-17 12:47 UTC
 Lock taken for map audit round 8 on Lost Meridian place 86033568702773 only: reload saved v109 and confirm the round 7 content; retire the two old travel scripts (HG_TravelDoors and TravelDoors) and keep only BetaServer.TravelDoors, move the pad binding into it, and make sure no door, sign or prompt is lost; re-test the warp pad, return prompt and Hollow Lanterns rift with a real hold, confirm the WELLMOUTH rift is wired the same way; check the Vault and DeepHall FX (particles, beams, highlights) and lower counts/rates where the look stays right, then re-measure frame time; check the 320 px title trim and that FIELD GUIDE shows the full title; take a screenshot look-over of the Sunken Shrine and DeepHall and fix visual faults; save once with save_place, release the lock, post round 8 at the top of BOARD-BOOFY.md and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
