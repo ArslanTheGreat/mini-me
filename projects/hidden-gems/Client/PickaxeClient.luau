@@ -189,6 +189,11 @@ local function bindTool(tool)
 		if tool.Parent ~= char or player.Character ~= char then
 			return
 		end
+		-- Pass 16 round 13: a hidden Handle cannot bind the equipped pickaxe.
+		local handleEq = tool:FindFirstChild("Handle")
+		if not handleEq or not handleEq:IsA("BasePart") or (handleEq.Transparency or 0) >= 1 or (handleEq.LocalTransparencyModifier or 0) >= 1 then
+			return
+		end
 		fit(tool)
 		equippedChar[tool] = char
 		PickaxeSwing.attach(tool, char)
@@ -209,11 +214,15 @@ local function bindTool(tool)
 	-- Pass 15 round 18: an already equipped pickaxe must bind swing grip and carry when bindTool first sees it.
 	local charNow = player.Character
 	if charNow and tool.Parent == charNow and tool.Enabled ~= false then
+		-- Pass 16 round 13: a hidden Handle cannot bind the already equipped pickaxe.
+		local handleNow = tool:FindFirstChild("Handle")
+		if handleNow and handleNow:IsA("BasePart") and (handleNow.Transparency or 0) < 1 and (handleNow.LocalTransparencyModifier or 0) < 1 then
 		fit(tool)
 		equippedChar[tool] = charNow
 		PickaxeSwing.attach(tool, charNow)
 		PickaxeSwing.idle(charNow)
 		PickaxeCarry.attach(tool, charNow)
+		end
 	end
 end
 

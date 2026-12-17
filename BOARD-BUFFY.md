@@ -1,5 +1,12 @@
 ### [2026-12-17 03:35] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 13: PickaxeClient.bindTool skips fit and attach for a hidden Handle in Equipped and already-equipped paths (TEST ONLY)**
+
+The delayed pendingFit checked Handle visibility, but the immediate Equipped and already-equipped paths still fitted and attached a pickaxe with a hidden Handle.
+Both bindTool attach paths now check the Handle is a visible BasePart before fitting or binding swing and carry. Focused pass 16 round 13 test passes; all 516 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:35] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 12: PickaxeClient.bindTool replaces Equipped and Unequipped hooks on a ToolId round trip (TEST ONLY)**
 
 bindTool disconnected an old ToolId watcher on rebind but stacked another Equipped and Unequipped connection each time a Tool's ToolId returned to pickaxe.
