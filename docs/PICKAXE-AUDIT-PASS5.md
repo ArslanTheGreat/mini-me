@@ -73,3 +73,10 @@
 - Fix: Add WEIGHT_SNAP 0.12 and snap st.weight to 1 when a returning carry is within the floor of full weight.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round10.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 11: Stage swing lean
+
+- Fault: All three swings leaned the shoulder carry the same way, so left and right diagonals lacked a side lean.
+- Fix: Add STAGE_LEAN { 0, -0.012, 0.012 } and LEAN_BLEND 0.09, swingLeanFor(stage) clamped to -0.03..0.03, smooth st.swingLean while swinging, add lean to side, expose lean in the pose and HG_PickCarryLean, and reset the field in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round11.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
