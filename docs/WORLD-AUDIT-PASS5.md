@@ -79,4 +79,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round10.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - BETA seam nodes nil guards
+
+- **Fault / gap:** BETA VillageCavern assumed the seam nodes folder existed when marking old nodes and moving new seams to a stash; the map copy guarded both with if nodes.
+- **Fix:** Added the map nil guard around old seam marking and the seam stash block in BETA.
+- **Test:** `scripts/test/test_world_pass5_round11.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

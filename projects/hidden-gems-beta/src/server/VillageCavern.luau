@@ -1081,8 +1081,10 @@ function Cavern.start()
 
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local oldNodes = {}
-	for _, c in ipairs(nodes:GetChildren()) do
-		oldNodes[c] = true
+	if nodes then
+		for _, c in ipairs(nodes:GetChildren()) do
+			oldNodes[c] = true
+		end
 	end
 	local MiningService = require(script.Parent:WaitForChild("MiningService"))
 	-- Start one regrow loop before the seams below are built; regrow reads the folder children each second.
@@ -1506,24 +1508,26 @@ function Cavern.start()
 	end
 	-- Round 7: Boot clears the old BETA_Nodes children right after this function returns.
 	-- Hold the new seam models outside the folder for that cleanup, then put them back.
-	local stash = Instance.new("Folder")
-	stash.Name = "SeamStash"
-	stash.Parent = holder
-	for _, c in ipairs(nodes:GetChildren()) do
-		if not oldNodes[c] then
-			c.Parent = stash
-		end
-	end
-	task.defer(function()
-		if nodes and nodes.Parent then
-			for _, c in ipairs(stash:GetChildren()) do
-				c.Parent = nodes
+	if nodes then
+		local stash = Instance.new("Folder")
+		stash.Name = "SeamStash"
+		stash.Parent = holder
+		for _, c in ipairs(nodes:GetChildren()) do
+			if not oldNodes[c] then
+				c.Parent = stash
 			end
 		end
-		if stash.Parent then
-			stash:Destroy()
-		end
-	end)
+		task.defer(function()
+			if nodes and nodes.Parent then
+				for _, c in ipairs(stash:GetChildren()) do
+					c.Parent = nodes
+				end
+			end
+			if stash.Parent then
+				stash:Destroy()
+			end
+		end)
+	end
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder
 end
