@@ -9,6 +9,7 @@ non-clickable "250 more" pill) and can afford it after the tutorial reward.
 
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import shutil
@@ -24,6 +25,7 @@ SAVE = SRC / "server" / "Save.luau"
 GUIDANCE = SRC / "server" / "Guidance.luau"
 MINING = SRC / "server" / "PhysicalMining.luau"
 SHOP = SRC / "server" / "Shop.luau"
+FIELD_BAG = SRC / "starter" / "FieldBag.luau"
 
 
 def luau_binary() -> str | None:
@@ -91,25 +93,26 @@ local function offer(p)
   local r = Ladder.row(p + 1)
   return { id = "pick_up", name = r.name, short = "PICK", price = r.price, glimmer = r.glimmer, note = "Needs " .. r.glimmer .. " Glimmer. Blade changes in hand.", use = "Equip" }
 end
-local function card(item, shards)
-  local short = item.price - shards
+local function card(item, shards, glimmer)
+  local short = math.max(0, item.price - shards) + math.max(0, (item.glimmer or 0) - (glimmer or 0))
+  local text = if (item.glimmer or 0) > 0 then tostring(item.price) .. " Shards + " .. tostring(item.glimmer) .. " Glimmer" else tostring(item.price) .. " Shards"
   if short > 0 then
-    return tostring(item.price) .. " Shards", tostring(math.ceil(short)) .. " more", false, short
+    return text, tostring(math.ceil(short)) .. " more", false, short
   end
-  return tostring(item.price) .. " Shards", "BUY", true, short
+  return text, "BUY", true, short
 end
 
 -- Fresh on join: 0 Shards, 0 Glimmer. Cannot buy, and the panel says why by Shards without a button.
-local priceText, pill, canPress = card(offer(pick), 0)
-assert(priceText == "250 Shards", priceText)
-assert(pill == "250 more" and canPress == false, "fresh must see 250 more and no BUY button")
+local priceText, pill, canPress = card(offer(pick), 0, 0)
+assert(priceText == "250 Shards + 20 Glimmer", priceText)
+assert(pill == "270 more" and canPress == false, "fresh must see 270 more and no BUY button")
 
 -- After the starter rock: 5 Shards from the break + 250 Shards and 20 Glimmer from guide step 1.
 local shards = Config.economy.shardsPerTier.tutorial + 250
 local glimmer = 20
 assert(shards == 255 and glimmer == 20, "starter grant total")
-priceText, pill, canPress = card(offer(pick), shards)
-assert(priceText == "250 Shards" and pill == "BUY" and canPress == true, "after starter reward BUY must light")
+priceText, pill, canPress = card(offer(pick), shards, glimmer)
+assert(priceText == "250 Shards + 20 Glimmer" and pill == "BUY" and canPress == true, "after starter reward BUY must light")
 assert(shards >= row.price and glimmer >= row.glimmer, "starter wallet covers Stone Pickaxe")
 assert(Config.outfitters.reach == 14, "pick_up buy uses the ladder branch, not counter proximity")
 
@@ -120,11 +123,11 @@ pick = pick + 1
 assert(shards == 5 and glimmer == 0 and pick == 2, "after buy: 5 Shards, 0 Glimmer, pick 2")
 local next = offer(pick)
 assert(next.name == "Copper Pickaxe", "next offer after Stone is Copper, got " .. next.name)
-priceText, pill, canPress = card(next, shards)
-assert(priceText == "650 Shards" and pill == "645 more" and canPress == false, "Copper shortfall is shown")
+priceText, pill, canPress = card(next, shards, glimmer)
+assert(priceText == "650 Shards + 45 Glimmer" and pill == "690 more" and canPress == false, "Copper shortfall is shown")
 
 -- Before any reward, the fresh card is short of Shards only; the glimmer line is the server refusal reason.
-print("SHOP PICKAXE OK pick=1 offer=Stone 250/20 before=250 more after=BUY next=Copper 650/45")
+print("SHOP PICKAXE OK pick=1 offer=Stone 250/20 before=270 more after=BUY next=Copper 650/45")
 """
 
 
@@ -196,9 +199,25 @@ class ShopPickaxeTest(unittest.TestCase):
             run = subprocess.run([binary, str(path)], cwd=folder, capture_output=True, text=True, timeout=30)
         self.assertEqual(0, run.returncode, run.stdout + run.stderr)
         self.assertIn(
-            "SHOP PICKAXE OK pick=1 offer=Stone 250/20 before=250 more after=BUY next=Copper 650/45",
+            "SHOP PICKAXE OK pick=1 offer=Stone 250/20 before=270 more after=BUY next=Copper 650/45",
             run.stdout,
         )
+
+
+    def test_fieldbag_source_and_mapping(self) -> None:
+        fieldbag = FIELD_BAG.read_text(encoding="utf-8")
+        self.assertIn('tostring(item.price).." Shards + "..tostring(glimmer).." Glimmer"', fieldbag)
+        self.assertIn("price.TextScaled=not owned and glimmer>0", fieldbag)
+        self.assertIn("price.TextTruncate=Enum.TextTruncate.None", fieldbag)
+        project = json.loads((ROOT / "projects" / "hidden-gems-beta" / "default.project.json").read_text(encoding="utf-8"))
+        mapped = project["tree"]["StarterPlayer"]["StarterPlayerScripts"].get("FieldBag", {})
+        self.assertEqual(mapped.get("$path"), "src/starter/FieldBag.luau")
+
+    def test_save_binds_leave_and_shutdown_on_load(self) -> None:
+        save = SAVE.read_text(encoding="utf-8")
+        self.assertIn("Save.bindShutdown()\n", save)
+        self.assertIn("function Save.bindLeave()", save)
+        self.assertIn("function Save.bindShutdown()", save)
 
 
 if __name__ == "__main__":

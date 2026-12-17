@@ -26,6 +26,9 @@
       "StarterPlayerScripts": {
         "BetaClient": {
           "$path": "src/client"
+        },
+        "FieldBag": {
+          "$path": "src/starter/FieldBag.luau"
         }
       }
     }

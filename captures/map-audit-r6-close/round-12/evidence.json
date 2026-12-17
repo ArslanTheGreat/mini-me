@@ -1,0 +1,262 @@
+{
+  "round": 12,
+  "place_id": 102583151469622,
+  "place_name": "Hidden Gems BETA",
+  "saved": {
+    "method": "save_place",
+    "ack": {
+      "location": "TeamCreate",
+      "status": "Saved",
+      "version": 781,
+      "message": "Saved to Roblox."
+    },
+    "previous_saved_version": 778,
+    "saves_this_round": 1,
+    "published_version": 681,
+    "published_changed": false,
+    "edit_placeversion_property": 755
+  },
+  "repo": {
+    "commit": "origin round 12 close commit (see git log on main)",
+    "files": [
+      "projects/hidden-gems-beta/src/server/Save.luau",
+      "projects/hidden-gems-beta/src/server/PhysicalMining.luau",
+      "projects/hidden-gems-beta/src/server/TravelDoors.luau",
+      "projects/hidden-gems-beta/default.project.json",
+      "projects/hidden-gems-beta/src/starter/FieldBag.luau",
+      "scripts/test/test_shop_pickaxe.py"
+    ],
+    "round11_fixes_in_repo": {
+      "FieldBag": {
+        "label_line": 190,
+        "label": " Shards + ",
+        "text_scaled_line": 195,
+        "text_truncate_line": 196,
+        "text_truncate": "Enum.TextTruncate.None"
+      },
+      "Save": {
+        "bind_leave_line": 410,
+        "player_removing_connect_line": 421,
+        "bind_shutdown_line": 432,
+        "module_load_call_line": 448
+      },
+      "default_project_json": "StarterPlayerScripts.FieldBag -> src/starter/FieldBag.luau; ServerScriptService.BetaServer -> src/server"
+    },
+    "static_test": {
+      "command": "python scripts/test/test_shop_pickaxe.py",
+      "tests": 8,
+      "skipped": 1,
+      "skip_reason": "luau binary missing",
+      "exit": 0
+    },
+    "local_worktree_cherry_pick": "8ce8798f"
+  },
+  "live_v781_source_checks": {
+    "PhysicalMining": {
+      "length": 49810,
+      "oreNodeNear": true,
+      "swing_log_marker": true,
+      "Ore_hit_marker": true
+    },
+    "TravelDoors": {
+      "length": 29350,
+      "candidate_enabled_scan": true
+    },
+    "Save": {
+      "length": 11739,
+      "player_removing_connect": true
+    },
+    "FieldBag": {
+      "length": 14183,
+      "label": true,
+      "text_scaled": true,
+      "text_truncate_none": true
+    },
+    "stray_test_objects": []
+  },
+  "gameplay": {
+    "starter_rock": {
+      "hits": 3,
+      "shards_before": 0,
+      "shards_after": 255,
+      "glimmer_before": 0,
+      "glimmer_after": 20,
+      "toast": "Found a Tier 1 core (I)"
+    },
+    "ore_node_client_swing": {
+      "log": "[Mining] Kura_YamixX swing at ore node HG_Ore_Shard_04, pick=1, spent=false"
+    },
+    "ore_harness": {
+      "method": "temporary server harness calling live OreRevamp.hit; destroyed after use",
+      "nodes_visited": 72,
+      "hits": 395,
+      "shards_before": 255,
+      "shards_after": 783,
+      "glimmer_before": 20,
+      "glimmer_after": 152,
+      "fragments": 16,
+      "fragments_by_type": {
+        "Ember": 3,
+        "Tide": 3,
+        "Verdant": 4,
+        "Radiant": 2,
+        "Gale": 2,
+        "Umbra": 1,
+        "Waterfall": 1
+      },
+      "copies": {
+        "copy:mica": 2,
+        "copy:wren": 1
+      },
+      "met": [
+        "mica",
+        "wren"
+      ],
+      "client_log": "[Cards] wren ready, chip in the corner, nothing opened over the player"
+    },
+    "deep_well": {
+      "portal_prompt": "Workspace.DeepWellPortal['Portal step'].Summon",
+      "opened": true,
+      "banner": true,
+      "pull_ok": true,
+      "girl": {
+        "id": "miner",
+        "name": "Mica Vale"
+      },
+      "rank": "C",
+      "duplicate": false,
+      "refund": 0,
+      "shards_before": 783,
+      "shards_after": 733,
+      "lumen_before": 0,
+      "lumen_after": 5,
+      "pulls_before": 0,
+      "pulls_after": 1,
+      "collection": {
+        "miner": 1
+      }
+    },
+    "shop": {
+      "ui": "FieldBag OUTFITTERS",
+      "stone_pickaxe": {
+        "card": "Card_pick_up",
+        "price_text": "250 Shards + 20 Glimmer",
+        "text_scaled": true,
+        "text_truncate": "Enum.TextTruncate.None",
+        "pill": "BUY"
+      },
+      "purchase": {
+        "remote": "ShopRemotes.Buy",
+        "item": "pick_up",
+        "ok": true,
+        "line": "bought Stone Pickaxe",
+        "pick_before": 1,
+        "pick_after": 2,
+        "shards_before": 733,
+        "shards_after": 483,
+        "glimmer_before": 152,
+        "glimmer_after": 132
+      },
+      "post_purchase": {
+        "next_card": "Copper Pickaxe",
+        "next_price": "650 Shards + 45 Glimmer",
+        "next_pill": "167 more",
+        "wallet": "483 Shards  \u2022  132 Glimmer"
+      },
+      "saved_v781_readback": {
+        "price_text": "250 Shards + 20 Glimmer",
+        "text_scaled": true,
+        "text_truncate": "Enum.TextTruncate.None",
+        "wallet": "0 Shards  \u2022  0 Glimmer",
+        "pill": "270 more"
+      }
+    },
+    "travel_doors": {
+      "Door_HollowLanterns": {
+        "Handle_legacy": {
+          "enabled": false,
+          "wired": true
+        },
+        "Rift": {
+          "enabled": true,
+          "wired": true
+        }
+      },
+      "Door_LostMeridian": {
+        "Handle_legacy": {
+          "enabled": false,
+          "wired": true
+        },
+        "Rift": {
+          "enabled": true,
+          "wired": true
+        }
+      },
+      "trigger_note": "Triggering Hollow Lanterns Rift in Studio Play moved Play to place 107283362385679; Play stopped at once; Hollow Lanterns was not edited or saved. Lost Meridian was not triggered."
+    },
+    "party_ultimate": {
+      "ultimate_boot_log": "[Ultimate] contract live: cut 12, fight 8, cap 100, cooldown 45 s, cinematic 3.5 s",
+      "ultimate_started_log": "[Ultimate] boot started the contract",
+      "party_default": "mica",
+      "set_party_ok": true,
+      "set_party_value": "mica,wren",
+      "restored_party": "mica",
+      "met_mica": true,
+      "ult_charge": 12,
+      "ult_max": 100,
+      "ult_label": "FINAL 12%",
+      "ult_fired": 0
+    }
+  },
+  "audit_saved_v781_fresh_play": {
+    "parts": 31794,
+    "transparent_cast_shadow": 15,
+    "transparent_cast_shadow_note": "all 15 are pooled Workspace.HG_HitPool.Chip parts at Transparency=1, CastShadow=true",
+    "lights": {
+      "total": 1009,
+      "on": 934,
+      "off": 75,
+      "point_shadows": 0,
+      "spot_shadows": 2,
+      "brightness_zero_enabled": 1
+    },
+    "highlights": {
+      "total": 83,
+      "on": 31
+    },
+    "beams": 107,
+    "guis": 413,
+    "nodes": 53,
+    "seam_prompts_ready": 52,
+    "ore_nodes": 72,
+    "prompts": {
+      "enabled": 107,
+      "disabled": 8,
+      "empty": 0,
+      "disabled_detail": "2 legacy travel Handle_legacy prompts + 6 offline ClaimPlots collect pads"
+    },
+    "server_errors_excluding_studio_datastore": [],
+    "client_errors": 0,
+    "server_warnings": [
+      "[Save] Studio preview only. Progress is temporary.",
+      "[DeepWell] load failed for Kura_YamixX; saving is off for this session"
+    ],
+    "client_warnings": [
+      "[HG] link start",
+      "Infinite yield possible on 'ReplicatedStorage:WaitForChild(\"DeepWellRemotes\")'",
+      "Infinite yield possible on 'ReplicatedStorage:WaitForChild(\"GirlCardRemotes\")'",
+      "Infinite yield possible on 'ReplicatedStorage:WaitForChild(\"GearRemotes\")'"
+    ]
+  },
+  "open_audit_items": [
+    "Root legacy ServerScriptService.TravelDoors Script stays enabled; old Handle doors build first, then BetaServer.TravelDoors adopts and builds Rifts about 17 s into boot.",
+    "Client boot logs three non-fatal Infinite yield WaitForChild warnings for DeepWellRemotes, GirlCardRemotes, GearRemotes; functions recover and work.",
+    "15 pooled HG_HitPool.Chip parts at Transparency=1 keep CastShadow=true at boot.",
+    "Shop Buy button and 72 client ore swings were not clicked/swung by mouse; purchase and pull were verified through server remotes; bulk ore checks used live OreRevamp.hit via temporary harness after one real client swing proved the PhysicalMining branch."
+  ],
+  "lock": {
+    "taken_utc": "2026-12-17 01:39 UTC",
+    "released_utc": "2026-12-17 02:43 UTC"
+  },
+  "proof_path": "captures/map-audit-r6-close/round-12/"
+}

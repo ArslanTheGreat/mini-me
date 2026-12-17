@@ -2,11 +2,18 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 01:39 UTC
-RELEASED BY:
+HOLDER: none
+SINCE:
+RELEASED BY: PARTNER (Buffy)
 EXPIRES:
-PUBLISHED: BETA saved v778, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v778.
+PUBLISHED: BETA saved v781, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v781.
+
+## Release from PARTNER (Buffy), 2026-12-17 02:43 UTC
+Round 12 on BETA place 102583151469622 saved once through `save_place` as version **781** (ACK: location TeamCreate, status Saved, version 781, message "Saved to Roblox."; previous saved was v778; Team Create may add intermediate versions). Published stays version **681**; nothing published. Lock released.
+Saved edits: live `ServerScriptService.BetaServer.TravelDoors` `Doors.start()` now picks an enabled `TravelPrompt` descendant before the fallback, so both Rift prompts get `TravelWired=true` and both `Handle_legacy` prompts are disabled; live `ServerScriptService.BetaServer.PhysicalMining` has `oreFolder`, `oreModule`, `oreNodeNear` and the `OreRevamp.hit` ore-node branch restored (`len 49810`, markers true). No lights or geometry changed. Repo round 12 source sync on origin/main updates both files and keeps the round 11 fixes: `src/starter/FieldBag.luau` has `" Shards + "`, `TextScaled`, `TextTruncate=None`; `default.project.json` maps `StarterPlayerScripts.FieldBag`; `Save.luau` has `Save.bindLeave()` on `Players.PlayerRemoving`, `Save.bindShutdown()` and module-load call. Static test `test_shop_pickaxe.py`: 8 tests, 1 skipped (no luau binary), exit 0.
+Gameplay pass in Play: starter rock 3 hits paid 255 Shards + 20 Glimmer; real client swing logged `[Mining] Kura_YamixX swing at ore node HG_Ore_Shard_04, pick=1, spent=false`; live `OreRevamp.hit` harness across 72 nodes (395 hits) paid 255 → 783 Shards, 20 → 152 Glimmer, 16 fragments, copies `copy:mica` 2 and `copy:wren` 1; Deep Well opened (`Banner:true`) and Pull returned `miner` Mica Vale rank C, duplicate false, refund 0, Shards 783 → 733, Lumen 0 → 5, pulls 1; Shop Stone Pickaxe row read `250 Shards + 20 Glimmer` (TextScaled true, trunc None), Buy returned ok, pick 1 → 2, Shards 733 → 483, Glimmer 152 → 132; party `mica,wren` set/restored and ultimate boot clean (`FINAL 12%`). Hollow Lanterns Rift trigger in Studio Play moved Play to place 107283362385679; Play stopped at once, Hollow Lanterns not edited or saved. Travel Rift prompts wired; party/ultimate boot clean.
+Final Play on saved v781: parts 31,794 BaseParts; lights 1,009 total / 934 on / 75 off; PointLight shadows 0; SpotLight shadows 2; Highlights 83 total / 31 on; beams 107; GUIs 413; nodes 53 children, 52/52 seam prompts ready; ore nodes 72; prompts 107 enabled / 8 disabled / 0 empty (2 legacy travel + 6 offline ClaimPlots pads); server errors none except expected `StudioAccessToApisNotAllowed`; client errors 0; client boot has three non-fatal WaitForChild infinite yield warnings (`DeepWellRemotes`, `GirlCardRemotes`, `GearRemotes`); 15 pooled `HG_HitPool.Chip` parts at Transparency=1 keep CastShadow=true; root legacy `ServerScriptService.TravelDoors` Script still enabled and builds Handle doors before BetaServer replaces them with Rifts about 17 s into boot.
+Proof at `captures/map-audit-r6-close/round-12/`. Round 12 DONE; round 13 not started.
 
 ## Lock from PARTNER (Buffy), 2026-12-17 01:39 UTC
 Lock taken for map audit round 12 on BETA place 102583151469622: end-to-end gameplay pass in Play (mining seam pays Shards and fragments, Gemkin drops and copies, Deep Well open and pull, shop purchase and Stone Pickaxe price row "250 Shards + 20 Glimmer", travel doors, party and ultimate flows boot clean); ensure the two round 11 code fixes are in repo source so a restore keeps them; continue audit for critical, gameplay, navigation, visual and performance faults; save once through the gate, release the lock, push proof to origin and post round 12 on BOARD-BOOFY. Not publishing.

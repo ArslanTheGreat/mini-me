@@ -1,0 +1,81 @@
+Round 12 repo and source checks (2026-12-17 02:42 UTC)
+
+== Source diff (local worktree; source files are synced to origin main in the round 12 close commit) ==
+ projects/hidden-gems-beta/default.project.json     |   3 +
+ .../src/server/PhysicalMining.luau                 |  83 +++++
+ projects/hidden-gems-beta/src/server/Save.luau     |   3 +
+ .../hidden-gems-beta/src/server/TravelDoors.luau   |  11 +-
+ .../hidden-gems-beta/src/starter/FieldBag.luau     | 380 +++++++++++++++++++++
+ scripts/test/test_shop_pickaxe.py                  |  45 ++-
+ 6 files changed, 511 insertions(+), 14 deletions(-)
+
+== FieldBag price row ==
+52:	v.TextTruncate=Enum.TextTruncate.AtEnd
+141:	left.TextScaled=true
+190:	local cost=if owned then "Owned" elseif glimmer>0 then tostring(item.price).." Shards + "..tostring(glimmer).." Glimmer" else tostring(item.price).." Shards"
+195:	price.TextScaled=not owned and glimmer>0
+196:	price.TextTruncate=Enum.TextTruncate.None
+
+== Save leave/shutdown binding ==
+405:-- Pass 5 round 4: the same boot path binds PlayerRemoving once, so a normal leave runs Save.leave
+410:function Save.bindLeave()
+417:	if not ok or not Players or not Players.PlayerRemoving then
+421:		Players.PlayerRemoving:Connect(function(player)
+432:function Save.bindShutdown()
+433:	Save.bindLeave()
+447:-- Bind PlayerRemoving and shutdown on module load so a restore keeps the round 11 leave fix.
+448:Save.bindShutdown()
+
+== TravelDoors prompt wiring ==
+177:		found.Name = name .. "_legacy" -- set aside, never deleted
+204:		model.Name = model.Name .. "_legacy" -- set aside, never deleted
+250:			old.Name = name .. "_legacy"
+289:		oldSwirl.Name = "RiftSwirl_legacy"
+302:		turn.Name = "RiftTurn_legacy"
+330:		if rim then rim.Name = "RiftRim_legacy" end
+342:		if rimLight then rimLight.Name = "RimLight_legacy" end
+361:		if floorLight then floorLight.Name = "FloorLight_legacy" end
+374:		if hum then hum.Name = "Hum_legacy" end
+406:		if face then face.Name = "SignFace_legacy" end
+416:		if label then label.Name = "Name_legacy" end
+439:		if lamp then lamp.Name = "PointLight_legacy" end
+450:	local prompt = rift:FindFirstChild("TravelPrompt")
+452:		if prompt then prompt.Name = "TravelPrompt_legacy" end
+454:		prompt.Name = "TravelPrompt"
+767:			if candidate:IsA("ProximityPrompt") and candidate.Name == "TravelPrompt" and candidate.Enabled then
+773:			prompt = model:FindFirstChild("TravelPrompt", true)
+775:		if prompt and not prompt:GetAttribute("TravelWired") then
+776:			prompt:SetAttribute("TravelWired", true)
+
+== PhysicalMining ore node branch ==
+933:local oreFolderCache = nil
+934:local function oreFolder()
+935:	if oreFolderCache and oreFolderCache.Parent then
+936:		return oreFolderCache
+938:	oreFolderCache = workspace:FindFirstChild("HG_Ores")
+939:	return oreFolderCache
+941:local oreModuleCache = nil
+942:local function oreModule()
+943:	if oreModuleCache ~= nil then
+944:		return oreModuleCache or nil
+951:	oreModuleCache = if ok and type(module) == "table" then module else false
+952:	return oreModuleCache or nil
+954:local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
+955:	local folder = oreFolder()
+1000:	local oreNode, oreFace = oreNodeNear(player, aim)
+1002:		local Ore = oreModule()
+1004:		if Ore and type(Ore.hit) == "function" then
+1005:			local okHit, answer = pcall(Ore.hit, player, oreNode)
+1032:		print(string.format("[Mining] %s swing at ore node %s, pick=%d, spent=%s", player.Name, oreNode.Name, pick, tostring(oreNode:GetAttribute("Spent"))))
+
+== default.project.json mapping ==
+30:        "FieldBag": {
+31:          "$path": "src/starter/FieldBag.luau"
+
+== Static test ==
+..s.....
+----------------------------------------------------------------------
+Ran 8 tests in 0.222s
+
+OK (skipped=1)
+test exit=0

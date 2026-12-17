@@ -937,6 +937,54 @@ local function refuse(player: Player, why: string): boolean
 	print(string.format("[Mining] %s refused: %s", player.Name, why))
 	return false
 end
+-- PASS 304: ore nodes in Workspace.HG_Ores take the same click and go to OreRevamp.hit.
+local oreFolderCache = nil
+local function oreFolder()
+	if oreFolderCache and oreFolderCache.Parent then
+		return oreFolderCache
+	end
+	oreFolderCache = workspace:FindFirstChild("HG_Ores")
+	return oreFolderCache
+end
+local oreModuleCache = nil
+local function oreModule()
+	if oreModuleCache ~= nil then
+		return oreModuleCache or nil
+	end
+	local leaf = game:GetService("ServerScriptService"):FindFirstChild("OreRevamp")
+	local ok, module = false, nil
+	if leaf and leaf:IsA("ModuleScript") then
+		ok, module = pcall(require, leaf)
+	end
+	oreModuleCache = if ok and type(module) == "table" then module else false
+	return oreModuleCache or nil
+end
+local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
+	local folder = oreFolder()
+	local ch = player.Character
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	if not folder or not root then
+		return nil, nil
+	end
+	local eye = (root :: BasePart).Position
+	local best, bestScore, bestFace = nil, -1, nil
+	for _, m in ipairs(folder:GetChildren()) do
+		if m:IsA("Model") and not m:GetAttribute("Spent") then
+			local t = m:FindFirstChild("Trigger")
+			if t and t:IsA("BasePart") then
+				local delta = t.Position - eye
+				local d = delta.Magnitude
+				if d <= REACH then
+					local facing = if d > 0.1 then delta.Unit:Dot(dir) else 1
+					if facing > 0.1 and facing > bestScore then
+						best, bestScore, bestFace = m, facing, t.Position
+					end
+				end
+			end
+		end
+	end
+	return best, bestFace
+end
 
 function PhysicalMining.strike(player: Player, dir: Vector3?)
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
@@ -963,6 +1011,41 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		aim = if root then (root :: BasePart).CFrame.LookVector else Vector3.new(0, 0, -1)
 	end
 	aim = aim.Unit
+	local oreNode, oreFace = oreNodeNear(player, aim)
+	if oreNode then
+		local Ore = oreModule()
+		local landed = false
+		if Ore and type(Ore.hit) == "function" then
+			local okHit, answer = pcall(Ore.hit, player, oreNode)
+			landed = okHit and answer == true
+		end
+		if not landed then
+			return refuse(player, string.format("the ore node %s took no hit (pick too low, too far, or spent)", oreNode.Name))
+		end
+		lastSwing[player] = now
+		player:SetAttribute("HG_LastRefusal", nil)
+		player:SetAttribute("Mine_SwingAt", now)
+		player:SetAttribute("Mine_HitWall", workspace:GetServerTimeNow())
+		local face = oreFace or oreNode:GetPivot().Position
+		local tint = oreNode:GetAttribute("BreakTint")
+		dust(face, if typeof(tint) == "Color3" then tint else RANK.C)
+		local air = mineAir()
+		if air then
+			air.hit(face, "village", tint)
+		else
+			sound(oreNode, face, "village")
+		end
+		local nd = player.Character
+		local ndRoot = nd and nd:FindFirstChild("HumanoidRootPart")
+		if ndRoot then
+			pcall(function()
+				(ndRoot :: BasePart).AssemblyLinearVelocity = (ndRoot :: BasePart).AssemblyLinearVelocity - aim * 4
+			end)
+		end
+		hitsByTier.ore = (hitsByTier.ore or 0) + 1
+		print(string.format("[Mining] %s swing at ore node %s, pick=%d, spent=%s", player.Name, oreNode.Name, pick, tostring(oreNode:GetAttribute("Spent"))))
+		return true
+	end
 	local seam, _score, why, seamFace = nearestSeam(player, aim)
 	if not seam then
 		return refuse(player, string.format("%s (aim %.2f,%.2f,%.2f)", why, aim.X, aim.Y, aim.Z))

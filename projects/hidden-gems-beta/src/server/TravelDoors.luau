@@ -762,7 +762,16 @@ function Doors.start()
 	local adopted = 0
 	for index, door in ipairs(layout.doors) do
 		local model, fresh = buildDoor(holder, door, index, layout.yaw)
-		local prompt = model:FindFirstChild("TravelPrompt", true)
+		local prompt = nil
+		for _, candidate in ipairs(model:GetDescendants()) do
+			if candidate:IsA("ProximityPrompt") and candidate.Name == "TravelPrompt" and candidate.Enabled then
+				prompt = candidate
+				break
+			end
+		end
+		if not prompt then
+			prompt = model:FindFirstChild("TravelPrompt", true)
+		end
 		if prompt and not prompt:GetAttribute("TravelWired") then
 			prompt:SetAttribute("TravelWired", true)
 			prompt.Triggered:Connect(function(player)

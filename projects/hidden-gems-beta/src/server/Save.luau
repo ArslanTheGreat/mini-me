@@ -444,4 +444,7 @@ function Save.bindShutdown()
 	return true
 end
 
+-- Bind PlayerRemoving and shutdown on module load so a restore keeps the round 11 leave fix.
+Save.bindShutdown()
+
 return Save
