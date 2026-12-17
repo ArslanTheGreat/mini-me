@@ -1,0 +1,36 @@
+{
+  "pass": 4,
+  "round": 6,
+  "title": "Run Pickaxe.fit only for the pickaxe in ToolOwn.sync",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "ToolOwn.sync spawned Pickaxe.fit for every fresh tool, including sack and lantern that have no pickaxe Handle; the fit is now gated to the pickaxe id.",
+  "test_file": "scripts/test/test_pickaxe_pass4_round06.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass4_round06 scripts.test.test_pickaxe_tier_templates scripts.test.test_pickaxe_assets scripts.test.test_map_pass4_round3",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass4/round-06/checks.log",
+    "captures/pickaxe-audit-pass4/round-06/evidence.json",
+    "captures/pickaxe-audit-pass4/round-06/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/server/ToolOwn.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass4_round06.py"
+  ],
+  "test_count_mirror": 2317
+}

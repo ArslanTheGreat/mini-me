@@ -311,10 +311,13 @@ function ToolOwn.sync(player): string
 			if fresh then
 				fresh.Parent = player:FindFirstChildOfClass("Backpack") or player
 				-- measure the mesh once it is in the world, then scale it to TARGET_STUDS
-				task.spawn(function()
-					task.wait(0.2)
-					pcall(Pickaxe.fit, fresh)
-				end)
+				-- Pass 4 round 6: only the pickaxe has a Handle to measure; other tools skip the fit.
+				if id == "pickaxe" then
+					task.spawn(function()
+						task.wait(0.2)
+						pcall(Pickaxe.fit, fresh)
+					end)
+				end
 				retiredTotal += retireExtra(player, id, fresh)
 				table.insert(lines, string.format("%s(%s)", id, tier))
 				tool = fresh
