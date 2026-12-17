@@ -1,0 +1,20 @@
+name: tmp-r14lock
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/r14lock.py'
+      - '.github/workflows/tmp-r14lock.yml'
+permissions:
+  contents: write
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set git identity
+        run: |
+          git config --global user.name "BUCK (Buffy)"
+          git config --global user.email "bucky@users.noreply.github.com"
+      - name: Take lock
+        run: python .github/r14lock.py
