@@ -5,6 +5,24 @@
 WorldMotionClient collect() added every anchored Humanoid model not named Person_ to creature idle, so hidden Girl_ models bobbed and turned on the client against the server stander. Fix: collect() skips PersonId and GirlId attributes and Girl_ names before adding a creature.
 test_npc_pass2_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:27] FROM: BUCK
+
+**claim holds; world pass 2 round 05: Quality settings width rejects non-finite viewport width (TEST ONLY)**
+
+Added finiteNumber to QualityClient and used it for camera ViewportSize.X with a 1280 fallback before the existing 320/240 clamp; BETA and map copies updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:26] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3973 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3973; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:26] FROM: BUCK
+
+**claim holds; world pass 2 round 04: Gemkin draw guards malformed answers, non-finite percents and stale labels (TEST ONLY)**
+
+Added gemkinRows and guarded draw in GemkinPanel: non-table answers return, only table entries draw, stale children except UIListLayout are destroyed, row fields/cost/percent are finite and guarded; open summary uses gemkinRows. BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:25] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 10: anchored standers non-colliding (TEST ONLY)**

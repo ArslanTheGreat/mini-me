@@ -60,7 +60,20 @@ local function label(parent, name, text, size, colour, font)
 end
 
 local function percent(x)
-	return math.floor(x * 100 + 0.5)
+	return math.floor(finiteNumber(x, 0) * 100 + 0.5)
+end
+
+local function gemkinRows(answer)
+	local rows = {}
+	if type(answer) ~= "table" or type(answer.gemkin) ~= "table" then
+		return rows
+	end
+	for _, entry in ipairs(answer.gemkin) do
+		if type(entry) == "table" then
+			table.insert(rows, entry)
+		end
+	end
+	return rows
 end
 
 -- ---------------------------------------------------------------- the button
@@ -167,12 +180,13 @@ local function ask(id)
 end
 
 local function draw(answer)
+	if type(answer) ~= "table" then return end
 	for _, child in ipairs(list:GetChildren()) do
-		if child:IsA("Frame") or child:IsA("TextButton") then
+		if child ~= stack then
 			child:Destroy()
 		end
 	end
-	local rows = answer.gemkin or {}
+	local rows = gemkinRows(answer)
 	local focusIndex = nil
 	if #rows == 0 then
 		local empty = label(list, "Empty", "No Gemkin yet. Break a seam to find a copy.", 12, soft)
@@ -181,11 +195,17 @@ local function draw(answer)
 		return
 	end
 	for index, entry in ipairs(rows) do
-		if focus and entry.id == focus then
+		local entryId = type(entry.id) == "string" and entry.id or ""
+		if focus and entryId == focus then
 			focusIndex = index
 		end
+		local copies = math.floor(finiteNumber(entry.copies or 0, 0))
+		local level = math.floor(finiteNumber(entry.level or 0, 0))
+		local maxLevel = math.floor(finiteNumber(entry.maxLevel or 0, 0))
+		local cost = entry.cost ~= nil and math.floor(finiteNumber(entry.cost, 0)) or nil
+		local canUpgrade = entry.canUpgrade == true and cost ~= nil
 		local row = Instance.new("Frame")
-		row.Name = entry.id
+		row.Name = tostring(entry.id or "")
 		row.LayoutOrder = index
 		row.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
 		row.BorderSizePixel = 0
@@ -193,12 +213,12 @@ local function draw(answer)
 		row.Parent = list
 		corner(row, 10)
 
-		local name = label(row, "Name", tostring(entry.name), 16, ink, Enum.Font.BuilderSansBold)
+		local name = label(row, "Name", tostring(entry.name or ""), 16, ink, Enum.Font.BuilderSansBold)
 		name.Position = UDim2.fromOffset(10, 4)
 		name.Size = UDim2.new(1, -20, 0, 20)
 
 		local held = label(row, "Held", string.format("%d copies  ·  step %d of %d",
-			entry.copies or 0, entry.level or 0, entry.maxLevel or 0), 12, soft)
+			copies, level, maxLevel), 12, soft)
 		held.Position = UDim2.fromOffset(10, 24)
 		held.Size = UDim2.new(1, -20, 0, 16)
 
@@ -206,46 +226,46 @@ local function draw(answer)
 		gain.TextWrapped = true
 		gain.Position = UDim2.fromOffset(10, 40)
 		gain.Size = UDim2.new(1, -20, 0, 32)
-		if entry.cost then
+		if cost then
 			gain.Text = string.format("Next step: %d copies, for +%d%% mining share and a %d%% shorter seam wait",
-				entry.cost, percent(entry.shareStep or 0), percent(entry.refillStep or 0))
+				cost, percent(finiteNumber(entry.shareStep or 0, 0)), percent(finiteNumber(entry.refillStep or 0, 0)))
 		else
 			gain.Text = string.format("Top step: +%d%% mining share, seam wait %d%% shorter",
-				percent(entry.share or 0), percent(entry.refill or 0))
+				percent(finiteNumber(entry.share or 0, 0)), percent(finiteNumber(entry.refill or 0, 0)))
 		end
 
 		local action = Instance.new("TextButton")
 		action.Name = "Upgrade"
-		action.BackgroundColor3 = if entry.canUpgrade then gold else Color3.fromRGB(44, 48, 56)
+		action.BackgroundColor3 = if canUpgrade then gold else Color3.fromRGB(44, 48, 56)
 		action.AutoButtonColor = false
 		action.TextSize = 13
 		action.TextScaled = false
 		action.Font = Enum.Font.BuilderSansBold
-		action.TextColor3 = if entry.canUpgrade then Color3.fromRGB(24, 20, 16) else soft
-		action.Text = if entry.cost == nil then "TOP STEP"
-			elseif entry.canUpgrade then "UPGRADE"
-			else string.format("NEED %d MORE", entry.cost - (entry.copies or 0))
+		action.TextColor3 = if canUpgrade then Color3.fromRGB(24, 20, 16) else soft
+		action.Text = if cost == nil then "TOP STEP"
+			elseif canUpgrade then "UPGRADE"
+			else string.format("NEED %d MORE", cost - copies)
 		action.Position = UDim2.fromOffset(10, 76)
 		action.Size = UDim2.new(1, -20, 0, TOUCH)
 		action.Parent = row
 		corner(action, 10)
 
-		if entry.canUpgrade then
+		if canUpgrade then
 			action.Activated:Connect(function()
 				if busy then return end
 				busy = true
 				action.Text = "ASKING…"
-				local answer2, why = ask(entry.id)
+				local answer2, why = ask(entryId)
 				busy = false
 				if not answer2 then
 					note.Text = why
 					action.Text = "UPGRADE"
 					return
 				end
-				focus = entry.id
+				focus = entryId
 				draw(answer2)
-				note.Text = answer2.line or ""
-				print(string.format("[Gemkin] %s -> %s", entry.id, tostring(answer2.line)))
+				note.Text = type(answer2.line) == "string" and answer2.line or ""
+				print(string.format("[Gemkin] %s -> %s", entryId, tostring(answer2.line)))
 			end)
 		end
 	end
@@ -280,7 +300,7 @@ local function openPanel(id)
 		return
 	end
 	draw(answer)
-	note.Text = answer.line or string.format("%d Gemkin in your bag", #(answer.gemkin or {}))
+	note.Text = answer.line or string.format("%d Gemkin in your bag", #gemkinRows(answer))
 end
 
 close.Activated:Connect(closePanel)

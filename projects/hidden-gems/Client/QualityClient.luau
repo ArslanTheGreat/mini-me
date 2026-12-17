@@ -16,6 +16,13 @@ local savedShadows = {}
 local lowConns = {}
 local nextLightIndex = 0
 
+local function finiteNumber(value, fallback: number): number
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+		return fallback
+	end
+	return value
+end
+
 local function lowPart(d)
 	if not d:IsA("BasePart") or not d.CastShadow then
 		return
@@ -135,7 +142,7 @@ local ROW = nil
 
 local function panelWidth(): number
 	local camera = workspace.CurrentCamera
-	local screen = camera and camera.ViewportSize.X or 1280
+	local screen = finiteNumber(camera and camera.ViewportSize.X, 1280)
 	return math.min(320, math.max(240, screen - 24))
 end
 
