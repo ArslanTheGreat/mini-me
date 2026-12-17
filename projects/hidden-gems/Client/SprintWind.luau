@@ -98,7 +98,7 @@ end
 -- Gale - Long Wind reuses these emitters at full strength for 6.0 s, with no second particle system.
 local function setGaleRate(on: boolean)
 	for _, emitter in ipairs(emitters) do
-		local count = tonumber(emitter:GetAttribute("Count")) or 0
+		local count = tonumber(emitter:GetAttribute("Count")) or 0; if count ~= count or math.abs(count) == math.huge or count < 0 then count = 0 end
 		if on then
 			local life = emitter.Lifetime
 			local span = math.max(0.1, (life.Min + life.Max) * 0.5)
@@ -274,7 +274,7 @@ local function startBurst()
 	host:SetAttribute("Active", true)
 	lastBurst = 0
 	for _, emitter in ipairs(emitters) do
-		local count = tonumber(emitter:GetAttribute("Count")) or 0
+		local count = tonumber(emitter:GetAttribute("Count")) or 0; if count ~= count or math.abs(count) == math.huge or count < 0 then count = 0 end
 		emitter.Enabled = true
 		emitter:Emit(count)
 		emitted += count
@@ -330,10 +330,11 @@ local function evaluate()
 		return
 	end
 	local now = os.clock()
-	local galeUntil = math.max(tonumber(player:GetAttribute("HG_GaleUntil")) or 0,
-		tonumber(player:GetAttribute("HG_GaleVisualUntil")) or 0)
+	local rawGale = tonumber(player:GetAttribute("HG_GaleUntil")); if rawGale == nil or rawGale ~= rawGale or math.abs(rawGale) == math.huge then rawGale = 0 end
+	local rawVisual = tonumber(player:GetAttribute("HG_GaleVisualUntil")); if rawVisual == nil or rawVisual ~= rawVisual or math.abs(rawVisual) == math.huge then rawVisual = 0 end
+	local galeUntil = math.max(rawGale, rawVisual)
 	local galeNow = galeUntil > now
-	local burst = tonumber(player:GetAttribute("HG_SprintBurst")) or 0
+	local burst = tonumber(player:GetAttribute("HG_SprintBurst")) or 0; if burst ~= burst or math.abs(burst) == math.huge then burst = 0 end
 	if galeNow then
 		if not active then
 			startBurst()

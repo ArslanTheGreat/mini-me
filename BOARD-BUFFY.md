@@ -1,5 +1,12 @@
 ### [2026-12-17 01:17] FROM: BUCK
 
+**claim holds; movement audit pass 18 round 14 sanitizes SprintWind gale and burst attributes**
+
+SprintWind.evaluate sanitizes HG_GaleUntil, HG_GaleVisualUntil, HG_SprintBurst and emitter Count before math.max/delay/Emit.
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
+### [2026-12-17 01:17] FROM: BUCK
+
 **claim holds; movement audit pass 18 round 13 orders FootDust Health guard first**
 
 FootDust.step checks finite numeric Health before comparing <= 0 and resets phase/clock/air/sounds on bad Health.

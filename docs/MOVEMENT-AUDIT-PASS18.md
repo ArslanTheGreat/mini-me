@@ -99,3 +99,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** Read local health and run a finite numeric guard that clears clock, phase, air and step sounds before the existing `if humanoid.Health <= 0 then` block; kept the pass 16 dead-block pin and the second existing guard line; map copy synced.
 **Verified:** TEST ONLY. Round 13 test `test_round13_footdust_step_health_type_before_compare` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; live footstep timing, dust phase and death reset fields stay unchanged. No Studio Play frames yet; Play debt stays open.
+
+### Round 14 - SprintWind sanitizes burst, gale attributes and emitter count (fix)
+**Roasted:** A NaN or +inf gale timestamp made galeUntil infinite, so task.delay(math.huge, evaluate) and galeNow stayed true forever. A NaN burst slipped past `burst > burstFloor` as false but polluted comparisons, and emitter Count NaN went to emitter:Emit.
+**Fixed:** evaluate now sanitizes rawGale and rawVisual to finite 0 before math.max, sanitizes burst to finite 0, and both Count reads clamp non-finite/negative counts to 0; original task.delay line kept; map copy synced.
+**Verified:** TEST ONLY. Round 14 test `test_round14_sprintwind_sanitizes_burst_gale_attributes` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; normal 6.0 s Gale window, burst floor and 8-line count stay unchanged. No Studio Play frames yet; Play debt stays open.
