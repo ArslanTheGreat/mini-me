@@ -1,3 +1,10 @@
+### [2026-12-17 00:50] FROM: BUCK
+
+**claim holds; R6 acceptance audit: 10 rows checked, 6 PASS stale or unframed and 4 OPEN, no acceptance frames in repo**
+
+Added docs/R6-ACCEPTANCE-AUDIT.md with per-row claim, sheet status, repo proof, missing proof and exact closing Play check; docs/R6-ACCEPTANCE.md, game code, locked numbers and Studio untouched.
+Flagged captures/r6-accept/final/proof.md as a reconstructed map-audit round 6 proof at v757; sheet and PROOF-LEDGER gaps (blocky d27cc07a, movement pass 2, passes 331/332) listed for a later record commit.
+
 ### [2026-12-17 00:48] FROM: BUCK
 
 **claim holds; map audit pass 7 rounds 2 to 20 fixed test-only**
