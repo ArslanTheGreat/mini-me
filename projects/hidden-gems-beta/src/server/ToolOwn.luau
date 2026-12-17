@@ -492,9 +492,12 @@ function ToolOwn.start()
 		hook(player)
 	end
 	Players.PlayerAdded:Connect(hook)
-	Players.PlayerRemoving:Connect(function(leaving)
-		equipBusy[leaving] = nil
-	end)
+	-- Pass 6 round 18 follow-up: a minimal test place may not expose PlayerRemoving.
+	if Players.PlayerRemoving then
+		Players.PlayerRemoving:Connect(function(leaving)
+			equipBusy[leaving] = nil
+		end)
+	end
 
 	print("[ToolOwn] ready: " .. table.concat(Tools.IDS, ", ") .. ", equip remote up")
 	return "ToolOwn ready"

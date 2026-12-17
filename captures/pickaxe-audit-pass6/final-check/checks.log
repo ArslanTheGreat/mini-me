@@ -1,0 +1,39 @@
+PICKAXE PASS 6 FINAL CHECK
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+
+$ python3 -m unittest discover -s scripts/test -p test_pickaxe_pass6_round*.py
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+OK
+EXIT=0
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 354 rows
+EXIT=0
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+EXIT=0
+
+$ python3 scripts/day_page.py --check
+DAY PAGE OK - every place row matches its newest SAVE ACK
+EXIT=0
+
+$ python3 tools/truth_check.py
+truth: 13 names on the place side, 146 scripts in the repo
+drift: 0 name(s) the place has that the repo does not
+place-only, recorded: 7
+missing: 0 script(s) the repo has that the place list does not
+TRUTH OK
+EXIT=0
+
+$ git diff --check
+EXIT=0
+$ python3 -m unittest discover -s scripts/test
+Ran 2519 tests in 225.758s
+FAILED (failures=20, skipped=5)
+EXIT=1
+NOTE: none of the 20 failures is a pass 6 test; they are outside pass 6 (map pass 4-9, named-red test_every_push_posts, board-silent test_standing_rules, and the pre-existing test_pickaxe_pass335 board heading count from the handoff heading on BOARD-BUFFY line 3). Round 18 follow-up guarded ToolOwn PlayerRemoving for minimal test places; test_map_pass4_round3 and pass 6 round 18 pass.
