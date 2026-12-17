@@ -1512,8 +1512,12 @@ function PhysicalMining.report(seam: Model?): string
 	if seam then
 		local hits = seam:GetAttribute("MineStr") or 0
 		local needed = seam:GetAttribute("Hits") or 4
-		local stage = seam:GetAttribute("Stage") or 0
-		return string.format("%s hits=%s/%s stage=%s", seam.Name, tostring(hits), tostring(needed), STAGES[(tonumber(stage) or 0) + 1] or "?")
+		local stage = tonumber(seam:GetAttribute("Stage")) or 0
+		-- Pass 22 round 11: a NaN or infinite Stage must not become a NaN table index.
+		if stage ~= stage or math.abs(stage) == math.huge then
+			stage = 0
+		end
+		return string.format("%s hits=%s/%s stage=%s", seam.Name, tostring(hits), tostring(needed), STAGES[stage + 1] or "?")
 	end
 	return "hits by tier: " .. PhysicalMining.hitsByTier()
 end
