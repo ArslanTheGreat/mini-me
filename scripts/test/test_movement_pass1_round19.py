@@ -21,8 +21,8 @@ class MovementPass1Round19Test(unittest.TestCase):
         allowed = code[code.index("local function sprintAllowed"):code.index("local function burstSpeed")]
         self.assertIn("local look = camera.CFrame.LookVector", allowed)
         self.assertIn("local flat = Vector3.new(look.X, 0, look.Z)", allowed)
-        self.assertIn("if flat.Magnitude < 0.001 then", allowed)
-        self.assertIn("return hum.MoveDirection:Dot(flat.Unit) > BACKWARD_DOT", allowed)
+        self.assertIn("if flat.Magnitude ~= flat.Magnitude or flat.Magnitude < 0.001 then", allowed)
+        self.assertIn("local move = hum.MoveDirection; if move.X ~= move.X or move.Z ~= move.Z or math.abs(move.X) == math.huge or math.abs(move.Z) == math.huge then return true end; return move:Dot(flat.Unit) > BACKWARD_DOT", allowed)
         self.assertNotIn("Dot(camera.CFrame.LookVector)", allowed)
         # A steep camera pitch shrinks the old dot: a backward move must still fail the check.
         look = (0.0, 0.985, -0.174)

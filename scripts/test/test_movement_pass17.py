@@ -501,6 +501,37 @@ class MovementPass17Test(unittest.TestCase):
         touch = 0.0 + safe_dt(float("nan"))
         self.assertFalse(touch >= 0.4)
 
+    # ------------------------------------------------------------------ round 19
+    def test_round19_docs_feed_queue_count_mirror_and_full_suite(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        match = re.search(r"# (\d+) tests, stdlib only", readme)
+        self.assertIsNotNone(match)
+        count = int(match.group(1))
+        self.assertGreaterEqual(count, 3114)
+        report = self.report()
+        for needle in ("full suite", "maintain.py", str(count), "309", "outside", "MovePose map copy",
+                       "test_hl_lm_parity", "test_every_push_posts", "Shop.luau", "test_standing_rules"):
+            self.assertIn(needle, report)
+        self.assertIn("pass 17", (ROOT / "docs" / "MOVE-POSE.md").read_text(encoding="utf-8").lower())
+        feed = json.loads((ROOT / "projects" / "hidden-gems" / "progress.json").read_text(encoding="utf-8"))
+        titles = [row.get("title", "") for row in feed.get("features", [])]
+        self.assertTrue(any("Movement audit pass 17" in title for title in titles))
+        feature = next(row for row in feed["features"] if "Movement audit pass 17" in row.get("title", ""))
+        for needle in ("TEST ONLY", "no Studio Play", "NaN", "735", "8231eeb9", "MoveClip", "MovePose", "parity"):
+            self.assertIn(needle, feature["detail"])
+        note = next((row for row in feed.get("not_proven", []) if "Movement audit pass 17" in row), None)
+        self.assertIsNotNone(note)
+        for needle in ("TEST ONLY", "no Studio Play", "NaN", "735", "8231eeb9", "Play frames", "parity"):
+            self.assertIn(needle, note)
+        self.assertIn("Movement audit pass 17", (ROOT / "plans" / "QUEUE-REPO.md").read_text(encoding="utf-8"))
+        board = (ROOT / "BOARD-BUFFY.md").read_text(encoding="utf-8")
+        self.assertIn("FROM: BUCK", board)
+        self.assertIn("claim holds; movement audit pass 17", board.lower())
+        for needle in ("BOARD-BUFFY.md", "post_heading.py", "claim holds;"):
+            self.assertIn(needle, report)
+        pass14 = (ROOT / "scripts" / "test" / "test_movement_pass14.py").read_text(encoding="utf-8")
+        self.assertNotIn("self.assertIn(str(count), report)", pass14)
+
 
 if __name__ == "__main__":
     unittest.main()

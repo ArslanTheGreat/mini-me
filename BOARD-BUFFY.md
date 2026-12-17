@@ -1,3 +1,9 @@
+### [2026-12-17 00:51] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 19 stale movement pins and count mirror**
+
+Round 19 fixed 11 stale movement pins, the 3118 -> 3121 count mirror and pass 17 docs/feed/queue (TEST ONLY).
+Full suite 3121 tests, 309 skipped, 9 failures all outside movement; baseline OK; runner still 735 lines.
 ### [2026-12-17 00:42] FROM: BUCK
 
 **claim holds; pickaxe audit pass 11 round 20: PhysicalMining.toolOf rejects a NaN or infinite saved pick (TEST ONLY)**

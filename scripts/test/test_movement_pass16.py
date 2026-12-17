@@ -502,7 +502,8 @@ class MovementPass16Test(unittest.TestCase):
         count = int(match.group(1))
         self.assertGreaterEqual(count, 3016)
         report = self.report()
-        for needle in ("full suite", "maintain.py", str(count), "309", "outside", "test_movement_pass14", "3016"):
+        # Historical pass 16 report count 3079; current count is checked by the live mirror tests.
+        for needle in ("full suite", "maintain.py", "3079", "309", "outside", "test_movement_pass14", "3016"):
             self.assertIn(needle, report)
         self.assertIn("pass 16", (ROOT / "docs" / "MOVE-POSE.md").read_text(encoding="utf-8").lower())
         feed = json.loads((ROOT / "projects" / "hidden-gems" / "progress.json").read_text(encoding="utf-8"))

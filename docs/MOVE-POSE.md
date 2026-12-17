@@ -327,6 +327,30 @@ layout stays 735 lines with pinned lines 193/194 and 535/536 and guarded `MovePo
 [35,115,143,149,193,196]; `scripts/test/test_movement_pass16.py` guards these changes (20
 TEST ONLY tests).
 
+## Pass 17 - non-finite movement inputs, pause/FOV state, probes and foot dust (TEST ONLY)
+
+Twenty fresh rounds on the movement lane, each with a test failing first, a fix, a passing
+focused test, a ledger row and a push. All are **TEST ONLY**: no Studio Play frames yet.
+
+- Rounds 02 to 04 synced the HL/LM `MovePose.luau` map copy from BETA and made
+  `MovePose.shortest`, `turnToward`, `easeHeadingYaw`, `ease` and `step` reject NaN and
+  infinite values in place (no lines added before line 196; runner stays 735 lines).
+- Rounds 05 to 08 fixed `MovePoseRunner`: pause resets speed, sprint, beat, FOV base 70 and
+  yaw; `easeFov` clamps sprint/burst, sanitizes dt and resets non-finite FOV/kick; WalkSpeed
+  falls back to `MovePose.WALK_SPEED` 18; `stepLiftTarget` rejects non-finite speed/move/root.
+- Rounds 09 to 13 hardened `MoveClip` (`directionFor`, `phaseStep`, `warpPhase`,
+  `settleScale`; map copy synced) and `PlayerMoves` (`sprintAllowed`, `bindJump` connection
+  cleanup, `JumpRequest` dead/seated/non-finite guards, probes, `stepSprint`/Heartbeat dt).
+- Rounds 14 to 18 hardened `SprintWind`, `MoveFeel`, `StancePoseRunner` and `FootDust`.
+- Rounds 19 and 20 fixed 11 stale movement-side pins from passes 1 to 14 and the
+  `README.md` / `progress.json` count mirror with `maintain.py`, and updated this section,
+  `docs/MOVE-POSE.md`, `plans/QUEUE-REPO.md`, `docs/BUCK-HANDOFF.md` and
+  `docs/WHERE-WE-ARE.md`.
+
+The gait R3 second Play pass fix and the `8231eeb9` fix value are untouched; all R6 rows
+write joint `C0` only and never `Right Shoulder.Transform`; no R15. Open owner calls stay
+open. Real Studio Play on Master's MP4 clips is still owed.
+
 ## What the tests prove, and what they do not
 
 `scripts/test/test_move_pose.py` reads this module's tables and re-applies the formulas stated above. It runs with
