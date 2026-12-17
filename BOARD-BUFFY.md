@@ -13585,5 +13585,5 @@ Pickaxe feel pass 7 round 20/20: Pass 7 close-out. Set FEEL_PASS 7 in PickaxeCar
 <!-- pickaxe-feel-pass7:end -->
 
 <!-- pickaxe-feel-pass8:start -->
-Pickaxe feel pass 8 round 04/20: Turn run sway boost. Add TURN_RUN_SWAY 0.4 and add turn * run * turnRunSway * turnSway * carryWeight to side after the turn bank and lag. Focused test test_pickaxe_feel_pass8_round04.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 8 round 05/20: Landing head dip. Add LAND_HEAD 0.03 and subtract land * landHead * carryWeight from headLift after the landing dip. Focused test test_pickaxe_feel_pass8_round05.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass8:end -->

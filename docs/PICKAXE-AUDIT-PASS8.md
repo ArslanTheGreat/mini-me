@@ -31,3 +31,10 @@
 - Fix: Add TURN_RUN_SWAY 0.4 and add turn * run * turnRunSway * turnSway * carryWeight to side after the turn bank and lag.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round04.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 05: Landing head dip
+
+- Fault: Landing dipped the shoulder offset but the carry head stayed up, so the landing read stiff.
+- Fix: Add LAND_HEAD 0.03 and subtract land * landHead * carryWeight from headLift after the landing dip.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round05.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
