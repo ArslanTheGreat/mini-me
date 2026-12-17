@@ -1,0 +1,38 @@
+{
+  "pass": 16,
+  "round": 18,
+  "title": "MineLifeClient contact blow wraps FireServer in pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "The contact callback called ev:FireServer(aim) unprotected, so a destroyed or failing Swing remote threw out of the impact callback instead of logging and ending cleanly.",
+  "fix": "The contact blow now calls ev:FireServer(aim) inside pcall and prints the error when the send fails, still after sent = true for one hit per click.",
+  "test_file": "scripts/test/test_pickaxe_pass16_round18.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass16_round18",
+  "pickaxe_tests": 521,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 521 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass16/round-18/checks.log",
+    "captures/pickaxe-audit-pass16/round-18/evidence.json",
+    "captures/pickaxe-audit-pass16/round-18/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau",
+    "scripts/test/test_pickaxe_pass16_round18.py"
+  ]
+}

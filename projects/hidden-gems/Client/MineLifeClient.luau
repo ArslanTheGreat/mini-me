@@ -479,7 +479,13 @@ local function startStrike(stage: number)
 			stage, row.contactFrame, row.contactTime, aim.X, aim.Y, aim.Z, target, where))
 		local ev = liveSwingRemote()
 		if ev then
-			ev:FireServer(aim)
+			-- Pass 16 round 18: a failing Swing remote must not throw out of the contact callback.
+			local okSend, errSend = pcall(function()
+				ev:FireServer(aim)
+			end)
+			if not okSend then
+				print("[Swing] Swing remote failed: " .. tostring(errSend))
+			end
 		else
 			print("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")
 		end

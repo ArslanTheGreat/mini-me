@@ -1,5 +1,12 @@
 ### [2026-12-17 03:36] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 18: MineLifeClient contact blow wraps FireServer in pcall (TEST ONLY)**
+
+The contact callback called ev:FireServer(aim) unprotected, so a destroyed or failing Swing remote threw out of the impact callback instead of logging and ending cleanly.
+The contact blow now calls ev:FireServer(aim) inside pcall and prints the error when the send fails, still after sent = true for one hit per click. Focused pass 16 round 18 test passes; all 521 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:36] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 17: MineLifeClient ToolId watcher stops a live swing arm on the character (TEST ONLY)**
 
 The ToolId watcher reset the pattern and cooldown but left a live PickaxeSwing arm on the character, so a tool swap could keep the old swing pose running.
