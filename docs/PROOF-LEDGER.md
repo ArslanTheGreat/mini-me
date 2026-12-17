@@ -1357,7 +1357,14 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 4 v794 | 03 | Fault: idle NPCs kept both hip joints exactly at rest and looked stiff. Fix: animateIdle adds a small C0 hip roll sway that returns to center. | pending | TEST ONLY |
 | npc pass 4 v794 | 04 | Fault: idle NPCs stared straight ahead when no player was near. Fix: animateIdle scans the head slowly left and right with neck C0 when no player is in range. | pending | TEST ONLY |
 | npc pass 4 v794 | 05 | Fault: walking NPCs held their neck C0 flat through every step. Fix: animateWalk bobs the neck with C0 by the step swing. | pending | TEST ONLY |
+| npc pass 4 v794 | 06 | Fault: both town walkers moved at the same 4.5 speed because TownFolk passed a constant and configs had no speed. Fix: walker_one and walker_two get 4.2 and 4.9 speed values passed to People.walkLoop. | pending | TEST ONLY |
 | world pass 4 | 12 | Fault: BETA arena had bright colors, neon rim 0.35 and colliding inset/rim. Fix: muted map colors, Glass rim 0.55, non-blocking flags; stage light kept. | pending | TEST ONLY |
+
+| npc pass 4 v794 | 07 | Fault: walkers turned straight on at each waypoint without a beat. Fix: reaching a waypoint starts a short 0.35 second rest, holds position, then walks on to the next waypoint. | pending | TEST ONLY |
+| npc pass 4 v794 | 08 | Fault: a blocked folk spot only tried axis offsets at 10 studs, so a tight corner could fail to place. Fix: findSpot tries the four diagonal 10 stud offsets too. | pending | TEST ONLY |
+| npc pass 4 v794 | 09 | Fault: walker occupancy reserved only the corner waypoints, so later folk could be placed near the middle of a trail. Fix: pathSamples records interior trail points into occupied at 4 stud steps. | pending | TEST ONLY |
+| npc pass 4 v794 | 10 | Fault: folk could be placed or walked within 4.5 studs of a doorway and block it. Fix: clearOfDoors rejects doorway spots and path samples inside 4.5 studs. | pending | TEST ONLY |
+| npc pass 4 v794 | 11 | Fault: both Deep Well girls had the default round face. Fix: GIRL_TRAITS gives miner a bright face and fighter a narrow face, and buildGirl passes it to People.build. | pending | TEST ONLY |
 | card pass 3 | 1 | Fault/gap: billboard redraw signature covered met/bond only. Fix: include name, rarity, zoneName and artId in refreshCardArt signature; one draw path kept. No Boofy read-only file touched. | 02a2a29e | TEST ONLY |
 | card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | e7ffc7ba | TEST ONLY |
 | card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | 6bc92853 | TEST ONLY |

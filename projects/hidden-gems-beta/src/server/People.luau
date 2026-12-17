@@ -531,6 +531,17 @@ RunService.Heartbeat:Connect(function(dt)
 				entry.humanoid:MoveTo(entry.waypoints[entry.index])
 				entry.stuckFor = 0
 			end
+			if (entry.rest or 0) > 0 then
+				entry.rest = entry.rest - dt
+				if entry.rest > 0 then
+					entry.humanoid:MoveTo(root.Position)
+				else
+					entry.rest = nil
+					entry.humanoid:MoveTo(entry.waypoints[entry.index])
+					entry.stuckFor = 0
+				end
+				animateWalk(entry, dt, false)
+			else
 			local target = entry.waypoints[entry.index]
 			if waypointOk(target) then
 				local gap = (root.Position - target).Magnitude
@@ -538,7 +549,7 @@ RunService.Heartbeat:Connect(function(dt)
 					print(string.format("[People] %s reached waypoint %d at %.0f,%.0f,%.0f",
 						tostring(model:GetAttribute("PersonName")), entry.index, target.X, target.Y, target.Z))
 					entry.index = entry.index % #entry.waypoints + 1
-					entry.humanoid:MoveTo(entry.waypoints[entry.index])
+					entry.rest = 0.35
 					entry.stuckFor = 0
 				else
 					local velocity = root.AssemblyLinearVelocity
@@ -566,6 +577,7 @@ RunService.Heartbeat:Connect(function(dt)
 					end
 					animateWalk(entry, dt, moving)
 				end
+			end
 			end
 			end
 		elseif entry.rig then
