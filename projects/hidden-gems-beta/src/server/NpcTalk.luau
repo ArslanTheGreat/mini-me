@@ -187,6 +187,8 @@ end
 local started = false
 local wiredPrompts = {}
 local remoteWired = false
+local last = {}
+local closed = 0
 
 function NpcTalk.start()
 	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
@@ -200,7 +202,6 @@ function NpcTalk.start()
 		remote.Parent = ReplicatedStorage
 	end
 
-	local last = {}
 	if not remoteWired then
 		remoteWired = true
 		if Players.PlayerRemoving and Players.PlayerRemoving.Connect then
@@ -215,7 +216,7 @@ function NpcTalk.start()
 		end)
 	end
 
-	local dressed, prompts, closed = 0, 0, 0
+	local dressed, prompts = 0, 0
 	for _, model in ipairs(workspace:GetDescendants()) do
 		if isPerson(model) then
 			model:SetAttribute("HG_TalkDressed", true)

@@ -67,4 +67,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round10.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - NpcTalk start keeps last press and close count
+
+- **Fault / gap:** With start repeatable, it declared a fresh last table and closed counter each call, so a repeated start forgot a pending second-press close and reset the close count. Fix: keep last and closed at module level for the life of the module.
+- **Test:** `scripts/test/test_npc_pass7_round11.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
