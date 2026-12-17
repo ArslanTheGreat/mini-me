@@ -73,3 +73,10 @@
 - Fix: Add LEAN_RETURN_STAGE { 1.0, 0.9, 1.1 } and leanReturnFor(stage) clamped to 0.8..1.2, scale leanBlend by it when target is not zero, and keep the pass 7 round 10 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round10.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 11: Stage lift return timing
+
+- Fault: All three swings eased the lift back out at the same rate, so the return lift read flat.
+- Fix: Add LIFT_RETURN_STAGE { 1.0, 1.1, 0.9 } and liftReturnFor(stage) clamped to 0.8..1.2, scale liftBlend by it when target is not zero, and keep the pass 7 round 11 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round11.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

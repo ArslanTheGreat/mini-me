@@ -13585,5 +13585,5 @@ Pickaxe feel pass 7 round 20/20: Pass 7 close-out. Set FEEL_PASS 7 in PickaxeCar
 <!-- pickaxe-feel-pass7:end -->
 
 <!-- pickaxe-feel-pass8:start -->
-Pickaxe feel pass 8 round 10/20: Stage lean return timing. Add LEAN_RETURN_STAGE { 1.0, 0.9, 1.1 } and leanReturnFor(stage) clamped to 0.8..1.2, scale leanBlend by it when target is not zero, and keep the pass 7 round 10 pin. Focused test test_pickaxe_feel_pass8_round10.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 8 round 11/20: Stage lift return timing. Add LIFT_RETURN_STAGE { 1.0, 1.1, 0.9 } and liftReturnFor(stage) clamped to 0.8..1.2, scale liftBlend by it when target is not zero, and keep the pass 7 round 11 pin. Focused test test_pickaxe_feel_pass8_round11.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass8:end -->

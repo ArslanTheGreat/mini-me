@@ -40,6 +40,7 @@ PickaxeCarry.STAGE_LIFT = { 0, -0.006, 0.010 }
 PickaxeCarry.SWING_LIFT_BLEND = 0.08
 PickaxeCarry.SWING_LIFT_STAGE = { 1.0, 0.9, 1.15 }
 PickaxeCarry.LIFT_DEPTH_STAGE = { 1.0, 0.92, 1.12 }
+PickaxeCarry.LIFT_RETURN_STAGE = { 1.0, 1.1, 0.9 }
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
@@ -488,6 +489,19 @@ function PickaxeCarry.liftDepthFor(stage): number
 		value = 1.0
 	end
 	return math.clamp(value, 0.75, 1.25)
+end
+
+function PickaxeCarry.liftReturnFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.LIFT_RETURN_STAGE[n]
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 1.0
+	end
+	return math.clamp(value, 0.8, 1.2)
 end
 
 function PickaxeCarry.easeWeight(weight): number
@@ -1411,6 +1425,10 @@ function PickaxeCarry.step(dt)
 		liftBlend = 0.08
 	end
 	liftBlend = liftBlend * stageLift
+	local stageLiftReturn = PickaxeCarry.liftReturnFor(rawStage)
+	if target ~= 0 then
+		liftBlend = liftBlend * stageLiftReturn
+	end
 	st.swingLift = smoothValue(st.swingLift, liftTarget, stepClamped, liftBlend)
 	local doneFlag = character:GetAttribute("HG_SwingDone") == true
 	if target == 1 and doneFlag then
