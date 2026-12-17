@@ -25,18 +25,25 @@ four diagonals sit exactly between their neighbours.
 | direction | yaw | lean | bank | waist twist | arms open | stride kept |
 | --- | --- | --- | --- | --- | --- | --- |
 | forward | 0 | 0 | 0 | 0 | 0 | 1.00 |
-| forwardLeft | +45 | 0 | 0 | 0 | 0 | 0.95 |
-| left | +90 | 0 | 0 | 0 | 0 | 0.85 |
-| backLeft | +135 | 0 | 0 | 0 | 0 | 0.80 |
-| back | 180 | 0 | 0 | 0 | 0 | 0.75 |
-| backRight | -135 | 0 | 0 | 0 | 0 | 0.80 |
-| right | -90 | 0 | 0 | 0 | 0 | 0.85 |
-| forwardRight | -45 | 0 | 0 | 0 | 0 | 0.95 |
+| forwardLeft | +45 | 0 | 4 | 6 | 0 | 0.95 |
+| left | +90 | 2 | 8 | 10 | 0 | 0.85 |
+| backLeft | +135 | -3 | 4 | 6 | 0 | 0.80 |
+| back | 180 | -4 | 0 | 0 | 0 | 0.75 |
+| backRight | -135 | -3 | -4 | -6 | 0 | 0.80 |
+| right | -90 | 2 | -8 | -10 | 0 | 0.85 |
+| forwardRight | -45 | 0 | -4 | -6 | 0 | 0.95 |
 
-Every direction row is zero in lean, bank, waist and arm open: the run and sprint speed lean is the only lean,
-the body stays upright through a turn, and the stock clip's strafe does not open the arms. The direction rows
-only scale how much of the clip's stride the direction keeps. Lean is positive tipping forward, bank is
-positive rolling toward the character's left, waist is positive turning the chest to the left.
+Pass 22 restored the direction lean, bank and waist rows that baseline commit `3d9c0208` had zeroed (the lean
+into turns Master remembers). The forward diagonals bank 4 and twist 6, the strafes lean 2 / bank 8 / twist 10,
+the back diagonals lean -3 / bank 4 / twist 6 and back leans -4; the stock clip's strafe still does not open
+the arms (armOpen 0), and the direction rows only scale the clip stride as listed. Lean is positive tipping
+forward, bank is positive rolling toward the character's left, waist is positive turning the chest to the left.
+A turn adds a computed turn bank (`state.turnBank`): 6 degrees at walk and 9 at sprint pointing into the turn,
+from the yaw error `math.abs(MovePose.shortest(state.yaw, targetYaw))` clamped to 12, eased with the pose
+0.30 s in / 0.35 s out; speed bank and turn bank add and the hip Z bank clamps to 14 (`MovePose.TURN_BANK`).
+`MoveFeel.luau` adds the camera roll into the same turn (max 3 degrees at walk, 5 at sprint) plus a 1.5 degree
+travel roll, eased 0.30 / 0.35, local player only, published in `HG_CameraRoll`. The pass 10 zero-row note below
+is pre-pass-22 history: the direction rows are no longer all zero.
 
 `MoveStride` reads the published `HG_PoseDirection` and applies that row through
 `MovePose.strideScaleFor`: back keeps 0.75, the back diagonals 0.80, the forward diagonals 0.95 (all

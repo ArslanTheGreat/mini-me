@@ -48,7 +48,7 @@ function Gale.play(payload: any): boolean
 	end
 	local character = player.Character
 	if not character then return false end
-	if character.Parent == nil and player.Character ~= character then return false end
+	if character.Parent == nil then return false end
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local health = humanoid and humanoid.Health

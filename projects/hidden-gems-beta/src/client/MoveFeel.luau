@@ -1,9 +1,10 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/MoveFeel
--- PASS 315: THE CAMERA IS STEADY. The old module rolled the camera every frame on top of the default
--- camera, and the roll followed the body bank and the travel side. In a fresh Play the camera roll moved
--- 1.185 degrees in a 2 s walk-turn while the pitch stayed at -15.000. A steady camera beats a leaning one,
--- so this module now writes no camera CFrame at all. It keeps the HG_CameraRoll attribute at 0 for a read.
+-- PASS 22: LEAN INTO TURNS RESTORED. Baseline commit 3d9c0208 removed the camera roll and left
+-- MoveFeel.targetRoll() returning 0. Master's order restores it: roll max 3 degrees at walk and 5 at
+-- sprint into the same turn, plus a 1.5 degree travel roll, eased 0.30 s in / 0.35 s out, applied as
+-- workspace.CurrentCamera.CFrame * CFrame.Angles(0, 0, math.rad(roll)) for the local player only.
+-- The roll follows HG_PoseTurnBank, HG_PoseSprint and HG_PoseSide; HG_CameraRoll publishes it.
 --
 -- PASS 328: THE SPRINT ARMS. The stock R6 run clip already alternates the arms, but at 26 studs/s its
 -- swing reads short. While the sprint is held and the body is running, this module adds a share of the
@@ -21,6 +22,9 @@ local player = Players.LocalPlayer
 local MovePose = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MovePose"))
 
 local MoveFeel = { roll = 0 }
+
+MoveFeel.ROLL = { walk = 3, sprint = 5, travel = 1.5, enter = 0.30, leave = 0.35, max = 6.5 }
+local ROLL = MoveFeel.ROLL
 
 MoveFeel.ARMS = {
 	gain = 0.42, -- extra share of the clip's own shoulder swing added per arm
@@ -44,6 +48,7 @@ local armState = {
 }
 
 local function clear(character)
+	MoveFeel.roll = 0
 	player:SetAttribute("HG_CameraRoll", 0)
 	if character then
 		character:SetAttribute("HG_CameraRoll", 0)
@@ -84,8 +89,15 @@ player.CharacterRemoving:Connect(function(character)
 	end
 end)
 
-function MoveFeel.targetRoll()
-	return 0
+function MoveFeel.targetRoll(turnBank, sprint, side)
+	local tb = tonumber(turnBank) or 0; if tb ~= tb or math.abs(tb) == math.huge then tb = 0 end
+	local sp = tonumber(sprint) or 0; if sp ~= sp or math.abs(sp) == math.huge then sp = 0 end; sp = math.clamp(sp, 0, 1)
+	local sd = tonumber(side) or 0; if sd ~= sd or math.abs(sd) == math.huge then sd = 0 end; sd = math.clamp(sd, -1, 1)
+	local maxTurn = ROLL.walk + (ROLL.sprint - ROLL.walk) * sp
+	local maxBank = 6 + 3 * sp
+	local turnRoll = if maxBank > 0 then math.clamp(tb / maxBank, -1, 1) * maxTurn else 0
+	local travelRoll = sd * ROLL.travel
+	return math.clamp(turnRoll + travelRoll, -ROLL.max, ROLL.max)
 end
 
 local function clipPitch(joint, sign)
@@ -221,7 +233,45 @@ local function armFrame(dt)
 	publishArms(character, armState.weight, clipLeft, clipRight, extraLeft, extraRight)
 end
 
+local function rollFrame(dt)
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
+	if player ~= Players.LocalPlayer then
+		clear(player.Character)
+		return
+	end
+	local character = player.Character
+	if not character or not character.Parent then
+		clear(character)
+		return
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not humanoid then
+		clear(character)
+		return
+	end
+	if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or math.abs(humanoid.Health) == math.huge or humanoid.Health <= 0 or humanoid.Sit == true or humanoid.PlatformStand == true then
+		clear(character)
+		return
+	end
+	local turnBank = tonumber(character:GetAttribute("HG_PoseTurnBank")) or 0
+	local sprint = tonumber(character:GetAttribute("HG_PoseSprint")) or 0
+	local side = tonumber(character:GetAttribute("HG_PoseSide")) or 0
+	local target = MoveFeel.targetRoll(turnBank, sprint, side)
+	local seconds = if math.abs(target) >= math.abs(MoveFeel.roll) then ROLL.enter else ROLL.leave
+	MoveFeel.roll = MovePose.ease(MoveFeel.roll, target, dt, seconds)
+	if MoveFeel.roll ~= MoveFeel.roll or math.abs(MoveFeel.roll) == math.huge then MoveFeel.roll = 0 end
+	MoveFeel.roll = math.clamp(MoveFeel.roll, -ROLL.max, ROLL.max)
+	local shown = MovePose.roundProof(MoveFeel.roll, 100)
+	player:SetAttribute("HG_CameraRoll", shown)
+	character:SetAttribute("HG_CameraRoll", shown)
+	local camera = workspace.CurrentCamera
+	if camera then
+		camera.CFrame = camera.CFrame * CFrame.Angles(0, 0, math.rad(MoveFeel.roll))
+	end
+end
+
 RunService:BindToRenderStep("HG_RunArms", Enum.RenderPriority.Character.Value + 1, function(dt)
+	rollFrame(dt)
 	armFrame(dt)
 end)
 

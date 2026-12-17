@@ -1,4 +1,4 @@
-"""Pass 20 round 10: TownDresser leaves hammer and broom heads out of props, so only the shaft swings."""
+"""Pass 20 round 10 (merged tree): map OreTeamInput trusts touch points, oreReach and the root class."""
 
 from __future__ import annotations
 
@@ -6,8 +6,7 @@ import pathlib
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "TownDresser.luau"
-MAP = ROOT / "projects" / "hidden-gems" / "Server" / "TownDresser.luau"
+MAP = ROOT / "projects" / "hidden-gems" / "Client" / "Top" / "OreTeamInput.luau"
 
 
 def text(path: pathlib.Path) -> str:
@@ -16,21 +15,27 @@ def text(path: pathlib.Path) -> str:
 
 class MapPass20Round10(unittest.TestCase):
     def setUp(self) -> None:
-        self.beta = text(BETA)
-        self.map = text(MAP)
+        self.source = text(MAP)
 
-    def test_secondary_heads_join_the_motion_list(self) -> None:
-        for source in (self.beta, self.map):
-            self.assertIn("local extra = nil", source)
-            self.assertIn('local _, headWeld = weldPart(hand, "Hammer head"', source)
-            self.assertIn('local _, headWeld = weldPart(hand, "Broom head"', source)
-            self.assertEqual(source.count("extra = headWeld"), 2)
-            self.assertIn("if extra then", source)
-            self.assertIn("weld = extra, base = extra.C0, kind = kind, phase = phase", source)
-            self.assertGreater(source.index("if extra then"), source.index("local phase = math.random() * 6.28"))
+    def test_reach_and_touch_point_are_guarded(self) -> None:
+        self.assertIn("local function reachStuds(value)", self.source)
+        self.assertIn("local n = tonumber(value)", self.source)
+        self.assertIn("if n == nil or n ~= n or n == math.huge or n == -math.huge or n <= 0 then", self.source)
+        self.assertIn("return 13", self.source)
+        self.assertIn("local reach = reachStuds(rawReach)", self.source)
+        self.assertIn('if typeof(pos) ~= "Vector2" then return end', self.source)
+        self.assertIn("if pos.X ~= pos.X or pos.Y ~= pos.Y or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge then return end", self.source)
+        self.assertIn('if root and not root:IsA("BasePart") then root = nil end', self.source)
+        self.assertIn("selectAt(points and points[1])", self.source)
+        self.assertIn("selectAt(input:GetMouseLocation())", self.source)
+        self.assertIn('m:GetAttribute("OreType")', self.source)
 
-    def test_map_copy_matches(self) -> None:
-        self.assertEqual(self.map, self.beta)
+    def test_town_dresser_is_the_npc_pass_noop(self) -> None:
+        dresser = text(ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "TownDresser.luau")
+        map_dresser = text(ROOT / "projects" / "hidden-gems" / "Server" / "TownDresser.luau")
+        self.assertEqual(dresser, map_dresser)
+        self.assertNotIn("buildProp", dresser)
+        self.assertIn("no welded parts added", dresser)
 
 
 if __name__ == "__main__":

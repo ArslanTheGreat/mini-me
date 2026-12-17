@@ -105,7 +105,7 @@ end
 
 -- Wipe every move and timer, so a respawn, a death or a leave cannot leave the character mid-move.
 function Parkour.clear(state)
-	if not state then
+	if type(state) ~= "table" then
 		return false
 	end
 	state.cooldown = if type(state.cooldown) == "table" then state.cooldown else {}
@@ -161,11 +161,13 @@ end
 function Parkour.wallTilt(wall): number
 	local nx, ny, nz = wallNormal(wall)
 	if nx ~= nx or ny ~= ny or nz ~= nz or math.abs(nx) == math.huge or math.abs(ny) == math.huge or math.abs(nz) == math.huge then return 90 end
-	local len = math.sqrt(nx * nx + ny * ny + nz * nz)
-	if len < 1e-6 then
+	local scale = math.max(math.abs(nx), math.abs(ny), math.abs(nz))
+	if scale < 1e-6 then
 		return 0
 	end
-	local up = math.clamp(math.abs(ny) / len, 0, 1)
+	local ux, uy, uz = nx / scale, ny / scale, nz / scale
+	local len = math.sqrt(ux * ux + uy * uy + uz * uz)
+	local up = math.clamp(math.abs(uy) / len, 0, 1)
 	return math.deg(math.asin(up))
 end
 
@@ -258,6 +260,10 @@ function Parkour.step(state, input, dt)
 	local dz = tonumber(state.dir.z) or 0; if dz ~= dz or math.abs(dz) == math.huge then dz = 0 end
 	if dx == 0 and dz == 0 then dx, dz = 0, -1 end
 	state.dir = { x = dx, z = dz }
+	local dirScale = math.max(math.abs(dx), math.abs(dz))
+	dx, dz = dx / dirScale, dz / dirScale
+	local dirMag = math.sqrt(dx * dx + dz * dz)
+	state.dir = { x = dx / dirMag, z = dz / dirMag }
 	if type(state.boosting) ~= "boolean" then state.boosting = false end
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
@@ -394,6 +400,10 @@ function Parkour.step(state, input, dt)
 				local vz = tonumber(state.vaultDir.z) or 0; if vz ~= vz or math.abs(vz) == math.huge then vz = 0 end
 				if vx == 0 and vz == 0 then vx, vz = 0, -1 end
 				state.dir = { x = vx, z = vz }
+				local vaultScale = math.max(math.abs(vx), math.abs(vz))
+				vx, vz = vx / vaultScale, vz / vaultScale
+				local vaultMag = math.sqrt(vx * vx + vz * vz)
+				state.dir = { x = vx / vaultMag, z = vz / vaultMag }
 			end
 		end
 	elseif state.mode == "dash" then
@@ -457,8 +467,8 @@ function Parkour.step(state, input, dt)
 		state.height = 0
 		state.stance = "stand"
 		state.boosting = false
-		state.climbTop = tonumber(wall.top) or 0
-		state.climbDistance = tonumber(wall.distance) or 0
+		local storedTop = tonumber(wall.top) or 0; if storedTop ~= storedTop or math.abs(storedTop) == math.huge or storedTop < 0 then storedTop = 0 end; state.climbTop = math.min(storedTop, C.maxTop)
+		local storedDistance = tonumber(wall.distance) or 0; if storedDistance ~= storedDistance or math.abs(storedDistance) == math.huge or storedDistance < 0 then storedDistance = 0 end; state.climbDistance = math.min(storedDistance, C.reach)
 		state.climbNormal = { x = nx, y = ny, z = nz }
 	end
 
@@ -567,11 +577,12 @@ function Parkour.step(state, input, dt)
 		planStamina = C.stamina
 		planClimbPhase = state.mode
 		if state.mode == "mantle" then
-			local top = tonumber(state.climbTop) or 0
+			local top = tonumber(state.climbTop) or 0; if top ~= top or math.abs(top) == math.huge or top < 0 then top = 0 end; top = math.min(top, C.maxTop)
 			local climbRise = math.min(top, C.speed * C.climbTime)
 			local remaining = math.max(0, top - climbRise)
 			planLift = remaining / C.mantleTime
-			planForward = (tonumber(state.climbDistance) or 0) / C.mantleTime
+			local climbDistance = tonumber(state.climbDistance) or 0; if climbDistance ~= climbDistance or math.abs(climbDistance) == math.huge or climbDistance < 0 then climbDistance = 0 end; climbDistance = math.min(climbDistance, C.reach)
+			planForward = climbDistance / C.mantleTime
 		end
 		jumpAllowed = false
 		state.speed = planSpeed

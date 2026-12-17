@@ -155,7 +155,7 @@ class MovementPass14Test(unittest.TestCase):
     def test_round02_row_bank_waist_arm_same_frame_publish(self) -> None:
         turn = self.turn_section()
         for piece in ("local moving01 = math.clamp((runner.state.speed or 0) / MovePose.WALK_SPEED, 0, 1)",
-                      "runner.state.outBank = if moving then runner.state.bank * moving01 else 0",
+                      "runner.state.outBank = if moving then math.clamp(runner.state.bank * moving01 + (runner.state.turnBank or 0), -MovePose.TURN_BANK.max, MovePose.TURN_BANK.max) else 0",
                       "runner.state.outWaist = if moving then runner.state.waist * moving01 else 0",
                       "runner.state.outArmOpen = if moving then runner.state.armOpen * moving01 else 0"):
             self.assertIn(piece, turn)
@@ -174,9 +174,16 @@ class MovementPass14Test(unittest.TestCase):
         rows = re.findall(r"^\s*\w+\s*=\s*\{[^}]*\}", self.pose_code, re.M)
         angle_rows = [r for r in rows if "armOpen" in r]
         self.assertEqual(8, len(angle_rows))
+        # Pass 22 restored the pre-3d9c0208 bank and waist rows (lean into turns); armOpen stays 0.
+        restored = {
+            "forward": (0, 0), "forwardLeft": (4, 6), "left": (8, 10), "backLeft": (4, 6),
+            "back": (0, 0), "backRight": (-4, -6), "right": (-8, -10), "forwardRight": (-4, -6),
+        }
         for row in angle_rows:
-            for key in ("bank", "waist", "armOpen"):
-                self.assertRegex(row, rf"{key}\s*=\s*0\b")
+            name = re.match(r"\s*(\w+)\s*=", row).group(1)
+            got = tuple(int(re.search(rf"{key}\s*=\s*(-?\d+)", row).group(1)) for key in ("bank", "waist"))
+            self.assertEqual(restored[name], got, f"pass 22 restored rows: {name}")
+            self.assertRegex(row, r"armOpen\s*=\s*0\b")
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("one-frame", "same frame", "moving01", "outBank"):
             self.assertIn(needle, report)
@@ -341,7 +348,7 @@ class MovementPass14Test(unittest.TestCase):
         self.assertAlmostEqual(4.016, 5.02 * 0.80, places=4)
         self.assertAlmostEqual(1.632, 2.04 * 0.80, places=4)
         self.assertAlmostEqual(2.008, 2.51 * 0.80, places=4)
-        self.assertIn("backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint",
+        self.assertIn("backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint",
                       CLIP_SPEC.read_text(encoding="utf-8"))
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("0.80", "[est], midpoint", "3.264", "4.016"):

@@ -10,6 +10,202 @@ Every round wrote a test that failed first on the old source, then fixed the sou
 
 Rounds 1-20 each wrote a test that failed first on old source, then fixed the source and made the test pass: companion state tables, GemkinPanel rows, GearPanel girls, RushHud/TravelDoorsClient viewports, GuidePanel floor validation, FallSave gate time, SeamFloor FloorY, VaultDress chamber attributes, TownDresser tool heads, FloorPatch finds, OreNodes Pick/Hits, SeamRush spot, DayCycle hold, Guidance pick, map HG_TravelDoors ground ray and cooldown, map OreRevamp Quality, People walk speed, ZoneLight root class. All 41 pass 20 tests pass; BETA and map copies synced; 0 Play frames; no save, no publish; SAVE-LOCK.md read only; TEST ONLY. Close-out on top.
 
+### [2026-12-17 05:29] FROM: BUCK
+
+**claim holds; NPC pass 1 closed on the repo side: research, audit, stock R6 rebuild and clean talk flow (TEST ONLY)**
+
+The Forge/Blox Fruits research in docs/NPC-RESEARCH.md; full NPC audit in docs/NPC-AUDIT.md; 13 classic catalog ids; stock R6 People with no welded parts or head names; 9 folk de-bunched to >=10 studs; Villager prompt, real name only after talking, manual close reopens; hidden girls skipped; C0-only idle/walk.
+15 test_npc_pass1 tests pass (12 source + 3 headless Luau), 3 stale TownDresser pins updated; map copies byte-identical; commit b12bcfc7; TEST ONLY, 0 Play frames; SAVE-LOCK.md and Boofy read-only files untouched; Play checklist owed.
+
+### [2026-12-17 05:25] FROM: BUCK
+
+**claim holds; movement audit pass 22 merged with current main: lean into turns restoration and 20 rounds intact, count mirror 3702 tests, final suite only board-silence outside lane (TEST ONLY)**
+
+Merged current main (map pass 19, pickaxe pass 17, card look pass 230) into the pass 22 branch, keeping both sides of BOARD-BUFFY, PROOF-LEDGER, progress feed, handoff and where-we-are; count mirror synced to 3702 tests. Final full suite on the merged tree: Ran 3702 tests in 96.015s, FAILED (failures=1, skipped=319); the only failure is test_the_boards_are_not_silent (board side mixed UTC/Central). All 20 pass 22 tests and 390 movement pass tests pass; BASELINE OK; proof ledger 0 PLAY FRAME, 4 PC ONLY, 1003 TEST ONLY. TEST ONLY, 0 Studio Play frames; no save, no publish. Turn-lean Studio Play checklist in docs/MOVEMENT-AUDIT-PASS22.md close-out.
+
+### [2026-12-17 05:20] FROM: BUCK
+
+**claim holds; movement audit pass 22 close-out: lean into turns removed by 3d9c0208 restored, 20 fresh movement rounds done, all TEST ONLY (0 Studio Play frames)**
+
+Pass 22 restored the pre-3d9c0208 direction lean/bank/waist rows, computed eased turn bank 6 walk / 9 sprint from yaw error clamped 12, speed+turn bank add with hip Z clamp 14 and same-frame MovePoseRunner publish, and MoveFeel camera roll 3 walk / 5 sprint plus 1.5 travel roll eased 0.30/0.35 local-only; yaw choice, walkReverse, turnAlign.RigidityEnabled, walk clip id, EASE.turn 0.18, HG_PoseTurnBank and paused reset kept. 20 fresh rounds R1 2e8f9c52..R20 d3e5ec25 plus pin sync 60b83430, all failed first then passed. Stale zero-row/back-row pins updated in MOVE-POSE, CLIP-SPEC-v2 and test_movement_pass3-14/4/8/9/11/16/18, test_move_pose, test_movement_pass22; Locomotion R19 guard adjusted for test_one_play_driver. Full suite Ran 3628 tests in 93.146s, FAILED (failures=1, skipped=319); only failure is test_the_boards_are_not_silent (board side mixed UTC/Central). BASELINE OK; map copies byte-identical; proof in docs/MOVEMENT-AUDIT-PASS22.md and 20 ledger rows with hashes. TEST ONLY, 0 Studio Play frames; turn-lean Studio Play checklist in the pass 22 close-out; no save, no publish. HANDOFF and WHERE-WE-ARE updated.
+
+### [2026-12-17 05:07] FROM: BUCK
+
+**claim holds; movement audit pass 22 pin sync: restored lean rows in MOVE-POSE doc and movement tests; pass 22 all 20 tests pass (TEST ONLY)**
+
+Pass 22 restored the pre-3d9c0208 direction rows and turn bank. docs/MOVE-POSE.md table and notes now show the restored lean/bank/waist rows, computed turn bank 6 walk / 9 sprint clamped 12, hip Z bank clamp 14 and MoveFeel camera roll 3/5 plus 1.5 travel roll, and record that baseline 3d9c0208 removed them. Stale zero-row and old guard pins in test_movement_pass4/8/9/11/16/18 updated for the restored rows or pass 22 guards. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:04] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 20: PlayerMoves CharacterAdded clears parkour, slide, roll, dash, wall run and boost attributes and caches at once (TEST ONLY)**
+
+Fault: On a new character PlayerMoves cleared stance and climb attributes at once but left HG_Vault, HG_VaultHeight, HG_VaultSpeed, HG_Slide, HG_SlideHeight, HG_Roll, HG_Dash, HG_WallRun and HG_Boost plus lastSlide, lastSlideHeight, lastRoll, lastDash, lastWallRun and lastBoost from the old life until the 0.6 s resetSpawn settle, so a fresh body could start in a stale vault, slide, roll, dash, wall run or boost state.
+Fix: The CharacterAdded handler now clears all nine parkour attributes on the player and the new character to false or 0 before preserveStanceOnSettle and task.wait(0.6), and sets lastSlide, lastSlideHeight, lastRoll, lastDash, lastWallRun and lastBoost to nil so the next write publishes a fresh false or 0 even if the value matches the default.
+Checks: focused `test_movement_pass22` round 20 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:03] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 19: Locomotion Heartbeat ignores NaN and infinite WalkSpeed so report does not spam every frame (TEST ONLY)**
+
+Fault: Locomotion Heartbeat compared humanoid.WalkSpeed ~= lastWalkSpeed every frame; with WalkSpeed NaN or infinite the test was always true (NaN never equals anything) and report() wrote attributes every frame, and report reset lastWalkSpeed to the sanitized fallback so the next frame spammed again.
+Fix: The Heartbeat now guards the speed compare with humanoid.WalkSpeed == humanoid.WalkSpeed and math.abs(humanoid.WalkSpeed) ~= math.huge before the existing if humanoid.WalkSpeed ~= lastWalkSpeed then report() end nested inside; pass 1 round 6 pin still finds its line.
+Checks: focused `test_movement_pass22` round 19 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:03] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 18: GaleWind.play refuses an orphan character after the dead parent check (TEST ONLY)**
+
+Fault: GaleWind.play checked if character.Parent == nil and player.Character ~= character then return false end; because character was just read from player.Character the second test was always false, so the guard never refused and the wind started on an unparented body.
+Fix: The parent guard is now if character.Parent == nil then return false end, so an orphan character is refused before any root, Humanoid or attribute write.
+Checks: focused `test_movement_pass22` round 18 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:03] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 17: FootIK step sanitizes a non-finite stored fade weight before writing control Weight (TEST ONLY)**
+
+Fault: FootIK.step read the stored fade weight from state and eased it without a finite guard; a NaN stored weight made weight ~= stored weight always true and wrote NaN into control.Weight every frame, and an infinite weight stayed infinite.
+Fix: The fade weight is now read from state and accepted only when it is a number, not NaN and finite, then clamped to 0..1 before the existing fade math. The pinned wanted == state Weight sleep check is unchanged.
+Checks: focused `test_movement_pass22` round 17 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:03] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 16: FootIK step sanitizes a non-table or non-finite foot sole before stay-planted (TEST ONLY)**
+
+Fault: FootIK.step passed the raw state Sole value into the stay-planted line groundY + (sole or FootIK.SOLE); a string or table sole raised on arithmetic and a NaN sole made the planted foot delta NaN.
+Fix: The step sole is now accepted only when it is a number, not NaN, finite and not negative; otherwise it becomes nil and the existing (sole or FootIK.SOLE) fallback line stays exactly as pinned. FootIK.plan still sanitizes its own argument.
+Checks: focused `test_movement_pass22` round 16 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:02] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 15: StancePoseRunner.applyPose writes target HipHeight when live value is non-finite (TEST ONLY)**
+
+Fault: StancePoseRunner.applyPose compared math.abs(liveHip - targetHip) > 0.0001; when the live HipHeight was NaN or infinite the comparison was false and the writer skipped, leaving a poisoned HipHeight on a crouch or prone pose.
+Fix: applyPose now reads liveHip and writes targetHip when liveHip is not a number, is NaN, is infinite, or differs by more than 0.0001; normal within-tolerance heights are still not rewritten.
+Checks: focused `test_movement_pass22` round 15 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:02] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 14: MoveStride.publish guards non-finite phase, separation, cadence and speed (TEST ONLY)**
+
+Fault: MoveStride.publish rounded phase, separation, cadence and speed straight into character attributes; a NaN or infinite stride value wrote NaN or inf into HG_StridePhase, HG_StrideSeparation, HG_StrideCadence and HG_StrideSpeed.
+Fix: MoveStride adds finiteOr0(v) returning 0 for a non-number, NaN or infinite value, and publish passes all four values through it before rounding. Test model for the infinity case corrected to 0 before commit.
+Checks: focused `test_movement_pass22` round 14 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:02] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 13: MoveStride.capture checks hip C1 and RootJoint C0 and C1 finite (TEST ONLY)**
+
+Fault: MoveStride.capture checked only the left and right hip C0 frames; legAnchor reads the hip C1 and restRel reads RootJoint C0 and C1, so a NaN or infinite C1 or RootJoint frame passed capture and poisoned the foot anchors and root stride plane.
+Fix: capture now refuses when either hip C1 is non-finite beside the C0 check, and refuses when RootJoint exists with a non-finite C0 or C1. Stale capture pin in test_movement_pass20/round11 updated for the wider guard.
+Checks: focused `test_movement_pass22` round 13 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:01] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 12: MoveClip pose and upgradePose guard a non-table direction argument (TEST ONLY)**
+
+Fault: MoveClip.pose and MoveClip.upgradePose read dir.hip, dir.shoulder, dir.lean and dir.settleScale after a truthy check only; when a caller passed a string, number or boolean direction the indexing raised and stopped the pose frame.
+Fix: Both functions now end their p guard with if type(dir) ~= table then dir = nil end before reading any direction field, so a non-table direction uses the row defaults; the existing per-field finite guards stay.
+Checks: focused `test_movement_pass22` round 12 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:01] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 11: Parkour mantle climb values sanitized and Parkour.clear refuses non-table state (TEST ONLY)**
+
+Fault: Parkour stored wall.top and wall.distance into climbTop and climbDistance without finite clamps and the mantle plan did a raw tonumber divide, so an infinite or negative stored value produced an infinite lift or forward plan. Parkour.clear indexed any truthy state, so a string or number state raised instead of returning false.
+Fix: Climb start now sanitizes storedTop and storedDistance to finite non-negative values capped at C.maxTop and C.reach; the mantle branch re-sanitizes state.climbTop and state.climbDistance before planLift and planForward. Parkour.clear starts with if type(state) ~= table then return false end. Test model for non-table clear corrected before commit.
+Checks: focused `test_movement_pass22` round 11 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:00] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 10: Parkour step state.dir and vault direction normalize huge finite vectors (TEST ONLY)**
+
+Fault: Parkour.step copied a huge finite state.dir straight through and the vault branch copied vaultDir components without normalizing, so a vault arc or slide could carry a 1e200 direction and send the body far off the map.
+Fix: The step fallback now scales state.dir by its largest component and normalizes dx, dz into a unit vector after the existing fallback line. The vault branch keeps the existing sanitized vx, vz line, then scales and normalizes vx, vz into state.dir; zero vaultDir still falls back to 0, -1.
+Checks: focused `test_movement_pass22` round 10 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:00] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 09: Parkour.wallTilt normalizes huge finite wall normals before the square root (TEST ONLY)**
+
+Fault: Parkour.wallTilt squared nx, ny and nz directly; a wall normal with components around 1e200 overflowed the squares to infinity, up became 0 and a 45 degree sloped wall read tilt 0 and could start a climb.
+Fix: wallTilt divides the normal by math.max(math.abs(nx), math.abs(ny), math.abs(nz)) first, checks the 1e-6 scale gate, then computes the length and up from the scaled ux, uy, uz components; the degrees result is unchanged for normal normals.
+Checks: focused `test_movement_pass22` round 09 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:00] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 08: MovePoseRunner step lift and feel side normalize huge finite move vectors (TEST ONLY)**
+
+Fault: stepLiftTarget and publishFeel computed math.sqrt(x*x + z*z); with a huge finite move such as 1e200 the square overflows to infinity and the unit vector and travel side collapsed to 0, so the step-lift ray shot at the root and HG_PoseSide read 0 on a real strafe direction.
+Fix: Both functions now scale x and z by math.max(math.abs(x), math.abs(z)) first, then normalize the scaled nx and nz; stepLiftTarget returns 0 below the 0.0001 gate and publishFeel uses nx/m and nz/m for the side. Line count stays 735 with pins intact.
+Checks: focused `test_movement_pass22` round 08 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:59] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 07: MovePoseRunner.attach rejects infinite Health (TEST ONLY)**
+
+Fault: MovePoseRunner.attach refused a Health of 0 or less and NaN because not (Health > 0) is true, but Health = math.huge passed and attached a runner to an invalid body.
+Fix: The attach dead-Humanoid guard now also refuses math.abs(humanoid.Health) == math.huge: if type(humanoid.Health) == number and (not (humanoid.Health > 0) or math.abs(humanoid.Health) == math.huge) then refuse dead Humanoid. Line count stays 735.
+Checks: focused `test_movement_pass22` round 07 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:59] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 06: MovePoseRunner.tick rejects infinite dt (TEST ONLY)**
+
+Fault: MovePoseRunner.tick accepted an infinite Heartbeat dt because the guard checked NaN and negative only; a huge dt poisoned the speed, beat and FOV eases and the stride timing.
+Fix: The tick dt guard now also rejects math.abs(dt) == math.huge and sets dt = 0 on the same line. Line count stays 735 and pins 193/194 and 535/536 are unchanged.
+Checks: focused `test_movement_pass22` round 06 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:59] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 05: MoveFeel camera roll resets on clear, death, seat and non-local player and clamps finite (TEST ONLY)**
+
+Fault: The restored rollFrame wrote roll for any character, kept a stale MoveFeel.roll through respawn and death, and did not clamp or reject a non-finite roll or non-local player before the camera write.
+Fix: MoveFeel.clear now sets MoveFeel.roll = 0 beside the HG_CameraRoll zero attributes. rollFrame returns via clear(character) for a non-local player, a missing character or Humanoid, dead or non-finite Health, Sit and PlatformStand; after easing it forces a non-finite roll to 0 and clamps to plus or minus ROLL.max (6.5). MovePoseRunner pause reset runner.state.turnBank = 0 and HG_PoseTurnBank publish are unchanged.
+Checks: focused `test_movement_pass22` round 05 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:58] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 04: MoveFeel restores camera roll 3 walk and 5 sprint into the turn plus 1.5 travel roll (TEST ONLY)**
+
+Fault: Baseline 3d9c0208 left MoveFeel steady-camera only with MoveFeel.targetRoll() returning 0 and no camera CFrame write, so a turn had no camera lean and the local player's view stayed flat.
+Fix: MoveFeel.ROLL = { walk = 3, sprint = 5, travel = 1.5, enter = 0.30, leave = 0.35, max = 6.5 }; MoveFeel.targetRoll(turnBank, sprint, side) maps the full turn bank (6 walk, 9 sprint) to 3 or 5 degrees and adds 1.5 degrees times the travel side, clamped to 6.5; rollFrame eases with the 0.30 s enter and 0.35 s leave times, publishes HG_CameraRoll on player and character, and applies camera.CFrame = camera.CFrame * CFrame.Angles(0, 0, math.rad(MoveFeel.roll)). Bound in the existing HG_RunArms render step beside armFrame.
+Checks: focused `test_movement_pass22` round 04 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:58] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 03 test model fix: 8 x 0.7 + 6 = 11.6 (TEST ONLY)**
+
+Round 03 model expected 11.5 for 8 x 0.7 + 6; corrected to 11.6. Source unchanged. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:58] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 03 test pin fix: outBank test reads the turn line, not the pause reset line (TEST ONLY)**
+
+Round 03 test selected both runner.state.outBank lines; narrowed to the line with runner.state.bank. No source change. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:57] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 03: speed bank and turn bank add and hip Z bank clamps to 14 in MovePose and MovePoseRunner (TEST ONLY)**
+
+Fault: MovePose published only the direction speed bank and MovePoseRunner.turn recomputed outBank from runner.state.bank alone, so the restored turn bank never reached the hip Z and nothing capped the combined bank at 14.
+Fix: MovePose.step keeps the speed-bank line and adds state.turnBank, clamped to plus or minus MovePose.TURN_BANK.max (14), gated to moving. MovePoseRunner.turn line 253 now adds runner.state.turnBank and clamps to 14 on the same line, so the same-frame publish includes the turn bank. Line count stays 735 and pins 193/194 and 535/536 are unchanged; stale runner outBank pin in test_movement_pass14/round02 updated.
+Checks: focused `test_movement_pass22` round 03 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:57] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 02: MovePose computes eased turn bank from yaw error, 6 walk and 9 sprint clamped 12 (TEST ONLY)**
+
+Fault: MovePose.step forced state.turnBank = 0 every frame with the comment that a turn keeps the body upright, so a turn added no bank and HG_PoseTurnBank always read 0. newState had no turnBank field.
+Fix: MovePose.step now computes the yaw error to the heading row with MovePose.shortest, clamps it to 12 degrees (MovePose.TURN_BANK = { walk = 6, sprint = 9, clamp = 12, max = 14 }), scales 6 at walk and 9 at sprint pointing into the turn, gates it to moving, and eases state.turnBank with MovePose.easePose (0.30 s enter / 0.35 s leave). newState starts turnBank = 0 and HG_PoseTurnBank publishes state.turnBank as before.
+Checks: focused `test_movement_pass22` round 02 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:56] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 01: MovePose restores direction lean, bank and waist rows removed by 3d9c0208 (TEST ONLY)**
+
+Fault: Baseline commit 3d9c0208 zeroed every MovePose.ANGLES bank, waist and lean row, so forward diagonals, strafes, back diagonals and back had no lean into turns and no waist twist. The movement lost its lean into turns that Master remembers.
+Fix: MovePose.ANGLES restored to the pre-3d9c0208 values: forwardLeft/forwardRight lean 0 bank 4 waist 6; left/right lean 2 bank 8 waist 10; backLeft/backRight lean -3 bank 4 waist 6; back lean -4; armOpen stays 0 and stride shares unchanged. Stale zero-row pins in test_movement_pass13/round08 and test_movement_pass14/round02 updated for the restored rows.
+Checks: focused `test_movement_pass22` round 01 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
 ### [2026-12-17 04:56] FROM: BUCK
 
 **claim holds; pickaxe audit pass 17 closed on the repo side: 20 fresh rounds, all TEST ONLY, 0 Play frames**
@@ -301,6 +497,7 @@ No save, no publish; 0 Studio Play frames.
 
 client/GuidePanel.luau: bindCamera() tracks CurrentCamera and reconnects ViewportSize; fit() and placeButton() run on bind; mirrored to map Client. test_map_pass19_round1 2 OK; TEST ONLY.
 No save, no publish; 0 Studio Play frames.
+
 
 ### [2026-12-17 03:50] FROM: BUCK
 

@@ -430,7 +430,8 @@ class MovementPass11Test(unittest.TestCase):
         pose = self.n.pose_code
         self.assertIn("if current == target then", pose)
         self.assertIn("return current", pose)
-        self.assertEqual(8, pose.count("MovePose.easePose("))
+        # Pass 22 adds the eased turn bank in step, so the pose file has 9 easePose calls.
+        self.assertEqual(9, pose.count("MovePose.easePose("))
         # The current call count reduction: turn has one stride ease; step has lean/outLean; tick has leanDeg.
         turn = self.turn_section()
         self.assertIn("runner.state.stride = MovePose.easePose(runner.prevStride", turn)
@@ -577,7 +578,7 @@ class MovementPass11Test(unittest.TestCase):
         self.assertAlmostEqual(4.016, self.n.stride_for(26.0, "backLeft"), places=4)
         self.assertAlmostEqual(1.632, self.n.stride_for(18.0, "backLeft") / 2, places=4)
         self.assertAlmostEqual(2.008, self.n.stride_for(26.0, "backLeft") / 2, places=4)
-        self.assertIn("backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint",
+        self.assertIn("backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint",
                       CLIP_SPEC.read_text(encoding="utf-8"))
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("[est], midpoint", "0.80", "3.264", "4.016", "Play"):

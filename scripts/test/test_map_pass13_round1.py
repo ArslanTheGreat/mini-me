@@ -20,9 +20,8 @@ class MapPass13Round1(unittest.TestCase):
         self.assertLess(self.start.index("if started then"), self.start.index("if not folder then"))
 
     def test_started_is_set_after_folder_check(self) -> None:
-        self.assertIn("started = true\n\tprops = {}", self.start)
         self.assertLess(self.start.index("if not folder then"), self.start.index("started = true"))
-        self.assertLess(self.start.index("started = true"), self.start.index("props = {}"))
+        self.assertLess(self.start.index("started = true"), self.start.index("local people = 0"))
 
     def test_missing_folder_then_retry_dresses_once(self) -> None:
         self.assertLess(self.start.index("if not folder then"), self.start.index("started = true"))

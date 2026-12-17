@@ -151,7 +151,7 @@ class MovementPass16Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 05
     def test_round05_runner_tick_rejects_nan_and_negative_dt(self) -> None:
         tick = self.section(self.runner_code, "function MovePoseRunner.tick", "function MovePoseRunner.clearTracks")
-        self.assertIn("local humanoid = runner.humanoid; if type(dt) ~= \"number\" or dt ~= dt or dt < 0 then dt = 0 end", tick)
+        self.assertIn("local humanoid = runner.humanoid; if type(dt) ~= \"number\" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end", tick)
         def raw_speed(magnitude: float, dt: float) -> float:
             if not isinstance(dt, (int, float)) or dt != dt or dt < 0:
                 dt = 0.0
@@ -245,7 +245,7 @@ class MovementPass16Test(unittest.TestCase):
         self.assertIn("dead Humanoid", attach)
         self.assertIn("no Humanoid", attach)
         self.assertIn("no HumanoidRootPart", attach)
-        self.assertIn("type(humanoid.Health) == \"number\" and not (humanoid.Health > 0)", attach)
+        self.assertIn("type(humanoid.Health) == \"number\" and (not (humanoid.Health > 0) or math.abs(humanoid.Health) == math.huge)", attach)
         def refuse(health):
             if health is None:
                 return "no Humanoid"

@@ -1034,9 +1034,9 @@ local function buildGivers()
 	local count = 0
 	for _, spec in ipairs({
 		{ boardHost, "Quest board" },
-		{ bodyOf(marlow), "Marlow" },
-		{ bodyOf(sedge), "Sedge" },
-		{ bodyOf(bram), "Bram" },
+		{ bodyOf(marlow), "Villager" },
+		{ bodyOf(sedge), "Villager" },
+		{ bodyOf(bram), "Villager" },
 	}) do
 		if attach(spec[1], spec[2]) then
 			count += 1

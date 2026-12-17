@@ -1043,6 +1043,32 @@ player.CharacterAdded:Connect(function(character)
 	probeParamsChar = nil
 	wallProbeCache = nil
 	wallProbeAt = 0
+	player:SetAttribute("HG_Vault", false)
+	player:SetAttribute("HG_VaultHeight", 0)
+	player:SetAttribute("HG_VaultSpeed", 0)
+	player:SetAttribute("HG_Slide", false)
+	player:SetAttribute("HG_SlideHeight", 0)
+	player:SetAttribute("HG_Roll", false)
+	player:SetAttribute("HG_Dash", false)
+	player:SetAttribute("HG_WallRun", false)
+	player:SetAttribute("HG_Boost", false)
+	if character then
+		character:SetAttribute("HG_Vault", false)
+		character:SetAttribute("HG_VaultHeight", 0)
+		character:SetAttribute("HG_VaultSpeed", 0)
+		character:SetAttribute("HG_Slide", false)
+		character:SetAttribute("HG_SlideHeight", 0)
+		character:SetAttribute("HG_Roll", false)
+		character:SetAttribute("HG_Dash", false)
+		character:SetAttribute("HG_WallRun", false)
+		character:SetAttribute("HG_Boost", false)
+	end
+	lastSlide = nil
+	lastSlideHeight = nil
+	lastRoll = nil
+	lastDash = nil
+	lastWallRun = nil
+	lastBoost = nil
 	preserveStanceOnSettle = true
 	task.wait(0.6)
 	if player.Character ~= character then

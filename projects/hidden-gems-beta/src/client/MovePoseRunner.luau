@@ -250,7 +250,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	runner.headingSigned = (headingSigned + 180) % 360 - 180
 	-- PASS 13: removed the unused runner.dir table; the pose reader uses runner.state, not dir.
 	runner.heading = MoveClip.directionFor(runner.headingSigned)
-	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; runner.state.yaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading; runner.state.lean = if strideRow.lean ~= 0 or (runner.prevLean or runner.state.lean) ~= 0 then MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt) else 0; runner.state.bank = if strideRow.bank ~= 0 or (runner.prevBank or runner.state.bank) ~= 0 then MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt) else 0; runner.state.waist = if strideRow.waist ~= 0 or (runner.prevWaist or runner.state.waist) ~= 0 then MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt) else 0; runner.state.armOpen = if strideRow.armOpen ~= 0 or (runner.prevArmOpen or runner.state.armOpen) ~= 0 then MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) else 0; local moving01 = math.clamp((runner.state.speed or 0) / MovePose.WALK_SPEED, 0, 1); runner.state.outBank = if moving then runner.state.bank * moving01 else 0; runner.state.outWaist = if moving then runner.state.waist * moving01 else 0; runner.state.outArmOpen = if moving then runner.state.armOpen * moving01 else 0 end
+	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; runner.state.yaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading; runner.state.lean = if strideRow.lean ~= 0 or (runner.prevLean or runner.state.lean) ~= 0 then MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt) else 0; runner.state.bank = if strideRow.bank ~= 0 or (runner.prevBank or runner.state.bank) ~= 0 then MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt) else 0; runner.state.waist = if strideRow.waist ~= 0 or (runner.prevWaist or runner.state.waist) ~= 0 then MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt) else 0; runner.state.armOpen = if strideRow.armOpen ~= 0 or (runner.prevArmOpen or runner.state.armOpen) ~= 0 then MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) else 0; local moving01 = math.clamp((runner.state.speed or 0) / MovePose.WALK_SPEED, 0, 1); runner.state.outBank = if moving then math.clamp(runner.state.bank * moving01 + (runner.state.turnBank or 0), -MovePose.TURN_BANK.max, MovePose.TURN_BANK.max) else 0; runner.state.outWaist = if moving then runner.state.waist * moving01 else 0; runner.state.outArmOpen = if moving then runner.state.armOpen * moving01 else 0 end
 	-- PASS 334: publish the eased heading so a sharp reversal cannot snap; keep baseline line count.
 	--
 	return angle
@@ -360,7 +360,7 @@ function MovePoseRunner.attach(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
 		return refuse(character, "no Humanoid")
-	end; if type(humanoid.Health) == "number" and not (humanoid.Health > 0) then return refuse(character, "dead Humanoid") end
+	end; if type(humanoid.Health) == "number" and (not (humanoid.Health > 0) or math.abs(humanoid.Health) == math.huge) then return refuse(character, "dead Humanoid") end
 	local root = character:FindFirstChild("HumanoidRootPart")
 	if not root then
 		return refuse(character, "no HumanoidRootPart")
@@ -437,7 +437,7 @@ end
 
 -- One frame for one character: read the move, step the pose, and write it only while the character moves.
 function MovePoseRunner.tick(runner, dt: number)
-	local humanoid = runner.humanoid; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end
+	local humanoid = runner.humanoid; if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
 	local root = runner.root
 	if not humanoid or not humanoid.Parent or not root or not root.Parent or not (type(humanoid.Health) == "number" and humanoid.Health > 0) or (type(humanoid.Health) == "number" and math.abs(humanoid.Health) == math.huge) then
 		MovePoseRunner.detach(runner.character)
@@ -593,11 +593,11 @@ function MovePoseRunner.stepLiftTarget(runner, moveX, moveZ, speed)
 	end
 	local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
 	local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
-	local len = math.sqrt(x * x + z * z)
-	if len < 0.0001 then
-		return 0
-	end
-	local unit = Vector3.new(x / len, 0, z / len)
+			local scale = math.max(math.abs(x), math.abs(z))
+		if scale < 0.0001 then return 0 end
+		local nx, nz = x / scale, z / scale
+		local m = math.sqrt(nx * nx + nz * nz); if m < 0.0001 then return 0 end; local len = scale * m
+		local unit = Vector3.new(nx / m, 0, nz / m)
 	local lift = MovePose.STEP_LIFT
 	local reach = math.min(lift.ahead, lift.reach)
 	local params = RaycastParams.new()
@@ -634,8 +634,8 @@ function MovePoseRunner.publishFeel(runner, moveX, moveZ)
 	local camera = workspace.CurrentCamera
 	local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
 	local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
-	local len = math.sqrt(x * x + z * z)
-	if len > 0.0001 then
+			local scale = math.max(math.abs(x), math.abs(z)); local nx, nz = (if scale > 0 then x / scale else 0), (if scale > 0 then z / scale else 0); local m = math.sqrt(nx * nx + nz * nz)
+		if m > 0.0001 then
 		local flat
 		if camera then
 			local look = camera.CFrame.LookVector
@@ -651,7 +651,7 @@ function MovePoseRunner.publishFeel(runner, moveX, moveZ)
 		end
 		flat = flat.Unit
 		local left = Vector3.new(0, 1, 0):Cross(flat)
-		side = (x / len) * left.X + (z / len) * left.Z
+					side = (nx / m) * left.X + (nz / m) * left.Z
 	end
 	character:SetAttribute("HG_PoseSide", MovePose.roundProof(side, 100))
 end

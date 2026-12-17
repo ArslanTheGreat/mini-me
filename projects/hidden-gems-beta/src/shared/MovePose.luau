@@ -52,22 +52,22 @@ MovePose.DIRECTIONS = {
 }
 
 -- The pose per direction, in degrees, on top of the walk or run clip. All small on purpose:
---   lean     torso pitch, positive tips forward. PASS 180: the three forward rows are 0. A run's 9 degrees and a
---            sprint's 32 are the SPEED lean, and a fixed 4 on top of them read 13 at a run and 35 at a sprint.
---   bank     torso roll, positive rolls toward the character's left
---   waist    torso twist, positive turns the chest to the left
+--   lean     torso pitch, positive tips forward. A run's 9 degrees and a sprint's 32 are the SPEED lean,
+--            and the direction rows add only the small strafe/back pitch.
+--   bank     torso roll, positive rolls left; PASS 22 restored diagonal 4, strafe 8, back-diagonal 4 (3d9c0208 removed them).
+--   waist    torso twist, positive turns the chest to the left: 6 diagonals, 10 strafes (PASS 22).
 --   armOpen  the shoulder's Z, how far the arms come off the body. CLIP-SPEC part 1 reads 0 in every
 --            direction: the clip's strafe does not open the arms, and an open here was read as the fold.
 --   stride   how much of the clip's stride this direction keeps, 1 is the full forward stride
 MovePose.ANGLES = {
 	forward = { yaw = 0, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 1.00 },
-	forwardLeft = { yaw = 45, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.95 },
-	left = { yaw = 90, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.85 },
-	backLeft = { yaw = 135, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.80 },
-	back = { yaw = 180, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.75 },
-	backRight = { yaw = -135, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.80 },
-	right = { yaw = -90, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.85 },
-	forwardRight = { yaw = -45, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 0.95 },
+	forwardLeft = { yaw = 45, lean = 0, bank = 4, waist = 6, armOpen = 0, stride = 0.95 },
+	left = { yaw = 90, lean = 2, bank = 8, waist = 10, armOpen = 0, stride = 0.85 },
+	backLeft = { yaw = 135, lean = -3, bank = 4, waist = 6, armOpen = 0, stride = 0.80 },
+	back = { yaw = 180, lean = -4, bank = 0, waist = 0, armOpen = 0, stride = 0.75 },
+	backRight = { yaw = -135, lean = -3, bank = -4, waist = -6, armOpen = 0, stride = 0.80 },
+	right = { yaw = -90, lean = 2, bank = -8, waist = -10, armOpen = 0, stride = 0.85 },
+	forwardRight = { yaw = -45, lean = 0, bank = -4, waist = -6, armOpen = 0, stride = 0.95 },
 }
 
 -- The lean a speed adds, in degrees: 3 at a walk and 8 at a sprint, smooth between. The clips show a
@@ -178,7 +178,7 @@ function MovePose.newState()
 		outSprint = 0,
 		outDirection = "forward",
 		outSpeed = 0,
-		outTuck = 0, tuckLegsWritten = false,
+		outTuck = 0, turnBank = 0, tuckLegsWritten = false,
 	}
 end
 -- One frame. `input` is { moveX, moveZ, speed, sprint, heading }; heading is the camera-relative ANGLES
@@ -233,8 +233,13 @@ function MovePose.step(state, input, dt: number)
 	state.speed = MovePose.ease(state.speed or 0, speed, dt, speedEase)
 	local leanTarget = if state.trueSpeed > 0.6 then MovePose.leanFor(state.trueSpeed) else 0
 	state.leanSpeed = MovePose.easePose(state.leanSpeed, leanTarget, dt)
-	-- The body has no sideways bank. A turn keeps the body upright; the lean is travel pitch only.
-	state.turnBank = 0
+	-- PASS 22: lean into turns restored (removed by baseline 3d9c0208). A turn banks the body into the
+	-- turn: 6 degrees at walk, 9 at sprint, from the yaw error to the heading row clamped to 12.
+	local bankYaw = if type(input.heading) == "string" and MovePose.ANGLES[input.heading] then MovePose.ANGLES[input.heading].yaw else state.yaw
+	local bankError = math.clamp(MovePose.shortest(state.yaw, bankYaw), -MovePose.TURN_BANK.clamp, MovePose.TURN_BANK.clamp)
+	local bankSprint = math.clamp((speed - MovePose.WALK_SPEED) / (MovePose.SPRINT_SPEED - MovePose.WALK_SPEED), 0, 1)
+	local bankTarget = if moving then (bankError / MovePose.TURN_BANK.clamp) * (MovePose.TURN_BANK.walk + (MovePose.TURN_BANK.sprint - MovePose.TURN_BANK.walk) * bankSprint) else 0
+	state.turnBank = MovePose.easePose(state.turnBank or 0, bankTarget, dt)
 
 	-- 4. the pose angles ease toward the direction's numbers: in over 0.30 s, out over 0.35 s.
 	-- Pass 10: the runner defers these five rows to MovePoseRunner.turn, which eases them from the
@@ -254,6 +259,7 @@ function MovePose.step(state, input, dt: number)
 	local leanNow = (state.leanSpeed + beat) * (if moving then moving01 else 0)
 	state.outLean = MovePose.easePose(state.outLean or 0, leanNow, dt)
 	state.outBank = state.bank * (if moving then moving01 else 0)
+	state.outBank = if moving then math.clamp(state.outBank + state.turnBank, -MovePose.TURN_BANK.max, MovePose.TURN_BANK.max) else 0
 	state.outWaist = state.waist * (if moving then moving01 else 0)
 	state.outArmOpen = state.armOpen * (if moving then moving01 else 0)
 	state.outStride = state.stride
@@ -528,6 +534,10 @@ function MovePose.legDirection(offset: number, lifted: number, axisRight: number
 	local sinA = math.sin(angle)
 	return sinA * axR, -math.cos(angle), -sinA * axF
 end
+
+-- PASS 22: lean-into-turn restoration. Turn bank: 6 at walk, 9 at sprint, yaw error clamped to 12
+-- degrees; speed bank and turn bank add and the hip Z bank is clamped to 14 degrees.
+MovePose.TURN_BANK = { walk = 6, sprint = 9, clamp = 12, max = 14 }
 
 -- PASS 13: symmetric proof rounding. Half-way ties move away from zero on both signs,
 -- while non-tie values keep the same one-decimal / two-decimal result as before.

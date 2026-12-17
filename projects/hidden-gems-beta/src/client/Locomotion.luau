@@ -158,6 +158,8 @@ RunService.Heartbeat:Connect(function()
 	if wanted ~= current then
 		current = wanted
 		report()
+	elseif humanoid.WalkSpeed ~= humanoid.WalkSpeed or math.abs(humanoid.WalkSpeed) == math.huge then
+		-- PASS 22: non-finite WalkSpeed does not report every frame.
 	elseif humanoid.WalkSpeed ~= lastWalkSpeed then
 		report()
 	end
