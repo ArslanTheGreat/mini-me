@@ -99,4 +99,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round12.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - Deep Well portal lights lowered below glare
+
+- **Fault / gap:** `server/DeepWell.luau` ran the portal face PointLight at Brightness 2.4 and the beam PointLight at Brightness 1.6 in both BETA and map copies, well above the rest of the night palette, so the Deep Well portal bloomed white and washed out the violet stone frame and glass beam.
+- **Fix:** Lowered the portal face light to Brightness 1.25 and the beam light to Brightness 1.15 in both BETA and map copies; kept Range 30/40, violet colours, transparency and non-colliding portal geometry unchanged.
+- **Test:** `scripts/test/test_world_pass2_round13.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

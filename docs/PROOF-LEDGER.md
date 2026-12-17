@@ -1395,4 +1395,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 3 | 9 | Fault: BETA UndergroundLight accepted NaN/inf Vector3 cave zone attributes. Fix: added finiteBoxPoint guard for Min/Max attributes like map. | 6bd6bae5 | TEST ONLY |
 | world pass 3 | 10 | Fault: BETA UndergroundLight did not save/restore Atmosphere density/haze/color, so cave haze could linger outside. Fix: added surface atmos fields and saved fallback restore like map. | d79a57ab | TEST ONLY |
 | world pass 3 | 11 | Fault: WorldMotion forge glow ran Brightness 1.3. Fix: lowered ForgeGlow to 1.15 in BETA and map, keeping Range 30 and warm colour. | 14342bbf | TEST ONLY |
-| world pass 3 | 12 | Fault: TravelDoors door lamp ran Brightness 1.4. Fix: lowered lintel gem lamp to 1.15 in BETA and map, keeping Range 20, colour and prompt. | pending | TEST ONLY |
+| world pass 3 | 12 | Fault: TravelDoors door lamp ran Brightness 1.4. Fix: lowered lintel gem lamp to 1.15 in BETA and map, keeping Range 20, colour and prompt. | 1823bbdd | TEST ONLY |
+| world pass 3 | 13 | Fault: DeepWell portal face 2.4 and beam 1.6 brightness caused glare. Fix: face 1.25 and beam 1.15 in BETA and map, ranges/colours kept. | pending | TEST ONLY |

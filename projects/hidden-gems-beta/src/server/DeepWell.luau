@@ -383,7 +383,7 @@ local function buildPortal(): Model
 	faceLight.Name = "PortalGlow"
 	faceLight.Color = Color3.fromRGB(150, 110, 255)
 	faceLight.Range = 30
-	faceLight.Brightness = 2.4
+	faceLight.Brightness = 1.25
 	faceLight.Parent = face
 
 	-- a beam that can be seen from the street
@@ -392,7 +392,7 @@ local function buildPortal(): Model
 	local beamLight = Instance.new("PointLight")
 	beamLight.Color = Color3.fromRGB(160, 120, 255)
 	beamLight.Range = 40
-	beamLight.Brightness = 1.6
+	beamLight.Brightness = 1.15
 	beamLight.Parent = beam
 
 	-- sign

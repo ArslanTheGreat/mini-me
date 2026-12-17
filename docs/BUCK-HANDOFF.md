@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:12 Central (Thursday) (BUCK) - world audit pass 2 round 13 (TEST ONLY)
+
+- **Round 13:** DeepWell portal face/beam lights in BETA and map now use Brightness 1.25/1.15 (was 2.4/1.6), ranges and colours kept; copies identical; test_world_pass3_round13 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:12 Central (Thursday) (BUCK) - world audit pass 2 round 12 (TEST ONLY)
 
 - **Round 12:** TravelDoors lintel lamp in BETA and map now uses Brightness 1.15 (was 1.4) with Range 20 and prompt unchanged; copies identical; test_world_pass3_round12 failed first then 2 OK.
