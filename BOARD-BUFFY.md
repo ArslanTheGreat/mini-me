@@ -13154,5 +13154,5 @@ Pickaxe feel pass 6 round 20/20: Pass 6 close-out. Set FEEL_PASS 6 in PickaxeCar
 <!-- pickaxe-feel-pass6:end -->
 
 <!-- pickaxe-feel-pass7:start -->
-Pickaxe feel pass 7 round 06/20: Walk stop settle. Add WALK_STOP 0.014 and WALK_STOP_BLEND 0.12, detect the walk target dropping below 0.05 from above 0.2 into st.walkStop, dip the carry by it, expose walkStop in the pose and HG_PickCarryWalkStop, and reset the fields in attach. Focused test test_pickaxe_feel_pass7_round06.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 7 round 07/20: Landing rebound move cut. Add LAND_REBOUND_MOVE_CUT 0.4 and damp rebound by clamp(1 - (pace + run) * reboundMoveCut, 0.5, 1) before lift adds it. Focused test test_pickaxe_feel_pass7_round07.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass7:end -->

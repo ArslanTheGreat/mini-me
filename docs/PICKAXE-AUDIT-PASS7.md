@@ -45,3 +45,10 @@
 - Fix: Add WALK_STOP 0.014 and WALK_STOP_BLEND 0.12, detect the walk target dropping below 0.05 from above 0.2 into st.walkStop, dip the carry by it, expose walkStop in the pose and HG_PickCarryWalkStop, and reset the fields in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round06.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 07: Landing rebound move cut
+
+- Fault: A moving landing kept the full standing rebound bounce, so running landings popped back up too far.
+- Fix: Add LAND_REBOUND_MOVE_CUT 0.4 and damp rebound by clamp(1 - (pace + run) * reboundMoveCut, 0.5, 1) before lift adds it.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round07.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
