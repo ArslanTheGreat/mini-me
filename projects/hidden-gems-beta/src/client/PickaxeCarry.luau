@@ -92,6 +92,7 @@ PickaxeCarry.BACK_START = 0.02
 PickaxeCarry.BACK_START_BLEND = 0.10
 PickaxeCarry.PIVOT_RECOVER = 0.16
 PickaxeCarry.AIR_FALL = 0.025
+PickaxeCarry.IDLE_MOVE_CUT = 0.6
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -587,6 +588,12 @@ local function feelPose(st, clock, weight)
 	local run = if isFiniteNumber(st.run) then math.clamp(st.run, 0, 1) else 0
 	local air = if isFiniteNumber(st.air) then math.clamp(st.air, 0, 1) else 0
 	local idle = PickaxeCarry.idleLift(t)
+	local idleMoveCut = tonumber(PickaxeCarry.IDLE_MOVE_CUT) or 0.6
+	if not isFiniteNumber(idleMoveCut) or idleMoveCut < 0 then
+		idleMoveCut = 0.6
+	end
+	local idleCut = math.clamp(1 - (pace + run) * idleMoveCut, 0.2, 1)
+	idle = idle * idleCut
 	local walkRate = tonumber(PickaxeCarry.WALK_RATE) or 9.5
 	if not isFiniteNumber(walkRate) then
 		walkRate = 9.5
