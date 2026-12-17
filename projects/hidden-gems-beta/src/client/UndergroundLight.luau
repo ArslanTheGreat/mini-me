@@ -203,7 +203,7 @@ local function leave(name)
 	fadeTo(surface, nil)
 	-- the clock comes back from the server's own hour, so the sun returns where the town has it
 	local hour = workspace:GetAttribute("HG_Hour")
-	if type(hour) == "number" then
+	if type(hour) == "number" and hour == hour and hour ~= math.huge and hour ~= -math.huge then
 		Lighting.ClockTime = hour
 	end
 	workspace:SetAttribute("HG_CaveArea", nil)

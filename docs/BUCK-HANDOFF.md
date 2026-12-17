@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:47 Central (Thursday) (BUCK) - world audit pass 4 round 7 (TEST ONLY)
+
+- **Round 7:** BETA `src/client/UndergroundLight.luau` leave now rejects NaN/infinite HG_Hour before ClockTime restore; test_world_pass4_round7 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:45 Central (Thursday) (BUCK) - world audit pass 4 round 6 (TEST ONLY)
 
 - **Round 6:** BETA `src/server/FallSave.luau` FallControl now guards `not who` returning 0/nil; test_world_pass4_round6 failed first then 2 OK.

@@ -51,4 +51,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round6.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - BETA UndergroundLight leave rejects non-finite surface hour
+
+- **Fault / gap:** BETA `UndergroundLight.luau` leave restored `Lighting.ClockTime` from any number `HG_Hour`, so a NaN or infinite hour attribute could set an invalid surface clock.
+- **Fix:** BETA leave now requires `type(hour) == "number"` plus self-equality and finite-bounds checks before writing `Lighting.ClockTime`, matching the map copy.
+- **Test:** `scripts/test/test_world_pass4_round7.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

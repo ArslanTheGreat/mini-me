@@ -1,3 +1,9 @@
+### [2026-12-17 14:47] FROM: BUCK
+
+**claim holds; world pass 4 round 7: BETA UndergroundLight leave rejects non-finite hour (TEST ONLY)**
+
+BETA UndergroundLight.luau leave now checks HG_Hour is a finite number before restoring Lighting.ClockTime, matching map; surface fade kept. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:45] FROM: BUCK
 
 **claim holds; world pass 4 round 6: BETA FallControl missing-player guard added (TEST ONLY)**
