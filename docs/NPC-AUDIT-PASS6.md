@@ -1,0 +1,58 @@
+# NPC audit - pass 6 on the v794 baseline (2026-12-17, BUCK)
+
+**Status: IN PROGRESS - TEST ONLY, 0 Studio Play frames.** No save, no publish.
+`SAVE-LOCK.md` read only, never edited. Pass 6 keeps R6 only, joint C0 only, never
+`Right Shoulder.Transform`, no R15, no Boofy read-only file edit and no other lane edit.
+Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
+
+## Rounds
+
+## Round 1 - area tag lowercased
+
+- **Fault / gap:** People.build trimmed the area tag but kept its case, so "  Forge  " stored PersonArea "Forge" and missed the forge face and colour defaults. Fix: areaName is lowercased before the town fallback.
+- **Test:** `scripts/test/test_npc_pass6_round01.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - area skin palette
+
+- **Fault / gap:** People.build used one default skin everywhere, so forge, shop, well, plaza and street folk shared the same tone unless each config named a skin. Fix: AREA_SKIN gives each area its own default while explicit skin still wins and town keeps 232,196,168.
+- **Test:** `scripts/test/test_npc_pass6_round02.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - area face accent colour
+
+- **Fault / gap:** People.build fell back to the shirt colour for mouth and brow when cfg.accent and cfg.hair were absent, so area faces had no palette of their own. Fix: AREA_ACCENT supplies the default face colour; explicit accent or hair still wins.
+- **Test:** `scripts/test/test_npc_pass6_round03.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - idle breathing scale by role
+
+- **Fault / gap:** Every idle person breathed with the same shoulder swing, so seated folk and walkers had identical chest motion. Fix: People.stand stores a breathScale from PersonRole and animateIdle scales the breath wave by it.
+- **Test:** `scripts/test/test_npc_pass6_round04.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - paused walker stops bob and roll
+
+- **Fault / gap:** A paused or slow walker still used the idle walk phase, so legs, shoulders and head kept swinging and bobbing while almost stationary. Fix: animateWalk derives stride from moving and applies it to leg amp, shoulder roll and neck bob.
+- **Test:** `scripts/test/test_npc_pass6_round05.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - walk root C0 roll
+
+- **Fault / gap:** The walk gait rolled shoulders and hips but the RootJoint never leaned with the stride, so the whole body stayed stiff. Fix: animateWalk adds a small RootJoint C0 roll scaled by swing and stride; no joint Transform is written.
+- **Test:** `scripts/test/test_npc_pass6_round06.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - shoulder roll scales with speed
+
+- **Fault / gap:** The walk shoulder roll used one fixed 1.2 degrees at every speed, so slow walkers and fast walkers rolled the same. Fix: shoulder roll multiplies by a speed clamp while keeping the pinned math.rad(1.2) * swing base.
+- **Test:** `scripts/test/test_npc_pass6_round07.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - idle sway scale by area
+
+- **Fault / gap:** Every idle person swayed the same 1.4 degrees regardless of area, so a forge smith and a plaza sitter looked equally loose. Fix: People.stand stores swayScale by area and animateIdle scales the sway wave by it while attentive people still hold still.
+- **Test:** `scripts/test/test_npc_pass6_round08.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->

@@ -230,6 +230,9 @@ function PickaxeCarry.targetFor(tool, character): number
 	if not tool or not character or not character.Parent then
 		return 0
 	end
+	if not tool:IsA("Tool") then
+		return 0
+	end
 	if tool.Enabled == false then
 		return 0
 	end
@@ -1329,7 +1332,7 @@ local function resolve(st)
 	if not arm:IsA("BasePart") or not torso:IsA("BasePart") then
 		return nil
 	end
-	local joint = handle:FindFirstChild("HGGrip")
+	local joint = handle:FindFirstChild("HGGrip") or arm:FindFirstChild("HGGrip")
 	if not joint or not joint:IsA("Motor6D") then
 		return nil
 	end
@@ -1578,7 +1581,7 @@ function PickaxeCarry.attach(tool, character)
 	if not character or not character.Parent then
 		return nil
 	end
-	if not tool then
+	if not tool or not tool:IsA("Tool") then
 		return nil
 	end
 	if tool.Enabled == false then
@@ -1610,8 +1613,12 @@ function PickaxeCarry.attach(tool, character)
 	if type(health) ~= "number" or not (health > 0) or health == math.huge or health == -math.huge then
 		return nil
 	end
+	local arm = character:FindFirstChild("Right Arm")
 	local joint = handle:FindFirstChild("HGGrip")
-	if not joint or not joint:IsA("Motor6D") then
+	if not joint and arm then
+		joint = arm:FindFirstChild("HGGrip")
+	end
+	if not joint or not joint:IsA("Motor6D") or joint.Part1 ~= handle then
 		return nil
 	end
 	local attr = joint:GetAttribute("GripC0")
