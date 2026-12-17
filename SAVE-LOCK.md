@@ -2,11 +2,17 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 03:12 UTC
-RELEASED BY:
+HOLDER: none
+SINCE:
+RELEASED BY: PARTNER (Buffy)
 EXPIRES:
-PUBLISHED: BETA saved v781, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v781.
+PUBLISHED: BETA saved v784, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v784.
+
+## Release from PARTNER (Buffy), 2026-12-17 03:50 UTC
+Round 13 on BETA place 102583151469622 saved once through `save_place` as version **784** (ACK: location TeamCreate, status Saved, version 784, message "Saved to Roblox."; previous saved was v781; Team Create may add intermediate versions). Published stays version **681**; nothing published. Lock released.
+Saved edits: live `ServerScriptService.TravelDoors.Enabled=false`; live+repo `BetaClient.DeepWellClient`, `GearPanel`, `GirlCompanions` `findWait` polling (no top-level/timed WaitForChild); live+repo `BetaServer.PhysicalMining` pooled Chip CastShadow=false; live+repo `BetaServer.NpcTalk` display-name prompt text; live+repo `VillageCavern` 5 shaft lanterns with ShaftGlow PointLights; live `HG_DeepCavern` 4 Round13CaveGlow lights on PoolRimE/S/W and Ramp; live `HG_Town_G0` 9 Interior lanterns + 9 hangers with InteriorGlow lights; live+repo `GuidanceHud` responsive narrow/landscape layout and viewport guard; live+repo `FieldBag` compact landscape shop layout. Repo source sync on origin/main updates those 8 files plus round 13 proof.
+Play: root TravelDoors gone, HG_TravelDoors 2 Rifts/0 Door parts, 0 legacy prompts; 15 chips 0 CastShadow; 11 NPC prompts 0 raw names; CavernShaft 88 steps 0 dark max 19.7; DeepCavern rims/ramp distance 0; town 9 rooms nearest light 6.4-8; Client LogService 89 entries 0 WaitForChild/error lines; phone iPhone 17 Pro Portrait 401x778 and LandscapeRight 750x381 GuideHud/FieldBag bounds all inside screen, restored Portrait and default simulator. FieldBag opened by module; real BAG tap not simulated. HG_DeepTrail 2 minor dark samples remain.
+Proof at `captures/map-audit-r6-close/round-13/`. Round 13 DONE; round 14 not started.
 
 ## Lock from PARTNER (Buffy), 2026-12-17 03:12 UTC
 Lock taken for map audit round 13 on BETA place 102583151469622 only: stop the legacy root TravelDoors script from starting old doors in the Rift map or disable it cleanly and check in Play that old doors never appear; fix or remove the 3 non-fatal client WaitForChild warnings (DeepWellRemotes, GirlCardRemotes, GearRemotes); set pooled HG_HitPool.Chip CastShadow=false and confirm in Play; then continue the 20-round audit on BETA parts not checked in Play yet: Deep Well area, dark cave and vault paths, town buildings inside, signs and prompts, phone-size gameplay checks; fix what is wrong in the same round and prove in Play; save once with save_place at the end of the round, release the lock, post proof on origin and round 13 on BOARD-BOOFY. Do not edit or save Hollow Lanterns or Lost Meridian. Not publishing.

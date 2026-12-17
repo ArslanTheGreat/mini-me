@@ -93,12 +93,19 @@ function NpcTalk.start()
 			return false
 		end
 		model:SetAttribute("HG_TalkDressed", true)
+		local humanoid = model:FindFirstChildOfClass("Humanoid")
+		local displayName = humanoid and humanoid.DisplayName or ""
+		if type(displayName) ~= "string" or displayName == "" or displayName == "Humanoid" then
+			displayName = string.gsub(model.Name, "^Person_", "")
+			displayName = string.gsub(displayName, "^Girl_", "")
+			displayName = string.gsub(displayName, "_", " ")
+		end
 		local prompt = model:FindFirstChild("HG_TalkPrompt")
 		if not prompt then
 			prompt = Instance.new("ProximityPrompt")
 			prompt.Name = "HG_TalkPrompt"
 			prompt.ActionText = "Talk"
-			prompt.ObjectText = model.Name
+			prompt.ObjectText = displayName
 			prompt.HoldDuration = 0
 			prompt.MaxActivationDistance = NpcTalk.REACH
 			prompt.RequiresLineOfSight = false
@@ -106,6 +113,7 @@ function NpcTalk.start()
 			prompt.Parent = model
 			prompts += 1
 		end
+		prompt.ObjectText = displayName
 		local said = model:FindFirstChild("HG_LastLine")
 		if not said then
 			said = Instance.new("StringValue")

@@ -245,10 +245,14 @@ local function fit(p)
 		limit.MaxSize=Vector2.new(p.bag.w,p.bag.h)
 		H.place(panel,p.bag)
 	else
+		-- Round 13: on a short phone screen (landscape), keep the shop list visible: use the safe
+		-- area above the bottom edge instead of reserving H.BagHeight below a full-height panel.
+		local compact=p.h<480
+		local topPad=if compact then 8 else H.SafeTop+U.margin
+		local bottomPad=if compact then U.margin else H.BagHeight
 		panel.AnchorPoint=Vector2.new(.5,1)
-		panel.Position=UDim2.new(.5,0,1,-U.margin)
-		panel.Size=UDim2.new(1,-2*U.margin,1,-H.SafeTop-U.margin-H.BagHeight)
-		panel.Position=UDim2.new(.5,0,1,-H.BagHeight)
+		panel.Position=UDim2.new(.5,0,1,-bottomPad)
+		panel.Size=UDim2.new(1,-2*U.margin,1,-topPad-bottomPad)
 	end
 	for _,v in {title,wallet,note} do v.Parent=if small then header else panel end
 	local h=if small then H.HeadHeight/2 else U.top

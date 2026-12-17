@@ -14,9 +14,17 @@ local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local CardArt = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CardArt"))
-local remotes = ReplicatedStorage:WaitForChild("GirlCardRemotes")
-local StateFn = remotes:WaitForChild("State")
-local changedEvent = remotes:WaitForChild("Changed")
+local function findWait(parent: Instance, name: string)
+	local found = parent:FindFirstChild(name)
+	while not found do
+		task.wait(0.5)
+		found = parent:FindFirstChild(name)
+	end
+	return found
+end
+local remotes = findWait(ReplicatedStorage, "GirlCardRemotes")
+local StateFn = findWait(remotes, "State")
+local changedEvent = findWait(remotes, "Changed")
 
 local state = { girls = {}, party = { "miner" } }
 local cardsOn = true

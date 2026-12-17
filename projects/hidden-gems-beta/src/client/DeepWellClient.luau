@@ -9,10 +9,18 @@ local TweenService = game:GetService("TweenService")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
-local remotes = ReplicatedStorage:WaitForChild("DeepWellRemotes")
-local getState = remotes:WaitForChild("GetState")
-local pullRemote = remotes:WaitForChild("Pull")
-local openRemote = remotes:WaitForChild("Open")
+local function findWait(parent: Instance, name: string)
+	local found = parent:FindFirstChild(name)
+	while not found do
+		task.wait(0.5)
+		found = parent:FindFirstChild(name)
+	end
+	return found
+end
+local remotes = findWait(ReplicatedStorage, "DeepWellRemotes")
+local getState = findWait(remotes, "GetState")
+local pullRemote = findWait(remotes, "Pull")
+local openRemote = findWait(remotes, "Open")
 
 -- the bible rank colours, identical to the seams, the tags and the drops
 local RANK_COLORS = {
@@ -681,9 +689,9 @@ end
 -- The well calls out when the balance first covers a pull.
 local readyToast = nil
 local readyToken = 0
-local readyFolder = game:GetService("ReplicatedStorage"):WaitForChild("DeepWellRemotes", 20)
+local readyFolder = game:GetService("ReplicatedStorage"):FindFirstChild("DeepWellRemotes")
 if readyFolder then
-	local readyEvent = readyFolder:WaitForChild("Ready", 20)
+	local readyEvent = readyFolder:FindFirstChild("Ready")
 	local toast = Instance.new("TextLabel")
 	toast.Name = "Ready"
 	toast.AnchorPoint = Vector2.new(0.5, 0)

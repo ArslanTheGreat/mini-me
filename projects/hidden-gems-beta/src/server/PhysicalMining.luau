@@ -286,6 +286,7 @@ local function parkChip(piece: BasePart)
 	piece.Anchored = true
 	piece.CanCollide = false
 	piece.Transparency = 1
+	piece.CastShadow = false
 	piece.CFrame = PARK
 	piece.AssemblyLinearVelocity = Vector3.zero
 	piece.AssemblyAngularVelocity = Vector3.zero
@@ -334,6 +335,7 @@ local function ensurePool()
 		piece.TopSurface = Enum.SurfaceType.Smooth
 		piece.BottomSurface = Enum.SurfaceType.Smooth
 		piece.Transparency = 1
+		piece.CastShadow = false
 		piece.CFrame = PARK
 		piece.Parent = folder
 		table.insert(chipSlots, { part = piece, token = 0, tween = nil })

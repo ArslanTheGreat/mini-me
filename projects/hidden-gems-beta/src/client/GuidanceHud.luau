@@ -171,23 +171,79 @@ guideLines.Parent = guidePanel
 -- Pass 144: the one close button, 100 x 26 in the top right corner, from Shared/CloseButton
 local guideClose = CloseButton.make(guidePanel)
 
--- Pass 8 round 10: fit the three panels inside a 320 px phone and rebind on camera swap.
+-- Round 13: fit the three panels inside a 320 px phone, wrap narrow quest text and rebind on
+-- camera swaps and viewport changes (some devices did not fire ViewportSize on rotate).
 local function layout()
 	local camera = workspace.CurrentCamera
 	local viewport = camera and camera.ViewportSize or Vector2.new(320, 568)
 	local width = math.min(566, math.max(280, viewport.X - 24))
+	local narrow = width < 460
 	local guideHeight = math.min(250, math.max(150, viewport.Y - 360 - 12))
-	panel.Size = UDim2.fromOffset(width, 96)
+	panel.Size = UDim2.fromOffset(width, narrow and 114 or 96)
 	field.Size = UDim2.fromOffset(width, 118)
 	guidePanel.Size = UDim2.fromOffset(width, guideHeight)
 	guideLines.Size = UDim2.new(1, -32, 0, math.min(160, math.max(80, guideHeight - 50)))
+	if narrow then
+		questTitle.Position = UDim2.fromOffset(14, 8)
+		questTitle.Size = UDim2.new(1, -126, 0, 28)
+		questTitle.TextScaled = true
+		questLine.Position = UDim2.fromOffset(14, 40)
+		questLine.Size = UDim2.new(1, -28, 0, 34)
+		questLine.TextWrapped = true
+		questLine.TextSize = 14
+		questProg.Position = UDim2.fromOffset(14, 82)
+		rewardChip.AnchorPoint = Vector2.new(1, 0)
+		rewardChip.Position = UDim2.new(1, -10, 0, 10)
+		rewardChip.Size = UDim2.fromOffset(104, 32)
+		rewardLabel.TextSize = 15
+		stepDot.Position = UDim2.new(1, -8, 0, 48)
+	else
+		questTitle.Position = UDim2.fromOffset(16, 8)
+		questTitle.Size = UDim2.new(1, -170, 0, 26)
+		questTitle.TextScaled = false
+		questLine.Position = UDim2.fromOffset(16, 36)
+		questLine.Size = UDim2.new(1, -186, 0, 20)
+		questLine.TextWrapped = false
+		questLine.TextSize = 16
+		questProg.Position = UDim2.fromOffset(16, 62)
+		rewardChip.AnchorPoint = Vector2.new(1, 0.5)
+		rewardChip.Position = UDim2.new(1, -12, 0.5, 0)
+		rewardChip.Size = UDim2.fromOffset(150, 42)
+		rewardLabel.TextSize = 18
+		stepDot.Position = UDim2.new(1, -12, 0, 10)
+	end
+	for _, row in ipairs(rows) do
+		if narrow then
+			row.text.Size = UDim2.new(0, 132, 1, 0)
+			row.prog.Position = UDim2.fromOffset(138, 0)
+			row.prog.Size = UDim2.new(0, 64, 1, 0)
+			row.time.Position = UDim2.fromOffset(208, 0)
+			row.time.Size = UDim2.new(0, 137, 1, 0)
+		else
+			row.text.Size = UDim2.new(0, 240, 1, 0)
+			row.prog.Position = UDim2.fromOffset(250, 0)
+			row.prog.Size = UDim2.new(0, 90, 1, 0)
+			row.time.Position = UDim2.fromOffset(340, 0)
+			row.time.Size = UDim2.new(0, 210, 1, 0)
+		end
+	end
 end
 
+local lastViewport = Vector2.new(-1, -1)
 local boundCamera = nil
 local cameraConnection = nil
+local function checkViewport()
+	local camera = workspace.CurrentCamera
+	local viewport = camera and camera.ViewportSize or Vector2.new(320, 568)
+	if viewport.X ~= lastViewport.X or viewport.Y ~= lastViewport.Y then
+		lastViewport = viewport
+		layout()
+	end
+end
 local function bindCamera()
 	local camera = workspace.CurrentCamera
 	if camera == boundCamera and cameraConnection then
+		checkViewport()
 		return
 	end
 	if cameraConnection then
@@ -196,7 +252,10 @@ local function bindCamera()
 	end
 	boundCamera = camera
 	if camera and camera.GetPropertyChangedSignal then
-		cameraConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
+		cameraConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(checkViewport)
+	end
+	if camera then
+		lastViewport = camera.ViewportSize
 	end
 	layout()
 end
@@ -204,6 +263,7 @@ if workspace.GetPropertyChangedSignal then
 	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
 end
 bindCamera()
+RunService.Heartbeat:Connect(checkViewport)
 
 local GUIDE_LINES = {
 	"1. Swing at a seam three times to break it.",

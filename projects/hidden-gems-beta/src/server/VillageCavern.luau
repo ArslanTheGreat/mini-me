@@ -1013,6 +1013,23 @@ function Cavern.start()
 		stairs(shaft, "Stair " .. tier.id, Cavern.ENTRY.X, above.z1 - 2, above.floor, tier.z0, tier.floor, 12, STONE, Enum.Material.Cobblestone, false)
 	end
 
+	-- Round 13: warm lanterns on the long stairs so no step is more than 22 studs from a light.
+	for _, stop in ipairs({ { -40, 964 }, { -55, 979 }, { -70, 994 }, { -86, 1068 }, { -102, 1084 } }) do
+		local lamp = part(shaft, "Shaft lantern", Vector3.new(0.8, 1.0, 0.8), CFrame.new(Cavern.ENTRY.X + 5.5, stop[1] + 5, stop[2]), Color3.fromRGB(255, 204, 132), Enum.Material.Neon)
+		lamp.Anchored = true
+		lamp.CanCollide = false
+		lamp.CanQuery = false
+		lamp.CanTouch = false
+		lamp.CastShadow = false
+		local glow = Instance.new("PointLight")
+		glow.Name = "ShaftGlow"
+		glow.Range = 22
+		glow.Brightness = 1.15
+		glow.Color = Color3.fromRGB(255, 198, 132)
+		glow.Shadows = false
+		glow.Parent = lamp
+	end
+
 	local cleared = clearBedrock()
 	holder:SetAttribute("BedrockCleared", cleared)
 	local opened = openMouth()

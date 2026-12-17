@@ -12,7 +12,15 @@ local UserInputService = game:GetService("UserInputService")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
-local remotes = ReplicatedStorage:WaitForChild("GearRemotes")
+local function findWait(parent: Instance, name: string)
+	local found = parent:FindFirstChild(name)
+	while not found do
+		task.wait(0.5)
+		found = parent:FindFirstChild(name)
+	end
+	return found
+end
+local remotes = findWait(ReplicatedStorage, "GearRemotes")
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "GearGui"
