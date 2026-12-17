@@ -1,3 +1,9 @@
+## Update 2026-12-17 16:30 Central - card look pass 2 (TEST ONLY)
+
+- CardArt BETA + map: static Art corner brackets in the art window; 96 x 140 anatomy, fallback face and 22 picture ids kept; subtle rarity cues only.
+- GirlCardsClient BETA + map: tap a card flips open full card above `CardArt.page` detail panel (8 px gap, scroll, close paths), 320/720 layout fit, binder card mounts with lead rim; GirlCompanions starts hidden with B toggle.
+- **Tests / Lock / Play:** full suite OK at 4542 before late lane merges (skipped=1863); 4559 tests after merge with card suite 315 OK and guard checks clean, mirror synced, maintain/ledger/queue checks clean. `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. Real Studio Play picture still owed on TahaLaptop; proof is synthetic mockups only.
+
 ## Update 2026-12-17 16:33 CST (Thursday) (BUCK) - Movement audit pass 24 full-suite close-out (TEST ONLY)
 
 - **Done:** 20 fresh pass 24 movement rounds on `projects/hidden-gems-beta` closed on the repo side; every round test failed first, then passed after the fix. Map copies synced; R6/C0 only, never `Right Shoulder.Transform`, no R15; gait R3 untouched; Boofy 13 read-only files untouched.

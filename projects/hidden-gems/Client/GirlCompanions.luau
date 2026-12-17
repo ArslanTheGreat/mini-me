@@ -27,7 +27,7 @@ local StateFn = findWait(remotes, "State")
 local changedEvent = findWait(remotes, "Changed")
 
 local state = { girls = {}, party = { "miner" } }
-local cardsOn = true
+local cardsOn = false
 -- pass 231: the card face is now 96 x 140; the billboard floats at 3.0 x 4.375 studs, keeping
 -- the wider card's own shape instead of the old narrow billboard ratio
 local CARD_W_SCALE = 3.0
