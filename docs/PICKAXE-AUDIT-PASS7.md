@@ -52,3 +52,10 @@
 - Fix: Add LAND_REBOUND_MOVE_CUT 0.4 and damp rebound by clamp(1 - (pace + run) * reboundMoveCut, 0.5, 1) before lift adds it.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round07.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 08: Turn exit run boost
+
+- Fault: Sprinting out of a turn used the same exit counter-sway as walking, so fast turn exits read weak.
+- Fix: Add TURN_EXIT_RUN 0.5 and add a run-scaled term to the turn exit counter-sway after the base exit term.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round08.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

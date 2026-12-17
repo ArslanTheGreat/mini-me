@@ -129,6 +129,7 @@ PickaxeCarry.WALK_HEAD = 0.008
 PickaxeCarry.WALK_STOP = 0.014
 PickaxeCarry.WALK_STOP_BLEND = 0.12
 PickaxeCarry.LAND_REBOUND_MOVE_CUT = 0.4
+PickaxeCarry.TURN_EXIT_RUN = 0.5
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -1027,6 +1028,11 @@ local function feelPose(st, clock, weight)
 		turnExitSway = 0.018
 	end
 	side = side - turnExit * (if isFiniteNumber(st.lastTurnSign) then st.lastTurnSign else 0) * turnExitSway * carryWeight
+	local turnExitRun = tonumber(PickaxeCarry.TURN_EXIT_RUN) or 0.5
+	if not isFiniteNumber(turnExitRun) or turnExitRun < 0 then
+		turnExitRun = 0.5
+	end
+	side = side - turnExit * (if isFiniteNumber(st.lastTurnSign) then st.lastTurnSign else 0) * run * turnExitRun * carryWeight
 	local turnStart = if isFiniteNumber(st.turnStart) then math.clamp(st.turnStart, 0, 1) else 0
 	local turnStartSway = tonumber(PickaxeCarry.TURN_START) or 0.014
 	if not isFiniteNumber(turnStartSway) then
