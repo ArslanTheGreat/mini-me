@@ -1,0 +1,38 @@
+{
+  "pass": 11,
+  "round": 17,
+  "title": "ToolUse sack sanitizes Haul count",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "The sack job added one to a NaN or infinite Haul attribute and then printed a non-integer count.",
+  "fix": "The sack job now turns NaN, infinite or negative Haul into zero and stores a floored whole count plus one.",
+  "test_file": "scripts/test/test_pickaxe_pass11_round17.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass11_round17",
+  "pickaxe_tests": 413,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 413 pickaxe tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass11/round-17/checks.log",
+    "captures/pickaxe-audit-pass11/round-17/evidence.json",
+    "captures/pickaxe-audit-pass11/round-17/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/server/ToolUse.luau",
+    "projects/hidden-gems/Server/ToolUse.luau",
+    "scripts/test/test_pickaxe_pass11_round17.py"
+  ]
+}

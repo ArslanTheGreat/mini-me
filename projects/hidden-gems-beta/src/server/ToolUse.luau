@@ -58,8 +58,14 @@ end
 -- what each tool does, for the sending player only
 local JOBS = {
 	sack = function(player, _tool)
-		player:SetAttribute("Haul", (tonumber(player:GetAttribute("Haul")) or 0) + 1)
-		print(string.format("[ToolUse] %s sack hauls, Haul now %d", player.Name, player:GetAttribute("Haul")))
+		-- Pass 11 round 17: NaN, infinite or negative Haul must fall back to zero before adding one.
+		local raw = tonumber(player:GetAttribute("Haul")) or 0
+		if raw ~= raw or raw == math.huge or raw == -math.huge or raw < 0 then
+			raw = 0
+		end
+		local haul = math.floor(raw) + 1
+		player:SetAttribute("Haul", haul)
+		print(string.format("[ToolUse] %s sack hauls, Haul now %d", player.Name, haul))
 		return true
 	end,
 	lantern = function(player, _tool)

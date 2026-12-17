@@ -1,5 +1,12 @@
 ### [2026-12-17 00:42] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 17: ToolUse sack sanitizes Haul count (TEST ONLY)**
+
+The sack job added one to a NaN or infinite Haul attribute and then printed a non-integer count.
+The sack job now turns NaN, infinite or negative Haul into zero and stores a floored whole count plus one. Focused pass 11 round 17 test passes; all 413 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:42] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 16: PickaxeJuiceClient.onImpact rejects infinite LastHitPoints (TEST ONLY)**
 
 An infinite LastHitPoints attribute passed dealt > 0 and forced every hit number to critical 2.
