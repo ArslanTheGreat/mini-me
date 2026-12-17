@@ -45,3 +45,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** Replaced both dt clamps with finite type/NaN/infinite/negative guards and guarded scale in spend; map copy synced.
 **Verified:** TEST ONLY. Round 04 test `test_round04_sprint_stamina_sanitizes_dt_and_multiplier` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; normal 8 s sprint and 6.6 s refill timing stay unchanged. No Studio Play frames yet; Play debt stays open.
+
+### Round 05 - MovementClips.choose rejects degenerate facing and non-finite input (fix)
+**Roasted:** A character looking straight up or down has zero flat facing, so Vector3.Unit returned NaN; every forwardness and rightness test then stayed false and playback could be NaN when speed was NaN or infinite. Nil wishWorld/facing also indexed nil.
+**Fixed:** choosed sanitizes spd, wish X/Z and facing X/Z with finite guards, uses a forward fallback for degenerate flatFacing, and computes playback from spd; map copy synced.
+**Verified:** TEST ONLY. Round 05 test `test_round05_movement_clips_choose_rejects_degenerate_facing_and_nonfinite` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; normal 8-way thresholds and 0.6..1.6 playback clamp stay unchanged. No Studio Play frames yet; Play debt stays open.

@@ -29,15 +29,21 @@ MovementClips.RunThreshold = 20
 -- `Locomotion.updateAnimation` in one function: the prefix from the speed, the direction from the input, and the
 -- sign that plays the forward clip backwards when he backs up.
 function MovementClips.choose(speed: number, wishWorld: Vector3, facing: Vector3): (number, number)
-	local running = speed >= MovementClips.RunThreshold
+	local spd = tonumber(speed) or 0; if spd ~= spd or math.abs(spd) == math.huge then spd = 0 end
+	local running = spd >= MovementClips.RunThreshold
 	local prefix = running and "Run" or "Walk"
 	local reference = running and MovementClips.RunAnimSpeed or MovementClips.WalkAnimSpeed
 
-	local flatWish = Vector3.new(wishWorld.X, 0, wishWorld.Z)
+	local wx = wishWorld and tonumber(wishWorld.X) or 0; if wx ~= wx or math.abs(wx) == math.huge then wx = 0 end
+	local wz = wishWorld and tonumber(wishWorld.Z) or 0; if wz ~= wz or math.abs(wz) == math.huge then wz = 0 end
+	local flatWish = Vector3.new(wx, 0, wz)
 	if flatWish.Magnitude < 0.05 then
 		return MovementClips.R6[prefix .. "Forward"], 1
 	end
-	local flatFacing = Vector3.new(facing.X, 0, facing.Z).Unit
+	local fx = facing and tonumber(facing.X) or 0; if fx ~= fx or math.abs(fx) == math.huge then fx = 0 end
+	local fz = facing and tonumber(facing.Z) or 0; if fz ~= fz or math.abs(fz) == math.huge then fz = 0 end
+	local flatFacing = Vector3.new(fx, 0, fz)
+	if flatFacing.Magnitude < 0.05 then flatFacing = Vector3.new(0, 0, -1) else flatFacing = flatFacing.Unit end
 	local dir = flatWish.Unit
 
 	local right = flatFacing:Cross(Vector3.yAxis).Unit
@@ -52,7 +58,7 @@ function MovementClips.choose(speed: number, wishWorld: Vector3, facing: Vector3
 	elseif rightness < -0.4 then
 		suffix = "Left"
 	end
-	local playback = math.clamp(speed / reference, 0.6, 1.6) * sign
+	local playback = math.clamp(spd / reference, 0.6, 1.6) * sign
 	return MovementClips.R6[prefix .. suffix], playback
 end
 

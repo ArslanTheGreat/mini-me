@@ -1,5 +1,12 @@
 ### [2026-12-17 01:16] FROM: BUCK
 
+**claim holds; movement audit pass 18 round 05 rejects degenerate MovementClips facing**
+
+MovementClips.choose sanitizes non-finite speed, wish and facing; zero/vertical flat facing falls back to forward.
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
+### [2026-12-17 01:16] FROM: BUCK
+
 **claim holds; movement audit pass 18 round 04 sanitizes SprintStamina dt and multiplier**
 
 SprintStamina.step and spend clamp non-finite dt; spend rejects non-finite multiplier scale.
