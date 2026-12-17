@@ -1,3 +1,5 @@
+> **v794 fresh start (2026-12-17):** these captions describe the superseded pre-restore pass 1 (`b12bcfc7`). The current v794 pass 1 has 0 Play frames and its audit/checklist is `docs/NPC-AUDIT-PASS1.md` (fix commit `28ffe30f`).
+
 # NPC pass 1 proof folder (TEST ONLY, 0 Play frames)
 
 Status: **TEST ONLY** (pass 1 commit `b12bcfc7`). No Studio Play was run for NPC pass 1 because Studio Play was owned by

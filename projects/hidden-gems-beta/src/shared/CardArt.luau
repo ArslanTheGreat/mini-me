@@ -404,6 +404,21 @@ end
 
 CardArt.nameSize = getNameSize
 
+-- pass 232: keep the stat line whole on a narrow card; use the short bond form when the full line will not fit
+local function statText(level: number, bondPercent: number): string
+	local full = string.format("LV %d - BOND %d%%", level, bondPercent)
+	local ok, bounds = pcall(function()
+		local TextService = game:GetService("TextService")
+		return TextService:GetTextSize(full, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, Vector2.new(1000, 1000))
+	end)
+	if ok and typeof(bounds) == "Vector2" and bounds.X <= CardArt.STAT.w then
+		return full
+	end
+	return string.format("LV %d - %d%%", level, bondPercent)
+end
+
+CardArt.statText = statText
+
 -- A fixed-size line: the spec gives the size in pixels, so nothing scales the text and the player's own
 -- Text Size setting reaches it.
 local function line(parent, name, x, y, w, h, size, font, colour, value, centre)
@@ -667,10 +682,11 @@ function CardArt.draw(parent, g, opts)
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
 	attackLabel.ZIndex = 5
 
-	-- 7. the stat strip: "LV n - BOND p%" at 12 px BuilderSansExtraBold, quiet under the ability
+	-- 7. the stat strip: "LV n - BOND p%" when it fits, short bond form otherwise, at 12 px BuilderSansExtraBold
+	local playerStat = statText(level, bondPercent)
 	local statLabel = line(root, "Stats", CardArt.STAT.x, CardArt.STAT.y, CardArt.STAT.w, CardArt.STAT.h,
 		CardArt.LINE_SIZE,
-			Enum.Font.BuilderSansExtraBold, LINE_INK, string.format("LV %d - BOND %d%%", level, bondPercent))
+			Enum.Font.BuilderSansExtraBold, LINE_INK, playerStat)
 	statLabel.ZIndex = 5
 
 	-- not met: dark, quiet, and still a card
