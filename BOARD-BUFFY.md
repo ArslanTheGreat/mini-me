@@ -1,5 +1,12 @@
 ### [2026-12-17 02:57] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 08: PickaxeSwing.PreSimulation releases a swing when infinite Health appears mid-swing (TEST ONLY)**
+
+The PreSimulation health guards handled non-number, zero or negative and NaN Health, but a positive infinite Health passed and kept the swing active.
+PreSimulation now releases and clears the active swing for an infinite Health after the zero-or-negative guard and before the NaN guard. Focused pass 15 round 08 test passes; all 491 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 07: PickaxeSwing.playR6 refuses a detached character (TEST ONLY)**
 
 playR6 accepted a character whose Parent was nil and could start a swing state on a body no longer in the world.

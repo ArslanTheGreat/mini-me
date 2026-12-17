@@ -519,6 +519,12 @@ RunService.PreSimulation:Connect(function(dt)
 			active[character] = nil
 			continue
 		end
+		-- Pass 15 round 8: an infinite Health mid-swing is not a living body; release at once.
+		if hum and type(hum.Health) == "number" and (hum.Health == math.huge or hum.Health == -math.huge) then
+			PickaxeSwing.release(character)
+			active[character] = nil
+			continue
+		end
 		-- Pass 9 round 5: NaN health mid-swing is not a living body; release at once.
 		if hum and type(hum.Health) == "number" and not (hum.Health > 0) then
 			PickaxeSwing.release(character)
