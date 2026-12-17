@@ -258,6 +258,10 @@ end
 function hitCreature(index: number, amount: number, player: Player?, by: string)
 	local c = alive[index]
 	if not c then return end
+	-- Pass 6 round 11: a NaN or negative hit amount must not poison the creature HP.
+	if type(amount) ~= "number" or not (amount > 0) then
+		amount = 8
+	end
 	c.hp -= amount
 	c.hitAt = os.clock()
 	c.model:SetAttribute("HP", math.max(0, c.hp))

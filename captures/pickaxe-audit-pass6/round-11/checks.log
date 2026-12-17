@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 11
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round11.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round11  # before fix
+F
+======================================================================
+FAIL: test_hit_creature_sanitizes_amount (scripts.test.test_pickaxe_pass6_round11.PickaxePass6Round11Test.test_hit_creature_sanitizes_amount)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round11.py", line 18, in test_hit_creature_sanitizes_amount
+    self.assertIn('if type(amount) ~= "number" or not (amount > 0) then', fn)
+AssertionError: 'if type(amount) ~= "number" or not (amount > 0) then' not found in 'function hitCreature(index: number, amount: number, player: Player?, by: string)\n\tlocal c = alive[index]\n\tif not c then return end\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round11  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
