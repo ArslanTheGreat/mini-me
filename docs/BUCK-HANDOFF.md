@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:29 Central (Thursday) (BUCK) - world audit pass 7 round 18 (TEST ONLY)
+
+- MoodLight.refresh now honors HG_MoodOff like start, printing and returning zero counts before scan; both copies stay byte-identical.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:28 Central (Thursday) (BUCK) - world audit pass 7 round 17 (TEST ONLY)
 
 - TreeDepthClient now tracks lastRoot and clears lastPos on root change or missing root so respawn jumps do not count as a walk; leaf pool and sound pins kept.

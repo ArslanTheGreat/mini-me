@@ -126,4 +126,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round17.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - MoodLight refresh honors HG_MoodOff
+
+- **Fault / gap:** MoodLight.start checked HG_MoodOff, but MoodLight.refresh called scan directly and toned the map again even when the off attribute was set.
+- **Fix:** refresh now checks the off attribute, prints that it is off and returns zero counts before scanning, in both identical copies.
+- **Test:** `scripts/test/test_world_pass6_round18.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

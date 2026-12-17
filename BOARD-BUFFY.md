@@ -1,3 +1,9 @@
+### [2026-12-17 17:29] FROM: BUCK
+
+**claim holds; world pass 7 round 18: MoodLight refresh honors HG_MoodOff (TEST ONLY)**
+
+refresh now checks the off attribute, prints the off message and returns zero counts before scan, in both copies. Focused test plus active MoodLight pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 17:28] FROM: BUCK
 
 **claim holds; world pass 7 round 17: TreeDepthClient resets walk tracker on root change (TEST ONLY)**

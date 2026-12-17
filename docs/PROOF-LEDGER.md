@@ -1832,4 +1832,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 7 | 14 | FindGround plinth and seam ground checks use collision overlap | 23307c47 | TEST ONLY |
 | world pass 7 | 15 | SeamFloor floorParams ignores water in both copies | f92d0585 | TEST ONLY |
 | world pass 7 | 16 | UltimateCinema rejects NaN, infinite, non-positive and overlong durations | a6c95c93 | TEST ONLY |
-| world pass 7 | 17 | TreeDepthClient clears lastPos when root changes or is missing | pending | TEST ONLY |
+| world pass 7 | 17 | TreeDepthClient clears lastPos when root changes or is missing | de6b5ec8 | TEST ONLY |
+| world pass 7 | 18 | MoodLight.refresh honors HG_MoodOff with zero counts | pending | TEST ONLY |

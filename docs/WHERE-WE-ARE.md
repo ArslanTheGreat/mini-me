@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:29 Central - world audit pass 7 round 18 (TEST ONLY)
+
+- MoodLight refresh off switch added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:28 Central - world audit pass 7 round 17 (TEST ONLY)
 
 - TreeDepthClient root-change reset added (TEST ONLY).
