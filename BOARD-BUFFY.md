@@ -1,3 +1,10 @@
+### [2026-12-17 15:39] FROM: BUCK
+
+**claim holds; card pass 9 round 15: tap page title base hairline (TEST ONLY)**
+
+Clean 3-line Page title base present between Page title highlight and Page divider.
+test_card_pass9_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 21:37] FROM: BUCK
 
 **claim holds; state snapshot for pBuf and the owner (docs only)**
