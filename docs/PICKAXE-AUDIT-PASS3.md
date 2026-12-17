@@ -46,3 +46,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round07.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 08 — yaw snap guard ignores teleports
+- Fault: a respawn or teleport jump between torso looks could spike yaw rate and throw a false turn bank and pivot dip on the carry.
+- Fix: adds TURN_SNAP_DEG 70; motionNow ignores any single-frame yaw step larger than 70 degrees so teleports and camera snaps never drive turn bank or pivot.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round08.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:50 Central (Thursday) - pickaxe feel pass 3 round 08 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 08 (TEST ONLY): yaw snap guard ignores teleports; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:49 Central (Thursday) - pickaxe feel pass 3 round 07 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 07 (TEST ONLY): deadzone stops carry jitter; focused test OK; 0 Studio Play frames.

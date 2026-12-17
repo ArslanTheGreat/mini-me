@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:50 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 08: yaw snap guard ignores teleports (TEST ONLY)
+
+- **Round 08:** a respawn or teleport jump between torso looks could spike yaw rate and throw a false turn bank and pivot dip on the carry. adds TURN_SNAP_DEG 70; motionNow ignores any single-frame yaw step larger than 70 degrees so teleports and camera snaps never drive turn bank or pivot. Focused test `scripts/test/test_pickaxe_feel_pass3_round08.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 07: deadzone stops carry jitter (TEST ONLY)
 
 - **Round 07:** small torso drift and slow camera turns kept nudging the strafe lean and turn bank, so the carry shivered at rest. adds STRAFE_DEADZONE 0.6 and TURN_DEADZONE 6; motionNow zeroes strafe and turn targets inside the deadzones before smoothing so tiny motion never moves the carry. Focused test `scripts/test/test_pickaxe_feel_pass3_round07.py` failed first then passed.
