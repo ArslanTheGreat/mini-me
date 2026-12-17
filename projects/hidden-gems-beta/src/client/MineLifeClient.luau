@@ -597,11 +597,29 @@ end)
 -- Pass 109: one input path. A tap anywhere, a mouse click, F and the gamepad X all land in the same
 -- handler. The old path listened on UserInputService and returned when `processed` was true, so any tap
 -- the camera or the HUD had already eaten never reached the swing. That is why it felt dead.
-local function onSwingAction(_name: string, state: Enum.UserInputState)
+-- Pass 3 round 14: a touch swings on release only when it was a tap, not when it dragged the camera.
+local TOUCH_TAP_SLOP = 18
+local touchStart = nil
+
+local function onSwingAction(_name: string, state: Enum.UserInputState, input)
 	if state == Enum.UserInputState.Begin then
+		if input and input.UserInputType == Enum.UserInputType.Touch then
+			touchStart = input.Position
+			return Enum.ContextActionResult.Pass
+		end
 		swing()
+	elseif state == Enum.UserInputState.End then
+		if touchStart then
+			local moved = if input and input.Position then (input.Position - touchStart).Magnitude else math.huge
+			touchStart = nil
+			if moved <= TOUCH_TAP_SLOP then
+				swing()
+			end
+		end
+	elseif state == Enum.UserInputState.Cancel then
+		touchStart = nil
 	end
-	-- Pass, not Sink: the camera keeps its drag, and the swing happens as well
+	-- Pass, not Sink: the camera keeps its drag, and a tap swings as well
 	return Enum.ContextActionResult.Pass
 end
 

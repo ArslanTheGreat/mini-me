@@ -1,0 +1,28 @@
+PICKAXE AUDIT PASS 3 ROUND 14
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass3_round14.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass3_round14  # before fix
+E
+======================================================================
+ERROR: test_touch_drag_does_not_swing (scripts.test.test_pickaxe_pass3_round14.PickaxePass3Round14Test.test_touch_drag_does_not_swing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass3_round14.py", line 17, in test_touch_drag_does_not_swing
+    fn = code[code.index("local TOUCH_TAP_SLOP = 18"):code.index("ContextActionService:BindAction(\"HG_Swing\"")]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass3_round14 scripts.test.test_no_action_buttons scripts.test.test_pickaxe_combo  # after fix
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.101s
+
+OK
+EXIT=0

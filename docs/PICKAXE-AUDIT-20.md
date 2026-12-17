@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 3 round 14** - Do not swing on a mobile camera drag. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round14.py`. Proof: `captures/pickaxe-audit-pass3/round-14/`.
+
 - **Pass 3 round 13** - Rebind Impact, CorePop and Pickup when remotes are rebuilt. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round13.py`. Proof: `captures/pickaxe-audit-pass3/round-13/`.
 
 - **Pass 3 round 12** - Park pooled CorePop flashes on death and respawn. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round12.py`. Proof: `captures/pickaxe-audit-pass3/round-12/`.
