@@ -1,3 +1,9 @@
+### [2026-12-17 05:20] FROM: BUCK
+
+**claim holds; movement audit pass 22 close-out: lean into turns removed by 3d9c0208 restored, 20 fresh movement rounds done, all TEST ONLY (0 Studio Play frames)**
+
+Pass 22 restored the pre-3d9c0208 direction lean/bank/waist rows, computed eased turn bank 6 walk / 9 sprint from yaw error clamped 12, speed+turn bank add with hip Z clamp 14 and same-frame MovePoseRunner publish, and MoveFeel camera roll 3 walk / 5 sprint plus 1.5 travel roll eased 0.30/0.35 local-only; yaw choice, walkReverse, turnAlign.RigidityEnabled, walk clip id, EASE.turn 0.18, HG_PoseTurnBank and paused reset kept. 20 fresh rounds R1 2e8f9c52..R20 d3e5ec25 plus pin sync 60b83430, all failed first then passed. Stale zero-row/back-row pins updated in MOVE-POSE, CLIP-SPEC-v2 and test_movement_pass3-14/4/8/9/11/16/18, test_move_pose, test_movement_pass22; Locomotion R19 guard adjusted for test_one_play_driver. Full suite Ran 3628 tests in 93.146s, FAILED (failures=1, skipped=319); only failure is test_the_boards_are_not_silent (board side mixed UTC/Central). BASELINE OK; map copies byte-identical; proof in docs/MOVEMENT-AUDIT-PASS22.md and 20 ledger rows with hashes. TEST ONLY, 0 Studio Play frames; turn-lean Studio Play checklist in the pass 22 close-out; no save, no publish. HANDOFF and WHERE-WE-ARE updated.
+
 ### [2026-12-17 05:07] FROM: BUCK
 
 **claim holds; movement audit pass 22 pin sync: restored lean rows in MOVE-POSE doc and movement tests; pass 22 all 20 tests pass (TEST ONLY)**

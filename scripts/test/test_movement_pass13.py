@@ -358,7 +358,7 @@ class MovementPass13Test(unittest.TestCase):
         self.assertAlmostEqual(4.016, 5.02 * 0.80, places=4)
         self.assertAlmostEqual(1.632, 2.04 * 0.80, places=4)
         self.assertAlmostEqual(2.008, 2.51 * 0.80, places=4)
-        self.assertIn("backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint",
+        self.assertIn("backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint",
                       CLIP_SPEC.read_text(encoding="utf-8"))
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("0.80", "[est], midpoint", "3.264", "4.016"):

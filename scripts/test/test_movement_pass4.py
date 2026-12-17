@@ -659,7 +659,7 @@ class MovementPass4Test(unittest.TestCase):
         self.assertNotIn("`separationFor` / `cadenceFor`, so back", move_doc,
                          "MOVE-POSE must not say MoveStride passes cadenceFor after pass 3 round 06")
         self.assertIn("[est], midpoint", move_doc)
-        self.assertIn("backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint", CLIP_SPEC.read_text(encoding="utf-8"))
+        self.assertIn("backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint", CLIP_SPEC.read_text(encoding="utf-8"))
         self.assertTrue(REPORT.is_file(), "docs/MOVEMENT-AUDIT-PASS4.md is missing")
         text = REPORT.read_text(encoding="utf-8")
         rounds = list(re.finditer(r"^### Round (\d{2}) - .+$", text, re.M))

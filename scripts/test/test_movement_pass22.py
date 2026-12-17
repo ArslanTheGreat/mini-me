@@ -554,10 +554,10 @@ class MovementPass22Test(unittest.TestCase):
     def test_round19_locomotion_heartbeat_nonfinite_walkspeed(self) -> None:
         l = code(SRC / "client" / "Locomotion.luau")
         beat = self.section(l, "RunService.Heartbeat:Connect", "Locomotion.state = function")
-        self.assertIn("elseif humanoid.WalkSpeed == humanoid.WalkSpeed and math.abs(humanoid.WalkSpeed) ~= math.huge then", beat)
-        self.assertIn("if humanoid.WalkSpeed ~= lastWalkSpeed then", beat)
+        self.assertIn("elseif humanoid.WalkSpeed ~= humanoid.WalkSpeed or math.abs(humanoid.WalkSpeed) == math.huge then", beat)
+        self.assertIn("elseif humanoid.WalkSpeed ~= lastWalkSpeed then", beat)
         self.assertIn("report()", beat)
-        self.assertLess(beat.index("humanoid.WalkSpeed == humanoid.WalkSpeed and math.abs(humanoid.WalkSpeed) ~= math.huge"), beat.index("if humanoid.WalkSpeed ~= lastWalkSpeed then"))
+        self.assertLess(beat.index("humanoid.WalkSpeed ~= humanoid.WalkSpeed or math.abs(humanoid.WalkSpeed) == math.huge"), beat.index("if humanoid.WalkSpeed ~= lastWalkSpeed then"))
 
         def reports(walk, last):
             if not isinstance(walk, (int, float)) or walk != walk or abs(walk) == math.inf:

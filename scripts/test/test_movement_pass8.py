@@ -874,7 +874,7 @@ class MovementPass8Test(unittest.TestCase):
         self.assertAlmostEqual(0.204, walk_forward / 4 - walk_back_left / 4, places=3)
         self.assertAlmostEqual(0.80, self.n.rows["backLeft"], places=3)
         self.assertAlmostEqual(0.80, self.n.rows["backRight"], places=3)
-        self.assertIn("backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint",
+        self.assertIn("backLeft | +135° | 4° | 6° | **0°** | 0.80 | [est], midpoint",
                       CLIP_SPEC.read_text(encoding="utf-8"))
         self.assertNotIn("MovePose.ease", self.n.stride_code,
                          "MoveStride must not smooth the stride scale (recorded stride pop)")
