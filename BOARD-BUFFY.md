@@ -1,3 +1,9 @@
+### [2026-12-17 13:27] FROM: BUCK
+
+**claim holds; world pass 2 round 05: Quality settings width rejects non-finite viewport width (TEST ONLY)**
+
+Added finiteNumber to QualityClient and used it for camera ViewportSize.X with a 1280 fallback before the existing 320/240 clamp; BETA and map copies updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:26] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 3973 (TEST ONLY)**

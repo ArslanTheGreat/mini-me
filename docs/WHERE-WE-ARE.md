@@ -1,3 +1,6 @@
+## Update 2026-12-17 13:27 Central - world audit pass 2 round 05 (TEST ONLY)
+
+- World pass 2 round 5 (TEST ONLY): Quality settings panelWidth finite viewport width guard; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 13:26 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3973; 0 Studio Play frames.

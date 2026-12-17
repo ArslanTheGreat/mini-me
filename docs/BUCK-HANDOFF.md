@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:27 Central (Thursday) (BUCK) - world audit pass 2 round 05 (TEST ONLY)
+
+- **Round 5:** QualityClient panelWidth now uses finiteNumber with a 1280 fallback for non-finite camera viewport width in BETA and map copies (`client/QualityClient.luau`); test_world_pass2_round5 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:26 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 3973 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
