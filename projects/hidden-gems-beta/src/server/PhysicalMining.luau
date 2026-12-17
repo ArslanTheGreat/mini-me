@@ -1204,6 +1204,11 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		player:SetAttribute("HG_LastRefusal", nil)
 		player:SetAttribute("Mine_SwingAt", now)
 		player:SetAttribute("Mine_HitWall", workspace:GetServerTimeNow())
+		-- Pass 18 round 16: a non-finite wall clock must not poison Mine_HitWall.
+		local hitWall = player:GetAttribute("Mine_HitWall")
+		if type(hitWall) ~= "number" or hitWall ~= hitWall or math.abs(hitWall) == math.huge then
+			player:SetAttribute("Mine_HitWall", os.clock())
+		end
 		local face = oreFace or oreNode:GetPivot().Position
 		local tint = oreNode:GetAttribute("BreakTint")
 		dust(face, if typeof(tint) == "Color3" then tint else RANK.C)
@@ -1260,6 +1265,11 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	-- all land on the contact pose. Mine_HitWall pins the moment on the shared clock for the proof.
 	player:SetAttribute("Mine_SwingAt", now)
 	player:SetAttribute("Mine_HitWall", workspace:GetServerTimeNow())
+	-- Pass 18 round 16: a non-finite wall clock must not poison Mine_HitWall.
+	local hitWall = player:GetAttribute("Mine_HitWall")
+	if type(hitWall) ~= "number" or hitWall ~= hitWall or math.abs(hitWall) == math.huge then
+		player:SetAttribute("Mine_HitWall", os.clock())
+	end
 
 	local tier = seam:GetAttribute("SeamTier") or "timber"
 	if type(tier) ~= "string" then

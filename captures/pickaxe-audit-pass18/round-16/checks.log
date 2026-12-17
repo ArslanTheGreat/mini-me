@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 18 ROUND 16
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass18_round16.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round16  # before fix
+F
+======================================================================
+FAIL: test_strike_sanitizes_non_finite_hit_wall (scripts.test.test_pickaxe_pass18_round16.PickaxePass18Round16Test.test_strike_sanitizes_non_finite_hit_wall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d5cc3782ab89e5006e8d663a/scripts/test/test_pickaxe_pass18_round16.py", line 22, in test_strike_sanitizes_non_finite_hit_wall
+    self.assertEqual(2, strike.count(read))
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round16  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 18 fixes
+.......................................................s.......s...................................................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 563 tests in 0.294s
+
+OK (skipped=33)

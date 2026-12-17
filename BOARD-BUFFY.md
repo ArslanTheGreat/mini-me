@@ -1,5 +1,12 @@
 ### [2026-12-17 05:32] FROM: BUCK
 
+**claim holds; pickaxe audit pass 18 round 16: PhysicalMining.strike sanitizes a non-finite Mine_HitWall clock (TEST ONLY)**
+
+Fault: strike wrote workspace:GetServerTimeNow() straight to Mine_HitWall at two sites, so a non-finite or non-number wall clock poisoned the proof attribute. Fix: After each write, strike reads Mine_HitWall back and resets it to os.clock() when it is not a number, is NaN or is positive or negative infinity, keeping the original write line.
+Focused pass 18 round 16 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
 **claim holds; pickaxe audit pass 18 round 15: PhysicalMining.pickaxeInHand ignores a disabled or hidden pickaxe (TEST ONLY)**
 
 Fault: The server PhysicalMining pickaxeInHand counted a pickaxe Tool with a BasePart Handle even when Enabled was false or the Handle was invisible. Fix: pickaxeInHand now requires Tool.Enabled ~= false and a visible Handle with Transparency and LocalTransparencyModifier below 1 before returning the Tool.
