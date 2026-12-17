@@ -43,4 +43,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass2_round01.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 1 - varied height and width scale
+
+- **Fault / gap:** People.build ignored cfg.height and cfg.width, so all R6 people had the same height and width. Fix: safeScale clamps finite cfg.height/cfg.width to 0.90-1.15 and sets HeightScale, WidthScale and DepthScale; NaN falls back to 1.
+- **Test:** `scripts/test/test_npc_pass2_round01.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
