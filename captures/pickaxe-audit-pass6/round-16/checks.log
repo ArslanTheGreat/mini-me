@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 16
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round16.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round16  # before fix
+F
+======================================================================
+FAIL: test_juice_impact_requires_tool (scripts.test.test_pickaxe_pass6_round16.PickaxePass6Round16Test.test_juice_impact_requires_tool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round16.py", line 18, in test_juice_impact_requires_tool
+    self.assertIn("if not state.tool then", fn)
+AssertionError: 'if not state.tool then' not found in 'local function onImpact(at, _tier, hitColour, breaking)\n\tif not CONFIG.enabled then\n\t\treturn\n\tend\n\tif typeof(at) ~= "Vector3" then\n\t\treturn\n\tend\n\tlocal character = state.character\n\tlocal humanoid = character and character:FindFirstChildOfClass("Humanoid")\n\tif not character or player.Character ~= character or not humanoid or humanoid.Health <= 0 then\n\t\treturn\n\tend\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round16  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

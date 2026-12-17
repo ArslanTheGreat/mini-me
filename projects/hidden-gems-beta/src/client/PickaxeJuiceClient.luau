@@ -676,6 +676,10 @@ local function onImpact(at, _tier, hitColour, breaking)
 	if not character or player.Character ~= character or not humanoid or humanoid.Health <= 0 then
 		return
 	end
+	-- Pass 6 round 16: a late Impact after the pickaxe is put away must not play hit juice.
+	if not state.tool then
+		return
+	end
 	local now = os.clock()
 	local duplicate = lastImpactAt == at and lastImpactTier == _tier and lastImpactColour == hitColour
 		and lastImpactClock ~= nil and (now - lastImpactClock) < 0.05
