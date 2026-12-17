@@ -269,7 +269,8 @@ local function shake(heavy: boolean)
 			humanoid.CameraOffset = Vector3.new(math.random(-100, 100) / 100 * a, math.random(-100, 100) / 100 * a, 0)
 			RunService.RenderStepped:Wait()
 		end
-		if humanoid.Parent then
+		-- Pass 5 round 18: an old shake must not zero the offset of a newer shake.
+		if state.shakeToken == token and humanoid.Parent then
 			humanoid.CameraOffset = Vector3.zero
 		end
 	end)
