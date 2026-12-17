@@ -18,4 +18,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round02.py` failed first, then passed; test_card_pass2_round03, test_card_pass1_round04 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - tap page rank badge
+
+- **Fault / gap:** the tap page had the rarity word and colour band but no rank letter, unlike the card face.
+- **Fix:** added a `Page rank badge` beside the ability pill: dark strip fill, rank colour 1 px edge, corner 4, and centered `rank.rank` text in BuilderSansExtraBold with dark stroke.
+- **Test:** `scripts/test/test_card_pass6_round03.py` failed first, then passed; test_card_pass2_round18, test_card_pass1_round12 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

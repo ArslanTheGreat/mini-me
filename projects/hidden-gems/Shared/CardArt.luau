@@ -945,6 +945,22 @@ function CardArt.page(parent, g, opts)
 	pillEdge.Parent = pill
 	local pillText = text(pill, "Ability name", { x = 0.06, y = 0.06, w = 0.88, h = 0.88 }, Enum.Font.BuilderSansBold, PAGE_INK, abilityName)
 	pillText.ZIndex = 5
+	local pageRank = frame(page, "Page rank badge", UDim2.fromScale(0.72, 0.21), UDim2.fromScale(0.21, 0.09), RARITY_BAR_INK)
+	pageRank.ZIndex = 4
+	local pageRankCorner = Instance.new("UICorner")
+	pageRankCorner.CornerRadius = UDim.new(0, 4)
+	pageRankCorner.Parent = pageRank
+	local pageRankEdge = Instance.new("UIStroke")
+	pageRankEdge.Name = "Page rank edge"
+	pageRankEdge.Color = rank.colour
+	pageRankEdge.Thickness = 1
+	pageRankEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	pageRankEdge.Parent = pageRank
+	local pageRankText = text(pageRank, "Rank letter", { x = 0.05, y = 0.05, w = 0.9, h = 0.9 }, Enum.Font.BuilderSansExtraBold, rank.colour, rank.rank)
+	pageRankText.TextXAlignment = Enum.TextXAlignment.Center
+	pageRankText.TextStrokeColor3 = RARITY_BAR_INK
+	pageRankText.TextStrokeTransparency = 0.55
+	pageRankText.ZIndex = 5
 
 	local sentenceBox = frame(page, "Description box", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.38), TEXT_BOX_INK)
 	sentenceBox.ZIndex = 1

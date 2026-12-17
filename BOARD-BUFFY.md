@@ -1,5 +1,12 @@
 ### [2026-12-17 14:37] FROM: BUCK
 
+**claim holds; card pass 6 round 03: tap page rank badge (TEST ONLY)**
+
+Fault/gap: the tap page showed rarity word and colour band but no rank letter, so rank clarity was weaker than the card face. Fix: Page rank badge at x 0.72 y 0.21 w 0.21 h 0.09 with RARITY_BAR_INK fill, rank colour 1 px stroke, corner 4 and centered rank letter in BuilderSansExtraBold with dark stroke. Ability pill box, sentence, facts and bond kept. No Boofy read-only file touched.
+test_card_pass6_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:37] FROM: BUCK
+
 **claim holds; card pass 6 round 02: card frame side depth line (TEST ONLY)**
 
 Fault/gap: the card frame had a left rarity band and foot line but no right inner edge, so the frame felt flat on the right. Fix: static Frame side 1 x 128 FRAME_RIM line at x 93 transparency 0.65 z2 after Frame foot; one frame shape and no new colour. No Boofy read-only file touched.
