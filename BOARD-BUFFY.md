@@ -1,5 +1,12 @@
 ### [2026-12-17 02:00] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 09: PickaxeCarry drops the carry state for a hidden handle (TEST ONLY)**
+
+targetFor ignored Handle transparency, so a hidden pickaxe still reported a shoulder carry pose as if it were visible.
+targetFor now returns 0 when Handle.Transparency or Handle.LocalTransparencyModifier is 1 or more, so a hidden pickaxe does not claim carry state. Focused pass 13 round 09 test passes; all 452 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 08: PickaxeCarry keeps the sling head up and back clear of the head (TEST ONLY)**
 
 carryBasis accepted any finite head direction, so a forward or downward override pointed the pickaxe head into the body, head or camera.

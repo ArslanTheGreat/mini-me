@@ -159,6 +159,10 @@ function PickaxeCarry.targetFor(tool, character): number
 	if handle.Parent ~= tool then
 		return 0
 	end
+	-- Pass 13 round 9: a hidden handle must not claim a visible shoulder carry.
+	if handle.Transparency >= 1 or handle.LocalTransparencyModifier >= 1 then
+		return 0
+	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
 	if not hum then
 		return 0
