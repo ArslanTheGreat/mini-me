@@ -103,4 +103,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round16.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - People invalid colour values fall back
+
+- **Fault / gap:** People.build trusted cfg.skin, cfg.shirt and cfg.trousers even when they were strings or numbers, so descriptions got non-colour values. Fix: validColour checks the R channel and invalid values fall back to the area palette or old default, keeping the pinned fallback lines.
+- **Test:** `scripts/test/test_npc_pass6_round17.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

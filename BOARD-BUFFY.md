@@ -1,5 +1,12 @@
 ### [2026-12-17 16:46] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 17: People invalid colour values fall back (TEST ONLY)**
+
+People.build trusted cfg.skin, cfg.shirt and cfg.trousers even when they were strings or numbers, so descriptions got non-colour values. Fix: validColour checks the R channel and invalid values fall back to the area palette or old default, keeping the pinned fallback lines.
+test_npc_pass6_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:46] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 16: Guidance setPrompts prunes destroyed prompts (TEST ONLY)**
 
 setPrompts walked a forward list and skipped prompts without a parent, so destroyed quest prompts stayed in the list forever. Fix: walk backward and remove parentless prompts while updating the rest.

@@ -97,6 +97,13 @@ local AREA_TROUSERS = {
 	street = Color3.fromRGB(72, 64, 52),
 }
 
+local function validColour(value: any): boolean
+	local ok, channel = pcall(function()
+		return value.R
+	end)
+	return ok and finite(channel)
+end
+
 local MAX_CLOTHING_ID = 1e15
 
 local function clothingId(value: any): number?
@@ -202,6 +209,15 @@ function People.build(cfg): Model?
 	local skin = cfg.skin or AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)
 	local shirt = cfg.shirt or AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
 	local trousers = cfg.trousers or AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
+	if not validColour(skin) then
+		skin = AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)
+	end
+	if not validColour(shirt) then
+		shirt = AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
+	end
+	if not validColour(trousers) then
+		trousers = AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
+	end
 	local areaFace = AREA_FACE[areaName] or "round"
 	if not FACE_STYLES[areaFace] then
 		areaFace = "round"
