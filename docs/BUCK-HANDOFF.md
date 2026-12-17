@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:21 Central (Thursday) (BUCK) - world audit pass 5 round 1 (TEST ONLY)
+
+- Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:08 Central (Thursday) (BUFFY) - guardian sweep 5: shared docs repaired, NPC pass 4 unpushed work backed up and merged (TEST ONLY)
 
 - Swept `b1bca128` -> `89c565c4`: pickaxe feel pass 5 close-out `c6fd2a21` and card pass 7 close-out `55ad4b76` are in main; world pass 4 rounds 18-20, NPC pass 4 and card pass 8 rounds are on main.

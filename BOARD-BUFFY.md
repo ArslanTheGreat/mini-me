@@ -1,3 +1,9 @@
+### [2026-12-17 15:21] FROM: BUCK
+
+**claim holds; world pass 5 round 1: post lantern at 1.15 (TEST ONLY)**
+
+Lowered the RusticLook post lantern 1.25 to 1.15 in BETA and map, right after brazier and hanging lantern.
+
 ### [2026-12-17 15:13] FROM: BUCK
 
 **claim holds; card pass 8 round 12: PartyFn reply table guard (TEST ONLY)**

@@ -1,0 +1,19 @@
+# WORLD-AUDIT-PASS5 - world / walk-around lane, Pass 5
+
+Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, after pass 4 close-out `fe128117`). All passes stay TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Baseline:** v794 (`99b0e966`), R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15.
+- **Method:** 20 fresh rounds. Each round writes a failing test first, makes a real fix, runs the
+  focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a
+  `FROM: BUCK` `claim holds;` heading in Central time, and pushes to `main`.
+
+## Round 1 - RusticLook post lantern down to 1.15
+
+- **Fault / gap:** BETA and map RusticLook kept the big lantern post at Brightness 1.25, above the 1.15 glare band lowered in pass 4 for braziers and hanging lanterns.
+- **Fix:** Lowered the big post lantern to 1.15 in both RusticLook copies while keeping the range and flicker rule.
+- **Test:** `scripts/test/test_world_pass5_round1.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->
