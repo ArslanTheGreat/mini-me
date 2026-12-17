@@ -327,6 +327,11 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	if not character then
 		return 0
 	end
+	-- Pass 15 round 7: a detached character cannot swing from the world.
+	if not character.Parent then
+		print("[Swing] detached character: no swing")
+		return 0
+	end
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
 	local tool = toolOf(character)
 	if not tool then

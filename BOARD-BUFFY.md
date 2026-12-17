@@ -1,3 +1,10 @@
+### [2026-12-17 02:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 07: PickaxeSwing.playR6 refuses a detached character (TEST ONLY)**
+
+playR6 accepted a character whose Parent was nil and could start a swing state on a body no longer in the world.
+playR6 now returns 0 after the nil-character guard and before tool lookup or the living-Humanoid checks when character.Parent is nil. Focused pass 15 round 07 test passes; all 490 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 02:56] FROM: BUCK
 
 **claim holds; pickaxe audit pass 15 round 06: PickaxeSwing.playR6 refuses a non-finite shoulder or root C0 (TEST ONLY)**

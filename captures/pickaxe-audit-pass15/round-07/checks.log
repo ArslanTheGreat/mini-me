@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 15 ROUND 07
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass15_round07.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round07  # before fix
+F
+======================================================================
+FAIL: test_play_refuses_detached_character (scripts.test.test_pickaxe_pass15_round07.PickaxePass15Round07Test.test_play_refuses_detached_character)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass15_round07.py", line 18, in test_play_refuses_detached_character
+    self.assertIn(guard, fn)
+AssertionError: 'if not character.Parent then' not found in 'function PickaxeSwing.playR6(character, kind, onImpact)\n\t\n\tif not character then\n\t\treturn 0\n\tend\n\t\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round07  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p15_pickaxe.py 7  # after fix
+----------------------------------------------------------------------
+Ran 490 tests in 0.424s
+
+OK
