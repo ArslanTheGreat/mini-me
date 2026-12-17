@@ -1229,9 +1229,12 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if fx and hasPickaxe then
 		fx:FireClient(player, face, tier, tool.trail, false)
 		-- Pass 8 round 14: other clients near the seam also see the hit juice; never the break wallet pop.
-		for _, other in ipairs(Players:GetPlayers()) do
-			if other ~= player then
-				fx:FireClient(other, face, tier, tool.trail, false)
+		-- Guard the service so headless tests without a Players service still run the strike.
+		if Players and Players.GetPlayers then
+			for _, other in ipairs(Players:GetPlayers()) do
+				if other ~= player then
+					fx:FireClient(other, face, tier, tool.trail, false)
+				end
 			end
 		end
 	end

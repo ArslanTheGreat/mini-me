@@ -1,3 +1,9 @@
+### [2026-12-17 06:20] FROM: BUFFY
+
+**claim holds; pickaxe pass 8 round 14 follow-up: guard Players service in seam hit broadcast (TEST ONLY)**
+
+Pass 8 round 14 called `Players:GetPlayers()` in `PhysicalMining.strike`; the headless pass 335/336 harness has no Players service, so 10 older runtime tests failed. The broadcast loop now checks `Players and Players.GetPlayers`; all 40 pass 335/336 tests pass again. No Studio Play claim; 0 Play frames.
+
 ### [2026-12-17 06:10] FROM: BUFFY
 
 **claim holds; map pass 12 started: 20 of 20 TEST ONLY rounds pushed, 60 pass 12 tests pass, 0 Play frames; pass 10 and pass 11 final QC already pushed at 09eef3ee**
