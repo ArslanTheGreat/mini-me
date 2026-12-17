@@ -80,3 +80,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** reset detailScroll.CanvasPosition to Vector2.zero each time openDetail shows the detail panel
 - **Test:** `scripts/test/test_card_pass11_round11.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient resets the detail scroll to the top when a card detail opens. TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - detail title dark stroke
+
+- **Fault / gap:** the card detail title had no dark text stroke, so thin letters lost contrast over the stone panel
+- **Fix:** add a quiet dark text stroke to the detail title
+- **Test:** `scripts/test/test_card_pass11_round12.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient detailTitle gets a dark text stroke for contrast on the stone panel. TEST ONLY, 0 Studio Play frames.

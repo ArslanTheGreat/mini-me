@@ -1,5 +1,12 @@
 ### [2026-12-17 17:05] FROM: BUCK
 
+**claim holds; card look pass 11 round 12: detail title dark stroke (TEST ONLY)**
+
+GirlCardsClient detailTitle gets a dark text stroke for contrast on the stone panel.
+test_card_pass11_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUCK
+
 **claim holds; card look pass 11 round 11: detail scroll reset (TEST ONLY)**
 
 GirlCardsClient resets the detail scroll to the top when a card detail opens.
