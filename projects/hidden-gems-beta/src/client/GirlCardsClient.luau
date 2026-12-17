@@ -318,6 +318,9 @@ scrollList.Parent = scroll
 local function layoutFilters()
 	local camera = workspace.CurrentCamera
 	local screenW = math.max(page.AbsoluteSize.X, (camera and camera.ViewportSize.X) or 320)
+	if screenW ~= screenW then
+		screenW = 320
+	end
 	local width = math.max(FILTER_MIN_W, screenW - HudLayout.MARGIN * 2)
 	local count = math.max(1, #filterOrder)
 	local cols = math.max(1, math.min(count, math.floor((width + FILTER_GAP) / (FILTER_MIN_W + FILTER_GAP))))
@@ -330,8 +333,13 @@ local function layoutFilters()
 		b.Size = UDim2.fromOffset(cellW, FILTER_H)
 	end
 	local scrollY = 52 + barH + 4
+	local screenH = math.max(page.AbsoluteSize.Y, (camera and camera.ViewportSize.Y) or 480)
+	if screenH ~= screenH or screenH < 1 then
+		screenH = 480
+	end
+	local scrollH = math.max(80, screenH - scrollY - 60)
 	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
-	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 1, -(scrollY + 60))
+	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, scrollH)
 end
 layoutFilters()
 
