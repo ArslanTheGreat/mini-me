@@ -12495,5 +12495,5 @@ Pickaxe feel pass 5 round 20/20: Pass 5 close-out. Set FEEL_PASS 5 in PickaxeCar
 <!-- pickaxe-feel-pass5:end -->
 
 <!-- pickaxe-feel-pass6:start -->
-Pickaxe feel pass 6 round 01/20: Run-to-walk settle. Add SETTLE_DIP 0.016 and SETTLE_BLEND 0.14, detect a run target drop while walking in motionNow into decaying st.runSettle, add the settle dip, expose settle in the pose and HG_PickCarrySettle, and reset the field in attach. Focused test test_pickaxe_feel_pass6_round01.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 6 round 02/20: Walk push dip. Add WALK_PUSH 0.020 and WALK_PUSH_BLEND 0.10, set st.walkPush on the walk target crossing into motion, dip lift by it, expose walkPush in the pose and HG_PickCarryWalkPush, and reset the fields in attach. Focused test test_pickaxe_feel_pass6_round02.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass6:end -->

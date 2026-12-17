@@ -10,3 +10,10 @@
 - Fix: Add SETTLE_DIP 0.016 and SETTLE_BLEND 0.14, detect a run target drop while walking in motionNow into decaying st.runSettle, add the settle dip, expose settle in the pose and HG_PickCarrySettle, and reset the field in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round01.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 02: Walk push dip
+
+- Fault: Starting a walk moved the carry straight into the walk bob with no push beat.
+- Fix: Add WALK_PUSH 0.020 and WALK_PUSH_BLEND 0.10, set st.walkPush on the walk target crossing into motion, dip lift by it, expose walkPush in the pose and HG_PickCarryWalkPush, and reset the fields in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round02.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

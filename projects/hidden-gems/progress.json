@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "Pickaxe feel pass 6: moving carry transitions, landing settle, swing stage weight and timing, combined hit moment, cleanup (TEST ONLY)",
-      "detail": "R01: Run-to-walk settle. Add SETTLE_DIP 0.016 and SETTLE_BLEND 0.14, detect a run target drop while walking in motionNow into decaying st.runSettle, add the settle dip, expose settle in the pose and HG_PickCarrySettle, and reset the field in attach."
+      "detail": "R01: Run-to-walk settle. Add SETTLE_DIP 0.016 and SETTLE_BLEND 0.14, detect a run target drop while walking in motionNow into decaying st.runSettle, add the settle dip, expose settle in the pose and HG_PickCarrySettle, and reset the field in attach. R02: Walk push dip. Add WALK_PUSH 0.020 and WALK_PUSH_BLEND 0.10, set st.walkPush on the walk target crossing into motion, dip lift by it, expose walkPush in the pose and HG_PickCarryWalkPush, and reset the fields in attach."
     },
     {
       "title": "World audit pass 4: 20 fresh walk-around rounds for HUD, readouts, lights, clipping and doors (TEST ONLY)",
@@ -1058,7 +1058,7 @@
     }
   ],
   "checks": [
-    "Pickaxe feel pass 6 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 01/20; focused test scripts/test/test_pickaxe_feel_pass6_round01.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
+    "Pickaxe feel pass 6 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 02/20; focused test scripts/test/test_pickaxe_feel_pass6_round02.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Pickaxe feel pass 5 repo checks (TEST ONLY, 0 Studio Play frames): closed all 20 rounds; all 20 focused test_pickaxe_feel_pass5_roundN tests failed first then passed; test_pickaxe*.py 663 OK (skipped=223); full suite at close-out Ran 4250 tests (errors=3 test_map_pass3_round5 and failure=1 test_map_pass5_round19, all outside lane in world/map; skipped=1825); map copies byte-identical; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish. Studio Play checklist owed on TahaLaptop.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "The source/content digest gate and local docs/link gate pass through maintain.py with 4323 Python tests mirrored.",
@@ -3151,11 +3151,12 @@
     "Brazier brightness is source-tested only; check on TahaLaptop that plaza braziers still read warm without glare at night."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "cffc8d0a1d41ac6b40aa6903220fa16dab01b4b1d0c9afa4b2234d79c795f8d7",
+  "content_hash": "5c466fc20dfbfd81d754976e733bf17a63d59d3311c57ae255b0872411742b40",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
   "feed": [
+    "Pickaxe feel pass 6 round 02: Walk push dip (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 6 round 01: Run-to-walk settle (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 5 round 20 close-out (TEST ONLY): FEEL_PASS 5, pass 5 ready prints, 20 ledger rows with hashes, proof close-out and Studio Play checklist owed on TahaLaptop; 20/20 focused tests failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 5 round 19: Teleport guard and cleanup (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
