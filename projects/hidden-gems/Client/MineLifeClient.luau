@@ -399,6 +399,10 @@ local function startStrike(stage: number)
 	if typeof(aim) ~= "Vector3" or aim.X ~= aim.X or aim.Y ~= aim.Y or aim.Z ~= aim.Z or aim.Magnitude < 0.1 then
 		aim = Vector3.new(0, 0, -1)
 	end
+	-- Pass 10 round 8: an infinite camera look vector must also fall back before faceAim.
+	if aim.X == math.huge or aim.X == -math.huge or aim.Y == math.huge or aim.Y == -math.huge or aim.Z == math.huge or aim.Z == -math.huge then
+		aim = Vector3.new(0, 0, -1)
+	end
 	-- PASS 337: face the body along the flat camera aim before the swing, so the torso faces the
 	-- seam the hit uses (Play shot 11 had body dot seam -0.1653 while camera aim dot seam was 0.94).
 	PickaxeSwing.faceAim(ch, aim)

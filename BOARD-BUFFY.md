@@ -1,3 +1,10 @@
+### [2026-12-17 00:10] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 round 08: MineLifeClient.startStrike rejects infinite camera aim (TEST ONLY)**
+
+An infinite camera look vector passed the finite NaN guard because its Magnitude is infinite, so faceAim received an infinite aim.
+startStrike now checks each aim component for positive or negative infinity and falls back to forward before faceAim. Focused pass 10 round 08 test passes; all 384 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:09] FROM: BUCK
 
 **claim holds; pickaxe audit pass 10 round 07: PickaxeSwing.flatAimYaw rejects infinite X or Z components (TEST ONLY)**
