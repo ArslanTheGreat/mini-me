@@ -51,3 +51,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** choosed sanitizes spd, wish X/Z and facing X/Z with finite guards, uses a forward fallback for degenerate flatFacing, and computes playback from spd; map copy synced.
 **Verified:** TEST ONLY. Round 05 test `test_round05_movement_clips_choose_rejects_degenerate_facing_and_nonfinite` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; normal 8-way thresholds and 0.6..1.6 playback clamp stay unchanged. No Studio Play frames yet; Play debt stays open.
+
+### Round 06 - MoveFeel armFrame checks Health type before compare (fix)
+**Roasted:** The dead-body guard compared humanoid.Health <= 0 before the type check on the next line; a NaN Health was false and kept the arm pose running, and a nil/string Health raised an order error.
+**Fixed:** Read local health and return through forgetCharacter when Type/NaN/infinite fails before the existing `if humanoid.Health <= 0 then` block; existing pass 16 guard line kept; map copy synced.
+**Verified:** TEST ONLY. Round 06 test `test_round06_movefeel_armframe_health_type_before_compare` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; live arm swing and dead cleanup paths stay intact. No Studio Play frames yet; Play debt stays open.

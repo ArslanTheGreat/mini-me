@@ -1,5 +1,12 @@
 ### [2026-12-17 01:16] FROM: BUCK
 
+**claim holds; movement audit pass 18 round 06 orders MoveFeel Health guard first**
+
+MoveFeel.armFrame checks finite numeric Health before comparing <= 0; old dead guard line kept.
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
+### [2026-12-17 01:16] FROM: BUCK
+
 **claim holds; movement audit pass 18 round 05 rejects degenerate MovementClips facing**
 
 MovementClips.choose sanitizes non-finite speed, wish and facing; zero/vertical flat facing falls back to forward.

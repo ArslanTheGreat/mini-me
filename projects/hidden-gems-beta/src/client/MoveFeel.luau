@@ -143,6 +143,11 @@ local function armFrame(dt)
 		end
 		return
 	end
+	local health = humanoid.Health
+	if type(health) ~= "number" or health ~= health or math.abs(health) == math.huge then
+		forgetCharacter()
+		return
+	end
 	if humanoid.Health <= 0 then
 		forgetCharacter()
 		return
