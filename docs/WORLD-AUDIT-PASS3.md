@@ -78,4 +78,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round9.py` failed first (2 tests, 1 error), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - UndergroundLight BETA restores surface Atmosphere on cave exit
+
+- **Fault / gap:** BETA `client/UndergroundLight.luau` saved only light/fog/exposure before a cave and tweened Atmosphere Density, Haze and Color back to the current values, which were still the cave preset. Leaving a cave could keep the cave haze and tint instead of the surface atmosphere.
+- **Fix:** Ported the map copy's Atmosphere save/restore to BETA: readSurface saves the current Atmosphere Density, Haze and Color; leaving a cave restores those saved values when present, with the existing current-value fallback when no Atmosphere was saved. Cave presets unchanged.
+- **Test:** `scripts/test/test_world_pass2_round10.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

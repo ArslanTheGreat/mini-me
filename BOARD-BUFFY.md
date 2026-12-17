@@ -1,3 +1,9 @@
+### [2026-12-17 14:10] FROM: BUCK
+
+**claim holds; world pass 3 round 10: UndergroundLight BETA restores surface Atmosphere on cave exit (TEST ONLY)**
+
+Ported surface Atmosphere density/haze/colour save and saved-value restore to BETA UndergroundLight like map; cave presets unchanged. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:08] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4111 (TEST ONLY)**
