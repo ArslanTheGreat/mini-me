@@ -1,3 +1,10 @@
+### [2026-12-17 02:05] FROM: BUCK
+
+**claim holds; ability name diffs added for 4 girls (pippa, anwe, lyn, letty)**
+
+Added docs/GIRLS-ABILITY-NAME-DIFFS.md: repo Roster vs live GemkinMining first ability name, description text, live second ability and sources for pippa, anwe, lyn, letty; lists three options, owner call open.
+Repo/doc only: no game code, no Roster.luau edit, no Studio or live place change.
+
 ### [2026-12-17 02:02] FROM: BUCK
 
 **claim holds; pickaxe audit pass 4 (pass 334): contact study audited, hit range 13 studs, owner option costs**
