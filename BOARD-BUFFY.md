@@ -1,5 +1,12 @@
 ### [2026-12-17 00:41] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 10: MineLifeClient.swingGap rejects an infinite tool Cooldown (TEST ONLY)**
+
+An infinite Cooldown attribute passed fromTool > 0 and set nextSwingAt to infinity, blocking every later click.
+swingGap now clears an infinite tool Cooldown and falls back to the ladder gap. Focused pass 11 round 10 test passes; all 406 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:41] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 09: MineLifeClient.pickTier rejects a NaN or infinite saved pick (TEST ONLY)**
 
 pickTier only rejected non-numbers, so a NaN BETA_Pick reached math.clamp and an infinite one became the top tier.

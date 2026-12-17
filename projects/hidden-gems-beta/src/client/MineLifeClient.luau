@@ -456,6 +456,10 @@ end
 local function swingGap(): number
 	local tool = toolOnCharacter()
 	local fromTool = tool and tool:GetAttribute("Cooldown")
+	-- Pass 11 round 10: an infinite Cooldown must not block every swing for ever.
+	if fromTool == math.huge or fromTool == -math.huge then
+		fromTool = nil
+	end
 	if type(fromTool) == "number" and fromTool > 0 then
 		return fromTool
 	end

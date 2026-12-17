@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 11 ROUND 10
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass11_round10.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round10  # before fix
+F
+======================================================================
+FAIL: test_swing_gap_rejects_infinite_tool_cooldown (scripts.test.test_pickaxe_pass11_round10.PickaxePass11Round10Test.test_swing_gap_rejects_infinite_tool_cooldown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass11_round10.py", line 18, in test_swing_gap_rejects_infinite_tool_cooldown
+    self.assertIn("if fromTool == math.huge or fromTool == -math.huge then", fn)
+AssertionError: 'if fromTool == math.huge or fromTool == -math.huge then' not found in 'local function swingGap(): number\n\tlocal tool = toolOnCharacter()\n\tlocal fromTool = tool and tool:GetAttribute("Cooldown")\n\tif type(fromTool) == "number" and fromTool > 0 then\n\t\treturn fromTool\n\tend\n\tlocal record = PickaxeTiers.forPick(pickTier())\n\tlocal gap = record and record.gap\n\tif type(gap) == "number" and gap > 0 then\n\t\treturn gap\n\tend\n\treturn PickaxeTiers.HIT_INTERVAL or 0.66\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round10  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p11_pickaxe.py 10  # after fix
+----------------------------------------------------------------------
+Ran 406 tests in 0.458s
+
+OK
