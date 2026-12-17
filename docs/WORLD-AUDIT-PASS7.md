@@ -42,4 +42,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round5.py` failed first (1 error (substring not found)), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - RushHud finite countdown
+
+- **Fault / gap:** RushHud.drawLine passed Rush_Left straight to math.floor and string.format %d. A NaN or infinite attribute crashed the HUD refresh instead of showing a safe countdown.
+- **Fix:** Added secondsLeft that rejects non-numeric, NaN and infinite values, then clamps floor to 0..86400 in BETA and map RushHud.
+- **Test:** `scripts/test/test_world_pass6_round6.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

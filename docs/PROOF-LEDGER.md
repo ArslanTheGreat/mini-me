@@ -1798,4 +1798,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 7 | 2 | FindGround lips and seam ledge set CanTouch=false | cc79a469 | TEST ONLY |
 | world pass 7 | 3 | FloorPatch.hasGround adds collision overlap fallback excluding folder | ff4ad446 | TEST ONLY |
 | world pass 7 | 4 | FallSave skips non-finite root positions and clears last/prevPos | ed4ccf35 | TEST ONLY |
-| world pass 7 | 5 | HoleGrid walkOnly returns before started=true | pending | TEST ONLY |
+| world pass 7 | 5 | HoleGrid walkOnly returns before started=true | 8d9ca324 | TEST ONLY |
+| world pass 7 | 6 | RushHud secondsLeft sanitizes Rush_Left before %d formatting | pending | TEST ONLY |
