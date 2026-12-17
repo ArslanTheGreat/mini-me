@@ -1,5 +1,12 @@
 ### [2026-12-17 17:33] FROM: BUCK
 
+**claim holds; NPC pass 8 v794 round 07: equal-name walkers still keep apart (TEST ONLY)**
+
+The walker separation tie-break compared only model names, so two walkers with the same model name both skipped the pause and walked together. Fix: give each walker a creation sequence and compare sequence when names match.
+test_npc_pass8_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:33] FROM: BUCK
+
 **claim holds; NPC pass 8 v794 round 06: non-finite talk hold does not freeze a walker (TEST ONLY)**
 
 People treated any numeric HG_TalkHold greater than os.clock() as active, so math.huge held a walker forever. Fix: require a finite hold timestamp before pausing.

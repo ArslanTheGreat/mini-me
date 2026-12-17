@@ -43,4 +43,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass8_round06.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - equal-name walkers still keep apart
+
+- **Fault / gap:** The walker separation tie-break compared only model names, so two walkers with the same model name both skipped the pause and walked together. Fix: give each walker a creation sequence and compare sequence when names match.
+- **Test:** `scripts/test/test_npc_pass8_round07.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -14,6 +14,7 @@ local RunService = game:GetService("RunService")
 
 local People = {}
 local tracked: { any } = {}
+local walkerSeq = 0
 
 local WAYPOINT_RADIUS = 2.5
 
@@ -543,8 +544,10 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	end
 	humanoid.WalkSpeed = safeWalkSpeed(speed)
 	place(model, CFrame.lookAt(first, second))
+	walkerSeq += 1
 	local entry = {
 		model = model,
+		seq = walkerSeq,
 		root = root,
 		rig = rigOf(model),
 		eyes = eyesOf(model),
@@ -666,7 +669,11 @@ local function nearWalker(entry, anchor): boolean
 		if other ~= entry and other.waypoints and other.root and other.root.Parent then
 			local delta = other.root.Position - anchor
 			local flat = delta.X * delta.X + delta.Z * delta.Z
-			if math.abs(delta.Y) <= 3 and flat < 9 and other.model.Name < entry.model.Name then
+			local ahead = other.model.Name < entry.model.Name
+			if other.model.Name == entry.model.Name then
+				ahead = (other.seq or 0) < (entry.seq or 0)
+			end
+			if math.abs(delta.Y) <= 3 and flat < 9 and ahead then
 				return true
 			end
 		end
