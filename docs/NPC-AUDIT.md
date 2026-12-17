@@ -1,3 +1,5 @@
+> **v794 fresh start (2026-12-17):** this file records the superseded pre-restore pass 1 (`b12bcfc7`). The current pass 1 audit on the restored v794 baseline is `docs/NPC-AUDIT-PASS1.md` (fix commit `28ffe30f`). Everything below is historical only and is not the current v794 state.
+
 # NPC audit and pass 1 fixes (2026-12-17, BUCK)
 
 Pass 1 of about 20. Pass 1 code commit `b12bcfc7`; close-out commit on top. Scope: every NPC in BETA's play path plus legacy map NPC code, as far as

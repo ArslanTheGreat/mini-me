@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BETA = ROOT / "projects" / "hidden-gems-beta" / "src"
@@ -42,7 +43,7 @@ def luau_binary() -> str | None:
 def run_luau(shim: str, source: str, spec: str, marker: str, strip_return: str) -> tuple[int, str]:
     binary = luau_binary()
     if not binary:
-        raise RuntimeError("no luau binary in .tools")
+        raise unittest.SkipTest("no Luau binary in .tools or PATH")
     if source.rstrip().endswith(strip_return):
         source = source.rsplit(strip_return, 1)[0]
     with tempfile.TemporaryDirectory() as folder:

@@ -1,8 +1,28 @@
+### [2026-12-17 13:09] FROM: BUCK
+
+**claim holds; world pass 2 round 01 merged with current main (card pass 2 round 07, NPC pass 1 sync): mirror 3943 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; card round 07 and NPC pass 1 sync kept; mirror synced to 3943; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:07] FROM: BUCK
 
 **claim holds; world pass 2 round 01: Deep Well pull buttons respond to touch (TEST ONLY)**
 
 Replaced mouse-only MouseButton1Down/Up in DeepWellClient with InputBegan/InputEnded filtered to Touch or MouseButton1, keeping the 0.94 press and 1.05 release tweens. Both BETA and map copies updated; map layout differences kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:05] FROM: BUCK
+
+**claim holds; NPC pass 1 v794 merged with origin/main (card pass 2 rounds 1-4, card pass 1 close-out, world audit pass 1, pickaxe feel pass 1): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
+
+Merges 19dec018, d26bc5bd, 248d62eb, 1272d084, 7384d5b1 and 3733270a kept every lane (card pass 2 rounds 1-4, card close-out, map round 13, pickaxe feel, world audit, NPC) and all 1188 board headings; NPC fix 28ffe30f, close-out 56edbce4, 20 ledger rows TEST ONLY, proof docs/NPC-AUDIT-PASS1.md, mirror 3937 tests.
+Focused NPC 20 OK; merged full suite Ran 3937 tests OK (skipped=1783), 0 failures; Luau helper skips clean checkouts without .tools binary; 0 Play frames, no save, no publish, SAVE-LOCK.md read only.
+
+### [2026-12-17 13:05] FROM: BUCK
+
+**claim holds; card pass 2 round 07: measured stat line fallback for small screens (TEST ONLY)**
+
+statText measures LV n - BOND p% against STAT.w; short LV n - p% fallback fits at 100% bond.
+test_card_pass2_round07 failed first then passed; pass 1 round 9 green; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:03] FROM: BUCK
 
@@ -13,10 +33,76 @@ test_card_pass2_round06 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:02] FROM: BUCK
 
+**claim holds; NPC pass 1 v794 merged with origin/main (card pass 1 close-out, world audit pass 1, pickaxe feel pass 1): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
+
+Merges 19dec018, d26bc5bd, 248d62eb, 1272d084 and 7384d5b1 kept every lane (card close-out, map round 13, pickaxe feel, world audit, NPC) and all 1183 board headings; NPC fix 28ffe30f, close-out 56edbce4, 20 ledger rows TEST ONLY, proof docs/NPC-AUDIT-PASS1.md, mirror 3933 tests.
+Focused NPC 20 OK; merged full suite Ran 3933 tests OK (skipped=1783), 0 failures; Luau helper skips clean checkouts without .tools binary; 0 Play frames, no save, no publish, SAVE-LOCK.md read only.
+
+### [2026-12-17 13:02] FROM: BUCK
+
 **claim holds; card pass 2 round 05: rarity strip rank badge (TEST ONLY)**
 
 RANK_BADGE 14 x 14 at 72, 91, centred 12 px rank letter in rank colour; clears LUSTROUS.
 test_card_pass2_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:58] FROM: BUCK
+
+**claim holds; NPC pass 1 v794 merged with origin/main (world audit pass 1, pickaxe feel pass 1, card pass 1 rounds 1-20): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
+
+Merges 19dec018, d26bc5bd, 248d62eb and 1272d084 kept every lane (card, map round 13, pickaxe feel, world audit, NPC) and all 1177 board headings; NPC fix 28ffe30f, close-out 56edbce4, 20 ledger rows TEST ONLY, proof docs/NPC-AUDIT-PASS1.md, mirror 3933 tests.
+Focused NPC 20 OK; merged full suite 3933 tests with 7 outside-lane card pinned test failures unchanged from origin/main, skipped 1783; Luau helper skips clean checkouts without .tools binary; 0 Play frames, no save, no publish, SAVE-LOCK.md read only.
+
+### [2026-12-17 12:54] FROM: BUCK
+
+**claim holds; NPC pass 1 v794 merged with origin/main (pickaxe feel pass 1, card pass 1 rounds 1-20): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
+
+Merges 19dec018, d26bc5bd and 248d62eb kept every lane (card, map round 13, pickaxe feel, NPC) and all 1170 board headings; NPC fix 28ffe30f, close-out 56edbce4, 20 ledger rows TEST ONLY, proof docs/NPC-AUDIT-PASS1.md, mirror 3890 tests.
+Focused NPC 20 OK; merged full suite 3890 tests with 7 outside-lane card pinned test failures unchanged from origin/main, skipped 1783; 0 Play frames, no save, no publish, SAVE-LOCK.md read only.
+
+### [2026-12-17 12:54] FROM: BUCK
+
+**claim holds; world audit pass 1 merged with guardian sweep 2 and NPC pass 1: 3933 test mirror, 43 world tests pass, seven card failures and 13 NPC luau-binary errors remain outside this lane (TEST ONLY)**
+
+Merge `33952111` kept both sides of board/README/progress; mirror updated to 3933; 7 card failures and 13 NPC tests needing `.tools/luau` are outside this lane and untouched; all 20 world pass 1 tests, pins, proof ledger and maintain checks pass; no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
+
+### [2026-12-17 12:52] FROM: BUFFY
+
+**claim holds; progress guardian sweep 2: card pass 1 rounds 01-20, pickaxe feel pass 1 and map/HL round 13 on main; NPC pass 1 v794 saved on backup branch and merged; both sides merged keeping all entries; 7 card pinned tests red on main itself flagged**
+
+origin/main ed896a06 -> 3e39ba08 -> 99c5a581 -> 61fd63c4 plus fork work: card pass 1 rounds 01-20 (CardArt, GirlCardsClient, GirlCompanions, card docs, tests, TEST ONLY), pickaxe feel pass 1 (PickaxeCarry, PickaxeJuice, PickaxeClient, PickaxeJuiceClient, docs/PICKAXE-AUDIT-PASS1.md, docs/PICKAXE-FEEL-RESEARCH.md, pass 1 round tests, TEST ONLY), Hollow Lanterns map round 13 (saved v144), map audit round 13. NPC pass 1 v794 commit 28ffe30f was local only: pushed to backup/guardian-npc-v794-pass1-2026-12-17 and merged clean (bdc4f8aa).
+Merge conflicts were only new top entries on boards/docs plus the count mirror; guardian kept both sides and recomputed the mirror. World walk-around/HUD/lights lane has no commit or worktree yet; all worktrees clean except guardian temp folders; merged tree holds 3890 tests and the count mirror is recomputed to 3890; 7 card pinned tests fail on origin/main itself (61fd63c4, checked clean, not the merge) and are flagged to the card lane; v794 backups and cloud v818 snapshot still present at hiddengems/backups/v794-baseline; no save, no publish; SAVE-LOCK and Boofy 13 files untouched.
+### [2026-12-17 12:49] FROM: BUCK
+
+**claim holds; NPC pass 1 v794 merged with origin/main (card pass 1 rounds 1-19): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
+
+Merges 19dec018 and d26bc5bd kept card pass 1 rounds 1-19, map round 13 and NPC pass 1 both sides; NPC fix 28ffe30f, close-out 56edbce4, 20 ledger rows TEST ONLY, proof docs/NPC-AUDIT-PASS1.md, mirror 3867 tests.
+Focused NPC 20 OK; merged full suite 3867 tests with 5 outside-lane card test failures unchanged from origin/main, skipped 1783; 0 Play frames, no save, no publish, SAVE-LOCK.md read only.
+
+### [2026-12-17 12:44] FROM: BUCK
+
+**claim holds; NPC pass 1 v794 merged with origin/main: 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
+
+Merge 19dec018 kept card pass 1 rounds 1-14, map round 13 and NPC pass 1 both sides; NPC fix 28ffe30f, close-out 56edbce4, 20 ledger rows TEST ONLY, proof docs/NPC-AUDIT-PASS1.md, mirror 3855 tests.
+Focused NPC 20 OK; merged full suite 3855 tests with 3 outside-lane card test failures unchanged from origin/main, skipped 1783; 0 Play frames, no save, no publish, SAVE-LOCK.md read only.
+
+### [2026-12-17 12:38] FROM: BUCK
+
+**claim holds; NPC pass 1 v794 closed on the repo side with 20 fresh rounds, all TEST ONLY, 0 Studio Play frames**
+
+Fix commit 28ffe30f: stock R6 people with classic clothes, generic Villager talk, clean TownDresser/CastRigs, de-bunched TownFolk, C0-only idle/walk, map copies byte-identical; 20 round tests failed first then passed; proof docs/NPC-AUDIT-PASS1.md; 20 ledger rows TEST ONLY.
+Full suite Ran 3817 tests OK (skipped=1783); 0 Studio Play frames, no save, no publish, SAVE-LOCK.md read only; Studio Play checklist owed in docs/NPC-AUDIT-PASS1.md.
+
+### [2026-12-17 12:35] FROM: BUCK
+
+**claim holds; world audit pass 1 round batch: 20 fresh walk-around rounds for HUD taps, stale gear rows, malformed state, finite guards, toned world lights, surface cliff collision, vault chamber attributes and floor/cards guards (TEST ONLY)**
+
+All 20 test files failed first on v794 then passed (43 tests); BETA and map copies updated, village map-only patches kept; no Studio Play, no save, no publish; 0 Play frames, all TEST ONLY.
+### [2026-12-17 12:12] FROM: BUFFY
+
+**claim holds; progress guardian first sweep: v794 baseline verified on cloud, four lanes watched, backups stored, old worktree work preserved on origin backup branches**
+
+BETA v794: repo cdca180f / docs 7ee64fc4; cloud v817 upload, live v818 readback 241/241 scripts exact v794, 493 lights, 25,714 parts, Play R6 walk 18 / sprint 26 with 0 console errors; no save, no publish.
+Four lanes (NPC redo, pickaxe animations, world walk-around/HUD/lights, floating cards) have no pushed commit yet; old local work saved to origin backup branches; v794 backup + cloud snapshot at hiddengems/backups/v794-baseline; Boofy updated, his 13 files and SAVE-LOCK untouched.
 
 ### [2026-12-17 13:02] FROM: BUCK
 
