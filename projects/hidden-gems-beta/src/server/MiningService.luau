@@ -207,6 +207,10 @@ local function onPrompt(player, model, quiet)
 	if not (need >= 1) then
 		need = 1
 	end
+	-- Pass 21 round 20: an infinite Pick requirement on the prompt path must fall back to 1.
+	if need == math.huge then
+		need = 1
+	end
 	need = math.max(1, math.floor(need))
 	-- Pass 9 round 15: NaN, fractional or string profile pick values must not skip or error the tier gate.
 	local pick = tonumber(profile.pick) or 1
