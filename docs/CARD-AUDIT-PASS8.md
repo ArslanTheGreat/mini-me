@@ -87,3 +87,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** save previous state before each of the three pinned PartyFn lines and restore it unless the reply is a table; pinned PartyFn lines, party checks and refresh calls kept.
 - **Test:** `scripts/test/test_card_pass8_round12.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Three 5-line PartyFn table guard blocks present with all three pinned lines kept. TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - client boot log safe state
+
+- **Fault / gap:** the client ready print used #state.girls and table.concat(state.party) directly, so a nil or bad party or girls field raised during boot.
+- **Fix:** count girls only from a table and join only string or number party ids before the client ready print; state fetch guard, draw calls and heartbeat kept.
+- **Test:** `scripts/test/test_card_pass8_round13.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 9-line boot log guard block present with no direct state fields in the print. TEST ONLY, 0 Studio Play frames.
