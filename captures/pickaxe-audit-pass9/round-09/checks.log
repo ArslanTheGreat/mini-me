@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 9 ROUND 09
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round09.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round09  # before fix
+F
+======================================================================
+FAIL: test_pickup_requires_tier_name (scripts.test.test_pickaxe_pass9_round09.PickaxePass9Round09Test.test_pickup_requires_tier_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round09.py", line 19, in test_pickup_requires_tier_name
+    self.assertIn('if type(tier) ~= "string" or tier == "" then', bind)
+AssertionError: 'if type(tier) ~= "string" or tier == "" then' not found in 'local pickup = folder:WaitForChild("Pickup", 20)\n\tif pickup and pickup:IsA("RemoteEvent") then\n\t\ttable.insert(mineRemoteConnections, pickup.OnClientEvent:Connect(function(rank, tier)\n\t\t\t\n\t\t\tif typeof(rank) ~= "Color3" then\n\t\t\t\treturn\n\t\t\tend\n\t\t\tprint("[Mining] picked up the " .. tostring(tier) .. " core")\n\t\t\tshowPickupHint(rank)\n\t\tend))\n\tend\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round09 scripts.test.test_pickaxe_pass4_round11  # after fix
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+EXIT=0

@@ -675,6 +675,10 @@ local function bindMineRemotes(folder)
 			if typeof(rank) ~= "Color3" then
 				return
 			end
+			-- Pass 9 round 9: a Pickup without a core tier name is malformed too; do not log nil.
+			if type(tier) ~= "string" or tier == "" then
+				return
+			end
 			print("[Mining] picked up the " .. tostring(tier) .. " core")
 			showPickupHint(rank)
 		end))

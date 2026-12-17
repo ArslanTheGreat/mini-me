@@ -192,6 +192,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 9 round 09** - A Pickup payload without a core tier name is ignored. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round09.py`. Proof: `captures/pickaxe-audit-pass9/round-09/`.
+
 - **Pass 9 round 08** - A lag frame that jumps over contact shows the contact pose first. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round08.py`. Proof: `captures/pickaxe-audit-pass9/round-08/`.
 
 - **Pass 9 round 07** - fireImpact reports contact time instead of a late lag frame. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round07.py`. Proof: `captures/pickaxe-audit-pass9/round-07/`.

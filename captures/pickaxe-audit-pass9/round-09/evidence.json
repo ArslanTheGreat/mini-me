@@ -1,0 +1,36 @@
+{
+  "pass": 9,
+  "round": 9,
+  "title": "A Pickup payload without a core tier name is ignored",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "MineLifeClient's Pickup listener checked only that rank was a Color3, so a nil or non-string tier logged 'picked up nil core' and showed a hint; it now rejects a missing or empty tier.",
+  "test_file": "scripts/test/test_pickaxe_pass9_round09.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass9_round09 scripts.test.test_pickaxe_pass4_round11",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass9/round-09/checks.log",
+    "captures/pickaxe-audit-pass9/round-09/evidence.json",
+    "captures/pickaxe-audit-pass9/round-09/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass9_round09.py"
+  ],
+  "test_count_mirror": 2898
+}
