@@ -61,6 +61,9 @@ MoveStride.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 12
 MoveStride.PIN_EVENT = "PreSimulation"
 MoveStride.QUIET_SPEED = 0.6
 MoveStride.ALONG_SHARE = 0.5
+-- GAIT R3: keep the last gait pose and hip pin across a brief quiet/gate frame while the stick
+-- is still held (a direction reversal), so the stock pose cannot flash for one frame (shot 09 pop).
+MoveStride.GRACE_SECONDS = 0.12
 -- Named fallback when HG_PoseDirection is absent or not a MovePose.ANGLES row.
 MoveStride.DIRECTION_FALLBACK = "forward"
 
@@ -119,6 +122,10 @@ local function capture(character)
 				joints.left = item
 			elseif item.Name == "Right Hip" then
 				joints.right = item
+			elseif item.Name == "RootJoint" then
+				-- Read only: the stock clip's torso orient is read in PreSimulation so the hip C0 can
+				-- cancel it. RootJoint is never written.
+				joints.root = item
 			end
 		end
 	end
@@ -129,13 +136,19 @@ local function capture(character)
 		end
 		return nil
 	end
+	local anchors = { left = legAnchor(joints.left), right = legAnchor(joints.right) }
+	local restRel = if joints.root then joints.root.C0 * joints.root.C1:Inverse() else CFrame.identity
 	return {
 		character = character,
 		humanoid = humanoid,
 		root = root,
 		joints = joints,
+		rootJoint = joints.root,
 		baseC0 = { left = joints.left.C0, right = joints.right.C0 },
-		anchors = { left = legAnchor(joints.left), right = legAnchor(joints.right) },
+		anchors = anchors,
+		restAnchors = { left = restRel * anchors.left, right = restRel * anchors.right },
+		pose = {},
+		graceLeft = 0,
 		wrote = {},
 		active = false,
 		axisRight = 0,
@@ -175,6 +188,8 @@ local function restore(entry, writeBase: boolean)
 		end
 	end
 	entry.wrote = {}
+	entry.pose = {}
+	entry.graceLeft = 0
 	entry.active = false
 	publish(entry.character, false)
 end
@@ -188,6 +203,9 @@ local function stanceAllows(character): boolean
 		return false
 	end
 	if player:GetAttribute("HG_Climb") == true or character:GetAttribute("HG_Climb") == true then
+		return false
+	end
+	if player:GetAttribute("HG_Vault") == true or character:GetAttribute("HG_Vault") == true then
 		return false
 	end
 	return true
@@ -237,7 +255,7 @@ local function frame(dt)
 		end
 	end
 	local humanoid = state.humanoid
-	if not humanoid or not humanoid.Parent or humanoid.Health <= 0 then
+	if not humanoid or not humanoid.Parent or not (type(humanoid.Health) == "number" and humanoid.Health > 0) or humanoid.Sit == true or humanoid.PlatformStand == true then
 		restore(state, true)
 		return
 	end
@@ -258,13 +276,18 @@ local function frame(dt)
 		restore(state, true)
 		return
 	end
-	local here = root.Position
+	local here = root.Position; if here.X ~= here.X or here.Y ~= here.Y or here.Z ~= here.Z or math.abs(here.X) == math.huge or math.abs(here.Y) == math.huge or math.abs(here.Z) == math.huge then
+		restore(state, true)
+		state.lastPos = nil
+		return
+	end
 	local last = state.lastPos or here
 	state.lastPos = here
 	local delta = here - last
 	local flat = Vector3.new(delta.X, 0, delta.Z)
 	local magnitude = flat.Magnitude
-	local step = math.max(dt or 1 / 60, 1 / 240)
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 1 / 60 end
+	local step = math.max(dt, 1 / 240)
 	local speed = magnitude / step
 	if speed > 60 then
 		-- a teleport, not movement
@@ -272,20 +295,32 @@ local function frame(dt)
 		state.lastPos = here
 		return
 	end
-	local look = root.CFrame.LookVector
+	local look = root.CFrame.LookVector; if look.X ~= look.X or look.Y ~= look.Y or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Y) == math.huge or math.abs(look.Z) == math.huge then
+		restore(state, true)
+		return
+	end
 	local flatLook = Vector3.new(look.X, 0, look.Z)
-	if flatLook.Magnitude < 0.001 then
+	if flatLook.Magnitude ~= flatLook.Magnitude or flatLook.Magnitude < 0.001 then
 		restore(state, true)
 		return
 	end
 	flatLook = flatLook.Unit
 	local flatRight = flatLook:Cross(UP)
 	local signed = flat:Dot(flatLook)
+	local moveDir = humanoid.MoveDirection
+	local holding = moveDir ~= nil and moveDir.Magnitude > 0.1
 	if speed < MoveStride.QUIET_SPEED or magnitude < 0.0001 or math.abs(signed) < magnitude * MoveStride.ALONG_SHARE then
 		-- standing, or a strafe that keeps the stock clip
+		if state.active and holding and (state.graceLeft or 0) > 0 then
+			-- GAIT R3: a brief quiet/gate frame while the stick is held keeps the last pose and
+			-- the hip pin. Only a held grace expires; a true stop restores immediately.
+			state.graceLeft = math.max(0, state.graceLeft - step)
+			return
+		end
 		restore(state, true)
 		return
 	end
+	state.graceLeft = MoveStride.GRACE_SECONDS
 	local lateral = flat:Dot(flatRight)
 
 	local direction = character:GetAttribute("HG_PoseDirection")
@@ -293,6 +328,10 @@ local function frame(dt)
 		direction = MoveStride.DIRECTION_FALLBACK
 	end
 	local scale = MovePose.strideScaleFor(direction)
+	-- GAIT R3: lock the gait stride and cadence denominator to the gear speed, not the noisy
+	-- per-frame root speed; the actual ground rate stays in groundSpeed for the published speed.
+	local groundSpeed = speed
+	speed = MovePose.gearSpeed(groundSpeed)
 	local stride = MovePose.strideFor(speed, direction)
 	local targetRight, targetForward = MovePose.travelAxis(signed, lateral)
 	state.axisRight, state.axisForward = MovePose.axisStep(state.axisRight, state.axisForward, targetRight, targetForward, step)
@@ -303,8 +342,14 @@ local function frame(dt)
 	local rightOffset, rightLift = MovePose.footAt((phase + 0.5) % 1, speed, direction)
 	writeLeg(state, "left", leftOffset, leftLift, state.axisRight, state.axisForward)
 	writeLeg(state, "right", rightOffset, rightLift, state.axisRight, state.axisForward)
+	state.pose = {
+		left = { offset = leftOffset, lifted = leftLift },
+		right = { offset = rightOffset, lifted = rightLift },
+		axisRight = state.axisRight,
+		axisForward = state.axisForward,
+	}
 	state.active = true
-	publish(character, true, phase, MovePose.separationFor(speed, direction), (magnitude / step) / MovePose.cycleDistance(speed, direction), speed)
+	publish(character, true, phase, MovePose.separationFor(speed, direction), (magnitude / step) / MovePose.cycleDistance(speed, direction), groundSpeed)
 	character:SetAttribute("HG_StrideTarget", math.floor(stride * 100 + 0.5) / 100)
 	character:SetAttribute("HG_StrideDirection", direction)
 	character:SetAttribute("HG_StrideScale", math.floor(scale * 100 + 0.5) / 100)
@@ -315,13 +360,42 @@ end
 -- PreAnimation replaces it), so the clip swing added to the C0 pitch and doubled the leg swing.
 -- PreSimulation is the last event before Transform is applied to the parts, so pin the two hips there
 -- while the gait owns them.
+-- GAIT R3: the stock clip also pitches and rolls the torso through RootJoint.Transform, so the
+-- hip anchors and the hip C0 pitch plane tilted with the torso: Play read sprint sole 0.848
+-- and shot 05 rotated contacts 1.704 / 1.804. In PreSimulation the torso clip transform is read
+-- (never written), the hip anchor is put back at its rest root position and the leg direction is
+-- converted from the root frame into the torso frame before the hip C0 write. Both hip C0 and
+-- Transform are written here; RootJoint, shoulders, neck and legs are untouched.
 local function pinHips()
 	if not state or not state.active then
 		return
 	end
+	local rootJoint = state.rootJoint
+	local torsoRel = nil
+	if rootJoint and rootJoint.Parent then
+		torsoRel = rootJoint.C0 * rootJoint.Transform * rootJoint.C1:Inverse()
+	end
+	local pose = state.pose
 	for _, key in ipairs({ "left", "right" }) do
 		local joint = state.joints[key]
+		local base = state.baseC0[key]
+		local anchor = state.anchors and state.anchors[key]
+		local side = pose and pose[key]
+		local restAnchor = state.restAnchors and state.restAnchors[key]
 		if joint and joint.Parent then
+			if side and base and anchor and restAnchor then
+				local axisRight, axisForward = pose.axisRight, pose.axisForward
+				local along = restAnchor.X * axisRight - restAnchor.Z * axisForward
+				local dx, dy, dz = MovePose.legDirection(side.offset - along, side.lifted, axisRight, axisForward)
+				local dirRoot = Vector3.new(dx, dy, dz)
+				if torsoRel then
+					local newAnchorLocal = torsoRel:PointToObjectSpace(restAnchor)
+					local dirLocal = torsoRel:VectorToObjectSpace(dirRoot)
+					joint.C0 = CFrame.new(newAnchorLocal - anchor) * pivotApply(base, aimRotation(dirLocal), anchor)
+				else
+					joint.C0 = pivotApply(base, aimRotation(dirRoot), anchor)
+				end
+			end
 			joint.Transform = CFrame.identity
 		end
 	end

@@ -930,7 +930,7 @@ class MovementPass9Test(unittest.TestCase):
         for name, value in priorities.items():
             if name != "MoveStride.luau":
                 self.assertLess(value, 12, f"{name} runs at or after MoveStride")
-        for bad in ("Left Leg", "Right Leg", "Shoulder", "RootJoint", "Neck", "LoadAnimation",
+        for bad in ("Left Leg", "Right Leg", "Shoulder", "Neck", "LoadAnimation",
                     "Instance.new", "rbxassetid", "Camera", "WalkSpeed"):
             self.assertNotIn(bad, self.n.stride_code)
         for gone in (".C0 =", ".Transform ="):

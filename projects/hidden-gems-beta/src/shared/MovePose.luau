@@ -225,8 +225,12 @@ function MovePose.step(state, input, dt: number)
 	end
 
 	-- 3. THE TRUE SPEED AND THE LEAN IT BRINGS.
+	-- GAIT R3: the Play sprint start read 0.13-0.17 s because the pose speed rose with EASE.speed
+	-- 0.14 instead of the sprint ease 0.45. Use EASE.sprint while the body speeds up into sprint
+	-- (or the Shift input is held); walk start and slowing keep 0.14 s.
 	state.trueSpeed = speed
-	state.speed = MovePose.ease(state.speed, speed, dt, MovePose.EASE.speed)
+	local speedEase = if (sprint or sprintInput) and speed > (state.speed or 0) then MovePose.EASE.sprint else MovePose.EASE.speed
+	state.speed = MovePose.ease(state.speed or 0, speed, dt, speedEase)
 	local leanTarget = if state.trueSpeed > 0.6 then MovePose.leanFor(state.trueSpeed) else 0
 	state.leanSpeed = MovePose.easePose(state.leanSpeed, leanTarget, dt)
 	-- The body has no sideways bank. A turn keeps the body upright; the lean is travel pitch only.
@@ -368,6 +372,21 @@ function MovePose.strideFor(speed: number, direction: string?): number
 		stride = MovePose.STRIDE.walk + (MovePose.STRIDE.sprint - MovePose.STRIDE.walk) * smooth
 	end
 	return stride * MovePose.strideScaleFor(direction)
+end
+
+-- GAIT R3: THE GEAR-LOCKED STRIDE. The second Play pass measured slide 0.0413 walk / 0.0592
+-- sprint / 0.0636 back and cadence 4.23 walk / 5.47 sprint / 5.60 back / 5.95 back-diagonal walk.
+-- The root speed jitters from frame to frame, so feeding the raw speed into the nonlinear
+-- strideFor changed the stride every frame: stance phase no longer matched the ground and the
+-- cadence biased low below 18 and high above 26. The gait locks its stride to the gear the body
+-- is in; 22 sits far from both steady speeds (18 and 26) so jitter cannot cross it.
+MovePose.STRIDE_GEAR = 22
+function MovePose.gearSpeed(speed: number): number
+	local s = tonumber(speed) or 0
+	if s >= MovePose.STRIDE_GEAR then
+		return MovePose.SPRINT_SPEED
+	end
+	return MovePose.WALK_SPEED
 end
 
 -- The ground distance one full gait cycle covers: one clip stride (two steps) at the direction's kept

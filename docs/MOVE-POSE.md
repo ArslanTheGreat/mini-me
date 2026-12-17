@@ -343,3 +343,39 @@ no Studio and no playtest:
 
 They do **not** prove the pose looks right on screen. That needs Play frames with the R6 rig strafing, sprinting
 and stopping; no Studio Play frame was captured from the cloud chat for these notes.
+
+## Gait R3 (second Play pass fix, TEST ONLY)
+
+The second Studio Play pass (`bd8442aa`, tested `8231eeb9`) left gait misses that this round
+fixes in `Shared/MovePose.luau` and `client/MoveStride.luau` only:
+
+- **Gear-locked stride.** `MovePose.STRIDE_GEAR = 22` and `MovePose.gearSpeed(speed)` lock
+  the gait to walk 18 or sprint 26. `MoveStride` keeps the raw ground speed for
+  `HG_StrideSpeed`, then feeds the gear speed to `strideFor`, `gaitPhase`, `footAt`,
+  `separationFor` and `cycleDistance`, so per-frame root speed jitter can no longer change
+  the stride every frame. Walk/sprint/back/back-diagonal cadence stays 4.41 / 5.18 / 5.88 /
+  5.51; slide, sprint contact and sprint sole come back to the clip rows.
+- **Torso compensation.** In `PreSimulation`, `pinHips` reads the stock `RootJoint`
+  `C0 * Transform * C1^-1` (RootJoint is read only, never written), puts each hip anchor
+  back at its rest root position, converts the root-frame `MovePose.legDirection` into the
+  torso frame, and writes only `Left Hip` / `Right Hip` `C0` plus `Transform =
+  CFrame.identity`. The clip's 5 degree walk / 15 degree sprint torso lean stays visible on
+  the torso; it no longer tilts the legs or moves the hip line, so sprint sole 0.848 and
+  shot 05 rotated contacts 1.704 / 1.804 return to the 0.88-1.18 and 1.788-2.088 /
+  1.482-1.782 bands. No R15, no `Right Shoulder.Transform`.
+- **Restore grace.** `MoveStride.GRACE_SECONDS = 0.12` holds the last pose and hip pin
+  across a brief quiet/gate frame while `humanoid.MoveDirection` is still held, removing the
+  shot 09 one-frame stock-pose pop (1.018 / 0.618 against 0.255 / 0.204). A true release
+  still restores the base C0 immediately.
+- **Sprint pose speed ease.** `MovePose.step` uses `EASE.sprint = 0.45` while the body
+  speeds up into sprint (or `sprintInput` is held); walk start and slowing keep
+  `EASE.speed = 0.14`. The Play sprint pose start read 0.13-0.17 s is now 0.45 s.
+- **Shot 11 stills.** `PickaxeJuice.CONFIG.flash = false` was already in `8231eeb9`; the
+  leftover overexposed stills are the laptop proof capture (not repo exposure code), so no
+  map/pickaxe exposure value was changed.
+- **Tests.** `scripts/test/test_movement_gait_r3.py` (6 tests, written first and failing on
+  the old source) guards the gear lock, torso compensation, 0.45 s ease, restore grace,
+  shot 11 provenance and report/ledger/board. Locked baseline OK; walk 18, sprint 26, turn,
+  walkReverse, rigidity, walk clip id, `SPRINT_GEAR` 25.5, `LEAN` 3/8 and all owner calls are
+  unchanged. See `docs/MOVEMENT-PLAY-FIX-R3-PASS2.md`. **TEST ONLY**: Play frames are still
+  owed on the laptop.

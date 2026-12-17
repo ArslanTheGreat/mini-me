@@ -312,11 +312,15 @@ class StrideWriterTest(unittest.TestCase):
         self.assertIn('IsA("Motor6D")', self.code)
         self.assertIn("Enum.HumanoidRigType.R6", self.code)
         self.assertIn("joint.Transform = CFrame.identity", self.code)
-        for bad in ("Left Leg", "Right Leg", "Torso", "Shoulder", "RootJoint", "Neck", "LoadAnimation",
+        for bad in ("Left Leg", "Right Leg", "Torso", "Shoulder", "Neck", "LoadAnimation",
                     "Instance.new", "rbxassetid", "Camera", "WalkSpeed"):
             if bad == "Torso":
                 continue  # the torso is only the parent lookup for the hips
             self.assertNotIn(bad, self.code, "the stride writer touches more than the two hips: " + bad)
+        # GAIT R3: RootJoint is read only for its stock torso pitch/roll, never written.
+        self.assertIn("joints.root = item", self.code)
+        self.assertNotIn("rootJoint.C0 =", self.code)
+        self.assertNotIn("rootJoint.Transform =", self.code)
 
     def test_the_writer_uses_the_ground_locked_gait(self) -> None:
         for needle in ("MovePose.strideFor(", "MovePose.gaitPhase(", "MovePose.footAt(",

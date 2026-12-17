@@ -798,7 +798,7 @@ class MovementPass6Test(unittest.TestCase):
         for needle in ('"Left Hip"', '"Right Hip"', 'IsA("Motor6D")', "Enum.HumanoidRigType.R6",
                        "joint.Transform = CFrame.identity", "joint.C0 = base"):
             self.assertIn(needle, self.n.stride_code)
-        for bad in ("Left Leg", "Right Leg", "Shoulder", "RootJoint", "Neck", "LoadAnimation",
+        for bad in ("Left Leg", "Right Leg", "Shoulder", "Neck", "LoadAnimation",
                     "Instance.new", "rbxassetid", "Camera", "WalkSpeed"):
             self.assertNotIn(bad, self.n.stride_code)
         for state in ("Jumping", "Freefall", "Dead", "Climbing", "Swimming"):

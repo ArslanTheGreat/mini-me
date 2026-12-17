@@ -348,13 +348,19 @@ class PlayTargetTest(unittest.TestCase):
         pin = self.stride_code[self.stride_code.index("local function pinHips"):self.stride_code.index("local pinEvent")]
         self.assertIn("if not state or not state.active then", pin)
         self.assertIn("joint.Transform = CFrame.identity", pin)
-        self.assertNotIn("joint.C0 =", pin, "the PreSimulation pin must only pin Transform, not rewrite C0")
+        # GAIT R3: the PreSimulation write now also rewrites the hip C0 to cancel the stock clip's
+        # torso pitch/roll (RootJoint is read, never written; hips only).
+        self.assertIn("joint.C0 =", pin, "the torso-compensated hip C0 must be written in PreSimulation")
+        self.assertIn("torsoRel", pin, "the hip C0 write must cancel the RootJoint torso transform")
+        self.assertNotIn("rootJoint.C0 =", pin)
+        self.assertNotIn("rootJoint.Transform =", pin)
+        self.assertNotIn("Right Shoulder", pin)
         self.assertRegex(self.stride_code, r"RenderPriority\.Character\.Value \+ 12")
         self.assertIn("MovePose.AXIS_EASE", self.pose_code)
         self.assertAlmostEqual(0.30, self.model.scalar("AXIS_EASE"), places=6)
         self.assertNotIn("MovePose.ease", self.stride_code)
         self.assertNotIn("RightVector", self.stride_code)
-        for gone in ("Left Leg", "Right Leg", "Shoulder", "RootJoint", "Neck", "LoadAnimation",
+        for gone in ("Left Leg", "Right Leg", "Shoulder", "Neck", "LoadAnimation",
                      "Instance.new", "rbxassetid", "Camera", "WalkSpeed"):
             self.assertNotIn(gone, self.stride_code)
         self.assertIn("MovePose.travelAxis(", self.pose_code)

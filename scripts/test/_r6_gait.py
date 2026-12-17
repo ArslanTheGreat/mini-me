@@ -180,6 +180,20 @@ class PoseModel:
         name = direction if isinstance(direction, str) and direction in self.rows else self.fallback
         return base * self.rows[name]
 
+    def gear_speed(self, speed: float) -> float:
+        """Gait R3: the gear-locked speed used for stride, phase, foot offsets and separation."""
+        found = re.search(r"MovePose\.STRIDE_GEAR = ([\d.]+)", self.code)
+        if not found or "function MovePose.gearSpeed(" not in self.code:
+            raise AssertionError("MovePose has no gear-locked stride helper (STRIDE_GEAR / gearSpeed)")
+        split = float(found.group(1))
+        return self.sprint if speed >= split else self.walk
+
+    def ease_seconds(self, key: str) -> float:
+        found = re.search(rf"MovePose\.EASE\s*=.*?\b{key}\s*=\s*([\d.]+)", self.code, re.DOTALL)
+        if not found:
+            raise AssertionError(f"MovePose.EASE.{key} is missing")
+        return float(found.group(1))
+
     def cycle_distance(self, speed: float, direction: str | None = None) -> float:
         return self.stride_for(speed, direction)
 
@@ -295,6 +309,29 @@ class R6Hips:
             c0 = frame_mul(c0, frame(local_rot, [0.0, 0.0, 0.0]))
         part1 = frame_mul(c0, self.c1_inv[side])
         return frame_point(part1, [0.0, -self.leg_half, 0.0])
+
+    def sole_torso(self, side: str, offset: float, lifted: float, axis_right: float,
+                   axis_forward: float, pitch_deg: float = 0.0, bob: float = 0.0,
+                   compensated: bool = False):
+        """Rendered sole when the stock RootJoint clip pitches/rolls the torso.
+
+        Old writer (compensated=False): the hip C0 is written in the torso frame, so the
+        RootJoint pitch rotates both the hip anchor and the leg direction. Gait R3 writer
+        (compensated=True): hip C0 is written in PreSimulation in the root frame with the
+        anchor restored to the rest root anchor, so the torso clip lean no longer moves
+        the legs.
+        """
+        anchor = self.anchors[side]
+        along = anchor[0] * axis_right - anchor[2] * axis_forward
+        direction = self.model.leg_direction(offset - along, lifted, axis_right, axis_forward)
+        length = self.leg_half * 2.0
+        if compensated:
+            return [anchor[i] + length * direction[i] for i in range(3)]
+        rotation = rot_x(math.radians(-pitch_deg))
+        anchor_root = mat_vec(rotation, anchor)
+        anchor_root = [anchor_root[0], anchor_root[1] + bob, anchor_root[2]]
+        direction_root = mat_vec(rotation, direction)
+        return [anchor_root[i] + length * direction_root[i] for i in range(3)]
 
 
 def travel_components(model: PoseModel, direction: str) -> tuple[float, float]:
