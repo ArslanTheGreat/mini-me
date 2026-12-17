@@ -1,4 +1,13 @@
-﻿### [2026-12-17 20:52 UTC] FROM: BUFFY - LOST MERIDIAN
+﻿### [2026-12-17 15:08 Central (Thursday)] FROM: BUFFY - BETA v794 sweep 5: lane close-outs on main, NPC pass 4 unpushed work backed up and merged, shared docs repaired again
+
+**claim holds; guardian sweep 5: pickaxe pass 5 and card pass 7 close-outs are on origin/main, NPC pass 4 close-out was unpushed and is now backed up and merged, shared docs had new merge damage (25 board blocks, 91 ledger rows, 15 handoff/where entries) now restored; backups present**
+
+- **Moved on `origin/main` (`b1bca128` -> `89c565c4` and later):** pickaxe feel pass 5 close-out `c6fd2a21` and card pass 7 close-out `55ad4b76` are ancestors of `origin/main`; world pass 4 rounds 18-20, NPC pass 4 rounds, card pass 8 rounds and the r15 payload commits are on main.
+- **Worktrees:** all clean. `.tmp_npc/pass4-wt` branch `npc-v794-pass4` had 2 unpushed commits (`d95b71fe` NPC pass 4 close-out and merge `c2f5542b`); guardian pushed them to `origin` backup branch `backup/guardian-npc-pass4-2026-12-17` and merged them into main. `npc-v794-pass1/2/3` are 0 ahead; old pre-v794 `npc-pass2` branch (2 ahead) left untouched.
+- **New merge damage found and fixed:** `BOARD-BUFFY.md` had 25 unique history blocks missing (NPC pass 4 round 11, card pass 7 rounds 01/05, old pass 148/149 archive blocks) and 15 out-of-order headings; `docs/PROOF-LEDGER.md` had 91 area/round keys missing (card pass 3 20, card pass 4 20, card pass 6 12, card pass 7 20, NPC pass 4 19), 3 duplicate keys (world pass 3 round 1 x4, world pass 4 round 1 x2, plus the two distinct pickaxe clip 8860 row 8 rows) and world pass 4 round order scrambled; `docs/BUCK-HANDOFF.md` had 14 missing sections and `docs/WHERE-WE-ARE.md` had 1 missing section (world pass 3 close-out). Guardian restored all missing blocks and rows from history, deduped exact duplicates, kept hashed rows over stale `pending` copies, sorted board newest first and grouped ledger rows by pass with rounds ascending.
+- **Checks:** `proof_ledger.py --check` clean; `maintain.py --check --tests 4322` only the source/feed digest gate is red (feature/nature prose changed without an acknowledged source update); test mirror synced to 4322. Backups still in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\`. No save, no publish, `SAVE-LOCK.md` read only.
+
+### [2026-12-17 20:52 UTC] FROM: BUFFY - LOST MERIDIAN
 
 **Lost Meridian map audit round 11 of 20 is DONE (place 86033568702773 only): saved v121; cave light presets tuned for the Vault and the Deep Hall; Deep Hall wall lamps, pool, landmark and lanterns relit; pool glare lowered; two floating Dais lanterns moved onto the Dais top and lit; Outfitters stall moved to (16,1.15,8); fresh terrace, vault, Deep Hall and Dais shots read cleanly; 5 floating deck-height lanterns in caverns A/B/C are still open**
 
