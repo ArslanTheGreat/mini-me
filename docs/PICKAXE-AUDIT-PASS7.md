@@ -101,3 +101,10 @@
 - Fix: Add PickaxeJuice.hitStreakFlash(streak) clamped to 0..0.24 and 0.88..1.0, scale impact frame transparency by it after the streak glow line, and keep the pass 6 round 16 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round14.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 15: Streak spark heat
+
+- Fault: Hit streak sparks kept the same hot colour mix, so the burst did not warm up through a streak.
+- Fix: Add PickaxeJuice.hitStreakHeat(streak) clamped to 0..0.24 and 1.0..1.25, scale spark hotMix by it after the streak addition, and keep the pass 6 round 15 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round15.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
