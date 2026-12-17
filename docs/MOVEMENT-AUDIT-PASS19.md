@@ -101,3 +101,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 11 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 12 - Locomotion.pick stops mislabelling parkour moves as run (fix)
+**Roasted:** Locomotion.pick chose run whenever HG_Sprint was true or WalkSpeed was at least 25. Slide, roll, dash, wall run, vault and climb all raise WalkSpeed, so Locomotion reported run during moves that are not sprinting.
+**Fixed:** Locomotion.pick now reads HG_ParkourMode and returns walk for slide, roll, dash, wallrun, vault, climb and mantle, and suppresses the sprint/run label for crouch and prone.
+**Verified:** TEST ONLY. Round 12 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

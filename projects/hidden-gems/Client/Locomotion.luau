@@ -95,9 +95,13 @@ local function pick(): string
 	if state == Enum.HumanoidStateType.Freefall then
 		return "fall"
 	end
+	local mode = player:GetAttribute("HG_ParkourMode")
+	if mode == "slide" or mode == "roll" or mode == "dash" or mode == "wallrun" or mode == "vault" or mode == "climb" or mode == "mantle" then
+		return "walk"
+	end
 	if humanoid.MoveDirection.Magnitude > 0.1 or root.AssemblyLinearVelocity.Magnitude > MOVE_SPEED then
-		local sprint = player:GetAttribute("HG_Sprint") == true
-			or humanoid.WalkSpeed >= ((Config.sprintSpeed or 26) - 1)
+		local sprint = (mode ~= "crouch" and mode ~= "prone") and (player:GetAttribute("HG_Sprint") == true
+			or humanoid.WalkSpeed >= ((Config.sprintSpeed or 26) - 1))
 		return sprint and "run" or "walk"
 	end
 	return "idle"

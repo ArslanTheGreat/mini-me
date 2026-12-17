@@ -162,3 +162,11 @@ class MovementPass19Test(unittest.TestCase):
             self.assertIn(needle, m)
         self.same_map_copy(PARKOUR, MAP_PARKOUR)
         self.same_map_copy(MOVES, MAP_MOVES)
+
+    def test_round12_locomotion_pick_does_not_mislabel_parkour_as_run(self) -> None:
+        l = self.loco
+        self.assertIn('local mode = player:GetAttribute("HG_ParkourMode")', l)
+        self.assertIn('if mode == "slide" or mode == "roll" or mode == "dash" or mode == "wallrun" or mode == "vault" or mode == "climb" or mode == "mantle" then', l)
+        self.assertIn('return "walk"', l)
+        self.assertIn('local sprint = (mode ~= "crouch" and mode ~= "prone") and (player:GetAttribute("HG_Sprint") == true', l)
+        self.same_map_copy(LOCO, MAP_LOCO)

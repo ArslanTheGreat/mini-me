@@ -1,5 +1,11 @@
 ### [2026-12-17 01:49] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 12: Locomotion.pick stops mislabelling parkour moves as run (TEST ONLY)**
+
+Locomotion.pick now reads HG_ParkourMode and returns walk for slide, roll, dash, wallrun, vault, climb and mantle, and suppresses the sprint/run label for crouch and prone.
+
+### [2026-12-17 01:49] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 11: PlayerMoves wires boost input and boost flag (TEST ONLY)**
 
 Parkour.step now returns boosting = state.boosting; PlayerMoves tracks E as boostHeld, passes boost = boostHeld, forces the boosted plan speed and clears sprint, publishes HG_Boost, and resets the input on spawn and removal.
