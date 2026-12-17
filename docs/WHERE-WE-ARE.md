@@ -2,6 +2,27 @@
 
 - 20 fresh pass 4 rounds closed on the repo side: card face bevel/art top/badge edge/rarity word stroke/band foot, card back edge and inset, grid width floor and PARTY title stroke, reveal name stroke and hint inset, tap page band foot/divider/facts stroke/heading clean/rarity guard, level cap 999, bad art id guard, whitespace name floor, clean ability text and pass 4 guard. 178 focused card tests OK (skipped=31); 0 Studio Play frames; checklist owed on TahaLaptop.
 
+## Update 2026-12-17 14:13 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4131; 0 Studio Play frames.
+
+## Update 2026-12-17 14:13 Central - world audit pass 2 round 14 (TEST ONLY)
+
+- World pass 3 round 14 (TEST ONLY): map Ride hover RideLight 1.15; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:12 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4124; 0 Studio Play frames.
+
+## Update 2026-12-17 14:12 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4121; 0 Studio Play frames.
+
+## Update 2026-12-17 14:12 Central - world audit pass 2 round 13 (TEST ONLY)
+
+- World pass 3 round 13 (TEST ONLY): DeepWell portal face 1.25 beam 1.15 both copies; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:12 Central - world audit pass 2 round 12 (TEST ONLY)
+
+- World pass 3 round 12 (TEST ONLY): TravelDoors lamp 1.15 both copies; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 14:11 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4115; 0 Studio Play frames.

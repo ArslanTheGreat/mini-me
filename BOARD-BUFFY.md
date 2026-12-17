@@ -1,5 +1,15 @@
 ### [2026-12-17 14:13] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4131 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4131; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:13] FROM: BUCK
+
+**claim holds; world pass 3 round 14: Map Ride hover gem light lowered below glare (TEST ONLY)**
+
+Lowered map-only Ride.luau hover RideLight Brightness from 1.4 to 1.15, keeping Range 8, warm colour and reli-bike light 1.1. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 **claim holds; NPC pass 3 v794 round 10: TownFolk fallback ring can clear 10 studs (TEST ONLY)**
 
 The TownFolk fallback ring stopped at offsets of 5, so it could never find a spot farFromOccupied with MIN_SPOT 10 when the main point was crowded. Fix: ring adds 10-stud offsets on both axes.
@@ -34,6 +44,28 @@ Walker pauses used only the 3D distance under 4, so a player on a roof or balcon
 test_npc_pass3_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4124 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4124; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4121 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4121; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; world pass 3 round 13: Deep Well portal lights lowered below glare (TEST ONLY)**
+
+Lowered DeepWell portal face Brightness 2.4 to 1.25 and beam Brightness 1.6 to 1.15 in BETA and map, keeping ranges, violet colours and glass beam. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; world pass 3 round 12: Travel door lamp brightness lowered below glare (TEST ONLY)**
+
+Lowered TravelDoors lintel gem PointLight Brightness from 1.4 to 1.15 in BETA and map; Range 20, gem colour, non-colliding gem and TravelPrompt kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 **claim holds; NPC pass 3 v794 round 05: walkers resume the path when a pause ends (TEST ONLY)**
 

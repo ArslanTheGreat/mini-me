@@ -166,7 +166,7 @@ local function dressBoard(ch)
 	light.Name = "RideLight"
 	light.Color = WARM
 	light.Range = 8
-	light.Brightness = 1.4
+	light.Brightness = 1.15
 	light.Shadows = false
 	light.Parent = gem
 

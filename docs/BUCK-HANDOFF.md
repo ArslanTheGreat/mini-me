@@ -8,6 +8,33 @@
 
 **Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS4.md`; card face depth and badge contrast, card back edge/inset on the billboard, collection grid and PARTY edge at 320/360/390/568 px, reveal name and hint on narrow phones, tap page band foot/divider/facts/heading, level 999 and bad art fallbacks, performance and cleanup.
 
+## Update 2026-12-17 14:13 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4131 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:13 Central (Thursday) (BUCK) - world audit pass 2 round 14 (TEST ONLY)
+
+- **Round 14:** Map-only `Server/Ride.luau` hover RideLight now uses Brightness 1.15 (was 1.4), Range 8 and warm colour kept; reli-bike light unchanged; test_world_pass3_round14 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:12 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4124 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:12 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4121 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:12 Central (Thursday) (BUCK) - world audit pass 2 round 13 (TEST ONLY)
+
+- **Round 13:** DeepWell portal face/beam lights in BETA and map now use Brightness 1.25/1.15 (was 2.4/1.6), ranges and colours kept; copies identical; test_world_pass3_round13 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:12 Central (Thursday) (BUCK) - world audit pass 2 round 12 (TEST ONLY)
+
+- **Round 12:** TravelDoors lintel lamp in BETA and map now uses Brightness 1.15 (was 1.4) with Range 20 and prompt unchanged; copies identical; test_world_pass3_round12 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:11 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4115 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
