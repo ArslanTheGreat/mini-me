@@ -1133,6 +1133,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 6 round 7: MineLifeClient.CharacterRemoving resets the swing pattern and stops the loop — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-07/`; test `scripts/test/test_pickaxe_pass6_round07.py`.
 - Pass 6 round 6: MineLifeClient.popFlash ignores a malformed rank payload — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-06/`; test `scripts/test/test_pickaxe_pass6_round06.py`.
 - Pass 6 round 5: MineLifeClient.toolOnCharacter requires a Handle BasePart — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-05/`; test `scripts/test/test_pickaxe_pass6_round05.py`.
 - Pass 6 round 4: PickaxeSwing.playR6 refuses a seated or ragdolled Humanoid — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-04/`; test `scripts/test/test_pickaxe_pass6_round04.py`.

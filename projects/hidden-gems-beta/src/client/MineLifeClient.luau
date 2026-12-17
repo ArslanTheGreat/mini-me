@@ -854,6 +854,11 @@ end)
 player.CharacterRemoving:Connect(function()
 	clearPickupHint()
 	clearCoreFlashes()
+	-- Pass 6 round 7: a dying body resets the swing pattern and stops the pattern loop at once.
+	PickaxeClip.patternReset(pattern)
+	stopPatternLoop()
+	publishPattern(0, "idle", false)
+	nextSwingAt = 0
 end)
 
 return "MineLifeClient ready"
