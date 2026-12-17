@@ -261,8 +261,10 @@ UserInputService.JumpRequest:Connect(function()
 	local character = player.Character
 	local hum = character and character:FindFirstChildOfClass("Humanoid")
 	if not (character and hum) then
+		parkourJump = false
 		return
 	end
+	if type(hum.Health) ~= "number" or hum.Health ~= hum.Health or hum.Health <= 0 or hum.Sit == true or hum.PlatformStand == true then parkourJump = false; return end
 	if jumpCharacter ~= character then
 		bindJump(character)
 	end
@@ -311,12 +313,13 @@ UserInputService.JumpRequest:Connect(function()
 	character:SetAttribute("HG_DoubleJumpAt", now)
 	local root = character:FindFirstChild("HumanoidRootPart")
 	local velocity = if root then root.AssemblyLinearVelocity else Vector3.zero
+	local vx = velocity.X; local vz = velocity.Z; if vx ~= vx or math.abs(vx) == math.huge then vx = 0 end; if vz ~= vz or math.abs(vz) == math.huge then vz = 0 end
 	hum:ChangeState(Enum.HumanoidStateType.Jumping)
 	if root then
-		local jumpY = if hum.UseJumpPower then hum.JumpPower
-			else math.sqrt(2 * DOUBLE_JUMP.gravity * hum.JumpHeight)
+		local jumpY = if hum.UseJumpPower then tonumber(hum.JumpPower) or 50 else math.sqrt(2 * DOUBLE_JUMP.gravity * (tonumber(hum.JumpHeight) or 7.2))
+		if type(jumpY) ~= "number" or jumpY ~= jumpY or math.abs(jumpY) == math.huge or jumpY <= 0 then jumpY = 50 end
 		-- The fallback writes Y only: horizontal speed before the jump is kept exactly.
-		root.AssemblyLinearVelocity = Vector3.new(velocity.X, jumpY, velocity.Z)
+		root.AssemblyLinearVelocity = Vector3.new(vx, jumpY, vz)
 	end
 end)
 

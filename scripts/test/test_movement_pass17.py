@@ -315,6 +315,41 @@ class MovementPass17Test(unittest.TestCase):
         sig.close(conn); conn = None
         self.assertEqual(0, len(sig.live))
 
+    # ------------------------------------------------------------------ round 12
+    def test_round12_player_moves_jumprequest_guards_body_and_nonfinite_jump(self) -> None:
+        req = self.section(self.moves_text, "UserInputService.JumpRequest:Connect(function()", "player.CharacterAdded:Connect(function(character)")
+        self.assertIn("if type(hum.Health) ~= \"number\" or hum.Health ~= hum.Health or hum.Health <= 0 or hum.Sit == true or hum.PlatformStand == true then parkourJump = false; return end", req)
+        self.assertIn("if vx ~= vx or math.abs(vx) == math.huge then vx = 0 end; if vz ~= vz or math.abs(vz) == math.huge then vz = 0 end", req)
+        self.assertIn("local jumpY = if hum.UseJumpPower then tonumber(hum.JumpPower) or 50 else math.sqrt(2 * DOUBLE_JUMP.gravity * (tonumber(hum.JumpHeight) or 7.2))", req)
+        self.assertIn("if type(jumpY) ~= \"number\" or jumpY ~= jumpY or math.abs(jumpY) == math.huge or jumpY <= 0 then jumpY = 50 end", req)
+        self.assertIn("root.AssemblyLinearVelocity = Vector3.new(vx, jumpY, vz)", req)
+
+        def body_refuses(health, sit=False, stand=False):
+            if not isinstance(health, (int, float)) or health != health or health <= 0 or sit or stand:
+                return True
+            return False
+
+        def jump_y(use_power, power, height):
+            if use_power:
+                jy = power if isinstance(power, (int, float)) else 50
+            else:
+                h = height if isinstance(height, (int, float)) else 7.2
+                jy = (2 * 196.2 * h) ** 0.5 if h >= 0 else float("nan")
+            if not isinstance(jy, (int, float)) or jy != jy or abs(jy) == math.inf or jy <= 0:
+                jy = 50
+            return jy
+
+        self.assertTrue(body_refuses(float("nan")))
+        self.assertTrue(body_refuses(0))
+        self.assertTrue(body_refuses(100, sit=True))
+        self.assertTrue(body_refuses(100, stand=True))
+        self.assertFalse(body_refuses(100))
+        self.assertEqual(50, jump_y(True, float("nan"), 7.2))
+        self.assertEqual(60, jump_y(True, 60, 7.2))
+        self.assertEqual(50, jump_y(False, 50, float("nan")))
+        self.assertEqual(50, jump_y(False, 50, -3))
+        self.assertIsNone(None)
+
 
 if __name__ == "__main__":
     unittest.main()

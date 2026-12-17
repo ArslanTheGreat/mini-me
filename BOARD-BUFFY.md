@@ -1,5 +1,12 @@
 ### [2026-12-17 00:35] FROM: BUCK
 
+**claim holds; movement audit pass 17 round 12: PlayerMoves.JumpRequest guards dead/NaN/seated/ragdoll bodies and non-finite jump values (TEST ONLY)**
+
+PlayerMoves.JumpRequest refuses dead/NaN/seated/ragdoll bodies before vault and double jump, sanitizes horizontal velocity and jumpY; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:35] FROM: BUCK
+
 **claim holds; movement audit pass 17 round 11: PlayerMoves.bindJump disconnects old StateChanged handler on respawn (TEST ONLY)**
 
 PlayerMoves.bindJump stores jumpConn, disconnects the previous StateChanged handler on respawn and clears it on CharacterRemoving; baseline OK.

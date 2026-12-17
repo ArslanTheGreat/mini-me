@@ -139,3 +139,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 11 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
 **New problems:** None new; JumpRequest dead and non-finite jump guards are round 12.
 
+### Round 12 - PlayerMoves.JumpRequest guards dead/NaN/seated/ragdoll bodies and non-finite jump values (fix)
+**Roasted:** `JumpRequest` set `parkourJump = true` and continued on a Humanoid with NaN or zero health, a seated or PlatformStand body, so a dead or ragdolled body could still vault or double jump and change state. The double jump read raw `JumpPower`, `JumpHeight` and existing root velocity: a NaN JumpPower, negative or NaN JumpHeight or non-finite horizontal velocity wrote NaN into `AssemblyLinearVelocity`. The pass 17 round 12 test failed first on the old handler.
+**Fixed:** Edited `JumpRequest` in `projects/hidden-gems-beta/src/client/PlayerMoves.luau`: cleared `parkourJump` and returned for no character, and returned after clearing it for non-number, NaN, zero or negative health or a seated/PlatformStand body before vault or jump logic; horizontal velocity X/Z are sanitized to finite values; `JumpPower` and `JumpHeight` are read as finite numbers, and a non-finite or non-positive `jumpY` falls back to 50 before writing the finite velocity.
+**Verified:** TEST ONLY. Pass 17 round 12 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
+**New problems:** None new; vault and climb probes are round 13.
+
