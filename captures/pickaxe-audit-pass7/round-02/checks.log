@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 7 ROUND 02
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass7_round02.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round02  # before fix
+F
+======================================================================
+FAIL: test_tier_for_sanitizes_nan (scripts.test.test_pickaxe_pass7_round02.PickaxePass7Round02Test.test_tier_for_sanitizes_nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass7_round02.py", line 18, in test_tier_for_sanitizes_nan
+    self.assertIn("if not n or not (n >= 1) then", fn)
+AssertionError: 'if not n or not (n >= 1) then' not found in 'function Pickaxe.tierFor(pick)\n\tlocal n = tonumber(pick)\n\tif not n or n < 1 then\n\t\treturn nil\n\tend\n\treturn PickaxeTiers.forPick(n).key\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round02  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

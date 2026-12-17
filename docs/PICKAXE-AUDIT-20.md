@@ -169,6 +169,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 7 round 02** - Pickaxe.tierFor rejects a NaN pick level. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round02.py`. Proof: `captures/pickaxe-audit-pass7/round-02/`.
+
 - **Pass 7 round 01** - PickaxeLadder.row sanitizes a NaN index. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round01.py`. Proof: `captures/pickaxe-audit-pass7/round-01/`.
 
 - **Pass 6 round 20** - PhysicalMining.strike sanitizes a NaN or negative Pick requirement. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round20.py`. Proof: `captures/pickaxe-audit-pass6/round-20/`.
