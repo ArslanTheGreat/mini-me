@@ -36,4 +36,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round3.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - ServerGuard BETA delayed spawn fix stops when the player leaves
+
+- **Fault / gap:** BETA `server/ServerGuard.luau` delayed spawn-death fix checked `if player.Parent and player.Character ~= char then`, which is false when a player has already left (`player.Parent` is nil), so it still called `player:LoadCharacter()` on a departed player instead of returning.
+- **Fix:** Changed the BETA guard to `if not player.Parent or player.Character ~= char then return end`, matching the map copy, so a gone player or replaced character stops the delayed fix safely. LoadCharacter stays wrapped in pcall.
+- **Test:** `scripts/test/test_world_pass2_round4.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

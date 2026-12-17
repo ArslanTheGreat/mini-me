@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:00 Central (Thursday) (BUCK) - world audit pass 2 round 04 (TEST ONLY)
+
+- **Round 4:** ServerGuard BETA delayed spawn-death fix now returns on departed player or replaced character like map (`server/ServerGuard.luau`); test_world_pass3_round4 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:59 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4086 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

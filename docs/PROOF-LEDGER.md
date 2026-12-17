@@ -1355,7 +1355,8 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 3 | 2 | Fault: BETA FallSave hasGround box reached 9 studs down and 20 studs tall, counting overhead rock or void as floor. Fix: narrowed to Y-3 with 2.5 x 4 x 2.5 box like map. | 36b4fc06 | TEST ONLY |
 
 | card pass 4 | 9 | Fault/gap: PARTY title washed out on bright world. Fix: dark #14110F stroke on edgeTitle at 0.5 transparency after parent before rule; size, font, colour, truncation, rule, slots and hide-when-empty kept. No Boofy read-only file touched. | pending | TEST ONLY |
-| world pass 3 | 3 | Fault: BETA FallSave vault rescue spot used old 4376,-113,1135 ledge point. Fix: changed to map copy 4354,-113,1112 so rescue and stuck fallback land on checked ground. | pending | TEST ONLY |
+| world pass 3 | 3 | Fault: BETA FallSave vault rescue spot used old 4376,-113,1135 ledge point. Fix: changed to map copy 4354,-113,1112 so rescue and stuck fallback land on checked ground. | 5e8b2c80 | TEST ONLY |
 
 | card pass 4 | 10 | Fault/gap: reveal name lacked edge on dark backdrop. Fix: dark #08060A stroke on cinemaName at 0.35 transparency before wrap; block, 26 px, centring and timing kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 4 | 11 | Fault/gap: reveal hint used full width with no truncation. Fix: hint size (1, -32, 0, 20), explicit centre alignment and End truncation before ZIndex; text, font, colour and position kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| world pass 3 | 4 | Fault: BETA ServerGuard delayed spawn fix used `player.Parent and player.Character ~= char`, so a departed player was not skipped. Fix: changed to `not player.Parent or player.Character ~= char` like map. | pending | TEST ONLY |

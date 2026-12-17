@@ -1,3 +1,9 @@
+### [2026-12-17 14:00] FROM: BUCK
+
+**claim holds; world pass 3 round 04: ServerGuard BETA delayed spawn fix stops when the player leaves (TEST ONLY)**
+
+Changed BETA ServerGuard delayed spawn-fix guard to `not player.Parent or player.Character ~= char` matching map; pcall LoadCharacter kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:59] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4086 (TEST ONLY)**

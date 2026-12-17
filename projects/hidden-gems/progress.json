@@ -940,7 +940,7 @@
     },
     {
       "title": "World audit pass 3: 20 fresh walk-around rounds for HUD, touch buttons, readouts, lights and solidity (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 3 order: 20 fresh walk-around rounds on the real map, each a failing test first, a real fix, focused test, proof in docs/WORLD-AUDIT-PASS3.md, ledger row, commit and push; all TEST ONLY, 0 Studio Play frames. R1: HoleGrid BETA now has a started guard like map: a second start returns before destroying or rebuilding HG_HoleGrid; map-only place guard kept. R2: FallSave BETA hasGround now checks only the floor band under the feet (Y-3, 2.5 x 4 x 2.5) like the map copy, keeping collision respect. R3: FallSave BETA vault rescue spot now matches map at 4354,-113,1112 so rescues do not drop the player on the old ledge."
+      "detail": "Master's 2026-12-17 world pass 3 order: 20 fresh walk-around rounds on the real map, each a failing test first, a real fix, focused test, proof in docs/WORLD-AUDIT-PASS3.md, ledger row, commit and push; all TEST ONLY, 0 Studio Play frames. R1: HoleGrid BETA now has a started guard like map: a second start returns before destroying or rebuilding HG_HoleGrid; map-only place guard kept. R2: FallSave BETA hasGround now checks only the floor band under the feet (Y-3, 2.5 x 4 x 2.5) like the map copy, keeping collision respect. R3: FallSave BETA vault rescue spot now matches map at 4354,-113,1112 so rescues do not drop the player on the old ledge. R4: ServerGuard BETA delayed spawn fix now returns when the player has left or the character was replaced, matching map."
     }
   ],
   "nature": [
@@ -1015,7 +1015,7 @@
   ],
   "checks": [
     "NPC pass 2 v794: 20 fresh tests in test_npc_pass2_round01..20 failed first then passed (Ran 20 tests OK); pass 1 + pass 2 NPC regression Ran 40 tests OK; map copies byte-identical; proof ledger clean; maintain mirror synced through merged counts (4058 at full-suite run, updated after latest lane merges); full suite at 4058 tests Ran 4058 tests in 71.424s with 2 outside-lane pin failures (test_map_pass9_round12 world, test_pickaxe_feel_pass2_round07 pickaxe), skipped 1783, left untouched; 0 Studio Play frames.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4086 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4088 Python tests mirrored.",
     "World audit pass 2 close-out (TEST ONLY): 20/20 rounds fixed and pushed; world pass 2 focused tests green; stale DeepWell map pin updated; proof_ledger check clean; Studio Play checklist owed on TahaLaptop; 0 frames.",
     "Pickaxe feel pass 3 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 08/20; focused test scripts/test/test_pickaxe_feel_pass3_round08.py passed after failing first; all rounds TEST ONLY; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "World audit pass 1 repo checks (TEST ONLY, 0 Studio Play frames): all 20 test_world_pass1_roundN files failed first on v794 (43 tests, 25 failures covering every round) then passed (43 OK); stale in-lane pins test_map_pass4_round19 and test_stamina updated and focused 7 OK (skipped=3); pre-mirror full suite 3840 tests with only 2 count-mirror and the 2 fixed pin failures; final full suite after mirror Ran 3840 tests in 62.694s, OK (skipped=1787); 13 unpatched map copies byte-identical; VillageCavern map-only patches kept; proof_ledger.py --check clean; merge b7b18add with current main (map audit round 13 and card pass 1); 3866 mirror; merged full suite 3866 tests with 2 outside-lane card failures remaining (card lane untouched); merged again with card rounds 10-19 via f65ab9de; 3890 mirror; merged full suite 3890 tests with 5 outside-lane card failures remaining (card lane untouched); merged again with pickaxe feel pass 1 and card round 20 via b88715e2; 3913 mirror; merged full suite 3913 tests with 7 outside-lane card failures remaining (card lane untouched); merged again with guardian sweep 2 and NPC pass 1 via 33952111; 3933 mirror; merged full suite 3933 tests with 7 outside-lane card failures and 13 outside-lane NPC errors (missing .tools/luau binary) remaining (other lanes untouched).",
@@ -1139,7 +1139,8 @@
     "World pass 3 round 1 (TEST ONLY): HoleGrid BETA and map both guard repeated start with started=false/early return/set after build; focused test failed first (1 failure) then passed (2 OK).",
     "Pickaxe feel pass 3 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 15/20; focused test scripts/test/test_pickaxe_feel_pass3_round15.py passed after failing first; all rounds TEST ONLY; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "World pass 3 round 2 (TEST ONLY): FallSave BETA and map hasGround check only floor band Y-3 with 2.5 x 4 x 2.5 and RespectCanCollide; focused test failed first (1 failure) then passed (2 OK).",
-    "World pass 3 round 3 (TEST ONLY): FallSave BETA and map vault rescue spot is 4354,-113,1112 with named-ground check kept; focused test failed first (1 failure) then passed (2 OK)."
+    "World pass 3 round 3 (TEST ONLY): FallSave BETA and map vault rescue spot is 4354,-113,1112 with named-ground check kept; focused test failed first (1 failure) then passed (2 OK).",
+    "World pass 3 round 4 (TEST ONLY): ServerGuard BETA and map delayed spawn fix guard returns on not player.Parent or changed character and keeps pcall LoadCharacter; focused test failed first (1 failure) then passed (2 OK)."
   ],
   "not_proven": [
     "NPC audit pass 2 (TEST ONLY, no Studio Play): rounds 01 to 20 are fixed with tests only; real Studio Play frames on TahaLaptop are owed for varied R6 heights/outfits and faces, Y-yaw idle head look, X-pitch walk, walker player pause, safe stuck recovery, de-bunched town and Deep Well girl spacing, R6 clearance and path sampling, non-colliding standers, talk prompts (E talk, G quest), one prompt per model, fresh lines, per-model memory, VILLAGER name fallback, word-safe line trim, hidden girls away from portal, walker_two spawn clearance, no Right Shoulder.Transform and zero Output errors; checklist in docs/NPC-AUDIT-PASS2.md. SAVE-LOCK.md read only; Studio not driven by this lane.",
@@ -1403,10 +1404,11 @@
     "Pickaxe feel pass 3: rounds 1 to 20 are TEST ONLY (0 Studio Play frames). Studio Play checklist owed on TahaLaptop: turn/strafe/backpedal shoulder carry and transitions; per-stage swing read; slash, impact frame and spark hit together; locked contract on device; cleanup; mobile performance; ready prints.",
     "World audit pass 3 round 01: HoleGrid started-guard fix is source-tested only; check on TahaLaptop that the hole grid stays stable after a second start call. TEST ONLY, 0 Studio Play frames; real Studio Play verification remains owed on TahaLaptop.",
     "World audit pass 3 round 02: FallSave floor-band fix is source-tested only; check on TahaLaptop that rescues land on real floors and not under overhead rock. TEST ONLY, 0 Studio Play frames; real Studio Play verification remains owed on TahaLaptop.",
-    "World audit pass 3 round 03: FallSave vault spot fix is source-tested only; check on TahaLaptop that a fall in the vault still returns to solid checked ground. TEST ONLY, 0 Studio Play frames; real Studio Play verification remains owed on TahaLaptop."
+    "World audit pass 3 round 03: FallSave vault spot fix is source-tested only; check on TahaLaptop that a fall in the vault still returns to solid checked ground. TEST ONLY, 0 Studio Play frames; real Studio Play verification remains owed on TahaLaptop.",
+    "World audit pass 3 round 04: ServerGuard delayed fix guard is source-tested only; check on TahaLaptop that a player who dies at spawn and leaves does not produce errors and respawn repair still works. TEST ONLY, 0 Studio Play frames; real Studio Play verification remains owed on TahaLaptop."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "573fcd547c5385c09447ad21971b664562886eedb6a57dc529cc6f638288cac1",
+  "content_hash": "bbb90ec65d6923e36a9f11dad29bc1f02654c3c80cc9b165b3ab919a3ab07adb",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
@@ -1458,6 +1460,7 @@
     "World pass 3 round 1 (TEST ONLY): HoleGrid BETA now stops a second start from rebuilding the hole grid; focused 2 tests failed first then OK; 0 Studio Play frames.",
     "Pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "World pass 3 round 2 (TEST ONLY): FallSave BETA ground check now looks only at the floor band under the feet instead of overhead rock or void; focused 2 tests failed first then OK; 0 Studio Play frames.",
-    "World pass 3 round 3 (TEST ONLY): FallSave BETA vault rescue spot moved to the safe checked 4354,-113,1112 point; focused 2 tests failed first then OK; 0 Studio Play frames."
+    "World pass 3 round 3 (TEST ONLY): FallSave BETA vault rescue spot moved to the safe checked 4354,-113,1112 point; focused 2 tests failed first then OK; 0 Studio Play frames.",
+    "World pass 3 round 4 (TEST ONLY): ServerGuard BETA delayed spawn fix now skips departed players and replaced characters; focused 2 tests failed first then OK; 0 Studio Play frames."
   ]
 }
