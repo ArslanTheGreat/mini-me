@@ -59,3 +59,10 @@
 - Fix: Add IDLE_MOVE_CUT 0.6 and fade idle breath by clamp(1 - (pace + run) * idleMoveCut, 0.2, 1) before the walk bob is built.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round08.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 09: Stage return blend
+
+- Fault: The return to shoulder used one blend for all three swings, so left and right diagonals returned with the same weight.
+- Fix: Add RETURN_BLEND_STAGE { 1.0, 0.92, 1.12 } and returnBlendFor(stage) clamped to 0.85..1.25, blend the return with returnBlend * stageReturn, and update the pass 2 round 6 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round09.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
