@@ -135,3 +135,9 @@ class MovementPass19Test(unittest.TestCase):
         for needle in ("Enum.KeyCode.LeftControl", "local slideHeld = false", "slideHeld = true", "slideHeld = false", "slide = slideHeld and sprintReady", 'local sliding = plan.mode == "slide"', "HG_Slide", "HG_SlideHeight", "sliding", "local lift = tonumber(plan.lift) or 0"):
             self.assertIn(needle, m)
         self.same_map_copy(MOVES, MAP_MOVES)
+
+    def test_round08_playermoves_wires_roll_input_fall_speed_and_flag(self) -> None:
+        m = self.moves
+        for needle in ("Enum.KeyCode.LeftAlt", "local rollHeld = false", "rollHeld = true", "rollHeld = false", "dive = rollHeld", "local parkourFallSpeed = 0", "parkourFallSpeed = math.max(parkourFallSpeed, -vy)", "fallSpeed = parkourFallSpeed", 'local rolling = plan.mode == "roll"', "HG_Roll", "rolling"):
+            self.assertIn(needle, m)
+        self.same_map_copy(MOVES, MAP_MOVES)

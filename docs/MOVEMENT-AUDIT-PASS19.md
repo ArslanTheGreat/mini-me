@@ -77,3 +77,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 07 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 08 - PlayerMoves wires roll input, fall speed and roll flag (fix)
+**Roasted:** Parkour had roll rules but PlayerMoves never sent dive input, never tracked fall speed for the landing roll, and never published HG_Roll. Roll was unreachable in play.
+**Fixed:** PlayerMoves now tracks Alt as rollHeld, passes dive = rollHeld, tracks peak downward velocity in parkourFallSpeed and passes fallSpeed, forces roll speed and clears sprint, publishes HG_Roll, and resets the new state on spawn and removal.
+**Verified:** TEST ONLY. Round 08 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

@@ -1,5 +1,11 @@
 ### [2026-12-17 01:48] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 08: PlayerMoves wires roll input, fall speed and roll flag (TEST ONLY)**
+
+PlayerMoves now tracks Alt as rollHeld, passes dive = rollHeld, tracks peak downward velocity in parkourFallSpeed and passes fallSpeed, forces roll speed and clears sprint, publishes HG_Roll, and resets the new state on spawn and removal.
+
+### [2026-12-17 01:48] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 07: PlayerMoves wires slide input, speed, height and slide jump lift (TEST ONLY)**
 
 PlayerMoves now tracks Ctrl as slideHeld, passes slide = slideHeld and sprintReady to Parkour.step, forces slide speed and clears sprint, publishes HG_Slide and HG_SlideHeight, and applies plan.lift to vertical velocity for slide and wall jumps.
