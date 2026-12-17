@@ -1,5 +1,12 @@
 ### [2026-12-17 04:50] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 19: PickaxeJuiceClient.shake stops on an infinite Health body (TEST ONLY)**
+
+Fault: The camera shake loop broke on a dead or NaN Health Humanoid but not on a positive infinite Health Humanoid, so the shake kept writing Humanoid.CameraOffset for a corrupted body. Fix: The shake loop now reads the live Health first and breaks when it is positive or negative infinity, before the existing token, parent and NaN check.
+Focused pass 17 round 19 test passes; all 542 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:50] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 18: PickaxeJuiceClient.onImpact ignores a non-number or infinite Health body (TEST ONLY)**
 
 Fault: onImpact compared humanoid.Health <= 0 directly and its NaN guard only covered numeric health, so a non-number Health could error and a positive infinite Health still played hit juice. Fix: onImpact now returns before the dead check when the Humanoid Health is not a number, is NaN or is positive or negative infinity.

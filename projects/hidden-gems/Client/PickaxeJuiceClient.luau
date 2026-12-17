@@ -297,6 +297,11 @@ local function shake(heavy: boolean)
 	task.spawn(function()
 		local started = os.clock()
 		while os.clock() - started < row.seconds do
+			-- Pass 17 round 19: an infinite Health body stops the camera shake too.
+			local shakeHealth = humanoid.Health
+			if type(shakeHealth) == "number" and (shakeHealth == math.huge or shakeHealth == -math.huge) then
+				break
+			end
 			-- Pass 8 round 12: stop on death or when the player turns /shake off mid-shake.
 			if state.shakeToken ~= token or not humanoid.Parent
 				or player:GetAttribute("HG_CamShake") ~= true
