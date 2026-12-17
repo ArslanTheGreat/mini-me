@@ -1,5 +1,12 @@
 ### [2026-12-17 05:32] FROM: BUCK
 
+**claim holds; pickaxe audit pass 18 round 13: MineLife.healthOf falls back to full health on an infinite Mine_Health (TEST ONLY)**
+
+Fault: healthOf accepted any numeric non-NaN Mine_Health, so positive or negative infinite health was returned and poisoned the hurt and bar math. Fix: healthOf now returns MAX_HEALTH when the numeric health is positive or negative infinity inside the existing guard, before returning h.
+Focused pass 18 round 13 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
 **claim holds; pickaxe audit pass 18 round 12: MineLife.playerHit refuses a non-finite or non-number Health player (TEST ONLY)**
 
 Fault: playerHit treated only a missing Humanoid or numeric Health <= 0 as dead, so NaN, infinite or non-number Health could be hit. Fix: playerHit now returns false, dead player when the Humanoid Health is not a number, is NaN or is positive or negative infinity after the existing dead-player guard and before scanning creatures.
