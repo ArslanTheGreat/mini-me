@@ -1,5 +1,11 @@
 ### [2026-12-17 13:49] FROM: BUCK
 
+**claim holds; pickaxe feel pass 3 round 07: deadzone stops carry jitter (TEST ONLY)**
+
+adds STRAFE_DEADZONE 0.6 and TURN_DEADZONE 6; motionNow zeroes strafe and turn targets inside the deadzones before smoothing so tiny motion never moves the carry. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:49] FROM: BUCK
+
 **claim holds; pickaxe feel pass 3 round 06: air cuts strafe lean and step sway (TEST ONLY)**
 
 adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - air * cut and removes the same fraction of strafe step bob while airborne. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.

@@ -58,6 +58,8 @@ PickaxeCarry.STRAFE_SWAY = 0.024
 PickaxeCarry.STRAFE_RATE = 11.5
 PickaxeCarry.STRAFE_BOB = 0.018
 PickaxeCarry.AIR_STRAFE_CUT = 0.35
+PickaxeCarry.STRAFE_DEADZONE = 0.6
+PickaxeCarry.TURN_DEADZONE = 6
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -306,7 +308,15 @@ local function motionNow(st, step)
 	if not isFiniteNumber(strafeBlend) or strafeBlend <= 0 then
 		strafeBlend = 0.12
 	end
-	local strafeTarget = math.clamp(strafeSpeed / strafeAt, -1, 1)
+	local strafeDead = tonumber(PickaxeCarry.STRAFE_DEADZONE) or 0.6
+	if not isFiniteNumber(strafeDead) or strafeDead < 0 then
+		strafeDead = 0.6
+	end
+	local strafeRaw = strafeSpeed / strafeAt
+	if math.abs(strafeSpeed) < strafeDead then
+		strafeRaw = 0
+	end
+	local strafeTarget = math.clamp(strafeRaw, -1, 1)
 	st.strafe = smoothValue(st.strafe, strafeTarget, stepClamped, strafeBlend)
 	local backAt = tonumber(PickaxeCarry.BACK_SPEED) or 3
 	if not isFiniteNumber(backAt) or backAt <= 0 then
@@ -326,7 +336,15 @@ local function motionNow(st, step)
 	if not isFiniteNumber(turnBlend) or turnBlend <= 0 then
 		turnBlend = 0.16
 	end
-	local turnTarget = math.clamp(yawRate / turnAt, -1, 1)
+	local turnDead = tonumber(PickaxeCarry.TURN_DEADZONE) or 6
+	if not isFiniteNumber(turnDead) or turnDead < 0 then
+		turnDead = 6
+	end
+	local turnRaw = yawRate / turnAt
+	if math.abs(yawRate) < turnDead then
+		turnRaw = 0
+	end
+	local turnTarget = math.clamp(turnRaw, -1, 1)
 	st.turn = smoothValue(st.turn, turnTarget, stepClamped, turnBlend)
 	local pivotAt = tonumber(PickaxeCarry.PIVOT_AT) or 45
 	if not isFiniteNumber(pivotAt) or pivotAt <= 0 then
