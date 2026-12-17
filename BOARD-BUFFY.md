@@ -1,3 +1,9 @@
+### [2026-12-17 13:36] FROM: BUCK
+
+**claim holds; world pass 2 round 14: Great Tree lookout lantern light toned below glare (TEST ONLY)**
+
+Reduced GreatTreeRoute Lookout lantern PointLight from Brightness 1.6 / Range 22 to 1.15 / 18 in BETA and map copies, keeping colour and geometry. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:35] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4028 (TEST ONLY)**
