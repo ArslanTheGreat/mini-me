@@ -203,7 +203,7 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
   round 20 guard checks parity, no `rainbow`/`halo`/`glow` lowercase substrings, no
   `TweenService`/`TweenInfo`, no `UITextSizeConstraint` instance, BuilderSans fonts only, one
   `TextScaled = true` in `CardArt`, and all 20 round tests present. `proof_ledger.py --check`
-  clean; mirrored test count synced with `maintain.py --ack-source --write --tests 4063`
+  clean; mirrored test count synced with `maintain.py --ack-source --write --tests 4064`
   and `--check` after merging current `origin/main`. Full discovery run can exceed the cloud VM
   300 s limit; focused card suite and `maintain.py --check` are the gate evidence.
 - **Owed Studio Play checklist (TahaLaptop; TEST ONLY until then):**
