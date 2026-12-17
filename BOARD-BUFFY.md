@@ -12007,5 +12007,5 @@ is already in place.
 
 
 <!-- pickaxe-feel-pass5:start -->
-Pickaxe feel pass 5 round 03/20: Strafe flip accent. Add STRAFE_FLIP 0.022 and STRAFE_FLIP_BLEND 0.08, detect strafe sign reversals in motionNow into decaying st.strafeFlip, add the flip accent to side, expose flip in the pose and HG_PickCarryFlip, and reset the fields in attach. Focused test test_pickaxe_feel_pass5_round03.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 5 round 04/20: Fall-scaled landing. Add LAND_FALL_MAX 22 and LAND_FALL_BOOST 0.35, record peak descent speed while airborne, compute st.landBoost on touchdown, scale landDrop by it, expose landBoost in the pose and HG_PickCarryLandBoost, and reset the fields in attach. Focused test test_pickaxe_feel_pass5_round04.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass5:end -->

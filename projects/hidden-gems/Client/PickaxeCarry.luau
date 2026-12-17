@@ -86,6 +86,8 @@ PickaxeCarry.TURN_LEAD = 0.03
 PickaxeCarry.TURN_LEAD_BLEND = 0.08
 PickaxeCarry.STRAFE_FLIP = 0.022
 PickaxeCarry.STRAFE_FLIP_BLEND = 0.08
+PickaxeCarry.LAND_FALL_MAX = 22
+PickaxeCarry.LAND_FALL_BOOST = 0.35
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -127,6 +129,7 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryShift", nil)
 			character:SetAttribute("HG_PickCarryTurnLead", nil)
 			character:SetAttribute("HG_PickCarryFlip", nil)
+			character:SetAttribute("HG_PickCarryLandBoost", nil)
 
 		end)
 	end
@@ -375,6 +378,12 @@ local function motionNow(st, step)
 	if isFiniteNumber(rise) and rise > 8 then
 		airborne = true
 	end
+	if airborne and isFiniteNumber(rise) and rise < 0 then
+		local fall = -rise
+		if not isFiniteNumber(st.fallSpeed) or fall > st.fallSpeed then
+			st.fallSpeed = fall
+		end
+	end
 	if st.wasAir == nil then
 		st.wasAir = false
 	end
@@ -396,6 +405,17 @@ local function motionNow(st, step)
 	if landed then
 		st.land = 1
 		st.landHold = 0
+		local fallMax = tonumber(PickaxeCarry.LAND_FALL_MAX) or 22
+		if not isFiniteNumber(fallMax) or fallMax <= 0 then
+			fallMax = 22
+		end
+		local fallBoost = tonumber(PickaxeCarry.LAND_FALL_BOOST) or 0.35
+		if not isFiniteNumber(fallBoost) or fallBoost < 0 then
+			fallBoost = 0.35
+		end
+		local fall = if isFiniteNumber(st.fallSpeed) then math.clamp(st.fallSpeed, 0, fallMax) else 0
+		st.landBoost = math.clamp(1 + (fall / fallMax) * fallBoost, 1, 1 + fallBoost)
+		st.fallSpeed = 0
 	else
 		if isFiniteNumber(st.land) and st.land > 0 then
 			st.landHold = (if isFiniteNumber(st.landHold) then st.landHold else 0) + stepClamped
@@ -708,7 +728,8 @@ local function feelPose(st, clock, weight)
 	if not isFiniteNumber(landDip) then
 		landDip = 0.06
 	end
-	local landDrop = land * landDip * carryWeight
+	local landBoost = if isFiniteNumber(st.landBoost) then math.clamp(st.landBoost, 1, 1.35) else 1
+	local landDrop = land * landDip * carryWeight * landBoost
 	dip = dip + landDrop
 	local accelOut = accel
 	local landRebound = tonumber(PickaxeCarry.LAND_REBOUND) or 0.022
@@ -725,7 +746,7 @@ local function feelPose(st, clock, weight)
 	dip = dip + shift * shiftDip * carryWeight
 	local swingDrop = if isFiniteNumber(st.drop) then math.clamp(st.drop, 0, 0.05) else 0
 	lift = lift - swingDrop * carryWeight
-	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip }
+	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost }
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
@@ -924,6 +945,7 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryShift", math.floor((feel and feel.shift or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryTurnLead", math.floor((feel and feel.turnLead or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryFlip", math.floor((feel and feel.flip or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarryLandBoost", math.floor((feel and feel.landBoost or 1) * 100) / 100)
 	local stageShown = tonumber(rawStage) or 1
 	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
 		stageShown = 1
@@ -1033,6 +1055,8 @@ function PickaxeCarry.attach(tool, character)
 		turnLead = 0,
 		strafeFlip = 0,
 		lastStrafeSign = nil,
+		fallSpeed = 0,
+		landBoost = 1,
 		lastWalkTarget = nil,
 		lastRunTarget = nil,
 		returnHold = 0,

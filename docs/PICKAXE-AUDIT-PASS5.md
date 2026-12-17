@@ -24,3 +24,10 @@
 - Fix: Add STRAFE_FLIP 0.022 and STRAFE_FLIP_BLEND 0.08, detect strafe sign reversals in motionNow into decaying st.strafeFlip, add the flip accent to side, expose flip in the pose and HG_PickCarryFlip, and reset the fields in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round03.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 04: Fall-scaled landing
+
+- Fault: Every landing used the same dip depth, so drops from high jumps read the same as a short hop.
+- Fix: Add LAND_FALL_MAX 22 and LAND_FALL_BOOST 0.35, record peak descent speed while airborne, compute st.landBoost on touchdown, scale landDrop by it, expose landBoost in the pose and HG_PickCarryLandBoost, and reset the fields in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round04.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
