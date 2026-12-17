@@ -136,3 +136,29 @@
 - Fix: Reset st.lastTorsoLook, st.turnLead and st.runSettle when jumpDist exceeds teleportDist, keep the new attributes cleared and state reset, and keep the pass 5 round 17 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round19.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 20: Pass 6 close-out
+
+- Fault: Pass 6 had no single feel summary, no closed proof doc or ledger rows, and no final parity and scope guard.
+- Fix: Set FEEL_PASS 6 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 6 ready prints, update the pass 2, pass 3, pass 4 and pass 5 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round20.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
+
+## Close-out
+
+- Set FEEL_PASS 6 in PickaxeCarry and PickaxeJuice; feelSummary now reports pass 6 and both carry and juice pass 6 ready prints are in place.
+- Updated the pass 2, pass 3, pass 4 and pass 5 round 20 pins for FEEL_PASS 6, the pass 6 ready prints and the pass 6 summary text.
+- Scope kept: SAVE-LOCK.md and Boofy 13 read-only files untouched; NPC, world/HUD/map and floating card lanes untouched; no save and no publish. The 4 outside-lane world/map failures (test_map_pass3_round5 x3, test_map_pass5_round19 x1) were not touched.
+- Map copies projects/hidden-gems/Client/PickaxeCarry.luau, projects/hidden-gems/Shared/PickaxeJuice.luau and projects/hidden-gems/Client/PickaxeJuiceClient.luau match BETA byte for byte.
+
+## Studio Play checklist (owed on TahaLaptop)
+
+- [ ] Sprint to walk and walk start: run settle dip (R1) and walk push dip (R2) read smooth on the shoulder carry.
+- [ ] Turn, strafe and backpedal stops: turn exit counter-sway (R3), strafe stop settle (R4) and backpedal stop settle (R7) land without a snap.
+- [ ] Moving and air landings: landing move cut (R5) and air strafe lean (R6) keep moving landings lighter and air steering alive.
+- [ ] Moving idle drift: drift cut (R8) keeps idle drift from fighting the walk sway.
+- [ ] Swing down, left, right: stage drop (R9), lean (R10) and lift (R11) blend timing differs by stage.
+- [ ] Return hold while moving: shortened return hold (R12) does not pause behind moving legs.
+- [ ] Three-hit streak: slash span (R13), impact bar tint (R14), spark size (R15), impact hold (R16) and slash tail alpha (R17) build with the streak.
+- [ ] Unequip mid-hit and teleport: unequip clears the hit window, frame, bar and tint (R18); teleport resets look, turn lead and run settle (R19).
+- [ ] Confirm the locked contract in Play: three hits per click, three-swing pattern, bare hand nothing, no trail/aura/flash on the tool.

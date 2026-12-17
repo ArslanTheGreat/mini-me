@@ -13,17 +13,17 @@ def code(p): return "\n".join(l.split("--",1)[0] for l in text(p).splitlines())
 class Round20Close(unittest.TestCase):
     def test_summary_docs_ledger_parity_and_scope(self):
         j = code(JUICE)
-        self.assertIn("PickaxeJuice.FEEL_PASS = 5", j)
+        self.assertIn("PickaxeJuice.FEEL_PASS = 6", j)
         self.assertIn("function PickaxeJuice.feelSummary(): string", j)
         fs = j[j.index("function PickaxeJuice.feelSummary"):j.index("function PickaxeJuice.profile")]
         self.assertIn("PickaxeJuice.FEEL_PASS", fs)
         self.assertIn('PickaxeJuice.linger("slashSeconds", 1.0)', fs)
-        self.assertIn("PickaxeCarry.FEEL_PASS = 5", code(CARRY))
+        self.assertIn("PickaxeCarry.FEEL_PASS = 6", code(CARRY))
         self.assertIn('print("[Pick] carry ready: pickaxe slung over the right shoulder unless swinging")', text(CARRY))
-        self.assertIn('print("[Pick] carry feel pass 5 ready: motion shift, turn lead, strafe flip, fall landing, back start, pivot recover, air float, idle cut, stage lean, stage lift")', text(CARRY))
+        self.assertIn('print("[Pick] carry feel pass 6 ready: run settle, walk push, turn exit, strafe stop, fall land cut, air strafe lean, back settle, drift cut, stage drop/lean/lift blends, return hold cut")', text(CARRY))
         jc = text(JCLIENT)
         self.assertIn('print("[Juice] feel ready: " .. Juice.fxSummary())', jc)
-        self.assertIn('print("[Juice] feel pass 5 ready: " .. Juice.feelSummary())', jc)
+        self.assertIn('print("[Juice] feel pass 6 ready: " .. Juice.feelSummary())', jc)
         pairs = [(CARRY, MAP / "Client/PickaxeCarry.luau"), (JUICE, MAP / "Shared/PickaxeJuice.luau"),
                  (JCLIENT, MAP / "Client/PickaxeJuiceClient.luau")]
         for beta, copy in pairs:

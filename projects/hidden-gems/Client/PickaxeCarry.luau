@@ -39,7 +39,7 @@ PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
 PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)
 PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit
-PickaxeCarry.FEEL_PASS = 5
+PickaxeCarry.FEEL_PASS = 6
 PickaxeCarry.IDLE_BREATH = 0.012
 PickaxeCarry.IDLE_RATE = 1.8
 PickaxeCarry.WALK_SPEED = 2
@@ -1440,7 +1440,7 @@ if not ok then
 end
 
 print("[Pick] carry ready: pickaxe slung over the right shoulder unless swinging")
-print("[Pick] carry feel pass 5 ready: motion shift, turn lead, strafe flip, fall landing, back start, pivot recover, air float, idle cut, stage lean, stage lift")
+print("[Pick] carry feel pass 6 ready: run settle, walk push, turn exit, strafe stop, fall land cut, air strafe lean, back settle, drift cut, stage drop/lean/lift blends, return hold cut")
 
 return PickaxeCarry
 
