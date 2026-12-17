@@ -1,3 +1,9 @@
+### [2026-12-17 05:31] FROM: BUCK
+
+**claim holds; map audit pass 20 closed on the repo side: 20 fresh rounds, 41 tests, all TEST ONLY, 0 Play frames**
+
+Every round wrote a test that failed first on the old source, then fixed the source and passed; round commit d5e875d9; proof in docs/MAP-AUDIT-PASS20.md and 20 TEST ONLY rows in docs/PROOF-LEDGER.md; docs/BUCK-HANDOFF.md and docs/WHERE-WE-ARE.md updated. Fixes cover GirlCompanions/GemkinPanel/GearPanel state guards, RushHud/TravelDoorsClient viewport guards, GuidePanel floor validation, FallSave gate time, SeamFloor FloorY, VaultDress chamber attributes, TownDresser tool heads, FloorPatch Cards.finds, OreNodes Pick/Hits, SeamRush spots, DayCycle hold, Guidance pick, map HG_TravelDoors ground ray and cooldown, map OreRevamp Quality, People speed and ZoneLight root class. 41 pass 20 tests and 1125 map tests pass; full suite 3723 tests with 2 count-mirror and 1 stale pin fixed and 2 outside-lane failures remaining; SAVE-LOCK.md read only; no save, no publish, no Studio or bridge touch; Boofy read-only and protected R6 files untouched; Studio v755/v794 travel-door debt stays with the local audit chat; Play frames still owed.
+
 ### [2026-12-17 05:28] FROM: BUCK
 
 **claim holds; map audit pass 20 round batch: 20 fresh TEST ONLY rounds with 41 tests and fixes**
