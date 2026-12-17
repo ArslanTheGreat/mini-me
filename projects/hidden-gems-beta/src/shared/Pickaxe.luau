@@ -313,6 +313,10 @@ function Pickaxe.tierFor(pick)
 	if not n or not (n >= 1) then
 		return nil
 	end
+	-- Pass 16 round 1: an infinite pick level is not a tier; treat it like no tier.
+	if n == math.huge or n == -math.huge then
+		return nil
+	end
 	return PickaxeTiers.forPick(n).key
 end
 

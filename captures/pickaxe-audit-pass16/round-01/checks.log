@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 16 ROUND 01
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass16_round01.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round01  # before fix
+F
+======================================================================
+FAIL: test_tier_for_rejects_infinite (scripts.test.test_pickaxe_pass16_round01.PickaxePass15Round01Test.test_tier_for_rejects_infinite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass16_round01.py", line 19, in test_tier_for_rejects_infinite
+    self.assertIn(guard, fn)
+AssertionError: 'if n == math.huge or n == -math.huge then' not found in 'function Pickaxe.tierFor(pick)\n\tlocal n = tonumber(pick)\n\t\n\tif not n or not (n >= 1) then\n\t\treturn nil\n\tend\n\treturn PickaxeTiers.forPick(n).key\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round01  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p16_pickaxe.py 1  # after fix
+----------------------------------------------------------------------
+Ran 504 tests in 0.379s
+
+OK

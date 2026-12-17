@@ -1,3 +1,9 @@
+### [2026-12-17 03:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 01: Pickaxe.tierFor rejects an infinite pick level instead of clamping it to a tier (TEST ONLY)**
+
+Pickaxe.tierFor let math.huge through the `n >= 1` check, so an infinite pick level became the highest tier instead of no tier.
+tierFor now returns nil for positive or negative infinite pick levels after the existing finite-below check, matching the NaN refusal. Focused pass 16 round 01 test passes; all 504 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
 ### [2026-12-17 03:23] FROM: BUCK
 
 **claim holds; movement audit pass 21 round 20: Locomotion pick rejects infinite WalkSpeed and closes pass 21 (TEST ONLY)**
