@@ -1,0 +1,116 @@
+{
+  "commit": "8231eeb992254af0b1854144c4d639568fd9229d",
+  "commit_short": "8231eeb9",
+  "date_utc": "2026-12-17T04:11:19Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "studio_calls": 55,
+  "timeouts": 0,
+  "console_errors": 0,
+  "source_note": "Local HEAD 8231eeb9 synced to Studio Edit before the run (32 proof modules identical). origin/main was still 8231eeb9 at proof write. This proof covers 8231eeb9 only.",
+  "proof": "movement-play-proof-r2-pass2-09-stride-pop",
+  "change": "Look at direction changes: W steady to S (forward-to-back) and then S+A (forward-to-backLeft); record pop and owner look decision.",
+  "clip": "owner clips 8865-8867 direction changes",
+  "shot_folder": "captures/movement-play-proof-r2-pass2/09-stride-pop",
+  "frames": [
+    "f01-pop-fwd-contact.jpg",
+    "f02-pop-S-first.jpg",
+    "f03-pop-S-steady.jpg",
+    "f04-pop-SA-first.jpg",
+    "f05-pop-SA-steady.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass2/09-stride-pop/f01-pop-fwd-contact.jpg",
+    "captures/movement-play-proof-r2-pass2/09-stride-pop/f02-pop-S-first.jpg",
+    "captures/movement-play-proof-r2-pass2/09-stride-pop/f03-pop-S-steady.jpg",
+    "captures/movement-play-proof-r2-pass2/09-stride-pop/f04-pop-SA-first.jpg",
+    "captures/movement-play-proof-r2-pass2/09-stride-pop/f05-pop-SA-steady.jpg"
+  ],
+  "camera": "Scripted proof camera: hip-height rear-quarter follow. Nameplate hidden.",
+  "camera_deviation": "Rear-quarter follow, not fixed side-on knee height.",
+  "measurements": {
+    "stride_pop_studs": {
+      "recorded_walk_fwd_to_back": 0.255,
+      "recorded_sprint_fwd_to_back": 0.314,
+      "recorded_walk_fwd_to_backLeft": 0.204,
+      "observed_fwd_to_back_frame_jump_left": 1.018,
+      "observed_fwd_to_back_frame_jump_right": 1.076,
+      "observed_fwd_to_back_separation_jump": 1.816,
+      "observed_fwd_to_backLeft_frame_jump_left": 0.618,
+      "observed_fwd_to_backLeft_frame_jump_right": 0.558,
+      "observed_fwd_to_backLeft_separation_jump": 1.176,
+      "steady_back_one_frame_dL": {
+        "median": 0.679,
+        "max": 2.118
+      },
+      "steady_SA_one_frame_dL": {
+        "median": 0.416,
+        "max": 1.655
+      }
+    },
+    "phase_circular_delta_max_cycles": {
+      "to_S": 0.271,
+      "to_SA": 0.199
+    },
+    "steady_phase_max_step_cycles": {
+      "back": 0.271,
+      "backLeft": 0.202
+    },
+    "pose_direction_sequence_to_S": [
+      "forward",
+      "forwardRight",
+      "right",
+      "backRight",
+      "back"
+    ],
+    "pose_direction_sequence_to_SA": [
+      "forward",
+      "forwardLeft",
+      "left",
+      "backLeft"
+    ],
+    "back_separation_max_studs": 1.916,
+    "look_decision": "reads normal in five stills; one-frame snap not visible at still frame rate; body pose holds",
+    "nameplate_in_frame": false
+  },
+  "checks": [
+    {
+      "check": "forward-to-back offset jump",
+      "target": "record observed pop on screen (recorded record 0.255 walk / 0.314 sprint); no change expected",
+      "measured": "raw one-frame foot offset jump 1.018 left / 1.076 right studs at row change to back; separation jump 1.816; above recorded 0.255 but below old 1.29; within steady back swing (median 0.679, max 2.118); phase delta 0.271 equals steady max 0.271; pose holds",
+      "result": "fail"
+    },
+    {
+      "check": "forward-to-backLeft jump",
+      "target": "record observed pop (recorded 0.204 walk)",
+      "measured": "raw one-frame foot offset jump 0.618 left / 0.558 right studs at row change to backLeft; separation jump 1.176; above recorded 0.204 but below old 0.85; within steady SA swing (median 0.416, max 1.655); phase delta 0.199 vs steady max 0.202; pose holds",
+      "result": "fail"
+    },
+    {
+      "check": "look decision",
+      "target": "one Play look written in proof.md with \"reads wrong / not visible\"; fail only if foot jumps much larger than recorded or body breaks pose",
+      "measured": "reads normal in five stills; no leg splay (back separation max 1.916) and body pose holds; one-frame snap not visible at still frame rate; phase continuous, no reset",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "Direction change shows a short transition through intermediate rows, then the new row.",
+    "Frames read normal: legs step normally, no wide splay, body pose holds.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "A raw one-frame foot offset jump at or below the recorded 0.204-0.255; raw jumps are 0.618-1.076, below old 0.85-1.29 and inside steady swing range.",
+    "A phase reset: max phase delta equals steady max step (0.271 to S, 0.199 to SA).",
+    "Fixed side-on knee-height camera (rear-quarter follow used)."
+  ],
+  "result": "fail",
+  "notes": "Look decision: reads normal in five stills; body pose holds and no leg splay. Phase is continuous (max delta 0.271 to S equals steady 0.271; 0.199 to SA vs steady 0.202). Raw 30 Hz one-frame foot offset jump is 1.018/1.076 to S and 0.618/0.558 to SA, below old 1.29/0.85 but above the recorded 0.255/0.204; the raw number includes normal swing (steady median 0.679/0.416), so this is a strict numeric fail, not a visible snap or pose break."
+}

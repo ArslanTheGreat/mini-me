@@ -1,0 +1,81 @@
+{
+  "commit": "8231eeb992254af0b1854144c4d639568fd9229d",
+  "commit_short": "8231eeb9",
+  "date_utc": "2026-12-17T04:11:19Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "studio_calls": 55,
+  "timeouts": 0,
+  "console_errors": 0,
+  "source_note": "Local HEAD 8231eeb9 synced to Studio Edit before the run (32 proof modules identical). origin/main was still 8231eeb9 at proof write. This proof covers 8231eeb9 only.",
+  "proof": "movement-play-proof-r2-pass2-10-heading-lag",
+  "change": "Read HG_Heading vs HG_PoseDirection on W->W+A and W+A->A change frames and in steady motion.",
+  "clip": "owner clip 8865 (8-direction)",
+  "shot_folder": "captures/movement-play-proof-r2-pass2/10-heading-lag",
+  "frames": [
+    "f01-lag-W.jpg",
+    "f02-lag-WA-first.jpg",
+    "f03-lag-WA-steady.jpg",
+    "f04-lag-A-first.jpg",
+    "f05-lag-A-steady.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass2/10-heading-lag/f01-lag-W.jpg",
+    "captures/movement-play-proof-r2-pass2/10-heading-lag/f02-lag-WA-first.jpg",
+    "captures/movement-play-proof-r2-pass2/10-heading-lag/f03-lag-WA-steady.jpg",
+    "captures/movement-play-proof-r2-pass2/10-heading-lag/f04-lag-A-first.jpg",
+    "captures/movement-play-proof-r2-pass2/10-heading-lag/f05-lag-A-steady.jpg"
+  ],
+  "camera": "Scripted proof camera: hip-height rear-quarter follow. Nameplate hidden.",
+  "camera_deviation": "Rear-quarter follow, not fixed side-on.",
+  "measurements": {
+    "heading_vs_pose_mismatch_rows": {
+      "W_to_WA": 0,
+      "WA_to_A": 0
+    },
+    "change_samples": {
+      "W_to_WA": {
+        "poseDir_switch_s": 0.099,
+        "heading_switch_s": 0.099,
+        "new_row": "forwardLeft"
+      },
+      "WA_to_A": {
+        "poseDir_switch_s": 0.1,
+        "heading_switch_s": 0.1,
+        "new_row": "left"
+      }
+    },
+    "steady_agree": {
+      "W": "38/38 forward",
+      "WA": "37/37 forwardLeft",
+      "A": "left 38/53, forward 15/53 (tail ease)"
+    },
+    "nameplate_in_frame": false
+  },
+  "checks": [
+    {
+      "check": "HG_Heading vs HG_PoseDirection on change frame",
+      "target": "lag at most one frame; agree in steady motion; fail if disagree >1 frame or stay stale",
+      "measured": "no disagree rows in 30 Hz probe on either change; both attributes switch in the same probe row (W->WA at +0.099 s; WA->A at +0.100 s); steady disagreement 0",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "HG_Heading and HG_PoseDirection read the same row in every moving probe sample through both changes.",
+    "No stale heading and no disagreement beyond zero frames at the 30 Hz probe rate.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "A one-frame 60 Hz lag; a 30 Hz probe can miss a single 60 Hz frame."
+  ],
+  "result": "pass",
+  "notes": "Pass by the recorded criterion (no disagreement beyond one frame; steady agrees). The known one-frame lag was not observed at 30 Hz probe sampling."
+}

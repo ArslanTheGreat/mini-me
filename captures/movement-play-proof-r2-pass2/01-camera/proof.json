@@ -1,0 +1,86 @@
+{
+  "commit": "8231eeb992254af0b1854144c4d639568fd9229d",
+  "commit_short": "8231eeb9",
+  "date_utc": "2026-12-17T04:11:19Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "studio_calls": 55,
+  "timeouts": 0,
+  "console_errors": 0,
+  "source_note": "Local HEAD 8231eeb9 synced to Studio Edit before the run (32 proof modules identical). origin/main was still 8231eeb9 at proof write. This proof covers 8231eeb9 only.",
+  "proof": "movement-play-proof-r2-pass2-01-camera",
+  "change": "Clear proof camera: nameplate/GUI out of frame, full body head to feet in walk, sprint, strafe, back and crouch.",
+  "clip": "owner clips 8865-8867 movement reference",
+  "shot_folder": "captures/movement-play-proof-r2-pass2/01-camera",
+  "frames": [
+    "f01-walk-clear.jpg",
+    "f02-sprint-clear.jpg",
+    "f03-strafe-clear.jpg",
+    "f04-back-clear.jpg",
+    "f05-crouch-clear.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass2/01-camera/f01-walk-clear.jpg",
+    "captures/movement-play-proof-r2-pass2/01-camera/f02-sprint-clear.jpg",
+    "captures/movement-play-proof-r2-pass2/01-camera/f03-strafe-clear.jpg",
+    "captures/movement-play-proof-r2-pass2/01-camera/f04-back-clear.jpg",
+    "captures/movement-play-proof-r2-pass2/01-camera/f05-crouch-clear.jpg"
+  ],
+  "camera": "Scripted proof camera. Rear-quarter hip-height follow for walk/sprint/back/crouch; behind-body for strafe. Nameplate and GUI hidden by the proof camera script.",
+  "camera_deviation": "Not a fixed camera: it followed the character at rear-quarter height. Still no nameplate and the body stays in frame.",
+  "measurements": {
+    "nameplate_in_frame": false,
+    "modes_seen": [
+      "walk",
+      "sprint",
+      "strafe",
+      "back",
+      "crouch"
+    ]
+  },
+  "checks": [
+    {
+      "check": "nameplate out of frame",
+      "target": "all 5 frames",
+      "measured": "no nameplate in any of the 5 frames",
+      "result": "pass"
+    },
+    {
+      "check": "full body head to feet visible",
+      "target": "all 5 frames",
+      "measured": "head to feet in frame in f01-f04; crouched body in frame in f05 with folded feet partly under torso",
+      "result": "pass"
+    },
+    {
+      "check": "modes shown",
+      "target": "walk, sprint, strafe, back, crouch",
+      "measured": "all five modes seen and named in f01-f05",
+      "result": "pass"
+    },
+    {
+      "check": "camera recorded",
+      "target": "height and angle recorded",
+      "measured": "rear-quarter hip-height follow for walk/sprint/back/crouch; behind-body for strafe",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "No nameplate or HUD card over the body in any of the five frames.",
+    "Walk, sprint, strafe, back and crouch each show the full character in frame.",
+    "Crouch folds the legs under the torso; toes are partly hidden by the body."
+  ],
+  "did_not_see": [
+    "A fixed side-on camera; the proof camera followed the character.",
+    "Owner clips 8865/8866/8867 side by side with the game window in this automated pass."
+  ],
+  "result": "pass",
+  "notes": "Clearance pass only. Camera is a rear-quarter follow camera, not a fixed camera."
+}

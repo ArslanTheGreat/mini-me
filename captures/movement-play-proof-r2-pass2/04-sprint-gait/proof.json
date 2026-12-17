@@ -1,0 +1,189 @@
+{
+  "commit": "8231eeb992254af0b1854144c4d639568fd9229d",
+  "commit_short": "8231eeb9",
+  "date_utc": "2026-12-17T04:11:19Z",
+  "studio_owner_chat": "BUCK",
+  "place": {
+    "name": "HidDen Gems [BETA]",
+    "place_id": "102583151469622",
+    "game_id": "10783977372",
+    "place_version_before": 755,
+    "place_version_play_server": 0,
+    "place_version_after": 755
+  },
+  "play_passes": 1,
+  "studio_calls": 55,
+  "timeouts": 0,
+  "console_errors": 0,
+  "source_note": "Local HEAD 8231eeb9 synced to Studio Edit before the run (32 proof modules identical). origin/main was still 8231eeb9 at proof write. This proof covers 8231eeb9 only.",
+  "proof": "movement-play-proof-r2-pass2-04-sprint-gait",
+  "change": "Sprint at 26 held for 8 s on flat lane: speed hold, planted share 0.70, contact separation 2.51, sole 1.167, cadence 5.18, lean/FOV, clean stop.",
+  "clip": "owner clip 8866 (sprint)",
+  "shot_folder": "captures/movement-play-proof-r2-pass2/04-sprint-gait",
+  "frames": [
+    "f01-sprint-start.jpg",
+    "f02-sprint-contact.jpg",
+    "f03-sprint-swing-sole.jpg",
+    "f04-sprint-held-8s.jpg",
+    "f05-sprint-stop.jpg"
+  ],
+  "frame_paths": [
+    "captures/movement-play-proof-r2-pass2/04-sprint-gait/f01-sprint-start.jpg",
+    "captures/movement-play-proof-r2-pass2/04-sprint-gait/f02-sprint-contact.jpg",
+    "captures/movement-play-proof-r2-pass2/04-sprint-gait/f03-sprint-swing-sole.jpg",
+    "captures/movement-play-proof-r2-pass2/04-sprint-gait/f04-sprint-held-8s.jpg",
+    "captures/movement-play-proof-r2-pass2/04-sprint-gait/f05-sprint-stop.jpg"
+  ],
+  "camera": "Scripted proof camera: hip-height rear-quarter follow (look +X), FOV 58 override. Nameplate hidden.",
+  "camera_deviation": "Side-on 90-degree locked camera not reachable under camera-relative controls; rear-quarter follow used. Camera FOV fixed at 58, so the 70->78 gameplay FOV is read from HG_PoseFov only.",
+  "measurements": {
+    "pose_direction": "forward",
+    "stride_cadence": {
+      "median": 5.47,
+      "mean": 5.43,
+      "min": 1.66,
+      "max": 7.81
+    },
+    "phase_cadence_cycles_s": 5.233,
+    "stride_active": true,
+    "planted_share": 0.915,
+    "planted_share_left": 0.938,
+    "planted_share_right": 0.897,
+    "contact_separation_studs": 2.331,
+    "contact_separation_range_studs": [
+      1.923,
+      2.543
+    ],
+    "contact_near_n": 17,
+    "stride_sep_attr_median": 2.51,
+    "swing_sole_studs": 0.848,
+    "swing_sole_range_studs": [
+      0.022,
+      0.87
+    ],
+    "real_speed_studs_s": {
+      "per_second": [
+        26.01,
+        25.98,
+        26.03,
+        26.0,
+        26.01,
+        26.04,
+        26.06,
+        25.81
+      ],
+      "speed_attr": 26.0,
+      "humanoid_max": 26.0,
+      "pose_speed_max": 27.8
+    },
+    "sprint_attr_start_dt_s": 0.068,
+    "sprint_attr_end_dt_s": 8.084,
+    "sprint_attr_duration_s": 8.016,
+    "first_move_dt_s": 0.134,
+    "first_move_speed": 25.39,
+    "speed_26_by_dt_s": 0.168,
+    "last_speed_ge_25_9_dt_s": 8.084,
+    "hold_ge_25_9_s": 7.916,
+    "drop_below_25_dt_s": 8.117,
+    "planted_slide_of_step": 0.0592,
+    "planted_slide_of_step_max": 0.1029,
+    "planted_path_slide_of_step": 0.0881,
+    "planted_net_drift_median_studs": 0.1485,
+    "planted_net_drift_max_studs": 0.2584,
+    "planted_runs": 41,
+    "fov_rest_deg": 70.0,
+    "pose_fov_sprint_deg": {
+      "min": 75.0,
+      "max": 77.0,
+      "mean": 76.007
+    },
+    "camera_fov_sprint_deg": 58.0,
+    "pose_lean_deg": {
+      "mean": 7.965,
+      "max": 8.0
+    },
+    "torso_lean_deg": 15.0,
+    "pose_sprint_mean": 0.759,
+    "stop_first_zero_s": 0.101,
+    "stop_first_zero_after_last_move_s": 0.134,
+    "stop_stride_inactive_s": 0.134,
+    "stop_root_slide_studs": 0.0,
+    "nameplate_in_frame": false
+  },
+  "checks": [
+    {
+      "check": "sprint speed held 8 s",
+      "target": "25.5-26.5 at every sample across 8 s; 26 locked",
+      "measured": "per-second ground speeds: 26.01, 25.98, 26.03, 26.00, 26.01, 26.04, 26.06, 25.81; speed attr 26.0; HG_Sprint true +0.068 to +8.084 s (8.016 s); speed >=25.9 for 7.916 s; drop below 25 at +8.117 s",
+      "result": "pass"
+    },
+    {
+      "check": "sprint gear start / ease",
+      "target": "25.5 start, 0.45 s ease",
+      "measured": "first moving sample +0.134 s at 25.39; 26.0 by +0.168 s; poseSpeed max 27.8; humanoid max 26.0; no 29 overshoot; 0.45 s ease not seen",
+      "result": "fail"
+    },
+    {
+      "check": "planted share",
+      "target": ">= 0.70",
+      "measured": "0.915 (left 0.938, right 0.897)",
+      "result": "pass"
+    },
+    {
+      "check": "planted foot slide",
+      "target": "<= 0.02 of one body step",
+      "measured": "median 0.0592 of a step (0.1485 studs), max 0.1029, path 0.0881; 41 planted runs",
+      "result": "fail"
+    },
+    {
+      "check": "contact separation",
+      "target": "2.51 studs (pass 2.35-2.67)",
+      "measured": "near-contact median 2.331 studs (range 1.923-2.543, n 17); strideSep attr median 2.51",
+      "result": "fail"
+    },
+    {
+      "check": "swing sole rise",
+      "target": "1.167 studs, flag near 1.18 (pass 0.88-1.18)",
+      "measured": "0.848 studs above ground (range 0.022-0.87)",
+      "result": "fail"
+    },
+    {
+      "check": "HG_StrideCadence",
+      "target": "5.18 cycles/s (pass 5.0-5.3)",
+      "measured": "median 5.47, mean 5.43 cycles/s; phase cadence 5.233",
+      "result": "fail"
+    },
+    {
+      "check": "lean / FOV record",
+      "target": "record both reads; repo 30-35, handoff 18-20, old Play ~15; FOV 70->78",
+      "measured": "poseLean mean 7.965 max 8.0; torso lean 15.0 deg; HG_PoseFov rest 70.0 -> sprint 75.0-77.0 (mean 76.007); proof camera FOV 58 fixed",
+      "result": "pass"
+    },
+    {
+      "check": "HG_PoseDirection / HG_StrideActive",
+      "target": "forward / active",
+      "measured": "forward 200/200; active 1",
+      "result": "pass"
+    },
+    {
+      "check": "stop after release",
+      "target": "clean stop, stride inactive, no slide",
+      "measured": "speed zero +0.101 s after stop tag (+0.134 s after last moving sample); stride inactive +0.134 s; root slide 0.0 studs",
+      "result": "pass"
+    }
+  ],
+  "saw": [
+    "Sprint reaches 26 studs/s and holds inside 25.5-26.5 at every 1 s sample; HG_Sprint holds 8.016 s and speed drops below 25 at +8.117 s.",
+    "No 29 overshoot: humanoid speed max 26.0, poseSpeed max 27.8.",
+    "Frames show a normal sprint swing with soles about 0.85 studs above ground; legs do not splay wide.",
+    "No nameplate in frame."
+  ],
+  "did_not_see": [
+    "A 0.45 s start ease; speed reaches 26 by +0.168 s.",
+    "Contact separation inside 2.35-2.67 (2.331 near miss); strideSep attribute is 2.51.",
+    "Swing sole inside 0.88-1.18 (0.848).",
+    "Gameplay FOV 78 on the camera (proof camera fixed at 58); gameplay FOV read from HG_PoseFov."
+  ],
+  "result": "fail",
+  "notes": "Speed hold, planted share, lean/FOV record and stop pass. Planted slide 0.0592 of a step fails. Contact separation 2.331 is 0.019 below the 2.35 band while strideSep attr is 2.51. Sole rise 0.848 is below 0.88. Cadence attribute 5.47 fails 5.0-5.3 while phase cadence 5.233 passes; stride/cadence uses instantaneous root-delta speed, so render timing jitter moves it off band. Start ease is about 0.13-0.17 s, not 0.45 s; no 29 overshoot."
+}
