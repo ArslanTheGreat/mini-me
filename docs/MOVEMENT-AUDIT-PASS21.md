@@ -47,3 +47,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 06 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** walk, strafe and backpedal with a large finite move input via probe; Parkour returns a unit direction with finite components and HG_ParkourDir never becomes {0, 0} or NaN.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 07 - MovePose infinite dt guard for alpha and step (fix)
+**Roasted:** MovePose.alpha accepted infinite dt because only dt <= 0 was rejected, so 1 - 0.1 ^ (inf / seconds) returned 1 and every eased turn, lean and pose snapped in one frame. MovePose.step also let infinite dt through to beat timing and row easing.
+**Fixed:** alpha now returns 0 for infinite dt, and step normalizes infinite dt to 0 in place; guarded line anchors [35,115,143,149,193,196] stay unchanged and the line count is untouched.
+**Verified:** TEST ONLY. Round 07 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** drive walk, sprint, idle and air with a probe dt of inf; pose values stay at their prior values with no one-frame snap and no NaN attribute.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

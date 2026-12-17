@@ -147,3 +147,36 @@ class MovementPass21Test(unittest.TestCase):
         self.assertIsNone(unit(0.0, 0.0))
         self.same_map_copy("shared/Parkour.luau")
         self.baseline_ok()
+
+    def test_round07_movepose_infinite_dt_alpha_and_step(self) -> None:
+        p = code(SRC / "shared" / "MovePose.luau")
+        alpha = self.section(p, "function MovePose.alpha(dt: number, seconds: number): number", "function MovePose.ease(")
+        self.assertIn("if not dt or dt ~= dt or dt <= 0 or math.abs(dt) == math.huge then", alpha)
+        step = self.section(p, "function MovePose.step(state, input, dt: number)", "local speed = tonumber(input.speed)")
+        self.assertIn('input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end', step)
+        def alpha(dt, seconds):
+            if not isinstance(dt, (int, float)) or dt != dt or dt <= 0 or abs(dt) == math.inf:
+                return 0
+            if not isinstance(seconds, (int, float)) or seconds != seconds:
+                return 1
+            if seconds <= 0:
+                return 1
+            if abs(seconds) == math.inf:
+                return 0
+            return 1 - 0.1 ** (dt / seconds)
+        def safe_dt(dt):
+            if not isinstance(dt, (int, float)) or dt != dt or dt < 0 or abs(dt) == math.inf:
+                return 0
+            return dt
+        self.assertEqual(0, alpha(math.inf, 0.18))
+        self.assertEqual(0, safe_dt(math.inf))
+        self.assertAlmostEqual(1 - 0.1 ** (0.09 / 0.18), alpha(0.09, 0.18))
+        lines = p.splitlines()
+        self.assertIn("turn = 0.18", lines[34])
+        self.assertIn("function MovePose.turnToward", lines[114])
+        self.assertIn("function MovePose.directionOf", lines[142])
+        self.assertIn("local yaw = math.deg(math.atan2(-x, -z))", lines[148])
+        self.assertIn("local name, yaw = MovePose.directionOf(input.moveX, input.moveZ)", lines[192])
+        self.assertIn("state.yaw = MovePose.turnToward(state.yaw, yaw, dt, MovePose.EASE.turn)", lines[195])
+        self.same_map_copy("shared/MovePose.luau")
+        self.baseline_ok()

@@ -1,3 +1,11 @@
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 07: MovePose alpha and step reject infinite dt (TEST ONLY)**
+
+Fault: MovePose.alpha and MovePose.step rejected NaN and negative dt but accepted infinite dt, snapping eases and poisoning beat timing.
+Fix: alpha guard now rejects math.abs(dt) == math.huge and returns 0; step dt guard normalizes infinite dt to 0 in place.
+Focused pass 21 round 07 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 03:21] FROM: BUCK
 
 **claim holds; movement audit pass 21 round 06: Parkour unit normalizes huge finite move directions (TEST ONLY)**
