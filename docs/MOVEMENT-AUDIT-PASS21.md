@@ -110,3 +110,17 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 15 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** walk, jump or idle then force Health to inf via probe; pose and stride writes stop, tracks clear and no NaN or infinite pose attribute appears.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 16 - MoveStride capture and last position finite guards (fix)
+**Roasted:** MoveStride capture stored root.Position as lastPos without checking it, and frame trusted state.lastPos after its new-position guard. A NaN or infinite root position or stale lastPos made delta and the stride swing non-finite or wrote hips from a corrupt origin.
+**Fixed:** capture now refuses a character whose root.Position fails finiteVector, and frame replaces a non-finite state.lastPos with the current finite position before computing delta; the existing finite here guard and restore path stay in place.
+**Verified:** TEST ONLY. Round 16 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk and sprint the R6 stride, then corrupt root position or lastPos via probe; MoveStride refuses or resets the baseline and no hip C0 or stride phase becomes NaN.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 17 - MoveClip phaseStep overflow guard (fix)
+**Roasted:** MoveClip.phaseStep divided finite speed by stride and multiplied by dt without checking the product. Huge finite speed or dt overflowed step to infinity, and infinity modulo 1 returned NaN, poisoning the walk and sprint phase.
+**Fixed:** phaseStep now returns the old phase p0 when step or the wrapped next phase is NaN or infinite, keeping normal finite walking and sprinting phase advances unchanged.
+**Verified:** TEST ONLY. Round 17 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk and sprint with a probe passing huge finite speed or dt; HG_StridePhase and MoveClip phase stay at the previous finite value with no NaN or infinite phase.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

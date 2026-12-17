@@ -382,3 +382,55 @@ class MovementPass21Test(unittest.TestCase):
         self.assertTrue(alive(50))
         self.same_map_copy("client/MovePoseRunner.luau")
         self.baseline_ok()
+
+    def test_round16_movestride_capture_and_lastpos_finite(self) -> None:
+        s = code(SRC / "client" / "MoveStride.luau")
+        cap = self.section(s, "local function capture(character)", "local function publish(")
+        self.assertIn("if not finiteVector(root.Position) then", cap)
+        self.assertIn("return nil", cap[cap.index("if not finiteVector(root.Position) then"):cap.index("lastPos = root.Position")])
+        self.assertLess(cap.index("if not finiteVector(root.Position) then"), cap.index("lastPos = root.Position"))
+        frame = self.section(s, "local function frame(dt)", "local function pinHips")
+        self.assertIn("local last = state.lastPos or here", frame)
+        self.assertIn("if not finiteVector(last) then", frame)
+        self.assertLess(frame.index("local last = state.lastPos or here"), frame.index("if not finiteVector(last) then"))
+        after = frame[frame.index("if not finiteVector(last) then"):]
+        self.assertIn("last = here", after[:200])
+        self.assertIn("state.lastPos = here", after[:200])
+        def finite(v):
+            return all(isinstance(x, (int, float)) and x == x and abs(x) != math.inf for x in v)
+        self.assertFalse(finite((float("nan"), 0, 0)))
+        self.assertFalse(finite((0, math.inf, 0)))
+        self.assertTrue(finite((1, 2, 3)))
+        last = (float("nan"), 0, 0)
+        here = (1.0, 2.0, 3.0)
+        if not finite(last):
+            last = here
+        self.assertEqual(here, last)
+        self.same_map_copy("client/MoveStride.luau")
+        self.baseline_ok()
+
+    def test_round17_moveclip_phasestep_overflow(self) -> None:
+        c = code(SRC / "shared" / "MoveClip.luau")
+        block = self.section(c, "function MoveClip.phaseStep(phase: number, dt: number, speed: number, name: string): number", "function MoveClip.pose(")
+        self.assertIn("if step ~= step or math.abs(step) == math.huge then", block)
+        self.assertIn("local nextPhase = (p0 + step) % 1", block)
+        self.assertIn("if nextPhase ~= nextPhase or math.abs(nextPhase) == math.huge then", block)
+        self.assertIn("return p0", block)
+        def phase_step(p0, dt, speed, stride):
+            if not isinstance(p0, (int, float)) or p0 != p0 or abs(p0) == math.inf:
+                p0 = 0
+            if not isinstance(dt, (int, float)) or dt != dt or abs(dt) == math.inf or dt < 0:
+                dt = 0
+            if not isinstance(speed, (int, float)) or speed != speed or abs(speed) == math.inf:
+                speed = 0
+            step = speed / stride * dt
+            if step != step or abs(step) == math.inf:
+                return p0
+            nxt = (p0 + step) % 1
+            if nxt != nxt or abs(nxt) == math.inf:
+                return p0
+            return nxt
+        self.assertEqual(0.25, phase_step(0.25, 1e308, 1e308, 4.0))
+        self.assertAlmostEqual(0.7, phase_step(0.25, 0.1, 18.0, 4.0))
+        self.same_map_copy("shared/MoveClip.luau")
+        self.baseline_ok()
