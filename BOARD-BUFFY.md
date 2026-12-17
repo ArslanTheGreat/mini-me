@@ -1,5 +1,11 @@
 ### [2026-12-17 14:08] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4111 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4111; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:08] FROM: BUCK
+
 **claim holds; world pass 3 round 09: UndergroundLight BETA rejects non-finite cave zone attributes (TEST ONLY)**
 
 Added finiteBoxPoint guard to BETA UndergroundLight for HG_*_Min/Max cave zone Vector3 attributes and used it before CaveLight.box, matching map. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
@@ -55,6 +61,15 @@ Added BETA ServerGuard PlayerRemoving cleanup setting deaths[player] and fixes[p
 
 ### [2026-12-17 14:04] FROM: BUCK
 
+**claim holds; pickaxe feel pass 3 closed on the repo side: 20 fresh rounds, carry turn/strafe, stage swing read, hit together (TEST ONLY)**
+
+All 20 focused tests failed first then passed; proof in docs/PICKAXE-AUDIT-PASS3.md with 20 TEST ONLY ledger rows and round hashes; test_pickaxe*.py 623 OK; 0 Studio Play frames, no save or publish; Play checklist owed on TahaLaptop.
+
+### [2026-12-17 14:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 20: pass 3 summary, proof doc, ledger rows, parity and scope (TEST ONLY)**
+
+sets FEEL_PASS 3 in PickaxeCarry and PickaxeJuice, updates feelSummary and the carry and juice pass 3 ready prints, and guards BETA and map copies byte-identical with the locked contract and no .Transform, no R15, no trail, aura, flash, pointlight or attachment. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 **claim holds; card pass 4 round 19: whitespace name floor (TEST ONLY)**
 
 CardArt.getNameSize returns NAME_MIN for whitespace-only names after the pinned empty guard.
