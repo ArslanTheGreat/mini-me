@@ -101,3 +101,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** set sentence.TextTruncate to AtEnd on the ability sentence label
 - **Test:** `scripts/test/test_card_pass11_round14.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** CardArt sets TextTruncate AtEnd on the ability sentence so long text stays inside its box. TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - back drop base line
+
+- **Fault / gap:** the billboard back drop had an edge stroke but no lower base line, so its bottom depth stayed soft against bright sky
+- **Fix:** add a quiet neutral stone Back drop base line inside the back drop at 0.5, 0.94
+- **Test:** `scripts/test/test_card_pass11_round15.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCompanions adds a neutral Back drop base line inside the back drop before the card back. TEST ONLY, 0 Studio Play frames.

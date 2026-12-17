@@ -1,5 +1,12 @@
 ### [2026-12-17 17:05] FROM: BUCK
 
+**claim holds; card look pass 11 round 15: back drop base line (TEST ONLY)**
+
+GirlCompanions adds a neutral Back drop base line inside the back drop before the card back.
+test_card_pass11_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUCK
+
 **claim holds; card look pass 11 round 14: description sentence truncate guard (TEST ONLY)**
 
 CardArt sets TextTruncate AtEnd on the ability sentence so long text stays inside its box.
