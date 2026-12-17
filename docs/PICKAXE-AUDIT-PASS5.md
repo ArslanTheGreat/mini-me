@@ -45,3 +45,10 @@
 - Fix: Add PIVOT_RECOVER 0.16, use pivotRecover while st.pivot eases down and pivotBlend while it rises, and keep the pose and attributes unchanged.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round06.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 07: Air fall float
+
+- Fault: Falling carried the same tuck as rising, so a long drop read stiff instead of floating.
+- Fix: Add AIR_FALL 0.025 and add air * fall * airFall * carryWeight to lift using the descent speed recorded in motionNow.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round07.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
