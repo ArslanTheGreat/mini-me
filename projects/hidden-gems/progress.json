@@ -1080,7 +1080,7 @@
   "checks": [
     "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 08/20; focused test scripts/test/test_pickaxe_feel_pass7_round08.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 8 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass8_roundN tests failed first then passed; focused card suite 256 OK (skipped=31); full discovery count 4362 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4393 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4433 Python tests mirrored.",
     "Pickaxe feel pass 6 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 683 tests OK (skipped=223); full suite Ran 4335 tests, FAILED (failures=1, errors=3, skipped=1838) with all 4 outside-lane world/map failures (test_map_pass3_round5 x3, test_map_pass5_round19 x1) untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
@@ -1284,7 +1284,9 @@
     "pass5 round 18 test OK; BETA and map parent DustChip to gui",
     "pass5 round 19 test OK; both MineLifeClient copies guard finite viewport width",
     "pass5 round 20 test OK; both TravelDoorsClient copies clear prompt button on disable/destroy",
-    "NPC pass 5 v794 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_npc_pass5_roundN tests failed first then passed; pass 1-5 NPC regression 100 OK; proof_ledger.py --check clean; BETA/map copies byte-identical; maintain mirror clean; full-suite verdict in docs/NPC-AUDIT-PASS5.md; 0 NPC failures intended, out-of-lane failures left untouched; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish."
+    "NPC pass 5 v794 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_npc_pass5_roundN tests failed first then passed; pass 1-5 NPC regression 100 OK; proof_ledger.py --check clean; BETA/map copies byte-identical; maintain mirror clean; full-suite verdict in docs/NPC-AUDIT-PASS5.md; 0 NPC failures intended, out-of-lane failures left untouched; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
+    "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 703 tests OK (skipped=223); full suite Ran 4398 tests, FAILED (failures=8, errors=4, skipped=1838) with all 12 failures in the outside world/map lanes untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
+    "pass5 close-out: 20 of 20 rounds fixed; full suite 4403 tests, failures=8, errors=4, skipped=1845; 3 out-of-lane card errors plus pre-existing map-audit copy mismatches and read-only GuidanceHud pin; Studio Play checklist owed on TahaLaptop; 0 Play frames"
   ],
   "not_proven": [
     "Pickaxe feel pass 6 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 6 round is TEST ONLY, no save and no publish.",
@@ -3223,7 +3225,9 @@
     "Studio Play Deep Well chip check owed on TahaLaptop; 0 Play frames",
     "Studio Play pickup hint layout check owed on TahaLaptop; 0 Play frames",
     "Studio Play travel prompt check owed on TahaLaptop; 0 Play frames",
-    "NPC pass 5 area outfits/faces, double blink/sway/scan life, speed-scaled walk bob and shoulder roll, wider doorway clearance, 7.5-stud fallback spacing, tiny loop refusal and talk hide/dedupe/punctuation are source/headless-tested only; check on TahaLaptop in real Studio Play with frames and zero Output errors."
+    "NPC pass 5 area outfits/faces, double blink/sway/scan life, speed-scaled walk bob and shoulder roll, wider doorway clearance, 7.5-stud fallback spacing, tiny loop refusal and talk hide/dedupe/punctuation are source/headless-tested only; check on TahaLaptop in real Studio Play with frames and zero Output errors.",
+    "Pickaxe feel pass 7 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 7 round is TEST ONLY, no save and no publish.",
+    "Studio Play checklist for pass 5 is owed on TahaLaptop; 0 Play frames."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
   "content_hash": "6eac67f16970cc9dd129444724622baae12bf00be66160dfca8fca130653e4ae",
@@ -3401,6 +3405,19 @@
     "Deep Well SHARDS readout chip can show in BETA",
     "MineLife pickup hint width cannot be corrupted by bad viewport numbers",
     "Stale travel prompt button no longer sticks on screen after a door prompt changes",
-    "NPC pass 5 v794 closed on the repo side: 20 fresh rounds from current v794 main, tests failed first then passed (20 tests in scripts/test/test_npc_pass5_round01..20.py), source fixes in BETA and synced map copies; proof docs/NPC-AUDIT-PASS5.md and 20 hashed TEST ONLY ledger rows; all TEST ONLY, 0 Studio Play frames; no save, no publish, SAVE-LOCK.md read only, Boofy read-only files and other lanes untouched; Studio Play checklist owed on TahaLaptop."
+    "NPC pass 5 v794 closed on the repo side: 20 fresh rounds from current v794 main, tests failed first then passed (20 tests in scripts/test/test_npc_pass5_round01..20.py), source fixes in BETA and synced map copies; proof docs/NPC-AUDIT-PASS5.md and 20 hashed TEST ONLY ledger rows; all TEST ONLY, 0 Studio Play frames; no save, no publish, SAVE-LOCK.md read only, Boofy read-only files and other lanes untouched; Studio Play checklist owed on TahaLaptop.",
+    "Pickaxe feel pass 7 round 20: Pass 7 close-out (TEST ONLY); FEEL_PASS 7, pass 7 ready prints, 20 TEST ONLY ledger rows, proof checklist; 0 Studio Play frames, checklist owed on TahaLaptop.",
+    "Pickaxe feel pass 7 round 19: Unequip bar cleanup (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 7 round 18: Respawn carry cleanup (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 7 round 17: Streak impact bar hold (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 7 round 16: Streak slash stagger (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 7 round 15: Streak spark heat (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 7 round 14: Streak impact flash (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 7 round 13: Streak slash heat (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 7 round 12: Return hold strafe cut (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 7 round 11: Stage lift depth (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 7 round 10: Stage lean depth (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 7 round 09: Stage drop depth (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "World pass 5 close-out: 20 of 20 walk-around rounds fixed, focused tests green, mirror 4403 (TEST ONLY)"
   ]
 }

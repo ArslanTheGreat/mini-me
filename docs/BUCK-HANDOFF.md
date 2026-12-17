@@ -10,6 +10,17 @@
 
 **Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/NPC-AUDIT-PASS5.md`; area faces/outfits, double blink/sway/scan, speed-scaled bob and shoulder roll, wider doorway clearance and 7.5-stud spacing, tiny loop refusal, talk hide/dedupe/punctuation and trimmed names/lines, zero Output errors.
 
+## Update 2026-12-17 15:35 Central (Thursday) (BUFFY) - guardian sweep 6: board blocks and ledger rows restored (TEST ONLY)
+
+- Swept `dafa7672` -> `07cc7d1c`: card pass 8 close-out, card pass 9 rounds, pickaxe feel pass 7, world pass 5 rounds and NPC pass 5 rounds are on main. All branches 0 ahead; `.tmp_npc/pass5-wt` active uncommitted work left untouched.
+- Restored 67 missing `BOARD-BUFFY.md` history blocks and sorted entries; deduped 15 repeated `docs/PROOF-LEDGER.md` rows keeping hashed rows over `pending`; all ledger keys present, handoff and where-we-are complete.
+- `proof_ledger.py --check` clean; `maintain.py --check --tests 4430` only source/feed digest gate red; mirror synced to 4430; backups present; no save, no publish.
+
+## Update 2026-12-17 15:33 Central (Thursday) (BUCK) - world audit pass 5 close-out (TEST ONLY)
+
+- World pass 5 close-out: 20 of 20 rounds fixed; full suite 4403 tests, failures=8, errors=4, skipped=1845; only pass 5 tests pass; remaining 3 card errors, pre-existing map-audit copy mismatches and read-only GuidanceHud pin; Studio Play checklist owed on TahaLaptop; 0 Play frames; no save/publish.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:27 Central (Thursday) (BUCK) - world audit pass 5 round 20 (TEST ONLY)
 
 - Fault: custom door prompt button could stay after prompt disable/destroy. Fix: both copies clear selected prompt on disable/destroy.
@@ -1399,6 +1410,15 @@
 
 **Still blocked:** owner calls (sprint lean, backward sprint block, tier gate for the prompt, 320 px HUD overlap, ability names, notyet girls, Boofy authorship, old headingless commits); BETA map audit round 14 lock (PARTNER) and rounds 14-20; Gait R3 code; real Play frames for map passes 7-15, pickaxe clip 8860 contact frames, R6 rows 2/4/5/6 re-measure.
 
+## Update 2026-12-17 00:35 Central (2026-12-17 06:35 UTC)
+
+**Map floor and seam real faults fixed repo-side (TEST ONLY, 0 Studio Play frames).** TahaLaptop walk-around pass; no save or publish. See `docs/MAP-FLOOR-FAULTS.md` for the fault table and exact Play checks.
+
+- Fixed in BETA and mirrored to `projects/hidden-gems/Server` (map guards preserved): `FindGround` ground/seam rays respect `CanCollide`, exclude the seam model, use published `FloorY`, and put the ledge flush at `floorTop`; `SeamFloor` respects `CanCollide`, skips stacking a duplicate slab when the tier floor exists, puts its one solid slab top flush at `floorTop`, and makes landing/steps/lips non-colliding trim; `VillageCavern` seam core/face/shards/cracks are non-colliding/non-queryable, seams publish `FloorY`, surface seams sit at `ground + 3.4` with a non-colliding base rock, and sleepers/rails/ore heap/lanterns/arena inset/arena rims are non-colliding decoration; `FloorPatch` and `HoleGrid` respect `CanCollide` and make new slabs queryable so later checks see them; `PhysicalMining.popCore` broadcasts `CorePop` at the core landing point `pivot * CFrame.new(0, 2.1, 2.6)` outside the rock instead of the seam pivot inside it.
+- Tests: `scripts/test/test_map_floor_faults.py` has 20 tests, written failing first against the old source and all passing after. Focused regression `test_map_floor_faults` + `test_map_pass12_round6` + `test_map_pass15_round4` = 26 pass. All 20 map floor tests and the 26-test focused regression pass; the suite count mirror is kept current by `maintain.py`. The full suite was last run on an earlier rebase (0 failures in this pass); outside failures seen there remain in upstream movement pass 17/gait R3/pickaxe pins, `MovePose` parse, HL/LM parity (`Shop.luau` and client file count), `RushHud`, shop/headless shims, proof hashes, card font and BOARD-BOOFY silence. All six modified `.luau` files parse.
+- Boofy's 13 read-only files, the 5 protected R6 files, `SAVE-LOCK.md` and `BOARD-BOOFY.md` were not touched; other chats' tests were left alone.
+- Play still owed: TahaLaptop walk-around checks in `docs/MAP-FLOOR-FAULTS.md` (timber/dark/vault floors near seams, surface outcrops at spawn, decoration collision, start-rock spark outside the rock, vault route/surface patches). Every row stays `TEST ONLY` until real Play frames exist.
+
 ## Update 2026-12-17 00:23 Chicago (BUCK)
 
 **Pickaxe pass 10 closed on the repo side.** Twenty fresh rounds, all `TEST ONLY`, 0 Play frames, landed from base `52d2dc89` (pass 9 closed) to round 20 commit `a4640c26`, with the closure commit (docs, mirror, final proof) on top. Each round has a test failing first, a fix, a passing focused test, proof in `captures/pickaxe-audit-pass10/round-01` to `round-20`, a `docs/PROOF-LEDGER.md` row with the real hash, a `FROM: BUCK` `claim holds;` heading on `BOARD-BUFFY.md`, and a push to `main`. Fixes: `PickaxeClient` NaN-health notice/watch; `PickaxeSwing.faceAim` living Humanoid; `PickaxeJuice.profile` NaN/infinite pick; PreSimulation seated/ragdoll cancel and infinite dt; `PickaxeClip` corrupted `activeStage`; `flatAimYaw` infinite X/Z; `MineLifeClient` infinite camera aim and seated/ragdoll contact; `PhysicalMining` infinite aim, NaN/infinite/negative core grades, fractional Hits/MineStr floor, NaN health; `PickaxeJuiceClient` late pooled timers, destroyed billboard clear, concurrent core-pop retry dedupe; `MiningService.takeCores` loop cap; `PickaxeHit.inRange` negative/non-finite inputs; `ToolUse.onUse` NaN health and infinite Cooldown; `ToolOwn` equip/handBack NaN health. Every changed BETA pickaxe file is copied byte-identically into `projects/hidden-gems/{Shared,Server,Client}/`.
@@ -1461,15 +1481,6 @@ Updated 2026-12-16 21:28 Chicago (2026-12-17 03:28 UTC). Written by buck (Buffy)
 
 Read first: `BOARD-BUFFY.md` top, `SAVE-LOCK.md` header, `docs/CURRENT-STATE.md`, `docs/PROOF-LEDGER.md`.
 BETA place 102583151469622 saved at **v778** (published **v681**; Studio sat at Edit PlaceVersion 755 on the 20:09 UTC probe). Suite on main: **2435 tests**, only 2 known failures (`test_every_push_posts`, `test_standing_rules` BOARD-BOOFY silence).
-
-## Update 2026-12-17 00:35 Central (2026-12-17 06:35 UTC)
-
-**Map floor and seam real faults fixed repo-side (TEST ONLY, 0 Studio Play frames).** TahaLaptop walk-around pass; no save or publish. See `docs/MAP-FLOOR-FAULTS.md` for the fault table and exact Play checks.
-
-- Fixed in BETA and mirrored to `projects/hidden-gems/Server` (map guards preserved): `FindGround` ground/seam rays respect `CanCollide`, exclude the seam model, use published `FloorY`, and put the ledge flush at `floorTop`; `SeamFloor` respects `CanCollide`, skips stacking a duplicate slab when the tier floor exists, puts its one solid slab top flush at `floorTop`, and makes landing/steps/lips non-colliding trim; `VillageCavern` seam core/face/shards/cracks are non-colliding/non-queryable, seams publish `FloorY`, surface seams sit at `ground + 3.4` with a non-colliding base rock, and sleepers/rails/ore heap/lanterns/arena inset/arena rims are non-colliding decoration; `FloorPatch` and `HoleGrid` respect `CanCollide` and make new slabs queryable so later checks see them; `PhysicalMining.popCore` broadcasts `CorePop` at the core landing point `pivot * CFrame.new(0, 2.1, 2.6)` outside the rock instead of the seam pivot inside it.
-- Tests: `scripts/test/test_map_floor_faults.py` has 20 tests, written failing first against the old source and all passing after. Focused regression `test_map_floor_faults` + `test_map_pass12_round6` + `test_map_pass15_round4` = 26 pass. All 20 map floor tests and the 26-test focused regression pass; the suite count mirror is kept current by `maintain.py`. The full suite was last run on an earlier rebase (0 failures in this pass); outside failures seen there remain in upstream movement pass 17/gait R3/pickaxe pins, `MovePose` parse, HL/LM parity (`Shop.luau` and client file count), `RushHud`, shop/headless shims, proof hashes, card font and BOARD-BOOFY silence. All six modified `.luau` files parse.
-- Boofy's 13 read-only files, the 5 protected R6 files, `SAVE-LOCK.md` and `BOARD-BOOFY.md` were not touched; other chats' tests were left alone.
-- Play still owed: TahaLaptop walk-around checks in `docs/MAP-FLOOR-FAULTS.md` (timber/dark/vault floors near seams, surface outcrops at spawn, decoration collision, start-rock spark outside the rock, vault route/surface patches). Every row stays `TEST ONLY` until real Play frames exist.
 
 ## Update 2026-12-16 23:14 Chicago (2026-12-17 05:14 UTC)
 

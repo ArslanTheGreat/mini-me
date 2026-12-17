@@ -49,8 +49,12 @@ if ok and type(IDS) == "table" then
 	local filled = 0
 	for id, asset in pairs(IDS) do
 		if CardArt.ART[id] ~= nil then
-			CardArt.ART[id] = tonumber(asset) or 0
-			if CardArt.ART[id] ~= 0 then
+			local n = tonumber(asset) or 0
+			if n ~= n or n == math.huge or n == -math.huge or n <= 0 or math.floor(n) ~= n then
+				n = 0
+			end
+			CardArt.ART[id] = n
+			if n ~= 0 then
 				filled += 1
 			end
 		end
@@ -413,7 +417,7 @@ function CardArt.safeRow(g)
 	if type(g) ~= "table" then
 		return g
 	end
-	local fields = { "clothColour", "cloth", "familyColour", "trimColour", "skinColour", "skin", "hairColour", "hair", "eyeColour" }
+	local fields = { "clothColour", "cloth", "familyColour", "trimColour", "skinColour", "skin", "hairColour", "hair", "eyeColour", "trim", "eye" }
 	local needsCopy = false
 	for _, field in ipairs(fields) do
 		if g[field] ~= nil and typeof(g[field]) ~= "Color3" then
@@ -1036,6 +1040,12 @@ function CardArt.page(parent, g, opts)
 	heading.TextTruncate = Enum.TextTruncate.AtEnd
 	if type(g.name) == "string" and not string.find(heading.Text, "%S") then
 		heading.Text = (type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge)) and tostring(g.id) or ""
+	end
+	if heading.Text == "" then
+		local headingFallback = (type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge)) and tostring(g.id) or ""
+		if headingFallback ~= "" then
+			heading.Text = headingFallback
+		end
 	end
 
 	local abilityName = abilityParts(g)
