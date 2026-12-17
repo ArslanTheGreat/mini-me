@@ -155,6 +155,8 @@ end
 PhysicalMining.sibling = sibling
 
 local lastSwing = {}
+-- Pass 7 round 7: last body per player, so a respawn clears the old swing clock.
+local lastChar = {}
 local brokeThis = {}
 local hitsByTier = {}
 
@@ -1041,6 +1043,12 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then
 		return refuse(player, "a seated or ragdolled hand cannot cut a seam")
 	end
+	-- Pass 7 round 7: a new body after respawn must not wait out the old life's swing clock.
+	local bodyChar = player.Character
+	if lastChar[player] ~= bodyChar then
+		lastChar[player] = bodyChar
+		lastSwing[player] = nil
+	end
 	local tool, pick = toolOf(player)
 	local now = os.clock()
 	local since = now - (lastSwing[player] or 0)
@@ -1384,6 +1392,7 @@ ensureStarterRock()
 if Players then
 	Players.PlayerRemoving:Connect(function(leaving)
 		lastSwing[leaving] = nil
+		lastChar[leaving] = nil
 	end)
 end
 
