@@ -28,8 +28,11 @@ class WalkerTest(unittest.TestCase):
         self.assertGreaterEqual(len(self.files), 100, "the folder holds more than a hundred files")
 
     def test_each_folder_maps_to_its_place_folder(self) -> None:
+        # b8d5b427 added src/starter/FieldBag.luau, mapped by default.project.json under
+        # StarterPlayer.StarterPlayerScripts.FieldBag.
         prefixes = {"shared": "ReplicatedStorage.Shared.", "server": "ServerScriptService.BetaServer.",
-                    "client": "StarterPlayer.StarterPlayerScripts.BetaClient."}
+                    "client": "StarterPlayer.StarterPlayerScripts.BetaClient.",
+                    "starter": "StarterPlayer.StarterPlayerScripts."}
         for path, place in self.files:
             folder = path.relative_to(deploy.SRC).parts[0]
             with self.subTest(path=path.name):

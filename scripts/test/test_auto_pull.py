@@ -53,10 +53,12 @@ class MappingTest(unittest.TestCase):
         for repo_path, expected in rows.items():
             with self.subTest(repo_path=repo_path):
                 self.assertEqual(expected, auto_pull.place_path_for(repo_path))
+        # b8d5b427 added src/starter/FieldBag.luau, mapped under StarterPlayer.StarterPlayerScripts.
         self.assertEqual(dict(deploy.FOLDERS), {
             "shared": "ReplicatedStorage.Shared",
             "server": "ServerScriptService.BetaServer",
             "client": "StarterPlayer.StarterPlayerScripts.BetaClient",
+            "starter": "StarterPlayer.StarterPlayerScripts",
         })
 
     def test_nested_paths_and_non_luau_and_unknown_folders_are_refused(self) -> None:

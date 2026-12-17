@@ -5,7 +5,8 @@ Standing rule: **just make you dont loose eveythign we have been working on.**
 The risk is real: Boofy saved the v650 HUD repair in the place (restored the old `HudLayout`
 140-key API used by HUD, `FieldBag` and `HudNotices`, and the `Shop`/`Outfitters` buy path), while
 this repo still holds the 12 and 13 December copies of `HudLayout.luau` and `Shop.luau` and does not
-hold `HudNotices`, `FieldBag` or `Outfitters` at all. A whole-`src` save would write our old copies
+hold `HudNotices` or `Outfitters` at all (it did not hold `FieldBag` then either; `FieldBag` was
+synced later in `b8d5b427`, see section 3). A whole-`src` save would write our old copies
 back over his work.
 
 ## 1. Before every save: back up the whole place, keep five
@@ -56,9 +57,13 @@ push a repo file onto their place path.
 | place-only script | owner | read-only rule |
 | --- | --- | --- |
 | `HudNotices` | Boofy | read-only for us; never write from `src` |
-| `FieldBag` | Boofy | read-only for us; never write from `src` |
 | `Outfitters` | Boofy | read-only for us; never write from `src` |
 | `Boot` | Boofy | read-only for us; never write from `src` |
+
+`FieldBag` left this table in `b8d5b427` (Round 12 source sync): the build chat synced the live
+v781 copy into `src/starter/FieldBag.luau` and mapped it in `default.project.json` as
+`StarterPlayer.StarterPlayerScripts.FieldBag`. It is now a synced read-only script, not a
+place-only shadow.
 
 `FootDust` is not in this table: Boofy's 20:32 and 21:34 UTC notes in `SAVE-LOCK.md` say `FootDust` is
 ours alone and read-only for him. `src/client/FootDust.luau` is our script; it is not a Boofy
@@ -68,7 +73,7 @@ The full list is whatever
 `python3 scripts/place_scripts.py diff --place <place-export.rbxlx> --src projects/hidden-gems-beta/src`
 prints as `place only`. Add every new place-only name to this table.
 
-**Read-only scripts (synced):** `HudLayout` and `Shop` are also **Boofy's and read-only for us**.
+**Read-only scripts (synced):** `HudLayout`, `Shop` and `FieldBag` are also **Boofy's and read-only for us**.
 The repo now holds their restored v650 versions so the next repo save writes them back unchanged,
 not so we may rewrite them. Never write these from `src` or push an old copy onto them (see
 `plans/RESTORE-V650.md`).
@@ -77,6 +82,7 @@ not so we may rewrite them. Never write these from `src` or push an old copy ont
 | --- | --- | --- |
 | `HudLayout` | Boofy | read-only for us; never write from `src`; synced v650 copy in `src/shared/HudLayout.luau` |
 | `Shop` | Boofy | read-only for us; never write from `src`; synced v650 copy in `src/server/Shop.luau` |
+| `FieldBag` | Boofy | read-only for us; never write from `src`; synced v781 copy in `src/starter/FieldBag.luau` (`b8d5b427`) |
 
 ## 4. The guard test
 
@@ -90,8 +96,8 @@ not so we may rewrite them. Never write these from `src` or push an old copy ont
    two-name changed list writes exactly those two place paths and nothing else.
 4. Every `.luau` file under `projects/hidden-gems-beta/src` is checked against the place-only table
    above: if `src` ever gains a file whose name would shadow a place-only script, the test fails
-   naming that file. `HudLayout` and `Shop` are listed as synced read-only scripts and stay
-   read-only.
+   naming that file. `HudLayout`, `Shop` and `FieldBag` are listed as synced read-only scripts and
+   stay read-only.
 5. The doc still names the backup folder, the last-five rule, the gitignored `captures/` location,
    all known place-only and read-only scripts, and the seven rules.
 
@@ -156,9 +162,9 @@ Exact build-chat steps:
    same path in the live place and replace its `Source` with the v650 `Source` copied in step 2. If a
    place-only script is missing, recreate it under the same parent with the same class and name and
    paste the v650 `Source`. Restore the `Shop` and `Outfitters` buy path as one unit: if either
-   changed from v650, put both back to v650 and check the caller that invokes the purchase. Do not
-   create `HudNotices`, `FieldBag` or `Outfitters` in `src`, and do not write the old repo copies of
-   `HudLayout.luau` or `Shop.luau` into the place.
+   changed from v650, put both back to v650 and check the caller that invokes the purchase.    Do not
+   create `HudNotices` or `Outfitters` in `src`, and do not write the old repo copies of
+   `HudLayout.luau`, `Shop.luau` or `FieldBag.luau` into the place.
 5. **Save and prove in Play.** Save the restored place as the next version in Studio (version notes:
    `restore Boofy v650 HUD HudLayout + Shop/Outfitters`). Start Play (F5), and in Output confirm no
    `HudLayout`/`HudNotices`/`FieldBag`/`Shop`/`Outfitters` errors. On screen: the HUD bar and buttons

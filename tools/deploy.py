@@ -49,6 +49,9 @@ FOLDERS = [
     ("shared", "ReplicatedStorage.Shared"),
     ("server", "ServerScriptService.BetaServer"),
     ("client", "StarterPlayer.StarterPlayerScripts.BetaClient"),
+    # b8d5b427 (Round 12 source sync) added src/starter/FieldBag.luau and mapped it in
+    # default.project.json as StarterPlayer.StarterPlayerScripts.FieldBag.
+    ("starter", "StarterPlayer.StarterPlayerScripts"),
 ]
 
 CHUNK = 8

@@ -25,8 +25,11 @@ import beta_bridge  # noqa: E402
 import deploy  # noqa: E402
 
 DOC = ROOT / "docs" / "SAVE-SAFETY.md"
-PLACE_ONLY = {"HudNotices", "FieldBag", "Outfitters", "Boot"}
-READ_ONLY_SYNCED = {"HudLayout", "Shop"}
+# b8d5b427 (Round 12 source sync) brought the live v781 FieldBag copy into
+# src/starter/FieldBag.luau and mapped it in default.project.json; it is now a synced read-only
+# script like HudLayout and Shop, not a place-only script.
+PLACE_ONLY = {"HudNotices", "Outfitters", "Boot"}
+READ_ONLY_SYNCED = {"HudLayout", "Shop", "FieldBag"}
 READ_ONLY = PLACE_ONLY | READ_ONLY_SYNCED
 
 

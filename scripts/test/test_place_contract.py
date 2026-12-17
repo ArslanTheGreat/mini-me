@@ -126,16 +126,25 @@ def strike_gate() -> tuple[bool, str]:
     """Does `strike` refuse a bare hand before any effect and still gate on seam tier?"""
     source = text(MINING)
     start = source.index("function PhysicalMining.strike")
+    # b8d5b427 (Round 12 source sync) added the ore-node branch before the seam path, and its
+    # `Mine_SwingAt` write is now the first effect in the function. The bare hand is still refused
+    # before every effect; the seam tier gate is measured from the seam lookup to the seam's own
+    # first effect, so the ore-node path cannot hide it.
+    seam = source.index("local seam, _score", start)
     effects = [index for index in (source.find('player:SetAttribute("Mine_SwingAt"', start),
                                    source.find('seam:SetAttribute("MineStr"', start),
                                    source.find("cracks(seam", start)) if index != -1]
     if not effects:
         raise AssertionError("cannot read the effects of PhysicalMining.strike")
     zone = source[start:min(effects)]
+    seam_effects = [index for index in effects if index > seam]
+    if not seam_effects:
+        raise AssertionError("cannot read the seam effects of PhysicalMining.strike")
+    seam_zone = source[seam:min(seam_effects)]
     bare = "if not hasPickaxe then" in zone and "a bare hand cannot cut a seam; hold a pickaxe" in zone
     if not bare:
         return False, "strike does not refuse a bare hand before the first effect"
-    if "if not PickaxeHit.powerMeets(tierPick, need) then" not in zone or "This seam needs a " not in zone:
+    if "if not PickaxeHit.powerMeets(tierPick, need) then" not in seam_zone or "This seam needs a " not in seam_zone:
         return False, "strike has no seam tier gate before the first effect"
     if "if hasPickaxe and pick >= 2 and hits % 3 == 0 then" not in source:
         return False, "strike applies the pick tier bonus without a pickaxe"
