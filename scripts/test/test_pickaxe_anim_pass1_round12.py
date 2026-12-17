@@ -44,7 +44,7 @@ class Round12ImpactFrame(unittest.TestCase):
         self.assertIn('if not Juice.on("impactFrames") then', fn)
         self.assertIn("state.impactToken += 1", fn)
         self.assertIn("impactFrame.Visible = true", fn)
-        self.assertIn("impactFrame.BackgroundTransparency = 0.12", fn)
+        self.assertIn("impactFrame.BackgroundTransparency = 0.12 - Juice.hitStreakGlow(state.hitHeat) * 0.08", fn)
         self.assertIn("impactTint.Brightness = CONFIG.impactFrameBrightness", fn)
         self.assertIn("impactTint.Contrast = CONFIG.impactFrameContrast", fn)
         self.assertIn("impactTint.Saturation = CONFIG.impactFrameSaturation", fn)

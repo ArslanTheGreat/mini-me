@@ -13,7 +13,7 @@ def code(p): return "\n".join(l.split("--",1)[0] for l in text(p).splitlines())
 class Round20Pass3Close(unittest.TestCase):
     def test_summary_docs_ledger_parity_and_scope(self):
         j = code(JUICE)
-        self.assertIn("PickaxeJuice.FEEL_PASS = 4", j)
+        self.assertIn("PickaxeJuice.FEEL_PASS = 5", j)
         self.assertIn("function PickaxeJuice.feelSummary(): string", j)
         fs = j[j.index("function PickaxeJuice.feelSummary"):j.index("function PickaxeJuice.profile")]
         self.assertIn("PickaxeJuice.FEEL_PASS", fs)
@@ -21,13 +21,13 @@ class Round20Pass3Close(unittest.TestCase):
         self.assertIn("streak reach/bar/pitch/afterglow/warm", fs)
         self.assertIn("impact joined on hit", fs)
         c = code(CARRY)
-        self.assertIn("PickaxeCarry.FEEL_PASS = 4", c)
+        self.assertIn("PickaxeCarry.FEEL_PASS = 5", c)
         self.assertIn("PickaxeCarry.STRAFE_LEAN = 0.09", c)
         self.assertIn('print("[Pick] carry ready: pickaxe slung over the right shoulder unless swinging")', text(CARRY))
-        self.assertIn('print("[Pick] carry feel pass 4 ready: landing dip, rebound, accel lag, idle drift, speed bob, stage return, swing drop")', text(CARRY))
+        self.assertIn('print("[Pick] carry feel pass 5 ready: motion shift, turn lead, strafe flip, fall landing, back start, pivot recover, air float, idle cut, stage lean, stage lift")', text(CARRY))
         self.assertIn('print("[Juice] feel ready: " .. Juice.fxSummary())', text(JCLIENT))
-        self.assertIn('print("[Juice] feel pass 4 ready: " .. Juice.feelSummary())', text(JCLIENT))
-        self.assertNotIn('feel pass 3 ready', text(JCLIENT))
+        self.assertIn('print("[Juice] feel pass 5 ready: " .. Juice.feelSummary())', text(JCLIENT))
+        self.assertNotIn('feel pass 4 ready', text(JCLIENT))
         for flag in ("trail = false,", "aura = false,", "flash = false,"):
             self.assertIn(flag, j)
         pairs = [(CARRY, MAP / "Client/PickaxeCarry.luau"), (JUICE, MAP / "Shared/PickaxeJuice.luau"),

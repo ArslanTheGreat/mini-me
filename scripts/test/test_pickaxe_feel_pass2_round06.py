@@ -12,7 +12,7 @@ class Round06Return(unittest.TestCase):
         step = c[c.index("function PickaxeCarry.step(dt)"):c.index("local bound = false")]
         self.assertIn("local returnBlend = tonumber(PickaxeCarry.RETURN_BLEND_SECONDS)", step)
         self.assertIn("returnBlend = 0.24", step)
-        self.assertIn("local soften = math.clamp(blend / returnBlend, 0.5, 1)", step)
+        self.assertIn("local soften = math.clamp(blend / (returnBlend * stageReturn), 0.5, 1)", step)
         self.assertIn("st.weight = math.max(0, st.weight - rate * (1 - soften) * rhythmReturn)", step)
         weight = 0.0
         frames = 0

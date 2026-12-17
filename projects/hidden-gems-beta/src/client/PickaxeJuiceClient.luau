@@ -378,6 +378,8 @@ local function clearLook()
 	state.hitHeat = 0
 	state.hitStreak = 0
 	state.lastHitClock = nil
+	state.nextSlash = 0
+	table.clear(impactTimes)
 	if state.barTween then
 		state.barTween:Cancel()
 		state.barTween = nil
@@ -454,6 +456,7 @@ local function slash(at: Vector3, colour: Color3)
 	hotMix = math.clamp(hotMix + (core - 0.45), 0, 0.95)
 	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)
 	hotMix = math.clamp(hotMix + streak, 0, 0.95)
+	hotMix = math.clamp(hotMix * Juice.hitStreakHot(state.hitHeat), 0, 0.95)
 	state.nextSlash = state.nextSlash % #made.slash + 1
 	local slot = made.slash[state.nextSlash]
 	slot.token += 1
@@ -567,10 +570,11 @@ local function sparks(at: Vector3, colour: Color3)
 	hotMix = math.clamp(hotMix + (core - 0.55), 0, 0.95)
 	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)
 	hotMix = math.clamp(hotMix + streak, 0, 0.95)
+	up = math.clamp(up * Juice.hitStreakSparkUp(streak), 0.5, 1.6)
 	local spinDeg = math.clamp(finiteNumber(CONFIG.sparkSpinDeg, 95), 0, 180)
 	local waveAmp = math.clamp(finiteNumber(CONFIG.sparkWave, 0.10), 0, 0.35)
 	local sizeJitter = math.clamp(finiteNumber(CONFIG.sparkSizeJitter, 0.35), 0, 0.8)
-	local stagger = math.clamp(finiteNumber(CONFIG.sparkStagger, 0.012), 0, 0.04)
+	local stagger = math.clamp(finiteNumber(CONFIG.sparkStagger, 0.012), 0, 0.04) * Juice.hitStreakStagger(streak)
 	local hotColour = Juice.hitHot(stage)
 	for i = 1, count do
 		local slot = made.sparks[i]
@@ -661,7 +665,7 @@ local function impactFrameFlash()
 	state.impactToken += 1
 	local token = state.impactToken
 	impactFrame.Visible = true
-	impactFrame.BackgroundTransparency = 0.12
+	impactFrame.BackgroundTransparency = 0.12 - Juice.hitStreakGlow(state.hitHeat) * 0.08
 	impactTint.Brightness = CONFIG.impactFrameBrightness
 	impactTint.Contrast = CONFIG.impactFrameContrast
 	impactTint.Saturation = CONFIG.impactFrameSaturation
@@ -876,7 +880,7 @@ local function hitSound()
 	hitSoundIndex = hitSoundIndex % #sounds + 1
 	local sound = sounds[hitSoundIndex]
 	sound.SoundId = CONFIG.soundId
-	sound.Volume = CONFIG.soundVolume
+	sound.Volume = CONFIG.soundVolume * Juice.hitStreakVolume(state.hitHeat)
 	sound.PlaybackSpeed = Juice.pitch() * Juice.hitStreakPitch(state.hitHeat)
 	-- Pass 7 round 10: a pooled tick already playing must stop before it restarts from the top.
 	sound:Stop()
@@ -1383,6 +1387,6 @@ end)
 print(string.format("[Juice] ready: %s, hit juice only, %d tier profiles",
 	if CONFIG.enabled then "on" else "off", #Juice.ORDER))
 print("[Juice] feel ready: " .. Juice.fxSummary())
-print("[Juice] feel pass 4 ready: " .. Juice.feelSummary())
+print("[Juice] feel pass 5 ready: " .. Juice.feelSummary())
 
 return "PickaxeJuiceClient ready"
