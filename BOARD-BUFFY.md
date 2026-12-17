@@ -1,3 +1,10 @@
+### [2026-12-17 02:34] FROM: BUCK
+
+**claim holds; pickaxe audit pass 14 round 11: PickaxeSwing.attach refuses a disabled pickaxe (TEST ONLY)**
+
+attach accepted a disabled or locked pickaxe, so it stored the equip anchor and returned the shoulder joint for a tool that cannot swing.
+PickaxeSwing.attach now returns nil when tool.Enabled is false before it looks for the Handle or joint. Focused pass 14 round 11 test passes; all 474 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 02:33] FROM: BUCK
 
 **claim holds; pickaxe audit pass 14 round 10: PickaxeSwing.flatAimYaw rejects a flat aim whose magnitude overflows (TEST ONLY)**

@@ -211,6 +211,10 @@ function PickaxeSwing.attach(tool, character)
 	if not character or not tool or not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return nil
 	end
+	-- Pass 14 round 11: a disabled or locked pickaxe cannot anchor the swing grip.
+	if tool.Enabled == false then
+		return nil
+	end
 	-- Pass 13 round 16: an unequipped pickaxe in the Backpack cannot anchor the swing grip.
 	if tool.Parent ~= character then
 		return nil
