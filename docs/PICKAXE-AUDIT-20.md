@@ -100,6 +100,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 4 round 13** - Guard the MineLifeClient contact callback against death and character swap. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round13.py`. Proof: `captures/pickaxe-audit-pass4/round-13/`.
+
 - **Pass 4 round 12** - Track the touch that began the tap in MineLifeClient. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round12.py`. Proof: `captures/pickaxe-audit-pass4/round-12/`.
 
 - **Pass 4 round 11** - Validate CorePop and Pickup payloads in MineLifeClient. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass4_round11.py`. Proof: `captures/pickaxe-audit-pass4/round-11/`.

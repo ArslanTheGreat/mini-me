@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 4 ROUND 13
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass4_round13.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass4_round13  # before fix
+F
+======================================================================
+FAIL: test_contact_callback_live_guard (scripts.test.test_pickaxe_pass4_round13.PickaxePass4Round13Test.test_contact_callback_live_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass4_round13.py", line 19, in test_contact_callback_live_guard
+    self.assertIn("local live = player.Character", cb)
+AssertionError: 'local live = player.Character' not found in 'swingArm(function()\n\t\tif sent then\n\t\t\treturn\n\t\tend\n\t\tsent = true\n\t\tlocal target, where = seamAhead(aim)\n\t\tprint(string.format("[Swing] sent at stage %d contact frame %d (%.4f s): aim %.2f,%.2f,%.2f, target %s (%s)",\n\t\t\tstage, row.contactFrame, row.contactTime, aim.X, aim.Y, aim.Z, target, where))\n\t\tlocal ev = liveSwingRemote()\n\t\tif ev then\n\t\t\tev:FireServer(aim)\n\t\telse\n\t\t\tprint("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")\n\t\tend\n\tend)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass4_round13 scripts.test.test_pickaxe_combo scripts.test.test_pickaxe_forge_hit scripts.test.test_bare_hands  # after fix
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.023s
+
+OK
+EXIT=0

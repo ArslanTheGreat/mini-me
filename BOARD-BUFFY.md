@@ -1035,6 +1035,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 4 round 13: Guard the MineLifeClient contact callback against death and character swap — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-13/`; test `scripts/test/test_pickaxe_pass4_round13.py`.
 - Pass 4 round 12: Track the touch that began the tap in MineLifeClient — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-12/`; test `scripts/test/test_pickaxe_pass4_round12.py`.
 - Pass 4 round 11: Validate CorePop and Pickup payloads in MineLifeClient — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-11/`; test `scripts/test/test_pickaxe_pass4_round11.py`.
 - Pass 4 round 10: Rebind PickaxeJuiceClient remotes when the folder is rebuilt — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-10/`; test `scripts/test/test_pickaxe_pass4_round10.py`.

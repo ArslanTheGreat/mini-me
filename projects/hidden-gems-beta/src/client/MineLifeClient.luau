@@ -361,6 +361,12 @@ local function startStrike(stage: number)
 		if sent then
 			return
 		end
+		-- Pass 4 round 13: the contact callback cannot send a blow after death or a character swap.
+		local live = player.Character
+		local liveHum = live and live:FindFirstChildOfClass("Humanoid")
+		if live ~= ch or not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then
+			return
+		end
 		sent = true
 		local target, where = seamAhead(aim)
 		print(string.format("[Swing] sent at stage %d contact frame %d (%.4f s): aim %.2f,%.2f,%.2f, target %s (%s)",
