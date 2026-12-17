@@ -144,10 +144,10 @@ class PortalRiftTest(unittest.TestCase):
 
     def test_the_brightness_is_one_step_at_twelve_studs(self) -> None:
         self.assertIn("nearStuds = 12", self.src)
-        self.assertIn("rimFar = 1.2", self.src)
-        self.assertIn("rimNear = 3.0", self.src)
-        self.assertIn("floorFar = 0.6", self.src)
-        self.assertIn("floorNear = 1.8", self.src)
+        self.assertIn("rimFar = 0.6", self.src)
+        self.assertIn("rimNear = 1.5", self.src)
+        self.assertIn("floorFar = 0.4", self.src)
+        self.assertIn("floorNear = 1.2", self.src)
         self.assertIn("r.rimLight.Brightness = if near then Cfg.portal.rimNear else Cfg.portal.rimFar", self.src)
 
     def test_the_surface_turns_with_two_blades_and_no_swirl(self) -> None:

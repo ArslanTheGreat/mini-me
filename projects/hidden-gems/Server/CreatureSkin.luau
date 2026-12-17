@@ -12,14 +12,14 @@ local P = {
 	timberDark = Color3.fromRGB(96, 70, 48),
 	timberMid = Color3.fromRGB(126, 94, 64),
 	stoneGrey = Color3.fromRGB(132, 130, 124),
-	stoneWarm = Color3.fromRGB(158, 140, 116),
+	stoneWarm = Color3.fromRGB(130, 116, 96),
 	rust = Color3.fromRGB(124, 84, 58),
 	copper = Color3.fromRGB(160, 104, 66),
-	brass = Color3.fromRGB(186, 146, 84),
+	brass = Color3.fromRGB(150, 118, 68),
 	moss = Color3.fromRGB(96, 124, 78),
 	shadow = Color3.fromRGB(38, 34, 40),
-	warm = Color3.fromRGB(255, 176, 96),
-	cold = Color3.fromRGB(120, 224, 230),
+	warm = Color3.fromRGB(200, 140, 80),
+	cold = Color3.fromRGB(88, 160, 165),
 }
 
 -- kind = { body, trim, eye, where }

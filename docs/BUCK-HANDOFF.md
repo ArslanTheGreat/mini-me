@@ -1,3 +1,34 @@
+## Update 2026-12-17 02:53 Central (Thursday) - BUCK, light mood pass on BETA (Studio Play proof)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish. Boofy's 13 read-only files and the 5 protected R6 files untouched; movement, pickaxe swing and carry unchanged. Other chat's uncommitted work (VaultFix, VaultSurfaces, Clutter, People, Guidance, RushHud, etc.) kept, both sides kept.
+
+**Cause of the bright whites/lights:** `DayCycle` noon B 2.60 / Exp 0.22 / OutdoorAmbient 206,192,172 / ColorShift_Top 255,244,224 / fog 190,178,164 / haze 1.0; `RusticLook.AIR` 214,206,192; `GemGradePost` bloom 0.32 / 1.35 + CC tint 255,242,228; palettes plaster 214,201,176, glass 255,224,170, flame 255,196,120, stone 196,188,170, arena 146,150,156 / 178,182,188 + Neon rim; lights 2.2-4.0 at Range 42-94 (forge 3.0/R42, cut blink 6/R22, beacon R90, rush R60); Neon lantern panes/caps.
+
+**Changed (BETA + HL/LM map copies):** DayCycle noon -> B 1.12, Exp 0.00, Amb 64,60,58, Out 118,108,98, top 214,184,152, fog 104,96,88, den 0.28, haze 2.1 (night stays readable: B 0.92, out 78,74,88, amb 52,48,58); RusticLook AIR 150,142,130 den 0.26 haze 2.6; GemGradePost bloom 0.16/1.75, CC brightness -0.04, tint 236,224,206, air den 0.24 haze 0.70 glare 0.06; muted palettes in RusticLook, WorldPaint (stoneGrey 108,102,94), TownDresser, ToyPalette, MineLife, Claim, CreatureSkin, RusticForms, RusticShapes, VaultDress (fill 0.5, shaft 0.4), DeepWell, TravelDoors, SeamRush, PhysicalMining, WorldMotion, VillageCavern (timber seam 1.1 soft blue 170,182,188, cut face pale lerp 0.70, stage light 0.35, arena colors); all source lights <= 1.6 Brightness / 40 Range; Neon -> Glass on non-gem/effect parts; new `MoodLight.luau` boot pass in BETA + map copy (luma cap 0.60, Neon -> Glass, reflectance <= 0.05, lights <= 1.6/40, skips gems/shards/effects/girls/cards/characters, never writes Lighting, never moves parts); `WorldPaint` skips `Tier_vault` and `Cut face`.
+
+**Play proof:** `captures/light-mood-proof/before/` + `after/` frames at town, mine_mouth, arena, seam, starter_rock; `captures/light-mood-proof/proof.md` / `proof.json`. Readback before -> after: Lighting B 2.20/Exp 0.27 -> 1.05/0.02; Ambient 85,78,76 -> 59,55,53; Out 188,165,144 -> 107,96,87; fog 156,143,131 -> 92,85,78; density 0.25 -> 0.31; haze 1.77 -> 2.46; brightParts 3112 -> 0; maxLuma 0.93 -> 0.60; neon 358 -> 0; hotLights 300 -> 0; longLights 114 -> 0; maxBrightness 3.00 -> 1.60; maxRange 94 -> 40; MoodLight parts 731. Frame mean luma: town 177 -> 138, mine_mouth 202 -> 152, arena 140 -> 95, starter_rock 180 -> 134, seam 61 -> 111 (before was orange-dark; after warm stone, hot/white 0.06%/0.05% HUD only).
+
+**Tests:** `scripts/test/test_light_mood.py` 28 OK; `test_mine_light.py` 12 OK; `test_map_floor_faults.py` 20 OK; `test_travel_doors.py` 21 OK; `test_movement_gait_r3.py` 6 OK. `test_hl_lm_parity.py` 5 OK, 2 pre-existing failures (HudLayout/GuidePanel).
+
+**Still needs a look:** other chat's uncommitted `VaultFix` shaft spot 1.4 + vault mood brightness 1.1 keeps a violet cast in the arena; live-place saved lights (PlazaFill, MineMouthFill) capped at runtime only; no Boofy file was a bright source; jpgs are local only (gitignored).
+
+
+## Update 2026-12-17 02:20 Central (Thursday) - BUCK, map walk-around pass 16 on TahaLaptop (14 of 20 rounds in Play)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish. Boofy's 13 read-only files untouched. The other chat's lighting WIP (MoodLight, DayCycle, RusticLook, WorldPaint, AreaLight, VillageCavern, etc.) was not edited or committed; `captures/` frames were force-added.
+
+**Done in real Studio Play (BETA place, local bridge):** 14 of 20 rounds with frames in `captures/map-walkaround-pass16/round-01..14/`; report in `docs/MAP-AUDIT-WALKAROUND.md`. Walked: spawn, starter rock (3 swings, core pop, step 1 paid 250 Shards + 20 Glimmer), quest board accept, timber/dark/vault floors and seams (no fall-through), full CavernShaft stair descent (88 steps, y -1.8 -> -118.9), surface outcrop 1 hit point, vault landing, town street and both travel rifts (prompts seen, not triggered), bag and shop (Stone Pickaxe bought), arena and Deep Well portal, ore node survey (wood pick refused, clear message), pocket seams, vault landing toward arena, surface trail deck. FPS 59.7; boot 0 errors.
+
+**Fixed and re-checked in Play (pushed to Studio Edit, then Play restarted):**
+- `projects/hidden-gems-beta/src/server/Guidance.luau`: `Guidance.accept` now toasts `Quest accepted: <title>` via `Save.toast`, and `Quest already active: <title>` when a giver is pressed during the active starter step. Re-check: E at spawn -> `Quest already active: BREAK THE GLOWING ROCK`; E at board after rock -> `Q_State=step`, `Q_Accepted=true`, `BETA_Toast=Quest accepted: TAKE THE CORE`.
+- `projects/hidden-gems-beta/src/client/RushHud.luau`: `layout()` now places the rush line under the FIELD GUIDE button (or beside it on short screens) and the carry line under it, instead of fixed y 302. Re-check: `RushLine [12,358 566x42]`, `CarryLine [12,406 430x38]`, `GuideButton [12,320 150x32]`, `QuestPanel [12,214 566x96]`.
+- Tests: `test_map_floor_faults.py` 20 OK, `test_pickaxe_carry.py` 7 OK. `scripts/playtest/studio_mcp_capture.py` bridge fix included.
+
+**Handed to cloud map chat (not fixed here):** lighting blowout (surface/town/timber/vault/landing/rifts/portal luma 170-216, up to 63% >= 245) - already being worked via MoodLight; Mica card stays/returns and overlaps the Tier 1 core card; vault landing (4376, -115, 1135) walk toward arena stalls at (4376.2, -114.95, 1135.4) on continuous floor (Floor -118, Arena floor -117.4); prompt clutter at spawn; loose core despawns in 60 s; stale toast after shop buy; arena dark at night (luma 42); ore node refusal gives no tier hint.
+
+**Not done:** rounds 15-20 (buildings walk, HUD buttons except GEMS, 320 px HUD device check, final QC). 320 px overlap stays open for Boofy (logged on BOARD-BOOFY.md). Studio Play was stopped; nothing saved or published.
+
+
 # BUCK-HANDOFF - repo-side state for the next model
 
 ## Update 2026-12-17 01:25 Central (Thursday) - BUCK, movement audit pass 18 closed (TEST ONLY)

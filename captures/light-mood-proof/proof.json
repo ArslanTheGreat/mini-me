@@ -1,0 +1,110 @@
+{
+  "job": "light mood: tone down bright whites and lights in the map areas",
+  "written": "2026-12-17 02:51:23 Central Standard Time",
+  "studio": "BETA place 102583151469622, local Studio bridge 8788, Play mode, no save, no publish",
+  "spots": [
+    "town",
+    "mine_mouth",
+    "arena",
+    "seam",
+    "starter_rock"
+  ],
+  "before": {
+    "stats": {
+      "Lighting": "Brightness=2.20 ExposureCompensation=0.27 ClockTime=8.49",
+      "Ambient": "Ambient=85,78,76 OutdoorAmbient=188,165,144",
+      "ColorShift_Top": "ColorShift_Top=255,226,195 ColorShift_Bottom=105,97,105 Fog=156,143,131 FogEnd=1200",
+      "Atmosphere": "Density=0.25 Haze=1.77 Glare=0.00 Color=223,203,182",
+      "Parts": "Parts=31254 brightParts=3112 maxLuma=0.93 neon=358 shiny=0",
+      "Lights": "Lights=947 hotLights=300 longLights=114 maxBrightness=3.00 maxRange=94",
+      "Hot": "CaveLamp br=2.6 r=44; CaveLamp br=2.6 r=44; CaveLamp br=2.6 r=44; CaveLamp br=2.6 r=44; MouthGlow br=2.0 r=34; CaveGlow br=2.4 r=40; CaveLamp br=2.6 r=44; CaveLamp br=2.6 r=44; CaveLamp br=2.6 r=44; CaveLamp br=2.6 r=44; CaveLamp br=2.6 r=44; CaveLamp br=2.6 r=44",
+      "MoodLight": "MoodLight=nil parts=nil neon=nil lights=nil"
+    },
+    "frames": {
+      "town": {
+        "file": "captures/light-mood-proof/before/town.jpg",
+        "bytes": 521544,
+        "mean": 177.3,
+        "hot_pct": 7.99,
+        "white_pct": 4.73
+      },
+      "mine_mouth": {
+        "file": "captures/light-mood-proof/before/mine_mouth.jpg",
+        "bytes": 404410,
+        "mean": 202.1,
+        "hot_pct": 31.55,
+        "white_pct": 18.91
+      },
+      "arena": {
+        "file": "captures/light-mood-proof/before/arena.jpg",
+        "bytes": 555264,
+        "mean": 140.4,
+        "hot_pct": 0.57,
+        "white_pct": 0.18
+      },
+      "seam": {
+        "file": "captures/light-mood-proof/before/seam.jpg",
+        "bytes": 495291,
+        "mean": 61.4,
+        "hot_pct": 0.06,
+        "white_pct": 0.05
+      },
+      "starter_rock": {
+        "file": "captures/light-mood-proof/before/starter_rock.jpg",
+        "bytes": 524202,
+        "mean": 180.2,
+        "hot_pct": 18.3,
+        "white_pct": 7.72
+      }
+    }
+  },
+  "after": {
+    "stats": {
+      "Lighting": "Brightness=1.05 ExposureCompensation=0.02 ClockTime=8.06",
+      "Ambient": "Ambient=59,55,53 OutdoorAmbient=107,96,87",
+      "ColorShift_Top": "ColorShift_Top=205,170,138 ColorShift_Bottom=85,78,83 Fog=92,85,78 FogEnd=1200",
+      "Atmosphere": "Density=0.31 Haze=2.46 Glare=0.00 Color=153,139,125",
+      "Parts": "Parts=31802 brightParts=0 maxLuma=0.60 neon=0 shiny=0",
+      "Lights": "Lights=996 hotLights=0 longLights=0 maxBrightness=1.60 maxRange=40",
+      "Hot": "",
+      "MoodLight": "MoodLight=true parts=731 neon=195 lights=313"
+    },
+    "frames": {
+      "town": {
+        "file": "captures/light-mood-proof/after/town.jpg",
+        "bytes": 539297,
+        "mean": 137.9,
+        "hot_pct": 0.87,
+        "white_pct": 0.85
+      },
+      "mine_mouth": {
+        "file": "captures/light-mood-proof/after/mine_mouth.jpg",
+        "bytes": 454389,
+        "mean": 152.1,
+        "hot_pct": 0.06,
+        "white_pct": 0.05
+      },
+      "arena": {
+        "file": "captures/light-mood-proof/after/arena.jpg",
+        "bytes": 526337,
+        "mean": 94.8,
+        "hot_pct": 0.06,
+        "white_pct": 0.05
+      },
+      "seam": {
+        "file": "captures/light-mood-proof/after/seam.jpg",
+        "bytes": 477217,
+        "mean": 110.9,
+        "hot_pct": 0.06,
+        "white_pct": 0.05
+      },
+      "starter_rock": {
+        "file": "captures/light-mood-proof/after/starter_rock.jpg",
+        "bytes": 569430,
+        "mean": 133.8,
+        "hot_pct": 0.27,
+        "white_pct": 0.26
+      }
+    }
+  }
+}

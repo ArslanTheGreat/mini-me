@@ -89,12 +89,12 @@ local Cfg = {
 	portal = {
 		blades = 2,
 		nearStuds = 12,
-		rimFar = 1.2,
-		rimNear = 3.0, -- one step, x2.5
-		floorFar = 0.6,
-		floorNear = 1.8, -- one step, x3
+		rimFar = 0.6,
+		rimNear = 1.5, -- one step, x2.5
+		floorFar = 0.4,
+		floorNear = 1.2, -- one step, x3
 		rimRange = 22,
-		floorRange = 20, -- the spill reads about 8 studs out: 1.8 x (1 - 8/20) = 1.08
+		floorRange = 20, -- the spill reads about 8 studs out: 1.2 x (1 - 8/20) = 0.72
 		turnDeg = 18, -- degrees a band turns each second: 36.0 in 2 s
 		humFar = 0.03,
 		humNear = 0.22,
@@ -249,6 +249,7 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 		if old and old:IsA("BasePart") then
 			old.Name = name .. "_legacy"
 			old.Transparency = 1
+			old.CastShadow = false
 			old.CanCollide = false
 			old.CanQuery = false
 			old.CanTouch = false
@@ -268,12 +269,12 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	-- one colour apart.
 	local lead = Cfg.byPlace[Places[door.key]]
 	local colour = (lead and lead.colour) or Cfg.code.gem
-	local bright = colour:Lerp(Color3.fromRGB(255, 255, 255), 0.35)
+	local bright = colour:Lerp(Color3.fromRGB(255, 255, 255), 0.12)
 
 	-- the oval: one ellipsoid filling the opening. No collider, so the 8.00 clear height stays clear.
 	local rift = piece(model, "Rift", Vector3.new(openingW, openingH, 1.2), at(0, openingY, 0), colour, Enum.Material.Neon)
 	rift.Shape = Enum.PartType.Ball
-	rift.Transparency = 0.35
+	rift.Transparency = 0.50
 	rift.CanCollide = false
 	rift.CanQuery = false
 	rift.CanTouch = false
@@ -440,7 +441,7 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 		lamp = Instance.new("PointLight")
 		lamp.Parent = gem
 	end
-	lamp.Brightness = 1.4
+	lamp.Brightness = 1.0
 	lamp.Range = 20
 	lamp.Color = Cfg.code.gem
 	lamp.Shadows = false

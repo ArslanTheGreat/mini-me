@@ -1,3 +1,19 @@
+## Update 2026-12-17 02:53 Chicago (BUCK) - Light mood pass on BETA (Studio Play before/after)
+
+- **Done:** bright whites and harsh lights toned down across the map areas. `DayCycle` noon B 2.60 -> 1.12, Exp 0.22 -> 0.00, Out 206,192,172 -> 118,108,98, top 255,244,224 -> 214,184,152, fog 190,178,164 -> 104,96,88, density 0.20 -> 0.28, haze 1.0 -> 2.1; `RusticLook.AIR` 150,142,130; `GemGradePost` bloom 0.16/1.75, CC tint 236,224,206; muted palettes in 18 map modules (plaster 150,140,122, stoneGrey 108,102,94, glass 185,146,92, water 130,155,170); all lights <= 1.6 / Range 40; Neon -> Glass except gems/shards/flames/effects; `WorldPaint` skips `Tier_vault` and `Cut face`; new `MoodLight.luau` boot pass (BETA + map copy).
+- **Play proof:** `captures/light-mood-proof/before|after/` at town, mine mouth, arena, seam, starter rock; `captures/light-mood-proof/proof.md`. brightParts 3112 -> 0, maxLuma 0.93 -> 0.60, neon 358 -> 0, hotLights 300 -> 0, longLights 114 -> 0, maxBrightness 3.00 -> 1.60, maxRange 94 -> 40; frame means town 177 -> 138, mine mouth 202 -> 152, arena 140 -> 95, starter rock 180 -> 134, seam 61 -> 111 (warm stone, no white blowout). Gems, shards, gem cards and gem girls untouched.
+- **Tests:** `test_light_mood.py` 28 OK; `test_mine_light.py` 12, `test_map_floor_faults.py` 20, `test_travel_doors.py` 21, `test_movement_gait_r3.py` 6 OK; `test_hl_lm_parity.py` 2 pre-existing failures (HudLayout/GuidePanel).
+- **Still needs a look:** other chat's uncommitted `VaultFix` (shaft 1.4, vault mood brightness 1.1) keeps the arena violet; live-place saved lights capped at runtime only; no save, no publish, lock untouched, Boofy files untouched.
+
+
+## Update 2026-12-17 02:20 Chicago (BUCK) - Map walk-around pass 16 on TahaLaptop (14 of 20 rounds in Play)
+
+- **Play:** 14 of 20 rounds run in real Studio Play on BETA with frames in `captures/map-walkaround-pass16/round-01..14/`; report `docs/MAP-AUDIT-WALKAROUND.md`. Walked spawn, starter rock, quest board, timber/dark/vault floors and seams, full mine stair descent, outcrop 1 hit point, vault landing, town street and travel rifts, bag/shop (Stone Pickaxe bought), arena and Deep Well portal, ore node survey, pocket seams, landing toward arena, surface trail deck. No fall-through; 59.7 fps; boot 0 errors.
+- **Fixed and re-checked in Play:** `Guidance.luau` quest-accept notice (`Quest accepted: <title>`, `Quest already active: <title>` for the starter step); `RushHud.luau` rush line no longer covers FIELD GUIDE (`RushLine [12,358 566x42]`, `GuideButton [12,320 150x32]`). Focused tests 20 + 7 OK.
+- **Handed off:** lighting blowout (MoodLight lane, other chat's WIP untouched); Mica card stays/returns; vault landing walk toward arena stalls on continuous floor; prompt clutter at spawn; loose core despawns in 60 s; stale toast; arena dark at night; ore node gives no tier hint.
+- **Not done:** rounds 15-20 (buildings walk, HUD buttons except GEMS, 320 px HUD device check, final QC). 320 px overlap stays open for Boofy. No save, no publish, lock untouched.
+
+
 # WHERE WE ARE - 2026-12-17
 
 ## Update 2026-12-17 01:25 Chicago (BUCK) - Movement audit pass 18 closed (TEST ONLY)

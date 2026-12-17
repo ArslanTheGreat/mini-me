@@ -65,10 +65,10 @@ SPEC_ENV = r"""
 want(DayCycle.apply(12, true) == true, "first apply writes")
 Lighting.EnvironmentDiffuseScale = 0.9
 want(DayCycle.apply(12, false) == true, "EnvironmentDiffuseScale drift forces an apply")
-want(math.abs(Lighting.EnvironmentDiffuseScale - 0.35) < 0.001, "EnvironmentDiffuseScale restored to 0.35")
+want(math.abs(Lighting.EnvironmentDiffuseScale - 0.28) < 0.001, "EnvironmentDiffuseScale restored to 0.28")
 Lighting.EnvironmentSpecularScale = 0.9
 want(DayCycle.apply(12, false) == true, "EnvironmentSpecularScale drift forces an apply")
-want(math.abs(Lighting.EnvironmentSpecularScale - 0.30) < 0.001, "EnvironmentSpecularScale restored to 0.30")
+want(math.abs(Lighting.EnvironmentSpecularScale - 0.22) < 0.001, "EnvironmentSpecularScale restored to 0.22")
 Lighting.GlobalShadows = false
 want(DayCycle.apply(12, false) == true, "GlobalShadows drift forces an apply")
 want(Lighting.GlobalShadows == true, "GlobalShadows restored to true")
@@ -91,8 +91,8 @@ class MapPass11Round1(unittest.TestCase):
     def test_drift_checks_fog_end_environment_and_ground_fields(self) -> None:
         for phrase in (
             "math.abs(Lighting.FogEnd - 1200) > 0.5",
-            "math.abs(Lighting.EnvironmentDiffuseScale - 0.35) > 0.01",
-            "math.abs(Lighting.EnvironmentSpecularScale - 0.30) > 0.01",
+            "math.abs(Lighting.EnvironmentDiffuseScale - 0.28) > 0.01",
+            "math.abs(Lighting.EnvironmentSpecularScale - 0.22) > 0.01",
             "Lighting.GlobalShadows ~= true",
             "math.abs(Lighting.ShadowSoftness - 0.3) > 0.01",
             "math.abs(Lighting.GeographicLatitude - 24) > 0.1",

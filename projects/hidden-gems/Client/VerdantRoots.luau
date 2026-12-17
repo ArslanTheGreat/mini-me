@@ -170,7 +170,7 @@ function Roots.play(payload: any): boolean
 		end
 		for _, light in ipairs(state.lights) do
 			if light.Parent then
-				TweenService:Create(light, TweenInfo.new(0.12), { Brightness = 2.2 }):Play()
+				TweenService:Create(light, TweenInfo.new(0.12), { Brightness = 1.5 }):Play()
 				task.delay(0.14, function()
 					if light.Parent and active == state then
 						TweenService:Create(light, TweenInfo.new(0.18), { Brightness = 1.0 }):Play()

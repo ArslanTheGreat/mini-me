@@ -366,8 +366,8 @@ class GaitR3Test(unittest.TestCase):
         # The tested commit 8231eeb9 already had flash=false; the GemGrade post is global and
         # other shots read fine, so the leftover white stills are the laptop proof capture.
         cavern = strip_comments(CAVERN.read_text(encoding="utf-8"))
-        self.assertIn("bloom.Intensity = 0.32", cavern)
-        self.assertIn("bloom.Threshold = 1.35", cavern)
+        self.assertIn("bloom.Intensity = 0.16", cavern)
+        self.assertIn("bloom.Threshold = 1.75", cavern)
         self.assertTrue(REPORT.is_file(), "docs report for gait pass 2 is missing")
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("Shot 11", "overexposed", "PickaxeJuice", "flash = false", "laptop"):

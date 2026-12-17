@@ -145,7 +145,7 @@ local function buildVein(tierId: string, spot: Vector3): Model
 		local y = rng:NextNumber(0.6, 4.6)
 		local len = rng:NextNumber(1.6, 3.4)
 		part(m, "Gold crack", Vector3.new(0.22, len, 0.16),
-			base * CFrame.new(x, y, -3.1) * CFrame.Angles(0, 0, ang), Color3.fromRGB(255, 196, 96), Enum.Material.Neon)
+			base * CFrame.new(x, y, -3.1) * CFrame.Angles(0, 0, ang), Color3.fromRGB(190, 142, 66), Enum.Material.Neon)
 	end
 	-- the RUSH sign stands in the rock itself, leaning out at the walker
 	local sign = part(m, "Rush sign rock", Vector3.new(5.4, 2.0, 0.3),
@@ -165,10 +165,10 @@ local function buildVein(tierId: string, spot: Vector3): Model
 		label.Text = "RUSH"
 		label.Parent = gui
 	end
-	local glow = part(m, "Rush glow", Vector3.new(3.2, 3.2, 3.2), base * CFrame.new(0, 2.6, -2.2), Color3.fromRGB(255, 200, 110),
-		Enum.Material.Neon, { Shape = Enum.PartType.Ball, Transparency = 0.6 })
+	local glow = part(m, "Rush glow", Vector3.new(3.2, 3.2, 3.2), base * CFrame.new(0, 2.6, -2.2), Color3.fromRGB(190, 142, 76),
+		Enum.Material.Neon, { Shape = Enum.PartType.Ball, Transparency = 0.7 })
 	local light = Instance.new("PointLight")
-	light.Color = Color3.fromRGB(255, 200, 110)
+	light.Color = Color3.fromRGB(190, 142, 76)
 	light.Range = 14
 	light.Brightness = 0.9
 	light.Parent = glow
@@ -184,14 +184,14 @@ local function buildBeacon(model: Model, tierId: string): Model
 	-- raised well above every roofline and nudged a few studs toward Wellmouth, so the spawn sees it
 	local base = Vector3.new(at.X, at.Y, at.Z - 6)
 	local pillar = part(holder, "Rush beam", Vector3.new(7, 340, 7), CFrame.new(base + Vector3.new(0, 170, 0)),
-		Color3.fromRGB(255, 196, 96), Enum.Material.Neon, { Transparency = 0.15 })
+		Color3.fromRGB(190, 145, 70), Enum.Material.Neon, { Transparency = 0.55 })
 	local light = Instance.new("PointLight")
-	light.Color = Color3.fromRGB(255, 196, 96)
-	light.Range = 60
-	light.Brightness = 1.6
+	light.Color = Color3.fromRGB(190, 145, 70)
+	light.Range = 36
+	light.Brightness = 1.2
 	light.Parent = pillar
 	part(holder, "Rush cap", Vector3.new(11, 11, 11), CFrame.new(base + Vector3.new(0, 340, 0)),
-		Color3.fromRGB(255, 236, 190), Enum.Material.Neon)
+		Color3.fromRGB(180, 146, 88), Enum.Material.Glass)
 	local board = part(holder, "Rush sign", Vector3.new(18, 6, 0.4), CFrame.new(base + Vector3.new(0, 312, 0)),
 		Color3.fromRGB(26, 22, 18), Enum.Material.SmoothPlastic)
 	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
@@ -555,7 +555,7 @@ function SeamRush.start(cavern)
 				local beam = active.beacon:FindFirstChild("Rush beam")
 				if beam then
 					TweenService:Create(beam, TweenInfo.new(0.55, Enum.EasingStyle.Sine), {
-						Transparency = if beam.Transparency > 0.2 then 0.1 else 0.32,
+						Transparency = if beam.Transparency > 0.5 then 0.45 else 0.62,
 					}):Play()
 				end
 			end

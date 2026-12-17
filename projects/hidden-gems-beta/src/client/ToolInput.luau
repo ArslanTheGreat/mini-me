@@ -159,9 +159,9 @@ local function showLantern(onNow: boolean)
 		return
 	end
 	if lanternLight and lanternLight.Parent == handle then
-		if not lanternLight.Enabled or lanternLight.Brightness ~= 1.4 then
+		if not lanternLight.Enabled or lanternLight.Brightness ~= 1.0 then
 			lanternLight.Enabled = true
-			lanternLight.Brightness = 1.4
+			lanternLight.Brightness = 1.0
 		end
 		return
 	end
@@ -170,9 +170,9 @@ local function showLantern(onNow: boolean)
 	end
 	local light = Instance.new("PointLight")
 	light.Name = "HG_LanternLight"
-	light.Color = Color3.fromRGB(255, 214, 150)
-	light.Brightness = 1.4
-	light.Range = 22
+	light.Color = Color3.fromRGB(175, 148, 105)
+	light.Brightness = 1.0
+	light.Range = 20
 	light.Shadows = false
 	light.Enabled = true
 	light.Parent = handle

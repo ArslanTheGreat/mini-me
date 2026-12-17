@@ -23,9 +23,9 @@ class MineLightTest(unittest.TestCase):
     def test_every_tier_row_carries_its_own_lamp_value(self) -> None:
         rows = re.findall(r'id = "(\w+)".*?glowBrightness = ([\d.]+)', self.cavern, re.S)
         values = dict(rows[:3])
-        self.assertEqual(values.get("timber"), "2.2")
-        self.assertEqual(values.get("dark"), "2.6")
-        self.assertEqual(values.get("vault"), "2.6")
+        self.assertEqual(values.get("timber"), "1.1")
+        self.assertEqual(values.get("dark"), "1.5")
+        self.assertEqual(values.get("vault"), "1.5")
         self.assertNotIn("glowBrightness = 0.45", self.cavern)
 
     def test_the_dark_tier_has_one_lamp_rule_for_the_whole_cluster(self) -> None:
@@ -52,7 +52,7 @@ class MineLightTest(unittest.TestCase):
     def test_the_seam_has_a_pale_cut_face_and_glow_in_its_cracks(self) -> None:
         self.assertIn('"Cut face"', self.cavern)
         self.assertIn('"Crack glow"', self.cavern)
-        self.assertIn("tier.seamColor:Lerp(Color3.fromRGB(255, 255, 255), 0.45)", self.cavern)
+        self.assertIn("tier.seamColor:Lerp(Color3.fromRGB(72, 74, 80), 0.70)", self.cavern)
         self.assertIn('model:SetAttribute("FaceTint", pale)', self.cavern)
         self.assertIn('model:SetAttribute("BreakTint"', self.cavern)
 

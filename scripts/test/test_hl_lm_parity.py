@@ -36,8 +36,8 @@ class MapParityTests(unittest.TestCase):
                 copy = MAP / layer / source.name
                 self.assertTrue(copy.is_file(), f"missing {layer}/{source.name} in the map tree")
         self.assertEqual(len(list((BETA / "shared").glob("*.luau"))), 39)
-        self.assertEqual(len(list((BETA / "server").glob("*.luau"))), 62)
-        self.assertEqual(len(list((BETA / "client").glob("*.luau"))), 43)
+        self.assertEqual(len(list((BETA / "server").glob("*.luau"))), 63)
+        self.assertEqual(len(list((BETA / "client").glob("*.luau"))), 45)
         starter = sorted((BETA / "starter").glob("*.luau"))
         self.assertEqual([p.name for p in starter], ["FieldBag.luau"])
         for source in starter:

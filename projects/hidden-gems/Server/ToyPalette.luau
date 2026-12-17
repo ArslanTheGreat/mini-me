@@ -7,23 +7,23 @@
 local ToyPalette = {}
 
 local P = {
-	mint = Color3.fromRGB(150, 226, 190),
-	mintDeep = Color3.fromRGB(120, 200, 168),
-	coral = Color3.fromRGB(242, 126, 110),
-	coralDeep = Color3.fromRGB(214, 98, 86),
-	butter = Color3.fromRGB(252, 214, 118),
-	butterDeep = Color3.fromRGB(232, 186, 88),
-	sky = Color3.fromRGB(148, 208, 246),
-	cream = Color3.fromRGB(250, 244, 230),
-	creamDeep = Color3.fromRGB(226, 216, 196),
-	honey = Color3.fromRGB(228, 178, 106),
-	honeyDeep = Color3.fromRGB(198, 148, 84),
-	slate = Color3.fromRGB(206, 212, 214),
-	slateDeep = Color3.fromRGB(178, 186, 192),
-	leaf = Color3.fromRGB(138, 206, 120),
-	leafDeep = Color3.fromRGB(112, 184, 96),
-	sea = Color3.fromRGB(78, 224, 230),
-	seaDeep = Color3.fromRGB(52, 190, 205),
+	mint = Color3.fromRGB(110, 165, 140),
+	mintDeep = Color3.fromRGB(95, 145, 122),
+	coral = Color3.fromRGB(185, 100, 90),
+	coralDeep = Color3.fromRGB(160, 78, 68),
+	butter = Color3.fromRGB(178, 148, 84),
+	butterDeep = Color3.fromRGB(170, 136, 68),
+	sky = Color3.fromRGB(110, 155, 185),
+	cream = Color3.fromRGB(160, 152, 136),
+	creamDeep = Color3.fromRGB(150, 142, 128),
+	honey = Color3.fromRGB(170, 135, 80),
+	honeyDeep = Color3.fromRGB(148, 112, 64),
+	slate = Color3.fromRGB(140, 144, 146),
+	slateDeep = Color3.fromRGB(126, 132, 136),
+	leaf = Color3.fromRGB(105, 155, 92),
+	leafDeep = Color3.fromRGB(85, 138, 74),
+	sea = Color3.fromRGB(70, 160, 165),
+	seaDeep = Color3.fromRGB(48, 140, 152),
 }
 ToyPalette.COLORS = P
 
@@ -105,7 +105,12 @@ local function apply()
 
 	local before = {}
 	local total = 0
+	local scanned = 0
 	for _, d in ipairs(workspace:GetDescendants()) do
+		scanned += 1
+		if scanned % 5000 == 0 then
+			task.wait()
+		end
 		if d:IsA("BasePart") and not skipped(d) then
 			total += 1
 			local key = string.format("%d,%d,%d", d.Color.R * 255, d.Color.G * 255, d.Color.B * 255)
@@ -114,7 +119,12 @@ local function apply()
 	end
 
 	local counts, changed = {}, 0
+	local applied = 0
 	for _, d in ipairs(workspace:GetDescendants()) do
+		applied += 1
+		if applied % 5000 == 0 then
+			task.wait()
+		end
 		if d:IsA("BasePart") and not skipped(d) then
 			local role = classify(d)
 			counts[role] = (counts[role] or 0) + 1
@@ -147,7 +157,12 @@ local function apply()
 	end
 
 	local after, matsAfter = {}, {}
+	local checked = 0
 	for _, d in ipairs(workspace:GetDescendants()) do
+		checked += 1
+		if checked % 5000 == 0 then
+			task.wait()
+		end
 		if d:IsA("BasePart") and not skipped(d) then
 			local key = string.format("%d,%d,%d", d.Color.R * 255, d.Color.G * 255, d.Color.B * 255)
 			after[key] = (after[key] or 0) + 1
@@ -201,7 +216,12 @@ function ToyPalette.rimInteractables()
 	end
 	local rims = { "PlazaWellHead", "Shopfront", "Shop_Sign", "WellHead" }
 	local made = 0
+	local scanned = 0
 	for _, d in ipairs(workspace:GetDescendants()) do
+		scanned += 1
+		if scanned % 5000 == 0 then
+			task.wait()
+		end
 		if d:IsA("BasePart") then
 			local wanted = false
 			for _, name in ipairs(rims) do

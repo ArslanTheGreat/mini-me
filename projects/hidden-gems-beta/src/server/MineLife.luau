@@ -29,14 +29,14 @@ local SWING_REACH = 11
 local MAX_HEALTH = 100
 
 local P = {
-	mint = Color3.fromRGB(150, 226, 190),
-	coral = Color3.fromRGB(242, 126, 110),
-	butter = Color3.fromRGB(252, 214, 118),
-	sky = Color3.fromRGB(148, 208, 246),
-	cream = Color3.fromRGB(250, 244, 230),
-	honey = Color3.fromRGB(228, 178, 106),
-	slate = Color3.fromRGB(176, 186, 196),
-	stone = Color3.fromRGB(206, 212, 214),
+	mint = Color3.fromRGB(110, 165, 140),
+	coral = Color3.fromRGB(185, 100, 90),
+	butter = Color3.fromRGB(178, 148, 84),
+	sky = Color3.fromRGB(110, 155, 185),
+	cream = Color3.fromRGB(160, 152, 138),
+	honey = Color3.fromRGB(170, 135, 80),
+	slate = Color3.fromRGB(132, 140, 148),
+	stone = Color3.fromRGB(146, 150, 152),
 	eye = Color3.fromRGB(38, 34, 40),
 }
 

@@ -15,14 +15,14 @@ local P = {
 	skinLight = Color3.fromRGB(178, 142, 112),
 	timberDark = Color3.fromRGB(96, 70, 48),
 	timberMid = Color3.fromRGB(126, 94, 64),
-	plaster = Color3.fromRGB(214, 201, 176),
+	plaster = Color3.fromRGB(150, 140, 122),
 	stoneGrey = Color3.fromRGB(132, 130, 124),
-	stoneWarm = Color3.fromRGB(158, 140, 116),
+	stoneWarm = Color3.fromRGB(130, 116, 96),
 	rust = Color3.fromRGB(124, 84, 58),
-	brass = Color3.fromRGB(186, 146, 84),
+	brass = Color3.fromRGB(150, 118, 68),
 	copper = Color3.fromRGB(160, 104, 66),
 	moss = Color3.fromRGB(96, 124, 78),
-	flame = Color3.fromRGB(255, 196, 120),
+	flame = Color3.fromRGB(195, 146, 82),
 	shadow = Color3.fromRGB(38, 34, 40),
 }
 
@@ -83,7 +83,7 @@ local function buildProp(model, kind, accent, dark)
 		part, weld = weldPart(hand, "Lantern", Vector3.new(0.55, 0.75, 0.55), offset * CFrame.new(0, -0.4, -0.7), P.flame, Enum.Material.Glass)
 		local light = Instance.new("PointLight")
 		light.Color = P.flame
-		light.Brightness = 1.4
+		light.Brightness = 1.0
 		light.Range = 12
 		light.Shadows = false
 		light.Parent = part

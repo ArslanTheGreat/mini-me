@@ -14,17 +14,17 @@ local Paint = {}
 local P = {
 	timberDark = Color3.fromRGB(96, 70, 48),
 	timberMid = Color3.fromRGB(126, 94, 64),
-	plaster = Color3.fromRGB(214, 201, 176),
-	stoneGrey = Color3.fromRGB(132, 130, 124),
-	stoneWarm = Color3.fromRGB(158, 140, 116),
+	plaster = Color3.fromRGB(150, 140, 122),
+	stoneGrey = Color3.fromRGB(108, 102, 94),
+	stoneWarm = Color3.fromRGB(130, 116, 96),
 	rust = Color3.fromRGB(124, 84, 58),
-	brass = Color3.fromRGB(186, 146, 84),
+	brass = Color3.fromRGB(150, 118, 68),
 	copper = Color3.fromRGB(160, 104, 66),
 	moss = Color3.fromRGB(96, 124, 78),
 	mossDeep = Color3.fromRGB(78, 104, 64),
 	mossPale = Color3.fromRGB(110, 132, 86),
-	flame = Color3.fromRGB(255, 196, 120),
-	glass = Color3.fromRGB(255, 224, 170),
+	flame = Color3.fromRGB(195, 146, 82),
+	glass = Color3.fromRGB(185, 146, 92),
 	shadow = Color3.fromRGB(38, 34, 40),
 	shadowSoft = Color3.fromRGB(58, 52, 58),
 	water = Color3.fromRGB(86, 110, 104),
@@ -284,6 +284,10 @@ local function paintGroup(group, mode, tag)
 		if d:IsA("BasePart") then
 			if d.Material == M.Neon then
 				neon += 1
+			elseif d.Name == "Cut face" or d:FindFirstAncestor("Tier_vault") then
+				-- the seam break face keeps the tier's pale colour from VillageCavern; the vault tier
+				-- keeps VaultSurfaces' (or VillageCavern's) dark palette instead of the built one
+				matched += 1
 			else
 				local colour, material = classify(d, mode)
 				-- guard: no pale sheet, and the dark three stay dark
@@ -365,7 +369,7 @@ end
 function Paint.sweep()
 	local painted = 0
 	for _, d in ipairs(workspace:GetDescendants()) do
-		if d:IsA("BasePart") and d.Material ~= M.Neon and isPlain(d) and not inCharacter(d) then
+		if d:IsA("BasePart") and d.Material ~= M.Neon and d.Name ~= "Cut face" and not d:FindFirstAncestor("Tier_vault") and isPlain(d) and not inCharacter(d) then
 			local colour, material = classify(d, modeOfAncestors(d))
 			if modeOfAncestors(d) == "dark" and luma(colour) > 0.34 then
 				colour = P.shadow

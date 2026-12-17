@@ -11,7 +11,7 @@ local C = {
 	timberDark = Color3.fromRGB(96, 70, 48),
 	beam = Color3.fromRGB(84, 62, 44),
 	stone = Color3.fromRGB(132, 126, 116),
-	stonePale = Color3.fromRGB(158, 146, 128),
+	stonePale = Color3.fromRGB(128, 118, 104),
 	moss = Color3.fromRGB(96, 124, 78),
 	mossDeep = Color3.fromRGB(72, 94, 60),
 	sack = Color3.fromRGB(146, 128, 96),
@@ -60,7 +60,7 @@ function Vault.start()
 	folder.Name = "HG_VaultDress"
 	folder.Parent = workspace
 
-	local cx, cz, floorY = 4348, 1143, -117
+	local cx, cz, floorY = 4348, 1143, -118
 	local seams = {}
 	local function gather(inst)
 		for _, d in ipairs(inst:GetDescendants()) do
@@ -81,6 +81,8 @@ function Vault.start()
 	for side = -1, 1, 2 do
 		for i = 0, 7 do
 			local z = cz - 30 + i * 8
+			-- Round 8: the west pack stones outside the pocket have no floor; keep them behind the wall.
+			if side < 0 and (z < 1128 or z > 1152) then continue end
 			local s = seeded(z, side)
 			part("Pack stone", CFrame.new(cx + side * 26, floorY + 1.0, z) * CFrame.Angles(0, math.rad((s % 20) - 10), 0),
 				Vector3.new(2.6, 2.0, 3.4), (i % 2 == 0) and C.stone or C.stonePale, M.Slate, true)
@@ -90,9 +92,10 @@ function Vault.start()
 	end
 	-- timber props
 	for _, z in ipairs({ cz - 22, cz - 6, cz + 10, cz + 24 }) do
-		part("Vault prop", CFrame.new(cx - 18, floorY + 4, z), Vector3.new(0.9, 8, 0.9), C.beam, M.Wood, true)
+		-- Round 8: west props only stand inside the pocket where the tier floor exists.
+		if z >= 1128 and z <= 1152 then part("Vault prop", CFrame.new(cx - 18, floorY + 4, z), Vector3.new(0.9, 8, 0.9), C.beam, M.Wood, true) end
 		part("Vault prop", CFrame.new(cx + 18, floorY + 4, z), Vector3.new(0.9, 8, 0.9), C.beam, M.Wood, true)
-		part("Prop cap", CFrame.new(cx - 18, floorY + 8.2, z), Vector3.new(1.6, 0.5, 1.6), C.timberDark, M.Wood, false)
+		if z >= 1128 and z <= 1152 then part("Prop cap", CFrame.new(cx - 18, floorY + 8.2, z), Vector3.new(1.6, 0.5, 1.6), C.timberDark, M.Wood, false) end
 		part("Prop cap", CFrame.new(cx + 18, floorY + 8.2, z), Vector3.new(1.6, 0.5, 1.6), C.timberDark, M.Wood, false)
 	end
 	-- a worn floor and a boot track
@@ -107,7 +110,8 @@ function Vault.start()
 	end
 	-- ore sacks and a short rail with a cart
 	for i = 1, 4 do
-		part("Ore sack", CFrame.new(cx - 20 + i * 1.6, floorY + 0.7, cz + 26) * CFrame.Angles(0, math.rad(i * 23), math.rad(-4)),
+		-- Round 7: sacks sit on the tier floor inside the pocket (x 4347.6..4352.4, z 1169).
+		part("Ore sack", CFrame.new(cx - 2 + i * 1.6, floorY + 0.55, cz + 26) * CFrame.Angles(0, math.rad(i * 23), math.rad(-4)),
 			Vector3.new(1.2, 1.1, 1.0), C.sack, M.Fabric, true)
 	end
 	for i = 0, 5 do
@@ -119,18 +123,19 @@ function Vault.start()
 	part("Lantern hook", CFrame.new(cx - 22, floorY + 5.4, cz - 2), Vector3.new(0.12, 0.5, 0.12), C.iron, M.Metal, false)
 	local lantern = part("Vault lantern", CFrame.new(cx - 22, floorY + 4.6, cz - 2), Vector3.new(0.5, 0.7, 0.5), C.iron, M.Metal, false)
 	local ll = Instance.new("PointLight")
-	ll.Color = Color3.fromRGB(246, 200, 140)
-	ll.Brightness = 1.3
+	ll.Color = Color3.fromRGB(200, 160, 110)
+	ll.Brightness = 1.0
 	ll.Range = 16
 	ll.Parent = lantern
 
 	-- one dim warm fill, from inside the room, so the walls read without sky light
 	local fillPart = part("Vault fill", CFrame.new(cx, floorY + 7, cz), Vector3.new(0.4, 0.4, 0.4), C.iron, M.Metal, false)
 	fillPart.Transparency = 1
+	fillPart.CastShadow = false
 	local fill = Instance.new("PointLight")
-	fill.Color = Color3.fromRGB(200, 200, 205)
-	fill.Brightness = 1.1
-	fill.Range = 46
+	fill.Color = Color3.fromRGB(150, 150, 156)
+	fill.Brightness = 0.5
+	fill.Range = 36
 	fill.Parent = fillPart
 
 	-- the shaft of light from the mouth
@@ -140,17 +145,18 @@ function Vault.start()
 	shaft.CanCollide = false
 	shaft.CanQuery = false
 	shaft.Material = M.SmoothPlastic
-	shaft.Color = Color3.fromRGB(240, 220, 180)
+	shaft.Color = Color3.fromRGB(160, 146, 118)
 	shaft.Transparency = 0.9
+	shaft.CastShadow = false
 	shaft.Size = Vector3.new(7, 26, 7)
 	shaft.CFrame = CFrame.new(cx + 4, floorY + 13, cz - 4)
 	shaft.Parent = folder
 	local sl = Instance.new("SpotLight")
 	sl.Face = Enum.NormalId.Bottom
 	sl.Angle = 40
-	sl.Range = 40
-	sl.Brightness = 0.9
-	sl.Color = Color3.fromRGB(250, 226, 180)
+	sl.Range = 36
+	sl.Brightness = 0.4
+	sl.Color = Color3.fromRGB(170, 155, 125)
 	sl.Parent = shaft
 
 	-- a darker slate on the tier's own bright parts, so they do not blow out white
@@ -204,13 +210,13 @@ function Vault.start()
 			d.Color = C.core
 			local l = Instance.new("PointLight")
 			l.Color = C.core
-			l.Brightness = 4.0
+			l.Brightness = 1.5
 			l.Range = 20
 			l.Parent = d
 			lit += 1
 		end
 	end
-	print(string.format("[Vault] dressed: %d parts, %d seam cores lit at 4.0, shaft of light 2.4", added, lit))
+	print(string.format("[Vault] dressed: %d parts, %d seam cores lit at 1.5, shaft of light 0.7", added, lit))
 
 	-- ---------------------------------------------------------------- the surface outcrops
 	local nodes = {}

@@ -173,7 +173,7 @@ local function buildPlot(index: number, centre: Vector3)
 
 	-- a soft stone pad, so the plot reads as a plot from the street
 	part(model, "Pad", Vector3.new(Claim.PLOT_SIZE, 0.4, Claim.PLOT_SIZE), base + Vector3.new(0, 0.2, 0),
-		Color3.fromRGB(212, 202, 186), Enum.Material.Slate)
+		Color3.fromRGB(150, 142, 130), Enum.Material.Slate)
 
 	-- low fence: corner posts stand, rails lie low and do not collide
 	for _, cornerSpec in ipairs({
@@ -225,7 +225,7 @@ local function buildPlot(index: number, centre: Vector3)
 	local arm = part(model, "Hoist arm", Vector3.new(7.4, 0.5, 0.6), armBase,
 		Color3.fromRGB(168, 128, 84), Enum.Material.WoodPlanks)
 	local hook = part(model, "Hoist hook", Vector3.new(0.7, 0.7, 0.7), hoistAt + Vector3.new(6.2, 7.5, 0),
-		Color3.fromRGB(212, 186, 120), Enum.Material.Metal)
+		Color3.fromRGB(170, 148, 96), Enum.Material.Metal)
 	local rope = part(model, "Hoist rope", Vector3.new(0.12, 2.6, 0.12), armBase * CFrame.new(3.6, -0.6, 0),
 		Color3.fromRGB(60, 52, 44), Enum.Material.SmoothPlastic)
 

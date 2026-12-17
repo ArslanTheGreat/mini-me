@@ -415,23 +415,25 @@ local function buildPortal(): Model
 	-- A kerb, not a lip. It was 0.80 studs high and a walk north stopped dead at its edge: four stalls in
 	-- nine seconds at z 795.8 (measured pass 132). The top now sits 0.30 over the street, sunk 0.20 into it,
 	-- so there is no gap beside it and no riser to catch the foot.
-	part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)
+	part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(140, 134, 124), Enum.Material.Cobblestone)
 
 	-- the glowing surface
 	local face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35 })
+	face.CastShadow = false
 	local faceLight = Instance.new("PointLight")
 	faceLight.Name = "PortalGlow"
 	faceLight.Color = Color3.fromRGB(150, 110, 255)
 	faceLight.Range = 30
-	faceLight.Brightness = 2.4
+	faceLight.Brightness = 1.2
 	faceLight.Parent = face
 
 	-- a beam that can be seen from the street
 	local beam = part(model, "Portal beam", Vector3.new(80, 9, 9), CFrame.new(centre + Vector3.new(0, 40, 0)) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(160, 120, 255), Enum.Material.Neon, { Transparency = 0.86, CanCollide = false })
+	beam.CastShadow = false
 	local beamLight = Instance.new("PointLight")
 	beamLight.Color = Color3.fromRGB(160, 120, 255)
 	beamLight.Range = 40
-	beamLight.Brightness = 1.6
+	beamLight.Brightness = 1.2
 	beamLight.Parent = beam
 
 	-- sign
@@ -456,14 +458,14 @@ local function buildPortal(): Model
 	local signLight = Instance.new("SurfaceLight")
 	signLight.Face = Enum.NormalId.Front
 	signLight.Range = 18
-	signLight.Brightness = 1.2
-	signLight.Color = Color3.fromRGB(255, 214, 150)
+	signLight.Brightness = 0.9
+	signLight.Color = Color3.fromRGB(190, 165, 120)
 	signLight.Parent = board
 
 	-- rune stones on the step
 	for i = 1, 4 do
 		local a = (i / 4) * math.pi * 2 + 0.4
-		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)
+		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(90, 150, 180), Enum.Material.Neon)
 	end
 
 	local rim = Instance.new("Highlight")
@@ -613,11 +615,11 @@ function DeepWell.pulse()
 			end
 		end)
 	end
-	bumpLight(face, 2.5)
-	bumpLight(beam, 1.4)
+	bumpLight(face, 0.4)
+	bumpLight(beam, 0.3)
 	for _, ring in ipairs(rings) do
 		local was = ring.Color
-		ring.Color = Color3.fromRGB(255, 236, 200)
+		ring.Color = Color3.fromRGB(190, 170, 140)
 		task.delay(0.7, function()
 			if ring.Parent then
 				ring.Color = was

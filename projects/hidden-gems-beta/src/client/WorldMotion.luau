@@ -92,9 +92,9 @@ local function isPlantModel(m: Instance): boolean
 end
 
 local function addWashSurface(d: BasePart)
-	local quad = part(wash, "Wash", Vector3.new(d.Size.X * 0.92, 0.12, d.Size.Z * 0.92), d.CFrame + Vector3.new(0, d.Size.Y / 2 + 0.12, 0), Color3.fromRGB(198, 232, 246), Enum.Material.Glass, { Transparency = 0.7 })
+	local quad = part(wash, "Wash", Vector3.new(d.Size.X * 0.92, 0.12, d.Size.Z * 0.92), d.CFrame + Vector3.new(0, d.Size.Y / 2 + 0.12, 0), Color3.fromRGB(130, 155, 170), Enum.Material.Glass, { Transparency = 0.8 })
 	table.insert(washQuads, { p = quad, base = quad.CFrame, phase = RNG:NextNumber(), source = d })
-	local line = part(wash, "WashLine", Vector3.new(d.Size.X * 0.94, 0.35, 1.2), d.CFrame * CFrame.new(0, d.Size.Y / 2 + 0.3, d.Size.Z / 2 - 0.6), Color3.fromRGB(236, 250, 255), Enum.Material.Neon, { Transparency = 0.45 })
+	local line = part(wash, "WashLine", Vector3.new(d.Size.X * 0.94, 0.35, 1.2), d.CFrame * CFrame.new(0, d.Size.Y / 2 + 0.3, d.Size.Z / 2 - 0.6), Color3.fromRGB(130, 155, 170), Enum.Material.Neon, { Transparency = 0.65 })
 	table.insert(washLines, { p = line, base = line.CFrame, phase = RNG:NextNumber(), source = d })
 end
 
@@ -105,7 +105,7 @@ local function consider(d: Instance)
 			if n == "Lantern" or n:find("Window light") or n:find("WindowLight") then
 				forged[d] = true
 				local light = d:FindFirstChildOfClass("PointLight")
-				table.insert(lanterns, { p = d, light = light, base = if light then light.Brightness else 0, phase = RNG:NextNumber() * 6.28 })
+				table.insert(lanterns, { p = d, light = light, base = if light then math.min(light.Brightness, 1.5) else 0, phase = RNG:NextNumber() * 6.28 })
 			elseif n:find("Crystal") then
 				forged[d] = true
 				table.insert(crystals, { p = d, phase = RNG:NextNumber() * 6.28, light = d:FindFirstChildOfClass("PointLight") })
@@ -123,8 +123,8 @@ local function consider(d: Instance)
 				forge = d
 				local light = Instance.new("PointLight")
 				light.Name = "ForgeGlow"
-				light.Range = 42
-				light.Brightness = 3
+				light.Range = 36
+				light.Brightness = 1.2
 				light.Color = Color3.fromRGB(255, 146, 62)
 				light.Shadows = false
 				light.Parent = d
@@ -224,7 +224,7 @@ local function buildFalls()
 			"Streak",
 			Vector3.new(rng(0.6, 1.8), rng(14, 26), 0.25),
 			CFrame.new(face.centre.X + rng(-face.width / 2, face.width / 2), face.centre.Y, face.z),
-			Color3.fromRGB(226, 244, 255),
+			Color3.fromRGB(130, 155, 170),
 			Enum.Material.Glass,
 			{ Transparency = rng(0.42, 0.68) }
 		)
@@ -237,7 +237,7 @@ local function buildFalls()
 	foam.Name = "Foam"
 	foam.Parent = water
 	for i = 1, 3 do
-		local band = part(foam, "FoamBand", Vector3.new(face.width * rng(0.45, 0.7), rng(0.9, 1.6), 0.3), CFrame.new(face.centre.X, face.top, face.z + 0.2), Color3.fromRGB(238, 248, 255), Enum.Material.Neon, { Transparency = 0.3 })
+		local band = part(foam, "FoamBand", Vector3.new(face.width * rng(0.45, 0.7), rng(0.9, 1.6), 0.3), CFrame.new(face.centre.X, face.top, face.z + 0.2), Color3.fromRGB(130, 155, 170), Enum.Material.Neon, { Transparency = 0.55 })
 		band:SetAttribute("Phase", (i - 1) / 3)
 	end
 
@@ -249,7 +249,7 @@ local function buildFalls()
 	splash.Name = "Splash"
 	splash.Parent = water
 	for i = 1, 2 do
-		local ring = part(splash, "SplashRing", Vector3.new(8, 8, 0.4), CFrame.new(face.centre.X, face.bottom - 1, face.z + i * 2) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(235, 248, 255), Enum.Material.Neon, { Transparency = 0.35 })
+		local ring = part(splash, "SplashRing", Vector3.new(8, 8, 0.4), CFrame.new(face.centre.X, face.bottom - 1, face.z + i * 2) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(130, 155, 170), Enum.Material.Neon, { Transparency = 0.55 })
 		ring.Shape = Enum.PartType.Cylinder
 		ring:SetAttribute("Phase", (i - 1) / 2)
 	end
@@ -265,7 +265,7 @@ local function buildFalls()
 		emitter.EmissionDirection = Enum.NormalId.Front
 		emitter.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, size), NumberSequenceKeypoint.new(1, size * 0.2) })
 		emitter.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.3), NumberSequenceKeypoint.new(1, 1) })
-		emitter.Color = ColorSequence.new(Color3.fromRGB(240, 250, 255))
+		emitter.Color = ColorSequence.new(Color3.fromRGB(190, 205, 215))
 		emitter.LightEmission = 0.15
 		emitter.Drag = 1.4
 		emitter.Acceleration = drift
@@ -496,7 +496,7 @@ RunService.Heartbeat:Connect(function(dt: number)
 		local parent = forgeLight.Parent
 		if parent then
 			local d = (camPos - (parent :: any).Position).Magnitude
-			forgeLight.Brightness = if d < 220 then 2.4 + math.sin(clock * 2.2) * 0.9 + math.sin(clock * 5.7) * 0.3 else 0
+			forgeLight.Brightness = if d < 220 then 1.2 + math.sin(clock * 2.2) * 0.25 + math.sin(clock * 5.7) * 0.1 else 0
 		end
 	end
 

@@ -657,7 +657,7 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 	end)
 	local light = Instance.new("PointLight")
 	light.Range = 14
-	light.Brightness = 1.6
+	light.Brightness = 1.2
 	light.Color = rank
 	light.Parent = core
 	local air = mineAir()
@@ -715,10 +715,10 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		takePrompt.Enabled = false
 		local blink = core:FindFirstChildOfClass("PointLight")
 		if blink then
-			TweenService:Create(blink, TweenInfo.new(0.25), { Brightness = 6, Range = 22 }):Play()
+			TweenService:Create(blink, TweenInfo.new(0.25), { Brightness = 1.5, Range = 18 }):Play()
 		end
 		core.Material = Enum.Material.Neon
-		core.Color = Color3.fromRGB(255, 236, 180)
+		core.Color = Color3.fromRGB(180, 150, 95)
 		print(string.format("[Mining] cut face glows for %d s", glowSeconds))
 		task.delay(glowSeconds, function()
 			if not core.Parent then return end
