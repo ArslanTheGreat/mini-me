@@ -11,6 +11,8 @@ Cavern.RESET_SECONDS = 900
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Economy = Config.economy
+local Players = game:GetService("Players")
+local landingHooked = false
 
 Cavern.DUST_PER_SEAM = Economy.shardsPerSeam
 Cavern.DUST_BY_TIER = Economy.shardsPerTier
@@ -379,7 +381,7 @@ local function openMouth(): number
 						p.CanCollide = true
 						p.CanQuery = d.CanQuery
 						p.CanTouch = d.CanTouch
-						p.CastShadow = d.CastShadow
+						p.CastShadow = d.CastShadow and d.Transparency <= 0.05 and d.Transparency <= 0.05
 						p.CollisionGroup = d.CollisionGroup
 						p.Parent = parent
 					end
@@ -973,6 +975,40 @@ function Cavern.start()
 		local Wallet = require(script.Parent:WaitForChild("Wallet"))
 		Wallet.start()
 	end)
+	-- Pass 4 loose end: bind Save.flush to server shutdown once, so refused saves retry before close.
+	pcall(function()
+		local Save = require(script.Parent:WaitForChild("Save"))
+		if type(Save) == "table" and type(Save.bindShutdown) == "function" then
+			Save.bindShutdown()
+		end
+	end)
+	-- Pass 5 round 5: Landing rules (tiers, fall damage, death count and the health flash) start for
+	-- every player here and everyone who joins after. Landing.start watches each character itself
+	-- and is idempotent per player, so one hook is enough.
+	if not landingHooked then
+		local okLanding, Landing = pcall(function()
+			return require(Shared:WaitForChild("Landing"))
+		end)
+		if okLanding and type(Landing) == "table" and type(Landing.start) == "function" then
+			landingHooked = true
+			local function watchLanding(player: Player)
+				task.spawn(function()
+					local ok, err = pcall(function()
+						Landing.start(player)
+					end)
+					if not ok then
+						warn("[Landing] start failed for " .. player.Name .. ": " .. tostring(err))
+					end
+				end)
+			end
+			for _, player in ipairs(Players:GetPlayers()) do
+				watchLanding(player)
+			end
+			Players.PlayerAdded:Connect(watchLanding)
+		else
+			warn("[Landing] shared module did not load: " .. tostring(Landing))
+		end
+	end
 	applyPalette()
 
 	local ledgeY = ledgeHeight()
@@ -1283,7 +1319,7 @@ function Cavern.start()
 			line.Text = "VIOLET: MINE    TURQUOISE: DEEP WELL"
 			line.Parent = gui
 		end
-		part(beacon, "Quest post", Vector3.new(0.7, 8, 0.7), CFrame.new(sx, sy + 4, sz - 4), Color3.fromRGB(180, 140, 84), Enum.Material.WoodPlanks, { CanCollide = false })
+		part(beacon, "Quest post", Vector3.new(0.7, 8, 0.7), CFrame.new(spawnX, sy + 4, sz - 4), Color3.fromRGB(180, 140, 84), Enum.Material.WoodPlanks, { CanCollide = false })
 		beacon.Parent = holder
 	end
 
@@ -1481,6 +1517,23 @@ function Cavern.start()
 			print("[Light] reapplied after the look pass, the rig owns the baseline")
 		end
 	end)
+	-- pass 17: the mood pass. Caps every map light and tones every white surface; gems, shards and
+	-- effects keep their glow. Runs after the look pass so it sees the finished town.
+	task.wait()
+	pcall(function()
+		local MoodLight = require(script.Parent:WaitForChild("MoodLight"))
+		MoodLight.start()
+	end)
+	-- Pass 17: the seam break faces stay matte stone; the tier's core and crack lines carry the glow.
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("BasePart") and d.Name == "Cut face" and d.Parent and d.Parent:GetAttribute("Cavern") then
+			d.Material = Enum.Material.Slate
+			local tint = d.Parent:GetAttribute("FaceTint")
+			if typeof(tint) == "Color3" then
+				d.Color = tint
+			end
+		end
+	end
 	-- The lamp rule runs once the whole mine stands, then again after the passes that walk it later.
 	local lamps, extras = Cavern.lightSeams(holder)
 	local buried = Cavern.clearBuriedLanterns()

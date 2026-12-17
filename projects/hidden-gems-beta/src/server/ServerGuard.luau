@@ -55,7 +55,8 @@ function Guard.fixSpawns()
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("SpawnLocation") and d.Enabled then
 			local under = d.Position.Y < DEAD_LINE
-			local farAway = (d.Position - VILLAGE_SPAWN).Magnitude > 400
+			local ref = if good then good.Position else VILLAGE_SPAWN
+			local farAway = (d.Position - ref).Magnitude > 400
 			if under or farAway or (good and d ~= good) then
 				d.Enabled = false
 				d.Neutral = false

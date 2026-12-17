@@ -37,4 +37,116 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round4.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - Landing rules missing in BETA VillageCavern
+
+- **Fault / gap:** BETA VillageCavern starts Landing for current and joining players like the map
+- **Fix:** BETA VillageCavern now matches the map: BETA VillageCavern starts Landing for current and joining players like the map.
+- **Test:** `scripts/test/test_world_pass6_round5.py` failed first (Local missing landingHooked/Landing.start block), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - BETA VillageCavern never starts MoodLight
+
+- **Fault / gap:** Start MoodLight after RusticLook like the map
+- **Fix:** BETA VillageCavern now matches the map: Start MoodLight after RusticLook like the map.
+- **Test:** `scripts/test/test_world_pass6_round6.py` failed first (Focused test failed on missing MoodLight.start), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - BETA seam Cut faces stay bright instead of matte Slate
+
+- **Fault / gap:** Keep seam Cut faces matte Slate with FaceTint like the map
+- **Fix:** BETA VillageCavern now matches the map: Keep seam Cut faces matte Slate with FaceTint like the map.
+- **Test:** `scripts/test/test_world_pass6_round7.py` failed first (Focused test failed on missing matte loop), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - BETA quest post placed at mine sx instead of spawnX
+
+- **Fault / gap:** Use spawnX for the quest post like the map
+- **Fix:** BETA VillageCavern now matches the map: Use spawnX for the quest post like the map.
+- **Test:** `scripts/test/test_world_pass6_round8.py` failed first (Focused test failed on quest post sx), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - Guidance pick step omits price
+
+- **Fault / gap:** BETA Guidance pick step line lacked the 250 Shards + 20 Glimmer price shown by the map.
+- **Fix:** Use the map price wording on the pick step line.
+- **Test:** `scripts/test/test_world_pass6_round9.py` failed first (Focused test failed on missing price), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - Guidance prompts reach too far
+
+- **Fault / gap:** BETA Guidance quest prompts used MaxActivationDistance 20 while the map uses 9.
+- **Fix:** Set both quest prompt MaxActivationDistance values to 9 like the map.
+- **Test:** `scripts/test/test_world_pass6_round10.py` failed first (Focused test failed on distance 20), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - Guidance board pad and partial givers
+
+- **Fault / gap:** BETA Guidance boardPad created a pad without a board and built givers partially; map requires a BasePart board, all three villagers, one board host and allHere gating.
+- **Fix:** Sync boardPad nil guard/unconditional pad position and buildGivers allHere/boardHost gating from the map.
+- **Test:** `scripts/test/test_world_pass6_round11.py` failed first (Focused test failed on board guard/givers), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - Guidance seam/creature daily state not stashed
+
+- **Fault / gap:** BETA Guidance seamBroke and creatureDown changed daily state without stash; map tracks changed and stashes.
+- **Fix:** Sync seamBroke and creatureDown changed/stash blocks from the map.
+- **Test:** `scripts/test/test_world_pass6_round12.py` failed first (Focused test failed on missing changed/stash), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - Guidance.start not idempotent
+
+- **Fault / gap:** BETA Guidance.start could connect duplicate loops and prompts on a second call; map uses a started guard.
+- **Fix:** Add the map started guard to Guidance.start in BETA.
+- **Test:** `scripts/test/test_world_pass6_round13.py` failed first (Focused test failed on missing start guard), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - FallSave pulls deep gate travelers back
+
+- **Fault / gap:** BETA FallSave only forgot ground on a jump or large move, not a recent HG_DeepGateAt deep gate teleport; map checks finite recent gate time and logs deep gate.
+- **Fix:** Sync the map deep gate guard into BETA FallSave.
+- **Test:** `scripts/test/test_world_pass6_round14.py` failed first (Focused test failed on missing gate guard), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - FallSave stuck rescue uses unchecked nearest spot
+
+- **Fault / gap:** BETA FallSave stuck rescue picked the nearest SPOTS entry without checking ground and cleared st.n only when a spot existed; map uses checked nearestSafeGround and always clears st.n.
+- **Fix:** Sync the map stuck rescue checked safe ground and unconditional st.n clear into BETA FallSave.
+- **Test:** `scripts/test/test_world_pass6_round15.py` failed first (Focused test failed on old stuck rescue), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - ServerGuard far spawn measured from fixed village point
+
+- **Fault / gap:** BETA ServerGuard measured far SpawnLocations from VILLAGE_SPAWN instead of the actual good spawn used on map places.
+- **Fix:** Use good.Position with VILLAGE_SPAWN fallback for farAway like the map.
+- **Test:** `scripts/test/test_world_pass6_round16.py` failed first (Focused test failed on fixed VILLAGE_SPAWN distance), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - Guidance canAccept creates state for missing player
+
+- **Fault / gap:** BETA Guidance.canAccept called record(player), creating state during prompt checks; map reads state[player] and returns false when missing.
+- **Fix:** Use the map nil-safe state lookup in Guidance.canAccept.
+- **Test:** `scripts/test/test_world_pass6_round17.py` failed first (Focused test failed on record(player)), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - VillageCavern second seam cut casts transparent shadows
+
+- **Fault / gap:** BETA VillageCavern second seam cut copied CastShadow directly from transparent source parts; map disables shadows when transparency exceeds 0.05.
+- **Fix:** Apply the map transparency CastShadow rule to the second seam cut.
+- **Test:** `scripts/test/test_world_pass6_round18.py` failed first (Focused test failed on plain CastShadow), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - VillageCavern never binds Save shutdown
+
+- **Fault / gap:** BETA VillageCavern did not bind Save.bindShutdown during start; map binds it before Landing so refused saves retry before close.
+- **Fix:** Add the map Save.bindShutdown pcall to BETA VillageCavern start.
+- **Test:** `scripts/test/test_world_pass6_round19.py` failed first (Focused test failed on missing Save.bindShutdown), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - Travel door prompts stay enabled without a valid other-place destination
+
+- **Fault / gap:** Shared TravelDoors and map Top doors set TravelPrompt Enabled true even when Places has no destination or points at the current place.
+- **Fix:** Enable the prompt only when Places[door.key] exists and differs from game.PlaceId, matching warp pad guards.
+- **Test:** `scripts/test/test_world_pass6_round20.py` failed first (Focused test failed on prompt.Enabled = true), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,3 +1,83 @@
+## Update 2026-12-17 15:49 Central - world audit pass 6 round 20 (TEST ONLY)
+
+- Travel door prompts guard destination.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:49 Central - world audit pass 6 round 19 (TEST ONLY)
+
+- BETA VillageCavern binds Save shutdown.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:49 Central - world audit pass 6 round 18 (TEST ONLY)
+
+- BETA VillageCavern CastShadow matches map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:49 Central - world audit pass 6 round 17 (TEST ONLY)
+
+- BETA Guidance.canAccept matches map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:47 Central - world audit pass 6 round 16 (TEST ONLY)
+
+- BETA ServerGuard farAway matches map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:47 Central - world audit pass 6 round 15 (TEST ONLY)
+
+- BETA FallSave stuck rescue matches map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:47 Central - world audit pass 6 round 14 (TEST ONLY)
+
+- BETA FallSave deep gate guard matches map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:47 Central - world audit pass 6 round 13 (TEST ONLY)
+
+- BETA Guidance.start guard matches map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:46 Central - world audit pass 6 round 12 (TEST ONLY)
+
+- BETA Guidance seam/creature daily state stashes.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:46 Central - world audit pass 6 round 11 (TEST ONLY)
+
+- BETA Guidance board pad/givers match map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:46 Central - world audit pass 6 round 10 (TEST ONLY)
+
+- BETA Guidance prompt distance matches map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:46 Central - world audit pass 6 round 9 (TEST ONLY)
+
+- BETA Guidance pick wording matches map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:45 Central - world audit pass 6 round 8 (TEST ONLY)
+
+- Changed quest post x to spawnX; focused test green.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:45 Central - world audit pass 6 round 7 (TEST ONLY)
+
+- Added matte Cut face loop to BETA; focused test green.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:45 Central - world audit pass 6 round 6 (TEST ONLY)
+
+- Added MoodLight.start after RusticLook in BETA; focused test green.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:45 Central - world audit pass 6 round 5 (TEST ONLY)
+
+- Added BETA Landing start for current and joining players; focused test green.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:43 Central (Thursday) - card pass 9 closed on the repo side (TEST ONLY)
 
 - 20 fresh pass 9 rounds closed on the repo side: billboard `Back shadow edge`, card base/title/badge lines, tap page plate finish, narrow party edge guard, safe short colours and odd name/id fallbacks, art id load cleanup, plus pass 9 guard. Focused card suite 256 OK (skipped=31); 0 Studio Play frames; checklist owed on TahaLaptop. `test_map_pass3_round5` remains a map-lane stale-pin report, left untouched.

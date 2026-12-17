@@ -7,6 +7,14 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Pickaxe feel pass 8: finer carry starts and stops, stage depth and timing, combined hit moment, cleanup (TEST ONLY)",
+      "detail": "R01: Run stop settle. Add RUN_STOP 0.018 and RUN_STOP_BLEND 0.12, detect the run target dropping below 0.05 from above 0.2 into st.runStop, dip the carry by it, expose runStop in the pose and HG_PickCarryRunStop, and reset the fields in attach. R02: Sprint head drop. Add SPRINT_HEAD_DROP 0.010 and subtract run * sprintHeadDrop * carryWeight from headBack after the walk head drop. R03: Strafe run lean boost. Add STRAFE_RUN_LEAN 0.35 and add strafe * run * strafeRunLean * strafeLean * carryWeight to side after the strafe push accent. R04: Turn run sway boost. Add TURN_RUN_SWAY 0.4 and add turn * run * turnRunSway * turnSway * carryWeight to side after the turn bank and lag. R05: Landing head dip. Add LAND_HEAD 0.03 and subtract land * landHead * carryWeight from headLift after the landing dip. R06: Air rise head set. Add AIR_RISE_HEAD 0.02, compute rise from negative fall speed and subtract air * rise * airRiseHead * carryWeight from headBack after the air fall lift. R07: Air walk cut. Add AIR_WALK_CUT 0.5 and subtract walkWave * walkBob * pace * air * airWalkCut * carryWeight from lift after the carry weight fold. R08: Landing strafe sway. Add LAND_STRAFE_SWAY 0.012 and add land * strafe * landStrafeSway * carryWeight to side after the landing head dip. R09: Stage drop return timing. Add DROP_RETURN_STAGE { 1.0, 0.9, 1.1 } and dropReturnFor(stage) clamped to 0.8..1.2, scale dropBlend by it when target is not zero, and keep the pass 7 round 9 pin. R10: Stage lean return timing. Add LEAN_RETURN_STAGE { 1.0, 0.9, 1.1 } and leanReturnFor(stage) clamped to 0.8..1.2, scale leanBlend by it when target is not zero, and keep the pass 7 round 10 pin. R11: Stage lift return timing. Add LIFT_RETURN_STAGE { 1.0, 1.1, 0.9 } and liftReturnFor(stage) clamped to 0.8..1.2, scale liftBlend by it when target is not zero, and keep the pass 7 round 11 pin. R12: Return hold back cut. Add RETURN_HOLD_BACK_CUT 0.25 and shorten hold by clamp(1 - back * holdBackCut, 0.5, 1) after the strafe hold cut, keeping the pass 7 round 12 pin. R13: Streak slash core. Add PickaxeJuice.hitStreakCore(streak) clamped to 0..0.24 and 1.0..1.12, scale the slash core by it before the hot colour mix, and keep the pass 7 round 13 pins. R14: Streak impact scale. Add PickaxeJuice.hitStreakScale(streak) clamped to 0..0.24 and 1.0..1.1, scale the impact frame scale by it before the impact token bump, and keep the pass 7 round 14 pins. R15: Streak spark wave. Add PickaxeJuice.hitStreakWave(streak) clamped to 0..0.24 and 1.0..1.3, widen waveAmp by it before sizeJitter, and keep the pass 7 round 15 pins. R16: Streak slash tilt. Add PickaxeJuice.hitStreakTilt(streak) clamped to 0..0.24 and 1.0..1.2, widen the slash tilt by it after the feel tilt, and keep the pass 7 round 16 pin. R17: Streak impact bar height. Add PickaxeJuice.hitStreakBarHeight(streak) clamped to 0..0.24 and 1.0..1.2, scale barHeight by it before barSeconds, and keep the pass 7 round 17 pin. R18: Detach tool cleanup. Clear attributes on every pickaxe tool in the character during both detach paths while keeping the pass 7 round 18 reset cleanup pin. R19: Unequip slash cleanup. Call clearLook in releaseTool before clearing state.tool so active slash and spark tweens cancel and reset, keeping the pass 7 round 19 bar cleanup pins. R20: Pass 8 close-out. Set FEEL_PASS 8 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 8 ready prints, update the pass 2, pass 3, pass 4, pass 5, pass 6 and pass 7 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist."
+    },
+    {
+      "title": "World audit pass 6: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
+      "detail": "Master's 2026-12-17 world pass 6 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. R2: Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. R3: Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. R4: Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. R5: BETA VillageCavern starts Landing for current and joining players. R6: BETA VillageCavern starts MoodLight after RusticLook. R7: BETA seam Cut faces use matte Slate and FaceTint. R8: BETA quest post uses spawnX. R9: BETA Guidance pick step shows the full price. R10: BETA Guidance quest prompts activate at distance 9. R11: BETA Guidance board pad requires board and givers gate on allHere. R12: BETA Guidance seam break and creature daily changes stash. R13: BETA Guidance.start is idempotent like map. R14: BETA FallSave forgets ground after deep gate teleports. R15: BETA FallSave stuck rescue uses checked safe ground and clears counter. R16: BETA ServerGuard far-spawn check uses actual good spawn. R17: BETA Guidance.canAccept uses nil-safe state lookup. R18: BETA VillageCavern seam cuts skip shadows on transparent parts. R19: BETA VillageCavern binds Save shutdown like map. R20: Travel door prompts enable only for a valid other-place destination."
+    },
+    {
       "title": "Pickaxe feel pass 7: finer carry transitions, stage swing depth and timing, combined hit moment, cleanup (TEST ONLY)",
       "detail": "R01: Run start push. Add RUN_PUSH 0.022 and RUN_PUSH_BLEND 0.09, set st.runPush on the run target crossing into sprint, dip lift by it, expose runPush in the pose and HG_PickCarryRunPush, and reset the fields in attach. R02: Landing strafe cut. Add LAND_STRAFE_CUT 0.25 and multiply landMove by clamp(1 - strafe * landStrafeCut, 0.5, 1) after the forward move cut, keeping the pass 6 round 5 pin. R03: Strafe start push. Add STRAFE_PUSH 0.012 and STRAFE_PUSH_BLEND 0.10, set st.strafePush when the strafe sign turns on, add the push sway in the last strafe direction, expose strafePush in the pose and HG_PickCarryStrafePush, and reset the fields in attach. R04: Turn start bank accent. Add TURN_START 0.014 and TURN_START_BLEND 0.09, set st.turnStart when the turn target turns on, add the start bank in the turn direction, expose turnStart in the pose and HG_PickCarryTurnStart, and reset the fields in attach. R05: Walk forward lean. Add WALK_LEAN 0.010 and WALK_HEAD 0.008 and add the pace-scaled back lean and head drop after the carry weight fold, before the walk push dip. R06: Walk stop settle. Add WALK_STOP 0.014 and WALK_STOP_BLEND 0.12, detect the walk target dropping below 0.05 from above 0.2 into st.walkStop, dip the carry by it, expose walkStop in the pose and HG_PickCarryWalkStop, and reset the fields in attach. R07: Landing rebound move cut. Add LAND_REBOUND_MOVE_CUT 0.4 and damp rebound by clamp(1 - (pace + run) * reboundMoveCut, 0.5, 1) before lift adds it. R08: Turn exit run boost. Add TURN_EXIT_RUN 0.5 and add a run-scaled term to the turn exit counter-sway after the base exit term."
     },
@@ -1007,10 +1015,6 @@
       "detail": "TEST ONLY, 0 Studio Play frames, no save or publish. 20 fresh rounds on the current v794 baseline; tests in scripts/test/test_npc_pass5_round01..20.py failed first on old source then passed after real fixes in BETA and byte-identical map copies where shared. Fixes: People.build trims area and falls back to town; AREA_FACE default face style passed to faceOn, FACE_STYLES sanitizes unknown or upper-case faces with area fallback; DeepWell girls tagged deepwell; AREA_SHIRT/AREA_TROUSERS fallback colours keep explicit colours winning; blinkEyes double-blink 8.8 s cycle; idle sway goes still near a same-level player within 12 studs; walk neck bob scales with speed 0.8-1.2; idle head scan scale per area; walk shoulder C0 Z roll with the stride; clearOfDoors radius grows with door width while keeping at least 4.5 studs; findSpot adds 7.5-stud axis and diagonal ring spots; People.walkLoop MIN_SEGMENT 0.5 refuses tiny segments; TalkBox.hide clears TalkLines/TalkWho/TalkText and only fires closed when the box was open; NpcTalk custom PersonLine dedupe; TalkBox short clips drop trailing comma/semicolon/colon and avoid doubled marks; People.build trims and skips blank lines and trims display name, PersonName and PersonRole with old fallbacks. Proof docs/NPC-AUDIT-PASS5.md; 20 hashed TEST ONLY ledger rows. R6/C0 only, never Right Shoulder.Transform, no R15; SAVE-LOCK.md read only; Boofy read-only and other lane files untouched. Final closeout mirror synced to 4444. Closeout sync 8c38012f."
     },
     {
-      "title": "World audit pass 6: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 6 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. R2: Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. R3: Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. R4: Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA."
-    },
-    {
       "title": "Card pass 9: 20 fresh rounds for sky/stone depth, plate finish, narrow party edge and odd-data safety (TEST ONLY)",
       "detail": "Master's 2026-12-17 card pass 9 order: 20 fresh rounds on the floating-cards lane from current main, each a failing test first, a real fix, focused test, proof in docs/CARD-AUDIT-PASS9.md, one ledger row, commit and push; all TEST ONLY, 0 Studio Play frames. Added billboard Back shadow edge, card Frame base edge, Title base and Badge foot, page Page rank foot, Bond fill top, Page title base, Page band cap, Page stat top and Description top, party edge narrow viewport guard, safeRow short trim and eye fields, page heading, reveal cinema and chip safe fallbacks, non-finite announceCard guard, blank slot id names, art id load cleanup, blank family role zone fallbacks and pass 9 guard. Studio Play checklist owed on TahaLaptop."
     }
@@ -1086,9 +1090,10 @@
     }
   ],
   "checks": [
+    "Pickaxe feel pass 8 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 723 tests OK (skipped=223); full suite Ran 4467 tests, FAILED (failures=1, errors=3, skipped=1855) with all 4 outside-lane world/map failures untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 08/20; focused test scripts/test/test_pickaxe_feel_pass7_round08.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 8 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass8_roundN tests failed first then passed; focused card suite 256 OK (skipped=31); full discovery count 4362 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4447 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4483 Python tests mirrored.",
     "Pickaxe feel pass 6 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 683 tests OK (skipped=223); full suite Ran 4335 tests, FAILED (failures=1, errors=3, skipped=1838) with all 4 outside-lane world/map failures (test_map_pass3_round5 x3, test_map_pass5_round19 x1) untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "Card pass 4 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass4_roundN tests failed first then passed; focused card suite 178 OK (skipped=31); full discovery count 4133 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
@@ -1297,9 +1302,26 @@
     "pass6 round 2 test OK; BETA and map VaultFix identical with HG_VaultPocketPlug",
     "pass6 round 3 test OK; BETA and map RusticLook identical dim air palette",
     "pass6 round 4 test OK; BETA and map DayCycle identical dim noon table",
-    "Card pass 9 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass9_roundN tests failed first then passed; focused card suite 256 OK (skipped=31); full discovery count 4447 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish."
+    "Card pass 9 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass9_roundN tests failed first then passed; focused card suite 256 OK (skipped=31); full discovery count 4447 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round5.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round6.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round7.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round8.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round9.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round10.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round11.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round12.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round13.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round14.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round15.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round16.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round17.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round18.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round19.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round20.py\" passed"
   ],
   "not_proven": [
+    "Pickaxe feel pass 8 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 8 round is TEST ONLY, no save and no publish.",
     "Pickaxe feel pass 6 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 6 round is TEST ONLY, no save and no publish.",
     "NPC audit pass 2 (TEST ONLY, no Studio Play): rounds 01 to 20 are fixed with tests only; real Studio Play frames on TahaLaptop are owed for varied R6 heights/outfits and faces, Y-yaw idle head look, X-pitch walk, walker player pause, safe stuck recovery, de-bunched town and Deep Well girl spacing, R6 clearance and path sampling, non-colliding standers, talk prompts (E talk, G quest), one prompt per model, fresh lines, per-model memory, VILLAGER name fallback, word-safe line trim, hidden girls away from portal, walker_two spawn clearance, no Right Shoulder.Transform and zero Output errors; checklist in docs/NPC-AUDIT-PASS2.md. SAVE-LOCK.md read only; Studio not driven by this lane.",
     "World audit pass 2 close-out: real Studio Play verification of all 20 rounds remains owed on TahaLaptop; TEST ONLY, 0 Studio Play frames; no save or publish.",
@@ -3243,14 +3265,50 @@
     "Studio Play vault pocket check owed on TahaLaptop; 0 Play frames",
     "Studio Play surface haze check owed on TahaLaptop; 0 Play frames",
     "Studio Play day/night check owed on TahaLaptop; 0 Play frames",
-    "Card pass 9: rounds 1 to 20 are TEST ONLY (20 focused tests, 256 card tests, 0 Studio Play frames). Studio Play on TahaLaptop is owed for billboard shadow edge, frame and title depth, page plate finish, narrow party edge hide, bad row and odd name fallbacks, performance and cleanup. Outside-lane report: test_map_pass3_round5 (map-lane test file) still errors 3 times on stale GirlCardsClient layoutFilters pins and was left untouched."
+    "Card pass 9: rounds 1 to 20 are TEST ONLY (20 focused tests, 256 card tests, 0 Studio Play frames). Studio Play on TahaLaptop is owed for billboard shadow edge, frame and title depth, page plate finish, narrow party edge hide, bad row and odd name fallbacks, performance and cleanup. Outside-lane report: test_map_pass3_round5 (map-lane test file) still errors 3 times on stale GirlCardsClient layoutFilters pins and was left untouched.",
+    "0 Studio Play frames; runtime Landing fall behavior not viewed in Studio.",
+    "0 Studio Play frames; runtime glare not viewed in Studio.",
+    "0 Studio Play frames; runtime seam glare not viewed in Studio.",
+    "0 Studio Play frames; runtime post placement not viewed in Studio.",
+    "0 Studio Play frames; runtime readout not viewed in Studio.",
+    "0 Studio Play frames; runtime prompt reach not viewed in Studio.",
+    "0 Studio Play frames; runtime board prompt not viewed in Studio.",
+    "0 Studio Play frames; runtime save behavior not viewed in Studio.",
+    "0 Studio Play frames; runtime re-start not viewed in Studio.",
+    "0 Studio Play frames; runtime deep gate travel not viewed in Studio.",
+    "0 Studio Play frames; runtime stuck rescue not viewed in Studio.",
+    "0 Studio Play frames; runtime spawn filtering not viewed in Studio.",
+    "0 Studio Play frames; runtime prompt state not viewed in Studio.",
+    "0 Studio Play frames; runtime shadows not viewed in Studio.",
+    "0 Studio Play frames; runtime shutdown flush not viewed in Studio.",
+    "0 Studio Play frames; runtime travel prompt not viewed in Studio."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "b35ce9adce1931858cfe3b8a3620b370e4eba7b6c6154d45598685719f5249ac",
+  "content_hash": "92f50ba9a8629acf4d64c55a2a9e0705d6c8a939904735241b2367ef21985a47",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
   "feed": [
+    "Pickaxe feel pass 8 round 20: Pass 8 close-out (TEST ONLY); FEEL_PASS 8, pass 8 ready prints, 20 TEST ONLY ledger rows, proof checklist; 0 Studio Play frames, checklist owed on TahaLaptop.",
+    "Pickaxe feel pass 8 round 19: Unequip slash cleanup (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 18: Detach tool cleanup (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 17: Streak impact bar height (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 16: Streak slash tilt (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 15: Streak spark wave (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 14: Streak impact scale (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 13: Streak slash core (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 12: Return hold back cut (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 11: Stage lift return timing (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 10: Stage lean return timing (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 09: Stage drop return timing (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 08: Landing strafe sway (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 07: Air walk cut (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 06: Air rise head set (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 05: Landing head dip (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 04: Turn run sway boost (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 03: Strafe run lean boost (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 02: Sprint head drop (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
+    "Pickaxe feel pass 8 round 01: Run stop settle (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 7 round 08: Turn exit run boost (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 7 round 07: Landing rebound move cut (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 7 round 06: Walk stop settle (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
@@ -3439,6 +3497,22 @@
     "VaultFix pocket plug now present in both copies",
     "RusticLook air haze now matches BETA in map copy",
     "DayCycle map now matches BETA dim daylight",
-    "Card pass 9 closed on the repo side (TEST ONLY): 20 fresh rounds for billboard Back shadow edge, card base/title/badge lines, tap page plate finish, narrow party edge guard, odd name/id and colour fallbacks, art id load cleanup and pass 9 guard; focused card suite 256 OK (skipped=31); 20 ledger rows; 0 Studio Play frames, Studio Play still owed on TahaLaptop; test_map_pass3_round5 stale map-lane pins reported and left."
+    "Card pass 9 closed on the repo side (TEST ONLY): 20 fresh rounds for billboard Back shadow edge, card base/title/badge lines, tap page plate finish, narrow party edge guard, odd name/id and colour fallbacks, art id load cleanup and pass 9 guard; focused card suite 256 OK (skipped=31); 20 ledger rows; 0 Studio Play frames, Studio Play still owed on TahaLaptop; test_map_pass3_round5 stale map-lane pins reported and left.",
+    "World pass 6 R5: BETA VillageCavern starts Landing rules (tiers, fall damage, death count).",
+    "World pass 6 R6: BETA VillageCavern starts MoodLight after RusticLook.",
+    "World pass 6 R7: BETA VillageCavern keeps seam Cut faces matte Slate.",
+    "World pass 6 R8: BETA quest post uses spawnX, not mine sx.",
+    "World pass 6 R9: BETA Guidance pick step shows price like map.",
+    "World pass 6 R10: BETA Guidance prompts use distance 9.",
+    "World pass 6 R11: BETA Guidance board pad/givers gated like map.",
+    "World pass 6 R12: BETA Guidance seam/creature daily changes stash.",
+    "World pass 6 R13: BETA Guidance.start guard matches map.",
+    "World pass 6 R14: BETA FallSave deep gate guard matches map.",
+    "World pass 6 R15: BETA FallSave stuck rescue matches map.",
+    "World pass 6 R16: BETA ServerGuard farAway ref matches map.",
+    "World pass 6 R17: BETA Guidance.canAccept nil guard matches map.",
+    "World pass 6 R18: BETA VillageCavern CastShadow rule matches map.",
+    "World pass 6 R19: BETA VillageCavern binds Save shutdown.",
+    "World pass 6 R20: travel door prompt enable guard fixed."
   ]
 }
