@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 9 ROUND 08
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round08.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round08  # before fix
+F
+======================================================================
+FAIL: test_lag_frame_shows_contact_pose (scripts.test.test_pickaxe_pass9_round08.PickaxePass9Round08Test.test_lag_frame_shows_contact_pose)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round08.py", line 19, in test_lag_frame_shows_contact_pose
+    self.assertIn("local contactAt = state.contactTime or PickaxeClip.CONTACT_TIME", loop)
+AssertionError: 'local contactAt = state.contactTime or PickaxeClip.CONTACT_TIME' not found in 'RunService.PreSimulation:Connect(function(dt)\n\tfor character, state in pairs(active) do\n\t\tif not character.Parent then\n\t\t\tPickaxeSwing.release(character)\n\t\t\tactive[character] = nil\n\t\t\tanchors[character] = nil\n\t\t\tcontinue\n\t\tend\n\t\t\n\t\t\n\t\tlocal hum = character:FindFirstChildOfClass("Humanoid")\n\t\tif not hum then\n\t\t\tPickaxeSwing.release(character)\n\t\t\tactive[character] = nil\n\t\t\tcontinue\n\t\tend\n\t\tif hum and type(hum.Health) == "number" and hum.Health <= 0 then\n\t\t\tPickaxeSwing.release(character)\n\t\t\tactive[character] = nil\n\t\t\tcontinue\n\t\tend\n\t\t\n\t\tif hum and type(hum.Health) == "number" and not (hum.Health > 0) then\n\t\t\tPickaxeSwing.release(character)\n\t\t\tactive[character] = nil\n\t\t\tcontinue\n\t\tend\n\t\t\n\t\tlocal step = tonumber(dt)\n\t\tif not step or step ~= step or step < 0 then\n\t\t\tstep = 0\n\t\tend\n\t\tstate.elapsed += step\n\t\tlocal hold = holdTime(character)\n\t\tif hold and state.elapsed > hold then\n\t\t\tstate.elapsed = hold\n\t\tend\n\t\tlocal pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)\n\t\tstate.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))\n\t\tstate.rootPose = CFrame.Angles(math.rad(pose.rootPitch), math.rad(pose.twist or 0), 0)\n\t\tcharacter:SetAttribute("HG_SwingFrameNow", pose.frame)\n\t\tcharacter:SetAttribute("HG_SwingPitch", pose.pitch)\n\t\tcharacter:SetAttribute("HG_SwingRoll", pose.roll)\n\t\tcharacter:SetAttribute("HG_SwingRootPitch", pose.rootPitch)\n\t\tcharacter:SetAttribute("HG_SwingRootTwist", pose.twist or 0)\n\t\tcharacter:SetAttribute("HG_SwingElbow", pose.elbow or 0)\n\t\tcharacter:SetAttribute("HG_SwingWrist", pose.wrist or 0)\n\t\tif state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) - PickaxeSwing.CLOCK_EPS and not state.fired then\n\t\t\tfireImpact(character, state)\n\t\t\tstate.measureContact = true\n\t\tend\n\t\tif state.elapsed >= PickaxeClip.LENGTH - PickaxeSwing.CLOCK_EPS then\n\t\t\tcharacter:SetAttribute("HG_SwingDone", state.fired)\n\t\t\tPickaxeSwing.release(character)\n\t\tend\n\tend\nend)\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round08 scripts.test.test_pickaxe_pass8_round05  # after fix
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+EXIT=0

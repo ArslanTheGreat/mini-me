@@ -431,6 +431,12 @@ RunService.PreSimulation:Connect(function(dt)
 		if hold and state.elapsed > hold then
 			state.elapsed = hold
 		end
+		-- Pass 9 round 8: a lag frame that jumps more than one frame over contact shows the contact pose first.
+		local contactAt = state.contactTime or PickaxeClip.CONTACT_TIME
+		if not state.fired and state.elapsed >= contactAt - PickaxeSwing.CLOCK_EPS
+			and state.elapsed - contactAt > 1 / PickaxeClip.FPS then
+			state.elapsed = contactAt
+		end
 		local pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)
 		state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))
 		state.rootPose = CFrame.Angles(math.rad(pose.rootPitch), math.rad(pose.twist or 0), 0)
