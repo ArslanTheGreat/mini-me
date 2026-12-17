@@ -52,3 +52,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round08.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 09 — shared hit feel config
+- Fault: there were no config switches or numbers for sparks, impact frames or a lingering slash.
+- Fix: PickaxeJuice.CONFIG adds sparks/impactFrames/slash switches, 12 sparks over 0.38 s with reach 2.4, 0.06 s impact frame capped at 3/s with brightness/contrast/saturation, and a 1.0 s slash with 7 segments, 2 slots, 120 degree span; existing switches and contact-7 clip untouched.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round09.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

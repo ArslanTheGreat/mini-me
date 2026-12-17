@@ -69,6 +69,27 @@ PickaxeJuice.CONFIG = {
 	flashSize = 1.6,
 	chipCount = 12,
 	chipSeconds = 0.5,
+
+	-- Pickaxe feel pass 1: hit feel. Slash lingers about one second; sparks and impact frames are brief.
+	sparks = true,
+	impactFrames = true,
+	slash = true,
+	sparkCount = 12,
+	sparkSeconds = 0.38,
+	sparkReach = 2.4,
+	impactFrameSeconds = 0.06,
+	impactFrameMaxPerSecond = 3,
+	impactFrameBrightness = 0.08,
+	impactFrameContrast = 0.25,
+	impactFrameSaturation = -0.25,
+	slashSeconds = 1.0,
+	slashSegments = 7,
+	slashRadius = 2.0,
+	slashSpanDeg = 120,
+	slashLength = 0.74,
+	slashThickness = 0.16,
+	slashDepth = 0.12,
+	slashSlots = 2,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
