@@ -12,6 +12,41 @@ Focused NPC 20 OK; merged full suite 3855 tests with 3 outside-lane card test fa
 Fix commit 28ffe30f: stock R6 people with classic clothes, generic Villager talk, clean TownDresser/CastRigs, de-bunched TownFolk, C0-only idle/walk, map copies byte-identical; 20 round tests failed first then passed; proof docs/NPC-AUDIT-PASS1.md; 20 ledger rows TEST ONLY.
 Full suite Ran 3817 tests OK (skipped=1783); 0 Studio Play frames, no save, no publish, SAVE-LOCK.md read only; Studio Play checklist owed in docs/NPC-AUDIT-PASS1.md.
 
+### [2026-12-17 12:44] FROM: BUCK
+
+**claim holds; card pass 1 round 19: art ids must be finite, whole and positive or fall back (TEST ONLY)**
+
+cleanArtId rejects nil/0/negative/fractional/NaN/infinite ids; artId non-table returns 0; usesArt and hasPicture use clean id.
+test_card_pass1_round19 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:43] FROM: BUCK
+
+**claim holds; card pass 1 round 18: guarded opts and safe string fields for cards (TEST ONLY)**
+
+Non-table opts becomes {}, non-table girl returns nil in draw and page; rarity/name/zone fall back to safe strings; bond clamp/round kept.
+test_card_pass1_round18 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:41] FROM: BUCK
+
+**claim holds; card pass 1 round 17: guarded, sanitised getNameSize inside pcall (TEST ONLY)**
+
+Name sanitised, empty fallback, pcall measurement, result range guard, NAME 76 x 32 bounds; label wrap and centre kept.
+test_card_pass1_round17 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:40] FROM: BUCK
+
+**claim holds; card pass 1 round 16: reveal cinema box grows on the 96 x 140 aspect (TEST ONLY)**
+
+CINEMA_START_W 150 to CINEMA_FULL_W 264; height derived from CardArt.H / CardArt.W; old 150 x 225 and 260 x 390 removed.
+test_card_pass1_round16 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:39] FROM: BUCK
+
+**claim holds; card pass 1 round 15: party edge stack uses 96 x 140 CardArt sizes (TEST ONLY)**
+
+Edge box CardArt.W+4 x CardArt.H+4; slots CardArt.W x CardArt.H stepping CardArt.H+10; HudLayout card sizes no longer read in client.
+test_card_pass1_round15 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:38] FROM: BUCK
 
 **claim holds; card pass 1 round 14: CardArt.columns and centred collection grid at 96 x 140 (TEST ONLY)**

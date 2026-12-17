@@ -61,8 +61,20 @@ else
 end
 
 -- 0 for every girl means every card is drawn, not photographed. This is the one switch the art changes.
+-- pass 231: only a finite, whole, positive id counts; anything else is 0, so a bad upload falls back
+local function cleanArtId(value)
+	local id = tonumber(value)
+	if not id or id ~= id or id == math.huge or id == -math.huge or id <= 0 or math.floor(id) ~= id then
+		return 0
+	end
+	return id
+end
+
 function CardArt.artId(g)
-	return (g and CardArt.ART[g.id]) or 0
+	if type(g) ~= "table" then
+		return 0
+	end
+	return cleanArtId(CardArt.ART[g.id])
 end
 
 function CardArt.usesArt(g)
@@ -79,7 +91,7 @@ CardArt.PENDING = {
 
 -- true when this girl has a picture to show
 function CardArt.hasPicture(g)
-	return g ~= nil and CardArt.artId(g) ~= 0
+	return CardArt.artId(g) ~= 0
 end
 
 -- true when her painted card is finished but the image is not uploaded yet: the plate draws alone, never empty
@@ -349,18 +361,30 @@ local DISPLAY = Enum.Font.BuilderSansExtraBold
 local getNameSize = nil
 
 getNameSize = function(name: string): number
-	local TextService = game:GetService("TextService")
-	for _, size in ipairs(CardArt.NAME_SIZES) do
-		local bounds = TextService:GetTextSize(name, size, Enum.Font.BuilderSansBold,
-			Vector2.new(CardArt.NAME.w, 1000))
-		local widest = 0
-		for word in string.gmatch(name, "%S+") do
-			local one = TextService:GetTextSize(word, size, Enum.Font.BuilderSansBold, Vector2.new(1000, 1000))
-			widest = math.max(widest, one.X)
+	-- pass 231: measure inside pcall so a TextService error never breaks a card; control characters
+	-- are turned into spaces first, and an empty name falls back to the smallest size
+	local safe = string.gsub(tostring(name or ""), "%c+", " ")
+	if safe == "" then
+		return CardArt.NAME_MIN
+	end
+	local ok, size = pcall(function()
+		local TextService = game:GetService("TextService")
+		for _, candidate in ipairs(CardArt.NAME_SIZES) do
+			local bounds = TextService:GetTextSize(safe, candidate, Enum.Font.BuilderSansBold,
+				Vector2.new(CardArt.NAME.w, 1000))
+			local widest = 0
+			for word in string.gmatch(safe, "%S+") do
+				local one = TextService:GetTextSize(word, candidate, Enum.Font.BuilderSansBold, Vector2.new(1000, 1000))
+				widest = math.max(widest, one.X)
+			end
+			if bounds.X <= CardArt.NAME.w + 0.5 and bounds.Y <= CardArt.NAME.h + 0.5 and widest <= CardArt.NAME.w + 0.5 then
+				return candidate
+			end
 		end
-		if bounds.X <= CardArt.NAME.w + 0.5 and bounds.Y <= CardArt.NAME.h + 0.5 and widest <= CardArt.NAME.w + 0.5 then
-			return size
-		end
+		return CardArt.NAME_MIN
+	end)
+	if ok and type(size) == "number" and size >= CardArt.NAME_MIN and size <= CardArt.NAME_SIZE then
+		return size
 	end
 	return CardArt.NAME_MIN
 end
@@ -425,7 +449,13 @@ local fits = setmetatable({}, { __mode = "k" })
 
 function CardArt.draw(parent, g, opts)
 	opts = opts or {}
+	if type(opts) ~= "table" then
+		opts = {}
+	end
 	if not g then
+		return nil
+	end
+	if type(g) ~= "table" then
 		return nil
 	end
 	for _, c in ipairs(parent:GetChildren()) do
@@ -433,9 +463,12 @@ function CardArt.draw(parent, g, opts)
 			c:Destroy()
 		end
 	end
-	local rank = RANK[g.rarity] or RANK.Rough
+	local rarityKey = type(g.rarity) == "string" and g.rarity or "Rough"
+	local rank = RANK[rarityKey] or RANK.Rough
 	local met = opts.met ~= false
-	local word = string.upper(tostring(g.rarity or "Rough"))
+	local word = string.upper(rarityKey)
+	local displayName = type(g.name) == "string" and g.name or tostring(g.name or "")
+	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	local attackName, attackText = abilityParts(g)
 	local rawCount = tonumber(opts.count) or tonumber(g.level) or 0
 	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then
@@ -575,7 +608,7 @@ function CardArt.draw(parent, g, opts)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
 	local nameLabel = line(root, "Name", CardArt.NAME.x, CardArt.NAME.y, CardArt.NAME.w, CardArt.NAME.h,
-		getNameSize(g.name), Enum.Font.BuilderSansBold, PAPER, g.name)
+		getNameSize(displayName), Enum.Font.BuilderSansBold, PAPER, displayName)
 	nameLabel.TextWrapped = true
 	nameLabel.TextTruncate = Enum.TextTruncate.None
 	nameLabel.TextYAlignment = Enum.TextYAlignment.Center
@@ -609,7 +642,7 @@ function CardArt.draw(parent, g, opts)
 			Color3.fromRGB(196, 186, 172), "NOT MET", true)
 		tag.ZIndex = 8
 		local where = line(veil, "Where", 6, 64, 84, 16, 12, Enum.Font.BuilderSans,
-			Color3.fromRGB(140, 130, 120), g.zoneName or "", true)
+			Color3.fromRGB(140, 130, 120), zoneName, true)
 		where.ZIndex = 8
 	end
 
@@ -623,7 +656,13 @@ end
 -- trade and rarity in one quiet line. Same numbers as the plate, so the two always agree.
 function CardArt.page(parent, g, opts)
 	opts = opts or {}
+	if type(opts) ~= "table" then
+		opts = {}
+	end
 	if not g then
+		return nil
+	end
+	if type(g) ~= "table" then
 		return nil
 	end
 	for _, c in ipairs(parent:GetChildren()) do
