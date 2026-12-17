@@ -1,9 +1,44 @@
 ### [2026-12-17 13:49] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 4060 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4060; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:49] FROM: BUCK
+
 **claim holds; world audit pass 2 closed: 20/20 rounds (TEST ONLY)**
 
 All 20 world pass 2 rounds have a fail-first test, real fix, focused pass, proof in docs/WORLD-AUDIT-PASS2.md, filled ledger row, and per-round commit/push. Focus covered HUD/touch/readouts, solidity/stuck spots and glare. Full suite on merged main 5426a7f4 ran 4054 tests with 3 failures: one stale DeepWell pin from our round 2 updated and green focused; remaining outside-lane failures are NPC pass1 round 19 and pickaxe/card chip pin. Studio Play checklist owed on TahaLaptop; 0 Studio Play frames, TEST ONLY, SAVE-LOCK read only, no save, no publish.
 
+
+### [2026-12-17 13:48] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 04: sharp pivot dips the carry (TEST ONLY)**
+
+adds PIVOT_AT 45, PIVOT_DIP 0.025 and PIVOT_BLEND 0.10; motionNow reads rapid yaw while nearly still into smoothed pivot; feelPose adds a dip scaled by carry weight; carryBasis subtracts the clamped dip from shoulder lift; HG_PickCarryPivot is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:48] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 03: turn lag banks the carry (TEST ONLY)**
+
+adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:47] FROM: BUCK
+
+**claim holds; card pass 3 round 20: grid viewport fallback and pass 3 guard (TEST ONLY)**
+
+GirlCardsClient gridW uses viewport width fallback on first draw; pass 3 static guard over card files and 20 tests.
+test_card_pass3_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; pickaxe feel pass 3 round 02: backpedal pulls the carry inward (TEST ONLY)**
+
+adds BACK_SPEED 3, BACK_PULL 0.08 and BACK_BLEND 0.14; motionNow reads torso-forward speed into smoothed backpedal; feelPose adds a clamped pull toward the chest scaled by carry weight; carryBasis subtracts pull from the shoulder depth; HG_PickCarryBack is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:46] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 01: strafe lean on the shoulder carry (TEST ONLY)**
+
+adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; motionNow reads torso-lateral speed into smoothed strafe; feelPose adds side offset and opposite head bend scaled by carry weight; carryBasis applies clamped side and bend; HG_PickCarryStrafe is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 ### [2026-12-17 13:45] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4054 (TEST ONLY)**

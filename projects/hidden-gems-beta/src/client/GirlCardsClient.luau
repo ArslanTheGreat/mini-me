@@ -405,7 +405,9 @@ function drawPageNow()
 			gridFrame.Parent = block
 			-- pass 231: cells are the wider 96 x 140 card with 6 px gaps; 2 columns at 320, 3 at 360,
 			-- 4 at 480, 5 at 568; the grid is centred and a card is never drawn under its design size
-			local gridW = math.max(scroll.AbsoluteSize.X, page.AbsoluteSize.X - 30)
+			local camera = workspace.CurrentCamera
+			local viewportW = (camera and camera.ViewportSize.X) or 0
+			local gridW = math.max(scroll.AbsoluteSize.X, page.AbsoluteSize.X - 30, viewportW - HudLayout.MARGIN * 2 - 6)
 			local cols = CardArt.columns(gridW, HudLayout.CARD_GAP)
 			local rows = math.ceil(#group / cols)
 			local gridH = rows * (CardArt.H + HudLayout.CARD_GAP) - HudLayout.CARD_GAP

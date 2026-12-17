@@ -20,8 +20,10 @@ class Round01Idle(unittest.TestCase):
         self.assertIn("PickaxeCarry.idleLift(t)", feel)
         basis = c[c.index("local function carryBasis"):c.index("local function resolve")]
         self.assertIn("math.clamp(feel.lift, -0.25, 0.25)", basis)
-        self.assertIn("safeOffset = Vector3.new(safeOffset.X, safeOffset.Y + lift, safeOffset.Z + back)", basis)
-        self.assertIn("headAxis = (headAxis + Vector3.new(0, headLift, headBack)).Unit", basis)
+        self.assertIn("safeOffset = Vector3.new(safeOffset.X + side", basis)
+        self.assertIn("safeOffset.Y + lift", basis)
+        self.assertIn("safeOffset.Z + back", basis)
+        self.assertIn("headAxis = (headAxis + Vector3.new(bend, headLift, headBack)).Unit", basis)
         step = c[c.index("function PickaxeCarry.step(dt)"):c.index("local bound = false")]
         self.assertIn("local feel = feelPose(st, os.clock(), weight)", step)
         self.assertIn("local carryC0 = carryBasis(st.arm.CFrame, st.torso.CFrame, feel)", step)

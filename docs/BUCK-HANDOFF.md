@@ -1,9 +1,32 @@
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4060 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - world audit pass 2 close-out (TEST ONLY)
 
 - **Pass 2 closed:** 20/20 rounds fixed with fail-first tests, real fixes, focused passes, proof in `docs/WORLD-AUDIT-PASS2.md`, filled `docs/PROOF-LEDGER.md` rows, and per-round pushes. Round 20 commit `2ab5bc47`; final merged main `5426a7f4`.
 - **Full suite:** 4054 tests, 3 failures: our stale DeepWell pin updated and green focused (`test_map_pass9_round12`); remaining outside-lane failures `test_npc_pass1_round19` and `test_pickaxe_assets` card chip pin. Optional Pillow missing in cloud VM.
 - **Owed:** Studio Play checklist in `docs/WORLD-AUDIT-PASS2.md` stays owed on TahaLaptop; 0 Studio Play frames here. `SAVE-LOCK.md` read only, no save, no publish, Boofy 13 read-only files and other-lane sources untouched; R6/C0 only, no R15.
 
+
+## Update 2026-12-17 13:48 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 04: sharp pivot dips the carry (TEST ONLY)
+
+- **Round 04:** a sharp stationary turn kept the pickaxe high and loose instead of planting it near the shoulder for the pivot. adds PIVOT_AT 45, PIVOT_DIP 0.025 and PIVOT_BLEND 0.10; motionNow reads rapid yaw while nearly still into smoothed pivot; feelPose adds a dip scaled by carry weight; carryBasis subtracts the clamped dip from shoulder lift; HG_PickCarryPivot is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round04.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:48 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 03: turn lag banks the carry (TEST ONLY)
+
+- **Round 03:** turning left the shoulder carry fixed in torso space, so the pickaxe snapped with the body instead of banking and letting the head lag behind. adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round03.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:47 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 02: backpedal pulls the carry inward (TEST ONLY)
+
+- **Round 02:** walking backward left the pickaxe at the same depth as forward walking, so the carry did not read as a pull toward the chest. adds BACK_SPEED 3, BACK_PULL 0.08 and BACK_BLEND 0.14; motionNow reads torso-forward speed into smoothed backpedal; feelPose adds a clamped pull toward the chest scaled by carry weight; carryBasis subtracts pull from the shoulder depth; HG_PickCarryBack is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round02.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:46 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 01: strafe lean on the shoulder carry (TEST ONLY)
+
+- **Round 01:** strafing did not move the shoulder carry, so the pickaxe stayed rigid and upright while the player stepped sideways. adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; motionNow reads torso-lateral speed into smoothed strafe; feelPose adds side offset and opposite head bend scaled by carry weight; carryBasis applies clamped side and bend; HG_PickCarryStrafe is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round01.py` failed first then passed.
 ## Update 2026-12-17 13:45 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4054 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

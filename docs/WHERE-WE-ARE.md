@@ -1,6 +1,26 @@
+## Update 2026-12-17 13:49 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4060; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:49 Central - world audit pass 2 close-out (TEST ONLY)
 
 - World pass 2 closed 20/20 rounds (R20 `2ab5bc47`, merged `5426a7f4`); focused world tests green, stale DeepWell map pin fixed, full suite 4054 tests with 2 remaining outside-lane failures (NPC pass1 round19, pickaxe card pin); Studio Play checklist owed on TahaLaptop; 0 Studio Play frames.
+
+## Update 2026-12-17 13:48 Central (Thursday) - pickaxe feel pass 3 round 04 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 04 (TEST ONLY): sharp pivot dips the carry; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:48 Central (Thursday) - pickaxe feel pass 3 round 03 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 03 (TEST ONLY): turn lag banks the carry; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:47 Central (Thursday) - pickaxe feel pass 3 round 02 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 02 (TEST ONLY): backpedal pulls the carry inward; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:46 Central (Thursday) - pickaxe feel pass 3 round 01 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 01 (TEST ONLY): strafe lean on the shoulder carry; focused test OK; 0 Studio Play frames.
 
 ## Update 2026-12-17 13:45 Central - world audit pass 2 merge sync (TEST ONLY)
 

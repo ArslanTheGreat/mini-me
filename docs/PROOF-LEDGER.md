@@ -1257,6 +1257,22 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 
 
 | world pass 2 | 15 | Fault: ServerGuard spawn ray could hit non-colliding decor or water, and BETA HG_SpawnFloor lacked CanQuery/CanTouch. Fix: added RespectCanCollide and IgnoreWater to both spawn rays and CanQuery/CanTouch=false to the BETA plate, preserving map patches. | bcae2784 | TEST ONLY |
+
+| world pass 2 | 15 | Fault: ServerGuard spawn ray could hit non-colliding decor or water, and BETA HG_SpawnFloor lacked CanQuery/CanTouch. Fix: added RespectCanCollide and IgnoreWater to both spawn rays and CanQuery/CanTouch=false to the BETA plate, preserving map patches. | pending | TEST ONLY |
+| pickaxe feel pass 3 | 01 | Fault: strafing did not move the shoulder carry, so the pickaxe stayed rigid and upright while the player stepped sideways. Fix: adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; motionNow reads torso-lateral speed into smoothed strafe; feelPose adds side offset and opposite head bend scaled by carry weight; carryBasis applies clamped side and bend; HG_PickCarryStrafe is published and cleared. Focused test: scripts/test/test_pickaxe_feel_pass3_round01.py failed first then passed. | pending | TEST ONLY |
+| world pass 2 | 15 | Fault: ServerGuard spawn ray could hit non-colliding decor or water, and BETA HG_SpawnFloor lacked CanQuery/CanTouch. Fix: added RespectCanCollide and IgnoreWater to both spawn rays and CanQuery/CanTouch=false to the BETA plate, preserving map patches. | bcae2784 | TEST ONLY |
+| world pass 2 | 16 | Fault: BETA SeamFloor made decorative landing/steps/lips colliding and the floor non-queryable, causing stuck ledges and ray misses. Fix: added collide flag to part, only Seam floor collides/queries, trim is non-colliding in BETA (map already matched). | 9b62735a | TEST ONLY |
+
+| world pass 2 | 17 | Fault: BETA SeamFloor lacked started guard, FloorY attribute, collision-respecting floor ray and flush top, rebuilding and stacking slabs. Fix: ported shared map floorParams/finiteNumber/floorTop/existing-skip/top-flush/started logic to BETA, keeping HG_Beta_PlaceInfo map-only. | 3499c1d1 | TEST ONLY |
+
+| world pass 2 | 18 | Fault: BETA HoleGrid scans had no collision-respecting params and slabs had CanQuery=false; both copies ignored water. Fix: both copies use floorParams with RespectCanCollide + IgnoreWater in start and slabAt, BETA slabs CanQuery=true. | f61f0d79 | TEST ONLY |
+
+| world pass 2 | 19 | Fault: PlayerMoves paramsFor did not ignore water, so vault/climb probes could hit water instead of a solid. Fix: added params.IgnoreWater = true in both copies. | 1d37fdc9 | TEST ONLY |
+
+| world pass 2 | 20 | Fault: BETA FallSave ground-memory ray lacked RespectCanCollide, so non-colliding decor could be remembered as ground. Fix: set params.RespectCanCollide = true in BETA beside IgnoreWater (map already had it). | pending | TEST ONLY |
+
+
+| pickaxe feel pass 3 | 02 | Fault: walking backward left the pickaxe at the same depth as forward walking, so the carry did not read as a pull toward the chest. Fix: adds BACK_SPEED 3, BACK_PULL 0.08 and BACK_BLEND 0.14; motionNow reads torso-forward speed into smoothed backpedal; feelPose adds a clamped pull toward the chest scaled by carry weight; carryBasis subtracts pull from the shoulder depth; HG_PickCarryBack is published and cleared. Focused test: scripts/test/test_pickaxe_feel_pass3_round02.py failed first then passed. | pending | TEST ONLY |
 | card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 1 | Fault/gap: billboard redraw signature covered met/bond only. Fix: include name, rarity, zoneName and artId in refreshCardArt signature; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | pending | TEST ONLY |
@@ -1269,20 +1285,22 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | card pass 3 | 10 | Fault/gap: reveal chip outline vanished on dark backdrop. Fix: UIStroke #6E675C, thickness 1, transparency 0.25 on revealChip; size, label, tap and corner kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | world pass 2 | 16 | Fault: BETA SeamFloor made decorative landing/steps/lips colliding and the floor non-queryable, causing stuck ledges and ray misses. Fix: added collide flag to part, only Seam floor collides/queries, trim is non-colliding in BETA (map already matched). | 9b62735a | TEST ONLY |
 
+
+
 | card pass 3 | 11 | Fault/gap: tap page bond bar had square ends. Fix: UICorner radius UDim.new(1, 0) on Bond track and Bond fill; 0.86 position, rank colour, 0.82 width, Bond line and 0.94 heritage kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 12 | Fault/gap: tap page title bar was flat. Fix: static Page title bevel UIGradient, neutral #3A322C to #26211D, rotation 90, parent titleBar; no tween, title highlight and name kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 13 | Fault/gap: heritage row sat tight under bond readout. Fix: Heritage rule at (0.09, 0.934) size (0.82, 0.004) in FRAME_RIM, ZIndex 3, inside heritage guard; 0.94 line kept. No Boofy read-only file touched. | pending | TEST ONLY |
-| world pass 2 | 17 | Fault: BETA SeamFloor lacked started guard, FloorY attribute, collision-respecting floor ray and flush top, rebuilding and stacking slabs. Fix: ported shared map floorParams/finiteNumber/floorTop/existing-skip/top-flush/started logic to BETA, keeping HG_Beta_PlaceInfo map-only. | 3499c1d1 | TEST ONLY |
-
 | card pass 3 | 14 | Fault/gap: rarity sheen ended with no end cue. Fix: SHINE_NOTCH at (69, 100) 1 x 4 rank colour at 0.55 transparency, ZIndex 4, after sheen before badge; one Rarity shine, no gold/purple, no tween. No Boofy read-only file touched. | pending | TEST ONLY |
-| world pass 2 | 18 | Fault: BETA HoleGrid scans had no collision-respecting params and slabs had CanQuery=false; both copies ignored water. Fix: both copies use floorParams with RespectCanCollide + IgnoreWater in start and slabAt, BETA slabs CanQuery=true. | f61f0d79 | TEST ONLY |
-
 | card pass 3 | 15 | Fault/gap: rarity word crowded the rank badge. Fix: 1 px Rank tick at (69, 94) 1 x 8 in FRAME_RIM at 0.4 transparency, ZIndex 4, between word and badge; font sizes, badge box and strip kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 16 | Fault/gap: token plate had only a stone edge. Fix: transparent Plate ring at (2, 2) 10 x 10 inside Token plate, ZIndex 4, 1 px rank.colour UIStroke at 0.65 transparency Border; outer edge, token shape and size kept. No Boofy read-only file touched. | pending | TEST ONLY |
-| world pass 2 | 19 | Fault: PlayerMoves paramsFor did not ignore water, so vault/climb probes could hit water instead of a solid. Fix: added params.IgnoreWater = true in both copies. | 1d37fdc9 | TEST ONLY |
-
 | card pass 3 | 17 | Fault/gap: three-digit level compact line could clip 76 px stat box. Fix: statText returns L%d %d%% when level > 99; measured full line and LV n - p%% fallback kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 18 | Fault/gap: raw name meant tabs or newlines broke the name row though measuring cleaned them. Fix: displayName gsub %c+ to space after pinned declaration before measure and draw; sizes, wrapping and stroke kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | world pass 2 | 20 | Fault: BETA FallSave ground-memory ray lacked RespectCanCollide, so non-colliding decor could be remembered as ground. Fix: set params.RespectCanCollide = true in BETA beside IgnoreWater (map already had it). | 2ab5bc47 | TEST ONLY |
 
+
+
 | card pass 3 | 19 | Fault/gap: long party edge title could spill over edge width. Fix: edgeTitle.TextTruncate = Enum.TextTruncate.AtEnd before parent; size, font, colour, rule, slots, swap and hide-when-empty kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| pickaxe feel pass 3 | 02 | Fault: walking backward left the pickaxe at the same depth as forward walking, so the carry did not read as a pull toward the chest. Fix: adds BACK_SPEED 3, BACK_PULL 0.08 and BACK_BLEND 0.14; motionNow reads torso-forward speed into smoothed backpedal; feelPose adds a clamped pull toward the chest scaled by carry weight; carryBasis subtracts pull from the shoulder depth; HG_PickCarryBack is published and cleared. Focused test: scripts/test/test_pickaxe_feel_pass3_round02.py failed first then passed. | pending | TEST ONLY |
+| pickaxe feel pass 3 | 03 | Fault: turning left the shoulder carry fixed in torso space, so the pickaxe snapped with the body instead of banking and letting the head lag behind. Fix: adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared. Focused test: scripts/test/test_pickaxe_feel_pass3_round03.py failed first then passed. | pending | TEST ONLY |
+| card pass 3 | 20 | Fault/gap: first collection draw could see zero widths and fall to 2 columns on 568 px. Fix: gridW third fallback viewportW - margins - 6 via CurrentCamera; pass 3 static guard (parity, static rules, fonts, one TextScaled, 20 tests). No Boofy read-only file touched. | pending | TEST ONLY |
+| pickaxe feel pass 3 | 04 | Fault: a sharp stationary turn kept the pickaxe high and loose instead of planting it near the shoulder for the pivot. Fix: adds PIVOT_AT 45, PIVOT_DIP 0.025 and PIVOT_BLEND 0.10; motionNow reads rapid yaw while nearly still into smoothed pivot; feelPose adds a dip scaled by carry weight; carryBasis subtracts the clamped dip from shoulder lift; HG_PickCarryPivot is published and cleared. Focused test: scripts/test/test_pickaxe_feel_pass3_round04.py failed first then passed. | pending | TEST ONLY |

@@ -1,0 +1,30 @@
+# Pickaxe feel audit pass 3 (v794 baseline)
+
+Owner: pickaxe lane (Buffy). Baseline: v794 restore on current main (started from pass 2 tip `33cab67c`, merged with other lanes before push).
+Pass 2 proof: [PICKAXE-AUDIT-PASS2.md](PICKAXE-AUDIT-PASS2.md); research: [PICKAXE-FEEL-RESEARCH.md](PICKAXE-FEEL-RESEARCH.md).
+Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, no publish. Locked contract kept: R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15; one hit per click, three-swing pattern, bare hand nothing, 30 fps, 20 frames, contact frame 7 (`7/30 s`), trail/aura/flash false, no tool trail/aura/pointlight/attachment.
+
+## Round 01 — strafe lean on the shoulder carry
+- Fault: strafing did not move the shoulder carry, so the pickaxe stayed rigid and upright while the player stepped sideways.
+- Fix: adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; motionNow reads torso-lateral speed into smoothed strafe; feelPose adds side offset and opposite head bend scaled by carry weight; carryBasis applies clamped side and bend; HG_PickCarryStrafe is published and cleared.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round01.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 02 — backpedal pulls the carry inward
+- Fault: walking backward left the pickaxe at the same depth as forward walking, so the carry did not read as a pull toward the chest.
+- Fix: adds BACK_SPEED 3, BACK_PULL 0.08 and BACK_BLEND 0.14; motionNow reads torso-forward speed into smoothed backpedal; feelPose adds a clamped pull toward the chest scaled by carry weight; carryBasis subtracts pull from the shoulder depth; HG_PickCarryBack is published and cleared.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round02.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 03 — turn lag banks the carry
+- Fault: turning left the shoulder carry fixed in torso space, so the pickaxe snapped with the body instead of banking and letting the head lag behind.
+- Fix: adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round03.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 04 — sharp pivot dips the carry
+- Fault: a sharp stationary turn kept the pickaxe high and loose instead of planting it near the shoulder for the pivot.
+- Fix: adds PIVOT_AT 45, PIVOT_DIP 0.025 and PIVOT_BLEND 0.10; motionNow reads rapid yaw while nearly still into smoothed pivot; feelPose adds a dip scaled by carry weight; carryBasis subtracts the clamped dip from shoulder lift; HG_PickCarryPivot is published and cleared.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round04.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
