@@ -169,6 +169,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 7 round 14** - PickaxeClient delayed CharacterAdded ignores a dead body. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round14.py`. Proof: `captures/pickaxe-audit-pass7/round-14/`.
+
 - **Pass 7 round 13** - PickaxeClient.tierNow rejects a NaN tier. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round13.py`. Proof: `captures/pickaxe-audit-pass7/round-13/`.
 
 - **Pass 7 round 12** - PickaxeClient.refresh hides the notice on a dead Humanoid. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round12.py`. Proof: `captures/pickaxe-audit-pass7/round-12/`.

@@ -249,6 +249,11 @@ player.CharacterAdded:Connect(function(char)
 	if player.Character ~= char then
 		return
 	end
+	-- Pass 7 round 14: the 0.6 s wait can span a death; do not watch a dead body.
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if not hum or (type(hum.Health) == "number" and hum.Health <= 0) then
+		return
+	end
 	watch(char)
 	task.delay(0.5, refresh)
 	task.delay(1.2, refresh)

@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 7 ROUND 14
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass7_round14.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round14  # before fix
+F
+======================================================================
+FAIL: test_character_added_skips_dead_body (scripts.test.test_pickaxe_pass7_round14.PickaxePass7Round14Test.test_character_added_skips_dead_body)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass7_round14.py", line 18, in test_character_added_skips_dead_body
+    self.assertIn('local hum = char:FindFirstChildOfClass("Humanoid")', added)
+AssertionError: 'local hum = char:FindFirstChildOfClass("Humanoid")' not found in 'player.CharacterAdded:Connect(function(char)\n\tnoticeMutedUntil = os.clock() + 1.0\n\tnotice.Visible = false\n\ttask.wait(0.6)\n\tif player.Character ~= char then\n\t\treturn\n\tend\n\twatch(char)\n\ttask.delay(0.5, refresh)\n\ttask.delay(1.2, refresh)\nend)\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round14  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
