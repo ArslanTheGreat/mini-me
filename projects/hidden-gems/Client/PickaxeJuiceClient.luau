@@ -382,10 +382,21 @@ local function slash(at: Vector3, colour: Color3)
 	if not Juice.on("slash") then
 		return
 	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
 	local made = ensurePool()
 	if not made.slash or #made.slash == 0 then
 		return
 	end
+	local seconds = tonumber(CONFIG.slashSeconds) or 1.0
+	if seconds ~= seconds or seconds <= 0 or math.abs(seconds) == math.huge then
+		seconds = 1.0
+	end
+	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
 	state.nextSlash = state.nextSlash % #made.slash + 1
 	local slot = made.slash[state.nextSlash]
 	slot.token += 1
@@ -422,15 +433,15 @@ local function slash(at: Vector3, colour: Color3)
 		local theta = -span / 2 + span * t
 		local radial = Vector3.new(math.sin(theta), math.cos(theta), 0)
 		arc.CFrame = basis * CFrame.new(radial.X * CONFIG.slashRadius, radial.Y * CONFIG.slashRadius, -0.08) * CFrame.Angles(0, 0, -theta)
-		arc.Color = colour
+		arc.Color = safeColour
 		arc.Transparency = 0.08
-		local tween = TweenService:Create(arc, TweenInfo.new(CONFIG.slashSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		local tween = TweenService:Create(arc, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			Transparency = 1,
 		})
 		table.insert(slot.tweens, tween)
 		tween:Play()
 	end
-	task.delay(CONFIG.slashSeconds + 0.05, function()
+	task.delay(seconds + 0.05, function()
 		if slot.token == token then
 			for _, arc in ipairs(slot.parts) do
 				if arc.Parent then

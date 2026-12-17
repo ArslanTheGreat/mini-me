@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 17: slash inputs sanitized (TEST ONLY)**
+
+Fault: bad slash duration, colour or impact point could break the arc or leave it up too long or too short. Fix: slash refuses non-Vector3 or non-finite impact points, sanitizes slashSeconds with 1.0 fallback for NaN, infinite or non-positive values, falls back to the tier glow colour on a non-Color3, and uses the sanitized duration for the tween and token-safe hide timer.
+Focus test test_pickaxe_anim_pass1_round17 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 16: spark inputs sanitized (TEST ONLY)**
 
 Fault: bad spark count, duration, colour or impact point could break or overrun the spark burst. Fix: sparks refuses non-Vector3 or non-finite impact points, clamps the floor of sparkCount into the pool size with 12 fallback, rejects non-finite or non-positive sparkSeconds with 0.38 fallback, falls back to the tier glow colour on a non-Color3, and uses token-safe hide timers.

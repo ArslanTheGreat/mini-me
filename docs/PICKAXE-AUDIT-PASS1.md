@@ -100,3 +100,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round16.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 17 — slash inputs sanitized
+- Fault: bad slash duration, colour or impact point could break the arc or leave it up too long or too short.
+- Fix: slash refuses non-Vector3 or non-finite impact points, sanitizes slashSeconds with 1.0 fallback for NaN, infinite or non-positive values, falls back to the tier glow colour on a non-Color3, and uses the sanitized duration for the tween and token-safe hide timer.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round17.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
