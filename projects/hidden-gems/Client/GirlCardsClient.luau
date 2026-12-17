@@ -655,6 +655,10 @@ local function announceCard(girlId)
 		chipName = tostring(girlId)
 	end
 	revealChip.Text = "New card: " .. chipName .. "  -  tap"
+	if girl and type(girl.name) == "string" and not string.find(chipName, "%S") then
+		local chipFallback = (type(girlId) == "string" or type(girlId) == "number") and tostring(girlId) or ""
+		revealChip.Text = "New card: " .. chipFallback .. "  -  tap"
+	end
 	local chipViewW = (workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize.X) or 320
 	if chipViewW ~= chipViewW or chipViewW < 1 then
 		chipViewW = 320

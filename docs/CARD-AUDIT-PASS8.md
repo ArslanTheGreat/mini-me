@@ -122,3 +122,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** return 0 for any value that is not a string or number before the pinned tonumber line in cleanArtId; finite whole positive id checks and artId kept. Pass 7 round 1 guard count is scoped to the bondFraction block now that the same type guard appears in cleanArtId.
 - **Test:** `scripts/test/test_card_pass8_round17.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 4-line cleanArtId type guard present before tonumber. TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - reveal chip whitespace name fallback
+
+- **Fault / gap:** a string name with only spaces survived the empty-name check and put blank text in the reveal chip instead of her id.
+- **Fix:** after the pinned chip text block, replace the label with a safe string or number girlId fallback when the cleaned name has no visible text; chip width clamp and later reveal flags kept.
+- **Test:** `scripts/test/test_card_pass8_round18.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line chip whitespace fallback block present before chipViewW. TEST ONLY, 0 Studio Play frames.
