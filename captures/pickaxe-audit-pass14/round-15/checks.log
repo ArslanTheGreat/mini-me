@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 14 ROUND 15
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass14_round15.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round15  # before fix
+F
+======================================================================
+FAIL: test_hidden_handle_refused_by_swing_and_mining (scripts.test.test_pickaxe_pass14_round15.PickaxePass14Round15Test.test_hidden_handle_refused_by_swing_and_mining)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass14_round15.py", line 22, in test_hidden_handle_refused_by_swing_and_mining
+    self.assertIn(guard, fn)
+AssertionError: 'if (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then' not found in 'local function toolOf(character)\n\tfor _, child in ipairs(character:GetChildren()) do\n\t\t\n\t\tif child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then\n\t\t\tlocal handle = child:FindFirstChild("Handle")\n\t\t\tif handle and handle:IsA("BasePart") then\n\t\t\t\treturn child, handle\n\t\t\tend\n\t\tend\n\tend\n\treturn nil\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round15  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 captures/p14_pickaxe.py 15  # after fix
+----------------------------------------------------------------------
+Ran 478 tests in 0.641s
+
+OK

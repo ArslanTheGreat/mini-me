@@ -127,6 +127,15 @@ end
 
 -- One door for every Shards payout that already exists. The wallet owns the number.
 function DeepWell.addDust(player: Player, amount: number)
+	local n = tonumber(amount)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		local p = profiles[player]
+		if p then
+			return p.dust
+		end
+		return walletShards(player)
+	end
+	amount = n
 	local p = profiles[player]
 	if not p then
 		-- Pass 80: a seam paid 10 and the counter read 0, because this module had no profile for the
@@ -418,9 +427,8 @@ local function buildPortal(): Model
 	part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(140, 134, 124), Enum.Material.Cobblestone)
 
 	-- the glowing surface
-	local face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35 })
-	face.CastShadow = false
-	local faceLight = Instance.new("PointLight")
+	local face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35, CanCollide = false, CanQuery = false, CanTouch = false })
+	face.CastShadow = false	local faceLight = Instance.new("PointLight")
 	faceLight.Name = "PortalGlow"
 	faceLight.Color = Color3.fromRGB(150, 110, 255)
 	faceLight.Range = 30
@@ -465,8 +473,7 @@ local function buildPortal(): Model
 	-- rune stones on the step
 	for i = 1, 4 do
 		local a = (i / 4) * math.pi * 2 + 0.4
-		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(90, 150, 180), Enum.Material.Neon)
-	end
+		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(90, 150, 180), Enum.Material.Neon, { CanCollide = false, CanQuery = false, CanTouch = false })	end
 
 	local rim = Instance.new("Highlight")
 	rim.Name = "Rim"

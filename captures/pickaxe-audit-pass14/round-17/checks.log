@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 14 ROUND 17
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass14_round17.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round17  # before fix
+F
+======================================================================
+FAIL: test_swing_refuses_invalid_health (scripts.test.test_pickaxe_pass14_round17.PickaxePass14Round17Test.test_swing_refuses_invalid_health)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass14_round17.py", line 18, in test_swing_refuses_invalid_health
+    self.assertIn(guard, swing)
+AssertionError: 'if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then' not found in 'local function swing()\n\t\n\tif edgeMenuOpen() then\n\t\treturn\n\tend\n\tlocal ch = player.Character\n\tlocal hum = ch and ch:FindFirstChildOfClass("Humanoid")\n\t\n\tif not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) then\n\t\treturn\n\tend\n\tif hum.Sit == true or hum.PlatformStand == true then\n\t\treturn\n\tend\n\t\n\tif not toolOnCharacter() then\n\t\tprint("[Swing] no pickaxe in hand: bare hand does nothing")\n\t\tPickaxeClip.patternReset(pattern)\n\t\tstopPatternLoop()\n\t\tpublishPattern(0, "idle", false)\n\t\treturn\n\tend\n\tlocal now = os.clock()\n\tif now < nextSwingAt then\n\t\tprint(string.format("[Swing] click ignored: pick cooldown %.2f s left", nextSwingAt - now))\n\t\treturn\n\tend\n\tlocal action, stage = PickaxeClip.patternTap(pattern)\n\tif action == "start" then\n\t\tnextSwingAt = now + swingGap()\n\t\tstartStrike(stage)\n\telse\n\t\tprint(string.format("[Swing] tap during swing stage %d: ignored; one click plays one hit", stage))\n\tend\nend\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round17  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p14_pickaxe.py 17  # after fix
+----------------------------------------------------------------------
+Ran 480 tests in 0.768s
+
+OK

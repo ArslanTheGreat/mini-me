@@ -1,0 +1,94 @@
+## focused pass 12 (20 tests)
+$ python3 -m unittest $(for n in $(seq -w 1 20); do echo scripts.test.test_pickaxe_pass12_round$n; done)
+exit 0
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.002s
+
+OK
+
+## all pickaxe and carry tests (443)
+$ python3 captures/p12_pickaxe.py 20
+exit 0
+...........................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 443 tests in 0.373s
+
+OK
+
+## carry tests (7)
+$ python3 -m unittest scripts.test.test_pickaxe_carry
+exit 0
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK
+
+## carry BETA/map byte parity
+$ cmp projects/hidden-gems-beta/src/client/PickaxeCarry.luau projects/hidden-gems/Client/PickaxeCarry.luau && echo BYTE_IDENTICAL
+exit 0
+BYTE_IDENTICAL
+
+## proof ledger
+$ python3 scripts/proof_ledger.py --check
+exit 0
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 683 rows
+
+## queue
+$ python3 scripts/queue_check.py
+exit 0
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+## day page
+$ python3 scripts/day_page.py --check
+exit 0
+DAY PAGE OK - every place row matches its newest SAVE ACK
+
+## truth
+$ python3 tools/truth_check.py
+exit 0
+truth: 13 names on the place side, 149 scripts in the repo
+drift: 0 name(s) the place has that the repo does not
+place-only, recorded: 7
+missing: 0 script(s) the repo has that the place list does not
+TRUTH OK
+
+## count mirror
+$ python3 -m unittest scripts.test.test_count_mirror
+exit 0
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.692s
+
+OK
+
+## maintain
+$ python3 scripts/maintain.py --check --tests 3209
+exit 0
+maintain: 3209 tests; progress feed, docs and links are consistent
+
+## diff check
+$ git diff --check
+exit 0
+
+
+## full suite (closure tree)
+$ python3 -m unittest discover -s scripts/test
+exit 1 (2 count mirror stale fixed by maintain to 3209; 11 outside-lane failures remain; no pickaxe, carry, sprint wind or movement failure)
+FAIL: test_feed_mirrors_the_real_suite (test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite)
+FAIL: test_readme_mirrors_the_real_suite (test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite)
+FAIL: test_every_push_from_this_date_forward_posts_a_heading (test_every_push_posts.EveryPushPosts.test_every_push_from_this_date_forward_posts_a_heading)
+FAIL: test_stone_row_and_single_spend (test_first_two_minutes_audit.ShopBuyAuditTest.test_stone_row_and_single_spend)
+FAIL: test_every_beta_source_file_has_a_map_copy (test_hl_lm_parity.MapParityTests.test_every_beta_source_file_has_a_map_copy)
+FAIL: test_only_named_map_files_differ_from_beta (test_hl_lm_parity.MapParityTests.test_only_named_map_files_differ_from_beta)
+FAIL: test_finite_guard_before_floor (test_map_pass15_round10.MapPass15Round10.test_finite_guard_before_floor)
+FAIL: test_rush_line_simulation_survives_nan (test_map_pass15_round10.MapPass15Round10.test_rush_line_simulation_survives_nan)
+FAIL: test_secs_uses_finite_guard (test_map_pass15_round10.MapPass15Round10.test_secs_uses_finite_guard)
+FAIL: test_buy_works_only_with_both_currencies (test_map_pass3_round16.MapPass3Round16.test_buy_works_only_with_both_currencies)
+FAIL: test_every_name_the_code_looks_up_is_in_the_tree (test_project_tree.ProjectTree.test_every_name_the_code_looks_up_is_in_the_tree)
+FAIL: test_rush_hud_writes_only_when_values_change (test_round6_audit.Round6Audit.test_rush_hud_writes_only_when_values_change)
+FAIL: test_the_boards_are_not_silent (test_standing_rules.StandingRules.test_the_boards_are_not_silent)
+Ran 3209 tests in 258.016s
+FAILED (failures=13, skipped=5)

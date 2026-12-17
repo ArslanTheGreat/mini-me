@@ -959,6 +959,10 @@ HG.OUTFITTERS = {
         return data
     end,
 }
+HG.GROWTH = {
+    upgrade = function(profile, id) return false, "not used" end,
+    screen = function(profile) return { held = 0, gemkin = {} } end,
+}
 HG.WALLET = {
     balance = function(p, kind)
         if kind == "glimmer" then return HG.WALLET_GLIMMER end
@@ -1043,6 +1047,9 @@ def _shop_spec() -> str:
     shop = shop.replace(
         'local WalletMod = require(script.Parent:WaitForChild("Wallet"))',
         "local WalletMod = HG.WALLET")
+    shop = shop.replace(
+        'local Growth = require(script.Parent.Parent:WaitForChild("GemGrowth"))',
+        "local Growth = HG.GROWTH")
     ladder = text(SHARED / "PickaxeLadder.luau")
     modules = '''
 local PickaxeLadderMod = (function()

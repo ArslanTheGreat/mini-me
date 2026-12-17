@@ -31,6 +31,24 @@ PickaxeSwing.R6_WRITER = "shoulder C0 in BindToRenderStep after Animator"
 local active = {} -- character -> state
 local anchors = {} -- character -> the joint pose at equip, so a swing cannot build on a swing
 
+local function finiteCFrame(cf): boolean
+	if typeof(cf) ~= "CFrame" then
+		return false
+	end
+	local ok, x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22 = pcall(function()
+		return cf:GetComponents()
+	end)
+	if not ok then
+		return false
+	end
+	for _, n in ipairs({ x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22 }) do
+		if type(n) ~= "number" or n ~= n or n == math.huge or n == -math.huge then
+			return false
+		end
+	end
+	return true
+end
+
 local function handOf(character)
 	return character:FindFirstChild("Right Arm")
 end
@@ -47,10 +65,14 @@ end
 
 local function toolOf(character)
 	for _, child in ipairs(character:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+		-- Pass 13 round 11: a disabled pickaxe cannot swing or measure as a live tool.
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
-				return child, handle
+				-- Pass 14 round 15: a hidden handle is not a visible pickaxe in hand.
+				if (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then
+					return child, handle
+				end
 			end
 		end
 	end
@@ -210,6 +232,18 @@ function PickaxeSwing.attach(tool, character)
 	if not character or not tool or not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return nil
 	end
+	-- Pass 14 round 12: a detached or destroyed character cannot anchor a swing grip.
+	if not character.Parent then
+		return nil
+	end
+	-- Pass 14 round 11: a disabled or locked pickaxe cannot anchor the swing grip.
+	if tool.Enabled == false then
+		return nil
+	end
+	-- Pass 13 round 16: an unequipped pickaxe in the Backpack cannot anchor the swing grip.
+	if tool.Parent ~= character then
+		return nil
+	end
 	local handle = tool:FindFirstChild("Handle")
 	if not handle or not handle:IsA("BasePart") then
 		return nil
@@ -217,6 +251,11 @@ function PickaxeSwing.attach(tool, character)
 	local joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)
 	if joint and anchors[character] == nil then
 		anchors[character] = joint.C0
+	end
+	-- Pass 14 round 13: a non-finite shoulder C0 cannot become the swing anchor or writer base.
+	if joint and (not finiteCFrame(joint.C0) or not finiteCFrame(anchors[character])) then
+		anchors[character] = nil
+		return nil
 	end
 	return joint
 end
@@ -274,6 +313,11 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	-- Pass 13 round 15: non-number Health cannot be compared with zero; refuse it safely.
+	if hum and type(hum.Health) ~= "number" then
+		print("[Swing] no living Humanoid: no swing")
+		return 0
+	end
 	if not hum or hum.Health <= 0 then
 		print("[Swing] no living Humanoid: no swing")
 		return 0
@@ -281,6 +325,11 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	-- Pass 8 round 7: NaN health is a number but not a living body.
 	local liveHealth = hum.Health
 	if type(liveHealth) == "number" and not (liveHealth > 0) then
+		print("[Swing] no living Humanoid: no swing")
+		return 0
+	end
+	-- Pass 14 round 8: an infinite Health is not a living body either.
+	if type(liveHealth) == "number" and (liveHealth == math.huge or liveHealth == -math.huge) then
 		print("[Swing] no living Humanoid: no swing")
 		return 0
 	end
@@ -370,6 +419,8 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	measure(character, state, "Rest")
 	if not writerBound and type(RunService.BindToRenderStep) == "function" then
 		writerBound = true
+		-- Pass 14 round 14: a failed render bind must reset the guard so a later swing can retry.
+		local ok = pcall(function()
 		RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY, function()
 			for who, current in pairs(active) do
 				local live = current.r6 and current.shoulder
@@ -388,6 +439,10 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 				end
 			end
 		end)
+		end)
+		if not ok then
+			writerBound = false
+		end
 	end
 	print(string.format("[Swing] %s stage %d %s: %s", state.kind, stage, strike.name, state.source))
 	return PickaxeClip.LENGTH
@@ -418,6 +473,12 @@ RunService.PreSimulation:Connect(function(dt)
 			active[character] = nil
 			continue
 		end
+		-- Pass 14 round 6: a non-number Health mid-swing is not a living body; release at once.
+		if hum and type(hum.Health) ~= "number" then
+			PickaxeSwing.release(character)
+			active[character] = nil
+			continue
+		end
 		if hum and type(hum.Health) == "number" and hum.Health <= 0 then
 			PickaxeSwing.release(character)
 			active[character] = nil
@@ -431,6 +492,12 @@ RunService.PreSimulation:Connect(function(dt)
 		end
 		-- Pass 10 round 4: a body that sits or ragdolls mid-swing releases the pose at once.
 		if hum.Sit == true or hum.PlatformStand == true then
+			PickaxeSwing.release(character)
+			active[character] = nil
+			continue
+		end
+		-- Pass 14 round 7: a pickaxe unequipped or disabled mid-swing cancels the swing at once.
+		if not toolOf(character) then
 			PickaxeSwing.release(character)
 			active[character] = nil
 			continue
@@ -558,6 +625,10 @@ function PickaxeSwing.flatAimYaw(aim): number?
 	if flat.Magnitude < 0.0001 then
 		return nil
 	end
+	-- Pass 14 round 10: huge finite components can overflow the flat magnitude; refuse before Unit makes NaN.
+	if flat.Magnitude == math.huge or flat.Magnitude ~= flat.Magnitude then
+		return nil
+	end
 	flat = flat.Unit
 	return math.deg(math.atan2(-flat.X, -flat.Z))
 end
@@ -572,7 +643,18 @@ function PickaxeSwing.faceAim(character, aim): boolean
 	if not hum then
 		return false
 	end
+	-- Pass 13 round 3: a non-number Health cannot be treated as a living body to turn.
+	if hum and type(hum.Health) ~= "number" then
+		return false
+	end
+	if not hum then
+		return false
+	end
 	if hum and type(hum.Health) == "number" and not (hum.Health > 0) then
+		return false
+	end
+	-- Pass 14 round 9: an infinite Health is not a living body to turn.
+	if hum and type(hum.Health) == "number" and (hum.Health == math.huge or hum.Health == -math.huge) then
 		return false
 	end
 	if hum and (hum.Sit == true or hum.PlatformStand == true) then

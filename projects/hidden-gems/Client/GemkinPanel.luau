@@ -118,6 +118,7 @@ local list = Instance.new("ScrollingFrame")
 list.Name = "List"
 list.BackgroundTransparency = 1
 list.BorderSizePixel = 0
+list.ClipsDescendants = true
 list.Position = UDim2.fromOffset(14, 52)
 list.Size = UDim2.new(1, -28, 1, -64)
 list.ScrollBarThickness = 6
@@ -134,6 +135,12 @@ local close = CloseButton.make(panel)
 
 local busy = false
 local focus = nil
+
+local function fitPanel()
+	local camera = workspace.CurrentCamera
+	local vh = camera and camera.ViewportSize.Y or 720
+	panel.Size = UDim2.fromOffset(PANEL_W, math.min(PANEL_H, math.max(220, vh - 16)))
+end
 
 -- At boot the shop publishes its remotes a moment after the player arrives, so the screen waits for
 -- the folder instead of telling the player it is missing.
@@ -154,7 +161,7 @@ end
 
 local function draw(answer)
 	for _, child in ipairs(list:GetChildren()) do
-		if child:IsA("Frame") or child:IsA("TextButton") then
+		if child ~= stack then
 			child:Destroy()
 		end
 	end
@@ -228,6 +235,7 @@ local function draw(answer)
 					action.Text = "UPGRADE"
 					return
 				end
+				focus = entry.id
 				draw(answer2)
 				note.Text = answer2.line or ""
 				print(string.format("[Gemkin] %s -> %s", entry.id, tostring(answer2.line)))
@@ -235,19 +243,29 @@ local function draw(answer)
 		end
 	end
 	if focusIndex then
-		list.CanvasPosition = Vector2.new(0, (focusIndex - 1) * (ROW_H + 8))
+		local targetY = (focusIndex - 1) * (ROW_H + 8)
+		task.defer(function()
+			if list.Parent then
+				list.CanvasPosition = Vector2.new(0, targetY)
+			end
+		end)
 	end
 end
 
 local function closePanel()
 	panel.Visible = false
 	_G.HG_gemkinOpen = false
+	if gui:GetAttribute("EdgeMenu") == "GEMKIN" then
+		gui:SetAttribute("EdgeMenu", nil)
+	end
 end
 
 local function openPanel(id)
 	focus = type(id) == "string" and id or nil
+	fitPanel()
 	panel.Visible = true
 	_G.HG_gemkinOpen = true
+	gui:SetAttribute("EdgeMenu", "GEMKIN")
 	note.Text = "Reading your Gemkin…"
 	local answer, why = ask(nil)
 	if not answer then
@@ -278,7 +296,12 @@ task.defer(function()
 end)
 local camera = workspace.CurrentCamera
 if camera then
-	camera:GetPropertyChangedSignal("ViewportSize"):Connect(placeButton)
+	camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+		placeButton()
+		if panel.Visible then
+			fitPanel()
+		end
+	end)
 end
 print("[Gemkin] button ready above the bottom row, panel hidden")
 return "GemkinPanel ready"

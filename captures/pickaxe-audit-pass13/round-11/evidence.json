@@ -1,0 +1,38 @@
+{
+  "pass": 13,
+  "round": 11,
+  "title": "PickaxeSwing.toolOf refuses a disabled pickaxe",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "toolOf accepted a pickaxe with Tool.Enabled false, so a direct swing or the swing tool measure could still use a disabled pickaxe.",
+  "fix": "toolOf now requires child.Enabled ~= false in addition to ToolId pickaxe and a BasePart Handle.",
+  "test_file": "scripts/test/test_pickaxe_pass13_round11.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass13_round11",
+  "pickaxe_tests": 454,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 454 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass13/round-11/checks.log",
+    "captures/pickaxe-audit-pass13/round-11/evidence.json",
+    "captures/pickaxe-audit-pass13/round-11/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+    "projects/hidden-gems/Shared/PickaxeSwing.luau",
+    "scripts/test/test_pickaxe_pass13_round11.py"
+  ]
+}

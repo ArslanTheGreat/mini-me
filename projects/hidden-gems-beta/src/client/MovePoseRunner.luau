@@ -183,11 +183,11 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	if humanoid.AutoRotate then
 		humanoid.AutoRotate = false
 	end
-	local moving = (moveX * moveX + moveZ * moveZ) > 0.0001
+	local moving = (moveX * moveX + moveZ * moveZ) > 0.0001; if moveX ~= moveX or moveZ ~= moveZ or math.abs(moveX) == math.huge or math.abs(moveZ) == math.huge then moveX, moveZ, moving = 0, 0, false end
 	local travel = math.deg(math.atan2(-moveX, -moveZ))
 	local camera = workspace.CurrentCamera
 	local cameraYaw = 0 -- pass 5: no camera reads world forward, not travel
-	if camera then local look = camera.CFrame.LookVector
+	if camera then local look = camera.CFrame.LookVector; if look.X ~= look.X or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Z) == math.huge then look = Vector3.new(0, 0, -1) end
 		if math.abs(look.X) + math.abs(look.Z) > 0.001 then
 			-- pass 4: a vertical camera has no flat look; the else reads screen-up, line anchors kept
 			cameraYaw = math.deg(math.atan2(-look.X, -look.Z))
@@ -270,7 +270,7 @@ function MovePoseRunner.walkReverse(runner)
 	local backward = runner.backward == true
 	for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
 		if track.Name == "WalkAnim" or track.Name == "RunAnim" then
-			local speed = track.Speed
+			local speed = tonumber(track.Speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
 			if backward and speed > 0 then
 				track:AdjustSpeed(-speed)
 			elseif not backward and speed < 0 then
@@ -442,7 +442,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	if not humanoid or not humanoid.Parent or not root or not root.Parent or not (type(humanoid.Health) == "number" and humanoid.Health > 0) then
 		MovePoseRunner.detach(runner.character)
 		return 0
-	end; do local align = runner["turn" .. "Align"]; if humanoid.Sit == true or humanoid.PlatformStand == true then runner.lastPos = root.Position; runner.speedRaw = 0; runner.stateSpeed = 0; runner.leanDeg = 0; runner.state.leanSpeed = 0; runner.state.outLean = 0; runner.state.speed = 0; runner.state.trueSpeed = 0; runner.state.outSpeed = 0; runner.state.sprint = 0; runner.state.outSprint = 0; runner.state.sprintInput = false; runner.state.beat = 0; runner.state.beatLeft = 0; runner.state.outFov = MovePose.FOV.base; runner.state.outYaw = runner.state.yaw; if align then align.Enabled = false end; if MovePoseRunner.fovCharacter == runner.character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; local pauseCam = workspace.CurrentCamera; if pauseCam and math.abs(pauseCam.FieldOfView - MovePose.FOV.base) > 0.05 then pauseCam.FieldOfView = MovePose.FOV.base end end; local pauseChar, pauseState = runner.character, runner.state; publish(pauseChar, pauseState); return 0 end; if align and align.Enabled == false then align.Enabled = true end end
+	end; do local align = runner["turn" .. "Align"]; if humanoid.Sit == true or humanoid.PlatformStand == true then runner.lastPos = root.Position; runner.speedRaw = 0; runner.stateSpeed = 0; runner.leanDeg = 0; runner.state.leanSpeed = 0; runner.state.outLean = 0; runner.state.speed = 0; runner.state.trueSpeed = 0; runner.state.outSpeed = 0; runner.state.sprint = 0; runner.state.outSprint = 0; runner.state.sprintInput = false; runner.state.beat = 0; runner.state.beatLeft = 0; runner.state.outFov = MovePose.FOV.base; runner.state.outYaw = runner.state.yaw; runner.state.outDirection = "forward"; runner.state.outStride = 0; runner.state.outBank = 0; runner.state.outWaist = 0; runner.state.outArmOpen = 0; runner.state.outTuck = 0; runner.state.outLift = 0; runner.state.turnBank = 0; runner.backward = false; if align then align.Enabled = false end; if MovePoseRunner.fovCharacter == runner.character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; local pauseCam = workspace.CurrentCamera; if pauseCam and math.abs(pauseCam.FieldOfView - MovePose.FOV.base) > 0.05 then pauseCam.FieldOfView = MovePose.FOV.base end end; local pauseChar, pauseState = runner.character, runner.state; publish(pauseChar, pauseState); return 0 end; if align and align.Enabled == false then align.Enabled = true end end
 	local move = humanoid.MoveDirection
 	-- PASS 180: THE TRUE GROUND SPEED. Not a velocity component, not a walk speed, and not a value this runner
 	-- sets for itself: the ground the body actually covered since the last frame, over the time it took. That
@@ -541,7 +541,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- PASS 316: THE DOUBLE JUMP TUCK. PlayerMoves stamps `HG_DoubleJumpAt` on the second jump only. While
 	-- the body is in the air, `MovePose.tuckAt` plays one 0.20 s tuck (peak at 0.10 s) and returns to 0.
 	-- `HG_TuckHold` is a proof-only NumberValue that pins the tuck time for a still; normal play has none.
-	local doubleAt = tonumber(runner.character:GetAttribute("HG_DoubleJumpAt")) or 0
+	local doubleAt = tonumber(runner.character:GetAttribute("HG_DoubleJumpAt")) or 0; if doubleAt ~= doubleAt or math.abs(doubleAt) == math.huge or doubleAt < 0 then doubleAt = 0 end
 	local hold = ReplicatedStorage:FindFirstChild("HG_TuckHold")
 	local held = hold and hold:IsA("NumberValue")
 	local elapsed = if held then hold.Value elseif doubleAt > 0 then os.clock() - doubleAt else -1

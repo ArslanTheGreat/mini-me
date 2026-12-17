@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 14 ROUND 09
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass14_round09.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round09  # before fix
+F
+======================================================================
+FAIL: test_face_aim_refuses_infinite_health (scripts.test.test_pickaxe_pass14_round09.PickaxePass14Round09Test.test_face_aim_refuses_infinite_health)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass14_round09.py", line 18, in test_face_aim_refuses_infinite_health
+    self.assertIn(guard, fn)
+AssertionError: 'if hum and type(hum.Health) == "number" and (hum.Health == math.huge or hum.Health == -math.huge) then' not found in 'function PickaxeSwing.faceAim(character, aim): boolean\n\t\n\tif not character or not character.Parent or not aim then\n\t\treturn false\n\tend\n\tlocal hum = character:FindFirstChildOfClass("Humanoid")\n\t\n\tif not hum then\n\t\treturn false\n\tend\n\t\n\tif hum and type(hum.Health) ~= "number" then\n\t\treturn false\n\tend\n\tif not hum then\n\t\treturn false\n\tend\n\tif hum and type(hum.Health) == "number" and not (hum.Health > 0) then\n\t\treturn false\n\tend\n\tif hum and (hum.Sit == true or hum.PlatformStand == true) then\n\t\treturn false\n\tend\n\tlocal root = character:FindFirstChild("HumanoidRootPart")\n\tif not root or not root:IsA("BasePart") then\n\t\treturn false\n\tend\n\t\n\tlocal rootPos = root.Position\n\tif rootPos.X ~= rootPos.X or rootPos.Y ~= rootPos.Y or rootPos.Z ~= rootPos.Z\n\t\tor rootPos.X == math.huge or rootPos.X == -math.huge or rootPos.Y == math.huge or rootPos.Y == -math.huge\n\t\tor rootPos.Z == math.huge or rootPos.Z == -math.huge then\n\t\treturn false\n\tend\n\tlocal deg = PickaxeSwing.flatAimYaw(aim)\n\tif deg == nil then\n\t\treturn false\n\tend\n\tlocal rad = math.rad(deg)\n\tlocal align = root:FindFirstChild("HG_Turn")\n\tif align and align:IsA("AlignOrientation") then\n\t\talign.CFrame = CFrame.Angles(0, rad, 0)\n\tend\n\troot.CFrame = CFrame.new(root.Position) * CFrame.Angles(0, rad, 0)\n\tcharacter:SetAttribute("HG_SwingFaceYaw", deg)\n\treturn true\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round09  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p14_pickaxe.py 9  # after fix
+----------------------------------------------------------------------
+Ran 472 tests in 1.094s
+
+OK

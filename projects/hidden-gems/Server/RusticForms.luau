@@ -198,6 +198,9 @@ end
 local function hide(part)
 	part.Transparency = 1
 	part.CastShadow = false
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
 	part:SetAttribute("HG_HidBy", "RusticForms")
 end
 
@@ -292,6 +295,10 @@ function Forms.rocks()
 					end
 					d.Transparency = 1
 					d.CastShadow = false
+					d.CanCollide = false
+					d.CanQuery = false
+					d.CanTouch = false
+					d:SetAttribute("HG_HidBy", "RusticForms")
 					hidden += 1
 				end
 			end

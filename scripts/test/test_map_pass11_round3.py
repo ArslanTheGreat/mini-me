@@ -15,7 +15,7 @@ AREA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "AreaLight.lu
 SHIM = r"""
 local OUT = {}
 Color3 = { fromRGB = function(r, g, b) return { R = r / 255, G = g / 255, B = b / 255 } end }
-Enum = { Material = { SmoothPlastic = "SmoothPlastic" }, NormalId = { Bottom = "Bottom" } }
+Enum = { Material = { SmoothPlastic = "SmoothPlastic" }, NormalId = { Bottom = "Bottom" }, RaycastFilterType = { Exclude = "Exclude" } }
 local realPrint = print
 print = function(...)
   local parts = {}
@@ -33,6 +33,7 @@ local function v3(x, y, z)
 end
 Vector3 = { new = v3 }
 CFrame = { new = function(a, b) return { Position = a } end }
+RaycastParams = { new = function() return {} end }
 local LAST_FOLDER = nil
 local function newProxy(cls)
   local data = { _class = cls, _children = {}, Enabled = true, CastShadow = true, Transparency = 0 }

@@ -108,6 +108,7 @@ function Parkour.clear(state)
 	if not state then
 		return false
 	end
+	state.cooldown = if type(state.cooldown) == "table" then state.cooldown else {}
 	for _, key in ipairs(COOLDOWNS) do
 		state.cooldown[key] = 0
 	end
@@ -115,6 +116,10 @@ function Parkour.clear(state)
 	state.t = 0
 	state.height = 0
 	state.speed = Parkour.CFG.walk
+	state.dir = { x = 0, z = -1 }
+	state.uses = Parkour.CFG.dash.uses
+	state.energy = 1
+	state.wasGrounded = true
 	state.boosting = false
 	state.ended = nil
 	state.phase = nil
@@ -209,6 +214,23 @@ function Parkour.canVault(obstacle): boolean
 	return true
 end
 
+-- Can this wall start or hold a wall run? It must be within reach and, when a normal is given, no more than
+-- 30 degrees off vertical. A missing normal keeps the older plain-wall API working.
+function Parkour.canWallRun(wall): boolean
+	local W = Parkour.CFG.wallRun
+	if not W.on or type(wall) ~= "table" then
+		return false
+	end
+	local distance = tonumber(wall.distance)
+	if distance == nil or distance ~= distance or math.abs(distance) == math.huge or distance < 0 or distance > 4.0 then
+		return false
+	end
+	if wall.normal ~= nil and Parkour.wallTilt(wall) > 30 then
+		return false
+	end
+	return true
+end
+
 -- One frame. `input` is a plain table:
 --   sprint, jump, dive (a direction press), boost (held), dash (pressed this frame),
 --   grounded, speed, fallSpeed, move = {x, z}, obstacle, wall = {distance, normal = {x, y, z}, top},
@@ -219,6 +241,22 @@ function Parkour.step(state, input, dt)
 	local CFG = Parkour.CFG
 	input = input or {}
 	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
+	if type(state.mode) ~= "string" or not table.find(Parkour.MODES, state.mode) then state.mode = "ground" end
+	state.cooldown = if type(state.cooldown) == "table" then state.cooldown else {}
+	for _, key in ipairs(COOLDOWNS) do
+		local cd = tonumber(state.cooldown[key]) or 0; if cd ~= cd or math.abs(cd) == math.huge or cd < 0 then cd = 0 end; state.cooldown[key] = cd
+	end
+	local uses = tonumber(state.uses) or CFG.dash.uses; if uses ~= uses or math.abs(uses) == math.huge or uses < 0 then uses = CFG.dash.uses end; state.uses = math.floor(uses)
+	local energy = tonumber(state.energy) or 1; if energy ~= energy or math.abs(energy) == math.huge then energy = 1 end; state.energy = math.clamp(energy, 0, 1)
+	if type(state.wasGrounded) ~= "boolean" then state.wasGrounded = true end
+	local t = tonumber(state.t) or 0; if t ~= t or math.abs(t) == math.huge or t < 0 then t = 0 end; state.t = t
+	local h = tonumber(state.height) or 0; if h ~= h or math.abs(h) == math.huge or h < 0 then h = 0 end; state.height = h
+	if type(state.dir) ~= "table" then state.dir = { x = 0, z = -1 } end
+	local dx = tonumber(state.dir.x) or 0; if dx ~= dx or math.abs(dx) == math.huge then dx = 0 end
+	local dz = tonumber(state.dir.z) or 0; if dz ~= dz or math.abs(dz) == math.huge then dz = 0 end
+	if dx == 0 and dz == 0 then dx, dz = 0, -1 end
+	state.dir = { x = dx, z = dz }
+	if type(state.boosting) ~= "boolean" then state.boosting = false end
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
 	local dir = unit(input.move) or state.dir
@@ -230,7 +268,7 @@ function Parkour.step(state, input, dt)
 		return {
 			mode = "off", speed = math.clamp(inSpeed, CFG.walk, Parkour.MAX_SPEED), dir = dir,
 			lift = 0, height = 0, jump = false, allowedJump = input.grounded == true, ended = nil,
-			stance = "stand", stamina = 0, staminaScale = 0, stanceHeight = 0,
+			stance = "stand", stamina = 0, staminaScale = 0, stanceHeight = 0, boosting = false,
 		}
 	end
 
@@ -253,9 +291,11 @@ function Parkour.step(state, input, dt)
 	end
 
 	-- boost: held, drains, ends when empty and cannot restart until it refills past the start line
-	if input.boost and CFG.boost.on and state.energy >= CFG.boost.minStart then
+	if not CFG.boost.on then
+		state.boosting = false
+	elseif input.boost == true and state.energy >= CFG.boost.minStart then
 		state.boosting = true
-	elseif not input.boost then
+	elseif input.boost ~= true then
 		state.boosting = false
 	end
 	if state.boosting then
@@ -299,7 +339,7 @@ function Parkour.step(state, input, dt)
 		local S = CFG.slide
 		state.speed = math.max(state.speed - S.decay * dt, S.floor)
 		if not S.on or not grounded then
-			state.mode = "ground"
+			state.mode = if grounded then "ground" else "air"
 			state.height = 0
 			state.cooldown.slide = S.cooldown
 			state.ended = "slide"
@@ -309,6 +349,7 @@ function Parkour.step(state, input, dt)
 			state.mode = "air"
 			state.t = 0
 			state.height = 0
+			state.cooldown.slide = S.cooldown
 			state.ended = "slide"
 		elseif input.dive and CFG.roll.on and state.cooldown.roll <= 0 then
 			-- a direction press out of a slide is a roll, and the slide's speed carries into it
@@ -337,7 +378,10 @@ function Parkour.step(state, input, dt)
 		state.speed = math.max(state.speed, V.speed)
 		if state.vaultDir then
 			-- The stick took over at the start: steering during the vault cannot turn the arc.
-			state.dir = state.vaultDir
+			local vx = tonumber(state.vaultDir.x) or 0; if vx ~= vx or math.abs(vx) == math.huge then vx = 0 end
+			local vz = tonumber(state.vaultDir.z) or 0; if vz ~= vz or math.abs(vz) == math.huge then vz = 0 end
+			if vx == 0 and vz == 0 then vx, vz = 0, -1 end
+			state.dir = { x = vx, z = vz }
 		end
 		if not V.on or state.t <= 1e-6 then
 			state.mode = if grounded then "ground" else "air"
@@ -356,7 +400,7 @@ function Parkour.step(state, input, dt)
 	elseif state.mode == "wallrun" then
 		local W = CFG.wallRun
 		local wall = input.wall
-		if not W.on or state.t <= 0 or grounded or wall == nil then
+		if not W.on or state.t <= 0 or grounded or not Parkour.canWallRun(wall) then
 			state.mode = if grounded then "ground" else "air"
 			state.cooldown.wallrun = W.cooldown
 			state.ended = "wallrun"
@@ -392,7 +436,7 @@ function Parkour.step(state, input, dt)
 	-- Climb starts when forward is held into a valid wall. It comes before the other ground moves so holding
 	-- forward at a wall always climbs; no extra key is needed to enter the mantle.
 	if state.ended == nil and CFG.climb.on and input.forward == true and Parkour.canClimb(input.wall)
-		and (state.mode == "ground" or state.mode == "air" or state.mode == "crouch" or state.mode == "prone") then
+		and grounded and (state.mode == "ground" or state.mode == "crouch" or state.mode == "prone") then
 		local C = CFG.climb
 		local wall = input.wall
 		local nx, ny, nz = wallNormal(wall)
@@ -459,6 +503,7 @@ function Parkour.step(state, input, dt)
 	end
 
 	-- starting a move, in priority order: dash, slide, roll
+	local fallSpeed = tonumber(input.fallSpeed) or 0; if fallSpeed ~= fallSpeed or math.abs(fallSpeed) == math.huge then fallSpeed = 0 end
 	if state.ended == nil then
 		if CFG.dash.on and (state.mode == "ground" or state.mode == "air") and input.dash
 			and state.uses > 0 and state.cooldown.dash <= 0 then
@@ -467,7 +512,7 @@ function Parkour.step(state, input, dt)
 			state.uses = state.uses - 1
 			state.cooldown.dash = CFG.dash.cooldown
 			state.speed = math.max(state.speed, CFG.dash.speed)
-		elseif CFG.slide.on and state.mode == "ground" and grounded and input.sprint
+		elseif CFG.slide.on and state.mode == "ground" and grounded and (input.slide == true or input.sprint == true)
 			and state.speed >= CFG.slide.minSpeed and state.cooldown.slide <= 0 then
 			state.mode = "slide"
 			state.t = CFG.slide.time
@@ -480,11 +525,12 @@ function Parkour.step(state, input, dt)
 			state.cooldown.roll = CFG.roll.cooldown
 			state.height = 0
 		elseif CFG.roll.on and state.mode == "ground" and grounded and landed
-			and (input.fallSpeed or 0) >= CFG.roll.minFall and state.cooldown.roll <= 0 then
+			and fallSpeed >= CFG.roll.minFall and state.cooldown.roll <= 0 then
 			state.mode = "roll"
 			state.t = CFG.roll.time
 			state.cooldown.roll = CFG.roll.cooldown
-		elseif CFG.wallRun.on and state.mode == "air" and not grounded and input.wall
+			state.height = 0
+		elseif CFG.wallRun.on and state.mode == "air" and not grounded and Parkour.canWallRun(input.wall)
 			and state.speed >= CFG.wallRun.minSpeed and state.cooldown.wallrun <= 0 then
 			state.mode = "wallrun"
 			state.t = CFG.wallRun.time
@@ -537,6 +583,7 @@ function Parkour.step(state, input, dt)
 
 	return {
 		mode = state.mode,
+		boosting = state.boosting,
 		speed = planSpeed,
 		dir = state.dir,
 		lift = planLift,

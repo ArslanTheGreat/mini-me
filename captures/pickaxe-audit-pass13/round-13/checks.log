@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 13 ROUND 13
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass13_round13.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round13  # before fix
+F
+======================================================================
+FAIL: test_tool_id_change_detaches_and_unbinds (scripts.test.test_pickaxe_pass13_round13.PickaxePass13Round13Test.test_tool_id_change_detaches_and_unbinds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass13_round13.py", line 17, in test_tool_id_change_detaches_and_unbinds
+    self.assertIn('tool:GetAttributeChangedSignal("ToolId"):Connect(function()', fn)
+AssertionError: 'tool:GetAttributeChangedSignal("ToolId"):Connect(function()' not found in 'local function bindTool(tool)\n\tif not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then\n\t\treturn\n\tend\n\tbound[tool] = true\n\n\t\n\t\n\n\ttool.Equipped:Connect(function()\n\t\tlocal char = player.Character\n\t\tif not char then\n\t\t\treturn\n\t\tend\n\t\tif tool.Parent ~= char or player.Character ~= char then\n\t\t\treturn\n\t\tend\n\t\tfit(tool)\n\t\tequippedChar[tool] = char\n\t\tPickaxeSwing.attach(tool, char)\n\t\tPickaxeSwing.idle(char)\n\t\tPickaxeCarry.attach(tool, char)\n\t\tlocal handle = tool:FindFirstChild("Handle")\n\t\tprint(string.format("[Pick] %s equipped: %s studs, joint on Handle, track %.2f s",\n\t\t\ttool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))\n\tend)\n\n\ttool.Unequipped:Connect(function()\n\t\tlocal char = equippedChar[tool] or player.Character\n\t\tequippedChar[tool] = nil\n\t\tPickaxeSwing.detach(tool, char)\n\t\tPickaxeCarry.detach(tool, char)\n\t\tprint(string.format("[Pick] %s put away: joint released, frame loop stopped", tool.Name))\n\tend)\nend\n\n\n\n\nlocal noticeMutedUntil = 0\n\nnoticeMutedUntil = os.clock() + 1.0\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round13  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p13_pickaxe.py 13  # after fix
+----------------------------------------------------------------------
+Ran 456 tests in 0.334s
+
+OK

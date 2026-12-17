@@ -1,0 +1,69 @@
+{
+  "pass": 12,
+  "status": "TEST ONLY",
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "time_central": "2026-12-17 01:36",
+  "round_base": "bbff3bce",
+  "round_20": "1751d02a",
+  "round_hashes": {
+    "1": "64391894",
+    "2": "68b9bb1f",
+    "3": "801db5a1",
+    "4": "5983c437",
+    "5": "0c76df52",
+    "6": "3eeddd66",
+    "7": "6643f23c",
+    "8": "31093483",
+    "9": "2e9b7d96",
+    "10": "fa1139e9",
+    "11": "d7640e51",
+    "12": "7accf3f0",
+    "13": "51ba7b68",
+    "14": "76273508",
+    "15": "d1d28845",
+    "16": "e9b8e7c9",
+    "17": "c61a8020",
+    "18": "56f1c8eb",
+    "19": "83fd9249",
+    "20": "1751d02a"
+  },
+  "carry_faults_fixed": 20,
+  "pickaxe_tests": 443,
+  "pass12_tests": 20,
+  "carry_parity": {
+    "beta": "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "map": "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "byte_identical": true
+  },
+  "full_suite": {
+    "ran": 3209,
+    "seconds": 258.016,
+    "failures": 13,
+    "skipped": 5,
+    "count_mirror_failures_fixed_by_maintain": 2,
+    "outside_lane_failures": 11,
+    "pickaxe_or_carry_failures": []
+  },
+  "ledger": {
+    "play_frame_rows": 0,
+    "pc_only_rows": 4,
+    "test_only_rows": 683
+  },
+  "owed_play": [
+    "clip 8860 swing-match frames",
+    "Master's MP4 comparison",
+    "carry idle/walk/sprint/jump frames",
+    "~0.2 s blend into all three swings and back",
+    "clean unequip/backpack/death/respawn with no floating pickaxe",
+    "R6 rows 7 and 10 OPEN"
+  ],
+  "unchanged": [
+    "SAVE-LOCK.md",
+    "Boofy 13 read-only files",
+    "gait R3 7aef911e",
+    "EXCUSED",
+    "test_every_push_posts named-red"
+  ]
+}

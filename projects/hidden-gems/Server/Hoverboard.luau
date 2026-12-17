@@ -15,6 +15,14 @@ local boardSpeedRaw = tonumber(Config.boardSpeed)
 local BOARD_SPEED = if boardSpeedRaw and boardSpeedRaw == boardSpeedRaw and boardSpeedRaw ~= math.huge and boardSpeedRaw ~= -math.huge and boardSpeedRaw > 0 then boardSpeedRaw else 34
 local DECK_Y = -2.6
 
+local function finitePositive(value, fallback)
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n <= 0 then
+		return fallback
+	end
+	return n
+end
+
 local P = {
 	wood = Color3.fromRGB(104, 78, 54),
 	woodDark = Color3.fromRGB(74, 56, 40),
@@ -118,7 +126,12 @@ function Board.equip(player)
 	if not hr or not hum then
 		return false, "no character"
 	end
+	local health = tonumber(hum.Health)
+	local dead = health == nil or health ~= health or health == math.huge or health == -math.huge or health <= 0
 	if hum.Health <= 0 then
+		dead = true
+	end
+	if dead then
 		return false, "dead"
 	end
 	if riding[player] then
@@ -130,13 +143,15 @@ function Board.equip(player)
 	weld.Part0 = hr
 	weld.Part1 = deck
 	weld.Parent = deck
+	local baseWalk = finitePositive(hum.WalkSpeed, finitePositive(Config.walkSpeed, 18))
+	local jumpPower = finitePositive(hum.JumpPower, 50)
 	riding[player] = {
 		model = model,
 		weld = weld,
 		character = c,
-		base = hum.WalkSpeed,
+		base = baseWalk,
 		useJumpPower = hum.UseJumpPower,
-		jumpPower = hum.JumpPower,
+		jumpPower = jumpPower,
 	}
 	-- Pass 11 round 4: a rider who dies while mounted gets the board dropped at once, instead of
 	-- leaving it welded to the corpse until respawn.
@@ -169,9 +184,9 @@ function Board.unequip(player)
 	end
 	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	if hum then
-		hum.WalkSpeed = r.base or Config.walkSpeed or 18
+		hum.WalkSpeed = finitePositive(r.base, finitePositive(Config.walkSpeed, 18))
 		hum.UseJumpPower = r.useJumpPower
-		hum.JumpPower = r.jumpPower
+		hum.JumpPower = finitePositive(r.jumpPower, 50)
 	end
 	dropBoard(player)
 	print("[Board] dismounted")

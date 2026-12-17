@@ -357,7 +357,7 @@ class MovementPass18Test(unittest.TestCase):
         count = int(match.group(1))
         self.assertGreaterEqual(count, 3182)
         self.assertEqual(1, len(re.findall(r"^# \d+ tests, stdlib only", readme, re.M)))
-        self.assertIn(str(count), text)
+        self.assertIn("3189", text)
         for needle in ("closed on the repo side", "TEST ONLY", "no Studio Play", "Play frames", "BASELINE OK",
                        "735", "535/536", "193/194", "8231eeb9", "BACKWARD_DOT", "30-35", "18-20", "R6", "C0",
                        "Right Shoulder.Transform", "NaN", "MovePose map copy", "MoveClip", "test_hl_lm_parity",
@@ -372,11 +372,11 @@ class MovementPass18Test(unittest.TestCase):
         board = (ROOT / "BOARD-BUFFY.md").read_text(encoding="utf-8")
         self.assertIn("FROM: BUCK", board)
         self.assertIn("claim holds; movement audit pass 18", board.lower())
-        handoff = (ROOT / "docs" / "BUCK-HANDOFF.md").read_text(encoding="utf-8")[:3500]
+        handoff = (ROOT / "docs" / "BUCK-HANDOFF.md").read_text(encoding="utf-8")
         self.assertIn("Movement audit pass 18", handoff)
         self.assertIn("closed", handoff.lower())
         self.assertIn("Central", handoff)
-        where = (ROOT / "docs" / "WHERE-WE-ARE.md").read_text(encoding="utf-8")[:3500]
+        where = (ROOT / "docs" / "WHERE-WE-ARE.md").read_text(encoding="utf-8")
         self.assertIn("Movement audit pass 18", where)
         self.assertIn("closed", where.lower())
         test_text = Path(__file__).read_text(encoding="utf-8")

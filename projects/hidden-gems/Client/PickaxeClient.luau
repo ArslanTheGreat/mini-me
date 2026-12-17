@@ -121,7 +121,11 @@ end
 local function pickaxeIn(char)
 	for _, child in ipairs(char:GetChildren()) do
 		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
-			return child
+			-- Pass 13 round 10: a pickaxe without a Handle BasePart is not a usable pickaxe in hand.
+			local handle = child:FindFirstChild("Handle")
+			if handle and handle:IsA("BasePart") then
+				return child
+			end
 		end
 	end
 	return nil
@@ -131,12 +135,29 @@ local bound = setmetatable({}, { __mode = "k" })
 local equippedChar = setmetatable({}, { __mode = "k" })
 local pendingFit = setmetatable({}, { __mode = "k" })
 local watchingId = setmetatable({}, { __mode = "k" })
+-- Pass 14 round 4: track the ToolId watcher so a rebind replaces it instead of adding another.
+local idConns = setmetatable({}, { __mode = "k" })
 
 local function bindTool(tool)
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then
 		return
 	end
 	bound[tool] = true
+	-- Pass 14 round 4: drop an older ToolId watcher before a rebound tool gets a fresh one.
+	if idConns[tool] then
+		idConns[tool]:Disconnect()
+		idConns[tool] = nil
+	end
+	-- Pass 13 round 13: if this Tool is reused with another ToolId, release swing and carry and allow a later bind.
+	idConns[tool] = tool:GetAttributeChangedSignal("ToolId"):Connect(function()
+		if tool:GetAttribute("ToolId") ~= "pickaxe" then
+			local char = equippedChar[tool] or player.Character
+			equippedChar[tool] = nil
+			PickaxeSwing.detach(tool, char)
+			PickaxeCarry.detach(tool, char)
+			bound[tool] = nil
+		end
+	end)
 
 	-- Pass 136: the swing is played in one place, MineLifeClient's HG_Swing, which starts the arm on the click
 	-- and lands the blow on the impact marker. A second play here restarted the pose in the middle of a swing.
@@ -186,6 +207,11 @@ local function refresh()
 	end
 	-- Pass 10 round 1: NaN health is dead too, so the no-pick notice stays hidden.
 	if type(hum.Health) == "number" and not (hum.Health > 0) then
+		notice.Visible = false
+		return
+	end
+	-- Pass 14 round 5: a non-number or infinite Health is not a living body; hide the notice.
+	if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then
 		notice.Visible = false
 		return
 	end
@@ -257,6 +283,8 @@ local function watch(char)
 		if child:IsA("Tool") then
 			-- Pass 4 round 19: a removed pickaxe releases its swing pose before the refresh.
 			if child:GetAttribute("ToolId") == "pickaxe" then
+				-- Pass 13 round 17: drop the old character link when the pickaxe leaves the body.
+				equippedChar[child] = nil
 				PickaxeSwing.detach(child, char)
 				PickaxeCarry.detach(child, char)
 			end
@@ -282,6 +310,10 @@ player.CharacterAdded:Connect(function(char)
 	end
 	-- Pass 10 round 1: a NaN-health body is dead; do not watch it after the settle wait.
 	if type(hum.Health) == "number" and not (hum.Health > 0) then
+		return
+	end
+	-- Pass 14 round 5: a non-number or infinite Health body must not be watched after the settle wait.
+	if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then
 		return
 	end
 	watch(char)

@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 13 ROUND 06
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass13_round06.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round06  # before fix
+F
+======================================================================
+FAIL: test_head_vector_magnitude_must_be_finite (scripts.test.test_pickaxe_pass13_round06.PickaxePass13Round06Test.test_head_vector_magnitude_must_be_finite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass13_round06.py", line 17, in test_head_vector_magnitude_must_be_finite
+    self.assertIn("local headMag = if rawHead then rawHead.Magnitude else 0", basis)
+AssertionError: 'local headMag = if rawHead then rawHead.Magnitude else 0' not found in 'local function carryBasis(): CFrame\n\tlocal okHead, rawHead = finiteVector3(PickaxeCarry.CARRY_HEAD_DIR)\n\t\n\tlocal headAxis = if okHead and rawHead and rawHead.Magnitude > 0.0001 then rawHead.Unit else Vector3.new(0.25, 0.86, 0.44).Unit\n\tlocal buttAxis = -headAxis\n\tlocal tipsAxis = Vector3.new(0, 0, 1) - headAxis * headAxis.Z\n\tif tipsAxis.Magnitude < 0.01 then\n\t\ttipsAxis = Vector3.new(1, 0, 0)\n\tend\n\ttipsAxis = tipsAxis.Unit\n\tlocal acrossAxis = tipsAxis:Cross(buttAxis)\n\treturn CFrame.fromMatrix(Vector3.zero, buttAxis, acrossAxis, tipsAxis)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round06  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p13_pickaxe.py 6  # after fix
+----------------------------------------------------------------------
+Ran 449 tests in 0.400s
+
+OK

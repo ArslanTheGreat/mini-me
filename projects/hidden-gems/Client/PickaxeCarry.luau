@@ -74,7 +74,13 @@ end
 local function carryBasis(): CFrame
 	local okHead, rawHead = finiteVector3(PickaxeCarry.CARRY_HEAD_DIR)
 	-- Pass 12 round 15: a zero or non-finite head direction falls back to the designed sling axis.
-	local headAxis = if okHead and rawHead and rawHead.Magnitude > 0.0001 then rawHead.Unit else Vector3.new(0.25, 0.86, 0.44).Unit
+	-- Pass 13 round 6: a huge finite vector can overflow its magnitude; require a finite magnitude before Unit.
+	local headMag = if rawHead then rawHead.Magnitude else 0
+	local headValid = okHead and rawHead and isFiniteNumber(headMag) and headMag > 0.0001
+	-- Pass 13 round 8: head stays up and back so it clears the head and camera.
+	local rawAxis = if headValid then rawHead.Unit else nil
+	local headClear = rawAxis ~= nil and rawAxis.Y > 0.1 and rawAxis.Z > -0.05
+	local headAxis = if headClear then rawAxis else Vector3.new(0.25, 0.86, 0.44).Unit
 	local buttAxis = -headAxis
 	local tipsAxis = Vector3.new(0, 0, 1) - headAxis * headAxis.Z
 	if tipsAxis.Magnitude < 0.01 then
@@ -87,7 +93,10 @@ end
 
 function PickaxeCarry.carryHandleCFrame(): CFrame
 	local ok, offset = finiteVector3(PickaxeCarry.CARRY_OFFSET)
-	local safeOffset = if ok and offset then offset else Vector3.new(0.35, 0.75, 0.65)
+	-- Pass 13 round 7: a huge finite offset must not float the pickaxe far from the shoulder.
+	local offsetMag = if offset then offset.Magnitude else 0
+	local offsetValid = ok and offset and isFiniteNumber(offsetMag) and offsetMag <= 3
+	local safeOffset = if offsetValid then offset else Vector3.new(0.35, 0.75, 0.65)
 	return CFrame.new(safeOffset) * carryBasis()
 end
 
@@ -137,9 +146,21 @@ function PickaxeCarry.targetFor(tool, character): number
 	if tool.Parent ~= character then
 		return 0
 	end
+	-- Pass 13 round 1: a disabled or locked pickaxe drops out of the shoulder carry.
+	if tool.Enabled == false then
+		return 0
+	end
 	-- Pass 12 round 3: only a real BasePart Handle can carry a pickaxe.
 	local handle = tool:FindFirstChild("Handle")
 	if not handle or not handle:IsA("BasePart") then
+		return 0
+	end
+	-- Pass 13 round 2: the Handle must still belong to this pickaxe Tool.
+	if handle.Parent ~= tool then
+		return 0
+	end
+	-- Pass 13 round 9: a hidden handle must not claim a visible shoulder carry.
+	if handle.Transparency >= 1 or handle.LocalTransparencyModifier >= 1 then
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
@@ -186,7 +207,23 @@ local function disconnectDied(st)
 	end
 end
 
-local function restore(st)
+	local function rebindDied(st)
+		local hum = st.character and st.character:FindFirstChildOfClass("Humanoid")
+		if st.hum == hum then
+			return
+		end
+		disconnectDied(st)
+		st.hum = hum
+		if hum then
+			st.diedConn = hum.Died:Connect(function()
+				if state and state.tool == st.tool and state.character == st.character then
+					PickaxeCarry.detach(st.tool, st.character)
+				end
+			end)
+		end
+	end
+
+	local function restore(st)
 	if st and st.joint and st.joint.Parent and st.restC0 then
 		pcall(function()
 			st.joint.C0 = st.restC0
@@ -199,9 +236,21 @@ local function resolve(st)
 	if not character or not character.Parent or not tool or tool.Parent ~= character then
 		return nil
 	end
+	-- Pass 14 round 1: resolve the Handle before checking its parent; a nil handle has no Parent to index.
+	local handle = tool:FindFirstChild("Handle")
+	if not handle then
+		return nil
+	end
+	-- Pass 13 round 2: resolve only a Handle that is still a child of the pickaxe Tool.
+	if handle.Parent ~= tool then
+		return nil
+	end
+	-- Pass 13 round 19: a tool whose ToolId changed is no longer our pickaxe; release the carry.
+	if tool:GetAttribute("ToolId") ~= "pickaxe" then
+		return nil
+	end
 	local arm = character:FindFirstChild("Right Arm")
 	local torso = character:FindFirstChild("Torso")
-	local handle = tool:FindFirstChild("Handle")
 	local joint = arm and arm:FindFirstChild("HGGrip")
 	if not arm or not torso or not handle or not handle:IsA("BasePart")
 		or not joint or not joint:IsA("Motor6D") or joint.Part1 ~= handle then
@@ -257,6 +306,8 @@ function PickaxeCarry.step(dt)
 		end
 		return
 	end
+	-- Pass 13 round 20: a Humanoid added later or replaced gets the death cleanup connection.
+	rebindDied(st)
 	local target = PickaxeCarry.targetFor(tool, character)
 	-- Pass 12 round 12: a corrupted state weight must not poison the blend.
 	if type(st.weight) ~= "number" or st.weight ~= st.weight or st.weight == math.huge or st.weight == -math.huge then
@@ -345,15 +396,31 @@ function PickaxeCarry.attach(tool, character)
 	if not tool or not character then
 		return nil
 	end
+	-- Pass 13 round 18: a detached or destroyed character cannot carry a pickaxe.
+	if not character.Parent then
+		return nil
+	end
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return nil
 	end
 	if tool.Parent ~= character then
 		return nil
 	end
+	-- Pass 14 round 2: a disabled or locked pickaxe cannot bind the shoulder carry.
+	if tool.Enabled == false then
+		return nil
+	end
 	-- Pass 12 round 4: attach needs a real BasePart Handle before it binds the carry step.
 	local handle = tool:FindFirstChild("Handle")
 	if not handle or not handle:IsA("BasePart") then
+		return nil
+	end
+	-- Pass 13 round 2: a reparented Handle cannot bind the carry.
+	if handle.Parent ~= tool then
+		return nil
+	end
+	-- Pass 14 round 3: a hidden Handle cannot bind carry state or a death listener.
+	if handle.Transparency >= 1 or handle.LocalTransparencyModifier >= 1 then
 		return nil
 	end
 	local attr = tool:GetAttribute("GripC0")
@@ -363,6 +430,8 @@ function PickaxeCarry.attach(tool, character)
 		if rest then
 			state.restC0 = rest
 		end
+		-- Pass 13 round 5: a repeated attach retries a render bind that failed earlier.
+		ensureBound()
 		return state
 	end
 	if state then
@@ -382,8 +451,10 @@ function PickaxeCarry.attach(tool, character)
 		handle = nil,
 		joint = nil,
 		diedConn = nil,
+		hum = nil,
 	}
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	state.hum = hum
 	if hum then
 		state.diedConn = hum.Died:Connect(function()
 			-- Pass 12 round 18: death clears the slung carry at once instead of leaving it on the body.
@@ -404,11 +475,17 @@ function PickaxeCarry.detach(tool, character)
 		restore(st)
 		clearAttributes(st.character, st.tool)
 	elseif character then
-		character:SetAttribute("HG_PickCarry", nil)
-		character:SetAttribute("HG_PickCarryState", nil)
+		-- Pass 13 round 4: a destroyed character must not break the fallback clear.
+		pcall(function()
+			character:SetAttribute("HG_PickCarry", nil)
+			character:SetAttribute("HG_PickCarryState", nil)
+		end)
 	end
 	if tool then
-		tool:SetAttribute("HG_PickCarry", nil)
+		-- Pass 13 round 4: a destroyed tool must not break the fallback clear.
+		pcall(function()
+			tool:SetAttribute("HG_PickCarry", nil)
+		end)
 	end
 	return true
 end

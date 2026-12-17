@@ -321,6 +321,7 @@ local function evaluate()
 		publish()
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	if hum and type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then hum = nil end
 	if not hum or not hum.Parent or not (type(hum.Health) == "number" and hum.Health > 0) or hum.Sit == true or hum.PlatformStand == true then
 		if active then
 			stopBurst()

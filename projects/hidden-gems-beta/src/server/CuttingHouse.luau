@@ -116,7 +116,7 @@ function CuttingHouse.cut(player)
 		cutBonus = 1
 	end
 	local shards, glimmer = CuttingHouse.rateFor(core, cutBonus)
-	if not shards or type(shards) ~= "number" or shards ~= shards or shards <= 0 then
+	if not shards or type(shards) ~= "number" or shards ~= shards or shards == math.huge or shards == -math.huge or shards <= 0 then
 		toast("This core cannot be cut yet")
 		print("[Cutting] no Config rate for this core")
 		return false, "no rate"
@@ -143,7 +143,8 @@ function CuttingHouse.cut(player)
 		return false, "wallet refused"
 	end
 	local paidGlimmer = 0
-	if glimmer > 0 then
+	local glimmerOk = type(glimmer) == "number" and glimmer == glimmer and glimmer ~= math.huge and glimmer ~= -math.huge and glimmer >= 0
+	if glimmerOk and glimmer > 0 then
 		-- Pass 12 round 8: a refused or throwing Glimmer add must not abort a cut whose Shards
 		-- were already paid and core already taken; pay Shards, omit Glimmer, and save.
 		local callOk, okGlimmer = pcall(function()
@@ -183,7 +184,14 @@ end
 -- Pass 5 round 2: one sell action clears every core in the bag through the same cut path.
 function CuttingHouse.sellAll(player, limit)
 	local Mining = require(script.Parent:WaitForChild("MiningService"))
-	local cap = tonumber(limit) or math.huge
+	local cap = tonumber(limit)
+	if cap == nil then
+		cap = math.huge
+	elseif cap ~= cap or cap == -math.huge then
+		cap = 0
+	elseif cap == math.huge then
+		cap = math.huge
+	end
 	local sold = 0
 	local reason = "no cores"
 	while sold < cap and #Mining.cores(player) > 0 do
@@ -396,6 +404,8 @@ function CuttingHouse.start()
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
 	ray.FilterDescendantsInstances = { workspace:FindFirstChild("HG_CuttingHouse") }
+	ray.RespectCanCollide = true
+	ray.IgnoreWater = true
 	-- the bench must stand on the surface players walk on, so take the highest of the bench spot
 	-- and the approach spot: a roof or a floor slab above the bench must not bury it
 	local best = nil
@@ -419,6 +429,7 @@ function CuttingHouse.start()
 		drop.FilterType = Enum.RaycastFilterType.Exclude
 		drop.FilterDescendantsInstances = { house }
 		drop.IgnoreWater = true
+		drop.RespectCanCollide = true
 		local hit = workspace:Raycast(Vector3.new(cf.X, cf.Y + size.Y / 2 + 1, cf.Z), Vector3.new(0, -60, 0), drop)
 		if hit then
 			local gap = (cf.Y - size.Y / 2) - hit.Position.Y

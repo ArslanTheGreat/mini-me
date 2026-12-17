@@ -64,7 +64,7 @@ function Vault.start()
 	local seams = {}
 	local function gather(inst)
 		for _, d in ipairs(inst:GetDescendants()) do
-			if d:IsA("BasePart") then
+			if d:IsA("BasePart") and d.Name == "Core" then
 				table.insert(seams, d)
 			end
 		end
@@ -72,8 +72,6 @@ function Vault.start()
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("Model") and string.find(string.lower(d.Name), "seam_vault") then
 			gather(d)
-		elseif d:IsA("BasePart") and string.find(string.lower(d.Name), "seam_vault") then
-			table.insert(seams, d)
 		end
 	end
 
@@ -208,12 +206,19 @@ function Vault.start()
 			table.insert(chosen, d)
 			d.Material = M.Neon
 			d.Color = C.core
-			local l = Instance.new("PointLight")
-			l.Color = C.core
-			l.Brightness = 1.5
-			l.Range = 20
-			l.Parent = d
-			lit += 1
+			local l = d:FindFirstChild("Glow")
+			if l and l:IsA("PointLight") then
+				l.Color = C.core
+				l.Brightness = 1.5
+				l.Range = 20
+			else
+				l = Instance.new("PointLight")
+				l.Name = "Glow"
+				l.Color = C.core
+				l.Brightness = 1.5
+				l.Range = 20
+				l.Parent = d
+			end			lit += 1
 		end
 	end
 	print(string.format("[Vault] dressed: %d parts, %d seam cores lit at 1.5, shaft of light 0.7", added, lit))

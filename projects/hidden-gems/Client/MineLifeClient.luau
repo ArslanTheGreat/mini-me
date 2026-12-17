@@ -256,11 +256,15 @@ local function toolOnCharacter(): Instance?
 		return nil
 	end
 	for _, child in ipairs(ch:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+		-- Pass 13 round 12: a disabled pickaxe is bare-hand: no swing.
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then
 			-- Pass 6 round 5: a pickaxe without a Handle BasePart cannot swing; bare hand does nothing.
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
-				return child
+				-- Pass 14 round 15: a hidden handle is not a visible pickaxe in hand.
+				if (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then
+					return child
+				end
 			end
 		end
 	end
@@ -430,6 +434,10 @@ local function startStrike(stage: number)
 		if live ~= ch or not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then
 			return
 		end
+		-- Pass 14 round 18: a non-number or infinite Health at contact is not a living body.
+		if type(liveHum.Health) ~= "number" or liveHum.Health == math.huge or liveHum.Health == -math.huge then
+			return
+		end
 		-- Pass 9 round 6: NaN health at contact is not a living body either; do not send the blow.
 		if type(liveHum.Health) == "number" and not (liveHum.Health > 0) then
 			return
@@ -440,6 +448,11 @@ local function startStrike(stage: number)
 		end
 		-- Pass 9 round 2: if a HUD panel opened after the tap, the contact blow is cancelled too.
 		if edgeMenuOpen() then
+			return
+		end
+		-- Pass 14 round 20: a pickaxe disabled, hidden or unequipped before contact cancels the blow.
+		if not toolOnCharacter() then
+			print("[Swing] pickaxe no longer usable at contact: blow cancelled")
 			return
 		end
 		sent = true
@@ -467,6 +480,10 @@ local function swingGap(): number
 	end
 	local record = PickaxeTiers.forPick(pickTier())
 	local gap = record and record.gap
+	-- Pass 14 round 19: an infinite or NaN tier gap would set nextSwingAt to infinity and block all clicks.
+	if type(gap) == "number" and (gap == math.huge or gap == -math.huge or gap ~= gap) then
+		gap = nil
+	end
 	if type(gap) == "number" and gap > 0 then
 		return gap
 	end
@@ -482,6 +499,10 @@ local function swing()
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	-- Pass 8 round 6: dead/NaN health and seated/ragdolled input must do nothing before the pattern advances.
 	if not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) then
+		return
+	end
+	-- Pass 14 round 17: non-number or infinite Health is not a living body before a click.
+	if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then
 		return
 	end
 	if hum.Sit == true or hum.PlatformStand == true then

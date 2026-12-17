@@ -124,7 +124,7 @@ task = {
 local function newChar()
   local ch = { _children = {}, ChildAdded = signal(), ChildRemoved = signal() }
   function ch:GetChildren() return self._children end
-  function ch:FindFirstChildOfClass(class) return class == "Humanoid" and { _class = "Humanoid" } or nil end
+  function ch:FindFirstChildOfClass(class) return class == "Humanoid" and { _class = "Humanoid", Health = 100 } or nil end
   function ch:IsA(class) return class == "Model" end
   return ch
 end
@@ -178,6 +178,12 @@ backpack = {
       {
         IsA = function(_, class) return class == "Tool" end,
         GetAttribute = function(_, key) return key == "ToolId" and "pickaxe" or nil end,
+        FindFirstChild = function(_, name)
+          if name == "Handle" then
+            return { IsA = function(_, class) return class == "BasePart" end }
+          end
+          return nil
+        end,
       },
     }
   end,

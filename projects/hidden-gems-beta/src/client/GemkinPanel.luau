@@ -161,7 +161,7 @@ end
 
 local function draw(answer)
 	for _, child in ipairs(list:GetChildren()) do
-		if child:IsA("Frame") or child:IsA("TextButton") then
+		if child ~= stack then
 			child:Destroy()
 		end
 	end

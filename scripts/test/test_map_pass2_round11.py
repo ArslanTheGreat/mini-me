@@ -30,15 +30,15 @@ class MapPass2Round11(unittest.TestCase):
 
     def test_jump_power_settings_are_saved_and_restored(self) -> None:
         for phrase in (
-            "base = hum.WalkSpeed,",
+            "base = baseWalk,",
             "useJumpPower = hum.UseJumpPower,",
-            "jumpPower = hum.JumpPower,",
+            "jumpPower = jumpPower,",
         ):
             self.assertIn(phrase, self.equip)
         for phrase in (
-            "hum.WalkSpeed = r.base or Config.walkSpeed or 18",
+            "hum.WalkSpeed = finitePositive(r.base, finitePositive(Config.walkSpeed, 18))",
             "hum.UseJumpPower = r.useJumpPower",
-            "hum.JumpPower = r.jumpPower",
+            "hum.JumpPower = finitePositive(r.jumpPower, 50)",
         ):
             self.assertIn(phrase, self.unequip)
 

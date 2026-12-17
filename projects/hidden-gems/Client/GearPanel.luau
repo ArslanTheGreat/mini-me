@@ -14,13 +14,22 @@ local playerGui = player:WaitForChild("PlayerGui")
 local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 local function findWait(parent: Instance, name: string)
 	local found = parent:FindFirstChild(name)
-	while not found do
+	local tries = 0
+	while not found and tries < 30 do
 		task.wait(0.5)
+		tries += 1
 		found = parent:FindFirstChild(name)
+	end
+	if not found then
+		warn("[GearPanel] missing " .. name)
+		return nil
 	end
 	return found
 end
 local remotes = findWait(ReplicatedStorage, "GearRemotes")
+if not remotes then
+	return "GearPanel: no GearRemotes"
+end
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "GearGui"

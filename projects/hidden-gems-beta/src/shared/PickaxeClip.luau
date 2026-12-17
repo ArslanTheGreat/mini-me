@@ -286,6 +286,10 @@ end
 local function normalizeStage(stage): number
 	-- Pass 8 round 3: NaN is truthy in Luau, so `tonumber(stage) or 1` let it through.
 	local n = tonumber(stage)
+	-- Pass 13 round 14: an infinite stage falls back to straight down, never the far clamped strike.
+	if n == math.huge or n == -math.huge then
+		n = 1
+	end
 	if not n or not (n >= 1) then
 		n = 1
 	end
@@ -357,6 +361,10 @@ function PickaxeClip.patternTap(state)
 		activeStage = 0
 	end
 	state.activeStage = math.floor(activeStage)
+	-- Pass 14 round 16: an active stage above the pattern count is corruption; drop back to idle.
+	if state.activeStage > #PickaxeClip.STRIKES then
+		state.activeStage = 0
+	end
 	if state.activeStage ~= 0 then
 		-- One click owns one full swing; another tap during it cannot chain, queue or restart a hit.
 		state.lastAction = "busy"
@@ -364,6 +372,10 @@ function PickaxeClip.patternTap(state)
 	end
 	-- Pass 8 round 4: a corrupted nextStage must not start an invalid stage and crash patternStep.
 	local raw = tonumber(state.nextStage)
+	-- Pass 13 round 14: an infinite next stage falls back to straight down.
+	if raw == math.huge or raw == -math.huge then
+		raw = 1
+	end
 	if not raw or not (raw >= 1) then
 		raw = 1
 	end
@@ -395,6 +407,10 @@ function PickaxeClip.patternStep(state, dt: number)
 		activeStage = 0
 	end
 	state.activeStage = math.floor(activeStage)
+	-- Pass 14 round 16: an active stage above the pattern count is corruption; drop back to idle.
+	if state.activeStage > #PickaxeClip.STRIKES then
+		state.activeStage = 0
+	end
 	-- Pass 11 round 3: corrupted counters must not stall or crash the pattern clock.
 	local elapsed = tonumber(state.elapsed)
 	if not elapsed or not (elapsed >= 0) or elapsed == math.huge then

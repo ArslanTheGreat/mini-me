@@ -181,6 +181,10 @@ local outfittersMock = {
     return OUTFITTER_REPLY
   end,
 }
+local growthMock = {
+  upgrade = function(profile, id) return false, "not used" end,
+  screen = function(profile) return { held = 0, gemkin = {} } end,
+}
 local GradeLabel = { of = function() return "I" end }
 local Shared = { WaitForChild = function(_, name)
   if name == "PickaxeLadder" then return Ladder end
@@ -203,6 +207,7 @@ script = { Parent = {
   end,
   Parent = { WaitForChild = function(_, name)
     if name == "Outfitters" then return outfittersMock end
+    if name == "GemGrowth" then return growthMock end
     error("no parent sibling " .. tostring(name))
   end },
 } }

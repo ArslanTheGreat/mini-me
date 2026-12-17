@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 13 ROUND 08
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass13_round08.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round08  # before fix
+F
+======================================================================
+FAIL: test_head_direction_clears_head_and_camera (scripts.test.test_pickaxe_pass13_round08.PickaxePass13Round08Test.test_head_direction_clears_head_and_camera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass13_round08.py", line 17, in test_head_direction_clears_head_and_camera
+    self.assertIn("local rawAxis = if headValid then rawHead.Unit else nil", basis)
+AssertionError: 'local rawAxis = if headValid then rawHead.Unit else nil' not found in 'local function carryBasis(): CFrame\n\tlocal okHead, rawHead = finiteVector3(PickaxeCarry.CARRY_HEAD_DIR)\n\t\n\t\n\tlocal headMag = if rawHead then rawHead.Magnitude else 0\n\tlocal headValid = okHead and rawHead and isFiniteNumber(headMag) and headMag > 0.0001\n\tlocal headAxis = if headValid then rawHead.Unit else Vector3.new(0.25, 0.86, 0.44).Unit\n\tlocal buttAxis = -headAxis\n\tlocal tipsAxis = Vector3.new(0, 0, 1) - headAxis * headAxis.Z\n\tif tipsAxis.Magnitude < 0.01 then\n\t\ttipsAxis = Vector3.new(1, 0, 0)\n\tend\n\ttipsAxis = tipsAxis.Unit\n\tlocal acrossAxis = tipsAxis:Cross(buttAxis)\n\treturn CFrame.fromMatrix(Vector3.zero, buttAxis, acrossAxis, tipsAxis)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round08  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p13_pickaxe.py 8  # after fix
+----------------------------------------------------------------------
+Ran 451 tests in 0.395s
+
+OK

@@ -280,7 +280,7 @@ class MovementPass16Test(unittest.TestCase):
     def test_round11_movepose_gait_axis_proof_helpers_reject_nan(self) -> None:
         self.baseline_ok()
         checks = (
-            "if not speed or speed ~= speed or speed <= walk then",
+            "if not speed or speed ~= speed or math.abs(speed) == math.huge or speed <= walk then",
             "if not elapsed or elapsed ~= elapsed or elapsed <= 0 or elapsed >= cfg.seconds then",
             "local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end",
             "local p = tonumber(q) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; p = p % 1",

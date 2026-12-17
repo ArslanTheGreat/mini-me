@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 13 ROUND 01
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass13_round01.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round01  # before fix
+F
+======================================================================
+FAIL: test_disabled_tool_drops_carry (scripts.test.test_pickaxe_pass13_round01.PickaxePass13Round01Test.test_disabled_tool_drops_carry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass13_round01.py", line 17, in test_disabled_tool_drops_carry
+    self.assertIn("if tool.Enabled == false then", fn)
+AssertionError: 'if tool.Enabled == false then' not found in 'function PickaxeCarry.targetFor(tool, character): number\n\tif not tool or not character or not character.Parent then\n\t\treturn 0\n\tend\n\tif not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\treturn 0\n\tend\n\tif tool.Parent ~= character then\n\t\treturn 0\n\tend\n\t\n\tlocal handle = tool:FindFirstChild("Handle")\n\tif not handle or not handle:IsA("BasePart") then\n\t\treturn 0\n\tend\n\tlocal hum = character:FindFirstChildOfClass("Humanoid")\n\tif not hum then\n\t\treturn 0\n\tend\n\tlocal health = hum.Health\n\t\n\tif type(health) ~= "number" or not (health > 0) or health == math.huge then\n\t\treturn 0\n\tend\n\tif hum.Sit == true or hum.PlatformStand == true then\n\t\treturn 0\n\tend\n\tif PickaxeCarry.isSwinging(character) then\n\t\treturn 0\n\tend\n\treturn 1\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round01  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p13_pickaxe.py 1  # after fix
+----------------------------------------------------------------------
+Ran 444 tests in 0.426s
+
+OK

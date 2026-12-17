@@ -252,12 +252,20 @@ local function snapshot(s): any
 	}
 end
 
+local function finiteNumber(value, fallback)
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
 local function restore(player: Player, saved: any): any
 	local s = blankState(player)
 	if type(saved) ~= "table" then
 		return s
 	end
-	s.step = math.clamp(math.floor(tonumber(saved.step) or 1), 1, #STEPS + 1)
+	s.step = math.clamp(math.floor(finiteNumber(saved.step, 1)), 1, #STEPS + 1)
 	s.accepted = saved.accepted == true
 	if type(saved.awardPartial) == "table" then
 		s.awardPartial = {}
@@ -276,22 +284,22 @@ local function restore(player: Player, saved: any): any
 			end
 		end
 	end
-	s.breaks = math.max(0, math.floor(tonumber(saved.breaks) or 0))
-	s.stepBreaks = math.max(0, math.floor(tonumber(saved.stepBreaks) or 0))
-	s.taken = math.max(0, math.floor(tonumber(saved.taken) or 0))
-	s.cut = math.max(0, math.floor(tonumber(saved.cut) or 0))
+	s.breaks = math.max(0, math.floor(finiteNumber(saved.breaks, 0)))
+	s.stepBreaks = math.max(0, math.floor(finiteNumber(saved.stepBreaks, 0)))
+	s.taken = math.max(0, math.floor(finiteNumber(saved.taken, 0)))
+	s.cut = math.max(0, math.floor(finiteNumber(saved.cut, 0)))
 	s.bought = saved.bought == true
-	s.dark = math.max(0, math.floor(tonumber(saved.dark) or 0))
-	s.earned = math.max(0, math.floor(tonumber(saved.earned) or 0))
-	s.pulls = math.max(0, math.floor(tonumber(saved.pulls) or 0))
-	s.kills = math.max(0, math.floor(tonumber(saved.kills) or 0))
-	s.lastDust = tonumber(saved.lastDust) or s.lastDust
+	s.dark = math.max(0, math.floor(finiteNumber(saved.dark, 0)))
+	s.earned = math.max(0, math.floor(finiteNumber(saved.earned, 0)))
+	s.pulls = math.max(0, math.floor(finiteNumber(saved.pulls, 0)))
+	s.kills = math.max(0, math.floor(finiteNumber(saved.kills, 0)))
+	s.lastDust = finiteNumber(saved.lastDust, s.lastDust)
 	if type(saved.daily) == "table" then
 		for index in ipairs(DAILY) do
 			local slot = saved.daily[index]
 			if type(slot) == "table" then
-				s.daily[index].win = tonumber(slot.win) or s.daily[index].win
-				s.daily[index].have = math.max(0, math.floor(tonumber(slot.have) or 0))
+				s.daily[index].win = finiteNumber(slot.win, s.daily[index].win)
+				s.daily[index].have = math.max(0, math.floor(finiteNumber(slot.have, 0)))
 				s.daily[index].paid = slot.paid == true
 			end
 		end
@@ -745,6 +753,8 @@ function Guidance.accept(player: Player)
 	s.accepted = true
 	stash(player, s, true)
 	setPrompts()
+	player:SetAttribute("BETA_Toast", "Quest accepted: " .. step.title)
+	player:SetAttribute("BETA_ToastAt", os.clock())
 	print(string.format("[Guide] %s accepted step %d %s", player.Name, s.step, step.key))
 	publish(player)
 	advance(player)
@@ -973,6 +983,9 @@ local function bodyOf(model: Instance?): Instance?
 end
 
 local function boardPad(board: Instance?, post: Instance?): Instance?
+	if not (board and board:IsA("BasePart")) then
+		return nil
+	end
 	local y = 3.0
 	if post and post:IsA("BasePart") then
 		y = post.Position.Y - post.Size.Y / 2 + 0.6
@@ -990,11 +1003,7 @@ local function boardPad(board: Instance?, post: Instance?): Instance?
 	pad.CanTouch = false
 	pad.Color = Color3.fromRGB(228, 178, 106)
 	pad.Material = Enum.Material.WoodPlanks
-	if board and board:IsA("BasePart") then
-		pad.Position = Vector3.new(board.Position.X, y, board.Position.Z + 4.4)
-	else
-		pad.Position = Vector3.new(SPAWN.X, y, SPAWN.Z - 1)
-	end
+	pad.Position = Vector3.new(board.Position.X, y, board.Position.Z + 4.4)
 	pad.Parent = workspace
 	return pad
 end
@@ -1011,6 +1020,8 @@ local function buildGivers()
 	local marlow = folk and folk:FindFirstChild("Person_shopkeeper")
 	local sedge = folk and folk:FindFirstChild("Person_well_keeper")
 	local bram = folk and folk:FindFirstChild("Person_smith")
+	local boardReady = board ~= nil and board:IsA("BasePart")
+	local allHere = boardReady and marlow ~= nil and sedge ~= nil and bram ~= nil
 	local count = 0
 	for _, spec in ipairs({
 		{ bodyOf(board), "Quest board" },
@@ -1024,7 +1035,7 @@ local function buildGivers()
 			count += 1
 		end
 	end
-	builtGivers = count > 0
+	builtGivers = allHere and count > 0
 	print(string.format("[Guide] %d quest givers ready", count))
 end
 
@@ -1033,14 +1044,14 @@ local function tick()
 	for _, player in ipairs(Players:GetPlayers()) do
 		local s = record(player)
 		local dust = player:GetAttribute(DUST_ATTR)
-		if type(dust) == "number" then
+		if type(dust) == "number" and dust == dust and dust ~= math.huge and dust ~= -math.huge then
 			if dust > s.lastDust then
 				s.earned += dust - s.lastDust
 			end
 			s.lastDust = dust
 		end
 		local pulls = player:GetAttribute(PULL_ATTR)
-		if type(pulls) == "number" then
+		if type(pulls) == "number" and pulls == pulls and pulls ~= math.huge and pulls ~= -math.huge then
 			s.pulls = pulls
 		end
 					local pick = player:GetAttribute("BETA_Pick")

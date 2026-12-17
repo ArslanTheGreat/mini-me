@@ -126,6 +126,19 @@ local function publishArms(character, weight, clipLeft, clipRight, extraLeft, ex
 	character:SetAttribute("HG_RunArmsExtraRight", math.floor(extraRight * 10 + 0.5) / 10)
 end
 
+local function finiteCFrame(cf)
+	if typeof(cf) ~= "CFrame" then
+		return false
+	end
+	local p = cf.Position; local x = cf.XVector; local y = cf.YVector; local z = cf.ZVector
+	for _, v in ipairs({ p.X, p.Y, p.Z, x.X, x.Y, x.Z, y.X, y.Y, y.Z, z.X, z.Y, z.Z }) do
+		if type(v) ~= "number" or v ~= v or math.abs(v) == math.huge then
+			return false
+		end
+	end
+	return true
+end
+
 local function armFrame(dt)
 	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
 	local character = player.Character
@@ -165,6 +178,8 @@ local function armFrame(dt)
 		armState.baseLeft = if left then left.C0 else nil
 		armState.baseRight = if right then right.C0 else nil
 	end
+	if armState.baseLeft and not finiteCFrame(armState.baseLeft) then armState.baseLeft = nil end
+	if armState.baseRight and not finiteCFrame(armState.baseRight) then armState.baseRight = nil end
 	if not armState.left or not armState.right or not armState.baseLeft or not armState.baseRight then
 		return
 	end

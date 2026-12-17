@@ -230,6 +230,8 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { workspace:FindFirstChild("TownFolk") }
+	params.RespectCanCollide = true
+	params.IgnoreWater = true
 	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)
 	return if hit then hit.Position.Y else nil
 end
@@ -239,7 +241,12 @@ local function clearAt(x: number, y: number, z: number): boolean
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { workspace:FindFirstChild("TownFolk") }
 	local parts = workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(2.4, 4.2, 2.4), params)
-	return #parts == 0
+	for _, p in ipairs(parts) do
+		if p:IsA("BasePart") and p.CanCollide and p.Transparency < 1 then
+			return false
+		end
+	end
+	return true
 end
 
 local doors: { BasePart } = {}

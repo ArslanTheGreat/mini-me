@@ -49,6 +49,16 @@ local function findJoints(character)
 	return found
 end
 
+local function finiteVector(v)
+	if not v then return false end
+	return v.X == v.X and v.Y == v.Y and v.Z == v.Z and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
+end
+
+local function finiteCFrame(cf)
+	if not cf then return false end
+	return finiteVector(cf.Position) and finiteVector(cf.XVector) and finiteVector(cf.YVector) and finiteVector(cf.ZVector)
+end
+
 local function capture(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
@@ -65,6 +75,9 @@ local function capture(character)
 	end
 	local baseC0 = {}
 	for key, joint in pairs(joints) do
+		if not finiteCFrame(joint.C0) then
+			return nil
+		end
 		baseC0[key] = joint.C0
 	end
 	return {
@@ -158,6 +171,14 @@ local function readStance(character): string
 	if player:GetAttribute("HG_Climb") == true or character:GetAttribute("HG_Climb") == true then
 		return "stand"
 	end
+	-- Vault, slide, roll, dash and wall run own the body too; stand aside for each.
+	if player:GetAttribute("HG_Vault") == true or character:GetAttribute("HG_Vault") == true
+		or player:GetAttribute("HG_Slide") == true or character:GetAttribute("HG_Slide") == true
+		or player:GetAttribute("HG_Roll") == true or character:GetAttribute("HG_Roll") == true
+		or player:GetAttribute("HG_Dash") == true or character:GetAttribute("HG_Dash") == true
+		or player:GetAttribute("HG_WallRun") == true or character:GetAttribute("HG_WallRun") == true then
+		return "stand"
+	end
 	return key
 end
 
@@ -202,6 +223,13 @@ local function frame(_dt)
 	end
 	local humanoid = state.humanoid
 	if not humanoid or not humanoid.Parent or (type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or humanoid.Health <= 0) or humanoid.Sit == true or humanoid.PlatformStand == true then
+		if state.active then
+			restorePose(state)
+		end
+		publish(state, "stand")
+		return
+	end
+	if humanoid and type(humanoid.Health) == "number" and math.abs(humanoid.Health) == math.huge then
 		if state.active then
 			restorePose(state)
 		end

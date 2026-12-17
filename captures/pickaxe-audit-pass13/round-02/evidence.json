@@ -1,0 +1,38 @@
+{
+  "pass": 13,
+  "round": 2,
+  "title": "PickaxeCarry requires the Handle to stay inside its pickaxe Tool",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "targetFor, attach and resolve accepted a Handle child reparented outside the pickaxe Tool, so the carry followed a detached part.",
+  "fix": "targetFor, attach and resolve now require handle.Parent == tool before the pickaxe can carry or bind its grip.",
+  "test_file": "scripts/test/test_pickaxe_pass13_round02.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass13_round02",
+  "pickaxe_tests": 445,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 445 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass13/round-02/checks.log",
+    "captures/pickaxe-audit-pass13/round-02/evidence.json",
+    "captures/pickaxe-audit-pass13/round-02/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "scripts/test/test_pickaxe_pass13_round02.py"
+  ]
+}

@@ -92,8 +92,9 @@ class CKeyStanceTest(unittest.TestCase):
         self.assertNotIn("CROUCH", self.moves)
         self.assertNotIn("PRONE", self.moves)
         keys = set(re.findall(r"Enum\.KeyCode\.(\w+)", self.moves))
-        self.assertEqual({"Space", "ButtonA", "W", "Up", "LeftShift", "RightShift", "C"}, keys,
-                         "only sprint and stance keys are bound; climb stays with no button")
+        self.assertEqual({"Space", "ButtonA", "W", "Up", "LeftShift", "RightShift", "C",
+                          "LeftControl", "RightControl", "LeftAlt", "RightAlt", "J", "L"}, keys,
+                         "only sprint, stance, slide, roll, dash and boost keys are bound; climb stays with no button")
 
 
 if __name__ == "__main__":

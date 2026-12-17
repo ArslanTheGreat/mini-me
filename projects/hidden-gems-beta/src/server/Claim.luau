@@ -117,6 +117,8 @@ local function scanSpots(): { Vector3 }
 	local rp = RaycastParams.new()
 	rp.FilterType = Enum.RaycastFilterType.Exclude
 	rp.FilterDescendantsInstances = { holder, workspace:FindFirstChild("BETA_Nodes"), workspace:FindFirstChild("TownFolk") }
+	rp.RespectCanCollide = true
+	rp.IgnoreWater = true
 	local op = OverlapParams.new()
 	op.FilterType = Enum.RaycastFilterType.Exclude
 	op.FilterDescendantsInstances = rp.FilterDescendantsInstances
@@ -128,7 +130,7 @@ local function scanSpots(): { Vector3 }
 				local box = workspace:GetPartBoundsInBox(CFrame.new(x, hit.Position.Y + 5, z), Vector3.new(17, 10, 17), op)
 				local tall = 0
 				for _, other in ipairs(box) do
-					if other:IsA("BasePart") and other.Size.Y > 2 then
+					if other:IsA("BasePart") and other.CanCollide and other.Size.Y > 2 then
 						tall += 1
 					end
 				end

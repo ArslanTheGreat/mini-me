@@ -1,0 +1,38 @@
+{
+  "pass": 14,
+  "round": 18,
+  "title": "MineLifeClient contact refuses non-number and infinite Health",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "The contact callback only checked dead numeric Health and NaN, so a non-number or infinite Health at frame 7 still sent the server blow.",
+  "fix": "The contact callback now returns before sending when live Humanoid Health is not a number or is infinite.",
+  "test_file": "scripts/test/test_pickaxe_pass14_round18.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass14_round18",
+  "pickaxe_tests": 481,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 481 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass14/round-18/checks.log",
+    "captures/pickaxe-audit-pass14/round-18/evidence.json",
+    "captures/pickaxe-audit-pass14/round-18/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau",
+    "scripts/test/test_pickaxe_pass14_round18.py"
+  ]
+}

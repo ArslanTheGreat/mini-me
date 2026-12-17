@@ -60,7 +60,9 @@ function OreNodes.dress(node: any, index: number): string
 	end
 	local number = GradeLabel.number(shown)
 	node:SetAttribute("GradeNumber", number)
-	node:SetAttribute("Hits", Config.seamHits)
+	if node:GetAttribute("Hits") == nil then
+		node:SetAttribute("Hits", Config.seamHits)
+	end
 	-- Pass 149: a place may already say what its nodes are, and the owner's word keeps a map node at
 	-- `stone`. The boot writes a default only when there is nothing there.
 	if node:GetAttribute("SeamTier") == nil then
@@ -79,11 +81,18 @@ function OreNodes.start(root: any)
 	for _, folder in ipairs(OreNodes.folders(parent)) do
 		local letters = {}
 		local at = 0
+		local nodes = {}
 		for _, node in ipairs(folder:GetChildren()) do
 			if node:IsA("Model") then
-				at += 1
-				table.insert(letters, OreNodes.dress(node, at))
+				table.insert(nodes, node)
 			end
+		end
+		table.sort(nodes, function(a, b)
+			return a.Name < b.Name
+		end)
+		for _, node in ipairs(nodes) do
+			at += 1
+			table.insert(letters, OreNodes.dress(node, at))
 		end
 		local row = { map = string.sub(folder.Name, 8), count = at, letters = letters, six = (at == OreNodes.SIX) }
 		table.insert(report, row)

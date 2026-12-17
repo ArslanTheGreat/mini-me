@@ -107,6 +107,9 @@ local function guardCliffGardens()
 			if not held then
 				d.Transparency = 1
 				d.CastShadow = false
+				d.CanCollide = false
+				d.CanQuery = false
+				d.CanTouch = false
 				d:SetAttribute("HG_HidBy", "RusticShapes")
 				hidden += 1
 			end
@@ -393,6 +396,9 @@ function Shapes.start()
 			built += added - before
 			d.Transparency = 1
 			d.CastShadow = false
+			d.CanCollide = false
+			d.CanQuery = false
+			d.CanTouch = false
 			d:SetAttribute("HG_HidBy", "RusticShapes")
 			hidden += 1
 		end

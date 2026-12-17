@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 14 ROUND 11
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass14_round11.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round11  # before fix
+F
+======================================================================
+FAIL: test_swing_attach_refuses_disabled_tool (scripts.test.test_pickaxe_pass14_round11.PickaxePass14Round11Test.test_swing_attach_refuses_disabled_tool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass14_round11.py", line 17, in test_swing_attach_refuses_disabled_tool
+    self.assertIn("if tool.Enabled == false then", fn)
+AssertionError: 'if tool.Enabled == false then' not found in 'function PickaxeSwing.attach(tool, character)\n\tif not character or not tool or not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\treturn nil\n\tend\n\t\n\tif tool.Parent ~= character then\n\t\treturn nil\n\tend\n\tlocal handle = tool:FindFirstChild("Handle")\n\tif not handle or not handle:IsA("BasePart") then\n\t\treturn nil\n\tend\n\tlocal joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)\n\tif joint and anchors[character] == nil then\n\t\tanchors[character] = joint.C0\n\tend\n\treturn joint\nend\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round11  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p14_pickaxe.py 11  # after fix
+----------------------------------------------------------------------
+Ran 474 tests in 0.678s
+
+OK

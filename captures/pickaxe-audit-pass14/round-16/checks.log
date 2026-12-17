@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 14 ROUND 16
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass14_round16.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round16  # before fix
+F
+======================================================================
+FAIL: test_active_stage_above_pattern_count_resets (scripts.test.test_pickaxe_pass14_round16.PickaxePass14Round16Test.test_active_stage_above_pattern_count_resets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass14_round16.py", line 20, in test_active_stage_above_pattern_count_resets
+    self.assertIn(guard, fn)
+AssertionError: 'if state.activeStage > #PickaxeClip.STRIKES then' not found in 'function PickaxeClip.patternTap(state)\n\tif not state then\n\t\treturn "ignore", 0\n\tend\n\t\n\tlocal activeStage = tonumber(state.activeStage)\n\tif not activeStage or not (activeStage >= 0) or activeStage == math.huge then\n\t\tactiveStage = 0\n\tend\n\tstate.activeStage = math.floor(activeStage)\n\tif state.activeStage ~= 0 then\n\t\t\n\t\tstate.lastAction = "busy"\n\t\treturn "ignore", state.activeStage\n\tend\n\t\n\tlocal raw = tonumber(state.nextStage)\n\t\n\tif raw == math.huge or raw == -math.huge then\n\t\traw = 1\n\tend\n\tif not raw or not (raw >= 1) then\n\t\traw = 1\n\tend\n\tlocal stage = math.clamp(math.floor(raw), 1, #PickaxeClip.STRIKES)\n\tstate.activeStage = stage\n\tstate.elapsed = 0\n\tstate.idle = 0\n\tstate.nextStage = PickaxeClip.nextStage(stage)\n\tstate.lastAction = "start"\n\treturn "start", stage\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round16  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p14_pickaxe.py 16  # after fix
+----------------------------------------------------------------------
+Ran 479 tests in 0.613s
+
+OK

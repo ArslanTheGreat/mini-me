@@ -144,8 +144,25 @@ local function slotFor()
 	return slots[nextSlot]
 end
 
+local function finitePoint(at): boolean
+	if at == nil then
+		return false
+	end
+	local ok, x, y, z = pcall(function()
+		return at.X, at.Y, at.Z
+	end)
+	if not ok or type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" then
+		return false
+	end
+	return x == x and y == y and z == z
+		and math.abs(x) ~= math.huge and math.abs(y) ~= math.huge and math.abs(z) ~= math.huge
+end
+
 -- one puff of dust at a point, in the tier's tint; no instance is made
 function MineAir.dust(at: Vector3, tint: Color3?, amount: number?): ()
+	if not finitePoint(at) then
+		return
+	end
 	local slot = slotFor()
 	slot.host.CFrame = CFrame.new(at)
 	if tint then
@@ -164,6 +181,9 @@ end
 
 -- a landed pick: dust and the pitched strike in one slot, so the sound is where the dust is
 function MineAir.hit(at: Vector3, tier: string?, tint: Color3?): ()
+	if not finitePoint(at) then
+		return
+	end
 	local slot = slotFor()
 	slot.host.CFrame = CFrame.new(at)
 	if tint then
@@ -186,6 +206,9 @@ end
 
 -- a core coming down: a small low settle, not a hit
 function MineAir.settle(at: Vector3, tint: Color3?): ()
+	if not finitePoint(at) then
+		return
+	end
 	local slot = slotFor()
 	slot.host.CFrame = CFrame.new(at)
 	if tint then
@@ -208,6 +231,9 @@ end
 
 -- the hum of a loose core, one sound on the core itself; the loop sets its volume
 function MineAir.hum(core: BasePart, tier: string?, _tint: Color3?): ()
+	if core == nil or core.Parent == nil then
+		return
+	end
 	for _, hum in ipairs(hums) do
 		if hum.sound.Parent == core then
 			hum.sound.PlaybackSpeed = 0.28 * (PITCH[tostring(tier)] or 1)

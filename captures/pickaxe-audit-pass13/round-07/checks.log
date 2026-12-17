@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 13 ROUND 07
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass13_round07.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round07  # before fix
+F
+======================================================================
+FAIL: test_sling_offset_must_be_bounded (scripts.test.test_pickaxe_pass13_round07.PickaxePass13Round07Test.test_sling_offset_must_be_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass13_round07.py", line 17, in test_sling_offset_must_be_bounded
+    self.assertIn("local offsetMag = if offset then offset.Magnitude else 0", pose)
+AssertionError: 'local offsetMag = if offset then offset.Magnitude else 0' not found in 'function PickaxeCarry.carryHandleCFrame(): CFrame\n\tlocal ok, offset = finiteVector3(PickaxeCarry.CARRY_OFFSET)\n\tlocal safeOffset = if ok and offset then offset else Vector3.new(0.35, 0.75, 0.65)\n\treturn CFrame.new(safeOffset) * carryBasis()\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round07  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p13_pickaxe.py 7  # after fix
+----------------------------------------------------------------------
+Ran 450 tests in 0.361s
+
+OK
