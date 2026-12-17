@@ -321,7 +321,10 @@ local function crystalCard(parent, girl, compact)
 		cut.Parent = gem
 		gem.Parent = parent
 	end
-	if compact then facet(18,18,18,45) return end
+	if compact then
+		facet(18,18,18,45)
+		return
+	end
 	facet(28,78,19,30)
 	facet(69,74,24,60)
 	facet(48,58,43,45)

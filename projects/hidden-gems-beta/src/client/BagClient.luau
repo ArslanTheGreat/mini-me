@@ -32,7 +32,10 @@ end
 -- docs/CARD-UI-SPEC.md. It fits the screen: 340 px on a normal phone, 296 px at 320 px.
 
 local field = (script.Parent :: any).Parent:FindFirstChild("FieldBag")
-if field then require(field).bind(snipe) return end
+if field then
+	require(field).bind(snipe)
+	return
+end
 
 local PANEL_H = 260
 local PANEL_W = HudLayout.BAG_MAX

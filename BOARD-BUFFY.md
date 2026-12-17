@@ -12,6 +12,13 @@ Planning only: no game code, no Studio, no save, no publish. Owner has not said 
 Closed docs/MAP-AUDIT-PASS7.md on the plan side with a final QC report: all 20 round rows TEST ONLY, parse 0 rejected, beta Rojo build ok, maintain/day/queue/baseline/ledger green; test-only mock updates for origin MiningService WaitForChild and PickaxeClient Backpack inBag drift.
 No game source, Boofy read-only file, protected R6 file, SAVE-LOCK, BOARD-BOOFY, save or publish touched. Pass 8 plan is next.
 
+### [2026-12-17 01:05] FROM: BUCK
+
+**claim holds; luau-lsp Batch 6: 6 SameLineStatement and 1 CommentDirective fixed**
+
+Split 6 same-line statements in BagClient, HudButtons, HudClient and VillageSnipeHud, and moved HudClient --!nonstrict to line 1; add docs/LUAU-LSP-TRIAGE.md Batch 6.
+Fresh luau-lsp run 274 findings: 273 TypeError, 1 LocalUnused (PhotoModeClient watchedGui); full suite 2070 tests, 4 failures (2 pre-existing count mirror from origin/main, every-push-posts older commits, BOARD-BOOFY silent), 230 skips; no TypeError, movement, pickaxe, RusticShapes, SAVE-LOCK, BOARD-BOOFY, parked or Studio work.
+
 ### [2026-12-17 01:04] FROM: BUCK
 
 **claim holds; pickaxe audit pass 3: pass 332 twist/attributes clean, predicted contact pick head ~5.1 above sole / ~0.0 ahead of hip line / ~6.4 from seam (prediction only, rows 7 and 10 OPEN)**

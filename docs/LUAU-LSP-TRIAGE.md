@@ -466,3 +466,53 @@ require-path rewrite was made.
   slices `Save.push` at `function Save.toast(player, text)`.
 - The remaining 268 require/sourcemap findings stay for a sourcemap/baseline or a later focused
   batch. Do not mass-rewrite requires just to silence the analyzer.
+
+## Batch 6 - safe syntax lints (2026-12-17)
+
+Fresh `luau-lsp` **1.70.1** run on the synced tree before this batch (`origin/main` at
+`1ae92f14`, same command as above, no sourcemap): exit 1, **142 `.luau` files**, **281
+findings**: **273 `TypeError`**, 6 `SameLineStatement`, 1 `LocalUnused` (`PhotoModeClient`
+`watchedGui`, still left alone because it is pinned by the movement test) and 1
+`CommentDirective`.
+
+This batch fixed the 6 `SameLineStatement` findings and the 1 `CommentDirective` finding. Only
+statement line breaks and a comment directive moved; no behaviour and no `TypeError` finding
+was touched.
+
+| File:line | Change |
+| --- | --- |
+| `client/BagClient.luau:35` | Split `if field then require(field).bind(snipe) return end` onto separate lines, with `require(field).bind(snipe)` then `return` inside the `if`. |
+| `client/HudButtons.luau:324` | Split `if compact then facet(18,18,18,45) return end` onto separate lines. |
+| `client/HudClient.luau:3` | Moved `--!nonstrict` to line 1 so it applies to the whole file; it was ignored because it sat after the first two statements. |
+| `client/HudClient.luau:73` | Split the `while ... do n/=H.Radix i+=1 end` loop body onto separate lines. |
+| `client/VillageSnipeHud.luau:209` | Split `if changed then changed:Disconnect() changed=nil end` onto separate lines. |
+| `client/VillageSnipeHud.luau:392` | Split the `H.bind` callback `placeRow(p) task.defer(jumpLayout)` onto separate lines. |
+| `client/VillageSnipeHud.luau:565` | Split `if panelRects.lastHint~=hint then Notices.push(hint) panelRects.lastHint=hint end` onto separate lines. |
+
+All changes keep the same statement order, conditions and values. No test pinned the exact
+text of these lines, and the source checks that read these files still pass.
+
+### Counts after Batch 6
+
+Fresh run on this tree: **274 findings** in 142 `.luau` files: **273 `TypeError`**, 1
+`LocalUnused` (`PhotoModeClient` `watchedGui`), 0 `SameLineStatement` and 0 `CommentDirective`.
+`LocalShadow`, `ImportUnused`, `FunctionUnused` and `DuplicateFunction` stay at 0.
+
+Full suite on the final rebased tree (including the newer `origin/main` commits): **2070
+tests**, 4 failures: 2 pre-existing count mirror failures (`test_count_mirror`: README and feed
+say 2068 tests while the suite holds 2070, already on `origin/main`), `test_every_push_posts` on
+older heading-less commits, and `test_standing_rules` for the silent `BOARD-BOOFY.md`; 230 skips.
+`test_map_pass3_round20` passes on this tree after the test update in `7c3539c6`.
+
+### Open items after Batch 6
+
+- `client/PhotoModeClient.luau:16` `watchedGui` (`LocalUnused`) stays untouched: movement file
+  and line pinned by `scripts/test/test_movement_pass1_round08.py`.
+- `server/PhysicalMining.luau:116,119`, `client/MineLifeClient.luau:159`, `shared/Config.luau:6`
+  and `shared/Mining.luau:6` stay open as recorded in Batch 5 for the same pin/test reasons.
+- The 273 remaining `TypeError` findings are the same groups as Batch 5 (268 require/sourcemap
+  noise, 2 `script.Parent` nilability, 2 external-type keys, 1 `Tween?` narrowing); none were
+  touched in this batch.
+- The earlier planned `Batch 6 - Shop duplicate definitions and argument count` item in the
+  suggested order above is still open and was not part of this batch; `server/Shop.luau` was
+  not touched.

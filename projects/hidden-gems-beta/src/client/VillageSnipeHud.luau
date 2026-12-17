@@ -206,7 +206,10 @@ local function refreshMine()
 end
 local function selectPrompt(prompt)
 	finish()
-	if changed then changed:Disconnect() changed=nil end
+	if changed then
+		changed:Disconnect()
+		changed=nil
+	end
 	selected=prompt
 	if selected then changed=selected:GetPropertyChangedSignal("ActionText"):Connect(refreshMine) end
 	refreshMine()
@@ -389,7 +392,10 @@ local function jumpLayout()
 		end
 	end
 end
-H.bind(gui,function(p) placeRow(p) task.defer(jumpLayout) end)
+H.bind(gui,function(p)
+	placeRow(p)
+	task.defer(jumpLayout)
+end)
 playerGui.DescendantAdded:Connect(function(v)
 	if v.Name=="JumpButton" or v.Name=="ThumbstickEnd" then task.defer(jumpLayout) end
 end)
@@ -562,6 +568,9 @@ RunService.RenderStepped:Connect(function()
 	for i = shown + 1, #tags do tags[i].Visible = false end
 
 	local hint = if nearestDist<=REACH then spot.Text elseif nearestDist<=TAG_RANGE then far.Text else nil
-	if panelRects.lastHint~=hint then Notices.push(hint) panelRects.lastHint=hint end
+	if panelRects.lastHint~=hint then
+		Notices.push(hint)
+		panelRects.lastHint=hint
+	end
 end)
 return "SnipeHud built"

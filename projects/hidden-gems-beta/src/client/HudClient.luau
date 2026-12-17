@@ -1,6 +1,6 @@
+--!nonstrict
 local H = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("HudLayout"))
 local _Notices = require((script.Parent :: any).HudNotices)
---!nonstrict
 -- StarterPlayerScripts/BetaClient/HudClient
 -- Pass 66: one HUD bar that reads on a phone, buttons that pop when pressed, and plain words on the
 -- bench and the Deep Well. Nothing here is a new currency: it only shows what the game already holds.
@@ -70,7 +70,10 @@ end
 
 local function compact(n)
 	local i=1
-	while n>=H.Radix and i<#H.Units do n/=H.Radix i+=1 end
+	while n>=H.Radix and i<#H.Units do
+		n/=H.Radix
+		i+=1
+	end
 	return tostring(math.floor(n*H.Precision)/H.Precision)..H.Units[i]
 end
 local function refresh()
