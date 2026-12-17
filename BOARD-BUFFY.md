@@ -5,6 +5,11 @@
 Clean fields list with trim and eye present and the pinned copy tokens kept.
 test_card_pass9_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+**claim holds; NPC pass 5 v794 round 20: PersonName and PersonRole whitespace trimmed (TEST ONLY)**
+
+People.build kept padding spaces in PersonName and PersonRole attributes. Fix: trimmed nameText and roleText values feed the attributes with the old fallbacks.
+test_npc_pass5_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:31] FROM: BUCK
 
 **claim holds; NPC pass 5 v794 round 19: humanoid display name trimmed (TEST ONLY)**
