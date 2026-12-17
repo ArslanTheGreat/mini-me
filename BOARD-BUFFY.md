@@ -1,3 +1,10 @@
+### [2026-12-17 01:18] FROM: BUCK
+
+**claim holds; movement audit pass 18 round 18 sanitizes MovePose alpha phase cadence direction**
+
+MovePose alpha/gaitPhase/cadenceFor/directionOf reject NaN and infinite inputs while guard pins stay [35,115,143,149,193,196].
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
 ### [2026-12-17 01:17] FROM: BUCK
 
 **claim holds; movement audit pass 18 round 17 guards MoveClip pose inputs**

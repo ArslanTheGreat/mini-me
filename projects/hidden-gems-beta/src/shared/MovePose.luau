@@ -94,10 +94,10 @@ function MovePose.alpha(dt: number, seconds: number): number
 	if not dt or dt ~= dt or dt <= 0 then
 		return 0
 	end
-	if not seconds or seconds <= 0 then
+	if type(seconds) ~= "number" or seconds ~= seconds then
 		return 1
 	end
-	return 1 - 0.1 ^ (dt / seconds)
+	if not seconds or seconds <= 0 then return 1 end; if math.abs(seconds) == math.huge then return 0 end; return 1 - 0.1 ^ (dt / seconds)
 end
 
 function MovePose.ease(current: number, target: number, dt: number, seconds: number): number
@@ -141,8 +141,8 @@ end
 --
 -- The nearest of the 8 directions for a world-space move vector, and the yaw that goes with it.
 function MovePose.directionOf(moveX: number, moveZ: number)
-	local x, z = moveX or 0, moveZ or 0
-	if x ~= x or z ~= z then return nil, nil end
+	local x, z = tonumber(moveX) or 0, tonumber(moveZ) or 0
+	if x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then return nil, nil end
 	if x * x + z * z < 0.0001 then
 		return nil, nil
 	end
@@ -399,7 +399,7 @@ end
 -- On a back diagonal the body keeps the camera facing, so the real phase cadence is the lower
 -- along-facing rate MoveStride publishes (pass 3 round 06); this helper is not called there.
 function MovePose.cadenceFor(speed: number, direction: string?): number
-	local s = tonumber(speed) or 0
+	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end
 	local cycle = MovePose.cycleDistance(s, direction)
 	if cycle <= 0 then
 		return 0
@@ -411,10 +411,11 @@ end
 -- point whatever the speed does. `distance` is the signed forward distance the body covered this frame.
 function MovePose.gaitPhase(phase: number, distance: number, speed: number, direction: string?): number
 	local cycle = MovePose.cycleDistance(speed, direction)
+	local p = tonumber(phase) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; local d = tonumber(distance) or 0; if d ~= d or math.abs(d) == math.huge then d = 0 end
 	if cycle <= 0 then
-		return (tonumber(phase) or 0) % 1
+		return p % 1
 	end
-	return ((tonumber(phase) or 0) + (tonumber(distance) or 0) / cycle) % 1
+	return (p + d / cycle) % 1
 end
 
 -- One leg's fore-aft foot offset from the hip line, in studs, at gait phase `q` in [0, 1).

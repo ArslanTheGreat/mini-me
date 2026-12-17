@@ -319,7 +319,8 @@ class MovementPass18Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 18
     def test_round18_movepose_alpha_phase_cadence_and_direction_reject_nonfinite(self) -> None:
         p = code(self.move_pose)
-        self.assertIn("if type(seconds) ~= \"number\" or seconds ~= seconds then return 1 end; if not seconds or seconds <= 0 then return 1 end", p)
+        self.assertIn("if type(seconds) ~= \"number\" or seconds ~= seconds then\n\t\treturn 1\n\tend", p)
+        self.assertIn("if not seconds or seconds <= 0 then return 1 end", p)
         self.assertIn("if math.abs(seconds) == math.huge then return 0 end; return 1 - 0.1 ^ (dt / seconds)", p)
         self.assertIn("local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end", p)
         self.assertIn("local p = tonumber(phase) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; local d = tonumber(distance) or 0; if d ~= d or math.abs(d) == math.huge then d = 0 end", p)
