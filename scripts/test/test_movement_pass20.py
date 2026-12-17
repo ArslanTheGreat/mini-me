@@ -473,7 +473,7 @@ class MovementPass20Test(unittest.TestCase):
             for label in ("**Roasted:**", "**Fixed:**", "**Verified:**", "**New problems:**", "TEST ONLY"):
                 self.assertIn(label, block, f"round {match.group(1)} misses {label}")
         for needle in ("closed on the repo side", "TEST ONLY", "no Studio Play", "Play frames", "BASELINE OK",
-                       "R6", "C0", "Right Shoulder.Transform", "R15", "NaN", "3389", "full suite",
+                       "R6", "C0", "Right Shoulder.Transform", "R15", "NaN", "3409", "full suite",
                        "docs/BUCK-HANDOFF.md", "docs/WHERE-WE-ARE.md", "MovePose", "MoveClip",
                        "Boofy", "HudLayout.luau", "Play checks", "pass 20", "idle", "walking", "sprinting",
                        "jumping", "crouch", "slide", "roll", "vault", "dash", "wall run", "backward", "strafe"):
@@ -482,7 +482,7 @@ class MovementPass20Test(unittest.TestCase):
         match = re.search(r"# (\d+) tests, stdlib only", readme)
         self.assertIsNotNone(match)
         count = int(match.group(1))
-        self.assertGreaterEqual(count, 3389)
+        self.assertGreaterEqual(count, 3409)
         self.assertEqual(1, len(re.findall(r"^# \d+ tests, stdlib only", readme, re.M)))
         ledger = LEDGER.read_text(encoding="utf-8")
         rows = re.findall(r"^\| movement pass 20 \| ([0-9a-z]+) \|", ledger, re.M)

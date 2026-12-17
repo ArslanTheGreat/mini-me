@@ -175,4 +175,4 @@ headingless commits, owner call) and `test_standing_rules` / `test_the_boards_ar
 (`BOARD-BOOFY.md` silence, Boofy/timezone side). `MovePose` map copy and `MoveClip` map
 copy are byte-identical. Play frames owed on Master's MP4 clips for every round.
 
-Current full-suite count mirror after pickaxe pass 14 closure: **3389 tests** (README/progress mirror).
+Current full-suite count mirror after pickaxe pass 14 closure: **3389 tests** (README/progress mirror); **3409 tests** after pass 20.

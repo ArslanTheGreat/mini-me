@@ -32,6 +32,10 @@ carryBasis now checks the head axis Y, Z and sideways X bounds after headClear a
 
 carryHandleCFrame accepted any offset whose magnitude was 3 or less, so a far-side, behind or buried offset could clip the camera and the shoulder.
 carryHandleCFrame now checks per-axis bounds after safeOffset and falls back to the designed (0.35, 0.75, 0.65) shoulder offset when an axis leaves the envelope. Focused pass 15 round 01 test passes; all 484 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+**claim holds; movement audit pass 20 close-out: count mirror 3409 and full-suite note (TEST ONLY)**
+
+Count mirror fixed to 3409 (live suite after pickaxe pass 14 and pass 20); report, handoff and WHERE carry the full-suite result. `Ran 3409 tests in 130.512s`, `FAILED (failures=2, skipped=309)`; movement side 0 failures.
+Remaining: test_every_push_posts (21 old headingless commits, owner call) and test_standing_rules (BOARD-BUFFY old heading from another lane plus BOARD-BOOFY silence). TEST ONLY, no Studio Play, no save or publish, SAVE-LOCK.md untouched.
 
 ### [2026-12-17 02:46] FROM: BUCK
 
