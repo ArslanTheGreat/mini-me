@@ -341,3 +341,19 @@ Pass 7 keeps every pass 1 to 6 number and adds a visible card back rim, a solid 
 | proof | pass 7 proof is `docs/CARD-AUDIT-PASS7.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
 
 The proof for pass 7 is `docs/CARD-AUDIT-PASS7.md`; it is TEST ONLY, 0 Studio Play frames.
+
+## 20. Pass 8 - distance depth, plate highlights, short phones and safe names (TEST ONLY)
+
+Pass 8 keeps every pass 1 to 7 number and adds distance shadow and lip lines, quiet plate top highlights, tighter short-phone scroll and edge limits, safe slot names and wider odd-data guards.
+
+| area | pass 8 decision |
+|---|---|
+| billboard distance | `Back shadow` outer neutral frame 1.14 x 1.12 at 0.72 transparency and corner 0.1 behind `Back drop`; card face `Frame base` 84 x 1 at 6, 136, 0.65 transparency, after `Frame foot` |
+| plates | card `Badge top` 12 x 1 inside rankBadge at 1, 1, 0.35 transparency, ZIndex 6; `Rarity lip` 84 x 1 at 6, 103, 0.6 transparency, ZIndex 4; tap page `Page rank top` 0.84 x 0.12 scale inside pageRank, 0.35 transparency, ZIndex 6 |
+| short and narrow phones | `minScrollH = math.max(24, screenH - scrollY - 16)` clamps scroll after pass 7 clamp; grid width NaN or math.huge falls back to 320; party edge clears and hides when `viewH < edgeTop + CardArt.H`; edge and grid slot names use safe slotId `?` for bad ids |
+| safe state | grid tap uses local party table or empty; all three `PartyFn` replies restore previous state unless table; boot log counts girls from a table and joins safe party ids; `CardArt.safeRow` copies a row and nils non-Color3 colour fields for draw and page |
+| odd names and data | tap page blank string name falls back to safe id; reveal chip whitespace name falls back to safe id; card face blank string name falls back to finite numeric id; `awaitsPicture` rejects non-table; `cleanArtId` and `columns` width guard types before tonumber |
+| guard | pass 8 round 20 checks BETA/map parity, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans only, one `TextScaled = true`, pass 8 markers and all 20 round tests |
+| proof | pass 8 proof is `docs/CARD-AUDIT-PASS8.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
+
+The proof for pass 8 is `docs/CARD-AUDIT-PASS8.md`; it is TEST ONLY, 0 Studio Play frames.
