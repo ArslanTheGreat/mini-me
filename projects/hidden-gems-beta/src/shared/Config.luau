@@ -52,7 +52,14 @@ Config.BLOCKY_BODY = {
 	face = "rbxasset://textures/face.png",
 }
 
-Config.picks = { 'Starter pick', 'Guild pick' }
+-- Pass 336: one name per ladder tier, so a Pick 3+ seam names the pick it needs.
+-- Pass 337 / round 15: all eight names come from PickaxeLadder.rows, so tier 1 Wood and tier 2 Stone
+-- (the free pick and the guild pick) never drift from the ladder.
+local picks: { string } = {}
+for i = 1, #PickaxeLadder.rows do
+	picks[i] = PickaxeLadder.rows[i].name
+end
+Config.picks = picks
 
 -- Dev allowance: user ids that get the dev loadout. Add a tester by adding one id here.
 -- Kura_YamixX (owner)

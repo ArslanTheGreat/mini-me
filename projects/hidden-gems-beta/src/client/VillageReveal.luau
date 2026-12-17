@@ -178,6 +178,8 @@ bindCamera()
 
 local hiding = false
 local toastToken = 0
+local pendingText: string? = nil
+local show: (string) -> ()
 local fades = {}
 
 local function cancelFades()
@@ -223,8 +225,12 @@ local function coreCount(): number
 	return math.max(0, math.floor(value))
 end
 
-local function show(text: string)
+show = function(text: string)
 	if type(text) ~= "string" then return end
+	if playerGui:GetAttribute("HG_RevealCardOpen") == true then
+		pendingText = text
+		return
+	end
 	local tierText, gradeText = string.match(text, "Tier (%d+) core %((%w+)%)")
 	local tier = tierText and tonumber(tierText) or 1
 	local tierColor = TIER_COLORS[math.clamp(tier, 1, #TIER_COLORS)]
@@ -243,7 +249,19 @@ local function show(text: string)
 	grade.Text = "Grade " .. tostring(gradeText or "I") .. " of " .. tostring(#Config.gradeNames) .. "  -  " .. string.format("tier %d of %d", tier, #Config.tierWeights)
 	grade.TextColor3 = gradeColor
 	odds.Text = string.format("1 in %.1f cores", oneIn)
-	running.Text = "Cores " .. tostring(coreCount())
+	playerGui:GetAttributeChangedSignal("HG_RevealCardOpen"):Connect(function()
+	if playerGui:GetAttribute("HG_RevealCardOpen") == true then
+		if card.Visible then
+			hide(toastToken)
+		end
+	elseif pendingText then
+		local text = pendingText
+		pendingText = nil
+		show(text)
+	end
+end)
+
+running.Text = "Cores " .. tostring(coreCount())
 	running.TextColor3 = tierColor
 	stroke.Color = tierColor
 	portraitGradient.Color = ColorSequence.new(tierColor, Color3.fromRGB(34, 38, 46))

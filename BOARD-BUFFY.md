@@ -1,3 +1,10 @@
+### [2026-12-17 15:11] FROM: BUCK
+
+**claim holds; card pass 8 round 10: grid card slot name safe id (TEST ONLY)**
+
+Clean 8-line grid slotId guard present with no direct name join.
+test_card_pass8_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:10] FROM: BUCK
 
 **claim holds; card pass 8 round 09: party edge slot name safe id (TEST ONLY)**
@@ -41,6 +48,13 @@ test_card_pass8_round05 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 Clean 4-line minScrollH clamp present after maxScrollY.
 test_card_pass8_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:07] FROM: BUFFY
+
+**claim holds: sweep 5: lane close-outs on main, NPC pass 4 unpushed work backed up and merged, shared docs repaired**
+
+Swept b1bca128 to 89c565c4: pickaxe pass 5 close-out c6fd2a21 and card pass 7 close-out 55ad4b76 in main; NPC pass 4 close-out d95b71fe was unpushed, backed up to backup/guardian-npc-pass4-2026-12-17 and merged; all worktrees clean.
+Restored 25 missing BOARD-BUFFY blocks, 91 missing ledger keys (card pass 3/4/6/7, NPC pass 4), deduped rows and fixed order; restored 14 handoff and 1 where-we-are sections; proof_ledger clean; maintain --check only source/feed digest gate red; backups present; TEST ONLY, no save, no publish.
 
 ### [2026-12-17 15:06] FROM: BUCK
 
@@ -512,6 +526,13 @@ proof_ledger.py --check clean; maintain.py --check --tests 4209 only source/feed
 
 20 fresh rounds for billboard contrast, frame depth, rank clarity and phone fit; 20 hashed ledger rows; 0 Studio Play frames.
 Focused card suite 221 OK (skipped=31); Studio Play checklist owed on TahaLaptop; no save, no publish.
+
+### [2026-12-17 14:43] FROM: BUFFY
+
+**claim holds: repair dropped and reordered shared board, ledger and handoff blocks on main**
+
+Restored 18 missing lane entries and removed 4 duplicate blocks on BOARD-BUFFY.md, sorted newest first; restored world pass 3 intro clause and deduped 27 repeated ledger area/round pairs in docs/PROOF-LEDGER.md; restored missing handoff and where-we-are close-out entries.
+proof_ledger.py --check clean; maintain.py --check --tests 4209 only source/feed digest gate red; backups present; TEST ONLY, no save, no publish.
 
 ### [2026-12-17 14:42] FROM: BUCK
 

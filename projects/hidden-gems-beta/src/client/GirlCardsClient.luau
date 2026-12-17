@@ -41,6 +41,7 @@ local RevealEv = remotes:WaitForChild("Reveal")
 
 local state = { girls = {}, party = { "mica" } }
 local shoulder = nil
+local playerGui = player:WaitForChild("PlayerGui")
 
 -- Forward declarations: makeFilter and the edge cards are built above these two, so the calls
 -- inside those closures need the names in scope before the bodies are defined.
@@ -510,7 +511,14 @@ function drawPageNow()
 
 			for i, girl in ipairs(group) do
 				local slot = Instance.new("Frame")
-				slot.Name = "Card slot " .. girl.id
+				local slotId = tostring(girl.id)
+				if type(girl.id) ~= "string" and type(girl.id) ~= "number" then
+					slotId = "?"
+				end
+				if type(girl.id) == "number" and (girl.id ~= girl.id or girl.id == math.huge or girl.id == -math.huge) then
+					slotId = "?"
+				end
+				slot.Name = "Card slot " .. slotId
 				slot.LayoutOrder = i
 				slot.BackgroundTransparency = 1
 				slot.Parent = gridFrame
@@ -543,8 +551,10 @@ function drawPageNow()
 end
 
 -- ---------------------------------------------------------------- the reveal cinematic
-local cinema = Instance.new("Frame")
+local cinema = Instance.new("TextButton")
 cinema.Name = "Reveal"
+cinema.Text = ""
+cinema.AutoButtonColor = false
 cinema.Size = UDim2.fromScale(1, 1)
 cinema.BackgroundColor3 = Color3.fromRGB(8, 6, 10)
 cinema.BackgroundTransparency = 0.15
@@ -642,7 +652,7 @@ local function announceCard(girlId)
 	end
 	local chipW = math.max(140, math.min(220, chipViewW - 28))
 	revealChip.Size = UDim2.fromOffset(chipW, 42)
-	revealChip.Visible = true
+	revealChip.Visible = not cinema.Visible
 	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
 end
 
@@ -662,6 +672,8 @@ local function endReveal()
 		skipConn:Disconnect()
 		skipConn = nil
 	end
+	playerGui:SetAttribute("HG_RevealCardOpen", false)
+	revealChip.Visible = pendingGirl ~= nil
 end
 
 playReveal = function(girlId)
@@ -693,6 +705,8 @@ playReveal = function(girlId)
 		nameW = 320
 	end
 	cinemaName.TextSize = if nameW < 300 then 20 elseif nameW < 360 then 23 else 26
+	revealChip.Visible = false
+	playerGui:SetAttribute("HG_RevealCardOpen", true)
 	cinema.Visible = true
 	cinema.BackgroundTransparency = 0.85
 	cinemaCard.Size = UDim2.new(0, CINEMA_START_W, 0, CINEMA_START_W * CardArt.H / CardArt.W)
@@ -737,6 +751,14 @@ revealChip.Activated:Connect(function()
 	pendingGirl = nil
 	if id then
 		playReveal(id)
+	end
+end)
+
+-- Tapping anywhere on the full-screen reveal dismisses it, and the tap never falls through to
+-- HUD buttons or the card chip underneath.
+cinema.Activated:Connect(function()
+	if cinema.Visible then
+		endReveal()
 	end
 end)
 
