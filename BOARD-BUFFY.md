@@ -1,5 +1,12 @@
 ### [2026-12-17 16:43] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 07: shoulder roll scales with speed (TEST ONLY)**
+
+The walk shoulder roll used one fixed 1.2 degrees at every speed, so slow walkers and fast walkers rolled the same. Fix: shoulder roll multiplies by a speed clamp while keeping the pinned math.rad(1.2) * swing base.
+test_npc_pass6_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 06: walk root C0 roll (TEST ONLY)**
 
 The walk gait rolled shoulders and hips but the RootJoint never leaned with the stride, so the whole body stayed stiff. Fix: animateWalk adds a small RootJoint C0 roll scaled by swing and stride; no joint Transform is written.
