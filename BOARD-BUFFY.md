@@ -1,3 +1,10 @@
+### [2026-12-17 01:41] FROM: BUCK
+
+**claim holds; BUCK handoff refreshed to 2026-12-17 01:40 UTC (BETA v778, round 12 running)**
+
+Rewrote docs/BUCK-HANDOFF.md: LSP clearout 276 to 3, map passes 7 and 8, movement passes 3 and 4, R6 6 PASS / 4 OPEN, pickaxe passes 331 to 334, live girls docs, Studio v778, running jobs, owner calls and owed Play proof.
+Docs only plus this heading; origin/main rebased first.
+
 ### [2026-12-17 01:37] FROM: BUCK
 
 **claim holds; Outfitters require recorded as open item, no code change**
