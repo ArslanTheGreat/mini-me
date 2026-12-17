@@ -1,5 +1,12 @@
 ### [2026-12-17 02:57] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 10: PickaxeSwing.camShake clears the current Humanoid camera offset after a replacement (TEST ONLY)**
+
+The shake loop followed the current Humanoid, but the final clear only reset the Humanoid captured at shake start, leaving a replacement Humanoid with a parked offset.
+camShake now also reads the current Humanoid at the end and clears its CameraOffset when it differs from the original Humanoid and the token still matches. Focused pass 15 round 10 test passes; all 493 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 09: PickaxeSwing.camShake cancels on non-number or infinite Health (TEST ONLY)**
 
 camShake cancelled dead or NaN Health, but a non-number or positive infinite Health passed and the loop kept writing CameraOffset.

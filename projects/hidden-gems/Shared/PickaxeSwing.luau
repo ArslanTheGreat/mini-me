@@ -149,6 +149,11 @@ local function camShake(character)
 		if camShakeToken[character] == token and humanoid.Parent then
 			humanoid.CameraOffset = Vector3.zero
 		end
+		-- Pass 15 round 10: a Humanoid replaced during the shake must also get its camera offset cleared.
+		local currentHum = character:FindFirstChildOfClass("Humanoid")
+		if camShakeToken[character] == token and currentHum and currentHum ~= humanoid and currentHum.Parent then
+			currentHum.CameraOffset = Vector3.zero
+		end
 	end)
 end
 
