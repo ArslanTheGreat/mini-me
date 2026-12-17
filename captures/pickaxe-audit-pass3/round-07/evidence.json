@@ -1,0 +1,36 @@
+{
+  "pass": 3,
+  "round": 7,
+  "title": "Validate Impact and CorePop remote payloads",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "onImpact and onCorePop fed remote at values straight into position math, so a malformed payload could error the handler; both now ignore anything that is not a Vector3.",
+  "test_file": "scripts/test/test_pickaxe_pass3_round07.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass3_round07 scripts.test.test_pickaxe_pass2_round04",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass3/round-07/checks.log",
+    "captures/pickaxe-audit-pass3/round-07/evidence.json",
+    "captures/pickaxe-audit-pass3/round-07/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass3_round07.py"
+  ],
+  "test_count_mirror": 2074
+}

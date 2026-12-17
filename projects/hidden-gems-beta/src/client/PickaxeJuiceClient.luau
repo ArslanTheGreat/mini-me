@@ -593,6 +593,9 @@ local function onCorePop(at, _rank)
 	if not Juice.on("banner") then
 		return
 	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
 	local token = corePopToken
 	local tries = (popAttempts[token] or 0) + 1
 	popAttempts[token] = tries
@@ -631,6 +634,9 @@ local lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = nil, nil
 
 local function onImpact(at, _tier, hitColour, breaking)
 	if not CONFIG.enabled then
+		return
+	end
+	if typeof(at) ~= "Vector3" then
 		return
 	end
 	local character = state.character
