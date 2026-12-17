@@ -1,5 +1,12 @@
 ### [2026-12-17 23:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 12: PickaxeJuiceClient slash sanitizes nextSlash (TEST ONLY)**
+
+PickaxeJuiceClient.slash now reads state.nextSlash as a finite number and floors it before the existing modulo slot wrap.
+Round 12 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 11: PickaxeJuiceClient chips sanitizes chipSeconds (TEST ONLY)**
 
 PickaxeJuiceClient.chips now reads CONFIG.chipSeconds as a finite positive number with a 0.5 s fallback before TweenInfo and the hide delay.

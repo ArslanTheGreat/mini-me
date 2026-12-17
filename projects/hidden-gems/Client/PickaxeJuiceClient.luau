@@ -477,6 +477,12 @@ local function slash(at: Vector3, colour: Color3)
 	hotMix = math.clamp(hotMix + streak, 0, 0.95)
 	hotMix = math.clamp(hotMix * Juice.hitStreakHot(state.hitHeat), 0, 0.95)
 	hotMix = math.clamp(hotMix * Juice.hitStreakSlash(state.hitHeat), 0, 0.95)
+	-- Pass 20 round 12: a corrupted nextSlash index must not index a nil slash slot.
+	local rawNext = tonumber(state.nextSlash)
+	if not rawNext or rawNext ~= rawNext or math.abs(rawNext) == math.huge then
+		rawNext = 0
+	end
+	state.nextSlash = math.floor(rawNext)
 	state.nextSlash = state.nextSlash % #made.slash + 1
 	local slot = made.slash[state.nextSlash]
 	slot.token += 1
