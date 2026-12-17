@@ -72,4 +72,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round9.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - BETA cavern lantern cage and core no longer block movement
+
+- **Fault / gap:** BETA `VillageCavern.luau` built the lantern cage and seam core without collision/query/touch flags, so players could bump or snag on decorative cave lanterns and cores while jumping and moving.
+- **Fix:** Added `{ CanCollide = false, CanQuery = false, CanTouch = false }` to the BETA lantern cage and kept the core's Transparency 0.1 with the same non-blocking flags, matching the map copy.
+- **Test:** `scripts/test/test_world_pass4_round10.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
