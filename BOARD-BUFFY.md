@@ -13178,5 +13178,5 @@ Pickaxe feel pass 6 round 20/20: Pass 6 close-out. Set FEEL_PASS 6 in PickaxeCar
 <!-- pickaxe-feel-pass6:end -->
 
 <!-- pickaxe-feel-pass7:start -->
-Pickaxe feel pass 7 round 08/20: Turn exit run boost. Add TURN_EXIT_RUN 0.5 and add a run-scaled term to the turn exit counter-sway after the base exit term. Focused test test_pickaxe_feel_pass7_round08.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 7 round 09/20: Stage drop depth. Add DROP_DEPTH_STAGE { 1.0, 0.88, 1.18 } and dropDepthFor(stage) clamped to 0.75..1.25, scale dropTarget by stageDepth in step, and keep the pass 6 round 9 pin. Focused test test_pickaxe_feel_pass7_round09.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass7:end -->

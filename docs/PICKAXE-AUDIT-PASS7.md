@@ -59,3 +59,10 @@
 - Fix: Add TURN_EXIT_RUN 0.5 and add a run-scaled term to the turn exit counter-sway after the base exit term.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round08.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 09: Stage drop depth
+
+- Fault: All three swings used the same drop depth, so left and right stage drops read the same as down.
+- Fix: Add DROP_DEPTH_STAGE { 1.0, 0.88, 1.18 } and dropDepthFor(stage) clamped to 0.75..1.25, scale dropTarget by stageDepth in step, and keep the pass 6 round 9 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round09.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
