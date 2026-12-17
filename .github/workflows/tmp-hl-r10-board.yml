@@ -20,7 +20,7 @@ jobs:
           for i in 1 2 3 4 5 6 7 8; do
             git fetch -q origin main
             git reset -q --hard origin/main
-            curl -fsSL https://paste.c-net.org/BleepBring -o /tmp/raw
+            curl -fsSL --connect-timeout 10 --max-time 30 https://dpaste.com/A3825ZEEE.txt -o /tmp/raw
             tr -d '\r' < /tmp/raw > /tmp/entry
             { printf '\xef\xbb\xbf'; cat /tmp/entry; printf '\n'; tail -c +4 BOARD-BOOFY.md; } > /tmp/board
             cp /tmp/board BOARD-BOOFY.md
