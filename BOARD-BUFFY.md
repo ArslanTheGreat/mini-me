@@ -1,3 +1,10 @@
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; card pass 1 round 13: floating billboard widened to 3.0 x 4.375 from CardArt ratio (TEST ONLY)**
+
+GirlCompanions CARD_W_SCALE 3.0 and CARD_H_SCALE = 3.0 * H / W; gui.Size and breathe loop use them; old 2.6/3.9 removed.
+test_card_pass1_round13 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:36] FROM: BUCK
 
 **claim holds; card pass 1 round 12: framed description tap page matching the card frame (TEST ONLY)**
