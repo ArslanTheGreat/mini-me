@@ -109,4 +109,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round17.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - TownFolk reserves walker loops before stander fallback spots
+
+- **Fault / gap:** TownFolk built people in FOLK order, so standers ran findSpot before walker loops reserved their points and a fallback spot could land on a path. Fix: build in two passes, walkers first, then standers, with the same loop reserved before any stander fallback.
+- **Test:** `scripts/test/test_npc_pass7_round18.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

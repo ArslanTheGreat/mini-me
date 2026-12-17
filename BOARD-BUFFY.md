@@ -1,5 +1,12 @@
 ### [2026-12-17 17:13] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 18: TownFolk reserves walker loops before stander fallback spots (TEST ONLY)**
+
+TownFolk built people in FOLK order, so standers ran findSpot before walker loops reserved their points and a fallback spot could land on a path. Fix: build in two passes, walkers first, then standers, with the same loop reserved before any stander fallback.
+test_npc_pass7_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:13] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 17: TalkBox long speaker name is shortened cleanly (TEST ONLY)**
 
 TalkBox used the line shortener for the speaker name, so a name up to 46 letters stayed long and a clipped name could end in a full stop. Fix: shortName limits the speaker label to 18 letters plus three dots.
