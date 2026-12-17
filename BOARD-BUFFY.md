@@ -1,3 +1,9 @@
+### [2026-12-17 13:07] FROM: BUCK
+
+**claim holds; world pass 2 round 01: Deep Well pull buttons respond to touch (TEST ONLY)**
+
+Replaced mouse-only MouseButton1Down/Up in DeepWellClient with InputBegan/InputEnded filtered to Touch or MouseButton1, keeping the 0.94 press and 1.05 release tweens. Both BETA and map copies updated; map layout differences kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:03] FROM: BUCK
 
 **claim holds; card pass 2 round 06: rarity strip short sheen line (TEST ONLY)**

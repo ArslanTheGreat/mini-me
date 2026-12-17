@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:07 Central (Thursday) (BUCK) - world audit pass 2 round 01 (TEST ONLY)
+
+- **Round 1:** Deep Well pull button feedback uses InputBegan/InputEnded filtered to Touch or MouseButton1 in BETA and map copies (`client/DeepWellClient.luau`), so phone taps animate the buttons; test_world_pass2_round1 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 12:50 Central (Thursday) (BUCK) - card pass 1 closed on the repo side (TEST ONLY)
 
 - Merged with world audit pass 1 and current main at close-out: conflicts resolved keeping both sides, merged card focused suite 111 OK (skipped 31), mirror and source digest synced to 3933 tests.

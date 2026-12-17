@@ -1,0 +1,24 @@
+# WORLD-AUDIT-PASS2 - world / walk-around lane, Pass 2
+
+Pass 2 of the world / walk-around lane, starting from current `main` after the pass 1 close-out
+(`ca67bb53`) and the card pass 2 pushes on `main` (`48dc4d1f` at round 1 fetch).
+Master's order of 17 Dec 2026: keep going with pass 2 of the world / walk-around lane; focus on
+HUD and on-screen buttons and readouts, characters not passing through solid things while jumping
+and moving, stuck spots, and remaining overly bright white lights or glare. All passes stay
+TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Baseline:** v794 (`99b0e966`), R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15.
+- **Method:** 20 fresh rounds. Each round writes a failing test first, makes a real fix, runs the
+  focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a
+  `FROM: BUCK` `claim holds;` heading in Central time, and pushes to `main`.
+
+## Round 1 - Deep Well pull buttons respond to touch
+
+- **Fault / gap:** `client/DeepWellClient.luau` `makeButton` bound the press and release scale feedback only to `MouseButton1Down` and `MouseButton1Up`, so tapping `PULL x1` or `PULL x10` on a phone or tablet gave no button press feedback.
+- **Fix:** Replaced both mouse-only handlers with `InputBegan` and `InputEnded`, filtered to `Enum.UserInputType.Touch` and `Enum.UserInputType.MouseButton1`, keeping the 0.06 s press and 0.1 s release scale tweens. Applied to BETA and the map copy, preserving the map copy's existing layout and findWait differences.
+- **Test:** `scripts/test/test_world_pass2_round1.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->
