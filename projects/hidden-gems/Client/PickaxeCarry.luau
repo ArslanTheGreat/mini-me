@@ -53,7 +53,34 @@ function PickaxeCarry.targetFor(tool, character): number
 	if not tool or not character or not character.Parent then
 		return 0
 	end
+	if tool.Enabled == false then
+		return 0
+	end
 	if tool.Parent ~= character then
+		return 0
+	end
+	local handle = tool:FindFirstChild("Handle")
+	if not handle or not handle:IsA("BasePart") then
+		return 0
+	end
+	if handle.Parent ~= tool then
+		return 0
+	end
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	if not hum then
+		return 0
+	end
+	local health = hum.Health
+	if type(health) ~= "number" or not (health > 0) or health == math.huge or health == -math.huge then
+		return 0
+	end
+	if character:FindFirstChild("Right Arm") == nil or character:FindFirstChild("Torso") == nil then
+		return 0
+	end
+	if hum.Sit == true or hum.PlatformStand == true then
+		return 0
+	end
+	if hum.SeatPart ~= nil then
 		return 0
 	end
 	if PickaxeCarry.isSwinging(character) then
@@ -82,14 +109,27 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame): CFrame
 end
 
 local function resolve(st)
-	local handle = st.tool:FindFirstChild("Handle")
-	local joint = handle and handle:FindFirstChild("HGGrip")
-	if not joint or not joint:IsA("Motor6D") then
+	local tool = st.tool
+	local handle = tool:FindFirstChild("Handle")
+	if not handle or not handle:IsA("BasePart") then
+		return nil
+	end
+	if handle.Parent ~= tool then
 		return nil
 	end
 	local arm = st.character:FindFirstChild("Right Arm")
 	local torso = st.character:FindFirstChild("Torso")
 	if not arm or not torso then
+		return nil
+	end
+	if not arm:IsA("BasePart") or not torso:IsA("BasePart") then
+		return nil
+	end
+	local joint = handle:FindFirstChild("HGGrip")
+	if not joint or not joint:IsA("Motor6D") then
+		return nil
+	end
+	if joint.Part1 ~= handle or joint.Part0 ~= arm then
 		return nil
 	end
 	st.handle = handle
@@ -150,8 +190,31 @@ local function ensureBound()
 end
 
 function PickaxeCarry.attach(tool, character)
+	if not character or not character.Parent then
+		return nil
+	end
+	if not tool then
+		return nil
+	end
+	if tool.Enabled == false then
+		return nil
+	end
+	if tool.Parent ~= character then
+		return nil
+	end
 	local handle = tool:FindFirstChild("Handle")
 	if not handle or not handle:IsA("BasePart") then
+		return nil
+	end
+	if handle.Parent ~= tool then
+		return nil
+	end
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	if not hum then
+		return nil
+	end
+	local health = hum.Health
+	if type(health) ~= "number" or not (health > 0) or health == math.huge or health == -math.huge then
 		return nil
 	end
 	local joint = handle:FindFirstChild("HGGrip")
@@ -171,7 +234,6 @@ function PickaxeCarry.attach(tool, character)
 	}
 	state = st
 	ensureBound()
-	local hum = character:FindFirstChildOfClass("Humanoid")
 	if hum then
 		local diedConn = hum.Died:Connect(function()
 			PickaxeCarry.detach(tool, character)

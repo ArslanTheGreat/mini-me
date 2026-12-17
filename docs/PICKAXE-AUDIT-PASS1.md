@@ -28,3 +28,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round04.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 05 — carry ignores invalid tool handle body or rig
+- Fault: the carry loop could read or carry a disabled tool, hidden handle, dead body, seated or fallen humanoid, or a mismatched HGGrip joint.
+- Fix: targetFor and attach refuse disabled tools, unparented or invalid handles, missing or non-finite health, missing Right Arm or Torso, Sit/PlatformStand and SeatPart; resolve checks BasePart arm/torso/handle and HGGrip Part0 Right Arm and Part1 Handle.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round05.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

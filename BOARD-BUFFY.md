@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 05: carry guards tool handle body rig (TEST ONLY)**
+
+Fault: the carry loop could read or carry a disabled tool, hidden handle, dead body, seated or fallen humanoid, or a mismatched HGGrip joint. Fix: targetFor and attach refuse disabled tools, unparented or invalid handles, missing or non-finite health, missing Right Arm or Torso, Sit/PlatformStand and SeatPart; resolve checks BasePart arm/torso/handle and HGGrip Part0 Right Arm and Part1 Handle.
+Focus test test_pickaxe_anim_pass1_round05 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 04: cleanup on unequip death respawn (TEST ONLY)**
 
 Fault: unequip, death or respawn could leave the grip joint on the carry pose or stale carry attributes. Fix: detach and reset restore the saved grip C0, clear HG_PickCarry and HG_PickCarryState on character and tool under pcall, disconnect the death hook, Player.CharacterRemoving/CharacterAdded call reset, and PickaxeClient detaches removed tools and resets on CharacterRemoving.
