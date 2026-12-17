@@ -108,6 +108,7 @@ function Parkour.clear(state)
 	if not state then
 		return false
 	end
+	state.cooldown = if type(state.cooldown) == "table" then state.cooldown else {}
 	for _, key in ipairs(COOLDOWNS) do
 		state.cooldown[key] = 0
 	end
@@ -115,6 +116,10 @@ function Parkour.clear(state)
 	state.t = 0
 	state.height = 0
 	state.speed = Parkour.CFG.walk
+	state.dir = { x = 0, z = -1 }
+	state.uses = Parkour.CFG.dash.uses
+	state.energy = 1
+	state.wasGrounded = true
 	state.boosting = false
 	state.ended = nil
 	state.phase = nil

@@ -1,3 +1,9 @@
+### [2026-12-17 01:47] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 01: Parkour.clear resets dash uses, boost energy, grounding and direction (TEST ONLY)**
+
+Parkour.clear now resets uses to CFG.dash.uses, energy to 1, wasGrounded to true, dir to forward, and guards a missing cooldown table before zeroing every cooldown.
+
 ### [2026-12-17 01:39] FROM: BUCK
 
 **claim holds; map audit pass 16 closed on repo side: 20 fresh TEST ONLY rounds, 60 tests, 0 Play frames**

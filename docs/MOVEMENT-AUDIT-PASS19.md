@@ -1,0 +1,43 @@
+# Movement audit pass 19 (R6, TEST ONLY)
+
+Started 2026-12-17 (Central, Chicago time). Repo base on `main`: pass 18 closed at
+`d68a9afd`; pass 19 starts after a pull of `ArslanTheGreat/mini-me` `main` at `1751d02a`.
+Movement chat only. This cloud chat has no Studio: **every round stays TEST ONLY**
+until real Studio Play frames prove it. No save, no publish, `SAVE-LOCK.md` is never
+touched. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Motion
+is matched to Master's MP4 clips, not only numbers.
+
+**Master's rule:** address all movement whether that is walking, sprinting, jumping,
+crawling or vaulting. This pass covers idle, walking, sprinting, jumping (takeoff, air,
+landing), crouching/crawling, sliding, rolling, vaulting, dashing, wall running, boost,
+backward and strafing. Each state has its own switch or guard and its own rounds.
+
+**Rules kept:** fresh faults only, not repeats of passes 1 to 18. Boofy's 13
+read-only files stay untouched (`HudLayout`, `HudButtons`, `HudClient`,
+`VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`, `HudNotices`, `BagClient`,
+`Config`, `GuidanceHud`, `WalletHud`, `Boot`). Other runs' work and tests stay
+alone. Gait R3 (`7aef911e`), `8231eeb9` and pass 17/18 fixes stay in place. Open
+owner calls stay open: sprint lean 30-35 vs 18-20, backward sprint block
+`BACKWARD_DOT -0.2`, tier gate prompt, 320 px HUD overlap, canonical names, 7 notyet
+girls, Boofy authorship, old headingless commits.
+
+**Tree pins held all pass:** `MovePoseRunner.luau` 735 lines, lines 193/194 and
+535/536; guarded `MovePose.luau` lines `[35,115,143,149,193,196]`; baseline four
+guards (`turn`, `walkReverse`, `turnAlign.RigidityEnabled`, walk clip id).
+`MovePose` and `MoveClip` map copies stay byte-identical (MovePose map copy,
+MoveClip map copy); other movement map copies are synced with their BETA fixes.
+`python3 scripts/baseline.py verify` prints BASELINE OK.
+
+**State coverage:** idle (round 14 pause reset), walking (round 15 turn sanitize),
+sprinting (round 16 leanFor), jumping takeoff/air/landing (rounds 13, 18), crouch/crawl
+(round 17), slide (rounds 4, 7), roll (rounds 5, 8), vault (round 20), dash (round 9),
+wall run (rounds 6, 10), boost (round 11), backward (round 19), strafing (round 15),
+plus Parkour state reset/sanitize (rounds 1, 2), climb grounded (round 3) and
+Locomotion labels (round 12).
+
+### Round 01 - Parkour.clear resets dash uses, boost energy, grounding and direction (fix)
+**Roasted:** Parkour.clear wiped cooldowns, mode, height, speed and boosting, but left dash uses spent, boost energy drained, wasGrounded stale and dir pointing at the last move. A respawn or death could start with no dash, no boost and a stale direction.
+**Fixed:** Parkour.clear now resets uses to CFG.dash.uses, energy to 1, wasGrounded to true, dir to forward, and guards a missing cooldown table before zeroing every cooldown.
+**Verified:** TEST ONLY. Round 01 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

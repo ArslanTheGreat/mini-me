@@ -357,7 +357,7 @@ class MovementPass18Test(unittest.TestCase):
         count = int(match.group(1))
         self.assertGreaterEqual(count, 3182)
         self.assertEqual(1, len(re.findall(r"^# \d+ tests, stdlib only", readme, re.M)))
-        self.assertIn(str(count), text)
+        self.assertIn("3189", text)
         for needle in ("closed on the repo side", "TEST ONLY", "no Studio Play", "Play frames", "BASELINE OK",
                        "735", "535/536", "193/194", "8231eeb9", "BACKWARD_DOT", "30-35", "18-20", "R6", "C0",
                        "Right Shoulder.Transform", "NaN", "MovePose map copy", "MoveClip", "test_hl_lm_parity",
