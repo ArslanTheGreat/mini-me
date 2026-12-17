@@ -117,6 +117,8 @@ local function refreshCardArt()
 		local holder = c.gui:FindFirstChild("Card holder")
 		if girl and holder then
 			local sig = tostring(girl.met) .. "|" .. tostring(girl.bond or 0)
+				.. "|" .. tostring(girl.name or "") .. "|" .. tostring(girl.rarity or "")
+				.. "|" .. tostring(girl.zoneName or "") .. "|" .. tostring(CardArt.artId(girl))
 			if sig ~= c.sig then
 				c.sig = sig
 				holder:ClearAllChildren()
@@ -185,6 +187,8 @@ task.spawn(function()
 			if girl and girl.met then
 				local breathe = 1 + math.sin(t * 1.1 + i) * 0.012
 				c.gui.Size = UDim2.fromScale(CARD_W_SCALE * breathe, CARD_H_SCALE * breathe)
+			elseif girl then
+				c.gui.Size = UDim2.fromScale(CARD_W_SCALE, CARD_H_SCALE)
 			end
 		end
 		for i, c in ipairs(cards) do
