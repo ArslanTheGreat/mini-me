@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:17 Central (Thursday) (BUCK) - world audit pass 2 round 18 (TEST ONLY)
+
+- **Round 18:** GearPanel `screenWidth` in BETA and map now wraps ViewportSize.X in `finiteNumber(..., 320)` keeping `or 320`; copies identical; test_world_pass3_round18 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:17 Central (Thursday) (BUCK) - world audit pass 2 round 17 (TEST ONLY)
 
 - **Round 17:** VillageReveal `cardWidth` in BETA and map now wraps ViewportSize.X in `finiteNumber(..., 320)`; copies identical; test_world_pass3_round17 failed first then 2 OK.

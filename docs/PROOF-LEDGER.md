@@ -1397,4 +1397,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 
 | npc pass 3 v794 | 19 | Fault: People.walkLoop left default CanCollide on body parts, so walkers could block narrow paths. Fix: walkLoop sets CanCollide false on every BasePart before it starts moving. | pending | TEST ONLY |
 | npc pass 3 v794 | 20 | Fault: TalkBox.say passed every line entry to short(), so a table or boolean entry could show as table: 0x... or text. Fix: only string entries are shortened and shown; all-non-string input hides the box. | pending | TEST ONLY |
-| world pass 3 | 17 | Fault: VillageReveal cardWidth used raw ViewportSize.X, so non-finite viewport values broke layout. Fix: added finiteNumber fallback 320 in BETA and map. | pending | TEST ONLY |
+| world pass 3 | 17 | Fault: VillageReveal cardWidth used raw ViewportSize.X, so non-finite viewport values broke layout. Fix: added finiteNumber fallback 320 in BETA and map. | 9f374485 | TEST ONLY |
+| world pass 3 | 18 | Fault: GearPanel screenWidth returned raw ViewportSize.X, so non-finite values broke panel layout. Fix: wrapped with finiteNumber fallback 320 in BETA and map. | pending | TEST ONLY |
