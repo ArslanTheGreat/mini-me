@@ -20,15 +20,15 @@ local Look = {}
 local P = {
 	timberDark = Color3.fromRGB(96, 70, 48),
 	timberMid = Color3.fromRGB(126, 94, 64),
-	plaster = Color3.fromRGB(214, 201, 176),
+	plaster = Color3.fromRGB(184, 172, 150),
 	stoneGrey = Color3.fromRGB(132, 130, 124),
 	stoneWarm = Color3.fromRGB(158, 140, 116),
 	rust = Color3.fromRGB(124, 84, 58),
 	brass = Color3.fromRGB(186, 146, 84),
 	copper = Color3.fromRGB(160, 104, 66),
 	moss = Color3.fromRGB(96, 124, 78),
-	flame = Color3.fromRGB(255, 196, 120),
-	glass = Color3.fromRGB(255, 224, 170),
+	flame = Color3.fromRGB(224, 174, 108),
+	glass = Color3.fromRGB(200, 182, 144),
 	shadow = Color3.fromRGB(38, 34, 40),
 }
 Look.PALETTE = P
@@ -89,6 +89,7 @@ end
 local rayParams = RaycastParams.new()
 rayParams.FilterType = Enum.RaycastFilterType.Exclude
 rayParams.IgnoreWater = true
+rayParams.RespectCanCollide = true
 
 local function groundAt(x, z, top)
 	local ignore = { root }
@@ -340,7 +341,7 @@ end
 -- nothing could bring it back, because this stub did nothing and DayCycle only wrote an Atmosphere it found. The
 -- values below are the warm, hazy air the look wants, and they live here now.
 Look.AIR = {
-	colour = Color3.fromRGB(214, 206, 192), -- warm daylight haze, the colour the town reads at noon
+	colour = Color3.fromRGB(170, 162, 150), -- warm daylight haze, the colour the town reads at noon
 	decay = Color3.fromRGB(136, 120, 112), -- a warm decay, never blue
 	density = 0.18, -- low: the town stands in haze, not in fog
 	offset = 0.10,
@@ -405,10 +406,10 @@ local function lanternAt(cf, parent, big)
 	part("Lantern arm", cf * CFrame.new(0, 6.6, 0.9), Vector3.new(0.35, 0.35, 2.2), P.timberDark, M.WoodPlanks, wood)
 	part("Lantern hook", cf * CFrame.new(0, 6.2, 1.9), Vector3.new(0.14, 0.9, 0.14), P.rust, M.CorrodedMetal, wood)
 	part("Lantern cage", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.9, 1.15, 0.9), P.rust, M.CorrodedMetal, wood)
-	local pane = part("Lantern pane", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.5, 0.7, 0.5), Color3.fromRGB(255, 168, 84), M.Neon, wood)
+	local pane = part("Lantern pane", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.5, 0.7, 0.5), P.glass, M.Glass, wood)
 	local light = Instance.new("PointLight")
 	light.Color = P.flame
-	light.Brightness = big and 2.1 or 1.7
+	light.Brightness = big and 1.25 or 1.15
 	light.Range = big and 20 or 17
 	light.Shadows = false
 	light.Parent = pane
@@ -425,11 +426,11 @@ local function brazierAt(cf, parent)
 	local fire = part("Brazier fire", cf * CFrame.new(0, 2.5, 0), Vector3.new(1.5, 0.7, 1.5), P.flame, M.Neon, iron)
 	local light = Instance.new("PointLight")
 	light.Color = P.flame
-	light.Brightness = 2.4
+	light.Brightness = 1.25
 	light.Range = 22
 	light.Shadows = false
 	light.Parent = fire
-	flicker(fire, light, 2.4, 1.7, math.random() * 6.28)
+	flicker(fire, light, 1.25, 1.7, math.random() * 6.28)
 	stats.braziers += 1
 	return bowl
 end
@@ -714,7 +715,7 @@ local function lanternString(x1, x2, z, y, parent)
 	local count = math.floor(span / 6)
 	for i = 1, count do
 		local px = x1 + (i - 0.5) * (span / count)
-		local pane = part("Hanging lantern", CFrame.new(px, y + 4.9, z), Vector3.new(0.6, 0.8, 0.6), P.glass, M.Neon, g)
+		local pane = part("Hanging lantern", CFrame.new(px, y + 4.9, z), Vector3.new(0.6, 0.8, 0.6), P.glass, M.Glass, g)
 		local light = Instance.new("PointLight")
 		light.Color = P.flame
 		light.Brightness = 1.2

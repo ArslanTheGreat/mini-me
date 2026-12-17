@@ -162,10 +162,17 @@ end
 page = Guidebook.floorOrder[1] or 0
 
 -- the panel fits a phone: the bag's width rule, and at most 72 per cent of the screen height
+local function finiteNumber(value, fallback)
+	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
+		return value
+	end
+	return fallback
+end
+
 local function fit()
 	local viewport = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(360, 640)
-	local w = math.max(viewport.X, snipe.AbsoluteSize.X or 0)
-	local h = math.max(viewport.Y, snipe.AbsoluteSize.Y or 0)
+	local w = math.max(finiteNumber(viewport.X, 360), finiteNumber(snipe.AbsoluteSize.X, 0))
+	local h = math.max(finiteNumber(viewport.Y, 640), finiteNumber(snipe.AbsoluteSize.Y, 0))
 	panel.Size = UDim2.fromOffset(HudLayout.bagWidth(w), math.clamp(math.floor(h * 0.72), 250, 380))
 	local n = math.max(1, #tabButtons)
 	for index, entry in ipairs(tabButtons) do

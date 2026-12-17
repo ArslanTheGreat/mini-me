@@ -47,7 +47,7 @@ class CardPass1Round03(unittest.TestCase):
         self.assertIn('local nameLabel = line(root, "Name", CardArt.NAME.x, CardArt.NAME.y, CardArt.NAME.w, CardArt.NAME.h,',
                       body)
         self.assertIn("Enum.Font.BuilderSansBold", body[body.index('local nameLabel = line(root, "Name"'):])
-        self.assertIn("TextService:GetTextSize(name, size, Enum.Font.BuilderSansBold", body)
+        self.assertIn("TextService:GetTextSize(safe, candidate, Enum.Font.BuilderSansBold", body)
         self.assertIn("Vector2.new(CardArt.NAME.w, 1000)", body)
         self.assertIn("bounds.Y <= CardArt.NAME.h + 0.5", body)
         self.assertIn("nameLabel.TextWrapped = true", body)

@@ -240,7 +240,11 @@ workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
 bindCamera()
 
 local function rowFor(girl, index)
-	return girl and girl.sockets and girl.sockets[index]
+	if type(girl) ~= "table" or type(girl.sockets) ~= "table" then
+		return nil
+	end
+	local data = girl.sockets[index]
+	return if type(data) == "table" then data else nil
 end
 
 -- the row buttons read the girl that is open now, not the one that built the row
@@ -254,12 +258,24 @@ local function liveGirl()
 end
 
 local function applyState(s)
-	if type(s) ~= "table" or not s.girls then
+	if type(s) ~= "table" or type(s.girls) ~= "table" then
 		return
 	end
-	state = s
-	-- the tabs match the girls the server sent
+	local girls = {}
 	for _, girl in ipairs(s.girls) do
+		if type(girl) == "table" and girl.id ~= nil then
+			if type(girl.name) == "string" and type(girl.health) == "number" and type(girl.charge) == "number" and type(girl.dustPerHit) == "number" then
+				table.insert(girls, girl)
+			end
+		end
+	end
+	s.girls = girls
+	state = s
+	if #girls == 0 then
+		return
+	end
+	-- the tabs match the girls the server sent
+	for _, girl in ipairs(girls) do
 		if not tabs[girl.id] then
 			makeTab(girl)
 		end
@@ -268,7 +284,7 @@ local function applyState(s)
 		tab.BackgroundColor3 = if chosen then Color3.fromRGB(120, 70, 200) else Color3.fromRGB(44, 40, 58)
 		if not tab:GetAttribute("Wired") then
 			tab:SetAttribute("Wired", true)
-			tab.MouseButton1Click:Connect(function()
+			tab.Activated:Connect(function()
 				activeGirl = girl.id
 				if api.refresh then
 					api.refresh()
@@ -277,7 +293,7 @@ local function applyState(s)
 		end
 	end
 	local girl = nil
-	for _, g in ipairs(s.girls) do
+	for _, g in ipairs(girls) do
 		if g.id == activeGirl then
 			girl = g
 		end
@@ -291,7 +307,7 @@ local function applyState(s)
 		if not row then
 			local accent = data and data.colour or Color3.fromRGB(70, 68, 80)
 			row = makeRow(i, data and string.upper(data.part) or "SOCKET", accent)
-			row.button.MouseButton1Click:Connect(function()
+			row.button.Activated:Connect(function()
 				local socket = (rowFor(liveGirl(), i) or {}).id
 				if not socket then
 					return
@@ -315,6 +331,12 @@ local function applyState(s)
 			else
 				row.stat.Text = string.format("%d carried", data.carried or 0)
 			end
+		else
+			row.part.Text = "SOCKET"
+			row.grade.Text = "--"
+			row.chip.BackgroundColor3 = Color3.fromRGB(70, 68, 80)
+			row.item.Text = "empty"
+			row.stat.Text = ""
 		end
 	end
 	status.Text = string.format("%s  |  health %d  |  charge %d  |  tool +%d a hit", girl.name, girl.health, girl.charge,
@@ -331,7 +353,7 @@ local function refresh()
 end
 api.refresh = refresh
 
-fitBest.MouseButton1Click:Connect(function()
+fitBest.Activated:Connect(function()
 	local ok, fresh = pcall(function()
 		return remotes.Best:InvokeServer(activeGirl)
 	end)
@@ -341,7 +363,7 @@ fitBest.MouseButton1Click:Connect(function()
 	end
 end)
 
-takeOff.MouseButton1Click:Connect(function()
+takeOff.Activated:Connect(function()
 	local ok, fresh = pcall(function()
 		return remotes.Clear:InvokeServer(activeGirl)
 	end)
@@ -351,7 +373,7 @@ takeOff.MouseButton1Click:Connect(function()
 	end
 end)
 
-close.MouseButton1Click:Connect(function()
+close.Activated:Connect(function()
 	panel.Visible = false
 end)
 

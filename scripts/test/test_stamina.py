@@ -248,10 +248,12 @@ print(string.format("STAMINA OK sprint=%.1fs lockedWalkFrames=%d emptyToFull=%.3
         self.assertIn("label.BackgroundColor3 = CONFIG.textBackground", self.bar)
         self.assertIn('local corner = Instance.new("UICorner")', self.bar)
         self.assertIn("corner.CornerRadius = UDim.new(0, CONFIG.textCorner)", self.bar)
-        self.assertIn("local text = string.format(CONFIG.secondsFormat, math.clamp(seconds, 0, MAX_SECONDS))", self.bar)
+        self.assertIn("local function finiteNumber(value, fallback)", self.bar)
+        self.assertIn("local text = string.format(CONFIG.secondsFormat, seconds)", self.bar)
+        self.assertIn("seconds = math.clamp(seconds, 0, MAX_SECONDS)", self.bar)
         self.assertIn("label.Text = text", self.bar)
-        self.assertIn("local value = tonumber(player:GetAttribute(\"HG_Stamina\"))", self.bar)
-        self.assertIn("local seconds = tonumber(player:GetAttribute(\"HG_StaminaSeconds\"))", self.bar)
+        self.assertIn("local value = finiteNumber(tonumber(player:GetAttribute(\"HG_Stamina\")), 1)", self.bar)
+        self.assertIn("local seconds = finiteNumber(tonumber(player:GetAttribute(\"HG_StaminaSeconds\")), value * MAX_SECONDS)", self.bar)
 
         # White, thin, no flourish, no camera change and no WalkSpeed write in the bar script.
         self.assertNotIn("TweenService", self.bar)

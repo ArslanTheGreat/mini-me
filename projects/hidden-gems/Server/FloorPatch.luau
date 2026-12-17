@@ -22,9 +22,18 @@ local function slab(cf, parent)
 	return p
 end
 
+local function finiteCoordinate(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+local rayParams = RaycastParams.new()
+rayParams.FilterType = Enum.RaycastFilterType.Exclude
+rayParams.IgnoreWater = true
+rayParams.RespectCanCollide = true
+
 -- true when there is solid ground within `reach` under this point
 local function hasGround(at: Vector3, reach: number): boolean
-	local hit = workspace:Raycast(at + Vector3.new(0, 8, 0), Vector3.new(0, -(8 + reach), 0))
+	local hit = workspace:Raycast(at + Vector3.new(0, 8, 0), Vector3.new(0, -(8 + reach), 0), rayParams)
 	return hit ~= nil
 end
 
@@ -67,10 +76,16 @@ function FloorPatch.start()
 	local ok, Cards = pcall(function()
 		return require(script.Parent:WaitForChild("GirlCards"))
 	end)
-	if ok and Cards then
-		for _, f in ipairs(Cards.finds()) do
-			if f.pos.Y < -60 and f.pos.Z > 1000 then
-				table.insert(spots, f.pos)
+	if ok and type(Cards) == "table" and type(Cards.finds) == "function" then
+		local listed, result = pcall(Cards.finds)
+		if listed and type(result) == "table" then
+			for _, f in ipairs(result) do
+				if type(f) == "table" and typeof(f.pos) == "Vector3" then
+					local p = f.pos
+					if finiteCoordinate(p.X) and finiteCoordinate(p.Y) and finiteCoordinate(p.Z) and p.Y < -60 and p.Z > 1000 then
+						table.insert(spots, p)
+					end
+				end
 			end
 		end
 	end

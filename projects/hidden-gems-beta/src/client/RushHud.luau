@@ -19,10 +19,17 @@ gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = false
 gui.Parent = playerGui
 
+local function finiteNumber(value, fallback)
+	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
+		return value
+	end
+	return fallback
+end
+
 local function clampedWidth(cap: number): number
 	local camera = workspace.CurrentCamera
 	-- A missing camera early in load must not assume a 1280 screen: a 320 phone then gets 296 px lines.
-	local screen = camera and camera.ViewportSize.X or 320
+	local screen = finiteNumber(camera and camera.ViewportSize.X, 320)
 	return math.min(cap, math.max(220, screen - 24))
 end
 

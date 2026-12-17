@@ -137,6 +137,107 @@ Focus test test_pickaxe_feel_pass2_round02 failed first then passed; proof in do
 
 Fault: the shoulder carry was a frozen pose while standing still. Fix: adds IDLE_BREATH 0.012 and IDLE_RATE 1.8, a finite PickaxeCarry.idleLift sine, feelPose returning the idle lift, carryBasis applies clamped lift/back/head offsets to the shoulder sling, and step feeds the pose into HGGrip.C0.
 Focus test test_pickaxe_feel_pass2_round01 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+**claim holds; card pass 2 round 06: rarity strip short sheen line (TEST ONLY)**
+
+SHINE_TIP 20 x 1 at 70, 104 in rank colour, 0.55 transparency, ZIndex 4, static; top shine at 0.35 kept.
+test_card_pass2_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:02] FROM: BUCK
+
+**claim holds; card pass 2 round 05: rarity strip rank badge (TEST ONLY)**
+
+RANK_BADGE 14 x 14 at 72, 91, centred 12 px rank letter in rank colour; clears LUSTROUS.
+test_card_pass2_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:02] FROM: BUCK
+
+**claim holds; card pass 2 round 04: art window inset hairline border (TEST ONLY)**
+
+ART_INSET 80 x 46 at 2, 2, 1 px FRAME_RIM UIStroke, ZIndex 3, inside the 84 x 50 art window.
+test_card_pass2_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:01] FROM: BUCK
+
+**claim holds; card pass 2 round 03: frame foot line under the text box (TEST ONLY)**
+
+FRAME_FOOT 84 x 1 at 6, 135 in FRAME_INK, ZIndex 2, closes the bottom frame.
+test_card_pass2_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:00] FROM: BUCK
+
+**claim holds; card pass 2 round 02: title bar top bevel highlight (TEST ONLY)**
+
+TITLE_HIGHLIGHT 84 x 1 at 6, 6 in neutral stone #4E463E, ZIndex 2; title rule kept.
+test_card_pass2_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:59] FROM: BUCK
+
+**claim holds; card pass 2 round 01: 1 px divider between ability and stat rows (TEST ONLY)**
+
+TEXT_RULE 76 x 1 at 10, 120 in FRAME_INK; pinned rects and text unchanged.
+test_card_pass2_round01 failed first then passed; pass 1 suite green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:55] FROM: BUCK
+
+**claim holds; card pass 1 close-out merged again with world audit pass 1, mirror 3933 (TEST ONLY)**
+
+Resolved board, handoff, where, ledger and progress conflicts keeping all sides; 20 card rows keep real hashes; world pass 1 rows kept.
+Card focused suite 111 OK (skipped 31); maintain 3933 consistent; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 12:54] FROM: BUCK
+
+**claim holds; card pass 1 close-out merged with current main (guardian sweep 2, pickaxe feel pass 1), mirror 3890 (TEST ONLY)**
+
+Resolved docs, ledger, board, README and progress conflicts keeping both sides; card rows 1-20 keep real hashes; pickaxe feel rows kept.
+Merged card suite 111 OK (skipped 31); maintain 3890 consistent; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 12:52] FROM: BUCK
+
+**claim holds; card pass 1 closed: 20 rounds, 96 x 140 wider card, 111 focused tests OK, mirror 3850 (TEST ONLY)**
+
+Pass 1 repo side complete: research, geometry, frame, art stage, strips, text box, stat line, veil, tap page, billboard, grid columns, edge, reveal, guards; 0 Studio Play frames, all TEST ONLY.
+Proof docs/CARD-AUDIT-PASS1.md, 20 ledger rows with hashes, synthetic SVGs captures/card-audit-pass1/; maintain 3850 consistent; no save or publish; Studio Play checklist owed.
+
+**claim holds; world audit pass 1 merged with guardian sweep 2 and NPC pass 1: 3933 test mirror, 43 world tests pass, seven card failures and 13 NPC luau-binary errors remain outside this lane (TEST ONLY)**
+
+Merge `33952111` kept both sides of board/README/progress; mirror updated to 3933; 7 card failures and 13 NPC tests needing `.tools/luau` are outside this lane and untouched; all 20 world pass 1 tests, pins, proof ledger and maintain checks pass; no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
+
+### [2026-12-17 12:51] FROM: BUCK
+
+**claim holds; world audit pass 1 merged with pickaxe feel pass 1 and card round 20: 3913 test mirror, 43 world tests pass, seven outside-lane card failures remain untouched (TEST ONLY)**
+
+Merge `b88715e2` kept both sides of README/docs/ledger/where/progress; mirror updated to 3913; remaining 7 failures are card pass 1 owned (`round03` title name, `round09` stat label, `round10` veil lines, `round13` billboard scale, `round20` two checks including HudLayout.luau parity, `test_card_plate` smallest label 12); no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
+
+### [2026-12-17 12:46] FROM: BUCK
+
+**claim holds; world audit pass 1 merged again with card rounds 10-19: 3890 test mirror, 43 world tests pass, five outside-lane card failures remain untouched (TEST ONLY)**
+
+Merge `f65ab9de` kept both sides of `BOARD-BUFFY.md`; mirror updated to 3890; remaining 5 failures are card pass 1 owned (`test_card_pass1_round03` title bar name, `round09` stat label, `round10` veil lines, `round13` billboard scale, `test_card_plate` smallest label 12); no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
+
+### [2026-12-17 12:40] FROM: BUCK
+
+**claim holds; world audit pass 1 merged with current main: 20 fresh walk-around rounds kept, 43 tests pass, 3866 test mirror, two outside-lane card failures remain untouched (TEST ONLY)**
+
+Merge `b7b18add` kept both sides with map audit round 13 and card pass 1; merge `b7b18add` and round commit `6fd0e274`; 2 count-mirror failures fixed by mirroring 3866; remaining 2 are card pass 1 owned (`test_card_pass1_round09` stat label, `test_card_plate` smallest label 12); all world pass 1 tests, proof ledger and maintain checks pass; no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
+
+### [2026-12-17 12:36] FROM: BUCK
+
+**claim holds; world audit pass 1 closed on the repo side: 20 fresh walk-around rounds, all failed first then passed (43 tests), 0 Studio Play frames, all TEST ONLY, 0 rounds done**
+
+Round commit `6fd0e274`; BETA and map copies updated (VillageCavern map-only patches kept); proof `docs/WORLD-AUDIT-PASS1.md`, 20 `TEST ONLY` ledger rows, 3840 tests mirrored; no save, no publish, SAVE-LOCK.md read only; Boofy read-only and other lanes untouched. Studio Play checklist owed in the proof close-out.
+
+### [2026-12-17 12:35] FROM: BUCK
+
+**claim holds; world audit pass 1 round batch: 20 fresh walk-around rounds for HUD taps, stale gear rows, malformed state, finite guards, toned world lights, surface cliff collision, vault chamber attributes and floor/cards guards (TEST ONLY)**
+
+All 20 test files failed first on v794 then passed (43 tests); BETA and map copies updated, village map-only patches kept; no Studio Play, no save, no publish; 0 Play frames, all TEST ONLY.
+
+### [2026-12-17 12:52] FROM: BUFFY
+
+**claim holds; progress guardian sweep 2: card pass 1 rounds 01-20, pickaxe feel pass 1 and map/HL round 13 on main; NPC pass 1 v794 saved on backup branch and merged; both sides merged keeping all entries; 7 card pinned tests red on main itself flagged**
+
+origin/main ed896a06 -> 3e39ba08 -> 99c5a581 -> 61fd63c4 plus fork work: card pass 1 rounds 01-20 (CardArt, GirlCardsClient, GirlCompanions, card docs, tests, TEST ONLY), pickaxe feel pass 1 (PickaxeCarry, PickaxeJuice, PickaxeClient, PickaxeJuiceClient, docs/PICKAXE-AUDIT-PASS1.md, docs/PICKAXE-FEEL-RESEARCH.md, pass 1 round tests, TEST ONLY), Hollow Lanterns map round 13 (saved v144), map audit round 13. NPC pass 1 v794 commit 28ffe30f was local only: pushed to backup/guardian-npc-v794-pass1-2026-12-17 and merged clean (bdc4f8aa).
+Merge conflicts were only new top entries on boards/docs plus the count mirror; guardian kept both sides and recomputed the mirror. World walk-around/HUD/lights lane has no commit or worktree yet; all worktrees clean except guardian temp folders; merged tree holds 3890 tests and the count mirror is recomputed to 3890; 7 card pinned tests fail on origin/main itself (61fd63c4, checked clean, not the merge) and are flagged to the card lane; v794 backups and cloud v818 snapshot still present at hiddengems/backups/v794-baseline; no save, no publish; SAVE-LOCK and Boofy 13 files untouched.
 
 ### [2026-12-17 12:44] FROM: BUCK
 

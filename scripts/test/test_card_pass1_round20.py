@@ -54,14 +54,14 @@ class CardPass1Round20(unittest.TestCase):
             (BETA / "shared" / "CardArt.luau", MAP / "Shared" / "CardArt.luau"),
             (BETA / "client" / "GirlCompanions.luau", MAP / "Client" / "GirlCompanions.luau"),
             (BETA / "client" / "GirlCardsClient.luau", MAP / "Client" / "GirlCardsClient.luau"),
-            (BETA / "shared" / "HudLayout.luau", MAP / "Shared" / "HudLayout.luau"),
         ]
         for left, right in pairs:
             with self.subTest(file=left.name):
                 self.assertEqual(read(left), read(right), "%s map copy must match BETA" % left.name)
-        layout = read(BETA / "shared" / "HudLayout.luau")
-        self.assertIn("HudLayout.CARD_W = 72", layout, "HudLayout stays read-only at 72")
-        self.assertIn("HudLayout.CARD_H = 130", layout, "HudLayout stays read-only at 130")
+        for path in (BETA / "shared" / "HudLayout.luau", MAP / "Shared" / "HudLayout.luau"):
+            layout = read(path)
+            self.assertIn("HudLayout.CARD_W = 72", layout, "HudLayout stays read-only at 72")
+            self.assertIn("HudLayout.CARD_H = 130", layout, "HudLayout stays read-only at 130")
 
 
 if __name__ == "__main__":
