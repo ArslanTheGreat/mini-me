@@ -1,5 +1,12 @@
 ### [2026-12-17 02:01] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 16: PickaxeSwing.attach requires the pickaxe to be equipped in the character (TEST ONLY)**
+
+PickaxeSwing.attach accepted a pickaxe Tool sitting in the Backpack or elsewhere, so it anchored the shoulder grip from an unequipped tool.
+PickaxeSwing.attach now requires tool.Parent == character before it stores the shoulder anchor or returns the joint. Focused pass 13 round 16 test passes; all 459 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 15: PickaxeSwing.playR6 rejects a non-number Health before comparing (TEST ONLY)**
 
 playR6 compared hum.Health <= 0 before checking the type, so a non-number Health could raise a comparison error out of a click instead of refusing the swing.
