@@ -325,7 +325,8 @@ class StrideWriterTest(unittest.TestCase):
         self.assertIn("MovePose.gaitPhase(state.phase, signed, speed, direction)", self.code)
         self.assertIn("MovePose.footAt(phase, speed, direction)", self.code)
         self.assertIn("MovePose.separationFor(speed, direction)", self.code)
-        self.assertIn("MovePose.cadenceFor(speed, direction)", self.code)
+        self.assertIn("(math.abs(signed) / step) / MovePose.cycleDistance(speed, direction)", self.code,
+                      "the published cadence must use the along-facing ground rate, not the full speed")
         self.assertIn('character:SetAttribute("HG_StrideDirection", direction)', self.code)
         self.assertIn('character:SetAttribute("HG_StrideScale"', self.code)
 

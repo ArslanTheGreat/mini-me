@@ -250,7 +250,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	runner.headingSigned = (headingSigned + 180) % 360 - 180
 	runner.dir = { hip = blend.hip + (wanted.hip - blend.hip) * alpha, shoulder = blend.shoulder + (wanted.shoulder - blend.shoulder) * alpha, swing = blend.swing + (wanted.swing - blend.swing) * alpha, lean = runner.leanDeg or 0 }
 	runner.heading = MoveClip.directionFor(runner.headingSigned)
-	runner.headingAngle = math.abs(runner.headingSigned)
+	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading end
 	-- PASS 334: publish the eased heading so a sharp reversal cannot snap; keep baseline line count.
 	--
 	return angle

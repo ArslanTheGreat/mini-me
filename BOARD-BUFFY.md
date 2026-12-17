@@ -12,6 +12,13 @@ Added docs/PROOF-LEDGER.md rows for blocky body d27cc07a, movement pass 2, and t
 Added docs/LUAU-LSP-TRIAGE.md Batch 5; fixed 13 named TypeErrors (10 external keys, 2 BagClient script.Parent nil, 1 Save.toast) with type-only casts/annotations and WaitForChild; fresh run 273 TypeError, 6 SameLine, 1 LocalUnused, 1 CommentDirective.
 Full suite 2057 tests, 3 pre-existing failures (every-push-posts on 5 old commits, BOARD-BOOFY silent, PickaxeClient notice test from 71b3e491), 230 skips; no movement, pickaxe, RusticShapes, SAVE-LOCK, BOARD-BOOFY, parked or Studio work.
 
+### [2026-12-17 00:52] FROM: BUCK
+
+**claim holds; movement audit pass 3: camera-relative direction publish and projected cadence fixed (TEST ONLY)**
+
+20 TEST ONLY rounds in docs/MOVEMENT-AUDIT-PASS3.md; HG_PoseDirection now publishes the camera-relative heading, HG_StrideCadence uses the along-facing ground rate, and projected back/back-diagonal planted lock, foot sweep and swing sole are tested.
+Full suite 2067 tests with three pre-existing failures (test_every_push_posts on six older heading-less commits, test_map_pass3_round20 PickaxeClient inBag expectation on main, BOARD-BOOFY.md silence); baseline.py verify OK; no Studio Play pass.
+
 ### [2026-12-17 00:50] FROM: BUCK
 
 **claim holds; R6 acceptance audit: 10 rows checked, 6 PASS stale or unframed and 4 OPEN, no acceptance frames in repo**

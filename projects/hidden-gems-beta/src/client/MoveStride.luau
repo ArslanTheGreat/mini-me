@@ -251,7 +251,7 @@ local function frame(dt)
 	writeLeg(state, "left", leftOffset, leftLift)
 	writeLeg(state, "right", rightOffset, rightLift)
 	state.active = true
-	publish(character, true, phase, MovePose.separationFor(speed, direction), MovePose.cadenceFor(speed, direction), speed)
+	publish(character, true, phase, MovePose.separationFor(speed, direction), (math.abs(signed) / step) / MovePose.cycleDistance(speed, direction), speed)
 	character:SetAttribute("HG_StrideTarget", math.floor(stride * 100 + 0.5) / 100)
 	character:SetAttribute("HG_StrideDirection", direction)
 	character:SetAttribute("HG_StrideScale", math.floor(scale * 100 + 0.5) / 100)
