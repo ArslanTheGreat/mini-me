@@ -1691,3 +1691,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 6 | 18 | Fault: BETA second seam cut kept transparent CastShadow. Fix: map transparency rule. | c399b08c | TEST ONLY |
 | world pass 6 | 19 | Fault: BETA VillageCavern lacked Save.bindShutdown. Fix: bind it like map. | 9ac7da6e | TEST ONLY |
 | world pass 6 | 20 | Fault: travel prompts always Enabled true. Fix: enable only for real other-place destination; close-out keeps direct guard expression. | b278c89c | TEST ONLY |
+| card look pass 11 | 1 | Fault/gap: the floating card back inset had an edge but no top inner line, so the card back read flat against the shadow Fix: add a quiet neutral stone Back inset top line inside the card back inset No Boofy read-only file touched. | pending | TEST ONLY |

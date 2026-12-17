@@ -1,3 +1,10 @@
+### [2026-12-17 17:01] FROM: BUCK
+
+**claim holds; card look pass 11 round 01: back inset top line (TEST ONLY)**
+
+GirlCompanions adds a Back inset top line inside the back inset before the holder.
+test_card_pass11_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 16:47] FROM: BUCK
 
 **claim holds; world pass 6 close-out: 20 of 20 rounds fixed, mirror 4515 (TEST ONLY)**
