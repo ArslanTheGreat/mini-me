@@ -1351,3 +1351,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | card pass 4 | 7 | Fault/gap: card back was a plain plate. Fix: transparent Back inset 0.9 x 0.92 centred in Card back, radius 0.07, ZIndex 0, 1 px #362F28 UIStroke at 0.5 transparency Border; plate, edge and holder kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 4 | 8 | Fault/gap: gridW could fall below 1 on zero early widths. Fix: gridW = math.max(1, gridW) after the viewport fallback before CardArt.columns; old fallback and guard kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | world pass 3 | 2 | Fault: BETA FallSave hasGround box reached 9 studs down and 20 studs tall, counting overhead rock or void as floor. Fix: narrowed to Y-3 with 2.5 x 4 x 2.5 box like map. | pending | TEST ONLY |
+
+| card pass 4 | 9 | Fault/gap: PARTY title washed out on bright world. Fix: dark #14110F stroke on edgeTitle at 0.5 transparency after parent before rule; size, font, colour, truncation, rule, slots and hide-when-empty kept. No Boofy read-only file touched. | pending | TEST ONLY |

@@ -1,10 +1,21 @@
 ### [2026-12-17 13:58] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4081 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4081; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:58] FROM: BUCK
+
 **claim holds; world pass 3 round 02: FallSave BETA checks only the floor band under the feet (TEST ONLY)**
 
 Narrowed BETA FallSave hasGround from a 20-tall box at Y-9 to the map copy's 4-tall box at Y-3, keeping RespectCanCollide and character exclusion. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:58] FROM: BUCK
+
+**claim holds; card pass 4 round 09: party edge title dark stroke (TEST ONLY)**
+
+GirlCardsClient adds a dark stroke to the PARTY edge title for readability over bright world areas.
+test_card_pass4_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 **claim holds; world pass 3 synced with current main: mirror 4080 (TEST ONLY)**
 

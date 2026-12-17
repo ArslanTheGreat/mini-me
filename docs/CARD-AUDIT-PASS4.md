@@ -68,4 +68,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round08.py` failed first, then passed; pass 1 rounds 14 and 15 and pass 3 round 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - party edge title dark stroke
+
+- **Fault / gap:** the PARTY title used light stone text directly over the world, so bright sky or pale stone washed it out.
+- **Fix:** added a dark `Color3.fromRGB(20, 17, 15)` stroke on `edgeTitle` at 0.5 transparency, after parenting and before the title rule. Title size, font, colour, truncation, y 16 rule, slots and hide-when-empty stay.
+- **Test:** `scripts/test/test_card_pass4_round09.py` failed first, then passed; pass 3 rounds 19 and 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
