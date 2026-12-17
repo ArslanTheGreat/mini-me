@@ -34,16 +34,16 @@ local HOURS_PER_STEP = 24 / CYCLE_SECONDS * DayCycle.STEP_SECONDS
 
 -- One row per key hour. Everything here is the surface look; the underground never reads it.
 local KEYS = {
-	{ h = 0.0, b = 0.92, amb = { 52, 48, 58 }, out = { 78, 74, 88 }, top = { 112, 120, 160 }, bot = { 38, 42, 56 }, exp = 0.06, atmo = { 104, 114, 142 }, decay = { 42, 48, 66 }, den = 0.34, haze = 3.4, fog = { 38, 42, 54 } },
-	{ h = 4.5, b = 0.98, amb = { 58, 52, 60 }, out = { 92, 84, 94 }, top = { 150, 142, 160 }, bot = { 48, 50, 62 }, exp = 0.06, atmo = { 128, 126, 148 }, decay = { 56, 56, 74 }, den = 0.32, haze = 3.2, fog = { 52, 54, 66 } },
-	{ h = 6.0, b = 1.00, amb = { 58, 52, 52 }, out = { 100, 88, 82 }, top = { 200, 158, 120 }, bot = { 78, 64, 68 }, exp = 0.06, atmo = { 160, 136, 120 }, decay = { 88, 70, 76 }, den = 0.32, haze = 2.8, fog = { 78, 70, 66 } },
-	{ h = 9.0, b = 1.08, amb = { 60, 56, 54 }, out = { 110, 100, 90 }, top = { 208, 176, 146 }, bot = { 88, 84, 90 }, exp = 0.00, atmo = { 150, 140, 128 }, decay = { 100, 88, 84 }, den = 0.30, haze = 2.3, fog = { 98, 92, 84 } },
-	{ h = 12.0, b = 1.12, amb = { 64, 60, 58 }, out = { 118, 108, 98 }, top = { 214, 184, 152 }, bot = { 94, 92, 96 }, exp = 0.00, atmo = { 146, 136, 124 }, decay = { 106, 94, 88 }, den = 0.28, haze = 2.1, fog = { 104, 96, 88 } },
-	{ h = 15.0, b = 1.08, amb = { 62, 58, 56 }, out = { 114, 102, 92 }, top = { 210, 178, 148 }, bot = { 90, 86, 90 }, exp = 0.00, atmo = { 148, 138, 126 }, decay = { 102, 88, 82 }, den = 0.30, haze = 2.3, fog = { 100, 92, 84 } },
-	{ h = 18.1, b = 1.00, amb = { 58, 50, 50 }, out = { 98, 80, 72 }, top = { 202, 154, 120 }, bot = { 74, 58, 54 }, exp = 0.06, atmo = { 154, 128, 112 }, decay = { 88, 70, 76 }, den = 0.32, haze = 2.9, fog = { 88, 74, 68 } },
-	{ h = 20.0, b = 1.00, amb = { 58, 50, 56 }, out = { 98, 82, 82 }, top = { 172, 132, 124 }, bot = { 56, 52, 64 }, exp = 0.06, atmo = { 132, 112, 110 }, decay = { 70, 58, 72 }, den = 0.32, haze = 3.0, fog = { 68, 62, 70 } },
-	{ h = 21.5, b = 0.94, amb = { 52, 48, 58 }, out = { 80, 76, 90 }, top = { 114, 124, 164 }, bot = { 40, 44, 58 }, exp = 0.06, atmo = { 106, 116, 146 }, decay = { 44, 50, 70 }, den = 0.34, haze = 3.4, fog = { 42, 46, 58 } },
-	{ h = 24.0, b = 0.92, amb = { 52, 48, 58 }, out = { 78, 74, 88 }, top = { 112, 120, 160 }, bot = { 38, 42, 56 }, exp = 0.06, atmo = { 104, 114, 142 }, decay = { 42, 48, 66 }, den = 0.34, haze = 3.4, fog = { 38, 42, 54 } },
+	{ h = 0.0, b = 0.92, amb = { 52, 48, 58 }, out = { 78, 74, 88 }, top = { 112, 120, 160 }, bot = { 38, 42, 56 }, exp = 0.06, atmo = { 104, 114, 142 }, decay = { 42, 48, 66 }, den = 0.36, haze = 3.8, fog = { 38, 42, 54 } },
+	{ h = 4.5, b = 0.98, amb = { 58, 52, 60 }, out = { 92, 84, 94 }, top = { 150, 142, 160 }, bot = { 48, 50, 62 }, exp = 0.06, atmo = { 128, 126, 148 }, decay = { 56, 56, 74 }, den = 0.35, haze = 3.5, fog = { 52, 54, 66 } },
+	{ h = 6.0, b = 1.00, amb = { 58, 52, 52 }, out = { 100, 88, 82 }, top = { 200, 158, 120 }, bot = { 78, 64, 68 }, exp = 0.06, atmo = { 160, 136, 120 }, decay = { 88, 70, 76 }, den = 0.36, haze = 3.3, fog = { 78, 70, 66 } },
+	{ h = 9.0, b = 1.08, amb = { 60, 56, 54 }, out = { 110, 100, 90 }, top = { 208, 176, 146 }, bot = { 88, 84, 90 }, exp = 0.00, atmo = { 138, 128, 116 }, decay = { 84, 76, 72 }, den = 0.34, haze = 2.9, fog = { 98, 92, 84 } },
+	{ h = 12.0, b = 1.12, amb = { 64, 60, 58 }, out = { 118, 108, 98 }, top = { 214, 184, 152 }, bot = { 94, 92, 96 }, exp = 0.00, atmo = { 132, 122, 110 }, decay = { 86, 78, 72 }, den = 0.35, haze = 3.0, fog = { 104, 96, 88 } },
+	{ h = 15.0, b = 1.08, amb = { 62, 58, 56 }, out = { 114, 102, 92 }, top = { 210, 178, 148 }, bot = { 90, 86, 90 }, exp = 0.00, atmo = { 136, 126, 114 }, decay = { 84, 76, 70 }, den = 0.34, haze = 2.9, fog = { 100, 92, 84 } },
+	{ h = 18.1, b = 1.00, amb = { 58, 50, 50 }, out = { 98, 80, 72 }, top = { 202, 154, 120 }, bot = { 74, 58, 54 }, exp = 0.06, atmo = { 154, 128, 112 }, decay = { 88, 70, 76 }, den = 0.36, haze = 3.4, fog = { 88, 74, 68 } },
+	{ h = 20.0, b = 1.00, amb = { 58, 50, 56 }, out = { 98, 82, 82 }, top = { 172, 132, 124 }, bot = { 56, 52, 64 }, exp = 0.06, atmo = { 132, 112, 110 }, decay = { 70, 58, 72 }, den = 0.34, haze = 3.4, fog = { 68, 62, 70 } },
+	{ h = 21.5, b = 0.94, amb = { 52, 48, 58 }, out = { 80, 76, 90 }, top = { 114, 124, 164 }, bot = { 40, 44, 58 }, exp = 0.06, atmo = { 106, 116, 146 }, decay = { 44, 50, 70 }, den = 0.36, haze = 3.8, fog = { 42, 46, 58 } },
+	{ h = 24.0, b = 0.92, amb = { 52, 48, 58 }, out = { 78, 74, 88 }, top = { 112, 120, 160 }, bot = { 38, 42, 56 }, exp = 0.06, atmo = { 104, 114, 142 }, decay = { 42, 48, 66 }, den = 0.36, haze = 3.8, fog = { 38, 42, 54 } },
 }
 
 local function lerp(a, b, t)
@@ -133,11 +133,11 @@ function DayCycle.apply(hour, force)
 		-- Pass 11 round 1: every field apply writes is part of the drift test, so an outside writer
 		-- on the fog end, the environment scales or the ground shadow numbers is put back.
 		or math.abs(Lighting.FogEnd - 1200) > 0.5
-		or math.abs(Lighting.EnvironmentDiffuseScale - 0.28) > 0.01
-		or math.abs(Lighting.EnvironmentSpecularScale - 0.22) > 0.01
+		or math.abs(Lighting.EnvironmentDiffuseScale - 0.20) > 0.01
+		or math.abs(Lighting.EnvironmentSpecularScale - 0.14) > 0.01
 		or Lighting.GlobalShadows ~= true
 		or math.abs(Lighting.ShadowSoftness - 0.3) > 0.01
-		or math.abs(Lighting.GeographicLatitude - 24) > 0.1
+		or math.abs(Lighting.GeographicLatitude - 52) > 0.1
 	local liveAtmos = Lighting:FindFirstChildOfClass("Atmosphere")
 	if not liveAtmos then
 		drift = true
@@ -162,12 +162,12 @@ function DayCycle.apply(hour, force)
 	Lighting.ExposureCompensation = p.exposure
 	Lighting.FogColor = p.fogColour
 	Lighting.FogEnd = 1200
-	Lighting.EnvironmentDiffuseScale = 0.28
-	Lighting.EnvironmentSpecularScale = 0.22
+	Lighting.EnvironmentDiffuseScale = 0.20
+	Lighting.EnvironmentSpecularScale = 0.14
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = 0.3
 	-- a low arc keeps the sun warm and the shadows long, which is the rustic look
-	Lighting.GeographicLatitude = 24
+	Lighting.GeographicLatitude = 52
 
 	-- Pass 161: this used to write the air only when the place already had one, so a lost Atmosphere stayed lost.
 	local atmos = Lighting:FindFirstChildOfClass("Atmosphere")

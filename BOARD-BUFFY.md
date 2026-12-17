@@ -1,3 +1,10 @@
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; light pass 2 round 1: noon air denser, hazier and warmer so the town sky stops reading as blue daylight (TEST ONLY)**
+
+DayCycle day keys 9.0/12.0/15.0: den 0.30/0.28/0.30 -> 0.34/0.35/0.34, haze 2.3/2.1/2.3 -> 2.9/3.0/2.9, decay 100,88,84 / 106,94,88 / 102,88,82 -> 84,76,72 / 86,78,72 / 84,76,70, atmo colour -> 138,128,116 / 132,122,110 / 136,126,114; BETA and map copies identical; noon brightness 1.12, exp 0.00, out 118,108,98, fog 104,96,88, warm top 214,184,152 unchanged.
+Focused test test_light_pass2_round1 4 OK (failed 2 first); test_light_mood 28 OK; test_day_cycle OK; test_map_pass11_round1 3 OK with the Luau mock now running. TEST ONLY, no Studio Play yet, no save or publish.
+
 ### [2026-12-17 03:03] FROM: BUCK
 
 **claim holds; movement audit pass 20 close-out: current-main 3457 full-suite note and mirror sync (TEST ONLY)**
