@@ -11834,3 +11834,7 @@ is already in place.
 - Untouched, as told: `Pickaxe`, `PickaxeTiers`, `PickaxeClip`, `LocomotionSet`, `ToolOwn`, and nothing in W02 or W03.
 - Left open as recorded, not started: the Verdant, Gale and Radiant finals, the other 40 girls, and the ultimate bar hiding behind the bag.
 
+
+<!-- pickaxe-feel-pass5:start -->
+Pickaxe feel pass 5 round 01/20: Motion shift dip. Add SHIFT_DIP 0.018 and SHIFT_BLEND 0.09, detect walk/sprint target changes in motionNow into a decaying st.shift, fold shift * shiftDip * carryWeight into dip, expose shift in the pose and HG_PickCarryShift, and reset the fields in attach. Focused test test_pickaxe_feel_pass5_round01.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+<!-- pickaxe-feel-pass5:end -->
