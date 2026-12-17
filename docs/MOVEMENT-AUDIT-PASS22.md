@@ -47,3 +47,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk a turn and sit in a seat or enter PlatformStand: camera roll resets to 0 and HG_CameraRoll reads 0; die and respawn: roll resets on clear, no stale tilt; non-finite roll cannot reach HG_CameraRoll or the camera.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 06 - MovePoseRunner.tick rejects infinite dt (fix)
+**Roasted:** MovePoseRunner.tick accepted an infinite Heartbeat dt because the guard checked NaN and negative only; a huge dt poisoned the speed, beat and FOV eases and the stride timing.
+**Fixed:** The tick dt guard now also rejects math.abs(dt) == math.huge and sets dt = 0 on the same line. Line count stays 735 and pins 193/194 and 535/536 are unchanged.
+**Verified:** TEST ONLY. Round 06 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk or sprint with a Studio probe passing math.huge as dt for one frame: the pose and FOV stay finite, the character keeps walking, and no NaN appears in HG_PoseSpeed, HG_PoseFov or the root position.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

@@ -1,5 +1,13 @@
 ### [2026-12-17 04:59] FROM: BUCK
 
+**claim holds; movement audit pass 22 round 06: MovePoseRunner.tick rejects infinite dt (TEST ONLY)**
+
+Fault: MovePoseRunner.tick accepted an infinite Heartbeat dt because the guard checked NaN and negative only; a huge dt poisoned the speed, beat and FOV eases and the stride timing.
+Fix: The tick dt guard now also rejects math.abs(dt) == math.huge and sets dt = 0 on the same line. Line count stays 735 and pins 193/194 and 535/536 are unchanged.
+Checks: focused `test_movement_pass22` round 06 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:59] FROM: BUCK
+
 **claim holds; movement audit pass 22 round 05: MoveFeel camera roll resets on clear, death, seat and non-local player and clamps finite (TEST ONLY)**
 
 Fault: The restored rollFrame wrote roll for any character, kept a stale MoveFeel.roll through respawn and death, and did not clamp or reject a non-finite roll or non-local player before the camera write.
