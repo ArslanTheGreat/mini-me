@@ -474,7 +474,11 @@ end
 -- The trail runs the clip's own strike window: frame 0 through the last follow-through frame, so a
 -- retimed clip moves this window with it and no hard-coded offset goes stale.
 function PickaxeJuice.trailWindow(): (number, number)
-	local fps = PickaxeClip.FPS or 30
+	-- Pass 19 round 9: a non-finite or non-positive clip FPS must not poison the trail window.
+	local fps = tonumber(PickaxeClip.FPS) or 30
+	if fps ~= fps or fps <= 0 or math.abs(fps) == math.huge then
+		fps = 30
+	end
 	local first, last = PickaxeJuice.windowFrames()
 	return first / fps, last / fps
 end
@@ -482,7 +486,19 @@ end
 -- the pitch of one hit, a small spread around 1
 function PickaxeJuice.pitch(): number
 	local c = PickaxeJuice.CONFIG
-	return c.soundPitchLow + math.random() * (c.soundPitchHigh - c.soundPitchLow)
+	-- Pass 19 round 7: a non-finite or inverted pitch spread must fall back before the roll.
+	local low = tonumber(c.soundPitchLow)
+	local high = tonumber(c.soundPitchHigh)
+	if not low or low ~= low or math.abs(low) == math.huge then
+		low = 0.92
+	end
+	if not high or high ~= high or math.abs(high) == math.huge then
+		high = 1.12
+	end
+	if high < low then
+		high = low
+	end
+	return low + math.random() * (high - low)
 end
 
 -- The hit points one blow takes off a seam, read from the rule the server already runs: one hit, plus one
@@ -491,6 +507,9 @@ end
 function PickaxeJuice.hitPoints(pick, hits): number
 	local p = tonumber(pick) or 1
 	local h = tonumber(hits) or 0
+	-- Pass 19 round 8: fractional pick and hit counts floor before the tier and third-hit rules.
+	p = math.floor(p)
+	h = math.floor(h)
 	if p >= 2 and h > 0 and h % 3 == 0 then
 		return 2
 	end
