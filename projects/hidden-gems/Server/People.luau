@@ -244,6 +244,7 @@ function People.build(cfg): Model?
 	model:SetAttribute("PersonArea", if type(cfg.area) == "string" and cfg.area ~= "" then cfg.area else "town")
 	local faceStyle = if type(cfg.face) == "string" and cfg.face ~= "" then cfg.face else "round"
 	model:SetAttribute("PersonFace", faceStyle)
+	model:SetAttribute("PersonOutfit", tostring(clothingId(cfg.shirtId) or 0) .. ":" .. tostring(clothingId(cfg.pantsId) or 0))
 	model:SetAttribute("PersonRig", "R6")
 	model:SetAttribute("PersonLine", table.concat(lines, " / "))
 	return model
@@ -475,7 +476,7 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 		return
 	end
 	local target = nil
-	if nearest and best < 7 then
+	if nearest and best < 7 and math.abs(nearest.Y - root.Position.Y) <= 3.5 then
 		local dx, dz = nearest.X - root.Position.X, nearest.Z - root.Position.Z
 		if dx * dx + dz * dz > 0.04 then
 			target = CFrame.lookAt(root.Position, Vector3.new(nearest.X, root.Position.Y, nearest.Z))
