@@ -25,4 +25,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round03.py` failed first, then passed; test_card_pass2_round18, test_card_pass1_round12 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - bond track edge on tap page
+
+- **Fault / gap:** the dark bond track sat on a dark page with no rim, so a 0 percent bond bar was hard to see.
+- **Fix:** added a `Bond track edge` UIStroke (`FRAME_RIM`, 1 px, 0.4 transparency) on `bondTrack` after its corner.
+- **Test:** `scripts/test/test_card_pass6_round04.py` failed first, then passed; test_card_pass2_round08, test_card_pass1_round12 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

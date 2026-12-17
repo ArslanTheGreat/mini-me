@@ -1,5 +1,12 @@
 ### [2026-12-17 14:37] FROM: BUCK
 
+**claim holds; card pass 6 round 04: bond track edge on tap page (TEST ONLY)**
+
+Fault/gap: the dark bond track on the dark tap page had no rim, so at 0 percent bond the bar was nearly invisible. Fix: Bond track edge 1 px FRAME_RIM stroke at 0.4 transparency on bondTrack after its corner, before Bond fill. Bond geometry, fill math and line kept. No Boofy read-only file touched.
+test_card_pass6_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:37] FROM: BUCK
+
 **claim holds; card pass 6 round 03: tap page rank badge (TEST ONLY)**
 
 Fault/gap: the tap page showed rarity word and colour band but no rank letter, so rank clarity was weaker than the card face. Fix: Page rank badge at x 0.72 y 0.21 w 0.21 h 0.09 with RARITY_BAR_INK fill, rank colour 1 px stroke, corner 4 and centered rank letter in BuilderSansExtraBold with dark stroke. Ability pill box, sentence, facts and bond kept. No Boofy read-only file touched.
