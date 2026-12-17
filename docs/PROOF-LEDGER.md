@@ -1286,3 +1286,6 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 
 | card pass 3 | 14 | Fault/gap: rarity sheen ended with no end cue. Fix: SHINE_NOTCH at (69, 100) 1 x 4 rank colour at 0.55 transparency, ZIndex 4, after sheen before badge; one Rarity shine, no gold/purple, no tween. No Boofy read-only file touched. | pending | TEST ONLY |
 | world pass 2 | 18 | Fault: BETA HoleGrid scans had no collision-respecting params and slabs had CanQuery=false; both copies ignored water. Fix: both copies use floorParams with RespectCanCollide + IgnoreWater in start and slabAt, BETA slabs CanQuery=true. | pending | TEST ONLY |
+
+| card pass 3 | 15 | Fault/gap: rarity word crowded the rank badge. Fix: 1 px Rank tick at (69, 94) 1 x 8 in FRAME_RIM at 0.4 transparency, ZIndex 4, between word and badge; font sizes, badge box and strip kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 3 | 16 | Fault/gap: token plate had only a stone edge. Fix: transparent Plate ring at (2, 2) 10 x 10 inside Token plate, ZIndex 4, 1 px rank.colour UIStroke at 0.65 transparency Border; outer edge, token shape and size kept. No Boofy read-only file touched. | pending | TEST ONLY |

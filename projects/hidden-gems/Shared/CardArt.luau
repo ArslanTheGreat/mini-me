@@ -710,6 +710,15 @@ function CardArt.draw(parent, g, opts)
 	plateEdge.Thickness = 1
 	plateEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	plateEdge.Parent = tokenPlate
+	local plateRing = frame(tokenPlate, "Plate ring", UDim2.fromOffset(2, 2), UDim2.fromOffset(10, 10), INK)
+	plateRing.BackgroundTransparency = 1
+	plateRing.ZIndex = 4
+	local plateRingLine = Instance.new("UIStroke")
+	plateRingLine.Color = rank.colour
+	plateRingLine.Thickness = 1
+	plateRingLine.Transparency = 0.65
+	plateRingLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	plateRingLine.Parent = plateRing
 	token(root, rank.token, rank.colour)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
@@ -728,6 +737,9 @@ function CardArt.draw(parent, g, opts)
 	local wordLabel = line(root, "Rarity", CardArt.RARITY.x, CardArt.RARITY.y, CardArt.RARITY.w, CardArt.RARITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
 	wordLabel.ZIndex = 5
+	local rankTick = frame(root, "Rank tick", UDim2.fromOffset(69, 94), UDim2.fromOffset(1, 8), FRAME_RIM)
+	rankTick.BackgroundTransparency = 0.4
+	rankTick.ZIndex = 4
 	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
 	rankBadge.ZIndex = 5

@@ -1,8 +1,26 @@
 ### [2026-12-17 13:43] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 4047 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4047; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:43] FROM: BUCK
+
 **claim holds; world pass 2 round 18: Hole grid respects collision and water and its slabs are queryable (TEST ONLY)**
 
 Added floorParams (RespectCanCollide=true, IgnoreWater=true) and GRID_RAY to both HoleGrid copies for start and slabAt scans; BETA slabs now CanQuery=true like map. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 3 round 16: token plate inner rank ring (TEST ONLY)**
+
+CardArt adds a transparent Plate ring with a 1 px rank-colour UIStroke inside Token plate; static polish only.
+test_card_pass3_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:42] FROM: BUCK
+
+**claim holds; card pass 3 round 15: rarity/rank divider tick (TEST ONLY)**
+
+CardArt adds a 1 x 8 FRAME_RIM Rank tick between the rarity word and rank badge; static polish only.
+test_card_pass3_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:41] FROM: BUCK
 

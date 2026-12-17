@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:43 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4047 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 13:43 Central (Thursday) (BUCK) - world audit pass 2 round 18 (TEST ONLY)
 
 - **Round 18:** HoleGrid BETA and map now both use floorParams RespectCanCollide + IgnoreWater via GRID_RAY in both scans and BETA slabs set CanQuery=true (`server/HoleGrid.luau`); test_world_pass2_round18 failed first then 2 OK.

@@ -111,4 +111,18 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round14.py` failed first, then passed; pass 2 round 9 and card plate tests green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - rarity word and rank badge divider tick
+
+- **Fault / gap:** the rarity word ran right up to the rank badge, so the two read as one crowded cluster on the strip.
+- **Fix:** added a 1 px `Rank tick` at (69, 94) height 8 in `FRAME_RIM` at 0.4 transparency, ZIndex 4, between `Rarity` word and `Rank` badge. Text sizes, badge box and strip stay.
+- **Test:** `scripts/test/test_card_pass3_round15.py` failed first, then passed; pass 2 round 9 and card plate tests green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - token plate inner rank-colour ring
+
+- **Fault / gap:** the token plate had only its stone outer edge, so the rank colour did not tie the token to the card face.
+- **Fix:** added a transparent `Plate ring` frame inside `Token plate` at (2, 2) 10 x 10, ZIndex 4, with a 1 px `rank.colour` `UIStroke` at 0.65 transparency in Border mode. Outer plate edge, token shape, colours and size stay.
+- **Test:** `scripts/test/test_card_pass3_round16.py` failed first, then passed; pass 2 round 9 and card plate tests green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
