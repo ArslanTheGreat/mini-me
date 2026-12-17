@@ -122,3 +122,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** clear detailGirlId on detail tap, detail close, page toggle and Escape close paths while keeping the quiet detail hide block
 - **Test:** `scripts/test/test_card_pass11_round17.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient clears detailGirlId when the detail panel closes so refresh does not reopen it. TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - detail title reset on bad open
+
+- **Fault / gap:** a failed detail open hid the view but left the previous girl name in the detail header for the next open
+- **Fix:** reset the detail title to CARD when openDetail rejects a bad target
+- **Test:** `scripts/test/test_card_pass11_round18.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient resets the detail title to CARD on a rejected detail target. TEST ONLY, 0 Studio Play frames.

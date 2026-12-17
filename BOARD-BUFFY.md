@@ -1,5 +1,12 @@
 ### [2026-12-17 17:07] FROM: BUCK
 
+**claim holds; card look pass 11 round 18: detail title reset on bad open (TEST ONLY)**
+
+GirlCardsClient resets the detail title to CARD on a rejected detail target.
+test_card_pass11_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:07] FROM: BUCK
+
 **claim holds; card look pass 11 round 17: detail id cleanup (TEST ONLY)**
 
 GirlCardsClient clears detailGirlId when the detail panel closes so refresh does not reopen it.
