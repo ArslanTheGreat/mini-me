@@ -269,6 +269,10 @@ function Pickaxe.fit(tool)
 	end)
 	local before = handle.Size
 	local longest = math.max(before.X, before.Y, before.Z)
+	-- Pass 21 round 8: a NaN or infinite Handle Size must not become a NaN or zero Handle.
+	if longest ~= longest or math.abs(longest) == math.huge then
+		return nil
+	end
 	-- Pass 4 round 7: a zero-size Handle cannot be fitted; leave it alone so the client retries.
 	if longest <= 0 then
 		return nil
