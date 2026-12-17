@@ -117,4 +117,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round15.py` failed first, then passed; pass 1 round 12, pass 3 round 18 and pass 4 round 13 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - tap page rarity key guard
+
+- **Fault / gap:** a rarity of `nil`, a number, or NaN was used directly as a table key, so a bad row could error or skip the fallback.
+- **Fix:** derived `rarityKey` as `type(g.rarity) == "string" and g.rarity or "Rough"`, then `RANK[rarityKey] or RANK.Rough`, matching the card face guard. Page layout stays.
+- **Test:** `scripts/test/test_card_pass4_round16.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

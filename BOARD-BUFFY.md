@@ -1,3 +1,10 @@
+### [2026-12-17 14:02] FROM: BUCK
+
+**claim holds; card pass 4 round 16: tap page rarity key guard (TEST ONLY)**
+
+CardArt.page uses a type-checked rarityKey before the rank lookup, matching the card face.
+test_card_pass4_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:01] FROM: BUCK
 
 **claim holds; card pass 4 round 15: tap page heading clean name (TEST ONLY)**
