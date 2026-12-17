@@ -336,6 +336,16 @@ local function nearestDoorway(pos: Vector3): (string, number)
 	return best, bestDist
 end
 
+local function clearOfDoors(x: number, z: number): boolean
+	for _, d in ipairs(doors) do
+		local dx, dz = d.Position.X - x, d.Position.Z - z
+		if dx * dx + dz * dz < 20.25 then
+			return false
+		end
+	end
+	return true
+end
+
 local MIN_SPOT = 10
 
 local function farFromOccupied(x: number, z: number, occupied: { any }): boolean
@@ -358,7 +368,7 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 	for _, off in ipairs(ring) do
 		local cx, cz = x + off[1], z + off[2]
 		local fy = floorAt(cx, cz, 20)
-		if fy and clearAt(cx, fy, cz) and farFromOccupied(cx, cz, occupied or {}) then
+		if fy and clearAt(cx, fy, cz) and farFromOccupied(cx, cz, occupied or {}) and clearOfDoors(cx, cz) then
 			return cx, cz
 		end
 	end
@@ -400,7 +410,7 @@ local function pathClear(points: { Vector3 }, occupied: { any }): boolean
 			local t = s / samples
 			local sx, sz = a.X + dx * t, a.Z + dz * t
 			local fy = floorAt(sx, sz, 20)
-			if not fy or not clearAt(sx, fy, sz) or not farFromOccupied(sx, sz, occupied or {}) then
+			if not fy or not clearAt(sx, fy, sz) or not farFromOccupied(sx, sz, occupied or {}) or not clearOfDoors(sx, sz) then
 				return false
 			end
 		end
