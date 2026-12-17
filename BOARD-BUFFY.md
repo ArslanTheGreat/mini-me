@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 02: swing gate done and three stages (TEST ONLY)**
+
+Fault: the carry gate could hold the fist after a finished swing or across a stale frame value. Fix: isSwinging now ends on HG_SwingDone == true before reading the frame, accepts only a finite non-negative HG_SwingFrameNow, falls back to HG_ComboPhase == active for all three swing stages (down, left diagonal, right diagonal), and excludes no stage.
+Focus test test_pickaxe_anim_pass1_round02 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 01: shoulder carry core (TEST ONLY)**
 
 Fault: the pickaxe stayed in the fist and never rested on the shoulder while moving or idle. Fix: new Client PickaxeCarry (R6 HGGrip.C0 only, priority Character+11) carries the handle at (0.35, 0.75, 0.65) on the torso with head up/back/right unless swinging; PickaxeClient requires it, attaches on Equipped and detaches on Unequipped; map copy synced.

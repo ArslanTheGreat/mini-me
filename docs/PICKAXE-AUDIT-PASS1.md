@@ -10,3 +10,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round01.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 02 — swing gate done and all three stages
+- Fault: the carry gate could hold the fist after a finished swing or across a stale frame value.
+- Fix: isSwinging now ends on HG_SwingDone == true before reading the frame, accepts only a finite non-negative HG_SwingFrameNow, falls back to HG_ComboPhase == active for all three swing stages (down, left diagonal, right diagonal), and excludes no stage.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round02.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
