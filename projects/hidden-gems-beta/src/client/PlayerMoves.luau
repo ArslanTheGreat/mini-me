@@ -524,6 +524,7 @@ local function writeParkour(character, plan)
 end
 
 local function stepSprint(dt)
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
 	local hum = humanoid()
 	if not hum or not hum.Parent or (type(hum.Health) == "number" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then
 		active = false
@@ -889,6 +890,7 @@ local RELEASE = 0.4
 local HOLD = 0.4
 local touchHeld = 0
 RunService.Heartbeat:Connect(function(dt)
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
 	local hum = humanoid()
 	if not hum then
 		return

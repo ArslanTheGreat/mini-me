@@ -175,3 +175,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 17 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
 **New problems:** None new; non-finite stepSprint dt is round 18.
 
+### Round 18 - PlayerMoves.stepSprint and Heartbeat sanitize non-finite dt (fix)
+**Roasted:** `PlayerMoves.stepSprint` passed raw `dt` into `Parkour.step`, `SprintStamina.step`, `SprintStamina.spend`, the burst timer, climb and vault integration: a NaN dt made burst timing and climb/vault movement NaN, and a negative dt reversed timers. The Heartbeat handler added raw `dt` to `touchHeld`, so a NaN kept the stick hold timer NaN forever and an infinite dt triggered sprint at once. The pass 17 round 18 test failed first on the old lines.
+**Fixed:** Edited `projects/hidden-gems-beta/src/client/PlayerMoves.luau`: `stepSprint` starts by sanitizing dt to a finite non-negative number (else 0), and the touch Heartbeat handler does the same before `touchHeld = touchHeld + dt`. Normal 1/60 s dt is unchanged.
+**Verified:** TEST ONLY. Pass 17 round 18 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK.
+**New problems:** None new; round 19 runs docs, feed, queue, count mirror, stale movement pins and the full suite.
+

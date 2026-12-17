@@ -481,6 +481,26 @@ class MovementPass17Test(unittest.TestCase):
         self.assertFalse(can_step(18, False))
         self.assertTrue(True if any(v != v or abs(v) == math.inf for v in (float("nan"), 0, 0)) else False)
 
+    # ------------------------------------------------------------------ round 18
+    def test_round18_player_moves_stepsprint_sanitizes_nonfinite_dt(self) -> None:
+        ss = self.section(self.moves_code, "local function stepSprint(dt)", "local function press(on)")
+        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end", ss)
+        hb = self.section(self.moves_code, "RunService.Heartbeat:Connect(function(dt)", "print(\"[Moves]")
+        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end", hb)
+        self.assertIn("touchHeld = touchHeld + dt", hb)
+
+        def safe_dt(dt):
+            if not isinstance(dt, (int, float)) or dt != dt or abs(dt) == math.inf or dt < 0:
+                return 0.0
+            return float(dt)
+
+        self.assertEqual(0.0, safe_dt(float("nan")))
+        self.assertEqual(0.0, safe_dt(math.inf))
+        self.assertEqual(0.0, safe_dt(-0.1))
+        self.assertAlmostEqual(1 / 60, safe_dt(1 / 60), places=9)
+        touch = 0.0 + safe_dt(float("nan"))
+        self.assertFalse(touch >= 0.4)
+
 
 if __name__ == "__main__":
     unittest.main()
