@@ -208,6 +208,21 @@ local function toolOf(player: Player)
 	return TOOL[index] or TOOL[1], index
 end
 
+-- Pass 3 round 19: spatial sounds need a BasePart host; a seam Model gives 2D audio or none.
+local function voiceHost(seam: Instance?): Instance?
+	if seam and seam:IsA("Model") then
+		local primary = seam.PrimaryPart
+		if primary and primary:IsA("BasePart") then
+			return primary
+		end
+		local part = seam:FindFirstChildWhichIsA("BasePart", true)
+		if part then
+			return part
+		end
+	end
+	return seam
+end
+
 -- one click sample, pitched by material, because uploads are not allowed
 local function sound(parent: Instance, world: Vector3, kind: string)
 	local s = Instance.new("Sound")
@@ -221,7 +236,7 @@ local function sound(parent: Instance, world: Vector3, kind: string)
 		s.PlaybackSpeed = 1.15
 	end
 	s.RollOffMaxDistance = 60
-	s.Parent = parent
+	s.Parent = voiceHost(parent) or parent
 	s:Play()
 	task.delay(1.2, function()
 		s:Destroy()
@@ -427,7 +442,7 @@ local function breakSound(seam: Model, tier: string)
 	s.Volume = 0.3
 	s.PlaybackSpeed = if tier == "timber" then 0.55 else 0.82
 	s.RollOffMaxDistance = 80
-	s.Parent = seam
+	s.Parent = voiceHost(seam) or seam
 	s:Play()
 	task.delay(1.4, function()
 		if s.Parent then
