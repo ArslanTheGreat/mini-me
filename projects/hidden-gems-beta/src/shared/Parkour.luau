@@ -128,8 +128,8 @@ function Parkour.clear(state)
 end
 
 local function unit(move)
-	local x = (move and move.x) or 0
-	local z = (move and move.z) or 0
+	local x = tonumber(move and move.x) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	local z = tonumber(move and move.z) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
 	local m = math.sqrt(x * x + z * z)
 	if m < 0.01 then
 		return nil
@@ -218,12 +218,12 @@ end
 function Parkour.step(state, input, dt)
 	local CFG = Parkour.CFG
 	input = input or {}
-	dt = math.max(dt or 0, 0)
+	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
 	local dir = unit(input.move) or state.dir
 	state.dir = dir
-	local inSpeed = math.max(input.speed or base, CFG.walk)
+	local rawSpeed = tonumber(input.speed) or base; if rawSpeed ~= rawSpeed or math.abs(rawSpeed) == math.huge then rawSpeed = base end; local inSpeed = math.max(rawSpeed, CFG.walk)
 
 	-- Every flag off: nothing is touched. No timer, no cooldown, no energy, no height. This is the shipped-off case.
 	if not Parkour.anyOn() then

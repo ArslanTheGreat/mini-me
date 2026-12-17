@@ -33,3 +33,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** Added finite guards in Parkour.wallTilt, Parkour.canClimb and Parkour.canVault for normal, distance, top, height and clear fields, returning false/90 before arithmetic; synced projects/hidden-gems/Shared/Parkour.luau.
 **Verified:** TEST ONLY. Round 02 test `test_round02_parkour_climb_vault_reject_nonfinite_wall_fields` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; test_vault_wire and climb/crouch behaviour stay with finite normal shapes. No Studio Play frames yet; Play debt stays open.
+
+### Round 03 - Parkour unit and step sanitize non-finite input (fix)
+**Roasted:** unit({x=NaN,z=NaN}) produced a direction table of NaNs because the magnitude comparison stayed false, and step kept an infinite dt that overflowed cooldown and timer subtraction. A NaN input.speed also went straight into math.max and the plan.
+**Fixed:** unit now sanitizes non-finite x and z to 0 so the magnitude check returns nil; step sanitizes non-finite/negative dt to 0 and non-finite input.speed back to base. Map copy synced.
+**Verified:** TEST ONLY. Round 03 test `test_round03_parkour_unit_and_step_sanitize_nonfinite` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; valid unit vectors and step frame plans are unchanged. No Studio Play frames yet; Play debt stays open.
