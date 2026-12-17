@@ -346,6 +346,9 @@ local function hurt(player: Player, amount: number, from: Vector3)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return end
+	-- Pass 5 round 4: a dead body takes no creature damage or knockback.
+	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	if hum and type(hum.Health) == "number" and hum.Health <= 0 then return end
 	-- a creature chips the bar and knocks you back, it never kills: the floor is 10
 	local hp = math.max(10, healthOf(player) - amount)
 	player:SetAttribute("Mine_Health", hp)
