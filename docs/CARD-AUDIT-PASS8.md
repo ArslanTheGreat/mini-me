@@ -94,3 +94,17 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** count girls only from a table and join only string or number party ids before the client ready print; state fetch guard, draw calls and heartbeat kept.
 - **Test:** `scripts/test/test_card_pass8_round13.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 9-line boot log guard block present with no direct state fields in the print. TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - bad colour fields safe row copy
+
+- **Fault / gap:** a table or string colour field in a girl row could reach clothOf, trimOf, crest or portrait colour properties and raise in draw or page.
+- **Fix:** add CardArt.safeRow to copy a row only when a colour field is not a Color3, nil those bad fields on the copy and call it in draw and page after the table guard; pinned clothOf and trimOf lines kept.
+- **Test:** `scripts/test/test_card_pass8_round14.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** SafeRow helper and two draw/page calls present with bad colour fields nilled only on a copy. TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - tap page blank string name fallback
+
+- **Fault / gap:** a string name with only spaces or control characters left the tap page heading blank, while the card face and reveal fell back to the id.
+- **Fix:** when g.name is a string and the cleaned heading has no visible text, show the string or finite number id (or empty) on the tap page heading; non-string name handling and all heading pins kept.
+- **Test:** `scripts/test/test_card_pass8_round15.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line tap page blank name fallback present before abilityParts. TEST ONLY, 0 Studio Play frames.

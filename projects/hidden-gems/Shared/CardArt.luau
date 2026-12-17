@@ -399,6 +399,33 @@ local function safeText(value)
 	return ""
 end
 
+-- pass 8: copy a row before draw or page when a colour field is not a Color3, so bad colour data falls back to stone
+function CardArt.safeRow(g)
+	if type(g) ~= "table" then
+		return g
+	end
+	local fields = { "clothColour", "cloth", "familyColour", "trimColour", "skinColour", "skin", "hairColour", "hair", "eyeColour" }
+	local needsCopy = false
+	for _, field in ipairs(fields) do
+		if g[field] ~= nil and typeof(g[field]) ~= "Color3" then
+			needsCopy = true
+		end
+	end
+	if not needsCopy then
+		return g
+	end
+	local copy = {}
+	for key, value in pairs(g) do
+		copy[key] = value
+	end
+	for _, field in ipairs(fields) do
+		if copy[field] ~= nil and typeof(copy[field]) ~= "Color3" then
+			copy[field] = nil
+		end
+	end
+	return copy
+end
+
 -- the page under a tapped card keeps its fraction layout; the card face is the one drawn in pixels
 local function text(parent, name, box, font, colour, value)
 	local t = Instance.new("TextLabel")
@@ -559,6 +586,7 @@ function CardArt.draw(parent, g, opts)
 	if typeof(parent) ~= "Instance" then
 		return nil
 	end
+	g = CardArt.safeRow(g)
 	for _, c in ipairs(parent:GetChildren()) do
 		if c:IsA("Frame") or c:IsA("TextLabel") then
 			c:Destroy()
@@ -916,6 +944,7 @@ function CardArt.page(parent, g, opts)
 	if typeof(parent) ~= "Instance" then
 		return nil
 	end
+	g = CardArt.safeRow(g)
 	for _, c in ipairs(parent:GetChildren()) do
 		if c:IsA("Frame") or c:IsA("TextLabel") then
 			c:Destroy()
@@ -987,6 +1016,9 @@ function CardArt.page(parent, g, opts)
 	heading.Text = string.gsub(type(g.name) == "string" and g.name or tostring(g.name or ""), "%c+", " ")
 	if not (type(g.name) == "string") then heading.Text = "" end
 	heading.TextTruncate = Enum.TextTruncate.AtEnd
+	if type(g.name) == "string" and not string.find(heading.Text, "%S") then
+		heading.Text = (type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge)) and tostring(g.id) or ""
+	end
 
 	local abilityName = abilityParts(g)
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
