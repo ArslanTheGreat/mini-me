@@ -3343,7 +3343,7 @@
     "Studio Play on TahaLaptop still owed for the vault walk route and stray spawn pad; no Play frames in this pass."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "3d77c118ec6db8374824a580864f7bb73683ac297f7ea8c319c9858ddfcaf739",
+  "content_hash": "2c24e7e256e2b775f78a9118d2c5076e3ac553c2a0676f8b1dfa0c1678f6bd78",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
