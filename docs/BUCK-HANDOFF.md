@@ -8,6 +8,13 @@
 
 **Owed Studio Play (TahaLaptop, TEST ONLY, 0 frames):** exact checklist in `docs/NPC-AUDIT-PASS1.md`: boot prints (9 R6 folk `rig R6`, 9 talk prompts, CastRigs 0 rigs, TownDresser no welds, motion loops 0), 9 stock R6 people with flat classic clothes and no head names/boards/welds, stander spacing >=10 studs and faces, walkers clear, E/tap `Talk`/`Villager` prompt with name only after talking, clean close and fresh reopen/second press/12 s auto close, hidden girls no prompt, R6 C0 idle sway/head-body turn/walker gait, Guidance generic quest prompts, shop HUD still works, zero Output errors; save fresh frames only when Studio is free. Pass 2 candidates: legacy map `RegionNPCs`, Marlow shop-dialog hook question.
 
+## Update 2026-12-17 12:10 Central (Thursday) (BUFFY) - progress guardian first sweep: v794 baseline, four lanes, backups
+
+- **Source of truth:** `origin/main`; baseline restore `cdca180f` / docs `7ee64fc4` present; tip `99b0e966` is Lost Meridian / Hollow Lanterns only. `baseline.py verify` -> `BASELINE OK`. Cloud BETA reads v818 (upload v817 at 15:16 UTC): 241/241 scripts exact v794, 493 lights, 25,714 parts, manifest 11/14 (known `HG_TravelDoors` gap), Play R6 loaded with 0 console errors, walk 18 / sprint 26, `HG_PoseLean` 0 -> 8.9, turn-bank / bank / waist / camera-roll attributes present at 0. No save, no publish.
+- **Four lanes from v794:** NPC redo, pickaxe animations, world walk-around/HUD/lights, floating cards. At 12:10 Central none has a pushed commit on `origin/main` yet; guardian sweep flags this.
+- **Preserved old work:** pushed to `origin` backup branches `backup/guardian-local-main-2026-12-17` (`547e15fd`), `backup/guardian-npc-pass2-2026-12-17` (`f59b19b9`), `backup/guardian-pass18-wip-2026-12-17` (`67bae8f0`), plus `backup/local-round6-f19e8ee3`, `backup/pre-pull-24fa3f9`, `pc-local-movement-5ec75ed`; no reset, no force-push, not merged into `main`.
+- **Backups:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (v794 RBXL copies, 241-script manifest, fresh cloud v818 snapshot, WIP patches, stash patches); details in `docs/WHERE-WE-ARE.md` top. Boofy updated at top of `BOARD-BOOFY.md`; `SAVE-LOCK.md` and his 13 read-only files untouched.
+
 ## Update 2026-12-17 05:52 Central (Thursday) - movement audit pass 23 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; no lighting files changed. **0 Studio Play frames**, all 20 rounds TEST ONLY, 0 rounds done.

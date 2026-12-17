@@ -77,11 +77,11 @@ class ThePictureSlot(unittest.TestCase):
         self.src = text(CARDART)
 
     def test_the_picture_sits_in_the_art_window(self) -> None:
-        # Pass 150: the art window is 60 x 56 at 6, 6 inside the 72 x 114 card, and the picture fills it.
+        # Pass 231: the wider card is 96 x 140 and the art window is 84 x 50 at 6, 40 under the title bar.
         match = re.search(r"CardArt\.PICTURE = \{ x = ([0-9.]+), y = ([0-9.]+), w = ([0-9.]+), h = ([0-9.]+) \}", self.src)
         self.assertIsNotNone(match, "the picture band must have one home")
         x, y, w, h = (float(v) for v in match.groups())
-        self.assertEqual((x, y, w, h), (6.0, 6.0, 60.0, 56.0), "the art window is 60 x 56 at 6, 6")
+        self.assertEqual((x, y, w, h), (6.0, 40.0, 84.0, 50.0), "the art window is 84 x 50 at 6, 40")
         card_w = float(re.search(r"CardArt\.W = ([0-9.]+)", self.src).group(1))
         self.assertEqual(x + w, card_w - x, "the art window ends at the 6 px padding")
 

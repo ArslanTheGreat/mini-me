@@ -50,7 +50,7 @@ every element that breaks a rule with its real number.
 | talk-four-ways | close, outside tap, Escape, bag key | projects/hidden-gems-beta/src/client/TalkBox.luau | 117 | the catcher, the Escape handler and the panel list that hides the box | locked |
 | bag-panel-height | 260 px | projects/hidden-gems-beta/src/client/BagClient.luau | 34 | `PANEL_H` in the bag, and `HudLayout.BAG_PANEL_H` must read the same | locked |
 | card-size | 72 x 130 px | projects/hidden-gems-beta/src/shared/HudLayout.luau | 28 | `HudLayout.CARD_W` and `HudLayout.CARD_H`, the size the collection and the edge stack both use; a card never draws under it | locked |
-| card-art | 60 x 56 at 6, 6 | projects/hidden-gems-beta/src/shared/CardArt.luau | 108 | `CardArt.PICTURE`: the full card width inside the 6 px padding and the top two thirds of the card | locked |
+| card-art | 84 x 50 at 6, 40 | projects/hidden-gems-beta/src/shared/CardArt.luau | 115 | `CardArt.PICTURE`: the full width inside the 6 px padding, under the top title bar of the 96 x 140 card | locked |
 
 ## What is broken today
 

@@ -28,6 +28,10 @@ local changedEvent = findWait(remotes, "Changed")
 
 local state = { girls = {}, party = { "miner" } }
 local cardsOn = true
+-- pass 231: the card face is now 96 x 140; the billboard floats at 3.0 x 4.375 studs, keeping
+-- the wider card's own shape instead of the old 2.6 x 3.9 narrow ratio
+local CARD_W_SCALE = 3.0
+local CARD_H_SCALE = CARD_W_SCALE * CardArt.H / CardArt.W
 
 local folder = Instance.new("Folder")
 folder.Name = "GirlCompanions"
@@ -68,7 +72,7 @@ local function makeCard(slot, girl)
 
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "Card " .. slot
-	gui.Size = UDim2.fromScale(2.6, 3.9)
+	gui.Size = UDim2.fromScale(CARD_W_SCALE, CARD_H_SCALE)
 	gui.AlwaysOnTop = false
 	gui.LightInfluence = 0
 	gui.MaxDistance = 120
@@ -180,7 +184,7 @@ task.spawn(function()
 			local girl = girlById(c.girlId)
 			if girl and girl.met then
 				local breathe = 1 + math.sin(t * 1.1 + i) * 0.012
-				c.gui.Size = UDim2.fromScale(2.6 * breathe, 3.9 * breathe)
+				c.gui.Size = UDim2.fromScale(CARD_W_SCALE * breathe, CARD_H_SCALE * breathe)
 			end
 		end
 		for i, c in ipairs(cards) do

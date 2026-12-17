@@ -199,3 +199,26 @@ are unchanged; the frame and the anatomy around them changed.
 The page `TextScaled` rule is unchanged: only the page's `text()` helper sets `TextScaled = true`;
 no card face label is scaled. The proof for this pass is `captures/card-look-redesign/proof.md`
 with two synthetic SVG mockups; it is TEST ONLY, 0 Studio Play frames.
+
+## 13. Changes in pass 231 - floating cards wider (Yu-Gi-Oh! / Pokemon layout)
+
+Master's words of 17 Dec 2026: "the floating cards need an update. Make them wider and more
+like Yu-Gi-Oh or Pokemon cards, and make them look nice." The lane starts again from the
+restored v794 baseline. Research is in `docs/CARD-LOOK-RESEARCH.md` (fresh sources read
+2026-12-17). The portrait art, the 22 uploaded picture ids and the fallback face stay.
+
+| property | value |
+|---|---|
+| card face | **96 x 140** px (ratio 0.686, the Yu-Gi-Oh! ratio; Pokemon is 0.716), 8 px corner |
+| frame | plate `#362F28` (`FRAME`), 2 px Border `UIStroke` `#6E675C` (`FRAME_RIM`), inner 1 px hairline at 2, 2 (`FRAME_INK`) |
+| title bar | 84 x 32 at 6, 6, `#2A2420` (`TITLE_BAR_INK`), 1 px rule at 6, 37; name 76 x 32 at 10, 6, 16 / 14 / 13 px `BuilderSansBold` wrapped, measured, never cut |
+| art window | 84 x 50 at 6, 40, 1 px art edge; 54 x 50 portrait stage keeps her face from stretching; her face is drawn first and the picture sits over it |
+| rarity strip | 84 x 14 at 6, 91, `#191614` (`RARITY_BAR_INK`); rarity word 12 px `BuilderSans` in the rank colour; static 1 px `Rarity shine` at 6, 91 in rank colour, 35% transparent |
+| text box | 84 x 28 at 6, 106, `#131110` (`TEXT_BOX_INK`) with a 1 px border; ability name 12 px `BuilderSansBold` at 10, 107, 76 x 13 |
+| stats | `LV n  -  BOND p%` 12 px `BuilderSansExtraBold` `#CEC6BA` at 10, 121, 76 x 13; level and bond sanitized, bond clamped 0..1 |
+| rarity cue | 3 px rank band at 6, 6 (128 tall), 10 x 10 shape token at 80, 40 on the art corner, rarity word, static shine line; no gold, no purple frame, no rainbow, no halo, no animated effect |
+| layout | grid cells and party edge use `CardArt.W` / `CardArt.H`; columns come from `CardArt.columns(width, gap)` (2 at 320, 3 at 360, 4 at 480, 5 at 568); companion billboard 3.0 wide by 3.0 x H / W tall; reveal box 150 wide to 264 wide on the card ratio |
+| description page | `CardArt.page`: 2 px rim, name bar with rank band, ability pill, framed description box, stat strip (facts + `LV n - BOND p%`), heritage line |
+
+The proof for pass 1 is `docs/CARD-AUDIT-PASS1.md` with synthetic SVG mockups in
+`captures/card-audit-pass1/`; it is TEST ONLY, 0 Studio Play frames.
