@@ -1,0 +1,38 @@
+{
+  "pass": 11,
+  "round": 14,
+  "title": "PickaxeJuiceClient.poolIntact checks number billboard and label",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "poolIntact checked only the number host part, so a destroyed billboard or label was kept in the reused pool.",
+  "fix": "poolIntact now also requires every number slot billboard and label to have a parent.",
+  "test_file": "scripts/test/test_pickaxe_pass11_round14.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass11_round14",
+  "pickaxe_tests": 410,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 410 pickaxe tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass11/round-14/checks.log",
+    "captures/pickaxe-audit-pass11/round-14/evidence.json",
+    "captures/pickaxe-audit-pass11/round-14/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+    "projects/hidden-gems/Client/PickaxeJuiceClient.luau",
+    "scripts/test/test_pickaxe_pass11_round14.py"
+  ]
+}

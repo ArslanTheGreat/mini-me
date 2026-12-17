@@ -1,3 +1,10 @@
+### [2026-12-17 00:42] FROM: BUCK
+
+**claim holds; pickaxe audit pass 11 round 14: PickaxeJuiceClient.poolIntact checks number billboard and label (TEST ONLY)**
+
+poolIntact checked only the number host part, so a destroyed billboard or label was kept in the reused pool.
+poolIntact now also requires every number slot billboard and label to have a parent. Focused pass 11 round 14 test passes; all 410 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:41] FROM: BUCK
 
 **claim holds; pickaxe audit pass 11 round 13: MiningService.rearm clears DamageStage (TEST ONLY)**

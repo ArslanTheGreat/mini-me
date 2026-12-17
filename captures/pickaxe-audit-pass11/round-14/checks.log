@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 11 ROUND 14
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass11_round14.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round14  # before fix
+F
+======================================================================
+FAIL: test_juice_pool_rebuilds_missing_billboard_and_label (scripts.test.test_pickaxe_pass11_round14.PickaxePass11Round14Test.test_juice_pool_rebuilds_missing_billboard_and_label)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass11_round14.py", line 17, in test_juice_pool_rebuilds_missing_billboard_and_label
+    self.assertIn("if not slot.billboard or not slot.billboard.Parent or not slot.label or not slot.label.Parent then", fn)
+AssertionError: 'if not slot.billboard or not slot.billboard.Parent or not slot.label or not slot.label.Parent then' not found in 'local function poolIntact(): boolean\n\tif not hitPool or not hitPool.flash or not hitPool.flash.part or not hitPool.flash.part.Parent then\n\t\treturn false\n\tend\n\tfor _, slot in ipairs(hitPool.chips) do\n\t\tif not slot.part or not slot.part.Parent then\n\t\t\treturn false\n\t\tend\n\tend\n\tfor _, slot in ipairs(hitPool.numbers) do\n\t\tif not slot.part or not slot.part.Parent then\n\t\t\treturn false\n\t\tend\n\tend\n\treturn true\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round14  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p11_pickaxe.py 14  # after fix
+----------------------------------------------------------------------
+Ran 410 tests in 0.631s
+
+OK

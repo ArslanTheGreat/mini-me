@@ -69,6 +69,10 @@ local function poolIntact(): boolean
 		if not slot.part or not slot.part.Parent then
 			return false
 		end
+		-- Pass 11 round 14: a destroyed billboard or label also needs a rebuilt pool.
+		if not slot.billboard or not slot.billboard.Parent or not slot.label or not slot.label.Parent then
+			return false
+		end
 	end
 	return true
 end
