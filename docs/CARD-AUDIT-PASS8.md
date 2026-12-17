@@ -80,3 +80,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** use a local party table or empty list in the grid tap closure before adding ids; list cap, PartyFn line and refresh kept. Also synced the GirlCompanions map copy and updated four pass 1, pass 3, pass 6 and pass 7 test pins for the remote pass 15 reveal overlay changes so all earlier card tests stay green.
 - **Test:** `scripts/test/test_card_pass8_round11.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line grid tap party guard present with no direct state.party loop; old card test pins match remote reveal overlay code. TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - PartyFn reply table guard
+
+- **Fault / gap:** a truthy non-table party reply replaced state on the edge tap, grid tap or R rotate, which broke the next draw or rotate.
+- **Fix:** save previous state before each of the three pinned PartyFn lines and restore it unless the reply is a table; pinned PartyFn lines, party checks and refresh calls kept.
+- **Test:** `scripts/test/test_card_pass8_round12.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Three 5-line PartyFn table guard blocks present with all three pinned lines kept. TEST ONLY, 0 Studio Play frames.

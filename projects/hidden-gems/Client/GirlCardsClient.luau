@@ -178,7 +178,11 @@ local function drawEdge()
 			local mine = table.find(list, girl.id)
 			if mine then
 				list[1], list[mine] = list[mine], list[1]
+				local previousState = state
 				state = PartyFn:InvokeServer(list) or state
+				if type(state) ~= "table" then
+					state = previousState
+				end
 				refreshAllNow()
 			end
 		end)
@@ -542,7 +546,11 @@ function drawPageNow()
 								table.insert(list, id)
 							end
 						end
+						local previousState = state
 						state = PartyFn:InvokeServer(list) or state
+						if type(state) ~= "table" then
+							state = previousState
+						end
 						refreshAllNow()
 					end)
 				end
@@ -799,7 +807,11 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			local list = table.clone(state.party)
 			local first = table.remove(list, 1)
 			table.insert(list, first)
+			local previousState = state
 			state = PartyFn:InvokeServer(list) or state
+			if type(state) ~= "table" then
+				state = previousState
+			end
 			refreshAllNow()
 		end
 	end

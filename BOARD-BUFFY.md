@@ -1,5 +1,12 @@
 ### [2026-12-17 15:13] FROM: BUCK
 
+**claim holds; card pass 8 round 12: PartyFn reply table guard (TEST ONLY)**
+
+Three 5-line PartyFn table guard blocks present with all three pinned lines kept.
+test_card_pass8_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:13] FROM: BUCK
+
 **claim holds; card pass 8 round 11: grid card tap party guard (TEST ONLY)**
 
 Clean 3-line grid tap party guard present with no direct state.party loop.
