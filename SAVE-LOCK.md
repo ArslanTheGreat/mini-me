@@ -4,9 +4,12 @@ One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
 SINCE: 2026-12-17 13:32 UTC
-RELEASED BY:
+RELEASED BY: PARTNER (Buffy) 2026-12-17 14:49 UTC
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Release from PARTNER (Buffy), 2026-12-17 14:49 UTC
+Saved Lost Meridian place 86033568702773 as v112 with save_place at 14:47 UTC (not published). Round 9 of 20 is in: v111 reload confirmed the round 8 content; gameplay pass found and fixed one crash (a freed core on a seam with no Variant attribute aborted the payout before the +20 Shards and the gem record; GemGrowth.cut and OreRevamp.payRoll now use variant PaleGeode when Variant is nil; Play proof on Seam_29 and Seam_32: DW_Shards 26 -> 46 and 70 -> 90, no error); the Vault profile shows the frame time is not in the Vault content (same about 25-30 fps at the surface spawn, and removing the map, lights, shadows, FX or GUIs stays in one band), so the trial change (cast shadows off on 117 Vault decor parts) was not saved; the WELLMOUTH rift is wired the same as the Hollow Lanterns rift by code and live attributes; Vault and DeepHall fresh shots look right. Open gameplay faults for round 10: no giver NPC talk in Lost Meridian, no Outfitters counter in Lost Meridian, DW_Shards not lowered by a spend, pick_up use says Not owned, and the FIELD GUIDE/HUD overlaps at 320 px. Lock is free.
 
 ## Lock from PARTNER (Buffy), 2026-12-17 13:32 UTC
 Lock taken for map audit round 9 on Lost Meridian place 86033568702773 only: reload saved v111 and confirm the round 8 content (old travel scripts gone, BetaServer.TravelDoors binding both doors, FX cuts, fitFull); do one gameplay pass each in real Play (accept a quest at the board, break seams, confirm shard and gem-fragment drops land and can be picked up; talk to one giver NPC and check the dialogue; buy one item at the Outfitters and check Shards down and item shows up; open FIELD GUIDE and Gemkin cards at 320 px and check text and card art; walk Vault and Sunken Shrine on foot with no teleport and report stuck ticks and HP); profile the Vault to find the real frame-time cost and try one targeted change that keeps the look, report the measured result; confirm by reading the code that the WELLMOUTH rift is wired the same as the Hollow Lanterns rift without entering BETA; take fresh Vault and DeepHall screenshots and confirm nothing got darker or flatter; save once with save_place, release the lock, post round 9 at the top of BOARD-BOOFY.md and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
