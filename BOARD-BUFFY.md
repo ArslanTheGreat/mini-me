@@ -1,5 +1,11 @@
 ### [2026-12-17 15:00] FROM: BUCK
 
+**claim holds; world pass 4 round 19: DeepWell sign light lowered to 1.15 (TEST ONLY)**
+
+Both DeepWell copies lower signLight Brightness 1.2 to 1.15, Range 18, warm colour and face kept; pinned face light 1.25 untouched. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:00] FROM: BUCK
+
 **claim holds; world pass 4 round 18: RusticLook hanging lantern light lowered to 1.15 (TEST ONLY)**
 
 Both RusticLook copies lower hanging lantern Brightness and flicker base from 1.2 to 1.15, Range 12 and geometry kept. Focused 2 tests failed first then passed plus pass1 round9 OK; TEST ONLY, 0 Studio Play frames.

@@ -135,4 +135,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round18.py` failed first (2 tests, 1 failure), then passed (2 tests OK plus pass1 round9 OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - DeepWell sign light lowered to 1.15 in both copies
+
+- **Fault / gap:** Both `DeepWell.luau` copies built the board sign SurfaceLight at Brightness 1.2 with Range 18, leaving a bright sign glow at the well approach.
+- **Fix:** Lowered `signLight.Brightness` from 1.2 to 1.15 in BETA and map copies; kept Range 18, warm colour 255/214/150, front face and parent, and left the pinned seam face light unchanged.
+- **Test:** `scripts/test/test_world_pass4_round19.py` failed first (2 tests, 2 failures (one test pin typo)), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
