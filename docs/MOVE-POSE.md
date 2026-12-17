@@ -282,6 +282,23 @@ split; row `bank`/`waist`/`armOpen` one-frame lag if non-zero rows arrive and de
 these changes (20 TEST ONLY tests); no gait value, `8231eeb9` fix value, sprint lean,
 `BACKWARD_DOT` or Studio work changed. A fresh laptop Play pass is running on current main.
 
+Pass 14 makes row `bank`, `waist` and `armOpen` publish on the same frame if a non-zero
+row is ever added: `MovePoseRunner.turn` recomputes `state.outBank`, `state.outWaist` and
+`state.outArmOpen` from the eased row values with the same `moving01 = math.clamp((state.speed
+or 0) / WALK_SPEED, 0, 1)` factor and moving gate as `MovePose.step` (line 253 stays one
+line). The dead runner `stateSpeed` and `leanDeg` eases and the dead runner `leanTarget` copy
+are removed with PASS 14 comments in place, keeping runner 735 lines and pins 193/194 and
+535/536; the live lean target stays in `MovePose.step` and bodySpeed still feeds the clip and
+`HG_ClipSpeed`. `MovePoseRunner.detach` now resets local FOV state (`fov` base 70,
+`fovKick` 0, `fovCharacter` nil) and writes camera base 70 when the difference exceeds 0.05,
+only for the detached local character. Stop-frame `HG_PoseYaw = 0` while `HG_Facing` holds
+facing stays recorded as semantic. Fresh records: exact 180 facing normalizes to -180 while
+back row yaw is +180; `HG_ClipSpeed`/`HG_PoseSpeed`/`HG_PoseTrueSpeed` can differ; legacy
+`playClips`/`trackFor`/`kill`/`purge`/`TRACKS` helpers stay dead code; `walkReverse` scans
+playing tracks each frame. `test_movement_pass14.py` guards these changes (20 TEST ONLY
+tests); no gait value, `8231eeb9` fix value, sprint lean, `BACKWARD_DOT` or Studio work
+changed. A fresh laptop Play pass is running on current main.
+
 ## What the tests prove, and what they do not
 
 `scripts/test/test_move_pose.py` reads this module's tables and re-applies the formulas stated above. It runs with

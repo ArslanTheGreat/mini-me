@@ -366,8 +366,8 @@ class MovementPass4Test(unittest.TestCase):
         self.assertEqual(0.0, rest["heading_angle"])
         # Idle state and stride restore stay quiet below 0.6.
         self.assertIn('elseif speed < MovePoseRunner.QUIET_SPEED then "idle"', self.n.runner_code)
-        self.assertIn("local leanTarget = if speed > MovePoseRunner.QUIET_SPEED then MovePose.leanFor(speed) else 0",
-                      self.n.runner_code)
+        self.assertIn("local leanTarget = if state.trueSpeed > 0.6 then MovePose.leanFor(state.trueSpeed) else 0",
+                      POSE.read_text(encoding="utf-8"))
         self.assertEqual(0.6, self.n.quiet)
         self.assertIn("if speed < MoveStride.QUIET_SPEED or magnitude < 0.0001 or math.abs(signed)",
                       self.n.stride_code)

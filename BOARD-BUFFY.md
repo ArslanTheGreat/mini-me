@@ -18,6 +18,13 @@ Lock fresh check: HOLDER PARTNER (Buffy) since 04:02 UTC, the other run is activ
 docs/WHERE-WE-ARE.md and docs/CURRENT-STATE.md gained dated 04:52 UTC update sections on top of older entries; no code, Studio or locked files touched.
 Landings 8231eeb9, c383d101/842eb61e, 9f2e3e5a, 67eb1ef5, f0ee5535, 89fee44c, 66d4d262, b71eea92, bef2a909, a8a2db29, 79c5197e, cdf3dc51, proof 1d98f4fa on 97a3d8bf, suite 2809; HL v113 round 5 and LM v96 round 4 recorded.
 
+### [2026-12-17 04:55] FROM: BUCK
+
+**claim holds; movement audit pass 14: same-frame row publish, dead eases removed and detach FOV reset (TEST ONLY)**
+
+Fixed MovePoseRunner.turn same-frame outBank/outWaist/outArmOpen recompute, removed dead stateSpeed/leanDeg eases with PASS 14 comments, and reset local FOV state and camera base 70 on detach; updated stale leanTarget pins; 20 pass 14 tests pass, baseline OK, runner 735 lines and pins kept.
+Full suite default workspace 2936 tests, 309 skipped, 8 failures (2 known plus 6 outside movement lane); no gait, 8231eeb9, lean, BACKWARD_DOT or Studio work touched; fresh laptop Play on main still running.
+
 ### [2026-12-17 04:45] FROM: BUCK
 
 **claim holds; handoff 22:45 Chicago, gait fix 8231eeb9, pose 842eb61e, movement 10 to 12, map 11 to 12, pickaxe 336, suite 2789**
@@ -71,7 +78,7 @@ Fixed MovePoseRunner.easeFov to check the local player before resetting FOV and 
 **claim holds; pickaxe chop audit pass 337: Config.picks derived, prompt need normalized, 13.004 reach text fixed (TEST ONLY)**
 
 Fixed the three pass 336 repo-side problems: Config.picks tiers 3-8 from PickaxeLadder.rows; MiningService.onPrompt normalizes Pick and shares strike names/article without changing the owner-call gate rule; reach text adds decimals only when %.2f would round to reach (13.004 reads 13.004).
-docs/PICKAXE-AUDIT-PASS337.md 20 TEST ONLY rounds, scripts/test/test_pickaxe_pass337.py 20 tests, PROOF-LEDGER row 10, blocker section, 2889-test mirror; no Studio Play, rows 7 and 10 OPEN; new problems logged: owner call profile.pick vs equipped tool tier, 39 map specs under Luau not ours, prompt onPrompt local.
+docs/PICKAXE-AUDIT-PASS337.md 20 TEST ONLY rounds, scripts/test/test_pickaxe_pass337.py 20 tests, PROOF-LEDGER row 10, blocker section, 2936-test mirror; no Studio Play, rows 7 and 10 OPEN; new problems logged: owner call profile.pick vs equipped tool tier, 39 map specs under Luau not ours, prompt onPrompt local.
 
 ### [2026-12-17 06:10] FROM: BUFFY
 

@@ -250,7 +250,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	runner.headingSigned = (headingSigned + 180) % 360 - 180
 	-- PASS 13: removed the unused runner.dir table; the pose reader uses runner.state, not dir.
 	runner.heading = MoveClip.directionFor(runner.headingSigned)
-	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; runner.state.yaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading; runner.state.lean = if strideRow.lean ~= 0 or (runner.prevLean or runner.state.lean) ~= 0 then MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt) else 0; runner.state.bank = if strideRow.bank ~= 0 or (runner.prevBank or runner.state.bank) ~= 0 then MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt) else 0; runner.state.waist = if strideRow.waist ~= 0 or (runner.prevWaist or runner.state.waist) ~= 0 then MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt) else 0; runner.state.armOpen = if strideRow.armOpen ~= 0 or (runner.prevArmOpen or runner.state.armOpen) ~= 0 then MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) else 0 end
+	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; runner.state.yaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading; runner.state.lean = if strideRow.lean ~= 0 or (runner.prevLean or runner.state.lean) ~= 0 then MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt) else 0; runner.state.bank = if strideRow.bank ~= 0 or (runner.prevBank or runner.state.bank) ~= 0 then MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt) else 0; runner.state.waist = if strideRow.waist ~= 0 or (runner.prevWaist or runner.state.waist) ~= 0 then MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt) else 0; runner.state.armOpen = if strideRow.armOpen ~= 0 or (runner.prevArmOpen or runner.state.armOpen) ~= 0 then MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) else 0; local moving01 = math.clamp((runner.state.speed or 0) / MovePose.WALK_SPEED, 0, 1); runner.state.outBank = if moving then runner.state.bank * moving01 else 0; runner.state.outWaist = if moving then runner.state.waist * moving01 else 0; runner.state.outArmOpen = if moving then runner.state.armOpen * moving01 else 0 end
 	-- PASS 334: publish the eased heading so a sharp reversal cannot snap; keep baseline line count.
 	--
 	return angle
@@ -432,7 +432,7 @@ function MovePoseRunner.detach(character)
 	if align then align:Destroy(); runner["turn" .. "Align"] = nil end
 	local attach = runner["turn" .. "Attach"]
 	if attach then attach:Destroy(); runner["turn" .. "Attach"] = nil end
-	MovePoseRunner.clearTracks(character); return true
+	if MovePoseRunner.fovCharacter == character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; MovePoseRunner.fovCharacter = nil; local camera = workspace.CurrentCamera; if camera and math.abs(camera.FieldOfView - MovePose.FOV.base) > 0.05 then camera.FieldOfView = MovePose.FOV.base end end; MovePoseRunner.clearTracks(character); return true
 end
 
 -- One frame for one character: read the move, step the pose, and write it only while the character moves.
@@ -497,11 +497,11 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- practice: the walk played at 20, 22 and 24 studs and the run at 11. The raw velocity does not stumble, so
 	-- the run is picked from it at 19 and above, and the walk below. The two values are published on the
 	-- character so a read can say which side of the decision was wrong.
-	runner.stateSpeed = MovePose.ease(runner.stateSpeed or bodySpeed, bodySpeed, dt, 0.15)
+	-- PASS 14: removed dead runner.stateSpeed ease; bodySpeed feeds the clip and HG_ClipSpeed.
 	-- PASS 315: THE LEAN IS TRAVEL PITCH ONLY. 3 degrees at a walk and 8 at a sprint, eased in over 0.30 s
 	-- and out over 0.35 s. No sideways bank and no 26 degree fold.
-	local leanTarget = if speed > MovePoseRunner.QUIET_SPEED then MovePose.leanFor(speed) else 0
-	runner.leanDeg = MovePose.easePose(runner.leanDeg or 0, leanTarget, dt)
+	-- PASS 14: removed dead runner leanTarget/leanDeg ease; MovePose.step computes state.leanSpeed and outLean.
+	-- PASS 14: runner.leanDeg is no longer eased or published; the pinned teleport reset line stays.
 	-- PASS 301: JUMP AND FALL COME FROM THE HUMANOID, the way `Locomotion.pick` reads them: Jumping is "jump",
 	-- Freefall is "fall", and the speed decides the rest. Before this a jump and a fall both read as a walk.
 	local humanoidState = runner.humanoid and runner.humanoid:GetState()

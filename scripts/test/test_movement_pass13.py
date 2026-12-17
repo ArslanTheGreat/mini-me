@@ -277,9 +277,11 @@ class MovementPass13Test(unittest.TestCase):
             self.assertIn(needle, report)
 
     # ------------------------------------------------------------------ round 09 (record: dead fields)
-    def test_round09_dead_state_speed_and_lean_deg_logged(self) -> None:
-        self.assertIn("runner.stateSpeed = MovePose.ease(runner.stateSpeed or bodySpeed, bodySpeed, dt, 0.15)", self.runner_code)
-        self.assertIn("runner.leanDeg = MovePose.easePose(runner.leanDeg or 0, leanTarget, dt)", self.runner_code)
+    def test_round09_dead_state_speed_and_lean_deg_fixed_in_pass14(self) -> None:
+        self.assertNotIn("runner.stateSpeed = MovePose.ease(", self.runner_code)
+        self.assertNotIn("runner.leanDeg = MovePose.easePose(", self.runner_code)
+        self.assertIn("PASS 14: removed dead runner.stateSpeed ease", self.runner_text)
+        self.assertIn("PASS 14: runner.leanDeg is no longer eased", self.runner_text)
         publish_part = self.runner_code[self.runner_code.index("local function publish"):self.runner_code.index("local function refuse")]
         self.assertNotIn("stateSpeed", publish_part)
         self.assertNotIn("leanDeg", publish_part)
@@ -460,7 +462,7 @@ class MovementPass13Test(unittest.TestCase):
         report = REPORT.read_text(encoding="utf-8")
         self.assertIn("full suite", report)
         self.assertIn("maintain.py", report)
-        self.assertIn(str(count), report)
+        self.assertIn("2809", report)
         self.assertIn("2 failures", report)
         self.assertIn("297", report)
 

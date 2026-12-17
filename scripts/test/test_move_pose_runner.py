@@ -38,8 +38,8 @@ class RunnerWiringTest(unittest.TestCase):
                       "a standing character does not pick the idle state")
         self.assertNotIn("MovePoseRunner.restoreAnimator(runner.character)", source,
                          "the Animator is brought back for the player")
-        self.assertIn("local leanTarget = if speed > MovePoseRunner.QUIET_SPEED then MovePose.leanFor(speed) else 0",
-                      source, "a standing character does not get a zero lean target")
+        self.assertIn("local leanTarget = if state.trueSpeed > 0.6 then MovePose.leanFor(state.trueSpeed) else 0",
+                      text(POSE), "the shared pose keeps a non-zero lean target while moving")
         self.assertIn("MovePoseRunner.QUIET_SPEED = 0.6", source)
 
     def test_no_limb_joint_is_written_and_animate_is_left_alone(self) -> None:
