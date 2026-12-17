@@ -192,6 +192,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 9 round 07** - fireImpact reports contact time instead of a late lag frame. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round07.py`. Proof: `captures/pickaxe-audit-pass9/round-07/`.
+
 - **Pass 9 round 06** - The contact callback rejects NaN health before sending the blow. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round06.py`. Proof: `captures/pickaxe-audit-pass9/round-06/`.
 
 - **Pass 9 round 05** - PickaxeSwing PreSimulation releases a NaN health body mid-swing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass9_round05.py`. Proof: `captures/pickaxe-audit-pass9/round-05/`.

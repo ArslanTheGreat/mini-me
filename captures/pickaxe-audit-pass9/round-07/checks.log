@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 9 ROUND 07
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round07.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round07  # before fix
+F
+======================================================================
+FAIL: test_impact_time_clamped_under_lag (scripts.test.test_pickaxe_pass9_round07.PickaxePass9Round07Test.test_impact_time_clamped_under_lag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round07.py", line 18, in test_impact_time_clamped_under_lag
+    self.assertIn("local contactAt = state.contactTime or PickaxeClip.CONTACT_TIME", fn)
+AssertionError: 'local contactAt = state.contactTime or PickaxeClip.CONTACT_TIME' not found in 'local function fireImpact(character, state)\n\tif state.fired then\n\t\treturn\n\tend\n\tstate.fired = true\n\tstate.firedAt = state.elapsed\n\tlocal contactFrame = state.contactFrame or PickaxeClip.CONTACT_FRAME\n\tlocal stage = state.swingStage or 1\n\tlocal swingName = state.swingName or state.kind or "swing"\n\tlocal contactWall = workspace:GetServerTimeNow()\n\tcharacter:SetAttribute("HG_ImpactFrame", contactFrame)\n\tcharacter:SetAttribute("HG_ImpactStage", stage)\n\tcharacter:SetAttribute("HG_ImpactName", swingName)\n\tcharacter:SetAttribute("HG_ImpactAt", state.elapsed)\n\tcharacter:SetAttribute("HG_ImpactSource", state.source)\n\tcharacter:SetAttribute("HG_MarkerWall", contactWall)\n\tcharacter:SetAttribute("HG_ContactFrame", contactFrame)\n\tcharacter:SetAttribute("HG_ContactWall", contactWall)\n\tcharacter:SetAttribute("HG_ContactDelay", if state.startedWall then contactWall - state.startedWall else state.elapsed)\n\tcharacter:SetAttribute("HG_ContactFrames", PickaxeClip.contactFramesText())\n\tprint(string.format("[Swing] contact: stage %d %s frame %d at %.4f s (%s)",\n\t\tstage, swingName, contactFrame, state.elapsed, state.source))\n\tif state.onImpact then\n\t\tlocal ok, err = pcall(state.onImpact)\n\t\tif not ok then\n\t\t\tprint("[Swing] impact callback failed: " .. tostring(err))\n\t\tend\n\tend\n\tif shakeOn(character) then\n\t\tcamShake(character)\n\tend\nend\n\n\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round07 scripts.test.test_pickaxe_pass8_round05  # after fix
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+EXIT=0

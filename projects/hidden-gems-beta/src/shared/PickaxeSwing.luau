@@ -114,7 +114,10 @@ local function fireImpact(character, state)
 		return
 	end
 	state.fired = true
-	state.firedAt = state.elapsed
+	-- Pass 9 round 7: under lag the elapsed clock can jump past contact; report contact time, not the late frame.
+	local contactAt = state.contactTime or PickaxeClip.CONTACT_TIME
+	local impactAt = math.min(state.elapsed, contactAt)
+	state.firedAt = impactAt
 	local contactFrame = state.contactFrame or PickaxeClip.CONTACT_FRAME
 	local stage = state.swingStage or 1
 	local swingName = state.swingName or state.kind or "swing"
@@ -122,15 +125,15 @@ local function fireImpact(character, state)
 	character:SetAttribute("HG_ImpactFrame", contactFrame)
 	character:SetAttribute("HG_ImpactStage", stage)
 	character:SetAttribute("HG_ImpactName", swingName)
-	character:SetAttribute("HG_ImpactAt", state.elapsed)
+	character:SetAttribute("HG_ImpactAt", impactAt)
 	character:SetAttribute("HG_ImpactSource", state.source)
 	character:SetAttribute("HG_MarkerWall", contactWall)
 	character:SetAttribute("HG_ContactFrame", contactFrame)
 	character:SetAttribute("HG_ContactWall", contactWall)
-	character:SetAttribute("HG_ContactDelay", if state.startedWall then contactWall - state.startedWall else state.elapsed)
+	character:SetAttribute("HG_ContactDelay", if state.startedWall then contactWall - state.startedWall else impactAt)
 	character:SetAttribute("HG_ContactFrames", PickaxeClip.contactFramesText())
 	print(string.format("[Swing] contact: stage %d %s frame %d at %.4f s (%s)",
-		stage, swingName, contactFrame, state.elapsed, state.source))
+		stage, swingName, contactFrame, impactAt, state.source))
 	if state.onImpact then
 		local ok, err = pcall(state.onImpact)
 		if not ok then

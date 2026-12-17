@@ -1287,6 +1287,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 9 round 7: fireImpact reports contact time instead of a late lag frame — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-07/`; test `scripts/test/test_pickaxe_pass9_round07.py`.
 - Pass 9 round 6: The contact callback rejects NaN health before sending the blow — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-06/`; test `scripts/test/test_pickaxe_pass9_round06.py`.
 - Pass 9 round 5: PickaxeSwing PreSimulation releases a NaN health body mid-swing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-05/`; test `scripts/test/test_pickaxe_pass9_round05.py`.
 - Pass 9 round 4: The no-pick notice stays hidden behind an open HUD panel — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass9/round-04/`; test `scripts/test/test_pickaxe_pass9_round04.py`.
