@@ -956,12 +956,20 @@ local function attach(inst: Instance?, label: string)
 	if not inst then
 		return nil
 	end
-	local existing = inst:FindFirstChild("QuestPrompt")
-	if existing and not existing:IsA("ProximityPrompt") then
-		existing:Destroy()
-		existing = nil
+	local prompt = nil
+	local children = {}
+	for _, child in ipairs(inst:GetChildren()) do
+		table.insert(children, child)
 	end
-	local prompt = existing
+	for _, child in ipairs(children) do
+		if child.Name == "QuestPrompt" then
+			if child:IsA("ProximityPrompt") and prompt == nil then
+				prompt = child
+			else
+				child:Destroy()
+			end
+		end
+	end
 	if prompt then
 		prompt.ActionText = "Accept quest"
 		prompt.ObjectText = label
