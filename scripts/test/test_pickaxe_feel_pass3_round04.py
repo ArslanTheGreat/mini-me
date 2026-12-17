@@ -12,7 +12,7 @@ class Round04Pivot(unittest.TestCase):
             self.assertIn(s, c)
         motion = c[c.index("local function motionNow"):c.index("local function feelPose")]
         self.assertIn("local pivotTarget = math.clamp((math.abs(yawRate) - pivotAt) / 120, 0, 1) * (1 - math.min(1, speed / 4))", motion)
-        self.assertIn("st.pivot = smoothValue(st.pivot, pivotTarget, stepClamped, pivotBlend)", motion)
+        self.assertIn("st.pivot = smoothValue(st.pivot, pivotTarget, stepClamped, pivotSeconds)", motion)
         feel = c[c.index("local function feelPose"):c.index("local function carryBasis")]
         self.assertIn("local pivot = if isFiniteNumber(st.pivot) then math.clamp(st.pivot, 0, 1) else 0", feel)
         self.assertIn("local dip = pivot * pivotDip * carryWeight", feel)

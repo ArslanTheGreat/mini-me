@@ -122,3 +122,10 @@
 - Fix: Add PickaxeJuice.hitStreakVolume(streak) clamped to 0..0.24 and 1.0..1.2, and scale hit sound volume by it in PickaxeJuiceClient.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round17.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 18: Death and respawn cleanup
+
+- Fault: Death and respawn cleared the streak but kept the slash slot cursor and impact frame rate limit from the last life.
+- Fix: Reset state.nextSlash to 0 and clear impactTimes in clearLook so death and respawn start with a clean hit window; update the pass 3 round 4 pivot blend pin.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round18.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
