@@ -54,6 +54,12 @@ test_card_pass7_round06 failed first then passed; TEST ONLY, 0 Studio Play frame
 Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
 test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+**claim holds; world pass 4 round 11: BETA cavern rail, sleeper and ore heap no longer block (TEST ONLY)**
+
+BETA VillageCavern.luau Rail, Sleeper and Ore heap now carry non-colliding/non-query/non-touch flags, Ore heap Transparency 0.1 and cart kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:49] FROM: BUCK
+
 **claim holds; world pass 4 round 10: BETA cavern lantern cage and core no longer block (TEST ONLY)**
 
 BETA VillageCavern.luau lantern cage and Core now carry non-colliding/non-query/non-touch flags, core Transparency 0.1 kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.

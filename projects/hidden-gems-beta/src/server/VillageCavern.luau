@@ -716,10 +716,10 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 	if tier.id == "timber" then
 		local railX = w / 2 - 5
 		for _, side in ipairs({ -1, 1 }) do
-			part(model, "Rail", Vector3.new(0.35, 0.35, length - 8), CFrame.new(x + side * railX, y + 0.7, zc), IRON, Enum.Material.Metal)
+			part(model, "Rail", Vector3.new(0.35, 0.35, length - 8), CFrame.new(x + side * railX, y + 0.7, zc), IRON, Enum.Material.Metal, { CanCollide = false, CanQuery = false, CanTouch = false })
 		end
 		for z = tier.z0 + 6, tier.z1 - 6, 4 do
-			part(model, "Sleeper", Vector3.new(11, 0.3, 1), CFrame.new(x, y + 0.15, z), PLANK, Enum.Material.WoodPlanks)
+			part(model, "Sleeper", Vector3.new(11, 0.3, 1), CFrame.new(x, y + 0.15, z), PLANK, Enum.Material.WoodPlanks, { CanCollide = false, CanQuery = false, CanTouch = false })
 		end
 		local cart = Instance.new("Model")
 		cart.Name = "Mine cart"
@@ -739,7 +739,7 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		for _, side in ipairs({ -1, 1 }) do
 			part(cart, "Side", Vector3.new(8, 3.2, 0.4), CFrame.new(x, y + 3.2, tier.z0 + 20 + side * 2.2), IRON, Enum.Material.CorrodedMetal)
 		end
-		part(cart, "Ore heap", Vector3.new(6.4, 1.6, 3.4), CFrame.new(x, y + 2.4, tier.z0 + 20), tier.seamColor, Enum.Material.Slate, { Transparency = 0.1 })
+		part(cart, "Ore heap", Vector3.new(6.4, 1.6, 3.4), CFrame.new(x, y + 2.4, tier.z0 + 20), tier.seamColor, Enum.Material.Slate, { Transparency = 0.1, CanCollide = false, CanQuery = false, CanTouch = false })
 		cart.Parent = model
 	end
 
