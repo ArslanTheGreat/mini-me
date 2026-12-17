@@ -1,5 +1,12 @@
 ### [2026-12-17 17:31] FROM: BUCK
 
+**claim holds; card look pass 12 round 13: filter button top highlight (TEST ONLY)**
+
+GirlCardsClient adds a static Filter top highlight inside each family filter button.
+test_card_pass12_round13 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:31] FROM: BUCK
+
 **claim holds; card look pass 12 round 12: reveal chip top highlight (TEST ONLY)**
 
 GirlCardsClient adds a static Chip top highlight inside the reveal chip.

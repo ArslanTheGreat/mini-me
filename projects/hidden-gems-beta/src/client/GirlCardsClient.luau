@@ -339,6 +339,15 @@ local function makeFilter(name, label)
 	st.Color = (name == "ALL") and Color3.fromRGB(186, 146, 84) or Color3.fromRGB(70, 62, 58)
 	st.Thickness = 1.2
 	st.Parent = b
+	local filterTop = Instance.new("Frame")
+	filterTop.Name = "Filter top"
+	filterTop.Position = UDim2.fromScale(0.06, 0.06)
+	filterTop.Size = UDim2.fromScale(0.88, 0.04)
+	filterTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	filterTop.BackgroundTransparency = 0.72
+	filterTop.BorderSizePixel = 0
+	filterTop.ZIndex = 33
+	filterTop.Parent = b
 	b.Activated:Connect(function()
 		familyFilter = name
 		for fname, fb in pairs(filterButtons) do
