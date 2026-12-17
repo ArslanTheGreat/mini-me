@@ -356,7 +356,12 @@ function PickaxeClip.patternTap(state)
 		state.lastAction = "busy"
 		return "ignore", state.activeStage
 	end
-	local stage = state.nextStage
+	-- Pass 8 round 4: a corrupted nextStage must not start an invalid stage and crash patternStep.
+	local raw = tonumber(state.nextStage)
+	if not raw or not (raw >= 1) then
+		raw = 1
+	end
+	local stage = math.clamp(math.floor(raw), 1, #PickaxeClip.STRIKES)
 	state.activeStage = stage
 	state.elapsed = 0
 	state.idle = 0

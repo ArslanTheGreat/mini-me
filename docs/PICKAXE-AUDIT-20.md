@@ -192,6 +192,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 8 round 04** - PickaxeClip.patternTap sanitizes a corrupted nextStage. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round04.py`. Proof: `captures/pickaxe-audit-pass8/round-04/`.
+
 - **Pass 8 round 03** - PickaxeClip.strike and nextStage reject a NaN stage. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round03.py`. Proof: `captures/pickaxe-audit-pass8/round-03/`.
 
 - **Pass 8 round 02** - PickaxeClip.patternStep sanitizes a NaN dt. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round02.py`. Proof: `captures/pickaxe-audit-pass8/round-02/`.
