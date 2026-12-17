@@ -34,3 +34,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round05.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 06 — air cuts strafe lean and step sway
+- Fault: jumping kept the full strafe lean and lateral step sway, so the carry stayed tilted in the air instead of easing back.
+- Fix: adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - air * cut and removes the same fraction of strafe step bob while airborne.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round06.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
