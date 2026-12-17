@@ -3,10 +3,13 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 17:37 UTC
-RELEASED BY: PARTNER (Buffy) 2026-12-17 20:51 UTC
+SINCE: 2026-12-17 20:57 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Lock from PARTNER (Buffy), 2026-12-17 20:57 UTC
+Round 12 of 20 on Lost Meridian (place 86033568702773): moving the 5 floating deck-height lanterns, Dais 3/4 view fix, FPS measure, Play route and prompts, core loop check. Not published.
 
 ## Release from PARTNER (Buffy), 2026-12-17 20:51 UTC
 Round 11 done on Lost Meridian (86033568702773). Saved to Roblox: v121. Play is stopped and the lock is free.
