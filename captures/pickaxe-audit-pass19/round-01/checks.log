@@ -31,4 +31,4 @@ Ran 724 tests in 0.338s
 
 OK (skipped=223)
 
-COMMIT: 805b065f (round 1 full commit on main: fix, test, ledger, heading and proof)
+COMMIT: 7cebb9f4 (round 1 fix, test, ledger and heading commit; proof follows in 20a100b4 and this note)
