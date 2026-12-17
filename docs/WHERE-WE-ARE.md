@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:39 Central - world audit pass 6 round 1 (TEST ONLY)
+
+- Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:33 Central - world audit pass 5 close-out (TEST ONLY)
 
 - World pass 5 close-out: 20 of 20 rounds fixed and pushed; full suite 4403 tests, failures=8, errors=4, skipped=1845; Studio Play checklist owed on TahaLaptop; 0 Play frames; TEST ONLY.

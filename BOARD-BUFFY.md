@@ -1,3 +1,9 @@
+### [2026-12-17 15:39] FROM: BUCK
+
+**claim holds; world pass 6 round 1: VillageReveal copies realigned (TEST ONLY)**
+
+Changed BETA show to local function show keeping the type guard and card-open pending logic, then synced the map copy.
+
 ### [2026-12-17 15:34] FROM: BUCK
 
 **claim holds; card pass 9 round 09: reveal cinema name safe id fallback (TEST ONLY)**

@@ -1,0 +1,19 @@
+# WORLD-AUDIT-PASS6 - world / walk-around lane, Pass 5
+
+Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, after pass 5 close-out `493cc016`). All passes stay TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Baseline:** v794 (`99b0e966`), R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15.
+- **Method:** 20 fresh rounds. Each round writes a failing test first, makes a real fix, runs the
+  focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a
+  `FROM: BUCK` `claim holds;` heading in Central time, and pushes to `main`.
+
+## Round 1 - VillageReveal copy realign
+
+- **Fault / gap:** BETA VillageReveal used an anonymous show assignment and the map copy lacked the card-open pending guard and show form; old copy tests failed.
+- **Fix:** Changed BETA show to local function show keeping the type guard and card-open pending logic, then synced the map copy.
+- **Test:** `scripts/test/test_world_pass6_round1.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->
