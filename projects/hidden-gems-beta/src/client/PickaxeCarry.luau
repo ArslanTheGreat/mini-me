@@ -440,6 +440,11 @@ local function motionNow(st, step)
 			teleportDist = 60
 		end
 		local jumpDist = math.sqrt(dx * dx + dy * dy + dz * dz)
+		if isFiniteNumber(jumpDist) and jumpDist > teleportDist then
+			st.lastTorsoLook = nil
+			st.turnLead = 0
+			st.runSettle = 0
+		end
 		if isFiniteNumber(jumpDist) and jumpDist <= teleportDist then
 		local planar = math.sqrt(dx * dx + dz * dz) / stepClamped
 		if isFiniteNumber(planar) then
