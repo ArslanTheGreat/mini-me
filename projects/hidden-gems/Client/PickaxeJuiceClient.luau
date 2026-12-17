@@ -1205,5 +1205,6 @@ end)
 
 print(string.format("[Juice] ready: %s, hit juice only, %d tier profiles",
 	if CONFIG.enabled then "on" else "off", #Juice.ORDER))
+print("[Juice] feel ready: " .. Juice.fxSummary())
 
 return "PickaxeJuiceClient ready"

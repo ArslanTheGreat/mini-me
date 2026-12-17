@@ -118,3 +118,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round19.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 20 — summary print proof ledger parity and scope
+- Fault: the pass had no single ready summary, no closed proof document or ledger rows, and no final parity and scope guard.
+- Fix: adds PickaxeJuice.fxSummary and the client feel-ready print; closes docs/PICKAXE-AUDIT-PASS1.md with 20 round entries and the Studio Play checklist, records 20 proof-ledger rows, verifies all four map copies byte-identical and R6 C0-only scope with no Transform or R15.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round20.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

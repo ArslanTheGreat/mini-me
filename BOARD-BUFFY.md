@@ -1,5 +1,12 @@
 ### [2026-12-17 12:38] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 20: summary proof ledger parity (TEST ONLY)**
+
+Fault: the pass had no single ready summary, no closed proof document or ledger rows, and no final parity and scope guard. Fix: adds PickaxeJuice.fxSummary and the client feel-ready print; closes docs/PICKAXE-AUDIT-PASS1.md with 20 round entries and the Studio Play checklist, records 20 proof-ledger rows, verifies all four map copies byte-identical and R6 C0-only scope with no Transform or R15.
+Focus test test_pickaxe_anim_pass1_round20 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:38] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 19: shared linger timer helper (TEST ONLY)**
 
 Fault: effect timers parsed raw CONFIG values without one shared finite fallback. Fix: PickaxeJuice.linger(name, fallback) accepts only a finite positive number from CONFIG and returns the fallback otherwise; impactFrameFlash reads impactFrameSeconds through Juice.linger with a 0.06 fallback and uses that value for the tween and the hide timer.

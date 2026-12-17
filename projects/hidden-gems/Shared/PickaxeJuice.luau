@@ -129,6 +129,15 @@ function PickaxeJuice.linger(name: string, fallback: number): number
 	return value
 end
 
+function PickaxeJuice.fxSummary(): string
+	return string.format("sparks %s (%d), impact frame %s (%.3f s), slash %.2f s",
+		if PickaxeJuice.on("sparks") then "on" else "off",
+		math.floor(tonumber(PickaxeJuice.CONFIG.sparkCount) or 0),
+		if PickaxeJuice.on("impactFrames") then "on" else "off",
+		PickaxeJuice.linger("impactFrameSeconds", 0.06),
+		PickaxeJuice.linger("slashSeconds", 1.0))
+end
+
 function PickaxeJuice.profile(pick): any
 	local n = tonumber(pick)
 	-- Pass 10 round 3: NaN or infinite pick ids fall back to the first profile.
