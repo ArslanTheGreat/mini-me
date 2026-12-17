@@ -208,6 +208,19 @@ function PickaxeJuice.hitHot(stage): Color3
 	return Color3.fromRGB(channel(c[1], 255), channel(c[2], 246), channel(c[3], 228))
 end
 
+function PickaxeJuice.hitStreakReach(streak, base): number
+	local s = tonumber(streak)
+	if not s or s ~= s or math.abs(s) == math.huge then
+		s = 0
+	end
+	s = math.clamp(s, 0, 0.24)
+	local b = tonumber(base)
+	if not b or b ~= b or math.abs(b) == math.huge then
+		b = 2.4
+	end
+	return math.clamp(b * (1 + s * 0.8), 1.2, 3.4)
+end
+
 function PickaxeJuice.feelSummary(): string
 	return string.format("pass %d: carry turn/strafe/backpedal, stage swing rows 1-3, sparks %d, slash %.2f s, impact joined on hit",
 		PickaxeJuice.FEEL_PASS,
