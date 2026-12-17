@@ -110,3 +110,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 15 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** heavy fall with corrupt Health; no NaN/infinite health write and no false death.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 16 - Landing countDeath sanitizes a corrupt saved death count (fix)
+**Roasted:** Landing.countDeath added 1 to p[key] raw. A string, NaN or infinite saved death count raised or stayed non-finite, so the deaths counter and HG_Deaths attribute broke permanently.
+**Fixed:** countDeath now converts the saved count with tonumber, resets nil, NaN, infinite or negative values to 0, and stores floor(prev)+1; map copy synced.
+**Verified:** TEST ONLY. Round 16 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** death with corrupt saved deaths value; HG_Deaths increments from a finite base.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

@@ -141,7 +141,9 @@ function Landing.countDeath(player): number
 		return 0
 	end
 	local key = Landing.CFG.death.key
-	p[key] = (p[key] or 0) + 1
+	local prev = tonumber(p[key]) or 0
+	if prev ~= prev or math.abs(prev) == math.huge or prev < 0 then prev = 0 end
+	p[key] = math.floor(prev) + 1
 	player:SetAttribute("HG_Deaths", p[key])
 	if Save then
 		Save.save(player) -- the same store, the same key: profile.deaths rides with cores and wallet

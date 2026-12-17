@@ -1,5 +1,12 @@
 ### [2026-12-17 02:45] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 16: Landing sanitizes corrupted death counter (TEST ONLY)**
+
+Fault: Landing.countDeath added 1 to p[key] raw. A string, NaN or infinite saved death count raised or stayed non-finite, so the deaths counter and HG_Deaths attribute broke permanently. Fix: countDeath now converts the saved count with tonumber, resets nil, NaN, infinite or negative values to 0, and stores floor(prev)+1; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:45] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 15: Landing refuses non-finite Health before damage (TEST ONLY)**
 
 Fault: Landing.landed read humanoid.Health raw and wrote math.max(0, before - damage). A NaN or infinite Health made the write NaN or infinite, or compared wrongly for the death call. Fix: Landed now converts Health with tonumber, skips the damage block when the value is nil, NaN or infinite, and applies the same clamped health write and death check only for finite positive health; map copy synced.

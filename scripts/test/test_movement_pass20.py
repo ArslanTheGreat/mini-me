@@ -362,6 +362,29 @@ class MovementPass20Test(unittest.TestCase):
         self.assertTrue(applies(100))
         self.same_map_copy(LANDING, MAP_LANDING)
 
+    def test_round16_landing_death_count_sanitize(self) -> None:
+        l = self.landing
+        block = l[l.index("function Landing.countDeath"):l.index("-- On the server: health at zero")]
+        for needle in (
+            "local key = Landing.CFG.death.key",
+            "local prev = tonumber(p[key]) or 0",
+            "if prev ~= prev or math.abs(prev) == math.huge or prev < 0 then prev = 0 end",
+            "p[key] = math.floor(prev) + 1",
+            'player:SetAttribute("HG_Deaths", p[key])',
+        ):
+            self.assertIn(needle, block)
+        self.assertNotIn("p[key] = (p[key] or 0) + 1", block)
+        def count(prev):
+            n = prev if isinstance(prev, (int, float)) else 0
+            if n != n or abs(n) == math.inf or n < 0:
+                n = 0
+            return int(n) + 1
+        self.assertEqual(1, count(float("nan")))
+        self.assertEqual(1, count(math.inf))
+        self.assertEqual(1, count("bad"))
+        self.assertEqual(5, count(4))
+        self.same_map_copy(LANDING, MAP_LANDING)
+
 
 if __name__ == "__main__":
     unittest.main()
