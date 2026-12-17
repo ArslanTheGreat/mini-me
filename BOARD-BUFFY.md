@@ -1,3 +1,10 @@
+### [2026-12-17 02:01] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 13: PickaxeClient.bindTool tears down a reused Tool whose ToolId changes away (TEST ONLY)**
+
+bindTool stayed bound by tool instance forever, so a Tool whose ToolId changed away from pickaxe kept stale swing and carry state and never rebound if it became a pickaxe again.
+bindTool now listens for ToolId changes and, when the ToolId is no longer pickaxe, detaches swing and carry, clears equippedChar and clears bound so a later pickaxe identity can bind again. Focused pass 13 round 13 test passes; all 456 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 02:00] FROM: BUCK
 
 **claim holds; pickaxe audit pass 13 round 12: MineLifeClient refuses to swing a disabled pickaxe (TEST ONLY)**

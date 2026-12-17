@@ -141,6 +141,16 @@ local function bindTool(tool)
 		return
 	end
 	bound[tool] = true
+	-- Pass 13 round 13: if this Tool is reused with another ToolId, release swing and carry and allow a later bind.
+	tool:GetAttributeChangedSignal("ToolId"):Connect(function()
+		if tool:GetAttribute("ToolId") ~= "pickaxe" then
+			local char = equippedChar[tool] or player.Character
+			equippedChar[tool] = nil
+			PickaxeSwing.detach(tool, char)
+			PickaxeCarry.detach(tool, char)
+			bound[tool] = nil
+		end
+	end)
 
 	-- Pass 136: the swing is played in one place, MineLifeClient's HG_Swing, which starts the arm on the click
 	-- and lands the blow on the impact marker. A second play here restarted the pose in the middle of a swing.
