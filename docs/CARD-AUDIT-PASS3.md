@@ -83,4 +83,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round10.py` failed first, then passed; pass 1 round 16 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - tap page rounded bond bar caps
+
+- **Fault / gap:** the bonded bar on the tap page had square ends, so a partly filled bar looked like a cut-off block inside its track.
+- **Fix:** added full `UICorner` radius `UDim.new(1, 0)` to `Bond track` and `Bond fill`. Track/fill positions at 0.86, rank colour, 0.82 width, `Bond line` and the 0.94 heritage position stay.
+- **Test:** `scripts/test/test_card_pass3_round11.py` failed first, then passed; pass 2 rounds 8 and 9 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

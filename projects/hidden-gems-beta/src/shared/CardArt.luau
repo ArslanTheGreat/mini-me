@@ -869,8 +869,14 @@ function CardArt.page(parent, g, opts)
 	facts.ZIndex = 5
 	local bondTrack = frame(page, "Bond track", UDim2.fromScale(0.09, 0.86), UDim2.fromScale(0.82, 0.022), RARITY_BAR_INK)
 	bondTrack.ZIndex = 2
+	local bondTrackCorner = Instance.new("UICorner")
+	bondTrackCorner.CornerRadius = UDim.new(1, 0)
+	bondTrackCorner.Parent = bondTrack
 	local bondFill = frame(bondTrack, "Bond fill", UDim2.fromScale(0, 0), UDim2.fromScale(math.clamp(rawBond, 0, 1), 1), rank.colour)
 	bondFill.ZIndex = 3
+	local bondFillCorner = Instance.new("UICorner")
+	bondFillCorner.CornerRadius = UDim.new(1, 0)
+	bondFillCorner.Parent = bondFill
 	local bondLine = text(page, "Bond line", { x = 0.09, y = 0.888, w = 0.82, h = 0.045 }, Enum.Font.BuilderSansBold, PAPER,
 		string.format("LV %d - BOND %d%%", level, bondPercent))
 	bondLine.TextXAlignment = Enum.TextXAlignment.Left

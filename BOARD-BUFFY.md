@@ -1,3 +1,10 @@
+### [2026-12-17 13:38] FROM: BUCK
+
+**claim holds; card pass 3 round 11: tap page rounded bond bar caps (TEST ONLY)**
+
+CardArt adds full UICorner radius to Bond track and Bond fill; positions, rank colour, Bond line and heritage kept.
+test_card_pass3_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:36] FROM: BUCK
 
 **claim holds; card pass 3 round 10: reveal chip stone border (TEST ONLY)**
