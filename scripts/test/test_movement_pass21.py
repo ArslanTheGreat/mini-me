@@ -316,3 +316,26 @@ class MovementPass21Test(unittest.TestCase):
         self.assertTrue(step_allowed(50))
         self.same_map_copy("client/PlayerMoves.luau")
         self.baseline_ok()
+
+    def test_round13_movefeel_left_arm_sprint_with_tool(self) -> None:
+        f = code(SRC / "client" / "MoveFeel.luau")
+        arm = self.section(f, "local function armFrame(dt)", "RunService:BindToRenderStep")
+        self.assertIn("local rightAllowed = not carriesTool and not ikActive", arm)
+        self.assertIn('if player:GetAttribute("HG_Sprint") == true then', arm)
+        self.assertNotIn('if rightAllowed and player:GetAttribute("HG_Sprint") == true then', arm)
+        self.assertLess(arm.index("local rightAllowed = not carriesTool and not ikActive"), arm.index('if player:GetAttribute("HG_Sprint") == true then'))
+        def arm_state(carries_tool, ik_active, sprint, speed, state):
+            right_allowed = not carries_tool and not ik_active
+            target = 1 if (sprint and speed >= 6 and state in ("Running", "Landed")) else 0
+            return {"target": target, "left_write": target == 1, "right_write": right_allowed and target == 1}
+        with_tool = arm_state(True, False, True, 26, "Running")
+        self.assertEqual(1, with_tool["target"])
+        self.assertTrue(with_tool["left_write"])
+        self.assertFalse(with_tool["right_write"])
+        with_ik = arm_state(False, True, True, 26, "Running")
+        self.assertTrue(with_ik["left_write"])
+        self.assertFalse(with_ik["right_write"])
+        no_sprint = arm_state(True, False, False, 26, "Running")
+        self.assertEqual(0, no_sprint["target"])
+        self.same_map_copy("client/MoveFeel.luau")
+        self.baseline_ok()

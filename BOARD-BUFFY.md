@@ -1,5 +1,13 @@
 ### [2026-12-17 03:22] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 13: MoveFeel sprint arms keep the left arm swing when a tool or IK occupies the right arm (TEST ONLY)**
+
+Fault: MoveFeel gated the whole sprint arm target on rightAllowed, so carrying a tool or IK active dropped the left arm extra swing.
+Fix: armFrame now computes the sprint target on HG_Sprint alone; rightAllowed still gates only the right shoulder write.
+Focused pass 21 round 13 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 12: PlayerMoves stepSprint rejects infinite Health (TEST ONLY)**
 
 Fault: PlayerMoves stepSprint accepted positive infinite Health because the dead check only tested Health > 0.

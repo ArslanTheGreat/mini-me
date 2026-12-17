@@ -89,3 +89,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 12 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** force Health to inf via probe while idle, sprinting or crouched; HG_Sprint and HG_SprintBurst clear, WalkSpeed is no longer driven and no NaN or infinite attribute appears.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 13 - MoveFeel left arm sprint with tool (fix)
+**Roasted:** The sprint arm gate used if rightAllowed and HG_Sprint == true, so carrying a tool or having HG_IKControl disabled the entire sprint target. The left shoulder lost its extra swing even though the comments and apply code only skip the right shoulder when rightAllowed is false.
+**Fixed:** The sprint target now checks only HG_Sprint; rightAllowed still gates only the right shoulder apply, so the left shoulder gets the extra swing while a tool or IK holds the right arm.
+**Verified:** TEST ONLY. Round 13 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** sprint with a tool equipped or HG_IKControl present; HG_RunArmsWeight rises, HG_RunArmsExtraLeft is non-zero and the left shoulder animates while Right Shoulder.Transform is never written and the right shoulder stays on its base C0.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
