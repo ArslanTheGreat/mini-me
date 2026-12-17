@@ -1,3 +1,10 @@
+### [2026-12-17 17:09] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 02: Deep Well area palette (TEST ONLY)**
+
+People.build had palettes for shop, plaza, well, forge and street but none for area deepwell, so a Deep Well person without explicit colours fell back to town tones. Fix: add deepwell entries to AREA_SKIN, AREA_ACCENT, AREA_SHIRT and AREA_TROUSERS while explicit colours still win.
+test_npc_pass7_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 22:50] FROM: BUCK
 
 **claim holds; pickaxe audit pass 19 round 20: MiningService.onPrompt sanitizes the Regrow attribute (TEST ONLY)**

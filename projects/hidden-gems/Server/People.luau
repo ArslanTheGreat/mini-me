@@ -71,6 +71,7 @@ local AREA_SKIN = {
 	well = Color3.fromRGB(200, 152, 116),
 	forge = Color3.fromRGB(214, 170, 134),
 	street = Color3.fromRGB(228, 188, 154),
+	deepwell = Color3.fromRGB(220, 174, 140),
 }
 
 local AREA_ACCENT = {
@@ -79,6 +80,7 @@ local AREA_ACCENT = {
 	well = Color3.fromRGB(126, 88, 74),
 	forge = Color3.fromRGB(140, 80, 66),
 	street = Color3.fromRGB(150, 100, 80),
+	deepwell = Color3.fromRGB(136, 92, 78),
 }
 
 local AREA_SHIRT = {
@@ -87,6 +89,7 @@ local AREA_SHIRT = {
 	well = Color3.fromRGB(64, 112, 128),
 	forge = Color3.fromRGB(104, 84, 78),
 	street = Color3.fromRGB(132, 104, 72),
+	deepwell = Color3.fromRGB(92, 100, 132),
 }
 
 local AREA_TROUSERS = {
@@ -95,6 +98,7 @@ local AREA_TROUSERS = {
 	well = Color3.fromRGB(48, 56, 70),
 	forge = Color3.fromRGB(54, 50, 48),
 	street = Color3.fromRGB(72, 64, 52),
+	deepwell = Color3.fromRGB(44, 48, 64),
 }
 
 local function validColour(value: any): boolean
