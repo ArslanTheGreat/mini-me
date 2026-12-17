@@ -790,6 +790,10 @@ end
 -- Pass 4 round 10: follow a rebuilt MineLifeRemotes folder and rebind Impact and CorePop once.
 local boundJuiceRemotes = remotes
 local function bindJuiceRemotes(folder)
+	-- Pass 6 round 9: a same-named child that is not a Folder must not be bound as the remotes folder.
+	if folder and not folder:IsA("Folder") then
+		return
+	end
 	if not folder or folder == boundJuiceRemotes then
 		return
 	end

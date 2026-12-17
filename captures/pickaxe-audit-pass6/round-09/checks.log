@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 09
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round09.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round09  # before fix
+F
+======================================================================
+FAIL: test_juice_remotes_require_folder (scripts.test.test_pickaxe_pass6_round09.PickaxePass6Round09Test.test_juice_remotes_require_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round09.py", line 18, in test_juice_remotes_require_folder
+    self.assertIn('if folder and not folder:IsA("Folder") then', fn)
+AssertionError: 'if folder and not folder:IsA("Folder") then' not found in 'local function bindJuiceRemotes(folder)\n\tif not folder or folder == boundJuiceRemotes then\n\t\treturn\n\tend\n\tclose(state.remoteConnections)\n\tboundJuiceRemotes = folder\n\tlocal impact = folder:WaitForChild("Impact", 20)\n\tif impact then\n\t\tkeepRemote(impact.OnClientEvent:Connect(onImpact))\n\tend\n\tlocal pop = folder:WaitForChild("CorePop", 20)\n\tif pop then\n\t\tkeepRemote(pop.OnClientEvent:Connect(onCorePop))\n\tend\nend\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round09  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
