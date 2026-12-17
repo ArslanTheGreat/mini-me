@@ -44,6 +44,15 @@ local function safeScale(value: any): number
 	return 1
 end
 
+local function trimmed(value: any): string?
+	if type(value) ~= "string" then
+		return nil
+	end
+	local one = string.gsub(value, "^%s+", "")
+	one = string.gsub(one, "%s+$", "")
+	return one
+end
+
 local MAX_CLOTHING_ID = 1e15
 
 local function clothingId(value: any): number?
@@ -142,6 +151,10 @@ function People.build(cfg): Model?
 	local skin = cfg.skin or Color3.fromRGB(232, 196, 168)
 	local shirt = cfg.shirt or Color3.fromRGB(72, 104, 148)
 	local trousers = cfg.trousers or Color3.fromRGB(58, 62, 74)
+	local areaName = if type(cfg.area) == "string" then trimmed(cfg.area) else nil
+	if not areaName or areaName == "" then
+		areaName = "town"
+	end
 
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = skin
@@ -241,7 +254,7 @@ function People.build(cfg): Model?
 	model:SetAttribute("PersonId", cfg.id)
 	model:SetAttribute("PersonName", if type(cfg.name) == "string" and cfg.name ~= "" then cfg.name else cfg.id)
 	model:SetAttribute("PersonRole", if type(cfg.role) == "string" then cfg.role else "idle")
-	model:SetAttribute("PersonArea", if type(cfg.area) == "string" and cfg.area ~= "" then cfg.area else "town")
+	model:SetAttribute("PersonArea", areaName)
 	local faceStyle = if type(cfg.face) == "string" and cfg.face ~= "" then cfg.face else "round"
 	model:SetAttribute("PersonFace", faceStyle)
 	model:SetAttribute("PersonOutfit", tostring(clothingId(cfg.shirtId) or 0) .. ":" .. tostring(clothingId(cfg.pantsId) or 0))

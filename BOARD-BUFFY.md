@@ -1,3 +1,10 @@
+### [2026-12-17 15:28] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 01: area tag whitespace trimmed (TEST ONLY)**
+
+People.build stored raw area whitespace, so "  forge  " became PersonArea "  forge  " and blank area stayed blank instead of town. Fix: trimmed helper and areaName fallback to town.
+test_npc_pass5_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:27] FROM: BUCK
 
 **claim holds; world pass 5 round 20: TravelDoors prompt cleanup (TEST ONLY)**
