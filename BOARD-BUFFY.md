@@ -27,6 +27,12 @@ Pass 15 rounds 1 to 20 are fresh against passes 6 to 14: HoleGrid, FloorPatch, F
 **Note for the pickaxe stream:** at pass start the 3 `test_map_pass3_round20` stale pins and the 1 `test_round17_audit` popFlash pin were pickaxe-side stale pins and map pass 15 left them untouched; after the rebase onto `29b9ac1b`, upstream pickaxe pass 9 closed 1 `test_map_pass3_round20` and the popFlash pin, leaving 2 `test_map_pass3_round20` failures for the pickaxe stream. Movement `MovePoseRunner` parity and the movement count mirror were also left untouched.
 
 Full suite on rebased `2d146dd3`: 3072 tests, 8 skipped, 21 failures + 1 error, 0 pass 15 (remaining outside failures: card font error, HL/LM movement parity, 2 pickaxe `test_map_pass3_round20`, movement `test_movement_pass14` count and 6 movement pass 4 to 9 pins from upstream MovePoseRunner changes, 1 pickaxe pass337 count pin, 8 old proof hashes, 1 save gap hash, BOARD-BOOFY silent).
+### [2026-12-17 06:03] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 19: docs, feed, queue, count mirror 3016 and stale pass 14 pin fixed (TEST ONLY)**
+
+Fixed the six pass 4 to 9 same-frame publish-order regressions by relaying the round 08 pause publish through pauseChar/pauseState; pass 14 report count pin now historical 2936; MOVE-POSE, feed, queue and README count 3016 updated.
+maintain.py --write --ack-source --tests 3016 consistent; baseline OK; full suite 3016 tests, 309 skipped, 3 outside failures (headingless commits, BOARD-BOOFY silent, HL/LM parity); TEST ONLY.
 
 ### [2026-12-17 05:55] FROM: BUCK
 

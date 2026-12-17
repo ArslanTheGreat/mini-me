@@ -9,6 +9,7 @@ stay untouched.
 
 from __future__ import annotations
 
+import json
 import math
 import re
 import sys
@@ -214,7 +215,7 @@ class MovementPass16Test(unittest.TestCase):
         self.assertIn("align.Enabled = false", tick)
         self.assertIn("align.Enabled = true", tick)
         self.assertIn("pauseCam.FieldOfView = MovePose.FOV.base", tick)
-        self.assertIn("publish(runner.character, runner.state); return 0 end", tick)
+        self.assertIn("local pauseChar, pauseState = runner.character, runner.state; publish(pauseChar, pauseState); return 0 end", tick)
         self.assertIn("MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0", tick)
         def paused(sit, platform) -> bool:
             return sit is True or platform is True
@@ -492,6 +493,64 @@ class MovementPass16Test(unittest.TestCase):
         report = self.report()
         for needle in ("MoveFeel", "StancePoseRunner", "FootDust", "dead", "ragdoll", "NaN", "phase"):
             self.assertIn(needle, report)
+
+    # ------------------------------------------------------------------ round 19
+    def test_round19_docs_feed_queue_count_mirror_and_stale_pass14_pin(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        match = re.search(r"# (\d+) tests, stdlib only", readme)
+        self.assertIsNotNone(match)
+        count = int(match.group(1))
+        self.assertGreaterEqual(count, 3016)
+        report = self.report()
+        for needle in ("full suite", "maintain.py", str(count), "309", "outside", "test_movement_pass14", "3016"):
+            self.assertIn(needle, report)
+        self.assertIn("pass 16", (ROOT / "docs" / "MOVE-POSE.md").read_text(encoding="utf-8").lower())
+        feed = json.loads((ROOT / "projects" / "hidden-gems" / "progress.json").read_text(encoding="utf-8"))
+        titles = [row.get("title", "") for row in feed.get("features", [])]
+        self.assertTrue(any("Movement audit pass 16" in title for title in titles))
+        feature = next(row for row in feed["features"] if "Movement audit pass 16" in row.get("title", ""))
+        for needle in ("TEST ONLY", "no Studio Play", "NaN", "ragdoll", "735", "8231eeb9", "SprintWind", "pass 14"):
+            self.assertIn(needle, feature["detail"])
+        note = next((row for row in feed.get("not_proven", []) if "Movement audit pass 16" in row), None)
+        self.assertIsNotNone(note)
+        for needle in ("TEST ONLY", "no Studio Play", "NaN", "ragdoll", "735", "8231eeb9", "Play frames"):
+            self.assertIn(needle, note)
+        self.assertIn("Movement audit pass 16", (ROOT / "plans" / "QUEUE-REPO.md").read_text(encoding="utf-8"))
+        board = (ROOT / "BOARD-BUFFY.md").read_text(encoding="utf-8")
+        self.assertIn("FROM: BUCK", board)
+        self.assertIn("claim holds; movement audit pass 16", board.lower())
+        for needle in ("BOARD-BUFFY.md", "post_heading.py", "claim holds;"):
+            self.assertIn(needle, report)
+        pass14 = (ROOT / "scripts" / "test" / "test_movement_pass14.py").read_text(encoding="utf-8")
+        self.assertNotIn("self.assertIn(str(count), report)", pass14)
+
+    # ------------------------------------------------------------------ round 20
+    def test_round20_close_out_20_rounds_ledger_board_and_play_debt(self) -> None:
+        self.baseline_ok()
+        text = self.report()
+        rounds = list(re.finditer(r"^### Round (\d{2}) - .+$", text, re.M))
+        self.assertEqual([f"{i:02d}" for i in range(1, 21)], [m.group(1) for m in rounds])
+        for index, match in enumerate(rounds):
+            end = rounds[index + 1].start() if index + 1 < len(rounds) else len(text)
+            block = text[match.start():end]
+            for label in ("**Roasted:**", "**Fixed:**", "**Verified:**", "**New problems:**", "TEST ONLY"):
+                self.assertIn(label, block, f"round {match.group(1)} misses {label}")
+        for needle in ("BASELINE OK", "735", "535/536", "193/194", "8231eeb9", "BACKWARD_DOT", "30-35", "18-20",
+                       "TEST ONLY", "no Studio Play", "full suite", "309", "outside", "Play", "R6", "C0",
+                       "Right Shoulder.Transform", "NaN", "ragdoll", "alpha", "stride", "SprintWind", "pickaxe",
+                       "vault", "respawn", "detach", "FOV", "phase"):
+            self.assertIn(needle, text)
+        ledger = LEDGER.read_text(encoding="utf-8")
+        rows = re.findall(r"^\| movement pass 16 \| (\d+) \|", ledger, re.M)
+        for number in range(1, 21):
+            self.assertIn(str(number), rows)
+        self.assertIn("8b", rows)
+        self.assertIn("13b", rows)
+        self.assertGreaterEqual(len(rows), 22)
+        board = (ROOT / "BOARD-BUFFY.md").read_text(encoding="utf-8")
+        self.assertIn("claim holds; movement audit pass 16", board.lower())
+        test_text = Path(__file__).read_text(encoding="utf-8")
+        self.assertEqual(20, len(re.findall(r"^    def test_round\d{2}_", test_text, re.M)))
 
 
 if __name__ == "__main__":

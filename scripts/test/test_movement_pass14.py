@@ -478,7 +478,7 @@ class MovementPass14Test(unittest.TestCase):
         report = REPORT.read_text(encoding="utf-8")
         self.assertIn("full suite", report)
         self.assertIn("maintain.py", report)
-        self.assertIn(str(count), report)
+        self.assertIn("2936", report)  # historical pass 14 count; README count moves with later tests
         self.assertIn("8 failures", report)
         self.assertIn("309", report)
         self.assertIn("6 outside", report)

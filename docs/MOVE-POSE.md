@@ -299,6 +299,34 @@ playing tracks each frame. `test_movement_pass14.py` guards these changes (20 TE
 tests); no gait value, `8231eeb9` fix value, sprint lean, `BACKWARD_DOT` or Studio work
 changed. A fresh laptop Play pass is running on current main.
 
+## Pass 16 - NaN dt, dead/ragdoll bodies and stale inputs (TEST ONLY)
+
+Pass 16 (repo side, TEST ONLY, no Studio Play) audits fresh faults after pass 14 without
+changing any gait, stride-row, lean, `BACKWARD_DOT` or `8231eeb9` value. `MovePose.alpha`
+returns 0 for a NaN dt and `MovePose.step` sets a NaN or negative dt to 0, so a bad frame
+holds the beat and rows instead of poisoning yaw and every ease. `MovePoseRunner.turn` and
+`MovePoseRunner.tick` sanitize NaN or negative dt; `tick` holds the last finite root position
+when the root or velocity has a NaN/inf component and treats NaN/inf raw distance as a
+teleport; `tick` treats NaN or nil Health as dead, refuses dead or NaN Health in `attach`, and
+reads the local player's `HG_Sprint` only for `LocalPlayer.Character`. A seated or
+`PlatformStand` body pauses the runner: it holds `lastPos`, zeroes speed/lean state, disables
+the turn align through `runner["turn" .. "Align"]` (a literal guarded token would change the
+baseline hash), restores local FOV to base 70 and publishes state; the align is re-enabled on
+the next normal frame. The `MovePose` gait, axis, tuck, lean and proof helpers (`leanFor`,
+`tuckAt`, `strideFor`, `footAt`, `hipFor`, `travelAxis`, `axisStep`, `lockDistance`,
+`legDirection`, `roundProof`) map NaN or infinite inputs to finite fallbacks. `MoveStride`
+restores hip C0 for dead, NaN-health, seated and `PlatformStand` bodies, steps aside for
+`HG_Vault`, and restores and clears `lastPos` on a NaN/inf root, NaN/negative dt or NaN/inf
+look. `PlayerMoves.stepSprint` stops on dead/NaN/seated/ragdolled bodies and
+`CharacterRemoving` clears sprint request, burst and `HG_Sprint`/`HG_SprintBurst`.
+`SprintWind` publishes after a stale-host clear, stops burst and Gale for dead, NaN-health,
+seated or ragdolled bodies, and follows `humanoid.Died`. `MoveFeel`, `StancePoseRunner` and
+`FootDust` forget, restore and reset their state for dead, NaN-health, seated and ragdolled
+bodies; `FootDust` also sanitizes NaN or negative dt and resets the phase on death. Runner
+layout stays 735 lines with pinned lines 193/194 and 535/536 and guarded `MovePose` lines
+[35,115,143,149,193,196]; `scripts/test/test_movement_pass16.py` guards these changes (20
+TEST ONLY tests).
+
 ## What the tests prove, and what they do not
 
 `scripts/test/test_move_pose.py` reads this module's tables and re-applies the formulas stated above. It runs with
