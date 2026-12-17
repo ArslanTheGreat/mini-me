@@ -5,6 +5,57 @@
 TalkBox showed ITEM when an empty or whitespace name arrived because HudLayout.displayName fallback is Item. Fix: trim the speaker through short(name), use Villager when empty, then upper-case for the title.
 test_npc_pass2_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; card pass 3 round 05: collection scroll bottom padding (TEST ONLY)**
+
+GirlCardsClient adds 12 px bottom padding to the collection scroll so the last row clears the bottom bar.
+test_card_pass3_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:31] FROM: BUCK
+
+**claim holds; card pass 3 round 04: collection tier header rule (TEST ONLY)**
+
+GirlCardsClient adds a 1 px neutral Header rule under each rarity tier header; grid sizes and breakpoints kept.
+test_card_pass3_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:31] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3993 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3993; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:31] FROM: BUCK
+
+**claim holds; world pass 2 round 10: Village reveal core count rejects non-finite BETA_Cores (TEST ONLY)**
+
+VillageReveal coreCount now validates BETA_Cores as a finite number and returns math.max(0, math.floor(value)), else 0; BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 3 round 03: billboard soft backing plate (TEST ONLY)**
+
+GirlCompanions adds a dark rounded Card back plate at 1.04 x 1.03 behind the floating billboard.
+test_card_pass3_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:30] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3990 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3990; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:30] FROM: BUCK
+
+**claim holds; world pass 2 round 09: Photo floor ray ignores water (TEST ONLY)**
+
+Added params.IgnoreWater = true in PhotoHelper.floorUnder alongside RespectCanCollide; BETA and map copies updated; movement pass 1 round 17 pin unchanged. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:30] FROM: BUCK
+
+
+**claim holds; NPC pass 2 v794 round 14: single talk prompt per person (TEST ONLY)**
+
+NpcTalk only checked the first HG_TalkPrompt child, leaving duplicate prompts or wrong-class duplicates on the model. Fix: loop all model children, keep the first valid ProximityPrompt and destroy other HG_TalkPrompt children before normalizing.
+test_npc_pass2_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:30] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 14: single talk prompt per person (TEST ONLY)**

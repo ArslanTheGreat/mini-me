@@ -27,4 +27,25 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round02.py` failed first, then passed; pass 1 rounds 13 and 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - floating billboard soft backing plate
+
+- **Fault / gap:** the floating card sat straight on the world with no shadow or backing, so bright skies and dark walls both cut into its stone rim.
+- **Fix:** added a `Card back` plate behind the billboard holder: centred, scale 1.04 x 1.03, neutral `Color3.fromRGB(18, 16, 14)` at 0.35 transparency, no border, ZIndex 0, with a soft `UDim.new(0.08, 0)` corner. The card face draw path and scale are unchanged.
+- **Test:** `scripts/test/test_card_pass3_round03.py` failed first, then passed; pass 1 rounds 13 and 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - collection tier header rule
+
+- **Fault / gap:** each rarity tier header sat directly above its card grid with no divider, so headers and cards ran together while scrolling.
+- **Fix:** added a 1 px `Header rule` frame at y 20, full grid width, `Color3.fromRGB(70, 62, 58)` at 0.25 transparency, ZIndex 31, between the 18 px header and the grid at y 26. Grid sizes and breakpoints are unchanged.
+- **Test:** `scripts/test/test_card_pass3_round04.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - collection scroll bottom padding
+
+- **Fault / gap:** the last card row ended on the scroll edge, so on small phones it sat tight against the bottom bar and looked clipped.
+- **Fix:** added `scrollPad.PaddingBottom = UDim.new(0, 12)` beside the existing 6 px right pad. The scroll size, layout filters and CardArt grid are unchanged.
+- **Test:** `scripts/test/test_card_pass3_round05.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

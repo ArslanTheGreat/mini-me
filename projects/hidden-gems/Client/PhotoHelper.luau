@@ -67,6 +67,7 @@ end
 local function floorUnder(x, z, fromY, fallbackY)
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
+	params.IgnoreWater = true
 	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -400, 0), params)
 	return hit and hit.Position.Y or (fallbackY or fromY)
 end
