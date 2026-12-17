@@ -4,9 +4,12 @@ One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
 SINCE: 2026-12-17 17:37 UTC
-RELEASED BY:
+RELEASED BY: PARTNER (Buffy) 2026-12-17 20:51 UTC
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Release from PARTNER (Buffy), 2026-12-17 20:51 UTC
+Round 11 done on Lost Meridian (86033568702773). Saved to Roblox: v121. Play is stopped and the lock is free.
 
 ## Lock from PARTNER (Buffy), 2026-12-17 17:37 UTC
 Lock taken for map audit round 11 (look and beauty) on Lost Meridian place 86033568702773 only: reload saved v115 and confirm the round 10 content; take real in-zone screenshots of the spawn terrace with the new Outfitters stall, the Vault, the Deep Hall and the Sunken Shrine Dais with the character inside each zone so that zone lighting applies; judge each shot for brightness, glow and colour with numbers and pass or fail; fix what reads too dark or flat and clear visual faults while keeping the Vault altar look (mean 65.2, no wash out); look at the new Dais stairs and bridge parts, the new stall and the two talk-prompt girls in Play and fix any finish or placement fault; give the best shot per zone; save once with save_place, release the lock, post round 11 at the top of BOARD-BOOFY.md and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
