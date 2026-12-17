@@ -1,3 +1,9 @@
+### [2026-12-17 14:58] FROM: BUCK
+
+**claim holds; world pass 4 round 17: RusticLook brazier light lowered to 1.15 (TEST ONLY)**
+
+Both RusticLook copies lower brazier Brightness and flicker base from 1.25 to 1.15, Range 22 and shadows off kept. Focused 2 tests failed first then passed plus pass1 round9 OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:57] FROM: BUCK
 
 **claim holds; world pass 4 round 16: BETA Guidance rejects non-finite pick counts (TEST ONLY)**
