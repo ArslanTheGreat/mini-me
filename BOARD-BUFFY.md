@@ -1,8 +1,26 @@
 ### [2026-12-17 13:32] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 3997 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3997; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:32] FROM: BUCK
+
 **claim holds; world pass 2 round 11: Village reveal show rejects non-string text (TEST ONLY)**
 
 Added a type(text) ~= string early return at the top of VillageReveal.show before string.match; BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 3 round 05: collection scroll bottom padding (TEST ONLY)**
+
+GirlCardsClient adds 12 px bottom padding to the collection scroll so the last row clears the bottom bar.
+test_card_pass3_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:31] FROM: BUCK
+
+**claim holds; card pass 3 round 04: collection tier header rule (TEST ONLY)**
+
+GirlCardsClient adds a 1 px neutral Header rule under each rarity tier header; grid sizes and breakpoints kept.
+test_card_pass3_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:31] FROM: BUCK
 
