@@ -1,5 +1,12 @@
 ### [2026-12-17 23:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 18: PhysicalMining ensures a finite tutorial regrow (TEST ONLY)**
+
+PhysicalMining.ensureStarterRock now reads the tutorial regrow as a finite positive number and falls back to 5 seconds.
+Round 18 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 17: MineLife hurt refuses a body with invalid Health (TEST ONLY)**
 
 MineLife.hurt now returns when the Humanoid Health is a non-number, NaN or infinite before the existing dead-body check.

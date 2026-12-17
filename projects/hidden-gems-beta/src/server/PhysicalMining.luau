@@ -1411,8 +1411,10 @@ local function ensureStarterRock(): boolean
 	setAttr("Hits", 3)
 	setAttr("Pick", 1)
 	local regrow = 5
-	if Config.nodes and Config.nodes.tutorial and Config.nodes.tutorial.regrow then
-		regrow = Config.nodes.tutorial.regrow
+	-- Pass 20 round 18: a non-number, NaN or non-positive tutorial regrow must fall back to 5 seconds.
+	local configured = tonumber(Config.nodes and Config.nodes.tutorial and Config.nodes.tutorial.regrow)
+	if configured and configured == configured and configured > 0 and math.abs(configured) ~= math.huge then
+		regrow = configured
 	end
 	setAttr("Regrow", regrow)
 	if rock:GetAttribute("Grade") == nil then
