@@ -1,3 +1,10 @@
+### [2026-12-17 15:29] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 04: Deep Well girl area tag (TEST ONLY)**
+
+DeepWell.buildGirl never passed an area to People.build, so both Deep Well girls were tagged town. Fix: buildGirl passes area = deepwell.
+test_npc_pass5_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:28] FROM: BUCK
 
 **claim holds; NPC pass 5 v794 round 03: unknown face style falls back to area (TEST ONLY)**

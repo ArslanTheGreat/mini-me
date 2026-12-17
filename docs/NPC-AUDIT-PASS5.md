@@ -25,4 +25,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round03.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - Deep Well girl area tag
+
+- **Fault / gap:** DeepWell.buildGirl never passed an area to People.build, so both Deep Well girls were tagged town. Fix: buildGirl passes area = deepwell.
+- **Test:** `scripts/test/test_npc_pass5_round04.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -485,6 +485,7 @@ local function buildGirl(girl): Model?
 		id = girl.id,
 		name = girl.name,
 		role = "girl",
+		area = "deepwell",
 		face = trait.face or "round",
 		skin = trait.skin or Color3.fromRGB(232, 196, 168),
 		shirt = girl.accent,
