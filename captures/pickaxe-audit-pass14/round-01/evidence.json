@@ -1,0 +1,38 @@
+{
+  "pass": 14,
+  "round": 1,
+  "title": "PickaxeCarry.resolve reads the Handle before checking its parent",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "resolve indexed handle.Parent before declaring local handle, so every carry frame could raise on a nil global handle or skip the pack.",
+  "fix": "resolve now finds the Handle, rejects a missing one, and only then checks handle.Parent, with no duplicate Handle lookup later.",
+  "test_file": "scripts/test/test_pickaxe_pass14_round01.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass14_round01",
+  "pickaxe_tests": 464,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 464 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass14/round-01/checks.log",
+    "captures/pickaxe-audit-pass14/round-01/evidence.json",
+    "captures/pickaxe-audit-pass14/round-01/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "scripts/test/test_pickaxe_pass14_round01.py"
+  ]
+}

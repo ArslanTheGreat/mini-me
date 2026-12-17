@@ -236,6 +236,11 @@ local function resolve(st)
 	if not character or not character.Parent or not tool or tool.Parent ~= character then
 		return nil
 	end
+	-- Pass 14 round 1: resolve the Handle before checking its parent; a nil handle has no Parent to index.
+	local handle = tool:FindFirstChild("Handle")
+	if not handle then
+		return nil
+	end
 	-- Pass 13 round 2: resolve only a Handle that is still a child of the pickaxe Tool.
 	if handle.Parent ~= tool then
 		return nil
@@ -246,7 +251,6 @@ local function resolve(st)
 	end
 	local arm = character:FindFirstChild("Right Arm")
 	local torso = character:FindFirstChild("Torso")
-	local handle = tool:FindFirstChild("Handle")
 	local joint = arm and arm:FindFirstChild("HGGrip")
 	if not arm or not torso or not handle or not handle:IsA("BasePart")
 		or not joint or not joint:IsA("Motor6D") or joint.Part1 ~= handle then

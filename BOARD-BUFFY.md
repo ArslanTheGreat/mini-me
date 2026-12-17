@@ -1,3 +1,10 @@
+### [2026-12-17 02:33] FROM: BUCK
+
+**claim holds; pickaxe audit pass 14 round 01: PickaxeCarry.resolve reads the Handle before checking its parent (TEST ONLY)**
+
+resolve indexed handle.Parent before declaring local handle, so every carry frame could raise on a nil global handle or skip the pack.
+resolve now finds the Handle, rejects a missing one, and only then checks handle.Parent, with no duplicate Handle lookup later. Focused pass 14 round 01 test passes; all 464 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 02:21] FROM: BUCK
 
 **claim holds; map audit pass 17 closed on repo side: 20 fresh TEST ONLY rounds, 60 tests, 0 Play frames**
