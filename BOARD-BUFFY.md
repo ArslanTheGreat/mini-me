@@ -1,5 +1,12 @@
 ### [2026-12-17 17:33] FROM: BUCK
 
+**claim holds; card look pass 12 round 20: back inset foot line and pass 12 guard (TEST ONLY)**
+
+GirlCompanions adds a Back inset foot line inside the card back inset; round 20 guard checks parity, polish rules, pass 12 markers and 20 tests.
+test_card_pass12_round20 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:33] FROM: BUCK
+
 **claim holds; card look pass 12 round 19: back drop top line (TEST ONLY)**
 
 GirlCompanions adds a Back drop top line inside the billboard back drop.

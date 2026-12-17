@@ -136,3 +136,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a quiet neutral stone Back drop top line inside the back drop near its top edge
 - **Test:** `scripts/test/test_card_pass12_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** GirlCompanions adds a Back drop top line inside the billboard back drop. TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - back inset foot line and pass 12 guard
+
+- **Fault / gap:** the card back inset had a top inner line but no lower inner line, and pass 12 had no single guard for parity, polish rules, markers and all 20 tests
+- **Fix:** add a quiet neutral stone Back inset foot line inside the back inset near its bottom edge and add the pass 12 guard
+- **Test:** `scripts/test/test_card_pass12_round20.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** GirlCompanions adds a Back inset foot line inside the card back inset; round 20 guard checks parity, polish rules, pass 12 markers and 20 tests. TEST ONLY, 0 Studio Play frames.
