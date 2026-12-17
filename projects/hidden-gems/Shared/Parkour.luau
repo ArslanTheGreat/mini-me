@@ -161,11 +161,13 @@ end
 function Parkour.wallTilt(wall): number
 	local nx, ny, nz = wallNormal(wall)
 	if nx ~= nx or ny ~= ny or nz ~= nz or math.abs(nx) == math.huge or math.abs(ny) == math.huge or math.abs(nz) == math.huge then return 90 end
-	local len = math.sqrt(nx * nx + ny * ny + nz * nz)
-	if len < 1e-6 then
+	local scale = math.max(math.abs(nx), math.abs(ny), math.abs(nz))
+	if scale < 1e-6 then
 		return 0
 	end
-	local up = math.clamp(math.abs(ny) / len, 0, 1)
+	local ux, uy, uz = nx / scale, ny / scale, nz / scale
+	local len = math.sqrt(ux * ux + uy * uy + uz * uz)
+	local up = math.clamp(math.abs(uy) / len, 0, 1)
 	return math.deg(math.asin(up))
 end
 

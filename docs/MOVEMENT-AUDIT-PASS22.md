@@ -68,3 +68,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk toward a stair while a probe feeds 1e200, 0 as the move vector: HG_PoseSide stays plus or minus 1 in the strafe direction, HG_StepLift still reads 0.18 on the flat stair rise and 0 on ground, and no NaN appears.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 09 - Parkour.wallTilt normalizes huge finite wall normals before the square root (fix)
+**Roasted:** Parkour.wallTilt squared nx, ny and nz directly; a wall normal with components around 1e200 overflowed the squares to infinity, up became 0 and a 45 degree sloped wall read tilt 0 and could start a climb.
+**Fixed:** wallTilt divides the normal by math.max(math.abs(nx), math.abs(ny), math.abs(nz)) first, checks the 1e-6 scale gate, then computes the length and up from the scaled ux, uy, uz components; the degrees result is unchanged for normal normals.
+**Verified:** TEST ONLY. Round 09 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** stand at a sloped wall with a probe normal such as 1e200, 1e200, 0: wallTilt reads about 45 degrees and the climb and wall run rules refuse it as before; a flat vertical wall still reads 0 and a floor still reads 90.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

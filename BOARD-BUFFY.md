@@ -1,5 +1,13 @@
 ### [2026-12-17 05:00] FROM: BUCK
 
+**claim holds; movement audit pass 22 round 09: Parkour.wallTilt normalizes huge finite wall normals before the square root (TEST ONLY)**
+
+Fault: Parkour.wallTilt squared nx, ny and nz directly; a wall normal with components around 1e200 overflowed the squares to infinity, up became 0 and a 45 degree sloped wall read tilt 0 and could start a climb.
+Fix: wallTilt divides the normal by math.max(math.abs(nx), math.abs(ny), math.abs(nz)) first, checks the 1e-6 scale gate, then computes the length and up from the scaled ux, uy, uz components; the degrees result is unchanged for normal normals.
+Checks: focused `test_movement_pass22` round 09 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:00] FROM: BUCK
+
 **claim holds; movement audit pass 22 round 08: MovePoseRunner step lift and feel side normalize huge finite move vectors (TEST ONLY)**
 
 Fault: stepLiftTarget and publishFeel computed math.sqrt(x*x + z*z); with a huge finite move such as 1e200 the square overflows to infinity and the unit vector and travel side collapsed to 0, so the step-lift ray shot at the root and HG_PoseSide read 0 on a real strafe direction.
