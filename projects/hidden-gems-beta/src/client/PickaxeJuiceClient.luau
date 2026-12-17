@@ -492,6 +492,8 @@ local bannerQueue = {}
 local bannerBusy = false
 local bannerToken = 0
 local corePopToken = 0
+local POP_RETRY_LIMIT = 5
+local popAttempts = {}
 
 clearBanner = function()
 	bannerToken += 1
@@ -506,6 +508,7 @@ clearBanner = function()
 	banner.BackgroundTransparency = 1
 	bannerBusy = false
 	table.clear(bannerQueue)
+	table.clear(popAttempts)
 end
 
 local function showBannerNow(text: string)
@@ -591,20 +594,27 @@ local function onCorePop(at, _rank)
 		return
 	end
 	local token = corePopToken
+	local tries = (popAttempts[token] or 0) + 1
+	popAttempts[token] = tries
 	local core = coreNear(at)
 	if not core then
-		-- the part can replicate a frame after the event; the same event is read again, nothing is rolled
+		-- Pass 3 round 6: retry a bounded number of frame delays, not one fixed 0.2 s try.
+		if tries >= POP_RETRY_LIMIT then
+			popAttempts[token] = nil
+			return
+		end
 		task.delay(0.2, function()
 			if token ~= corePopToken then
 				return
 			end
 			local late = coreNear(at)
-			if late then
+			if late or tries < POP_RETRY_LIMIT then
 				onCorePop(at, _rank)
 			end
 		end)
 		return
 	end
+	popAttempts[token] = nil
 	local grade = core:GetAttribute("Grade")
 	if not Juice.isRare(grade) then
 		return
