@@ -1,3 +1,0 @@
-release
-2026-12-17 12:44 UTC
-Saved Lost Meridian place 86033568702773 as v109 with save_place at 12:41 UTC (not published). Round 7 of 20 is in: DeepHall ceiling centre has a warm hanging lamp (CenterLantern, CenterLanternLight) and the hall sits in a 7-part rock casing so no sky shows around the shell; long notices shorten to whole words (The Monolith, not THE) and the step title trims with ... at 320 px wide; DW_SessionEarned and Guidance use the same rule (Shards paid in this session only; step and field rewards excluded); the visible Rift prompts are wired (TravelDoors.start wires the Rift prompt, not the hidden Handle_legacy one). Lock is free.
