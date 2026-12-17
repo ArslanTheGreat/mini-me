@@ -87,3 +87,10 @@
 - Fix: Add RETURN_HOLD_MOVE_CUT 0.35 and shorten hold by clamp(1 - (holdPace + holdRun) * holdCut, 0.3, 1) in step while keeping the pass 2 round 19 and pass 4 round 9 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round12.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 13: Streak slash span
+
+- Fault: Hit streak did not widen the slash arc, so follow-up hits swept the same span as the first hit.
+- Fix: Add PickaxeJuice.hitStreakSpan(streak) clamped to 0..0.24 and 1.0..1.08, widen the slash span by it in PickaxeJuiceClient, and keep the pass 2 round 10 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round13.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

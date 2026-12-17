@@ -12495,5 +12495,5 @@ Pickaxe feel pass 5 round 20/20: Pass 5 close-out. Set FEEL_PASS 5 in PickaxeCar
 <!-- pickaxe-feel-pass5:end -->
 
 <!-- pickaxe-feel-pass6:start -->
-Pickaxe feel pass 6 round 12/20: Return hold move cut. Add RETURN_HOLD_MOVE_CUT 0.35 and shorten hold by clamp(1 - (holdPace + holdRun) * holdCut, 0.3, 1) in step while keeping the pass 2 round 19 and pass 4 round 9 pins. Focused test test_pickaxe_feel_pass6_round12.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 6 round 13/20: Streak slash span. Add PickaxeJuice.hitStreakSpan(streak) clamped to 0..0.24 and 1.0..1.08, widen the slash span by it in PickaxeJuiceClient, and keep the pass 2 round 10 pin. Focused test test_pickaxe_feel_pass6_round13.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass6:end -->
