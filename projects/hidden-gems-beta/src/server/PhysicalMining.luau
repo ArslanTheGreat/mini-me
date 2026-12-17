@@ -1080,7 +1080,8 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		needed = 4
 	end
 	local hits = seam:GetAttribute("MineStr") or 0
-	if type(hits) ~= "number" then
+	-- Pass 5 round 10: NaN or a negative MineStr must reset to 0 before the hit math.
+	if type(hits) ~= "number" or not (hits >= 0) then
 		hits = 0
 	end
 			local points = 1

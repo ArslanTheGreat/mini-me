@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 10
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round10.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round10  # before fix
+F
+======================================================================
+FAIL: test_strike_sanitizes_minestr_attr (scripts.test.test_pickaxe_pass5_round10.PickaxePass5Round10Test.test_strike_sanitizes_minestr_attr)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round10.py", line 18, in test_strike_sanitizes_minestr_attr
+    self.assertIn('if type(hits) ~= "number" or not (hits >= 0) then', fn)
+AssertionError: 'if type(hits) ~= "number" or not (hits >= 0) then' not found in 'local hits = seam:GetAttribute("MineStr") or 0\n\tif type(hits) ~= "number" then\n\t\thits = 0\n\tend\n\t\t\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round10 scripts.test.test_pickaxe_pass4_round01 scripts.test.test_pickaxe_forge_hit  # after fix
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK
+EXIT=0
