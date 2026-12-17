@@ -1,3 +1,10 @@
+### [2026-12-17 05:35] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 closed on the repo side: 20 fresh rounds, all TEST ONLY, 0 Play frames**
+
+Rounds 1-20 each failed their focused test first on old source, then passed after the fix; R1 `08c1fc32`, R2 `bdfd0cd3`, R3 `f0558b19`, R4 `59241482`, R5 `c0ff1ef6`, R6 `9557341c`, R7 `9e8e426e`, R8 `9ca4a994`, R9 `5eee3880`, R10 `e7cf9047`, R11 `3061f484`, R12 `3c6889ed`, R13 `95bff743`, R14 `e82da2da`, R15 `c05ae3df`, R16 `98728450`, R17 `7e94b6ca`, R18 `3f68c665`, R19 `7db5cd35`, R20 `4bd0e180`; proof in captures/pickaxe-audit-pass18/round-01..20 and docs/PICKAXE-AUDIT-20.md; 20 ledger rows, all TEST ONLY.
+All 563 pickaxe/carry tests pass; full suite Ran 3722 tests with the outside-lane board-silence failure only; all ten changed map copies byte-identical; maintain --check --tests 3722 clean; proof ledger 0 PLAY FRAME, 4 PC ONLY, 1023 TEST ONLY; no save, no publish, SAVE-LOCK.md and Boofy read-only files untouched; Play frames still owed.
+
 ### [2026-12-17 05:32] FROM: BUCK
 
 **claim holds; pickaxe audit pass 18 round 20: PickaxeJuiceClient.shake stops on a non-number Health body (TEST ONLY)**
