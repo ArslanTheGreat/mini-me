@@ -311,7 +311,8 @@ class CallerWiringTest(unittest.TestCase):
     def test_player_moves_keeps_walk_sprint_turn_camera_wind_and_one_speed_write(self) -> None:
         self.assertIn("local WALK_SPEED = Config.walkSpeed or 18", self.moves)
         self.assertIn("local SPRINT_SPEED = Config.sprintSpeed or 26", self.moves)
-        self.assertIn("local BURST_SPEED = SPRINT_SPEED + 3", self.moves)
+        self.assertIn("local BURST_SPEED = SPRINT_SPEED", self.moves)
+        self.assertNotIn("BURST_SPEED = SPRINT_SPEED + 3", self.moves)
         self.assertEqual(1, self.moves.count("workspace.CurrentCamera"),
                          "camera reads only the unchanged sprint dot")
         self.assertEqual(1, self.moves.count("hum.WalkSpeed ="),

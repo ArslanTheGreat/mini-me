@@ -371,7 +371,9 @@ class MovementPass4Test(unittest.TestCase):
         self.assertEqual(0.6, self.n.quiet)
         self.assertIn("if speed < MoveStride.QUIET_SPEED or magnitude < 0.0001 or math.abs(signed)",
                       self.n.stride_code)
-        self.assertIn("entry.phase = 0", self.n.stride_code)
+        self.assertNotIn("entry.phase = 0", self.n.stride_code,
+                         "restore must keep the gait phase across a brief quiet frame")
+        self.assertIn("state.phase = phase", self.n.stride_code)
         self.assertIn("publish(entry.character, false)", self.n.stride_code)
         self.assertIn("if entry.wrote[key] and joint and joint.Parent and base then", self.n.stride_code)
 
@@ -412,7 +414,7 @@ class MovementPass4Test(unittest.TestCase):
 
     # ------------------------------------------------------------------ round 06 / 07
     def test_published_cadence_is_the_along_facing_phase_rate(self) -> None:
-        self.assertIn("(math.abs(signed) / step) / MovePose.cycleDistance(speed, direction)",
+        self.assertIn("(magnitude / step) / MovePose.cycleDistance(speed, direction)",
                       self.n.stride_code)
         self.assertNotIn("MovePose.cadenceFor(speed, direction)", self.n.stride_code)
         side = self.n.side_lean
@@ -423,8 +425,8 @@ class MovementPass4Test(unittest.TestCase):
             ("forwardLeft", 1.0, 4.64, 5.45),
             ("forwardRight", 1.0, 4.64, 5.45),
             ("back", -1.0, 5.88, 6.91),
-            ("backLeft", math.cos(math.radians(rel_left)), 3.39, 3.98),
-            ("backRight", math.cos(math.radians(rel_right)), 3.39, 3.98),
+            ("backLeft", 1.0, 5.51, 6.47),
+            ("backRight", 1.0, 5.51, 6.47),
         ]
         for direction, projection, walk_expected, sprint_expected in driven:
             for speed, expected in ((18.0, walk_expected), (26.0, sprint_expected)):
@@ -435,15 +437,12 @@ class MovementPass4Test(unittest.TestCase):
                 self.assertAlmostEqual(measured, published, places=9)
                 self.assertAlmostEqual(expected, published, delta=0.02, msg=f"{direction} {speed}")
                 if direction == "backLeft":
-                    self.assertLess(published, (speed / stride) * 0.7)
-        self.assertAlmostEqual(3.98, abs(math.cos(math.radians(rel_left))) * 26 /
-                               self.n.stride_for(26, "backLeft"), delta=0.01)
+                    self.assertAlmostEqual(speed / stride, published, places=6)
+        self.assertAlmostEqual(5.51, 18 / self.n.stride_for(18, "backLeft"), delta=0.01)
         self.assertAlmostEqual(6.47, 26 / self.n.stride_for(26, "backLeft"), delta=0.01)
-        # Mid speed 22 keeps the same formula (stride interpolates 4.08 -> 5.02).
+        # Mid speed 22 keeps the same travel-line formula (stride interpolates 4.08 -> 5.02).
         stride22 = self.n.stride_for(22.0, "backLeft")
-        self.assertAlmostEqual(abs(math.cos(math.radians(rel_left))) * 22 / stride22,
-                               (abs(math.cos(math.radians(rel_left))) * 22 * (1 / 60)) / stride22 * 60,
-                               places=9)
+        self.assertAlmostEqual(22 / stride22, (22 * (1 / 60)) / stride22 * 60, places=9)
         # The helper doc now says it is the ground-speed cadence and not the phase rate on a back diagonal.
         pose_text = self.n.pose_text
         self.assertIn("Ground-speed cadence at this speed", pose_text)
@@ -649,7 +648,7 @@ class MovementPass4Test(unittest.TestCase):
         move_doc = MOVE_DOC.read_text(encoding="utf-8")
         self.assertIn("screen-up axis", move_doc)
         self.assertIn("LookVector.Y", move_doc)
-        self.assertIn("back-left sprint 3.98", move_doc)
+        self.assertIn("back-left sprint 6.47", move_doc)
         self.assertIn("Ground-speed cadence", self.n.pose_text)
         self.assertNotIn("`separationFor` / `cadenceFor`, so back", move_doc,
                          "MOVE-POSE must not say MoveStride passes cadenceFor after pass 3 round 06")

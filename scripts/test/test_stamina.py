@@ -182,7 +182,8 @@ print(string.format("STAMINA OK sprint=%.1fs lockedWalkFrames=%d emptyToFull=%.3
         # Speeds, burst and no-backward rule untouched from Pass 308.
         self.assertIn("local WALK_SPEED = Config.walkSpeed or 18", code)
         self.assertIn("local SPRINT_SPEED = Config.sprintSpeed or 26", code)
-        self.assertIn("local BURST_SPEED = SPRINT_SPEED + 3", code)
+        self.assertIn("local BURST_SPEED = SPRINT_SPEED", code)
+        self.assertNotIn("BURST_SPEED = SPRINT_SPEED + 3", code)
         self.assertIn("local BURST_TIME = 0.25", code)
         self.assertIn("local BURST_HOLD = 0.20", code)
         self.assertIn("local BACKWARD_DOT = -0.2", code)

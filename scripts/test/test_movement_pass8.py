@@ -748,7 +748,7 @@ class MovementPass8Test(unittest.TestCase):
 
     # ------------------------------------------------------------------ round 12 (cadence)
     def test_cadence_rows_stay_along_facing_phase_rate(self) -> None:
-        self.assertIn("(math.abs(signed) / step) / MovePose.cycleDistance(speed, direction)",
+        self.assertIn("(magnitude / step) / MovePose.cycleDistance(speed, direction)",
                       self.n.stride_code)
         self.assertNotIn("MovePose.cadenceFor(speed, direction)", self.n.stride_code)
         side = self.n.side_lean
@@ -758,8 +758,8 @@ class MovementPass8Test(unittest.TestCase):
             ("forwardLeft", 1.0, 4.64, 5.45),
             ("forwardRight", 1.0, 4.64, 5.45),
             ("back", -1.0, 5.88, 6.91),
-            ("backLeft", math.cos(math.radians(rel_left)), 3.39, 3.98),
-            ("backRight", math.cos(math.radians(rel_left)), 3.39, 3.98),
+            ("backLeft", 1.0, 5.51, 6.47),
+            ("backRight", 1.0, 5.51, 6.47),
         ]
         for direction, projection, walk_expected, sprint_expected in driven:
             for speed, expected in ((18.0, walk_expected), (26.0, sprint_expected)):
@@ -772,6 +772,7 @@ class MovementPass8Test(unittest.TestCase):
                 published = abs(projection * speed) / stride
                 self.assertAlmostEqual(measured, published, places=6, msg=f"{direction} {speed}")
                 self.assertAlmostEqual(expected, published, delta=0.02, msg=f"{direction} {speed}")
+        self.assertAlmostEqual(5.51, 18 / self.n.stride_for(18, "backLeft"), delta=0.01)
         self.assertAlmostEqual(6.47, 26 / self.n.stride_for(26, "backLeft"), delta=0.01)
 
     # ------------------------------------------------------------------ round 13 (foot sweep)
@@ -925,7 +926,8 @@ class MovementPass8Test(unittest.TestCase):
         self.assertNotIn("FieldOfView", self.n.pose_code)
         moves = code(PLAYER_MOVES.read_text(encoding="utf-8"))
         self.assertIn("local SPRINT_SPEED = Config.sprintSpeed or 26", moves)
-        self.assertIn("local BURST_SPEED = SPRINT_SPEED + 3", moves)
+        self.assertIn("local BURST_SPEED = SPRINT_SPEED", moves)
+        self.assertNotIn("SPRINT_SPEED + 3", moves)
         self.assertIn("local BURST_HOLD = 0.20", moves)
         runbook = RUNBOOK.read_text(encoding="utf-8")
         self.assertIn("25.5 to 26.5", runbook)
@@ -949,7 +951,7 @@ class MovementPass8Test(unittest.TestCase):
                         "RusticShapes.luau is missing")
         move_doc = MOVE_DOC.read_text(encoding="utf-8")
         for needle in ("screen-up axis", "LookVector.Y", "world forward (yaw 0)",
-                       "HG_PoseSide", "after `turn` and `walkReverse`", "back-left sprint 3.98",
+                       "HG_PoseSide", "after `turn` and `walkReverse`", "back-left sprint 6.47",
                        "[est], midpoint", "HG_PoseStride", "HG_PoseYaw", "camera-relative eased heading",
                        "input.heading", "one-frame"):
             self.assertIn(needle, move_doc)

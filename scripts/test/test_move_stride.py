@@ -16,10 +16,15 @@ from __future__ import annotations
 
 import math
 import re
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+TEST_DIR = Path(__file__).resolve().parent
+if str(TEST_DIR) not in sys.path:
+    sys.path.insert(0, str(TEST_DIR))
+import _r6_gait
 SRC = ROOT / "projects" / "hidden-gems-beta" / "src"
 POSE = SRC / "shared" / "MovePose.luau"
 STRIDE = SRC / "client" / "MoveStride.luau"
@@ -137,6 +142,8 @@ class PoseNumbers:
 class StrideNumbersTest(unittest.TestCase):
     def setUp(self) -> None:
         self.pose = PoseNumbers()
+        self.r6 = _r6_gait.PoseModel()
+        self.rig = _r6_gait.R6Hips(self.r6)
 
     def test_the_clip_stride_values_are_the_targets(self) -> None:
         self.assertAlmostEqual(4.08, self.pose.stride_walk, places=3)
@@ -170,54 +177,54 @@ class StrideNumbersTest(unittest.TestCase):
         self.assertAlmostEqual(0.193, 1.0 / self.pose.cadence_for(26.0), delta=0.005)
         self.assertLess(1.0 / self.pose.cadence_for(26.0), 1.0 / self.pose.cadence_for(18.0))
 
-    def _planted_share(self, speed: float, reach: float, signed: float = 1.0, direction: str | None = None):
-        """Share of stance frames where the drawn R6 foot stays on the same world point."""
-        dt = 1.0 / 60.0
-        phase = 0.0
-        body = 0.0
-        previous = {}
-        stance_frames = 0
-        planted = 0
-        worst_drift = 0.0
-        for _ in range(240):  # 4 s
-            step = speed * dt * signed
-            body += step
-            phase = self.pose.gait_phase(phase, step, speed, direction)
-            for name, q in (("left", phase), ("right", (phase + 0.5) % 1)):
-                offset, lift = self.pose.foot_at(q, speed, direction)
-                # The drawn foot is the R6 leg rotated by the hip pitch: leg * sin(angle).
-                angle = math.radians(self.pose.hip_for(offset, reach))
-                world = body + self.pose.leg * math.sin(angle)
-                if lift == 0.0:
-                    stance_frames += 1
-                    if name in previous:
-                        drift = abs(world - previous[name]) / abs(step)
-                        worst_drift = max(worst_drift, drift)
-                        if drift <= 0.02:
-                            planted += 1
-                    else:
-                        planted += 1
-                    previous[name] = world
-                else:
-                    previous.pop(name, None)
-        return planted / max(stance_frames, 1), worst_drift
+    # PLAY PROOF R2: the old test drew the foot as `body + leg * sin(hipFor(offset))` and never
+    # solved the real R6 joint, so it passed at planted share 1.000 while Play measured 0.057. It
+    # now builds the real R6 hip C0/C1 from StarterCharacter.rbxmx and solves
+    # Part1 = Part0 * C0 * Transform * C1^-1 for the sole point, with the stock clip's hip
+    # Transform as the failing control.
+    def test_the_stance_foot_holds_still_on_the_real_r6_joint_solve(self) -> None:
+        for direction in ("forward", "back", "forwardLeft", "forwardRight", "backLeft", "backRight"):
+            for speed in (18.0, 26.0):
+                metrics = _r6_gait.gait_run(self.rig, self.r6, direction, speed, seconds=3.0,
+                                            pinned=True, clip=False, axis_ease=False)
+                self.assertGreaterEqual(metrics["share"], 0.70,
+                                        f"{direction} at {speed}: planted share {metrics['share']} below 0.70")
+                self.assertLessEqual(metrics["worst_drift"], 0.02,
+                                     f"{direction} at {speed}: sole drifted {metrics['worst_drift']} of a step")
+                self.assertLessEqual(metrics["worst_lateral_studs"], 0.02,
+                                     f"{direction} at {speed}: lateral slide {metrics['worst_lateral_studs']} studs")
+                self.assertAlmostEqual(self.r6.separation_for(speed, direction), metrics["separation"],
+                                       places=3, msg=f"{direction} at {speed}")
+                self.assertGreaterEqual(metrics["sole_peak"], 0.88, f"{direction} {speed} sole low")
+                self.assertLessEqual(metrics["sole_peak"], 1.18, f"{direction} {speed} sole high")
 
-    def test_the_stance_foot_holds_still_on_the_ground(self) -> None:
-        for speed in (18.0, 26.0):
-            share, drift = self._planted_share(speed, self.pose.reach)
-            self.assertGreaterEqual(share, 0.70, f"planted share {share} below 0.70 at {speed}")
-            self.assertLessEqual(drift, 0.02, f"drawn foot drifted {drift} of a body step at {speed}")
-        # Backpedal uses the same gait with a negative signed distance (MoveStride phase goes backward).
-        for speed in (18.0, 26.0):
-            share, drift = self._planted_share(speed, self.pose.reach, signed=-1.0)
-            self.assertGreaterEqual(share, 0.70, f"backpedal planted share {share} below 0.70 at {speed}")
-            self.assertLessEqual(drift, 0.02, f"backpedal drawn foot drifted {drift} at {speed}")
-        # The control proves the check can fail: the old reach 2.6 draws the foot at 2/2.6 of the
-        # model offset, so it slides 23% of every body step and the share drops under 0.70.
-        for speed in (18.0, 26.0):
-            wrong_share, wrong_drift = self._planted_share(speed, 2.6)
-            self.assertLess(wrong_share, 0.70, f"the reach 2.6 control still read planted at {speed}")
-            self.assertGreater(wrong_drift, 0.02, f"the reach 2.6 control did not slide at {speed}")
+    def test_the_unpinned_clip_and_one_axis_controls_fail_like_play(self) -> None:
+        # Control 1: the old failure. The stock walk clip's hip Transform was still applied on top of
+        # the hip C0 pitch (the Animator writes after RenderStep), and Play measured walk planted 0.057,
+        # separation 4.16, sole 2.48, slip 0.965; sprint planted 0.196, separation 4.18, sole 3.06.
+        for direction, speed in (("forward", 18.0), ("forward", 26.0), ("backLeft", 18.0)):
+            control = _r6_gait.gait_run(self.rig, self.r6, direction, speed, seconds=1.5,
+                                        pinned=False, clip=True, axis_ease=False)
+            self.assertLess(control["share"], 0.70,
+                            "unpinned clip control must fail the planted >= 0.70 gate")
+            self.assertGreater(control["worst_drift"], 0.02)
+            self.assertGreater(control["sole_peak"], 1.18,
+                               "unpinned clip control must exceed the sole band")
+            self.assertGreater(control["control_separation"], self.r6.separation_for(speed, direction) + 0.15,
+                               "unpinned clip control must overshoot contact separation")
+        # Control 2: the old one-axis pitch cannot hold a back diagonal. Play measured lateral drift
+        # 0.878 (SA walk) / 0.882 (SA sprint attempt) / 1.058 (SD sprint attempt) studs per stance run.
+        for direction, speed in (("backLeft", 18.0), ("backLeft", 26.0), ("backRight", 26.0)):
+            control = _r6_gait.gait_run(self.rig, self.r6, direction, speed, seconds=1.5,
+                                        pinned=True, clip=False, axis_ease=False, one_axis=True)
+            self.assertLess(control["share"], 0.70,
+                            f"one-axis {direction} control must fail the planted gate")
+            self.assertGreater(control["worst_lateral_studs"], 0.5,
+                               f"one-axis {direction} control must slide sideways like Play")
+        # The travel-line swing itself removes the lateral slide.
+        pinned = _r6_gait.gait_run(self.rig, self.r6, "backLeft", 18.0, seconds=3.0,
+                                   pinned=True, clip=False, axis_ease=False)
+        self.assertLessEqual(pinned["worst_lateral_studs"], 0.02)
 
     def test_direction_kept_rows_scale_back_and_diagonals(self) -> None:
         expected = {
@@ -244,12 +251,27 @@ class StrideNumbersTest(unittest.TestCase):
         self.assertAlmostEqual(self.pose.stride_for(18.0), self.pose.stride_for(18.0, "unknown"), places=6)
         self.assertAlmostEqual(self.pose.stride_for(26.0), self.pose.stride_for(26.0, None), places=6)
 
-    def test_the_stance_foot_holds_still_for_back_and_diagonals(self) -> None:
-        for direction, signed in (("back", -1.0), ("backLeft", -1.0), ("forwardLeft", 1.0)):
-            for speed in (18.0, 26.0):
-                share, drift = self._planted_share(speed, self.pose.reach, signed=signed, direction=direction)
-                self.assertGreaterEqual(share, 0.70, f"{direction} planted share {share} below 0.70 at {speed}")
-                self.assertLessEqual(drift, 0.02, f"{direction} drawn foot drifted {drift} at {speed}")
+    def test_phase_is_kept_across_restore_and_the_swing_axis_is_2d(self) -> None:
+        # Play proof R2 measured a one-frame phase jump (circular delta up to 0.216 cycles to S,
+        # 0.146 to S+A) and stride pop 1.29 / 0.85 studs: restore reset the phase, so a brief quiet
+        # frame during a direction change snapped the feet back to contact.
+        stride_text = STRIDE.read_text(encoding="utf-8")
+        self.assertNotIn("entry.phase = 0", stride_text,
+                         "restore still resets the gait phase on a brief quiet frame")
+        self.assertIn("state.phase = phase", stride_text, "the writer does not keep the phase across frames")
+        self.assertIn("MovePose.travelAxis(signed, lateral)", stride_text)
+        self.assertIn("MovePose.axisStep(state.axisRight, state.axisForward, targetRight, targetForward, step)",
+                      stride_text)
+        self.assertIn("MovePose.lockDistance(signed, magnitude)", stride_text)
+        self.assertIn("MovePose.legDirection(", stride_text)
+        # The phase is continuous across a quiet restore in the real model: advancing by half a cycle,
+        # restoring, and advancing the same distance gives the same phase as no restore.
+        phase = 0.0
+        phase = self.r6.gait_phase(phase, 18.0 * 0.2 * 1.0, 18.0, "forward")
+        kept = phase
+        phase = self.r6.gait_phase(kept, 18.0 * 0.2 * 1.0, 18.0, "forward")
+        reset = self.r6.gait_phase(0.0, 18.0 * 0.2 * 1.0, 18.0, "forward")
+        self.assertNotAlmostEqual(phase, reset, places=3)
 
     def test_the_hip_angle_fits_the_r6_leg(self) -> None:
         # The hip reach must be the stock R6 leg length read from StarterCharacter.rbxmx.
@@ -298,8 +320,11 @@ class StrideWriterTest(unittest.TestCase):
 
     def test_the_writer_uses_the_ground_locked_gait(self) -> None:
         for needle in ("MovePose.strideFor(", "MovePose.gaitPhase(", "MovePose.footAt(",
-                       "MovePose.hipFor(", "MovePose.separationFor(", "MovePose.GAIT.lift"):
+                       "MovePose.legDirection(", "MovePose.separationFor(", "MovePose.travelAxis(",
+                       "MovePose.axisStep(", "MovePose.lockDistance(", "MovePose.GAIT.reach"):
             self.assertIn(needle, self.code, "the stride writer does not use the gait helper: " + needle)
+        self.assertIn("MovePose.axisStep", self.code,
+                      "the 2D swing axis must ease over AXIS_EASE instead of flipping in one frame")
 
     def test_the_writer_restores_the_stock_pose_and_skips_stances(self) -> None:
         self.assertIn("HG_Stance", self.code, "the stride writer does not skip crouch and prone")
@@ -309,6 +334,10 @@ class StrideWriterTest(unittest.TestCase):
             self.assertIn(state, self.code, "the stride writer does not skip airborne state " + state)
         self.assertRegex(self.code, r"RenderPriority\.Character\.Value \+ 12",
                          "the stride writer must run after the Animator, MoveFeel, PickaxeSwing and StancePoseRunner")
+        self.assertIn('MoveStride.PIN_EVENT = "PreSimulation"', self.code,
+                      "the hip Transform pin must run in PreSimulation after the Animator")
+        self.assertIn("RunService.PreSimulation", self.code)
+        self.assertIn("pinEvent:Connect(pinHips)", self.code)
         # The base C0 must not be captured from a rig the stance writer has already bent.
         self.assertLess(self.code.index("if not stanceAllows(character)"),
                         self.code.index("state = capture(character)"),
@@ -322,11 +351,11 @@ class StrideWriterTest(unittest.TestCase):
         self.assertIn("MovePose.ANGLES[direction]", self.code)
         self.assertIn("MovePose.strideScaleFor(direction)", self.code)
         self.assertIn("MovePose.strideFor(speed, direction)", self.code)
-        self.assertIn("MovePose.gaitPhase(state.phase, signed, speed, direction)", self.code)
+        self.assertIn("MovePose.gaitPhase(state.phase or 0, progress, speed, direction)", self.code)
         self.assertIn("MovePose.footAt(phase, speed, direction)", self.code)
         self.assertIn("MovePose.separationFor(speed, direction)", self.code)
-        self.assertIn("(math.abs(signed) / step) / MovePose.cycleDistance(speed, direction)", self.code,
-                      "the published cadence must use the along-facing ground rate, not the full speed")
+        self.assertIn("(magnitude / step) / MovePose.cycleDistance(speed, direction)", self.code,
+                      "the published cadence must use the full travel-line ground rate")
         self.assertIn('character:SetAttribute("HG_StrideDirection", direction)', self.code)
         self.assertIn('character:SetAttribute("HG_StrideScale"', self.code)
 

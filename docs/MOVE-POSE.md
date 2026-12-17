@@ -195,26 +195,43 @@ Animator, MoveFeel, PickaxeSwing and StancePoseRunner. It pins `Transform` to id
 - `MovePose.strideFor(speed)` eases 4.08 at walk 18 to 5.02 at sprint 26; one step is half of that
   (2.04 walk / 2.51 sprint).
 - `MovePose.cycleDistance(speed)` is one clip stride per cycle, so each stance foot sweeps one step.
-- `MovePose.gaitPhase(phase, distance, speed)` advances the phase by the signed ground distance the body
-  covered, not by time. During stance `MovePose.footAt(q, speed)` sweeps the foot linearly from
-  `+stride/4` ahead to `-stride/4` behind at exactly the ground speed; with `GAIT.reach` equal to the R6
-  leg length the drawn foot (`leg * sin(hip pitch)`) holds the same world point. The swing half eases it
-  back to the front with a lift share.
-- `MovePose.separationFor(speed)` returns the along-travel foot separation at contact: 2.04 walk, 2.51
-  sprint (step length; `plans/RUN-CYCLE.md` clip feet split +1.98 / +2.51). `MovePose.cadenceFor(speed)`
-  is `speed / cycleDistance`: 4.41 cycles a second at walk (0.227 s) and 5.18 at sprint (0.193 s), which
-  matches the RUN-CYCLE section 7 clip playback 2.16x / 2.07x; `MovePose.cadenceFor` is the ground-speed
-  cadence, not the phase rate on a back diagonal. `HG_StrideCadence` is the actual phase rate: the
-  along-facing ground rate (`|signed| / dt`) over that cycle distance, so it is exact on forward and back
-  straight lines (4.41 / 5.18 walk, 5.88 / 6.91 back) and lower on back diagonals where the body keeps
-  the camera facing (back-left sprint 3.98).
+- `MovePose.gaitPhase(phase, distance, speed)` advances the phase by the ground distance the body
+  covered along the 2D travel line (`MovePose.lockDistance`), not by time. During stance
+  `MovePose.footAt(q, speed)` sweeps the foot linearly from `+stride/4` ahead to `-stride/4` behind at
+  exactly the ground speed; the swing leg rotates about its real R6 leg top anchor on the travel-line
+  axis (`MovePose.travelAxis` + `MovePose.legDirection`), so the sole holds the same world point in
+  both fore-aft and sideways travel. The swing half eases it back to the front with a lift share,
+  capped by `MovePose.MAX_SWING_ANGLE` 65.4 so the sole stays inside 1.03 +/- 0.15.
+- `MovePose.separationFor(speed, direction)` returns the along-travel foot separation at contact:
+  2.04 walk, 2.51 sprint (step length; `plans/RUN-CYCLE.md` clip feet split +1.98 / +2.51), scaled by
+  the kept row: forward diagonal 1.938, back 1.53, back diagonal 1.632 (sprint 2.008). The hip anchor's
+  along-travel offset is cancelled in `MoveStride.writeLeg`, so the rendered sole split on the travel
+  line is this value, not this value plus the 1-stud stance width. `MovePose.cadenceFor(speed)` is
+  `speed / cycleDistance`: 4.41 cycles a second at walk (0.227 s) and 5.18 at sprint (0.193 s), which
+  matches the RUN-CYCLE section 7 clip playback 2.16x / 2.07x. `HG_StrideCadence` is the actual phase
+  rate: the full travel-line ground rate (`magnitude / dt`) over that cycle distance, so forward 4.41 /
+  5.18, forward diagonal 4.64 / 5.45, back 5.88 / 6.91 and back diagonal **5.51 / 6.47** walk / sprint
+  (back-left sprint 6.47; the old 3.39 / 3.98 along-facing rate belonged to the one-axis model that
+  Play proof R2 showed slides 0.878-1.058 studs sideways).
 - `MoveStride` publishes `HG_StrideActive`, `HG_StridePhase`, `HG_StrideSeparation`, `HG_StrideCadence`,
   `HG_StrideSpeed`, `HG_StrideTarget`, `HG_StrideDirection` and `HG_StrideScale` for a proof read. The
   direction stride kept rows in `MovePose.ANGLES` are wired: `MoveStride` reads `HG_PoseDirection` and
   passes it to `MovePose.strideFor` / `footAt` / `gaitPhase` / `separationFor`; the published cadence
-  comes from the along-facing ground rate over `MovePose.cycleDistance`, not from `cadenceFor`. So back
-  (0.75), back diagonals (0.80) and forward diagonals (0.95) use their own row instead of the forward
-  stride. Pure strafes keep the stock clip (closed round 07 note; Play proof still owed).
+  comes from the full travel-line ground rate over `MovePose.cycleDistance` (not from `cadenceFor`). So
+  back (0.75), back diagonals (0.80) and forward diagonals (0.95) use their own row instead of the
+  forward stride. Pure strafes keep the stock clip (closed round 07 note; Play proof R2 confirmed the
+  A/D strafe rows).
+- **Play proof R2 fix (2026-12-17, TEST ONLY).** The first real Play pass measured walk separation
+  4.16, sprint 4.18, sole 2.48 / 3.06 and planted share 0.057 / 0.196 because the stock clip's
+  `Animator` wrote each hip `Motor6D.Transform` after `MoveStride`'s RenderStep write and added the
+  clip hip swing on top of the hip `C0` pitch. `MoveStride` now pins `Left Hip` and `Right Hip`
+  `Transform = CFrame.identity` in `PreSimulation` (after the `Animator`, before the joint solve)
+  while the gait is active; the swing uses the 2D travel-line axis with `MovePose.axisStep` eased over
+  `AXIS_EASE` 0.30, and `restore` keeps the gait phase across a brief quiet frame. The tests in
+  `scripts/test/test_move_stride.py` and `scripts/test/test_movement_play_fix.py` solve the real R6
+  joint `Part1 = Part0 * C0 * Transform * C1^-1` from `StarterCharacter.rbxmx`; the old planted test
+  that modelled one leg length and passed at 1.000 could not see the clip Transform. See
+  `docs/MOVEMENT-PLAY-FIX-R3.md`.
 
 `scripts/test/test_move_stride.py` failed before this change and passes after it: the clip stride values,
 step separation, cadence, the stance foot holding still in the world at walk 18 and sprint 26 with the

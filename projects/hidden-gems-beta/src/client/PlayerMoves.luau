@@ -2,10 +2,11 @@
 -- StarterPlayerScripts/BetaClient/PlayerMoves
 -- Pass 85: sprint on the real Shift key with a phone button, and the owner's board button.
 -- The base walk speed is only ever stored and restored, never changed for everyone.
--- PASS 308: FEEL-PASS sprint start. On the rising edge of sprint: WalkSpeed 29 held for the first 0.20 s of
--- the 0.25 s burst and eased back to 26 by 0.25 s; the start beat lives in MovePose.BEAT (9), and the FOV +2
--- kick reads `HG_SprintBurst` over 0.25 s. Sprint will not hold when the move is backward relative to the
--- camera: `MoveDirection:Dot(camera.CFrame.LookVector) > -0.2` is required, else walk 18 and `HG_Sprint` false.
+-- PASS 308 / PLAY R2: FEEL-PASS sprint start. The start beat is the lean in MovePose.BEAT (9) and the
+-- FOV +2 kick that reads `HG_SprintBurst` over 0.25 s; the speed stays 26 (the old WalkSpeed 29 burst
+-- overshot the 25.5 / 26 lock in Play and is gone). Sprint will not hold when the move is backward
+-- relative to the camera: `MoveDirection:Dot(camera.CFrame.LookVector) > -0.2` is required, else walk 18
+-- and `HG_Sprint` false.
 -- The same check runs in the phone-stick trigger and every Heartbeat.
 -- PASS 333: STAMINA. 8.0 s of sprint drains the bar; at empty the player walks 18 until the bar is
 -- full. A 0.6 s pause with no sprint starts a 6.0 s refill. Walk 18, sprint 26 and the burst are
@@ -37,9 +38,9 @@ local Parkour = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("P
 
 local WALK_SPEED = Config.walkSpeed or 18
 local SPRINT_SPEED = Config.sprintSpeed or 26
-local BURST_SPEED = SPRINT_SPEED + 3 -- 26 -> 29
+local BURST_SPEED = SPRINT_SPEED -- Play R2: no 29 burst; the start effect is lean and FOV only
 local BURST_TIME = 0.25
-local BURST_HOLD = 0.20 -- hold 29 for the first 0.20 s, then ease back to 26 by 0.25 s
+local BURST_HOLD = 0.20 -- beat window for HG_SprintBurst; speed stays 26
 local BURST_EASE = BURST_TIME - BURST_HOLD
 local BACKWARD_DOT = -0.2
 

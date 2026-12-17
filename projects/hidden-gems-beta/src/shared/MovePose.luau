@@ -433,4 +433,70 @@ function MovePose.separationFor(speed: number, direction: string?): number
 	return ahead - behind
 end
 
+-- PLAY PROOF R2 FIX: the second Play pass measured walk separation 4.16 vs 2.04, sole 2.48 vs
+-- 1.03, planted share 0.057 (sprint 4.18 / 3.06 / 0.196) and lateral drift 0.878-1.058 studs on
+-- a back diagonal. The stock clip's hip Transform was still added on top of the hip C0 pitch, and
+-- a body-forward-only swing could not hold a diagonal or backpedal foot. These helpers give the
+-- stride writer a 2D travel-line swing axis, a full ground-distance phase and a capped swing angle.
+MovePose.AXIS_EASE = 0.30
+MovePose.MAX_SWING_ANGLE = 65.4
+
+-- The travel-line swing axis in the body frame: `along` is the body-forward part of the ground
+-- move and `lateral` is the body-right part. It is flipped into the forward hemisphere so a
+-- backpedal keeps the forward axis and a back diagonal swings on its diagonal line.
+function MovePose.travelAxis(along: number, lateral: number): (number, number)
+	local f = tonumber(along) or 0
+	local r = tonumber(lateral) or 0
+	if f < 0 then
+		f = -f
+		r = -r
+	end
+	local mag = math.sqrt(f * f + r * r)
+	if mag <= 1e-6 then
+		return 0, 1
+	end
+	return r / mag, f / mag
+end
+
+-- Ease the 2D swing axis toward its target over AXIS_EASE so a direction change does not flip
+-- the feet in one frame.
+function MovePose.axisStep(right: number, forward: number, targetRight: number, targetForward: number, dt: number): (number, number)
+	local r0 = tonumber(right) or 0
+	local f0 = tonumber(forward) or 1
+	local alpha = MovePose.alpha(tonumber(dt) or 0, MovePose.AXIS_EASE)
+	local r = r0 + ((tonumber(targetRight) or 0) - r0) * alpha
+	local f = f0 + ((tonumber(targetForward) or 1) - f0) * alpha
+	local mag = math.sqrt(r * r + f * f)
+	if mag <= 1e-6 then
+		return 0, 1
+	end
+	return r / mag, f / mag
+end
+
+-- Signed ground distance for the gait phase on the travel line: full ground distance, negative
+-- on a backward row so the stance sweep runs the other way. Every driven row advances by the
+-- travel speed, so the back-diagonal cadence is speed / cycleDistance (5.51 walk / 6.47 sprint).
+function MovePose.lockDistance(along: number, magnitude: number): number
+	if (tonumber(along) or 0) < 0 then
+		return -math.abs(tonumber(magnitude) or 0)
+	end
+	return math.abs(tonumber(magnitude) or 0)
+end
+
+-- Unit direction from the leg's top anchor to the sole in the body frame (x right, y up, z
+-- back), with the hip pitch on `offset` and the lift share added on top, capped at
+-- MAX_SWING_ANGLE so the swing sole stays inside the 1.03 +/-0.15 clip band on every row.
+function MovePose.legDirection(offset: number, lifted: number, axisRight: number, axisForward: number): (number, number, number)
+	local degrees = MovePose.hipFor(offset) + MovePose.GAIT.lift * (tonumber(lifted) or 0)
+	local cap = MovePose.MAX_SWING_ANGLE
+	if degrees > cap then
+		degrees = cap
+	elseif degrees < -cap then
+		degrees = -cap
+	end
+	local angle = math.rad(degrees)
+	local sinA = math.sin(angle)
+	return sinA * (tonumber(axisRight) or 0), -math.cos(angle), -sinA * (tonumber(axisForward) or 1)
+end
+
 return MovePose

@@ -238,23 +238,18 @@ class MovementPass3Test(unittest.TestCase):
         # Forward diagonals turn the body to face travel, so the projection is full speed.
         self.assertAlmostEqual(1.0, math.cos(math.radians(0.0)), places=6)
 
-    def test_published_cadence_matches_the_projected_phase_rate(self) -> None:
-        side_lean = float(re.search(r"local SIDE_LEAN = ([\d.]+)", self.runner_code).group(1))
-        self.assertIn("(math.abs(signed) / step) / MovePose.cycleDistance(speed, direction)",
-                      self.stride_code, "HG_StrideCadence must use the along-facing ground rate")
+    def test_published_cadence_matches_the_travel_line_phase_rate(self) -> None:
+        self.assertIn("(magnitude / step) / MovePose.cycleDistance(speed, direction)",
+                      self.stride_code, "HG_StrideCadence must use the travel-line ground rate")
+        self.assertIn("MovePose.lockDistance(signed, magnitude)", self.stride_code,
+                      "the phase must advance by the full ground distance on the travel line")
         self.assertNotIn("MovePose.cadenceFor(speed, direction)", self.stride_code,
                          "the old full-speed cadence over-reports on back diagonals")
         speed = 26.0
         direction = "backLeft"
-        angle = 135.0
-        rel = angle - side_lean * math.sin(math.radians(angle))
-        along = abs(math.cos(math.radians(rel))) * speed
         stride = self.gait.stride_for(speed, direction)
-        true_cadence = along / stride
-        self.assertAlmostEqual(3.98, true_cadence, places=2)
         self.assertAlmostEqual(6.47, speed / stride, places=2)
-        self.assertLess(true_cadence, (speed / stride) * 0.7,
-                        "the projected back-diagonal cadence must be clearly lower than speed/stride")
+        self.assertAlmostEqual(5.51, 18.0 / self.gait.stride_for(18.0, direction), places=2)
         # Straight forward/back: the body faces travel (or its opposite), so cadence is speed/stride.
         for direction, signed in (("forward", 1.0), ("back", -1.0)):
             cycle = self.gait.stride_for(speed, direction)

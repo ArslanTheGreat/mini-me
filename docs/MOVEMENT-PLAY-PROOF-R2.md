@@ -42,7 +42,7 @@ this pass only when the SAVE-LOCK is free and the map-audit chat is not in Studi
 | `GAIT.reach` / leg length | **2.0** studs | `MovePose.GAIT.reach`, `StarterCharacter.rbxmx` |
 | swing lift / sole rise | lift **55** degrees; sole **1.03 ±0.15** (0.88-1.18); forward sprint **1.167**, back walk **0.967** | `MovePose.GAIT.lift`, pass 4 |
 | planted share target | **0.70** or better; planted foot slides **2%** of a body step or less; old Play fail **0.205 walk / 0.194 sprint** | `docs/PROOF-CONTRACT.md`, pass 4 |
-| cadence `HG_StrideCadence` | forward 4.41/5.18; fwd diag 4.64/5.45; back 5.88/6.91; back diag **3.39/3.98** (walk/sprint); old wrong back-left sprint 6.47 | pass 4 |
+| cadence `HG_StrideCadence` | forward 4.41/5.18; fwd diag 4.64/5.45; back 5.88/6.91; back diag **5.51/6.47** (walk/sprint; Play proof R2 fix, old 3.39/3.98 was the one-axis model) | pass 4, R2 fix |
 | `HG_PoseDirection` | camera-relative heading, same names under any camera yaw on the flat plane; vertical camera reads screen-up (`flatYaw`) | pass 3, pass 4 round 03 |
 | back reversal | steady backpedal **180** by design; no sustained **46** degrees off travel; heading ease 0.12 s | `docs/BACK-REVERSAL-NOTE.md` |
 | sprint lean conflict | record both: repo truth 30-35, handoff 18-20, old Play about 15 | `docs/SPRINT-LEAN-CONFLICT.md` |
@@ -67,7 +67,7 @@ they exist: `HG_PoseDirection`, `HG_StrideCadence`, `HG_StrideActive`, `HG_PoseL
 | 04-sprint-gait | `.../04-sprint-gait` | side-on, knee height | start / contact / swing sole / held 26 at 8 s / stop | planted share, contact 2.51, sole, cadence 5.18, speed 26 held 8 s |
 | 05-rotated-camera | `.../05-rotated-camera` | camera yaw 90 degrees | W / S / W+A / S+A / A | camera-relative row names and scaled stride |
 | 06-back | `.../06-back` | behind and slightly above | forward / reversal start / back mid / back contact / stop | back speed 18, 180 by design, heading ease, contact 1.53/1.8825, cadence 5.88/6.91 |
-| 07-back-diagonal | `.../07-back-diagonal` | rear three-quarter | start / S+A walk / S+A sprint / S+D sprint / stop | 0.80 `[est]` row, contact 1.632/2.008, cadence 3.39/3.98, lateral slide |
+| 07-back-diagonal | `.../07-back-diagonal` | rear three-quarter | start / S+A walk / S+A sprint / S+D sprint / stop | 0.80 `[est]` row, contact 1.632/2.008, cadence 5.51/6.47, lateral slide <= 0.02 of a step |
 | 08-strafe | `.../08-strafe` | front fixed | A / D / A held / D held / stand | stock clip kept, `HG_StrideActive` false, facing 0, lean/bank |
 | 09-stride-pop | `.../09-stride-pop` | side-on, knee height | forward contact / first S frame / S steady / first S+A frame / S+A steady | stride offset pop 0.255 / 0.314 / 0.204 |
 | 10-heading-lag | `.../10-heading-lag` | any | W steady / first W+A frame / W+A steady / first A frame / A steady | `HG_Heading` vs `HG_PoseDirection` lag |
@@ -172,8 +172,8 @@ From rest press `S+A` (walk) and then `Shift+S+A`, then `Shift+S+D`. Frames:
 | --- | --- | --- | --- |
 | `HG_PoseDirection` | `backLeft` / `backRight`; kept row **0.80 [est]** | name and row match | other row |
 | contact separation | walk **1.632**, sprint **2.008** studs | within ±0.15 of each (this is the first real read of an `[est]` row; record the value even on a near miss) | outside ±0.15 studs |
-| `HG_StrideCadence` (sprint back diagonal) | **3.98** cycles/s along-facing (old wrong 6.47) | 3.8 to 4.2 | reads about 6.47 or outside 3.8 to 4.2 |
-| lateral diagonal slide | known rigid-R6 property: lateral part about **0.7888** of diagonal speed cannot be locked by the X-only hip writer | record the lateral slide in studs; note whether it is visible | not recorded |
+| `HG_StrideCadence` (back diagonal) | **5.51** walk / **6.47** sprint cycles/s on the 2D travel line (Play proof R2 fix; old 3.39 / 3.98 was the one-axis model) | 5.3 to 5.7 walk; 6.2 to 6.7 sprint | outside those bands |
+| lateral diagonal slide | **<= 0.02** of a step (<= 0.02 studs at the contact lock; Play proof R2 measured 0.878-1.058 studs before the 2D travel-line fix) | <= 0.02 of a step, no visible sideways slide | > 0.02 of a step or visible sideways slide |
 | facing | body keeps camera facing plus ±10 deg side lean; `SIDE_LEAN` 10 | facing stays on camera | body turns to face travel |
 
 ### Shot 08 - strafes keep the stock clip
@@ -198,8 +198,8 @@ and press `S+A` (forward-to-backLeft). Frames: `f01-pop-fwd-contact.jpg`,
 
 | number | target | pass | fail |
 | --- | --- | --- | --- |
-| forward-to-back offset jump | recorded record **0.255 walk / 0.314 sprint** at stride offset | record the observed pop on screen; no change is expected on this pass, record only | not recorded |
-| forward-to-backLeft jump | recorded **0.204 walk** | record the observed pop | not recorded |
+| forward-to-back offset jump | recorded record **0.255 walk / 0.314 sprint** at stride offset (Play proof R2 fix pins the clip Transform, keeps the phase and eases the axis; Play R2 read 1.29) | observed pop back at the recorded 0.255 / 0.314, no 1.29 snap, body pose holds | above the recorded pop or body pose breaks |
+| forward-to-backLeft jump | recorded **0.204 walk** (Play R2 read 0.85) | observed pop back at the recorded 0.204 | above the recorded pop |
 | look decision | one Play look for the owner decision | written in `proof.md` with "reads wrong / not visible" | not recorded |
 
 A visible short snap at the direction change is the known record, not a code fail. Fail only if

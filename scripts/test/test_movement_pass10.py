@@ -774,8 +774,10 @@ class MovementPass10Test(unittest.TestCase):
         self.assertAlmostEqual(2.0, self.n.reach, places=3)
         self.assertAlmostEqual(0.5, self.n.stance, places=3)
         self.assertAlmostEqual(55.0, self.n.lift, places=3)
-        # Start overshoot 29 is the PlayerMoves burst expression, logged not changed.
-        self.assertIn("SPRINT_SPEED + 3", self.n.burst_speed_expr)
+        # Start overshoot 29 is the old PlayerMoves burst expression; Play proof R2 merged it
+        # away, so the burst now starts at SPRINT_SPEED.
+        self.assertEqual("SPRINT_SPEED", self.n.burst_speed_expr)
+        self.assertNotIn("SPRINT_SPEED + 3", self.n.burst_speed_expr)
         self.assertAlmostEqual(26.0 + 3.0, 29.0)
         self.assertAlmostEqual(0.20, self.n.burst_hold, places=3)
         self.assertIn("start overshoot 29", report)

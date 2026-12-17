@@ -806,29 +806,29 @@ class MovementPass9Test(unittest.TestCase):
         self.assertLess(strafe, self.n.along_share)
 
     # ------------------------------------------------------------------ round 14 (cadence)
-    def test_cadence_rows_stay_along_facing_phase_rate(self) -> None:
-        self.assertIn("(math.abs(signed) / step) / MovePose.cycleDistance(speed, direction)",
+    def test_cadence_rows_stay_travel_line_phase_rate(self) -> None:
+        self.assertIn("(magnitude / step) / MovePose.cycleDistance(speed, direction)",
                       self.n.stride_code)
         self.assertNotIn("MovePose.cadenceFor(speed, direction)", self.n.stride_code)
-        side = self.n.side_lean
-        rel_left = 135.0 - side * math.sin(math.radians(135.0))
         driven = [
-            ("forward", 1.0, 4.41, 5.18),
-            ("forwardLeft", 1.0, 4.64, 5.45),
-            ("forwardRight", 1.0, 4.64, 5.45),
-            ("back", -1.0, 5.88, 6.91),
-            ("backLeft", math.cos(math.radians(rel_left)), 3.39, 3.98),
-            ("backRight", math.cos(math.radians(rel_left)), 3.39, 3.98),
+            ("forward", 4.41, 5.18),
+            ("forwardLeft", 4.64, 5.45),
+            ("forwardRight", 4.64, 5.45),
+            ("back", 5.88, 6.91),
+            ("backLeft", 5.51, 6.47),
+            ("backRight", 5.51, 6.47),
         ]
-        for direction, projection, walk_expected, sprint_expected in driven:
+        for direction, walk_expected, sprint_expected in driven:
             for speed, expected in ((18.0, walk_expected), (26.0, sprint_expected)):
                 dt = 1 / 60
-                step = projection * speed * dt
+                distance = speed * dt
                 stride = self.n.stride_for(speed, direction)
-                phase = self.n.gait_phase(0.0, step, speed, direction)
-                self.assertAlmostEqual(phase, (step / stride) % 1, places=9)
-                measured = abs(step / stride) / dt
-                published = abs(projection * speed) / stride
+                signed = (-distance if direction in ("back", "backLeft", "backRight")
+                          else distance)
+                phase = self.n.gait_phase(0.0, abs(signed), speed, direction)
+                self.assertAlmostEqual(phase, (distance / stride) % 1, places=9)
+                measured = abs(distance / stride) / dt
+                published = speed / stride
                 self.assertAlmostEqual(measured, published, places=6, msg=f"{direction} {speed}")
                 self.assertAlmostEqual(expected, published, delta=0.02, msg=f"{direction} {speed}")
         self.assertAlmostEqual(6.47, 26 / self.n.stride_for(26, "backLeft"), delta=0.01)
@@ -960,7 +960,8 @@ class MovementPass9Test(unittest.TestCase):
         self.assertNotIn("FieldOfView", self.n.pose_code)
         moves = code(PLAYER_MOVES.read_text(encoding="utf-8"))
         self.assertIn("local SPRINT_SPEED = Config.sprintSpeed or 26", moves)
-        self.assertIn("local BURST_SPEED = SPRINT_SPEED + 3", moves)
+        self.assertIn("local BURST_SPEED = SPRINT_SPEED", moves)
+        self.assertNotIn("BURST_SPEED = SPRINT_SPEED + 3", moves)
         self.assertIn("local BURST_HOLD = 0.20", moves)
         runbook = RUNBOOK.read_text(encoding="utf-8")
         self.assertIn("25.5 to 26.5", runbook)
@@ -983,7 +984,7 @@ class MovementPass9Test(unittest.TestCase):
                         "RusticShapes.luau is missing")
         move_doc = MOVE_DOC.read_text(encoding="utf-8")
         for needle in ("screen-up axis", "LookVector.Y", "world forward (yaw 0)",
-                       "HG_PoseSide", "after `turn` and `walkReverse`", "back-left sprint 3.98",
+                       "HG_PoseSide", "after `turn` and `walkReverse`", "back-left sprint 6.47",
                        "[est], midpoint", "HG_PoseStride", "HG_PoseYaw", "camera-relative eased heading",
                        "input.heading", "one-frame", "state.yaw", 'MovePose.EASE["turn"]',
                        "world-axis fallback", "prevLean"):
