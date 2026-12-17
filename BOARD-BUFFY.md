@@ -1,5 +1,12 @@
 ### [2026-12-17 01:27] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 13: PickaxeCarry.step handles an invalid BLEND_SECONDS (TEST ONLY)**
+
+step divided by PickaxeCarry.BLEND_SECONDS directly, so a zero, negative, NaN or infinite blend time produced a broken rate and weight.
+step now reads the blend time, falls back to 0.2 s when it is invalid, and divides by the safe value. Focused pass 12 round 13 test passes; all 436 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:27] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 12: PickaxeCarry.step sanitizes a corrupted blend weight (TEST ONLY)**
 
 A NaN or infinite state weight made both comparisons false and wrote a NaN eased value into the grip joint every frame.

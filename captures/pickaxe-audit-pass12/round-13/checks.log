@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 12 ROUND 13
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass12_round13.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round13  # before fix
+F
+======================================================================
+FAIL: test_step_guards_invalid_blend_seconds (scripts.test.test_pickaxe_pass12_round13.PickaxePass12Round13Test.test_step_guards_invalid_blend_seconds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass12_round13.py", line 17, in test_step_guards_invalid_blend_seconds
+    self.assertIn("local blend = tonumber(PickaxeCarry.BLEND_SECONDS)", fn)
+AssertionError: 'local blend = tonumber(PickaxeCarry.BLEND_SECONDS)' not found in 'function PickaxeCarry.step(dt)\n\tlocal st = state\n\tif not st then\n\t\treturn\n\tend\n\tlocal character, tool = st.character, st.tool\n\tif not character or not tool then\n\t\tstate = nil\n\t\treturn\n\tend\n\tlocal joint = resolve(st)\n\tif not joint then\n\t\tif tool.Parent ~= character or not character.Parent then\n\t\t\trestore(st)\n\t\t\tstate = nil\n\t\t\tclearAttributes(character, tool)\n\t\tend\n\t\treturn\n\tend\n\tlocal target = PickaxeCarry.targetFor(tool, character)\n\t\n\tif type(st.weight) ~= "number" or st.weight ~= st.weight or st.weight == math.huge or st.weight == -math.huge then\n\t\tst.weight = 0\n\tend\n\tif st.weight < 0 then\n\t\tst.weight = 0\n\telseif st.weight > 1 then\n\t\tst.weight = 1\n\tend\n\tlocal step = tonumber(dt)\n\tif not step or step ~= step or step < 0 then\n\t\tstep = 0\n\tend\n\tif step == math.huge then\n\t\tstep = 0\n\tend\n\tlocal rate = dt and (step / PickaxeCarry.BLEND_SECONDS) or 0\n\trate = if type(rate) == "number" and rate == rate and rate ~= math.huge then rate else 0\n\tif target > st.weight then\n\t\tst.weight = math.min(1, st.weight + rate)\n\telseif target < st.weight then\n\t\tst.weight = math.max(0, st.weight - rate)\n\tend\n\tlocal weight = st.weight\n\tlocal eased = weight * weight * (3 - 2 * weight)\n\tst.carrying = target == 1 and weight > 0\n\tif weight <= 0 then\n\t\tjoint.C0 = st.restC0\n\t\tcharacter:SetAttribute("HG_PickCarry", 0)\n\t\tcharacter:SetAttribute("HG_PickCarryState", "grip")\n\t\treturn\n\tend\n\t\n\tif not finiteCFrame(st.arm.CFrame) or not finiteCFrame(st.torso.CFrame) then\n\t\tjoint.C0 = st.restC0\n\t\tcharacter:SetAttribute("HG_PickCarry", 0)\n\t\tcharacter:SetAttribute("HG_PickCarryState", "grip")\n\t\treturn\n\tend\n\t\n\tif not finiteCFrame(joint.C1) then\n\t\tjoint.C0 = st.restC0\n\t\tcharacter:SetAttribute("HG_PickCarry", 0)\n\t\tcharacter:SetAttribute("HG_PickCarryState", "grip")\n\t\treturn\n\tend\n\tlocal carryC0 = st.arm.CFrame:Inverse() * st.torso.CFrame * PickaxeCarry.carryHandleCFrame() * joint.C1\n\tjoint.C0 = st.restC0:Lerp(carryC0, eased)\n\tlocal pose = if weight <= 0 then "grip" elseif target == 1 and weight >= 1 then "carry" elseif target == 1 then "blend" else "swing"\n\tcharacter:SetAttribute("HG_PickCarry", weight)\n\tcharacter:SetAttribute("HG_PickCarryState", pose)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round13  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p12_pickaxe.py 13  # after fix
+----------------------------------------------------------------------
+Ran 436 tests in 0.324s
+
+OK

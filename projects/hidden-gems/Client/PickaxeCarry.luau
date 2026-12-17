@@ -241,7 +241,12 @@ function PickaxeCarry.step(dt)
 	if step == math.huge then
 		step = 0
 	end
-	local rate = dt and (step / PickaxeCarry.BLEND_SECONDS) or 0
+	-- Pass 12 round 13: a bad blend time falls back to 0.2 s instead of dividing by zero or infinity.
+	local blend = tonumber(PickaxeCarry.BLEND_SECONDS)
+	if not blend or blend ~= blend or blend <= 0 or blend == math.huge then
+		blend = 0.2
+	end
+	local rate = dt and (step / blend) or 0
 	rate = if type(rate) == "number" and rate == rate and rate ~= math.huge then rate else 0
 	if target > st.weight then
 		st.weight = math.min(1, st.weight + rate)
