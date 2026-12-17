@@ -3170,7 +3170,7 @@
     "Crest light brightness is source-tested only; check on TahaLaptop that the cavern mouth still reads clearly without a wide glare at night."
   ],
   "source_hash": "11cdc36029c34eadc35bd8ba179a5300d71fa0e450f915131c79f75480d9baf9",
-  "content_hash": "b9d4ef1d00e14de14fd643ca5389a5412ce978e5e8fd5c3f51ed9f70bf09a7a2",
+  "content_hash": "0d0101afab7363dffd13de969470cb169ca26eac0c3b60d917805cbaf5949e54",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
