@@ -125,6 +125,8 @@ ToolUse.start()
 local remote = LAST_REMOTE
 remote.OnServerEvent:Fire(p, "lantern")
 want(p:GetAttribute("LanternOn") == true, "first lantern use lights")
+-- Pickaxe pass 7 round 6 (6c12795c): a non-positive Cooldown clamps to 1, so advance past it.
+CLOCK = 1
 remote.OnServerEvent:Fire(p, "lantern")
 want(p:GetAttribute("LanternOn") == true, "second lantern use keeps it lit")
 want(#DELAYED == 2, "two timers queued, got " .. tostring(#DELAYED))

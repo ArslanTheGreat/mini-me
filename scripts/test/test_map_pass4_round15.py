@@ -161,6 +161,8 @@ gearOpen.Fire = function(self, ...) self.Event:Fire(...) end
 deepWellOpen.Fire = function(self, ...) self.Event:Fire(...) end
 
 local ReplicatedStorage = newInstance("ReplicatedStorage", "ReplicatedStorage")
+-- Round 13 close (4badffcd): DeepWellClient waits for remotes with FindFirstChild.
+remotes.Parent = ReplicatedStorage
 ReplicatedStorage.WaitForChild = function(self, name, timeout)
   if name == "Shared" then return Shared end
   if name == "DeepWellRemotes" then return remotes end

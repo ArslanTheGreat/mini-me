@@ -86,7 +86,8 @@ Enum = setmetatable({}, { __index = function() return setmetatable({}, { __index
 local RS = newInstance("ReplicatedStorage", "ReplicatedStorage")
 local ServerStorage = newInstance("ServerStorage", "ServerStorage")
 local StarterPack = newInstance("StarterPack", "StarterPack")
-local Players = { _players = {}, PlayerAdded = signal(), GetPlayers = function(self) return self._players end }
+-- Pickaxe pass 6 round 18 (f2201547): ToolOwn.start cleans equipBusy on PlayerRemoving.
+local Players = { _players = {}, PlayerAdded = signal(), PlayerRemoving = signal(), GetPlayers = function(self) return self._players end }
 
 local Tools = {
   IDS = { "pickaxe", "sack", "lantern", "spyglass", "shield", "bandage" },

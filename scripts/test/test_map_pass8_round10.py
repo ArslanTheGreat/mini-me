@@ -17,7 +17,9 @@ class MapPass8Round10(unittest.TestCase):
     def test_width_is_clamped_to_the_viewport_with_a_margin(self) -> None:
         self.assertIn("local viewport = camera and camera.ViewportSize or Vector2.new(320, 568)", self.layout)
         self.assertIn("local width = math.min(566, math.max(280, viewport.X - 24))", self.layout)
-        self.assertIn("panel.Size = UDim2.fromOffset(width, 96)", self.layout)
+        # Round 13 close (4badffcd): narrow phones get a taller panel for wrapped quest text.
+        self.assertIn("local narrow = width < 460", self.layout)
+        self.assertIn("panel.Size = UDim2.fromOffset(width, narrow and 114 or 96)", self.layout)
         self.assertIn("field.Size = UDim2.fromOffset(width, 118)", self.layout)
         self.assertIn("guidePanel.Size = UDim2.fromOffset(width, guideHeight)", self.layout)
 
@@ -29,7 +31,8 @@ class MapPass8Round10(unittest.TestCase):
     def test_camera_swap_and_resize_rebind_layout(self) -> None:
         bind = self.raw[self.raw.index("local function bindCamera()"):self.raw.index("if workspace.GetPropertyChangedSignal then")]
         self.assertIn("if cameraConnection then\n\t\tcameraConnection:Disconnect()", bind)
-        self.assertIn('cameraConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)', bind)
+        # Round 13 close (4badffcd): ViewportSize connects checkViewport, not layout directly.
+        self.assertIn('cameraConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(checkViewport)', bind)
         self.assertIn("if workspace.GetPropertyChangedSignal then\n\tworkspace:GetPropertyChangedSignal(\"CurrentCamera\"):Connect(bindCamera)", self.raw)
         self.assertIn("end\nbindCamera()", self.raw)
         self.assertLess(self.raw.index("bindCamera()"), self.raw.index("RunService.RenderStepped:Connect"))

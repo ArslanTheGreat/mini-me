@@ -227,7 +227,8 @@ task = {
 }
 
 local function newPlayer(name, userId)
-  local p = { Name = name, UserId = userId, Parent = {}, _attrs = {} }
+  -- Pass 10 round 6 (7beb725a): a live player is parented to Players, so the load guard runs.
+  local p = { Name = name, UserId = userId, Parent = PlayersMock, _attrs = {} }
   function p:SetAttribute(k, v) self._attrs[k] = v end
   function p:GetAttribute(k) return self._attrs[k] end
   return p

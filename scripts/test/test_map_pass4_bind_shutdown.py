@@ -141,10 +141,10 @@ end)()
 """
 
 SPEC_BIND = r"""
-local first = Save.bindShutdown()
-local second = Save.bindShutdown()
-want(first == true, "first bind returns true")
-want(second == false, "second bind is refused")
+-- Round 12 close (b8d5b427): Save binds on module load, so the explicit call is the second bind.
+want(#BINDS == 1, "module load binds one BindToClose callback, got " .. tostring(#BINDS))
+want(Save.bindShutdown() == false, "explicit bind after module-load bind is refused")
+want(Save.bindShutdown() == false, "second explicit bind is refused")
 want(#BINDS == 1, "one BindToClose callback, got " .. tostring(#BINDS))
 local flushed = 0
 Save.flush = function() flushed += 1 end
@@ -188,14 +188,14 @@ class MapPass4BindShutdown(unittest.TestCase):
         self.assertLess(self.start.index("Save.bindShutdown()"), self.start.index("applyPalette()"))
         self.assertLess(self.start.index("Save.bindShutdown()"), self.start.index("DeepWell.start()"))
 
-    def run_spec(self, spec: str, marker: str) -> None:
+    def run_spec(self, spec: str, marker: str, before: str = "") -> None:
         binary = luau_binary()
         if not binary:
             self.skipTest("no luau binary: run bash scripts/setup_tools.sh luau")
         source = SETUP.replace("__SAVE_SOURCE__", self.save) + spec
         with tempfile.TemporaryDirectory() as folder:
             path = pathlib.Path(folder) / "bind.spec.luau"
-            path.write_text(SHIM + "\n" + source, encoding="utf-8")
+            path.write_text(SHIM + "\n" + before + source, encoding="utf-8")
             run = subprocess.run([binary, str(path)], cwd=folder, capture_output=True, text=True, timeout=30)
         self.assertEqual(0, run.returncode, run.stdout + run.stderr)
         self.assertIn(marker, run.stdout)
@@ -204,7 +204,9 @@ class MapPass4BindShutdown(unittest.TestCase):
         self.run_spec(SPEC_BIND, "PASS4 BIND SHUTDOWN OK")
 
     def test_bind_shutdown_waits_for_bind_to_close_and_binds_once(self) -> None:
-        self.run_spec(SPEC_NO_BIND, "PASS4 BIND SHUTDOWN LATE OK")
+        # Round 12 close (b8d5b427) binds at module load; clear BindToClose before the load
+        # so this spec proves the late-bind path still waits for it and binds once.
+        self.run_spec(SPEC_NO_BIND, "PASS4 BIND SHUTDOWN LATE OK", before="game.BindToClose = nil\n")
 
 
 if __name__ == "__main__":

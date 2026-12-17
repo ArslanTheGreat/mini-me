@@ -26,7 +26,8 @@ runDelay(1)
 want(balanceLabel.Text == "SHARDS 120", "retry applies fresh balance, got " .. tostring(balanceLabel.Text))
 want(string.find(pityLabel.Text, "7/40", 1, true) ~= nil, "retry applies fresh pityA: " .. tostring(pityLabel.Text))
 want(string.find(pityLabel.Text, "1/200", 1, true) ~= nil, "retry applies fresh pityS: " .. tostring(pityLabel.Text))
-want(costLabel.Text == "NEED 450 SHARDS  (90)", "cost line still shows the refusal, got " .. tostring(costLabel.Text))
+-- Pass 10 round 5 (7beb725a): applyState resets the cost line to the default after a refusal.
+want(costLabel.Text == "COST 50 PER PULL", "fresh state resets the cost line, got " .. tostring(costLabel.Text))
 print("PASS8 R4 RETRY OK")
 """
 

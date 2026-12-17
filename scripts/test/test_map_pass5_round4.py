@@ -172,10 +172,12 @@ profile.lastBuy = "stone pickaxe"
 """
 
 SPEC_LEAVE_SAVES = r"""
-local first = Save.bindShutdown()
-want(first == true, "first bindShutdown binds")
-want(#PLAYER_HANDLERS == 1, "one PlayerRemoving hook, got " .. tostring(#PLAYER_HANDLERS))
-want(#BINDS == 1, "one BindToClose hook")
+-- Round 12 close (b8d5b427): Save binds PlayerRemoving and BindToClose on module load.
+want(#PLAYER_HANDLERS == 1, "one PlayerRemoving hook on module load, got " .. tostring(#PLAYER_HANDLERS))
+want(#BINDS == 1, "one BindToClose hook on module load, got " .. tostring(#BINDS))
+want(Save.bindShutdown() == false, "explicit bindShutdown after module-load bind is refused")
+want(#PLAYER_HANDLERS == 1, "still one PlayerRemoving hook, got " .. tostring(#PLAYER_HANDLERS))
+want(#BINDS == 1, "still one BindToClose hook, got " .. tostring(#BINDS))
 PLAYER_HANDLERS[1](player)
 want(UPDATE_CALLS == 1, "leaving runs one immediate save write, got " .. tostring(UPDATE_CALLS))
 local saved = DATA["Player_101"]
@@ -189,9 +191,11 @@ print("PASS5 R4 LEAVE SAVES OK")
 """
 
 SPEC_NO_DOUBLE = r"""
-want(Save.bindShutdown() == true, "first bindShutdown binds")
-want(Save.bindShutdown() == false, "second bindShutdown is refused")
-want(Save.bindShutdown() == false, "third bindShutdown is refused")
+-- Round 12 close (b8d5b427): already bound on module load; repeated calls stay refused.
+want(#PLAYER_HANDLERS == 1, "PlayerRemoving is connected once on module load, got " .. tostring(#PLAYER_HANDLERS))
+want(#BINDS == 1, "BindToClose is connected once on module load, got " .. tostring(#BINDS))
+want(Save.bindShutdown() == false, "first explicit bindShutdown is refused")
+want(Save.bindShutdown() == false, "second explicit bindShutdown is refused")
 want(#PLAYER_HANDLERS == 1, "PlayerRemoving is connected once, got " .. tostring(#PLAYER_HANDLERS))
 want(#BINDS == 1, "BindToClose is connected once, got " .. tostring(#BINDS))
 local stranger = newPlayer("Stranger", 999)

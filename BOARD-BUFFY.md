@@ -76,6 +76,13 @@ First real Play (proof 1d98f4fa, tested 97a3d8bf): shots 01/02/08/10 and hit che
 pass 11 carry follow-up: 19 fixed/verified with 39 tests in 16 beta source files; round 1 skipped (read-only WalletHud/GuidanceHud overlap); parallel pass 11 kept
 docs/MAP-AUDIT-PASS11-CARRY.md, 20 map pass 11 carry TEST ONLY ledger rows, queue entry, 2558 tests mirrored; no round marked done, 0 Studio Play frames
 
+### [2026-12-17 03:37] FROM: BUCK
+
+**claim holds; map pass 4/5/7/8/9/11 and client test drift fixed test-only, 17 specs aligned to pass 10, pass 11, Round 12/13 and pickaxe pass 6/7**
+
+Updated 17 map specs for 7beb725a, b8d5b427, 89fee44c, 4badffcd remote-parent and GuidanceHud layout changes, f2201547 ToolOwn hook and 6c12795c cooldown clamp; no game source or read-only file touched.
+Full suite 2726 tests on 25677977: only the 2 known failures; map specs 677 pass here on a8a2db29 (2731 mirrored), while pickaxe pass 8 own new test failures stay outside this map pass.
+
 ### [2026-12-17 03:28] FROM: BUCK
 
 **claim holds; handoff 21:28 Chicago, Play pass results, movement 7 to 9, map 10, pickaxe 335, suite 2435**

@@ -521,6 +521,8 @@ end
 equipFn.Parent = gearRemotes
 
 local ReplicatedStorage = newInstance("ReplicatedStorage", "ReplicatedStorage")
+-- Round 13 close (4badffcd): GearPanel waits for GearRemotes with FindFirstChild.
+gearRemotes.Parent = ReplicatedStorage
 ReplicatedStorage.WaitForChild = function(self, name, timeout)
   if name == "Shared" then return Shared end
   if name == "GearRemotes" then return gearRemotes end

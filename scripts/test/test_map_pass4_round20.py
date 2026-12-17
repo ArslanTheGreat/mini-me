@@ -156,6 +156,8 @@ for _, name in ipairs({ "State", "Best", "Clear", "Equip" }) do
   fn.Parent = gearRemotes
 end
 local ReplicatedStorage = newInstance("ReplicatedStorage", "ReplicatedStorage")
+-- Round 13 close (4badffcd): GearPanel waits for GearRemotes with FindFirstChild.
+gearRemotes.Parent = ReplicatedStorage
 ReplicatedStorage.WaitForChild = function(self, name)
   if name == "Shared" then return Shared end
   if name == "GearRemotes" then return gearRemotes end

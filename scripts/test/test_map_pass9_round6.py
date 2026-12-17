@@ -61,6 +61,8 @@ class MapPass9Round6(unittest.TestCase):
         first, rest = rush.split("\n", 1)
         prelude = (
             'local guideGui = newInstance("ScreenGui", "GuideHud")\n'
+            '-- Pass 10 round 18 (7beb725a): a live ScreenGui starts Enabled, so guideOpen reads it.\n'
+            "guideGui.Enabled = true\n"
             'guideGui:SetAttribute("FieldGuide", false)\n'
             "guideGui.Parent = playerGui\n"
             'local fieldGuide = newInstance("Frame", "FieldGuide")\n'

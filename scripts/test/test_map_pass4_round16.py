@@ -197,6 +197,9 @@ for _, name in ipairs({ "State", "Best", "Clear", "Equip" }) do
 end
 
 local ReplicatedStorage = newInstance("ReplicatedStorage", "ReplicatedStorage")
+-- Round 13 close (4badffcd): the clients wait for remotes with FindFirstChild.
+deepRemotes.Parent = ReplicatedStorage
+gearRemotes.Parent = ReplicatedStorage
 ReplicatedStorage.WaitForChild = function(self, name, timeout)
   if name == "Shared" then return Shared end
   if name == "DeepWellRemotes" then return deepRemotes end
