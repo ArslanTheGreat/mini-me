@@ -1,0 +1,81 @@
+# Movement audit pass 17 - 20 rounds on non-finite pose and clip inputs, pause and FOV state, WalkSpeed and step-lift guards, probes, double jump, wind, shoulder pitch, stance HipHeight and foot dust (repo side)
+
+Owner: movement stream (Buffy). Repo: `ArslanTheGreat/mini-me`, BETA project
+`projects/hidden-gems-beta`. No place save, no publish, no Studio edit. Every round is
+**TEST ONLY**: Studio is not reachable from this cloud chat, no new Studio Play frame was
+captured here and no new Play claim is made. Times and dates in this report are Central
+(Chicago) time. The locked movement baseline in `docs/BASELINE-MOVEMENT.md` (walk 18,
+sprint 26, turn, walkReverse, rigidity, walk clip id) is unchanged and
+`python3 scripts/baseline.py verify` passes. Sprint lean, `BACKWARD_DOT` and the gait fix
+`8231eeb9` values stay untouched. Pass 16 is closed on `main`; pass 17 is the next free
+movement audit number. Pass 15 has no landed movement doc or test on main, so priors are
+passes 1 to 14 and pass 16.
+
+## What pass 17 audited
+
+Pass 16 landed on `main`; pass 17 audits fresh faults in the movement lane after pass 16 and
+does not repeat rounds 1 to 16:
+(1) the HL/LM map copy of `MovePose.luau` was left behind when pass 16 fixed BETA, so
+`test_hl_lm_parity` failed;
+(2) `MovePose.shortest`, `turnToward`, `easeHeadingYaw` and `ease` pass NaN or infinite
+yaw or values through to pose state and attributes;
+(3) `MovePose.step` lets a non-finite `speed`, `moveX` or `moveZ` poison `trueSpeed`,
+`speed`, lean and published pose values;
+(4) the `MovePoseRunner.tick` pause block resets speed and lean but leaves sprint, `outSprint`
+and `outFov` stale, so a paused body publishes sprint FOV 78 while the camera is base 70;
+(5) `MovePoseRunner.easeFov` accepts non-finite sprint, FOV or kick state and unclamped
+sprint, which can publish or write a NaN camera FOV;
+(6) `MovePoseRunner.tick` falls back to a non-finite `humanoid.WalkSpeed` for speed and body
+speed;
+(7) `MovePoseRunner.stepLiftTarget` accepts non-finite speed, move or root position and builds
+NaN raycast origins and directions;
+(8) `MoveClip.directionFor`, `phaseStep`, `settleScale`, `warpPhase` and `swingAt` turn NaN
+or infinite angles, dt, speed, phase or time into NaN direction or poses;
+(9) `PlayerMoves.sprintAllowed` treats a NaN camera look or move vector as backward and
+denies sprint instead of falling back to allowed;
+(10) `PlayerMoves.bindJump` connects a new `StateChanged` handler on every respawn without
+disconnecting the old one, so dead connections accumulate;
+(11) `PlayerMoves.JumpRequest` runs double jump on a dead, NaN-health, seated or ragdolled
+body, and writes a NaN jump velocity for a NaN JumpPower or JumpHeight;
+(12) `PlayerMoves.probeVault` and `probeClimbWall` accept non-finite root position, move or
+look vectors and build NaN raycast directions;
+(13) `SprintWind.movementDirection`, `follow` and `buildHost` accept non-finite root
+position, velocity or look and build NaN host CFrames;
+(14) `MoveFeel.clipPitch` passes a non-finite joint Transform into shoulder extra angle and
+C0 write, and `armFrame` accepts an infinite sprint speed;
+(15) `StancePoseRunner.capture` accepts a non-finite HipHeight and `round2` publishes NaN
+stance pose attributes;
+(16) `FootDust.canStep` accepts infinite speed and `step` accepts a non-finite root position
+or velocity;
+(17) `PlayerMoves.stepSprint` lets a non-finite Heartbeat dt into Parkour, stamina, burst
+timing and touch hold timing.
+
+No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprint), no
+`BACKWARD_DOT` (`-0.2`), no `BURST_SPEED` and no `8231eeb9` gait fix value changed. No
+`Right Shoulder.Transform` write exists in any movement file. No Studio Play ran here.
+
+## Closed numbers used in pass 17
+
+| item | value | source |
+| --- | --- | --- |
+| walk speed | **18** locked | `docs/BASELINE-MOVEMENT.md`, `MovePose.WALK_SPEED` |
+| sprint speed | **26** locked, must hold **8 s** | `docs/BASELINE-MOVEMENT.md` |
+| clip stride per cycle | walk **4.08**, sprint **5.02** | `MovePose.STRIDE` |
+| gait rows | reach **2.0**, stance **0.5**, lift **55** | `MovePose.GAIT` |
+| direction kept rows | forward 1.00, forward diagonals 0.95, strafes 0.85, back diagonals 0.80, back 0.75 | `MovePose.ANGLES` |
+| sprint lean | **3** walk / **8** sprint (owner call open) | `MovePose.LEAN` |
+| backward gate | `BACKWARD_DOT = -0.2` (owner call open) | `PlayerMoves.luau` |
+| gait fix | `8231eeb9` values untouched; `BURST_SPEED = SPRINT_SPEED` | `PlayerMoves.luau` |
+| FOV | **70 -> 78** over **0.4 s**, kick **4** / **0.25 s**; local only; restore base **70** on pause and detach | `MovePose.FOV`, `MovePoseRunner.easeFov` |
+| heading ease / yaw ease | heading **0.12 s**, row yaw **0.18 s**, body turn **360** deg/s | `MovePoseRunner.turn`, `MovePose.EASE.turn` |
+| R6 rig | `R6` only, `Left Hip`/`Right Hip` + `Right Shoulder` `C0` only, never `Right Shoulder.Transform` | `MoveStride.luau`, `PickaxeSwing.luau` |
+| runner layout | **735** lines, pinned lines **193/194** and **535/536**, guarded `MovePose` lines `[35,115,143,149,193,196]` | pass 1 to 16 tests |
+
+## Round log
+
+### Round 01 - Tree, rebase, locked baseline, priors and counts
+**Roasted:** started from `origin/main` `01135f43` (state and boards) after `a4640c26` (pickaxe pass 10 round 20); the restored local placeholder worktree was replaced by a fresh clone of `ArslanTheGreat/mini-me` onto `main`. Priors passes 1 to 14 and 16 exist; pass 15 has no landed movement report on main. `python3 scripts/baseline.py verify` prints `BASELINE OK`. Runner is 735 lines; pinned runner lines 193/194 and 535/536 and guarded `MovePose` lines `[35,115,143,149,193,196]` are in place. The full suite on current main ran 3096 tests, 309 skipped, 5 failures: 2 count-mirror, `test_hl_lm_parity` MovePose map copy, old headingless commits, BOARD-BOOFY silence. Pass 17 is TEST ONLY; no Studio Play frame was captured here. The first draft of the pass 17 guard test failed before this report existed.
+**Fixed:** none (setup and report scaffold).
+**Verified:** TEST ONLY. Baseline OK; prior reports intact; `test_movement_pass17.py` round 01 fails first without the report and passes with it.
+**New problems:** none from the tree; fresh faults are audited in rounds 02 to 18.
+

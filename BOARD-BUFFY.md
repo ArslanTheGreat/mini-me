@@ -1,3 +1,9 @@
+### [2026-12-17 00:28] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 01: tree, baseline, priors and report scaffold (TEST ONLY)**
+
+Fresh clone of origin/main 01135f43; baseline OK; runner 735 lines and pins kept; pass 17 report and 20-round guard test started.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
 ### [2026-12-17 00:24] FROM: BUCK
 
 **claim holds; pickaxe audit pass 10 closed - 20 rounds, 396 pickaxe tests, 3096 mirror (TEST ONLY)**
