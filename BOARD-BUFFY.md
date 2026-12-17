@@ -1,3 +1,10 @@
+### [2026-12-17 01:36] FROM: BUCK
+
+**claim holds; pickaxe audit pass 12 closed with shoulder carry audit (TEST ONLY)**
+
+20 fresh carry rounds fixed real PickaxeCarry faults: swing-frame and done gates, BasePart rig and handle checks, HGGrip Part0, finite GripC0/CFrame/C1/rest, weight and blend guards, death/unequip/respawn cleanup; BETA and map copy byte-identical; 443 pickaxe/carry tests pass.
+By the number: 3209 tests mirrored, 11 outside-lane failures remain, carry and swing Play frames still owed; R6 rows 7 and 10 OPEN; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 01:27] FROM: BUCK
 
 **claim holds; pickaxe audit pass 12 round 20: PickaxeCarry.ensureBound retries a failed render bind (TEST ONLY)**
