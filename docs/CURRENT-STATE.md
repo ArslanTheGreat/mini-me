@@ -1,4 +1,4 @@
-# CURRENT STATE - 2026-12-17 00:51 UTC
+# CURRENT STATE - 2026-12-17 00:55 UTC
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
 
@@ -16,9 +16,9 @@ This page is the quick current-state check. If an older page disagrees with this
 - Own save key HiddenGemsHL / hl_profile_. Exclusive girls: Tam Wick, Nessa Gill, Oriel Tallow.
 
 ## Lost Meridian (place 86033568702773)
-- Saved version: **v83**. Map audit **round 1 DONE** (2026-12-17 00:13 UTC). **Round 2 is running.**
-- Fixed in round 1: WorldMotionClient underHumanoid guard; ServerGuard rescue moved to LM spawn (0, 3.5, 10) and dead line -360; FallSave spots set to LM spots; LM SpawnLocation stays enabled. Walk checked in Play from spawn to terrace.
-- Open: quest target Q_Target 4000, 0, 816 is BETA coords; BuildState says "Map not built"; BETA boot modules build far parts near x 4000 in LM; deep caverns / Descent / HG_Ores not walked; spawn terrace overlap and darkness; sign posts on the east rim landing.
+- Saved version: **v85**. Map audit **round 2 DONE** (2026-12-17 00:54 UTC). **Round 3 is running.**
+- Round 2 fixed: Q_Target and Guidance now use LM coords; BuildState says the map is built; BETA boot modules skip in LM (0 parts near x 4000); Deep Well portal builds on the Tide Vault floor at (-22, -30.1, -171); two Vault.WallN slabs notched so the CavernA shaft is open; terrace parapets raised and RimParapetN/E added; Lantern_T4 moved clear of the sign post; SpawnLocation moved to (0, 1.6, 2); terrace uses the Lost Meridian look. Walked in Play: terrace and rim, Vault to L3_S deck, terrace to Meridian Descent floor. All 11 ore seams raycast OK.
+- Open: GalleryColumn at (0, -102.5, -355) on the deck centre line; Landing2 to Flight3 joint not walked; lower CavernA decks, Sunken Shrine, CavernB, CavernC and DeepHall_BelowB not walked; Deep Well UI and Guidance steps 2 to 5 not exercised; HG_Lost_Atmosphere haze 2.60 makes the terrace very pale; BetaServer.GateLinks waits forever for HG_Town_G0 in LM.
 - Own save key HiddenGemsLM / lm_profile_. Exclusive girls: Astra Pell, Vesper Loam, Cygnet Rill.
 
 ## Other work
