@@ -24,3 +24,10 @@
 - Fix: Add STRAFE_RUN_LEAN 0.35 and add strafe * run * strafeRunLean * strafeLean * carryWeight to side after the strafe push accent.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round03.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 04: Turn run sway boost
+
+- Fault: Turning at sprint speed used the same bank as a walk turn, so fast turns read weak.
+- Fix: Add TURN_RUN_SWAY 0.4 and add turn * run * turnRunSway * turnSway * carryWeight to side after the turn bank and lag.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round04.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
