@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:10 Central (Thursday) - card pass 4 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 4 rounds closed on the repo side: card face bevel/art top/badge edge/rarity word stroke/band foot, card back edge and inset, grid width floor and PARTY title stroke, reveal name stroke and hint inset, tap page band foot/divider/facts stroke/heading clean/rarity guard, level cap 999, bad art id guard, whitespace name floor, clean ability text and pass 4 guard. 178 focused card tests OK (skipped=31); 0 Studio Play frames; checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 14:04 Central (Thursday) - pickaxe feel pass 3 closed on the repo side (TEST ONLY)
 
 - 20 fresh pass 3 rounds closed on the repo side: carry turn/strafe/backpedal/pivot/air/deadzone/snap guard; STAGE_SWING rows and swingFeel; slash sweep/afterglow/pop/core heat; impact hold; spark core heat and stagger; shared hit palette, streak heat, bar tween guard; FEEL_PASS 3. 623 pickaxe tests OK; 0 Studio Play frames; checklist owed on TahaLaptop.
