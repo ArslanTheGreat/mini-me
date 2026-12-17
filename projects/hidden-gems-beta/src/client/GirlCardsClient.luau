@@ -159,6 +159,7 @@ local function drawEdge()
 		button.Size = UDim2.fromScale(1, 1)
 		button.BackgroundTransparency = 1
 		button.Text = ""
+		button.AutoButtonColor = false
 		button.Parent = slot
 		button.Activated:Connect(function()
 			local list = table.clone(type(state.party) == "table" and state.party or {})
@@ -505,6 +506,7 @@ function drawPageNow()
 					button.Size = UDim2.fromScale(1, 1)
 					button.BackgroundTransparency = 1
 					button.Text = ""
+					button.AutoButtonColor = false
 					button.Parent = slot
 					button.Activated:Connect(function()
 						local list = { girl.id }

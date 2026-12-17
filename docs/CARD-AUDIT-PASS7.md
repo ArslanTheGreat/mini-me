@@ -130,4 +130,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round18.py` failed first, then passed; test_card_pass1_round15, test_card_pass5_round20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - card tap buttons no auto colour flash
+
+- **Fault / gap:** transparent card tap buttons on the party edge and grid kept default `AutoButtonColor`, so a press could flash the card with the default button tint.
+- **Fix:** set `button.AutoButtonColor = false` on both the party edge slot button and the grid card button before parenting.
+- **Test:** `scripts/test/test_card_pass7_round19.py` failed first, then passed; test_card_pass1_round15, test_card_pass5_round11 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

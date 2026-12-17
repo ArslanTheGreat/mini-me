@@ -1,5 +1,12 @@
 ### [2026-12-17 14:51] FROM: BUCK
 
+**claim holds; card pass 7 round 19: card tap buttons no auto colour flash (TEST ONLY)**
+
+Fault/gap: transparent card tap buttons on the party edge and grid kept default AutoButtonColor, so a press could flash the card with the default button tint. Fix: set AutoButtonColor false on both card buttons before parenting; button size, transparency and tap actions kept. No Boofy read-only file touched.
+test_card_pass7_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
 **claim holds; card pass 7 round 18: state fetch table type guards (TEST ONLY)**
 
 Fault/gap: server State responses were stored with or state, so a truthy non-table reply replaced state and broke loops in both clients. Fix: keep state unless StateFn returns a table in client refresh, client boot and companion refresh; PartyFn pinned lines and calls kept. No Boofy read-only file touched.
