@@ -101,6 +101,27 @@ class MovementPass20Test(unittest.TestCase):
         self.same_map_copy(PARKOUR, MAP_PARKOUR)
         self.baseline_ok()
 
+    def test_round02_parkour_boost_switch_clears(self) -> None:
+        p = self.parkour
+        block = p[p.index("-- boost: held, drains"):p.index("state.speed = inSpeed")]
+        lines = [l.strip() for l in block.splitlines()]
+        self.assertIn("if not CFG.boost.on then", lines)
+        self.assertIn("elseif input.boost == true and state.energy >= CFG.boost.minStart then", lines)
+        self.assertIn("elseif input.boost ~= true then", lines)
+        self.assertNotIn("if input.boost and CFG.boost.on and state.energy >= CFG.boost.minStart then", lines)
+        def next_boost(boosting, on, held, energy):
+            if not on:
+                return False
+            if held is True and energy >= 0.25:
+                return True
+            if held is not True:
+                return False
+            return boosting
+        self.assertFalse(next_boost(True, False, True, 0.9))
+        self.assertTrue(next_boost(False, True, True, 0.5))
+        self.assertFalse(next_boost(True, True, False, 0.5))
+        self.same_map_copy(PARKOUR, MAP_PARKOUR)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -291,9 +291,11 @@ function Parkour.step(state, input, dt)
 	end
 
 	-- boost: held, drains, ends when empty and cannot restart until it refills past the start line
-	if input.boost and CFG.boost.on and state.energy >= CFG.boost.minStart then
+	if not CFG.boost.on then
+		state.boosting = false
+	elseif input.boost == true and state.energy >= CFG.boost.minStart then
 		state.boosting = true
-	elseif not input.boost then
+	elseif input.boost ~= true then
 		state.boosting = false
 	end
 	if state.boosting then

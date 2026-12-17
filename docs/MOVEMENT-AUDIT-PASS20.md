@@ -12,3 +12,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 01 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** wall run starts and holds only at a reachable vertical wall; far wall or sloped floor does not start or hold it, and jump leaves the wall.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 02 - Parkour boost switch off now clears boosting (fix)
+**Roasted:** Parkour.step started boost only when CFG.boost.on, but the else branch cleared state.boosting only when input.boost was false. With the switch off while boost was held, boosting stayed true and kept draining energy and applying boost.
+**Fixed:** The boost block now clears state.boosting first when CFG.boost.on is false, starts only on input.boost == true at or above minStart, and clears when boost is not held; map copy synced.
+**Verified:** TEST ONLY. Round 02 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** hold L boost, then switch CFG.boost.on off or drain energy; HG_Boost clears, draining stops and speed returns to walk/sprint.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

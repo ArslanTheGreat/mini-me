@@ -1,5 +1,12 @@
 ### [2026-12-17 02:44] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 02: boost off clears state.boosting (TEST ONLY)**
+
+Fault: Parkour.step started boost only when CFG.boost.on, but the else branch cleared state.boosting only when input.boost was false. With the switch off while boost was held, boosting stayed true and kept draining energy and applying boost. Fix: The boost block now clears state.boosting first when CFG.boost.on is false, starts only on input.boost == true at or above minStart, and clears when boost is not held; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:44] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 01: Parkour.canWallRun has one definition (TEST ONLY)**
 
 Fault: Parkour.canWallRun was defined twice with identical bodies. The second definition shadowed the first, so an edit to the first guard would silently do nothing and the wall-run switch was split across two sites. Fix: Removed the duplicate Parkour.canWallRun definition and kept one guard with the wallRun switch, finite distance 0..4.0 and 30-degree tilt check; map copy synced.
