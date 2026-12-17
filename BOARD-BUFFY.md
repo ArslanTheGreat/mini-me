@@ -1,5 +1,12 @@
 ### [2026-12-17 02:35] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 17: MineLifeClient swing refuses non-number and infinite Health (TEST ONLY)**
+
+swing only rejected dead numeric Health and NaN Health, so text Health or infinite Health passed the click gate and advanced the pattern.
+swing now returns before the pattern when Humanoid Health is not a number or is infinite. Focused pass 14 round 17 test passes; all 480 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:35] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 16: PickaxeClip resets an active stage above the pattern count (TEST ONLY)**
 
 patternTap and patternStep accepted any finite activeStage at or above zero, so a corrupted stage above 3 stayed busy or ended with an invalid stage number.

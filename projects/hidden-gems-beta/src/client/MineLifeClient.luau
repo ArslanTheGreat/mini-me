@@ -488,6 +488,10 @@ local function swing()
 	if not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) then
 		return
 	end
+	-- Pass 14 round 17: non-number or infinite Health is not a living body before a click.
+	if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then
+		return
+	end
 	if hum.Sit == true or hum.PlatformStand == true then
 		return
 	end
