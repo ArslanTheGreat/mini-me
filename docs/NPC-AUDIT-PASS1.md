@@ -151,27 +151,29 @@ publish; no Studio Play frames.
 round 13, progress guardian sweep), then by 5 more (card pass 1 rounds 15-19), then by 27 more
 (pickaxe feel pass 1 rounds 1-20, card pass 1 round 20, progress guardian sweep 2), then by 16
 more (world audit pass 1 rounds 1-20 and the guardian merge of NPC pass 1 v794 commit `28ffe30f`
-via `bdc4f8aa`), then by 3 more (card pass 1 close-out `b4506c43`). Merges `19dec018`,
-`d26bc5bd`, `248d62eb`, `1272d084` and `7384d5b1` combined the lanes: card, pickaxe feel, world
-audit and NPC source/tests/docs are all present; conflicts in `BOARD-BUFFY.md`,
-`docs/BUCK-HANDOFF.md`, `docs/WHERE-WE-ARE.md`, `README.md`, `docs/PROOF-LEDGER.md` and
-`projects/hidden-gems/progress.json` were resolved by keeping every lane's additive blocks in
-full (all 20 NPC rows, pickaxe feel rows, world audit rows and card rows remain; ledger check
-now has 1154 TEST ONLY rows). `BOARD-BUFFY.md` kept all 1183 headings. Final sync commit on top
-carries the **3933**-test mirror. The shared NPC Luau helper raises `unittest.SkipTest` when no
-`.tools`/PATH Luau binary exists, so clean checkouts skip the 13 headless shims instead of
-erroring (as the world audit run saw); with the local binary all 20 NPC tests still run and pass.
+via `bdc4f8aa`), then by 3 more (card pass 1 close-out `b4506c43`), then by 4 more (card pass 2
+rounds 1-4). Merges `19dec018`, `d26bc5bd`, `248d62eb`, `1272d084`, `7384d5b1` and `3733270a`
+combined the lanes: card, pickaxe feel, world audit and NPC source/tests/docs are all present;
+conflicts in `BOARD-BUFFY.md`, `docs/BUCK-HANDOFF.md`, `docs/WHERE-WE-ARE.md`, `README.md`,
+`docs/PROOF-LEDGER.md` and `projects/hidden-gems/progress.json` were resolved by keeping every
+lane's additive blocks in full (all 20 NPC rows, pickaxe feel rows, world audit rows and card
+rows remain; ledger check now has 1158 TEST ONLY rows). `BOARD-BUFFY.md` kept all 1188 headings.
+Final sync commit on top carries the **3937**-test mirror. The shared NPC Luau helper raises
+`unittest.SkipTest` when no `.tools`/PATH Luau binary exists, so clean checkouts skip the 13
+headless shims instead of erroring (as the world audit run saw); with the local binary all 20
+NPC tests still run and pass.
 
 Merged-tree checks after the sync:
 
-- `python scripts/maintain.py --ack-source --write --tests 3933` then `--check --tests 3933`:
-  `maintain: 3933 tests; progress feed, docs and links are consistent`; `test_count_mirror` 2 OK.
-- `python scripts/proof_ledger.py --check`: 0 PLAY FRAME, 4 PC ONLY, 1154 TEST ONLY (includes
+- `python scripts/maintain.py --ack-source --write --tests 3937` then `--check --tests 3937`:
+  `maintain: 3937 tests; progress feed, docs and links are consistent`; `test_count_mirror` 2 OK.
+- `python scripts/proof_ledger.py --check`: 0 PLAY FRAME, 4 PC ONLY, 1158 TEST ONLY (includes
   the 20 new NPC rows, 20 pickaxe feel rows, world audit rows and card rows).
-- Merged full suite: `Ran 3933 tests in 74.287s`, `OK (skipped=1783)` (0 failures, 0 errors).
-  The earlier 7 card pinned failures were fixed by card pass 1 close-out `b4506c43`; no
-  NPC/People/TownFolk/NpcTalk/TalkBox/WorldMotionClient/Guidance, pickaxe-feel or world-audit
-  test failed. Shared NPC Luau helper skips clean checkouts without a local Luau binary.
+- Merged full suite: `Ran 3937 tests in 72.263s`, `OK (skipped=1783)` (0 failures, 0 errors).
+  Card pass 1 close-out `b4506c43` cleared the earlier 7 card pinned failures and card pass 2
+  rounds 1-4 are green too; no NPC/People/TownFolk/NpcTalk/TalkBox/WorldMotionClient/Guidance,
+  pickaxe-feel or world-audit test failed. Shared NPC Luau helper skips clean checkouts without a
+  local Luau binary.
 - The NPC-only 20 round tests still pass, map copies are byte-identical, and all pass 1 rows stay
   TEST ONLY with 0 Studio Play frames.
 
