@@ -133,6 +133,30 @@ class MovementPass20Test(unittest.TestCase):
         self.assertIn('state.ended = "slide"', block)
         self.same_map_copy(PARKOUR, MAP_PARKOUR)
 
+    def test_round04_parkour_vault_dir_sanitize(self) -> None:
+        p = self.parkour
+        block = p[p.index('elseif state.mode == "vault" then'):p.index('elseif state.mode == "dash" then')]
+        lines = [l.strip() for l in block.splitlines()]
+        self.assertIn("local vx = tonumber(state.vaultDir.x) or 0; if vx ~= vx or math.abs(vx) == math.huge then vx = 0 end", lines)
+        self.assertIn("local vz = tonumber(state.vaultDir.z) or 0; if vz ~= vz or math.abs(vz) == math.huge then vz = 0 end", lines)
+        self.assertIn("if vx == 0 and vz == 0 then vx, vz = 0, -1 end", lines)
+        self.assertIn("state.dir = { x = vx, z = vz }", lines)
+        self.assertNotIn("state.dir = state.vaultDir", lines)
+        def clean(v):
+            n = v if isinstance(v, (int, float)) else 0
+            if n != n or abs(n) == math.inf:
+                n = 0
+            return n
+        def vault_dir(vx, vz):
+            x, z = clean(vx), clean(vz)
+            if x == 0 and z == 0:
+                return 0, -1
+            return x, z
+        self.assertEqual((0, -1), vault_dir(float("nan"), 0))
+        self.assertEqual((0, -1), vault_dir(math.inf, -math.inf))
+        self.assertEqual((1, 0), vault_dir(1, 0))
+        self.same_map_copy(PARKOUR, MAP_PARKOUR)
+
 
 if __name__ == "__main__":
     unittest.main()

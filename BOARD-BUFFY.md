@@ -1,5 +1,12 @@
 ### [2026-12-17 02:44] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 04: vaultDir finite sanitize in Parkour (TEST ONLY)**
+
+Fault: During a vault the captured state.vaultDir was copied raw into state.dir. A NaN or infinite component in vaultDir poisoned state.dir and every later step, and a zero direction was not repaired. Fix: The vault branch now sanitizes vaultDir.x and vaultDir.z to finite numbers, restores the forward fallback (0, -1) when both are zero, and writes a fresh table to state.dir; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:44] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 03: slide exit keeps air mode when off floor (TEST ONLY)**
 
 Fault: The slide exit branch (switch off or not grounded) always set state.mode = "ground". Leaving a slide in the air mislabeled the body as grounded, so a slide jump or fall could be treated as ground state. Fix: The slide exit now sets state.mode = if grounded then "ground" else "air" while keeping the height clear, slide cooldown and ended marker; map copy synced.

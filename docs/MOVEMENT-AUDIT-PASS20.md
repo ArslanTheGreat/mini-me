@@ -26,3 +26,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 03 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** slide off a ledge: HG_ParkourMode becomes air, not ground; slide jump also reads air.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 04 - Parkour vault direction sanitizes non-finite state.vaultDir (fix)
+**Roasted:** During a vault the captured state.vaultDir was copied raw into state.dir. A NaN or infinite component in vaultDir poisoned state.dir and every later step, and a zero direction was not repaired.
+**Fixed:** The vault branch now sanitizes vaultDir.x and vaultDir.z to finite numbers, restores the forward fallback (0, -1) when both are zero, and writes a fresh table to state.dir; map copy synced.
+**Verified:** TEST ONLY. Round 04 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** vault an obstacle; the arc stays straight, HG_VaultDirection stays finite and no NaN attribute appears.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
