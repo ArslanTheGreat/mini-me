@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 12,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient slash sanitizes nextSlash",
+  "fault": "Fault: PickaxeJuiceClient.slash used raw state.nextSlash in the modulo, so a NaN or infinite index made a nil slash slot. Fix: slash sanitizes nextSlash to a finite number and floors it before the existing wrap.",
+  "fix": "PickaxeJuiceClient.slash now reads state.nextSlash as a finite number and floors it before the existing modulo slot wrap.",
+  "test": "scripts/test/test_pickaxe_pass20_round12.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "c5dff3b3",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

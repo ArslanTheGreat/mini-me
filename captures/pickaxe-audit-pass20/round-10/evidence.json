@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 10,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient sanitizes the pool sizes",
+  "fault": "Fault: PickaxeJuiceClient.ensurePool and chips looped on raw CONFIG counts, so a NaN, negative or huge count errored or built a huge pool. Fix: a poolCount helper clamps each count to a finite whole value and ensurePool/chips use it.",
+  "fix": "PickaxeJuiceClient gained poolCount and ensurePool/chips now clamp chip, slash, segment and spark counts to finite whole values.",
+  "test": "scripts/test/test_pickaxe_pass20_round10.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "d29bc37f",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 20,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient hit sounds sanitize soundVolume",
+  "fault": "Fault: PickaxeJuiceClient hit sounds wrote raw CONFIG.soundVolume, so a NaN or negative volume errored or muted the hit sound. Fix: both sound setup and playback reset an invalid soundVolume to 0.18.",
+  "fix": "PickaxeJuiceClient hit sound setup and playback now fall back to 0.18 when CONFIG.soundVolume is a non-number, NaN, infinite or negative.",
+  "test": "scripts/test/test_pickaxe_pass20_round20.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "4c5597f1",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

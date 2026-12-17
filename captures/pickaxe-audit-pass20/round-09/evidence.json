@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 9,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuice windowFrames rejects a non-finite FOLLOW_FRAME",
+  "fault": "Fault: PickaxeJuice.windowFrames accepted a NaN, infinite or negative FOLLOW_FRAME, poisoning the trail window. Fix: windowFrames reads FOLLOW_FRAME as a finite non-negative number with contact plus follow and 12 fallbacks.",
+  "fix": "PickaxeJuice.windowFrames now reads FOLLOW_FRAME as a finite non-negative frame and falls back to the contact plus follow count, then 12.",
+  "test": "scripts/test/test_pickaxe_pass20_round09.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "4f075173",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

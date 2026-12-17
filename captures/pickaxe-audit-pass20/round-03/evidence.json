@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 3,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolUse bandage sanitizes Health and MaxHealth",
+  "fault": "Fault: ToolUse bandage compared and added to raw hum.Health, so a non-number, NaN or infinite Health errored or poisoned the heal. Fix: bandage reads hp and maxHealth as finite numbers with a 100 fallback before the heal.",
+  "fix": "ToolUse bandage job now reads Health and MaxHealth as finite numbers before the dead check and heal, falling back to 100 max.",
+  "test": "scripts/test/test_pickaxe_pass20_round03.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "6c8e310a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

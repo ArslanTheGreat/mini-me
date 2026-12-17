@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 11,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient chips sanitizes chipSeconds",
+  "fault": "Fault: PickaxeJuiceClient.chips passed raw CONFIG.chipSeconds to TweenInfo and task.delay, so a NaN, zero or infinite timer poisoned the chip fade. Fix: chips sanitizes chipSeconds to a finite positive number with a 0.5 fallback.",
+  "fix": "PickaxeJuiceClient.chips now reads CONFIG.chipSeconds as a finite positive number with a 0.5 s fallback before TweenInfo and the hide delay.",
+  "test": "scripts/test/test_pickaxe_pass20_round11.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "36ef14f4",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

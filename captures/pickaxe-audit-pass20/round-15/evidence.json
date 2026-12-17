@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing PreSimulation guards a non-number Health",
+  "fault": "Fault: PickaxeSwing PreSimulation only released on a numeric dead Health, so a non-number or infinite Health mid-swing left the pose stuck. Fix: PreSimulation releases and clears the active swing when Health is a non-number, NaN or infinite.",
+  "fix": "PickaxeSwing PreSimulation now releases a mid-swing pose when Health is a non-number, NaN or infinite before the old dead and NaN checks.",
+  "test": "scripts/test/test_pickaxe_pass20_round15.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "da666344",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

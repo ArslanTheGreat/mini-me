@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 14,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing playR6 guards a non-number Health",
+  "fault": "Fault: PickaxeSwing.playR6 compared raw hum.Health with <= 0, so a non-number Health errored instead of refusing the swing. Fix: playR6 reads Health through tonumber and refuses a missing, NaN, non-positive or infinite value before the old compare.",
+  "fix": "PickaxeSwing.playR6 now reads hum.Health as a finite positive number before the existing dead compare, refusing a bad body.",
+  "test": "scripts/test/test_pickaxe_pass20_round14.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "c3543694",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

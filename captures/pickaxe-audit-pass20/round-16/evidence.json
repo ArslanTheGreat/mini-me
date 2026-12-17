@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 16,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MiningService onPrompt sanitizes hitInterval",
+  "fault": "Fault: MiningService.onPrompt compared now - last with raw Config.hitInterval, so a NaN or non-positive interval broke the hit cooldown. Fix: onPrompt sanitizes hitInterval to a finite positive number with a 0.4 fallback.",
+  "fix": "MiningService.onPrompt now reads Config.hitInterval as a finite positive number with a 0.4 s fallback before the cooldown compare.",
+  "test": "scripts/test/test_pickaxe_pass20_round16.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "92b60a86",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

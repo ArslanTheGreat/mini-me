@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 8,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife replaces a non-Folder remotes child",
+  "fault": "Fault: MineLife.startRemotes reused a same-named non-Folder child as the remotes folder and failed adding remotes. Fix: startRemotes destroys a non-Folder MineLifeRemotes child and clears it before the build.",
+  "fix": "MineLife.startRemotes now destroys a same-named non-Folder MineLifeRemotes child before building the remotes folder.",
+  "test": "scripts/test/test_pickaxe_pass20_round08.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "67c185e8",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 17,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife hurt refuses a body with invalid Health",
+  "fault": "Fault: MineLife.hurt only refused a numeric dead Health, so a non-number or infinite Health body still took creature damage. Fix: hurt returns when Health is a non-number, NaN or infinite before the existing dead check.",
+  "fix": "MineLife.hurt now returns when the Humanoid Health is a non-number, NaN or infinite before the existing dead-body check.",
+  "test": "scripts/test/test_pickaxe_pass20_round17.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "eb9a7d66",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

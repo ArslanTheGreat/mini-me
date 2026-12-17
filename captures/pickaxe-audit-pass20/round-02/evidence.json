@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 2,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolUse replaces a non-RemoteEvent tool remote",
+  "fault": "Fault: ToolUse.start reused a same-named non-RemoteEvent child as HG_ToolUse, so a Part or Folder named HG_ToolUse broke OnServerEvent. Fix: start now destroys a non-RemoteEvent HG_ToolUse child and creates a real RemoteEvent.",
+  "fix": "ToolUse.start now destroys a same-named non-RemoteEvent HG_ToolUse child and creates a real RemoteEvent before OnServerEvent.",
+  "test": "scripts/test/test_pickaxe_pass20_round02.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "f659e86c",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

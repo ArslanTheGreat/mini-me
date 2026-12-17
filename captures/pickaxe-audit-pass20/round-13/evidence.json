@@ -1,0 +1,17 @@
+{
+  "pass": 20,
+  "round": 13,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClient CharacterAdded checks the body parent",
+  "fault": "Fault: PickaxeClient CharacterAdded read char after the 0.6 s settle wait even when the body had been removed. Fix: the delayed callback returns when char.Parent is nil before reading the Humanoid.",
+  "fix": "PickaxeClient CharacterAdded now returns when char.Parent is nil after the 0.6 s settle wait, before reading the Humanoid.",
+  "test": "scripts/test/test_pickaxe_pass20_round13.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 763 tests ... OK (skipped=223)",
+  "commit": "f97f4f46",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
