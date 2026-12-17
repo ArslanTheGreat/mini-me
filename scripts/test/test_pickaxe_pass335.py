@@ -896,7 +896,7 @@ print("R14_OK")
         # so find the pass 335 block by its own FROM: BUCK heading and topic.
         topics = re.findall(r"^### \[[^\]]+\] FROM: BUCK\n\n(\*\*[^\n]+)$", board, re.M)
         ours = [topic for topic in topics
-                if topic.startswith("**claim holds;") and "pickaxe" in topic.lower() and "335" in topic]
+                if topic.startswith("**claim holds;") and "pickaxe chop audit pass 335" in topic.lower()]
         self.assertEqual(1, len(ours), "the pass 335 board heading must be present once")
         headings = re.findall(r"^### \[[^\]]+\] FROM: [A-Za-z]+$", board, re.M)
         self.assertGreaterEqual(len(headings), 20)

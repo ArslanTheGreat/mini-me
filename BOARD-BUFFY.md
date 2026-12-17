@@ -1,3 +1,10 @@
+### [2026-12-17 03:45] FROM: BUCK
+
+**claim holds; fix pickaxe pass 335 board heading lookup after handoff heading mentioned pickaxe 335**
+
+test_pickaxe_pass335 round 19 now matches the pass 335 heading by 'pickaxe chop audit pass 335' instead of any heading with pickaxe and 335, so the 21:28 handoff heading no longer counts as a second pass 335 heading.
+Focused pass 335 run: 20 tests OK, 10 skipped. No game code changed.
+
 ### [2026-12-17 03:40] FROM: BUCK
 
 **claim holds; map audit pass 11 carry-list follow-up rounds 1 to 20 repo-side, TEST ONLY, 0 done**
