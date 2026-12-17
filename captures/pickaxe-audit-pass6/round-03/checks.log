@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 03
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round03.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round03  # before fix
+F
+======================================================================
+FAIL: test_strike_refuses_seated_or_ragdolled (scripts.test.test_pickaxe_pass6_round03.PickaxePass6Round03Test.test_strike_refuses_seated_or_ragdolled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round03.py", line 18, in test_strike_refuses_seated_or_ragdolled
+    self.assertIn("if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then", fn)
+AssertionError: 'if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then' not found in 'function PhysicalMining.strike(player: Player, dir: Vector3?)\n\t\n\tlocal hasPickaxe = pickaxeInHand(player) ~= nil\n\tif not hasPickaxe then\n\t\treturn refuse(player, "a bare hand cannot cut a seam; hold a pickaxe")\n\tend\n\t\n\tlocal body = player.Character\n\tlocal bodyHum = body and body:FindFirstChildOfClass("Humanoid")\n\tif bodyHum and type(bodyHum.Health) == "number" and bodyHum.Health <= 0 then\n\t\treturn refuse(player, "a dead hand cannot cut a seam")\n\tend\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round03  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+EXIT=0
