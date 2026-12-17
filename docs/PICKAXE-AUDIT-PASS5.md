@@ -17,3 +17,10 @@
 - Fix: Add TURN_LEAD 0.03 and TURN_LEAD_BLEND 0.08, track st.turnLead from yaw speed above turnAt in motionNow, lift the carry by turnLead * carryWeight, expose turnLead in the pose and HG_PickCarryTurnLead, and reset the field in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round02.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 03: Strafe flip accent
+
+- Fault: Reversing strafe changed the lean with no reversal beat, so direction flips read flat.
+- Fix: Add STRAFE_FLIP 0.022 and STRAFE_FLIP_BLEND 0.08, detect strafe sign reversals in motionNow into decaying st.strafeFlip, add the flip accent to side, expose flip in the pose and HG_PickCarryFlip, and reset the fields in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round03.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
