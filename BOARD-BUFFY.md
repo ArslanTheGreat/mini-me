@@ -33,6 +33,20 @@ test_card_pass9_round18 failed first then passed; TEST ONLY, 0 Studio Play frame
 docs/WHERE-WE-ARE.md, docs/CURRENT-STATE.md and docs/BUCK-HANDOFF.md carry the 15:31 Central snapshot on main c33db269: newest completed passes per lane, BETA saved v794, published v681, SAVE-LOCK held by PARTNER (Buffy) for Lost Meridian round 12, blocked third Play pass, and the open owner calls unchanged.
 No game source, no test edit, no SAVE-LOCK edit, no save or publish. queue_check and proof_ledger clean; maintain.py --check is red on pre-existing main test failures (11 failures, 4 errors) and count mirror 4393 vs 4401, reported.
 
+### [2026-12-17 15:43] FROM: BUFFY
+
+**claim holds; sweep 6 follow-up: pending ledger duplicate removed, source/feed digest gate green**
+
+Removed the stale pending pickaxe feel pass 7 round 12 row re-added by lane merges; kept hashed row and both clip 8860 row 8 rows; test_pickaxe_feel_pass7_round20 passes.
+maintain --check --tests 4445 exits 0 and the source/feed digest gate is green; mirror 4445; backups present; TEST ONLY, no save, no publish.
+
+### [2026-12-17 15:42] FROM: BUCK
+
+**claim holds; card pass 9 round 20: description box top and pass 9 guard (TEST ONLY)**
+
+Clean 3-line Description top block present plus the full pass 9 guard green.
+test_card_pass9_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:41] FROM: BUCK
 
 **claim holds; card pass 9 round 19: reveal chip whitespace id fallback (TEST ONLY)**

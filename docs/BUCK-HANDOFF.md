@@ -10,6 +10,11 @@
 
 **Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS9.md`; billboard shadow edge, frame and title depth, page plate finish, narrow party edge hide, bad row and odd name fallbacks, performance and cleanup.
 
+## Update 2026-12-17 15:43 Central (Thursday) (BUFFY) - guardian sweep 6 follow-up: gate green, pending duplicate removed (TEST ONLY)
+
+- Removed the stale pending `pickaxe feel pass 7` round 12 ledger row re-added by lane merges; kept the hashed row and both `pickaxe clip 8860` row 8 rows. `test_pickaxe_feel_pass7_round20.py` passes.
+- `maintain.py --check --tests 4445` exits 0; source/feed digest gate is green; mirror synced to 4445; backups present; no save, no publish.
+
 ## Update 2026-12-17 15:39 Central (Thursday) (BUCK) - world audit pass 6 round 4 (TEST ONLY)
 
 - Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA.
