@@ -124,6 +124,8 @@ CardArt.NAME = { x = 10, y = 6, w = 76, h = 32 }
 -- the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 CardArt.RARITY_BAR = { x = 6, y = 91, w = 84, h = 14 }
 CardArt.RARITY = { x = 10, y = 91, w = 76, h = 14 }
+-- one static 1 px shine line on the top edge of the rarity strip, at 35% transparency
+CardArt.SHINE = { x = 6, y = 91, w = 84, h = 1 }
 -- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
 CardArt.BAND = { x = 6, y = 6, w = 3, h = 128 }
 CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
@@ -534,6 +536,12 @@ function CardArt.draw(parent, g, opts)
 	textBoxEdge.Thickness = 1
 	textBoxEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	textBoxEdge.Parent = textBox
+
+	-- 2d. one static 1 px shine line in the rank colour, on the top edge of the strip: quiet, no tween
+	local shine = frame(root, "Rarity shine", UDim2.fromOffset(CardArt.SHINE.x, CardArt.SHINE.y),
+		UDim2.fromOffset(CardArt.SHINE.w, CardArt.SHINE.h), rank.colour)
+	shine.BackgroundTransparency = 0.35
+	shine.ZIndex = 4
 
 	-- 3. the rarity edge band: 3 x 128 at 6, 6, full inner height inside the padding
 	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),

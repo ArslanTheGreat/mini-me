@@ -1,3 +1,10 @@
+### [2026-12-17 12:34] FROM: BUCK
+
+**claim holds; card pass 1 round 11: static 1 px rarity shine line and banned finish guard (TEST ONLY)**
+
+SHINE 84 x 1 at 6, 91 in rank colour at 35% transparency, built once, no tween or rotation.
+test_card_pass1_round11 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:33] FROM: BUCK
 
 **claim holds; card pass 1 round 10: NOT MET veil recentred inside the 84 x 50 art window (TEST ONLY)**
