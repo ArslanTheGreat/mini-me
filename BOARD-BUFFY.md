@@ -1,5 +1,13 @@
 ### [2026-12-17 03:22] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 16: MoveStride capture and frame reject non-finite root and last position (TEST ONLY)**
+
+Fault: MoveStride capture did not validate root.Position for lastPos, and frame used a non-finite state.lastPos without sanitizing it before delta.
+Fix: capture now returns nil when finiteVector(root.Position) fails; frame resets a non-finite state.lastPos to the current finite here position.
+Focused pass 21 round 16 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 15: MovePoseRunner.tick rejects infinite Health (TEST ONLY)**
 
 Fault: MovePoseRunner.tick accepted positive infinite Health because the dead check only tested Health > 0.

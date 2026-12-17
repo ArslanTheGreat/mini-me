@@ -382,3 +382,29 @@ class MovementPass21Test(unittest.TestCase):
         self.assertTrue(alive(50))
         self.same_map_copy("client/MovePoseRunner.luau")
         self.baseline_ok()
+
+    def test_round16_movestride_capture_and_lastpos_finite(self) -> None:
+        s = code(SRC / "client" / "MoveStride.luau")
+        cap = self.section(s, "local function capture(character)", "local function publish(")
+        self.assertIn("if not finiteVector(root.Position) then", cap)
+        self.assertIn("return nil", cap[cap.index("if not finiteVector(root.Position) then"):cap.index("lastPos = root.Position")])
+        self.assertLess(cap.index("if not finiteVector(root.Position) then"), cap.index("lastPos = root.Position"))
+        frame = self.section(s, "local function frame(dt)", "local function pinHips")
+        self.assertIn("local last = state.lastPos or here", frame)
+        self.assertIn("if not finiteVector(last) then", frame)
+        self.assertLess(frame.index("local last = state.lastPos or here"), frame.index("if not finiteVector(last) then"))
+        after = frame[frame.index("if not finiteVector(last) then"):]
+        self.assertIn("last = here", after[:200])
+        self.assertIn("state.lastPos = here", after[:200])
+        def finite(v):
+            return all(isinstance(x, (int, float)) and x == x and abs(x) != math.inf for x in v)
+        self.assertFalse(finite((float("nan"), 0, 0)))
+        self.assertFalse(finite((0, math.inf, 0)))
+        self.assertTrue(finite((1, 2, 3)))
+        last = (float("nan"), 0, 0)
+        here = (1.0, 2.0, 3.0)
+        if not finite(last):
+            last = here
+        self.assertEqual(here, last)
+        self.same_map_copy("client/MoveStride.luau")
+        self.baseline_ok()
