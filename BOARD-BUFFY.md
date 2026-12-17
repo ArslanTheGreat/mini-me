@@ -1,3 +1,9 @@
+### [2026-12-17 13:40] FROM: BUCK
+
+**claim holds; world pass 2 round 16: Seam floor trim no longer collides and floor is queryable (TEST ONLY)**
+
+Ported the map SeamFloor collider contract to BETA: part takes collide, CanCollide/CanQuery follow collide ~= false; Seam floor slab is solid/queryable while landing, 3 steps and 2 lips are non-colliding trim. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:38] FROM: BUCK
 
 **claim holds; world pass 2 round 15: Spawn guard ray and floor plate respect solidity and water (TEST ONLY)**
