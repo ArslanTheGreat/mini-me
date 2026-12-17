@@ -31,3 +31,10 @@
 - Fix: Add LAND_FALL_MAX 22 and LAND_FALL_BOOST 0.35, record peak descent speed while airborne, compute st.landBoost on touchdown, scale landDrop by it, expose landBoost in the pose and HG_PickCarryLandBoost, and reset the fields in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round04.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 05: Backpedal start accent
+
+- Fault: Starting a backpedal pulled the carry back with no start beat, so the reversal from forward to back read abruptly.
+- Fix: Add BACK_START 0.02 and BACK_START_BLEND 0.10, detect backpedal start in motionNow into decaying st.backStart, lift the carry by it, expose backStart in the pose and HG_PickCarryBackStart, and reset the fields in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round05.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

@@ -88,6 +88,8 @@ PickaxeCarry.STRAFE_FLIP = 0.022
 PickaxeCarry.STRAFE_FLIP_BLEND = 0.08
 PickaxeCarry.LAND_FALL_MAX = 22
 PickaxeCarry.LAND_FALL_BOOST = 0.35
+PickaxeCarry.BACK_START = 0.02
+PickaxeCarry.BACK_START_BLEND = 0.10
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -130,6 +132,7 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryTurnLead", nil)
 			character:SetAttribute("HG_PickCarryFlip", nil)
 			character:SetAttribute("HG_PickCarryLandBoost", nil)
+			character:SetAttribute("HG_PickCarryBackStart", nil)
 
 		end)
 	end
@@ -523,6 +526,17 @@ local function motionNow(st, step)
 	end
 	local backTarget = math.clamp((-forwardSpeed - backAt) / 4, 0, 1)
 	st.back = smoothValue(st.back, backTarget, stepClamped, backBlend)
+	local backStartBlend = tonumber(PickaxeCarry.BACK_START_BLEND) or 0.10
+	if not isFiniteNumber(backStartBlend) or backStartBlend <= 0 then
+		backStartBlend = 0.10
+	end
+	local backNow = if isFiniteNumber(st.back) then st.back else 0
+	if backNow > 0.15 and not (isFiniteNumber(st.lastBack) and st.lastBack > 0.15) then
+		st.backStart = 1
+	else
+		st.backStart = smoothValue(st.backStart, 0, stepClamped, backStartBlend)
+	end
+	st.lastBack = backNow
 	local turnAt = tonumber(PickaxeCarry.TURN_SPEED) or 120
 	if not isFiniteNumber(turnAt) or turnAt <= 0 then
 		turnAt = 120
@@ -631,6 +645,12 @@ local function feelPose(st, clock, weight)
 	back = back * carryWeight
 	headLift = headLift * carryWeight
 	headBack = headBack * carryWeight
+	local backStart = if isFiniteNumber(st.backStart) then math.clamp(st.backStart, 0, 1) else 0
+	local backStartLift = tonumber(PickaxeCarry.BACK_START) or 0.02
+	if not isFiniteNumber(backStartLift) then
+		backStartLift = 0.02
+	end
+	lift = lift - backStart * backStartLift * carryWeight
 	local turnLead = if isFiniteNumber(st.turnLead) then math.clamp(st.turnLead, 0, 1) else 0
 	local turnLeadLift = tonumber(PickaxeCarry.TURN_LEAD) or 0.03
 	if not isFiniteNumber(turnLeadLift) then
@@ -746,7 +766,7 @@ local function feelPose(st, clock, weight)
 	dip = dip + shift * shiftDip * carryWeight
 	local swingDrop = if isFiniteNumber(st.drop) then math.clamp(st.drop, 0, 0.05) else 0
 	lift = lift - swingDrop * carryWeight
-	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost }
+	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart }
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
@@ -946,6 +966,7 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryTurnLead", math.floor((feel and feel.turnLead or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryFlip", math.floor((feel and feel.flip or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryLandBoost", math.floor((feel and feel.landBoost or 1) * 100) / 100)
+	character:SetAttribute("HG_PickCarryBackStart", math.floor((feel and feel.backStart or 0) * 100) / 100)
 	local stageShown = tonumber(rawStage) or 1
 	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
 		stageShown = 1
@@ -1057,6 +1078,8 @@ function PickaxeCarry.attach(tool, character)
 		lastStrafeSign = nil,
 		fallSpeed = 0,
 		landBoost = 1,
+		backStart = 0,
+		lastBack = nil,
 		lastWalkTarget = nil,
 		lastRunTarget = nil,
 		returnHold = 0,

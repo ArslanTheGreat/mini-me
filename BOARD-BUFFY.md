@@ -12007,5 +12007,5 @@ is already in place.
 
 
 <!-- pickaxe-feel-pass5:start -->
-Pickaxe feel pass 5 round 04/20: Fall-scaled landing. Add LAND_FALL_MAX 22 and LAND_FALL_BOOST 0.35, record peak descent speed while airborne, compute st.landBoost on touchdown, scale landDrop by it, expose landBoost in the pose and HG_PickCarryLandBoost, and reset the fields in attach. Focused test test_pickaxe_feel_pass5_round04.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 5 round 05/20: Backpedal start accent. Add BACK_START 0.02 and BACK_START_BLEND 0.10, detect backpedal start in motionNow into decaying st.backStart, lift the carry by it, expose backStart in the pose and HG_PickCarryBackStart, and reset the fields in attach. Focused test test_pickaxe_feel_pass5_round05.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass5:end -->
