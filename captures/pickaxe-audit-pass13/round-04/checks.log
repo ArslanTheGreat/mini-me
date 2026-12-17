@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 13 ROUND 04
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass13_round04.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round04  # before fix
+F
+======================================================================
+FAIL: test_detach_fallback_clears_are_safe (scripts.test.test_pickaxe_pass13_round04.PickaxePass13Round04Test.test_detach_fallback_clears_are_safe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass13_round04.py", line 18, in test_detach_fallback_clears_are_safe
+    self.assertEqual(2, block.count("pcall(function()"))
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass13_round04  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p13_pickaxe.py 4  # after fix
+----------------------------------------------------------------------
+Ran 447 tests in 0.360s
+
+OK

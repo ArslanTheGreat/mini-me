@@ -1,0 +1,38 @@
+{
+  "pass": 13,
+  "round": 4,
+  "title": "PickaxeCarry.detach clears fallback flags inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "detach called SetAttribute directly on the character and tool on its no-state cleanup path, so destroyed instances could raise an error out of unequip.",
+  "fix": "detach now wraps the fallback character and tool attribute clears in pcall, so cleanup survives destroyed instances.",
+  "test_file": "scripts/test/test_pickaxe_pass13_round04.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass13_round04",
+  "pickaxe_tests": 447,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 447 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass13/round-04/checks.log",
+    "captures/pickaxe-audit-pass13/round-04/evidence.json",
+    "captures/pickaxe-audit-pass13/round-04/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "scripts/test/test_pickaxe_pass13_round04.py"
+  ]
+}

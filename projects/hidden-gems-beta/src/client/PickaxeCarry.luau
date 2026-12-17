@@ -420,11 +420,17 @@ function PickaxeCarry.detach(tool, character)
 		restore(st)
 		clearAttributes(st.character, st.tool)
 	elseif character then
-		character:SetAttribute("HG_PickCarry", nil)
-		character:SetAttribute("HG_PickCarryState", nil)
+		-- Pass 13 round 4: a destroyed character must not break the fallback clear.
+		pcall(function()
+			character:SetAttribute("HG_PickCarry", nil)
+			character:SetAttribute("HG_PickCarryState", nil)
+		end)
 	end
 	if tool then
-		tool:SetAttribute("HG_PickCarry", nil)
+		-- Pass 13 round 4: a destroyed tool must not break the fallback clear.
+		pcall(function()
+			tool:SetAttribute("HG_PickCarry", nil)
+		end)
 	end
 	return true
 end

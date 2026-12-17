@@ -1,3 +1,10 @@
+### [2026-12-17 02:00] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 04: PickaxeCarry.detach clears fallback flags inside pcall (TEST ONLY)**
+
+detach called SetAttribute directly on the character and tool on its no-state cleanup path, so destroyed instances could raise an error out of unequip.
+detach now wraps the fallback character and tool attribute clears in pcall, so cleanup survives destroyed instances. Focused pass 13 round 04 test passes; all 447 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 01:59] FROM: BUCK
 
 **claim holds; pickaxe audit pass 13 round 03: PickaxeSwing.faceAim refuses a non-number Health (TEST ONLY)**
