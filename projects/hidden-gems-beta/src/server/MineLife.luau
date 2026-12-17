@@ -607,10 +607,30 @@ local function swingGap(player: Player): number
 		end
 	end
 	-- Pass 3 round 17: fall back to the ladder gap for this pick, never a fixed sub-clip 0.35 s.
+	-- Pass 4 round 5: the equipped pickaxe Tier is the authority; BETA_Pick is only the fallback.
 	local gaps = Config.economy and Config.economy.toolSwingGap
 	if type(gaps) == "table" and #gaps > 0 then
-		local pick = math.clamp(math.floor(tonumber(player:GetAttribute("BETA_Pick")) or 1), 1, #gaps)
-		local fallback = tonumber(gaps[pick])
+		local pick = nil
+		local ch2 = player.Character
+		if ch2 then
+			for _, child in ipairs(ch2:GetChildren()) do
+				if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+					local key = child:GetAttribute("Tier")
+					if type(key) == "string" and type(PickaxeLadder.byKey) == "function" then
+						local _, keyPick = PickaxeLadder.byKey(key)
+						if type(keyPick) == "number" then
+							pick = keyPick
+						end
+					end
+					break
+				end
+			end
+		end
+		if type(pick) ~= "number" then
+			pick = tonumber(player:GetAttribute("BETA_Pick")) or 1
+		end
+		local pickIndex = math.clamp(math.floor(pick), 1, #gaps)
+		local fallback = tonumber(gaps[pickIndex])
 		if fallback and fallback > 0 then
 			return fallback
 		end
