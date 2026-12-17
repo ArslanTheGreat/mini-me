@@ -49,6 +49,23 @@ local function finiteCFrame(cf): boolean
 	return true
 end
 
+-- Pass 15 round 6: headless Luau mock CFrames are tables without GetComponents; accept finite mock CFrames too.
+local function finiteJointC0(cf): boolean
+	if finiteCFrame(cf) then
+		return true
+	end
+	if type(cf) ~= "table" or not cf.Position then
+		return false
+	end
+	local p = cf.Position
+	for _, n in ipairs({ p.X, p.Y, p.Z }) do
+		if type(n) ~= "number" or n ~= n or math.abs(n) == math.huge then
+			return false
+		end
+	end
+	return true
+end
+
 local function handOf(character)
 	return character:FindFirstChild("Right Arm")
 end
@@ -351,6 +368,15 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	-- R6 audit round 15: re-trigger from the equip rest C0, never from a posed shoulder.
 	if active[character] then
 		PickaxeSwing.release(character)
+	end
+	-- Pass 15 round 6: a non-finite shoulder or root C0 must not become the writer base or restore frame.
+	if not shoulder:IsA("Motor6D") or not finiteJointC0(shoulder.C0) then
+		print("[Swing] non-finite shoulder C0: no swing")
+		return 0
+	end
+	if rootJoint and (not rootJoint:IsA("Motor6D") or not finiteJointC0(rootJoint.C0)) then
+		print("[Swing] non-finite root C0: no swing")
+		return 0
 	end
 	if anchors[character] and shoulder:IsA("Motor6D") then
 		shoulder.C0 = anchors[character]

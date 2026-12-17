@@ -1,5 +1,12 @@
 ### [2026-12-17 02:56] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 06: PickaxeSwing.playR6 refuses a non-finite shoulder or root C0 (TEST ONLY)**
+
+playR6 read shoulder.C0 and rootJoint.C0 straight into the writer base and restore frame without checking them for non-finite components.
+playR6 now rejects a non-Motor6D or non-finite shoulder C0 and root C0 before anchoring or writing, using the existing finiteCFrame helper. Focused pass 15 round 06 test passes; all 489 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:56] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 05: PickaxeSwing.attach refuses a hidden Handle (TEST ONLY)**
 
 attach anchored a hidden pickaxe Handle even though toolOf and carry already refused it as invisible.

@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 15 ROUND 06
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass15_round06.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round06  # before fix
+E
+======================================================================
+ERROR: test_play_refuses_non_finite_joint_c0 (scripts.test.test_pickaxe_pass15_round06.PickaxePass15Round06Test.test_play_refuses_non_finite_joint_c0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass15_round06.py", line 16, in test_play_refuses_non_finite_joint_c0
+    helper = code[code.index("local function finiteJointC0(cf): boolean"):code.index("local function handOf(character)")]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round06  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p15_pickaxe.py 6  # after fix
+----------------------------------------------------------------------
+Ran 489 tests in 0.364s
+
+OK
