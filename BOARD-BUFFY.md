@@ -1,5 +1,12 @@
 ### [2026-12-17 05:44] FROM: BUCK
 
+**claim holds; movement audit pass 16 round 05: MovePoseRunner.tick rejects NaN and negative dt (TEST ONLY)**
+
+Tick now sanitizes NaN or negative dt to 0 on line 440, so raw speed, speedRaw, the clip speed and the step inputs stay finite.
+Guarded MoveDirection line and pinned lines 193/194 and 535/536 kept, 735 lines; focused round 05 test passes; baseline OK; TEST ONLY.
+
+### [2026-12-17 05:44] FROM: BUCK
+
 **claim holds; movement audit pass 16 round 04: MovePoseRunner.turn rejects NaN and negative dt (TEST ONLY)**
 
 Turn now sanitizes NaN or negative dt to 0 on line 178, so yaw, the 360 deg/s cap, heading ease and AlignOrientation stay finite.

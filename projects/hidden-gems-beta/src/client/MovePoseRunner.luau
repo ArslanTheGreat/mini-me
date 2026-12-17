@@ -437,7 +437,7 @@ end
 
 -- One frame for one character: read the move, step the pose, and write it only while the character moves.
 function MovePoseRunner.tick(runner, dt: number)
-	local humanoid = runner.humanoid
+	local humanoid = runner.humanoid; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end
 	local root = runner.root
 	if not humanoid or not humanoid.Parent or not root or not root.Parent or humanoid.Health <= 0 then
 		MovePoseRunner.detach(runner.character)

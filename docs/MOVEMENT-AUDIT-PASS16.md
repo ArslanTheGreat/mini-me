@@ -96,3 +96,9 @@ round 01 fails first without the report and passes with it.
 **Fixed:** `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` line 178 now sanitizes dt in place: `local humanoid = runner.humanoid; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end`. The guarded function line 177, `atan2` lines 187/193/221 and the call line 535 keep their exact content and numbers; runner stays 735 lines.
 **Verified:** TEST ONLY. `test_movement_pass16.py` round 04 passes (yaw step holds at 0 for NaN and negative dt, 6 deg at 1/60 s); baseline OK; runner 735 lines with pinned lines 193/194 and 535/536.
 **New problems:** none new; NaN dt into tick is round 05.
+
+### Round 05 - MovePoseRunner.tick rejects NaN and negative dt (fix)
+**Roasted:** `MovePoseRunner.tick` used raw `dt` in `flat.Magnitude / math.max(dt, 1 / 240)`, the 0.08 s speed average, the lean lift ease and `MovePose.step`. A NaN dt made `raw` NaN, made `teleported = raw > 60` false and made `runner.speedRaw` NaN through the ease, poisoning speed, lean, sprint gear and the proof attributes; a negative dt gave a negative raw speed. The pass 16 round 05 test failed first on the old source.
+**Fixed:** `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` line 440 now sanitizes dt in place: `local humanoid = runner.humanoid; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end`. The guarded `local move = humanoid.MoveDirection` line 446 and pinned lines 535/536 keep their numbers; runner stays 735 lines.
+**Verified:** TEST ONLY. `test_movement_pass16.py` round 05 passes (raw speed finite at 18 for 0.3 studs / 1/60 s, finite for NaN and negative dt); baseline OK; runner 735 lines.
+**New problems:** a NaN dt is now held; a NaN root position or velocity still reaches `raw` because `teleported = raw > 60` is false for NaN (round 06).
