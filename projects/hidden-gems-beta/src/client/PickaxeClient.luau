@@ -161,7 +161,9 @@ noticeMutedUntil = os.clock() + 1.0
 
 local function refresh()
 	local char = player.Character
-	if not char or not char:FindFirstChildOfClass("Humanoid") then
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	-- Pass 7 round 12: a dead body must not show the no-pickaxe notice either.
+	if not char or not hum or (type(hum.Health) == "number" and hum.Health <= 0) then
 		-- Pass 5 round 16: a missing body must not leave the no-pickaxe notice on screen.
 		notice.Visible = false
 		return
