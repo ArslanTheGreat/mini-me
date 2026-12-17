@@ -1,5 +1,12 @@
 ### [2026-12-17 22:50] FROM: BUCK
 
+**claim holds; pickaxe audit pass 19 round 20: MiningService.onPrompt sanitizes the Regrow attribute (TEST ONLY)**
+
+onPrompt now reads Regrow as a number, falls back to 45 seconds when it is non-finite or not positive, and sets respawnAt from that sanitized regrow value. Test scripts/test/test_pickaxe_pass19_round20.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:50] FROM: BUCK
+
 **claim holds; pickaxe audit pass 19 round 19: MineLifeClient.ensureCorePool reuses existing HG_CoreFlash parts (TEST ONLY)**
 
 ensureCorePool now collects existing HG_CoreFlash BaseParts in HG_CorePool, reuses them for the slots before creating missing ones, and destroys any extras past CORE_SLOTS. Test scripts/test/test_pickaxe_pass19_round19.py fails first then passes; map copy synced.
