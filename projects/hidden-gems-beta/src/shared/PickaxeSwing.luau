@@ -30,6 +30,7 @@ PickaxeSwing.R6_WRITER = "shoulder C0 in BindToRenderStep after Animator"
 
 local active = {} -- character -> state
 local anchors = {} -- character -> the joint pose at equip, so a swing cannot build on a swing
+local anchorJoints = {} -- Pass 16 round 4: character -> the shoulder joint the anchor came from.
 
 local function finiteCFrame(cf): boolean
 	if typeof(cf) ~= "CFrame" then
@@ -291,15 +292,22 @@ function PickaxeSwing.attach(tool, character)
 	end
 	-- Pass 15 round 13: sprint wind must not be captured as the swing rest anchor or the release would restore it.
 	local runArms = if type(character.GetAttribute) == "function" then character:GetAttribute("HG_RunArmsWeight") else nil
+	-- Pass 16 round 4: a replaced shoulder joint must not keep the old joint's rest anchor.
+	if joint and anchors[character] ~= nil and anchorJoints[character] ~= joint then
+		anchors[character] = nil
+		anchorJoints[character] = nil
+	end
 	if joint and anchors[character] == nil and type(runArms) == "number" and runArms == runArms and math.abs(runArms) ~= math.huge and runArms > 0.002 then
 		return nil
 	end
 	if joint and anchors[character] == nil then
 		anchors[character] = joint.C0
+		anchorJoints[character] = joint
 	end
 	-- Pass 14 round 13: a non-finite shoulder C0 cannot become the swing anchor or writer base.
 	if joint and (not finiteCFrame(joint.C0) or not finiteCFrame(anchors[character])) then
 		anchors[character] = nil
+		anchorJoints[character] = nil
 		return nil
 	end
 	return joint
@@ -316,6 +324,7 @@ function PickaxeSwing.detach(_tool, character)
 		end
 		PickaxeSwing.release(character)
 		anchors[character] = nil
+		anchorJoints[character] = nil
 	end
 	return true
 end
@@ -528,6 +537,7 @@ RunService.PreSimulation:Connect(function(dt)
 			PickaxeSwing.release(character)
 			active[character] = nil
 			anchors[character] = nil
+			anchorJoints[character] = nil
 			continue
 		end
 		-- Pass 4 round 18: a body that dies mid-swing releases the pose at once.
@@ -635,6 +645,7 @@ local function forget(character)
 	end
 	PickaxeSwing.release(character)
 	anchors[character] = nil
+	anchorJoints[character] = nil
 end
 
 local function watchCharacter(character)
@@ -655,6 +666,7 @@ local function watchPlayer(player)
 	player.CharacterAdded:Connect(function(character)
 		active[character] = nil
 		anchors[character] = nil
+		anchorJoints[character] = nil
 		watchCharacter(character)
 	end)
 	if player.Character then

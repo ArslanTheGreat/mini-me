@@ -1,5 +1,12 @@
 ### [2026-12-17 03:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 04: PickaxeSwing.attach re-anchors when the shoulder joint is replaced (TEST ONLY)**
+
+PickaxeSwing.attach kept the first shoulder anchor for the character even after Right Shoulder was replaced, so the next swing used the old joint's rest C0.
+attach now remembers which joint each anchor came from, clears a stale anchor when the joint object changes, and records the new joint with the anchor. Focused pass 16 round 04 test passes; all 507 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 03: PickaxeSwing.detach ignores a stale unequip from another tool (TEST ONLY)**
 
 PickaxeSwing.detach ignored its tool argument, so a late Unequipped event from an old pickaxe released a live swing started by the new pickaxe.
