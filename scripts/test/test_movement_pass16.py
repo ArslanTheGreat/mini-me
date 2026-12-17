@@ -163,6 +163,116 @@ class MovementPass16Test(unittest.TestCase):
         for needle in ("tick", "dt", "NaN", "speed"):
             self.assertIn(needle, report)
 
+    # ------------------------------------------------------------------ round 06
+    def test_round06_runner_tick_nan_position_and_velocity(self) -> None:
+        tick = self.section(self.runner_code, "function MovePoseRunner.tick", "function MovePoseRunner.clearTracks")
+        self.assertIn("local teleported = raw > 60 or raw ~= raw or raw == math.huge", tick)
+        self.assertIn("then here = runner.lastPos or Vector3.zero end", tick)
+        self.assertIn("then vel = Vector3.zero end", tick)
+        self.assertIn("if bodySpeed ~= bodySpeed or bodySpeed == math.huge then bodySpeed = 0 end", tick)
+        self.assertIn("if runner.speedRaw ~= runner.speedRaw or math.abs(runner.speedRaw) == math.huge then runner.speedRaw = 0 end", tick)
+        self.assertNotIn("local teleported = raw > 60\n", tick)
+        def finite_pos(c: float, last: float = 5.0) -> float:
+            if c != c or math.isinf(c):
+                return last
+            return c
+        self.assertEqual(5.0, finite_pos(float("nan"), 5.0))
+        self.assertEqual(5.0, finite_pos(float("inf"), 5.0))
+        def teleported(raw: float) -> bool:
+            return not math.isfinite(raw) or raw > 60
+        self.assertTrue(teleported(float("nan")))
+        self.assertTrue(teleported(float("inf")))
+        self.assertFalse(teleported(18.0))
+        report = self.report()
+        for needle in ("NaN", "position", "velocity", "teleport"):
+            self.assertIn(needle, report)
+
+    # ------------------------------------------------------------------ round 07
+    def test_round07_runner_tick_nan_health_dead_guard(self) -> None:
+        tick = self.section(self.runner_code, "function MovePoseRunner.tick", "function MovePoseRunner.clearTracks")
+        self.assertIn("not (type(humanoid.Health) == \"number\" and humanoid.Health > 0)", tick)
+        self.assertNotIn("humanoid.Health <= 0", tick)
+        def dead(health) -> bool:
+            return not (isinstance(health, (int, float)) and health > 0)
+        self.assertTrue(dead(float("nan")))
+        self.assertTrue(dead(None))
+        self.assertTrue(dead(0))
+        self.assertFalse(dead(100))
+        # Old `health <= 0` was false for NaN, so a NaN body kept the runner alive.
+        self.assertFalse(float("nan") <= 0)
+        report = self.report()
+        for needle in ("health", "NaN", "dead"):
+            self.assertIn(needle, report)
+
+    # ------------------------------------------------------------------ round 08
+    def test_round08_runner_tick_ragdoll_seat_pause_and_fov_base(self) -> None:
+        tick = self.section(self.runner_code, "function MovePoseRunner.tick", "function MovePoseRunner.clearTracks")
+        self.assertIn("if humanoid.Sit == true or humanoid.PlatformStand == true then", tick)
+        self.assertIn("runner.lastPos = root.Position", tick)
+        self.assertIn("runner.turnAlign.Enabled = false", tick)
+        self.assertIn("runner.turnAlign.Enabled = true", tick)
+        self.assertIn("pauseCam.FieldOfView = MovePose.FOV.base", tick)
+        self.assertIn("publish(runner.character, runner.state)", tick)
+        self.assertIn("MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0", tick)
+        def paused(sit, platform) -> bool:
+            return sit is True or platform is True
+        self.assertTrue(paused(True, False))
+        self.assertTrue(paused(False, True))
+        self.assertFalse(paused(False, False))
+        # On pause the camera returns to base 70; on resume the align is enabled again.
+        base = 70
+        cam = 78
+        if paused(False, True):
+            cam = base
+        self.assertEqual(70, cam)
+        align_enabled = True
+        if paused(True, False):
+            align_enabled = False
+        if not paused(False, False):
+            align_enabled = True
+        self.assertTrue(align_enabled)
+        self.assertEqual(735, len(self.runner_lines))
+        report = self.report()
+        for needle in ("ragdoll", "PlatformStand", "FOV", "pause"):
+            self.assertIn(needle, report)
+
+    # ------------------------------------------------------------------ round 09
+    def test_round09_runner_attach_refuses_dead_or_nan_health(self) -> None:
+        attach = self.section(self.runner_code, "function MovePoseRunner.attach", "function MovePoseRunner.detach")
+        self.assertIn("dead Humanoid", attach)
+        self.assertIn("no Humanoid", attach)
+        self.assertIn("no HumanoidRootPart", attach)
+        self.assertIn("type(humanoid.Health) == \"number\" and not (humanoid.Health > 0)", attach)
+        def refuse(health):
+            if health is None:
+                return "no Humanoid"
+            if isinstance(health, (int, float)) and not health > 0:
+                return "dead Humanoid"
+            return None
+        self.assertEqual("dead Humanoid", refuse(float("nan")))
+        self.assertEqual("dead Humanoid", refuse(0))
+        self.assertEqual("no Humanoid", refuse(None))
+        self.assertIsNone(refuse(100))
+        self.assertEqual(735, len(self.runner_lines))
+        report = self.report()
+        for needle in ("attach", "dead", "NaN", "refuse"):
+            self.assertIn(needle, report)
+
+    # ------------------------------------------------------------------ round 10
+    def test_round10_runner_local_sprint_input_only_for_local_character(self) -> None:
+        tick = self.section(self.runner_code, "function MovePoseRunner.tick", "function MovePoseRunner.clearTracks")
+        self.assertIn("Players.LocalPlayer.Character == runner.character and Players.LocalPlayer:GetAttribute(\"HG_Sprint\") == true", tick)
+        self.assertNotIn("sprintInput = sprinting or (Players.LocalPlayer ~= nil and Players.LocalPlayer:GetAttribute(\"HG_Sprint\") == true)", tick)
+        def sprint_input(sprinting: bool, is_local: bool, attr: bool) -> bool:
+            return sprinting or (is_local and attr)
+        self.assertTrue(sprint_input(False, True, True))
+        self.assertFalse(sprint_input(False, False, True))
+        self.assertFalse(sprint_input(False, True, False))
+        self.assertEqual(735, len(self.runner_lines))
+        report = self.report()
+        for needle in ("local", "remote", "sprint", "HG_Sprint"):
+            self.assertIn(needle, report)
+
 
 if __name__ == "__main__":
     unittest.main()

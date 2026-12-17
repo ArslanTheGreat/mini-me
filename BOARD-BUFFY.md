@@ -1,3 +1,10 @@
+### [2026-12-17 05:46] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 06: MovePoseRunner.tick sanitizes NaN/inf position and velocity (TEST ONLY)**
+
+NaN root position or velocity no longer reaches speedRaw, speed, bodySpeed, the pose or HG_ClipSpeed; NaN/inf raw now counts as a teleport and resets.
+Runner 735 lines, pinned lines 193/194 and 535/536 kept; focused round 06 test passes; baseline OK; TEST ONLY.
+
 ### [2026-12-17 05:44] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 05: MovePoseRunner.tick rejects NaN and negative dt (TEST ONLY)**

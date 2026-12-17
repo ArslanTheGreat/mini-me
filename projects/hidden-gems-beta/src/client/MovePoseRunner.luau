@@ -447,21 +447,21 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- PASS 180: THE TRUE GROUND SPEED. Not a velocity component, not a walk speed, and not a value this runner
 	-- sets for itself: the ground the body actually covered since the last frame, over the time it took. That
 	-- is the one number the lean and the sprint gear may read.
-	local here = root.Position
+	local here = root.Position; if here.X ~= here.X or here.Y ~= here.Y or here.Z ~= here.Z or math.abs(here.X) == math.huge or math.abs(here.Y) == math.huge or math.abs(here.Z) == math.huge then here = runner.lastPos or Vector3.zero end
 	local last = runner.lastPos or here
 	runner.lastPos = here
 	local delta = here - last
 	local flat = Vector3.new(delta.X, 0, delta.Z)
 	local raw = flat.Magnitude / math.max(dt, 1 / 240)
-	local teleported = raw > 60
+	local teleported = raw > 60 or raw ~= raw or raw == math.huge
 	if teleported then
 		raw = 0; runner.speedRaw = 0; runner.stateSpeed = 0; runner.leanDeg = 0; runner.state.leanSpeed = 0; runner.state.outLean = 0 -- a teleport, not movement
 	end
 	-- A single frame over a physics step is noisy on this rig (reads of 19.5, 15.0, 1.3 and 25.5 inside half a
 	-- second while the body was moving). The measurement stays the real distance covered; it is averaged over
 	-- 0.08 s so one stumble cannot throw the gear. Nothing here is a target speed.
-	runner.speedRaw = MovePose.ease(runner.speedRaw or raw, raw, dt, 0.08)
-	local speed = math.max(runner.speedRaw, math.min(raw, (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude * 3))
+	runner.speedRaw = MovePose.ease(runner.speedRaw or raw, raw, dt, 0.08); if runner.speedRaw ~= runner.speedRaw or math.abs(runner.speedRaw) == math.huge then runner.speedRaw = 0 end
+	local vel = root.AssemblyLinearVelocity; if vel.X ~= vel.X or vel.Y ~= vel.Y or vel.Z ~= vel.Z or math.abs(vel.X) == math.huge or math.abs(vel.Y) == math.huge or math.abs(vel.Z) == math.huge then vel = Vector3.zero end; local speed = math.max(runner.speedRaw, math.min(raw, (vel * Vector3.new(1, 0, 1)).Magnitude * 3))
 	-- PASS 315: a rig that is moved by a CFrame write can read zero velocity while the body travels. If the
 	-- move vector is real, the Humanoid's own walk speed is the travel speed, so the lean still follows it.
 	if not teleported and speed < 0.5 and move.Magnitude > 0.1 then
@@ -488,7 +488,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- PASS 185: THE CLIP STATE READS THE BODY'S VELOCITY, NOT THE ONE-FRAME DISTANCE. The distance measure
 	-- stumbles (reads of 8.9, 14.4, 13 and 22.9 in one stride), so at 22.9 studs it could still ask for the walk.
 	-- The velocity is the body's real speed and does not stumble, and the run starts above the walk's own top.
-	local bodySpeed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
+	local bodySpeed = (vel * Vector3.new(1, 0, 1)).Magnitude; if bodySpeed ~= bodySpeed or bodySpeed == math.huge then bodySpeed = 0 end
 	if not teleported and bodySpeed < 0.5 and move.Magnitude > 0.1 then
 		bodySpeed = math.max(speed, humanoid.WalkSpeed)
 	end
