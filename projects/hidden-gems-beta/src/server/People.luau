@@ -424,7 +424,7 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
 	end
 	local wantedYaw = math.sin((entry.clock or 0) * 0.35 + (entry.phase or 0)) * 0.28
-	if nearest and best < 12 and entry.root then
+	if nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4 then
 		local offset = nearest - entry.root.Position
 		local localPoint = entry.root.CFrame:VectorToObjectSpace(offset)
 		wantedYaw = math.clamp(math.atan2(-localPoint.X, -localPoint.Z), -0.9, 0.9)

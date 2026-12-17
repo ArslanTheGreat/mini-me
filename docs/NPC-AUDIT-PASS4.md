@@ -85,4 +85,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round13.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - idle head look ignores players on another level
+
+- **Fault / gap:** animateIdle tracked any player within flat distance, so a stander looked up at someone on another level. Fix: idle head tracking only follows a player within 4 studs in height, otherwise it uses the ambient scan.
+- **Test:** `scripts/test/test_npc_pass4_round14.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
