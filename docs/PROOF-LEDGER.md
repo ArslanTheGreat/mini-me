@@ -1178,3 +1178,4 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 | card pass 2 | 10 | Fault/gap: rarity strip had no bottom border. Fix: RARITY_EDGE 84 x 1 at 6, 104 in FRAME_INK, ZIndex 2, sheen stays above. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 2 | 11 | Fault/gap: flat art background. Fix: static UIGradient Art depth, clothOf(g) to INK, rotation 90, parent art, before portrait; no tween. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 2 | 12 | Fault/gap: soft name letter edges on small screens. Fix: name stroke TITLE_BAR_INK at 0.6 transparency; name size/wrap unchanged. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 2 | 13 | Fault/gap: tap page ability pill had no border. Fix: 1 px UIStroke Ability pill edge in rank.colour on pill after corner. No Boofy read-only file touched. | pending | TEST ONLY |

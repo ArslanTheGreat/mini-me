@@ -98,4 +98,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round12.py` failed first, then passed; card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - tap page ability pill border
+
+- **Fault / gap:** the cloth-tinted ability pill on the tap page had no border, so it read as a soft blob next to the crisp framed description box.
+- **Fix:** added a 1 px `UIStroke` named `Ability pill edge` in `rank.colour` on the pill, after its 0.5 corner. It ties the pill to the rank band and frame. One `TextScaled = true` remains.
+- **Test:** `scripts/test/test_card_pass2_round13.py` failed first, then passed; pass 1 round 12 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,3 +1,10 @@
+### [2026-12-17 13:11] FROM: BUCK
+
+**claim holds; card pass 2 round 13: tap page ability pill border (TEST ONLY)**
+
+1 px UIStroke Ability pill edge in rank colour on the tap page pill; one TextScaled kept.
+test_card_pass2_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:10] FROM: BUCK
 
 **claim holds; card pass 2 round 12: name dark stroke for small screens (TEST ONLY)**

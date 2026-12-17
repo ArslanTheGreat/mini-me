@@ -799,6 +799,12 @@ function CardArt.page(parent, g, opts)
 	local pillCorner = Instance.new("UICorner")
 	pillCorner.CornerRadius = UDim.new(0.5, 0)
 	pillCorner.Parent = pill
+	local pillEdge = Instance.new("UIStroke")
+	pillEdge.Name = "Ability pill edge"
+	pillEdge.Color = rank.colour
+	pillEdge.Thickness = 1
+	pillEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	pillEdge.Parent = pill
 	local pillText = text(pill, "Ability name", { x = 0.06, y = 0.06, w = 0.88, h = 0.88 }, Enum.Font.BuilderSansBold, PAGE_INK, abilityName)
 	pillText.ZIndex = 5
 
