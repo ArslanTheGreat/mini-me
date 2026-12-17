@@ -1,3 +1,10 @@
+### [2026-12-17 13:30] FROM: BUCK
+
+**claim holds; card pass 3 round 02: unmet billboard resets base scale (TEST ONLY)**
+
+GirlCompanions render loop resets unmet cards to 3.0 x 4.375; met cards still breathe.
+test_card_pass3_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:29] FROM: BUCK
 
 **claim holds; card pass 3 round 01: billboard redraw signature covers name, rarity, zone and art id (TEST ONLY)**

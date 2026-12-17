@@ -187,6 +187,8 @@ task.spawn(function()
 			if girl and girl.met then
 				local breathe = 1 + math.sin(t * 1.1 + i) * 0.012
 				c.gui.Size = UDim2.fromScale(CARD_W_SCALE * breathe, CARD_H_SCALE * breathe)
+			elseif girl then
+				c.gui.Size = UDim2.fromScale(CARD_W_SCALE, CARD_H_SCALE)
 			end
 		end
 		for i, c in ipairs(cards) do

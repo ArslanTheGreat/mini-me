@@ -20,4 +20,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round01.py` failed first, then passed; pass 1 rounds 13 and 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - unmet billboard card resets to base scale
+
+- **Fault / gap:** an unmet floating card kept the last breathing scale if it stopped being met, because only met cards wrote `gui.Size`.
+- **Fix:** added an `elseif girl then` branch in the render loop that resets `gui.Size` to `CARD_W_SCALE, CARD_H_SCALE`; met cards still breathe and the loop guard stays.
+- **Test:** `scripts/test/test_card_pass3_round02.py` failed first, then passed; pass 1 rounds 13 and 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
