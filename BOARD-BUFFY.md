@@ -1,5 +1,12 @@
 ### [2026-12-17 02:57] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 13: PickaxeSwing.attach does not anchor a sprint-wind-posed shoulder (TEST ONLY)**
+
+Attaching mid-sprint captured the right shoulder C0 while MoveFeel's sprint wind still posed it, so the swing rest anchor and release restored the wind pose instead of the rest pose.
+PickaxeSwing.attach now returns nil without capturing an anchor when HG_RunArmsWeight is a finite value above 0.002, letting playR6 capture the shoulder after MoveFeel restores the right arm for a carried tool. Focused pass 15 round 13 test passes; all 496 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 12: PickaxeClip pattern functions refuse a non-table state (TEST ONLY)**
 
 patternReset, patternTap and patternStep only checked for nil state, so a truthy non-table state raised when they indexed or assigned fields.

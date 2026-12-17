@@ -289,6 +289,11 @@ function PickaxeSwing.attach(tool, character)
 	if (handle.Transparency or 0) >= 1 or (handle.LocalTransparencyModifier or 0) >= 1 then
 		return nil
 	end
+	-- Pass 15 round 13: sprint wind must not be captured as the swing rest anchor or the release would restore it.
+	local runArms = if type(character.GetAttribute) == "function" then character:GetAttribute("HG_RunArmsWeight") else nil
+	if joint and anchors[character] == nil and type(runArms) == "number" and runArms == runArms and math.abs(runArms) ~= math.huge and runArms > 0.002 then
+		return nil
+	end
 	if joint and anchors[character] == nil then
 		anchors[character] = joint.C0
 	end
