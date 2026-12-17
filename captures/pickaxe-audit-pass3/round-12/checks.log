@@ -1,0 +1,28 @@
+PICKAXE AUDIT PASS 3 ROUND 12
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass3_round12.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass3_round12  # before fix
+E
+======================================================================
+ERROR: test_core_flashes_cleared_on_respawn (scripts.test.test_pickaxe_pass3_round12.PickaxePass3Round12Test.test_core_flashes_cleared_on_respawn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass3_round12.py", line 17, in test_core_flashes_cleared_on_respawn
+    clear = code[code.index("local function clearCoreFlashes()"):code.index("local function popFlash(at, rank)")]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass3_round12 scripts.test.test_round17_audit  # after fix
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+EXIT=0

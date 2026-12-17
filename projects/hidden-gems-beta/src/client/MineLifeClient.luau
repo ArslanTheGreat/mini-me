@@ -486,6 +486,23 @@ local function ensureCorePool()
 	return made
 end
 
+-- Pass 3 round 12: put the pooled core flashes back in the park on death or respawn.
+local function clearCoreFlashes()
+	local made = corePool
+	if not made then
+		return
+	end
+	for _, slot in ipairs(made.slots) do
+		if slot.tween then
+			slot.tween:Cancel()
+			slot.tween = nil
+		end
+		slot.token += 1
+		slot.part.Transparency = 1
+		slot.part.CFrame = CORE_PARK
+	end
+end
+
 local function popFlash(at, rank)
 	local made = ensureCorePool()
 	nextCore = nextCore % #made.slots + 1
@@ -712,6 +729,7 @@ end
 watchTools()
 player.CharacterAdded:Connect(function(char)
 	clearPickupHint()
+	clearCoreFlashes()
 	PickaxeClip.patternReset(pattern)
 	stopPatternLoop()
 	publishPattern(0, "idle", false)
@@ -724,6 +742,7 @@ player.CharacterAdded:Connect(function(char)
 end)
 player.CharacterRemoving:Connect(function()
 	clearPickupHint()
+	clearCoreFlashes()
 end)
 
 return "MineLifeClient ready"
