@@ -1423,4 +1423,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | card pass 4 | 20 | Fault/gap: abilityParts tostring could show table/control chars; no pass 4 guard. Fix: string-only ability, %c+ to spaces before colon split; test guards parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans, one TextScaled, static names, 20 tests. No Boofy read-only file touched. | 39446cea | TEST ONLY |
 | world pass 4 | 14 | Fault: BETA publishDaily did not save daily window resets. Fix: track reset flag and stash once after loop, matching map. | 38e05895 | TEST ONLY |
 | world pass 4 | 15 | Fault: BETA Guidance tick accepted NaN/inf dust and pulls. Fix: finite guards on both attributes, matching map. | 0131e95d | TEST ONLY |
-| world pass 4 | 16 | Fault: BETA Guidance accepted infinite BETA_Pick. Fix: inner finite pick guard before bought/accept, matching map. | pending | TEST ONLY |
+| world pass 4 | 16 | Fault: BETA Guidance accepted infinite BETA_Pick. Fix: inner finite pick guard before bought/accept, matching map. | c36c00c8 | TEST ONLY |
+| world pass 4 | 17 | Fault: RusticLook brazier ran Brightness/flicker 1.25. Fix: lowered both to 1.15 in BETA/map, Range 22 kept. | pending | TEST ONLY |

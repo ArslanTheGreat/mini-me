@@ -121,4 +121,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round16.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - RusticLook brazier light lowered below glare in both copies
+
+- **Fault / gap:** Both `RusticLook.luau` copies built brazier PointLights at Brightness 1.25 and flickered from base 1.25 with Range 22, leaving one of the brightest walk-around lights at the plaza braziers.
+- **Fix:** Lowered brazier `light.Brightness` and its flicker base from 1.25 to 1.15 in BETA and map copies; kept Range 22, flame colour, shadows off and brazier count unchanged.
+- **Test:** `scripts/test/test_world_pass4_round17.py` failed first (2 tests, 1 failure), then passed (2 tests OK plus pass1 round9 OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

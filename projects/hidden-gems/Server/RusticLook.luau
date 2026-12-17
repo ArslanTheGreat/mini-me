@@ -426,11 +426,11 @@ local function brazierAt(cf, parent)
 	local fire = part("Brazier fire", cf * CFrame.new(0, 2.5, 0), Vector3.new(1.5, 0.7, 1.5), P.flame, M.Neon, iron)
 	local light = Instance.new("PointLight")
 	light.Color = P.flame
-	light.Brightness = 1.25
+	light.Brightness = 1.15
 	light.Range = 22
 	light.Shadows = false
 	light.Parent = fire
-	flicker(fire, light, 1.25, 1.7, math.random() * 6.28)
+	flicker(fire, light, 1.15, 1.7, math.random() * 6.28)
 	stats.braziers += 1
 	return bowl
 end
