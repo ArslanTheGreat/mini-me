@@ -602,6 +602,11 @@ local function swingReach(player: Player, dir: Vector3?): { number }
 	if not aim or aim.Magnitude < 0.1 then
 		aim = (root :: BasePart).CFrame.LookVector
 	end
+	-- Pass 20 round 19: a NaN or infinite aim must fall back to the root look before the flat Unit.
+	if aim.X ~= aim.X or aim.Y ~= aim.Y or aim.Z ~= aim.Z or math.abs(aim.X) == math.huge or math.abs(aim.Y) == math.huge or math.abs(aim.Z) == math.huge then
+		local look = (root :: BasePart).CFrame.LookVector
+		aim = Vector3.new(look.X, 0, look.Z)
+	end
 	aim = Vector3.new(aim.X, 0, aim.Z)
 	if aim.Magnitude < 0.1 then return {} end
 	aim = aim.Unit

@@ -1,5 +1,12 @@
 ### [2026-12-17 23:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 19: MineLife swingReach rejects a non-finite aim (TEST ONLY)**
+
+MineLife.swingReach now falls back to the root LookVector when aim has a NaN or infinite component before the flat Unit.
+Round 19 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 18: PhysicalMining ensures a finite tutorial regrow (TEST ONLY)**
 
 PhysicalMining.ensureStarterRock now reads the tutorial regrow as a finite positive number and falls back to 5 seconds.
