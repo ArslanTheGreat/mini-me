@@ -118,3 +118,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** sprint and stop; HG_RunArmsWeight, HG_RunArmsClipLeft/Right and HG_RunArmsExtraLeft/Right still track the clip. A probe NaN arm value writes 0 instead of NaN.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 17 - MovePose step sanitizes a corrupted non-finite state.yaw (fix)
+**Roasted:** MovePose.step eased state.yaw with turnToward and easeHeadingYaw without checking the stored value. A NaN or infinite state.yaw made the yaw ease return NaN, and the corrupted state persisted frame after frame.
+**Fixed:** The step now sets state.yaw to 0 when it is not a finite number before either yaw ease. A normal stored yaw is unchanged and both camera-relative and world-axis turns keep their ease.
+**Verified:** TEST ONLY. Round 17 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk, sprint, turn, strafe and backpedal, then corrupt state.yaw via probe; HG_PoseYaw returns to a finite value and the body keeps turning instead of locking.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

@@ -358,3 +358,18 @@ class MovementPass24Test(unittest.TestCase):
         self.assertEqual(1.4, safe(1.4))
         self.same_map_copy("client/MoveFeel.luau")
         self.baseline_ok()
+
+    def test_round17_movepose_step_state_yaw_nonfinite(self) -> None:
+        p = code(SRC / "shared" / "MovePose.luau")
+        step = self.section(p, "function MovePose.step", "function MovePose.easeHeadingYaw")
+        self.assertIn('if type(state.yaw) ~= "number" or state.yaw ~= state.yaw or math.abs(state.yaw) == math.huge then state.yaw = 0 end', step)
+        self.assertLess(step.index('if type(state.yaw)'), step.index("MovePose.turnToward"))
+        def sanitize(yaw):
+            if not isinstance(yaw, (int, float)) or yaw != yaw or abs(yaw) == math.inf:
+                return 0.0
+            return float(yaw)
+        self.assertEqual(0.0, sanitize(float("nan")))
+        self.assertEqual(0.0, sanitize(math.inf))
+        self.assertEqual(45.0, sanitize(45.0))
+        self.same_map_copy("shared/MovePose.luau")
+        self.baseline_ok()

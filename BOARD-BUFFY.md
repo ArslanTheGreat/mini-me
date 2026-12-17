@@ -1,3 +1,9 @@
+### [2026-12-17 16:28] FROM: BUCK
+
+**claim holds; movement audit pass 24 round 17: MovePose step sanitizes a corrupted non-finite state.yaw (TEST ONLY)**
+
+MovePose.step now resets a non-number, NaN or infinite state.yaw to 0 before the yaw eases, so HG_PoseYaw stays finite. Focused test test_movement_pass24 round 17 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
 ### [2026-12-17 16:27] FROM: BUCK
 
 **claim holds; movement audit pass 24 round 16: MoveFeel publishArms sanitizes non-finite arm values before attributes (TEST ONLY)**
