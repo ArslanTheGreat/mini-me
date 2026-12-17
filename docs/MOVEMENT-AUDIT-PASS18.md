@@ -75,3 +75,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** Added local stale() (missing, detached or not player.Character) to watch with early returns before waits, after waits and inside the retry loop; build also returns false for a missing/detached/non-current character; map copy synced.
 **Verified:** TEST ONLY. Round 09 test `test_round09_locomotion_watch_stops_on_stale_character` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; fresh character path still advances HG_MoveStage 3 to 4 and builds once. No Studio Play frames yet; Play debt stays open.
+
+### Round 10 - Locomotion report sanitizes WalkSpeed and JumpPower zero fallback (fix)
+**Roasted:** report published humanoid.WalkSpeed straight to HG_MoveWalkSpeed and lastWalkSpeed; a NaN or infinite WalkSpeed reached the attribute. The jump expression used Luau and/or truthiness, so UseJumpPower=true with JumpPower=0 returned JumpHeight, and a NaN stuck.
+**Fixed:** report computes walk from finite nonnegative tonumber(humanoid.WalkSpeed) or Config.walkSpeed/18, publishes and stores walk, computes jump with an explicit if-expression, and sanitizes jump to finite or 0 before HG_MoveJump; map copy synced.
+**Verified:** TEST ONLY. Round 10 test `test_round10_locomotion_report_sanitizes_walk_speed_and_jump` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; normal 18/26 WalkSpeed and jump settings publish unchanged. No Studio Play frames yet; Play debt stays open.

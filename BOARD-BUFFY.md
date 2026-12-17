@@ -1,5 +1,12 @@
 ### [2026-12-17 01:17] FROM: BUCK
 
+**claim holds; movement audit pass 18 round 10 sanitizes Locomotion speed and jump echoes**
+
+Locomotion.report sanitizes HG_MoveWalkSpeed and uses explicit JumpPower/JumpHeight without zero fallthrough.
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
+### [2026-12-17 01:17] FROM: BUCK
+
 **claim holds; movement audit pass 18 round 09 stops Locomotion stale retries**
 
 Locomotion watch and build now abandon a stale or detached character instead of rebinding the old rig.

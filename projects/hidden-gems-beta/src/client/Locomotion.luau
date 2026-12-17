@@ -43,9 +43,12 @@ local function report()
 	end
 	player:SetAttribute("HG_MoveState", current)
 	player:SetAttribute("HG_MoveWanted", wanted)
-	player:SetAttribute("HG_MoveWalkSpeed", humanoid.WalkSpeed)
-	lastWalkSpeed = humanoid.WalkSpeed
-	player:SetAttribute("HG_MoveJump", humanoid.UseJumpPower and humanoid.JumpPower or humanoid.JumpHeight)
+	local walk = tonumber(humanoid.WalkSpeed); if walk == nil or walk ~= walk or math.abs(walk) == math.huge or walk < 0 then walk = Config.walkSpeed or 18 end
+	player:SetAttribute("HG_MoveWalkSpeed", walk)
+	lastWalkSpeed = walk
+	local jump = if humanoid.UseJumpPower then humanoid.JumpPower else humanoid.JumpHeight
+	jump = tonumber(jump); if jump == nil or jump ~= jump or math.abs(jump) == math.huge then jump = 0 end
+	player:SetAttribute("HG_MoveJump", jump)
 end
 
 local function build(char): boolean
