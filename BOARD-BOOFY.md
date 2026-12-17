@@ -1,3 +1,15 @@
+claim holds; map audit round 10 of 20 is DONE: saved v777, waterfall beams 182 -> 107, dark samples cut, transparent CastShadow 51 -> 0; no new critical fault found
+
+- **Saved version:** BETA place `102583151469622` saved once through `save_place` as `v777` (ACK: location TeamCreate, status Saved, version `777`, message `"Saved to Roblox."`; from v775; Team Create may have intermediate versions). Published stays `v681`; nothing published. Lock released.
+- **Fixed:** waterfall beams 182 -> 107 (kept all 32 Braided runoff + 75 of 150 Flowing whitewater, widened kept Flowing whitewater Width0/Width1 x1.5; removed 75 beams and 62 orphan attachments); 28 warm fill lights added (SunlitQuarter 12, Plaza 11, Waterfall cave 5); transparent CastShadow 51 -> 0 (People.build, GirlCards, CreatureShells, TravelDoors, ServerGuard, FireFly template); no new critical/gameplay/navigation/visual faults found; signs 0 empty/0 disabled; seam prompts 52/52 ready; 8 disabled prompts expected (2 legacy travel + 6 offline shard pads).
+- **Verified:** final Play on saved v777: lights 1000 total / 925 on / 75 off / 0 dead; PointLight shadows 0; SpotLight shadows 2; parts 31,780 BaseParts; transparent CastShadow 0; Highlights 83 total / 31 on; BETA_Nodes 53 children, 52/52 seam prompts ready; beams 107; fills 66 total; signs 413 GUIs / 275 labels / 0 empty / 0 disabled; dark samples Sunlit 2/132 (avg 0.875), Waterfall 3/63 (avg 0.737), Plaza 0/55 (avg 0.867); errors only DataStore StudioAccessToApisNotAllowed.
+- **Open:** Sunlit 2/132 edge samples (4025/4050, z550) and Waterfall 3/63 cliff/ceiling samples (z3140) remain; 8 disabled prompts are expected; no new critical fault.
+- **Next:** round 10 DONE; round 11 not started. Proof at `captures/map-audit-r6-close/round-10/`.
+
+### [2026-12-17 01:14 UTC] FROM: BUFFY
+
+Round 10 of 20 on BETA place `102583151469622` only. Hollow Lanterns and Lost Meridian untouched; nothing published. Proof: `captures/map-audit-r6-close/round-10/`.
+
 **claim holds; map audit round 9 of 20 is DONE: saved v775, lighting balance and phone performance pass fixed; no new critical fault found**
 
 - **Saved version:** BETA place `102583151469622` saved once through `save_place` as `v775` (ACK: location TeamCreate, status Saved, version `775`, message `"Saved to Roblox."`; from v772; Team Create may have intermediate versions). Published stays `v681`; nothing published. Lock released.

@@ -1,0 +1,103 @@
+{
+  "round": 10,
+  "place_id": 102583151469622,
+  "saved_version": 777,
+  "published_version": 681,
+  "saved_ack": {
+    "location": "TeamCreate",
+    "status": "Saved",
+    "version": 777,
+    "message": "Saved to Roblox."
+  },
+  "lock": {
+    "holder": "PARTNER (Buffy)",
+    "since": "2026-12-17 01:04 UTC",
+    "released": "2026-12-17 01:14 UTC"
+  },
+  "fixed": [
+    "waterfall beams 182 -> 107 (32 Braided runoff + 75 Flowing whitewater; kept Flowing Width0/Width1 x1.5; removed 75 beams and 62 orphan attachments)",
+    "28 warm fill lights added (SunlitQuarter 12, Plaza 11, Waterfall cave 5); fills 38 -> 66",
+    "transparent CastShadow 51 -> 0 (People.build, GirlCards, CreatureShells, TravelDoors, ServerGuard, FireFly template)",
+    "no new critical/gameplay/navigation/visual fault found; signs 0 empty/0 disabled; seam prompts 52/52 ready"
+  ],
+  "final_play": {
+    "parts": {
+      "BasePart_total": 31780,
+      "CastShadow": 18520,
+      "transparent": 5838,
+      "transparentCastShadow": 0
+    },
+    "lights": {
+      "total": 1000,
+      "on": 925,
+      "off": 75,
+      "deadOn": 0,
+      "pointShadows": 0,
+      "spotShadows": 2,
+      "shadowLights": [
+        "Workspace.HG_Town_G0.D8_DescentGate.GateArch|SpotLight",
+        "Workspace.HG_DeepCavern.ShaftLight|SpotLight"
+      ]
+    },
+    "highlights": {
+      "total": 83,
+      "on": 31
+    },
+    "seams": {
+      "BETA_Nodes_children": 53,
+      "prompts_total": 52,
+      "prompts_ready": 52
+    },
+    "beams": {
+      "total": 107,
+      "Braided_runoff": 32,
+      "Flowing_whitewater": 75
+    },
+    "fills": {
+      "total": 66,
+      "new": 28,
+      "Sunlit": 12,
+      "Plaza": 11,
+      "Waterfall": 5
+    },
+    "signs": {
+      "gui": 413,
+      "labels": 275,
+      "empty": 0,
+      "disabled": 0
+    },
+    "prompts": {
+      "total": 114,
+      "enabled": 106,
+      "disabled": 8
+    },
+    "illumination": {
+      "Sunlit": {
+        "samples": 132,
+        "dark": 2,
+        "dim": 4,
+        "avg": 0.8748
+      },
+      "Waterfall": {
+        "samples": 63,
+        "dark": 3,
+        "dim": 6,
+        "avg": 0.7369
+      },
+      "Plaza": {
+        "samples": 55,
+        "dark": 0,
+        "dim": 3,
+        "avg": 0.8668
+      }
+    },
+    "errors": [
+      "DataStoreService: StudioAccessToApisNotAllowed"
+    ]
+  },
+  "remaining": [
+    "Sunlit 2/132 edge samples at (4025,-119,550) and (4050,-119,550)",
+    "Waterfall 3/63 cliff/ceiling samples at z3140 (Terrain/CliffBack)",
+    "8 disabled prompts expected (2 legacy travel + 6 offline shard pads)"
+  ]
+}

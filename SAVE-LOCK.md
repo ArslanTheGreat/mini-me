@@ -4,9 +4,15 @@ One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
 SINCE: 2026-12-17 01:04 UTC
-RELEASED BY:
+RELEASED BY: PARTNER (Buffy)
 EXPIRES:
-PUBLISHED: BETA saved v775, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v775.
+PUBLISHED: BETA saved v777, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v777.
+
+## Release from PARTNER (Buffy), 2026-12-17 01:14 UTC
+Round 10 on BETA place 102583151469622 saved once through `save_place` as version **777** (ACK: location TeamCreate, status Saved, version 777, message "Saved to Roblox."; from v775; Team Create may have intermediate versions). Published stays version **681**; nothing published. Lock released.
+Saved edits: waterfall beams 182 -> 107 (kept all 32 Braided runoff + 75 of 150 Flowing whitewater, widened kept Flowing whitewater Width0/Width1 x1.5; removed 75 beams and 62 orphan attachments); 28 warm fill lights added (SunlitQuarter 12 B1.4/R60, Plaza 11 B1.2/R40, Waterfall cave 5 B1.2/R40); transparent CastShadow 51 -> 0 (People.build, GirlCards, CreatureShells, TravelDoors, ServerGuard, FireFly template); no new critical/gameplay/navigation/visual faults found; signs 0 empty/0 disabled; seam prompts 52/52 ready; 8 disabled prompts expected (2 legacy travel + 6 offline shard pads).
+Final Play on saved v777: lights 1000 total / 925 on / 75 off / 0 dead; PointLight shadows 0; SpotLight shadows 2; parts 31,780 BaseParts; transparent CastShadow 0; Highlights 83 total / 31 on; BETA_Nodes 53 children, 52/52 seam prompts ready; beams 107 (32 Braided runoff + 75 Flowing whitewater); fills 66 total (38 round 9 + 28 round 10); signs 413 GUIs / 275 labels / 0 empty / 0 disabled; dark samples Sunlit 2/132 (avg 0.875), Waterfall 3/63 (avg 0.737), Plaza 0/55 (avg 0.867); errors only DataStore StudioAccessToApisNotAllowed.
+Proof at `captures/map-audit-r6-close/round-10/`. Round 10 DONE; round 11 not started.
 
 ## Lock from PARTNER (Buffy), 2026-12-17 01:04 UTC
 Lock taken for map audit round 10 on BETA place 102583151469622: reduce or merge the 182 waterfall beams while keeping the look; fix remaining edge and roof dark samples in SunlitQuarter, Plaza and Waterfall; check and fix safe transparent CastShadow parts; continue full audit for critical, gameplay, navigation, visual and performance faults; save once through the gate, release the lock, push proof to origin and post round 10 on BOARD-BOOFY. Not publishing.

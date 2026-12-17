@@ -1,0 +1,7 @@
+Round 10 checks - BETA place 102583151469622
+2026-12-17 01:04 UTC lock taken (run 49947368957 success)
+2026-12-17 01:05-01:10 UTC Play probes: beams 182; dark Sunlit 39/132 avg 0.520, Plaza 17/55 avg 0.561, Waterfall 14/63 avg 0.559; transparent CastShadow 51; lights 972/897/75/0 dead; parts 31756; signs 413/275/0/0; seam 52/52; prompts 114/106/8.
+2026-12-17 01:10 UTC Edit: beams 182 -> 107 (32 Braided runoff + 75 Flowing whitewater; kept Flowing Width0/Width1 x1.5; removed 75 beams + 62 orphan attachments); added 28 fills (Sunlit 12, Plaza 11, Waterfall 5); patched People, GirlCards, CreatureShells, TravelDoors, ServerGuard; FireFly template CastShadow=false.
+2026-12-17 01:12 UTC Play verify: beams 107; transparent CastShadow 0; lights 1000/925/75/0 dead; shadows 2 SpotLights; parts 31780; highlights 83/31; seam 52/52; signs 413/275/0/0; prompts 114/106/8; dark Sunlit 2/132 avg 0.875, Plaza 0/55 avg 0.867, Waterfall 3/63 avg 0.737.
+2026-12-17 01:13 UTC save_place ACK: location TeamCreate, status Saved, version 777, message "Saved to Roblox."
+2026-12-17 01:14 UTC lock release + board/proof post.
