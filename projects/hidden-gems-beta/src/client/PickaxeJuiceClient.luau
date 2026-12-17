@@ -447,6 +447,7 @@ local function slash(at: Vector3, colour: Color3)
 	local sweep = finiteNumber(swing and swing.sweep, 0)
 	local afterglow = math.clamp(finiteNumber(swing and swing.afterglow, 1), 0.7, 1.3)
 	seconds = seconds * afterglow
+	seconds = seconds * Juice.hitStreakAfterglow(state.hitHeat)
 	local core = math.clamp(finiteNumber(swing and swing.core, 0.45), 0, 0.95)
 	local hotColour = Juice.hitHot(stage)
 	local hotMix = math.clamp(finiteNumber(CONFIG.slashHotMix, 0.45) * (if feel and feel.hotMix then feel.hotMix / 0.45 else 1), 0, 0.95)
