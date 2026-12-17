@@ -4,6 +4,15 @@
 - **Tests on main:** 3936 tests at `e0000a44` with `.tools/luau`; 0 card pass-1 failures (7 old ones gone after close-out), 0 NPC errors (13 old errors were only missing ignored `.tools/luau` on checkouts without it). Count mirror synced by guardian (3936, then 3939 after rounds 04-06, then 3941 with NPC close-out and round 07, then 3962 after card pass 2 rounds 08-20); full suite passes 3962 tests with 0 failures. Source digest gate red until lane prose covers card pass 2 source changes.
 - **NPC redo lane:** local `npc-v794-pass1` at `7384d5b1` (close-out `56edbce4` + syncs/merges) was not on `origin/main` at sweep start; guardian pushed it to backup branch `backup/guardian-npc-v794-pass1-2026-12-17`. The lane then pushed its sync to `origin/main` itself as `250830a7` (mirror 3941 tests); its worktree is clean and only behind main. No reset, no force-push, lane worktrees untouched.
 - **Backups:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` confirmed present (both v794 RBXL files, 241-script manifest, cloud v818 snapshot, WIP patches, stash patches). `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
+## Update 2026-12-17 13:22 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 3964 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:22 Central (Thursday) (BUCK) - world audit pass 2 round 02 (TEST ONLY)
+
+- **Round 2:** Deep Well readouts in `client/DeepWellClient.luau` sanitize non-finite dust/pity and malformed collections and ignore non-finite DW_Shards attributes in BETA and map copies; test_world_pass2_round2 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:19 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 3962 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
