@@ -192,6 +192,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 8 round 12** - PickaxeJuiceClient.shake stops on death or when /shake turns off. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round12.py`. Proof: `captures/pickaxe-audit-pass8/round-12/`.
+
 - **Pass 8 round 11** - PickaxeSwing.camShake cancels an old shake on release or death. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round11.py`. Proof: `captures/pickaxe-audit-pass8/round-11/`.
 
 - **Pass 8 round 10** - PickaxeSwing.faceAim refuses a removed, dead or ragdolled body. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round10.py`. Proof: `captures/pickaxe-audit-pass8/round-10/`.

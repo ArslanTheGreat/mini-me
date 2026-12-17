@@ -279,7 +279,10 @@ local function shake(heavy: boolean)
 	task.spawn(function()
 		local started = os.clock()
 		while os.clock() - started < row.seconds do
-			if state.shakeToken ~= token or not humanoid.Parent then
+			-- Pass 8 round 12: stop on death or when the player turns /shake off mid-shake.
+			if state.shakeToken ~= token or not humanoid.Parent
+				or player:GetAttribute("HG_CamShake") ~= true
+				or (type(humanoid.Health) == "number" and not (humanoid.Health > 0)) then
 				break
 			end
 			local k = 1 - (os.clock() - started) / row.seconds

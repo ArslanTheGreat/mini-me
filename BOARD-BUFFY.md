@@ -1205,6 +1205,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 8 round 12: PickaxeJuiceClient.shake stops on death or when /shake turns off — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-12/`; test `scripts/test/test_pickaxe_pass8_round12.py`.
 - Pass 8 round 11: PickaxeSwing.camShake cancels an old shake on release or death — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-11/`; test `scripts/test/test_pickaxe_pass8_round11.py`.
 - Pass 8 round 10: PickaxeSwing.faceAim refuses a removed, dead or ragdolled body — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-10/`; test `scripts/test/test_pickaxe_pass8_round10.py`.
 - Pass 8 round 9: PickaxeSwing.flatAimYaw rejects NaN components — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-09/`; test `scripts/test/test_pickaxe_pass8_round09.py`.

@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 8 ROUND 12
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass8_round12.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round12  # before fix
+F
+======================================================================
+FAIL: test_juice_shake_stops_on_dead_or_opt_out (scripts.test.test_pickaxe_pass8_round12.PickaxePass8Round12Test.test_juice_shake_stops_on_dead_or_opt_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass8_round12.py", line 19, in test_juice_shake_stops_on_dead_or_opt_out
+    self.assertIn("(type(humanoid.Health) == \"number\" and not (humanoid.Health > 0))", fn)
+AssertionError: '(type(humanoid.Health) == "number" and not (humanoid.Health > 0))' not found in 'local function shake(heavy: boolean)\n\tif not Juice.on("shake") then\n\t\treturn\n\tend\n\t\n\tif player:GetAttribute("HG_CamShake") ~= true then\n\t\treturn\n\tend\n\tlocal character = state.character\n\tlocal humanoid = character and character:FindFirstChildOfClass("Humanoid")\n\tif not humanoid then\n\t\treturn\n\tend\n\tlocal row = if heavy then CONFIG.shakeHeavy else CONFIG.shakeLight\n\tstate.shakeToken += 1\n\tlocal token = state.shakeToken\n\ttask.spawn(function()\n\t\tlocal started = os.clock()\n\t\twhile os.clock() - started < row.seconds do\n\t\t\tif state.shakeToken ~= token or not humanoid.Parent then\n\t\t\t\tbreak\n\t\t\tend\n\t\t\tlocal k = 1 - (os.clock() - started) / row.seconds\n\t\t\tlocal a = row.amplitude * k\n\t\t\thumanoid.CameraOffset = Vector3.new(math.random(-100, 100) / 100 * a, math.random(-100, 100) / 100 * a, 0)\n\t\t\tRunService.RenderStepped:Wait()\n\t\tend\n\t\t\n\t\tif state.shakeToken == token and humanoid.Parent then\n\t\t\thumanoid.CameraOffset = Vector3.zero\n\t\tend\n\tend)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round12  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
