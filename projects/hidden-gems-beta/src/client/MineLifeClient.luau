@@ -495,9 +495,22 @@ local CORE_PARK = CFrame.new(0, -500, 0)
 local corePool = nil
 local nextCore = 0
 
+-- Pass 7 round 17: a pool with a destroyed slot part must be rebuilt, not reused.
+local function corePoolIntact(): boolean
+	if not corePool or #corePool.slots ~= CORE_SLOTS then
+		return false
+	end
+	for _, slot in ipairs(corePool.slots) do
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
+	return true
+end
+
 local function ensureCorePool()
 	local folder = workspace:FindFirstChild("HG_CorePool")
-	if corePool and folder == corePool.folder then
+	if corePool and folder == corePool.folder and corePoolIntact() then
 		return corePool
 	end
 	if not folder then
