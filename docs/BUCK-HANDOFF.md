@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:28 Central (Thursday) (BUCK) - world audit pass 7 round 17 (TEST ONLY)
+
+- TreeDepthClient now tracks lastRoot and clears lastPos on root change or missing root so respawn jumps do not count as a walk; leaf pool and sound pins kept.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:28 Central (Thursday) (BUCK) - world audit pass 7 round 16 (TEST ONLY)
 
 - UltimateCinema.play now replaces NaN, infinite, non-positive or over-20 second durations with Cinema.SECONDS while keeping the pinned duration line and watchdog.

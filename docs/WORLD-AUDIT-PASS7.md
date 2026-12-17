@@ -119,4 +119,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round16.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - TreeDepthClient resets lastPos on root change
+
+- **Fault / gap:** TreeDepthClient stored lastPos across respawns and root swaps, so the first tick with a new HumanoidRootPart measured a huge jump as a walk and could fire a fake canopy rustle.
+- **Fix:** Track lastRoot in both copies and clear lastPos when the root is missing or changes, before the moved calculation.
+- **Test:** `scripts/test/test_world_pass6_round17.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

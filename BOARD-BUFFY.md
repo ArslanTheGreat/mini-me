@@ -1,5 +1,11 @@
 ### [2026-12-17 17:28] FROM: BUCK
 
+**claim holds; world pass 7 round 17: TreeDepthClient resets walk tracker on root change (TEST ONLY)**
+
+Added lastRoot tracking and cleared lastPos on missing or swapped roots in both copies, before moved is computed. Focused test and active TreeDepth audit pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:28] FROM: BUCK
+
 **claim holds; world pass 7 round 16: UltimateCinema guards hit duration seconds (TEST ONLY)**
 
 Added a finite positive <=20 guard after the pinned seconds line in both copies, falling back to Cinema.SECONDS. Focused test and active UltimateCinema pins pass; TEST ONLY, 0 Play frames; no save or publish.
