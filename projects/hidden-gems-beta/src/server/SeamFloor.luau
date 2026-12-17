@@ -16,12 +16,12 @@ local M = {
 	wood = Enum.Material.WoodPlanks,
 }
 
-local function part(name, cf, size, colour, mat, parent)
+local function part(name, cf, size, colour, mat, parent, collide)
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
-	p.CanCollide = true
-	p.CanQuery = false
+	p.CanCollide = collide ~= false
+	p.CanQuery = collide ~= false
 	p.CanTouch = false
 	p.Size = size
 	p.CFrame = cf
@@ -63,14 +63,14 @@ function SeamFloor.start()
 		floorY = down.Position.Y - 0.2
 	end
 	local cx, cz = seamPos.X - 2, seamPos.Z
-	part("Seam floor", CFrame.new(cx, floorY, cz), Vector3.new(26, 2, 26), P.slate, M.slate, folder)
-	part("Seam landing", CFrame.new(cx, floorY + 1.0, cz), Vector3.new(9, 0.4, 9), P.stone, M.stone, folder)
+	part("Seam floor", CFrame.new(cx, floorY, cz), Vector3.new(26, 2, 26), P.slate, M.slate, folder, true)
+	part("Seam landing", CFrame.new(cx, floorY + 1.0, cz), Vector3.new(9, 0.4, 9), P.stone, M.stone, folder, false)
 	for i = 1, 3 do
-		part("Seam step " .. i, CFrame.new(cx + 14 - i * 3.5, floorY + i * 0.9, cz), Vector3.new(4, 0.3, 5), P.plank, M.wood, folder)
+		part("Seam step " .. i, CFrame.new(cx + 14 - i * 3.5, floorY + i * 0.9, cz), Vector3.new(4, 0.3, 5), P.plank, M.wood, folder, false)
 	end
-	-- a lip so a player cannot run straight off the near edge
+	-- a lip so a player can see the near edge, without a colliding wall across the walkway
 	for _, off in ipairs({ Vector3.new(0, 0, 13.5), Vector3.new(0, 0, -13.5) }) do
-		part("Seam lip", CFrame.new(cx + off.X, floorY + 1.4, cz + off.Z), Vector3.new(26, 1.4, 1), P.stone, M.stone, folder)
+		part("Seam lip", CFrame.new(cx + off.X, floorY + 1.4, cz + off.Z), Vector3.new(26, 1.4, 1), P.stone, M.stone, folder, false)
 	end
 
 	-- check that a player can now stand at the stand point

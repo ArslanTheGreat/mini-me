@@ -119,4 +119,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round15.py` failed first (2 tests, 1 failure), then passed (2 tests OK; first-two-minutes spawn guard pin passes).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - Seam floor trim no longer collides and floor is queryable
+
+- **Fault / gap:** `server/SeamFloor.luau` in BETA made every part colliding and non-queryable, including the landing, three steps and two lips layered over the floor, so players tripped on thin decorative ledges and floor rays ignored the real slab.
+- **Fix:** Ported the shared map collider contract to BETA: `part` accepts a `collide` flag, sets `CanCollide = collide ~= false` and `CanQuery = collide ~= false`; the single Seam floor slab is colliding/queryable and the landing, three steps and two lips are non-colliding trim. The map copy already had this contract; no map geometry changed.
+- **Test:** `scripts/test/test_world_pass2_round16.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
