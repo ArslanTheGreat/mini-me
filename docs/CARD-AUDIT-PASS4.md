@@ -75,4 +75,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round09.py` failed first, then passed; pass 3 rounds 19 and 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - reveal name dark stroke
+
+- **Fault / gap:** the reveal name was bright text on the dark backdrop with no edge, so thin letters on long names lost shape.
+- **Fix:** added a dark `Color3.fromRGB(8, 6, 10)` stroke on `cinemaName` at 0.35 transparency before the wrapping settings. Name block, 26 px size, centring and timing stay.
+- **Test:** `scripts/test/test_card_pass4_round10.py` failed first, then passed; pass 1 round 16 and pass 3 round 9 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

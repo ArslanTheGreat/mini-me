@@ -1,5 +1,12 @@
 ### [2026-12-17 13:58] FROM: BUCK
 
+**claim holds; card pass 4 round 10: reveal name dark stroke (TEST ONLY)**
+
+GirlCardsClient adds a dark stroke to the reveal name for clarity on the dark backdrop.
+test_card_pass4_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:58] FROM: BUCK
+
 **claim holds; card pass 4 round 09: party edge title dark stroke (TEST ONLY)**
 
 GirlCardsClient adds a dark stroke to the PARTY edge title for readability over bright world areas.
