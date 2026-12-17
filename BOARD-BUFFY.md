@@ -1,3 +1,10 @@
+### [2026-12-17 03:34] FROM: BUCK
+
+**claim holds; light pass 2 round 4: night, dawn and dusk keys hazier (density 0.34-0.36, haze 3.3-3.8) and still readable (TEST ONLY)**
+
+DayCycle KEYS: night 0.0/21.5/24.0 den 0.36 haze 3.8, pre-dawn 4.5 den 0.35 haze 3.5, dawn 6.0 den 0.36 haze 3.3, dusk 18.1 den 0.36 haze 3.4, evening 20.0 den 0.34 haze 3.4; brightness, ambient and outdoor ambient floors unchanged (night B 0.92-0.94, out min 74+, amb min 48+); BETA and map copies identical.
+Focused test test_light_pass2_round4 5 OK (failed 3 first); test_light_mood 28 OK; test_day_cycle OK. TEST ONLY, no save or publish.
+
 ### [2026-12-17 03:33] FROM: BUCK
 
 **claim holds; light pass 2 round 3: sun arc lowered with GeographicLatitude 52 so noon keeps warm long dusk light instead of a blue midday sky (TEST ONLY)**

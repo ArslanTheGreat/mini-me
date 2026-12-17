@@ -34,3 +34,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round3 -v` — passing: Ran 4 tests in 0.018s — OK; failing-first: Ran 4 tests in 0.002s — FAILED (failures=2).
 - **Map copies:** BETA `server/DayCycle.luau` and map copy byte-identical; `scripts/test/test_map_pass11_round1.py` latitude pin updated.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 4 — Night, dawn and dusk air stays readable and gets hazier
+
+- **Topic:** 6 (day, night and dawn readable and hazy)
+- **Fault (failing test first):** Night haze 3.4 at density 0.34, dawn 2.8/0.32, dusk 2.9/0.32 and evening 3.0/0.32 left the night and the cliff edges reading too sharp.
+- **Fix:** DayCycle KEYS: night den 0.36 haze 3.8, 4.5 den 0.35 haze 3.5, 6.0 den 0.36 haze 3.3, 18.1 den 0.36 haze 3.4, 20.0 den 0.34 haze 3.4; readability floors kept; BETA and map copy identical.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round4 -v` — passing: Ran 5 tests in 0.002s — OK; failing-first: Ran 5 tests in 0.004s — FAILED (failures=3).
+- **Map copies:** BETA `server/DayCycle.luau` and map copy byte-identical.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
