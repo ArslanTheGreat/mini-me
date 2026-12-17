@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:54 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 11: stage slash afterglow and pop scale (TEST ONLY)
+
+- **Round 11:** the slash kept one linger time and one pop scale for all three swings, so the left and right hits did not read quicker or heavier. slash reads swingFeel(stage).afterglow to scale its linger time and swingFeel(stage).pop to scale its spawn pop; left lands quicker with a smaller pop and right lingers longer with a bigger pop. Focused test `scripts/test/test_pickaxe_feel_pass3_round11.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:53 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 10: slash sweep order follows the stage (TEST ONLY)
 
 - **Round 10:** all three swings faded their slash segments in the same order, so the left diagonal did not sweep into the right diagonal. slash reads swingFeel(stage).sweep; the segment fade order flips for left so the left arc sweeps opposite to right while down keeps tail-to-head stagger. Focused test `scripts/test/test_pickaxe_feel_pass3_round10.py` failed first then passed.

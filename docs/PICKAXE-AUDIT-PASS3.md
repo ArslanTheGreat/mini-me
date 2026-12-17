@@ -64,3 +64,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round10.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 11 — stage slash afterglow and pop scale
+- Fault: the slash kept one linger time and one pop scale for all three swings, so the left and right hits did not read quicker or heavier.
+- Fix: slash reads swingFeel(stage).afterglow to scale its linger time and swingFeel(stage).pop to scale its spawn pop; left lands quicker with a smaller pop and right lingers longer with a bigger pop.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round11.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

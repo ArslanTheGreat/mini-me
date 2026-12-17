@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:54 Central (Thursday) - pickaxe feel pass 3 round 11 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 11 (TEST ONLY): stage slash afterglow and pop scale; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:53 Central (Thursday) - pickaxe feel pass 3 round 10 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 10 (TEST ONLY): slash sweep order follows the stage; focused test OK; 0 Studio Play frames.

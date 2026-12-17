@@ -1,3 +1,9 @@
+### [2026-12-17 13:54] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 11: stage slash afterglow and pop scale (TEST ONLY)**
+
+slash reads swingFeel(stage).afterglow to scale its linger time and swingFeel(stage).pop to scale its spawn pop; left lands quicker with a smaller pop and right lingers longer with a bigger pop. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:53] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 10: slash sweep order follows the stage (TEST ONLY)**

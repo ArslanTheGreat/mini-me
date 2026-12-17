@@ -454,6 +454,8 @@ local function slash(at: Vector3, colour: Color3)
 	local feel = Juice.stageFeel(stage)
 	local swing = Juice.swingFeel(stage)
 	local sweep = finiteNumber(swing and swing.sweep, 0)
+	local afterglow = math.clamp(finiteNumber(swing and swing.afterglow, 1), 0.7, 1.3)
+	seconds = seconds * afterglow
 	span = span * feel.spanScale
 	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
 	tiltDeg = tiltDeg + feel.extraTilt
@@ -468,6 +470,8 @@ local function slash(at: Vector3, colour: Color3)
 		local taper = math.clamp(finiteNumber(CONFIG.slashTaper, 0.55), 0, 0.9)
 		local thin = thickness * (1 - taper * (1 - t))
 		local scaleFrom = math.clamp(finiteNumber(CONFIG.slashScaleFrom, 1.12), 1, 1.4)
+		local pop = math.clamp(finiteNumber(swing and swing.pop, 1), 0.7, 1.4)
+		scaleFrom = math.clamp(1 + (scaleFrom - 1) * pop, 1, 1.6)
 		arc.Size = Vector3.new(length * scaleFrom, thin * scaleFrom, CONFIG.slashDepth * scaleFrom)
 		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
 		arc.Color = safeColour
