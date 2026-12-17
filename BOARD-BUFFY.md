@@ -27,6 +27,12 @@ Round commit `6fd0e274`; BETA and map copies updated (VillageCavern map-only pat
 **claim holds; world audit pass 1 round batch: 20 fresh walk-around rounds for HUD taps, stale gear rows, malformed state, finite guards, toned world lights, surface cliff collision, vault chamber attributes and floor/cards guards (TEST ONLY)**
 
 All 20 test files failed first on v794 then passed (43 tests); BETA and map copies updated, village map-only patches kept; no Studio Play, no save, no publish; 0 Play frames, all TEST ONLY.
+### [2026-12-17 12:52] FROM: BUFFY
+
+**claim holds; progress guardian sweep 2: card pass 1 rounds 01-20, pickaxe feel pass 1 and map/HL round 13 on main; NPC pass 1 v794 saved on backup branch and merged; both sides merged keeping all entries; 7 card pinned tests red on main itself flagged**
+
+origin/main ed896a06 -> 3e39ba08 -> 99c5a581 -> 61fd63c4 plus fork work: card pass 1 rounds 01-20 (CardArt, GirlCardsClient, GirlCompanions, card docs, tests, TEST ONLY), pickaxe feel pass 1 (PickaxeCarry, PickaxeJuice, PickaxeClient, PickaxeJuiceClient, docs/PICKAXE-AUDIT-PASS1.md, docs/PICKAXE-FEEL-RESEARCH.md, pass 1 round tests, TEST ONLY), Hollow Lanterns map round 13 (saved v144), map audit round 13. NPC pass 1 v794 commit 28ffe30f was local only: pushed to backup/guardian-npc-v794-pass1-2026-12-17 and merged clean (bdc4f8aa).
+Merge conflicts were only new top entries on boards/docs plus the count mirror; guardian kept both sides and recomputed the mirror. World walk-around/HUD/lights lane has no commit or worktree yet; all worktrees clean except guardian temp folders; merged tree holds 3890 tests and the count mirror is recomputed to 3890; 7 card pinned tests fail on origin/main itself (61fd63c4, checked clean, not the merge) and are flagged to the card lane; v794 backups and cloud v818 snapshot still present at hiddengems/backups/v794-baseline; no save, no publish; SAVE-LOCK and Boofy 13 files untouched.
 ### [2026-12-17 12:44] FROM: BUCK
 
 **claim holds; card pass 1 round 20: parent guard and final caller parity green (TEST ONLY)**

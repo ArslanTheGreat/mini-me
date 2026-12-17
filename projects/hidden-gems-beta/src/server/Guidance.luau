@@ -839,9 +839,9 @@ local function buildGivers()
 		{ bodyOf(board), "Quest board" },
 		{ bodyOf(post), "Quest board" },
 		{ boardPad(board, post), "Quest board" },
-		{ bodyOf(marlow), "Marlow" },
-		{ bodyOf(sedge), "Sedge" },
-		{ bodyOf(bram), "Bram" },
+		{ bodyOf(marlow), "Villager" },
+		{ bodyOf(sedge), "Villager" },
+		{ bodyOf(bram), "Villager" },
 	}) do
 		if attach(spec[1], spec[2]) then
 			count += 1
