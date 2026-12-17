@@ -1,5 +1,12 @@
 ### [2026-12-17 04:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 13: PhysicalMining.strike refuses an infinite Health body (TEST ONLY)**
+
+Fault: PhysicalMining.strike refused dead and NaN Health Humanoids but accepted a positive infinite Health Humanoid, so a corrupted body could cut a seam or ore node. Fix: strike now refuses a numeric Health of positive or negative infinity as a dead hand right after the existing dead and NaN guards.
+Focused pass 17 round 13 test passes; all 536 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 12: PhysicalMining.strike refuses a body welded to a SeatPart (TEST ONLY)**
 
 Fault: PhysicalMining.strike checked Humanoid.Sit and PlatformStand but not a non-nil Humanoid.SeatPart, so a seated body whose Sit flag had not flipped yet could cut a seam or ore node on the server. Fix: strike now refuses a non-nil SeatPart with the same seated or ragdolled refusal right after the Sit and PlatformStand check.

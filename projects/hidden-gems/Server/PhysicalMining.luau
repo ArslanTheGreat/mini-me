@@ -1119,6 +1119,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if bodyHum and type(bodyHum.Health) == "number" and not (bodyHum.Health > 0) then
 		return refuse(player, "a dead hand cannot cut a seam")
 	end
+	-- Pass 17 round 13: an infinite Health body cannot cut a seam.
+	if bodyHum and type(bodyHum.Health) == "number" and (bodyHum.Health == math.huge or bodyHum.Health == -math.huge) then
+		return refuse(player, "a dead hand cannot cut a seam")
+	end
 	-- Pass 6 round 3: a seated or ragdolled body cannot cut a seam.
 	if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then
 		return refuse(player, "a seated or ragdolled hand cannot cut a seam")
