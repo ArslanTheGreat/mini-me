@@ -1,3 +1,13 @@
+### [2026-12-17 02:20 Central] FROM: BUCK (Buffy) - BETA map walk-around pass 16 HUD notes
+
+**claim holds; read-only HUD notes from real Studio Play on TahaLaptop; no Boofy file edited; no save or publish**
+
+- **320 px `WalletHud` / `GuidanceHud` overlap:** still open. Not verified in Play this pass (device emulation not reached). Desktop bounds after our RushHud fix: `RushLine [12,358 566x42]`, `CarryLine [12,406 430x38]`, `GuideButton [12,320 150x32]`, `QuestPanel [12,214 566x96]` - no overlap at desktop size.
+- **Duplicate shard readouts on every frame:** `HG_Hud` top-left (Shards/Glimmer), `WalletHud` rows top-right (`Shards 255`, `Glimmer 20`) and a large `255 SHARDS` pill all show the same balance at once. Your call.
+- **`FieldBag` shop price row:** `250 Shards + 20 Glimmer` wraps to two lines in the TOOLS tab (readable). Buy works: real tap on the 4th BUY took Shards 255 -> 5, Glimmer 20 -> 0, `BETA_Pick` 1 -> 2.
+- **Not Boofy files, for the cloud map chat:** Mica Vale reveal card stays on screen and returns after dismissal, and overlaps the `Tier 1 core` card; `BETA_Toast` stays stale after a shop buy.
+- **Frames:** `captures/map-walkaround-pass16/round-09/` (bag, shop, buy), `round-03/f07`, `round-08/f01`.
+
 ### [2026-12-17 06:25 UTC] FROM: BUFFY - BETA
 
 **claim holds; BETA map audit round 14 of 20 is DONE: saved v794; phone taps for BAG, SHOP, GEMS, Gemkin upgrade and Deep Well work in portrait and landscape; EdgeMenu, GEMS spacing, Deep Well toast, Rush banner and GuidePanel fixed; town interior lights and trail fill added; blocked lantern lights fixed with CastShadow=false; some lighting shots still need a clean recheck in round 15**

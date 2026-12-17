@@ -105,8 +105,30 @@ carryText.Text = ""
 carryText.Parent = carry
 
 local function layout()
-	line.Size = UDim2.fromOffset(clampedWidth(566), 42)
-	carry.Size = UDim2.fromOffset(clampedWidth(430), 38)
+	-- Walk-around pass 16 round 2: the rush line sat at a fixed y 302 and covered the FIELD GUIDE
+	-- button (y 320..352) and the bottom of the quest panel. Place it under the button when the
+	-- screen is tall enough, otherwise beside the button on the same row, and keep the carry line
+	-- under it.
+	local camera = workspace.CurrentCamera
+	local screenW = camera and camera.ViewportSize.X or 320
+	local screenH = camera and camera.ViewportSize.Y or 600
+	local bx, by, bw, bh = 12, 320, 150, 32
+	local guide = playerGui:FindFirstChild("GuideHud")
+	local button = guide and guide:IsA("ScreenGui") and guide.Enabled and guide:FindFirstChild("GuideButton", true)
+	if button and button:IsA("GuiObject") and button.Visible then
+		bx, by, bw, bh = button.AbsolutePosition.X, button.AbsolutePosition.Y, button.AbsoluteSize.X, button.AbsoluteSize.Y
+	end
+	local width = clampedWidth(566)
+	local x, y = 12, by + bh + 6
+	if y + 42 > screenH - 8 then
+		x = bx + bw + 8
+		y = by
+		width = math.min(width, math.max(120, screenW - x - 12))
+	end
+	line.Position = UDim2.fromOffset(x, y)
+	line.Size = UDim2.fromOffset(width, 42)
+	carry.Position = UDim2.fromOffset(x, y + 48)
+	carry.Size = UDim2.fromOffset(math.min(clampedWidth(430), width), 38)
 end
 local boundCamera = nil
 local hasBound = false

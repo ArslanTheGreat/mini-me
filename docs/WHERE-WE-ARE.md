@@ -1,3 +1,21 @@
+## Update 2026-12-17 02:20 Chicago (BUCK) - Map walk-around pass 16 on TahaLaptop (14 of 20 rounds in Play)
+
+- **Play:** 14 of 20 rounds run in real Studio Play on BETA with frames in `captures/map-walkaround-pass16/round-01..14/`; report `docs/MAP-AUDIT-WALKAROUND.md`. Walked spawn, starter rock, quest board, timber/dark/vault floors and seams, full mine stair descent, outcrop 1 hit point, vault landing, town street and travel rifts, bag/shop (Stone Pickaxe bought), arena and Deep Well portal, ore node survey, pocket seams, landing toward arena, surface trail deck. No fall-through; 59.7 fps; boot 0 errors.
+- **Fixed and re-checked in Play:** `Guidance.luau` quest-accept notice (`Quest accepted: <title>`, `Quest already active: <title>` for the starter step); `RushHud.luau` rush line no longer covers FIELD GUIDE (`RushLine [12,358 566x42]`, `GuideButton [12,320 150x32]`). Focused tests 20 + 7 OK.
+- **Handed off:** lighting blowout (MoodLight lane, other chat's WIP untouched); Mica card stays/returns; vault landing walk toward arena stalls on continuous floor; prompt clutter at spawn; loose core despawns in 60 s; stale toast; arena dark at night; ore node gives no tier hint.
+- **Not done:** rounds 15-20 (buildings walk, HUD buttons except GEMS, 320 px HUD device check, final QC). 320 px overlap stays open for Boofy. No save, no publish, lock untouched.
+
+
+## Update 2026-12-17 01:52 Chicago (Thursday) - movement audit pass 19 closed (TEST ONLY)
+
+**Lock:** `SAVE-LOCK.md` untouched; no save, no publish, no Studio edit. Studio is unreachable from this cloud chat.
+
+**Movement audit pass 19 closed on the repo side, TEST ONLY:** 20 fresh rounds after pass 18 at `d68a9afd`, each fail-first, fixed, focused-tested, proved in `docs/MOVEMENT-AUDIT-PASS19.md`, ledgered in `docs/PROOF-LEDGER.md`, posted on `BOARD-BUFFY.md` from BUCK in Central time, and pushed to `main`. Coverage: idle, walking, sprinting, jumping takeoff/air/landing, crouch/crawl, slide, roll, vault, dash, wall run, boost, backward and strafing. Parkour slide/roll/dash/wallrun/boost are wired in `PlayerMoves`; `Parkour.canWallRun`, `Locomotion.pick`, `isGrounded`, pause pose reset, turn/lean/walkReverse/Landing finite guards, stance step-aside and vault arc sanitize are in. Runner 735 lines, pins 193/194 and 535/536, guarded MovePose lines [35,115,143,149,193,196], BASELINE OK. Gait R3 (`7aef911e`) and `8231eeb9` untouched; R6/C0 only, never `Right Shoulder.Transform`, no R15; Boofy's 13 read-only files untouched.
+
+**Full suite on the closure tree:** Ran 3309 tests in 123.909s; FAILED (failures=9, skipped=309); failures: test_every_push_from_this_date_forward_posts_a_heading, test_every_beta_source_file_has_a_map_copy, test_only_named_map_files_differ_from_beta, test_finite_guard_before_floor, test_rush_line_simulation_survives_nan, test_secs_uses_finite_guard, test_every_name_the_code_looks_up_is_in_the_tree, test_rush_hud_writes_only_when_values_change, test_the_boards_are_not_silent. Close-out follow-up moved dash to J (Q stays TakePrompt only) and boost to L (E stays cut/talk prompts) in PlayerMoves and map copy; fixed stale movement pins (C-key set, pass 16 MovePose leanFor needle, pass 18 full-file handoff/where read). Remaining failures are outside the movement lane: map parity 2 (`HudLayout.luau` map copy), map pass 15 / Rush 4, GemkinGuidebook lookup 1, old headingless commits 1, `BOARD-BOOFY.md` silence 1. Movement-side failures and count mirrors are fixed.
+
+**Still owed / Play:** Every pass 19 round stays TEST ONLY until real Studio Play frames on Master's MP4 clips prove it; no Studio Play exists for pass 19. Pass 3 Play failures, R6 rows 2/4/5/6/7/10, map passes 7-15 and earlier movement passes stay owed on TahaLaptop. Open owner calls unchanged: sprint lean 30-35 vs 18-20, `BACKWARD_DOT -0.2`, tier gate prompt, 320 px HUD overlap, canonical names, 7 notyet girls, Boofy authorship, old headingless commits.
+
 ## Update 2026-12-17 02:09 Chicago (BUCK) - pickaxe audit pass 13 closed with carry and pickaxe audit (TEST ONLY)
 
 Verified on `main` after the pickaxe pass 13 work; older entries below stay as written.

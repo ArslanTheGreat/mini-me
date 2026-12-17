@@ -713,16 +713,34 @@ local function advance(player: Player)
 	publish(player)
 end
 
+local function questToast(player: Player, text: string)
+	-- Walk-around pass 16 round 3: accepting a quest used to only print to the server log, so a player
+	-- who pressed the quest board saw the tracker change but no notice.
+	local Save = saveModule()
+	if Save and type(Save.toast) == "function" then
+		pcall(Save.toast, player, text)
+	end
+end
+
 function Guidance.accept(player: Player)
 	local s = record(player)
 	local step = STEPS[s.step]
-	if not step or s.accepted then
+	if not step then
+		return false
+	end
+	if s.accepted then
+		-- The starter step is active from the first spawn and its givers stay open until the first rock is paid;
+		-- pressing one of them should say the step is already active instead of doing nothing.
+		if step.key == "first_seam" and not (s.awarded[1] == true) then
+			questToast(player, "Quest already active: " .. tostring(step.title))
+		end
 		return false
 	end
 	s.accepted = true
 	stash(player, s, true)
 	setPrompts()
 	print(string.format("[Guide] %s accepted step %d %s", player.Name, s.step, step.key))
+	questToast(player, "Quest accepted: " .. tostring(step.title))
 	publish(player)
 	advance(player)
 	return true

@@ -1,3 +1,293 @@
+### [2026-12-17 02:20 Central] FROM: BUCK
+
+**claim holds; map walk-around pass 16 on TahaLaptop: 14 of 20 rounds run in Studio Play with real frames; quest-accept notice and RushHud overlap fixed and re-checked in Play; lighting blowout handed to cloud map chat; rounds 15-20 not done**
+
+- **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish. Boofy's 13 read-only files untouched. The other chat's lighting WIP (MoodLight, DayCycle, RusticLook, WorldPaint, AreaLight, etc.) was not edited or committed.
+- **Done in Play (frames in `captures/map-walkaround-pass16/round-01..14/`):** spawn, pickaxe carry/swing/starter rock, quest board accept, timber/dark/vault floors and seams, mine mouth and stair descent, surface outcrop 1 hit point, vault landing, town street and travel rifts, bag and shop (Stone Pickaxe bought, 255 -> 5 Shards, 20 -> 0 Glimmer), arena and Deep Well portal, ore node survey, pocket seams, vault landing toward arena, surface route toward the mine.
+- **Fixed and re-checked in Play:** (1) `Guidance.luau` accept now toasts `Quest accepted: <title>` and `Quest already active: <title>` for the starter step; verified `BETA_Toast=Quest accepted: TAKE THE CORE`, `Q_State=step`, `Q_Accepted=true`. (2) `RushHud.luau` layout now sits under the FIELD GUIDE button (or beside it on short screens); verified `RushLine [12,358 566x42]`, `CarryLine [12,406 430x38]`, `GuideButton [12,320 150x32]`, `QuestPanel [12,214 566x96]`. Focused tests: `test_map_floor_faults.py` 20 OK, `test_pickaxe_carry.py` 7 OK. Play boot after push: 0 errors.
+- **Biggest fault, handed off:** lighting blowout on surface, town, timber, vault, landing, rifts and portal (luma 170-216, up to 63% >= 245). Also handed off: Mica card stays/returns and overlaps the Tier 1 core card; vault landing walk toward arena stalls at (4376.2, -114.95, 1135.4) on continuous floor; prompt clutter at spawn; loose core despawns in 60 s; stale toast after shop buy; arena dark at night (luma 42); ore node refusal gives no tier hint.
+- **Not done:** rounds 15-20 (buildings walk, HUD buttons except GEMS, 320 px HUD, final QC). Report: `docs/MAP-AUDIT-WALKAROUND.md`.
+
+### [2026-12-17 01:59] FROM: BUCK
+
+**claim holds; movement audit pass 19 close-out follow-up: dash on J, boost on L, movement suite pins fixed (TEST ONLY)**
+
+Dash moved from Q to J so Q stays TakePrompt only, boost moved from E to L so E stays the cut/talk prompt, both in BETA PlayerMoves and the map copy with pass 19 tests and report updated. Fixed stale movement pins: C-key test allows slide/roll/dash/boost keys while climb stays unbound, pass 16 MovePose leanFor needle includes the infinite-speed guard, pass 18 handoff/where check reads the whole files. Full suite on the final tree: Ran 3309 tests in 123.909s; FAILED (failures=9, skipped=309); all 9 are outside the movement lane. Every pass 19 round stays TEST ONLY; Play frames owed.
+
+
+### [2026-12-17 02:01] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 20: PickaxeCarry rebinds the death listener when the Humanoid changes (TEST ONLY)**
+
+attach connected Died only to the Humanoid present at attach, and step never rechecked it, so a Humanoid added later or replaced left the carry without a death cleanup connection.
+step now calls rebindDied(st), which disconnects the old Died connection and connects the current Humanoid whenever st.hum changes. Focused pass 13 round 20 test passes; all 463 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 19: PickaxeCarry.resolve rejects a tool whose ToolId is no longer pickaxe (TEST ONLY)**
+
+resolve only checked the Tool's parent, so a reused Tool whose ToolId changed away from pickaxe kept its carry animation state and blended out slowly instead of releasing at once.
+resolve now returns nil when the Tool's ToolId is not pickaxe, so step restores the rest grip and clears the carry flags. Focused pass 13 round 19 test passes; all 462 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 18: PickaxeCarry.attach requires a parented character (TEST ONLY)**
+
+PickaxeCarry.attach checked tool.Parent == character but not character.Parent, so it could bind carry state and a Died connection to a detached or destroyed character.
+PickaxeCarry.attach now returns nil when character.Parent is nil. Focused pass 13 round 18 test passes; all 461 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 17: PickaxeClient clears equippedChar when the pickaxe leaves the character (TEST ONLY)**
+
+When the pickaxe was removed from the character, the watcher detached swing and carry but kept equippedChar[tool] pointing at the old character, so a later Unequipped could detach against a stale body.
+The character ChildRemoved watcher now clears equippedChar[child] before it detaches swing and carry. Focused pass 13 round 17 test passes; all 460 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 16: PickaxeSwing.attach requires the pickaxe to be equipped in the character (TEST ONLY)**
+
+PickaxeSwing.attach accepted a pickaxe Tool sitting in the Backpack or elsewhere, so it anchored the shoulder grip from an unequipped tool.
+PickaxeSwing.attach now requires tool.Parent == character before it stores the shoulder anchor or returns the joint. Focused pass 13 round 16 test passes; all 459 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 15: PickaxeSwing.playR6 rejects a non-number Health before comparing (TEST ONLY)**
+
+playR6 compared hum.Health <= 0 before checking the type, so a non-number Health could raise a comparison error out of a click instead of refusing the swing.
+playR6 now refuses a Humoid whose Health is not a number before the existing dead-health check. Focused pass 13 round 15 test passes; all 458 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 14: PickaxeClip rejects an infinite stage and next-stage value (TEST ONLY)**
+
+normalizeStage and patternTap treated an infinite stage or nextStage as a valid number, so math.floor/math.clamp chose a diagonal swing instead of the straight-down fallback.
+normalizeStage and patternTap now map infinite stages and next-stage values to 1 before clamping. Focused pass 13 round 14 test passes; all 457 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:01] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 13: PickaxeClient.bindTool tears down a reused Tool whose ToolId changes away (TEST ONLY)**
+
+bindTool stayed bound by tool instance forever, so a Tool whose ToolId changed away from pickaxe kept stale swing and carry state and never rebound if it became a pickaxe again.
+bindTool now listens for ToolId changes and, when the ToolId is no longer pickaxe, detaches swing and carry, clears equippedChar and clears bound so a later pickaxe identity can bind again. Focused pass 13 round 13 test passes; all 456 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 12: MineLifeClient refuses to swing a disabled pickaxe (TEST ONLY)**
+
+toolOnCharacter accepted a pickaxe with Tool.Enabled false, so F or context-action input still swung a disabled or locked pickaxe.
+toolOnCharacter now requires child.Enabled ~= false with ToolId pickaxe and a BasePart Handle. Focused pass 13 round 12 test passes; all 455 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 11: PickaxeSwing.toolOf refuses a disabled pickaxe (TEST ONLY)**
+
+toolOf accepted a pickaxe with Tool.Enabled false, so a direct swing or the swing tool measure could still use a disabled pickaxe.
+toolOf now requires child.Enabled ~= false in addition to ToolId pickaxe and a BasePart Handle. Focused pass 13 round 11 test passes; all 454 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 10: PickaxeClient.pickaxeIn requires a BasePart Handle (TEST ONLY)**
+
+pickaxeIn accepted any Tool with ToolId pickaxe, even a handle-less tool, so PickaxeClient treated an unusable pickaxe as in hand and kept the no-pickaxe notice hidden.
+pickaxeIn now requires a BasePart Handle child before it returns the pickaxe Tool. Focused pass 13 round 10 test passes; all 453 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 09: PickaxeCarry drops the carry state for a hidden handle (TEST ONLY)**
+
+targetFor ignored Handle transparency, so a hidden pickaxe still reported a shoulder carry pose as if it were visible.
+targetFor now returns 0 when Handle.Transparency or Handle.LocalTransparencyModifier is 1 or more, so a hidden pickaxe does not claim carry state. Focused pass 13 round 09 test passes; all 452 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 08: PickaxeCarry keeps the sling head up and back clear of the head (TEST ONLY)**
+
+carryBasis accepted any finite head direction, so a forward or downward override pointed the pickaxe head into the body, head or camera.
+carryBasis now requires the head axis to point up and back (Y > 0.1 and Z > -0.05) before using it, and falls back to the designed sling axis otherwise. Focused pass 13 round 08 test passes; all 451 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 07: PickaxeCarry caps the sling offset magnitude (TEST ONLY)**
+
+carryHandleCFrame accepted any finite CARRY_OFFSET, so a huge finite offset floated the pickaxe far from the shoulder and camera.
+carryHandleCFrame now accepts the offset only when its magnitude is finite and at most 3 studs, otherwise it uses the designed sling offset. Focused pass 13 round 07 test passes; all 450 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 06: PickaxeCarry.carryBasis rejects a head vector whose magnitude overflows (TEST ONLY)**
+
+carryBasis only checked rawHead.Magnitude > 0.0001 before Unit, so a finite vector with huge components could overflow its magnitude to infinity and make a zero or NaN carry basis.
+carryBasis now requires a finite head magnitude before calling Unit and falls back to the designed sling axis otherwise. Focused pass 13 round 06 test passes; all 449 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 05: PickaxeCarry.attach retries the render bind on a repeated attach (TEST ONLY)**
+
+When attach was called again for the same tool and character, it returned the existing state before ensureBound, so a failed render bind was never retried.
+The same-state attach path now calls ensureBound before it returns the existing state. Focused pass 13 round 05 test passes; all 448 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 04: PickaxeCarry.detach clears fallback flags inside pcall (TEST ONLY)**
+
+detach called SetAttribute directly on the character and tool on its no-state cleanup path, so destroyed instances could raise an error out of unequip.
+detach now wraps the fallback character and tool attribute clears in pcall, so cleanup survives destroyed instances. Focused pass 13 round 04 test passes; all 447 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:59] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 03: PickaxeSwing.faceAim refuses a non-number Health (TEST ONLY)**
+
+faceAim only rejected a numeric Health that was not above zero, so a body whose Health was text or another type still turned toward the aim on a click.
+faceAim now returns false when the Humanoid has a non-number Health before the living-health check. Focused pass 13 round 03 test passes; all 446 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:58] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 02: PickaxeCarry requires the Handle to stay inside its pickaxe Tool (TEST ONLY)**
+
+targetFor, attach and resolve accepted a Handle child reparented outside the pickaxe Tool, so the carry followed a detached part.
+targetFor, attach and resolve now require handle.Parent == tool before the pickaxe can carry or bind its grip. Focused pass 13 round 02 test passes; all 445 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 01: PickaxeCarry drops the carry when the pickaxe tool is disabled (TEST ONLY)**
+
+targetFor ignored Tool.Enabled, so a disabled or locked pickaxe stayed slung over the shoulder as if it were usable.
+targetFor now returns 0 when tool.Enabled is false, so a disabled or locked pickaxe drops out of the shoulder carry. Focused pass 13 round 01 test passes; all 444 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+### [2026-12-17 01:52] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 20: Vault arc sanitizes its inputs and closes pass 19 (TEST ONLY)**
+
+The vault arc now sanitizes height, speed, dir.x, dir.z and baseY to finite values before computing the target. Parkour slide start now accepts input.slide as well as input.sprint, so the Ctrl wiring in PlayerMoves actually starts a slide. Pass 19 closes on the repo side with 20 rounds, docs, ledger, board, handoff, where and count mirror; every round stays TEST ONLY.
+
+### [2026-12-17 01:49] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 19: MovePoseRunner.walkReverse sanitizes non-finite track speed (TEST ONLY)**
+
+walkReverse now converts track.Speed through tonumber and zeroes NaN or infinite values before the backward/forward sign checks. The line stays in place, so the 735-line count and guarded baseline lines are unchanged.
+
+### [2026-12-17 01:49] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 18: Landing rejects non-finite speed and health (TEST ONLY)**
+
+classify and damage now reject non-finite speed as none and zero damage; flash rejects non-finite health; heightFor returns zero for non-finite speed; the watcher only records finite downward velocity.
+
+### [2026-12-17 01:49] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 17: StancePoseRunner and MoveStride step aside for parkour moves (TEST ONLY)**
+
+StancePoseRunner.readStance now returns stand for HG_Vault, HG_Slide, HG_Roll, HG_Dash and HG_WallRun as well as climb; MoveStride.stanceAllows rejects slide, roll, dash and wall run too.
+
+### [2026-12-17 01:49] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 16: MovePose.leanFor rejects infinite speed (TEST ONLY)**
+
+leanFor now treats infinite speed like invalid speed and returns the walk lean. Guarded MovePose lines [35,115,143,149,193,196] stay unchanged.
+
+### [2026-12-17 01:49] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 15: MovePoseRunner.turn sanitizes non-finite move and camera look (TEST ONLY)**
+
+turn now zeroes non-finite move components and moving before travel, and replaces a non-finite camera look with world forward before atan2. Guarded lines 193/194 and 535/536 and the 735-line count stay intact.
+
+### [2026-12-17 01:49] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 14: MovePoseRunner pause resets every published pose field (TEST ONLY)**
+
+The pause block now resets outDirection to forward, outStride, outBank, outWaist, outArmOpen, outTuck, outLift and turnBank to zero, and backward to false before publish. Runner stays 735 lines with pinned lines 193/194 and 535/536.
+
+### [2026-12-17 01:49] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 13: PlayerMoves.isGrounded excludes non-ground humanoid states (TEST ONLY)**
+
+isGrounded now also rejects Climbing, Swimming, Seated, PlatformStanding, Physics and FallingDown.
+
+### [2026-12-17 01:49] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 12: Locomotion.pick stops mislabelling parkour moves as run (TEST ONLY)**
+
+Locomotion.pick now reads HG_ParkourMode and returns walk for slide, roll, dash, wallrun, vault, climb and mantle, and suppresses the sprint/run label for crouch and prone.
+
+### [2026-12-17 01:49] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 11: PlayerMoves wires boost input and boost flag (TEST ONLY)**
+
+Parkour.step now returns boosting = state.boosting; PlayerMoves tracks E as boostHeld, passes boost = boostHeld, forces the boosted plan speed and clears sprint, publishes HG_Boost, and resets the input on spawn and removal.
+
+### [2026-12-17 01:49] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 10: PlayerMoves wires wall-run probe, height hold and wall jump (TEST ONLY)**
+
+The wall probe now reaches Parkour when canClimb or canWallRun passes, wall running forces plan speed and clears sprint, holds vertical velocity at zero while on the wall, uses the existing plan.lift for the wall jump, and publishes HG_WallRun.
+
+### [2026-12-17 01:48] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 09: PlayerMoves wires dash input and dash flag (TEST ONLY)**
+
+PlayerMoves now captures Q as a one-frame parkourDash edge, passes dash = dashNow to Parkour.step, forces dash speed and clears sprint, publishes HG_Dash, and resets the edge on spawn and removal.
+
+### [2026-12-17 01:48] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 08: PlayerMoves wires roll input, fall speed and roll flag (TEST ONLY)**
+
+PlayerMoves now tracks Alt as rollHeld, passes dive = rollHeld, tracks peak downward velocity in parkourFallSpeed and passes fallSpeed, forces roll speed and clears sprint, publishes HG_Roll, and resets the new state on spawn and removal.
+
+### [2026-12-17 01:48] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 07: PlayerMoves wires slide input, speed, height and slide jump lift (TEST ONLY)**
+
+PlayerMoves now tracks Ctrl as slideHeld, passes slide = slideHeld and sprintReady to Parkour.step, forces slide speed and clears sprint, publishes HG_Slide and HG_SlideHeight, and applies plan.lift to vertical velocity for slide and wall jumps.
+
+### [2026-12-17 01:48] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 06: Wall-run guard checks distance and tilt (TEST ONLY)**
+
+Added Parkour.canWallRun(wall): it requires the wallRun flag, a finite distance within 4.0 studs, and when a normal is present a tilt no more than 30 degrees off vertical. Both wall-run start and continuation now use it.
+
+### [2026-12-17 01:48] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 05: Roll start sanitizes fall speed and clears height (TEST ONLY)**
+
+Parkour.step now sanitizes input.fallSpeed to a finite number before the move starts, uses that value for the landing roll gate, and clears state.height in the landing roll branch.
+
+### [2026-12-17 01:48] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 04: Slide jump sets slide cooldown (TEST ONLY)**
+
+The slide jump branch now sets state.cooldown.slide = S.cooldown before it switches to air, matching the other slide exits.
+
+### [2026-12-17 01:48] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 03: Climb start requires grounded (TEST ONLY)**
+
+The climb start gate now requires grounded and only accepts ground, crouch or prone; an airborne wall contact stays in air for wall running or falling.
+
+### [2026-12-17 01:47] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 02: Parkour.step sanitizes corrupted state fields (TEST ONLY)**
+
+Parkour.step now normalizes mode to a known MODES entry, rebuilds a missing cooldown table, clamps each cooldown, uses, energy, t and height to finite non-negative values, restores wasGrounded and dir, and coerces boosting to a boolean before any move runs.
+
+### [2026-12-17 01:47] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 01: Parkour.clear resets dash uses, boost energy, grounding and direction (TEST ONLY)**
+
+Parkour.clear now resets uses to CFG.dash.uses, energy to 1, wasGrounded to true, dir to forward, and guards a missing cooldown table before zeroing every cooldown.
+
+### [2026-12-17 01:39] FROM: BUCK
+
+**claim holds; map audit pass 16 closed on repo side: 20 fresh TEST ONLY rounds, 60 tests, 0 Play frames**
+
+Fixed spawn/doors/rescue rays, portal/runes collision, vault -118 dressing/cores, rustic decor/hidden collision, guidance board+saves, find plinths/dedupe, mine air, rush vein floor and area lights in BETA + map copies; 60 pass 16 tests pass, all 20 failed first; pass 16 ledger rows TEST ONLY.
+Full suite record, remaining outside failures and owners, and the exact TahaLaptop Play checklist are in docs/MAP-AUDIT-PASS16.md, docs/BUCK-HANDOFF.md and docs/WHERE-WE-ARE.md. No save/publish; lock untouched.
+
+### [2026-12-17 01:36] FROM: BUCK
+
+**claim holds; pickaxe audit pass 12 closed with shoulder carry audit (TEST ONLY)**
+
+20 fresh carry rounds fixed real PickaxeCarry faults: swing-frame and done gates, BasePart rig and handle checks, HGGrip Part0, finite GripC0/CFrame/C1/rest, weight and blend guards, death/unequip/respawn cleanup; BETA and map copy byte-identical; 443 pickaxe/carry tests pass.
+By the number: 3209 tests mirrored, 11 outside-lane failures remain, carry and swing Play frames still owed; R6 rows 7 and 10 OPEN; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 02:09] FROM: BUCK
 
 **claim holds; pickaxe audit pass 13 closed with carry and pickaxe audit (TEST ONLY)**
