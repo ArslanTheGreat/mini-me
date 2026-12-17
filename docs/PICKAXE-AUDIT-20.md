@@ -592,7 +592,7 @@ Newest first. Every row is `TEST ONLY`; no real Play frame exists from this clou
 - 20 pass 8 rounds landed as separate commits, each with report.md, evidence.json and checks.log under `captures/pickaxe-audit-pass8/round-01` to `round-20`.
 - Round 14 follow-up `a8a2db29` guarded the Players service in the seam hit broadcast so the headless pass 335/336 tests still run.
 - 20 `pickaxe pass 8` rows appended to `docs/PROOF-LEDGER.md` with actual commit hashes, all `TEST ONLY`.
-- Checks passed: 20 pass 8 focused tests, all 336 pickaxe tests (including pass 335/336), proof ledger (0 PLAY FRAME, 4 PC ONLY, 435 TEST ONLY), queue, day page, truth and `git diff --check`.
-- Full suite on the final tree: 2731 tests, 41 failures outside pass 8, 5 skipped; no pass 8 or pickaxe test fails.
-- Map-pass failures left for the map stream: 39 (38 map passes 4-9 plus `test_map_pass11_round9`); the other 2 are named-red `test_every_push_posts` and `test_standing_rules`. None is touched by pickaxe pass 8.
+- Checks passed: 20 pass 8 focused tests, all 336 pickaxe tests (including pass 335/336), proof ledger (0 PLAY FRAME, 4 PC ONLY, 455 TEST ONLY), queue, day page, truth and `git diff --check`.
+- Full suite on the final rebased tree: 2769 tests, 4 failures outside pass 8, 5 skipped; no pass 8 or pickaxe test fails.
+- Map-pass failures left for the map stream: 2 (`test_map_pass6_round19` and `test_map_pass7_round2`); the other 2 are named-red `test_every_push_posts` and `test_standing_rules`. None is touched by pickaxe pass 8.
 - Real Studio Play side-by-side frames against Master's MP4 and clip 8860 remain a PC-side Play gap, not claimed here.
