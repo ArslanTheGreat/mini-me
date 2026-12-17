@@ -137,6 +137,9 @@ local pendingFit = setmetatable({}, { __mode = "k" })
 local watchingId = setmetatable({}, { __mode = "k" })
 -- Pass 14 round 4: track the ToolId watcher so a rebind replaces it instead of adding another.
 local idConns = setmetatable({}, { __mode = "k" })
+-- Pass 16 round 12: keep one Equipped and one Unequipped hook when a Tool returns to the pickaxe ToolId.
+local eqConns = setmetatable({}, { __mode = "k" })
+local unConns = setmetatable({}, { __mode = "k" })
 
 -- Pass 15 round 19: bindTool is declared before refresh, so its ToolId watcher calls through this forward hook.
 local refreshHook = nil
@@ -169,7 +172,16 @@ local function bindTool(tool)
 	-- Pass 136: the swing is played in one place, MineLifeClient's HG_Swing, which starts the arm on the click
 	-- and lands the blow on the impact marker. A second play here restarted the pose in the middle of a swing.
 
-	tool.Equipped:Connect(function()
+	-- Pass 16 round 12: a ToolId round trip rebinds the Tool; replace its old equip hooks instead of stacking them.
+	if eqConns[tool] then
+		eqConns[tool]:Disconnect()
+		eqConns[tool] = nil
+	end
+	if unConns[tool] then
+		unConns[tool]:Disconnect()
+		unConns[tool] = nil
+	end
+	eqConns[tool] = tool.Equipped:Connect(function()
 		local char = player.Character
 		if not char then
 			return
@@ -187,7 +199,7 @@ local function bindTool(tool)
 			tool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))
 	end)
 
-	tool.Unequipped:Connect(function()
+	unConns[tool] = tool.Unequipped:Connect(function()
 		local char = equippedChar[tool] or player.Character
 		equippedChar[tool] = nil
 		PickaxeSwing.detach(tool, char)

@@ -1,3 +1,10 @@
+### [2026-12-17 03:35] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 12: PickaxeClient.bindTool replaces Equipped and Unequipped hooks on a ToolId round trip (TEST ONLY)**
+
+bindTool disconnected an old ToolId watcher on rebind but stacked another Equipped and Unequipped connection each time a Tool's ToolId returned to pickaxe.
+bindTool now stores per-tool Equipped and Unequipped connections and disconnects them before connecting replacement hooks. Focused pass 16 round 12 test passes; all 515 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 03:34] FROM: BUCK
 
 **claim holds; pickaxe audit pass 16 round 11: PickaxeClip.patternStep normalizes a corrupted nextStage before the pause reset (TEST ONLY)**
