@@ -13202,5 +13202,5 @@ Pickaxe feel pass 6 round 20/20: Pass 6 close-out. Set FEEL_PASS 6 in PickaxeCar
 <!-- pickaxe-feel-pass6:end -->
 
 <!-- pickaxe-feel-pass7:start -->
-Pickaxe feel pass 7 round 17/20: Streak impact bar hold. Add PickaxeJuice.hitStreakBarHold(streak) clamped to 0..0.24 and 1.0..1.25, extend barSeconds by it before the bar layout, and keep the pass 7 round 14 pin. Focused test test_pickaxe_feel_pass7_round17.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 7 round 18/20: Respawn carry cleanup. After state clears, reset now clears attributes on the current character and each pickaxe tool in it, keeping all pass 7 attributes and attach fields in the guard. Focused test test_pickaxe_feel_pass7_round18.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass7:end -->

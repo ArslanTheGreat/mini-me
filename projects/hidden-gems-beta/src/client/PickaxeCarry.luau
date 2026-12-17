@@ -1594,6 +1594,15 @@ function PickaxeCarry.reset()
 		clearAttributes(st.character, st.tool)
 	end
 	state = nil
+	local current = player.Character
+	if current then
+		clearAttributes(current, nil)
+		for _, child in ipairs(current:GetChildren()) do
+			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+				clearAttributes(current, child)
+			end
+		end
+	end
 end
 
 player.CharacterRemoving:Connect(function()

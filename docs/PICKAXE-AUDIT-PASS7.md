@@ -122,3 +122,10 @@
 - Fix: Add PickaxeJuice.hitStreakBarHold(streak) clamped to 0..0.24 and 1.0..1.25, extend barSeconds by it before the bar layout, and keep the pass 7 round 14 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round17.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 18: Respawn carry cleanup
+
+- Fault: A respawn reset with no active state left stale carry attributes on the new character and its pickaxe tools.
+- Fix: After state clears, reset now clears attributes on the current character and each pickaxe tool in it, keeping all pass 7 attributes and attach fields in the guard.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round18.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
