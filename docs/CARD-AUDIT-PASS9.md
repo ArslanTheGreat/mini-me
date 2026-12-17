@@ -1,0 +1,54 @@
+# Floating-cards pass 9 - sky and stone depth, plate finish, phone edges and odd-data safety (TEST ONLY)
+
+Pass 9 follows pass 8 on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test, records proof here and one ledger row, adds a `FROM: BUCK` heading in Central time, commits, merges `origin/main` and pushes.
+
+Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish. Static polish rules kept: no tween, no animated finish, no gold or purple frame, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours. All rounds TEST ONLY, 0 Studio Play frames.
+
+## Round 1 - billboard back shadow stone edge
+
+- **Fault / gap:** the billboard outer Back shadow had only a flat translucent fill, so against bright sky or pale stone its outer silhouette dissolved and the card lost the fixed soft edge of the layered back.
+- **Fix:** add a static neutral stone UIStroke Back shadow edge 1 px on Back shadow at 0.85 transparency after the corner and before Back drop; Back shadow size, corner, Back drop, Back edge, Back rim line and Back inset stay the same.
+- **Test:** `scripts/test/test_card_pass9_round01.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 7-line Back shadow edge stroke present after corner and before Back drop. TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - card face frame base edge hairline
+
+- **Fault / gap:** the Frame base lip sat directly on the bright background with no dark line under it, so at billboard distance the bottom lip looked like a pale strip instead of a deep card edge.
+- **Fix:** add a static neutral FRAME_INK hairline Frame base edge 84 x 1 at 6, 137 with 0.5 transparency and ZIndex 2 after Frame base and before Frame side; all existing frame lines stay unchanged.
+- **Test:** `scripts/test/test_card_pass9_round02.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Frame base edge present between Frame base and Frame side. TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - card rank badge lower foot
+
+- **Fault / gap:** the rank badge had a quiet top highlight but no lower line, so the 14 x 14 plate looked open at the bottom against the dark rarity strip at small size.
+- **Fix:** add a static neutral FRAME_INK line Badge foot 12 x 1 inside rankBadge at 1, 12 with 0.55 transparency and ZIndex 6 after Badge top; rank letter, badge edge and SS TextSize kept.
+- **Test:** `scripts/test/test_card_pass9_round03.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Badge foot present between Badge top and the SS size check. TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - tap page rank badge lower foot
+
+- **Fault / gap:** the tap page rank badge had a top highlight only, so on a large page card the bottom of the plate blended into the dark description box edge.
+- **Fix:** add a static neutral TITLE_BAR_INK line Page rank foot inside pageRank at 0.08, 0.8 scale width 0.84 height 0.12 with 0.55 transparency and ZIndex 6 after Page rank top and before the description box; page rank edge and letter kept.
+- **Test:** `scripts/test/test_card_pass9_round04.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Page rank foot present between Page rank top and the description box. TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - tap page bond fill top highlight
+
+- **Fault / gap:** the tap page bond bar was a flat rank-colour pill, so at a low bond value and on a large page card it read as a plain strip with no depth.
+- **Fix:** set bondFill.ClipsDescendants true and add a static neutral TITLE_HIGHLIGHT_INK Bond fill top 1 px line inside bondFill at 0, 0 spanning the fill width with 0.55 transparency and ZIndex 4 after the fill corner and before the bond line; bond track, fill fraction and colours kept.
+- **Test:** `scripts/test/test_card_pass9_round05.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line Bond fill top block present between the fill corner and bond line. TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - party edge hides on narrow viewport
+
+- **Fault / gap:** the party edge checked only viewport height, so on a very narrow viewport that cannot hold the 100 px edge card the card still drew off the left edge.
+- **Fix:** after the pinned maxFit cap and trim, read viewport width with NaN, below 1 and math.huge guards, then clear the party edge cards when viewW is less than CardArt.W + 4 + HudLayout.MARGIN before the pinned short-height clear; height guards, fitSlots, maxFit and the three-card cap stay the same.
+- **Test:** `scripts/test/test_card_pass9_round06.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean viewW guard and narrow clear present after maxFit trim and before the short-height clear. TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - safeRow covers short trim and eye colours
+
+- **Fault / gap:** CardArt.safeRow checked the long colour names and hair, skin and cloth short names, but not the short row fields trim and eye, so a bad short trim or eye colour stayed on the copied row.
+- **Fix:** append trim and eye to the safeRow colour field list while keeping the pinned first fields and copy logic; draw and page still copy the row and nil bad colour values.
+- **Test:** `scripts/test/test_card_pass9_round07.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean fields list with trim and eye present and the pinned copy tokens kept. TEST ONLY, 0 Studio Play frames.

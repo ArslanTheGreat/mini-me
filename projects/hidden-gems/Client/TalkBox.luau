@@ -75,7 +75,12 @@ local function short(text)
 		if space and #space > 0 then
 			cut = space
 		end
-		one = cut .. "."
+		cut = string.gsub(cut, "[,;:]+$", "")
+		if string.match(cut, "[%.%!%?]$") then
+			one = cut
+		else
+			one = cut .. "."
+		end
 	end
 	return one
 end
@@ -111,6 +116,7 @@ end
 
 -- The four ways out all land here.
 function TalkBox.hide()
+	local wasOpen = box ~= nil and box.Visible
 	if box then
 		box.Visible = false
 	end
@@ -119,13 +125,16 @@ function TalkBox.hide()
 	end
 	hideAt = 0
 	-- Tell the server the box was closed by hand, so the next E press opens fresh lines.
-	if remote and type(remote.FireServer) == "function" then
+	if wasOpen and remote and type(remote.FireServer) == "function" then
 		pcall(function()
 			remote:FireServer("closed")
 		end)
 	end
 	giveWalkBack()
 	box:SetAttribute("TalkOpen", false)
+	box:SetAttribute("TalkLines", 0)
+	box:SetAttribute("TalkWho", "")
+	box:SetAttribute("TalkText", "")
 end
 
 local function build()

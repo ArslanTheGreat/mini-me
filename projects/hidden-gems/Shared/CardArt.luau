@@ -413,7 +413,7 @@ function CardArt.safeRow(g)
 	if type(g) ~= "table" then
 		return g
 	end
-	local fields = { "clothColour", "cloth", "familyColour", "trimColour", "skinColour", "skin", "hairColour", "hair", "eyeColour" }
+	local fields = { "clothColour", "cloth", "familyColour", "trimColour", "skinColour", "skin", "hairColour", "hair", "eyeColour", "trim", "eye" }
 	local needsCopy = false
 	for _, field in ipairs(fields) do
 		if g[field] ~= nil and typeof(g[field]) ~= "Color3" then
@@ -808,6 +808,9 @@ function CardArt.draw(parent, g, opts)
 	local frameBase = frame(root, "Frame base", UDim2.fromOffset(6, 136), UDim2.fromOffset(84, 1), FRAME_RIM)
 	frameBase.BackgroundTransparency = 0.65
 	frameBase.ZIndex = 2
+	local frameBaseEdge = frame(root, "Frame base edge", UDim2.fromOffset(6, 137), UDim2.fromOffset(84, 1), FRAME_INK)
+	frameBaseEdge.BackgroundTransparency = 0.5
+	frameBaseEdge.ZIndex = 2
 	local frameSide = frame(root, "Frame side", UDim2.fromOffset(93, 6), UDim2.fromOffset(1, 128), FRAME_RIM)
 	frameSide.BackgroundTransparency = 0.65
 	frameSide.ZIndex = 2
@@ -894,6 +897,9 @@ function CardArt.draw(parent, g, opts)
 	local badgeTop = frame(rankBadge, "Badge top", UDim2.fromOffset(1, 1), UDim2.fromOffset(12, 1), TITLE_HIGHLIGHT_INK)
 	badgeTop.BackgroundTransparency = 0.35
 	badgeTop.ZIndex = 6
+	local badgeFoot = frame(rankBadge, "Badge foot", UDim2.fromOffset(1, 12), UDim2.fromOffset(12, 1), FRAME_INK)
+	badgeFoot.BackgroundTransparency = 0.55
+	badgeFoot.ZIndex = 6
 	if #rank.rank > 1 then
 		rankBadge.TextSize = 10
 	end
@@ -1066,6 +1072,9 @@ function CardArt.page(parent, g, opts)
 	local pageRankTop = frame(pageRank, "Page rank top", UDim2.fromScale(0.08, 0.08), UDim2.fromScale(0.84, 0.12), TITLE_HIGHLIGHT_INK)
 	pageRankTop.BackgroundTransparency = 0.35
 	pageRankTop.ZIndex = 6
+	local pageRankFoot = frame(pageRank, "Page rank foot", UDim2.fromScale(0.08, 0.8), UDim2.fromScale(0.84, 0.12), TITLE_BAR_INK)
+	pageRankFoot.BackgroundTransparency = 0.55
+	pageRankFoot.ZIndex = 6
 
 	local sentenceBox = frame(page, "Description box", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.38), TEXT_BOX_INK)
 	sentenceBox.ZIndex = 1
@@ -1118,6 +1127,10 @@ function CardArt.page(parent, g, opts)
 	local bondFillCorner = Instance.new("UICorner")
 	bondFillCorner.CornerRadius = UDim.new(1, 0)
 	bondFillCorner.Parent = bondFill
+	bondFill.ClipsDescendants = true
+	local bondFillTop = frame(bondFill, "Bond fill top", UDim2.fromOffset(0, 0), UDim2.new(1, 0, 0, 1), TITLE_HIGHLIGHT_INK)
+	bondFillTop.BackgroundTransparency = 0.55
+	bondFillTop.ZIndex = 4
 	local bondLine = text(page, "Bond line", { x = 0.09, y = 0.888, w = 0.82, h = 0.045 }, Enum.Font.BuilderSansBold, PAPER,
 		string.format("LV %d - BOND %d%%", level, bondPercent))
 	bondLine.TextXAlignment = Enum.TextXAlignment.Left

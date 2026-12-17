@@ -339,7 +339,9 @@ end
 local function clearOfDoors(x: number, z: number): boolean
 	for _, d in ipairs(doors) do
 		local dx, dz = d.Position.X - x, d.Position.Z - z
-		if dx * dx + dz * dz < 20.25 then
+		local span = math.max(d.Size.X, d.Size.Z)
+		local clear = math.max(4.5, span * 0.5 + 1.5)
+		if dx * dx + dz * dz < math.max(20.25, clear * clear) then
 			return false
 		end
 	end
@@ -364,7 +366,7 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 		or math.abs(x) == math.huge or math.abs(z) == math.huge then
 		return nil, nil
 	end
-	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 }, { 10, 0 }, { -10, 0 }, { 0, 10 }, { 0, -10 }, { 10, 10 }, { -10, 10 }, { 10, -10 }, { -10, -10 } }
+	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 }, { 7.5, 0 }, { -7.5, 0 }, { 0, 7.5 }, { 0, -7.5 }, { 7.5, 7.5 }, { -7.5, 7.5 }, { 7.5, -7.5 }, { -7.5, -7.5 }, { 10, 0 }, { -10, 0 }, { 0, 10 }, { 0, -10 }, { 10, 10 }, { -10, 10 }, { 10, -10 }, { -10, -10 } }
 	for _, off in ipairs(ring) do
 		local cx, cz = x + off[1], z + off[2]
 		local fy = floorAt(cx, cz, 20)

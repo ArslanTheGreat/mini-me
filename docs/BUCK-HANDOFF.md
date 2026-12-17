@@ -1,3 +1,23 @@
+## Update 2026-12-17 15:27 Central (Thursday) (BUCK) - world audit pass 5 round 20 (TEST ONLY)
+
+- Fault: custom door prompt button could stay after prompt disable/destroy. Fix: both copies clear selected prompt on disable/destroy.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:27 Central (Thursday) (BUCK) - world audit pass 5 round 19 (TEST ONLY)
+
+- Fault: MineLife screenWidth let NaN/infinite width through. Fix: both copies use finiteNumber and keep 320 fallback.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:27 Central (Thursday) (BUCK) - world audit pass 5 round 18 (TEST ONLY)
+
+- Fault: BETA DustChip had no gui parent. Fix: BETA sets dustChip.Parent = gui before styling like map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:27 Central (Thursday) (BUCK) - world audit pass 5 round 17 (TEST ONLY)
+
+- Fault: BETA FallSave lacked one-frame jump teleport guard. Fix: BETA ports map prevPos jump guard and resets.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:25 Central (Thursday) (BUCK) - world audit pass 5 round 16 (TEST ONLY)
 
 - Fault: BETA FallSave leaked CharacterAdded connections and old callbacks could clear new state. Fix: BETA ports map watchConns guard and cleanup.

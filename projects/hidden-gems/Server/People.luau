@@ -44,6 +44,43 @@ local function safeScale(value: any): number
 	return 1
 end
 
+local function trimmed(value: any): string?
+	if type(value) ~= "string" then
+		return nil
+	end
+	local one = string.gsub(value, "^%s+", "")
+	one = string.gsub(one, "%s+$", "")
+	return one
+end
+
+local AREA_FACE = {
+	shop = "round",
+	plaza = "bright",
+	well = "round",
+	forge = "narrow",
+	street = "bright",
+	deepwell = "bright",
+	town = "round",
+}
+
+local FACE_STYLES = { round = true, narrow = true, bright = true }
+
+local AREA_SHIRT = {
+	shop = Color3.fromRGB(148, 96, 72),
+	plaza = Color3.fromRGB(96, 148, 116),
+	well = Color3.fromRGB(64, 112, 128),
+	forge = Color3.fromRGB(104, 84, 78),
+	street = Color3.fromRGB(132, 104, 72),
+}
+
+local AREA_TROUSERS = {
+	shop = Color3.fromRGB(70, 60, 54),
+	plaza = Color3.fromRGB(60, 68, 80),
+	well = Color3.fromRGB(48, 56, 70),
+	forge = Color3.fromRGB(54, 50, 48),
+	street = Color3.fromRGB(72, 64, 52),
+}
+
 local MAX_CLOTHING_ID = 1e15
 
 local function clothingId(value: any): number?
@@ -79,8 +116,8 @@ local function blinkEyes(entry)
 	if not eyes or #eyes == 0 then
 		return
 	end
-	local cycle = ((entry.clock or 0) + (entry.phase or 0) * 0.7) % 4.2
-	local shut = cycle > 4.05
+	local cycle = ((entry.clock or 0) + (entry.phase or 0) * 0.7) % 8.8
+	local shut = (cycle > 4.05 and cycle < 4.2) or cycle > 8.7
 	for _, eye in ipairs(eyes) do
 		eye.frame.Size = UDim2.fromScale(eye.width, if shut then 0.02 else eye.height)
 	end
@@ -139,9 +176,19 @@ function People.build(cfg): Model?
 		warn("[People] refused a missing or malformed person cfg")
 		return nil
 	end
+	local areaName = if type(cfg.area) == "string" then trimmed(cfg.area) else nil
+	if not areaName or areaName == "" then
+		areaName = "town"
+	end
 	local skin = cfg.skin or Color3.fromRGB(232, 196, 168)
-	local shirt = cfg.shirt or Color3.fromRGB(72, 104, 148)
-	local trousers = cfg.trousers or Color3.fromRGB(58, 62, 74)
+	local shirt = cfg.shirt or AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
+	local trousers = cfg.trousers or AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
+	local areaFace = AREA_FACE[areaName] or "round"
+	if not FACE_STYLES[areaFace] then
+		areaFace = "round"
+	end
+	local asked = if type(cfg.face) == "string" then string.lower(trimmed(cfg.face) or "") else ""
+	local faceStyle = if FACE_STYLES[asked] then asked else areaFace
 
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = skin
@@ -203,7 +250,7 @@ function People.build(cfg): Model?
 		end
 	end
 	if head and head:IsA("BasePart") then
-		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt, cfg.face)
+		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt, faceStyle)
 	end
 
 	for _, d in ipairs(model:GetDescendants()) do
@@ -217,7 +264,8 @@ function People.build(cfg): Model?
 		humanoid.MaxHealth = 1e6
 		humanoid.Health = 1e6
 		humanoid.BreakJointsOnDeath = false
-		humanoid.DisplayName = cfg.name or cfg.id
+		local shownName = trimmed(cfg.name)
+		humanoid.DisplayName = if shownName and shownName ~= "" then shownName else cfg.id
 		humanoid.NameDisplayDistance = 0
 		humanoid.HealthDisplayDistance = 0
 		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
@@ -233,16 +281,18 @@ function People.build(cfg): Model?
 	local lines = {}
 	if type(cfg.lines) == "table" then
 		for _, line in ipairs(cfg.lines) do
-			if type(line) == "string" and line ~= "" then
-				table.insert(lines, line)
+			local one = trimmed(line) or ""
+			if one ~= "" then
+				table.insert(lines, one)
 			end
 		end
 	end
 	model:SetAttribute("PersonId", cfg.id)
-	model:SetAttribute("PersonName", if type(cfg.name) == "string" and cfg.name ~= "" then cfg.name else cfg.id)
-	model:SetAttribute("PersonRole", if type(cfg.role) == "string" then cfg.role else "idle")
-	model:SetAttribute("PersonArea", if type(cfg.area) == "string" and cfg.area ~= "" then cfg.area else "town")
-	local faceStyle = if type(cfg.face) == "string" and cfg.face ~= "" then cfg.face else "round"
+	local nameText = trimmed(cfg.name)
+	local roleText = trimmed(cfg.role)
+	model:SetAttribute("PersonName", if nameText and nameText ~= "" then nameText else cfg.id)
+	model:SetAttribute("PersonRole", if roleText and roleText ~= "" then roleText else "idle")
+	model:SetAttribute("PersonArea", areaName)
 	model:SetAttribute("PersonFace", faceStyle)
 	model:SetAttribute("PersonOutfit", tostring(clothingId(cfg.shirtId) or 0) .. ":" .. tostring(clothingId(cfg.pantsId) or 0))
 	model:SetAttribute("PersonRig", "R6")
@@ -320,12 +370,22 @@ function People.stand(model: Model, home: CFrame)
 		end
 	end
 	place(model, home)
+	local scanScale = 1
+	local area = model:GetAttribute("PersonArea")
+	if area == "street" then
+		scanScale = 1.3
+	elseif area == "forge" then
+		scanScale = 0.6
+	elseif area == "shop" or area == "well" or area == "deepwell" then
+		scanScale = 0.8
+	end
 	local entry = {
 		model = model,
 		home = home,
 		root = root,
 		rig = rigOf(model),
 		eyes = eyesOf(model),
+		scanScale = scanScale,
 		phase = math.random() * math.pi * 2,
 		clock = 0,
 		headYaw = 0,
@@ -359,15 +419,16 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 			return nil
 		end
 	end
+	local MIN_SEGMENT = 0.5
 	local first, second = waypoints[1], waypoints[2]
-	if (second - first).Magnitude < 0.01 then
+	if (second - first).Magnitude < MIN_SEGMENT then
 		warn("[People] walkLoop refused identical first two waypoints")
 		return nil
 	end
 	for index = 1, #waypoints do
 		local a = waypoints[index]
 		local b = waypoints[index % #waypoints + 1]
-		if (b - a).Magnitude < 0.01 then
+		if (b - a).Magnitude < MIN_SEGMENT then
 			warn("[People] walkLoop refused a zero-length waypoint segment")
 			return nil
 		end
@@ -419,13 +480,18 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, math.rad(-2.0) * breath)
 	end
 	local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0))
+	local attentive = nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4
+	if attentive then
+		sway = 0
+	end
 	if rig.leftHip then
 		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
 	end
 	if rig.rightHip then
 		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(0, 0, math.rad(1.4) * sway)
 	end
-	local wantedYaw = math.sin((entry.clock or 0) * 0.35 + (entry.phase or 0)) * 0.28
+	local scanScale = entry.scanScale or 1
+	local wantedYaw = math.sin((entry.clock or 0) * 0.35 + (entry.phase or 0)) * 0.28 * scanScale
 	if nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4 then
 		local offset = nearest - entry.root.Position
 		local localPoint = entry.root.CFrame:VectorToObjectSpace(offset)
@@ -464,13 +530,13 @@ local function animateWalk(entry, dt: number, moving: boolean)
 		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(-swing * amp, 0, 0)
 	end
 	if rig.leftShoulder then
-		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(-swing * amp * 0.7, 0, 0)
+		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(-swing * amp * 0.7, 0, math.rad(1.2) * swing)
 	end
 	if rig.rightShoulder then
-		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, 0)
+		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, -math.rad(1.2) * swing)
 	end
 	if rig.neck then
-		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(math.rad(2.2) * math.abs(swing), 0, 0)
+		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(math.rad(2.2) * math.abs(swing) * math.clamp(0.8 + speed * 0.05, 0.8, 1.2), 0, 0)
 	end
 end
 
