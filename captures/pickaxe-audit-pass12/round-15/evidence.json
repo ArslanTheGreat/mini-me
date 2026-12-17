@@ -1,0 +1,38 @@
+{
+  "pass": 12,
+  "round": 15,
+  "title": "PickaxeCarry guards non-finite carry constants",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "A zero or non-finite CARRY_HEAD_DIR or a non-finite CARRY_OFFSET made carryBasis and carryHandleCFrame build an invalid CFrame.",
+  "fix": "finiteVector3 now checks both constants, falls back to the designed sling offset and head axis, and normalizes only a finite non-zero head direction.",
+  "test_file": "scripts/test/test_pickaxe_pass12_round15.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass12_round15",
+  "pickaxe_tests": 438,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 438 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass12/round-15/checks.log",
+    "captures/pickaxe-audit-pass12/round-15/evidence.json",
+    "captures/pickaxe-audit-pass12/round-15/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "scripts/test/test_pickaxe_pass12_round15.py"
+  ]
+}

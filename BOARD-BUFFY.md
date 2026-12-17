@@ -1,5 +1,12 @@
 ### [2026-12-17 01:27] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 15: PickaxeCarry guards non-finite carry constants (TEST ONLY)**
+
+A zero or non-finite CARRY_HEAD_DIR or a non-finite CARRY_OFFSET made carryBasis and carryHandleCFrame build an invalid CFrame.
+finiteVector3 now checks both constants, falls back to the designed sling offset and head axis, and normalizes only a finite non-zero head direction. Focused pass 12 round 15 test passes; all 438 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:27] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 14: PickaxeCarry.step caps the blend step on a long frame (TEST ONLY)**
 
 A frame with dt at or above BLEND_SECONDS moved the carry weight from 0 to 1 in one step, so a lag spike snapped the pickaxe between carry and grip.

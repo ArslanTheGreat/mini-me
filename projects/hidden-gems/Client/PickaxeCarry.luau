@@ -60,8 +60,21 @@ local function finiteCFrame(cf): boolean
 	return true
 end
 
+local function finiteVector3(v): (boolean, Vector3?)
+	if typeof(v) ~= "Vector3" then
+		return false, nil
+	end
+	local x, y, z = v.X, v.Y, v.Z
+	if not isFiniteNumber(x) or not isFiniteNumber(y) or not isFiniteNumber(z) then
+		return false, nil
+	end
+	return true, v
+end
+
 local function carryBasis(): CFrame
-	local headAxis = PickaxeCarry.CARRY_HEAD_DIR
+	local okHead, rawHead = finiteVector3(PickaxeCarry.CARRY_HEAD_DIR)
+	-- Pass 12 round 15: a zero or non-finite head direction falls back to the designed sling axis.
+	local headAxis = if okHead and rawHead and rawHead.Magnitude > 0.0001 then rawHead.Unit else Vector3.new(0.25, 0.86, 0.44).Unit
 	local buttAxis = -headAxis
 	local tipsAxis = Vector3.new(0, 0, 1) - headAxis * headAxis.Z
 	if tipsAxis.Magnitude < 0.01 then
@@ -73,7 +86,9 @@ local function carryBasis(): CFrame
 end
 
 function PickaxeCarry.carryHandleCFrame(): CFrame
-	return CFrame.new(PickaxeCarry.CARRY_OFFSET) * carryBasis()
+	local ok, offset = finiteVector3(PickaxeCarry.CARRY_OFFSET)
+	local safeOffset = if ok and offset then offset else Vector3.new(0.35, 0.75, 0.65)
+	return CFrame.new(safeOffset) * carryBasis()
 end
 
 function PickaxeCarry.isSwinging(character): boolean
