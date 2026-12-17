@@ -67,4 +67,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round10.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - Deep Well girl faces vary
+
+- **Fault / gap:** both Deep Well girls had the default round face. Fix: GIRL_TRAITS gives miner a bright face and fighter a narrow face, and buildGirl passes it to People.build.
+- **Test:** `scripts/test/test_npc_pass4_round11.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

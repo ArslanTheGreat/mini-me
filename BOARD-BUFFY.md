@@ -1,5 +1,12 @@
 ### [2026-12-17 14:52] FROM: BUCK
 
+**claim holds; NPC pass 4 v794 round 11: Deep Well girl faces vary (TEST ONLY)**
+
+both Deep Well girls had the default round face. Fix: GIRL_TRAITS gives miner a bright face and fighter a narrow face, and buildGirl passes it to People.build.
+test_npc_pass4_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:52] FROM: BUCK
+
 **claim holds; NPC pass 4 v794 round 10: doorways stay clear of people and trails (TEST ONLY)**
 
 folk could be placed or walked within 4.5 studs of a doorway and block it. Fix: clearOfDoors rejects doorway spots and path samples inside 4.5 studs.

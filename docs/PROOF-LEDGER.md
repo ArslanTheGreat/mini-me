@@ -1374,3 +1374,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 4 v794 | 08 | Fault: a blocked folk spot only tried axis offsets at 10 studs, so a tight corner could fail to place. Fix: findSpot tries the four diagonal 10 stud offsets too. | pending | TEST ONLY |
 | npc pass 4 v794 | 09 | Fault: walker occupancy reserved only the corner waypoints, so later folk could be placed near the middle of a trail. Fix: pathSamples records interior trail points into occupied at 4 stud steps. | pending | TEST ONLY |
 | npc pass 4 v794 | 10 | Fault: folk could be placed or walked within 4.5 studs of a doorway and block it. Fix: clearOfDoors rejects doorway spots and path samples inside 4.5 studs. | pending | TEST ONLY |
+| npc pass 4 v794 | 11 | Fault: both Deep Well girls had the default round face. Fix: GIRL_TRAITS gives miner a bright face and fighter a narrow face, and buildGirl passes it to People.build. | pending | TEST ONLY |

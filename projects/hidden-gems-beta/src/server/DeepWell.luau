@@ -474,8 +474,8 @@ local GIRL_LOOK = {
 
 -- Classic look traits per girl, so the two hidden Deep Well girls read differently.
 local GIRL_TRAITS = {
-	miner = { skin = Color3.fromRGB(214, 166, 130), height = 0.98, width = 0.96 },
-	fighter = { skin = Color3.fromRGB(238, 204, 176), height = 1.08, width = 0.92 },
+	miner = { skin = Color3.fromRGB(214, 166, 130), height = 0.98, width = 0.96, face = "bright" },
+	fighter = { skin = Color3.fromRGB(238, 204, 176), height = 1.08, width = 0.92, face = "narrow" },
 }
 
 local function buildGirl(girl): Model?
@@ -485,6 +485,7 @@ local function buildGirl(girl): Model?
 		id = girl.id,
 		name = girl.name,
 		role = "girl",
+		face = trait.face or "round",
 		skin = trait.skin or Color3.fromRGB(232, 196, 168),
 		shirt = girl.accent,
 		trousers = Color3.fromRGB(48, 52, 66),
