@@ -211,6 +211,13 @@ function NpcTalk.start()
 		end
 		remote.OnServerEvent:Connect(function(player, action)
 			if action == "closed" then
+				local previous = last[player]
+				if previous and previous.who then
+					local said = previous.who:FindFirstChild("HG_LastLine")
+					if said and said:IsA("StringValue") then
+						said.Value = ""
+					end
+				end
 				last[player] = nil
 			end
 		end)

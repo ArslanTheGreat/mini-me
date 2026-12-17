@@ -73,4 +73,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round11.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - manual talk close clears stored last line
+
+- **Fault / gap:** When the player closed the talk box by hand, the server dropped last[player] but left the old HG_LastLine text on the model. Fix: the closed remote handler clears that model's HG_LastLine before clearing the pending last entry.
+- **Test:** `scripts/test/test_npc_pass7_round12.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

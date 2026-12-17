@@ -1,5 +1,12 @@
 ### [2026-12-17 17:12] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 12: manual talk close clears stored last line (TEST ONLY)**
+
+When the player closed the talk box by hand, the server dropped last[player] but left the old HG_LastLine text on the model. Fix: the closed remote handler clears that model's HG_LastLine before clearing the pending last entry.
+test_npc_pass7_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:12] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 11: NpcTalk start keeps last press and close count (TEST ONLY)**
 
 With start repeatable, it declared a fresh last table and closed counter each call, so a repeated start forgot a pending second-press close and reset the close count. Fix: keep last and closed at module level for the life of the module.
