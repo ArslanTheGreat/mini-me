@@ -465,7 +465,7 @@ local function animateWalk(entry, dt: number, moving: boolean)
 		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, 0)
 	end
 	if rig.neck then
-		rig.neck.joint.C0 = rig.neck.base
+		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(math.rad(2.2) * math.abs(swing), 0, 0)
 	end
 end
 

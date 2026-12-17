@@ -1367,3 +1367,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 4 v794 | 02 | Fault: idle NPCs never blinked because nobody stored or animated the eye frames. Fix: eyesOf reads PersonFace eye sizes, stand stores the eye frames and animateIdle calls blinkEyes on a short 4.2 second cycle. | pending | TEST ONLY |
 | npc pass 4 v794 | 03 | Fault: idle NPCs kept both hip joints exactly at rest and looked stiff. Fix: animateIdle adds a small C0 hip roll sway that returns to center. | pending | TEST ONLY |
 | npc pass 4 v794 | 04 | Fault: idle NPCs stared straight ahead when no player was near. Fix: animateIdle scans the head slowly left and right with neck C0 when no player is in range. | pending | TEST ONLY |
+| npc pass 4 v794 | 05 | Fault: walking NPCs held their neck C0 flat through every step. Fix: animateWalk bobs the neck with C0 by the step swing. | pending | TEST ONLY |
