@@ -1,3 +1,27 @@
+### [2026-12-17 15:22] FROM: BUCK
+
+**claim holds; world pass 5 round 8: seam face/shard/crack non-query (TEST ONLY)**
+
+Set CanQuery = false and CanTouch = false on BETA seam Cut face, shard parts and crack strips to match the map.
+
+### [2026-12-17 15:22] FROM: BUCK
+
+**claim holds; world pass 5 round 7: brazier bowl and fire muted (TEST ONLY)**
+
+Matched BETA arena brazier to the map: Glass bowl colour 190,100,55 and fire colour 190,105,60, fire Brightness stays 0.9.
+
+### [2026-12-17 15:22] FROM: BUCK
+
+**claim holds; world pass 5 round 6: quest board muted (TEST ONLY)**
+
+Matched BETA quest marker and post colours to the map, keeping both parts and layout.
+
+### [2026-12-17 15:22] FROM: BUCK
+
+**claim holds; world pass 5 round 5: beacon cap Glass 0.70 (TEST ONLY)**
+
+Matched BETA beacon caps to the map: Glass, Transparency 0.70, keep CanCollide false.
+
 ### [2026-12-17 15:21] FROM: BUCK
 
 **claim holds; world pass 5 round 4: shaft lanterns at 0.9 (TEST ONLY)**

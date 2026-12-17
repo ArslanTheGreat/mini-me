@@ -37,4 +37,32 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round4.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - BETA beacon cap muted Glass 0.70
+
+- **Fault / gap:** BETA beacon caps were Neon slabs at Transparency 0.45; the map copy already used muted Glass 0.70.
+- **Fix:** Matched BETA beacon caps to the map: Glass, Transparency 0.70, keep CanCollide false.
+- **Test:** `scripts/test/test_world_pass5_round5.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - BETA quest marker and post muted
+
+- **Fault / gap:** BETA quest marker was near-white 250,244,230 and the post bright gold 228,178,106; the map copy had muted 160,152,136 and 180,140,84.
+- **Fix:** Matched BETA quest marker and post colours to the map, keeping both parts and layout.
+- **Test:** `scripts/test/test_world_pass5_round6.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - BETA arena brazier bowl and fire muted
+
+- **Fault / gap:** BETA arena brazier bowl was Neon 255,120,60 with orange fire 255,130,70; the map copy had Glass 190,100,55 and fire 190,105,60.
+- **Fix:** Matched BETA arena brazier to the map: Glass bowl colour 190,100,55 and fire colour 190,105,60, fire Brightness stays 0.9.
+- **Test:** `scripts/test/test_world_pass5_round7.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - BETA seam cut face/shard/crack non-query
+
+- **Fault / gap:** BETA seam Cut face, shards and crack strips could still answer queries and touches; the map copy set CanQuery and CanTouch false on all three.
+- **Fix:** Set CanQuery = false and CanTouch = false on BETA seam Cut face, shard parts and crack strips to match the map.
+- **Test:** `scripts/test/test_world_pass5_round8.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

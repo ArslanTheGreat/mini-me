@@ -451,6 +451,8 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 	local pale = tier.seamColor:Lerp(Color3.fromRGB(255, 255, 255), 0.45)
 	local face = part(model, "Cut face", Vector3.new(4.6, 4.2, 0.7), cf * CFrame.new(0, 1.5, 1.05), pale, Enum.Material.Slate)
 	face.CanCollide = false
+	face.CanQuery = false
+	face.CanTouch = false
 
 	for k = 1, 6 do
 		local shard = Instance.new(if k % 2 == 0 then "WedgePart" else "Part")
@@ -461,6 +463,8 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 			shardPart.Color = if k % 2 == 0 then tier.seamColor else tier.rock
 			shardPart.Transparency = if k % 2 == 0 then 0.2 else 0.05
 			shardPart.CanCollide = false
+		shardPart.CanQuery = false
+		shardPart.CanTouch = false
 			shardPart.CastShadow = false
 			shardPart.CFrame = cf
 				* CFrame.new(rng:NextNumber(-1.6, 1.6), rng:NextNumber(0.4, 2.6), rng:NextNumber(-1.6, 1.6))
@@ -481,6 +485,8 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 			{ Transparency = 0.05 }
 		)
 		crack.CanCollide = false
+	crack.CanQuery = false
+	crack.CanTouch = false
 		crack.CastShadow = false
 	end
 
@@ -766,11 +772,11 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		stageLight.Parent = model:FindFirstChild("Arena floor")
 		for _, side in ipairs({ -1, 1 }) do
 			part(model, "Brazier", Vector3.new(1.6, 5, 1.6), CFrame.new(x + side * 14, y + 2.5, stageZ + 14), IRON, Enum.Material.CorrodedMetal)
-			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(255, 120, 60), Enum.Material.Neon)
+			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(190, 100, 55), Enum.Material.Glass)
 			local fire = Instance.new("PointLight")
 			fire.Range = 28
 			fire.Brightness = 0.9
-			fire.Color = Color3.fromRGB(255, 130, 70)
+			fire.Color = Color3.fromRGB(190, 105, 60)
 			fire.Shadows = false
 			fire.Parent = bowl
 			local m = Instance.new("Fire")
@@ -1214,7 +1220,7 @@ function Cavern.start()
 			glow.Brightness = 0.5
 			glow.Color = colour
 			glow.Parent = pillar
-			local cap = part(beacon, name .. " cap", Vector3.new(7, 7, 7), CFrame.new(x, y + 168, z), colour, Enum.Material.Neon, { Transparency = 0.45, CanCollide = false })
+			local cap = part(beacon, name .. " cap", Vector3.new(7, 7, 7), CFrame.new(x, y + 168, z), colour, Enum.Material.Glass, { Transparency = 0.70, CanCollide = false })
 			-- the sun washes the neon beam out, so the name is written on it too
 			local label = Instance.new("BillboardGui")
 			label.Size = UDim2.fromOffset(320, 90)
@@ -1247,7 +1253,7 @@ function Cavern.start()
 		local spawnX = if sp then sp.Position.X else 4000
 		local sy = if sp then sp.Position.Y else 0
 		local sz = if sp then sp.Position.Z else 812
-		local board = part(beacon, "Quest marker", Vector3.new(11, 4.4, 0.4), CFrame.new(spawnX, sy + 9.5, sz - 4), Color3.fromRGB(250, 244, 230), Enum.Material.SmoothPlastic, { CanCollide = false })
+		local board = part(beacon, "Quest marker", Vector3.new(11, 4.4, 0.4), CFrame.new(spawnX, sy + 9.5, sz - 4), Color3.fromRGB(160, 152, 136), Enum.Material.SmoothPlastic, { CanCollide = false })
 		for _, face in ipairs({ Enum.NormalId.Back, Enum.NormalId.Front }) do
 			local gui = Instance.new("SurfaceGui")
 			gui.Name = "QuestText"
@@ -1272,7 +1278,7 @@ function Cavern.start()
 			line.Text = "VIOLET: MINE    TURQUOISE: DEEP WELL"
 			line.Parent = gui
 		end
-		part(beacon, "Quest post", Vector3.new(0.7, 8, 0.7), CFrame.new(sx, sy + 4, sz - 4), Color3.fromRGB(228, 178, 106), Enum.Material.WoodPlanks, { CanCollide = false })
+		part(beacon, "Quest post", Vector3.new(0.7, 8, 0.7), CFrame.new(sx, sy + 4, sz - 4), Color3.fromRGB(180, 140, 84), Enum.Material.WoodPlanks, { CanCollide = false })
 		beacon.Parent = holder
 	end
 

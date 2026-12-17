@@ -1,3 +1,23 @@
+## Update 2026-12-17 15:22 Central (Thursday) (BUCK) - world audit pass 5 round 8 (TEST ONLY)
+
+- Fault: BETA seam face/shards/cracks answered queries and touches. Fix: all three get CanQuery and CanTouch false like map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:22 Central (Thursday) (BUCK) - world audit pass 5 round 7 (TEST ONLY)
+
+- Fault: BETA brazier bowl was Neon bright. Fix: BETA matches map muted Glass bowl and fire colour.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:22 Central (Thursday) (BUCK) - world audit pass 5 round 6 (TEST ONLY)
+
+- Fault: BETA quest board colours were too bright. Fix: BETA matches map muted marker and post colours.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:22 Central (Thursday) (BUCK) - world audit pass 5 round 5 (TEST ONLY)
+
+- Fault: BETA beacon cap was Neon 0.45. Fix: BETA matches map Glass cap Transparency 0.70.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:21 Central (Thursday) (BUCK) - world audit pass 5 round 4 (TEST ONLY)
 
 - Fault: BETA shaft lanterns were Neon with 1.15 glow. Fix: BETA matches map Glass colour and 0.9 glow.
