@@ -74,6 +74,16 @@ function CardArt.artId(g)
 	if type(g) ~= "table" then
 		return 0
 	end
+	local id = g.id
+	if id == nil then
+		return 0
+	end
+	if type(id) == "number" and (id ~= id or id == math.huge or id == -math.huge) then
+		return 0
+	end
+	if type(id) ~= "string" and type(id) ~= "number" then
+		return 0
+	end
 	return cleanArtId(CardArt.ART[g.id])
 end
 
@@ -154,6 +164,8 @@ CardArt.SHINE_NOTCH = { x = 69, y = 100, w = 1, h = 4 }
 CardArt.RARITY_EDGE = { x = 6, y = 104, w = 84, h = 1 }
 -- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
 CardArt.BAND = { x = 6, y = 6, w = 3, h = 128 }
+-- pass 4: 3 x 1 rank-colour foot closes the bottom of the rarity band
+CardArt.BAND_FOOT = { x = 6, y = 134, w = 3, h = 1 }
 CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
 -- pass 232: round dark medallion plate behind the shape token
 CardArt.TOKEN_PLATE = { x = 78, y = 38, w = 14, h = 14 }
@@ -394,6 +406,9 @@ getNameSize = function(name: string): number
 	if safe == "" then
 		return CardArt.NAME_MIN
 	end
+	if not string.find(safe, "%S") then
+		return CardArt.NAME_MIN
+	end
 	local ok, size = pcall(function()
 		local TextService = game:GetService("TextService")
 		for _, candidate in ipairs(CardArt.NAME_SIZES) do
@@ -524,6 +539,7 @@ function CardArt.draw(parent, g, opts)
 		rawCount = 0
 	end
 	local level = math.max(1, math.floor(rawCount))
+	if level > 999 then level = 999 end
 	local rawBond = tonumber(opts.bond) or 0
 	if rawBond ~= rawBond or rawBond == math.huge or rawBond == -math.huge then
 		rawBond = 0
@@ -546,8 +562,13 @@ function CardArt.draw(parent, g, opts)
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, CardArt.RADIUS)
 	corner.Parent = root
+	local frameGrad = Instance.new("UIGradient")
+	frameGrad.Name = "Frame bevel"
+	frameGrad.Color = ColorSequence.new(Color3.fromRGB(62, 54, 48), Color3.fromRGB(43, 37, 33))
+	frameGrad.Rotation = 90
+	frameGrad.Parent = root
 
-	-- 0. the bold stone frame: 2 px rim and a 1 px inner hairline; one shape for every girl
+	-- 0. the bold stone frame: 2 px rim and a 1 px hairline; one shape for every girl
 	local rim = Instance.new("UIStroke")
 	rim.Name = "Rim"
 	rim.Color = FRAME_RIM
@@ -651,6 +672,10 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.ART_FLOOR.w, CardArt.ART_FLOOR.h), FRAME_INK)
 	artFloor.BackgroundTransparency = 0.35
 	artFloor.ZIndex = 3
+	local artTop = frame(root, "Art top", UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y),
+		UDim2.fromOffset(CardArt.PICTURE.w, 1), FRAME_RIM)
+	artTop.BackgroundTransparency = 0.55
+	artTop.ZIndex = 3
 
 	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
@@ -700,6 +725,10 @@ function CardArt.draw(parent, g, opts)
 	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),
 		UDim2.fromOffset(CardArt.BAND.w, CardArt.BAND.h), rank.colour)
 	band.ZIndex = 3
+	local bandFoot = frame(root, "Band foot", UDim2.fromOffset(CardArt.BAND_FOOT.x, CardArt.BAND_FOOT.y),
+		UDim2.fromOffset(CardArt.BAND_FOOT.w, CardArt.BAND_FOOT.h), rank.colour)
+	bandFoot.BackgroundTransparency = 0.45
+	bandFoot.ZIndex = 4
 
 	-- 4. the shape token in the top right corner of the art, on a dark round medallion plate
 	local tokenPlate = frame(root, "Token plate", UDim2.fromOffset(CardArt.TOKEN_PLATE.x, CardArt.TOKEN_PLATE.y),
@@ -741,12 +770,21 @@ function CardArt.draw(parent, g, opts)
 	local wordLabel = line(root, "Rarity", CardArt.RARITY.x, CardArt.RARITY.y, CardArt.RARITY.w, CardArt.RARITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
 	wordLabel.ZIndex = 5
+	wordLabel.TextStrokeColor3 = TITLE_BAR_INK
+	wordLabel.TextStrokeTransparency = 0.7
 	local rankTick = frame(root, "Rank tick", UDim2.fromOffset(69, 94), UDim2.fromOffset(1, 8), FRAME_RIM)
 	rankTick.BackgroundTransparency = 0.4
 	rankTick.ZIndex = 4
 	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
 	rankBadge.ZIndex = 5
+	local badgeEdge = Instance.new("UIStroke")
+	badgeEdge.Name = "Badge edge"
+	badgeEdge.Color = rank.colour
+	badgeEdge.Thickness = 1
+	badgeEdge.Transparency = 0.55
+	badgeEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	badgeEdge.Parent = rankBadge
 
 	-- 6b. the ability line in the text box: the short ability name at 12 px BuilderSansBold, never cut
 	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,
@@ -802,13 +840,15 @@ function CardArt.page(parent, g, opts)
 			c:Destroy()
 		end
 	end
-	local rank = RANK[g.rarity] or RANK.Rough
+	local rarityKey = type(g.rarity) == "string" and g.rarity or "Rough"
+	local rank = RANK[rarityKey] or RANK.Rough
 	-- pass 232: same level and bond guards as the card face, shown on the page as a bond bar
 	local rawCount = tonumber(opts.count) or tonumber(g.level) or 0
 	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then
 		rawCount = 0
 	end
 	local level = math.max(1, math.floor(rawCount))
+	if level > 999 then level = 999 end
 	local rawBond = tonumber(opts.bond) or 0
 	if rawBond ~= rawBond or rawBond == math.huge or rawBond == -math.huge then
 		rawBond = 0
@@ -839,6 +879,9 @@ function CardArt.page(parent, g, opts)
 
 	local band = frame(page, "Page band", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.92), rank.colour)
 	band.ZIndex = 3
+	local pageBandFoot = frame(page, "Page band foot", UDim2.fromScale(0.02, 0.955), UDim2.fromScale(0.025, 0.005), rank.colour)
+	pageBandFoot.BackgroundTransparency = 0.4
+	pageBandFoot.ZIndex = 3
 	local titleBar = frame(page, "Page title bar", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.13), TITLE_BAR_INK)
 	titleBar.ZIndex = 1
 	local pageTitleGrad = Instance.new("UIGradient")
@@ -848,9 +891,14 @@ function CardArt.page(parent, g, opts)
 	pageTitleGrad.Parent = titleBar
 	local pageTitleTop = frame(page, "Page title highlight", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.005), TITLE_HIGHLIGHT_INK)
 	pageTitleTop.ZIndex = 2
+	local pageDivider = frame(page, "Page divider", UDim2.fromScale(0.06, 0.178), UDim2.fromScale(0.88, 0.004), FRAME_RIM)
+	pageDivider.BackgroundTransparency = 0.45
+	pageDivider.ZIndex = 2
 	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
 	heading.ZIndex = 5
+	heading.Text = string.gsub(type(g.name) == "string" and g.name or tostring(g.name or ""), "%c+", " ")
+	heading.TextTruncate = Enum.TextTruncate.AtEnd
 
 	local abilityName = abilityParts(g)
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
@@ -894,6 +942,8 @@ function CardArt.page(parent, g, opts)
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
 	facts.ZIndex = 5
+	facts.TextStrokeColor3 = RARITY_BAR_INK
+	facts.TextStrokeTransparency = 0.5
 	local bondTrack = frame(page, "Bond track", UDim2.fromScale(0.09, 0.86), UDim2.fromScale(0.82, 0.022), RARITY_BAR_INK)
 	bondTrack.ZIndex = 2
 	local bondTrackCorner = Instance.new("UICorner")

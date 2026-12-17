@@ -394,7 +394,7 @@ local function watch(player)
 				fixes[player] = n
 				if n <= MAX_FIXES then
 					task.delay(1, function()
-						if player.Parent and player.Character ~= char then
+						if not player.Parent or player.Character ~= char then
 							return
 						end
 						log(string.format("%s died at spawn (%d of %d), giving a fresh character", player.Name, n, MAX_FIXES))
@@ -441,6 +441,11 @@ function Guard.start()
 		return
 	end
 	started = true
+	-- death and fix records belong to one player and are cleared on leave
+	Players.PlayerRemoving:Connect(function(player)
+		deaths[player] = nil
+		fixes[player] = nil
+	end)
 	Guard.fixSpawns()
 	-- the spawns are fixed once more as each player arrives: a spawn script may have re-enabled one since boot
 	Players.PlayerAdded:Connect(function(player)

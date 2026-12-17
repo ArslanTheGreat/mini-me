@@ -17,7 +17,7 @@ class Round13ImpactStage(unittest.TestCase):
         self.assertIn("impactTint.Brightness = math.clamp(impactTint.Brightness * scale, 0, 0.6)", fn)
         self.assertIn("impactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)", fn)
         self.assertIn("impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)", fn)
-        self.assertIn("impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228):Lerp(Color3.fromRGB(255, 228, 176), math.clamp((scale - 1) * 1.6, 0, 0.55))", fn)
+        self.assertIn("impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228):Lerp(hot, warm)", fn)
         self.assertIn("impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)", fn)
         self.assertIn("impactTint.Brightness = impactBase.Brightness", fn)
         look = c[c.index("local function clearLook()"):c.index("local function pickNow()")]

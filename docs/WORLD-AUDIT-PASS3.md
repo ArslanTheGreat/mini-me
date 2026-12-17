@@ -1,0 +1,81 @@
+# WORLD-AUDIT-PASS3 - world / walk-around lane, Pass 3
+
+Pass 3 of the world / walk-around lane, starting from current `main` after the pass 2 close-out
+(`c10719f4`) and the pass 3 prep sync (`3208dd28`).
+Master's order of 17 Dec 2026: keep going with pass 3 of the world / walk-around lane; focus on
+on-screen HUD and readouts, buttons that do nothing or misbehave, spots where the character can
+clip through or get stuck when jumping and moving, remaining overly bright lights or glare, and
+travel doors and prompts. All passes stay TEST ONLY; the Studio Play checklist stays owed on
+TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Baseline:** v794 (`99b0e966`), R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15.
+- **Method:** 20 fresh rounds. Each round writes a failing test first, makes a real fix, runs the
+  focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a
+  `FROM: BUCK` `claim holds;` heading in Central time, and pushes to `main`.
+
+## Round 1 - Hole grid BETA started guard stops duplicate rebuilds
+
+- **Fault / gap:** BETA `server/HoleGrid.luau` had no `started` guard, so a second `HoleGrid.start()` destroyed and rebuilt `HG_HoleGrid`, replacing slabs with new geometry and causing flicker or duplicated work instead of keeping the first grid.
+- **Fix:** Added `local started = false` and an early `if started then return end` before the old-grid lookup in BETA, and set `started = true` after the successful build before return, matching the map copy. Map-only `HG_Beta_PlaceInfo` guard stays map-only.
+- **Test:** `scripts/test/test_world_pass2_round1.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - FallSave BETA checks only the floor band under the feet
+
+- **Fault / gap:** BETA `server/FallSave.luau` `hasGround` used a 20-stud tall overlap box starting 9 studs below the feet, so rock overhead or deep void could count as floor and keep a bad remembered rescue spot. The map copy had already narrowed it to the floor band.
+- **Fix:** Ported the map copy's floor band to BETA `hasGround`: box starts at `cf.Position.Y - 3` and is `Vector3.new(2.5, 4, 2.5)`, still with `overlapParams.RespectCanCollide = true` and the character excluded. No map change needed.
+- **Test:** `scripts/test/test_world_pass2_round2.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - FallSave BETA vault rescue spot uses safe ground
+
+- **Fault / gap:** BETA `server/FallSave.luau` named the vault rescue spot at `4376, -113, 1135`, the old ledge point that could drop the player again. The map copy already used the checked `4354, -113, 1112` spot.
+- **Fix:** Changed BETA's `the vault` rescue spot to `Vector3.new(4354, -113, 1112)` in both the map and BETA copies now match; spots are still checked with `hasGround` before use.
+- **Test:** `scripts/test/test_world_pass2_round3.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - ServerGuard BETA delayed spawn fix stops when the player leaves
+
+- **Fault / gap:** BETA `server/ServerGuard.luau` delayed spawn-death fix checked `if player.Parent and player.Character ~= char then`, which is false when a player has already left (`player.Parent` is nil), so it still called `player:LoadCharacter()` on a departed player instead of returning.
+- **Fix:** Changed the BETA guard to `if not player.Parent or player.Character ~= char then return end`, matching the map copy, so a gone player or replaced character stops the delayed fix safely. LoadCharacter stays wrapped in pcall.
+- **Test:** `scripts/test/test_world_pass2_round4.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - ServerGuard BETA clears death and fix records on leave
+
+- **Fault / gap:** BETA `server/ServerGuard.luau` kept `deaths[player]` and `fixes[player]` forever after a player left, so a returning or new player key could inherit old spawn-death counts and repair limits. The map copy already cleared both on PlayerRemoving.
+- **Fix:** Added `Players.PlayerRemoving` cleanup in BETA `Guard.start()` to set `deaths[player] = nil` and `fixes[player] = nil`, matching the map copy; no other start behavior changed.
+- **Test:** `scripts/test/test_world_pass2_round5.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - VillageCavern BETA started guard stops village rebuilds
+
+- **Fault / gap:** BETA `server/VillageCavern.luau` had no `started` guard, so a second `Cavern.start()` destroyed and rebuilt the whole village and cavern instead of keeping the first build. The map copy already guarded start.
+- **Fix:** Added `local started = false` before `Cavern.start()`, an early return when already started, and `started = true` after the guard before the existing-village lookup in BETA, matching the map copy. Map-only `HG_Beta_PlaceInfo` guard stays map-only.
+- **Test:** `scripts/test/test_world_pass2_round6.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - Guidance BETA restore rejects non-finite quest counters
+
+- **Fault / gap:** BETA `server/Guidance.luau` `restore` used raw `tonumber(...) or fallback` for the quest step, breaks and counters; NaN or infinite values in a save reached `math.clamp`/`math.floor` and poisoned quest progress and readouts. The map copy already used `finiteNumber`.
+- **Fix:** Ported `finiteNumber(value, fallback)` to BETA and used it for saved step, breaks, stepBreaks, taken, cut, dark, earned, pulls, kills, lastDust and daily win/have fields, matching the map copy. Bad non-tables still return blank state.
+- **Test:** `scripts/test/test_world_pass2_round7.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - Guidance BETA preserves partial quest awards
+
+- **Fault / gap:** BETA `server/Guidance.luau` marked a quest step awarded before paying its rewards and never saved partial payment state. A failed Shards or Glimmer payout lost the reward and could not retry, while the map copy had partial-award tracking.
+- **Fix:** Ported the map copy's partial-award handling to BETA: snapshot writes `awardPartial`, restore accepts only valid dust/glimmer boolean parts, award pays each part once and pauses advance without marking awarded if payment fails, and clears the partial entry after full payment. Advance breaks when reward is pending.
+- **Test:** `scripts/test/test_world_pass2_round8.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - UndergroundLight BETA rejects non-finite cave zone attributes
+
+- **Fault / gap:** BETA `client/UndergroundLight.luau` accepted any Vector3 `HG_*_Min/Max` cave-zone attribute, including NaN or infinite components, so bad server-published boxes could produce invalid cave areas and broken light transitions. The map copy already checked finite points.
+- **Fix:** Ported `finiteBoxPoint` from the map copy to BETA and used it for both Min and Max cave-zone attributes before building `CaveLight.box`; valid boxes and fallback measure behavior stay the same.
+- **Test:** `scripts/test/test_world_pass2_round9.py` failed first (2 tests, 1 error), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->

@@ -1,3 +1,136 @@
+## Update 2026-12-17 14:08 Central (Thursday) - guardian sweep 4 (TEST ONLY)
+
+- Swept `64fe82c2` -> `4590d80f` on `origin/main`: all four pass 2 close-outs (`33cab67c` pickaxe, `c10719f4` world, `4222be19` NPC, `04f237d2` card), pickaxe feel pass 3 rounds 01-19, card pass 4 rounds 01-19, world pass 3 prep and round 1 are on main.
+- No unpushed commits in any worktree; `.tmp_npc/pass3-wt` has 20 untracked active NPC pass 3 test files and no pushed commits yet (left alone).
+- Full suite on `88d9cb92`: 4092 tests, only 2 count-mirror failures (4093 vs 4092); guardian mirrored 4092. Named pins green: `test_npc_pass1_round19`, `test_pickaxe_feel_pass2_round07`, `test_pickaxe_assets` card chip pin, `test_map_pass9_round12`. Backups present; no save, no publish.
+
+## Update 2026-12-17 14:08 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4111; 0 Studio Play frames.
+
+## Update 2026-12-17 14:08 Central - world audit pass 2 round 09 (TEST ONLY)
+
+- World pass 3 round 9 (TEST ONLY): UndergroundLight BETA finite cave zone guard; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:05 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4108; 0 Studio Play frames.
+
+## Update 2026-12-17 14:05 Central - world audit pass 2 round 08 (TEST ONLY)
+
+- World pass 3 round 8 (TEST ONLY): Guidance BETA partial quest awards; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:03 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4103; 0 Studio Play frames.
+
+## Update 2026-12-17 14:03 Central - world audit pass 2 round 07 (TEST ONLY)
+
+- World pass 3 round 7 (TEST ONLY): Guidance BETA finite restore guards; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:01 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4099; 0 Studio Play frames.
+
+## Update 2026-12-17 14:01 Central - world audit pass 2 round 06 (TEST ONLY)
+
+- World pass 3 round 6 (TEST ONLY): VillageCavern BETA started guard; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:01 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4094; 0 Studio Play frames.
+
+## Update 2026-12-17 14:01 Central - world audit pass 2 round 05 (TEST ONLY)
+
+- World pass 3 round 5 (TEST ONLY): ServerGuard BETA leave cleanup; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 14:00 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4091; 0 Studio Play frames.
+
+## Update 2026-12-17 14:00 Central - world audit pass 2 round 04 (TEST ONLY)
+
+- World pass 3 round 4 (TEST ONLY): ServerGuard BETA delayed fix guard; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 13:59 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4086; 0 Studio Play frames.
+
+## Update 2026-12-17 13:59 Central - world audit pass 2 round 03 (TEST ONLY)
+
+- World pass 3 round 3 (TEST ONLY): FallSave BETA vault rescue spot; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 13:58 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4081; 0 Studio Play frames.
+
+## Update 2026-12-17 13:58 Central - world audit pass 2 round 02 (TEST ONLY)
+
+- World pass 3 round 2 (TEST ONLY): FallSave BETA floor-band ground check; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:04 Central (Thursday) - pickaxe feel pass 3 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 3 rounds closed on the repo side: carry turn/strafe/backpedal/pivot/air/deadzone/snap guard; STAGE_SWING rows and swingFeel; slash sweep/afterglow/pop/core heat; impact hold; spark core heat and stagger; shared hit palette, streak heat, bar tween guard; FEEL_PASS 3. 623 pickaxe tests OK; 0 Studio Play frames; checklist owed on TahaLaptop.
+
+## Update 2026-12-17 14:03 Central (Thursday) - pickaxe feel pass 3 round 20 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 20 (TEST ONLY): pass 3 summary, proof doc, ledger rows, parity and scope; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:01 Central (Thursday) - pickaxe feel pass 3 round 19 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 19 (TEST ONLY): impact bar tween is cancelled on the next hit; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:01 Central (Thursday) - pickaxe feel pass 3 round 18 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 18 (TEST ONLY): fast hits build shared streak heat; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:00 Central (Thursday) - pickaxe feel pass 3 round 17 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 17 (TEST ONLY): impact frame and bar share the hit palette; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:59 Central (Thursday) - pickaxe feel pass 3 round 16 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 16 (TEST ONLY): sparks leave in a staggered burst; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:58 Central (Thursday) - pickaxe feel pass 3 round 15 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 15 (TEST ONLY): shared hit palette tints slash and sparks; focused test OK; 0 Studio Play frames.
+## Update 2026-12-17 13:58 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4080; 0 Studio Play frames.
+
+## Update 2026-12-17 13:57 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4079; 0 Studio Play frames.
+
+## Update 2026-12-17 13:57 Central - world audit pass 2 round 01 (TEST ONLY)
+
+- World pass 3 round 1 (TEST ONLY): HoleGrid BETA started guard; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:56 Central (Thursday) - pickaxe feel pass 3 round 14 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 14 (TEST ONLY): spark core heat follows the stage row; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:55 Central (Thursday) - pickaxe feel pass 3 round 13 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 13 (TEST ONLY): impact frame and bar hold scale by stage; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:54 Central (Thursday) - pickaxe feel pass 3 round 12 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 12 (TEST ONLY): slash stage core heat uses a valid stage row; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:54 Central (Thursday) - pickaxe feel pass 3 round 11 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 11 (TEST ONLY): stage slash afterglow and pop scale; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:53 Central (Thursday) - pickaxe feel pass 3 round 10 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 10 (TEST ONLY): slash sweep order follows the stage; focused test OK; 0 Studio Play frames.
+## Update 2026-12-17 13:53 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4065; 0 Studio Play frames.
+
+## Update 2026-12-17 13:51 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4064; 0 Studio Play frames.
+
+## Update 2026-12-17 13:52 Central (Thursday) - pickaxe feel pass 3 round 09 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 09 (TEST ONLY): shared per-stage swing read rows; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:49 Central (Thursday) - card pass 3 closed on the repo side (TEST ONLY)
 
 - Floating-cards lane pass 3 closed after 20 fresh rounds from `43042e76`, each failing test first then fixed and passed; proof in `docs/CARD-AUDIT-PASS3.md`, 20 TEST ONLY ledger rows with real round hashes, `docs/CARD-UI-SPEC.md` section 15. Changed billboard (redraw signature, unmet base scale, dark `Card back` plate), collection grid (tier `Header rule`, 12 px bottom pad, viewport width fallback), party edge (`Title rule`, hide when empty, title end truncation), reveal (ease-out grow, wrapped name block, wider bordered chip), tap page (rounded bond bar, `Page title bevel`, `Heritage rule`), face polish (`Rarity notch`, `Rank tick`, token `Plate ring`), and small-screen / long-name edges (`L100 100%` stat fallback, control-character cleaning). Focused card suite 157 tests OK (skipped=31); BETA and map copies byte-identical; merged test count 4064 synced with `maintain.py`; 0 Studio Play frames, no save, no publish; Studio Play checklist owed on TahaLaptop. R6/C0 only, never `Right Shoulder.Transform`, no R15; Boofy's 13 read-only files and other lanes' files untouched.

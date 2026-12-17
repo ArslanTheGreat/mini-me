@@ -24,7 +24,7 @@ local PickaxeLadder = require(script.Parent:WaitForChild("PickaxeLadder"))
 
 local PickaxeJuice = {}
 
-PickaxeJuice.FEEL_PASS = 2
+PickaxeJuice.FEEL_PASS = 3
 
 PickaxeJuice.CONFIG = {
 	-- one switch for the whole pass: false and every effect below stops, with no other edit
@@ -106,6 +106,10 @@ PickaxeJuice.CONFIG = {
 	sparkSpinDeg = 95,
 	sparkWave = 0.10,
 	sparkSizeJitter = 0.35,
+	sparkStagger = 0.012,
+	hitStreakWindow = 0.9,
+	hitStreakStep = 0.08,
+	hitStreakMax = 0.24,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
@@ -171,8 +175,41 @@ function PickaxeJuice.stageFeel(stage): any
 	return PickaxeJuice.STAGE_FEEL[n]
 end
 
+-- Pickaxe feel pass 3: one shared swing read row for each of the three swings.
+-- Down is the neutral opener; left sweeps opposite to right and lands quicker; right holds longest with the warmest core.
+PickaxeJuice.STAGE_SWING = {
+	{ key = "down", sweep = 0, afterglow = 1.0, pop = 1.0, core = 0.42, frameHold = 1.0, barWarm = 0.10, hot = { 255, 246, 228 } },
+	{ key = "left", sweep = -1, afterglow = 0.94, pop = 0.86, core = 0.52, frameHold = 0.90, barWarm = 0.18, hot = { 236, 246, 250 } },
+	{ key = "right", sweep = 1, afterglow = 1.06, pop = 1.14, core = 0.64, frameHold = 1.12, barWarm = 0.32, hot = { 255, 232, 190 } },
+}
+
+function PickaxeJuice.swingFeel(stage): any
+	local n = tonumber(stage) or 1
+	if not n or n ~= n or n == math.huge or n == -math.huge then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, #PickaxeJuice.STAGE_SWING)
+	return PickaxeJuice.STAGE_SWING[n]
+end
+
+function PickaxeJuice.hitHot(stage): Color3
+	local row = PickaxeJuice.swingFeel(stage)
+	local c = if type(row) == "table" then row.hot else nil
+	local function channel(v, fallback)
+		local n = tonumber(v)
+		if not n or n ~= n or n == math.huge or n == -math.huge then
+			return fallback
+		end
+		return math.clamp(math.floor(n), 0, 255)
+	end
+	if type(c) ~= "table" then
+		return Color3.fromRGB(255, 246, 228)
+	end
+	return Color3.fromRGB(channel(c[1], 255), channel(c[2], 246), channel(c[3], 228))
+end
+
 function PickaxeJuice.feelSummary(): string
-	return string.format("pass %d: carry idle/walk/sprint/air, stage feel 1-3, sparks %d, slash %.2f s",
+	return string.format("pass %d: carry turn/strafe/backpedal, stage swing rows 1-3, sparks %d, slash %.2f s, impact joined on hit",
 		PickaxeJuice.FEEL_PASS,
 		math.floor(tonumber(PickaxeJuice.CONFIG.sparkCount) or 0),
 		PickaxeJuice.linger("slashSeconds", 1.0))
