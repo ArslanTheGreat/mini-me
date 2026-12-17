@@ -17,3 +17,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px neutral stone Text box top line inside the card text box at 6, 106
 - **Test:** `scripts/test/test_card_pass12_round02.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** CardArt adds a Text box top line inside the card text box above the text rule. TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - text box base line
+
+- **Fault / gap:** the card text box had no lower inner line, so the stat row touched the bottom edge with no depth
+- **Fix:** add a 1 px dark Text box base line inside the card text box at 6, 133
+- **Test:** `scripts/test/test_card_pass12_round03.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** CardArt adds a Text box base line inside the card text box under the stat row. TEST ONLY, 0 Studio Play frames.

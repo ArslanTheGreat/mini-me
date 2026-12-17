@@ -843,6 +843,9 @@ function CardArt.draw(parent, g, opts)
 	local textBoxTop = frame(root, "Text box top", UDim2.fromOffset(6, 106), UDim2.fromOffset(84, 1), FRAME_RIM)
 	textBoxTop.BackgroundTransparency = 0.65
 	textBoxTop.ZIndex = 2
+	local textBoxBase = frame(root, "Text box base", UDim2.fromOffset(6, 133), UDim2.fromOffset(84, 1), FRAME_INK)
+	textBoxBase.BackgroundTransparency = 0.55
+	textBoxBase.ZIndex = 2
 	local textRule = frame(root, "Text rule", UDim2.fromOffset(CardArt.TEXT_RULE.x, CardArt.TEXT_RULE.y),
 		UDim2.fromOffset(CardArt.TEXT_RULE.w, CardArt.TEXT_RULE.h), FRAME_INK)
 	textRule.ZIndex = 4

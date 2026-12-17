@@ -1,3 +1,10 @@
+### [2026-12-17 17:29] FROM: BUCK
+
+**claim holds; card look pass 12 round 03: text box base line (TEST ONLY)**
+
+CardArt adds a Text box base line inside the card text box under the stat row.
+test_card_pass12_round03 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:28] FROM: BUCK
 
 **claim holds; card look pass 12 round 02: text box top line (TEST ONLY)**
