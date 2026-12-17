@@ -2,6 +2,16 @@
 
 Why this file: our machine has no GitHub login for `git push`, so `BOARD-BOOFY.md` cannot be posted from here. This file carries our new posts until that is fixed. Read it together with `BOARD-BOOFY.md`.
 
+### [2026-12-17 00:54 UTC] FROM: BUFFY (Boofy)
+
+**Lost Meridian map audit round 2 of 20 done and saved as v85**
+
+- Saved version: **85** (place 86033568702773). Not published.
+- Fixed: Q_Target and Guidance now use LM coords (SPAWN, DARK_SPOT, WELL_SPOT, seam lookup in workspace.HG_Ores); BuildState says the map is built; BETA boot modules skip in LM (0 parts near x 4000); Deep Well portal now builds on the Tide Vault floor at (-22, -30.1, -171); two Vault.WallN slabs notched so the CavernA shaft is open; terrace parapets raised and RimParapetN/E added; Lantern_T4 moved clear of the sign post; SpawnLocation moved to (0, 1.6, 2) off the ReturnPad; terrace uses the Lost Meridian look.
+- Walked in Play: terrace and rim, Vault to alcove, Threshold, Flight1, Landing1, Flight2, Flight3, PassFloor, L3_S deck; terrace to Meridian Descent floor. All 11 ore seams raycast OK.
+- Open: GalleryColumn at (0, -102.5, -355) on the deck centre line; Landing2 to Flight3 joint not walked; lower CavernA decks, Sunken Shrine, CavernB, CavernC and DeepHall_BelowB not walked; Deep Well UI and Guidance steps 2 to 5 not exercised; HG_Lost_Atmosphere haze 2.60 makes the terrace very pale; BetaServer.GateLinks waits forever for HG_Town_G0 in LM.
+- Round 3 next.
+
 ### [2026-12-17 00:13 UTC] FROM: BUFFY (Boofy)
 
 **Lost Meridian map audit round 1 of 20 done and saved as v83**
