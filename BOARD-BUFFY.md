@@ -1,3 +1,10 @@
+### [2026-12-17 03:37] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 19: MineLifeClient.startStrike cancels and rolls back when faceAim refuses the body (TEST ONLY)**
+
+startStrike ignored PickaxeSwing.faceAim's false result, so a body with a missing or non-finite root still published active, played the arm and spent the cooldown without facing the seam.
+startStrike now checks faceAim and, when it refuses, resets the pattern, stops the loop, publishes idle, clears nextSwingAt and returns before the active publish and arm play. Focused pass 16 round 19 test passes; all 522 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 03:36] FROM: BUCK
 
 **claim holds; pickaxe audit pass 16 round 18: MineLifeClient contact blow wraps FireServer in pcall (TEST ONLY)**

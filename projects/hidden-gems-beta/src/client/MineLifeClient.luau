@@ -429,7 +429,14 @@ local function startStrike(stage: number)
 	end
 	-- PASS 337: face the body along the flat camera aim before the swing, so the torso faces the
 	-- seam the hit uses (Play shot 11 had body dot seam -0.1653 while camera aim dot seam was 0.94).
-	PickaxeSwing.faceAim(ch, aim)
+	-- Pass 16 round 19: a refused aim means the body cannot face the seam; cancel before the pattern starts.
+	if not PickaxeSwing.faceAim(ch, aim) then
+		PickaxeClip.patternReset(pattern)
+		stopPatternLoop()
+		publishPattern(0, "idle", false)
+		nextSwingAt = 0
+		return
+	end
 	publishPattern(stage, "active", false)
 	print(string.format("[Swing] click %d/%d %s (%s): %d frames at %d fps, contact frame %d at %.4f s (one hit)",
 		stage, PickaxeClip.PATTERN_COUNT, row.name, row.id, row.frames, PickaxeClip.FPS,

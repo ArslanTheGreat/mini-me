@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 16 ROUND 19
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass16_round19.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round19  # before fix
+F
+======================================================================
+FAIL: test_start_strike_cancels_face_aim_refusal (scripts.test.test_pickaxe_pass16_round19.PickaxePass16Round19Test.test_start_strike_cancels_face_aim_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass16_round19.py", line 18, in test_start_strike_cancels_face_aim_refusal
+    self.assertIn(guard, start)
+AssertionError: 'if not PickaxeSwing.faceAim(ch, aim) then' not found in 'local function startStrike(stage: number)\n\tlocal ch = player.Character\n\tlocal hum = ch and ch:FindFirstChildOfClass("Humanoid")\n\t\n\tif not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then\n\t\tPickaxeClip.patternReset(pattern)\n\t\tstopPatternLoop()\n\t\tpublishPattern(0, "idle", false)\n\t\t\n\t\tnextSwingAt = 0\n\t\treturn\n\tend\n\t\n\tif hum.SeatPart ~= nil then\n\t\tPickaxeClip.patternReset(pattern)\n\t\tstopPatternLoop()\n\t\tpublishPattern(0, "idle", false)\n\t\treturn\n\tend\n\tstartPatternLoop()\n\tlocal row = PickaxeClip.strike(stage)\n\tlocal tier = pickTier()\n\tlocal camera = workspace.CurrentCamera\n\tlocal rawAim = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)\n\t\n\tlocal aim = rawAim\n\tif typeof(aim) ~= "Vector3" or aim.X ~= aim.X or aim.Y ~= aim.Y or aim.Z ~= aim.Z or aim.Magnitude < 0.1 then\n\t\taim = Vector3.new(0, 0, -1)\n\tend\n\t\n\tif aim.X == math.huge or aim.X == -math.huge or aim.Y == math.huge or aim.Y == -math.huge or aim.Z == math.huge or aim.Z == -math.huge then\n\t\taim = Vector3.new(0, 0, -1)\n\tend\n\t\n\tlocal aimMag = aim.Magnitude\n\tif not (aimMag >= 0.1) or aimMag == math.huge or aimMag ~= aimMag then\n\t\taim = Vector3.new(0, 0, -1)\n\tend\n\t\n\t\n\tPickaxeSwing.faceAim(ch, aim)\n\tpublishPattern(stage, "active", false)\n\tprint(string.format("[Swing] click %d/%d %s (%s): %d frames at %d fps, contact frame %d at %.4f s (one hit)",\n\t\tstage, PickaxeClip.PATTERN_COUNT, row.name, row.id, row.frames, PickaxeClip.FPS,\n\t\trow.contactFrame, row.contactTime))\n\t\n\tprint(string.format("[Swing] arc aim %.2f,%.2f,%.2f tier %d reach %.1f", aim.X, aim.Y, aim.Z, tier, reachNow()))\n\tlocal sent = false\n\t\n\tlocal swingLength = swingArm(function()\n\t\tif sent then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tlocal live = player.Character\n\t\tlocal liveHum = live and live:FindFirstChildOfClass("Humanoid")\n\t\tif live ~= ch or not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tif type(liveHum.Health) ~= "number" or liveHum.Health == math.huge or liveHum.Health == -math.huge then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tif type(liveHum.Health) == "number" and not (liveHum.Health > 0) then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tif liveHum.Sit == true or liveHum.PlatformStand == true then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tif liveHum.SeatPart ~= nil then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tif edgeMenuOpen() then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tif not toolOnCharacter() then\n\t\t\tprint("[Swing] pickaxe no longer usable at contact: blow cancelled")\n\t\t\treturn\n\t\tend\n\t\tsent = true\n\t\tlocal target, where = seamAhead(aim)\n\t\tprint(string.format("[Swing] sent at stage %d contact frame %d (%.4f s): aim %.2f,%.2f,%.2f, target %s (%s)",\n\t\t\tstage, row.contactFrame, row.contactTime, aim.X, aim.Y, aim.Z, target, where))\n\t\tlocal ev = liveSwingRemote()\n\t\tif ev then\n\t\t\t\n\t\t\tlocal okSend, errSend = pcall(function()\n\t\t\t\tev:FireServer(aim)\n\t\t\tend)\n\t\t\tif not okSend then\n\t\t\t\tprint("[Swing] Swing remote failed: " .. tostring(errSend))\n\t\t\tend\n\t\telse\n\t\t\tprint("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")\n\t\tend\n\tend)\n\t\n\tif not swingLength or swingLength <= 0 then\n\t\tPickaxeClip.patternReset(pattern)\n\t\tstopPatternLoop()\n\t\tpublishPattern(0, "idle", false)\n\t\tnextSwingAt = 0\n\t\treturn\n\tend\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round19  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p16_pickaxe.py 19  # after fix
+----------------------------------------------------------------------
+Ran 522 tests in 0.787s
+
+OK
