@@ -1,5 +1,11 @@
 ### [2026-12-17 14:28] FROM: BUCK
 
+**claim holds; pickaxe feel pass 4 round 18: Equip cleanup (TEST ONLY)**
+
+Call clearAttributes(character, tool) in attach before the new state table so each new pickaxe session starts with clean carry attributes and fresh pass 4 state fields. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:28] FROM: BUCK
+
 **claim holds; pickaxe feel pass 4 round 17: Streak warmth (TEST ONLY)**
 
 Add PickaxeJuice.hitStreakWarm(streak) clamped to 0..0.24 and 0..0.42, add it to impact frame warmth, and update the pass 3 round 17 warm pin. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.

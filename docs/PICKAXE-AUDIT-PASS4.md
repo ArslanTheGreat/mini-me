@@ -106,3 +106,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round17.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 18 — Equip cleanup
+- Fault: Re-equipping could leave carry attributes from an earlier hold or death on the character until the next step.
+- Fix: Call clearAttributes(character, tool) in attach before the new state table so each new pickaxe session starts with clean carry attributes and fresh pass 4 state fields.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round18.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
