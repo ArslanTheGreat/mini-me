@@ -1,0 +1,39 @@
+{
+  "pass": 17,
+  "round": 4,
+  "title": "PickaxeClient.bindTool Equipped hook skips a disabled pickaxe",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "The already-equipped bind path refused a disabled Tool, but the Tool.Equipped hook still ran fit, set equippedChar and attached swing and carry for a pickaxe whose Tool.Enabled was false.",
+  "fix": "The Equipped hook now returns before it reads the character, fits or attaches when tool.Enabled == false.",
+  "test_file": "scripts/test/test_pickaxe_pass17_round04.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass17_round04",
+  "pickaxe_tests": 527,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 527 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass17/round-04/checks.log",
+    "captures/pickaxe-audit-pass17/round-04/evidence.json",
+    "captures/pickaxe-audit-pass17/round-04/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeClient.luau",
+    "projects/hidden-gems/Client/PickaxeClient.luau",
+    "scripts/test/test_pickaxe_pass17_round04.py"
+  ]
+}

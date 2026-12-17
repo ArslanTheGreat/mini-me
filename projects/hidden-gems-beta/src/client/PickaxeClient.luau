@@ -193,6 +193,10 @@ local function bindTool(tool)
 		if tool:GetAttribute("ToolId") ~= "pickaxe" then
 			return
 		end
+		-- Pass 17 round 4: a disabled or locked pickaxe cannot bind the equipped grip and carry.
+		if tool.Enabled == false then
+			return
+		end
 		local char = player.Character
 		if not char then
 			return

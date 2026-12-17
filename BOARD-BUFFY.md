@@ -1,5 +1,12 @@
 ### [2026-12-17 04:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 04: PickaxeClient.bindTool Equipped hook skips a disabled pickaxe (TEST ONLY)**
+
+Fault: The already-equipped bind path refused a disabled Tool, but the Tool.Equipped hook still ran fit, set equippedChar and attached swing and carry for a pickaxe whose Tool.Enabled was false. Fix: The Equipped hook now returns before it reads the character, fits or attaches when tool.Enabled == false.
+Focused pass 17 round 04 test passes; all 527 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 03: PickaxeClient.tierNow rejects an infinite BETA_Pick (TEST ONLY)**
 
 Fault: PickaxeClient.tierNow let positive infinite BETA_Pick through `not (t >= 1)` and clamped math.floor(math.huge) to the top tier, so the no-pick notice and tier print treated an infinite pick as uranium. Fix: tierNow now returns 0 for positive or negative infinite BETA_Pick after the existing non-number check, matching the NaN refusal.

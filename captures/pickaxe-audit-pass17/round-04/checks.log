@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 17 ROUND 04
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass17_round04.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round04  # before fix
+F
+======================================================================
+FAIL: test_equipped_hook_skips_disabled_tool (scripts.test.test_pickaxe_pass17_round04.PickaxePass17Round04Test.test_equipped_hook_skips_disabled_tool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/079a0275b0144ba96f9a45ce/scripts/test/test_pickaxe_pass17_round04.py", line 19, in test_equipped_hook_skips_disabled_tool
+    self.assertIn(guard, equip)
+AssertionError: 'if tool.Enabled == false then' not found in 'eqConns[tool] = tool.Equipped:Connect(function()\n\t\t\n\t\tif tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\t\treturn\n\t\tend\n\t\tlocal char = player.Character\n\t\tif not char then\n\t\t\treturn\n\t\tend\n\t\tif tool.Parent ~= char or player.Character ~= char then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tlocal handleEq = tool:FindFirstChild("Handle")\n\t\tif not handleEq or not handleEq:IsA("BasePart") or (handleEq.Transparency or 0) >= 1 or (handleEq.LocalTransparencyModifier or 0) >= 1 then\n\t\t\treturn\n\t\tend\n\t\tfit(tool)\n\t\tequippedChar[tool] = char\n\t\tPickaxeSwing.attach(tool, char)\n\t\tPickaxeSwing.idle(char)\n\t\tPickaxeCarry.attach(tool, char)\n\t\tlocal handle = tool:FindFirstChild("Handle")\n\t\tprint(string.format("[Pick] %s equipped: %s studs, joint on Handle, track %.2f s",\n\t\t\ttool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))\n\tend)\n\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round04  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest scripts.test.test_pickaxe*  # after fix
+.......................................................s.......s...............................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 527 tests in 0.274s
+
+OK (skipped=33)
