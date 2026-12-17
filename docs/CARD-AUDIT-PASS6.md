@@ -1,0 +1,63 @@
+# Floating-cards pass 6 - billboard readability, frame depth, rank clarity, phone widths and edge cases (TEST ONLY)
+
+Pass 6 follows pass 5 on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test, records proof here and a ledger row, adds a `FROM: BUCK` heading in Central time, commits, merges `origin/main` and pushes.
+
+Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish. Static polish rules kept: no tween, no animated finish, no gold or purple frame, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours. All rounds TEST ONLY, 0 Studio Play frames.
+
+## Round 1 - billboard back drop edge
+
+- **Fault / gap:** the soft dark `Back drop` had no rim, so its edge was fuzzy against bright sky and pale stone.
+- **Fix:** added a neutral `Back drop edge` UIStroke (RGB 110, 103, 92, 1 px, 0.7 transparency) on `backDrop` after its corner and before `Card back`.
+- **Test:** `scripts/test/test_card_pass6_round01.py` failed first, then passed; test_card_pass5_round01, test_card_pass4_round07 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - card frame side depth line
+
+- **Fault / gap:** the inner frame read heavy on the left band and flat on the right side, with no matching inner edge line.
+- **Fix:** added a static right inner frame line `Frame side` at x 93, y 6, 1 x 128, `FRAME_RIM` at 0.65 transparency, z2, after `Frame foot`.
+- **Test:** `scripts/test/test_card_pass6_round02.py` failed first, then passed; test_card_pass2_round03, test_card_pass1_round04 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - tap page rank badge
+
+- **Fault / gap:** the tap page had the rarity word and colour band but no rank letter, unlike the card face.
+- **Fix:** added a `Page rank badge` beside the ability pill: dark strip fill, rank colour 1 px edge, corner 4, and centered `rank.rank` text in BuilderSansExtraBold with dark stroke.
+- **Test:** `scripts/test/test_card_pass6_round03.py` failed first, then passed; test_card_pass2_round18, test_card_pass1_round12 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - bond track edge on tap page
+
+- **Fault / gap:** the dark bond track sat on a dark page with no rim, so a 0 percent bond bar was hard to see.
+- **Fix:** added a `Bond track edge` UIStroke (`FRAME_RIM`, 1 px, 0.4 transparency) on `bondTrack` after its corner.
+- **Test:** `scripts/test/test_card_pass6_round04.py` failed first, then passed; test_card_pass2_round08, test_card_pass1_round12 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - safe text helper
+
+- **Fault / gap:** the shared `text()` and `line()` helpers assigned raw values to `TextLabel.Text`; a table or NaN value could raise before page cleanup lines ran.
+- **Fix:** added a `safeText(value)` helper (strings, finite numbers, else empty) before `text()`, and changed both `text()` and `line()` to assign `t.Text = safeText(value)`.
+- **Test:** `scripts/test/test_card_pass6_round05.py` failed first, then passed; test_card_pass1_round12, test_card_pass1_round18, test_card_pass2_round18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - cloth and trim nil fallbacks
+
+- **Fault / gap:** a row with no cloth or trim colour returned nil from `clothOf` or `trimOf`, so `tint()` arithmetic and art gradients could raise on bad data.
+- **Fix:** made `clothOf` fall back to `INK` and `trimOf` fall back to `FRAME_RIM`; real girl colours still win when present.
+- **Test:** `scripts/test/test_card_pass6_round06.py` failed first, then passed; test_card_pass1_round12, test_card_pass1_round13 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - party edge fits below the title
+
+- **Fault / gap:** the party edge fit counted only the phone height and not the edge top at y 96 plus its 20 px title gap, so a 480-high phone could draw a third slot past the bottom edge.
+- **Fix:** kept the pinned `fitSlots` block and added an `edgeTop = 96 + 20` height cap (`maxFit`) that trims extra slots before the draw loop.
+- **Test:** `scripts/test/test_card_pass6_round07.py` failed first, then passed; test_card_pass5_round15, test_card_pass1_round15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - filter layout width floor
+
+- **Fault / gap:** `layoutFilters` guarded NaN width but let 0, negative or infinite width through, so an early camera state could stack all seven filter buttons and push the scroll off a short phone.
+- **Fix:** added a `screenW < 1 or screenW == math.huge` guard that falls back to 320 right after the pinned NaN block.
+- **Test:** `scripts/test/test_card_pass6_round08.py` failed first, then passed; test_card_pass5_round16, test_card_pass3_round20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->

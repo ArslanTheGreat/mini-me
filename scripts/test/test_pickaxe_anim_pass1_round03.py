@@ -26,7 +26,7 @@ class Round03CarryBlend(unittest.TestCase):
         self.assertIn("local rate = blendStep / blend", step)
         self.assertIn("st.weight = math.min(1, st.weight + rate)", step)
         self.assertIn("st.weight = math.max(0, st.weight - rate)", step)
-        self.assertIn("local eased = weight * weight * (3 - 2 * weight)", step)
+        self.assertIn("local eased = PickaxeCarry.easeWeight(weight)", step)
         self.assertIn("joint.C0 = st.restC0:Lerp(carryC0, eased)", step)
 
         blend = float(re.search(r"BLEND_SECONDS = ([\d.]+)", c).group(1))

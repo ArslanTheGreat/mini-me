@@ -128,6 +128,11 @@ local function drawEdge()
 	while #others > fitSlots do
 		table.remove(others)
 	end
+	local edgeTop = 96 + 20
+	local maxFit = math.max(1, math.floor((viewH - edgeTop - CardArt.H) / (CardArt.H + 10)) + 1)
+	while #others > maxFit do
+		table.remove(others)
+	end
 	for i, girl in ipairs(others) do
 		local slot = Instance.new("Frame")
 		slot.Name = "Slot " .. girl.id
@@ -319,6 +324,9 @@ local function layoutFilters()
 	local camera = workspace.CurrentCamera
 	local screenW = math.max(page.AbsoluteSize.X, (camera and camera.ViewportSize.X) or 320)
 	if screenW ~= screenW then
+		screenW = 320
+	end
+	if screenW < 1 or screenW == math.huge then
 		screenW = 320
 	end
 	local width = math.max(FILTER_MIN_W, screenW - HudLayout.MARGIN * 2)

@@ -4,6 +4,62 @@
 
 BETA DeepWellClient.luau now uses a bounded findWait returning nil, exits after 30 remotes tries with a print, and waits 5 tries for GetState/Pull/Open like the map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:39] FROM: BUCK
+
+**claim holds; card pass 6 round 08: filter layout width floor (TEST ONLY)**
+
+Fault/gap: layoutFilters guarded NaN screen width but not 0, negative or infinite width, so a camera not ready yet could stack all seven filters and push scroll off a small phone. Fix: add screenW < 1 or infinite guard to 320 after the pinned NaN block; filter cells and scroll height math kept. No Boofy read-only file touched.
+test_card_pass6_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:39] FROM: BUCK
+
+**claim holds; card pass 6 round 07: party edge fits below the title (TEST ONLY)**
+
+Fault/gap: party edge height fit ignored the edge top at 96 and the 20 px title gap, so on a 480-high phone three slots ended near y 556 and overflowed the screen. Fix: keep the pinned fitSlots block and add edgeTop 96 + 20 and maxFit math, trimming slots to maxFit before drawing; slot positions and sizes kept. No Boofy read-only file touched.
+test_card_pass6_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:39] FROM: BUCK
+
+**claim holds; card pass 6 round 06: cloth and trim nil fallbacks (TEST ONLY)**
+
+Fault/gap: a roster row with no cloth or trim colours returned nil from clothOf/trimOf; tint arithmetic and gradients could error. Fix: clothOf falls back to INK and trimOf to FRAME_RIM; girl colours still win when present. No Boofy read-only file touched.
+test_card_pass6_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:39] FROM: BUCK
+
+**claim holds; card pass 6 round 05: safe text helper (TEST ONLY)**
+
+Fault/gap: text() and line() assigned raw values to TextLabel.Text, so a table name or NaN value could raise before page guards ran. Fix: safeText() accepts strings and finite numbers, else empty; both text() and line() assign t.Text = safeText(value); pinned heading and face lines kept. No Boofy read-only file touched.
+test_card_pass6_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:37] FROM: BUCK
+
+**claim holds; card pass 6 round 04: bond track edge on tap page (TEST ONLY)**
+
+Fault/gap: the dark bond track on the dark tap page had no rim, so at 0 percent bond the bar was nearly invisible. Fix: Bond track edge 1 px FRAME_RIM stroke at 0.4 transparency on bondTrack after its corner, before Bond fill. Bond geometry, fill math and line kept. No Boofy read-only file touched.
+test_card_pass6_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:37] FROM: BUCK
+
+**claim holds; card pass 6 round 03: tap page rank badge (TEST ONLY)**
+
+Fault/gap: the tap page showed rarity word and colour band but no rank letter, so rank clarity was weaker than the card face. Fix: Page rank badge at x 0.72 y 0.21 w 0.21 h 0.09 with RARITY_BAR_INK fill, rank colour 1 px stroke, corner 4 and centered rank letter in BuilderSansExtraBold with dark stroke. Ability pill box, sentence, facts and bond kept. No Boofy read-only file touched.
+test_card_pass6_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:37] FROM: BUCK
+
+**claim holds; card pass 6 round 02: card frame side depth line (TEST ONLY)**
+
+Fault/gap: the card frame had a left rarity band and foot line but no right inner edge, so the frame felt flat on the right. Fix: static Frame side 1 x 128 FRAME_RIM line at x 93 transparency 0.65 z2 after Frame foot; one frame shape and no new colour. No Boofy read-only file touched.
+test_card_pass6_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:37] FROM: BUCK
+
+**claim holds; card pass 6 round 01: billboard back drop edge (TEST ONLY)**
+
+Fault/gap: Back drop had no rim so its edge melted into bright sky and stone. Fix: neutral 1 px Back drop edge UIStroke at 0.7 transparency on backDrop before Card back; drop size, colour and transparency kept. No Boofy read-only file touched.
+test_card_pass6_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:35] FROM: BUCK
 
 **claim holds; world pass 4 round 1: Map Top travel door lamp lowered below glare (TEST ONLY)**
