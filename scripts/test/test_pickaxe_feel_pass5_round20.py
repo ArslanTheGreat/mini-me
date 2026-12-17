@@ -13,21 +13,21 @@ def code(p): return "\n".join(l.split("--",1)[0] for l in text(p).splitlines())
 class Round20Pass5Close(unittest.TestCase):
     def test_summary_docs_ledger_parity_and_scope(self):
         j = code(JUICE)
-        self.assertIn("PickaxeJuice.FEEL_PASS = 5", j)
+        self.assertIn("PickaxeJuice.FEEL_PASS = 6", j)
         fs = j[j.index("function PickaxeJuice.feelSummary"):j.index("function PickaxeJuice.profile")]
         self.assertIn("PickaxeJuice.FEEL_PASS", fs)
-        self.assertIn("pass 5", fs)
+        self.assertIn("pass 6", fs)
         self.assertIn('PickaxeJuice.linger("slashSeconds", 1.0)', fs)
         self.assertIn("streak reach/bar/pitch/afterglow/warm", fs)
         self.assertIn("stagger/glow/hot/up/volume", fs)
         c = code(CARRY)
-        self.assertIn("PickaxeCarry.FEEL_PASS = 5", c)
+        self.assertIn("PickaxeCarry.FEEL_PASS = 6", c)
         for s in ("PickaxeCarry.SHIFT_DIP = 0.018", "PickaxeCarry.TURN_LEAD = 0.03", "PickaxeCarry.STRAFE_FLIP = 0.022", "PickaxeCarry.LAND_FALL_BOOST = 0.35", "PickaxeCarry.STAGE_LEAN = { 0, -0.012, 0.012 }", "PickaxeCarry.TELEPORT_DIST = 60"):
             self.assertIn(s, c)
         self.assertIn('print("[Pick] carry ready: pickaxe slung over the right shoulder unless swinging")', text(CARRY))
-        self.assertIn('print("[Pick] carry feel pass 5 ready: motion shift, turn lead, strafe flip, fall landing, back start, pivot recover, air float, idle cut, stage lean, stage lift")', text(CARRY))
+        self.assertIn('print("[Pick] carry feel pass 6 ready: run settle, walk push, turn exit, strafe stop, fall land cut, air strafe lean, back settle, drift cut, stage drop/lean/lift blends, return hold cut")', text(CARRY))
         self.assertIn('print("[Juice] feel ready: " .. Juice.fxSummary())', text(JCLIENT))
-        self.assertIn('print("[Juice] feel pass 5 ready: " .. Juice.feelSummary())', text(JCLIENT))
+        self.assertIn('print("[Juice] feel pass 6 ready: " .. Juice.feelSummary())', text(JCLIENT))
         self.assertNotIn("feel pass 4 ready", text(CARRY))
         self.assertNotIn("feel pass 4 ready", text(JCLIENT))
         for flag in ("trail = false,", "aura = false,", "flash = false,"):

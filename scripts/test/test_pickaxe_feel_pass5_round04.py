@@ -21,7 +21,7 @@ class Round04FallLanding(unittest.TestCase):
             self.assertIn(s, motion)
         feel = c[c.index("local function feelPose"):c.index("local function carryBasis")]
         for s in ("local landBoost = if isFiniteNumber(st.landBoost) then math.clamp(st.landBoost, 1, 1.35) else 1",
-                  "local landDrop = land * landDip * carryWeight * landBoost"):
+                  "local landDrop = land * landDip * carryWeight * landBoost * landMove"):
             self.assertIn(s, feel)
         step = c[c.index("function PickaxeCarry.step(dt)"):c.index("local bound = false")]
         self.assertIn('character:SetAttribute("HG_PickCarryLandBoost", math.floor((feel and feel.landBoost or 1) * 100) / 100)', step)

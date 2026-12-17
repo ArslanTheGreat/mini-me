@@ -477,6 +477,7 @@ local function slash(at: Vector3, colour: Color3)
 	end
 	local center = at - look * 0.45 + Vector3.new(0, 0.2, 0)
 	span = span * feel.spanScale
+	span = span * Juice.hitStreakSpan(state.hitHeat)
 	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
 	tiltDeg = tiltDeg + feel.extraTilt
 	local radius = CONFIG.slashRadius * feel.radiusScale
@@ -499,6 +500,7 @@ local function slash(at: Vector3, colour: Color3)
 		arc.Color = safeColour:Lerp(hotColour, math.clamp(hotMix * segmentMix, 0, 0.95))
 		arc.Transparency = 0.08
 		local tailAlpha = math.clamp(finiteNumber(CONFIG.slashTailAlpha, 0.38), 0.08, 0.9)
+	tailAlpha = tailAlpha * Juice.hitStreakTail(state.hitHeat)
 		arc.Transparency = math.min(1, arc.Transparency + (tailAlpha - arc.Transparency) * (1 - t))
 		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
 		local order = if sweep < 0 then count - i else i - 1
@@ -594,6 +596,7 @@ local function sparks(at: Vector3, colour: Color3)
 			dir = (dir + Vector3.new(bias * 0.55, (up - 1) * 0.8, 0)).Unit
 			local wave = ((i % 3) - 1) * waveAmp
 			local scale = 1 + sizeJitter * ((((i * 37) % 11) / 10) - 0.5)
+		scale = scale * Juice.hitStreakSize(streak)
 			spark.Size = Vector3.new(0.07 * scale, 0.07 * scale, 0.42 * scale)
 			spark.CFrame = CFrame.lookAt(at + dir * (0.15 + math.abs(wave)), at + dir * (0.65 + math.abs(wave)))
 			spark.Color = safeColour
@@ -658,6 +661,7 @@ local function impactFrameFlash()
 	local swing = Juice.swingFeel(stage)
 	local frameHold = math.clamp(finiteNumber(swing and swing.frameHold, 1), 0.75, 1.35)
 	seconds = seconds * frameHold
+	seconds = seconds * Juice.hitStreakHold(state.hitHeat)
 	local hot = Juice.hitHot(stage)
 	local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)
 	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)
@@ -686,7 +690,7 @@ local function impactFrameFlash()
 		impactBar.Position = UDim2.fromScale(0.5, 0.5)
 		impactBar.Size = UDim2.new(barWidth * scale, 0, barHeight, 0)
 		local barColour = if typeof(CONFIG.impactBarColour) == "Color3" then CONFIG.impactBarColour else Color3.fromRGB(255, 238, 196)
-		impactBar.BackgroundColor3 = barColour:Lerp(hot, 0.5)
+		impactBar.BackgroundColor3 = barColour:Lerp(hot, Juice.hitStreakTint(state.hitHeat))
 		impactBar.BackgroundTransparency = 0.2
 		impactBar.Visible = true
 		state.barTween = TweenService:Create(impactBar, TweenInfo.new(barSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
@@ -1271,6 +1275,17 @@ end
 
 local function releaseTool()
 	state.shakeToken += 1
+	state.impactToken += 1
+	state.nextSlash = 0
+	table.clear(impactTimes)
+	state.hitHeat = 0
+	state.hitStreak = 0
+	state.lastHitClock = nil
+	impactFrame.Visible = false
+	impactFrame.BackgroundTransparency = 1
+	impactBar.Visible = false
+	impactBar.BackgroundTransparency = 1
+	impactTint.Enabled = false
 	state.tool = nil
 end
 
@@ -1387,6 +1402,6 @@ end)
 print(string.format("[Juice] ready: %s, hit juice only, %d tier profiles",
 	if CONFIG.enabled then "on" else "off", #Juice.ORDER))
 print("[Juice] feel ready: " .. Juice.fxSummary())
-print("[Juice] feel pass 5 ready: " .. Juice.feelSummary())
+print("[Juice] feel pass 6 ready: " .. Juice.feelSummary())
 
 return "PickaxeJuiceClient ready"
