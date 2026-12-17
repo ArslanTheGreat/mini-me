@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 8 ROUND 09
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass8_round09.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round09  # before fix
+F
+======================================================================
+FAIL: test_flat_aim_yaw_rejects_nan (scripts.test.test_pickaxe_pass8_round09.PickaxePass8Round09Test.test_flat_aim_yaw_rejects_nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass8_round09.py", line 18, in test_flat_aim_yaw_rejects_nan
+    self.assertIn("local ax = tonumber(aim.X)", fn)
+AssertionError: 'local ax = tonumber(aim.X)' not found in 'function PickaxeSwing.flatAimYaw(aim): number?\n\tif type(aim) ~= "table" and typeof(aim) ~= "Vector3" then\n\t\treturn nil\n\tend\n\tlocal flat = Vector3.new(tonumber(aim.X) or 0, 0, tonumber(aim.Z) or 0)\n\tif flat.Magnitude < 0.0001 then\n\t\treturn nil\n\tend\n\tflat = flat.Unit\n\treturn math.deg(math.atan2(-flat.X, -flat.Z))\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round09  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

@@ -498,7 +498,13 @@ function PickaxeSwing.flatAimYaw(aim): number?
 	if type(aim) ~= "table" and typeof(aim) ~= "Vector3" then
 		return nil
 	end
-	local flat = Vector3.new(tonumber(aim.X) or 0, 0, tonumber(aim.Z) or 0)
+	-- Pass 8 round 9: NaN components are numbers; reject them before Unit makes a NaN yaw.
+	local ax = tonumber(aim.X)
+	local az = tonumber(aim.Z)
+	if not ax or not az or ax ~= ax or az ~= az then
+		return nil
+	end
+	local flat = Vector3.new(ax, 0, az)
 	if flat.Magnitude < 0.0001 then
 		return nil
 	end
