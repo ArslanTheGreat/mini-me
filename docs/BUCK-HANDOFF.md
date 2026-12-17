@@ -1,11 +1,37 @@
+## Update 2026-12-17 14:48 Central (Thursday) (BUCK) - world audit pass 4 round 9 (TEST ONLY)
+
+- **Round 9:** BETA `src/client/UndergroundLight.luau` adds areasNow backoff guard matching map; test_world_pass4_round9 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:48 Central (Thursday) (BUCK) - world audit pass 4 round 8 (TEST ONLY)
+
+- **Round 8:** BETA `src/client/UndergroundLight.luau` activePreset storage/clear and clock hold added matching map; test_world_pass4_round8 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:47 Central (Thursday) (BUCK) - world audit pass 4 round 7 (TEST ONLY)
+
+- **Round 7:** BETA `src/client/UndergroundLight.luau` leave now rejects NaN/infinite HG_Hour before ClockTime restore; test_world_pass4_round7 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:45 Central (Thursday) (BUCK) - world audit pass 4 round 6 (TEST ONLY)
+
+- **Round 6:** BETA `src/server/FallSave.luau` FallControl now guards `not who` returning 0/nil; test_world_pass4_round6 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:44 Central (Thursday) (BUFFY) - guardian repair: shared board, ledger and handoff blocks restored (TEST ONLY)
+
+- Restored dropped and reordered blocks on `BOARD-BUFFY.md` (18 missing lane entries, 4 duplicate blocks removed, sorted newest first) and `docs/PROOF-LEDGER.md` (world pass 3 intro clause restored, 27 repeated area/round pairs deduped keeping hashed rows, grouped by pass with rounds ascending).
+- Restored missing handoff/where-we-are entries (NPC pass 3 close-out, world pass 3 close-out, pickaxe feel pass 4 round 01, card pass 4 close-out).
+- `proof_ledger.py --check` clean; `maintain.py --check --tests 4209` only source/feed digest gate red; backups present; no save, no publish.
+
+## Update 2026-12-17 14:44 Central (Thursday) (BUCK) - world audit pass 4 round 5 (TEST ONLY)
+
+- **Round 5:** BETA `src/server/FallSave.luau` FallSave.start now guarded by started flag before fixStraySpawns; test_world_pass4_round5 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:44 Central (Thursday) (BUCK) - world audit pass 4 round 4 (TEST ONLY)
 
 - **Round 4:** BETA `src/server/FallRig.luau` FallRig.start now guarded with started flag and early return; test_world_pass4_round4 failed first then 2 OK.
-- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
-
-## Update 2026-12-17 14:42 Central (Thursday) (BUCK) - world audit pass 4 round 3 (TEST ONLY)
-
-- **Round 3:** BETA/map `DeepWellClient.luau` viewportW uses finiteNumber 320 and BETA viewportH uses finiteNumber 720; map has no viewportH; test_world_pass4_round3 failed first then 2 OK.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
 ## Update 2026-12-17 14:43 Central (Thursday) (BUCK) - card pass 6 closed on the repo side (TEST ONLY)
@@ -18,6 +44,11 @@
 
 **Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS6.md`; billboard rim and redraws, frame side/top depth, tap page rank badge and empty bond rim, bad-label/colour/name/heritage/ability fallbacks, small-phone party edge and filter layout and reveal chip/title size, tall-phone grid and reveal placement, reveal skip and heartbeat cleanup, performance and cleanup.
 
+## Update 2026-12-17 14:42 Central (Thursday) (BUCK) - world audit pass 4 round 3 (TEST ONLY)
+
+- **Round 3:** BETA/map `DeepWellClient.luau` viewportW uses finiteNumber 320 and BETA viewportH uses finiteNumber 720; map has no viewportH; test_world_pass4_round3 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:40 Central (Thursday) (BUCK) - world audit pass 4 round 2 (TEST ONLY)
 
 - **Round 2:** BETA `src/client/DeepWellClient.luau` findWait bounded (tries, nil return) with 30-try remotes early return and 5-try remote waits matching map; test_world_pass4_round2 failed first then 2 OK.
@@ -27,6 +58,16 @@
 
 - **Round 1:** Map-only `Server/Top/HG_TravelDoors.luau` door lamp now uses Brightness 1.15 (was 1.4), Range 20 and prompt kept; test_world_pass4_round1 failed first then 2 OK.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:31 Central (Thursday) (BUCK) - card pass 5 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files edited.
+
+**Card pass 5 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/CARD-AUDIT-PASS5.md`, 20 ledger rows `TEST ONLY` with round hashes. R1 billboard `Back drop`; R2-R4 rarity word ROUGH fallback, 10 px double-letter rank badge, dark rank badge stroke; R5-R6 non-string face name and NOT MET zone control cleanup; R7-R10 tap page heading guard, cleaned sentence, heritage guard/cleanup, cleaned canonical facts; R11-R12 `CardArt.bondFraction` in edge, grid and billboard; R13-R14 safe cleaned reveal name and chip label; R15-R16 party edge height fit and collection scroll height floor with NaN width guard; R17 card fit NaN size guard; R18 reveal name End truncation; R19 reveal card width clamp for short phones; R20 camera rebind with old viewport signal disconnect plus pass 5 guard.
+
+**Checks:** 20 focused pass 5 tests fail-first then OK; focused card suite 200 tests OK (skipped=31); full discovery count 4179; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS5.md`; billboard Back drop at distance, rarity and rank clarity including `SS` and unknown rarity, bad name/zone/level/art fallbacks, phone widths with filter rebind and short-phone party edge and reveal clamp, reveal text truncation and chip label, tap page text fallbacks, bad bond, performance and cleanup.
 
 ## Update 2026-12-17 14:30 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 20: Pass 4 close-out (TEST ONLY)
 
@@ -58,6 +99,10 @@
 - **Round 15:** Hit sounds stayed at the same flat pitch through a streak, so rapid hits did not lift. Add PickaxeJuice.hitStreakPitch(streak) clamped to 0..0.24 and 1.0..1.12, multiply the hit sound pitch by it in PickaxeJuiceClient, and update the pass 2 round 16 reach pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round15.py` failed first then passed.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
+## Update 2026-12-17 14:27 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4172 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 14: Streak bar width (TEST ONLY)
 
 - **Round 14:** The impact accent bar kept the same width during a hit streak, so the frame did not read hotter on follow-up hits. Add PickaxeJuice.hitStreakBar(streak, width) clamped to 0..0.24 and 0.2..0.95, and widen the impact bar with it in PickaxeJuiceClient. Focused test `scripts/test/test_pickaxe_feel_pass4_round14.py` failed first then passed.
@@ -73,6 +118,10 @@
 - **Round 12:** All three swings left the shoulder at the same height, so left and right diagonals lacked a deeper swing drop. Add SWING_DROP { 0, 0.012, 0.022 } and DROP_BLEND 0.10, swingDropFor(stage) clamped to 0..0.05, smooth st.drop toward the stage drop while swinging, pull lift down by swingDrop * carryWeight, expose drop in the pose and HG_PickCarryDrop, and initialize st.drop. Focused test `scripts/test/test_pickaxe_feel_pass4_round12.py` failed first then passed.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
+## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4169 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 11: Release urgency (TEST ONLY)
 
 - **Round 11:** The later diagonals started their release with the same pull as the opener, so the combo did not build urgency. Add RELEASE_URGENCY { 1.0, 1.06, 1.14 } and releaseUrgencyFor(stage) clamped to 0.9..1.25, multiply offExtra by urgency in step, and keep the pass 2 release and rhythm pins. Focused test `scripts/test/test_pickaxe_feel_pass4_round11.py` failed first then passed.
@@ -82,6 +131,24 @@
 
 - **Round 10:** The carry blend used a cubic smoothstep with an abrupt shoulder at both ends, so the pickaxe snapped at the start and stop of the blend. Add easeWeight(weight) using the quintic smootherstep clamped to 0..1, use it in step for eased, and update the pass 2 round 5 pin. Focused test `scripts/test/test_pickaxe_feel_pass4_round10.py` failed first then passed.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - NPC pass 3 v794 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched.
+
+**NPC pass 3 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/NPC-AUDIT-PASS3.md`, 20 ledger rows `TEST ONLY` with round hashes. Changes: area tags and `PersonArea`; unique classic outfits across 9 town folk and 2 Deep Well girls; distinct `GIRL_TRAITS` skin/height/width; `round/narrow/bright` face sizing; walker resume after pause; level-aware pause; speed-scaled stride; 2.5-stud waypoint radius; zero-length loop segment refusal; TownFolk ring to 10 studs; walker loops in `occupied`; player spawn reserved; clothing id guard; NpcTalk word-safe clip; name read at trigger; Guidance existing-prompt normalize, duplicate cleanup, `Quest active`/`Accept quest` ActionText; non-colliding walkers; TalkBox non-string line skip.
+
+**Checks:** pass 3 focused 20 OK; pass 1 + pass 2 + pass 3 NPC regression 60 OK; map copies byte-identical; proof_ledger clean; merged current main before each push; repaired shared board/ledger merge damage (restored missing board blocks, removed duplicate ledger rows) so movement pass 10, pickaxe pass 335 and pickaxe feel pass 3 checks pass; full suite on merged tree before closeout `Ran 4143 tests in 74.563s` with old outside-lane pins `test_map_pass9_round12` and `test_pickaxe_feel_pass2_round07` now passing; final merged-tree full suite after merging card pass 5/world pass 3 `Ran 4179 tests in 71.930s` with two stale count mirrors fixed by syncing to 4179 and 4 outside-lane errors (`test_card_pass5_round16`, three `test_map_pass3_round5` filters), left untouched; 0 NPC failures; mirror synced to 4179.
+
+**Commits:** round fix commits `4edad6b1`..`5e54db34` on top of `origin/main` `a3dbd01f` (HEAD before closeout `5e54db34`); close-out commit on top.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/NPC-AUDIT-PASS3.md`; area clothing/outfit/face variety and Deep Well girl looks, natural C0 idle/walk, level-aware walker pause and resume, speed-scaled stride, 2.5-stud waypoint turns, clear walker loops/spacing/spawn, non-blocking walkers, word-safe talk lines and fresh names, normalized single quest prompts with Quest active/Accept quest, non-string talk lines ignored, zero Output errors.
+
+## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - world audit pass 3 close-out (TEST ONLY)
+
+- **Pass 3 close-out:** 20 of 20 world/walk-around rounds fixed (guards/save safety, glare cuts, finite viewport HUD guards); proof `docs/WORLD-AUDIT-PASS3.md`, ledger rows 1-20 filled (row 20 `09bcfd8e`); old forge pin updated to 1.15; 4169 tests mirrored.
+- **Full suite / outside lane:** 4169 tests, only 3 outside-lane failures on current main (movement pass10 board heading, pickaxe feel pass3 duplicate ledger rows 32 vs 20, pickaxe pass335 board heading); reported, not fixed here.
+- **Lock / Play:** `SAVE-LOCK.md` read only, Boofy's 13 read-only files and other lane sources untouched. No save, no publish, 0 Studio Play frames, TEST ONLY; Studio Play checklist owed on TahaLaptop. R6/C0 only.
 
 ## Update 2026-12-17 14:23 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 09: Return hold per stage (TEST ONLY)
 
@@ -118,50 +185,6 @@
 - **Round 03:** The carry only reacted to steady speed, so starting and stopping snaps jerked the pickaxe with the torso. Add ACCEL_SPEED 24, ACCEL_SWAY 0.03, ACCEL_BLEND 0.12, ACCEL_DEADZONE 4, track lastSpeed and smoothed st.accel in motionNow, shift back by accel * accelSway * carryWeight, expose accel in the pose and HG_PickCarryAccel, and clear it on detach. Focused test `scripts/test/test_pickaxe_feel_pass4_round03.py` failed first then passed.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
-## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 02: Landing rebound (TEST ONLY)
-
-- **Round 02:** Landing dip only fell and never gave back lift, so the tool stuck low after touchdown. Add LAND_REBOUND 0.022 and add sin(land * pi) * landRebound * carryWeight to lift after the dip so the carry settles through a small overshoot. Focused test `scripts/test/test_pickaxe_feel_pass4_round02.py` failed first then passed.
-- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
-
-## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 01: Landing dip (TEST ONLY)
-
-- **Round 01:** Landing added no dip at all: the shoulder carry snapped flat on touchdown, so drops and jumps read weightless. Add LAND_DIP 0.06 and LAND_RECOVER 0.22, track wasAir in motionNow, ease st.land back to 0 after touchdown, fold land * landDip * carryWeight into dip, expose land in the pose and HG_PickCarryLand, and clear it on detach. Focused test `scripts/test/test_pickaxe_feel_pass4_round01.py` failed first then passed.
-## Update 2026-12-17 14:31 Central (Thursday) (BUCK) - card pass 5 closed on the repo side (TEST ONLY)
-
-**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files edited.
-
-**Card pass 5 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/CARD-AUDIT-PASS5.md`, 20 ledger rows `TEST ONLY` with round hashes. R1 billboard `Back drop`; R2-R4 rarity word ROUGH fallback, 10 px double-letter rank badge, dark rank badge stroke; R5-R6 non-string face name and NOT MET zone control cleanup; R7-R10 tap page heading guard, cleaned sentence, heritage guard/cleanup, cleaned canonical facts; R11-R12 `CardArt.bondFraction` in edge, grid and billboard; R13-R14 safe cleaned reveal name and chip label; R15-R16 party edge height fit and collection scroll height floor with NaN width guard; R17 card fit NaN size guard; R18 reveal name End truncation; R19 reveal card width clamp for short phones; R20 camera rebind with old viewport signal disconnect plus pass 5 guard.
-
-**Checks:** 20 focused pass 5 tests fail-first then OK; focused card suite 200 tests OK (skipped=31); full discovery count 4179; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean.
-
-**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS5.md`; billboard Back drop at distance, rarity and rank clarity including `SS` and unknown rarity, bad name/zone/level/art fallbacks, phone widths with filter rebind and short-phone party edge and reveal clamp, reveal text truncation and chip label, tap page text fallbacks, bad bond, performance and cleanup.
-
-## Update 2026-12-17 14:27 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
-
-- Merged current main keeping both sides; merged test count 4172 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
-
-## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
-
-- Merged current main keeping both sides; merged test count 4169 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
-
-## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - NPC pass 3 v794 closed on the repo side (TEST ONLY)
-
-**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched.
-
-**NPC pass 3 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/NPC-AUDIT-PASS3.md`, 20 ledger rows `TEST ONLY` with round hashes. Changes: area tags and `PersonArea`; unique classic outfits across 9 town folk and 2 Deep Well girls; distinct `GIRL_TRAITS` skin/height/width; `round/narrow/bright` face sizing; walker resume after pause; level-aware pause; speed-scaled stride; 2.5-stud waypoint radius; zero-length loop segment refusal; TownFolk ring to 10 studs; walker loops in `occupied`; player spawn reserved; clothing id guard; NpcTalk word-safe clip; name read at trigger; Guidance existing-prompt normalize, duplicate cleanup, `Quest active`/`Accept quest` ActionText; non-colliding walkers; TalkBox non-string line skip.
-
-**Checks:** pass 3 focused 20 OK; pass 1 + pass 2 + pass 3 NPC regression 60 OK; map copies byte-identical; proof_ledger clean; merged current main before each push; repaired shared board/ledger merge damage (restored missing board blocks, removed duplicate ledger rows) so movement pass 10, pickaxe pass 335 and pickaxe feel pass 3 checks pass; full suite on merged tree before closeout `Ran 4143 tests in 74.563s` with old outside-lane pins `test_map_pass9_round12` and `test_pickaxe_feel_pass2_round07` now passing; final merged-tree full suite after merging card pass 5/world pass 3 `Ran 4179 tests in 71.930s` with two stale count mirrors fixed by syncing to 4179 and 4 outside-lane errors (`test_card_pass5_round16`, three `test_map_pass3_round5` filters), left untouched; 0 NPC failures; mirror synced to 4179.
-
-**Commits:** round fix commits `4edad6b1`..`5e54db34` on top of `origin/main` `a3dbd01f` (HEAD before closeout `5e54db34`); close-out commit on top.
-
-**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/NPC-AUDIT-PASS3.md`; area clothing/outfit/face variety and Deep Well girl looks, natural C0 idle/walk, level-aware walker pause and resume, speed-scaled stride, 2.5-stud waypoint turns, clear walker loops/spacing/spawn, non-blocking walkers, word-safe talk lines and fresh names, normalized single quest prompts with Quest active/Accept quest, non-string talk lines ignored, zero Output errors.
-
-## Update 2026-12-17 14:24 Central (Thursday) (BUCK) - world audit pass 3 close-out (TEST ONLY)
-
-- **Pass 3 close-out:** 20 of 20 world/walk-around rounds fixed (guards/save safety, glare cuts, finite viewport HUD guards); proof `docs/WORLD-AUDIT-PASS3.md`, ledger rows 1-20 filled (row 20 `09bcfd8e`); old forge pin updated to 1.15; 4169 tests mirrored.
-- **Full suite / outside lane:** 4169 tests, only 3 outside-lane failures on current main (movement pass10 board heading, pickaxe feel pass3 duplicate ledger rows 32 vs 20, pickaxe pass335 board heading); reported, not fixed here.
-- **Lock / Play:** `SAVE-LOCK.md` read only, Boofy's 13 read-only files and other lane sources untouched. No save, no publish, 0 Studio Play frames, TEST ONLY; Studio Play checklist owed on TahaLaptop. R6/C0 only.
-
 ## Update 2026-12-17 14:19 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4159 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
@@ -170,6 +193,15 @@
 
 - **Round 20:** TravelDoorsClient `screenWidth` in BETA and map now falls back 320 for missing camera and rejects NaN/inf `ViewportSize.X`, keeping existing `or 320` phrase and rebind; copies identical; test_world_pass3_round20 failed first then 2 OK.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 02: Landing rebound (TEST ONLY)
+
+- **Round 02:** Landing dip only fell and never gave back lift, so the tool stuck low after touchdown. Add LAND_REBOUND 0.022 and add sin(land * pi) * landRebound * carryWeight to lift after the dip so the carry settles through a small overshoot. Focused test `scripts/test/test_pickaxe_feel_pass4_round02.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 01: Landing dip (TEST ONLY)
+
+- **Round 01:** Landing added no dip at all: the shoulder carry snapped flat on touchdown, so drops and jumps read weightless. Add LAND_DIP 0.06 and LAND_RECOVER 0.22, track wasAir in motionNow, ease st.land back to 0 after touchdown, fold land * landDip * carryWeight into dip, expose land in the pose and HG_PickCarryLand, and clear it on detach. Focused test `scripts/test/test_pickaxe_feel_pass4_round01.py` failed first then passed.
 
 ## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
@@ -375,11 +407,6 @@
 
 - **Round 2:** FallSave BETA hasGround now uses the map floor band (`cf.Position.Y - 3`, `Vector3.new(2.5, 4, 2.5)`) so overhead rock/void is not counted as floor; test_world_pass3_round2 failed first then 2 OK.
 
-
-
-
-
-
 ## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)
 
 - **Round 15:** slash and sparks each used one fixed warm white, so the hit colour did not follow the stage palette. adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING hot rows; slash and sparks use Juice.hitHot(stage) as their hot colour. Focused test `scripts/test/test_pickaxe_feel_pass3_round15.py` failed first then passed.
@@ -397,7 +424,6 @@
 
 - **Round 1:** HoleGrid BETA now has the map copy's started guard (`server/HoleGrid.luau`) so a second start does not rebuild HG_HoleGrid; map place guard unchanged; test_world_pass3_round1 failed first then 2 OK.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
-
 
 ## Update 2026-12-17 13:56 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 14: spark core heat follows the stage row (TEST ONLY)
 
@@ -468,7 +494,6 @@
 - **Pass 2 closed:** 20/20 rounds fixed with fail-first tests, real fixes, focused passes, proof in `docs/WORLD-AUDIT-PASS2.md`, filled `docs/PROOF-LEDGER.md` rows, and per-round pushes. Round 20 commit `2ab5bc47`; final merged main `5426a7f4`.
 - **Full suite:** 4054 tests, 3 failures: our stale DeepWell pin updated and green focused (`test_map_pass9_round12`); remaining outside-lane failures `test_npc_pass1_round19` and `test_pickaxe_assets` card chip pin. Optional Pillow missing in cloud VM.
 - **Owed:** Studio Play checklist in `docs/WORLD-AUDIT-PASS2.md` stays owed on TahaLaptop; 0 Studio Play frames here. `SAVE-LOCK.md` read only, no save, no publish, Boofy 13 read-only files and other-lane sources untouched; R6/C0 only, no R15.
-
 
 ## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 06: air cuts strafe lean and step sway (TEST ONLY)
 
@@ -572,7 +597,6 @@
 
 - **Round 13:** SeamRush buildBeacon light lowered to Range 40 / Brightness 1.15 and cap to muted Glass in BETA and map copies (`server/SeamRush.luau`); test_world_pass2_round13 failed first then 2 OK.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
-
 
 ## Update 2026-12-17 13:34 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
@@ -1169,15 +1193,6 @@
 
 **Still blocked:** owner calls (sprint lean, backward sprint block, tier gate for the prompt, 320 px HUD overlap, ability names, notyet girls, Boofy authorship, old headingless commits); BETA map audit round 14 lock (PARTNER) and rounds 14-20; Gait R3 code; real Play frames for map passes 7-15, pickaxe clip 8860 contact frames, R6 rows 2/4/5/6 re-measure.
 
-## Update 2026-12-17 00:35 Central (2026-12-17 06:35 UTC)
-
-**Map floor and seam real faults fixed repo-side (TEST ONLY, 0 Studio Play frames).** TahaLaptop walk-around pass; no save or publish. See `docs/MAP-FLOOR-FAULTS.md` for the fault table and exact Play checks.
-
-- Fixed in BETA and mirrored to `projects/hidden-gems/Server` (map guards preserved): `FindGround` ground/seam rays respect `CanCollide`, exclude the seam model, use published `FloorY`, and put the ledge flush at `floorTop`; `SeamFloor` respects `CanCollide`, skips stacking a duplicate slab when the tier floor exists, puts its one solid slab top flush at `floorTop`, and makes landing/steps/lips non-colliding trim; `VillageCavern` seam core/face/shards/cracks are non-colliding/non-queryable, seams publish `FloorY`, surface seams sit at `ground + 3.4` with a non-colliding base rock, and sleepers/rails/ore heap/lanterns/arena inset/arena rims are non-colliding decoration; `FloorPatch` and `HoleGrid` respect `CanCollide` and make new slabs queryable so later checks see them; `PhysicalMining.popCore` broadcasts `CorePop` at the core landing point `pivot * CFrame.new(0, 2.1, 2.6)` outside the rock instead of the seam pivot inside it.
-- Tests: `scripts/test/test_map_floor_faults.py` has 20 tests, written failing first against the old source and all passing after. Focused regression `test_map_floor_faults` + `test_map_pass12_round6` + `test_map_pass15_round4` = 26 pass. All 20 map floor tests and the 26-test focused regression pass; the suite count mirror is kept current by `maintain.py`. The full suite was last run on an earlier rebase (0 failures in this pass); outside failures seen there remain in upstream movement pass 17/gait R3/pickaxe pins, `MovePose` parse, HL/LM parity (`Shop.luau` and client file count), `RushHud`, shop/headless shims, proof hashes, card font and BOARD-BOOFY silence. All six modified `.luau` files parse.
-- Boofy's 13 read-only files, the 5 protected R6 files, `SAVE-LOCK.md` and `BOARD-BOOFY.md` were not touched; other chats' tests were left alone.
-- Play still owed: TahaLaptop walk-around checks in `docs/MAP-FLOOR-FAULTS.md` (timber/dark/vault floors near seams, surface outcrops at spawn, decoration collision, start-rock spark outside the rock, vault route/surface patches). Every row stays `TEST ONLY` until real Play frames exist.
-
 ## Update 2026-12-17 00:23 Chicago (BUCK)
 
 **Pickaxe pass 10 closed on the repo side.** Twenty fresh rounds, all `TEST ONLY`, 0 Play frames, landed from base `52d2dc89` (pass 9 closed) to round 20 commit `a4640c26`, with the closure commit (docs, mirror, final proof) on top. Each round has a test failing first, a fix, a passing focused test, proof in `captures/pickaxe-audit-pass10/round-01` to `round-20`, a `docs/PROOF-LEDGER.md` row with the real hash, a `FROM: BUCK` `claim holds;` heading on `BOARD-BUFFY.md`, and a push to `main`. Fixes: `PickaxeClient` NaN-health notice/watch; `PickaxeSwing.faceAim` living Humanoid; `PickaxeJuice.profile` NaN/infinite pick; PreSimulation seated/ragdoll cancel and infinite dt; `PickaxeClip` corrupted `activeStage`; `flatAimYaw` infinite X/Z; `MineLifeClient` infinite camera aim and seated/ragdoll contact; `PhysicalMining` infinite aim, NaN/infinite/negative core grades, fractional Hits/MineStr floor, NaN health; `PickaxeJuiceClient` late pooled timers, destroyed billboard clear, concurrent core-pop retry dedupe; `MiningService.takeCores` loop cap; `PickaxeHit.inRange` negative/non-finite inputs; `ToolUse.onUse` NaN health and infinite Cooldown; `ToolOwn` equip/handBack NaN health. Every changed BETA pickaxe file is copied byte-identically into `projects/hidden-gems/{Shared,Server,Client}/`.
@@ -1240,6 +1255,15 @@ Updated 2026-12-16 21:28 Chicago (2026-12-17 03:28 UTC). Written by buck (Buffy)
 
 Read first: `BOARD-BUFFY.md` top, `SAVE-LOCK.md` header, `docs/CURRENT-STATE.md`, `docs/PROOF-LEDGER.md`.
 BETA place 102583151469622 saved at **v778** (published **v681**; Studio sat at Edit PlaceVersion 755 on the 20:09 UTC probe). Suite on main: **2435 tests**, only 2 known failures (`test_every_push_posts`, `test_standing_rules` BOARD-BOOFY silence).
+
+## Update 2026-12-17 00:35 Central (2026-12-17 06:35 UTC)
+
+**Map floor and seam real faults fixed repo-side (TEST ONLY, 0 Studio Play frames).** TahaLaptop walk-around pass; no save or publish. See `docs/MAP-FLOOR-FAULTS.md` for the fault table and exact Play checks.
+
+- Fixed in BETA and mirrored to `projects/hidden-gems/Server` (map guards preserved): `FindGround` ground/seam rays respect `CanCollide`, exclude the seam model, use published `FloorY`, and put the ledge flush at `floorTop`; `SeamFloor` respects `CanCollide`, skips stacking a duplicate slab when the tier floor exists, puts its one solid slab top flush at `floorTop`, and makes landing/steps/lips non-colliding trim; `VillageCavern` seam core/face/shards/cracks are non-colliding/non-queryable, seams publish `FloorY`, surface seams sit at `ground + 3.4` with a non-colliding base rock, and sleepers/rails/ore heap/lanterns/arena inset/arena rims are non-colliding decoration; `FloorPatch` and `HoleGrid` respect `CanCollide` and make new slabs queryable so later checks see them; `PhysicalMining.popCore` broadcasts `CorePop` at the core landing point `pivot * CFrame.new(0, 2.1, 2.6)` outside the rock instead of the seam pivot inside it.
+- Tests: `scripts/test/test_map_floor_faults.py` has 20 tests, written failing first against the old source and all passing after. Focused regression `test_map_floor_faults` + `test_map_pass12_round6` + `test_map_pass15_round4` = 26 pass. All 20 map floor tests and the 26-test focused regression pass; the suite count mirror is kept current by `maintain.py`. The full suite was last run on an earlier rebase (0 failures in this pass); outside failures seen there remain in upstream movement pass 17/gait R3/pickaxe pins, `MovePose` parse, HL/LM parity (`Shop.luau` and client file count), `RushHud`, shop/headless shims, proof hashes, card font and BOARD-BOOFY silence. All six modified `.luau` files parse.
+- Boofy's 13 read-only files, the 5 protected R6 files, `SAVE-LOCK.md` and `BOARD-BOOFY.md` were not touched; other chats' tests were left alone.
+- Play still owed: TahaLaptop walk-around checks in `docs/MAP-FLOOR-FAULTS.md` (timber/dark/vault floors near seams, surface outcrops at spawn, decoration collision, start-rock spark outside the rock, vault route/surface patches). Every row stays `TEST ONLY` until real Play frames exist.
 
 ## Update 2026-12-16 23:14 Chicago (2026-12-17 05:14 UTC)
 

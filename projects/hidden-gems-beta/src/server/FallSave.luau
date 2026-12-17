@@ -194,7 +194,13 @@ local function fixStraySpawns()
 	print(string.format("[Spawn] stray spawns under the map: %d disabled", n))
 end
 
+local started = false
+
 function FallSave.start()
+	if started then
+		return
+	end
+	started = true
 	fixStraySpawns()
 	RunService.Heartbeat:Connect(step)
 	local function watchPlayer(player: Player)
@@ -223,6 +229,12 @@ function FallSave.start()
 	end
 	control.OnInvoke = function(action, player)
 		local who = player or Players:GetPlayers()[1]
+		if not who then
+			if action == "Count" then
+				return 0
+			end
+			return nil
+		end
 		if action == "Count" then
 			return FallSave.count(who)
 		elseif action == "Forget" then

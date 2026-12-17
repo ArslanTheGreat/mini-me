@@ -37,4 +37,39 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round4.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - BETA FallSave start guarded against duplicate loops
+
+- **Fault / gap:** BETA `FallSave.luau` had an unguarded `FallSave.start()`, so a second start would connect another Heartbeat step and duplicate fall/save work.
+- **Fix:** Added the map's `local started = false` flag with `if started then return end` and `started = true` before `fixStraySpawns()` and Heartbeat connect in BETA; kept spawn cleanup and heartbeat contract.
+- **Test:** `scripts/test/test_world_pass4_round5.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - BETA FallControl returns safe values when no player exists
+
+- **Fault / gap:** BETA `FallSave.luau` FallControl used `Players:GetPlayers()[1]` without a nil check, so calling Count or Forget with no player passed nil into FallSave helpers instead of returning a safe value.
+- **Fix:** Added the map's `if not who then` guard in BETA FallControl: Count returns 0 and other actions return nil before the normal Count/Forget branches.
+- **Test:** `scripts/test/test_world_pass4_round6.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - BETA UndergroundLight leave rejects non-finite surface hour
+
+- **Fault / gap:** BETA `UndergroundLight.luau` leave restored `Lighting.ClockTime` from any number `HG_Hour`, so a NaN or infinite hour attribute could set an invalid surface clock.
+- **Fix:** BETA leave now requires `type(hour) == "number"` plus self-equality and finite-bounds checks before writing `Lighting.ClockTime`, matching the map copy.
+- **Test:** `scripts/test/test_world_pass4_round7.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - BETA UndergroundLight remembers and holds its cave preset clock
+
+- **Fault / gap:** BETA `UndergroundLight.luau` did not store the active cave preset or restore its clock when a surface write slipped in, so the sun and sky could drift during a cave visit on the BETA client.
+- **Fix:** Added `local activePreset = nil`, set it in enter, cleared it in leave, and added the map's heart-beat clock hold restoring `activePreset.clock` when `Lighting.ClockTime` drifts by more than 0.01.
+- **Test:** `scripts/test/test_world_pass4_round8.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - BETA UndergroundLight respects area list backoff
+
+- **Fault / gap:** BETA `UndergroundLight.luau` passed `freshAreas()` straight into `CaveLight.pick`, so while the shared area list was on its 10 s backoff nil looked like the surface and could make the client leave the cave lighting early.
+- **Fix:** Added the map's `local areasNow = freshAreas()` with `if not areasNow then return end` before `CaveLight.pick(position, areasNow)`, keeping the current area during backoff.
+- **Test:** `scripts/test/test_world_pass4_round9.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
