@@ -1,3 +1,99 @@
+## Update 2026-12-17 14:11 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4115 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:11 Central (Thursday) (BUCK) - world audit pass 2 round 11 (TEST ONLY)
+
+- **Round 11:** WorldMotion `ForgeGlow` in BETA and map now uses Brightness 1.15 (was 1.3), Range 30 and warm colour kept; copies stay identical; test_world_pass3_round11 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:10 Central (Thursday) (BUCK) - world audit pass 2 round 10 (TEST ONLY)
+
+- **Round 10:** UndergroundLight BETA now saves/restores `Atmosphere` density, haze and colour on cave exit like map (`client/UndergroundLight.luau`); test_world_pass3_round10 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:08 Central (Thursday) (BUFFY) - guardian sweep 4 (TEST ONLY)
+
+- **Scope:** `64fe82c2` -> `4590d80f` on `origin/main`. Pass 2 close-outs pickaxe `33cab67c`, world `c10719f4`, NPC `4222be19`, card `04f237d2` are in main; pickaxe feel pass 3 rounds 01-19, card pass 4 rounds 01-19, world pass 3 prep and round 1 are in main.
+- **Worktrees:** no unpushed commits; all clean except untracked guardian temp folders and 20 active NPC pass 3 test files in `.tmp_npc/pass3-wt` (no pushed NPC pass 3 commits yet, flagged).
+- **Checks:** full suite `Ran 4092 tests` on `88d9cb92`, only 2 count-mirror failures fixed by mirroring 4092; named pins `test_npc_pass1_round19`, `test_pickaxe_feel_pass2_round07`, `test_pickaxe_assets` (chip pin) and `test_map_pass9_round12` all OK. `SAVE-LOCK.md` read only, no save, no publish, backups present.
+
+## Update 2026-12-17 14:08 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4111 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:08 Central (Thursday) (BUCK) - world audit pass 2 round 09 (TEST ONLY)
+
+- **Round 9:** UndergroundLight BETA now has map's finiteBoxPoint check for cave zone Min/Max attributes (`client/UndergroundLight.luau`) and rejects NaN/inf boxes; test_world_pass3_round9 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:05 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4108 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:05 Central (Thursday) (BUCK) - world audit pass 2 round 08 (TEST ONLY)
+
+- **Round 8:** Guidance BETA now follows map partial-award logic: snapshot/restore awardPartial, award pays each part once, pauses advance on failure and clears on full payment (`server/Guidance.luau`); test_world_pass3_round8 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:03 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4103 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:03 Central (Thursday) (BUCK) - world audit pass 2 round 07 (TEST ONLY)
+
+- **Round 7:** Guidance BETA `restore` now uses the map copy's `finiteNumber` for step, breaks, stepBreaks, taken/cut/dark/earned/pulls/kills, lastDust and daily fields (`server/Guidance.luau`); test_world_pass3_round7 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:01 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4099 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:01 Central (Thursday) (BUCK) - world audit pass 2 round 06 (TEST ONLY)
+
+- **Round 6:** VillageCavern BETA now has the map started guard (`server/VillageCavern.luau`) so a second start does not destroy and rebuild the village; test_world_pass3_round6 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:01 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4094 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:01 Central (Thursday) (BUCK) - world audit pass 2 round 05 (TEST ONLY)
+
+- **Round 5:** ServerGuard BETA now clears `deaths[player]` and `fixes[player]` on PlayerRemoving like map (`server/ServerGuard.luau`); test_world_pass3_round5 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:00 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4091 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 14:00 Central (Thursday) (BUCK) - world audit pass 2 round 04 (TEST ONLY)
+
+- **Round 4:** ServerGuard BETA delayed spawn-death fix now returns on departed player or replaced character like map (`server/ServerGuard.luau`); test_world_pass3_round4 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:59 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4086 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:59 Central (Thursday) (BUCK) - world audit pass 2 round 03 (TEST ONLY)
+
+- **Round 3:** FallSave BETA vault rescue spot now matches map at 4354,-113,1112 (`server/FallSave.luau`) so the stuck fallback does not use the old ledge; test_world_pass3_round3 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4081 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - world audit pass 2 round 02 (TEST ONLY)
+
+- **Round 2:** FallSave BETA hasGround now uses the map floor band (`cf.Position.Y - 3`, `Vector3.new(2.5, 4, 2.5)`) so overhead rock/void is not counted as floor; test_world_pass3_round2 failed first then 2 OK.
+
+
+
+
+
+
 ## Update 2026-12-17 14:04 Central (Thursday) (BUCK) - pickaxe feel pass 3 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files, other lanes' files and card files untouched.

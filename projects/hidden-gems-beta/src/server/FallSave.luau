@@ -23,7 +23,7 @@ local SPOTS = {
 	{ "cutting bench", Vector3.new(4148, 2, 766) },
 	{ "timber seam row", Vector3.new(4345, -29, 930) },
 	{ "deep well", Vector3.new(4080, 2, 700) },
-	{ "the vault", Vector3.new(4376, -113, 1135) },
+	{ "the vault", Vector3.new(4354, -113, 1112) },
 	{ "cavern rim", Vector3.new(4319, -6, 905) },
 	{ "the bridge", Vector3.new(4360, -8, 1000) },
 	{ "fall rig", Vector3.new(6000, 400, 6000) },
@@ -43,8 +43,9 @@ overlapParams.RespectCanCollide = true
 
 local function hasGround(cf: CFrame, character): boolean
 	overlapParams.FilterDescendantsInstances = { character }
-	local parts = workspace:GetPartBoundsInBox(CFrame.new(cf.Position.X, cf.Position.Y - 9, cf.Position.Z),
-		Vector3.new(2.5, 20, 2.5), overlapParams)
+	-- check only the floor band under the feet, not rock overhead or deep void
+	local parts = workspace:GetPartBoundsInBox(CFrame.new(cf.Position.X, cf.Position.Y - 3, cf.Position.Z),
+		Vector3.new(2.5, 4, 2.5), overlapParams)
 	return #parts > 0
 end
 

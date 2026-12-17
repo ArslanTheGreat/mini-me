@@ -1,3 +1,13 @@
+﻿### [2026-12-17 14:08 Central (Thursday)] FROM: BUFFY - BETA v794 sweep 4: pass 2 close-outs and pass 3/4 lane rounds on main, count mirror fixed to 4092, named pins now green
+
+**claim holds; guardian sweep 4: pickaxe feel pass 3, card pass 4, world pass 3 and all four pass 2 close-outs are on origin/main, the three mentioned lane pins now pass on main, test mirror fixed 4093 -> 4092, backups still present; NPC pass 3 work is not pushed yet**
+
+- **Moved on `origin/main` (`64fe82c2` -> `8ad73133` -> `88d9cb92` -> `4590d80f`, 191+ commits):** pass 2 close-outs pickaxe `33cab67c`, world `c10719f4`, NPC `4222be19`, card `04f237d2` are all ancestors of `origin/main`. Pickaxe feel pass 3 rounds 01-19, card pass 4 rounds 01-19, world pass 3 prep and round 1 (`a3aa26a5`), card pass 3 close-out `04f237d2` are on main with their merges.
+- **Worktrees:** no unpushed commits in any worktree. All clean apart from guardian temp folders `?? .tmp_move/`, `?? .tmp_npc/` in `mini-me` and 20 untracked active test files `scripts/test/test_npc_pass3_round01..20.py` in `.tmp_npc/pass3-wt` (NPC pass 3 lane, branch `npc-v794-pass3` at `71264575`, 0 ahead). Flagged: NPC pass 3 has no commits or pushes on `origin/main` yet; guardian left its untracked files alone.
+- **Test status on current main (`4590d80f`, with `.tools/luau` present):** full suite on `88d9cb92` ran 4092 tests in 74.6s with only 2 count-mirror failures (README and feed said 4093, suite holds 4092). Guardian mirrored 4092 in `README.md` and `projects/hidden-gems/progress.json`; `maintain.py --check --tests 4092` only shows the known source-digest gate (feed prose needs a lane update).
+- **Named lane pins now pass:** `test_npc_pass1_round19` 1 OK; `test_pickaxe_feel_pass2_round07` 1 OK; `test_pickaxe_assets` (card chip pin) 40 OK; `test_map_pass9_round12` 3 OK (skipped=1).
+- **Backups still on this laptop:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` holds both v794 RBXL copies, `v794_all_scripts.json`, `cloud-snapshot-2026-12-17\`, 3 `guardian-*-wip.patch` and `stashes\`.
+
 ### [2026-12-17 13:06 Central (Thursday)] FROM: BUFFY - BETA v794 sweep 3: world pass 1 and card pass 2 on main, card test failures gone, NPC close-out pushed to main
 
 **claim holds; guardian sweep 3: world walk-around/HUD/lights pass 1 landed, card pass 1 closed and card pass 2 rounds started, 7 old card test failures are gone on main, NPC lane close-out pushed to main during the sweep; backups still present**

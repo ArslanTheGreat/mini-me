@@ -41,6 +41,11 @@ for _, name in ipairs(CaveLight.NAMES) do
 	workspace:GetAttributeChangedSignal(string.format("HG_%s_Max", name)):Connect(invalidateAreas)
 end
 
+local function finiteBoxPoint(v): boolean
+	return typeof(v) == "Vector3" and v.X == v.X and v.Y == v.Y and v.Z == v.Z
+		and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
+end
+
 local function freshAreas()
 	if areas then
 		return areas
@@ -55,7 +60,7 @@ local function freshAreas()
 	for _, name in ipairs(CaveLight.NAMES) do
 		local lo = workspace:GetAttribute(string.format("HG_%s_Min", name))
 		local hi = workspace:GetAttribute(string.format("HG_%s_Max", name))
-		if typeof(lo) == "Vector3" and typeof(hi) == "Vector3" then
+		if finiteBoxPoint(lo) and finiteBoxPoint(hi) then
 			table.insert(published, { name = name, box = CaveLight.box(lo.X, lo.Y, lo.Z, hi.X, hi.Y, hi.Z) })
 		else
 			allThere = false
@@ -92,6 +97,9 @@ local function readSurface()
 		fogStart = Lighting.FogStart,
 		fogEnd = Lighting.FogEnd,
 		exposure = Lighting.ExposureCompensation,
+		atmosDensity = (function() local a = Lighting:FindFirstChildOfClass("Atmosphere") return a and a.Density or nil end)(),
+		atmosHaze = (function() local a = Lighting:FindFirstChildOfClass("Atmosphere") return a and a.Haze or nil end)(),
+		atmosColor = (function() local a = Lighting:FindFirstChildOfClass("Atmosphere") return a and a.Color or nil end)(),
 	}
 end
 surface = readSurface()
@@ -156,9 +164,9 @@ local function fadeTo(target, preset)
 		local atmos = Lighting:FindFirstChildOfClass("Atmosphere")
 		if atmos then
 			local atmosTween = TweenService:Create(atmos, TweenInfo.new(CaveLight.FADE), {
-				Density = if preset then preset.atmosDensity else atmos.Density,
-				Haze = if preset then preset.atmosHaze else atmos.Haze,
-				Color = if preset then CaveLight.colour(preset.atmosColour) else atmos.Color,
+				Density = if preset then preset.atmosDensity elseif type(surface.atmosDensity) == "number" then surface.atmosDensity else atmos.Density,
+				Haze = if preset then preset.atmosHaze elseif type(surface.atmosHaze) == "number" then surface.atmosHaze else atmos.Haze,
+				Color = if preset then CaveLight.colour(preset.atmosColour) else (surface.atmosColor or atmos.Color),
 			})
 			fade.atmos = atmosTween
 			atmosTween:Play()
