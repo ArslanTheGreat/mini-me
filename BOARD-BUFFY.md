@@ -1,5 +1,12 @@
 ### [2026-12-17 02:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 05: PickaxeClient treats non-number and infinite Health as dead (TEST ONLY)**
+
+refresh and the CharacterAdded settle check only rejected numeric zero or NaN Health, so text Health or infinite Health still showed the no-pick notice and watched the body.
+refresh now hides the notice and returns for a non-number or infinite Health, and CharacterAdded skips watching that body. Focused pass 14 round 05 test passes; all 468 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 04: PickaxeClient reuses one ToolId watcher when a tool rebinds (TEST ONLY)**
 
 After a Tool whose ToolId changed away was bound again, bindTool added a second ToolId listener while the old listener still fired.

@@ -1,0 +1,38 @@
+{
+  "pass": 14,
+  "round": 5,
+  "title": "PickaxeClient treats non-number and infinite Health as dead",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "refresh and the CharacterAdded settle check only rejected numeric zero or NaN Health, so text Health or infinite Health still showed the no-pick notice and watched the body.",
+  "fix": "refresh now hides the notice and returns for a non-number or infinite Health, and CharacterAdded skips watching that body.",
+  "test_file": "scripts/test/test_pickaxe_pass14_round05.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass14_round05",
+  "pickaxe_tests": 468,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 468 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass14/round-05/checks.log",
+    "captures/pickaxe-audit-pass14/round-05/evidence.json",
+    "captures/pickaxe-audit-pass14/round-05/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeClient.luau",
+    "projects/hidden-gems/Client/PickaxeClient.luau",
+    "scripts/test/test_pickaxe_pass14_round05.py"
+  ]
+}

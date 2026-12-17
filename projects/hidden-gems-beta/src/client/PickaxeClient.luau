@@ -210,6 +210,11 @@ local function refresh()
 		notice.Visible = false
 		return
 	end
+	-- Pass 14 round 5: a non-number or infinite Health is not a living body; hide the notice.
+	if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then
+		notice.Visible = false
+		return
+	end
 	sweep(char)
 	local tool = pickaxeIn(char)
 	_ = KNOWN
@@ -305,6 +310,10 @@ player.CharacterAdded:Connect(function(char)
 	end
 	-- Pass 10 round 1: a NaN-health body is dead; do not watch it after the settle wait.
 	if type(hum.Health) == "number" and not (hum.Health > 0) then
+		return
+	end
+	-- Pass 14 round 5: a non-number or infinite Health body must not be watched after the settle wait.
+	if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then
 		return
 	end
 	watch(char)
