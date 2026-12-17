@@ -1,5 +1,11 @@
 ### [2026-12-17 16:25] FROM: BUCK
 
+**claim holds; movement audit pass 24 round 05: MovePose easePose rejects non-finite current and target values (TEST ONLY)**
+
+MovePose.easePose now replaces non-number, NaN or infinite current and target values with 0 before easing, so pose attributes stay finite. Focused test test_movement_pass24 round 05 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:25] FROM: BUCK
+
 **claim holds; movement audit pass 24 round 04: MovePoseRunner easeFov and detach write base FOV when camera FieldOfView is non-finite (TEST ONLY)**
 
 MovePoseRunner easeFov and detach now write the target when camera.FieldOfView is not a finite number, keeping 735 lines and pinned lines 193/194 and 535/536. Focused test test_movement_pass24 round 04 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.

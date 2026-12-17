@@ -273,6 +273,8 @@ MovePose.STEP_LIFT = { height = 0.18, rise = 0.08, fall = 0.12, minRise = 0.15, 
 
 -- Every pose angle eases in over 0.30 s and back out over 0.35 s.
 function MovePose.easePose(current: number, target: number, dt: number): number
+	if type(current) ~= "number" or current ~= current or math.abs(current) == math.huge then current = 0 end
+	if type(target) ~= "number" or target ~= target or math.abs(target) == math.huge then target = 0 end
 	if current == target then
 		return current
 	end

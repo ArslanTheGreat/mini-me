@@ -135,3 +135,26 @@ class MovementPass24Test(unittest.TestCase):
         self.assertEqual(78.0, write_fov(70.0, 78.0))
         self.same_map_copy("client/MovePoseRunner.luau")
         self.baseline_ok()
+
+    def test_round05_movepose_easepose_nonfinite(self) -> None:
+        p = code(SRC / "shared" / "MovePose.luau")
+        ep = self.section(p, "function MovePose.easePose", "function MovePose.easeLift")
+        self.assertIn('if type(current) ~= "number" or current ~= current or math.abs(current) == math.huge then current = 0 end', ep)
+        self.assertIn('if type(target) ~= "number" or target ~= target or math.abs(target) == math.huge then target = 0 end', ep)
+        def clean(v):
+            if not isinstance(v, (int, float)) or v != v or abs(v) == math.inf:
+                return 0.0
+            return float(v)
+        def ease_pose(current, target, dt=1/60):
+            current, target = clean(current), clean(target)
+            if current == target:
+                return current
+            enter = 0.30 if abs(target) >= abs(current) else 0.35
+            alpha = 0 if dt <= 0 else 1 - 0.1 ** (dt / enter)
+            return current + (target - current) * alpha
+        for bad in (float("nan"), math.inf, "6", None):
+            self.assertTrue(math.isfinite(ease_pose(bad, 6)))
+            self.assertTrue(math.isfinite(ease_pose(0, bad)))
+        self.assertAlmostEqual(ease_pose(0, 6), 6 * (1 - 0.1 ** ((1/60) / 0.30)))
+        self.same_map_copy("shared/MovePose.luau")
+        self.baseline_ok()

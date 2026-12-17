@@ -34,3 +34,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk, sprint and stop, then corrupt camera.FieldOfView to NaN or inf via probe; HG_PoseFov stays finite and the camera FieldOfView returns to 70 or the sprint target.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 05 - MovePose easePose rejects non-finite current and target values (fix)
+**Roasted:** MovePose.easePose compared current == target and math.abs on raw inputs. A NaN or infinite current or target made the comparison and the enter/leave choice fail and returned NaN from ease, then published NaN pose attributes and possibly NaN joint C0.
+**Fixed:** easePose now replaces a non-number, NaN or infinite current or target with 0 before the equal check and the ease. Normal finite pose values keep the same 0.30 s enter and 0.35 s leave result.
+**Verified:** TEST ONLY. Round 05 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk, sprint, strafe and backpedal with a probe NaN or inf pose value; HG_PoseLean, HG_PoseBank, HG_PoseWaist and HG_PoseStride stay finite and the rig does not fold.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
