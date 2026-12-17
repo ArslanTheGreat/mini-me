@@ -56,4 +56,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round7.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - QualityClient settings camera rebind
+
+- **Fault / gap:** The QualityClient settings panel connected only the camera present when openSettings first ran. If CurrentCamera appeared later or was swapped, the panel never reconnected and stopped following viewport changes.
+- **Fix:** Added placePanel and bindCamera that disconnect the old ViewportSize connection, follow workspace CurrentCamera changes, and resize the settings panel; kept the pinned 1280 finite fallback and map copy in sync.
+- **Test:** `scripts/test/test_world_pass6_round8.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

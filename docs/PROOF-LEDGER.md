@@ -1800,4 +1800,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 7 | 4 | FallSave skips non-finite root positions and clears last/prevPos | ed4ccf35 | TEST ONLY |
 | world pass 7 | 5 | HoleGrid walkOnly returns before started=true | 8d9ca324 | TEST ONLY |
 | world pass 7 | 6 | RushHud secondsLeft sanitizes Rush_Left before %d formatting | f389bb81 | TEST ONLY |
-| world pass 7 | 7 | QualityClient LOW preserves originally disabled lights | pending | TEST ONLY |
+| world pass 7 | 7 | QualityClient LOW preserves originally disabled lights | 0d905aa1 | TEST ONLY |
+| world pass 7 | 8 | QualityClient settings panel rebinds camera on CurrentCamera swaps | pending | TEST ONLY |

@@ -1,3 +1,9 @@
+### [2026-12-17 17:22] FROM: BUCK
+
+**claim holds; world pass 7 round 8: QualityClient settings panel rebinds camera (TEST ONLY)**
+
+Added placePanel and bindCamera with disconnect, CurrentCamera listener and bindCamera() call while keeping panelWidth pinned; both copies synced. Focused test plus active QualityClient pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 17:21] FROM: BUCK
 
 **claim holds; world pass 7 round 7: QualityClient LOW no longer enables disabled lights (TEST ONLY)**

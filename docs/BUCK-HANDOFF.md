@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:22 Central (Thursday) (BUCK) - world audit pass 7 round 8 (TEST ONLY)
+
+- QualityClient now rebinds its settings panel camera on CurrentCamera changes and disconnects the old ViewportSize listener; panelWidth fallback remains pinned at 1280.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:21 Central (Thursday) (BUCK) - world audit pass 7 round 7 (TEST ONLY)
 
 - QualityClient.lowLight now preserves disabled lights and only alternates originally enabled lights in LOW; both copies match.
