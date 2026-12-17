@@ -285,7 +285,7 @@ function Parkour.step(state, input, dt)
 		return {
 			mode = "off", speed = math.clamp(inSpeed, CFG.walk, Parkour.MAX_SPEED), dir = dir,
 			lift = 0, height = 0, jump = false, allowedJump = input.grounded == true, ended = nil,
-			stance = "stand", stamina = 0, staminaScale = 0, stanceHeight = 0,
+			stance = "stand", stamina = 0, staminaScale = 0, stanceHeight = 0, boosting = false,
 		}
 	end
 
@@ -595,6 +595,7 @@ function Parkour.step(state, input, dt)
 
 	return {
 		mode = state.mode,
+		boosting = state.boosting,
 		speed = planSpeed,
 		dir = state.dir,
 		lift = planLift,

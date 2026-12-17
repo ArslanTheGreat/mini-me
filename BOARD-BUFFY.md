@@ -1,5 +1,11 @@
 ### [2026-12-17 01:49] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 11: PlayerMoves wires boost input and boost flag (TEST ONLY)**
+
+Parkour.step now returns boosting = state.boosting; PlayerMoves tracks E as boostHeld, passes boost = boostHeld, forces the boosted plan speed and clears sprint, publishes HG_Boost, and resets the input on spawn and removal.
+
+### [2026-12-17 01:49] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 10: PlayerMoves wires wall-run probe, height hold and wall jump (TEST ONLY)**
 
 The wall probe now reaches Parkour when canClimb or canWallRun passes, wall running forces plan speed and clears sprint, holds vertical velocity at zero while on the wall, uses the existing plan.lift for the wall jump, and publishes HG_WallRun.

@@ -67,6 +67,7 @@ local parkourVault = nil
 local slideHeld = false
 local rollHeld = false
 local parkourDash = false
+local boostHeld = false
 local parkourJump = false
 local parkourFallSpeed = 0
 local lastVaultObstacle = nil
@@ -86,6 +87,7 @@ local lastSlideHeight = nil
 local lastRoll = nil
 local lastDash = nil
 local lastWallRun = nil
+local lastBoost = nil
 
 local screen = Instance.new("ScreenGui")
 screen.Name = "HG_Moves"
@@ -563,6 +565,14 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_WallRun", wallrunning)
 		end
 	end
+	local boosting = plan.boosting == true
+	if lastBoost ~= boosting then
+		lastBoost = boosting
+		player:SetAttribute("HG_Boost", boosting)
+		if character then
+			character:SetAttribute("HG_Boost", boosting)
+		end
+	end
 	if lastParkourMode ~= plan.mode then
 		lastParkourMode = plan.mode
 		player:SetAttribute("HG_ParkourMode", plan.mode)
@@ -669,6 +679,7 @@ local function stepSprint(dt)
 		dive = rollHeld,
 		fallSpeed = parkourFallSpeed,
 		dash = dashNow,
+		boost = boostHeld,
 		grounded = isGrounded(hum),
 		forward = forwardDown,
 		jump = jumpNow,
@@ -684,6 +695,7 @@ local function stepSprint(dt)
 	local rolling = plan.mode == "roll"
 	local dashing = plan.mode == "dash"
 	local wallrunning = plan.mode == "wallrun"
+	local boosting = plan.boosting == true
 	local stanceActive = plan.stance == "crouch" or plan.stance == "prone"
 	local action = climbing or stanceActive
 	if action or vaulting then
@@ -699,6 +711,9 @@ local function stepSprint(dt)
 		wantsSprint = false
 	end
 	if wallrunning then
+		wantsSprint = false
+	end
+	if boosting then
 		wantsSprint = false
 	end
 	local staminaSprint = SprintStamina.step(stamina, wantsSprint, dt)
@@ -746,6 +761,11 @@ local function stepSprint(dt)
 		burstLeft = 0
 	end
 	if wallrunning then
+		speed = plan.speed
+		active = false
+		burstLeft = 0
+	end
+	if boosting then
 		speed = plan.speed
 		active = false
 		burstLeft = 0
@@ -872,6 +892,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		rollHeld = true
 	elseif input.KeyCode == Enum.KeyCode.Q then
 		parkourDash = true
+	elseif input.KeyCode == Enum.KeyCode.E then
+		boostHeld = true
 	elseif input.KeyCode == Enum.KeyCode.C then
 		if cKeyHeld then
 			return
@@ -889,6 +911,8 @@ UserInputService.InputEnded:Connect(function(input)
 		slideHeld = false
 	elseif input.KeyCode == Enum.KeyCode.LeftAlt or input.KeyCode == Enum.KeyCode.RightAlt then
 		rollHeld = false
+	elseif input.KeyCode == Enum.KeyCode.E then
+		boostHeld = false
 	elseif input.KeyCode == Enum.KeyCode.C then
 		cKeyHeld = false
 	end
@@ -905,6 +929,7 @@ local function resetSpawn()
 	slideHeld = false
 	rollHeld = false
 	parkourDash = false
+	boostHeld = false
 	parkourFallSpeed = 0
 	active = false
 	burstLeft = 0
@@ -994,6 +1019,7 @@ player.CharacterRemoving:Connect(function()
 	slideHeld = false
 	rollHeld = false
 	parkourDash = false
+	boostHeld = false
 	parkourFallSpeed = 0
 	active = false
 	burstLeft = 0

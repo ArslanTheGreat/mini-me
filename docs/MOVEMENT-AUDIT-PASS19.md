@@ -95,3 +95,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 10 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 11 - PlayerMoves wires boost input and boost flag (fix)
+**Roasted:** Parkour had boost rules that raise the top speed to 36 while held, but PlayerMoves never sent boost input, never applied the boosted plan speed, and never published HG_Boost.
+**Fixed:** Parkour.step now returns boosting = state.boosting; PlayerMoves tracks E as boostHeld, passes boost = boostHeld, forces the boosted plan speed and clears sprint, publishes HG_Boost, and resets the input on spawn and removal.
+**Verified:** TEST ONLY. Round 11 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

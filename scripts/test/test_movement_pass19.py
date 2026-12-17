@@ -153,3 +153,12 @@ class MovementPass19Test(unittest.TestCase):
         for needle in ("Parkour.canWallRun(wallProbe)", 'local wallrunning = plan.mode == "wallrun"', "HG_WallRun", "wallrunning", "root.AssemblyLinearVelocity = Vector3.new(v.X, 0, v.Z)"):
             self.assertIn(needle, m)
         self.same_map_copy(MOVES, MAP_MOVES)
+
+    def test_round11_playermoves_wires_boost_input_and_flag(self) -> None:
+        p = self.parkour
+        m = self.moves
+        self.assertIn("boosting = state.boosting", p)
+        for needle in ("Enum.KeyCode.E", "local boostHeld = false", "boostHeld = true", "boostHeld = false", "boost = boostHeld", "local boosting = plan.boosting == true", "HG_Boost", "boosting"):
+            self.assertIn(needle, m)
+        self.same_map_copy(PARKOUR, MAP_PARKOUR)
+        self.same_map_copy(MOVES, MAP_MOVES)
