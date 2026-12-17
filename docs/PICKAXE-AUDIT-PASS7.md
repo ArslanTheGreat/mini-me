@@ -87,3 +87,10 @@
 - Fix: Add RETURN_HOLD_STRAFE_CUT 0.2 and shorten hold by clamp(1 - |strafe| * holdStrafeCut, 0.5, 1) after the move hold cut, keeping the pass 6 round 12 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round12.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 13: Streak slash heat
+
+- Fault: Hit streak did not raise the slash hot mix beyond the pass 6 hot factor, so the streak arc stayed pale.
+- Fix: Add PickaxeJuice.hitStreakSlash(streak) clamped to 0..0.24 and 1.0..1.15, scale hotMix by it in the slash after hitStreakHot, and keep the pass 6 round 13 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round13.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

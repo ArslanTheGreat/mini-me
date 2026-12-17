@@ -13202,5 +13202,5 @@ Pickaxe feel pass 6 round 20/20: Pass 6 close-out. Set FEEL_PASS 6 in PickaxeCar
 <!-- pickaxe-feel-pass6:end -->
 
 <!-- pickaxe-feel-pass7:start -->
-Pickaxe feel pass 7 round 12/20: Return hold strafe cut. Add RETURN_HOLD_STRAFE_CUT 0.2 and shorten hold by clamp(1 - |strafe| * holdStrafeCut, 0.5, 1) after the move hold cut, keeping the pass 6 round 12 pin. Focused test test_pickaxe_feel_pass7_round12.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 7 round 13/20: Streak slash heat. Add PickaxeJuice.hitStreakSlash(streak) clamped to 0..0.24 and 1.0..1.15, scale hotMix by it in the slash after hitStreakHot, and keep the pass 6 round 13 pin. Focused test test_pickaxe_feel_pass7_round13.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass7:end -->
