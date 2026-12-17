@@ -1,5 +1,12 @@
 ### [2026-12-17 02:45] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 13: StancePoseRunner refuses non-finite joint C0 (TEST ONLY)**
+
+Fault: StancePoseRunner capture saved every R6 joint C0 raw into baseC0. A NaN or infinite joint C0 then made pivotRotate write non-finite C0 every frame and restore the bad base later. Fix: Added finiteVector/finiteCFrame before capture and return nil when any tracked R6 joint C0 is not finite, before baseC0 is stored; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:45] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 12: StancePoseRunner stands down on infinite Health (TEST ONLY)**
 
 Fault: The StancePoseRunner frame guard rejected non-number, NaN and non-positive Health but not +infinite Health. A corrupted infinite-health body kept its crouch or prone pose and published the stance pose attributes. Fix: StancePoseRunner frame now restores the pose when active, publishes stand and returns for numeric infinite Health, right after the existing dead/seated/PlatformStand guard. Map copy synced.

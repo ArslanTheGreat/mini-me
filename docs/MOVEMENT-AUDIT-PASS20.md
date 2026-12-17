@@ -89,3 +89,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 12 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** crouch then prone; force infinite Health; pose restores to stand and HG_StancePose reads stand.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 13 - StancePoseRunner capture refuses non-finite joint C0 (fix)
+**Roasted:** StancePoseRunner capture saved every R6 joint C0 raw into baseC0. A NaN or infinite joint C0 then made pivotRotate write non-finite C0 every frame and restore the bad base later.
+**Fixed:** Added finiteVector/finiteCFrame before capture and return nil when any tracked R6 joint C0 is not finite, before baseC0 is stored; map copy synced.
+**Verified:** TEST ONLY. Round 13 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** crouch/prone with a corrupt joint C0; StancePoseRunner refuses capture and writes no NaN C0.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

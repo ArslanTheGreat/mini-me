@@ -49,6 +49,16 @@ local function findJoints(character)
 	return found
 end
 
+local function finiteVector(v)
+	if not v then return false end
+	return v.X == v.X and v.Y == v.Y and v.Z == v.Z and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
+end
+
+local function finiteCFrame(cf)
+	if not cf then return false end
+	return finiteVector(cf.Position) and finiteVector(cf.XVector) and finiteVector(cf.YVector) and finiteVector(cf.ZVector)
+end
+
 local function capture(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
@@ -65,6 +75,9 @@ local function capture(character)
 	end
 	local baseC0 = {}
 	for key, joint in pairs(joints) do
+		if not finiteCFrame(joint.C0) then
+			return nil
+		end
 		baseC0[key] = joint.C0
 	end
 	return {

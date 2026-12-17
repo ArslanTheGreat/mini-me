@@ -309,6 +309,19 @@ class MovementPass20Test(unittest.TestCase):
         self.assertIn("return", tail)
         self.same_map_copy(STANCE, MAP_STANCE)
 
+    def test_round13_stance_capture_finite_c0(self) -> None:
+        s = self.stance
+        self.assertEqual(1, s.count("local function finiteCFrame(cf)"))
+        self.assertLess(s.index("local function finiteCFrame(cf)"), s.index("local function capture(character)"))
+        cap = s[s.index("local function capture(character)"):s.index("local function restorePose")]
+        self.assertIn("for key, joint in pairs(joints) do", cap)
+        self.assertIn("if not finiteCFrame(joint.C0) then", cap)
+        self.assertIn("baseC0[key] = joint.C0", cap)
+        self.assertLess(cap.index("if not finiteCFrame(joint.C0) then"), cap.index("baseC0[key] = joint.C0"))
+        self.assertIn("return nil", cap)
+        self.same_map_copy(STANCE, MAP_STANCE)
+        self.baseline_ok()
+
 
 if __name__ == "__main__":
     unittest.main()
