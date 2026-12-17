@@ -231,6 +231,10 @@ local function pickTier(): number
 	if type(p) ~= "number" then
 		return 1
 	end
+	-- Pass 11 round 9: a non-finite or below-1 saved pick falls back to tier 1.
+	if not (p >= 1) or p == math.huge then
+		return 1
+	end
 	return math.clamp(math.floor(p), 1, PickaxeTiers.MAX_TIER)
 end
 

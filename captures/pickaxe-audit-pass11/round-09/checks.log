@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 11 ROUND 09
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass11_round09.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round09  # before fix
+F
+======================================================================
+FAIL: test_pick_tier_fallback_for_bad_saved_pick (scripts.test.test_pickaxe_pass11_round09.PickaxePass11Round09Test.test_pick_tier_fallback_for_bad_saved_pick)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass11_round09.py", line 19, in test_pick_tier_fallback_for_bad_saved_pick
+    self.assertIn("if not (p >= 1) or p == math.huge then", fn)
+AssertionError: 'if not (p >= 1) or p == math.huge then' not found in 'local function pickTier(): number\n\t\n\tlocal ch = player.Character\n\tif ch then\n\t\tfor _, child in ipairs(ch:GetChildren()) do\n\t\t\tif child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then\n\t\t\t\tlocal key = child:GetAttribute("Tier")\n\t\t\t\tif type(key) == "string" and type(PickaxeTiers.byKey) == "function" then\n\t\t\t\t\tlocal record = PickaxeTiers.byKey(key)\n\t\t\t\t\tif record and type(record.pick) == "number" then\n\t\t\t\t\t\treturn math.clamp(math.floor(record.pick), 1, PickaxeTiers.MAX_TIER)\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\t\tbreak\n\t\t\tend\n\t\tend\n\tend\n\tlocal p = player:GetAttribute("BETA_Pick")\n\tif type(p) ~= "number" then\n\t\treturn 1\n\tend\n\treturn math.clamp(math.floor(p), 1, PickaxeTiers.MAX_TIER)\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round09  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p11_pickaxe.py 9  # after fix
+----------------------------------------------------------------------
+Ran 405 tests in 0.384s
+
+OK
