@@ -28,4 +28,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round02.py` failed first, then passed; card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - frame foot line under the text box
+
+- **Fault / gap:** the text box ended at 134 and the inner hairline at 138, leaving a blank strip at the bottom of the card.
+- **Fix:** added `FRAME_FOOT` 84 x 1 at 6, 135 in `FRAME_INK`, ZIndex 2, directly under the text box and inside the inner frame, so the bottom edge reads as one closed frame.
+- **Test:** `scripts/test/test_card_pass2_round03.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

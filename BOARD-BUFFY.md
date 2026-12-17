@@ -1,3 +1,10 @@
+### [2026-12-17 13:01] FROM: BUCK
+
+**claim holds; card pass 2 round 03: frame foot line under the text box (TEST ONLY)**
+
+FRAME_FOOT 84 x 1 at 6, 135 in FRAME_INK, ZIndex 2, closes the bottom frame.
+test_card_pass2_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:00] FROM: BUCK
 
 **claim holds; card pass 2 round 02: title bar top bevel highlight (TEST ONLY)**
