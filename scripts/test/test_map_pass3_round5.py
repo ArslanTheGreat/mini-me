@@ -83,6 +83,9 @@ class MapPass3Round5(unittest.TestCase):
     def test_filters_relayout_on_open_and_viewport_resize(self) -> None:
         self.assertIn("local scrollY = 52 + barH + 4", self.layout)
         self.assertIn("scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)", self.layout)
+        # Card pass 5 round 20 (596a1c2f) moved camera rebind to bindCamera; card pass 8 round 6
+        # (460578a8) made the grid scroll height a clamped offset instead of a scale.
+        self.assertIn("local scrollH = math.max(80, screenH - scrollY - 60)", self.layout)
         self.assertIn("scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, scrollH)", self.layout)
         toggle = self.code[self.code.index("local function togglePage(on)"):
                            self.code.index("local function togglePage(on)") + 220]
@@ -91,7 +94,7 @@ class MapPass3Round5(unittest.TestCase):
         self.assertIn("math.max(page.AbsoluteSize.X, (camera and camera.ViewportSize.X) or 320)", self.layout)
         # Scroll keeps the 60 px bottom band clear at 320 px wide and 480 px tall.
         scroll_y = 52 + 94 + 4
-        scroll_h = 480 - (scroll_y + 60)
+        scroll_h = max(80, 480 - scroll_y - 60)
         self.assertGreaterEqual(scroll_h, 150, "card grid still gets usable height at 320 x 480")
         self.assertEqual(60, 480 - (scroll_y + scroll_h), "the 60 px bottom band stays clear")
 

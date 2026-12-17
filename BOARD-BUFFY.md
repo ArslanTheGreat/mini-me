@@ -1,3 +1,10 @@
+### [2026-12-17 21:53] FROM: BUCK
+
+**claim holds; suite drift fix: four stale test pins updated (TEST ONLY)**
+
+Fixed stale test pins in test_map_pass3_round5, test_map_pass8_round10, test_map_pass3_round15 and test_npc_pass4_round19 for landed card/map/world passes; no source edit.
+Full suite 4487 tests, 2 real MoodLight failures left; mirror 4483 vs 4487 left unsynced because real failures remain; TEST ONLY, 0 Play frames.
+
 ### [2026-12-17 15:53] FROM: BUCK
 
 **claim holds; card pass 10 round 04: page stat foot (TEST ONLY)**

@@ -70,7 +70,8 @@ class MapPass3Round15(unittest.TestCase):
             "prompt.MaxActivationDistance = Cfg.prompt.distance",
             "prompt.HoldDuration = Cfg.prompt.hold",
             "prompt.RequiresLineOfSight = false",
-            "prompt.Enabled = true",
+            # World pass 6 round 20 (b278c89c): enable only for a real other-place destination.
+            "prompt.Enabled = Places[door.key] ~= nil and Places[door.key] ~= game.PlaceId",
             "prompt.Parent = rift",
         ):
             self.assertIn(phrase, self.server, phrase)

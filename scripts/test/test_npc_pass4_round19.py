@@ -20,7 +20,8 @@ class NpcPass4Round19(unittest.TestCase):
             src = H.text(path)
             attach = src[src.index("local function attach("):src.index("local function bodyOf(")]
             reuse = attach[attach.index("if prompt then"):attach.index("prompt = Instance.new")]
-            distance = 20 if "hidden-gems-beta" in str(path) else 9
+            # World pass 6 round 10 (ae064bcd): BETA matches the map at distance 9.
+            distance = 9
             self.assertIn(f"prompt.MaxActivationDistance = {distance}", reuse, path)
             fresh = attach[attach.index("prompt = Instance.new"):]
             self.assertIn(f"prompt.MaxActivationDistance = {distance}", fresh, path)
