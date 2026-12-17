@@ -189,10 +189,13 @@ local function pickaxeInHand(player: Player): Tool?
 		return nil
 	end
 	for _, child in ipairs(char:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
-				return child
+				-- Pass 18 round 15: a hidden Handle is not a visible pickaxe in hand.
+				if (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then
+					return child
+				end
 			end
 		end
 	end
@@ -1201,6 +1204,11 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		player:SetAttribute("HG_LastRefusal", nil)
 		player:SetAttribute("Mine_SwingAt", now)
 		player:SetAttribute("Mine_HitWall", workspace:GetServerTimeNow())
+		-- Pass 18 round 16: a non-finite wall clock must not poison Mine_HitWall.
+		local hitWall = player:GetAttribute("Mine_HitWall")
+		if type(hitWall) ~= "number" or hitWall ~= hitWall or math.abs(hitWall) == math.huge then
+			player:SetAttribute("Mine_HitWall", os.clock())
+		end
 		local face = oreFace or oreNode:GetPivot().Position
 		local tint = oreNode:GetAttribute("BreakTint")
 		dust(face, if typeof(tint) == "Color3" then tint else RANK.C)
@@ -1257,6 +1265,11 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	-- all land on the contact pose. Mine_HitWall pins the moment on the shared clock for the proof.
 	player:SetAttribute("Mine_SwingAt", now)
 	player:SetAttribute("Mine_HitWall", workspace:GetServerTimeNow())
+	-- Pass 18 round 16: a non-finite wall clock must not poison Mine_HitWall.
+	local hitWall = player:GetAttribute("Mine_HitWall")
+	if type(hitWall) ~= "number" or hitWall ~= hitWall or math.abs(hitWall) == math.huge then
+		player:SetAttribute("Mine_HitWall", os.clock())
+	end
 
 	local tier = seam:GetAttribute("SeamTier") or "timber"
 	if type(tier) ~= "string" then

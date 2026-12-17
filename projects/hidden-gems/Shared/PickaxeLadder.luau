@@ -98,6 +98,10 @@ function PickaxeLadder.row(index: number)
 	if not n or not (n >= 1) then
 		n = 1
 	end
+	-- Pass 18 round 4: an infinite index is not a valid row; use the first rung, not the top one.
+	if n == math.huge then
+		n = 1
+	end
 	local i = math.clamp(math.floor(n), 1, #PickaxeLadder.rows)
 	return PickaxeLadder.rows[i], i
 end

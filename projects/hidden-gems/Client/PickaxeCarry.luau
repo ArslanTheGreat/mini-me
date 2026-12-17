@@ -220,6 +220,11 @@ function PickaxeCarry.targetFor(tool, character): number
 	if handle.Transparency >= 1 or handle.LocalTransparencyModifier >= 1 then
 		return 0
 	end
+	-- Pass 18 round 1: a non-number or NaN Transparency is not a visible handle either.
+	local visT, visM = handle.Transparency, handle.LocalTransparencyModifier
+	if type(visT) ~= "number" or visT ~= visT or type(visM) ~= "number" or visM ~= visM then
+		return 0
+	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
 	if not hum then
 		return 0
@@ -500,6 +505,11 @@ function PickaxeCarry.attach(tool, character)
 	end
 	-- Pass 14 round 3: a hidden Handle cannot bind carry state or a death listener.
 	if handle.Transparency >= 1 or handle.LocalTransparencyModifier >= 1 then
+		return nil
+	end
+	-- Pass 18 round 1: a non-number or NaN Transparency is not a visible handle either.
+	local visT, visM = handle.Transparency, handle.LocalTransparencyModifier
+	if type(visT) ~= "number" or visT ~= visT or type(visM) ~= "number" or visM ~= visM then
 		return nil
 	end
 	-- Pass 16 round 7: a dead or non-finite Health body cannot bind shoulder carry.

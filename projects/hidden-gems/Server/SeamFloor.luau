@@ -48,6 +48,13 @@ local function seamPart()
 	return nil
 end
 
+local function finiteNumber(value)
+	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
+		return value
+	end
+	return nil
+end
+
 local started = false
 
 function SeamFloor.start()
@@ -79,7 +86,7 @@ function SeamFloor.start()
 	-- ask BELOW the ceiling: the first ray from above hit the ceiling and put the floor 13 studs too high
 	local down = workspace:Raycast(Vector3.new(seamPos.X - 2, seamPos.Y + 2, seamPos.Z), Vector3.new(0, -30, 0), params)
 	local existing = if down then down.Position.Y else nil
-	local floorTop = if type(attr) == "number" then attr elseif existing then existing else seamPos.Y
+	local floorTop = finiteNumber(attr) or existing or seamPos.Y
 	-- the tier floor is already there: do not stack a second colliding slab on top of it
 	if existing and math.abs(existing - floorTop) <= 1.0 then
 		print(string.format("[Seam] floor at y %.1f already under the seam; no extra slab needed", existing))

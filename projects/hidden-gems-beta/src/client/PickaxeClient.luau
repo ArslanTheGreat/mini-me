@@ -209,6 +209,10 @@ local function bindTool(tool)
 		if not handleEq or not handleEq:IsA("BasePart") or (handleEq.Transparency or 0) >= 1 or (handleEq.LocalTransparencyModifier or 0) >= 1 then
 			return
 		end
+		-- Pass 18 round 2: a non-number or NaN Transparency is not a visible Handle either.
+		if type(handleEq.Transparency) ~= "number" or handleEq.Transparency ~= handleEq.Transparency or type(handleEq.LocalTransparencyModifier) ~= "number" or handleEq.LocalTransparencyModifier ~= handleEq.LocalTransparencyModifier then
+			return
+		end
 		fit(tool)
 		equippedChar[tool] = char
 		PickaxeSwing.attach(tool, char)
@@ -310,6 +314,10 @@ local function refresh()
 					return
 				end
 				if (handle.Transparency or 0) >= 1 or (handle.LocalTransparencyModifier or 0) >= 1 then
+					return
+				end
+				-- Pass 18 round 2: a non-number or NaN Transparency is not a visible Handle either.
+				if type(handle.Transparency) ~= "number" or handle.Transparency ~= handle.Transparency or type(handle.LocalTransparencyModifier) ~= "number" or handle.LocalTransparencyModifier ~= handle.LocalTransparencyModifier then
 					return
 				end
 				if tool.Parent == char and char.Parent and player.Character == char then

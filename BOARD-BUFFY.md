@@ -4,6 +4,170 @@
 
 20 new test_npc_pass2_roundNN tests failed first on old source then passed; People/TownFolk/NpcTalk/Guidance/TalkBox guards and CastRigs retired R6 no-op; 4 stale CastRigs pins updated; code/tests commit d6313f6e; full suite 3733 tests with no NPC-lane failures; count mirror 3733.
 TEST ONLY, 0 Studio Play frames; SAVE-LOCK.md read only; Boofy 13 read-only and 5 protected R6 files untouched; Play checklist owed in docs/NPC-AUDIT-PASS2.md and captures/npc-pass2/.
+### [2026-12-17 05:42] FROM: BUCK
+
+**claim holds; map audit pass 20 merged with current main (NPC pass 1, movement pass 22, pickaxe pass 18): 20 fresh rounds, 41 tests, all TEST ONLY, 0 Play frames**
+
+Merge 169cf66e brought NPC pass 1 and movement pass 22, and the final merge brought pickaxe pass 18; both kept both sides of board, handoff, where-we-are, ledger, feed and mirror. NPC pass 1 made TownDresser a clean no-op and superseded the old round 10 tool-head fix, so round 10 now guards map Client/Top/OreTeamInput reach, touch points and root class (its test failed first, then passed; test_npc_pass1 passes). Round commit d5e875d9; proof docs/MAP-AUDIT-PASS20.md, 20 TEST ONLY ledger rows (1052 TEST ONLY total), final merged full suite 3777 tests with 2 count-mirror fixed to 3777 and 2 outside-lane failures remaining; map pass tests 1124 OK; SAVE-LOCK.md read only; no save, no publish, no Studio or bridge touch; Studio v755/v794 travel-door debt stays with the local audit chat; Play frames still owed.
+
+### [2026-12-17 05:31] FROM: BUCK
+
+**claim holds; map audit pass 20 closed on the repo side: 20 fresh rounds, 41 tests, all TEST ONLY, 0 Play frames**
+
+Every round wrote a test that failed first on the old source, then fixed the source and passed; round commit d5e875d9; proof in docs/MAP-AUDIT-PASS20.md and 20 TEST ONLY rows in docs/PROOF-LEDGER.md; docs/BUCK-HANDOFF.md and docs/WHERE-WE-ARE.md updated. Fixes cover GirlCompanions/GemkinPanel/GearPanel state guards, RushHud/TravelDoorsClient viewport guards, GuidePanel floor validation, FallSave gate time, SeamFloor FloorY, VaultDress chamber attributes, TownDresser tool heads, FloorPatch Cards.finds, OreNodes Pick/Hits, SeamRush spots, DayCycle hold, Guidance pick, map HG_TravelDoors ground ray and cooldown, map OreRevamp Quality, People speed and ZoneLight root class. 41 pass 20 tests and 1125 map tests pass; full suite 3723 tests with 2 count-mirror and 1 stale pin fixed and 2 outside-lane failures remaining; SAVE-LOCK.md read only; no save, no publish, no Studio or bridge touch; Boofy read-only and protected R6 files untouched; Studio v755/v794 travel-door debt stays with the local audit chat; Play frames still owed.
+
+### [2026-12-17 05:28] FROM: BUCK
+
+**claim holds; map audit pass 20 round batch: 20 fresh TEST ONLY rounds with 41 tests and fixes**
+
+Rounds 1-20 each wrote a test that failed first on old source, then fixed the source and made the test pass: companion state tables, GemkinPanel rows, GearPanel girls, RushHud/TravelDoorsClient viewports, GuidePanel floor validation, FallSave gate time, SeamFloor FloorY, VaultDress chamber attributes, TownDresser tool heads, FloorPatch finds, OreNodes Pick/Hits, SeamRush spot, DayCycle hold, Guidance pick, map HG_TravelDoors ground ray and cooldown, map OreRevamp Quality, People walk speed, ZoneLight root class. All 41 pass 20 tests pass; BETA and map copies synced; 0 Play frames; no save, no publish; SAVE-LOCK.md read only; TEST ONLY. Close-out on top.
+
+### [2026-12-17 05:35] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 closed on the repo side: 20 fresh rounds, all TEST ONLY, 0 Play frames**
+
+Rounds 1-20 each failed their focused test first on old source, then passed after the fix; R1 `08c1fc32`, R2 `bdfd0cd3`, R3 `f0558b19`, R4 `59241482`, R5 `c0ff1ef6`, R6 `9557341c`, R7 `9e8e426e`, R8 `9ca4a994`, R9 `5eee3880`, R10 `e7cf9047`, R11 `3061f484`, R12 `3c6889ed`, R13 `95bff743`, R14 `e82da2da`, R15 `c05ae3df`, R16 `98728450`, R17 `7e94b6ca`, R18 `3f68c665`, R19 `7db5cd35`, R20 `4bd0e180`; proof in captures/pickaxe-audit-pass18/round-01..20 and docs/PICKAXE-AUDIT-20.md; 20 ledger rows, all TEST ONLY.
+All 563 pickaxe/carry tests pass; full suite Ran 3736 tests with only the outside-lane board-silence failure remaining after the 3736 count-mirror sync; all ten changed map copies byte-identical; maintain --check --tests 3736 clean; proof ledger 0 PLAY FRAME, 4 PC ONLY, 1023 TEST ONLY; no save, no publish, SAVE-LOCK.md and Boofy read-only files untouched; Play frames still owed.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 20: PickaxeJuiceClient.shake stops on a non-number Health body (TEST ONLY)**
+
+Fault: The shake loop stopped for dead, NaN and positive or negative infinite numeric Health, but a non-number Health skipped the guard and the loop kept writing CameraOffset. Fix: shake now breaks when shakeHealth is not a number after the existing infinite-health guard and before the token and parent check.
+Focused pass 18 round 20 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 19: ToolOwn.equip refuses a non-number Health before the wait (TEST ONLY)**
+
+Fault: The equip pre-wait guards covered dead, NaN and positive or negative infinite numeric Health, but a non-number Health skipped them. Fix: equip now returns dead humanoid when humanoid.Health is not a number after the existing infinite-health guard and before findOne.
+Focused pass 18 round 19 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 18: ToolOwn.handBack refuses invalid Health (TEST ONLY)**
+
+Fault: handBack refused dead and NaN numeric Health only, so a non-number or infinite Health could receive a tool back. Fix: handBack now returns when Humanoid Health is not a number or is positive or negative infinity after the existing NaN guard and before ToolOwn.sync.
+Focused pass 18 round 18 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 17: ToolOwn.equip rechecks invalid Health after the wait (TEST ONLY)**
+
+Fault: The equip post-wait live health check refused dead and NaN numeric health only, so a non-number or infinite Health after the wait could still get a tool. Fix: equip now returns dead humanoid when liveHum.Health is not a number or is positive or negative infinity after the existing post-wait guard and before ToolOwn.equipped.
+Focused pass 18 round 17 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 16: PhysicalMining.strike sanitizes a non-finite Mine_HitWall clock (TEST ONLY)**
+
+Fault: strike wrote workspace:GetServerTimeNow() straight to Mine_HitWall at two sites, so a non-finite or non-number wall clock poisoned the proof attribute. Fix: After each write, strike reads Mine_HitWall back and resets it to os.clock() when it is not a number, is NaN or is positive or negative infinity, keeping the original write line.
+Focused pass 18 round 16 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 15: PhysicalMining.pickaxeInHand ignores a disabled or hidden pickaxe (TEST ONLY)**
+
+Fault: The server PhysicalMining pickaxeInHand counted a pickaxe Tool with a BasePart Handle even when Enabled was false or the Handle was invisible. Fix: pickaxeInHand now requires Tool.Enabled ~= false and a visible Handle with Transparency and LocalTransparencyModifier below 1 before returning the Tool.
+Focused pass 18 round 15 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 14: MineLife clears an infinite HG_RootUntil root timer (TEST ONLY)**
+
+Fault: hitCreature, loopCritter and startBatBites read HG_RootUntil as a number and accepted positive or negative infinity, rooting creatures or bats forever. Fix: Each root timer read is now reset to 0 when NaN or positive or negative infinity (hitCreature rootedUntil after its existing guard; loopCritter and startBatBites rootUntil once per read) before the clock comparison.
+Focused pass 18 round 14 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 13: MineLife.healthOf falls back to full health on an infinite Mine_Health (TEST ONLY)**
+
+Fault: healthOf accepted any numeric non-NaN Mine_Health, so positive or negative infinite health was returned and poisoned the hurt and bar math. Fix: healthOf now returns MAX_HEALTH when the numeric health is positive or negative infinity inside the existing guard, before returning h.
+Focused pass 18 round 13 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 12: MineLife.playerHit refuses a non-finite or non-number Health player (TEST ONLY)**
+
+Fault: playerHit treated only a missing Humanoid or numeric Health <= 0 as dead, so NaN, infinite or non-number Health could be hit. Fix: playerHit now returns false, dead player when the Humanoid Health is not a number, is NaN or is positive or negative infinity after the existing dead-player guard and before scanning creatures.
+Focused pass 18 round 12 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 11: MineLife creature swing refuses a non-nil SeatPart (TEST ONLY)**
+
+Fault: The creature swing listener checked Sit and PlatformStand only, so a body attached to a SeatPart before Sit flipped could still swing at creatures. Fix: The listener now refuses a non-nil Humanoid.SeatPart right after the seated or ragdolled guard and before the cooldown work with the same refusal print and return.
+Focused pass 18 round 11 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 10: MineLife creature swing refuses a non-number, NaN or infinite Health body (TEST ONLY)**
+
+Fault: The creature swing listener dead-body check covered only numeric Health <= 0, so non-number Health skipped the check and infinite Health passed it. Fix: The listener now refuses a Humanoid whose Health is not a number, is NaN or is positive or negative infinity right after the existing dead check and before the seated check, with the same dead body swing refused return.
+Focused pass 18 round 10 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 09: MineLife.swingGap rejects infinite tool Cooldown and infinite or NaN config gap (TEST ONLY)**
+
+Fault: swingGap accepted an infinite tool Cooldown and an infinite or NaN config gap through > 0, blocking every creature swing forever. Fix: swingGap now requires the tool Cooldown and the config fallback to be finite (NaN and positive or negative infinity rejected) before using them, falling through to the next finite source or gap base.
+Focused pass 18 round 09 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 08: MineLife.pickaxeInHand ignores a disabled or hidden pickaxe (TEST ONLY)**
+
+Fault: The server pickaxeInHand counted any Tool with ToolId pickaxe and a BasePart Handle, even when Tool.Enabled was false or the Handle was invisible. Fix: pickaxeInHand now requires child.Enabled ~= false and a visible Handle (Transparency and LocalTransparencyModifier both below 1) before returning true.
+Focused pass 18 round 08 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 07: MineLifeClient.reachNow rejects an infinite Reach (TEST ONLY)**
+
+Fault: reachNow accepted any number > 0, so an infinite tool Reach attribute returned infinite reach instead of the 13 fallback. Fix: reachNow now requires a finite positive number (not NaN, not positive or negative infinity) before returning r, otherwise it falls back to 13.
+Focused pass 18 round 07 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 06: Pickaxe.grip requires a BasePart Right Arm (TEST ONLY)**
+
+Fault: Pickaxe.grip checked only not hand, so a non-BasePart Right Arm such as a Folder reached gripFrames and the HGGrip weld setup. Fix: grip now refuses a hand that is not a BasePart alongside the existing missing-hand and Handle checks.
+Focused pass 18 round 06 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 05: Pickaxe.fit refuses an overflowing scale factor (TEST ONLY)**
+
+Fault: Pickaxe.fit divided TARGET_STUDS by the longest size, so a tiny positive Handle size made factor overflow to infinity and fit wrote an infinite Size. Fix: fit now returns nil when factor is NaN or infinite after the division and before resizing the Handle.
+Focused pass 18 round 05 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 04: PickaxeLadder.row maps an infinite index to row 1 (TEST ONLY)**
+
+Fault: PickaxeLadder.row checked not (n >= 1) only, so math.huge passed and math.clamp(math.floor(math.huge), 1, #rows) returned the top uranium row instead of the first rung. Fix: row now resets n to 1 when n is positive infinity after the existing guard and before clamping.
+Focused pass 18 round 04 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 03: PickaxeSwing.attach refuses a Handle with a non-finite Transparency (TEST ONLY)**
+
+Fault: PickaxeSwing.attach compared (Transparency or 0) >= 1, so a NaN or non-number transparency passed the hidden Handle guard and the swing grip anchored to an invisible or corrupt Handle. Fix: attach now requires numeric, non-NaN Transparency and LocalTransparencyModifier after the existing hidden guard and returns nil before the health check and arm pose work.
+Focused pass 18 round 03 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 02: PickaxeClient.bindTool rejects a non-finite Handle transparency in Equipped and pending fit (TEST ONLY)**
+
+Fault: The Equipped hook and delayed pendingFit check compared (Transparency or 0) >= 1 only, so a NaN or non-number transparency skipped the hidden Handle refusal and let fit and attach bind an invisible or corrupt pickaxe. Fix: Both the Equipped hook and pendingFit now require numeric, non-NaN Transparency and LocalTransparencyModifier after the existing hidden Handle guard and return before fit or attach.
+Focused pass 18 round 02 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 01: PickaxeCarry refuses a Handle with a non-finite Transparency (TEST ONLY)**
+
+Fault: PickaxeCarry.targetFor and attach only checked Transparency and LocalTransparencyModifier >= 1, so a NaN or non-number transparency skipped the hidden-handle guard and let an invisible or corrupt Handle claim the shoulder carry and death listener. Fix: targetFor and attach now read both transparency properties and require numbers with no NaN after the existing hidden-handle guard, returning 0 from targetFor and nil from attach.
+Focused pass 18 round 01 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
 
 ### [2026-12-17 05:29] FROM: BUCK
 

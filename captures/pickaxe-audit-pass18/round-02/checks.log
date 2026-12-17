@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 18 ROUND 02
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass18_round02.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round02  # before fix
+F
+======================================================================
+FAIL: test_bind_tool_rejects_non_finite_transparency (scripts.test.test_pickaxe_pass18_round02.PickaxePass18Round02Test.test_bind_tool_rejects_non_finite_transparency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d5cc3782ab89e5006e8d663a/scripts/test/test_pickaxe_pass18_round02.py", line 23, in test_bind_tool_rejects_non_finite_transparency
+    self.assertIn(eq_guard, equip)
+AssertionError: 'if type(handleEq.Transparency) ~= "number" or handleEq.Transparency ~= handleEq.Transparency or type(handleEq.LocalTransparencyModifier) ~= "number" or handleEq.LocalTransparencyModifier ~= handleEq.LocalTransparencyModifier then' not found in 'eqConns[tool] = tool.Equipped:Connect(function()\n\t\t\n\t\tif tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tif tool.Enabled == false then\n\t\t\treturn\n\t\tend\n\t\tlocal char = player.Character\n\t\tif not char then\n\t\t\treturn\n\t\tend\n\t\tif tool.Parent ~= char or player.Character ~= char then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tlocal handleEq = tool:FindFirstChild("Handle")\n\t\tif not handleEq or not handleEq:IsA("BasePart") or (handleEq.Transparency or 0) >= 1 or (handleEq.LocalTransparencyModifier or 0) >= 1 then\n\t\t\treturn\n\t\tend\n\t\tfit(tool)\n\t\tequippedChar[tool] = char\n\t\tPickaxeSwing.attach(tool, char)\n\t\tPickaxeSwing.idle(char)\n\t\tPickaxeCarry.attach(tool, char)\n\t\tlocal handle = tool:FindFirstChild("Handle")\n\t\tprint(string.format("[Pick] %s equipped: %s studs, joint on Handle, track %.2f s",\n\t\t\ttool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))\n\tend)\n\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round02  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 18 fixes
+.......................................................s.......s...................................................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 563 tests in 0.294s
+
+OK (skipped=33)

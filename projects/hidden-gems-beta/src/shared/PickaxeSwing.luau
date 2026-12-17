@@ -301,6 +301,10 @@ function PickaxeSwing.attach(tool, character)
 	if (handle.Transparency or 0) >= 1 or (handle.LocalTransparencyModifier or 0) >= 1 then
 		return nil
 	end
+	-- Pass 18 round 3: a non-number or NaN Transparency is not a visible Handle either.
+	if type(handle.Transparency) ~= "number" or handle.Transparency ~= handle.Transparency or type(handle.LocalTransparencyModifier) ~= "number" or handle.LocalTransparencyModifier ~= handle.LocalTransparencyModifier then
+		return nil
+	end
 	-- Pass 16 round 7: a dead or non-finite Health body cannot anchor a swing.
 	local hum = character:FindFirstChildOfClass("Humanoid")
 	if hum then

@@ -327,8 +327,13 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?)
 	if not humanoid or not root then
 		return nil
 	end
+	-- Pass 20 round 19: a NaN, infinite or negative walk speed falls back to 5.
+	local rate = tonumber(speed)
+	if rate == nil or rate ~= rate or rate == math.huge or rate == -math.huge or rate <= 0 then
+		rate = 5
+	end
 	root.Anchored = false
-	humanoid.WalkSpeed = safeWalkSpeed(speed)
+	humanoid.WalkSpeed = safeWalkSpeed(rate)
 	place(model, CFrame.lookAt(waypoints[1], waypoints[2]))
 	local entry = {
 		model = model,

@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 18 ROUND 07
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass18_round07.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round07  # before fix
+F
+======================================================================
+FAIL: test_reach_now_rejects_infinite_reach (scripts.test.test_pickaxe_pass18_round07.PickaxePass18Round07Test.test_reach_now_rejects_infinite_reach)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d5cc3782ab89e5006e8d663a/scripts/test/test_pickaxe_pass18_round07.py", line 19, in test_reach_now_rejects_infinite_reach
+    self.assertIn(guard, fn)
+AssertionError: 'if type(r) == "number" and r > 0 and r == r and math.abs(r) ~= math.huge then' not found in 'local function reachNow(): number\n\tlocal tool = toolOnCharacter()\n\tlocal r = tool and tool:GetAttribute("Reach")\n\tif type(r) == "number" and r > 0 then\n\t\treturn r\n\tend\n\treturn 13\nend\n\n\n\n\n\n\nlocal Seams = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Seams"))\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round07  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 18 fixes
+.......................................................s.......s...................................................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 563 tests in 0.294s
+
+OK (skipped=33)

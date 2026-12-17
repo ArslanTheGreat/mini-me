@@ -399,6 +399,10 @@ function ToolOwn.equip(player, id): string
 		if type(humanoid.Health) == "number" and (humanoid.Health == math.huge or humanoid.Health == -math.huge) then
 			return "dead humanoid"
 		end
+		-- Pass 18 round 19: a non-number Health body is not a living body either.
+		if type(humanoid.Health) ~= "number" then
+			return "dead humanoid"
+		end
 		local tool = findOne(player, id)
 		if tool and id == "pickaxe" and not pickaxeCurrent(player, id, tool) then
 			-- BETA_Pick changed or the borrowed template changed: rebuild before putting it in hand
@@ -427,6 +431,10 @@ function ToolOwn.equip(player, id): string
 		end
 		-- Pass 10 round 20: NaN health after the wait is dead too.
 		if type(liveHum.Health) == "number" and not (liveHum.Health > 0) then
+			return "dead humanoid"
+		end
+		-- Pass 18 round 17: a non-number or infinite Health after the wait is dead too.
+		if type(liveHum.Health) ~= "number" or liveHum.Health == math.huge or liveHum.Health == -math.huge then
 			return "dead humanoid"
 		end
 		local hand = ToolOwn.equipped(player, id)
@@ -494,6 +502,10 @@ function ToolOwn.start()
 				end
 				-- Pass 10 round 20: NaN health is dead too; do not hand a tool back.
 				if type(hum.Health) == "number" and not (hum.Health > 0) then
+					return
+				end
+				-- Pass 18 round 18: a non-number or infinite Health body is not living.
+				if type(hum.Health) ~= "number" or hum.Health == math.huge or hum.Health == -math.huge then
 					return
 				end
 				ToolOwn.sync(player)

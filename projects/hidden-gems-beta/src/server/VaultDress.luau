@@ -60,7 +60,28 @@ function Vault.start()
 	folder.Name = "HG_VaultDress"
 	folder.Parent = workspace
 
+	-- Pass 20 round 9: read the real vault chamber attributes, as VaultFix does, instead of the old centre.
+	local chamber = workspace:FindFirstChild("Tier_vault", true)
+	if not chamber or not chamber:IsA("Model") then
+		chamber = nil
+		for _, d in ipairs(workspace:GetDescendants()) do
+			if d:IsA("Model") and d:GetAttribute("ChamberX") ~= nil then
+				chamber = d
+				break
+			end
+		end
+	end
+	local function attrNumber(name: string, fallback: number): number
+		local value = chamber and chamber:GetAttribute(name)
+		if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+			return fallback
+		end
+		return value
+	end
 	local cx, cz, floorY = 4348, 1143, -118
+	cx = attrNumber("ChamberX", 4360)
+	cz = attrNumber("ChamberZ", 1140)
+	floorY = attrNumber("FloorY", -118)
 	local seams = {}
 	local function gather(inst)
 		for _, d in ipairs(inst:GetDescendants()) do

@@ -214,6 +214,10 @@ function MineLife.playerHit(player: Player, model: Model, amount: number?)
 	if ch and (not hum or (type(hum.Health) == "number" and hum.Health <= 0)) then
 		return false, "dead player"
 	end
+	-- Pass 18 round 12: a non-number, NaN or infinite Health body is not a living player.
+	if ch and hum and (type(hum.Health) ~= "number" or hum.Health ~= hum.Health or math.abs(hum.Health) == math.huge) then
+		return false, "dead player"
+	end
 	for i, c in ipairs(alive) do
 		if c.model == model then
 			hitCreature(i, amount or 8, player, player.Name)
@@ -282,6 +286,10 @@ function hitCreature(index: number, amount: number, player: Player?, by: string)
 	local rootedUntil = tonumber(c.model:GetAttribute("HG_RootUntil")) or 0
 	-- Pass 6 round 12: a NaN root timer must not root a creature forever.
 	if type(rootedUntil) ~= "number" or not (rootedUntil >= 0) then
+		rootedUntil = 0
+	end
+	-- Pass 18 round 14: an infinite root timer must not root the creature forever.
+	if rootedUntil == math.huge or rootedUntil == -math.huge then
 		rootedUntil = 0
 	end
 	if os.clock() >= rootedUntil then
@@ -358,6 +366,10 @@ local function healthOf(player: Player): number
 	local h = player:GetAttribute("Mine_Health")
 	-- Pass 6 round 13: a NaN health attribute must not poison the bar or the hurt math.
 	if type(h) == "number" and h == h then
+		-- Pass 18 round 13: an infinite health attribute falls back to full health.
+		if math.abs(h) == math.huge then
+			return MAX_HEALTH
+		end
 		return h
 	end
 	return MAX_HEALTH
@@ -529,6 +541,10 @@ local function loopCritter(creature, points: { Vector3 }, speed: number, hover: 
 		while creature.model.Parent do
 			local now = os.clock()
 			local rootUntil = tonumber(creature.model:GetAttribute("HG_RootUntil")) or 0
+			-- Pass 18 round 14: an infinite root timer must not root the critter forever.
+			if rootUntil ~= rootUntil or rootUntil == math.huge or rootUntil == -math.huge then
+				rootUntil = 0
+			end
 			local slowUntil = tonumber(creature.model:GetAttribute("HG_RootSlowUntil")) or 0
 			if now < rootUntil then
 				-- held by Verdant roots: no movement while locked
@@ -615,10 +631,13 @@ local function pickaxeInHand(player: Player): boolean
 		return false
 	end
 	for _, child in ipairs(ch:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
-				return true
+				-- Pass 18 round 8: a hidden Handle is not a visible pickaxe in hand.
+				if (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then
+					return true
+				end
 			end
 		end
 	end
@@ -633,7 +652,8 @@ local function swingGap(player: Player): number
 				local handle = child:FindFirstChild("Handle")
 				if handle and handle:IsA("BasePart") then
 					local cooldown = tonumber(child:GetAttribute("Cooldown"))
-					if cooldown and cooldown > 0 then
+					-- Pass 18 round 9: an infinite Cooldown must not block every creature swing.
+					if cooldown and cooldown > 0 and cooldown ~= math.huge and cooldown ~= -math.huge then
 						return cooldown
 					end
 				end
@@ -668,7 +688,8 @@ local function swingGap(player: Player): number
 		end
 		local pickIndex = math.clamp(math.floor(pick), 1, #gaps)
 		local fallback = tonumber(gaps[pickIndex])
-		if fallback and fallback > 0 then
+		-- Pass 18 round 9: a NaN or infinite config gap must not block every creature swing.
+		if fallback and fallback > 0 and fallback == fallback and fallback ~= math.huge and fallback ~= -math.huge then
 			return fallback
 		end
 	end
@@ -728,8 +749,18 @@ local function startRemotes()
 			print("[MineLife] dead body swing refused")
 			return
 		end
+		-- Pass 18 round 10: a non-number, NaN or infinite Health body is not a living body.
+		if bodyHum and (type(bodyHum.Health) ~= "number" or bodyHum.Health ~= bodyHum.Health or math.abs(bodyHum.Health) == math.huge) then
+			print("[MineLife] dead body swing refused")
+			return
+		end
 		-- Pass 6 round 2: a seated or ragdolled body cannot swing at creatures.
 		if bodyHum and (bodyHum.Sit == true or bodyHum.PlatformStand == true) then
+			print("[MineLife] seated or ragdolled swing refused")
+			return
+		end
+		-- Pass 18 round 11: a non-nil SeatPart is seated even when Sit has not flipped yet.
+		if bodyHum and bodyHum.SeatPart ~= nil then
 			print("[MineLife] seated or ragdolled swing refused")
 			return
 		end
@@ -901,6 +932,10 @@ local function startBatBites()
 			for _, c in ipairs(alive) do
 				local now = os.clock()
 				local rootUntil = tonumber(c.model:GetAttribute("HG_RootUntil")) or 0
+				-- Pass 18 round 14: an infinite root timer must not root the bat forever.
+				if rootUntil ~= rootUntil or rootUntil == math.huge or rootUntil == -math.huge then
+					rootUntil = 0
+				end
 				if c.kind == "bat" and os.clock() - c.hitAt > 2.2 and now >= rootUntil then
 					for _, player in ipairs(Players:GetPlayers()) do
 						local ch = player.Character

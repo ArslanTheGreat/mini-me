@@ -42,6 +42,9 @@ local function nodesFolder()
 end
 
 local function freeSpot(tierId: string): Vector3?
+	local function finite(value)
+		return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+	end
 	if SeamRush.FIRST_SPOT then
 		local spot = SeamRush.FIRST_SPOT
 		SeamRush.FIRST_SPOT = nil
@@ -53,6 +56,11 @@ local function freeSpot(tierId: string): Vector3?
 	end
 	local tier = tierById(tierId)
 	if not tier then
+		return nil
+	end
+	-- Pass 20 round 13: a tier with a NaN or infinite field must not produce a NaN rush spot.
+	if not finite(tier.width) or not finite(tier.z0) or not finite(tier.z1) or not finite(tier.floor)
+		or tier.width <= 10 or tier.z1 <= tier.z0 then
 		return nil
 	end
 	local nodes = nodesFolder()
@@ -84,6 +92,9 @@ local function freeSpot(tierId: string): Vector3?
 		local x = 4360 + (math.random() - 0.5) * (tier.width - 10)
 		local z = tier.z0 + 10 + math.random() * math.max(4, (tier.z1 - tier.z0) - 20)
 		local spot = Vector3.new(x, tier.floor, z)
+		if not (finite(spot.X) and finite(spot.Y) and finite(spot.Z)) then
+			continue
+		end
 		local clear = true
 		for _, other in ipairs(others) do
 			if (other - spot).Magnitude < 11 then
