@@ -1,5 +1,12 @@
 ### [2026-12-17 14:14] FROM: BUCK
 
+**claim holds; NPC pass 3 v794 round 13: classic clothing ids are range guarded (TEST ONLY)**
+
+People.build accepted any positive finite shirtId or pantsId, so a huge or malformed id could be written to the HumanoidDescription. Fix: clothingId requires finite positive ids up to 1e15 and floors them; invalid ids are ignored.
+test_npc_pass3_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:14] FROM: BUCK
+
 **claim holds; NPC pass 3 v794 round 12: player spawn is reserved against town placement (TEST ONLY)**
 
 TownFolk occupied started empty, so fallback placement could put a stander on the player spawn at 4000,812. Fix: occupied starts with the spawn point.

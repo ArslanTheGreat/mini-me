@@ -79,4 +79,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round12.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - classic clothing ids are range guarded
+
+- **Fault / gap:** People.build accepted any positive finite shirtId or pantsId, so a huge or malformed id could be written to the HumanoidDescription. Fix: clothingId requires finite positive ids up to 1e15 and floors them; invalid ids are ignored.
+- **Test:** `scripts/test/test_npc_pass3_round13.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

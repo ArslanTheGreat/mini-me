@@ -44,6 +44,19 @@ local function safeScale(value: any): number
 	return 1
 end
 
+local MAX_CLOTHING_ID = 1e15
+
+local function clothingId(value: any): number?
+	if not finite(value) or value <= 0 or value > MAX_CLOTHING_ID then
+		return nil
+	end
+	local id = math.floor(value)
+	if id < 1 then
+		return nil
+	end
+	return id
+end
+
 local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style: string?)
 	style = style or "round"
 	local eyeWidth, eyeHeight, mouthWidth = 0.1, 0.14, 0.2
@@ -112,10 +125,10 @@ function People.build(cfg): Model?
 	desc.BodyTypeScale = 0
 	desc.ProportionScale = 0
 	desc.GraphicTShirt = 0
-	if finite(cfg.shirtId) and cfg.shirtId > 0 then
+	if clothingId(cfg.shirtId) then
 		desc.Shirt = math.floor(cfg.shirtId)
 	end
-	if finite(cfg.pantsId) and cfg.pantsId > 0 then
+	if clothingId(cfg.pantsId) then
 		desc.Pants = math.floor(cfg.pantsId)
 	end
 
