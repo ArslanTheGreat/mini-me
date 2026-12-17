@@ -4,6 +4,14 @@
 
 test_day_cycle expects DeepHall brightness 0.80 (retuned 0.50 -> 0.80 in 6d077724, Hollow Lanterns round 3); fixed clock 14.5 row and 3 named areas unchanged.
 TEST ONLY, no source change, no Studio; test_day_cycle 27 pass; full suite 2212 tests, 2 pre-existing failures (every-push-posts, BOARD-BOOFY silence), 249 skipped.
+
+### [2026-12-17 02:15] FROM: BUCK
+
+**claim holds; day page 2026-12-16 updated: BETA v778, published v681, 2268 tests, landings and open calls**
+
+Added verified landings with real hashes: movement passes 4-6, pickaxe 333-334, pass 336 Forge-style hit, map passes 8-9, LSP batches 7-8, runbooks, Forge research, live girls docs, handoff and WHERE-WE-ARE, Hollow Lanterns round 3 v99, blocky docs fix and day cycle test update.
+BETA saved v778 (round 12 running), published v681; full suite 2268 tests, 2 pre-existing failures; day_page --check, queue_check and maintain --check --tests 2268 pass; no game code, save or publish touched.
+
 ### [2026-12-17 02:14] FROM: BUCK
 
 **claim holds; movement audit pass 6: HG_PoseStride camera-relative and nil-camera HG_PoseSide fixes (TEST ONLY)**
