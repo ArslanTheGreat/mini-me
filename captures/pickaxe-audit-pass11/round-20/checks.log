@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 11 ROUND 20
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass11_round20.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round20  # before fix
+F
+======================================================================
+FAIL: test_tool_of_sanitizes_saved_pick (scripts.test.test_pickaxe_pass11_round20.PickaxePass11Round20Test.test_tool_of_sanitizes_saved_pick)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass11_round20.py", line 18, in test_tool_of_sanitizes_saved_pick
+    self.assertIn("if not (pick >= 1) or pick == math.huge then", fn)
+AssertionError: 'if not (pick >= 1) or pick == math.huge then' not found in 'local function toolOf(player: Player)\n\tlocal pick = nil\n\tlocal tool = pickaxeInHand(player)\n\tif tool then\n\t\tlocal key = tool:GetAttribute("Tier")\n\t\tlocal L = ladderModule()\n\t\tif type(key) == "string" and L and L.byKey then\n\t\t\tlocal _, keyPick = L.byKey(key)\n\t\t\tif type(keyPick) == "number" then\n\t\t\t\tpick = keyPick\n\t\t\tend\n\t\tend\n\tend\n\tif type(pick) ~= "number" then\n\t\tpick = player:GetAttribute("BETA_Pick")\n\tend\n\tif type(pick) ~= "number" then\n\t\tpick = 1\n\tend\n\tlocal index = math.clamp(math.floor(pick), 1, #TOOL)\n\treturn TOOL[index] or TOOL[1], index\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round20  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p11_pickaxe.py 20  # after fix
+----------------------------------------------------------------------
+Ran 416 tests in 0.509s
+
+OK

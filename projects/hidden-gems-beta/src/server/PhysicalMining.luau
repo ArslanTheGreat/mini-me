@@ -225,6 +225,10 @@ local function toolOf(player: Player)
 	if type(pick) ~= "number" then
 		pick = 1
 	end
+	-- Pass 11 round 20: a non-finite or below-1 saved pick falls back to 1.
+	if not (pick >= 1) or pick == math.huge then
+		pick = 1
+	end
 	local index = math.clamp(math.floor(pick), 1, #TOOL)
 	return TOOL[index] or TOOL[1], index
 end
