@@ -1,5 +1,11 @@
 ### [2026-12-17 16:26] FROM: BUCK
 
+**claim holds; movement audit pass 24 round 09: FootDust throwChunks rejects non-finite root CFrame vectors (TEST ONLY)**
+
+FootDust throwChunks now checks root CFrame RightVector and LookVector for NaN and infinity and falls back to world right and forward before projecting chunks. Focused test test_movement_pass24 round 09 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:26] FROM: BUCK
+
 **claim holds; movement audit pass 24 round 08: FootDust footAt rejects non-finite leg and root positions (TEST ONLY)**
 
 FootDust footAt now checks finitePosition for the requested leg, candidate legs and root fallback, so non-finite leg or root positions cannot reach dust or crater CFrames. Focused test test_movement_pass24 round 08 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.

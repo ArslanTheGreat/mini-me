@@ -207,3 +207,21 @@ class MovementPass24Test(unittest.TestCase):
         self.assertTrue(finite((1, 2, 3)))
         self.same_map_copy("client/FootDust.luau")
         self.baseline_ok()
+
+    def test_round09_footdust_throwchunks_finite_root_vectors(self) -> None:
+        d = code(SRC / "client" / "FootDust.luau")
+        block = self.section(d, "local function throwChunks(position: Vector3, normal: Vector3, root): number", "local function updateChunks")
+        right_guard = "if right.X ~= right.X or right.Y ~= right.Y or right.Z ~= right.Z or math.abs(right.X) == math.huge or math.abs(right.Y) == math.huge or math.abs(right.Z) == math.huge then right = Vector3.new(1, 0, 0) end"
+        forward_guard = "if forward.X ~= forward.X or forward.Y ~= forward.Y or forward.Z ~= forward.Z or math.abs(forward.X) == math.huge or math.abs(forward.Y) == math.huge or math.abs(forward.Z) == math.huge then forward = Vector3.new(0, 0, -1) end"
+        self.assertIn(right_guard, block)
+        self.assertIn(forward_guard, block)
+        self.assertLess(block.index(right_guard), block.index("right = right - normal * right:Dot(normal)"))
+        self.assertLess(block.index(forward_guard), block.index("forward = forward - normal * forward:Dot(normal)"))
+        def clean(v, fallback):
+            if any(not isinstance(c, (int, float)) or c != c or abs(c) == math.inf for c in v):
+                return fallback
+            return v
+        self.assertEqual((1, 0, 0), clean((float("nan"), 0, 0), (1, 0, 0)))
+        self.assertEqual((0, 0, -1), clean((0, math.inf, 0), (0, 0, -1)))
+        self.same_map_copy("client/FootDust.luau")
+        self.baseline_ok()

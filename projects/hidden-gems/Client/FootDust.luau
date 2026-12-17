@@ -469,6 +469,8 @@ local function throwChunks(position: Vector3, normal: Vector3, root): number
 	end
 	local right = root.CFrame.RightVector
 	local forward = root.CFrame.LookVector
+	if right.X ~= right.X or right.Y ~= right.Y or right.Z ~= right.Z or math.abs(right.X) == math.huge or math.abs(right.Y) == math.huge or math.abs(right.Z) == math.huge then right = Vector3.new(1, 0, 0) end
+	if forward.X ~= forward.X or forward.Y ~= forward.Y or forward.Z ~= forward.Z or math.abs(forward.X) == math.huge or math.abs(forward.Y) == math.huge or math.abs(forward.Z) == math.huge then forward = Vector3.new(0, 0, -1) end
 	right = right - normal * right:Dot(normal)
 	if right.Magnitude < 0.001 then
 		right = Vector3.new(1, 0, 0)

@@ -62,3 +62,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk and land, then corrupt a leg or root position via probe; foot dust and crater stay at finite coordinates and no NaN CFrame or attribute appears.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 09 - FootDust throwChunks rejects non-finite root CFrame vectors (fix)
+**Roasted:** throwChunks read root.CFrame.RightVector and LookVector without checking them. A NaN or infinite root CFrame vector produced NaN chunk directions, positions and rotations in the pooled rock chunks.
+**Fixed:** throwChunks now checks both root CFrame vectors for NaN and infinity and falls back to world right and world forward before projecting them onto the landing plane.
+**Verified:** TEST ONLY. Round 09 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** land hard enough for a crater, then corrupt root CFrame rotation via probe; rock chunks still launch on finite arcs and no chunk CFrame or attribute becomes NaN.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
