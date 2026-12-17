@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 17 ROUND 07
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass17_round07.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round07  # before fix
+F
+======================================================================
+FAIL: test_equip_refuses_infinite_health (scripts.test.test_pickaxe_pass17_round07.PickaxePass17Round07Test.test_equip_refuses_infinite_health)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/079a0275b0144ba96f9a45ce/scripts/test/test_pickaxe_pass17_round07.py", line 20, in test_equip_refuses_infinite_health
+    self.assertIn(guard, equip)
+AssertionError: 'if type(humanoid.Health) == "number" and (humanoid.Health == math.huge or humanoid.Health == -math.huge) then' not found in 'function ToolOwn.equip(player, id): string\n\t\n\tif equipBusy[player] then\n\t\treturn "equip busy"\n\tend\n\tequipBusy[player] = true\n\tlocal ok, result = pcall(function()\n\t\tlocal char = player.Character\n\t\tlocal humanoid = char and char:FindFirstChildOfClass("Humanoid")\n\t\tif not humanoid then\n\t\t\treturn "no humanoid"\n\t\tend\n\t\t\n\t\tif type(humanoid.Health) == "number" and humanoid.Health <= 0 then\n\t\t\treturn "dead humanoid"\n\t\tend\n\t\t\n\t\tif type(humanoid.Health) == "number" and not (humanoid.Health > 0) then\n\t\t\treturn "dead humanoid"\n\t\tend\n\t\tlocal tool = findOne(player, id)\n\t\tif tool and id == "pickaxe" and not pickaxeCurrent(player, id, tool) then\n\t\t\t\n\t\t\ttool = nil\n\t\tend\n\t\tif not tool then\n\t\t\tToolOwn.sync(player)\n\t\t\ttool = findOne(player, id)\n\t\tend\n\t\tif not tool then\n\t\t\tprint(string.format("[ToolOwn] %s equip %s -> no tool", player.Name, tostring(id)))\n\t\t\treturn "no tool " .. tostring(id)\n\t\tend\n\t\tif tool.Parent ~= char then\n\t\t\thumanoid:UnequipTools()\n\t\t\thumanoid:EquipTool(tool)\n\t\tend\n\t\ttask.wait(0.05)\n\t\t\n\t\tif player.Character ~= char or not char.Parent then\n\t\t\treturn "body changed"\n\t\tend\n\t\tlocal liveHum = char:FindFirstChildOfClass("Humanoid")\n\t\tif not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then\n\t\t\treturn "dead humanoid"\n\t\tend\n\t\t\n\t\tif type(liveHum.Health) == "number" and not (liveHum.Health > 0) then\n\t\t\treturn "dead humanoid"\n\t\tend\n\t\tlocal hand = ToolOwn.equipped(player, id)\n\t\tlocal line = if hand then ("in hand " .. hand.Name) else "not in the hand"\n\t\tprint(string.format("[ToolOwn] %s equip %s -> %s", player.Name, tostring(id), line))\n\t\treturn line\n\tend)\n\tequipBusy[player] = nil\n\tif not ok then\n\t\tprint(string.format("[ToolOwn] %s equip %s failed: %s", player.Name, tostring(id), tostring(result)))\n\t\treturn "equip failed"\n\tend\n\treturn result\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round07  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest scripts.test.test_pickaxe*  # after fix
+.......................................................s.......s..................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 530 tests in 0.295s
+
+OK (skipped=33)

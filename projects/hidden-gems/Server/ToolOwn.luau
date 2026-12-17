@@ -395,6 +395,10 @@ function ToolOwn.equip(player, id): string
 		if type(humanoid.Health) == "number" and not (humanoid.Health > 0) then
 			return "dead humanoid"
 		end
+		-- Pass 17 round 7: an infinite Health body is not a living body; do not hand out a tool.
+		if type(humanoid.Health) == "number" and (humanoid.Health == math.huge or humanoid.Health == -math.huge) then
+			return "dead humanoid"
+		end
 		local tool = findOne(player, id)
 		if tool and id == "pickaxe" and not pickaxeCurrent(player, id, tool) then
 			-- BETA_Pick changed or the borrowed template changed: rebuild before putting it in hand
