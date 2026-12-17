@@ -164,6 +164,17 @@ local function showPickupHint(rank: Color3)
 	end)
 end
 
+local function clearPickupHint()
+	pickupToken += 1
+	if pickupTween then
+		pickupTween:Cancel()
+		pickupTween = nil
+	end
+	pickupHint.Visible = false
+	pickupHint.TextTransparency = 1
+	pickupHint.Position = UDim2.fromScale(0.5, 0.58)
+end
+
 local hintCamera = nil
 local hintCameraConn = nil
 
@@ -700,6 +711,7 @@ end
 
 watchTools()
 player.CharacterAdded:Connect(function(char)
+	clearPickupHint()
 	PickaxeClip.patternReset(pattern)
 	stopPatternLoop()
 	publishPattern(0, "idle", false)
@@ -709,6 +721,9 @@ player.CharacterAdded:Connect(function(char)
 		return
 	end
 	watchTools()
+end)
+player.CharacterRemoving:Connect(function()
+	clearPickupHint()
 end)
 
 return "MineLifeClient ready"

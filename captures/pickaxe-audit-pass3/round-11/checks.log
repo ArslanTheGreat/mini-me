@@ -1,0 +1,28 @@
+PICKAXE AUDIT PASS 3 ROUND 11
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass3_round11.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass3_round11  # before fix
+E
+======================================================================
+ERROR: test_pickup_hint_cleared_on_respawn (scripts.test.test_pickaxe_pass3_round11.PickaxePass3Round11Test.test_pickup_hint_cleared_on_respawn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass3_round11.py", line 17, in test_pickup_hint_cleared_on_respawn
+    clear = code[code.index("local function clearPickupHint()"):code.index("local hintCamera = nil")]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass3_round11 scripts.test.test_pickaxe_pass2_round09 scripts.test.test_map_pass6_round8  # after fix
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK
+EXIT=0
