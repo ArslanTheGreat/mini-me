@@ -114,4 +114,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round15.py` failed first (Focused test failed on old stuck rescue), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - ServerGuard far spawn measured from fixed village point
+
+- **Fault / gap:** BETA ServerGuard measured far SpawnLocations from VILLAGE_SPAWN instead of the actual good spawn used on map places.
+- **Fix:** Use good.Position with VILLAGE_SPAWN fallback for farAway like the map.
+- **Test:** `scripts/test/test_world_pass6_round16.py` failed first (Focused test failed on fixed VILLAGE_SPAWN distance), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

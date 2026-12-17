@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:47 Central (Thursday) (BUCK) - world audit pass 6 round 16 (TEST ONLY)
+
+- Synced ServerGuard farAway good spawn reference into BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:47 Central (Thursday) (BUCK) - world audit pass 6 round 15 (TEST ONLY)
 
 - Synced FallSave stuck rescue checked safe ground into BETA.

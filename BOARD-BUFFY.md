@@ -1,5 +1,11 @@
 ### [2026-12-17 15:47] FROM: BUCK
 
+**claim holds; world pass 6 round 16: ServerGuard far spawn ref fixed (TEST ONLY)**
+
+BETA ServerGuard farAway measures from good.Position with VILLAGE_SPAWN fallback; test_world_pass6_round16 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:47] FROM: BUCK
+
 **claim holds; world pass 6 round 15: FallSave stuck rescue fixed (TEST ONLY)**
 
 BETA FallSave stuck rescue uses nearestSafeGround and clears st.n; test_world_pass6_round15 green; TEST ONLY, 0 Play frames.

@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "World audit pass 6: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 6 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. R2: Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. R3: Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. R4: Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. R5: BETA VillageCavern starts Landing for current and joining players. R6: BETA VillageCavern starts MoodLight after RusticLook. R7: BETA seam Cut faces use matte Slate and FaceTint. R8: BETA quest post uses spawnX. R9: BETA Guidance pick step shows the full price. R10: BETA Guidance quest prompts activate at distance 9. R11: BETA Guidance board pad requires board and givers gate on allHere. R12: BETA Guidance seam break and creature daily changes stash. R13: BETA Guidance.start is idempotent like map. R14: BETA FallSave forgets ground after deep gate teleports. R15: BETA FallSave stuck rescue uses checked safe ground and clears counter."
+      "detail": "Master's 2026-12-17 world pass 6 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. R2: Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. R3: Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. R4: Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. R5: BETA VillageCavern starts Landing for current and joining players. R6: BETA VillageCavern starts MoodLight after RusticLook. R7: BETA seam Cut faces use matte Slate and FaceTint. R8: BETA quest post uses spawnX. R9: BETA Guidance pick step shows the full price. R10: BETA Guidance quest prompts activate at distance 9. R11: BETA Guidance board pad requires board and givers gate on allHere. R12: BETA Guidance seam break and creature daily changes stash. R13: BETA Guidance.start is idempotent like map. R14: BETA FallSave forgets ground after deep gate teleports. R15: BETA FallSave stuck rescue uses checked safe ground and clears counter. R16: BETA ServerGuard far-spawn check uses actual good spawn."
     },
     {
       "title": "Pickaxe feel pass 7: finer carry transitions, stage swing depth and timing, combined hit moment, cleanup (TEST ONLY)",
@@ -1308,7 +1308,8 @@
     "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round12.py\" passed",
     "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round13.py\" passed",
     "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round14.py\" passed",
-    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round15.py\" passed"
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round15.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round16.py\" passed"
   ],
   "not_proven": [
     "Pickaxe feel pass 6 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 6 round is TEST ONLY, no save and no publish.",
@@ -3265,7 +3266,8 @@
     "0 Studio Play frames; runtime save behavior not viewed in Studio.",
     "0 Studio Play frames; runtime re-start not viewed in Studio.",
     "0 Studio Play frames; runtime deep gate travel not viewed in Studio.",
-    "0 Studio Play frames; runtime stuck rescue not viewed in Studio."
+    "0 Studio Play frames; runtime stuck rescue not viewed in Studio.",
+    "0 Studio Play frames; runtime spawn filtering not viewed in Studio."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
   "content_hash": "00d2f211862cc33e5e2ccce1b83bb2f71edfccf251107d9ff5ea6e850d599e04",
@@ -3472,6 +3474,7 @@
     "World pass 6 R12: BETA Guidance seam/creature daily changes stash.",
     "World pass 6 R13: BETA Guidance.start guard matches map.",
     "World pass 6 R14: BETA FallSave deep gate guard matches map.",
-    "World pass 6 R15: BETA FallSave stuck rescue matches map."
+    "World pass 6 R15: BETA FallSave stuck rescue matches map.",
+    "World pass 6 R16: BETA ServerGuard farAway ref matches map."
   ]
 }
