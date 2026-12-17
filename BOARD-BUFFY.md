@@ -1,3 +1,89 @@
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 closed on the repo side with current main: 20 fresh movement guard rounds, all TEST ONLY, 0 Studio Play frames (0 rounds done)**
+
+Pass 23 for `projects/hidden-gems-beta` and mirrored map copies, starting from `55bf340f`; all 20 rounds in `scripts/test/test_movement_pass23.py` failed first on old source, then fixed in commit `33ce7e7f` and passed; merge `53574be9` kept current main (pickaxe pass 18, map pass 20, NPC pass 1) on both sides. Guards cover MovePose gearSpeed/shortest/tuckAt/roundProof, MovePoseRunner pause/publishFeel/stepLiftTarget/turn, FootDust.showCrater, Parkour climb normal and strict true flags, PlayerMoves climb state/wall-probe cache/probeClimbWall/vault baseY, MoveFeel dead roll/arms, StancePoseRunner dead stance, FootIK weight/orientation. Restored lean into turns, direction rows, hip Z clamp 14, camera roll 3/5 plus 1.5, ease 0.30/0.35 and pass 22 guards kept; BASELINE OK; MovePoseRunner 735 lines pins 193/194 and 535/536; map copies byte-identical; R6/C0 only, never Right Shoulder.Transform, no R15; Boofy read-only and protected R6 files untouched. Checks: pass 23 20 OK; `test_movement_pass*.py` 410 OK; focused movement groups OK; proof ledger clean; full suite Ran 3797 tests in 97.307s, FAILED (failures=1, skipped=322), only failure test_the_boards_are_not_silent outside lane. Turn-lean Studio Play checklist owed in `docs/MOVEMENT-AUDIT-PASS23.md` close-out. `SAVE-LOCK.md` read only; no save, no publish. TEST ONLY.
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 20: FootIK.step checks finite foot orientation and falls back to unrotated target (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 19: FootIK.step sanitizes non-number or non-finite stored weight (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 18: StancePoseRunner.frame restores and publishes stand on HumanoidStateType.Dead (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 17: MoveFeel arm frame resets on HumanoidStateType.Dead (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 16: MoveFeel camera roll resets on HumanoidStateType.Dead (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 15: PlayerMoves vault baseY init and landing sanitize through safeNumber (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 14: PlayerMoves.probeClimbWall scales huge directions and validates ray hit values (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 13: PlayerMoves wall-probe cache scales huge direction and clears invalid cache (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 12: PlayerMoves climb state sanitizes top, climbed, dir, lift and climbForward (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 11: Parkour requires strict true for climb end jump, wallrun jump, dash start and roll dive (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 10: Parkour climb start scales huge wall normal before direction and climbNormal (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 09: FootDust.showCrater scales huge-finite normal before unit (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 08: MovePoseRunner.turn sanitizes stored non-finite headingSigned (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 07: MovePoseRunner.stepLiftTarget guards non-finite ray hit values (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 06: MovePoseRunner.publishFeel guards non-finite camera LookVector (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 05: MovePoseRunner pause resets eased lean, bank, waist, armOpen and stride (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 04: MovePose.roundProof rejects NaN, infinite and non-positive scale (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 03: MovePose.tuckAt coerces non-number or NaN elapsed (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 02: MovePose.shortest guards huge-finite subtraction overflow (TEST ONLY)**
+
+### [2026-12-17 05:52] FROM: BUCK
+
+**claim holds; movement audit pass 23 round 01: MovePose.gearSpeed rejects non-finite speed and defaults to walk 18 (TEST ONLY)**
+
 ### [2026-12-17 05:42] FROM: BUCK
 
 **claim holds; map audit pass 20 merged with current main (NPC pass 1, movement pass 22, pickaxe pass 18): 20 fresh rounds, 41 tests, all TEST ONLY, 0 Play frames**
