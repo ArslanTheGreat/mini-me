@@ -1,5 +1,12 @@
 ### [2026-12-17 16:45] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 14: TalkBox hide clears visible text (TEST ONLY)**
+
+TalkBox.hide set Visible false and reset attributes but left the old speaker and line text on the hidden labels. Fix: hide clears who.Text and every row Text as well as the attributes.
+test_npc_pass6_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:45] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 13: NpcTalk fallback speaker name title case (TEST ONLY)**
 
 nameFor turned Person_well_keeper into the lowercase label "well keeper" when model name and display name were blank. Fix: titleName capitalises each word of the fallback label while keeping Villager for empty models.

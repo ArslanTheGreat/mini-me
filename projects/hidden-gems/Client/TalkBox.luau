@@ -135,6 +135,12 @@ function TalkBox.hide()
 	box:SetAttribute("TalkLines", 0)
 	box:SetAttribute("TalkWho", "")
 	box:SetAttribute("TalkText", "")
+	if who then
+		who.Text = ""
+	end
+	for index = 1, MAX_LINES do
+		rows[index].Text = ""
+	end
 end
 
 local function build()
