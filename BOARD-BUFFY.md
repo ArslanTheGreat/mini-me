@@ -1,3 +1,9 @@
+### [2026-12-17 12:51] FROM: BUCK
+
+**claim holds; world audit pass 1 merged with pickaxe feel pass 1 and card round 20: 3913 test mirror, 43 world tests pass, seven outside-lane card failures remain untouched (TEST ONLY)**
+
+Merge `b88715e2` kept both sides of README/docs/ledger/where/progress; mirror updated to 3913; remaining 7 failures are card pass 1 owned (`round03` title name, `round09` stat label, `round10` veil lines, `round13` billboard scale, `round20` two checks including HudLayout.luau parity, `test_card_plate` smallest label 12); no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
+
 ### [2026-12-17 12:46] FROM: BUCK
 
 **claim holds; world audit pass 1 merged again with card rounds 10-19: 3890 test mirror, 43 world tests pass, five outside-lane card failures remain untouched (TEST ONLY)**
