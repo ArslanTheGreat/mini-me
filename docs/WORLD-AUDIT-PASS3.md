@@ -106,4 +106,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round13.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - Map Ride hover gem light lowered below glare
+
+- **Fault / gap:** Map-only `Server/Ride.luau` gave the hover ride a warm `RideLight` inside the gem at Brightness 1.4 and Range 8, so the gem bloomed too hot while riding at night. The map has no BETA copy of Ride.luau.
+- **Fix:** Lowered the hover ride `RideLight` Brightness to 1.15 in the map `Server/Ride.luau`; kept Range 8, warm colour, shadows off, the hover pane and the separate reli-bike light (Range 12, Brightness 1.1) unchanged.
+- **Test:** `scripts/test/test_world_pass2_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

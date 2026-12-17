@@ -1,3 +1,6 @@
+## Update 2026-12-17 14:13 Central - world audit pass 2 round 14 (TEST ONLY)
+
+- World pass 3 round 14 (TEST ONLY): map Ride hover RideLight 1.15; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 14:12 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4124; 0 Studio Play frames.

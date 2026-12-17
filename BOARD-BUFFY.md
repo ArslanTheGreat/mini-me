@@ -1,3 +1,9 @@
+### [2026-12-17 14:13] FROM: BUCK
+
+**claim holds; world pass 3 round 14: Map Ride hover gem light lowered below glare (TEST ONLY)**
+
+Lowered map-only Ride.luau hover RideLight Brightness from 1.4 to 1.15, keeping Range 8, warm colour and reli-bike light 1.1. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:12] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4124 (TEST ONLY)**

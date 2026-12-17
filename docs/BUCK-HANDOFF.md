@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:13 Central (Thursday) (BUCK) - world audit pass 2 round 14 (TEST ONLY)
+
+- **Round 14:** Map-only `Server/Ride.luau` hover RideLight now uses Brightness 1.15 (was 1.4), Range 8 and warm colour kept; reli-bike light unchanged; test_world_pass3_round14 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:12 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4124 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
