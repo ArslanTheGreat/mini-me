@@ -288,8 +288,10 @@ function People.build(cfg): Model?
 		end
 	end
 	model:SetAttribute("PersonId", cfg.id)
-	model:SetAttribute("PersonName", if type(cfg.name) == "string" and cfg.name ~= "" then cfg.name else cfg.id)
-	model:SetAttribute("PersonRole", if type(cfg.role) == "string" then cfg.role else "idle")
+	local nameText = trimmed(cfg.name)
+	local roleText = trimmed(cfg.role)
+	model:SetAttribute("PersonName", if nameText and nameText ~= "" then nameText else cfg.id)
+	model:SetAttribute("PersonRole", if roleText and roleText ~= "" then roleText else "idle")
 	model:SetAttribute("PersonArea", areaName)
 	model:SetAttribute("PersonFace", faceStyle)
 	model:SetAttribute("PersonOutfit", tostring(clothingId(cfg.shirtId) or 0) .. ":" .. tostring(clothingId(cfg.pantsId) or 0))
