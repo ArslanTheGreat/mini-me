@@ -1,5 +1,13 @@
 ### [2026-12-17 03:23] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 20: Locomotion pick rejects infinite WalkSpeed and closes pass 21 (TEST ONLY)**
+
+Fault: Locomotion.pick compared raw humanoid.WalkSpeed for the run label; infinite WalkSpeed labeled run without HG_Sprint and NaN failed the comparison.
+Fix: pick now sanitizes WalkSpeed into walkSpeed (nil, NaN, infinite, negative to 0) and compares walkSpeed in the sprint gate; pass 21 closes with all docs and mirrors updated.
+Focused pass 21 round 20 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:23] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 19: FootDust showCrater rejects non-finite landing normal, position and fall height (TEST ONLY)**
 
 Fault: FootDust showCrater did not validate landing position, normal or fallHeight finite values; NaN normal skipped the tilt check and could reach CFrame and chunk math.

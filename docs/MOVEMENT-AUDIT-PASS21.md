@@ -138,3 +138,37 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 19 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** land on a flat top with a corrupt normal, position or fall height via probe; no crater or chunks are created and no error or NaN part size appears; a normal landing still makes the crater.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 20 - Locomotion pick finite WalkSpeed and pass 21 close-out (fix)
+**Roasted:** Locomotion.pick compared raw humanoid.WalkSpeed >= sprintSpeed - 1 for the run label. A NaN WalkSpeed failed the comparison and labeled a moving body walk, while an infinite WalkSpeed passed and labeled a walk as run even without HG_Sprint.
+**Fixed:** pick now reads WalkSpeed into walkSpeed, resets nil, NaN, infinite or negative values to 0, and compares walkSpeed for the sprint label; the sprint gate prefix and crouch/prone exclusions stay intact. The round also closes pass 21 on the repo side with report, ledger, board, progress, handoff and where updates.
+**Verified:** TEST ONLY. Round 20 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** idle, walk, strafe and crouch with normal WalkSpeed; then force WalkSpeed to inf or NaN via probe: HG_MoveState stays walk or idle, never run from a corrupt speed, and crouch stays walk.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Pass 21 close-out
+
+Pass 21 closed on the repo side (TEST ONLY). Every round from 01 to 20 failed first on old source, passed after its fix, and stays TEST ONLY. Full suite result and remaining failures are recorded in the final close-out commit. `docs/BUCK-HANDOFF.md` and `docs/WHERE-WE-ARE.md` were updated; `SAVE-LOCK.md` untouched; Boofy's 13 read-only files untouched; R6/C0 only, never `Right Shoulder.Transform`, no R15.
+
+**Play checks owed (all TEST ONLY; TahaLaptop Studio, R6, Master's MP4 clips):**
+
+- Round 01: slide on a flat floor, then switch CFG.slide.on off mid-slide; HG_ParkourMode leaves slide at once and HG_MoveWalkSpeed does not step down from a decay frame.
+- Round 02: roll with Alt, then switch CFG.roll.on off or let the roll timer end; the plan speed is not raised and HG_ParkourMode returns to ground or air.
+- Round 03: dash with J, then switch CFG.dash.on off mid-dash or let the timer end; HG_MoveWalkSpeed does not jump to dash speed and the dash flag clears.
+- Round 04: vault an obstacle, then switch CFG.vault.on off mid-vault or let the arc timer end; the plan speed is not raised and vault attrs clear when it ends.
+- Round 05: hold L boost then press J dash, Ctrl slide, Alt roll, fall-land roll or enter a wall run; HG_Boost clears for the new move and its own speed is used, not boost top speed.
+- Round 06: walk, strafe and backpedal with a large finite move input via probe; Parkour returns a unit direction with finite components and HG_ParkourDir never becomes {0, 0} or NaN.
+- Round 07: drive walk, sprint, idle and air with a probe dt of inf; pose values stay at their prior values with no one-frame snap and no NaN attribute.
+- Round 08: strafe, backpedal and diagonal walk with large finite move values; HG_Stride axis stays finite and unit length, never (0, 0).
+- Round 09: wall run with a probe forcing a NaN or infinite horizontal velocity; the horizontal velocity resets to zero and the run continues finite with no NaN position.
+- Round 10: in air with one jump left, press Space inside the 0.2 s delay or at max jumps and keep it held or repeat JumpRequest with the same token; no extra double jump happens until a fresh press arrives.
+- Round 11: crouch or prone, climb a wall, then respawn; before 0.6 s the new body reads HG_Stance stand, HG_StanceHeight 0, HG_StanceSpeed 0, HG_StanceStamina 0, HG_ClimbPhase none, HG_ClimbTop 0 and HG_ParkourMode ground.
+- Round 12: force Health to inf via probe while idle, sprinting or crouched; HG_Sprint and HG_SprintBurst clear, WalkSpeed is no longer driven and no NaN or infinite attribute appears.
+- Round 13: sprint with a tool equipped or HG_IKControl present; HG_RunArmsWeight rises, HG_RunArmsExtraLeft is non-zero and the left shoulder animates while Right Shoulder.Transform is never written and the right shoulder stays on its base C0.
+- Round 14: walk, strafe, backpedal and turn with a probe dt of inf; heading and lean hold their previous values without a one-frame snap and no NaN attribute appears.
+- Round 15: walk, jump or idle then force Health to inf via probe; pose and stride writes stop, tracks clear and no NaN or infinite pose attribute appears.
+- Round 16: walk and sprint the R6 stride, then corrupt root position or lastPos via probe; MoveStride refuses or resets the baseline and no hip C0 or stride phase becomes NaN.
+- Round 17: walk and sprint with a probe passing huge finite speed or dt; HG_StridePhase and MoveClip phase stay at the previous finite value with no NaN or infinite phase.
+- Round 18: fall and land, including a frame where state.fallSpeed is still 0; Landing.landed gets the real downward speed, damage and crater tiers match the fall, and HG_Damage is finite.
+- Round 19: land on a flat top with a corrupt normal, position or fall height via probe; no crater or chunks are created and no error or NaN part size appears; a normal landing still makes the crater.
+- Round 20: idle, walk, strafe and crouch with normal WalkSpeed; then force WalkSpeed to inf or NaN via probe: HG_MoveState stays walk or idle, never run from a corrupt speed, and crouch stays walk.

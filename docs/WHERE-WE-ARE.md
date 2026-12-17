@@ -1,3 +1,9 @@
+## Update 2026-12-17 03:23 Central (Thursday) (BUCK) - Movement audit pass 21 closed on the repo side (TEST ONLY)
+
+- **Done:** 20 fresh pass 21 movement rounds on `projects/hidden-gems-beta` starting from `main` at `caf42975`, each test failed first then passed after the fix: Parkour slide/roll/dash/vault switch-off speed guards, move starts clear boost, unit huge finite scaling; MovePose infinite dt and travel/axis scaling; PlayerMoves wall run velocity finite, JumpRequest fresh press order, CharacterAdded immediate stance attrs, stepSprint infinite Health; MoveFeel left arm sprint with tool; MovePoseRunner turn infinite dt and tick infinite Health; MoveStride finite capture/lastPos; MoveClip phaseStep overflow; Landing landed fall speed fallback; FootDust crater normal/position/finite fallHeight; Locomotion pick finite WalkSpeed. R6/C0 only, never `Right Shoulder.Transform`, no R15; gait R3 untouched; MovePose guarded lines [35,115,143,149,193,196]; MovePoseRunner 735 lines pins 193/194 and 535/536; `BASELINE OK`; Boofy 13 read-only files untouched; map copies synced.
+- **Lock:** `SAVE-LOCK.md` untouched. No save or publish by this run. **0 Studio Play frames**, all rounds `TEST ONLY`; full suite result/remaining failures in the final close-out commit.
+- **Play debt:** all 20 exact Play checks are in `docs/MOVEMENT-AUDIT-PASS21.md`; real Studio Play frames on Master's MP4 clips are owed for every round.
+
 ## Update 2026-12-17 02:47 Central (BUCK) - map audit pass 18 closed on repo side (TEST ONLY)
 
 Verified on `main`; all times Central (Chicago). `SAVE-LOCK.md` was not touched; no save or publish by this run. Check the lock fresh before any Studio pass.

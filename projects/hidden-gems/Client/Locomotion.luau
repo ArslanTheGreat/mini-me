@@ -104,8 +104,9 @@ local function pick(): string
 	local velocity = root.AssemblyLinearVelocity
 	local velMag = velocity and velocity.Magnitude or 0; if velMag ~= velMag or math.abs(velMag) == math.huge then velMag = 0 end
 	if moveMag > 0.1 or velMag > MOVE_SPEED then
+		local walkSpeed = tonumber(humanoid.WalkSpeed) or 0; if walkSpeed ~= walkSpeed or math.abs(walkSpeed) == math.huge or walkSpeed < 0 then walkSpeed = 0 end
 		local sprint = (mode ~= "crouch" and mode ~= "prone") and (player:GetAttribute("HG_Sprint") == true
-			or humanoid.WalkSpeed >= ((Config.sprintSpeed or 26) - 1))
+			or walkSpeed >= ((Config.sprintSpeed or 26) - 1))
 		return sprint and "run" or "walk"
 	end
 	return "idle"
