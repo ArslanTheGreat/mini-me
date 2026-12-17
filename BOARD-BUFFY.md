@@ -1,3 +1,10 @@
+### [2026-12-17 23:52] FROM: BUCK
+
+**claim holds; test count mirror synced to 4690 (TEST ONLY)**
+
+README and progress feed now mirror 4690 tests; maintain --write --tests 4690 reports feed, docs and links consistent.
+World pass 7 round 19 (GemkinPanel) and round 20 (FloorPatch) pins still fail after the v794 restore; left untouched and listed, no world source changed.
+
 ### [2026-12-17 23:47] FROM: BUCK
 
 **claim holds; pickaxe audit pass 21 closed on the repo side (TEST ONLY)**
