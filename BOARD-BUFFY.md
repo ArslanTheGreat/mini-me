@@ -1,5 +1,12 @@
 ### [2026-12-17 05:31] FROM: BUCK
 
+**claim holds; pickaxe audit pass 18 round 07: MineLifeClient.reachNow rejects an infinite Reach (TEST ONLY)**
+
+Fault: reachNow accepted any number > 0, so an infinite tool Reach attribute returned infinite reach instead of the 13 fallback. Fix: reachNow now requires a finite positive number (not NaN, not positive or negative infinity) before returning r, otherwise it falls back to 13.
+Focused pass 18 round 07 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:31] FROM: BUCK
+
 **claim holds; pickaxe audit pass 18 round 06: Pickaxe.grip requires a BasePart Right Arm (TEST ONLY)**
 
 Fault: Pickaxe.grip checked only not hand, so a non-BasePart Right Arm such as a Folder reached gripFrames and the HGGrip weld setup. Fix: grip now refuses a hand that is not a BasePart alongside the existing missing-hand and Handle checks.
