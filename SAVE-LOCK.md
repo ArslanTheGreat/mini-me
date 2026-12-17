@@ -2,11 +2,14 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: none
-SINCE:
-RELEASED BY: PARTNER (Buffy)
+HOLDER: PARTNER (Buffy)
+SINCE: 2026-12-17 03:12 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v781, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v781.
+
+## Lock from PARTNER (Buffy), 2026-12-17 03:12 UTC
+Lock taken for map audit round 13 on BETA place 102583151469622 only: stop the legacy root TravelDoors script from starting old doors in the Rift map or disable it cleanly and check in Play that old doors never appear; fix or remove the 3 non-fatal client WaitForChild warnings (DeepWellRemotes, GirlCardRemotes, GearRemotes); set pooled HG_HitPool.Chip CastShadow=false and confirm in Play; then continue the 20-round audit on BETA parts not checked in Play yet: Deep Well area, dark cave and vault paths, town buildings inside, signs and prompts, phone-size gameplay checks; fix what is wrong in the same round and prove in Play; save once with save_place at the end of the round, release the lock, post proof on origin and round 13 on BOARD-BOOFY. Do not edit or save Hollow Lanterns or Lost Meridian. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-17 02:43 UTC
 Round 12 on BETA place 102583151469622 saved once through `save_place` as version **781** (ACK: location TeamCreate, status Saved, version 781, message "Saved to Roblox."; previous saved was v778; Team Create may add intermediate versions). Published stays version **681**; nothing published. Lock released.
