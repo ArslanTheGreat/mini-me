@@ -1,3 +1,10 @@
+### [2026-12-17 05:32] FROM: BUCK
+
+**claim holds; pickaxe audit pass 18 round 08: MineLife.pickaxeInHand ignores a disabled or hidden pickaxe (TEST ONLY)**
+
+Fault: The server pickaxeInHand counted any Tool with ToolId pickaxe and a BasePart Handle, even when Tool.Enabled was false or the Handle was invisible. Fix: pickaxeInHand now requires child.Enabled ~= false and a visible Handle (Transparency and LocalTransparencyModifier both below 1) before returning true.
+Focused pass 18 round 08 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
 ### [2026-12-17 05:31] FROM: BUCK
 
 **claim holds; pickaxe audit pass 18 round 07: MineLifeClient.reachNow rejects an infinite Reach (TEST ONLY)**

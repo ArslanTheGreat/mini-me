@@ -615,10 +615,13 @@ local function pickaxeInHand(player: Player): boolean
 		return false
 	end
 	for _, child in ipairs(ch:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
-				return true
+				-- Pass 18 round 8: a hidden Handle is not a visible pickaxe in hand.
+				if (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then
+					return true
+				end
 			end
 		end
 	end
