@@ -28,3 +28,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round04.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 05 — Sprint blend
+- Fault: Sprint ramped on the same fast walk blend, so the carry snapped into the sprint pose.
+- Fix: Add RUN_BLEND 0.20 and smooth st.run with its own runBlend instead of the walk blend; update the pass 2 round 3 pin to the new line.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round05.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:20 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 05: Sprint blend (TEST ONLY)
+
+- **Round 05:** Sprint ramped on the same fast walk blend, so the carry snapped into the sprint pose. Add RUN_BLEND 0.20 and smooth st.run with its own runBlend instead of the walk blend; update the pass 2 round 3 pin to the new line. Focused test `scripts/test/test_pickaxe_feel_pass4_round05.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:19 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 04: Idle drift (TEST ONLY)
 
 - **Round 04:** Standing still froze the carry in place, so the shoulder read posed instead of alive. Add IDLE_DRIFT 0.018, IDLE_DRIFT_RATE 0.7, IDLE_DRIFT_BEND 0.012 and feed slow sin/cos drift into side and bend scaled by carryWeight. Focused test `scripts/test/test_pickaxe_feel_pass4_round04.py` failed first then passed.

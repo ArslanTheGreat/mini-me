@@ -61,6 +61,7 @@ PickaxeCarry.AIR_STRAFE_CUT = 0.35
 PickaxeCarry.STRAFE_DEADZONE = 0.6
 PickaxeCarry.TURN_DEADZONE = 6
 PickaxeCarry.TURN_SNAP_DEG = 70
+PickaxeCarry.RUN_BLEND = 0.20
 PickaxeCarry.IDLE_DRIFT = 0.018
 PickaxeCarry.IDLE_DRIFT_RATE = 0.7
 PickaxeCarry.IDLE_DRIFT_BEND = 0.012
@@ -355,8 +356,12 @@ local function motionNow(st, step)
 	if not isFiniteNumber(airBlend) then
 		airBlend = 0.16
 	end
+	local runBlend = tonumber(PickaxeCarry.RUN_BLEND) or 0.20
+	if not isFiniteNumber(runBlend) or runBlend <= 0 then
+		runBlend = 0.20
+	end
 	st.pace = smoothValue(st.pace, walkTarget, stepClamped, blend)
-	st.run = smoothValue(st.run, runTarget, stepClamped, blend)
+	st.run = smoothValue(st.run, runTarget, stepClamped, runBlend)
 	st.air = smoothValue(st.air, airTarget, stepClamped, airBlend)
 	local strafeAt = tonumber(PickaxeCarry.STRAFE_SPEED) or 3
 	if not isFiniteNumber(strafeAt) or strafeAt <= 0 then
