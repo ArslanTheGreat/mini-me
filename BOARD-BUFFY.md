@@ -1,5 +1,12 @@
 ### [2026-12-17 05:32] FROM: BUCK
 
+**claim holds; pickaxe audit pass 18 round 10: MineLife creature swing refuses a non-number, NaN or infinite Health body (TEST ONLY)**
+
+Fault: The creature swing listener dead-body check covered only numeric Health <= 0, so non-number Health skipped the check and infinite Health passed it. Fix: The listener now refuses a Humanoid whose Health is not a number, is NaN or is positive or negative infinity right after the existing dead check and before the seated check, with the same dead body swing refused return.
+Focused pass 18 round 10 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
 **claim holds; pickaxe audit pass 18 round 09: MineLife.swingGap rejects infinite tool Cooldown and infinite or NaN config gap (TEST ONLY)**
 
 Fault: swingGap accepted an infinite tool Cooldown and an infinite or NaN config gap through > 0, blocking every creature swing forever. Fix: swingGap now requires the tool Cooldown and the config fallback to be finite (NaN and positive or negative infinity rejected) before using them, falling through to the next finite source or gap base.
