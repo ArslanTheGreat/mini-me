@@ -1,5 +1,12 @@
 ### [2026-12-17 04:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 08: ToolUse.onUse refuses a non-number or infinite Health body (TEST ONLY)**
+
+Fault: ToolUse.onUse checked dead and NaN numeric Health, but a non-number Health skipped both checks and a positive infinite Health passed both, so the tool use was allowed for a body with no valid living Health. Fix: onUse now refuses a character whose Humanoid Health is not a number or is positive or negative infinity before it reads the Cooldown.
+Focused pass 17 round 08 test passes; all 531 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 07: ToolOwn.equip refuses an infinite Health body (TEST ONLY)**
 
 Fault: ToolOwn.equip refused dead and NaN Health Humanoids but let an infinite Health Humanoid through, so a corrupted body could receive a pickaxe. Fix: equip now refuses a Humanoid whose numeric Health is positive or negative infinity with the same dead humanoid result before it looks for a tool.
