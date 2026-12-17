@@ -66,3 +66,10 @@
 - Fix: Add DROP_DEPTH_STAGE { 1.0, 0.88, 1.18 } and dropDepthFor(stage) clamped to 0.75..1.25, scale dropTarget by stageDepth in step, and keep the pass 6 round 9 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round09.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 10: Stage lean depth
+
+- Fault: All three swings used the same stage lean depth, so the left and right shoulder leans matched.
+- Fix: Add LEAN_DEPTH_STAGE { 1.0, 1.1, 0.9 } and leanDepthFor(stage) clamped to 0.75..1.25, scale leanTarget by leanDepth in step, and keep the pass 5 round 11 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round10.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
