@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 9 ROUND 15
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round15.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round15  # before fix
+F
+======================================================================
+FAIL: test_prompt_tier_gate_sanitizes_values (scripts.test.test_pickaxe_pass9_round15.PickaxePass9Round15Test.test_prompt_tier_gate_sanitizes_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round15.py", line 20, in test_prompt_tier_gate_sanitizes_values
+    self.assertIn("local pick = tonumber(profile.pick) or 1", fn)
+AssertionError: 'local pick = tonumber(profile.pick) or 1' not found in "local function onPrompt(player, model, quiet)\n\tlocal s = nodeState(model)\n\trememberLook(model, s)\n\tif s.respawnAt > os.clock() then\n\t\tSave.toast(player, 'This seam is spent. It regrows soon.')\n\t\treturn\n\tend\n\tlocal profile = Save.profile(player)\n\t\n\t\n\t\n\tlocal need = tonumber(model:GetAttribute('Pick')) or 1\n\tif not (need >= 1) then\n\t\tneed = 1\n\tend\n\tneed = math.max(1, math.floor(need))\n\tif (profile.pick or 1) < need then\n\t\t\n\t\tlocal picked = Config.picks[need]\n\t\tlocal article = if picked and (string.sub(picked, 1, 1) == 'I' or string.sub(picked, 1, 1) == 'O') then 'an' else 'a'\n\t\tSave.toast(player, 'This seam needs ' .. article .. ' ' .. (picked or 'better pick') .. '.')\n\t\treturn\n\tend\n\t\n\t\n\tlocal now = os.clock()\n\tif not quiet then\n\t\tlocal last = s.lastHit[player.UserId] or -math.huge\n\t\tif now - last < (Config.hitInterval or 0.4) then\n\t\t\treturn\n\t\tend\n\tend\n\ts.lastHit[player.UserId] = now\n\t\n\tlocal needed = model:GetAttribute('Hits') or 4\n\tif type(needed) ~= 'number' or not (needed >= 1) then\n\t\tneeded = 4\n\tend\n\t\n\tneeded = math.max(1, math.floor(needed))\n\tlocal shared = tonumber(model:GetAttribute('MineStr'))\n\tif not shared or not (shared >= 0) then\n\t\tshared = 0\n\tend\n\tshared = math.floor(shared)\n\tmodel:SetAttribute('MineStr', shared)\n\tlocal hits\n\tif quiet then\n\t\t\n\t\t\n\t\thits = tonumber(model:GetAttribute('MineStr')) or 0\n\telse\n\t\t\n\t\t\n\t\thits = math.min((tonumber(model:GetAttribute('MineStr')) or 0) + 1, needed)\n\t\tmodel:SetAttribute('MineStr', hits)\n\t\t\n\t\tmodel:SetAttribute('LastHitPoints', 1)\n\t\tlocal stage = math.clamp(hits, 0, 3)\n\t\tmodel:SetAttribute('Stage', stage)\n\t\tmodel:SetAttribute('DamageStage', stage)\n\t\tmodel:SetAttribute('StageName', STAGES[stage + 1])\n\tend\n\tlocal prompt = model:FindFirstChildWhichIsA('ProximityPrompt', true)\n\tif hits < needed then\n\t\tif not quiet and prompt then\n\t\t\tprompt.ActionText = 'Mine (' .. (needed - hits) .. ')'\n\t\tend\n\t\treturn\n\tend\n\ts.hits = {}\n\tif prompt then prompt.ActionText = 'Mine' end\n\treward(player, model, quiet)\n\tif not quiet then\n\t\t\n\t\tmodel:SetAttribute('PaidDust', true)\n\tend\n\ts.respawnAt = os.clock() + (model:GetAttribute('Regrow') or 45)\n\tsetSpent(model, true)\nend\n\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round15 scripts.test.test_pickaxe_pass8_round16 scripts.test.test_pickaxe_pass336  # after fix
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 0.157s
+
+OK
+EXIT=0

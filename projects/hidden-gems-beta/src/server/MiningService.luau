@@ -197,7 +197,13 @@ local function onPrompt(player, model, quiet)
 		need = 1
 	end
 	need = math.max(1, math.floor(need))
-	if (profile.pick or 1) < need then
+	-- Pass 9 round 15: NaN, fractional or string profile pick values must not skip or error the tier gate.
+	local pick = tonumber(profile.pick) or 1
+	if not (pick >= 1) then
+		pick = 1
+	end
+	pick = math.floor(pick)
+	if pick < need then
 		-- Pass 336: same article rule as PhysicalMining.strike (Iron and Obsidian take "an").
 		local picked = Config.picks[need]
 		local article = if picked and (string.sub(picked, 1, 1) == 'I' or string.sub(picked, 1, 1) == 'O') then 'an' else 'a'
