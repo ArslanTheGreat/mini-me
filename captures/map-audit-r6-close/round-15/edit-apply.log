@@ -1,0 +1,43 @@
+start mode: Play
+stop: Game Stopped
+placeVersion: 818
+edit: CaveLight clamp=YES corners=YES
+DayCycle 1.12=YES
+RusticLook AIR=YES
+VillageCavern bloom=YES
+VaultFix plug=YES
+HudButtons of 8=YES
+Config picks=YES
+WalletHud single=YES
+FieldBag fitPrice=YES
+DeepWell no pill=YES
+Outfitters toast=YES
+Traceback (most recent call last):
+  File "C:\Users\Owner\Desktop\HiddenGems-Planning\_hg_tmp\r15_mcp.py", line 44, in request
+    line = self.q.get(timeout=remaining)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\queue.py", line 209, in get
+    raise Empty
+_queue.Empty
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Owner\Desktop\HiddenGems-Planning\_hg_tmp\r15_final_edit.py", line 58, in <module>
+        log('apply:', call('Edit', r'''
+                      ~~~~^^^^^^^^^^^^^
+    local out = {}
+    ^^^^^^^^^^^^^^
+    ...<42 lines>...
+    return table.concat(out, '\n')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    '''))
+    ^^^^
+  File "C:\Users\Owner\Desktop\HiddenGems-Planning\_hg_tmp\r15_final_edit.py", line 16, in call
+    return txt(m.call('execute_luau', {'code': code, 'datamodel_type': dm, 'studio_id': STUDIO}))
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Owner\Desktop\HiddenGems-Planning\_hg_tmp\r15_mcp.py", line 64, in call
+    return self.request("tools/call", {"name": name, "arguments": arguments})
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Owner\Desktop\HiddenGems-Planning\_hg_tmp\r15_mcp.py", line 46, in request
+    raise TimeoutError("MCP timeout on " + method)
+TimeoutError: MCP timeout on tools/call

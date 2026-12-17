@@ -1,0 +1,14 @@
+state: bright=1.07 clock=8.59 area=nil | Interior lantern B=1.20 R=40 col=255,210,150 pos=(3392,22,837); Interior lantern B=1.05 R=40 col=255,228,196 pos=(4358,22,934); HG_DeepCavernFill B=1.50 R=120 col=150,175,205 pos=(6680,15,3250)
+SHOT tavern_b                 mean= 85.9 dark=19.7% bright= 0.0%
+SHOT tavern_d                 mean=141.0 dark= 1.5% bright= 0.0%
+SHOT tavern_e                 mean=150.0 dark= 0.0% bright= 0.0%
+SHOT bank_a                   mean= 84.0 dark=26.0% bright= 0.0%
+SHOT bank_b                   mean=165.9 dark= 0.1% bright=13.7%
+SHOT bank_d                   mean=181.1 dark= 0.2% bright= 7.7%
+FAIL bank_e 0 MCP timeout on tools/call
+FAIL bank_e 1 MCP timeout on tools/call
+SHOT trail_a                  mean= 78.2 dark= 0.0% bright= 0.0%
+SHOT trail_c                  mean=122.1 dark= 0.0% bright= 0.4%
+SHOT deep_a                   mean=104.9 dark= 0.0% bright= 0.0%
+SHOT deep_c                   mean= 99.3 dark= 0.0% bright= 0.0%
+SHOT deep_f                   mean= 84.0 dark= 0.0% bright= 0.0%
