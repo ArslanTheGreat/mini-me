@@ -317,8 +317,11 @@ local doors: { BasePart } = {}
 local function cacheDoors()
 	doors = {}
 	for _, d in ipairs(workspace:GetDescendants()) do
-		if d:IsA("BasePart") and (d.Name:find("Door") or d.Name:find("doorway")) then
-			table.insert(doors, d)
+		if d:IsA("BasePart") then
+			local label = string.lower(d.Name)
+			if string.find(label, "door", 1, true) then
+				table.insert(doors, d)
+			end
 		end
 	end
 	print(string.format("[Folk] %d doorways on record", #doors))
