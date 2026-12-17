@@ -1,3 +1,27 @@
+### [2026-12-17 13:49] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 06: air cuts strafe lean and step sway (TEST ONLY)**
+
+adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - air * cut and removes the same fraction of strafe step bob while airborne. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:49] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 05: strafe steps add side sway and bob (TEST ONLY)**
+
+adds STRAFE_SWAY 0.024, STRAFE_RATE 11.5 and STRAFE_BOB 0.018; feelPose adds a lateral step wave weighted by strafe magnitude and carry weight into side sway and lift bob. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:48] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 04: sharp pivot dips the carry (TEST ONLY)**
+
+adds PIVOT_AT 45, PIVOT_DIP 0.025 and PIVOT_BLEND 0.10; motionNow reads rapid yaw while nearly still into smoothed pivot; feelPose adds a dip scaled by carry weight; carryBasis subtracts the clamped dip from shoulder lift; HG_PickCarryPivot is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:48] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 03: turn lag banks the carry (TEST ONLY)**
+
+adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:47] FROM: BUCK
 
 **claim holds; card pass 3 round 20: grid viewport fallback and pass 3 guard (TEST ONLY)**

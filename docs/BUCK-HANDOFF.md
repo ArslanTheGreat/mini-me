@@ -6,6 +6,26 @@
 - **Checks:** all 20 pass 3 rounds + all 20 pass 1 rounds + all 20 pass 2 rounds + card plate / pictures / look / UI contract / card_ui_rules_captures -> `Ran 157 tests ... OK (skipped=31)`. 20 pass 3 ledger rows with real hashes; `proof_ledger.py --check` clean; mirror/digest synced with `maintain.py --ack-source --write --tests 4058` and `--check --tests 4058` after merging current `origin/main` (merged test count 4058 by `unittest` discovery). Full discovery run can exceed the cloud VM 300 s limit; focused card suite is the gate evidence.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched. **Owed Studio Play (TahaLaptop):** checklist in `docs/CARD-AUDIT-PASS3.md` close-out (billboard backing/unmet reset, 320/360/480/568 grid + header rules + bottom pad, party edge hide/rule/truncate, reveal wrap/ease/chip border, tap page rounded bond bar/title bevel/heritage rule, notch/tick/token ring, long names and level 100+ stat, zero console errors, record frames before any round is done).
 
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 06: air cuts strafe lean and step sway (TEST ONLY)
+
+- **Round 06:** jumping kept the full strafe lean and lateral step sway, so the carry stayed tilted in the air instead of easing back. adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - air * cut and removes the same fraction of strafe step bob while airborne. Focused test `scripts/test/test_pickaxe_feel_pass3_round06.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 05: strafe steps add side sway and bob (TEST ONLY)
+
+- **Round 05:** sideways steps kept the same vertical walk bob as forward walking, so the shoulder carry did not rock with the step. adds STRAFE_SWAY 0.024, STRAFE_RATE 11.5 and STRAFE_BOB 0.018; feelPose adds a lateral step wave weighted by strafe magnitude and carry weight into side sway and lift bob. Focused test `scripts/test/test_pickaxe_feel_pass3_round05.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:48 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 04: sharp pivot dips the carry (TEST ONLY)
+
+- **Round 04:** a sharp stationary turn kept the pickaxe high and loose instead of planting it near the shoulder for the pivot. adds PIVOT_AT 45, PIVOT_DIP 0.025 and PIVOT_BLEND 0.10; motionNow reads rapid yaw while nearly still into smoothed pivot; feelPose adds a dip scaled by carry weight; carryBasis subtracts the clamped dip from shoulder lift; HG_PickCarryPivot is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round04.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:48 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 03: turn lag banks the carry (TEST ONLY)
+
+- **Round 03:** turning left the shoulder carry fixed in torso space, so the pickaxe snapped with the body instead of banking and letting the head lag behind. adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round03.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:47 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 02: backpedal pulls the carry inward (TEST ONLY)
 
 - **Round 02:** walking backward left the pickaxe at the same depth as forward walking, so the carry did not read as a pull toward the chest. adds BACK_SPEED 3, BACK_PULL 0.08 and BACK_BLEND 0.14; motionNow reads torso-forward speed into smoothed backpedal; feelPose adds a clamped pull toward the chest scaled by carry weight; carryBasis subtracts pull from the shoulder depth; HG_PickCarryBack is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round02.py` failed first then passed.
