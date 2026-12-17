@@ -97,4 +97,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass2_round15.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - empty talk speaker falls back to Villager
+
+- **Fault / gap:** TalkBox showed ITEM when an empty or whitespace name arrived because HudLayout.displayName fallback is Item. Fix: trim the speaker through short(name), use Villager when empty, then upper-case for the title.
+- **Test:** `scripts/test/test_npc_pass2_round16.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

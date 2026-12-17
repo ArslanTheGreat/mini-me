@@ -236,7 +236,11 @@ function TalkBox.say(name, lines)
 	for index = 1, MAX_LINES do
 		rows[index].Text = shown[index] or ""
 	end
-	who.Text = string.upper(HudLayout.displayName(name))
+	local shownName = short(name)
+	if shownName == "" then
+		shownName = "Villager"
+	end
+	who.Text = string.upper(HudLayout.displayName(shownName))
 	place()
 	box.Visible = true
 	catcher.Visible = true
