@@ -1167,6 +1167,9 @@ function CardArt.page(parent, g, opts)
 	sentence.TextTruncate = Enum.TextTruncate.AtEnd
 	sentence.TextYAlignment = Enum.TextYAlignment.Top
 	sentence.ZIndex = 5
+	local factsRule = frame(page, "Facts rule", UDim2.fromScale(0.09, 0.735), UDim2.fromScale(0.82, 0.003), FRAME_RIM)
+	factsRule.BackgroundTransparency = 0.65
+	factsRule.ZIndex = 2
 
 	local statStrip = frame(page, "Page stat strip", UDim2.fromScale(0.06, 0.76), UDim2.fromScale(0.88, 0.09), RARITY_BAR_INK)
 	statStrip.ZIndex = 1

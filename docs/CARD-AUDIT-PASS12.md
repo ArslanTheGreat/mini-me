@@ -1,0 +1,12 @@
+# Card look pass 12 - wider card finish, reveal and binder details and odd-data safety (TEST ONLY)
+
+Pass 12 follows pass 11 and card look pass 2 on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test, records proof here and one ledger row, adds a `FROM: BUCK` heading in Central time, commits, merges `origin/main` and pushes.
+
+Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish. Static polish rules kept: no tween, no animated finish, no gold or purple frame, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours. All rounds TEST ONLY, 0 Studio Play frames. The Studio Play checklist is owed on TahaLaptop. `test_map_pass3_round5` is outside this lane and left untouched.
+
+## Round 1 - page facts rule
+
+- **Fault / gap:** the tap page had a stat strip but no quiet rule under the description box before the facts row
+- **Fix:** add a 0.82 x 0.003 neutral stone Facts rule at 0.09, 0.735 on the tap page
+- **Test:** `scripts/test/test_card_pass12_round01.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** CardArt adds a Facts rule between the description box and the stat strip. TEST ONLY, 0 Studio Play frames.

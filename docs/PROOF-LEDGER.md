@@ -1799,3 +1799,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 7 | 3 | FloorPatch.hasGround adds collision overlap fallback excluding folder | ff4ad446 | TEST ONLY |
 | world pass 7 | 4 | FallSave skips non-finite root positions and clears last/prevPos | ed4ccf35 | TEST ONLY |
 | world pass 7 | 5 | HoleGrid walkOnly returns before started=true | pending | TEST ONLY |
+| card look pass 12 | 1 | Fault/gap: the tap page had a stat strip but no quiet rule under the description box before the facts row Fix: add a 0.82 x 0.003 neutral stone Facts rule at 0.09, 0.735 on the tap page No Boofy read-only file touched. | pending | TEST ONLY |

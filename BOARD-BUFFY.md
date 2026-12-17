@@ -1,3 +1,10 @@
+### [2026-12-17 17:28] FROM: BUCK
+
+**claim holds; card look pass 12 round 01: page facts rule (TEST ONLY)**
+
+CardArt adds a Facts rule between the description box and the stat strip.
+test_card_pass12_round01 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:20] FROM: BUCK
 
 **claim holds; world pass 7 round 5: HoleGrid walkOnly no longer locks started=true (TEST ONLY)**
