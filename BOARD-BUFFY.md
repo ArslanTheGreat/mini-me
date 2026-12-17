@@ -1,3 +1,10 @@
+### [2026-12-17 17:13] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 17: TalkBox long speaker name is shortened cleanly (TEST ONLY)**
+
+TalkBox used the line shortener for the speaker name, so a name up to 46 letters stayed long and a clipped name could end in a full stop. Fix: shortName limits the speaker label to 18 letters plus three dots.
+test_npc_pass7_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:12] FROM: BUCK
 
 **claim holds; NPC pass 7 v794 round 16: NpcTalk short lines clean trailing punctuation (TEST ONLY)**

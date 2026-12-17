@@ -29,6 +29,7 @@ local TalkBox = {}
 
 local MAX_LINES = 3
 local MAX_LINE = 46
+local MAX_NAME = 18
 local IDLE_SECONDS = 20
 local FONT = Enum.Font.BuilderSansBold
 local TEXT = HudLayout.CARD_NAME
@@ -88,6 +89,16 @@ local function short(text)
 		else
 			one = cut .. "."
 		end
+	end
+	return one
+end
+
+local function shortName(text)
+	local one = string.gsub(tostring(text or ""), "%s+", " ")
+	one = string.gsub(one, "^%s+", "")
+	one = string.gsub(one, "%s+$", "")
+	if #one > MAX_NAME then
+		one = string.sub(one, 1, MAX_NAME) .. "..."
 	end
 	return one
 end
@@ -281,7 +292,7 @@ function TalkBox.say(name, lines)
 	end
 	local shownName = ""
 	if type(name) == "string" then
-		shownName = short(name)
+		shownName = shortName(name)
 	end
 	if shownName == "" then
 		shownName = "Villager"

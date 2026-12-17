@@ -103,4 +103,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round16.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - TalkBox long speaker name is shortened cleanly
+
+- **Fault / gap:** TalkBox used the line shortener for the speaker name, so a name up to 46 letters stayed long and a clipped name could end in a full stop. Fix: shortName limits the speaker label to 18 letters plus three dots.
+- **Test:** `scripts/test/test_npc_pass7_round17.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
