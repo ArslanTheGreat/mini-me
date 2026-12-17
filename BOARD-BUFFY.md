@@ -801,6 +801,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 3 round 9: Rebuild the hit sound pool when any pooled slot is unparented — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-09/`; test `scripts/test/test_pickaxe_pass3_round09.py`.
 - Pass 3 round 8: Read the equipped pickaxe Tier for the juice profile — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-08/`; test `scripts/test/test_pickaxe_pass3_round08.py`.
 - Pass 3 round 7: Validate Impact and CorePop remote payloads — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-07/`; test `scripts/test/test_pickaxe_pass3_round07.py`.
 - Pass 3 round 6: Bound CorePop banner retries across replication latency — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-06/`; test `scripts/test/test_pickaxe_pass3_round06.py`.

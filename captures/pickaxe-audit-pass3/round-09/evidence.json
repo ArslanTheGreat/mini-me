@@ -1,0 +1,36 @@
+{
+  "pass": 3,
+  "round": 9,
+  "title": "Rebuild the hit sound pool when any pooled slot is unparented",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "ensureHitSounds only checked hitSounds[1].Parent, so a lost second slot stayed missing and one of two ticks fell silent; it now walks every pooled sound and rebuilds if any lost its parent.",
+  "test_file": "scripts/test/test_pickaxe_pass3_round09.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass3_round09 scripts.test.test_round8_audit",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass3/round-09/checks.log",
+    "captures/pickaxe-audit-pass3/round-09/evidence.json",
+    "captures/pickaxe-audit-pass3/round-09/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass3_round09.py"
+  ],
+  "test_count_mirror": 2076
+}

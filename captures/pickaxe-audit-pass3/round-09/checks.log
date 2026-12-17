@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 3 ROUND 09
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass3_round09.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass3_round09  # before fix
+F
+======================================================================
+FAIL: test_hit_sound_pool_checks_every_slot (scripts.test.test_pickaxe_pass3_round09.PickaxePass3Round09Test.test_hit_sound_pool_checks_every_slot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass3_round09.py", line 18, in test_hit_sound_pool_checks_every_slot
+    self.assertIn("local stale = hitSoundRoot ~= root or #hitSounds == 0", fn)
+AssertionError: 'local stale = hitSoundRoot ~= root or #hitSounds == 0' not found in 'local function ensureHitSounds(root)\n\tif hitSoundRoot ~= root or #hitSounds == 0 or not hitSounds[1].Parent then\n\t\thitSoundRoot = root\n\t\thitSounds = {}\n\t\tfor i = 1, 2 do\n\t\t\tlocal sound = Instance.new("Sound")\n\t\t\tsound.Name = "HG_HitTick" .. i\n\t\t\tsound.SoundId = CONFIG.soundId\n\t\t\tsound.Volume = CONFIG.soundVolume\n\t\t\tsound.RollOffMaxDistance = 60\n\t\t\tsound.Parent = root\n\t\t\ttable.insert(hitSounds, sound)\n\t\tend\n\tend\n\treturn hitSounds\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass3_round09 scripts.test.test_round8_audit  # after fix
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+EXIT=0

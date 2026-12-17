@@ -357,7 +357,17 @@ stopHitSounds = function()
 end
 
 local function ensureHitSounds(root)
-	if hitSoundRoot ~= root or #hitSounds == 0 or not hitSounds[1].Parent then
+	-- Pass 3 round 9: rebuild if any pooled tick lost its parent, not only slot 1.
+	local stale = hitSoundRoot ~= root or #hitSounds == 0
+	if not stale then
+		for _, sound in ipairs(hitSounds) do
+			if not sound.Parent then
+				stale = true
+				break
+			end
+		end
+	end
+	if stale then
 		hitSoundRoot = root
 		hitSounds = {}
 		for i = 1, 2 do
