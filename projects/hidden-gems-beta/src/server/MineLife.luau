@@ -376,6 +376,8 @@ local function hurt(player: Player, amount: number, from: Vector3)
 	if not root then return end
 	-- Pass 5 round 4: a dead body takes no creature damage or knockback.
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	-- Pass 20 round 17: a non-number, NaN or infinite Health body must not take creature damage.
+	if hum and (type(hum.Health) ~= "number" or hum.Health ~= hum.Health or math.abs(hum.Health) == math.huge) then return end
 	if hum and type(hum.Health) == "number" and hum.Health <= 0 then return end
 	-- Pass 6 round 14: a NaN or negative creature hit must not poison the health bar.
 	if type(amount) ~= "number" or not (amount > 0) then return end
@@ -599,6 +601,11 @@ local function swingReach(player: Player, dir: Vector3?): { number }
 	local aim = dir
 	if not aim or aim.Magnitude < 0.1 then
 		aim = (root :: BasePart).CFrame.LookVector
+	end
+	-- Pass 20 round 19: a NaN or infinite aim must fall back to the root look before the flat Unit.
+	if aim.X ~= aim.X or aim.Y ~= aim.Y or aim.Z ~= aim.Z or math.abs(aim.X) == math.huge or math.abs(aim.Y) == math.huge or math.abs(aim.Z) == math.huge then
+		local look = (root :: BasePart).CFrame.LookVector
+		aim = Vector3.new(look.X, 0, look.Z)
 	end
 	aim = Vector3.new(aim.X, 0, aim.Z)
 	if aim.Magnitude < 0.1 then return {} end

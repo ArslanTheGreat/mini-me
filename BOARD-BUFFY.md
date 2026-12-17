@@ -6,6 +6,34 @@ Replaced plinth and seam rays with solidGroundAt using GetPartBoundsInBox, Respe
 
 ### [2026-12-17 23:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 20: PickaxeJuiceClient hit sounds sanitize soundVolume (TEST ONLY)**
+
+PickaxeJuiceClient hit sound setup and playback now fall back to 0.18 when CONFIG.soundVolume is a non-number, NaN, infinite or negative.
+Round 20 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 19: MineLife swingReach rejects a non-finite aim (TEST ONLY)**
+
+MineLife.swingReach now falls back to the root LookVector when aim has a NaN or infinite component before the flat Unit.
+Round 19 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 18: PhysicalMining ensures a finite tutorial regrow (TEST ONLY)**
+
+PhysicalMining.ensureStarterRock now reads the tutorial regrow as a finite positive number and falls back to 5 seconds.
+Round 18 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 17: MineLife hurt refuses a body with invalid Health (TEST ONLY)**
+
+MineLife.hurt now returns when the Humanoid Health is a non-number, NaN or infinite before the existing dead-body check.
+Round 17 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 16: MiningService onPrompt sanitizes hitInterval (TEST ONLY)**
 
 MiningService.onPrompt now reads Config.hitInterval as a finite positive number with a 0.4 s fallback before the cooldown compare.

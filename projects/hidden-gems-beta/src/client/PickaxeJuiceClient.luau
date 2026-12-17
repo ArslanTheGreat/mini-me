@@ -927,6 +927,10 @@ stopHitSounds = function()
 end
 
 local function ensureHitSounds(root)
+	-- Pass 20 round 20: a non-number, NaN or negative soundVolume must fall back before the Sound write.
+	if type(CONFIG.soundVolume) ~= "number" or CONFIG.soundVolume ~= CONFIG.soundVolume or math.abs(CONFIG.soundVolume) == math.huge or CONFIG.soundVolume < 0 then
+		CONFIG.soundVolume = 0.18
+	end
 	-- Pass 3 round 9: rebuild if any pooled tick lost its parent, not only slot 1.
 	local stale = hitSoundRoot ~= root or #hitSounds == 0
 	if not stale then
@@ -965,6 +969,10 @@ local function hitSound()
 	local sounds = ensureHitSounds(root)
 	if #sounds == 0 then
 		return
+	end
+	-- Pass 20 round 20: a non-number, NaN or negative soundVolume must fall back before the Sound write.
+	if type(CONFIG.soundVolume) ~= "number" or CONFIG.soundVolume ~= CONFIG.soundVolume or math.abs(CONFIG.soundVolume) == math.huge or CONFIG.soundVolume < 0 then
+		CONFIG.soundVolume = 0.18
 	end
 	hitSoundIndex = hitSoundIndex % #sounds + 1
 	local sound = sounds[hitSoundIndex]
