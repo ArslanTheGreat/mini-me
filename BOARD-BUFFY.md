@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 15: sparks stage bias and fan (TEST ONLY)**
+
+Fault: sparks burst in the same random cone for all three swings, so the left and right diagonals did not read in the burst. Fix: sparks reads the stage attribute, reads Juice.stageFeel sparkBias and sparkUp, clamps both, and bends every spark direction left on stage 2 and right on stage 3 with stage upward fan.
+Focus test test_pickaxe_feel_pass2_round15 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 14: impact frame accent bar (TEST ONLY)**
 
 Fault: the impact frame was only a full-screen wash with no sharp accent line to sell the hit. Fix: adds impactBar true, impactBarSeconds 0.14, impactBarHeight 0.012, impactBarWidth 0.72 and impactBarColour; creates one pooled HG_ImpactFrameBar Frame in the juice HUD, shows it on hit with stage width, scales it out and fades it under Juice.on, and hides it on timer end and clearLook.

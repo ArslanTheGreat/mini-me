@@ -88,3 +88,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round14.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 15 — sparks follow three-swing bias
+- Fault: sparks burst in the same random cone for all three swings, so the left and right diagonals did not read in the burst.
+- Fix: sparks reads the stage attribute, reads Juice.stageFeel sparkBias and sparkUp, clamps both, and bends every spark direction left on stage 2 and right on stage 3 with stage upward fan.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round15.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

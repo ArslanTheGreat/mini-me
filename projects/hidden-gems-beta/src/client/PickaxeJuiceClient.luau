@@ -523,6 +523,15 @@ local function sparks(at: Vector3, colour: Color3)
 		seconds = 0.38
 	end
 	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
+	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
+	local stage = tonumber(rawStage) or 1
+	if stage ~= stage or stage == math.huge or stage == -math.huge then
+		stage = 1
+	end
+	stage = math.clamp(math.floor(stage), 1, 3)
+	local feel = Juice.stageFeel(stage)
+	local bias = math.clamp(finiteNumber(feel and feel.sparkBias, 0), -1, 1)
+	local up = math.clamp(finiteNumber(feel and feel.sparkUp, 1), 0.5, 1.5)
 	for i = 1, count do
 		local slot = made.sparks[i]
 		if slot then
@@ -538,6 +547,7 @@ local function sparks(at: Vector3, colour: Color3)
 				dir = Vector3.new(0, 1, 0)
 			end
 			dir = dir.Unit
+			dir = (dir + Vector3.new(bias * 0.55, (up - 1) * 0.8, 0)).Unit
 			spark.Size = Vector3.new(0.07, 0.07, 0.42)
 			spark.CFrame = CFrame.lookAt(at + dir * 0.15, at + dir * 0.65)
 			spark.Color = safeColour
