@@ -1,3 +1,9 @@
+### [2026-12-17 14:03] FROM: BUCK
+
+**claim holds; world pass 3 round 07: Guidance BETA restore rejects non-finite quest counters (TEST ONLY)**
+
+Ported Guidance finiteNumber to BETA and used it for saved step, breaks, counters, lastDust and daily fields like map; bad-save blank fallback kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:01] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4099 (TEST ONLY)**

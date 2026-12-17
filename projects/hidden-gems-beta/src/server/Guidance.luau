@@ -224,12 +224,20 @@ local function snapshot(s): any
 	}
 end
 
+local function finiteNumber(value, fallback)
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
 local function restore(player: Player, saved: any): any
 	local s = blankState(player)
 	if type(saved) ~= "table" then
 		return s
 	end
-	s.step = math.clamp(math.floor(tonumber(saved.step) or 1), 1, #STEPS + 1)
+	s.step = math.clamp(math.floor(finiteNumber(saved.step, 1)), 1, #STEPS + 1)
 	s.accepted = saved.accepted == true
 	if type(saved.awarded) == "table" then
 		for index, done in pairs(saved.awarded) do
@@ -239,22 +247,22 @@ local function restore(player: Player, saved: any): any
 			end
 		end
 	end
-	s.breaks = math.max(0, math.floor(tonumber(saved.breaks) or 0))
-	s.stepBreaks = math.max(0, math.floor(tonumber(saved.stepBreaks) or 0))
-	s.taken = math.max(0, math.floor(tonumber(saved.taken) or 0))
-	s.cut = math.max(0, math.floor(tonumber(saved.cut) or 0))
+	s.breaks = math.max(0, math.floor(finiteNumber(saved.breaks, 0)))
+	s.stepBreaks = math.max(0, math.floor(finiteNumber(saved.stepBreaks, 0)))
+	s.taken = math.max(0, math.floor(finiteNumber(saved.taken, 0)))
+	s.cut = math.max(0, math.floor(finiteNumber(saved.cut, 0)))
 	s.bought = saved.bought == true
-	s.dark = math.max(0, math.floor(tonumber(saved.dark) or 0))
-	s.earned = math.max(0, math.floor(tonumber(saved.earned) or 0))
-	s.pulls = math.max(0, math.floor(tonumber(saved.pulls) or 0))
-	s.kills = math.max(0, math.floor(tonumber(saved.kills) or 0))
-	s.lastDust = tonumber(saved.lastDust) or s.lastDust
+	s.dark = math.max(0, math.floor(finiteNumber(saved.dark, 0)))
+	s.earned = math.max(0, math.floor(finiteNumber(saved.earned, 0)))
+	s.pulls = math.max(0, math.floor(finiteNumber(saved.pulls, 0)))
+	s.kills = math.max(0, math.floor(finiteNumber(saved.kills, 0)))
+	s.lastDust = finiteNumber(saved.lastDust, s.lastDust)
 	if type(saved.daily) == "table" then
 		for index in ipairs(DAILY) do
 			local slot = saved.daily[index]
 			if type(slot) == "table" then
-				s.daily[index].win = tonumber(slot.win) or s.daily[index].win
-				s.daily[index].have = math.max(0, math.floor(tonumber(slot.have) or 0))
+				s.daily[index].win = finiteNumber(slot.win, s.daily[index].win)
+				s.daily[index].have = math.max(0, math.floor(finiteNumber(slot.have, 0)))
 				s.daily[index].paid = slot.paid == true
 			end
 		end

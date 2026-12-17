@@ -57,4 +57,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round6.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - Guidance BETA restore rejects non-finite quest counters
+
+- **Fault / gap:** BETA `server/Guidance.luau` `restore` used raw `tonumber(...) or fallback` for the quest step, breaks and counters; NaN or infinite values in a save reached `math.clamp`/`math.floor` and poisoned quest progress and readouts. The map copy already used `finiteNumber`.
+- **Fix:** Ported `finiteNumber(value, fallback)` to BETA and used it for saved step, breaks, stepBreaks, taken, cut, dark, earned, pulls, kills, lastDust and daily win/have fields, matching the map copy. Bad non-tables still return blank state.
+- **Test:** `scripts/test/test_world_pass2_round7.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

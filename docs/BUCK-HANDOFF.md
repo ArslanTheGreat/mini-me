@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:03 Central (Thursday) (BUCK) - world audit pass 2 round 07 (TEST ONLY)
+
+- **Round 7:** Guidance BETA `restore` now uses the map copy's `finiteNumber` for step, breaks, stepBreaks, taken/cut/dark/earned/pulls/kills, lastDust and daily fields (`server/Guidance.luau`); test_world_pass3_round7 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:01 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4099 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
