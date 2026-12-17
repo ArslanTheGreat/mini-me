@@ -351,6 +351,7 @@ local function clearLook()
 	state.impactToken += 1
 	impactFrame.Visible = false
 	impactFrame.BackgroundTransparency = 1
+	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
 	impactTint.Brightness = impactBase.Brightness
 	impactTint.Contrast = impactBase.Contrast
 	impactTint.Saturation = impactBase.Saturation
@@ -568,6 +569,18 @@ local function impactFrameFlash()
 	impactTint.Contrast = CONFIG.impactFrameContrast
 	impactTint.Saturation = CONFIG.impactFrameSaturation
 	impactTint.Enabled = true
+	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
+	local stage = tonumber(rawStage) or 1
+	if stage ~= stage or stage == math.huge or stage == -math.huge then
+		stage = 1
+	end
+	stage = math.clamp(math.floor(stage), 1, 3)
+	local feel = Juice.stageFeel(stage)
+	local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)
+	impactTint.Brightness = math.clamp(impactTint.Brightness * scale, 0, 0.6)
+	impactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)
+	impactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)
+	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228):Lerp(Color3.fromRGB(255, 228, 176), math.clamp((scale - 1) * 1.6, 0, 0.55))
 	TweenService:Create(impactFrame, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
 	task.delay(seconds, function()
 		if state.impactToken ~= token then
@@ -575,6 +588,7 @@ local function impactFrameFlash()
 		end
 		impactFrame.Visible = false
 		impactFrame.BackgroundTransparency = 1
+		impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
 		impactTint.Brightness = impactBase.Brightness
 		impactTint.Contrast = impactBase.Contrast
 		impactTint.Saturation = impactBase.Saturation

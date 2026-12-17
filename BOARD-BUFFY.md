@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 13: impact frame stage intensity (TEST ONLY)**
+
+Fault: the impact frame had one brightness, contrast and colour for all three swings. Fix: impactFrameFlash reads HG_ImpactStage or HG_ComboStage, clamps 1..3, reads Juice.stageFeel impactScale, scales brightness, contrast and saturation with finite clamps, warms the frame colour on heavier stages, and restores the base colour on timer end or clearLook.
+Focus test test_pickaxe_feel_pass2_round13 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 12: slash stagger and tail alpha (TEST ONLY)**
 
 Fault: the slash faded all seven arc segments at once with one transparency, so it read as a flat ribbon instead of a sweep. Fix: adds slashStagger 0.012 and slashTailAlpha 0.38; each arc segment starts dimmer toward the tail and begins its fade slightly after the segment before it under the slot token, while the pinned 0.08 alpha base line stays.

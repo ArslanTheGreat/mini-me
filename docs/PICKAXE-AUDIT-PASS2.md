@@ -76,3 +76,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round12.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 13 — impact frame stage intensity
+- Fault: the impact frame had one brightness, contrast and colour for all three swings.
+- Fix: impactFrameFlash reads HG_ImpactStage or HG_ComboStage, clamps 1..3, reads Juice.stageFeel impactScale, scales brightness, contrast and saturation with finite clamps, warms the frame colour on heavier stages, and restores the base colour on timer end or clearLook.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round13.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
