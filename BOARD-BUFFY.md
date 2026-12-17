@@ -1,5 +1,12 @@
 ### [2026-12-17 05:46] FROM: BUCK
 
+**claim holds; movement audit pass 16 round 07: MovePoseRunner.tick treats NaN or nil Health as dead (TEST ONLY)**
+
+Tick dead check now uses , so NaN Health detaches instead of keeping the runner alive.
+Runner 735 lines, guarded MoveDirection line and pinned lines 193/194 and 535/536 kept; focused round 07 test passes; baseline OK; TEST ONLY.
+
+### [2026-12-17 05:46] FROM: BUCK
+
 **claim holds; movement audit pass 16 round 06: MovePoseRunner.tick sanitizes NaN/inf position and velocity (TEST ONLY)**
 
 NaN root position or velocity no longer reaches speedRaw, speed, bodySpeed, the pose or HG_ClipSpeed; NaN/inf raw now counts as a teleport and resets.

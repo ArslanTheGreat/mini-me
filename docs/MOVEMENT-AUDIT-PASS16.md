@@ -108,3 +108,9 @@ round 01 fails first without the report and passes with it.
 **Fixed:** `projects/hidden-gems-beta/src/client/MovePoseRunner.luau`: line 450 holds the last finite root position (or `Vector3.zero`) when the root position has a NaN or infinite component; line 456 makes `teleported = raw > 60 or raw ~= raw or raw == math.huge`; line 463 zeroes a NaN or infinite `runner.speedRaw`; line 464 zeroes a NaN or infinite velocity before the `speed` product; line 491 zeroes a NaN or infinite `bodySpeed`. Every edit is in place; runner stays 735 lines and pinned lines 193/194 and 535/536 are untouched.
 **Verified:** TEST ONLY. `test_movement_pass16.py` round 06 passes (NaN/inf position holds last, NaN/inf raw counts as teleport, finite 18 stays normal); baseline OK.
 **New problems:** none new; NaN Health in the same dead check is round 07.
+
+### Round 07 - MovePoseRunner.tick treats NaN or nil Health as dead (fix)
+**Roasted:** the tick dead check was `humanoid.Health <= 0`. In Lua a NaN Health makes `NaN <= 0` false, so a humanoid with a NaN Health passed the guard: the runner kept reading the move, wrote turn torque, eased FOV, posed and published attributes on a dead body. A non-number Health also had no safe comparison. The pass 16 round 07 test failed first on the old source.
+**Fixed:** `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` line 442 now reads `not (type(humanoid.Health) == "number" and humanoid.Health > 0)` in place of `humanoid.Health <= 0`; the line stays one line, so the guarded `MoveDirection` line 446 and runner 735-line layout do not move.
+**Verified:** TEST ONLY. `test_movement_pass16.py` round 07 passes (dead for NaN, nil and 0; alive for 100; old `NaN <= 0` pinned false); baseline OK.
+**New problems:** none new; seated and PlatformStand pause is round 08.

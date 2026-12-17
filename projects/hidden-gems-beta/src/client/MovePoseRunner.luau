@@ -439,7 +439,7 @@ end
 function MovePoseRunner.tick(runner, dt: number)
 	local humanoid = runner.humanoid; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end
 	local root = runner.root
-	if not humanoid or not humanoid.Parent or not root or not root.Parent or humanoid.Health <= 0 then
+	if not humanoid or not humanoid.Parent or not root or not root.Parent or not (type(humanoid.Health) == "number" and humanoid.Health > 0) then
 		MovePoseRunner.detach(runner.character)
 		return 0
 	end
