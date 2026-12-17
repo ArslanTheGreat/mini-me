@@ -64,3 +64,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round10.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 11 — pooled hit sparks
+- Fault: a hit showed no hot sparks flying out of the seam.
+- Fix: adds a 12-part pooled HG_HitSpark Neon burst in the HG_Juice folder; sparks(at, colour) launches each slim anchored part outward to sparkReach 2.4 over 0.38 s with token-safe parking, called from onImpact after the slash; no Attachment or PointLight.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round11.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

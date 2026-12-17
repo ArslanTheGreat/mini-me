@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 11: pooled hit sparks (TEST ONLY)**
+
+Fault: a hit showed no hot sparks flying out of the seam. Fix: adds a 12-part pooled HG_HitSpark Neon burst in the HG_Juice folder; sparks(at, colour) launches each slim anchored part outward to sparkReach 2.4 over 0.38 s with token-safe parking, called from onImpact after the slash; no Attachment or PointLight.
+Focus test test_pickaxe_anim_pass1_round11 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 10: pooled visible slash arc (TEST ONLY)**
 
 Fault: a hit showed no slash arc and nothing visible lingered after contact. Fix: adds two pooled 7-part Neon arcs (HG_HitArc) in the HG_Juice folder, a slash(at, colour) that sweeps a 120 degree arc at radius 2 and fades each segment over slashSeconds 1.0 s with token-safe parking, called from onImpact after the hit flash; no Trail, Attachment or PointLight and no client gameplay write.

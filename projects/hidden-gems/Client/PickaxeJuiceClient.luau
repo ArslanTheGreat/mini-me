@@ -77,6 +77,11 @@ local function poolIntact(): boolean
 			end
 		end
 	end
+	for _, slot in ipairs(hitPool.sparks) do
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
 	return true
 end
 
@@ -85,7 +90,7 @@ local function ensurePool()
 	if hitPool and hitPool.folder == folder and poolIntact() then
 		return hitPool
 	end
-	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {} }
+	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {} }
 
 	local ball = Instance.new("Part")
 	ball.Name = "HG_HitFlash"
@@ -172,6 +177,22 @@ local function ensurePool()
 			table.insert(slot.parts, arc)
 		end
 		table.insert(made.slash, slot)
+	end
+	for _ = 1, CONFIG.sparkCount do
+		local spark = Instance.new("Part")
+		spark.Name = "HG_HitSpark"
+		spark.Size = Vector3.new(0.07, 0.07, 0.42)
+		spark.CFrame = PARK
+		spark.Color = Color3.fromRGB(255, 226, 166)
+		spark.Material = Enum.Material.Neon
+		spark.Transparency = 1
+		spark.Anchored = true
+		spark.CanCollide = false
+		spark.CanQuery = false
+		spark.CanTouch = false
+		spark.CastShadow = false
+		spark.Parent = folder
+		table.insert(made.sparks, { part = spark, token = 0, tween = nil })
 	end
 	hitPool = made
 	return made
@@ -346,6 +367,45 @@ local function slash(at: Vector3, colour: Color3)
 			end
 		end
 	end)
+end
+
+local function sparks(at: Vector3, colour: Color3)
+	if not Juice.on("sparks") then
+		return
+	end
+	local made = ensurePool()
+	for i = 1, CONFIG.sparkCount do
+		local slot = made.sparks[i]
+		if slot then
+			local spark = slot.part
+			slot.token += 1
+			local token = slot.token
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			local dir = Vector3.new(math.random(-10, 10) / 10, math.random(1, 10) / 10, math.random(-10, 10) / 10)
+			if dir.Magnitude < 0.05 then
+				dir = Vector3.new(0, 1, 0)
+			end
+			dir = dir.Unit
+			spark.Size = Vector3.new(0.07, 0.07, 0.42)
+			spark.CFrame = CFrame.lookAt(at + dir * 0.15, at + dir * 0.65)
+			spark.Color = colour
+			spark.Transparency = 0
+			slot.tween = TweenService:Create(spark, TweenInfo.new(CONFIG.sparkSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				CFrame = CFrame.lookAt(at + dir * CONFIG.sparkReach, at + dir * (CONFIG.sparkReach + 0.5)),
+				Transparency = 1,
+			})
+			slot.tween:Play()
+			task.delay(CONFIG.sparkSeconds + 0.05, function()
+				if slot.token == token and spark and spark.Parent then
+					spark.Transparency = 1
+					spark.CFrame = PARK
+				end
+			end)
+		end
+	end
 end
 
 local function shake(heavy: boolean)
@@ -840,6 +900,7 @@ local function onImpact(at, _tier, hitColour, breaking)
 	local colour = if typeof(hitColour) == "Color3" then hitColour else profileNow().glow
 	flash(at, colour)
 	slash(at, colour)
+	sparks(at, colour)
 	local chipsOk, chipsErr = pcall(chips, at, colour)
 	if not chipsOk then
 		print("[Juice] chips failed: " .. tostring(chipsErr))
