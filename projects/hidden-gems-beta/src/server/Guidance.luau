@@ -552,15 +552,22 @@ end
 
 local function setPrompts()
 	local open = false
+	local offered = false
 	for _, player in ipairs(Players:GetPlayers()) do
 		if canAccept(player) then
 			open = true
-			break
+			local s = state[player]
+			local step = s and STEPS[s.step]
+			if not (s and s.accepted and step and step.key == "first_seam") then
+				offered = true
+			end
 		end
 	end
+	local action = if open and not offered then "Quest active" else "Accept quest"
 	for _, prompt in ipairs(prompts) do
 		if prompt.Parent then
 			prompt.Enabled = open
+			prompt.ActionText = action
 		end
 	end
 end
