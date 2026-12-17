@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 3 round 01** - Gate juice hit shake behind the opt-in /shake attribute. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round01.py`. Proof: `captures/pickaxe-audit-pass3/round-01/`.
+
 - **Pass 2 round 20** - Measure the pickaxe head at the mesh -X end. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round20.py`. Proof: `captures/pickaxe-audit-pass2/round-20/`.
 
 - **Pass 2 round 19** - Trail window uses the clip follow frame window. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round19.py`. Proof: `captures/pickaxe-audit-pass2/round-19/`.

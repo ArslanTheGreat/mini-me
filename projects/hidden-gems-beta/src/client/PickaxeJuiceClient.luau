@@ -223,6 +223,10 @@ local function shake(heavy: boolean)
 	if not Juice.on("shake") then
 		return
 	end
+	-- Pass 3 round 1: camera shake stays opt-in, the same /shake gate as the swing.
+	if player:GetAttribute("HG_CamShake") ~= true then
+		return
+	end
 	local character = state.character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
