@@ -1,3 +1,10 @@
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 02: unique classic outfits across town and Deep Well (TEST ONLY)**
+
+TownFolk walker_two reused fighter's shirt 6714776044 and pants 4128128295, so two people shared one classic outfit. Fix: walker_two now wears pants 5346881935, giving all eleven people unique shirt+pants pairs inside the allowed classic ids.
+test_npc_pass3_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:11] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4115 (TEST ONLY)**
