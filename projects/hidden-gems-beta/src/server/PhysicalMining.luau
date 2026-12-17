@@ -36,9 +36,23 @@ local REACH = PickaxeHit.REACH -- 13 studs, same as the tool Reach attribute and
 local remotesFolder: Folder? = nil
 local swingBound: RemoteEvent? = nil
 
+local REMOTE_NAMES = { "Swing", "Impact", "Pickup", "CorePop" }
+
+-- Pass 4 round 14: an existing folder can be missing a remote; fill only the missing ones.
+local function ensureRemotes(folder: Folder)
+	for _, name in ipairs(REMOTE_NAMES) do
+		if not folder:FindFirstChild(name) then
+			local ev = Instance.new("RemoteEvent")
+			ev.Name = name
+			ev.Parent = folder
+		end
+	end
+end
+
 local function miningRemotes(): Folder?
 	local folder = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
 	if folder then
+		ensureRemotes(folder)
 		remotesFolder = folder
 		return folder
 	end
@@ -46,13 +60,7 @@ local function miningRemotes(): Folder?
 		local made = Instance.new("Folder")
 		made.Name = "MineLifeRemotes"
 		made.Parent = game:GetService("ReplicatedStorage")
-		for _, name in ipairs({ "Swing", "Impact", "Pickup", "CorePop" }) do
-			if not made:FindFirstChild(name) then
-				local ev = Instance.new("RemoteEvent")
-				ev.Name = name
-				ev.Parent = made
-			end
-		end
+		ensureRemotes(made)
 		remotesFolder = made
 		print("[Mining] MineLifeRemotes made here: Swing, Impact, Pickup, CorePop")
 	end
