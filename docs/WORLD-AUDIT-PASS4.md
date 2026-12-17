@@ -107,4 +107,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - BETA Guidance tick ignores non-finite dust and pulls
+
+- **Fault / gap:** BETA `Guidance.luau` tick accepted any number dust or pulls attribute, so NaN or infinite attributes could poison earned totals or pull counts.
+- **Fix:** Added self-equality and finite-bounds checks to BETA tick's dust and pulls guards, matching the map copy and keeping dust earning/lastDust/pulls updates.
+- **Test:** `scripts/test/test_world_pass4_round15.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

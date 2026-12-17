@@ -1,3 +1,9 @@
+### [2026-12-17 14:56] FROM: BUCK
+
+**claim holds; world pass 4 round 15: BETA Guidance tick rejects non-finite dust and pulls (TEST ONLY)**
+
+BETA Guidance.luau tick now guards dust and pulls with finite checks matching map; dust accounting kept. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:54] FROM: BUCK
 
 **claim holds; world pass 4 round 14: BETA Guidance saves reset daily windows once (TEST ONLY)**
