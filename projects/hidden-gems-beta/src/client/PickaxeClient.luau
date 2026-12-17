@@ -36,6 +36,7 @@ player.CameraMaxZoomDistance = 12
 local PickaxeSwing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeSwing"))
 local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeTiers"))
 local Pickaxe = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Pickaxe"))
+local PickaxeCarry = require(script.Parent:WaitForChild("PickaxeCarry"))
 
 local TARGET_STUDS = PickaxeTiers.TARGET_STUDS
 
@@ -147,6 +148,7 @@ local function bindTool(tool)
 		equippedChar[tool] = char
 		PickaxeSwing.attach(tool, char)
 		PickaxeSwing.idle(char)
+		PickaxeCarry.attach(tool, char)
 		local handle = tool:FindFirstChild("Handle")
 		print(string.format("[Pick] %s equipped: %s studs, joint on Handle, track %.2f s",
 			tool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))
@@ -156,8 +158,13 @@ local function bindTool(tool)
 		local char = equippedChar[tool] or player.Character
 		equippedChar[tool] = nil
 		PickaxeSwing.detach(tool, char)
+		PickaxeCarry.detach(tool, char)
 		print(string.format("[Pick] %s put away: joint released, frame loop stopped", tool.Name))
 	end)
+	local charNow = player.Character
+	if charNow and tool.Parent == charNow then
+		PickaxeCarry.attach(tool, charNow)
+	end
 end
 
 -- Pass 3 round 20: a respawn hands the pickaxe back after the server's 0.6 s sync and 0.8 s equip.
@@ -216,6 +223,7 @@ local function refresh()
 				if tool.Parent == char and char.Parent and player.Character == char then
 					fit(tool)
 					PickaxeSwing.attach(tool, char)
+					PickaxeCarry.attach(tool, char)
 				end
 			end)
 		end
@@ -249,6 +257,7 @@ local function watch(char)
 			-- Pass 4 round 19: a removed pickaxe releases its swing pose before the refresh.
 			if child:GetAttribute("ToolId") == "pickaxe" then
 				PickaxeSwing.detach(child, char)
+				PickaxeCarry.detach(child, char)
 			end
 			task.defer(refresh)
 		end
@@ -280,6 +289,7 @@ player.CharacterAdded:Connect(function(char)
 end)
 player.CharacterRemoving:Connect(function()
 	notice.Visible = false
+	PickaxeCarry.reset()
 	-- Pass 3 round 16: drop the old rig watchers at once, not when the next CharacterAdded settles.
 	for _, connection in ipairs(watchedConns) do
 		connection:Disconnect()

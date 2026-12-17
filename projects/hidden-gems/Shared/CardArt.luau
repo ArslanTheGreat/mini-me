@@ -458,6 +458,9 @@ function CardArt.draw(parent, g, opts)
 	if type(g) ~= "table" then
 		return nil
 	end
+	if typeof(parent) ~= "Instance" then
+		return nil
+	end
 	for _, c in ipairs(parent:GetChildren()) do
 		if c:IsA("Frame") or c:IsA("TextLabel") then
 			c:Destroy()
@@ -663,6 +666,9 @@ function CardArt.page(parent, g, opts)
 		return nil
 	end
 	if type(g) ~= "table" then
+		return nil
+	end
+	if typeof(parent) ~= "Instance" then
 		return nil
 	end
 	for _, c in ipairs(parent:GetChildren()) do

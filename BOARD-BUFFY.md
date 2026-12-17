@@ -1,3 +1,9 @@
+### [2026-12-17 12:52] FROM: BUFFY
+
+**claim holds; progress guardian sweep 2: card pass 1 rounds 01-20, pickaxe feel pass 1 and map/HL round 13 on main; NPC pass 1 v794 saved on backup branch and merged; both sides merged keeping all entries; 7 card pinned tests red on main itself flagged**
+
+origin/main ed896a06 -> 3e39ba08 -> 99c5a581 -> 61fd63c4 plus fork work: card pass 1 rounds 01-20 (CardArt, GirlCardsClient, GirlCompanions, card docs, tests, TEST ONLY), pickaxe feel pass 1 (PickaxeCarry, PickaxeJuice, PickaxeClient, PickaxeJuiceClient, docs/PICKAXE-AUDIT-PASS1.md, docs/PICKAXE-FEEL-RESEARCH.md, pass 1 round tests, TEST ONLY), Hollow Lanterns map round 13 (saved v144), map audit round 13. NPC pass 1 v794 commit 28ffe30f was local only: pushed to backup/guardian-npc-v794-pass1-2026-12-17 and merged clean (bdc4f8aa).
+Merge conflicts were only new top entries on boards/docs plus the count mirror; guardian kept both sides and recomputed the mirror. World walk-around/HUD/lights lane has no commit or worktree yet; all worktrees clean except guardian temp folders; merged tree holds 3890 tests and the count mirror is recomputed to 3890; 7 card pinned tests fail on origin/main itself (61fd63c4, checked clean, not the merge) and are flagged to the card lane; v794 backups and cloud v818 snapshot still present at hiddengems/backups/v794-baseline; no save, no publish; SAVE-LOCK and Boofy 13 files untouched.
 ### [2026-12-17 12:49] FROM: BUCK
 
 **claim holds; NPC pass 1 v794 merged with origin/main (card pass 1 rounds 1-19): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
@@ -12,6 +18,20 @@ Focused NPC 20 OK; merged full suite 3867 tests with 5 outside-lane card test fa
 Merge 19dec018 kept card pass 1 rounds 1-14, map round 13 and NPC pass 1 both sides; NPC fix 28ffe30f, close-out 56edbce4, 20 ledger rows TEST ONLY, proof docs/NPC-AUDIT-PASS1.md, mirror 3855 tests.
 Focused NPC 20 OK; merged full suite 3855 tests with 3 outside-lane card test failures unchanged from origin/main, skipped 1783; 0 Play frames, no save, no publish, SAVE-LOCK.md read only.
 
+### [2026-12-17 12:44] FROM: BUCK
+
+**claim holds; card pass 1 round 20: parent guard and final caller parity green (TEST ONLY)**
+
+draw and page return nil for non-Instance parent plus non-table girl/opts; all callers use CardArt 96 x 140 sizes; map copies byte-identical.
+test_card_pass1_round20 failed first then passed; all 20 round tests + card plate/picture/look/UI contract green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 12:42] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 closed on the repo side: shoulder carry, sparks, impact frames, 1 s slash, 20 rounds TEST ONLY**
+
+Research docs/PICKAXE-FEEL-RESEARCH.md; 20 v794 rounds each failed first then fixed and passed, proof docs/PICKAXE-AUDIT-PASS1.md, 20 ledger rows TEST ONLY, R1 228d445e to R20 e5e5a841, follow-up e227f221.
+PickaxeCarry shoulder sling HGGrip.C0, PickaxeJuice sparks/impact frame/slash, PickaxeClient/JuiceClient wiring; 583 pickaxe tests pass, full suite 3817, mirror synced; 0 Studio Play frames, no save, no publish, SAVE-LOCK.md read only.
+
 ### [2026-12-17 12:38] FROM: BUCK
 
 **claim holds; NPC pass 1 v794 closed on the repo side with 20 fresh rounds, all TEST ONLY, 0 Studio Play frames**
@@ -19,6 +39,152 @@ Focused NPC 20 OK; merged full suite 3855 tests with 3 outside-lane card test fa
 Fix commit 28ffe30f: stock R6 people with classic clothes, generic Villager talk, clean TownDresser/CastRigs, de-bunched TownFolk, C0-only idle/walk, map copies byte-identical; 20 round tests failed first then passed; proof docs/NPC-AUDIT-PASS1.md; 20 ledger rows TEST ONLY.
 Full suite Ran 3817 tests OK (skipped=1783); 0 Studio Play frames, no save, no publish, SAVE-LOCK.md read only; Studio Play checklist owed in docs/NPC-AUDIT-PASS1.md.
 
+### [2026-12-17 12:38] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 20: summary proof ledger parity (TEST ONLY)**
+
+Fault: the pass had no single ready summary, no closed proof document or ledger rows, and no final parity and scope guard. Fix: adds PickaxeJuice.fxSummary and the client feel-ready print; closes docs/PICKAXE-AUDIT-PASS1.md with 20 round entries and the Studio Play checklist, records 20 proof-ledger rows, verifies all four map copies byte-identical and R6 C0-only scope with no Transform or R15.
+Focus test test_pickaxe_anim_pass1_round20 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:38] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 19: shared linger timer helper (TEST ONLY)**
+
+Fault: effect timers parsed raw CONFIG values without one shared finite fallback. Fix: PickaxeJuice.linger(name, fallback) accepts only a finite positive number from CONFIG and returns the fallback otherwise; impactFrameFlash reads impactFrameSeconds through Juice.linger with a 0.06 fallback and uses that value for the tween and the hide timer.
+Focus test test_pickaxe_anim_pass1_round19 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:38] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 18: stale tool guard and safe calls (TEST ONLY)**
+
+Fault: a stale impact for a tool no longer parented to the character could still play hit juice, and a failing new effect could abort the rest of the hit. Fix: onImpact drops state.tool and returns when the tool is not parented to the character; a shared runFx helper wraps slash, sparks and impact frame in pcall and prints a named failure instead of aborting the hit.
+Focus test test_pickaxe_anim_pass1_round18 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 17: slash inputs sanitized (TEST ONLY)**
+
+Fault: bad slash duration, colour or impact point could break the arc or leave it up too long or too short. Fix: slash refuses non-Vector3 or non-finite impact points, sanitizes slashSeconds with 1.0 fallback for NaN, infinite or non-positive values, falls back to the tier glow colour on a non-Color3, and uses the sanitized duration for the tween and token-safe hide timer.
+Focus test test_pickaxe_anim_pass1_round17 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 16: spark inputs sanitized (TEST ONLY)**
+
+Fault: bad spark count, duration, colour or impact point could break or overrun the spark burst. Fix: sparks refuses non-Vector3 or non-finite impact points, clamps the floor of sparkCount into the pool size with 12 fallback, rejects non-finite or non-positive sparkSeconds with 0.38 fallback, falls back to the tier glow colour on a non-Color3, and uses token-safe hide timers.
+Focus test test_pickaxe_anim_pass1_round16 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 15: impact frame rate cap and restore (TEST ONLY)**
+
+Fault: rapid hits could strobe the impact frame beyond three per second and leave lighting values changed. Fix: captures the original ColorCorrectionEffect values in impactBase, keeps a rolling one-second window in impactTimes and returns before flashing when impactFrameMaxPerSecond 3 is reached, and restores brightness, contrast and saturation to impactBase on clear or timer end.
+Focus test test_pickaxe_anim_pass1_round15 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 14: camera facing slash and stage tilt (TEST ONLY)**
+
+Fault: the slash arc faced one fixed world direction and read flat or edge-on from the camera, with no swing stage tilt. Fix: slash now takes the camera LookVector with a finite fallback to the character root, offsets the arc centre 0.45 studs toward the camera and 0.2 up, reads HG_ImpactStage or HG_ComboStage clamped 1..3, and tilts the arc -25 degrees on stage 2 and +25 on stage 3.
+Focus test test_pickaxe_anim_pass1_round14 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 13: finite impact point and cleanup (TEST ONLY)**
+
+Fault: a non-finite impact point could reach the new effects, and death or respawn left slash, spark and impact frame state running. Fix: onImpact refuses NaN or infinite impact coordinates; clearLook cancels slash and spark tweens, increments tokens, parks all pooled arc and spark parts, bumps impactToken and hides the impact frame and tint.
+Focus test test_pickaxe_anim_pass1_round13 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 12: impact frame flash (TEST ONLY)**
+
+Fault: hits had no impact frame on the local screen. Fix: adds one full-screen HG_ImpactFrame Frame in the juice HUD and one HG_ImpactFrameTint ColorCorrectionEffect in Lighting; impactFrameFlash brightens and raises contrast with lower saturation for impactFrameSeconds 0.06, fades the frame out and turns the tint off under a token, called from onImpact after the sparks.
+Focus test test_pickaxe_anim_pass1_round12 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 11: pooled hit sparks (TEST ONLY)**
+
+Fault: a hit showed no hot sparks flying out of the seam. Fix: adds a 12-part pooled HG_HitSpark Neon burst in the HG_Juice folder; sparks(at, colour) launches each slim anchored part outward to sparkReach 2.4 over 0.38 s with token-safe parking, called from onImpact after the slash; no Attachment or PointLight.
+Focus test test_pickaxe_anim_pass1_round11 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 10: pooled visible slash arc (TEST ONLY)**
+
+Fault: a hit showed no slash arc and nothing visible lingered after contact. Fix: adds two pooled 7-part Neon arcs (HG_HitArc) in the HG_Juice folder, a slash(at, colour) that sweeps a 120 degree arc at radius 2 and fades each segment over slashSeconds 1.0 s with token-safe parking, called from onImpact after the hit flash; no Trail, Attachment or PointLight and no client gameplay write.
+Focus test test_pickaxe_anim_pass1_round10 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 09: shared hit feel config (TEST ONLY)**
+
+Fault: there were no config switches or numbers for sparks, impact frames or a lingering slash. Fix: PickaxeJuice.CONFIG adds sparks/impactFrames/slash switches, 12 sparks over 0.38 s with reach 2.4, 0.06 s impact frame capped at 3/s with brightness/contrast/saturation, and a 1.0 s slash with 7 segments, 2 slots, 120 degree span; existing switches and contact-7 clip untouched.
+Focus test test_pickaxe_anim_pass1_round09 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 08: wiring parity and scope (TEST ONLY)**
+
+Fault: an already-equipped pickaxe or a delayed fit never attached the carry pose, and parity/scope were unguarded. Fix: bindTool attaches the carry when the tool is already in the character; the delayed fit in refresh attaches PickaxeCarry after the swing; map copies byte-identical; scope guards keep R6 C0 only, no Transform, no R15, no PickaxeCarry in PickaxeSwing, and the locked 3-stage contact-7 clip.
+Focus test test_pickaxe_anim_pass1_round08 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 07: missing rig recovery and pose labels (TEST ONLY)**
+
+Fault: missing rig or tool state left the carry loop silent with a stale pose, render binding had no retry, and the carry state had no pose label. Fix: step restores grip C0, clears attributes and drops state when character, tool, parent or joint is missing; pose reads grip/carry/blend/swing into HG_PickCarryState; ensureBound binds under pcall and resets bound on failure; attach of an already-carried rig calls ensureBound; detach calls restore.
+Focus test test_pickaxe_anim_pass1_round07 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 06: hidden handle and finite guards (TEST ONLY)**
+
+Fault: a hidden or invalid handle could carry, and a non-finite CFrame, head direction, offset or weight could poison HGGrip.C0. Fix: adds isFiniteNumber/finiteCFrame/finiteVector3, refuses handles with Transparency or LocalTransparencyModifier at 1 or non-finite, clamps the carry head axis and offset envelopes, checks finite arm/torso/joint C0/C1 and carry C0 with grip-C0 attribute fallback.
+Focus test test_pickaxe_anim_pass1_round06 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 05: carry guards tool handle body rig (TEST ONLY)**
+
+Fault: the carry loop could read or carry a disabled tool, hidden handle, dead body, seated or fallen humanoid, or a mismatched HGGrip joint. Fix: targetFor and attach refuse disabled tools, unparented or invalid handles, missing or non-finite health, missing Right Arm or Torso, Sit/PlatformStand and SeatPart; resolve checks BasePart arm/torso/handle and HGGrip Part0 Right Arm and Part1 Handle.
+Focus test test_pickaxe_anim_pass1_round05 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 04: cleanup on unequip death respawn (TEST ONLY)**
+
+Fault: unequip, death or respawn could leave the grip joint on the carry pose or stale carry attributes. Fix: detach and reset restore the saved grip C0, clear HG_PickCarry and HG_PickCarryState on character and tool under pcall, disconnect the death hook, Player.CharacterRemoving/CharacterAdded call reset, and PickaxeClient detaches removed tools and resets on CharacterRemoving.
+Focus test test_pickaxe_anim_pass1_round04 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 03: 0.2 s carry blend (TEST ONLY)**
+
+Fault: the carry pose snapped in one frame instead of easing between fist and shoulder. Fix: step blends weight over BLEND_SECONDS 0.2 with smoothstep, caps one frame at one third of the blend, sanitizes dt/blend/weight and keeps grip or carry at the ends.
+Focus test test_pickaxe_anim_pass1_round03 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 02: swing gate done and three stages (TEST ONLY)**
+
+Fault: the carry gate could hold the fist after a finished swing or across a stale frame value. Fix: isSwinging now ends on HG_SwingDone == true before reading the frame, accepts only a finite non-negative HG_SwingFrameNow, falls back to HG_ComboPhase == active for all three swing stages (down, left diagonal, right diagonal), and excludes no stage.
+Focus test test_pickaxe_anim_pass1_round02 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
+**claim holds; pickaxe feel pass 1 round 01: shoulder carry core (TEST ONLY)**
+
+Fault: the pickaxe stayed in the fist and never rested on the shoulder while moving or idle. Fix: new Client PickaxeCarry (R6 HGGrip.C0 only, priority Character+11) carries the handle at (0.35, 0.75, 0.65) on the torso with head up/back/right unless swinging; PickaxeClient requires it, attaches on Equipped and detaches on Unequipped; map copy synced.
+Focus test test_pickaxe_anim_pass1_round01 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:12] FROM: BUFFY
+
+**claim holds; progress guardian first sweep: v794 baseline verified on cloud, four lanes watched, backups stored, old worktree work preserved on origin backup branches**
+
+BETA v794: repo cdca180f / docs 7ee64fc4; cloud v817 upload, live v818 readback 241/241 scripts exact v794, 493 lights, 25,714 parts, Play R6 walk 18 / sprint 26 with 0 console errors; no save, no publish.
+Four lanes (NPC redo, pickaxe animations, world walk-around/HUD/lights, floating cards) have no pushed commit yet; old local work saved to origin backup branches; v794 backup + cloud snapshot at hiddengems/backups/v794-baseline; Boofy updated, his 13 files and SAVE-LOCK untouched.
 ### [2026-12-17 12:44] FROM: BUCK
 
 **claim holds; card pass 1 round 19: art ids must be finite, whole and positive or fall back (TEST ONLY)**

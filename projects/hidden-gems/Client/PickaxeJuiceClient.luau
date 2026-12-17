@@ -18,6 +18,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local CollectionService = game:GetService("CollectionService")
+local Lighting = game:GetService("Lighting")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -34,6 +35,26 @@ gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
 gui.DisplayOrder = 8
 gui.Parent = playerGui
+
+local impactFrame = Instance.new("Frame")
+impactFrame.Name = "HG_ImpactFrame"
+impactFrame.Size = UDim2.fromScale(1, 1)
+impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
+impactFrame.BackgroundTransparency = 1
+impactFrame.BorderSizePixel = 0
+impactFrame.Visible = false
+impactFrame.Active = false
+impactFrame.Parent = gui
+local impactTint = Instance.new("ColorCorrectionEffect")
+impactTint.Name = "HG_ImpactFrameTint"
+impactTint.Enabled = false
+impactTint.Parent = Lighting
+local impactBase = {
+	Brightness = impactTint.Brightness,
+	Contrast = impactTint.Contrast,
+	Saturation = impactTint.Saturation,
+}
+local impactTimes = {}
 
 -- one folder for every part this file makes, so cleanup is one destroy
 local function fxFolder(): Folder
@@ -70,6 +91,18 @@ local function poolIntact(): boolean
 			return false
 		end
 	end
+	for _, slot in ipairs(hitPool.slash) do
+		for _, part in ipairs(slot.parts) do
+			if not part.Parent then
+				return false
+			end
+		end
+	end
+	for _, slot in ipairs(hitPool.sparks) do
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
 	return true
 end
 
@@ -78,7 +111,7 @@ local function ensurePool()
 	if hitPool and hitPool.folder == folder and poolIntact() then
 		return hitPool
 	end
-	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0 }
+	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {} }
 
 	local ball = Instance.new("Part")
 	ball.Name = "HG_HitFlash"
@@ -146,6 +179,42 @@ local function ensurePool()
 
 		table.insert(made.numbers, { part = host, billboard = billboard, label = label, token = 0, tween = nil, labelTween = nil })
 	end
+	for _ = 1, CONFIG.slashSlots do
+		local slot = { parts = {}, tweens = {}, token = 0 }
+		for _ = 1, CONFIG.slashSegments do
+			local arc = Instance.new("Part")
+			arc.Name = "HG_HitArc"
+			arc.Size = Vector3.new(CONFIG.slashLength, CONFIG.slashThickness, CONFIG.slashDepth)
+			arc.CFrame = PARK
+			arc.Color = Color3.new(1, 1, 1)
+			arc.Material = Enum.Material.Neon
+			arc.Transparency = 1
+			arc.Anchored = true
+			arc.CanCollide = false
+			arc.CanQuery = false
+			arc.CanTouch = false
+			arc.CastShadow = false
+			arc.Parent = folder
+			table.insert(slot.parts, arc)
+		end
+		table.insert(made.slash, slot)
+	end
+	for _ = 1, CONFIG.sparkCount do
+		local spark = Instance.new("Part")
+		spark.Name = "HG_HitSpark"
+		spark.Size = Vector3.new(0.07, 0.07, 0.42)
+		spark.CFrame = PARK
+		spark.Color = Color3.fromRGB(255, 226, 166)
+		spark.Material = Enum.Material.Neon
+		spark.Transparency = 1
+		spark.Anchored = true
+		spark.CanCollide = false
+		spark.CanQuery = false
+		spark.CanTouch = false
+		spark.CastShadow = false
+		spark.Parent = folder
+		table.insert(made.sparks, { part = spark, token = 0, tween = nil })
+	end
 	hitPool = made
 	return made
 end
@@ -160,6 +229,8 @@ local state = {
 	-- hit event unplugged.
 	characterConnections = {},
 	remoteConnections = {},
+	nextSlash = 0,
+	impactToken = 0,
 	shakeToken = 0,
 }
 
@@ -242,7 +313,40 @@ local function clearLook()
 				end
 			end
 		end
+		for _, slot in ipairs(p.slash or {}) do
+			slot.token += 1
+			for _, tween in ipairs(slot.tweens) do
+				pcall(function()
+					tween:Cancel()
+				end)
+			end
+			table.clear(slot.tweens)
+			for _, arc in ipairs(slot.parts) do
+				if arc.Parent then
+					arc.Transparency = 1
+					arc.CFrame = PARK
+				end
+			end
+		end
+		for _, slot in ipairs(p.sparks or {}) do
+			slot.token += 1
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			if slot.part and slot.part.Parent then
+				slot.part.Transparency = 1
+				slot.part.CFrame = PARK
+			end
+		end
 	end
+	state.impactToken += 1
+	impactFrame.Visible = false
+	impactFrame.BackgroundTransparency = 1
+	impactTint.Brightness = impactBase.Brightness
+	impactTint.Contrast = impactBase.Contrast
+	impactTint.Saturation = impactBase.Saturation
+	impactTint.Enabled = false
 end
 
 -- ---------------------------------------------------------------- the tier look
@@ -273,6 +377,175 @@ local function profileNow()
 end
 
 -- ---------------------------------------------------------------- the hit
+
+local function slash(at: Vector3, colour: Color3)
+	if not Juice.on("slash") then
+		return
+	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
+	local made = ensurePool()
+	if not made.slash or #made.slash == 0 then
+		return
+	end
+	local seconds = tonumber(CONFIG.slashSeconds) or 1.0
+	if seconds ~= seconds or seconds <= 0 or math.abs(seconds) == math.huge then
+		seconds = 1.0
+	end
+	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
+	state.nextSlash = state.nextSlash % #made.slash + 1
+	local slot = made.slash[state.nextSlash]
+	slot.token += 1
+	local token = slot.token
+	for _, tween in ipairs(slot.tweens) do
+		pcall(function()
+			tween:Cancel()
+		end)
+	end
+	table.clear(slot.tweens)
+	local span = math.rad(CONFIG.slashSpanDeg)
+	local count = #slot.parts
+	local character = state.character
+	local camera = workspace.CurrentCamera
+	local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+	if typeof(look) ~= "Vector3" or look.X ~= look.X or look.Y ~= look.Y or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Y) == math.huge or math.abs(look.Z) == math.huge or look.Magnitude < 0.05 then
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		look = if root then root.CFrame.LookVector else Vector3.new(0, 0, -1)
+	end
+	local center = at - look * 0.45 + Vector3.new(0, 0.2, 0)
+	local stage = 1
+	if character then
+		local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage")
+		stage = tonumber(rawStage) or 1
+		if stage ~= stage or stage == math.huge or stage == -math.huge then
+			stage = 1
+		end
+		stage = math.clamp(math.floor(stage), 1, 3)
+	end
+	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
+	local basis = CFrame.lookAt(center, center + look) * CFrame.Angles(0, 0, math.rad(tiltDeg))
+	for i, arc in ipairs(slot.parts) do
+		local t = if count > 1 then (i - 1) / (count - 1) else 0.5
+		local theta = -span / 2 + span * t
+		local radial = Vector3.new(math.sin(theta), math.cos(theta), 0)
+		arc.CFrame = basis * CFrame.new(radial.X * CONFIG.slashRadius, radial.Y * CONFIG.slashRadius, -0.08) * CFrame.Angles(0, 0, -theta)
+		arc.Color = safeColour
+		arc.Transparency = 0.08
+		local tween = TweenService:Create(arc, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Transparency = 1,
+		})
+		table.insert(slot.tweens, tween)
+		tween:Play()
+	end
+	task.delay(seconds + 0.05, function()
+		if slot.token == token then
+			for _, arc in ipairs(slot.parts) do
+				if arc.Parent then
+					arc.Transparency = 1
+					arc.CFrame = PARK
+				end
+			end
+		end
+	end)
+end
+
+local function sparks(at: Vector3, colour: Color3)
+	if not Juice.on("sparks") then
+		return
+	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
+	local made = ensurePool()
+	local count = tonumber(CONFIG.sparkCount) or 12
+	if count ~= count or math.abs(count) == math.huge then
+		count = 12
+	end
+	count = math.clamp(math.floor(count), 1, #made.sparks)
+	local seconds = tonumber(CONFIG.sparkSeconds) or 0.38
+	if seconds ~= seconds or seconds <= 0 or math.abs(seconds) == math.huge then
+		seconds = 0.38
+	end
+	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
+	for i = 1, count do
+		local slot = made.sparks[i]
+		if slot then
+			local spark = slot.part
+			slot.token += 1
+			local token = slot.token
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			local dir = Vector3.new(math.random(-10, 10) / 10, math.random(1, 10) / 10, math.random(-10, 10) / 10)
+			if dir.Magnitude < 0.05 then
+				dir = Vector3.new(0, 1, 0)
+			end
+			dir = dir.Unit
+			spark.Size = Vector3.new(0.07, 0.07, 0.42)
+			spark.CFrame = CFrame.lookAt(at + dir * 0.15, at + dir * 0.65)
+			spark.Color = safeColour
+			spark.Transparency = 0
+			slot.tween = TweenService:Create(spark, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				CFrame = CFrame.lookAt(at + dir * CONFIG.sparkReach, at + dir * (CONFIG.sparkReach + 0.5)),
+				Transparency = 1,
+			})
+			slot.tween:Play()
+			task.delay(seconds + 0.05, function()
+				if slot.token == token and spark and spark.Parent then
+					spark.Transparency = 1
+					spark.CFrame = PARK
+				end
+			end)
+		end
+	end
+end
+
+local function impactFrameFlash()
+	if not Juice.on("impactFrames") then
+		return
+	end
+	local clockNow = os.clock()
+	local kept = {}
+	for _, stamp in ipairs(impactTimes) do
+		if clockNow - stamp < 1 then
+			table.insert(kept, stamp)
+		end
+	end
+	impactTimes = kept
+	if #impactTimes >= CONFIG.impactFrameMaxPerSecond then
+		return
+	end
+	table.insert(impactTimes, clockNow)
+	local seconds = Juice.linger("impactFrameSeconds", 0.06)
+	state.impactToken += 1
+	local token = state.impactToken
+	impactFrame.Visible = true
+	impactFrame.BackgroundTransparency = 0.12
+	impactTint.Brightness = CONFIG.impactFrameBrightness
+	impactTint.Contrast = CONFIG.impactFrameContrast
+	impactTint.Saturation = CONFIG.impactFrameSaturation
+	impactTint.Enabled = true
+	TweenService:Create(impactFrame, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
+	task.delay(seconds, function()
+		if state.impactToken ~= token then
+			return
+		end
+		impactFrame.Visible = false
+		impactFrame.BackgroundTransparency = 1
+		impactTint.Brightness = impactBase.Brightness
+		impactTint.Contrast = impactBase.Contrast
+		impactTint.Saturation = impactBase.Saturation
+		impactTint.Enabled = false
+	end)
+end
 
 local function shake(heavy: boolean)
 	if not Juice.on("shake") then
@@ -723,11 +996,21 @@ local lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = nil, nil
 -- Pass 9 round 14: remember whether the last impact was the break echo, even after a lag longer than 0.05 s.
 local lastImpactBreaking = nil
 
+local function runFx(name: string, fn, ...)
+	local ok, err = pcall(fn, ...)
+	if not ok then
+		print(string.format("[Juice] %s failed: %s", name, tostring(err)))
+	end
+end
+
 local function onImpact(at, _tier, hitColour, breaking)
 	if not CONFIG.enabled then
 		return
 	end
 	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
 		return
 	end
 	local character = state.character
@@ -741,6 +1024,10 @@ local function onImpact(at, _tier, hitColour, breaking)
 	end
 	-- Pass 6 round 16: a late Impact after the pickaxe is put away must not play hit juice.
 	if not state.tool then
+		return
+	end
+	if state.tool.Parent ~= character then
+		state.tool = nil
 		return
 	end
 	local now = os.clock()
@@ -765,6 +1052,9 @@ local function onImpact(at, _tier, hitColour, breaking)
 	end
 	local colour = if typeof(hitColour) == "Color3" then hitColour else profileNow().glow
 	flash(at, colour)
+	runFx("slash", slash, at, colour)
+	runFx("sparks", sparks, at, colour)
+	runFx("impact frame", impactFrameFlash)
 	local chipsOk, chipsErr = pcall(chips, at, colour)
 	if not chipsOk then
 		print("[Juice] chips failed: " .. tostring(chipsErr))
@@ -918,5 +1208,6 @@ end)
 
 print(string.format("[Juice] ready: %s, hit juice only, %d tier profiles",
 	if CONFIG.enabled then "on" else "off", #Juice.ORDER))
+print("[Juice] feel ready: " .. Juice.fxSummary())
 
 return "PickaxeJuiceClient ready"
