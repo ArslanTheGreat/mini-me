@@ -1,5 +1,13 @@
 ### [2026-12-17 05:00] FROM: BUCK
 
+**claim holds; movement audit pass 22 round 10: Parkour step state.dir and vault direction normalize huge finite vectors (TEST ONLY)**
+
+Fault: Parkour.step copied a huge finite state.dir straight through and the vault branch copied vaultDir components without normalizing, so a vault arc or slide could carry a 1e200 direction and send the body far off the map.
+Fix: The step fallback now scales state.dir by its largest component and normalizes dx, dz into a unit vector after the existing fallback line. The vault branch keeps the existing sanitized vx, vz line, then scales and normalizes vx, vz into state.dir; zero vaultDir still falls back to 0, -1.
+Checks: focused `test_movement_pass22` round 10 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:00] FROM: BUCK
+
 **claim holds; movement audit pass 22 round 09: Parkour.wallTilt normalizes huge finite wall normals before the square root (TEST ONLY)**
 
 Fault: Parkour.wallTilt squared nx, ny and nz directly; a wall normal with components around 1e200 overflowed the squares to infinity, up became 0 and a 45 degree sloped wall read tilt 0 and could start a climb.

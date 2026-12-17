@@ -75,3 +75,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** stand at a sloped wall with a probe normal such as 1e200, 1e200, 0: wallTilt reads about 45 degrees and the climb and wall run rules refuse it as before; a flat vertical wall still reads 0 and a floor still reads 90.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 10 - Parkour step state.dir and vault direction normalize huge finite vectors (fix)
+**Roasted:** Parkour.step copied a huge finite state.dir straight through and the vault branch copied vaultDir components without normalizing, so a vault arc or slide could carry a 1e200 direction and send the body far off the map.
+**Fixed:** The step fallback now scales state.dir by its largest component and normalizes dx, dz into a unit vector after the existing fallback line. The vault branch keeps the existing sanitized vx, vz line, then scales and normalizes vx, vz into state.dir; zero vaultDir still falls back to 0, -1.
+**Verified:** TEST ONLY. Round 10 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** start a vault with a probe vaultDir of 1e200, 0: the vault moves 1 stud per speed step along +X, not 1e200 and not zero; slide or ground step with a huge finite state.dir moves along a unit direction and the body stays on the map.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

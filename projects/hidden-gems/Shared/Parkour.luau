@@ -260,6 +260,10 @@ function Parkour.step(state, input, dt)
 	local dz = tonumber(state.dir.z) or 0; if dz ~= dz or math.abs(dz) == math.huge then dz = 0 end
 	if dx == 0 and dz == 0 then dx, dz = 0, -1 end
 	state.dir = { x = dx, z = dz }
+	local dirScale = math.max(math.abs(dx), math.abs(dz))
+	dx, dz = dx / dirScale, dz / dirScale
+	local dirMag = math.sqrt(dx * dx + dz * dz)
+	state.dir = { x = dx / dirMag, z = dz / dirMag }
 	if type(state.boosting) ~= "boolean" then state.boosting = false end
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
@@ -396,6 +400,10 @@ function Parkour.step(state, input, dt)
 				local vz = tonumber(state.vaultDir.z) or 0; if vz ~= vz or math.abs(vz) == math.huge then vz = 0 end
 				if vx == 0 and vz == 0 then vx, vz = 0, -1 end
 				state.dir = { x = vx, z = vz }
+				local vaultScale = math.max(math.abs(vx), math.abs(vz))
+				vx, vz = vx / vaultScale, vz / vaultScale
+				local vaultMag = math.sqrt(vx * vx + vz * vz)
+				state.dir = { x = vx / vaultMag, z = vz / vaultMag }
 			end
 		end
 	elseif state.mode == "dash" then
