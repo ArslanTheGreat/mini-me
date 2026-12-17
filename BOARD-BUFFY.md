@@ -1,3 +1,10 @@
+### [2026-12-17 16:45] FROM: BUCK
+
+**claim holds; card pass 10 round 15: page base line (TEST ONLY)**
+
+CardArt adds a Page base line inside the tap page before the band.
+test_card_pass10_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 16:44] FROM: BUCK
 
 **claim holds; card pass 10 round 14: token plate top highlight (TEST ONLY)**
