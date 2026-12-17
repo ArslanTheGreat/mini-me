@@ -1,5 +1,11 @@
 ### [2026-12-17 01:49] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 18: Landing rejects non-finite speed and health (TEST ONLY)**
+
+classify and damage now reject non-finite speed as none and zero damage; flash rejects non-finite health; heightFor returns zero for non-finite speed; the watcher only records finite downward velocity.
+
+### [2026-12-17 01:49] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 17: StancePoseRunner and MoveStride step aside for parkour moves (TEST ONLY)**
 
 StancePoseRunner.readStance now returns stand for HG_Vault, HG_Slide, HG_Roll, HG_Dash and HG_WallRun as well as climb; MoveStride.stanceAllows rejects slide, roll, dash and wall run too.

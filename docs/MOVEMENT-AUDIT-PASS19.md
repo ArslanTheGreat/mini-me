@@ -137,3 +137,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 17 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 18 - Landing rejects non-finite speed and health (fix)
+**Roasted:** Landing.classify, damage, flash and heightFor used math.abs on raw speed and health. NaN comparisons were false, so classify returned small, damage could return NaN, flash could build a NaN pulse, heightFor returned NaN, and the watcher accepted infinite downward velocity.
+**Fixed:** classify and damage now reject non-finite speed as none and zero damage; flash rejects non-finite health; heightFor returns zero for non-finite speed; the watcher only records finite downward velocity.
+**Verified:** TEST ONLY. Round 18 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

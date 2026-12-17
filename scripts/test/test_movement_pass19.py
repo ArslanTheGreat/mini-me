@@ -212,3 +212,15 @@ class MovementPass19Test(unittest.TestCase):
             self.assertIn('player:GetAttribute("' + attr + '") == true or character:GetAttribute("' + attr + '") == true', st)
         self.same_map_copy(STANCE, MAP_STANCE)
         self.same_map_copy(STRIDE, MAP_STRIDE)
+
+    def test_round18_landing_rejects_nonfinite_speed_and_health(self) -> None:
+        l = self.landing
+        for needle in (
+            'local s = tonumber(speedDown) or 0; if s ~= s or math.abs(s) == math.huge then return "none" end',
+            'local s = tonumber(speedDown) or 0; if s ~= s or math.abs(s) == math.huge then return 0 end',
+            'local b = tonumber(before); local a = tonumber(after); if b == nil or a == nil or b ~= b or a ~= a or math.abs(b) == math.huge or math.abs(a) == math.huge then return nil end',
+            'local s = tonumber(speedDown) or 0; if s ~= s or math.abs(s) == math.huge then return 0 end; return (math.abs(s) ^ 2) / (2 * 196.2)',
+            'if type(vy) == "number" and vy == vy and math.abs(vy) ~= math.huge and vy < 0 then',
+        ):
+            self.assertIn(needle, l)
+        self.same_map_copy(LANDING, MAP_LANDING)

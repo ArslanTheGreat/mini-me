@@ -51,7 +51,8 @@ function Landing.classify(speedDown): string
 	if not Landing.CFG.on then
 		return "none"
 	end
-	local s = math.abs(speedDown or 0)
+	local s = tonumber(speedDown) or 0; if s ~= s or math.abs(s) == math.huge then return "none" end
+	s = math.abs(s)
 	if s >= Landing.CFG.medium then
 		return "heavy"
 	elseif s >= Landing.CFG.small then
@@ -80,7 +81,8 @@ function Landing.damage(speedDown): number
 	if not C.on then
 		return 0
 	end
-	local s = math.abs(speedDown or 0)
+	local s = tonumber(speedDown) or 0; if s ~= s or math.abs(s) == math.huge then return 0 end
+	s = math.abs(s)
 	if s < C.damage.from then
 		return 0
 	end
@@ -94,7 +96,8 @@ function Landing.flash(before, after)
 	if not C.on or before == nil or after == nil then
 		return nil
 	end
-	local drop = (before or 0) - (after or 0)
+	local b = tonumber(before); local a = tonumber(after); if b == nil or a == nil or b ~= b or a ~= a or math.abs(b) == math.huge or math.abs(a) == math.huge then return nil end
+	local drop = b - a
 	if drop <= 0 then
 		return nil
 	end
@@ -107,7 +110,7 @@ end
 
 -- How far the fall was, in studs, from the speed down. The doc uses it to show the cap height.
 function Landing.heightFor(speedDown): number
-	return (math.abs(speedDown or 0) ^ 2) / (2 * 196.2)
+	local s = tonumber(speedDown) or 0; if s ~= s or math.abs(s) == math.huge then return 0 end; return (math.abs(s) ^ 2) / (2 * 196.2)
 end
 
 -- ---------------------------------------------------------------- the place side
@@ -270,7 +273,7 @@ function Landing.start(player)
 				return
 			end
 			local vy = root.AssemblyLinearVelocity.Y
-			if vy < 0 then
+			if type(vy) == "number" and vy == vy and math.abs(vy) ~= math.huge and vy < 0 then
 				state.fallSpeed = math.max(state.fallSpeed or 0, -vy)
 			end
 		end)
