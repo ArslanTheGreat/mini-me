@@ -1,3 +1,33 @@
+### [2026-12-17 13:19] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3957 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3957; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:11] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3948 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3948; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:10] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3948 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3948; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:09] FROM: BUCK
+
+**claim holds; world pass 2 round 01 merged with current main (card pass 2 round 07, NPC pass 1 sync): mirror 3943 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; card round 07 and NPC pass 1 sync kept; mirror synced to 3943; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:07] FROM: BUCK
+
+**claim holds; world pass 2 round 01: Deep Well pull buttons respond to touch (TEST ONLY)**
+
+Replaced mouse-only MouseButton1Down/Up in DeepWellClient with InputBegan/InputEnded filtered to Touch or MouseButton1, keeping the 0.94 press and 1.05 release tweens. Both BETA and map copies updated; map layout differences kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:17] FROM: BUCK
 
 **claim holds; card pass 2 round 20: safe column gap guard and final polish guard (TEST ONLY)**
@@ -94,8 +124,8 @@ test_card_pass2_round08 failed first then passed; pass 1 round 12 green; TEST ON
 
 **claim holds; progress guardian sweep 3: world audit pass 1 and card pass 2 on main, 7 card test failures gone, NPC close-out pushed to main**
 
-origin/main 7de0fae3 -> e0000a44 -> 48dc4d1f -> 250830a7: world audit pass 1 (20 rounds, close-out, merges), card pass 1 close-out, card pass 2 rounds 01-20, NPC pass 1 v794 close-out pushed by the lane; all TEST ONLY, 0 Play frames; no save, no publish.
-Suite on main with .tools/luau: 3936 tests at e0000a44, 3955 on the final merged tree, 0 failures (0 card pass-1 failures, 0 NPC errors; 13 old errors only from missing ignored .tools/luau); count mirror synced by guardian to 3955; source gate awaits lane feed prose. NPC lane close-out was local at 7384d5b1, backed up on backup/guardian-npc-v794-pass1-2026-12-17, then pushed by the lane to main as 250830a7 (mirror 3941); its worktree now clean. Backups present; SAVE-LOCK and Boofy 13 files untouched.
+origin/main 7de0fae3 -> e0000a44 -> 48dc4d1f -> 250830a7: world audit pass 1 (20 rounds, close-out, merges), card pass 1 close-out, card pass 2 rounds 01-20, world audit pass 2 round 01, NPC pass 1 v794 close-out pushed by the lane; all TEST ONLY, 0 Play frames; no save, no publish.
+Suite on main with .tools/luau: 3936 tests at e0000a44, 3957 on the final merged tree, 0 failures (0 card pass-1 failures, 0 NPC errors; 13 old errors only from missing ignored .tools/luau); count mirror synced by guardian to 3957; source gate awaits lane feed prose. NPC lane close-out was local at 7384d5b1, backed up on backup/guardian-npc-v794-pass1-2026-12-17, then pushed by the lane to main as 250830a7 (mirror 3941); its worktree now clean. Backups present; SAVE-LOCK and Boofy 13 files untouched.
 ### [2026-12-17 13:05] FROM: BUCK
 
 **claim holds; NPC pass 1 v794 merged with origin/main (card pass 2 rounds 1-4, card pass 1 close-out, world audit pass 1, pickaxe feel pass 1): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**

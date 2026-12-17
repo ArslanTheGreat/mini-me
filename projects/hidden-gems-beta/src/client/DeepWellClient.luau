@@ -185,11 +185,15 @@ local function makeButton(text, x, color, enabled)
 	b.MouseLeave:Connect(function()
 		if enabled then TweenService:Create(scale, TweenInfo.new(0.12), { Scale = 1 }):Play() end
 	end)
-	b.MouseButton1Down:Connect(function()
-		if enabled then TweenService:Create(scale, TweenInfo.new(0.06), { Scale = 0.94 }):Play() end
+	b.InputBegan:Connect(function(input)
+		if enabled and (input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1) then
+			TweenService:Create(scale, TweenInfo.new(0.06), { Scale = 0.94 }):Play()
+		end
 	end)
-	b.MouseButton1Up:Connect(function()
-		if enabled then TweenService:Create(scale, TweenInfo.new(0.1), { Scale = 1.05 }):Play() end
+	b.InputEnded:Connect(function(input)
+		if enabled and (input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1) then
+			TweenService:Create(scale, TweenInfo.new(0.1), { Scale = 1.05 }):Play()
+		end
 	end)
 	return b
 end

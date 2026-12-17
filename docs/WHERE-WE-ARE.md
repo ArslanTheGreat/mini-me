@@ -1,10 +1,30 @@
 ## Update 2026-12-17 13:06 Central (Thursday) (BUFFY) - progress guardian sweep 3: world pass 1, card pass 2 started, old card test failures gone, NPC close-out backed up
 
-- **`origin/main` moved:** `7de0fae3` -> `e0000a44` -> `48dc4d1f` -> `250830a7`: world audit pass 1 by the world walk-around/HUD/lights lane (20 rounds from `6fd0e274`, close-out `34752c0b`, merges `ca67bb53`, `33952111`, `d5c0f793`, `197dc9e4`; `TEST ONLY`, 0 Studio Play frames); card pass 1 close-out `b4506c43`; card pass 2 rounds 01-20 (`22b2e2f9` .. `d1e5cf83`; new `docs/CARD-AUDIT-PASS2.md` + round tests + `CardArt`; `TEST ONLY`); NPC pass 1 v794 close-out and syncs pushed by the lane (`250830a7`, mirror 3941 tests). All lock/play/save rules unchanged: no save, no publish.
-- **Test check on current main:** at `e0000a44` with `.tools/luau` present, suite ran 3936 tests; only the 2 count-mirror failures (mirror updated by guardian to 3936, then recomputed after merging card rounds 04-06). The 7 card pass-1 pinned failures no longer exist on main. The 13 NPC errors are environment-only: `npc_v794_helpers.py` needs the ignored `.tools/luau` binary; with it present the NPC tests pass. Final merged tree after card pass 2 rounds 01-20 and NPC close-out: 3955 tests, full suite passes with 0 failures (mirror 3955). Source digest gate stays red until lane feed prose covers card pass 2 source changes.
+- **`origin/main` moved:** `7de0fae3` -> `e0000a44` -> `48dc4d1f` -> `250830a7`: world audit pass 1 by the world walk-around/HUD/lights lane (20 rounds from `6fd0e274`, close-out `34752c0b`, merges `ca67bb53`, `33952111`, `d5c0f793`, `197dc9e4`; `TEST ONLY`, 0 Studio Play frames); card pass 1 close-out `b4506c43`; card pass 2 rounds 01-20 (`22b2e2f9` .. `d1e5cf83`) and world audit pass 2 round 01 (`593314a1`, `a4a4d18f`; new `docs/CARD-AUDIT-PASS2.md` + round tests + `CardArt`; `TEST ONLY`); NPC pass 1 v794 close-out and syncs pushed by the lane (`250830a7`, mirror 3941 tests). All lock/play/save rules unchanged: no save, no publish.
+- **Test check on current main:** at `e0000a44` with `.tools/luau` present, suite ran 3936 tests; only the 2 count-mirror failures (mirror updated by guardian to 3936, then recomputed after merging card rounds 04-06). The 7 card pass-1 pinned failures no longer exist on main. The 13 NPC errors are environment-only: `npc_v794_helpers.py` needs the ignored `.tools/luau` binary; with it present the NPC tests pass. Final merged tree after card pass 2 rounds 01-20 and NPC close-out: 3957 tests, full suite passes with 0 failures (mirror 3957). Source digest gate stays red until lane feed prose covers card pass 2 source changes.
 - **NPC redo lane:** branch `npc-v794-pass1` was at `7384d5b1` (close-out `56edbce4` + merges/mirror syncs) and not on `origin/main` at sweep start; preserved on `origin` backup branch `backup/guardian-npc-v794-pass1-2026-12-17` (`7384d5b1`). The lane then pushed its sync to `origin/main` itself as `250830a7` (mirror 3941 tests); its worktree is clean and only behind `origin/main`. Nothing reset, no force-push, no guardian lane edits.
 - **Worktrees:** six worktrees; all clean apart from guardian temp folders `?? .tmp_move/`, `?? .tmp_npc/` in `mini-me`.
 - **Backups confirmed present:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` still holds both v794 RBXL files, `v794_all_scripts.json`, `cloud-snapshot-2026-12-17\` (cloud v818 manifest, verify JSON, Play attributes, Edit PNG), `guardian-*-wip.patch`, `stashes\stash-0..3.patch`. `SAVE-LOCK.md` and Boofy's 13 read-only files untouched; Boofy updated at top of `BOARD-BOOFY.md`.
+## Update 2026-12-17 13:19 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 3957; 0 Studio Play frames.
+
+## Update 2026-12-17 13:11 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 3948; 0 Studio Play frames.
+
+## Update 2026-12-17 13:10 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 3948; 0 Studio Play frames.
+
+## Update 2026-12-17 13:09 Central - World audit pass 2 round 01 merged with current main: card pass 2 round 07 and NPC pass 1 sync kept; mirror 3943; TEST ONLY.
+
+- World audit pass 2 round 01 merged with current main: card pass 2 round 07 and NPC pass 1 sync kept; mirror 3943; TEST ONLY.. Merge kept both sides of board, handoff, where, ledger and progress; 0 Studio Play frames.
+
+## Update 2026-12-17 13:07 Central - world audit pass 2 round 01 (TEST ONLY)
+
+- World pass 2 round 1 (TEST ONLY): Deep Well pull button press feedback handles touch and mouse via InputBegan/InputEnded; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 12:52 Central (Thursday) (BUFFY) - progress guardian sweep 2: card pass 1 rounds 01-20, pickaxe feel pass 1, NPC pass 1 v794 preserved and merged
 
 - **`origin/main` moved:** `ed896a06` -> `3e39ba08` -> `99c5a581` -> `61fd63c4` and fork merges (`e778011`, `d632ff44`, `e227f221` compatible pinned guards): floating cards lane pushed card pass 1 rounds 01-20 (`f14b32cb` .. `20cbf1a3`) touching `CardArt`, `GirlCardsClient`, `GirlCompanions`, `docs/CARD-LOOK-RESEARCH.md`, `docs/CARD-UI-SPEC.md`, new `docs/CARD-AUDIT-PASS1.md`, `docs/PROOF-LEDGER.md`, `docs/UI-CONTRACT.md`, `test_card_pass1_round01..20.py`, `test_card_pictures.py`, `test_ui_contract.py` (`TEST ONLY`, 0 Studio Play frames). Pickaxe animations lane pushed pickaxe feel pass 1 (`PickaxeCarry`, `PickaxeJuice`, `PickaxeClient`, `PickaxeJuiceClient` in BETA + map, `docs/PICKAXE-AUDIT-PASS1.md`, `docs/PICKAXE-FEEL-RESEARCH.md`, `test_pickaxe_anim_pass1_round*.py`, `TEST ONLY`). Other chat work also landed: Hollow Lanterns map audit round 13 (place `107283362385679`, saved v144) and map audit round 13.
