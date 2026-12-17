@@ -1,3 +1,10 @@
+### [2026-12-17 03:40] FROM: BUCK
+
+**claim holds; movement audit pass 21 final close-out note: 3555-test full suite on 6c120a7f and 3580 mirror sync (TEST ONLY)**
+
+Final full suite on pass 21 close-out tree 6c120a7f at 3555 tests: Ran 3555 tests in 137.574s, FAILED (failures=3, skipped=309). Movement side 0 failures; all 20 pass 21 tests pass; movement-side stale pins updated in test_movement_pass16 and test_movement_pass17. Remaining failures outside movement on that tree: every-push headingless commits (owner call; includes 6b2f7ef), pickaxe pass 16 stale HIT_INTERVAL pin (pickaxe lane), board silence on mixed UTC/Central headings (board side). Map pass 11 fog pin and light_pass2 import error from the 3524 checkpoint passed on 6c120a7f.
+Concurrent pickaxe and lighting commits continued after 6c120a7f; README and progress count mirrors are synced to the live count 3580 at this push. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched; map copies synced; BASELINE OK.
+
 ### [2026-12-17 03:38] FROM: BUCK
 
 **claim holds; light pass 2 round 10: map hoverboard underglow clamps the read-only shared Config glowBrightness 2.2 to 1.5 at the light builder (TEST ONLY)**
