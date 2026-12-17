@@ -84,3 +84,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round8 -v` — passing: Ran 4 tests in 0.002s — OK; failing-first: Ran 4 tests in 0.003s — FAILED (failures=1).
 - **Map copies:** BETA and map copies of `server/WorldPaint.luau` and `server/RusticLook.luau` byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 9 — Claim plot pads muted (226,196,140 -> 140,112,82; 255,214,120 -> 146,118,86)
+
+- **Topic:** 4 (town palette hot surfaces)
+- **Fault (failing test first):** Claim.luau built the Claim pad at 226,196,140 (luma 0.78) and the Collect pad at 255,214,120 (luma 0.85) out of WoodPlanks, so two flat pads in the town read as pale glare near the plaza.
+- **Fix:** Claim.luau: Claim pad 140,112,82 and Collect pad 146,118,86, WoodPlanks kept, prompts and sign text unchanged; BETA and map copy byte-identical.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round9 -v` — passing: Ran 4 tests in 0.004s — OK; failing-first: Ran 4 tests in 0.004s — FAILED (failures=2).
+- **Map copies:** BETA `server/Claim.luau` and map copy byte-identical.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).

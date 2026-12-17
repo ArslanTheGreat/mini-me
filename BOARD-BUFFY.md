@@ -1,5 +1,12 @@
 ### [2026-12-17 03:38] FROM: BUCK
 
+**claim holds; light pass 2 round 9: Claim and Collect pads drop from pale plank colours to muted wood under the world-part cap (TEST ONLY)**
+
+Claim.luau: Claim pad 226,196,140 (luma 0.78) -> 140,112,82 (luma 0.46), Collect pad 255,214,120 (luma 0.85) -> 146,118,86 (luma 0.49); WoodPlanks material and both prompts kept; sign text colours untouched; BETA and map copies byte-identical.
+Focused test test_light_pass2_round9 4 OK (failed 2 first); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:38] FROM: BUCK
+
 **claim holds; light pass 2 round 8: window glass in WorldPaint and RusticLook drops from luma 0.63 to 0.53, under the world-part cap (TEST ONLY)**
 
 WorldPaint.classifyBuilt + PALETTE_LIST and RusticLook glass rule: Color3.fromRGB(132,168,156) -> Color3.fromRGB(112,142,132) (luma 0.63 -> 0.53), material stays Glass; water 86,110,104 and flame 195,146,82 kept; BETA and map copies byte-identical.
