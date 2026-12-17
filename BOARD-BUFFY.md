@@ -1,3 +1,10 @@
+### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 18: quest prompt uses G key (TEST ONLY)**
+
+Guidance QuestPrompt and NpcTalk Talk prompt both used E on Marlow, Sedge and Bram, so the two prompts competed. Fix: Guidance attach sets KeyboardKeyCode = Enum.KeyCode.G in BETA and map copies; E stays Talk.
+test_npc_pass2_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:32] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 17: word-safe talk line trim (TEST ONLY)**

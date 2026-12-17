@@ -963,6 +963,7 @@ local function attach(inst: Instance?, label: string)
 	prompt.HoldDuration = 0
 	prompt.MaxActivationDistance = 9
 	prompt.RequiresLineOfSight = false
+	prompt.KeyboardKeyCode = Enum.KeyCode.G
 	prompt.Enabled = false
 	prompt.Parent = inst
 	prompt.Triggered:Connect(function(player)
