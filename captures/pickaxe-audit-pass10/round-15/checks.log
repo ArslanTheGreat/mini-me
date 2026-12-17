@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 10 ROUND 15
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass10_round15.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round15  # before fix
+F
+======================================================================
+FAIL: test_strike_floors_fractional_hit_counts (scripts.test.test_pickaxe_pass10_round15.PickaxePass10Round15Test.test_strike_floors_fractional_hit_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass10_round15.py", line 17, in test_strike_floors_fractional_hit_counts
+    self.assertIn("needed = math.floor(needed)", fn)
+AssertionError: 'needed = math.floor(needed)' not found in 'local needed = seam:GetAttribute("Hits") or 4\n\t\n\tif type(needed) ~= "number" or not (needed >= 1) then\n\t\tneeded = 4\n\tend\n\tlocal hits = seam:GetAttribute("MineStr") or 0\n\t\n\tif type(hits) ~= "number" or not (hits >= 0) then\n\t\thits = 0\n\tend\n\t\t\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round15  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after fix
+----------------------------------------------------------------------
+Ran 391 tests in 0.411s
+
+OK

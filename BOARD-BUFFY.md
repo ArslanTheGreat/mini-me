@@ -1,3 +1,10 @@
+### [2026-12-17 00:13] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 round 15: PhysicalMining.strike floors fractional Hits and MineStr (TEST ONLY)**
+
+Fractional Hits or MineStr attributes passed the range sanitizers and then built fractional stage values and odd power-hit checks.
+strike now floors needed after the Hits sanitizer and hits after the MineStr sanitizer, before hits += 1. Focused pass 10 round 15 test passes; all 391 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:12] FROM: BUCK
 
 **claim holds; pickaxe audit pass 10 round 14: PhysicalMining core grade rejects NaN, negative and infinite values (TEST ONLY)**
