@@ -1,14 +1,14 @@
-# CURRENT STATE - 2026-12-17 01:04 UTC
+# CURRENT STATE - 2026-12-17 01:17 UTC
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
 
 ## BETA (place 102583151469622)
-- Saved version: **v775** (map audit round 9, 2026-12-17 01:04 UTC). Published stays **v681**. Not published.
-- Map audit: rounds 1 to 9 DONE. **Round 10 is running now.**
-- Round 9 fixed: CastShadow off on 1,766 transparent parts; Shadows off on all 61 PointLights (only 2 SpotLights keep shadows); 52 AlwaysOnTop seam Highlights off; 38 warm fill lights added (SunlitQuarter 17, Waterfall cave 9, Plaza 8, Mine mouth 3, Deep vault entry 1); 20 CaveLamp Range raised 36 to 44; StarterCabin Glass light fixed; 3 Gloaming Bedrolls lowered to gap 0.00. Signs: 0 empty, 0 disabled, 0 mojibake. No real floating props left. Play: 972 lights (897 on), 31,754 BaseParts, 52/52 seam prompts ready. Dark samples: Sunlit 39/132, Waterfall 14/63, Plaza 17/55, Mine mouth 0/35, Deep vault 0/37.
-- Open after round 9: 51 transparent CastShadow parts remain (invisible rig or legacy); 182 waterfall beams may cost phone performance; 3 extra seam lights stay off by design; Sunlit, Plaza and Waterfall still have some edge or roof dark samples.
+- Saved version: **v777** (map audit round 10, 2026-12-17 01:17 UTC). Published stays **v681**. Not published.
+- Map audit: rounds 1 to 10 DONE. **Round 11 is running now.**
+- Round 10 fixed: waterfall beams 182 to 107 (kept all 32 Braided runoff and 75 of 150 Flowing whitewater, kept beams 1.5x wider, removed 62 orphan attachments); 28 warm fill lights added (SunlitQuarter 12, Plaza 11, Waterfall cave 5); transparent CastShadow parts 51 to 0; fixed in People.build, GirlCards, CreatureShells, TravelDoors, ServerGuard and FireFly template. Play: Sunlit dark 2/132, Plaza 0/55, Waterfall 3/63; 1,000 lights (925 on); 31,780 BaseParts; 52/52 seam prompts ready. No new critical fault found.
+- Open after round 10: Sunlit 2/132 edge samples at z550; Waterfall 3/63 cliff/ceiling samples at z3140; waterfall look not checked in a screenshot; pBuf asks: FieldBag.luau price row near line 171 must read "250 Shards + 20 Glimmer", and Save.leave bound to Players.PlayerRemoving.
 - SAVE-LOCK.md: check the header for the live holder.
-- Rounds 11 to 20 remain.
+- Rounds 12 to 20 remain.
 
 ## Hollow Lanterns (place 107283362385679)
 - Saved version: **v92**. Map audit **round 1 DONE** (2026-12-17 00:51 UTC). **Round 2 is running.**
@@ -31,4 +31,4 @@ This page is the quick current-state check. If an older page disagrees with this
 - `docs/WHERE-WE-ARE.md` still says BETA saved v683 (2026-12-15).
 - `docs/BUCK-HANDOFF.md` still says round 7 lock taken 21:37 UTC and lock text in SAVE-LOCK.md.
 - `docs/OPEN-LOOSE-ENDS.md` counts are from 2026-12-16 02:15 UTC.
-- `docs/MAP-AUDIT-R6-CLOSE.md` says rounds 7 to 20 NOT STARTED; rounds 7, 8 and 9 are now done.
+- `docs/MAP-AUDIT-R6-CLOSE.md` says rounds 7 to 20 NOT STARTED; rounds 7, 8, 9 and 10 are now done.
