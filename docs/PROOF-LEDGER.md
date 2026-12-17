@@ -1231,7 +1231,7 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 | world pass 2 | 10 | Fault: VillageReveal coreCount printed NaN/infinite or negative fractional BETA_Cores. Fix: coreCount rejects non-number/non-finite values with 0 and floors/clamps the rest with math.max(0, ...) in BETA and map copies. | pending | TEST ONLY |
 
 | card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
-| world pass 2 | 11 | Fault: VillageReveal.show called string.match on a non-string argument. Fix: added a type(text) ~= string early return before matching in BETA and map copies. | pending | TEST ONLY |
+| world pass 2 | 11 | Fault: VillageReveal.show called string.match on a non-string argument. Fix: added a type(text) ~= string early return before matching in BETA and map copies. | ecf3d5bd | TEST ONLY |
 
 | card pass 3 | 4 | Fault/gap: rarity tier headers ran into card grids. Fix: Header rule 1 px at y 20, full width, #463E3A at 0.25 transparency, ZIndex 31; grid sizes and breakpoints kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 5 | Fault/gap: last card row sat tight against scroll bottom. Fix: scrollPad.PaddingBottom 12 px beside 6 px right pad; grid and layout filters kept. No Boofy read-only file touched. | pending | TEST ONLY |
@@ -1239,3 +1239,4 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 | npc pass 2 v794 | 18 | Fault: Guidance QuestPrompt and NpcTalk Talk prompt both used E on Marlow, Sedge and Bram, so the two prompts competed. Fix: Guidance attach sets KeyboardKeyCode = Enum.KeyCode.G in BETA and map copies; E stays Talk. | pending | TEST ONLY |
 | npc pass 2 v794 | 19 | Fault: Hidden Deep Well girls stood at portal +-9, 7 (18 apart, about 11.4 from the portal centre) near the ring stones. Fix: move their spots to portal +-13, 11, 26 studs apart and about 17 from the centre, in BETA and map copies. | pending | TEST ONLY |
 | npc pass 2 v794 | 20 | Fault: Walker_two began at 4000,800 while its loop started at 4000,806, and the loop passed 6 studs from the player spawn at 4000,812. Fix: start and loop now use 4012..4060 x 778..800, at least 16 studs from spawn and still over 10 from every stander. | pending | TEST ONLY |
+| world pass 2 | 12 | Fault: VerdantRoots pulse light tweened to Brightness 2.2 and glared on each damage tick. Fix: capped the pulse target to Brightness 1.35 (base 1.0 kept) in BETA and map copies. | pending | TEST ONLY |

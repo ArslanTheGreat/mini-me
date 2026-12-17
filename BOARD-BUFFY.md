@@ -1,3 +1,9 @@
+### [2026-12-17 13:34] FROM: BUCK
+
+**claim holds; world pass 2 round 12: Verdant Roots pulse light capped below glare (TEST ONLY)**
+
+Reduced the VerdantRoots pulse PointLight peak from Brightness 2.2 to 1.35 in BETA and map copies; base 1.0 and timing kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:33] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4002 (TEST ONLY)**

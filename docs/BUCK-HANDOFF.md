@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:34 Central (Thursday) (BUCK) - world audit pass 2 round 12 (TEST ONLY)
+
+- **Round 12:** VerdantRoots pulse light peak capped at Brightness 1.35 instead of 2.2 in BETA and map copies (`client/VerdantRoots.luau`); test_world_pass2_round12 failed first then 2 OK; test_verdant_roots green.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:33 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4002 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

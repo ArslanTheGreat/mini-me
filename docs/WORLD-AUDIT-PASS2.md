@@ -91,4 +91,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round11.py` failed first (2 tests, 1 failure), then passed (2 tests OK; round 2 and round 3 audit pins still pass).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - Verdant Roots pulse light capped below glare
+
+- **Fault / gap:** `client/VerdantRoots.luau` `pulse` tweened each Glow PointLight from 1.0 up to Brightness 2.2, producing a bright white-green flash on every damage tick that clashed with the dark cave aesthetic.
+- **Fix:** Lowered the pulse peak tween target to `Brightness = 1.35`, keeping the base 1.0 and the 0.12 s / 0.18 s timings. Applied identically to BETA and the map copy; no other light or root timing changed.
+- **Test:** `scripts/test/test_world_pass2_round12.py` failed first (2 tests, 1 failure), then passed (2 tests OK; existing verdant roots tests pass).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
