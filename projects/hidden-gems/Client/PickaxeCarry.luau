@@ -235,10 +235,11 @@ function PickaxeCarry.step(dt)
 	end
 	local joint = resolve(st)
 	if not joint then
+		-- Pass 12 round 17: missing handle or joint must not leave a stale carry flag on the body.
+		restore(st)
+		clearAttributes(character, tool)
 		if tool.Parent ~= character or not character.Parent then
-			restore(st)
 			state = nil
-			clearAttributes(character, tool)
 		end
 		return
 	end

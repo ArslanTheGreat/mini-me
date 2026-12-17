@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 12 ROUND 17
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass12_round17.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round17  # before fix
+F
+======================================================================
+FAIL: test_step_clears_stale_flags_on_missing_joint (scripts.test.test_pickaxe_pass12_round17.PickaxePass12Round17Test.test_step_clears_stale_flags_on_missing_joint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass12_round17.py", line 21, in test_step_clears_stale_flags_on_missing_joint
+    self.assertLess(block.index("restore(st)"), block.index("if tool.Parent ~= character or not character.Parent then"))
+AssertionError: 80 not less than 20
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round17  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p12_pickaxe.py 17  # after fix
+----------------------------------------------------------------------
+Ran 440 tests in 0.356s
+
+OK

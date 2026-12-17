@@ -1,5 +1,12 @@
 ### [2026-12-17 01:27] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 17: PickaxeCarry.step clears stale flags when the grip joint is missing (TEST ONLY)**
+
+When the handle or HGGrip joint disappeared while the tool stayed in the character, step returned without clearing HG_PickCarry, leaving a false carry readback.
+step now restores any saved joint and clears the carry attributes whenever resolve fails, and only drops state if the tool or character left. Focused pass 12 round 17 test passes; all 440 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:27] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 16: PickaxeCarry.step restores and clears on a broken character or tool state (TEST ONLY)**
 
 When state held no character or tool, step dropped state without restoring the joint or clearing HG_PickCarry flags, leaving a stuck slung pose and stale attributes.
