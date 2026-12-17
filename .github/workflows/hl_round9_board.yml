@@ -1,0 +1,21 @@
+name: hl-round9-board
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/hl_round9_board.yml
+permissions:
+  contents: write
+concurrency:
+  group: hl-round9-board
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Post round 9 board entry and remove helpers
+        run: python3 .github/hl_r9_board.py
