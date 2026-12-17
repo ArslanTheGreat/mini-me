@@ -73,3 +73,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after the pass 9 reveal fallback, replace an empty cinema name by a question mark
 - **Test:** `scripts/test/test_card_pass10_round10.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** GirlCardsClient playReveal sets ? when the final cinema heading text is empty. TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - toggle page boolean guard
+
+- **Fault / gap:** the public HG_openCards entry assigned its argument straight to page.Visible, so a non-boolean argument could raise a property type error
+- **Fix:** assign only boolean arguments to page.Visible and toggle for any other value
+- **Test:** `scripts/test/test_card_pass10_round11.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient togglePage accepts only a boolean argument and toggles otherwise. TEST ONLY, 0 Studio Play frames.

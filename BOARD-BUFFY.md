@@ -21,6 +21,11 @@ test_npc_pass6_round09 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 16:43] FROM: BUCK
 
+**claim holds; card pass 10 round 11: toggle page boolean guard (TEST ONLY)**
+
+GirlCardsClient togglePage accepts only a boolean argument and toggles otherwise.
+test_card_pass10_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 **claim holds; NPC pass 6 v794 round 08: idle sway scale by area (TEST ONLY)**
 
 Every idle person swayed the same 1.4 degrees regardless of area, so a forge smith and a plaza sitter looked equally loose. Fix: People.stand stores swayScale by area and animateIdle scales the sway wave by it while attentive people still hold still.
