@@ -190,6 +190,13 @@ test_card_pass11_round11 failed first then passed; TEST ONLY, 0 Studio Play fram
 GirlCardsClient openDetail requires a valid string or finite number id and closes the detail otherwise.
 test_card_pass11_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 17:05] FROM: BUCK
+
+**claim holds; card look pass 11 round 14: description sentence truncate guard (TEST ONLY)**
+
+CardArt sets TextTruncate AtEnd on the ability sentence so long text stays inside its box.
+test_card_pass11_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:04] FROM: BUCK
 
 **claim holds; card look pass 11 round 10: detail title shows safe girl name (TEST ONLY)**
