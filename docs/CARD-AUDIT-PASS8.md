@@ -87,3 +87,78 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** save previous state before each of the three pinned PartyFn lines and restore it unless the reply is a table; pinned PartyFn lines, party checks and refresh calls kept.
 - **Test:** `scripts/test/test_card_pass8_round12.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Three 5-line PartyFn table guard blocks present with all three pinned lines kept. TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - client boot log safe state
+
+- **Fault / gap:** the client ready print used #state.girls and table.concat(state.party) directly, so a nil or bad party or girls field raised during boot.
+- **Fix:** count girls only from a table and join only string or number party ids before the client ready print; state fetch guard, draw calls and heartbeat kept.
+- **Test:** `scripts/test/test_card_pass8_round13.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 9-line boot log guard block present with no direct state fields in the print. TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - bad colour fields safe row copy
+
+- **Fault / gap:** a table or string colour field in a girl row could reach clothOf, trimOf, crest or portrait colour properties and raise in draw or page.
+- **Fix:** add CardArt.safeRow to copy a row only when a colour field is not a Color3, nil those bad fields on the copy and call it in draw and page after the table guard; pinned clothOf and trimOf lines kept.
+- **Test:** `scripts/test/test_card_pass8_round14.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** SafeRow helper and two draw/page calls present with bad colour fields nilled only on a copy. TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - tap page blank string name fallback
+
+- **Fault / gap:** a string name with only spaces or control characters left the tap page heading blank, while the card face and reveal fell back to the id.
+- **Fix:** when g.name is a string and the cleaned heading has no visible text, show the string or finite number id (or empty) on the tap page heading; non-string name handling and all heading pins kept.
+- **Test:** `scripts/test/test_card_pass8_round15.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line tap page blank name fallback present before abilityParts. TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - awaitsPicture non-table guard
+
+- **Fault / gap:** awaitsPicture only checked g == nil and then read g.id in the pending list walk, so a string or number girl raised instead of returning false.
+- **Fix:** return false for any non-table g before the pinned nil and artId check; pending walk and comment kept.
+- **Test:** `scripts/test/test_card_pass8_round16.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line awaitsPicture type guard present before the pending walk. TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - cleanArtId non-number guard
+
+- **Fault / gap:** cleanArtId called tonumber(value) directly, so a table or boolean upload value could raise instead of falling back to 0.
+- **Fix:** return 0 for any value that is not a string or number before the pinned tonumber line in cleanArtId; finite whole positive id checks and artId kept. Pass 7 round 1 guard count is scoped to the bondFraction block now that the same type guard appears in cleanArtId.
+- **Test:** `scripts/test/test_card_pass8_round17.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line cleanArtId type guard present before tonumber. TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - reveal chip whitespace name fallback
+
+- **Fault / gap:** a string name with only spaces survived the empty-name check and put blank text in the reveal chip instead of her id.
+- **Fix:** after the pinned chip text block, replace the label with a safe string or number girlId fallback when the cleaned name has no visible text; chip width clamp and later reveal flags kept.
+- **Test:** `scripts/test/test_card_pass8_round18.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line chip whitespace fallback block present before chipViewW. TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - columns bad width type guard
+
+- **Fault / gap:** CardArt.columns called tonumber(width) on any width, so a table or boolean grid width could raise instead of falling back to 2 columns.
+- **Fix:** return 2 when width is not a string or number before the pinned tonumber and width guards; gap guard, thresholds and final minimum kept.
+- **Test:** `scripts/test/test_card_pass8_round19.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line columns width guard present before tonumber. TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - numeric face name fallback and pass 8 guard
+
+- **Fault / gap:** a blank string name with a numeric girl id still left the card face name empty, because the pass 6 fallback allowed only a string id; pass 8 had no single guard.
+- **Fix:** allow a finite number id to fill the blank string name on the card face after the pinned pass 6 fallback; add the pass 8 guard for parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans only, one TextScaled, pass 8 markers and all 20 round tests.
+- **Test:** `scripts/test/test_card_pass8_round20.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Numeric face fallback block present plus full pass 8 guard green. TEST ONLY, 0 Studio Play frames.
+
+## Pass 8 close-out (TEST ONLY)
+
+- **Rounds:** 20 fresh rounds, each a failing focused test first, a real fix, a passing focused test, proof here, one ledger row, a `FROM: BUCK` `claim holds;` heading in Central time, and a commit merged with `origin/main` before push. Commits: R1 `081048df`, R2 `6af53f38`, R3 `0f508fdb`, R4 `af6b9cf8`, R5 `f6d7c3ac`, R6 `460578a8`, R7 `0260bf95`, R8 `d49ed9c2`, R9 `ce96502b`, R10 `9af4203b`, R11 `8333aa89`, R12 `d1388d3d`, R13 `0561a10c`, R14 `d2442173`, R15 `f35c93a1`, R16 `3ae64c61`, R17 `64fe4099`, R18 `f9d57092`, R19 `d2086db0`, R20 `34114633`.
+- **Ledger:** `docs/PROOF-LEDGER.md` has 20 unique pass 8 rows, all hashed, no pending pass 8 row, all `TEST ONLY`.
+- **What changed:** billboard card gets an outer neutral `Back shadow` for distance separation against sky and stone; card face gets a neutral bottom `Frame base` lip; rank badge and tap page rank badge get quiet top highlight lines; rarity plate gets a neutral lower `Rarity lip`; very short phones clamp the filter scroll height again so the grid stays on screen; NaN or infinite grid width falls back to 320; party edge hides when the viewport is shorter than edge top plus a full card; party edge and grid slot names use a safe slot id; grid card tap guards a bad party; all three `PartyFn` replies replace state only when they are tables; boot log guards bad girls and party fields; `CardArt.safeRow` copies a row and nils non-`Color3` colour fields for draw and page; tap page blank string name falls back to a safe id; `awaitsPicture` rejects non-table girls; `cleanArtId` and `columns` guard bad value types before `tonumber`; reveal chip whitespace-only name falls back to a safe id; card face blank string name falls back to a finite numeric id; pass 8 round 20 guard checks parity, static polish rules, markers and all 20 tests.
+- **Merged remote note:** current `main` had pass 15 reveal overlay changes in the two BETA card client files and no matching map copies. Pass 8 synced the map copies and updated four old pass 1, pass 3, pass 6 and pass 7 test pins to the current reveal chip and overlay loop code so all earlier card tests stay green. No save, no publish, no other lane file edited.
+- **Checks:** all 20 focused `test_card_pass8_roundN` tests failed first then passed; focused card suite 256 tests OK (skipped=31); full discovery count 4362 after merging current main; BETA and map copies byte-identical; `proof_ledger.py --check` clean; `maintain.py --check` clean.
+- **Scope:** v794 baseline, R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no save, no publish. No tween, no animated finish, no gold or purple frame, no banned words, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours. 0 Studio Play frames; no round marked done.
+
+### Studio Play checklist owed on TahaLaptop (pass 8, no frames yet)
+
+1. Billboard at distance against bright sky and pale stone: outer `Back shadow`, `Back drop`, `Back edge`, `Back rim line`, `Back inset` give layered depth; card face bottom `Frame base` lip reads at billboard size; cards still turn and trail with no overlap.
+2. Frame and card back depth: inspect the card face frame rim, inner hairline, title highlight, bottom lip, rarity lip and page frame; no new flashy colours or animations.
+3. Rank and rarity plate clarity: card rank badge and tap page rank badge top highlight lines read cleanly under letters including `SS`; rarity word, shine, sheen, notch and lip stay aligned.
+4. Very short or narrow phones: filter rows and grid scroll stay on screen on short screens; party edge hides when the viewport is too short for one full card; NaN or bad width falls back to a clean two-column grid; slot names never error on odd ids.
+5. Reveal and tap page: a whitespace-only name falls back to a visible id in the chip, heading and card face; card face numeric id fallback reads clean; tap page rank line, facts and bond bar stay aligned; tap/Space/Escape skip and any reveal overlay tap still works with the remote overlay changes.
+6. Bad or odd data: table or bad colour fields fall back to stone on a copy; table party or girls fields do not raise in boot, grid tap, edge tap, R rotate or page; `PartyFn` non-table replies keep previous state; non-table `awaitsPicture`, `cleanArtId` and `columns` width/gap values fall back safely.
+7. Performance and cleanup: no new tween and no new loop; cards close cleanly; output window has no errors when a card is met, tapped, swapped, revealed or rotated.

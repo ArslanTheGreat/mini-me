@@ -18,6 +18,10 @@
 - Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
+## Update 2026-12-17 15:19 Central (Thursday) - card pass 8 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 8 rounds closed on the repo side: billboard shadow and card face lip, rank and rarity plate highlights, very short phone scroll and hidden edge, safe slot ids, grid tap party guard, PartyFn reply guard, boot log state guard, safeRow colour copy, blank-name and odd-data fallbacks, plus pass 8 guard. 256 focused card tests OK (skipped=31); 0 Studio Play frames; checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 15:08 Central (Thursday) - guardian sweep 5: shared docs repaired, NPC pass 4 unpushed work backed up and merged (TEST ONLY)
 
 - Swept `b1bca128` -> `89c565c4`: pickaxe feel pass 5 close-out `c6fd2a21` and card pass 7 close-out `55ad4b76` are in main; world pass 4 rounds 18-20, NPC pass 4 and card pass 8 rounds are on main.

@@ -1,0 +1,37 @@
+assume play running
+shop ensure: manual shop start ok=true err=nil now=true
+server ready: true
+client state: char=true vp=991.3333129882812x452 guiSize=991.333313, 394 save=test
+--- MICA / CORE CARD ---
+sent Tier1
+after core: coreCard=true chip=false companions=1/0
+SHOT _hg_tmp/r15_shots\mica_step1_core.jpg size=1487x678 mean=112.0 dark=26.1 bright=19.9
+trigger Mica: sent mica
+chip xy: 879,241
+cinema open: cinema=true core=false chip=false attr=true companionEnabled=0 class=TextButton
+SHOT _hg_tmp/r15_shots\mica_step2_cinema.jpg size=1487x678 mean=33.0 dark=83.9 bright=0.6
+Tier2 during cinema: sent Tier2
+during cinema: coreCardVisibleDuringCinema=true title=Tier 2 core
+after dismiss tap: cinema=false core=true title=Tier 2 core attr=false
+SHOT _hg_tmp/r15_shots\mica_step3_after_dismiss.jpg size=1487x678 mean=108.1 dark=26.6 bright=12.7
+after 4.2s: cinema=false chip=false core=false companionCards=1 enabled=0
+--- OUTFITTERS TOAST ---
+before shards=300 glimmer=30 pick=1 toast=Took Tier 1 core (I), 1 cores in the bag || after ok=true line=bought Stone Pickaxe shards=50 glimmer=10 pick=2 toast=Bought Stone Pickaxe toastChanged=true
+--- VAULT WALKS ---
+landing_to_arena_stalls start=(4354.0,-115.0,1112.0) end=(4357.2,-114.8,1133.8) dist=12.2 time=8.2 ; arena_to_tier_gap start=(4370.0,-114.4,1135.3) end=(4374.7,-114.9,1135.4) dist=2.9 time=3.1 ; old_snag_to_arena start=(4374.6,-115.0,1135.4) end=(4373.0,-115.0,1136.1) dist=15.5 time=6.2 ; plug=4376.9,-113.0,1140.0 size=2.4,12.0,80.0 CanCollide=true CanQuery=false
+--- 320 PX PLAY ---
+id=HG_Phone_320x568 set=true/nil orient=true/nil cam=319x547
+vp=319x547
+panel=12.0,214.0 217.0x114.0
+guideBtn=12.0,336.0 150.0x32.0
+guidePanelRect=12,214 217x114
+edgeCards=1:235,80 72x130 | 2:235,220 72x130
+overlaps=0
+WalletHud=nil
+DustChip=nil
+ScreenGui=319, 489
+SHOT _hg_tmp/r15_shots\phone320_hud.jpg size=549x975 mean=63.8 dark=37.4 bright=1.1
+open FieldBag 320: open=true err=nil enabled=false
+FieldBag not open
+SHOT _hg_tmp/r15_shots\phone320_tools.jpg size=549x975 mean=69.5 dark=42.5 bright=0.3
+restore simulator: stop=true/nil remove=true/nil cam=991.3333129882812x452

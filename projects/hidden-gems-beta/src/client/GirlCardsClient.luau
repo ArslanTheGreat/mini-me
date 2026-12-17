@@ -655,6 +655,10 @@ local function announceCard(girlId)
 		chipName = tostring(girlId)
 	end
 	revealChip.Text = "New card: " .. chipName .. "  -  tap"
+	if girl and type(girl.name) == "string" and not string.find(chipName, "%S") then
+		local chipFallback = (type(girlId) == "string" or type(girlId) == "number") and tostring(girlId) or ""
+		revealChip.Text = "New card: " .. chipFallback .. "  -  tap"
+	end
 	local chipViewW = (workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize.X) or 320
 	if chipViewW ~= chipViewW or chipViewW < 1 then
 		chipViewW = 320
@@ -854,5 +858,14 @@ task.spawn(function()
 			shoulder.StudsOffset = Vector3.new(2.2, 4.0 + math.sin(t * 1.8) * 0.09, 0)
 		end
 	end)
-	print(string.format("[Cards] client ready: %d girls, party %s", #state.girls, table.concat(state.party, ",")))
+	local girlCount = type(state.girls) == "table" and #state.girls or 0
+	local partyParts = {}
+	if type(state.party) == "table" then
+		for _, id in ipairs(state.party) do
+			if type(id) == "string" or type(id) == "number" then
+				table.insert(partyParts, tostring(id))
+			end
+		end
+	end
+	print(string.format("[Cards] client ready: %d girls, party %s", girlCount, table.concat(partyParts, ",")))
 end)

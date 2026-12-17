@@ -1,0 +1,9 @@
+repo CaveLight patched 9188
+stop play: 
+stop: {'content': [{'type': 'text', 'text': 'Game Stopped'}], 'isError': False}
+live set: 9189
+verify: clamp=true corners=true
+start: {'content': [{'type': 'text', 'text': 'Game Started'}], 'isError': False}
+LightZone_Mine min=nil max=nil
+LightZone_Vault min=nil max=nil
+LightZone_DeepHall min=nil max=nil
