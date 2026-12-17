@@ -122,6 +122,17 @@ class MovementPass20Test(unittest.TestCase):
         self.assertFalse(next_boost(True, True, False, 0.5))
         self.same_map_copy(PARKOUR, MAP_PARKOUR)
 
+    def test_round03_parkour_slide_exit_air(self) -> None:
+        p = self.parkour
+        block = p[p.index('elseif state.mode == "slide" then'):p.index('elseif state.mode == "roll" then')]
+        idx = block.index("if not S.on or not grounded then")
+        after = [l.strip() for l in block[idx:].splitlines()[:4]]
+        self.assertEqual('if not S.on or not grounded then', after[0])
+        self.assertEqual('state.mode = if grounded then "ground" else "air"', after[1])
+        self.assertIn("state.cooldown.slide = S.cooldown", block)
+        self.assertIn('state.ended = "slide"', block)
+        self.same_map_copy(PARKOUR, MAP_PARKOUR)
+
 
 if __name__ == "__main__":
     unittest.main()

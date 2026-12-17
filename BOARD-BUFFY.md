@@ -1,5 +1,12 @@
 ### [2026-12-17 02:44] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 03: slide exit keeps air mode when off floor (TEST ONLY)**
+
+Fault: The slide exit branch (switch off or not grounded) always set state.mode = "ground". Leaving a slide in the air mislabeled the body as grounded, so a slide jump or fall could be treated as ground state. Fix: The slide exit now sets state.mode = if grounded then "ground" else "air" while keeping the height clear, slide cooldown and ended marker; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:44] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 02: boost off clears state.boosting (TEST ONLY)**
 
 Fault: Parkour.step started boost only when CFG.boost.on, but the else branch cleared state.boosting only when input.boost was false. With the switch off while boost was held, boosting stayed true and kept draining energy and applying boost. Fix: The boost block now clears state.boosting first when CFG.boost.on is false, starts only on input.boost == true at or above minStart, and clears when boost is not held; map copy synced.

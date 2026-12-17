@@ -19,3 +19,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 02 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** hold L boost, then switch CFG.boost.on off or drain energy; HG_Boost clears, draining stops and speed returns to walk/sprint.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 03 - Parkour slide exit sets air mode when the body is off the floor (fix)
+**Roasted:** The slide exit branch (switch off or not grounded) always set state.mode = "ground". Leaving a slide in the air mislabeled the body as grounded, so a slide jump or fall could be treated as ground state.
+**Fixed:** The slide exit now sets state.mode = if grounded then "ground" else "air" while keeping the height clear, slide cooldown and ended marker; map copy synced.
+**Verified:** TEST ONLY. Round 03 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** slide off a ledge: HG_ParkourMode becomes air, not ground; slide jump also reads air.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
