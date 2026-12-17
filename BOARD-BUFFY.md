@@ -183,6 +183,13 @@ test_card_pass11_round11 failed first then passed; TEST ONLY, 0 Studio Play fram
 - **Incomplete lanes:** pickaxe pass 19 rows 01-20 are still `pending` and no close-out is on main yet; NPC pass 7 just started; card pass 10 and world pass 6 closed. `pickaxe feel pass 9` not seen on main.
 - **Checks and safety:** mirror 4577; backups still in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\`; TEST ONLY, no save, no publish, `SAVE-LOCK.md` read only.
 
+### [2026-12-17 17:05] FROM: BUCK
+
+**claim holds; card look pass 11 round 13: detail id guard (TEST ONLY)**
+
+GirlCardsClient openDetail requires a valid string or finite number id and closes the detail otherwise.
+test_card_pass11_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:04] FROM: BUCK
 
 **claim holds; card look pass 11 round 10: detail title shows safe girl name (TEST ONLY)**
