@@ -1,3 +1,10 @@
+### [2026-12-17 15:18] FROM: BUCK
+
+**claim holds; card pass 8 round 20: numeric face name fallback and pass 8 guard (TEST ONLY)**
+
+Numeric face fallback block present plus full pass 8 guard green.
+test_card_pass8_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:17] FROM: BUCK
 
 **claim holds; card pass 8 round 19: columns bad width type guard (TEST ONLY)**

@@ -616,6 +616,9 @@ function CardArt.draw(parent, g, opts)
 	if type(g.name) == "string" and not string.find(displayName, "%S") then
 		displayName = type(g.id) == "string" and g.id or ""
 	end
+	if type(g.name) == "string" and displayName == "" and type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge then
+		displayName = tostring(g.id)
+	end
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	zoneName = string.gsub(zoneName, "%c+", " ")
 	local attackName, attackText = abilityParts(g)
