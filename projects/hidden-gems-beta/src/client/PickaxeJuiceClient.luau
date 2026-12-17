@@ -464,6 +464,7 @@ bannerCorner.CornerRadius = UDim.new(0, 10)
 bannerCorner.Parent = banner
 local bannerCamera = nil
 local bannerCameraConn = nil
+local bannerTween = nil
 
 local function bindBannerCamera()
 	local camera = workspace.CurrentCamera
@@ -495,6 +496,10 @@ local corePopToken = 0
 clearBanner = function()
 	bannerToken += 1
 	corePopToken += 1
+	if bannerTween then
+		bannerTween:Cancel()
+		bannerTween = nil
+	end
 	banner.Visible = false
 	banner.Text = ""
 	banner.TextTransparency = 1
@@ -510,12 +515,22 @@ local function showBannerNow(text: string)
 	banner.Visible = true
 	banner.TextTransparency = 1
 	banner.BackgroundTransparency = 1
-	TweenService:Create(banner, TweenInfo.new(0.18), { TextTransparency = 0, BackgroundTransparency = 0.12 }):Play()
+	if bannerTween then
+		bannerTween:Cancel()
+		bannerTween = nil
+	end
+	bannerTween = TweenService:Create(banner, TweenInfo.new(0.18), { TextTransparency = 0, BackgroundTransparency = 0.12 })
+	bannerTween:Play()
 	task.delay(CONFIG.bannerSeconds, function()
 		if token ~= bannerToken then
 			return
 		end
-		TweenService:Create(banner, TweenInfo.new(0.3), { TextTransparency = 1, BackgroundTransparency = 1 }):Play()
+		if bannerTween then
+			bannerTween:Cancel()
+			bannerTween = nil
+		end
+		bannerTween = TweenService:Create(banner, TweenInfo.new(0.3), { TextTransparency = 1, BackgroundTransparency = 1 })
+		bannerTween:Play()
 		task.delay(0.35, function()
 			if token ~= bannerToken then
 				return
