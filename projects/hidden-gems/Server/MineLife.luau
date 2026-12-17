@@ -743,6 +743,11 @@ local function startRemotes()
 			print("[MineLife] seated or ragdolled swing refused")
 			return
 		end
+		-- Pass 18 round 11: a non-nil SeatPart is seated even when Sit has not flipped yet.
+		if bodyHum and bodyHum.SeatPart ~= nil then
+			print("[MineLife] seated or ragdolled swing refused")
+			return
+		end
 		-- Pass 161: the seam hit moved to PhysicalMining, which binds its own listener on the same Swing remote.
 		-- One swing, one strike, and a place with no MineLife still gets a hit and a reason when it is refused.
 		local now = os.clock()
