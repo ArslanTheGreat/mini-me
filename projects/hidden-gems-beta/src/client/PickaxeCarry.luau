@@ -419,6 +419,10 @@ function PickaxeCarry.attach(tool, character)
 	if handle.Parent ~= tool then
 		return nil
 	end
+	-- Pass 14 round 3: a hidden Handle cannot bind carry state or a death listener.
+	if handle.Transparency >= 1 or handle.LocalTransparencyModifier >= 1 then
+		return nil
+	end
 	local attr = tool:GetAttribute("GripC0")
 	-- Pass 12 round 8: ignore a non-finite GripC0 instead of poisoning the rest pose.
 	local rest = if finiteCFrame(attr) then attr else nil

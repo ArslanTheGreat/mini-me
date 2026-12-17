@@ -1,5 +1,12 @@
 ### [2026-12-17 02:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 03: PickaxeCarry.attach refuses a hidden Handle (TEST ONLY)**
+
+attach bound the shoulder carry and death listener for a hidden Handle that targetFor already refused as invisible.
+PickaxeCarry.attach now returns nil when Handle.Transparency or Handle.LocalTransparencyModifier is 1 or more. Focused pass 14 round 03 test passes; all 466 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 02: PickaxeCarry.attach refuses a disabled or locked pickaxe (TEST ONLY)**
 
 attach bound carry state, a death listener and the render loop for a disabled tool even though targetFor later dropped its carry.
