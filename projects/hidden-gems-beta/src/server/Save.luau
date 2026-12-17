@@ -261,11 +261,16 @@ local function retryPending(key, entry): (boolean, string)
 	-- revision in step and its next Save.save is not refused as a false conflict.
 	local revision = result.saveRevision
 	if revision ~= nil then
-		for _, session in pairs(sessions) do
+		for player, session in pairs(sessions) do
 			if session.key == key then
 				session.expected = revision
 				if session.profile then
 					session.profile.saveRevision = revision
+				end
+				-- Pass 8 round 1: a successful background retry clears the player's retry badge too,
+				-- instead of leaving HG_SaveState at retry until the next Save.save or publish.
+				if player and player.SetAttribute then
+					player:SetAttribute("HG_SaveState", "ready")
 				end
 			end
 		end

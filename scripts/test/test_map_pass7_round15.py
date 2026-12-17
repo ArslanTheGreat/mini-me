@@ -55,7 +55,7 @@ class MapPass7Round15(unittest.TestCase):
     def test_retry_syncs_the_session_expected_revision(self) -> None:
         retry = self.raw[self.raw.index("local function retryPending"):self.raw.index("-- Serialize writers.")]
         self.assertIn("local revision = result.saveRevision", retry)
-        self.assertIn("for _, session in pairs(sessions) do", retry)
+        self.assertIn("for player, session in pairs(sessions) do", retry)
         self.assertIn("if session.key == key then", retry)
         self.assertIn("session.expected = revision", retry)
         self.assertIn("session.profile.saveRevision = revision", retry)

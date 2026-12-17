@@ -1,9 +1,17 @@
+### [2026-12-17 01:16] FROM: BUFFY
+
+**claim holds; map pass 8 plan and round 1: Save retry clears the player retry save state (TEST ONLY)**
+
+Wrote docs/MAP-AUDIT-PASS8.md with 20 rounds from pass 7 carries plus fresh beta source faults; round 1 adds player HG_SaveState ready in Save.retryPending.
+Added scripts/test/test_map_pass8_round1.py (3 tests, written first and failing 3 of 3 on the old source), proof ledger row TEST ONLY, queue and progress updates; no round done, no Studio Play frame, no read-only or protected file touched.
+
 ### [2026-12-17 01:11] FROM: BUCK
 
 **claim holds; live mining wiring fix plan added (docs only, no Studio)**
 
 Added docs/LIVE-MINING-WIRING-PLAN.md: bug and evidence, live-only scripts, fix options, Studio read/Play steps, repo bring-back steps, 7 live-only girls, 4 ability names, 3 Hollow Lanterns map girls.
 Planning only: no game code, no Studio, no save, no publish. Owner has not said go yet.
+
 
 ### [2026-12-17 01:10] FROM: BUFFY
 

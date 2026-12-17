@@ -49,6 +49,8 @@ session, so the mid-run still was not taken. Try the capture again from a fresh 
 
 **Map audit pass 7 (build stream, closed on plan side; no round is done):** `docs/MAP-AUDIT-PASS7.md` has 20 attempted rounds; rounds 1 to 16 and 18 to 20 are fixed with tests only, round 17 is verified test-only; final QC passed (60 pass 7 tests, parse, beta Rojo build, maintain, day, queue, baseline, ledger). All 20 pass 7 rows are `TEST ONLY` in `docs/PROOF-LEDGER.md`; 0 done and 0 Studio Play frames. Pass 8 plan is next.
 
+**Map audit pass 8 (build stream, started; no round is done):** `docs/MAP-AUDIT-PASS8.md` has 20 rounds; round 1 (Save retry clears the player's retry save state) is fixed with tests only and needs a Studio Play frame; rounds 2 to 20 are `PLANNED`. All pass 8 rows stay `TEST ONLY` in `docs/PROOF-LEDGER.md`; no round is marked done.
+
 ## NEXT
 
 1. **Reconcile `Config.nodes` with the place's 23 ore nodes.** The place count and the code table must agree
