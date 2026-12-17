@@ -1,5 +1,12 @@
 ### [2026-12-17 15:38] FROM: BUCK
 
+**claim holds; card pass 9 round 14: card title bar base hairline (TEST ONLY)**
+
+Clean 3-line Title base present between Title rule and the art window comment.
+test_card_pass9_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:38] FROM: BUCK
+
 **claim holds; card pass 9 round 13: tap page facts blank family role fallback (TEST ONLY)**
 
 Clean 10-line family and role placeholder fallback present after the pinned facts line and before Bond track.

@@ -94,3 +94,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** keep the pinned facts line and add a fallback after it: replace a family or role with no visible text by ?, and redraw the facts line when either fell back; rarity fallback, text stroke and layout kept.
 - **Test:** `scripts/test/test_card_pass9_round13.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 10-line family and role placeholder fallback present after the pinned facts line and before Bond track. TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - card title bar base hairline
+
+- **Fault / gap:** the title bar ended in the pale Title rule with no dark shadow line beneath it, so at a distance the top block blurred into the art window top edge.
+- **Fix:** add a static neutral FRAME_INK hairline Title base 84 x 1 at 6, 38 with 0.55 transparency and ZIndex 2 after Title rule and before the art window; title bevel, highlight and rule kept.
+- **Test:** `scripts/test/test_card_pass9_round14.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Title base present between Title rule and the art window comment. TEST ONLY, 0 Studio Play frames.
