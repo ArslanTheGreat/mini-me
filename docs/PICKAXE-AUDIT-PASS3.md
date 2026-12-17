@@ -16,3 +16,39 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round02.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 03 — turn lag banks the carry
+- Fault: turning left the shoulder carry fixed in torso space, so the pickaxe snapped with the body instead of banking and letting the head lag behind.
+- Fix: adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round03.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 04 — sharp pivot dips the carry
+- Fault: a sharp stationary turn kept the pickaxe high and loose instead of planting it near the shoulder for the pivot.
+- Fix: adds PIVOT_AT 45, PIVOT_DIP 0.025 and PIVOT_BLEND 0.10; motionNow reads rapid yaw while nearly still into smoothed pivot; feelPose adds a dip scaled by carry weight; carryBasis subtracts the clamped dip from shoulder lift; HG_PickCarryPivot is published and cleared.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round04.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 05 — strafe steps add side sway and bob
+- Fault: sideways steps kept the same vertical walk bob as forward walking, so the shoulder carry did not rock with the step.
+- Fix: adds STRAFE_SWAY 0.024, STRAFE_RATE 11.5 and STRAFE_BOB 0.018; feelPose adds a lateral step wave weighted by strafe magnitude and carry weight into side sway and lift bob.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round05.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 06 — air cuts strafe lean and step sway
+- Fault: jumping kept the full strafe lean and lateral step sway, so the carry stayed tilted in the air instead of easing back.
+- Fix: adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - air * cut and removes the same fraction of strafe step bob while airborne.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round06.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 07 — deadzone stops carry jitter
+- Fault: small torso drift and slow camera turns kept nudging the strafe lean and turn bank, so the carry shivered at rest.
+- Fix: adds STRAFE_DEADZONE 0.6 and TURN_DEADZONE 6; motionNow zeroes strafe and turn targets inside the deadzones before smoothing so tiny motion never moves the carry.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round07.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
+## Round 08 — yaw snap guard ignores teleports
+- Fault: a respawn or teleport jump between torso looks could spike yaw rate and throw a false turn bank and pivot dip on the carry.
+- Fix: adds TURN_SNAP_DEG 70; motionNow ignores any single-frame yaw step larger than 70 degrees so teleports and camera snaps never drive turn bank or pivot.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round08.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

@@ -1,3 +1,56 @@
+### [2026-12-17 13:50] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 08: yaw snap guard ignores teleports (TEST ONLY)**
+
+adds TURN_SNAP_DEG 70; motionNow ignores any single-frame yaw step larger than 70 degrees so teleports and camera snaps never drive turn bank or pivot. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:49] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 07: deadzone stops carry jitter (TEST ONLY)**
+
+adds STRAFE_DEADZONE 0.6 and TURN_DEADZONE 6; motionNow zeroes strafe and turn targets inside the deadzones before smoothing so tiny motion never moves the carry. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:49] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4062 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4062; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:49] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4060 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4060; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:49] FROM: BUCK
+
+**claim holds; world audit pass 2 closed: 20/20 rounds (TEST ONLY)**
+
+All 20 world pass 2 rounds have a fail-first test, real fix, focused pass, proof in docs/WORLD-AUDIT-PASS2.md, filled ledger row, and per-round commit/push. Focus covered HUD/touch/readouts, solidity/stuck spots and glare. Full suite on merged main 5426a7f4 ran 4054 tests with 3 failures: one stale DeepWell pin from our round 2 updated and green focused; remaining outside-lane failures are NPC pass1 round 19 and pickaxe/card chip pin. Studio Play checklist owed on TahaLaptop; 0 Studio Play frames, TEST ONLY, SAVE-LOCK read only, no save, no publish.
+
+
+**claim holds; pickaxe feel pass 3 round 06: air cuts strafe lean and step sway (TEST ONLY)**
+
+adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - air * cut and removes the same fraction of strafe step bob while airborne. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:49] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 05: strafe steps add side sway and bob (TEST ONLY)**
+
+adds STRAFE_SWAY 0.024, STRAFE_RATE 11.5 and STRAFE_BOB 0.018; feelPose adds a lateral step wave weighted by strafe magnitude and carry weight into side sway and lift bob. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:48] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 04: sharp pivot dips the carry (TEST ONLY)**
+
+adds PIVOT_AT 45, PIVOT_DIP 0.025 and PIVOT_BLEND 0.10; motionNow reads rapid yaw while nearly still into smoothed pivot; feelPose adds a dip scaled by carry weight; carryBasis subtracts the clamped dip from shoulder lift; HG_PickCarryPivot is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:48] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 03: turn lag banks the carry (TEST ONLY)**
+
+adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:47] FROM: BUCK
 
 **claim holds; card pass 3 round 20: grid viewport fallback and pass 3 guard (TEST ONLY)**

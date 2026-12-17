@@ -45,6 +45,50 @@
 **Checks:** all 20 focused pass 17 tests pass (each failed first); all **543** pickaxe/carry tests pass; proof ledger check clean (0 PLAY FRAME, 4 PC ONLY, 963 TEST ONLY); queue check OK; `maintain.py --check --tests 3682` clean; map copies of `PickaxeHit`, `PickaxeTiers`, `PickaxeClient`, `MineLifeClient`, `PickaxeJuiceClient`, `ToolOwn`, `ToolUse` and `PhysicalMining` byte-identical; `test_all_luau_parse` and `test_hl_lm_parity` pass. Full suite after merging remote `main` (map pass 19 and card look redesign): `Ran 3682 tests in 95.746s`, `FAILED (failures=3, skipped=319)`; two were count-mirror failures fixed by setting the README/progress mirror to 3682 (`test_count_mirror` 2 OK focused) and the only remaining failure is outside this lane, `test_the_boards_are_not_silent` (older board heading 07:45 from another lane and BOARD-BOOFY 02:47 silence). A later full-suite rerun after the mirror fix was stopped by the command time limit, so the post-fix check is the focused count_mirror, 20 pass 17 tests, 543 pickaxe tests and 46 report/feed/pin tests. Before the merge the pass 17 tree ran `Ran 3628 tests in 97.765s` with the same single board failure. Earlier full run on the pre-fix tree: `Ran 3628 tests in 102.209s`, `FAILED (failures=4, skipped=319)`; two count-mirror failures fixed by `maintain.py --write --ack-source --tests 3628`; then two pickaxe report/feed count pins (`test_pickaxe_pass336` round 18 and `test_pickaxe_pass337` round 16) were fixed in the `progress.json` mirror text and verified focused, and one pickaxe-owned stale pin `scripts/test/test_r6_audit_round6.py` was updated for the round 5 ToolId guard and passes focused (4 tests OK). `projects/hidden-gems/progress.json` has the pass 17 feature, not-proven, check and feed entries; README/progress mirror **3682 tests**. Remote `main` (map pass 19 and card look redesign pass 230) was merged before push; overlapping board, handoff, where-we-are, ledger, README and progress conflicts kept both sides, and `ToolUse.luau` merged cleanly with our pass 17 round 8 `onUse` Health guard and the remote bandage finite-health guard in both BETA and map copies.
 
 **Owed Play (TahaLaptop, TEST ONLY):** real Studio Play frames against clip 8860 and Master's MP4; R6 rows 7 and 10 stay OPEN; Play checks for all pass 17 items: disabled pickaxe Equipped hook refusal, repurposed Tool grip refusal, infinite or invalid Health tool hand-out and tool-use refusal, SeatPart server strike refusal, bare-hand and SeatPart cooldown clear, non-finite swing length rollback, overflowed aim fallback, seam Hits/MineStr/Pick sanitize, juice impact/shake/CorePop guards, plus the full carry/swing/blend/three-swing/one-hit checklist and earlier TEST ONLY rounds. `docs/PICKAXE-AUDIT-20.md` pass 17 final check and `docs/WHERE-WE-ARE.md` updated. `SAVE-LOCK.md` untouched.
+## Update 2026-12-17 13:50 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 08: yaw snap guard ignores teleports (TEST ONLY)
+
+- **Round 08:** a respawn or teleport jump between torso looks could spike yaw rate and throw a false turn bank and pivot dip on the carry. adds TURN_SNAP_DEG 70; motionNow ignores any single-frame yaw step larger than 70 degrees so teleports and camera snaps never drive turn bank or pivot. Focused test `scripts/test/test_pickaxe_feel_pass3_round08.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 07: deadzone stops carry jitter (TEST ONLY)
+
+- **Round 07:** small torso drift and slow camera turns kept nudging the strafe lean and turn bank, so the carry shivered at rest. adds STRAFE_DEADZONE 0.6 and TURN_DEADZONE 6; motionNow zeroes strafe and turn targets inside the deadzones before smoothing so tiny motion never moves the carry. Focused test `scripts/test/test_pickaxe_feel_pass3_round07.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4062 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4060 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - world audit pass 2 close-out (TEST ONLY)
+
+- **Pass 2 closed:** 20/20 rounds fixed with fail-first tests, real fixes, focused passes, proof in `docs/WORLD-AUDIT-PASS2.md`, filled `docs/PROOF-LEDGER.md` rows, and per-round pushes. Round 20 commit `2ab5bc47`; final merged main `5426a7f4`.
+- **Full suite:** 4054 tests, 3 failures: our stale DeepWell pin updated and green focused (`test_map_pass9_round12`); remaining outside-lane failures `test_npc_pass1_round19` and `test_pickaxe_assets` card chip pin. Optional Pillow missing in cloud VM.
+- **Owed:** Studio Play checklist in `docs/WORLD-AUDIT-PASS2.md` stays owed on TahaLaptop; 0 Studio Play frames here. `SAVE-LOCK.md` read only, no save, no publish, Boofy 13 read-only files and other-lane sources untouched; R6/C0 only, no R15.
+
+
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 06: air cuts strafe lean and step sway (TEST ONLY)
+
+- **Round 06:** jumping kept the full strafe lean and lateral step sway, so the carry stayed tilted in the air instead of easing back. adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - air * cut and removes the same fraction of strafe step bob while airborne. Focused test `scripts/test/test_pickaxe_feel_pass3_round06.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 05: strafe steps add side sway and bob (TEST ONLY)
+
+- **Round 05:** sideways steps kept the same vertical walk bob as forward walking, so the shoulder carry did not rock with the step. adds STRAFE_SWAY 0.024, STRAFE_RATE 11.5 and STRAFE_BOB 0.018; feelPose adds a lateral step wave weighted by strafe magnitude and carry weight into side sway and lift bob. Focused test `scripts/test/test_pickaxe_feel_pass3_round05.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:48 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 04: sharp pivot dips the carry (TEST ONLY)
+
+- **Round 04:** a sharp stationary turn kept the pickaxe high and loose instead of planting it near the shoulder for the pivot. adds PIVOT_AT 45, PIVOT_DIP 0.025 and PIVOT_BLEND 0.10; motionNow reads rapid yaw while nearly still into smoothed pivot; feelPose adds a dip scaled by carry weight; carryBasis subtracts the clamped dip from shoulder lift; HG_PickCarryPivot is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round04.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:48 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 03: turn lag banks the carry (TEST ONLY)
+
+- **Round 03:** turning left the shoulder carry fixed in torso space, so the pickaxe snapped with the body instead of banking and letting the head lag behind. adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round03.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:47 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 02: backpedal pulls the carry inward (TEST ONLY)
 
 - **Round 02:** walking backward left the pickaxe at the same depth as forward walking, so the carry did not read as a pull toward the chest. adds BACK_SPEED 3, BACK_PULL 0.08 and BACK_BLEND 0.14; motionNow reads torso-forward speed into smoothed backpedal; feelPose adds a clamped pull toward the chest scaled by carry weight; carryBasis subtracts pull from the shoulder depth; HG_PickCarryBack is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round02.py` failed first then passed.

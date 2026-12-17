@@ -154,4 +154,47 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round20.py` failed first (2 tests, 2 failures), then passed (2 tests OK; round 19 4 OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-<!-- NEXT-ROUND -->
+## Pass 2 close-out
+
+- **Result:** 20 of 20 fresh rounds fixed, each with a failing test first, a real fix, a passing
+  focused test, proof here, a `docs/PROOF-LEDGER.md` row, a Central-time `FROM: BUCK` `claim holds;`
+  board heading, a commit and a push. All rows are TEST ONLY with **0 Studio Play frames**.
+- **Round commit hashes:** R1 `593314a1`, R2 `ffb85f97`, R3 `9d2a4546`, R4 `291fbd5f`, R5 `08bf2201`,
+  R6 `fde88b5e`, R7 `1ebef4a0`, R8 `f793a9ab`, R9 `8d275efe`, R10 `e88cef5f`, R11 `ecf3d5bd`,
+  R12 `fc81635c`, R13 `d44c02cf`, R14 `2590a6c2`, R15 `bcae2784`, R16 `9b62735a`, R17 `3499c1d1`,
+  R18 `f61f0d79`, R19 `1d37fdc9`, R20 `2ab5bc47`.
+- **Coverage:** HUD touch buttons and readouts (Deep Well buttons/state, Gemkin panel height and
+  rows, Quality panel width, travel door prompt hold, Village Reveal counts/show, PhotoHelper
+  sight/floor rays); solidity and stuck spots (SeamRush beacon, ServerGuard spawn floor, SeamFloor
+  collider/trim plus FloorY/started/top-flush/floor params, HoleGrid collision/water scans and
+  queryable slabs, PlayerMoves vault/climb water params, FallSave ground-memory collision);
+  glare (Verdant Roots pulse brightness, SeamRush beacon light/cap, Great Tree Route lookout
+  lantern).
+- **Full suite on merged main `5426a7f4` at 4054 tests:** Ran 4054 tests in 63.533s, FAILED
+  (failures=3, skipped=1812). One failure was our stale map-lane pin
+  `test_map_pass9_round12.test_apply_state_sets_dust_label_chip_and_memory` for the old
+  `local dust = s.dust or 0` line changed by round 2; updated to
+  `local dust = finiteNumber(s.dust, 0)` and verified green focused. Remaining outside-lane
+  failures on that run: `test_npc_pass1_round19.test_existing_prompt_is_normalized` (NPC lane) and
+  `test_pickaxe_assets.CardTest.test_the_chip_is_small_and_in_the_corner` (pickaxe/card lane stale
+  `UDim2.fromOffset(196, 42)` pin). Optional Pillow is missing in the cloud VM; tests needing it stop
+  at import and are not broken code.
+- **Lock / safety:** `SAVE-LOCK.md` read only; Boofy's 13 read-only files untouched; NPC,
+  pickaxe/mining and floating-card lane sources untouched; no save, no publish, no Studio bridge
+  write. v794 baseline, R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15.
+
+### Studio Play checklist - owed on TahaLaptop (TEST ONLY, 0 Play frames here)
+
+1. Deep Well: tap `PULL x1` and `PULL x10` on touch and confirm press/release scale feedback; give
+   malformed/NaN state and confirm chip, balance and pity readouts stay finite.
+2. Gemkin panel and Quality panel: shrink/resize the phone viewport and confirm panel heights and
+   widths fit; redraw Gemkin rows and confirm no stale `Empty` label or malformed answer crash.
+3. Travel doors, PhotoHelper and Village Reveal: hold a prompt to completion, stand close to a
+   photo target, and trigger reveal with bad text; confirm no errors or wrong readouts.
+4. SeamRush beacon, Verdant Roots pulse and Great Tree Route lookout lantern: confirm the muted
+   light levels and caps remove white glare and match the rustic/dark-cave look.
+5. Seam floor, HoleGrid, spawn floor, PlayerMoves and FallSave: walk, jump and vault across the
+   seam floor, landing, steps and lips; confirm the floor is flush, solid and queryable, trim does
+   not catch feet, hole-grid slabs are solid, water does not block vault/climb probes, and ground
+   memory remembers only real colliding floors.
+

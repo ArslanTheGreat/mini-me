@@ -33,6 +33,41 @@
 - **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`. Studio stays on v755 while saved place is v794; missing travel doors stay with the local audit chat. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes' tests untouched.
 - **Checks:** fail-first run `Ran 41 tests`, `FAILED (failures=21)` with every round failing; merged round 10 replacement also failed first (`Ran 2 tests`, `FAILED (failures=1)`); post-fix round tests `Ran 41 tests`, `OK`; all `test_map_pass*.py` on merged tree `Ran 1124 tests`, `OK (skipped=208)`; selected guard suite `Ran 125 tests`, `OK (skipped=14)`; parity/NPC/round9 `Ran 26 tests`, `OK (skipped=3)`; `proof_ledger.py --check` clean (0 PLAY FRAME, 4 PC ONLY, 1052 TEST ONLY); `maintain.py --ack-source --write --tests 3777` and `--check --tests 3777` clean. Earlier merged-tree full suite `Ran 3757 tests in 78.746s`, `FAILED (failures=4, skipped=319)`; final merged-tree full suite with pickaxe pass 18 `Ran 3777 tests in 80.035s`, `FAILED (failures=4, skipped=319)`; two count-mirror failures fixed by the 3777 mirror, two outside-lane failures remain (`test_every_push_posts` on stale `origin/main` history and `test_the_boards_are_not_silent` on an older 07:45 heading plus BOARD-BOOFY silence).
 - **Play debt:** all 20 pass 20 rounds and earlier map passes stay `TEST ONLY`; exact TahaLaptop Play checklist is in `docs/MAP-AUDIT-PASS20.md` close-out.
+## Update 2026-12-17 13:50 Central (Thursday) - pickaxe feel pass 3 round 08 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 08 (TEST ONLY): yaw snap guard ignores teleports; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:49 Central (Thursday) - pickaxe feel pass 3 round 07 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 07 (TEST ONLY): deadzone stops carry jitter; focused test OK; 0 Studio Play frames.
+## Update 2026-12-17 13:49 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4062; 0 Studio Play frames.
+
+## Update 2026-12-17 13:49 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4060; 0 Studio Play frames.
+
+## Update 2026-12-17 13:49 Central - world audit pass 2 close-out (TEST ONLY)
+
+- World pass 2 closed 20/20 rounds (R20 `2ab5bc47`, merged `5426a7f4`); focused world tests green, stale DeepWell map pin fixed, full suite 4054 tests with 2 remaining outside-lane failures (NPC pass1 round19, pickaxe card pin); Studio Play checklist owed on TahaLaptop; 0 Studio Play frames.
+
+## Update 2026-12-17 13:49 Central (Thursday) - pickaxe feel pass 3 round 06 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 06 (TEST ONLY): air cuts strafe lean and step sway; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:49 Central (Thursday) - pickaxe feel pass 3 round 05 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 05 (TEST ONLY): strafe steps add side sway and bob; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:48 Central (Thursday) - pickaxe feel pass 3 round 04 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 04 (TEST ONLY): sharp pivot dips the carry; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:48 Central (Thursday) - pickaxe feel pass 3 round 03 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 03 (TEST ONLY): turn lag banks the carry; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:47 Central (Thursday) - pickaxe feel pass 3 round 02 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 02 (TEST ONLY): backpedal pulls the carry inward; focused test OK; 0 Studio Play frames.
