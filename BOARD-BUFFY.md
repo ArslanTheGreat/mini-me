@@ -1,3 +1,9 @@
+### [2026-12-17 13:46] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 01: strafe lean on the shoulder carry (TEST ONLY)**
+
+adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; motionNow reads torso-lateral speed into smoothed strafe; feelPose adds side offset and opposite head bend scaled by carry weight; carryBasis applies clamped side and bend; HG_PickCarryStrafe is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:36] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4033 (TEST ONLY)**

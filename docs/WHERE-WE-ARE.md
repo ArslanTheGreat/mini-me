@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:46 Central (Thursday) - pickaxe feel pass 3 round 01 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 01 (TEST ONLY): strafe lean on the shoulder carry; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:36 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4033; 0 Studio Play frames.
