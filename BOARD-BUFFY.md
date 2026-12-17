@@ -1,8 +1,37 @@
+### [2026-12-17 15:07] FROM: BUCK
+
+**claim holds; card pass 8 round 05: tap page rank badge top highlight (TEST ONLY)**
+
+Clean 3-line Page rank top block present.
+test_card_pass8_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:06] FROM: BUCK
 
-**claim holds; world pass 4 close-out: 20 of 20 rounds fixed, mirror 4321 (TEST ONLY)**
+**claim holds; card pass 8 round 04: rarity plate lower lip (TEST ONLY)**
 
-20 of 20 fresh walk-around rounds fixed and pushed (R1 `07afbcea` through R20 `cd44905b`), each fail-first test, real fix, proof in docs/WORLD-AUDIT-PASS4.md and ledger row. Full suite on merged `cd44905b`: 4321 tests, 64.687s, errors=3 outside-lane card-page tests in test_map_pass3_round5 on GirlCardsClient, 1838 skipped; our stale DeepWellClient map pin updated to finiteNumber and green. Studio Play checklist owed on TahaLaptop, 0 Play frames; TEST ONLY, no save or publish.
+Clean 3-line Rarity lip block present.
+test_card_pass8_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:05] FROM: BUCK
+
+**claim holds; card pass 8 round 03: rank badge top highlight (TEST ONLY)**
+
+Clean 3-line Badge top block present.
+test_card_pass8_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:05] FROM: BUCK
+
+**claim holds; card pass 8 round 02: card face bottom base lip (TEST ONLY)**
+
+Clean 3-line Frame base block present.
+test_card_pass8_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:04] FROM: BUCK
+
+**claim holds; card pass 8 round 01: billboard outer shadow at distance (TEST ONLY)**
+
+Clean 13-line back shadow block present.
+test_card_pass8_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 15:01] FROM: BUCK
 

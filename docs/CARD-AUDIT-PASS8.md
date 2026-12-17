@@ -1,0 +1,40 @@
+# Floating-cards pass 8 - distance feel, frame depth, plate clarity, short phones and safe edges (TEST ONLY)
+
+Pass 8 follows pass 7 on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test, records proof here and one ledger row, adds a `FROM: BUCK` heading in Central time, commits, merges `origin/main` and pushes.
+
+Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish. Static polish rules kept: no tween, no animated finish, no gold or purple frame, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours. All rounds TEST ONLY, 0 Studio Play frames.
+
+## Round 1 - billboard outer shadow at distance
+
+- **Fault / gap:** a bright sky or pale stone left only the single drop frame around the floating card, so the back could blend into the background at distance.
+- **Fix:** add a neutral outer Back shadow frame at 1.14 x 1.12 behind Back drop with corner 0.1 and 0.72 transparency; back size, edge and inset kept.
+- **Test:** `scripts/test/test_card_pass8_round01.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 13-line back shadow block present. TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - card face bottom base lip
+
+- **Fault / gap:** the 2 px rim and inner hairline had no bottom lip, so the lower card edge lost depth against a bright background at billboard size.
+- **Fix:** add a neutral Frame base 84 x 1 line at 6, 136 with 0.65 transparency and ZIndex 2 after Frame foot and before Frame side; all pinned frame lines kept.
+- **Test:** `scripts/test/test_card_pass8_round02.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Frame base block present. TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - rank badge top highlight
+
+- **Fault / gap:** the solid rank plate read flat and its letter merged with the top edge at a small billboard size.
+- **Fix:** add a static neutral Badge top 12 x 1 line inside rankBadge at 1, 1 with 0.35 transparency and ZIndex 6 after the 2 px corner; rank text and edge kept.
+- **Test:** `scripts/test/test_card_pass8_round03.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Badge top block present. TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - rarity plate lower lip
+
+- **Fault / gap:** the rarity word plate ended in a dark edge only, so its strip blurred into the text box below at distance.
+- **Fix:** add a neutral Rarity lip 84 x 1 line at 6, 103 with 0.6 transparency and ZIndex 4 after Rarity edge and before the text box; rarity strip, shine, sheen and rank badge kept.
+- **Test:** `scripts/test/test_card_pass8_round04.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Rarity lip block present. TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - tap page rank badge top highlight
+
+- **Fault / gap:** the tap page rank badge kept a flat plate and its letter blended into the top edge on large page cards.
+- **Fix:** add a static neutral Page rank top line inside pageRank at 0.08, 0.08 scale width 0.84 height 0.12 with 0.35 transparency and ZIndex 6 after the rank letter; page rank plate and stroke kept.
+- **Test:** `scripts/test/test_card_pass8_round05.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Page rank top block present. TEST ONLY, 0 Studio Play frames.
