@@ -109,4 +109,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round15.py` failed first, then passed; test_card_pass3_round09, test_card_pass5_round18 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - billboard redraw signature covers art fields
+
+- **Fault / gap:** the billboard redraw signature did not include family, role, crest, style, ability, level or drawn colours, so a change in those fields left the old card face on screen.
+- **Fix:** appended `family`, `role`, `crest`, `style`, `ability`, `level` and the colour fields to `sig` after the pinned lines and before the `sig ~= c.sig` check.
+- **Test:** `scripts/test/test_card_pass6_round16.py` failed first, then passed; test_card_pass3_round01, test_card_pass5_round12 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

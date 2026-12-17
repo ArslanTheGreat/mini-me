@@ -1,5 +1,12 @@
 ### [2026-12-17 14:41] FROM: BUCK
 
+**claim holds; card pass 6 round 16: billboard redraw signature covers art fields (TEST ONLY)**
+
+Fault/gap: the billboard redraw signature covered name, rarity, zone, met, bond and art id but not family, role, crest, style, ability, level or drawn colours, so a change to those left the old face on screen. Fix: append those fields to sig before the sig comparison; pinned initial signature lines and single CardArt.draw call kept. No Boofy read-only file touched.
+test_card_pass6_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:41] FROM: BUCK
+
 **claim holds; card pass 6 round 15: reveal name size on narrow phones (TEST ONLY)**
 
 Fault/gap: the reveal title stayed at 26 px on every phone, so a long name on a narrow screen shrank to fewer characters. Fix: before showing, read camera width with 320 fallback and NaN guard, then set cinemaName.TextSize 20 under 300, 23 under 360, else 26; wrap, truncation and pinned declaration 26 kept. No Boofy read-only file touched.
