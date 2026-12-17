@@ -1,5 +1,12 @@
 ### [2026-12-17 22:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 19 round 16: PickaxeJuiceClient.floatNumber sanitizes number timing, rise and sizes (TEST ONLY)**
+
+floatNumber now reads seconds and rise as finite positive numbers and sizes as finite clamped numbers with the existing defaults before building the tween, label and delay. Test scripts/test/test_pickaxe_pass19_round16.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 19 round 15: PickaxeJuiceClient.impactFrameFlash sanitizes tint config values (TEST ONLY)**
 
 impactFrameFlash now reads all three through finiteNumber with clamps before writing impactTint, then keeps the existing stage scale. Test scripts/test/test_pickaxe_pass19_round15.py fails first then passes; map copy synced.
