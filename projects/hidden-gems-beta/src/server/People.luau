@@ -401,6 +401,15 @@ function People.stand(model: Model, home: CFrame)
 	elseif area == "shop" or area == "well" or area == "deepwell" then
 		scanScale = 0.8
 	end
+	local breathScale = 1
+	local role = model:GetAttribute("PersonRole")
+	if role == "sit" then
+		breathScale = 0.65
+	elseif role == "walk" then
+		breathScale = 1.15
+	elseif role == "forge" or role == "sweep" then
+		breathScale = 1.1
+	end
 	local entry = {
 		model = model,
 		home = home,
@@ -408,6 +417,7 @@ function People.stand(model: Model, home: CFrame)
 		rig = rigOf(model),
 		eyes = eyesOf(model),
 		scanScale = scanScale,
+		breathScale = breathScale,
 		phase = math.random() * math.pi * 2,
 		clock = 0,
 		headYaw = 0,
@@ -494,7 +504,7 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	end
 	entry.clock = (entry.clock or 0) + dt
 	blinkEyes(entry)
-	local breath = math.sin((entry.clock or 0) * 1.6 + (entry.phase or 0))
+	local breath = math.sin((entry.clock or 0) * 1.6 + (entry.phase or 0)) * (entry.breathScale or 1)
 	if rig.leftShoulder then
 		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(0, 0, math.rad(2.0) * breath)
 	end

@@ -1,5 +1,12 @@
 ### [2026-12-17 16:43] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 04: idle breathing scale by role (TEST ONLY)**
+
+Every idle person breathed with the same shoulder swing, so seated folk and walkers had identical chest motion. Fix: People.stand stores a breathScale from PersonRole and animateIdle scales the breath wave by it.
+test_npc_pass6_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 03: area face accent colour (TEST ONLY)**
 
 People.build fell back to the shirt colour for mouth and brow when cfg.accent and cfg.hair were absent, so area faces had no palette of their own. Fix: AREA_ACCENT supplies the default face colour; explicit accent or hair still wins.
