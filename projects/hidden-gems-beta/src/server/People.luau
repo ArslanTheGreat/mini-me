@@ -60,10 +60,13 @@ end
 local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style: string?)
 	style = style or "round"
 	local eyeWidth, eyeHeight, mouthWidth = 0.1, 0.14, 0.2
+	local eyeY, mouthY = 0.38, 0.66
 	if style == "narrow" then
 		eyeWidth, eyeHeight, mouthWidth = 0.09, 0.1, 0.16
+		eyeY, mouthY = 0.40, 0.68
 	elseif style == "bright" then
 		eyeWidth, eyeHeight, mouthWidth = 0.11, 0.16, 0.24
+		eyeY, mouthY = 0.36, 0.64
 	end
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "Face"
@@ -75,7 +78,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 		e.Name = if x < 0.5 then "EyeLeft" else "EyeRight"
 		e.BackgroundColor3 = Color3.fromRGB(48, 36, 34)
 		e.BorderSizePixel = 0
-		e.Position = UDim2.fromScale(x, 0.38)
+		e.Position = UDim2.fromScale(x, eyeY)
 		e.Size = UDim2.fromScale(eyeWidth, eyeHeight)
 		e.Parent = gui
 		local c = Instance.new("UICorner")
@@ -85,7 +88,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 		brow.Name = if x < 0.5 then "BrowLeft" else "BrowRight"
 		brow.BackgroundColor3 = browColour
 		brow.BorderSizePixel = 0
-		brow.Position = UDim2.fromScale(x - 0.02, 0.29)
+		brow.Position = UDim2.fromScale(x - 0.02, eyeY - 0.09)
 		brow.Size = UDim2.fromScale(0.14, 0.035)
 		brow.Parent = gui
 	end
@@ -93,7 +96,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 	mouth.Name = "Mouth"
 	mouth.BackgroundColor3 = accent
 	mouth.BorderSizePixel = 0
-	mouth.Position = UDim2.fromScale(0.4, 0.66)
+	mouth.Position = UDim2.fromScale(0.4, mouthY)
 	mouth.Size = UDim2.fromScale(mouthWidth, 0.05)
 	mouth.Parent = gui
 	local c = Instance.new("UICorner")
@@ -210,6 +213,8 @@ function People.build(cfg): Model?
 	model:SetAttribute("PersonName", if type(cfg.name) == "string" and cfg.name ~= "" then cfg.name else cfg.id)
 	model:SetAttribute("PersonRole", if type(cfg.role) == "string" then cfg.role else "idle")
 	model:SetAttribute("PersonArea", if type(cfg.area) == "string" and cfg.area ~= "" then cfg.area else "town")
+	local faceStyle = if type(cfg.face) == "string" and cfg.face ~= "" then cfg.face else "round"
+	model:SetAttribute("PersonFace", faceStyle)
 	model:SetAttribute("PersonRig", "R6")
 	model:SetAttribute("PersonLine", table.concat(lines, " / "))
 	return model

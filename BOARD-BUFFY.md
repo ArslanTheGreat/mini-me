@@ -1,3 +1,10 @@
+### [2026-12-17 14:50] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 01: face expressions and PersonFace attribute (TEST ONLY)**
+
+faceOn placed every face's eyes and brows at the same height and People.build had no PersonFace attribute. Fix: faceOn offsets eye and mouth height per style (round, narrow, bright) and People.build stores PersonFace.
+test_npc_pass4_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:49] FROM: BUCK
 
 **claim holds; world pass 4 round 11: BETA cavern rail, sleeper and ore heap no longer block (TEST ONLY)**

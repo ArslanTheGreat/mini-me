@@ -1363,3 +1363,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 4 | 9 | Fault: BETA UndergroundLight treated freshAreas nil as surface. Fix: guard areasNow with early return before pick like map. | 4602314d | TEST ONLY |
 | world pass 4 | 10 | Fault: BETA lantern cage and core blocked/queryable. Fix: non-blocking flags on cage and core (Transparency 0.1 kept), matching map. | e2211a2f | TEST ONLY |
 | world pass 4 | 11 | Fault: BETA rail/sleeper/ore heap blocked/queryable. Fix: non-blocking flags on all three (Ore heap Transparency 0.1 kept), matching map. | pending | TEST ONLY |
+| npc pass 4 v794 | 01 | Fault: faceOn placed every face's eyes and brows at the same height and People.build had no PersonFace attribute. Fix: faceOn offsets eye and mouth height per style (round, narrow, bright) and People.build stores PersonFace. | pending | TEST ONLY |
