@@ -1,3 +1,9 @@
+### [2026-12-17 17:31] FROM: BUCK
+
+**claim holds; world pass 7 round 20: FloorPatch start guard stops repeat rebuilds (TEST ONLY)**
+
+Added a module started flag and early return before folder lookup, setting started once the folder exists in both copies. Focused test plus active FloorPatch pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 17:30] FROM: BUCK
 
 **claim holds; world pass 7 round 19: GemkinPanel rebinds camera on CurrentCamera swaps (TEST ONLY)**

@@ -1834,4 +1834,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 7 | 16 | UltimateCinema rejects NaN, infinite, non-positive and overlong durations | a6c95c93 | TEST ONLY |
 | world pass 7 | 17 | TreeDepthClient clears lastPos when root changes or is missing | de6b5ec8 | TEST ONLY |
 | world pass 7 | 18 | MoodLight.refresh honors HG_MoodOff with zero counts | 379d8fbd | TEST ONLY |
-| world pass 7 | 19 | GemkinPanel binds live camera and rebinds on CurrentCamera swaps | pending | TEST ONLY |
+| world pass 7 | 19 | GemkinPanel binds live camera and rebinds on CurrentCamera swaps | 502be13d | TEST ONLY |
+| world pass 7 | 20 | FloorPatch start guard makes repeated calls a no-op | pending | TEST ONLY |

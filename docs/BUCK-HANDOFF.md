@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:31 Central (Thursday) (BUCK) - world audit pass 7 round 20 (TEST ONLY)
+
+- FloorPatch.start now returns early when started is true, so repeated calls keep the existing HG_FloorPatch folder; Cards guards, ray and overlap checks kept.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:30 Central (Thursday) (BUCK) - world audit pass 7 round 19 (TEST ONLY)
 
 - GemkinPanel now binds the live camera in bindCamera, disconnects the old ViewportSize handler and rebinds on CurrentCamera swaps; fitPanel and draw pins kept.

@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:31 Central - world audit pass 7 round 20 (TEST ONLY)
+
+- FloorPatch start guard added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:30 Central - world audit pass 7 round 19 (TEST ONLY)
 
 - GemkinPanel camera rebinding added (TEST ONLY).

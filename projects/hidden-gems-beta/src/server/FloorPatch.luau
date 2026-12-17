@@ -4,6 +4,7 @@
 -- the stray spawn pad and the vault walk route from the landing to the vault plinths.
 
 local FloorPatch = {}
+local started = false
 
 local slate = Color3.fromRGB(74, 70, 66)
 
@@ -67,6 +68,9 @@ local function line(from: Vector3, to: Vector3, folder, made: { number })
 end
 
 function FloorPatch.start()
+	if started then
+		return
+	end
 	local old = workspace:FindFirstChild("HG_FloorPatch")
 	if old then
 		old:Destroy()
@@ -74,6 +78,7 @@ function FloorPatch.start()
 	local folder = Instance.new("Folder")
 	folder.Name = "HG_FloorPatch"
 	folder.Parent = workspace
+	started = true
 	local made = { 0 }
 
 	-- 1. the stray spawn pad, where every fall-out used to land

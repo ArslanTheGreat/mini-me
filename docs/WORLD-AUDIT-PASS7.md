@@ -140,4 +140,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round19.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - FloorPatch.start is idempotent
+
+- **Fault / gap:** FloorPatch.start destroyed and rebuilt its folder on every call, so repeated boot or reload calls could raze the patched slabs and rebuild them.
+- **Fix:** Added a module started flag in both copies; start returns early after the first successful run and sets started after the folder exists.
+- **Test:** `scripts/test/test_world_pass6_round20.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
