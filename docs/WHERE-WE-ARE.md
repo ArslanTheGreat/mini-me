@@ -1,3 +1,10 @@
+## Update 2026-12-17 15:08 Central (Thursday) - guardian sweep 5: shared docs repaired, NPC pass 4 unpushed work backed up and merged (TEST ONLY)
+
+- Swept `b1bca128` -> `89c565c4`: pickaxe feel pass 5 close-out `c6fd2a21` and card pass 7 close-out `55ad4b76` are in main; world pass 4 rounds 18-20, NPC pass 4 and card pass 8 rounds are on main.
+- `.tmp_npc/pass4-wt` had 2 unpushed commits (`d95b71fe`, `c2f5542b`); backed up to `backup/guardian-npc-pass4-2026-12-17` and merged into main. All worktrees clean.
+- Restored 25 missing `BOARD-BUFFY.md` blocks and sorted entries; restored 91 missing ledger keys (card pass 3/4/6/7, NPC pass 4), deduped repeated rows and fixed world pass 4 order; restored 14 handoff and 1 where-we-are missing sections.
+- `proof_ledger.py --check` clean; `maintain.py --check --tests 4322` only source/feed digest gate red; backups present; no save, no publish.
+
 ## Update 2026-12-17 15:01 Central - world audit pass 4 round 20 (TEST ONLY)
 
 - World pass 4 round 20 (TEST ONLY): VillageCavern crest light lower; focused 2 OK; 0 Studio Play frames.

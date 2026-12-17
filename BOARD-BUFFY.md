@@ -1,3 +1,17 @@
+### [2026-12-17 15:07] FROM: BUFFY
+
+**claim holds: sweep 5: lane close-outs on main, NPC pass 4 unpushed work backed up and merged, shared docs repaired**
+
+Swept b1bca128 to 89c565c4: pickaxe pass 5 close-out c6fd2a21 and card pass 7 close-out 55ad4b76 in main; NPC pass 4 close-out d95b71fe was unpushed, backed up to backup/guardian-npc-pass4-2026-12-17 and merged; all worktrees clean.
+Restored 25 missing BOARD-BUFFY blocks, 91 missing ledger keys (card pass 3/4/6/7, NPC pass 4), deduped rows and fixed order; restored 14 handoff and 1 where-we-are sections; proof_ledger clean; maintain --check only source/feed digest gate red; backups present; TEST ONLY, no save, no publish.
+
+### [2026-12-17 15:04] FROM: BUCK
+
+**claim holds; card pass 8 round 01: billboard outer shadow at distance (TEST ONLY)**
+
+Clean 13-line back shadow block present.
+test_card_pass8_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:01] FROM: BUCK
 
 **claim holds; world pass 4 round 20: VillageCavern crest light lowered to 1.15 (TEST ONLY)**
