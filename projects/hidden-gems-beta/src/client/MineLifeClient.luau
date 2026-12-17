@@ -261,7 +261,10 @@ local function toolOnCharacter(): Instance?
 			-- Pass 6 round 5: a pickaxe without a Handle BasePart cannot swing; bare hand does nothing.
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
-				return child
+				-- Pass 14 round 15: a hidden handle is not a visible pickaxe in hand.
+				if (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then
+					return child
+				end
 			end
 		end
 	end

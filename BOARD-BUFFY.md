@@ -1,5 +1,12 @@
 ### [2026-12-17 02:34] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 15: PickaxeSwing and MineLifeClient refuse a hidden pickaxe Handle (TEST ONLY)**
+
+toolOf and toolOnCharacter accepted a Handle with Transparency or LocalTransparencyModifier of 1, so a hidden pickaxe could still start and land a swing.
+Both tool lookups now require Handle.Transparency < 1 and Handle.LocalTransparencyModifier < 1 before returning the pickaxe. Focused pass 14 round 15 test passes; all 478 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:34] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 14: PickaxeSwing.playR6 retries a failed render bind (TEST ONLY)**
 
 playR6 called BindToRenderStep directly and set writerBound first, so a bind error escaped the click and left the writer marked bound forever.

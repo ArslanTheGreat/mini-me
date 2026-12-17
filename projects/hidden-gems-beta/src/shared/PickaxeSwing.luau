@@ -69,7 +69,10 @@ local function toolOf(character)
 		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
-				return child, handle
+				-- Pass 14 round 15: a hidden handle is not a visible pickaxe in hand.
+				if (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then
+					return child, handle
+				end
 			end
 		end
 	end
