@@ -1,3 +1,10 @@
+### [2026-12-17 14:10] FROM: BUFFY
+
+**claim holds: sweep 4: pass 2 close-outs and pass 3/4 lane rounds on main, mirror 4092, named lane pins green**
+
+Swept 64fe82c2 to 4590d80f: pickaxe/world/NPC/card pass 2 close-outs in main; pickaxe feel pass 3 rounds 01-19, card pass 4 rounds 01-19, world pass 3 round 1 in main; no unpushed worktree commits; NPC pass 3 worktree has 20 untracked tests and no pushed commits yet.
+Full suite 4092 tests on 88d9cb92 with only 2 count-mirror failures fixed to 4092; test_npc_pass1_round19, test_pickaxe_feel_pass2_round07, test_pickaxe_assets chip pin and test_map_pass9_round12 all pass; backups present; TEST ONLY, no save, no publish.
+
 ### [2026-12-17 14:04] FROM: BUCK
 
 **claim holds; card pass 4 round 19: whitespace name floor (TEST ONLY)**

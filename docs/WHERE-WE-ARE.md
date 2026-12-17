@@ -1,3 +1,9 @@
+## Update 2026-12-17 14:08 Central (Thursday) - guardian sweep 4 (TEST ONLY)
+
+- Swept `64fe82c2` -> `4590d80f` on `origin/main`: all four pass 2 close-outs (`33cab67c` pickaxe, `c10719f4` world, `4222be19` NPC, `04f237d2` card), pickaxe feel pass 3 rounds 01-19, card pass 4 rounds 01-19, world pass 3 prep and round 1 are on main.
+- No unpushed commits in any worktree; `.tmp_npc/pass3-wt` has 20 untracked active NPC pass 3 test files and no pushed commits yet (left alone).
+- Full suite on `88d9cb92`: 4092 tests, only 2 count-mirror failures (4093 vs 4092); guardian mirrored 4092. Named pins green: `test_npc_pass1_round19`, `test_pickaxe_feel_pass2_round07`, `test_pickaxe_assets` card chip pin, `test_map_pass9_round12`. Backups present; no save, no publish.
+
 ## Update 2026-12-17 14:01 Central (Thursday) - pickaxe feel pass 3 round 19 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 19 (TEST ONLY): impact bar tween is cancelled on the next hit; focused test OK; 0 Studio Play frames.
