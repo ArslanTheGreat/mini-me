@@ -48,3 +48,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** cast Long Wind with a normal payload; it lasts 6 s as before. Pass a probe payload seconds of NaN or inf: GaleWind.play returns false, HG_GaleWindActive stays false and no timer is scheduled.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 07 - Locomotion watch ignores a stale character after respawn (fix)
+**Roasted:** Locomotion.watch waited up to 15 s for each joint and then retried build for up to 2.5 s without checking the current character. A respawn during that wait let the old watch build the old rig after the new watch, so module humanoid and root pointed at the dead body and heartbeat state read the old character.
+**Fixed:** watch now returns when player.Character is no longer the char it waited for, after each WaitForChild and before every build attempt. A stale watch cannot overwrite the new character's humanoid and root.
+**Verified:** TEST ONLY. Round 07 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** respawn during the first second after join; the old watch stops, HG_MoveState follows the new body and the old body no longer drives HG_MoveWalkSpeed or HG_MoveWanted.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

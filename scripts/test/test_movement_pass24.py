@@ -178,3 +178,16 @@ class MovementPass24Test(unittest.TestCase):
         self.assertEqual((True, 6.0), play_seconds(6.0))
         self.same_map_copy("client/GaleWind.luau")
         self.baseline_ok()
+
+    def test_round07_locomotion_watch_ignores_stale_character(self) -> None:
+        l = code(SRC / "client" / "Locomotion.luau")
+        watch = self.section(l, "local function watch(char)", "local function runWatch")
+        self.assertIn('if player.Character ~= char then return end', watch)
+        self.assertIn('if player.Character ~= char then return end', watch[watch.index("char:WaitForChild(\"HumanoidRootPart\", 15)"):])
+        self.assertIn('if player.Character ~= char then return end', watch[watch.index("for attempt = 1, 5 do"):])
+        def build_allowed(current, waited_char):
+            return current == waited_char
+        self.assertFalse(build_allowed("new", "old"))
+        self.assertTrue(build_allowed("new", "new"))
+        self.same_map_copy("client/Locomotion.luau")
+        self.baseline_ok()

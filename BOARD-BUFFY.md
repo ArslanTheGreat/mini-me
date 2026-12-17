@@ -1,5 +1,11 @@
 ### [2026-12-17 16:26] FROM: BUCK
 
+**claim holds; movement audit pass 24 round 07: Locomotion watch ignores a stale character after respawn (TEST ONLY)**
+
+Locomotion.watch now stops when its character is no longer player.Character after each wait and before every build retry, so a stale watch cannot replace the new body's humanoid and root. Focused test test_movement_pass24 round 07 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:26] FROM: BUCK
+
 **claim holds; movement audit pass 24 round 06: GaleWind.play refuses NaN and infinite seconds before scheduling the wind (TEST ONLY)**
 
 GaleWind.play now refuses NaN and infinite seconds before the <= 0 check and before any timer or attribute write. Focused test test_movement_pass24 round 06 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
