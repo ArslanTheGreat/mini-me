@@ -108,3 +108,10 @@
 - Fix: Add PickaxeJuice.hitStreakSize(streak) clamped to 0..0.24 and 1.0..1.18 and scale spark size by it in PickaxeJuiceClient, keeping the pass 2 round 11 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round15.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 16: Streak impact hold
+
+- Fault: Hit streak impact frames stayed the same length, so the freeze did not grow on follow-up hits.
+- Fix: Add PickaxeJuice.hitStreakHold(streak) clamped to 0..0.24 and 1.0..1.12 and scale the impact frame seconds by it in PickaxeJuiceClient, keeping the pass 3 round 17 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round16.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

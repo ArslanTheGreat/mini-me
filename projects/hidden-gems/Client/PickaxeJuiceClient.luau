@@ -660,6 +660,7 @@ local function impactFrameFlash()
 	local swing = Juice.swingFeel(stage)
 	local frameHold = math.clamp(finiteNumber(swing and swing.frameHold, 1), 0.75, 1.35)
 	seconds = seconds * frameHold
+	seconds = seconds * Juice.hitStreakHold(state.hitHeat)
 	local hot = Juice.hitHot(stage)
 	local scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)
 	local streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)

@@ -12495,5 +12495,5 @@ Pickaxe feel pass 5 round 20/20: Pass 5 close-out. Set FEEL_PASS 5 in PickaxeCar
 <!-- pickaxe-feel-pass5:end -->
 
 <!-- pickaxe-feel-pass6:start -->
-Pickaxe feel pass 6 round 15/20: Streak spark size. Add PickaxeJuice.hitStreakSize(streak) clamped to 0..0.24 and 1.0..1.18 and scale spark size by it in PickaxeJuiceClient, keeping the pass 2 round 11 pin. Focused test test_pickaxe_feel_pass6_round15.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 6 round 16/20: Streak impact hold. Add PickaxeJuice.hitStreakHold(streak) clamped to 0..0.24 and 1.0..1.12 and scale the impact frame seconds by it in PickaxeJuiceClient, keeping the pass 3 round 17 pins. Focused test test_pickaxe_feel_pass6_round16.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass6:end -->
