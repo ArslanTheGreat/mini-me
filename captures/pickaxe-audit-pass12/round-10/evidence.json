@@ -1,0 +1,38 @@
+{
+  "pass": 12,
+  "round": 10,
+  "title": "PickaxeCarry.step guards a non-finite joint C1",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "A NaN or infinite HGGrip C1 propagated into the carry C0 and broke the slung pickaxe CFrame.",
+  "fix": "step now checks joint.C1 is finite before it builds the carry C0 and falls back to the rest grip with clear attributes if not.",
+  "test_file": "scripts/test/test_pickaxe_pass12_round10.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass12_round10",
+  "pickaxe_tests": 433,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 433 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass12/round-10/checks.log",
+    "captures/pickaxe-audit-pass12/round-10/evidence.json",
+    "captures/pickaxe-audit-pass12/round-10/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "scripts/test/test_pickaxe_pass12_round10.py"
+  ]
+}

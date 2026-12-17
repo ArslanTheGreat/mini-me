@@ -1,5 +1,12 @@
 ### [2026-12-17 01:27] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 10: PickaxeCarry.step guards a non-finite joint C1 (TEST ONLY)**
+
+A NaN or infinite HGGrip C1 propagated into the carry C0 and broke the slung pickaxe CFrame.
+step now checks joint.C1 is finite before it builds the carry C0 and falls back to the rest grip with clear attributes if not. Focused pass 12 round 10 test passes; all 433 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:27] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 09: PickaxeCarry.step guards non-finite arm and torso CFrames (TEST ONLY)**
 
 A NaN or infinite Right Arm or Torso CFrame produced a NaN carry C0 and wrote it to the grip joint every frame.
