@@ -1,0 +1,29 @@
+# CARD-AUDIT-PASS5 - floating cards billboard size, every phone width, rarity clarity and edge cases, Pass 5
+
+Pass 5 of the floating-cards lane, starting from current `main` after pass 4 close-out
+(`7e87522a`). Master's order of 17 Dec 2026: keep going with pass 5; focus on the card face and
+back at billboard size, how the grid, party edge, reveal and tap page read at every phone width,
+rarity and rank clarity, and remaining edge cases with names, bond, level or art. All passes stay
+TEST ONLY; Studio Play stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Method:** 20 fresh rounds. Each round writes a failing test first, makes a real fix, runs the
+  focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a
+  `FROM: BUCK` `claim holds;` heading in Central time, commits, and pushes to `main`.
+
+## Round 1 - billboard card back soft drop backing
+
+- **Fault / gap:** at billboard size the Card back edge met bright sky and pale stone directly, so the card outline lost shape in daylight.
+- **Fix:** added a neutral dark `Back drop` frame behind `Card back`, 1.08 x 1.08 centred, `#0C0A0E` at 0.55 transparency, radius 0.09, ZIndex 0, created before `Card back`. Back size, edge, inset and holder stay.
+- **Test:** `scripts/test/test_card_pass5_round01.py` failed first, then passed; pass 3 round 3 and pass 4 rounds 6 and 7 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - unknown rarity word falls back to ROUGH
+
+- **Fault / gap:** the rarity row upper-cased the raw rarity string before the `RANK` fallback, so an unknown rarity showed its raw word next to a grey C rank badge.
+- **Fix:** after the pinned `local word = string.upper(rarityKey)`, set `word = "ROUGH"` when `RANK[rarityKey]` is nil. The pinned rarity key, rank fallback and all colour/token logic stay.
+- **Test:** `scripts/test/test_card_pass5_round02.py` failed first, then passed; pass 1 round 18 and pass 4 round 16 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->

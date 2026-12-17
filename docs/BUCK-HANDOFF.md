@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4155 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - world audit pass 2 round 19 (TEST ONLY)
 
 - **Round 19:** TalkBox `viewport` in BETA and map now finite-guards `size.X` and `size.Y` with 1280/720 fallbacks before `HudLayout.viewport`; copies identical; test_world_pass3_round19 failed first then 2 OK.

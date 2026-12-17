@@ -1,8 +1,26 @@
 ### [2026-12-17 14:18] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4155 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4155; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:18] FROM: BUCK
+
 **claim holds; world pass 3 round 19: TalkBox viewport rejects non-finite width and height (TEST ONLY)**
 
 Added finiteNumber guards for ViewportSize X/Y in BETA and map TalkBox viewport with 1280/720 fallbacks, keeping Vector2 fallback and placement. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 5 round 02: unknown rarity word fallback (TEST ONLY)**
+
+CardArt shows ROUGH in the rarity row when the rarity key has no RANK entry.
+test_card_pass5_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:18] FROM: BUCK
+
+**claim holds; card pass 5 round 01: billboard card back soft drop backing (TEST ONLY)**
+
+GirlCompanions adds a soft dark Back drop behind the billboard Card back for bright world areas.
+test_card_pass5_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:17] FROM: BUCK
 

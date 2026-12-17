@@ -531,6 +531,9 @@ function CardArt.draw(parent, g, opts)
 	local rank = RANK[rarityKey] or RANK.Rough
 	local met = opts.met ~= false
 	local word = string.upper(rarityKey)
+	if not RANK[rarityKey] then
+		word = "ROUGH"
+	end
 	local displayName = type(g.name) == "string" and g.name or tostring(g.name or "")
 	displayName = string.gsub(displayName, "%c+", " ")
 	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
