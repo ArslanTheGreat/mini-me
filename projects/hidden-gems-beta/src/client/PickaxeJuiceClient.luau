@@ -682,6 +682,12 @@ local function onCorePop(at, _rank)
 	if typeof(at) ~= "Vector3" then
 		return
 	end
+	-- Pass 17 round 20: a NaN or infinite CorePop point cannot be keyed or searched.
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z
+		or at.X == math.huge or at.X == -math.huge or at.Y == math.huge or at.Y == -math.huge
+		or at.Z == math.huge or at.Z == -math.huge then
+		return
+	end
 	-- Pass 10 round 13: concurrent duplicate drops at the same point share one retry chain.
 	local pendingKey = tostring(at.X) .. "," .. tostring(at.Y) .. "," .. tostring(at.Z)
 	if pendingCorePops[pendingKey] then

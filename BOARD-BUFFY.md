@@ -1,5 +1,12 @@
 ### [2026-12-17 04:50] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 20: PickaxeJuiceClient.onCorePop ignores a NaN or infinite drop point (TEST ONLY)**
+
+Fault: onCorePop checked only typeof(at) == Vector3, so a NaN or infinite CorePop point became a pendingKey and ran five fruitless coreNear retries instead of being ignored like onImpact does. Fix: onCorePop now rejects a Vector3 whose X, Y or Z is NaN or positive or negative infinity right after the typeof check and before it builds pendingKey.
+Focused pass 17 round 20 test passes; all 543 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:50] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 19: PickaxeJuiceClient.shake stops on an infinite Health body (TEST ONLY)**
 
 Fault: The camera shake loop broke on a dead or NaN Health Humanoid but not on a positive infinite Health Humanoid, so the shake kept writing Humanoid.CameraOffset for a corrupted body. Fix: The shake loop now reads the live Health first and breaks when it is positive or negative infinity, before the existing token, parent and NaN check.
