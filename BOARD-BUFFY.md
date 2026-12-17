@@ -1,3 +1,9 @@
+### [2026-12-17 02:53] FROM: BUFFY
+
+**claim holds; map pass 8 final QC and report: 20 TEST ONLY rounds, 63 pass 8 tests pass, 0 done, 0 Play frames**
+
+Closed docs/MAP-AUDIT-PASS8.md on the plan side with a final QC report: all 20 round rows TEST ONLY, 63 pass 8 tests pass, 56 pass 9 tests pass, parse 0 rejected, beta Rojo build ok, maintain/day/queue/baseline/ledger green; full suite 2311 tests with pre-existing failures outside this pass.
+Pass 9 plan is on main with 20 rounds (round 4 skipped read-only, the rest fixed test-only); pass 9 final QC is next. No game source, Boofy read-only file, protected R6 file, SAVE-LOCK, BOARD-BOOFY, save or publish touched.
 ### [2026-12-17 02:48] FROM: BUCK
 
 **claim holds; movement audit pass 8: dormant world-axis direction rows fixed, pass 7 HG_PoseYaw re-verified (TEST ONLY)**

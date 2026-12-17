@@ -1,6 +1,6 @@
 # MAP-AUDIT-20 pass 8 plan (2026-12-17)
 
-**Status: PLAN SIDE COMPLETE AT 20 ATTEMPTED ROUNDS; NO ROUND IS DONE.** Pass 8 rounds 1 to 20 are fixed with tests only. 0 done, 0 real Play frames. Every round waits on its Studio Play proof; no round is marked done without it. Real Studio Play on the owner's laptop is blocked while another process holds the SAVE-LOCK for map round 8.
+**Status: CLOSED ON PLAN SIDE; FINAL QC PASSED; NO ROUND IS DONE.** Pass 8 rounds 1 to 20 are fixed with tests only. 0 done, 0 real Play frames. Every round waits on its Studio Play proof; no round is marked done without it.
 
 | round | one-line fault | owner file | how it is proven |
 | --- | --- | --- | --- |
@@ -208,6 +208,16 @@
 - Final full suite after rebase onto origin `3a42cddd`: 2168 tests, 17 skipped, 8 failures before count sync (2 mirrored count failures fixed by `maintain.py`; 6 pre-existing on that origin current and not in this pass: `BOARD-BOOFY.md` silence (`test_the_boards_are_not_silent`); 2 mining shim tests (`test_bare_hands`, `test_first_two_minutes_audit`) where origin Pickaxe pass 3 round 18 added a `PickaxeLadder` require in `PhysicalMining.luau` that their shim does not stub; 2 `test_map_pass4_round18` banner tests against `PickaxeJuiceClient.luau` changed on origin; and `test_project_tree` `HG_Beta_PlaceInfo` lookup added by origin Hollow Lanterns round 2 in `ServerGuard.luau` without a tree fixture. Pickaxe, mine and other-chat files are off-limits here, so these were not edited. The count mirror is synced by `maintain.py --write --tests 2168`.
 - Merge from origin `65c26523`/`fc9cbce1`/`3a42cddd`: kept both sides on `docs/MAP-AUDIT-PASS8.md` (origin concurrent 20-round plan appended below), `docs/PROOF-LEDGER.md` (origin row 1 plus pass 8 rows 1 to 20), `plans/QUEUE-REPO.md`, `BOARD-BUFFY.md`, `docs` feeds, and `scripts/test/test_map_pass8_round1.py` (6 tests: origin 3 plus this side 3). `Save.retryPending` keeps both the origin `for player, session in pairs(sessions)` loop and this side's `session.player` ready attribute; focused tests pass.
 - New problems carried to pass 9: Save retry conflict path leaves `HG_SaveState` at `retry` and does not mark conflict; refusal refresh retries only once; `NpcTalk.start` never dresses models added after the first call; `WalletHud` rows overlap the `GuidanceHud` quest panel at 320 px; `CuttingHouse.sellAll` hides a later refusal after a partial sale; `RushHud` carry line sits under an open field guide panel.
+
+## Final QC and pass 8 report (2026-12-17)
+
+- **Rounds:** 20 of 20 attempted on the plan side. Rounds 1 to 20 fixed with tests only; 0 rounds are done. 0 real Studio Play frames exist, so every round stays `TEST ONLY`.
+- **Pass 8 tests:** all 20 files `scripts/test/test_map_pass8_round1.py` to `round20.py` ran 63 tests with the luau binary, 63 pass, 0 fail, 0 skip. Pass 9 files `scripts/test/test_map_pass9_round1.py` to `round20.py` (round 4 skipped read-only, no file) ran 56 tests, 56 pass, 0 fail, 0 skip.
+- **Ledger:** `docs/PROOF-LEDGER.md` holds 20 `map pass 8` rows, all `TEST ONLY`; `proof_ledger.py --check` reads `PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 252 rows` at the time of this QC.
+- **Checks run:** `test_all_luau_parse` (144 src files scanned with luau-analyze, 0 syntax errors; 274 .luau files checked, 0 rejected), beta Rojo build (`rojo build default.project.json`, build ok), `maintain.py --check`, `day_page.py --check`, `queue_check.py` (QUEUE OK), `baseline.py verify` (BASELINE OK), `proof_ledger.py --check`.
+- **Full suite:** 2311 tests, 8 skipped, 10 failures and 1 error after rebase onto origin `5fd3aaea`; all are pre-existing and outside pass 8: 8 `test_proof_contract` old doc hashes (`arm-carries-swing`, `creature-walk`, `lion-walk`, `lantern-up-first`, `movement-proven`, `pickaxe-swing-proven`, `seams-finder`, `board-answers`), 1 `test_save_gap` hash failure, 1 `test_standing_rules` failure (BOARD-BOOFY.md silent), and 1 import error in `test_card_render` because its optional render module cannot import here. The earlier 2286-test run had 2 count-mirror failures; `maintain.py --write --tests 2311` synced both mirrors. None of these touches a pass 8 round.
+- **No prohibited file touched by this QC:** none of Boofy's 13 read-only files, none of the 5 protected R6 files, `SAVE-LOCK.md`, `BOARD-BOOFY.md`, movement or pickaxe source files. No game source was changed by this QC. No place was saved or published.
+- **Next:** pass 9 plan `docs/MAP-AUDIT-PASS9.md` is on `main` with 20 rounds (rounds 1 to 3 and 5 to 20 fixed test-only, round 4 skipped because both files are Boofy read-only); pass 9 final QC is next. No pass 9 round is done.
 
 ## Concurrent pass 8 plan kept from origin 65c26523
 
