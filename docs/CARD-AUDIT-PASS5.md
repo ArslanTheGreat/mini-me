@@ -151,3 +151,22 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Fix:** added `boundCamera`, `viewportConn` and `bindCamera()`: on a new camera it disconnects the old viewport signal, connects the new one to `layoutFilters`, and runs `layoutFilters()`; it also listens to `workspace.CurrentCamera` changes. `layoutFilters()` still runs at load. Added `scripts/test/test_card_pass5_round20.py`, which checks this rebind plus BETA/map parity for CardArt, GirlCardsClient and GirlCompanions, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans fonts only, one `TextScaled = true` in CardArt, pass 5 markers (`Back drop`, `bondFraction`, `revealName`, `chipName`, `fitSlots`, `scrollH`, `maxWidth`, `bindCamera`) and all 20 pass 5 round tests.
 - **Test:** `scripts/test/test_card_pass5_round20.py` failed first, then passed; pass 3 round 20 and pass 4 round 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Pass 5 close-out (TEST ONLY)
+
+- **Rounds:** 20 fresh rounds, each a failing focused test first, a real fix, a passing focused test, proof here, a ledger row, a `FROM: BUCK` `claim holds;` heading in Central time, and a commit merged with `origin/main` before push. Commits: R1 `054647c6`, R2 `06fea1a2`, R3 `0be86746`, R4 `dd2bfd04`, R5 `99b35a8d`, R6 `99465fc1`, R7 `b6e3c3aa`, R8 `a3dbd01f`, R9 `d910bbd2`, R10 `bb0009af`, R11 `43725ab1`, R12 `686d10f4`, R13 `708f32bd`, R14 `57853766`, R15 `b33f40b1`, R16 `9036f785`, R17 `824b4db4`, R18 `9edb59e1`, R19 `e1e9cc27`, R20 `596a1c2f`.
+- **Ledger:** `docs/PROOF-LEDGER.md` has 20 unique pass 5 rows, all hashed, 0 pending, all `TEST ONLY`.
+- **What changed:** billboard `Back drop` backing; ROUGH fallback for unknown rarity words; 10 px double-letter rank size and dark rank badge stroke; non-string face name fallback; NOT MET zone control cleanup; non-string tap page heading, sentence and heritage guards plus heritage cleanup; cleaned canonical tap page facts; `CardArt.bondFraction` used by the party edge, grid and billboard; safe cleaned reveal name and chip label; party edge height fit; collection scroll height floor and NaN width guard; card fit NaN size guard; reveal name End truncation; reveal card width clamp for short phones; collection camera rebind and pass 5 guard. No tween, no animated finish, no gold or purple frame, no lowercase banned words, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours.
+- **Checks:** all 20 focused `test_card_pass5_roundN` tests failed first then passed; focused card suite 200 tests OK (skipped=31); full discovery count 4179 after merging current main; BETA and map copies byte-identical; `proof_ledger.py --check` clean; `maintain.py --check` clean.
+- **Scope:** v794 baseline, R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save, no publish. 0 Studio Play frames; no round marked done.
+
+### Studio Play checklist owed on TahaLaptop (pass 5, no frames yet)
+
+1. Billboard size: `Back drop` soft dark backing lifts the card off bright sky and pale stone; Card back edge, inset and face bevel read together at distance.
+2. Rarity and rank: Rough, Polished, Lustrous, Radiant and Prism cards show the right word, token, badge letter and edge; `SS` fits the badge; an unknown rarity shows ROUGH and a Rough page.
+3. Card face edge cases: a bad name shows empty without a table address; control characters in the NOT MET zone label show as spaces; huge level capped at 999; bad art falls back to the drawn plate.
+4. Every phone width: collection filters wrap and refit after rotation or camera swap; scroll keeps at least 80 px height; grid cards never overlap; short phones show only the party edge slots that fit and hide the edge when no second card remains.
+5. Reveal: long names wrap and truncate inside the name box; the card clamps to short and narrow screens; the chip label and reveal title handle odd names without errors; tap-to-skip works.
+6. Tap page: heading, ability sentence, heritage line and facts line show cleaned text for control-character values and safe fallbacks for non-string ability, heritage and unknown rarity.
+7. Bond clarity: a bad bond from state shows 0 percent instead of an error in the grid, party edge and billboard.
+8. Performance and cleanup: no new tween, no new loop, cards close cleanly, no errors in the output window.

@@ -77,6 +77,10 @@
 ## Update 2026-12-17 14:18 Central (Thursday) - pickaxe feel pass 4 round 01 (TEST ONLY)
 
 - Pickaxe feel pass 4 round 01 (TEST ONLY): Landing dip; focused test OK; 0 Studio Play frames.
+## Update 2026-12-17 14:31 Central (Thursday) - card pass 5 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 5 rounds closed on the repo side: billboard Back drop, ROUGH rarity fallback, rank badge size and stroke, safe face/page/reveal/zone text, canonical cleaned facts, bondFraction in edge/grid/billboard, party edge height fit, scroll height floor, card fit NaN guard, reveal truncation and width clamp, camera rebind and pass 5 guard. 200 focused card tests OK (skipped=31); 0 Studio Play frames; checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 14:27 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4172; 0 Studio Play frames.

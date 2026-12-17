@@ -96,6 +96,16 @@
 ## Update 2026-12-17 14:18 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 01: Landing dip (TEST ONLY)
 
 - **Round 01:** Landing added no dip at all: the shoulder carry snapped flat on touchdown, so drops and jumps read weightless. Add LAND_DIP 0.06 and LAND_RECOVER 0.22, track wasAir in motionNow, ease st.land back to 0 after touchdown, fold land * landDip * carryWeight into dip, expose land in the pose and HG_PickCarryLand, and clear it on detach. Focused test `scripts/test/test_pickaxe_feel_pass4_round01.py` failed first then passed.
+## Update 2026-12-17 14:31 Central (Thursday) (BUCK) - card pass 5 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files edited.
+
+**Card pass 5 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/CARD-AUDIT-PASS5.md`, 20 ledger rows `TEST ONLY` with round hashes. R1 billboard `Back drop`; R2-R4 rarity word ROUGH fallback, 10 px double-letter rank badge, dark rank badge stroke; R5-R6 non-string face name and NOT MET zone control cleanup; R7-R10 tap page heading guard, cleaned sentence, heritage guard/cleanup, cleaned canonical facts; R11-R12 `CardArt.bondFraction` in edge, grid and billboard; R13-R14 safe cleaned reveal name and chip label; R15-R16 party edge height fit and collection scroll height floor with NaN width guard; R17 card fit NaN size guard; R18 reveal name End truncation; R19 reveal card width clamp for short phones; R20 camera rebind with old viewport signal disconnect plus pass 5 guard.
+
+**Checks:** 20 focused pass 5 tests fail-first then OK; focused card suite 200 tests OK (skipped=31); full discovery count 4179; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS5.md`; billboard Back drop at distance, rarity and rank clarity including `SS` and unknown rarity, bad name/zone/level/art fallbacks, phone widths with filter rebind and short-phone party edge and reveal clamp, reveal text truncation and chip label, tap page text fallbacks, bad bond, performance and cleanup.
+
 ## Update 2026-12-17 14:27 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4172 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
