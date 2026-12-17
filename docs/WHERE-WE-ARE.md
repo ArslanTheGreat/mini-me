@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:52 Central (Thursday) - pickaxe feel pass 3 round 09 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 09 (TEST ONLY): shared per-stage swing read rows; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:50 Central (Thursday) - pickaxe feel pass 3 round 08 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 08 (TEST ONLY): yaw snap guard ignores teleports; focused test OK; 0 Studio Play frames.

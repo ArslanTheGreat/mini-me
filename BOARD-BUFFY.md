@@ -1,3 +1,9 @@
+### [2026-12-17 13:52] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 09: shared per-stage swing read rows (TEST ONLY)**
+
+adds PickaxeJuice.STAGE_SWING rows down/left/right with sweep, afterglow, pop, core, frameHold, barWarm and hot colour, plus finite clamping PickaxeJuice.swingFeel(stage). Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:50] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 08: yaw snap guard ignores teleports (TEST ONLY)**

@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:52 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 09: shared per-stage swing read rows (TEST ONLY)
+
+- **Round 09:** the three swings had no shared row for sweep direction, afterglow, pop, core heat, impact hold or hit palette, so each effect guessed on its own. adds PickaxeJuice.STAGE_SWING rows down/left/right with sweep, afterglow, pop, core, frameHold, barWarm and hot colour, plus finite clamping PickaxeJuice.swingFeel(stage). Focused test `scripts/test/test_pickaxe_feel_pass3_round09.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:50 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 08: yaw snap guard ignores teleports (TEST ONLY)
 
 - **Round 08:** a respawn or teleport jump between torso looks could spike yaw rate and throw a false turn bank and pivot dip on the carry. adds TURN_SNAP_DEG 70; motionNow ignores any single-frame yaw step larger than 70 degrees so teleports and camera snaps never drive turn bank or pivot. Focused test `scripts/test/test_pickaxe_feel_pass3_round08.py` failed first then passed.

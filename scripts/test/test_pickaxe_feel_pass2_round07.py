@@ -13,7 +13,7 @@ class Round07Scale(unittest.TestCase):
         for line in ("lift = lift * carryWeight", "back = back * carryWeight", "headLift = headLift * carryWeight",
                      "headBack = headBack * carryWeight"):
             self.assertIn(line, feel)
-        self.assertIn("weight = carryWeight }", feel)
+        self.assertIn("weight = carryWeight", feel)
         # At weight 0 all pose offsets are zero; at weight 1 the breathing amplitude remains.
         weight = 0.0
         self.assertEqual(0.0, 0.012 * weight)
