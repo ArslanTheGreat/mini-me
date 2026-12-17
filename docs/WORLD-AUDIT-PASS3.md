@@ -22,4 +22,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round1.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - FallSave BETA checks only the floor band under the feet
+
+- **Fault / gap:** BETA `server/FallSave.luau` `hasGround` used a 20-stud tall overlap box starting 9 studs below the feet, so rock overhead or deep void could count as floor and keep a bad remembered rescue spot. The map copy had already narrowed it to the floor band.
+- **Fix:** Ported the map copy's floor band to BETA `hasGround`: box starts at `cf.Position.Y - 3` and is `Vector3.new(2.5, 4, 2.5)`, still with `overlapParams.RespectCanCollide = true` and the character excluded. No map change needed.
+- **Test:** `scripts/test/test_world_pass2_round2.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - world audit pass 2 round 02 (TEST ONLY)
+
+- **Round 2:** FallSave BETA hasGround now uses the map floor band (`cf.Position.Y - 3`, `Vector3.new(2.5, 4, 2.5)`) so overhead rock/void is not counted as floor; test_world_pass3_round2 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4080 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

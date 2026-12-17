@@ -1,5 +1,11 @@
 ### [2026-12-17 13:58] FROM: BUCK
 
+**claim holds; world pass 3 round 02: FallSave BETA checks only the floor band under the feet (TEST ONLY)**
+
+Narrowed BETA FallSave hasGround from a 20-tall box at Y-9 to the map copy's 4-tall box at Y-3, keeping RespectCanCollide and character exclusion. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:58] FROM: BUCK
+
 **claim holds; world pass 3 synced with current main: mirror 4080 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4080; 0 Studio Play frames, no save or publish.
