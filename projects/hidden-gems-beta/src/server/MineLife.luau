@@ -749,9 +749,10 @@ local function startRemotes()
 			took = true
 		end
 		if took then
+			-- Pass 8 round 13: echo the landed creature swing to the other clients.
 			for _, other in ipairs(Players:GetPlayers()) do
 				if other ~= player then
-					-- other clients do not need the arc; the server already applied damage
+					swing:FireClient(other, player.Name, spot, #hits > 0)
 				end
 			end
 		end

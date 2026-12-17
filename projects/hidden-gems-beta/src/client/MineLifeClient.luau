@@ -661,6 +661,17 @@ local function bindMineRemotes(folder)
 			showPickupHint(rank)
 		end))
 	end
+	local swing = folder:WaitForChild("Swing", 20)
+	if swing and swing:IsA("RemoteEvent") then
+		table.insert(mineRemoteConnections, swing.OnClientEvent:Connect(function(whoName, spot, took)
+			-- Pass 8 round 13: ignore a malformed remote-swing echo before it is logged.
+			if type(whoName) ~= "string" or typeof(spot) ~= "Vector3" then
+				return
+			end
+			print(string.format("[Swing] %s swung at %.0f,%.0f,%.0f hits %s",
+				whoName, spot.X, spot.Y, spot.Z, tostring(took)))
+		end))
+	end
 end
 
 ensureCorePool()

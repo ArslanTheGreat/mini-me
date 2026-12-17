@@ -1,0 +1,37 @@
+{
+  "pass": 8,
+  "round": 13,
+  "title": "MineLife broadcasts a landed creature swing to other clients",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "MineLife's creature swing listener looped over the other players and did nothing, so no other client heard of a landed swing; it now fires the Swing remote and MineLifeClient validates and logs the echo.",
+  "test_file": "scripts/test/test_pickaxe_pass8_round13.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass8_round13",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass8/round-13/checks.log",
+    "captures/pickaxe-audit-pass8/round-13/evidence.json",
+    "captures/pickaxe-audit-pass8/round-13/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems-beta/src/server/MineLife.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass8_round13.py"
+  ],
+  "test_count_mirror": 2724
+}
