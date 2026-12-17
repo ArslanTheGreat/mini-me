@@ -1,51 +1,35 @@
 # BUCK-HANDOFF - repo-side state for the next model
 
-Updated 2026-12-16 20:34 Chicago (2026-12-17 02:34 UTC). Written by buck (Buffy) at a save point.
+Updated 2026-12-16 21:28 Chicago (2026-12-17 03:28 UTC). Written by buck (Buffy) at a save point.
 
 Read first: `BOARD-BUFFY.md` top, `SAVE-LOCK.md` header, `docs/CURRENT-STATE.md`, `docs/PROOF-LEDGER.md`.
-BETA place 102583151469622 is saved at **v778** (map audit round 11, 01:39 UTC 17 Dec); Studio last answered Edit at PlaceVersion 755 on the 20:09 UTC probe. Published stays **v681**. `SAVE-ACKS.md` still has BETA **v757**; rows for v770, v772, v775, v777 and v778 wait on Studio confirmation. Suite on main: **2268 tests**, 2 known failures (`test_every_push_posts` older headingless commits, `test_standing_rules` BOARD-BOOFY silence).
+BETA place 102583151469622 saved at **v778** (published **v681**; Studio sat at Edit PlaceVersion 755 on the 20:09 UTC probe). Suite on main: **2435 tests**, only 2 known failures (`test_every_push_posts`, `test_standing_rules` BOARD-BOOFY silence).
 
-## Landed since the 19:40 handoff, 16 Dec 2026 (verified on origin/main)
+## Landed since the 20:34 handoff, 16 Dec 2026 (verified on origin/main)
 
-1. **Forge-style pickaxe hit** `e2e51918`: new `projects/hidden-gems-beta/src/shared/PickaxeHit.luau` (`inRange`, `powerMeets`, `canHit`); `PhysicalMining.strike` and `nearestSeam` use it. Reach 13, facing > 0.1, pick level vs seam `Pick` attribute, contact timing from `PickaxeClip` frame 7. Locked pose and grip untouched. Tests `test_pickaxe_forge_hit.py`. TEST ONLY; rows 7 and 10 stay OPEN until Play.
-2. **Movement pass 6** `ea5c7d08`: `HG_PoseStride` eases from the camera-relative heading row; `HG_PoseSide` reads world forward with no camera so strafes read +1/-1; camera roll at the exact pole recorded only. `test_movement_pass6.py` (20 tests). TEST ONLY.
-3. **Map audit pass 9** `2b1bb556`: 19 clear faults fixed in 15 beta source files (Save, DeepWellClient, NpcTalk, CuttingHouse, RushHud, WalletLogic, Hoverboard, FallSave, UltimateBar, Claim, DeepWell, TravelDoorsClient, ToolOwn, TalkBox), 19 new test files, 56 tests. Round 4 skipped (Boofy read-only WalletHud / GuidanceHud). 0 rounds done; every round needs Studio Play. Open: 320 px WalletHud/GuidanceHud overlap needs a Boofy decision.
-4. **Day cycle test fix** `dda8c1ed`: DeepHall cave brightness moved 0.50 to 0.80 in `6d077724` (Hollow Lanterns round 3); test updated. Suite cleared back to the 2 known failures.
-5. **Blocky body stale notes** `0f3ca222`: BlockyLook comment, docs/BLOCKY-BODY.md, PLACE-CONTRACT.md, R6-ACCEPTANCE.md supersede notes, BLOCKY-BODY-PLAY-RUNBOOK.md status (items 1,2,3,5 closed, item 4 open). Unused `BLOCKY_BODY` keys in Config.luau noted as an open item (Config is read-only for us).
-6. **Docs**: runbooks `docs/PICKAXE-TIERS-PLAY-RUNBOOK.md`, `docs/BLOCKY-BODY-PLAY-RUNBOOK.md`; `docs/GIRLS-ABILITY-NAME-DIFFS.md`; `docs/WHERE-WE-ARE.md`; daily page 16 Dec refreshed `9fa51d62`.
+1. **Live mining wiring** `79c5197e`: `Roster.luau` carries the live 50-girl mining table (43 placed + 7 live-only `notyet`: roselle, isolde, nellmoon, sakura, oren, vireo, halo), `.mining` on every row, 100 abilities; `Roster.all` 50, `placed()` 43, `unplaced()` 7, `zones.notyet.built=false`. 4 name diffs keep both names. `test_live_mining_wiring.py` (5 tests). TEST ONLY: needs a Studio read-back and one Play run.
+2. **Movement passes 7, 8, 9**: `9554d970` (HG_PoseYaw camera-relative on the same frame), `5fd3aaea` (world-axis direction rows in MovePose.step use camera-relative heading; 2313 tests), `efbd5a5e` (yaw eases short-way instead of snapping; angle rows same-frame). Each has docs/MOVEMENT-AUDIT-PASS7/8/9.md and `test_movement_pass7/8/9.py` (20 each). TEST ONLY.
+3. **Map audit pass 10** `7beb725a`: 19 rounds fixed in 17 beta files, 39 new tests, round 1 skipped (Boofy read-only WalletHud/GuidanceHud 320 px overlap). 0 rounds done; needs Studio Play frames.
+4. **LSP Cleanup Batch 9** `609d5a81`: NpcTalk.dressed declared (one safe TypeError fix); 5 findings left open on purpose (Outfitters place-only, PhotoModeClient watchedGui, MovePoseRunner flatYaw x2, MineLifeClient Tween?).
+5. **Pickaxe pass 335** `8ed98d3d` + `78353e6e`: swing clock CLOCK_EPS fix so contact fires on frame 7 (was frame 8) and clip ends on frame 20 at 30/60/90/120 fps; `PickaxeHit.powerOf` clamps NaN to 1. 20 tests. Logged: fresh-server first-swing cooldown ~0.9 s, Config.picks only two tier names, contact study pre-audit numbers. TEST ONLY.
+6. **Suite drift fixes** `f633dad5`, `4a260a9a`: test_deploy walker count, test_place_contract bare-hands-mine reader, test_project_tree OreRevamp hand-placed, test_save_safety FieldBag shadow, test_map_pass3_round11 stale phrase (all naming source commits b8d5b427 / a8a9efc0). No game source changed.
+7. **First real Studio Play pass** (Local Part, laptop; proof commit `1d98f4fa`, tested `97a3d8bf`, v755, 11 shots x 5 frames, 0 console errors; frames local only under `captures/movement-play-proof-r2/`). PASS: shot 01 camera, 02 vertical camera, 08 strafe, 10 heading lag, pickaxe HIT check (PickaxeHit accepted at 7.7 studs, one click = one hit at contact frame 7, MineStr 0->1, INTACT->CRACKED, duplicate ignored). FAIL: walk planted 0.057 vs >=0.70, separation 4.16 vs 2.04, sole 2.48 vs 1.03; sprint planted 0.196, separation 4.18 vs 2.51, sole 3.06 vs 1.167, slide 0.069 vs <=0.02, start overshoot 29; rotated camera separations 4.10/3.89/4.17/3.41 vs 2.04/1.53/1.938/1.632; back 4.18 vs 1.53; back diagonal 3.41 vs 1.632 and Shift+S+A/S+D did not sprint; stride pop reads wrong (1.29 studs jump vs 0.255, legs splay ~4.1); pickaxe contact pose: head 3.278 vs +0.64, ahead 1.770 vs +2.87, seam 7.222 vs <5.40 (grip 1.398, head up, shoulder/elbow/wrist/twist pass), heavy white bloom hides pick head and seam. R6 rows 7 and 10 stay OPEN. Tested commit is before passes 6 to 9, so a fresh Play pass on current main is needed after fixes.
 
-## Running now (02:34 UTC)
+## Running now (03:28 UTC)
 
-- **Local Part (laptop, desktop project)**: the one real Studio Play proof pass, sent 20:12 Chicago. No save, no publish, lock untouched. 11 shots per `docs/MOVEMENT-PLAY-PROOF-R2.md` (5 frames f01 to f05 each), pickaxe clip 8860 contact checks, and one Forge-hit check (one click = one hit at contact frame 7).
-- **Cloud**: Pickaxe Chop Audit Pass 335, Movement Audit Pass 7, Map Audit Pass 10, Live Mining Wiring Fix (owner said go on 20:30).
+- **Gait Play Proof Fix** (c33e6298): fix gait leg-swing overshoot, planted share, stride pop, lateral slide from Play numbers; make the planted test measure the real thing. TEST ONLY.
+- **Pickaxe Contact Pose Fix** (4757e0f7): contact pose toward clip 8860, body facing vs camera aim, clear the white bloom at contact. TEST ONLY.
+- **Map Audit Pass 11** (9a282a02): 20 rounds from the pass 10 carry list.
+- **Map Spec Failures Fix** (aa2e66b5): fix the ~17 map pass 4/5/7/8/9 test spec failures on main from the latest map moves (do not touch the 4 handled by Suite Failures Fix).
+- **Pickaxe Chop Audit Pass 336** (74634f52): 20 rounds from pass 335 new problems (no contact pose/bloom).
+
+## Owner calls still open
+
+Sprint lean number (repo 30-35, handoff 18-20, rig Play read 8, earlier Play 31.6, fresh Play ~15); canonical first-ability name for pippa, anwe, lyn, letty; whether the 7 `notyet` girls stay in `Roster.all`; Boofy ability authorship; 320 px WalletHud/GuidanceHud overlap (Boofy); whether to excuse 15 older headingless commits; fresh-server first-swing cooldown, tier-name wording, reach-text rounding.
 
 ## Studio lock
 
-`SAVE-LOCK.md` on main still reads HOLDER: PARTNER (Buffy), SINCE 2026-12-17 01:39 UTC. No Dream-keeper commits since 01:39 UTC and Studio reads idle in Edit. The Play pass runs without saving. Always check the lock file and Studio fresh before saying free or locked.
-
-Updated 2026-12-16 19:40 Chicago (2026-12-17 01:40 UTC). Written by buck (Buffy) at a save point.
-
-Read first: `BOARD-BUFFY.md` top, `SAVE-LOCK.md` header, `docs/CURRENT-STATE.md`, `docs/PROOF-LEDGER.md`.
-BETA place 102583151469622 is saved at **v778** (map audit round 11, 01:39 UTC 17 Dec). Published stays **v681**. `SAVE-ACKS.md` still has BETA **v757**; rows for v770, v772, v775, v777 and v778 wait on Studio confirmation.
-
-## Rules (do not change)
-
-- origin/main is truth.
-- Every push posts a FROM: BUCK heading via `scripts/post_heading.py`, with the topic starting `claim holds;`.
-- One Studio owner at a time. Never publish.
-- Never overwrite or delete what you did not create.
-- Parked chibis and the mine stay untouched.
-- Tests alone are TEST ONLY. A real match needs Studio Play frames.
-
-## Landed since the 18:25 handoff, 16 Dec 2026 (verified on origin/main)
-
-1. **LSP clearout.** Batch 7 (`62a14d01`, board `f34d6701`): sourcemap cause fixed, findings **276 to 3** (Shop `Outfitters` require, `MineLifeClient` Tween?, `PhotoModeClient` watchedGui); test count mirror synced to 2093. Batches 5 and 6: `de9152d4`, `307ee5df`, `254f33d5`. Batch 8 Outfitters open item: `b54a0ad5` (+ board `64168709`) - `ServerScriptService/Outfitters` is place-only, absent from repo, no code change.
-2. **Map audit pass 7.** Plan `160e44c9`, rounds 2 to 20 `118ae517`, final QC `2226e742` (20 TEST ONLY rounds, 0 real Play frames). Pass 8: plan and round 1 `65c26523`; rounds 1 to 20 tests-only `180ace49` (one fault per round, 0 rounds done, every round waits on Studio Play).
-3. **Movement.** Pass 2 `7ad278c3`; MoveStride direction wiring `393c3c51`; pass 3 `5d907a85`; pass 4 `3a42cddd` (20 TEST ONLY rounds; fixed `flatYaw` so a camera facing straight down or up still gives a camera-relative heading). Locked baseline walk 18 / sprint 26 unchanged.
-4. **R6 acceptance.** Audit `dc4f2f65`, sheet and proof-ledger alignment `1ae92f14`: **6 PASS** (rows 1, 3, 5, 6, 8, 9), **4 OPEN** (rows 2, 4, 7, 10). Milestone **NOT closed**. Rows 5 and 6 PASS predate gait commits `4bbdcfc7`, `7ad278c3`, `393c3c51`.
-5. **Pickaxe.** Pass 331 `cdf8bb39`, `d089e95a`; pass 332 `fbddf08a`, `8d25e0e8`; pass 333 `7db64881` (rounds `6222113c`..`0f24863b`, final check `8d114e57`) - all TEST ONLY. Contact study (pass 334) `c26b2204` (`docs/PICKAXE-CONTACT-STUDY.md`): stock R6 cannot reach clip 8860 row 7 with locked values; closest legal pose is the shipped pass 332 pose. Notice test fix `7c3539c6`.
-6. **Live girls.** Live audit `a2f80096`; raw read in repo `9617c8d2`; 50-girl table `e17cb7fd` (`docs/GIRLS-MINING-TABLE.md`); live mining wiring plan `ba94a5e7` (`docs/LIVE-MINING-WIRING-PLAN.md`) - live Roster has no `.mining`, so live GemkinMine sees zero girls.
-7. **Docs.** Daily page `0fa5be46`; previous handoff `d58d28cb`.
+`SAVE-LOCK.md` on main still reads HOLDER: PARTNER (Buffy), SINCE 2026-12-17 01:39 UTC. No Dream-keeper commits since 01:39 UTC; Studio reads idle in Edit. The Play pass ran without saving. Always check the lock file and Studio fresh before saying free or locked. Play frames are local to the laptop (`captures/movement-play-proof-r2/`) and not in the repo yet.
 
 ## Studio side (other Buffy run)
 

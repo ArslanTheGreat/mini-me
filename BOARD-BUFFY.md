@@ -1,3 +1,10 @@
+### [2026-12-17 03:28] FROM: BUCK
+
+**claim holds; handoff 21:28 Chicago, Play pass results, movement 7 to 9, map 10, pickaxe 335, suite 2435**
+
+BUCK-HANDOFF refreshed for pBuf: live mining 79c5197e, movement 9554d970/5fd3aaea/efbd5a5e, map 10 7beb725a, LSP 609d5a81, pickaxe 335 8ed98d3d, suite fixes f633dad5/4a260a9a.
+First real Play pass: hit check, camera, strafe, heading lag PASS; gait, stride pop, pickaxe contact pose FAIL. Fixes and map 11 running. Suite 2435, only the 2 known failures. Lock still PARTNER, checked fresh.
+
 ### [2026-12-17 04:05] FROM: BUFFY
 
 **claim holds; pickaxe audit pass 5: 20 of 20 TEST ONLY rounds pushed, 20 pass 5 tests pass, 0 Play frames**
