@@ -982,6 +982,7 @@ local function attach(inst: Instance?, label: string)
 		prompt.ObjectText = label
 		prompt.HoldDuration = 0
 		prompt.RequiresLineOfSight = false
+		prompt.MaxActivationDistance = 9
 		prompt.KeyboardKeyCode = Enum.KeyCode.G
 		prompt.Enabled = false
 		table.insert(prompts, prompt)
