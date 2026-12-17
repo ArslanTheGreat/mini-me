@@ -1,0 +1,28 @@
+PICKAXE AUDIT PASS 9 ROUND 01
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round01.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round01  # before fix
+E
+======================================================================
+ERROR: test_edge_menu_guard_on_swing (scripts.test.test_pickaxe_pass9_round01.PickaxePass9Round01Test.test_edge_menu_guard_on_swing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round01.py", line 17, in test_edge_menu_guard_on_swing
+    helper = code[code.index("local function edgeMenuOpen(): boolean"):code.index("local function liveSwingRemote()")]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round01 scripts.test.test_pickaxe_pass3_round14 scripts.test.test_pickaxe_pass4_round12  # after fix
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+EXIT=0

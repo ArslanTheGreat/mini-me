@@ -1,0 +1,37 @@
+{
+  "pass": 9,
+  "round": 1,
+  "title": "MineLifeClient ignores an open HUD panel and swings behind it",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "MineLifeClient.swing did not read PlayerGui EdgeMenu, so clicks and taps on Boofy's Bag and Outfitters panels started swings and could reset the repeating pattern; swing now returns at once while a panel is open.",
+  "test_file": "scripts/test/test_pickaxe_pass9_round01.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass9_round01 scripts.test.test_pickaxe_pass3_round14 scripts.test.test_pickaxe_pass4_round12",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass9/round-01/checks.log",
+    "captures/pickaxe-audit-pass9/round-01/evidence.json",
+    "captures/pickaxe-audit-pass9/round-01/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass9_round01.py"
+  ],
+  "test_count_mirror": 2890,
+  "note_mirror_merge": "origin/main advanced to 2889 tests during push; this round adds 1 -> 2890"
+}

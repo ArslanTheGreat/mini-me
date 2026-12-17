@@ -360,6 +360,12 @@ end
 print("[Swing] pattern: " .. PickaxeClip.describePattern())
 publishPattern(0, "idle", false)
 
+-- Pass 9 round 1: Boofy's HUD panels mark PlayerGui with EdgeMenu; a panel tap is not a swing.
+local function edgeMenuOpen(): boolean
+	local mode = playerGui and playerGui:GetAttribute("EdgeMenu")
+	return mode ~= nil and mode ~= false and mode ~= ""
+end
+
 local function liveSwingRemote()
 	-- PASS 314: find the Swing remote again at contact, so a rebuilt folder cannot leave a dead reference.
 	local folder = ReplicatedStorage:FindFirstChild("MineLifeRemotes")
@@ -442,6 +448,10 @@ local function swingGap(): number
 end
 
 local function swing()
+	-- Pass 9 round 1: an open HUD panel owns the click or tap; never swing or reset the pattern behind it.
+	if edgeMenuOpen() then
+		return
+	end
 	local ch = player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	-- Pass 8 round 6: dead/NaN health and seated/ragdolled input must do nothing before the pattern advances.
