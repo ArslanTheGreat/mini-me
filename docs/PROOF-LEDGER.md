@@ -1497,4 +1497,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 5 | 12 | Fault: BETA accept had no toast feedback. Fix: BETA sets accepted and already-active starter toasts like map. | edf82766 | TEST ONLY |
 | world pass 5 | 13 | Fault: BETA payDaily lost rewards with no well or failed addDust. Fix: BETA ports map retry and paid guard. | c212a259 | TEST ONLY |
 | world pass 5 | 14 | Fault: BETA sweepCheck skipped Seams.all and did not stash changes. Fix: BETA ports map Seams.all sweep and stash. | 3384bf12 | TEST ONLY |
-| world pass 5 | 15 | Fault: BETA counted early descent before dark_tier accept. Fix: BETA requires accepted dark_tier step like map. | pending | TEST ONLY |
+| world pass 5 | 15 | Fault: BETA counted early descent before dark_tier accept. Fix: BETA requires accepted dark_tier step like map. | 62ef04e3 | TEST ONLY |
+| world pass 5 | 16 | Fault: BETA FallSave leaked CharacterAdded connections and old callbacks could clear new state. Fix: BETA ports map watchConns guard and cleanup. | pending | TEST ONLY |

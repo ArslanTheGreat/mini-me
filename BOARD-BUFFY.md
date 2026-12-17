@@ -1,5 +1,11 @@
 ### [2026-12-17 15:25] FROM: BUCK
 
+**claim holds; world pass 5 round 16: FallSave watch connection cleanup (TEST ONLY)**
+
+Ported the map watchConns table, stale character guard, and disconnect cleanup on PlayerRemoving to BETA FallSave.
+
+### [2026-12-17 15:25] FROM: BUCK
+
 **claim holds; world pass 5 round 15: dark tier only on accepted step (TEST ONLY)**
 
 Ported the map guard: only set s.dark when STEPS[s.step].key is dark_tier and s.accepted is true.

@@ -114,4 +114,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round15.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - FallSave watches connections and clears on leave
+
+- **Fault / gap:** BETA FallSave left CharacterAdded connections attached after a player left and did not ignore a stale character callback; the map copy stored and disconnected each watch connection.
+- **Fix:** Ported the map watchConns table, stale character guard, and disconnect cleanup on PlayerRemoving to BETA FallSave.
+- **Test:** `scripts/test/test_world_pass5_round16.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
