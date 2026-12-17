@@ -21,6 +21,20 @@ PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
 PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)
 PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit
 
+local function clearAttributes(character, tool)
+	if character then
+		pcall(function()
+			character:SetAttribute("HG_PickCarry", nil)
+			character:SetAttribute("HG_PickCarryState", nil)
+		end)
+	end
+	if tool then
+		pcall(function()
+			tool:SetAttribute("HG_PickCarry", nil)
+		end)
+	end
+end
+
 function PickaxeCarry.isSwinging(character): boolean
 	if not character then
 		return false
@@ -49,6 +63,14 @@ function PickaxeCarry.targetFor(tool, character): number
 end
 
 local state = nil
+
+local function restore(st)
+	if st and st.joint and st.restC0 then
+		pcall(function()
+			st.joint.C0 = st.restC0
+		end)
+	end
+end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame): CFrame
 	local armPos = armCFrame.Position
@@ -149,29 +171,49 @@ function PickaxeCarry.attach(tool, character)
 	}
 	state = st
 	ensureBound()
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	if hum then
+		local diedConn = hum.Died:Connect(function()
+			PickaxeCarry.detach(tool, character)
+		end)
+		st.diedConn = diedConn
+	end
 	return state
 end
 
 function PickaxeCarry.detach(tool, character)
 	local st = state
 	if not st then
+		clearAttributes(character, tool)
 		return
 	end
-	if st.tool ~= tool then
+	if st.tool ~= tool or (character and st.character ~= character) then
+		clearAttributes(character, tool)
 		return
 	end
-	if st.joint and st.restC0 then
+	restore(st)
+	if st.diedConn then
 		pcall(function()
-			st.joint.C0 = st.restC0
+			st.diedConn:Disconnect()
 		end)
+		st.diedConn = nil
 	end
+	clearAttributes(st.character, st.tool)
 	state = nil
 end
 
 function PickaxeCarry.reset()
+	local st = state
+	if st then
+		restore(st)
+		clearAttributes(st.character, st.tool)
+	end
 	state = nil
 end
 
+player.CharacterRemoving:Connect(function()
+	PickaxeCarry.reset()
+end)
 player.CharacterAdded:Connect(function()
 	PickaxeCarry.reset()
 end)

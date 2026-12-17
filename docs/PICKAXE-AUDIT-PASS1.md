@@ -22,3 +22,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round03.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 04 — carry cleanup on unequip death respawn
+- Fault: unequip, death or respawn could leave the grip joint on the carry pose or stale carry attributes.
+- Fix: detach and reset restore the saved grip C0, clear HG_PickCarry and HG_PickCarryState on character and tool under pcall, disconnect the death hook, Player.CharacterRemoving/CharacterAdded call reset, and PickaxeClient detaches removed tools and resets on CharacterRemoving.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round04.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

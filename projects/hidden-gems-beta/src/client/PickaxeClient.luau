@@ -252,6 +252,7 @@ local function watch(char)
 			-- Pass 4 round 19: a removed pickaxe releases its swing pose before the refresh.
 			if child:GetAttribute("ToolId") == "pickaxe" then
 				PickaxeSwing.detach(child, char)
+				PickaxeCarry.detach(child, char)
 			end
 			task.defer(refresh)
 		end
@@ -283,6 +284,7 @@ player.CharacterAdded:Connect(function(char)
 end)
 player.CharacterRemoving:Connect(function()
 	notice.Visible = false
+	PickaxeCarry.reset()
 	-- Pass 3 round 16: drop the old rig watchers at once, not when the next CharacterAdded settles.
 	for _, connection in ipairs(watchedConns) do
 		connection:Disconnect()
