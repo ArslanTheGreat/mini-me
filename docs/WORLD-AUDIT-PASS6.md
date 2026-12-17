@@ -100,4 +100,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round13.py` failed first (Focused test failed on missing start guard), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - FallSave pulls deep gate travelers back
+
+- **Fault / gap:** BETA FallSave only forgot ground on a jump or large move, not a recent HG_DeepGateAt deep gate teleport; map checks finite recent gate time and logs deep gate.
+- **Fix:** Sync the map deep gate guard into BETA FallSave.
+- **Test:** `scripts/test/test_world_pass6_round14.py` failed first (Focused test failed on missing gate guard), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
