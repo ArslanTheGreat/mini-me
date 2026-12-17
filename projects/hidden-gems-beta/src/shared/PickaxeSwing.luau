@@ -428,6 +428,12 @@ RunService.PreSimulation:Connect(function(dt)
 			active[character] = nil
 			continue
 		end
+		-- Pass 14 round 6: a non-number Health mid-swing is not a living body; release at once.
+		if hum and type(hum.Health) ~= "number" then
+			PickaxeSwing.release(character)
+			active[character] = nil
+			continue
+		end
 		if hum and type(hum.Health) == "number" and hum.Health <= 0 then
 			PickaxeSwing.release(character)
 			active[character] = nil

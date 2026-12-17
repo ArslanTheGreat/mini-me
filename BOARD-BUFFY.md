@@ -1,5 +1,12 @@
 ### [2026-12-17 02:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 06: PickaxeSwing releases a swing when Health stops being a number (TEST ONLY)**
+
+The PreSimulation loop only checked numeric Health, so a mid-swing Health type change kept the pose and let the contact blow fire.
+PreSimulation now releases the character and clears active state at once when the Humanoid Health is not a number. Focused pass 14 round 06 test passes; all 469 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 05: PickaxeClient treats non-number and infinite Health as dead (TEST ONLY)**
 
 refresh and the CharacterAdded settle check only rejected numeric zero or NaN Health, so text Health or infinite Health still showed the no-pick notice and watched the body.
