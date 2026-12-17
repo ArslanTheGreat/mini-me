@@ -161,6 +161,10 @@ local function bindTool(tool)
 		PickaxeCarry.detach(tool, char)
 		print(string.format("[Pick] %s put away: joint released, frame loop stopped", tool.Name))
 	end)
+	local charNow = player.Character
+	if charNow and tool.Parent == charNow then
+		PickaxeCarry.attach(tool, charNow)
+	end
 end
 
 -- Pass 3 round 20: a respawn hands the pickaxe back after the server's 0.6 s sync and 0.8 s equip.
@@ -219,6 +223,7 @@ local function refresh()
 				if tool.Parent == char and char.Parent and player.Character == char then
 					fit(tool)
 					PickaxeSwing.attach(tool, char)
+					PickaxeCarry.attach(tool, char)
 				end
 			end)
 		end

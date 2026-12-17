@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 08: wiring parity and scope (TEST ONLY)**
+
+Fault: an already-equipped pickaxe or a delayed fit never attached the carry pose, and parity/scope were unguarded. Fix: bindTool attaches the carry when the tool is already in the character; the delayed fit in refresh attaches PickaxeCarry after the swing; map copies byte-identical; scope guards keep R6 C0 only, no Transform, no R15, no PickaxeCarry in PickaxeSwing, and the locked 3-stage contact-7 clip.
+Focus test test_pickaxe_anim_pass1_round08 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 07: missing rig recovery and pose labels (TEST ONLY)**
 
 Fault: missing rig or tool state left the carry loop silent with a stale pose, render binding had no retry, and the carry state had no pose label. Fix: step restores grip C0, clears attributes and drops state when character, tool, parent or joint is missing; pose reads grip/carry/blend/swing into HG_PickCarryState; ensureBound binds under pcall and resets bound on failure; attach of an already-carried rig calls ensureBound; detach calls restore.

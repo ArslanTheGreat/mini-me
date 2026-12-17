@@ -46,3 +46,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round07.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 08 — client wiring complete and scope guards
+- Fault: an already-equipped pickaxe or a delayed fit never attached the carry pose, and parity/scope were unguarded.
+- Fix: bindTool attaches the carry when the tool is already in the character; the delayed fit in refresh attaches PickaxeCarry after the swing; map copies byte-identical; scope guards keep R6 C0 only, no Transform, no R15, no PickaxeCarry in PickaxeSwing, and the locked 3-stage contact-7 clip.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round08.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
