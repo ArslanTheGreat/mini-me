@@ -429,6 +429,10 @@ function ToolOwn.equip(player, id): string
 		if type(liveHum.Health) == "number" and not (liveHum.Health > 0) then
 			return "dead humanoid"
 		end
+		-- Pass 18 round 17: a non-number or infinite Health after the wait is dead too.
+		if type(liveHum.Health) ~= "number" or liveHum.Health == math.huge or liveHum.Health == -math.huge then
+			return "dead humanoid"
+		end
 		local hand = ToolOwn.equipped(player, id)
 		local line = if hand then ("in hand " .. hand.Name) else "not in the hand"
 		print(string.format("[ToolOwn] %s equip %s -> %s", player.Name, tostring(id), line))
