@@ -10,3 +10,10 @@
 - Fix: Add RUN_STOP 0.018 and RUN_STOP_BLEND 0.12, detect the run target dropping below 0.05 from above 0.2 into st.runStop, dip the carry by it, expose runStop in the pose and HG_PickCarryRunStop, and reset the fields in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round01.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 02: Sprint head drop
+
+- Fault: Sprinting added back lean but no extra head drop, so the shoulder carry held its head up too high.
+- Fix: Add SPRINT_HEAD_DROP 0.010 and subtract run * sprintHeadDrop * carryWeight from headBack after the walk head drop.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round02.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

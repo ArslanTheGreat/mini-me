@@ -13452,5 +13452,5 @@ Pickaxe feel pass 7 round 20/20: Pass 7 close-out. Set FEEL_PASS 7 in PickaxeCar
 <!-- pickaxe-feel-pass7:end -->
 
 <!-- pickaxe-feel-pass8:start -->
-Pickaxe feel pass 8 round 01/20: Run stop settle. Add RUN_STOP 0.018 and RUN_STOP_BLEND 0.12, detect the run target dropping below 0.05 from above 0.2 into st.runStop, dip the carry by it, expose runStop in the pose and HG_PickCarryRunStop, and reset the fields in attach. Focused test test_pickaxe_feel_pass8_round01.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 8 round 02/20: Sprint head drop. Add SPRINT_HEAD_DROP 0.010 and subtract run * sprintHeadDrop * carryWeight from headBack after the walk head drop. Focused test test_pickaxe_feel_pass8_round02.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass8:end -->
