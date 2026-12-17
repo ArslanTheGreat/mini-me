@@ -30,6 +30,7 @@ PickaxeCarry.RETURN_HOLD_STAGE = { 0.04, 0.03, 0.055 }
 PickaxeCarry.RETURN_BLEND_STAGE = { 1.0, 0.92, 1.12 }
 PickaxeCarry.RETURN_HOLD_MOVE_CUT = 0.35
 PickaxeCarry.RETURN_HOLD_STRAFE_CUT = 0.2
+PickaxeCarry.RETURN_HOLD_BACK_CUT = 0.25
 PickaxeCarry.WEIGHT_SNAP = 0.12
 PickaxeCarry.STAGE_LEAN = { 0, -0.012, 0.012 }
 PickaxeCarry.LEAN_BLEND = 0.09
@@ -1452,6 +1453,13 @@ function PickaxeCarry.step(dt)
 		end
 		local holdStrafeMove = math.clamp(1 - holdStrafe * holdStrafeCut, 0.5, 1)
 		hold = hold * holdStrafeMove
+		local holdBack = if isFiniteNumber(st.back) then math.clamp(st.back, 0, 1) else 0
+		local holdBackCut = tonumber(PickaxeCarry.RETURN_HOLD_BACK_CUT) or 0.25
+		if not isFiniteNumber(holdBackCut) or holdBackCut < 0 then
+			holdBackCut = 0.25
+		end
+		local holdBackMove = math.clamp(1 - holdBack * holdBackCut, 0.5, 1)
+		hold = hold * holdBackMove
 		if st.returnHold < hold then
 			target = 0
 		end

@@ -80,3 +80,10 @@
 - Fix: Add LIFT_RETURN_STAGE { 1.0, 1.1, 0.9 } and liftReturnFor(stage) clamped to 0.8..1.2, scale liftBlend by it when target is not zero, and keep the pass 7 round 11 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round11.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 12: Return hold back cut
+
+- Fault: Backpedaling while returning kept the forward and strafe hold length, so back movement paused the return longer than it should.
+- Fix: Add RETURN_HOLD_BACK_CUT 0.25 and shorten hold by clamp(1 - back * holdBackCut, 0.5, 1) after the strafe hold cut, keeping the pass 7 round 12 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round12.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
