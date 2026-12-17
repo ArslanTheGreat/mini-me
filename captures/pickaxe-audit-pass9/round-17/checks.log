@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 9 ROUND 17
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass9_round17.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round17  # before fix
+F
+======================================================================
+FAIL: test_take_cores_sanitizes_count (scripts.test.test_pickaxe_pass9_round17.PickaxePass9Round17Test.test_take_cores_sanitizes_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass9_round17.py", line 18, in test_take_cores_sanitizes_count
+    self.assertIn("local raw = tonumber(n) or 1", fn)
+AssertionError: 'local raw = tonumber(n) or 1' not found in 'function MiningService.takeCores(player, n)\n\tlocal list = MiningService.cores(player)\n\tlocal want = math.max(1, math.floor(n or 1))\n\tlocal taken = {}\n\tfor _ = 1, want do\n\t\tlocal core = table.remove(list)\n\t\tif core then\n\t\t\ttable.insert(taken, core)\n\t\tend\n\tend\n\tprofile(player).cores = list\n\tSave.push(player)\n\tSave.save(player)\n\tif want == 1 then\n\t\treturn taken[1]\n\tend\n\treturn taken\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass9_round17  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

@@ -73,7 +73,12 @@ end
 
 function MiningService.takeCores(player, n)
 	local list = MiningService.cores(player)
-	local want = math.max(1, math.floor(n or 1))
+	-- Pass 9 round 17: NaN, fractional or non-positive take counts must become one whole core, not an error.
+	local raw = tonumber(n) or 1
+	if not (raw >= 1) then
+		raw = 1
+	end
+	local want = math.max(1, math.floor(raw))
 	local taken = {}
 	for _ = 1, want do
 		local core = table.remove(list)
