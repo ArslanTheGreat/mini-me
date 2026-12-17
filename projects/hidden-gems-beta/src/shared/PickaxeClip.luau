@@ -361,6 +361,10 @@ function PickaxeClip.patternTap(state)
 		activeStage = 0
 	end
 	state.activeStage = math.floor(activeStage)
+	-- Pass 14 round 16: an active stage above the pattern count is corruption; drop back to idle.
+	if state.activeStage > #PickaxeClip.STRIKES then
+		state.activeStage = 0
+	end
 	if state.activeStage ~= 0 then
 		-- One click owns one full swing; another tap during it cannot chain, queue or restart a hit.
 		state.lastAction = "busy"
@@ -403,6 +407,10 @@ function PickaxeClip.patternStep(state, dt: number)
 		activeStage = 0
 	end
 	state.activeStage = math.floor(activeStage)
+	-- Pass 14 round 16: an active stage above the pattern count is corruption; drop back to idle.
+	if state.activeStage > #PickaxeClip.STRIKES then
+		state.activeStage = 0
+	end
 	-- Pass 11 round 3: corrupted counters must not stall or crash the pattern clock.
 	local elapsed = tonumber(state.elapsed)
 	if not elapsed or not (elapsed >= 0) or elapsed == math.huge then

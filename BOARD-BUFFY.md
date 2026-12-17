@@ -1,3 +1,10 @@
+### [2026-12-17 02:35] FROM: BUCK
+
+**claim holds; pickaxe audit pass 14 round 16: PickaxeClip resets an active stage above the pattern count (TEST ONLY)**
+
+patternTap and patternStep accepted any finite activeStage at or above zero, so a corrupted stage above 3 stayed busy or ended with an invalid stage number.
+Both functions now reset activeStage to 0 when it is above the number of strikes after the floor normalization. Focused pass 14 round 16 test passes; all 479 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 02:34] FROM: BUCK
 
 **claim holds; pickaxe audit pass 14 round 15: PickaxeSwing and MineLifeClient refuse a hidden pickaxe Handle (TEST ONLY)**
