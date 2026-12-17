@@ -1,5 +1,12 @@
 ### [2026-12-17 02:57] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 12: PickaxeClip pattern functions refuse a non-table state (TEST ONLY)**
+
+patternReset, patternTap and patternStep only checked for nil state, so a truthy non-table state raised when they indexed or assigned fields.
+All three pattern functions now use type(state) ~= "table" guards, returning a fresh pattern, ignore or idle exactly as they do for nil. Focused pass 15 round 12 test passes; all 495 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 11: PickaxeSwing.release refuses non-finite live WalkSpeed or JumpPower (TEST ONLY)**
 
 release re-read live WalkSpeed and JumpPower to keep stance changes, but a NaN or infinite live value poisoned the restored field instead of using the swing-start snapshot.

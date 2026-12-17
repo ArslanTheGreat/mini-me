@@ -338,7 +338,8 @@ function PickaxeClip.newPattern()
 end
 
 function PickaxeClip.patternReset(state)
-	if not state then
+	-- Pass 15 round 12: a non-table state must not be indexed; start a fresh pattern.
+	if type(state) ~= "table" then
 		return PickaxeClip.newPattern()
 	end
 	state.nextStage = 1
@@ -352,7 +353,8 @@ function PickaxeClip.patternReset(state)
 end
 
 function PickaxeClip.patternTap(state)
-	if not state then
+	-- Pass 15 round 12: a non-table state must be ignored, not indexed.
+	if type(state) ~= "table" then
 		return "ignore", 0
 	end
 	-- Pass 10 round 6: a corrupted activeStage must not report busy or crash the pattern.
@@ -389,7 +391,8 @@ function PickaxeClip.patternTap(state)
 end
 
 function PickaxeClip.patternStep(state, dt: number)
-	if not state then
+	-- Pass 15 round 12: a non-table state must step idle, not raise.
+	if type(state) ~= "table" then
 		return "idle", 0, 0
 	end
 	-- Pass 8 round 2: NaN or nil dt must not poison elapsed/idle and stall the pattern.
