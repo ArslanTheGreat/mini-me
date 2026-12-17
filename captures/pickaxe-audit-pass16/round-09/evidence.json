@@ -1,0 +1,38 @@
+{
+  "pass": 16,
+  "round": 9,
+  "title": "PickaxeCarry.carryHandleCFrame shifts the sling clear of a hat or hair accessory",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "The carry offset always used the bare-head sling offset, so a hat or hair accessory on the head could intersect the pickaxe head and lens side of the sling.",
+  "fix": "carryHandleCFrame now detects a Hat or Hair Accessory on the live character and shifts the sling 0.05 up and 0.12 back inside the shoulder envelope.",
+  "test_file": "scripts/test/test_pickaxe_pass16_round09.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass16_round09",
+  "pickaxe_tests": 512,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 512 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass16/round-09/checks.log",
+    "captures/pickaxe-audit-pass16/round-09/evidence.json",
+    "captures/pickaxe-audit-pass16/round-09/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "scripts/test/test_pickaxe_pass16_round09.py"
+  ]
+}

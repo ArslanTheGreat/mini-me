@@ -1,5 +1,9 @@
 ### [2026-12-17 03:34] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 09: PickaxeCarry.carryHandleCFrame shifts the sling clear of a hat or hair accessory (TEST ONLY)**
+
+The carry offset always used the bare-head sling offset, so a hat or hair accessory on the head could intersect the pickaxe head and lens side of the sling.
+carryHandleCFrame now detects a Hat or Hair Accessory on the live character and shifts the sling 0.05 up and 0.12 back inside the shoulder envelope. Focused pass 16 round 09 test passes; all 512 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
 **claim holds; light pass 2 round 5: WorldPaint low walls get the dark warm stoneLow rule so the seam entry wall stops glaring cream (TEST ONLY)**
 
 WorldPaint: new stoneLow 84,78,70 (luma 0.31) in the palette and PALETTE_LIST; classifyBuilt returns stoneLow, Slate for any part named low wall before the generic stone rules; Tier_vault and Cut face guards stay; BETA and map copies identical.

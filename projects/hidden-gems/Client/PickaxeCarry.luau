@@ -37,6 +37,30 @@ PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 
+-- Pass 16 round 9: the sling offset clears a hat or hair accessory on the head.
+local carryCharacter = nil
+
+local function hasHeadAccessory(character): boolean
+	if not character then
+		return false
+	end
+	local ok, children = pcall(function()
+		return character:GetChildren()
+	end)
+	if not ok or type(children) ~= "table" then
+		return false
+	end
+	for _, child in ipairs(children) do
+		local okAcc, headAcc = pcall(function()
+			return child:IsA("Accessory") and (child.AccessoryType == Enum.AccessoryType.Hat or child.AccessoryType == Enum.AccessoryType.Hair)
+		end)
+		if okAcc and headAcc then
+			return true
+		end
+	end
+	return false
+end
+
 -- The handle frame in Torso space, matching Pickaxe.r6GripBasis: handle +X is the butt, -X the head.
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -106,6 +130,10 @@ function PickaxeCarry.carryHandleCFrame(): CFrame
 	local offsetAxisValid = safeOffset.X >= -0.1 and safeOffset.X <= 1.2 and safeOffset.Y >= 0 and safeOffset.Y <= 1.6 and safeOffset.Z >= 0.1 and safeOffset.Z <= 1.4
 	if not offsetAxisValid then
 		safeOffset = Vector3.new(0.35, 0.75, 0.65)
+	end
+	-- Pass 16 round 9: shift the sling up and back when a hat or hair accessory sits on the head.
+	if hasHeadAccessory(carryCharacter) then
+		safeOffset = Vector3.new(safeOffset.X, math.min(safeOffset.Y + 0.05, 1.6), math.min(safeOffset.Z + 0.12, 1.4))
 	end
 	return CFrame.new(safeOffset) * carryBasis()
 end
@@ -378,7 +406,10 @@ function PickaxeCarry.step(dt)
 		character:SetAttribute("HG_PickCarryState", "grip")
 		return
 	end
+	-- Pass 16 round 9: expose the live character to the head accessory clearance for this frame.
+	carryCharacter = character
 	local carryC0 = st.arm.CFrame:Inverse() * st.torso.CFrame * PickaxeCarry.carryHandleCFrame() * joint.C1
+	carryCharacter = nil
 	-- Pass 15 round 3: huge finite arm/torso/joint inputs can overflow the product; never lerp a non-finite C0.
 	if not finiteCFrame(carryC0) then
 		st.weight = 0
