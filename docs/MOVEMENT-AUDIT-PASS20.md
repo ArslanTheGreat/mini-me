@@ -117,3 +117,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 16 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** death with corrupt saved deaths value; HG_Deaths increments from a finite base.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 17 - FootDust landed sanitizes non-finite fallHeight before dust and crater (fix)
+**Roasted:** FootDust landed passed raw fallHeight into math.min, math.clamp and showCrater. A NaN or infinite drop made the landing puff counts and crater size non-finite and created invalid part sizes.
+**Fixed:** landed now normalizes fallHeight with tonumber, resets NaN, infinite or negative values to 0, and uses the cleaned value for every landing and crater read; map copy synced.
+**Verified:** TEST ONLY. Round 17 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** landing with a normal or corrupt fall height; dust count/size and crater parts stay finite and valid.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

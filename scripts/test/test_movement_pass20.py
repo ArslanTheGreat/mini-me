@@ -385,6 +385,28 @@ class MovementPass20Test(unittest.TestCase):
         self.assertEqual(5, count(4))
         self.same_map_copy(LANDING, MAP_LANDING)
 
+    def test_round17_footdust_landed_fall_finite(self) -> None:
+        d = self.dust
+        block = d[d.index("local function landed"):d.index("local function resetAir")]
+        for needle in (
+            "local rawFall = tonumber(fallHeight) or 0",
+            "if rawFall ~= rawFall or math.abs(rawFall) == math.huge or rawFall < 0 then rawFall = 0 end",
+            "fallHeight = rawFall",
+            "local capped = math.min(fallHeight, CONFIG.landCap)",
+            "showCrater(fallHeight, position, normal, at)",
+        ):
+            self.assertIn(needle, block)
+        self.assertLess(block.index("fallHeight = rawFall"), block.index("local capped = math.min(fallHeight, CONFIG.landCap)"))
+        def clean(v):
+            n = v if isinstance(v, (int, float)) else 0
+            if n != n or abs(n) == math.inf or n < 0:
+                n = 0
+            return n
+        self.assertEqual(0, clean(float("nan")))
+        self.assertEqual(0, clean(math.inf))
+        self.assertEqual(3.5, clean(3.5))
+        self.same_map_copy(DUST, MAP_DUST)
+
 
 if __name__ == "__main__":
     unittest.main()

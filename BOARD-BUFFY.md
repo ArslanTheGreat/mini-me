@@ -1,5 +1,12 @@
 ### [2026-12-17 02:45] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 17: FootDust landed sanitizes fallHeight (TEST ONLY)**
+
+Fault: FootDust landed passed raw fallHeight into math.min, math.clamp and showCrater. A NaN or infinite drop made the landing puff counts and crater size non-finite and created invalid part sizes. Fix: landed now normalizes fallHeight with tonumber, resets NaN, infinite or negative values to 0, and uses the cleaned value for every landing and crater read; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:45] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 16: Landing sanitizes corrupted death counter (TEST ONLY)**
 
 Fault: Landing.countDeath added 1 to p[key] raw. A string, NaN or infinite saved death count raised or stayed non-finite, so the deaths counter and HG_Deaths attribute broke permanently. Fix: countDeath now converts the saved count with tonumber, resets nil, NaN, infinite or negative values to 0, and stores floor(prev)+1; map copy synced.
