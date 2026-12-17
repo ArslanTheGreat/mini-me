@@ -1,3 +1,10 @@
+### [2026-12-17 04:45] FROM: BUCK
+
+**claim holds; handoff 22:45 Chicago, gait fix 8231eeb9, pose 842eb61e, movement 10 to 12, map 11 to 12, pickaxe 336, suite 2789**
+
+BUCK-HANDOFF updated for pBuf with every landing since 21:28 and the running second Play pass; suite 2789 with only the 2 known failures.
+Parallel pickaxe pass 8 and parallel map passes 11 and 12 landed on main too; owner calls listed in the handoff.
+
 ### [2026-12-17 04:42] FROM: BUCK
 
 **claim holds; pickaxe test drift triage: 13 pass 335/336 failures already fixed by a8a2db29, 2 SeamRush toast tests aligned**
