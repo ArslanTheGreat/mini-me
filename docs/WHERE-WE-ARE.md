@@ -1,3 +1,7 @@
+## Update 2026-12-17 15:35 Central - NPC pass 5 v794 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 5 NPC rounds closed on the repo side: area tags/default faces/outfit colours; double blink, attentive sway and area scan range; speed-scaled walk bob and shoulder C0 roll; door clearance by door size, 7.5-stud fallback spacing and minimum walk segment; TalkBox hide attribute cleanup and open-only close notify; NpcTalk custom line dedupe and clipped punctuation cleanup; trimmed People lines, display name, PersonName and PersonRole; proof `docs/NPC-AUDIT-PASS5.md`, 20 hashed `TEST ONLY` ledger rows; 100-test NPC regression OK; 0 Studio Play frames, checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 15:27 Central - world audit pass 5 round 20 (TEST ONLY)
 
 - Fault: custom door prompt button could stay after prompt disable/destroy. Fix: both copies clear selected prompt on disable/destroy.
