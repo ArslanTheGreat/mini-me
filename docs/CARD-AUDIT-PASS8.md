@@ -38,3 +38,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a static neutral Page rank top line inside pageRank at 0.08, 0.08 scale width 0.84 height 0.12 with 0.35 transparency and ZIndex 6 after the rank letter; page rank plate and stroke kept.
 - **Test:** `scripts/test/test_card_pass8_round05.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line Page rank top block present. TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - very short phone grid scroll clamp
+
+- **Fault / gap:** on screens under 132 px tall the 80 px scroll height floor still pushed the grid bottom past the screen after the pass 7 scroll position clamp.
+- **Fix:** add a second scroll height clamp of max(24, screenH - scrollY - 16) after the pinned pass 7 clamp and before scroll position and size; all earlier filter guards kept.
+- **Test:** `scripts/test/test_card_pass8_round06.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line minScrollH clamp present after maxScrollY. TEST ONLY, 0 Studio Play frames.

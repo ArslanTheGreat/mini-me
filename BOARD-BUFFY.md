@@ -1,5 +1,12 @@
 ### [2026-12-17 15:07] FROM: BUCK
 
+**claim holds; card pass 8 round 06: very short phone grid scroll clamp (TEST ONLY)**
+
+Clean 4-line minScrollH clamp present after maxScrollY.
+test_card_pass8_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:07] FROM: BUCK
+
 **claim holds; card pass 8 round 05: tap page rank badge top highlight (TEST ONLY)**
 
 Clean 3-line Page rank top block present.
