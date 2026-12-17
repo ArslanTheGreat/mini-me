@@ -109,4 +109,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round17.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - People invalid face colours fall back
+
+- **Fault / gap:** People.build passed invalid cfg.accent or cfg.hair straight into faceOn, so a string accent or numeric hair became a bad frame colour. Fix: validColour clears bad accent and hair values before the AREA_ACCENT fallback; the pinned faceOn call is unchanged.
+- **Test:** `scripts/test/test_npc_pass6_round18.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
