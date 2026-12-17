@@ -38,6 +38,10 @@ State snapshot only: no game source, no test edit, no `SAVE-LOCK.md` edit, no sa
 - **Done from the earlier queue:** gait R3 fix and map pass 13 completion are done.
 - **Open owner calls, unchanged:** sprint lean number; backward sprint check (Shift+S+A/S+D denied by `BACKWARD_DOT -0.2` while shot 07 expects sprint); which tier gate is authoritative for the prompt; cadence noise; canonical ability names pippa/anwe/lyn/letty; 7 `notyet` girls in `Roster.all`; 320 px `WalletHud`/`GuidanceHud` overlap.
 
+## Update 2026-12-17 15:35 Central - NPC pass 5 v794 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 5 NPC rounds closed on the repo side: area tags/default faces/outfit colours; double blink, attentive sway and area scan range; speed-scaled walk bob and shoulder C0 roll; door clearance by door size, 7.5-stud fallback spacing and minimum walk segment; TalkBox hide attribute cleanup and open-only close notify; NpcTalk custom line dedupe and clipped punctuation cleanup; trimmed People lines, display name, PersonName and PersonRole; proof `docs/NPC-AUDIT-PASS5.md`, 20 hashed `TEST ONLY` ledger rows; 100-test NPC regression OK; 0 Studio Play frames, checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 15:35 Central (Thursday) - guardian sweep 6: board blocks and ledger rows restored (TEST ONLY)
 
 - Swept `dafa7672` -> `07cc7d1c`: card pass 8 close-out, card pass 9 rounds, pickaxe feel pass 7, world pass 5 rounds and NPC pass 5 rounds are on main. All branches 0 ahead; `.tmp_npc/pass5-wt` active uncommitted work left untouched.
