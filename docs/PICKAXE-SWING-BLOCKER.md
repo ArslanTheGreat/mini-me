@@ -454,9 +454,10 @@ grip, movement, RusticShapes.luau, SAVE-LOCK.md, BOARD-BOOFY.md and parked work 
 
 Report: docs/PICKAXE-AUDIT-PASS336.md (20 rounds). Tests: scripts/test/test_pickaxe_pass336.py (20).
 Checks: 20 pass 336 tests pass with .tools/luau; pass 335 and pass 7 round 7 pins pass; final
-full suite after rebase onto origin/main 8231eeb9: 2631 tests with 41 failures
-(test_every_push_posts, test_standing_rules and 39 map specs under Luau, none pickaxe) and 14
-skipped; maintain --check --tests 2631 and proof_ledger --check pass; board heading posted FROM:
+full suite after rebase onto origin/main 8231eeb9: 2631 tests, 43 failures on the raw run (2
+stale count-mirror tests passed after sync, leaving 41: test_every_push_posts,
+test_standing_rules and 39 map specs under Luau, none pickaxe) and 14 skipped; maintain --check --tests 2631 and proof_ledger --check pass; board heading posted FROM:
 BUCK with topic starting `claim holds;`. New problems: rows 7 and 10 OPEN, MiningService
 profile-vs-tool tier gate, Config.picks duplicates six ladder names (test guarded), two-decimal
 reach text rounds inside 13.005, and 39 map specs failing under Luau on origin/main 8231eeb9.
+Final rebase onto b71eea92 (map pass 12, test-only) before push: mirror 2691 tests; focused pass 336/335/pass 7 round 7/count_mirror and maintain/ledger checks pass; full suite not rerun after that test-only rebase.

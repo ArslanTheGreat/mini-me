@@ -253,19 +253,23 @@ ran here. Four real fixes: fresh server cooldown gate ignores a missing last swi
 `Config.picks` names all eight tiers with the Iron/Obsidian article rule (round 06);
 reach refusal prints two decimals so 13.01 reads 13.01 (round 10); contact study main text now
 matches the pass 334 corrections (round 12). Focused pass 336 tests: 20 pass. After the final
-rebase onto fast-moving origin/main `8231eeb9` (movement Play proof R2 fix, map pass 10/11, movement pass 10, save lock round 14) and the count mirror: `Ran 2631 tests` with `FAILED (failures=41, skipped=14)`: the two named
-pre-existing failures (`test_every_push_posts`, `test_standing_rules`) and 39 map specs (17 map
-pass 4/5/7/8/9 specs on the earlier base, plus the map pass 4/5/7/8/9 and map pass 11 round9
-specs on this base) that fail under the `.tools/luau` binary; none is a pickaxe or pass 336
-test.
+rebase onto fast-moving origin/main `8231eeb9` (movement Play proof R2 fix, map pass 10/11, movement pass 10, save lock round 14) and the count mirror: `Ran 2631 tests` (134.764 s) with 43 failures and 14 skipped on the raw
+run. Two were `test_count_mirror` on the stale 2611 mirror; they passed after the mirror sync to
+2631. The remaining 41 are the two named pre-existing failures (`test_every_push_posts`,
+`test_standing_rules`) and 39 map specs (17 map pass 4/5/7/8/9 specs on the earlier base, plus
+the map pass 4/5/7/8/9 and map pass 11 round9 specs on this base) that fail under the
+`.tools/luau` binary; none is a pickaxe or pass 336 test.
 `docs/R6-ACCEPTANCE.md` rows 7 and 10 stay OPEN; the laptop chat's real Play frames against
 clip 8860 remain owed. The prediction `~5.14 / ~-0.04 / ~6.39` stays a comparison value only,
 not a target, and pass 337's stock-rig model (2.990 / 1.908 / 2.601) stands beside it.
+
+Then rebased onto `b71eea92` (map pass 12, test-only) for the push: mirror updated to 2691 tests; focused pass 336, pass 335, pass 7 round 7 and count_mirror tests pass, maintain and proof ledger checks pass, full suite not rerun after that test-only rebase.
+
 **Fixed:** rounds 03, 06, 10 and 12 source/doc fixes; round 17 test pins; rounds 18/19
 report/feed/ledger/blocker/board/count sync.
 **Verified:** TEST ONLY. Focused pass 336: 20 pass; focused pickaxe suite passes with Luau;
-full suite 2631 tests with 41 failures (2 named pre-existing plus 39 map specs under Luau) and
-14 skipped; `maintain.py --check` passes with `--tests 2631`; `proof_ledger.py --check`
+full suite 2631 tests, 43 failures on the raw run (2 stale count-mirror tests passed after sync,
+leaving 41: 2 named pre-existing plus 39 map specs under Luau) and 14 skipped; `maintain.py --check` passes with `--tests 2631`; `proof_ledger.py --check`
 passes; `post_heading.py` added one heading with 0 older headings lost.
 **New problems:** open debt: (1) rows 7 and 10 of `docs/R6-ACCEPTANCE.md` still need the real
 laptop Studio Play read of the contact pose, grip and respawn/re-equip; (2) `MiningService`
