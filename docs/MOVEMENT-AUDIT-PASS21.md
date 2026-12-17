@@ -26,3 +26,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 03 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** dash with J, then switch CFG.dash.on off mid-dash or let the timer end; HG_MoveWalkSpeed does not jump to dash speed and the dash flag clears.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 04 - Parkour vault switch off and expiry keep speed (fix)
+**Roasted:** The vault branch raised state.speed to CFG.vault.speed and rewrote state.dir from vaultDir before checking CFG.vault.on or the timer. Turning vault off mid-vault or expiring it still changed speed and direction.
+**Fixed:** The vault exit check now runs first, clearing height, vaultHeight, vaultDir and marking ended; only an active vault applies V.speed, sanitizes vaultDir and writes state.dir.
+**Verified:** TEST ONLY. Round 04 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** vault an obstacle, then switch CFG.vault.on off mid-vault or let the arc timer end; the plan speed is not raised and vault attrs clear when it ends.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

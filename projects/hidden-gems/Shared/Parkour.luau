@@ -378,20 +378,21 @@ function Parkour.step(state, input, dt)
 		end
 	elseif state.mode == "vault" then
 		local V = CFG.vault
-		state.speed = math.max(state.speed, V.speed)
-		if state.vaultDir then
-			-- The stick took over at the start: steering during the vault cannot turn the arc.
-			local vx = tonumber(state.vaultDir.x) or 0; if vx ~= vx or math.abs(vx) == math.huge then vx = 0 end
-			local vz = tonumber(state.vaultDir.z) or 0; if vz ~= vz or math.abs(vz) == math.huge then vz = 0 end
-			if vx == 0 and vz == 0 then vx, vz = 0, -1 end
-			state.dir = { x = vx, z = vz }
-		end
 		if not V.on or state.t <= 1e-6 then
 			state.mode = if grounded then "ground" else "air"
 			state.height = 0
 			state.vaultHeight = nil
 			state.vaultDir = nil
 			state.ended = "vault"
+		else
+			state.speed = math.max(state.speed, V.speed)
+			if state.vaultDir then
+				-- The stick took over at the start: steering during the vault cannot turn the arc.
+				local vx = tonumber(state.vaultDir.x) or 0; if vx ~= vx or math.abs(vx) == math.huge then vx = 0 end
+				local vz = tonumber(state.vaultDir.z) or 0; if vz ~= vz or math.abs(vz) == math.huge then vz = 0 end
+				if vx == 0 and vz == 0 then vx, vz = 0, -1 end
+				state.dir = { x = vx, z = vz }
+			end
 		end
 	elseif state.mode == "dash" then
 		local D = CFG.dash
