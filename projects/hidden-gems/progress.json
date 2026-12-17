@@ -1050,8 +1050,10 @@
     }
   ],
   "checks": [
-    "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4280 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4293 Python tests mirrored.",
+    "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4291 Python tests mirrored.",
+    "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
+    "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "Card pass 4 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass4_roundN tests failed first then passed; focused card suite 178 OK (skipped=31); full discovery count 4133 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "NPC pass 2 v794: 20 fresh tests in test_npc_pass2_round01..20 failed first then passed (Ran 20 tests OK); pass 1 + pass 2 NPC regression Ran 40 tests OK; map copies byte-identical; proof ledger clean; maintain mirror synced through merged counts (4058 at full-suite run, updated after latest lane merges); full suite at 4058 tests Ran 4058 tests in 71.424s with 2 outside-lane pin failures (test_map_pass9_round12 world, test_pickaxe_feel_pass2_round07 pickaxe), skipped 1783, left untouched; 0 Studio Play frames.",
     "World audit pass 2 close-out (TEST ONLY): 20/20 rounds fixed and pushed; world pass 2 focused tests green; stale DeepWell map pin updated; proof_ledger check clean; Studio Play checklist owed on TahaLaptop; 0 frames.",
@@ -1222,6 +1224,8 @@
     "World pass 4 round 13 (TEST ONLY): BETA legacyKind pairs fallback returns took before wallet, matching map; 2 tests failed first (1 failure) then OK.",
     "World pass 4 round 14 (TEST ONLY): BETA publishDaily reset flag and once-per-reset stash matching map, stash helper kept; 2 tests failed first (1 failure) then OK.",
     "World pass 4 round 15 (TEST ONLY): BETA Guidance finite dust/pulls guards match map, dust accounting and pulls updates kept; 2 tests failed first (1 failure) then OK.",
+    "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4280 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4293 Python tests mirrored.",
     "World pass 4 round 16 (TEST ONLY): BETA Guidance finite pick guard before s.bought matching map, numeric >=2 guard and stash kept; 2 tests failed first (1 failure) then OK."
   ],
   "not_proven": [
@@ -3136,7 +3140,7 @@
     "Guidance pick guard is source-tested only; check on TahaLaptop that buying the pickaxe completes the guide step normally and odd attributes do not."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "c6d54f32ac22210ec9d7cca0d54358b8cc993f897bf5478f2dd170e1567ac603",
+  "content_hash": "",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
