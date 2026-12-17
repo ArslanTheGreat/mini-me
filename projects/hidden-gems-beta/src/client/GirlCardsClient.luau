@@ -268,6 +268,15 @@ pageHint.TextColor3 = Color3.fromRGB(186, 146, 84)
 pageHint.Text = "tap a card to flip"
 pageHint.ZIndex = 31
 pageHint.Parent = page
+local binderRule = Instance.new("Frame")
+binderRule.Name = "Binder rule"
+binderRule.Position = UDim2.new(0, HudLayout.MARGIN, 0, 51)
+binderRule.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, 1)
+binderRule.BackgroundColor3 = Color3.fromRGB(70, 62, 58)
+binderRule.BackgroundTransparency = 0.5
+binderRule.BorderSizePixel = 0
+binderRule.ZIndex = 31
+binderRule.Parent = page
 
 -- Pass 3 round 5: the bag's CARDS page opens full screen and C now cycles stance, so a phone needs
 -- the one shared CLOSE button, 100 x 26, top right, 6 px inside.

@@ -10,3 +10,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a quiet neutral stone Back inset top line inside the card back inset
 - **Test:** `scripts/test/test_card_pass11_round01.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCompanions adds a Back inset top line inside the back inset before the holder. TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - binder header rule
+
+- **Fault / gap:** the collection binder had a title, count and hint but no rule between the hint row and the filter bar
+- **Fix:** add a 1 px quiet stone Binder rule under the hint row at y 51
+- **Test:** `scripts/test/test_card_pass11_round02.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a Binder rule across the collection page above the filters. TEST ONLY, 0 Studio Play frames.

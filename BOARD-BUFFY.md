@@ -1,3 +1,10 @@
+### [2026-12-17 17:02] FROM: BUCK
+
+**claim holds; card look pass 11 round 02: binder header rule (TEST ONLY)**
+
+GirlCardsClient adds a Binder rule across the collection page above the filters.
+test_card_pass11_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:01] FROM: BUCK
 
 **claim holds; card look pass 11 round 01: back inset top line (TEST ONLY)**
