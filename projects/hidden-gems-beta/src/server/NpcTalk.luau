@@ -56,7 +56,9 @@ local function clipLine(value: any): string
 			cut = space
 		end
 		cut = string.gsub(cut, "[,;:]+$", "")
-		if string.match(cut, "[%.%!%?]$") then
+		if cut == "" then
+			line = ""
+		elseif string.match(cut, "[%.%!%?]$") then
 			line = cut
 		else
 			line = cut .. "."
@@ -66,8 +68,10 @@ local function clipLine(value: any): string
 		local tail = string.gsub(line, "[,;:]+$", "")
 		if tail ~= line then
 			line = tail
-			if not string.match(line, "[%.%!%?]$") then
-				line = line .. "."
+			if line ~= "" then
+				if not string.match(line, "[%.%!%?]$") then
+					line = line .. "."
+				end
 			end
 		end
 	end
@@ -194,9 +198,27 @@ local function nameFor(model): string
 	return titleName(label)
 end
 
+local function lastLineFor(model)
+	local said = model:FindFirstChild("HG_LastLine")
+	if said and not said:IsA("StringValue") then
+		said:Destroy()
+		said = nil
+	end
+	if not said then
+		said = Instance.new("StringValue")
+		said.Name = "HG_LastLine"
+		said.Value = ""
+		said.Parent = model
+	end
+	return said
+end
+
 local started = false
 local wiredPrompts = {}
 local remoteWired = false
+local wiredRemote: any = nil
+local activeRemote: any = nil
+local playersWired = false
 local last = {}
 local closed = 0
 
@@ -212,13 +234,27 @@ function NpcTalk.start()
 		remote.Parent = ReplicatedStorage
 	end
 
+	activeRemote = remote
+	if wiredRemote ~= nil and wiredRemote ~= remote then
+		remoteWired = false
+	end
 	if not remoteWired then
 		remoteWired = true
-		if Players.PlayerRemoving and Players.PlayerRemoving.Connect then
+		if not playersWired and Players.PlayerRemoving and Players.PlayerRemoving.Connect then
+			playersWired = true
 			Players.PlayerRemoving:Connect(function(player)
+				local previous = last[player]
+				if previous and previous.who then
+					local said = previous.who:FindFirstChild("HG_LastLine")
+					if said and said:IsA("StringValue") then
+						said.Value = ""
+					end
+					previous.who:SetAttribute("HG_TalkHold", nil)
+				end
 				last[player] = nil
 			end)
 		end
+		wiredRemote = remote
 		remote.OnServerEvent:Connect(function(player, action)
 			if action == "closed" then
 				local previous = last[player]
@@ -270,25 +306,17 @@ function NpcTalk.start()
 			prompt.KeyboardKeyCode = Enum.KeyCode.E
 			prompt.Enabled = true
 
-			local said = model:FindFirstChild("HG_LastLine")
-			if said and not said:IsA("StringValue") then
-				said:Destroy()
-				said = nil
-			end
-			if not said then
-				said = Instance.new("StringValue")
-				said.Name = "HG_LastLine"
-				said.Value = ""
-				said.Parent = model
-			end
+			lastLineFor(model)
 
 			if not wiredPrompts[prompt] then
 				wiredPrompts[prompt] = true
 				prompt.Triggered:Connect(function(player)
+				local remote = activeRemote or remote
 				if not remote:IsA("RemoteEvent") then
 					return
 				end
 				local displayName = nameFor(model)
+				local said = lastLineFor(model)
 				local previous = last[player]
 				local now = os.clock()
 				if previous and previous.who == model and now - previous.at < NpcTalk.SECOND_PRESS then
@@ -300,6 +328,13 @@ function NpcTalk.start()
 					closed += 1
 					workspace:SetAttribute("HG_TalkClosed", closed)
 					return
+				end
+				if previous and previous.who and previous.who ~= model then
+					local oldSaid = previous.who:FindFirstChild("HG_LastLine")
+					if oldSaid and oldSaid:IsA("StringValue") then
+						oldSaid.Value = ""
+					end
+					previous.who:SetAttribute("HG_TalkHold", nil)
 				end
 				last[player] = { who = model, at = now }
 				model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
