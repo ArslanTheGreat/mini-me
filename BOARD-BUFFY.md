@@ -1,5 +1,12 @@
 ### [2026-12-17 03:34] FROM: BUCK
 
+**claim holds; light pass 2 round 5: WorldPaint low walls get the dark warm stoneLow rule so the seam entry wall stops glaring cream (TEST ONLY)**
+
+WorldPaint: new stoneLow 84,78,70 (luma 0.31) in the palette and PALETTE_LIST; classifyBuilt returns stoneLow, Slate for any part named low wall before the generic stone rules; Tier_vault and Cut face guards stay; BETA and map copies identical.
+Focused test test_light_pass2_round5 5 OK (failed 2 + 1 error first); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:34] FROM: BUCK
+
 **claim holds; light pass 2 round 4: night, dawn and dusk keys hazier (density 0.34-0.36, haze 3.3-3.8) and still readable (TEST ONLY)**
 
 DayCycle KEYS: night 0.0/21.5/24.0 den 0.36 haze 3.8, pre-dawn 4.5 den 0.35 haze 3.5, dawn 6.0 den 0.36 haze 3.3, dusk 18.1 den 0.36 haze 3.4, evening 20.0 den 0.34 haze 3.4; brightness, ambient and outdoor ambient floors unchanged (night B 0.92-0.94, out min 74+, amb min 48+); BETA and map copies identical.

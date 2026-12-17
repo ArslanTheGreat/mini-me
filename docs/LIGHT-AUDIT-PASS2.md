@@ -44,3 +44,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round4 -v` — passing: Ran 5 tests in 0.002s — OK; failing-first: Ran 5 tests in 0.004s — FAILED (failures=3).
 - **Map copies:** BETA `server/DayCycle.luau` and map copy byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 5 — WorldPaint low walls get stoneLow (seam entry wall glare)
+
+- **Topic:** 2 (seam entry wall glare)
+- **Fault (failing test first):** WorldPaint.classifyBuilt sent every low wall through the generic stone rule (stoneGrey 108,102,94 or stoneWarm 130,116,96), so the entry stair low wall and its cousins rendered cream-bright under the seam lamp.
+- **Fix:** WorldPaint: stoneLow = Color3.fromRGB(84, 78, 70) (luma 0.31) added to P and PALETTE_LIST; classifyBuilt now returns P.stoneLow, M.Slate for names with low wall, before the generic stone rules; BETA and map copy byte-identical.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round5 -v` — passing: Ran 5 tests in 0.016s — OK; failing-first: Ran 5 tests in 0.004s — FAILED (failures=2, errors=1).
+- **Map copies:** BETA `server/WorldPaint.luau` and map copy byte-identical.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).

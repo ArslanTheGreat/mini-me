@@ -16,6 +16,7 @@ local P = {
 	timberMid = Color3.fromRGB(126, 94, 64),
 	plaster = Color3.fromRGB(150, 140, 122),
 	stoneGrey = Color3.fromRGB(108, 102, 94),
+	stoneLow = Color3.fromRGB(84, 78, 70), -- pass 2: low walls by the seams stay dark, never cream under a lamp
 	stoneWarm = Color3.fromRGB(130, 116, 96),
 	rust = Color3.fromRGB(124, 84, 58),
 	brass = Color3.fromRGB(150, 118, 68),
@@ -76,6 +77,9 @@ local function classifyBuilt(p)
 	local flat = size.Y <= 1.6 and (size.X * size.Z) >= 40
 	local tall = size.Y >= size.X * 1.4 and size.Y >= size.Z * 1.4
 
+	if string.find(n, "low wall") then
+		return P.stoneLow, M.Slate
+	end
 	if string.find(n, "window") or string.find(n, "pane") or string.find(n, "glass") then
 		return Color3.fromRGB(132, 168, 156), M.Glass
 	end
@@ -223,7 +227,7 @@ end
 
 -- A part is plain when it is not in the palette, or pale, or flat plastic.
 local PALETTE_LIST = {
-	P.timberDark, P.timberMid, P.plaster, P.stoneGrey, P.stoneWarm, P.rust, P.brass,
+	P.timberDark, P.timberMid, P.plaster, P.stoneGrey, P.stoneLow, P.stoneWarm, P.rust, P.brass,
 	P.copper, P.moss, P.mossDeep, P.mossPale, P.flame, P.glass, P.shadow, P.shadowSoft,
 	P.water, Color3.fromRGB(132, 168, 156),
 }
