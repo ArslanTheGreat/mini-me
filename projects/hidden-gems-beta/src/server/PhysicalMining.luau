@@ -1220,6 +1220,12 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	if fx and hasPickaxe then
 		fx:FireClient(player, face, tier, tool.trail, false)
+		-- Pass 8 round 14: other clients near the seam also see the hit juice; never the break wallet pop.
+		for _, other in ipairs(Players:GetPlayers()) do
+			if other ~= player then
+				fx:FireClient(other, face, tier, tool.trail, false)
+			end
+		end
 	end
 
 	-- the real hit path, so Shards, cores and the card are untouched

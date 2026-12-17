@@ -192,6 +192,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 8 round 14** - PhysicalMining broadcasts a seam hit to other players. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round14.py`. Proof: `captures/pickaxe-audit-pass8/round-14/`.
+
 - **Pass 8 round 13** - MineLife broadcasts a landed creature swing to other clients. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round13.py`. Proof: `captures/pickaxe-audit-pass8/round-13/`.
 
 - **Pass 8 round 12** - PickaxeJuiceClient.shake stops on death or when /shake turns off. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round12.py`. Proof: `captures/pickaxe-audit-pass8/round-12/`.
