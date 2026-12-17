@@ -124,7 +124,10 @@ local function pickaxeIn(char)
 			-- Pass 13 round 10: a pickaxe without a Handle BasePart is not a usable pickaxe in hand.
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
-				return child
+				-- Pass 16 round 14: a disabled or hidden pickaxe is not usable in hand.
+				if child.Enabled ~= false and (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then
+					return child
+				end
 			end
 		end
 	end

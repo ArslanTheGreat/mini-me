@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 16 ROUND 14
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass16_round14.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round14  # before fix
+F
+======================================================================
+FAIL: test_pickaxe_in_refuses_disabled_or_hidden (scripts.test.test_pickaxe_pass16_round14.PickaxePass16Round14Test.test_pickaxe_in_refuses_disabled_or_hidden)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass16_round14.py", line 19, in test_pickaxe_in_refuses_disabled_or_hidden
+    self.assertIn(guard, fn)
+AssertionError: 'if child.Enabled ~= false and (handle.Transparency or 0) < 1 and (handle.LocalTransparencyModifier or 0) < 1 then' not found in 'local function pickaxeIn(char)\n\tfor _, child in ipairs(char:GetChildren()) do\n\t\tif child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then\n\t\t\t\n\t\t\tlocal handle = child:FindFirstChild("Handle")\n\t\t\tif handle and handle:IsA("BasePart") then\n\t\t\t\treturn child\n\t\t\tend\n\t\tend\n\tend\n\treturn nil\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round14  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p16_pickaxe.py 14  # after fix
+----------------------------------------------------------------------
+Ran 517 tests in 0.723s
+
+OK

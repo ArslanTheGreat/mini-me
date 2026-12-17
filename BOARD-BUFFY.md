@@ -1,5 +1,12 @@
 ### [2026-12-17 03:35] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 14: PickaxeClient.pickaxeIn refuses a disabled or hidden pickaxe (TEST ONLY)**
+
+PickaxeClient.pickaxeIn accepted a pickaxe with a disabled Tool or hidden Handle, so the no-pick notice stayed hidden and bindTool ran even though swing and carry refused it.
+pickaxeIn now returns a pickaxe only when Tool.Enabled is not false and the Handle is a visible BasePart. Focused pass 16 round 14 test passes; all 517 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:35] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 13: PickaxeClient.bindTool skips fit and attach for a hidden Handle in Equipped and already-equipped paths (TEST ONLY)**
 
 The delayed pendingFit checked Handle visibility, but the immediate Equipped and already-equipped paths still fitted and attached a pickaxe with a hidden Handle.
