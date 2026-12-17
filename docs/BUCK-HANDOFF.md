@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:30 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 3990 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 13:30 Central (Thursday) (BUCK) - world audit pass 2 round 09 (TEST ONLY)
 
 - **Round 9:** PhotoHelper floorUnder now ignores water with RespectCanCollide in BETA and map copies (`client/PhotoHelper.luau`); test_world_pass2_round9 failed first then 2 OK; movement pass 1 round 17 pin green.
