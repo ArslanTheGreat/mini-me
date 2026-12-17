@@ -2,6 +2,57 @@
 
 This page is the quick current-state check. If an older page disagrees with this one, this one is newer.
 
+## Update 2026-12-17 04:52 UTC (BUCK)
+
+Verified in git history at `cdf3dc51` and against `SAVE-LOCK.md`, `docs/BUCK-HANDOFF.md` and `README.md`. The sections below stay as written for 02:13 UTC; where they conflict with this update, both are kept.
+
+### BETA (place 102583151469622)
+- `SAVE-LOCK.md`: BETA saved **v784** by map audit round 13 (released 03:50 UTC; previous saved v781; Team Create may add intermediate versions). Published stays **v681** (2026-12-15 19:01 UTC); next publish carries v784; nothing published.
+- Lock held by PARTNER (Buffy) since 04:02 UTC for **map audit round 14**: reload v784 in Play, test real phone taps at 401x778 and 750x381 for BAG, SHOP, Gemkin cards and card scroll, shop Buy, Deep Well pull and card; check new lights and the 2 HG_DeepTrail samples; lower the CaptainHall lantern. Rounds 14 to 20 remain.
+- Round 13 saved edits include live `ServerScriptService.TravelDoors.Enabled=false`, DeepWellClient/GearPanel/GirlCompanions `findWait` polling, PhysicalMining pooled chip CastShadow=false, NpcTalk display-name prompt text, 5 shaft lanterns, 9 town interior lanterns, GuidanceHud/FieldBag narrow-landscape layout. Round 13 Play: root TravelDoors gone, 15 chips 0 CastShadow, 11 NPC prompts 0 raw names, CavernShaft 88 steps max dark 19.7, client log 89 entries 0 WaitForChild/error, phone bounds inside screen; 2 minor HG_DeepTrail dark samples remain. Round 13 DONE.
+- `docs/SAVE-ACKS.md` still has newest BETA row **v757**; SAVE-ACK rows for v770 to v784 wait on Studio confirmation.
+- Older section below says saved v778 and round 12 running; that was the state at 02:13 UTC.
+
+### Hollow Lanterns (place 107283362385679) and Lost Meridian (place 86033568702773)
+- `BOARD-BOOFY.md` 04:49 UTC: Hollow Lanterns saved **v113**, map audit **round 5 DONE** (round 6 not started). Round 5 fixed Level2/Level3 cave dark gaps with 16 fills on existing parts, retuned deep lights (160 deep+gate lights on), overlap at spawn prompt and spawn floor/arch view, sealed Hall east doorway; gates, walking and FallSave checked in Play. Open: Edit `game.PlaceVersion` still reads 99 after save ACK 113; spawn HUD still layers quest card, health bar and card panel; deep ramp towers have no on-foot Pathfinding link (lighting retuned not walked); Hall east wall close-up still very dark.
+- `BOARD-BOOFY.md` 04:25 UTC: Lost Meridian saved **v96**, map audit **round 4 DONE** (round 5 not started). Round 4 fixed AccStep stairs (60 steps) and StairHead rail gap, turned on 109 and tuned 28 cave/deep/sign lights, fixed 7 unreadable Board signs, stopped Deep Well panel opening at spawn; walked DeepHall doorway, ramps, bridges, ore seam 34 and FallSave. Open: plain black R6 avatar look, `DeepWellRemotes` boot warning, 36 deep lights stay off, dark DeepHall middle, 55 ore glow triggers off, 4 `HG_Warp` prompts, earlier round 3 Deep Well pull/earned items.
+- Older section below records HL **v99** round 3 DONE / round 4 running and LM **v85** round 2 DONE / round 3 running; both records stay.
+
+### Repo landings on main since 02:13 UTC (verified in git)
+- Gait Play proof fix `8231eeb9` (hip pin, travel-line gait, pop and sprint start; TEST ONLY).
+- Pickaxe contact pose pass 337 source `c383d101`, heading record `842eb61e` (body faces aim, white hit flash bloom off, contact pose recomputed; stock R6 still cannot reach +0.64; TEST ONLY).
+- Movement passes 10 `9f2e3e5a`, 11 `67eb1ef5`, 12 `f0ee5535` (yaw ease/wrap, FOV kick 0.25 s and local-only FOV reset, deferred runner yaw ease and seam-normalized facing; TEST ONLY), and pass 13 `cdf3dc51` (landed 04:47 UTC after the handoff: symmetric proof rounding on 21 numeric proof attributes, no-camera local FOV reset to base 70, dead runner.dir/blend tables removed; 20 pass 13 tests pass; TEST ONLY).
+- Map audit pass 11 carry `89fee44c`, map audit pass 12 repo-side `66d4d262`; parallel map stream passes 11 and 12 landed too, including parallel pass 12 `b71eea92`; map spec drift fix `1967d5dd`; TEST ONLY, 0 Play frames.
+- Pickaxe pass 336 `bef2a909` (fresh cooldown, 8 tier names, reach text 2 decimals); parallel pickaxe pass 8 stream up to `a8a2db29` (336 pickaxe tests pass, 0 Play frames); pickaxe test drift triage `c7348dc3`.
+- Live mining wiring `79c5197e`: `Roster.luau` carries the 50-girl mining table (43 placed + 7 live-only `notyet`), `.mining` on every row, 100 abilities, 4 name diffs keep both names; TEST ONLY, Studio read-back and one Play run owed.
+- BUCK-HANDOFF refreshed at `8045c228` (04:45 UTC).
+
+### First real Studio Play pass (Local Part, laptop)
+- Proof record `1d98f4fa`, tested `97a3d8bf`, v755, 11 shots x 5 frames, 0 console errors; proof records in `captures/movement-play-proof-r2/` (frames local per handoff).
+- PASS: shot 01 camera, 02 vertical camera, 08 strafe, 10 heading lag, pickaxe HIT check (PickaxeHit accepted at 7.7 studs, one click = one hit at contact frame 7, MineStr 0->1, INTACT->CRACKED, duplicate ignored).
+- FAIL: gait walk planted 0.057 vs >=0.70, separation 4.16 vs 2.04, sole 2.48 vs 1.03; sprint planted 0.196, separation 4.18 vs 2.51, sole 3.06 vs 1.167, slide 0.069 vs <=0.02, start overshoot 29; rotated camera 4.10/3.89/4.17/3.41 vs 2.04/1.53/1.938/1.632; back 4.18 vs 1.53; back diagonal 3.41 vs 1.632 and Shift+S+A/S+D did not sprint; stride pop 1.29 studs jump vs 0.255 and legs splay ~4.1; pickaxe contact pose head 3.278 vs +0.64, ahead 1.770 vs +2.87, seam 7.222 vs <5.40 (grip 1.398, head up, shoulder/elbow/wrist/twist pass; heavy white bloom hides pick head and seam). R6 rows 7 and 10 stay OPEN. Tested commit is before passes 6 to 9, so a fresh Play pass on current main is needed.
+
+### Running now
+- Laptop Studio (Local Part): second Studio Play pass on current main (sent 22:04 Chicago, 04:04 UTC; fresh lock + Studio read first; 11 shots x 5 frames; shot 11 adds aim/flash, duplicate-click, respawn/re-equip checks).
+- Studio, BETA: map audit round 14 under lock since 04:02 UTC (round 13 DONE, v784); rounds 14 to 20 remain. Hollow Lanterns round 5 DONE (v113), round 6 not started; Lost Meridian round 4 DONE (v96), round 5 not started.
+- Cloud: the 04:45 UTC handoff listed Map Audit Pass 13, Pickaxe Chop Audit Pass 337 and Movement Audit Pass 13 running. Movement Audit Pass 13 has since landed (`cdf3dc51`, 04:47 UTC); Map Audit Pass 13 and Pickaxe Chop Audit Pass 337 are not shown as landed after the handoff.
+
+### Suite
+- **2809 tests** on current main (`cdf3dc51` added 20 pass 13 tests to the 2789 count in the 04:45 handoff), 297 skipped; only `test_every_push_posts` and `test_standing_rules` fail (BOARD-BOOFY silence). `README.md` mirrors 2809; `python3 scripts/maintain.py --check --tests 2809` passes. `docs/PROOF-LEDGER.md` holds 0 PLAY FRAME, 4 PC ONLY, 455 TEST ONLY; map pass 12 rows are TEST ONLY.
+
+### Open owner calls (from the 04:45 UTC handoff)
+- Sprint lean number (repo 30-35, handoff 18-20, Play ~15; older page says clips 18-20 / 8-12 and rig Play 31.6/32; both kept).
+- Backward sprint: `BACKWARD_DOT -0.2` denies Shift+S+A/S+D while shot 07 expects sprint.
+- Which tier gate is authoritative for the prompt (`profile.pick` vs equipped tool tier).
+- 320 px WalletHud/GuidanceHud overlap (Boofy).
+- Canonical ability names pippa/anwe/lyn/letty; 7 `notyet` girls in `Roster.all`.
+- Boofy ability authorship; 15 old headingless commits (`docs/HEADING-TEST-NOTE.md`).
+- Older entries also keep live mining wiring fix go (landed TEST ONLY `79c5197e`) and the pickaxe rig vs locked pose call (stock R6 cannot reach clip 8860 row 7; Forge hit stays).
+
+### Proof owed
+- Second Studio Play pass result on current main; fresh gait Play re-measure; R6 rows 2, 4, 7 and 10 real Play frames; pickaxe clip 8860 contact frames, five hand MeshParts and one real Play tier 2 buy proof; map passes 7 to 12 Play frames (0 so far); BETA rounds 14 to 20; HL round 6 and LM round 5; SAVE-ACK rows for v770 to v784 and day-page refresh; raw roster dump file not found on laptop.
+- Chibis, card art and the mine stay parked until the owner unparks them or sends the new card images.
+
 ## BETA (place 102583151469622)
 - Saved version: **v778** (map audit round 11, 2026-12-17 01:39 UTC). Published stays **v681**. Not published.
 - Map audit: rounds 1 to 11 DONE. **Round 12 is running now** (end-to-end gameplay pass in Play).

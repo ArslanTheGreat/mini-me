@@ -1,5 +1,59 @@
 # WHERE WE ARE - 2026-12-17
 
+## Update 2026-12-17 04:52 UTC (BUCK)
+
+Verified in git history at `cdf3dc51` and against `SAVE-LOCK.md`, `docs/BUCK-HANDOFF.md` and `README.md`. All entries below this update stay as written; where an older entry conflicts with this update, both are kept here.
+
+### Version fact (newer than the older entry below)
+
+- `SAVE-LOCK.md` records BETA saved **v784** by map audit round 13 (2026-12-17 03:50 UTC release; previous saved was v781; Team Create may add intermediate versions). Published stays **v681** at 2026-12-15 19:01 UTC; nothing published.
+- `SAVE-LOCK.md` is held by PARTNER (Buffy) since 04:02 UTC for BETA map audit **round 14** (reload v784 in Play; phone taps at 401x778 and 750x381 for BAG, SHOP, Gemkin cards, card scroll, shop Buy and Deep Well pull; check new lights; check the 2 HG_DeepTrail samples; lower the CaptainHall lantern). Rounds 14 to 20 remain. The older entry below said round 12 was running and BETA was v778; that was true at 01:39 UTC.
+- `docs/SAVE-ACKS.md` still has newest BETA row **v757**; SAVE-ACK rows for v770 to v784 wait on Studio confirmation.
+- `BOARD-BOOFY.md` (04:25 and 04:49 UTC) records Hollow Lanterns **v113** (map audit round 5 DONE; round 6 not started; save ACK 113 while Edit `game.PlaceVersion` still read 99) and Lost Meridian **v96** (map audit round 4 DONE; round 5 not started). The older entries below say HL v99 (round 3) and LM v85 (round 2); both stay.
+
+### Landed on main since the previous page (verified in git)
+
+- **Gait Play proof fix** `8231eeb9` (03:53 UTC): MoveStride pins both hip Motor6D.Transform to identity on PreSimulation so the stock clip no longer adds hip swing on top of ours; 2D travel-line swing; phase kept across restore; `BURST_SPEED = SPRINT_SPEED` so start overshoot 29 is gone; real planted test and `test_movement_play_fix.py`; TEST ONLY.
+- **Pickaxe contact pose pass 337** source `c383d101` (heading record `842eb61e`): R6 contact rig model, flatAimYaw/faceAim so the body faces the camera aim, `PickaxeJuice.CONFIG.flash=false` so the white HG_HitFlash ball is gone, contact pose recomputed from the real stock rig (predicted 2.990 above sole, 1.908 aheadT, 2.601 aheadF, grip 1.398, head up); stock R6 still cannot reach +0.64, Forge hit stays; TEST ONLY.
+- **Movement passes 10 to 13**: pass 10 `9f2e3e5a` (single yaw ease, deferRows, zero-row turn skip, first Play record); pass 11 `67eb1ef5` (yaw wrap normalize, FOV kick 0.25 s ease/reset, flatYaw LSP clear); pass 12 `f0ee5535` (remote character no longer touches local FOV, turn publishes yaw, yaw normalizes across seam); pass 13 `cdf3dc51` (landed 04:47 UTC after the handoff: MovePose.roundProof symmetric rounding on 21 numeric proof attributes, no-camera local FOV reset to base 70, dead runner.dir/blend tables removed; 20 pass 13 tests pass; TEST ONLY).
+- **Map audit pass 11 carry** `89fee44c` (rounds 1 to 20, tests only) and **map audit pass 12 repo-side** `66d4d262` (rounds 1 to 20, tests only, 60 pass 12 tests); parallel map stream pushed its own passes 11 and 12, including pass 12 `b71eea92` (60 tests). Map spec drift fix `1967d5dd` aligned stale map specs.
+- **Pickaxe pass 336** `bef2a909` (fresh-server first swing works, all 8 tier names, reach text two decimals). Parallel pickaxe stream pushed pass 8 commits up to `a8a2db29` (round 14 follow-up: guard Players service in hit broadcast; all 336 pickaxe tests pass, 0 Play frames). Pickaxe test drift triage `c7348dc3` (13 pass 335/336 failures already fixed by `a8a2db29`; 2 SeamRush toast counts aligned).
+- **Live mining wiring** `79c5197e`: `Roster.luau` carries the live 50-girl mining table (43 placed + 7 live-only `notyet`), `.mining` on every row, 100 abilities, 4 name diffs keep both names; TEST ONLY, needs a Studio read-back and one Play run. The older entry below said the owner had not said go on the plan; the wiring has now landed TEST ONLY.
+- **BUCK-HANDOFF refresh** `8045c228` (04:45 UTC, 22:45 Chicago).
+- **Suite:** **2809 tests** on current main (`cdf3dc51` added 20 pass 13 tests to the 2789 count in the 04:45 handoff), 297 skipped; only `test_every_push_posts` and `test_standing_rules` fail (BOARD-BOOFY silence). `README.md` mirrors 2809 and `python3 scripts/maintain.py --check --tests 2809` passes.
+
+### First real Studio Play pass (Local Part, laptop)
+
+- Proof record `1d98f4fa`, tested commit `97a3d8bf`, v755, 11 shots x 5 frames, 0 console errors; proof records are in `captures/movement-play-proof-r2/` (frames local per handoff).
+- **PASS:** shot 01 camera, 02 vertical camera, 08 strafe, 10 heading lag, and the pickaxe HIT check (PickaxeHit accepted at 7.7 studs, one click = one hit at contact frame 7, MineStr 0->1, INTACT->CRACKED, duplicate ignored).
+- **FAIL:** gait (walk planted 0.057 vs >=0.70, separation 4.16 vs 2.04, sole 2.48 vs 1.03; sprint planted 0.196, separation 4.18 vs 2.51, sole 3.06 vs 1.167, slide 0.069 vs <=0.02, start overshoot 29; rotated camera separations 4.10/3.89/4.17/3.41 vs 2.04/1.53/1.938/1.632; back 4.18 vs 1.53; back diagonal 3.41 vs 1.632 and Shift+S+A/S+D did not sprint); stride pop reads wrong (1.29 studs jump vs 0.255, legs splay ~4.1); pickaxe contact pose (head 3.278 vs +0.64, ahead 1.770 vs +2.87, seam 7.222 vs <5.40; grip 1.398, head up, shoulder/elbow/wrist/twist pass; heavy white bloom hides pick head and seam).
+- The tested commit `97a3d8bf` is before movement passes 6 to 9, so a fresh Play pass on current main is needed after the fixes. R6 rows 7 and 10 stay OPEN.
+
+### Running now
+
+- Laptop Studio (Local Part): **second Studio Play pass** on current main (sent 22:04 Chicago, 04:04 UTC); fresh lock + Studio read first; 11 shots x 5 frames; shot 11 adds aim/flash, duplicate-click, respawn/re-equip checks.
+- Studio, BETA place 102583151469622: map audit **round 14** under lock since 04:02 UTC (round 13 DONE, saved v784). Rounds 14 to 20 remain. Hollow Lanterns round 5 DONE (v113), round 6 not started; Lost Meridian round 4 DONE (v96), round 5 not started.
+- Cloud: the 04:45 UTC handoff listed Map Audit Pass 13, Pickaxe Chop Audit Pass 337 and Movement Audit Pass 13 running. Movement Audit Pass 13 has since landed on main (`cdf3dc51`, 04:47 UTC); Map Audit Pass 13 and Pickaxe Chop Audit Pass 337 are not shown as landed after the handoff.
+
+### Open owner calls (from the 04:45 UTC handoff)
+
+- **Sprint lean number:** handoff gives repo 30-35, handoff 18-20, rig Play ~15; the older entry below says clips support 18-20 sprint / 8-12 run and rig Play 31.6 mean / 32 peak (`docs/SPRINT-LEAN-CONFLICT.md`). Both readings stay; owner must pick.
+- **Backward sprint:** `BACKWARD_DOT -0.2` denies Shift+S+A/S+D while shot 07 expects sprint.
+- **Tier gate for the prompt:** which is authoritative, `profile.pick` or equipped tool tier.
+- **320 px WalletHud/GuidanceHud overlap** (Boofy).
+- **Canonical ability names** for pippa, anwe, lyn, letty; **7 `notyet` girls** in `Roster.all` (ids roselle, isolde, nellmoon, sakura, oren, vireo, halo).
+- **Boofy ability authorship** (unconfirmed; one comment mention in live `PlayerMoves` line 709).
+- **15 old headingless commits:** whether to add an `EXCUSED` entry (`docs/HEADING-TEST-NOTE.md`); test stays red.
+- Older entry below also lists: live mining wiring fix go (now landed TEST ONLY `79c5197e`), and the pickaxe rig vs locked pose call (stock R6 cannot reach clip 8860 row 7; Forge hit stays).
+
+### Real Play proof still owed
+
+- Second Studio Play pass result on current main; fresh gait Play re-measure for R6 rows 5 and 6; R6 rows 2 and 4 under the shipped blocky look; R6 rows 7 and 10 (contact pose and Forge hit).
+- Pickaxe clip 8860 contact frames and the one-hit three-swing pattern; five hand MeshParts placed and one real Play tier 2 buy proof; real Studio Play swing-match frames against clip 8860 and Master's MP4.
+- Map audit passes 7 to 12 real Play frames (0 so far; pass 12 repo-side 0 frames); BETA rounds 14 to 20; HL round 6 and LM round 5.
+- BETA SAVE-ACK rows for v770 to v784 and a day-page refresh after Studio confirmation; raw roster dump file `GEMKIN-ROSTER-DUMP-2026-12-16.txt` was not found on the laptop.
+- Chibis, card art and the mine stay parked until the owner unparks them or sends the new card images.
+
 Day page with the detail: `docs/day/2026-12-16.md` (newest day page).
 Quick state: `docs/CURRENT-STATE.md`. Handoff: `docs/BUCK-HANDOFF.md`.
 Numbers source: `docs/ECONOMY-FINDING.md`.
