@@ -199,7 +199,9 @@ function MovePose.step(state, input, dt: number)
 	if type(input.heading) == "string" and MovePose.ANGLES[input.heading] then
 		state.direction = input.heading
 		local targetYaw = MovePose.ANGLES[input.heading].yaw
-		state.yaw = MovePose.easeHeadingYaw(state.yaw, targetYaw, dt)
+		if not input.deferYaw then
+			state.yaw = MovePose.easeHeadingYaw(state.yaw, targetYaw, dt)
+		end
 	end
 
 	-- 2. the sprint amount and its beat: a lean in on the rising edge of the sprint, a settle when it stops.

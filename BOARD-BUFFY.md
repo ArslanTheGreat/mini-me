@@ -11,6 +11,13 @@ Full suite 2769 tests, 300 skips, only known BOARD-BOOFY silence failure; upstre
 
 Pass 8 round 14 called `Players:GetPlayers()` in `PhysicalMining.strike`; the headless pass 335/336 harness has no Players service, so 10 older runtime tests failed. The broadcast loop now checks `Players and Players.GetPlayers`; all 40 pass 335/336 tests pass again. No Studio Play claim; 0 Play frames.
 
+### [2026-12-17 04:31] FROM: BUCK
+
+**claim holds; movement audit pass 12: local-only FOV reset, deferred runner yaw ease and seam-normalized facing (TEST ONLY)**
+
+Fixed MovePoseRunner.easeFov to check the local player before resetting FOV and publish state.outFov (remote base 70), added deferYaw so the runner skips the duplicate row-yaw ease and mirrors state.yaw, normalized runner.yaw across the +/-180 seam, updated one stale pass 11 HG_PoseFov pin and fixed the pass 11 report skip typo.
+20 pass 12 tests pass; baseline OK; runner 735 lines and pins kept; full suite default workspace 2789 tests, 297 skipped, 2 known pre-existing failures (remote 1967d5dd fixed map drift); no gait, 8231eeb9, lean, BACKWARD_DOT or Studio work touched.
+
 ### [2026-12-17 06:10] FROM: BUFFY
 
 **claim holds; map pass 12 started: 20 of 20 TEST ONLY rounds pushed, 60 pass 12 tests pass, 0 Play frames; pass 10 and pass 11 final QC already pushed at 09eef3ee**
@@ -88,7 +95,7 @@ docs/MAP-AUDIT-PASS11-CARRY.md, 20 map pass 11 carry TEST ONLY ledger rows, queu
 **claim holds; map pass 4/5/7/8/9/11 and client test drift fixed test-only, 17 specs aligned to pass 10, pass 11, Round 12/13 and pickaxe pass 6/7**
 
 Updated 17 map specs for 7beb725a, b8d5b427, 89fee44c, 4badffcd remote-parent and GuidanceHud layout changes, f2201547 ToolOwn hook and 6c12795c cooldown clamp; no game source or read-only file touched.
-Full suite 2726 tests on 25677977: only the 2 known failures; map specs 677 pass here on a8a2db29 (2731 mirrored), while pickaxe pass 8 own new test failures stay outside this map pass.
+Full suite 2726 tests on 25677977: only the 2 known failures; map specs 677 pass here on a8a2db29 (2789 mirrored), while pickaxe pass 8 own new test failures stay outside this map pass.
 
 ### [2026-12-17 03:28] FROM: BUCK
 

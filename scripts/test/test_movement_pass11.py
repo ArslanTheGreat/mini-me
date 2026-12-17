@@ -480,7 +480,7 @@ class MovementPass11Test(unittest.TestCase):
         self.assertIn("local shown = MovePoseRunner.fov + MovePoseRunner.fovKick", fov)
         self.assertIn("if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end", fov)
         self.assertIn("return shown", fov)
-        self.assertIn("HG_PoseFov\", math.floor(((MovePoseRunner.fov or MovePose.FOV.base) + (MovePoseRunner.fovKick or 0)) * 10 + 0.5) / 10)",
+        self.assertIn("HG_PoseFov\", math.floor((state.outFov or MovePose.FOV.base) * 10 + 0.5) / 10)",
                       self.n.runner_code)
         self.assertIn("MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)",
                       fov)

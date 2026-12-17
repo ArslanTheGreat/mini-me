@@ -103,6 +103,20 @@ calls; Studio PC timing is not measured. A fresh Play on current main after pass
 still owed for the proof attributes and gait rows; the gait overlap with chat
 `c33e6298-43e0-4b66-aace-c74a198c9213` is not changed. `test_movement_pass11.py` guards
 these changes (20 TEST ONLY tests).
+Pass 12 makes the FOV local-only: `MovePoseRunner.easeFov` checks the local player
+before the reset branch, a remote character returns and stores `FOV.base` in `state.outFov`
+without touching the local FOV globals, and `HG_PoseFov` publishes `state.outFov` (local
+sum or remote base 70) instead of reading the module globals. The runner passes
+`deferYaw = true` beside `deferRows = true`, so `MovePose.step` skips the duplicate
+`easeHeadingYaw` call that `turn` overwrote and `turn` writes `runner.state.yaw =
+runner.headingSigned` beside `state.outYaw`; direct callers still ease once with the 0.18 s
+turn ease. `runner.yaw` is normalized to -180 to 180 across the +/-180 seam so
+`HG_Facing` cannot publish 182 for a frame before reading -178. Proof attributes still use
+`math.floor(value * 10 + 0.5) / 10`, which has a signed half-way tie bias on negative
+values (logged, not changed). `test_movement_pass12.py` guards these changes (20 TEST ONLY
+tests); runner stays 735 lines with pinned lines 193/194 and 535/536, and no gait value,
+`8231eeb9` fix value, sprint lean or `BACKWARD_DOT` changed. A fresh laptop Play pass is
+running on current main; no Play frame was captured here.
 
 ## Lean per speed
 

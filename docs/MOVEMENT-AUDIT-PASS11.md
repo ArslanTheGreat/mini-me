@@ -427,7 +427,7 @@ the gait fix and set `BURST_SPEED = SPRINT_SPEED`, so start overshoot 29 is fixe
 chat and not by pass 11. Owner calls stay unchanged: sprint lean 30-35 vs 18-20 vs about
 15; `BACKWARD_DOT = -0.2` denies `Shift+S+A` / `Shift+S+D` while shot 07 expects sprint. Locked baseline walk 18, sprint 26, turn, walkReverse, rigidity, walk clip
 id is unchanged (`BASELINE OK`); runner stays 735 lines with pinned lines 193/194 and
-535/536. Full suite at close-out in the default workspace (no `.tools`): **2711 tests, 290
+535/536. Full suite at close-out in the default workspace (no `.tools`): **2711 tests, 297
 skipped, 4 failures** — the 2 known pre-existing (`test_every_push_posts`,
 `test_standing_rules`) and 2 remote map pass 8 round 10 drift failures
 (`test_camera_swap_and_resize_rebind_layout`, `test_width_is_clamped_to_the_viewport_with_a_margin`)

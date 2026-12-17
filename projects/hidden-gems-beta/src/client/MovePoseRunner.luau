@@ -224,7 +224,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 		-- The step is capped, never eased, so the rate is the same in every frame and a strafe reads as a strafe
 		-- only for the first quarter second.
 		local step = math.clamp(delta, -TURN_RATE * dt, TURN_RATE * dt)
-		runner.yaw = current + step
+		runner.yaw = (current + step + 180) % 360 - 180
 		-- PASS 199: THE TURN IS A TORQUE, NOT A TELEPORT. Writing `root.CFrame` every frame held the body still: the
 		-- yaw read off the body wobbles, so the write never stopped, and each write reset the Humanoid's move and the
 		-- lane read 0.0 to 0.2 studs a second while `MoveTo` was written every frame. An `AlignOrientation` turns the
@@ -250,7 +250,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	runner.headingSigned = (headingSigned + 180) % 360 - 180
 	runner.dir = { hip = blend.hip + (wanted.hip - blend.hip) * alpha, shoulder = blend.shoulder + (wanted.shoulder - blend.shoulder) * alpha, swing = blend.swing + (wanted.swing - blend.swing) * alpha, lean = runner.leanDeg or 0 }
 	runner.heading = MoveClip.directionFor(runner.headingSigned)
-	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading; runner.state.lean = if strideRow.lean ~= 0 or (runner.prevLean or runner.state.lean) ~= 0 then MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt) else 0; runner.state.bank = if strideRow.bank ~= 0 or (runner.prevBank or runner.state.bank) ~= 0 then MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt) else 0; runner.state.waist = if strideRow.waist ~= 0 or (runner.prevWaist or runner.state.waist) ~= 0 then MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt) else 0; runner.state.armOpen = if strideRow.armOpen ~= 0 or (runner.prevArmOpen or runner.state.armOpen) ~= 0 then MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) else 0 end
+	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; runner.state.yaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading; runner.state.lean = if strideRow.lean ~= 0 or (runner.prevLean or runner.state.lean) ~= 0 then MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt) else 0; runner.state.bank = if strideRow.bank ~= 0 or (runner.prevBank or runner.state.bank) ~= 0 then MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt) else 0; runner.state.waist = if strideRow.waist ~= 0 or (runner.prevWaist or runner.state.waist) ~= 0 then MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt) else 0; runner.state.armOpen = if strideRow.armOpen ~= 0 or (runner.prevArmOpen or runner.state.armOpen) ~= 0 then MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) else 0 end
 	-- PASS 334: publish the eased heading so a sharp reversal cannot snap; keep baseline line count.
 	--
 	return angle
@@ -309,18 +309,18 @@ MovePoseRunner.runners = runners
 -- when the sprint ends. Only the local player's camera is touched; every other runner leaves it alone.
 MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovCharacter = nil; MovePoseRunner.fovKick = 0
 function MovePoseRunner.easeFov(character, state, dt)
-	if MovePoseRunner.fovCharacter ~= character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; MovePoseRunner.fovCharacter = character end; local player = Players.LocalPlayer
-	if not player or player.Character ~= character then
-		return MovePoseRunner.fov + (MovePoseRunner.fovKick or 0)
-	end
+	local player = Players.LocalPlayer
+	if not player or player.Character ~= character then state.outFov = MovePose.FOV.base; return state.outFov end
+	if MovePoseRunner.fovCharacter ~= character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; MovePoseRunner.fovCharacter = character end
 	local camera = workspace.CurrentCamera
 	if not camera then
-		return MovePoseRunner.fov + (MovePoseRunner.fovKick or 0)
+		state.outFov = MovePoseRunner.fov + (MovePoseRunner.fovKick or 0); return state.outFov
 	end
+	-- PASS 12: only the local player's camera and FOV globals are touched; remote publishes base
 	local target = MovePose.FOV.base + (MovePose.FOV.sprint - MovePose.FOV.base) * (state.outSprint or 0)
 	MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)
 	MovePoseRunner.fovKick = MovePose.ease(MovePoseRunner.fovKick or 0, (MovePose.FOV.kick or 4) * (tonumber(player:GetAttribute("HG_SprintBurst")) or 0), dt or 1 / 60, MovePose.FOV.kickSeconds or 0.25)
-	local shown = MovePoseRunner.fov + MovePoseRunner.fovKick
+	local shown = MovePoseRunner.fov + MovePoseRunner.fovKick; state.outFov = shown
 	if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end
 	return shown
 end
@@ -336,7 +336,7 @@ local function publish(character, state)
 	character:SetAttribute("HG_PoseSpeed", math.floor(state.outSpeed * 10 + 0.5) / 10)
 	character:SetAttribute("HG_PoseTrueSpeed", math.floor((state.trueSpeed or 0) * 10 + 0.5) / 10)
 	character:SetAttribute("HG_PoseSprint", math.floor((state.outSprint or 0) * 100 + 0.5) / 100)
-	character:SetAttribute("HG_PoseFov", math.floor(((MovePoseRunner.fov or MovePose.FOV.base) + (MovePoseRunner.fovKick or 0)) * 10 + 0.5) / 10)
+	character:SetAttribute("HG_PoseFov", math.floor((state.outFov or MovePose.FOV.base) * 10 + 0.5) / 10)
 end
 
 -- One line, naming what is missing, and no runner. A silent return is what hid the fault last pass.
@@ -519,7 +519,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- walk/run boundary used to leave the old track playing; the owner now writes both weights every frame, so
 	-- exactly one clip can be above zero no matter how the speed moves.
 	runner.clip = clipState; runner.prevLean = runner.state.lean; runner.prevBank = runner.state.bank; runner.prevWaist = runner.state.waist; runner.prevArmOpen = runner.state.armOpen
-	runner.prevStride = runner.state.stride; MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, heading = runner.heading, deferRows = true, speed = speed, sprint = sprinting, sprintInput = sprinting or (Players.LocalPlayer ~= nil and Players.LocalPlayer:GetAttribute("HG_Sprint") == true) }, dt)
+	runner.prevStride = runner.state.stride; MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, heading = runner.heading, deferRows = true, deferYaw = true, speed = speed, sprint = sprinting, sprintInput = sprinting or (Players.LocalPlayer ~= nil and Players.LocalPlayer:GetAttribute("HG_Sprint") == true) }, dt)
 	-- PASS 308: the PASS 188 zeroing of outLean and outBank while a clip plays is removed for FEEL-PASS; the
 	-- lean and bank are published as attributes; no joint is written. These seven lines keep the baseline
 	-- line anchors for MovePoseRunner.turn and walkReverse where docs/BASELINE-MOVEMENT.md pins them.
