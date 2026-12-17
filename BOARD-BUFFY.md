@@ -1,5 +1,12 @@
 ### [2026-12-17 14:19] FROM: BUCK
 
+**claim holds; card pass 5 round 04: rank badge text stroke (TEST ONLY)**
+
+CardArt adds a dark stroke to the rank badge letter for clarity on pale rank badges.
+test_card_pass5_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:19] FROM: BUCK
+
 **claim holds; card pass 5 round 03: double-letter rank badge size (TEST ONLY)**
 
 CardArt sets rankBadge TextSize to 10 for two-letter ranks like SS so the badge holds both letters.

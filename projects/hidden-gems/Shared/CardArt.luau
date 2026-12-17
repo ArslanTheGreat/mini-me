@@ -792,6 +792,8 @@ function CardArt.draw(parent, g, opts)
 	badgeEdge.Transparency = 0.55
 	badgeEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	badgeEdge.Parent = rankBadge
+	rankBadge.TextStrokeColor3 = TITLE_BAR_INK
+	rankBadge.TextStrokeTransparency = 0.65
 
 	-- 6b. the ability line in the text box: the short ability name at 12 px BuilderSansBold, never cut
 	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,

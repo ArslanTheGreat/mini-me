@@ -33,4 +33,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round03.py` failed first, then passed; pass 2 round 5 and pass 4 round 3 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - rank badge text stroke
+
+- **Fault / gap:** the rank letter sat in rank colour on a rank-colour badge with no edge, so pale Rough and Prism badges lost the letter shape on small screens.
+- **Fix:** after `badgeEdge.Parent = rankBadge`, added a dark `TITLE_BAR_INK` stroke on `rankBadge` at 0.65 transparency. Badge size, font, colour and edge stay.
+- **Test:** `scripts/test/test_card_pass5_round04.py` failed first, then passed; pass 4 round 3 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
