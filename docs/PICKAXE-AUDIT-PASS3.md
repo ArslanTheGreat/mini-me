@@ -112,3 +112,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round18.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 19 — impact bar tween is cancelled on the next hit
+- Fault: the impact bar tween was not tracked, so a quick second hit could inherit the old fade and vanish early.
+- Fix: stores state.barTween, cancels any old bar tween before a new bar starts, and cancels and clears it on frame end and in clearLook.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round19.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
