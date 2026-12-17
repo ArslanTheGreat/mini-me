@@ -1,5 +1,12 @@
 ### [2026-12-17 02:00] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 11: PickaxeSwing.toolOf refuses a disabled pickaxe (TEST ONLY)**
+
+toolOf accepted a pickaxe with Tool.Enabled false, so a direct swing or the swing tool measure could still use a disabled pickaxe.
+toolOf now requires child.Enabled ~= false in addition to ToolId pickaxe and a BasePart Handle. Focused pass 13 round 11 test passes; all 454 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 10: PickaxeClient.pickaxeIn requires a BasePart Handle (TEST ONLY)**
 
 pickaxeIn accepted any Tool with ToolId pickaxe, even a handle-less tool, so PickaxeClient treated an unusable pickaxe as in hand and kept the no-pickaxe notice hidden.

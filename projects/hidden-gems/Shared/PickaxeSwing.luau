@@ -47,7 +47,8 @@ end
 
 local function toolOf(character)
 	for _, child in ipairs(character:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+		-- Pass 13 round 11: a disabled pickaxe cannot swing or measure as a live tool.
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" and child.Enabled ~= false then
 			local handle = child:FindFirstChild("Handle")
 			if handle and handle:IsA("BasePart") then
 				return child, handle
