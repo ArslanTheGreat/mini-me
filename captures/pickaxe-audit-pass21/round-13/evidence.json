@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 13,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient critical text uses a safe criticalColour",
+  "fault": "Fault: PickaxeJuiceClient wrote raw CONFIG.criticalColour into the floating critical number label and the rare banner, so a non-Color3 config errored at load or on a critical hit. Fix: a criticalColour helper returns the warm default Color3 when criticalColour is not a Color3 and both text writes use it.",
+  "fix": "a criticalColour helper returns the warm default Color3 when criticalColour is not a Color3 and both text writes use it.",
+  "test": "scripts/test/test_pickaxe_pass21_round13.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "82e8d634",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

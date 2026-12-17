@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 5,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.faceAim refuses a non-finite root position",
+  "fault": "Fault: PickaxeSwing.faceAim wrote root.CFrame from root.Position without checking it, so a NaN or infinite root position produced a NaN CFrame and broke the rig on a click. Fix: faceAim reads the position once, refuses any NaN or infinite component with false, and writes the finite local position.",
+  "fix": "faceAim reads the position once, refuses any NaN or infinite component with false, and writes the finite local position.",
+  "test": "scripts/test/test_pickaxe_pass21_round05.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "3838d6ab",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

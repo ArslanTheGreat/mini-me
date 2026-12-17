@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLifeClient.pickTier rejects a non-finite BETA_Pick",
+  "fault": "Fault: MineLifeClient.pickTier let an infinite or NaN BETA_Pick through its type check, so math.floor and clamp mapped it to the top tier or NaN. Fix: pickTier now returns tier 1 for a NaN or infinite BETA_Pick before the floor and clamp.",
+  "fix": "pickTier now returns tier 1 for a NaN or infinite BETA_Pick before the floor and clamp.",
+  "test": "scripts/test/test_pickaxe_pass21_round15.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "7648fa21",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

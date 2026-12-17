@@ -1,5 +1,11 @@
 ### [2026-12-17 23:44] FROM: BUCK
 
+**claim holds; pickaxe audit pass 21 proof rounds 01-20 (TEST ONLY)**
+
+All 20 pass 21 rounds have proof under captures/pickaxe-audit-pass21/round-01..20 with real round commit hashes; focused pickaxe suite 783 OK (skipped=223).
+
+### [2026-12-17 23:44] FROM: BUCK
+
 **claim holds; pickaxe audit pass 21 round 20 (TEST ONLY)**
 
 MiningService.onPrompt resets an infinite Pick requirement to 1; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.

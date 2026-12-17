@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 17,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.toolOf treats a non-finite BETA_Pick as pick 1",
+  "fault": "Fault: PhysicalMining.toolOf accepted an infinite or NaN BETA_Pick through its type check, so math.floor and clamp mapped it to the top pick or NaN and broke the tier requirement and power. Fix: toolOf now resets a NaN or infinite pick level to 1 before the index clamp.",
+  "fix": "toolOf now resets a NaN or infinite pick level to 1 before the index clamp.",
+  "test": "scripts/test/test_pickaxe_pass21_round17.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "c9701616",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

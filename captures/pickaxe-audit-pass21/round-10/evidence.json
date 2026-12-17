@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 10,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.ensurePool sanitizes the number label TextSize",
+  "fault": "Fault: PickaxeJuiceClient.ensurePool set the pooled number label TextSize from raw CONFIG.numberSize, so a non-number errored and a NaN or out-of-range value broke the pool label. Fix: ensurePool reads numberSize through finiteNumber with clamps 8 to 72 before the TextSize write.",
+  "fix": "ensurePool reads numberSize through finiteNumber with clamps 8 to 72 before the TextSize write.",
+  "test": "scripts/test/test_pickaxe_pass21_round10.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "2bfa301a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

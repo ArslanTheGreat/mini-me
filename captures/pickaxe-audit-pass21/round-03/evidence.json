@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 3,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.sampleR6Keys sanitizes corrupted key angle fields",
+  "fault": "Fault: PickaxeClip.sampleR6Keys passed raw key angle fields into math.clamp and arithmetic, so a string errored and a NaN or infinite angle poisoned the R6 sample pose. Fix: sampleR6Keys now reads each key angle through a finite number helper with a 0 fallback before building the row.",
+  "fix": "sampleR6Keys now reads each key angle through a finite number helper with a 0 fallback before building the row.",
+  "test": "scripts/test/test_pickaxe_pass21_round03.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "beb063b8",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

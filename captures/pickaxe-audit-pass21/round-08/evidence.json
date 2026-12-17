@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 8,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.fit refuses a non-finite Handle Size longest",
+  "fault": "Fault: Pickaxe.fit took the longest Handle axis straight into TARGET_STUDS / longest, so a NaN Size wrote a NaN Handle and an infinite Size underflowed the factor to zero and wrote a zero-size Handle. Fix: fit now returns nil when the longest axis is NaN or infinite before the zero-size check.",
+  "fix": "fit now returns nil when the longest axis is NaN or infinite before the zero-size check.",
+  "test": "scripts/test/test_pickaxe_pass21_round08.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "0f27584c",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

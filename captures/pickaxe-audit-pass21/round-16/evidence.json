@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 16,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife sanitizes the Mine_Swings counter before incrementing",
+  "fault": "Fault: The MineLife swing listener added 1 to raw Mine_Swings, so a string counter errored the swing and a NaN, negative or infinite count was published back. Fix: the listener reads Mine_Swings through tonumber as a finite non-negative whole number with a 0 fallback before it adds 1.",
+  "fix": "the listener reads Mine_Swings through tonumber as a finite non-negative whole number with a 0 fallback before it adds 1.",
+  "test": "scripts/test/test_pickaxe_pass21_round16.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "f62696a0",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

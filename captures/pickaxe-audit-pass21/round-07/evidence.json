@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 7,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuice summaries sanitize sparkCount before formatting",
+  "fault": "Fault: PickaxeJuice.fxSummary and feelSummary passed raw CONFIG.sparkCount through math.floor into a %d format, so a NaN or infinite spark count errored or printed a broken number. Fix: a sparkCount helper reads a finite non-negative whole spark count with a 0 fallback and both summaries use it.",
+  "fix": "a sparkCount helper reads a finite non-negative whole spark count with a 0 fallback and both summaries use it.",
+  "test": "scripts/test/test_pickaxe_pass21_round07.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "Ran 783 tests ... OK (skipped=223)",
+  "commit": "48c964ae",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
