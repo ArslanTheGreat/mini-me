@@ -585,3 +585,13 @@ Cloud v794 restore is still retrying the Saved upload (Studio closed); Play veri
 Master ordered a complete v794 restore as the new repo baseline. Every BETA script and byte-identical
 map copy now matches saved BETA v794; old commits stay in GitHub history. Cloud restore upload is still
 returning HTTP 400 busy; Studio remains closed and no publish was done.
+
+## 17 Dec 2026 - upload retry after clean Studio reset
+
+- Repo baseline: complete v794 restore at `cdca180f` on `origin/main`; `scripts/baseline.py verify` prints `BASELINE OK`.
+- Cloud v794 restore upload is still blocked. A clean Studio reset (MCP `open_place`, `close_place`, quit Studio, wait 3 minutes) was followed by one `Saved` upload POST: HTTP 400 `Save failed. Server is busy and unable to process your upload request. Please try again in a couple minutes.`
+- Root cause found at 13:29 UTC: BETA is in an active Team Create session. Open Cloud active-session members lists `Kura_YamixX`, and universe `10783977372` has Team Create enabled. A documented Assets API save-only PATCH (`published=false`) returned operation error `PlaceOngoingTeamCreateSession`.
+- No documented Open Cloud endpoint ends only an active Team Create session. `PATCH /legacy-develop/v1/universes/{universeId}/teamcreate` can disable Team Create for the universe (`legacy-team-collaboration:manage`); Studio has a manual Disable collaboration option. Neither was applied.
+- MCP alternative tested: opening the local v794 RBXL gives `persistedToCloud:false` and `game.PlaceId=0`; `save_place` writes the local file only. There is no Save to Roblox As MCP tool.
+- 30-second Saved upload retry loop restarted in the background (Studio closed). Manual fallback: the experience owner can open Creator Dashboard > Creations > Hidden Gems > Places > Version History, pick v794 (2026-12-17T06:23:50Z) and Restore. This needs the owner account and two clicks.
+
