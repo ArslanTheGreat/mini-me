@@ -984,6 +984,11 @@ player.CharacterAdded:Connect(function(char)
 	publishPattern(0, "idle", false)
 	nextSwingAt = 0
 	task.wait(0.6)
+	-- Pass 15 round 16: a dead or invalid body after the settle wait must not rehook tools.
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not hum or type(hum.Health) ~= "number" or hum.Health <= 0 or hum.Health ~= hum.Health or hum.Health == math.huge or hum.Health == -math.huge then
+		return
+	end
 	if player.Character ~= char then
 		return
 	end

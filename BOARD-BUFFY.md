@@ -1,5 +1,12 @@
 ### [2026-12-17 02:57] FROM: BUCK
 
+**claim holds; pickaxe audit pass 15 round 16: MineLifeClient CharacterAdded skips a dead or invalid body before watchTools (TEST ONLY)**
+
+MineLifeClient waited 0.6 s on respawn and then called watchTools even when the new Humanoid was dead, non-number or infinite Health.
+MineLifeClient now checks the new Humanoid and Health immediately after the settle wait and returns before the stale-character check and watchTools when the body is not living. Focused pass 15 round 16 test passes; all 499 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
 **claim holds; pickaxe audit pass 15 round 15: MineLifeClient.hookTool resets the pattern when ToolId changes (TEST ONLY)**
 
 Pattern reset only ran on Equipped or Unequipped while the ToolId was already pickaxe, so a ToolId swap or late ToolId left the old pattern stage and cooldown active.
