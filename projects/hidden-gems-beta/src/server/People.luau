@@ -264,7 +264,8 @@ function People.build(cfg): Model?
 		humanoid.MaxHealth = 1e6
 		humanoid.Health = 1e6
 		humanoid.BreakJointsOnDeath = false
-		humanoid.DisplayName = cfg.name or cfg.id
+		local shownName = trimmed(cfg.name)
+		humanoid.DisplayName = if shownName and shownName ~= "" then shownName else cfg.id
 		humanoid.NameDisplayDistance = 0
 		humanoid.HealthDisplayDistance = 0
 		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
@@ -280,8 +281,9 @@ function People.build(cfg): Model?
 	local lines = {}
 	if type(cfg.lines) == "table" then
 		for _, line in ipairs(cfg.lines) do
-			if type(line) == "string" and line ~= "" then
-				table.insert(lines, line)
+			local one = trimmed(line) or ""
+			if one ~= "" then
+				table.insert(lines, one)
 			end
 		end
 	end

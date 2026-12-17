@@ -7,10 +7,12 @@ test_card_pass9_round07 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 15:31] FROM: BUCK
 
-**claim holds; card pass 9 round 06: party edge hides on narrow viewport (TEST ONLY)**
+**claim holds; NPC pass 5 v794 round 19: humanoid display name trimmed (TEST ONLY)**
 
-Clean viewW guard and narrow clear present after maxFit trim and before the short-height clear.
-test_card_pass9_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+People.build copied cfg.name into humanoid.DisplayName without trimming, so padded or blank names showed raw spaces. Fix: shownName trims cfg.name and falls back to id.
+test_npc_pass5_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
 
 **claim holds; NPC pass 5 v794 round 17: TalkBox short line drops trailing comma (TEST ONLY)**
 
@@ -37,6 +39,25 @@ test_npc_pass5_round15 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 TalkBox.hide only cleared TalkOpen, leaving last TalkLines, TalkWho and TalkText on the box. Fix: hide resets those attributes to empty values.
 test_npc_pass5_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
+**claim holds; NPC pass 5 v794 round 18: People lines trim and skip blanks (TEST ONLY)**
+
+People.build stored whitespace-only and padded lines in PersonLine, so talk lists started with blank pieces. Fix: trimmed skips blank lines and trims each kept line.
+test_npc_pass5_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:31] FROM: BUCK
+
+**claim holds; card pass 9 round 06: party edge hides on narrow viewport (TEST ONLY)**
+
+Clean viewW guard and narrow clear present after maxFit trim and before the short-height clear.
+test_card_pass9_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; NPC pass 5 v794 round 17: TalkBox short line drops trailing comma (TEST ONLY)**
+
+a clipped TalkBox line kept a trailing comma, semicolon or colon and then added a full stop, showing ",.". Fix: short trims trailing punctuation and does not double up sentence marks.
+test_npc_pass5_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 15:30] FROM: BUCK
 
