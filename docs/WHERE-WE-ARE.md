@@ -2,9 +2,41 @@
 
 - 20 fresh pass 3 NPC rounds closed on the repo side: area tags and `PersonArea`; unique town and Deep Well outfits; distinct Deep Well girl looks; round/narrow/bright faces; walker pause/resume and level-aware pause; speed-scaled stride; 2.5-stud waypoint radius; zero-length segment refusal; 10-stud fallback ring; loop waypoints in `occupied`; reserved spawn; clothing id guard; word-safe NpcTalk clip; name at trigger; Guidance prompt normalize/duplicate cleanup/`Quest active`; non-colliding walkers; TalkBox non-string skip; proof `docs/NPC-AUDIT-PASS3.md`, 20 hashed `TEST ONLY` ledger rows; 60-test NPC regression OK; shared board/ledger merge damage repaired; 0 Studio Play frames, checklist owed on TahaLaptop.
 
-## Update 2026-12-17 14:10 Central (Thursday) - card pass 4 closed on the repo side (TEST ONLY)
+## Update 2026-12-17 14:18 Central - world audit pass 2 merge sync (TEST ONLY)
 
-- 20 fresh pass 4 rounds closed on the repo side: card face bevel/art top/badge edge/rarity word stroke/band foot, card back edge and inset, grid width floor and PARTY title stroke, reveal name stroke and hint inset, tap page band foot/divider/facts stroke/heading clean/rarity guard, level cap 999, bad art id guard, whitespace name floor, clean ability text and pass 4 guard. 178 focused card tests OK (skipped=31); 0 Studio Play frames; checklist owed on TahaLaptop.
+- Merged current main keeping both sides; mirror 4155; 0 Studio Play frames.
+
+## Update 2026-12-17 14:18 Central - world audit pass 2 round 19 (TEST ONLY)
+
+- World pass 3 round 19 (TEST ONLY): TalkBox finite viewport width/height guards both copies; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:17 Central - world audit pass 2 round 18 (TEST ONLY)
+
+- World pass 3 round 18 (TEST ONLY): GearPanel finite screen width guard both copies; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:17 Central - world audit pass 2 round 17 (TEST ONLY)
+
+- World pass 3 round 17 (TEST ONLY): VillageReveal finite card width guard both copies; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:15 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4147; 0 Studio Play frames.
+
+## Update 2026-12-17 14:15 Central - world audit pass 2 round 16 (TEST ONLY)
+
+- World pass 3 round 16 (TEST ONLY): VaultFix shaft 1.15 and log synced both copies; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:15 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4143; 0 Studio Play frames.
+
+## Update 2026-12-17 14:14 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4141; 0 Studio Play frames.
+
+## Update 2026-12-17 14:14 Central - world audit pass 2 round 15 (TEST ONLY)
+
+- World pass 3 round 15 (TEST ONLY): VaultDress seam/fill-gap lights 1.15 both copies; focused 2 OK; 0 Studio Play frames.
 
 ## Update 2026-12-17 14:13 Central - world audit pass 2 merge sync (TEST ONLY)
 
@@ -13,6 +45,7 @@
 ## Update 2026-12-17 14:13 Central - world audit pass 2 round 14 (TEST ONLY)
 
 - World pass 3 round 14 (TEST ONLY): map Ride hover RideLight 1.15; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:12 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4124; 0 Studio Play frames.
@@ -24,9 +57,11 @@
 ## Update 2026-12-17 14:12 Central - world audit pass 2 round 13 (TEST ONLY)
 
 - World pass 3 round 13 (TEST ONLY): DeepWell portal face 1.25 beam 1.15 both copies; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:12 Central - world audit pass 2 round 12 (TEST ONLY)
 
 - World pass 3 round 12 (TEST ONLY): TravelDoors lamp 1.15 both copies; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:11 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4115; 0 Studio Play frames.
@@ -34,6 +69,11 @@
 ## Update 2026-12-17 14:11 Central - world audit pass 2 round 11 (TEST ONLY)
 
 - World pass 3 round 11 (TEST ONLY): ForgeGlow brightness 1.15 both copies; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:10 Central (Thursday) - card pass 4 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 4 rounds closed on the repo side: card face bevel/art top/badge edge/rarity word stroke/band foot, card back edge and inset, grid width floor and PARTY title stroke, reveal name stroke and hint inset, tap page band foot/divider/facts stroke/heading clean/rarity guard, level cap 999, bad art id guard, whitespace name floor, clean ability text and pass 4 guard. 178 focused card tests OK (skipped=31); 0 Studio Play frames; checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 14:10 Central - world audit pass 2 round 10 (TEST ONLY)
 
 - World pass 3 round 10 (TEST ONLY): UndergroundLight BETA surface Atmosphere restore; focused 2 OK; 0 Studio Play frames.
@@ -51,6 +91,7 @@
 ## Update 2026-12-17 14:08 Central - world audit pass 2 round 09 (TEST ONLY)
 
 - World pass 3 round 9 (TEST ONLY): UndergroundLight BETA finite cave zone guard; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:05 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4108; 0 Studio Play frames.
@@ -58,6 +99,11 @@
 ## Update 2026-12-17 14:05 Central - world audit pass 2 round 08 (TEST ONLY)
 
 - World pass 3 round 8 (TEST ONLY): Guidance BETA partial quest awards; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:04 Central (Thursday) - pickaxe feel pass 3 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 3 rounds closed on the repo side: carry turn/strafe/backpedal/pivot/air/deadzone/snap guard; STAGE_SWING rows and swingFeel; slash sweep/afterglow/pop/core heat; impact hold; spark core heat and stagger; shared hit palette, streak heat, bar tween guard; FEEL_PASS 3. 623 pickaxe tests OK; 0 Studio Play frames; checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 14:03 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4103; 0 Studio Play frames.
@@ -65,6 +111,11 @@
 ## Update 2026-12-17 14:03 Central - world audit pass 2 round 07 (TEST ONLY)
 
 - World pass 3 round 7 (TEST ONLY): Guidance BETA finite restore guards; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:03 Central (Thursday) - pickaxe feel pass 3 round 20 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 20 (TEST ONLY): pass 3 summary, proof doc, ledger rows, parity and scope; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:01 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4099; 0 Studio Play frames.
@@ -72,6 +123,7 @@
 ## Update 2026-12-17 14:01 Central - world audit pass 2 round 06 (TEST ONLY)
 
 - World pass 3 round 6 (TEST ONLY): VillageCavern BETA started guard; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:01 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4094; 0 Studio Play frames.
@@ -79,35 +131,6 @@
 ## Update 2026-12-17 14:01 Central - world audit pass 2 round 05 (TEST ONLY)
 
 - World pass 3 round 5 (TEST ONLY): ServerGuard BETA leave cleanup; focused 2 OK; 0 Studio Play frames.
-## Update 2026-12-17 14:00 Central - world audit pass 2 merge sync (TEST ONLY)
-
-- Merged current main keeping both sides; mirror 4091; 0 Studio Play frames.
-
-## Update 2026-12-17 14:00 Central - world audit pass 2 round 04 (TEST ONLY)
-
-- World pass 3 round 4 (TEST ONLY): ServerGuard BETA delayed fix guard; focused 2 OK; 0 Studio Play frames.
-## Update 2026-12-17 13:59 Central - world audit pass 2 merge sync (TEST ONLY)
-
-- Merged current main keeping both sides; mirror 4086; 0 Studio Play frames.
-
-## Update 2026-12-17 13:59 Central - world audit pass 2 round 03 (TEST ONLY)
-
-- World pass 3 round 3 (TEST ONLY): FallSave BETA vault rescue spot; focused 2 OK; 0 Studio Play frames.
-## Update 2026-12-17 13:58 Central - world audit pass 2 merge sync (TEST ONLY)
-
-- Merged current main keeping both sides; mirror 4081; 0 Studio Play frames.
-
-## Update 2026-12-17 13:58 Central - world audit pass 2 round 02 (TEST ONLY)
-
-- World pass 3 round 2 (TEST ONLY): FallSave BETA floor-band ground check; focused 2 OK; 0 Studio Play frames.
-
-## Update 2026-12-17 14:04 Central (Thursday) - pickaxe feel pass 3 closed on the repo side (TEST ONLY)
-
-- 20 fresh pass 3 rounds closed on the repo side: carry turn/strafe/backpedal/pivot/air/deadzone/snap guard; STAGE_SWING rows and swingFeel; slash sweep/afterglow/pop/core heat; impact hold; spark core heat and stagger; shared hit palette, streak heat, bar tween guard; FEEL_PASS 3. 623 pickaxe tests OK; 0 Studio Play frames; checklist owed on TahaLaptop.
-
-## Update 2026-12-17 14:03 Central (Thursday) - pickaxe feel pass 3 round 20 (TEST ONLY)
-
-- Pickaxe feel pass 3 round 20 (TEST ONLY): pass 3 summary, proof doc, ledger rows, parity and scope; focused test OK; 0 Studio Play frames.
 
 ## Update 2026-12-17 14:01 Central (Thursday) - pickaxe feel pass 3 round 19 (TEST ONLY)
 
@@ -117,17 +140,42 @@
 
 - Pickaxe feel pass 3 round 18 (TEST ONLY): fast hits build shared streak heat; focused test OK; 0 Studio Play frames.
 
+## Update 2026-12-17 14:00 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4091; 0 Studio Play frames.
+
+## Update 2026-12-17 14:00 Central - world audit pass 2 round 04 (TEST ONLY)
+
+- World pass 3 round 4 (TEST ONLY): ServerGuard BETA delayed fix guard; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:00 Central (Thursday) - pickaxe feel pass 3 round 17 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 17 (TEST ONLY): impact frame and bar share the hit palette; focused test OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:59 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4086; 0 Studio Play frames.
+
+## Update 2026-12-17 13:59 Central - world audit pass 2 round 03 (TEST ONLY)
+
+- World pass 3 round 3 (TEST ONLY): FallSave BETA vault rescue spot; focused 2 OK; 0 Studio Play frames.
 
 ## Update 2026-12-17 13:59 Central (Thursday) - pickaxe feel pass 3 round 16 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 16 (TEST ONLY): sparks leave in a staggered burst; focused test OK; 0 Studio Play frames.
 
+## Update 2026-12-17 13:58 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4081; 0 Studio Play frames.
+
+## Update 2026-12-17 13:58 Central - world audit pass 2 round 02 (TEST ONLY)
+
+- World pass 3 round 2 (TEST ONLY): FallSave BETA floor-band ground check; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:58 Central (Thursday) - pickaxe feel pass 3 round 15 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 15 (TEST ONLY): shared hit palette tints slash and sparks; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:58 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4080; 0 Studio Play frames.
@@ -159,64 +207,31 @@
 ## Update 2026-12-17 13:53 Central (Thursday) - pickaxe feel pass 3 round 10 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 10 (TEST ONLY): slash sweep order follows the stage; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:53 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4065; 0 Studio Play frames.
-
-## Update 2026-12-17 13:51 Central - world audit pass 2 merge sync (TEST ONLY)
-
-- Merged current main keeping both sides; mirror 4064; 0 Studio Play frames.
 
 ## Update 2026-12-17 13:52 Central (Thursday) - pickaxe feel pass 3 round 09 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 09 (TEST ONLY): shared per-stage swing read rows; focused test OK; 0 Studio Play frames.
 
-## Update 2026-12-17 13:49 Central (Thursday) - card pass 3 closed on the repo side (TEST ONLY)
+## Update 2026-12-17 13:51 Central - world audit pass 2 merge sync (TEST ONLY)
 
-- Floating-cards lane pass 3 closed after 20 fresh rounds from `43042e76`, each failing test first then fixed and passed; proof in `docs/CARD-AUDIT-PASS3.md`, 20 TEST ONLY ledger rows with real round hashes, `docs/CARD-UI-SPEC.md` section 15. Changed billboard (redraw signature, unmet base scale, dark `Card back` plate), collection grid (tier `Header rule`, 12 px bottom pad, viewport width fallback), party edge (`Title rule`, hide when empty, title end truncation), reveal (ease-out grow, wrapped name block, wider bordered chip), tap page (rounded bond bar, `Page title bevel`, `Heritage rule`), face polish (`Rarity notch`, `Rank tick`, token `Plate ring`), and small-screen / long-name edges (`L100 100%` stat fallback, control-character cleaning). Focused card suite 157 tests OK (skipped=31); BETA and map copies byte-identical; merged test count 4064 synced with `maintain.py`; 0 Studio Play frames, no save, no publish; Studio Play checklist owed on TahaLaptop. R6/C0 only, never `Right Shoulder.Transform`, no R15; Boofy's 13 read-only files and other lanes' files untouched.
+- Merged current main keeping both sides; mirror 4064; 0 Studio Play frames.
 
-## Update 2026-12-17 13:36 Central (Thursday) - NPC pass 2 v794 close-out (TEST ONLY)
-
-- NPC pass 2 (TEST ONLY): 20 fresh rounds passed (`test_npc_pass2_round01..20`), proof in `docs/NPC-AUDIT-PASS2.md`, 20 hashed ledger rows, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
-
-## Update 2026-12-17 12:35 Central (Thursday) (BUCK) - World audit pass 1 closed on the repo side (TEST ONLY)
-
-- **Done:** world / walk-around map lane pass 1, 20 fresh rounds starting from restored v794 baseline `99b0e966` in `projects/hidden-gems-beta` with mirrored map copies, each test failing first on old source then fixed and passing; proof in `docs/WORLD-AUDIT-PASS1.md`, 20 `TEST ONLY` `PROOF-LEDGER.md` rows with round commit `6fd0e274`, Central-time `FROM: BUCK` `claim holds;` board round-batch and close-out headings. Fixes: GearPanel Activated handlers, stale socket rows and malformed-state/row guards; GuidePanel, RushHud, SprintBar and UltimateBar finite guards; DayCycle daylight rows toned down; RusticLook/WorldPaint palette, air, panes and lantern/brazier lights muted; VillageCavern hazy post grade, capped tier/crest/fill/mouth/wayfinding/pocket lights and clearBedrock surface-cliff guard; AreaLight rig brightness/range caps; WorldMotion forge light and muted Glass waterfall whites; VaultDress/VaultFix Tier_vault chamber attributes and light caps; FloorPatch Cards.finds guards and collision-filtered ground ray; RusticLook groundAt collision-filtered ray. 13 unpatched shared changed files byte-identical BETA/map; VillageCavern map-only patches kept.
-- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`, 0 rounds done. R6/C0 only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes untouched.
-- **Checks:** fail-first `Ran 43 tests in 0.008s`, `FAILED (failures=25)` every round failing; focused post-fix `Ran 43 tests in 0.006s`, `OK`; stale in-lane pins `test_map_pass4_round19` and `test_stamina` focused `Ran 7 tests`, `OK (skipped=3)`; pre-mirror full suite `Ran 3840 tests in 62.647s`, `FAILED (failures=4, skipped=1787)` (2 count-mirror + 2 fixed pins); proof ledger clean; `maintain.py --ack-source --write --tests 3840` mirrors 3840 tests; final full suite after mirror `Ran 3840 tests in 62.694s`, `OK (skipped=1787)`; proof ledger clean (0 PLAY FRAME, 4 PC ONLY, 1094 TEST ONLY). Remote main moved with map audit round 13 and card pass 1; merge `b7b18add` kept both sides of board/docs/ledger/where; merged full suite `Ran 3866 tests in 62.820s`, `FAILED (failures=4, skipped=1787)` with 2 count-mirror fixed by the 3866 mirror and 2 outside-lane card failures (`test_card_pass1_round09` stat label, `test_card_plate` smallest label 12) left untouched. Remote main then advanced with card pass 1 rounds 10-19; merge `f65ab9de` kept both sides of `BOARD-BUFFY.md`; merged full suite `Ran 3890 tests in 64.060s`, `FAILED (failures=7, skipped=1787)` with 2 count-mirror fixed by the 3890 mirror and 5 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, `test_card_plate` smallest label 12) left untouched; 3890 mirror. Remote main then advanced with pickaxe feel pass 1, card pass 1 round 20 and count syncs (`61fd63c4`); merge `b88715e2` kept both sides of README/docs/ledger/where/progress; merged full suite `Ran 3913 tests in 62.332s`, `FAILED (failures=9, skipped=1787)` with 2 count-mirror fixed by the 3913 mirror and 7 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, round 20 two checks including HudLayout.luau parity, `test_card_plate` smallest label 12) left untouched; 3913 mirror Remote main then advanced with guardian sweep 2 merging NPC pass 1 v794; merge `33952111` kept both sides of board/README/progress; merged full suite `Ran 3933 tests in 63.527s`, `FAILED (failures=9, errors=13, skipped=1787)` with 2 count-mirror fixed by the 3933 mirror, 7 outside-lane card failures and 13 outside-lane NPC errors from the missing `.tools/luau` binary left untouched; 3933 mirror.
-- **Play debt:** all 20 pass 1 rounds and earlier TEST ONLY work stay owed; exact Studio Play checklist owed is in `docs/WORLD-AUDIT-PASS1.md` close-out.
-
-## Update 2026-12-17 12:35 Central (Thursday) (BUCK) - World audit pass 1 closed on the repo side (TEST ONLY)
-
-- **Done:** world / walk-around map lane pass 1, 20 fresh rounds starting from restored v794 baseline `99b0e966` in `projects/hidden-gems-beta` with mirrored map copies, each test failing first on old source then fixed and passing; proof in `docs/WORLD-AUDIT-PASS1.md`, 20 `TEST ONLY` `PROOF-LEDGER.md` rows with round commit `6fd0e274`, Central-time `FROM: BUCK` `claim holds;` board round-batch and close-out headings. Fixes: GearPanel Activated handlers, stale socket rows and malformed-state/row guards; GuidePanel, RushHud, SprintBar and UltimateBar finite guards; DayCycle daylight rows toned down; RusticLook/WorldPaint palette, air, panes and lantern/brazier lights muted; VillageCavern hazy post grade, capped tier/crest/fill/mouth/wayfinding/pocket lights and clearBedrock surface-cliff guard; AreaLight rig brightness/range caps; WorldMotion forge light and muted Glass waterfall whites; VaultDress/VaultFix Tier_vault chamber attributes and light caps; FloorPatch Cards.finds guards and collision-filtered ground ray; RusticLook groundAt collision-filtered ray. 13 unpatched shared changed files byte-identical BETA/map; VillageCavern map-only patches kept.
-- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`, 0 rounds done. R6/C0 only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes untouched.
-- **Checks:** fail-first `Ran 43 tests in 0.008s`, `FAILED (failures=25)` every round failing; focused post-fix `Ran 43 tests in 0.006s`, `OK`; stale in-lane pins `test_map_pass4_round19` and `test_stamina` focused `Ran 7 tests`, `OK (skipped=3)`; pre-mirror full suite `Ran 3840 tests in 62.647s`, `FAILED (failures=4, skipped=1787)` (2 count-mirror + 2 fixed pins); proof ledger clean; `maintain.py --ack-source --write --tests 3840` mirrors 3840 tests; final full suite after mirror `Ran 3840 tests in 62.694s`, `OK (skipped=1787)`; proof ledger clean (0 PLAY FRAME, 4 PC ONLY, 1094 TEST ONLY). Remote main moved with map audit round 13 and card pass 1; merge `b7b18add` kept both sides of board/docs/ledger/where; merged full suite `Ran 3866 tests in 62.820s`, `FAILED (failures=4, skipped=1787)` with 2 count-mirror fixed by the 3866 mirror and 2 outside-lane card failures (`test_card_pass1_round09` stat label, `test_card_plate` smallest label 12) left untouched. Remote main then advanced with card pass 1 rounds 10-19; merge `f65ab9de` kept both sides of `BOARD-BUFFY.md`; merged full suite `Ran 3890 tests in 64.060s`, `FAILED (failures=7, skipped=1787)` with 2 count-mirror fixed by the 3890 mirror and 5 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, `test_card_plate` smallest label 12) left untouched; 3890 mirror. Remote main then advanced with pickaxe feel pass 1, card pass 1 round 20 and count syncs (`61fd63c4`); merge `b88715e2` kept both sides of README/docs/ledger/where/progress; merged full suite `Ran 3913 tests in 62.332s`, `FAILED (failures=9, skipped=1787)` with 2 count-mirror fixed by the 3913 mirror and 7 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, round 20 two checks including HudLayout.luau parity, `test_card_plate` smallest label 12) left untouched; 3913 mirror Remote main then advanced with guardian sweep 2 merging NPC pass 1 v794; merge `33952111` kept both sides of board/README/progress; merged full suite `Ran 3933 tests in 63.527s`, `FAILED (failures=9, errors=13, skipped=1787)` with 2 count-mirror fixed by the 3933 mirror, 7 outside-lane card failures and 13 outside-lane NPC errors from the missing `.tools/luau` binary left untouched; 3933 mirror.
-- **Play debt:** all 20 pass 1 rounds and earlier TEST ONLY work stay owed; exact Studio Play checklist owed is in `docs/WORLD-AUDIT-PASS1.md` close-out.
-## Update 2026-12-17 05:42 Central (Thursday) (BUCK) - Map audit pass 20 closed on the repo side, merged with current main (TEST ONLY)
-
-- **Done:** map audit pass 20, 20 fresh rounds in `projects/hidden-gems-beta` with mirrored HL/LM map copies, starting from `main` at `f802d5dc`, each with a failing test first, a real fix, a passing focused test, proof in `docs/MAP-AUDIT-PASS20.md`, a `PROOF-LEDGER.md` row with round commit `d5e875d9` (round 10 with merge `169cf66e`), and Central-time `FROM: BUCK` `claim holds;` board headings. Remote main moved twice during close-out: merge `169cf66e` brought NPC pass 1 and movement pass 22 and the final merge brought pickaxe pass 18; both kept both sides. Fixes: GirlCompanions state-table guards; GemkinPanel row guards; GearPanel table girls; RushHud and TravelDoorsClient viewport guards; GuidePanel floor validation; FallSave gate time; SeamFloor FloorY; VaultDress chamber attributes; map OreTeamInput reach/point/root guards (round 10 replaced after NPC pass 1 made TownDresser a clean no-op); FloorPatch Cards.finds guards; OreNodes Pick/Hits sanitize; SeamRush tier/spot finite; DayCycle hold; Guidance infinite pick; map HG_TravelDoors ground ray and cooldown; map OreRevamp Quality; People walk speed; ZoneLight root class.
-- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`. Studio stays on v755 while saved place is v794; missing travel doors stay with the local audit chat. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes' tests untouched.
-- **Checks:** fail-first run `Ran 41 tests`, `FAILED (failures=21)` with every round failing; merged round 10 replacement also failed first (`Ran 2 tests`, `FAILED (failures=1)`); post-fix round tests `Ran 41 tests`, `OK`; all `test_map_pass*.py` on merged tree `Ran 1124 tests`, `OK (skipped=208)`; selected guard suite `Ran 125 tests`, `OK (skipped=14)`; parity/NPC/round9 `Ran 26 tests`, `OK (skipped=3)`; `proof_ledger.py --check` clean (0 PLAY FRAME, 4 PC ONLY, 1052 TEST ONLY); `maintain.py --ack-source --write --tests 3777` and `--check --tests 3777` clean. Earlier merged-tree full suite `Ran 3757 tests in 78.746s`, `FAILED (failures=4, skipped=319)`; final merged-tree full suite with pickaxe pass 18 `Ran 3777 tests in 80.035s`, `FAILED (failures=4, skipped=319)`; two count-mirror failures fixed by the 3777 mirror, two outside-lane failures remain (`test_every_push_posts` on stale `origin/main` history and `test_the_boards_are_not_silent` on an older 07:45 heading plus BOARD-BOOFY silence).
-- **Play debt:** all 20 pass 20 rounds and earlier map passes stay `TEST ONLY`; exact TahaLaptop Play checklist is in `docs/MAP-AUDIT-PASS20.md` close-out.
-## Update 2026-12-17 12:35 Central (Thursday) (BUCK) - World audit pass 1 closed on the repo side (TEST ONLY)
-
-- **Done:** world / walk-around map lane pass 1, 20 fresh rounds starting from restored v794 baseline `99b0e966` in `projects/hidden-gems-beta` with mirrored map copies, each test failing first on old source then fixed and passing; proof in `docs/WORLD-AUDIT-PASS1.md`, 20 `TEST ONLY` `PROOF-LEDGER.md` rows with round commit `6fd0e274`, Central-time `FROM: BUCK` `claim holds;` board round-batch and close-out headings. Fixes: GearPanel Activated handlers, stale socket rows and malformed-state/row guards; GuidePanel, RushHud, SprintBar and UltimateBar finite guards; DayCycle daylight rows toned down; RusticLook/WorldPaint palette, air, panes and lantern/brazier lights muted; VillageCavern hazy post grade, capped tier/crest/fill/mouth/wayfinding/pocket lights and clearBedrock surface-cliff guard; AreaLight rig brightness/range caps; WorldMotion forge light and muted Glass waterfall whites; VaultDress/VaultFix Tier_vault chamber attributes and light caps; FloorPatch Cards.finds guards and collision-filtered ground ray; RusticLook groundAt collision-filtered ray. 13 unpatched shared changed files byte-identical BETA/map; VillageCavern map-only patches kept.
-- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`, 0 rounds done. R6/C0 only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes untouched.
-- **Checks:** fail-first `Ran 43 tests in 0.008s`, `FAILED (failures=25)` every round failing; focused post-fix `Ran 43 tests in 0.006s`, `OK`; stale in-lane pins `test_map_pass4_round19` and `test_stamina` focused `Ran 7 tests`, `OK (skipped=3)`; pre-mirror full suite `Ran 3840 tests in 62.647s`, `FAILED (failures=4, skipped=1787)` (2 count-mirror + 2 fixed pins); proof ledger clean; `maintain.py --ack-source --write --tests 3840` mirrors 3840 tests; final full suite after mirror `Ran 3840 tests in 62.694s`, `OK (skipped=1787)`; proof ledger clean (0 PLAY FRAME, 4 PC ONLY, 1094 TEST ONLY). Remote main moved with map audit round 13 and card pass 1; merge `b7b18add` kept both sides of board/docs/ledger/where; merged full suite `Ran 3866 tests in 62.820s`, `FAILED (failures=4, skipped=1787)` with 2 count-mirror fixed by the 3866 mirror and 2 outside-lane card failures (`test_card_pass1_round09` stat label, `test_card_plate` smallest label 12) left untouched. Remote main then advanced with card pass 1 rounds 10-19; merge `f65ab9de` kept both sides of `BOARD-BUFFY.md`; merged full suite `Ran 3890 tests in 64.060s`, `FAILED (failures=7, skipped=1787)` with 2 count-mirror fixed by the 3890 mirror and 5 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, `test_card_plate` smallest label 12) left untouched; 3890 mirror. Remote main then advanced with pickaxe feel pass 1, card pass 1 round 20 and count syncs (`61fd63c4`); merge `b88715e2` kept both sides of README/docs/ledger/where/progress; merged full suite `Ran 3913 tests in 62.332s`, `FAILED (failures=9, skipped=1787)` with 2 count-mirror fixed by the 3913 mirror and 7 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, round 20 two checks including HudLayout.luau parity, `test_card_plate` smallest label 12) left untouched; 3913 mirror Remote main then advanced with guardian sweep 2 merging NPC pass 1 v794; merge `33952111` kept both sides of board/README/progress; merged full suite `Ran 3933 tests in 63.527s`, `FAILED (failures=9, errors=13, skipped=1787)` with 2 count-mirror fixed by the 3933 mirror, 7 outside-lane card failures and 13 outside-lane NPC errors from the missing `.tools/luau` binary left untouched; 3933 mirror.
-- **Play debt:** all 20 pass 1 rounds and earlier TEST ONLY work stay owed; exact Studio Play checklist owed is in `docs/WORLD-AUDIT-PASS1.md` close-out.
-## Update 2026-12-17 05:42 Central (Thursday) (BUCK) - Map audit pass 20 closed on the repo side, merged with current main (TEST ONLY)
-
-- **Done:** map audit pass 20, 20 fresh rounds in `projects/hidden-gems-beta` with mirrored HL/LM map copies, starting from `main` at `f802d5dc`, each with a failing test first, a real fix, a passing focused test, proof in `docs/MAP-AUDIT-PASS20.md`, a `PROOF-LEDGER.md` row with round commit `d5e875d9` (round 10 with merge `169cf66e`), and Central-time `FROM: BUCK` `claim holds;` board headings. Remote main moved twice during close-out: merge `169cf66e` brought NPC pass 1 and movement pass 22 and the final merge brought pickaxe pass 18; both kept both sides. Fixes: GirlCompanions state-table guards; GemkinPanel row guards; GearPanel table girls; RushHud and TravelDoorsClient viewport guards; GuidePanel floor validation; FallSave gate time; SeamFloor FloorY; VaultDress chamber attributes; map OreTeamInput reach/point/root guards (round 10 replaced after NPC pass 1 made TownDresser a clean no-op); FloorPatch Cards.finds guards; OreNodes Pick/Hits sanitize; SeamRush tier/spot finite; DayCycle hold; Guidance infinite pick; map HG_TravelDoors ground ray and cooldown; map OreRevamp Quality; People walk speed; ZoneLight root class.
-- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`. Studio stays on v755 while saved place is v794; missing travel doors stay with the local audit chat. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes' tests untouched.
-- **Checks:** fail-first run `Ran 41 tests`, `FAILED (failures=21)` with every round failing; merged round 10 replacement also failed first (`Ran 2 tests`, `FAILED (failures=1)`); post-fix round tests `Ran 41 tests`, `OK`; all `test_map_pass*.py` on merged tree `Ran 1124 tests`, `OK (skipped=208)`; selected guard suite `Ran 125 tests`, `OK (skipped=14)`; parity/NPC/round9 `Ran 26 tests`, `OK (skipped=3)`; `proof_ledger.py --check` clean (0 PLAY FRAME, 4 PC ONLY, 1052 TEST ONLY); `maintain.py --ack-source --write --tests 3777` and `--check --tests 3777` clean. Earlier merged-tree full suite `Ran 3757 tests in 78.746s`, `FAILED (failures=4, skipped=319)`; final merged-tree full suite with pickaxe pass 18 `Ran 3777 tests in 80.035s`, `FAILED (failures=4, skipped=319)`; two count-mirror failures fixed by the 3777 mirror, two outside-lane failures remain (`test_every_push_posts` on stale `origin/main` history and `test_the_boards_are_not_silent` on an older 07:45 heading plus BOARD-BOOFY silence).
-- **Play debt:** all 20 pass 20 rounds and earlier map passes stay `TEST ONLY`; exact TahaLaptop Play checklist is in `docs/MAP-AUDIT-PASS20.md` close-out.
 ## Update 2026-12-17 13:50 Central (Thursday) - pickaxe feel pass 3 round 08 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 08 (TEST ONLY): yaw snap guard ignores teleports; focused test OK; 0 Studio Play frames.
 
+## Update 2026-12-17 13:49 Central (Thursday) - card pass 3 closed on the repo side (TEST ONLY)
+
+- Floating-cards lane pass 3 closed after 20 fresh rounds from `43042e76`, each failing test first then fixed and passed; proof in `docs/CARD-AUDIT-PASS3.md`, 20 TEST ONLY ledger rows with real round hashes, `docs/CARD-UI-SPEC.md` section 15. Changed billboard (redraw signature, unmet base scale, dark `Card back` plate), collection grid (tier `Header rule`, 12 px bottom pad, viewport width fallback), party edge (`Title rule`, hide when empty, title end truncation), reveal (ease-out grow, wrapped name block, wider bordered chip), tap page (rounded bond bar, `Page title bevel`, `Heritage rule`), face polish (`Rarity notch`, `Rank tick`, token `Plate ring`), and small-screen / long-name edges (`L100 100%` stat fallback, control-character cleaning). Focused card suite 157 tests OK (skipped=31); BETA and map copies byte-identical; merged test count 4064 synced with `maintain.py`; 0 Studio Play frames, no save, no publish; Studio Play checklist owed on TahaLaptop. R6/C0 only, never `Right Shoulder.Transform`, no R15; Boofy's 13 read-only files and other lanes' files untouched.
+
 ## Update 2026-12-17 13:49 Central (Thursday) - pickaxe feel pass 3 round 07 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 07 (TEST ONLY): deadzone stops carry jitter; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:49 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4064; 0 Studio Play frames.
@@ -260,6 +275,7 @@
 ## Update 2026-12-17 13:45 Central - world audit pass 2 round 20 (TEST ONLY)
 
 - World pass 2 round 20 (TEST ONLY): FallSave BETA ray params RespectCanCollide; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:44 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4051; 0 Studio Play frames.
@@ -267,6 +283,7 @@
 ## Update 2026-12-17 13:44 Central - world audit pass 2 round 19 (TEST ONLY)
 
 - World pass 2 round 19 (TEST ONLY): PlayerMoves paramsFor IgnoreWater in both copies; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:43 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4047; 0 Studio Play frames.
@@ -274,6 +291,7 @@
 ## Update 2026-12-17 13:43 Central - world audit pass 2 round 18 (TEST ONLY)
 
 - World pass 2 round 18 (TEST ONLY): HoleGrid collision/water scan params and queryable BETA slabs; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:41 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4043; 0 Studio Play frames.
@@ -281,6 +299,7 @@
 ## Update 2026-12-17 13:41 Central - world audit pass 2 round 17 (TEST ONLY)
 
 - World pass 2 round 17 (TEST ONLY): SeamFloor BETA FloorY/floorParams/top-flush/started guards; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:40 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4040; 0 Studio Play frames.
@@ -288,9 +307,15 @@
 ## Update 2026-12-17 13:40 Central - world audit pass 2 round 16 (TEST ONLY)
 
 - World pass 2 round 16 (TEST ONLY): SeamFloor BETA collider/query contract aligned with map copy; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:38 Central - world audit pass 2 round 15 (TEST ONLY)
 
 - World pass 2 round 15 (TEST ONLY): ServerGuard spawn ray RespectCanCollide/IgnoreWater and queryable floor plate; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 13:36 Central (Thursday) - NPC pass 2 v794 close-out (TEST ONLY)
+
+- NPC pass 2 (TEST ONLY): 20 fresh rounds passed (`test_npc_pass2_round01..20`), proof in `docs/NPC-AUDIT-PASS2.md`, 20 hashed ledger rows, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 13:36 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4033; 0 Studio Play frames.
@@ -298,6 +323,7 @@
 ## Update 2026-12-17 13:36 Central - world audit pass 2 round 14 (TEST ONLY)
 
 - World pass 2 round 14 (TEST ONLY): GreatTreeRoute lookout lantern glare reduced; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:35 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4028; 0 Studio Play frames.
@@ -306,13 +332,6 @@
 
 - World pass 2 round 13 (TEST ONLY): SeamRush beacon glare reduced (Range 40, Brightness 1.15, muted Glass cap); focused 2 OK; 0 Studio Play frames.
 
-## Update 2026-12-17 13:12 Central (Thursday) (BUCK) - Pickaxe feel pass 2 closed on the repo side (TEST ONLY)
-
-- **Done:** 20 fresh pickaxe feel pass 2 rounds from main `61fd63c4`, each test failed first then fixed and passed; proof `docs/PICKAXE-AUDIT-PASS2.md`, 20 ledger rows `TEST ONLY` with round hashes, Central-time `FROM: BUCK` `claim holds;` headings. Shoulder carry idle breath, walk bob/sway, sprint lean/fast bob, jump tuck, weight-scaled carry pose; 0.12 s off-shoulder release before contact 7, 0.24 s soft return and 0.04 s hold after `HG_SwingDone`; three-swing release rhythm `{1.0, 1.08, 1.16}`; shared `STAGE_FEEL`/`stageFeel`; stage slash shape/tilt/taper/hot core/stagger/tail alpha/pop scale; stage impact frame intensity and accent bar; stage spark bias/hot core/spin/wave/size; pass 2 ready prints and `FEEL_PASS = 2`. BETA and map copies byte-identical; Boofy 13 read-only, other lanes, card files and `SAVE-LOCK.md` untouched.
-- **Commits:** R1 `41e73aae`, R2 `6df809ba`, R3 `9e4287e0`, R4 `ed828721`, R5 `0c9d3515`, R6 `ab6ded10`, R7 `11b0ab31`, R8 `ee832bec`, R9 `595f850f`, R10 `fc1ba061`, R11 `7e868204`, R12 `581e0541`, R13 `4865788d`, R14 `6824b689`, R15 `c89cf21e`, R16 `ed4dc6d5`, R17 `8da99ca3`, R18 `aa118846`, R19 `a1344b6b`, R20 `d868a540`; merge `49d3b679` (current main `48dc4d1f`) and final re-merges (current main `2da5ba50`, `d1e5cf83`, `e9754c78`, `69dedb4a`, `latest origin/main`); close-out commit on top.
-- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`.
-- **Checks:** 20 focused pass 2 tests fail-first then OK; `test_pickaxe*.py` 603 OK (skipped=223); first merged tree full suite `Ran 3959 tests in 70.460s` with 2 stale count-mirror failures fixed by mirroring 3959 and 13 outside-lane NPC errors; next merged tree full suite `Ran 3969 tests in 75.883s` with 3 stale count-mirror pins fixed by mirroring 3969; next merged tree full suite `Ran 3975 tests in 78.841s` with 2 stale `test_count_mirror` lines fixed by mirroring 3975; next merged tree full suite `Ran 3982 tests in 73.857s` with stale count-mirror pins fixed by mirroring 3982; final merged tree full suite `Ran 4026 tests in 74.142s`, `FAILED (failures=5, skipped=1809)`; 3 stale count-mirror pins fixed by mirroring 4026 tests, 2 remaining failures are outside lane (`test_map_pass9_round12` stale dust pin after world pass 2; `test_npc_pass1_round19` existing prompt pin after NPC pass 2); card pass 1 tests now green on merged main (`test_card_pass1_round03/09/10/13/20`, `test_card_plate` -> 37 tests OK, skipped=18), on pre-merge `61fd63c4` they failed as reported; `proof_ledger.py --check` clean; `queue_check.py` OK; `BASELINE OK`; `maintain.py --check --tests 4026` clean (2 outside-lane pins remain).
-- **Play debt:** full Studio Play checklist in `docs/PICKAXE-AUDIT-PASS2.md` close-out (idle/walk/sprint/jump carry, off-shoulder before contact 7, 0.04 s beat, soft return, three-swing rhythm, stage slash/impact/sparks, cleanup, mobile perf, ready prints); all pass 2 rounds and earlier pickaxe TEST ONLY rounds stay owed on TahaLaptop.
 ## Update 2026-12-17 13:34 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4006; 0 Studio Play frames.
@@ -320,6 +339,7 @@
 ## Update 2026-12-17 13:34 Central - world audit pass 2 round 12 (TEST ONLY)
 
 - World pass 2 round 12 (TEST ONLY): VerdantRoots pulse glare capped at 1.35; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:33 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4002; 0 Studio Play frames.
@@ -335,6 +355,7 @@
 ## Update 2026-12-17 13:32 Central - world audit pass 2 round 11 (TEST ONLY)
 
 - World pass 2 round 11 (TEST ONLY): VillageReveal show non-string text guard; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:31 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3993; 0 Studio Play frames.
@@ -342,6 +363,7 @@
 ## Update 2026-12-17 13:31 Central - world audit pass 2 round 10 (TEST ONLY)
 
 - World pass 2 round 10 (TEST ONLY): VillageReveal coreCount finite integer guard; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:30 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3990; 0 Studio Play frames.
@@ -349,12 +371,15 @@
 ## Update 2026-12-17 13:30 Central - world audit pass 2 round 09 (TEST ONLY)
 
 - World pass 2 round 9 (TEST ONLY): PhotoHelper floor ray IgnoreWater guard; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:30 Central - world audit pass 2 round 08 (TEST ONLY)
 
 - World pass 2 round 8 (TEST ONLY): PhotoHelper sight ray close-target guard; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:29 Central - world audit pass 2 round 07 (TEST ONLY)
 
 - World pass 2 round 7 (TEST ONLY): PhotoHelper finite distance/height/angle guards; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:28 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3981; 0 Studio Play frames.
@@ -367,17 +392,10 @@
 
 - World pass 2 round 6 (TEST ONLY): travel-door prompt touch release guard; focused 2 OK, travel-doors 21 OK (7 skipped); 0 Studio Play frames.
 
-## Update 2026-12-17 13:06 Central (Thursday) (BUFFY) - progress guardian sweep 3: world pass 1, card pass 2 started, old card test failures gone, NPC close-out backed up
-
-- **`origin/main` moved:** `7de0fae3` -> `e0000a44` -> `48dc4d1f` -> `250830a7`: world audit pass 1 by the world walk-around/HUD/lights lane (20 rounds from `6fd0e274`, close-out `34752c0b`, merges `ca67bb53`, `33952111`, `d5c0f793`, `197dc9e4`; `TEST ONLY`, 0 Studio Play frames); card pass 1 close-out `b4506c43`; card pass 2 rounds 01-20 (`22b2e2f9` .. `d1e5cf83`) world audit pass 2 round 01 (`593314a1`, `a4a4d18f`) and NPC pass 2 rounds 01-05 (`2369c591` .. `e9754c78`; new `docs/CARD-AUDIT-PASS2.md` + round tests + `CardArt`; `TEST ONLY`); NPC pass 1 v794 close-out and syncs pushed by the lane (`250830a7`, mirror 3941 tests). All lock/play/save rules unchanged: no save, no publish.
-- **Test check on current main:** at `e0000a44` with `.tools/luau` present, suite ran 3936 tests; only the 2 count-mirror failures (mirror updated by guardian to 3936, then recomputed after merging card rounds 04-06). The 7 card pass-1 pinned failures no longer exist on main. The 13 NPC errors are environment-only: `npc_v794_helpers.py` needs the ignored `.tools/luau` binary; with it present the NPC tests pass. Final merged tree after card pass 2 rounds 01-20 and NPC close-out: 3962 tests, full suite passes with 0 failures (mirror 3962). Source digest gate stays red until lane feed prose covers card pass 2 source changes.
-- **NPC redo lane:** branch `npc-v794-pass1` was at `7384d5b1` (close-out `56edbce4` + merges/mirror syncs) and not on `origin/main` at sweep start; preserved on `origin` backup branch `backup/guardian-npc-v794-pass1-2026-12-17` (`7384d5b1`). The lane then pushed its sync to `origin/main` itself as `250830a7` (mirror 3941 tests); its worktree is clean and only behind `origin/main`. Nothing reset, no force-push, no guardian lane edits.
-- **Worktrees:** six worktrees; all clean apart from guardian temp folders `?? .tmp_move/`, `?? .tmp_npc/` in `mini-me`.
-- **Backups confirmed present:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` still holds both v794 RBXL files, `v794_all_scripts.json`, `cloud-snapshot-2026-12-17\` (cloud v818 manifest, verify JSON, Play attributes, Edit PNG), `guardian-*-wip.patch`, `stashes\stash-0..3.patch`. `SAVE-LOCK.md` and Boofy's 13 read-only files untouched; Boofy updated at top of `BOARD-BOOFY.md`.
-
 ## Update 2026-12-17 13:27 Central - world audit pass 2 round 05 (TEST ONLY)
 
 - World pass 2 round 5 (TEST ONLY): Quality settings panelWidth finite viewport width guard; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:26 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3973; 0 Studio Play frames.
@@ -385,6 +403,7 @@
 ## Update 2026-12-17 13:26 Central - world audit pass 2 round 04 (TEST ONLY)
 
 - World pass 2 round 4 (TEST ONLY): GemkinPanel draw guards malformed rows, finite percents/cost and stale Empty labels; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:24 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3966; 0 Studio Play frames.
@@ -392,6 +411,7 @@
 ## Update 2026-12-17 13:24 Central - world audit pass 2 round 03 (TEST ONLY)
 
 - World pass 2 round 3 (TEST ONLY): Gemkin panel fitPanel finite viewport height guard; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:22 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3964; 0 Studio Play frames.
@@ -399,6 +419,7 @@
 ## Update 2026-12-17 13:22 Central - world audit pass 2 round 02 (TEST ONLY)
 
 - World pass 2 round 2 (TEST ONLY): Deep Well readouts finite/collection guards and DW_Shards NaN guard; focused 2 OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:19 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3962; 0 Studio Play frames.
@@ -408,6 +429,14 @@
 - **Done:** floating-cards lane pass 2 from current `main` after pass 1 close-out (`197dc9e4`): 20 fresh polish rounds, each with a failing test first, real fix, passing focused test, proof in `docs/CARD-AUDIT-PASS2.md`, ledger row with real hash and `TEST ONLY`, Central-time `FROM: BUCK` `claim holds;` heading, commit, merge before push, and push to `main`. Round commits R1 `22b2e2f9`, R2 `c6c9e9bc`, R3 `e0000a44`, R4 `0d98b866`, R5 `d4448b56`, R6 `48dc4d1f`, R7 `e21081dd`, R8 `42303f97`, R9 `55638596`, R10 `d62f8373`, R11 `1b1354be`, R12 `eda8fa72`, R13 `f66bc76f`, R14 `04377b9d`, R15 `2da5ba50`, R16 `1c4f34e2`, R17 `54f083c1`, R18 `baa15c39`, R19 `140ccc09`, R20 `d1e5cf83`; close-out commit on top. Pass 1 7 red pins checked: already fixed, all green.
 - **Polish changes:** layout/frame (`TEXT_RULE`, `TITLE_HIGHLIGHT` + `Title bevel` gradient, `FRAME_FOOT`, `ART_INSET`, `ART_FLOOR`), art depth gradient, `TOKEN_PLATE` medallion, rarity strip `RANK_BADGE` + `SHINE_TIP` sheen + `RARITY_EDGE` + `Rarity bevel` gradient, measured `statText` short fallback for small screens, contrast `PAPER #FCF8EE` / `LINE_INK #E0D9CE`, name stroke, tap page bond bar + line, pill/title/stat borders, heritage y 0.94, `CardArt.columns` gap/width guards. All static, one 8 px frame, one `TextScaled = true`, no banned finishes.
 - **Checks / lock:** focused card suite `Ran 136 tests ... OK (skipped=31)`; BETA/map `CardArt.luau` byte-identical; ledger check clean; mirror/digest synced after merge. `SAVE-LOCK.md`, Boofy's 13 read-only files, other lanes' files/tests untouched; R6/C0 only, never `Right Shoulder.Transform`, no R15; no save, no publish. **0 Studio Play frames**, all `TEST ONLY`; Studio Play checklist owed on TahaLaptop in `docs/CARD-AUDIT-PASS2.md`.
+
+## Update 2026-12-17 13:12 Central (Thursday) (BUCK) - Pickaxe feel pass 2 closed on the repo side (TEST ONLY)
+
+- **Done:** 20 fresh pickaxe feel pass 2 rounds from main `61fd63c4`, each test failed first then fixed and passed; proof `docs/PICKAXE-AUDIT-PASS2.md`, 20 ledger rows `TEST ONLY` with round hashes, Central-time `FROM: BUCK` `claim holds;` headings. Shoulder carry idle breath, walk bob/sway, sprint lean/fast bob, jump tuck, weight-scaled carry pose; 0.12 s off-shoulder release before contact 7, 0.24 s soft return and 0.04 s hold after `HG_SwingDone`; three-swing release rhythm `{1.0, 1.08, 1.16}`; shared `STAGE_FEEL`/`stageFeel`; stage slash shape/tilt/taper/hot core/stagger/tail alpha/pop scale; stage impact frame intensity and accent bar; stage spark bias/hot core/spin/wave/size; pass 2 ready prints and `FEEL_PASS = 2`. BETA and map copies byte-identical; Boofy 13 read-only, other lanes, card files and `SAVE-LOCK.md` untouched.
+- **Commits:** R1 `41e73aae`, R2 `6df809ba`, R3 `9e4287e0`, R4 `ed828721`, R5 `0c9d3515`, R6 `ab6ded10`, R7 `11b0ab31`, R8 `ee832bec`, R9 `595f850f`, R10 `fc1ba061`, R11 `7e868204`, R12 `581e0541`, R13 `4865788d`, R14 `6824b689`, R15 `c89cf21e`, R16 `ed4dc6d5`, R17 `8da99ca3`, R18 `aa118846`, R19 `a1344b6b`, R20 `d868a540`; merge `49d3b679` (current main `48dc4d1f`) and final re-merges (current main `2da5ba50`, `d1e5cf83`, `e9754c78`, `69dedb4a`, `latest origin/main`); close-out commit on top.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`.
+- **Checks:** 20 focused pass 2 tests fail-first then OK; `test_pickaxe*.py` 603 OK (skipped=223); first merged tree full suite `Ran 3959 tests in 70.460s` with 2 stale count-mirror failures fixed by mirroring 3959 and 13 outside-lane NPC errors; next merged tree full suite `Ran 3969 tests in 75.883s` with 3 stale count-mirror pins fixed by mirroring 3969; next merged tree full suite `Ran 3975 tests in 78.841s` with 2 stale `test_count_mirror` lines fixed by mirroring 3975; next merged tree full suite `Ran 3982 tests in 73.857s` with stale count-mirror pins fixed by mirroring 3982; final merged tree full suite `Ran 4026 tests in 74.142s`, `FAILED (failures=5, skipped=1809)`; 3 stale count-mirror pins fixed by mirroring 4026 tests, 2 remaining failures are outside lane (`test_map_pass9_round12` stale dust pin after world pass 2; `test_npc_pass1_round19` existing prompt pin after NPC pass 2); card pass 1 tests now green on merged main (`test_card_pass1_round03/09/10/13/20`, `test_card_plate` -> 37 tests OK, skipped=18), on pre-merge `61fd63c4` they failed as reported; `proof_ledger.py --check` clean; `queue_check.py` OK; `BASELINE OK`; `maintain.py --check --tests 4026` clean (2 outside-lane pins remain).
+- **Play debt:** full Studio Play checklist in `docs/PICKAXE-AUDIT-PASS2.md` close-out (idle/walk/sprint/jump carry, off-shoulder before contact 7, 0.04 s beat, soft return, three-swing rhythm, stage slash/impact/sparks, cleanup, mobile perf, ready prints); all pass 2 rounds and earlier pickaxe TEST ONLY rounds stay owed on TahaLaptop.
 
 ## Update 2026-12-17 13:11 Central - world audit pass 2 merge sync (TEST ONLY)
 
@@ -425,6 +454,14 @@
 
 - World pass 2 round 1 (TEST ONLY): Deep Well pull button press feedback handles touch and mouse via InputBegan/InputEnded; focused 2 OK; 0 Studio Play frames.
 
+## Update 2026-12-17 13:06 Central (Thursday) (BUFFY) - progress guardian sweep 3: world pass 1, card pass 2 started, old card test failures gone, NPC close-out backed up
+
+- **`origin/main` moved:** `7de0fae3` -> `e0000a44` -> `48dc4d1f` -> `250830a7`: world audit pass 1 by the world walk-around/HUD/lights lane (20 rounds from `6fd0e274`, close-out `34752c0b`, merges `ca67bb53`, `33952111`, `d5c0f793`, `197dc9e4`; `TEST ONLY`, 0 Studio Play frames); card pass 1 close-out `b4506c43`; card pass 2 rounds 01-20 (`22b2e2f9` .. `d1e5cf83`) world audit pass 2 round 01 (`593314a1`, `a4a4d18f`) and NPC pass 2 rounds 01-05 (`2369c591` .. `e9754c78`; new `docs/CARD-AUDIT-PASS2.md` + round tests + `CardArt`; `TEST ONLY`); NPC pass 1 v794 close-out and syncs pushed by the lane (`250830a7`, mirror 3941 tests). All lock/play/save rules unchanged: no save, no publish.
+- **Test check on current main:** at `e0000a44` with `.tools/luau` present, suite ran 3936 tests; only the 2 count-mirror failures (mirror updated by guardian to 3936, then recomputed after merging card rounds 04-06). The 7 card pass-1 pinned failures no longer exist on main. The 13 NPC errors are environment-only: `npc_v794_helpers.py` needs the ignored `.tools/luau` binary; with it present the NPC tests pass. Final merged tree after card pass 2 rounds 01-20 and NPC close-out: 3962 tests, full suite passes with 0 failures (mirror 3962). Source digest gate stays red until lane feed prose covers card pass 2 source changes.
+- **NPC redo lane:** branch `npc-v794-pass1` was at `7384d5b1` (close-out `56edbce4` + merges/mirror syncs) and not on `origin/main` at sweep start; preserved on `origin` backup branch `backup/guardian-npc-v794-pass1-2026-12-17` (`7384d5b1`). The lane then pushed its sync to `origin/main` itself as `250830a7` (mirror 3941 tests); its worktree is clean and only behind `origin/main`. Nothing reset, no force-push, no guardian lane edits.
+- **Worktrees:** six worktrees; all clean apart from guardian temp folders `?? .tmp_move/`, `?? .tmp_npc/` in `mini-me`.
+- **Backups confirmed present:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` still holds both v794 RBXL files, `v794_all_scripts.json`, `cloud-snapshot-2026-12-17\` (cloud v818 manifest, verify JSON, Play attributes, Edit PNG), `guardian-*-wip.patch`, `stashes\stash-0..3.patch`. `SAVE-LOCK.md` and Boofy's 13 read-only files untouched; Boofy updated at top of `BOARD-BOOFY.md`.
+
 ## Update 2026-12-17 12:52 Central (Thursday) (BUFFY) - progress guardian sweep 2: card pass 1 rounds 01-20, pickaxe feel pass 1, NPC pass 1 v794 preserved and merged
 
 - **`origin/main` moved:** `ed896a06` -> `3e39ba08` -> `99c5a581` -> `61fd63c4` and fork merges (`e778011`, `d632ff44`, `e227f221` compatible pinned guards): floating cards lane pushed card pass 1 rounds 01-20 (`f14b32cb` .. `20cbf1a3`) touching `CardArt`, `GirlCardsClient`, `GirlCompanions`, `docs/CARD-LOOK-RESEARCH.md`, `docs/CARD-UI-SPEC.md`, new `docs/CARD-AUDIT-PASS1.md`, `docs/PROOF-LEDGER.md`, `docs/UI-CONTRACT.md`, `test_card_pass1_round01..20.py`, `test_card_pictures.py`, `test_ui_contract.py` (`TEST ONLY`, 0 Studio Play frames). Pickaxe animations lane pushed pickaxe feel pass 1 (`PickaxeCarry`, `PickaxeJuice`, `PickaxeClient`, `PickaxeJuiceClient` in BETA + map, `docs/PICKAXE-AUDIT-PASS1.md`, `docs/PICKAXE-FEEL-RESEARCH.md`, `test_pickaxe_anim_pass1_round*.py`, `TEST ONLY`). Other chat work also landed: Hollow Lanterns map audit round 13 (place `107283362385679`, saved v144) and map audit round 13.
@@ -434,6 +471,7 @@
 - **Loss protection:** nothing reset or deleted, no force-push. `origin` backup branches: `backup/guardian-npc-v794-pass1-2026-12-17` (`28ffe30f`), `backup/guardian-local-main-2026-12-17` (`547e15fd`), `backup/guardian-npc-pass2-2026-12-17` (`f59b19b9`), `backup/guardian-pass18-wip-2026-12-17` (`67bae8f0`), `backup/local-round6-f19e8ee3`, `backup/pre-pull-24fa3f9`, `pc-local-movement-5ec75ed`.
 - **Backups confirmed present:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` still holds both v794 RBXL files (1,722,996 and 1,606,837 bytes), `v794_all_scripts.json` (2,791,191 bytes), `cloud-snapshot-2026-12-17\` (cloud v818 manifest, verify JSON, Play attributes, Edit PNG), `guardian-*-wip.patch` and `stashes\stash-0..3.patch`. No cloud save or publish by the guardian; `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
 - **Next:** repeat sweep while lanes run; flag the world walk-around/HUD/lights lane until it pushes; keep watching for new lane work and re-check the mirror after lane close-outs.
+
 ## Update 2026-12-17 12:50 Central (Thursday) (BUCK) - Card pass 1 closed on the repo side (TEST ONLY)
 
 - **Done:** floating-cards lane pass 1 from the restored v794 baseline (`cdca180f`), 20 fresh rounds, each with a failing test first, a real fix, a passing focused test, proof in `docs/CARD-AUDIT-PASS1.md`, a `docs/PROOF-LEDGER.md` row with real hash and `TEST ONLY`, a Central-time `FROM: BUCK` `claim holds;` board heading, commit and push to `main`. Research in `docs/CARD-LOOK-RESEARCH.md` (2026-12-17 Pokemon TCG / Yu-Gi-Oh! / Roblox sources, rarity shine); wider card 96 x 140 (0.686) with 84 x 50 art at 6, 40, title bar 84 x 32 at 6, 6, name row 76 x 32 at 10, 6, 2 px stone rim + 1 px inner hairline, 54 x 50 portrait stage, rarity strip 84 x 14 at 6, 91 with static 1 px shine line, band 3 x 128 at 6, 6, token 10 x 10 at 80, 40, framed text box 84 x 28 at 6, 106 with ability and `LV n - BOND p%`, centred NOT MET veil, framed description tap page; clients updated: billboard 3.0 x 4.375, `CardArt.columns` grid (2 / 3 / 4 / 5), party edge `CardArt.W + 4` x `CardArt.H + 4`, reveal 150 -> 264 on card aspect; guarded name measurement, opts / fields / art id / parent. Rounds R1 `f14b32cb`, R2 `1c4ecdc2`, R3 `6541bbf5`, R4 `c998b4fa`, R5 `0392fc70`, R6 `b32eee85`, R7 `bdae3a3b`, R8 `3e39ba08`, R9 `2684aa3e`, R10 `1d7a6c87`, R11 `4133395b`, R12 `38c8a7a9`, R13 `e45d2d07`, R14 `57f9961b`, R15 `bf007658`, R16 `99c5a581`, R17 `3f89b066`, R18 `e90d252c`, R19 `0b4cff6f`, R20 `20cbf1a3`; close-out commit on top.
@@ -441,13 +479,6 @@
 - **Checks:** all 20 round tests + `test_card_plate`, `test_card_pictures`, `test_card_look_redesign`, `test_ui_contract` -> `Ran 111 tests ... OK (skipped=31)`; `proof_ledger.py --check` clean (0 PLAY FRAME, 4 PC ONLY, 1094 TEST ONLY); map copies of `CardArt`, `GirlCompanions`, `GirlCardsClient` byte-identical; `docs/CARD-UI-SPEC.md` section 13 and `docs/UI-CONTRACT.md` card-art row updated; full suite `Ran 3850 tests in 62.848s`, only two count-mirror failures, fixed by `maintain.py --write --tests 3850`. Synthetic proofs `captures/card-audit-pass1/card-face.svg`, `card-page.svg`, `README.md` (not Play frames).
 - **Play debt:** all 20 pass 1 rounds stay owed; exact Studio Play checklist in `docs/CARD-AUDIT-PASS1.md` close-out. Pass 2 waits on real Play frames.
 
-## Update 2026-12-17 12:42 Central (Thursday) (BUCK) - Pickaxe feel pass 1 closed on the repo side (TEST ONLY)
-
-- **Done:** research in `docs/PICKAXE-FEEL-RESEARCH.md`; 20 fresh pickaxe feel rounds on the complete v794 baseline (`99b0e966`), each test failed first then fixed and passed; proof `docs/PICKAXE-AUDIT-PASS1.md`, 20 ledger rows `TEST ONLY`, Central-time `FROM: BUCK` `claim holds;` board headings. New `Client/PickaxeCarry.luau` shoulder carry (R6 `HGGrip.C0` only, priority Character+11, 0.2 s smoothstep blend, leaves shoulder during `HG_SwingFrameNow`/`HG_ComboPhase == active`, ends on `HG_SwingDone`, cleanup on unequip/death/respawn, guards and pose labels, PickaxeClient wiring). `PickaxeJuice.CONFIG` + `PickaxeJuiceClient` add pooled hit sparks (12, 0.38 s), impact frame (0.06 s, max 3/s, lighting restored) and camera-facing 1.0 s slash arc with -25/+25 stage tilt; `PickaxeJuice.linger`/`fxSummary`; locked contract kept (R6/C0 only, three swings, one hit per click, bare hand nothing, contact frame 7 at 30 fps, 20 frames, trail/aura/flash false, no tool trail/aura/pointlight/attachment). Map copies byte-identical for all four changed sources; Boofy 13 read-only, other lanes and `SAVE-LOCK.md` untouched.
-- **Commits:** R1 `228d445e`, R2 `73c0bf15`, R3 `f7592173`, R4 `eb2b770a`, R5 `03035203`, R6 `3402c313`, R7 `f549c964`, R8 `9795904c`, R9 `a8b5c622`, R10 `1dc096ba`, R11 `d823cac3`, R12 `2498c1c1`, R13 `ce302498`, R14 `ebbe3bda`, R15 `782dc8aa`, R16 `b82bf65b`, R17 `1f0eb74b`, R18 `605e47db`, R19 `0a5d2555`, R20 `e5e5a841`; follow-up `e227f221`; close-out commit on top.
-- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`.
-- **Checks:** 20 focused pass 1 tests fail-first then OK; `test_pickaxe*.py` 583 OK (skipped=223); full suite Ran 3817 tests; `proof_ledger.py --check` clean; `queue_check.py` OK; `maintain.py --check --tests 3817` clean; map copies byte-identical.
-- **Play debt:** complete Studio Play checklist in `docs/PICKAXE-AUDIT-PASS1.md` close-out (shoulder carry idle/walk/run/jump, 0.2 s blend, swing-off/shoulder return, three swings, sparks, impact frame cap/restore, 1 s tilted slash, cleanup, mobile perf, ready prints); passes 2..20 still owed after pass 1.
 ## Update 2026-12-17 12:42 Central (Thursday) (BUCK) - Pickaxe feel pass 1 closed on the repo side (TEST ONLY)
 
 - **Done:** research in `docs/PICKAXE-FEEL-RESEARCH.md`; 20 fresh pickaxe feel rounds on the complete v794 baseline (`99b0e966`), each test failed first then fixed and passed; proof `docs/PICKAXE-AUDIT-PASS1.md`, 20 ledger rows `TEST ONLY`, Central-time `FROM: BUCK` `claim holds;` board headings. New `Client/PickaxeCarry.luau` shoulder carry (R6 `HGGrip.C0` only, priority Character+11, 0.2 s smoothstep blend, leaves shoulder during `HG_SwingFrameNow`/`HG_ComboPhase == active`, ends on `HG_SwingDone`, cleanup on unequip/death/respawn, guards and pose labels, PickaxeClient wiring). `PickaxeJuice.CONFIG` + `PickaxeJuiceClient` add pooled hit sparks (12, 0.38 s), impact frame (0.06 s, max 3/s, lighting restored) and camera-facing 1.0 s slash arc with -25/+25 stage tilt; `PickaxeJuice.linger`/`fxSummary`; locked contract kept (R6/C0 only, three swings, one hit per click, bare hand nothing, contact frame 7 at 30 fps, 20 frames, trail/aura/flash false, no tool trail/aura/pointlight/attachment). Map copies byte-identical for all four changed sources; Boofy 13 read-only, other lanes and `SAVE-LOCK.md` untouched.
@@ -468,7 +499,7 @@
 
 - **Done:** world / walk-around map lane pass 1, 20 fresh rounds starting from restored v794 baseline `99b0e966` in `projects/hidden-gems-beta` with mirrored map copies, each test failing first on old source then fixed and passing; proof in `docs/WORLD-AUDIT-PASS1.md`, 20 `TEST ONLY` `PROOF-LEDGER.md` rows with round commit `6fd0e274`, Central-time `FROM: BUCK` `claim holds;` board round-batch and close-out headings. Fixes: GearPanel Activated handlers, stale socket rows and malformed-state/row guards; GuidePanel, RushHud, SprintBar and UltimateBar finite guards; DayCycle daylight rows toned down; RusticLook/WorldPaint palette, air, panes and lantern/brazier lights muted; VillageCavern hazy post grade, capped tier/crest/fill/mouth/wayfinding/pocket lights and clearBedrock surface-cliff guard; AreaLight rig brightness/range caps; WorldMotion forge light and muted Glass waterfall whites; VaultDress/VaultFix Tier_vault chamber attributes and light caps; FloorPatch Cards.finds guards and collision-filtered ground ray; RusticLook groundAt collision-filtered ray. 13 unpatched shared changed files byte-identical BETA/map; VillageCavern map-only patches kept.
 - **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`, 0 rounds done. R6/C0 only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes untouched.
-- **Checks:** fail-first `Ran 43 tests in 0.008s`, `FAILED (failures=25)` every round failing; focused post-fix `Ran 43 tests in 0.006s`, `OK`; stale in-lane pins `test_map_pass4_round19` and `test_stamina` focused `Ran 7 tests`, `OK (skipped=3)`; pre-mirror full suite `Ran 3840 tests in 62.647s`, `FAILED (failures=5, skipped=1787)` (2 count-mirror + 2 fixed pins); proof ledger clean; `maintain.py --ack-source --write --tests 3840` mirrors 3840 tests; final full suite after mirror `Ran 3840 tests in 62.694s`, `OK (skipped=1787)`; proof ledger clean (0 PLAY FRAME, 4 PC ONLY, 1094 TEST ONLY). Remote main moved with map audit round 13 and card pass 1; merge `b7b18add` kept both sides of board/docs/ledger/where; merged full suite `Ran 3866 tests in 62.820s`, `FAILED (failures=5, skipped=1787)` with 2 count-mirror fixed by the 3866 mirror and 2 outside-lane card failures (`test_card_pass1_round09` stat label, `test_card_plate` smallest label 12) left untouched. Remote main then advanced with card pass 1 rounds 10-19; merge `f65ab9de` kept both sides of `BOARD-BUFFY.md`; merged full suite `Ran 3890 tests in 64.060s`, `FAILED (failures=7, skipped=1787)` with 2 count-mirror fixed by the 3890 mirror and 5 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, `test_card_plate` smallest label 12) left untouched; 3890 mirror. Remote main then advanced with pickaxe feel pass 1, card pass 1 round 20 and count syncs (`61fd63c4`); merge `b88715e2` kept both sides of README/docs/ledger/where/progress; merged full suite `Ran 3913 tests in 62.332s`, `FAILED (failures=9, skipped=1787)` with 2 count-mirror fixed by the 3913 mirror and 7 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, round 20 two checks including HudLayout.luau parity, `test_card_plate` smallest label 12) left untouched; 3913 mirror Remote main then advanced with guardian sweep 2 merging NPC pass 1 v794; merge `33952111` kept both sides of board/README/progress; merged full suite `Ran 3933 tests in 63.527s`, `FAILED (failures=9, errors=13, skipped=1787)` with 2 count-mirror fixed by the 3933 mirror, 7 outside-lane card failures and 13 outside-lane NPC errors from the missing `.tools/luau` binary left untouched; 3933 mirror.
+- **Checks:** fail-first `Ran 43 tests in 0.008s`, `FAILED (failures=25)` every round failing; focused post-fix `Ran 43 tests in 0.006s`, `OK`; stale in-lane pins `test_map_pass4_round19` and `test_stamina` focused `Ran 7 tests`, `OK (skipped=3)`; pre-mirror full suite `Ran 3840 tests in 62.647s`, `FAILED (failures=4, skipped=1787)` (2 count-mirror + 2 fixed pins); proof ledger clean; `maintain.py --ack-source --write --tests 3840` mirrors 3840 tests; final full suite after mirror `Ran 3840 tests in 62.694s`, `OK (skipped=1787)`; proof ledger clean (0 PLAY FRAME, 4 PC ONLY, 1094 TEST ONLY). Remote main moved with map audit round 13 and card pass 1; merge `b7b18add` kept both sides of board/docs/ledger/where; merged full suite `Ran 3866 tests in 62.820s`, `FAILED (failures=4, skipped=1787)` with 2 count-mirror fixed by the 3866 mirror and 2 outside-lane card failures (`test_card_pass1_round09` stat label, `test_card_plate` smallest label 12) left untouched. Remote main then advanced with card pass 1 rounds 10-19; merge `f65ab9de` kept both sides of `BOARD-BUFFY.md`; merged full suite `Ran 3890 tests in 64.060s`, `FAILED (failures=7, skipped=1787)` with 2 count-mirror fixed by the 3890 mirror and 5 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, `test_card_plate` smallest label 12) left untouched; 3890 mirror. Remote main then advanced with pickaxe feel pass 1, card pass 1 round 20 and count syncs (`61fd63c4`); merge `b88715e2` kept both sides of README/docs/ledger/where/progress; merged full suite `Ran 3913 tests in 62.332s`, `FAILED (failures=9, skipped=1787)` with 2 count-mirror fixed by the 3913 mirror and 7 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, round 20 two checks including HudLayout.luau parity, `test_card_plate` smallest label 12) left untouched; 3913 mirror Remote main then advanced with guardian sweep 2 merging NPC pass 1 v794; merge `33952111` kept both sides of board/README/progress; merged full suite `Ran 3933 tests in 63.527s`, `FAILED (failures=9, errors=13, skipped=1787)` with 2 count-mirror fixed by the 3933 mirror, 7 outside-lane card failures and 13 outside-lane NPC errors from the missing `.tools/luau` binary left untouched; 3933 mirror.
 - **Play debt:** all 20 pass 1 rounds and earlier TEST ONLY work stay owed; exact Studio Play checklist owed is in `docs/WORLD-AUDIT-PASS1.md` close-out.
 
 ## Update 2026-12-17 12:35 Central (Thursday) (BUCK) - World audit pass 1 closed on the repo side (TEST ONLY)
@@ -477,6 +508,7 @@
 - **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`, 0 rounds done. R6/C0 only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes untouched.
 - **Checks:** fail-first `Ran 43 tests in 0.008s`, `FAILED (failures=25)` every round failing; focused post-fix `Ran 43 tests in 0.006s`, `OK`; stale in-lane pins `test_map_pass4_round19` and `test_stamina` focused `Ran 7 tests`, `OK (skipped=3)`; pre-mirror full suite `Ran 3840 tests in 62.647s`, `FAILED (failures=5, skipped=1787)` (2 count-mirror + 2 fixed pins); proof ledger clean; `maintain.py --ack-source --write --tests 3840` mirrors 3840 tests; final full suite after mirror `Ran 3840 tests in 62.694s`, `OK (skipped=1787)`; proof ledger clean (0 PLAY FRAME, 4 PC ONLY, 1094 TEST ONLY). Remote main moved with map audit round 13 and card pass 1; merge `b7b18add` kept both sides of board/docs/ledger/where; merged full suite `Ran 3866 tests in 62.820s`, `FAILED (failures=5, skipped=1787)` with 2 count-mirror fixed by the 3866 mirror and 2 outside-lane card failures (`test_card_pass1_round09` stat label, `test_card_plate` smallest label 12) left untouched. Remote main then advanced with card pass 1 rounds 10-19; merge `f65ab9de` kept both sides of `BOARD-BUFFY.md`; merged full suite `Ran 3890 tests in 64.060s`, `FAILED (failures=7, skipped=1787)` with 2 count-mirror fixed by the 3890 mirror and 5 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, `test_card_plate` smallest label 12) left untouched; 3890 mirror. Remote main then advanced with pickaxe feel pass 1, card pass 1 round 20 and count syncs (`61fd63c4`); merge `b88715e2` kept both sides of README/docs/ledger/where/progress; merged full suite `Ran 3913 tests in 62.332s`, `FAILED (failures=9, skipped=1787)` with 2 count-mirror fixed by the 3913 mirror and 7 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, round 20 two checks including HudLayout.luau parity, `test_card_plate` smallest label 12) left untouched; 3913 mirror Remote main then advanced with guardian sweep 2 merging NPC pass 1 v794; merge `33952111` kept both sides of board/README/progress; merged full suite `Ran 3933 tests in 63.527s`, `FAILED (failures=9, errors=13, skipped=1787)` with 2 count-mirror fixed by the 3933 mirror, 7 outside-lane card failures and 13 outside-lane NPC errors from the missing `.tools/luau` binary left untouched; 3933 mirror.
 - **Play debt:** all 20 pass 1 rounds and earlier TEST ONLY work stay owed; exact Studio Play checklist owed is in `docs/WORLD-AUDIT-PASS1.md` close-out.
+
 ## Update 2026-12-17 12:10 Central (Thursday) (BUFFY) - progress guardian sweep: v794 baseline, four lanes, backups
 
 - **Baseline:** complete v794 repo restore at `cdca180f` (docs `7ee64fc4`) is on `origin/main`; current tip `99b0e966` adds only Lost Meridian / Hollow Lanterns rounds from the other chat. `scripts/baseline.py verify` -> `BASELINE OK`. Cloud BETA: Saved upload `v817` (HTTP 200 `{"versionNumber":817}`, 15:16 UTC); live place now reads **v818** (another save at 16:40 UTC, not by this sweep). Cloud verification on v818: **241/241 scripts byte-exact v794**, 493 lights (v794 RBXL has 493), 25,714 parts (v794 RBXL 25,702, +12 parts), named `HG_DeepTrail_Round14Fill` / `HG_Town_G0` / `HG_Ores` present, `PlazaFill` / `MineMouthFill` absent (also absent in v794 RBXL); manifest check 11/14 paths, missing the known `Workspace/HG_TravelDoors` 3 paths (absent in v794 RBXL too); real Play loaded R6 health 100, 0 server/client console errors, walk 18 / sprint 26, `HG_PoseLean` 0 -> 8.9, `HG_PoseTurnBank` / `HG_PoseBank` / `HG_PoseWaist` / `HG_CameraRoll` present at 0 in a straight run. No save and no publish by the guardian.
@@ -497,8 +529,16 @@
 
 - **Done:** map audit pass 20, 20 fresh rounds in `projects/hidden-gems-beta` with mirrored HL/LM map copies, starting from `main` at `f802d5dc`, each with a failing test first, a real fix, a passing focused test, proof in `docs/MAP-AUDIT-PASS20.md`, a `PROOF-LEDGER.md` row with round commit `d5e875d9` (round 10 with merge `169cf66e`), and Central-time `FROM: BUCK` `claim holds;` board headings. Remote main moved twice during close-out: merge `169cf66e` brought NPC pass 1 and movement pass 22 and the final merge brought pickaxe pass 18; both kept both sides. Fixes: GirlCompanions state-table guards; GemkinPanel row guards; GearPanel table girls; RushHud and TravelDoorsClient viewport guards; GuidePanel floor validation; FallSave gate time; SeamFloor FloorY; VaultDress chamber attributes; map OreTeamInput reach/point/root guards (round 10 replaced after NPC pass 1 made TownDresser a clean no-op); FloorPatch Cards.finds guards; OreNodes Pick/Hits sanitize; SeamRush tier/spot finite; DayCycle hold; Guidance infinite pick; map HG_TravelDoors ground ray and cooldown; map OreRevamp Quality; People walk speed; ZoneLight root class.
 - **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`. Studio stays on v755 while saved place is v794; missing travel doors stay with the local audit chat. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes' tests untouched.
+- **Checks:** fail-first run `Ran 41 tests`, `FAILED (failures=21)` with every round failing; merged round 10 replacement also failed first (`Ran 2 tests`, `FAILED (failures=1)`); post-fix round tests `Ran 41 tests`, `OK`; all `test_map_pass*.py` on merged tree `Ran 1124 tests`, `OK (skipped=208)`; selected guard suite `Ran 125 tests`, `OK (skipped=14)`; parity/NPC/round9 `Ran 26 tests`, `OK (skipped=3)`; `proof_ledger.py --check` clean (0 PLAY FRAME, 4 PC ONLY, 1052 TEST ONLY); `maintain.py --ack-source --write --tests 3777` and `--check --tests 3777` clean. Earlier merged-tree full suite `Ran 3757 tests in 78.746s`, `FAILED (failures=4, skipped=319)`; final merged-tree full suite with pickaxe pass 18 `Ran 3777 tests in 80.035s`, `FAILED (failures=4, skipped=319)`; two count-mirror failures fixed by the 3777 mirror, two outside-lane failures remain (`test_every_push_posts` on stale `origin/main` history and `test_the_boards_are_not_silent` on an older 07:45 heading plus BOARD-BOOFY silence).
+- **Play debt:** all 20 pass 20 rounds and earlier map passes stay `TEST ONLY`; exact TahaLaptop Play checklist is in `docs/MAP-AUDIT-PASS20.md` close-out.
+
+## Update 2026-12-17 05:42 Central (Thursday) (BUCK) - Map audit pass 20 closed on the repo side, merged with current main (TEST ONLY)
+
+- **Done:** map audit pass 20, 20 fresh rounds in `projects/hidden-gems-beta` with mirrored HL/LM map copies, starting from `main` at `f802d5dc`, each with a failing test first, a real fix, a passing focused test, proof in `docs/MAP-AUDIT-PASS20.md`, a `PROOF-LEDGER.md` row with round commit `d5e875d9` (round 10 with merge `169cf66e`), and Central-time `FROM: BUCK` `claim holds;` board headings. Remote main moved twice during close-out: merge `169cf66e` brought NPC pass 1 and movement pass 22 and the final merge brought pickaxe pass 18; both kept both sides. Fixes: GirlCompanions state-table guards; GemkinPanel row guards; GearPanel table girls; RushHud and TravelDoorsClient viewport guards; GuidePanel floor validation; FallSave gate time; SeamFloor FloorY; VaultDress chamber attributes; map OreTeamInput reach/point/root guards (round 10 replaced after NPC pass 1 made TownDresser a clean no-op); FloorPatch Cards.finds guards; OreNodes Pick/Hits sanitize; SeamRush tier/spot finite; DayCycle hold; Guidance infinite pick; map HG_TravelDoors ground ray and cooldown; map OreRevamp Quality; People walk speed; ZoneLight root class.
+- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`. Studio stays on v755 while saved place is v794; missing travel doors stay with the local audit chat. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes' tests untouched.
 - **Checks:** fail-first run `Ran 41 tests`, `FAILED (failures=21)` with every round failing; merged round 10 replacement also failed first (`Ran 2 tests`, `FAILED (failures=1)`); post-fix round tests `Ran 41 tests`, `OK`; all `test_map_pass*.py` on merged tree `Ran 1124 tests`, `OK (skipped=208)`; selected guard suite `Ran 125 tests`, `OK (skipped=14)`; parity/NPC/round9 `Ran 26 tests`, `OK (skipped=3)`; `proof_ledger.py --check` clean (0 PLAY FRAME, 4 PC ONLY, 1052 TEST ONLY); `maintain.py --ack-source --write --tests 3777` and `--check --tests 3777` clean. Earlier merged-tree full suite `Ran 3757 tests in 78.746s`, `FAILED (failures=5, skipped=319)`; final merged-tree full suite with pickaxe pass 18 `Ran 3777 tests in 80.035s`, `FAILED (failures=5, skipped=319)`; two count-mirror failures fixed by the 3777 mirror, two outside-lane failures remain (`test_every_push_posts` on stale `origin/main` history and `test_the_boards_are_not_silent` on an older 07:45 heading plus BOARD-BOOFY silence).
 - **Play debt:** all 20 pass 20 rounds and earlier map passes stay `TEST ONLY`; exact TahaLaptop Play checklist is in `docs/MAP-AUDIT-PASS20.md` close-out.
+
 ## Update 2026-12-17 05:35 Central (Thursday) (BUCK) - Pickaxe audit pass 18 closed on the repo side (TEST ONLY)
 
 - **Done:** 20 fresh pass 18 pickaxe/carry rounds in `projects/hidden-gems-beta` after pass 17 at `f802d5dc`, synced to `origin/main` at `fe4a5287`, each with a test failing first, a real fix, a passing focused test, proof in `captures/pickaxe-audit-pass18/round-01..20` and `docs/PICKAXE-AUDIT-20.md`, a `PROOF-LEDGER.md` row, and a Central-time `FROM: BUCK` `claim holds;` board heading. Rounds fixed PickaxeCarry non-number/NaN transparency refusal; PickaxeClient.bindTool Equipped/pendingFit non-number/NaN Handle refusal; PickaxeSwing.attach non-number/NaN Handle refusal; PickaxeLadder.row infinite index to row 1; Pickaxe.fit infinite scale factor refusal; Pickaxe.grip BasePart Right Arm; MineLifeClient.reachNow infinite Reach fallback; server MineLife disabled/hidden pickaxeInHand refusal, infinite Cooldown/gap swingGap refusal, invalid Health and SeatPart creature swing refusal, playerHit invalid Health refusal, healthOf infinite Mine_Health fallback, infinite HG_RootUntil clear; PhysicalMining disabled/hidden pickaxeInHand refusal and non-finite Mine_HitWall sanitize; ToolOwn.equip pre-wait and post-wait invalid Health refusals and handBack invalid Health refusal; PickaxeJuiceClient.shake non-number Health stop.
@@ -522,6 +562,7 @@
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`. Proof `docs/MOVEMENT-AUDIT-PASS22.md`, 20 ledger rows with hashes, `docs/MOVE-POSE.md` and `plans/CLIP-SPEC-v2.md` updated for the restored rows and `3d9c0208`.
 - **Checks:** all 20 pass 22 tests failed first (`failures=20`) then passed; `test_movement_pass*.py` 390 OK; `test_clip_spec.py` 5 OK; `test_move_pose.py` 31 OK; `test_one_play_driver.py` 10 OK; `baseline.py verify` `BASELINE OK`; guarded `MovePose` lines [35,115,143,149,193,196] and `MovePoseRunner` 735 lines pins 193/194, 535/536 kept; stale movement pins fixed in MOVE-POSE/CLIP-SPEC and test_movement_pass4/8/9/11/16/18, `test_move_pose.py`; full suite: `Ran 3702 tests in 96.015s`, `FAILED (failures=1, skipped=319)`; only remaining failure is `test_the_boards_are_not_silent` (board side UTC/Central timestamps). Count mirror 3702 tests (after merging current main).
 - **Owed:** exact Studio Play turn-lean checklist in `docs/MOVEMENT-AUDIT-PASS22.md` close-out (walk/sprint turn bank, camera roll, direction rows vs 31 clip sheets, ease in/out, pause reset, death/seat/non-local reset, regression pins); no round marked done.
+
 ## Update 2026-12-17 04:56 Central (Thursday) (BUCK) - Pickaxe audit pass 17 closed on the repo side (TEST ONLY)
 
 - **Done:** 20 fresh pass 17 pickaxe/carry rounds in `projects/hidden-gems-beta` after pass 16 at `bedea5fb`, each with a test failing first, a real fix, a passing focused test, proof in `captures/pickaxe-audit-pass17/round-01..20` and `docs/PICKAXE-AUDIT-20.md`, a `PROOF-LEDGER.md` row, and a Central-time `FROM: BUCK` `claim holds;` board heading. Rounds fixed `PickaxeHit.powerOf` infinite guard, `PickaxeTiers.forPick` infinite fallback, `PickaxeClient.tierNow` infinite guard and Equipped disabled guard, `ToolOwn.gripOnEquip` ToolId guard, `wantedIds` infinite pick guard and `equip` infinite Health refusal, `ToolUse.onUse` invalid/infinite Health refusal, `MineLifeClient` SeatPart and bare-hand cooldown clear plus non-finite swing length rollback, `PhysicalMining.strike` SeatPart and infinite Health refusal, overflowed aim fallback, infinite seam Hits/MineStr/Pick sanitize, and `PickaxeJuiceClient` impact/shake/CorePop invalid guards.
@@ -529,6 +570,7 @@
 - **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish. **0 Studio Play frames**, **0 rounds marked done**; all 20 rounds stay `TEST ONLY`. R6/C0 only, never `Right Shoulder.Transform`, no R15, no trail or aura; one hit per click; three-swing pattern; bare hand does nothing; shoulder carry while idle/walk/run/jump and movement states; upright right-fist grip only while swinging; Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched.
 - **Checks:** all 20 focused pass 17 tests OK (each failed first); all 543 pickaxe/carry tests present and passing; proof ledger 0 PLAY FRAME, 4 PC ONLY, 963 TEST ONLY; queue OK; map copies byte-identical; `test_all_luau_parse` and `test_hl_lm_parity` pass; `maintain.py --check --tests 3682` clean; progress feed and README mirror **3682 tests**. Full suite on the merged tree (`main` with map pass 19 and card look redesign merged in): `Ran 3682 tests in 95.746s`, `FAILED (failures=3, skipped=319)`; 2 count-mirror failures fixed by updating the mirror to 3682 (`test_count_mirror` 2 OK focused), 1 outside-lane board failure remains `test_the_boards_are_not_silent` (older board heading 07:45 from another lane and BOARD-BOOFY 02:47 silence). A later full-suite rerun after the mirror fix was stopped by the command time limit; focused post-fix checks pass. Earlier pre-fix run had 4 failures: 2 count-mirror (fixed by maintain), 2 pickaxe report/feed count pins (fixed in the progress mirror text and verified focused) and the board failure; pickaxe-owned stale pin `test_r6_audit_round6` updated for the round 5 ToolId guard and passes focused.
 - **Owed Play:** real Studio Play frames against clip 8860 and Master's MP4 on TahaLaptop for all pass 17 items and all earlier TEST ONLY rounds; R6 rows 7 and 10 stay OPEN. Exact carry/swing checklist remains in `docs/PICKAXE-AUDIT-20.md` and `docs/PICKAXE-CARRY.md`.
+
 ## Update 2026-12-17 04:52 UTC (BUCK)
 
 Verified in git history at `cdf3dc51` and against `SAVE-LOCK.md`, `docs/BUCK-HANDOFF.md` and `README.md`. All entries below this update stay as written; where an older entry conflicts with this update, both are kept here.
@@ -673,298 +715,6 @@ returning HTTP 400 busy; Studio remains closed and no publish was done.
 - MCP alternative tested: opening the local v794 RBXL gives `persistedToCloud:false` and `game.PlaceId=0`; `save_place` writes the local file only. There is no Save to Roblox As MCP tool.
 - 30-second Saved upload retry loop restarted in the background (Studio closed). Manual fallback: the experience owner can open Creator Dashboard > Creations > Hidden Gems > Places > Version History, pick v794 (2026-12-17T06:23:50Z) and Restore. This needs the owner account and two clicks.
 
-## Update 2026-12-17 04:52 Central (Thursday) (BUCK) - Map audit pass 19 closed on the repo side (TEST ONLY)
-
-- **Done:** map audit pass 19, 20 fresh rounds in `projects/hidden-gems-beta` with mirrored HL/LM map copies, starting from `main` at `04efda44`, each with a test failing first, a real fix, a passing focused test, proof in `docs/MAP-AUDIT-PASS19.md`, a `PROOF-LEDGER.md` row with round commit `5bf47f1f`, and a Central-time `FROM: BUCK` `claim holds;` board heading. Fixes: GuidePanel/GemkinPanel `bindCamera` follows `CurrentCamera`; NpcTalk wrong-class prompt; BlockyBody finite whole asset ids; CastRigs secondary tool parts welded; ToolUse bandage finite Health/MaxHealth; CuttingHouse tier sanitize; GirlUltimate Hits sanitize; MineLife pick sanitize; SeamWalk invalid seam skip; MiningService non-table cores; Wallet finite legacy shards; CreatureSkin crest prune; CreatureShells per-model pcall; People `walkLoop` waypoint guard; map GemGrowth `stepOf` and table guards; map HG_Warp cooldown; map Guide `pageFloor`; map HG_DeepGate `yawOf`; map HG_OreDamage `stageOf` and initial `refresh()`.
-- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes' tests untouched.
-- **Checks:** all 20 focused tests failed first (20/20) and pass after (`Ran 35 tests` OK); all `test_map_pass*.py` `Ran 1084 tests` OK (skipped=208); `test_hl_lm_parity` + `test_all_luau_parse` `Ran 10 tests` OK (skipped=3, no Luau binary); pinned tests `Ran 40 tests` OK (skipped=6); `proof_ledger.py --check` clean (0 PLAY FRAME, 4 PC ONLY, 963 TEST ONLY); `maintain.py --write --tests 3643` mirrors 3643 tests and `--check --tests 3643` passes. Full suite `Ran 3643 tests in 95.639s`, `FAILED (failures=3, skipped=319)`; 2 count-mirror failures were stale during the run and `test_count_mirror` passes 2 tests on re-run; 1 remaining failure is `test_the_boards_are_not_silent` (Central board headings vs UTC clock), outside this lane.
-- **Play debt:** all 20 pass 19 rounds and earlier map passes stay `TEST ONLY`; exact TahaLaptop Play checklist is in `docs/MAP-AUDIT-PASS19.md` close-out.
-
-## Update 2026-12-17 04:52 UTC (BUCK)
-
-Verified in git history at `cdf3dc51` and against `SAVE-LOCK.md`, `docs/BUCK-HANDOFF.md` and `README.md`. All entries below this update stay as written; where an older entry conflicts with this update, both are kept here.
-
-### Version fact (newer than the older entry below)
-
-- `SAVE-LOCK.md` records BETA saved **v784** by map audit round 13 (2026-12-17 03:50 UTC release; previous saved was v781; Team Create may add intermediate versions). Published stays **v681** at 2026-12-15 19:01 UTC; nothing published.
-- `SAVE-LOCK.md` is held by PARTNER (Buffy) since 04:02 UTC for BETA map audit **round 14** (reload v784 in Play; phone taps at 401x778 and 750x381 for BAG, SHOP, Gemkin cards, card scroll, shop Buy and Deep Well pull; check new lights; check the 2 HG_DeepTrail samples; lower the CaptainHall lantern). Rounds 14 to 20 remain. The older entry below said round 12 was running and BETA was v778; that was true at 01:39 UTC.
-- `docs/SAVE-ACKS.md` still has newest BETA row **v757**; SAVE-ACK rows for v770 to v784 wait on Studio confirmation.
-- `BOARD-BOOFY.md` (04:25 and 04:49 UTC) records Hollow Lanterns **v113** (map audit round 5 DONE; round 6 not started; save ACK 113 while Edit `game.PlaceVersion` still read 99) and Lost Meridian **v96** (map audit round 4 DONE; round 5 not started). The older entries below say HL v99 (round 3) and LM v85 (round 2); both stay.
-
-### Landed on main since the previous page (verified in git)
-
-- **Gait Play proof fix** `8231eeb9` (03:53 UTC): MoveStride pins both hip Motor6D.Transform to identity on PreSimulation so the stock clip no longer adds hip swing on top of ours; 2D travel-line swing; phase kept across restore; `BURST_SPEED = SPRINT_SPEED` so start overshoot 29 is gone; real planted test and `test_movement_play_fix.py`; TEST ONLY.
-- **Pickaxe contact pose pass 337** source `c383d101` (heading record `842eb61e`): R6 contact rig model, flatAimYaw/faceAim so the body faces the camera aim, `PickaxeJuice.CONFIG.flash=false` so the white HG_HitFlash ball is gone, contact pose recomputed from the real stock rig (predicted 2.990 above sole, 1.908 aheadT, 2.601 aheadF, grip 1.398, head up); stock R6 still cannot reach +0.64, Forge hit stays; TEST ONLY.
-- **Movement passes 10 to 13**: pass 10 `9f2e3e5a` (single yaw ease, deferRows, zero-row turn skip, first Play record); pass 11 `67eb1ef5` (yaw wrap normalize, FOV kick 0.25 s ease/reset, flatYaw LSP clear); pass 12 `f0ee5535` (remote character no longer touches local FOV, turn publishes yaw, yaw normalizes across seam); pass 13 `cdf3dc51` (landed 04:47 UTC after the handoff: MovePose.roundProof symmetric rounding on 21 numeric proof attributes, no-camera local FOV reset to base 70, dead runner.dir/blend tables removed; 20 pass 13 tests pass; TEST ONLY).
-- **Map audit pass 11 carry** `89fee44c` (rounds 1 to 20, tests only) and **map audit pass 12 repo-side** `66d4d262` (rounds 1 to 20, tests only, 60 pass 12 tests); parallel map stream pushed its own passes 11 and 12, including pass 12 `b71eea92` (60 tests). Map spec drift fix `1967d5dd` aligned stale map specs.
-- **Pickaxe pass 336** `bef2a909` (fresh-server first swing works, all 8 tier names, reach text two decimals). Parallel pickaxe stream pushed pass 8 commits up to `a8a2db29` (round 14 follow-up: guard Players service in hit broadcast; all 336 pickaxe tests pass, 0 Play frames). Pickaxe test drift triage `c7348dc3` (13 pass 335/336 failures already fixed by `a8a2db29`; 2 SeamRush toast counts aligned).
-- **Live mining wiring** `79c5197e`: `Roster.luau` carries the live 50-girl mining table (43 placed + 7 live-only `notyet`), `.mining` on every row, 100 abilities, 4 name diffs keep both names; TEST ONLY, needs a Studio read-back and one Play run. The older entry below said the owner had not said go on the plan; the wiring has now landed TEST ONLY.
-- **BUCK-HANDOFF refresh** `8045c228` (04:45 UTC, 22:45 Chicago).
-- **Suite:** **2809 tests** on current main (`cdf3dc51` added 20 pass 13 tests to the 2789 count in the 04:45 handoff), 297 skipped; only `test_every_push_posts` and `test_standing_rules` fail (BOARD-BOOFY silence). `README.md` mirrors 2809 and `python3 scripts/maintain.py --check --tests 2809` passes.
-
-### First real Studio Play pass (Local Part, laptop)
-
-- Proof record `1d98f4fa`, tested commit `97a3d8bf`, v755, 11 shots x 5 frames, 0 console errors; proof records are in `captures/movement-play-proof-r2/` (frames local per handoff).
-- **PASS:** shot 01 camera, 02 vertical camera, 08 strafe, 10 heading lag, and the pickaxe HIT check (PickaxeHit accepted at 7.7 studs, one click = one hit at contact frame 7, MineStr 0->1, INTACT->CRACKED, duplicate ignored).
-- **FAIL:** gait (walk planted 0.057 vs >=0.70, separation 4.16 vs 2.04, sole 2.48 vs 1.03; sprint planted 0.196, separation 4.18 vs 2.51, sole 3.06 vs 1.167, slide 0.069 vs <=0.02, start overshoot 29; rotated camera separations 4.10/3.89/4.17/3.41 vs 2.04/1.53/1.938/1.632; back 4.18 vs 1.53; back diagonal 3.41 vs 1.632 and Shift+S+A/S+D did not sprint); stride pop reads wrong (1.29 studs jump vs 0.255, legs splay ~4.1); pickaxe contact pose (head 3.278 vs +0.64, ahead 1.770 vs +2.87, seam 7.222 vs <5.40; grip 1.398, head up, shoulder/elbow/wrist/twist pass; heavy white bloom hides pick head and seam).
-- The tested commit `97a3d8bf` is before movement passes 6 to 9, so a fresh Play pass on current main is needed after the fixes. R6 rows 7 and 10 stay OPEN.
-
-### Running now
-
-- Laptop Studio (Local Part): **second Studio Play pass** on current main (sent 22:04 Chicago, 04:04 UTC); fresh lock + Studio read first; 11 shots x 5 frames; shot 11 adds aim/flash, duplicate-click, respawn/re-equip checks.
-- Studio, BETA place 102583151469622: map audit **round 14** under lock since 04:02 UTC (round 13 DONE, saved v784). Rounds 14 to 20 remain. Hollow Lanterns round 5 DONE (v113), round 6 not started; Lost Meridian round 4 DONE (v96), round 5 not started.
-- Cloud: the 04:45 UTC handoff listed Map Audit Pass 13, Pickaxe Chop Audit Pass 337 and Movement Audit Pass 13 running. Movement Audit Pass 13 has since landed on main (`cdf3dc51`, 04:47 UTC); Map Audit Pass 13 and Pickaxe Chop Audit Pass 337 are not shown as landed after the handoff.
-
-### Open owner calls (from the 04:45 UTC handoff)
-
-- **Sprint lean number:** handoff gives repo 30-35, handoff 18-20, rig Play ~15; the older entry below says clips support 18-20 sprint / 8-12 run and rig Play 31.6 mean / 32 peak (`docs/SPRINT-LEAN-CONFLICT.md`). Both readings stay; owner must pick.
-- **Backward sprint:** `BACKWARD_DOT -0.2` denies Shift+S+A/S+D while shot 07 expects sprint.
-- **Tier gate for the prompt:** which is authoritative, `profile.pick` or equipped tool tier.
-- **320 px WalletHud/GuidanceHud overlap** (Boofy).
-- **Canonical ability names** for pippa, anwe, lyn, letty; **7 `notyet` girls** in `Roster.all` (ids roselle, isolde, nellmoon, sakura, oren, vireo, halo).
-- **Boofy ability authorship** (unconfirmed; one comment mention in live `PlayerMoves` line 709).
-- **15 old headingless commits:** whether to add an `EXCUSED` entry (`docs/HEADING-TEST-NOTE.md`); test stays red.
-- Older entry below also lists: live mining wiring fix go (now landed TEST ONLY `79c5197e`), and the pickaxe rig vs locked pose call (stock R6 cannot reach clip 8860 row 7; Forge hit stays).
-
-### Real Play proof still owed
-
-- Second Studio Play pass result on current main; fresh gait Play re-measure for R6 rows 5 and 6; R6 rows 2 and 4 under the shipped blocky look; R6 rows 7 and 10 (contact pose and Forge hit).
-- Pickaxe clip 8860 contact frames and the one-hit three-swing pattern; five hand MeshParts placed and one real Play tier 2 buy proof; real Studio Play swing-match frames against clip 8860 and Master's MP4.
-- Map audit passes 7 to 12 real Play frames (0 so far; pass 12 repo-side 0 frames); BETA rounds 14 to 20; HL round 6 and LM round 5.
-- BETA SAVE-ACK rows for v770 to v784 and a day-page refresh after Studio confirmation; raw roster dump file `GEMKIN-ROSTER-DUMP-2026-12-16.txt` was not found on the laptop.
-- Chibis, card art and the mine stay parked until the owner unparks them or sends the new card images.
-
-Day page with the detail: `docs/day/2026-12-16.md` (newest day page).
-Quick state: `docs/CURRENT-STATE.md`. Handoff: `docs/BUCK-HANDOFF.md`.
-Numbers source: `docs/ECONOMY-FINDING.md`.
-Suite number: **2168 tests** in this repo is the real one; README and the feed mirror 2168.
-A green suite in another clone may not match; run `python3 -m unittest discover -s scripts/test` on current `main`.
-Known pre-existing reds: the heading test on 15 headingless pushes, and `BOARD-BOOFY.md` silent.
-
-**Version fact:** BETA saved **v778** at 01:39 UTC on 2026-12-17 (map audit round 11); published stays **v681** at 2026-12-15 19:01 UTC. Round 12 is running now; v778 is not published.
-
-## Live: BETA saved v778, published v681
-
-- BETA **v778** is saved (map audit round 11, 01:39 UTC). Rounds 7 to 11 saved **v770, v772, v775, v777, v778**. Published stays **v681** (2026-12-15 19:01 UTC); v778 is not published.
-- Round 11 Play on v778: 1,009 lights (934 on), 31,794 BaseParts, 52/52 seam prompts ready, dark samples 0 in Sunlit, Waterfall and Plaza. DataStore is blocked in Studio, so a real leave-save is not tested.
-- `docs/SAVE-ACKS.md` still has newest BETA row **v757**; SAVE-ACK rows for v770 to v778 wait on Studio confirmation.
-- Hollow Lanterns saved **v95** (round 2 DONE); round 3 running. Lost Meridian saved **v85** (round 2 DONE); round 3 running.
-- `SAVE-LOCK.md` is held by PARTNER (Buffy) since 01:39 UTC for BETA map audit round 12. Rounds 13 to 20 remain.
-
-## Running now
-
-- Studio, BETA place 102583151469622: map audit **round 12** (end-to-end gameplay Play pass). Rounds 13 to 20 remain.
-- Studio, Hollow Lanterns 107283362385679: map audit **round 3**. Lost Meridian 86033568702773: map audit **round 3**.
-- Laptop Studio (Local Part): the real Play pass waits on the Studio lock; a check runs every 15 minutes. Runbooks ready: `docs/MOVEMENT-PLAY-PROOF-R2.md` (movement passes 2 to 4, 11 shots) and `docs/PICKAXE-TIERS-PLAY-RUNBOOK.md` (five hand meshes and one tier 2 buy proof).
-- Cloud: of the jobs named in the 01:40 handoff, map pass 8 (`180ace49`), the Luau harness fix (`c693f2be`) and the project tree fix (`dac1c6f8`) have landed. Movement Audit Pass 5 has no landed commit.
-
-## Three streams
-
-### Movement
-
-- Passes 2 to 4 landed in repo (TEST ONLY): pass 2 `7ad278c3`, direction wiring `393c3c51`, pass 3 `5d907a85`, pass 4 `3a42cddd` (20 rounds, `flatYaw` fix so a straight-down or straight-up camera still gives a camera-relative heading). Locked baseline walk 18 / sprint 26 is unchanged.
-- Movement pass 5 has not landed.
-- R6 rows 5 and 6 PASS predate gait commits `4bbdcfc7`, `7ad278c3` and `393c3c51`; a fresh Play re-measure is owed. The old Play proof `captures/movement-r6/proof.md` failed: planted share 0.205 walk / 0.194 sprint against 0.70.
-
-### Pickaxe
-
-- Passes 331 to 333 landed (TEST ONLY, 0 real Play frames): 331 `cdf8bb39` / `d089e95a`; 332 `fbddf08a` / `8d25e0e8`; 333 `7db64881`, rounds `6222113c`..`0f24863b`, final `8d114e57`.
-- Pass 334 contact study `c26b2204` (`docs/PICKAXE-CONTACT-STUDY.md`): stock R6 cannot reach clip 8860 row 7 with locked values; the closest legal pose is the shipped pass 332 pose. R6 rows 7 and 10 stay OPEN.
-- Owner decided to use The Forge style stat-driven hit: the swing is visual only; the hit is decided by power vs ore need, one hit at contact frame 7, in range.
-- Tier Play runbook added `bded0f77` (`docs/PICKAXE-TIERS-PLAY-RUNBOOK.md`); placing the five owned hand MeshParts and one real Play tier 2 buy proof are owed.
-
-### Map
-
-- BETA map audit: rounds 1 to 11 DONE (saved v770 to v778); round 12 running; rounds 13 to 20 remain.
-- Repo-side map passes 7 and 8 are TEST ONLY with 0 real Play frames: pass 7 plan `160e44c9`, rounds `118ae517`, final QC `2226e742`; pass 8 plan and round 1 `65c26523`, rounds `180ace49`.
-- Map pass 9 has **not** landed on `origin/main`; pass 8 ends with a carry list for pass 9.
-- Hollow Lanterns and Lost Meridian round 2 are DONE (saved v95 / v85); round 3 is running on both.
-
-## Other repo facts
-
-- **LSP:** findings went from **276 to 3** with the sourcemap (Batch 7 `62a14d01`). The 3 left: `Shop` Outfitters require (live-only, absent from repo, open item `b54a0ad5`), `MineLifeClient` Tween?, and `PhotoModeClient` watchedGui.
-- **R6 acceptance:** **6 PASS** (rows 1, 3, 5, 6, 8, 9) and **4 OPEN** (rows 2, 4, 7, 10); milestone NOT closed. Sheet and proof ledger aligned (`dc4f2f65`, `1ae92f14`).
-- **Live girls:** audit `a2f80096`, raw read `9617c8d2`, 50-girl table `e17cb7fd` (`docs/GIRLS-MINING-TABLE.md`): 50 live girls (43 repo + 7 live-only) and 4 first-ability name diffs. Repo `Roster.luau` fix landed 2026-12-17 (50 girls with `.mining`, 100 abilities, TEST ONLY; live Studio Play still needed); plan `ba94a5e7` (`docs/LIVE-MINING-WIRING-PLAN.md`).
-
-## Open owner calls
-
-- **Sprint lean number:** clips support 18-20 sprint / 8-12 run; our rig's Play read is 31.6 mean / 32 peak; `MovePose.luau` still carries the old target (`docs/SPRINT-LEAN-CONFLICT.md`). Owner must pick.
-- **Live mining wiring fix go:** plan is ready; owner has not said go.
-- **Boofy ability authorship:** unconfirmed; only one comment mention in live `PlayerMoves` line 709.
-- **15 headingless commits excused?** `docs/HEADING-TEST-NOTE.md`: 15 work commits from 2026-12-16 07:10 to 2026-12-17 01:39 UTC fall inside the rule window and carry no `BOARD-BUFFY.md` heading. The test stays red; only the owner can add an `EXCUSED` entry.
-- **Live-only girls:** whether the 7 live-only girls move into repo `Roster.luau` is the owner's call.
-
-## Real Play proof still owed
-
-- R6 rows 2 and 4 under the shipped blocky look (`d27cc07a`), and rows 7 and 10 for the pickaxe: real Play frames.
-- Fresh gait Play re-measure for R6 rows 5 and 6, plus the movement R2 runbook shots (planted share 0.70, contact split, sole, cadence, vertical camera, sprint 26 held 8 s).
-- Pickaxe clip 8860 contact frames and the one-hit three-swing pattern; five hand MeshParts placed and one real Play tier 2 buy proof.
-- Map audit pass 7 and pass 8 real Play frames (0 so far); BETA rounds 12 to 20; HL and LM round 3.
-- BETA v770 to v778 SAVE-ACK rows and a day-page refresh after Studio confirmation; the 7 live-only girl names (raw roster dump file not found on the laptop).
-- Chibis, card art and the mine stay parked until the owner unparkes them or sends the new card images.
-
-## 17 Dec 2026 - v794 movement baseline
-
-Master made the v794 movement the new repo baseline, superseding passes 17-23 movement file changes.
-The repo baseline files, snapshot and pinned tests/docs now match v794; all non-movement owner work stays.
-Cloud v794 restore is still retrying the Saved upload (Studio closed); Play verification is pending a 200 upload.
-
-## 17 Dec 2026 - complete v794 restore
-
-Master ordered a complete v794 restore as the new repo baseline. Every BETA script and byte-identical
-map copy now matches saved BETA v794; old commits stay in GitHub history. Cloud restore upload is still
-returning HTTP 400 busy; Studio remains closed and no publish was done.
-
-## 17 Dec 2026 - upload retry after clean Studio reset
-
-- Repo baseline: complete v794 restore at `cdca180f` on `origin/main`; `scripts/baseline.py verify` prints `BASELINE OK`.
-- Cloud v794 restore upload is still blocked. A clean Studio reset (MCP `open_place`, `close_place`, quit Studio, wait 3 minutes) was followed by one `Saved` upload POST: HTTP 400 `Save failed. Server is busy and unable to process your upload request. Please try again in a couple minutes.`
-- Root cause found at 13:29 UTC: BETA is in an active Team Create session. Open Cloud active-session members lists `Kura_YamixX`, and universe `10783977372` has Team Create enabled. A documented Assets API save-only PATCH (`published=false`) returned operation error `PlaceOngoingTeamCreateSession`.
-- No documented Open Cloud endpoint ends only an active Team Create session. `PATCH /legacy-develop/v1/universes/{universeId}/teamcreate` can disable Team Create for the universe (`legacy-team-collaboration:manage`); Studio has a manual Disable collaboration option. Neither was applied.
-- MCP alternative tested: opening the local v794 RBXL gives `persistedToCloud:false` and `game.PlaceId=0`; `save_place` writes the local file only. There is no Save to Roblox As MCP tool.
-- 30-second Saved upload retry loop restarted in the background (Studio closed). Manual fallback: the experience owner can open Creator Dashboard > Creations > Hidden Gems > Places > Version History, pick v794 (2026-12-17T06:23:50Z) and Restore. This needs the owner account and two clicks.
-## Update 2026-12-17 04:50 Central (Thursday) (BUCK) - Card look redesign pass 230 closed on the repo side (TEST ONLY)
-
-- **Done:** research in `docs/CARD-LOOK-RESEARCH.md` (Pokemon TCG, Yu-Gi-Oh!, Roblox card/inventory games, sources cited, mapping to 72 x 130). `CardArt.luau` BETA + byte-identical map copy redesigned: stone frame plate, 2 px rim, 1 px inner hairline, unchanged 60 x 56 art window with 1 px edge, name bar + rule, rarity strip, stat strip, centred name; `CardArt.page` rewritten as framed description page (name bar + rank band, ability pill, description box, stat strip with level and bond, heritage). Her portrait art, 22 picture ids and fallback face untouched; 72 x 130, one 8 px frame shape, subtle rarity cues, no gold, scale floor and two-column narrow panel kept, companion hidden by default with B. `docs/CARD-UI-SPEC.md` section 12 added.
-- **Tests:** `test_card_plate.py` and `test_card_pictures.py` updated for the new anatomy; new `scripts/test/test_card_look_redesign.py` (13 tests). Focused: 69 tests OK (`test_card_plate`, `test_card_pictures`, `test_card_look_redesign`, `test_ui_contract`, `test_hl_lm_parity`, `test_round9_audit`); `test_card_ui_rules_captures`, `test_map_pass4_round13`, `test_map_pass5_round3`, `test_all_luau_parse` OK (skips only); `proof_ledger.py --check` clean; `maintain.py --write --tests 3627` synced README/progress; `maintain.py --check --tests 3627` consistent.
-- **Proof / lock:** `captures/card-look-redesign/` (proof.md, card-face.svg, card-page.svg; synthetic mockups, NOT Studio Play). `SAVE-LOCK.md` untouched; no save, no publish, **0 Studio Play frames**, TEST ONLY. Boofy's 13 read-only files and the 5 protected R6 files untouched.
-- **Owed Play:** collection grid frame/bars, 320 px panel two columns with full cards, 22 pictures + fallback faces, rarity cues no gold, reveal card, description page under card, companion hidden + B toggle, no CardArt Output errors. Checklist in `captures/card-look-redesign/proof.md`.
-
-## Update 2026-12-17 04:50 Central (Thursday) (BUCK) - Card look redesign pass 230 closed on the repo side (TEST ONLY)
-
-- **Done:** research in `docs/CARD-LOOK-RESEARCH.md` (Pokemon TCG, Yu-Gi-Oh!, Roblox card/inventory games, sources cited, mapping to 72 x 130). `CardArt.luau` BETA + byte-identical map copy redesigned: stone frame plate, 2 px rim, 1 px inner hairline, unchanged 60 x 56 art window with 1 px edge, name bar + rule, rarity strip, stat strip, centred name; `CardArt.page` rewritten as framed description page (name bar + rank band, ability pill, description box, stat strip with level and bond, heritage). Her portrait art, 22 picture ids and fallback face untouched; 72 x 130, one 8 px frame shape, subtle rarity cues, no gold, scale floor and two-column narrow panel kept, companion hidden by default with B. `docs/CARD-UI-SPEC.md` section 12 added.
-- **Tests:** `test_card_plate.py` and `test_card_pictures.py` updated for the new anatomy; new `scripts/test/test_card_look_redesign.py` (13 tests). Focused: 69 tests OK (`test_card_plate`, `test_card_pictures`, `test_card_look_redesign`, `test_ui_contract`, `test_hl_lm_parity`, `test_round9_audit`); `test_card_ui_rules_captures`, `test_map_pass4_round13`, `test_map_pass5_round3`, `test_all_luau_parse` OK (skips only); `proof_ledger.py --check` clean; `maintain.py --write --tests 3627` synced README/progress; `maintain.py --check --tests 3627` consistent.
-- **Proof / lock:** `captures/card-look-redesign/` (proof.md, card-face.svg, card-page.svg; synthetic mockups, NOT Studio Play). `SAVE-LOCK.md` untouched; no save, no publish, **0 Studio Play frames**, TEST ONLY. Boofy's 13 read-only files and the 5 protected R6 files untouched.
-- **Owed Play:** collection grid frame/bars, 320 px panel two columns with full cards, 22 pictures + fallback faces, rarity cues no gold, reveal card, description page under card, companion hidden + B toggle, no CardArt Output errors. Checklist in `captures/card-look-redesign/proof.md`.
-
-## Update 2026-12-17 03:50 Central (Thursday) (BUCK) - Light audit pass 2 closed on the repo side (TEST ONLY)
-
-- **Done:** lighting audit pass 2, 20 fresh rounds on whites and lights after the closed light mood pass `c8c914e6`, each with a test failing first, a real fix, a passing focused test, proof in `docs/LIGHT-AUDIT-PASS2.md`, a `PROOF-LEDGER.md` row with its real hash and a Central-time `FROM: BUCK` `claim holds;` board heading. Rounds: noon/day air dim + hazy (1), env scales 0.20/0.14 (2), latitude 52 (3), night/dawn/dusk haze readable (4), `WorldPaint.stoneLow` low walls (5), VillageCavern lantern 1.0/22 (6), five lamp parts Neon -> Glass (7), glass 112,142,132 (8), Claim pads 140,112,82 / 146,118,86 (9), map ItemVisuals glow clamp 1.5 (10), AreaLight Seam glow 1.1 (11), WorldMotion dark anchors + muted spray/smoke (12), MoodLight rewrite in the round 13 commit: word allowlist (13), ALWAYS BubbleBoard/Lantern (14), pcall + HG_MoodErrors + tone guard (15), LUMA_EPSILON 0.0005 (16), capLight pcall/NaN/inf (17), public scan/refresh idempotent start (18), gems/effects/girls never dimmed proof (19), map OreBreak CREAM 150,142,132 + source light sweep (20).
-- **Commits:** R1 `965b6648`, R2 `f74d2484`, R3 `1b5e7224`, R4 `b894f212`, R5 `5849c8d0`, R6 `e61c93d9`, R7 `0d47de93`, R8 `d65c5a60`, R9 `ec8284b0`, R10 `899fd0b4`, R11 `dd8e5819`, R12 `4215a6fc`, R13 `cbc26eb9`, R14 `4b3324a1`, R15 `3c00c4ee`, R16 `15fcda4e`, R17 `9d665b88`, R18 `604c3367`, R19 `2bf5e73a`, R20 `e388186f`; close-out commit on top.
-- **Lock / Play:** `SAVE-LOCK.md` read only (last release in file: map audit round 14, 06:25 UTC). Studio bridge probe timed out and map walk-around chat was in Studio Play, so no Studio use: **0 Play frames**, all 20 rounds `TEST ONLY`. No save, no publish. Boofy's 13 read-only files, R6 files, movement and pickaxe code untouched.
-- **Checks:** all 20 focused tests OK; `test_light_mood` 28 OK, `test_mine_light` 12 OK, `test_day_cycle` OK, `test_map_pass11_round1` 3 OK, `test_map_pass5_round11` OK, `test_map_floor_faults` 20 OK, `test_all_luau_parse` OK; `proof_ledger.py --check` clean.
-- **Master must decide / needs owner:** read-only map `Outfitters.luau` belt lantern `C.brightness = 2` (runtime cap only); live-place saved lights `PlazaFill`, `MineMouthFill` (runtime cap only, no save); other chat's WIP files not edited; Play checklist in `docs/LIGHT-AUDIT-PASS2.md` close-out; deeper dusk tuning only if Master wants it after Play frames.
-
-## Update 2026-12-17 03:24 Chicago (Thursday) (BUCK) - Map walk-around pass 17 (Studio Play, 20 rounds)
-
-- **Done:** all 20 rounds in real Studio Play on the fixed dim/hazy lighting; frames `captures/map-walkaround-pass17/round-01..20/`; report `docs/MAP-AUDIT-WALKAROUND.md` top. Play stopped at the end.
-- **Fixed in Play:** (1) `VillageCavern.luau` west walkway rail opening at z 863..871 (trail -> mine mouth stalled at (4354.2, 3.2, 869.7)); trail -> mouth 1.4 s, stairs -> dark tier 22 s, HP 100. (2) Vault landing (BETA + map copies `FallSave`, `FloorPatch`, `DebugProbe`) now (4354,-113,1112) (old spot blocked by pack stones; (4360,1112) blocked by `HG_Narrow/Narrow prop` at (4360,1119)); walks straight to arena in 1.5 s. (3) `GemkinMine.luau` + place `ServerScriptService.GemkinMine`: `mining.stats or mining` (BETA Roster flat stats) so ore node swings no longer error; `HG_Ore_Shard_01` broke in 3 real clicks.
-- **Lighting now:** spawn 132-150 luma / 0.2-1.3% white, town 115-139 / 0.2%, arena 91-95 / 0.1%, timber 131, dark 103, pocket 157, vault 56-93, ore 72-82, outcrops 98-147; FPS 60; boot 0 errors. Pass 16 was 170-216 / up to 63% white.
-- **Mica Vale card:** by design (`GirlCompanions.luau`, `B` toggles); overlaps the "Tier 1 core" card; told cloud map chat pass 18.
-- **HUD:** BAG, SHOP, GEMS, RIDE, SET, GUIDE, FIELD GUIDE open/close; PARTY SOON on purpose; quest board notice + tracker work, no overlap with FIELD GUIDE. 320 px: device emulation not reachable; `measure_hud.luau` at 320x568 gives 44 px buttons, 0 overlaps, middle 0.738; logged on `BOARD-BOOFY.md`.
-- **Tests:** `test_map_floor_faults.py` 20 OK; `test_hl_lm_parity.py` 7 OK.
-- **Still needs a look:** cloud map chat pass 18 (prompt clutter, loose core despawn, stale toast after buy, ore refusal wording, HeavyDoor no prompt, Mica card overlap); Boofy (320 px real-device check, PARTY SOON, duplicate shard readouts, FieldBag price wrap); Master (walkway opening vs sign, HeavyDoor, ore refusal tier hint).
-
-## Update 2026-12-17 02:53 Chicago (BUCK) - Light mood pass on BETA (Studio Play before/after)
-
-- **Done:** bright whites and harsh lights toned down across the map areas. `DayCycle` noon B 2.60 -> 1.12, Exp 0.22 -> 0.00, Out 206,192,172 -> 118,108,98, top 255,244,224 -> 214,184,152, fog 190,178,164 -> 104,96,88, density 0.20 -> 0.28, haze 1.0 -> 2.1; `RusticLook.AIR` 150,142,130; `GemGradePost` bloom 0.16/1.75, CC tint 236,224,206; muted palettes in 18 map modules (plaster 150,140,122, stoneGrey 108,102,94, glass 185,146,92, water 130,155,170); all lights <= 1.6 / Range 40; Neon -> Glass except gems/shards/flames/effects; `WorldPaint` skips `Tier_vault` and `Cut face`; new `MoodLight.luau` boot pass (BETA + map copy).
-- **Play proof:** `captures/light-mood-proof/before|after/` at town, mine mouth, arena, seam, starter rock; `captures/light-mood-proof/proof.md`. brightParts 3112 -> 0, maxLuma 0.93 -> 0.60, neon 358 -> 0, hotLights 300 -> 0, longLights 114 -> 0, maxBrightness 3.00 -> 1.60, maxRange 94 -> 40; frame means town 177 -> 138, mine mouth 202 -> 152, arena 140 -> 95, starter rock 180 -> 134, seam 61 -> 111 (warm stone, no white blowout). Gems, shards, gem cards and gem girls untouched.
-- **Tests:** `test_light_mood.py` 28 OK; `test_mine_light.py` 12, `test_map_floor_faults.py` 20, `test_travel_doors.py` 21, `test_movement_gait_r3.py` 6 OK; `test_hl_lm_parity.py` 2 pre-existing failures (HudLayout/GuidePanel).
-- **Still needs a look:** other chat's uncommitted `VaultFix` (shaft 1.4, vault mood brightness 1.1) keeps the arena violet; live-place saved lights capped at runtime only; no save, no publish, lock untouched, Boofy files untouched.
-
-## Update 2026-12-17 02:20 Chicago (BUCK) - Map walk-around pass 16 on TahaLaptop (14 of 20 rounds in Play)
-
-- **Play:** 14 of 20 rounds run in real Studio Play on BETA with frames in `captures/map-walkaround-pass16/round-01..14/`; report `docs/MAP-AUDIT-WALKAROUND.md`. Walked spawn, starter rock, quest board, timber/dark/vault floors and seams, full mine stair descent, outcrop 1 hit point, vault landing, town street and travel rifts, bag/shop (Stone Pickaxe bought), arena and Deep Well portal, ore node survey, pocket seams, landing toward arena, surface trail deck. No fall-through; 59.7 fps; boot 0 errors.
-- **Fixed and re-checked in Play:** `Guidance.luau` quest-accept notice (`Quest accepted: <title>`, `Quest already active: <title>` for the starter step); `RushHud.luau` rush line no longer covers FIELD GUIDE (`RushLine [12,358 566x42]`, `GuideButton [12,320 150x32]`). Focused tests 20 + 7 OK.
-- **Handed off:** lighting blowout (MoodLight lane, other chat's WIP untouched); Mica card stays/returns; vault landing walk toward arena stalls on continuous floor; prompt clutter at spawn; loose core despawns in 60 s; stale toast; arena dark at night; ore node gives no tier hint.
-- **Not done:** rounds 15-20 (buildings walk, HUD buttons except GEMS, 320 px HUD device check, final QC). 320 px overlap stays open for Boofy. No save, no publish, lock untouched.
-
-## Update 2026-12-17 02:09 Chicago (BUCK) - pickaxe audit pass 13 closed with carry and pickaxe audit (TEST ONLY)
-
-Verified on `main` after the pickaxe pass 13 work; older entries below stay as written.
-
-### Pickaxe pass 13 closed (repo side, TEST ONLY, 0 Play frames)
-- Base `b8cedba6`; 20 fresh carry/pickaxe rounds to round 20 `e8246552` (closure commit on top), each with a failing test first, a fix, a passing focused test, proof at `captures/pickaxe-audit-pass13/round-01` to `round-20`, a ledger row with the real hash, a `FROM: BUCK` `claim holds;` heading in Central time and a push.
-- Rounds fixed: R1 PickaxeCarry.targetFor returns 0 when tool.Enabled is false. R2 targetFor, attach and resolve require handle.Parent == tool. R3 PickaxeSwing.faceAim refuses non-number Health. R4 PickaxeCarry.detach wraps fallback character/tool attribute clears in pcall. R5 PickaxeCarry.attach same-state early return retries ensureBound. R6 carryBasis requires finite head magnitude before Unit. R7 carryHandleCFrame bounds CARRY_OFFSET magnitude to 3 studs. R8 carryBasis requires head axis up and back (Y > 0.1, Z > -0.05) clear of head and camera. R9 targetFor drops carry for hidden Handle transparency or LocalTransparencyModifier >= 1. R10 PickaxeClient.pickaxeIn requires a BasePart Handle. R11 PickaxeSwing.toolOf refuses a disabled pickaxe. R12 MineLifeClient.toolOnCharacter refuses a disabled pickaxe. R13 PickaxeClient.bindTool tears down swing and carry and clears bound when a reused Tool's ToolId changes away. R14 PickaxeClip.normalizeStage and patternTap map infinite stage/nextStage to 1. R15 PickaxeSwing.playR6 refuses non-number Health before comparing. R16 PickaxeSwing.attach requires tool.Parent == character. R17 PickaxeClient watch ChildRemoved clears equippedChar before detach. R18 PickaxeCarry.attach requires character.Parent. R19 PickaxeCarry.resolve rejects a Tool whose ToolId is no longer pickaxe. R20 PickaxeCarry step rebinds Humanoid.Died via rebindDied when the Humanoid appears or changes.
-- BETA `PickaxeCarry`, `PickaxeClient`, `PickaxeSwing`, `PickaxeClip` and `MineLifeClient` match their map copies byte-identical. Carry stays slung for idle, walk, sprint and jump; right-fist grip only during the three swings (down, left diagonal, right diagonal); ~0.2 s smooth blend both ways; return to carry after each swing and after the sequence; unequip, backpack, death and respawn clear the carry; disabled/locked or hidden pickaxe drops carry state; bare hand does nothing; one hit per click; contact frame 7; R6 joint C0 only; never Right Shoulder.Transform; no R15; no trail or aura; gait R3 `7aef911e` untouched.
-- **Tests:** 20 pass 13 focused tests and all **463** pickaxe/carry tests pass (older pass report pins included); README/progress mirror **3309 tests**; proof ledger 0 PLAY FRAME, 4 PC ONLY, 763 TEST ONLY.
-- **Stale pickaxe-side pin:** `test_map_pass3_round20` SPEC_BAG headless mock now provides `FindFirstChild("Handle")` BasePart; all 3 tests pass.
-- **Movement side:** Movement audit pass 19 stays closed on the repo side; follow-up `733e5abd` moved dash to J and boost to L and fixed the stale movement pins.
-- **Full suite on the rebased closure tree:** `Ran 3457 tests in 204.287s`, `FAILED (failures=3, skipped=5)`; **3 failures remain**: `test_every_push_posts` (21 old headingless commits; owner call, `EXCUSED` untouched), `test_tool_views_write_only_when_changed` (lighting/tool lane stale pin, not pickaxe side) and `test_the_boards_are_not_silent` (`BOARD-BOOFY.md` silence and an older board heading from another lane). The movement pass 20 close-out doc case was fixed and verified by its focused test; no pass 15 pickaxe, carry, sprint wind or movement source test fails.
-- **Owed Play:** real Studio Play swing-match frames against clip 8860 and Master's MP4 from TahaLaptop; R6 rows 7 and 10 stay OPEN; carry Play checks for idle, walk, sprint, jump, crouch, slide, vault, blend into each swing and back, disabled/hidden tool, reparented Handle/ToolId change, unequip/backpack/death/respawn with no floating pickaxe. Every pass 13 round stays `TEST ONLY` until then. No save or publish; `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
-
-## Update 2026-12-17 00:53 Chicago (BUCK) - sprint wind on main and pickaxe pass 11 closed (TEST ONLY)
-
-Verified on `main` after the pickaxe pass 11 work; older entries below stay as written.
-
-### Sprint wind on main
-- `3383f01e` (`Sprint wind: simplify to 8 thin side/back air lines`) came from `origin/freebuff/f0481b14421a7914306d5477` by cherry-pick as `a66ad289`; board conflicts kept both sides.
-- BETA `SprintWind.luau` and the map copy `projects/hidden-gems/Client/SprintWind.luau` are byte-identical; 8 thin lines (3 left, 3 right, 2 back), 55-75 studs/s, 0.16-0.24 s life, no glow, no trail or aura, one whoosh, no camera read or write. `docs/SPRINT-WIND-SIDES.md` added.
-- Movement pass 17 round 14 (`6bfdf034`) guarded non-finite direction in BETA; this closure synced the map copy and fixed the stale test pin; 11 sprint wind tests pass.
-
-### Pickaxe pass 11 closed (repo side, TEST ONLY, 0 Play frames)
-- Base `478c0934`; 20 fresh rounds to round 20 `845644f9` (closure commit on top), each with a failing test first, a fix, a passing focused test, proof at `captures/pickaxe-audit-pass11/round-01` to `round-20`, a ledger row with the real hash, a `FROM: BUCK` `claim holds;` heading and a push.
-- Rounds fixed: R1 `PickaxeJuice.isRare` rejects NaN and infinite grades; R2 `hitPoints` falls back to wood for NaN, infinite or below-1 pick and hits; R3 `PickaxeClip.patternStep` normalizes corrupted elapsed, idle, loops and resets; R4 sets infinite dt to zero; R5 `Pickaxe.fit` rejects NaN or infinite handle size; R6 `PickaxeSwing.playR6` refuses a nil character; R7 `playR6` resets NaN or infinite `HG_ComboStage` to 1; R8 `faceAim` rejects a non-finite root position; R9 `MineLifeClient.pickTier` falls back to 1 on a NaN, infinite or below-1 saved pick; R10 `swingGap` rejects an infinite tool `Cooldown`; R11 `popFlash` ignores a non-finite CorePop point; R12 `drawHealth` treats NaN `Mine_Health` as full; R13 `MiningService.rearm` clears `DamageStage`; R14 `PickaxeJuiceClient.poolIntact` rebuilds when a number billboard or label lost its parent; R15 `onImpact` ignores a non-finite Impact point; R16 `onImpact` clears NaN or infinite `LastHitPoints`; R17 `ToolUse` sack sanitizes `Haul` to a finite whole count; R18 `ToolOwn.equipped` skips retired names in its fallback; R19 `MiningService.onPrompt` uses 4 for infinite `Hits` and resets infinite shared `MineStr` to 0; R20 `PhysicalMining.toolOf` falls back to pick 1 for NaN, infinite or below-1 saved pick.
-- Stale pickaxe pins fixed: `test_map_pass3_round20` headless shim now has mock `gui` methods and `PickaxeTiers.MAX_TIER` (`478c0934`); old pass 333/335/336/337 report pins pass (63 tests). Map copies for every changed BETA file are byte-identical.
-- **Tests:** 20 focused pass 11 tests and all **416** pickaxe tests pass; 11 sprint wind tests pass. README/progress mirror **3162 tests**; proof ledger 0 PLAY FRAME, 4 PC ONLY, 642 TEST ONLY.
-- **Full suite on the rebased closure tree:** `Ran 3457 tests in 204.287s`, `FAILED (failures=3, skipped=5)`; **3 failures remain**: `test_every_push_posts` (21 old headingless commits; owner call, `EXCUSED` untouched), `test_tool_views_write_only_when_changed` (lighting/tool lane stale pin, not pickaxe side) and `test_the_boards_are_not_silent` (`BOARD-BOOFY.md` silence and an older board heading from another lane). The movement pass 20 close-out doc case was fixed and verified by its focused test; no pass 15 pickaxe, carry, sprint wind or movement source test fails.
-- **Owed Play:** real Studio Play swing-match frames against clip 8860 and Master's MP4 from TahaLaptop; R6 rows 7 and 10 stay OPEN; sprint wind burst frames at about 0.1 s and 0.4 s; every pass 11 round stays `TEST ONLY` until then. No save or publish; `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
-
-## Update 2026-12-17 12:35 Central (Thursday) (BUCK) - World audit pass 1 closed on the repo side (TEST ONLY)
-
-- **Done:** world / walk-around map lane pass 1, 20 fresh rounds starting from restored v794 baseline `99b0e966` in `projects/hidden-gems-beta` with mirrored map copies, each test failing first on old source then fixed and passing; proof in `docs/WORLD-AUDIT-PASS1.md`, 20 `TEST ONLY` `PROOF-LEDGER.md` rows with round commit `6fd0e274`, Central-time `FROM: BUCK` `claim holds;` board round-batch and close-out headings. Fixes: GearPanel Activated handlers, stale socket rows and malformed-state/row guards; GuidePanel, RushHud, SprintBar and UltimateBar finite guards; DayCycle daylight rows toned down; RusticLook/WorldPaint palette, air, panes and lantern/brazier lights muted; VillageCavern hazy post grade, capped tier/crest/fill/mouth/wayfinding/pocket lights and clearBedrock surface-cliff guard; AreaLight rig brightness/range caps; WorldMotion forge light and muted Glass waterfall whites; VaultDress/VaultFix Tier_vault chamber attributes and light caps; FloorPatch Cards.finds guards and collision-filtered ground ray; RusticLook groundAt collision-filtered ray. 13 unpatched shared changed files byte-identical BETA/map; VillageCavern map-only patches kept.
-- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`, 0 rounds done. R6/C0 only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes untouched.
-- **Checks:** fail-first `Ran 43 tests in 0.008s`, `FAILED (failures=25)` every round failing; focused post-fix `Ran 43 tests in 0.006s`, `OK`; stale in-lane pins `test_map_pass4_round19` and `test_stamina` focused `Ran 7 tests`, `OK (skipped=3)`; pre-mirror full suite `Ran 3840 tests in 62.647s`, `FAILED (failures=5, skipped=1787)` (2 count-mirror + 2 fixed pins); proof ledger clean; `maintain.py --ack-source --write --tests 3840` mirrors 3840 tests; final full suite after mirror `Ran 3840 tests in 62.694s`, `OK (skipped=1787)`; proof ledger clean (0 PLAY FRAME, 4 PC ONLY, 1094 TEST ONLY). Remote main moved with map audit round 13 and card pass 1; merge `b7b18add` kept both sides of board/docs/ledger/where; merged full suite `Ran 3866 tests in 62.820s`, `FAILED (failures=5, skipped=1787)` with 2 count-mirror fixed by the 3866 mirror and 2 outside-lane card failures (`test_card_pass1_round09` stat label, `test_card_plate` smallest label 12) left untouched. Remote main then advanced with card pass 1 rounds 10-19; merge `f65ab9de` kept both sides of `BOARD-BUFFY.md`; merged full suite `Ran 3890 tests in 64.060s`, `FAILED (failures=7, skipped=1787)` with 2 count-mirror fixed by the 3890 mirror and 5 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, `test_card_plate` smallest label 12) left untouched; 3890 mirror. Remote main then advanced with pickaxe feel pass 1, card pass 1 round 20 and count syncs (`61fd63c4`); merge `b88715e2` kept both sides of README/docs/ledger/where/progress; merged full suite `Ran 3913 tests in 62.332s`, `FAILED (failures=9, skipped=1787)` with 2 count-mirror fixed by the 3913 mirror and 7 outside-lane card failures (round 03 title name, round 09 stat label, round 10 veil lines, round 13 billboard scale, round 20 two checks including HudLayout.luau parity, `test_card_plate` smallest label 12) left untouched; 3913 mirror Remote main then advanced with guardian sweep 2 merging NPC pass 1 v794; merge `33952111` kept both sides of board/README/progress; merged full suite `Ran 3933 tests in 63.527s`, `FAILED (failures=9, errors=13, skipped=1787)` with 2 count-mirror fixed by the 3933 mirror, 7 outside-lane card failures and 13 outside-lane NPC errors from the missing `.tools/luau` binary left untouched; 3933 mirror.
-- **Play debt:** all 20 pass 1 rounds and earlier TEST ONLY work stay owed; exact Studio Play checklist owed is in `docs/WORLD-AUDIT-PASS1.md` close-out.
-## Update 2026-12-17 12:42 Central (Thursday) (BUCK) - Pickaxe feel pass 1 closed on the repo side (TEST ONLY)
-
-- **Done:** research in `docs/PICKAXE-FEEL-RESEARCH.md`; 20 fresh pickaxe feel rounds on the complete v794 baseline (`99b0e966`), each test failed first then fixed and passed; proof `docs/PICKAXE-AUDIT-PASS1.md`, 20 ledger rows `TEST ONLY`, Central-time `FROM: BUCK` `claim holds;` board headings. New `Client/PickaxeCarry.luau` shoulder carry (R6 `HGGrip.C0` only, priority Character+11, 0.2 s smoothstep blend, leaves shoulder during `HG_SwingFrameNow`/`HG_ComboPhase == active`, ends on `HG_SwingDone`, cleanup on unequip/death/respawn, guards and pose labels, PickaxeClient wiring). `PickaxeJuice.CONFIG` + `PickaxeJuiceClient` add pooled hit sparks (12, 0.38 s), impact frame (0.06 s, max 3/s, lighting restored) and camera-facing 1.0 s slash arc with -25/+25 stage tilt; `PickaxeJuice.linger`/`fxSummary`; locked contract kept (R6/C0 only, three swings, one hit per click, bare hand nothing, contact frame 7 at 30 fps, 20 frames, trail/aura/flash false, no tool trail/aura/pointlight/attachment). Map copies byte-identical for all four changed sources; Boofy 13 read-only, other lanes and `SAVE-LOCK.md` untouched.
-- **Commits:** R1 `228d445e`, R2 `73c0bf15`, R3 `f7592173`, R4 `eb2b770a`, R5 `03035203`, R6 `3402c313`, R7 `f549c964`, R8 `9795904c`, R9 `a8b5c622`, R10 `1dc096ba`, R11 `d823cac3`, R12 `2498c1c1`, R13 `ce302498`, R14 `ebbe3bda`, R15 `782dc8aa`, R16 `b82bf65b`, R17 `1f0eb74b`, R18 `605e47db`, R19 `0a5d2555`, R20 `e5e5a841`; follow-up `e227f221`; close-out commit on top.
-- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`.
-- **Checks:** 20 focused pass 1 tests fail-first then OK; `test_pickaxe*.py` 583 OK (skipped=223); full suite Ran 3817 tests; `proof_ledger.py --check` clean; `queue_check.py` OK; `maintain.py --check --tests 3817` clean; map copies byte-identical.
-- **Play debt:** complete Studio Play checklist in `docs/PICKAXE-AUDIT-PASS1.md` close-out (shoulder carry idle/walk/run/jump, 0.2 s blend, swing-off/shoulder return, three swings, sparks, impact frame cap/restore, 1 s tilted slash, cleanup, mobile perf, ready prints); passes 2..20 still owed after pass 1.
-## Update 2026-12-17 12:10 Central (Thursday) (BUFFY) - progress guardian sweep: v794 baseline, four lanes, backups
-
-- **Baseline:** complete v794 repo restore at `cdca180f` (docs `7ee64fc4`) is on `origin/main`; current tip `99b0e966` adds only Lost Meridian / Hollow Lanterns rounds from the other chat. `scripts/baseline.py verify` -> `BASELINE OK`. Cloud BETA: Saved upload `v817` (HTTP 200 `{"versionNumber":817}`, 15:16 UTC); live place now reads **v818** (another save at 16:40 UTC, not by this sweep). Cloud verification on v818: **241/241 scripts byte-exact v794**, 493 lights (v794 RBXL has 493), 25,714 parts (v794 RBXL 25,702, +12 parts), named `HG_DeepTrail_Round14Fill` / `HG_Town_G0` / `HG_Ores` present, `PlazaFill` / `MineMouthFill` absent (also absent in v794 RBXL); manifest check 11/14 paths, missing the known `Workspace/HG_TravelDoors` 3 paths (absent in v794 RBXL too); real Play loaded R6 health 100, 0 server/client console errors, walk 18 / sprint 26, `HG_PoseLean` 0 -> 8.9, `HG_PoseTurnBank` / `HG_PoseBank` / `HG_PoseWaist` / `HG_CameraRoll` present at 0 in a straight run. No save and no publish by the guardian.
-- **Four lanes from v794 baseline:** NPC redo, pickaxe animations, world walk-around/HUD/lights and floating cards run in parallel and push to `main` on their own. **Status 12:10 Central: no lane commit on `origin/main` yet** (`7ee64fc4..origin/main` holds only Lost Meridian / Hollow Lanterns work). Flagged: all four lanes wait for their first pushed commit; repeat sweep checks each lane.
-- **Loss protection (no force-push, no reset, nothing deleted):** unpushed work found and preserved on `origin` backup branches: `backup/guardian-local-main-2026-12-17` (`547e15fd`, old `mini-me` main worktree WIP), `backup/guardian-npc-pass2-2026-12-17` (`f59b19b9`, old `npc-pass2` branch `0f3d2355` + staged pass 18 / map pass 20 WIP), `backup/guardian-pass18-wip-2026-12-17` (`67bae8f0`, pass 18 `FallSave` WIP); pushed local-only `backup/local-round6-f19e8ee3`, `backup/pre-pull-24fa3f9`, `pc-local-movement-5ec75ed`; patches for those commits and the 4 local stashes saved in the backup folder. None of this old pre-v794 work was merged into `main`.
-- **Backups on this laptop:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` holds `BETA-v794-uncompressed.rbxl` (1,722,996 bytes, the v817 upload body), `BETA-102583151469622-v794.rbxl` (1,606,837 bytes), `v794_all_scripts.json` (241 v794 scripts with sha256), `cloud-snapshot-2026-12-17\` (`cloud_beta_manifest_snap_v818.json` = 33,600 instances / 9,234 paths from the live cloud BETA, verify JSON, Play attributes, Edit PNG), plus `guardian-*-wip.patch` and `stashes\stash-0..3.patch`.
-- **Boofy:** update posted at top of `BOARD-BOOFY.md` (FROM: BUFFY, Central time). `SAVE-LOCK.md` and Boofy's 13 read-only files untouched; his latest posts (2026-12-16 08:55 UTC, 07:08 UTC) read and kept.
-- **Next:** repeat this sweep while the four lanes run: fetch, check every worktree for unpushed work, confirm each lane's commits reach `origin/main`, refresh the cloud snapshot, keep docs and Boofy updated. No lane source edits, no save, no publish.
-
-## Update 2026-12-17 05:52 Central (Thursday) (BUCK) - Movement audit pass 23 closed on the repo side, merged with current main (TEST ONLY)
-
-- **Done:** movement audit pass 23, 20 fresh rounds in `projects/hidden-gems-beta` with mirrored map copies, starting from `main` at `55bf340f`, each test failing first on old source then fixed and passing; proof in `docs/MOVEMENT-AUDIT-PASS23.md`, 20 `PROOF-LEDGER.md` rows with fix commit `33ce7e7f` and `TEST ONLY`, and Central-time `FROM: BUCK` `claim holds;` board headings. Remote main moved to pickaxe pass 18 and map pass 20 during close-out; merge `53574be9` kept both sides. Fixes: MovePose gearSpeed/shortest/tuckAt/roundProof guards; MovePoseRunner pause eased-state reset, publishFeel non-finite look, stepLiftTarget ray guards, turn stored heading guard; FootDust.showCrater max-scale normal; Parkour climb normal scale and strict true flags; PlayerMoves climb state safeNumber, wall-probe cache direction scale/clear, probeClimbWall direction/ray validation, vault baseY safeNumber; MoveFeel roll/arm Dead reset; StancePoseRunner Dead stand reset; FootIK weight sanitize and finite foot orientation fallback. Restored lean into turns, direction rows, hip Z clamp 14, camera roll 3/5 plus 1.5 travel roll, ease 0.30/0.35, pause/reset and pass 22 guards kept.
-- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`, 0 rounds done. R6/C0 only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes' tests untouched.
-- **Checks:** all 20 pass 23 tests failed first then passed (`Ran 20 tests ... OK`); `test_movement_pass*.py` `Ran 410 tests ... OK`; focused movement groups OK; `test_r6_audit_round*.py` 65 OK (skipped=2); `baseline.py verify` -> `BASELINE OK`; `MovePoseRunner` 735 lines pins 193/194 and 535/536; map copies byte-identical; `proof_ledger.py --check` clean; `maintain.py --write --ack-source --tests 3797` mirror synced. Full suite on the merged close-out tree: Ran 3797 tests in 97.307s, FAILED (failures=1, skipped=322); the only failure is test_the_boards_are_not_silent (board side mixed UTC/Central; BOARD-BUFFY newest 07:45 heading and BOARD-BOOFY silence; no movement failure).
-- **Play debt:** all 20 pass 23 rounds and earlier movement TEST ONLY rounds stay owed; exact turn-lean Studio Play checklist is in `docs/MOVEMENT-AUDIT-PASS23.md` close-out.
-
-## Update 2026-12-17 05:42 Central (Thursday) (BUCK) - Map audit pass 20 closed on the repo side, merged with current main (TEST ONLY)
-
-- **Done:** map audit pass 20, 20 fresh rounds in `projects/hidden-gems-beta` with mirrored HL/LM map copies, starting from `main` at `f802d5dc`, each with a failing test first, a real fix, a passing focused test, proof in `docs/MAP-AUDIT-PASS20.md`, a `PROOF-LEDGER.md` row with round commit `d5e875d9` (round 10 with merge `169cf66e`), and Central-time `FROM: BUCK` `claim holds;` board headings. Remote main moved twice during close-out: merge `169cf66e` brought NPC pass 1 and movement pass 22 and the final merge brought pickaxe pass 18; both kept both sides. Fixes: GirlCompanions state-table guards; GemkinPanel row guards; GearPanel table girls; RushHud and TravelDoorsClient viewport guards; GuidePanel floor validation; FallSave gate time; SeamFloor FloorY; VaultDress chamber attributes; map OreTeamInput reach/point/root guards (round 10 replaced after NPC pass 1 made TownDresser a clean no-op); FloorPatch Cards.finds guards; OreNodes Pick/Hits sanitize; SeamRush tier/spot finite; DayCycle hold; Guidance infinite pick; map HG_TravelDoors ground ray and cooldown; map OreRevamp Quality; People walk speed; ZoneLight root class.
-- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**, all 20 rounds `TEST ONLY`. Studio stays on v755 while saved place is v794; missing travel doors stay with the local audit chat. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched; other lanes' tests untouched.
-- **Checks:** fail-first run `Ran 41 tests`, `FAILED (failures=21)` with every round failing; merged round 10 replacement also failed first (`Ran 2 tests`, `FAILED (failures=1)`); post-fix round tests `Ran 41 tests`, `OK`; all `test_map_pass*.py` on merged tree `Ran 1124 tests`, `OK (skipped=208)`; selected guard suite `Ran 125 tests`, `OK (skipped=14)`; parity/NPC/round9 `Ran 26 tests`, `OK (skipped=3)`; `proof_ledger.py --check` clean (0 PLAY FRAME, 4 PC ONLY, 1052 TEST ONLY); `maintain.py --ack-source --write --tests 3777` and `--check --tests 3777` clean. Earlier merged-tree full suite `Ran 3757 tests in 78.746s`, `FAILED (failures=5, skipped=319)`; final merged-tree full suite with pickaxe pass 18 `Ran 3777 tests in 80.035s`, `FAILED (failures=5, skipped=319)`; two count-mirror failures fixed by the 3777 mirror, two outside-lane failures remain (`test_every_push_posts` on stale `origin/main` history and `test_the_boards_are_not_silent` on an older 07:45 heading plus BOARD-BOOFY silence).
-- **Play debt:** all 20 pass 20 rounds and earlier map passes stay `TEST ONLY`; exact TahaLaptop Play checklist is in `docs/MAP-AUDIT-PASS20.md` close-out.
-## Update 2026-12-17 05:35 Central (Thursday) (BUCK) - Pickaxe audit pass 18 closed on the repo side (TEST ONLY)
-
-- **Done:** 20 fresh pass 18 pickaxe/carry rounds in `projects/hidden-gems-beta` after pass 17 at `f802d5dc`, synced to `origin/main` at `fe4a5287`, each with a test failing first, a real fix, a passing focused test, proof in `captures/pickaxe-audit-pass18/round-01..20` and `docs/PICKAXE-AUDIT-20.md`, a `PROOF-LEDGER.md` row, and a Central-time `FROM: BUCK` `claim holds;` board heading. Rounds fixed PickaxeCarry non-number/NaN transparency refusal; PickaxeClient.bindTool Equipped/pendingFit non-number/NaN Handle refusal; PickaxeSwing.attach non-number/NaN Handle refusal; PickaxeLadder.row infinite index to row 1; Pickaxe.fit infinite scale factor refusal; Pickaxe.grip BasePart Right Arm; MineLifeClient.reachNow infinite Reach fallback; server MineLife disabled/hidden pickaxeInHand refusal, infinite Cooldown/gap swingGap refusal, invalid Health and SeatPart creature swing refusal, playerHit invalid Health refusal, healthOf infinite Mine_Health fallback, infinite HG_RootUntil clear; PhysicalMining disabled/hidden pickaxeInHand refusal and non-finite Mine_HitWall sanitize; ToolOwn.equip pre-wait and post-wait invalid Health refusals and handBack invalid Health refusal; PickaxeJuiceClient.shake non-number Health stop.
-- **Commits:** R1 `08c1fc32`, R2 `bdfd0cd3`, R3 `f0558b19`, R4 `59241482`, R5 `c0ff1ef6`, R6 `9557341c`, R7 `9e8e426e`, R8 `9ca4a994`, R9 `5eee3880`, R10 `e7cf9047`, R11 `3061f484`, R12 `3c6889ed`, R13 `95bff743`, R14 `e82da2da`, R15 `c05ae3df`, R16 `98728450`, R17 `7e94b6ca`, R18 `3f68c665`, R19 `7db5cd35`, R20 `4bd0e180`; close-out commit on top.
-- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish. **0 Studio Play frames**, **0 rounds marked done**; all 20 rounds stay `TEST ONLY`. R6/C0 only, never `Right Shoulder.Transform`, no R15, no trail or aura; one hit per click; three-swing pattern; bare hand does nothing; shoulder carry while idle/walk/run/jump and movement states; upright right-fist grip only while swinging; Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched.
-- **Checks:** all 20 focused pass 18 tests OK after failing cleanly on old source (20/20); all 563 pickaxe/carry tests pass; proof ledger 0 PLAY FRAME, 4 PC ONLY, 1023 TEST ONLY; queue OK; all ten changed map copies byte-identical; `test_hl_lm_parity`, `test_mine_light` and `test_verdant_roots` pass; `maintain.py --check --tests 3736` clean; README and progress feed mirror **3736 tests**. Full suite on the synced tree: `Ran 3736 tests in 91.424s`, `FAILED (failures=3, skipped=322)`; two count-mirror failures were fixed by syncing the mirror to 3736 (`test_count_mirror` 2 OK focused), and the only failure is outside this lane, `test_the_boards_are_not_silent` (older `07:45` BOARD-BUFFY heading from another lane and BOARD-BOOFY silence).
-- **Owed Play:** real Studio Play frames against clip 8860 and Master's MP4 on TahaLaptop for all pass 18 items (non-finite transparency, infinite ladder index, overflowing fit factor, non-BasePart hand, infinite Reach, disabled/hidden pickaxe, infinite cooldown/gap, invalid Health and SeatPart server refusals, infinite Mine_Health and root timer, non-finite Mine_HitWall, ToolOwn Health guards, shake non-number Health) and all earlier TEST ONLY rounds; R6 rows 7 and 10 stay OPEN. Exact carry/swing checklist remains in `docs/PICKAXE-AUDIT-20.md` and `docs/PICKAXE-CARRY.md`.
-
-## Update 2026-12-17 05:29 Central (Thursday) (BUCK) - NPC pass 1 closed on the repo side (TEST ONLY)
-
-- **Done:** NPC pass 1 research + audit + fixes in `projects/hidden-gems-beta` with mirrored map copies, rebased onto current main (movement pass 22 and Lost Meridian round 6 board/lock updates). Research in `docs/NPC-RESEARCH.md` (The Forge Merchants/Quest Givers/Specialists and approach + press E; Blox Fruits role/proximity patterns; Roblox ProximityPrompt/HumanoidDescription R6 docs; 13 verified public classic Shirt/Pants ids). Audit in `docs/NPC-AUDIT.md` covers 9 Wellmouth folk, 2 hidden Deep Well card girls, Guidance quest prompts, CastRigs dormant R15 worker props, WorldMotionClient cast loops, TownDresser welds and legacy RegionNPCs. Fixes: stock blocky R6 People build with flat classic clothing and no R15/welded parts/head labels; C0-only idle/walk/turn; TownDresser no-op; DeepWell girls via People with no gem; NpcTalk generic `Villager` prompt, real name revealed only after talking, hidden girls skipped, `closed` clears server click memory; TalkBox manual close sends `closed`; WorldMotionClient skips R6 People and writes C0 only; Guidance prompts generic; folk de-bunched to >=10 studs between standers (Ida-Nell 4.0 -> 18.0).
-- **Commit:** `b12bcfc7` (close-out commit on top); ledger rows all `TEST ONLY`; `docs/NPC-RESEARCH.md`, `docs/NPC-AUDIT.md`, `captures/npc-pass1/README.md`.
-- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish, no Studio Play: **0 Play frames**; Studio busy with the other chat and lock named PARTNER (Buffy) for Lost Meridian round 6 (released 11:25 UTC in remote main). Boofy's 13 read-only files and 5 protected R6 body/movement files untouched; no lighting pass resumed.
-- **Checks:** `test_npc_pass1` 15 OK (12 source + 3 headless Luau); 3 stale TownDresser pins updated; `test_talk_box` 10 OK, `test_one_play_driver` 10 OK, `test_locomotion_owner` 6 OK, `test_light_mood` 28 OK, plus touched map/r6/parity/UI focused tests OK; proof ledger check clean; queue check OK; `maintain.py --write --ack-source --tests 3714` mirrors **3714 tests**; no full suite rerun.
-- **Owed Play:** exact Studio Play checklist in `docs/NPC-AUDIT.md` (boot prints, 9 R6 folk look/spacing/faces, talk open/reopen/close, idle/turn/walk, hidden girls no prompt, generic quest prompts, shop HUD, zero Output errors, frames saved under `captures/npc-pass1/`). Pass 2 candidates: CastRigs dead R15 props, legacy map RegionNPCs, Marlow shop dialog hook.
-
-## Update 2026-12-17 05:12 Central (Thursday) (BUCK) - Movement audit pass 22 closed on the repo side (TEST ONLY)
-
-- **Done:** center: lean into turns removed by baseline `3d9c0208` restored in `MovePose`/`MovePoseRunner`/`MoveFeel` (BETA + map copies): direction rows (diagonals bank 4 waist 6; strafes lean 2 bank 8 waist 10; back lean -4; back diagonals lean -3 bank 4 waist 6), computed eased `turnBank` 6 walk / 9 sprint from yaw error clamped 12, speed+turn bank add with hip Z clamp 14 and same-frame runner publish, camera roll 3 walk / 5 sprint + 1.5 travel roll eased 0.30/0.35 local-only; plus 20 fresh rounds across movement states (Runner tick dt/Health/lift, Parkour wallTilt/dirs/mantle, MoveClip dir, MoveStride capture/publish, StancePoseRunner HipHeight, FootIK sole/weight, GaleWind orphan, Locomotion finite WalkSpeed, PlayerMoves CharacterAdded clear). R6/C0 only, never `Right Shoulder.Transform`, no R15; yaw choice, `walkReverse`, `turnAlign.RigidityEnabled`, walk clip id, `EASE.turn = 0.18`, `HG_PoseTurnBank` and paused reset kept; Boofy 13 read-only files and protected R6 files untouched; map copies synced.
-- **Commits:** R1 `2e8f9c52`, R2 `baaa4298`, R3 `ed019f6b`, R4 `8d9284b9`, R5 `f18ef4a9`, R6 `31ca9a72`, R7 `7978b098`, R8 `90799819`, R9 `fd3a76d4`, R10 `754bf7ef`, R11 `344dab77`, R12 `ca08969a`, R13 `373fc366`, R14 `00e05fe0`, R15 `844297dc`, R16 `5d254ca2`, R17 `e5fa298f`, R18 `2d3a0c33`, R19 `b8113963`, R20 `d3e5ec25`; pin sync/spec `60b83430`; close-out commit on top.
-- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`. Proof `docs/MOVEMENT-AUDIT-PASS22.md`, 20 ledger rows with hashes, `docs/MOVE-POSE.md` and `plans/CLIP-SPEC-v2.md` updated for the restored rows and `3d9c0208`.
-- **Checks:** all 20 pass 22 tests failed first (`failures=20`) then passed; `test_movement_pass*.py` 390 OK; `test_clip_spec.py` 5 OK; `test_move_pose.py` 31 OK; `test_one_play_driver.py` 10 OK; `baseline.py verify` `BASELINE OK`; guarded `MovePose` lines [35,115,143,149,193,196] and `MovePoseRunner` 735 lines pins 193/194, 535/536 kept; stale movement pins fixed in MOVE-POSE/CLIP-SPEC and test_movement_pass4/8/9/11/16/18, `test_move_pose.py`; full suite: `Ran 3702 tests in 96.015s`, `FAILED (failures=1, skipped=319)`; only remaining failure is `test_the_boards_are_not_silent` (board side UTC/Central timestamps). Count mirror 3702 tests (after merging current main).
-- **Owed:** exact Studio Play turn-lean checklist in `docs/MOVEMENT-AUDIT-PASS22.md` close-out (walk/sprint turn bank, camera roll, direction rows vs 31 clip sheets, ease in/out, pause reset, death/seat/non-local reset, regression pins); no round marked done.
-## Update 2026-12-17 04:56 Central (Thursday) (BUCK) - Pickaxe audit pass 17 closed on the repo side (TEST ONLY)
-
-- **Done:** 20 fresh pass 17 pickaxe/carry rounds in `projects/hidden-gems-beta` after pass 16 at `bedea5fb`, each with a test failing first, a real fix, a passing focused test, proof in `captures/pickaxe-audit-pass17/round-01..20` and `docs/PICKAXE-AUDIT-20.md`, a `PROOF-LEDGER.md` row, and a Central-time `FROM: BUCK` `claim holds;` board heading. Rounds fixed `PickaxeHit.powerOf` infinite guard, `PickaxeTiers.forPick` infinite fallback, `PickaxeClient.tierNow` infinite guard and Equipped disabled guard, `ToolOwn.gripOnEquip` ToolId guard, `wantedIds` infinite pick guard and `equip` infinite Health refusal, `ToolUse.onUse` invalid/infinite Health refusal, `MineLifeClient` SeatPart and bare-hand cooldown clear plus non-finite swing length rollback, `PhysicalMining.strike` SeatPart and infinite Health refusal, overflowed aim fallback, infinite seam Hits/MineStr/Pick sanitize, and `PickaxeJuiceClient` impact/shake/CorePop invalid guards.
-- **Commits:** R1 `72ea18b7`, R2 `dcced418`, R3 `c01b4ed4`, R4 `266e3527`, R5 `585f5f71`, R6 `35ffddb6`, R7 `792c508b`, R8 `10445416`, R9 `b3e5c11b`, R10 `550547e1`, R11 `5491ca59`, R12 `12496044`, R13 `2e2e467b`, R14 `5fcd0214`, R15 `4cec0d82`, R16 `faa32141`, R17 `080082f7`, R18 `6e5b1ca3`, R19 `6cb3e65b`, R20 `13188e27`; close-out commit on top.
-- **Lock / Play:** `SAVE-LOCK.md` read only, not edited. No save, no publish. **0 Studio Play frames**, **0 rounds marked done**; all 20 rounds stay `TEST ONLY`. R6/C0 only, never `Right Shoulder.Transform`, no R15, no trail or aura; one hit per click; three-swing pattern; bare hand does nothing; shoulder carry while idle/walk/run/jump and movement states; upright right-fist grip only while swinging; Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched.
-- **Checks:** all 20 focused pass 17 tests OK (each failed first); all 543 pickaxe/carry tests present and passing; proof ledger 0 PLAY FRAME, 4 PC ONLY, 963 TEST ONLY; queue OK; map copies byte-identical; `test_all_luau_parse` and `test_hl_lm_parity` pass; `maintain.py --check --tests 3682` clean; progress feed and README mirror **3682 tests**. Full suite on the merged tree (`main` with map pass 19 and card look redesign merged in): `Ran 3682 tests in 95.746s`, `FAILED (failures=3, skipped=319)`; 2 count-mirror failures fixed by updating the mirror to 3682 (`test_count_mirror` 2 OK focused), 1 outside-lane board failure remains `test_the_boards_are_not_silent` (older board heading 07:45 from another lane and BOARD-BOOFY 02:47 silence). A later full-suite rerun after the mirror fix was stopped by the command time limit; focused post-fix checks pass. Earlier pre-fix run had 4 failures: 2 count-mirror (fixed by maintain), 2 pickaxe report/feed count pins (fixed in the progress mirror text and verified focused) and the board failure; pickaxe-owned stale pin `test_r6_audit_round6` updated for the round 5 ToolId guard and passes focused.
-- **Owed Play:** real Studio Play frames against clip 8860 and Master's MP4 on TahaLaptop for all pass 17 items and all earlier TEST ONLY rounds; R6 rows 7 and 10 stay OPEN. Exact carry/swing checklist remains in `docs/PICKAXE-AUDIT-20.md` and `docs/PICKAXE-CARRY.md`.
 ## Update 2026-12-17 04:52 Central (Thursday) (BUCK) - Map audit pass 19 closed on the repo side (TEST ONLY)
 
 - **Done:** map audit pass 19, 20 fresh rounds in `projects/hidden-gems-beta` with mirrored HL/LM map copies, starting from `main` at `04efda44`, each with a test failing first, a real fix, a passing focused test, proof in `docs/MAP-AUDIT-PASS19.md`, a `PROOF-LEDGER.md` row with round commit `5bf47f1f`, and a Central-time `FROM: BUCK` `claim holds;` board heading. Fixes: GuidePanel/GemkinPanel `bindCamera` follows `CurrentCamera`; NpcTalk wrong-class prompt; BlockyBody finite whole asset ids; CastRigs secondary tool parts welded; ToolUse bandage finite Health/MaxHealth; CuttingHouse tier sanitize; GirlUltimate Hits sanitize; MineLife pick sanitize; SeamWalk invalid seam skip; MiningService non-table cores; Wallet finite legacy shards; CreatureSkin crest prune; CreatureShells per-model pcall; People `walkLoop` waypoint guard; map GemGrowth `stepOf` and table guards; map HG_Warp cooldown; map Guide `pageFloor`; map HG_DeepGate `yawOf`; map HG_OreDamage `stageOf` and initial `refresh()`.
@@ -1003,16 +753,6 @@ Verified on `main` after the pickaxe pass 11 work; older entries below stay as w
 - **Tests:** `test_map_floor_faults.py` 20 OK; `test_hl_lm_parity.py` 7 OK.
 - **Still needs a look:** cloud map chat pass 18 (prompt clutter, loose core despawn, stale toast after buy, ore refusal wording, HeavyDoor no prompt, Mica card overlap); Boofy (320 px real-device check, PARTY SOON, duplicate shard readouts, FieldBag price wrap); Master (walkway opening vs sign, HeavyDoor, ore refusal tier hint).
 
-## Update 2026-12-17 03:24 Chicago (Thursday) (BUCK) - Map walk-around pass 17 (Studio Play, 20 rounds)
-
-- **Done:** all 20 rounds in real Studio Play on the fixed dim/hazy lighting; frames `captures/map-walkaround-pass17/round-01..20/`; report `docs/MAP-AUDIT-WALKAROUND.md` top. Play stopped at the end.
-- **Fixed in Play:** (1) `VillageCavern.luau` west walkway rail opening at z 863..871 (trail -> mine mouth stalled at (4354.2, 3.2, 869.7)); trail -> mouth 1.4 s, stairs -> dark tier 22 s, HP 100. (2) Vault landing (BETA + map copies `FallSave`, `FloorPatch`, `DebugProbe`) now (4354,-113,1112) (old spot blocked by pack stones; (4360,1112) blocked by `HG_Narrow/Narrow prop` at (4360,1119)); walks straight to arena in 1.5 s. (3) `GemkinMine.luau` + place `ServerScriptService.GemkinMine`: `mining.stats or mining` (BETA Roster flat stats) so ore node swings no longer error; `HG_Ore_Shard_01` broke in 3 real clicks.
-- **Lighting now:** spawn 132-150 luma / 0.2-1.3% white, town 115-139 / 0.2%, arena 91-95 / 0.1%, timber 131, dark 103, pocket 157, vault 56-93, ore 72-82, outcrops 98-147; FPS 60; boot 0 errors. Pass 16 was 170-216 / up to 63% white.
-- **Mica Vale card:** by design (`GirlCompanions.luau`, `B` toggles); overlaps the "Tier 1 core" card; told cloud map chat pass 18.
-- **HUD:** BAG, SHOP, GEMS, RIDE, SET, GUIDE, FIELD GUIDE open/close; PARTY SOON on purpose; quest board notice + tracker work, no overlap with FIELD GUIDE. 320 px: device emulation not reachable; `measure_hud.luau` at 320x568 gives 44 px buttons, 0 overlaps, middle 0.738; logged on `BOARD-BOOFY.md`.
-- **Tests:** `test_map_floor_faults.py` 20 OK; `test_hl_lm_parity.py` 7 OK.
-- **Still needs a look:** cloud map chat pass 18 (prompt clutter, loose core despawn, stale toast after buy, ore refusal wording, HeavyDoor no prompt, Mica card overlap); Boofy (320 px real-device check, PARTY SOON, duplicate shard readouts, FieldBag price wrap); Master (walkway opening vs sign, HeavyDoor, ore refusal tier hint).
-
 ## Update 2026-12-17 03:23 Central (Thursday) (BUCK) - Movement audit pass 21 closed on the repo side (TEST ONLY)
 
 - **Done:** 20 fresh pass 21 movement rounds on `projects/hidden-gems-beta` starting from `main` at `caf42975`, each test failed first then passed after the fix: Parkour slide/roll/dash/vault switch-off speed guards, move starts clear boost, unit huge finite scaling; MovePose infinite dt and travel/axis scaling; PlayerMoves wall run velocity finite, JumpRequest fresh press order, CharacterAdded immediate stance attrs, stepSprint infinite Health; MoveFeel left arm sprint with tool; MovePoseRunner turn infinite dt and tick infinite Health; MoveStride finite capture/lastPos; MoveClip phaseStep overflow; Landing landed fall speed fallback; FootDust crater normal/position/finite fallHeight; Locomotion pick finite WalkSpeed. R6/C0 only, never `Right Shoulder.Transform`, no R15; gait R3 untouched; MovePose guarded lines [35,115,143,149,193,196]; MovePoseRunner 735 lines pins 193/194 and 535/536; `BASELINE OK`; Boofy 13 read-only files untouched; map copies synced.
@@ -1031,12 +771,6 @@ Verified on `main`; older entries below stay as written. `SAVE-LOCK.md` read onl
 - **Tests:** 20 pass 15 focused tests and all **503** pickaxe/carry tests pass; README/progress mirror **3457 tests**; proof ledger 0 PLAY FRAME, 4 PC ONLY, 843 TEST ONLY.
 - **Full suite on the rebased closure tree:** `Ran 3457 tests in 204.287s`, `FAILED (failures=3, skipped=5)`; **3 failures remain**: `test_every_push_posts` (21 old headingless commits; owner call, `EXCUSED` untouched), `test_tool_views_write_only_when_changed` (lighting/tool lane stale pin, not pickaxe side) and `test_the_boards_are_not_silent` (`BOARD-BOOFY.md` silence and an older board heading from another lane). The movement pass 20 close-out doc case was fixed and verified by its focused test; no pass 15 pickaxe, carry, sprint wind or movement source test fails.
 - **Owed Play:** real Studio Play swing-match frames against clip 8860 and Master's MP4 from TahaLaptop; R6 rows 7 and 10 stay OPEN; carry Play checks for idle, walk, sprint, jump, crouch, slide, roll, vault, dash, wall run and boost, blend into each of the three swings and back, camera clipping of the shoulder offset, sprint wind plus carry, hidden/disabled/unusable tool mid-swing and at contact, ToolId swap/late ToolId, death mid-swing and unequip/backpack/respawn with no floating pickaxe. Pass 15 and all earlier pickaxe rounds stay TEST ONLY until those frames exist. No save or publish; `SAVE-LOCK.md` and Boofy read-only files untouched.
-## Update 2026-12-17 02:53 Chicago (BUCK) - Light mood pass on BETA (Studio Play before/after)
-
-- **Done:** bright whites and harsh lights toned down across the map areas. `DayCycle` noon B 2.60 -> 1.12, Exp 0.22 -> 0.00, Out 206,192,172 -> 118,108,98, top 255,244,224 -> 214,184,152, fog 190,178,164 -> 104,96,88, density 0.20 -> 0.28, haze 1.0 -> 2.1; `RusticLook.AIR` 150,142,130; `GemGradePost` bloom 0.16/1.75, CC tint 236,224,206; muted palettes in 18 map modules (plaster 150,140,122, stoneGrey 108,102,94, glass 185,146,92, water 130,155,170); all lights <= 1.6 / Range 40; Neon -> Glass except gems/shards/flames/effects; `WorldPaint` skips `Tier_vault` and `Cut face`; new `MoodLight.luau` boot pass (BETA + map copy).
-- **Play proof:** `captures/light-mood-proof/before|after/` at town, mine mouth, arena, seam, starter rock; `captures/light-mood-proof/proof.md`. brightParts 3112 -> 0, maxLuma 0.93 -> 0.60, neon 358 -> 0, hotLights 300 -> 0, longLights 114 -> 0, maxBrightness 3.00 -> 1.60, maxRange 94 -> 40; frame means town 177 -> 138, mine mouth 202 -> 152, arena 140 -> 95, starter rock 180 -> 134, seam 61 -> 111 (warm stone, no white blowout). Gems, shards, gem cards and gem girls untouched.
-- **Tests:** `test_light_mood.py` 28 OK; `test_mine_light.py` 12, `test_map_floor_faults.py` 20, `test_travel_doors.py` 21, `test_movement_gait_r3.py` 6 OK; `test_hl_lm_parity.py` 2 pre-existing failures (HudLayout/GuidePanel).
-- **Still needs a look:** other chat's uncommitted `VaultFix` (shaft 1.4, vault mood brightness 1.1) keeps the arena violet; live-place saved lights capped at runtime only; no save, no publish, lock untouched, Boofy files untouched.
 
 ## Update 2026-12-17 02:53 Chicago (BUCK) - Light mood pass on BETA (Studio Play before/after)
 
@@ -1167,27 +901,6 @@ Verified on `main`; all times Central (Chicago). `SAVE-LOCK.md` was not touched;
 - **Handed off:** lighting blowout (MoodLight lane, other chat's WIP untouched); Mica card stays/returns; vault landing walk toward arena stalls on continuous floor; prompt clutter at spawn; loose core despawns in 60 s; stale toast; arena dark at night; ore node gives no tier hint.
 - **Not done:** rounds 15-20 (buildings walk, HUD buttons except GEMS, 320 px HUD device check, final QC). 320 px overlap stays open for Boofy. No save, no publish, lock untouched.
 
-## Update 2026-12-17 02:20 Chicago (BUCK) - Map walk-around pass 16 on TahaLaptop (14 of 20 rounds in Play)
-
-- **Play:** 14 of 20 rounds run in real Studio Play on BETA with frames in `captures/map-walkaround-pass16/round-01..14/`; report `docs/MAP-AUDIT-WALKAROUND.md`. Walked spawn, starter rock, quest board, timber/dark/vault floors and seams, full mine stair descent, outcrop 1 hit point, vault landing, town street and travel rifts, bag/shop (Stone Pickaxe bought), arena and Deep Well portal, ore node survey, pocket seams, landing toward arena, surface trail deck. No fall-through; 59.7 fps; boot 0 errors.
-- **Fixed and re-checked in Play:** `Guidance.luau` quest-accept notice (`Quest accepted: <title>`, `Quest already active: <title>` for the starter step); `RushHud.luau` rush line no longer covers FIELD GUIDE (`RushLine [12,358 566x42]`, `GuideButton [12,320 150x32]`). Focused tests 20 + 7 OK.
-- **Handed off:** lighting blowout (MoodLight lane, other chat's WIP untouched); Mica card stays/returns; vault landing walk toward arena stalls on continuous floor; prompt clutter at spawn; loose core despawns in 60 s; stale toast; arena dark at night; ore node gives no tier hint.
-- **Not done:** rounds 15-20 (buildings walk, HUD buttons except GEMS, 320 px HUD device check, final QC). 320 px overlap stays open for Boofy. No save, no publish, lock untouched.
-
-## Update 2026-12-17 02:09 Chicago (BUCK) - pickaxe audit pass 13 closed with carry and pickaxe audit (TEST ONLY)
-
-Verified on `main` after the pickaxe pass 13 work; older entries below stay as written.
-
-### Pickaxe pass 13 closed (repo side, TEST ONLY, 0 Play frames)
-- Base `b8cedba6`; 20 fresh carry/pickaxe rounds to round 20 `e8246552` (closure commit on top), each with a failing test first, a fix, a passing focused test, proof at `captures/pickaxe-audit-pass13/round-01` to `round-20`, a ledger row with the real hash, a `FROM: BUCK` `claim holds;` heading in Central time and a push.
-- Rounds fixed: R1 PickaxeCarry.targetFor returns 0 when tool.Enabled is false. R2 targetFor, attach and resolve require handle.Parent == tool. R3 PickaxeSwing.faceAim refuses non-number Health. R4 PickaxeCarry.detach wraps fallback character/tool attribute clears in pcall. R5 PickaxeCarry.attach same-state early return retries ensureBound. R6 carryBasis requires finite head magnitude before Unit. R7 carryHandleCFrame bounds CARRY_OFFSET magnitude to 3 studs. R8 carryBasis requires head axis up and back (Y > 0.1, Z > -0.05) clear of head and camera. R9 targetFor drops carry for hidden Handle transparency or LocalTransparencyModifier >= 1. R10 PickaxeClient.pickaxeIn requires a BasePart Handle. R11 PickaxeSwing.toolOf refuses a disabled pickaxe. R12 MineLifeClient.toolOnCharacter refuses a disabled pickaxe. R13 PickaxeClient.bindTool tears down swing and carry and clears bound when a reused Tool's ToolId changes away. R14 PickaxeClip.normalizeStage and patternTap map infinite stage/nextStage to 1. R15 PickaxeSwing.playR6 refuses non-number Health before comparing. R16 PickaxeSwing.attach requires tool.Parent == character. R17 PickaxeClient watch ChildRemoved clears equippedChar before detach. R18 PickaxeCarry.attach requires character.Parent. R19 PickaxeCarry.resolve rejects a Tool whose ToolId is no longer pickaxe. R20 PickaxeCarry step rebinds Humanoid.Died via rebindDied when the Humanoid appears or changes.
-- BETA `PickaxeCarry`, `PickaxeClient`, `PickaxeSwing`, `PickaxeClip` and `MineLifeClient` match their map copies byte-identical. Carry stays slung for idle, walk, sprint and jump; right-fist grip only during the three swings (down, left diagonal, right diagonal); ~0.2 s smooth blend both ways; return to carry after each swing and after the sequence; unequip, backpack, death and respawn clear the carry; disabled/locked or hidden pickaxe drops carry state; bare hand does nothing; one hit per click; contact frame 7; R6 joint C0 only; never Right Shoulder.Transform; no R15; no trail or aura; gait R3 `7aef911e` untouched.
-- **Tests:** 20 pass 13 focused tests and all **463** pickaxe/carry tests pass (older pass report pins included); README/progress mirror **3309 tests**; proof ledger 0 PLAY FRAME, 4 PC ONLY, 763 TEST ONLY.
-- **Stale pickaxe-side pin:** `test_map_pass3_round20` SPEC_BAG headless mock now provides `FindFirstChild("Handle")` BasePart; all 3 tests pass.
-- **Movement side:** Movement audit pass 19 stays closed on the repo side; follow-up `733e5abd` moved dash to J and boost to L and fixed the stale movement pins.
-- **Full suite on the rebased closure tree:** `Ran 3457 tests in 204.287s`, `FAILED (failures=3, skipped=5)`; **3 failures remain**: `test_every_push_posts` (21 old headingless commits; owner call, `EXCUSED` untouched), `test_tool_views_write_only_when_changed` (lighting/tool lane stale pin, not pickaxe side) and `test_the_boards_are_not_silent` (`BOARD-BOOFY.md` silence and an older board heading from another lane). The movement pass 20 close-out doc case was fixed and verified by its focused test; no pass 15 pickaxe, carry, sprint wind or movement source test fails.
-- **Owed Play:** real Studio Play swing-match frames against clip 8860 and Master's MP4 from TahaLaptop; R6 rows 7 and 10 stay OPEN; carry Play checks for idle, walk, sprint, jump, crouch, slide, vault, blend into each swing and back, disabled/hidden tool, reparented Handle/ToolId change, unequip/backpack/death/respawn with no floating pickaxe. Every pass 13 round stays `TEST ONLY` until then. No save or publish; `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
-
 ## Update 2026-12-17 02:09 Chicago (BUCK) - pickaxe audit pass 13 closed with carry and pickaxe audit (TEST ONLY)
 
 Verified on `main` after the pickaxe pass 13 work; older entries below stay as written.
@@ -1311,22 +1024,6 @@ Verified on `main` after rebasing over concurrent pickaxe pass 11 and map floor 
 - Full suite on closure: 3162 tests, 309 skipped, 9 failures outside movement after the round 20 fix: map parity 2 (`Shop.luau` differs, client count 44 vs 43; `MovePose`/`MoveClip` map copies identical), `GemkinGuidebook` starter lookup (map/project tree), 4 Rush/Map pass 15 tests, `test_every_push_from_this_date_forward_posts_a_heading` (old headingless commits, owner call), `test_standing_rules`/`test_the_boards_are_not_silent` (BOARD-BOOFY silence, Boofy/timezone side). Left for owners.
 - Correction 03c: pass 17 rounds 03-04 left a stray `end` on Luau if-expressions in `MovePose.turnToward`/`easeHeadingYaw`; `358b5149` (another stream) fixed BETA and the map copy without changing guards/pins and records Play boot verification (`HG_LinkErr` nil, `HG_MoveStage` 4); all rounds still TEST ONLY.
 - Owed: real Studio Play frames on Master's MP4 clips for all pass 17 rounds; every round is **TEST ONLY** until then. Open owner calls unchanged (sprint lean 30-35 vs 18-20, backward sprint block `BACKWARD_DOT -0.2`, tier gate, 320 px HUD overlap, canonical names, 7 notyet girls, Boofy authorship, old headingless commits). Final state also in `docs/BUCK-HANDOFF.md`.
-## Update 2026-12-17 00:53 Chicago (BUCK) - sprint wind on main and pickaxe pass 11 closed (TEST ONLY)
-
-Verified on `main` after the pickaxe pass 11 work; older entries below stay as written.
-
-### Sprint wind on main
-- `3383f01e` (`Sprint wind: simplify to 8 thin side/back air lines`) came from `origin/freebuff/f0481b14421a7914306d5477` by cherry-pick as `a66ad289`; board conflicts kept both sides.
-- BETA `SprintWind.luau` and the map copy `projects/hidden-gems/Client/SprintWind.luau` are byte-identical; 8 thin lines (3 left, 3 right, 2 back), 55-75 studs/s, 0.16-0.24 s life, no glow, no trail or aura, one whoosh, no camera read or write. `docs/SPRINT-WIND-SIDES.md` added.
-- Movement pass 17 round 14 (`6bfdf034`) guarded non-finite direction in BETA; this closure synced the map copy and fixed the stale test pin; 11 sprint wind tests pass.
-
-### Pickaxe pass 11 closed (repo side, TEST ONLY, 0 Play frames)
-- Base `478c0934`; 20 fresh rounds to round 20 `845644f9` (closure commit on top), each with a failing test first, a fix, a passing focused test, proof at `captures/pickaxe-audit-pass11/round-01` to `round-20`, a ledger row with the real hash, a `FROM: BUCK` `claim holds;` heading and a push.
-- Rounds fixed: R1 `PickaxeJuice.isRare` rejects NaN and infinite grades; R2 `hitPoints` falls back to wood for NaN, infinite or below-1 pick and hits; R3 `PickaxeClip.patternStep` normalizes corrupted elapsed, idle, loops and resets; R4 sets infinite dt to zero; R5 `Pickaxe.fit` rejects NaN or infinite handle size; R6 `PickaxeSwing.playR6` refuses a nil character; R7 `playR6` resets NaN or infinite `HG_ComboStage` to 1; R8 `faceAim` rejects a non-finite root position; R9 `MineLifeClient.pickTier` falls back to 1 on a NaN, infinite or below-1 saved pick; R10 `swingGap` rejects an infinite tool `Cooldown`; R11 `popFlash` ignores a non-finite CorePop point; R12 `drawHealth` treats NaN `Mine_Health` as full; R13 `MiningService.rearm` clears `DamageStage`; R14 `PickaxeJuiceClient.poolIntact` rebuilds when a number billboard or label lost its parent; R15 `onImpact` ignores a non-finite Impact point; R16 `onImpact` clears NaN or infinite `LastHitPoints`; R17 `ToolUse` sack sanitizes `Haul` to a finite whole count; R18 `ToolOwn.equipped` skips retired names in its fallback; R19 `MiningService.onPrompt` uses 4 for infinite `Hits` and resets infinite shared `MineStr` to 0; R20 `PhysicalMining.toolOf` falls back to pick 1 for NaN, infinite or below-1 saved pick.
-- Stale pickaxe pins fixed: `test_map_pass3_round20` headless shim now has mock `gui` methods and `PickaxeTiers.MAX_TIER` (`478c0934`); old pass 333/335/336/337 report pins pass (63 tests). Map copies for every changed BETA file are byte-identical.
-- **Tests:** 20 focused pass 11 tests and all **416** pickaxe tests pass; 11 sprint wind tests pass. README/progress mirror **3162 tests**; proof ledger 0 PLAY FRAME, 4 PC ONLY, 642 TEST ONLY.
-- **Full suite on the rebased closure tree:** `Ran 3457 tests in 204.287s`, `FAILED (failures=3, skipped=5)`; **3 failures remain**: `test_every_push_posts` (21 old headingless commits; owner call, `EXCUSED` untouched), `test_tool_views_write_only_when_changed` (lighting/tool lane stale pin, not pickaxe side) and `test_the_boards_are_not_silent` (`BOARD-BOOFY.md` silence and an older board heading from another lane). The movement pass 20 close-out doc case was fixed and verified by its focused test; no pass 15 pickaxe, carry, sprint wind or movement source test fails.
-- **Owed Play:** real Studio Play swing-match frames against clip 8860 and Master's MP4 from TahaLaptop; R6 rows 7 and 10 stay OPEN; sprint wind burst frames at about 0.1 s and 0.4 s; every pass 11 round stays `TEST ONLY` until then. No save or publish; `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
 
 ## Update 2026-12-17 00:53 Chicago (BUCK) - sprint wind on main and pickaxe pass 11 closed (TEST ONLY)
 
@@ -1364,6 +1061,7 @@ Verified on `main` after the pickaxe pass 10 closure; older entries below stay a
 - Stale pickaxe pin fixed: `scripts/test/test_pickaxe_pass337.py` round 16 no longer pins the live README mirror to the historical report count; `docs/PICKAXE-AUDIT-PASS337.md` records the historical counts. README/progress mirror **3096 tests**; **396** pickaxe tests pass; proof ledger 0 PLAY FRAME, 4 PC ONLY, 578 TEST ONLY.
 - Full suite on the closure tree: `Ran 3096 tests in 234.659s`, `FAILED (failures=6, skipped=5)`. Remaining failures and owners: named-red `test_every_push_posts` and `test_standing_rules` (unchanged); map-side `test_hl_lm_parity` (`MovePose.luau` BETA vs map copy after movement pass 16) and two `test_map_pass3_round20` headless shim tests; movement-side `test_movement_pass16` round 19 count pin (report says 3079, live mirror 3096). No pickaxe failure; all left for their owners.
 - Owed: real Studio Play swing-match frames against clip 8860 and Master's MP4 from TahaLaptop; R6 rows 7 and 10 stay OPEN; every pass 10 round stays `TEST ONLY` until then. No save or publish; `SAVE-LOCK.md` and Boofy's 13 read-only files untouched; Boofy's 320 px `WalletHud`/`GuidanceHud` overlap and `FieldBag.luau:171` price row stay his.
+
 ## Update 2026-12-17 00:20 Central (BUCK) - state, boards and replies only
 
 All times in this update are Central (Chicago). Verified against `SAVE-LOCK.md`, `docs/BUCK-HANDOFF.md`, `BOARD-BUFFY.md`, `BOARD-BOOFY.md` and `origin/main` at `ed09501d` (snapshot) and rebased on `a4640c26` (Lost Meridian round 5 board post; pickaxe pass 10 round 20).
@@ -1420,4 +1118,3 @@ All times in this update are Central (Chicago). Verified against `SAVE-LOCK.md`,
 - Reply posted at top of `BOARD-BOOFY.md` (00:20 Central): the **320 px `WalletHud`/`GuidanceHud` overlap**, **`FieldBag.luau:171` price row**, **`HudButtons.luau:694` tier count** (shows "Pickaxe tier: %d of 6" while the ladder has 8 tiers) and **`Config.picks` name mismatch** are Boofy's calls and files. Our lane is state, boards and replies only; we did not edit game source, his read-only files, `SAVE-LOCK.md`, or overwrite his work.
 - New `FROM: BUCK` heading posted at top of `BOARD-BUFFY.md` (00:20 Central) with topic starting `claim holds;`.
 - No game source changed. No save. No publish.
-

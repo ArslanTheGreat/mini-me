@@ -1,0 +1,92 @@
+# CARD-AUDIT-PASS5 - floating cards billboard size, every phone width, rarity clarity and edge cases, Pass 5
+
+Pass 5 of the floating-cards lane, starting from current `main` after pass 4 close-out
+(`7e87522a`). Master's order of 17 Dec 2026: keep going with pass 5; focus on the card face and
+back at billboard size, how the grid, party edge, reveal and tap page read at every phone width,
+rarity and rank clarity, and remaining edge cases with names, bond, level or art. All passes stay
+TEST ONLY; Studio Play stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Method:** 20 fresh rounds. Each round writes a failing test first, makes a real fix, runs the
+  focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a
+  `FROM: BUCK` `claim holds;` heading in Central time, commits, and pushes to `main`.
+
+## Round 1 - billboard card back soft drop backing
+
+- **Fault / gap:** at billboard size the Card back edge met bright sky and pale stone directly, so the card outline lost shape in daylight.
+- **Fix:** added a neutral dark `Back drop` frame behind `Card back`, 1.08 x 1.08 centred, `#0C0A0E` at 0.55 transparency, radius 0.09, ZIndex 0, created before `Card back`. Back size, edge, inset and holder stay.
+- **Test:** `scripts/test/test_card_pass5_round01.py` failed first, then passed; pass 3 round 3 and pass 4 rounds 6 and 7 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - unknown rarity word falls back to ROUGH
+
+- **Fault / gap:** the rarity row upper-cased the raw rarity string before the `RANK` fallback, so an unknown rarity showed its raw word next to a grey C rank badge.
+- **Fix:** after the pinned `local word = string.upper(rarityKey)`, set `word = "ROUGH"` when `RANK[rarityKey]` is nil. The pinned rarity key, rank fallback and all colour/token logic stay.
+- **Test:** `scripts/test/test_card_pass5_round02.py` failed first, then passed; pass 1 round 18 and pass 4 round 16 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - double-letter rank badge size
+
+- **Fault / gap:** the Prism rank is `SS`, two letters at 12 px in a 14 px wide badge, so the second letter could clip at phone scale.
+- **Fix:** after `rankBadge.ZIndex = 5`, set `rankBadge.TextSize = 10` when `#rank.rank > 1`. The pinned badge line, font, colour, ZIndex and badge edge stay.
+- **Test:** `scripts/test/test_card_pass5_round03.py` failed first, then passed; pass 2 round 5 and pass 4 round 3 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - rank badge text stroke
+
+- **Fault / gap:** the rank letter sat in rank colour on a rank-colour badge with no edge, so pale Rough and Prism badges lost the letter shape on small screens.
+- **Fix:** after `badgeEdge.Parent = rankBadge`, added a dark `TITLE_BAR_INK` stroke on `rankBadge` at 0.65 transparency. Badge size, font, colour and edge stay.
+- **Test:** `scripts/test/test_card_pass5_round04.py` failed first, then passed; pass 4 round 3 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - non-string card face name
+
+- **Fault / gap:** a table or boolean name became `table: 0x...` on the card face because the field guard used `tostring` as its fallback.
+- **Fix:** after the pinned display name cleanup, set `displayName = ""` when `type(g.name) ~= "string"`. The pinned fallback line, control cleanup, name size measurement and layout stay.
+- **Test:** `scripts/test/test_card_pass5_round05.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - NOT MET zone label control cleanup
+
+- **Fault / gap:** the zone name on the NOT MET veil was type-guarded but control characters passed raw into the label, so newlines and tabs could break the line.
+- **Fix:** after the pinned `local zoneName`, add `zoneName = string.gsub(zoneName, "%c+", " ")`. The pinned guard, veil, tag and Where layout stay.
+- **Test:** `scripts/test/test_card_pass5_round06.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - non-string tap page heading
+
+- **Fault / gap:** the tap page heading cleanup still used `tostring` for non-string names, so a table name showed `table: 0x...` in the title bar.
+- **Fix:** after the pinned pass 4 heading cleanup line, add a one-line guard that sets `heading.Text = ""` when `not (type(g.name) == "string")`. The pinned creation and cleanup lines stay.
+- **Test:** `scripts/test/test_card_pass5_round07.py` failed first, then passed; pass 4 round 15 and pass 5 round 5 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - tap page ability sentence clean string
+
+- **Fault / gap:** the tap page sentence label took `g.ability` raw, so a table ability could raise on label assignment and control characters could break the wrapped paragraph.
+- **Fix:** derive a string-only `sentenceRaw`, turn control runs into spaces in `sentenceText`, and pass `sentenceText` to the sentence label. Box, font, wrapping, alignment and ZIndex stay.
+- **Test:** `scripts/test/test_card_pass5_round08.py` failed first, then passed; pass 1 round 12 and pass 4 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - heritage label string guard and cleanup
+
+- **Fault / gap:** a non-string heritage value passed the truthy check and then went into the heritage label, so a table could raise; string heritage with control characters could break the line.
+- **Fix:** after the pinned heritage condition, return the finished page early when `type(g.heritage) ~= "string"`, and derive `heritageText` with control runs turned into spaces. The pinned condition, rule and heritage line prefix stay; the label uses `heritageText`.
+- **Test:** `scripts/test/test_card_pass5_round09.py` failed first, then passed; pass 1 round 12, pass 2 round 8 and pass 3 round 13 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - tap page facts clean and canonical
+
+- **Fault / gap:** the facts line kept control characters in family, role and rarity, and an unknown rarity showed its raw word while the card badge showed Rough.
+- **Fix:** after the pinned facts stroke block, derive string-only `familyText` and `roleText` with control runs turned into spaces, pick canonical `rarityLabel` (`Rough` when the rarity key has no rank), and set `facts.Text` from them. The pinned format line and stroke stay.
+- **Test:** `scripts/test/test_card_pass5_round10.py` failed first, then passed; pass 1 round 12 and pass 4 round 14 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - bond fraction helper and card clients
+
+- **Fault / gap:** the party edge and collection grid divided `girl.bond or 0` by 100 directly, so a non-number bond (for example a string or table from bad state) could raise before `CardArt.draw` saw it.
+- **Fix:** added `CardArt.bondFraction(value)` with `tonumber`, a NaN and infinity guard, and clamp to 0..1 after divide by 100. GirlCardsClient now passes `CardArt.bondFraction(girl.bond)` in `drawEdge` and `drawPageNow`. Layout and card draw stay.
+- **Test:** `scripts/test/test_card_pass5_round11.py` failed first, then passed; pass 2 round 20, pass 3 round 20 and pass 4 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->

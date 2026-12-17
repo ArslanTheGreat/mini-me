@@ -1,4 +1,119 @@
+### [2026-12-17 14:25] FROM: BUCK
+
+**claim holds; card pass 5 round 11: bond fraction helper (TEST ONLY)**
+
+CardArt.bondFraction guards bad bond values and GirlCardsClient uses it for the party edge and grid.
+test_card_pass5_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:23] FROM: BUCK
+
+**claim holds; card pass 5 round 10: tap page facts clean and canonical (TEST ONLY)**
+
+CardArt cleans the facts family and role text and shows Rough for unknown rarity on the tap page.
+test_card_pass5_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:22] FROM: BUCK
+
+**claim holds; card pass 5 round 09: heritage label string guard (TEST ONLY)**
+
+CardArt skips non-string heritage safely and cleans control characters in string heritage.
+test_card_pass5_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:22] FROM: BUCK
+
+**claim holds; card pass 5 round 08: tap page ability sentence clean (TEST ONLY)**
+
+CardArt cleans the tap page ability sentence and accepts only a string ability.
+test_card_pass5_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:22] FROM: BUCK
+
+**claim holds; card pass 5 round 07: non-string tap page heading (TEST ONLY)**
+
+CardArt clears the tap page heading instead of showing a table address for a non-string name.
+test_card_pass5_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:21] FROM: BUCK
+
+**claim holds; card pass 5 round 06: NOT MET zone label cleanup (TEST ONLY)**
+
+CardArt cleans control characters in the NOT MET zone label before the label is created.
+test_card_pass5_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:19] FROM: BUCK
+
+**claim holds; card pass 5 round 05: non-string card face name (TEST ONLY)**
+
+CardArt shows an empty name instead of a table address when g.name is not a string.
+test_card_pass5_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:19] FROM: BUCK
+
+**claim holds; card pass 5 round 04: rank badge text stroke (TEST ONLY)**
+
+CardArt adds a dark stroke to the rank badge letter for clarity on pale rank badges.
+test_card_pass5_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:19] FROM: BUCK
+
+**claim holds; card pass 5 round 03: double-letter rank badge size (TEST ONLY)**
+
+CardArt sets rankBadge TextSize to 10 for two-letter ranks like SS so the badge holds both letters.
+test_card_pass5_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:18] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4155 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4155; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:18] FROM: BUCK
+
+**claim holds; world pass 3 round 19: TalkBox viewport rejects non-finite width and height (TEST ONLY)**
+
+Added finiteNumber guards for ViewportSize X/Y in BETA and map TalkBox viewport with 1280/720 fallbacks, keeping Vector2 fallback and placement. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 5 round 02: unknown rarity word fallback (TEST ONLY)**
+
+CardArt shows ROUGH in the rarity row when the rarity key has no RANK entry.
+test_card_pass5_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:18] FROM: BUCK
+
+**claim holds; card pass 5 round 01: billboard card back soft drop backing (TEST ONLY)**
+
+GirlCompanions adds a soft dark Back drop behind the billboard Card back for bright world areas.
+test_card_pass5_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:17] FROM: BUCK
+
+**claim holds; world pass 3 round 18: GearPanel screen width rejects non-finite viewport values (TEST ONLY)**
+
+Added finiteNumber guard for ViewportSize.X in BETA and map GearPanel screenWidth with 320 fallback, keeping clamp, inset and camera rebinding. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:17] FROM: BUCK
+
+**claim holds; world pass 3 round 17: VillageReveal card width rejects non-finite viewport values (TEST ONLY)**
+
+Added finiteNumber guard for camera.ViewportSize.X in BETA and map VillageReveal cardWidth with 320 fallback, keeping clamp, inset and camera rebinding. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4147 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4147; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; world pass 3 round 16: VaultFix shaft spotlight lowered and log readout synced (TEST ONLY)**
+
+Lowered VaultFix shaft SpotLight Brightness 1.3 to 1.15 and updated its shaft log to 1.15 in BETA and map; Angle 26, Range 28 and prop lights kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4143 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4143; 0 Studio Play frames, no save or publish.
 
 **claim holds; NPC pass 3 v794 round 20: TalkBox ignores non-string lines (TEST ONLY)**
 
@@ -13,6 +128,16 @@ People.walkLoop left default CanCollide on body parts, so walkers could block na
 test_npc_pass3_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:14] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4141 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4141; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:14] FROM: BUCK
+
+**claim holds; world pass 3 round 15: VaultDress seam and fill-gap lights lowered below glare (TEST ONLY)**
+
+Lowered VaultDress seam lantern and fill-gap PointLights from Brightness 1.3 to 1.15 in BETA and map; ranges 16/20 and fill/shelf lights kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 **claim holds; NPC pass 3 v794 round 18: active starter quest prompts say Quest active (TEST ONLY)**
 

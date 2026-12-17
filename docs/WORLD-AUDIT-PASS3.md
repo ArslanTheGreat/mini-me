@@ -113,4 +113,39 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - VaultDress seam and fill-gap lights lowered below glare
+
+- **Fault / gap:** `server/VaultDress.luau` ran the vault seam lantern PointLight at Brightness 1.3 and the fill-gap PointLight at Brightness 1.3 in both BETA and map copies, making the vault walls bloom and flatten the fill/shelf layering.
+- **Fix:** Lowered the seam lantern `ll.Brightness` and the fill-gap `l.Brightness` from 1.3 to 1.15 in both BETA and map VaultDress copies; kept their ranges 16/20 and the fill (1.1, Range 28) and shelf (0.9, Range 28) lights unchanged.
+- **Test:** `scripts/test/test_world_pass2_round15.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - VaultFix shaft spotlight lowered and log readout synced
+
+- **Fault / gap:** `server/VaultFix.luau` capped the vault shaft SpotLight at Brightness 1.3 (Range 28) in both BETA and map copies, so the narrow-room shaft still bloomed; its server log also printed the stale `1.3` value.
+- **Fix:** Lowered `sl.Brightness` to 1.15 in both BETA and map VaultFix copies, kept Angle 26 and Range 28, and updated the shaft log line to print `1.15, range 28`; kept the small prop lights (0.9, Range 14), shaft size and chamber positioning unchanged.
+- **Test:** `scripts/test/test_world_pass2_round16.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - VillageReveal card width rejects non-finite viewport values
+
+- **Fault / gap:** `client/VillageReveal.luau` computed the reveal card width from raw `camera.ViewportSize.X`; a NaN or infinite viewport value made `screen - 24` non-finite and could collapse or break the card layout. Both BETA and map copies had the raw read.
+- **Fix:** Added the standard `finiteNumber` helper to both BETA and map VillageReveal copies and wrapped the `camera and camera.ViewportSize.X or 320` read so non-numbers, NaN and +/-huge fall back to 320 before the existing 240-320 clamp and `screen - 24` inset stay unchanged.
+- **Test:** `scripts/test/test_world_pass2_round17.py` failed first (2 tests, 1 error), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - GearPanel screen width rejects non-finite viewport values
+
+- **Fault / gap:** `client/GearPanel.luau` returned raw `camera.ViewportSize.X` from `screenWidth()`, so a NaN or infinite viewport width propagated into `panelWidth`, `innerWidth` and `rightOffset`, collapsing or pushing the gear panel off-screen. Both BETA and map copies had the raw read.
+- **Fix:** Added the standard `finiteNumber` helper to both BETA and map GearPanel copies and wrapped `screenWidth()` as `finiteNumber(camera and camera.ViewportSize.X or 320, 320)`, keeping the 320 missing-camera fallback, 352/240 clamp, 24 px inset and camera ViewportSize rebinding unchanged.
+- **Test:** `scripts/test/test_world_pass2_round18.py` failed first (2 tests, 1 error), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - TalkBox viewport rejects non-finite width and height
+
+- **Fault / gap:** `client/TalkBox.luau` passed raw `size.X, size.Y` from `camera.ViewportSize` straight into `HudLayout.viewport`; a NaN or infinite viewport dimension made the talk box layout calculations non-finite, so the box could misplace or fail the HUD collision checks. Both BETA and map copies had the raw read.
+- **Fix:** Added the standard `finiteNumber` helper to both BETA and map TalkBox copies and guarded width and height as `finiteNumber(size.X, 1280)` and `finiteNumber(size.Y, 720)` before `HudLayout.viewport(w, h)`; kept the existing Vector2 1280x720 missing-camera fallback and placement logic unchanged.
+- **Test:** `scripts/test/test_world_pass2_round19.py` failed first (2 tests, 1 error), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

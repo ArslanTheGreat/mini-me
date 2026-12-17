@@ -128,7 +128,7 @@ function Vault.start()
 	local lantern = part("Vault lantern", CFrame.new(cx - 22, floorY + 4.6, cz - 2), Vector3.new(0.5, 0.7, 0.5), C.iron, M.Metal, false)
 	local ll = Instance.new("PointLight")
 	ll.Color = Color3.fromRGB(246, 200, 140)
-	ll.Brightness = 1.3
+	ll.Brightness = 1.15
 	ll.Range = 16
 	ll.Parent = lantern
 
@@ -214,7 +214,7 @@ function Vault.start()
 			d.Color = C.core
 			local l = Instance.new("PointLight")
 			l.Color = C.core
-			l.Brightness = 1.3
+			l.Brightness = 1.15
 			l.Range = 20
 			l.Parent = d
 			lit += 1
