@@ -636,7 +636,8 @@ local function swingGap(player: Player): number
 				local handle = child:FindFirstChild("Handle")
 				if handle and handle:IsA("BasePart") then
 					local cooldown = tonumber(child:GetAttribute("Cooldown"))
-					if cooldown and cooldown > 0 then
+					-- Pass 18 round 9: an infinite Cooldown must not block every creature swing.
+					if cooldown and cooldown > 0 and cooldown ~= math.huge and cooldown ~= -math.huge then
 						return cooldown
 					end
 				end
@@ -671,7 +672,8 @@ local function swingGap(player: Player): number
 		end
 		local pickIndex = math.clamp(math.floor(pick), 1, #gaps)
 		local fallback = tonumber(gaps[pickIndex])
-		if fallback and fallback > 0 then
+		-- Pass 18 round 9: a NaN or infinite config gap must not block every creature swing.
+		if fallback and fallback > 0 and fallback == fallback and fallback ~= math.huge and fallback ~= -math.huge then
 			return fallback
 		end
 	end
