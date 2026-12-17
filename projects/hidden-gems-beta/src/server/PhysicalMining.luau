@@ -447,6 +447,12 @@ end
 -- Pass 153: three readable stages on the face, drawn in parts and colour, never a decal.
 --   1 CRACKED  one hairline,  2 CHIPPED  a wider crack with two branches,  3 BROKEN  the dark break face.
 local function cracks(seam: Model, stage: number, at: Vector3, aim: Vector3)
+	-- Pass 8 round 15: normalize the stage so a fractional or NaN value never draws the wrong crack face.
+	local n = tonumber(stage)
+	if not n or n ~= n then
+		n = 0
+	end
+	stage = math.clamp(math.floor(n), 0, 3)
 	local old = seam:FindFirstChild("Cracks")
 	if old then
 		old:Destroy()
@@ -1171,6 +1177,8 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		seam:SetAttribute("LastHitPoints", points)
 	local stage = math.clamp(hits, 0, 3)
 	seam:SetAttribute("Stage", stage)
+	-- Pass 8 round 15: publish the ore-node DamageStage contract beside Stage.
+	seam:SetAttribute("DamageStage", stage)
 	seam:SetAttribute("StageName", STAGES[stage + 1])
 	-- Pass 3 round 4: capture the seam's fresh look before the first chip hides a shard, so a regrow
 	-- can restore every part's own transparency, collision and colour.

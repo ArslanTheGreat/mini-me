@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 8 ROUND 15
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass8_round15.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round15  # before fix
+F
+======================================================================
+FAIL: test_damage_stage_and_crack_progress (scripts.test.test_pickaxe_pass8_round15.PickaxePass8Round15Test.test_damage_stage_and_crack_progress)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass8_round15.py", line 19, in test_damage_stage_and_crack_progress
+    self.assertIn("local n = tonumber(stage)", cracks)
+AssertionError: 'local n = tonumber(stage)' not found in 'local function cracks(seam: Model, stage: number, at: Vector3, aim: Vector3)\n\tlocal old = seam:FindFirstChild("Cracks")\n\tif old then\n\t\told:Destroy()\n\tend\n\tif stage <= 0 then\n\t\treturn\n\tend\n\tlocal folder = Instance.new("Folder")\n\tfolder.Name = "Cracks"\n\tfolder.Parent = seam\n\tlocal ink = Color3.fromRGB(30, 27, 30)\n\tlocal face = CFrame.lookAt(at, at + aim)\n\tif stage == 1 then\n\t\tpart(folder, "Hairline", Vector3.new(1.7, 0.07, 0.07), face * CFrame.Angles(0, 0, math.rad(22)), ink,\n\t\t\tEnum.Material.SmoothPlastic, { Transparency = 0.05 })\n\telseif stage == 2 then\n\t\tpart(folder, "Crack", Vector3.new(2.2, 0.18, 0.18), face * CFrame.Angles(0, 0, math.rad(22)), ink,\n\t\t\tEnum.Material.SmoothPlastic, { Transparency = 0 })\n\t\tpart(folder, "Branch", Vector3.new(1.2, 0.12, 0.12), face * CFrame.Angles(0, 0, math.rad(-34)) * CFrame.new(0.25, -0.35, 0), ink,\n\t\t\tEnum.Material.SmoothPlastic, { Transparency = 0 })\n\t\tpart(folder, "Branch", Vector3.new(0.9, 0.12, 0.12), face * CFrame.Angles(0, 0, math.rad(64)) * CFrame.new(-0.2, 0.45, 0), ink,\n\t\t\tEnum.Material.SmoothPlastic, { Transparency = 0 })\n\telse\n\t\t\n\t\tpart(folder, "BreakFace", Vector3.new(2.7, 2.7, 0.12), face * CFrame.new(0, 0, 0.04), Color3.fromRGB(22, 18, 16),\n\t\t\tEnum.Material.SmoothPlastic, { Transparency = 0 })\n\t\tpart(folder, "Crack", Vector3.new(2.4, 0.22, 0.22), face * CFrame.new(0, 0, 0.12) * CFrame.Angles(0, 0, math.rad(18)), ink,\n\t\t\tEnum.Material.SmoothPlastic, { Transparency = 0 })\n\tend\nend\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round15  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
