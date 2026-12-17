@@ -66,3 +66,10 @@
 - Fix: Add DROP_BLEND_STAGE { 1.0, 0.85, 1.15 } and dropBlendFor(stage) clamped to 0.7..1.3, scale dropBlend by stageDrop in step, and keep the pass 4 round 12 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round09.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 10: Stage lean blend
+
+- Fault: All three swings eased the stage lean in over the same blend, so left and right lean timing matched.
+- Fix: Add LEAN_BLEND_STAGE { 1.0, 1.15, 0.9 } and leanBlendFor(stage) clamped to 0.75..1.3, scale leanBlend by stageLean in step, and keep the pass 5 round 11 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round10.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
