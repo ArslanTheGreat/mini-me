@@ -1,5 +1,12 @@
 ### [2026-12-17 13:33] FROM: BUCK
 
+**claim holds; NPC pass 2 v794 round 19: hidden girls clear of portal ring (TEST ONLY)**
+
+Hidden Deep Well girls stood at portal +-9, 7 (18 apart, about 11.4 from the portal centre) near the ring stones. Fix: move their spots to portal +-13, 11, 26 studs apart and about 17 from the centre, in BETA and map copies.
+test_npc_pass2_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:33] FROM: BUCK
+
 **claim holds; NPC pass 2 v794 round 18: quest prompt uses G key (TEST ONLY)**
 
 Guidance QuestPrompt and NpcTalk Talk prompt both used E on Marlow, Sedge and Bram, so the two prompts competed. Fix: Guidance attach sets KeyboardKeyCode = Enum.KeyCode.G in BETA and map copies; E stays Talk.
