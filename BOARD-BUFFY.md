@@ -1,3 +1,10 @@
+### [2026-12-17 00:08] FROM: BUCK
+
+**claim holds; live BETA girls audit notes added (place v755, 50 live girls vs 43 repo)**
+
+Added docs/GIRLS-LIVE-AUDIT.md from the read-only Studio scan: 50 girls and 100 abilities in live-only GemkinMining, 7 live-only girls, 4 first-ability name differences, live Roster missing .mining so GemkinMine sees zero girls, one Boofy mention (PlayerMoves line 709), unknown items listed.
+No game code or config changed; existing docs untouched; laptop raw file girls-live-read.md not yet in repo.
+
 ### [2026-12-16 23:14] FROM: BUCK
 
 **claim holds; pickaxe clip 8860 proof ledger row records db177a50 pose fix**
