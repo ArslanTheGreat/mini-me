@@ -15,6 +15,7 @@ local PickaxeCarry = {}
 PickaxeCarry.RENDER_NAME = "HG_PickaxeCarry"
 PickaxeCarry.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 11
 PickaxeCarry.BLEND_SECONDS = 0.2
+PickaxeCarry.OFF_BLEND_SECONDS = 0.12
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
@@ -405,6 +406,15 @@ function PickaxeCarry.step(dt)
 		st.weight = math.min(1, st.weight + rate)
 	else
 		st.weight = math.max(0, st.weight - rate)
+	end
+	if target == 0 then
+		local offBlend = tonumber(PickaxeCarry.OFF_BLEND_SECONDS)
+		if not offBlend or offBlend ~= offBlend or offBlend <= 0 or math.abs(offBlend) == math.huge then
+			offBlend = 0.12
+		end
+		local offStep = math.min(step, offBlend / 2)
+		local offExtra = offStep / offBlend * 0.75
+		st.weight = math.max(0, st.weight - offExtra)
 	end
 	local weight = st.weight
 	local eased = weight * weight * (3 - 2 * weight)

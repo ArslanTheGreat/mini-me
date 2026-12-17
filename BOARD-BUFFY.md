@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 05: fast off shoulder release (TEST ONLY)**
+
+Fault: the pickaxe took the full 0.2 s carry blend to leave the shoulder, so it could still be on the shoulder close to contact frame 7. Fix: adds OFF_BLEND_SECONDS 0.12 and an extra off-shoulder release step capped at half the off blend per frame; at 60 fps the carry weight reaches grip in about 7 frames (0.12 s) before contact at 7/30 s; the pinned 0.2 s blend lines stay.
+Focus test test_pickaxe_feel_pass2_round05 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 04: jump carry tuck (TEST ONLY)**
 
 Fault: jumping kept the carry pose upright and loose instead of tucking the pickaxe near the shoulder. Fix: adds AIR_TUCK 0.10, AIR_HEAD 0.08 and AIR_BLEND 0.16; motionNow detects Jumping/Freefall states or fast vertical rise and smooths air; feelPose tucks the handle down and back and tilts the head while airborne, landing eases back.
