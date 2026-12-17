@@ -115,3 +115,10 @@
 - Fix: Add PickaxeJuice.hitStreakTilt(streak) clamped to 0..0.24 and 1.0..1.2, widen the slash tilt by it after the feel tilt, and keep the pass 7 round 16 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round16.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 17: Streak impact bar height
+
+- Fault: Hit streak held the impact bar at the base height, so late-streak bars stayed thin.
+- Fix: Add PickaxeJuice.hitStreakBarHeight(streak) clamped to 0..0.24 and 1.0..1.2, scale barHeight by it before barSeconds, and keep the pass 7 round 17 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round17.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

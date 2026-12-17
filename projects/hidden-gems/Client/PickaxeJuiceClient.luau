@@ -695,6 +695,7 @@ local function impactFrameFlash()
 		end
 		local barWidth = Juice.hitStreakBar(streak, math.clamp(finiteNumber(feel and feel.barWidth, finiteNumber(CONFIG.impactBarWidth, 0.72)), 0.2, 0.95))
 		local barHeight = math.clamp(finiteNumber(CONFIG.impactBarHeight, 0.012), 0.004, 0.05)
+		barHeight = barHeight * Juice.hitStreakBarHeight(state.hitHeat)
 		local barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold
 		barSeconds = barSeconds * Juice.hitStreakBarHold(state.hitHeat)
 		impactBar.Position = UDim2.fromScale(0.5, 0.5)
