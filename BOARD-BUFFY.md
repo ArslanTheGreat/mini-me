@@ -1,5 +1,10 @@
 ### [2026-12-17 03:36] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 15: MineLifeClient.startStrike rolls back the pattern and cooldown when PickaxeSwing.play refuses (TEST ONLY)**
+
+swingArm ignored PickaxeSwing.play's return value, so a refused R6 swing still consumed the pattern stage, started the pattern loop, published active and set the click cooldown.
+swingArm now returns PickaxeSwing.play and startStrike resets the pattern, stops the loop, publishes idle and clears nextSwingAt when the play length is not positive. Focused pass 16 round 15 test passes; all 518 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 **claim holds; movement audit pass 21 close-out follow-up: 3524 mirror sync and heading for 6b2f7ef (TEST ONLY)**
 
 Full suite on current main at 3524 tests: Ran 3524 tests in 134.637s, FAILED (failures=6, errors=1, skipped=309); the two count-mirror failures are fixed by the 3524 mirror sync and pass focused. Movement side has 0 failures and all 20 pass 21 tests pass; movement-side stale pins test_movement_pass16 and test_movement_pass17 were updated for the new infinite dt guards.

@@ -243,7 +243,7 @@ end
 -- A real R6 swing: Shared/PickaxeSwing writes the R6 Right Shoulder on the 30 fps clip clock.
 local function swingArm(onImpact)
 	local ch = player.Character
-	PickaxeSwing.play(ch, "swing", onImpact)
+	return PickaxeSwing.play(ch, "swing", onImpact)
 end
 
 -- Pass 91 replayed the arm when the server landed a blow. Pass 136 lands the blow from the arm's own
@@ -436,7 +436,7 @@ local function startStrike(stage: number)
 	print(string.format("[Swing] arc aim %.2f,%.2f,%.2f tier %d reach %.1f", aim.X, aim.Y, aim.Z, tier, reachNow()))
 	local sent = false
 	-- Pass 136: the arm starts on the tap, but the blow waits for the contact frame recorded in the strike row.
-	swingArm(function()
+	local swingLength = swingArm(function()
 		if sent then
 			return
 		end
@@ -482,6 +482,14 @@ local function startStrike(stage: number)
 			print("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")
 		end
 	end)
+	-- Pass 16 round 15: a refused R6 play must not consume the pattern stage or the click cooldown.
+	if not swingLength or swingLength <= 0 then
+		PickaxeClip.patternReset(pattern)
+		stopPatternLoop()
+		publishPattern(0, "idle", false)
+		nextSwingAt = 0
+		return
+	end
 end
 
 local function swingGap(): number

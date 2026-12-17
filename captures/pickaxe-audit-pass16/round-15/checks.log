@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 16 ROUND 15
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass16_round15.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round15  # before fix
+F
+======================================================================
+FAIL: test_start_strike_rolls_back_refused_play (scripts.test.test_pickaxe_pass16_round15.PickaxePass16Round15Test.test_start_strike_rolls_back_refused_play)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass16_round15.py", line 19, in test_start_strike_rolls_back_refused_play
+    self.assertIn("return PickaxeSwing.play(ch, \"swing\", onImpact)", arm)
+AssertionError: 'return PickaxeSwing.play(ch, "swing", onImpact)' not found in 'local function swingArm(onImpact)\n\tlocal ch = player.Character\n\tPickaxeSwing.play(ch, "swing", onImpact)\nend\n\n\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round15  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p16_pickaxe.py 15  # after fix
+----------------------------------------------------------------------
+Ran 518 tests in 0.697s
+
+OK
