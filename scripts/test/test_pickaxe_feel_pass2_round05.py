@@ -17,7 +17,7 @@ class Round05OffShoulder(unittest.TestCase):
         self.assertIn("st.weight = math.max(0, st.weight - offExtra", step)
         # The pinned pass 1 smoothstep blend lines are still present.
         self.assertIn("st.weight = math.max(0, st.weight - rate)", step)
-        self.assertIn("local eased = weight * weight * (3 - 2 * weight)", step)
+        self.assertIn("local eased = PickaxeCarry.easeWeight(weight)", step)
         weight = 1.0
         frames = 0
         while weight > 0 and frames < 20:

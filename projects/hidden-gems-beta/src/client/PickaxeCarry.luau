@@ -236,6 +236,15 @@ function PickaxeCarry.returnHoldFor(stage): number
 	return math.clamp(value, 0.01, 0.12)
 end
 
+function PickaxeCarry.easeWeight(weight): number
+	local w = tonumber(weight) or 0
+	if not isFiniteNumber(w) then
+		w = 0
+	end
+	w = math.clamp(w, 0, 1)
+	return w * w * w * (w * (w * 6 - 15) + 10)
+end
+
 function PickaxeCarry.idleLift(clock: number): number
 	local t = if isFiniteNumber(clock) then clock else 0
 	local amp = tonumber(PickaxeCarry.IDLE_BREATH) or 0.012
@@ -790,7 +799,7 @@ function PickaxeCarry.step(dt)
 		st.weight = math.max(0, st.weight - rate * (1 - soften) * rhythmReturn)
 	end
 	local weight = st.weight
-	local eased = weight * weight * (3 - 2 * weight)
+	local eased = PickaxeCarry.easeWeight(weight)
 	if not finiteCFrame(st.arm.CFrame) or not finiteCFrame(st.torso.CFrame) or not finiteCFrame(joint.C1) then
 		restore(st)
 		return
