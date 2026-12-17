@@ -406,6 +406,10 @@ function PickaxeCarry.attach(tool, character)
 	if tool.Parent ~= character then
 		return nil
 	end
+	-- Pass 14 round 2: a disabled or locked pickaxe cannot bind the shoulder carry.
+	if tool.Enabled == false then
+		return nil
+	end
 	-- Pass 12 round 4: attach needs a real BasePart Handle before it binds the carry step.
 	local handle = tool:FindFirstChild("Handle")
 	if not handle or not handle:IsA("BasePart") then

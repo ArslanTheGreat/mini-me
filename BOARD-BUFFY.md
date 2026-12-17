@@ -1,5 +1,12 @@
 ### [2026-12-17 02:33] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 02: PickaxeCarry.attach refuses a disabled or locked pickaxe (TEST ONLY)**
+
+attach bound carry state, a death listener and the render loop for a disabled tool even though targetFor later dropped its carry.
+PickaxeCarry.attach now returns nil when tool.Enabled is false, so a disabled or locked pickaxe never binds the shoulder carry. Focused pass 14 round 02 test passes; all 465 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:33] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 01: PickaxeCarry.resolve reads the Handle before checking its parent (TEST ONLY)**
 
 resolve indexed handle.Parent before declaring local handle, so every carry frame could raise on a nil global handle or skip the pack.
