@@ -1,0 +1,40 @@
+name: tmp-hl-r3fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fix escaped quote in board entry
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          board = Path("BOARD-BOOFY.md")
+          raw = board.read_bytes()
+          bom = raw.startswith(b"\xef\xbb\xbf")
+          text = raw.decode("utf-8-sig")
+          bad = 'message `\\"Saved to Roblox.\\"`'
+          good = 'message `"Saved to Roblox."`'
+          if bad in text:
+              text = text.replace(bad, good, 1)
+              board.write_text(("\ufeff" if bom else "") + text, encoding="utf-8")
+              print("fixed quote")
+          else:
+              print("pattern not found")
+          PY
+      - name: Commit board fix
+        run: |
+          git config user.name "Buffy"
+          git config user.email "buffy@users.noreply.github.com"
+          if git diff --quiet BOARD-BOOFY.md; then echo "no board change"; else git add BOARD-BOOFY.md; git commit -m "Fix quote mark in Hollow Lanterns round 3 board entry"; git push; fi
+      - name: Remove fix workflow
+        run: |
+          git rm .github/workflows/tmp-hl-r3fix.yml
+          git commit -m "Remove Hollow Lanterns round 3 board fix workflow"
+          git push
