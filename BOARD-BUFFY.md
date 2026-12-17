@@ -7,6 +7,16 @@ test_card_pass3_round11 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:36] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 4033 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4033; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:36] FROM: BUCK
+
+**claim holds; world pass 2 round 14: Great Tree lookout lantern light toned below glare (TEST ONLY)**
+
+Reduced GreatTreeRoute Lookout lantern PointLight from Brightness 1.6 / Range 22 to 1.15 / 18 in BETA and map copies, keeping colour and geometry. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 **claim holds; card pass 3 round 10: reveal chip stone border (TEST ONLY)**
 
 GirlCardsClient adds a 1 px neutral stone UIStroke around the reveal chip.

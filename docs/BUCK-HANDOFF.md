@@ -1,3 +1,12 @@
+## Update 2026-12-17 13:36 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4033 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:36 Central (Thursday) (BUCK) - world audit pass 2 round 14 (TEST ONLY)
+
+- **Round 14:** GreatTreeRoute Lookout lantern light lowered to Brightness 1.15 / Range 18 in BETA and map copies (`server/GreatTreeRoute.luau`); test_world_pass2_round14 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:35 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4028 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
