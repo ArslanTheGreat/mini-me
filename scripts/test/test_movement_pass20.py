@@ -284,6 +284,16 @@ class MovementPass20Test(unittest.TestCase):
         self.assertIn("restore(state, true)", frame)
         self.same_map_copy(STRIDE, MAP_STRIDE)
 
+    def test_round11_stride_capture_finite_base(self) -> None:
+        s = self.stride
+        self.assertEqual(1, s.count("local function finiteCFrame(cf)"))
+        self.assertLess(s.index("local function finiteCFrame(cf)"), s.index("local function capture(character)"))
+        cap = s[s.index("local function capture(character)"):s.index("local function publish(")]
+        self.assertIn("if not (finiteCFrame(joints.left.C0) and finiteCFrame(joints.right.C0)) then", cap)
+        self.assertLess(cap.index("if not (finiteCFrame(joints.left.C0) and finiteCFrame(joints.right.C0)) then"), cap.index("local anchors ="))
+        self.same_map_copy(STRIDE, MAP_STRIDE)
+        self.baseline_ok()
+
 
 if __name__ == "__main__":
     unittest.main()

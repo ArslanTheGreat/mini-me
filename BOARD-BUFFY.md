@@ -1,5 +1,12 @@
 ### [2026-12-17 02:45] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 11: MoveStride refuses non-finite hip base C0 (TEST ONLY)**
+
+Fault: MoveStride capture stored joints.left.C0 and joints.right.C0 as baseC0 without checking finiteness. A NaN or infinite hip base C0 then poisoned every stride C0 write and could never be restored cleanly. Fix: Moved finiteVector/finiteCFrame above capture, refused capture when either hip C0 is non-finite, and kept the PreSimulation finite checks unchanged; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:45] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 10: MoveStride restores on infinite Health (TEST ONLY)**
 
 Fault: The MoveStride frame guard treated only non-positive or NaN Health as dead. An infinite Health passed the numeric > 0 test and the stride writer kept driving the hip C0 on a corrupted body. Fix: MoveStride frame now restores the base C0 and returns when Health is numeric and infinite, before the existing dead/seated/PlatformStand guard; the old guard stays intact. Map copy synced.

@@ -105,6 +105,16 @@ local function aimRotation(direction: Vector3)
 	return CFrame.fromAxisAngle(axis.Unit, math.acos(dot))
 end
 
+local function finiteVector(v)
+	if not v then return false end
+	return v.X == v.X and v.Y == v.Y and v.Z == v.Z and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
+end
+
+local function finiteCFrame(cf)
+	if not cf then return false end
+	return finiteVector(cf.Position) and finiteVector(cf.XVector) and finiteVector(cf.YVector) and finiteVector(cf.ZVector)
+end
+
 local function capture(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
@@ -134,6 +144,9 @@ local function capture(character)
 			warned = character
 			warn(string.format("[Stride] no R6 hip joints on %s: no stride writer", tostring(character.Name)))
 		end
+		return nil
+	end
+	if not (finiteCFrame(joints.left.C0) and finiteCFrame(joints.right.C0)) then
 		return nil
 	end
 	local anchors = { left = legAnchor(joints.left), right = legAnchor(joints.right) }
@@ -382,16 +395,6 @@ end
 -- (never written), the hip anchor is put back at its rest root position and the leg direction is
 -- converted from the root frame into the torso frame before the hip C0 write. Both hip C0 and
 -- Transform are written here; RootJoint, shoulders, neck and legs are untouched.
-local function finiteVector(v)
-	if not v then return false end
-	return v.X == v.X and v.Y == v.Y and v.Z == v.Z and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
-end
-
-local function finiteCFrame(cf)
-	if not cf then return false end
-	return finiteVector(cf.Position) and finiteVector(cf.XVector) and finiteVector(cf.YVector) and finiteVector(cf.ZVector)
-end
-
 local function pinHips()
 	if not state or not state.active then
 		return
