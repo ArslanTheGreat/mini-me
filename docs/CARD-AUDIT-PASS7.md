@@ -11,4 +11,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round01.py` failed first, then passed; test_card_pass5_round11, test_card_pass5_round12 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - tap page option type guard
+
+- **Fault / gap:** tap page `opts.count` or `opts.bond` as a table could raise in `tonumber` before the level and bond guards ran.
+- **Fix:** copied `opts` with `count` or `bond` set to nil when either is not a string or number, before the pinned `rawCount` and `rawBond` lines.
+- **Test:** `scripts/test/test_card_pass7_round02.py` failed first, then passed; test_card_pass2_round08, test_card_pass1_round12 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

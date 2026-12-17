@@ -1,5 +1,12 @@
 ### [2026-12-17 14:48] FROM: BUCK
 
+**claim holds; card pass 7 round 02: tap page option type guard (TEST ONLY)**
+
+Fault/gap: tap page opts.count or opts.bond as a table could raise in tonumber before the level and bond guards. Fix: copy opts with count or bond nil when either is not a string or number, before pinned rawCount/rawBond lines; pinned tonumber lines and NaN guards kept. No Boofy read-only file touched.
+test_card_pass7_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:48] FROM: BUCK
+
 **claim holds; card pass 7 round 01: bond fraction bad type guard (TEST ONLY)**
 
 Fault/gap: bondFraction called tonumber on a table or boolean, which can raise before the NaN guard. Fix: return 0 for any value that is not a string or number before pinned tonumber line; NaN, infinity and clamp 0..1 kept. No Boofy read-only file touched.
