@@ -83,3 +83,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk over stone, wood and grass; hard steps stay hard and soft steps stay soft. A probe non-table material falls back to soft instead of raising.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 12 - FootDust landingSurface rejects a non-finite root position before the ray (fix)
+**Roasted:** landingSurface built root.Position + Vector3.new(0, 1, 0) and passed it to workspace:Raycast without checking root. A nil root raised; a NaN or infinite root position sent a non-finite ray origin and could return a bogus landing surface.
+**Fixed:** landingSurface now returns nil, nil, nil when root is missing or root.Position is not finite, using the finitePosition helper, before any raycast.
+**Verified:** TEST ONLY. Round 12 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** land on stairs, grass and stone; landing surface, dust and crater are unchanged. A probe non-finite root position skips the landing surface with no error and no NaN ray.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

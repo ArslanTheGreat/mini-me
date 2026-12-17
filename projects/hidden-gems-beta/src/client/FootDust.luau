@@ -456,6 +456,9 @@ end
 
 -- The surface under the landing, read from one downward raycast. Never writes to the hit instance.
 local function landingSurface(character, root): (Vector3?, Vector3?, Enum.Material?)
+	if not root or not finitePosition(root.Position) then
+		return nil, nil, nil
+	end
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { character }

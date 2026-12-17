@@ -266,3 +266,17 @@ class MovementPass24Test(unittest.TestCase):
         self.assertFalse(is_hard({"Name": "Slate"}))
         self.same_map_copy("client/FootDust.luau")
         self.baseline_ok()
+
+    def test_round12_footdust_landingsurface_finite_root(self) -> None:
+        d = code(SRC / "client" / "FootDust.luau")
+        ls = self.section(d, "local function landingSurface(character, root)", "local function throwChunks")
+        self.assertIn("if not root or not finitePosition(root.Position) then", ls)
+        self.assertIn("return nil, nil, nil", ls)
+        self.assertLess(ls.index("if not root or not finitePosition(root.Position) then"), ls.index("workspace:Raycast"))
+        def finite(p):
+            return all(isinstance(v, (int, float)) and v == v and abs(v) != math.inf for v in p)
+        self.assertFalse(finite((float("nan"), 0, 0)))
+        self.assertFalse(finite((0, math.inf, 0)))
+        self.assertTrue(finite((1, 2, 3)))
+        self.same_map_copy("client/FootDust.luau")
+        self.baseline_ok()

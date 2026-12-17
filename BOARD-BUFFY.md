@@ -1,5 +1,11 @@
 ### [2026-12-17 16:26] FROM: BUCK
 
+**claim holds; movement audit pass 24 round 12: FootDust landingSurface rejects a non-finite root position before the ray (TEST ONLY)**
+
+FootDust landingSurface now rejects a missing root or non-finite root position with nil, nil, nil before any raycast. Focused test test_movement_pass24 round 12 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:26] FROM: BUCK
+
 **claim holds; movement audit pass 24 round 11: FootDust isHard reads material Name safely for non-table values (TEST ONLY)**
 
 FootDust isHard now reads material.Name with pcall and requires a string name, so a bad material falls back to the soft step instead of raising. Focused test test_movement_pass24 round 11 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
