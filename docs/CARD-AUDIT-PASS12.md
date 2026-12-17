@@ -59,3 +59,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px dark Bond track base line inside the bottom of the bond track
 - **Test:** `scripts/test/test_card_pass12_round08.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** CardArt adds a Bond track base line inside the bottom of the tap page bond track. TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - page heading dark stroke
+
+- **Fault / gap:** the tap page girl name had no dark text stroke and lost contrast on a bright rank bar
+- **Fix:** give the tap page heading a quiet dark text stroke at 0.55 transparency
+- **Test:** `scripts/test/test_card_pass12_round09.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** CardArt gives the tap page heading a dark stroke for contrast. TEST ONLY, 0 Studio Play frames.

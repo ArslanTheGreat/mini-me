@@ -1102,6 +1102,8 @@ function CardArt.page(parent, g, opts)
 	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
 	heading.ZIndex = 5
+	heading.TextStrokeColor3 = RARITY_BAR_INK
+	heading.TextStrokeTransparency = 0.55
 	heading.Text = string.gsub(type(g.name) == "string" and g.name or tostring(g.name or ""), "%c+", " ")
 	if not (type(g.name) == "string") then heading.Text = "" end
 	heading.TextTruncate = Enum.TextTruncate.AtEnd
