@@ -1,3 +1,10 @@
+### [2026-12-17 15:42] FROM: BUCK
+
+**claim holds; card pass 9 round 20: description box top and pass 9 guard (TEST ONLY)**
+
+Clean 3-line Description top block present plus the full pass 9 guard green.
+test_card_pass9_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:41] FROM: BUCK
 
 **claim holds; card pass 9 round 19: reveal chip whitespace id fallback (TEST ONLY)**
