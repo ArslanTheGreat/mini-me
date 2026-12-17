@@ -126,12 +126,16 @@ CardArt.LINE_SIZE = 12
 -- pass 231: the card is 96 x 140 (0.686, the Yu-Gi-Oh! ratio, close to Pokemon 0.716), so the art
 -- window is wider: 84 x 50 at 6, 40, under a solid title bar.
 CardArt.PICTURE = { x = 6, y = 40, w = 84, h = 50 }
+-- pass 232: 1 px inset hairline inside the art window, 2 px from each edge
+CardArt.ART_INSET = { x = 2, y = 2, w = 80, h = 46 }
 -- the drawn face sits in a 54 x 50 stage inside the wide art window, so her face keeps the old
 -- 60 x 56 proportion (1.08 over 1.07) instead of stretching across 84 px
 CardArt.STAGE = { x = 15, y = 0, w = 54, h = 50 }
 -- the title bar at the top, like a Yu-Gi-Oh! name bar: 84 x 32 at 6, 6 with a 1 px rule at 6, 37
 CardArt.TITLE_BAR = { x = 6, y = 6, w = 84, h = 32 }
 CardArt.TITLE_RULE = { x = 6, y = 37, w = 84, h = 1 }
+-- pass 232: a 1 px stony highlight along the top of the title bar for a bevel
+CardArt.TITLE_HIGHLIGHT = { x = 6, y = 6, w = 84, h = 1 }
 CardArt.NAME = { x = 10, y = 6, w = 76, h = 32 }
 -- the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 CardArt.RARITY_BAR = { x = 6, y = 91, w = 84, h = 14 }
@@ -145,6 +149,10 @@ CardArt.TOKEN = { x = 80, y = 40, w = 10, h = 10 }
 CardArt.TEXT_BOX = { x = 6, y = 106, w = 84, h = 28 }
 CardArt.ABILITY = { x = 10, y = 107, w = 76, h = 13 }
 CardArt.STAT = { x = 10, y = 121, w = 76, h = 13 }
+-- pass 232: a 1 px rule between the ability row and the stat row inside the text box
+CardArt.TEXT_RULE = { x = 10, y = 120, w = 76, h = 1 }
+-- pass 232: a 1 px frame foot under the text box closes the bottom of the frame
+CardArt.FRAME_FOOT = { x = 6, y = 135, w = 84, h = 1 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
 local FRAME = Color3.fromRGB(54, 47, 40) -- #362F28, the stone frame plate
@@ -152,6 +160,7 @@ local FRAME_RIM = Color3.fromRGB(110, 103, 92) -- #6E675C, the 2 px rim and the 
 local FRAME_INK = Color3.fromRGB(23, 19, 16) -- #171310, the inner hairline and box edges
 local FOOTER_INK = Color3.fromRGB(28, 25, 22) -- #1C1916, the footer plate: one step up from the card
 local TITLE_BAR_INK = Color3.fromRGB(42, 36, 32) -- #2A2420, the title bar at the top
+local TITLE_HIGHLIGHT_INK = Color3.fromRGB(78, 70, 62) -- #4E463E, top bevel highlight
 local RARITY_BAR_INK = Color3.fromRGB(25, 22, 20) -- #191614, the rarity strip
 local TEXT_BOX_INK = Color3.fromRGB(22, 19, 17) -- #161311, the framed text box
 local PAPER = Color3.fromRGB(245, 241, 230) -- #F5F1E6, the name
@@ -548,6 +557,9 @@ function CardArt.draw(parent, g, opts)
 	local titleBar = frame(root, "Title bar", UDim2.fromOffset(CardArt.TITLE_BAR.x, CardArt.TITLE_BAR.y),
 		UDim2.fromOffset(CardArt.TITLE_BAR.w, CardArt.TITLE_BAR.h), TITLE_BAR_INK)
 	titleBar.ZIndex = 1
+	local titleTop = frame(root, "Title highlight", UDim2.fromOffset(CardArt.TITLE_HIGHLIGHT.x, CardArt.TITLE_HIGHLIGHT.y),
+		UDim2.fromOffset(CardArt.TITLE_HIGHLIGHT.w, CardArt.TITLE_HIGHLIGHT.h), TITLE_HIGHLIGHT_INK)
+	titleTop.ZIndex = 2
 	local titleRule = frame(root, "Title rule", UDim2.fromOffset(CardArt.TITLE_RULE.x, CardArt.TITLE_RULE.y),
 		UDim2.fromOffset(CardArt.TITLE_RULE.w, CardArt.TITLE_RULE.h), FRAME_RIM)
 	titleRule.ZIndex = 2
@@ -578,6 +590,16 @@ function CardArt.draw(parent, g, opts)
 		picture.ZIndex = 2
 		picture.Parent = root
 	end
+	local artInset = frame(art, "Art inset", UDim2.fromOffset(CardArt.ART_INSET.x, CardArt.ART_INSET.y),
+		UDim2.fromOffset(CardArt.ART_INSET.w, CardArt.ART_INSET.h), FRAME_INK)
+	artInset.BackgroundTransparency = 1
+	artInset.ZIndex = 3
+	local artInsetLine = Instance.new("UIStroke")
+	artInsetLine.Name = "Art inset line"
+	artInsetLine.Color = FRAME_RIM
+	artInsetLine.Thickness = 1
+	artInsetLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	artInsetLine.Parent = artInset
 
 	-- 2b. the rarity strip: 84 x 14 at 6, 91, solid, between the art window and the text box
 	local rarityStrip = frame(root, "Rarity strip", UDim2.fromOffset(CardArt.RARITY_BAR.x, CardArt.RARITY_BAR.y),
@@ -594,6 +616,12 @@ function CardArt.draw(parent, g, opts)
 	textBoxEdge.Thickness = 1
 	textBoxEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	textBoxEdge.Parent = textBox
+	local textRule = frame(root, "Text rule", UDim2.fromOffset(CardArt.TEXT_RULE.x, CardArt.TEXT_RULE.y),
+		UDim2.fromOffset(CardArt.TEXT_RULE.w, CardArt.TEXT_RULE.h), FRAME_INK)
+	textRule.ZIndex = 4
+	local frameFoot = frame(root, "Frame foot", UDim2.fromOffset(CardArt.FRAME_FOOT.x, CardArt.FRAME_FOOT.y),
+		UDim2.fromOffset(CardArt.FRAME_FOOT.w, CardArt.FRAME_FOOT.h), FRAME_INK)
+	frameFoot.ZIndex = 2
 
 	-- 2d. one static 1 px shine line in the rank colour, on the top edge of the strip: quiet, no tween
 	local shine = frame(root, "Rarity shine", UDim2.fromOffset(CardArt.SHINE.x, CardArt.SHINE.y),

@@ -1,0 +1,45 @@
+# CARD-AUDIT-PASS2 - floating cards polish (layout, art, frame, readability, rarity shine), Pass 2
+
+Pass 2 of the floating-cards lane, starting from current `main` after pass 1 close-out (`197dc9e4`).
+Master's order of 17 Dec 2026: keep going with pass 2; polish cards; all passes stay TEST ONLY;
+Studio Play checklist stays owed on TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Pass 1 failures check:** the 7 card pinned tests the world lane reported red on merged main
+  are checked on current `main`: all card pass 1 tests + `test_card_plate`, `test_card_pictures`,
+  `test_card_look_redesign`, `test_ui_contract` pass (112 tests OK, 31 skipped). The pass 1
+  close-out fixed those pins and that fix is on `main`; no pass 1 card failure remains.
+- **Method:** 20 fresh rounds. Each round writes a failing test first, makes a real fix, runs the
+  focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a
+  `FROM: BUCK` `claim holds;` heading in Central time, and pushes to `main`.
+
+## Round 1 - text box divider rule
+
+- **Fault / gap:** the ability row and the stat row sat in one plain box with no divider, so the lower text area read as a flat block.
+- **Fix:** added `TEXT_RULE` 76 x 1 at 10, 120 in `FRAME_INK`, a 1 px divider between `ABILITY` (ends at 120) and `STAT` (starts at 121), ZIndex 4, inside the 84 x 28 text box. No text or pinned rect moved.
+- **Test:** `scripts/test/test_card_pass2_round01.py` failed first, then passed; all pass 1 round tests and card plate / picture / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - title bar top highlight
+
+- **Fault / gap:** the solid title bar was flat, with no top light edge to match the 2 px stone rim.
+- **Fix:** added `TITLE_HIGHLIGHT` 84 x 1 at 6, 6 in neutral stone `TITLE_HIGHLIGHT_INK #4E463E` at ZIndex 2, along the title bar top edge above the name. The 1 px rule at 6, 37 stays.
+- **Test:** `scripts/test/test_card_pass2_round02.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - frame foot line under the text box
+
+- **Fault / gap:** the text box ended at 134 and the inner hairline at 138, leaving a blank strip at the bottom of the card.
+- **Fix:** added `FRAME_FOOT` 84 x 1 at 6, 135 in `FRAME_INK`, ZIndex 2, directly under the text box and inside the inner frame, so the bottom edge reads as one closed frame.
+- **Test:** `scripts/test/test_card_pass2_round03.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - art window inset hairline
+
+- **Fault / gap:** the art window had one dark 1 px outer stroke only, so pictures and the drawn fallback blended into the strip.
+- **Fix:** added `ART_INSET` 80 x 46 at 2, 2 inside the 84 x 50 art window with a 1 px `FRAME_RIM` UIStroke (`Art inset`), transparent fill, ZIndex 3. This gives a double card-art border like a printed card frame, over both portrait and picture.
+- **Test:** `scripts/test/test_card_pass2_round04.py` failed first, then passed; card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->
