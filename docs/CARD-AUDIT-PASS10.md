@@ -10,3 +10,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px neutral stone Art base line at 6, 89 under the art floor
 - **Test:** `scripts/test/test_card_pass10_round01.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** CardArt Art base line sits below the art inset and before the rarity strip. TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - rarity end cap
+
+- **Fault / gap:** the rarity plate had a top shine and bottom lip but its right end was open
+- **Fix:** add a 1 px neutral stone Rarity end line at 89, 92 inside the rarity strip
+- **Test:** `scripts/test/test_card_pass10_round02.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt Rarity end line closes the right end of the rarity plate. TEST ONLY, 0 Studio Play frames.
