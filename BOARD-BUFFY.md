@@ -1,3 +1,31 @@
+### [2026-12-17 14:13] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 08: waypoint arrival radius stops corner cutting (TEST ONLY)**
+
+Walkers advanced to a new waypoint at under 4 studs, cutting corners too early. Fix: WAYPOINT_RADIUS = 2.5 is used for waypoint arrival.
+test_npc_pass3_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:13] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 07: walk stride grows with speed (TEST ONLY)**
+
+Walk swing amplitude was fixed at 0.62, so slow and fast walkers looked identical. Fix: moving amplitude is math.clamp(0.42 + speed * 0.045, 0.42, 0.75) from the root velocity.
+test_npc_pass3_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 06: walkers pause only for players on their level (TEST ONLY)**
+
+Walker pauses used only the 3D distance under 4, so a player on a roof or balcony could freeze a street walker below. Fix: pause requires flat distance under 4 and vertical difference at most 3.5, keeping nearby same-level players working.
+test_npc_pass3_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 05: walkers resume the path when a pause ends (TEST ONLY)**
+
+After a player pause expired, the heartbeat fell through without telling the Humanoid to move to the current waypoint, so walkers could stall. Fix: entry.paused is set with the pause and cleared on resume with MoveTo(entry.waypoints[entry.index]) and stuckFor reset.
+test_npc_pass3_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:12] FROM: BUCK
 
 **claim holds; card pass 4 closed on the repo side (TEST ONLY)**

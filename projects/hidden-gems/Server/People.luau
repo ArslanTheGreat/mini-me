@@ -15,6 +15,8 @@ local RunService = game:GetService("RunService")
 local People = {}
 local tracked: { any } = {}
 
+local WAYPOINT_RADIUS = 2.5
+
 local JOINT_NAMES = {
 	root = "RootJoint",
 	neck = "Neck",
@@ -386,7 +388,7 @@ local function animateWalk(entry, dt: number, moving: boolean)
 		entry.walkPhase = (entry.walkPhase or 0) + dt * 0.7
 	end
 	local swing = math.sin(entry.walkPhase or 0)
-	local amp = if moving then 0.62 else 0.05
+	local amp = if moving then math.clamp(0.42 + speed * 0.045, 0.42, 0.75) else 0.05
 	if rig.leftHip then
 		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(swing * amp, 0, 0)
 	end
@@ -450,17 +452,26 @@ RunService.Heartbeat:Connect(function(dt)
 		end
 		if entry.humanoid and entry.waypoints and root and root.Parent then
 			if nearest and best < 4 then
-				entry.pause = 1.2
+				local flat = Vector3.new(nearest.X - anchor.X, 0, nearest.Z - anchor.Z).Magnitude
+				if math.abs(nearest.Y - anchor.Y) <= 3.5 and flat < 4 then
+					entry.pause = 1.2
+					entry.paused = true
+				end
 			end
 			if (entry.pause or 0) > 0 then
 				entry.pause = entry.pause - dt
 				entry.humanoid:MoveTo(root.Position)
 				animateWalk(entry, dt, false)
 			else
+			if entry.paused then
+				entry.paused = false
+				entry.humanoid:MoveTo(entry.waypoints[entry.index])
+				entry.stuckFor = 0
+			end
 			local target = entry.waypoints[entry.index]
 			if waypointOk(target) then
 				local gap = (root.Position - target).Magnitude
-				if gap < 4 then
+				if gap < WAYPOINT_RADIUS then
 					print(string.format("[People] %s reached waypoint %d at %.0f,%.0f,%.0f",
 						tostring(model:GetAttribute("PersonName")), entry.index, target.X, target.Y, target.Z))
 					entry.index = entry.index % #entry.waypoints + 1
