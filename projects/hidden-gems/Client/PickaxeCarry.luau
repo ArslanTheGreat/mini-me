@@ -137,6 +137,10 @@ function PickaxeCarry.targetFor(tool, character): number
 	if tool.Parent ~= character then
 		return 0
 	end
+	-- Pass 13 round 1: a disabled or locked pickaxe drops out of the shoulder carry.
+	if tool.Enabled == false then
+		return 0
+	end
 	-- Pass 12 round 3: only a real BasePart Handle can carry a pickaxe.
 	local handle = tool:FindFirstChild("Handle")
 	if not handle or not handle:IsA("BasePart") then

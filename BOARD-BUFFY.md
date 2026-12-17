@@ -1,3 +1,9 @@
+### [2026-12-17 01:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 round 01: PickaxeCarry drops the carry when the pickaxe tool is disabled (TEST ONLY)**
+
+targetFor ignored Tool.Enabled, so a disabled or locked pickaxe stayed slung over the shoulder as if it were usable.
+targetFor now returns 0 when tool.Enabled is false, so a disabled or locked pickaxe drops out of the shoulder carry. Focused pass 13 round 01 test passes; all 444 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
 ### [2026-12-17 01:52] FROM: BUCK
 
 **claim holds; movement audit pass 19 round 20: Vault arc sanitizes its inputs and closes pass 19 (TEST ONLY)**
