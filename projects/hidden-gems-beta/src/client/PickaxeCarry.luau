@@ -61,6 +61,10 @@ PickaxeCarry.AIR_STRAFE_CUT = 0.35
 PickaxeCarry.STRAFE_DEADZONE = 0.6
 PickaxeCarry.TURN_DEADZONE = 6
 PickaxeCarry.TURN_SNAP_DEG = 70
+PickaxeCarry.ACCEL_SPEED = 24
+PickaxeCarry.ACCEL_SWAY = 0.03
+PickaxeCarry.ACCEL_BLEND = 0.12
+PickaxeCarry.ACCEL_DEADZONE = 4
 PickaxeCarry.LAND_DIP = 0.06
 PickaxeCarry.LAND_RECOVER = 0.22
 PickaxeCarry.LAND_REBOUND = 0.022
@@ -100,6 +104,7 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarryTurn", nil)
 			character:SetAttribute("HG_PickCarryPivot", nil)
 			character:SetAttribute("HG_PickCarryLand", nil)
+			character:SetAttribute("HG_PickCarryAccel", nil)
 
 		end)
 	end
@@ -306,6 +311,28 @@ local function motionNow(st, step)
 	else
 		st.land = smoothValue(st.land, 0, stepClamped, landRecover)
 	end
+	local accel = 0
+	if isFiniteNumber(st.lastSpeed) then
+		accel = (speed - st.lastSpeed) / stepClamped
+	end
+	st.lastSpeed = speed
+	local accelAt = tonumber(PickaxeCarry.ACCEL_SPEED) or 24
+	if not isFiniteNumber(accelAt) or accelAt <= 0 then
+		accelAt = 24
+	end
+	local accelDead = tonumber(PickaxeCarry.ACCEL_DEADZONE) or 4
+	if not isFiniteNumber(accelDead) or accelDead < 0 then
+		accelDead = 4
+	end
+	local accelBlend = tonumber(PickaxeCarry.ACCEL_BLEND) or 0.12
+	if not isFiniteNumber(accelBlend) or accelBlend <= 0 then
+		accelBlend = 0.12
+	end
+	local accelRaw = 0
+	if math.abs(accel) > accelDead then
+		accelRaw = math.clamp(accel / accelAt, -1, 1)
+	end
+	st.accel = smoothValue(st.accel, accelRaw, stepClamped, accelBlend)
 	local walkAt = tonumber(PickaxeCarry.WALK_SPEED) or 2
 	local sprintAt = tonumber(PickaxeCarry.SPRINT_SPEED) or 18
 	if not isFiniteNumber(walkAt) then
@@ -448,6 +475,12 @@ local function feelPose(st, clock, weight)
 	back = back * carryWeight
 	headLift = headLift * carryWeight
 	headBack = headBack * carryWeight
+	local accel = if isFiniteNumber(st.accel) then math.clamp(st.accel, -1, 1) else 0
+	local accelSway = tonumber(PickaxeCarry.ACCEL_SWAY) or 0.03
+	if not isFiniteNumber(accelSway) then
+		accelSway = 0.03
+	end
+	back = back + accel * accelSway * carryWeight
 	local strafe = if isFiniteNumber(st.strafe) then math.clamp(st.strafe, -1, 1) else 0
 	local strafeLean = tonumber(PickaxeCarry.STRAFE_LEAN) or 0.09
 	if not isFiniteNumber(strafeLean) then
@@ -513,13 +546,14 @@ local function feelPose(st, clock, weight)
 	end
 	local landDrop = land * landDip * carryWeight
 	dip = dip + landDrop
+	local accelOut = accel
 	local landRebound = tonumber(PickaxeCarry.LAND_REBOUND) or 0.022
 	if not isFiniteNumber(landRebound) then
 		landRebound = 0.022
 	end
 	local rebound = math.sin(land * math.pi) * landRebound * carryWeight
 	lift = lift + rebound
-	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land }
+	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut }
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
@@ -707,6 +741,7 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarryTurn", math.floor((feel and feel.turn or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryPivot", math.floor((feel and feel.pivot or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryLand", math.floor((feel and feel.land or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarryAccel", math.floor((feel and feel.accel or 0) * 100) / 100)
 	local stageShown = tonumber(rawStage) or 1
 	if stageShown ~= stageShown or stageShown == math.huge or stageShown == -math.huge then
 		stageShown = 1
@@ -807,6 +842,8 @@ function PickaxeCarry.attach(tool, character)
 		pivot = 0,
 		land = 0,
 		wasAir = false,
+		accel = 0,
+		lastSpeed = nil,
 		returnHold = 0,
 	}
 	state = st
