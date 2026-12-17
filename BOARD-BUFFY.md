@@ -12495,5 +12495,5 @@ Pickaxe feel pass 5 round 20/20: Pass 5 close-out. Set FEEL_PASS 5 in PickaxeCar
 <!-- pickaxe-feel-pass5:end -->
 
 <!-- pickaxe-feel-pass6:start -->
-Pickaxe feel pass 6 round 08/20: Idle drift move cut. Add IDLE_DRIFT_MOVE_CUT 0.7 and scale idleDrift and idleBend by driftCut = clamp(1 - (pace + run) * idleDriftMoveCut, 0.2, 1); update the pass 4 round 4 pins. Focused test test_pickaxe_feel_pass6_round08.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 6 round 09/20: Stage drop blend. Add DROP_BLEND_STAGE { 1.0, 0.85, 1.15 } and dropBlendFor(stage) clamped to 0.7..1.3, scale dropBlend by stageDrop in step, and keep the pass 4 round 12 pins. Focused test test_pickaxe_feel_pass6_round09.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass6:end -->

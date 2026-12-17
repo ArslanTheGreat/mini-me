@@ -59,3 +59,10 @@
 - Fix: Add IDLE_DRIFT_MOVE_CUT 0.7 and scale idleDrift and idleBend by driftCut = clamp(1 - (pace + run) * idleDriftMoveCut, 0.2, 1); update the pass 4 round 4 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round08.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 09: Stage drop blend
+
+- Fault: All three swings eased the drop in over the same blend, so the stage drop timing felt flat.
+- Fix: Add DROP_BLEND_STAGE { 1.0, 0.85, 1.15 } and dropBlendFor(stage) clamped to 0.7..1.3, scale dropBlend by stageDrop in step, and keep the pass 4 round 12 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round09.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
