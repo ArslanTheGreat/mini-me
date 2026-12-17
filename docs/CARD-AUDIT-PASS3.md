@@ -104,4 +104,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round13.py` failed first, then passed; pass 1 round 12 and pass 2 round 8 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - rarity shine notch
+
+- **Fault / gap:** the rarity sheen was a short bottom-right line with no end cue, so the shine polish stopped abruptly next to the badge.
+- **Fix:** added `CardArt.SHINE_NOTCH = { x = 69, y = 100, w = 1, h = 4 }` and a `Rarity notch` frame in `rank.colour` at 0.55 transparency, ZIndex 4, meeting the sheen at y 104 before the badge. Single `Rarity shine`, no gold/purple, no tween, one frame shape and the face layout stay.
+- **Test:** `scripts/test/test_card_pass3_round14.py` failed first, then passed; pass 2 round 9 and card plate tests green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
