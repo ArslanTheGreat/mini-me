@@ -60,4 +60,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round08.py` failed first, then passed; test_card_pass5_round16, test_card_pass3_round20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - tier header end truncation
+
+- **Fault / gap:** the collection tier header had fixed height and no end truncation, so a long tier label or count could clip hard on a narrow phone.
+- **Fix:** set `head.TextTruncate = Enum.TextTruncate.AtEnd` after the header text and before it is parented.
+- **Test:** `scripts/test/test_card_pass6_round09.py` failed first, then passed; test_card_pass1_round15, test_card_pass4_round08 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
