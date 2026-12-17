@@ -506,7 +506,10 @@ RunService.Heartbeat:Connect(function(dt: number)
 			seamCursor = seamCursor % #seams + 1
 			if entry and entry.m.Parent then
 				local d = (camPos - entry.m:GetPivot().Position).Magnitude
-				local intact = (entry.m:GetAttribute("MineStr") or 0) < (entry.m:GetAttribute("MineNeed") or 4)
+				-- Pass 8 round 19: seams carry Hits, not MineNeed; a spent seam must dim its shards.
+				local need = tonumber(entry.m:GetAttribute("Hits")) or tonumber(entry.m:GetAttribute("MineNeed")) or 4
+				local hits = tonumber(entry.m:GetAttribute("MineStr")) or 0
+				local intact = not entry.m:GetAttribute("Spent") and hits < need
 				for _, shard in ipairs(entry.shards) do
 					if d < SEAM_RANGE and intact then
 						shard.p.Transparency = shard.base + math.sin(clock * 1.6 + entry.phase) * 0.12

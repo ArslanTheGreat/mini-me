@@ -192,6 +192,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 8 round 19** - WorldMotion reads Hits and Spent for seam shard glow. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round19.py`. Proof: `captures/pickaxe-audit-pass8/round-19/`.
+
 - **Pass 8 round 18** - GirlUltimate forcing MineStr near the break also updates Stage and DamageStage. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round18.py`. Proof: `captures/pickaxe-audit-pass8/round-18/`.
 
 - **Pass 8 round 17** - Seam resets clear DamageStage and rush seams start clean. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round17.py`. Proof: `captures/pickaxe-audit-pass8/round-17/`.

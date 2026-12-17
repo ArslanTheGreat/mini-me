@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 8 ROUND 19
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass8_round19.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round19  # before fix
+F
+======================================================================
+FAIL: test_world_motion_uses_hits_and_spent (scripts.test.test_pickaxe_pass8_round19.PickaxePass8Round19Test.test_world_motion_uses_hits_and_spent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass8_round19.py", line 18, in test_world_motion_uses_hits_and_spent
+    self.assertIn("local need = tonumber(entry.m:GetAttribute(\"Hits\")) or tonumber(entry.m:GetAttribute(\"MineNeed\")) or 4", block)
+AssertionError: 'local need = tonumber(entry.m:GetAttribute("Hits")) or tonumber(entry.m:GetAttribute("MineNeed")) or 4' not found in 'if #seams > 0 then\n\t\tfor _ = 1, 6 do\n\t\t\tlocal entry = seams[seamCursor]\n\t\t\tseamCursor = seamCursor % #seams + 1\n\t\t\tif entry and entry.m.Parent then\n\t\t\t\tlocal d = (camPos - entry.m:GetPivot().Position).Magnitude\n\t\t\t\tlocal intact = (entry.m:GetAttribute("MineStr") or 0) < (entry.m:GetAttribute("MineNeed") or 4)\n\t\t\t\tfor _, shard in ipairs(entry.shards) do\n\t\t\t\t\tif d < SEAM_RANGE and intact then\n\t\t\t\t\t\tshard.p.Transparency = shard.base + math.sin(clock * 1.6 + entry.phase) * 0.12\n\t\t\t\t\telseif d < SEAM_RANGE then\n\t\t\t\t\t\tshard.p.Transparency = 0.65\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend\n\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round19  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
