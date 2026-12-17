@@ -73,3 +73,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** set the detail title to CARD - name with safe name, control cleanup and id fallback, or CARD when blank
 - **Test:** `scripts/test/test_card_pass11_round10.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient openDetail sets a safe name in the detail title with fallback. TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - detail scroll reset
+
+- **Fault / gap:** reopening a card detail kept the old scroll position from the last viewed card
+- **Fix:** reset detailScroll.CanvasPosition to Vector2.zero each time openDetail shows the detail panel
+- **Test:** `scripts/test/test_card_pass11_round11.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient resets the detail scroll to the top when a card detail opens. TEST ONLY, 0 Studio Play frames.

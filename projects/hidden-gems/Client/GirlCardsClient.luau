@@ -696,6 +696,7 @@ openDetail = function(target)
 		detailTitle.Text = "CARD - " .. detailName
 	end
 	detail.Visible = true
+	detailScroll.CanvasPosition = Vector2.zero
 	layoutDetail()
 	local bondValue = CardArt.bondFraction(girl.bond)
 	CardArt.draw(detailCard, row, { met = girl.met, bond = bondValue })
