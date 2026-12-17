@@ -179,7 +179,6 @@ bindCamera()
 local hiding = false
 local toastToken = 0
 local pendingText: string? = nil
-local show: (string) -> ()
 local fades = {}
 
 local function cancelFades()
@@ -225,7 +224,7 @@ local function coreCount(): number
 	return math.max(0, math.floor(value))
 end
 
-show = function(text: string)
+local function show(text: string)
 	if type(text) ~= "string" then return end
 	if playerGui:GetAttribute("HG_RevealCardOpen") == true then
 		pendingText = text

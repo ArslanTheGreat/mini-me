@@ -5,6 +5,35 @@
 docs/WHERE-WE-ARE.md, docs/CURRENT-STATE.md and docs/BUCK-HANDOFF.md carry the 15:31 Central snapshot on main c33db269: newest completed passes per lane, BETA saved v794, published v681, SAVE-LOCK held by PARTNER (Buffy) for Lost Meridian round 12, blocked third Play pass, and the open owner calls unchanged.
 No game source, no test edit, no SAVE-LOCK edit, no save or publish. queue_check and proof_ledger clean; maintain.py --check is red on pre-existing main test failures (11 failures, 4 errors) and count mirror 4393 vs 4401, reported.
 
+### [2026-12-17 15:39] FROM: BUCK
+
+**claim holds; card pass 9 round 15: tap page title base hairline (TEST ONLY)**
+
+Clean 3-line Page title base present between Page title highlight and Page divider.
+test_card_pass9_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; world pass 6 round 4: DayCycle copy realigned (TEST ONLY)**
+
+Synced the map DayCycle copy from BETA with dimmer noon row b 1.12 exposure 0.00.
+
+### [2026-12-17 15:39] FROM: BUCK
+
+**claim holds; world pass 6 round 3: RusticLook copy realigned (TEST ONLY)**
+
+Synced the map RusticLook copy from BETA with dim warm air colour 150,142,130 density 0.26 haze 2.6.
+
+### [2026-12-17 15:39] FROM: BUCK
+
+**claim holds; world pass 6 round 2: VaultFix copy realigned (TEST ONLY)**
+
+Synced the map VaultFix copy from BETA, bringing the invisible non-query pocket plug at the east pack stones.
+
+### [2026-12-17 15:39] FROM: BUCK
+
+**claim holds; world pass 6 round 1: VillageReveal copies realigned (TEST ONLY)**
+
+Changed BETA show to local function show keeping the type guard and card-open pending logic, then synced the map copy.
+
 ### [2026-12-17 15:38] FROM: BUCK
 
 **claim holds; card pass 9 round 14: card title bar base hairline (TEST ONLY)**

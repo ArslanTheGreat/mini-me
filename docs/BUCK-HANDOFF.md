@@ -1,3 +1,23 @@
+## Update 2026-12-17 15:39 Central (Thursday) (BUCK) - world audit pass 6 round 4 (TEST ONLY)
+
+- Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:39 Central (Thursday) (BUCK) - world audit pass 6 round 3 (TEST ONLY)
+
+- Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:39 Central (Thursday) (BUCK) - world audit pass 6 round 2 (TEST ONLY)
+
+- Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:39 Central (Thursday) (BUCK) - world audit pass 6 round 1 (TEST ONLY)
+
+- Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:38 Central (Thursday) (BUCK) - state snapshot for pBuf and the owner (docs only)
 
 - **Reading order for pBuf:** `CLAUDE.md`, `RULES.md`, `docs/STANDING-RULES.md`, `docs/WHERE-WE-ARE.md`, `docs/CURRENT-STATE.md`, `docs/BUCK-HANDOFF.md`, `docs/PROOF-LEDGER.md`, `SAVE-LOCK.md`, top of `BOARD-BUFFY.md` and `BOARD-BOOFY.md`, then `plans/QUEUE-REPO.md` and `plans/QUEUE-BOOFY.md`.
