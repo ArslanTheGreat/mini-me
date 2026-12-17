@@ -108,3 +108,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** when g.name is a string and the cleaned heading has no visible text, show the string or finite number id (or empty) on the tap page heading; non-string name handling and all heading pins kept.
 - **Test:** `scripts/test/test_card_pass8_round15.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line tap page blank name fallback present before abilityParts. TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - awaitsPicture non-table guard
+
+- **Fault / gap:** awaitsPicture only checked g == nil and then read g.id in the pending list walk, so a string or number girl raised instead of returning false.
+- **Fix:** return false for any non-table g before the pinned nil and artId check; pending walk and comment kept.
+- **Test:** `scripts/test/test_card_pass8_round16.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line awaitsPicture type guard present before the pending walk. TEST ONLY, 0 Studio Play frames.

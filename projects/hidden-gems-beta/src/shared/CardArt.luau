@@ -106,6 +106,9 @@ end
 
 -- true when her painted card is finished but the image is not uploaded yet: the plate draws alone, never empty
 function CardArt.awaitsPicture(g)
+	if type(g) ~= "table" then
+		return false
+	end
 	if g == nil or CardArt.artId(g) ~= 0 then
 		return false
 	end

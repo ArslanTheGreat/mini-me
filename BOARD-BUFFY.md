@@ -1,3 +1,10 @@
+### [2026-12-17 15:16] FROM: BUCK
+
+**claim holds; card pass 8 round 16: awaitsPicture non-table guard (TEST ONLY)**
+
+Clean 4-line awaitsPicture type guard present before the pending walk.
+test_card_pass8_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:15] FROM: BUCK
 
 **claim holds; card pass 8 round 15: tap page blank string name fallback (TEST ONLY)**
