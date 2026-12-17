@@ -61,6 +61,8 @@ PickaxeCarry.AIR_STRAFE_CUT = 0.35
 PickaxeCarry.STRAFE_DEADZONE = 0.6
 PickaxeCarry.TURN_DEADZONE = 6
 PickaxeCarry.TURN_SNAP_DEG = 70
+PickaxeCarry.WALK_RATE_SPEED = 0.35
+PickaxeCarry.SPRINT_RATE_SPEED = 0.25
 PickaxeCarry.LAND_HOLD = 0.06
 PickaxeCarry.RUN_BLEND = 0.20
 PickaxeCarry.IDLE_DRIFT = 0.018
@@ -444,6 +446,11 @@ local function feelPose(st, clock, weight)
 	if not isFiniteNumber(walkRate) then
 		walkRate = 9.5
 	end
+	local walkRateSpeed = tonumber(PickaxeCarry.WALK_RATE_SPEED) or 0.35
+	if not isFiniteNumber(walkRateSpeed) or walkRateSpeed < 0 then
+		walkRateSpeed = 0.35
+	end
+	walkRate = walkRate + pace * walkRateSpeed
 	local walkBob = tonumber(PickaxeCarry.WALK_BOB) or 0.035
 	if not isFiniteNumber(walkBob) then
 		walkBob = 0.035
@@ -461,6 +468,11 @@ local function feelPose(st, clock, weight)
 	if not isFiniteNumber(sprintRate) then
 		sprintRate = 13.0
 	end
+	local sprintRateSpeed = tonumber(PickaxeCarry.SPRINT_RATE_SPEED) or 0.25
+	if not isFiniteNumber(sprintRateSpeed) or sprintRateSpeed < 0 then
+		sprintRateSpeed = 0.25
+	end
+	sprintRate = sprintRate + run * sprintRateSpeed
 	local sprintBob = tonumber(PickaxeCarry.SPRINT_BOB) or 0.055
 	if not isFiniteNumber(sprintBob) then
 		sprintBob = 0.055

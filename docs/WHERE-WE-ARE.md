@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:20 Central (Thursday) - pickaxe feel pass 4 round 07 (TEST ONLY)
+
+- Pickaxe feel pass 4 round 07 (TEST ONLY): Speed-scaled bob rates; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:20 Central (Thursday) - pickaxe feel pass 4 round 06 (TEST ONLY)
 
 - Pickaxe feel pass 4 round 06 (TEST ONLY): Landing hold; focused test OK; 0 Studio Play frames.

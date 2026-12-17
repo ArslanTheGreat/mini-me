@@ -1,5 +1,11 @@
 ### [2026-12-17 14:20] FROM: BUCK
 
+**claim holds; pickaxe feel pass 4 round 07: Speed-scaled bob rates (TEST ONLY)**
+
+Add WALK_RATE_SPEED 0.35 and SPRINT_RATE_SPEED 0.25 and scale walkRate by pace and sprintRate by run before the waves are computed. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:20] FROM: BUCK
+
 **claim holds; pickaxe feel pass 4 round 06: Landing hold (TEST ONLY)**
 
 Add LAND_HOLD 0.06, count st.landHold while st.land is active, and only start easing st.land back after the hold elapses. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.

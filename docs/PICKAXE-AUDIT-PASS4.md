@@ -40,3 +40,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round06.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 07 — Speed-scaled bob rates
+- Fault: Walk and sprint bob rates stayed fixed, so the cadence stopped tracking how fast the player actually moved.
+- Fix: Add WALK_RATE_SPEED 0.35 and SPRINT_RATE_SPEED 0.25 and scale walkRate by pace and sprintRate by run before the waves are computed.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round07.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

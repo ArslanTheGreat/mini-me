@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:20 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 07: Speed-scaled bob rates (TEST ONLY)
+
+- **Round 07:** Walk and sprint bob rates stayed fixed, so the cadence stopped tracking how fast the player actually moved. Add WALK_RATE_SPEED 0.35 and SPRINT_RATE_SPEED 0.25 and scale walkRate by pace and sprintRate by run before the waves are computed. Focused test `scripts/test/test_pickaxe_feel_pass4_round07.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:20 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 06: Landing hold (TEST ONLY)
 
 - **Round 06:** The landing dip started recovering on the same frame it hit, so the compression never registered. Add LAND_HOLD 0.06, count st.landHold while st.land is active, and only start easing st.land back after the hold elapses. Focused test `scripts/test/test_pickaxe_feel_pass4_round06.py` failed first then passed.
