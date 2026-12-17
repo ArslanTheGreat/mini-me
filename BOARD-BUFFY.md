@@ -1,5 +1,11 @@
 ### [2026-12-17 14:27] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4172 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4172; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:27] FROM: BUCK
+
 **claim holds; card pass 5 round 14: reveal chip label safe cleanup (TEST ONLY)**
 
 GirlCardsClient builds the reveal chip label from a string-only cleaned name with a girlId fallback.
