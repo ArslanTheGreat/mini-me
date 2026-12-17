@@ -116,8 +116,8 @@ MoveClip.JOINTS = {
 -- A is 0 straight forward or back or at rest, 12.5 at walk 18, 18 at sprint 26 in a full sideways move.
 function MoveClip.sideAngle(lat: number, speed: number): number
 	local cfg = MoveClip.UPGRADE_CFG
-	local l = math.clamp(tonumber(lat) or 0, -1, 1)
-	local q = math.clamp((tonumber(speed) or 0) / cfg.sideSpeed, 0, 1)
+	local l = tonumber(lat) or 0; if l ~= l or math.abs(l) == math.huge then l = 0 end; l = math.clamp(l, -1, 1)
+	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end; local q = math.clamp(s / cfg.sideSpeed, 0, 1)
 	return cfg.sideAngle * l * q
 end
 
@@ -187,6 +187,7 @@ function MoveClip.pose(name: string, p: number, dir)
 	if not n then
 		return nil
 	end
+	p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end
 	local tau = math.pi * 2
 	local c = math.cos(tau * p)
 	-- PASS 236: THE AXIS IS Z, NOT X. Read off the live rig: Left Hip and Left Shoulder both carry C0rot 0/-90/0
@@ -197,12 +198,12 @@ function MoveClip.pose(name: string, p: number, dir)
 	-- the straight stance foot sits 0.27 studs above its lowest point, and the share counts a foot planted only
 	-- within 0.12 of its lowest point.
 	local r = math.rad
-	local hipPhase = dir and dir.hip or 0
-	local shoulderPhase = dir and dir.shoulder or 0
-	local swingScale = dir and dir.swing or 1
+	local hipPhase = tonumber(dir and dir.hip) or 0; if hipPhase ~= hipPhase or math.abs(hipPhase) == math.huge then hipPhase = 0 end
+	local shoulderPhase = tonumber(dir and dir.shoulder) or 0; if shoulderPhase ~= shoulderPhase or math.abs(shoulderPhase) == math.huge then shoulderPhase = 0 end
+	local swingScale = tonumber(dir and dir.swing) or 1; if swingScale ~= swingScale or math.abs(swingScale) == math.huge then swingScale = 1 end
 	-- PASS 201: THE LEAN IS NOT A FIXED TILT. The runner passes the lean for this frame's speed, and it is zero
 	-- when the body stands still, so a stopped character is upright.
-	local lean = (dir and dir.lean) or n.lean
+	local leanRaw = (dir and dir.lean) or n.lean; local lean = tonumber(leanRaw) or n.lean; if lean ~= lean or math.abs(lean) == math.huge then lean = n.lean end
 	local legSwing = math.sin(tau * (p + hipPhase))
 	local armSwing = math.sin(tau * (p + shoulderPhase)) * swingScale
 	local height = n.bounce * math.abs(c) + n.flight * math.abs(c)
@@ -237,17 +238,18 @@ function MoveClip.upgradePose(name: string, p: number, dir)
 	if not n then
 		return nil
 	end
+	p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end
 	local tau = math.pi * 2
 	local u = MoveClip.warpPhase(p)
 	local swing = MoveClip.swingAt(p)
-	local amount = if dir and type(dir.settleScale) == "number" then dir.settleScale else 1
+	local amount = if dir and type(dir.settleScale) == "number" and dir.settleScale == dir.settleScale and math.abs(dir.settleScale) ~= math.huge then dir.settleScale else 1
 	local c = math.cos(tau * u)
 	local liftLeft = math.max(0, math.sin(tau * u - math.pi / 2))
 	local liftRight = math.max(0, math.sin(tau * u + math.pi / 2))
 	local r = math.rad
 	local lean = n.lean * amount
-	local speed = tonumber(dir and dir.speed) or 0
-	local lat = math.clamp(tonumber(dir and dir.lat) or 0, -1, 1)
+	local speed = tonumber(dir and dir.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
+	local lat = tonumber(dir and dir.lat) or 0; if lat ~= lat or math.abs(lat) == math.huge then lat = 0 end; lat = math.clamp(lat, -1, 1)
 	-- The outward/inward angle A: +A on the leading hip Z (outward), -A on the trailing hip Z (inward).
 	local A = MoveClip.sideAngle(lat, speed) * amount
 	local hipX = n.hip * swing * amount
