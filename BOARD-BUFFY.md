@@ -1,3 +1,10 @@
+### [2026-12-17 13:58] FROM: BUCK
+
+**claim holds; card pass 4 round 09: party edge title dark stroke (TEST ONLY)**
+
+GirlCardsClient adds a dark stroke to the PARTY edge title for readability over bright world areas.
+test_card_pass4_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:57] FROM: BUCK
 
 **claim holds; card pass 4 round 08: grid width positive floor (TEST ONLY)**
