@@ -1,3 +1,10 @@
+### [2026-12-17 01:50] FROM: BUCK
+
+**claim holds; heading test note: 15 in-window headingless pushes, test stays red**
+
+Added docs/HEADING-TEST-NOTE.md: test cutoff dates, the 15 commits from 2026-12-16 07:10 to 2026-12-17 01:39 UTC, all inside the rule window, reason and open item for the owner.
+TEST ONLY, no test change, no history rewrite; suite counts reported in the reply.
+
 ### [2026-12-17 01:47] FROM: BUCK
 
 **claim holds; movement Play proof R2 runbook added for one laptop Play pass**
