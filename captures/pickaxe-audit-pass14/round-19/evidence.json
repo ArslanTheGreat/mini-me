@@ -1,0 +1,38 @@
+{
+  "pass": 14,
+  "round": 19,
+  "title": "MineLifeClient swingGap rejects an infinite or NaN tier gap",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "swingGap only guarded the tool Cooldown attribute, so an infinite tier record gap set nextSwingAt to infinity and blocked every later click.",
+  "fix": "swingGap now clears an infinite or NaN record.gap before the positive gap check so it falls back to the tier hit interval.",
+  "test_file": "scripts/test/test_pickaxe_pass14_round19.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass14_round19",
+  "pickaxe_tests": 482,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 482 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass14/round-19/checks.log",
+    "captures/pickaxe-audit-pass14/round-19/evidence.json",
+    "captures/pickaxe-audit-pass14/round-19/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau",
+    "scripts/test/test_pickaxe_pass14_round19.py"
+  ]
+}

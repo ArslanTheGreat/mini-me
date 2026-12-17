@@ -475,6 +475,10 @@ local function swingGap(): number
 	end
 	local record = PickaxeTiers.forPick(pickTier())
 	local gap = record and record.gap
+	-- Pass 14 round 19: an infinite or NaN tier gap would set nextSwingAt to infinity and block all clicks.
+	if type(gap) == "number" and (gap == math.huge or gap == -math.huge or gap ~= gap) then
+		gap = nil
+	end
 	if type(gap) == "number" and gap > 0 then
 		return gap
 	end

@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 14 ROUND 19
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass14_round19.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round19  # before fix
+F
+======================================================================
+FAIL: test_swing_gap_rejects_non_finite_tier_gap (scripts.test.test_pickaxe_pass14_round19.PickaxePass14Round19Test.test_swing_gap_rejects_non_finite_tier_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass14_round19.py", line 19, in test_swing_gap_rejects_non_finite_tier_gap
+    self.assertIn(guard, fn)
+AssertionError: 'if type(gap) == "number" and (gap == math.huge or gap == -math.huge or gap ~= gap) then' not found in 'local function swingGap(): number\n\tlocal tool = toolOnCharacter()\n\tlocal fromTool = tool and tool:GetAttribute("Cooldown")\n\t\n\tif fromTool == math.huge or fromTool == -math.huge then\n\t\tfromTool = nil\n\tend\n\tif type(fromTool) == "number" and fromTool > 0 then\n\t\treturn fromTool\n\tend\n\tlocal record = PickaxeTiers.forPick(pickTier())\n\tlocal gap = record and record.gap\n\tif type(gap) == "number" and gap > 0 then\n\t\treturn gap\n\tend\n\treturn PickaxeTiers.HIT_INTERVAL or 0.66\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass14_round19  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p14_pickaxe.py 19  # after fix
+----------------------------------------------------------------------
+Ran 482 tests in 0.756s
+
+OK
