@@ -1,3 +1,10 @@
+### [2026-12-17 22:09] FROM: BUCK
+
+**claim holds; restore MoodLight.luau to both server trees so VillageCavern lookups resolve (TEST ONLY)**
+
+Restored newest pre-v794 MoodLight.luau byte-identical to projects/hidden-gems-beta/src/server and projects/hidden-gems/Server; repaired nothing; both missing-lookup tests pass.
+Full suite 4487 tests OK (1855 skipped); README/progress test-count mirror synced 4483 to 4487; maintain --check, queue_check and proof_ledger --check pass.
+
 ### [2026-12-17 21:53] FROM: BUCK
 
 **claim holds; suite drift fix: four stale test pins updated (TEST ONLY)**
