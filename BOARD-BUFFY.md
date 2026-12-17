@@ -1,5 +1,12 @@
 ### [2026-12-17 05:53] FROM: BUCK
 
+**claim holds; movement audit pass 16 round 16: PlayerMoves.CharacterRemoving clears sprint and burst state (TEST ONLY)**
+
+CharacterRemoving now clears requested, active, burstLeft, lastSprint and lastBurst and writes HG_Sprint false and HG_SprintBurst 0 after Parkour.clear, so death and respawn do not carry 26 or a burst into the new body.
+Parkour cleanup and R6 round 1 CharacterAdded order kept; focused round 16 test passes; baseline OK; TEST ONLY.
+
+### [2026-12-17 05:53] FROM: BUCK
+
 **claim holds; movement audit pass 16 round 15: PlayerMoves.stepSprint stops on dead, NaN-health, seated or ragdolled body (TEST ONLY)**
 
 stepSprint now checks Parent, numeric Health > 0, Sit and PlatformStand before sprint work, clears active/burst state and writes HG_Sprint false and HG_SprintBurst 0 on the blocked frame.

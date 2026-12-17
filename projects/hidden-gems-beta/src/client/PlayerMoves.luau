@@ -860,6 +860,13 @@ player.CharacterRemoving:Connect(function()
 	probeParamsChar = nil
 	wallProbeCache = nil
 	wallProbeAt = 0
+	requested = false
+	active = false
+	burstLeft = 0
+	lastSprint = false
+	lastBurst = 0
+	player:SetAttribute("HG_Sprint", false)
+	player:SetAttribute("HG_SprintBurst", 0)
 end)
 if player.Character then
 	resetSpawn()
