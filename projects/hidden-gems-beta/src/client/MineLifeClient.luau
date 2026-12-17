@@ -240,6 +240,10 @@ local function pickTier(): number
 	if type(p) ~= "number" then
 		return 1
 	end
+	-- Pass 21 round 15: an infinite or NaN BETA_Pick must read as tier 1.
+	if p ~= p or math.abs(p) == math.huge then
+		return 1
+	end
 	return math.clamp(math.floor(p), 1, PickaxeTiers.MAX_TIER)
 end
 

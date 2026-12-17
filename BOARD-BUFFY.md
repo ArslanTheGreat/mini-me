@@ -1,5 +1,11 @@
 ### [2026-12-17 23:43] FROM: BUCK
 
+**claim holds; pickaxe audit pass 21 round 15 (TEST ONLY)**
+
+MineLifeClient.pickTier rejects a non-finite BETA_Pick; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.
+
+### [2026-12-17 23:43] FROM: BUCK
+
 **claim holds; pickaxe audit pass 21 round 14 (TEST ONLY)**
 
 MineLifeClient.drawHealth treats a NaN Mine_Health as full; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.
