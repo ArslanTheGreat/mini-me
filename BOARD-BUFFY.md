@@ -13634,5 +13634,5 @@ Pickaxe feel pass 7 round 20/20: Pass 7 close-out. Set FEEL_PASS 7 in PickaxeCar
 <!-- pickaxe-feel-pass7:end -->
 
 <!-- pickaxe-feel-pass8:start -->
-Pickaxe feel pass 8 round 15/20: Streak spark wave. Add PickaxeJuice.hitStreakWave(streak) clamped to 0..0.24 and 1.0..1.3, widen waveAmp by it before sizeJitter, and keep the pass 7 round 15 pins. Focused test test_pickaxe_feel_pass8_round15.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 8 round 16/20: Streak slash tilt. Add PickaxeJuice.hitStreakTilt(streak) clamped to 0..0.24 and 1.0..1.2, widen the slash tilt by it after the feel tilt, and keep the pass 7 round 16 pin. Focused test test_pickaxe_feel_pass8_round16.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass8:end -->

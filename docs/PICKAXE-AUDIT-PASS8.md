@@ -108,3 +108,10 @@
 - Fix: Add PickaxeJuice.hitStreakWave(streak) clamped to 0..0.24 and 1.0..1.3, widen waveAmp by it before sizeJitter, and keep the pass 7 round 15 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round15.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 16: Streak slash tilt
+
+- Fault: Hit streak kept the same slash tilt, so the streak arc did not sweep wider on the side swings.
+- Fix: Add PickaxeJuice.hitStreakTilt(streak) clamped to 0..0.24 and 1.0..1.2, widen the slash tilt by it after the feel tilt, and keep the pass 7 round 16 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round16.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

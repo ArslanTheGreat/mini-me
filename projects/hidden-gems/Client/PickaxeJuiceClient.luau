@@ -482,6 +482,7 @@ local function slash(at: Vector3, colour: Color3)
 	span = span * Juice.hitStreakSpan(state.hitHeat)
 	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
 	tiltDeg = tiltDeg + feel.extraTilt
+	tiltDeg = tiltDeg * Juice.hitStreakTilt(state.hitHeat)
 	local radius = CONFIG.slashRadius * feel.radiusScale
 	local length = CONFIG.slashLength * feel.lengthScale
 	local thickness = CONFIG.slashThickness * feel.thicknessScale
