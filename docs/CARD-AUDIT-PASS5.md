@@ -110,4 +110,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round14.py` failed first, then passed; pass 3 round 9 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - party edge fits short phone height
+
+- **Fault / gap:** the party edge stacked up to three 140 px slots from y 20 with no height check, so on a short or landscape phone the lower slot ran off the screen and could not be tapped.
+- **Fix:** after `edge.Visible = #others > 0`, read camera viewport height (fallback 480, NaN guard), compute `fitSlots = math.max(1, math.floor((viewH - 30) / (CardArt.H + 10)))`, and trim extra `others` before the slot loop. The pinned visibility line, slot positions, draw calls and tap buttons stay.
+- **Test:** `scripts/test/test_card_pass5_round15.py` failed first, then passed; pass 1 round 15 and pass 3 round 7 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

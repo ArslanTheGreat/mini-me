@@ -119,6 +119,15 @@ local function drawEdge()
 		end
 	end
 	edge.Visible = #others > 0
+	local camera = workspace.CurrentCamera
+	local viewH = (camera and camera.ViewportSize.Y) or 0
+	if viewH ~= viewH or viewH < 1 then
+		viewH = 480
+	end
+	local fitSlots = math.max(1, math.floor((viewH - 30) / (CardArt.H + 10)))
+	while #others > fitSlots do
+		table.remove(others)
+	end
 	for i, girl in ipairs(others) do
 		local slot = Instance.new("Frame")
 		slot.Name = "Slot " .. girl.id

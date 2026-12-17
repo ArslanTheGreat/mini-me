@@ -1,3 +1,10 @@
+### [2026-12-17 14:28] FROM: BUCK
+
+**claim holds; card pass 5 round 15: party edge height fit (TEST ONLY)**
+
+GirlCardsClient trims party edge slots to the viewport height so the lowest slot stays on a short phone.
+test_card_pass5_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:27] FROM: BUCK
 
 **claim holds; card pass 5 round 14: reveal chip label safe cleanup (TEST ONLY)**
