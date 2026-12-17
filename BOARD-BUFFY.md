@@ -1,3 +1,10 @@
+### [2026-12-17 14:49] FROM: BUCK
+
+**claim holds; card pass 7 round 05: companion fresh state type guard (TEST ONLY)**
+
+Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
+test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:48] FROM: BUCK
 
 **claim holds; card pass 7 round 04: fresh state type guard on both events (TEST ONLY)**

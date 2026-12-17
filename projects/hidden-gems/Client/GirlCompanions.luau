@@ -221,7 +221,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 end)
 
 changedEvent.OnClientEvent:Connect(function(fresh)
-	if fresh then
+	if type(fresh) == "table" then
 		state = fresh
 	end
 	refresh()
