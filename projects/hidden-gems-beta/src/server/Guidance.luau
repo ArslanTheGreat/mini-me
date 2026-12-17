@@ -749,17 +749,23 @@ function Guidance.seamBroke(player: Player, tier: string)
 	local index, task = 1, DAILY[1]
 	local slot = s.daily[index]
 	local win = math.floor(now() / task.period)
+	local changed = false
 	if slot.win ~= win then
 		slot.win = win
 		slot.have = 0
 		slot.paid = false
+		changed = true
 	end
 	if s.step > #STEPS then
 		slot.have += 1
+		changed = true
 	end
 	local step = STEPS[s.step]
 	if step and step.key == "five_seams" then
 		s.stepBreaks = (s.stepBreaks or 0) + 1
+		changed = true
+	end
+	if changed then
 		stash(player, s, true)
 	end
 	advance(player)
@@ -797,13 +803,19 @@ function Guidance.creatureDown(player: Player)
 	local task = DAILY[2]
 	local slot = s.daily[2]
 	local win = math.floor(now() / task.period)
+	local changed = false
 	if slot.win ~= win then
 		slot.win = win
 		slot.have = 0
 		slot.paid = false
+		changed = true
 	end
 	if s.step > #STEPS then
 		slot.have += 1
+		changed = true
+	end
+	if changed then
+		stash(player, s, true)
 	end
 	publish(player)
 end

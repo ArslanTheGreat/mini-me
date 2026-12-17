@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:46 Central (Thursday) (BUCK) - world audit pass 6 round 12 (TEST ONLY)
+
+- Synced BETA Guidance seamBroke/creatureDown changed stash.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:46 Central (Thursday) (BUCK) - world audit pass 6 round 11 (TEST ONLY)
 
 - Synced BETA Guidance boardPad and buildGivers gating from map.

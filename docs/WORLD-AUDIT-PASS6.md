@@ -86,4 +86,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round11.py` failed first (Focused test failed on board guard/givers), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - Guidance seam/creature daily state not stashed
+
+- **Fault / gap:** BETA Guidance seamBroke and creatureDown changed daily state without stash; map tracks changed and stashes.
+- **Fix:** Sync seamBroke and creatureDown changed/stash blocks from the map.
+- **Test:** `scripts/test/test_world_pass6_round12.py` failed first (Focused test failed on missing changed/stash), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

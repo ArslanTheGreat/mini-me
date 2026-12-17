@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "World audit pass 6: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 6 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. R2: Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. R3: Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. R4: Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. R5: BETA VillageCavern starts Landing for current and joining players. R6: BETA VillageCavern starts MoodLight after RusticLook. R7: BETA seam Cut faces use matte Slate and FaceTint. R8: BETA quest post uses spawnX. R9: BETA Guidance pick step shows the full price. R10: BETA Guidance quest prompts activate at distance 9. R11: BETA Guidance board pad requires board and givers gate on allHere."
+      "detail": "Master's 2026-12-17 world pass 6 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. R2: Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. R3: Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. R4: Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. R5: BETA VillageCavern starts Landing for current and joining players. R6: BETA VillageCavern starts MoodLight after RusticLook. R7: BETA seam Cut faces use matte Slate and FaceTint. R8: BETA quest post uses spawnX. R9: BETA Guidance pick step shows the full price. R10: BETA Guidance quest prompts activate at distance 9. R11: BETA Guidance board pad requires board and givers gate on allHere. R12: BETA Guidance seam break and creature daily changes stash."
     },
     {
       "title": "Pickaxe feel pass 7: finer carry transitions, stage swing depth and timing, combined hit moment, cleanup (TEST ONLY)",
@@ -1304,7 +1304,8 @@
     "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round8.py\" passed",
     "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round9.py\" passed",
     "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round10.py\" passed",
-    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round11.py\" passed"
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round11.py\" passed",
+    "python3 -m unittest discover -s scripts/test -p \"test_world_pass6_round12.py\" passed"
   ],
   "not_proven": [
     "Pickaxe feel pass 6 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 6 round is TEST ONLY, no save and no publish.",
@@ -3257,7 +3258,8 @@
     "0 Studio Play frames; runtime post placement not viewed in Studio.",
     "0 Studio Play frames; runtime readout not viewed in Studio.",
     "0 Studio Play frames; runtime prompt reach not viewed in Studio.",
-    "0 Studio Play frames; runtime board prompt not viewed in Studio."
+    "0 Studio Play frames; runtime board prompt not viewed in Studio.",
+    "0 Studio Play frames; runtime save behavior not viewed in Studio."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
   "content_hash": "e5f07360c9edfe3811a2f7faf13a9da04dfb268612f09ba3d4600e714871290d",
@@ -3460,6 +3462,7 @@
     "World pass 6 R8: BETA quest post uses spawnX, not mine sx.",
     "World pass 6 R9: BETA Guidance pick step shows price like map.",
     "World pass 6 R10: BETA Guidance prompts use distance 9.",
-    "World pass 6 R11: BETA Guidance board pad/givers gated like map."
+    "World pass 6 R11: BETA Guidance board pad/givers gated like map.",
+    "World pass 6 R12: BETA Guidance seam/creature daily changes stash."
   ]
 }

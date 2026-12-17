@@ -1,5 +1,11 @@
 ### [2026-12-17 15:46] FROM: BUCK
 
+**claim holds; world pass 6 round 12: Guidance seam/creature stash fixed (TEST ONLY)**
+
+BETA Guidance seamBroke/creatureDown stash changed state; test_world_pass6_round12 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:46] FROM: BUCK
+
 **claim holds; world pass 6 round 11: Guidance board pad/givers fixed (TEST ONLY)**
 
 BETA Guidance boardPad and buildGivers match map gating; test_world_pass6_round11 green; TEST ONLY, 0 Play frames.
