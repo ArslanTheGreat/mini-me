@@ -1,3 +1,11 @@
+### [2026-12-17 05:01] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 11: Parkour mantle climb values sanitized and Parkour.clear refuses non-table state (TEST ONLY)**
+
+Fault: Parkour stored wall.top and wall.distance into climbTop and climbDistance without finite clamps and the mantle plan did a raw tonumber divide, so an infinite or negative stored value produced an infinite lift or forward plan. Parkour.clear indexed any truthy state, so a string or number state raised instead of returning false.
+Fix: Climb start now sanitizes storedTop and storedDistance to finite non-negative values capped at C.maxTop and C.reach; the mantle branch re-sanitizes state.climbTop and state.climbDistance before planLift and planForward. Parkour.clear starts with if type(state) ~= table then return false end. Test model for non-table clear corrected before commit.
+Checks: focused `test_movement_pass22` round 11 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 05:00] FROM: BUCK
 
 **claim holds; movement audit pass 22 round 10: Parkour step state.dir and vault direction normalize huge finite vectors (TEST ONLY)**

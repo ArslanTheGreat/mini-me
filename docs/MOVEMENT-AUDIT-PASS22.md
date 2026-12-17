@@ -82,3 +82,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** start a vault with a probe vaultDir of 1e200, 0: the vault moves 1 stud per speed step along +X, not 1e200 and not zero; slide or ground step with a huge finite state.dir moves along a unit direction and the body stays on the map.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 11 - Parkour mantle climb values sanitized and Parkour.clear refuses non-table state (fix)
+**Roasted:** Parkour stored wall.top and wall.distance into climbTop and climbDistance without finite clamps and the mantle plan did a raw tonumber divide, so an infinite or negative stored value produced an infinite lift or forward plan. Parkour.clear indexed any truthy state, so a string or number state raised instead of returning false.
+**Fixed:** Climb start now sanitizes storedTop and storedDistance to finite non-negative values capped at C.maxTop and C.reach; the mantle branch re-sanitizes state.climbTop and state.climbDistance before planLift and planForward. Parkour.clear starts with if type(state) ~= table then return false end. Test model for non-table clear corrected before commit.
+**Verified:** TEST ONLY. Round 11 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** start a climb on a wall with a valid top: mantle lift and forward stay on the wall top as before; set climbTop or climbDistance to math.huge or NaN with a probe: the mantle lift and forward stay finite and capped, the body does not launch; call Parkour.clear with a string: returns false with no error.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

@@ -105,7 +105,7 @@ end
 
 -- Wipe every move and timer, so a respawn, a death or a leave cannot leave the character mid-move.
 function Parkour.clear(state)
-	if not state then
+	if type(state) ~= "table" then
 		return false
 	end
 	state.cooldown = if type(state.cooldown) == "table" then state.cooldown else {}
@@ -467,8 +467,8 @@ function Parkour.step(state, input, dt)
 		state.height = 0
 		state.stance = "stand"
 		state.boosting = false
-		state.climbTop = tonumber(wall.top) or 0
-		state.climbDistance = tonumber(wall.distance) or 0
+		local storedTop = tonumber(wall.top) or 0; if storedTop ~= storedTop or math.abs(storedTop) == math.huge or storedTop < 0 then storedTop = 0 end; state.climbTop = math.min(storedTop, C.maxTop)
+		local storedDistance = tonumber(wall.distance) or 0; if storedDistance ~= storedDistance or math.abs(storedDistance) == math.huge or storedDistance < 0 then storedDistance = 0 end; state.climbDistance = math.min(storedDistance, C.reach)
 		state.climbNormal = { x = nx, y = ny, z = nz }
 	end
 
@@ -577,11 +577,12 @@ function Parkour.step(state, input, dt)
 		planStamina = C.stamina
 		planClimbPhase = state.mode
 		if state.mode == "mantle" then
-			local top = tonumber(state.climbTop) or 0
+			local top = tonumber(state.climbTop) or 0; if top ~= top or math.abs(top) == math.huge or top < 0 then top = 0 end; top = math.min(top, C.maxTop)
 			local climbRise = math.min(top, C.speed * C.climbTime)
 			local remaining = math.max(0, top - climbRise)
 			planLift = remaining / C.mantleTime
-			planForward = (tonumber(state.climbDistance) or 0) / C.mantleTime
+			local climbDistance = tonumber(state.climbDistance) or 0; if climbDistance ~= climbDistance or math.abs(climbDistance) == math.huge or climbDistance < 0 then climbDistance = 0 end; climbDistance = math.min(climbDistance, C.reach)
+			planForward = climbDistance / C.mantleTime
 		end
 		jumpAllowed = false
 		state.speed = planSpeed

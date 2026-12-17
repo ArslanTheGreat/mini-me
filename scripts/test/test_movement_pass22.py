@@ -392,7 +392,8 @@ class MovementPass22Test(unittest.TestCase):
         self.assertEqual((0.0, 0.0), sanitize(math.inf, float("nan")))
         self.assertEqual((8.0, 3.0), sanitize(1e200, 1e200))
         self.assertEqual((4.0, 1.5), sanitize(4.0, 1.5))
-        self.assertFalse(True if not isinstance("bad", dict) else False)
+        self.assertFalse(isinstance("bad", dict))
+        self.assertTrue(isinstance({}, dict))
         self.same_map_copy("shared/Parkour.luau")
         self.baseline_ok()
 
