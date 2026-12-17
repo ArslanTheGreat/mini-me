@@ -924,6 +924,8 @@ function CardArt.page(parent, g, opts)
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
 	facts.ZIndex = 5
+	facts.TextStrokeColor3 = RARITY_BAR_INK
+	facts.TextStrokeTransparency = 0.5
 	local bondTrack = frame(page, "Bond track", UDim2.fromScale(0.09, 0.86), UDim2.fromScale(0.82, 0.022), RARITY_BAR_INK)
 	bondTrack.ZIndex = 2
 	local bondTrackCorner = Instance.new("UICorner")

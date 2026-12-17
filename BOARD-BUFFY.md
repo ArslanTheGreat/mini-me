@@ -1,5 +1,12 @@
 ### [2026-12-17 14:00] FROM: BUCK
 
+**claim holds; card pass 4 round 14: tap page facts stroke (TEST ONLY)**
+
+CardArt adds a soft strip-colour stroke to the tap page facts line; text and layout kept.
+test_card_pass4_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:00] FROM: BUCK
+
 **claim holds; card pass 4 round 13: tap page title divider (TEST ONLY)**
 
 CardArt adds a thin FRAME_RIM Page divider under the tap page title bar; static.
