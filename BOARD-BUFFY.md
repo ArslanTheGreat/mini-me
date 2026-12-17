@@ -1,5 +1,12 @@
 ### [2026-12-17 17:13] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 20: TalkBox server-ended talk skips the extra closed handshake (TEST ONLY)**
+
+When the server ended a conversation by sending no lines, TalkBox.say called TalkBox.hide, which sent a closed remote back even though the server already knew. Fix: a quietClose flag suppresses that redundant closed while manual closes and other exits still notify the server.
+test_npc_pass7_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:13] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 19: walker speed above the limit clamps to 24 (TEST ONLY)**
 
 safeWalkSpeed dropped a speed above 24 all the way to 5, so a faster walker config became slower than a normal one. Fix: clamp any positive finite speed above 24 down to 24, keeping the default 5 for zero, negative and non-finite values.

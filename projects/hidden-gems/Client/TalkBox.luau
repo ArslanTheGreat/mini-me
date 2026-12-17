@@ -45,6 +45,7 @@ local hideAt = 0
 local savedWalk = nil
 local savedHumanoid = nil
 local remote = nil
+local quietClose = false
 
 local function humanoid()
 	local character = player.Character
@@ -144,9 +145,11 @@ function TalkBox.hide()
 	hideAt = 0
 	-- Tell the server the box was closed by hand, so the next E press opens fresh lines.
 	if wasOpen and remote and type(remote.FireServer) == "function" then
-		pcall(function()
-			remote:FireServer("closed")
-		end)
+		if not quietClose then
+			pcall(function()
+				remote:FireServer("closed")
+			end)
+		end
 	end
 	giveWalkBack()
 	box:SetAttribute("TalkOpen", false)
@@ -266,7 +269,9 @@ function TalkBox.say(name, lines)
 		return
 	end
 	if type(lines) ~= "table" or #lines == 0 then
+		quietClose = true
 		TalkBox.hide()
+		quietClose = false
 		return
 	end
 	shown = {}
@@ -284,7 +289,9 @@ function TalkBox.say(name, lines)
 		end
 	end
 	if #shown == 0 then
+		quietClose = true
 		TalkBox.hide()
+		quietClose = false
 		return
 	end
 	for index = 1, MAX_LINES do
