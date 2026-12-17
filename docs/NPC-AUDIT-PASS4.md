@@ -13,4 +13,28 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round01.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - idle eye blink
+
+- **Fault / gap:** idle NPCs never blinked because nobody stored or animated the eye frames. Fix: eyesOf reads PersonFace eye sizes, stand stores the eye frames and animateIdle calls blinkEyes on a short 4.2 second cycle.
+- **Test:** `scripts/test/test_npc_pass4_round02.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - idle weight shift
+
+- **Fault / gap:** idle NPCs kept both hip joints exactly at rest and looked stiff. Fix: animateIdle adds a small C0 hip roll sway that returns to center.
+- **Test:** `scripts/test/test_npc_pass4_round03.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - ambient idle look around
+
+- **Fault / gap:** idle NPCs stared straight ahead when no player was near. Fix: animateIdle scans the head slowly left and right with neck C0 when no player is in range.
+- **Test:** `scripts/test/test_npc_pass4_round04.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - walk head bob
+
+- **Fault / gap:** walking NPCs held their neck C0 flat through every step. Fix: animateWalk bobs the neck with C0 by the step swing.
+- **Test:** `scripts/test/test_npc_pass4_round05.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

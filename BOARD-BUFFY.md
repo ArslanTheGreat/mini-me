@@ -82,6 +82,40 @@ test_card_pass7_round10 failed first then passed; TEST ONLY, 0 Studio Play frame
 Fault/gap: drawEdge read #state.party and indexed state.party directly, so nil or non-table party raised before edge hide. Fix: drawEdge builds a local party table or empty list for slots and card tap clone; edge hide, fit guards and slot math kept. No Boofy read-only file touched.
 test_card_pass7_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; world pass 4 round 12: BETA cavern arena matches muted map look (TEST ONLY)**
+
+BETA VillageCavern.luau arena floor/inset/rim now match map colors, Glass rim Transparency 0.55 with non-blocking inset/rim, stage light kept. Focused 2 tests failed first then passed plus map floor/light mood tests OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 05: walk head bob (TEST ONLY)**
+
+walking NPCs held their neck C0 flat through every step. Fix: animateWalk bobs the neck with C0 by the step swing.
+test_npc_pass4_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 04: ambient idle look around (TEST ONLY)**
+
+idle NPCs stared straight ahead when no player was near. Fix: animateIdle scans the head slowly left and right with neck C0 when no player is in range.
+test_npc_pass4_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 03: idle weight shift (TEST ONLY)**
+
+idle NPCs kept both hip joints exactly at rest and looked stiff. Fix: animateIdle adds a small C0 hip roll sway that returns to center.
+test_npc_pass4_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 02: idle eye blink (TEST ONLY)**
+
+idle NPCs never blinked because nobody stored or animated the eye frames. Fix: eyesOf reads PersonFace eye sizes, stand stores the eye frames and animateIdle calls blinkEyes on a short 4.2 second cycle.
+test_npc_pass4_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:50] FROM: BUCK
 
 **claim holds; NPC pass 4 v794 round 01: face expressions and PersonFace attribute (TEST ONLY)**

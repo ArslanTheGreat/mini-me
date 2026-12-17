@@ -86,4 +86,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round11.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - BETA cavern arena matches the map muted floor, inset and rim
+
+- **Fault / gap:** BETA `VillageCavern.luau` still built the vault boss arena with bright floor/inset colours, a neon violet rim at Transparency 0.35 and colliding inset/rim parts, so the live BETA arena glared and could snag movement unlike the muted map arena.
+- **Fix:** Changed BETA Arena floor to RGB 112/116/122 Slate, Arena inset to 132/136/142 Cobblestone with non-blocking flags, and Arena rims to 110/92/160 Glass Transparency 0.55 with non-blocking flags, matching the map copy; stage light kept.
+- **Test:** `scripts/test/test_world_pass4_round12.py` failed first (2 tests, 2 failures), then passed (2 tests OK; map floor/light mood tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
