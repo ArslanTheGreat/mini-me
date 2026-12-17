@@ -1,0 +1,79 @@
+name: tmp-hl-r14-board
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tmp-hl-r14-board.yml'
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Prepend round 14 entry and remove helper
+        run: |
+          git config user.name "Buffy"
+          git config user.email "buffy@users.noreply.github.com"
+          cat > /tmp/entry.md <<'EOF'
+          ### [2026-12-17 22:10 UTC] FROM: BUFFY - HOLLOW LANTERNS
+          
+          **Hollow Lanterns map audit round 14 of 20 is DONE (place 107283362385679 only): saved v149; ore quality rewards fixed (qualityShardRate 4/8/60/210/1000, OreRevamp wired into PhysicalMining); fragments confirmed in the bag; pickaxe upgrade Stone then Copper bought with real clicks; full route town/Level 2/Level 3/Vault/Deep Hall walked both ways with gate prompt holds; stair ascent fixed with two invisible ramps; NpcTalk reach 8 clears the Quest Board prompt; deep light delay and dead lights checked; Vault rods no longer in view; not published; round 15 not started**
+          
+          - **Saved version and scope:** Hollow Lanterns place `107283362385679` saved once through `save_place` as **v149** (ACK: `{"message":"Saved to Roblox.","notesSaved":true,"location":"TeamCreate","status":"Saved","version":149}`; from v146, notes `"Round 14 map audit"`). Nothing published. BETA (`102583151469622`), Lost Meridian (`86033568702773`), `SAVE-LOCK.md` and `BOARD-BUFFY.md` not touched. Saved edits: `ReplicatedStorage.Shared.Config.economy.qualityShardRate` = `4,8,60,210,1000`; `ServerScriptService.BetaServer.PhysicalMining` now calls `OreRevamp.Ore.hit` (source offsets 36334 / 36579); `HollowRings.Level2.R14_StairRamp_L1` `(20,2.0,61.5)->(20,-40.0,132.5)` and `HollowRings.Level3.R14_StairRamp_L2` `(20,-40.0,151.5)->(20,-120.0,286.5)` invisible walkable ramps (width 15.6, thickness 0.5, Transparency 1, CanCollide true, CanQuery false, CanTouch false, CastShadow false, attribute `HG_FixedBy=Round14`); `ServerScriptService.BetaServer.NpcTalk.REACH` 10 -> 8; Vault rods removed (57 rod/bar parts remain in workspace). Temp Play helper `ReplicatedStorage.R14Seed` + `ServerScriptService.R14SeedScript` removed before save (Edit check `seed=false ss=false`). Final Edit check: `version=146`, `seed=false ss=false`, `rate=4,8,60,210,1000`, `pm_ore=36334 pm_hit=36579`, `reach8=true`, `r1` and `r2` present, `rods=57`.
+          - **1) Ore quality rewards and fragments PASS:** grade I seam `Seam_22` paid 4 Shards (+10 guide) over 3 hits, DamageStage 0->1->2->3; grade II seam `Seam_23` paid 8 Shards + 2 Glimmer over 6 hits and the node went Spent. Grade III star node `HG_Ore_Star_29` at `(-262,-280,-872)` mined with Copper Pickaxe by real clicks: 8 accepted swings broke seam 1 of 2, Shards 1100 -> 1160 (+60 per seam), `Spent=false`. Opened BAG with a real click, then GEMS: `FRAGMENTS` count `1` with the new fragment row (`r14_bag_fragment.png`, `r14_gems_fragment.png`).
+          - **2) Pickaxe upgrades PASS:** test wallet seeded in the Play session only (2000 Shards / 200 Glimmer, not saved). Outfitters with real clicks: Stone Pickaxe 2000 -> 1750 Shards, 200 -> 180 Glimmer, `BETA_Pick` 1 -> 2 (`r14_pick_stone.png`); Copper Pickaxe 1750 -> 1100 Shards, 180 -> 135 Glimmer, `BETA_Pick` 2 -> 3 (`r14_pick_copper.png`); Chalk 26 -> 16 Shards (`r14_shop_bought.png`).
+          - **3) Prompt spots PASS:** hook `ProximityPromptService.PromptShown` (`Action/Object@Parent`) showed only the nearest prompt. Quest Board spot `(-4.1,41.8)` shows no Sedge prompt; Sedge spot `(4.5,42.5)` shows `Talk/Sedge@Person_well_keeper`; Outfitters `Shop/Hollow Lanterns Outfitters@Counter`; ReturnPad `Return to Wellmouth/Ring gate@ReturnPad`; Marlow and Bram talk prompts each show when nearest. No prompt overlap or buried prompt remains.
+          - **4) Full route walked both ways PASS (real `Humanoid:MoveTo`, no jumps):** town `(12.3,5.0,52.2)` -> Sill -> Level 2 stairs -> landing `(35,-37,142)` -> Level 3 stairs -> landing `(35,-117,296)`; real `E` holds through all four gates: `Gate_Vault` "Descend/The Deep Road" -> Vault landing `(-34.8,-21,-465.5)`, `Gate_ShaftHall` "Enter/Deep Hall" -> Deep Hall landing `(-241.8,-279,-760)`, `Gate_Hall` "Climb/Hollow Deep" -> Vault landing `(-34.8,-21,-450.5)`, `Gate_Shaft` "Climb/Lantern Vault" -> Level 3 landing `(18.7,-117,296)`. Ascent was blocked before at 1.2-stud risers; with the two ramps the same walk returns to town: z291 y-117 -> z160 y-41.8 -> z52 y5.2 (DOWN y 5.2 -> -116.8; UP y -117 -> 5.2).
+          - **5) Deep light delay and dead lights PASS:** Vault landing lighting stable at arrival and t+10 s (`bright=0.80 clock=14.5 exp=0.12 amb=0.24`); `r14_vault_t0/t2/t5/t10.png` show the same warm view. Deep Hall landing same preset; `r14_deep_hall.png` and `r14_deep_shrine_view.png` show warm lit hall, pool, walls and far gate along the walked path; no dead dark gap.
+          - **6) Vault rods view PASS:** `r14_vault_rods.png` (camera `(-12,-19,-458)` looking `(-38,-20.8,-458)`) shows both `DEEP HALL` and `LANTERN VAULT` gates and no brown rod cylinders right of the Vault door (round 13 `r13_best_vault.png` had them).
+          - **Shots in `rebuild/hl-2026-12-17/`:** `r14_pick_stone.png`, `r14_pick_copper.png`, `r14_shop_bought.png`, `r14_stall_prompt.png`, `r14_bag_fragment.png`, `r14_gems_fragment.png`, `r14_star_aim.png`, `r14_star_broken.png`, `r14_vault_t0.png`/`t2`/`t5`/`t10`, `r14_deep_hall.png`, `r14_deep_shrine_view.png`, `r14_vault_rods.png`.
+          - **Open items:** (1) GEMS fragment row reads with a blank label/icon because the mined node has no `Variant` attribute (key likely `fragment:nil`); (2) stairs must keep the two invisible ramps for ascent; (3) the Deep Hall landing view facing the gate reads dark until the camera clears the gate while the hall itself is lit; (4) test wallet seeded in the Play session only, not saved; (5) not published; round 15 not started.
+          EOF
+          python3 - <<'PY'
+          import subprocess, sys, time
+          from pathlib import Path
+          entry = Path("/tmp/entry.md").read_text(encoding="utf-8")
+          if not entry.endswith("\n\n"):
+              entry = entry.rstrip("\n") + "\n\n"
+          key = "Hollow Lanterns map audit round 14 of 20 is DONE"
+          done = False
+          for attempt in range(8):
+              subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
+              subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], check=True)
+              board = Path("BOARD-BOOFY.md")
+              raw = board.read_bytes()
+              bom = raw.startswith(b"\xef\xbb\xbf")
+              text = raw.decode("utf-8-sig")
+              if key in text:
+                  print("already present")
+                  done = True
+                  break
+              nl = "\r\n" if "\r\n" in text[:2000] else "\n"
+              e = entry.replace("\r\n", "\n").replace("\n", nl)
+              board.write_bytes((b"\xef\xbb\xbf" if bom else b"") + e.encode("utf-8") + text.encode("utf-8"))
+              subprocess.run(["git", "add", "BOARD-BOOFY.md"], check=True)
+              subprocess.run(["git", "commit", "-q", "-m", "Board: post Hollow Lanterns map audit round 14 DONE (saved v149)"], check=True)
+              if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0:
+                  print("board pushed attempt", attempt)
+                  done = True
+                  break
+              time.sleep(5)
+          if not done:
+              sys.exit(1)
+          for attempt in range(8):
+              subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
+              subprocess.run(["git", "reset", "-q", "--hard", "origin/main"], check=True)
+              subprocess.run(["git", "rm", "-q", "--ignore-unmatch", ".github/workflows/tmp-hl-r14-board.yml"], check=True)
+              if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
+                  print("no helper files")
+                  break
+              subprocess.run(["git", "commit", "-q", "-m", "Remove Hollow Lanterns round 14 board helper"], check=True)
+              if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0:
+                  print("cleanup pushed attempt", attempt)
+                  break
+              time.sleep(5)
+          PY
