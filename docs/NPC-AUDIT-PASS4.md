@@ -55,4 +55,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round08.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - record sampled walker trail points
+
+- **Fault / gap:** walker occupancy reserved only the corner waypoints, so later folk could be placed near the middle of a trail. Fix: pathSamples records interior trail points into occupied at 4 stud steps.
+- **Test:** `scripts/test/test_npc_pass4_round09.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,5 +1,12 @@
 ### [2026-12-17 14:52] FROM: BUCK
 
+**claim holds; NPC pass 4 v794 round 09: record sampled walker trail points (TEST ONLY)**
+
+walker occupancy reserved only the corner waypoints, so later folk could be placed near the middle of a trail. Fix: pathSamples records interior trail points into occupied at 4 stud steps.
+test_npc_pass4_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:52] FROM: BUCK
+
 **claim holds; NPC pass 4 v794 round 08: diagonal fallback ring (TEST ONLY)**
 
 a blocked folk spot only tried axis offsets at 10 studs, so a tight corner could fail to place. Fix: findSpot tries the four diagonal 10 stud offsets too.

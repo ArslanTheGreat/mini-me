@@ -365,6 +365,26 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 	return nil, nil
 end
 
+local function pathSamples(points: { Vector3 })
+	local out = {}
+	if type(points) ~= "table" or #points < 2 then
+		return out
+	end
+	local step = 4
+	for index = 1, #points do
+		local a = points[index]
+		local b = points[index % #points + 1]
+		local dx, dz = b.X - a.X, b.Z - a.Z
+		local length = math.sqrt(dx * dx + dz * dz)
+		local samples = math.max(1, math.ceil(length / step))
+		for s = 1, samples - 1 do
+			local t = s / samples
+			table.insert(out, Vector3.new(a.X + dx * t, a.Y, a.Z + dz * t))
+		end
+	end
+	return out
+end
+
 local function pathClear(points: { Vector3 }, occupied: { any }): boolean
 	if type(points) ~= "table" or #points < 2 then
 		return false
@@ -476,6 +496,9 @@ function TownFolk.start()
 		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
 		if cfg.loop and loopPath then
 			for _, wp in ipairs(loopPath) do
+				table.insert(occupied, { x = wp.X, z = wp.Z })
+			end
+			for _, wp in ipairs(pathSamples(loopPath)) do
 				table.insert(occupied, { x = wp.X, z = wp.Z })
 			end
 		else
