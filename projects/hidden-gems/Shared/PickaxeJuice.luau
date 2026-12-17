@@ -221,6 +221,19 @@ function PickaxeJuice.hitStreakReach(streak, base): number
 	return math.clamp(b * (1 + s * 0.8), 1.2, 3.4)
 end
 
+function PickaxeJuice.hitStreakBar(streak, width): number
+	local s = tonumber(streak)
+	if not s or s ~= s or math.abs(s) == math.huge then
+		s = 0
+	end
+	s = math.clamp(s, 0, 0.24)
+	local w = tonumber(width)
+	if not w or w ~= w or math.abs(w) == math.huge then
+		w = 0.72
+	end
+	return math.clamp(w * (1 + s * 1.1), 0.2, 0.95)
+end
+
 function PickaxeJuice.feelSummary(): string
 	return string.format("pass %d: carry turn/strafe/backpedal, stage swing rows 1-3, sparks %d, slash %.2f s, impact joined on hit",
 		PickaxeJuice.FEEL_PASS,

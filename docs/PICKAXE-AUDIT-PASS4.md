@@ -82,3 +82,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass4_round13.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 14 — Streak bar width
+- Fault: The impact accent bar kept the same width during a hit streak, so the frame did not read hotter on follow-up hits.
+- Fix: Add PickaxeJuice.hitStreakBar(streak, width) clamped to 0..0.24 and 0.2..0.95, and widen the impact bar with it in PickaxeJuiceClient.
+- Focused test: `scripts/test/test_pickaxe_feel_pass4_round14.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

@@ -1,5 +1,11 @@
 ### [2026-12-17 14:25] FROM: BUCK
 
+**claim holds; pickaxe feel pass 4 round 14: Streak bar width (TEST ONLY)**
+
+Add PickaxeJuice.hitStreakBar(streak, width) clamped to 0..0.24 and 0.2..0.95, and widen the impact bar with it in PickaxeJuiceClient. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:25] FROM: BUCK
+
 **claim holds; pickaxe feel pass 4 round 13: Streak reach (TEST ONLY)**
 
 Add PickaxeJuice.hitStreakReach(streak, base) clamped to 0..0.24 and 1.2..3.4, and use it for spark reach in PickaxeJuiceClient. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.

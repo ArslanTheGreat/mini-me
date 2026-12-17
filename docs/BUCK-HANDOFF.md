@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 14: Streak bar width (TEST ONLY)
+
+- **Round 14:** The impact accent bar kept the same width during a hit streak, so the frame did not read hotter on follow-up hits. Add PickaxeJuice.hitStreakBar(streak, width) clamped to 0..0.24 and 0.2..0.95, and widen the impact bar with it in PickaxeJuiceClient. Focused test `scripts/test/test_pickaxe_feel_pass4_round14.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:25 Central (Thursday) (BUCK) - pickaxe feel pass 4 round 13: Streak reach (TEST ONLY)
 
 - **Round 13:** Hit streak heat brightened sparks but never pushed them further, so the hit moment did not grow across a combo. Add PickaxeJuice.hitStreakReach(streak, base) clamped to 0..0.24 and 1.2..3.4, and use it for spark reach in PickaxeJuiceClient. Focused test `scripts/test/test_pickaxe_feel_pass4_round13.py` failed first then passed.
