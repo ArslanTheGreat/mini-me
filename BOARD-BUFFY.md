@@ -1,3 +1,9 @@
+### [2026-12-17 01:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 12 round 01: PickaxeCarry.isSwinging rejects a non-finite or invalid swing frame (TEST ONLY)**
+
+isSwinging treated any non-nil HG_SwingFrameNow value as a live swing, so a boolean, text, negative, NaN or infinite value locked the pickaxe in the swing grip for ever.
+isSwinging now accepts only a finite non-negative number frame and otherwise falls through to the combo phase check. Focused pass 12 round 01 test passes; all 424 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
 ### [2026-12-17 01:23] FROM: BUCK
 
 **claim holds; movement audit pass 18 round 20 closes pass 18 on the repo side (TEST ONLY)**

@@ -59,7 +59,11 @@ function PickaxeCarry.isSwinging(character): boolean
 		return false
 	end
 	if character:GetAttribute(PickaxeCarry.SWING_FRAME_ATTR) ~= nil then
-		return true
+		-- Pass 12 round 1: only a finite, non-negative frame number is a live swing.
+		local frame = character:GetAttribute(PickaxeCarry.SWING_FRAME_ATTR)
+		if type(frame) == "number" and frame == frame and frame >= 0 and frame ~= math.huge then
+			return true
+		end
 	end
 	return character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR) == PickaxeCarry.COMBO_ACTIVE
 end
