@@ -1,3 +1,9 @@
+### [2026-12-17 12:36] FROM: BUCK
+
+**claim holds; world audit pass 1 closed on the repo side: 20 fresh walk-around rounds, all failed first then passed (43 tests), 0 Studio Play frames, all TEST ONLY, 0 rounds done**
+
+Round commit `6fd0e274`; BETA and map copies updated (VillageCavern map-only patches kept); proof `docs/WORLD-AUDIT-PASS1.md`, 20 `TEST ONLY` ledger rows, 3840 tests mirrored; no save, no publish, SAVE-LOCK.md read only; Boofy read-only and other lanes untouched. Studio Play checklist owed in the proof close-out.
+
 ### [2026-12-17 12:35] FROM: BUCK
 
 **claim holds; world audit pass 1 round batch: 20 fresh walk-around rounds for HUD taps, stale gear rows, malformed state, finite guards, toned world lights, surface cliff collision, vault chamber attributes and floor/cards guards (TEST ONLY)**
