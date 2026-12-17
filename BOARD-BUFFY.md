@@ -12495,5 +12495,5 @@ Pickaxe feel pass 5 round 20/20: Pass 5 close-out. Set FEEL_PASS 5 in PickaxeCar
 <!-- pickaxe-feel-pass5:end -->
 
 <!-- pickaxe-feel-pass6:start -->
-Pickaxe feel pass 6 round 11/20: Stage swing lift blend. Add SWING_LIFT_STAGE { 1.0, 0.9, 1.15 } and swingLiftBlendFor(stage) clamped to 0.75..1.3, scale liftBlend by stageLift in step, and keep the pass 5 round 12 pins. Focused test test_pickaxe_feel_pass6_round11.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 6 round 12/20: Return hold move cut. Add RETURN_HOLD_MOVE_CUT 0.35 and shorten hold by clamp(1 - (holdPace + holdRun) * holdCut, 0.3, 1) in step while keeping the pass 2 round 19 and pass 4 round 9 pins. Focused test test_pickaxe_feel_pass6_round12.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass6:end -->

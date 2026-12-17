@@ -80,3 +80,10 @@
 - Fix: Add SWING_LIFT_STAGE { 1.0, 0.9, 1.15 } and swingLiftBlendFor(stage) clamped to 0.75..1.3, scale liftBlend by stageLift in step, and keep the pass 5 round 12 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round11.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 12: Return hold move cut
+
+- Fault: The return hold stayed the same length while walking or sprinting, so the carry paused behind moving legs.
+- Fix: Add RETURN_HOLD_MOVE_CUT 0.35 and shorten hold by clamp(1 - (holdPace + holdRun) * holdCut, 0.3, 1) in step while keeping the pass 2 round 19 and pass 4 round 9 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round12.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
