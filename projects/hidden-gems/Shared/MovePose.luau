@@ -259,6 +259,7 @@ function MovePose.step(state, input, dt: number)
 	local leanNow = (state.leanSpeed + beat) * (if moving then moving01 else 0)
 	state.outLean = MovePose.easePose(state.outLean or 0, leanNow, dt)
 	state.outBank = state.bank * (if moving then moving01 else 0)
+	state.outBank = if moving then math.clamp(state.outBank + state.turnBank, -MovePose.TURN_BANK.max, MovePose.TURN_BANK.max) else 0
 	state.outWaist = state.waist * (if moving then moving01 else 0)
 	state.outArmOpen = state.armOpen * (if moving then moving01 else 0)
 	state.outStride = state.stride

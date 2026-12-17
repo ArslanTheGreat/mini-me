@@ -155,7 +155,7 @@ class MovementPass14Test(unittest.TestCase):
     def test_round02_row_bank_waist_arm_same_frame_publish(self) -> None:
         turn = self.turn_section()
         for piece in ("local moving01 = math.clamp((runner.state.speed or 0) / MovePose.WALK_SPEED, 0, 1)",
-                      "runner.state.outBank = if moving then runner.state.bank * moving01 else 0",
+                      "runner.state.outBank = if moving then math.clamp(runner.state.bank * moving01 + (runner.state.turnBank or 0), -MovePose.TURN_BANK.max, MovePose.TURN_BANK.max) else 0",
                       "runner.state.outWaist = if moving then runner.state.waist * moving01 else 0",
                       "runner.state.outArmOpen = if moving then runner.state.armOpen * moving01 else 0"):
             self.assertIn(piece, turn)

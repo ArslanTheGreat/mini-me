@@ -26,3 +26,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk a turn and read HG_PoseTurnBank: it rises toward 6 into the turn, full at a 12 degree or larger error and proportional below 12; sprint a turn and read up to 9; release the stick and read it ease to 0 over 0.35 s while standing. Direction rows still add their own bank on top.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 03 - speed bank and turn bank add and hip Z bank clamps to 14 in MovePose and MovePoseRunner (fix)
+**Roasted:** MovePose published only the direction speed bank and MovePoseRunner.turn recomputed outBank from runner.state.bank alone, so the restored turn bank never reached the hip Z and nothing capped the combined bank at 14.
+**Fixed:** MovePose.step keeps the speed-bank line and adds state.turnBank, clamped to plus or minus MovePose.TURN_BANK.max (14), gated to moving. MovePoseRunner.turn line 253 now adds runner.state.turnBank and clamps to 14 on the same line, so the same-frame publish includes the turn bank. Line count stays 735 and pins 193/194 and 535/536 are unchanged; stale runner outBank pin in test_movement_pass14/round02 updated.
+**Verified:** TEST ONLY. Round 03 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk a left strafe while turning left and read HG_PoseBank: direction bank 8 plus turn bank 6 reads 14 (clamped); sprint turn reads up to 14; straight forward walk reads 0; backward diagonal reads bank 4 clamped with turn; compare the hip roll with clip sheet 8865 strafe and turn frames.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

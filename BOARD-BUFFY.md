@@ -1,5 +1,13 @@
 ### [2026-12-17 04:57] FROM: BUCK
 
+**claim holds; movement audit pass 22 round 03: speed bank and turn bank add and hip Z bank clamps to 14 in MovePose and MovePoseRunner (TEST ONLY)**
+
+Fault: MovePose published only the direction speed bank and MovePoseRunner.turn recomputed outBank from runner.state.bank alone, so the restored turn bank never reached the hip Z and nothing capped the combined bank at 14.
+Fix: MovePose.step keeps the speed-bank line and adds state.turnBank, clamped to plus or minus MovePose.TURN_BANK.max (14), gated to moving. MovePoseRunner.turn line 253 now adds runner.state.turnBank and clamps to 14 on the same line, so the same-frame publish includes the turn bank. Line count stays 735 and pins 193/194 and 535/536 are unchanged; stale runner outBank pin in test_movement_pass14/round02 updated.
+Checks: focused `test_movement_pass22` round 03 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 04:57] FROM: BUCK
+
 **claim holds; movement audit pass 22 round 02: MovePose computes eased turn bank from yaw error, 6 walk and 9 sprint clamped 12 (TEST ONLY)**
 
 Fault: MovePose.step forced state.turnBank = 0 every frame with the comment that a turn keeps the body upright, so a turn added no bank and HG_PoseTurnBank always read 0. newState had no turnBank field.
