@@ -106,3 +106,10 @@ class MovementPass19Test(unittest.TestCase):
         climb = p.split("if state.ended == nil and CFG.climb.on and input.forward == true and Parkour.canClimb(input.wall)", 1)[1].split("local C = CFG.climb", 1)[0]
         self.assertNotIn('state.mode == "air"', climb)
         self.same_map_copy(PARKOUR, MAP_PARKOUR)
+
+    def test_round04_slide_jump_sets_slide_cooldown(self) -> None:
+        p = self.parkour
+        block = p.split("elseif input.jump and CFG.slideJump.on then", 1)[1].split("elseif input.dive", 1)[0]
+        self.assertIn("state.cooldown.slide = S.cooldown", block)
+        self.assertGreaterEqual(p.count("state.cooldown.slide = S.cooldown"), 4)
+        self.same_map_copy(PARKOUR, MAP_PARKOUR)

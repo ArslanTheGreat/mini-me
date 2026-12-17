@@ -53,3 +53,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 03 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 04 - Slide jump sets slide cooldown (fix)
+**Roasted:** A slide jump left the slide cooldown untouched, so a player could jump out of a slide and immediately start another slide without the 0.35 s cooldown the slide end and roll transitions apply.
+**Fixed:** The slide jump branch now sets state.cooldown.slide = S.cooldown before it switches to air, matching the other slide exits.
+**Verified:** TEST ONLY. Round 04 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

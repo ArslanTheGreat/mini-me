@@ -330,6 +330,7 @@ function Parkour.step(state, input, dt)
 			state.mode = "air"
 			state.t = 0
 			state.height = 0
+			state.cooldown.slide = S.cooldown
 			state.ended = "slide"
 		elseif input.dive and CFG.roll.on and state.cooldown.roll <= 0 then
 			-- a direction press out of a slide is a roll, and the slide's speed carries into it

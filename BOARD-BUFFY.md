@@ -1,5 +1,11 @@
 ### [2026-12-17 01:48] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 04: Slide jump sets slide cooldown (TEST ONLY)**
+
+The slide jump branch now sets state.cooldown.slide = S.cooldown before it switches to air, matching the other slide exits.
+
+### [2026-12-17 01:48] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 03: Climb start requires grounded (TEST ONLY)**
 
 The climb start gate now requires grounded and only accepts ground, crouch or prone; an airborne wall contact stays in air for wall running or falling.
