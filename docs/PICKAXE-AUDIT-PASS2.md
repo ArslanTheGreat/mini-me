@@ -118,3 +118,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round19.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 20 — pass 2 summary proof ledger parity and scope
+- Fault: pass 2 had no single feel summary, no closed proof doc or ledger rows, and no final parity and scope guard.
+- Fix: adds PickaxeJuice.FEEL_PASS = 2 and feelSummary, a second carry ready print and a pass 2 feel print; closes docs/PICKAXE-AUDIT-PASS2.md with 20 rounds and the Studio Play checklist, records 20 proof ledger rows, verifies map copies byte-identical and R6 C0-only scope with no Transform or R15.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round20.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

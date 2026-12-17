@@ -24,6 +24,8 @@ local PickaxeLadder = require(script.Parent:WaitForChild("PickaxeLadder"))
 
 local PickaxeJuice = {}
 
+PickaxeJuice.FEEL_PASS = 2
+
 PickaxeJuice.CONFIG = {
 	-- one switch for the whole pass: false and every effect below stops, with no other edit
 	enabled = true,
@@ -167,6 +169,13 @@ function PickaxeJuice.stageFeel(stage): any
 	end
 	n = math.clamp(math.floor(n), 1, #PickaxeJuice.STAGE_FEEL)
 	return PickaxeJuice.STAGE_FEEL[n]
+end
+
+function PickaxeJuice.feelSummary(): string
+	return string.format("pass %d: carry idle/walk/sprint/air, stage feel 1-3, sparks %d, slash %.2f s",
+		PickaxeJuice.FEEL_PASS,
+		math.floor(tonumber(PickaxeJuice.CONFIG.sparkCount) or 0),
+		PickaxeJuice.linger("slashSeconds", 1.0))
 end
 
 function PickaxeJuice.profile(pick): any

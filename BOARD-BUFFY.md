@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 20: pass 2 summary proof parity (TEST ONLY)**
+
+Fault: pass 2 had no single feel summary, no closed proof doc or ledger rows, and no final parity and scope guard. Fix: adds PickaxeJuice.FEEL_PASS = 2 and feelSummary, a second carry ready print and a pass 2 feel print; closes docs/PICKAXE-AUDIT-PASS2.md with 20 rounds and the Studio Play checklist, records 20 proof ledger rows, verifies map copies byte-identical and R6 C0-only scope with no Transform or R15.
+Focus test test_pickaxe_feel_pass2_round20 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 19: beat before shoulder return (TEST ONLY)**
 
 Fault: the pickaxe began easing back to the shoulder on the same frame the swing ended, cutting the follow-through beat. Fix: adds RETURN_HOLD_SECONDS 0.04 and a clamped returnHold timer; when HG_SwingDone is true the carry waits 0.04 s before returning toward the shoulder, and any new swing or absent done flag resets the hold.
