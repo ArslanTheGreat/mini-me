@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 01
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round01.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round01  # before fix
+F
+======================================================================
+FAIL: test_start_remotes_replaces_wrong_class (scripts.test.test_pickaxe_pass6_round01.PickaxePass6Round01Test.test_start_remotes_replaces_wrong_class)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round01.py", line 18, in test_start_remotes_replaces_wrong_class
+    self.assertIn('if swing and not swing:IsA("RemoteEvent") then', fn)
+AssertionError: 'if swing and not swing:IsA("RemoteEvent") then' not found in 'local function startRemotes()\n\t\n\t\n\t\n\tlocal remotes = ReplicatedStorage:FindFirstChild("MineLifeRemotes")\n\tif not remotes then\n\t\tremotes = Instance.new("Folder")\n\t\tremotes.Name = "MineLifeRemotes"\n\t\tremotes.Parent = ReplicatedStorage\n\tend\n\tlocal swing = remotes:FindFirstChild("Swing")\n\tif not swing then\n\t\tswing = Instance.new("RemoteEvent")\n\t\tswing.Name = "Swing"\n\t\tswing.Parent = remotes\n\tend\n\tfor _, name in ipairs({ "Impact", "Pickup", "CorePop" }) do\n\t\tif not remotes:FindFirstChild(name) then\n\t\t\tlocal ev = Instance.new("RemoteEvent")\n\t\t\tev.Name = name\n\t\t\tev.Parent = remotes\n\t\tend\n\tend\n\tif swing == swingWired then\n\t\treturn\n\tend\n\tswingWired = swing\n\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round01  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

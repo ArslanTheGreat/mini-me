@@ -666,13 +666,23 @@ local function startRemotes()
 		remotes.Parent = ReplicatedStorage
 	end
 	local swing = remotes:FindFirstChild("Swing")
+	-- Pass 6 round 1: a same-named child that is not a RemoteEvent must not break the Swing listener.
+	if swing and not swing:IsA("RemoteEvent") then
+		swing:Destroy()
+		swing = nil
+	end
 	if not swing then
 		swing = Instance.new("RemoteEvent")
 		swing.Name = "Swing"
 		swing.Parent = remotes
 	end
 	for _, name in ipairs({ "Impact", "Pickup", "CorePop" }) do
-		if not remotes:FindFirstChild(name) then
+		local existing = remotes:FindFirstChild(name)
+		if existing and not existing:IsA("RemoteEvent") then
+			existing:Destroy()
+			existing = nil
+		end
+		if not existing then
 			local ev = Instance.new("RemoteEvent")
 			ev.Name = name
 			ev.Parent = remotes

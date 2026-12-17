@@ -146,6 +146,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 6 round 01** - MineLife.startRemotes replaces non-RemoteEvent remote children. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round01.py`. Proof: `captures/pickaxe-audit-pass6/round-01/`.
+
 - **Pass 5 round 20** - Read the fallback Head part span in Pickaxe.fit. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round20.py`. Proof: `captures/pickaxe-audit-pass5/round-20/`.
 
 - **Pass 5 round 19** - Release a swing when the Humanoid is removed mid-swing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round19.py`. Proof: `captures/pickaxe-audit-pass5/round-19/`.
