@@ -174,8 +174,8 @@ function FootIK.step(state, leg, dt: number): boolean
 	end
 
 	-- the fade, so a step eases in and out instead of snapping
-	local weight = state[leg.name .. "Weight"]
-	local rate = if FootIK.FADE > 0 then dt / FootIK.FADE else 1
+			local weight = state[leg.name .. "Weight"]; if type(weight) ~= "number" or weight ~= weight or math.abs(weight) == math.huge then weight = 0 end; weight = math.clamp(weight, 0, 1)
+		local rate = if FootIK.FADE > 0 then dt / FootIK.FADE else 1
 	if wanted > weight then
 		weight = math.min(wanted, weight + rate)
 	elseif wanted < weight then

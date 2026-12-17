@@ -1,5 +1,13 @@
 ### [2026-12-17 05:03] FROM: BUCK
 
+**claim holds; movement audit pass 22 round 17: FootIK step sanitizes a non-finite stored fade weight before writing control Weight (TEST ONLY)**
+
+Fault: FootIK.step read the stored fade weight from state and eased it without a finite guard; a NaN stored weight made weight ~= stored weight always true and wrote NaN into control.Weight every frame, and an infinite weight stayed infinite.
+Fix: The fade weight is now read from state and accepted only when it is a number, not NaN and finite, then clamped to 0..1 before the existing fade math. The pinned wanted == state Weight sleep check is unchanged.
+Checks: focused `test_movement_pass22` round 17 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:03] FROM: BUCK
+
 **claim holds; movement audit pass 22 round 16: FootIK step sanitizes a non-table or non-finite foot sole before stay-planted (TEST ONLY)**
 
 Fault: FootIK.step passed the raw state Sole value into the stay-planted line groundY + (sole or FootIK.SOLE); a string or table sole raised on arithmetic and a NaN sole made the planted foot delta NaN.

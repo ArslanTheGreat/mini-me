@@ -124,3 +124,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** stand on a stair or slope with a probe setting the leg Sole to NaN or a string: the stay-planted foot stays on the tread at ground + 0.15, no NaN target or error occurs; a valid sole value still plants at ground + sole.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 17 - FootIK step sanitizes a non-finite stored fade weight before writing control Weight (fix)
+**Roasted:** FootIK.step read the stored fade weight from state and eased it without a finite guard; a NaN stored weight made weight ~= stored weight always true and wrote NaN into control.Weight every frame, and an infinite weight stayed infinite.
+**Fixed:** The fade weight is now read from state and accepted only when it is a number, not NaN and finite, then clamped to 0..1 before the existing fade math. The pinned wanted == state Weight sleep check is unchanged.
+**Verified:** TEST ONLY. Round 17 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** stand on a stair edge with a probe setting the leg Weight to NaN or math.huge and read the IKControl.Weight: it starts at 0, fades to 1 on the plant and 0 on release as a finite number; no NaN reaches IKControl.Weight.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
