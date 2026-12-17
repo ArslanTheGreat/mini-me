@@ -1,3 +1,17 @@
+### [2026-12-17 22:41] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 3: PickaxeCarry.targetFor and attach require a Tool instance (TEST ONLY)**
+
+targetFor now returns 0 and attach returns nil when tool is not a Tool instance, before the Enabled check. Test scripts/test/test_pickaxe_pass19_round03.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:41] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 2: PickaxeCarry finds the HGGrip joint on Right Arm as well as Handle (TEST ONLY)**
+
+resolve now looks on the Handle or Right Arm, and attach falls back to the Right Arm HGGrip and requires joint.Part1 == handle. Test scripts/test/test_pickaxe_pass19_round02.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
 ### [2026-12-17 16:42] FROM: BUCK
 
 **claim holds; card pass 10 round 10: cinema name final fallback (TEST ONLY)**
