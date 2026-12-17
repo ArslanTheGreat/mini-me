@@ -176,6 +176,11 @@ local function refresh()
 		notice.Visible = false
 		return
 	end
+	-- Pass 10 round 1: NaN health is dead too, so the no-pick notice stays hidden.
+	if type(hum.Health) == "number" and not (hum.Health > 0) then
+		notice.Visible = false
+		return
+	end
 	sweep(char)
 	local tool = pickaxeIn(char)
 	_ = KNOWN
@@ -263,6 +268,10 @@ player.CharacterAdded:Connect(function(char)
 	-- Pass 7 round 14: the 0.6 s wait can span a death; do not watch a dead body.
 	local hum = char:FindFirstChildOfClass("Humanoid")
 	if not hum or (type(hum.Health) == "number" and hum.Health <= 0) then
+		return
+	end
+	-- Pass 10 round 1: a NaN-health body is dead; do not watch it after the settle wait.
+	if type(hum.Health) == "number" and not (hum.Health > 0) then
 		return
 	end
 	watch(char)

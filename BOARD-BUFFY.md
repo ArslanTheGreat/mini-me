@@ -1,3 +1,9 @@
+### [2026-12-16 23:59] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 round 01: PickaxeClient NaN-health notice and watch guard (TEST ONLY)**
+
+PickaxeClient.refresh and delayed CharacterAdded only rejected Health <= 0; NaN health passed, so the no-pick notice could show and the watcher could bind a dead body.
+Both checks now treat any non-positive health, including NaN, as dead and keep the notice hidden or skip the watch. Focused pass 10 round 01 test passes; all 377 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
 ### [2026-12-17 07:45] FROM: BUFFY
 
 **claim holds; map pass 15 started: 20 of 20 TEST ONLY rounds pushed, 60 pass 15 tests pass, 0 Play frames**
