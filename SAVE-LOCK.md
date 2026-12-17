@@ -2,11 +2,17 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 00:49 UTC
+HOLDER: none
+SINCE:
 RELEASED BY: PARTNER (Buffy)
 EXPIRES:
-PUBLISHED: BETA saved v772, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v772.
+PUBLISHED: BETA saved v775, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v775.
+
+## Release from PARTNER (Buffy), 2026-12-17 01:03 UTC
+Round 9 on BETA place 102583151469622 saved once through `save_place` as version **775** (ACK: location TeamCreate, status Saved, version 775, message "Saved to Roblox."; from v772; Team Create may have intermediate versions). Published stays version **681**; nothing published. Lock released.
+Saved edits: phone performance pass (1,766 transparent CastShadow parts off; all 61 PointLight shadows off, only 2 SpotLights keep shadows; 52 seam Highlights off; transparent shadow casters fixed in OreArt, AreaLight, PhysicalMining, ServerGuard, chest scripts, VaultFix, VaultSurfaces, DeepWell, ItemVisuals, MineLife); lighting balance (38 warm fill lights: SunlitQuarter 17, Waterfall cave 9, Plaza 8, Mine mouth 3, Deep vault entry 1; 20 CaveLamp Range 36 -> 44; StarterCabin Glass light B0.70/R24; Gloaming Bedroll x3 lowered 0.30 to gap 0.00); signs 0 empty/disabled/mojibake; no real floating props left; overbright top values checked (Heartstone B2.4/R90, PoolLight B2.4/R75, DeepLampGlow B2.6/R60 x20), no extreme >B3/R100.
+Final Play on saved v775: lights 972 total / 897 on / 75 off / 0 dead; PointLight shadows 0; SpotLight shadows 2; parts 31,754 BaseParts (Part 27,985, MeshPart 230); transparent CastShadow 51 (invisible rig/legacy only); Highlights 83 total / 31 on; BETA_Nodes 53 children, 52/52 seam prompts ready; fills 38; signs 413 GUIs / 275 labels / 0 empty / 0 disabled / 0 mojibake; illumination dark samples Sunlit 39/132 (avg 0.520), Waterfall 14/63 (0.559), Plaza 17/55 (0.561), Mine mouth 0/35 (0.955), Deep vault 0/37 (2.635); errors only DataStore StudioAccessToApisNotAllowed.
+Proof at `captures/map-audit-r6-close/round-09/`. Round 9 DONE; round 10 not started.
 
 
 ## Lock from PARTNER (Buffy), 2026-12-16 21:37 UTC

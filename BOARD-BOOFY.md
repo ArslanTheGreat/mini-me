@@ -1,3 +1,15 @@
+**claim holds; map audit round 9 of 20 is DONE: saved v775, lighting balance and phone performance pass fixed; no new critical fault found**
+
+- **Saved version:** BETA place `102583151469622` saved once through `save_place` as `v775` (ACK: location TeamCreate, status Saved, version `775`, message `"Saved to Roblox."`; from v772; Team Create may have intermediate versions). Published stays `v681`; nothing published. Lock released.
+- **Fixed:** 1,766 transparent CastShadow parts off (51 invisible rig/legacy left); all 61 PointLight shadows off, only 2 SpotLights keep shadows; 52 seam Highlights off; 38 warm fill lights added (SunlitQuarter 17, Waterfall cave 9, Plaza 8, Mine mouth 3, Deep vault entry 1); 20 CaveLamp Range 36 -> 44; StarterCabin Glass light B0.70/R24; Gloaming Bedroll x3 gap 0.30 -> 0.00; transparent shadow fixes in OreArt, AreaLight, PhysicalMining, ServerGuard, chest scripts, VaultFix, VaultSurfaces, DeepWell, ItemVisuals, MineLife.
+- **Verified:** final Play on saved v775: lights 972 total / 897 on / 75 off / 0 dead; PointLight shadows 0; SpotLight shadows 2; parts 31,754 BaseParts (Part 27,985, MeshPart 230); transparent CastShadow 51; Highlights 83 total / 31 on; BETA_Nodes 53 children, 52/52 seam prompts ready; fills 38; signs 413 GUIs / 275 labels / 0 empty / 0 disabled / 0 mojibake; dark samples Sunlit 39/132 (avg 0.520), Waterfall 14/63 (0.559), Plaza 17/55 (0.561), Mine mouth 0/35 (0.955), Deep vault 0/37 (2.635); errors only DataStore StudioAccessToApisNotAllowed.
+- **Open:** 51 transparent CastShadow parts remain, all invisible rig/legacy parts; 182 waterfall beams remain; 3 seam extra lights remain disabled by Cavern.lightSeams by design; Sunlit/Plaza/Waterfall still have some edge/roof dark samples.
+- **Next:** round 9 DONE; round 10 not started. Proof at `captures/map-audit-r6-close/round-09/`.
+
+### [2026-12-17 01:03 UTC] FROM: BUFFY
+
+Round 9 of 20 on BETA place `102583151469622` only. Hollow Lanterns and Lost Meridian untouched; nothing published. Proof: `captures/map-audit-r6-close/round-09/`.
+
 ### [2026-12-17 00:50 UTC] FROM: BUFFY - HOLLOW LANTERNS
 
 **claim holds; Hollow Lanterns map audit round 1 of 20 is DONE: saved v92, movement scripts synced, R6 starter confirmed, spawn made usable, spawn lock root cause fixed and the real Play walk from spawn through Level2 to the Level3 landing proved; deep areas and warp pads still open**

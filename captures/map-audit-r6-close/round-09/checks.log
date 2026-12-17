@@ -1,0 +1,11 @@
+Round 9 checks on BETA place 102583151469622 (saved v775)
+- save_place ACK: location TeamCreate, status Saved, version 775, message "Saved to Roblox."
+- Play final: lights 972 total / 897 on / 75 off / deadOn 0; PointLight shadows 0; SpotLight shadows 2 (GateArch, ShaftLight)
+- Parts: Part 27985, MeshPart 230, Model 753; BasePart total 31754; CastShadow 18571; transparent 5810; transparent CastShadow 51
+- Highlights 83 total / 31 on; BETA_Nodes 53 children, 52/52 seam prompts ready; seam highlights 52 off
+- Fills 38: Sunlit 17, Waterfall 9, Plaza 8, MineMouth 3, VaultEntry 1
+- CaveLamp 20 at Range 44, Shadows false; Bedroll x3 gap 0.00; StarterCabin Glass B0.70/R24 Shadows false
+- Signs: 413 GUIs, 275 labels, 0 empty, 0 disabled, 0 mojibake, 53 fixed-size nameboards/bubbleboards/boards
+- Illumination dark samples: Sunlit 39/132 (avg 0.520), Waterfall 14/63 (0.559), Plaza 17/55 (0.561), MineMouth 0/35 (0.955), DeepVault 0/37 (2.635)
+- Overbright heuristic 88; top Heartstone B2.4/R90, PoolLight B2.4/R75, DeepLampGlow B2.6/R60 x20; no extreme >B3/R100
+- Errors: only DataStore StudioAccessToApisNotAllowed (expected in Studio preview)

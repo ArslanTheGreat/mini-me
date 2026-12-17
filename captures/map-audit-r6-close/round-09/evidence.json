@@ -1,0 +1,136 @@
+{
+  "round": 9,
+  "place_id": 102583151469622,
+  "saved_version": 775,
+  "published_version": 681,
+  "saved_ack": {
+    "location": "TeamCreate",
+    "status": "Saved",
+    "version": 775,
+    "message": "Saved to Roblox."
+  },
+  "lock": {
+    "holder": "PARTNER (Buffy)",
+    "since": "2026-12-17 00:49 UTC",
+    "released": "2026-12-17 01:03 UTC"
+  },
+  "final_play": {
+    "parts": {
+      "Part": 27985,
+      "MeshPart": 230,
+      "Model": 753,
+      "BasePart_total": 31754,
+      "CastShadow": 18571,
+      "transparent": 5810,
+      "transparentCastShadow": 51
+    },
+    "lights": {
+      "total": 972,
+      "on": 897,
+      "off": 75,
+      "deadOn": 0,
+      "pointShadows": 0,
+      "spotShadows": 2,
+      "shadowLights": [
+        "Workspace.HG_Town_G0.D8_DescentGate.GateArch|SpotLight",
+        "Workspace.HG_DeepCavern.ShaftLight|SpotLight"
+      ]
+    },
+    "highlights": {
+      "total": 83,
+      "on": 31,
+      "BETA_Nodes_total": 53,
+      "BETA_Nodes_on": 1
+    },
+    "seams": {
+      "BETA_Nodes_children": 53,
+      "prompts_total": 52,
+      "prompts_ready": 52,
+      "extra_off_by_lightSeams": 3
+    },
+    "fills": {
+      "total": 38,
+      "Sunlit": 17,
+      "Waterfall": 9,
+      "Plaza": 8,
+      "MineMouth": 3,
+      "VaultEntry": 1
+    },
+    "cave_lamps": {
+      "count": 20,
+      "range": 44,
+      "shadows": false
+    },
+    "bedrolls": {
+      "count": 3,
+      "gap": 0.0
+    },
+    "glass_light": {
+      "brightness": 0.7,
+      "range": 24,
+      "shadows": false
+    },
+    "signs": {
+      "gui": 413,
+      "labels": 275,
+      "empty": 0,
+      "disabled": 0,
+      "mojibake": 0,
+      "notScaled": 53
+    },
+    "illumination": {
+      "Sunlit": {
+        "samples": 132,
+        "dark": 39,
+        "dim": 9,
+        "avg": 0.5204
+      },
+      "Waterfall": {
+        "samples": 63,
+        "dark": 14,
+        "dim": 10,
+        "avg": 0.5591
+      },
+      "Plaza": {
+        "samples": 55,
+        "dark": 17,
+        "dim": 8,
+        "avg": 0.5606
+      },
+      "MineMouth": {
+        "samples": 35,
+        "dark": 0,
+        "dim": 2,
+        "avg": 0.9554
+      },
+      "DeepVault": {
+        "samples": 37,
+        "dark": 0,
+        "dim": 0,
+        "avg": 2.6355
+      }
+    },
+    "overbright": {
+      "heuristic_count": 88,
+      "top": [
+        "Heartstone B2.4/R90",
+        "PoolLight B2.4/R75",
+        "DeepLampGlow B2.6/R60 x20"
+      ]
+    },
+    "errors": [
+      "DataStoreService: StudioAccessToApisNotAllowed: Studio access to APIs is not allowed. API: GetAsync, Data Store: HiddenGemsBeta",
+      "DataStoreService: StudioAccessToApisNotAllowed: Studio access to APIs is not allowed. API: GetAsync, Data Store: HiddenGemsBetaSummon1"
+    ]
+  },
+  "fixed": [
+    "transparent CastShadow 1817 -> 51",
+    "PointLight shadows 61 -> 0; SpotLight shadows 2 kept",
+    "seam Highlights 52 off; enabled Highlights 80 -> 31",
+    "38 warm fill lights added",
+    "20 CaveLamp Range 36 -> 44",
+    "StarterCabin Glass light B0.00 -> B0.70/R24",
+    "Gloaming Bedroll x3 gap 0.30 -> 0.00",
+    "OreArt/AreaLight/PhysicalMining/ServerGuard/chest/VaultFix/VaultSurfaces/DeepWell/ItemVisuals/MineLife transparent shadow fixes"
+  ]
+}
