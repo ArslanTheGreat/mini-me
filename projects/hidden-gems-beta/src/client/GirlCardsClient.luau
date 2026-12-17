@@ -506,6 +506,7 @@ cinemaName.TextColor3 = Color3.fromRGB(246, 240, 230)
 cinemaName.TextStrokeColor3 = Color3.fromRGB(8, 6, 10)
 cinemaName.TextStrokeTransparency = 0.35
 cinemaName.TextWrapped = true
+cinemaName.TextTruncate = Enum.TextTruncate.AtEnd
 cinemaName.TextXAlignment = Enum.TextXAlignment.Center
 cinemaName.TextYAlignment = Enum.TextYAlignment.Bottom
 cinemaName.ZIndex = 41

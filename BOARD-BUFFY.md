@@ -1,5 +1,12 @@
 ### [2026-12-17 14:29] FROM: BUCK
 
+**claim holds; card pass 5 round 18: reveal name end truncation (TEST ONLY)**
+
+GirlCardsClient truncates the wrapped reveal name at the end inside its fixed box.
+test_card_pass5_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:29] FROM: BUCK
+
 **claim holds; card pass 5 round 17: card fit NaN size guard (TEST ONLY)**
 
 CardArt fit() returns scale 1 for NaN slot sizes before the small-slot guard.

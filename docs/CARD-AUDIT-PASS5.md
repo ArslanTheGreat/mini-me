@@ -131,4 +131,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round17.py` failed first, then passed; pass 3 round 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - reveal name end truncation
+
+- **Fault / gap:** the reveal name wraps in a fixed 68 px box at 26 px; a very long three-line name had no truncation, so lines could spill outside the box on narrow phones.
+- **Fix:** added `cinemaName.TextTruncate = Enum.TextTruncate.AtEnd` after `TextWrapped = true`. Wrapping, stroke, centre alignment, bottom alignment, size, position and timing stay.
+- **Test:** `scripts/test/test_card_pass5_round18.py` failed first, then passed; pass 3 round 9 and pass 4 round 10 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
