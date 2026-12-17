@@ -472,6 +472,46 @@ Players.PlayerRemoving:Connect(function(leaving)
 	forget(leaving.Character)
 end)
 
+-- PASS 337: BODY FACES THE AIM. The server accepts the blow along the camera aim vector
+-- (`facing = delta:Dot(aim) > 0.1`), but the R6 root keeps its old facing while standing, so
+-- the torso can face away from the seam (Play 97a3d8bf shot 11: body dot seam -0.1653, camera
+-- aim dot seam 0.94). `flatAimYaw` is the pure yaw that makes the root LookVector match the
+-- flat aim; `faceAim` turns the root to it on the click, before the swing starts, and moves
+-- the existing `HG_Turn` AlignOrientation target too so MovePoseRunner does not pull it back.
+function PickaxeSwing.flatAimYaw(aim): number?
+	if type(aim) ~= "table" and typeof(aim) ~= "Vector3" then
+		return nil
+	end
+	local flat = Vector3.new(tonumber(aim.X) or 0, 0, tonumber(aim.Z) or 0)
+	if flat.Magnitude < 0.0001 then
+		return nil
+	end
+	flat = flat.Unit
+	return math.deg(math.atan2(-flat.X, -flat.Z))
+end
+
+function PickaxeSwing.faceAim(character, aim): boolean
+	if not character or not aim then
+		return false
+	end
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if not root or not root:IsA("BasePart") then
+		return false
+	end
+	local deg = PickaxeSwing.flatAimYaw(aim)
+	if deg == nil then
+		return false
+	end
+	local rad = math.rad(deg)
+	local align = root:FindFirstChild("HG_Turn")
+	if align and align:IsA("AlignOrientation") then
+		align.CFrame = CFrame.Angles(0, rad, 0)
+	end
+	root.CFrame = CFrame.new(root.Position) * CFrame.Angles(0, rad, 0)
+	character:SetAttribute("HG_SwingFaceYaw", deg)
+	return true
+end
+
 PickaxeSwing.Players = Players
 
 return PickaxeSwing

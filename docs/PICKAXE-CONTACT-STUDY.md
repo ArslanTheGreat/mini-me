@@ -606,3 +606,73 @@ allows one hit per click. No close standoff or pick-head contact check existed t
 stock R6 pose cannot reach clip 8860 row 7 (this study), and the real Studio Play read of the
 contact pose and respawn/re-equip pattern is still owed. The hit logic is now proven by tests
 (TEST ONLY until Play); no Studio Play ran in this pass.
+
+## Pass 337: Play R2 shot 11 root cause, rig-based prediction, facing and bloom fixes (TEST ONLY)
+
+Real Play pass R2 on `97a3d8bf` (proof commit `1d98f4fa`, BETA place 102583151469622) measured
+the pickaxe contact at **3.2781 above sole, 1.7699 aheadT / 2.6635 aheadF, 7.2219 nearest seam /
+7.6291 face** against clip 8860 row 7 targets `+0.64 +/-0.15`, `+2.87 +/-0.15`, `<5.40`. Grip
+1.398, head up, shoulder/elbow/wrist/twist attributes, timing frame 7 and one-click hit all
+PASSED; frames were washed out by white bloom and the body faced away from the seam
+(body dot seam `-0.1653`, camera aim `0.94`).
+
+**Root cause of the contact miss: the study base pose was animation-dependent.** The swing
+rotates `Right Shoulder.C0` by `V = Rx(pitch) * Rz(roll)` around the shoulder pivot `(1, 0.5, 0)`,
+but the R6 Animator still writes `Right Shoulder.Transform` on top of C0, so the visible pick
+head is `pivot + V * r0` where `r0` is the live arm+pick vector from the pivot. The study
+recovered `r0 = (0.419, 2.057, 0.800)` (radius 2.247, head up and behind the shoulder) from the
+old Play `6011ff69` read, where the animation held the arm raised. From the actual stock rig
+(`StarterCharacter.rbxmx`: arm centre `(1.5, 0, 0)` in torso space) and the accepted grip
+(`Pickaxe.luau`: 45 deg forward lean, 3.30-stud handle, grip centre 0.3833, hand offset
+`(0, -0.82, 0)`) the stock base vector is **`r0 = (0.500, 0.741, ahead 2.061)`**, same radius
+2.247, not `(0.419, 2.057, -0.800)`. Both reduce to the old numbers: same `V` on the old base
+gives `5.136 / -0.040 / +0.992` (the study's 5.14 / -0.04 / +0.99), while on the stock rig base
+the same locked frame-7 pose gives:
+
+| contact pick head (no animation Transform) | old study base | stock rig base (this pass) | new Play measured | target |
+| --- | --- | --- | --- | --- |
+| above sole | 5.136 | **2.990** | **3.2781** | +0.64 +/-0.15 |
+| ahead of hip, torso frame | -0.040 | **1.908** | **1.7699** | +2.87 +/-0.15 |
+| ahead of hip, root-facing | +0.992 | **2.601** | **2.6635** | +2.87 +/-0.15 |
+| right of torso centre | +2.643 | 1.859 | - | - |
+| head above fist (model) | +2.45 | +0.34 | 1.2552 (Play) | > 0 |
+
+So the new Play pose is the locked clip 8860 pose applied to the stock arm; the 13.8 deg /
+< 0.5 stud residual is the live idle Transform (idle clip 507766388) and calibration. The old
+study/PROOF BLOCKER prediction of 5.14 / -0.04 was taken from the old Play's animation base,
+not from the rig. Stock R6 still cannot reach row 7: the rigid arm+pick radius is 2.247 from a
+pivot on the hip line, less than the 2.87 torso target (pass 334 reach proof), so per the
+owner's decision the stat-driven `PickaxeHit` stays and the swing visual does the work.
+
+**What changed (smallest honest edits, locked pose/grip/timing untouched).**
+- `PickaxeSwing.luau`: new `flatAimYaw(aim)` and `faceAim(character, aim)` helpers; `faceAim`
+  sets the existing `HG_Turn` AlignOrientation target and the root yaw to the flat camera aim
+  on the click, and stamps `HG_SwingFaceYaw`. `MineLifeClient.startStrike` calls
+  `PickaxeSwing.faceAim(ch, aim)` before `swingArm`, so the body faces the seam the server
+  hit uses (camera aim) instead of keeping its old idle facing.
+- `PickaxeJuice.luau`: `CONFIG.flash = false`. The white contact bloom source was the pooled
+  `HG_HitFlash` part in `PickaxeJuiceClient`: a `Neon` ball of `flashSize = 1.6` studs (tween
+  to `3.04`), starting at `Transparency = 0.15` at the seam hit point, under the `GemGrade`
+  `BloomEffect` (`Intensity 0.32`, `Size 22`, `Threshold 1.35`) in `VillageCavern.applyPalette`.
+  No trail, Beam, ParticleEmitter or Highlight was created by the hit juice; seam `Core` is Neon
+  with its own `PointLight` and `Rim` Highlight but they are not contact-triggered. The `Juice.on("flash")`
+  guard now returns before the ball is shown.
+- Tests: new `scripts/test/test_pickaxe_contact_pass337.py` parses `StarterCharacter.rbxmx` +
+  `Pickaxe.luau` + `PickaxeClip.luau`, recomputes the stock-rig contact numbers (2.990 / 1.908 /
+  2.601), checks them against the real Play R2 read (3.2781 / 1.7699 / 2.6635, <= 0.5 stud),
+  reproduces the stale old-base 5.136 / -0.040 / 0.992 and asserts the base vectors differ, pins
+  the aim-facing helpers/call order, the flat-aim yaw dot=1 and `flash = false`. `test_pickaxe_juice.py`
+  updated to expect `flash = false` with `Juice.on("flash")` still guarding the client.
+
+**What is still off after this pass.** Height is 3.28 vs 0.64 (+2.64 high) and torso ahead is
+1.77 vs 2.87 (1.1 studs short); along root facing the new pose is already 2.66 vs 2.87 (-0.21).
+Stock R6 cannot close the height/torso gap without changing locked values (pitch/roll/grip)
+and a deep bow/crouch (pass 334 section 4), so this stays the Forge pattern: the pick reads
+forward and low with head up and shaft in the fist (head above hand 1.2552, grip 1.398), the
+hit is stat-driven. Seam distance 7.22 depends on the Play standoff (target at 7.7 studs) and
+lateral alignment; facing the aim turns the body toward the seam and should cut the lateral
+error, but the next Play must confirm the new distance. `docs/R6-ACCEPTANCE.md` rows 7 and 10
+stay OPEN; no Studio Play ran here. Next Play must confirm: readable contact still with no
+bloom, body faces the seam (facing dot near aim > 0.9), pick head near 2.99 above sole /
+1.91 aheadT / 2.60 aheadF, grip 1.398, head up, frame 7 one-click hit unchanged, and the
+respawn/re-equip path.

@@ -55,7 +55,10 @@ class ProfileTableTest(unittest.TestCase):
 
     def test_the_whole_pass_has_one_switch(self) -> None:
         self.assertIn("enabled = true", self.juice)
-        for flag in ("flash", "chips", "sound", "shake", "numbers", "banner"):
+        # Pass 337: the white Neon hit flash is off (play still bloomed over pick head, torso and seam).
+        self.assertIn("\tflash = false", self.juice, "flash")
+        self.assertIn('Juice.on("flash")', self.client, "flash")
+        for flag in ("chips", "sound", "shake", "numbers", "banner"):
             self.assertIn(f"\t{flag} = true", self.juice, flag)
             self.assertIn(f'Juice.on("{flag}")', self.client, flag)
         for gone in ("trail", "aura"):

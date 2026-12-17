@@ -30,7 +30,9 @@ PickaxeJuice.CONFIG = {
 	-- Master rule: no trail and no aura. These two legacy switches stay off and no client reads them.
 	trail = false,
 	aura = false,
-	flash = true,
+	-- PASS 337: the hit flash was a 1.6-stud (tween 3.04) Neon ball at the seam at contact; under the
+	-- GemGrade BloomEffect it washed out the pick head, torso and seam in the Play still. Off.
+	flash = false,
 	chips = true,
 	sound = true,
 	shake = true,

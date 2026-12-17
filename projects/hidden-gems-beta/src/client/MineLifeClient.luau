@@ -376,6 +376,9 @@ local function startStrike(stage: number)
 	local tier = pickTier()
 	local camera = workspace.CurrentCamera
 	local aim = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+	-- PASS 337: face the body along the flat camera aim before the swing, so the torso faces the
+	-- seam the hit uses (Play shot 11 had body dot seam -0.1653 while camera aim dot seam was 0.94).
+	PickaxeSwing.faceAim(ch, aim)
 	publishPattern(stage, "active", false)
 	print(string.format("[Swing] click %d/%d %s (%s): %d frames at %d fps, contact frame %d at %.4f s (one hit)",
 		stage, PickaxeClip.PATTERN_COUNT, row.name, row.id, row.frames, PickaxeClip.FPS,
