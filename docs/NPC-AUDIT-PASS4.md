@@ -25,4 +25,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round03.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - ambient idle look around
+
+- **Fault / gap:** idle NPCs stared straight ahead when no player was near. Fix: animateIdle scans the head slowly left and right with neck C0 when no player is in range.
+- **Test:** `scripts/test/test_npc_pass4_round04.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
