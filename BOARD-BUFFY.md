@@ -1,5 +1,12 @@
 ### [2026-12-17 16:44] FROM: BUCK
 
+**claim holds; card pass 10 round 14: token plate top highlight (TEST ONLY)**
+
+CardArt adds a Plate top highlight inside the token plate before the token is drawn.
+test_card_pass10_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:44] FROM: BUCK
+
 **claim holds; card pass 10 round 13: cinema hint stroke (TEST ONLY)**
 
 GirlCardsClient cinemaLine gets a dark BuilderSans hint stroke for bright scenes.

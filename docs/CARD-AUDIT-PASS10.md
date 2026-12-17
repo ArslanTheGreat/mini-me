@@ -94,3 +94,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a quiet dark text stroke to cinemaLine at 0.4 transparency
 - **Test:** `scripts/test/test_card_pass10_round13.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** GirlCardsClient cinemaLine gets a dark BuilderSans hint stroke for bright scenes. TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - token plate top highlight
+
+- **Fault / gap:** the token medallion had a ring and edge but no top highlight on its dark plate
+- **Fix:** add an 8 x 1 neutral highlight Plate top inside the token plate above the token
+- **Test:** `scripts/test/test_card_pass10_round14.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt adds a Plate top highlight inside the token plate before the token is drawn. TEST ONLY, 0 Studio Play frames.

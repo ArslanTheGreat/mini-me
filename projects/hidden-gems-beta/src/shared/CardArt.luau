@@ -885,6 +885,9 @@ function CardArt.draw(parent, g, opts)
 	plateRingLine.Transparency = 0.65
 	plateRingLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	plateRingLine.Parent = plateRing
+	local plateTop = frame(tokenPlate, "Plate top", UDim2.fromOffset(3, 2), UDim2.fromOffset(8, 1), TITLE_HIGHLIGHT_INK)
+	plateTop.BackgroundTransparency = 0.55
+	plateTop.ZIndex = 5
 	token(root, rank.token, rank.colour)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
