@@ -1106,6 +1106,9 @@ function CardArt.page(parent, g, opts)
 	sentenceEdge.Thickness = 1
 	sentenceEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	sentenceEdge.Parent = sentenceBox
+	local sentenceTop = frame(sentenceBox, "Description top", UDim2.fromScale(0.04, 0.04), UDim2.fromScale(0.92, 0.02), TITLE_HIGHLIGHT_INK)
+	sentenceTop.BackgroundTransparency = 0.5
+	sentenceTop.ZIndex = 2
 	local sentenceRaw = type(g.ability) == "string" and g.ability or ""
 	local sentenceText = string.gsub(sentenceRaw, "%c+", " ")
 	local sentence = text(page, "Ability sentence", { x = 0.09, y = 0.36, w = 0.82, h = 0.34 }, Enum.Font.BuilderSans,

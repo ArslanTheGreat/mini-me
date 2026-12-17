@@ -136,3 +136,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after the pinned pass 8 chip guard, when chipName still has no visible text build a safe id value, use ? when it is also blank, and rewrite the chip label; chip width clamp and visible flag kept.
 - **Test:** `scripts/test/test_card_pass9_round19.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 8-line chipId fallback present after pass 8 chip guard and before chipViewW. TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - description box top and pass 9 guard
+
+- **Fault / gap:** the tap page description box had a rim stroke and no inside highlight so its top edge blended into the dark page; pass 9 also had no single guard for parity, polish rules, markers and all round tests.
+- **Fix:** add a static neutral TITLE_HIGHLIGHT_INK Description top line inside sentenceBox at 0.04, 0.04 scale width 0.92 height 0.02 with 0.5 transparency and ZIndex 2 after the box edge and before the sentence; add the pass 9 round 20 guard for BETA/map parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans only, one TextScaled, all pass 9 markers and all 20 round tests.
+- **Test:** `scripts/test/test_card_pass9_round20.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Description top block present plus the full pass 9 guard green. TEST ONLY, 0 Studio Play frames.
