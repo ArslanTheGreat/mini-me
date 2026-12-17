@@ -100,4 +100,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round13.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - BETA Guidance saves a reset daily window once
+
+- **Fault / gap:** BETA `Guidance.luau` publishDaily reset daily slots in memory but never saved the reset, so a new daily window could be lost until some other save happened.
+- **Fix:** Added the map's `local reset = false` flag, set it when a daily window changes, and called `stash(player, s, true)` once after the loop when reset.
+- **Test:** `scripts/test/test_world_pass4_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

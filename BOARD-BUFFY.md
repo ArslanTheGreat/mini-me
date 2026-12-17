@@ -1,5 +1,23 @@
 ### [2026-12-17 14:54] FROM: BUCK
 
+**claim holds; world pass 4 round 14: BETA Guidance saves reset daily windows once (TEST ONLY)**
+
+BETA Guidance.luau publishDaily sets reset on window changes and calls stash(player, s, true) once after loop, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:49] FROM: BUCK
+
+**claim holds; world pass 4 round 11: BETA cavern rail, sleeper and ore heap no longer block (TEST ONLY)**
+
+BETA VillageCavern.luau Rail, Sleeper and Ore heap now carry non-colliding/non-query/non-touch flags, Ore heap Transparency 0.1 and cart kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:48] FROM: BUCK
+
+**claim holds; world pass 4 round 9: BETA UndergroundLight respects area list backoff (TEST ONLY)**
+
+BETA UndergroundLight.luau now guards freshAreas nil with an early return before CaveLight.pick(position, areasNow), matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:54] FROM: BUCK
+
 **claim holds; NPC pass 4 v794 round 20: reused quest prompts are wired once (TEST ONLY)**
 
 attach() returned an existing QuestPrompt without connecting Triggered, so a reused quest prompt did nothing. Fix: a wired table connects Triggered once for reused prompts and marks fresh prompts wired.
