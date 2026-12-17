@@ -1,5 +1,12 @@
 ### [2026-12-17 14:51] FROM: BUCK
 
+**claim holds; card pass 7 round 15: rank badge solid dark plate (TEST ONLY)**
+
+Fault/gap: the rank letter sat on a transparent label with only a thin rank edge, so on the rarity strip it read as a floating letter instead of a badge. Fix: give rankBadge TITLE_BAR_INK fill at 0 transparency and a 2 px corner after ZIndex 5; rank colour edge, double-letter size and dark text stroke kept. No Boofy read-only file touched.
+test_card_pass7_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
 **claim holds; card pass 7 round 14: party edge max fit capped at three (TEST ONLY)**
 
 Fault/gap: an infinite or huge viewport height made maxFit unbounded past the three billboard slots and the party edge loop. Fix: cap maxFit at 3 after the pass 6 fit block and trim again; pinned fit block, slot positions and sizes kept. No Boofy read-only file touched.

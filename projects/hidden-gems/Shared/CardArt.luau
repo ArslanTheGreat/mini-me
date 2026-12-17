@@ -837,6 +837,11 @@ function CardArt.draw(parent, g, opts)
 	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
 	rankBadge.ZIndex = 5
+	rankBadge.BackgroundColor3 = TITLE_BAR_INK
+	rankBadge.BackgroundTransparency = 0
+	local rankBadgeCorner = Instance.new("UICorner")
+	rankBadgeCorner.CornerRadius = UDim.new(0, 2)
+	rankBadgeCorner.Parent = rankBadge
 	if #rank.rank > 1 then
 		rankBadge.TextSize = 10
 	end

@@ -102,4 +102,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round14.py` failed first, then passed; test_card_pass6_round07, test_card_pass5_round15 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - rank badge solid dark plate
+
+- **Fault / gap:** the rank letter sat on a transparent label with only a thin rank edge, so on the rarity strip it read as a floating letter rather than a badge.
+- **Fix:** gave `rankBadge` a `TITLE_BAR_INK` fill at 0 transparency and a `UICorner` of 2 px right after `rankBadge.ZIndex = 5`, keeping the rank colour edge, double-letter size and dark stroke.
+- **Test:** `scripts/test/test_card_pass7_round15.py` failed first, then passed; test_card_pass5_round03, test_card_pass5_round04 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
