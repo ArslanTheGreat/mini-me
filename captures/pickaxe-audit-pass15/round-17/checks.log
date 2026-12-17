@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 15 ROUND 17
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass15_round17.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round17  # before fix
+F
+======================================================================
+FAIL: test_swing_gap_sanitizes_hit_interval_fallback (scripts.test.test_pickaxe_pass15_round17.PickaxePass15Round17Test.test_swing_gap_sanitizes_hit_interval_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass15_round17.py", line 17, in test_swing_gap_sanitizes_hit_interval_fallback
+    self.assertIn("local fallback = tonumber(PickaxeTiers.HIT_INTERVAL)", fn)
+AssertionError: 'local fallback = tonumber(PickaxeTiers.HIT_INTERVAL)' not found in 'local function swingGap(): number\n\tlocal tool = toolOnCharacter()\n\tlocal fromTool = tool and tool:GetAttribute("Cooldown")\n\t\n\tif fromTool == math.huge or fromTool == -math.huge then\n\t\tfromTool = nil\n\tend\n\tif type(fromTool) == "number" and fromTool > 0 then\n\t\treturn fromTool\n\tend\n\tlocal record = PickaxeTiers.forPick(pickTier())\n\tlocal gap = record and record.gap\n\t\n\tif type(gap) == "number" and (gap == math.huge or gap == -math.huge or gap ~= gap) then\n\t\tgap = nil\n\tend\n\tif type(gap) == "number" and gap > 0 then\n\t\treturn gap\n\tend\n\treturn PickaxeTiers.HIT_INTERVAL or 0.66\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round17  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p15_pickaxe.py 17  # after fix
+----------------------------------------------------------------------
+Ran 500 tests in 0.374s
+
+OK

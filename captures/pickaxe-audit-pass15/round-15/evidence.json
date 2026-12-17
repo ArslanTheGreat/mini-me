@@ -1,0 +1,38 @@
+{
+  "pass": 15,
+  "round": 15,
+  "title": "MineLifeClient.hookTool resets the pattern when ToolId changes",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "Pattern reset only ran on Equipped or Unequipped while the ToolId was already pickaxe, so a ToolId swap or late ToolId left the old pattern stage and cooldown active.",
+  "fix": "hookTool now connects a ToolId attribute watcher that resets the pattern, stops the pattern loop, publishes idle and clears nextSwingAt on any ToolId change.",
+  "test_file": "scripts/test/test_pickaxe_pass15_round15.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass15_round15",
+  "pickaxe_tests": 498,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 498 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass15/round-15/checks.log",
+    "captures/pickaxe-audit-pass15/round-15/evidence.json",
+    "captures/pickaxe-audit-pass15/round-15/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau",
+    "scripts/test/test_pickaxe_pass15_round15.py"
+  ]
+}

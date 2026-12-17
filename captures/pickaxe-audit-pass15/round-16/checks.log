@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 15 ROUND 16
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass15_round16.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round16  # before fix
+F
+======================================================================
+FAIL: test_character_added_health_guard_before_watch (scripts.test.test_pickaxe_pass15_round16.PickaxePass15Round16Test.test_character_added_health_guard_before_watch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass15_round16.py", line 18, in test_character_added_health_guard_before_watch
+    self.assertIn('local hum = char and char:FindFirstChildOfClass("Humanoid")', added)
+AssertionError: 'local hum = char and char:FindFirstChildOfClass("Humanoid")' not found in 'player.CharacterAdded:Connect(function(char)\n\tclearPickupHint()\n\tclearCoreFlashes()\n\tPickaxeClip.patternReset(pattern)\n\tstopPatternLoop()\n\tpublishPattern(0, "idle", false)\n\tnextSwingAt = 0\n\ttask.wait(0.6)\n\tif player.Character ~= char then\n\t\treturn\n\tend\n\twatchTools()\nend)\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round16  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p15_pickaxe.py 16  # after fix
+----------------------------------------------------------------------
+Ran 499 tests in 0.437s
+
+OK

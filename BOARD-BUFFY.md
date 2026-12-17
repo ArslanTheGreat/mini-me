@@ -10,6 +10,48 @@
 - **Still needs a look:** the other chat's uncommitted `VaultFix` sets the vault shaft spot to 1.4 and the vault mood brightness to 1.1, so the arena keeps a violet cast (now WorldPaint leaves `Tier_vault` to VaultSurfaces/VaultFix); live-place saved lights (PlazaFill, MineMouthFill, etc.) are capped at runtime by MoodLight only (no save allowed); `captures/light-mood-proof/*.jpg` are local only (gitignored); nothing bright came from Boofy's files, so no BOARD-BOOFY entry was added.
 
 
+### [2026-12-17 02:58] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 20: PickaxeClient delayed pendingFit rechecks ToolId, Enabled and Handle visibility (TEST ONLY)**
+
+The 0.5 s pendingFit callback only checked parent links, so a Tool whose ToolId changed, became disabled or lost its visible Handle was still fit and passed to attach.
+The pendingFit callback now returns before fit when ToolId is not pickaxe, the Tool is disabled, the Handle is not a BasePart or the Handle is hidden. Focused pass 15 round 20 test passes; all 503 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:58] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 19: PickaxeClient ToolId watcher requests a refresh on every change (TEST ONLY)**
+
+The bindTool ToolId watcher only detached and unbound when a Tool changed away from pickaxe, so the no-pick notice and bound state stayed stale until another event refreshed them.
+PickaxeClient now declares a refreshHook before bindTool, sets it to refresh after refresh is defined, and defers refreshHook on every ToolId change while keeping detach and unbind intact. Focused pass 15 round 19 test passes; all 502 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:58] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 18: PickaxeClient.bindTool attaches an already equipped pickaxe at bind time (TEST ONLY)**
+
+bindTool only connected Equipped and Unequipped, so a pickaxe already in the character when the script or respawn watcher first bound it never attached swing grip or shoulder carry until a later re-equip.
+bindTool now fits, records equippedChar, attaches and idles swing, and attaches shoulder carry immediately when the bound pickaxe is enabled and already parented to player.Character. Focused pass 15 round 18 test passes; all 501 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:58] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 17: MineLifeClient.swingGap sanitizes a bad HIT_INTERVAL fallback (TEST ONLY)**
+
+swingGap ended with PickaxeTiers.HIT_INTERVAL or 0.66, so a NaN, zero, negative or infinite HIT_INTERVAL removed or poisoned the swing cooldown.
+swingGap now reads tonumber(PickaxeTiers.HIT_INTERVAL) first and returns 0.66 when that fallback is missing, NaN, non-positive or infinite, while keeping the old final return line for valid values. Focused pass 15 round 17 test passes; all 500 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 16: MineLifeClient CharacterAdded skips a dead or invalid body before watchTools (TEST ONLY)**
+
+MineLifeClient waited 0.6 s on respawn and then called watchTools even when the new Humanoid was dead, non-number or infinite Health.
+MineLifeClient now checks the new Humanoid and Health immediately after the settle wait and returns before the stale-character check and watchTools when the body is not living. Focused pass 15 round 16 test passes; all 499 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 15: MineLifeClient.hookTool resets the pattern when ToolId changes (TEST ONLY)**
+
+Pattern reset only ran on Equipped or Unequipped while the ToolId was already pickaxe, so a ToolId swap or late ToolId left the old pattern stage and cooldown active.
+hookTool now connects a ToolId attribute watcher that resets the pattern, stops the pattern loop, publishes idle and clears nextSwingAt on any ToolId change. Focused pass 15 round 15 test passes; all 498 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 02:57] FROM: BUCK
 
 **claim holds; pickaxe audit pass 15 round 14: MineLifeClient.startStrike rejects an aim whose magnitude overflows (TEST ONLY)**

@@ -492,6 +492,11 @@ local function swingGap(): number
 	if type(gap) == "number" and gap > 0 then
 		return gap
 	end
+	-- Pass 15 round 17: a non-positive, NaN or infinite HIT_INTERVAL must not remove the swing cooldown.
+	local fallback = tonumber(PickaxeTiers.HIT_INTERVAL)
+	if not fallback or fallback ~= fallback or fallback <= 0 or fallback == math.huge then
+		return 0.66
+	end
 	return PickaxeTiers.HIT_INTERVAL or 0.66
 end
 
@@ -879,6 +884,13 @@ local function hookTool(tool: Instance)
 	end
 	hooked[tool] = true
 	local asTool = tool :: Tool
+	-- Pass 15 round 15: a ToolId swap or late ToolId must reset the pattern to straight down at once.
+	tool:GetAttributeChangedSignal("ToolId"):Connect(function()
+		PickaxeClip.patternReset(pattern)
+		stopPatternLoop()
+		publishPattern(0, "idle", false)
+		nextSwingAt = 0
+	end)
 	asTool.Activated:Connect(function()
 		if tool:GetAttribute("ToolId") == "pickaxe" then
 			swing()
@@ -977,6 +989,11 @@ player.CharacterAdded:Connect(function(char)
 	publishPattern(0, "idle", false)
 	nextSwingAt = 0
 	task.wait(0.6)
+	-- Pass 15 round 16: a dead or invalid body after the settle wait must not rehook tools.
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not hum or type(hum.Health) ~= "number" or hum.Health <= 0 or hum.Health ~= hum.Health or hum.Health == math.huge or hum.Health == -math.huge then
+		return
+	end
 	if player.Character ~= char then
 		return
 	end

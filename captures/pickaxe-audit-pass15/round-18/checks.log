@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 15 ROUND 18
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass15_round18.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round18  # before fix
+F
+======================================================================
+FAIL: test_bind_tool_attaches_already_equipped_pickaxe (scripts.test.test_pickaxe_pass15_round18.PickaxePass15Round18Test.test_bind_tool_attaches_already_equipped_pickaxe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass15_round18.py", line 18, in test_bind_tool_attaches_already_equipped_pickaxe
+    self.assertIn("local charNow = player.Character", fn)
+AssertionError: 'local charNow = player.Character' not found in 'local function bindTool(tool)\n\tif not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then\n\t\treturn\n\tend\n\tbound[tool] = true\n\t\n\tif idConns[tool] then\n\t\tidConns[tool]:Disconnect()\n\t\tidConns[tool] = nil\n\tend\n\t\n\tidConns[tool] = tool:GetAttributeChangedSignal("ToolId"):Connect(function()\n\t\tif tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\t\tlocal char = equippedChar[tool] or player.Character\n\t\t\tequippedChar[tool] = nil\n\t\t\tPickaxeSwing.detach(tool, char)\n\t\t\tPickaxeCarry.detach(tool, char)\n\t\t\tbound[tool] = nil\n\t\tend\n\tend)\n\n\t\n\t\n\n\ttool.Equipped:Connect(function()\n\t\tlocal char = player.Character\n\t\tif not char then\n\t\t\treturn\n\t\tend\n\t\tif tool.Parent ~= char or player.Character ~= char then\n\t\t\treturn\n\t\tend\n\t\tfit(tool)\n\t\tequippedChar[tool] = char\n\t\tPickaxeSwing.attach(tool, char)\n\t\tPickaxeSwing.idle(char)\n\t\tPickaxeCarry.attach(tool, char)\n\t\tlocal handle = tool:FindFirstChild("Handle")\n\t\tprint(string.format("[Pick] %s equipped: %s studs, joint on Handle, track %.2f s",\n\t\t\ttool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))\n\tend)\n\n\ttool.Unequipped:Connect(function()\n\t\tlocal char = equippedChar[tool] or player.Character\n\t\tequippedChar[tool] = nil\n\t\tPickaxeSwing.detach(tool, char)\n\t\tPickaxeCarry.detach(tool, char)\n\t\tprint(string.format("[Pick] %s put away: joint released, frame loop stopped", tool.Name))\n\tend)\nend\n\n\n\n\nlocal noticeMutedUntil = 0\n\nnoticeMutedUntil = os.clock() + 1.0\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round18  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p15_pickaxe.py 18  # after fix
+----------------------------------------------------------------------
+Ran 501 tests in 0.450s
+
+OK

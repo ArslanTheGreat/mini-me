@@ -138,6 +138,9 @@ local watchingId = setmetatable({}, { __mode = "k" })
 -- Pass 14 round 4: track the ToolId watcher so a rebind replaces it instead of adding another.
 local idConns = setmetatable({}, { __mode = "k" })
 
+-- Pass 15 round 19: bindTool is declared before refresh, so its ToolId watcher calls through this forward hook.
+local refreshHook = nil
+
 local function bindTool(tool)
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then
 		return
@@ -156,6 +159,10 @@ local function bindTool(tool)
 			PickaxeSwing.detach(tool, char)
 			PickaxeCarry.detach(tool, char)
 			bound[tool] = nil
+		end
+		-- Pass 15 round 19: repaint the notice and rebind state on any ToolId change.
+		if refreshHook then
+			task.defer(refreshHook)
 		end
 	end)
 
@@ -187,6 +194,15 @@ local function bindTool(tool)
 		PickaxeCarry.detach(tool, char)
 		print(string.format("[Pick] %s put away: joint released, frame loop stopped", tool.Name))
 	end)
+	-- Pass 15 round 18: an already equipped pickaxe must bind swing grip and carry when bindTool first sees it.
+	local charNow = player.Character
+	if charNow and tool.Parent == charNow and tool.Enabled ~= false then
+		fit(tool)
+		equippedChar[tool] = charNow
+		PickaxeSwing.attach(tool, charNow)
+		PickaxeSwing.idle(charNow)
+		PickaxeCarry.attach(tool, charNow)
+	end
 end
 
 -- Pass 3 round 20: a respawn hands the pickaxe back after the server's 0.6 s sync and 0.8 s equip.
@@ -247,6 +263,15 @@ local function refresh()
 				if fitDone[tool] then
 					return
 				end
+				-- Pass 15 round 20: the delayed fit must not scale or attach a Tool whose ToolId changed, disabled or lost its visible Handle.
+				local toolId = tool:GetAttribute("ToolId")
+				local handle = tool:FindFirstChild("Handle")
+				if toolId ~= "pickaxe" or tool.Enabled == false or not handle or not handle:IsA("BasePart") then
+					return
+				end
+				if (handle.Transparency or 0) >= 1 or (handle.LocalTransparencyModifier or 0) >= 1 then
+					return
+				end
 				if tool.Parent == char and char.Parent and player.Character == char then
 					fit(tool)
 					PickaxeSwing.attach(tool, char)
@@ -259,6 +284,9 @@ local function refresh()
 		print(string.format("[Pick] no pickaxe tool in the character yet, tools in character %d", tools))
 	end
 end
+
+-- Pass 15 round 19: let bindTool's ToolId watcher request a fresh notice and bind.
+refreshHook = refresh
 
 local watchedChar = nil
 local watchedConns = {}

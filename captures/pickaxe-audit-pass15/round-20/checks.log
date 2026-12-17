@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 15 ROUND 20
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass15_round20.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round20  # before fix
+F
+======================================================================
+FAIL: test_pending_fit_rechecks_tool_state (scripts.test.test_pickaxe_pass15_round20.PickaxePass15Round20Test.test_pending_fit_rechecks_tool_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass15_round20.py", line 21, in test_pending_fit_rechecks_tool_state
+    self.assertIn('local toolId = tool:GetAttribute("ToolId")', cb)
+AssertionError: 'local toolId = tool:GetAttribute("ToolId")' not found in 'task.delay(0.5, function()\n\t\t\t\tpendingFit[tool] = nil\n\t\t\t\tif fitDone[tool] then\n\t\t\t\t\treturn\n\t\t\t\tend\n\t\t\t\tif tool.Parent == char and char.Parent and player.Character == char then\n\t\t\t\t\tfit(tool)\n\t\t\t\t\tPickaxeSwing.attach(tool, char)\n\t\t\t\t\tPickaxeCarry.attach(tool, char)\n\t\t\t\tend\n\t\t\tend)\n\t\tend\n\t\tprint(string.format("[Pick] tier %d in hand: %s, tools in character %d", tierNow(), tool.Name, tools))\n\telse\n\t\tprint(string.format("[Pick] no pickaxe tool in the character yet, tools in character %d", tools))\n\tend\nend\n\n\nrefreshHook = refresh\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round20  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p15_pickaxe.py 20  # after fix
+----------------------------------------------------------------------
+Ran 503 tests in 0.424s
+
+OK
