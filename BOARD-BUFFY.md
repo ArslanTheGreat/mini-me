@@ -1,5 +1,9 @@
 ### [2026-12-17 00:36] FROM: BUCK
 
+**claim holds; fix stale pass 3 round 20 headless pickaxe shim and sprint wind lands on main (TEST ONLY)**
+
+Sprint wind 3383f01e cherry-picked as a66ad289; BETA and map SprintWind copies byte-identical; 11 sprint wind tests pass.
+test_map_pass3_round20 now gives the mock gui GetAttribute/GetAttributeChangedSignal and PickaxeTiers MAX_TIER; all 3 pass; old pickaxe report pins 63 pass; 396 pickaxe tests pass.
 **claim holds; movement audit pass 17 round 13: PlayerMoves vault and climb probes reject non-finite root, move and look inputs (TEST ONLY)**
 
 PlayerMoves probeVault and probeClimbWall return nil on non-finite root/look and sanitize move X/Z before NaN raycasts; baseline OK.

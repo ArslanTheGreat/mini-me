@@ -50,6 +50,7 @@ local function signal()
   return s
 end
 
+
 Instance = {
   new = function(class)
     local o = { _class = class, Name = "", Visible = false }
@@ -61,6 +62,8 @@ Instance = {
 
 local attrs = { BETA_Pick = 2 }
 local gui = {}
+gui.GetAttribute = function(_, key) if key == "EdgeMenu" then return nil end return nil end
+gui.GetAttributeChangedSignal = function() return signal() end
 local backpack = nil
 player = {
   Character = nil,
@@ -88,7 +91,7 @@ local RS = {
               length = function() return 0.666 end,
             }
           end
-          if inner == "PickaxeTiers" then return { TARGET_STUDS = 3.3 } end
+          if inner == "PickaxeTiers" then return { TARGET_STUDS = 3.3, MAX_TIER = 8 } end
           if inner == "Pickaxe" then
             return {
               fit = function(tool)
