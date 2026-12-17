@@ -114,4 +114,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round15.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - BETA Guidance ignores non-finite pick counts for the buy step
+
+- **Fault / gap:** BETA `Guidance.luau` tick accepted any BETA_Pick number at 2 or more, so an infinite pick attribute could mark s.bought and complete the buy-pick step without a real purchase.
+- **Fix:** Added the map's inner finite guard for pick before `s.bought = true` and the buy_pick acceptance/stash block, keeping the numeric >=2 guard and Pass 3 round 10 comment.
+- **Test:** `scripts/test/test_world_pass4_round16.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
