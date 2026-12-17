@@ -69,3 +69,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** land hard enough for a crater, then corrupt root CFrame rotation via probe; rock chunks still launch on finite arcs and no chunk CFrame or attribute becomes NaN.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 10 - FootDust playStep sanitizes a corrupted step pitch index (fix)
+**Roasted:** playStep used state.pitch directly as a table index after modulo. A NaN or infinite pitch produced NaN and indexing pitches[NaN] raised; a string pitch raised on arithmetic.
+**Fixed:** playStep now converts state.pitch with tonumber, falls back to 1 for non-number, NaN or infinite values, and keeps the normal rotate-through-pitches result for finite values.
+**Verified:** TEST ONLY. Round 10 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk and sprint over steps with a probe state.pitch of NaN or inf; step sounds still play and no error stops the FootDust loop.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

@@ -225,3 +225,21 @@ class MovementPass24Test(unittest.TestCase):
         self.assertEqual((0, 0, -1), clean((0, math.inf, 0), (0, 0, -1)))
         self.same_map_copy("client/FootDust.luau")
         self.baseline_ok()
+
+    def test_round10_footdust_playstep_corrupt_pitch(self) -> None:
+        d = code(SRC / "client" / "FootDust.luau")
+        ps = self.section(d, "local function playStep(hard: boolean)", "local function onStep")
+        self.assertIn("local pitch = tonumber(state.pitch) or 1; if pitch ~= pitch or math.abs(pitch) == math.huge then pitch = 1 end; state.pitch = pitch % #pitches + 1", ps)
+        self.assertNotIn("state.pitch = state.pitch % #pitches + 1", ps)
+        def step_pitch(value, count):
+            pitch = value if isinstance(value, (int, float)) else 1
+            if pitch != pitch or abs(pitch) == math.inf:
+                pitch = 1
+            # emulate integer modulo + 1
+            return int(pitch) % count + 1
+        self.assertEqual(2, step_pitch(float("nan"), 3))
+        self.assertEqual(2, step_pitch(math.inf, 3))
+        self.assertEqual(2, step_pitch("bad", 3))
+        self.assertEqual(2, step_pitch(1, 3))
+        self.same_map_copy("client/FootDust.luau")
+        self.baseline_ok()

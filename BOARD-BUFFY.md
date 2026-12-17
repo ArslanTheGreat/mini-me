@@ -1,5 +1,11 @@
 ### [2026-12-17 16:26] FROM: BUCK
 
+**claim holds; movement audit pass 24 round 10: FootDust playStep sanitizes a corrupted step pitch index (TEST ONLY)**
+
+FootDust playStep now sanitizes a non-number, NaN or infinite state.pitch to 1 before choosing the sound pitch index, so footstep sounds keep playing. Focused test test_movement_pass24 round 10 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:26] FROM: BUCK
+
 **claim holds; movement audit pass 24 round 09: FootDust throwChunks rejects non-finite root CFrame vectors (TEST ONLY)**
 
 FootDust throwChunks now checks root CFrame RightVector and LookVector for NaN and infinity and falls back to world right and forward before projecting chunks. Focused test test_movement_pass24 round 09 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
