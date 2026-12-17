@@ -1,3 +1,9 @@
+### [2026-12-17 14:15] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4143 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4143; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 14:14] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4141 (TEST ONLY)**
@@ -9,6 +15,20 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; world pass 3 round 15: VaultDress seam and fill-gap lights lowered below glare (TEST ONLY)**
 
 Lowered VaultDress seam lantern and fill-gap PointLights from Brightness 1.3 to 1.15 in BETA and map; ranges 16/20 and fill/shelf lights kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; NPC pass 3 v794 round 18: active starter quest prompts say Quest active (TEST ONLY)**
+
+Quest prompts always kept ActionText Accept quest even after the player accepted the active starter step. Fix: setPrompts tracks whether an offer is open and uses Quest active when the starter step is already active, else Accept quest.
+test_npc_pass3_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:14] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 17: duplicate quest prompts are cleaned up (TEST ONLY)**
+
+A second or wrong-class QuestPrompt child could remain beside the valid prompt. Fix: attach snapshots children, keeps the first valid ProximityPrompt named QuestPrompt, and destroys wrong-class or extra duplicates.
+test_npc_pass3_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:14] FROM: BUCK
 
 **claim holds; NPC pass 3 v794 round 16: existing quest prompts are normalized and reused (TEST ONLY)**
 

@@ -103,4 +103,16 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round16.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - duplicate quest prompts are cleaned up
+
+- **Fault / gap:** A second or wrong-class QuestPrompt child could remain beside the valid prompt. Fix: attach snapshots children, keeps the first valid ProximityPrompt named QuestPrompt, and destroys wrong-class or extra duplicates.
+- **Test:** `scripts/test/test_npc_pass3_round17.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - active starter quest prompts say Quest active
+
+- **Fault / gap:** Quest prompts always kept ActionText Accept quest even after the player accepted the active starter step. Fix: setPrompts tracks whether an offer is open and uses Quest active when the starter step is already active, else Accept quest.
+- **Test:** `scripts/test/test_npc_pass3_round18.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
