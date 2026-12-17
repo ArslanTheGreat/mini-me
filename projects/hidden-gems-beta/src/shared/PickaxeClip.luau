@@ -435,6 +435,15 @@ function PickaxeClip.patternStep(state, dt: number)
 		resets = 0
 	end
 	state.resets = math.floor(resets)
+	-- Pass 16 round 11: a corrupted next stage must normalize before the pause reset and loop stop checks.
+	local nextStage = tonumber(state.nextStage)
+	if nextStage == math.huge or nextStage == -math.huge then
+		nextStage = 1
+	end
+	if not nextStage or not (nextStage >= 1) then
+		nextStage = 1
+	end
+	state.nextStage = math.clamp(math.floor(nextStage), 1, #PickaxeClip.STRIKES)
 	state.idle += step
 	if state.activeStage ~= 0 then
 		local fromStage = state.activeStage

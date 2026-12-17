@@ -40,6 +40,126 @@ Focused test test_light_pass2_round2 3 OK (failed 1 first); test_map_pass11_roun
 DayCycle day keys 9.0/12.0/15.0: den 0.30/0.28/0.30 -> 0.34/0.35/0.34, haze 2.3/2.1/2.3 -> 2.9/3.0/2.9, decay 100,88,84 / 106,94,88 / 102,88,82 -> 84,76,72 / 86,78,72 / 84,76,70, atmo colour -> 138,128,116 / 132,122,110 / 136,126,114; BETA and map copies identical; noon brightness 1.12, exp 0.00, out 118,108,98, fog 104,96,88, warm top 214,184,152 unchanged.
 Focused test test_light_pass2_round1 4 OK (failed 2 first); test_light_mood 28 OK; test_day_cycle OK; test_map_pass11_round1 3 OK with the Luau mock now running. TEST ONLY, no Studio Play yet, no save or publish.
 
+### [2026-12-17 03:37] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 20: PickaxeClient Equipped and Unequipped hooks ignore a Tool whose ToolId is no longer pickaxe (TEST ONLY)**
+
+bindTool kept its Equipped and Unequipped listeners after a Tool's ToolId changed away from pickaxe, so equipping that repurposed tool fitted it and released the character's pickaxe swing.
+Both listeners now return at once unless the Tool's live ToolId is still pickaxe. Focused pass 16 round 20 test passes; all 523 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:37] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 19: MineLifeClient.startStrike cancels and rolls back when faceAim refuses the body (TEST ONLY)**
+
+startStrike ignored PickaxeSwing.faceAim's false result, so a body with a missing or non-finite root still published active, played the arm and spent the cooldown without facing the seam.
+startStrike now checks faceAim and, when it refuses, resets the pattern, stops the loop, publishes idle, clears nextSwingAt and returns before the active publish and arm play. Focused pass 16 round 19 test passes; all 522 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:36] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 18: MineLifeClient contact blow wraps FireServer in pcall (TEST ONLY)**
+
+The contact callback called ev:FireServer(aim) unprotected, so a destroyed or failing Swing remote threw out of the impact callback instead of logging and ending cleanly.
+The contact blow now calls ev:FireServer(aim) inside pcall and prints the error when the send fails, still after sent = true for one hit per click. Focused pass 16 round 18 test passes; all 521 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:36] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 17: MineLifeClient ToolId watcher stops a live swing arm on the character (TEST ONLY)**
+
+The ToolId watcher reset the pattern and cooldown but left a live PickaxeSwing arm on the character, so a tool swap could keep the old swing pose running.
+The ToolId watcher now stops PickaxeSwing on the current character before resetting the pattern. Focused pass 16 round 17 test passes; all 520 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:36] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 16: MineLifeClient.startStrike early refusal clears the click cooldown (TEST ONLY)**
+
+When startStrike refused a dead or seated body it reset the pattern but left nextSwingAt set by the caller, so later clicks stayed blocked by a cooldown for a swing that never started.
+The early invalid-body return in startStrike now clears nextSwingAt before returning. Focused pass 16 round 16 test passes; all 519 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:36] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 15: MineLifeClient.startStrike rolls back the pattern and cooldown when PickaxeSwing.play refuses (TEST ONLY)**
+
+swingArm ignored PickaxeSwing.play's return value, so a refused R6 swing still consumed the pattern stage, started the pattern loop, published active and set the click cooldown.
+swingArm now returns PickaxeSwing.play and startStrike resets the pattern, stops the loop, publishes idle and clears nextSwingAt when the play length is not positive. Focused pass 16 round 15 test passes; all 518 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+**claim holds; movement audit pass 21 close-out follow-up: 3524 mirror sync and heading for 6b2f7ef (TEST ONLY)**
+
+Full suite on current main at 3524 tests: Ran 3524 tests in 134.637s, FAILED (failures=6, errors=1, skipped=309); the two count-mirror failures are fixed by the 3524 mirror sync and pass focused. Movement side has 0 failures and all 20 pass 21 tests pass; movement-side stale pins test_movement_pass16 and test_movement_pass17 were updated for the new infinite dt guards.
+Pass 21 close-out commit 6b2f7ef missed its own board heading; this heading posts the follow-up and records it for the owner, since shared main history is not rewritten. Remaining failures are outside movement: every-push headingless commits (owner call, now including 6b2f7ef), map pass 11 lighting fog pin (lighting/map lane), pickaxe pass 16 stale HIT_INTERVAL pin (pickaxe lane), board silence on mixed UTC/Central headings (board side), and test_light_pass2_round1 missing light2_helpers import (lighting pass 2 lane). TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched; map copies synced; BASELINE OK.
+### [2026-12-17 03:35] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 14: PickaxeClient.pickaxeIn refuses a disabled or hidden pickaxe (TEST ONLY)**
+
+PickaxeClient.pickaxeIn accepted a pickaxe with a disabled Tool or hidden Handle, so the no-pick notice stayed hidden and bindTool ran even though swing and carry refused it.
+pickaxeIn now returns a pickaxe only when Tool.Enabled is not false and the Handle is a visible BasePart. Focused pass 16 round 14 test passes; all 517 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:35] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 13: PickaxeClient.bindTool skips fit and attach for a hidden Handle in Equipped and already-equipped paths (TEST ONLY)**
+
+The delayed pendingFit checked Handle visibility, but the immediate Equipped and already-equipped paths still fitted and attached a pickaxe with a hidden Handle.
+Both bindTool attach paths now check the Handle is a visible BasePart before fitting or binding swing and carry. Focused pass 16 round 13 test passes; all 516 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:35] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 12: PickaxeClient.bindTool replaces Equipped and Unequipped hooks on a ToolId round trip (TEST ONLY)**
+
+bindTool disconnected an old ToolId watcher on rebind but stacked another Equipped and Unequipped connection each time a Tool's ToolId returned to pickaxe.
+bindTool now stores per-tool Equipped and Unequipped connections and disconnects them before connecting replacement hooks. Focused pass 16 round 12 test passes; all 515 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:34] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 11: PickaxeClip.patternStep normalizes a corrupted nextStage before the pause reset (TEST ONLY)**
+
+patternStep sanitized activeStage and counters but never normalized nextStage, so a corrupted nextStage leaked into pattern.nextStage and could stall the mine loop stop condition.
+patternStep now normalizes nextStage to a whole 1..pattern-count stage on every step before the idle reset and stop checks. Focused pass 16 round 11 test passes; all 514 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:34] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 10: PickaxeCarry protects third-person camera bounds while the shoulder carry renders (TEST ONLY)**
+
+Another script or player setting could put the camera in Classic-free first person or inside the 8-12 stud third-person range while the shoulder sling was active, clipping the pickaxe into the lens.
+PickaxeCarry.step now calls a pure-range camera guard while carry weight is above zero that restores Classic mode and the 8/12 zoom bounds only when they differ. Focused pass 16 round 10 test passes; all 513 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:34] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 09: PickaxeCarry.carryHandleCFrame shifts the sling clear of a hat or hair accessory (TEST ONLY)**
+
+The carry offset always used the bare-head sling offset, so a hat or hair accessory on the head could intersect the pickaxe head and lens side of the sling.
+carryHandleCFrame now detects a Hat or Hair Accessory on the live character and shifts the sling 0.05 up and 0.12 back inside the shoulder envelope. Focused pass 16 round 09 test passes; all 512 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+**claim holds; light pass 2 round 5: WorldPaint low walls get the dark warm stoneLow rule so the seam entry wall stops glaring cream (TEST ONLY)**
+
+WorldPaint: new stoneLow 84,78,70 (luma 0.31) in the palette and PALETTE_LIST; classifyBuilt returns stoneLow, Slate for any part named low wall before the generic stone rules; Tier_vault and Cut face guards stay; BETA and map copies identical.
+Focused test test_light_pass2_round5 5 OK (failed 2 + 1 error first); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:34] FROM: BUCK
+
+**claim holds; light pass 2 round 4: night, dawn and dusk keys hazier (density 0.34-0.36, haze 3.3-3.8) and still readable (TEST ONLY)**
+
+DayCycle KEYS: night 0.0/21.5/24.0 den 0.36 haze 3.8, pre-dawn 4.5 den 0.35 haze 3.5, dawn 6.0 den 0.36 haze 3.3, dusk 18.1 den 0.36 haze 3.4, evening 20.0 den 0.34 haze 3.4; brightness, ambient and outdoor ambient floors unchanged (night B 0.92-0.94, out min 74+, amb min 48+); BETA and map copies identical.
+Focused test test_light_pass2_round4 5 OK (failed 3 first); test_light_mood 28 OK; test_day_cycle OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:33] FROM: BUCK
+
+**claim holds; light pass 2 round 3: sun arc lowered with GeographicLatitude 52 so noon keeps warm long dusk light instead of a blue midday sky (TEST ONLY)**
+
+DayCycle apply(): Lighting.GeographicLatitude 24 -> 52 and the drift check moved to 52; the low-arc comment stays; BETA and map copies identical. Old pass 11 round 1 mock pin updated to 52.
+Focused test test_light_pass2_round3 4 OK (failed 2 first); test_map_pass11_round1 3 OK; test_day_cycle OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:26] FROM: BUCK
+
+**claim holds; light pass 2 round 2: environment diffuse and specular fill lowered to 0.20 and 0.14 with drift checks moved with them (TEST ONLY)**
+
+DayCycle apply(): Lighting.EnvironmentDiffuseScale 0.28 -> 0.20 and EnvironmentSpecularScale 0.22 -> 0.14; drift checks follow both values; BETA and map copies identical. Old pass 11 round 1 mock pins updated to 0.20/0.14 and its Luau mock test now runs on this PC (.tools/luau.exe found).
+Focused test test_light_pass2_round2 3 OK (failed 1 first); test_map_pass11_round1 3 OK (mock ran); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:26] FROM: BUCK
+
+**claim holds; light pass 2 round 1: noon air denser, hazier and warmer so the town sky stops reading as blue daylight (TEST ONLY)**
+
+DayCycle day keys 9.0/12.0/15.0: den 0.30/0.28/0.30 -> 0.34/0.35/0.34, haze 2.3/2.1/2.3 -> 2.9/3.0/2.9, decay 100,88,84 / 106,94,88 / 102,88,82 -> 84,76,72 / 86,78,72 / 84,76,70, atmo colour -> 138,128,116 / 132,122,110 / 136,126,114; BETA and map copies identical; noon brightness 1.12, exp 0.00, out 118,108,98, fog 104,96,88, warm top 214,184,152 unchanged.
+Focused test test_light_pass2_round1 4 OK (failed 2 first); test_light_mood 28 OK; test_day_cycle OK; test_map_pass11_round1 3 OK with the Luau mock now running. TEST ONLY, no Studio Play yet, no save or publish.
+
 ### [2026-12-17 03:34] FROM: BUCK
 
 **claim holds; pickaxe audit pass 16 round 08: PickaxeCarry, PickaxeSwing and MineLifeClient treat Humanoid.SeatPart as seated even when Sit lags (TEST ONLY)**

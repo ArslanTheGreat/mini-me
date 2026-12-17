@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 16 ROUND 18
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass16_round18.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round18  # before fix
+F
+======================================================================
+FAIL: test_contact_fire_server_pcall (scripts.test.test_pickaxe_pass16_round18.PickaxePass16Round18Test.test_contact_fire_server_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass16_round18.py", line 19, in test_contact_fire_server_pcall
+    self.assertIn("pcall(function()", send)
+AssertionError: 'pcall(function()' not found in 'if ev then\n\t\t\tev:FireServer(aim)\n\t\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round18  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p16_pickaxe.py 18  # after fix
+----------------------------------------------------------------------
+Ran 521 tests in 0.575s
+
+OK

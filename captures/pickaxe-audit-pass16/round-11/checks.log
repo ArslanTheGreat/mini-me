@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 16 ROUND 11
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass16_round11.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round11  # before fix
+F
+======================================================================
+FAIL: test_pattern_step_normalizes_next_stage (scripts.test.test_pickaxe_pass16_round11.PickaxePass16Round11Test.test_pattern_step_normalizes_next_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass16_round11.py", line 19, in test_pattern_step_normalizes_next_stage
+    self.assertIn(block, step)
+AssertionError: 'local nextStage = tonumber(state.nextStage)' not found in 'function PickaxeClip.patternStep(state, dt: number)\n\t\n\tif type(state) ~= "table" then\n\t\treturn "idle", 0, 0\n\tend\n\t\n\tlocal step = tonumber(dt)\n\tif not step or step ~= step or step < 0 then\n\t\tstep = 0\n\tend\n\t\n\tif step == math.huge then\n\t\tstep = 0\n\tend\n\t\n\tlocal activeStage = tonumber(state.activeStage)\n\tif not activeStage or not (activeStage >= 0) or activeStage == math.huge then\n\t\tactiveStage = 0\n\tend\n\tstate.activeStage = math.floor(activeStage)\n\t\n\tif state.activeStage > #PickaxeClip.STRIKES then\n\t\tstate.activeStage = 0\n\tend\n\t\n\tlocal elapsed = tonumber(state.elapsed)\n\tif not elapsed or not (elapsed >= 0) or elapsed == math.huge then\n\t\telapsed = 0\n\tend\n\tstate.elapsed = elapsed\n\tlocal idle = tonumber(state.idle)\n\tif not idle or not (idle >= 0) or idle == math.huge then\n\t\tidle = 0\n\tend\n\tstate.idle = idle\n\tlocal loops = tonumber(state.loops)\n\tif not loops or not (loops >= 0) or loops == math.huge then\n\t\tloops = 0\n\tend\n\tstate.loops = math.floor(loops)\n\tlocal resets = tonumber(state.resets)\n\tif not resets or not (resets >= 0) or resets == math.huge then\n\t\tresets = 0\n\tend\n\tstate.resets = math.floor(resets)\n\tstate.idle += step\n\tif state.activeStage ~= 0 then\n\t\tlocal fromStage = state.activeStage\n\t\tlocal row = PickaxeClip.strike(fromStage)\n\t\tlocal totalTime = row.totalFrames / PickaxeClip.FPS\n\t\tstate.elapsed += step\n\t\tif state.elapsed >= totalTime - PATTERN_EPS then\n\t\t\tstate.activeStage = 0\n\t\t\tstate.elapsed = 0\n\t\t\tstate.loops = (state.loops or 0) + 1\n\t\t\tstate.lastAction = "end"\n\t\t\treturn "end", 0, fromStage\n\t\tend\n\t\treturn "run", fromStage, fromStage\n\tend\n\tif state.nextStage ~= 1 and state.idle >= PickaxeClip.PATTERN_RESET_SECONDS - PATTERN_EPS then\n\t\tstate.nextStage = 1\n\t\tstate.resets = (state.resets or 0) + 1\n\t\tstate.lastAction = "reset"\n\t\treturn "reset", 1, 0\n\tend\n\tstate.lastAction = "idle"\n\treturn "idle", 0, 0\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round11  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p16_pickaxe.py 11  # after fix
+----------------------------------------------------------------------
+Ran 514 tests in 0.512s
+
+OK

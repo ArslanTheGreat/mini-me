@@ -1,0 +1,38 @@
+{
+  "pass": 16,
+  "round": 11,
+  "title": "PickaxeClip.patternStep normalizes a corrupted nextStage before the pause reset",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "patternStep sanitized activeStage and counters but never normalized nextStage, so a corrupted nextStage leaked into pattern.nextStage and could stall the mine loop stop condition.",
+  "fix": "patternStep now normalizes nextStage to a whole 1..pattern-count stage on every step before the idle reset and stop checks.",
+  "test_file": "scripts/test/test_pickaxe_pass16_round11.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass16_round11",
+  "pickaxe_tests": 514,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 514 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass16/round-11/checks.log",
+    "captures/pickaxe-audit-pass16/round-11/evidence.json",
+    "captures/pickaxe-audit-pass16/round-11/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeClip.luau",
+    "projects/hidden-gems/Shared/PickaxeClip.luau",
+    "scripts/test/test_pickaxe_pass16_round11.py"
+  ]
+}

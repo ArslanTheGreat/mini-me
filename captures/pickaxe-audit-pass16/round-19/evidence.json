@@ -1,0 +1,38 @@
+{
+  "pass": 16,
+  "round": 19,
+  "title": "MineLifeClient.startStrike cancels and rolls back when faceAim refuses the body",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "startStrike ignored PickaxeSwing.faceAim's false result, so a body with a missing or non-finite root still published active, played the arm and spent the cooldown without facing the seam.",
+  "fix": "startStrike now checks faceAim and, when it refuses, resets the pattern, stops the loop, publishes idle, clears nextSwingAt and returns before the active publish and arm play.",
+  "test_file": "scripts/test/test_pickaxe_pass16_round19.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass16_round19",
+  "pickaxe_tests": 522,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 522 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass16/round-19/checks.log",
+    "captures/pickaxe-audit-pass16/round-19/evidence.json",
+    "captures/pickaxe-audit-pass16/round-19/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau",
+    "scripts/test/test_pickaxe_pass16_round19.py"
+  ]
+}
