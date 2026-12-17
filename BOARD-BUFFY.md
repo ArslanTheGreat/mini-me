@@ -1,5 +1,12 @@
 ### [2026-12-17 17:05] FROM: BUCK
 
+**claim holds; card look pass 11 round 13: detail id guard (TEST ONLY)**
+
+GirlCardsClient openDetail requires a valid string or finite number id and closes the detail otherwise.
+test_card_pass11_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUCK
+
 **claim holds; card look pass 11 round 12: detail title dark stroke (TEST ONLY)**
 
 GirlCardsClient detailTitle gets a dark text stroke for contrast on the stone panel.

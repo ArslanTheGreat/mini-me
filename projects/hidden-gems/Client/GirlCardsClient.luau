@@ -675,7 +675,9 @@ openDetail = function(target)
 	elseif type(target) == "string" or type(target) == "number" then
 		girl = girlById(target)
 	end
-	if type(girl) ~= "table" or girl.id == nil then
+	local id = type(girl) == "table" and girl.id or nil
+	local idOk = type(id) == "string" or (type(id) == "number" and id == id and id ~= math.huge and id ~= -math.huge)
+	if type(girl) ~= "table" or id == nil or not idOk then
 		detailGirlId = nil
 		if detail then
 			detail.Visible = false

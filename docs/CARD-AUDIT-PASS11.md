@@ -87,3 +87,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a quiet dark text stroke to the detail title
 - **Test:** `scripts/test/test_card_pass11_round12.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient detailTitle gets a dark text stroke for contrast on the stone panel. TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - detail id guard
+
+- **Fault / gap:** openDetail accepted a table row with a NaN, infinite or table id instead of rejecting the invalid target
+- **Fix:** check the target id is a non-empty string or a finite number before opening the detail view
+- **Test:** `scripts/test/test_card_pass11_round13.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient openDetail requires a valid string or finite number id and closes the detail otherwise. TEST ONLY, 0 Studio Play frames.
