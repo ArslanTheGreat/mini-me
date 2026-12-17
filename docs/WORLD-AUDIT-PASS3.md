@@ -127,4 +127,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round16.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - VillageReveal card width rejects non-finite viewport values
+
+- **Fault / gap:** `client/VillageReveal.luau` computed the reveal card width from raw `camera.ViewportSize.X`; a NaN or infinite viewport value made `screen - 24` non-finite and could collapse or break the card layout. Both BETA and map copies had the raw read.
+- **Fix:** Added the standard `finiteNumber` helper to both BETA and map VillageReveal copies and wrapped the `camera and camera.ViewportSize.X or 320` read so non-numbers, NaN and +/-huge fall back to 320 before the existing 240-320 clamp and `screen - 24` inset stay unchanged.
+- **Test:** `scripts/test/test_world_pass2_round17.py` failed first (2 tests, 1 error), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

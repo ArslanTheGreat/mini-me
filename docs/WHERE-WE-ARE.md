@@ -1,3 +1,6 @@
+## Update 2026-12-17 14:17 Central - world audit pass 2 round 17 (TEST ONLY)
+
+- World pass 3 round 17 (TEST ONLY): VillageReveal finite card width guard both copies; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 14:15 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4147; 0 Studio Play frames.

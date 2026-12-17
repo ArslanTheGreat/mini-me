@@ -1,3 +1,9 @@
+### [2026-12-17 14:17] FROM: BUCK
+
+**claim holds; world pass 3 round 17: VillageReveal card width rejects non-finite viewport values (TEST ONLY)**
+
+Added finiteNumber guard for camera.ViewportSize.X in BETA and map VillageReveal cardWidth with 320 fallback, keeping clamp, inset and camera rebinding. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:15] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4147 (TEST ONLY)**
