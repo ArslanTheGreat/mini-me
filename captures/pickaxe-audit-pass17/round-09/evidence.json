@@ -1,0 +1,39 @@
+{
+  "pass": 17,
+  "round": 9,
+  "title": "MineLifeClient.startStrike SeatPart refusal clears the click cooldown",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "The dead or seated early refusal in startStrike cleared nextSwingAt, but the SeatPart refusal branch right after it reset the pattern and left nextSwingAt from the caller, blocking later clicks for a swing that never started.",
+  "fix": "The SeatPart branch now sets nextSwingAt = 0 after it publishes the idle pattern and before it returns.",
+  "test_file": "scripts/test/test_pickaxe_pass17_round09.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass17_round09",
+  "pickaxe_tests": 532,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 532 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass17/round-09/checks.log",
+    "captures/pickaxe-audit-pass17/round-09/evidence.json",
+    "captures/pickaxe-audit-pass17/round-09/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau",
+    "scripts/test/test_pickaxe_pass17_round09.py"
+  ]
+}

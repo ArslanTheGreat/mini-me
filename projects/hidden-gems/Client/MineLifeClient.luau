@@ -406,6 +406,8 @@ local function startStrike(stage: number)
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
 		publishPattern(0, "idle", false)
+		-- Pass 17 round 9: a refused SeatPart strike must not leave the click cooldown behind.
+		nextSwingAt = 0
 		return
 	end
 	startPatternLoop()
