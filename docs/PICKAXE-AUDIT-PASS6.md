@@ -17,3 +17,10 @@
 - Fix: Add WALK_PUSH 0.020 and WALK_PUSH_BLEND 0.10, set st.walkPush on the walk target crossing into motion, dip lift by it, expose walkPush in the pose and HG_PickCarryWalkPush, and reset the fields in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round02.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 03: Turn exit counter-sway
+
+- Fault: Ending a turn snapped the bank straight to rest with no counter-sway.
+- Fix: Add TURN_EXIT 0.018 and TURN_EXIT_BLEND 0.10, detect the turn dropping below 0.1 from above 0.25 into decaying st.turnExit with last turn sign, add counter-sway to side, expose turnExit in the pose and HG_PickCarryTurnExit, and reset the fields in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round03.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
