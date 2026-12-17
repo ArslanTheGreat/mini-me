@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 10 ROUND 07
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass10_round07.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round07  # before fix
+F
+======================================================================
+FAIL: test_flat_aim_yaw_rejects_infinite (scripts.test.test_pickaxe_pass10_round07.PickaxePass10Round07Test.test_flat_aim_yaw_rejects_infinite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass10_round07.py", line 19, in test_flat_aim_yaw_rejects_infinite
+    self.assertIn(guard, fn)
+AssertionError: 'if ax == math.huge or ax == -math.huge or az == math.huge or az == -math.huge then' not found in 'function PickaxeSwing.flatAimYaw(aim): number?\n\tif type(aim) ~= "table" and typeof(aim) ~= "Vector3" then\n\t\treturn nil\n\tend\n\t\n\tlocal ax = tonumber(aim.X)\n\tlocal az = tonumber(aim.Z)\n\tif not ax or not az or ax ~= ax or az ~= az then\n\t\treturn nil\n\tend\n\tlocal flat = Vector3.new(ax, 0, az)\n\tif flat.Magnitude < 0.0001 then\n\t\treturn nil\n\tend\n\tflat = flat.Unit\n\treturn math.deg(math.atan2(-flat.X, -flat.Z))\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round07  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after fix
+----------------------------------------------------------------------
+Ran 383 tests in 0.404s
+
+OK

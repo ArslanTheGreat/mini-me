@@ -1,5 +1,12 @@
 ### [2026-12-17 00:09] FROM: BUCK
 
+**claim holds; pickaxe audit pass 10 round 07: PickaxeSwing.flatAimYaw rejects infinite X or Z components (TEST ONLY)**
+
+Infinite X or Z components passed the finite NaN check and made flat.Unit produce a NaN yaw.
+flatAimYaw now returns nil when X or Z is positive or negative infinity, before building the flat vector. Focused pass 10 round 07 test passes; all 383 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:09] FROM: BUCK
+
 **claim holds; pickaxe audit pass 10 round 06: PickaxeClip patternTap and patternStep normalize corrupted activeStage (TEST ONLY)**
 
 A corrupted activeStage value such as NaN, infinite, negative or fractional bypassed the zero check and could report busy, crash the step or skip a swing.

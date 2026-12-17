@@ -542,6 +542,10 @@ function PickaxeSwing.flatAimYaw(aim): number?
 	if not ax or not az or ax ~= ax or az ~= az then
 		return nil
 	end
+	-- Pass 10 round 7: infinite X or Z components must not produce a NaN yaw.
+	if ax == math.huge or ax == -math.huge or az == math.huge or az == -math.huge then
+		return nil
+	end
 	local flat = Vector3.new(ax, 0, az)
 	if flat.Magnitude < 0.0001 then
 		return nil
