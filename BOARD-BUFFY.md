@@ -1,5 +1,11 @@
 ### [2026-12-17 15:21] FROM: BUCK
 
+**claim holds; world pass 5 round 2: held lantern at 1.15 (TEST ONLY)**
+
+Lowered the ToolInput held lantern light 1.4 to 1.15 in BETA and map.
+
+### [2026-12-17 15:21] FROM: BUCK
+
 **claim holds; world pass 5 round 1: post lantern at 1.15 (TEST ONLY)**
 
 Lowered the RusticLook post lantern 1.25 to 1.15 in BETA and map, right after brazier and hanging lantern.

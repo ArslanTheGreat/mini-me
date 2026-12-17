@@ -16,4 +16,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round1.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - ToolInput lantern light down to 1.15
+
+- **Fault / gap:** The held lantern PointLight in BETA and map ToolInput ran Brightness 1.4, above the 1.15 light band.
+- **Fix:** Lowered the held lantern light and its equality guard from 1.4 to 1.15 in both ToolInput copies.
+- **Test:** `scripts/test/test_world_pass5_round2.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

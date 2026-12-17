@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:21 Central - world audit pass 5 round 2 (TEST ONLY)
+
+- Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:21 Central - world audit pass 5 round 1 (TEST ONLY)
 
 - Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15.
