@@ -56,6 +56,13 @@ No game source, no test edit, no SAVE-LOCK edit, no save or publish. queue_check
 
 ### [2026-12-17 16:44] FROM: BUCK
 
+**claim holds; card pass 10 round 12: back shadow base line (TEST ONLY)**
+
+GirlCompanions adds a neutral Back shadow base line inside the outer shadow before the back drop.
+test_card_pass10_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:44] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 10: walker stuck timer uses dt (TEST ONLY)**
 
 A stalled walker added a fixed 0.1 to stuckFor each heartbeat, so a long frame wait never reached the nudge window. Fix: stuckFor adds the real heartbeat dt.
@@ -77,10 +84,10 @@ test_npc_pass6_round11 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 16:44] FROM: BUCK
 
-**claim holds; card pass 10 round 12: back shadow base line (TEST ONLY)**
+**claim holds; card pass 10 round 13: cinema hint stroke (TEST ONLY)**
 
-GirlCompanions adds a neutral Back shadow base line inside the outer shadow before the back drop.
-test_card_pass10_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+GirlCardsClient cinemaLine gets a dark BuilderSans hint stroke for bright scenes.
+test_card_pass10_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 16:43] FROM: BUCK
 
