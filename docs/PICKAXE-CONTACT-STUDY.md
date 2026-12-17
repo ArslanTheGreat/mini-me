@@ -376,3 +376,195 @@ drops the root a stud, and leaves the pick head almost level with the fist. It a
   source file edited here; the count mirror was already synced to 2108 on origin/main.
   Earlier, before those upstream commits, the same suite ran 2070 tests with only the
   BOARD-BOOFY.md silence failure (1 failure, 236 skipped).
+
+## Pass 334 audit (pickaxe audit pass 4): code check and owner option costs (TEST ONLY)
+
+Repo-side audit of this study (`c26b2204`) against `PickaxeClip.luau`, `PickaxeSwing.luau`,
+`Pickaxe.luau`, `PhysicalMining.luau`, `Seams.luau` and `StarterCharacter.rbxmx`. No Studio
+Play ran in this chat, no game code changed and no locked value changed. `docs/R6-ACCEPTANCE.md`
+rows 7 and 10 stay OPEN. The study already carries `pass 334` in its title; this audit uses the
+same pass number the owner asked for.
+
+### 1. Study model against the pickaxe code
+
+| check | code / source | audit result |
+| --- | --- | --- |
+| Shoulder pivot and hip line | `StarterCharacter.rbxmx`: `Right Shoulder` C0 position `(1, 0.5, 0)`, `RootJoint` C0 position `(0, 0, 0)` | matches the study pivot and the torso/hip line `z = 0` |
+| Shoulder pose | `PickaxeSwing`: `state.visiblePose = CFrame.Angles(rad(pose.pitch), 0, rad(pose.roll))`, applied about `shoulderBaseC0.Position` | `Rx(pitch) * Rz(roll)` about the pivot, same as the study `V` |
+| Root pose | `PickaxeSwing`: `state.rootPose = CFrame.Angles(rad(pose.rootPitch), rad(pose.twist or 0), 0)` about `rootBaseC0.Position` | `Rx(rootPitch) * Ry(yaw)`, same as the study |
+| Contact keys | `PickaxeClip.KEYS` and `STRIKES` stage 1 frame 7: `RightShoulder -30`, roll `-40`, elbow `-45`, `Waist 30`; `WRIST_DEG[7] = 10`; `sampleR6Keys` clamps pitch +/-95, clamps `Waist` to `ROOT_CAP_DEG = 8` for `rootPitch`, keeps `twist = 30`, and carries elbow and wrist without a joint | matches the study baseline; locked values are unchanged |
+| Locked grip | `Pickaxe.luau`: `GRIP_LEAN_OUT_DEG = 0`, `GRIP_LEAN_FORWARD_DEG = 45`; `GRIP_FROM_CENTRE = 0.3833`; 3.30-stud handle gives `C1 = 1.265`, head at `-1.65`, fist-to-head `2.915`; max slide toward the butt `+0.385` | matches the study `2.915` and `+0.385` |
+| Reach sphere | recovered `r0 = (0.419, 2.057, 0.800)`, `|r0| = 2.247`; at slide `+0.385` radius `2.592` | reach proof holds: torso target plane `z = -2.87` is at least `2.87` from pivot `z = 0`, greater than `2.247` and `2.592`; root pitch, root yaw, lean and crouch only rotate or translate the sphere |
+| Old Play seam read | `6011ff69`: root `(4006.58, 5.05, 804.09)`, seam hit `(4006.67, 5.09, 809.71)`: horizontal `5.62`, seam `0.04` above root, facing dot `0.93` | matches the study; model old contact gap `5.471` vs Play `5.40`, so the study `+0.07` correction is valid for that one reading |
+| Row 7 to seam hit point | seam torso `(right 0.802, up -0.688, ahead 5.520)`; target torso `(lateral, 0.64 - 2.9444 = -2.3044, ahead 2.87)` | raw `3.104` at lateral `0.802`, `3.206` at lateral `0`, `3.608` at lateral `2.64`; minus the study `-0.07` correction gives `3.034 / 3.136 / 3.538`, their `3.03 / 3.14 / 3.54`. Raw minimum is `3.10`, not `3.03`; conclusion unchanged: at least 3 studs |
+| Seam hit height | proof seam y `5.09` minus sole y `2.00` = `3.09` above sole; calibrated model torso origin `2.9444` plus `0.04` = `2.984` above sole | the study line "`3.04` above the sole" matches neither (`0.11` below raw proof, `0.06` above model). The gap from seam hit at root `+0.04` to row 7 target `0.64` above sole with root `2.9444` above sole is `2.344` studs. Conclusion unchanged |
+| Easier `aheadF` reach | study says locked yaw `+30` puts the shoulder `0.50` ahead of the hip; exact pivot after `Rx(8) Ry(30)` is `aheadF 0.426`, up `0.565` | gap to the `aheadF 2.87` plane is `2.444`, not `2.37`; max slide `2.592` leaves `0.863` vertical room, so it needs crouch about `2.01` (not `2.8`); at crouch `1.5` the minimum separation is `2.80` > `2.592`. Study `2.70 / 2.8` is slightly off; conclusion (no reach with the `1.5` crouch and max slide) holds |
+
+Reproduced model: baseline `5.136` above sole, `-0.0397` aheadT, `+0.992` aheadF, `2.643` rightT,
+`6.387` seam corrected (`6.457` raw), matching the study `5.14 / -0.04 / +0.99 / +2.64 / 6.39`.
+The lever tables reproduced (root pitch, root yaw, shoulder pitch, shoulder roll, grip slide,
+grip lean), including the exact pose in section 4. No real bug found in `PickaxeClip`,
+`PickaxeSwing` or `Pickaxe`.
+
+### 2. Hit range and "at the seam" in the hit code
+
+- `PhysicalMining.luau` has `local REACH = 13`, and `Pickaxe.build` stamps the tool with
+  `Reach = 13`. `nearestSeam` takes `eye = root.Position`, `pos = Seams.closestOnBox(box, size, eye)`
+  (the nearest point on the seam's box), `delta = pos - eye`, `d = delta.Magnitude`, and accepts
+  the seam when `d <= REACH` and `facing = delta.Unit:Dot(dir) > 0.1`. The returned hit point is
+  that box point; `strike` then moves the chip/crack/dust point `0.4` studs out along `-aim`.
+  The tier check (`pick >= seam Pick`) and cooldown also gate the blow.
+- There is no minimum standoff and no seam-height constant in the hit path. The old `5.62`
+  standoff is where the player stood in the `6011ff69` session, not a code value. A player can
+  stand as close to the seam as collision allows, and a hit still lands out to `13` studs from
+  the nearest seam surface point while the facing dot is above `0.1`. `MineLife.SWING_REACH = 11`
+  is for creature combat only, not seams.
+- The hit path never tests the pick head position. Like The Forge note in
+  `docs/FORGE-PICKAXE-RESEARCH.md`, the damage gate is separate from the visual swing: the reach
+  study affects the look against clip 8860 row 7, not whether hits land. At the old `5.62`
+  standoff `d = 5.62 <= 13` and facing dot `0.93 > 0.1`, so the hit lands.
+
+### 3. Standoff and seam hit height tuning option (no locked pose or grip change)
+
+**Standoff only (no code change; the player stands closer).** At normal root height `2.9444`
+above sole, the seam hit point on a vertical face sits at root height (about root `+0.04`). The
+row 7 target is `0.64` above sole, which is `2.304` below the root, so the vertical gap is
+`2.344` studs. With standoff `S` directly ahead and lateral aligned, the smallest row 7 target
+to seam hit distance is `sqrt(2.344^2 + (S - 2.87)^2)`:
+
+| standoff S ahead of root | min row 7 target to seam hit | hit still lands? |
+| --- | --- | --- |
+| `5.23` (old proof ahead with lateral `0.80`) | `3.10` raw (`3.03` corrected) | yes |
+| `4.00` | `2.60` | yes |
+| `2.87` | `2.344` | yes (`d = 2.87 <= 13`, facing dot ~`1`) |
+| `2.00` | `2.50` | yes |
+| `1.00` | `3.00` | yes |
+| `5.62` directly ahead, lateral 0 | `3.66` | yes |
+
+So standing closer is free in the hit logic and cuts the old gap from `3.10` to `2.34`, but it
+cannot remove the `2.344`-stud vertical gap: the hit point stays near root height while the row 7
+target is low near the sole.
+
+**Seam hit height tuning (code change in `PhysicalMining` / `Seams`).** The hit point could be
+returned lower (for example row 7 height `0.64` above sole, or the nearest point to the pick
+head) instead of the nearest point to the root. If the seam box reaches that low, at standoff
+`2.87` the row 7 point could coincide with the hit point (`0` studs). But this only moves the
+marker, cracks and chips. It does not move the locked pose pick head (predicted `5.14` above
+sole, `-0.04` aheadT / `+0.99` aheadF, `+2.31` right along facing). Placing the hit point at the
+locked predicted head would need about `2.19` above the root and `2.51` horizontally off to the
+right (`facing dot ~0.30 > 0.1`, still in range), and the pose would still miss clip row 7 by
+`4.50` studs up and `1.88` aheadF / `2.91` aheadT. That is not a real fix: it only moves the
+problem from "seam too far/high" to "the pick pose is still not row 7". A real fix still needs
+owner option (a) or (b).
+
+### 4. Owner option (a): relax locked pose values with deep lean/crouch
+
+The exact row 7 paper pose from the study section 4, re-run here:
+
+| item | current locked / code | exact row 7 pose | change |
+| --- | --- | --- | --- |
+| Shoulder pitch at frame 7 (stage 1) | `-30` | `-45` | `-15` deg (locked value changes) |
+| Shoulder roll at frame 7 | `-40` | `-10` | `+30` deg (locked value changes) |
+| Grip forward lean | `45` | `0` | `-45` deg (locked value changes; out lean stays `0`) |
+| Root yaw / torso twist | `+30` | `+30` | kept locked |
+| Root pitch | `+8` from `Waist 30` clamped by `ROOT_CAP_DEG = 8` | `-45` | `53` deg more forward; `45` deg past the cap; also needs a separate root pitch key or mapping because `rootPitch` and `twist` both read `Waist` today |
+| Crouch / root drop | `0` | `1.0` stud | new root-height code; clip row 7 hip drop is only `0.10`, so `0.90` deeper |
+| Grip slide | `0` (`C1 = 1.265`) | `0` | kept |
+| Elbow / wrist / twist | carried only (`-45 / +10 / +30`) | same | stock R6 still has no elbow or wrist joint |
+| Result | baseline `5.14 / -0.04 / +0.99 / 2.64 / 6.39` | `0.64` above sole, `+2.86` aheadT, `+3.56` aheadF, `+1.92` rightT, `3.07` seam, head above fist `+0.10` | matches row 7 height and torso ahead; `aheadF` overshoots by `0.69`; seam still `3.07`; head almost level with fist |
+
+Code and test cost: stage 2 and 3 contact rolls `+55` and `-55` in `STRIKES` would need the
+same `+30` shift if the pattern keeps its diagonal offsets; `test_pickaxe_pose_8860` pins the
+exact rows and the no-overhead band (`pitch >= -30`), so `-45` fails it; `test_pickaxe_pass333_audit`,
+`test_pickaxe_upright_grip`, `test_r6_only_rig`, `test_pickaxe_motor_chain` and `test_clip_spec`
+pin the current values and would need owner-approved updates. `Pickaxe.grip` changes basis
+(forward `45 -> 0`), so the accepted `bf3381e` upright grip proof and look change.
+
+Trade-off: it breaks three locked values (shoulder pitch `-15` deg, shoulder roll `+30` deg, grip
+forward lean `-45` deg), pushes root pitch `45` deg past the cap with a separate mapping, and
+adds a `1.0`-stud crouch that fights `StancePoseRunner` (Character `+11` after `PickaxeSwing`
+`+10`) and `FootIK`. The body bows `45` deg, the pick head is only `+0.10` above the fist
+(within the `+/-0.3` uncertainty, so the "head up" look can fail), `aheadF` overshoots the facing
+target by `0.69`, and the seam is still `3.07` from the old hit point (`2.34` at the best closer
+standoff). It is a paper match to the row 7 numbers, not proof, and it changes the owner's locked
+contact look.
+
+Body-only alternative that keeps shoulder pitch, roll, yaw and grip locked (root pitch `-80`,
+crouch `1.5`, slide `+0.385`): height `0.62`, aheadT `-0.16` (`3.03` short of torso target),
+aheadF `+2.55` (`0.32` short), rightT `+2.80`, seam `5.30`, head above fist `+0.75`. Trade-off:
+torso bent `80` deg, full existing `1.5` crouch, fist at the butt end (breaks the accepted
+`fist-to-handle 1.398` proof), and still misses. Not recommended as a swing pose.
+
+### 5. Owner option (b): reopen the rig with elbow/wrist joints
+
+**Rig.** Stock R6 in `StarterCharacter.rbxmx` is 7 parts and 6 `Motor6D` (`RootJoint`, `Neck`,
+`Left Shoulder`, `Right Shoulder`, `Left Hip`, `Right Hip`); `Right Arm` is one 1 x 2 x 1 block
+and stock R6 has no elbow or wrist. Real elbow and wrist joints need new arm parts (split the
+right arm into upper/lower parts, or add forearm/hand segments) and at least 2 new `Motor6D`:
+parts `7 -> 8-9+`, joints `6 -> 8+`. That is Studio/build work on `StarterCharacter.rbxmx` and a
+new rig, not stock R6. Pass 158 and 159 also showed that extra motors beside the stock joints
+were overwritten by the Animator in a live swing (the arm stayed at idle), so the animation path
+must change too, not just add joints.
+
+**BlockyBody.** `BlockyBody.swap` calls `humanoid:ApplyDescription(desc)` on every R6 spawn and
+respawn, and `swapBody` builds `Players:CreateHumanoidModelFromDescription(desc, R6)` and
+destroys the old character. Both paths target the stock 7-part / 6-joint body: a rebuild drops
+extra arm parts and joints, and `ApplyDescription` can reset limb state. `test_blocky_body.py`
+pins exactly 7 parts and 6 joints, stock sizes, no R15 parts, and forbids `Motor6D`,
+`Instance.new("Part")`, `.Size` and `.Color` writes in `BlockyBody` or any beta source naming a
+rig part; the look is only the classic Shirt and Pants. Reopening the rig means rewriting
+`BlockyBody` to build, keep and restore the extra parts and joints on every spawn and respawn
+(and on the swap path), plus new tests. The class is no longer "stock R6 body with flat clothes".
+
+**R6 animation tests.** These pin the stock R6 assumption and need updates or new guards:
+
+- `test_r6_only_rig.py`: forbids `RightElbow`, `Waist`, R15 names and `AnimationConstraint` in
+  `PickaxeSwing`; pins `R6_SHOULDER = "Right Shoulder"`, `R6_ROOT = "RootJoint"`, the exact frame 7
+  key string and R6-only stance. New elbow/wrist joints break the forbidden list and the stock
+  R6 assumption.
+- `test_pickaxe_pose_8860.py`: pins the stage 1 keys, the shoulder pitch (not shoulder plus
+  elbow), `state.visiblePose = CFrame.Angles(rad(pitch), 0, rad(roll))`, the shoulder C0 writer,
+  grip `0/45` and the no-overhead band; must change to drive and check real elbow/wrist joints.
+- `test_pickaxe_pass333_audit.py`, `test_pickaxe_motor_chain.py`, `test_pickaxe_ik.py`,
+  `test_pickaxe_upright_grip.py`, `test_pickaxe_grip_swing.py`, `test_clip_spec.py`,
+  `test_pickaxe_combo.py`, `test_pickaxe_retime.py`: pin R6-only joints, keys, grip, stance or the
+  IK stub; each needs an update or new guard. `test_pickaxe_motor_chain.py` also forbids
+  `RightElbow` and `Waist`.
+- `test_blocky_body.py`, `test_r6_audit_round4.py`, `test_r6_audit_round8.py`,
+  `test_stance_pose.py`, `test_move_stride.py`: pin the 7 parts, 6 joints, stock C0 frames,
+  `Neck`, leg size 2 and the stock joint names for stance and stride. They need an arm exception
+  that keeps the rest of the body stock.
+
+**Acceptance sheet (`docs/R6-ACCEPTANCE.md`).** Row 1 PASS ("stock R6 body, 7 stock parts, no
+extra blocks") is contradicted by extra arm parts; row 2 (classic 7-part R6 body, black jacket
+and pants), rows 3 and 4 (no fake blocks, welds or dressing) need new wording and an owner
+decision for the arm segments; rows 5 and 6 (stock R6 walk and run) need the new arm parts to
+follow the stock animation or stay held; row 7 pass look says "one full swing on `Right Arm`" and
+would need elbow and wrist checks; row 9 grip "in `Right Arm`" moves to the new hand/forearm part;
+row 10 respawn and re-equip must rebuild the new parts and joints. Rows 7 and 10 stay OPEN, the
+milestone is not closed, and the sheet needs an owner design-change note, updated pass looks and
+new Play frames. No Studio work was done here.
+
+**Gain vs cost.** Clip row 7 elbow `-45` and wrist `+10` could finally bend real joints (the R6
+sample already carries them), and the folded arm is the reference-rig way to reach the low
+forward target. The cost is a custom right arm, a no-longer-stock R6 rig, a `BlockyBody` rewrite,
+many R6 animation test updates, a rewritten acceptance sheet, Studio rig work and a new Play
+proof. Still TEST ONLY.
+
+### Pass 334 audit checks
+
+- Reproduced the study baseline, exact pose and body-only pose numbers from the documented model.
+- Re-ran the reach proof, seam target distances, seam height and `aheadF` reach proof from the
+  code's own pivot, `Rx * Rz` shoulder and `Rx * Ry` root transforms; flagged the `3.03` (raw
+  `3.10`), `3.04` seam height and `0.50` shoulder ahead offsets as small study inaccuracies, none
+  changing the conclusion.
+- Verified the hit gate in `PhysicalMining.luau` (`REACH = 13`, `Seams.closestOnBox`, facing dot
+  `> 0.1`, no minimum standoff, no pick-head check) and the Forge-style split between the visual
+  swing and the damage gate.
+- No game code changed and no locked value changed. Full suite on rebased origin/main
+  (`d63b8c83`): `Ran 2168 tests in 164.789s`, `FAILED (failures=2, skipped=247)`; the 2 failures
+  are pre-existing (`test_every_push_posts` lists 15 older in-window headingless pushes, and
+  `test_standing_rules` BOARD-BOOFY.md silence, newest 2026-12-16 22:22). `test_project_tree`
+  now passes on origin/main. Focused `test_pickaxe_pose_8860` and `test_pickaxe_pass333_audit`:
+  8 tests pass.
+

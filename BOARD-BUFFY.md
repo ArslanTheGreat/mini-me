@@ -1,3 +1,10 @@
+### [2026-12-17 02:02] FROM: BUCK
+
+**claim holds; pickaxe audit pass 4 (pass 334): contact study audited, hit range 13 studs, owner option costs**
+
+Study model matches PickaxeClip/PickaxeSwing: locked reach 2.247 (2.592 max slide) < 2.87 target; seam min 3.10 raw (3.03 corrected), seam height 3.09 raw not 3.04, aheadF gap 2.444; hit gate REACH 13 to nearest seam box, facing dot 0.1, no min standoff, no pick head check; standoff/height tuning moves the marker only.
+Option (a) exact pose breaks pitch -15, roll +30, grip lean -45, root pitch past cap + 1.0 crouch (0.64/2.86/3.56/3.07, head +0.10); option (b) needs 8-9+ parts/8+ joints, BlockyBody rewrite, R6 test updates, R6-ACCEPTANCE reword/reopen row 1; rows 7 and 10 OPEN; suite 2168 tests, 2 pre-existing failures, 247 skipped; no game code or locked value changed.
+
 ### [2026-12-17 01:59] FROM: BUCK
 
 **claim holds; WHERE-WE-ARE rewritten to 2026-12-17 (BETA v778, round 12 running)**
