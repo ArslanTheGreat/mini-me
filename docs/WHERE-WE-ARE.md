@@ -12,17 +12,17 @@
 
 - 20 fresh pass 6 NPC rounds closed on the repo side: lowercased area tags, area skin palette, area face accent fallback, invalid colour fallback and trimmed/refused ids; role-scaled idle breathing and area-scaled sway; paused walker stillness, root C0 roll and speed-scaled shoulder roll; case-insensitive doorway cache, dt stuck timer and 12.5-stud fallback spots; clipped line punctuation cleanup and title-cased fallback names; TalkBox hide text clear and full-line unique scan; Guidance prune destroyed prompts and attach dedupe; proof `docs/NPC-AUDIT-PASS6.md` with Studio Play checklist, 20 hashed `TEST ONLY` ledger rows; 120-test NPC regression OK; 0 Studio Play frames, checklist owed on TahaLaptop.
 
-## Update 2026-12-17 16:30 Central - card look pass 2 (TEST ONLY)
-
-- CardArt BETA + map: static Art corner brackets in the art window; 96 x 140 anatomy, fallback face and 22 picture ids kept; subtle rarity cues only.
-- GirlCardsClient BETA + map: tap a card flips open full card above `CardArt.page` detail panel (8 px gap, scroll, close paths), 320/720 layout fit, binder card mounts with lead rim; GirlCompanions starts hidden with B toggle.
-- **Tests / Lock / Play:** full suite OK at 4542 before late lane merges (skipped=1863); 4559 tests after merge with card suite 315 OK and guard checks clean, mirror synced, maintain/ledger/queue checks clean. `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. Real Studio Play picture still owed on TahaLaptop; proof is synthetic mockups only.
-
 ## Update 2026-12-17 16:33 CST (Thursday) (BUCK) - Movement audit pass 24 full-suite close-out (TEST ONLY)
 
 - **Done:** 20 fresh pass 24 movement rounds on `projects/hidden-gems-beta` closed on the repo side; every round test failed first, then passed after the fix. Map copies synced; R6/C0 only, never `Right Shoulder.Transform`, no R15; gait R3 untouched; Boofy 13 read-only files untouched.
 - **Full suite:** `Ran 4507 tests in 79.151s`, `OK (skipped=1855)`, 0 failures; `BASELINE OK`. Fixed four movement-side stale pins after the first full run: FootDust isHard keeps old material.Name pin inside pcall; GaleWind uses `not (seconds == seconds)` for the pass 12 pin; pass 14 detach FOV pin updated; round 7 wall probe pin matches the 0.1 s refresh. No remaining test failures.
 - **Lock / Play debt:** `SAVE-LOCK.md` read only, untouched. No save or publish; 0 Studio Play frames; all 20 rounds stay `TEST ONLY`. Real Studio Play frames on Master's MP4 clips are owed for every round; exact checks in `docs/MOVEMENT-AUDIT-PASS24.md`. v794 restore remains owed and blocked (`docs/BETA-RESTORE-POINT.md`).
+
+## Update 2026-12-17 16:30 Central - card look pass 2 (TEST ONLY)
+
+- CardArt BETA + map: static Art corner brackets in the art window; 96 x 140 anatomy, fallback face and 22 picture ids kept; subtle rarity cues only.
+- GirlCardsClient BETA + map: tap a card flips open full card above `CardArt.page` detail panel (8 px gap, scroll, close paths), 320/720 layout fit, binder card mounts with lead rim; GirlCompanions starts hidden with B toggle.
+- **Tests / Lock / Play:** full suite OK at 4542 before late lane merges (skipped=1863); 4559 tests after merge with card suite 315 OK and guard checks clean, mirror synced, maintain/ledger/queue checks clean. `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. Real Studio Play picture still owed on TahaLaptop; proof is synthetic mockups only.
 
 ## Update 2026-12-17 16:28 Central (Thursday) (BUCK) - Movement audit pass 24 closed on the repo side (TEST ONLY)
 

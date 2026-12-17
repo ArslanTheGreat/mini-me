@@ -10,3 +10,59 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a quiet neutral stone Back inset top line inside the card back inset
 - **Test:** `scripts/test/test_card_pass11_round01.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCompanions adds a Back inset top line inside the back inset before the holder. TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - binder header rule
+
+- **Fault / gap:** the collection binder had a title, count and hint but no rule between the hint row and the filter bar
+- **Fix:** add a 1 px quiet stone Binder rule under the hint row at y 51
+- **Test:** `scripts/test/test_card_pass11_round02.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a Binder rule across the collection page above the filters. TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - mount base line
+
+- **Fault / gap:** the binder card mount had a sleeve edge but no bottom base line, so the sleeve depth read flat
+- **Fix:** add a 1 px dark Mount base line at the bottom inside each Card mount sleeve
+- **Test:** `scripts/test/test_card_pass11_round03.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a Mount base line inside the Card mount before the lead rim check. TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - mount top highlight
+
+- **Fault / gap:** the binder card mount had no top edge highlight, so the sleeve lip did not read under the card
+- **Fix:** add a 1 px neutral stone Mount top line inside each Card mount sleeve
+- **Test:** `scripts/test/test_card_pass11_round04.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a Mount top highlight inside the Card mount before the lead rim check. TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - detail panel top line
+
+- **Fault / gap:** the card detail panel had a rim and inner hairline but no quiet top highlight inside the stone panel
+- **Fix:** add a 1 px neutral stone Detail top line inside the detail panel near the top
+- **Test:** `scripts/test/test_card_pass11_round05.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a Detail top line inside the card detail panel before the title. TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - detail header rule
+
+- **Fault / gap:** the detail panel header had a title and close button with no quiet divider between the header and the body
+- **Fix:** add a 1 px dark stone Detail rule under the detail header at DETAIL_HEADER_H - 1
+- **Test:** `scripts/test/test_card_pass11_round06.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a Detail rule inside the card detail panel under the header title. TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - detail panel foot line
+
+- **Fault / gap:** the card detail panel had no lower inner line, so the scrolling page edge touched the rim with no depth
+- **Fix:** add a 1 px dark Detail foot line inside the detail panel near its bottom edge
+- **Test:** `scripts/test/test_card_pass11_round07.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a Detail foot line inside the card detail panel before the close button. TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - detail card mount sleeve
+
+- **Fault / gap:** the flipped card in the detail view sat bare on the stone panel with no binder sleeve behind it
+- **Fix:** add a Detail mount sleeve behind the detail card and match its position and size in layoutDetail
+- **Test:** `scripts/test/test_card_pass11_round08.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a Detail mount sleeve behind the detail card and lays it out with the card. TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - escape closes detail first
+
+- **Fault / gap:** Escape closed the detail panel and the binder page together, so one Escape lost the whole collection view
+- **Fix:** Escape closes an open detail panel first and keeps the binder page open; a second Escape closes the page
+- **Test:** `scripts/test/test_card_pass11_round09.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient Escape handling closes detail before page so one Escape backs out of the card detail. TEST ONLY, 0 Studio Play frames.

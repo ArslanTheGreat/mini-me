@@ -268,6 +268,15 @@ pageHint.TextColor3 = Color3.fromRGB(186, 146, 84)
 pageHint.Text = "tap a card to flip"
 pageHint.ZIndex = 31
 pageHint.Parent = page
+local binderRule = Instance.new("Frame")
+binderRule.Name = "Binder rule"
+binderRule.Position = UDim2.new(0, HudLayout.MARGIN, 0, 51)
+binderRule.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, 1)
+binderRule.BackgroundColor3 = Color3.fromRGB(70, 62, 58)
+binderRule.BackgroundTransparency = 0.5
+binderRule.BorderSizePixel = 0
+binderRule.ZIndex = 31
+binderRule.Parent = page
 
 -- Pass 3 round 5: the bag's CARDS page opens full screen and C now cycles stance, so a phone needs
 -- the one shared CLOSE button, 100 x 26, top right, 6 px inside.
@@ -456,6 +465,7 @@ local detailGirlId = nil
 local detailPanel
 local detailScroll
 local detailContent
+local detailMount
 local detailCard
 local detailPage
 local layoutDetail
@@ -506,6 +516,15 @@ detailInnerLine.Color = Color3.fromRGB(23, 19, 16)
 detailInnerLine.Thickness = 1
 detailInnerLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 detailInnerLine.Parent = detailInner
+local detailTop = Instance.new("Frame")
+detailTop.Name = "Detail top"
+detailTop.Position = UDim2.fromOffset(2, 2)
+detailTop.Size = UDim2.new(1, -4, 0, 1)
+detailTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailTop.BackgroundTransparency = 0.6
+detailTop.BorderSizePixel = 0
+detailTop.ZIndex = 39
+detailTop.Parent = detailPanel
 
 local detailTitle = Instance.new("TextLabel")
 detailTitle.Name = "Detail title"
@@ -521,6 +540,25 @@ detailTitle.Text = "CARD"
 detailTitle.TextTruncate = Enum.TextTruncate.AtEnd
 detailTitle.ZIndex = 39
 detailTitle.Parent = detailPanel
+local detailRule = Instance.new("Frame")
+detailRule.Name = "Detail rule"
+detailRule.Position = UDim2.fromOffset(DETAIL_PAD, DETAIL_HEADER_H - 1)
+detailRule.Size = UDim2.new(1, -DETAIL_PAD * 2, 0, 1)
+detailRule.BackgroundColor3 = Color3.fromRGB(23, 19, 16)
+detailRule.BackgroundTransparency = 0.55
+detailRule.BorderSizePixel = 0
+detailRule.ZIndex = 39
+detailRule.Parent = detailPanel
+local detailFoot = Instance.new("Frame")
+detailFoot.Name = "Detail foot"
+detailFoot.AnchorPoint = Vector2.new(0.5, 1)
+detailFoot.Position = UDim2.new(0.5, 0, 1, -4)
+detailFoot.Size = UDim2.new(1, -DETAIL_PAD * 2, 0, 1)
+detailFoot.BackgroundColor3 = Color3.fromRGB(23, 19, 16)
+detailFoot.BackgroundTransparency = 0.6
+detailFoot.BorderSizePixel = 0
+detailFoot.ZIndex = 39
+detailFoot.Parent = detailPanel
 
 local detailClose = CloseButton.make(detailPanel)
 detailClose.Name = "Detail close"
@@ -547,6 +585,24 @@ detailContent.BackgroundTransparency = 1
 detailContent.Position = UDim2.fromOffset(DETAIL_PAD, 0)
 detailContent.ZIndex = 38
 detailContent.Parent = detailScroll
+
+detailMount = Instance.new("Frame")
+detailMount.Name = "Detail mount"
+detailMount.BackgroundColor3 = Color3.fromRGB(26, 22, 20)
+detailMount.BackgroundTransparency = 0.08
+detailMount.BorderSizePixel = 0
+detailMount.ZIndex = 37
+detailMount.Parent = detailContent
+local detailMountCorner = Instance.new("UICorner")
+detailMountCorner.CornerRadius = UDim.new(0, 10)
+detailMountCorner.Parent = detailMount
+local detailMountEdge = Instance.new("UIStroke")
+detailMountEdge.Name = "Detail mount edge"
+detailMountEdge.Color = Color3.fromRGB(110, 103, 92)
+detailMountEdge.Thickness = 1
+detailMountEdge.Transparency = 0.35
+detailMountEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+detailMountEdge.Parent = detailMount
 
 detailCard = Instance.new("Frame")
 detailCard.Name = "Card holder"
@@ -596,6 +652,8 @@ layoutDetail = function()
 	detailScroll.Size = UDim2.new(1, 0, 1, -DETAIL_HEADER_H)
 	detailContent.Size = UDim2.fromOffset(m.innerW, m.contentH)
 	detailScroll.CanvasSize = UDim2.new(0, 0, 0, m.contentH)
+	detailMount.Position = UDim2.fromOffset(math.floor((m.innerW - m.cardW) / 2) - 2, DETAIL_PAD - 2)
+	detailMount.Size = UDim2.fromOffset(m.cardW + 4, m.cardH + 4)
 	detailCard.Position = UDim2.fromOffset(math.floor((m.innerW - m.cardW) / 2), DETAIL_PAD)
 	detailCard.Size = UDim2.fromOffset(m.cardW, m.cardH)
 	detailPage.Position = UDim2.fromOffset(0, m.pageY)
@@ -777,6 +835,24 @@ function drawPageNow()
 				mountEdge.Transparency = 0.35
 				mountEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 				mountEdge.Parent = mount
+				local mountBase = Instance.new("Frame")
+				mountBase.Name = "Mount base"
+				mountBase.Position = UDim2.fromOffset(2, CardArt.H + 2)
+				mountBase.Size = UDim2.fromOffset(CardArt.W, 1)
+				mountBase.BackgroundColor3 = Color3.fromRGB(23, 19, 16)
+				mountBase.BackgroundTransparency = 0.55
+				mountBase.BorderSizePixel = 0
+				mountBase.ZIndex = 1
+				mountBase.Parent = mount
+				local mountTop = Instance.new("Frame")
+				mountTop.Name = "Mount top"
+				mountTop.Position = UDim2.fromOffset(2, 1)
+				mountTop.Size = UDim2.fromOffset(CardArt.W, 1)
+				mountTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+				mountTop.BackgroundTransparency = 0.65
+				mountTop.BorderSizePixel = 0
+				mountTop.ZIndex = 1
+				mountTop.Parent = mount
 				if leadId ~= nil and girl.id == leadId then
 					mountEdge.Color = Color3.fromRGB(246, 240, 230)
 					mountEdge.Thickness = 2
@@ -1096,7 +1172,9 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	if processed or UserInputService:GetFocusedTextBox() ~= nil then
 		return
 	end
-	if input.KeyCode == Enum.KeyCode.Escape and page.Visible then
+	if input.KeyCode == Enum.KeyCode.Escape and detail and detail.Visible then
+		detail.Visible = false
+	elseif input.KeyCode == Enum.KeyCode.Escape and page.Visible then
 		page.Visible = false
 		if detail then
 			detail.Visible = false
