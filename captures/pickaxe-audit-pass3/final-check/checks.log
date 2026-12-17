@@ -1,0 +1,35 @@
+PICKAXE PASS 3 FINAL CHECK
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+
+$ python3 -m unittest discover -s scripts/test -p test_pickaxe_pass3_round*.py
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+OK
+EXIT=0
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 209 rows
+EXIT=0
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+EXIT=0
+
+$ python3 scripts/day_page.py --check
+DAY PAGE OK - every place row matches its newest SAVE ACK
+EXIT=0
+
+$ python3 tools/truth_check.py
+truth: 13 names on the place side, 143 scripts in the repo
+drift: 0 name(s) the place has that the repo does not
+place-only, recorded: 7
+missing: 0 script(s) the repo has that the place list does not
+TRUTH OK
+EXIT=0
+
+$ git diff --check
+EXIT=0
+

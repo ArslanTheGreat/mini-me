@@ -1,4 +1,4 @@
-# Pickaxe audit - two 20-round passes
+# Pickaxe audit - three 20-round passes
 
 Owner: pickaxe stream (Buffy). Repo: `ArslanTheGreat/mini-me`, BETA project `projects/hidden-gems-beta`.
 No place save, no publish, no Studio edit. None of Boofy's 13 read-only files are touched:
@@ -19,7 +19,7 @@ No place save, no publish, no Studio edit. None of Boofy's 13 read-only files ar
 Roblox Studio is not reachable from this cloud chat. No round can capture real Studio Play frames,
 so no round may claim Play proof and no fake frame is committed. Each round is `TEST ONLY`:
 
-- proof folder: `captures/pickaxe-audit-pass1/round-NN/` or `captures/pickaxe-audit-pass2/round-NN/`
+- proof folder: `captures/pickaxe-audit-pass1/round-NN/`, `captures/pickaxe-audit-pass2/round-NN/` or `captures/pickaxe-audit-pass3/round-NN/`
 - files: `report.md`, `evidence.json`, `checks.log`
 - every report says the round is test-only and that no Studio Play comparison was made
 - the reference clip files in the repo (`captures/p124/swing.mp4` and `captures/p124/swing-01..04.jpg`,
@@ -72,6 +72,29 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 18. `PickaxeClient` does not stack character watchers when `watch` is called twice for one character.
 19. `PickaxeLadder.gapFor` derives the gap from the speed column so the two cannot drift.
 20. `PickaxeJuice.trailWindow` uses the clip follow window (frames 0..12), not a hard-coded offset.
+
+## Pass 3 - unsettled pass 1/2 items and unaudited pickaxe files (20 rounds)
+
+1. `PickaxeJuiceClient.shake` only writes `Humanoid.CameraOffset` when the opt-in `HG_CamShake` attribute is true.
+2. `PickaxeJuiceClient.onImpact` dedupes the second `Impact` event (`breaking = true`) for the same break hit; it only upgrades the shake.
+3. `PickaxeJuiceClient.onImpact` ignores an `Impact` event when the character is dead, replaced or no longer the live character; death clears `state.character`.
+4. `PickaxeJuiceClient.clearLook` stops every pooled hit sound and clears the pool references on death and respawn.
+5. `PickaxeJuiceClient.clearBanner` cancels the tracked rare banner fade tween so a stale fade cannot overwrite the cleared banner.
+6. `PickaxeJuiceClient.onCorePop` retries the core lookup up to five times with a token-bound attempt table; respawn clears the table.
+7. `PickaxeJuiceClient.onImpact` and `onCorePop` ignore `at` payloads that are not `Vector3`.
+8. `PickaxeJuiceClient.profileNow` reads the equipped pickaxe `Tier` through `Juice.ORDER` before falling back to `BETA_Pick`.
+9. `PickaxeJuiceClient.ensureHitSounds` rebuilds the pool when any pooled sound lost its parent, not only slot 1.
+10. `PickaxeJuice.CONFIG` turns the legacy `trail` and `aura` switches off; no client reads them.
+11. `MineLifeClient` clears its pickup hint label, tween and timer on death and respawn.
+12. `MineLifeClient` cancels pooled CorePop flash tweens and parks every flash on death and respawn.
+13. `MineLifeClient` rebinds `Impact`, `CorePop` and `Pickup` when `MineLifeRemotes` is rebuilt, disconnecting old connections.
+14. `MineLifeClient` swings on touch End only when the press stayed within 18 px, so a camera drag does not swing.
+15. `PickaxeClient.refresh` watches `ToolId` on each character Tool and binds when `ToolId` replicates late.
+16. `PickaxeClient` disconnects old character watchers and clears `watchedChar` on `CharacterRemoving`.
+17. `MineLife.swingGap` falls back to `Config.economy.toolSwingGap` / `PickaxeLadder.GAP_BASE` instead of a fixed 0.35 s; the old pass 2 pin is updated.
+18. `PhysicalMining` reads the hit flash colour from `PickaxeLadder.rows[i].glow` and drops the stale `TRAIL_COLOURS` copy.
+19. `PhysicalMining.sound` and `breakSound` parent sounds to the seam `PrimaryPart` or first `BasePart` instead of the seam Model.
+20. `ToolUse.start` is idempotent with a `started` guard before any connection.
 
 ## Round log
 
@@ -218,3 +241,15 @@ Newest first. Every row is `TEST ONLY`; no real Play frame exists from this clou
   non-pickaxe commits without `BOARD-BUFFY.md` (`6011d78`, `ddb5eb3`, `4da2b2b`, `1ef6947`, `7b73242`);
   proof at `captures/pickaxe-audit-pass2/final-check/`.
 - Real Studio Play side-by-side frames against Master's MP4 remain a PC-side Play gap, not claimed here.
+
+## Pass 3 final check
+
+- Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim.
+- 20 pass 3 rounds landed as separate commits, each with report.md, evidence.json and checks.log under
+  `captures/pickaxe-audit-pass3/round-01` to `round-20`.
+- 20 `pickaxe pass 3` rows appended to `docs/PROOF-LEDGER.md` with actual commit hashes, all `TEST ONLY`.
+- Final check: 20 pass 3 focused tests pass; proof ledger (209 `TEST ONLY` rows, 4 `PC ONLY` rows,
+  0 `PLAY FRAME` rows), queue, day page, truth and diff checks pass; proof at
+  `captures/pickaxe-audit-pass3/final-check/`.
+- Real Studio Play side-by-side frames against Master's MP4 and clip 8860 remain a PC-side Play gap,
+  not claimed here.

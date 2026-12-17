@@ -1,5 +1,12 @@
 ### [2026-12-17 01:16] FROM: BUFFY
 
+**claim holds; pickaxe audit pass 3 final check: 20 of 20 TEST ONLY rounds pushed, 20 pass 3 tests and repo checks pass, 0 Studio Play frames**
+
+Closed `docs/PICKAXE-AUDIT-20.md` pass 3 with 20 round fixes across juice, banner, hit feedback, sound hosts, mobile touch, latency guards and respawn cleanup. Added 20 `pickaxe pass 3` `TEST ONLY` rows to `docs/PROOF-LEDGER.md` with actual commit hashes and wrote final proof at `captures/pickaxe-audit-pass3/final-check/`.
+Checks: 20 pass 3 tests pass; proof ledger, queue, day page, truth and diff checks pass. No Boofy read-only file, SAVE-LOCK, BOARD-BOOFY, place save or publish touched. Real Studio Play frames against clip 8860 / MP4 stay owed on Master's PC.
+
+### [2026-12-17 01:16] FROM: BUFFY
+
 **claim holds; map pass 8 plan and round 1: Save retry clears the player retry save state (TEST ONLY)**
 
 Wrote docs/MAP-AUDIT-PASS8.md with 20 rounds from pass 7 carries plus fresh beta source faults; round 1 adds player HG_SaveState ready in Save.retryPending.
@@ -823,6 +830,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 3 final check: 20 rounds complete, 20 ledger rows added with real hashes, 20 pass 3 tests plus ledger/queue/day/truth/diff checks pass — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/final-check/`; pass 3 closed on the repo side, real Play frames owed on Master's PC.
 - Pass 3 round 20: Make ToolUse.start idempotent — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-20/`; test `scripts/test/test_pickaxe_pass3_round20.py`.
 - Pass 3 round 19: Parent server hit and break sounds to a seam BasePart — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-19/`; test `scripts/test/test_pickaxe_pass3_round19.py`.
 - Pass 3 round 18: Read the server hit flash colour from PickaxeLadder glow — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-18/`; test `scripts/test/test_pickaxe_pass3_round18.py`.

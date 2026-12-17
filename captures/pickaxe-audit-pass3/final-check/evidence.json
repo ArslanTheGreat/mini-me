@@ -1,0 +1,53 @@
+{
+  "pass": 3,
+  "stage": "final-check",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "rounds": 20,
+  "ledger_rows": 20,
+  "highest_round_commit": "0f24863bc84fc96e4e0a2b3fbbeee1ccc23a240e",
+  "checks": [
+    {
+      "name": "pass3_focused_tests",
+      "command": "python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass3_round*.py'",
+      "exit": 0,
+      "tests": 20,
+      "note": "20 pass 3 round tests pass"
+    },
+    {
+      "name": "proof_ledger",
+      "command": "python3 scripts/proof_ledger.py --check",
+      "exit": 0,
+      "note": "PLAY FRAME 0, PC ONLY 4, TEST ONLY 209"
+    },
+    {
+      "name": "queue_check",
+      "command": "python3 scripts/queue_check.py",
+      "exit": 0,
+      "note": "queues 4, all with DONE, NOW and NEXT"
+    },
+    {
+      "name": "day_page",
+      "command": "python3 scripts/day_page.py --check",
+      "exit": 0,
+      "note": ""
+    },
+    {
+      "name": "truth_check",
+      "command": "python3 tools/truth_check.py",
+      "exit": 0,
+      "note": "13 names on the place side, 143 scripts in the repo, drift 0"
+    },
+    {
+      "name": "diff_check",
+      "command": "git diff --check",
+      "exit": 0,
+      "note": ""
+    }
+  ],
+  "result": "pass_test_only"
+}
