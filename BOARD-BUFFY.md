@@ -1,5 +1,11 @@
 ### [2026-12-17 23:43] FROM: BUCK
 
+**claim holds; pickaxe audit pass 21 round 12 (TEST ONLY)**
+
+PickaxeJuiceClient hit sounds sanitize CONFIG.soundId; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.
+
+### [2026-12-17 23:43] FROM: BUCK
+
 **claim holds; pickaxe audit pass 21 round 11 (TEST ONLY)**
 
 PickaxeJuiceClient.ensurePool sanitizes the pooled slash arc Size; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.

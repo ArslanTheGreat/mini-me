@@ -20,7 +20,7 @@ class PickaxePass21Round12Test(unittest.TestCase):
             self.assertIn(line, code)
         self.assertLess(code.index(helper), code.index("local function ensureHitSounds(root)"))
         ensure = code[code.index("local function ensureHitSounds(root)"):code.index("local function hitSound()")]
-        hit = code[code.index("local function hitSound()"):code.index("-- the seam a hit landed on")]
+        hit = code[code.index("local function hitSound()"):code.index("local function seamNear(at: Vector3)")]
         self.assertIn("sound.SoundId = soundIdNow()", ensure)
         self.assertIn("sound.SoundId = soundIdNow()", hit)
         self.assertNotIn("sound.SoundId = CONFIG.soundId", ensure)

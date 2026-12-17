@@ -937,6 +937,15 @@ stopHitSounds = function()
 	hitSoundIndex = 0
 end
 
+-- Pass 21 round 12: a non-string or empty soundId must not reach the pooled Sound write.
+local function soundIdNow(): string
+	local id = CONFIG.soundId
+	if type(id) ~= "string" or id == "" then
+		return "rbxassetid://6895079853"
+	end
+	return id
+end
+
 local function ensureHitSounds(root)
 	-- Pass 20 round 20: a non-number, NaN or negative soundVolume must fall back before the Sound write.
 	if type(CONFIG.soundVolume) ~= "number" or CONFIG.soundVolume ~= CONFIG.soundVolume or math.abs(CONFIG.soundVolume) == math.huge or CONFIG.soundVolume < 0 then
@@ -958,7 +967,7 @@ local function ensureHitSounds(root)
 		for i = 1, 2 do
 			local sound = Instance.new("Sound")
 			sound.Name = "HG_HitTick" .. i
-			sound.SoundId = CONFIG.soundId
+			sound.SoundId = soundIdNow()
 			sound.Volume = CONFIG.soundVolume
 			sound.RollOffMaxDistance = 60
 			sound.Parent = root
@@ -987,7 +996,7 @@ local function hitSound()
 	end
 	hitSoundIndex = hitSoundIndex % #sounds + 1
 	local sound = sounds[hitSoundIndex]
-	sound.SoundId = CONFIG.soundId
+	sound.SoundId = soundIdNow()
 	sound.Volume = CONFIG.soundVolume * Juice.hitStreakVolume(state.hitHeat)
 	sound.PlaybackSpeed = Juice.pitch() * Juice.hitStreakPitch(state.hitHeat)
 	-- Pass 7 round 10: a pooled tick already playing must stop before it restarts from the top.
