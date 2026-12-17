@@ -1,8 +1,8 @@
 ### [2026-12-17 15:11] FROM: BUCK
 
-**claim holds; world pass 4 close-out: 20 of 20 rounds fixed, mirror 4326 (TEST ONLY)**
+**claim holds; world pass 4 close-out: 20 of 20 rounds fixed, mirror 4330 (TEST ONLY)**
 
-20 of 20 fresh walk-around rounds fixed and pushed (R1 `07afbcea` through R20 `cd44905b`), each fail-first test, real fix, proof in docs/WORLD-AUDIT-PASS4.md and ledger row. Final merged `c885a8d9`: 4326 tests, 63.974s, errors=3 outside-lane card-page tests in test_map_pass3_round5 on GirlCardsClient, 1838 skipped; our stale DeepWellClient map pin updated to finiteNumber and green. Studio Play checklist owed on TahaLaptop, 0 Play frames; TEST ONLY, no save or publish.
+20 of 20 fresh walk-around rounds fixed and pushed (R1 `07afbcea` through R20 `cd44905b`), each fail-first test, real fix, proof in docs/WORLD-AUDIT-PASS4.md and ledger row. Final full-suite run on `c885a8d9`: 4326 tests, 63.974s, errors=3 outside-lane card-page tests in test_map_pass3_round5 on GirlCardsClient, 1838 skipped; our stale DeepWellClient map pin updated to finiteNumber and green. Studio Play checklist owed on TahaLaptop, 0 Play frames; TEST ONLY, no save or publish.
 
 ### [2026-12-17 15:10] FROM: BUCK
 
@@ -362,17 +362,6 @@ test_card_pass7_round06 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 14:49] FROM: BUCK
 
-**claim holds; card pass 7 round 05: companion fresh state type guard (TEST ONLY)**
-
-Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
-test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; world pass 4 round 11: BETA cavern rail, sleeper and ore heap no longer block (TEST ONLY)**
-
-BETA VillageCavern.luau Rail, Sleeper and Ore heap now carry non-colliding/non-query/non-touch flags, Ore heap Transparency 0.1 and cart kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:49] FROM: BUCK
-
 **claim holds; world pass 4 round 10: BETA cavern lantern cage and core no longer block (TEST ONLY)**
 
 BETA VillageCavern.luau lantern cage and Core now carry non-colliding/non-query/non-touch flags, core Transparency 0.1 kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
@@ -383,17 +372,6 @@ BETA VillageCavern.luau lantern cage and Core now carry non-colliding/non-query/
 
 Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
 test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:49] FROM: BUCK
-
-**claim holds; card pass 7 round 05: companion fresh state type guard (TEST ONLY)**
-
-Fault/gap: the companion Changed handler stored any truthy fresh value into state, so a string payload broke party key and rebuild. Fix: replace state only when fresh is a table; refresh call kept. No Boofy read-only file touched.
-test_card_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; world pass 4 round 10: BETA cavern lantern cage and core no longer block (TEST ONLY)**
-
-BETA VillageCavern.luau lantern cage and Core now carry non-colliding/non-query/non-touch flags, core Transparency 0.1 kept, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:48] FROM: BUCK
 
@@ -421,17 +399,6 @@ test_card_pass7_round03 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 Fault/gap: tap page opts.count or opts.bond as a table could raise in tonumber before the level and bond guards. Fix: copy opts with count or bond nil when either is not a string or number, before pinned rawCount/rawBond lines; pinned tonumber lines and NaN guards kept. No Boofy read-only file touched.
 test_card_pass7_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 14:48] FROM: BUCK
-
-**claim holds; card pass 7 round 01: bond fraction bad type guard (TEST ONLY)**
-
-Fault/gap: bondFraction called tonumber on a table or boolean, which can raise before the NaN guard. Fix: return 0 for any value that is not a string or number before pinned tonumber line; NaN, infinity and clamp 0..1 kept. No Boofy read-only file touched.
-test_card_pass7_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-**claim holds; world pass 4 round 9: BETA UndergroundLight respects area list backoff (TEST ONLY)**
-
-BETA UndergroundLight.luau now guards freshAreas nil with an early return before CaveLight.pick(position, areasNow), matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:48] FROM: BUCK
 
