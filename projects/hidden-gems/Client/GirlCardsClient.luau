@@ -539,6 +539,15 @@ detailTitle.Text = "CARD"
 detailTitle.TextTruncate = Enum.TextTruncate.AtEnd
 detailTitle.ZIndex = 39
 detailTitle.Parent = detailPanel
+local detailRule = Instance.new("Frame")
+detailRule.Name = "Detail rule"
+detailRule.Position = UDim2.fromOffset(DETAIL_PAD, DETAIL_HEADER_H - 1)
+detailRule.Size = UDim2.new(1, -DETAIL_PAD * 2, 0, 1)
+detailRule.BackgroundColor3 = Color3.fromRGB(23, 19, 16)
+detailRule.BackgroundTransparency = 0.55
+detailRule.BorderSizePixel = 0
+detailRule.ZIndex = 39
+detailRule.Parent = detailPanel
 
 local detailClose = CloseButton.make(detailPanel)
 detailClose.Name = "Detail close"
