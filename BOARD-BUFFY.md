@@ -28,6 +28,13 @@ No game source, no test edit, no SAVE-LOCK edit, no save or publish. queue_check
 
 ### [2026-12-17 15:41] FROM: BUCK
 
+**claim holds; card pass 9 round 19: reveal chip whitespace id fallback (TEST ONLY)**
+
+Clean 8-line chipId fallback present after pass 8 chip guard and before chipViewW.
+test_card_pass9_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:41] FROM: BUCK
+
 **claim holds; card pass 9 round 18: not-met veil blank zone fallback (TEST ONLY)**
 
 Clean 3-line zoneName placeholder guard present after control clean and before the Where line.
