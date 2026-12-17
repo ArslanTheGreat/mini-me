@@ -231,3 +231,32 @@ class MovementPass21Test(unittest.TestCase):
         self.assertEqual((4.0, 0.0, 20.0), wall_vel(4.0, -9.0, 20.0))
         self.same_map_copy("client/PlayerMoves.luau")
         self.baseline_ok()
+
+    def test_round10_playermoves_jumprequest_consumes_press_before_gate_returns(self) -> None:
+        m = code(SRC / "client" / "PlayerMoves.luau")
+        at = m.index("UserInputService.JumpRequest:Connect(function()")
+        req = m[at:m.index("player.CharacterAdded:Connect(function(character)\n\tbindJump(character)", at)]
+        token_check = "if jumpPressToken == usedJumpPress then\n\t\treturn\n\tend"
+        self.assertIn(token_check, req)
+        after = req[req.index(token_check) + len(token_check):req.index("local now = os.clock()")]
+        self.assertIn("usedJumpPress = jumpPressToken", after)
+        self.assertLess(req.index(token_check), req.index("usedJumpPress = jumpPressToken", req.index(token_check)))
+        def request(used, token, jumps, now, last, max_jumps=2, delay=0.2):
+            if token == used:
+                return used, "repeat-blocked"
+            used = token
+            if jumps >= max_jumps:
+                return used, "max-blocked"
+            if now - last <= delay:
+                return used, "delay-blocked"
+            return used, "jump"
+        used, result = request(1, 2, 2, 10.0, 0.0)
+        self.assertEqual((2, "max-blocked"), (used, result))
+        used, result = request(used, 2, 1, 10.0, 9.95)
+        self.assertEqual((2, "repeat-blocked"), (used, result))
+        used, result = request(1, 2, 1, 10.0, 9.95)
+        self.assertEqual((2, "delay-blocked"), (used, result))
+        used, result = request(used, 3, 1, 10.3, 9.95)
+        self.assertEqual((3, "jump"), (used, result))
+        self.same_map_copy("client/PlayerMoves.luau")
+        self.baseline_ok()

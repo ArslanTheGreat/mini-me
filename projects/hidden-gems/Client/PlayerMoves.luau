@@ -305,6 +305,7 @@ UserInputService.JumpRequest:Connect(function()
 	if jumpPressToken == usedJumpPress then
 		return
 	end
+	usedJumpPress = jumpPressToken
 	local now = os.clock()
 	local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0; if galeUntil ~= galeUntil or math.abs(galeUntil) == math.huge then galeUntil = 0 end
 	if galeUntil ~= lastGaleUntil then

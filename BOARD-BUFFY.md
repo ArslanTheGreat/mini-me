@@ -1,5 +1,13 @@
 ### [2026-12-17 03:22] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 10: PlayerMoves JumpRequest consumes a fresh press before max and air-delay returns (TEST ONLY)**
+
+Fault: JumpRequest consumed usedJumpPress only after the max-jump and airDelay gates, so a blocked fresh press could be reused by a held repeat.
+Fix: usedJumpPress = jumpPressToken now runs right after the duplicate token check and before the max-jump and air-delay returns.
+Focused pass 21 round 10 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 09: PlayerMoves wall run velocity copy rejects non-finite components (TEST ONLY)**
 
 Fault: PlayerMoves wall run block copied raw velocity X and Z into Vector3.new(v.X, 0, v.Z); a NaN or infinite component stayed in the velocity.

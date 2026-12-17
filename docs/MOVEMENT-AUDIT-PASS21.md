@@ -68,3 +68,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 09 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** wall run with a probe forcing a NaN or infinite horizontal velocity; the horizontal velocity resets to zero and the run continues finite with no NaN position.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 10 - PlayerMoves JumpRequest fresh press consume order (fix)
+**Roasted:** JumpRequest marked usedJumpPress only after the max jump and 0.2 s air delay gates. A fresh press blocked by either gate stayed unconsumed, so a held JumpRequest repeat with the same token could spend the double jump later without a new press.
+**Fixed:** After confirming jumpPressToken differs from usedJumpPress, JumpRequest now records usedJumpPress = jumpPressToken before reading the clock and before the max jump and air delay returns; the grounded path still consumes the press as before.
+**Verified:** TEST ONLY. Round 10 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** in air with one jump left, press Space inside the 0.2 s delay or at max jumps and keep it held or repeat JumpRequest with the same token; no extra double jump happens until a fresh press arrives.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
