@@ -90,6 +90,7 @@ edgeTitle.TextSize = 12
 edgeTitle.TextColor3 = Color3.fromRGB(214, 201, 176)
 -- Pass 123: a display name, never a raw key hint. HudLayout.displayName turns "Party [Q]" into "Party".
 edgeTitle.Text = HudLayout.displayName("PARTY")
+edgeTitle.TextTruncate = Enum.TextTruncate.AtEnd
 edgeTitle.Parent = edge
 local edgeRule = Instance.new("Frame")
 edgeRule.Name = "Title rule"

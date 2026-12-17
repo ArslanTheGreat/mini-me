@@ -1294,3 +1294,5 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 | card pass 3 | 17 | Fault/gap: three-digit level compact line could clip 76 px stat box. Fix: statText returns L%d %d%% when level > 99; measured full line and LV n - p%% fallback kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 18 | Fault/gap: raw name meant tabs or newlines broke the name row though measuring cleaned them. Fix: displayName gsub %c+ to space after pinned declaration before measure and draw; sizes, wrapping and stroke kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | world pass 2 | 20 | Fault: BETA FallSave ground-memory ray lacked RespectCanCollide, so non-colliding decor could be remembered as ground. Fix: set params.RespectCanCollide = true in BETA beside IgnoreWater (map already had it). | pending | TEST ONLY |
+
+| card pass 3 | 19 | Fault/gap: long party edge title could spill over edge width. Fix: edgeTitle.TextTruncate = Enum.TextTruncate.AtEnd before parent; size, font, colour, rule, slots, swap and hide-when-empty kept. No Boofy read-only file touched. | pending | TEST ONLY |
