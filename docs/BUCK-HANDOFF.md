@@ -6,6 +6,25 @@
 - **Checks:** all 20 pass 3 rounds + all 20 pass 1 rounds + all 20 pass 2 rounds + card plate / pictures / look / UI contract / card_ui_rules_captures -> `Ran 157 tests ... OK (skipped=31)`. 20 pass 3 ledger rows with real hashes; `proof_ledger.py --check` clean; mirror/digest synced with `maintain.py --ack-source --write --tests 4062` and `--check --tests 4062` after merging current `origin/main` (merged test count 4062 by `unittest` discovery). Full discovery run can exceed the cloud VM 300 s limit; focused card suite is the gate evidence.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched. **Owed Studio Play (TahaLaptop):** checklist in `docs/CARD-AUDIT-PASS3.md` close-out (billboard backing/unmet reset, 320/360/480/568 grid + header rules + bottom pad, party edge hide/rule/truncate, reveal wrap/ease/chip border, tap page rounded bond bar/title bevel/heritage rule, notch/tick/token ring, long names and level 100+ stat, zero console errors, record frames before any round is done).
 
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 07: deadzone stops carry jitter (TEST ONLY)
+
+- **Round 07:** small torso drift and slow camera turns kept nudging the strafe lean and turn bank, so the carry shivered at rest. adds STRAFE_DEADZONE 0.6 and TURN_DEADZONE 6; motionNow zeroes strafe and turn targets inside the deadzones before smoothing so tiny motion never moves the carry. Focused test `scripts/test/test_pickaxe_feel_pass3_round07.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4062 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4060 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - world audit pass 2 close-out (TEST ONLY)
+
+- **Pass 2 closed:** 20/20 rounds fixed with fail-first tests, real fixes, focused passes, proof in `docs/WORLD-AUDIT-PASS2.md`, filled `docs/PROOF-LEDGER.md` rows, and per-round pushes. Round 20 commit `2ab5bc47`; final merged main `5426a7f4`.
+- **Full suite:** 4054 tests, 3 failures: our stale DeepWell pin updated and green focused (`test_map_pass9_round12`); remaining outside-lane failures `test_npc_pass1_round19` and `test_pickaxe_assets` card chip pin. Optional Pillow missing in cloud VM.
+- **Owed:** Studio Play checklist in `docs/WORLD-AUDIT-PASS2.md` stays owed on TahaLaptop; 0 Studio Play frames here. `SAVE-LOCK.md` read only, no save, no publish, Boofy 13 read-only files and other-lane sources untouched; R6/C0 only, no R15.
+
+
 ## Update 2026-12-17 13:49 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 06: air cuts strafe lean and step sway (TEST ONLY)
 
 - **Round 06:** jumping kept the full strafe lean and lateral step sway, so the carry stayed tilted in the air instead of easing back. adds AIR_STRAFE_CUT 0.35; feelPose scales straight strafe side and bend by 1 - air * cut and removes the same fraction of strafe step bob while airborne. Focused test `scripts/test/test_pickaxe_feel_pass3_round06.py` failed first then passed.

@@ -40,3 +40,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round06.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 07 — deadzone stops carry jitter
+- Fault: small torso drift and slow camera turns kept nudging the strafe lean and turn bank, so the carry shivered at rest.
+- Fix: adds STRAFE_DEADZONE 0.6 and TURN_DEADZONE 6; motionNow zeroes strafe and turn targets inside the deadzones before smoothing so tiny motion never moves the carry.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round07.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
