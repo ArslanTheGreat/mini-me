@@ -1,3 +1,10 @@
+### [2026-12-17 14:23] FROM: BUCK
+
+**claim holds; card pass 5 round 10: tap page facts clean and canonical (TEST ONLY)**
+
+CardArt cleans the facts family and role text and shows Rough for unknown rarity on the tap page.
+test_card_pass5_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:22] FROM: BUCK
 
 **claim holds; card pass 5 round 09: heritage label string guard (TEST ONLY)**

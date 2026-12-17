@@ -75,4 +75,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round09.py` failed first, then passed; pass 1 round 12, pass 2 round 8 and pass 3 round 13 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - tap page facts clean and canonical
+
+- **Fault / gap:** the facts line kept control characters in family, role and rarity, and an unknown rarity showed its raw word while the card badge showed Rough.
+- **Fix:** after the pinned facts stroke block, derive string-only `familyText` and `roleText` with control runs turned into spaces, pick canonical `rarityLabel` (`Rough` when the rarity key has no rank), and set `facts.Text` from them. The pinned format line and stroke stay.
+- **Test:** `scripts/test/test_card_pass5_round10.py` failed first, then passed; pass 1 round 12 and pass 4 round 14 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
