@@ -53,6 +53,16 @@ local function trimmed(value: any): string?
 	return one
 end
 
+local AREA_FACE = {
+	shop = "round",
+	plaza = "bright",
+	well = "round",
+	forge = "narrow",
+	street = "bright",
+	deepwell = "bright",
+	town = "round",
+}
+
 local MAX_CLOTHING_ID = 1e15
 
 local function clothingId(value: any): number?
@@ -155,6 +165,7 @@ function People.build(cfg): Model?
 	if not areaName or areaName == "" then
 		areaName = "town"
 	end
+	local faceStyle = if type(cfg.face) == "string" and cfg.face ~= "" then cfg.face else (AREA_FACE[areaName] or "round")
 
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = skin
@@ -216,7 +227,7 @@ function People.build(cfg): Model?
 		end
 	end
 	if head and head:IsA("BasePart") then
-		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt, cfg.face)
+		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt, faceStyle)
 	end
 
 	for _, d in ipairs(model:GetDescendants()) do
@@ -255,7 +266,6 @@ function People.build(cfg): Model?
 	model:SetAttribute("PersonName", if type(cfg.name) == "string" and cfg.name ~= "" then cfg.name else cfg.id)
 	model:SetAttribute("PersonRole", if type(cfg.role) == "string" then cfg.role else "idle")
 	model:SetAttribute("PersonArea", areaName)
-	local faceStyle = if type(cfg.face) == "string" and cfg.face ~= "" then cfg.face else "round"
 	model:SetAttribute("PersonFace", faceStyle)
 	model:SetAttribute("PersonOutfit", tostring(clothingId(cfg.shirtId) or 0) .. ":" .. tostring(clothingId(cfg.pantsId) or 0))
 	model:SetAttribute("PersonRig", "R6")

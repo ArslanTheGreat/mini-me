@@ -1,5 +1,12 @@
 ### [2026-12-17 15:28] FROM: BUCK
 
+**claim holds; NPC pass 5 v794 round 02: area default face style (TEST ONLY)**
+
+People.build defaulted every missing face to round, so forge folk did not get narrow faces and street folk did not get bright faces. Fix: AREA_FACE picks the area default and faceOn receives the resolved style.
+test_npc_pass5_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:28] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 01: area tag whitespace trimmed (TEST ONLY)**
 
 People.build stored raw area whitespace, so "  forge  " became PersonArea "  forge  " and blank area stayed blank instead of town. Fix: trimmed helper and areaName fallback to town.

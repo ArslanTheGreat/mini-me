@@ -1514,3 +1514,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 5 | 19 | Fault: MineLife screenWidth let NaN/infinite width through. Fix: both copies use finiteNumber and keep 320 fallback. | da52f3ce | TEST ONLY |
 | world pass 5 | 20 | Fault: custom door prompt button could stay after prompt disable/destroy. Fix: both copies clear selected prompt on disable/destroy. | pending | TEST ONLY |
 | npc pass 5 v794 | 01 | Fault: People.build stored raw area whitespace, so "  forge  " became PersonArea "  forge  " and blank area stayed blank instead of town. Fix: trimmed helper and areaName fallback to town. | pending | TEST ONLY |
+| npc pass 5 v794 | 02 | Fault: People.build defaulted every missing face to round, so forge folk did not get narrow faces and street folk did not get bright faces. Fix: AREA_FACE picks the area default and faceOn receives the resolved style. | pending | TEST ONLY |
