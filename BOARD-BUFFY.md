@@ -1,5 +1,11 @@
 ### [2026-12-17 23:59] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 22 round 18: PickaxeCarry.attach requires the grip joint to bind the real arm (TEST ONLY)**
+
+PickaxeCarry.attach requires the grip joint Part0 to be the Right Arm BasePart; BETA and map copies synced; TEST ONLY.
+
+### [2026-12-17 23:59] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 22 round 17: PickaxeLadder.row clamps an infinite index to 1 (TEST ONLY)**
 
 PickaxeLadder.row clamps an infinite index to 1; BETA and map copies synced; TEST ONLY.

@@ -1621,6 +1621,13 @@ function PickaxeCarry.attach(tool, character)
 	if not joint or not joint:IsA("Motor6D") or joint.Part1 ~= handle then
 		return nil
 	end
+	-- Pass 22 round 18: a grip on a non-BasePart arm or a joint to another Part0 must not be used.
+	if not arm or not arm:IsA("BasePart") then
+		return nil
+	end
+	if joint.Part0 ~= arm then
+		return nil
+	end
 	local attr = joint:GetAttribute("GripC0")
 	local rest = if finiteCFrame(attr) then attr else nil
 	if not rest and finiteCFrame(joint.C0) then
