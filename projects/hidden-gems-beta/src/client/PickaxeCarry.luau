@@ -106,6 +106,8 @@ PickaxeCarry.WALK_PUSH = 0.020
 PickaxeCarry.WALK_PUSH_BLEND = 0.10
 PickaxeCarry.TURN_EXIT = 0.018
 PickaxeCarry.TURN_EXIT_BLEND = 0.10
+PickaxeCarry.STRAFE_STOP = 0.015
+PickaxeCarry.STRAFE_STOP_BLEND = 0.11
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -148,6 +150,7 @@ local function clearAttributes(character, tool)
 			character:SetAttribute("HG_PickCarrySettle", nil)
 			character:SetAttribute("HG_PickCarryWalkPush", nil)
 			character:SetAttribute("HG_PickCarryTurnExit", nil)
+			character:SetAttribute("HG_PickCarryStrafeSettle", nil)
 			character:SetAttribute("HG_PickCarryTurnLead", nil)
 			character:SetAttribute("HG_PickCarryFlip", nil)
 			character:SetAttribute("HG_PickCarryLandBoost", nil)
@@ -604,6 +607,17 @@ local function motionNow(st, step)
 	if strafeSign ~= 0 then
 		st.lastStrafeSign = strafeSign
 	end
+	local strafeSettleBlend = tonumber(PickaxeCarry.STRAFE_STOP_BLEND) or 0.11
+	if not isFiniteNumber(strafeSettleBlend) or strafeSettleBlend <= 0 then
+		strafeSettleBlend = 0.11
+	end
+	local strafeNow = if isFiniteNumber(st.strafe) then math.abs(st.strafe) else 0
+	if isFiniteNumber(st.lastStrafeMag) and st.lastStrafeMag > 0.2 and strafeNow < 0.1 then
+		st.strafeSettle = 1
+	else
+		st.strafeSettle = smoothValue(st.strafeSettle, 0, stepClamped, strafeSettleBlend)
+	end
+	st.lastStrafeMag = strafeNow
 	local backAt = tonumber(PickaxeCarry.BACK_SPEED) or 3
 	if not isFiniteNumber(backAt) or backAt <= 0 then
 		backAt = 3
@@ -858,6 +872,12 @@ local function feelPose(st, clock, weight)
 		turnExitSway = 0.018
 	end
 	side = side - turnExit * (if isFiniteNumber(st.lastTurnSign) then st.lastTurnSign else 0) * turnExitSway * carryWeight
+	local strafeSettle = if isFiniteNumber(st.strafeSettle) then math.clamp(st.strafeSettle, 0, 1) else 0
+	local strafeSettleSway = tonumber(PickaxeCarry.STRAFE_STOP) or 0.015
+	if not isFiniteNumber(strafeSettleSway) then
+		strafeSettleSway = 0.015
+	end
+	side = side + strafeSettle * (if isFiniteNumber(st.lastStrafeSign) then st.lastStrafeSign else 0) * strafeSettleSway * carryWeight
 	local strafeFlip = if isFiniteNumber(st.strafeFlip) then math.clamp(st.strafeFlip, 0, 1) else 0
 	local strafeFlipSway = tonumber(PickaxeCarry.STRAFE_FLIP) or 0.022
 	if not isFiniteNumber(strafeFlipSway) then
@@ -903,7 +923,7 @@ local function feelPose(st, clock, weight)
 	lift = lift - swingDrop * carryWeight
 	local swingLift = if isFiniteNumber(st.swingLift) then math.clamp(st.swingLift, -0.02, 0.02) else 0
 	lift = lift + swingLift * carryWeight
-	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart, lean = swingLean, swingLift = swingLift, settle = runSettle, walkPush = walkPush, turnExit = turnExit }
+	return { lift = lift, back = back, headLift = headLift, headBack = headBack, pace = pace, run = run, air = air, weight = carryWeight, side = side, bend = bend, strafe = strafe, pull = pull, backpedal = backpedal, bank = bank, lag = lag, turn = turn, dip = dip, pivot = pivot, land = land, accel = accelOut, drop = swingDrop, shift = shift, turnLead = turnLead, flip = strafeFlip, landBoost = landBoost, backStart = backStart, lean = swingLean, swingLift = swingLift, settle = runSettle, walkPush = walkPush, turnExit = turnExit, strafeSettle = strafeSettle }
 end
 
 local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
@@ -1123,6 +1143,7 @@ function PickaxeCarry.step(dt)
 	character:SetAttribute("HG_PickCarrySettle", math.floor((feel and feel.settle or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryWalkPush", math.floor((feel and feel.walkPush or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryTurnExit", math.floor((feel and feel.turnExit or 0) * 100) / 100)
+	character:SetAttribute("HG_PickCarryStrafeSettle", math.floor((feel and feel.strafeSettle or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryTurnLead", math.floor((feel and feel.turnLead or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryFlip", math.floor((feel and feel.flip or 0) * 100) / 100)
 	character:SetAttribute("HG_PickCarryLandBoost", math.floor((feel and feel.landBoost or 1) * 100) / 100)
@@ -1240,6 +1261,8 @@ function PickaxeCarry.attach(tool, character)
 		lastWalkOn = false,
 		turnExit = 0,
 		lastTurnSign = 0,
+		strafeSettle = 0,
+		lastStrafeMag = 0,
 		turnLead = 0,
 		strafeFlip = 0,
 		lastStrafeSign = nil,
