@@ -11,6 +11,7 @@ local RunService = game:GetService("RunService")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
+local HudLayout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("HudLayout"))
 
 local GOLD = Color3.fromRGB(255, 214, 120)
 local INK = Color3.fromRGB(18, 20, 26)
@@ -176,18 +177,23 @@ local guideClose = CloseButton.make(guidePanel)
 local function layout()
 	local camera = workspace.CurrentCamera
 	local viewport = camera and camera.ViewportSize or Vector2.new(320, 568)
-	local width = math.min(566, math.max(280, viewport.X - 24))
+	local vp = HudLayout.viewport(viewport.X, viewport.Y)
+	local gp = HudLayout.guidePanel(vp)
+	local width = gp.w
 	local narrow = width < 460
 	local guideHeight = math.min(250, math.max(150, viewport.Y - 360 - 12))
 	local guideY = math.min(360, math.max(12, viewport.Y - guideHeight - 12))
-	panel.Size = UDim2.fromOffset(width, narrow and 114 or 96)
+	panel.Position = UDim2.fromOffset(gp.x, gp.y)
+	panel.Size = UDim2.fromOffset(width, gp.h)
+	guideButton.Position = UDim2.fromOffset(gp.x, gp.y + gp.h + 8)
+	field.Position = UDim2.fromOffset(gp.x, if narrow then math.max(8, gp.y - 126) else 176)
 	field.Size = UDim2.fromOffset(width, 118)
-	guidePanel.Position = UDim2.fromOffset(12, guideY)
+	guidePanel.Position = UDim2.fromOffset(gp.x, guideY)
 	guidePanel.Size = UDim2.fromOffset(width, guideHeight)
 	guideLines.Size = UDim2.new(1, -32, 0, math.min(160, math.max(80, guideHeight - 50)))
 	if narrow then
 		questTitle.Position = UDim2.fromOffset(14, 8)
-		questTitle.Size = UDim2.new(1, -126, 0, 28)
+		questTitle.Size = UDim2.new(1, -136, 0, 28)
 		questTitle.TextScaled = true
 		questLine.Position = UDim2.fromOffset(14, 40)
 		questLine.Size = UDim2.new(1, -28, 0, 34)
@@ -216,17 +222,19 @@ local function layout()
 	end
 	for _, row in ipairs(rows) do
 		if narrow then
-			row.text.Size = UDim2.new(0, 132, 1, 0)
-			row.prog.Position = UDim2.fromOffset(138, 0)
-			row.prog.Size = UDim2.new(0, 64, 1, 0)
+			row.text.Size = UDim2.new(0, 108, 1, 0)
+			row.prog.Position = UDim2.fromOffset(112, 0)
+			row.prog.Size = UDim2.new(0, 56, 1, 0)
 			row.time.Position = UDim2.fromOffset(208, 0)
 			row.time.Size = UDim2.new(0, 137, 1, 0)
+			row.time.Visible = false
 		else
 			row.text.Size = UDim2.new(0, 240, 1, 0)
 			row.prog.Position = UDim2.fromOffset(250, 0)
 			row.prog.Size = UDim2.new(0, 90, 1, 0)
 			row.time.Position = UDim2.fromOffset(340, 0)
 			row.time.Size = UDim2.new(0, 210, 1, 0)
+			row.time.Visible = true
 		end
 	end
 end
@@ -303,6 +311,7 @@ local function fillGuide()
 		line.TextYAlignment = Enum.TextYAlignment.Center
 		line.TextColor3 = PALE
 		line.Text = text
+		line.TextWrapped = false
 		line.Parent = guideLines
 	end
 end

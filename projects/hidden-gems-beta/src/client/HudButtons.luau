@@ -712,7 +712,7 @@ local function drawShop(stateOverride)
 	row(body, 0, 40, string.format("Shards: %d", state.profileShards or state.shards or 0),
 		string.format("attribute %s - spend shards, not gems", tostring(attributeShards)), nil,
 		Color3.fromRGB(140, 235, 200))
-	row(body, 46, 34, string.format("Pickaxe tier: %d of 6", state.pickAfter or state.pick or 1), "the blade changes", nil,
+	row(body, 46, 34, string.format("Pickaxe tier: %d of 8", state.pickAfter or state.pick or 1), "the blade changes", nil,
 		Color3.fromRGB(246, 240, 230))
 	local y = 86
 	for _, item in ipairs(state.items or {}) do

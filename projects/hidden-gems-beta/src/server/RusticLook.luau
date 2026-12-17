@@ -341,12 +341,12 @@ end
 -- nothing could bring it back, because this stub did nothing and DayCycle only wrote an Atmosphere it found. The
 -- values below are the warm, hazy air the look wants, and they live here now.
 Look.AIR = {
-	colour = Color3.fromRGB(170, 162, 150), -- warm daylight haze, the colour the town reads at noon
-	decay = Color3.fromRGB(136, 120, 112), -- a warm decay, never blue
-	density = 0.18, -- low: the town stands in haze, not in fog
+	colour = Color3.fromRGB(150, 142, 130), -- dim warm haze: the town reads in shade, never white
+	decay = Color3.fromRGB(96, 84, 78), -- a warm decay, never blue
+	density = 0.26, -- thick enough to hold the haze, not a white-out
 	offset = 0.10,
 	glare = 0,
-	haze = 2.4, -- high: this is the Abyss air
+	haze = 2.6, -- high: this is the Abyss air
 }
 
 -- Create the Atmosphere and the Sky if the place has lost them, and put the warm values on both. Returns the

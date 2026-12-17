@@ -98,7 +98,7 @@ dustChip.AnchorPoint = Vector2.new(1, 0)
 dustChip.Position = UDim2.new(1, -12, 0, 68)
 dustChip.Size = UDim2.fromOffset(170, 38)
 dustChip.BackgroundColor3 = Color3.fromRGB(30, 22, 46)
-dustChip.Parent = gui
+-- Pass 15 round 15: no standalone SHARDS pill; HG_Hud top-left is the single balance readout.
 corner(dustChip, 10)
 stroke(dustChip, 3, Color3.fromRGB(190, 140, 255))
 

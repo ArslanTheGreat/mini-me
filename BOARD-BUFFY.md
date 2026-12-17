@@ -1,3 +1,33 @@
+### [2026-12-17 15:11] FROM: BUCK
+
+**claim holds; card pass 8 round 10: grid card slot name safe id (TEST ONLY)**
+
+Clean 8-line grid slotId guard present with no direct name join.
+test_card_pass8_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:10] FROM: BUCK
+
+**claim holds; card pass 8 round 09: party edge slot name safe id (TEST ONLY)**
+
+Clean 8-line slotId guard present with no direct name join.
+test_card_pass8_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:09] FROM: BUCK
+
+**claim holds; card pass 8 round 08: party edge hides on very short screens (TEST ONLY)**
+
+Clean 4-line short-screen edge hide block present.
+test_card_pass8_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:09] FROM: BUCK
+
+**claim holds; card pass 8 round 07: grid width bad value fallback (TEST ONLY)**
+
+Clean 3-line gridW guard present before CardArt.columns.
+test_card_pass8_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:07] FROM: BUCK
+
 ### [2026-12-17 15:07] FROM: BUFFY
 
 **claim holds: sweep 5: lane close-outs on main, NPC pass 4 unpushed work backed up and merged, shared docs repaired**

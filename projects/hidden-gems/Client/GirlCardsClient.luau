@@ -141,9 +141,20 @@ local function drawEdge()
 	while #others > maxFit do
 		table.remove(others)
 	end
+	if viewH < edgeTop + CardArt.H then
+		table.clear(others)
+	end
+	edge.Visible = #others > 0
 	for i, girl in ipairs(others) do
 		local slot = Instance.new("Frame")
-		slot.Name = "Slot " .. girl.id
+		local slotId = tostring(girl.id)
+		if type(girl.id) ~= "string" and type(girl.id) ~= "number" then
+			slotId = "?"
+		end
+		if type(girl.id) == "number" and (girl.id ~= girl.id or girl.id == math.huge or girl.id == -math.huge) then
+			slotId = "?"
+		end
+		slot.Name = "Slot " .. slotId
 		-- margin from the edge, gap between the cards: two never touch and never clip
 		slot.AnchorPoint = Vector2.new(1, 0)
 		slot.Position = UDim2.new(1, 0, 0, 20 + (i - 1) * (CardArt.H + 10))
@@ -482,6 +493,9 @@ function drawPageNow()
 			local viewportW = (camera and camera.ViewportSize.X) or 0
 			local gridW = math.max(scroll.AbsoluteSize.X, page.AbsoluteSize.X - 30, viewportW - HudLayout.MARGIN * 2 - 6)
 			gridW = math.max(1, gridW)
+			if gridW ~= gridW or gridW == math.huge then
+				gridW = 320
+			end
 			local cols = CardArt.columns(gridW, HudLayout.CARD_GAP)
 			local rows = math.ceil(#group / cols)
 			local gridH = rows * (CardArt.H + HudLayout.CARD_GAP) - HudLayout.CARD_GAP
@@ -496,7 +510,14 @@ function drawPageNow()
 
 			for i, girl in ipairs(group) do
 				local slot = Instance.new("Frame")
-				slot.Name = "Card slot " .. girl.id
+				local slotId = tostring(girl.id)
+				if type(girl.id) ~= "string" and type(girl.id) ~= "number" then
+					slotId = "?"
+				end
+				if type(girl.id) == "number" and (girl.id ~= girl.id or girl.id == math.huge or girl.id == -math.huge) then
+					slotId = "?"
+				end
+				slot.Name = "Card slot " .. slotId
 				slot.LayoutOrder = i
 				slot.BackgroundTransparency = 1
 				slot.Parent = gridFrame
