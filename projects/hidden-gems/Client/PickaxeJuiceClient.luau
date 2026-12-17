@@ -18,6 +18,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local CollectionService = game:GetService("CollectionService")
+local Lighting = game:GetService("Lighting")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -34,6 +35,20 @@ gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
 gui.DisplayOrder = 8
 gui.Parent = playerGui
+
+local impactFrame = Instance.new("Frame")
+impactFrame.Name = "HG_ImpactFrame"
+impactFrame.Size = UDim2.fromScale(1, 1)
+impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
+impactFrame.BackgroundTransparency = 1
+impactFrame.BorderSizePixel = 0
+impactFrame.Visible = false
+impactFrame.Active = false
+impactFrame.Parent = gui
+local impactTint = Instance.new("ColorCorrectionEffect")
+impactTint.Name = "HG_ImpactFrameTint"
+impactTint.Enabled = false
+impactTint.Parent = Lighting
 
 -- one folder for every part this file makes, so cleanup is one destroy
 local function fxFolder(): Folder
@@ -209,6 +224,7 @@ local state = {
 	characterConnections = {},
 	remoteConnections = {},
 	nextSlash = 0,
+	impactToken = 0,
 	shakeToken = 0,
 }
 
@@ -406,6 +422,29 @@ local function sparks(at: Vector3, colour: Color3)
 			end)
 		end
 	end
+end
+
+local function impactFrameFlash()
+	if not Juice.on("impactFrames") then
+		return
+	end
+	state.impactToken += 1
+	local token = state.impactToken
+	impactFrame.Visible = true
+	impactFrame.BackgroundTransparency = 0.12
+	impactTint.Brightness = CONFIG.impactFrameBrightness
+	impactTint.Contrast = CONFIG.impactFrameContrast
+	impactTint.Saturation = CONFIG.impactFrameSaturation
+	impactTint.Enabled = true
+	TweenService:Create(impactFrame, TweenInfo.new(CONFIG.impactFrameSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
+	task.delay(CONFIG.impactFrameSeconds, function()
+		if state.impactToken ~= token then
+			return
+		end
+		impactFrame.Visible = false
+		impactFrame.BackgroundTransparency = 1
+		impactTint.Enabled = false
+	end)
 end
 
 local function shake(heavy: boolean)
@@ -901,6 +940,7 @@ local function onImpact(at, _tier, hitColour, breaking)
 	flash(at, colour)
 	slash(at, colour)
 	sparks(at, colour)
+	impactFrameFlash()
 	local chipsOk, chipsErr = pcall(chips, at, colour)
 	if not chipsOk then
 		print("[Juice] chips failed: " .. tostring(chipsErr))

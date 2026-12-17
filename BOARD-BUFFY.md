@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 12: impact frame flash (TEST ONLY)**
+
+Fault: hits had no impact frame on the local screen. Fix: adds one full-screen HG_ImpactFrame Frame in the juice HUD and one HG_ImpactFrameTint ColorCorrectionEffect in Lighting; impactFrameFlash brightens and raises contrast with lower saturation for impactFrameSeconds 0.06, fades the frame out and turns the tint off under a token, called from onImpact after the sparks.
+Focus test test_pickaxe_anim_pass1_round12 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 11: pooled hit sparks (TEST ONLY)**
 
 Fault: a hit showed no hot sparks flying out of the seam. Fix: adds a 12-part pooled HG_HitSpark Neon burst in the HG_Juice folder; sparks(at, colour) launches each slim anchored part outward to sparkReach 2.4 over 0.38 s with token-safe parking, called from onImpact after the slash; no Attachment or PointLight.

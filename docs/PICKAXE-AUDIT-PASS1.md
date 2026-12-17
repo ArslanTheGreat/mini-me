@@ -70,3 +70,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round11.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 12 — impact frame flash and colour correction
+- Fault: hits had no impact frame on the local screen.
+- Fix: adds one full-screen HG_ImpactFrame Frame in the juice HUD and one HG_ImpactFrameTint ColorCorrectionEffect in Lighting; impactFrameFlash brightens and raises contrast with lower saturation for impactFrameSeconds 0.06, fades the frame out and turns the tint off under a token, called from onImpact after the sparks.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round12.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
