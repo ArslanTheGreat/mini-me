@@ -63,6 +63,9 @@ end
 -- 0 for every girl means every card is drawn, not photographed. This is the one switch the art changes.
 -- pass 231: only a finite, whole, positive id counts; anything else is 0, so a bad upload falls back
 local function cleanArtId(value)
+	if type(value) ~= "string" and type(value) ~= "number" then
+		return 0
+	end
 	local id = tonumber(value)
 	if not id or id ~= id or id == math.huge or id == -math.huge or id <= 0 or math.floor(id) ~= id then
 		return 0
