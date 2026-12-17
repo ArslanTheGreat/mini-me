@@ -97,7 +97,7 @@ class MovementPass17Test(unittest.TestCase):
     def test_round02_movepose_map_copy_parity(self) -> None:
         self.assertEqual(self.pose_text.replace("\r\n", "\n"), MAP_POSE.read_text(encoding="utf-8").replace("\r\n", "\n"))
         # The map copy missed the pass 16 NaN guards, so HL/LM parity failed.
-        self.assertIn("if not dt or dt ~= dt or dt <= 0 then", code(MAP_POSE.read_text(encoding="utf-8")))
+        self.assertIn("if not dt or dt ~= dt or dt <= 0 or math.abs(dt) == math.huge then", code(MAP_POSE.read_text(encoding="utf-8")))
 
     # ------------------------------------------------------------------ round 03
     def test_round03_movepose_yaw_and_ease_reject_nonfinite(self) -> None:
