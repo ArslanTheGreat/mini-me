@@ -580,7 +580,7 @@ local function stepSprint(dt)
 		if wallProbeCache and (math.abs(wallProbeCache.dir.x - dirX) > 0.05 or math.abs(wallProbeCache.dir.z - dirZ) > 0.05) then
 			wallProbeCache = nil
 		end
-		if not wallProbeCache and now - wallProbeAt >= 0.1 then
+		if now - wallProbeAt >= 0.1 then
 			wallProbeAt = now
 			wallProbeCache = probeClimbWall(hum, root, character)
 		end

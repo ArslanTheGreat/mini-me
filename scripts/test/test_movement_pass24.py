@@ -73,3 +73,23 @@ class MovementPass24Test(unittest.TestCase):
         self.assertEqual((True, 36), boost_speed("air", True, 0.9, False))
         self.same_map_copy("shared/Parkour.luau")
         self.baseline_ok()
+
+    def test_round02_playermoves_wall_probe_cache_refreshes(self) -> None:
+        m = code(SRC / "client" / "PlayerMoves.luau")
+        self.assertIn("if now - wallProbeAt >= 0.1 then", m)
+        self.assertNotIn("if not wallProbeCache and now - wallProbeAt >= 0.1 then", m)
+        def probe(now, cache, at, direction, cached_dir):
+            if cache and (abs(cached_dir[0] - direction[0]) > 0.05 or abs(cached_dir[1] - direction[1]) > 0.05):
+                cache = None
+            if now - at >= 0.1:
+                at = now
+                cache = "fresh"
+            return cache, at
+        cache, at = probe(1.0, None, 0.0, (0.0, -1.0), (0.0, -1.0))
+        self.assertEqual("fresh", cache)
+        cache, at = probe(1.05, cache, at, (0.0, -1.0), (0.0, -1.0))
+        self.assertEqual("fresh", cache)
+        cache, at = probe(1.11, cache, at, (0.0, -1.0), (0.0, -1.0))
+        self.assertEqual(1.11, at)
+        self.same_map_copy("client/PlayerMoves.luau")
+        self.baseline_ok()

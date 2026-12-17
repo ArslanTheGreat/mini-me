@@ -13,3 +13,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** hold L boost, then enter slide, roll, dash, vault, wall run, climb, crouch or prone; HG_Boost clears, energy does not drain and the move keeps its own speed; ground and air boost still raise speed to 36.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 02 - PlayerMoves wall probe cache refreshes every 0.1 s while direction is unchanged (fix)
+**Roasted:** The wall probe cache was only refreshed when it was nil. Once a wall probe was cached, walking straight with the same direction never probed again, so a stale wall stayed in HG wall probes after the player walked past it or away from it.
+**Fixed:** The wall probe now refreshes every 0.1 s even when the direction is unchanged; direction-change invalidation stays. A stale wall is replaced by the new probe or nil.
+**Verified:** TEST ONLY. Round 02 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** hold W toward a climbable wall, then keep holding W past it or turn away without changing stick direction; the climb prompt stops and no climb or wall run starts from the old wall after 0.1 s.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
