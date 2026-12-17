@@ -1,5 +1,12 @@
 ### [2026-12-17 17:30] FROM: BUCK
 
+**claim holds; card look pass 12 round 10: stat text finite guard (TEST ONLY)**
+
+CardArt statText clamps level and bond percentage to finite integers before formatting.
+test_card_pass12_round10 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:30] FROM: BUCK
+
 **claim holds; card look pass 12 round 09: page heading dark stroke (TEST ONLY)**
 
 CardArt gives the tap page heading a dark stroke for contrast.

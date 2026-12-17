@@ -66,3 +66,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** give the tap page heading a quiet dark text stroke at 0.55 transparency
 - **Test:** `scripts/test/test_card_pass12_round09.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** CardArt gives the tap page heading a dark stroke for contrast. TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - stat text finite guard
+
+- **Fault / gap:** statText could format a NaN, infinite or out-of-range level or bond percentage from a non-finite caller
+- **Fix:** clamp level and bond percentage to finite integers before statText formats the line
+- **Test:** `scripts/test/test_card_pass12_round10.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** CardArt statText clamps level and bond percentage to finite integers before formatting. TEST ONLY, 0 Studio Play frames.
