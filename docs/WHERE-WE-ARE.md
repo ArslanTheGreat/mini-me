@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:51 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4064; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:36 Central (Thursday) - NPC pass 2 v794 close-out (TEST ONLY)
 
 - NPC pass 2 (TEST ONLY): 20 fresh rounds passed (`test_npc_pass2_round01..20`), proof in `docs/NPC-AUDIT-PASS2.md`, 20 hashed ledger rows, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.

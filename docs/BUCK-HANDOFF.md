@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:51 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4064 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 13:36 Central (Thursday) (BUCK) - NPC pass 2 v794 close-out (TEST ONLY)
 
 - **NPC pass 2:** 20 fresh rounds on the v794 baseline, each test failed first then passed (`test_npc_pass2_round01..20`, Ran 20 tests OK); proof in `docs/NPC-AUDIT-PASS2.md`; 20 hashed TEST ONLY ledger rows; BETA and map copies synced for shared NPC files.
