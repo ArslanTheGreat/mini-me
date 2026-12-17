@@ -1,5 +1,12 @@
 ### [2026-12-17 15:32] FROM: BUCK
 
+**claim holds; card pass 9 round 08: tap page heading safe id fallback (TEST ONLY)**
+
+Clean 6-line heading fallback present after pass 8 block and before abilityParts.
+test_card_pass9_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:32] FROM: BUCK
+
 **claim holds; card pass 9 round 07: safeRow covers short trim and eye colours (TEST ONLY)**
 
 Clean fields list with trim and eye present and the pinned copy tokens kept.

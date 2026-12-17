@@ -1037,6 +1037,12 @@ function CardArt.page(parent, g, opts)
 	if type(g.name) == "string" and not string.find(heading.Text, "%S") then
 		heading.Text = (type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge)) and tostring(g.id) or ""
 	end
+	if heading.Text == "" then
+		local headingFallback = (type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge)) and tostring(g.id) or ""
+		if headingFallback ~= "" then
+			heading.Text = headingFallback
+		end
+	end
 
 	local abilityName = abilityParts(g)
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),

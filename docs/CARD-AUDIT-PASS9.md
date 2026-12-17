@@ -52,3 +52,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** append trim and eye to the safeRow colour field list while keeping the pinned first fields and copy logic; draw and page still copy the row and nil bad colour values.
 - **Test:** `scripts/test/test_card_pass9_round07.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean fields list with trim and eye present and the pinned copy tokens kept. TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - tap page heading safe id fallback
+
+- **Fault / gap:** a row with a non-string name cleared the tap page heading even when it had a string or finite numeric id, so the page opened with an empty name.
+- **Fix:** after the pinned pass 8 string-name fallback, if heading text is still empty use a safe string or finite numeric id and leave the heading empty only when the id is also unusable; ability and rest of the page kept.
+- **Test:** `scripts/test/test_card_pass9_round08.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 6-line heading fallback present after pass 8 block and before abilityParts. TEST ONLY, 0 Studio Play frames.
