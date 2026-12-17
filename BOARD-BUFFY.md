@@ -1,5 +1,12 @@
 ### [2026-12-17 23:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 13: PickaxeClient CharacterAdded checks the body parent (TEST ONLY)**
+
+PickaxeClient CharacterAdded now returns when char.Parent is nil after the 0.6 s settle wait, before reading the Humanoid.
+Round 13 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 12: PickaxeJuiceClient slash sanitizes nextSlash (TEST ONLY)**
 
 PickaxeJuiceClient.slash now reads state.nextSlash as a finite number and floors it before the existing modulo slot wrap.
