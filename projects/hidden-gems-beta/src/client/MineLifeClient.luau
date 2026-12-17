@@ -601,7 +601,8 @@ local function bindMineRemotes(folder)
 	disconnectMineRemotes()
 	boundRemotesFolder = folder
 	local impact = folder:WaitForChild("Impact", 20)
-	if impact then
+	-- Pass 7 round 15: a same-named non-RemoteEvent child has no OnClientEvent.
+	if impact and impact:IsA("RemoteEvent") then
 		table.insert(mineRemoteConnections, impact.OnClientEvent:Connect(function(_at, _tier, _trail, breaking)
 			if breaking then
 				-- pass 153: the shard count pops once, on the break only, and nothing else on screen moves
@@ -613,11 +614,11 @@ local function bindMineRemotes(folder)
 		end))
 	end
 	local pop = folder:WaitForChild("CorePop", 20)
-	if pop then
+	if pop and pop:IsA("RemoteEvent") then
 		table.insert(mineRemoteConnections, pop.OnClientEvent:Connect(popFlash))
 	end
 	local pickup = folder:WaitForChild("Pickup", 20)
-	if pickup then
+	if pickup and pickup:IsA("RemoteEvent") then
 		table.insert(mineRemoteConnections, pickup.OnClientEvent:Connect(function(rank, tier)
 			-- Pass 4 round 11: a malformed Pickup payload is ignored before the hint reads its colour.
 			if typeof(rank) ~= "Color3" then
