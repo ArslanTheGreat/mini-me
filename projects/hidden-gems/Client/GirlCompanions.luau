@@ -91,6 +91,13 @@ local function makeCard(slot, girl)
 	local backDropCorner = Instance.new("UICorner")
 	backDropCorner.CornerRadius = UDim.new(0.09, 0)
 	backDropCorner.Parent = backDrop
+	local backDropEdge = Instance.new("UIStroke")
+	backDropEdge.Name = "Back drop edge"
+	backDropEdge.Color = Color3.fromRGB(110, 103, 92)
+	backDropEdge.Thickness = 1
+	backDropEdge.Transparency = 0.7
+	backDropEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	backDropEdge.Parent = backDrop
 	local back = Instance.new("Frame")
 	back.Name = "Card back"
 	back.AnchorPoint = Vector2.new(0.5, 0.5)
