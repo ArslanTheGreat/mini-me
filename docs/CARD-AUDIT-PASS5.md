@@ -26,4 +26,18 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round02.py` failed first, then passed; pass 1 round 18 and pass 4 round 16 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - double-letter rank badge size
+
+- **Fault / gap:** the Prism rank is `SS`, two letters at 12 px in a 14 px wide badge, so the second letter could clip at phone scale.
+- **Fix:** after `rankBadge.ZIndex = 5`, set `rankBadge.TextSize = 10` when `#rank.rank > 1`. The pinned badge line, font, colour, ZIndex and badge edge stay.
+- **Test:** `scripts/test/test_card_pass5_round03.py` failed first, then passed; pass 2 round 5 and pass 4 round 3 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - rank badge text stroke
+
+- **Fault / gap:** the rank letter sat in rank colour on a rank-colour badge with no edge, so pale Rough and Prism badges lost the letter shape on small screens.
+- **Fix:** after `badgeEdge.Parent = rankBadge`, added a dark `TITLE_BAR_INK` stroke on `rankBadge` at 0.65 transparency. Badge size, font, colour and edge stay.
+- **Test:** `scripts/test/test_card_pass5_round04.py` failed first, then passed; pass 4 round 3 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,8 +1,26 @@
 ### [2026-12-17 14:19] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4159 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4159; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:19] FROM: BUCK
+
 **claim holds; world pass 3 round 20: TravelDoorsClient screen width rejects non-finite viewport values (TEST ONLY)**
 
 Added missing-camera and finite ViewportSize.X guard in BETA and map TravelDoorsClient screenWidth with 320 fallback, keeping prompt clamp and camera rebinding. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 5 round 04: rank badge text stroke (TEST ONLY)**
+
+CardArt adds a dark stroke to the rank badge letter for clarity on pale rank badges.
+test_card_pass5_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:19] FROM: BUCK
+
+**claim holds; card pass 5 round 03: double-letter rank badge size (TEST ONLY)**
+
+CardArt sets rankBadge TextSize to 10 for two-letter ranks like SS so the badge holds both letters.
+test_card_pass5_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:18] FROM: BUCK
 

@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:19 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4159 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 14:19 Central (Thursday) (BUCK) - world audit pass 2 round 20 (TEST ONLY)
 
 - **Round 20:** TravelDoorsClient `screenWidth` in BETA and map now falls back 320 for missing camera and rejects NaN/inf `ViewportSize.X`, keeping existing `or 320` phrase and rebind; copies identical; test_world_pass3_round20 failed first then 2 OK.
