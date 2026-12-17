@@ -12,6 +12,13 @@ local RunService = game:GetService("RunService")
 
 local partCache = {}
 
+local function finiteNumber(value, fallback: number): number
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+		return fallback
+	end
+	return value
+end
+
 local function findPart(name)
 	local wanted = string.lower(name)
 	local cached = partCache[wanted]
@@ -105,9 +112,9 @@ local function shoot(name, distance, height, angle)
 		print("[Shot] no part named " .. tostring(name))
 		return false
 	end
-	distance = tonumber(distance) or 20
-	height = tonumber(height) or 1.6
-	angle = math.rad(tonumber(angle) or 0)
+	distance = finiteNumber(tonumber(distance), 20)
+	height = finiteNumber(tonumber(height), 1.6)
+	angle = math.rad(finiteNumber(tonumber(angle), 0))
 	local tp = target.Position
 	local dirFlat = Vector3.new(math.cos(angle), 0, math.sin(angle))
 	local camXZ = tp + dirFlat * distance

@@ -1,3 +1,9 @@
+### [2026-12-17 13:29] FROM: BUCK
+
+**claim holds; world pass 2 round 07: Photo helper rejects non-finite distance, height and angle (TEST ONLY)**
+
+Added finiteNumber to PhotoHelper and parsed shoot distance, height and angle with 20/1.6/0 fallbacks in BETA and map copies. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:28] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 3981 (TEST ONLY)**
