@@ -44,11 +44,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round5.py` failed first (Local missing landingHooked/Landing.start block), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-## Round 6 - BETA VillageCavern never starts MoodLight
+## Round 6 - BETA VillageCavern strict spawn and cut-piece types
 
-- **Fault / gap:** Start MoodLight after RusticLook like the map
-- **Fix:** BETA VillageCavern now matches the map: Start MoodLight after RusticLook like the map.
-- **Test:** `scripts/test/test_world_pass6_round6.py` failed first (Focused test failed on missing MoodLight.start), then passed (Focused test passed).
+- **Fault / gap:** BETA VillageCavern used untyped cut pieces and uncast spawn part fields while the map had strict annotations.
+- **Fix:** Sync the map strict pieces table type and BasePart spawnX/sy/sz casts into BETA. The map-only MoodLight require is not added because v794 baseline has no MoodLight module.
+- **Test:** `scripts/test/test_world_pass6_round6.py` failed first on missing strict types, then passed.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
 ## Round 7 - BETA seam Cut faces stay bright instead of matte Slate
@@ -72,11 +72,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round9.py` failed first (Focused test failed on missing price), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-## Round 10 - Guidance prompts reach too far
+## Round 10 - BETA ServerGuard deep-cave dead line
 
-- **Fault / gap:** BETA Guidance quest prompts used MaxActivationDistance 20 while the map uses 9.
-- **Fix:** Set both quest prompt MaxActivationDistance values to 9 like the map.
-- **Test:** `scripts/test/test_world_pass6_round10.py` failed first (Focused test failed on distance 20), then passed (Focused test passed).
+- **Fault / gap:** BETA ServerGuard always used DEAD_LINE, while the map uses -320 on Hollow Rings, HG_DeepCaverns and HG_LostMeridian deep maps so deep caves do not wrongly rescue.
+- **Fix:** Sync the map finite deep-cave limit branch into BETA ServerGuard. BETA Guidance prompt distance stays 20 for the NPC lane contract.
+- **Test:** `scripts/test/test_world_pass6_round10.py` failed first on missing deep limit, then passed.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
 ## Round 11 - Guidance board pad and partial givers

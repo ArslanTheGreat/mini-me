@@ -456,7 +456,11 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	prompt.MaxActivationDistance = Cfg.prompt.distance
 	prompt.HoldDuration = Cfg.prompt.hold
 	prompt.RequiresLineOfSight = false
-	prompt.Enabled = Places[door.key] ~= nil and Places[door.key] ~= game.PlaceId
+	local hasDestination = Places[door.key] ~= nil and Places[door.key] ~= game.PlaceId
+	prompt.Enabled = false
+	if hasDestination then
+		prompt.Enabled = true
+	end
 
 	model:SetAttribute("TravelGroundY", ground)
 	model:SetAttribute("ClearHeight", h - Cfg.lintel - 0.4)

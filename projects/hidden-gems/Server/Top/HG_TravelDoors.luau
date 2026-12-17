@@ -230,7 +230,11 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	prompt.MaxActivationDistance = Cfg.prompt.distance
 	prompt.HoldDuration = Cfg.prompt.hold
 	prompt.RequiresLineOfSight = false
-	prompt.Enabled = Places[door.key] ~= nil and Places[door.key] ~= game.PlaceId
+	local hasDestination = Places[door.key] ~= nil and Places[door.key] ~= game.PlaceId
+	prompt.Enabled = false
+	if hasDestination then
+		prompt.Enabled = true
+	end
 	prompt.Parent = handle
 
 	-- put the frame on the ground and turn it to face the walker

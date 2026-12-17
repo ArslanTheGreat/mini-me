@@ -419,7 +419,12 @@ local function watch(player)
 				if not root or not char.Parent or (h and h.Health <= 0) then
 					return
 				end
-				if root.Position.Y < DEAD_LINE then
+				-- Hollow Lanterns caves reach y -240; only a fall below -320 is out of the world there.
+				local limit = DEAD_LINE
+				if workspace:FindFirstChild("HollowRings") or workspace:FindFirstChild("HG_DeepCaverns") or workspace:FindFirstChild("HG_LostMeridian") then
+					limit = -320
+				end
+				if root.Position.Y < limit then
 					moveToVillage(char)
 					return
 				end

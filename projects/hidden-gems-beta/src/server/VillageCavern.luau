@@ -333,7 +333,7 @@ local function openMouth(): number
 					cutMax = math.min(hx, sMax + 2.2)
 				end
 				if cutMax - cutMin > 0.05 then
-					local pieces = {
+					local pieces: { { any } } = {
 						{ name, -hx, cutMin },
 						{ name .. "_2", cutMax, hx },
 					}
@@ -1291,9 +1291,9 @@ function Cavern.start()
 		local townSpawn = workspace:FindFirstChild("HG_Wellmouth_G0")
 		local props = townSpawn and townSpawn:FindFirstChild("HG_Wellmouth_G9_Props")
 		local sp = props and props:FindFirstChild("HG_Spawn")
-		local spawnX = if sp then sp.Position.X else 4000
-		local sy = if sp then sp.Position.Y else 0
-		local sz = if sp then sp.Position.Z else 812
+		local spawnX = if sp then (sp :: BasePart).Position.X else 4000
+		local sy = if sp then (sp :: BasePart).Position.Y else 0
+		local sz = if sp then (sp :: BasePart).Position.Z else 812
 		local board = part(beacon, "Quest marker", Vector3.new(11, 4.4, 0.4), CFrame.new(spawnX, sy + 9.5, sz - 4), Color3.fromRGB(160, 152, 136), Enum.Material.SmoothPlastic, { CanCollide = false })
 		for _, face in ipairs({ Enum.NormalId.Back, Enum.NormalId.Front }) do
 			local gui = Instance.new("SurfaceGui")
@@ -1516,13 +1516,6 @@ function Cavern.start()
 			AreaLight.start()
 			print("[Light] reapplied after the look pass, the rig owns the baseline")
 		end
-	end)
-	-- pass 17: the mood pass. Caps every map light and tones every white surface; gems, shards and
-	-- effects keep their glow. Runs after the look pass so it sees the finished town.
-	task.wait()
-	pcall(function()
-		local MoodLight = require(script.Parent:WaitForChild("MoodLight"))
-		MoodLight.start()
 	end)
 	-- Pass 17: the seam break faces stay matte stone; the tier's core and crack lines carry the glow.
 	for _, d in ipairs(workspace:GetDescendants()) do
