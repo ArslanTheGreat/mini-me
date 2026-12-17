@@ -462,11 +462,18 @@ local function buildPortal(): Model
 end
 
 -- ---------------------------------------------------------------- the girls
--- The girls use the same standard R15 rig as the player and the Wellmouth, so their scale and their
--- animations match. They keep their gem colour on the shirt and on a small gem on the chest.
+-- The girls use the same stock R6 rig as the Wellmouth folk. GirlCards hides these models at
+-- boot and shows a girl as her card only, so they get classic catalog clothes and no welded
+-- chest gem or other fake part. NpcTalk skips Girl_ models (no invisible prompt).
 local People = require(script.Parent:WaitForChild("People"))
 
+local GIRL_LOOK = {
+	miner = { shirtId = 23784268, pantsId = 6185594263 },
+	fighter = { shirtId = 6714776044, pantsId = 4128128295 },
+}
+
 local function buildGirl(girl): Model?
+	local look = GIRL_LOOK[girl.id] or {}
 	local model = People.build({
 		id = girl.id,
 		name = girl.name,
@@ -474,6 +481,8 @@ local function buildGirl(girl): Model?
 		skin = Color3.fromRGB(232, 196, 168),
 		shirt = girl.accent,
 		trousers = Color3.fromRGB(48, 52, 66),
+		shirtId = look.shirtId,
+		pantsId = look.pantsId,
 		hair = if girl.id == "miner" then Color3.fromRGB(96, 60, 36) else Color3.fromRGB(38, 32, 40),
 		hairStyle = if girl.id == "miner" then "short" else "long",
 		hat = if girl.id == "miner" then "cap" else "none",
@@ -488,28 +497,6 @@ local function buildGirl(girl): Model?
 	end
 	-- the name MineLife and the palette sweep look for
 	model.Name = "Girl_" .. girl.id
-
-	-- the gem, in her own colour, on the chest
-	local torso = model:FindFirstChild("UpperTorso")
-	if torso then
-		local gem = Instance.new("Part")
-		gem.Name = "Gem"
-		gem.Shape = Enum.PartType.Ball
-		gem.Size = Vector3.new(0.42, 0.42, 0.28)
-		gem.Color = girl.accent
-		gem.Material = Enum.Material.Neon
-		gem.Anchored = false
-		gem.CanCollide = false
-		gem.CanQuery = false
-		gem.CanTouch = false
-		gem.Massless = true
-		gem.CFrame = torso.CFrame * CFrame.new(0, 0.25, -0.62)
-		gem.Parent = model
-		local weld = Instance.new("WeldConstraint")
-		weld.Part0 = torso
-		weld.Part1 = gem
-		weld.Parent = gem
-	end
 
 	model:SetAttribute("GirlId", girl.id)
 	model:SetAttribute("GirlName", girl.name)
