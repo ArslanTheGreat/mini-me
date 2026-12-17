@@ -66,3 +66,38 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** keep the pinned pass 6 reveal fallback line and add a second check after it: when the cleaned name has no visible text, build a safe string or finite numeric id, clean control characters, clear it when still blank, and set the cinema name; reveal size, skip keys, overlay flag and chip behaviour kept.
 - **Test:** `scripts/test/test_card_pass9_round09.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Pinned fallback kept, clean 8-line revealFallback override present before camName, and the pass 6 string.find count still one. TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - announceCard rejects non-finite numeric id
+
+- **Fault / gap:** announceCard accepted any number, so a NaN or infinite numeric girlId set pendingGirl and printed a ready chip for an id that can never match a girl.
+- **Fix:** after the pinned type guard and girl lookup, return before pendingGirl for a numeric NaN, math.huge or -math.huge girlId; string ids and finite numbers follow the same chip and reveal path.
+- **Test:** `scripts/test/test_card_pass9_round10.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line non-finite numeric guard present after the pinned guard and before pendingGirl. TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - blank string slot id safe names
+
+- **Fault / gap:** pass 8 made table, NaN and infinite ids use ? in slot names but a blank string id still produced Slot  and Card slot  with no visible name.
+- **Fix:** after the pinned edge and grid slot.Name lines, if slotId is empty set the name to Slot ? or Card slot ?; all existing id guards, names and layout lines kept.
+- **Test:** `scripts/test/test_card_pass9_round11.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line blank slotId name fallback present after pinned edge and grid slot names. TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - clean uploaded art ids at load
+
+- **Fault / gap:** CardArt.ART filled from CardArtIds accepted NaN, infinite, zero, negative and fractional asset values, counted them as painted pictures and only rejected them later in cleanArtId.
+- **Fix:** normalize each loaded asset id to a finite positive whole number or 0 before storing and count only nonzero ids; cleanArtId, artId, hasPicture and awaitsPicture stay unchanged.
+- **Test:** `scripts/test/test_card_pass9_round12.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean load-time guard present in the IDS loop and no raw tonumber assignment left. TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - tap page facts blank family role fallback
+
+- **Fault / gap:** a row with a table, number or space-only family or role left the tap page facts line as gem and trade labels with empty words beside them.
+- **Fix:** keep the pinned facts line and add a fallback after it: replace a family or role with no visible text by ?, and redraw the facts line when either fell back; rarity fallback, text stroke and layout kept.
+- **Test:** `scripts/test/test_card_pass9_round13.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 10-line family and role placeholder fallback present after the pinned facts line and before Bond track. TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - card title bar base hairline
+
+- **Fault / gap:** the title bar ended in the pale Title rule with no dark shadow line beneath it, so at a distance the top block blurred into the art window top edge.
+- **Fix:** add a static neutral FRAME_INK hairline Title base 84 x 1 at 6, 38 with 0.55 transparency and ZIndex 2 after Title rule and before the art window; title bevel, highlight and rule kept.
+- **Test:** `scripts/test/test_card_pass9_round14.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Title base present between Title rule and the art window comment. TEST ONLY, 0 Studio Play frames.

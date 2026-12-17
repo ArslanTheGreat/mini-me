@@ -18,6 +18,23 @@
 - Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
+## Update 2026-12-17 15:38 Central (Thursday) (BUCK) - state snapshot for pBuf and the owner (docs only)
+
+- **Reading order for pBuf:** `CLAUDE.md`, `RULES.md`, `docs/STANDING-RULES.md`, `docs/WHERE-WE-ARE.md`, `docs/CURRENT-STATE.md`, `docs/BUCK-HANDOFF.md`, `docs/PROOF-LEDGER.md`, `SAVE-LOCK.md`, top of `BOARD-BUFFY.md` and `BOARD-BOOFY.md`, then `plans/QUEUE-REPO.md` and `plans/QUEUE-BOOFY.md`.
+- **Newest main:** `eff75601` at 2026-12-17 15:36:45 Central (21:36:45 UTC). This block sits on top of that tree.
+- **Lock state read fresh from `SAVE-LOCK.md`:** HOLDER PARTNER (Buffy), SINCE 2026-12-17 20:57 UTC, for Lost Meridian (place 86033568702773) map audit round 12 of 20: moving the 5 floating deck-height lanterns, Dais 3/4 view fix, FPS measure, Play route and prompts, core loop check. Not published. BETA saved **v794**, published **v681** (2026-12-15 19:01 UTC). No save or publish while the lock is held.
+- **Newest completed pass per lane (all TEST ONLY, 0 Studio Play frames):** movement pass 23 `33ce7e7f` with v794 movement as the locked baseline `6b0df42f` (supersedes movement files in passes 17-23); pickaxe pass 18 close-out `44083749`; pickaxe feel pass 7 closed `f29845eb` (round 20 `c706f22d`); map pass 20 close-out `a2079150` (passes 18, 19 and 20 on main; brief said up to 18); world pass 5 closed `a37aaecf` (20 of 20 rounds fixed); card pass 8 closed `e4544128` with pass 9 rounds 01-12 on main (round 12 `f451db60`, not closed); NPC pass 4 closed `8724fbfe` with pass 5 rounds 01-20 on main (round 20 `c987b71a`, no close-out yet); LSP Batch 9 final cleanup `609d5a81` with 5 findings open on purpose.
+- **Blocked third Play pass:** the third Studio Play pass is blocked: it needs the laptop and the Studio lock is held by PARTNER for Lost Meridian round 12.
+- **Queue items done:** the earlier gait R3 fix and map pass 13 completion are already landed.
+- **Still owed:** Studio Play frames for every TEST ONLY pass; R6 acceptance rows (rows 7 and 10 OPEN; rows 2 and 4 under the shipped blocky look; rows 5 and 6 gait re-measure); open owner calls unchanged (sprint lean number, backward sprint check, tier gate, cadence noise, ability names, 7 `notyet` girls, 320 px HUD overlap).
+- **This block:** docs only; no game source, no test edit, no `SAVE-LOCK.md` edit, no Boofy file, no save, no publish.
+
+## Update 2026-12-17 15:35 Central (Thursday) (BUFFY) - guardian sweep 6: board blocks and ledger rows restored (TEST ONLY)
+
+- Swept `dafa7672` -> `07cc7d1c`: card pass 8 close-out, card pass 9 rounds, pickaxe feel pass 7, world pass 5 rounds and NPC pass 5 rounds are on main. All branches 0 ahead; `.tmp_npc/pass5-wt` active uncommitted work left untouched.
+- Restored 67 missing `BOARD-BUFFY.md` history blocks and sorted entries; deduped 15 repeated `docs/PROOF-LEDGER.md` rows keeping hashed rows over `pending`; all ledger keys present, handoff and where-we-are complete.
+- `proof_ledger.py --check` clean; `maintain.py --check --tests 4430` only source/feed digest gate red; mirror synced to 4430; backups present; no save, no publish.
+
 ## Update 2026-12-17 15:33 Central (Thursday) (BUCK) - world audit pass 5 close-out (TEST ONLY)
 
 - World pass 5 close-out: 20 of 20 rounds fixed; full suite 4403 tests, failures=8, errors=4, skipped=1845; only pass 5 tests pass; remaining 3 card errors, pre-existing map-audit copy mismatches and read-only GuidanceHud pin; Studio Play checklist owed on TahaLaptop; 0 Play frames; no save/publish.
