@@ -80,3 +80,10 @@
 - Fix: Add LIFT_DEPTH_STAGE { 1.0, 0.92, 1.12 } and liftDepthFor(stage) clamped to 0.75..1.25, scale liftTarget by liftDepth in step, and keep the pass 5 round 12 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round11.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 12: Return hold strafe cut
+
+- Fault: Strafing while returning kept the forward-move hold length, so side movement paused the return longer than it should.
+- Fix: Add RETURN_HOLD_STRAFE_CUT 0.2 and shorten hold by clamp(1 - |strafe| * holdStrafeCut, 0.5, 1) after the move hold cut, keeping the pass 6 round 12 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round12.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
