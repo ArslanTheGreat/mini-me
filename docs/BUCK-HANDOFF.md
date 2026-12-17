@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:20 Central (Thursday) (BUCK) - world audit pass 7 round 5 (TEST ONLY)
+
+- HoleGrid.start(walkOnly) now returns before started=true so a diagnostic call cannot prevent the later real floor fill; both copies keep their guards.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:20 Central (Thursday) (BUCK) - world audit pass 7 round 4 (TEST ONLY)
 
 - FallSave now guards non-finite root positions before the pinned pos/jump block and clears last/prevPos so NaN cannot disable the ground net.

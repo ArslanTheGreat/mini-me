@@ -35,4 +35,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round4.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - HoleGrid walkOnly does not mark started
+
+- **Fault / gap:** HoleGrid.start(walkOnly) created an empty grid folder and set started = true even though it filled no slabs, so a later real fill call returned early and the holes stayed open.
+- **Fix:** Return #holes, filled before started = true when walkOnly is true, keeping the started guard for real fills in BETA and map copies.
+- **Test:** `scripts/test/test_world_pass6_round5.py` failed first (1 error (substring not found)), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,5 +1,11 @@
 ### [2026-12-17 17:20] FROM: BUCK
 
+**claim holds; world pass 7 round 5: HoleGrid walkOnly no longer locks started=true (TEST ONLY)**
+
+Added an early return #holes, filled before started=true when walkOnly in BETA and map HoleGrid; map-place guard kept. Focused test plus active HoleGrid pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:20] FROM: BUCK
+
 **claim holds; world pass 7 round 4: FallSave skips non-finite root positions (TEST ONLY)**
 
 Added finitePosition and a pre-block guard clearing last and prevPos on NaN/inf root positions in both FallSave copies while keeping pinned lines. Focused test plus active FallSave pins pass; TEST ONLY, 0 Play frames; no save or publish.
