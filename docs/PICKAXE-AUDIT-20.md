@@ -192,6 +192,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 8 round 16** - MiningService prompt hits sanitize hits and publish DamageStage and LastHitPoints. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round16.py`. Proof: `captures/pickaxe-audit-pass8/round-16/`.
+
 - **Pass 8 round 15** - PhysicalMining publishes DamageStage and cracks normalizes its stage. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round15.py`. Proof: `captures/pickaxe-audit-pass8/round-15/`.
 
 - **Pass 8 round 14** - PhysicalMining broadcasts a seam hit to other players. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round14.py`. Proof: `captures/pickaxe-audit-pass8/round-14/`.

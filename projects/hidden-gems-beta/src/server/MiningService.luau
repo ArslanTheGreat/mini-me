@@ -209,9 +209,17 @@ local function onPrompt(player, model, quiet)
 	s.lastHit[player.UserId] = now
 	-- Pass 6 round 19: the default Hits count must match PhysicalMining's 4-hit default.
 	local needed = model:GetAttribute('Hits') or 4
-	if type(needed) ~= 'number' or needed < 1 then
+	if type(needed) ~= 'number' or not (needed >= 1) then
 		needed = 4
 	end
+	-- Pass 8 round 16: a fractional or NaN Hits/MineStr must not poison the shared hit count.
+	needed = math.max(1, math.floor(needed))
+	local shared = tonumber(model:GetAttribute('MineStr'))
+	if not shared or not (shared >= 0) then
+		shared = 0
+	end
+	shared = math.floor(shared)
+	model:SetAttribute('MineStr', shared)
 	local hits
 	if quiet then
 		-- Pass 5 round 7: PhysicalMining owns the shared hit count and writes MineStr before this call,
@@ -222,8 +230,11 @@ local function onPrompt(player, model, quiet)
 		-- MineStr, Stage, StageName and PaidDust fields the physical path and the clients read.
 		hits = math.min((tonumber(model:GetAttribute('MineStr')) or 0) + 1, needed)
 		model:SetAttribute('MineStr', hits)
+		-- Pass 8 round 16: the prompt path has no power blow, and its crack progress needs DamageStage.
+		model:SetAttribute('LastHitPoints', 1)
 		local stage = math.clamp(hits, 0, 3)
 		model:SetAttribute('Stage', stage)
+		model:SetAttribute('DamageStage', stage)
 		model:SetAttribute('StageName', STAGES[stage + 1])
 	end
 	local prompt = model:FindFirstChildWhichIsA('ProximityPrompt', true)

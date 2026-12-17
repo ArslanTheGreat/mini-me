@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 8 ROUND 16
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass8_round16.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round16  # before fix
+F
+======================================================================
+FAIL: test_prompt_hits_sanitize_and_publish (scripts.test.test_pickaxe_pass8_round16.PickaxePass8Round16Test.test_prompt_hits_sanitize_and_publish)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass8_round16.py", line 18, in test_prompt_hits_sanitize_and_publish
+    self.assertIn("if type(needed) ~= 'number' or not (needed >= 1) then", fn)
+AssertionError: "if type(needed) ~= 'number' or not (needed >= 1) then" not found in "local needed = model:GetAttribute('Hits') or 4\n\tif type(needed) ~= 'number' or needed < 1 then\n\t\tneeded = 4\n\tend\n\tlocal hits\n\tif quiet then\n\t\t\n\t\t\n\t\thits = tonumber(model:GetAttribute('MineStr')) or 0\n\telse\n\t\t\n\t\t\n\t\thits = math.min((tonumber(model:GetAttribute('MineStr')) or 0) + 1, needed)\n\t\tmodel:SetAttribute('MineStr', hits)\n\t\tlocal stage = math.clamp(hits, 0, 3)\n\t\tmodel:SetAttribute('Stage', stage)\n\t\tmodel:SetAttribute('StageName', STAGES[stage + 1])\n\tend\n\tlocal prompt = model:FindFirstChildWhichIsA('ProximityPrompt', true)\n\tif hits < needed then\n\t\tif not quiet and prompt then\n\t\t\tprompt.ActionText = 'Mine (' .. (needed - hits) .. ')'\n\t\tend\n\t\treturn\n\tend\n\ts.hits = {}\n\tif prompt then prompt.ActionText = 'Mine' end\n\treward(player, model, quiet)\n\tif not quiet then\n\t\t\n\t\tmodel:SetAttribute('PaidDust', true)\n\tend\n\ts.respawnAt = os.clock() + (model:GetAttribute('Regrow') or 45)\n\tsetSpent(model, true)\nend\n\nlocal function seamModels()\n\tlocal seen, out = {}, {}\n\tlocal okSeams, Seams = pcall(function()\n\t\treturn require(Shared.Seams)\n\tend)\n\tif okSeams and Seams and type(Seams.all) == 'function' then\n\t\tlocal ok, entries = pcall(Seams.all)\n\t\tif ok and type(entries) == 'table' then\n\t\t\tfor _, entry in ipairs(entries) do\n\t\t\t\tlocal model = entry and entry.model\n\t\t\t\tif model and not seen[model] then\n\t\t\t\t\tseen[model] = true\n\t\t\t\t\ttable.insert(out, model)\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend\n\tif holder and holder.Parent then\n\t\tfor _, model in ipairs(holder:GetChildren()) do\n\t\t\tif not seen[model] then\n\t\t\t\tseen[model] = true\n\t\t\t\ttable.insert(out, model)\n\t\t\tend\n\t\tend\n\tend\n\treturn out\nend\n\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round16  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
