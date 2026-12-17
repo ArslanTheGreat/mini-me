@@ -158,10 +158,18 @@ local function guideOpen(): boolean
 	return field ~= nil and field.Visible == true
 end
 
+local function secondsLeft(value)
+	local n = tonumber(value)
+	if type(n) ~= "number" or n ~= n or n == math.huge or n == -math.huge then
+		return 0
+	end
+	return math.clamp(math.floor(n), 0, 86400)
+end
+
 local function drawLine()
 	local left = player:GetAttribute("Rush_Left")
 	local name = player:GetAttribute("Rush_Name")
-	local secs = if type(left) == "number" then math.max(0, math.floor(left)) else 0
+	local secs = secondsLeft(left)
 	local text = if type(name) == "string"
 		then string.format("%s   -   %d s left   -   triple Shards", name, secs)
 		else ""

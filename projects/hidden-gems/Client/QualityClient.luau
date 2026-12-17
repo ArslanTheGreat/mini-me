@@ -32,10 +32,12 @@ local function lowPart(d)
 end
 
 local function lowLight(l, index)
-	if savedLights[l] == nil then
-		savedLights[l] = l.Enabled
+	local was = savedLights[l]
+	if was == nil then
+		was = l.Enabled
+		savedLights[l] = was
 	end
-	l.Enabled = (index % 2 == 0)
+	l.Enabled = was == true and (index % 2 == 0)
 end
 
 local function disconnectLow()
@@ -140,6 +142,12 @@ end)
 local gui = player:WaitForChild("PlayerGui")
 local ROW = nil
 
+local function placePanel()
+	if ROW and ROW.root then
+		ROW.root.Size = UDim2.fromOffset(panelWidth(), 132)
+	end
+end
+
 local function panelWidth(): number
 	local camera = workspace.CurrentCamera
 	local screen = finiteNumber(camera and camera.ViewportSize.X, 1280)
@@ -221,14 +229,7 @@ local function openSettings()
 	end)
 	ROW = { root = panel, label = label, value = value }
 	paintRow()
-	local camera = workspace.CurrentCamera
-	if camera then
-		camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-			if ROW and ROW.root then
-				ROW.root.Size = UDim2.fromOffset(panelWidth(), 132)
-			end
-		end)
-	end
+	placePanel()
 	print("[Quality] row lives in the settings panel: one row, two states, G still switches")
 end
 
@@ -236,6 +237,30 @@ openSettings()
 if ROW then
 	ROW.root.Visible = false
 end
+
+local boundCamera = nil
+local hasBound = false
+local viewportConnection = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if hasBound and camera == boundCamera then
+		return
+	end
+	hasBound = true
+	if viewportConnection then
+		viewportConnection:Disconnect()
+		viewportConnection = nil
+	end
+	boundCamera = camera
+	if camera and camera.GetPropertyChangedSignal then
+		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(placePanel)
+	end
+	placePanel()
+end
+if workspace.GetPropertyChangedSignal then
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+end
+bindCamera()
 
 _G.HG_openSettings = openSettings
 

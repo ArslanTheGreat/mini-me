@@ -1,3 +1,68 @@
+## Update 2026-12-17 17:25 Central (Thursday) (BUCK) - world audit pass 7 round 13 (TEST ONLY)
+
+- BETA TravelDoors now refuses travel before TeleportAsync when Save.save fails or returns false, matching the map Top save-first rule; Save.save still runs before attempt.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:24 Central (Thursday) (BUCK) - world audit pass 7 round 12 (TEST ONLY)
+
+- TravelDoors.groundAt now sets RespectCanCollide and IgnoreWater in BETA and map Server copies; map Top remains aligned.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:24 Central (Thursday) (BUCK) - world audit pass 7 round 11 (TEST ONLY)
+
+- TalkBox.panelOpen now detects EdgeMenu and visible guidebook/Gemkin/settings frames so those panels close the talk box; viewport pins kept.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:24 Central (Thursday) (BUCK) - world audit pass 7 round 10 (TEST ONLY)
+
+- GuidePanel.openPanel now rejects non-finite and unknown floor values so page stays a valid guidebook page.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:23 Central (Thursday) (BUCK) - world audit pass 7 round 9 (TEST ONLY)
+
+- VillageReveal now connects its HG_RevealCardOpen listener once at load instead of once per show; both copies byte-identical and pass 6 pins kept.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:22 Central (Thursday) (BUCK) - world audit pass 7 round 8 (TEST ONLY)
+
+- QualityClient now rebinds its settings panel camera on CurrentCamera changes and disconnects the old ViewportSize listener; panelWidth fallback remains pinned at 1280.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:21 Central (Thursday) (BUCK) - world audit pass 7 round 7 (TEST ONLY)
+
+- QualityClient.lowLight now preserves disabled lights and only alternates originally enabled lights in LOW; both copies match.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:21 Central (Thursday) (BUCK) - world audit pass 7 round 6 (TEST ONLY)
+
+- RushHud now formats Rush_Left through secondsLeft with finite check and 0..86400 clamp in both copies.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:20 Central (Thursday) (BUCK) - world audit pass 7 round 5 (TEST ONLY)
+
+- HoleGrid.start(walkOnly) now returns before started=true so a diagnostic call cannot prevent the later real floor fill; both copies keep their guards.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:20 Central (Thursday) (BUCK) - world audit pass 7 round 4 (TEST ONLY)
+
+- FallSave now guards non-finite root positions before the pinned pos/jump block and clears last/prevPos so NaN cannot disable the ground net.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:12 Central (Thursday) (BUCK) - card look pass 11 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files, card tests, card docs and feed edited.
+
+**Card look pass 11 (v794 baseline, wider Yu-Gi-Oh/Pokemon card style, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/CARD-AUDIT-PASS11.md`, 20 ledger rows `TEST ONLY` with round hashes. Added `Back inset top`, `Back drop base`, `Binder rule`, `Mount base`, `Mount top`, `Detail top`, `Detail rule`, `Detail foot`, `Detail mount`, Escape detail-first close, safe `CARD - name` title and dark stroke, detail scroll reset, safe detail id guard, grid tap id guard, `detailGirlId` cleanup, title reset on rejected target, sentence `TextTruncate.AtEnd`, `Title end` and `Title start` caps, pass 11 guard.
+
+**Checks:** 20 focused pass 11 tests fail-first then OK; focused card suite 339 OK (skipped=34); full suite before the final main merge Ran 4598 tests OK (skipped=1871); after merging current main the suite is 4633 tests with 11 failures and 2 errors only in outside-lane world pass7 round tests, count mirror tests 2 OK; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean at 4639. `test_map_pass3_round5` is fixed outside this lane and was not edited here.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/CARD-AUDIT-PASS11.md`; card back and billboard depth, binder rule and mounts, detail panel lines and mount sleeve, detail title and scroll, Escape and close paths, title caps and long text, odd id safety and cleanup.
+
+## Update 2026-12-17 17:19 Central (Thursday) (BUCK) - world audit pass 7 round 3 (TEST ONLY)
+
+- FloorPatch.hasGround now sees collidable floors with CanQuery=false using a folder-excluded overlap fallback while keeping the pinned ray.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:17 Central (Thursday) (BUCK) - NPC pass 7 v794 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched.

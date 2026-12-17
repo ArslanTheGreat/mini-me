@@ -152,6 +152,8 @@ end
 local function groundAt(x: number, z: number, fallback: number, ignore: Instance?): number
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
+	ray.RespectCanCollide = true
+	ray.IgnoreWater = true
 	local skip = { workspace:FindFirstChild(Cfg.folder) }
 	if ignore then
 		table.insert(skip, ignore)
@@ -651,7 +653,7 @@ local function travel(player: Player, door)
 		return
 	end
 	lastTry[player] = now
-	nextToken(player)
+	local token = nextToken(player)
 	busy[player] = door
 	player:SetAttribute("BETA_TravelState", "trying")
 
@@ -662,6 +664,10 @@ local function travel(player: Player, door)
 			return Save.save(player)
 		end)
 		print(string.format("[TravelDoors] save before travel for %s: ok=%s saved=%s", player.Name, tostring(ok), tostring(saved)))
+		if not ok or not saved then
+			finish(player, door, "could not save the profile before travel", token)
+			return
+		end
 	else
 		print(string.format("[TravelDoors] no Save module in place %d, nothing to write for %s", game.PlaceId, player.Name))
 	end

@@ -31,14 +31,26 @@ rayParams.FilterType = Enum.RaycastFilterType.Exclude
 rayParams.IgnoreWater = true
 rayParams.RespectCanCollide = true
 
+local overlapParams = OverlapParams.new()
+overlapParams.FilterType = Enum.RaycastFilterType.Exclude
+overlapParams.RespectCanCollide = true
+
 -- true when there is solid ground within `reach` under this point
-local function hasGround(at: Vector3, reach: number): boolean
+local function hasGround(at: Vector3, reach: number, ignore): boolean
 	local hit = workspace:Raycast(at + Vector3.new(0, 8, 0), Vector3.new(0, -(8 + reach), 0), rayParams)
-	return hit ~= nil
+	if hit then return true end
+	-- Some shipped floors have CanQuery = false, so a ray passes through them. A collision overlap
+	-- still sees the floor the player stands on; exclude our own patch folder so slabs do not count.
+	overlapParams.FilterDescendantsInstances = { ignore }
+	local parts = workspace:GetPartBoundsInBox(
+		CFrame.new(at.X, at.Y + 4 - reach / 2, at.Z),
+		Vector3.new(2.5, 8 + reach, 2.5),
+		overlapParams)
+	return #parts > 0
 end
 
 local function patch(at: Vector3, folder, made: { number })
-	if hasGround(at, 12) then
+	if hasGround(at, 12, folder) then
 		return
 	end
 	slab(CFrame.new(at.X, at.Y - 0.5, at.Z), folder)

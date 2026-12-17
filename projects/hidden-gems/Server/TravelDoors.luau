@@ -152,6 +152,8 @@ end
 local function groundAt(x: number, z: number, fallback: number, ignore: Instance?): number
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
+	ray.RespectCanCollide = true
+	ray.IgnoreWater = true
 	local skip = { workspace:FindFirstChild(Cfg.folder) }
 	if ignore then
 		table.insert(skip, ignore)

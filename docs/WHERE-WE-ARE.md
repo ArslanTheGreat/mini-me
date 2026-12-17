@@ -1,3 +1,62 @@
+## Update 2026-12-17 17:25 Central - world audit pass 7 round 13 (TEST ONLY)
+
+- TravelDoors failed-save refusal added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:24 Central - world audit pass 7 round 12 (TEST ONLY)
+
+- TravelDoors ground ray flags added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:24 Central - world audit pass 7 round 11 (TEST ONLY)
+
+- TalkBox overlay panel detection expanded (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:24 Central - world audit pass 7 round 10 (TEST ONLY)
+
+- GuidePanel invalid page guard added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:23 Central - world audit pass 7 round 9 (TEST ONLY)
+
+- VillageReveal listener leak fixed (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:22 Central - world audit pass 7 round 8 (TEST ONLY)
+
+- QualityClient settings panel camera rebind landed (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:21 Central - world audit pass 7 round 7 (TEST ONLY)
+
+- QualityClient LOW disabled-light guard added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:21 Central - world audit pass 7 round 6 (TEST ONLY)
+
+- RushHud finite countdown guard added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:20 Central - world audit pass 7 round 5 (TEST ONLY)
+
+- HoleGrid walkOnly started-state fix landed (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:20 Central - world audit pass 7 round 4 (TEST ONLY)
+
+- FallSave non-finite root guard added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 17:12 Central (Thursday) - card look pass 11 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 11 rounds closed on the repo side for wider Yu-Gi-Oh/Pokemon floating card look: `Back inset top`, `Back drop base`, `Binder rule`, `Mount base`/`Mount top`, `Detail top`/`Detail rule`/`Detail foot`/`Detail mount`, Escape closes detail first, safe `CARD - name` title and dark stroke, detail scroll reset, safe detail and grid ids, `detailGirlId` cleanup, title reset on bad target, sentence text truncate, `Title start`/`Title end` caps and pass 11 guard. Focused card suite OK (skipped=39); full discovery count 4598; 0 Studio Play frames; checklist owed on TahaLaptop. `test_map_pass3_round5` fixed outside lane and passes.
+
+## Update 2026-12-17 17:19 Central - world audit pass 7 round 3 (TEST ONLY)
+
+- FloorPatch.hasGround overlap fallback added (TEST ONLY).
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:17 Central - NPC pass 7 v794 closed on the repo side (TEST ONLY)
 
 - 20 fresh pass 7 NPC rounds closed on the repo side: FOLK face styles survive look rename, Deep Well palette, hair-only accent, attentive breath, paused walker facing, walker spacing and nudge reset, duplicate tracking, repeatable NpcTalk start with guarded wiring and preserved state, manual close line clear, talk hold pause/resume, short-line punctuation, long speaker name clipping, walkers-first town placement, speed clamp and quiet server close; proof `docs/NPC-AUDIT-PASS7.md` with Studio Play checklist, 20 hashed `TEST ONLY` ledger rows; 140-test NPC regression OK; mirror was synced to 4633; 0 Studio Play frames, checklist owed on TahaLaptop.

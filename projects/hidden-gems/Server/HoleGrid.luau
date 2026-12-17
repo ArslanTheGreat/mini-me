@@ -96,6 +96,9 @@ function HoleGrid.start(walkOnly: boolean?)
 		print(string.format("[Grid] and %d more holes", #holes - keep))
 	end
 	print(string.format("[Grid] %d holes found, %d filled with slate", #holes, filled))
+	if walkOnly then
+		return #holes, filled
+	end
 	started = true
 	return #holes, filled
 end

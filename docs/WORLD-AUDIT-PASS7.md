@@ -21,4 +21,81 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round2.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - FloorPatch ground check overlap fallback
+
+- **Fault / gap:** FloorPatch.hasGround relied only on a raycast, which ignores CanQuery=false floors, so it could add unnecessary slabs on top of real shipped ground.
+- **Fix:** Kept the collision-filtered ray and added a RespectCanCollide overlap fallback that excludes the new patch folder, and passed the folder into hasGround.
+- **Test:** `scripts/test/test_world_pass6_round3.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - FallSave non-finite root guard
+
+- **Fault / gap:** FallSave.step read root.Position without checking finiteness. A NaN or infinite physics position made every comparison false and poisoned prevPos, so the ground net could not rescue the player.
+- **Fix:** Added finitePosition and skip the frame (clearing last and prevPos for that player) before the pinned position block in BETA and map FallSave.
+- **Test:** `scripts/test/test_world_pass6_round4.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - HoleGrid walkOnly does not mark started
+
+- **Fault / gap:** HoleGrid.start(walkOnly) created an empty grid folder and set started = true even though it filled no slabs, so a later real fill call returned early and the holes stayed open.
+- **Fix:** Return #holes, filled before started = true when walkOnly is true, keeping the started guard for real fills in BETA and map copies.
+- **Test:** `scripts/test/test_world_pass6_round5.py` failed first (1 error (substring not found)), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - RushHud finite countdown
+
+- **Fault / gap:** RushHud.drawLine passed Rush_Left straight to math.floor and string.format %d. A NaN or infinite attribute crashed the HUD refresh instead of showing a safe countdown.
+- **Fix:** Added secondsLeft that rejects non-numeric, NaN and infinite values, then clamps floor to 0..86400 in BETA and map RushHud.
+- **Test:** `scripts/test/test_world_pass6_round6.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - QualityClient LOW keeps disabled lights off
+
+- **Fault / gap:** QualityClient.lowLight saved a light's enabled state but then set Enabled purely from its index parity, so entering LOW could turn on lights that were already disabled.
+- **Fix:** lowLight now saves the original Enabled state once and only enables a light in LOW when it was originally on and its index is even, in BETA and map copies.
+- **Test:** `scripts/test/test_world_pass6_round7.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - QualityClient settings camera rebind
+
+- **Fault / gap:** The QualityClient settings panel connected only the camera present when openSettings first ran. If CurrentCamera appeared later or was swapped, the panel never reconnected and stopped following viewport changes.
+- **Fix:** Added placePanel and bindCamera that disconnect the old ViewportSize connection, follow workspace CurrentCamera changes, and resize the settings panel; kept the pinned 1280 finite fallback and map copy in sync.
+- **Test:** `scripts/test/test_world_pass6_round8.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - VillageReveal single card-open listener
+
+- **Fault / gap:** VillageReveal.show connected a fresh HG_RevealCardOpen listener on every reveal and never disconnected it, stacking duplicate handlers and repeated hide/show work with every drop.
+- **Fix:** Removed the listener from show and registered one script-load listener at the end of both BETA and map VillageReveal.
+- **Test:** `scripts/test/test_world_pass6_round9.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - GuidePanel page guard
+
+- **Fault / gap:** GuidePanel.openPanel accepted any truthy floor attribute and wrote it straight into page, so a NaN or unknown floor could poison the lookup and draw path.
+- **Fix:** Only assign page when the floor is a finite number and Guidebook.floors has that page, in both BETA and map copies.
+- **Test:** `scripts/test/test_world_pass6_round10.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - TalkBox hides for guide, gemkin and settings panels
+
+- **Fault / gap:** TalkBox.panelOpen only checked old bag/gems/shop ScreenGuis, so opening the guidebook, Gemkin panel or settings panel over an active talk box left the talk open and walking frozen.
+- **Fix:** panelOpen now treats a non-empty EdgeMenu as an open panel and checks visible SnipeHud frames HG_Guidebook, HG_Gemkin and HG_Settings before the old ScreenGui list, in both copies.
+- **Test:** `scripts/test/test_world_pass6_round11.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - TravelDoors ground ray flags
+
+- **Fault / gap:** BETA and the map Server TravelDoors.groundAt ray had no RespectCanCollide or IgnoreWater flags, unlike the map Top copy, so arrival ground could land on water or non-colliding parts.
+- **Fix:** Set ray.RespectCanCollide = true and ray.IgnoreWater = true in groundAt for BETA and map Server TravelDoors; map Top already had both.
+- **Test:** `scripts/test/test_world_pass6_round12.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - TravelDoors BETA save failure refusal
+
+- **Fault / gap:** BETA TravelDoors logged a failed save before travel but still called TeleportAsync, so a player could leave the server with an unsaved profile.
+- **Fix:** Store the attempt token, and when Save exists but pcall fails or returns false, call finish with a save refusal and return before attempt, matching the map Top requirement.
+- **Test:** `scripts/test/test_world_pass6_round13.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

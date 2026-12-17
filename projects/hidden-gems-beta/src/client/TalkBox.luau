@@ -333,6 +333,19 @@ end)
 local panels = { "HG_Bag", "HG_Gems", "HG_Shop" }
 
 local function panelOpen(): boolean
+	local edge = playerGui:GetAttribute("EdgeMenu")
+	if type(edge) == "string" and edge ~= "" then
+		return true
+	end
+	local snipe = playerGui:FindFirstChild("SnipeHud")
+	if snipe then
+		for _, name in ipairs({ "HG_Guidebook", "HG_Gemkin", "HG_Settings" }) do
+			local frame = snipe:FindFirstChild(name, true)
+			if frame and frame:IsA("GuiObject") and frame.Visible and frame.AbsoluteSize.Y > 200 then
+				return true
+			end
+		end
+	end
 	for _, name in ipairs(panels) do
 		local gui = playerGui:FindFirstChild(name)
 		if gui and gui:IsA("ScreenGui") then

@@ -19,6 +19,81 @@ Round 03 test fails first then passes; all TEST ONLY, 0 Play frames.
 ToolUse.start now destroys a same-named non-RemoteEvent HG_ToolUse child and creates a real RemoteEvent before OnServerEvent.
 Round 02 test fails first then passes; all TEST ONLY, 0 Play frames.
 
+### [2026-12-17 17:25] FROM: BUCK
+
+**claim holds; world pass 7 round 13: BETA TravelDoors refuses travel on failed save (TEST ONLY)**
+
+Captured the attempt token and abort with finish before attempt when Save.save errors or returns false, matching map Top. Focused test and active TravelDoors pin pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:24] FROM: BUCK
+
+**claim holds; world pass 7 round 12: TravelDoors ground rays ignore water and respect collision (TEST ONLY)**
+
+Added RespectCanCollide and IgnoreWater to groundAt in BETA and map Server TravelDoors, matching map Top; active TravelDoors pins kept. Focused test plus active pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:24] FROM: BUCK
+
+**claim holds; world pass 7 round 11: TalkBox hides for guide, gemkin and settings panels (TEST ONLY)**
+
+panelOpen now checks non-empty EdgeMenu and visible SnipeHud frames for HG_Guidebook/HG_Gemkin/HG_Settings before old ScreenGuis in both copies. Focused test and active TalkBox pin pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:24] FROM: BUCK
+
+**claim holds; world pass 7 round 10: GuidePanel ignores invalid floor pages (TEST ONLY)**
+
+openPanel now accepts only finite numbers with a Guidebook.floors entry before writing page in both copies. Focused test and active GuidePanel pin pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:23] FROM: BUCK
+
+**claim holds; world pass 7 round 9: VillageReveal registers card-open listener once (TEST ONLY)**
+
+Moved the HG_RevealCardOpen handler out of show to one load-time connection at the end of both copies; pass 6 show guard and active pins kept. Focused test plus active VillageReveal pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:22] FROM: BUCK
+
+**claim holds; world pass 7 round 8: QualityClient settings panel rebinds camera (TEST ONLY)**
+
+Added placePanel and bindCamera with disconnect, CurrentCamera listener and bindCamera() call while keeping panelWidth pinned; both copies synced. Focused test plus active QualityClient pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:21] FROM: BUCK
+
+**claim holds; world pass 7 round 7: QualityClient LOW no longer enables disabled lights (TEST ONLY)**
+
+lowLight saves the original enabled state and gates the parity rule on was == true in both copies. Focused test plus active QualityClient pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:21] FROM: BUCK
+
+**claim holds; world pass 7 round 6: RushHud sanitizes Rush_Left (TEST ONLY)**
+
+Added secondsLeft rejecting non-finite values and clamping floor 0..86400 before %d formatting in both RushHud copies. Focused test fails first then passes; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:20] FROM: BUCK
+
+**claim holds; world pass 7 round 5: HoleGrid walkOnly no longer locks started=true (TEST ONLY)**
+
+Added an early return #holes, filled before started=true when walkOnly in BETA and map HoleGrid; map-place guard kept. Focused test plus active HoleGrid pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:20] FROM: BUCK
+
+**claim holds; world pass 7 round 4: FallSave skips non-finite root positions (TEST ONLY)**
+
+Added finitePosition and a pre-block guard clearing last and prevPos on NaN/inf root positions in both FallSave copies while keeping pinned lines. Focused test plus active FallSave pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:12] FROM: BUCK
+
+**claim holds; card look pass 11 closed on the repo side (TEST ONLY)**
+
+20 fresh rounds for wider card look depth, binder rule and mounts, detail panel finish, safe ids and title caps; 20 hashed ledger rows.
+Focused card suite OK (skipped=39); 4598 tests mirrored; Studio Play checklist owed on TahaLaptop; 0 Studio Play frames; no save, no publish.
+
+### [2026-12-17 17:08] FROM: BUCK
+
+### [2026-12-17 17:19] FROM: BUCK
+
+**claim holds; world pass 7 round 3: FloorPatch.hasGround adds overlap fallback for CanQuery=false floors (TEST ONLY)**
+
+Kept the pinned ray and added an OverlapParams GetPartBoundsInBox fallback excluding the patch folder; passed the folder into hasGround. Focused test plus active FloorPatch pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 23:17] FROM: BUCK
 
 **claim holds; pickaxe audit pass 20 round 1: ToolUse replaces a non-Folder remotes folder (TEST ONLY)**
