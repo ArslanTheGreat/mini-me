@@ -1,0 +1,23 @@
+name: tmp-r13close
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/r13boot.py'
+      - '.github/r13_payload_*.b64'
+      - '.github/workflows/tmp-r13close.yml'
+permissions:
+  contents: write
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set git identity
+        run: |
+          git config --global user.name "BUCK (Buffy)"
+          git config --global user.email "bucky@users.noreply.github.com"
+      - name: Run close script
+        run: python .github/r13boot.py
