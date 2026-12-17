@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 11 ROUND 13
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass11_round13.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round13  # before fix
+F
+======================================================================
+FAIL: test_rearm_clears_damage_stage (scripts.test.test_pickaxe_pass11_round13.PickaxePass11Round13Test.test_rearm_clears_damage_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass11_round13.py", line 18, in test_rearm_clears_damage_stage
+    self.assertIn("model:SetAttribute('DamageStage', 0)", fn)
+AssertionError: "model:SetAttribute('DamageStage', 0)" not found in "function MiningService.rearm(model)\n\tlocal s = nodeState(model)\n\ts.respawnAt = 0\n\ts.hits = {}\n\tmodel:SetAttribute('MineStr', 0)\n\tmodel:SetAttribute('Stage', 0)\n\tmodel:SetAttribute('StageName', 'INTACT')\n\tmodel:SetAttribute('PaidDust', nil)\n\tmodel:SetAttribute('LastHitPoints', nil)\n\tlocal cracks = model:FindFirstChild('Cracks')\n\tif cracks then\n\t\tcracks:Destroy()\n\tend\n\tsetSpent(model, false)\nend\n\n\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round13  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p11_pickaxe.py 13  # after fix
+----------------------------------------------------------------------
+Ran 409 tests in 0.503s
+
+OK

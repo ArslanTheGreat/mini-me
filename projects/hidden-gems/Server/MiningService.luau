@@ -394,6 +394,8 @@ function MiningService.rearm(model)
 	s.hits = {}
 	model:SetAttribute('MineStr', 0)
 	model:SetAttribute('Stage', 0)
+	-- Pass 11 round 13: rearm clears DamageStage like regrow.
+	model:SetAttribute('DamageStage', 0)
 	model:SetAttribute('StageName', 'INTACT')
 	model:SetAttribute('PaidDust', nil)
 	model:SetAttribute('LastHitPoints', nil)

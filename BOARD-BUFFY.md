@@ -1,5 +1,12 @@
 ### [2026-12-17 00:41] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 13: MiningService.rearm clears DamageStage (TEST ONLY)**
+
+rearm put a seam back in play but did not clear DamageStage, so an ore node kept its broken face value.
+rearm now sets DamageStage to 0 between Stage and StageName, the same reset regrow uses. Focused pass 11 round 13 test passes; all 409 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:41] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 12: MineLifeClient.drawHealth treats NaN health as full (TEST ONLY)**
 
 drawHealth accepted a NaN Mine_Health as a number and left the old bar frozen.
