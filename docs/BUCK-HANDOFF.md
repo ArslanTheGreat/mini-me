@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:30 Central (Thursday) (BUCK) - world audit pass 2 round 09 (TEST ONLY)
+
+- **Round 9:** PhotoHelper floorUnder now ignores water with RespectCanCollide in BETA and map copies (`client/PhotoHelper.luau`); test_world_pass2_round9 failed first then 2 OK; movement pass 1 round 17 pin green.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:30 Central (Thursday) (BUCK) - world audit pass 2 round 08 (TEST ONLY)
 
 - **Round 8:** PhotoHelper sight ray guards targets closer than 0.5 studs with a too close to sight label in BETA and map copies (`client/PhotoHelper.luau`); test_world_pass2_round8 failed first then 2 OK; movement pass 1 round 17 pin green.

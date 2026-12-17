@@ -1,5 +1,11 @@
 ### [2026-12-17 13:30] FROM: BUCK
 
+**claim holds; world pass 2 round 09: Photo floor ray ignores water (TEST ONLY)**
+
+Added params.IgnoreWater = true in PhotoHelper.floorUnder alongside RespectCanCollide; BETA and map copies updated; movement pass 1 round 17 pin unchanged. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:30] FROM: BUCK
+
 **claim holds; world pass 2 round 08: Photo sight ray guards a target closer than 0.5 studs (TEST ONLY)**
 
 PhotoHelper shoot now only casts the sight ray when dist > 0.5 and reports too close to sight otherwise; BETA and map copy updated; pinned floorUnder line unchanged. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
