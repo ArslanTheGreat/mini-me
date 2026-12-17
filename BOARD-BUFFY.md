@@ -1,3 +1,10 @@
+### [2026-12-17 14:01] FROM: BUCK
+
+**claim holds; card pass 4 round 15: tap page heading clean name (TEST ONLY)**
+
+CardArt cleans the tap page heading from type-checked names and sets End truncation; pinned creation line kept.
+test_card_pass4_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:00] FROM: BUCK
 
 **claim holds; card pass 4 round 14: tap page facts stroke (TEST ONLY)**

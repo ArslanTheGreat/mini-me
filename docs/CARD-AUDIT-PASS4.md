@@ -110,4 +110,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round14.py` failed first, then passed; pass 2 round 8 and pass 3 round 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - tap page heading clean name
+
+- **Fault / gap:** a name with control characters or a non-string value went straight into the page heading label, so odd names could draw boxes or error.
+- **Fix:** after the existing heading block, set `heading.Text` from a type-checked name with control runs turned into spaces, and set `Enum.TextTruncate.AtEnd`. The pinned heading creation line stays.
+- **Test:** `scripts/test/test_card_pass4_round15.py` failed first, then passed; pass 1 round 12, pass 3 round 18 and pass 4 round 13 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
