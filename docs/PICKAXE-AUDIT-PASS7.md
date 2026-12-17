@@ -17,3 +17,10 @@
 - Fix: Add LAND_STRAFE_CUT 0.25 and multiply landMove by clamp(1 - strafe * landStrafeCut, 0.5, 1) after the forward move cut, keeping the pass 6 round 5 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round02.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 03: Strafe start push
+
+- Fault: Starting a strafe jumped straight to the side lean with no push accent.
+- Fix: Add STRAFE_PUSH 0.012 and STRAFE_PUSH_BLEND 0.10, set st.strafePush when the strafe sign turns on, add the push sway in the last strafe direction, expose strafePush in the pose and HG_PickCarryStrafePush, and reset the fields in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round03.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
