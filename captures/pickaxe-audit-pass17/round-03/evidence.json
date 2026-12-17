@@ -1,0 +1,39 @@
+{
+  "pass": 17,
+  "round": 3,
+  "title": "PickaxeClient.tierNow rejects an infinite BETA_Pick",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PickaxeClient.tierNow let positive infinite BETA_Pick through `not (t >= 1)` and clamped math.floor(math.huge) to the top tier, so the no-pick notice and tier print treated an infinite pick as uranium.",
+  "fix": "tierNow now returns 0 for positive or negative infinite BETA_Pick after the existing non-number check, matching the NaN refusal.",
+  "test_file": "scripts/test/test_pickaxe_pass17_round03.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass17_round03",
+  "pickaxe_tests": 526,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 526 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass17/round-03/checks.log",
+    "captures/pickaxe-audit-pass17/round-03/evidence.json",
+    "captures/pickaxe-audit-pass17/round-03/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeClient.luau",
+    "projects/hidden-gems/Client/PickaxeClient.luau",
+    "scripts/test/test_pickaxe_pass17_round03.py"
+  ]
+}

@@ -76,6 +76,10 @@ local function tierNow(): number
 	if type(t) ~= "number" or not (t >= 1) then
 		return 0
 	end
+	-- Pass 17 round 3: an infinite BETA_Pick is not a tier; read it as no tier.
+	if t == math.huge or t == -math.huge then
+		return 0
+	end
 	-- Pass 9 round 11: a fractional or over-max tier must display as the whole ladder tier it means.
 	return math.clamp(math.floor(t), 1, PickaxeTiers.MAX_TIER)
 end

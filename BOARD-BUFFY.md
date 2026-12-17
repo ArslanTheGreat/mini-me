@@ -1,5 +1,12 @@
 ### [2026-12-17 04:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 03: PickaxeClient.tierNow rejects an infinite BETA_Pick (TEST ONLY)**
+
+Fault: PickaxeClient.tierNow let positive infinite BETA_Pick through `not (t >= 1)` and clamped math.floor(math.huge) to the top tier, so the no-pick notice and tier print treated an infinite pick as uranium. Fix: tierNow now returns 0 for positive or negative infinite BETA_Pick after the existing non-number check, matching the NaN refusal.
+Focused pass 17 round 03 test passes; all 526 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 02: PickaxeTiers.forPick rejects an infinite pick level (TEST ONLY)**
 
 Fault: PickaxeTiers.forPick let positive infinity past its loop and returned the last tier (uranium) instead of the first tier, unlike Pickaxe.tierFor which refuses an infinite pick level. Fix: forPick now maps positive or negative infinity to 1 before the tier loop, so an infinite pick level reads as the first tier.
