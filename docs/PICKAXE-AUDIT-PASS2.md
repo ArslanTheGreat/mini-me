@@ -82,3 +82,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round13.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 14 — impact frame accent bar
+- Fault: the impact frame was only a full-screen wash with no sharp accent line to sell the hit.
+- Fix: adds impactBar true, impactBarSeconds 0.14, impactBarHeight 0.012, impactBarWidth 0.72 and impactBarColour; creates one pooled HG_ImpactFrameBar Frame in the juice HUD, shows it on hit with stage width, scales it out and fades it under Juice.on, and hides it on timer end and clearLook.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round14.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

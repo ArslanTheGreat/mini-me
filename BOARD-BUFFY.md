@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 14: impact frame accent bar (TEST ONLY)**
+
+Fault: the impact frame was only a full-screen wash with no sharp accent line to sell the hit. Fix: adds impactBar true, impactBarSeconds 0.14, impactBarHeight 0.012, impactBarWidth 0.72 and impactBarColour; creates one pooled HG_ImpactFrameBar Frame in the juice HUD, shows it on hit with stage width, scales it out and fades it under Juice.on, and hides it on timer end and clearLook.
+Focus test test_pickaxe_feel_pass2_round14 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 13: impact frame stage intensity (TEST ONLY)**
 
 Fault: the impact frame had one brightness, contrast and colour for all three swings. Fix: impactFrameFlash reads HG_ImpactStage or HG_ComboStage, clamps 1..3, reads Juice.stageFeel impactScale, scales brightness, contrast and saturation with finite clamps, warms the frame colour on heavier stages, and restores the base colour on timer end or clearLook.
