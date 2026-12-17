@@ -114,6 +114,12 @@ playR6 now returns 0 after the nil-character guard and before tool lookup or the
 
 playR6 read shoulder.C0 and rootJoint.C0 straight into the writer base and restore frame without checking them for non-finite components.
 playR6 now rejects a non-Motor6D or non-finite shoulder C0 and root C0 before anchoring or writing, using the existing finiteCFrame helper. Focused pass 15 round 06 test passes; all 489 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+### [2026-12-17 03:00] FROM: BUCK
+
+**claim holds; movement audit pass 20 close-out: current-main full-suite note and mirror 3414 (TEST ONLY)**
+
+Current main full suite after concurrent pickaxe pass 15 rounds 1-5: `Ran 3414 tests in 132.533s`, `FAILED (failures=2, skipped=309)`; movement side 0 failures; count mirror 3414 consistent. Report, handoff and WHERE updated.
+Remaining: test_every_push_posts (21 old headingless commits, owner call) and test_standing_rules (BOARD-BUFFY old 07:45 heading from another lane plus BOARD-BOOFY silence). TEST ONLY, no Studio Play, no save or publish, SAVE-LOCK.md untouched.
 
 ### [2026-12-17 02:56] FROM: BUCK
 

@@ -1223,7 +1223,7 @@
     "Pickaxe audit pass 14: rounds 1 to 20 are fixed with tests only (20 pass 14 tests, 483 pickaxe/carry tests total); carry and swing faults fixed across PickaxeCarry, PickaxeClient, PickaxeSwing, PickaxeClip and MineLifeClient with map copies synced; no Studio Play proof and no round marked done; pass 14, pass 13 and earlier pickaxe TEST ONLY rounds still need Master's PC Studio Play frames against clip 8860 and Master's MP4; carry idle/walk/sprint/jump/crouch/slide/vault pose, ~0.2 s blend into each swing and back, hidden/disabled/unusable tool mid-swing and contact, and unequip/backpack/death/respawn cleanup still need TahaLaptop Play frames; R6 rows 7 and 10 stay OPEN; Boofy read-only files untouched."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "a17fb694537ebdc57178260bfc80ddc5b49cc7ac8cddb4456a38594703944a97",
+  "content_hash": "df1f68efb34000a72e0cb5d8d94ac5b7533f22c08bc7fd1c218f0beaad987ae9",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
