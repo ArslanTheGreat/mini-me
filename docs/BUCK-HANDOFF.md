@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:49 Central (Thursday) (BUCK) - world audit pass 4 round 11 (TEST ONLY)
+
+- **Round 11:** BETA `src/server/VillageCavern.luau` rail/sleeper/ore heap non-blocking flags added matching map; test_world_pass4_round11 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:49 Central (Thursday) (BUCK) - world audit pass 4 round 10 (TEST ONLY)
 
 - **Round 10:** BETA `src/server/VillageCavern.luau` lantern cage and core non-blocking flags added matching map; test_world_pass4_round10 failed first then 2 OK.

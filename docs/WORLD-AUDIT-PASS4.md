@@ -79,4 +79,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round10.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - BETA cavern rail, sleeper and ore heap no longer block movement
+
+- **Fault / gap:** BETA `VillageCavern.luau` left the timber rail, sleepers and ore heap collidable/queryable, so decorative mine-cart pieces could snag players walking and jumping through the cavern.
+- **Fix:** Added `{ CanCollide = false, CanQuery = false, CanTouch = false }` to BETA Rail, Sleeper and Ore heap lines, keeping Ore heap Transparency 0.1 and the cart parts, matching the map copy.
+- **Test:** `scripts/test/test_world_pass4_round11.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
