@@ -1006,7 +1006,7 @@
     }
   ],
   "checks": [
-    "NPC pass 2 v794: 20 fresh tests in test_npc_pass2_round01..20 failed first then passed (Ran 20 tests OK); pass 1 + pass 2 NPC regression Ran 40 tests OK; map copies byte-identical; proof ledger and maintain checks clean; full suite recorded in closeout; maintain/tests mirror 4047; final merged full suite Ran 4047 tests, 2 outside-lane pin failures (test_map_pass9_round12 world, test_pickaxe_assets card), skipped 1783, left untouched.",
+    "NPC pass 2 v794: 20 fresh tests in test_npc_pass2_round01..20 failed first then passed (Ran 20 tests OK); pass 1 + pass 2 NPC regression Ran 40 tests OK; map copies byte-identical; proof ledger clean; maintain mirror synced through merged counts (4058 at full-suite run, updated after latest lane merges); full suite at 4058 tests Ran 4058 tests in 71.424s with 2 outside-lane pin failures (test_map_pass9_round12 world, test_pickaxe_feel_pass2_round07 pickaxe), skipped 1783, left untouched; 0 Studio Play frames.",
     "The source/content digest gate and local docs/link gate pass through maintain.py with 4058 Python tests mirrored.",
     "The source/content digest gate and local docs/link gate pass through maintain.py with 4062 Python tests mirrored.",
     "World pass 2 round 19 (TEST ONLY): PlayerMoves paramsFor sets IgnoreWater + RespectCanCollide in both copies and copies stay identical; focused test failed first (1 failure, 1 pass) then passed; baseline + pass 23 + round 18 33 OK (skipped=20).",
