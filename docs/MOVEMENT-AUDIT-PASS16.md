@@ -126,4 +126,10 @@ round 01 fails first without the report and passes with it.
 **Fixed:** `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` line 365 now appends `; if type(humanoid.Health) == "number" and not (humanoid.Health > 0) then return refuse(character, "dead Humanoid") end` after the `no Humanoid` guard; the `no Humanoid` and `no HumanoidRootPart` strings stay, the line count stays 735 and guarded lines are untouched.
 **Verified:** TEST ONLY. `test_movement_pass16.py` round 09 passes (dead for NaN and 0, `no Humanoid` for nil, live for 100); baseline OK; runner 735 lines.
 **New problems:** none new; local `HG_Sprint` read on remote runners is round 10.
+
+### Round 10 - MovePoseRunner only reads local HG_Sprint for the local character (fix)
+**Roasted:** each runner built `sprintInput = sprinting or (Players.LocalPlayer ~= nil and Players.LocalPlayer:GetAttribute("HG_Sprint") == true)`. `Players.LocalPlayer` and its `HG_Sprint` were read for every character runner on the client, so a remote body that walked while the local player held Shift gave the remote runner `sprintInput = true` and a sprint beat it never earned; it also made the remote runner's pose depend on the local player's input, a contract break with `HG_Sprint`/`MoveFeel` and `SprintWind`. The pass 16 round 10 test failed first on the old source.
+**Fixed:** `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` line 522 now reads `sprintInput = sprinting or (Players.LocalPlayer ~= nil and Players.LocalPlayer.Character == runner.character and Players.LocalPlayer:GetAttribute("HG_Sprint") == true)`. The runner still steps with `sprinting`, so the gear itself is unchanged; only the extra Shift beat is local to the local body. Line count stays 735 and no guarded token was added.
+**Verified:** TEST ONLY. `test_movement_pass16.py` round 10 passes (local true only when the runner owns `LocalPlayer.Character`); baseline OK; runner 735 lines.
+**New problems:** none new; `MovePose` gait/axis/proof NaN hardening is round 11.
  The first round 08 push was not baseline clean; fixed in 08b on the same day before round 09.

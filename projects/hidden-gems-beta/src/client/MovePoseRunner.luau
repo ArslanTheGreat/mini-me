@@ -519,7 +519,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- walk/run boundary used to leave the old track playing; the owner now writes both weights every frame, so
 	-- exactly one clip can be above zero no matter how the speed moves.
 	runner.clip = clipState; runner.prevLean = runner.state.lean; runner.prevBank = runner.state.bank; runner.prevWaist = runner.state.waist; runner.prevArmOpen = runner.state.armOpen
-	runner.prevStride = runner.state.stride; MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, heading = runner.heading, deferRows = true, deferYaw = true, speed = speed, sprint = sprinting, sprintInput = sprinting or (Players.LocalPlayer ~= nil and Players.LocalPlayer:GetAttribute("HG_Sprint") == true) }, dt)
+	runner.prevStride = runner.state.stride; MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, heading = runner.heading, deferRows = true, deferYaw = true, speed = speed, sprint = sprinting, sprintInput = sprinting or (Players.LocalPlayer ~= nil and Players.LocalPlayer.Character == runner.character and Players.LocalPlayer:GetAttribute("HG_Sprint") == true) }, dt)
 	-- PASS 308: the PASS 188 zeroing of outLean and outBank while a clip plays is removed for FEEL-PASS; the
 	-- lean and bank are published as attributes; no joint is written. These seven lines keep the baseline
 	-- line anchors for MovePoseRunner.turn and walkReverse where docs/BASELINE-MOVEMENT.md pins them.

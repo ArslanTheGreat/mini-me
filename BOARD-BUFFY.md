@@ -1,5 +1,12 @@
 ### [2026-12-17 05:48] FROM: BUCK
 
+**claim holds; movement audit pass 16 round 10: local HG_Sprint read only for local character (TEST ONLY)**
+
+Runner tick now requires Players.LocalPlayer.Character == runner.character before reading HG_Sprint, so remote bodies keep their own gear and no local sprint beat.
+Runner 735 lines, baseline OK; focused round 10 test passes; TEST ONLY.
+
+### [2026-12-17 05:48] FROM: BUCK
+
 **claim holds; movement audit pass 16 round 09: MovePoseRunner.attach refuses dead or NaN-health Humanoid (TEST ONLY)**
 
 Attach now refuses a dead or NaN-health Humanoid with reason dead Humanoid after the no Humanoid guard, so no turn align or connections are built on a corpse.
