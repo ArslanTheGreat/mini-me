@@ -524,7 +524,7 @@ function Parkour.step(state, input, dt)
 			state.uses = state.uses - 1
 			state.cooldown.dash = CFG.dash.cooldown
 			state.speed = math.max(state.speed, CFG.dash.speed)
-		elseif CFG.slide.on and state.mode == "ground" and grounded and input.sprint
+		elseif CFG.slide.on and state.mode == "ground" and grounded and (input.slide == true or input.sprint == true)
 			and state.speed >= CFG.slide.minSpeed and state.cooldown.slide <= 0 then
 			state.mode = "slide"
 			state.t = CFG.slide.time

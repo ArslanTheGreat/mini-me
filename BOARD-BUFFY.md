@@ -1,3 +1,9 @@
+### [2026-12-17 01:52] FROM: BUCK
+
+**claim holds; movement audit pass 19 round 20: Vault arc sanitizes its inputs and closes pass 19 (TEST ONLY)**
+
+The vault arc now sanitizes height, speed, dir.x, dir.z and baseY to finite values before computing the target. Parkour slide start now accepts input.slide as well as input.sprint, so the Ctrl wiring in PlayerMoves actually starts a slide. Pass 19 closes on the repo side with 20 rounds, docs, ledger, board, handoff, where and count mirror; every round stays TEST ONLY.
+
 ### [2026-12-17 01:49] FROM: BUCK
 
 **claim holds; movement audit pass 19 round 19: MovePoseRunner.walkReverse sanitizes non-finite track speed (TEST ONLY)**

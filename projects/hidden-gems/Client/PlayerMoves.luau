@@ -812,14 +812,19 @@ local function stepSprint(dt)
 		local dtV = dt or 0
 		local remain = math.max(0, parkourVault.duration - parkourVault.elapsed)
 		local stepDt = math.min(dtV, remain)
+		local vaultHeight = tonumber(parkourVault.height) or Parkour.CFG.vault.rise; if vaultHeight ~= vaultHeight or math.abs(vaultHeight) == math.huge or vaultHeight < 0 then vaultHeight = Parkour.CFG.vault.rise end
+		local vaultSpeed = tonumber(parkourVault.speed) or Parkour.CFG.vault.speed; if vaultSpeed ~= vaultSpeed or math.abs(vaultSpeed) == math.huge or vaultSpeed < 0 then vaultSpeed = Parkour.CFG.vault.speed end
+		local vaultDirX = tonumber(parkourVault.dir.x) or 0; if vaultDirX ~= vaultDirX or math.abs(vaultDirX) == math.huge then vaultDirX = 0 end
+		local vaultDirZ = tonumber(parkourVault.dir.z) or -1; if vaultDirZ ~= vaultDirZ or math.abs(vaultDirZ) == math.huge then vaultDirZ = -1 end
+		local vaultBaseY = tonumber(parkourVault.baseY) or root.Position.Y; if vaultBaseY ~= vaultBaseY or math.abs(vaultBaseY) == math.huge then vaultBaseY = root.Position.Y end
 		if stepDt > 0 then
 			parkourVault.elapsed = parkourVault.elapsed + stepDt
 			local u = math.clamp(parkourVault.elapsed / parkourVault.duration, 0, 1)
-			local rise = (parkourVault.height + 0.2) * math.sin(math.pi * u)
+			local rise = (vaultHeight + 0.2) * math.sin(math.pi * u)
 			local target = Vector3.new(
-				root.Position.X + parkourVault.dir.x * parkourVault.speed * stepDt,
-				parkourVault.baseY + rise,
-				root.Position.Z + parkourVault.dir.z * parkourVault.speed * stepDt)
+				root.Position.X + vaultDirX * vaultSpeed * stepDt,
+				vaultBaseY + rise,
+				root.Position.Z + vaultDirZ * vaultSpeed * stepDt)
 			root.CFrame = root.CFrame + (target - root.Position)
 			root.AssemblyLinearVelocity = Vector3.zero
 		end

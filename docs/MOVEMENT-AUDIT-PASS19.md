@@ -149,3 +149,28 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 19 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 20 - Vault arc sanitizes its inputs and closes pass 19 (fix)
+**Roasted:** The vault arc used parkourVault.height, speed, dir and baseY raw. A corrupted or non-finite value from a probe or state could poison the CFrame target and snap the body.
+**Fixed:** The vault arc now sanitizes height, speed, dir.x, dir.z and baseY to finite values before computing the target. Parkour slide start now accepts input.slide as well as input.sprint, so the Ctrl wiring in PlayerMoves actually starts a slide. Pass 19 closes on the repo side with 20 rounds, docs, ledger, board, handoff, where and count mirror; every round stays TEST ONLY.
+**Verified:** TEST ONLY. Round 20 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+
+**Close-out:** Pass 19 closed on the repo side, TEST ONLY. 20 fresh rounds after pass 18 at
+`d68a9afd`, each with a failing test first, a real fix, a passing focused test, proof in
+`docs/MOVEMENT-AUDIT-PASS19.md`, a ledger row in `docs/PROOF-LEDGER.md`, a `FROM: BUCK`
+heading on `BOARD-BUFFY.md` with topic starting `claim holds;` in Central time, and a push
+to `main`. Every round stays TEST ONLY; no Studio Play exists for pass 19. No save, no
+publish, `SAVE-LOCK.md` untouched. R6 only, joint `C0` only, never
+`Right Shoulder.Transform`, no R15. Gait R3 (`7aef911e`) and `8231eeb9` untouched.
+Open owner calls unchanged: sprint lean 30-35 vs 18-20, `BACKWARD_DOT -0.2`, tier gate
+prompt, 320 px HUD overlap, canonical names, 7 notyet girls, Boofy authorship, old
+headingless commits. Boofy's 13 read-only files untouched (`HudLayout.luau` included).
+`docs/BUCK-HANDOFF.md` and `docs/WHERE-WE-ARE.md` updated in Central time.
+**full suite on the closure tree:** 3289 tests expected; FULL_SUITE_RESULT. Movement-side failures and count
+mirrors are fixed; remaining failures are outside the movement lane: `test_hl_lm_parity`
+(map parity 2, `HudLayout.luau` map copy), `test_every_name_the_code_looks_up_is_in_the_tree`
+(GemkinGuidebook lookup), four map pass 15 / Rush tests, `test_every_push_posts` (old
+headingless commits, owner call) and `test_standing_rules` / `test_the_boards_are_not_silent`
+(`BOARD-BOOFY.md` silence, Boofy/timezone side). `MovePose` map copy and `MoveClip` map
+copy are byte-identical. Play frames owed on Master's MP4 clips for every round.

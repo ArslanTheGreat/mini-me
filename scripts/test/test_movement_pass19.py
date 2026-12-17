@@ -230,3 +230,46 @@ class MovementPass19Test(unittest.TestCase):
         self.assertIn("local speed = tonumber(track.Speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end", r)
         self.assertEqual(735, len(self.runner_lines))
         self.baseline_ok()
+
+    def test_round20_vault_arc_sanitizes_and_close_out(self) -> None:
+        m = self.moves
+        for needle in ("local vaultHeight = tonumber(parkourVault.height) or Parkour.CFG.vault.rise", "local vaultSpeed = tonumber(parkourVault.speed) or Parkour.CFG.vault.speed", "local vaultDirX = tonumber(parkourVault.dir.x) or 0", "local vaultDirZ = tonumber(parkourVault.dir.z) or -1", "local vaultBaseY = tonumber(parkourVault.baseY) or root.Position.Y"):
+            self.assertIn(needle, m)
+        self.assertIn("(input.slide == true or input.sprint == true)", self.parkour)
+        self.same_map_copy(MOVES, MAP_MOVES)
+        self.same_map_copy(PARKOUR, MAP_PARKOUR)
+        self.baseline_ok()
+        text = self.report()
+        rounds = list(re.finditer(r"^### Round (\d{2}) - .+$", text, re.M))
+        self.assertEqual([f"{i:02d}" for i in range(1, 21)], [m.group(1) for m in rounds])
+        for index, match in enumerate(rounds):
+            end = rounds[index + 1].start() if index + 1 < len(rounds) else len(text)
+            block = text[match.start():end]
+            for label in ("**Roasted:**", "**Fixed:**", "**Verified:**", "**New problems:**", "TEST ONLY"):
+                self.assertIn(label, block, f"round {match.group(1)} misses {label}")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        match = re.search(r"# (\d+) tests, stdlib only", readme)
+        self.assertIsNotNone(match)
+        count = int(match.group(1))
+        self.assertGreaterEqual(count, 3229)
+        self.assertEqual(1, len(re.findall(r"^# \d+ tests, stdlib only", readme, re.M)))
+        self.assertIn(str(count), text)
+        for needle in ("closed on the repo side", "TEST ONLY", "no Studio Play", "Play frames", "BASELINE OK", "735", "535/536", "193/194", "8231eeb9", "BACKWARD_DOT", "30-35", "18-20", "R6", "C0", "Right Shoulder.Transform", "NaN", "MovePose map copy", "MoveClip", "test_hl_lm_parity", "test_every_push_posts", "test_standing_rules", "HudLayout.luau", "outside", "full suite", "docs/BUCK-HANDOFF.md", "docs/WHERE-WE-ARE.md"):
+            self.assertIn(needle, text)
+        ledger = LEDGER.read_text(encoding="utf-8")
+        rows = re.findall(r"^\| movement pass 19 \| ([0-9a-z]+) \|", ledger, re.M)
+        for number in range(1, 21):
+            self.assertTrue(f"{number:02d}" in rows or str(number) in rows, f"missing ledger row {number}")
+        self.assertGreaterEqual(len(rows), 20)
+        board = BOARD.read_text(encoding="utf-8")
+        self.assertIn("FROM: BUCK", board)
+        self.assertIn("claim holds; movement audit pass 19", board.lower())
+        handoff = HANDOFF.read_text(encoding="utf-8")[:3500]
+        self.assertIn("Movement audit pass 19", handoff)
+        self.assertIn("closed", handoff.lower())
+        self.assertIn("Central", handoff)
+        where = WHERE.read_text(encoding="utf-8")[:3500]
+        self.assertIn("Movement audit pass 19", where)
+        self.assertIn("closed", where.lower())
+        test_text = Path(__file__).read_text(encoding="utf-8")
+        self.assertEqual(20, len(re.findall(r"^    def test_round\d{2}_", test_text, re.M)))
