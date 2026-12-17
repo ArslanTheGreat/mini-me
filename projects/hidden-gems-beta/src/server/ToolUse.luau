@@ -85,11 +85,21 @@ local JOBS = {
 			print(string.format("[ToolUse] %s bandage: no Humanoid, nothing healed", player.Name))
 			return false
 		end
-		if hum.Health <= 0 then
+		-- Pass 20 round 3: a non-number, NaN or infinite Health must not error or poison the heal.
+		local hp = tonumber(hum.Health)
+		if not hp or hp ~= hp or math.abs(hp) == math.huge then
+			print(string.format("[ToolUse] %s bandage: bad health, nothing healed", player.Name))
+			return false
+		end
+		if hp <= 0 then
 			print(string.format("[ToolUse] %s bandage: already down, nothing healed", player.Name))
 			return false
 		end
-		hum.Health = math.min(hum.MaxHealth, hum.Health + 25)
+		local maxHealth = tonumber(hum.MaxHealth)
+		if not maxHealth or maxHealth ~= maxHealth or maxHealth <= 0 or math.abs(maxHealth) == math.huge then
+			maxHealth = 100
+		end
+		hum.Health = math.min(maxHealth, hp + 25)
 		setFor(player, "Bandaged", 8)
 		print(string.format("[ToolUse] %s bandage heals 25, health now %.0f", player.Name, hum.Health))
 		return true

@@ -1,5 +1,12 @@
 ### [2026-12-17 23:25] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 3: ToolUse bandage sanitizes Health and MaxHealth (TEST ONLY)**
+
+ToolUse bandage job now reads Health and MaxHealth as finite numbers before the dead check and heal, falling back to 100 max.
+Round 03 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:25] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 2: ToolUse replaces a non-RemoteEvent tool remote (TEST ONLY)**
 
 ToolUse.start now destroys a same-named non-RemoteEvent HG_ToolUse child and creates a real RemoteEvent before OnServerEvent.
