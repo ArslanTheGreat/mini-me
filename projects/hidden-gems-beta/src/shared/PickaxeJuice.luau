@@ -120,6 +120,15 @@ function PickaxeJuice.on(name: string): boolean
 	return PickaxeJuice.CONFIG[name] == true
 end
 
+-- Pickaxe feel pass 1: a finite positive timer from CONFIG, or the fallback when the value is bad.
+function PickaxeJuice.linger(name: string, fallback: number): number
+	local value = tonumber(PickaxeJuice.CONFIG[name])
+	if not value or value ~= value or value <= 0 or math.abs(value) == math.huge then
+		return fallback
+	end
+	return value
+end
+
 function PickaxeJuice.profile(pick): any
 	local n = tonumber(pick)
 	-- Pass 10 round 3: NaN or infinite pick ids fall back to the first profile.

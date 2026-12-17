@@ -1,5 +1,12 @@
 ### [2026-12-17 12:38] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 19: shared linger timer helper (TEST ONLY)**
+
+Fault: effect timers parsed raw CONFIG values without one shared finite fallback. Fix: PickaxeJuice.linger(name, fallback) accepts only a finite positive number from CONFIG and returns the fallback otherwise; impactFrameFlash reads impactFrameSeconds through Juice.linger with a 0.06 fallback and uses that value for the tween and the hide timer.
+Focus test test_pickaxe_anim_pass1_round19 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:38] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 18: stale tool guard and safe calls (TEST ONLY)**
 
 Fault: a stale impact for a tool no longer parented to the character could still play hit juice, and a failing new effect could abort the rest of the hit. Fix: onImpact drops state.tool and returns when the tool is not parented to the character; a shared runFx helper wraps slash, sparks and impact frame in pcall and prints a named failure instead of aborting the hit.

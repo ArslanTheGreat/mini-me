@@ -112,3 +112,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round18.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 19 — shared linger timer helper
+- Fault: effect timers parsed raw CONFIG values without one shared finite fallback.
+- Fix: PickaxeJuice.linger(name, fallback) accepts only a finite positive number from CONFIG and returns the fallback otherwise; impactFrameFlash reads impactFrameSeconds through Juice.linger with a 0.06 fallback and uses that value for the tween and the hide timer.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round19.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

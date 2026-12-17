@@ -524,6 +524,7 @@ local function impactFrameFlash()
 		return
 	end
 	table.insert(impactTimes, now)
+	local seconds = Juice.linger("impactFrameSeconds", 0.06)
 	state.impactToken += 1
 	local token = state.impactToken
 	impactFrame.Visible = true
@@ -532,8 +533,8 @@ local function impactFrameFlash()
 	impactTint.Contrast = CONFIG.impactFrameContrast
 	impactTint.Saturation = CONFIG.impactFrameSaturation
 	impactTint.Enabled = true
-	TweenService:Create(impactFrame, TweenInfo.new(CONFIG.impactFrameSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
-	task.delay(CONFIG.impactFrameSeconds, function()
+	TweenService:Create(impactFrame, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
+	task.delay(seconds, function()
 		if state.impactToken ~= token then
 			return
 		end
