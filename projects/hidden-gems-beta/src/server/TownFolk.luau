@@ -175,6 +175,7 @@ local FOLK = {
 		role = "walk",
 		area = "street",
 		face = "bright",
+		speed = 4.2,
 		x = 4100,
 		z = 800,
 		face = Vector3.new(4100, 0, 780),
@@ -203,6 +204,7 @@ local FOLK = {
 		role = "walk",
 		area = "street",
 		face = "round",
+		speed = 4.9,
 		x = 4012,
 		z = 800,
 		face = Vector3.new(4012, 0, 778),
@@ -464,7 +466,7 @@ function TownFolk.start()
 		if cfg.role == "sit" then
 			People.sit(model, look * CFrame.new(0, -1.2, 0))
 		elseif cfg.loop and loopPath then
-			People.walkLoop(model, loopPath, 4.5)
+			People.walkLoop(model, loopPath, cfg.speed or 4.5)
 		else
 			People.stand(model, look)
 		end

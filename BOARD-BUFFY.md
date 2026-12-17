@@ -1,5 +1,12 @@
 ### [2026-12-17 14:51] FROM: BUCK
 
+**claim holds; NPC pass 4 v794 round 06: trail speed variety (TEST ONLY)**
+
+both town walkers moved at the same 4.5 speed because TownFolk passed a constant and configs had no speed. Fix: walker_one and walker_two get 4.2 and 4.9 speed values passed to People.walkLoop.
+test_npc_pass4_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
 **claim holds; NPC pass 4 v794 round 05: walk head bob (TEST ONLY)**
 
 walking NPCs held their neck C0 flat through every step. Fix: animateWalk bobs the neck with C0 by the step swing.

@@ -1368,3 +1368,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 4 v794 | 03 | Fault: idle NPCs kept both hip joints exactly at rest and looked stiff. Fix: animateIdle adds a small C0 hip roll sway that returns to center. | pending | TEST ONLY |
 | npc pass 4 v794 | 04 | Fault: idle NPCs stared straight ahead when no player was near. Fix: animateIdle scans the head slowly left and right with neck C0 when no player is in range. | pending | TEST ONLY |
 | npc pass 4 v794 | 05 | Fault: walking NPCs held their neck C0 flat through every step. Fix: animateWalk bobs the neck with C0 by the step swing. | pending | TEST ONLY |
+| npc pass 4 v794 | 06 | Fault: both town walkers moved at the same 4.5 speed because TownFolk passed a constant and configs had no speed. Fix: walker_one and walker_two get 4.2 and 4.9 speed values passed to People.walkLoop. | pending | TEST ONLY |
