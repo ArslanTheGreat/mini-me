@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 15 ROUND 05
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass15_round05.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round05  # before fix
+F
+======================================================================
+FAIL: test_attach_refuses_hidden_handle (scripts.test.test_pickaxe_pass15_round05.PickaxePass15Round05Test.test_attach_refuses_hidden_handle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass15_round05.py", line 18, in test_attach_refuses_hidden_handle
+    self.assertIn(guard, fn)
+AssertionError: 'if (handle.Transparency or 0) >= 1 or (handle.LocalTransparencyModifier or 0) >= 1 then' not found in 'function PickaxeSwing.attach(tool, character)\n\tif not character or not tool or not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\treturn nil\n\tend\n\t\n\tif not character.Parent then\n\t\treturn nil\n\tend\n\t\n\tif tool.Enabled == false then\n\t\treturn nil\n\tend\n\t\n\tif tool.Parent ~= character then\n\t\treturn nil\n\tend\n\tlocal handle = tool:FindFirstChild("Handle")\n\tif not handle or not handle:IsA("BasePart") then\n\t\treturn nil\n\tend\n\tlocal joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)\n\tif joint and anchors[character] == nil then\n\t\tanchors[character] = joint.C0\n\tend\n\t\n\tif joint and (not finiteCFrame(joint.C0) or not finiteCFrame(anchors[character])) then\n\t\tanchors[character] = nil\n\t\treturn nil\n\tend\n\treturn joint\nend\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round05  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p15_pickaxe.py 5  # after fix
+----------------------------------------------------------------------
+Ran 488 tests in 0.413s
+
+OK

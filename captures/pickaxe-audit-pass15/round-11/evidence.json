@@ -1,0 +1,38 @@
+{
+  "pass": 15,
+  "round": 11,
+  "title": "PickaxeSwing.release refuses non-finite live WalkSpeed or JumpPower",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "release re-read live WalkSpeed and JumpPower to keep stance changes, but a NaN or infinite live value poisoned the restored field instead of using the swing-start snapshot.",
+  "fix": "release snapshots the start WalkSpeed and JumpPower before re-reading live values and falls back to the finite snapshot when a live field is non-number or non-finite.",
+  "test_file": "scripts/test/test_pickaxe_pass15_round11.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass15_round11",
+  "pickaxe_tests": 494,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 494 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass15/round-11/checks.log",
+    "captures/pickaxe-audit-pass15/round-11/evidence.json",
+    "captures/pickaxe-audit-pass15/round-11/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+    "projects/hidden-gems/Shared/PickaxeSwing.luau",
+    "scripts/test/test_pickaxe_pass15_round11.py"
+  ]
+}

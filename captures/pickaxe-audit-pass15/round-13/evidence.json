@@ -1,0 +1,38 @@
+{
+  "pass": 15,
+  "round": 13,
+  "title": "PickaxeSwing.attach does not anchor a sprint-wind-posed shoulder",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "Attaching mid-sprint captured the right shoulder C0 while MoveFeel's sprint wind still posed it, so the swing rest anchor and release restored the wind pose instead of the rest pose.",
+  "fix": "PickaxeSwing.attach now returns nil without capturing an anchor when HG_RunArmsWeight is a finite value above 0.002, letting playR6 capture the shoulder after MoveFeel restores the right arm for a carried tool.",
+  "test_file": "scripts/test/test_pickaxe_pass15_round13.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass15_round13",
+  "pickaxe_tests": 496,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 496 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass15/round-13/checks.log",
+    "captures/pickaxe-audit-pass15/round-13/evidence.json",
+    "captures/pickaxe-audit-pass15/round-13/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+    "projects/hidden-gems/Shared/PickaxeSwing.luau",
+    "scripts/test/test_pickaxe_pass15_round13.py"
+  ]
+}

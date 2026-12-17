@@ -81,6 +81,11 @@ local function carryBasis(): CFrame
 	local rawAxis = if headValid then rawHead.Unit else nil
 	local headClear = rawAxis ~= nil and rawAxis.Y > 0.1 and rawAxis.Z > -0.05
 	local headAxis = if headClear then rawAxis else Vector3.new(0.25, 0.86, 0.44).Unit
+	-- Pass 15 round 2: a sideways or shallow head direction would cross the head or lens; keep the up-back envelope.
+	local headEnvelope = headAxis.Y >= 0.55 and headAxis.Z >= 0.15 and math.abs(headAxis.X) <= 0.55
+	if not headEnvelope then
+		headAxis = Vector3.new(0.25, 0.86, 0.44).Unit
+	end
 	local buttAxis = -headAxis
 	local tipsAxis = Vector3.new(0, 0, 1) - headAxis * headAxis.Z
 	if tipsAxis.Magnitude < 0.01 then
@@ -97,6 +102,11 @@ function PickaxeCarry.carryHandleCFrame(): CFrame
 	local offsetMag = if offset then offset.Magnitude else 0
 	local offsetValid = ok and offset and isFiniteNumber(offsetMag) and offsetMag <= 3
 	local safeOffset = if offsetValid then offset else Vector3.new(0.35, 0.75, 0.65)
+	-- Pass 15 round 1: a far-side, behind or buried offset would clip the camera and shoulder; keep an envelope.
+	local offsetAxisValid = safeOffset.X >= -0.1 and safeOffset.X <= 1.2 and safeOffset.Y >= 0 and safeOffset.Y <= 1.6 and safeOffset.Z >= 0.1 and safeOffset.Z <= 1.4
+	if not offsetAxisValid then
+		safeOffset = Vector3.new(0.35, 0.75, 0.65)
+	end
 	return CFrame.new(safeOffset) * carryBasis()
 end
 
@@ -350,6 +360,7 @@ function PickaxeCarry.step(dt)
 	end
 	-- Pass 12 round 9: a NaN or infinite arm or torso CFrame must not write a broken sling C0.
 	if not finiteCFrame(st.arm.CFrame) or not finiteCFrame(st.torso.CFrame) then
+		st.carrying = false
 		joint.C0 = st.restC0
 		character:SetAttribute("HG_PickCarry", 0)
 		character:SetAttribute("HG_PickCarryState", "grip")
@@ -357,12 +368,22 @@ function PickaxeCarry.step(dt)
 	end
 	-- Pass 12 round 10: a NaN or infinite joint C1 must not write a broken sling C0.
 	if not finiteCFrame(joint.C1) then
+		st.carrying = false
 		joint.C0 = st.restC0
 		character:SetAttribute("HG_PickCarry", 0)
 		character:SetAttribute("HG_PickCarryState", "grip")
 		return
 	end
 	local carryC0 = st.arm.CFrame:Inverse() * st.torso.CFrame * PickaxeCarry.carryHandleCFrame() * joint.C1
+	-- Pass 15 round 3: huge finite arm/torso/joint inputs can overflow the product; never lerp a non-finite C0.
+	if not finiteCFrame(carryC0) then
+		st.weight = 0
+		st.carrying = false
+		joint.C0 = st.restC0
+		character:SetAttribute("HG_PickCarry", 0)
+		character:SetAttribute("HG_PickCarryState", "grip")
+		return
+	end
 	joint.C0 = st.restC0:Lerp(carryC0, eased)
 	local pose = if weight <= 0 then "grip" elseif target == 1 and weight >= 1 then "carry" elseif target == 1 then "blend" else "swing"
 	character:SetAttribute("HG_PickCarry", weight)

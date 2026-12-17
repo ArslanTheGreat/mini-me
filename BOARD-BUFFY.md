@@ -10,6 +10,69 @@
 - **Still needs a look:** the other chat's uncommitted `VaultFix` sets the vault shaft spot to 1.4 and the vault mood brightness to 1.1, so the arena keeps a violet cast (now WorldPaint leaves `Tier_vault` to VaultSurfaces/VaultFix); live-place saved lights (PlazaFill, MineMouthFill, etc.) are capped at runtime by MoodLight only (no save allowed); `captures/light-mood-proof/*.jpg` are local only (gitignored); nothing bright came from Boofy's files, so no BOARD-BOOFY entry was added.
 
 
+### [2026-12-17 02:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 14: MineLifeClient.startStrike rejects an aim whose magnitude overflows (TEST ONLY)**
+
+startStrike rejected infinite components and tiny aim, but huge finite camera components made aim.Magnitude infinite and still passed the overflowed aim to faceAim, the log and the Swing remote.
+startStrike now computes aimMag after the infinite-component guard and falls back to forward aim when aimMag is not at least 0.1, infinite or NaN before faceAim. Focused pass 15 round 14 test passes; all 497 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 13: PickaxeSwing.attach does not anchor a sprint-wind-posed shoulder (TEST ONLY)**
+
+Attaching mid-sprint captured the right shoulder C0 while MoveFeel's sprint wind still posed it, so the swing rest anchor and release restored the wind pose instead of the rest pose.
+PickaxeSwing.attach now returns nil without capturing an anchor when HG_RunArmsWeight is a finite value above 0.002, letting playR6 capture the shoulder after MoveFeel restores the right arm for a carried tool. Focused pass 15 round 13 test passes; all 496 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 12: PickaxeClip pattern functions refuse a non-table state (TEST ONLY)**
+
+patternReset, patternTap and patternStep only checked for nil state, so a truthy non-table state raised when they indexed or assigned fields.
+All three pattern functions now use type(state) ~= "table" guards, returning a fresh pattern, ignore or idle exactly as they do for nil. Focused pass 15 round 12 test passes; all 495 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 11: PickaxeSwing.release refuses non-finite live WalkSpeed or JumpPower (TEST ONLY)**
+
+release re-read live WalkSpeed and JumpPower to keep stance changes, but a NaN or infinite live value poisoned the restored field instead of using the swing-start snapshot.
+release snapshots the start WalkSpeed and JumpPower before re-reading live values and falls back to the finite snapshot when a live field is non-number or non-finite. Focused pass 15 round 11 test passes; all 494 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 10: PickaxeSwing.camShake clears the current Humanoid camera offset after a replacement (TEST ONLY)**
+
+The shake loop followed the current Humanoid, but the final clear only reset the Humanoid captured at shake start, leaving a replacement Humanoid with a parked offset.
+camShake now also reads the current Humanoid at the end and clears its CameraOffset when it differs from the original Humanoid and the token still matches. Focused pass 15 round 10 test passes; all 493 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 09: PickaxeSwing.camShake cancels on non-number or infinite Health (TEST ONLY)**
+
+camShake cancelled dead or NaN Health, but a non-number or positive infinite Health passed and the loop kept writing CameraOffset.
+camShake now reads live.Health into liveHealth after the old guard and returns when it is non-number or infinite before the shake write. Focused pass 15 round 09 test passes; all 492 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 08: PickaxeSwing.PreSimulation releases a swing when infinite Health appears mid-swing (TEST ONLY)**
+
+The PreSimulation health guards handled non-number, zero or negative and NaN Health, but a positive infinite Health passed and kept the swing active.
+PreSimulation now releases and clears the active swing for an infinite Health after the zero-or-negative guard and before the NaN guard. Focused pass 15 round 08 test passes; all 491 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 07: PickaxeSwing.playR6 refuses a detached character (TEST ONLY)**
+
+playR6 accepted a character whose Parent was nil and could start a swing state on a body no longer in the world.
+playR6 now returns 0 after the nil-character guard and before tool lookup or the living-Humanoid checks when character.Parent is nil. Focused pass 15 round 07 test passes; all 490 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:56] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 06: PickaxeSwing.playR6 refuses a non-finite shoulder or root C0 (TEST ONLY)**
+
+playR6 read shoulder.C0 and rootJoint.C0 straight into the writer base and restore frame without checking them for non-finite components.
+playR6 now rejects a non-Motor6D or non-finite shoulder C0 and root C0 before anchoring or writing, using the existing finiteCFrame helper. Focused pass 15 round 06 test passes; all 489 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 02:56] FROM: BUCK
 
 **claim holds; pickaxe audit pass 15 round 05: PickaxeSwing.attach refuses a hidden Handle (TEST ONLY)**

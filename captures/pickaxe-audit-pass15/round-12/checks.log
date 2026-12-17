@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 15 ROUND 12
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass15_round12.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round12  # before fix
+F
+======================================================================
+FAIL: test_pattern_functions_refuse_non_table_state (scripts.test.test_pickaxe_pass15_round12.PickaxePass15Round12Test.test_pattern_functions_refuse_non_table_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass15_round12.py", line 21, in test_pattern_functions_refuse_non_table_state
+    self.assertNotIn("if not state then", fn)
+AssertionError: 'if not state then' unexpectedly found in 'function PickaxeClip.patternReset(state)\n\tif not state then\n\t\treturn PickaxeClip.newPattern()\n\tend\n\tstate.nextStage = 1\n\tstate.activeStage = 0\n\tstate.elapsed = 0\n\tstate.idle = 0\n\tstate.loops = 0\n\tstate.resets = 0\n\tstate.lastAction = "reset"\n\treturn state\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round12  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p15_pickaxe.py 12  # after fix
+----------------------------------------------------------------------
+Ran 495 tests in 0.420s
+
+OK

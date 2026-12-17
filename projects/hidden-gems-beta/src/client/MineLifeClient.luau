@@ -413,6 +413,11 @@ local function startStrike(stage: number)
 	if aim.X == math.huge or aim.X == -math.huge or aim.Y == math.huge or aim.Y == -math.huge or aim.Z == math.huge or aim.Z == -math.huge then
 		aim = Vector3.new(0, 0, -1)
 	end
+	-- Pass 15 round 14: huge finite aim components can overflow Magnitude to infinity; fall back before faceAim.
+	local aimMag = aim.Magnitude
+	if not (aimMag >= 0.1) or aimMag == math.huge or aimMag ~= aimMag then
+		aim = Vector3.new(0, 0, -1)
+	end
 	-- PASS 337: face the body along the flat camera aim before the swing, so the torso faces the
 	-- seam the hit uses (Play shot 11 had body dot seam -0.1653 while camera aim dot seam was 0.94).
 	PickaxeSwing.faceAim(ch, aim)

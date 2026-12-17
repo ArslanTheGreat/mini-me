@@ -1,0 +1,25 @@
+"""Pass 15 round 5: PickaxeSwing.attach refuses a hidden Handle."""
+from __future__ import annotations
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def code_only(text: str) -> str:
+    return "\n".join(line.split("--", 1)[0] for line in text.splitlines())
+
+
+class PickaxePass15Round05Test(unittest.TestCase):
+    def test_attach_refuses_hidden_handle(self) -> None:
+        code = code_only((ROOT / "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau").read_text(encoding="utf-8"))
+        fn = code[code.index("function PickaxeSwing.attach(tool, character)"):code.index("function PickaxeSwing.detach(_tool, character)")]
+        guard = "if (handle.Transparency or 0) >= 1 or (handle.LocalTransparencyModifier or 0) >= 1 then"
+        self.assertIn(guard, fn)
+        self.assertIn("return nil", fn[fn.index(guard):])
+        self.assertLess(fn.index('if not handle or not handle:IsA("BasePart") then'), fn.index(guard))
+        self.assertLess(fn.index(guard), fn.index("anchors[character] = joint.C0"))
+
+
+if __name__ == "__main__":
+    unittest.main()
