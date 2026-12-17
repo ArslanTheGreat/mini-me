@@ -90,3 +90,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** land on stairs, grass and stone; landing surface, dust and crater are unchanged. A probe non-finite root position skips the landing surface with no error and no NaN ray.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 13 - FootDust contactFrames rejects non-finite gait phases (fix)
+**Roasted:** contactFrames passed prev and curr straight into crossed. A NaN or infinite phase made every comparison false and missed both contacts; a string phase raised on comparison. The step phase could then stay silent for that frame.
+**Fixed:** contactFrames now returns false, false for a non-number, NaN or infinite prev or curr before computing the contact ratios. Normal phase crossings still return the right-foot and left-foot booleans.
+**Verified:** TEST ONLY. Round 13 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk and sprint; right and left footsteps still fire at phase 0.25 and 0.75. A probe NaN or inf step phase skips that frame's contacts with no error.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

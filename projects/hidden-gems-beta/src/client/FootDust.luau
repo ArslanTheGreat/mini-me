@@ -183,6 +183,8 @@ end
 
 -- The two contacts in one gait cycle: right foot at frame 6 of 24 (phase 0.25), left at 18 (phase 0.75).
 local function contactFrames(prev: number, curr: number): (boolean, boolean)
+	if type(prev) ~= "number" or prev ~= prev or math.abs(prev) == math.huge then return false, false end
+	if type(curr) ~= "number" or curr ~= curr or math.abs(curr) == math.huge then return false, false end
 	local rightAt = CONFIG.walk.contacts[1] / CONFIG.walk.frames
 	local leftAt = CONFIG.walk.contacts[2] / CONFIG.walk.frames
 	return crossed(prev, curr, rightAt), crossed(prev, curr, leftAt)

@@ -280,3 +280,21 @@ class MovementPass24Test(unittest.TestCase):
         self.assertTrue(finite((1, 2, 3)))
         self.same_map_copy("client/FootDust.luau")
         self.baseline_ok()
+
+    def test_round13_footdust_contactframes_nonfinite(self) -> None:
+        d = code(SRC / "client" / "FootDust.luau")
+        cf = self.section(d, "local function contactFrames(prev: number, curr: number)", "local function isHard")
+        self.assertIn('if type(prev) ~= "number" or prev ~= prev or math.abs(prev) == math.huge then return false, false end', cf)
+        self.assertIn('if type(curr) ~= "number" or curr ~= curr or math.abs(curr) == math.huge then return false, false end', cf)
+        def contact(prev, curr):
+            if not isinstance(prev, (int, float)) or prev != prev or abs(prev) == math.inf:
+                return (False, False)
+            if not isinstance(curr, (int, float)) or curr != curr or abs(curr) == math.inf:
+                return (False, False)
+            return (prev < 0.25 and curr >= 0.25, prev < 0.75 and curr >= 0.75)
+        self.assertEqual((False, False), contact(float("nan"), 0.3))
+        self.assertEqual((False, False), contact(0.2, math.inf))
+        self.assertEqual((True, False), contact(0.2, 0.3))
+        self.assertEqual((False, True), contact(0.7, 0.8))
+        self.same_map_copy("client/FootDust.luau")
+        self.baseline_ok()
