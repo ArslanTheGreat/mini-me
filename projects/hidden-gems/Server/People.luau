@@ -315,6 +315,14 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		warn("[People] walkLoop refused identical first two waypoints")
 		return nil
 	end
+	for index = 1, #waypoints do
+		local a = waypoints[index]
+		local b = waypoints[index % #waypoints + 1]
+		if (b - a).Magnitude < 0.01 then
+			warn("[People] walkLoop refused a zero-length waypoint segment")
+			return nil
+		end
+	end
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 	local root = model:FindFirstChild("HumanoidRootPart")
 	if not humanoid or not root or not root:IsA("BasePart") then
