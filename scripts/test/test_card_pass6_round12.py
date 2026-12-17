@@ -28,7 +28,7 @@ class CardPass6Round12(unittest.TestCase):
         )
         self.assertIn(clean, block)
         self.assertLess(block.index('revealChip.Text = "New card: '), block.index(clean))
-        self.assertLess(block.index(clean), block.index("revealChip.Visible = true"))
+        self.assertLess(block.index(clean), block.index("revealChip.Visible = not cinema.Visible"))
         self.assertIn("revealChip.Size = UDim2.fromOffset(220, 42)", body)
         self.assertEqual(block.count("local chipW ="), 1)
         self.assertEqual(CLIENT.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))

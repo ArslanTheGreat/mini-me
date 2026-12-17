@@ -536,7 +536,8 @@ function drawPageNow()
 					button.Parent = slot
 					button.Activated:Connect(function()
 						local list = { girl.id }
-						for _, id in ipairs(state.party) do
+						local party = type(state.party) == "table" and state.party or {}
+						for _, id in ipairs(party) do
 							if id ~= girl.id and #list < 3 then
 								table.insert(list, id)
 							end

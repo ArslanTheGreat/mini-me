@@ -36,7 +36,8 @@ class CardPass1Round13(unittest.TestCase):
         self.assertIn("local cardsOn = true", body)
         self.assertIn("Enum.KeyCode.B", body)
         self.assertEqual(body.count("CardArt.draw(holder"), 1, "one draw path for the floating card")
-        self.assertIn("if not cardsOn then\n\t\t\treturn\n\t\tend", body)
+        self.assertIn("local show = cardsOn and not overlayOpen()", body)
+        self.assertIn("if not show then\n\t\t\treturn\n\t\tend", body)
         self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
 
 
