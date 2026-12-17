@@ -1,0 +1,153 @@
+{
+  "round": 13,
+  "place_id": 102583151469622,
+  "place_name": "Hidden Gems BETA",
+  "saved": {
+    "method": "save_place",
+    "ack": {
+      "location": "TeamCreate",
+      "status": "Saved",
+      "version": 784,
+      "message": "Saved to Roblox."
+    },
+    "previous_saved_version": 781,
+    "saves_this_round": 1,
+    "published_version": 681,
+    "published_changed": false,
+    "edit_placeversion_property_after_save": 784
+  },
+  "repo": {
+    "commit": "origin round 13 close commit (see git log on main)",
+    "files": [
+      "projects/hidden-gems-beta/src/client/DeepWellClient.luau",
+      "projects/hidden-gems-beta/src/client/GearPanel.luau",
+      "projects/hidden-gems-beta/src/client/GirlCompanions.luau",
+      "projects/hidden-gems-beta/src/client/GuidanceHud.luau",
+      "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+      "projects/hidden-gems-beta/src/server/PhysicalMining.luau",
+      "projects/hidden-gems-beta/src/server/VillageCavern.luau",
+      "projects/hidden-gems-beta/src/starter/FieldBag.luau"
+    ]
+  },
+  "fixes": {
+    "traveldoors": {
+      "live_root_script_enabled": false,
+      "play_root_folder_present": false,
+      "play_hg_traveldoors_rifts": 2,
+      "play_hg_traveldoors_door_parts": 0,
+      "play_legacy_prompts": 0,
+      "log": "[TravelDoors] place 102583151469622: 2 built, 0 adopted, 2 standing"
+    },
+    "waitforchild": {
+      "scripts_changed": ["BetaClient.DeepWellClient", "BetaClient.GearPanel", "BetaClient.GirlCompanions"],
+      "method": "findWait helper with FindFirstChild polling",
+      "client_log_entries_checked": 89,
+      "client_warning_or_error_lines": 0,
+      "remotes": {"DeepWellRemotes": 5, "GearRemotes": 4, "GirlCardRemotes": 5}
+    },
+    "chip_castshadow": {
+      "hitpool_chips": 15,
+      "chips_castshadow_true": 0,
+      "hitpool_dust": 4
+    },
+    "npc_prompts": {
+      "talk_prompts": 11,
+      "raw_rig_names": 0,
+      "names": ["Mica Vale", "Pippa Posy", "Marlow", "Ida", "Nell", "Sedge", "Bram", "Toby", "Rowe", "Pip", "Ottilie"]
+    },
+    "shaft_lanterns": {
+      "lanterns": 5,
+      "point_lights": 5,
+      "range": 22,
+      "brightness": 1.15,
+      "shadows": false,
+      "steps": 88,
+      "dark_steps_over_22": 0,
+      "max_nearest_light": 19.7,
+      "before": {"dark_steps_over_22": 27, "steps": 94, "max_nearest_light": 38}
+    },
+    "deep_cavern_lights": {
+      "added_lights": 4,
+      "parts": ["PoolRimE", "PoolRimS", "PoolRimW", "Ramp"],
+      "ranges": {"PoolRimE": 64, "PoolRimS": 64, "PoolRimW": 64, "Ramp": 85},
+      "brightness": 1.15,
+      "shadows": false,
+      "play_distance_to_active_light": {"PoolRimE": 0, "PoolRimS": 0, "PoolRimW": 0, "Ramp": 0},
+      "before_max": 56
+    },
+    "town_interiors": {
+      "lanterns": 9,
+      "hangers": 9,
+      "point_lights": 9,
+      "range": 40,
+      "brightness": 1.2,
+      "shadows": false,
+      "rooms": {
+        "Archive_": {"nearest_light": 8},
+        "Bank_": {"nearest_light": 8},
+        "CuttingHouse_": {"nearest_light": 7.8},
+        "Inn_": {"nearest_light": 7},
+        "Restaurant_": {"nearest_light": 8},
+        "Tavern_": {"nearest_light": 6.4},
+        "CaptainHall": {"nearest_light": 8},
+        "Exchange_": {"nearest_light": 8},
+        "GuildHall_": {"nearest_light": 8}
+      }
+    },
+    "phone_guidance_hud": {
+      "device": "iphone_17_pro",
+      "portrait": {
+        "viewport": [401, 778],
+        "quest_panel": {"x": 12, "w": 377, "r": 389, "y": 214, "h": 114},
+        "reward": {"x": 275, "w": 104, "r": 379, "h": 32},
+        "step_dot": {"x": 371, "w": 10, "r": 381},
+        "field_panel": {"x": 12, "w": 377},
+        "task1": {"text": [28, 160], "prog": [166, 230], "time": [236, 373]},
+        "bad_bounds": 0
+      },
+      "landscape": {
+        "viewport": [750, 381],
+        "quest_panel": {"x": 12, "w": 566, "r": 578, "y": 214, "h": 96},
+        "reward": {"x": 416, "w": 150, "r": 566, "h": 42},
+        "step_dot": {"x": 556, "w": 10, "r": 566},
+        "field_panel": {"x": 12, "w": 566},
+        "task1_time": {"x": 368, "r": 578},
+        "bad_bounds": 0
+      },
+      "back_to_portrait_matches_first": true,
+      "orientation_after_test": "Portrait"
+    },
+    "phone_fieldbag": {
+      "device": "iphone_17_pro",
+      "opened_by": "live module open('Gear') in Client",
+      "real_tap_simulated": false,
+      "portrait": {"panel": "342x406", "contents": "318x224", "bad_bounds": 0},
+      "landscape": {"panel": "342x303", "contents": "318x121", "bad_bounds": 0, "panel_before": "342x167", "contents_before_height": -15},
+      "back_to_portrait_matches_first": true,
+      "orientation_after_test": "Portrait"
+    },
+    "deep_well_gui": {
+      "checked_in_round_13_play": true,
+      "portrait_fit": true,
+      "banner_x": [12, 389],
+      "button_width": 337
+    }
+  },
+  "play_final": {
+    "parts": 41867,
+    "active_point_lights": 932,
+    "edit_parts_after_stop": 30711,
+    "device_simulator_restored": "default",
+    "server_errors": "none observed in final checks",
+    "client_log_bad_lines": 0,
+    "expected_studio_warnings": ["Studio DataStore preview warnings"]
+  },
+  "new_problems": [
+    "FieldBag real BAG tap and card scroll were not simulated; only the live module open layout was measured.",
+    "Interior lighting and phone HUD looks were measured by bounds and light distances, not visually reviewed in captures.",
+    "HG_DeepTrail still has 2 minor samples over 22 studs from a light.",
+    "CaptainHall lantern hangs 10 studs above the floor on a 13.6-stud rod from the high roof; check its look in Play.",
+    "Other phone screens (GearGui, Gemkin cards, shop Buy, DeepWell pull reveal) need real tap tests."
+  ],
+  "not_published": true
+}

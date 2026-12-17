@@ -1,0 +1,59 @@
+Round 13 BETA checks
+Place 102583151469622 (Hidden Gems BETA)
+
+== Save ==
+save_place returned: {"location":"TeamCreate","status":"Saved","version":784,"message":"Saved to Roblox."}
+Previous saved version: v781. Published stays v681. Saves this round: 1.
+
+== Edit readback before save ==
+travelDoorsEnabled=false; legacyRoot=false
+scripts: GuidanceHud marker true, NpcTalk displayNameFor true, VillageCavern shaft lanterns true, FieldBag compact layout true
+DeepCavern Round13CaveGlow lights: 4
+Town interiors: Interior lantern 9, Interior hanger 9
+Edit workspace parts: 30711
+Device simulator before restore: device=iphone_17_pro, orient=Portrait
+StopSimulationAsync ok; after: device=default
+
+== Play final server probe ==
+legacyScriptEnabled=false; legacyRoot=false
+HG_TravelDoors: rifts=2, doors=0
+HG_HitPool: chips=15, castshadow_true=0
+NPC prompts: total=11, raw=0; names=Mica Vale, Pippa Posy, Marlow, Ida, Nell, Sedge, Bram, Toby, Rowe, Pip, Ottilie
+CavernShaft: lanterns=5, lights=5, steps=88, dark_over_22=0, max_nearest_light=19.7
+HG_DeepCavern added lights: 4; rim/ramp nearest active light=0
+Town interiors: lanterns=9, hangers=9; floor nearest active light 6.4..8 (all 9 rooms)
+Workspace parts=41867; active PointLights=932
+
+== Play client log check ==
+LogService history entries: 89
+Lines with Infinite yield / WaitForChild / error / Stack Begin: 0
+Remote folders: DeepWellRemotes=5, GearRemotes=4, GirlCardRemotes=5
+
+== Phone UI probe (iPhone 17 Pro, Client) ==
+GuideHud Portrait 401x778:
+  QuestPanel x=12 y=214 w=377 h=114 r=389
+  Reward x=275 y=224 w=104 h=32 r=379
+  StepDot x=371 y=262 w=10 h=10 r=381
+  FieldPanel x=12 y=176 w=377 h=118 r=389
+  Task1 text x=28..160, prog x=166..230, time x=236..373
+  All inside 401; bad=0
+GuideHud LandscapeRight 750x381:
+  QuestPanel x=12 y=214 w=566 h=96 r=578
+  Reward x=416 y=241 w=150 h=42 r=566
+  StepDot x=556 y=224 w=10 h=10 r=566
+  FieldPanel x=12 y=176 w=566 h=118 r=578
+  Task1 text x=28..268, prog x=278..368, time x=368..578
+  All inside 750; bad=0
+GuideHud back to Portrait: same as first; orient=Portrait
+
+FieldBag open('Gear') via live module:
+  Portrait 401x778: Panel x=30 y=210 342x406; Contents 318x224; bad=0
+  LandscapeRight 750x381: Panel x=204 y=8 342x303; Contents 318x121; bad=0 (before patch: Panel 342x167; Contents height -15)
+  Back to Portrait: same as first; orient=Portrait
+  VirtualInputManager click attempt failed: lacks RobloxScript capability; real BAG tap not simulated.
+
+DeepWellGui earlier in round 13 Play: Portrait 401x778 fit, banner x=12..389, buttons width=337.
+
+== Notes ==
+First Play boot was interrupted by a Studio start-play MCP timeout and stopped with Studio Shift+F5; final proof uses fresh Play boots.
+Play stopped before Edit readback and save. No publish. Hollow Lanterns and Lost Meridian untouched.
