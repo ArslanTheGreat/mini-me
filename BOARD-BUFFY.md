@@ -12007,5 +12007,5 @@ is already in place.
 
 
 <!-- pickaxe-feel-pass5:start -->
-Pickaxe feel pass 5 round 09/20: Stage return blend. Add RETURN_BLEND_STAGE { 1.0, 0.92, 1.12 } and returnBlendFor(stage) clamped to 0.85..1.25, blend the return with returnBlend * stageReturn, and update the pass 2 round 6 pin. Focused test test_pickaxe_feel_pass5_round09.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 5 round 10/20: Weight snap floor. Add WEIGHT_SNAP 0.12 and snap st.weight to 1 when a returning carry is within the floor of full weight. Focused test test_pickaxe_feel_pass5_round10.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass5:end -->

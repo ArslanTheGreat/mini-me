@@ -66,3 +66,10 @@
 - Fix: Add RETURN_BLEND_STAGE { 1.0, 0.92, 1.12 } and returnBlendFor(stage) clamped to 0.85..1.25, blend the return with returnBlend * stageReturn, and update the pass 2 round 6 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round09.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 10: Weight snap floor
+
+- Fault: The carry lingered just short of weight 1 after a return, so the shoulder kept a tiny residual blend.
+- Fix: Add WEIGHT_SNAP 0.12 and snap st.weight to 1 when a returning carry is within the floor of full weight.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round10.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
