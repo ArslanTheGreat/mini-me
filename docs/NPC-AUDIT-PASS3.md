@@ -31,4 +31,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round04.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - walkers resume the path when a pause ends
+
+- **Fault / gap:** After a player pause expired, the heartbeat fell through without telling the Humanoid to move to the current waypoint, so walkers could stall. Fix: entry.paused is set with the pause and cleared on resume with MoveTo(entry.waypoints[entry.index]) and stuckFor reset.
+- **Test:** `scripts/test/test_npc_pass3_round05.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

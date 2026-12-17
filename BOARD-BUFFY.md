@@ -1,5 +1,12 @@
 ### [2026-12-17 14:12] FROM: BUCK
 
+**claim holds; NPC pass 3 v794 round 05: walkers resume the path when a pause ends (TEST ONLY)**
+
+After a player pause expired, the heartbeat fell through without telling the Humanoid to move to the current waypoint, so walkers could stall. Fix: entry.paused is set with the pause and cleared on resume with MoveTo(entry.waypoints[entry.index]) and stuckFor reset.
+test_npc_pass3_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:12] FROM: BUCK
+
 **claim holds; NPC pass 3 v794 round 04: face styles vary eyes and mouth (TEST ONLY)**
 
 People.faceOn always drew the same eye and mouth sizes, so faces did not vary by area. Fix: faceOn takes round/narrow/bright style sizing, all nine TownFolk configs carry a face style, and People.build passes cfg.face.

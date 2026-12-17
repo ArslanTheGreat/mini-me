@@ -451,12 +451,18 @@ RunService.Heartbeat:Connect(function(dt)
 		if entry.humanoid and entry.waypoints and root and root.Parent then
 			if nearest and best < 4 then
 				entry.pause = 1.2
+				entry.paused = true
 			end
 			if (entry.pause or 0) > 0 then
 				entry.pause = entry.pause - dt
 				entry.humanoid:MoveTo(root.Position)
 				animateWalk(entry, dt, false)
 			else
+			if entry.paused then
+				entry.paused = false
+				entry.humanoid:MoveTo(entry.waypoints[entry.index])
+				entry.stuckFor = 0
+			end
 			local target = entry.waypoints[entry.index]
 			if waypointOk(target) then
 				local gap = (root.Position - target).Magnitude
