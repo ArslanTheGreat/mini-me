@@ -536,13 +536,13 @@ function Probe.route()
 		return "no player"
 	end
 	-- item 2: three placements, late in the run, each one confirmed
-	for _, t in ipairs({ { "village", Vector3.new(4000, 8, 812) }, { "plinth", Vector3.new(4034, -14, 768) }, { "vault landing", Vector3.new(4376, -109, 1135) } }) do
+	for _, t in ipairs({ { "village", Vector3.new(4000, 8, 812) }, { "plinth", Vector3.new(4034, -14, 768) }, { "vault landing", Vector3.new(4360, -109, 1112) } }) do
 		local ok, attempt, at = Probe.place(player, CFrame.new(t[2]))
 		line(string.format("place %s ok=%s attempt=%d at=%s", t[1], tostring(ok), attempt,
 			at and string.format("%.1f,%.1f,%.1f", at.X, at.Y, at.Z) or "nil"))
 	end
 	-- item 3: walk from the landing to the vault plinths with no teleport
-	local landing = Vector3.new(4376, -110, 1135)
+	local landing = Vector3.new(4360, -110, 1112)
 	local okLanding, _, at = Probe.place(player, CFrame.new(landing))
 	line(string.format("route start ok=%s at=%s", tostring(okLanding), at and string.format("%.1f,%.1f,%.1f", at.X, at.Y, at.Z) or "nil"))
 	local mod = cards()
