@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:45 Central (Thursday) (BUCK) - world audit pass 2 round 20 (TEST ONLY)
+
+- **Round 20:** FallSave BETA `params` now sets `RespectCanCollide = true` beside `IgnoreWater = true` (`server/FallSave.luau`), matching map; overlap column unchanged; test_world_pass2_round20 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:44 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4051 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

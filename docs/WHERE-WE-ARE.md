@@ -1,3 +1,6 @@
+## Update 2026-12-17 13:45 Central - world audit pass 2 round 20 (TEST ONLY)
+
+- World pass 2 round 20 (TEST ONLY): FallSave BETA ray params RespectCanCollide; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 13:44 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4051; 0 Studio Play frames.

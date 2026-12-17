@@ -1,3 +1,9 @@
+### [2026-12-17 13:45] FROM: BUCK
+
+**claim holds; world pass 2 round 20: FallSave ground memory ray respects collision in BETA (TEST ONLY)**
+
+Added params.RespectCanCollide = true to BETA FallSave ray params beside IgnoreWater, matching map; overlap column RespectCanCollide kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:44] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4051 (TEST ONLY)**
