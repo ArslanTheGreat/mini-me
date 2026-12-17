@@ -77,7 +77,10 @@ local function carryBasis(): CFrame
 	-- Pass 13 round 6: a huge finite vector can overflow its magnitude; require a finite magnitude before Unit.
 	local headMag = if rawHead then rawHead.Magnitude else 0
 	local headValid = okHead and rawHead and isFiniteNumber(headMag) and headMag > 0.0001
-	local headAxis = if headValid then rawHead.Unit else Vector3.new(0.25, 0.86, 0.44).Unit
+	-- Pass 13 round 8: head stays up and back so it clears the head and camera.
+	local rawAxis = if headValid then rawHead.Unit else nil
+	local headClear = rawAxis ~= nil and rawAxis.Y > 0.1 and rawAxis.Z > -0.05
+	local headAxis = if headClear then rawAxis else Vector3.new(0.25, 0.86, 0.44).Unit
 	local buttAxis = -headAxis
 	local tipsAxis = Vector3.new(0, 0, 1) - headAxis * headAxis.Z
 	if tipsAxis.Magnitude < 0.01 then

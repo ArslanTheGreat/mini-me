@@ -1,5 +1,12 @@
 ### [2026-12-17 02:00] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 08: PickaxeCarry keeps the sling head up and back clear of the head (TEST ONLY)**
+
+carryBasis accepted any finite head direction, so a forward or downward override pointed the pickaxe head into the body, head or camera.
+carryBasis now requires the head axis to point up and back (Y > 0.1 and Z > -0.05) before using it, and falls back to the designed sling axis otherwise. Focused pass 13 round 08 test passes; all 451 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 07: PickaxeCarry caps the sling offset magnitude (TEST ONLY)**
 
 carryHandleCFrame accepted any finite CARRY_OFFSET, so a huge finite offset floated the pickaxe far from the shoulder and camera.
