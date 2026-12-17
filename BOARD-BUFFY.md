@@ -33,6 +33,38 @@ Focused test test_light_pass2_round2 3 OK (failed 1 first); test_map_pass11_roun
 DayCycle day keys 9.0/12.0/15.0: den 0.30/0.28/0.30 -> 0.34/0.35/0.34, haze 2.3/2.1/2.3 -> 2.9/3.0/2.9, decay 100,88,84 / 106,94,88 / 102,88,82 -> 84,76,72 / 86,78,72 / 84,76,70, atmo colour -> 138,128,116 / 132,122,110 / 136,126,114; BETA and map copies identical; noon brightness 1.12, exp 0.00, out 118,108,98, fog 104,96,88, warm top 214,184,152 unchanged.
 Focused test test_light_pass2_round1 4 OK (failed 2 first); test_light_mood 28 OK; test_day_cycle OK; test_map_pass11_round1 3 OK with the Luau mock now running. TEST ONLY, no Studio Play yet, no save or publish.
 
+### [2026-12-17 03:34] FROM: BUCK
+
+**claim holds; pickaxe audit pass 16 round 08: PickaxeCarry, PickaxeSwing and MineLifeClient treat Humanoid.SeatPart as seated even when Sit lags (TEST ONLY)**
+
+Seated checks looked only at Sit and PlatformStand, so a body welded to a SeatPart while Sit was still false kept carrying, started a swing or sent the contact blow.
+Carry targetFor, Swing playR6/faceAim/PreSimulation and MineLifeClient startStrike/swing/contact now also refuse or release when Humanoid.SeatPart is not nil. Focused pass 16 round 08 test passes; all 511 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+**claim holds; light pass 2 round 4: night, dawn and dusk keys hazier (density 0.34-0.36, haze 3.3-3.8) and still readable (TEST ONLY)**
+
+DayCycle KEYS: night 0.0/21.5/24.0 den 0.36 haze 3.8, pre-dawn 4.5 den 0.35 haze 3.5, dawn 6.0 den 0.36 haze 3.3, dusk 18.1 den 0.36 haze 3.4, evening 20.0 den 0.34 haze 3.4; brightness, ambient and outdoor ambient floors unchanged (night B 0.92-0.94, out min 74+, amb min 48+); BETA and map copies identical.
+Focused test test_light_pass2_round4 5 OK (failed 3 first); test_light_mood 28 OK; test_day_cycle OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:33] FROM: BUCK
+
+**claim holds; light pass 2 round 3: sun arc lowered with GeographicLatitude 52 so noon keeps warm long dusk light instead of a blue midday sky (TEST ONLY)**
+
+DayCycle apply(): Lighting.GeographicLatitude 24 -> 52 and the drift check moved to 52; the low-arc comment stays; BETA and map copies identical. Old pass 11 round 1 mock pin updated to 52.
+Focused test test_light_pass2_round3 4 OK (failed 2 first); test_map_pass11_round1 3 OK; test_day_cycle OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:26] FROM: BUCK
+
+**claim holds; light pass 2 round 2: environment diffuse and specular fill lowered to 0.20 and 0.14 with drift checks moved with them (TEST ONLY)**
+
+DayCycle apply(): Lighting.EnvironmentDiffuseScale 0.28 -> 0.20 and EnvironmentSpecularScale 0.22 -> 0.14; drift checks follow both values; BETA and map copies identical. Old pass 11 round 1 mock pins updated to 0.20/0.14 and its Luau mock test now runs on this PC (.tools/luau.exe found).
+Focused test test_light_pass2_round2 3 OK (failed 1 first); test_map_pass11_round1 3 OK (mock ran); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:26] FROM: BUCK
+
+**claim holds; light pass 2 round 1: noon air denser, hazier and warmer so the town sky stops reading as blue daylight (TEST ONLY)**
+
+DayCycle day keys 9.0/12.0/15.0: den 0.30/0.28/0.30 -> 0.34/0.35/0.34, haze 2.3/2.1/2.3 -> 2.9/3.0/2.9, decay 100,88,84 / 106,94,88 / 102,88,82 -> 84,76,72 / 86,78,72 / 84,76,70, atmo colour -> 138,128,116 / 132,122,110 / 136,126,114; BETA and map copies identical; noon brightness 1.12, exp 0.00, out 118,108,98, fog 104,96,88, warm top 214,184,152 unchanged.
+Focused test test_light_pass2_round1 4 OK (failed 2 first); test_light_mood 28 OK; test_day_cycle OK; test_map_pass11_round1 3 OK with the Luau mock now running. TEST ONLY, no Studio Play yet, no save or publish.
+
 ### [2026-12-17 03:33] FROM: BUCK
 
 **claim holds; pickaxe audit pass 16 round 07: PickaxeSwing.attach and PickaxeCarry.attach refuse a dead or non-finite Health body (TEST ONLY)**

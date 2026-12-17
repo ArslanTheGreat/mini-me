@@ -421,6 +421,11 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		print("[Swing] seated or ragdolled: no swing")
 		return 0
 	end
+	-- Pass 16 round 8: a non-nil SeatPart is seated even when Sit has not flipped yet.
+	if hum.SeatPart ~= nil then
+		print("[Swing] seated or ragdolled: no swing")
+		return 0
+	end
 	local shoulder = r6JointOf(character, PickaxeClip.R6_SHOULDER)
 	if not shoulder then
 		print("[Swing] no Right Shoulder on this rig: no swing")
@@ -606,6 +611,12 @@ RunService.PreSimulation:Connect(function(dt)
 			active[character] = nil
 			continue
 		end
+		-- Pass 16 round 8: a non-nil SeatPart ends a live swing on the next PreSimulation.
+		if hum.SeatPart ~= nil then
+			PickaxeSwing.release(character)
+			active[character] = nil
+			continue
+		end
 		-- Pass 14 round 7: a pickaxe unequipped or disabled mid-swing cancels the swing at once.
 		if not toolOf(character) then
 			PickaxeSwing.release(character)
@@ -770,6 +781,10 @@ function PickaxeSwing.faceAim(character, aim): boolean
 		return false
 	end
 	if hum and (hum.Sit == true or hum.PlatformStand == true) then
+		return false
+	end
+	-- Pass 16 round 8: a non-nil SeatPart is seated even when Sit has not flipped yet.
+	if hum and hum.SeatPart ~= nil then
 		return false
 	end
 	local root = character:FindFirstChild("HumanoidRootPart")
