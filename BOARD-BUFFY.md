@@ -7,6 +7,15 @@ test_card_pass4_round20 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 14:04] FROM: BUCK
 
+**claim holds; pickaxe feel pass 3 closed on the repo side: 20 fresh rounds, carry turn/strafe, stage swing read, hit together (TEST ONLY)**
+
+All 20 focused tests failed first then passed; proof in docs/PICKAXE-AUDIT-PASS3.md with 20 TEST ONLY ledger rows and round hashes; test_pickaxe*.py 623 OK; 0 Studio Play frames, no save or publish; Play checklist owed on TahaLaptop.
+
+### [2026-12-17 14:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 20: pass 3 summary, proof doc, ledger rows, parity and scope (TEST ONLY)**
+
+sets FEEL_PASS 3 in PickaxeCarry and PickaxeJuice, updates feelSummary and the carry and juice pass 3 ready prints, and guards BETA and map copies byte-identical with the locked contract and no .Transform, no R15, no trail, aura, flash, pointlight or attachment. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 **claim holds; card pass 4 round 19: whitespace name floor (TEST ONLY)**
 
 CardArt.getNameSize returns NAME_MIN for whitespace-only names after the pinned empty guard.
