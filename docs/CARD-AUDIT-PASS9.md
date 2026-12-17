@@ -115,3 +115,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a static Page band cap 0.025 x 0.005 scale rank-colour line at 0.02, 0.04 with 0.4 transparency and ZIndex 3 after Page band and before Page band foot; the long band and foot stay unchanged.
 - **Test:** `scripts/test/test_card_pass9_round16.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line Page band cap present between Page band and Page band foot. TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - tap page stat strip top highlight
+
+- **Fault / gap:** the tap page stat strip had a rim stroke and no inside highlight, so the gem, trade and rarity words sat in a flat dark plate.
+- **Fix:** add a static neutral TITLE_HIGHLIGHT_INK Page stat top line inside statStrip at 0.04, 0.08 scale width 0.92 height 0.1 with 0.5 transparency and ZIndex 2 after the strip edge and before the facts label; strip size, edge and facts kept.
+- **Test:** `scripts/test/test_card_pass9_round17.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Page stat top block present inside statStrip before the facts label. TEST ONLY, 0 Studio Play frames.
