@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 07: missing rig recovery and pose labels (TEST ONLY)**
+
+Fault: missing rig or tool state left the carry loop silent with a stale pose, render binding had no retry, and the carry state had no pose label. Fix: step restores grip C0, clears attributes and drops state when character, tool, parent or joint is missing; pose reads grip/carry/blend/swing into HG_PickCarryState; ensureBound binds under pcall and resets bound on failure; attach of an already-carried rig calls ensureBound; detach calls restore.
+Focus test test_pickaxe_anim_pass1_round07 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 06: hidden handle and finite guards (TEST ONLY)**
 
 Fault: a hidden or invalid handle could carry, and a non-finite CFrame, head direction, offset or weight could poison HGGrip.C0. Fix: adds isFiniteNumber/finiteCFrame/finiteVector3, refuses handles with Transparency or LocalTransparencyModifier at 1 or non-finite, clamps the carry head axis and offset envelopes, checks finite arm/torso/joint C0/C1 and carry C0 with grip-C0 attribute fallback.

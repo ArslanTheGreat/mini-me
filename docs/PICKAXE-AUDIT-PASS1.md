@@ -40,3 +40,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round06.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 07 — missing rig recovery bind retry and pose labels
+- Fault: missing rig or tool state left the carry loop silent with a stale pose, render binding had no retry, and the carry state had no pose label.
+- Fix: step restores grip C0, clears attributes and drops state when character, tool, parent or joint is missing; pose reads grip/carry/blend/swing into HG_PickCarryState; ensureBound binds under pcall and resets bound on failure; attach of an already-carried rig calls ensureBound; detach calls restore.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round07.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

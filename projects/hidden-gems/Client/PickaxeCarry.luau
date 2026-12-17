@@ -203,8 +203,24 @@ function PickaxeCarry.step(dt)
 	if not st then
 		return
 	end
+	local character, tool = st.character, st.tool
+	if not character or not tool then
+		restore(st)
+		clearAttributes(character, tool)
+		state = nil
+		return
+	end
+	if not character.Parent or tool.Parent ~= character then
+		restore(st)
+		clearAttributes(character, tool)
+		state = nil
+		return
+	end
 	local joint = resolve(st)
 	if not joint then
+		restore(st)
+		clearAttributes(character, tool)
+		state = nil
 		return
 	end
 	local step = if type(dt) == "number" and dt == dt and dt > 0 and dt ~= math.huge then math.min(dt, 0.1) else (1 / 60)
@@ -235,8 +251,10 @@ function PickaxeCarry.step(dt)
 		return
 	end
 	joint.C0 = st.restC0:Lerp(carryC0, eased)
-	st.character:SetAttribute("HG_PickCarry", target)
-	st.tool:SetAttribute("HG_PickCarry", target)
+	local pose = if weight <= 0 then "grip" elseif target == 1 and weight >= 1 then "carry" elseif target == 1 then "blend" else "swing"
+	character:SetAttribute("HG_PickCarry", target)
+	character:SetAttribute("HG_PickCarryState", pose)
+	tool:SetAttribute("HG_PickCarry", target)
 end
 
 local bound = false
@@ -249,7 +267,13 @@ local function ensureBound()
 	if bound then
 		return
 	end
-	RunService:BindToRenderStep(PickaxeCarry.RENDER_NAME, PickaxeCarry.RENDER_PRIORITY, frame)
+	local ok = pcall(function()
+		RunService:BindToRenderStep(PickaxeCarry.RENDER_NAME, PickaxeCarry.RENDER_PRIORITY, frame)
+	end)
+	if not ok then
+		bound = false
+		return
+	end
 	bound = true
 end
 
@@ -302,6 +326,10 @@ function PickaxeCarry.attach(tool, character)
 		return nil
 	end
 	if state then
+		if state.tool == tool and state.character == character then
+			ensureBound()
+		return state
+		end
 		PickaxeCarry.detach(state.tool, state.character)
 	end
 	local st = {
