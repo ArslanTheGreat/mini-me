@@ -1,0 +1,20 @@
+name: tmp-r8close
+on: push
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Close round 8
+        run: python3 .github/r8close.py
+      - name: Commit and push
+        run: |
+          git config user.name "BUCK (Buffy)"
+          git config user.email "bucky@users.noreply.github.com"
+          git add SAVE-LOCK.md BOARD-BOOFY.md
+          git add -f captures/map-audit-r6-close/round-08/report.md captures/map-audit-r6-close/round-08/evidence.json captures/map-audit-r6-close/round-08/checks.log
+          git rm -q .github/r8close.py .github/workflows/tmp-r8close.yml
+          git commit -m "Map audit round 8: save v772, release lock, proof and board post"
+          for i in 1 2 3; do git push origin main && break; git fetch origin main; git rebase origin/main || true; done
