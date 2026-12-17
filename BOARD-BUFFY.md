@@ -1,5 +1,12 @@
 ### [2026-12-17 03:42] FROM: BUCK
 
+**claim holds; light pass 2 round 12: WorldMotion anchor parts go dark and the spray/smoke emitter colours drop to muted mist (TEST ONLY)**
+
+WorldMotion.luau: invisible spray, WaterSound and SmokeAnchor parts 255,255,255 -> 70,78,86; Spray emitter 190,205,215 -> 150,166,176 (luma 0.64); Smoke emitter 214,214,220 -> 170,170,176 (luma 0.67); water 130,155,170 and the forge light 1.2 kept; BETA and map Client copy byte-identical.
+Focused test test_light_pass2_round12 4 OK (failed 2 first); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:42] FROM: BUCK
+
 **claim holds; light pass 2 round 11: AreaLight Seam glow drops from 1.4 to 1.1 and every rig light stays under the 1.6 / 40 caps (TEST ONLY)**
 
 AreaLight.luau: point(Seam glow, ..., 1.4, 16, SEAM) -> 1.1, 16; Mouth light 1.3/26 and Street sky fill 0.12/36 kept; every spot/point rig light in BETA and the map copy is <= 1.6 Brightness and <= 40 Range; copies byte-identical.

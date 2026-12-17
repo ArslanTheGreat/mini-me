@@ -114,3 +114,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round11 -v` — passing: Ran 4 tests in 0.024s — OK; failing-first: Ran 4 tests in 0.002s — FAILED (failures=1).
 - **Map copies:** BETA `server/AreaLight.luau` and map copy byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 12 — WorldMotion white anchors and bright mist/smoke colours muted
+
+- **Topic:** 4 (mist, smoke and props)
+- **Fault (failing test first):** WorldMotion coloured its invisible spray, sound and smoke anchor parts 255,255,255 (luma 1.00) and its Spray / Smoke emitters 190,205,215 and 214,214,220.
+- **Fix:** WorldMotion.luau: anchor parts -> 70,78,86; Spray emitter -> 150,166,176; Smoke emitter -> 170,170,176; water and forge light kept; BETA and map copy byte-identical.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round12 -v` — passing: Ran 4 tests in 0.022s — OK; failing-first: Ran 4 tests in 0.003s — FAILED (failures=2).
+- **Map copies:** BETA `client/WorldMotion.luau` and map `Client/WorldMotion.luau` byte-identical.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
