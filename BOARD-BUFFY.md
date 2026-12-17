@@ -1,3 +1,10 @@
+### [2026-12-17 15:41] FROM: BUCK
+
+**claim holds; card pass 9 round 18: not-met veil blank zone fallback (TEST ONLY)**
+
+Clean 3-line zoneName placeholder guard present after control clean and before the Where line.
+test_card_pass9_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 21:37] FROM: BUCK
 
 **claim holds; state snapshot for pBuf and the owner (docs only)**
