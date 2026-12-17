@@ -475,9 +475,15 @@ class MovementPass8Test(unittest.TestCase):
             self.assertEqual(world_name, step_heading_row(self.n, move, None))
             self.assertEqual(heading_name, step_heading_row(self.n, move, heading_name))
             self.assertNotAlmostEqual(self.n.rows[world_name], self.n.rows[heading_name], places=3)
-        # Every direction row keeps its zero lean/bank/waist/armOpen rows.
-        for name, (lean, bank, waist, arm_open) in self.n.row_angles.items():
-            self.assertEqual((0.0, 0.0, 0.0, 0.0), (lean, bank, waist, arm_open), name)
+        # Pass 22 restored the pre-3d9c0208 direction rows (lean into turns); armOpen stays 0.
+        restored = {
+            "forward": (0.0, 0.0, 0.0, 0.0), "forwardLeft": (0.0, 4.0, 6.0, 0.0),
+            "left": (2.0, 8.0, 10.0, 0.0), "backLeft": (-3.0, 4.0, 6.0, 0.0),
+            "back": (-4.0, 0.0, 0.0, 0.0), "backRight": (-3.0, -4.0, -6.0, 0.0),
+            "right": (2.0, -8.0, -10.0, 0.0), "forwardRight": (0.0, -4.0, -6.0, 0.0),
+        }
+        for name, values in self.n.row_angles.items():
+            self.assertEqual(restored[name], values, name)
         sys.path.insert(0, str(ROOT / "scripts"))
         import baseline
         note = (ROOT / "docs" / "BASELINE-MOVEMENT.md").read_text(encoding="utf-8")

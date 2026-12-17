@@ -571,13 +571,19 @@ class MovementPass4Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 13 / 14
     def test_strafes_keep_stock_clip_and_backpedal_is_180_by_design(self) -> None:
         assertions = self.n.pose_code
+        # Pass 22 restored the pre-3d9c0208 lean, bank and waist rows for strafes and back moves.
+        restored = {
+            "left": ("2", "8", "10", "0"), "right": ("2", "-8", "-10", "0"),
+            "back": ("-4", "0", "0", "0"), "backLeft": ("-3", "4", "6", "0"),
+            "backRight": ("-3", "-4", "-6", "0"),
+        }
         for row in ("left", "right", "back", "backLeft", "backRight"):
             found = re.search(
-                rf"^\s*{row}\s*=\s*\{{\s*yaw\s*=\s*-?\d+,\s*lean\s*=\s*(\d+),\s*bank\s*=\s*(\d+),"
-                rf"\s*waist\s*=\s*(\d+),\s*armOpen\s*=\s*(\d+),\s*stride\s*=\s*([\d.]+)\s*\}}",
+                rf"^\s*{row}\s*=\s*\{{\s*yaw\s*=\s*-?\d+,\s*lean\s*=\s*(-?\d+),\s*bank\s*=\s*(-?\d+),"
+                rf"\s*waist\s*=\s*(-?\d+),\s*armOpen\s*=\s*(-?\d+),\s*stride\s*=\s*([\d.]+)\s*\}}",
                 assertions, re.MULTILINE)
             self.assertIsNotNone(found, row)
-            self.assertEqual(("0", "0", "0", "0"), found.groups()[:4])
+            self.assertEqual(restored[row], found.groups()[:4])
         self.assertAlmostEqual(0.85, self.n.rows["left"], places=3)
         self.assertAlmostEqual(0.85, self.n.rows["right"], places=3)
         self.assertAlmostEqual(0.75, self.n.rows["back"], places=3)

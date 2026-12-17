@@ -516,7 +516,7 @@ class MovementPass9Test(unittest.TestCase):
         self.assertAlmostEqual(self.n.ease_pose(0.0, SYNTH_LEAN["left"], dt), state_old["lean"], places=9,
                                msg="old control targets the previous/world row (left 8)")
         self.assertNotAlmostEqual(state_new["lean"], state_old["lean"], places=3)
-        # The actual source rows are all zero, so the runner stays at zero on every pose.
+        # Pass 22 restored the direction rows, so a settled pose reads that direction row's lean.
         for _, camera in ALL_CAMERAS:
             camera_yaw = resolve_camera_yaw(camera)
             for name, angle in STICK_ANGLES.items():
@@ -526,7 +526,8 @@ class MovementPass9Test(unittest.TestCase):
                 rows = {key: self.n.row_angles[key][0] for key in ORDER}
                 for _ in range(60):
                     angle_tick(self.n, state, move, camera_yaw, rows)
-                self.assertEqual(0.0, state["lean"], f"{name} {camera}")
+                self.assertEqual(name, state["direction"], f"{name} {camera}")
+                self.assertAlmostEqual(self.n.row_angles[name][0], state["lean"], places=2, msg=f"{name} {camera}")
         sys.path.insert(0, str(ROOT / "scripts"))
         import baseline
         note = (ROOT / "docs" / "BASELINE-MOVEMENT.md").read_text(encoding="utf-8")

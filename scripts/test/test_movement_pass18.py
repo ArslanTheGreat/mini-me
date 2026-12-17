@@ -192,7 +192,7 @@ class MovementPass18Test(unittest.TestCase):
     def test_round07_galewind_rejects_bad_payload_and_nonfinite_health(self) -> None:
         g = code(self.gale)
         self.assertIn("if type(payload) ~= \"table\" then payload = {} end", g)
-        self.assertIn("if character.Parent == nil and player.Character ~= character then return false end", g)
+        self.assertIn("if character.Parent == nil then return false end", g)
         self.assertIn("local health = humanoid and humanoid.Health", g)
         self.assertIn("if not root or not humanoid or (root.Parent == nil and character:FindFirstChild(\"HumanoidRootPart\") ~= root) or type(health) ~= \"number\" or health ~= health or math.abs(health) == math.huge or health <= 0 then", g)
         self.same_map_copy(GALE, MAP_GALE)

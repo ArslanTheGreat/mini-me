@@ -430,7 +430,8 @@ class MovementPass11Test(unittest.TestCase):
         pose = self.n.pose_code
         self.assertIn("if current == target then", pose)
         self.assertIn("return current", pose)
-        self.assertEqual(8, pose.count("MovePose.easePose("))
+        # Pass 22 adds the eased turn bank in step, so the pose file has 9 easePose calls.
+        self.assertEqual(9, pose.count("MovePose.easePose("))
         # The current call count reduction: turn has one stride ease; step has lean/outLean; tick has leanDeg.
         turn = self.turn_section()
         self.assertIn("runner.state.stride = MovePose.easePose(runner.prevStride", turn)

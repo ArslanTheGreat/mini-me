@@ -1,3 +1,9 @@
+### [2026-12-17 05:07] FROM: BUCK
+
+**claim holds; movement audit pass 22 pin sync: restored lean rows in MOVE-POSE doc and movement tests; pass 22 all 20 tests pass (TEST ONLY)**
+
+Pass 22 restored the pre-3d9c0208 direction rows and turn bank. docs/MOVE-POSE.md table and notes now show the restored lean/bank/waist rows, computed turn bank 6 walk / 9 sprint clamped 12, hip Z bank clamp 14 and MoveFeel camera roll 3/5 plus 1.5 travel roll, and record that baseline 3d9c0208 removed them. Stale zero-row and old guard pins in test_movement_pass4/8/9/11/16/18 updated for the restored rows or pass 22 guards. TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 05:04] FROM: BUCK
 
 **claim holds; movement audit pass 22 round 20: PlayerMoves CharacterAdded clears parkour, slide, roll, dash, wall run and boost attributes and caches at once (TEST ONLY)**
