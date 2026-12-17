@@ -93,7 +93,12 @@ function PickaxeLadder.order(): { string }
 end
 
 function PickaxeLadder.row(index: number)
-	local i = math.clamp(math.floor(tonumber(index) or 1), 1, #PickaxeLadder.rows)
+	-- Pass 7 round 1: a NaN index must not fall through math.clamp into a nil row.
+	local n = tonumber(index)
+	if not n or not (n >= 1) then
+		n = 1
+	end
+	local i = math.clamp(math.floor(n), 1, #PickaxeLadder.rows)
 	return PickaxeLadder.rows[i], i
 end
 

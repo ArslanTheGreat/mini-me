@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 7 ROUND 01
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass7_round01.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round01  # before fix
+F
+======================================================================
+FAIL: test_ladder_row_sanitizes_nan (scripts.test.test_pickaxe_pass7_round01.PickaxePass7Round01Test.test_ladder_row_sanitizes_nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass7_round01.py", line 18, in test_ladder_row_sanitizes_nan
+    self.assertIn("local n = tonumber(index)", fn)
+AssertionError: 'local n = tonumber(index)' not found in 'function PickaxeLadder.row(index: number)\n\tlocal i = math.clamp(math.floor(tonumber(index) or 1), 1, #PickaxeLadder.rows)\n\treturn PickaxeLadder.rows[i], i\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round01  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
