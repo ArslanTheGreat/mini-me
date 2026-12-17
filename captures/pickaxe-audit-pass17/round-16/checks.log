@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 17 ROUND 16
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass17_round16.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round16  # before fix
+F
+======================================================================
+FAIL: test_infinite_seam_mine_str_resets (scripts.test.test_pickaxe_pass17_round16.PickaxePass17Round16Test.test_infinite_seam_mine_str_resets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/079a0275b0144ba96f9a45ce/scripts/test/test_pickaxe_pass17_round16.py", line 19, in test_infinite_seam_mine_str_resets
+    self.assertIn(guard, fn)
+AssertionError: 'if hits == math.huge or hits == -math.huge then' not found in 'local hits = seam:GetAttribute("MineStr") or 0\n\t\n\tif type(hits) ~= "number" or not (hits >= 0) then\n\t\thits = 0\n\tend\n\t\n\thits = math.floor(hits)\n\t\t\tlocal points = 1\n\t\thits += 1\n\t\tif hasPickaxe and pick >= 2 and hits % 3 == 0 then\n\t\t\thits += 1\n\t\t\tpoints = 2\n\t\tend\n\t\thits = math.min(hits, needed)\n\t\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round16  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest scripts.test.test_pickaxe*  # after fix
+.......................................................s.......s...........................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 539 tests in 0.379s
+
+OK (skipped=33)
