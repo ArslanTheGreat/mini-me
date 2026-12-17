@@ -42,4 +42,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round04.py` failed first, then passed; card plate / pictures / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - rarity strip rank badge
+
+- **Fault / gap:** the rarity strip showed only the word at left, leaving the right end empty and the rank letter hidden in the token tooltip only.
+- **Fix:** added `RANK_BADGE` 14 x 14 at 72, 91 at ZIndex 5, a centred 12 px `BuilderSansBold` rank letter (`C`, `B`, `A`, `S`, `SS`) in the rank colour, right-aligned inside the strip with 4 px right pad and clearance after the longest word `LUSTROUS`. This matches attribute badges on printed cards.
+- **Test:** `scripts/test/test_card_pass2_round05.py` failed first, then passed; card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
