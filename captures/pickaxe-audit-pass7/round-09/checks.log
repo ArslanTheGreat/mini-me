@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 7 ROUND 09
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass7_round09.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round09  # before fix
+F
+======================================================================
+FAIL: test_sound_cleanup_checks_parent (scripts.test.test_pickaxe_pass7_round09.PickaxePass7Round09Test.test_sound_cleanup_checks_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass7_round09.py", line 18, in test_sound_cleanup_checks_parent
+    self.assertIn("if s.Parent then", fn)
+AssertionError: 'if s.Parent then' not found in 'local function sound(parent: Instance, world: Vector3, kind: string)\n\tlocal s = Instance.new("Sound")\n\ts.SoundId = "rbxassetid://6895079853"\n\ts.Volume = 0.22\n\tif kind == "timber" then\n\t\ts.PlaybackSpeed = 0.75\n\telseif kind == "vault" then\n\t\ts.PlaybackSpeed = 1.85\n\telse\n\t\ts.PlaybackSpeed = 1.15\n\tend\n\ts.RollOffMaxDistance = 60\n\ts.Parent = voiceHost(parent) or parent\n\ts:Play()\n\ttask.delay(1.2, function()\n\t\ts:Destroy()\n\tend)\n\t_ = world\nend\n\n\n\n\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round09  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

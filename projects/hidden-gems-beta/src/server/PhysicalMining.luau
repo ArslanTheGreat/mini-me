@@ -260,7 +260,10 @@ local function sound(parent: Instance, world: Vector3, kind: string)
 	s.Parent = voiceHost(parent) or parent
 	s:Play()
 	task.delay(1.2, function()
-		s:Destroy()
+		-- Pass 7 round 9: the host can be destroyed before the sound cleanup fires.
+		if s.Parent then
+			s:Destroy()
+		end
 	end)
 	_ = world
 end
