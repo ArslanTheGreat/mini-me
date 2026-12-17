@@ -19,4 +19,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round01.py` failed first, then passed; pass 2 round 9 and pass 3 round 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - art window top edge line
+
+- **Fault / gap:** the art window had a bottom floor line and an inset hairline, but no top edge, so a bright picture could bleed into the title rule.
+- **Fix:** added a static 1 px `Art top` line at the art window top (6, 40, width 84) in `FRAME_RIM` at 0.55 transparency, ZIndex 3, after the art floor. Art window, inset, floor and shape stay.
+- **Test:** `scripts/test/test_card_pass4_round02.py` failed first, then passed; pass 2 round 4 and pass 3 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
