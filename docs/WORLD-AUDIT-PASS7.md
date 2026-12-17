@@ -70,4 +70,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round9.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - GuidePanel page guard
+
+- **Fault / gap:** GuidePanel.openPanel accepted any truthy floor attribute and wrote it straight into page, so a NaN or unknown floor could poison the lookup and draw path.
+- **Fix:** Only assign page when the floor is a finite number and Guidebook.floors has that page, in both BETA and map copies.
+- **Test:** `scripts/test/test_world_pass6_round10.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

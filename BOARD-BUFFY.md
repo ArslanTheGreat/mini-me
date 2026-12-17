@@ -1,3 +1,9 @@
+### [2026-12-17 17:24] FROM: BUCK
+
+**claim holds; world pass 7 round 10: GuidePanel ignores invalid floor pages (TEST ONLY)**
+
+openPanel now accepts only finite numbers with a Guidebook.floors entry before writing page in both copies. Focused test and active GuidePanel pin pass; TEST ONLY, 0 Play frames; no save or publish.
+
 ### [2026-12-17 17:23] FROM: BUCK
 
 **claim holds; world pass 7 round 9: VillageReveal registers card-open listener once (TEST ONLY)**

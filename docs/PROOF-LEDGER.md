@@ -1802,4 +1802,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 7 | 6 | RushHud secondsLeft sanitizes Rush_Left before %d formatting | f389bb81 | TEST ONLY |
 | world pass 7 | 7 | QualityClient LOW preserves originally disabled lights | 0d905aa1 | TEST ONLY |
 | world pass 7 | 8 | QualityClient settings panel rebinds camera on CurrentCamera swaps | a97cd6bc | TEST ONLY |
-| world pass 7 | 9 | VillageReveal registers HG_RevealCardOpen listener once outside show | pending | TEST ONLY |
+| world pass 7 | 9 | VillageReveal registers HG_RevealCardOpen listener once outside show | 8f1bbda7 | TEST ONLY |
+| world pass 7 | 10 | GuidePanel openPanel accepts only finite known floor pages | pending | TEST ONLY |

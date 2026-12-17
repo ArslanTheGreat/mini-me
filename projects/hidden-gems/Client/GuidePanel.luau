@@ -362,7 +362,7 @@ openPanel = function(floor)
 		_G.HG_openBag()
 	end
 	gui:SetAttribute("EdgeMenu", "GUIDE")
-	if floor then
+	if type(floor) == "number" and floor == floor and floor ~= math.huge and floor ~= -math.huge and Guidebook.floors[floor] ~= nil then
 		page = floor
 	end
 	fit()

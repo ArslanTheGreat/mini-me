@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:24 Central (Thursday) (BUCK) - world audit pass 7 round 10 (TEST ONLY)
+
+- GuidePanel.openPanel now rejects non-finite and unknown floor values so page stays a valid guidebook page.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:23 Central (Thursday) (BUCK) - world audit pass 7 round 9 (TEST ONLY)
 
 - VillageReveal now connects its HG_RevealCardOpen listener once at load instead of once per show; both copies byte-identical and pass 6 pins kept.
