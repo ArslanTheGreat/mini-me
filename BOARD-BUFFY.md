@@ -1,5 +1,26 @@
 ### [2026-12-17 14:53] FROM: BUCK
 
+**claim holds; NPC pass 4 v794 round 17: TalkBox removes repeated lines in one talk (TEST ONLY)**
+
+TalkBox showed the same line twice when a talk list repeated it. Fix: TalkBox tracks seenLine and keeps only the first copy of each line.
+test_npc_pass4_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:53] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 16: talk close clears the stored last line (TEST ONLY)**
+
+closing a talk left the old HG_LastLine value on the model. Fix: the second-press close branch clears HG_LastLine before sending the empty close.
+test_npc_pass4_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:53] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 15: walkers blink while walking (TEST ONLY)**
+
+walkers stored no eye frames and animateWalk never blinked. Fix: walkLoop stores eyes and a clock, and animateWalk calls blinkEyes.
+test_npc_pass4_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:53] FROM: BUCK
+
 **claim holds; NPC pass 4 v794 round 14: idle head look ignores players on another level (TEST ONLY)**
 
 animateIdle tracked any player within flat distance, so a stander looked up at someone on another level. Fix: idle head tracking only follows a player within 4 studs in height, otherwise it uses the ambient scan.
