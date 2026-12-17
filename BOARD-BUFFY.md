@@ -1,5 +1,11 @@
 ### [2026-12-17 15:21] FROM: BUCK
 
+**claim holds; world pass 5 round 4: shaft lanterns at 0.9 (TEST ONLY)**
+
+Muted BETA VillageCavern shaft lanterns to Glass and lowered the glow to 0.9, matching the map copy.
+
+### [2026-12-17 15:21] FROM: BUCK
+
 **claim holds; world pass 5 round 3: mouth lamp muted (TEST ONLY)**
 
 Muted BETA VillageCavern mouth lamp to Glass 185,146,96, matching the map copy.

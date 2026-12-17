@@ -30,4 +30,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round3.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - BETA shaft lanterns muted Glass 0.9
+
+- **Fault / gap:** BETA VillageCavern shaft lanterns were Neon 255,204,132 with glow 1.15 and colour 255,198,132; the map copy had Glass 185,148,92 and glow 0.9.
+- **Fix:** Matched BETA shaft lanterns to the map: Glass part colour 185,148,92, glow 0.9 and glow colour 185,148,96.
+- **Test:** `scripts/test/test_world_pass5_round4.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

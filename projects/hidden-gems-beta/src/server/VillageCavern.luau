@@ -1015,7 +1015,7 @@ function Cavern.start()
 
 	-- Round 13: warm lanterns on the long stairs so no step is more than 22 studs from a light.
 	for _, stop in ipairs({ { -40, 964 }, { -55, 979 }, { -70, 994 }, { -86, 1068 }, { -102, 1084 } }) do
-		local lamp = part(shaft, "Shaft lantern", Vector3.new(0.8, 1.0, 0.8), CFrame.new(Cavern.ENTRY.X + 5.5, stop[1] + 5, stop[2]), Color3.fromRGB(255, 204, 132), Enum.Material.Neon)
+		local lamp = part(shaft, "Shaft lantern", Vector3.new(0.8, 1.0, 0.8), CFrame.new(Cavern.ENTRY.X + 5.5, stop[1] + 5, stop[2]), Color3.fromRGB(185, 148, 92), Enum.Material.Glass)
 		lamp.Anchored = true
 		lamp.CanCollide = false
 		lamp.CanQuery = false
@@ -1024,8 +1024,8 @@ function Cavern.start()
 		local glow = Instance.new("PointLight")
 		glow.Name = "ShaftGlow"
 		glow.Range = 22
-		glow.Brightness = 1.15
-		glow.Color = Color3.fromRGB(255, 198, 132)
+		glow.Brightness = 0.9
+		glow.Color = Color3.fromRGB(185, 148, 96)
 		glow.Shadows = false
 		glow.Parent = lamp
 	end

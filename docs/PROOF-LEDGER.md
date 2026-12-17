@@ -1458,4 +1458,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | card pass 8 | 12 | Fault/gap: a truthy non-table party reply replaced state on the edge tap, grid tap or R rotate, which broke the next draw or rotate. Fix: save previous state before each of the three pinned PartyFn lines and restore it unless the reply is a table; pinned PartyFn lines, party checks and refresh calls kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | world pass 5 | 1 | Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15. | pending | TEST ONLY |
 | world pass 5 | 2 | Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard. | dfbd4930 | TEST ONLY |
-| world pass 5 | 3 | Fault: BETA mouth lamp was Neon and warm bright. Fix: BETA matches map Glass 185,146,96 part and light. | pending | TEST ONLY |
+| world pass 5 | 3 | Fault: BETA mouth lamp was Neon and warm bright. Fix: BETA matches map Glass 185,146,96 part and light. | 80734d20 | TEST ONLY |
+| world pass 5 | 4 | Fault: BETA shaft lanterns were Neon with 1.15 glow. Fix: BETA matches map Glass colour and 0.9 glow. | pending | TEST ONLY |
