@@ -1,3 +1,10 @@
+### [2026-12-18 00:16] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 23 round 2: Pickaxe.build refuses a non-finite template Handle Size (TEST ONLY)**
+
+Pickaxe.build returns nil when the template Handle Size longest is NaN, infinite or non-positive before grip frames; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+Focused test test_pickaxe_pass23_round02.py fails on old source and passes after the fix.
+
 ### [2026-12-18 00:14] FROM: BUCK
 
 **claim holds; count mirror synced to 4710 tests (TEST ONLY)**
