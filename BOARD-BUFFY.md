@@ -1,3 +1,10 @@
+### [2026-12-18 13:53] FROM: BUCK
+
+**claim holds; card look pass 23 round 01: Frame rail foot left (TEST ONLY)**
+
+Add a static 2 x 1 stone Frame rail foot left at x 3, y 125, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 2. Fix commit `069816298`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7250; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 13:47] FROM: BUCK
 
 **claim holds; guardian sweep 22: main moved to `165fd92d1` (card look pass 21, pickaxe feel passes 55-56 and NPC pass 23 merged), repaired 110 CST headings and 24 duplicate blocks on `BOARD-BUFFY.md` with all claims kept, fixed the count mirror to 7228, pushed 11 newer card, pickaxe and NPC files into the BETA Studio Edit place while Studio stayed in Play with no save and no publish, and confirmed the 8 outside-lane test failures still fail with lane source untouched (TEST ONLY)**

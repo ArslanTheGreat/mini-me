@@ -1,0 +1,16 @@
+# Card look pass 23 - card face, tap page, edge, mount and reveal finish plus odd-data guards (TEST ONLY)
+
+Pass 23 follows pass 22 (`docs/CARD-AUDIT-PASS22.md`) on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test and count mirror, records proof here and under `captures/card-audit-pass23/`, adds one `card look pass 23` ledger row with the fix commit hash, posts a Central-time `FROM: BUCK` claim-holds heading on `BOARD-BUFFY.md`, commits and pushes to `main`.
+
+Pass 23 brief: finish quiet frame rail feet, text box right rail and foot, token plate foot rail, band top cap, page band edge cap, page rank sides, description box corners, party edge corners, collection mount side feet, reveal mount foot line and reveal line edge bottom; then close odd-data gaps around non-string page heritage data plus infinite reveal viewport values and a non-finite chip placement width. SVG files are synthetic mockups drawn from the source numbers, NOT Studio Play frames.
+
+Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` untouched, `SAVE-LOCK.md` read only and untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish, feminine card art left alone (art is parked until Master sends new cards). Static polish rules kept: no tween, no animated finish, no gold, purple or rainbow frame or halo, no distinct frame shape, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours and ink, subtle rank cues only, no placeholder or clipped text; companion card stays hidden by default with B; cards stay readable and bold at 320 px. All rounds TEST ONLY, 0 Studio Play frames.
+
+## Round 01 - Frame rail foot left
+
+- **Fault / gap:** The left frame rail ended at y 125 with no foot, so the outer rail stopped short above the corner bracket.
+- **Fix:** Add a static 2 x 1 stone Frame rail foot left at x 3, y 125, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 2. Fix commit `069816298`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-01/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round01.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7250; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
