@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round17.py",
+ "fix": {
+  "CreatureLife.prepareRig Called FindFirstChildOfClass straight off any model, so a non-Instance model errored the rig prep.": "CreatureLife.prepareRig Returns nil unless model is an Instance."
+ }
+}

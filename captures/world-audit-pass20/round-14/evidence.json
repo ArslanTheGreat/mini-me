@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round14.py",
+ "fix": {
+  "Clutter.ropeCoil Multiplied cf with no guard and set p.Shape raw on each bx result, so a nil coil part errored.": "Clutter.ropeCoil Returns unless cf is a CFrame and sets Shape only when p is present."
+ }
+}

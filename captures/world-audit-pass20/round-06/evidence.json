@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round06.py",
+ "fix": {
+  "Clutter.barrels Ran the loop for any n and multiplied any cf, so a non-number count or non-CFrame errored the barrel build.": "Clutter.barrels Returns unless cf is a CFrame and n is a finite number."
+ }
+}

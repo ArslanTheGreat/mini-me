@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round01.py",
+ "fix": {
+  "TreeRoute.byId Compared any id against every row without a type guard and read s.id straight off each stop, so a bad row or id type could error the lookup.": "TreeRoute.byId Returns nil unless id is a string and reads s.id only when the stop row is a table."
+ }
+}

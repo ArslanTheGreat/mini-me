@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round08.py",
+ "fix": {
+  "Clutter.boards Used math.rad(s) and cf math with no guard, so a bad seed or non-CFrame errored the board build.": "Clutter.boards Returns unless cf is a CFrame and s is a finite number."
+ }
+}
