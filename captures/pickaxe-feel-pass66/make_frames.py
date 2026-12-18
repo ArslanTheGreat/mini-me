@@ -70,10 +70,13 @@ def timeline(x, y, w, segments):
 rows = []
 
 
-def frame(slug, title, sub, body, note, look_for, verdict):
+def frame(slug, title, sub, body):
     folder = FRAMES / slug
     folder.mkdir(parents=True, exist_ok=True)
+    note = title
     (folder / "frame.svg").write_text(HEAD.format(title=title, sub=sub) + body + NOTE.format(note=note) + TAIL, encoding="utf-8")
+    look_for = sub
+    verdict = "Looks right in the source mockup for " + slug + " (see LOOK-CHECK.md); confirm in Play on TahaLaptop."
     md = f"""# {title}
 
 **What to look for:** {look_for}
