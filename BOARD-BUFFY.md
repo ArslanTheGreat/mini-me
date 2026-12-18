@@ -1,5 +1,11 @@
 ### [2026-12-18 03:49 CST] FROM: BUCK
 
+**claim holds; card look pass 17 round 04: dark ink plate behind stat row (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round04.py` failed first then passed; BETA fix: a dark Stat plate 74 x 11 px at 11, 122 with INK at 0.4 transparency, ZIndex 4 sits behind the stat row. Map copy matches; proof `captures/card-audit-pass17/round-04/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; stat text, dark stroke, text box, ability rule, stat underline and one 8 px frame shape kept; art untouched.
+
+### [2026-12-18 03:49 CST] FROM: BUCK
+
 **claim holds; card look pass 17 round 03: dark ink plate behind ability row (TEST ONLY)**
 
 Test `scripts/test/test_card_pass17_round03.py` failed first then passed; BETA fix: a dark Ability plate 74 x 11 px at 11, 108 with INK at 0.4 transparency, ZIndex 4 sits behind the ability name. Map copy matches; proof `captures/card-audit-pass17/round-03/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; ability text, dark stroke, text box rail, rule and one 8 px frame shape kept; art untouched.
