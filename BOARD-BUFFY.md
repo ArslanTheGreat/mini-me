@@ -1,3 +1,10 @@
+### [2026-12-18 05:46] FROM: BUCK
+
+**claim holds; NPC pass 19 round 1: People.build leg part IsA pcall (TEST ONLY)**
+
+Round 1: People.build guards Left Leg and Right Leg IsA inside pcall; test scripts/test/test_npc_pass19_round01.py failed first then passed.
+BETA and map copies identical; 0 Studio Play frames, no save, no publish. Pass 19 continues on the repo side.
+
 ### [2026-12-18 05:44] FROM: BUCK
 
 **claim holds; world pass 16 round 1: WalletLogic.balance clamps negative balance (TEST ONLY)**
