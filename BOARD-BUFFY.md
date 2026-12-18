@@ -6,6 +6,130 @@ Converted the 9 BETA files from 0b30f7d8 back to LF with round 16 content kept; 
 Updated stale pins in card pass 6/10/11, map pass3 round5 and pickaxe pass8 round11; full suite 5165 OK (skipped 1836), maintain --write --check clean; TEST ONLY.
 ### [2026-12-18 03:17] FROM: BUCK
 
+**claim holds; pickaxe audit pass 34 close: 20 rounds, pre-existing pickaxe failures fixed, flash and config guards, proofs and ledger (TEST ONLY)**
+
+Pass 34 is the next free pickaxe pass after pass 33 closed while this cycle ran, so this cycle renumbered from pass 33 to pass 34 and did not overwrite pass 33. 20 fresh rounds plus the pre-existing pickaxe failures: focused pass 34 20 OK; focused pickaxe suite 1044 tests OK; map copies byte-identical; 0 Studio Play frames.
+Commit 0fee5528 holds the tests, three BETA sources, three map copies and the stale test pins; close-out commit on top holds proofs, ledger and docs.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 01: pass 335 harness reports Player and Tool as Instance with default visibility (TEST ONLY)**
+
+The shared bare-hands shim now tags Player instances, returns Instance from typeof for ClassName tables, defaults LocalTransparencyModifier to 0, and the stale refusal text pins read Stone Pickaxe. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 02: pass 335 swing harness reports Instance (TEST ONLY)**
+
+The swing shim now reports Instance for tables with a ClassName while keeping Vector3, CFrame and Color3 types. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 03: PickaxeSwing.camShake uses the guarded liveHealth value (TEST ONLY)**
+
+The camera shake loop now tests not (liveHealth > 0) on the already type-checked Health value. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 04: PickaxeJuiceClient.flash refuses non-number flashSeconds (TEST ONLY)**
+
+flash reads rawFlashSeconds from CONFIG and clears a non-number, non-string value before the existing tonumber so 0.18 applies. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 05: PickaxeJuiceClient.flash refuses non-number flashSize (TEST ONLY)**
+
+flash reads rawFlashSize from CONFIG and clears a non-number, non-string value before the existing tonumber so 1.6 applies. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 06: PickaxeJuiceClient.floatNumber refuses non-number numberRise (TEST ONLY)**
+
+floatNumber reads rawNumberRise from CONFIG and clears a non-number, non-string value before the existing tonumber so 2.4 applies. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 07: PickaxeJuiceClient.shake refuses non-number row seconds (TEST ONLY)**
+
+shake reads rawSeconds and clears a non-number, non-string seconds field before tonumber. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 08: PickaxeJuiceClient.shake refuses non-number row amplitude (TEST ONLY)**
+
+shake reads rawAmplitude and clears a non-number, non-string amplitude field before tonumber. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 09: PickaxeJuiceClient.sparks refuses non-number sparkSeconds (TEST ONLY)**
+
+sparks clears a non-number, non-string sparkSeconds to nil before tonumber so 0.38 applies. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 10: PickaxeJuiceClient.chips refuses non-number chipSeconds (TEST ONLY)**
+
+chips clears a non-number, non-string chipSeconds to nil before tonumber so 0.5 applies. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 11: PickaxeJuiceClient.floatNumber refuses non-number numberSeconds (TEST ONLY)**
+
+floatNumber clears a non-number, non-string numberSeconds to nil before tonumber so 0.7 applies. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 12: PickaxeJuiceClient.showBannerNow refuses non-number bannerSeconds (TEST ONLY)**
+
+showBannerNow clears a non-number, non-string bannerSeconds to nil before tonumber so 2.4 applies. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 13: PickaxeJuiceClient.onImpact refuses non-number Health before tonumber (TEST ONLY)**
+
+onImpact clears the local humanoid when Health is not a number or string before tonumber. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 14: PickaxeJuiceClient.pickNow refuses a non-Instance character (TEST ONLY)**
+
+pickNow sets a non-Instance character to nil before walking its children. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 15: PickaxeJuiceClient.watchCharacter refuses a non-Instance character (TEST ONLY)**
+
+watchCharacter returns early when the character is not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 16: PickaxeJuiceClient.bindTool refuses a non-Instance tool (TEST ONLY)**
+
+bindTool returns early when the tool is not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 17: PickaxeJuiceClient.bindJuiceRemotes refuses a non-Instance folder (TEST ONLY)**
+
+bindJuiceRemotes returns early when the folder is not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 18: PickaxeClient.refresh refuses a non-Instance character (TEST ONLY)**
+
+refresh sets a non-Instance character to nil so the existing missing-body notice path runs. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 19: PickaxeClient CharacterAdded refuses a non-Instance character after the wait (TEST ONLY)**
+
+CharacterAdded returns early when the settled character is not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 20: PickaxeJuiceClient.onImpact refuses a non-Instance state character (TEST ONLY)**
+
+onImpact sets a non-Instance state character to nil before the Humanoid lookup. TEST ONLY, 0 Studio Play frames.
 **claim holds; pickaxe audit pass 33 close: proofs, ledger, doc and old sound pool pin (TEST ONLY)**
 
 Pass 33 rounds 1-20 are fixed and pushed; close commit adds round proofs, 20 TEST ONLY ledger rows, Pass 33 final check doc and the round8 sound pool pin update.
