@@ -1,5 +1,12 @@
 ### [2026-12-18 01:38] FROM: BUCK
 
+**claim holds; pickaxe audit pass 28 client PickaxeClient guards (TEST ONLY)**
+
+Rounds 9-12: PickaxeClient pickaxeIn, sweep, bindTool and watch refuse non-Instance characters and tools.
+Tests fail first then pass; TEST ONLY, no Studio Play frames, no save or publish.
+
+### [2026-12-18 01:38] FROM: BUCK
+
 **claim holds; pickaxe audit pass 28 shared source guards (TEST ONLY)**
 
 Rounds 2-8 and 13-14: Mining, Tools, PickaxeLadder and PickaxeSwing guards against non-string ids and non-Instance characters.

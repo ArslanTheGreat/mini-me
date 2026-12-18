@@ -107,6 +107,10 @@ end
 local KNOWN = { pickaxe = true, sack = true, lantern = true, spyglass = true, shield = true, bandage = true }
 
 local function sweep(char)
+	-- Pass 28 round 10: a non-Instance character must not be walked for children.
+	if typeof(char) ~= "Instance" then
+		return 0
+	end
 	local removed = 0
 	for _, child in ipairs(char:GetChildren()) do
 		if child:IsA("Model") and (child.Name == "Pickaxe welded" or child.Name == "BETA_Pick") then
@@ -118,6 +122,10 @@ local function sweep(char)
 end
 
 local function pickaxeIn(char)
+	-- Pass 28 round 9: a non-Instance character must not be walked for tools.
+	if typeof(char) ~= "Instance" then
+		return nil
+	end
 	for _, child in ipairs(char:GetChildren()) do
 		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 			return child
@@ -132,6 +140,10 @@ local pendingFit = setmetatable({}, { __mode = "k" })
 local watchingId = setmetatable({}, { __mode = "k" })
 
 local function bindTool(tool)
+	-- Pass 28 round 11: a non-Instance tool must not be tested with :IsA.
+	if typeof(tool) ~= "Instance" then
+		return
+	end
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then
 		return
 	end
@@ -241,6 +253,10 @@ local watchedChar = nil
 local watchedConns = {}
 
 local function watch(char)
+	-- Pass 28 round 12: a non-Instance character must not be watched for ChildAdded.
+	if typeof(char) ~= "Instance" then
+		return
+	end
 	if watchedChar == char then
 		refresh()
 		return
