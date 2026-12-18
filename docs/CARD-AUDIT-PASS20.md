@@ -101,3 +101,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-12/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round12.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - Reveal play id guard
+
+- **Fault / gap:** playReveal accepted a table or non-finite girlId and could open a stale reveal path from a bad caller.
+- **Fix:** Return early from playReveal unless girlId is a string or a finite number before the girl lookup. Fix commit `1b74b8955`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-13/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round13.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
