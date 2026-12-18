@@ -141,7 +141,7 @@ Test `scripts/test/test_card_pass15_round01.py` failed first then passed; BETA f
 
 ### [2026-12-18 03:08 CST] FROM: BUCK
 
-- **State:** cloud map chat is the guardian lane (sweep 8); card look pass 14 closed (`3af75a8a1`, `docs/CARD-AUDIT-PASS14.md`) and card look pass 15 claimed (`aac61e04c`) with rounds 01-05 landed (`7b247df4b`, `1f1acb7f1`, `13d343ab1`, `6e2b9f0c0`, `8e98971bb`) and running on the cloud; pickaxe feel and look job landed (`a405ec922` claim, `0179fcb14` fix, `docs/PICKAXE-FEEL.md`); numbered pickaxe test passes stopped, pass 52 last closed, pass 53 not started; pickaxe chat landed the real pickaxe feel and look job on the repo side (code + test only): shoulder rest, swing slash and ore impact (`a405ec922` claim, `0179fcb14` fix, `50a82aed9` hashes), doc `docs/PICKAXE-FEEL.md` (research summary and TahaLaptop Play checklist); Master stopped numbered pickaxe test passes, pass 52 last closed, pass 53 not started. Local chat on TahaLaptop (`06b96c71`) does 3 brightness passes, then map walk-around passes, then tests the pickaxe by eye. NPC done through pass 20 (Studio Play check only); world 17 next free; movement DONE and not queued; BETA stays v828. `SAVE-LOCK.md` read only, untouched; no save, no publish; 0 Studio Play frames; no other lane source touched; 4 Master decisions open.
+- **State:** cloud map chat is the guardian lane (sweep 8); card look pass 14 closed (`3af75a8a1`, `docs/CARD-AUDIT-PASS14.md`) and card look pass 15 claimed (`aac61e04c`) with rounds 01-05 landed (`7b247df4b`, `1f1acb7f1`, `13d343ab1`, `6e2b9f0c0`, `335e8b010`) and running on the cloud; pickaxe feel and look job landed (`a405ec922` claim, `0179fcb14` fix, `docs/PICKAXE-FEEL.md`); numbered pickaxe test passes stopped, pass 52 last closed, pass 53 not started; pickaxe chat landed the real pickaxe feel and look job on the repo side (code + test only): shoulder rest, swing slash and ore impact (`a405ec922` claim, `0179fcb14` fix, `50a82aed9` hashes), doc `docs/PICKAXE-FEEL.md` (research summary and TahaLaptop Play checklist); Master stopped numbered pickaxe test passes, pass 52 last closed, pass 53 not started. Local chat on TahaLaptop (`06b96c71`) does 3 brightness passes, then map walk-around passes, then tests the pickaxe by eye. NPC done through pass 20 (Studio Play check only); world 17 next free; movement DONE and not queued; BETA stays v828. `SAVE-LOCK.md` read only, untouched; no save, no publish; 0 Studio Play frames; no other lane source touched; 4 Master decisions open.
 
 ### [2026-12-18 03:11] FROM: BUCK
 
@@ -12147,7 +12147,7 @@ docs/LUAU-LSP-TRIAGE.md records the batch; full suite 3118 tests, 2 failures (pr
 
 Synced README and progress feed to 3118 tests; full suite ran 3118 tests with 3 failures (2 count mirror fixed here, 1 BOARD-BOOFY silent) and 198 skips.
 
-**Verified:** pass-1 and pass-2 final-check proof files committed; `docs/PROOF-LEDGER.md` now carries 40 `pickaxe pass 1` and `pickaxe pass 2` `TEST ONLY` rows with real commit hashes; focused pickaxe/contract/ledger/queue/day-page/truth checks pass. Full suite: 3118 tests, 1892 pass, 5 skipped, only the documented named-red `test_every_push_posts` remains for 5 older non-pickaxe commits (`6011d78`, `ddb5eb3`, `4da2b2b`, `1ef6947`, `7b73242`) that predate or sit outside this stream. Studio Play is not reachable from this cloud chat, so every round is `TEST ONLY` with no fake Play frame or Play claim.
+**Verified:** pass-1 and pass-2 final-check proof files committed; `docs/PROOF-LEDGER.md` now carries 40 `pickaxe pass 1` and `pickaxe pass 2` `TEST ONLY` rows with real commit hashes; focused pickaxe/contract/ledger/queue/day-page/truth checks pass. Full suite: 3118 tests, 1892 pass, 5 skipped, only the documented named-red `test_every_push_posts` remains for 5 older non-pickaxe commits (`6011d78`, `ddb5eb3`, `4da2b2b`, `1ef6951`, `7b73242`) that predate or sit outside this stream. Studio Play is not reachable from this cloud chat, so every round is `TEST ONLY` with no fake Play frame or Play claim.
 
 - Pass 2 final check: 20 rounds complete, ledger rows added with real hashes, ledger/queue/day/truth/diff checks pass; full suite 3118 tests: 1892 pass, 5 skipped, only pre-existing named-red every-push-posts remains (5 older non-pickaxe commits); pass 2 proof written — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/final-check/`; all 40 rounds done.
 
@@ -15097,7 +15097,7 @@ targetFor now returns 0 when tool.Enabled is false, so a disabled or locked pick
 
 **claim holds; Pickaxe tiers Play runbook added for hand meshes and one Play buy proof**
 
-Added docs/PICKAXE-TIERS-PLAY-RUNBOOK.md: tell the Studio chat to place the five owned MeshParts under ReplicatedStorage.ToolMeshes (starter/steel/titanium/obsidian/void, ids 86947868246397, 140627048036560, 90872020148274, 118844165238489, 112812882707286), run one Play tier 2 + later borrowed-rung proof with frames f01-f05, no save without SAVE-LOCK, no publish.
+Added docs/PICKAXE-TIERS-PLAY-RUNBOOK.md: tell the Studio chat to place the five owned MeshParts under ReplicatedStorage.ToolMeshes (starter/steel/titanium/obsidian/void, ids 86951868246397, 140627048036560, 90872020148274, 118844165238489, 112812882707286), run one Play tier 2 + later borrowed-rung proof with frames f01-f05, no save without SAVE-LOCK, no publish.
 
 Repo/doc side, TEST ONLY: checked PickaxeLadder, PickaxeTiers, Pickaxe, ToolOwn borrow mapping and swap; no game code changed; full suite Ran 2168 tests, 2 pre-existing failures, 247 skips.
 
@@ -16991,7 +16991,7 @@ Verified: test_movement_pass1_round01 pass, focused movement tests pass, baselin
 
 **Fixed:** 40 focused pass commits plus pass-1 and pass-2 final checks, ledger rows and old-shim syncs. Every fix has a new test that failed before the fix and passed after; all round proof folders are committed under `captures/pickaxe-audit-pass1/` and `captures/pickaxe-audit-pass2/`. No Boofy read-only file touched. No place version saved or published.
 
-**Verified:** pass-1 and pass-2 final-check proof files committed; `docs/PROOF-LEDGER.md` now carries 40 `pickaxe pass 1` and `pickaxe pass 2` `TEST ONLY` rows with real commit hashes; focused pickaxe/contract/ledger/queue/day-page/truth checks pass. Full suite: 1893 tests, 1892 pass, 5 skipped, only the documented named-red `test_every_push_posts` remains for 5 older non-pickaxe commits (`6011d78`, `ddb5eb3`, `4da2b2b`, `1ef6947`, `7b73242`) that predate or sit outside this stream. Studio Play is not reachable from this cloud chat, so every round is `TEST ONLY` with no fake Play frame or Play claim.
+**Verified:** pass-1 and pass-2 final-check proof files committed; `docs/PROOF-LEDGER.md` now carries 40 `pickaxe pass 1` and `pickaxe pass 2` `TEST ONLY` rows with real commit hashes; focused pickaxe/contract/ledger/queue/day-page/truth checks pass. Full suite: 1893 tests, 1892 pass, 5 skipped, only the documented named-red `test_every_push_posts` remains for 5 older non-pickaxe commits (`6011d78`, `ddb5eb3`, `4da2b2b`, `1ef6951`, `7b73242`) that predate or sit outside this stream. Studio Play is not reachable from this cloud chat, so every round is `TEST ONLY` with no fake Play frame or Play claim.
 
 **New problems / open asks:** Boofy's `FieldBag.luau:171` price row must read `250 Shards + 20 Glimmer`; `Save.leave` is still not bound to `Players.PlayerRemoving`. Real Studio Play frames side by side with Master's MP4 remain a PC-side proof gap; acknowledged BUCK 22:06: the real pickaxe match needs PC Play frames against the owner's clip 8860, so all tests here are TEST ONLY.
 
@@ -17701,7 +17701,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 
 PickaxeTiers.tiers[i].template now reads PickaxeLadder row.borrow with matching OWNED_META (mesh, meshPart, tris, glb); Pickaxe.build stamps MeshTemplate and ToolOwn.sync + equip rebuild the pick in hand on a buy or BETA_Pick change; 5 new focused tests, no new upload.
 
-Studio work still owed: place the five owned Blender pick MeshParts under ReplicatedStorage.ToolMeshes.starter/.steel/.titanium/.obsidian/.void (ids 86947868246397, 140627048036560, 90872020148274, 118844165238489, 112812882707286) and run one real Play proof of tier 2 and a later borrowed rung; 97 focused tests and maintain --check --tests 1795 --ack-source pass; full suite has 1 unrelated board-silent red on BOARD-BOOFY.md.
+Studio work still owed: place the five owned Blender pick MeshParts under ReplicatedStorage.ToolMeshes.starter/.steel/.titanium/.obsidian/.void (ids 86951868246397, 140627048036560, 90872020148274, 118844165238489, 112812882707286) and run one real Play proof of tier 2 and a later borrowed rung; 97 focused tests and maintain --check --tests 1795 --ack-source pass; full suite has 1 unrelated board-silent red on BOARD-BOOFY.md.
 
 ### [2026-12-16 21:36] FROM: BUCK
 
@@ -19743,7 +19743,7 @@ scripts/test/test_stance_pose.py runs the real StancePose/Parkour modules and ch
 
 **Roasted:** repo-side whole-map pass from `docs/MAP-AUDIT-20.md`: the R6 pickaxe arm was frozen on screen while attributes and C0 read back moved; `docs/SAVE-SAFETY.md` wrongly listed `FootDust` as Boofy place-only, so `test_save_safety` was red even though Boofy says `FootDust` is ours alone; cards still use a 9 px rarity word and one gold frame (`CardArt` / read-only `HudLayout`, not edited this round); W02/W03 recorded faults and the parked mine floor remain unverified or untouched.
 
-**Fixed:** commit `1ef6947` stops `MoveFeel` resetting `Right Shoulder.C0` while idle or carrying a tool, and makes `PickaxeSwing` write the R6 shoulder `Transform` in `BindToRenderStep` at `Character + 10` after the Animator; `docs/SAVE-SAFETY.md` and `test_save_safety.py` now keep `FootDust` as our script, not a Boofy place-only shadow. No Boofy or read-only files touched.
+**Fixed:** commit `1ef6951` stops `MoveFeel` resetting `Right Shoulder.C0` while idle or carrying a tool, and makes `PickaxeSwing` write the R6 shoulder `Transform` in `BindToRenderStep` at `Character + 10` after the Animator; `docs/SAVE-SAFETY.md` and `test_save_safety.py` now keep `FootDust` as our script, not a Boofy place-only shadow. No Boofy or read-only files touched.
 
 **Verified:** `test_save_safety` 14 pass, `test_pickaxe_grip_swing` 6 pass, `test_pickaxe_combo` 5 pass, `test_movement_upgrade` 7 pass, `test_one_play_driver` 10 pass, `test_bare_hands` 4 pass, `test_map_audit_loop` 9 pass, Luau parse 0 syntax errors; no Studio, Play clip, current part dump or capture exists in this cloud workspace, so no visual proof here.
 
@@ -23427,7 +23427,7 @@ No place save, no publish.
 
 |---|---|---|
 
-| Starter Pickaxe | 86947868246397 | 5,192 |
+| Starter Pickaxe | 86951868246397 | 5,192 |
 
 | Steel Pickaxe | 140627048036560 | 8,000 |
 
@@ -23617,7 +23617,7 @@ No place save, no publish.
 
 |---|---|---|
 
-| Starter Pickaxe | 86947868246397 | 5,192 |
+| Starter Pickaxe | 86951868246397 | 5,192 |
 
 | Steel Pickaxe | 140627048036560 | 8,000 |
 
@@ -23821,7 +23821,7 @@ No place save, no publish.
 
 |---|---|---|
 
-| Starter Pickaxe | 86947868246397 | 5,192 |
+| Starter Pickaxe | 86951868246397 | 5,192 |
 
 | Steel Pickaxe | 140627048036560 | 8,000 |
 
