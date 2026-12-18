@@ -196,34 +196,43 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 		return
 	end
 	for _, x in ipairs({ 0.31, 0.59 }) do
-		local e = Instance.new("Frame")
-		e.Name = if x < 0.5 then "EyeLeft" else "EyeRight"
-		e.BackgroundColor3 = Color3.fromRGB(48, 36, 34)
-		e.BorderSizePixel = 0
-		e.Position = UDim2.fromScale(x, eyeY)
-		e.Size = UDim2.fromScale(eyeWidth, eyeHeight)
-		e.Parent = gui
+		-- Pass 28 round 09: guard creating, naming, sizing and attaching each eye frame and corner inside pcall.
+		local okEye = pcall(function()
+			local e = Instance.new("Frame")
+			e.Name = if x < 0.5 then "EyeLeft" else "EyeRight"
+			e.BackgroundColor3 = Color3.fromRGB(48, 36, 34)
+			e.BorderSizePixel = 0
+			e.Position = UDim2.fromScale(x, eyeY)
+			e.Size = UDim2.fromScale(eyeWidth, eyeHeight)
+			e.Parent = gui
+			local c = Instance.new("UICorner")
+			c.CornerRadius = UDim.new(1, 0)
+			c.Parent = e
+		end)
+		-- Pass 28 round 10: guard creating, naming, sizing and attaching each brow frame inside pcall.
+		local okBrow = pcall(function()
+			local brow = Instance.new("Frame")
+			brow.Name = if x < 0.5 then "BrowLeft" else "BrowRight"
+			brow.BackgroundColor3 = browColour
+			brow.BorderSizePixel = 0
+			brow.Position = UDim2.fromScale(x - 0.02, eyeY - 0.09)
+			brow.Size = UDim2.fromScale(0.14, 0.035)
+			brow.Parent = gui
+		end)
+	end
+	-- Pass 28 round 11: guard creating, naming, sizing and attaching the mouth frame and corner inside pcall.
+	local okMouth = pcall(function()
+		local mouth = Instance.new("Frame")
+		mouth.Name = "Mouth"
+		mouth.BackgroundColor3 = accent
+		mouth.BorderSizePixel = 0
+		mouth.Position = UDim2.fromScale(0.4, mouthY)
+		mouth.Size = UDim2.fromScale(mouthWidth, 0.05)
+		mouth.Parent = gui
 		local c = Instance.new("UICorner")
 		c.CornerRadius = UDim.new(1, 0)
-		c.Parent = e
-		local brow = Instance.new("Frame")
-		brow.Name = if x < 0.5 then "BrowLeft" else "BrowRight"
-		brow.BackgroundColor3 = browColour
-		brow.BorderSizePixel = 0
-		brow.Position = UDim2.fromScale(x - 0.02, eyeY - 0.09)
-		brow.Size = UDim2.fromScale(0.14, 0.035)
-		brow.Parent = gui
-	end
-	local mouth = Instance.new("Frame")
-	mouth.Name = "Mouth"
-	mouth.BackgroundColor3 = accent
-	mouth.BorderSizePixel = 0
-	mouth.Position = UDim2.fromScale(0.4, mouthY)
-	mouth.Size = UDim2.fromScale(mouthWidth, 0.05)
-	mouth.Parent = gui
-	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(1, 0)
-	c.Parent = mouth
+		c.Parent = mouth
+	end)
 end
 
 -- cfg: id, name, role, skin, shirt, trousers, accent, shirtId, pantsId, lines { }
@@ -409,23 +418,26 @@ function People.build(cfg): Model?
 	end
 
 	if humanoid then
-		humanoid.MaxHealth = 1e6
-		humanoid.Health = 1e6
-		humanoid.BreakJointsOnDeath = false
-		local shownName = trimmed(cfg.name)
-		humanoid.DisplayName = if shownName and shownName ~= "" then shownName else idText
-		humanoid.NameDisplayDistance = 0
-		humanoid.HealthDisplayDistance = 0
-		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
-		-- Pass 20 round 15: health bar stays off as well as the name over the head.
-		humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
-		humanoid.WalkSpeed = 5
-		humanoid.AutoRotate = true
-		humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
-		humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
-		humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
-		humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
-		humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, false)
+		-- Pass 28 round 12: guard the humanoid health, display, walk and state writes inside pcall.
+		pcall(function()
+			humanoid.MaxHealth = 1e6
+			humanoid.Health = 1e6
+			humanoid.BreakJointsOnDeath = false
+			local shownName = trimmed(cfg.name)
+			humanoid.DisplayName = if shownName and shownName ~= "" then shownName else idText
+			humanoid.NameDisplayDistance = 0
+			humanoid.HealthDisplayDistance = 0
+			humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+			-- Pass 20 round 15: health bar stays off as well as the name over the head.
+			humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
+			humanoid.WalkSpeed = 5
+			humanoid.AutoRotate = true
+			humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
+			humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+			humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+			humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
+			humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, false)
+		end)
 	end
 
 	local lines = {}

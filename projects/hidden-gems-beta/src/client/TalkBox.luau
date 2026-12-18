@@ -295,11 +295,17 @@ function TalkBox.hide()
 end
 
 local function build()
-	screen = Instance.new("ScreenGui")
-	screen.Name = "HG_TalkScreen"
-	screen.ResetOnSpawn = false
-	screen.IgnoreGuiInset = true
-	screen.DisplayOrder = 41
+	-- Pass 28 round 01: guard screen creation, naming and config inside pcall.
+	local okScreen = pcall(function()
+		screen = Instance.new("ScreenGui")
+		screen.Name = "HG_TalkScreen"
+		screen.ResetOnSpawn = false
+		screen.IgnoreGuiInset = true
+		screen.DisplayOrder = 41
+	end)
+	if not okScreen then
+		screen = nil
+	end
 	-- Pass 26 round 03: guard attaching the talk screen inside pcall.
 	pcall(function()
 		screen.Parent = playerGui
@@ -366,15 +372,18 @@ local function build()
 	end
 
 	-- Pass 20 round 13: a thin gold rule under the revealed name separates speaker from dialog.
-	local rule = Instance.new("Frame")
-	rule.Name = "WhoRule"
-	rule.BackgroundColor3 = Color3.fromRGB(186, 146, 84)
-	rule.BackgroundTransparency = 0.35
-	rule.BorderSizePixel = 0
-	rule.Position = UDim2.new(0, 12, 0, 31)
-	rule.Size = UDim2.new(1, -24, 0, 1)
-	rule.ZIndex = 3
-	rule.Parent = box
+	-- Pass 28 round 02: guard creating, sizing and attaching the speaker rule inside pcall.
+	local okRule = pcall(function()
+		local rule = Instance.new("Frame")
+		rule.Name = "WhoRule"
+		rule.BackgroundColor3 = Color3.fromRGB(186, 146, 84)
+		rule.BackgroundTransparency = 0.35
+		rule.BorderSizePixel = 0
+		rule.Position = UDim2.new(0, 12, 0, 31)
+		rule.Size = UDim2.new(1, -24, 0, 1)
+		rule.ZIndex = 3
+		rule.Parent = box
+	end)
 
 	for index = 1, MAX_LINES do
 		-- Pass 27 round 05: guard creating and attaching each line row inside pcall.
@@ -403,26 +412,39 @@ local function build()
 	end
 
 	-- the one shared close button, 100 x 26, top right, 6 px inside
-	local close = CloseButton.make(box)
-	close.ZIndex = 4
+	-- Pass 28 round 03: guard the shared close button build and z-order write inside pcall.
+	local okCloseMake, close = pcall(function()
+		local close = CloseButton.make(box)
+		close.ZIndex = 4
+		return close
+	end)
+	if not okCloseMake then
+		close = nil
+	end
 	-- Pass 25 round 01: guard the close button connection inside pcall.
 	pcall(function()
 		close.Activated:Connect(TalkBox.hide)
 	end)
 
 	-- the "…" press: the last press of a conversation closes it
-	more = Instance.new("TextButton")
-	more.Name = "More"
-	more.BackgroundTransparency = 1
-	more.Font = FONT
-	more.TextSize = TEXT
-	more.TextColor3 = Color3.fromRGB(245, 241, 230)
-	more.Text = "…"
-	more.AnchorPoint = Vector2.new(1, 1)
-	more.Position = UDim2.new(1, -6, 1, -6)
-	more.Size = UDim2.fromOffset(44, 26)
-	more.ZIndex = 4
-	more.Parent = box
+	-- Pass 28 round 04: guard creating, configuring and attaching the more button inside pcall.
+	local okMore = pcall(function()
+		more = Instance.new("TextButton")
+		more.Name = "More"
+		more.BackgroundTransparency = 1
+		more.Font = FONT
+		more.TextSize = TEXT
+		more.TextColor3 = Color3.fromRGB(245, 241, 230)
+		more.Text = "…"
+		more.AnchorPoint = Vector2.new(1, 1)
+		more.Position = UDim2.new(1, -6, 1, -6)
+		more.Size = UDim2.fromOffset(44, 26)
+		more.ZIndex = 4
+		more.Parent = box
+	end)
+	if not okMore then
+		more = nil
+	end
 	-- Pass 25 round 01: guard the more button connection inside pcall.
 	pcall(function()
 		more.Activated:Connect(TalkBox.hide)
