@@ -683,6 +683,10 @@ end
 
 -- Master's rule: a bare hand does nothing without a pickaxe in hand.
 local function pickaxeInHand(player: Player): boolean
+	-- Pass 28 round 15: a non-Instance player must not be read for its character.
+	if typeof(player) ~= "Instance" then
+		return false
+	end
 	local ch = player.Character
 	if not ch then
 		return false
@@ -704,6 +708,10 @@ local function pickaxeInHand(player: Player): boolean
 end
 
 local function swingGap(player: Player): number
+	-- Pass 28 round 16: a non-Instance player must not be read for its character.
+	if typeof(player) ~= "Instance" then
+		return PickaxeLadder.GAP_BASE
+	end
 	local ch = player.Character
 	if ch then
 		for _, child in ipairs(ch:GetChildren()) do

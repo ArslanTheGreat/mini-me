@@ -192,6 +192,10 @@ end
 
 -- The pickaxe in the hand, or nil. Bare hands still strike; the pick adds tier reach and juice, not the right to hit.
 local function pickaxeInHand(player: Player): Tool?
+	-- Pass 28 round 17: a non-Instance player must not be read for its character.
+	if typeof(player) ~= "Instance" then
+		return nil
+	end
 	local char = player.Character
 	if not char then
 		return nil

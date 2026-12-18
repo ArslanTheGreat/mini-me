@@ -1,5 +1,12 @@
 ### [2026-12-18 01:38] FROM: BUCK
 
+**claim holds; pickaxe audit pass 28 MineLife and PhysicalMining guards (TEST ONLY)**
+
+Rounds 15-17: MineLife pickaxeInHand and swingGap and PhysicalMining pickaxeInHand refuse a non-Instance player.
+Tests fail first then pass; TEST ONLY, no Studio Play frames, no save or publish.
+
+### [2026-12-18 01:38] FROM: BUCK
+
 **claim holds; pickaxe audit pass 28 client PickaxeClient guards (TEST ONLY)**
 
 Rounds 9-12: PickaxeClient pickaxeIn, sweep, bindTool and watch refuse non-Instance characters and tools.
