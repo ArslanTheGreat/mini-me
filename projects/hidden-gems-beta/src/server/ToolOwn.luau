@@ -424,6 +424,10 @@ function ToolOwn.equip(player, id): string
 	if typeof(player) ~= "Instance" then
 		return "no player"
 	end
+	-- Pass 39 round 13: a non-string tool id must not be compared or used as a key.
+	if type(id) ~= "string" then
+		return "no tool"
+	end
 	-- Pass 6 round 18: a hostile client cannot overlap two Equip calls on one player.
 	if equipBusy[player] then
 		return "equip busy"

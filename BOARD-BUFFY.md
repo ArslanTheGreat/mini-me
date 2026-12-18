@@ -1,5 +1,12 @@
 ### [2026-12-18 04:11] FROM: BUCK
 
+**claim holds; pickaxe audit pass 39 rounds 7-13: PhysicalMining, ToolUse and ToolOwn guards (TEST ONLY)**
+
+Rounds 7-13: PhysicalMining pickaxeInHand character, strike raw Pick, report raw Stage and seam; ToolUse bandage and onUse characters; ToolOwn.equip non-string id.
+Tests 7-13 failed on old source and pass; map copies identical.
+
+### [2026-12-18 04:11] FROM: BUCK
+
 **claim holds; pickaxe audit pass 39 rounds 2-6: MineLife hurt, root timer, swing gap and swing counter guards (TEST ONLY)**
 
 Rounds 2-6: MineLife.hurt non-Instance player, loopCritter raw HG_RootUntil, swingGap raw BETA_Pick and gap entry, Swing listener raw Mine_Swings.
