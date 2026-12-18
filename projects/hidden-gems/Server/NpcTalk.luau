@@ -343,7 +343,9 @@ function NpcTalk.start()
 					last[player] = nil
 					said.Value = ""
 					model:SetAttribute("HG_TalkHold", nil)
-					remote:FireClient(player, displayName, {})
+					pcall(function()
+						remote:FireClient(player, displayName, {})
+					end)
 					model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1)
 					closed += 1
 					workspace:SetAttribute("HG_TalkClosed", closed)
@@ -361,7 +363,9 @@ function NpcTalk.start()
 				local lines = NpcTalk.linesFor(model.Name, model)
 				said.Value = table.concat(lines, " / ")
 				model:SetAttribute("HG_TalkCount", safeCount(model:GetAttribute("HG_TalkCount")) + 1)
-				remote:FireClient(player, displayName, lines)
+				pcall(function()
+					remote:FireClient(player, displayName, lines)
+				end)
 			end)
 			end
 			dressed += 1

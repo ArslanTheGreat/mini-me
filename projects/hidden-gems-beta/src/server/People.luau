@@ -150,7 +150,10 @@ local function blinkEyes(entry)
 	local shut = (cycle > 4.05 and cycle < 4.2) or cycle > 8.7
 	for _, eye in ipairs(eyes) do
 		if eye.frame and eye.frame.Parent then
-			eye.frame.Size = UDim2.fromScale(eye.width, if shut then 0.02 else eye.height)
+			-- Pass 13 round 4: a corrupt eye width or height falls back to the default size.
+			local w = finite(eye.width) and eye.width or 0.1
+			local h = finite(eye.height) and eye.height or 0.14
+			eye.frame.Size = UDim2.fromScale(w, if shut then 0.02 else h)
 		end
 	end
 end
@@ -411,10 +414,14 @@ local function place(model: Model, floorCF: CFrame)
 		or model:FindFirstChild("LeftFoot") or model:FindFirstChild("RightFoot")
 	local offset = 3
 	if foot and foot:IsA("BasePart") then
-		local feetY = foot.Position.Y - foot.Size.Y / 2
-		local rootY = root.Position.Y
-		if finite(feetY) and finite(rootY) then
-			offset = rootY - feetY
+		-- Pass 13 round 2: a non-finite foot size or position cannot set the floor offset.
+		local sizeY = foot.Size and foot.Size.Y
+		if finite(sizeY) and finite(foot.Position.Y) then
+			local feetY = foot.Position.Y - sizeY / 2
+			local rootY = root.Position.Y
+			if finite(feetY) and finite(rootY) then
+				offset = rootY - feetY
+			end
 		end
 	end
 	local params = RaycastParams.new()
@@ -472,7 +479,8 @@ function People.stand(model: Model, home: CFrame)
 			d.CanCollide = false
 		end
 	end
-	place(model, home)
+	-- Pass 13 round 3: place uses the validated safeHome, never the raw home value.
+	place(model, safeHome)
 	local scanScale = 1
 	local area = model:GetAttribute("PersonArea")
 	if area == "street" then
@@ -787,6 +795,17 @@ RunService.Heartbeat:Connect(function(dt)
 		for _, player in ipairs(Players:GetPlayers()) do
 			local ch = player.Character
 			local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+			-- Pass 13 round 8: skip a non-BasePart player root before reading Position.
+			local isPart = false
+			if hrp then
+				local okPart, partOk = pcall(function()
+					return hrp:IsA("BasePart")
+				end)
+				isPart = okPart and partOk == true
+			end
+			if not isPart then
+				hrp = nil
+			end
 			local pos = hrp and hrp.Position
 			if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
 				local d = (pos - anchor).Magnitude
