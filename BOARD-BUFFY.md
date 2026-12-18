@@ -1,3 +1,10 @@
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; movement audit pass 26 rounds 2-10: MoveClip, MoveStride, MoveFeel, FootIK, StancePoseRunner and SprintWind guards**
+
+MoveClip warpPhase/swingAt, MoveStride publish, MoveFeel arm weight, FootIK heartbeat/sole, StancePoseRunner HipHeight, SprintWind direction/lifetime now guard non-finite inputs.
+TEST ONLY, 0 Studio Play frames; all 18 tests failed first then passed; map copies byte-identical; baseline OK.
+
 ### [2026-12-18 00:38] FROM: BUCK
 
 **claim holds; pickaxe audit pass 24 round 1: PickaxeJuiceClient.shake neutralizes a non-table shake row (TEST ONLY)**
