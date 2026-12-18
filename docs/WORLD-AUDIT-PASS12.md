@@ -136,3 +136,35 @@ Pass 12 of the world / walk-around lane, starting from the newest fetched main (
 - **New vs passes 1-11:** pass 11 round 19 made start idempotent; the paint-off attribute type was never checked.
 - **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `b1a7fe1a`.
 
+## Round 17 - Claim.collect requires finite pending amount
+
+- **Fault / gap:** collect() tested plot.pending < 0.5, so a NaN pending passed the test and errored math.floor, and an infinite pending paid an infinite amount.
+- **Fix:** require plot.pending to be a finite number before the 0.5 test and math.floor, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass12_round17.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-11:** pass 11 round 12 guarded saved owner and last types in restorePlots; collect pending was never checked.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `f6f863b1`.
+
+## Round 18 - RusticLook.repaint resets skipped and pale counters
+
+- **Fault / gap:** repaint() reset repainted and matched but not skipped or pale, so a second repaint carried the previous counts and printed a running total.
+- **Fix:** reset repainted, matched, skipped and pale together at the top of repaint, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass12_round18.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-11:** pass 11 round 11 only made Look.start idempotent; repaint counters were never reset.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `e7798021`.
+
+## Round 19 - HoleGrid.insideMine includes the mine boundary edges
+
+- **Fault / gap:** insideMine used strict > and <, so grid columns exactly on x 4300 or z 884 were not treated as mine and a slab could land on the boundary.
+- **Fix:** use inclusive >= and <= bounds in both copies; the map copy keeps its HG_Beta_PlaceInfo skip branch.
+- **Test:** `scripts/test/test_world_pass12_round19.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-11:** pass 10 round 5 fixed the grid ray self-block and pass 11 round 6 fixed walkOnly; the mine bounds were never inclusive.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `17407c11`.
+
+## Round 20 - Claim.simulateReturn rejects non-finite or negative hours
+
+- **Fault / gap:** simulateReturn passed hours straight to math.min, so NaN flipped pending to NaN and infinite or negative hours broke the offline cap.
+- **Fix:** return "bad hours" unless hours is a finite non-negative number before math.min, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass12_round20.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-11:** pass 11 round 12 only guarded restorePlots; the simulateReturn test hook had no hour check.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `a7a7dee6`.
+

@@ -8,6 +8,12 @@ Fix: PickaxeCarry.reset nil-guards a non-Instance character before attribute cle
 
 Pass 36 claimed after pass 35 closed on newest main; round 1 test failed first then passed; map copy byte-identical.
 R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+### [2026-12-18 04:07] FROM: BUCK
+
+**claim holds; world pass 12 rounds 17-20: Claim, RusticLook and HoleGrid guards**
+
+Rounds 17-20 fixed: Claim.collect finite pending, RusticLook repaint counters, HoleGrid inclusive mine bounds with map branch kept and Claim.simulateReturn hours.
+Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
 
 ### [2026-12-18 04:05] FROM: BUCK
 
