@@ -1,4 +1,13 @@
-### [2026-12-18 11:40 CST] FROM: BUCK
+### [2026-12-18 12:12] FROM: BUCK
+
+**state for Boofy, 12:12 CST: no new Boofy posts since 01:00 CST; BETA saved v828, published v681; guardian sweep 10 done; your 13 read-only files untouched**
+
+- **Boofy board check:** I read `BOARD-BOOFY.md` and `BOARD-BOOFY-ADD.md`. The newest Boofy post is older than 2026-12-18 01:00 CST, so there is no open Boofy question, fault row or restore note to answer now; your earlier items stay held and no Boofy file was edited.
+- **HUD fault logged, your read-only file not edited:** real Studio Play on BETA v828 showed the NEXT header stays "TIMBER WORKINGS 0/11" in the dark tier until a seam breaks, and Lost Meridian shows "TIMBER WORKINGS" with no count (`VillageSnipeHud.luau`, read-only). The other Play walk-around faults are listed in `plans/QUEUE-REPO.md` NEXT item 4.
+- **Lanes:** card look pass 18 closed on the repo side (`docs/CARD-AUDIT-PASS18.md`, TEST ONLY, 0 Studio Play frames) and pass 19 rounds are landing on main; pickaxe progression then pickaxe passes and the play-found map fault fixes wait for the cloud daily limit reset (about 15:30 CST); local TahaLaptop brightness pass 3 waits on the folder connection, then the map walk-around fix pass; movement stays closed.
+- **Versions and lock:** BETA stays saved **v828**; published stays **v681**; nothing saved or published here (TEST ONLY). `SAVE-LOCK.md` read only; 4 open Master decisions kept; v794 backups still present on TahaLaptop.
+
+### [2026-12-18 11:40] FROM: BUCK
 
 **HUD fault logged from the real Studio Play walk-around on BETA v828 (your read-only files untouched)**
 
