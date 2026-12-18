@@ -4,6 +4,6 @@ Baseline: python3 scripts/baseline.py verify -> BASELINE OK - the four guarded i
 Map copies: shared MoveClip, MovementClips, Parkour, Landing and client MoveStride, FootIK, FootDust byte-identical
 Proof ledger: python3 scripts/proof_ledger.py --check -> PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2726 rows
 Queue: python3 scripts/queue_check.py -> QUEUE OK
-Full suite on final merged tree: python3 -m unittest discover -s scripts/test -> Ran 5861 tests in 116.917s; FAILED (failures=6, skipped=1836)
-Failures: 2 count mirror (README and progress feed say 5821, suite holds 5861) plus 4 outside pass 37: test_verdant_roots critter loop, test_world_pass3_round7 restore, test_world_pass6_round6 strict types, test_world_pass5_round14 sweep. All pass 37 tests pass. maintain.py --write not run.
-Renumber commit f1d283b72; merges origin/main ad67e85db and b7ddbc425. TEST ONLY, 0 Studio Play frames, no save, no publish.
+Full suite on final merged tree: python3 -m unittest discover -s scripts/test -> Ran 5862 tests in 117.975s; FAILED (failures=6, skipped=1836)
+Failures: 2 count mirror (README and progress feed say 5821, suite holds 5862) plus 4 outside pass 37: test_verdant_roots critter loop, test_world_pass3_round7 restore, test_world_pass6_round6 strict types, test_world_pass5_round14 sweep. All pass 37 tests pass. maintain.py --write not run.
+Renumber commit f1d283b72; merges origin/main ad67e85db and b7ddbc425, 2f6932398. TEST ONLY, 0 Studio Play frames, no save, no publish.
