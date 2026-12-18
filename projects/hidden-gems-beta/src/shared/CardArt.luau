@@ -999,6 +999,9 @@ function CardArt.draw(parent, g, opts)
 		veil.ZIndex = 7
 		-- pass 231: both veil lines sit centred inside the 84 x 50 art window (6..90, 40..90), so they
 		-- never land on the title bar, rarity strip or text box
+		local tagPlate = frame(veil, "Tag plate", UDim2.fromOffset(22, 48), UDim2.fromOffset(52, 16), INK)
+		tagPlate.BackgroundTransparency = 0.45
+		tagPlate.ZIndex = 8
 		local tag = line(veil, "Tag", 6, 48, 84, 16, 12, Enum.Font.BuilderSansBold,
 			Color3.fromRGB(196, 186, 172), "NOT MET", true)
 		tag.ZIndex = 8
