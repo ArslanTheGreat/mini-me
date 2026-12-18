@@ -345,8 +345,13 @@ end
 
 local function nearestDoorway(pos: Vector3): (string, number)
 	local best, bestDist = "none", 1e9
-	local px = pos and pos.X
-	local pz = pos and pos.Z
+	local px, pz = nil, nil
+	local ok, x, z = pcall(function()
+		return pos.X, pos.Z
+	end)
+	if ok then
+		px, pz = x, z
+	end
 	if type(px) == "number" and type(pz) == "number" and finite(px) and finite(pz) then
 		for _, d in ipairs(doors) do
 			if d and d.Parent and d.Position then
@@ -386,6 +391,9 @@ end
 local MIN_SPOT = 10
 
 local function farFromOccupied(x: number, z: number, occupied: { any }): boolean
+	if type(occupied) ~= "table" then
+		return true
+	end
 	for _, spot in ipairs(occupied or {}) do
 		if type(spot) == "table" and type(spot.x) == "number" and type(spot.z) == "number"
 			and spot.x == spot.x and spot.z == spot.z
@@ -416,14 +424,16 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 	return nil, nil
 end
 
+local MAX_PATH_SAMPLES = 512
+
 local function pathPointOk(point: any): boolean
 	if point == nil then
 		return false
 	end
-	local ok, x, z = pcall(function()
-		return point.X, point.Z
+	local ok, x, y, z = pcall(function()
+		return point.X, point.Y, point.Z
 	end)
-	return ok and finite(x) and finite(z)
+	return ok and finite(x) and finite(y) and finite(z)
 end
 
 local function pathSamples(points: { Vector3 })
@@ -440,7 +450,14 @@ local function pathSamples(points: { Vector3 })
 		end
 		local dx, dz = b.X - a.X, b.Z - a.Z
 		local length = math.sqrt(dx * dx + dz * dz)
-		local samples = math.max(1, math.ceil(length / step))
+		if not finite(length) then
+			return out
+		end
+		local samples = math.ceil(length / step)
+		if samples ~= samples or samples == math.huge or samples > MAX_PATH_SAMPLES then
+			return out
+		end
+		samples = math.max(1, samples)
 		for s = 1, samples - 1 do
 			local t = s / samples
 			table.insert(out, Vector3.new(a.X + dx * t, a.Y, a.Z + dz * t))
@@ -462,7 +479,14 @@ local function pathClear(points: { Vector3 }, occupied: { any }): boolean
 		end
 		local dx, dz = b.X - a.X, b.Z - a.Z
 		local length = math.sqrt(dx * dx + dz * dz)
-		local samples = math.max(1, math.ceil(length / step))
+		if not finite(length) then
+			return false
+		end
+		local samples = math.ceil(length / step)
+		if samples ~= samples or samples == math.huge or samples > MAX_PATH_SAMPLES then
+			return false
+		end
+		samples = math.max(1, samples)
 		for s = 0, samples - 1 do
 			local t = s / samples
 			local sx, sz = a.X + dx * t, a.Z + dz * t
