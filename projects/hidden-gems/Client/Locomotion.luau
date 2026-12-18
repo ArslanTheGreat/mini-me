@@ -85,6 +85,9 @@ local function pick(): string
 	if state == Enum.HumanoidStateType.Dead or state == Enum.HumanoidStateType.Climbing or state == Enum.HumanoidStateType.Swimming then
 		return "idle"
 	end
+	if humanoid.Sit == true or humanoid.PlatformStand == true then
+		return "idle"
+	end
 	if state == Enum.HumanoidStateType.Jumping then
 		return "jump"
 	end
