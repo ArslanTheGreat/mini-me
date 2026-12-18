@@ -16,7 +16,7 @@ Traceback (most recent call last):
     self.run_headless(SPEC_BAD, "PASS12 R17 BAD OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass12_round17.py", line 114, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpads4spsg/gale12.spec.luau:116: Expected <eof>, got 'end'
+AssertionError: 0 != 1 : /tmp/tmpbvy79843/gale12.spec.luau:116: Expected <eof>, got 'end'
 stacktrace:
 
 
@@ -28,7 +28,7 @@ Traceback (most recent call last):
     self.run_headless(SPEC_GOOD, "PASS12 R17 GOOD OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass12_round17.py", line 114, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpg38kpnaz/gale12.spec.luau:116: Expected <eof>, got 'end'
+AssertionError: 0 != 1 : /tmp/tmpzrfcomvq/gale12.spec.luau:116: Expected <eof>, got 'end'
 stacktrace:
 
 
@@ -40,7 +40,7 @@ Traceback (most recent call last):
     self.run_headless(SPEC_DIED, "PASS12 R19 DIED OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass12_round19.py", line 124, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpgpjari6m/gale12s.spec.luau:116: Expected <eof>, got 'end'
+AssertionError: 0 != 1 : /tmp/tmpdae2qlqq/gale12s.spec.luau:116: Expected <eof>, got 'end'
 stacktrace:
 
 
@@ -52,7 +52,7 @@ Traceback (most recent call last):
     self.run_headless(SPEC_DELAY, "PASS12 R19 DELAY OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass12_round19.py", line 124, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmptielzj2y/gale12s.spec.luau:116: Expected <eof>, got 'end'
+AssertionError: 0 != 1 : /tmp/tmp5jwy9eb0/gale12s.spec.luau:116: Expected <eof>, got 'end'
 stacktrace:
 
 
@@ -70,12 +70,12 @@ FAIL: test_headless_negative_and_zero_pay_nothing (scripts.test.test_map_pass19_
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass19_round4.py", line 63, in test_headless_negative_and_zero_pay_nothing
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000063c79fabdd00	girls	2
-/tmp/tmp6cu60s5b/well194.spec.luau:219: BAD negative addDust leaves the balance alone, got 0
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005e21b96e4250	girls	2
+/tmp/tmp_bv47mof/well194.spec.luau:219: BAD negative addDust leaves the balance alone, got 0
 stacktrace:
 [C] function error
-/tmp/tmp6cu60s5b/well194.spec.luau:219 function want
-/tmp/tmp6cu60s5b/well194.spec.luau:1598
+/tmp/tmp_bv47mof/well194.spec.luau:219 function want
+/tmp/tmp_bv47mof/well194.spec.luau:1634
 
 
 ======================================================================
@@ -134,11 +134,11 @@ Traceback (most recent call last):
     self.run_headless(SPEC, "WALLET SHARDS DISPLAY OK add=38 topup=50 spend=0 glimmer=20")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass3_round14.py", line 127, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmppdh99zu6/wallet.spec.luau:48: BAD cut adds 38 Shards
+AssertionError: 0 != 1 : /tmp/tmps2yk604a/wallet.spec.luau:48: BAD cut adds 38 Shards
 stacktrace:
 [C] function error
-/tmp/tmppdh99zu6/wallet.spec.luau:48 function want
-/tmp/tmppdh99zu6/wallet.spec.luau:330
+/tmp/tmps2yk604a/wallet.spec.luau:48 function want
+/tmp/tmps2yk604a/wallet.spec.luau:330
 
 
 ======================================================================
@@ -149,9 +149,9 @@ Traceback (most recent call last):
     self.run_headless(SPEC_AFTER, "RESPAWN AFTER WINDOW WARN OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass3_round20.py", line 218, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpfxzpxmx0/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
+AssertionError: 0 != 1 : /tmp/tmpoxqxobpg/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
 stacktrace:
-/tmp/tmpfxzpxmx0/pickaxe.spec.luau:151
+/tmp/tmpoxqxobpg/pickaxe.spec.luau:151
 
 
 ======================================================================
@@ -162,9 +162,9 @@ Traceback (most recent call last):
     self.run_headless(SPEC_WINDOW, "RESPAWN WINDOW QUIET OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass3_round20.py", line 218, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpbos21cb6/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
+AssertionError: 0 != 1 : /tmp/tmprr2rxfqw/pickaxe.spec.luau:151: attempt to index nil with 'Parent'
 stacktrace:
-/tmp/tmpbos21cb6/pickaxe.spec.luau:151
+/tmp/tmprr2rxfqw/pickaxe.spec.luau:151
 
 
 ======================================================================
@@ -176,9 +176,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round14.py", line 280, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpijv6dhsj/juice.spec.luau:3668: attempt to call a nil value
+/tmp/tmpnfljvqai/juice.spec.luau:3832: attempt to call a nil value
 stacktrace:
-/tmp/tmpijv6dhsj/juice.spec.luau:3668
+/tmp/tmpnfljvqai/juice.spec.luau:3832
 
 
 ======================================================================
@@ -190,9 +190,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round14.py", line 280, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpbkztd_76/juice.spec.luau:3668: attempt to call a nil value
+/tmp/tmptfit9ehl/juice.spec.luau:3832: attempt to call a nil value
 stacktrace:
-/tmp/tmpbkztd_76/juice.spec.luau:3668
+/tmp/tmptfit9ehl/juice.spec.luau:3832
 
 
 ======================================================================
@@ -203,10 +203,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_REVEAL_THEN_BULK, "PASS4 R15 REVEAL BULK OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round15.py", line 292, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp3o5ewbtb/deep.spec.luau:404: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmprxodx_kb/deep.spec.luau:404: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp3o5ewbtb/deep.spec.luau:404 function makeButton
-/tmp/tmp3o5ewbtb/deep.spec.luau:417
+/tmp/tmprxodx_kb/deep.spec.luau:404 function makeButton
+/tmp/tmprxodx_kb/deep.spec.luau:417
 
 
 ======================================================================
@@ -217,10 +217,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_BULK_THEN_REVEAL, "PASS4 R15 BULK REVEAL OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round15.py", line 292, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpmhzmto05/deep.spec.luau:404: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmplyxircy8/deep.spec.luau:404: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpmhzmto05/deep.spec.luau:404 function makeButton
-/tmp/tmpmhzmto05/deep.spec.luau:417
+/tmp/tmplyxircy8/deep.spec.luau:404 function makeButton
+/tmp/tmplyxircy8/deep.spec.luau:417
 
 
 ======================================================================
@@ -231,10 +231,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_MID_FADE, "PASS4 R17 MID FADE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round17.py", line 300, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpnmb1_w4e/ready.spec.luau:406: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpzk7bj9ml/ready.spec.luau:406: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpnmb1_w4e/ready.spec.luau:406 function makeButton
-/tmp/tmpnmb1_w4e/ready.spec.luau:419
+/tmp/tmpzk7bj9ml/ready.spec.luau:406 function makeButton
+/tmp/tmpzk7bj9ml/ready.spec.luau:419
 
 
 ======================================================================
@@ -245,10 +245,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_TWO_READY, "PASS4 R17 TWO READY OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round17.py", line 300, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpl3z62wns/ready.spec.luau:406: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpzupepkm7/ready.spec.luau:406: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpl3z62wns/ready.spec.luau:406 function makeButton
-/tmp/tmpl3z62wns/ready.spec.luau:419
+/tmp/tmpzupepkm7/ready.spec.luau:406 function makeButton
+/tmp/tmpzupepkm7/ready.spec.luau:419
 
 
 ======================================================================
@@ -260,9 +260,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round18.py", line 321, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpefvglq_9/banner.spec.luau:3694: attempt to call a nil value
+/tmp/tmp9rh0j_6r/banner.spec.luau:3858: attempt to call a nil value
 stacktrace:
-/tmp/tmpefvglq_9/banner.spec.luau:3694
+/tmp/tmp9rh0j_6r/banner.spec.luau:3858
 
 
 ======================================================================
@@ -274,9 +274,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round18.py", line 321, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpxpcn1stu/banner.spec.luau:3694: attempt to call a nil value
+/tmp/tmpvvrtgmh8/banner.spec.luau:3858: attempt to call a nil value
 stacktrace:
-/tmp/tmpxpcn1stu/banner.spec.luau:3694
+/tmp/tmpvvrtgmh8/banner.spec.luau:3858
 
 
 ======================================================================
@@ -288,11 +288,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round3.py", line 303, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolOwn] ready: pickaxe, sack, lantern, spyglass, shield, bandage, equip remote up
-/tmp/tmpjjt5iadm/toolown.spec.luau:189: BAD one hand-back
+/tmp/tmpi__jovg4/toolown.spec.luau:189: BAD one hand-back
 stacktrace:
 [C] function error
-/tmp/tmpjjt5iadm/toolown.spec.luau:189 function want
-/tmp/tmpjjt5iadm/toolown.spec.luau:889
+/tmp/tmpi__jovg4/toolown.spec.luau:189 function want
+/tmp/tmpi__jovg4/toolown.spec.luau:897
 
 
 ======================================================================
@@ -304,11 +304,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round3.py", line 303, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolOwn] ready: pickaxe, sack, lantern, spyglass, shield, bandage, equip remote up
-/tmp/tmpobzn3jgz/toolown.spec.luau:189: BAD exactly one hand-back after the newest respawn
+/tmp/tmpzpmwusal/toolown.spec.luau:189: BAD exactly one hand-back after the newest respawn
 stacktrace:
 [C] function error
-/tmp/tmpobzn3jgz/toolown.spec.luau:189 function want
-/tmp/tmpobzn3jgz/toolown.spec.luau:895
+/tmp/tmpzpmwusal/toolown.spec.luau:189 function want
+/tmp/tmpzpmwusal/toolown.spec.luau:903
 
 
 ======================================================================
@@ -319,12 +319,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_BUSY, "PASS4 R6 BUSY LOCK OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round6.py", line 332, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000623eadfc9de0	girls	2
-/tmp/tmpmgyi9ilm/well.spec.luau:217: BAD bulk is suspended in save
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000614c76865350	girls	2
+/tmp/tmpj7kfcbnq/well.spec.luau:217: BAD bulk is suspended in save
 stacktrace:
 [C] function error
-/tmp/tmpmgyi9ilm/well.spec.luau:217 function want
-/tmp/tmpmgyi9ilm/well.spec.luau:1596
+/tmp/tmpj7kfcbnq/well.spec.luau:217 function want
+/tmp/tmpj7kfcbnq/well.spec.luau:1632
 
 
 ======================================================================
@@ -335,12 +335,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_SAME_FRAME, "PASS4 R6 SAME FRAME OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round6.py", line 332, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005feebbb39d50	girls	2
-/tmp/tmpl_q7hwi6/well.spec.luau:217: BAD loaded balance is 500
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005cb4877012b0	girls	2
+/tmp/tmpk4sk0c02/well.spec.luau:217: BAD loaded balance is 500
 stacktrace:
 [C] function error
-/tmp/tmpl_q7hwi6/well.spec.luau:217 function want
-/tmp/tmpl_q7hwi6/well.spec.luau:1592
+/tmp/tmpk4sk0c02/well.spec.luau:217 function want
+/tmp/tmpk4sk0c02/well.spec.luau:1628
 
 
 ======================================================================
@@ -351,12 +351,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_BULK, "PASS4 R7 BULK REFUND OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round7.py", line 326, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005b1b624a1dc0	girls	2
-/tmp/tmpzbbxbuhy/well.spec.luau:217: BAD bulk succeeds
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000632afe473310	girls	2
+/tmp/tmpmk_otydo/well.spec.luau:217: BAD bulk succeeds
 stacktrace:
 [C] function error
-/tmp/tmpzbbxbuhy/well.spec.luau:217 function want
-/tmp/tmpzbbxbuhy/well.spec.luau:1594
+/tmp/tmpmk_otydo/well.spec.luau:217 function want
+/tmp/tmpmk_otydo/well.spec.luau:1630
 
 
 ======================================================================
@@ -367,12 +367,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_SINGLE, "PASS4 R7 DUPLICATE REFUND OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round7.py", line 326, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005821d1526dc0	girls	2
-/tmp/tmpwmalfhr1/well.spec.luau:217: BAD pull succeeds
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005814d0c34310	girls	2
+/tmp/tmpyycovsks/well.spec.luau:217: BAD pull succeeds
 stacktrace:
 [C] function error
-/tmp/tmpwmalfhr1/well.spec.luau:217 function want
-/tmp/tmpwmalfhr1/well.spec.luau:1594
+/tmp/tmpyycovsks/well.spec.luau:217 function want
+/tmp/tmpyycovsks/well.spec.luau:1630
 
 
 ======================================================================
@@ -383,12 +383,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_PERIODIC, "PASS4 R8 PERIODIC KEEPS OLD OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round8.py", line 331, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005ff6a00c5f40	girls	2
-/tmp/tmpyrua64af/well.spec.luau:217: BAD successful load saves once, got 0
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000056ad3259a520	girls	2
+/tmp/tmpzk2n6d5z/well.spec.luau:217: BAD successful load saves once, got 0
 stacktrace:
 [C] function error
-/tmp/tmpyrua64af/well.spec.luau:217 function want
-/tmp/tmpyrua64af/well.spec.luau:1613
+/tmp/tmpzk2n6d5z/well.spec.luau:217 function want
+/tmp/tmpzk2n6d5z/well.spec.luau:1649
 
 
 ======================================================================
@@ -399,12 +399,12 @@ Traceback (most recent call last):
     self.run_spec(SPEC_REMOVE, "PASS4 R8 REMOVE KEEPS OLD OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass4_round8.py", line 331, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005d08eeaa4d20	girls	2
-/tmp/tmpi9z84sii/well.spec.luau:217: BAD failed load starts with a blank session profile
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x00005778b144f280	girls	2
+/tmp/tmpdyxwahok/well.spec.luau:217: BAD failed load starts with a blank session profile
 stacktrace:
 [C] function error
-/tmp/tmpi9z84sii/well.spec.luau:217 function want
-/tmp/tmpi9z84sii/well.spec.luau:1595
+/tmp/tmpdyxwahok/well.spec.luau:217 function want
+/tmp/tmpdyxwahok/well.spec.luau:1631
 
 
 ======================================================================
@@ -415,10 +415,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_CAMERA_SWAP, "PASS5 R19 CAMERA SWAP OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round19.py", line 310, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpvjaz6bqa/deep.spec.luau:406: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpuua8bftp/deep.spec.luau:406: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpvjaz6bqa/deep.spec.luau:406 function makeButton
-/tmp/tmpvjaz6bqa/deep.spec.luau:414
+/tmp/tmpuua8bftp/deep.spec.luau:406 function makeButton
+/tmp/tmpuua8bftp/deep.spec.luau:414
 
 
 ======================================================================
@@ -429,10 +429,10 @@ Traceback (most recent call last):
     self.run_spec(SPEC_NO_CAMERA, "PASS5 R19 NO CAMERA OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round19.py", line 310, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpj9s0k1xd/deep.spec.luau:406: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpiu6t7400/deep.spec.luau:406: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpj9s0k1xd/deep.spec.luau:406 function makeButton
-/tmp/tmpj9s0k1xd/deep.spec.luau:414
+/tmp/tmpiu6t7400/deep.spec.luau:406 function makeButton
+/tmp/tmpiu6t7400/deep.spec.luau:414
 
 
 ======================================================================
@@ -443,11 +443,11 @@ Traceback (most recent call last):
     self.run_spec(SPEC_BOTH, "PASS5 R6 BOTH OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round6.py", line 188, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpb2dr9spf/regrow.spec.luau:80: BAD both seams spent
+AssertionError: 0 != 1 : /tmp/tmpjai1nw5y/regrow.spec.luau:80: BAD both seams spent
 stacktrace:
 [C] function error
-/tmp/tmpb2dr9spf/regrow.spec.luau:80 function want
-/tmp/tmpb2dr9spf/regrow.spec.luau:692
+/tmp/tmpjai1nw5y/regrow.spec.luau:80 function want
+/tmp/tmpjai1nw5y/regrow.spec.luau:692
 
 
 ======================================================================
@@ -458,11 +458,11 @@ Traceback (most recent call last):
     self.run_spec(SPEC_OUTSIDE, "PASS5 R6 OUTSIDE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round6.py", line 188, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpa5iwqaus/regrow.spec.luau:80: BAD outside seam breaks and is spent
+AssertionError: 0 != 1 : /tmp/tmpml4xv6ur/regrow.spec.luau:80: BAD outside seam breaks and is spent
 stacktrace:
 [C] function error
-/tmp/tmpa5iwqaus/regrow.spec.luau:80 function want
-/tmp/tmpa5iwqaus/regrow.spec.luau:689
+/tmp/tmpml4xv6ur/regrow.spec.luau:80 function want
+/tmp/tmpml4xv6ur/regrow.spec.luau:689
 
 
 ======================================================================
@@ -473,9 +473,9 @@ Traceback (most recent call last):
     self.run_spec(SPEC_FACE, "PASS5 R8 FACE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round8.py", line 206, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpd5w_831x/seams.spec.luau:297: attempt to index nil with 'X'
+AssertionError: 0 != 1 : /tmp/tmpdylow3ru/seams.spec.luau:297: attempt to index nil with 'X'
 stacktrace:
-/tmp/tmpd5w_831x/seams.spec.luau:297
+/tmp/tmpdylow3ru/seams.spec.luau:297
 
 
 ======================================================================
@@ -486,11 +486,11 @@ Traceback (most recent call last):
     self.run_spec(SPEC_PROMPT_ATTRS, "PASS5 R9 PROMPT ATTRS OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round9.py", line 200, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpemel38q6/attrs.spec.luau:78: BAD first prompt hit publishes MineStr 1
+AssertionError: 0 != 1 : /tmp/tmp6ulirx74/attrs.spec.luau:78: BAD first prompt hit publishes MineStr 1
 stacktrace:
 [C] function error
-/tmp/tmpemel38q6/attrs.spec.luau:78 function want
-/tmp/tmpemel38q6/attrs.spec.luau:684
+/tmp/tmp6ulirx74/attrs.spec.luau:78 function want
+/tmp/tmp6ulirx74/attrs.spec.luau:684
 
 
 ======================================================================
@@ -501,11 +501,11 @@ Traceback (most recent call last):
     self.run_spec(SPEC_QUIET_ATTRS, "PASS5 R9 QUIET ATTRS OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass5_round9.py", line 200, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpj8u3u50x/attrs.spec.luau:78: BAD quiet break still spends the seam
+AssertionError: 0 != 1 : /tmp/tmpzjt0g_6o/attrs.spec.luau:78: BAD quiet break still spends the seam
 stacktrace:
 [C] function error
-/tmp/tmpj8u3u50x/attrs.spec.luau:78 function want
-/tmp/tmpj8u3u50x/attrs.spec.luau:689
+/tmp/tmpzjt0g_6o/attrs.spec.luau:78 function want
+/tmp/tmpzjt0g_6o/attrs.spec.luau:689
 
 
 ======================================================================
@@ -517,11 +517,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round2.py", line 182, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [BETA] mining ready and regrowing, nodes = 0, prompts = 1
-/tmp/tmpyzu4yjc4/mining_prompts.spec.luau:84: BAD firing the outside prompt runs onPrompt
+/tmp/tmpa3kj44wo/mining_prompts.spec.luau:84: BAD firing the outside prompt runs onPrompt
 stacktrace:
 [C] function error
-/tmp/tmpyzu4yjc4/mining_prompts.spec.luau:84 function want
-/tmp/tmpyzu4yjc4/mining_prompts.spec.luau:694
+/tmp/tmpa3kj44wo/mining_prompts.spec.luau:84 function want
+/tmp/tmpa3kj44wo/mining_prompts.spec.luau:694
 
 
 ======================================================================
@@ -532,9 +532,9 @@ Traceback (most recent call last):
     self.run_spec(SPEC_PHYSICAL, "PASS6 R3 PHYSICAL OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round3.py", line 173, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp9qem6e9v/seam_box.spec.luau:328: attempt to index nil with 'X'
+AssertionError: 0 != 1 : /tmp/tmpibkohqu6/seam_box.spec.luau:328: attempt to index nil with 'X'
 stacktrace:
-/tmp/tmp9qem6e9v/seam_box.spec.luau:328
+/tmp/tmpibkohqu6/seam_box.spec.luau:328
 
 
 ======================================================================
@@ -545,9 +545,9 @@ Traceback (most recent call last):
     self.run_spec(SPEC_SEAMS, "PASS6 R3 SEAMS OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round3.py", line 173, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpw1sickw8/seam_box.spec.luau:329: attempt to index nil with 'X'
+AssertionError: 0 != 1 : /tmp/tmpbraecnel/seam_box.spec.luau:329: attempt to index nil with 'X'
 stacktrace:
-/tmp/tmpw1sickw8/seam_box.spec.luau:329
+/tmp/tmpbraecnel/seam_box.spec.luau:329
 
 
 ======================================================================
@@ -556,10 +556,10 @@ FAIL: test_headless_nil_camera_and_swap_resize_the_hint (scripts.test.test_map_p
 Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round8.py", line 115, in test_headless_nil_camera_and_swap_resize_the_hint
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpaju6xs7b/minehint.spec.luau:44: attempt to call a nil value
+AssertionError: 0 != 1 : /tmp/tmpwie9lo7u/minehint.spec.luau:44: attempt to call a nil value
 stacktrace:
-/tmp/tmpaju6xs7b/minehint.spec.luau:44 function screenWidth
-/tmp/tmpaju6xs7b/minehint.spec.luau:51
+/tmp/tmpwie9lo7u/minehint.spec.luau:44 function screenWidth
+/tmp/tmpwie9lo7u/minehint.spec.luau:51
 
 
 ======================================================================
@@ -571,9 +571,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round9.py", line 67, in run_juice
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpn372cv6c/juice6.spec.luau:3694: attempt to call a nil value
+/tmp/tmpmbowfd3_/juice6.spec.luau:3858: attempt to call a nil value
 stacktrace:
-/tmp/tmpn372cv6c/juice6.spec.luau:3694
+/tmp/tmpmbowfd3_/juice6.spec.luau:3858
 
 
 ======================================================================
@@ -585,9 +585,9 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass6_round9.py", line 67, in run_juice
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Juice] ready: on, hit juice only, 4 tier profiles
-/tmp/tmpus3g5i0j/juice6.spec.luau:3694: attempt to call a nil value
+/tmp/tmpygaxk3m4/juice6.spec.luau:3858: attempt to call a nil value
 stacktrace:
-/tmp/tmpus3g5i0j/juice6.spec.luau:3694
+/tmp/tmpygaxk3m4/juice6.spec.luau:3858
 
 
 ======================================================================
@@ -598,12 +598,12 @@ Traceback (most recent call last):
     self.run_headless(SPEC_BULK, "PASS7 R1 BULK OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round1.py", line 77, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000602f2cb67d90	girls	2
-/tmp/tmppsbzwynu/well7.spec.luau:219: BAD reason wallet refused, got bad player
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000061b4547643a0	girls	2
+/tmp/tmp3qx5btr_/well7.spec.luau:219: BAD reason wallet refused, got bad player
 stacktrace:
 [C] function error
-/tmp/tmppsbzwynu/well7.spec.luau:219 function want
-/tmp/tmppsbzwynu/well7.spec.luau:1598
+/tmp/tmp3qx5btr_/well7.spec.luau:219 function want
+/tmp/tmp3qx5btr_/well7.spec.luau:1634
 
 
 ======================================================================
@@ -614,12 +614,12 @@ Traceback (most recent call last):
     self.run_headless(SPEC_PULL, "PASS7 R1 PULL OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round1.py", line 77, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x0000642900ce3d40	girls	2
-/tmp/tmpa43sfpdu/well7.spec.luau:219: BAD reason wallet refused, got bad player
+AssertionError: 0 != 1 : [DeepWell] portal at	table: 0x000055a7193ff2c0	girls	2
+/tmp/tmpy6hiwhft/well7.spec.luau:219: BAD reason wallet refused, got bad player
 stacktrace:
 [C] function error
-/tmp/tmpa43sfpdu/well7.spec.luau:219 function want
-/tmp/tmpa43sfpdu/well7.spec.luau:1598
+/tmp/tmpy6hiwhft/well7.spec.luau:219 function want
+/tmp/tmpy6hiwhft/well7.spec.luau:1634
 
 
 ======================================================================
@@ -630,10 +630,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_FALLBACK, "PASS7 R13 FALLBACK OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round13.py", line 81, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpluewyztx/deep713.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpm6zkxex6/deep713.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpluewyztx/deep713.spec.luau:410 function makeButton
-/tmp/tmpluewyztx/deep713.spec.luau:423
+/tmp/tmpm6zkxex6/deep713.spec.luau:410 function makeButton
+/tmp/tmpm6zkxex6/deep713.spec.luau:423
 
 
 ======================================================================
@@ -644,10 +644,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_FRESH, "PASS7 R13 FRESH OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round13.py", line 81, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp6szo1woz/deep713.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpmotputnq/deep713.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp6szo1woz/deep713.spec.luau:410 function makeButton
-/tmp/tmp6szo1woz/deep713.spec.luau:423
+/tmp/tmpmotputnq/deep713.spec.luau:410 function makeButton
+/tmp/tmpmotputnq/deep713.spec.luau:423
 
 
 ======================================================================
@@ -658,10 +658,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_REFUSED, "PASS7 R14 REFUSED OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round14.py", line 63, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmptoh6i3n2/deep714.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmp3cpe1ib6/deep714.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmptoh6i3n2/deep714.spec.luau:410 function makeButton
-/tmp/tmptoh6i3n2/deep714.spec.luau:423
+/tmp/tmp3cpe1ib6/deep714.spec.luau:410 function makeButton
+/tmp/tmp3cpe1ib6/deep714.spec.luau:423
 
 
 ======================================================================
@@ -672,10 +672,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_STALE, "PASS7 R14 STALE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round14.py", line 63, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpx762g415/deep714.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmp5ifu1tw3/deep714.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpx762g415/deep714.spec.luau:410 function makeButton
-/tmp/tmpx762g415/deep714.spec.luau:423
+/tmp/tmp5ifu1tw3/deep714.spec.luau:410 function makeButton
+/tmp/tmp5ifu1tw3/deep714.spec.luau:423
 
 
 ======================================================================
@@ -687,11 +687,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round16.py", line 182, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
-/tmp/tmp2k73j3zw/tooluse716.spec.luau:91: BAD first lantern use lights
+/tmp/tmp8l1bmn77/tooluse716.spec.luau:91: BAD first lantern use lights
 stacktrace:
 [C] function error
-/tmp/tmp2k73j3zw/tooluse716.spec.luau:91 function want
-/tmp/tmp2k73j3zw/tooluse716.spec.luau:407
+/tmp/tmp8l1bmn77/tooluse716.spec.luau:91 function want
+/tmp/tmp8l1bmn77/tooluse716.spec.luau:411
 
 
 ======================================================================
@@ -703,11 +703,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round16.py", line 182, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
-/tmp/tmpegw_2e7k/tooluse716.spec.luau:91: BAD both tools on
+/tmp/tmp8_lw2w_b/tooluse716.spec.luau:91: BAD both tools on
 stacktrace:
 [C] function error
-/tmp/tmpegw_2e7k/tooluse716.spec.luau:91 function want
-/tmp/tmpegw_2e7k/tooluse716.spec.luau:408
+/tmp/tmp8_lw2w_b/tooluse716.spec.luau:91 function want
+/tmp/tmp8_lw2w_b/tooluse716.spec.luau:412
 
 
 ======================================================================
@@ -719,11 +719,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round17.py", line 84, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
-/tmp/tmpyh_w0q4t/tooluse717.spec.luau:91: BAD two players get one timer each, got 0
+/tmp/tmpeaq76bq4/tooluse717.spec.luau:91: BAD two players get one timer each, got 0
 stacktrace:
 [C] function error
-/tmp/tmpyh_w0q4t/tooluse717.spec.luau:91 function want
-/tmp/tmpyh_w0q4t/tooluse717.spec.luau:410
+/tmp/tmpeaq76bq4/tooluse717.spec.luau:91 function want
+/tmp/tmpeaq76bq4/tooluse717.spec.luau:414
 
 
 ======================================================================
@@ -735,11 +735,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round17.py", line 84, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards sack, lantern, spyglass, shield, bandage, pickaxe
-/tmp/tmpu4tta_kw/tooluse717.spec.luau:91: BAD first use accepted and timer queued, got 0
+/tmp/tmpn40hf971/tooluse717.spec.luau:91: BAD first use accepted and timer queued, got 0
 stacktrace:
 [C] function error
-/tmp/tmpu4tta_kw/tooluse717.spec.luau:91 function want
-/tmp/tmpu4tta_kw/tooluse717.spec.luau:415
+/tmp/tmpn40hf971/tooluse717.spec.luau:91 function want
+/tmp/tmpn40hf971/tooluse717.spec.luau:419
 
 
 ======================================================================
@@ -751,11 +751,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round4.py", line 213, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmp4ilgv501/toolinput74.spec.luau:101: BAD spyglass zooms camera A, got 70
+/tmp/tmprly0ivc3/toolinput74.spec.luau:101: BAD spyglass zooms camera A, got 70
 stacktrace:
 [C] function error
-/tmp/tmp4ilgv501/toolinput74.spec.luau:101 function want
-/tmp/tmp4ilgv501/toolinput74.spec.luau:523
+/tmp/tmprly0ivc3/toolinput74.spec.luau:101 function want
+/tmp/tmprly0ivc3/toolinput74.spec.luau:526
 
 
 ======================================================================
@@ -767,11 +767,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round4.py", line 213, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmpmcazcwx1/toolinput74.spec.luau:101: BAD swap once keeps both cameras right
+/tmp/tmpykd1n_l2/toolinput74.spec.luau:101: BAD swap once keeps both cameras right
 stacktrace:
 [C] function error
-/tmp/tmpmcazcwx1/toolinput74.spec.luau:101 function want
-/tmp/tmpmcazcwx1/toolinput74.spec.luau:525
+/tmp/tmpykd1n_l2/toolinput74.spec.luau:101 function want
+/tmp/tmpykd1n_l2/toolinput74.spec.luau:528
 
 
 ======================================================================
@@ -783,11 +783,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round5.py", line 73, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmpnw9oyxm5/toolinput75.spec.luau:101: BAD blocking shield turns pale
+/tmp/tmppfmnmd38/toolinput75.spec.luau:101: BAD blocking shield turns pale
 stacktrace:
 [C] function error
-/tmp/tmpnw9oyxm5/toolinput75.spec.luau:101 function want
-/tmp/tmpnw9oyxm5/toolinput75.spec.luau:521
+/tmp/tmppfmnmd38/toolinput75.spec.luau:101 function want
+/tmp/tmppfmnmd38/toolinput75.spec.luau:524
 
 
 ======================================================================
@@ -799,11 +799,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round5.py", line 73, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmpkaqfivvm/toolinput75.spec.luau:101: BAD blocking shield turns pale
+/tmp/tmptp7__ajt/toolinput75.spec.luau:101: BAD blocking shield turns pale
 stacktrace:
 [C] function error
-/tmp/tmpkaqfivvm/toolinput75.spec.luau:101 function want
-/tmp/tmpkaqfivvm/toolinput75.spec.luau:521
+/tmp/tmptp7__ajt/toolinput75.spec.luau:101 function want
+/tmp/tmptp7__ajt/toolinput75.spec.luau:524
 
 
 ======================================================================
@@ -815,11 +815,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass7_round8.py", line 159, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [BETA] mining ready and regrowing, nodes = 0, prompts = 1
-/tmp/tmp4hskxcp8/mining78.spec.luau:135: BAD firing the created prompt counts one hit, got 0
+/tmp/tmptsfqdbik/mining78.spec.luau:135: BAD firing the created prompt counts one hit, got 0
 stacktrace:
 [C] function error
-/tmp/tmp4hskxcp8/mining78.spec.luau:135 function want
-/tmp/tmp4hskxcp8/mining78.spec.luau:749
+/tmp/tmptsfqdbik/mining78.spec.luau:135 function want
+/tmp/tmptsfqdbik/mining78.spec.luau:749
 
 
 ======================================================================
@@ -831,11 +831,11 @@ Traceback (most recent call last):
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass8_round2.py", line 66, in run_spec
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
 AssertionError: 0 != 1 : [Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing
-/tmp/tmpswrev3_e/tool82.spec.luau:101: BAD spyglass zooms camera A, got 70
+/tmp/tmp19zmbiv6/tool82.spec.luau:101: BAD spyglass zooms camera A, got 70
 stacktrace:
 [C] function error
-/tmp/tmpswrev3_e/tool82.spec.luau:101 function want
-/tmp/tmpswrev3_e/tool82.spec.luau:523
+/tmp/tmp19zmbiv6/tool82.spec.luau:101 function want
+/tmp/tmp19zmbiv6/tool82.spec.luau:526
 
 
 ======================================================================
@@ -846,10 +846,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_RACE, "PASS8 R20 RACE OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass8_round20.py", line 76, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpg9zvbbf3/deep820.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmpj3ntx5xl/deep820.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpg9zvbbf3/deep820.spec.luau:410 function makeButton
-/tmp/tmpg9zvbbf3/deep820.spec.luau:423
+/tmp/tmpj3ntx5xl/deep820.spec.luau:410 function makeButton
+/tmp/tmpj3ntx5xl/deep820.spec.luau:423
 
 
 ======================================================================
@@ -860,10 +860,10 @@ Traceback (most recent call last):
     self.run_headless(SPEC_RETRY, "PASS8 R4 RETRY OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass8_round4.py", line 67, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmp6qrqnmme/deep84.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmprb5_1eh8/deep84.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmp6qrqnmme/deep84.spec.luau:410 function makeButton
-/tmp/tmp6qrqnmme/deep84.spec.luau:423
+/tmp/tmprb5_1eh8/deep84.spec.luau:410 function makeButton
+/tmp/tmprb5_1eh8/deep84.spec.luau:423
 
 
 ======================================================================
@@ -874,13 +874,13 @@ Traceback (most recent call last):
     self.run_headless(SPEC_APPLY, "PASS9 R12 APPLY OK")
   File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass9_round12.py", line 64, in run_headless
     self.assertEqual(0, run.returncode, run.stdout + run.stderr)
-AssertionError: 0 != 1 : /tmp/tmpfjrrubyy/deep912.spec.luau:410: attempt to index nil with 'Connect'
+AssertionError: 0 != 1 : /tmp/tmp8qwqz8np/deep912.spec.luau:410: attempt to index nil with 'Connect'
 stacktrace:
-/tmp/tmpfjrrubyy/deep912.spec.luau:410 function makeButton
-/tmp/tmpfjrrubyy/deep912.spec.luau:423
+/tmp/tmp8qwqz8np/deep912.spec.luau:410 function makeButton
+/tmp/tmp8qwqz8np/deep912.spec.luau:423
 
 
 ----------------------------------------------------------------------
-Ran 1512 tests in 0.702s
+Ran 1512 tests in 0.713s
 
 FAILED (failures=63, errors=1, skipped=805)
