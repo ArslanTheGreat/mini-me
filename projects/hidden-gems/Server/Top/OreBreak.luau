@@ -56,6 +56,9 @@ local function bodyOf(node)
 end
 
 local function plain(p, colour)
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") or typeof(colour) ~= "Color3" then
+		return p
+	end
 	p.Anchored = true
 	p.CanCollide = false
 	p.CanQuery = false

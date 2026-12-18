@@ -18,6 +18,9 @@ local function cardsModule()
 end
 
 local function nearPart(pos, name)
+	if typeof(pos) ~= "Vector3" or type(name) ~= "string" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return nil, math.huge
+	end
 	local best, bestD = nil, 1e9
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") and d.Name == name then
@@ -31,6 +34,9 @@ local function nearPart(pos, name)
 end
 
 local function report(label, mod)
+	if type(label) ~= "string" or type(mod) ~= "table" or type(mod.finds) ~= "function" then
+		return 0
+	end
 	local finds = mod.finds()
 	local rows = { string.format("[Find] %s: %d girls", label, #finds) }
 	local wrong = 0

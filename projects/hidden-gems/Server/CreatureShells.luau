@@ -14,6 +14,9 @@ local Players = game:GetService("Players")
 -- Pass 3 round 6: comparing player.Name with model.Name also skipped the real town lion model `Mundane_Lion`
 -- whenever the owner/test account `Mundane_Lion` was in the server. Ownership is model identity only.
 local function ownedByPlayer(model): boolean
+	if typeof(model) ~= "Instance" then
+		return false
+	end
 	if Players:GetPlayerFromCharacter(model) then
 		return true
 	end
@@ -30,6 +33,9 @@ local function ownedByPlayer(model): boolean
 end
 
 local function firstPart(model, names)
+	if typeof(model) ~= "Instance" or type(names) ~= "table" then
+		return nil
+	end
 	for _, n in ipairs(names) do
 		local d = model:FindFirstChild(n, true)
 		if d and d:IsA("BasePart") then
@@ -42,6 +48,9 @@ end
 local heads = {}
 
 local function build(model, size)
+	if typeof(model) ~= "Instance" or typeof(size) ~= "Vector3" then
+		return nil
+	end
 	local body = firstPart(model, { "Body", "Shell", "Torso", "HumanoidRootPart" })
 	local oldHead = firstPart(model, { "Head", "Crest" })
 	if not body or not oldHead then

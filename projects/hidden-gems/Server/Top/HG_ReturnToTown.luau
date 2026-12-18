@@ -7,6 +7,12 @@ local function waitFor(parent, name, seconds)
 	if typeof(parent) ~= "Instance" then
 		return nil
 	end
+	if type(name) ~= "string" then
+		return nil
+	end
+	if type(seconds) ~= "number" or seconds ~= seconds or seconds < 0 or seconds == math.huge then
+		seconds = 5
+	end
 	local ok, found = pcall(function()
 		return parent:WaitForChild(name, seconds)
 	end)
