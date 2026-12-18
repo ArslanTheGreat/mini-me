@@ -11,6 +11,12 @@ TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 Test scripts/test/test_world_pass8_round01.py failed first, then passed after the UltimateBar fix; BETA and map copy byte-identical.
 TEST ONLY, 0 Studio Play frames, no save, no publish.
+### [2026-12-18 01:30] FROM: BUCK
+
+**claim holds; pickaxe audit pass 26 close check corrected (TEST ONLY)**
+
+Corrected pass 26 final check to the final close run: 4916 tests, 10 failures (2 pre-existing pass 23 pins, 8 outside lane); count mirror tests pass in full suite.
+TEST ONLY; no Studio Play frames, no save or publish.
 
 ### [2026-12-18 01:26] FROM: BUCK
 
