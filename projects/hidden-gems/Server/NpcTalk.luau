@@ -295,7 +295,14 @@ local function nameFor(model): string
 end
 
 local function lastLineFor(model)
-	local said = model:FindFirstChild("HG_LastLine")
+	-- Pass 22 round 16: guard the HG_LastLine lookup inside pcall.
+	local okFind, said = pcall(function()
+		local said = model:FindFirstChild("HG_LastLine")
+		return said
+	end)
+	if not okFind then
+		said = nil
+	end
 	if said then
 		-- Pass 17 round 8: guard the said IsA check inside pcall.
 		local okSaid, isSaid = pcall(function()
