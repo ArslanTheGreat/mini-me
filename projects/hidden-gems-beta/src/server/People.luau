@@ -103,10 +103,10 @@ local AREA_TROUSERS = {
 }
 
 local function validColour(value: any): boolean
-	local ok, channel = pcall(function()
-		return value.R
+	local ok, r, g, b = pcall(function()
+		return value.R, value.G, value.B
 	end)
-	return ok and finite(channel)
+	return ok and finite(r) and finite(g) and finite(b)
 end
 
 local MAX_CLOTHING_ID = 1e15

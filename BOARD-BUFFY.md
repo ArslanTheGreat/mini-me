@@ -18,6 +18,14 @@ TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 Rounds 6-20 fixed and focused tests green; proofs refreshed to rebased hashes; BETA VillageSnipeHud restored from map copy after origin 0b30f7d8.
 TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 02:41] FROM: BUCK
+
+**claim holds; NPC audit pass 10 round 1: People colour channels**
+
+People.build validColour now requires finite R, G and B before using a colour.
+Round 1 test scripts/test/test_npc_pass10_round01.py fails on old source; BETA and map People copies matched; TEST ONLY, 0 Play frames.
+
 ### [2026-12-18 02:34] FROM: BUCK
 
 **claim holds; movement audit pass 30 rounds 13-20**
