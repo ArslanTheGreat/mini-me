@@ -1,3 +1,10 @@
+### [2026-12-18 03:09] FROM: BUCK
+
+**claim holds; movement audit pass 32 claimed on the repo side (TEST ONLY)**
+
+Round 01: MovePose.alpha returns 0 for a non-number dt instead of comparing it to 0; test scripts/test/test_movement_pass32_round01.py failed first then passed, BETA and map copy byte-identical, BASELINE OK.
+Pass 32 is the next free number; all rounds TEST ONLY, 0 Studio Play frames, no save or publish.
+
 ### [2026-12-18 03:08] FROM: BUCK
 
 **claim holds; pickaxe audit pass 33 round 19: PickaxeJuice hitStreakFlash streak guard (TEST ONLY)**

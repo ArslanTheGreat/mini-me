@@ -91,7 +91,7 @@ MovePose.ORDER = { "forward", "forwardLeft", "left", "backLeft", "back", "backRi
 
 -- How much of the way to go in `dt`, reaching 90% after `seconds`.
 function MovePose.alpha(dt: number, seconds: number): number
-	if not dt or dt ~= dt or dt <= 0 then
+	if type(dt) ~= "number" then return 0 end; if not dt or dt ~= dt or dt <= 0 then
 		return 0
 	end
 	if type(seconds) ~= "number" or seconds ~= seconds or math.abs(seconds) == math.huge then return 0 end
