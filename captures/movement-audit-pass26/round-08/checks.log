@@ -1,0 +1,6 @@
+FAIL on old source: scripts/test/test_movement_pass26_round08.py
+ then PASS: python3 -m unittest scripts.test.test_movement_pass26_round08 -> Ran 2 tests OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: StancePoseRunner.capture
+fix commit: e72841f8
+TEST ONLY, 0 Studio Play frames

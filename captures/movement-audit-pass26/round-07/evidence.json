@@ -1,0 +1,10 @@
+{
+ "pass": 26,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "68193739",
+ "test": "scripts/test/test_movement_pass26_round07.py",
+ "fix": {
+  "FootIK.step sanitizes the stored sole before the planted recompute": "FootIK.step sanitizes a non-number, NaN or infinite stored Sole to FootIK.SOLE before plan, and the planted branch recomputes the target with that finite sole instead of the raw value."
+ }
+}

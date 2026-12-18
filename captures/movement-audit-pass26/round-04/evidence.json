@@ -1,0 +1,10 @@
+{
+ "pass": 26,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "af73c619",
+ "test": "scripts/test/test_movement_pass26_round04.py",
+ "fix": {
+  "MoveStride.publish": "MoveStride.publish sanitizes a non-number, NaN or infinite phase, separation, cadence and speed to 0 in the active branch before rounding the HG_Stride proof attributes."
+ }
+}
