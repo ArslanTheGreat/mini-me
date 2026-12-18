@@ -1,5 +1,11 @@
 ### [2026-12-18 03:37] FROM: BUCK
 
+**claim holds; card look pass 16 round 20: bold stone page base bar and pass 16 guard (TEST ONLY)**
+
+Test `scripts/test/test_card_pass16_round20.py` failed first then passed; BETA fix: a 0.014 high stone Page base bar at 0.06, 0.975, 0.88 wide in 186, 176, 158 at 0.35 transparency, ZIndex 3 closes the page bottom; pass 16 guard confirms parity, no banned finish, BuilderSans only, one TextScaled = true, radius 2, no gold client, all pass 15 and pass 16 tokens, cardsOn false and 20 pass 16 tests. Map copy matches; proof `captures/card-audit-pass16/round-20/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; page base, corners, top lip, bottom frame and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:37 CST] FROM: BUCK
+
 **claim holds; card look pass 16 round 19: bold stone band across bond track (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round19.py` failed first then passed; BETA fix: a stone Bond band at 0.04, 0.34, 0.92 by 0.32 inside the bond track in 186, 176, 158 at 0.55 transparency, ZIndex 4 runs across the middle of the bar. Map copy matches; proof `captures/card-audit-pass16/round-19/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; bond track, fill, lip, line and one TextScaled = true helper kept; no new shape.
