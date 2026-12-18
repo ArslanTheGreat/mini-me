@@ -330,7 +330,11 @@ function People.build(cfg): Model?
 			p.Material = Enum.Material.SmoothPlastic
 		end
 	end
-	if torso and torso:IsA("BasePart") then
+	-- Pass 18 round 2: guard the torso IsA check inside pcall.
+	local okTorso, isTorso = pcall(function()
+		return torso:IsA("BasePart")
+	end)
+	if torso and okTorso and isTorso then
 		torso.Color = shirt
 		torso.Material = Enum.Material.SmoothPlastic
 	end
@@ -341,7 +345,11 @@ function People.build(cfg): Model?
 			p.Material = Enum.Material.SmoothPlastic
 		end
 	end
-	if head and head:IsA("BasePart") then
+	-- Pass 18 round 3: guard the head IsA check inside pcall.
+	local okHead, isHead = pcall(function()
+		return head:IsA("BasePart")
+	end)
+	if head and okHead and isHead then
 		faceOn(head, accent or hair or shirt, hair or accent or shirt, faceStyle)
 	end
 
@@ -458,7 +466,11 @@ local function place(model: Model, floorCF: CFrame)
 	local foot = model:FindFirstChild("Left Leg") or model:FindFirstChild("Right Leg")
 		or model:FindFirstChild("LeftFoot") or model:FindFirstChild("RightFoot")
 	local offset = 3
-	if foot and foot:IsA("BasePart") then
+	-- Pass 18 round 4: guard the foot IsA check inside pcall.
+	local okFootPart, isFoot = pcall(function()
+		return foot:IsA("BasePart")
+	end)
+	if foot and okFootPart and isFoot then
 		-- Pass 13 round 2: a non-finite foot size or position cannot set the floor offset.
 		-- Pass 15 round 6: read the foot Size and Position inside pcall.
 		local okFoot, sizeY, footY = pcall(function()
@@ -529,8 +541,12 @@ function People.stand(model: Model, home: CFrame)
 		end
 	end
 	local root = model:FindFirstChild("HumanoidRootPart")
+	-- Pass 18 round 5: guard the root IsA check inside pcall.
+	local okRoot, isRoot = pcall(function()
+		return root:IsA("BasePart")
+	end)
 	-- Pass 12 round 1: keep only a BasePart root so the heartbeat never reads Position on a Folder.
-	if root and not root:IsA("BasePart") then
+	if root and (not okRoot or not isRoot) then
 		root = nil
 	end
 	if root then
@@ -659,7 +675,11 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	waypoints = path
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 	local root = model:FindFirstChild("HumanoidRootPart")
-	if not humanoid or not root or not root:IsA("BasePart") then
+	-- Pass 18 round 6: guard the walker root IsA check inside pcall.
+	local okRoot, isRoot = pcall(function()
+		return root:IsA("BasePart")
+	end)
+	if not humanoid or not root or not okRoot or not isRoot then
 		return nil
 	end
 	local walkSpeed = tonumber(speed) or 5
@@ -668,7 +688,11 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	end
 	root.Anchored = false
 	for _, d in ipairs(model:GetDescendants()) do
-		if d:IsA("BasePart") then
+		-- Pass 18 round 7: guard the walker descendant IsA check inside pcall.
+		local okPart, isPart = pcall(function()
+			return d:IsA("BasePart")
+		end)
+		if okPart and isPart then
 			d.CanCollide = false
 		end
 	end
@@ -733,7 +757,13 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	local wantedYaw = math.sin((entry.clock or 0) * 0.35 + (entry.phase or 0)) * 0.28 * scanScale
 	if nearest and best < 12 and rootPos and finite(nearest.Y) and math.abs(nearest.Y - rootPos.Y) <= 4 then
 		local offset = nearest - rootPos
-		local localPoint = entry.root.CFrame:VectorToObjectSpace(offset)
+		-- Pass 18 round 8: guard the local look vector read inside pcall.
+		local okLocal, localPoint = pcall(function()
+			return entry.root.CFrame:VectorToObjectSpace(offset)
+		end)
+		if not okLocal then
+			localPoint = nil
+		end
 		-- Pass 12 round 3: a non-finite or missing local look vector keeps the idle scan yaw.
 		if localPoint and finite(localPoint.X) and finite(localPoint.Z) then
 			wantedYaw = math.clamp(math.atan2(-localPoint.X, -localPoint.Z), -0.9, 0.9)
@@ -802,8 +832,11 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 	if not root or not root.Parent then
 		return
 	end
-	local here = root.Position
-	if not here or not finite(here.X) or not finite(here.Y) or not finite(here.Z) then
+	-- Pass 18 round 9: read the root position inside pcall.
+	local okHere, here = pcall(function()
+		return root.Position
+	end)
+	if not okHere or not here or not finite(here.X) or not finite(here.Y) or not finite(here.Z) then
 		return
 	end
 	local target = nil

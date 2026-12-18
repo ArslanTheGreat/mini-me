@@ -293,10 +293,17 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
 	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)
-	if not hit or not hit.Position then
+	if not hit then
 		return nil
 	end
-	local y = hit.Position.Y
+	-- Pass 18 round 11: read the hit Position inside pcall.
+	local okPos, pos = pcall(function()
+		return hit.Position
+	end)
+	if not okPos or not pos then
+		return nil
+	end
+	local y = pos.Y
 	if type(y) ~= "number" or y ~= y or math.abs(y) == math.huge then
 		return nil
 	end
@@ -318,6 +325,10 @@ local function clearAt(x: number, y: number, z: number): boolean
 	local folkFolder = workspace:FindFirstChild("TownFolk")
 	params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
 	local parts = workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)
+	-- Pass 18 round 12: a non-table overlap result fails closed.
+	if type(parts) ~= "table" then
+		return false
+	end
 	for _, part in ipairs(parts) do
 		-- Pass 14 round 6: ignore a non-Instance overlap entry before IsA.
 		local okPart, isPart = pcall(function()
@@ -386,7 +397,11 @@ local function nearestDoorway(pos: Vector3): (string, number)
 					local dist = math.sqrt(dx * dx + dz * dz)
 					if dist < bestDist then
 						bestDist = dist
-						best = d.Name
+						-- Pass 18 round 10: read the door Name inside pcall and keep only a string.
+						local okName, doorName = pcall(function()
+							return d.Name
+						end)
+						best = if okName and type(doorName) == "string" then doorName else "none"
 					end
 				end
 			end

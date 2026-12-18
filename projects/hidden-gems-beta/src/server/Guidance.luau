@@ -492,7 +492,11 @@ local function coreSpot(): Vector3
 	if not core then
 		core = workspace:FindFirstChild("GemCore")
 	end
-	if core and core:IsA("BasePart") then
+	-- Pass 18 round 13: guard the core IsA check inside pcall.
+	local okCore, isCore = pcall(function()
+		return core:IsA("BasePart")
+	end)
+	if core and okCore and isCore then
 		local pos = core.Position
 		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
 			return pos
