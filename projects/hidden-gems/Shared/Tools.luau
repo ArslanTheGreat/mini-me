@@ -26,6 +26,10 @@ local TRIS_PER_PART = 12
 -- must be the real one and not a rounded guess.
 local TRIS_CYLINDER = 96
 local function trisOf(spec)
+	-- Pass 51 round 14: a non-table part spec must not be indexed for its shape.
+	if type(spec) ~= "table" then
+		return TRIS_PER_PART
+	end
 	if spec and spec.shape == Enum.PartType.Cylinder then
 		return TRIS_CYLINDER
 	end
@@ -168,6 +172,10 @@ function Tools.triangles(id, tier)
 	if not parts then
 		return 0
 	end
+	-- Pass 51 round 15: a non-table tier parts row must not be walked with ipairs.
+	if type(parts) ~= "table" then
+		return 0
+	end
 	local total = TRIS_PER_PART
 	for _, spec in ipairs(parts) do
 		total = total + trisOf(spec)
@@ -248,6 +256,11 @@ function Tools.build(id, tier)
 	local shape = SHAPE[id]
 	if not shape then
 		print(string.format("[Tools] no such tool: %s", tostring(id)))
+		return nil
+	end
+	-- Pass 51 round 16: a non-table shape.tiers must not be indexed while building.
+	if type(shape.tiers) ~= "table" then
+		print(string.format("[Tools] no tiers for tool: %s", tostring(id)))
 		return nil
 	end
 	-- Pass 25 round 4: a non-string tier must not index shape.tiers with a NaN key.

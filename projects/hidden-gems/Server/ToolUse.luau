@@ -61,7 +61,12 @@ local function setFor(player, name, seconds)
 		byName = {}
 		useTokens[player] = byName
 	end
-	local token = (byName[name] or 0) + 1
+	-- Pass 51 round 18: a non-number token map value must not error the increment.
+	local previous = byName[name]
+	if type(previous) ~= "number" or previous ~= previous or math.abs(previous) == math.huge then
+		previous = 0
+	end
+	local token = previous + 1
 	byName[name] = token
 	player:SetAttribute(name, true)
 	task.delay(seconds, function()
@@ -272,6 +277,14 @@ function ToolUse.start()
 	end)
 	-- Pass 43 round 7: a non-table Tools.IDS must not reach table.concat.
 	local idList = if type(Tools.IDS) == "table" then Tools.IDS else {}
+	-- Pass 51 round 19: non-string tool ids must not reach table.concat.
+	local cleanIds = {}
+	for _, id in ipairs(idList) do
+		if type(id) == "string" then
+			table.insert(cleanIds, id)
+		end
+	end
+	idList = cleanIds
 	print("[ToolUse] ready: " .. REMOTE_FOLDER .. "." .. REMOTE_NAME .. " guards " .. table.concat(idList, ", "))
 	return "ToolUse ready"
 end

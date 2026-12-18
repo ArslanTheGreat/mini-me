@@ -264,7 +264,7 @@ countLabel.Font = Enum.Font.BuilderSansBold
 countLabel.TextSize = 12
 countLabel.TextScaled = false
 countLabel.TextXAlignment = Enum.TextXAlignment.Right
-countLabel.TextColor3 = Color3.fromRGB(186, 146, 84)
+countLabel.TextColor3 = Color3.fromRGB(214, 201, 176)
 countLabel.Text = "0 / 43 met"
 countLabel.ZIndex = 31
 countLabel.Parent = page
@@ -278,7 +278,7 @@ pageHint.TextSize = 12
 pageHint.TextScaled = false
 pageHint.TextTruncate = Enum.TextTruncate.AtEnd
 pageHint.TextXAlignment = Enum.TextXAlignment.Left
-pageHint.TextColor3 = Color3.fromRGB(186, 146, 84)
+pageHint.TextColor3 = Color3.fromRGB(214, 201, 176)
 pageHint.Text = "tap a card to flip"
 pageHint.ZIndex = 31
 pageHint.Parent = page
@@ -350,7 +350,7 @@ local function makeFilter(name, label)
 	c.CornerRadius = UDim.new(0, 6)
 	c.Parent = b
 	local st = Instance.new("UIStroke")
-	st.Color = (name == "ALL") and Color3.fromRGB(186, 146, 84) or Color3.fromRGB(70, 62, 58)
+	st.Color = (name == "ALL") and Color3.fromRGB(214, 201, 176) or Color3.fromRGB(70, 62, 58)
 	st.Thickness = 1.2
 	st.Parent = b
 	b.Activated:Connect(function()
@@ -358,7 +358,7 @@ local function makeFilter(name, label)
 		for fname, fb in pairs(filterButtons) do
 			local stroke = fb:FindFirstChildOfClass("UIStroke")
 			if stroke then
-				stroke.Color = (fname == familyFilter) and Color3.fromRGB(186, 146, 84) or Color3.fromRGB(70, 62, 58)
+				stroke.Color = (fname == familyFilter) and Color3.fromRGB(214, 201, 176) or Color3.fromRGB(70, 62, 58)
 			end
 		end
 		drawPageNow()
@@ -520,6 +520,11 @@ detailRim.Color = Color3.fromRGB(110, 103, 92)
 detailRim.Thickness = 2
 detailRim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 detailRim.Parent = detailPanel
+local detailBevel = Instance.new("UIGradient")
+detailBevel.Name = "Detail bevel"
+detailBevel.Color = ColorSequence.new(Color3.fromRGB(62, 54, 48), Color3.fromRGB(43, 37, 33))
+detailBevel.Rotation = 90
+detailBevel.Parent = detailPanel
 local detailInner = Instance.new("Frame")
 detailInner.Name = "Detail inner"
 detailInner.Position = UDim2.fromOffset(2, 2)
@@ -545,8 +550,8 @@ detailTop.Parent = detailPanel
 local detailTitle = Instance.new("TextLabel")
 detailTitle.Name = "Detail title"
 detailTitle.BackgroundTransparency = 1
-detailTitle.Position = UDim2.fromOffset(DETAIL_PAD, 10)
-detailTitle.Size = UDim2.new(1, -(DETAIL_PAD * 2 + CloseButton.W + CloseButton.INSET), 0, 16)
+detailTitle.Position = UDim2.fromOffset(DETAIL_PAD, 4)
+detailTitle.Size = UDim2.new(1, -(DETAIL_PAD * 2 + CloseButton.W + CloseButton.INSET), 0, 27)
 detailTitle.Font = Enum.Font.BuilderSansBold
 detailTitle.TextSize = 12
 detailTitle.TextScaled = false
@@ -556,6 +561,7 @@ detailTitle.Text = "CARD"
 detailTitle.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
 detailTitle.TextStrokeTransparency = 0.5
 detailTitle.TextTruncate = Enum.TextTruncate.AtEnd
+detailTitle.TextWrapped = true
 detailTitle.ZIndex = 39
 detailTitle.Parent = detailPanel
 local detailRule = Instance.new("Frame")
@@ -622,6 +628,24 @@ detailMountEdge.Thickness = 1
 detailMountEdge.Transparency = 0.35
 detailMountEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 detailMountEdge.Parent = detailMount
+local detailMountTop = Instance.new("Frame")
+detailMountTop.Name = "Detail mount top"
+detailMountTop.Position = UDim2.fromOffset(2, 1)
+detailMountTop.Size = UDim2.new(1, -4, 0, 1)
+detailMountTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailMountTop.BackgroundTransparency = 0.65
+detailMountTop.BorderSizePixel = 0
+detailMountTop.ZIndex = 38
+detailMountTop.Parent = detailMount
+local detailMountBase = Instance.new("Frame")
+detailMountBase.Name = "Detail mount base"
+detailMountBase.Position = UDim2.new(0, 2, 1, -2)
+detailMountBase.Size = UDim2.new(1, -4, 0, 1)
+detailMountBase.BackgroundColor3 = Color3.fromRGB(23, 19, 16)
+detailMountBase.BackgroundTransparency = 0.55
+detailMountBase.BorderSizePixel = 0
+detailMountBase.ZIndex = 38
+detailMountBase.Parent = detailMount
 
 detailCard = Instance.new("Frame")
 detailCard.Name = "Card holder"
@@ -974,7 +998,7 @@ cinemaLine.Position = UDim2.new(0, 0, 1, -42)
 cinemaLine.Size = UDim2.new(1, -32, 0, 20)
 cinemaLine.Font = Enum.Font.BuilderSans
 cinemaLine.TextSize = 14
-cinemaLine.TextColor3 = Color3.fromRGB(186, 146, 84)
+cinemaLine.TextColor3 = Color3.fromRGB(214, 201, 176)
 cinemaLine.Text = "her card is yours  -  tap to skip"
 cinemaLine.TextXAlignment = Enum.TextXAlignment.Center
 cinemaLine.TextTruncate = Enum.TextTruncate.AtEnd

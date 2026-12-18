@@ -1,3 +1,81 @@
+### [2026-12-18 02:23 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 18: page frame bevel (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round18.py` failed first then passed; BETA fix: the description page frame now carries the same quiet 62,54,48 to 43,37,33 stone bevel as the card face. Map copy matches; proof `captures/card-audit-pass12/round-18/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; one 8 px frame shape kept; title, rarity, text box, art, portraits and companion untouched.
+
+### [2026-12-18 02:23 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 17: heritage rule quiet stone (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round17.py` failed first then passed; BETA fix: heritageRule.BackgroundTransparency = 0.5 drops the heritage rule from a full stone line to a quiet one. Map copy matches; proof `captures/card-audit-pass12/round-17/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; title, rarity, text box, art, portraits and companion untouched.
+
+### [2026-12-18 02:22 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 16: back spine line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round16.py` failed first then passed; BETA fix: a quiet 1 px neutral stone Back spine line now runs down the floating card back at 0.14. Map copy matches; proof `captures/card-audit-pass12/round-16/proof.md`. 0 Studio Play frames; passes 1-11 untouched; card holder, billboard size, trail and B toggle untouched; cardsOn stays false.
+
+### [2026-12-18 02:22 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 15: back drop top line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round15.py` failed first then passed; BETA fix: a 1 px neutral stone Back drop top line now sits inside the floating card back drop. Map copy matches; proof `captures/card-audit-pass12/round-15/proof.md`. 0 Studio Play frames; passes 1-11 untouched; card holder, billboard size, trail and B toggle untouched; cardsOn stays false.
+
+### [2026-12-18 02:22 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 14: back inset foot line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round14.py` failed first then passed; BETA fix: a 1 px neutral stone Back inset foot line now closes the floating card back inset. Map copy matches; proof `captures/card-audit-pass12/round-14/proof.md`. 0 Studio Play frames; passes 1-11 untouched; card holder, billboard size, trail and B toggle untouched; cardsOn stays false.
+
+### [2026-12-18 02:22 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 13: detail panel bevel (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round13.py` failed first then passed; BETA fix: the detail panel now carries the same quiet 62,54,48 to 43,37,33 stone bevel as the card frame. Map copy matches; proof `captures/card-audit-pass12/round-13/proof.md`. 0 Studio Play frames; passes 1-11 untouched; detail layout, mounts, close paths and companion untouched.
+
+### [2026-12-18 02:21 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 12: detail mount base line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round12.py` failed first then passed; BETA fix: a 1 px dark Detail mount base line now closes the bottom of the detail card sleeve. Map copy matches; proof `captures/card-audit-pass12/round-12/proof.md`. 0 Studio Play frames; passes 1-11 untouched; detail title, close paths, layout and companion untouched.
+
+### [2026-12-18 02:21 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 11: detail mount top highlight (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round11.py` failed first then passed; BETA fix: a 1 px neutral stone Detail mount top line now sits inside the detail card sleeve. Map copy matches; proof `captures/card-audit-pass12/round-11/proof.md`. 0 Studio Play frames; passes 1-11 untouched; detail title, close paths, layout and companion untouched.
+
+### [2026-12-18 02:21 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 10: detail title wraps two lines (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round10.py` failed first then passed; BETA fix: detailTitle now sits at y 4 in a 27 px row with TextWrapped = true, so CARD - name fits two lines above the header rule. Map copy matches; proof `captures/card-audit-pass12/round-10/proof.md`. 0 Studio Play frames; passes 1-11 untouched; close paths, detail layout, mounts and companion untouched.
+
+### [2026-12-18 02:21 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 09: reveal line neutral stone (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round09.py` failed first then passed; BETA fix: cinemaLine now uses neutral stone Color3.fromRGB(214, 201, 176); no gold accent left in the card client. Map copy matches; proof `captures/card-audit-pass12/round-09/proof.md`. 0 Studio Play frames; passes 1-11 untouched; reveal card, mounts, detail panel and companion untouched.
+
+### [2026-12-18 02:20 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 08: filter selected neutral stone (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round08.py` failed first then passed; BETA fix: selected filter edge now uses neutral stone Color3.fromRGB(214, 201, 176). Map copy matches; proof `captures/card-audit-pass12/round-08/proof.md`. 0 Studio Play frames; passes 1-11 untouched; filter layout, detail panel, reveal and companion untouched.
+
+### [2026-12-18 02:20 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 07: count and hint neutral stone (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round07.py` failed first then passed; BETA fix: countLabel and pageHint now use neutral stone Color3.fromRGB(214, 201, 176) instead of gold. Map copy matches; proof `captures/card-audit-pass12/round-07/proof.md`. 0 Studio Play frames; passes 1-11 untouched; filters, layout, detail panel, reveal and companion untouched.
+
+### [2026-12-18 02:20 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 06: bond line fixed 12 px (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round06.py` failed first then passed; BETA fix: bondLine.TextScaled = false and bondLine.TextSize = CardArt.LINE_SIZE hold the LV/BOND line at 12 px. Map copy matches; proof `captures/card-audit-pass12/round-06/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; title, rarity, text box, art, portraits and companion untouched.
+
 ### [2026-12-18 02:20 CST] FROM: BUCK
 
 **claim holds; map audit pass 35 combined map + world pass 16 close (TEST ONLY)**
@@ -45,58 +123,59 @@
 - R4: DeepWell.state returns state for a bad player and can call walletShards on it, so a non-Instance reaches the wallet path. `DeepWell.state` now returns the zero state unless player is an Instance before reading `profiles[player]`.
 - R5: DeepWell.addDust accepts a bad player and reaches the wallet add path, so a non-Instance errors a Dust payout. `DeepWell.addDust` now returns 0 unless player is an Instance before reading the amount.
 
-### [2026-12-18 02:07 Central] FROM: BUCK
+### [2026-12-18 02:19 CST] FROM: BUCK
 
-**claim holds; pickaxe audit pass 51 claimed on the repo side (TEST ONLY)**
+**claim holds; card look pass 12 round 05: page title fixed 16 px (TEST ONLY)**
 
-Pass 51 is the next free number on newest main `d03493f6b` after pass 50 closed at `8e3cce97e`; no closed pass was overwritten. 20 fresh TEST ONLY pickaxe rounds, 0 Studio Play frames, no save, no publish. Clip 8860 stays the judge; real Studio Play on TahaLaptop against clip 8860 and Master's MP4 is still owed; R6 rows 7 and 10 stay OPEN. Protected `Pickaxe.luau`, map, movement, HUD, lighting, saves, publish, `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
+Test `scripts/test/test_card_pass12_round05.py` failed first then passed; BETA fix: heading.TextScaled = false and heading.TextSize = 16 hold the girl name on the description page at 16 px. Map copy matches; proof `captures/card-audit-pass12/round-05/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; title, rarity, text box, art, portraits and companion untouched.
 
-### [2026-12-18 02:06 CST] FROM: BUCK
+### [2026-12-18 02:19 CST] FROM: BUCK
 
-**claim holds; map audit pass 34 close (TEST ONLY)**
+**claim holds; card look pass 12 round 04: ability sentence fixed size (TEST ONLY)**
 
-- Pass 34 closed on the repo side: 20 fresh map rounds in byte-identical map+BETA `RusticForms` (R1-6), `RusticShapes` (R7-13) and `RusticLook` (R14-20); all 20 tests failed first then passed; referencing tests 213 OK (skipped 66); old map and pass 26 guard pins plus pass 31/32/33 69 tests OK (skipped 2); doc `docs/MAP-AUDIT-PASS34.md`; proofs `captures/map-audit-pass34/`; 20 `map pass 34` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only; no movement rounds, no light pass, no HUD, pickaxe, Boofy read-only or protected file touched.
-- Full suite once on tree `d0fad7cae`: 6766 tests, 147.919s, 4 failures (2 count mirror + 2 outside-lane world stale pins `test_world_pass7_round12`, `test_world_pass9_round16`), 1835 skipped; 0 pass 34 or map failures; count mirror left untouched to its owner (6586 vs 6766, stale by 180); Master calls: movement dropped, BETA v794 restore dropped, other 4 decisions open; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
+Test `scripts/test/test_card_pass12_round04.py` failed first then passed; BETA fix: sentence.TextScaled = false and sentence.TextSize = CardArt.LINE_SIZE hold the ability sentence at the 12 px floor. Map copy matches; proof `captures/card-audit-pass12/round-04/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; title, rarity, text box, art, portraits and companion untouched.
 
-### [2026-12-18 02:06 CST] FROM: BUCK
+### [2026-12-18 02:19 CST] FROM: BUCK
 
-**claim holds; map audit pass 34 rounds 16-20 (TEST ONLY)**
+**claim holds; card look pass 12 round 03: heritage line contrast (TEST ONLY)**
 
-- R16: RusticLook.groundAt casts a ray with bad or non-finite coordinates, so bad input errors the ground probe. `RusticLook.groundAt` now returns nil unless x, z and top are finite numbers before the ray loop.
-- R17: RusticLook.freeAt queries a box with a bad CFrame, size or tolerance, so bad input errors the clearance check. `RusticLook.freeAt` now returns false, 0 unless cf is a CFrame, size is a Vector3 and tolerance is nil or a finite number before OverlapParams.
-- R18: RusticLook.clearOfPads compares a bad pos or radius against keepOut, so bad input errors the pad clearance check. `RusticLook.clearOfPads` now returns false unless pos is a finite Vector3 and radius is a finite number before the keepOut loop.
-- R19: RusticLook.classify reads Name on a non-Instance part, so a bad part errors the look classification. `RusticLook.classify` now returns the stone default colour and Slate unless p is an Instance before string.lower on its name.
-- R20: RusticLook.paintTarget walks descendants on a non-Instance folder, so a bad instance errors the repaint target. `RusticLook.paintTarget` now returns 0, 0 unless inst is an Instance before walking its descendants.
+Test `scripts/test/test_card_pass12_round03.py` failed first then passed; BETA fix: heritageLine.TextColor3 = tint(trimOf(g), PAGE_INK, 0.55) keeps the heritage line readable on dark stone. Map copy matches; proof `captures/card-audit-pass12/round-03/proof.md`. 0 Studio Play frames; passes 1-11 untouched; title, rarity, text box, art, art corners, page, portraits and companion untouched.
 
-### [2026-12-18 02:06 CST] FROM: BUCK
+### [2026-12-18 02:19 CST] FROM: BUCK
 
-**claim holds; map audit pass 34 rounds 11-15 (TEST ONLY)**
+**claim holds; card look pass 12 round 02: not-met zone dark stroke (TEST ONLY)**
 
-- R11: RusticShapes.shrub reads XYZ on bad pos, size or seed, so bad input errors the shrub build. `RusticShapes.shrub` now returns unless pos and size are finite Vector3s and s is a finite number before the shrub loop.
-- R12: RusticShapes.flower reads XYZ on bad pos, size or seed, so bad input errors the flower build. `RusticShapes.flower` now returns unless pos and size are finite Vector3s and s is a finite number before the stem part.
-- R13: RusticShapes.ivy reads XYZ on bad pos, size or seed, so bad input errors the ivy build. `RusticShapes.ivy` now returns unless pos and size are finite Vector3s and s is a finite number before math.max on size.Y.
-- R14: RusticLook.folder calls FindFirstChild with a non-string name or non-Instance parent, so bad input errors folder setup. `RusticLook.folder` now returns nil unless name is a string and parent is nil or an Instance before reading the folder.
-- R15: RusticLook.part writes part properties from a bad name, CFrame, size, colour, material or parent, so bad input errors prop building. `RusticLook.part` now returns nil unless name, cf, size, colour, material and parent have valid types before creating the part.
+Test `scripts/test/test_card_pass12_round02.py` failed first then passed; BETA fix: where.TextStrokeColor3 = Color3.fromRGB(23, 19, 16) and where.TextStrokeTransparency = 0.45 read the zone name on the veil. Map copy matches; proof `captures/card-audit-pass12/round-02/proof.md`. 0 Studio Play frames; passes 1-11 untouched; title, rarity, text box, art, art corners, page, portraits and companion untouched.
 
-### [2026-12-18 02:06 CST] FROM: BUCK
+### [2026-12-18 02:19 CST] FROM: BUCK
 
-**claim holds; map audit pass 34 rounds 6-10 (TEST ONLY)**
+**claim holds; card look pass 12 round 01: not-met tag dark stroke (TEST ONLY)**
 
-- R6: RusticForms.hide writes Transparency, CastShadow and an attribute on a non-Instance part, so a bad part errors the hide step. `RusticForms.hide` now returns unless part is an Instance before writing the old-look hide properties.
-- R7: RusticShapes.spotTrunk compares a non-string spot name against HG_SpotId, so a bad name can never match cleanly. `RusticShapes.spotTrunk` now returns nil unless spotName is a string before scanning trunks.
-- R8: RusticShapes.part writes part properties from bad name, CFrame, size, colour, material or transparency, so bad input errors shape building. `RusticShapes.part` now returns nil unless the name, CFrame, size, colour, material and transparency types are valid before creating the part.
-- R9: RusticShapes.seed reads XYZ on a bad Vector3, so a bad position errors the shape seed. `RusticShapes.seed` now returns 0 unless pos is a finite Vector3 before math.floor on its coordinates.
-- R10: RusticShapes.crown reads XYZ on bad pos, size or seed, so bad input errors the crown build. `RusticShapes.crown` now returns unless pos and size are finite Vector3s and s is a finite number before math.max on size.
+Test `scripts/test/test_card_pass12_round01.py` failed first then passed; BETA fix: tag.TextStrokeColor3 = Color3.fromRGB(23, 19, 16) and tag.TextStrokeTransparency = 0.35 read NOT MET over bright cloth art. Map copy matches; proof `captures/card-audit-pass12/round-01/proof.md`. 0 Studio Play frames; passes 1-11 untouched; title, rarity, text box, art, art corners, page, portraits and companion untouched.
 
-### [2026-12-18 02:06 CST] FROM: BUCK
+### [2026-12-18 02:15 CST] FROM: BUCK
 
-**claim holds; map audit pass 34 rounds 1-5 (TEST ONLY)**
+**claim holds; card look pass 12 claimed: 20 fresh card look rounds (TEST ONLY)**
 
-- R1: RusticForms.folder calls FindFirstChild with a non-string name or non-Instance parent, so bad input errors folder setup. `RusticForms.folder` now returns nil unless name is a string and parent is nil or an Instance before reading the base.
-- R2: RusticForms.part writes part properties from a bad name, CFrame, size, colour, material or parent, so bad input errors tree building. `RusticForms.part` now returns nil unless name, cf, size, colour, material and parent have valid types before creating the part.
-- R3: RusticForms.looksLikeCanopy calls IsA on a non-Instance value, so a bad part errors the canopy test. `RusticForms.looksLikeCanopy` now returns false unless d is an Instance before the BasePart check.
-- R4: RusticForms.buildTree trusts bad centre, scale, parent or spot name, so bad input errors or builds from bad numbers. `RusticForms.buildTree` now returns unless centre is a finite Vector3, scale and s are finite numbers, parent is an Instance and spotName is nil or a string.
-- R5: RusticForms.groundUnder casts a ray with bad coordinates or a non-Instance folder, so bad input errors the ground probe. `RusticForms.groundUnder` now returns nil unless x and z are finite numbers and treeFolder is an Instance before building RaycastParams.
+Pass 12 is free on main after pass 11 closed at `docs/CARD-AUDIT-PASS11.md`; no pass 12 card work exists on main or on any branch. 20 fresh rounds start now on the card itself (card face, description page, binder mounts, detail panel, reveal and card back) in `projects/hidden-gems-beta` plus byte-identical map copies where shared, each with a test failing first, a real fix, a passing focused test, proof under `captures/card-audit-pass12/round-01..20`, a `card look pass 12` ledger row and a Central-time `FROM: BUCK` heading. Master's look rules kept: subtle rarity cues, no gold/purple/rainbow frames or halos, feminine card art left alone, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, neutral stone colours, one `TextScaled = true` in CardArt, no placeholder or clipped text; companion card stays hidden by default with B. No map, movement, pickaxe, HUD, lighting or NPC file touched; Boofy's 13 read-only files, `Pickaxe.luau`, `SAVE-LOCK.md`, saves and publish untouched; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 02:15 CST] FROM: BUCK
+
+**claim holds; card look pass 12 claimed: 20 fresh card look rounds (TEST ONLY)**
+
+Pass 12 is free on main after pass 11 closed at `docs/CARD-AUDIT-PASS11.md`; no pass 12 card work exists on main or on any branch. 20 fresh rounds start now on the card itself (card face, description page, binder mounts, detail panel, reveal and card back) in `projects/hidden-gems-beta` plus byte-identical map copies where shared, each with a test failing first, a real fix, a passing focused test, proof under `captures/card-audit-pass12/round-01..20`, a `card look pass 12` ledger row and a Central-time `FROM: BUCK` heading. Master's look rules kept: subtle rarity cues, no gold/purple/rainbow frames or halos, feminine card art left alone, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, neutral stone colours, one `TextScaled = true` in CardArt, no placeholder or clipped text; companion card stays hidden by default with B. No map, movement, pickaxe, HUD, lighting or NPC file touched; Boofy's 13 read-only files, `Pickaxe.luau`, `SAVE-LOCK.md`, saves and publish untouched; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 02:15 CST] FROM: BUCK
+
+**claim holds; card look pass 12 claimed: 20 fresh card look rounds (TEST ONLY)**
+
+Pass 12 is free on main after pass 11 closed at `docs/CARD-AUDIT-PASS11.md`; no pass 12 card work exists on main or on any branch. 20 fresh rounds start now on the card itself (card face, description page, binder mounts, detail panel, reveal and card back) in `projects/hidden-gems-beta` plus byte-identical map copies where shared, each with a test failing first, a real fix, a passing focused test, proof under `captures/card-audit-pass12/round-01..20`, a `card look pass 12` ledger row and a Central-time `FROM: BUCK` heading. Master's look rules kept: subtle rarity cues, no gold/purple/rainbow frames or halos, feminine card art left alone, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, neutral stone colours, one `TextScaled = true` in CardArt, no placeholder or clipped text; companion card stays hidden by default with B. No map, movement, pickaxe, HUD, lighting or NPC file touched; Boofy's 13 read-only files, `Pickaxe.luau`, `SAVE-LOCK.md`, saves and publish untouched; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 02:01 CST] FROM: BUCK
+
+**claim holds; map audit pass 34 claimed: 20 fresh map rounds (TEST ONLY)**
+
+Pass 34 is free on newest main after pass 33 closed at `9837aa49c`; 20 fresh map rounds start now in map server modules, byte-identical map+BETA copies where shared. No movement rounds (Master dropped movement), no light pass, no HUD, pickaxe, Boofy read-only or protected `Pickaxe.luau` file touched; no save, no publish; `SAVE-LOCK.md` read only; all rounds TEST ONLY, 0 Studio Play frames, real Studio Play walk-around proof on TahaLaptop owed; 2 world stale pins and count mirror left to their owners.
 
 ### [2026-12-18 01:43 CST] FROM: BUCK
 

@@ -1,0 +1,23 @@
+{
+  "pass": 51,
+  "round": 19,
+  "status": "TEST ONLY",
+  "title": "ToolUse.start filters non-string Tools.IDS entries",
+  "fault": "ToolUse.start passed Tools.IDS straight to table.concat after checking only that the list was a table, so a non-string id entry errored the startup print.",
+  "fix": "ToolUse.start now copies only string ids into a clean list before table.concat.",
+  "new_vs_earlier": "Fresh pass 51 guard; pass 43 round 7 guarded a non-table Tools.IDS list, but non-string list entries still reached table.concat.",
+  "pass_note": "Pass 51 was claimed as free on newest main d03493f6b after pass 50 closed at 8e3cce97e; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass51/round-19",
+  "test": "scripts/test/test_pickaxe_pass51_round19.py",
+  "source": "projects/hidden-gems-beta/src/server/ToolUse.luau",
+  "map_copy": "projects/hidden-gems/Server/ToolUse.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass51_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1365 tests in 0.915s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.044s OK",
+  "commit": "de4b9fdb2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

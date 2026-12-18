@@ -1,0 +1,23 @@
+{
+  "pass": 51,
+  "round": 11,
+  "status": "TEST ONLY",
+  "title": "Mining.nodeKind refuses a non-table Config.nodes row",
+  "fault": "Mining.nodeKind asserted only that the Config.nodes[kind] row was truthy, so a malformed non-table row passed the assertion and returned as a node definition.",
+  "fix": "Mining.nodeKind now asserts false with unknown node kind when the Config.nodes row is not a table.",
+  "new_vs_earlier": "Fresh pass 51 guard; pass 48 round 8 guarded the Config.nodes table and pass 28 round 2 guarded the kind, but the row value itself was trusted.",
+  "pass_note": "Pass 51 was claimed as free on newest main d03493f6b after pass 50 closed at 8e3cce97e; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass51/round-11",
+  "test": "scripts/test/test_pickaxe_pass51_round11.py",
+  "source": "projects/hidden-gems-beta/src/shared/Mining.luau",
+  "map_copy": "projects/hidden-gems/shared/Mining.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass51_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1365 tests in 0.915s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.044s OK",
+  "commit": "de4b9fdb2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

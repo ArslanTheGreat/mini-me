@@ -982,9 +982,13 @@ function CardArt.draw(parent, g, opts)
 		local tag = line(veil, "Tag", 6, 48, 84, 16, 12, Enum.Font.BuilderSansBold,
 			Color3.fromRGB(196, 186, 172), "NOT MET", true)
 		tag.ZIndex = 8
+		tag.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+		tag.TextStrokeTransparency = 0.35
 		local where = line(veil, "Where", 6, 64, 84, 16, 12, Enum.Font.BuilderSans,
 			Color3.fromRGB(140, 130, 120), zoneName, true)
 		where.ZIndex = 8
+		where.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+		where.TextStrokeTransparency = 0.45
 	end
 
 	_ = LINE_INK
@@ -1048,6 +1052,11 @@ function CardArt.page(parent, g, opts)
 	rim.Thickness = CardArt.FRAME_W
 	rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	rim.Parent = page
+	local pageBevel = Instance.new("UIGradient")
+	pageBevel.Name = "Page bevel"
+	pageBevel.Color = ColorSequence.new(Color3.fromRGB(62, 54, 48), Color3.fromRGB(43, 37, 33))
+	pageBevel.Rotation = 90
+	pageBevel.Parent = page
 	local inner = frame(page, "Page frame", UDim2.fromOffset(CardArt.FRAME_W, CardArt.FRAME_W),
 		UDim2.new(1, -CardArt.FRAME_W * 2, 1, -CardArt.FRAME_W * 2), FRAME)
 	inner.BackgroundTransparency = 1
@@ -1106,6 +1115,8 @@ function CardArt.page(parent, g, opts)
 	if string.match(heading.Text, "%S") == nil then
 		heading.Text = "?"
 	end
+	heading.TextScaled = false
+	heading.TextSize = 16
 
 	local abilityName = abilityParts(g)
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
@@ -1167,6 +1178,8 @@ function CardArt.page(parent, g, opts)
 	sentence.TextTruncate = Enum.TextTruncate.AtEnd
 	sentence.TextYAlignment = Enum.TextYAlignment.Top
 	sentence.ZIndex = 5
+	sentence.TextScaled = false
+	sentence.TextSize = CardArt.LINE_SIZE
 
 	local statStrip = frame(page, "Page stat strip", UDim2.fromScale(0.06, 0.76), UDim2.fromScale(0.88, 0.09), RARITY_BAR_INK)
 	statStrip.ZIndex = 1
@@ -1226,6 +1239,8 @@ function CardArt.page(parent, g, opts)
 		string.format("LV %d - BOND %d%%", level, bondPercent))
 	bondLine.TextXAlignment = Enum.TextXAlignment.Left
 	bondLine.ZIndex = 5
+	bondLine.TextScaled = false
+	bondLine.TextSize = CardArt.LINE_SIZE
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
 		if type(g.heritage) ~= "string" then
@@ -1236,11 +1251,13 @@ function CardArt.page(parent, g, opts)
 			return page
 		end
 		local heritageRule = frame(page, "Heritage rule", UDim2.fromScale(0.09, 0.934), UDim2.fromScale(0.82, 0.004), FRAME_RIM)
+		heritageRule.BackgroundTransparency = 0.5
 		heritageRule.ZIndex = 3
 		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.94, w = 0.82, h = 0.05 }, Enum.Font.BuilderSans,
 			trimOf(g), heritageText)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left
 		heritageLine.TextTransparency = 0.25
+		heritageLine.TextColor3 = tint(trimOf(g), PAGE_INK, 0.55)
 		heritageLine.ZIndex = 5
 	end
 	return page

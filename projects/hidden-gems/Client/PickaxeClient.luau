@@ -84,6 +84,10 @@ local function tierNow(): number
 end
 
 local function studs(size: Vector3): string
+	-- Pass 51 round 17: a non-Vector3 size must not be read for XYZ.
+	if typeof(size) ~= "Vector3" then
+		return "0.00 x 0.00 x 0.00"
+	end
 	return string.format("%.2f x %.2f x %.2f", size.X, size.Y, size.Z)
 end
 

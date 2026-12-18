@@ -1,0 +1,23 @@
+{
+  "pass": 51,
+  "round": 15,
+  "status": "TEST ONLY",
+  "title": "Tools.triangles refuses a non-table tier parts row",
+  "fault": "Tools.triangles walked the selected tier parts value with ipairs after checking only that it was truthy, so a malformed non-table parts row errored the triangle count.",
+  "fix": "Tools.triangles now returns 0 before the loop when the selected tier parts row is not a table.",
+  "new_vs_earlier": "Fresh pass 51 guard; pass 50 round 17 guarded the shape.tiers table, but the selected parts row itself was trusted.",
+  "pass_note": "Pass 51 was claimed as free on newest main d03493f6b after pass 50 closed at 8e3cce97e; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass51/round-15",
+  "test": "scripts/test/test_pickaxe_pass51_round15.py",
+  "source": "projects/hidden-gems-beta/src/shared/Tools.luau",
+  "map_copy": "projects/hidden-gems/shared/Tools.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass51_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1365 tests in 0.915s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.044s OK",
+  "commit": "de4b9fdb2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

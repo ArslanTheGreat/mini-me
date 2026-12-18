@@ -1,0 +1,23 @@
+{
+  "pass": 51,
+  "round": 12,
+  "status": "TEST ONLY",
+  "title": "Seams.closestOnBox refuses non-finite size components",
+  "fault": "Seams.closestOnBox passed size into the half extents and math.clamp without checking its components were finite, so NaN or infinite size returned a non-finite closest point.",
+  "fix": "Seams.closestOnBox now returns Vector3.zero before the transform when any size component is NaN or infinite.",
+  "new_vs_earlier": "Fresh pass 51 guard; pass 47 round 20 guarded non-Vector3 inputs and pass 50 round 16 guarded a non-finite point, but the box size components were unguarded.",
+  "pass_note": "Pass 51 was claimed as free on newest main d03493f6b after pass 50 closed at 8e3cce97e; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass51/round-12",
+  "test": "scripts/test/test_pickaxe_pass51_round12.py",
+  "source": "projects/hidden-gems-beta/src/shared/Seams.luau",
+  "map_copy": "projects/hidden-gems/shared/Seams.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass51_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1365 tests in 0.915s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.044s OK",
+  "commit": "de4b9fdb2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

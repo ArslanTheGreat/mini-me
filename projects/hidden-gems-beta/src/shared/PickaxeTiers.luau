@@ -44,10 +44,29 @@ PickaxeTiers.ladder = Ladder
 PickaxeTiers.MAX_TIER = Ladder.MAX_TIER
 
 PickaxeTiers.tiers = {}
+-- Pass 51 round 01: a non-table Ladder.rows list must not error module load.
+if type(Ladder.rows) ~= "table" then
+	Ladder.rows = {}
+end
+-- Pass 51 round 03: non-table Ladder metadata tables must not error module load.
+if type(Ladder.OWNED_MESHES) ~= "table" then
+	Ladder.OWNED_MESHES = {}
+end
+if type(Ladder.OWNED_META) ~= "table" then
+	Ladder.OWNED_META = {}
+end
 for i, row in ipairs(Ladder.rows) do
+	-- Pass 51 round 02: a non-table row entry must not be indexed.
+	if type(row) ~= "table" then
+		continue
+	end
 	local borrow = row.borrow
 	local ownedMesh = Ladder.OWNED_MESHES[borrow]
 	local meta = Ladder.OWNED_META[borrow]
+	-- Pass 51 round 03: a missing or non-table metadata row must not be read.
+	if type(meta) ~= "table" then
+		meta = { tris = 0, glb = "" }
+	end
 	PickaxeTiers.tiers[i] = {
 		key = row.key,
 		pick = i,

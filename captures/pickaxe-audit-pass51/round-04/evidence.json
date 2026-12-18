@@ -1,0 +1,23 @@
+{
+  "pass": 51,
+  "round": 4,
+  "status": "TEST ONLY",
+  "title": "PickaxeIK.clear refuses a non-string TARGET_NAME",
+  "fault": "PickaxeIK.clear passed PickaxeIK.TARGET_NAME to root:FindFirstChild without checking it was a string, so a malformed target name errored cleanup.",
+  "fix": "PickaxeIK.clear now resets a non-string TARGET_NAME to HG_IKTarget before the target lookup.",
+  "new_vs_earlier": "Fresh pass 51 guard; pass 26 round 13 guarded a non-Instance character, but the target attribute name constant was raw.",
+  "pass_note": "Pass 51 was claimed as free on newest main d03493f6b after pass 50 closed at 8e3cce97e; no pass was overwritten.",
+  "proof_dir": "captures/pickaxe-audit-pass51/round-04",
+  "test": "scripts/test/test_pickaxe_pass51_round04.py",
+  "source": "projects/hidden-gems-beta/src/shared/PickaxeIK.luau",
+  "map_copy": "projects/hidden-gems/shared/PickaxeIK.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass51_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1365 tests in 0.915s OK (skipped=211)",
+  "stale_pins": "Ran 29 tests in 0.044s OK",
+  "commit": "de4b9fdb2",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}
