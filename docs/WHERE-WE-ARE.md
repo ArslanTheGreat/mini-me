@@ -1,3 +1,9 @@
+## Update 2026-12-18 16:54 CST (Friday) (BUCK) - map audit pass 37 closed on the repo side (TEST ONLY)
+
+- **Done:** map audit pass 37 was free on newest main `755664c38`, claimed 16:43 CST and closed with 20 fresh map-side guard rounds at `1140324d8` across `GirlGear`, `Chibi`, `Hoverboard`, `Save`, `TravelDoors` and `CloseButton`. BETA and map copies are byte-identical for all six pairs; old Hoverboard pass 29 guards kept. Proof `captures/map-audit-pass37/round-01..20/` (`report.md`, `evidence.json`, `checks.log`), doc `docs/MAP-AUDIT-PASS37.md`, 20 `map pass 37` TEST ONLY ledger rows; pass 36 and other lanes untouched.
+- **Checks:** focused pass 37 failed first (`FAILED (failures=20)`) then `Ran 20 tests OK`; old map pass pins `Ran 1452 tests`, `FAILED (failures=63, skipped=805)` with all 63 pre-existing outside the six edited modules and no pass 37 failure; `proof_ledger.py --check` and `queue_check.py` clean.
+- **Open / Play:** TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, HUD/lighting, movement and mine interior/seams/payout/mouth/light untouched. One real Studio Play proof on TahaLaptop is still owed; map pass 38 is next free if briefed.
+
 ## Update 2026-12-18 16:40 CST (Friday) (BUCK) - map audit pass 36 closed on the repo side (TEST ONLY)
 
 - **Done:** map audit pass 36 was free on newest main `5078eb630`, claimed 16:30 CST and closed with 20 fresh map-side guard rounds at `1142c0800` across DeepGates, RouteScan, Claim, CuttingHouse, Wallet, GemkinPools, GemkinGuidebook, GradeLabel and RigPart. BETA and map copies are byte-identical for all nine pairs. Proof `captures/map-audit-pass36/round-01..20/` (`report.md`, `evidence.json`, `checks.log`), doc `docs/MAP-AUDIT-PASS36.md`, 20 `map pass 36` TEST ONLY ledger rows; pass 35 and world pass 17 untouched.
