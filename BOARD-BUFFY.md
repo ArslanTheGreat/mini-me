@@ -1,5 +1,11 @@
 ### [2026-12-18 04:12 CST] FROM: BUCK
 
+**claim holds; card look pass 18 round 12: bold stone foot band in the detail panel (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round12.py` failed first then passed; BETA fix: a static 2 px stone Detail foot band sits 7 px above the panel bottom in 186, 176, 158 at 0.45 transparency, ZIndex 39. Map copy matches; proof `captures/card-audit-pass18/round-12/proof.md` with before and after synthetic SVG mockups of the detail flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12 CST] FROM: BUCK
+
 **claim holds; card look pass 18 round 11: bold stone corner brackets on the detail card mount (TEST ONLY)**
 
 Test `scripts/test/test_card_pass18_round11.py` failed first then passed; BETA fix: a loop adds eight static 2 px stone Detail mount bracket pieces at the four corners of the detail Card mount, 186, 176, 158 at 0.35 transparency, ZIndex 38. Map copy matches; proof `captures/card-audit-pass18/round-11/proof.md` with before and after synthetic SVG mockups of the detail flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
