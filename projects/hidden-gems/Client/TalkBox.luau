@@ -447,8 +447,6 @@ local function build()
 		end
 		close = fallbackClose()
 	end
-		close = nil
-	end
 	-- Pass 25 round 01: guard the close button connection inside pcall.
 	pcall(function()
 		close.Activated:Connect(TalkBox.hide)

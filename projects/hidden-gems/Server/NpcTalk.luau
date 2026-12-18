@@ -475,7 +475,6 @@ local function lastLineFor(model)
 				said = fallback
 			end
 		end
-		end
 	end
 	return said
 end
