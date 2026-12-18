@@ -151,6 +151,28 @@ local function poolIntact(): boolean
 			return false
 		end
 	end
+	-- Pickaxe feel pass 54: the impact star and dust pools must be intact too.
+	if type(hitPool.stars) ~= "table" or type(hitPool.dust) ~= "table" then
+		return false
+	end
+	for _, slot in ipairs(hitPool.stars) do
+		if type(slot) ~= "table" or type(slot.parts) ~= "table" then
+			return false
+		end
+		for _, part in ipairs(slot.parts) do
+			if not part.Parent then
+				return false
+			end
+		end
+	end
+	for _, slot in ipairs(hitPool.dust) do
+		if type(slot) ~= "table" then
+			return false
+		end
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
 	return true
 end
 
@@ -224,8 +246,26 @@ local function ensurePool()
 				slot.part:Destroy()
 			end
 		end
+		for _, slot in ipairs(old.stars or {}) do
+			if type(slot) ~= "table" or type(slot.parts) ~= "table" then
+				continue
+			end
+			for _, part in ipairs(slot.parts or {}) do
+				if part.Parent then
+					part:Destroy()
+				end
+			end
+		end
+		for _, slot in ipairs(old.dust or {}) do
+			if type(slot) ~= "table" then
+				continue
+			end
+			if slot.part and slot.part.Parent then
+				slot.part:Destroy()
+			end
+		end
 	end
-	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {} }
+	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {}, stars = {}, dust = {} }
 
 	local ball = Instance.new("Part")
 	ball.Name = "HG_HitFlash"
@@ -343,6 +383,41 @@ local function ensurePool()
 		spark.CastShadow = false
 		spark.Parent = folder
 		table.insert(made.sparks, { part = spark, token = 0, tween = nil })
+	end
+	-- Pickaxe feel pass 54: one pooled impact star (two crossed bars) and a small dust puff.
+	local starSlot = { parts = {}, token = 0, tweens = {} }
+	for _ = 1, 2 do
+		local bar = Instance.new("Part")
+		bar.Name = "HG_HitStar"
+		bar.Size = Vector3.new(0.9, 0.12, 0.02)
+		bar.CFrame = PARK
+		bar.Color = Color3.fromRGB(255, 246, 228)
+		bar.Material = Enum.Material.Neon
+		bar.Transparency = 1
+		bar.Anchored = true
+		bar.CanCollide = false
+		bar.CanQuery = false
+		bar.CanTouch = false
+		bar.CastShadow = false
+		bar.Parent = folder
+		table.insert(starSlot.parts, bar)
+	end
+	table.insert(made.stars, starSlot)
+	for _ = 1, poolCount(CONFIG.dustCount, 4, 8) do
+		local puff = Instance.new("Part")
+		puff.Name = "HG_HitDust"
+		puff.Size = Vector3.new(0.22, 0.22, 0.22)
+		puff.CFrame = PARK
+		puff.Color = Color3.fromRGB(150, 138, 122)
+		puff.Material = Enum.Material.SmoothPlastic
+		puff.Transparency = 1
+		puff.Anchored = true
+		puff.CanCollide = false
+		puff.CanQuery = false
+		puff.CanTouch = false
+		puff.CastShadow = false
+		puff.Parent = folder
+		table.insert(made.dust, { part = puff, token = 0, tween = nil })
 	end
 	hitPool = made
 	return made
@@ -478,6 +553,33 @@ local function clearLook()
 			end
 		end
 		for _, slot in ipairs(p.sparks or {}) do
+			slot.token += 1
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			if slot.part and slot.part.Parent then
+				slot.part.Transparency = 1
+				slot.part.CFrame = PARK
+			end
+		end
+		for _, slot in ipairs(p.stars or {}) do
+			slot.token += 1
+			for _, tween in ipairs(slot.tweens) do
+				pcall(function()
+					tween:Cancel()
+				end)
+			end
+			table.clear(slot.tweens)
+			for _, bar in ipairs(slot.parts) do
+				if bar.Parent then
+					bar.Transparency = 1
+					bar.CFrame = PARK
+					bar.Size = Vector3.new(0.9, 0.12, 0.02)
+				end
+			end
+		end
+		for _, slot in ipairs(p.dust or {}) do
 			slot.token += 1
 			if slot.tween then
 				slot.tween:Cancel()
@@ -705,6 +807,10 @@ local function slash(at: Vector3, colour: Color3)
 	local basis = CFrame.lookAt(center, center + look) * CFrame.Angles(0, 0, math.rad(tiltDeg))
 	for i, arc in ipairs(slot.parts) do
 		local t = if count > 1 then (i - 1) / (count - 1) else 0.5
+		-- Pickaxe feel pass 54 round 07: the leading edge of the arc glints as the swing starts.
+		local leadOrder = if sweep < 0 then count - i else i - 1
+		local leadGlow = math.clamp(finiteNumber(CONFIG.slashLeadGlow, 0.18), 0, 0.4)
+		local lead = if leadOrder == 0 then 1 else 0
 		local theta = -span / 2 + span * t
 		local radial = Vector3.new(math.sin(theta), math.cos(theta), 0)
 		local taper = math.clamp(finiteNumber(CONFIG.slashTaper, 0.55), 0, 0.9)
@@ -721,6 +827,12 @@ local function slash(at: Vector3, colour: Color3)
 		local tailAlpha = math.clamp(finiteNumber(CONFIG.slashTailAlpha, 0.38), 0.08, 0.9)
 	tailAlpha = tailAlpha * Juice.hitStreakTail(state.hitHeat)
 		arc.Transparency = math.min(1, arc.Transparency + (tailAlpha - arc.Transparency) * (1 - t))
+		-- Pickaxe feel pass 54 round 06: a brighter centre band reads as the slash core line.
+		local coreGlow = math.clamp(finiteNumber(CONFIG.slashCoreGlow, 0.22), 0, 0.5)
+		local coreBand = 1 - math.abs(t - 0.5) * 2
+		arc.Transparency = math.max(0.02, arc.Transparency - coreGlow * coreBand)
+		-- Pickaxe feel pass 54 round 07: the leading segment gets a short glint.
+		arc.Transparency = math.max(0.02, arc.Transparency - lead * leadGlow)
 		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
 		local order = if sweep < 0 then count - i else i - 1
 		local delay = order * stagger
@@ -1277,6 +1389,55 @@ local function hitSound()
 	sound:Stop()
 	sound.TimePosition = 0
 	sound:Play()
+	-- Pickaxe feel pass 54 round 12: a short higher tick layers the hit sound.
+	if Juice.on("soundLayer") then
+		if type(CONFIG.soundLayerDelay) ~= "number" and type(CONFIG.soundLayerDelay) ~= "string" then
+			CONFIG.soundLayerDelay = nil
+		end
+		local layerDelay = tonumber(CONFIG.soundLayerDelay) or 0.035
+		if layerDelay ~= layerDelay or layerDelay < 0 or math.abs(layerDelay) == math.huge then
+			layerDelay = 0.035
+		end
+		if type(CONFIG.soundLayerVolume) ~= "number" and type(CONFIG.soundLayerVolume) ~= "string" then
+			CONFIG.soundLayerVolume = nil
+		end
+		local layerVolume = tonumber(CONFIG.soundLayerVolume) or 0.55
+		if layerVolume ~= layerVolume or layerVolume < 0 or math.abs(layerVolume) == math.huge then
+			layerVolume = 0.55
+		end
+		if type(CONFIG.soundLayerPitch) ~= "number" and type(CONFIG.soundLayerPitch) ~= "string" then
+			CONFIG.soundLayerPitch = nil
+		end
+		local layerPitch = tonumber(CONFIG.soundLayerPitch) or 1.35
+		if layerPitch ~= layerPitch or layerPitch <= 0 or math.abs(layerPitch) == math.huge then
+			layerPitch = 1.35
+		end
+		local layerCharacter = character
+		task.delay(layerDelay, function()
+			if state.character ~= layerCharacter or not layerCharacter or not layerCharacter.Parent then
+				return
+			end
+			local layerRoot = layerCharacter:FindFirstChild("HumanoidRootPart")
+			if not layerRoot then
+				return
+			end
+			local layerSounds = ensureHitSounds(layerRoot)
+			if #layerSounds == 0 then
+				return
+			end
+			local volumeNow = if type(CONFIG.soundVolume) == "number" and CONFIG.soundVolume == CONFIG.soundVolume and math.abs(CONFIG.soundVolume) ~= math.huge and CONFIG.soundVolume >= 0 then CONFIG.soundVolume else 0.18
+			hitSoundIndex = hitSoundIndex % #layerSounds + 1
+			local layer = layerSounds[hitSoundIndex]
+			if layer and layer.Parent then
+				layer.SoundId = soundIdNow()
+				layer.Volume = volumeNow * layerVolume * Juice.hitStreakVolume(state.hitHeat)
+				layer.PlaybackSpeed = Juice.pitch() * layerPitch
+				layer:Stop()
+				layer.TimePosition = 0
+				layer:Play()
+			end
+		end)
+	end
 end
 
 -- the seam a hit landed on, so the number can read the server's own hit count
@@ -1691,6 +1852,21 @@ local function pickaxeHeadPoint(): Vector3?
 			local cf = root.CFrame
 			if typeof(cf) == "CFrame" then
 				local point = cf:PointToWorldSpace(Vector3.new(0, 1.2, -2.0))
+				-- Pickaxe feel pass 54 round 08: diagonal swings start their slash a little to the swing side.
+				local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage") or 1
+				local stage = 1
+				if type(rawStage) == "number" and rawStage == rawStage and math.abs(rawStage) ~= math.huge then
+					stage = math.clamp(math.floor(rawStage), 1, 3)
+				end
+				local side = if stage == 2 then -1 elseif stage == 3 then 1 else 0
+				if type(CONFIG.swingSlashSide) ~= "number" and type(CONFIG.swingSlashSide) ~= "string" then
+					CONFIG.swingSlashSide = nil
+				end
+				local swingSide = tonumber(CONFIG.swingSlashSide) or 0.28
+				if swingSide ~= swingSide or math.abs(swingSide) == math.huge then
+					swingSide = 0.28
+				end
+				point = point + cf.RightVector * (side * swingSide)
 				if point.X == point.X and point.Y == point.Y and point.Z == point.Z and math.abs(point.X) ~= math.huge and math.abs(point.Y) ~= math.huge and math.abs(point.Z) ~= math.huge then
 					return point
 				end
@@ -1725,6 +1901,186 @@ local function swingSlash()
 	end
 	state.swingSlashDone = true
 	runFx("slash", slash, at, profileNow().glow)
+end
+
+-- Pickaxe feel pass 54: a short pooled impact star and a small dust puff at the hit point.
+local function impactStar(at: Vector3, colour: Color3, oreHit: boolean)
+	if not Juice.on("impactStar") then
+		return
+	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
+	local made = ensurePool()
+	if not made.stars or #made.stars == 0 then
+		return
+	end
+	local slot = made.stars[1]
+	if type(slot) ~= "table" or type(slot.parts) ~= "table" then
+		return
+	end
+	if type(CONFIG.impactStarSeconds) ~= "number" and type(CONFIG.impactStarSeconds) ~= "string" then
+		CONFIG.impactStarSeconds = nil
+	end
+	local seconds = tonumber(CONFIG.impactStarSeconds) or 0.14
+	if seconds ~= seconds or seconds <= 0 or math.abs(seconds) == math.huge then
+		seconds = 0.14
+	end
+	if type(CONFIG.impactStarSize) ~= "number" and type(CONFIG.impactStarSize) ~= "string" then
+		CONFIG.impactStarSize = nil
+	end
+	local size = tonumber(CONFIG.impactStarSize) or 0.9
+	if size ~= size or size <= 0 or math.abs(size) == math.huge then
+		size = 0.9
+	end
+	if type(CONFIG.impactStarWidth) ~= "number" and type(CONFIG.impactStarWidth) ~= "string" then
+		CONFIG.impactStarWidth = nil
+	end
+	local width = tonumber(CONFIG.impactStarWidth) or 0.12
+	if width ~= width or width <= 0 or math.abs(width) == math.huge then
+		width = 0.12
+	end
+	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
+	local baseColour = if typeof(CONFIG.impactStarColour) == "Color3" then CONFIG.impactStarColour else Color3.fromRGB(255, 246, 228)
+	local starColour = baseColour:Lerp(safeColour, 0.35)
+	if oreHit then
+		if type(CONFIG.oreImpactStarScale) ~= "number" and type(CONFIG.oreImpactStarScale) ~= "string" then
+			CONFIG.oreImpactStarScale = nil
+		end
+		local oreScale = tonumber(CONFIG.oreImpactStarScale) or 1.2
+		if oreScale ~= oreScale or oreScale <= 0 or math.abs(oreScale) == math.huge then
+			oreScale = 1.2
+		end
+		size = size * oreScale
+		if type(CONFIG.oreImpactStarWarm) ~= "number" and type(CONFIG.oreImpactStarWarm) ~= "string" then
+			CONFIG.oreImpactStarWarm = nil
+		end
+		local oreWarm = tonumber(CONFIG.oreImpactStarWarm) or 0.35
+		if oreWarm ~= oreWarm or math.abs(oreWarm) == math.huge then
+			oreWarm = 0.35
+		end
+		starColour = starColour:Lerp(Color3.fromRGB(255, 214, 120), math.clamp(oreWarm, 0, 1))
+	end
+	slot.token += 1
+	local token = slot.token
+	for _, tween in ipairs(slot.tweens) do
+		pcall(function()
+			tween:Cancel()
+		end)
+	end
+	table.clear(slot.tweens)
+	local camera = workspace.CurrentCamera
+	if camera ~= nil and typeof(camera) ~= "Instance" then
+		camera = nil
+	end
+	local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+	if typeof(look) ~= "Vector3" or look.Magnitude < 0.05 then
+		look = Vector3.new(0, 0, -1)
+	end
+	local basis = CFrame.lookAt(at, at + look)
+	local roll = (os.clock() * 137) % 360
+	for i, bar in ipairs(slot.parts) do
+		if bar and bar.Parent then
+			local angle = if i % 2 == 0 then 90 else 0
+			bar.Size = Vector3.new(size, width, 0.02)
+			bar.CFrame = basis * CFrame.Angles(0, 0, math.rad(45 + angle + roll))
+			bar.Color = starColour
+			bar.Transparency = 0.05
+			local tween = TweenService:Create(bar, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Size = Vector3.new(size * 1.7, width * 0.35, 0.02),
+				Transparency = 1,
+			})
+			table.insert(slot.tweens, tween)
+			tween:Play()
+		end
+	end
+	task.delay(seconds + 0.05, function()
+		if slot.token == token then
+			for _, bar in ipairs(slot.parts) do
+				if bar.Parent then
+					bar.Transparency = 1
+					bar.CFrame = PARK
+				end
+			end
+		end
+	end)
+end
+
+local function impactDust(at: Vector3, colour: Color3)
+	if not Juice.on("dust") then
+		return
+	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
+	local made = ensurePool()
+	if not made.dust or #made.dust == 0 then
+		return
+	end
+	if type(CONFIG.dustCount) ~= "number" and type(CONFIG.dustCount) ~= "string" then
+		CONFIG.dustCount = nil
+	end
+	local count = tonumber(CONFIG.dustCount) or 4
+	if count ~= count or math.abs(count) == math.huge then
+		count = 4
+	end
+	count = math.clamp(math.floor(count), 1, #made.dust)
+	if type(CONFIG.dustSeconds) ~= "number" and type(CONFIG.dustSeconds) ~= "string" then
+		CONFIG.dustSeconds = nil
+	end
+	local seconds = tonumber(CONFIG.dustSeconds) or 0.36
+	if seconds ~= seconds or seconds <= 0 or math.abs(seconds) == math.huge then
+		seconds = 0.36
+	end
+	if type(CONFIG.dustSize) ~= "number" and type(CONFIG.dustSize) ~= "string" then
+		CONFIG.dustSize = nil
+	end
+	local size = tonumber(CONFIG.dustSize) or 0.22
+	if size ~= size or size <= 0 or math.abs(size) == math.huge then
+		size = 0.22
+	end
+	local dustColour = if typeof(CONFIG.dustColour) == "Color3" then CONFIG.dustColour else Color3.fromRGB(150, 138, 122)
+	local safeColour = if typeof(colour) == "Color3" then dustColour:Lerp(colour, 0.2) else dustColour
+	for i = 1, count do
+		local slot = made.dust[i]
+		if type(slot) == "table" and slot.part and slot.part.Parent then
+			local puff = slot.part
+			slot.token += 1
+			local token = slot.token
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			local spin = math.rad((os.clock() * 53 + i * 37) % 360)
+			local dir = Vector3.new(math.cos(spin), 0.6 + (i % 3) * 0.15, math.sin(spin))
+			if dir.Magnitude < 0.05 then
+				dir = Vector3.new(0, 1, 0)
+			end
+			dir = dir.Unit
+			puff.Size = Vector3.new(size, size, size)
+			puff.CFrame = CFrame.new(at + dir * 0.15)
+			puff.Color = safeColour
+			puff.Transparency = 0.3
+			slot.tween = TweenService:Create(puff, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				CFrame = puff.CFrame + dir * 1.2 + Vector3.new(0, 0.35, 0),
+				Size = Vector3.new(size * 1.8, size * 1.8, size * 1.8),
+				Transparency = 1,
+			})
+			slot.tween:Play()
+			task.delay(seconds + 0.05, function()
+				if slot.token == token and puff.Parent then
+					puff.Transparency = 1
+					puff.CFrame = PARK
+				end
+			end)
+		end
+	end
 end
 
 local function onImpact(at, _tier, hitColour, breaking)
@@ -1806,6 +2162,9 @@ local function onImpact(at, _tier, hitColour, breaking)
 		colour = hitColour
 	end
 	flash(at, colour)
+	local oreHit = _tier == "ore"
+	runFx("impact star", impactStar, at, colour, oreHit)
+	runFx("dust", impactDust, at, colour)
 	if not state.swingSlashDone then
 		runFx("slash", slash, at, colour)
 	end
@@ -2022,5 +2381,6 @@ print(string.format("[Juice] ready: %s, hit juice only, %d tier profiles",
 	if CONFIG.enabled then "on" else "off", #Juice.ORDER))
 print("[Juice] feel ready: " .. Juice.fxSummary())
 print("[Juice] feel pass 8 ready: " .. Juice.feelSummary())
+print("[Juice] feel pass 54 ready: slash core/lead glint, stage-side swing slash, impact star, dust puff, ore warm star, layered hit sound")
 
 return "PickaxeJuiceClient ready"
