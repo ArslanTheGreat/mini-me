@@ -150,6 +150,13 @@ local function panel(title, lines)
 	if type(lines) ~= "table" then
 		lines = {}
 	end
+	local safeLines = {}
+	for _, line in ipairs(lines) do
+		if type(line) == "string" or type(line) == "number" then
+			table.insert(safeLines, tostring(line))
+		end
+	end
+	lines = safeLines
 	local p = Instance.new("Frame")
 	p.Name = "Panel " .. title
 	p.AnchorPoint = Vector2.new(0.5, 0.5)
