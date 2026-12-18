@@ -1,3 +1,9 @@
+### [2026-12-18 02:18] FROM: BUCK
+
+**claim holds; movement audit pass 29 close: 20 rounds, proofs, doc, ledger and final checks (TEST ONLY)**
+
+Rounds 1-20 fixed and tested, proof under captures/movement-audit-pass29, doc docs/MOVEMENT-AUDIT-PASS29.md, 20 TEST ONLY ledger rows; full suite 5089 with 12 outside-lane/count failures, maintain --write not run.
+Focused pass 29 40 OK, movement pass 632 OK (skipped 141), baseline OK, queue OK, ledger clean; TEST ONLY, 0 Studio Play frames, no save or publish.
 ### [2026-12-18 02:14] FROM: BUCK
 
 **claim holds; NPC audit pass 9 rounds 18-20 proofs and doc (TEST ONLY)**

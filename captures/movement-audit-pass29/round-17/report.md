@@ -1,6 +1,6 @@
 # Movement audit pass 29 round 17 (TEST ONLY)
 
-Fix commit: 22d13a26
+Fix commit: 9b80911e
 
 Round 17: frame adds math.abs(humanoid.Health) == math.huge to the dead or seated guard before restoring and publishing stand. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

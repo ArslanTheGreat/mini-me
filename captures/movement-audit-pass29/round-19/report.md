@@ -1,6 +1,6 @@
 # Movement audit pass 29 round 19 (TEST ONLY)
 
-Fix commit: 22d13a26
+Fix commit: 9b80911e
 
 Round 19: step normalizes the stored Weight with tonumber and finite checks, writes 0 back to the state, and then uses that safe value. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

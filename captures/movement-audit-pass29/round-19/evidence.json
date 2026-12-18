@@ -2,7 +2,7 @@
  "pass": 29,
  "round": 19,
  "kind": "TEST ONLY",
- "commit": "22d13a26",
+ "commit": "9b80911e",
  "test": "scripts/test/test_movement_pass29_round19.py",
  "fix": {
   "FootIK.step": "FootIK.step sanitizes a corrupted stored per-leg Weight before the planted check and fade compare."

@@ -2,7 +2,7 @@
  "pass": 29,
  "round": 18,
  "kind": "TEST ONLY",
- "commit": "22d13a26",
+ "commit": "9b80911e",
  "test": "scripts/test/test_movement_pass29_round18.py",
  "fix": {
   "GaleWind.play": "GaleWind.play treats a non-table payload as an empty table instead of indexing a number."

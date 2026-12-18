@@ -1,6 +1,6 @@
 # Movement audit pass 29 round 18 (TEST ONLY)
 
-Fix commit: 22d13a26
+Fix commit: 9b80911e
 
 Round 18: play replaces a non-table payload with an empty table before reading seconds. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

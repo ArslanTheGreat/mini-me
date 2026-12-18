@@ -9,5 +9,5 @@ Ran 2 tests in 0.098s
 OK
 baseline.py verify -> BASELINE OK
 map copy byte-identical: StancePoseRunner.frame
-fix commit: 22d13a26
+fix commit: 9b80911e
 TEST ONLY, 0 Studio Play frames
