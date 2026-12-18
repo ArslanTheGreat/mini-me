@@ -484,6 +484,10 @@ local function pickNow(): number
 			end
 		end
 	end
+	-- Pass 40 round 16: a non-Instance player must not be read for its saved pick.
+	if typeof(player) ~= "Instance" then
+		return nil
+	end
 	return player:GetAttribute("BETA_Pick")
 end
 
@@ -796,6 +800,10 @@ local function impactFrameFlash()
 	end
 	table.insert(impactTimes, clockNow)
 	local seconds = Juice.linger("impactFrameSeconds", 0.06)
+	-- Pass 40 round 18: a non-Instance state character must not be read for stage attributes.
+	if state.character ~= nil and typeof(state.character) ~= "Instance" then
+		state.character = nil
+	end
 	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
 	-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
 	if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
@@ -1124,6 +1132,10 @@ local function hitSound()
 		return
 	end
 	local character = state.character
+	-- Pass 40 round 17: a non-Instance state character must not be read for its root.
+	if character ~= nil and typeof(character) ~= "Instance" then
+		character = nil
+	end
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not root then
 		return
@@ -1573,6 +1585,10 @@ local function onImpact(at, _tier, hitColour, breaking)
 	hitSound()
 	shake(breaking == true)
 	local seam = seamNear(at)
+	-- Pass 40 round 19: a non-Instance seam from the proximity scan must not be read for attributes.
+	if seam ~= nil and typeof(seam) ~= "Instance" then
+		seam = nil
+	end
 	if DEBUG then
 		local handle = state.tool and state.tool:FindFirstChild("Handle")
 		local blade = if handle and handle:IsA("BasePart")

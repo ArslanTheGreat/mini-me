@@ -1,5 +1,12 @@
 ### [2026-12-18 04:27] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 40 rounds 16-20 JuiceClient and ToolUse guards**
+
+Rounds 16-20: PickaxeJuiceClient pickNow, hitSound, impactFrameFlash and onImpact seam plus ToolUse.onUse refuse non-Instance player, character, tool or seam values (TEST ONLY).
+Tests fail first on old source and pass now; BETA and map copies byte-identical.
+
+### [2026-12-18 04:27] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 40 rounds 14-15 ToolOwn player guards**
 
 Rounds 14-15: ToolOwn toolName and pickaxeCurrent refuse a non-Instance player before reading BETA_Pick (TEST ONLY).
