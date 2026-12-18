@@ -46,7 +46,7 @@ local function setFor(player, name, seconds)
 	if typeof(player) ~= "Instance" then
 		return
 	end
-	-- Pass 45 round 18: a non-string attribute name or non-finite delay must not reach SetAttribute or task.delay.
+	-- Pass 46 round 18: a non-string attribute name or non-finite delay must not reach SetAttribute or task.delay.
 	if type(name) ~= "string" or name == "" then
 		return
 	end

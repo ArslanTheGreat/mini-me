@@ -242,7 +242,7 @@ end
 
 -- ---------------------------------------------------------------- the picture is the truth
 local function flash(model: Model)
-	-- Pass 45 round 19: a non-Instance model must not be walked for descendants.
+	-- Pass 46 round 19: a non-Instance model must not be walked for descendants.
 	if typeof(model) ~= "Instance" then
 		return
 	end
@@ -260,7 +260,7 @@ local function flash(model: Model)
 end
 
 local function fadeOut(model: Model)
-	-- Pass 45 round 20: a non-Instance model must not be walked for descendants or destroyed.
+	-- Pass 46 round 20: a non-Instance model must not be walked for descendants or destroyed.
 	if typeof(model) ~= "Instance" then
 		return
 	end
