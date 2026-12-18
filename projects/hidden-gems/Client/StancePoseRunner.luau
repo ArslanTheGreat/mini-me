@@ -52,6 +52,7 @@ local function findJoints(character)
 end
 
 local function capture(character)
+	if typeof(character) ~= "Instance" then return nil end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
 		return nil

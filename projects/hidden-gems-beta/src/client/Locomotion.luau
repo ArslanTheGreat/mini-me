@@ -49,6 +49,7 @@ local function report()
 end
 
 local function build(char): boolean
+	if typeof(char) ~= "Instance" then return false end
 	humanoid = char:FindFirstChildOfClass("Humanoid")
 	root = char:FindFirstChild("HumanoidRootPart")
 	if not humanoid or not root or not root:IsA("BasePart") then
