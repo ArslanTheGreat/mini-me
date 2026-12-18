@@ -135,6 +135,7 @@ function Parkour.clear(state)
 end
 
 local function unit(move)
+	if type(move) ~= "table" then move = nil end
 	local rx, rz = move and move.x, move and move.z
 	local x = if type(rx) == "number" or type(rx) == "string" then tonumber(rx) or 0 else 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
 	local z = if type(rz) == "number" or type(rz) == "string" then tonumber(rz) or 0 else 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
@@ -242,6 +243,7 @@ function Parkour.step(state, input, dt)
 	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 	if type(state.mode) ~= "string" or not table.find(Parkour.MODES, state.mode) or state.mode == "off" then state.mode = "ground" end
 	state.height = tonumber(state.height) or 0; if state.height ~= state.height or math.abs(state.height) == math.huge or state.height < 0 then state.height = 0 end
+	if type(input.sprint) ~= "boolean" then input.sprint = nil end
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
 	local dir = unit(input.move) or state.dir
@@ -269,6 +271,7 @@ function Parkour.step(state, input, dt)
 	state.ended = nil
 	if type(state.uses) ~= "number" and type(state.uses) ~= "string" then state.uses = CFG.dash.uses end; local uses = tonumber(state.uses) or CFG.dash.uses; if uses ~= uses or math.abs(uses) == math.huge or uses < 0 then uses = CFG.dash.uses end; state.uses = math.floor(uses)
 	if type(state.energy) ~= "number" and type(state.energy) ~= "string" then state.energy = 1 end; local energy = tonumber(state.energy) or 1; if energy ~= energy or math.abs(energy) == math.huge or energy < 0 then energy = 1 end; state.energy = math.clamp(energy, 0, 1)
+	if type(state.boosting) ~= "boolean" then state.boosting = false end
 
 	local grounded = input.grounded == true
 	local landed = grounded and not state.wasGrounded
@@ -375,6 +378,7 @@ function Parkour.step(state, input, dt)
 		local V = CFG.vault
 		state.speed = math.max(state.speed, V.speed)
 		if type(state.vaultDir) ~= "table" then state.vaultDir = nil end
+		if state.vaultHeight ~= nil then local vaultHeightNow = tonumber(state.vaultHeight) or 0; if vaultHeightNow ~= vaultHeightNow or math.abs(vaultHeightNow) == math.huge or vaultHeightNow < 0 then vaultHeightNow = 0 end; state.vaultHeight = vaultHeightNow end
 		if state.vaultDir then
 			-- The stick took over at the start: steering during the vault cannot turn the arc.
 			state.dir = state.vaultDir
