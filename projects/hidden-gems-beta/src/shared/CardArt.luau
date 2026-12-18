@@ -829,6 +829,9 @@ function CardArt.draw(parent, g, opts)
 	local artInsetTop = frame(art, "Art inset top", UDim2.fromOffset(3, 3), UDim2.fromOffset(78, 1), FRAME_RIM)
 	artInsetTop.BackgroundTransparency = 0.65
 	artInsetTop.ZIndex = 4
+	local artInsetBottom = frame(art, "Art inset bottom", UDim2.fromOffset(3, 46), UDim2.fromOffset(78, 1), FRAME_RIM)
+	artInsetBottom.BackgroundTransparency = 0.65
+	artInsetBottom.ZIndex = 4
 	local artInsetLine = Instance.new("UIStroke")
 	artInsetLine.Name = "Art inset line"
 	artInsetLine.Color = FRAME_RIM
