@@ -160,7 +160,7 @@ local function wallNormal(wall)
 	if type(n) ~= "table" then
 		return 0, 0, 0
 	end
-	return tonumber(n.x) or 0, tonumber(n.y) or 0, tonumber(n.z) or 0
+	if type(n.x) ~= "number" and type(n.x) ~= "string" then n.x = 0 end; if type(n.y) ~= "number" and type(n.y) ~= "string" then n.y = 0 end; if type(n.z) ~= "number" and type(n.z) ~= "string" then n.z = 0 end; return tonumber(n.x) or 0, tonumber(n.y) or 0, tonumber(n.z) or 0
 end
 
 -- How far the wall leans off vertical, in degrees. A vertical wall is 0; a floor is 90.
@@ -212,7 +212,7 @@ function Parkour.canVault(obstacle): boolean
 	if not (V.on and type(obstacle) == "table") then
 		return false
 	end
-	local distance = tonumber(obstacle.distance)
+	if type(obstacle.distance) ~= "number" and type(obstacle.distance) ~= "string" then obstacle.distance = nil end; if type(obstacle.height) ~= "number" and type(obstacle.height) ~= "string" then obstacle.height = nil end; if type(obstacle.clear) ~= "number" and type(obstacle.clear) ~= "string" then obstacle.clear = 0 end; local distance = tonumber(obstacle.distance)
 	if distance == nil or distance ~= distance or math.abs(distance) == math.huge or distance < 0 or distance > V.reach + 1e-6 then
 		return false
 	end
@@ -239,7 +239,7 @@ function Parkour.step(state, input, dt)
 	local CFG = Parkour.CFG
 	if type(input) ~= "table" then input = {} end; input = input or {}
 	if type(state) ~= "table" then return { mode = "off", speed = CFG.walk, dir = { x = 0, z = -1 }, lift = 0, height = 0, jump = false, allowedJump = input.grounded == true, ended = nil, stance = "stand", stamina = 0, staminaScale = 0, stanceHeight = 0 } end
-	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
+	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 	if type(state.mode) ~= "string" or not table.find(Parkour.MODES, state.mode) or state.mode == "off" then state.mode = "ground" end
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
@@ -248,7 +248,7 @@ function Parkour.step(state, input, dt)
 	state.dir = dir
 	local rawInput = input.speed; local rawSpeed = if type(rawInput) == "number" or type(rawInput) == "string" then tonumber(rawInput) or base else base; if rawSpeed ~= rawSpeed or math.abs(rawSpeed) == math.huge then rawSpeed = base end
 	local inSpeed = math.max(rawSpeed, CFG.walk)
-	local fallSpeed = tonumber(input.fallSpeed) or 0; if fallSpeed ~= fallSpeed or math.abs(fallSpeed) == math.huge then fallSpeed = 0 end
+	if type(input.fallSpeed) ~= "number" and type(input.fallSpeed) ~= "string" then input.fallSpeed = 0 end; local fallSpeed = tonumber(input.fallSpeed) or 0; if fallSpeed ~= fallSpeed or math.abs(fallSpeed) == math.huge then fallSpeed = 0 end
 
 	-- Every flag off: nothing is touched. No timer, no cooldown, no energy, no height. This is the shipped-off case.
 	if not Parkour.anyOn() then
@@ -261,13 +261,13 @@ function Parkour.step(state, input, dt)
 
 	if type(state.cooldown) ~= "table" then state.cooldown = {} end
 	for _, key in ipairs(COOLDOWNS) do
-		local cd = tonumber(state.cooldown[key]) or 0; if cd ~= cd or math.abs(cd) == math.huge or cd < 0 then cd = 0 end; state.cooldown[key] = math.max(0, cd - dt)
+		if type(state.cooldown[key]) ~= "number" and type(state.cooldown[key]) ~= "string" then state.cooldown[key] = 0 end; local cd = tonumber(state.cooldown[key]) or 0; if cd ~= cd or math.abs(cd) == math.huge or cd < 0 then cd = 0 end; state.cooldown[key] = math.max(0, cd - dt)
 	end
-	local stateT = tonumber(state.t) or 0; if stateT ~= stateT or math.abs(stateT) == math.huge or stateT < 0 then stateT = 0 end; state.t = stateT
+	if type(state.t) ~= "number" and type(state.t) ~= "string" then state.t = 0 end; local stateT = tonumber(state.t) or 0; if stateT ~= stateT or math.abs(stateT) == math.huge or stateT < 0 then stateT = 0 end; state.t = stateT
 	state.t = math.max(0, (state.t or 0) - dt)
 	state.ended = nil
-	local uses = tonumber(state.uses) or CFG.dash.uses; if uses ~= uses or math.abs(uses) == math.huge or uses < 0 then uses = CFG.dash.uses end; state.uses = math.floor(uses)
-	local energy = tonumber(state.energy) or 1; if energy ~= energy or math.abs(energy) == math.huge or energy < 0 then energy = 1 end; state.energy = math.clamp(energy, 0, 1)
+	if type(state.uses) ~= "number" and type(state.uses) ~= "string" then state.uses = CFG.dash.uses end; local uses = tonumber(state.uses) or CFG.dash.uses; if uses ~= uses or math.abs(uses) == math.huge or uses < 0 then uses = CFG.dash.uses end; state.uses = math.floor(uses)
+	if type(state.energy) ~= "number" and type(state.energy) ~= "string" then state.energy = 1 end; local energy = tonumber(state.energy) or 1; if energy ~= energy or math.abs(energy) == math.huge or energy < 0 then energy = 1 end; state.energy = math.clamp(energy, 0, 1)
 
 	local grounded = input.grounded == true
 	local landed = grounded and not state.wasGrounded
