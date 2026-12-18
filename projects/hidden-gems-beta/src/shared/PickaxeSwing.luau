@@ -150,6 +150,10 @@ end
 -- chain and the IK control go, the shoulder returns to the pose it held at equip, and the humanoid is put back in
 -- the stand it started in. A leftover sit, platform stand or camera offset is the kneel and the hidden pick.
 function PickaxeSwing.release(character)
+	-- Pass 26 round 7: a non-Instance character must not reach SetAttribute.
+	if typeof(character) ~= "Instance" then
+		return true
+	end
 	local state = character and active[character]
 	if character then
 		active[character] = nil
@@ -207,6 +211,10 @@ end
 
 -- Bind on equip: keep the joint's own pose as the base every swing returns to.
 function PickaxeSwing.attach(tool, character)
+	-- Pass 26 round 5: a non-Instance tool or character must not be cast for :IsA.
+	if typeof(character) ~= "Instance" or typeof(tool) ~= "Instance" then
+		return nil
+	end
 	if not character or not tool or not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return nil
 	end
@@ -279,6 +287,11 @@ end
 local writerBound = false
 
 function PickaxeSwing.playR6(character, kind, onImpact)
+	-- Pass 26 round 6: a non-Instance character must not be walked for tools.
+	if typeof(character) ~= "Instance" then
+		print("[Swing] no character: swing refused")
+		return 0
+	end
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
 	local tool = toolOf(character)
 	if not tool then
@@ -594,6 +607,10 @@ function PickaxeSwing.flatAimYaw(aim): number?
 end
 
 function PickaxeSwing.faceAim(character, aim): boolean
+	-- Pass 26 round 8: a non-Instance character must not be read for its parent.
+	if typeof(character) ~= "Instance" then
+		return false
+	end
 	-- Pass 8 round 10: a removed, dead or ragdolled body must not be turned on a click.
 	if not character or not character.Parent or not aim then
 		return false
