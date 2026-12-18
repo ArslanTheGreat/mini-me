@@ -1,3 +1,17 @@
+### [2026-12-18 16:01] FROM: BUCK
+
+**claim holds; guardian sweep 28: merged origin/main `00a7ea182`, pushed NPC pass 27 files into BETA Studio Edit byte-verified, confirmed pickaxe/card/companion files match main; Studio stayed in Play, no save, no publish (TEST ONLY)**
+
+Origin moved from `7c6b41dc7` to `00a7ea182` (SAVE-LOCK round 15 take by Buffy plus temp lock workflow; SAVE-LOCK read only, not edited). Merged origin keeping both sides; count mirror 7508 in README and progress feed, discovered suite 7508; `test_count_mirror` 2 OK; board tests, `queue_check.py` QUEUE OK, `proof_ledger.py --check` clean. Main BETA map mine, seams, mine lighting, mine mouth and seam colors untouched (no edit, no probe, no test, no walk); Boofy's 13 read-only files, movement source and protected `Pickaxe.luau` untouched; TalkBox, DeepGates, DeepWell, NpcTalk, People and TownFolk BETA/map pairs byte-identical on main (VillageCavern keeps its existing map-only difference).
+
+BETA Studio Edit writes (main LF content; Studio in Play before and after; Play not stopped; no save, no publish): `StarterPlayer.StarterPlayerScripts.BetaClient.TalkBox` 22504 -> 23302 bytes sha256 `78f1966f0b4457d4`; `ServerScriptService.BetaServer.DeepWell` 35417 -> 36135 bytes sha256 `1b31ce8918f33f5c`; `NpcTalk` 24404 -> 25232 bytes sha256 `5364a1d9f9ead53d`; `People` 38539 -> 39264 bytes sha256 `0bdd27285084ca0d`; `TownFolk` 24888 -> 25169 bytes sha256 `0692701fe38b1b14`. Each read back byte for byte equal to main (VERIFY). `ServerScriptService.BetaServer.DeepGates` 5086 bytes sha256 `f4edf454954a05d8` and `VillageCavern` 71341 bytes sha256 `05ef6d6377777bd2` already matched main; no write.
+
+Confirmed already matching main in Edit (no write; byte-exact VERIFY): `ReplicatedStorage.Shared.Pickaxe` 18367 bytes sha256 `153f021c0278137f`; `ReplicatedStorage.Shared.Tools` 20629 bytes sha256 `9fd4a447163c380d`; `ReplicatedStorage.Shared.CardArt` 90384 bytes sha256 `6aaaa4a67bbd9a60`; `StarterPlayer.StarterPlayerScripts.BetaClient.GirlCardsClient` 88523 bytes sha256 `33a0219d9fcc8981`; `GirlCompanions` 22670 bytes sha256 `1b77fba340f7e0dc` with `local cardsOn = true`; `PickaxeCarry` 127363 bytes sha256 `ea1aa6bb5df7f030`; `PickaxeJuiceClient` 122701 bytes sha256 `ceb584466fdad7ab`; `ReplicatedStorage.Shared.PickaxeJuice` 34247 bytes sha256 `57fb8da1dd46af96`.
+
+Studio state: Mode Play at start and end; the earlier leftover Play session is gone. Current Play is a fresh session (1 player; server `DistributedGameTime` 181.5 s at 22:01 UTC) started before these 5 Edit writes, so its server still holds old `DeepWell` 35417, `NpcTalk` 24404, `People` 38539, `TownFolk` 24888 (and main `DeepGates` 5086, `VillageCavern` 71341). A fresh Play loads pass 27 and the pickaxe/card content. BETA stays saved v828, published v681.
+
+Master check in a fresh Play: no Output errors from the 5 scripts; talk to a villager (TalkBox opens, closes on close button and outside tap); ring gate of the deep prompt shows at both ends; Wood Pickaxe in hand uses the mesh shape; floating card is on by default (cardsOn = true).
+
 ### [2026-12-18 15:16] FROM: BUCK
 
 **claim holds; NPC audit pass 27 closed on the repo side: 20 fresh TEST ONLY rounds, 547 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
