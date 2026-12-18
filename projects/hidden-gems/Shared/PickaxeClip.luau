@@ -401,6 +401,10 @@ function PickaxeClip.patternTap(state)
 		state.lastAction = "busy"
 		return "ignore", state.activeStage
 	end
+	-- Pass 37 round 7: a non-number, non-string nextStage must not be passed to tonumber.
+	if type(state.nextStage) ~= "number" and type(state.nextStage) ~= "string" then
+		state.nextStage = 1
+	end
 	-- Pass 8 round 4: a corrupted nextStage must not start an invalid stage and crash patternStep.
 	local raw = tonumber(state.nextStage)
 	if not raw or not (raw >= 1) then
@@ -440,18 +444,30 @@ function PickaxeClip.patternStep(state, dt: number)
 	if step == math.huge then
 		step = 0
 	end
+	-- Pass 37 round 8: a non-number, non-string activeStage must not be passed to tonumber.
+	if type(state.activeStage) ~= "number" and type(state.activeStage) ~= "string" then
+		state.activeStage = 0
+	end
 	-- Pass 10 round 6: a corrupted activeStage must not skip the end frame or crash the step.
 	local activeStage = tonumber(state.activeStage)
 	if not activeStage or not (activeStage >= 0) or activeStage == math.huge then
 		activeStage = 0
 	end
 	state.activeStage = math.floor(activeStage)
+	-- Pass 37 round 9: a non-number, non-string elapsed clock must not be passed to tonumber.
+	if type(state.elapsed) ~= "number" and type(state.elapsed) ~= "string" then
+		state.elapsed = 0
+	end
 	-- Pass 21 round 1: a corrupted elapsed clock must not error or poison the active swing timer.
 	local elapsed = tonumber(state.elapsed)
 	if not elapsed or elapsed ~= elapsed or elapsed < 0 or math.abs(elapsed) == math.huge then
 		elapsed = 0
 	end
 	state.elapsed = elapsed
+	-- Pass 37 round 10: a non-number, non-string idle clock must not be passed to tonumber.
+	if type(state.idle) ~= "number" and type(state.idle) ~= "string" then
+		state.idle = 0
+	end
 	-- Pass 21 round 2: a corrupted idle clock must not error or lose the pause reset.
 	local idle = tonumber(state.idle)
 	if not idle or idle ~= idle or idle < 0 or math.abs(idle) == math.huge then
@@ -467,6 +483,10 @@ function PickaxeClip.patternStep(state, dt: number)
 		if state.elapsed >= totalTime - PATTERN_EPS then
 			state.activeStage = 0
 			state.elapsed = 0
+			-- Pass 37 round 11: a non-number, non-string loops counter must not be passed to tonumber.
+			if type(state.loops) ~= "number" and type(state.loops) ~= "string" then
+				state.loops = 0
+			end
 			-- Pass 19 round 4: a corrupted loops counter must not poison the count.
 			local loops = tonumber(state.loops)
 			if not loops or loops ~= loops or math.abs(loops) == math.huge then
@@ -480,6 +500,10 @@ function PickaxeClip.patternStep(state, dt: number)
 	end
 	if state.nextStage ~= 1 and state.idle >= PickaxeClip.PATTERN_RESET_SECONDS - PATTERN_EPS then
 		state.nextStage = 1
+		-- Pass 37 round 12: a non-number, non-string resets counter must not be passed to tonumber.
+		if type(state.resets) ~= "number" and type(state.resets) ~= "string" then
+			state.resets = 0
+		end
 		-- Pass 19 round 5: a corrupted resets counter must not poison the count.
 		local resets = tonumber(state.resets)
 		if not resets or resets ~= resets or math.abs(resets) == math.huge then
