@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_build_girl_attributes_sanitized (scripts.test.test_npc_pass21_round20.NpcPass21Round20.test_build_girl_attributes_sanitized)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round20.py", line 12, in test_build_girl_attributes_sanitized
+    self.assertIn('if type(girl.name) == "string" and girl.name ~= "" then girl.name else girl.id', build, path)
+AssertionError: 'if type(girl.name) == "string" and girl.name ~= "" then girl.name else girl.id' not found in 'local function buildGirl(girl): Model?\n\tif type(girl) ~= "table" or type(girl.id) ~= "string" then\n\t\treturn nil\n\tend\n\tlocal look = GIRL_LOOK[girl.id] or {}\n\tlocal trait = GIRL_TRAITS[girl.id] or {}\n\tlocal girlLines = { girl.line }\n\t-- Pass 20 round 16: only a string extra line is added to the dialog list.\n\tif type(girl.line2) == "string" then\n\t\ttable.insert(girlLines, girl.line2)\n\tend\n\tif type(girl.line3) == "string" then\n\t\ttable.insert(girlLines, girl.line3)\n\tend\n\tlocal model = People.build({\n\t\tid = girl.id,\n\t\tname = girl.name,\n\t\trole = "girl",\n\t\tarea = "deepwell",\n\t\tface = trait.face or "round",\n\t\tskin = trait.skin or Color3.fromRGB(232, 196, 168),\n\t\tshirt = girl.accent,\n\t\ttrousers = Color3.fromRGB(48, 52, 66),\n\t\tshirtId = look.shirtId,\n\t\tpantsId = look.pantsId,\n\t\thair = if girl.id == "miner" then Color3.fromRGB(96, 60, 36) else Color3.fromRGB(38, 32, 40),\n\t\thairStyle = if girl.id == "miner" then "short" else "long",\n\t\that = if girl.id == "miner" then "cap" else "none",\n\t\thatColour = Color3.fromRGB(240, 196, 70),\n\t\theight = trait.height or (if girl.id == "miner" then 0.98 else 1.06),\n\t\twidth = trait.width or 0.94,\n\t\taccent = girl.accent,\n\t\tlines = girlLines,\n\t})\n\tif not model then\n\t\treturn nil\n\tend\n\t-- the name MineLife and the palette sweep look for\n\tmodel.Name = "Girl_" .. girl.id\n\n\tmodel:SetAttribute("GirlId", girl.id)\n\tmodel:SetAttribute("GirlName", girl.name)\n\tmodel:SetAttribute("GirlLine", girl.line)\n\tmodel:SetAttribute("GirlRole", girl.role)\n\treturn model\nend\n\n' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\projects\hidden-gems-beta\src\server\DeepWell.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.049s
+
+OK
+
+REGRESSION:
+...ssssssssssss............................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 427 tests in 7.198s
+
+OK (skipped=12)

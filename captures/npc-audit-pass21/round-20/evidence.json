@@ -1,0 +1,17 @@
+{
+  "pass": 21,
+  "round": 20,
+  "title": "DeepWell.buildGirl stores sanitized string girl attributes",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "eab0cb463",
+  "test_file": "scripts/test/test_npc_pass21_round20.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/DeepWell.luau",
+    "projects/hidden-gems/projects/hidden-gems/Server/DeepWell.luau",
+    "scripts/test/test_npc_pass21_round20.py"
+  ]
+}

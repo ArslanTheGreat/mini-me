@@ -22,7 +22,7 @@ class NpcPass2Round03(unittest.TestCase):
         spec = r"""
 ACTIVE_PLAYERS = {
   { Character = { FindFirstChild = function(_, n)
-    if n == "HumanoidRootPart" then return { Position = vec(13, 3, 20) } end
+    if n == "HumanoidRootPart" then return { IsA = function(_, c) return c == "BasePart" end, Position = vec(13, 3, 20) } end
     return nil
   end } },
 }
