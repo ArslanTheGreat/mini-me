@@ -55,6 +55,7 @@ function Landing.classify(speedDown): string
 	if not Landing.CFG.on then
 		return "none"
 	end
+	local raw = speedDown; if type(raw) == "number" or type(raw) == "string" then speedDown = tonumber(raw) or raw end
 	if not finite(speedDown) then
 		return "none"
 	end
@@ -87,6 +88,7 @@ function Landing.damage(speedDown): number
 	if not C.on then
 		return 0
 	end
+	local raw = speedDown; if type(raw) == "number" or type(raw) == "string" then speedDown = tonumber(raw) or raw end
 	if not finite(speedDown) then
 		return 0
 	end
@@ -104,6 +106,7 @@ function Landing.flash(before, after)
 	if not C.on or before == nil or after == nil then
 		return nil
 	end
+	local rawB, rawA = before, after; if type(rawB) == "number" or type(rawB) == "string" then before = tonumber(rawB) or rawB end; if type(rawA) == "number" or type(rawA) == "string" then after = tonumber(rawA) or rawA end
 	if not finite(before) or not finite(after) then
 		return nil
 	end
@@ -120,6 +123,7 @@ end
 
 -- How far the fall was, in studs, from the speed down. The doc uses it to show the cap height.
 function Landing.heightFor(speedDown): number
+	local raw = speedDown; if type(raw) == "number" or type(raw) == "string" then speedDown = tonumber(raw) or raw end
 	if not finite(speedDown) then
 		return 0
 	end
