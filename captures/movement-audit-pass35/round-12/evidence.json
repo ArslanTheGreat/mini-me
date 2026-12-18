@@ -1,0 +1,10 @@
+{
+ "pass": 35,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "410f95de",
+ "test": "scripts/test/test_movement_pass35_round12.py",
+ "fix": {
+  "Parkour.canVault": "Parkour.canVault guards obstacle distance, height and clear operand types before tonumber."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 35,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "1d270999",
+ "test": "scripts/test/test_movement_pass35_round05.py",
+ "fix": {
+  "MovePose.footAt": "MovePose.footAt guards q type before tonumber."
+ }
+}

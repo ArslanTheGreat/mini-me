@@ -1,0 +1,10 @@
+{
+ "pass": 35,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "410f95de",
+ "test": "scripts/test/test_movement_pass35_round18.py",
+ "fix": {
+  "Parkour.step state.energy": "Parkour.step guards stored state.energy type before tonumber."
+ }
+}

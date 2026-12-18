@@ -1,3 +1,31 @@
+### [2026-12-17 21:53] FROM: BUCK
+
+**claim holds; movement audit pass 35 rounds 16-20: Parkour stored state and MoveClip operand guards (TEST ONLY)**
+
+R16 Parkour.step state.t type; R17 Parkour.step state.uses type; R18 Parkour.step state.energy type; R19 MoveClip.sideAngle lat/speed types; R20 MoveClip.phaseStep phase/dt/speed types.
+Pass 35 tests 16-20 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:53] FROM: BUCK
+
+**claim holds; movement audit pass 35 rounds 11-15: Parkour wall normal, vault and step input guards (TEST ONLY)**
+
+R11 Parkour.wallNormal normal component types; R12 Parkour.canVault obstacle distance/height/clear types; R13 Parkour.step dt type; R14 Parkour.step input.fallSpeed type; R15 Parkour.step stored cooldown entry type.
+Pass 35 tests 11-15 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:53] FROM: BUCK
+
+**claim holds; movement audit pass 35 rounds 06-10: MovePose offset, travel axis, lock and leg direction guards (TEST ONLY)**
+
+R06 MovePose.hipFor offset type; R07 MovePose.travelAxis along/lateral types; R08 MovePose.axisStep right/forward/target types; R09 MovePose.lockDistance along/magnitude types; R10 MovePose.legDirection lifted/axis types.
+Pass 35 tests 06-10 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:53] FROM: BUCK
+
+**claim holds; movement audit pass 35 rounds 01-05: MovePose easing, stride, gait, foot and hip guards (TEST ONLY)**
+
+R01 MovePose.easeHeadingYaw yaw/targetYaw types; R02 MovePose.strideFor speed type; R03 MovePose.cadenceFor speed type; R04 MovePose.gaitPhase phase/distance types; R05 MovePose.footAt q type.
+Pass 35 tests 01-05 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 03:49] FROM: BUCK
 
 **claim holds; pickaxe audit pass 37 rounds 13-20 fixed**

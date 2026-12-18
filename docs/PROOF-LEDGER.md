@@ -2464,3 +2464,23 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 12 | 18 | Fault: The no-profile branch of DeepWell.addDust returned any numeric Wallet.add balance, including NaN, infinite or negative values. Fix: require the balance to be finite and non-negative before returning it, else return 0. | 4d731a37 | TEST ONLY |
 | npc pass 12 | 19 | Fault: DeepWell.rollOnce used p.collection[girl.id] raw, so a string or NaN owned count errored the duplicate test or increment. Fix: read rawOwned and store a finite positive whole count or 0 before incrementing. | 4d731a37 | TEST ONLY |
 | npc pass 12 | 20 | Fault: DeepWell.spawnGirls added spots[girl.id] to the portal position without checking it, so a girl with no offset errored on nil arithmetic. Fix: read offset first and continue when it is missing before building the model. | 4d731a37 | TEST ONLY |
+| movement pass 35 | 01 | Fault: A table or boolean yaw or targetYaw errored inside tonumber. Fix: easeHeadingYaw guards yaw and targetYaw operand types before tonumber. | 1d270999 | TEST ONLY |
+| movement pass 35 | 02 | Fault: A table or boolean speed errored inside tonumber. Fix: strideFor guards speed type before tonumber. | 1d270999 | TEST ONLY |
+| movement pass 35 | 03 | Fault: A table or boolean speed errored inside tonumber. Fix: cadenceFor guards speed type before tonumber. | 1d270999 | TEST ONLY |
+| movement pass 35 | 04 | Fault: A table or boolean phase or distance errored inside tonumber. Fix: gaitPhase guards phase and distance operand types before tonumber. | 1d270999 | TEST ONLY |
+| movement pass 35 | 05 | Fault: A table or boolean gait phase q errored inside tonumber. Fix: footAt guards q type before tonumber. | 1d270999 | TEST ONLY |
+| movement pass 35 | 06 | Fault: A table or boolean foot offset errored inside tonumber. Fix: hipFor guards offset type before tonumber. | 1d270999 | TEST ONLY |
+| movement pass 35 | 07 | Fault: A table or boolean along or lateral operand errored inside tonumber. Fix: travelAxis guards along and lateral operand types before tonumber. | 1d270999 | TEST ONLY |
+| movement pass 35 | 08 | Fault: A table or boolean axis operand errored inside tonumber. Fix: axisStep guards right, forward and target operand types before tonumber. | 1d270999 | TEST ONLY |
+| movement pass 35 | 09 | Fault: A table or boolean along or magnitude operand errored inside tonumber. Fix: lockDistance guards along and magnitude operand types before tonumber. | 1d270999 | TEST ONLY |
+| movement pass 35 | 10 | Fault: A table or boolean lift or axis operand errored inside tonumber. Fix: legDirection guards lifted, axisRight and axisForward operand types before tonumber. | 1d270999 | TEST ONLY |
+| movement pass 35 | 11 | Fault: A table or boolean normal component errored inside tonumber in wallTilt. Fix: wallNormal guards normal x, y and z component types before tonumber. | 410f95de | TEST ONLY |
+| movement pass 35 | 12 | Fault: A table or boolean obstacle distance, height or clear errored inside tonumber. Fix: canVault guards obstacle distance, height and clear operand types before tonumber. | 410f95de | TEST ONLY |
+| movement pass 35 | 13 | Fault: A table or boolean dt errored inside tonumber. Fix: step guards dt type before tonumber. | 410f95de | TEST ONLY |
+| movement pass 35 | 14 | Fault: A table or boolean input.fallSpeed errored inside tonumber. Fix: step guards input.fallSpeed type before tonumber. | 410f95de | TEST ONLY |
+| movement pass 35 | 15 | Fault: A table or boolean stored cooldown entry errored inside tonumber. Fix: step guards stored cooldown entry type before tonumber. | 410f95de | TEST ONLY |
+| movement pass 35 | 16 | Fault: A table or boolean stored state.t errored inside tonumber. Fix: step guards stored state.t type before tonumber. | 410f95de | TEST ONLY |
+| movement pass 35 | 17 | Fault: A table or boolean stored state.uses errored inside tonumber. Fix: step guards stored state.uses type before tonumber. | 410f95de | TEST ONLY |
+| movement pass 35 | 18 | Fault: A table or boolean stored state.energy errored inside tonumber. Fix: step guards stored state.energy type before tonumber. | 410f95de | TEST ONLY |
+| movement pass 35 | 19 | Fault: A table or boolean lat or speed errored inside tonumber. Fix: sideAngle guards lat and speed operand types before tonumber. | 5ced9d3c | TEST ONLY |
+| movement pass 35 | 20 | Fault: A table or boolean phase, dt or speed errored inside tonumber. Fix: phaseStep guards phase, dt and speed operand types before tonumber. | 5ced9d3c | TEST ONLY |

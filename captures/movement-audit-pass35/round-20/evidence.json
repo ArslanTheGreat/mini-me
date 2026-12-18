@@ -1,0 +1,10 @@
+{
+ "pass": 35,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "5ced9d3c",
+ "test": "scripts/test/test_movement_pass35_round20.py",
+ "fix": {
+  "MoveClip.phaseStep": "MoveClip.phaseStep guards phase, dt and speed operand types before tonumber."
+ }
+}

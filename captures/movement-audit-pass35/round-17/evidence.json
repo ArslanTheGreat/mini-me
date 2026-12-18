@@ -1,0 +1,10 @@
+{
+ "pass": 35,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "410f95de",
+ "test": "scripts/test/test_movement_pass35_round17.py",
+ "fix": {
+  "Parkour.step state.uses": "Parkour.step guards stored state.uses type before tonumber."
+ }
+}

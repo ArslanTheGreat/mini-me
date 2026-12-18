@@ -1,0 +1,10 @@
+{
+ "pass": 35,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "410f95de",
+ "test": "scripts/test/test_movement_pass35_round15.py",
+ "fix": {
+  "Parkour.step cooldown entry": "Parkour.step guards stored cooldown entry type before tonumber."
+ }
+}
