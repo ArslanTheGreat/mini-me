@@ -135,8 +135,9 @@ function Parkour.clear(state)
 end
 
 local function unit(move)
-	local x = tonumber(move and move.x) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
-	local z = tonumber(move and move.z) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
+	local rx, rz = move and move.x, move and move.z
+	local x = if type(rx) == "number" or type(rx) == "string" then tonumber(rx) or 0 else 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	local z = if type(rz) == "number" or type(rz) == "string" then tonumber(rz) or 0 else 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
 	local scale = math.max(math.abs(x), math.abs(z))
 	if scale <= 0 then
 		return nil
@@ -242,8 +243,9 @@ function Parkour.step(state, input, dt)
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
 	local dir = unit(input.move) or state.dir
+	if type(dir) ~= "table" then dir = { x = 0, z = -1 } end; local rx, rz = dir.x, dir.z; local ddx = if type(rx) == "number" or type(rx) == "string" then tonumber(rx) or 0 else 0; local ddz = if type(rz) == "number" or type(rz) == "string" then tonumber(rz) or 0 else 0; if ddx ~= ddx or ddz ~= ddz or math.abs(ddx) == math.huge or math.abs(ddz) == math.huge then ddx, ddz = 0, -1 end; if ddx == 0 and ddz == 0 then ddx, ddz = 0, -1 end; dir = { x = ddx, z = ddz }
 	state.dir = dir
-	local rawSpeed = tonumber(input.speed) or base; if rawSpeed ~= rawSpeed or math.abs(rawSpeed) == math.huge then rawSpeed = base end
+	local rawInput = input.speed; local rawSpeed = if type(rawInput) == "number" or type(rawInput) == "string" then tonumber(rawInput) or base else base; if rawSpeed ~= rawSpeed or math.abs(rawSpeed) == math.huge then rawSpeed = base end
 	local inSpeed = math.max(rawSpeed, CFG.walk)
 	local fallSpeed = tonumber(input.fallSpeed) or 0; if fallSpeed ~= fallSpeed or math.abs(fallSpeed) == math.huge then fallSpeed = 0 end
 
