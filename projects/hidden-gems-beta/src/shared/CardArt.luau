@@ -1265,6 +1265,8 @@ function CardArt.page(parent, g, opts)
 		heritageLine.TextTransparency = 0.25
 		heritageLine.TextColor3 = tint(trimOf(g), PAGE_INK, 0.55)
 		heritageLine.ZIndex = 5
+		heritageLine.TextScaled = false
+		heritageLine.TextSize = CardArt.LINE_SIZE
 	end
 	return page
 end
