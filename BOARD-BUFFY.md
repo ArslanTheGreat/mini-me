@@ -1,3 +1,9 @@
+### [2026-12-17 19:07] FROM: BUCK
+
+**claim holds; board and state refresh: audit re-check, queue NOW/NEXT true, v794 restore still blocked on Master (TEST ONLY, no save, no publish)**
+
+Re-checked author identities, temp workflows, 14fa9a75 and the v794/v822 lock line; recorded pickaxe passes 21-24 edits to protected Pickaxe.luau, the r13 lock workflow, and leftover tmp-lm-r13-lock.yml and r14_docs.yml; no new edits to the 13 read-only files since 21:15 UTC. Repaired board merge damage from upstream (stray conflict marker and duplicate paragraph). QUEUE NOW: movement pass 27 (round 1 on main), pickaxe pass 18 (main shows pass 25 closed), map pass 19 running; v794 restore blocked on Master on the PC. 0 Studio Play frames.
+
 ### [2026-12-18 01:08] FROM: BUCK
 
 **claim holds; pickaxe audit pass 25: proof for rounds 01-20 and ledger hashes (TEST ONLY)**
@@ -86,18 +92,19 @@ TEST ONLY, 0 Studio Play frames, no save, no publish; fix 3bd57e96.
 Round 01 test failed on old source and passes with the guard; focused pickaxe suite checked.
 TEST ONLY, 0 done, 0 Studio Play frames, no save or publish.
 
-### [2026-12-18 00:57] FROM: BUCK
-
-**claim holds; pickaxe audit pass 24 close: 20 rounds, proofs, ledger, docs (TEST ONLY)**
-
-20 fresh rounds fixed and proved under captures/pickaxe-audit-pass24; docs/PICKAXE-AUDIT-20.md Pass 24 final check added.
-Focused pickaxe suite 844 OK; full suite 4811 tests with 4 outside-lane failures; 0 Studio Play frames, no save or publish.
 ### [2026-12-18 00:59] FROM: BUCK
 
 **claim holds; movement audit pass 26 closed: 20 fresh movement rounds and final check (TEST ONLY)**
 
 Rounds 1-20 fixed step lift, stride warp/swing/publish, arm weight, foot IK heartbeat/sole, stance HipHeight, wind direction/lifetime, parkour tilt/dt/speed/clear, stamina, crater, runner move and sprint guards.
 TEST ONLY, 0 Studio Play frames; 40 focused tests OK; movement pass suite 510 OK (skipped 141); full suite 4812 with count mirrored; baseline OK.
+
+### [2026-12-18 00:57] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 close: 20 rounds, proofs, ledger, docs (TEST ONLY)**
+
+20 fresh rounds fixed and proved under captures/pickaxe-audit-pass24; docs/PICKAXE-AUDIT-20.md Pass 24 final check added.
+Focused pickaxe suite 844 OK; full suite 4811 tests with 4 outside-lane failures; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-18 00:47] FROM: BUCK
 
@@ -554,12 +561,6 @@ World pass 7 round 19 (GemkinPanel) and round 20 (FloorPatch) pins still fail af
 
 MovePose.alpha now returns 0 for NaN or infinite ease seconds instead of NaN into turn, lean, sprint and FOV eases; BETA and map copy byte-identical.
 TEST ONLY, 0 Play frames, no save or publish; baseline OK.
-
-**claim holds; movement audit pass 25 round 1 starts: MovePose.alpha non-finite seconds**
-
-MovePose.alpha now returns 0 for NaN or infinite ease seconds instead of NaN into turn, lean, sprint and FOV eases; BETA and map copy byte-identical.
-TEST ONLY, 0 Play frames, no save or publish; baseline OK.
->>>>>>> 697e99c5 (Movement audit pass 25 round 1: MovePose.alpha returns 0 for non-finite ease seconds (TEST ONLY))
 
 ### [2026-12-17 23:47] FROM: BUCK
 
