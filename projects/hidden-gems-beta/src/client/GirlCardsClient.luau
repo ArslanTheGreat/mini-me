@@ -1005,6 +1005,11 @@ function drawPageNow()
 			byId[g.id] = g
 		end
 	end
+	for id in pairs(byId) do
+		if type(id) == "number" and (id ~= id or id == math.huge or id == -math.huge) then
+			byId[id] = nil
+		end
+	end
 	local metCount, total = 0, 0
 	for _, g in ipairs(girls) do
 		if g.met then
