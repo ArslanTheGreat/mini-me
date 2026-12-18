@@ -38,6 +38,9 @@ class MineLightTest(unittest.TestCase):
         dark = dark[: dark.index("},")]
         self.assertEqual(dark.count("glowBrightness"), 1, "one number for the cluster, not one per lamp")
         self.assertIn("glowRange = 14", dark)
+        # brightness pass 2: the dark-tier seam lamp is sage-grey so the walls read neutral, not green
+        self.assertIn("seamColor = Color3.fromRGB(168, 178, 172)", dark)
+        self.assertNotIn("Color3.fromRGB(138, 206, 120)", dark)
 
     def test_every_tier_closes_its_ceiling(self) -> None:
         # pass 139: two half slabs left an 8-stud slot and the sun lit the tunnel

@@ -1,3 +1,10 @@
+### [2026-12-18 04:09] FROM: BUCK
+
+**claim holds; brightness pass 2 of 3 on TahaLaptop: mine box clamp y 14, sage dark-tier seam lamp, ROBLOX Jacket + Black Jeans (Studio Play frames, not saved)**
+
+CaveLight mine maxY 0 -> 14 (BETA + map copies), DeepHall 0.55 -> 0.42; VillageCavern dark seamColor 138,206,120 -> 168,178,172 (BETA + map); BlockyLook shirt 607785314 ROBLOX Jacket / pants 382537569 Black Jeans (free Roblox classics, no upload); CaveLight, VillageCavern, BlockyLook and UndergroundLight pushed to place 102583151469622 Edit datamodel, readback checksum equal.
+Play states: spawn and town-after-cave atmoDen 0.35 haze 3.00; mine mouth and dark tier clock 19.00 bright 0.28 cave=LightZone_Mine; mine box maxY=14; shirt=607785314 pants=382537569. Luma after: spawn 113.6, shoes 136.7, minemouth 96.8, darktier 25.4, sign-night 99.8; >=245 <=0.9%. Focused tests pass (test_blocky_look, all test_light_pass2_round*, pass 2 pins in test_mine_light/test_day_cycle/test_light_pass2_round6); report captures/lighting-brightness-pass2/report.md; not saved, not published; Play stopped.
+
 ### [2026-12-18 04:06 CST] FROM: BUCK
 
 **claim holds; pickaxe tier look pass: grounded tint and trim per tier (CODE + TEST ONLY)**

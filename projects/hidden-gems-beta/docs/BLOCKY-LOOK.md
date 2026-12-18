@@ -16,23 +16,41 @@ description with only these two clothes ids. It is still **NOT Play-verified for
 `docs/BLOCKY-BODY.md`). Real Studio Play proof is still owed: one Play screenshot of the classic
 7-part R6 blocky body with this flat look on spawn and after one respawn.
 
-## Brightness pass 1 (18 Dec 2026): both slots are blank
+## Brightness pass 1 (18 Dec 2026): both slots were blank
 
 Master's brightness pass 1 found the white T-shirt front, white cuffs and white shoes of the two
 catalog items below read as blown-out whites on the R6 body. A classic clothing texture cannot be
-recoloured with a plain Color3, so `shirtAssetId` and `pantsAssetId` are now `0`: `classicAssetOk`
-refuses 0, both slots stay blank, and the stock R6 body keeps its plain dark StarterCharacter
-colours with no white clothing part. The two catalog items below are kept as history only.
+recoloured with a plain Color3, so `shirtAssetId` and `pantsAssetId` became `0`: `classicAssetOk`
+refused 0, both slots stayed blank, and the stock R6 body kept its plain dark StarterCharacter
+colours with no white clothing part.
 
-## The two chosen assets (history, no longer worn)
+## Brightness pass 2 (18 Dec 2026): a dark public catalog pair, no blank slots
+
+The blank slots dropped the jacket look. Pass 2 picked two free classic clothing items made by
+Roblox with no white areas, so no asset upload is needed:
 
 | Garment | Catalog name | Asset ID | Type | What it gives the look |
+| --- | --- | --- | --- | --- |
+| Shirt | **ROBLOX Jacket** | `607785314` | Classic **Shirt** (AssetTypeId 11) | flat black jacket (black body and sleeves) with a small white ROBLOX logo on the chest |
+| Pants | **Black Jeans** | `382537569` | Classic **Pants** (AssetTypeId 12) | flat black jeans with dark brown shoes, no white band |
+
+Both are public catalog classic clothing items created by Roblox, `IsForSale: true`,
+`PriceInRobux: 0`. Checked on 18 Dec 2026: `economy.roblox.com/v2/assets/607785314/details`
+returned `AssetTypeId` 11 and `Name` "ROBLOX Jacket"; `economy.roblox.com/v2/assets/382537569/details`
+returned `AssetTypeId` 12 and `Name` "Black Jeans". The 420 x 420 catalog renders show flat colours
+and no white areas (only the small chest logo on the shirt). Applied in Studio Play on TahaLaptop:
+`GetAppliedDescription()` returned `Shirt = 607785314`, `Pants = 382537569`, and the spawn frame
+shows the dark jacket and dark jeans.
+
+## History: the earlier pair (no longer worn)
+
+| Garment | Catalog name | Asset ID | Type | What it gave the look |
 | --- | --- | --- | --- | --- |
 | Shirt | **Basic Black Jacket with White T-Shirt** | `122826810369690` | Classic **Shirt** (AssetTypeId 11) | flat solid black open jacket over a plain white tee, with simple white cuffs |
 | Pants | **Black Pants White Shoes** | `8844410314` | Classic **Pants** (AssetTypeId 12) | flat solid black trousers with one plain white shoe band |
 
-Both are public catalog classic clothing items, for sale at 5 Robux each. The shirt is by
-ayobeastie and the pants are by Dynamic Outfits.
+Both were public catalog classic clothing items, for sale at 5 Robux each (shirt by ayobeastie,
+pants by Dynamic Outfits). Dropped in brightness pass 1, blanked, then replaced in pass 2.
 
 ## Why these assets
 
@@ -99,8 +117,8 @@ The one config table is `projects/hidden-gems-beta/src/shared/BlockyLook.luau`
 
 | Key | Value | Meaning |
 | --- | --- | --- |
-| `shirtAssetId` | `0` | blank slot, plain dark body (was `122826810369690`, brightness pass 1) |
-| `pantsAssetId` | `0` | blank slot, plain dark body (was `8844410314`, brightness pass 1) |
+| `shirtAssetId` | `607785314` | Classic Shirt asset ID, ROBLOX Jacket (brightness pass 2) |
+| `pantsAssetId` | `382537569` | Classic Pants asset ID, Black Jeans (brightness pass 2) |
 | `shirtFile` | `assets/look/shirt-blocky-kid.png` | drawn reference texture, not uploaded |
 | `pantsFile` | `assets/look/pants-blocky-kid.png` | drawn reference texture, not uploaded |
 

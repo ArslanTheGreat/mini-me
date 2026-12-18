@@ -80,7 +80,9 @@ Cavern.TIERS = {
 		kind = "seam",
 		pick = 1,
 		regrow = 75,
-		seamColor = Color3.fromRGB(138, 206, 120),
+		-- Brightness pass 2: the green seam colour (138, 206, 120) tinted every dark-tier wall green.
+		-- A soft sage-grey keeps the seams readable and lets the walls read neutral dark.
+		seamColor = Color3.fromRGB(168, 178, 172),
 		glowRange = 14,
 		-- Pass 139: one lamp rule for the whole cluster. All sixteen dark seams take this one value; a lamp
 		-- higher than the vault's blew the wall out instead of showing the cut face.

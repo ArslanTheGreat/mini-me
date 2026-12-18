@@ -53,7 +53,7 @@ CaveLight.PRESETS = {
 	},
 	LightZone_DeepHall = {
 		clock = 18.5, -- brightness pass 1: was 14.5
-		brightness = 0.55, -- brightness pass 1: was 0.80
+		brightness = 0.42, -- brightness pass 1 took 0.80 -> 0.55; pass 2 takes 0.55 -> 0.42
 		ambient = { 62, 54, 46 },
 		outdoor = { 46, 40, 34 },
 		fog = { 48, 44, 40 },
@@ -226,6 +226,13 @@ function CaveLight.measure(): { any }
 		boundsOf(holder and holder:FindFirstChild("Pocket_timber")),
 		boundsOf(holder and holder:FindFirstChild("Pocket_dark")),
 	})
+	if mine then
+		-- Brightness pass 2: the shaft AABB from a rotated part reached y 68 above the mine, so the hill
+		-- above the tiers went cave-dark. The mine mouth crest sits at y 13.5 and the landing at y 0..13,
+		-- so the mine box stops at 14: the whole mouth threshold stays cave-dark and the hill above it
+		-- stays day.
+		mine.maxY = math.min(mine.maxY, 14)
+	end
 	local vault = union({
 		boundsOf(holder and holder:FindFirstChild("Tier_vault")),
 		boundsOf(holder and holder:FindFirstChild("Pocket_vault")),

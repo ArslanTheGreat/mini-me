@@ -27,12 +27,13 @@ DOC = BETA / "docs" / "BLOCKY-LOOK.md"
 SHIRT = ASSETS / "shirt-blocky-kid.png"
 PANTS = ASSETS / "pants-blocky-kid.png"
 
-# Brightness pass 1 (18 Dec 2026): the white T-shirt and white shoes of the old catalog pair read
-# as blown-out whites on the R6 body, so both slots are blank (0) and the body stays plain dark.
-SHIRT_ID = 0
-PANTS_ID = 0
-SHIRT_NAME = "Basic Black Jacket with White T-Shirt"
-PANTS_NAME = "Black Pants White Shoes"
+# Brightness pass 2 (18 Dec 2026): pass 1 blanked both slots (0) because the old pair had white
+# cuffs, a white tee and white shoes. Pass 2 wears a dark public catalog pair by Roblox with no
+# white areas: ROBLOX Jacket (shirt) and Black Jeans (pants). The old pair stays in the doc history.
+SHIRT_ID = 607785314
+PANTS_ID = 382537569
+SHIRT_NAME = "ROBLOX Jacket"
+PANTS_NAME = "Black Jeans"
 
 TEMPLATE_W, TEMPLATE_H = 585, 559
 MASTER_W, MASTER_H = 1024, 512
