@@ -1,3 +1,10 @@
+### [2026-12-18 02:07] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 30 rounds 2-3: PickaxeSwing detach and stop non-Instance guards**
+
+PickaxeSwing.detach and stop refuse non-Instance characters before anchor and active table writes (TEST ONLY).
+Tests pass30 round02-03 failed first, pass now; map copy synced; 0 Studio Play frames.
+
 ### [2026-12-18 02:06] FROM: BUCK
 
 **claim holds; Pickaxe audit pass 30 round 1: flatAimYaw aim component guard**

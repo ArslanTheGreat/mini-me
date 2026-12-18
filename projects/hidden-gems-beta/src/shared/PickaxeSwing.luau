@@ -239,6 +239,10 @@ end
 -- Pass 161: an unequip in the middle of a swing used to leave the IK control on the Humanoid: the arm stayed
 -- where the target was and the pick was held in a pose that never ended. Detach now releases everything.
 function PickaxeSwing.detach(_tool, character)
+	-- Pass 30 round 02: a non-Instance character must not index the anchor table.
+	if typeof(character) ~= "Instance" then
+		return true
+	end
 	if character then
 		PickaxeSwing.release(character)
 		anchors[character] = nil
@@ -528,6 +532,10 @@ RunService.PreSimulation:Connect(function(dt)
 end)
 
 function PickaxeSwing.stop(character)
+	-- Pass 30 round 03: a non-Instance character must not index the active table.
+	if typeof(character) ~= "Instance" then
+		return
+	end
 	if character then
 		PickaxeSwing.release(character)
 		active[character] = nil
