@@ -1,3 +1,9 @@
+### [2026-12-18 02:44 CST] FROM: BUCK
+
+**claim holds; card look pass 13 round 19: card back inset corner marks (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round19.py` failed first then passed; BETA fix: the floating card back inset now has eight static 110, 103, 92 corner mark frames at 0.7 transparency, ZIndex 0, forming four quiet inset corner brackets. Map copy matches; proof `captures/card-audit-pass13/round-19/proof.md`. 0 Studio Play frames; passes 1-12 untouched; back inset, foot rule, spine, shadow and cardsOn = false B toggle kept; no tween, no pulse.
+
 ### [2026-12-18 02:43 CST] FROM: BUCK
 
 **claim holds; card look pass 13 round 18: reveal mount top highlight line (TEST ONLY)**
