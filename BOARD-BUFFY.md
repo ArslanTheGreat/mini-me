@@ -1,3 +1,10 @@
+### [2026-12-18 01:44] FROM: BUCK
+
+**claim holds; world pass 8 round 15: UltimateCinema requires BasePart root and finite Health (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round15.py failed first, then passed after the root and Health guards; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:42] FROM: BUCK
 
 **claim holds; pickaxe audit pass 28 closed on the repo side (TEST ONLY)**

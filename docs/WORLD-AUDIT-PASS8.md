@@ -104,3 +104,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added an `IsA("BasePart")` check that nils a bad root before the Adornee write and the early return, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round14.py` failed first (1 failure), then passed (OK); pass 1 SprintBar, round 4 audit and UI contract tests OK.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - UltimateCinema requires a BasePart root and finite positive Health
+
+- **Fault / gap:** `Cinema.play` read `root.Position` and camera state after checking only that `HumanoidRootPart` existed, and accepted a NaN Health because `NaN <= 0` is false.
+- **Fix:** Added an `IsA("BasePart")` root check and a typed finite positive `Humanoid.Health` guard before any camera or state write, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round15.py` failed first (1 failure), then passed (OK); pass 7 duration guard and pass 8 UltimateBar tests OK.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

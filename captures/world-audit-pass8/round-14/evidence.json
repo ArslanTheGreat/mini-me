@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "d8ebdd80",
+ "test": "scripts/test/test_world_pass8_round14.py",
+ "fix": {
+  "SprintBar": "Nils a non-BasePart HumanoidRootPart before setting billboard.Adornee."
+ }
+}
