@@ -151,3 +151,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round18.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: GirlCompanions root BasePart guard; pass 8 round 14 was SprintBar only.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - DayCycle heartbeat ignores non-finite HG_HoldHour
+
+- **Fault / gap:** DayCycle Heartbeat read HG_HoldHour with tonumber and tested if held, so NaN or infinite held was truthy and applied every tick instead of running the clock.
+- **Fix:** Heartbeat now ignores a NaN or +/-infinite held hour and falls through to the normal clock, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round19.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: DayCycle heartbeat non-finite hold guard; pass 8 never audited the hold attribute loop.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

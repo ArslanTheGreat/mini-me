@@ -63,6 +63,13 @@ TEST ONLY; 0 Studio Play frames.
 ### [2026-12-18 02:28] FROM: BUCK
 ### [2026-12-18 02:19] FROM: BUCK
 
+**claim holds; world pass 9 round 19: DayCycle heartbeat ignores non-finite HG_HoldHour (TEST ONLY)**
+
+scripts/test/test_world_pass9_round19.py failed first, then passed after the fix; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 02:19] FROM: BUCK
+
 **claim holds; world pass 9 round 18: GirlCompanions root requires a BasePart (TEST ONLY)**
 
 scripts/test/test_world_pass9_round18.py failed first, then passed after the fix; BETA and map copy byte-identical.
