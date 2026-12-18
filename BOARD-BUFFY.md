@@ -1,3 +1,129 @@
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 close: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
+
+Pass 51 was free on newest main `d03493f6b` after pass 50 closed at `8e3cce97e`; no pass was overwritten. 20 fresh rounds in PickaxeTiers (3), PickaxeIK (2), PickaxeCarry (2), Mining (4), Seams (2), Tools (3), PickaxeClient (1), ToolUse (2) and PickaxeLadder (1); fix commit `28bc0760e`; proofs `captures/pickaxe-audit-pass51/round-01..20`; doc Pass 51 and 20 ledger rows. Focused pass 51 20 OK; focused pickaxe 1365 tests OK (skipped=211); stale pins 29 tests OK; BETA and map copies byte-identical with cmp; TEST ONLY, 0 Studio Play frames, no save, no publish. Real Studio Play on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; protected Pickaxe.luau untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 01: PickaxeTiers module load refuses a non-table Ladder.rows (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round01.py failed first then passed; BETA fix: PickaxeTiers now resets a non-table Ladder.rows to an empty table before the tier build loop. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 02: PickaxeTiers module load skips a non-table row entry (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round02.py failed first then passed; BETA fix: PickaxeTiers now skips a non-table row entry with continue before reading row.borrow. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 03: PickaxeTiers module load guards malformed Ladder metadata (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round03.py failed first then passed; BETA fix: PickaxeTiers now resets non-table OWNED_MESHES and OWNED_META tables and replaces a non-table metadata row with a zero-triangle fallback before reading it. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 04: PickaxeIK.clear refuses a non-string TARGET_NAME (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round04.py failed first then passed; BETA fix: PickaxeIK.clear now resets a non-string TARGET_NAME to HG_IKTarget before the target lookup. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 05: PickaxeIK.clear refuses a non-string CONTROL_NAME (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round05.py failed first then passed; BETA fix: PickaxeIK.clear now resets a non-string CONTROL_NAME to HG_IKControl before the control lookup. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 06: PickaxeCarry.isSwinging refuses a non-string SWING_FRAME_ATTR (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round06.py failed first then passed; BETA fix: PickaxeCarry.isSwinging now resets a non-string SWING_FRAME_ATTR to HG_SwingFrameNow before GetAttribute. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 07: PickaxeCarry.isSwinging refuses a non-string COMBO_PHASE_ATTR (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round07.py failed first then passed; BETA fix: PickaxeCarry.isSwinging now resets a non-string COMBO_PHASE_ATTR to HG_ComboPhase before GetAttribute. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 08: Mining.pick skips malformed weight entries (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round08.py failed first then passed; BETA fix: Mining.pick now adds only finite number weights in both the total and running loops. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 09: Mining.oddsOneIn refuses malformed tierWeights entries (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round09.py failed first then passed; BETA fix: Mining.oddsOneIn now sums only finite number weights and returns math.huge when the selected weight is not a finite number. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 10: Mining.gradeName refuses a non-string grade row (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round10.py failed first then passed; BETA fix: Mining.gradeName now checks the selected row and resets a non-string entry to I before the return. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 11: Mining.nodeKind refuses a non-table Config.nodes row (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round11.py failed first then passed; BETA fix: Mining.nodeKind now asserts false with unknown node kind when the Config.nodes row is not a table. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 12: Seams.closestOnBox refuses non-finite size components (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round12.py failed first then passed; BETA fix: Seams.closestOnBox now returns Vector3.zero before the transform when any size component is NaN or infinite. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 13: Seams.nearest skips a non-table seam entry (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round13.py failed first then passed; BETA fix: Seams.nearest now skips a non-table entry with continue before reading spent. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 14: Tools.trisOf refuses a non-table part spec (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round14.py failed first then passed; BETA fix: Tools.trisOf now returns TRIS_PER_PART before indexing when the part spec is not a table. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 15: Tools.triangles refuses a non-table tier parts row (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round15.py failed first then passed; BETA fix: Tools.triangles now returns 0 before the loop when the selected tier parts row is not a table. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 16: Tools.build refuses a non-table shape.tiers table (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round16.py failed first then passed; BETA fix: Tools.build now prints no tiers for tool and returns nil before indexing when shape.tiers is not a table. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 17: PickaxeClient.studs refuses a non-Vector3 size (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round17.py failed first then passed; BETA fix: PickaxeClient.studs now returns 0.00 x 0.00 x 0.00 before reading XYZ when size is not a Vector3. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 18: ToolUse.setFor refuses a non-number token map value (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round18.py failed first then passed; BETA fix: ToolUse.setFor now reads the stored token, resets a non-number or non-finite value to 0, and increments that value. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 19: ToolUse.start filters non-string Tools.IDS entries (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round19.py failed first then passed; BETA fix: ToolUse.start now copies only string ids into a clean list before table.concat. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 20: PickaxeLadder.metaFor refuses a non-table metadata row (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round20.py failed first then passed; BETA fix: PickaxeLadder.metaFor now returns nil before the return when the selected OWNED_META row is not a table. Map copy matches; commit 28bc0760e. 0 Studio Play frames; passes 1-50 untouched.
+
 ### [2026-12-18 02:14 CST] FROM: BUCK
 
 **claim holds; map audit pass 35 claimed: 20 fresh map/world rounds merged with world pass 16 (TEST ONLY)**

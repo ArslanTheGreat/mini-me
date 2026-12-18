@@ -1,0 +1,165 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_round_01 (test_pickaxe_pass51_round01.PickaxePass51Round01Test.test_round_01)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round01.py", line 23, in test_round_01
+    self.assertIn(s, fn)
+AssertionError: 'if type(Ladder.rows) ~= "table" then' not found in 'PickaxeTiers.tiers = {}\nfor i, row in ipairs(Ladder.rows) do\n\tlocal borrow = row.borrow\n\tlocal ownedMesh = Ladder.OWNED_MESHES[borrow]\n\tlocal meta = Ladder.OWNED_META[borrow]\n\tPickaxeTiers.tiers[i] = {\n\t\tkey = row.key,\n\t\tpick = i,\n\t\tname = row.name,\n\t\tmesh = ownedMesh,\n\t\tmeshPart = ownedMesh,\n\t\ttemplate = borrow,\n\t\ttris = meta.tris,\n\t\tglb = meta.glb,\n\t\t\n\t\tprice = row.price,\n\t\tglimmer = row.glimmer,\n\t\t\n\t\tspeed = math.min(Ladder.MAX_SPEED, row.speed),\n\t\tgap = Ladder.gapFor(i),\n\t\tclip = Ladder.CLIP_SECONDS,\n\t\tglow = row.glow,\n\t\tborrow = borrow,\n\t\tborrowMesh = ownedMesh,\n\t\tborrowTris = meta.tris,\n\t}\nend\n\n\n\n\n'
+
+======================================================================
+FAIL: test_round_02 (test_pickaxe_pass51_round02.PickaxePass51Round02Test.test_round_02)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round02.py", line 23, in test_round_02
+    self.assertIn(s, fn)
+AssertionError: 'if type(row) ~= "table" then' not found in 'PickaxeTiers.tiers = {}\nfor i, row in ipairs(Ladder.rows) do\n\tlocal borrow = row.borrow\n\tlocal ownedMesh = Ladder.OWNED_MESHES[borrow]\n\tlocal meta = Ladder.OWNED_META[borrow]\n\tPickaxeTiers.tiers[i] = {\n\t\tkey = row.key,\n\t\tpick = i,\n\t\tname = row.name,\n\t\tmesh = ownedMesh,\n\t\tmeshPart = ownedMesh,\n\t\ttemplate = borrow,\n\t\ttris = meta.tris,\n\t\tglb = meta.glb,\n\t\t\n\t\tprice = row.price,\n\t\tglimmer = row.glimmer,\n\t\t\n\t\tspeed = math.min(Ladder.MAX_SPEED, row.speed),\n\t\tgap = Ladder.gapFor(i),\n\t\tclip = Ladder.CLIP_SECONDS,\n\t\tglow = row.glow,\n\t\tborrow = borrow,\n\t\tborrowMesh = ownedMesh,\n\t\tborrowTris = meta.tris,\n\t}\nend\n\n\n\n\n'
+
+======================================================================
+FAIL: test_round_03 (test_pickaxe_pass51_round03.PickaxePass51Round03Test.test_round_03)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round03.py", line 28, in test_round_03
+    self.assertIn(s, fn)
+AssertionError: 'if type(Ladder.OWNED_MESHES) ~= "table" then' not found in 'PickaxeTiers.tiers = {}\nfor i, row in ipairs(Ladder.rows) do\n\tlocal borrow = row.borrow\n\tlocal ownedMesh = Ladder.OWNED_MESHES[borrow]\n\tlocal meta = Ladder.OWNED_META[borrow]\n\tPickaxeTiers.tiers[i] = {\n\t\tkey = row.key,\n\t\tpick = i,\n\t\tname = row.name,\n\t\tmesh = ownedMesh,\n\t\tmeshPart = ownedMesh,\n\t\ttemplate = borrow,\n\t\ttris = meta.tris,\n\t\tglb = meta.glb,\n\t\t\n\t\tprice = row.price,\n\t\tglimmer = row.glimmer,\n\t\t\n\t\tspeed = math.min(Ladder.MAX_SPEED, row.speed),\n\t\tgap = Ladder.gapFor(i),\n\t\tclip = Ladder.CLIP_SECONDS,\n\t\tglow = row.glow,\n\t\tborrow = borrow,\n\t\tborrowMesh = ownedMesh,\n\t\tborrowTris = meta.tris,\n\t}\nend\n\n\n\n\n'
+
+======================================================================
+FAIL: test_round_04 (test_pickaxe_pass51_round04.PickaxePass51Round04Test.test_round_04)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round04.py", line 23, in test_round_04
+    self.assertIn(s, fn)
+AssertionError: 'if type(PickaxeIK.TARGET_NAME) ~= "string" then' not found in 'function PickaxeIK.clear(character)\n\tif not character then\n\t\treturn\n\tend\n\t\n\tif typeof(character) ~= "Instance" then\n\t\treturn\n\tend\n\tlocal root = character:FindFirstChild("HumanoidRootPart")\n\tlocal target = root and root:FindFirstChild(PickaxeIK.TARGET_NAME)\n\tif target then\n\t\ttarget:Destroy()\n\tend\n\tlocal humanoid = character:FindFirstChildOfClass("Humanoid")\n\tlocal control = humanoid and humanoid:FindFirstChild(PickaxeIK.CONTROL_NAME)\n\tif control then\n\t\tcontrol:Destroy()\n\tend\nend\n\n'
+
+======================================================================
+FAIL: test_round_05 (test_pickaxe_pass51_round05.PickaxePass51Round05Test.test_round_05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round05.py", line 23, in test_round_05
+    self.assertIn(s, fn)
+AssertionError: 'if type(PickaxeIK.CONTROL_NAME) ~= "string" then' not found in 'function PickaxeIK.clear(character)\n\tif not character then\n\t\treturn\n\tend\n\t\n\tif typeof(character) ~= "Instance" then\n\t\treturn\n\tend\n\tlocal root = character:FindFirstChild("HumanoidRootPart")\n\tlocal target = root and root:FindFirstChild(PickaxeIK.TARGET_NAME)\n\tif target then\n\t\ttarget:Destroy()\n\tend\n\tlocal humanoid = character:FindFirstChildOfClass("Humanoid")\n\tlocal control = humanoid and humanoid:FindFirstChild(PickaxeIK.CONTROL_NAME)\n\tif control then\n\t\tcontrol:Destroy()\n\tend\nend\n\n'
+
+======================================================================
+FAIL: test_round_06 (test_pickaxe_pass51_round06.PickaxePass51Round06Test.test_round_06)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round06.py", line 23, in test_round_06
+    self.assertIn(s, fn)
+AssertionError: 'if type(PickaxeCarry.SWING_FRAME_ATTR) ~= "string" then' not found in 'function PickaxeCarry.isSwinging(character): boolean\n\tif not character then\n\t\treturn false\n\tend\n\t\n\tif typeof(character) ~= "Instance" then\n\t\treturn false\n\tend\n\tif character:GetAttribute("HG_SwingDone") == true then\n\t\treturn false\n\tend\n\tlocal frame = character:GetAttribute(PickaxeCarry.SWING_FRAME_ATTR)\n\tif type(frame) == "number" and frame == frame and frame >= 0 and frame ~= math.huge and frame ~= -math.huge then\n\t\treturn true\n\tend\n\treturn character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR) == PickaxeCarry.COMBO_ACTIVE\nend\n\n'
+
+======================================================================
+FAIL: test_round_07 (test_pickaxe_pass51_round07.PickaxePass51Round07Test.test_round_07)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round07.py", line 23, in test_round_07
+    self.assertIn(s, fn)
+AssertionError: 'if type(PickaxeCarry.COMBO_PHASE_ATTR) ~= "string" then' not found in 'function PickaxeCarry.isSwinging(character): boolean\n\tif not character then\n\t\treturn false\n\tend\n\t\n\tif typeof(character) ~= "Instance" then\n\t\treturn false\n\tend\n\tif character:GetAttribute("HG_SwingDone") == true then\n\t\treturn false\n\tend\n\tlocal frame = character:GetAttribute(PickaxeCarry.SWING_FRAME_ATTR)\n\tif type(frame) == "number" and frame == frame and frame >= 0 and frame ~= math.huge and frame ~= -math.huge then\n\t\treturn true\n\tend\n\treturn character:GetAttribute(PickaxeCarry.COMBO_PHASE_ATTR) == PickaxeCarry.COMBO_ACTIVE\nend\n\n'
+
+======================================================================
+FAIL: test_round_08 (test_pickaxe_pass51_round08.PickaxePass51Round08Test.test_round_08)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round08.py", line 24, in test_round_08
+    self.assertIn(s, fn)
+AssertionError: 'if type(w) == "number" and w == w and math.abs(w) ~= math.huge then' not found in "local function pick(weights: { number }, roll: number): number\n\tassert(roll >= 0 and roll < 1, 'roll must be in [0, 1)')\n\tlocal total = 0\n\tfor _, w in ipairs(weights) do total += w end\n\tlocal threshold = roll * total\n\tlocal running = 0\n\tfor index, w in ipairs(weights) do\n\t\trunning += w\n\t\tif threshold < running then return index end\n\tend\n\treturn #weights\nend\n\n\n"
+
+======================================================================
+FAIL: test_round_09 (test_pickaxe_pass51_round09.PickaxePass51Round09Test.test_round_09)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round09.py", line 25, in test_round_09
+    self.assertIn(s, fn)
+AssertionError: 'if type(w) == "number" and w == w and math.abs(w) ~= math.huge then' not found in 'function Mining.oddsOneIn(tier: number): number\n\t\n\tif type(tier) ~= "number" and type(tier) ~= "string" then\n\t\ttier = 1\n\tend\n\tlocal n = tonumber(tier)\n\t\n\tif not n or n ~= n or math.abs(n) == math.huge then\n\t\tn = 1\n\tend\n\t\n\tif type(Config.tierWeights) ~= "table" or #Config.tierWeights < 1 then\n\t\treturn math.huge\n\tend\n\tlocal total = 0\n\tfor _, w in ipairs(Config.tierWeights) do total += w end\n\tlocal w = Config.tierWeights[math.clamp(math.floor(n), 1, #Config.tierWeights)]\n\tif w <= 0 then return math.huge end\n\treturn total / w\nend\n\n'
+
+======================================================================
+FAIL: test_round_10 (test_pickaxe_pass51_round10.PickaxePass51Round10Test.test_round_10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round10.py", line 24, in test_round_10
+    self.assertIn(s, fn)
+AssertionError: 'local index = math.clamp(math.floor(n), 1, #names)' not found in 'function Mining.gradeName(grade: number): string\n\tlocal names = Config.gradeNames\n\t\n\tif type(names) ~= "table" or #names < 1 then\n\t\treturn "I"\n\tend\n\t\n\tif type(grade) ~= "number" and type(grade) ~= "string" then\n\t\tgrade = 1\n\tend\n\t\n\tlocal n = tonumber(grade)\n\tif not n or n ~= n or math.abs(n) == math.huge then\n\t\tn = 1\n\tend\n\treturn names[math.clamp(math.floor(n), 1, #names)]\nend\n\n'
+
+======================================================================
+FAIL: test_round_11 (test_pickaxe_pass51_round11.PickaxePass51Round11Test.test_round_11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round11.py", line 23, in test_round_11
+    self.assertIn(s, fn)
+AssertionError: 'if type(def) ~= "table" then' not found in 'function Mining.nodeKind(kind: string)\n\t\n\tif type(kind) ~= "string" then\n\t\tassert(false, \'unknown node kind \' .. tostring(kind))\n\tend\n\t\n\tif type(Config.nodes) ~= "table" then\n\t\tassert(false, \'unknown node kind \' .. tostring(kind))\n\tend\n\tlocal def = Config.nodes[kind]\n\tassert(def, \'unknown node kind \' .. tostring(kind))\n\treturn def\nend\n\n'
+
+======================================================================
+FAIL: test_round_12 (test_pickaxe_pass51_round12.PickaxePass51Round12Test.test_round_12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round12.py", line 23, in test_round_12
+    self.assertIn(s, fn)
+AssertionError: 'if size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z' not found in 'function Seams.closestOnBox(box: CFrame, size: Vector3, at: Vector3): Vector3\n\t\n\tif typeof(box) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(at) ~= "Vector3" then\n\t\treturn if typeof(at) == "Vector3" then at else Vector3.zero\n\tend\n\t\n\tif at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z\n\t\tor math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then\n\t\treturn Vector3.zero\n\tend\n\tlocal localPoint = box:PointToObjectSpace(at)\n\tlocal half = size * 0.5\n\tlocal clamped = Vector3.new(\n\t\tmath.clamp(localPoint.X, -half.X, half.X),\n\t\tmath.clamp(localPoint.Y, -half.Y, half.Y),\n\t\tmath.clamp(localPoint.Z, -half.Z, half.Z)\n\t)\n\treturn box:PointToWorldSpace(clamped)\nend\n\n\n\n\n'
+
+======================================================================
+FAIL: test_round_13 (test_pickaxe_pass51_round13.PickaxePass51Round13Test.test_round_13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round13.py", line 23, in test_round_13
+    self.assertIn(s, fn)
+AssertionError: 'if type(entry) ~= "table" then' not found in 'function Seams.nearest(at: Vector3, maxDistance: number?): (Model?, number, string?, Vector3?)\n\t\n\tif typeof(at) ~= "Vector3" then\n\t\treturn nil, math.huge, "", nil\n\tend\n\tif maxDistance ~= nil then\n\t\tif type(maxDistance) ~= "number" or maxDistance ~= maxDistance or maxDistance <= 0 or math.abs(maxDistance) == math.huge then\n\t\t\tmaxDistance = nil\n\t\tend\n\tend\n\tlocal best, bestDistance, bestTier, bestFace = nil, maxDistance or math.huge, "", nil\n\tfor _, entry in ipairs(Seams.all()) do\n\t\tif not entry.spent then\n\t\t\tlocal face = Seams.faceOf(entry, at)\n\t\t\tlocal distance = (face - at).Magnitude\n\t\t\tif distance < bestDistance then\n\t\t\t\tbest, bestDistance, bestTier, bestFace = entry.model, distance, entry.tier, face\n\t\t\tend\n\t\tend\n\tend\n\treturn best, bestDistance, bestTier, bestFace\nend\n\n\n'
+
+======================================================================
+FAIL: test_round_14 (test_pickaxe_pass51_round14.PickaxePass51Round14Test.test_round_14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round14.py", line 23, in test_round_14
+    self.assertIn(s, fn)
+AssertionError: 'if type(spec) ~= "table" then' not found in 'local function trisOf(spec)\n\tif spec and spec.shape == Enum.PartType.Cylinder then\n\t\treturn TRIS_CYLINDER\n\tend\n\treturn TRIS_PER_PART\nend\n\n'
+
+======================================================================
+FAIL: test_round_15 (test_pickaxe_pass51_round15.PickaxePass51Round15Test.test_round_15)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round15.py", line 24, in test_round_15
+    self.assertIn(s, fn)
+AssertionError: 'if type(parts) ~= "table" then' not found in 'function Tools.triangles(id, tier)\n\t\n\tif type(id) ~= "string" then\n\t\treturn 0\n\tend\n\tif id == "pickaxe" then\n\t\treturn Pickaxe.triangles(tier or "timber")\n\tend\n\tlocal shape = SHAPE[id]\n\tif not shape then\n\t\treturn 0\n\tend\n\t\n\tif type(shape.tiers) ~= "table" then\n\t\treturn 0\n\tend\n\t\n\tlocal tierKey = if type(tier) == "string" then tier else "timber"\n\tlocal parts = shape.tiers[tierKey] or shape.tiers.timber\n\tif not parts then\n\t\treturn 0\n\tend\n\tlocal total = TRIS_PER_PART\n\tfor _, spec in ipairs(parts) do\n\t\ttotal = total + trisOf(spec)\n\tend\n\treturn total\nend\n\n'
+
+======================================================================
+FAIL: test_round_16 (test_pickaxe_pass51_round16.PickaxePass51Round16Test.test_round_16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round16.py", line 22, in test_round_16
+    self.assertIn(s, fn)
+AssertionError: 'if type(shape.tiers) ~= "table" then' not found in 'function Tools.build(id, tier)\n\t\n\tif type(id) ~= "string" then\n\t\tprint("[Tools] no such tool: " .. tostring(id))\n\t\treturn nil\n\tend\n\tif id == "pickaxe" then\n\t\tlocal tool = Pickaxe.build(tier)\n\t\tif not tool then\n\t\t\t\n\t\t\t\n\t\t\tprint("[Tools] Pickaxe.build returned no tool, so no pickaxe was built")\n\t\t\treturn nil\n\t\tend\n\t\ttool:SetAttribute("ToolId", "pickaxe")\n\t\treturn tool\n\tend\n\tlocal shape = SHAPE[id]\n\tif not shape then\n\t\tprint(string.format("[Tools] no such tool: %s", tostring(id)))\n\t\treturn nil\n\tend\n\t\n\tlocal tierKey = if type(tier) == "string" then tier else "timber"\n\tlocal tierName = (tierKey and shape.tiers[tierKey]) and tierKey or "timber"\n\tlocal parts = shape.tiers[tierName]\n\n\tlocal tool = Instance.new("Tool")\n\ttool.Name = "HG_Tool_" .. id\n\ttool.RequiresHandle = true\n\ttool.CanBeDropped = false\n\ttool.ToolTip = string.format("%s %s", tierName, id)\n\ttool:SetAttribute("ToolId", id)\n\ttool:SetAttribute("Tier", tierName)\n\ttool:SetAttribute("Reach", shape.reach)\n\ttool:SetAttribute("Cooldown", shape.cooldown)\n\ttool:SetAttribute("Triangles", Tools.triangles(id, tierName))\n\n\tlocal handle = part(tool, "Handle", shape.handle.size, CFrame.new(0, 0, 0), PALETTE[shape.handle.key], shape.handle.material)\n\thandle:SetAttribute("IsHandle", true)\n\n\tfor _, spec in ipairs(parts) do\n\t\tlocal p = part(tool, spec.name, spec.size, CFrame.new(spec.at), PALETTE[spec.key], spec.material, spec.shape, spec.rot)\n\t\tlocal weld = Instance.new("WeldConstraint")\n\t\tweld.Part0 = handle\n\t\tweld.Part1 = p\n\t\tweld.Parent = p\n\tend\n\n\ttool.Grip = shape.grip\n\n\tlocal anim = Instance.new("StringValue")\n\tanim.Name = "toolanim"\n\tanim.Value = "Slash"\n\tanim.Parent = tool\n\n\treturn tool\nend\n\n'
+
+======================================================================
+FAIL: test_round_17 (test_pickaxe_pass51_round17.PickaxePass51Round17Test.test_round_17)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round17.py", line 23, in test_round_17
+    self.assertIn(s, fn)
+AssertionError: 'if typeof(size) ~= "Vector3" then' not found in 'local function studs(size: Vector3): string\n\treturn string.format("%.2f x %.2f x %.2f", size.X, size.Y, size.Z)\nend\n\n\n\n'
+
+======================================================================
+FAIL: test_round_18 (test_pickaxe_pass51_round18.PickaxePass51Round18Test.test_round_18)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round18.py", line 24, in test_round_18
+    self.assertIn(s, fn)
+AssertionError: 'local previous = byName[name]' not found in 'local function setFor(player, name, seconds)\n\t\n\tif typeof(player) ~= "Instance" then\n\t\treturn\n\tend\n\t\n\tif type(name) ~= "string" or name == "" then\n\t\treturn\n\tend\n\tif type(seconds) ~= "number" or seconds ~= seconds or math.abs(seconds) == math.huge or seconds < 0 then\n\t\tseconds = 0\n\tend\n\t\n\t\n\tlocal byName = useTokens[player]\n\t\n\tif type(byName) ~= "table" then\n\t\tbyName = {}\n\t\tuseTokens[player] = byName\n\tend\n\tlocal token = (byName[name] or 0) + 1\n\tbyName[name] = token\n\tplayer:SetAttribute(name, true)\n\ttask.delay(seconds, function()\n\t\tif player.Parent and useTokens[player] == byName and byName[name] == token then\n\t\t\tplayer:SetAttribute(name, false)\n\t\tend\n\tend)\nend\n\n\n'
+
+======================================================================
+FAIL: test_round_19 (test_pickaxe_pass51_round19.PickaxePass51Round19Test.test_round_19)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round19.py", line 25, in test_round_19
+    self.assertIn(s, fn)
+AssertionError: 'if type(id) == "string" then' not found in 'function ToolUse.start()\n\t\n\tif started then\n\t\treturn "ToolUse already started"\n\tend\n\tlocal folder = ReplicatedStorage:FindFirstChild(REMOTE_FOLDER)\n\t\n\tif folder and not folder:IsA("Folder") then\n\t\tfolder:Destroy()\n\t\tfolder = nil\n\tend\n\tif not folder then\n\t\tfolder = Instance.new("Folder")\n\t\tfolder.Name = REMOTE_FOLDER\n\t\tfolder.Parent = ReplicatedStorage\n\tend\n\tlocal remote = folder:FindFirstChild(REMOTE_NAME)\n\t\n\tif remote and not remote:IsA("RemoteEvent") then\n\t\tremote:Destroy()\n\t\tremote = nil\n\tend\n\tif not remote then\n\t\tremote = Instance.new("RemoteEvent")\n\t\tremote.Name = REMOTE_NAME\n\t\tremote.Parent = folder\n\tend\n\t\n\tstarted = true\n\tremote.OnServerEvent:Connect(onUse)\n\tPlayers.PlayerRemoving:Connect(function(player)\n\t\tlastUse[player] = nil\n\t\tuseTokens[player] = nil\n\tend)\n\t\n\tlocal idList = if type(Tools.IDS) == "table" then Tools.IDS else {}\n\tprint("[ToolUse] ready: " .. REMOTE_FOLDER .. "." .. REMOTE_NAME .. " guards " .. table.concat(idList, ", "))\n\treturn "ToolUse ready"\nend\n\n'
+
+======================================================================
+FAIL: test_round_20 (test_pickaxe_pass51_round20.PickaxePass51Round20Test.test_round_20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass51_round20.py", line 22, in test_round_20
+    self.assertIn(s, fn)
+AssertionError: 'if type(PickaxeLadder.OWNED_META[borrow]) ~= "table" then' not found in 'function PickaxeLadder.metaFor(borrow: string)\n\t\n\tif type(borrow) ~= "string" then\n\t\treturn nil\n\tend\n\t\n\tif type(PickaxeLadder.OWNED_META) ~= "table" then\n\t\treturn nil\n\tend\n\treturn PickaxeLadder.OWNED_META[borrow]\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.007s
+
+FAILED (failures=20)
