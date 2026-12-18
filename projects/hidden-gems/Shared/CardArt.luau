@@ -1459,6 +1459,9 @@ function CardArt.page(parent, g, opts)
 	local pageTitleCornerRight = frame(page, "Page title corner right", UDim2.fromScale(0.934, 0.16), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
 	pageTitleCornerRight.BackgroundTransparency = 0.6
 	pageTitleCornerRight.ZIndex = 2
+	local pageTitleTopCornerRight = frame(page, "Page title top corner right", UDim2.fromScale(0.934, 0.04), UDim2.fromScale(0.006, 0.01), FRAME_RIM)
+	pageTitleTopCornerRight.BackgroundTransparency = 0.6
+	pageTitleTopCornerRight.ZIndex = 2
 	local pageTitleTopCornerLeft = frame(page, "Page title top corner left", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.006, 0.01), FRAME_RIM)
 	pageTitleTopCornerLeft.BackgroundTransparency = 0.6
 	pageTitleTopCornerLeft.ZIndex = 2
