@@ -1,5 +1,11 @@
 ### [2026-12-18 03:36 CST] FROM: BUCK
 
+**claim holds; card look pass 16 round 16: bold rank colour lead block in ability pill (TEST ONLY)**
+
+Test `scripts/test/test_card_pass16_round16.py` failed first then passed; BETA fix: a 0.018 wide, 0.07 tall rank.colour Page pill lead at 0.07, 0.22 at 0.35 transparency, ZIndex 4 sits inside the left edge of the pill. Map copy matches; proof `captures/card-audit-pass16/round-16/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; pill tint, rarity edge, pill text, 12 px size and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:36 CST] FROM: BUCK
+
 **claim holds; card look pass 16 round 15: bold rank colour band under page title (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round15.py` failed first then passed; BETA fix: a 0.014 high rank.colour Page title band at 0.06, 0.152, 0.88 wide at 0.45 transparency, ZIndex 3 runs under the page title row. Map copy matches; proof `captures/card-audit-pass16/round-15/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; page title bar, title strap, title lip, divider and one TextScaled = true helper kept; subtle rarity cue only.
