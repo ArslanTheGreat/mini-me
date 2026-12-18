@@ -1,3 +1,9 @@
+## Update 2026-12-18 17:09 CST CST (BUCK) - card look pass 35 closed on the repo side (TEST ONLY)
+
+- **Card look pass 35 closed (TEST ONLY).** Free on newest fetched `origin/main` `cc4910fc3`; pass 34 stayed closed and untouched. 20 fresh rounds across face rails and caps (R1, R7-R10, R19-R20), bond fill rails/base (R4-R6), reveal line and name edge corners (R11-R18), and detail mount foot line ends (R2-R3); fix commit `6affd275b`; doc `docs/CARD-AUDIT-PASS35.md`; proof under `captures/card-audit-pass35/round-01..20`; 20 `card look pass 35` TEST ONLY ledger rows; helper `scripts/test/card_pass35_pin.py`.
+- **Checks:** failing first 21 failures; focused pass 35 21 OK; focused card suite 845 OK (skipped=34); proof ledger clean (`TEST ONLY: 4509 rows`); queue OK; three BETA/map pairs byte-identical.
+- **Owner Play owed:** TahaLaptop Studio Play check for pass 35 items 88-90, with earlier passes kept. TEST ONLY, 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, map, movement, mine, HUD, lighting and card art untouched; pass 36 next free if briefed.
+
 ## Update 2026-12-18 17:02 CST (Friday) (BUCK) - map audit pass 38 closed on the repo side (TEST ONLY)
 
 - **Done:** map audit pass 38 was free on newest main `f81482546`, claimed 16:56 CST and closed with 20 fresh map-side guard rounds at `588d2f3ec` across `GirlGear`, `Chibi`, `Save`, `TravelDoors`, `GemkinPools`, `MoodLight`, `BibleSweep`, `DayCycle`, `AreaLight` and `VaultDress`. BETA and map copies are byte-identical for all ten pairs. Proof `captures/map-audit-pass38/round-01..20/` (`report.md`, `evidence.json`, `checks.log`), doc `docs/MAP-AUDIT-PASS38.md`, 20 `map pass 38` TEST ONLY ledger rows; pass 37 and other lanes untouched.
