@@ -90,8 +90,9 @@ class MovementPass2Test(unittest.TestCase):
             if found:
                 priorities[path.name] = max(int(value) for value in found)
         self.assertEqual(12, priorities.get("MoveStride.luau"))
+        self.assertEqual(13, priorities.get("PickaxeCarry.luau"))
         for name, value in priorities.items():
-            if name != "MoveStride.luau":
+            if name not in ("MoveStride.luau", "PickaxeCarry.luau"):
                 self.assertLess(value, 12, f"{name} runs at or after MoveStride and could overwrite the hips")
         stride = code(STRIDE.read_text(encoding="utf-8"))
         for name in ("MoveFeel", "StancePoseRunner"):
