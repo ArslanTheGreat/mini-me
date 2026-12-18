@@ -319,7 +319,14 @@ function People.build(cfg): Model?
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 	local head = model:FindFirstChild("Head")
 	local torso = model:FindFirstChild("Torso")
-	local root = model:FindFirstChild("HumanoidRootPart")
+	-- Pass 26 round 09: guard the build root lookup inside pcall.
+	local okFindBuildRoot, root = pcall(function()
+		local root = model:FindFirstChild("HumanoidRootPart")
+		return root
+	end)
+	if not okFindBuildRoot then
+		root = nil
+	end
 	-- Pass 17 round 2: guard the root IsA check inside pcall.
 	local okPrimary, isPrimary = pcall(function()
 		return root:IsA("BasePart")
@@ -576,7 +583,14 @@ function People.stand(model: Model, home: CFrame)
 			safeHome = home
 		end
 	end
-	local root = model:FindFirstChild("HumanoidRootPart")
+	-- Pass 26 round 10: guard the stander root lookup inside pcall.
+	local okFindStandRoot, root = pcall(function()
+		local root = model:FindFirstChild("HumanoidRootPart")
+		return root
+	end)
+	if not okFindStandRoot then
+		root = nil
+	end
 	-- Pass 18 round 5: guard the root IsA check inside pcall.
 	local okRoot, isRoot = pcall(function()
 		return root:IsA("BasePart")
@@ -729,7 +743,14 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		path[index] = Vector3.new(wp.X, wp.Y, wp.Z)
 	end
 	waypoints = path
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	-- Pass 26 round 11: guard the walker Humanoid lookup inside pcall.
+	local okFindHumanoid, humanoid = pcall(function()
+		local humanoid = model:FindFirstChildOfClass("Humanoid")
+		return humanoid
+	end)
+	if not okFindHumanoid then
+		humanoid = nil
+	end
 	local root = model:FindFirstChild("HumanoidRootPart")
 	-- Pass 18 round 6: guard the walker root IsA check inside pcall.
 	local okRoot, isRoot = pcall(function()
@@ -1029,7 +1050,14 @@ RunService.Heartbeat:Connect(function(dt)
 			if ch ~= nil and typeof(ch) ~= "Instance" then
 				ch = nil
 			end
-			local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+			-- Pass 26 round 12: guard the player root lookup inside pcall.
+			local okHrp, hrp = pcall(function()
+				local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+				return hrp
+			end)
+			if not okHrp then
+				hrp = nil
+			end
 			-- Pass 13 round 8: skip a non-BasePart player root before reading Position.
 			local isPart = false
 			if hrp then
