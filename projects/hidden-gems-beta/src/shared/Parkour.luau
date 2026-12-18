@@ -108,6 +108,9 @@ function Parkour.clear(state)
 	if not state then
 		return false
 	end
+	if type(state.cooldown) ~= "table" then
+		state.cooldown = {}
+	end
 	for _, key in ipairs(COOLDOWNS) do
 		state.cooldown[key] = 0
 	end
@@ -157,6 +160,9 @@ end
 -- How far the wall leans off vertical, in degrees. A vertical wall is 0; a floor is 90.
 function Parkour.wallTilt(wall): number
 	local nx, ny, nz = wallNormal(wall)
+	if nx ~= nx or ny ~= ny or nz ~= nz or math.abs(nx) == math.huge or math.abs(ny) == math.huge or math.abs(nz) == math.huge then
+		return 90
+	end
 	local len = math.sqrt(nx * nx + ny * ny + nz * nz)
 	if len < 1e-6 then
 		return 0
@@ -221,12 +227,13 @@ end
 function Parkour.step(state, input, dt)
 	local CFG = Parkour.CFG
 	input = input or {}
-	dt = math.max(dt or 0, 0)
+	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
 	local dir = unit(input.move) or state.dir
 	state.dir = dir
-	local inSpeed = math.max(input.speed or base, CFG.walk)
+	local rawSpeed = tonumber(input.speed) or base; if rawSpeed ~= rawSpeed or math.abs(rawSpeed) == math.huge then rawSpeed = base end
+	local inSpeed = math.max(rawSpeed, CFG.walk)
 
 	-- Every flag off: nothing is touched. No timer, no cooldown, no energy, no height. This is the shipped-off case.
 	if not Parkour.anyOn() then
