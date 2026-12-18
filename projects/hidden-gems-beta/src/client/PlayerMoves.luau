@@ -527,6 +527,7 @@ local function stepSprint(dt)
 		lastBurst = 0
 		player:SetAttribute("HG_Sprint", false)
 		player:SetAttribute("HG_SprintBurst", 0)
+		parkourJump = false
 		return
 	end
 	if type(hum.Health) ~= "number" then
@@ -536,6 +537,7 @@ local function stepSprint(dt)
 		lastBurst = 0
 		player:SetAttribute("HG_Sprint", false)
 		player:SetAttribute("HG_SprintBurst", 0)
+		parkourJump = false
 		return
 	end
 	local character = player.Character

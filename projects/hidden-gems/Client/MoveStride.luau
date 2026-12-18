@@ -154,6 +154,10 @@ local function publish(character, active: boolean, phase: number?, separation: n
 		character:SetAttribute("HG_StrideSeparation", math.floor((separation or 0) * 100 + 0.5) / 100)
 		character:SetAttribute("HG_StrideCadence", math.floor((cadence or 0) * 100 + 0.5) / 100)
 		character:SetAttribute("HG_StrideSpeed", math.floor((speed or 0) * 10 + 0.5) / 10)
+	else
+		character:SetAttribute("HG_StrideSeparation", 0)
+		character:SetAttribute("HG_StrideCadence", 0)
+		character:SetAttribute("HG_StrideSpeed", 0)
 	end
 end
 

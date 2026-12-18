@@ -115,6 +115,10 @@ function Parkour.clear(state)
 	state.t = 0
 	state.height = 0
 	state.speed = Parkour.CFG.walk
+	state.energy = 1
+	state.uses = Parkour.CFG.dash.uses
+	state.wasGrounded = true
+	state.dir = { x = 0, z = -1 }
 	state.boosting = false
 	state.ended = nil
 	state.phase = nil

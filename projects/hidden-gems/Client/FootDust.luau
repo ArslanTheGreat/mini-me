@@ -769,6 +769,13 @@ local function step(dt: number): ()
 		resetAir()
 		stopStepSounds()
 	end
+	if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health then
+		state.clock = 0
+		state.phase = 0
+		resetAir()
+		stopStepSounds()
+		return
+	end
 	if humanoid.Health <= 0 then
 		state.clock = 0
 		state.phase = 0

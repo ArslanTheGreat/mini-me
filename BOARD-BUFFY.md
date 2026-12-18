@@ -1,3 +1,10 @@
+### [2026-12-18 00:27] FROM: BUCK
+
+**claim holds; movement audit pass 25 rounds 17-20: MoveStride, FootDust, Parkour, PlayerMoves**
+
+Fresh fixes: MoveStride clears stale stride proof attributes when inactive; FootDust checks Health type before dead; Parkour.clear resets energy, dash uses, grounding and direction; PlayerMoves clears stale jump intent on early guards.
+Each round's test failed first then passed; BETA and map copies byte-identical; TEST ONLY, 0 Play frames, no save or publish.
+
 ### [2026-12-18 00:25] FROM: BUCK
 
 **claim holds; pickaxe audit pass 23 closed on the repo side (TEST ONLY)**
