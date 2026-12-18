@@ -2915,3 +2915,23 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | pickaxe pass 42 | 18 | Fault: ToolUse.setFor indexed useTokens and called SetAttribute on a non-Instance player. Fix: setFor returns before the token table when typeof(player) is not Instance. | dd181589 | TEST ONLY |
 | pickaxe pass 42 | 19 | Fault: OreNodes.dress indexed Config.economy.pickByGrade when Config.economy was a truthy non-table. Fix: dress clears a non-table Config.economy to nil before the existing pickByGrade read; the pass 37 round 5 pin line is unchanged. | dd181589 | TEST ONLY |
 | pickaxe pass 42 | 20 | Fault: MineLife.hurt called ch:FindFirstChild on a non-Instance player.Character. Fix: hurt clears a non-Instance ch to nil before the HumanoidRootPart lookup. | dd181589 | TEST ONLY |
+| movement pass 39 | 1 | Fault: MovePose.easeLift - MovePose.easeLift accepts numeric-string current and target operands like ease does instead of zeroing them. Fix in `bd8896320`. | bd8896320 | TEST ONLY |
+| movement pass 39 | 2 | Fault: MovePose.easePose - MovePose.easePose accepts numeric-string current and target operands instead of zeroing them. Fix in `bd8896320`. | bd8896320 | TEST ONLY |
+| movement pass 39 | 3 | Fault: MoveClip.directionFor - MoveClip.directionFor accepts a numeric-string angle before the nearest heading instead of reading forward. Fix in `bd8896320`. | bd8896320 | TEST ONLY |
+| movement pass 39 | 4 | Fault: MoveClip.settleScale - MoveClip.settleScale accepts a numeric-string settle time instead of treating it as settled. Fix in `bd8896320`. | bd8896320 | TEST ONLY |
+| movement pass 39 | 5 | Fault: Parkour.unit - Parkour.unit ignores a non-table move instead of indexing a number through Parkour.step input.move. Fix in `bd8896320`. | bd8896320 | TEST ONLY |
+| movement pass 39 | 6 | Fault: Parkour.step - Parkour.step resets a non-boolean stored state.boosting to false before the boost block. Fix in `bd8896320`. | bd8896320 | TEST ONLY |
+| movement pass 39 | 7 | Fault: Parkour.step - Parkour.step sanitizes a non-finite or negative stored state.vaultHeight before the vault plan returns it. Fix in `bd8896320`. | bd8896320 | TEST ONLY |
+| movement pass 39 | 8 | Fault: Parkour.step - Parkour.step resets a non-boolean input.sprint to nil so a truthy string cannot pick the sprint base speed. Fix in `bd8896320`. | bd8896320 | TEST ONLY |
+| movement pass 39 | 9 | Fault: MoveFeel.clear - MoveFeel.clear ignores a non-Instance character before character:SetAttribute. Fix in `a029bacc9`. | a029bacc9 | TEST ONLY |
+| movement pass 39 | 10 | Fault: FootDust.step - FootDust.step resets a non-boolean stored state.wasAir to false at entry. Fix in `a029bacc9`. | a029bacc9 | TEST ONLY |
+| movement pass 39 | 11 | Fault: FootDust.step - FootDust.step sanitizes a non-finite live root.Position.Y in the air branch before tracking airPeak. Fix in `a029bacc9`. | a029bacc9 | TEST ONLY |
+| movement pass 39 | 12 | Fault: FootIK.step - FootIK.step keeps only Instance entries in the raycast filter list. Fix in `a029bacc9`. | a029bacc9 | TEST ONLY |
+| movement pass 39 | 13 | Fault: FootIK.step - FootIK.step refuses a non-finite root or foot position before the raycast origin. Fix in `a029bacc9`. | a029bacc9 | TEST ONLY |
+| movement pass 39 | 14 | Fault: MoveStride.stanceAllows - MoveStride.stanceAllows accepts a nil or non-Instance character instead of calling character:GetAttribute. Fix in `a029bacc9`. | a029bacc9 | TEST ONLY |
+| movement pass 39 | 15 | Fault: MoveFeel.r6Shoulders - MoveFeel.r6Shoulders refuses a non-Instance character before character:FindFirstChild. Fix in `a029bacc9`. | a029bacc9 | TEST ONLY |
+| movement pass 39 | 16 | Fault: SprintWind.movementDirection - SprintWind.movementDirection refuses a non-Instance root before root.AssemblyLinearVelocity. Fix in `0f7b6051f`. | 0f7b6051f | TEST ONLY |
+| movement pass 39 | 17 | Fault: Locomotion.report - Locomotion.report sanitizes non-finite WalkSpeed and jump values before publishing. Fix in `0f7b6051f`. | 0f7b6051f | TEST ONLY |
+| movement pass 39 | 18 | Fault: PlayerMoves.writeAttributes - PlayerMoves.writeAttributes sanitizes a non-finite speed before publishing and writing WalkSpeed. Fix in `0f7b6051f`. | 0f7b6051f | TEST ONLY |
+| movement pass 39 | 19 | Fault: PlayerMoves.writeParkour - PlayerMoves.writeParkour ignores a non-Instance character before character:SetAttribute. Fix in `0f7b6051f`. | 0f7b6051f | TEST ONLY |
+| movement pass 39 | 20 | Fault: PlayerMoves.writeStamina - PlayerMoves.writeStamina publishes only boolean exhausted and sprinting values. Fix in `0f7b6051f`. | 0f7b6051f | TEST ONLY |
