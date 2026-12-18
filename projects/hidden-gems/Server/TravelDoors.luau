@@ -33,6 +33,7 @@ do
 end
 
 local Doors = {}
+local started = false
 
 local Warp = Config.Warp
 local Places = Warp.Places
@@ -764,6 +765,10 @@ end
 
 -- ---------------------------------------------------------------- the start
 function Doors.start()
+	if started then
+		return workspace:FindFirstChild(Cfg.folder)
+	end
+	started = true
 	local layout = Cfg.byPlace[game.PlaceId]
 	if not layout then
 		print(string.format("[TravelDoors] place %d has no door layout, nothing built", game.PlaceId))

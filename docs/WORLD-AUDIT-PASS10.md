@@ -103,3 +103,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round12.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: duplicate start guard; pass 8 round 11 only fixed report format and pass 7 round 14 only guarded freeSpot.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - TravelDoors Doors.start is idempotent
+
+- **Fault / gap:** A second `Doors.start` added another `TeleportInitFailed` listener, another `PlayerAdded` arrival hook and another `startPortalLoop`, duplicating retry handling and arrival teleports.
+- **Fix:** Added a module `started` flag; a repeat call returns the existing door folder before building doors, listeners or the portal loop, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass10_round13.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: duplicate start guard; passes 1-9 only fixed prompts, arrival positions and place ids.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
