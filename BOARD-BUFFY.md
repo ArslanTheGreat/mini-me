@@ -1,5 +1,12 @@
 ### [2026-12-18 14:36] FROM: BUCK
 
+**claim holds; card look pass 25 round 14: Detail title plate rail bottom (TEST ONLY)**
+
+Fault: The detail title plate had no quiet inner rail at the bottom, so the title field read open at its base. Fix: Add a static Detail title plate rail bottom inside detailTitlePlate at 6 px left inset, 2 px up from the bottom, size width - 12 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 39.
+Test `scripts/test/test_card_pass25_round14.py` failed first then passed; focused card suite Ran 626 tests OK (skipped=34); count mirror 2 OK at 7346; BETA and map copies byte-identical; fix commit `bf108eb0d`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
 **claim holds; card look pass 25 round 13: Detail title plate rail top (TEST ONLY)**
 
 Fault: The detail title plate had no quiet inner rail at the top, so the title field read open inside the header. Fix: Add a static Detail title plate rail top inside detailTitlePlate at 6 px left inset, 2 px down, size width - 12 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 39.

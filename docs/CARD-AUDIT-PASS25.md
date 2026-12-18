@@ -110,3 +110,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass25_round13.py` failed first, then passed; focused card suite `Ran 625 tests OK (skipped=34)`; count mirror 2 OK at 7345; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - Detail title plate rail bottom
+
+- **Fault / gap:** The detail title plate had no quiet inner rail at the bottom, so the title field read open at its base.
+- **Fix:** Add a static Detail title plate rail bottom inside detailTitlePlate at 6 px left inset, 2 px up from the bottom, size width - 12 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 39. Fix commit `bf108eb0d`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass25/round-14/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass25_round14.py` failed first, then passed; focused card suite `Ran 626 tests OK (skipped=34)`; count mirror 2 OK at 7346; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
