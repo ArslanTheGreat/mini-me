@@ -111,3 +111,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round13.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: WalletLogic finite amount guard and type-before-floor order; pass 8 never audited wallet arithmetic.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - DeepWellClient rejects a malformed single pull result
+
+- **Fault / gap:** DeepWellClient single pull read result.girl.name/id/role/line and result.pityAfter.A/S without checking shape, so a malformed server result errored inside the pcall and left the reveal half drawn.
+- **Fix:** pull1 now returns with a retry note when result.girl is not a table, rank or girl fields are not strings, or pityAfter fields are not numbers, before drawing or applying state, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round14.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: DeepWellClient single-result shape guard; pass 8 never touched DeepWellClient.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

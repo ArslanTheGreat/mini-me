@@ -667,6 +667,13 @@ pull1.Activated:Connect(function()
 			return
 		end
 		-- the server decided; this only draws it
+		if type(result.girl) ~= "table" or type(result.rank) ~= "string"
+			or type(result.girl.name) ~= "string" or type(result.girl.id) ~= "string"
+			or type(result.girl.role) ~= "string" or type(result.girl.line) ~= "string"
+			or type(result.pityAfter) ~= "table" or type(result.pityAfter.A) ~= "number" or type(result.pityAfter.S) ~= "number" then
+			costLabel.Text = "Try again in a moment"
+			return
+		end
 		local before = state.dust or 0
 		local okState, fresh = pcall(function()
 			return getState:InvokeServer()
