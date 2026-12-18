@@ -753,7 +753,10 @@ local function watch()
 		return live:IsA("RemoteEvent")
 	end)
 	if live and live ~= boundRemote and okLive and isLive then
-		bindRemote(live)
+		-- Pass 30 round 09: guard the bindRemote call inside pcall.
+		pcall(function()
+			bindRemote(live)
+		end)
 	end
 	-- Pass 24 round 03: guard the watch box.Visible read inside pcall.
 	local okOpen, open = pcall(function()
