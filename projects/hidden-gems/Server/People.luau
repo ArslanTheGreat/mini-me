@@ -691,10 +691,7 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	if not humanoid or not root or not okRoot or not isRoot then
 		return nil
 	end
-	local walkSpeed = tonumber(speed) or 5
-	if walkSpeed ~= walkSpeed or walkSpeed == math.huge or walkSpeed == -math.huge or walkSpeed <= 0 then
-		walkSpeed = 5
-	end
+	local walkSpeed = safeWalkSpeed(tonumber(speed))
 	root.Anchored = false
 	for _, d in ipairs(model:GetDescendants()) do
 		-- Pass 18 round 7: guard the walker descendant IsA check inside pcall.
@@ -888,7 +885,14 @@ end
 local function nearWalker(entry, anchor): boolean
 	for _, other in ipairs(tracked) do
 		if other ~= entry and other.waypoints and other.root and other.root.Parent and other.root:IsA("BasePart") then
-			local here = other.root.Position
+			-- Pass 21 round 11: read the other walker root Position inside pcall.
+			local okHere, here = pcall(function()
+				local here = other.root.Position
+				return here
+			end)
+			if not okHere then
+				here = nil
+			end
 			if here and finite(here.X) and finite(here.Y) and finite(here.Z) then
 				local delta = here - anchor
 				local flat = delta.X * delta.X + delta.Z * delta.Z
@@ -920,8 +924,11 @@ RunService.Heartbeat:Connect(function(dt)
 		local root = entry.root
 		local anchor = nil
 		if root and root:IsA("BasePart") and root.Parent then
-			local pos = root.Position
-			if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			-- Pass 21 round 12: read live root Position inside pcall before using it as anchor.
+			local okPos, pos = pcall(function()
+				return root.Position
+			end)
+			if okPos and pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
 				anchor = pos
 			end
 		end
@@ -992,7 +999,7 @@ RunService.Heartbeat:Connect(function(dt)
 			if type(hold) == "number" then
 				held = finite(hold) and hold > os.clock()
 			elseif hold == true then
-				held = true
+				held = false
 			end
 			if held then
 				entry.pause = math.max(entry.pause or 0, 1.2)
@@ -1027,7 +1034,7 @@ RunService.Heartbeat:Connect(function(dt)
 			else
 			local target = entry.waypoints[entry.index]
 			if waypointOk(target) then
-				local gap = (root.Position - target).Magnitude
+				local gap = (anchor - target).Magnitude
 				if gap < WAYPOINT_RADIUS then
 					print(string.format("[People] %s reached waypoint %d at %.0f,%.0f,%.0f",
 						tostring(model:GetAttribute("PersonName")), entry.index, target.X, target.Y, target.Z))
@@ -1048,17 +1055,17 @@ RunService.Heartbeat:Connect(function(dt)
 						entry.stuckFor = (entry.stuckFor or 0) + dt
 						if entry.stuckFor > 0.8 then
 							entry.stuckFor = 0
-							local dir = target - root.Position
+							local dir = target - anchor
 							local flat = Vector3.new(dir.X, 0, dir.Z)
 							local flatUnit = if flat.Magnitude > 0.1 then flat / flat.Magnitude else nil
 							if flatUnit then
-								entry.humanoid:MoveTo(entry.root.Position + flatUnit * 3)
+								entry.humanoid:MoveTo(anchor + flatUnit * 3)
 							end
 							entry.nudges = (entry.nudges or 0) + 1
 							if entry.nudges > 8 then
 								entry.nudges = 0
 								if flatUnit then
-									local here = entry.root.Position
+									local here = anchor
 									local step = Vector3.new(here.X + flatUnit.X * 4, target.Y + 2.6, here.Z + flatUnit.Z * 4)
 									entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))
 									entry.humanoid:MoveTo(target)

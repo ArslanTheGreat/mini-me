@@ -23,7 +23,9 @@ class NpcPass8Round09(unittest.TestCase):
             self.assertIn("oldSaid.Value = \"\"", code, path)
         spec = r"""
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")
+marlow.Parent = {}
 local bram = makeModel("Person_smith", "Bram", "Bram")
+bram.Parent = {}
 WORKSPACE_MODELS = { marlow, bram }
 local player = { Name = "Tester" }
 NpcTalk.start()

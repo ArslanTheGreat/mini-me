@@ -24,6 +24,7 @@ class NpcPass7Round12(unittest.TestCase):
             self.assertIn("last[player] = nil", handler, path)
         spec = r"""
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")
+marlow.Parent = {}
 WORKSPACE_MODELS = { marlow }
 local player = { Name = "Tester" }
 NpcTalk.start()

@@ -292,7 +292,13 @@ local function floorAt(x: number, z: number, fromY: number): number?
 	params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
-	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)
+	-- Pass 21 round 14: guard the floor raycast so a bad workspace cannot stop placement.
+	local okRay, hit = pcall(function()
+		return workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -60, 0), params)
+	end)
+	if not okRay then
+		hit = nil
+	end
 	if not hit then
 		return nil
 	end
@@ -324,7 +330,13 @@ local function clearAt(x: number, y: number, z: number): boolean
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	local folkFolder = workspace:FindFirstChild("TownFolk")
 	params.FilterDescendantsInstances = if folkFolder then { folkFolder } else {}
-	local parts = workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)
+	-- Pass 21 round 15: guard the overlap query so a bad workspace fails closed.
+	local okBox, parts = pcall(function()
+		return workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)
+	end)
+	if not okBox then
+		parts = nil
+	end
 	-- Pass 18 round 12: a non-table overlap result fails closed.
 	if type(parts) ~= "table" then
 		return false
@@ -353,7 +365,15 @@ end
 local doors: { BasePart } = {}
 local function cacheDoors()
 	doors = {}
-	for _, d in ipairs(workspace:GetDescendants()) do
+	-- Pass 21 round 16: guard the descendant scan for doorways.
+	local okList, list = pcall(function()
+		return workspace:GetDescendants()
+	end)
+	if not okList or type(list) ~= "table" then
+		print(string.format("[Folk] %d doorways on record", #doors))
+		return
+	end
+	for _, d in ipairs(list) do
 		-- Pass 15 round 11: guard descendant IsA inside pcall so a malformed entry is skipped.
 		local okPart, isPart = pcall(function()
 			return d:IsA("BasePart")

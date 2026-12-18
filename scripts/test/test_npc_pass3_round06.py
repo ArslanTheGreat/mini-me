@@ -24,7 +24,7 @@ class NpcPass3Round06(unittest.TestCase):
         spec = r"""
 ACTIVE_PLAYERS = {
   { Character = { FindFirstChild = function(_, n)
-    if n == "HumanoidRootPart" then return { Position = vec(0, 9.8, 0) } end
+    if n == "HumanoidRootPart" then return { IsA = function(_, c) return c == "BasePart" end, Position = vec(0, 9.8, 0) } end
     return nil
   end } },
 }
@@ -38,7 +38,7 @@ fireHeartbeat(0.1)
 want(entry.pause == nil or entry.pause <= 0, "a player above must not pause the walker")
 ACTIVE_PLAYERS = {
   { Character = { FindFirstChild = function(_, n)
-    if n == "HumanoidRootPart" then return { Position = vec(3, 6, 0) } end
+    if n == "HumanoidRootPart" then return { IsA = function(_, c) return c == "BasePart" end, Position = vec(3, 6, 0) } end
     return nil
   end } },
 }

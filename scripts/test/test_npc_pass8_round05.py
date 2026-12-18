@@ -34,7 +34,7 @@ local root = walker:FindFirstChild("HumanoidRootPart")
 local nearPos = root.Position + vec(-5, 0, 0)
 ACTIVE_PLAYERS = {
   { Character = { FindFirstChild = function(_, n)
-    if n == "HumanoidRootPart" then return { Position = nearPos } end
+    if n == "HumanoidRootPart" then return { IsA = function(_, c) return c == "BasePart" end, Position = nearPos } end
     return nil
   end } },
 }

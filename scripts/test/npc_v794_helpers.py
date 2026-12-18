@@ -74,6 +74,10 @@ local function vec(x, y, z)
       if type(b) == "number" then return vec(a.X * b, a.Y * b, a.Z * b) end
       return vec(a.X * b.X, a.Y * b.Y, a.Z * b.Z)
     end,
+    __div = function(a, b)
+      if type(b) == "number" then return vec(a.X / b, a.Y / b, a.Z / b) end
+      return vec(a.X / b.X, a.Y / b.Y, a.Z / b.Z)
+    end,
     __call = function(self) return self end,
     __index = function(t, k)
       if k == "Magnitude" then return math.sqrt(t.X * t.X + t.Y * t.Y + t.Z * t.Z) end
@@ -99,7 +103,10 @@ local function makeCF(x, y, z, look)
   return o
 end
 local CFrame = {}
-function CFrame.new(x, y, z) return makeCF(x, y, z) end
+function CFrame.new(x, y, z)
+  if type(x) == "table" and type(y) == "table" then return makeCF(x.X or 0, x.Y or 0, x.Z or 0) end
+  return makeCF(x, y, z)
+end
 function CFrame.Angles(rx, ry, rz) return { tag = "angles", rx = rx or 0, ry = ry or 0, rz = rz or 0 } end
 function CFrame.lookAt(a, b)
   local d = vec((b.X or 0) - (a.X or 0), (b.Y or 0) - (a.Y or 0), (b.Z or 0) - (a.Z or 0))
@@ -139,6 +146,7 @@ local function newInstance(class)
     if c == class then return true end
     if class == "Part" and c == "BasePart" then return true end
     if class == "Motor6D" and (c == "JointInstance" or c == "Instance") then return true end
+    if c == "GuiObject" and (class == "Frame" or class == "TextLabel" or class == "TextButton" or class == "ImageLabel" or class == "ImageButton" or class == "ScrollingFrame" or class == "TextBox") then return true end
     return c == "Instance"
   end
   function o:GetChildren() return self._children end
@@ -221,6 +229,12 @@ function Instance.new(class)
     o.Transform = BASE_CF
   end
   return o
+end
+
+local rawTypeof = typeof
+function typeof(v)
+  if type(v) == "table" and type(v.FindFirstChild) == "function" then return "Instance" end
+  return rawTypeof(v)
 end
 
 local function addPart(model, name, size, pos)
@@ -400,4 +414,14 @@ def talkbox_shim() -> str:
         "function talkRemote:FireServer(action) table.insert(self.sent, action) end",
     )
     assert "sent = {}" in shim
+    shim = shim.replace(
+        "local RS = {\n  WaitForChild",
+        "local RS = {\n  FindFirstChild = function(_, name) if name == \"HG_Talk\" then return talkRemote end return nil end,\n  WaitForChild",
+    )
+    assert "FindFirstChild = function(_, name) if name" in shim
+    shim = shim.replace(
+        "talkBox = function() return { x = 12, y = 402, w = 296, h = 110 } end,",
+        "talkBox = function(vp) return { x = 12, y = ((vp and vp.h) or 568) - 166, w = 296, h = 110 } end,",
+    )
+    assert "talkBox = function(vp) return" in shim
     return shim

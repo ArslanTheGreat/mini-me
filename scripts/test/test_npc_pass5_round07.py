@@ -39,7 +39,7 @@ fireHeartbeat(0)
 want(math.abs(leftHip.C0.RZ or 0) > 0.01, "idle still sways with nobody near, got " .. tostring(leftHip.C0.RZ))
 ACTIVE_PLAYERS = {
   { Character = { FindFirstChild = function(_, n)
-    if n == "HumanoidRootPart" then return { Position = root.Position + vec(2, 0, 0) } end
+    if n == "HumanoidRootPart" then return { IsA = function(_, c) return c == "BasePart" end, Position = root.Position + vec(2, 0, 0) } end
     return nil
   end } },
 }

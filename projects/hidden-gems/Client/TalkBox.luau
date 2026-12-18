@@ -147,7 +147,16 @@ local function shortName(text)
 	one = string.gsub(one, "^%s+", "")
 	one = string.gsub(one, "%s+$", "")
 	if tooLong(one, MAX_NAME) then
-		one = clipChars(one, MAX_NAME) .. "..."
+		local cut = clipChars(one, MAX_NAME)
+		local space = string.match(cut, "^(.*)%s")
+		if space and #space > 0 then
+			cut = space
+		end
+		cut = string.gsub(cut, "%s+$", "")
+		cut = string.gsub(cut, "[,;:]+$", "")
+		one = cut .. "..."
+	else
+		one = string.gsub(one, "[,;:]+$", "")
 	end
 	return one
 end
@@ -237,6 +246,7 @@ function TalkBox.hide()
 	box:SetAttribute("TalkWho", "")
 	box:SetAttribute("TalkSpeaker", "")
 	box:SetAttribute("TalkText", "")
+	box:SetAttribute("TalkClear", false)
 	if who then
 		who.Text = ""
 	end
@@ -563,6 +573,8 @@ local function watch()
 			end
 		end)
 	end
+	-- Pass 21 round 19: re-place the open box when the viewport changes.
+	place()
 	local vp = viewport()
 	-- Pass 17 round 13: guard the layout calls inside pcall so corrupt layout data cannot error the watch loop.
 	local okLayout, mine, bar, guide, bag = pcall(function()

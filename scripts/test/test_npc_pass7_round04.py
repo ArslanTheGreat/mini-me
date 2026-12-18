@@ -38,7 +38,7 @@ fireHeartbeat(0)
 local far = math.abs(shoulder.C0.RZ or 0)
 ACTIVE_PLAYERS = {
   { Character = { FindFirstChild = function(_, n)
-    if n == "HumanoidRootPart" then return { Position = root.Position + vec(2, 0, 0) } end
+    if n == "HumanoidRootPart" then return { IsA = function(_, c) return c == "BasePart" end, Position = root.Position + vec(2, 0, 0) } end
     return nil
   end } },
 }

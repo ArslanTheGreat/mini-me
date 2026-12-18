@@ -30,7 +30,7 @@ People.stand(model, CFrame.lookAt(Vector3.new(0, 3, 0), Vector3.new(0, 3, -10)))
 local root = model:FindFirstChild("HumanoidRootPart")
 ACTIVE_PLAYERS = {
   { Character = { FindFirstChild = function(_, n)
-    if n == "HumanoidRootPart" then return { Position = root.Position + vec(2, 6, 0) } end
+    if n == "HumanoidRootPart" then return { IsA = function(_, c) return c == "BasePart" end, Position = root.Position + vec(2, 6, 0) } end
     return nil
   end } },
 }
@@ -38,7 +38,7 @@ fireHeartbeat(0.2)
 want(math.abs(root.CFrame.LookVector.X) < 0.1, "stander must not turn to a player above, got X " .. tostring(root.CFrame.LookVector.X))
 ACTIVE_PLAYERS = {
   { Character = { FindFirstChild = function(_, n)
-    if n == "HumanoidRootPart" then return { Position = root.Position + vec(2, 0, 0) } end
+    if n == "HumanoidRootPart" then return { IsA = function(_, c) return c == "BasePart" end, Position = root.Position + vec(2, 0, 0) } end
     return nil
   end } },
 }

@@ -26,7 +26,6 @@ NpcTalk.dressed = 0
 
 NpcTalk.LINES = {
 -- Pass 20 round 12: every fallback role has a full three-line exchange, each line at most 46 letters.
-NpcTalk.LINES = {
 	smith = { "Iron wants a slow hand.", "Swing fast and you lose the edge.", "Bring me a core and I will show you." },
 	shopkeeper = { "Good ore buys good gear.", "Bring me a core and we will talk.", "Shards first. Then the good gear." },
 	queue = { "We wait our turn.", "The board calls us when it is ready.", "No one jumps the line in Wellmouth." },
@@ -56,10 +55,30 @@ local function safeCount(value: any): number
 	return math.floor(value)
 end
 
+local function lineTooLong(text: string, limit: number): boolean
+	local n = utf8.len(text)
+	if n == nil then
+		return #text > limit
+	end
+	return n > limit
+end
+
+local function clipLineChars(text: string, limit: number): string
+	local n = utf8.len(text)
+	if n == nil or n <= limit then
+		return text
+	end
+	local stop = utf8.offset(text, limit + 1)
+	if not stop then
+		return text
+	end
+	return string.sub(text, 1, stop - 1)
+end
+
 local function clipLine(value: any): string
 	local line = trim(tostring(value or ""))
-	if #line > NpcTalk.MAX_LINE then
-		local cut = string.sub(line, 1, NpcTalk.MAX_LINE - 1)
+	if lineTooLong(line, NpcTalk.MAX_LINE) then
+		local cut = clipLineChars(line, NpcTalk.MAX_LINE - 1)
 		local space = string.match(cut, "^(.*)%s")
 		if space and space ~= "" then
 			cut = space
@@ -73,7 +92,7 @@ local function clipLine(value: any): string
 			line = cut .. "."
 		end
 	end
-	if #line <= NpcTalk.MAX_LINE then
+	if not lineTooLong(line, NpcTalk.MAX_LINE) then
 		local tail = string.gsub(line, "[,;:]+$", "")
 		if tail ~= line then
 			-- Pass 12 round 10: trim spaces left before the stripped punctuation before adding a period.
@@ -184,7 +203,9 @@ local function isPerson(model): boolean
 	if string.sub(model.Name, 1, 5) == "Girl_" then
 		return false
 	end
-	if model:GetAttribute("PersonName") == nil and not inTownFolk(model) then
+	local attrName = model:GetAttribute("PersonName")
+	local blankName = type(attrName) == "string" and attrName ~= "" and trim(attrName) == ""
+	if (model:GetAttribute("PersonName") == nil and not inTownFolk(model)) or (blankName and not inTownFolk(model)) then
 		return false
 	end
 	-- Pass 19 round 10: guard the parent Name and Parent reads inside pcall.
@@ -218,14 +239,26 @@ end
 
 -- The real name to reveal in the talk box after the player presses Talk.
 local function nameFor(model): string
-	local attr = model:GetAttribute("PersonName")
+	-- Pass 21 round 09: guard the PersonName attribute read.
+	local okAttr, attr = pcall(function()
+		return model:GetAttribute("PersonName")
+	end)
+	if not okAttr then
+		attr = nil
+	end
 	if type(attr) == "string" then
 		local shown = trim(attr)
 		if shown ~= "" then
 			return shown
 		end
 	end
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	-- Pass 21 round 13: guard the Humanoid lookup in nameFor.
+	local okHuman, humanoid = pcall(function()
+		return model:FindFirstChildOfClass("Humanoid")
+	end)
+	if not okHuman then
+		humanoid = nil
+	end
 	-- Pass 19 round 8: read the humanoid DisplayName inside pcall.
 	local okDisplay, displayName = pcall(function()
 		return humanoid and humanoid.DisplayName or ""
@@ -328,7 +361,10 @@ function NpcTalk.start()
 		return remote:IsA("RemoteEvent")
 	end)
 	if remote and (not okRemote or not isRemote) then
-		remote:Destroy()
+		-- Pass 21 round 10: a malformed old remote cannot stop talk setup.
+		pcall(function()
+			remote:Destroy()
+		end)
 		remote = nil
 	end
 	if not remote then
@@ -432,6 +468,46 @@ function NpcTalk.start()
 					else
 						child:Destroy()
 					end
+				end
+			end
+			-- Pass 21 round 06: reuse a nested HG_TalkPrompt and destroy leftovers.
+			local nestedPrompts = {}
+			local okDesc, desc = pcall(function()
+				return model:GetDescendants()
+			end)
+			if not okDesc or type(desc) ~= "table" then
+				desc = {}
+			end
+			for _, d in ipairs(desc) do
+				local okNested, isNested = pcall(function()
+					return d:IsA("ProximityPrompt")
+				end)
+				if d ~= prompt and d.Name == "HG_TalkPrompt" then
+					if okNested and isNested then
+						table.insert(nestedPrompts, d)
+					else
+						pcall(function()
+							d:Destroy()
+						end)
+					end
+				end
+			end
+			for _, d in ipairs(nestedPrompts) do
+				if prompt == nil then
+					pcall(function()
+						d.Parent = model
+					end)
+					if d.Parent == model then
+						prompt = d
+					else
+						pcall(function()
+							d:Destroy()
+						end)
+					end
+				else
+					pcall(function()
+						d:Destroy()
+					end)
 				end
 			end
 			if not prompt then

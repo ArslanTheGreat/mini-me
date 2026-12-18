@@ -1,3 +1,129 @@
+### [2026-12-18 12:25 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 20: DeepWell.buildGirl stores sanitized string girl attributes (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round20.py` failed first then passed; BETA fix: DeepWell.buildGirl stores sanitized string girl attributes. Map copy matches; proof `captures/npc-audit-pass21/round-20/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:24 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 19: TalkBox re-places an open box when the viewport changes (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round19.py` failed first then passed; BETA fix: TalkBox.watch re-places an open box when the viewport changes. Map copy matches; proof `captures/npc-audit-pass21/round-19/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:23 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 18: DeepWell.pulse guards ring colour reads, writes and delayed restore (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round18.py` failed first then passed; BETA fix: DeepWell.pulse guards ring colour reads, writes and delayed restore inside pcall. Map copy matches; proof `captures/npc-audit-pass21/round-18/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:22 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 17: DeepWell.cheer rejects non-string ids and guards the attribute write (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round17.py` failed first then passed; BETA fix: DeepWell.cheer rejects non-string ids and guards the CheerUntil write inside pcall. Map copy matches; proof `captures/npc-audit-pass21/round-17/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:21 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 16: TownFolk.cacheDoors guards the workspace descendant scan (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round16.py` failed first then passed; BETA fix: TownFolk.cacheDoors guards the workspace descendant scan inside pcall. Map copy matches; proof `captures/npc-audit-pass21/round-16/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:20 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 15: TownFolk.clearAt guards the overlap query and fails closed (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round15.py` failed first then passed; BETA fix: TownFolk.clearAt guards the overlap query inside pcall and fails closed. Map copy matches; proof `captures/npc-audit-pass21/round-15/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:19 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 14: TownFolk.floorAt guards the workspace raycast (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round14.py` failed first then passed; BETA fix: TownFolk.floorAt guards workspace:Raycast inside pcall. Map copy matches; proof `captures/npc-audit-pass21/round-14/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:18 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 13: NpcTalk.nameFor guards the Humanoid lookup (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round13.py` failed first then passed; BETA fix: NpcTalk.nameFor guards the Humanoid lookup inside pcall. Map copy matches; proof `captures/npc-audit-pass21/round-13/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:17 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 12: People heartbeat reads the live root Position inside pcall and uses that anchor for gaps and recovery (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round12.py` failed first then passed; BETA fix: People heartbeat reads the live root Position inside pcall and uses that anchor for waypoint gaps and recovery. Map copy matches; proof `captures/npc-audit-pass21/round-12/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:16 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 11: People.nearWalker guards the other walker Position read (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round11.py` failed first then passed; BETA fix: People.nearWalker reads the other walker root Position inside pcall. Map copy matches; proof `captures/npc-audit-pass21/round-11/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:15 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 10: NpcTalk guards destroying a malformed wrong-class old remote (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round10.py` failed first then passed; BETA fix: NpcTalk.start guards destroying a malformed wrong-class old remote inside pcall. Map copy matches; proof `captures/npc-audit-pass21/round-10/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:14 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 09: NpcTalk.nameFor guards the PersonName attribute read (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round09.py` failed first then passed; BETA fix: NpcTalk.nameFor guards the PersonName attribute read inside pcall. Map copy matches; proof `captures/npc-audit-pass21/round-09/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:13 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 08: NpcTalk.clipLine measures UTF-8 characters, not bytes (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round08.py` failed first then passed; BETA fix: NpcTalk.clipLine counts UTF-8 characters, not bytes. Map copy matches; proof `captures/npc-audit-pass21/round-08/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:12 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 07: People ignores a legacy boolean HG_TalkHold instead of freezing the walker (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round07.py` failed first then passed; BETA fix: People ignores a legacy boolean HG_TalkHold true instead of freezing a walker forever. Map copy matches; proof `captures/npc-audit-pass21/round-07/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:11 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 06: NpcTalk reuses and moves nested talk prompts and destroys extras (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round06.py` failed first then passed; BETA fix: NpcTalk.start reuses and moves a nested HG_TalkPrompt onto the model and destroys extras. Map copy matches; proof `captures/npc-audit-pass21/round-06/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:10 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 05: TalkBox.hide clears the TalkClear layout flag (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round05.py` failed first then passed; BETA fix: TalkBox.hide clears TalkClear to false. Map copy matches; proof `captures/npc-audit-pass21/round-05/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:09 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 04: TalkBox shortName drops trailing comma, semicolon and colon (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round04.py` failed first then passed; BETA fix: TalkBox.shortName drops trailing comma, semicolon and colon. Map copy matches; proof `captures/npc-audit-pass21/round-04/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:08 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 03: TalkBox shortName breaks long names at a word boundary (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round03.py` failed first then passed; BETA fix: TalkBox.shortName breaks a long speaker name at a word boundary. Map copy matches; proof `captures/npc-audit-pass21/round-03/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:07 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 02: NpcTalk rejects a blank PersonName outside TownFolk (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round02.py` failed first then passed; BETA fix: NpcTalk.isPerson rejects a whitespace-only PersonName outside TownFolk while keeping empty-string fallback names. Map copy matches; proof `captures/npc-audit-pass21/round-02/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:06 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 round 01: NpcTalk parses cleanly and walker speed clamps to 24 (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass21_round01.py` failed first then passed; BETA fix: Removed the duplicate NpcTalk.LINES = { line and restored the walkLoop safeWalkSpeed clamp; repaired stale Luau test shims and old mocks without weakening assertions. Map copy matches; proof `captures/npc-audit-pass21/round-01/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 12:05 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 started on main a895a9832: 20 fresh TEST ONLY rounds on NpcTalk, People, TownFolk, DeepWell and TalkBox, BETA and map copies**
+
+Pass 21 is free after pass 20 closed (`docs/NPC-AUDIT-PASS20.md`); no closed pass overwritten. Rules kept: R6 only, joint C0 only, never Right Shoulder.Transform, no R15, movement stays closed, SAVE-LOCK read only, Boofy 13 read-only files and protected Pickaxe.luau untouched, no save, no publish.
+
 ### [2026-12-18 11:40 CST] FROM: BUCK
 
 **claim holds; card look pass 18 closed on the repo side: 20 rounds in GirlCardsClient and GirlCompanions, missing pin helper added, Play backlog annotated (TEST ONLY)**
