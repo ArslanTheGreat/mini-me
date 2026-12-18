@@ -99,9 +99,14 @@ function PickaxeTiers.forPick(pick): any
 	end
 	local best = PickaxeTiers.tiers[1]
 	for _, tier in ipairs(PickaxeTiers.tiers) do
-		if n >= tier.pick then
+		-- Pass 44 round 1: a non-table tier entry or non-number pick must not be compared.
+		if type(tier) == "table" and type(tier.pick) == "number" and n >= tier.pick then
 			best = tier
 		end
+	end
+	-- Pass 44 round 1: a non-table best entry must not be returned as a tier.
+	if type(best) ~= "table" then
+		return nil
 	end
 	return best
 end
