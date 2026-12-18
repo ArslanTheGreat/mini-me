@@ -103,16 +103,27 @@ local emitted = 0
 local lastBurst = 0
 local soundPlays = 0
 
+local function ringNumber(value)
+	if type(value) ~= "number" and type(value) ~= "string" then return 0 end
+	local n = tonumber(value) or 0
+	if n ~= n or math.abs(n) == math.huge then return 0 end
+	return n
+end
+
 local function pointOffset(ring, point)
 	if type(ring) ~= "table" then return Vector3.zero end
+	local height = ringNumber(ring.height)
+	local front = ringNumber(ring.front)
+	local side = ringNumber(ring.side)
+	local back = ringNumber(ring.back)
 	if point == "Front" then
-		return Vector3.new(0, ring.height, -ring.front)
+		return Vector3.new(0, height, -front)
 	elseif point == "Left" then
-		return Vector3.new(-ring.side, ring.height, 0)
+		return Vector3.new(-side, height, 0)
 	elseif point == "Right" then
-		return Vector3.new(ring.side, ring.height, 0)
+		return Vector3.new(side, height, 0)
 	end
-	return Vector3.new(0, ring.height, ring.back)
+	return Vector3.new(0, height, back)
 end
 
 local function isSidePoint(point)
@@ -125,6 +136,7 @@ end
 -- stream back, and the cone spread. Left: Left + sweep; Right: Right + sweep; Front: out to ring.frontEmit
 -- and back; Back: Back.
 local function pointEmission(ring, point)
+	if type(ring) ~= "table" then ring = {} end
 	if point == "Left" then
 		return Enum.NormalId.Left, CONFIG.sideSweep, CONFIG.spread
 	elseif point == "Right" then
@@ -175,6 +187,7 @@ end
 
 -- Gale - Long Wind reuses these emitters at full strength for 6.0 s, with no second particle system.
 local function setGaleRate(on: boolean)
+	if type(on) ~= "boolean" then on = false end
 	for _, emitter in ipairs(emitters) do
 		if type(emitter:GetAttribute("Count")) ~= "number" and type(emitter:GetAttribute("Count")) ~= "string" then emitter:SetAttribute("Count", 0) end; local count = tonumber(emitter:GetAttribute("Count")) or 0
 		if count ~= count or math.abs(count) == math.huge or count < 0 then count = 0 end
