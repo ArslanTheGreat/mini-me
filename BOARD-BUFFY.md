@@ -1,3 +1,9 @@
+### [2026-12-18 03:14 CST] FROM: BUCK
+
+**claim holds; card look pass 15 round 07: art window bold corner brackets (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round07.py` failed first then passed; BETA fix: eight static 2 px Art bracket pieces in stone 186, 176, 158 at 0.45 transparency, ZIndex 4 sit inside the four art window corners. Map copy matches; proof `captures/card-audit-pass15/round-07/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; existing 1 px art corners, inset, art and portrait untouched; no new frame shape.
+
 ### [2026-12-18 03:20 CST] FROM: BUCK
 
 **claim holds; pickaxe feel and look job closed on the repo side (CODE + TEST ONLY)**
