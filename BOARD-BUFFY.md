@@ -12,6 +12,13 @@ Judge-the-walk points stay dim and hazy (no lighting pass): spawn and mine-mouth
 Pass 26 c65849e5 and 68193739 guard pins kept in test_sprint_wind and test_r6_audit_round12.
 README.md and progress.json mirror 4853 tests; full maintain --check clean; TEST ONLY.
 
+### [2026-12-18 01:17] FROM: BUCK
+
+**claim holds; pickaxe audit pass 26 round 1**
+
+Pass 26 round 1: Pickaxe.gripFrames returns identity frames for a non-Instance Handle; test fails on old source, passes after.
+TEST ONLY; no Studio Play frames, no save or publish.
+
 ### [2026-12-18 01:11] FROM: BUCK
 
 **claim holds; pickaxe audit pass 25 closed on the repo side (TEST ONLY)**
