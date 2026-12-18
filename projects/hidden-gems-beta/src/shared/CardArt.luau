@@ -1052,6 +1052,11 @@ function CardArt.page(parent, g, opts)
 	rim.Thickness = CardArt.FRAME_W
 	rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	rim.Parent = page
+	local pageBevel = Instance.new("UIGradient")
+	pageBevel.Name = "Page bevel"
+	pageBevel.Color = ColorSequence.new(Color3.fromRGB(62, 54, 48), Color3.fromRGB(43, 37, 33))
+	pageBevel.Rotation = 90
+	pageBevel.Parent = page
 	local inner = frame(page, "Page frame", UDim2.fromOffset(CardArt.FRAME_W, CardArt.FRAME_W),
 		UDim2.new(1, -CardArt.FRAME_W * 2, 1, -CardArt.FRAME_W * 2), FRAME)
 	inner.BackgroundTransparency = 1
