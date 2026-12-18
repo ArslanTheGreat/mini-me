@@ -226,7 +226,7 @@ local function sampleR6Keys(keys, time: number)
 		return n
 	end
 	local function row(k)
-		return {
+		local out = {
 			pitch = math.clamp(angle(k.RightShoulder), -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG),
 			roll = angle(k.RightShoulderRoll),
 			rootPitch = math.clamp(angle(k.Waist), -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG),
@@ -236,6 +236,9 @@ local function sampleR6Keys(keys, time: number)
 			wrist = wristOf(k),
 			waist = angle(k.Waist),
 		}
+		-- Pass 24 round 3: a non-finite wrist angle from WRIST_DEG must read as 0, not NaN.
+		out.wrist = angle(out.wrist)
+		return out
 	end
 
 	local out
