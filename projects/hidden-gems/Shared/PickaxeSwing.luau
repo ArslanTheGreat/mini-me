@@ -245,6 +245,15 @@ local function measure(character, state, label: string)
 		or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
 		return
 	end
+	-- Pass 24 round 6: a non-finite Handle or hand CFrame must not write NaN proof attributes.
+	local handlePos = (handle :: BasePart).CFrame.Position
+	local handPos = (hand :: BasePart).CFrame.Position
+	if handlePos.X ~= handlePos.X or handlePos.Y ~= handlePos.Y or handlePos.Z ~= handlePos.Z
+		or handPos.X ~= handPos.X or handPos.Y ~= handPos.Y or handPos.Z ~= handPos.Z
+		or math.abs(handlePos.X) == math.huge or math.abs(handlePos.Y) == math.huge or math.abs(handlePos.Z) == math.huge
+		or math.abs(handPos.X) == math.huge or math.abs(handPos.Y) == math.huge or math.abs(handPos.Z) == math.huge then
+		return
+	end
 	-- Pass 156 measured the mesh: head at -X, butt at +X. The proof reads the head end at -X.
 	local headEnd = (handle :: BasePart).CFrame * Vector3.new(-(handle :: BasePart).Size.X * 0.5, 0, 0)
 	character:SetAttribute("HG_Handle" .. label, (handle :: BasePart).CFrame.Position)
