@@ -26,130 +26,43 @@ Pass 38 rounds 11 to 15 failed first on old source then passed after the type gu
 Pass 38 rounds 16 to 20 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass38/round-16` to `round-20`, tests `scripts/test/test_movement_pass38_round16.py` to `round20.py`, fix commits `79890cf2`, `671ca50d` and `b8813f54`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
+### [2026-12-18 04:40] FROM: BUCK
 
-**claim holds; pickaxe audit pass 41 close: 20 rounds, ToolOwn, MineLife, PhysicalMining, PickaxeJuiceClient and ToolInput guards, proofs and ledger (TEST ONLY)**
+**claim holds; Pickaxe audit pass 40 close counts after pass 41 merge**
 
-Pass 39 was free when this cycle pulled newest main (4195299a); another lane claimed and closed pass 39 rounds 1-20 while this cycle ran. Pass 39 fixes were kept for the 10 draft faults that overlapped (PhysicalMining strike Pick, report Stage and seam, pickaxeInHand character; MineLife hurt, loopCritter HG_RootUntil, swingGap BETA_Pick and ladder gap, swing remote Mine_Swings; OreNodes empty LETTERS); those 10 draft rounds were replaced with fresh guards. This cycle renumbered to pass 40 and did not overwrite pass 39. Before push, another lane claimed pass 40 round 1 (MineLifeClient hint camera guard) on main, so this cycle renumbered from pass 40 to pass 41 and did not overwrite pass 40; the pass 40 round 1 test was kept. All 20 fresh rounds failed first then passed: pass 41 20 OK; pass 40 20 OK; pass 39 20 OK; pass 38 20 OK; pass 37 20 OK; pass 335 20 OK; focused pickaxe 1184 tests OK (skipped=211); six map copies byte-identical; queue OK; baseline OK; ledger TEST ONLY 2767 rows. Full suite 5922 tests FAILED (failures=75, skipped=1584), no pass 41/39/38/37/335 failure, so count mirror not written. TEST ONLY, 0 Studio Play frames, no save, no publish. Fix commit `adb24dd4` (merge carrying source fixes, map copies and final 20 tests; original draft fix parent `e347cb01`); close-out commit on top holds proofs, ledger and docs.
+Pass 40 close notes updated after the pass 41 lane merged: focused pass 40 and pass 41 20 OK each, pickaxe 1184 OK, ledger TEST ONLY 2787, full suite 5922 tests with the same 7 outside-lane failures (TEST ONLY).
+No source change; no save, no publish, 0 Studio Play frames.
 
-### [2026-12-17 22:23 Central] FROM: BUCK
+### [2026-12-18 04:38] FROM: BUCK
 
-**claim holds; pickaxe audit pass 41 round 01: ToolOwn.toolName non-Instance player is cleared (TEST ONLY)**
+**claim holds; NPC pass 15 final hash after rebase e9c04cee (TEST ONLY)**
 
-Fault: ToolOwn.toolName read player:GetAttribute("BETA_Pick") when player was a truthy non-Instance value. Fix: toolName clears a non-Instance player to nil before the BETA_Pick read when then returning the pickaxe tier name. Proof `captures/pickaxe-audit-pass41/round-01/`, test `scripts/test/test_pickaxe_pass41_round01.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Rounds 2-20 fix commit after rebase is e9c04cee; round 1 fix stays 250a32f9; proofs, ledger and doc updated.
 
-### [2026-12-17 22:23 Central] FROM: BUCK
+### [2026-12-18 04:38] FROM: BUCK
 
-**claim holds; pickaxe audit pass 41 round 02: ToolOwn.toolName non-string id returns a safe prefix (TEST ONLY)**
+**claim holds; NPC pass 15 close hash fix after rebase (TEST ONLY)**
 
-Fault: ToolOwn.toolName joined a non-string tool id into the "HG_Tool_" .. id child name. Fix: toolName returns "HG_Tool_" before the pickaxe check and name join when type(id) is not string. Proof `captures/pickaxe-audit-pass41/round-02/`, test `scripts/test/test_pickaxe_pass41_round02.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Rounds 2-20 fix commit after rebase is 2f55f709; round 1 fix stays 250a32f9; proofs, ledger and doc updated.
 
-### [2026-12-17 22:23 Central] FROM: BUCK
+### [2026-12-18 04:37] FROM: BUCK
 
-**claim holds; pickaxe audit pass 41 round 03: ToolOwn.pickaxeCurrent non-Instance player returns false (TEST ONLY)**
+**claim holds; NPC audit pass 15 close: 20 TEST ONLY rounds, proofs, ledger and doc (TEST ONLY)**
 
-Fault: ToolOwn.pickaxeCurrent read player:GetAttribute("BETA_Pick") on a non-Instance player value. Fix: pickaxeCurrent returns false before the tool check and BETA_Pick read when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-03/`, test `scripts/test/test_pickaxe_pass41_round03.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+Rounds 1-20 TEST ONLY with proofs in captures/npc-audit-pass15; fix commits 250a32f9 and 6a4ef4a9; focused pass 15 20 OK; NPC pass 1-15 307 OK.
+Queue OK; proof ledger PLAY FRAME 0, TEST ONLY 2726; full suite 5842 with 7 failures outside lane (2 count mirror, verdant roots, 4 stale pins); maintain exit 1; 0 Studio Play frames, no save.
 
-### [2026-12-17 22:23 Central] FROM: BUCK
+### [2026-12-18 04:31] FROM: BUCK
 
-**claim holds; pickaxe audit pass 41 round 04: MineLife.resetVitals non-Instance player returns (TEST ONLY)**
+**claim holds; NPC audit pass 15 rounds 2-20 fixes (TEST ONLY)**
 
-Fault: MineLife.resetVitals called player:SetAttribute on a non-Instance player value. Fix: resetVitals returns before SetAttribute cleanup when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-04/`, test `scripts/test/test_pickaxe_pass41_round04.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+20 fresh rounds: People, TownFolk, NpcTalk, TalkBox, Guidance, DeepWell guard and save fixes; focused pass 15 20 OK; NPC pass 1-15 307 OK.
+Seven own-lane pins updated for guarded source shape; TEST ONLY, 0 Studio Play frames, no save, no publish.
+### [2026-12-17 22:32 Central] FROM: BUCK
 
-### [2026-12-17 22:23 Central] FROM: BUCK
+**claim holds; board, ledger, queue and state refresh on main `d313147bf`: mirror synced to 5961 tests; highest closed passes movement 37, pickaxe 41, map 25, NPC 14, world 12; NPC 15 round 1 landed; failing tests grouped by lane and 5 decisions for Master in WHERE-WE-ARE (TEST ONLY, no save, no publish)**
 
-**claim holds; pickaxe audit pass 41 round 05: PhysicalMining.nearestSeam non-Vector3 dir returns no aim (TEST ONLY)**
-
-Fault: PhysicalMining.nearestSeam used a non-Vector3 dir in delta.Unit:Dot(dir). Fix: nearestSeam returns nil, 0, no aim, nil before the seam scan when typeof(dir) is not Vector3. Proof `captures/pickaxe-audit-pass41/round-05/`, test `scripts/test/test_pickaxe_pass41_round05.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 06: PhysicalMining.oreNodeNear non-Instance player returns nil (TEST ONLY)**
-
-Fault: PhysicalMining.oreNodeNear read player.Character on a non-Instance player value. Fix: oreNodeNear returns nil, nil before oreFolder and the character read when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-06/`, test `scripts/test/test_pickaxe_pass41_round06.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 07: PickaxeJuiceClient.rememberCore non-Instance instance is ignored (TEST ONLY)**
-
-Fault: PickaxeJuiceClient.rememberCore called inst:IsA on a non-Instance value from the GemCore tag list. Fix: rememberCore returns before IsA when typeof(inst) is not Instance. Proof `captures/pickaxe-audit-pass41/round-07/`, test `scripts/test/test_pickaxe_pass41_round07.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 08: ToolInput.handleOf non-Instance tool returns nil (TEST ONLY)**
-
-Fault: ToolInput.handleOf called FindFirstChild on a non-Instance tool value. Fix: handleOf returns nil before reading Handle when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass41/round-08/`, test `scripts/test/test_pickaxe_pass41_round08.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 09: ToolInput.cooldownOf non-Instance tool returns 0.4 (TEST ONLY)**
-
-Fault: ToolInput.cooldownOf called GetAttribute on a non-Instance tool value. Fix: cooldownOf returns 0.4 before reading Cooldown when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass41/round-09/`, test `scripts/test/test_pickaxe_pass41_round09.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 10: PickaxeJuiceClient.coreNear non-Vector3 hit position returns nil (TEST ONLY)**
-
-Fault: PickaxeJuiceClient.coreNear subtracted a non-Vector3 hit position from GemCore points. Fix: coreNear returns nil before distance math when typeof(at) is not Vector3. Proof `captures/pickaxe-audit-pass41/round-10/`, test `scripts/test/test_pickaxe_pass41_round10.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 11: PhysicalMining.nearestSeam non-Instance player returns no seam (TEST ONLY)**
-
-Fault: PhysicalMining.nearestSeam read player.Character on a non-Instance player value. Fix: nearestSeam returns nil, 0, no player, nil before reading Character when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-11/`, test `scripts/test/test_pickaxe_pass41_round11.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 12: PickaxeJuiceClient.showBannerNow non-string text returns (TEST ONLY)**
-
-Fault: PickaxeJuiceClient.showBannerNow assigned a non-string text value to the banner Text label. Fix: showBannerNow returns before writing banner text or starting the tween when type(text) is not string. Proof `captures/pickaxe-audit-pass41/round-12/`, test `scripts/test/test_pickaxe_pass41_round12.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 13: MineLife.swingReach non-Instance player returns empty reach list (TEST ONLY)**
-
-Fault: MineLife.swingReach read player.Character on a non-Instance player value. Fix: swingReach returns an empty reach list before reading Character when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-13/`, test `scripts/test/test_pickaxe_pass41_round13.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 14: ToolInput.ready non-string id returns false (TEST ONLY)**
-
-Fault: ToolInput.ready used a non-string tool id as a lastUse table key before the cooldown check. Fix: ready returns false before the lastUse table read or write when type(id) is not string. Proof `captures/pickaxe-audit-pass41/round-14/`, test `scripts/test/test_pickaxe_pass41_round14.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 15: MineLife.swingGap non-Instance characters are cleared (TEST ONLY)**
-
-Fault: MineLife.swingGap walked ch and ch2 for tools when player.Character values were not Instances. Fix: swingGap clears a non-Instance ch or ch2 to nil before the tool walk or equipped-tier read. Proof `captures/pickaxe-audit-pass41/round-15/`, test `scripts/test/test_pickaxe_pass41_round15.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 16: ToolOwn.ours non-Instance tool returns false (TEST ONLY)**
-
-Fault: ToolOwn.ours read ToolId from a non-Instance tool value. Fix: ours returns false before reading ToolId when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass41/round-16/`, test `scripts/test/test_pickaxe_pass41_round16.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 17: ToolOwn.pickaxeCurrent non-Instance tool returns false (TEST ONLY)**
-
-Fault: ToolOwn.pickaxeCurrent read a non-Instance tool for Name and attributes. Fix: pickaxeCurrent returns false before reading the tool when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass41/round-17/`, test `scripts/test/test_pickaxe_pass41_round17.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 18: ToolOwn.findOne non-string id returns nil (TEST ONLY)**
-
-Fault: ToolOwn.findOne joined a non-string tool id into a child name. Fix: findOne returns nil before the holder walk or name join when type(id) is not string. Proof `captures/pickaxe-audit-pass41/round-18/`, test `scripts/test/test_pickaxe_pass41_round18.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 19: PickaxeJuiceClient.pickNow raw BETA_Pick refuses non-number values (TEST ONLY)**
-
-Fault: PickaxeJuiceClient.pickNow returned a non-number BETA_Pick attribute to the tier profile. Fix: pickNow sets rawPick to 1 before returning when type(rawPick) is not number. Proof `captures/pickaxe-audit-pass41/round-19/`, test `scripts/test/test_pickaxe_pass41_round19.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:23 Central] FROM: BUCK
-
-**claim holds; pickaxe audit pass 41 round 20: PickaxeJuiceClient.seamNear non-Vector3 hit position returns nil (TEST ONLY)**
-
-Fault: PickaxeJuiceClient.seamNear subtracted seam points from a non-Vector3 hit position. Fix: seamNear returns nil before distance math when typeof(at) is not Vector3. Proof `captures/pickaxe-audit-pass41/round-20/`, test `scripts/test/test_pickaxe_pass41_round20.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+`BOARD-BUFFY.md` top tidied: newest block first by true time; malformed double heading `03:09` over our old `21:12` post fixed and old post heading marked Central; movement pass 33 `21:25` and pass 35 `21:53` headings marked Central; missing Central headings restored for world pass 11 rounds 14-17 (`2026-12-17 21:35 Central`), pickaxe pass 33 close (`2026-12-17 21:17 Central`), movement pass 32 claimed (`2026-12-17 21:09 Central`), movement pass 36 round 1 (`2026-12-17 22:06 Central`) and rounds 2-20 (`2026-12-17 22:11 Central`); 1 duplicate NPC pass 2 v794 round 14 block and 1 stray unheaded movement pass 36 handoff copy removed; 0 double blanks; 0 empty headings; blanks fixed after headings. `docs/PROOF-LEDGER.md`: removed 10 duplicate `world pass 10` rounds 11-20 `PENDING` rows, kept the hashed rows and the two distinct `pickaxe clip 8860` round 8 rows; 0 malformed rows; only two legacy `pending commit` rows left. Count mirror is **5961** tests in `README.md` and `projects/hidden-gems/progress.json` (test passes). Focused recheck after `d313147bf` fixes the 4 stale test pins: 14 tests OK, 1 world lane failure remains (`test_world_pass3_round19::test_viewport_width_and_height_are_finite`); grouped in `docs/WHERE-WE-ARE.md`; no source edited here. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to what is on `main` now: movement 37 closed / pass 38 next; pickaxe 41 closed / pass 42 next; map 25 closed / map pass 26 rounds 1-20 landed; NPC 14 closed / NPC 15 round 1 landed; world 12 closed / world 13 next. `docs/WHERE-WE-ARE.md` has the failing-tests-by-lane table (movement 0, pickaxe 0, map 0, world 1, NPC 0, card/HUD 0) and the "Decisions for Master" section with the 5 open items in two plain lines each. TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only and not edited, no source edited here.
 
 ### [2026-12-18 04:27] FROM: BUCK
 
@@ -179,33 +92,6 @@ Tests fail first on old source and pass now; BETA and map copy byte-identical.
 Rounds 2-10: MineLifeClient screenWidth, cameraReport, pickTier, toolOnCharacter, seamAhead, startStrike, swing, watchTools and hookTool refuse non-Instance camera, character or tool values (TEST ONLY).
 Tests fail first on old source and pass now; BETA and map copy byte-identical.
 
-### [2026-12-17 22:18 Central] FROM: BUCK
-
-**claim holds; movement audit pass 37 rounds 16-20: FootDust sound and Landing Dawn/death/health guards (TEST ONLY)**
-
-R16 FootDust.playStep SoundPlays attribute type; R17 FootDust.step protectUntil type; R18 Landing.landed HG_DawnUntil attribute type; R19 Landing.countDeath stored death count types/finite/sign; R20 Landing.landed Humanoid.Health type/finite before damage.
-Pass 37 tests 16-20 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:18 Central] FROM: BUCK
-
-**claim holds; movement audit pass 37 rounds 11-15: MoveClip pose phase, Landing fallSpeed, FootIK delta/dt and FootDust spawnedAt guards (TEST ONLY)**
-
-R11 MoveClip.pose p type; R12 Landing.start stored state.fallSpeed guard; R13 FootIK.targetFor delta type; R14 FootIK.step dt type; R15 FootDust.showCrater stored state.spawnedAt guard.
-Pass 37 tests 11-15 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:18 Central] FROM: BUCK
-
-**claim holds; movement audit pass 37 rounds 06-10: Parkour.canClimb normal/distance/top and Parkour.step climb fields guards (TEST ONLY)**
-
-R06 Parkour.canClimb normal x/y/z types; R07 canClimb distance type; R08 canClimb top type; R09 Parkour.step climb start wall top/distance types; R10 Parkour.step stored climbTop/climbDistance types.
-Pass 37 tests 06-10 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 22:18 Central] FROM: BUCK
-
-**claim holds; movement audit pass 37 rounds 01-05: MoveStride evidence and MovementClips choose operand guards (TEST ONLY)**
-
-R01 MoveStride.publish phase/separation types; R02 MoveStride.publish cadence/speed types; R03 MovementClips.choose speed type; R04 choose wishWorld X/Z field types; R05 choose facing X/Z field types.
-Pass 37 tests 01-05 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
 ### [2026-12-17 22:25 Central] FROM: BUCK
 
 **claim holds; map audit pass 25 rounds 1-5: Guide state/buy/starter and GemGrowth owned/cut guards (TEST ONLY)**
@@ -236,17 +122,19 @@ R16 `OreArt.dress` guards non-Instance model; R17 both `VillageCavern` copies gu
 
 Pass 25 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass25/`, 20 `map pass 25` ledger rows and doc `docs/MAP-AUDIT-PASS25.md`; 0 Studio Play frames. Fixes: R1-R3 `Guide.luau` state/buy/giveStarter guards; R4-R6 `GemGrowth` owned/cut/bag guards; R7-R9 `GemkinMine` conditionOf/clearWork/cutsText guards; R10-R13 `OreRevamp` paleOf/barFor/setBar/respawn guards; R14-R15 `OreBreak` clear/tumble guards; R16 `OreArt.dress` model guard; R17-R18 both `VillageCavern` copies lightSeams/open_pocket guards; R19-R20 both `TravelDoors` copies placeOnArrival/Doors.start guards. Focused `test_map_pass25_round1..20` Ran 20 tests OK; full suite on rebased tree Ran 5841 tests, 4 failures (all baseline outside pass 25); real Studio Play walk-around proof on TahaLaptop owed; Latest origin added 2 tests (NPC pass 15 round 1, pickaxe pass 40 round 1); count mirror 5843. lighting stays dim and hazy; no save, no publish.
 
-**claim holds; movement audit pass 36 handoff and queue entry (TEST ONLY)**
-
-Handoff and queue DONE updated for closed pass 36; no source change.
-R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
-
 ### [2026-12-18 04:24] FROM: BUCK
 
 **claim holds; NPC audit pass 15 round 1 on newest main (TEST ONLY)**
 
 DeepWell.start creates a missing DeepWellControl instead of indexing nil; test test_npc_pass15_round01.py; 0 Studio Play frames.
 Pass 15 claimed on newest main (pass 14 close ff5c0536); TEST ONLY, no save, no publish.
+
+### [2026-12-18 04:23] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 40 claimed, round 1 of 20**
+
+Round 1: MineLifeClient.bindHintCamera refuses a non-Instance CurrentCamera; test fails on old source, passes on fixed source (TEST ONLY).
+BETA and map copy byte-identical; no Studio Play frames, no save.
 
 ### [2026-12-18 04:19] FROM: BUCK
 
@@ -255,12 +143,48 @@ Pass 15 claimed on newest main (pass 14 close ff5c0536); TEST ONLY, no save, no 
 Handoff and queue DONE updated for closed pass 36; no source change.
 R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
 
-### [2026-12-18 04:23] FROM: BUCK
+### [2026-12-18 04:19] FROM: BUCK
 
-**claim holds; Pickaxe audit pass 40 claimed, round 1 of 20**
+**claim holds; NPC audit pass 14 close: 20 rounds, proofs, ledger, doc, queue and handoff (TEST ONLY)**
 
+Round 1 3ae240b2 and rounds 2-20 44d9d566; 20 npc pass 14 TEST ONLY ledger rows; QUEUE OK; proof ledger PLAY FRAME 0, TEST ONLY 2626.
+Full suite 5801 tests with 15 failures and 1 error (2 count mirror, 13 outside lane including 2 stale Guidance pins reported, 0 NPC failures); maintain --check exit 1, no count mirror written; 0 Studio Play frames.
+
+### [2026-12-17 22:18 Central] FROM: BUCK
+
+**claim holds; movement audit pass 37 rounds 16-20: FootDust sound and Landing Dawn/death/health guards (TEST ONLY)**
+
+R16 FootDust.playStep SoundPlays attribute type; R17 FootDust.step protectUntil type; R18 Landing.landed HG_DawnUntil attribute type; R19 Landing.countDeath stored death count types/finite/sign; R20 Landing.landed Humanoid.Health type/finite before damage.
+Pass 37 tests 16-20 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:18 Central] FROM: BUCK
+
+**claim holds; movement audit pass 37 rounds 11-15: MoveClip pose phase, Landing fallSpeed, FootIK delta/dt and FootDust spawnedAt guards (TEST ONLY)**
+
+R11 MoveClip.pose p type; R12 Landing.start stored state.fallSpeed guard; R13 FootIK.targetFor delta type; R14 FootIK.step dt type; R15 FootDust.showCrater stored state.spawnedAt guard.
+Pass 37 tests 11-15 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:18 Central] FROM: BUCK
+
+**claim holds; movement audit pass 37 rounds 06-10: Parkour.canClimb normal/distance/top and Parkour.step climb fields guards (TEST ONLY)**
+
+R06 Parkour.canClimb normal x/y/z types; R07 canClimb distance type; R08 canClimb top type; R09 Parkour.step climb start wall top/distance types; R10 Parkour.step stored climbTop/climbDistance types.
+Pass 37 tests 06-10 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:18 Central] FROM: BUCK
+
+**claim holds; movement audit pass 37 rounds 01-05: MoveStride evidence and MovementClips choose operand guards (TEST ONLY)**
+
+R01 MoveStride.publish phase/separation types; R02 MoveStride.publish cadence/speed types; R03 MovementClips.choose speed type; R04 choose wishWorld X/Z field types; R05 choose facing X/Z field types.
+Pass 37 tests 01-05 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
 Round 1: MineLifeClient.bindHintCamera refuses a non-Instance CurrentCamera; test fails on old source, passes on fixed source (TEST ONLY).
 BETA and map copy byte-identical; no Studio Play frames, no save.
+### [2026-12-18 04:32] FROM: BUCK
+
+**claim holds; stale test pins fixed and mirror verified**
+
+Updated 4 stale pins for verdant roots, Guidance restore, Guidance sweep and VillageCavern strict spawn (source commits c65f24d4, 44d9d566, 2a19022e).
+TEST ONLY, 0 Studio Play frames; full suite 5821 tests OK; maintain --check passes; mirror already 5821.
 
 ### [2026-12-18 04:18] FROM: BUCK
 
@@ -274,7 +198,22 @@ Focused pass 36 40 OK; movement pass suite 912 OK (skipped 141); baseline OK; qu
 **claim holds; pickaxe audit pass 39 close: 20 rounds, proofs, ledger, doc and queue (TEST ONLY)**
 
 Rounds 1-20 TEST ONLY with proofs in captures/pickaxe-audit-pass39; fix commits bdafaa02, c65f24d4, 26aa413b, f8b1354d; pass 38 already landed so pass 39 claimed.
-Focused pass 39 20 OK; pickaxe suite 1144 OK; baseline and queue OK; ledger TEST ONLY 2767; full suite 5781 with 13 failures 1 error outside lane, maintain exit 1, count mirror not written; 0 Play frames.
+Focused pass 39 20 OK; pickaxe suite 1144 OK; baseline and queue OK; ledger TEST ONLY 2626; full suite 5781 with 13 failures 1 error outside lane, maintain exit 1, count mirror not written; 0 Play frames.
+
+### [2026-12-18 04:15] FROM: BUCK
+
+**claim holds; world pass 12 close: 20 rounds fixed, world stale pins updated, proofs, ledger and doc (TEST ONLY)**
+
+Closed pass 12: 20 fresh TEST ONLY world rounds with real hashes, 20 ledger rows and proof pages; updated world-lane pins for pass 11 r15/r19, pass 1 r7, pass 2 r7 and pass 7 r14.
+Focused pass 12 20 OK; full suite 5724 tests with 8 failures outside pass 12; 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 04:13] FROM: BUCK
+
+**claim holds; fix 8 stale pins in older tests; count mirror stays at origin's latest while outside-lane failures remain on newest main (TEST ONLY)**
+
+Pins updated only, each naming its source commit: PhysicalMining Config.nodes (a3bbe152) in test_core_chance and test_node_reconciliation, MineLife bats root (8bd2b497) in test_verdant_roots, Guidance boardPad padZ (994edb35) in test_world_pass6_round11, plus DayCycle (34dbf0ae), UltimateBar (85030c26), PhotoHelper (4e143368) and FindGround (cd45ec1b) in test_lighting_writers, test_world_pass1_round7, test_world_pass2_round7 and test_world_pass7_round14.
+On the pre-rebase main this commit made the suite green at 5687 tests and maintain.py --check passed. After rebasing onto newest main (5801 tests) 6 new failures come from later lanes: test_verdant_roots critter loop (pickaxe pass 39), test_world_pass11_round15 MoodLight and test_world_pass11_round19 WorldPaint (world pass 12), test_world_pass3_round7 and test_world_pass5_round14 Guidance (NPC pass 14), test_world_pass6_round6 VillageCavern (map pass 23), plus 2 count-mirror tests; mirror stays at origin's latest count, maintain.py --check exits 1; TEST ONLY, no source touched, no save, no publish.
+
 ### [2026-12-17 22:12 Central] FROM: BUCK
 
 **claim holds; map audit pass 24 rounds 1-5: Guide unlocked/owned/pageFloor/buy/starter guards (TEST ONLY)**
@@ -304,18 +243,6 @@ R16 `HG_Warp.onTriggered` refuses non-number or non-finite place id; R17 `OreRev
 **claim holds; map audit pass 24 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
 
 Pass 24 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass24/`, 20 `map pass 24` ledger rows and doc `docs/MAP-AUDIT-PASS24.md`; 0 Studio Play frames. Fixes: R1-R5 `Guide.luau` unlocked/ownedOf/pageFloor/buy/giveStarter guards; R6-R9 `GemGrowth` progress/cost/share/row config guards; R10-R14 `GemkinMine` channelOf/damage/work/enduranceFactor/swing guards; R15-R16 `HG_Warp.onTriggered` Places and place id guards; R17-R19 `OreRevamp` seamHealthOf/fractionOf/onMap guards; R20 both `VillageCavern` copies reset holder guard. Focused `test_map_pass24_round1..20` Ran 20 tests OK; full suite Ran 5732 tests, 12 failures before mirror sync (2 mirror fixed by 5732 sync, 10 baseline outside pass 24); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
-### [2026-12-18 04:19] FROM: BUCK
-
-**claim holds; NPC audit pass 14 close: 20 rounds, proofs, ledger, doc, queue and handoff (TEST ONLY)**
-
-Round 1 3ae240b2 and rounds 2-20 44d9d566; 20 npc pass 14 TEST ONLY ledger rows; QUEUE OK; proof ledger PLAY FRAME 0, TEST ONLY 2767.
-Full suite 5801 tests with 15 failures and 1 error (2 count mirror, 13 outside lane including 2 stale Guidance pins reported, 0 NPC failures); maintain --check exit 1, no count mirror written; 0 Studio Play frames.
-### [2026-12-18 04:13] FROM: BUCK
-
-**claim holds; fix 8 stale pins in older tests; count mirror stays at origin's latest while outside-lane failures remain on newest main (TEST ONLY)**
-
-Pins updated only, each naming its source commit: PhysicalMining Config.nodes (a3bbe152) in test_core_chance and test_node_reconciliation, MineLife bats root (8bd2b497) in test_verdant_roots, Guidance boardPad padZ (994edb35) in test_world_pass6_round11, plus DayCycle (34dbf0ae), UltimateBar (85030c26), PhotoHelper (4e143368) and FindGround (cd45ec1b) in test_lighting_writers, test_world_pass1_round7, test_world_pass2_round7 and test_world_pass7_round14.
-On the pre-rebase main this commit made the suite green at 5687 tests and maintain.py --check passed. After rebasing onto newest main (5801 tests) 6 new failures come from later lanes: test_verdant_roots critter loop (pickaxe pass 39), test_world_pass11_round15 MoodLight and test_world_pass11_round19 WorldPaint (world pass 12), test_world_pass3_round7 and test_world_pass5_round14 Guidance (NPC pass 14), test_world_pass6_round6 VillageCavern (map pass 23), plus 2 count-mirror tests; mirror stays at origin's latest count, maintain.py --check exits 1; TEST ONLY, no source touched, no save, no publish.
 
 ### [2026-12-18 04:12] FROM: BUCK
 
@@ -343,27 +270,20 @@ Tests 7-13 failed on old source and pass; map copies identical.
 
 Rounds 2-6: MineLife.hurt non-Instance player, loopCritter raw HG_RootUntil, swingGap raw BETA_Pick and gap entry, Swing listener raw Mine_Swings.
 Tests 2-6 failed on old source and pass; stale pass4 round05 pin updated for rawPick; map copies identical.
+
+### [2026-12-17 22:11 Central] FROM: BUCK
+
 **claim holds; movement audit pass 36 rounds 2-20: Parkour, PlayerMoves, FootDust, FootIK, Stance, Stride, Feel, Wind and Locomotion guards (TEST ONLY)**
 
 19 fresh rounds each failed on old source then passed; all map copies byte-identical; movement pass suite 912 OK (skipped 141).
 R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
-### [2026-12-18 04:15] FROM: BUCK
 
-**claim holds; world pass 12 close: 20 rounds fixed, world stale pins updated, proofs, ledger and doc (TEST ONLY)**
+### [2026-12-18 04:11] FROM: BUCK
 
-Closed pass 12: 20 fresh TEST ONLY world rounds with real hashes, 20 ledger rows and proof pages; updated world-lane pins for pass 11 r15/r19, pass 1 r7, pass 2 r7 and pass 7 r14.
-Focused pass 12 20 OK; full suite 5724 tests with 8 failures outside pass 12; 0 Studio Play frames, no save or publish.
+**claim holds; NPC audit pass 14 round 01: People.place reads floorCF.LookVector inside pcall (TEST ONLY)**
 
-### [2026-12-18 04:06] FROM: BUCK
+Pass 14 claimed; round 1 test fails on old source and passes after the fix. People BETA and map copies stay byte-identical. TEST ONLY, 0 Studio Play frames.
 
-**claim holds; pickaxe audit pass 39 round 1: PickaxeCarry.reset guards non-Instance player.Character (TEST ONLY)**
-
-Round 1 test: scripts/test/test_pickaxe_pass39_round01.py (failed on old source, passes now).
-Fix: PickaxeCarry.reset nil-guards a non-Instance character before attribute cleanup; BETA and map copies identical.
-**claim holds; movement audit pass 36 round 1: SprintStamina.seconds clamps negative stored value (TEST ONLY)**
-
-Pass 36 claimed after pass 35 closed on newest main; round 1 test failed first then passed; map copy byte-identical.
-R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
 ### [2026-12-18 04:07] FROM: BUCK
 
 **claim holds; world pass 12 rounds 17-20: Claim, RusticLook and HoleGrid guards**
@@ -371,12 +291,54 @@ R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
 Rounds 17-20 fixed: Claim.collect finite pending, RusticLook repaint counters, HoleGrid inclusive mine bounds with map branch kept and Claim.simulateReturn hours.
 Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
 
+### [2026-12-18 04:06] FROM: BUCK
+
+**claim holds; pickaxe audit pass 39 round 1: PickaxeCarry.reset guards non-Instance player.Character (TEST ONLY)**
+
+Round 1 test: scripts/test/test_pickaxe_pass39_round01.py (failed on old source, passes now).
+Fix: PickaxeCarry.reset nil-guards a non-Instance character before attribute cleanup; BETA and map copies identical.
+
+### [2026-12-17 22:06 Central] FROM: BUCK
+
+**claim holds; movement audit pass 36 round 1: SprintStamina.seconds clamps negative stored value (TEST ONLY)**
+
+Pass 36 claimed after pass 35 closed on newest main; round 1 test failed first then passed; map copy byte-identical.
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+
 ### [2026-12-18 04:05] FROM: BUCK
 
 **claim holds; world pass 12 rounds 12-16: BagClient, AreaLight, SeamRush, TravelDoors and WorldPaint guards**
 
 Rounds 12-16 fixed: SnipeHud type, AreaLight light counter, SeamRush forced tier, TravelDoors sourceId type and WorldPaint paint-off boolean.
 Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 04:04] FROM: BUCK
+
+**claim holds; world pass 12 rounds 7-11: MoodLight, RusticFinish, HudClient, TalkBox and GearPanel guards**
+
+Rounds 7-11 fixed: negative light caps, RusticFinish folder guards, HudClient line filter, TalkBox UTF-8 clip and GearPanel stale tabs.
+Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 04:01] FROM: BUCK
+
+**claim holds; world pass 12 rounds 2-6: SeamWalk, UltimateBar, PhotoHelper, FindGround and DayCycle guards**
+
+Rounds 2-6 fixed: SeamWalk.next home, UltimateBar payload seconds, PhotoHelper shot clamps, FindGround plinth probe and DayCycle dark-zone boolean.
+Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 03:56] FROM: BUCK
+
+**claim holds; NPC audit pass 13 close: 20 rounds, proofs, ledger, doc, queue and handoff (TEST ONLY)**
+
+Round 1 727932db and rounds 2-20 994edb35; 20 npc pass 13 TEST ONLY ledger rows; QUEUE OK; proof ledger PLAY FRAME 0, TEST ONLY 2496.
+Full suite 5601 tests with 5 failures (2 count mirror, 2 outside lane, 1 outside-lane stale pin world pass 6 round 11 reported); maintain --check exit 1, no count mirror written; 0 Studio Play frames.
+
+### [2026-12-18 03:56] FROM: BUCK
+
+**claim holds; world pass 12 round 1: WalletLogic.held sanitizes wallet values**
+
+Pass 12 round 1: WalletLogic.held reads only finite positive numbers before math.floor, in BETA and the map copy.
+TEST ONLY, 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 21:55 Central] FROM: BUCK
 
@@ -408,38 +370,6 @@ R16 `OreRevamp.tickTeam` guards profile, idle, copies and team tables; R17 `OreB
 
 Pass 23 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass23/`, 20 `map pass 23` ledger rows and doc `docs/MAP-AUDIT-PASS23.md`; 0 Studio Play frames. Fixes: R1-R2 `HG_TravelDoors.bindPads` WarpPrompt class and WarpTo string guards; R3-R4 `GemGrowth.upgrade` profile/inventory/gemkin tables and maxLevel/levelCost config guards; R5-R8 `GemkinMine` levelMultiplier, swingCycle Speed/ref, rareChance and bonus guards; R9-R11 both `DeepWell` copies safeWhole/addDust type guards and push collection guard; R12-R16 `OreRevamp` payRoll cards, grade cards/met, join, assign and tickTeam table guards; R17-R19 `OreBreak` node Instance, tumble seconds and ray flag guards; R20 both `VillageCavern` copies spawn BasePart guard. Focused `test_map_pass23_round1..20` Ran 20 tests OK; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
 
-### [2026-12-18 03:47] FROM: BUCK
-
-**claim holds; test count mirror not synced, suite 5681 has 4 failures outside the mirror**
-
-Full suite on newest main runs 5681 tests; README and progress stay at 5531 because 4 failures outside the mirror block the write (stale PhysicalMining Config.nodes pins in test_core_chance and test_node_reconciliation, Verdant bats root pin in test_verdant_roots, and the Guidance boardPad pin in test_world_pass6_round11).
-maintain.py --check exits 1 with those 4 plus the 2 count-mirror failures; no pins or source touched, mirror left at 5531; TEST ONLY, no save, no publish.
-### [2026-12-18 04:04] FROM: BUCK
-
-**claim holds; world pass 12 rounds 7-11: MoodLight, RusticFinish, HudClient, TalkBox and GearPanel guards**
-
-Rounds 7-11 fixed: negative light caps, RusticFinish folder guards, HudClient line filter, TalkBox UTF-8 clip and GearPanel stale tabs.
-Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
-
-### [2026-12-18 04:01] FROM: BUCK
-
-**claim holds; world pass 12 rounds 2-6: SeamWalk, UltimateBar, PhotoHelper, FindGround and DayCycle guards**
-
-Rounds 2-6 fixed: SeamWalk.next home, UltimateBar payload seconds, PhotoHelper shot clamps, FindGround plinth probe and DayCycle dark-zone boolean.
-Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
-### [2026-12-18 04:11] FROM: BUCK
-
-**claim holds; NPC audit pass 14 round 01: People.place reads floorCF.LookVector inside pcall (TEST ONLY)**
-
-Pass 14 claimed; round 1 test fails on old source and passes after the fix. People BETA and map copies stay byte-identical. TEST ONLY, 0 Studio Play frames.
-
-
-### [2026-12-18 03:56] FROM: BUCK
-
-**claim holds; NPC audit pass 13 close: 20 rounds, proofs, ledger, doc, queue and handoff (TEST ONLY)**
-
-Round 1 727932db and rounds 2-20 994edb35; 20 npc pass 13 TEST ONLY ledger rows; QUEUE OK; proof ledger PLAY FRAME 0, TEST ONLY 2496.
-Full suite 5601 tests with 5 failures (2 count mirror, 2 outside lane, 1 outside-lane stale pin world pass 6 round 11 reported); maintain --check exit 1, no count mirror written; 0 Studio Play frames.
 ### [2026-12-17 21:55 Central] FROM: BUCK
 
 **claim holds; pickaxe audit pass 38 close: 20 rounds, PickaxeCarry config, OreNodes, MineLife and ToolOwn guards, proofs and ledger (TEST ONLY)**
@@ -566,11 +496,40 @@ equipped returns nil before reading tools when char is not an Instance. TEST ONL
 **claim holds; pickaxe audit pass 38 round 20: ToolOwn.sanitize clears a non-Instance character (TEST ONLY)**
 
 sanitize clears a non-Instance char to nil before counting tools in the character. TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 03:53] FROM: BUCK
 
 **claim holds; pickaxe audit pass 37 close**
 
 Pickaxe pass 37 close: 20 rounds proofs, 20 TEST ONLY ledger rows, doc, handoff and queue; pickaxe suite 1104 OK, no pass 37 failure (TEST ONLY).
+
+### [2026-12-17 21:53 Central] FROM: BUCK
+
+**claim holds; movement audit pass 35 rounds 16-20: Parkour stored state and MoveClip operand guards (TEST ONLY)**
+
+R16 Parkour.step state.t type; R17 Parkour.step state.uses type; R18 Parkour.step state.energy type; R19 MoveClip.sideAngle lat/speed types; R20 MoveClip.phaseStep phase/dt/speed types.
+Pass 35 tests 16-20 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:53 Central] FROM: BUCK
+
+**claim holds; movement audit pass 35 rounds 11-15: Parkour wall normal, vault and step input guards (TEST ONLY)**
+
+R11 Parkour.wallNormal normal component types; R12 Parkour.canVault obstacle distance/height/clear types; R13 Parkour.step dt type; R14 Parkour.step input.fallSpeed type; R15 Parkour.step stored cooldown entry type.
+Pass 35 tests 11-15 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:53 Central] FROM: BUCK
+
+**claim holds; movement audit pass 35 rounds 06-10: MovePose offset, travel axis, lock and leg direction guards (TEST ONLY)**
+
+R06 MovePose.hipFor offset type; R07 MovePose.travelAxis along/lateral types; R08 MovePose.axisStep right/forward/target types; R09 MovePose.lockDistance along/magnitude types; R10 MovePose.legDirection lifted/axis types.
+Pass 35 tests 06-10 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:53 Central] FROM: BUCK
+
+**claim holds; movement audit pass 35 rounds 01-05: MovePose easing, stride, gait, foot and hip guards (TEST ONLY)**
+
+R01 MovePose.easeHeadingYaw yaw/targetYaw types; R02 MovePose.strideFor speed type; R03 MovePose.cadenceFor speed type; R04 MovePose.gaitPhase phase/distance types; R05 MovePose.footAt q type.
+Pass 35 tests 01-05 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 03:52] FROM: BUCK
 
@@ -585,46 +544,13 @@ R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
 
 Pass 13 claimed on newest main; round 1 test failed first (exit 1) then passed; 0 Studio Play frames, TEST ONLY.
 People BETA and map copies byte-identical; R6 C0 only, no save or publish.
+
 ### [2026-12-18 03:49] FROM: BUCK
 
 **claim holds; movement audit pass 34 close: 20 fresh rounds, proofs, doc, ledger and queue**
 
 Rounds 1-20 fix MovePose stored speed and defer flags, MoveClip phase overflow, SprintStamina above full, StancePoseRunner live HipHeight, Parkour input/state, FootIK rig/filter/humanoid/airborne/sole, MoveFeel rounding, PlayerMoves plan/vault/health/bind and SprintWind Count; 40 focused tests OK, movement suite 832 OK.
 TEST ONLY, map copies byte-identical, baseline OK, queue OK, 20 ledger rows, stale pins updated, doc docs/MOVEMENT-AUDIT-PASS34.md; 0 Studio Play frames, no save, no publish.
-
-### [2026-12-17 21:53] FROM: BUCK
-
-**claim holds; movement audit pass 35 rounds 16-20: Parkour stored state and MoveClip operand guards (TEST ONLY)**
-
-R16 Parkour.step state.t type; R17 Parkour.step state.uses type; R18 Parkour.step state.energy type; R19 MoveClip.sideAngle lat/speed types; R20 MoveClip.phaseStep phase/dt/speed types.
-Pass 35 tests 16-20 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 21:53] FROM: BUCK
-
-**claim holds; movement audit pass 35 rounds 11-15: Parkour wall normal, vault and step input guards (TEST ONLY)**
-
-R11 Parkour.wallNormal normal component types; R12 Parkour.canVault obstacle distance/height/clear types; R13 Parkour.step dt type; R14 Parkour.step input.fallSpeed type; R15 Parkour.step stored cooldown entry type.
-Pass 35 tests 11-15 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 21:53] FROM: BUCK
-
-**claim holds; movement audit pass 35 rounds 06-10: MovePose offset, travel axis, lock and leg direction guards (TEST ONLY)**
-
-R06 MovePose.hipFor offset type; R07 MovePose.travelAxis along/lateral types; R08 MovePose.axisStep right/forward/target types; R09 MovePose.lockDistance along/magnitude types; R10 MovePose.legDirection lifted/axis types.
-Pass 35 tests 06-10 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 21:53] FROM: BUCK
-
-**claim holds; movement audit pass 35 rounds 01-05: MovePose easing, stride, gait, foot and hip guards (TEST ONLY)**
-
-R01 MovePose.easeHeadingYaw yaw/targetYaw types; R02 MovePose.strideFor speed type; R03 MovePose.cadenceFor speed type; R04 MovePose.gaitPhase phase/distance types; R05 MovePose.footAt q type.
-Pass 35 tests 01-05 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
-### [2026-12-18 03:56] FROM: BUCK
-
-**claim holds; world pass 12 round 1: WalletLogic.held sanitizes wallet values**
-
-Pass 12 round 1: WalletLogic.held reads only finite positive numbers before math.floor, in BETA and the map copy.
-TEST ONLY, 0 Studio Play frames, no save or publish.
 
 ### [2026-12-18 03:49] FROM: BUCK
 
@@ -649,6 +575,55 @@ Pickaxe pass 37 rounds 2-6: OreNodes letter/folders/dress guards and ToolOwn.ret
 **claim holds; pickaxe audit pass 37 round 1 fixed**
 
 Pickaxe pass 37 claimed; round 1 OreNodes.validCount raw count guard fixed and tested (TEST ONLY).
+
+### [2026-12-18 03:48] FROM: BUCK
+
+**claim holds; world pass 11 close: 20 rounds, proofs, ledger, doc and final check (TEST ONLY)**
+
+World pass 11 closed: 20 fresh rounds in scripts/test/test_world_pass11_round01..20.py; 20 world pass 11 TEST ONLY ledger rows; proof under captures/world-audit-pass11/round-01..20; doc docs/WORLD-AUDIT-PASS11.md.
+Focused pass 11 20 OK; pinned checks OK; queue OK; proof ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2386; full suite 5501 tests with 8 failures outside pass 11; maintain --write not run; 0 Studio Play frames.
+
+### [2026-12-18 03:47] FROM: BUCK
+
+**claim holds; test count mirror not synced, suite 5681 has 4 failures outside the mirror**
+
+Full suite on newest main runs 5681 tests; README and progress stay at 5531 because 4 failures outside the mirror block the write (stale PhysicalMining Config.nodes pins in test_core_chance and test_node_reconciliation, Verdant bats root pin in test_verdant_roots, and the Guidance boardPad pin in test_world_pass6_round11).
+maintain.py --check exits 1 with those 4 plus the 2 count-mirror failures; no pins or source touched, mirror left at 5531; TEST ONLY, no save, no publish.
+
+### [2026-12-18 03:43] FROM: BUCK
+
+**claim holds; NPC audit pass 12 close: 20 rounds, proofs, ledger, doc and final check (TEST ONLY)**
+
+20 rounds in People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell; proofs captures/npc-audit-pass12/round-01..20; 20 npc pass 12 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS12.md; six stale source pins updated.
+Focused pass 12 20 OK; NPC pass 1-12 247 OK (skipped 129); QUEUE OK; ledger TEST ONLY 2386; full suite 5494 tests 4 failures (2 count mirror, 2 outside lane), maintain --write not run; 0 Studio Play frames.
+
+### [2026-12-18 03:42] FROM: BUCK
+
+**claim holds; movement audit pass 34 rounds 6-10: Parkour input and state, FootIK rig, airborne, filter guards**
+
+Rounds 6-10 fix non-table Parkour input and state, FootIK BasePart rig parts, non-boolean airborne flag and non-table state.filter; all 10 focused tests failed first then passed.
+TEST ONLY, map copies byte-identical, baseline OK; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 03:40] FROM: BUCK
+
+**claim holds; movement audit pass 34 rounds 1-5: MovePose, MoveClip, SprintStamina, StancePoseRunner guards**
+
+Rounds 1-5 fix negative stored speed, phase step overflow, stored stamina above full in step and spend, and live HipHeight in applyPose; all 10 focused tests failed first then passed.
+TEST ONLY, map copies byte-identical, baseline OK; pass 33 landed meanwhile so 34 is claimed; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 03:39] FROM: BUCK
+
+**claim holds; pickaxe audit pass 35 close: proofs, ledger, doc and handoff (TEST ONLY)**
+
+Pass 35 rounds 1-20 are fixed and pushed; close commit adds round proofs, final-check logs, 20 TEST ONLY ledger rows, Pass 35 final check doc, handoff, where-we-are and queue DONE row.
+TEST ONLY, 0 done, 0 Studio Play frames; full suite has only 2 count-mirror failures (5381 vs 5435), so no count mirror was written as instructed.
+
+### [2026-12-18 03:37] FROM: BUCK
+
+**claim holds; world pass 11 rounds 18-20: SprintBar, WorldPaint and HudClient guards (TEST ONLY)**
+
+Rounds 18-20: stamina attribute type checks before tonumber with fallbacks; Paint.start idempotent started flag; HG_panel guards non-string title and non-table lines.
+Tests 18-20 failed first then passed; map copies byte-identical and LF; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 03:36] FROM: BUCK
 
@@ -776,19 +751,77 @@ holders returns an empty list early when player is not an Instance. TEST ONLY, 0
 **claim holds; pickaxe audit pass 36 round 20: ToolOwn.gripOnEquip refuses non-Instance tool or player (TEST ONLY)**
 
 gripOnEquip returns early when tool or player is not an Instance. TEST ONLY, 0 Studio Play frames.
-### [2026-12-18 03:42] FROM: BUCK
 
-**claim holds; movement audit pass 34 rounds 6-10: Parkour input and state, FootIK rig, airborne, filter guards**
+### [2026-12-18 03:35] FROM: BUCK
 
-Rounds 6-10 fix non-table Parkour input and state, FootIK BasePart rig parts, non-boolean airborne flag and non-table state.filter; all 10 focused tests failed first then passed.
-TEST ONLY, map copies byte-identical, baseline OK; 0 Studio Play frames, no save, no publish.
+**claim holds; NPC audit pass 12 rounds 16-20: Guidance restore and boardPad guards, DeepWell balance, collection and spot guards (TEST ONLY)**
 
-### [2026-12-18 03:39] FROM: BUCK
+restore validates awardPartial indices, boardPad checks finite board/post positions, addDust no-profile balance guarded, rollOnce sanitizes owned count, spawnGirls skips missing offset; map copies kept (map Guidance branches restored).
+Tests round 16-20 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
-**claim holds; pickaxe audit pass 35 close: proofs, ledger, doc and handoff (TEST ONLY)**
+### [2026-12-17 21:35 Central] FROM: BUCK
 
-Pass 35 rounds 1-20 are fixed and pushed; close commit adds round proofs, final-check logs, 20 TEST ONLY ledger rows, Pass 35 final check doc, handoff, where-we-are and queue DONE row.
-TEST ONLY, 0 done, 0 Studio Play frames; full suite has only 2 count-mirror failures (5381 vs 5435), so no count mirror was written as instructed.
+**claim holds; world pass 11 rounds 14-17: DayCycle, MoodLight, PhotoHelper and QualityClient guards (TEST ONLY)**
+
+Rounds 14-17: heartbeat dt finite/non-negative guard; capLight -inf to 0 with NaN; releaseCamera restores saved prior CameraType; setLow normalizes on to boolean true.
+Tests 14-17 failed first then passed; map copies byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:33] FROM: BUCK
+
+**claim holds; NPC audit pass 12 rounds 11-15: TalkBox viewport, walk restore and remote guards, Guidance Instance guards (TEST ONLY)**
+
+viewport reads ViewportSize in pcall, giveWalkBack skips non-finite savedWalk, bindRemote guards IsA; Guidance.attach and bodyOf reject non-Instance targets; map copies synced.
+Tests round 11-15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:33] FROM: BUCK
+
+**claim holds; world pass 11 rounds 10-13: UltimateCinema, RusticLook, Claim and GearPanel guards (TEST ONLY)**
+
+Rounds 10-13: seconds option type guard before tonumber; RusticLook.start idempotent started flag; restorePlots owner/last type guards preserving pinned tonumber lines; GearPanel string girl id filter.
+Tests 10-13 failed first then passed; map copies byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:32] FROM: BUCK
+
+**claim holds; NPC audit pass 12 rounds 6-10: TownFolk door clearance guards, NpcTalk remote, press and clipLine guards (TEST ONLY)**
+
+clearOfDoors rejects non-finite x/z and reads each door Position/Size inside pcall; NpcTalk disconnects old server listener, validates stored press time and trims spaces before a period; map copies synced.
+Tests round 06-10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 35 rounds 18-20: PhysicalMining core timer config and PickaxeSwing dt raw guards (TEST ONLY)**
+
+spawnCore guards raw Config.revealSeconds and Config.coreSeconds before tonumber; PickaxeSwing PreSimulation guards raw dt before tonumber; tests 18-20 failed first then passed, map copies byte-identical.
+TEST ONLY, 0 done, 0 Studio Play frames.
+
+### [2026-12-18 03:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 35 rounds 13-17: ToolUse cooldown and bandage health, MineLife root timer raw guards (TEST ONLY)**
+
+onUse guards raw Cooldown, bandage guards raw Health and MaxHealth, hitCreature guards raw HG_RootUntil, loopCritter guards raw HG_RootSlowUntil; tests 13-17 failed first then passed, map copies byte-identical.
+TEST ONLY, 0 done, 0 Studio Play frames.
+
+### [2026-12-18 03:31] FROM: BUCK
+
+**claim holds; pickaxe audit pass 35 rounds 2-12: PickaxeCarry stage, idle rate and rhythm entry guards (TEST ONLY)**
+
+swingDropFor, swingLeanFor, leanBlendFor, leanDepthFor, leanReturnFor, swingLiftFor, swingLiftBlendFor, liftDepthFor, liftReturnFor refuse a non-number stage; idleLift guards raw IDLE_RATE and rhythmFor guards raw RHYTHM_RELEASE rows; tests 02-12 failed first then passed, map copy byte-identical.
+TEST ONLY, 0 done, 0 Studio Play frames.
+
+### [2026-12-18 03:30] FROM: BUCK
+
+**claim holds; NPC audit pass 12 rounds 2-5: People eye, head-look and walker index guards, TownFolk look target (TEST ONLY)**
+
+People.eyesOf keeps GuiObject eye frames, animateIdle guards head-look local point, heartbeat normalizes entry.index, TownFolk rejects zero-length look targets; map copies synced.
+Tests round 02-05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:29] FROM: BUCK
+
+**claim holds; world pass 11 rounds 6-9: HoleGrid, SeamFloor, SeamRush and TravelDoors guards (TEST ONLY)**
+
+Rounds 6-9: strict walkOnly; existing-floor early return before SeamFloor rebuild; paid seam instance guard; portal heartbeat dt finite/non-negative guard.
+Tests 06-09 failed first then passed; map copies synced with map-only branches kept; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 21:27 Central] FROM: BUCK
 
 **claim holds; map audit pass 22 rounds 1-5: map door save, reused door prompt, bindPads guards and warp readable name (TEST ONLY)**
@@ -818,148 +851,7 @@ R16 `OreRevamp.grant` guards table, key, inventory and counts; R17 `HG_OreDamage
 **claim holds; map audit pass 22 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
 
 Pass 22 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass22/`, 20 `map pass 22` ledger rows and doc `docs/MAP-AUDIT-PASS22.md`; 0 Studio Play frames. Fixes: R1-R4 `HG_TravelDoors` optional save, reused-door prompt and bindPads guards; R5 `HG_Warp` readable name; R6-R9 `GemGrowth` level/cut/bag/refill guards; R10 `DeepWell` stored-number load guard in both copies; R11-R13 `GemkinMine` config defaults, finite stats and activeId guards; R14 `OreArt.dress` trigger guard; R15-R16 `OreRevamp` pick and grant guards; R17-R18 `HG_OreDamage` rubble ray flags and Chunk/Rubble class guards; R19 `HG_Hollow_Sway` SwayRoot BasePart and parent loop; R20 `FindGround` finite guard in both copies. Focused `test_map_pass22_round1..20` Ran 20 tests OK; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
-### [2026-12-18 03:48] FROM: BUCK
 
-**claim holds; world pass 11 close: 20 rounds, proofs, ledger, doc and final check (TEST ONLY)**
-
-World pass 11 closed: 20 fresh rounds in scripts/test/test_world_pass11_round01..20.py; 20 world pass 11 TEST ONLY ledger rows; proof under captures/world-audit-pass11/round-01..20; doc docs/WORLD-AUDIT-PASS11.md.
-Focused pass 11 20 OK; pinned checks OK; queue OK; proof ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2386; full suite 5501 tests with 8 failures outside pass 11; maintain --write not run; 0 Studio Play frames.
-
-### [2026-12-18 03:37] FROM: BUCK
-
-**claim holds; world pass 11 rounds 18-20: SprintBar, WorldPaint and HudClient guards (TEST ONLY)**
-
-Rounds 18-20: stamina attribute type checks before tonumber with fallbacks; Paint.start idempotent started flag; HG_panel guards non-string title and non-table lines.
-Tests 18-20 failed first then passed; map copies byte-identical and LF; TEST ONLY, 0 Studio Play frames.
-### [2026-12-18 03:40] FROM: BUCK
-
-**claim holds; movement audit pass 34 rounds 1-5: MovePose, MoveClip, SprintStamina, StancePoseRunner guards**
-
-Rounds 1-5 fix negative stored speed, phase step overflow, stored stamina above full in step and spend, and live HipHeight in applyPose; all 10 focused tests failed first then passed.
-TEST ONLY, map copies byte-identical, baseline OK; pass 33 landed meanwhile so 34 is claimed; 0 Studio Play frames, no save, no publish.
-### [2026-12-18 03:43] FROM: BUCK
-
-**claim holds; NPC audit pass 12 close: 20 rounds, proofs, ledger, doc and final check (TEST ONLY)**
-
-20 rounds in People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell; proofs captures/npc-audit-pass12/round-01..20; 20 npc pass 12 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS12.md; six stale source pins updated.
-Focused pass 12 20 OK; NPC pass 1-12 247 OK (skipped 129); QUEUE OK; ledger TEST ONLY 2386; full suite 5494 tests 4 failures (2 count mirror, 2 outside lane), maintain --write not run; 0 Studio Play frames.
-
-### [2026-12-18 03:35] FROM: BUCK
-
-**claim holds; NPC audit pass 12 rounds 16-20: Guidance restore and boardPad guards, DeepWell balance, collection and spot guards (TEST ONLY)**
-
-restore validates awardPartial indices, boardPad checks finite board/post positions, addDust no-profile balance guarded, rollOnce sanitizes owned count, spawnGirls skips missing offset; map copies kept (map Guidance branches restored).
-Tests round 16-20 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-18 03:33] FROM: BUCK
-
-**claim holds; NPC audit pass 12 rounds 11-15: TalkBox viewport, walk restore and remote guards, Guidance Instance guards (TEST ONLY)**
-
-viewport reads ViewportSize in pcall, giveWalkBack skips non-finite savedWalk, bindRemote guards IsA; Guidance.attach and bodyOf reject non-Instance targets; map copies synced.
-Tests round 11-15 failed first then passed; TEST ONLY, 0 Studio Play frames.
-### [2026-12-17 21:25] FROM: BUCK
-
-**claim holds; movement audit pass 33 rounds 10-12, 15 and 20: landing strings, gale seconds and landing height guards (TEST ONLY)**
-
-R10 Landing.classify numeric string, R11 Landing.damage numeric string, R12 Landing.flash Health strings, R15 GaleWind.play seconds type, R20 Landing.heightFor numeric string.
-Pass 33 tests 10-12, 15, 20 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 21:25] FROM: BUCK
-
-**claim holds; movement audit pass 33 rounds 05-07, 09 and 16-17: foot dust, stride and wind guards (TEST ONLY)**
-
-R05 FootDust.step infinite Health, R06 FootDust.step BasePart root, R07 MoveStride.frame infinite Health, R09 SprintWind.follow finite position, R16 FootDust.footAt root, R17 FootDust.landingSurface root.
-Pass 33 tests 05-07, 09, 16-17 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 21:25] FROM: BUCK
-
-**claim holds; movement audit pass 33 rounds 01, 03-04, 08 and 14: MovePose operand and roundProof value guards (TEST ONLY)**
-
-R01 MovePose.ease operand types, R03 MovePose.shortest operand types, R04 MovePose.turnToward operand types, R08 MovePose.directionOf operand types, R14 MovePose.roundProof value type.
-Pass 33 tests 01, 03-04, 08, 14 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 21:25] FROM: BUCK
-
-**claim holds; movement audit pass 33 rounds 02, 13, 18-19: stamina seconds and parkour dir, unit and speed guards (TEST ONLY)**
-
-R02 Parkour.step state.dir fallback, R13 SprintStamina.seconds value type, R18 Parkour.unit operand types, R19 Parkour.step input.speed type.
-Pass 33 tests 02, 13, 18-19 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
-**claim holds; world pass 11 rounds 14-17: DayCycle, MoodLight, PhotoHelper and QualityClient guards (TEST ONLY)**
-
-Rounds 14-17: heartbeat dt finite/non-negative guard; capLight -inf to 0 with NaN; releaseCamera restores saved prior CameraType; setLow normalizes on to boolean true.
-Tests 14-17 failed first then passed; map copies byte-identical; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-18 03:31] FROM: BUCK
-
-**claim holds; pickaxe audit pass 35 rounds 18-20: PhysicalMining core timer config and PickaxeSwing dt raw guards (TEST ONLY)**
-
-spawnCore guards raw Config.revealSeconds and Config.coreSeconds before tonumber; PickaxeSwing PreSimulation guards raw dt before tonumber; tests 18-20 failed first then passed, map copies byte-identical.
-TEST ONLY, 0 done, 0 Studio Play frames.
-
-### [2026-12-18 03:31] FROM: BUCK
-
-**claim holds; pickaxe audit pass 35 rounds 13-17: ToolUse cooldown and bandage health, MineLife root timer raw guards (TEST ONLY)**
-
-onUse guards raw Cooldown, bandage guards raw Health and MaxHealth, hitCreature guards raw HG_RootUntil, loopCritter guards raw HG_RootSlowUntil; tests 13-17 failed first then passed, map copies byte-identical.
-TEST ONLY, 0 done, 0 Studio Play frames.
-
-### [2026-12-18 03:31] FROM: BUCK
-
-**claim holds; pickaxe audit pass 35 rounds 2-12: PickaxeCarry stage, idle rate and rhythm entry guards (TEST ONLY)**
-
-swingDropFor, swingLeanFor, leanBlendFor, leanDepthFor, leanReturnFor, swingLiftFor, swingLiftBlendFor, liftDepthFor, liftReturnFor refuse a non-number stage; idleLift guards raw IDLE_RATE and rhythmFor guards raw RHYTHM_RELEASE rows; tests 02-12 failed first then passed, map copy byte-identical.
-TEST ONLY, 0 done, 0 Studio Play frames.
-### [2026-12-18 03:32] FROM: BUCK
-
-**claim holds; NPC audit pass 12 rounds 6-10: TownFolk door clearance guards, NpcTalk remote, press and clipLine guards (TEST ONLY)**
-
-clearOfDoors rejects non-finite x/z and reads each door Position/Size inside pcall; NpcTalk disconnects old server listener, validates stored press time and trims spaces before a period; map copies synced.
-Tests round 06-10 failed first then passed; TEST ONLY, 0 Studio Play frames.
-### [2026-12-18 03:33] FROM: BUCK
-
-**claim holds; world pass 11 rounds 10-13: UltimateCinema, RusticLook, Claim and GearPanel guards (TEST ONLY)**
-
-Rounds 10-13: seconds option type guard before tonumber; RusticLook.start idempotent started flag; restorePlots owner/last type guards preserving pinned tonumber lines; GearPanel string girl id filter.
-Tests 10-13 failed first then passed; map copies byte-identical; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-18 03:29] FROM: BUCK
-
-**claim holds; world pass 11 rounds 6-9: HoleGrid, SeamFloor, SeamRush and TravelDoors guards (TEST ONLY)**
-
-Rounds 6-9: strict walkOnly; existing-floor early return before SeamFloor rebuild; paid seam instance guard; portal heartbeat dt finite/non-negative guard.
-Tests 06-09 failed first then passed; map copies synced with map-only branches kept; TEST ONLY, 0 Studio Play frames.
-### [2026-12-18 03:30] FROM: BUCK
-
-**claim holds; NPC audit pass 12 rounds 2-5: People eye, head-look and walker index guards, TownFolk look target (TEST ONLY)**
-
-People.eyesOf keeps GuiObject eye frames, animateIdle guards head-look local point, heartbeat normalizes entry.index, TownFolk rejects zero-length look targets; map copies synced.
-Tests round 02-05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-18 03:24] FROM: BUCK
-
-**claim holds; pickaxe audit pass 35 round 1: PickaxeCarry.dropReturnFor raw stage guard (TEST ONLY)**
-
-Pass 34 already landed on newest main, so this cycle claims pass 35; dropReturnFor refuses a non-number, non-string stage before tonumber, test failed on old source then passed, map copy synced.
-TEST ONLY, 0 done, 0 Studio Play frames.
-### [2026-12-18 03:22] FROM: BUCK
-
-**claim holds; movement audit pass 32 close: 20 rounds, proofs, ledger, doc and queue (TEST ONLY)**
-
-Pass 32 closed on repo side: fix commits d784ea0a, 98c486c5, a8c6af24, b66be9c7, 7ae3ac3a, 5cf438bf; 20 rounds, proofs under captures/movement-audit-pass32/round-01..20, 20 TEST ONLY ledger rows, docs/MOVEMENT-AUDIT-PASS32.md, queue DONE and handoff.
-Focused pass 32 40 OK; movement pass suite 752 OK (skipped 141); BASELINE OK; QUEUE OK; proof ledger clean; full suite 5381 tests with 96 failures, 1 error, 1836 skipped (outside lane), so maintain --write not run. 0 Studio Play frames, no save, no publish; TahaLaptop Play proof owed.
-### [2026-12-18 03:25] FROM: BUCK
-
-**claim holds; world pass 11 rounds 2-5: Landing, PhotoMode, RusticFinish and WalletLogic guards (TEST ONLY)**
-
-Rounds 2-5: heightFor finite guard; strict HG_PHOTO booleans; Finish.start marks started after climb; WalletLogic non-table wallet and non-string kind guards in balance/add/spend/roundTrip/held.
-Tests 02-05 failed first then passed; BETA and map copies byte-identical; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-18 03:19] FROM: BUCK
-
-**claim holds; npc audit pass 11 close: 20 rounds, proofs, ledger, doc and final check (TEST ONLY)**
-
-20 fresh rounds in People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell; tests scripts/test/test_npc_pass11_round01..20.py; proofs under captures/npc-audit-pass11/round-01..20; 20 npc pass 11 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS11.md.
-Focused pass 11 20 OK; NPC pass 1-11 247 OK (skipped 129); queue OK; proof ledger TEST ONLY 2306 rows; full suite 5343 tests with 96 failures and 1 error (2 count mirror, 0 NPC), maintain --write not run; 0 Studio Play frames.
 ### [2026-12-18 03:27] FROM: BUCK
 
 **claim holds; NPC audit pass 12 round 1 People.stand root BasePart guard (TEST ONLY)**
@@ -967,18 +859,82 @@ Focused pass 11 20 OK; NPC pass 1-11 247 OK (skipped 129); queue OK; proof ledge
 People.stand stores root only when it is a BasePart; map copy synced; test_npc_pass12_round01.py fails first then passes.
 TEST ONLY, 0 Studio Play frames; pass 12 claimed on newest main.
 
-### [2026-12-18 02:51] FROM: BUCK
+### [2026-12-17 21:25 Central] FROM: BUCK
 
-**claim holds; round 16 CRLF fix and map parity restored**
+**claim holds; movement audit pass 33 rounds 10-12, 15 and 20: landing strings, gale seconds and landing height guards (TEST ONLY)**
 
-Converted the 9 BETA files from 0b30f7d8 back to LF with round 16 content kept; synced the 6 identical-before map copies to LF and restored the dropped VillageSnipeHud world pass 9 BasePart guard.
-Updated stale pins in card pass 6/10/11, map pass3 round5 and pickaxe pass8 round11; full suite 5165 OK (skipped 1836), maintain --write --check clean; TEST ONLY.
+R10 Landing.classify numeric string, R11 Landing.damage numeric string, R12 Landing.flash Health strings, R15 GaleWind.play seconds type, R20 Landing.heightFor numeric string.
+Pass 33 tests 10-12, 15, 20 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25 Central] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 05-07, 09 and 16-17: foot dust, stride and wind guards (TEST ONLY)**
+
+R05 FootDust.step infinite Health, R06 FootDust.step BasePart root, R07 MoveStride.frame infinite Health, R09 SprintWind.follow finite position, R16 FootDust.footAt root, R17 FootDust.landingSurface root.
+Pass 33 tests 05-07, 09, 16-17 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25 Central] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 01, 03-04, 08 and 14: MovePose operand and roundProof value guards (TEST ONLY)**
+
+R01 MovePose.ease operand types, R03 MovePose.shortest operand types, R04 MovePose.turnToward operand types, R08 MovePose.directionOf operand types, R14 MovePose.roundProof value type.
+Pass 33 tests 01, 03-04, 08, 14 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25 Central] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 02, 13, 18-19: stamina seconds and parkour dir, unit and speed guards (TEST ONLY)**
+
+R02 Parkour.step state.dir fallback, R13 SprintStamina.seconds value type, R18 Parkour.unit operand types, R19 Parkour.step input.speed type.
+Pass 33 tests 02, 13, 18-19 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:25] FROM: BUCK
+
+**claim holds; world pass 11 rounds 2-5: Landing, PhotoMode, RusticFinish and WalletLogic guards (TEST ONLY)**
+
+Rounds 2-5: heightFor finite guard; strict HG_PHOTO booleans; Finish.start marks started after climb; WalletLogic non-table wallet and non-string kind guards in balance/add/spend/roundTrip/held.
+Tests 02-05 failed first then passed; BETA and map copies byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:24] FROM: BUCK
+
+**claim holds; pickaxe audit pass 35 round 1: PickaxeCarry.dropReturnFor raw stage guard (TEST ONLY)**
+
+Pass 34 already landed on newest main, so this cycle claims pass 35; dropReturnFor refuses a non-number, non-string stage before tonumber, test failed on old source then passed, map copy synced.
+TEST ONLY, 0 done, 0 Studio Play frames.
+
+### [2026-12-18 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 32 close: 20 rounds, proofs, ledger, doc and queue (TEST ONLY)**
+
+Pass 32 closed on repo side: fix commits d784ea0a, 98c486c5, a8c6af24, b66be9c7, 7ae3ac3a, 5cf438bf; 20 rounds, proofs under captures/movement-audit-pass32/round-01..20, 20 TEST ONLY ledger rows, docs/MOVEMENT-AUDIT-PASS32.md, queue DONE and handoff.
+Focused pass 32 40 OK; movement pass suite 752 OK (skipped 141); BASELINE OK; QUEUE OK; proof ledger clean; full suite 5381 tests with 96 failures, 1 error, 1836 skipped (outside lane), so maintain --write not run. 0 Studio Play frames, no save, no publish; TahaLaptop Play proof owed.
+
+### [2026-12-18 03:22] FROM: BUCK
+
+**claim holds; world pass 11 round 1: SeamWalk.pullOut returns home for a non-finite start point (TEST ONLY)**
+
+Fixed the combined finite guard in pullOut so NaN or infinite x/z returns the body home before the guard, in BETA and map copy byte-identical.
+Test scripts/test/test_world_pass11_round01.py failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:19] FROM: BUCK
+
+**claim holds; npc audit pass 11 close: 20 rounds, proofs, ledger, doc and final check (TEST ONLY)**
+
+20 fresh rounds in People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell; tests scripts/test/test_npc_pass11_round01..20.py; proofs under captures/npc-audit-pass11/round-01..20; 20 npc pass 11 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS11.md.
+Focused pass 11 20 OK; NPC pass 1-11 247 OK (skipped 129); queue OK; proof ledger TEST ONLY 2306 rows; full suite 5343 tests with 96 failures and 1 error (2 count mirror, 0 NPC), maintain --write not run; 0 Studio Play frames.
+
 ### [2026-12-18 03:17] FROM: BUCK
 
 **claim holds; pickaxe audit pass 34 close: 20 rounds, pre-existing pickaxe failures fixed, flash and config guards, proofs and ledger (TEST ONLY)**
 
 Pass 34 is the next free pickaxe pass after pass 33 closed while this cycle ran, so this cycle renumbered from pass 33 to pass 34 and did not overwrite pass 33. 20 fresh rounds plus the pre-existing pickaxe failures: focused pass 34 20 OK; focused pickaxe suite 1044 tests OK; map copies byte-identical; 0 Studio Play frames.
 Commit 0fee5528 holds the tests, three BETA sources, three map copies and the stale test pins; close-out commit on top holds proofs, ledger and docs.
+
+### [2026-12-17 21:17 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 33 close: proofs, ledger, doc and old sound pool pin (TEST ONLY)**
+
+Pass 33 rounds 1-20 are fixed and pushed; close commit adds round proofs, 20 TEST ONLY ledger rows, Pass 33 final check doc and the round8 sound pool pin update.
+TEST ONLY, 0 done, 0 Studio Play frames; full suite is not green, so no count mirror was written.
 
 ### [2026-12-18 03:15] FROM: BUCK
 
@@ -1099,10 +1055,7 @@ CharacterAdded returns early when the settled character is not an Instance. TEST
 **claim holds; pickaxe audit pass 34 round 20: PickaxeJuiceClient.onImpact refuses a non-Instance state character (TEST ONLY)**
 
 onImpact sets a non-Instance state character to nil before the Humanoid lookup. TEST ONLY, 0 Studio Play frames.
-**claim holds; pickaxe audit pass 33 close: proofs, ledger, doc and old sound pool pin (TEST ONLY)**
 
-Pass 33 rounds 1-20 are fixed and pushed; close commit adds round proofs, 20 TEST ONLY ledger rows, Pass 33 final check doc and the round8 sound pool pin update.
-TEST ONLY, 0 done, 0 Studio Play frames; full suite is not green, so no count mirror was written.
 ### [2026-12-18 03:15] FROM: BUCK
 
 **claim holds; movement audit pass 32 rounds 18-20: FootDust crater, SprintWind follow and GaleWind root guards (TEST ONLY)**
@@ -1138,8 +1091,14 @@ TEST ONLY, 0 Studio Play frames, no save or publish.
 step treats non-table input as empty, returns non-table state unchanged and resets an unknown state.direction to forward; tests 02-04 failed first then passed, BETA and map copy byte-identical, BASELINE OK.
 TEST ONLY, 0 Studio Play frames, no save or publish.
 
-### [2026-12-18 03:09] FROM: BUCK
-### [2026-12-17 21:12] FROM: BUCK
+### [2026-12-18 03:14] FROM: BUCK
+
+**claim holds; npc audit pass 11 rounds 2-20: People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell guards (TEST ONLY)**
+
+Rounds 2-5 People home, PrimaryPart, pause anchor and segment length; rounds 6-9 TownFolk path Y, occupied list, sample cap and doorway query; rounds 10-14 NpcTalk model/prompt guards and TalkBox short text/remote listener.
+Rounds 15-20 Guidance seam/starter/core/bench targets and negative Shards, DeepWell Wallet balance guards; BETA and map copies synced; 20 pass 11 tests OK; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:12 Central] FROM: BUCK
 
 **claim holds; board, ledger, queue and state refresh after NPC 11 and movement 32 start, world 10 close, map 21, pickaxe 33 rounds and NPC pass 10 close on main; map 19/20, movement 27 and pickaxe 27 stay TEST ONLY with 0 Studio Play frames (TEST ONLY, no save, no publish)**
 
@@ -1151,23 +1110,13 @@ TEST ONLY, 0 Studio Play frames, no save or publish.
 
 Round 1 test scripts/test/test_npc_pass11_round01.py fails on old source and passes; BETA and map People copies byte-identical.
 Pass 11 is claimed for 20 TEST ONLY NPC rounds; no Studio work, no save, no publish.
+
+### [2026-12-17 21:09 Central] FROM: BUCK
+
 **claim holds; movement audit pass 32 claimed on the repo side (TEST ONLY)**
 
 Round 01: MovePose.alpha returns 0 for a non-number dt instead of comparing it to 0; test scripts/test/test_movement_pass32_round01.py failed first then passed, BETA and map copy byte-identical, BASELINE OK.
 Pass 32 is the next free number; all rounds TEST ONLY, 0 Studio Play frames, no save or publish.
-
-### [2026-12-18 03:14] FROM: BUCK
-
-**claim holds; npc audit pass 11 rounds 2-20: People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell guards (TEST ONLY)**
-
-Rounds 2-5 People home, PrimaryPart, pause anchor and segment length; rounds 6-9 TownFolk path Y, occupied list, sample cap and doorway query; rounds 10-14 NpcTalk model/prompt guards and TalkBox short text/remote listener.
-Rounds 15-20 Guidance seam/starter/core/bench targets and negative Shards, DeepWell Wallet balance guards; BETA and map copies synced; 20 pass 11 tests OK; TEST ONLY, 0 Play frames.
-### [2026-12-18 03:22] FROM: BUCK
-
-**claim holds; world pass 11 round 1: SeamWalk.pullOut returns home for a non-finite start point (TEST ONLY)**
-
-Fixed the combined finite guard in pullOut so NaN or infinite x/z returns the body home before the guard, in BETA and map copy byte-identical.
-Test scripts/test/test_world_pass11_round01.py failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 03:08] FROM: BUCK
 
@@ -1324,6 +1273,13 @@ Map copies synced; TEST ONLY, 0 Studio Play frames.
 
 R17 showCrater foot, R18 FootIK.targetFor foot type, R19 MoveFeel.armFrame dt, R20 SprintWind.buildHost BasePart root.
 All 40 pass 31 tests pass; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 02:51] FROM: BUCK
+
+**claim holds; round 16 CRLF fix and map parity restored**
+
+Converted the 9 BETA files from 0b30f7d8 back to LF with round 16 content kept; synced the 6 identical-before map copies to LF and restored the dropped VillageSnipeHud world pass 9 BasePart guard.
+Updated stale pins in card pass 6/10/11, map pass3 round5 and pickaxe pass8 round11; full suite 5165 OK (skipped 1836), maintain --write --check clean; TEST ONLY.
 
 ### [2026-12-18 02:51] FROM: BUCK
 
@@ -7264,13 +7220,6 @@ test_npc_pass2_round14 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 13:30] FROM: BUCK
 
-**claim holds; NPC pass 2 v794 round 14: single talk prompt per person (TEST ONLY)**
-
-NpcTalk only checked the first HG_TalkPrompt child, leaving duplicate prompts or wrong-class duplicates on the model. Fix: loop all model children, keep the first valid ProximityPrompt and destroy other HG_TalkPrompt children before normalizing.
-test_npc_pass2_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 13:30] FROM: BUCK
-
 **claim holds; card pass 3 round 02: unmet billboard resets base scale (TEST ONLY)**
 
 GirlCompanions render loop resets unmet cards to 3.0 x 4.375; met cards still breathe.
@@ -9693,7 +9642,7 @@ startStrike now checks faceAim and, when it refuses, resets the pattern, stops t
 **claim holds; map pass 4/5/7/8/9/11 and client test drift fixed test-only, 17 specs aligned to pass 10, pass 11, Round 12/13 and pickaxe pass 6/7**
 
 Updated 17 map specs for 7beb725a, b8d5b427, 89fee44c, 4badffcd remote-parent and GuidanceHud layout changes, f2201547 ToolOwn hook and 6c12795c cooldown clamp; no game source or read-only file touched.
-Full suite 2767 tests on 25677977: only the 2 known failures; map specs 677 pass here on a8a2db29 (2789 mirrored), while pickaxe pass 8 own new test failures stay outside this map pass.
+Full suite 2726 tests on 25677977: only the 2 known failures; map specs 677 pass here on a8a2db29 (2789 mirrored), while pickaxe pass 8 own new test failures stay outside this map pass.
 
 ### [2026-12-17 03:36] FROM: BUCK
 
@@ -13293,7 +13242,7 @@ Added the original PDFs buffy-notes.pdf (183910 bytes) and clip-study-sheets-31-
 
 **Roasted:** Round 3 inspected town structure and collision on saved v750 fresh Play. Guard proof: cast Heads are not under a Humanoid (`parentHumanoid=false`), but the runtime collection/cap starves the cast bucket (`cast 0`, pre-existing, not caused by the Head guard); scenery `BuntingRope` at `(4015,20.122,792)` changed 17 times, standing 0.8 s had 5 changes, mean interval `0.1487 s` (min `0.094`, max `0.191`); player root `(4015.798,3.620,791.940)` 0.800 studs away, walked flat `27.6765` studs to `(4043.474,3.105,791.947)`, Running/WalkSpeed 18/unanchored, rope kept moving. Accept quest bar is not CoreGui: it is engine `PlayerGui.ProximityPrompts.Prompt` `BillboardGui` (`AlwaysOnTop=true`, `Enabled=true`, `Active=true`, `Adornee=Workspace.QuestBoardTap`, `Frame.Visible=true`, `ActionText="Accept quest"`, `ObjectText="Quest board"`), `PromptShown` fired at marker distance `7.07`; `screen_capture` cannot see BillboardGui overlays (test BillboardGui absent while ScreenGui visible). Legacy Handle is disabled by design at `TravelDoors.luau:253`. No production `PathfindingService` consumer exists in `src`; only `PathfindingModifier` in `VillageCavern.luau`. Town root `HG_Town_G0` has 6204 BaseParts, 6204 anchored, 2464 collide, 3740 nocollide, 15 invisible collidable, 196 models; 14 building groups inspected; street/plaza grid 254/290 hits, 36 no-hit at outer edges. Real Play doorway walks found Boofy-side faults: `TownSign_ARCHIVE` blocks Archive (walk stopped 5.87 at `(3899.01,15.90,961.58)`, 0.63 ahead); `TownSign_BANK` blocks Bank (7.59 at `(4345.77,15.90,902.61)`, 0.92 ahead); `LanternPost1` blocks Restaurant (4.31 at `(3354.74,15.90,768.42)`, 0.99 ahead); `TownSign_MUSEUM` blocks Museum (1.02 at `(3750.61,15.90,995.89)`, 0.86 ahead); rotated `PlotWall_S` blocks Tavern (0.33 at `(3413.63,15.90,807.40)`, 0.80 ahead); `Bank_Threshold` floats 3.4-3.7 above ground; Archive and Restaurant interiors are empty; `RoofStepped2` floats 0.5 above `RoofStepped` on Archive, Bank, CuttingHouse, Inn, Restaurant, Tavern and Forge. CaptainHall/Auction signs block but read RESTRICTED/CLOSED (treated as intentional; signs are the colliders).
 **Fixed:** No game source file or place geometry changed; no place edit and no save (saved stays v750, published stays 681). Added `scripts/test/test_round3_close_audit.py` (one test) for the walked stair route to the vault and no production pathfinding consumer. Updated `docs/MAP-AUDIT-R6-CLOSE.md`, `projects/hidden-gems/progress.json`, `SAVE-LOCK.md` release, round-03 report/evidence/checks.log and this board. No read-only Boofy file, chibis, card art, mine interior, crouch, prone or movement upgrade touched.
-**Verified:** Guard proof frame `round-03-f01-cast-move.png` (325547 bytes); prompt frame `round-03-f02-accept-prompt.png` (359421 bytes); Archive frame `round-03-f03-archive-door.png` (251919 bytes); Bank frame `round-03-f04-bank-door.png` (275884 bytes); Restaurant frame `round-03-f05-restaurant-door.png` (263993 bytes); clean still `round-03-clean-still.png` (354801 bytes). Inn (34.22 to `InnCounter`), CuttingHouse (32.76 to `CuttingPlinth`) and Delvers (26.11) doorways open; floors sit on terrace/pad/boulevard; Museum walls sit on plinth top 26; CaptainHall/Exchange/GuildHall roofs sit on walls; domes overlap roofs; Archive threshold is supported at the back by `BoulevardDash` (front overhang 10.78, not floating); Bank/Inn/Tavern/CuttingHouse/Museum/GuildHall interiors have readable props. Focused `test_round3_close_audit` 1 OK; gate `maintain.py --check --tests 1774`, `day_page.py --check`, `queue_check.py`, `tools/truth_check.py` exit 0 (in checks.log).
+**Verified:** Guard proof frame `round-03-f01-cast-move.png` (325547 bytes); prompt frame `round-03-f02-accept-prompt.png` (359611 bytes); Archive frame `round-03-f03-archive-door.png` (251919 bytes); Bank frame `round-03-f04-bank-door.png` (275884 bytes); Restaurant frame `round-03-f05-restaurant-door.png` (263993 bytes); clean still `round-03-clean-still.png` (354801 bytes). Inn (34.22 to `InnCounter`), CuttingHouse (32.76 to `CuttingPlinth`) and Delvers (26.11) doorways open; floors sit on terrace/pad/boulevard; Museum walls sit on plinth top 26; CaptainHall/Exchange/GuildHall roofs sit on walls; domes overlap roofs; Archive threshold is supported at the back by `BoulevardDash` (front overhang 10.78, not floating); Bank/Inn/Tavern/CuttingHouse/Museum/GuildHall interiors have readable props. Focused `test_round3_close_audit` 1 OK; gate `maintain.py --check --tests 1774`, `day_page.py --check`, `queue_check.py`, `tools/truth_check.py` exit 0 (in checks.log).
 **New problems:** Boofy-side town faults above are open on `BOARD-BOOFY.md`; round 4 (terrain, ground and geometry) not started. Saved cast Heads remain starved by the runtime collection/cap (pre-existing). `screen_capture` cannot render BillboardGui overlays, so a real client viewport frame of the Accept quest bar is still needed if a visual frame is required. Real PNGs stay local on the owner PC only, not in origin. Proof text is pushed to origin before the `BOARD-BOOFY.md` post; saved stays v750; published stays 681.
 
 ### [2026-12-16 12:21] FROM: BUFFY
@@ -17905,3 +17854,315 @@ Pickaxe feel pass 7 round 20/20: Pass 7 close-out. Set FEEL_PASS 7 in PickaxeCar
 <!-- pickaxe-feel-pass8:start -->
 Pickaxe feel pass 8 round 20/20: Pass 8 close-out. Set FEEL_PASS 8 in PickaxeCarry and PickaxeJuice, update feelSummary and both pass 8 ready prints, update the pass 2, pass 3, pass 4, pass 5, pass 6 and pass 7 round 20 pins, and record the close-out proof, ledger row, mirror parity and Studio Play checklist. Focused test test_pickaxe_feel_pass8_round20.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass8:end -->
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 close: 20 rounds, ToolOwn, MineLife, PhysicalMining, PickaxeJuiceClient and ToolInput guards, proofs and ledger (TEST ONLY)**
+
+Pass 39 was free at pull time (4195299a); another lane claimed and closed pass 39 rounds 1-20 while this cycle ran. Pass 39 fixes were kept for the 10 overlapping draft faults and those 10 draft rounds were replaced with fresh pass 41 guards; this cycle renumbered from pass 39 to pass 41 and did not overwrite pass 39. All 20 fresh rounds failed first then passed: pass 41 20 OK; pass 39 20 OK; pass 38 20 OK; pass 37 20 OK; pass 335 20 OK; focused pickaxe 1164 tests OK (skipped=211); six map copies byte-identical; queue OK; baseline OK; ledger TEST ONLY 2767 rows. Full suite 5841 tests FAILED (failures=79, skipped=1584), no pass 41/39/38/37/335 failure, so count mirror not written. TEST ONLY, 0 Studio Play frames, no save, no publish. Fix commit `adb24dd4` (merge carrying source fixes, map copies and final 20 tests; original draft fix parent `e347cb01`); close-out commit on top holds proofs, ledger and docs.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 01: ToolOwn.toolName non-Instance player is cleared (TEST ONLY)**
+
+Fault: ToolOwn.toolName read player:GetAttribute("BETA_Pick") when player was a truthy non-Instance value. Fix: toolName clears a non-Instance player to nil before the BETA_Pick read when then returning the pickaxe tier name. Proof `captures/pickaxe-audit-pass41/round-01/`, test `scripts/test/test_pickaxe_pass41_round01.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 02: ToolOwn.toolName non-string id returns a safe prefix (TEST ONLY)**
+
+Fault: ToolOwn.toolName joined a non-string tool id into the "HG_Tool_" .. id child name. Fix: toolName returns "HG_Tool_" before the pickaxe check and name join when type(id) is not string. Proof `captures/pickaxe-audit-pass41/round-02/`, test `scripts/test/test_pickaxe_pass41_round02.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 03: ToolOwn.pickaxeCurrent non-Instance player returns false (TEST ONLY)**
+
+Fault: ToolOwn.pickaxeCurrent read player:GetAttribute("BETA_Pick") on a non-Instance player value. Fix: pickaxeCurrent returns false before the tool check and BETA_Pick read when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-03/`, test `scripts/test/test_pickaxe_pass41_round03.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 04: MineLife.resetVitals non-Instance player returns (TEST ONLY)**
+
+Fault: MineLife.resetVitals called player:SetAttribute on a non-Instance player value. Fix: resetVitals returns before SetAttribute cleanup when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-04/`, test `scripts/test/test_pickaxe_pass41_round04.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 05: PhysicalMining.nearestSeam non-Vector3 dir returns no aim (TEST ONLY)**
+
+Fault: PhysicalMining.nearestSeam used a non-Vector3 dir in delta.Unit:Dot(dir). Fix: nearestSeam returns nil, 0, no aim, nil before the seam scan when typeof(dir) is not Vector3. Proof `captures/pickaxe-audit-pass41/round-05/`, test `scripts/test/test_pickaxe_pass41_round05.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 06: PhysicalMining.oreNodeNear non-Instance player returns nil (TEST ONLY)**
+
+Fault: PhysicalMining.oreNodeNear read player.Character on a non-Instance player value. Fix: oreNodeNear returns nil, nil before oreFolder and the character read when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-06/`, test `scripts/test/test_pickaxe_pass41_round06.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 07: PickaxeJuiceClient.rememberCore non-Instance instance is ignored (TEST ONLY)**
+
+Fault: PickaxeJuiceClient.rememberCore called inst:IsA on a non-Instance value from the GemCore tag list. Fix: rememberCore returns before IsA when typeof(inst) is not Instance. Proof `captures/pickaxe-audit-pass41/round-07/`, test `scripts/test/test_pickaxe_pass41_round07.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 08: ToolInput.handleOf non-Instance tool returns nil (TEST ONLY)**
+
+Fault: ToolInput.handleOf called FindFirstChild on a non-Instance tool value. Fix: handleOf returns nil before reading Handle when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass41/round-08/`, test `scripts/test/test_pickaxe_pass41_round08.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 09: ToolInput.cooldownOf non-Instance tool returns 0.4 (TEST ONLY)**
+
+Fault: ToolInput.cooldownOf called GetAttribute on a non-Instance tool value. Fix: cooldownOf returns 0.4 before reading Cooldown when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass41/round-09/`, test `scripts/test/test_pickaxe_pass41_round09.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 10: PickaxeJuiceClient.coreNear non-Vector3 hit position returns nil (TEST ONLY)**
+
+Fault: PickaxeJuiceClient.coreNear subtracted a non-Vector3 hit position from GemCore points. Fix: coreNear returns nil before distance math when typeof(at) is not Vector3. Proof `captures/pickaxe-audit-pass41/round-10/`, test `scripts/test/test_pickaxe_pass41_round10.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 11: PhysicalMining.nearestSeam non-Instance player returns no seam (TEST ONLY)**
+
+Fault: PhysicalMining.nearestSeam read player.Character on a non-Instance player value. Fix: nearestSeam returns nil, 0, no player, nil before reading Character when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-11/`, test `scripts/test/test_pickaxe_pass41_round11.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 12: PickaxeJuiceClient.showBannerNow non-string text returns (TEST ONLY)**
+
+Fault: PickaxeJuiceClient.showBannerNow assigned a non-string text value to the banner Text label. Fix: showBannerNow returns before writing banner text or starting the tween when type(text) is not string. Proof `captures/pickaxe-audit-pass41/round-12/`, test `scripts/test/test_pickaxe_pass41_round12.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 13: MineLife.swingReach non-Instance player returns empty reach list (TEST ONLY)**
+
+Fault: MineLife.swingReach read player.Character on a non-Instance player value. Fix: swingReach returns an empty reach list before reading Character when typeof(player) is not Instance. Proof `captures/pickaxe-audit-pass41/round-13/`, test `scripts/test/test_pickaxe_pass41_round13.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 14: ToolInput.ready non-string id returns false (TEST ONLY)**
+
+Fault: ToolInput.ready used a non-string tool id as a lastUse table key before the cooldown check. Fix: ready returns false before the lastUse table read or write when type(id) is not string. Proof `captures/pickaxe-audit-pass41/round-14/`, test `scripts/test/test_pickaxe_pass41_round14.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 15: MineLife.swingGap non-Instance characters are cleared (TEST ONLY)**
+
+Fault: MineLife.swingGap walked ch and ch2 for tools when player.Character values were not Instances. Fix: swingGap clears a non-Instance ch or ch2 to nil before the tool walk or equipped-tier read. Proof `captures/pickaxe-audit-pass41/round-15/`, test `scripts/test/test_pickaxe_pass41_round15.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 16: ToolOwn.ours non-Instance tool returns false (TEST ONLY)**
+
+Fault: ToolOwn.ours read ToolId from a non-Instance tool value. Fix: ours returns false before reading ToolId when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass41/round-16/`, test `scripts/test/test_pickaxe_pass41_round16.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 17: ToolOwn.pickaxeCurrent non-Instance tool returns false (TEST ONLY)**
+
+Fault: ToolOwn.pickaxeCurrent read a non-Instance tool for Name and attributes. Fix: pickaxeCurrent returns false before reading the tool when typeof(tool) is not Instance. Proof `captures/pickaxe-audit-pass41/round-17/`, test `scripts/test/test_pickaxe_pass41_round17.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 18: ToolOwn.findOne non-string id returns nil (TEST ONLY)**
+
+Fault: ToolOwn.findOne joined a non-string tool id into a child name. Fix: findOne returns nil before the holder walk or name join when type(id) is not string. Proof `captures/pickaxe-audit-pass41/round-18/`, test `scripts/test/test_pickaxe_pass41_round18.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 19: PickaxeJuiceClient.pickNow raw BETA_Pick refuses non-number values (TEST ONLY)**
+
+Fault: PickaxeJuiceClient.pickNow returned a non-number BETA_Pick attribute to the tier profile. Fix: pickNow sets rawPick to 1 before returning when type(rawPick) is not number. Proof `captures/pickaxe-audit-pass41/round-19/`, test `scripts/test/test_pickaxe_pass41_round19.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 round 20: PickaxeJuiceClient.seamNear non-Vector3 hit position returns nil (TEST ONLY)**
+
+Fault: PickaxeJuiceClient.seamNear subtracted seam points from a non-Vector3 hit position. Fix: seamNear returns nil before distance math when typeof(at) is not Vector3. Proof `captures/pickaxe-audit-pass41/round-20/`, test `scripts/test/test_pickaxe_pass41_round20.py`, commit `adb24dd4`. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 22:25 Central] FROM: BUCK
+
+**claim holds; map audit pass 25 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
+
+Pass 25 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass25/`, 20 `map pass 25` ledger rows and doc `docs/MAP-AUDIT-PASS25.md`; 0 Studio Play frames. Fixes: R1-R3 `Guide.luau` state/buy/giveStarter guards; R4-R6 `GemGrowth` owned/cut/bag guards; R7-R9 `GemkinMine` conditionOf/clearWork/cutsText guards; R10-R13 `OreRevamp` paleOf/barFor/setBar/respawn guards; R14-R15 `OreBreak` clear/tumble guards; R16 `OreArt.dress` model guard; R17-R18 both `VillageCavern` copies lightSeams/open_pocket guards; R19-R20 both `TravelDoors` copies placeOnArrival/Doors.start guards. Focused `test_map_pass25_round1..20` Ran 20 tests OK; full suite on rebased tree Ran 5841 tests, 4 failures (all baseline outside pass 25); real Studio Play walk-around proof on TahaLaptop owed; Latest origin added 2 tests (NPC pass 15 round 1, pickaxe pass 40 round 1); count mirror 5843. lighting stays dim and hazy; no save, no publish.
+
+**claim holds; movement audit pass 36 handoff and queue entry (TEST ONLY)**
+
+Handoff and queue DONE updated for closed pass 36; no source change.
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+
+### [2026-12-18 04:17] FROM: BUCK
+
+**claim holds; pickaxe audit pass 39 close: 20 rounds, proofs, ledger, doc and queue (TEST ONLY)**
+
+Rounds 1-20 TEST ONLY with proofs in captures/pickaxe-audit-pass39; fix commits bdafaa02, c65f24d4, 26aa413b, f8b1354d; pass 38 already landed so pass 39 claimed.
+Focused pass 39 20 OK; pickaxe suite 1144 OK; baseline and queue OK; ledger TEST ONLY 2767; full suite 5781 with 13 failures 1 error outside lane, maintain exit 1, count mirror not written; 0 Play frames.
+
+### [2026-12-18 04:19] FROM: BUCK
+
+**claim holds; NPC audit pass 14 close: 20 rounds, proofs, ledger, doc, queue and handoff (TEST ONLY)**
+
+Round 1 3ae240b2 and rounds 2-20 44d9d566; 20 npc pass 14 TEST ONLY ledger rows; QUEUE OK; proof ledger PLAY FRAME 0, TEST ONLY 2767.
+Full suite 5801 tests with 15 failures and 1 error (2 count mirror, 13 outside lane including 2 stale Guidance pins reported, 0 NPC failures); maintain --check exit 1, no count mirror written; 0 Studio Play frames.
+
+### [2026-12-18 04:11] FROM: BUCK
+
+**claim holds; pickaxe audit pass 39 rounds 2-6: MineLife hurt, root timer, swing gap and swing counter guards (TEST ONLY)**
+
+Rounds 2-6: MineLife.hurt non-Instance player, loopCritter raw HG_RootUntil, swingGap raw BETA_Pick and gap entry, Swing listener raw Mine_Swings.
+Tests 2-6 failed on old source and pass; stale pass4 round05 pin updated for rawPick; map copies identical.
+**claim holds; movement audit pass 36 rounds 2-20: Parkour, PlayerMoves, FootDust, FootIK, Stance, Stride, Feel, Wind and Locomotion guards (TEST ONLY)**
+
+19 fresh rounds each failed on old source then passed; all map copies byte-identical; movement pass suite 912 OK (skipped 141).
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+
+### [2026-12-18 04:06] FROM: BUCK
+
+**claim holds; pickaxe audit pass 39 round 1: PickaxeCarry.reset guards non-Instance player.Character (TEST ONLY)**
+
+Round 1 test: scripts/test/test_pickaxe_pass39_round01.py (failed on old source, passes now).
+Fix: PickaxeCarry.reset nil-guards a non-Instance character before attribute cleanup; BETA and map copies identical.
+**claim holds; movement audit pass 36 round 1: SprintStamina.seconds clamps negative stored value (TEST ONLY)**
+
+Pass 36 claimed after pass 35 closed on newest main; round 1 test failed first then passed; map copy byte-identical.
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+
+### [2026-12-17 21:53] FROM: BUCK
+
+**claim holds; movement audit pass 35 rounds 16-20: Parkour stored state and MoveClip operand guards (TEST ONLY)**
+
+R16 Parkour.step state.t type; R17 Parkour.step state.uses type; R18 Parkour.step state.energy type; R19 MoveClip.sideAngle lat/speed types; R20 MoveClip.phaseStep phase/dt/speed types.
+Pass 35 tests 16-20 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:53] FROM: BUCK
+
+**claim holds; movement audit pass 35 rounds 11-15: Parkour wall normal, vault and step input guards (TEST ONLY)**
+
+R11 Parkour.wallNormal normal component types; R12 Parkour.canVault obstacle distance/height/clear types; R13 Parkour.step dt type; R14 Parkour.step input.fallSpeed type; R15 Parkour.step stored cooldown entry type.
+Pass 35 tests 11-15 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:53] FROM: BUCK
+
+**claim holds; movement audit pass 35 rounds 06-10: MovePose offset, travel axis, lock and leg direction guards (TEST ONLY)**
+
+R06 MovePose.hipFor offset type; R07 MovePose.travelAxis along/lateral types; R08 MovePose.axisStep right/forward/target types; R09 MovePose.lockDistance along/magnitude types; R10 MovePose.legDirection lifted/axis types.
+Pass 35 tests 06-10 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:53] FROM: BUCK
+
+**claim holds; movement audit pass 35 rounds 01-05: MovePose easing, stride, gait, foot and hip guards (TEST ONLY)**
+
+R01 MovePose.easeHeadingYaw yaw/targetYaw types; R02 MovePose.strideFor speed type; R03 MovePose.cadenceFor speed type; R04 MovePose.gaitPhase phase/distance types; R05 MovePose.footAt q type.
+Pass 35 tests 01-05 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 10-12, 15 and 20: landing strings, gale seconds and landing height guards (TEST ONLY)**
+
+R10 Landing.classify numeric string, R11 Landing.damage numeric string, R12 Landing.flash Health strings, R15 GaleWind.play seconds type, R20 Landing.heightFor numeric string.
+Pass 33 tests 10-12, 15, 20 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 05-07, 09 and 16-17: foot dust, stride and wind guards (TEST ONLY)**
+
+R05 FootDust.step infinite Health, R06 FootDust.step BasePart root, R07 MoveStride.frame infinite Health, R09 SprintWind.follow finite position, R16 FootDust.footAt root, R17 FootDust.landingSurface root.
+Pass 33 tests 05-07, 09, 16-17 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 01, 03-04, 08 and 14: MovePose operand and roundProof value guards (TEST ONLY)**
+
+R01 MovePose.ease operand types, R03 MovePose.shortest operand types, R04 MovePose.turnToward operand types, R08 MovePose.directionOf operand types, R14 MovePose.roundProof value type.
+Pass 33 tests 01, 03-04, 08, 14 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 02, 13, 18-19: stamina seconds and parkour dir, unit and speed guards (TEST ONLY)**
+
+R02 Parkour.step state.dir fallback, R13 SprintStamina.seconds value type, R18 Parkour.unit operand types, R19 Parkour.step input.speed type.
+Pass 33 tests 02, 13, 18-19 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+**claim holds; world pass 11 rounds 14-17: DayCycle, MoodLight, PhotoHelper and QualityClient guards (TEST ONLY)**
+
+Rounds 14-17: heartbeat dt finite/non-negative guard; capLight -inf to 0 with NaN; releaseCamera restores saved prior CameraType; setLow normalizes on to boolean true.
+Tests 14-17 failed first then passed; map copies byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; pickaxe audit pass 34 round 20: PickaxeJuiceClient.onImpact refuses a non-Instance state character (TEST ONLY)**
+
+onImpact sets a non-Instance state character to nil before the Humanoid lookup. TEST ONLY, 0 Studio Play frames.
+**claim holds; pickaxe audit pass 33 close: proofs, ledger, doc and old sound pool pin (TEST ONLY)**
+
+Pass 33 rounds 1-20 are fixed and pushed; close commit adds round proofs, 20 TEST ONLY ledger rows, Pass 33 final check doc and the round8 sound pool pin update.
+TEST ONLY, 0 done, 0 Studio Play frames; full suite is not green, so no count mirror was written.
+
+### [2026-12-18 03:09] FROM: BUCK
+
+### [2026-12-17 21:12] FROM: BUCK
+
+**claim holds; board, ledger, queue and state refresh after NPC 11 and movement 32 start, world 10 close, map 21, pickaxe 33 rounds and NPC pass 10 close on main; map 19/20, movement 27 and pickaxe 27 stay TEST ONLY with 0 Studio Play frames (TEST ONLY, no save, no publish)**
+
+`BOARD-BUFFY.md` top tidied: newest block first by true time (UTC-clock headings sorted as Central); 11 missing Central-time `FROM: BUCK` headings restored for NPC pass 11 round 1, world pass 10 round 1, NPC pass 9, pickaxe pass 29 and pass 30, world pass 8 and pass 9 entries; 5 empty headings removed; blank lines fixed after headings; double blanks removed. `docs/PROOF-LEDGER.md` deduped 32 rows (pickaxe pass 29 pending copies, movement pass 29 rounds 17-20 and npc pass 9 v794 rounds 14-20 bad-hash copies), split one merged `movement pass 28` round 1 row out of a pending row, kept the two distinct `pickaxe clip 8860` round 8 rows, fixed stale hashes for movement pass 27 rounds 02/04/06/12/14, movement pass 29 rounds 1-4 and pickaxe feel pass 2 round 14, and fixed three rows with raw table pipes. Count mirror synced to **5324** tests in `README.md` and `projects/hidden-gems/progress.json`. `plans/QUEUE-REPO.md` NOW/NEXT rewritten: NPC pass 11 round 1 `da8f3dac` started; movement pass 32 round 1 `d784ea0a` started; world pass 10 closed `3064c837`; map pass 21 landed `c5d00a7c` so pass 22 next; pickaxe pass 33 rounds 1-20 on main (latest `090359da`). Map pass 19, map pass 20, movement pass 27 and pickaxe pass 27 are all TEST ONLY with 0 Studio Play frames; real Studio Play proof on TahaLaptop is still owed. `SAVE-LOCK.md` read only, not edited. 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 21:09 Central] FROM: BUCK
+
+**claim holds; npc audit pass 11 round 1: People.animateIdle sanitizes a non-finite clock (TEST ONLY)**
+
+Round 1 test scripts/test/test_npc_pass11_round01.py fails on old source and passes; BETA and map People copies byte-identical.
+Pass 11 is claimed for 20 TEST ONLY NPC rounds; no Studio work, no save, no publish.
+**claim holds; movement audit pass 32 claimed on the repo side (TEST ONLY)**
+
+Round 01: MovePose.alpha returns 0 for a non-number dt instead of comparing it to 0; test scripts/test/test_movement_pass32_round01.py failed first then passed, BETA and map copy byte-identical, BASELINE OK.
+Pass 32 is the next free number; all rounds TEST ONLY, 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 03:37] FROM: BUCK
+
+**claim holds; map pass 4/5/7/8/9/11 and client test drift fixed test-only, 17 specs aligned to pass 10, pass 11, Round 12/13 and pickaxe pass 6/7**
+
+Updated 17 map specs for 7beb725a, b8d5b427, 89fee44c, 4badffcd remote-parent and GuidanceHud layout changes, f2201547 ToolOwn hook and 6c12795c cooldown clamp; no game source or read-only file touched.
+Full suite 2767 tests on 25677977: only the 2 known failures; map specs 677 pass here on a8a2db29 (2789 mirrored), while pickaxe pass 8 own new test failures stay outside this map pass.
+
+### [2026-12-17 22:23 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 41 close: 20 rounds, ToolOwn, MineLife, PhysicalMining, PickaxeJuiceClient and ToolInput guards, proofs and ledger (TEST ONLY)**
+
+Pass 39 was free when this cycle pulled newest main (4195299a); another lane claimed and closed pass 39 rounds 1-20 while this cycle ran. Pass 39 fixes were kept for the 10 draft faults that overlapped (PhysicalMining strike Pick, report Stage and seam, pickaxeInHand character; MineLife hurt, loopCritter HG_RootUntil, swingGap BETA_Pick and ladder gap, swing remote Mine_Swings; OreNodes empty LETTERS); those 10 draft rounds were replaced with fresh guards. This cycle renumbered to pass 40 and did not overwrite pass 39. Before push, another lane claimed pass 40 round 1 (MineLifeClient hint camera guard) on main, so this cycle renumbered from pass 40 to pass 41 and did not overwrite pass 40; the pass 40 round 1 test was kept. All 20 fresh rounds failed first then passed: pass 41 20 OK; pass 40 20 OK; pass 39 20 OK; pass 38 20 OK; pass 37 20 OK; pass 335 20 OK; focused pickaxe 1184 tests OK (skipped=211); six map copies byte-identical; queue OK; baseline OK; ledger TEST ONLY 2767 rows. Full suite 5961 tests FAILED (failures=75, skipped=1584), no pass 41/39/38/37/335 failure, so count mirror not written. TEST ONLY, 0 Studio Play frames, no save, no publish. Fix commit `adb24dd4` (merge carrying source fixes, map copies and final 20 tests; original draft fix parent `e347cb01`); close-out commit on top holds proofs, ledger and docs.
+
+### [2026-12-17 22:34 Central] FROM: BUCK
+
+**claim holds; map audit pass 26 rounds 1-5: SeamRush pay/tier/paid/start guards and MineAir dust guard (TEST ONLY)**
+
+R1 `SeamRush.PAY` guards Config.economy.rushPay table with real fallback; R2 `tierById` guards non-table cavernTiers and entries; R3 `SeamRush.paid` guards non-Instance player and sanitizes SeamTier; R4 `SeamRush.start` guards non-table cavern/TIERS; R5 `MineAir.dust` guards bad point, tint and amount. Tests 1-5 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:34 Central] FROM: BUCK
+
+**claim holds; map audit pass 26 rounds 6-10: MineAir hit/settle/hum/loop guards and MineMap ray/no-seam guards (TEST ONLY)**
+
+R6 `MineAir.hit` and `settle` guard finite point and Color3 tint; R7 `MineAir.hum` guards non-Instance core; R8 MineAir loop guards non-BasePart root and host; R9 `MineMap.floorAt` uses RespectCanCollide and IgnoreWater ray; R10 `MineMap.start` reports unknown deep tier when no seam cores. Tests 6-10 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:34 Central] FROM: BUCK
+
+**claim holds; map audit pass 26 rounds 11-15: GreatTreeRoute require/stops, RouteScan fill/ray, TreeDepth hook and DeepGate send guards (TEST ONLY)**
+
+R11 `GreatTreeRoute` requires TreeRoute in pcall with empty stops fallback; R12 `buildStops` guards stops table and finite Vector3 pos; R13 `RouteScan.run` accepts only fill==true and sets RespectCanCollide/IgnoreWater; R14 `TreeDepth.start` replaces wrong-class TreeControl; R15 `HG_DeepGate.send` guards player and character Instance. Tests 11-15 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:34 Central] FROM: BUCK
+
+**claim holds; map audit pass 26 rounds 16-20: DeepGate target string, ReturnToTown wait parent, VaultFix shaft, VaultDress floor ray and SeamRush close guards (TEST ONLY)**
+
+R16 `HG_DeepGate` gates require string Target; R17 `HG_ReturnToTown.waitFor` guards non-Instance parent; R18 `VaultFix.start` resizes shaft only when BasePart; R19 `VaultDress` floor ray uses RespectCanCollide/IgnoreWater and excludes own folder; R20 `SeamRush.close` publishes once. Tests 16-20 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:34 Central] FROM: BUCK
+
+**claim holds; map audit pass 26 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
+
+Pass 26 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass26/`, 20 `map pass 26` ledger rows and doc `docs/MAP-AUDIT-PASS26.md`; 0 Studio Play frames. Fixes: R1-R4 and R20 `SeamRush` pay/tier/paid/start/close guards; R5-R8 `MineAir` dust/hit/settle/hum/loop guards; R9-R10 `MineMap` floor ray and unknown deep tier; R11-R12 `GreatTreeRoute` require and stops guards; R13 `RouteScan.run` fill and ray guards; R14 `TreeDepth.start` TreeControl class guard; R15-R16 `HG_DeepGate` player/character and string Target guards; R17 `HG_ReturnToTown.waitFor` parent guard; R18 `VaultFix.start` shaft BasePart guard; R19 `VaultDress` floor ray params. Shared modules synced byte-identical. Focused `test_map_pass26_round1..20` Ran 20 tests OK; focused map suite Ran 1338 tests OK (skipped 909); full suite Ran 5863 tests, 7 failures (2 mirror fixed by 5863 sync, 5 baseline outside pass 26: npc pass 13 round 16 well control, verdant_roots critter, world pass3 round7, world pass5 round14, world pass6 round6); real Studio Play walk-around proof on TahaLaptop owed; Latest origin added 79 tests; mirror 5961; full suite not rerun at 5961. lighting stays dim and hazy; no save, no publish.
+
+### [2026-12-18 04:36] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 40 close: proofs, ledger, doc and handoff**
+
+Pass 40 close: 20 TEST ONLY proofs under captures/pickaxe-audit-pass40, 20 ledger rows, Pass 40 doc section, queue and handoff; focused pass 40 20 OK, pickaxe 1164 OK, baseline OK, queue OK, ledger clean.
+Full suite 5902 tests with 7 outside-lane failures; no save, no publish, 0 Studio Play frames.

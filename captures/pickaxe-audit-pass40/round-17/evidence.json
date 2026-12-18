@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 17,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "e8de7bd0",
+  "title": "PickaxeJuiceClient.hitSound refuses a non-Instance state character",
+  "fault": "hitSound called FindFirstChild on a non-Instance state.character.",
+  "fix": "hitSound clears a non-Instance state.character to nil before the root lookup.",
+  "new_in_pass_40": "pass 34 round 20 guarded onImpact's state.character; hitSound was still unguarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+    "projects/hidden-gems/Client/PickaxeJuiceClient.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round17.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

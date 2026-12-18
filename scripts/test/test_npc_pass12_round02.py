@@ -18,7 +18,8 @@ class NpcPass12Round02(unittest.TestCase):
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
             block = code[code.index("local function eyesOf"):code.index("local function blinkEyes")]
-            self.assertIn('if (d.Name == "EyeLeft" or d.Name == "EyeRight") and d:IsA("GuiObject") then', block, path)
+            self.assertIn('local okGui, isGui = pcall(function()', block, path)
+            self.assertIn('if okGui and isGui and (d.Name == "EyeLeft" or d.Name == "EyeRight") then', block, path)
 
 
 if __name__ == "__main__":

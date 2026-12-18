@@ -41,6 +41,10 @@ function TreeDepth.start()
 		print("[Trees] stand-down failed: " .. tostring(removed))
 	end
 	local control = game:GetService("ServerStorage"):FindFirstChild("TreeControl")
+	if control and not control:IsA("BindableFunction") then
+		control:Destroy()
+		control = nil
+	end
 	if not control then
 		control = Instance.new("BindableFunction")
 		control.Name = "TreeControl"

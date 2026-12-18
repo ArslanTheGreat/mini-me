@@ -20,7 +20,7 @@ class NpcPass13Round16(unittest.TestCase):
             block = code[code.index("function DeepWell.start()"):code.index("control.OnInvoke = function")]
             self.assertIn("local okControl, isControl = pcall(function()", block, path)
             self.assertIn("return control == nil or control:IsA(\"BindableFunction\")", block, path)
-            self.assertIn("if not okControl or not isControl then", block, path)
+            self.assertIn("if control == nil or not okControl or not isControl then", block, path)
             self.assertIn('control = Instance.new("BindableFunction")', block, path)
 
 

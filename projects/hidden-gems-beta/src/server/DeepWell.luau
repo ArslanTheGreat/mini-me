@@ -268,6 +268,10 @@ local function rollOnce(player: Player)
 	end
 
 	local girl = DeepWell.GIRLS[rng:NextInteger(1, #DeepWell.GIRLS)]
+	-- Pass 15 round 20: a non-table profile collection is replaced before reading a girl count.
+	if type(p.collection) ~= "table" then
+		p.collection = {}
+	end
 	-- Pass 12 round 19: a corrupt owned count counts as zero and is stored as a whole number.
 	local rawOwned = p.collection[girl.id]
 	local owned = if type(rawOwned) == "number" and rawOwned == rawOwned and math.abs(rawOwned) ~= math.huge and rawOwned > 0 then math.floor(rawOwned) else 0

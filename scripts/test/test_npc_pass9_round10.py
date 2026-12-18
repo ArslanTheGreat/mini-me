@@ -18,7 +18,8 @@ class NpcPass9Round10(unittest.TestCase):
         for path in (H.BETA / "server" / "TownFolk.luau", H.MAP / "Server" / "TownFolk.luau"):
             code = H.code_only(H.text(path))
             clear = code[code.index("local function clearAt"):code.index("local doors:")]
-            self.assertIn("local tr = part.Transparency", clear, path)
+            self.assertIn("local okFields, tr, collide = pcall(function()", clear, path)
+            self.assertIn("return part.Transparency, part.CanCollide", clear, path)
             self.assertIn('type(tr) ~= "number"', clear, path)
             self.assertIn("tr ~= tr", clear, path)
             self.assertIn("math.abs(tr) == math.huge", clear, path)

@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 10,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "cd9c3f3e",
+  "title": "MineLifeClient.hookTool refuses a non-Instance tool",
+  "fault": "hookTool called tool:IsA and indexed hooked on a non-Instance tool.",
+  "fix": "hookTool returns early when tool is not an Instance.",
+  "new_in_pass_40": "pass 36 round 4 guarded ToolInput.hookTool; MineLifeClient.hookTool was still unguarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round10.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

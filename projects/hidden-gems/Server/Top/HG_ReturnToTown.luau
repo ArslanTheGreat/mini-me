@@ -4,6 +4,9 @@ local TOWN_PLACE_ID = 102583151469622
 local COOLDOWN = 3
 local last = {}
 local function waitFor(parent, name, seconds)
+	if typeof(parent) ~= "Instance" then
+		return nil
+	end
 	local ok, found = pcall(function()
 		return parent:WaitForChild(name, seconds)
 	end)

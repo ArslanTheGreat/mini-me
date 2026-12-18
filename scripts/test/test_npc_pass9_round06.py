@@ -21,7 +21,8 @@ class NpcPass9Round06(unittest.TestCase):
             self.assertIn("local here = root.Position", turn, path)
             self.assertIn("not here or not finite(here.X) or not finite(here.Y) or not finite(here.Z)", turn, path)
             self.assertIn("finite(dx) and finite(dz)", turn, path)
-            self.assertIn("local look = entry.home.LookVector", turn, path)
+            self.assertIn("local okLook, look = pcall(function()", turn, path)
+            self.assertIn("return entry.home.LookVector", turn, path)
             self.assertIn("finite(look.X) and finite(look.Z)", turn, path)
             self.assertNotIn("(dx * dx + dz * dz > 0.04)", turn, path)
 

@@ -132,7 +132,11 @@ local function eyesOf(model: Model)
 	end
 	local eyes = {}
 	for _, d in ipairs(model:GetDescendants()) do
-		if (d.Name == "EyeLeft" or d.Name == "EyeRight") and d:IsA("GuiObject") then
+		-- Pass 15 round 5: guard descendant IsA inside pcall so a malformed entry is skipped.
+		local okGui, isGui = pcall(function()
+			return d:IsA("GuiObject")
+		end)
+		if okGui and isGui and (d.Name == "EyeLeft" or d.Name == "EyeRight") then
 			table.insert(eyes, { frame = d, width = eyeWidth, height = eyeHeight })
 		end
 	end
@@ -399,7 +403,11 @@ end
 
 -- Put the feet of a rig on the floor and face a direction. R6 stock uses Left Leg/Right Leg.
 local function place(model: Model, floorCF: CFrame)
-	if not model or not model:IsA("Model") or floorCF == nil then
+	-- Pass 15 round 2: guard the model IsA check inside pcall.
+	local okModel, isModel = pcall(function()
+		return model:IsA("Model")
+	end)
+	if not okModel or not isModel or floorCF == nil then
 		return
 	end
 	local ok, pos = pcall(function()
@@ -421,9 +429,12 @@ local function place(model: Model, floorCF: CFrame)
 	local offset = 3
 	if foot and foot:IsA("BasePart") then
 		-- Pass 13 round 2: a non-finite foot size or position cannot set the floor offset.
-		local sizeY = foot.Size and foot.Size.Y
-		if finite(sizeY) and finite(foot.Position.Y) then
-			local feetY = foot.Position.Y - sizeY / 2
+		-- Pass 15 round 6: read the foot Size and Position inside pcall.
+		local okFoot, sizeY, footY = pcall(function()
+			return foot.Size and foot.Size.Y, foot.Position.Y
+		end)
+		if okFoot and finite(sizeY) and finite(footY) then
+			local feetY = footY - sizeY / 2
 			-- Pass 14 round 5: read the root position inside pcall before using it for the floor offset.
 			local okRoot, rootPos = pcall(function()
 				return root.Position
@@ -470,7 +481,11 @@ People.place = place
 
 -- A person who stays on the spot and turns to the nearest player.
 function People.stand(model: Model, home: CFrame)
-	if not model or not model:IsA("Model") then
+	-- Pass 15 round 3: guard the model IsA check inside pcall.
+	local okModel, isModel = pcall(function()
+		return model:IsA("Model")
+	end)
+	if not okModel or not isModel then
 		return nil
 	end
 	local safeHome = nil
@@ -566,7 +581,11 @@ end
 
 -- A person who walks a round loop with the R6 walk gait through joint C0.
 function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): any
-	if not model or not model:IsA("Model") then
+	-- Pass 15 round 4: guard the model IsA check inside pcall.
+	local okModel, isModel = pcall(function()
+		return model:IsA("Model")
+	end)
+	if not okModel or not isModel then
 		return nil
 	end
 	if type(waypoints) ~= "table" or #waypoints < 2 then
@@ -756,7 +775,13 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 			target = CFrame.lookAt(here, Vector3.new(nearest.X, here.Y, nearest.Z))
 		end
 	elseif entry.home then
-		local look = entry.home.LookVector
+		-- Pass 15 round 9: read the home LookVector inside pcall.
+		local okLook, look = pcall(function()
+			return entry.home.LookVector
+		end)
+		if not okLook then
+			look = nil
+		end
 		if look and finite(look.X) and finite(look.Z) and (look.X * look.X + look.Z * look.Z) > 0.000001 then
 			target = CFrame.lookAt(here, here + look)
 		end
@@ -819,6 +844,10 @@ RunService.Heartbeat:Connect(function(dt)
 		local nearest, best = nil, 1e9
 		for _, player in ipairs(Players:GetPlayers()) do
 			local ch = player.Character
+			-- Pass 15 round 8: reject a non-Instance character before searching for the root.
+			if ch ~= nil and typeof(ch) ~= "Instance" then
+				ch = nil
+			end
 			local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
 			-- Pass 13 round 8: skip a non-BasePart player root before reading Position.
 			local isPart = false
@@ -904,7 +933,13 @@ RunService.Heartbeat:Connect(function(dt)
 					entry.stuckFor = 0
 					entry.nudges = 0
 				else
-					local velocity = root.AssemblyLinearVelocity
+					-- Pass 15 round 7: read the walker velocity inside pcall.
+					local okVel, velocity = pcall(function()
+						return root.AssemblyLinearVelocity
+					end)
+					if not okVel then
+						velocity = nil
+					end
 					local moving = velocity ~= nil and finite(velocity.Magnitude) and velocity.Magnitude > 0.6
 					if not moving then
 						entry.stuckFor = (entry.stuckFor or 0) + dt

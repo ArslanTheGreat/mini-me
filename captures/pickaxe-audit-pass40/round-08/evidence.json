@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 8,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "cd9c3f3e",
+  "title": "MineLifeClient.swing refuses a non-Instance player.Character",
+  "fault": "swing called ch:FindFirstChildOfClass on a non-Instance player.Character.",
+  "fix": "swing clears a non-Instance player.Character to nil before the Humanoid lookup.",
+  "new_in_pass_40": "pass 39 round 2 guarded MineLife.hurt's player; MineLifeClient.swing was still unguarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round08.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

@@ -160,7 +160,7 @@ function Vault.start()
 	-- the shaft of light: 4.5 studs wide, falling on the seams
 	local dress = workspace:FindFirstChild("HG_VaultDress")
 	local shaft = dress and dress:FindFirstChild("Shaft of light")
-	if shaft then
+	if shaft and shaft:IsA("BasePart") then
 		shaft.Size = Vector3.new(4.5, 26, 4.5)
 		shaft.CFrame = CFrame.new(cx, floorY + 13, cz)
 		local sl = shaft:FindFirstChildOfClass("SpotLight")

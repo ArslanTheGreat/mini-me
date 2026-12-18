@@ -269,7 +269,12 @@ function Vault.start()
 	end
 	-- Pass 76: this check used to move the player to the vault to prove the floor. That teleport was
 	-- what pulled every player to (4348, -114, 1143), so it now only measures the floor.
-	local hit = workspace:Raycast(Vector3.new(cx, floorY + 6, cz), Vector3.new(0, -30, 0))
+	local floorParams = RaycastParams.new()
+	floorParams.RespectCanCollide = true
+	floorParams.IgnoreWater = true
+	floorParams.FilterType = Enum.RaycastFilterType.Exclude
+	floorParams.FilterDescendantsInstances = { folder }
+	local hit = workspace:Raycast(Vector3.new(cx, floorY + 6, cz), Vector3.new(0, -30, 0), floorParams)
 	print(string.format("[Vault] vault floor check: %s at y %.0f (the player is not moved)",
 		hit and hit.Instance.Name or "nothing", hit and hit.Position.Y or -999))
 end

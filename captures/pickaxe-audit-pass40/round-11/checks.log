@@ -1,0 +1,9 @@
+commit: cc66e1a4
+test: scripts/test/test_pickaxe_pass40_round11.py
+command: python3 -m unittest scripts/test/test_pickaxe_pass40_round11.py
+old source: test failed before the fix (exit 1)
+result: OK
+map_copy: byte-identical (projects/hidden-gems-beta/src/shared/PickaxeSwing.luau, projects/hidden-gems/Shared/PickaxeSwing.luau)
+studio_play_frames: 0
+save: none
+publish: none

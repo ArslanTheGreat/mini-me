@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 18,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "e8de7bd0",
+  "title": "PickaxeJuiceClient.impactFrameFlash refuses a non-Instance state character",
+  "fault": "impactFrameFlash called GetAttribute on a non-Instance state.character.",
+  "fix": "impactFrameFlash clears a non-Instance state.character to nil before reading stage attributes.",
+  "new_in_pass_40": "pass 33 round 5 guarded the raw stage attribute; the state character type was not guarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+    "projects/hidden-gems/Client/PickaxeJuiceClient.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round18.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

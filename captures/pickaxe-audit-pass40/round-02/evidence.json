@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 2,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "cd9c3f3e",
+  "title": "MineLifeClient.screenWidth refuses a non-Instance CurrentCamera",
+  "fault": "screenWidth read camera.ViewportSize.X on a non-Instance CurrentCamera.",
+  "fix": "screenWidth clears a non-Instance CurrentCamera to nil before the viewport width read.",
+  "new_in_pass_40": "pass 36 round 2 guarded PickaxeJuiceClient banner camera; MineLifeClient.screenWidth was not guarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round02.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}

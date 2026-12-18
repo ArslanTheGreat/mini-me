@@ -201,7 +201,12 @@ local function nameFor(model): string
 			return shown
 		end
 	end
-	local label = string.gsub(model.Name, "^Person_", "")
+	-- Pass 15 round 14: a non-string model Name falls back to the prompt label.
+	local rawName = model.Name
+	if type(rawName) ~= "string" then
+		rawName = NpcTalk.PROMPT
+	end
+	local label = string.gsub(rawName, "^Person_", "")
 	label = string.gsub(label, "^Girl_", "")
 	label = string.gsub(label, "_", " ")
 	label = trim(label)
@@ -240,6 +245,15 @@ function NpcTalk.start()
 	-- Pass 14 round 11: a corrupt prompt range falls back to the default ten studs.
 	if type(NpcTalk.REACH) ~= "number" or NpcTalk.REACH ~= NpcTalk.REACH or math.abs(NpcTalk.REACH) == math.huge or NpcTalk.REACH <= 0 then
 		NpcTalk.REACH = 10
+	end
+	-- Pass 15 round 15: a corrupt line cap falls back to three lines.
+	if type(NpcTalk.MAX_LINES) ~= "number" or NpcTalk.MAX_LINES ~= NpcTalk.MAX_LINES or math.abs(NpcTalk.MAX_LINES) == math.huge or NpcTalk.MAX_LINES < 1 then
+		NpcTalk.MAX_LINES = 3
+	end
+	NpcTalk.MAX_LINES = math.floor(NpcTalk.MAX_LINES)
+	-- Pass 15 round 16: a corrupt talk hold duration falls back to 25 seconds.
+	if type(NpcTalk.HOLD_SECONDS) ~= "number" or NpcTalk.HOLD_SECONDS ~= NpcTalk.HOLD_SECONDS or math.abs(NpcTalk.HOLD_SECONDS) == math.huge or NpcTalk.HOLD_SECONDS <= 0 then
+		NpcTalk.HOLD_SECONDS = 25
 	end
 	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
 	if remote and not remote:IsA("RemoteEvent") then

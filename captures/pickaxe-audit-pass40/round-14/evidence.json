@@ -1,0 +1,21 @@
+{
+  "pass": 40,
+  "round": 14,
+  "test_only": true,
+  "studio_play_frames": 0,
+  "commit": "46898419",
+  "title": "ToolOwn.toolName refuses a non-Instance player",
+  "fault": "toolName called player:GetAttribute on a non-Instance player.",
+  "fix": "toolName clears a non-Instance player to nil before the BETA_Pick read.",
+  "new_in_pass_40": "pass 37 round 6 guarded retiredFolder and pass 39 round 13 guarded equipped's id; toolName was still unguarded.",
+  "sources": [
+    "projects/hidden-gems-beta/src/server/ToolOwn.luau",
+    "projects/hidden-gems/Server/ToolOwn.luau"
+  ],
+  "test": "scripts/test/test_pickaxe_pass40_round14.py",
+  "focused_result": "OK",
+  "saved": false,
+  "published": false,
+  "changed_swing_pose": false,
+  "changed_hit_design": false
+}
