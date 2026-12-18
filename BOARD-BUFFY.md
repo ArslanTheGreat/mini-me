@@ -1,3 +1,10 @@
+### [2026-12-18 05:42] FROM: BUCK
+
+**claim holds; map audit pass 28 round 1 landed (TEST ONLY)**
+
+Round 1 SeamRush.publishCarry guards a non-Instance player; map and BETA copies kept byte-identical.
+Pass 28 rounds 2-20, proof, doc and ledger follow under this claim. 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 05:41] FROM: BUCK
 
 **claim holds; movement audit pass 44 closed (renumbered from pass 40 after passes 41 and 42 closed and pass 43 was claimed): 20 TEST ONLY rounds, proofs, ledger and doc**
