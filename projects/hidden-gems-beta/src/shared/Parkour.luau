@@ -438,6 +438,7 @@ function Parkour.step(state, input, dt)
 	local requested = nil
 	if type(input.stance) == "string" then
 		local s = string.lower(input.stance)
+		s = string.match(s, "^%s*(.-)%s*$") or ""
 		if s == "stand" or s == "crouch" or s == "prone" then
 			requested = s
 		end
