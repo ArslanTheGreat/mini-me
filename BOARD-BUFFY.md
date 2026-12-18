@@ -1,5 +1,11 @@
 ### [2026-12-18 02:23 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 18: page frame bevel (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round18.py` failed first then passed; BETA fix: the description page frame now carries the same quiet 62,54,48 to 43,37,33 stone bevel as the card face. Map copy matches; proof `captures/card-audit-pass12/round-18/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; one 8 px frame shape kept; title, rarity, text box, art, portraits and companion untouched.
+
+### [2026-12-18 02:23 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 17: heritage rule quiet stone (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round17.py` failed first then passed; BETA fix: heritageRule.BackgroundTransparency = 0.5 drops the heritage rule from a full stone line to a quiet one. Map copy matches; proof `captures/card-audit-pass12/round-17/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; title, rarity, text box, art, portraits and companion untouched.
