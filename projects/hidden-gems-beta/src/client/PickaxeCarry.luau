@@ -318,6 +318,10 @@ function PickaxeCarry.rhythmFor(stage): number
 end
 
 function PickaxeCarry.returnRhythmFor(stage): number
+	-- Pass 30 round 17: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1
@@ -335,6 +339,10 @@ function PickaxeCarry.returnRhythmFor(stage): number
 end
 
 function PickaxeCarry.returnHoldFor(stage): number
+	-- Pass 30 round 18: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 1
+	end
 	local n = tonumber(stage) or 1
 	if not isFiniteNumber(n) then
 		n = 1

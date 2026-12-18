@@ -1,5 +1,12 @@
 ### [2026-12-18 02:07] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 30 rounds 17-18: PickaxeCarry stage non-number guards**
+
+PickaxeCarry.returnRhythmFor and returnHoldFor refuse non-number, non-string stages before tonumber (TEST ONLY).
+Tests pass30 round17-18 failed first, pass now; map copy synced; 0 Studio Play frames.
+
+### [2026-12-18 02:07] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 30 rounds 5 and 10-16, 19: PickaxeJuice non-number guards**
 
 PickaxeJuice hitStreakHot/Bar/Pitch/Afterglow/Warm/Span, pitch bounds, hitHot channel and trailWindow FPS guard non-number inputs (TEST ONLY).
