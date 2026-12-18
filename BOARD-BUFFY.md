@@ -1,5 +1,12 @@
 ### [2026-12-18 03:15] FROM: BUCK
 
+**claim holds; movement audit pass 32 rounds 05-08: MoveClip phase speed and SprintStamina stored guards (TEST ONLY)**
+
+phaseStep clamps negative speed; SprintStamina.step clamps negative stored value and pause; spend resets a non-boolean exhausted flag; tests 05-08 failed first then passed, BETA and map copies byte-identical.
+TEST ONLY, 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 03:15] FROM: BUCK
+
 **claim holds; movement audit pass 32 rounds 02-04: MovePose.step input, state and direction guards (TEST ONLY)**
 
 step treats non-table input as empty, returns non-table state unchanged and resets an unknown state.direction to forward; tests 02-04 failed first then passed, BETA and map copy byte-identical, BASELINE OK.

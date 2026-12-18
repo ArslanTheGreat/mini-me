@@ -43,8 +43,8 @@ function SprintStamina.step(state, wantsSprint: boolean, dt: number): boolean
 	if type(state) ~= "table" then return false end
 	local C = SprintStamina.CONFIG
 	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
-	state.value = tonumber(state.value) or 0; if state.value ~= state.value or math.abs(state.value) == math.huge then state.value = 0 end
-	state.pause = tonumber(state.pause) or 0; if state.pause ~= state.pause or math.abs(state.pause) == math.huge then state.pause = 0 end
+	state.value = tonumber(state.value) or 0; if state.value ~= state.value or math.abs(state.value) == math.huge then state.value = 0 end; if state.value < 0 then state.value = 0 end
+	state.pause = tonumber(state.pause) or 0; if state.pause ~= state.pause or math.abs(state.pause) == math.huge then state.pause = 0 end; if state.pause < 0 then state.pause = 0 end
 	if type(state.exhausted) ~= "boolean" then state.exhausted = false end
 
 	if wantsSprint == true and not state.exhausted and state.value > 0 then
@@ -84,6 +84,7 @@ function SprintStamina.spend(state: any, dt: number, multiplier: number): boolea
 	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 	local scale = tonumber(multiplier) or 0; if scale ~= scale or math.abs(scale) == math.huge or scale < 0 then scale = 0 end
 	state.value = tonumber(state.value) or 0; if state.value ~= state.value or math.abs(state.value) == math.huge or state.value < 0 then state.value = 0 end
+	if type(state.exhausted) ~= "boolean" then state.exhausted = false end
 	state.sprinting = false
 	if scale <= 0 then
 		return false
