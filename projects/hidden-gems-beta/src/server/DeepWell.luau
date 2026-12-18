@@ -711,7 +711,14 @@ function DeepWell.pulse()
 	local beam = portal:FindFirstChild("Portal beam")
 	local _light = face and face:FindFirstChild("PortalGlow")
 	local rings = {}
-	for _, child in ipairs(portal:GetChildren()) do
+	-- Pass 22 round 19: guard the portal child scan inside pcall.
+	local okChildren, children = pcall(function()
+		return portal:GetChildren()
+	end)
+	if not okChildren or type(children) ~= "table" then
+		children = {}
+	end
+	for _, child in ipairs(children) do
 		-- Pass 17 round 18: guard the ring stone IsA check inside pcall.
 		local okChild, isPart = pcall(function()
 			return child:IsA("BasePart")
