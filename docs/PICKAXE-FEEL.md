@@ -631,3 +631,97 @@ The Forge boulder health, layer shedding, ore reveal past halfway, white sparkle
    and the seam hash check is still light enough to read.
 8. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform` and no R15; one hit per
    click; bare hand refused.
+
+## Pass 57 feel and look pass (18 Dec 2026)
+
+Code, tests and docs only. `TEST ONLY`, 0 Studio Play frames, no save and no publish. Fix commit
+`b296b0d49`. BETA and map copies of `PickaxeCarry.luau`, `PickaxeJuice.luau` and
+`PickaxeJuiceClient.luau` are byte-identical.
+
+### Base check first (known-good build before passes 54-56)
+
+- `test_pickaxe_feel_pass57_base.py` runs first and passes on the known-good base `2e66876ad`:
+  the movement files (`MoveFeel`, `MoveStride`, `MovePoseRunner`, `Locomotion`, `StancePoseRunner`,
+  `PlayerMoves`, `MovePose`, `MoveClip`, `MovementClips`) match the pre-feel hashes; protected
+  `Pickaxe.luau` is unchanged.
+- The arm-follow fix `2d14acdb3` stays intact: descendant R6 shoulder lookup, canonical stock
+  R6 C0/C1 fallback for posed bases, grip restore when the shoulder is absent, Carry at
+  `Character + 13`, late `HGGrip` retries, Swing canonical anchor.
+- Pickaxe hold constants are unchanged (`CARRY_OFFSET`, `CARRY_HEAD_DIR`, `SHOULDER_GRIP`,
+  `SHOULDER_HEAD_DIR`, `SHOULDER_PIVOT`, `SHOULDER_ARM_LENGTH = 1.4115`); the stock R6 rest hand
+  reaches the grip line, the pickaxe stays in the right hand through `HGGrip` in idle, walk,
+  run, jump, landing and swing, and the 20-frame / contact frame 7 / three-swing clip is unchanged.
+- Render order stays Swing `+10` < Stance `+11` < MoveStride `+12` < Carry `+13`. MoveFeel still
+  skips the right shoulder when a Tool is carried; Stance and MoveStride do not write the shoulder.
+
+### Shoulder rest motion (PickaxeCarry.luau)
+
+Five additive motions on top of passes 54-56 in `feelPose`; they never gate on movement state:
+
+- Idle: `IDLE_REST_SWAY = 0.004` at `IDLE_REST_SWAY_RATE = 0.37` Hz sways the shoulder rest sideways.
+- Walk: `WALK_REST_ROLL = 0.012` rolls the pick head with each step.
+- Run: `RUN_REST_CUSHION = 0.014` dips the rest on foot contact.
+- Jump: `AIR_REST_PITCH = 0.014` pitches the pick head back a touch in the air.
+- Landing: `LAND_REST_SETTLE = 0.010` adds a small second settle bounce.
+
+Still `Right Shoulder.C0` only; no `Right Shoulder.Transform`, no R15, no `Handle.CFrame` write.
+
+### Lingering slash (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `slashTipFlare = 0.12`: the leading slash tip gets thicker as well as longer.
+- `slashTiltJitter = 5`: each slash tilts a few degrees from the clock so repeats do not look stamped.
+- `slashLeadHeat = 0.14`: the leading tip mixes further toward hot colour.
+
+The arc still lasts `slashSeconds = 1.0`, fades out, draws once per swing and adds no Trail,
+aura or Attachment. The 20-frame, 30 fps clip and contact frame 7 are unchanged.
+
+### Impact on seams and ore nodes (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `impactCrackBranch = true` and `impactCrackBranchScale = 0.55`: a third short pooled bar forks
+  off the fresh crack glint (`HG_HitCrack` pool is 3 bars).
+- `impactCrackWhite = 0.18`: the crack core mixes toward white so it reads against dark rock;
+  ore keeps the warmer gold mix and 1.15x scale.
+- `chipFall = 0.24`: rock chips drop toward the floor as they fly out.
+- `breakImpactScale = 1.25`: the breaking blow scales both the crack glint and the shockwave
+  ring, set around `onImpact` with `state.impactBreaking` and reset in `clearLook`.
+- Old 1.6-stud bloom ball stays off (`CONFIG.flash = false`); camera shake stays opt-in through
+  `/shake`; hit order stays flash/star, dust, crack, ring, sparks/chips, frame, sound.
+
+### Research added to docs/PICKAXE-FEEL-RESEARCH.md
+
+The Forge critical weak spot (appears after a few hits, shiny crack/white glow, moves each hit,
+critical 2x-3x normal, does not bypass Mine Power), boulder layers and ore reveal past halfway,
+drop preview and reset/reroll, multi-rock positioning, plus ParticleFX slash placement and R6
+locomotion counter-motion notes. Sources are in the research doc.
+
+### Tests run for pass 57 (repo side, TEST ONLY)
+
+- Base check on current main: `python3 -m unittest scripts.test.test_pickaxe_feel_pass57_base`
+  -> `Ran 3 tests`, `OK`; focused movement tests `test_move_pose`, `test_move_stride`,
+  `test_move_pose_runner`, `test_locomotion_owner` -> `Ran 62 tests`, `OK`.
+- Failing-first on the 12 new pass 57 tests before applying the patch: `Ran 12 tests`,
+  `FAILED (failures=12)`.
+- After fix: `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass57*.py'`
+  -> `Ran 15 tests`, `OK`.
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1491 tests in 1.946s`, `OK (skipped=211)`.
+- BETA and map copies byte-identical with `cmp`; Luau analyzer found no syntax errors; 13 `pickaxe feel pass 57`
+  `TEST ONLY` ledger rows; one Central-time zone-less `FROM: BUCK` heading on `BOARD-BUFFY.md`.
+
+### Play check for pass 57 by eye (owed on TahaLaptop)
+
+1. First check the arm-follow fix in Studio: right arm holds and follows the pickaxe in rest,
+   walk, run, jump, landing and swing; the pickaxe stays in the right hand and never floats.
+2. Idle: the pick head on the right shoulder sways slowly side to side with the roll, nod and twist.
+3. Walk and run: the head rolls with each step and cushions on run foot contact; shaft stays on
+   the shoulder and hand holds the handle.
+4. Jump and land: the head pitches back a touch in the air and adds a small second settle bounce
+   on landing.
+5. Swing as down, left and right: the leading slash tip looks thicker and hotter, each repeat
+   tilts a little, the arc still clears the seam and lingers about one second.
+6. Hit a seam: the fresh-crack glint forks a short branch and has a whiter core; chips drop as
+   they fly out.
+7. Hit an ore node: the forked crack is larger and warmer gold, matching the warmer star and ring.
+8. Break a seam or node: the breaking blow pops a larger crack and wider shockwave ring.
+9. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
+   click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
