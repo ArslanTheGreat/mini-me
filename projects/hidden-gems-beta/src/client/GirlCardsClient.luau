@@ -1272,6 +1272,15 @@ function drawPageNow()
 				mountLeft.BorderSizePixel = 0
 				mountLeft.ZIndex = 1
 				mountLeft.Parent = mount
+				local mountSideFootLeft = Instance.new("Frame")
+				mountSideFootLeft.Name = "Mount side foot left"
+				mountSideFootLeft.Position = UDim2.new(0, 1, 1, -3)
+				mountSideFootLeft.Size = UDim2.new(0, 1, 0, 1)
+				mountSideFootLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+				mountSideFootLeft.BackgroundTransparency = 0.7
+				mountSideFootLeft.BorderSizePixel = 0
+				mountSideFootLeft.ZIndex = 1
+				mountSideFootLeft.Parent = mount
 				local mountRight = Instance.new("Frame")
 				mountRight.Name = "Mount right"
 				mountRight.Position = UDim2.new(1, -2, 0, 2)
