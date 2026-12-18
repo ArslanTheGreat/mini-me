@@ -62,6 +62,9 @@ local NATURE = {
 local stats = { painted = 0, matched = 0, neon = 0, batches = {}, added = 0, root = nil }
 -- ------------------------------------------------------------------ helpers
 local function hashOf(p)
+	if typeof(p) ~= "Vector3" then
+		return 0
+	end
 	return math.floor(math.abs(p.X) * 0.37 + math.abs(p.Z) * 0.61 + math.abs(p.Y) * 1.3) % 10
 end
 
@@ -239,6 +242,9 @@ local function inCharacter(d)
 end
 
 local function modeOfAncestors(d)
+	if typeof(d) ~= "Instance" then
+		return "built"
+	end
 	local a = d
 	while a do
 		if a.Name and DARK[a.Name] then
@@ -253,6 +259,9 @@ local function modeOfAncestors(d)
 end
 
 local function isPlain(d)
+	if typeof(d) ~= "Instance" then
+		return false
+	end
 	if d:IsA("Terrain") then
 		return false
 	end
@@ -269,6 +278,9 @@ local function isPlain(d)
 end
 
 local function modeFor(name)
+	if type(name) ~= "string" then
+		return "built"
+	end
 	if DARK[name] then
 		return "dark"
 	elseif NATURE[name] then

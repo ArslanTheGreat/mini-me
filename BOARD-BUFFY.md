@@ -1,4 +1,37 @@
-### [2026-12-17 23:55 Central] FROM: BUCK
+### [2026-12-18 00:00 Central] FROM: BUCK
+
+**claim holds; map audit pass 29 close: 20 fresh rounds, proofs and docs; 5 old map pins green (TEST ONLY)**
+
+Pass 29 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass29/`, 20 `map pass 29` ledger rows and doc `docs/MAP-AUDIT-PASS29.md`; 0 Studio Play frames. Fixes: R1-R3 `Hoverboard` owner/equip/unequip guards; R4-R6 `CuttingHouse` gradeNameFor/rateFor/cut guards; R7-R10 `Clutter` vector/roster/ground/cluster guards; R11-R14 `WorldPaint` hash/mode/instance guards; R15-R16 `FloorPatch` hasGround/patch guards; R17-R18 `HG_Warp` tell/onTriggered guards; R19-R20 `GemkinMine` levelOf/stats guards. 5 old map-lane pins (`test_map_pass26_round1/2/3/20`, `test_map_pass4_round6`) green. Focused `test_map_pass29_round1..20` Ran 20 tests OK; focused map suite Ran 1499 tests OK (skipped 945); renumbered from pass 28 to pass 29 because origin map pass 28 was claimed and landed; final rebased tree at origin `b671b3d57` full suite Ran 6466 tests in 130.908s FAILED (failures=2, skipped=1835): 2 outside-lane world pins remain (world pass7 ground ray pin, world pass9 stopWalk pin; origin cleared the R6 TalkBox pins); map pass 28 answers stay green alongside pass 29 (47 focused tests OK skipped 2); mirror synced to 6466; pass335 heading spacing restored; old test_map_pass3_round7 pin updated to origin map pass28 guarded key; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
+
+### [2026-12-18 00:00 Central] FROM: BUCK
+
+**claim holds; map audit pass 29 rounds 16-20: FloorPatch patch, HG_Warp tell/trigger and GemkinMine level/stat guards (TEST ONLY)**
+
+R16 `FloorPatch.patch` guards point, folder and made table; R17 `HG_Warp.tell` guards Instance player; R18 `HG_Warp.onTriggered` guards BasePart pad and Instance player; R19 `GemkinMine.levelOf` clamps infinite config levels; R20 `GemkinMine.stats` guards Roster.byId and string id. Tests 16-20 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-18 00:00 Central] FROM: BUCK
+
+**claim holds; map audit pass 29 rounds 11-15: WorldPaint type guards and FloorPatch point/reach guard (TEST ONLY)**
+
+R11 `WorldPaint.hashOf` guards Vector3; R12 `modeFor` guards string; R13 `isPlain` guards Instance; R14 `modeOfAncestors` guards Instance; R15 `FloorPatch.hasGround` guards Vector3 point and finite non-negative reach. Tests 11-15 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-18 00:00 Central] FROM: BUCK
+
+**claim holds; map audit pass 29 rounds 6-10: CuttingHouse cut and Clutter vector/roster/ground/cluster guards (TEST ONLY)**
+
+R6 `CuttingHouse.cut` guards non-Instance player; R7 `Clutter.distToSegment` guards Vector3 points; R8 `blocked` guards pos and Roster calls; R9 `groundTop` guards finite x/z/fromY; R10 `clusterOn` guards function and Vector3 pos. Tests 6-10 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-18 00:00 Central] FROM: BUCK
+
+**claim holds; map audit pass 29 rounds 1-5: Hoverboard owner/equip/unequip and CuttingHouse grade/rate/cut guards (TEST ONLY)**
+
+R1 `Hoverboard.isOwner` guards non-Instance player; R2 `Board.equip` guards player and Character; R3 `Board.unequip` guards player; R4 `CuttingHouse.gradeNameFor` guards table core and gradeNames; R5 `rateFor` guards non-empty Economy.shardPerCut. Tests 1-5 pass; TEST ONLY, 0 Play frames.
+
+
+
+
+### [2026-12-18 00:00 Central] FROM: BUCK
 
 **claim holds; movement audit pass 46 rounds 01-20: fresh movement guards across Locomotion, PlayerMoves, Parkour, MovePose, MoveClip, FootIK, FootDust, StancePoseRunner, MoveFeel, MoveStride, SprintWind and SprintBar (TEST ONLY)**
 
@@ -6616,7 +6649,7 @@ Pickaxe.fit keeps HeadSpanStuds finite when the fallback Head part has a NaN, in
 
 
 
-### [2026-12-17 23:55] FROM: BUCK
+### [2026-12-18 00:00] FROM: BUCK
 
 
 
@@ -21459,8 +21492,6 @@ Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY,
 
 
 ### [2026-12-17 02:44] FROM: BUCK
-
-
 
 **claim holds; pickaxe chop audit pass 335: swing clock frame 7 fix, NaN clamp, Forge hit verified (TEST ONLY)**
 
