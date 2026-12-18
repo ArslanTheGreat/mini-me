@@ -209,6 +209,9 @@ function FootIK.start(character)
 	if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health then
 		return nil, "dead"
 	end
+	if math.abs(humanoid.Health) == math.huge then
+		return nil, "dead"
+	end
 	if humanoid.Health <= 0 then
 		return nil, "dead"
 	end
