@@ -471,6 +471,10 @@ local getNameSize = nil
 getNameSize = function(name: string): number
 	-- pass 231: measure inside pcall so a TextService error never breaks a card; control characters
 	-- are turned into spaces first, and an empty name falls back to the smallest size
+	-- pass 26: a non-string name falls to the smallest size without measuring its text
+	if type(name) ~= "string" then
+		return CardArt.NAME_MIN
+	end
 	local safe = string.gsub(tostring(name or ""), "%c+", " ")
 	if safe == "" then
 		return CardArt.NAME_MIN
