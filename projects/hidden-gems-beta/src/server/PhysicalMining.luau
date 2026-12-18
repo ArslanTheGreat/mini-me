@@ -115,7 +115,10 @@ end
 local function ladderTrailColour(index: number): Color3
 	local row = PickaxeLadder.rows[index]
 	local glow = row and row.glow
-	if type(glow) == "table" and glow[1] then
+	-- Pass 26 round 13: non-finite ladder glow channels must use the white fallback.
+	local r, g, b = tonumber(glow and glow[1]), tonumber(glow and glow[2]), tonumber(glow and glow[3])
+	if type(glow) == "table" and r and g and b and r == r and g == g and b == b and math.abs(r) ~= math.huge and math.abs(g) ~= math.huge and math.abs(b) ~= math.huge then
+		glow = { math.clamp(math.floor(r), 0, 255), math.clamp(math.floor(g), 0, 255), math.clamp(math.floor(b), 0, 255) }
 		return Color3.fromRGB(glow[1], glow[2], glow[3])
 	end
 	return Color3.fromRGB(255, 255, 255)

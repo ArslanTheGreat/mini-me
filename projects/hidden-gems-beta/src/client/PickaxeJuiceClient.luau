@@ -314,6 +314,10 @@ local function clearLook()
 	-- PASS 307: the hit pool stays; its slots go back out of sight, so the pool is made once per session
 	clearBanner()
 	stopHitSounds()
+	-- Pass 26 round 12: sanitize the slash shape before resetting pooled arcs to it.
+	CONFIG.slashLength = math.max(0.05, finiteNumber(CONFIG.slashLength, 0.74))
+	CONFIG.slashThickness = math.max(0.01, finiteNumber(CONFIG.slashThickness, 0.16))
+	CONFIG.slashDepth = math.max(0.01, finiteNumber(CONFIG.slashDepth, 0.12))
 	if state.frameTween then
 		state.frameTween:Cancel()
 		state.frameTween = nil
@@ -1033,7 +1037,12 @@ end
 -- Pass 21 round 13: a corrupted criticalColour must not reach a TextColor3 write.
 local function criticalColour(): Color3
 	if typeof(CONFIG.criticalColour) == "Color3" then
-		return CONFIG.criticalColour
+		-- Pass 26 round 10: a Color3 with a non-finite channel must use the fallback colour.
+		local c = CONFIG.criticalColour
+		if c.R == c.R and c.G == c.G and c.B == c.B
+			and math.abs(c.R) ~= math.huge and math.abs(c.G) ~= math.huge and math.abs(c.B) ~= math.huge then
+			return c
+		end
 	end
 	return Color3.fromRGB(255, 214, 120)
 end
