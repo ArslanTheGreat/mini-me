@@ -45,3 +45,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-05/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round05.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7128; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 06 - Rarity divider line
+
+- **Fault / gap:** The rarity strip had a rank tick but no quiet dark divider before the rank badge, so the word and badge read fused at 320 px.
+- **Fix:** Add a static 1 px dark Rarity divider line at x 68, y 94, 1 by 8, FRAME_INK at 0.55, ZIndex 4. Fix commit `41f09f976`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-06/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round06.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7129; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
