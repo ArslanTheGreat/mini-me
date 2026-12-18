@@ -1039,8 +1039,8 @@ end
 -- `GetBoundingBox()` grew toward the player on every hit and the nearest point walked in until it reached him.
 -- The box is measured from the seam's own parts, and the crack marks are left out.
 local function seamBox(m: Model): (CFrame?, Vector3?)
-	-- Pass 43 round 16: a non-Instance seam must not be walked for descendants.
-	if typeof(m) ~= "Instance" then
+	-- Pass 43 round 16: a non-Instance, non-table seam must not be walked for descendants.
+	if type(m) ~= "table" and typeof(m) ~= "Instance" then
 		return nil, nil
 	end
 	local min, max

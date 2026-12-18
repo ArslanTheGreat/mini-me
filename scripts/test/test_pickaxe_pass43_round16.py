@@ -14,7 +14,7 @@ class PickaxePass43Round16Test(unittest.TestCase):
     def test_round_16(self) -> None:
         code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
         fn = code[code.index("local function seamBox(m: Model)"):code.index("local function nearestSeam(player: Player, dir: Vector3)")]
-        guard = 'if typeof(m) ~= "Instance" then'
+        guard = 'if type(m) ~= "table" and typeof(m) ~= "Instance" then'
         read = "for _, d in ipairs(m:GetDescendants()) do"
         self.assertIn(guard, fn)
         self.assertIn(read, fn)
