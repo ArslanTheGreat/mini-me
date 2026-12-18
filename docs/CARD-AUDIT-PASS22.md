@@ -14,3 +14,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass22_round01.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7197; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 02 - Token plate left inner line
+
+- **Fault / gap:** The token medallion plate had top and base lines but no left inner line, so the plate read open on the left.
+- **Fix:** Add a static 1 x 6 stone Token plate left line inside tokenPlate at x 2, y 4, FRAME_RIM at 0.6, ZIndex 5. Fix commit `42fe2274a`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass22/round-02/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass22_round02.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7198; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+

@@ -1,5 +1,12 @@
 ### [2026-12-18 13:32] FROM: BUCK
 
+**claim holds; card look pass 22 round 02: Token plate left inner line (TEST ONLY)**
+
+Add a static 1 x 6 stone Token plate left line inside tokenPlate at x 2, y 4, FRAME_RIM at 0.6, ZIndex 5. Fix commit `42fe2274a`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7198; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:32] FROM: BUCK
+
 **claim holds; card look pass 22 round 01: Text box rail foot (TEST ONLY)**
 
 Add a static 2 x 1 stone Text box rail foot at x 7, y 130, Color3.fromRGB(186, 176, 158) at 0.5, ZIndex 4. Fix commit `70d629610`; BETA and map copies byte-identical.
