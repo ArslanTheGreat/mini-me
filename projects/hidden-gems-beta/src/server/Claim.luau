@@ -462,11 +462,17 @@ function Claim.restorePlots()
 			return store:GetAsync("plot_" .. plot.index)
 		end)
 		if ok and type(saved) == "table" and saved.owner then
+			if type(saved.owner) ~= "number" and type(saved.owner) ~= "string" then
+				saved.owner = "0"
+			end
 			local owner = tonumber(saved.owner)
 			if owner and owner == math.floor(owner) and owner > 0 and owner <= 9007199254740992 then
 				saved.owner = owner
 				if type(saved.name) ~= "string" or saved.name == "" then
 					saved.name = "Miner"
+				end
+				if type(saved.last) ~= "number" and type(saved.last) ~= "string" then
+					saved.last = "0"
 				end
 				local last = tonumber(saved.last)
 				if last == nil or last ~= last or last == math.huge or last == -math.huge or last <= 0 then

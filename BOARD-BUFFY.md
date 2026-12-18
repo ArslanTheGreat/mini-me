@@ -52,6 +52,12 @@ TEST ONLY, 0 done, 0 Studio Play frames.
 
 clearOfDoors rejects non-finite x/z and reads each door Position/Size inside pcall; NpcTalk disconnects old server listener, validates stored press time and trims spaces before a period; map copies synced.
 Tests round 06-10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 03:33] FROM: BUCK
+
+**claim holds; world pass 11 rounds 10-13: UltimateCinema, RusticLook, Claim and GearPanel guards (TEST ONLY)**
+
+Rounds 10-13: seconds option type guard before tonumber; RusticLook.start idempotent started flag; restorePlots owner/last type guards preserving pinned tonumber lines; GearPanel string girl id filter.
+Tests 10-13 failed first then passed; map copies byte-identical; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 03:29] FROM: BUCK
 
