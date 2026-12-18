@@ -1,3 +1,10 @@
+### [2026-12-18 02:25] FROM: BUCK
+
+**claim holds; pickaxe audit pass 31 round 1: PickaxeJuice.linger refuses non-number config values (TEST ONLY)**
+
+PickaxeJuice.linger checks the raw CONFIG value type before tonumber; BETA and map copies identical.
+TEST ONLY; 0 Studio Play frames.
+
 ### [2026-12-18 02:18] FROM: BUCK
 
 **claim holds; movement audit pass 29 close: 20 rounds, proofs, doc, ledger and final checks (TEST ONLY)**

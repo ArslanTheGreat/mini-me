@@ -150,6 +150,11 @@ function PickaxeJuice.linger(name: string, fallback: number): number
 	if type(name) ~= "string" then
 		return fallback
 	end
+	-- Pass 31 round 01: a non-number, non-string CONFIG value must not be passed to tonumber.
+	local raw = PickaxeJuice.CONFIG[name]
+	if type(raw) ~= "number" and type(raw) ~= "string" then
+		return fallback
+	end
 	local value = tonumber(PickaxeJuice.CONFIG[name])
 	if not value or value ~= value or value <= 0 or math.abs(value) == math.huge then
 		return fallback
