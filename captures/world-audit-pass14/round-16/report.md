@@ -1,6 +1,6 @@
 # World audit pass 14 round 16 (TEST ONLY)
 
-Fix commit: 103ccfc4
+Fix commit: 84914163
 
 Round 16: GuidePanel.bindCamera checks camera signal method. bindCamera called camera:GetPropertyChangedSignal without checking the method, erroring on a minimal camera. bindCamera now checks camera.GetPropertyChangedSignal before connecting ViewportSize, in BETA and the map copy; both copies byte-identical. Test failed first on old source, then passed. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
