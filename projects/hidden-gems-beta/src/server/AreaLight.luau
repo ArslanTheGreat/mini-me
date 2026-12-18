@@ -10,6 +10,7 @@ local Light = {}
 
 local folder = nil
 local lights = 0
+local started = false
 
 local WARM = Color3.fromRGB(246, 190, 120)
 local WARM_HOT = Color3.fromRGB(255, 200, 130)
@@ -83,6 +84,9 @@ local function mist(pos, size, transparency)
 end
 
 function Light.start()
+	if started then
+		return
+	end
 	local old = workspace:FindFirstChild("HG_AreaLight")
 	if old then
 		old:Destroy()
@@ -196,6 +200,7 @@ function Light.start()
 	print(string.format("[Light] haze: %d pit mist slabs, street and plaza clear, fog end 1200, ambient 24,24,32", pitMist))
 	print(string.format("[Light] total lights: %d, all shadows off, all warm point lights under 1.5 brightness", lights))
 	Light.check()
+	started = true
 end
 
 

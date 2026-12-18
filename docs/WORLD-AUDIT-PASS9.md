@@ -79,3 +79,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round09.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: SeamRush FIRST_SPOT finite Vector3 guard restored and tested; passes 1 to 8 never audited FREE_SPOT.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - AreaLight start is idempotent and sets started after check
+
+- **Fault / gap:** AreaLight start had no started guard, so a second call destroyed and rebuilt HG_AreaLight and reset the reported light count.
+- **Fix:** Light.start now returns early once started and sets started only after the build and Light.check(), in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round10.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: AreaLight idempotent guard set after Light.check(); pass 8 never touched AreaLight.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
