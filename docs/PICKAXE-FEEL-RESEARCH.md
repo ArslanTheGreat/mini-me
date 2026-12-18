@@ -740,3 +740,30 @@ swing frames, VFX timings or sound values.
   flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
   need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 65
   is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
+
+## Pass 66 fit notes (19 Dec 2026)
+
+- **First hit on a seam was silent.** The pass 60 weak spot starts on hit two (`weakSpotHits =
+  2`), so hit one had no seam cue of its own beyond the shared hit set. Pass 66 uses the same
+  `if count < needHits then` branch to show a small warm chip on hit one: 0.19 size against the
+  0.34 weak spot, 0.18 s fade, 12% hit colour, 30% white core, 5% dark tier hint on obsidian and
+  uranium, 1.55x pop, 0.06 lift, 0.06 start transparency. Weak spot count, hits and movement
+  stay unchanged, so the two hits read as a build: small chip then bigger tiered spot.
+- **Chip fits the fastest swing gap.** `firstSeamChipPad = 0.05` and `firstSeamChipMaxLife =
+  0.55` cap `chipSeconds = min(firstSeconds, max(0.04, chipMaxLife - chipPad))`; cleanup delays
+  by `chipSeconds + chipPad`. Default total is 0.23 s, worst case 0.55 s, leaving 0.153 s before
+  the fastest 0.703 s swing gap (`PickaxeLadder` uranium). The pooled weak spot part and token
+  are reused; cleanup cancels the tween and parks the part.
+- **Swing arc reads as a curved crescent.** `slashCrescentBow = 0.05` bows mid-arc segments
+  toward the camera by `sin(pi * t)`, `slashCrescentBelly = 0.06` deepens mid-arc Z depth by 6%,
+  and `slashBowWhite = 0.03` plus `slashBowHeat = 0.04` light and warm the bowed centre after
+  the existing white and hot mixes. Ends, span, seconds, stage tilts and stagger stay as before;
+  no Trail, Aura, Attachment or new part.
+- **Pass 64-65 watch items still hold.** Dark tier hints stay subtle because only the chip adds
+  a new 5% dark mix; beats stay 0.02 s shade, 0.03 s dust, 0.04 s weak spot hold; weak spot
+  clears 0.063 s before the fastest swing; tier hint restore on weak spot, shade and break dust
+  is untouched.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers,
+  flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
+  need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 66
+  is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.

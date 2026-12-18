@@ -284,6 +284,21 @@ PickaxeJuice.CONFIG = {
 	impactRingTierTint = 0.04,
 	impactCrackTierTint = 0.03,
 	impactDustTierTint = 0.03,
+	-- Pickaxe feel pass 66: first seam hit chip and a curved crescent slash bow.
+	firstSeamChipSeconds = 0.18,
+	firstSeamChipSize = 0.19,
+	firstSeamChipTint = 0.12,
+	firstSeamChipWhite = 0.30,
+	firstSeamChipGrow = 1.55,
+	firstSeamChipLift = 0.06,
+	firstSeamChipAlpha = 0.06,
+	firstSeamChipPad = 0.05,
+	firstSeamChipMaxLife = 0.55,
+	firstSeamChipDarkHint = 0.05,
+	slashCrescentBow = 0.05,
+	slashCrescentBelly = 0.06,
+	slashBowWhite = 0.03,
+	slashBowHeat = 0.04,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
