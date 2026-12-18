@@ -1,0 +1,11 @@
+FAIL on old source: scripts/test/test_movement_pass33_round04.py
+then PASS: python3 -m unittest discover -s scripts/test -p 'test_movement_pass33_round04.py' -> OK
+Ran 2 tests
+
+OK
+focused pass 33 suite: Ran 40 tests OK (all failed first: failures=20)
+movement suite: Ran 792 tests OK (skipped=141)
+baseline.py verify -> BASELINE OK
+map copy byte-identical: pose
+fix commit: 77103df9
+TEST ONLY, 0 Studio Play frames

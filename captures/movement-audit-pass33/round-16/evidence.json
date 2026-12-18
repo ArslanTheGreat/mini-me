@@ -1,0 +1,10 @@
+{
+ "pass": 33,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "897647f6",
+ "test": "scripts/test/test_movement_pass33_round16.py",
+ "fix": {
+  "FootDust.footAt": "FootDust.footAt requires a BasePart root before using the root Position fallback."
+ }
+}

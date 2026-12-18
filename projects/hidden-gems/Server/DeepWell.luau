@@ -151,6 +151,13 @@ local function safeWhole(value, cap): number
 	return n
 end
 
+local function storedNumber(value): number
+	if type(value) == "number" or type(value) == "string" then
+		return tonumber(value) or 0
+	end
+	return 0
+end
+
 -- One door for every Shards payout that already exists. The wallet owns the number.
 function DeepWell.addDust(player: Player, amount: number)
 	local n = tonumber(amount)
@@ -176,7 +183,7 @@ function DeepWell.addDust(player: Player, amount: number)
 		local ok, balance = pcall(function()
 			return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust (no well profile)")
 		end)
-		if ok and type(balance) == "number" then
+		if ok and type(balance) == "number" and balance == balance and math.abs(balance) ~= math.huge and balance >= 0 then
 			return balance
 		end
 		return 0
@@ -245,7 +252,9 @@ local function rollOnce(player: Player)
 	end
 
 	local girl = DeepWell.GIRLS[rng:NextInteger(1, #DeepWell.GIRLS)]
-	local owned = p.collection[girl.id] or 0
+	-- Pass 12 round 19: a corrupt owned count counts as zero and is stored as a whole number.
+	local rawOwned = p.collection[girl.id]
+	local owned = if type(rawOwned) == "number" and rawOwned == rawOwned and math.abs(rawOwned) ~= math.huge and rawOwned > 0 then math.floor(rawOwned) else 0
 	local duplicate = owned > 0
 	p.collection[girl.id] = owned + 1
 	if duplicate then
@@ -570,11 +579,16 @@ local function spawnGirls()
 	folder.Parent = workspace
 	local spots = { miner = Vector3.new(-13, 0, 11), fighter = Vector3.new(13, 0, 11) }
 	for _, girl in ipairs(DeepWell.GIRLS) do
+		-- Pass 12 round 20: skip a girl with no spot offset instead of adding nil.
+		local offset = spots[girl.id]
+		if not offset then
+			continue
+		end
 		local model = buildGirl(girl)
 		if not model then
 			continue
 		end
-		local spot = DeepWell.PORTAL + spots[girl.id]
+		local spot = DeepWell.PORTAL + offset
 		model.Parent = folder
 		model:SetAttribute("Home", spot)
 		DeepWell.girls[girl.id] = model
@@ -744,11 +758,11 @@ function DeepWell.start()
 		end
 		local p = blank()
 		if type(data) == "table" then
-			p.dust = tonumber(data.dust) or 0
-			p.pityA = tonumber(data.pityA) or 0
-			p.pityS = tonumber(data.pityS) or 0
-			p.pulls = tonumber(data.pulls) or 0
-			p.refundOwed = tonumber(data.refundOwed) or 0
+			p.dust = storedNumber(data.dust)
+			p.pityA = storedNumber(data.pityA)
+			p.pityS = storedNumber(data.pityS)
+			p.pulls = storedNumber(data.pulls)
+			p.refundOwed = storedNumber(data.refundOwed)
 			p.dust = safeWhole(p.dust, 1000000000000)
 			p.pityA = safeWhole(p.pityA, 40)
 			p.pityS = safeWhole(p.pityS, 200)

@@ -382,7 +382,12 @@ function Paint.sweep()
 	return painted
 end
 
+local started = false
+
 function Paint.start()
+	if started then
+		return
+	end
 	if workspace:GetAttribute("HG_PaintOff") then
 		print("[Paint] HG_PaintOff is set: nothing painted")
 		return
@@ -397,6 +402,7 @@ function Paint.start()
 	local plain = Paint.audit()
 	print(string.format("[Paint] total painted %d, matched %d, Neon kept %d, plain left %d",
 		stats.painted, stats.matched, stats.neon, plain))
+	started = true
 end
 
 return Paint

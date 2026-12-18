@@ -76,12 +76,18 @@ local function releaseCamera()
 	local conn = _G.HG_CAM_CONN
 	_G.HG_CAM_CONN = nil
 	_G.HG_CAM = nil
+	local prior = _G.HG_CAM_TYPE
+	_G.HG_CAM_TYPE = nil
 	if conn then
 		conn:Disconnect()
 	end
 	local cam = workspace.CurrentCamera
 	if cam and cam.CameraType == Enum.CameraType.Scriptable then
-		cam.CameraType = Enum.CameraType.Custom
+		if prior ~= nil and prior ~= Enum.CameraType.Scriptable then
+			cam.CameraType = prior
+		else
+			cam.CameraType = Enum.CameraType.Custom
+		end
 	end
 end
 
@@ -96,6 +102,7 @@ local function holdCamera()
 			return
 		end
 		if cam.CameraType ~= Enum.CameraType.Scriptable then
+			_G.HG_CAM_TYPE = cam.CameraType
 			cam.CameraType = Enum.CameraType.Scriptable
 		end
 		cam.CFrame = CFrame.lookAt(t.pos, t.look)

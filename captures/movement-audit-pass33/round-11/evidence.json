@@ -1,0 +1,10 @@
+{
+ "pass": 33,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "72afa170",
+ "test": "scripts/test/test_movement_pass33_round11.py",
+ "fix": {
+  "Landing.damage": "Landing.damage accepts a numeric string speed down and rejects table, boolean, NaN or infinite values safely."
+ }
+}

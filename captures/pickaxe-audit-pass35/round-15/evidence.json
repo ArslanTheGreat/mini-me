@@ -1,0 +1,15 @@
+{
+  "pass": 35,
+  "round": 15,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "test": "scripts/test/test_pickaxe_pass35_round15.py",
+  "before_fix": "exit 1 (expected fail on pre-fix source)",
+  "after_fix": "exit 0 (pass)",
+  "focused_pass35_tests": "Ran 20 tests in 0.008s OK",
+  "commit": "2900016b",
+  "title": "ToolUse.bandage raw MaxHealth guard",
+  "new_vs_earlier_passes": "Pass 20 round 3 guarded MaxHealth after tonumber; the raw property type was not guarded.",
+  "map_copy_identical": true
+}

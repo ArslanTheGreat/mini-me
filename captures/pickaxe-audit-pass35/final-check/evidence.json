@@ -1,0 +1,23 @@
+{
+  "pass": 35,
+  "status": "TEST ONLY",
+  "rounds": 20,
+  "play_frames": 0,
+  "play_claim": false,
+  "focused_pass35_tests": "Ran 20 tests in 0.008s OK",
+  "focused_pickaxe_suite": "Ran 1064 tests in 0.488s OK (skipped=223)",
+  "full_suite": "Ran 5435 tests in 105.134s FAILED (failures=2, skipped=1836)",
+  "full_suite_note": "both failures are test_count_mirror (feed 5381 vs 5435, README 5381 vs 5435); no pass 35 failure; count mirror left to the CRLF-fix chat as instructed",
+  "maintain_check": "exit 1 - same 2 count-mirror failures; no count mirror written",
+  "queue_check": "queues: 4, all with DONE, NOW and NEXT, none idle; QUEUE OK",
+  "proof_ledger": "PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2366 rows",
+  "baseline": "BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md",
+  "map_copies_identical": true,
+  "changed_beta_files": 5,
+  "round_commits": {
+    "1": "7598154c",
+    "2-12": "bf11248e",
+    "13-17": "2900016b",
+    "18-20": "c89acc63"
+  }
+}

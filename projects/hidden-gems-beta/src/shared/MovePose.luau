@@ -101,19 +101,19 @@ function MovePose.alpha(dt: number, seconds: number): number
 end
 
 function MovePose.ease(current: number, target: number, dt: number, seconds: number): number
-	current = tonumber(current) or 0; if current ~= current or math.abs(current) == math.huge then current = 0 end; target = tonumber(target) or current; if target ~= target or math.abs(target) == math.huge then target = current end; return current + (target - current) * MovePose.alpha(dt, seconds)
+	if type(current) ~= "number" and type(current) ~= "string" then current = 0 end; if type(target) ~= "number" and type(target) ~= "string" then target = current end; current = tonumber(current) or 0; if current ~= current or math.abs(current) == math.huge then current = 0 end; target = tonumber(target) or current; if target ~= target or math.abs(target) == math.huge then target = current end; return current + (target - current) * MovePose.alpha(dt, seconds)
 end
 
 -- The short way round from one yaw to another, in degrees, between -180 and 180.
 function MovePose.shortest(from: number, to: number): number
-	from = tonumber(from) or 0; if from ~= from or math.abs(from) == math.huge then from = 0 end; to = tonumber(to) or 0; if to ~= to or math.abs(to) == math.huge then to = 0 end; local delta = to - from; if delta ~= delta or math.abs(delta) == math.huge then return 0 end; return (delta + 180) % 360 - 180
+	if type(from) ~= "number" and type(from) ~= "string" then from = 0 end; if type(to) ~= "number" and type(to) ~= "string" then to = 0 end; from = tonumber(from) or 0; if from ~= from or math.abs(from) == math.huge then from = 0 end; to = tonumber(to) or 0; if to ~= to or math.abs(to) == math.huge then to = 0 end; local delta = to - from; if delta ~= delta or math.abs(delta) == math.huge then return 0 end; return (delta + 180) % 360 - 180
 end
 
 -- PASS 315: the three comment lines below keep the v635 baseline line anchors in place after the lean
 -- table got shorter. The guarded turn code itself is unchanged; only the line number must stay pinned.
 --
 function MovePose.turnToward(from: number, to: number, dt: number, seconds: number): number
-	from = tonumber(from) or 0; if from ~= from or math.abs(from) == math.huge then from = 0 end; to = tonumber(to) or 0; if to ~= to or math.abs(to) == math.huge then to = 0 end; local next = from + MovePose.shortest(from, to) * MovePose.alpha(dt, seconds)
+	if type(from) ~= "number" and type(from) ~= "string" then from = 0 end; if type(to) ~= "number" and type(to) ~= "string" then to = 0 end; from = tonumber(from) or 0; if from ~= from or math.abs(from) == math.huge then from = 0 end; to = tonumber(to) or 0; if to ~= to or math.abs(to) == math.huge then to = 0 end; local next = from + MovePose.shortest(from, to) * MovePose.alpha(dt, seconds)
 	return (next + 180) % 360 - 180
 end
 
@@ -141,7 +141,7 @@ end
 --
 -- The nearest of the 8 directions for a world-space move vector, and the yaw that goes with it.
 function MovePose.directionOf(moveX: number, moveZ: number)
-	local x, z = tonumber(moveX) or 0, tonumber(moveZ) or 0; if x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then return nil, nil end
+	if type(moveX) ~= "number" and type(moveX) ~= "string" then moveX = 0 end; if type(moveZ) ~= "number" and type(moveZ) ~= "string" then moveZ = 0 end; local x, z = tonumber(moveX) or 0, tonumber(moveZ) or 0; if x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then return nil, nil end
 	if x ~= x or z ~= z then return nil, nil end
 	if x * x + z * z < 0.0001 then
 		return nil, nil
@@ -525,6 +525,7 @@ end
 -- while non-tie values keep the same one-decimal / two-decimal result as before.
 function MovePose.roundProof(value: number, scale: number?): number
 	scale = tonumber(scale) or 10; if scale ~= scale or math.abs(scale) == math.huge or scale <= 0 then scale = 10 end
+	if type(value) ~= "number" and type(value) ~= "string" then value = 0 end
 	local factor = scale or 10; local scaled = (tonumber(value) or 0) * factor; if scaled ~= scaled or math.abs(scaled) == math.huge then scaled = 0 end
 	if scaled < 0 then
 		return -math.floor(-scaled + 0.5) / factor

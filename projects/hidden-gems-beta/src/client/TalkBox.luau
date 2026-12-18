@@ -66,8 +66,12 @@ end
 local function viewport()
 	local camera = workspace.CurrentCamera
 	local size = camera and camera.ViewportSize or Vector2.new(1280, 720)
-	local w = finiteNumber(size.X, 1280)
-	local h = finiteNumber(size.Y, 720)
+	-- Pass 12 round 11: read a malformed ViewportSize inside pcall before using its fields.
+	local ok, sx, sy = pcall(function()
+		return size.X, size.Y
+	end)
+	local w = if ok then finiteNumber(sx, 1280) else 1280
+	local h = if ok then finiteNumber(sy, 720) else 720
 	return HudLayout.viewport(w, h)
 end
 
@@ -132,7 +136,9 @@ end
 
 local function giveWalkBack()
 	local hum = humanoid()
-	if savedWalk and savedHumanoid and savedHumanoid == hum and hum.Parent then
+	-- Pass 12 round 12: never restore a non-finite saved walk speed.
+	if type(savedWalk) == "number" and savedWalk == savedWalk and math.abs(savedWalk) ~= math.huge
+		and savedHumanoid and savedHumanoid == hum and hum.Parent then
 		hum.WalkSpeed = savedWalk
 	end
 	savedWalk = nil
@@ -384,7 +390,11 @@ local function bindRemote(event)
 	boundConnection = nil
 	boundRemote = event
 	remote = event
-	if event:IsA("RemoteEvent") then
+	-- Pass 12 round 13: guard the IsA check so a non-Instance event cannot error the bind.
+	local okRemote, isRemote = pcall(function()
+		return event:IsA("RemoteEvent")
+	end)
+	if okRemote and isRemote then
 		boundConnection = event.OnClientEvent:Connect(TalkBox.say)
 	end
 end

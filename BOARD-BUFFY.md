@@ -124,6 +124,93 @@ holders returns an empty list early when player is not an Instance. TEST ONLY, 0
 **claim holds; pickaxe audit pass 36 round 20: ToolOwn.gripOnEquip refuses non-Instance tool or player (TEST ONLY)**
 
 gripOnEquip returns early when tool or player is not an Instance. TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 03:39] FROM: BUCK
+
+**claim holds; pickaxe audit pass 35 close: proofs, ledger, doc and handoff (TEST ONLY)**
+
+Pass 35 rounds 1-20 are fixed and pushed; close commit adds round proofs, final-check logs, 20 TEST ONLY ledger rows, Pass 35 final check doc, handoff, where-we-are and queue DONE row.
+TEST ONLY, 0 done, 0 Studio Play frames; full suite has only 2 count-mirror failures (5381 vs 5435), so no count mirror was written as instructed.
+### [2026-12-17 21:27 Central] FROM: BUCK
+
+**claim holds; map audit pass 22 rounds 1-5: map door save, reused door prompt, bindPads guards and warp readable name (TEST ONLY)**
+
+R1 `HG_TravelDoors` loads `Save` optionally with a bounded wait and skips save when absent; R2 reused door gets a `TravelPrompt`; R3 `bindPads` checks `ReturnPrompt` is a `ProximityPrompt`; R4 `bindPads` checks `ReturnPad` is a BasePart for duplicate check; R5 `HG_Warp.readableName` falls back to "Travel" for a non-string key. Tests 1-5 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:27 Central] FROM: BUCK
+
+**claim holds; map audit pass 22 rounds 6-10: GemGrowth level/cut/bag/refill and DeepWell stored numbers (TEST ONLY)**
+
+R6 `GemGrowth.level` requires table profile and `p.gemkin`; R7 `Growth.cut` guards profile, inventory, team and cards; R8 `Growth.bag` skips non-table cores; R9 `Growth.refill` guards profile and team entries; R10 both `DeepWell` copies load stored numbers through `storedNumber`. Tests 6-10 pass; map copies synced; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:27 Central] FROM: BUCK
+
+**claim holds; map audit pass 22 rounds 11-15: GemkinMine defaults, finite stats and activeId, OreArt trigger and OreRevamp pick (TEST ONLY)**
+
+R11 `GemkinMine.levelOf` defaults missing `minLevel`/`maxLevel`; R12 `GemkinMine.stats` reads finite stats through `stat`; R13 `GemkinMine.activeId` guards `cards`, `party` and `met`; R14 `OreArt.dress` rejects a nil or non-BasePart trigger; R15 `OreRevamp.hit` guards raw `p.pick`. Tests 11-15 pass; BETA and map copies identical where shared; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:27 Central] FROM: BUCK
+
+**claim holds; map audit pass 22 rounds 16-20: OreRevamp grant, HG_OreDamage chunk guards, Hollow Sway and FindGround finite ground (TEST ONLY)**
+
+R16 `OreRevamp.grant` guards table, key, inventory and counts; R17 `HG_OreDamage.dropChunk` sets `IgnoreWater` and `RespectCanCollide`; R18 `HG_OreDamage` requires `Chunk` and `Rubble` BaseParts; R19 `HG_Hollow_Sway` requires BasePart `SwayRoot` and loops while its parent exists; R20 both `FindGround` copies reject non-finite point and non-positive reach. Tests 16-20 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 21:27 Central] FROM: BUCK
+
+**claim holds; map audit pass 22 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
+
+Pass 22 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass22/`, 20 `map pass 22` ledger rows and doc `docs/MAP-AUDIT-PASS22.md`; 0 Studio Play frames. Fixes: R1-R4 `HG_TravelDoors` optional save, reused-door prompt and bindPads guards; R5 `HG_Warp` readable name; R6-R9 `GemGrowth` level/cut/bag/refill guards; R10 `DeepWell` stored-number load guard in both copies; R11-R13 `GemkinMine` config defaults, finite stats and activeId guards; R14 `OreArt.dress` trigger guard; R15-R16 `OreRevamp` pick and grant guards; R17-R18 `HG_OreDamage` rubble ray flags and Chunk/Rubble class guards; R19 `HG_Hollow_Sway` SwayRoot BasePart and parent loop; R20 `FindGround` finite guard in both copies. Focused `test_map_pass22_round1..20` Ran 20 tests OK; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
+
+### [2026-12-18 03:37] FROM: BUCK
+
+**claim holds; world pass 11 rounds 18-20: SprintBar, WorldPaint and HudClient guards (TEST ONLY)**
+
+Rounds 18-20: stamina attribute type checks before tonumber with fallbacks; Paint.start idempotent started flag; HG_panel guards non-string title and non-table lines.
+Tests 18-20 failed first then passed; map copies byte-identical and LF; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:35] FROM: BUCK
+
+**claim holds; NPC audit pass 12 rounds 16-20: Guidance restore and boardPad guards, DeepWell balance, collection and spot guards (TEST ONLY)**
+
+restore validates awardPartial indices, boardPad checks finite board/post positions, addDust no-profile balance guarded, rollOnce sanitizes owned count, spawnGirls skips missing offset; map copies kept (map Guidance branches restored).
+Tests round 16-20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 03:33] FROM: BUCK
+
+**claim holds; NPC audit pass 12 rounds 11-15: TalkBox viewport, walk restore and remote guards, Guidance Instance guards (TEST ONLY)**
+
+viewport reads ViewportSize in pcall, giveWalkBack skips non-finite savedWalk, bindRemote guards IsA; Guidance.attach and bodyOf reject non-Instance targets; map copies synced.
+Tests round 11-15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+### [2026-12-17 21:25] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 10-12, 15 and 20: landing strings, gale seconds and landing height guards (TEST ONLY)**
+
+R10 Landing.classify numeric string, R11 Landing.damage numeric string, R12 Landing.flash Health strings, R15 GaleWind.play seconds type, R20 Landing.heightFor numeric string.
+Pass 33 tests 10-12, 15, 20 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 05-07, 09 and 16-17: foot dust, stride and wind guards (TEST ONLY)**
+
+R05 FootDust.step infinite Health, R06 FootDust.step BasePart root, R07 MoveStride.frame infinite Health, R09 SprintWind.follow finite position, R16 FootDust.footAt root, R17 FootDust.landingSurface root.
+Pass 33 tests 05-07, 09, 16-17 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 01, 03-04, 08 and 14: MovePose operand and roundProof value guards (TEST ONLY)**
+
+R01 MovePose.ease operand types, R03 MovePose.shortest operand types, R04 MovePose.turnToward operand types, R08 MovePose.directionOf operand types, R14 MovePose.roundProof value type.
+Pass 33 tests 01, 03-04, 08, 14 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 02, 13, 18-19: stamina seconds and parkour dir, unit and speed guards (TEST ONLY)**
+
+R02 Parkour.step state.dir fallback, R13 SprintStamina.seconds value type, R18 Parkour.unit operand types, R19 Parkour.step input.speed type.
+Pass 33 tests 02, 13, 18-19 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+**claim holds; world pass 11 rounds 14-17: DayCycle, MoodLight, PhotoHelper and QualityClient guards (TEST ONLY)**
+
+Rounds 14-17: heartbeat dt finite/non-negative guard; capLight -inf to 0 with NaN; releaseCamera restores saved prior CameraType; setLow normalizes on to boolean true.
+Tests 14-17 failed first then passed; map copies byte-identical; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 03:31] FROM: BUCK
 
@@ -151,6 +238,12 @@ TEST ONLY, 0 done, 0 Studio Play frames.
 
 clearOfDoors rejects non-finite x/z and reads each door Position/Size inside pcall; NpcTalk disconnects old server listener, validates stored press time and trims spaces before a period; map copies synced.
 Tests round 06-10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 03:33] FROM: BUCK
+
+**claim holds; world pass 11 rounds 10-13: UltimateCinema, RusticLook, Claim and GearPanel guards (TEST ONLY)**
+
+Rounds 10-13: seconds option type guard before tonumber; RusticLook.start idempotent started flag; restorePlots owner/last type guards preserving pinned tonumber lines; GearPanel string girl id filter.
+Tests 10-13 failed first then passed; map copies byte-identical; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 03:29] FROM: BUCK
 

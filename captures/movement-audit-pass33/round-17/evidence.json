@@ -1,0 +1,10 @@
+{
+ "pass": 33,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "897647f6",
+ "test": "scripts/test/test_movement_pass33_round17.py",
+ "fix": {
+  "FootDust.landingSurface": "FootDust.landingSurface requires the root to be a BasePart before reading Position."
+ }
+}

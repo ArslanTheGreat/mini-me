@@ -282,7 +282,7 @@ local function restore(player: Player, saved: any): any
 		s.awardPartial = {}
 		for index, part in pairs(saved.awardPartial) do
 			local i = tonumber(index)
-			if i and type(part) == "table" and (part.dust == true or part.glimmer == true) then
+			if type(i) == "number" and i == i and math.abs(i) ~= math.huge and i == math.floor(i) and i >= 1 and i <= #STEPS + 1 and type(part) == "table" and (part.dust == true or part.glimmer == true) then
 				s.awardPartial[i] = { dust = part.dust == true, glimmer = part.glimmer == true }
 			end
 		end
@@ -995,7 +995,8 @@ end
 
 -- ---------------------------------------------------------------- quest givers
 local function attach(inst: Instance?, label: string)
-	if not inst then
+	-- Pass 12 round 14: reject a non-Instance target before reading children.
+	if not inst or typeof(inst) ~= "Instance" then
 		return nil
 	end
 	local prompt = nil
@@ -1054,7 +1055,8 @@ local function attach(inst: Instance?, label: string)
 end
 
 local function bodyOf(model: Instance?): Instance?
-	if not model then
+	-- Pass 12 round 15: reject a non-Instance model before IsA.
+	if not model or typeof(model) ~= "Instance" then
 		return nil
 	end
 	if model:IsA("BasePart") then
@@ -1075,9 +1077,23 @@ local function boardPad(board: Instance?, post: Instance?): Instance?
 	if not (board and board:IsA("BasePart")) then
 		return nil
 	end
+	-- Pass 12 round 17: validate board and post positions before placing the tap pad.
+	local bpos = board.Position
+	if not bpos or type(bpos.X) ~= "number" or type(bpos.Y) ~= "number" or type(bpos.Z) ~= "number"
+		or bpos.X ~= bpos.X or bpos.Y ~= bpos.Y or bpos.Z ~= bpos.Z
+		or math.abs(bpos.X) == math.huge or math.abs(bpos.Y) == math.huge or math.abs(bpos.Z) == math.huge then
+		return nil
+	end
 	local y = 3.0
 	if post and post:IsA("BasePart") then
-		y = post.Position.Y - post.Size.Y / 2 + 0.6
+		local ppos = post.Position
+		local psize = post.Size
+		local postY = ppos and ppos.Y
+		local sizeY = psize and psize.Y
+		if type(postY) == "number" and postY == postY and math.abs(postY) ~= math.huge
+			and type(sizeY) == "number" and sizeY == sizeY and math.abs(sizeY) ~= math.huge then
+			y = postY - sizeY / 2 + 0.6
+		end
 	end
 	local old = workspace:FindFirstChild("QuestBoardTap")
 	if old then
@@ -1092,7 +1108,7 @@ local function boardPad(board: Instance?, post: Instance?): Instance?
 	pad.CanTouch = false
 	pad.Color = Color3.fromRGB(228, 178, 106)
 	pad.Material = Enum.Material.WoodPlanks
-	pad.Position = Vector3.new(board.Position.X, y, board.Position.Z + 4.4)
+	pad.Position = Vector3.new(bpos.X, y, bpos.Z + 4.4)
 	pad.Parent = workspace
 	return pad
 end

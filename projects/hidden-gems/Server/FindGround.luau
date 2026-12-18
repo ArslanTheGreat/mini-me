@@ -14,8 +14,14 @@ local overlapParams = OverlapParams.new()
 overlapParams.FilterType = Enum.RaycastFilterType.Exclude
 overlapParams.RespectCanCollide = true
 
+local function finiteNumber(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
 -- solid ground inside the band from `top` down `reach` under a point, ignoring our own folder
 local function solidGroundAt(at: Vector3, top: number, reach: number, ignore): boolean
+	if typeof(at) ~= "Vector3" or not (finiteNumber(at.X) and finiteNumber(at.Y) and finiteNumber(at.Z)) then return false end
+	if not finiteNumber(top) or not finiteNumber(reach) or reach <= 0 then return false end
 	overlapParams.FilterDescendantsInstances = ignore or {}
 	local parts = workspace:GetPartBoundsInBox(
 		CFrame.new(at.X, top - reach / 2, at.Z),

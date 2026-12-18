@@ -74,6 +74,7 @@ local function connectLow()
 end
 
 local function setLow(on)
+	on = on == true
 	if low == on then
 		return
 	end

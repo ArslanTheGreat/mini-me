@@ -285,7 +285,12 @@ local function core(s, lander)
 end
 
 local function grant(p,key,n)
-	p.inventory[key] = (p.inventory[key] or 0)+n
+	if type(p) ~= "table" or type(key) ~= "string" then return end
+	if type(p.inventory) ~= "table" then p.inventory = {} end
+	if type(n) ~= "number" or n ~= n or n == math.huge or n == -math.huge then n = 0 end
+	local have = p.inventory[key]
+	if type(have) ~= "number" or have ~= have or have == math.huge or have == -math.huge or have < 0 then have = 0 end
+	p.inventory[key] = have + n
 end
 
 -- PASS 184: the seam pays four times, at 75, 50, 25 and 0 per cent of its health left. The first three pay a
@@ -340,7 +345,9 @@ function Ore.hit(player,m)
 		pickNeed = 1
 	end
 	pickNeed = math.floor(pickNeed)
-	if (p.pick or 1) < pickNeed then
+	local rawPick = if type(p) == "table" then p.pick else nil
+	local ownedPick = if type(rawPick) == "number" and rawPick == rawPick and rawPick ~= math.huge and rawPick ~= -math.huge then rawPick else 1
+	if ownedPick < pickNeed then
 		Save.toast(player, "This seam needs a " .. (Config.picks[pickNeed] or "better pick") .. ".")
 		return false
 	end

@@ -1,0 +1,10 @@
+{
+ "pass": 33,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "77103df9",
+ "test": "scripts/test/test_movement_pass33_round14.py",
+ "fix": {
+  "MovePose.roundProof": "MovePose.roundProof treats a non-number or non-string value as 0 before tonumber."
+ }
+}

@@ -51,8 +51,11 @@ end
 -- the step she has bought, and the Gemkin level 1..100 that step opens
 function GemkinMine.levelOf(p, id)
 	local step = Growth.level(p, id)
-	local top = math.max(1, C.maxLevel)
-	local level = G.minLevel + (G.maxLevel - G.minLevel) * (math.clamp(step, 0, top) / top)
+	local minLevel = if type(G.minLevel) == "number" and G.minLevel == G.minLevel then G.minLevel else 1
+	local maxLevel = if type(G.maxLevel) == "number" and G.maxLevel == G.maxLevel then G.maxLevel else 100
+	local rawTop = if type(C) == "table" then C.maxLevel else nil
+	local top = math.max(1, if type(rawTop) == "number" and rawTop == rawTop then rawTop else 1)
+	local level = minLevel + (maxLevel - minLevel) * (math.clamp(step, 0, top) / top)
 	return level, step
 end
 -- her real stats: the roster numbers times her level multiplier
@@ -67,6 +70,13 @@ function GemkinMine.stats(p, id)
 	-- Pass 17 walk-around: BETA's Roster keeps Power/Speed/Luck/Endurance flat on the mining row, the
 	-- map's Roster nests them under `stats`. Read both shapes so an ore node swing never errors in BETA.
 	local s = mining.stats or mining
+	local function stat(name)
+		local value = s[name]
+		if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+			return 0
+		end
+		return value
+	end
 	return {
 		id = id,
 		name = row.name,
@@ -75,19 +85,19 @@ function GemkinMine.stats(p, id)
 		level = level,
 		step = step,
 		mult = mult,
-		Power = s.Power * mult,
-		Speed = s.Speed * mult,
-		Luck = s.Luck * mult,
-		Endurance = s.Endurance * mult,
+		Power = stat("Power") * mult,
+		Speed = stat("Speed") * mult,
+		Luck = stat("Luck") * mult,
+		Endurance = stat("Endurance") * mult,
 	}
 end
 
 -- The girl in the bag: the lead of the party the cards screen keeps. Never a client value.
 function GemkinMine.activeId(p)
-	local cards = p and p.cards
-	local party = cards and cards.party
-	local id = party and party[1]
-	if type(id) == "string" and Roster.byId[id] and (not cards.met or cards.met[id]) then
+	local cards = p and type(p) == "table" and p.cards
+	local party = type(cards) == "table" and cards.party
+	local id = type(party) == "table" and party[1]
+	if type(id) == "string" and Roster.byId[id] and (type(cards.met) ~= "table" or cards.met[id]) then
 		return id
 	end
 	return (G.guidebook and G.guidebook.starterId) or "mica"

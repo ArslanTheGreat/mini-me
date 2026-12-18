@@ -258,6 +258,10 @@ local function frame(dt)
 		restore(state, true)
 		return
 	end
+	if math.abs(humanoid.Health) == math.huge then
+		restore(state, true)
+		return
+	end
 	local posture = humanoid:GetState()
 	if AIR_STATES[posture.Name] then
 		restore(state, true)

@@ -162,7 +162,7 @@ class MovementPass24Test(unittest.TestCase):
     def test_round06_galewind_play_rejects_nonfinite_seconds(self) -> None:
         g = code(SRC / "client" / "GaleWind.luau")
         play = self.section(g, "function Gale.play", "return Gale")
-        self.assertIn('local seconds = tonumber(payload.seconds) or Gale.SECONDS', play)
+        self.assertIn('local rawSeconds = payload.seconds; local seconds = if type(rawSeconds) == "number" or type(rawSeconds) == "string" then tonumber(rawSeconds) or Gale.SECONDS else Gale.SECONDS', play)
         self.assertIn('if not (seconds == seconds) or math.abs(seconds) == math.huge then return false end', play)
         self.assertLess(play.index("if not (seconds == seconds) or math.abs(seconds) == math.huge then return false end"), play.index("if seconds <= 0 then"))
         def play_seconds(raw):
@@ -199,7 +199,7 @@ class MovementPass24Test(unittest.TestCase):
         foot = self.section(d, "local function footAt(character, root, side)", "local function stopStepSounds")
         self.assertIn('if wanted and wanted:IsA("BasePart") and finitePosition(wanted.Position) then', foot)
         self.assertIn('if leg and leg:IsA("BasePart") and finitePosition(leg.Position) then', foot)
-        self.assertIn('if finitePosition(root.Position) then return root.Position - Vector3.new(0, 3.0, 0), "root" end; return Vector3.zero, "root"', foot)
+        self.assertIn('if root and root:IsA("BasePart") and finitePosition(root.Position) then return root.Position - Vector3.new(0, 3.0, 0), "root" end; return Vector3.zero, "root"', foot)
         def finite(p):
             return all(isinstance(v, (int, float)) and v == v and abs(v) != math.inf for v in p)
         self.assertFalse(finite((float("nan"), 0, 0)))
@@ -270,9 +270,9 @@ class MovementPass24Test(unittest.TestCase):
     def test_round12_footdust_landingsurface_finite_root(self) -> None:
         d = code(SRC / "client" / "FootDust.luau")
         ls = self.section(d, "local function landingSurface(character, root)", "local function throwChunks")
-        self.assertIn("if not root or not finitePosition(root.Position) then", ls)
+        self.assertIn('if not root or not root:IsA("BasePart") or not finitePosition(root.Position) then', ls)
         self.assertIn("return nil, nil, nil", ls)
-        self.assertLess(ls.index("if not root or not finitePosition(root.Position) then"), ls.index("workspace:Raycast"))
+        self.assertLess(ls.index('if not root or not root:IsA("BasePart") or not finitePosition(root.Position) then'), ls.index("workspace:Raycast"))
         def finite(p):
             return all(isinstance(v, (int, float)) and v == v and abs(v) != math.inf for v in p)
         self.assertFalse(finite((float("nan"), 0, 0)))
@@ -412,8 +412,8 @@ class MovementPass24Test(unittest.TestCase):
     def test_round20_parkour_unit_nonnumber_and_closeout(self) -> None:
         p = code(SRC / "shared" / "Parkour.luau")
         unit = self.section(p, "local function unit(move)", "local function clampSpeed")
-        self.assertIn("local x = tonumber(move and move.x) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end", unit)
-        self.assertIn("local z = tonumber(move and move.z) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end", unit)
+        self.assertIn('local x = if type(rx) == "number" or type(rx) == "string" then tonumber(rx) or 0 else 0; if x ~= x or math.abs(x) == math.huge then x = 0 end', unit)
+        self.assertIn('local z = if type(rz) == "number" or type(rz) == "string" then tonumber(rz) or 0 else 0; if z ~= z or math.abs(z) == math.huge then z = 0 end', unit)
         self.assertNotIn("local x = (move and move.x) or 0", unit)
         self.assertNotIn("local z = (move and move.z) or 0", unit)
         def unit(move):

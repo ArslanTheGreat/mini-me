@@ -1,0 +1,10 @@
+{
+ "pass": 33,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "77103df9",
+ "test": "scripts/test/test_movement_pass33_round08.py",
+ "fix": {
+  "MovePose.directionOf": "MovePose.directionOf treats a table or boolean moveX/moveZ as 0 before tonumber."
+ }
+}

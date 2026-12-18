@@ -1,0 +1,15 @@
+{
+  "pass": 35,
+  "round": 18,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "test": "scripts/test/test_pickaxe_pass35_round18.py",
+  "before_fix": "exit 1 (expected fail on pre-fix source)",
+  "after_fix": "exit 0 (pass)",
+  "focused_pass35_tests": "Ran 20 tests in 0.008s OK",
+  "commit": "c89acc63",
+  "title": "PhysicalMining.spawnCore raw Config.revealSeconds guard",
+  "new_vs_earlier_passes": "Pass 24 round 11 guarded the reveal time after tonumber; the raw Config type was not guarded.",
+  "map_copy_identical": true
+}

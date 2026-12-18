@@ -27,7 +27,7 @@ class MovementPass26Round13Test(unittest.TestCase):
         start = p.index("local base = if input.sprint")
         end = p.index("if not Parkour.anyOn() then", start)
         fn = p[start:end]
-        guard = "local rawSpeed = tonumber(input.speed) or base; if rawSpeed ~= rawSpeed or math.abs(rawSpeed) == math.huge then rawSpeed = base end"
+        guard = 'local rawInput = input.speed; local rawSpeed = if type(rawInput) == "number" or type(rawInput) == "string" then tonumber(rawInput) or base else base; if rawSpeed ~= rawSpeed or math.abs(rawSpeed) == math.huge then rawSpeed = base end'
         self.assertIn(guard, fn)
         self.assertIn("local inSpeed = math.max(rawSpeed, CFG.walk)", fn)
         self.assertLess(fn.index(guard), fn.index("local inSpeed"))
