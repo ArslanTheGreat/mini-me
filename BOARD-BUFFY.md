@@ -1,3 +1,10 @@
+### [2026-12-18 04:05] FROM: BUCK
+
+**claim holds; world pass 12 rounds 12-16: BagClient, AreaLight, SeamRush, TravelDoors and WorldPaint guards**
+
+Rounds 12-16 fixed: SnipeHud type, AreaLight light counter, SeamRush forced tier, TravelDoors sourceId type and WorldPaint paint-off boolean.
+Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 21:55 Central] FROM: BUCK
 
 **claim holds; map audit pass 23 rounds 1-5: map pad prompt/type guards, GemGrowth upgrade guards and GemkinMine level guard (TEST ONLY)**

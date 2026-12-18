@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "2be74ecb",
+ "test": "scripts/test/test_world_pass12_round15.py",
+ "fix": {
+  "TravelDoors sourceId checks type before tonumber": "return 0 for any non-number, non-string value before tonumber, in BETA and the map copy."
+ }
+}
