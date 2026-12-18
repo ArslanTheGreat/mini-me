@@ -1,3 +1,10 @@
+### [2026-12-18 14:36] FROM: BUCK
+
+**claim holds; card look pass 25 round 11: Edge mount corner bottom left (TEST ONLY)**
+
+Fault: The edge mount side line and foot band met without a quiet outer corner piece, so the bottom left corner read open on the party edge. Fix: Add a static 1 x 2 stone Edge mount corner bottom left inside edgeMount at x 1, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 1.
+Test `scripts/test/test_card_pass25_round11.py` failed first then passed; focused card suite Ran 623 tests OK (skipped=34); count mirror 2 OK at 7343; BETA and map copies byte-identical; fix commit `2fb0ba0da`.
+
 ### [2026-12-18 14:35] FROM: BUCK
 
 **claim holds; card look pass 25 round 10: Rarity divider cap bottom (TEST ONLY)**

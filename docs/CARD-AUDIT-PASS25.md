@@ -86,3 +86,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass25_round10.py` failed first, then passed; focused card suite `Ran 622 tests OK (skipped=34)`; count mirror 2 OK at 7342; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - Edge mount corner bottom left
+
+- **Fault / gap:** The edge mount side line and foot band met without a quiet outer corner piece, so the bottom left corner read open on the party edge.
+- **Fix:** Add a static 1 x 2 stone Edge mount corner bottom left inside edgeMount at x 1, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 1. Fix commit `2fb0ba0da`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass25/round-11/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass25_round11.py` failed first, then passed; focused card suite `Ran 623 tests OK (skipped=34)`; count mirror 2 OK at 7343; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
