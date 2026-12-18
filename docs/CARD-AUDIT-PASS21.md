@@ -149,3 +149,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-18/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round18.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7141; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - Collection byId stray key cleanup
+
+- **Fault / gap:** The collection lookup kept table, boolean or function id keys in byId, so a malformed roster row could leave a stray key in the lookup.
+- **Fix:** Add a second cleanup pass over byId that removes any key that is not a string or a number. Fix commit `13b0bceae`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7142; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
