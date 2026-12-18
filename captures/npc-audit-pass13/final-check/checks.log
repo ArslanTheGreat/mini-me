@@ -1,0 +1,32 @@
+NPC AUDIT PASS 13 FINAL CHECK
+STATUS: TEST ONLY - 0 Studio Play frames
+ROUND 1 COMMIT: 727932db
+ROUNDS 2-20 COMMIT: 994edb35
+
+$ python3 -m unittest scripts.test.test_npc_pass13_round01 .. round20  # before fix (old source)
+FAILED (failures=20)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_npc_pass13_round01 .. round20  # after fix
+Ran 20 tests - OK
+EXIT=0
+
+$ python3 -m unittest discover -s scripts/test -p "test_npc_pass*.py"
+Ran 267 tests - OK (skipped=129)
+EXIT=0
+
+$ python3 scripts/queue_check.py
+QUEUE OK
+EXIT=0
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2496 rows
+EXIT=0
+
+$ python3 -m unittest discover -s scripts/test
+Ran 5601 tests in 94.711s - FAILED (failures=5, skipped=1836)
+FAILURES: test_count_mirror feed, test_count_mirror readme, test_core_chance, test_node_reconciliation, test_world_pass6_round11 (outside-lane stale pin for Guidance boardPad padZ line)
+EXIT=1
+
+$ python3 scripts/maintain.py --check
+EXIT=1 (same full-suite failures; optional Pillow missing notice; count mirror not written)

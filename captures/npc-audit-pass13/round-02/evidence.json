@@ -1,0 +1,16 @@
+{
+  "pass": 13,
+  "round": 2,
+  "title": "People.place checks foot size and feet position are finite",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "994edb35",
+  "test_file": "scripts/test/test_npc_pass13_round02.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "scripts/test/test_npc_pass13_round02.py"
+  ]
+}

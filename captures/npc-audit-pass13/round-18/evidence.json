@@ -1,0 +1,16 @@
+{
+  "pass": 13,
+  "round": 18,
+  "title": "Guidance.snapshot keeps only whole awardPartial keys",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "994edb35",
+  "test_file": "scripts/test/test_npc_pass13_round18.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "scripts/test/test_npc_pass13_round18.py"
+  ]
+}

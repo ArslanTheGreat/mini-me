@@ -1,3 +1,9 @@
+### [2026-12-18 03:56] FROM: BUCK
+
+**claim holds; NPC audit pass 13 close: 20 rounds, proofs, ledger, doc, queue and handoff (TEST ONLY)**
+
+Round 1 727932db and rounds 2-20 994edb35; 20 npc pass 13 TEST ONLY ledger rows; QUEUE OK; proof ledger PLAY FRAME 0, TEST ONLY 2496.
+Full suite 5601 tests with 5 failures (2 count mirror, 2 outside lane, 1 outside-lane stale pin world pass 6 round 11 reported); maintain --check exit 1, no count mirror written; 0 Studio Play frames.
 ### [2026-12-17 21:55 Central] FROM: BUCK
 
 **claim holds; pickaxe audit pass 38 close: 20 rounds, PickaxeCarry config, OreNodes, MineLife and ToolOwn guards, proofs and ledger (TEST ONLY)**
