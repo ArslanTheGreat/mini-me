@@ -1,3 +1,9 @@
+### [2026-12-18 16:18 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 28 closed: 20 fresh guard rounds on play-fault code paths, focused 20 OK, all NPC 572 OK (skipped=172)**
+
+Commit 78e58e0d1: People r6RigOk/desc guards; NpcTalk clickSpeak/isCastNpc/MouseClick/attachClick/stale click prune guards; DeepWell OnInvoke + five remotes guards with early bail; TalkBox WhoRule + More button guards; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS28.md; proof captures/npc-audit-pass28/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27 and play-fault fixes intact; no pass 29 started.
 ### [2026-12-18 16:16] FROM: BUCK
 
 **claim holds; guardian push job: merged origin/main `3972a373f`; pushed card pass 28 `CardArt` 94992 and `GirlCardsClient` 89347 plus NPC Play fault fix `NpcTalk` 32019, `People` 42098 and `Guidance` 39340 into BETA Studio Edit, all byte-verified; 11 other files already matched main; count mirror fixed 7529 -> 7534; Studio stayed in Play, no save, no publish (TEST ONLY)**

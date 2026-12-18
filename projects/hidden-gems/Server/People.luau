@@ -252,7 +252,11 @@ local function r6RigOk(model, humanoid): boolean
 	local okRig, rig = pcall(function()
 		return humanoid.RigType
 	end)
-	if okRig and rig ~= nil and rig ~= Enum.HumanoidRigType.R6 then
+	-- Pass 28 round 02: guard the R6 enum lookup inside pcall.
+	local okR6Enum, r6Type = pcall(function()
+		return Enum.HumanoidRigType.R6
+	end)
+	if okRig and rig ~= nil and (not okR6Enum or rig ~= r6Type) then
 		return false
 	end
 	local okParts, parts = pcall(function()
@@ -384,12 +388,19 @@ function People.build(cfg): Model?
 		end)
 		okHuman = okCall and human ~= nil
 		if okHuman then
-			okR6 = r6RigOk(model, human)
+			-- Pass 28 round 01: guard the R6 rig check inside pcall.
+			local okRigCheck, goodRig = pcall(function()
+				return r6RigOk(model, human)
+			end)
+			okR6 = okRigCheck and goodRig == true
 		end
 	end
 	if not ok or not okModel or not isModel or not okHuman then
 		warn("[People] R6 rig failed for " .. tostring(idText) .. ": " .. tostring(model))
-		desc:Destroy()
+		-- Pass 28 round 03: guard the description destroy inside pcall.
+		pcall(function()
+			desc:Destroy()
+		end)
 		return nil
 	end
 	if not okR6 then
@@ -413,21 +424,31 @@ function People.build(cfg): Model?
 			end)
 			okRetryHuman = okCall and human ~= nil
 			if okRetryHuman then
-				okR6 = r6RigOk(model, human)
+				-- Pass 28 round 01: guard the R6 rig check inside pcall.
+				local okRigCheck, goodRig = pcall(function()
+					return r6RigOk(model, human)
+				end)
+				okR6 = okRigCheck and goodRig == true
 			end
 		end
 		if not okRetry or not okRetryModel or not isRetryModel or not okRetryHuman or not okR6 then
 			warn("[People] R6 rig failed for " .. tostring(idText) .. ": " .. tostring(model))
-			pcall(function()
-				if model then
-					model:Destroy()
-				end
-			end)
-			desc:Destroy()
-			return nil
+							pcall(function()
+					if model then
+						model:Destroy()
+					end
+				end)
+				-- Pass 28 round 03: guard the description destroy inside pcall.
+				pcall(function()
+					desc:Destroy()
+				end)
+				return nil
+			end
 		end
-	end
-	desc:Destroy()
+	-- Pass 28 round 03: guard the description destroy inside pcall.
+	pcall(function()
+		desc:Destroy()
+	end)
 
 	-- Pass 27 round 12: guard the person model Name write inside pcall.
 	pcall(function()

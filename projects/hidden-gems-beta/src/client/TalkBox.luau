@@ -372,6 +372,7 @@ local function build()
 	end
 
 	-- Pass 20 round 13: a thin gold rule under the revealed name separates speaker from dialog.
+	-- Pass 28 round 19: guard the divider rule creation, styling and attachment inside pcall.
 	-- Pass 29 round 02: guard creating, sizing and attaching the speaker rule inside pcall.
 	local okRule = pcall(function()
 		local rule = Instance.new("Frame")
@@ -384,6 +385,9 @@ local function build()
 		rule.ZIndex = 3
 		rule.Parent = box
 	end)
+	if not okRule then
+		warn("[TalkBox] who rule failed")
+	end
 
 	for index = 1, MAX_LINES do
 		-- Pass 27 round 05: guard creating and attaching each line row inside pcall.
@@ -427,6 +431,7 @@ local function build()
 	end)
 
 	-- the "…" press: the last press of a conversation closes it
+	-- Pass 28 round 20: guard the More button creation, styling and attachment inside pcall.
 	-- Pass 29 round 04: guard creating, configuring and attaching the more button inside pcall.
 	local okMore = pcall(function()
 		more = Instance.new("TextButton")
