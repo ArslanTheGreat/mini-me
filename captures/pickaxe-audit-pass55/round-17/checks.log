@@ -1,0 +1,9 @@
+Pass 55 round 17 TEST ONLY
+command: python3 -m unittest scripts/test/test_pickaxe_pass55_round17.py
+before fix: exit 1 (test failed first in the 20-test pre-fix run; Ran 20 tests in 0.027s FAILED (failures=20))
+after fix: exit 0
+focused pass 55: python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass55_round*.py' -> Ran 20 tests in 0.007s OK
+focused pickaxe: python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -> Ran 1576 tests in 1.556s OK (skipped=227)
+map copy: cmp OK
+commit: 2e3f1f063
+studio play frames: 0

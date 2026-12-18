@@ -248,6 +248,10 @@ function ToolUse.start()
 		return "ToolUse already started"
 	end
 	local folder = ReplicatedStorage:FindFirstChild(REMOTE_FOLDER)
+	-- Pass 55 round 08: a non-Instance remotes folder child must not call :IsA.
+	if folder ~= nil and typeof(folder) ~= "Instance" then
+		folder = nil
+	end
 	-- Pass 20 round 1: a same-named child that is not a Folder must not be used as the remotes container.
 	if folder and not folder:IsA("Folder") then
 		folder:Destroy()
@@ -259,6 +263,10 @@ function ToolUse.start()
 		folder.Parent = ReplicatedStorage
 	end
 	local remote = folder:FindFirstChild(REMOTE_NAME)
+	-- Pass 55 round 09: a non-Instance remotes event child must not call :IsA.
+	if remote ~= nil and typeof(remote) ~= "Instance" then
+		remote = nil
+	end
 	-- Pass 20 round 2: a same-named child that is not a RemoteEvent must not reach OnServerEvent.
 	if remote and not remote:IsA("RemoteEvent") then
 		remote:Destroy()

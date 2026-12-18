@@ -38,6 +38,9 @@ local function has(name: string, ...): boolean
 	end
 	local low = name:lower()
 	for _, word in ipairs({ ... }) do
+		if type(word) ~= "string" then
+			continue
+		end
 		if low:find(word, 1, true) then
 			return true
 		end

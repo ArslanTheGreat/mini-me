@@ -1,0 +1,10 @@
+{
+ "pass": 21,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "cca737b10",
+ "test": "scripts/test/test_world_pass21_round20.py",
+ "fix": {
+  "RusticLook.clearPlace Indexed size.Y and made a CFrame from any x, z, top and size, so a non-Vector3 size or bad number errored.": "RusticLook.clearPlace Returns nil unless x and z are numbers, top is nil or a number, size is nil or a Vector3, and every value is finite."
+ }
+}
