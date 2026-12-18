@@ -2504,3 +2504,33 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | pickaxe pass 38 | 18 | Fault: MineLife.pickaxeInHand called ch:GetChildren when player.Character was a non-Instance value. Fix: pickaxeInHand returns false before walking children when ch is not an Instance. | 8bd2b497 | TEST ONLY |
 | pickaxe pass 38 | 19 | Fault: ToolOwn.equipped read char:FindFirstChild on a non-Instance player.Character. Fix: equipped returns nil before reading tools when char is not an Instance. | 8bd2b497 | TEST ONLY |
 | pickaxe pass 38 | 20 | Fault: ToolOwn.sanitize walked char:GetChildren when player.Character was a non-Instance value. Fix: sanitize clears a non-Instance char to nil before counting tools in the character. | 8bd2b497 | TEST ONLY |
+| movement pass 34 | 11 | Fault: A negative finite sole produced a below-ground delta. Fix: plan clamps a negative sole to FootIK.SOLE before the delta. | cbb88707 | TEST ONLY |
+| movement pass 34 | 12 | Fault: A string or number state.humanoid errored on GetState in the airborne read. Fix: step clears a non-Instance state.humanoid to nil before the airborne read. | cbb88707 | TEST ONLY |
+| movement pass 34 | 13 | Fault: -1.25 rounded to -1.2 instead of -1.3. Fix: round1 uses symmetric negative rounding for half-way ties. | cbb88707 | TEST ONLY |
+| movement pass 34 | 14 | Fault: A non-table plan errored on plan.stance. Fix: writeParkour returns early when plan is not a table. | cbb88707 | TEST ONLY |
+| movement pass 34 | 15 | Fault: A NaN or infinite root position reached workspace:Raycast. Fix: probeVault checks finiteVector(root.Position) before the first ray. | cbb88707 | TEST ONLY |
+| movement pass 34 | 16 | Fault: An infinite Health bypassed the > 0 dead check and kept sprint running. Fix: stepSprint clears sprint, burst and jump state for infinite Health. | 4f7b2c7f | TEST ONLY |
+| movement pass 34 | 17 | Fault: A number or string character errored on FindFirstChildOfClass. Fix: bindJump returns when typeof(character) is not Instance. | 4f7b2c7f | TEST ONLY |
+| movement pass 34 | 18 | Fault: A truthy string or number flag skipped the yaw and row eases. Fix: step resets non-boolean deferYaw and deferRows to false. | 4f7b2c7f | TEST ONLY |
+| movement pass 34 | 19 | Fault: A corrupted emitter Count wrote a NaN or negative Rate. Fix: setGaleRate clamps a non-finite or negative Count to 0 before Rate. | 4f7b2c7f | TEST ONLY |
+| movement pass 34 | 20 | Fault: A corrupted emitter Count errored in Emit and poisoned the counters. Fix: startBurst clamps a non-finite or negative Count to 0 before Emit. | 4f7b2c7f | TEST ONLY |
+| pickaxe pass 37 | 1 | Fault: OreNodes.validCount raw count guard. Fix: validCount refuses a non-number, non-string count before tonumber. | c404125f | TEST ONLY |
+| pickaxe pass 37 | 2 | Fault: OreNodes.letter raw index guard. Fix: letter refuses a non-number, non-string index before math.max and tonumber. | aaf51826 | TEST ONLY |
+| pickaxe pass 37 | 3 | Fault: OreNodes.folders non-Instance root guard. Fix: folders replaces a non-Instance root with workspace before GetChildren. | aaf51826 | TEST ONLY |
+| pickaxe pass 37 | 4 | Fault: OreNodes.dress raw pick requirement guard. Fix: dress refuses a non-number, non-string pickByGrade entry before tonumber. | aaf51826 | TEST ONLY |
+| pickaxe pass 37 | 5 | Fault: OreNodes.dress non-table pickByGrade guard. Fix: dress indexes pickByGrade only when it is a table. | aaf51826 | TEST ONLY |
+| pickaxe pass 37 | 6 | Fault: ToolOwn.retiredFolder non-Folder replacement. Fix: retiredFolder destroys a same-named non-Folder child before using the folder. | aaf51826 | TEST ONLY |
+| pickaxe pass 37 | 7 | Fault: PickaxeClip.patternTap raw nextStage guard. Fix: patternTap resets a non-number, non-string nextStage to 1 before tonumber. | ed51b06e | TEST ONLY |
+| pickaxe pass 37 | 8 | Fault: PickaxeClip.patternStep raw activeStage guard. Fix: patternStep resets a non-number, non-string activeStage to 0 before tonumber. | ed51b06e | TEST ONLY |
+| pickaxe pass 37 | 9 | Fault: PickaxeClip.patternStep raw elapsed guard. Fix: patternStep resets a non-number, non-string elapsed clock to 0 before tonumber. | ed51b06e | TEST ONLY |
+| pickaxe pass 37 | 10 | Fault: PickaxeClip.patternStep raw idle guard. Fix: patternStep resets a non-number, non-string idle clock to 0 before tonumber. | ed51b06e | TEST ONLY |
+| pickaxe pass 37 | 11 | Fault: PickaxeClip.patternStep raw loops guard. Fix: patternStep resets a non-number, non-string loops counter to 0 before tonumber. | ed51b06e | TEST ONLY |
+| pickaxe pass 37 | 12 | Fault: PickaxeClip.patternStep raw resets guard. Fix: patternStep resets a non-number, non-string resets counter to 0 before tonumber. | ed51b06e | TEST ONLY |
+| pickaxe pass 37 | 13 | Fault: PickaxeJuice.hitStreakHeat raw streak guard. Fix: hitStreakHeat refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 14 | Fault: PickaxeJuice.hitStreakSlashStagger raw streak guard. Fix: hitStreakSlashStagger refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 15 | Fault: PickaxeJuice.hitStreakBarHold raw streak guard. Fix: hitStreakBarHold refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 16 | Fault: PickaxeJuice.hitStreakCore raw streak guard. Fix: hitStreakCore refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 17 | Fault: PickaxeJuice.hitStreakScale raw streak guard. Fix: hitStreakScale refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 18 | Fault: PickaxeJuice.hitStreakWave raw streak guard. Fix: hitStreakWave refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 19 | Fault: PickaxeJuice.hitStreakTilt raw streak guard. Fix: hitStreakTilt refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |
+| pickaxe pass 37 | 20 | Fault: PickaxeJuice.hitStreakBarHeight raw streak guard. Fix: hitStreakBarHeight refuses a non-number, non-string streak before tonumber. | 6dcb7344 | TEST ONLY |

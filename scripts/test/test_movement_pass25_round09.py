@@ -26,7 +26,7 @@ class MovementPass25Round09Test(unittest.TestCase):
         start = f.index("function FootIK.plan")
         end = f.index("function FootIK.targetFor", start) if "function FootIK.targetFor" in f else f.index("local function rayFilter", start)
         fn = f[start:end]
-        self.assertIn('if type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then s = FootIK.SOLE end', fn)
+        self.assertIn('if type(s) ~= "number" or s ~= s or math.abs(s) == math.huge or s < 0 then s = FootIK.SOLE end', fn)
         self.assertIn('if type(restY) ~= "number" or restY ~= restY or math.abs(restY) == math.huge then', fn)
         self.assertIn('if type(groundY) ~= "number" or groundY ~= groundY or math.abs(groundY) == math.huge then', fn)
         self.assertIn('return nil, "bad numbers"', fn)

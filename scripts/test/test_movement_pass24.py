@@ -346,7 +346,10 @@ class MovementPass24Test(unittest.TestCase):
         f = code(SRC / "client" / "MoveFeel.luau")
         pa = self.section(f, "local function publishArms", "local function armFrame")
         self.assertIn("local function round1(v)", pa)
-        self.assertIn("return math.floor(finiteValue(v) * 10 + 0.5) / 10", pa)
+        self.assertIn("local x = finiteValue(v) * 10", pa)
+        self.assertIn("if x < 0 then", pa)
+        self.assertIn("return -math.floor(-x + 0.5) / 10", pa)
+        self.assertIn("return math.floor(x + 0.5) / 10", pa)
         self.assertIn('character:SetAttribute("HG_RunArmsExtraLeft", round1(extraLeft))', pa)
         self.assertIn('character:SetAttribute("HG_RunArmsExtraRight", round1(extraRight))', pa)
         def finite(v):

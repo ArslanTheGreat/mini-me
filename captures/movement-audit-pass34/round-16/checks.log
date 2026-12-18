@@ -1,0 +1,9 @@
+FAIL on old source: scripts/test/test_movement_pass34_round16.py
+then PASS: python3 -m unittest discover -s scripts/test -p 'test_movement_pass34_round16.py' -> OK
+Ran 2 tests
+
+OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: PlayerMoves.stepSprint
+fix commit: 4f7b2c7f
+TEST ONLY, 0 Studio Play frames

@@ -1,0 +1,15 @@
+{
+  "pass": 37,
+  "round": 5,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "test": "scripts/test/test_pickaxe_pass37_round05.py",
+  "before_fix": "exit 1 (expected fail on pre-fix source)",
+  "after_fix": "exit 0 (pass)",
+  "focused_pass37_tests": "Ran 20 tests in 0.003s OK",
+  "commit": "aaf51826",
+  "title": "OreNodes.dress non-table pickByGrade guard",
+  "new_vs_earlier_passes": "OreNodes had no earlier pass; dress indexed a non-table pickByGrade value with the grade number.",
+  "map_copy_identical": true
+}
