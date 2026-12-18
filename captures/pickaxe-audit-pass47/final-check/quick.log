@@ -1,0 +1,72 @@
+Pass 47 quick checks - 2026-12-18 00:12 CST - TEST ONLY, 0 Studio Play frames
+HEAD=8764a45ff
+--- pass47 individual after fix ---
+round01=0
+round02=0
+round03=0
+round04=0
+round05=0
+round06=0
+round07=0
+round08=0
+round09=0
+round10=0
+round11=0
+round12=0
+round13=0
+round14=0
+round15=0
+round16=0
+round17=0
+round18=0
+round19=0
+round20=0
+--- pass47 ---
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+OK
+pass47_exit=0
+--- focused pickaxe ---
+pickaxe_exit=0
+..................................................................sssssss.............................................................................................................................................................................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss........................................................................................................................................................................................................................................................................................................................................................ssssssssssssssssssssssssssssssssssssssss...................................................................................................................................................................................................................................................................................................................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 1285 tests in 0.817s
+
+OK (skipped=211)
+--- stale pins ---
+stale_exit=0
+----------------------------------------------------------------------
+Ran 28 tests in 0.040s
+
+OK
+--- pass335 heading ---
+----------------------------------------------------------------------
+Ran 20 tests in 0.155s
+
+OK
+pass335_exit=0
+--- map copies ---
+PickaxeJuice cmp OK
+PickaxeClip cmp OK
+PickaxeLadder cmp OK
+Pickaxe cmp OK
+Seams cmp OK
+--- proof ledger ---
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3176 rows
+ledger_exit=0
+--- baseline ---
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+baseline_exit=0
+--- queue ---
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+queue_exit=0
+--- board/conflict markers ---
+pass47 headings=21 close=1 round_headings=20
+BOARD-BUFFY.md:0
+docs/BUCK-HANDOFF.md:0
+docs/WHERE-WE-ARE.md:0
+docs/PROOF-LEDGER.md:0
+docs/PICKAXE-AUDIT-20.md:0

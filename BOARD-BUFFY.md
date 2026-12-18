@@ -1,9 +1,9 @@
-### [2026-12-18 00:20 Central] FROM: BUCK
+### [2026-12-18 00:12 Central] FROM: BUCK
 
 **claim holds; pickaxe audit pass 47 close: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
 
-Pass 47 was free on newest main at d12bc8dac, so this cycle kept passes 1-46 untouched. 20 fresh rounds in PickaxeJuice, PickaxeClip, PickaxeLadder, Pickaxe and Seams; fix commit 5744b8a3a; pass 335 board heading restored in abe71ae17; five pickaxe-lane stale pins (test_ore_grades, test_pickaxe_pass9_round15, test_pickaxe_pass42_round16, test_pickaxe_pass43_round19, test_pickaxe_retime) already green on newest main and rechecked green; proofs captures/pickaxe-audit-pass47/round-01..20; doc Pass 47 and 20 ledger rows.
-Focused pass 47 20 OK; focused pickaxe 1285 tests OK (skipped=211); stale pins 28 OK; pass 335 board heading test OK; map copies byte-identical; 0 Studio Play frames, no save, no publish. Full suite result and outside-lane failures in captures/pickaxe-audit-pass47/final-check/checks.log and handoff. Real Studio Play on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; protected Pickaxe.luau untouched.
+Pass 47 was free on newest main at d12bc8dac and stayed free after origin advanced 15 commits during the cycle (merged at 8764a45ff), so passes 1-46 stayed untouched. 20 fresh rounds in PickaxeJuice, PickaxeClip, PickaxeLadder, Pickaxe and Seams; fix commit 5744b8a3a; pass 335 board heading restored in abe71ae17; five pickaxe-lane stale pins (test_ore_grades, test_pickaxe_pass9_round15, test_pickaxe_pass42_round16, test_pickaxe_pass43_round19, test_pickaxe_retime) already green on newest main and rechecked green; proofs captures/pickaxe-audit-pass47/round-01..20; doc Pass 47 and 20 ledger rows.
+Focused pass 47 20 OK; focused pickaxe 1285 tests OK (skipped=211); stale pins 28 OK; pass 335 board heading test OK; map copies byte-identical; 0 Studio Play frames, no save, no publish. Full suite on merged 8764a45ff: 6486 tests, 79 failures, 0 pass 47 or pickaxe-lane failures; all outside-lane failures listed in handoff and captures/pickaxe-audit-pass47/final-check/checks.log. Real Studio Play on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; protected Pickaxe.luau untouched.
 
 ### [2026-12-18 00:12 Central] FROM: BUCK
 
