@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_short_name_word_boundary (scripts.test.test_npc_pass21_round03.NpcPass21Round03.test_short_name_word_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round03.py", line 12, in test_short_name_word_boundary
+    self.assertIn('local space = string.match(cut, "^(.*)%s")', block, path)
+AssertionError: 'local space = string.match(cut, "^(.*)%s")' not found in 'local function shortName(text)\n\tlocal one = string.gsub(tostring(text or ""), "%s+", " ")\n\tone = string.gsub(one, "^%s+", "")\n\tone = string.gsub(one, "%s+$", "")\n\tif tooLong(one, MAX_NAME) then\n\t\tone = clipChars(one, MAX_NAME) .. "..."\n\tend\n\treturn one\nend\n\n' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.103s
+
+OK
+
+REGRESSION:
+...ssssssssssss...........................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 410 tests in 6.888s
+
+OK (skipped=12)

@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_old_remote_destroy_guarded (scripts.test.test_npc_pass21_round10.NpcPass21Round10.test_old_remote_destroy_guarded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round10.py", line 12, in test_old_remote_destroy_guarded
+    self.assertIn("pcall(function()", block, path)
+AssertionError: 'pcall(function()' not found in 'if remote and (not okRemote or not isRemote) then\n\t\tremote:Destroy()\n\t\tremote = nil\n\tend\n\t' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\projects\hidden-gems-beta\src\server\NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.050s
+
+OK
+
+REGRESSION:
+...ssssssssssss..................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 417 tests in 7.301s
+
+OK (skipped=12)

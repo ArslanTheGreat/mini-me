@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_hide_clears_talk_clear (scripts.test.test_npc_pass21_round05.NpcPass21Round05.test_hide_clears_talk_clear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round05.py", line 12, in test_hide_clears_talk_clear
+    self.assertIn('box:SetAttribute("TalkClear", false)', hide, path)
+AssertionError: 'box:SetAttribute("TalkClear", false)' not found in 'function TalkBox.hide()\n\tif not box then\n\t\treturn\n\tend\n\tlocal wasOpen = box ~= nil and box.Visible\n\tif box then\n\t\tbox.Visible = false\n\tend\n\tif catcher then\n\t\tcatcher.Visible = false\n\tend\n\thideAt = 0\n\t\n\tif wasOpen and remote and type(remote.FireServer) == "function" then\n\t\tif not quietClose then\n\t\t\tpcall(function()\n\t\t\t\tremote:FireServer("closed")\n\t\t\tend)\n\t\tend\n\tend\n\tgiveWalkBack()\n\tbox:SetAttribute("TalkOpen", false)\n\tbox:SetAttribute("TalkLines", 0)\n\tbox:SetAttribute("TalkWho", "")\n\tbox:SetAttribute("TalkSpeaker", "")\n\tbox:SetAttribute("TalkText", "")\n\tif who then\n\t\twho.Text = ""\n\tend\n\tfor index = 1, MAX_LINES do\n\t\trows[index].Text = ""\n\tend\nend\n\n' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.112s
+
+OK
+
+REGRESSION:
+...ssssssssssss.............................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 412 tests in 6.885s
+
+OK (skipped=12)

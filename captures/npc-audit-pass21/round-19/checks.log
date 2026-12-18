@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_watch_replaces_on_viewport_change (scripts.test.test_npc_pass21_round19.NpcPass21Round19.test_watch_replaces_on_viewport_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\scripts\test\test_npc_pass21_round19.py", line 12, in test_watch_replaces_on_viewport_change
+    self.assertIn("place()", watch, path)
+AssertionError: 'place()' not found in 'local function watch()\n\tlocal live = ReplicatedStorage:FindFirstChild("HG_Talk")\n\t\n\tlocal okLive, isLive = pcall(function()\n\t\treturn live:IsA("RemoteEvent")\n\tend)\n\tif live and live ~= boundRemote and okLive and isLive then\n\t\tbindRemote(live)\n\tend\n\tif not box or not box.Visible then\n\t\treturn\n\tend\n\t\n\tif type(hideAt) ~= "number" or hideAt ~= hideAt or math.abs(hideAt) == math.huge then\n\t\thideAt = 0\n\tend\n\tif os.clock() > hideAt then\n\t\tTalkBox.hide()\n\t\treturn\n\tend\n\tif panelOpen() then\n\t\tTalkBox.hide()\n\t\treturn\n\tend\n\t\n\tlocal hum = humanoid()\n\tif savedHumanoid and savedHumanoid ~= hum then\n\t\t\n\t\tTalkBox.hide()\n\t\treturn\n\tend\n\tif hum and not savedHumanoid then\n\t\tsavedHumanoid = hum\n\t\t\n\t\tlocal okSpeed, speed = pcall(function()\n\t\t\treturn hum.WalkSpeed\n\t\tend)\n\t\tif okSpeed and type(speed) == "number" and speed == speed and speed > 0 and speed ~= math.huge and speed ~= -math.huge then\n\t\t\tsavedWalk = speed\n\t\telse\n\t\t\tsavedWalk = FALLBACK_WALK\n\t\tend\n\tend\n\t\n\tif hum then\n\t\tpcall(function()\n\t\t\tif hum.WalkSpeed ~= 0 then\n\t\t\t\thum.WalkSpeed = 0\n\t\t\tend\n\t\tend)\n\tend\n\tlocal vp = viewport()\n\t\n\tlocal okLayout, mine, bar, guide, bag = pcall(function()\n\t\treturn HudLayout.talkBox(vp), HudLayout.bottomBar(vp).row, HudLayout.guideRect(), HudLayout.bagRect(vp, HudLayout.BAG_PANEL_H)\n\tend)\n\tif not okLayout then\n\t\treturn\n\tend\n\tlocal okClear, clear = pcall(function()\n\t\treturn not (HudLayout.crosses(mine, bar) or HudLayout.crosses(mine, guide) or HudLayout.crosses(mine, bag))\n\tend)\n\tif okClear then\n\t\tbox:SetAttribute("TalkClear", clear)\n\tend\nend\n\n' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass21-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.114s
+
+OK
+
+REGRESSION:
+...ssssssssssss...........................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 426 tests in 7.213s
+
+OK (skipped=12)

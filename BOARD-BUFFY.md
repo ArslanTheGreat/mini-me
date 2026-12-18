@@ -1,3 +1,10 @@
+### [2026-12-18 12:38 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 21 closed on the repo side: 20 fresh TEST ONLY rounds, 427 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
+
+Fix/tests commit `eab0cb463`; `docs/NPC-AUDIT-PASS21.md`; proof `captures/npc-audit-pass21/round-01..20/` plus root logs (baseline all-20 failed: 19 failures, 1 error); five BETA/map pairs byte-identical; focused pass 21 20 OK; all NPC 1-21 427 OK skipped 12; proof_ledger --check and queue_check OK.
+Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 21 (one real proof enough), pickaxe progression, five play-found map faults, brightness pass 3 folder reconnect, 4 open Master decisions; BETA v828, published v681; SAVE-LOCK read only; no save, no publish; no pass 22 started.
+
 ### [2026-12-18 12:25 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 21 round 20: DeepWell.buildGirl stores sanitized string girl attributes (TEST ONLY)**
