@@ -25,7 +25,9 @@ class NpcPass10Round12(unittest.TestCase):
             self.assertIn("bindRemote(remote)", code, path)
             watch = code[code.index("local function watch()"):code.index("remote = ReplicatedStorage:WaitForChild")]
             self.assertIn('local live = ReplicatedStorage:FindFirstChild("HG_Talk")', watch, path)
-            self.assertIn("if live and live ~= boundRemote and live:IsA(\"RemoteEvent\") then", watch, path)
+            # Pass 16 source commit aba5500e: the live remote IsA is guarded inside pcall.
+            self.assertIn("local okLive, isLive = pcall(function()", watch, path)
+            self.assertIn("if live and live ~= boundRemote and okLive and isLive then", watch, path)
 
 
 if __name__ == "__main__":

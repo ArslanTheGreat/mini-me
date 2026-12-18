@@ -1,3 +1,10 @@
+### [2026-12-18 04:50] FROM: BUCK
+
+**claim holds; NPC audit pass 16 close: 20 TEST ONLY rounds, proofs, ledger and doc**
+
+Rounds 1-20 TEST ONLY with proofs in captures/npc-audit-pass16; fix commits b2b00ef3 and aba5500e; focused pass 16 20 OK; NPC pass 1-16 312 OK.
+Queue OK; proof ledger PLAY FRAME 0, TEST ONLY 2866; full suite 6001 tests with 16 failures (2 count mirror, 13 outside lane, 1 outside-lane DeepWell pin reported); 0 Studio Play frames, no save.
+
 ### [2026-12-18 04:49] FROM: BUCK
 
 **claim holds; pickaxe audit pass 42 rounds 2-20 landed (TEST ONLY)**

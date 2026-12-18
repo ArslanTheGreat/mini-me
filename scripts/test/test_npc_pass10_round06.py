@@ -18,7 +18,9 @@ class NpcPass10Round06(unittest.TestCase):
         for path in (H.BETA / "server" / "TownFolk.luau", H.MAP / "Server" / "TownFolk.luau"):
             code = H.code_only(H.text(path))
             block = code[code.index("local function nearestDoorway"):code.index("local function clearOfDoors")]
-            self.assertIn("if d and d.Parent then", block, path)
+            # Pass 16 source commit aba5500e: door Parent is read inside pcall before the position check.
+            self.assertIn("local okParent, alive = pcall(function()", block, path)
+            self.assertIn("if okParent and alive then", block, path)
             self.assertIn("local okPos, here = pcall(function()", block, path)
             self.assertIn("return d.Position", block, path)
             self.assertIn("finite(here.X) and finite(here.Y) and finite(here.Z)", block, path)

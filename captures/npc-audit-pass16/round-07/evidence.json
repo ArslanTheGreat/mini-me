@@ -1,0 +1,17 @@
+{
+  "pass": 16,
+  "round": 7,
+  "title": "NpcTalk.isPerson rejects a non-string model Name",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "aba5500e",
+  "test_file": "scripts/test/test_npc_pass16_round07.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau",
+    "scripts/test/test_npc_pass16_round07.py"
+  ]
+}

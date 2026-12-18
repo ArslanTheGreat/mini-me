@@ -18,7 +18,9 @@ class NpcPass9Round11(unittest.TestCase):
         for path in (H.BETA / "server" / "TownFolk.luau", H.MAP / "Server" / "TownFolk.luau"):
             code = H.code_only(H.text(path))
             doors = code[code.index("local function clearOfDoors"):code.index("local MIN_SPOT")]
-            self.assertIn("if d and d.Parent then", doors, path)
+            # Pass 16 source commit aba5500e: door Parent is read inside pcall before the position check.
+            self.assertIn("local okParent, alive = pcall(function()", doors, path)
+            self.assertIn("if okParent and alive then", doors, path)
             self.assertIn("local ok, pos, size = pcall(function()", doors, path)
             self.assertIn("return d.Position, d.Size", doors, path)
             self.assertIn("local okFields, px, pz, sx, sz = pcall(function()", doors, path)
@@ -26,7 +28,7 @@ class NpcPass9Round11(unittest.TestCase):
             self.assertIn("dx == dx and dz == dz", doors, path)
             self.assertIn("math.abs(dx) ~= math.huge and math.abs(dz) ~= math.huge", doors, path)
             self.assertIn("type(span) == \"number\" and span == span and math.abs(span) ~= math.huge", doors, path)
-            self.assertLess(doors.index("if d and d.Parent then"),
+            self.assertLess(doors.index("if okParent and alive then"),
                             doors.index("local dx, dz = px - x, pz - z"), path)
 
 

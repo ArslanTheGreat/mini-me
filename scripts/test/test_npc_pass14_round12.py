@@ -21,7 +21,9 @@ class NpcPass14Round12(unittest.TestCase):
             self.assertIn("local okSize, sy = pcall(function()", block, path)
             self.assertIn("return gui.AbsoluteSize.Y", block, path)
             self.assertIn("return okSize and type(sy) == \"number\" and sy == sy and math.abs(sy) ~= math.huge and sy > 200", block, path)
-            self.assertIn("if frame and frame:IsA(\"GuiObject\") and frame.Visible and tallEnough(frame) then", block, path)
+            # Pass 16 source commit aba5500e: the snipe frame IsA is guarded inside pcall.
+            self.assertIn("local okFrame, isFrame = pcall(function()", block, path)
+            self.assertIn("if okFrame and isFrame and frame.Visible and tallEnough(frame) then", block, path)
             self.assertIn("if child:IsA(\"GuiObject\") and child.Visible and tallEnough(child) then", block, path)
             self.assertNotIn("and child.AbsoluteSize.Y > 200", block, path)
 

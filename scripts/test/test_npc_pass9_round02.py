@@ -22,7 +22,9 @@ class NpcPass9Round02(unittest.TestCase):
             loop = code[code.index("function People.walkLoop"):code.index("local function animateIdle")]
             self.assertIn("local okModel, isModel = pcall(function()", stand, path)
             self.assertIn("if not okModel or not isModel then", stand, path)
-            self.assertIn('if not model or not model:IsA("Model") then', sit, path)
+            # Pass 16 source commit aba5500e: sit guards the model IsA inside pcall.
+            self.assertIn("local okModel, isModel = pcall(function()", sit, path)
+            self.assertIn("if not okModel or not isModel then", sit, path)
             self.assertIn("local okModel, isModel = pcall(function()", loop, path)
             self.assertIn("if not okModel or not isModel then", loop, path)
             self.assertLess(loop.index("if not okModel or not isModel then"),
