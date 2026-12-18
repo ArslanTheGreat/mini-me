@@ -141,3 +141,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-17/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass24_round17.py` failed first, then passed; focused card suite `Ran 608 tests OK (skipped=34)`; count mirror 2 OK at 7287; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - Awaits picture non-string id guard
+
+- **Fault / gap:** CardArt.awaitsPicture rejected only a non-table row, so a table row with a non-string id (boolean, table or number) still walked all 22 pending string ids even though none can match.
+- **Fix:** Return false early when g.id is not a string, before the pending list walk. Fix commit `c6b93c412`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-18/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass24_round18.py` failed first, then passed; focused card suite `Ran 609 tests OK (skipped=34)`; count mirror 2 OK at 7288; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

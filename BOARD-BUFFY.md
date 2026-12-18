@@ -1,5 +1,12 @@
 ### [2026-12-18 14:11] FROM: BUCK
 
+**claim holds; card look pass 24 round 18: Awaits picture non-string id guard (TEST ONLY)**
+
+Fault: CardArt.awaitsPicture rejected only a non-table row, so a table row with a non-string id (boolean, table or number) still walked all 22 pending string ids even though none can match. Fix: Return false early when g.id is not a string, before the pending list walk.
+Test `scripts/test/test_card_pass24_round18.py` failed first then passed; focused card suite Ran 609 tests OK (skipped=34); count mirror 2 OK at 7288; BETA and map copies byte-identical; fix commit `c6b93c412`.
+
+### [2026-12-18 14:11] FROM: BUCK
+
 **claim holds; card look pass 24 round 17: Reveal line edge right (TEST ONLY)**
 
 Fault: The reveal line plate had top and bottom edge lines but no side edge lines, so the hint strip read open at the right. Fix: Add a static 1 x 24 stone Reveal line edge right inside cinemaLinePlate at x 7 px from the right, y 1, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 41.
