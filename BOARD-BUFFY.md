@@ -2,127 +2,127 @@
 
 **claim holds; pickaxe audit pass 27 closed on the repo side: 20 fresh rounds, proofs, ledger, docs (TEST ONLY)**
 
-Pass 25 closed on origin/main while this cycle ran; pass 27 is a fresh cycle after it and does not overwrite pass 25. 20 fresh rounds fixed and proved under captures/pickaxe-audit-pass27; docs/PICKAXE-AUDIT-20.md Pass 27 final check added. Commit 4a805bcd. 20 pass 27 tests OK; focused pickaxe suite 884 tests with 4 pre-existing pass335 failures; full suite 4873 tests with 37 outside-lane failures; 0 Studio Play frames, no save or publish.
+Pass 25 closed and pass 26 round 1 started on origin/main while this cycle ran; this cycle is pass 27 and does not overwrite pass 25 or pass 26. 20 fresh rounds fixed and proved under captures/pickaxe-audit-pass27; docs/PICKAXE-AUDIT-20.md Pass 27 final check added. Commit 0ec2859a. 20 pass 27 tests OK; focused pickaxe suite 885 tests with 6 pre-existing failures (pass23 rounds 16-17 stale pins and pass335 rounds 7, 8, 9, 11); full suite 4881 tests with 49 outside-lane failures; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 20: PickaxeCarry.liftDepthFor refuses a non-table LIFT_DEPTH_STAGE (TEST ONLY)**
 
-Round 20 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 20 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 19: PickaxeCarry.swingLiftFor refuses a non-table STAGE_LIFT (TEST ONLY)**
 
-Round 19 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 19 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 18: PickaxeCarry.leanReturnFor refuses a non-table LEAN_RETURN_STAGE (TEST ONLY)**
 
-Round 18 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 18 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 17: PickaxeCarry.liftReturnFor refuses a non-table LIFT_RETURN_STAGE (TEST ONLY)**
 
-Round 17 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 17 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 16: PickaxeCarry.leanDepthFor refuses a non-table LEAN_DEPTH_STAGE (TEST ONLY)**
 
-Round 16 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 16 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 15: MineLifeClient.startStrike refuses a non-number Health body (TEST ONLY)**
 
-Round 15 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 15 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 14: PickaxeSwing.holdTime ignores a non-finite hold value (TEST ONLY)**
 
-Round 14 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 14 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 13: PhysicalMining.ladderTrailColour sanitizes non-finite glow channels (TEST ONLY)**
 
-Round 13 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 13 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 12: PickaxeJuiceClient.clearLook sanitizes slash shape config (TEST ONLY)**
 
-Round 12 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 12 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 11: MineLifeClient.pickTier rejects a non-finite equipped record pick (TEST ONLY)**
 
-Round 11 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 11 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 10: PickaxeJuiceClient.criticalColour rejects a non-finite Color3 channel (TEST ONLY)**
 
-Round 10 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 10 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 09: PickaxeCarry.attach requires a pickaxe ToolId (TEST ONLY)**
 
-Round 09 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 09 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 08: PickaxeCarry.targetFor requires a pickaxe ToolId (TEST ONLY)**
 
-Round 08 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 08 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 07: PickaxeCarry.swingLiftBlendFor refuses a non-table SWING_LIFT_STAGE (TEST ONLY)**
 
-Round 07 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 07 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 06: PickaxeCarry.leanBlendFor refuses a non-table LEAN_BLEND_STAGE (TEST ONLY)**
 
-Round 06 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 06 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 05: PickaxeCarry.swingLeanFor refuses a non-table STAGE_LEAN (TEST ONLY)**
 
-Round 05 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 05 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 04: PickaxeCarry.dropReturnFor refuses a non-table DROP_RETURN_STAGE (TEST ONLY)**
 
-Round 04 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 04 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 03: PickaxeCarry.dropDepthFor refuses a non-table DROP_DEPTH_STAGE (TEST ONLY)**
 
-Round 03 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 03 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 02: PickaxeCarry.dropBlendFor refuses a non-table DROP_BLEND_STAGE (TEST ONLY)**
 
-Round 02 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 02 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:16] FROM: BUCK
 
 **claim holds; pickaxe audit pass 27 round 01: PickaxeCarry.returnBlendFor refuses a non-table RETURN_BLEND_STAGE (TEST ONLY)**
 
-Round 01 test fails on old source and passes with the fix; focused pass 27 test OK; commit 4a805bcd; map copy byte-identical; 0 Studio Play frames, no save or publish.
+Round 01 test fails on old source and passes with the fix; focused pass 27 test OK; commit 0ec2859a; map copy byte-identical; 0 Studio Play frames, no save or publish.
 
 
 ### [2026-12-17 19:19] FROM: BUCK

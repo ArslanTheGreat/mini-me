@@ -1,7 +1,7 @@
 PICKAXE AUDIT PASS 27 ROUND 20
 STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
 TEST: scripts/test/test_pickaxe_pass27_round20.py
-COMMIT: 4a805bcd
+COMMIT: 0ec2859a
 
 $ python3 scripts/test/test_pickaxe_pass27_round20.py  # before fix
 exit 1 (expected fail on pre-fix source)

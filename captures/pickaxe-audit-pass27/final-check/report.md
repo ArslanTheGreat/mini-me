@@ -3,6 +3,6 @@
 - **Status:** `TEST ONLY`, 0 Studio Play frames, 0 rounds marked done; no save, no publish; `SAVE-LOCK.md` untouched.
 - **Pass note:** pass 25 closed on `origin/main` while this cycle ran. Pass 27 is a fresh cycle after pass 25; pass 25 is not overwritten or repeated.
 - **Scope:** 12 carry stage-table guards, 2 carry ToolId guards, 2 PickaxeJuiceClient guards, 2 MineLifeClient guards, 1 PhysicalMining glow guard and 1 PickaxeSwing hold guard. Every round failed its test on old source first and passed after the fix. R6/C0 only, never `Right Shoulder.Transform`, no R15, no trail or aura; Boofy read-only files and movement files untouched.
-- **Focused checks:** 20 pass 27 tests OK; focused pickaxe suite `Ran 884 tests ... FAILED (failures=4, skipped=211)`, the 4 being pre-existing `test_pickaxe_pass335` failures; map copies byte-identical.
-- **Full suite:** `Ran 4873 tests in 90.958s`, `FAILED (failures=37, skipped=1650)`; failures are outside pass 27 and mostly pre-existing on `main`. Mirror left at 4812 because the full suite is not green.
+- **Focused checks:** 20 pass 27 tests OK; focused pickaxe suite `Ran 885 tests ... FAILED (failures=6, skipped=211)`, the 6 being two pre-existing stale `test_pickaxe_pass23` round 16 and 17 pins on origin's map pass19 PhysicalMining reorder plus four pre-existing `test_pickaxe_pass335` failures; map copies byte-identical.
+- **Full suite:** `Ran 4881 tests in 90.742s`, `FAILED (failures=49, skipped=1620)`; failures are outside pass 27 and mostly pre-existing on `main`. Mirror left at 4853 because the full suite is not green.
 - **Owed Play (TahaLaptop):** real Studio Play frames against clip 8860 and Master MP4; R6 rows 7 and 10 stay OPEN; all 20 rounds and all earlier TEST ONLY rounds remain owed Play proof.
