@@ -1859,6 +1859,10 @@ playReveal = function(girlId)
 		nameW = 320
 	end
 	cinemaName.TextSize = if nameW < 300 then 20 elseif nameW < 360 then 23 else 26
+	if math.abs(nameW) == math.huge then
+		nameW = 320
+		cinemaName.TextSize = 23
+	end
 	revealChip.Visible = false
 	playerGui:SetAttribute("HG_RevealCardOpen", true)
 	cinema.Visible = true
