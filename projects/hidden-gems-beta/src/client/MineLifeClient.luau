@@ -137,6 +137,10 @@ end
 
 local function screenWidth(): number
 	local camera = workspace.CurrentCamera
+	-- Pass 40 round 2: a non-Instance CurrentCamera must not be read for its viewport size.
+	if camera ~= nil and typeof(camera) ~= "Instance" then
+		camera = nil
+	end
 	local width = camera and camera.ViewportSize.X or 0
 	width = finiteNumber(width, 0)
 	if width <= 0 then
@@ -233,6 +237,10 @@ local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)
 local function pickTier(): number
 	-- Pass 4 round 20: the equipped pickaxe Tier is the authority; BETA_Pick is only the fallback.
 	local ch = player.Character
+	-- Pass 40 round 4: a non-Instance player.Character must not be walked for tools.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	if ch then
 		for _, child in ipairs(ch:GetChildren()) do
 			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
@@ -271,6 +279,10 @@ end
 -- Pass 109: the pickaxe is a real Tool now, so the reach and the tier come off the tool itself.
 local function toolOnCharacter(): Instance?
 	local ch = player.Character
+	-- Pass 40 round 5: a non-Instance player.Character must not be walked for tools.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	if not ch then
 		return nil
 	end
@@ -305,6 +317,10 @@ local Seams = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Sea
 
 local function seamAhead(aim: Vector3): (string, string)
 	local ch = player.Character
+	-- Pass 40 round 6: a non-Instance player.Character must not be read for its root.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then
 		return "none", "no root"
@@ -416,6 +432,10 @@ local startPatternLoop, stopPatternLoop
 
 local function startStrike(stage: number)
 	local ch = player.Character
+	-- Pass 40 round 7: a non-Instance player.Character must not be walked for its Humanoid.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	-- Pass 8 round 6: a dead/NaN health body or a seated/ragdolled body must not start a swing.
 	if not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then
@@ -522,6 +542,10 @@ local function swing()
 		return
 	end
 	local ch = player.Character
+	-- Pass 40 round 8: a non-Instance player.Character must not be walked for its Humanoid.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	-- Pass 8 round 6: dead/NaN health and seated/ragdolled input must do nothing before the pattern advances.
 	if not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) then
@@ -864,6 +888,10 @@ swingResult.Parent = ReplicatedStorage
 
 local function cameraReport()
 	local cam = workspace.CurrentCamera
+	-- Pass 40 round 3: a non-Instance CurrentCamera must not be read for its camera subject.
+	if cam ~= nil and typeof(cam) ~= "Instance" then
+		cam = nil
+	end
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	-- Pass 25 round 11: a non-BasePart root must not be cast for its Position.
@@ -917,6 +945,10 @@ end)
 local hooked: { [Instance]: boolean } = setmetatable({}, { __mode = "k" }) :: any
 
 local function hookTool(tool: Instance)
+	-- Pass 40 round 10: a non-Instance tool must not call :IsA.
+	if typeof(tool) ~= "Instance" then
+		return
+	end
 	if not tool:IsA("Tool") or hooked[tool] then
 		return
 	end
@@ -964,6 +996,10 @@ local charConn = nil
 
 local function watchTools()
 	local ch = player.Character
+	-- Pass 40 round 9: a non-Instance player.Character must not be walked for tools.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	if not ch then
 		return
 	end
