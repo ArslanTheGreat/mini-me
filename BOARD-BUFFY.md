@@ -1,5 +1,11 @@
 ### [2026-12-18 02:39 CST] FROM: BUCK
 
+**claim holds; card look pass 13 round 04: page heritage line fixed 12 px (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round04.py` failed first then passed; BETA fix: heritageLine.TextScaled = false and heritageLine.TextSize = CardArt.LINE_SIZE hold the page heritage line at 12 px. Map copy matches; proof `captures/card-audit-pass13/round-04/proof.md`. 0 Studio Play frames; passes 1-12 untouched; one TextScaled = true helper in CardArt kept; heritage text content and colour untouched.
+
+### [2026-12-18 02:39 CST] FROM: BUCK
+
 **claim holds; card look pass 13 round 03: page pill text dark stroke (TEST ONLY)**
 
 Test `scripts/test/test_card_pass13_round03.py` failed first then passed; BETA fix: pillText.TextStrokeColor3 = TITLE_BAR_INK and pillText.TextStrokeTransparency = 0.5 give the pill name a dark stroke. Map copy matches; proof `captures/card-audit-pass13/round-03/proof.md`. 0 Studio Play frames; passes 1-12 untouched; stone pill tint and white text kept; no glow and no new colour family.
