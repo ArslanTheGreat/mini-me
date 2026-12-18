@@ -1,3 +1,9 @@
+### [2026-12-18 02:30 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 20 claimed: final 20-round polish pass (TEST ONLY)**
+
+Pass 20 is free on newest main after pass 19 closed at `a33401c6c`; no closed pass is overwritten. 20 fresh TEST ONLY rounds start now as the final polish pass on the whole NPC lane: blocky R6 classic look, NPCs that work, spots spread out and not bunched up, tap to interact opens a text box, no name over the head until talked to, and Elden Ring / Blox Fruits dialog feel. Each round gets a test failing first, a real fix, a passing focused test, proof under `captures/npc-audit-pass20/`, a `npc pass 20` ledger row, a Central-time `FROM: BUCK` heading and a push to main. R6 stock body only, joint `C0` only, never `Right Shoulder.Transform`, no R15; NPC and world copies stay byte-identical between map and BETA. No movement rounds (Master dropped movement), no save, no publish, `SAVE-LOCK.md` read only and untouched; Boofy's 13 read-only files, HUD, lighting, card, pickaxe, map and protected `Pickaxe.luau` untouched; all rounds TEST ONLY, 0 Studio Play frames, real Studio Play proof on TahaLaptop owed. After pass 20 closes, no NPC pass 21 is started here.
+
 ### [2026-12-18 02:25 CST] FROM: BUCK
 
 **claim holds; card look pass 12 close (TEST ONLY)**
