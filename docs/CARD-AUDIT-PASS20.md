@@ -117,3 +117,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-14/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round14.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - Reveal chip fallback print cleanup
+
+- **Fault / gap:** The announce chip fallback set the chip text from a raw id whose control characters were only cleaned later.
+- **Fix:** Clean control characters from the chip fallback text immediately before the next fallback branch. Fix commit `517718339`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-15/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round15.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
