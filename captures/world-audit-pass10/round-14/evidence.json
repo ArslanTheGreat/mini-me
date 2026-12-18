@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "981fe66a",
+ "test": "scripts/test/test_world_pass10_round14.py",
+ "fix": {
+  "RusticFinish Finish.start is idempotent and resets its part counter": "Added a module `started` flag checked at the top of `Finish.start` and `added = 0` before the dome, sweep and climb passes, in BETA and the map copy; both copies byte-identical."
+ }
+}

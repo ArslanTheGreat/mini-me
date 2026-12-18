@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "ce824a8f",
+ "test": "scripts/test/test_world_pass10_round10.py",
+ "fix": {
+  "VillageSnipeHud Count attribute sanitizes non-finite values": "Added `countOf(btn)` that returns 0 for NaN and plus/minus infinite and floors only finite values; both attribute handlers now use it, in BETA and the map copy; both copies byte-identical."
+ }
+}

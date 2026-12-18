@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "99f9beb7",
+ "test": "scripts/test/test_world_pass10_round13.py",
+ "fix": {
+  "TravelDoors Doors.start is idempotent": "Added a module `started` flag; a repeat call returns the existing door folder before building doors, listeners or the portal loop, in BETA and the map copy."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "b25c07cd",
+ "test": "scripts/test/test_world_pass10_round03.py",
+ "fix": {
+  "ToolInput disconnects the old character connections on respawn": "Added `charConns` and `disconnectChar()`, called before binding the new character's two child signals which are stored in `charConns`, in BETA and the map copy; both copies byte-identical."
+ }
+}

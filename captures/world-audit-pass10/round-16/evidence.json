@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "8708d994",
+ "test": "scripts/test/test_world_pass10_round16.py",
+ "fix": {
+  "FloorPatch hasGround excludes its own patch folder from the ray": "`hasGround` sets `rayParams.FilterDescendantsInstances = { ignore }` before the ground ray, in BETA and the map copy; both copies byte-identical."
+ }
+}

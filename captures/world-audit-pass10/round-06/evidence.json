@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "54f09ee2",
+ "test": "scripts/test/test_world_pass10_round06.py",
+ "fix": {
+  "AreaLight Light.check covers persisted street pool hosts": "Added a `hosts` list filled in `spot()` and `point()`, reset at `start()`, and `Light.check` now walks `hosts` instead of the folder children, in BETA and the map copy; both copies byte-identical."
+ }
+}

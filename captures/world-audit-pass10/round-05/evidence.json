@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "cffb0465",
+ "test": "scripts/test/test_world_pass10_round05.py",
+ "fix": {
+  "HoleGrid excludes its own new slabs from the ground ray": "`floorParams` sets `FilterType = Exclude`; `start` excludes the new `HG_HoleGrid` folder and `slabAt` excludes its parent folder before the ray, in BETA and map HoleGrid while keeping the map-key early return."
+ }
+}

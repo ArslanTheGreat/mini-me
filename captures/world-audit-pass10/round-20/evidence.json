@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "2d0fb380",
+ "test": "scripts/test/test_world_pass10_round20.py",
+ "fix": {
+  "WorldMotion restores muted anchor, spray and smoke colours": "Restored `Color3.fromRGB(70, 78, 86)` on the three anchor parts and `150, 166, 176` / `170, 170, 176` on the Spray and Smoke emitters, in BETA and the map copy; both copies byte-identical."
+ }
+}

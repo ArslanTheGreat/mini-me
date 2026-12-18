@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "f37a7eb6",
+ "test": "scripts/test/test_world_pass10_round04.py",
+ "fix": {
+  "FallSave.step requires a BasePart HumanoidRootPart": "`step` now requires `root:IsA(\"BasePart\")` before the health check and position read, in BETA and map FallSave while keeping the map-only Hollow and Lost Meridian spots."
+ }
+}

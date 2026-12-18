@@ -1,0 +1,5 @@
+FAIL on old source: python3 -m unittest scripts.test.test_world_pass10_round10 -> FAILED (failures=1) (Ran 1 test in 0.001s)
+then PASS: python3 -m unittest scripts.test.test_world_pass10_round10 -> OK (Ran 1 test in 0.000s)
+map copy: BETA and projects/hidden-gems copies byte-identical (FallSave and HoleGrid keep their map-only branches)
+fix commit: ce824a8f
+TEST ONLY, 0 Studio Play frames

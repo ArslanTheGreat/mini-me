@@ -1,0 +1,10 @@
+{
+ "pass": 10,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "08f7dded",
+ "test": "scripts/test/test_world_pass10_round12.py",
+ "fix": {
+  "SeamRush.start is idempotent": "Added a module `started` flag checked at the top of `SeamRush.start` before any handler or loop is made, in BETA and the map copy; both copies byte-identical."
+ }
+}
