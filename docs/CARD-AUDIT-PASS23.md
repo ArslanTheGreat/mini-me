@@ -78,3 +78,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round09.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7258; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - Description top corner left
+
+- **Fault / gap:** The description box top line and left side line stopped short of each other, leaving an open top-left corner.
+- **Fix:** Add a static 0.015 x 0.06 stone Description top corner left inside sentenceBox at x 0.04, y 0.06, FRAME_RIM at 0.55, ZIndex 2. Fix commit `aa7a24741`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-10/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round10.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7259; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
