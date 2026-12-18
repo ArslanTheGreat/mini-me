@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R01 break dust gets its own pool</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuiceClient ensurePool: HG_BreakDust x4 in made.breakDust, guarded by poolIntact, destroyed with old pool and reset by clearLook.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 62 - one dust pool</text>
+            <rect x="20" y="50" width="290" height="130" rx="8" fill="#12161d"/>
+      <circle cx="70" cy="105" r="14" fill="#8f8577" opacity="0.85"/>
+      <circle cx="136" cy="105" r="14" fill="#8f8577" opacity="0.85"/>
+      <circle cx="174" cy="117" r="14" fill="#8f8577" opacity="0.85"/>
+      <circle cx="240" cy="117" r="14" fill="#8f8577" opacity="0.85"/>
+      <text x="20" y="196" fill="#ef7b7b">4 HG_HitDust parts shared</text>
+
+      <text x="12" y="218" fill="#9aa4b2">impact and break use the same 4 parts</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 62 - two dust pools</text>
+            <rect x="20" y="50" width="290" height="120" rx="8" fill="#12161d"/>
+      <circle cx="70" cy="96" r="13" fill="#c9b08c" opacity="0.85"/>
+      <circle cx="132" cy="96" r="13" fill="#c9b08c" opacity="0.85"/>
+      <circle cx="174" cy="106" r="13" fill="#c9b08c" opacity="0.85"/>
+      <circle cx="236" cy="106" r="13" fill="#c9b08c" opacity="0.85"/>
+      <text x="20" y="184" fill="#8fd694">HG_HitDust x4 (plain impact)</text>
+      <rect x="20" y="192" width="290" height="42" rx="8" fill="#12161d"/>
+      <circle cx="70" cy="214" r="15" fill="#a89278" opacity="0.85"/>
+      <circle cx="122" cy="214" r="15" fill="#a89278" opacity="0.85"/>
+      <circle cx="174" cy="214" r="15" fill="#a89278" opacity="0.85"/>
+      <circle cx="226" cy="214" r="15" fill="#a89278" opacity="0.85"/>
+      <text x="196" y="209" fill="#8fd694">HG_BreakDust x4</text>
+
+      <text x="12" y="218" fill="#9aa4b2">made.breakDust stays separate in ensurePool</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Break dust pool is created once.</text>
+      <text x="18" y="86">Destroyed with the old pool on rebuild.</text>
+      <text x="18" y="108">Cleared on death or respawn.</text>
+      <text x="18" y="130">Guarded by poolIntact like the others.</text>
+      <text x="18" y="152">Pool size follows breakDustCount (4).</text>
+
+      <text x="12" y="218" fill="#9aa4b2">separate parts, no shared slots</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: four HG_HitDust parts and four separate HG_BreakDust parts exist</text>  </g>
+</svg>
