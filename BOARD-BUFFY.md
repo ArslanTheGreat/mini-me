@@ -1,5 +1,11 @@
 ### [2026-12-18 03:14 CST] FROM: BUCK
 
+**claim holds; card look pass 15 round 10: page rank band bright edge (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round10.py` failed first then passed; BETA fix: a new Page band edge 1 px line at 0.044, 0.04, 0.004 by 0.92 in stone 186, 176, 158 at 0.45 transparency, ZIndex 3 runs down the right edge of the page rank band. Map copy matches; proof `captures/card-audit-pass15/round-10/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; page band colour, band cap and band foot kept; subtle rarity cue kept.
+
+### [2026-12-18 03:14 CST] FROM: BUCK
+
 **claim holds; card look pass 15 round 09: page title bar inner lip (TEST ONLY)**
 
 Test `scripts/test/test_card_pass15_round09.py` failed first then passed; BETA fix: a new Page title lip 1 px high line at 0.066, 0.150, 0.868 by 0.008 in stone 186, 176, 158 at 0.5 transparency, ZIndex 2 runs along the lower title bar. Map copy matches; proof `captures/card-audit-pass15/round-09/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; page title highlight, caps, divider and 16 px page title kept; one TextScaled = true helper kept.
