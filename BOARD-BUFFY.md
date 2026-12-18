@@ -1,3 +1,10 @@
+### [2026-12-18 02:48] FROM: BUCK
+
+**claim holds; movement audit pass 31 rounds 02-06: pose scale, yaw ease, clip fields and sprint state guards**
+
+R02 roundProof scale, R03 easeHeadingYaw endpoints, R04 MoveClip.pose dir fields, R05/R06 SprintStamina non-table state.
+Tests fail first then pass; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 02:47] FROM: BUCK
 
 **claim holds; movement audit pass 31 round 01 starts on newest main**

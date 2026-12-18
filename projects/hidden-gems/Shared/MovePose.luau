@@ -269,6 +269,7 @@ end
 
 -- Pass 10: one place reads the heading yaw ease key, so a rename of the EASE turn key has one site.
 function MovePose.easeHeadingYaw(yaw: number, targetYaw: number, dt: number): number
+	yaw = tonumber(yaw) or 0; if yaw ~= yaw or math.abs(yaw) == math.huge then yaw = 0 end; targetYaw = tonumber(targetYaw) or 0; if targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then targetYaw = 0 end
 	return (yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180
 end
 
@@ -523,6 +524,7 @@ end
 -- PASS 13: symmetric proof rounding. Half-way ties move away from zero on both signs,
 -- while non-tie values keep the same one-decimal / two-decimal result as before.
 function MovePose.roundProof(value: number, scale: number?): number
+	scale = tonumber(scale) or 10; if scale ~= scale or math.abs(scale) == math.huge or scale <= 0 then scale = 10 end
 	local factor = scale or 10; local scaled = (tonumber(value) or 0) * factor; if scaled ~= scaled or math.abs(scaled) == math.huge then scaled = 0 end
 	if scaled < 0 then
 		return -math.floor(-scaled + 0.5) / factor

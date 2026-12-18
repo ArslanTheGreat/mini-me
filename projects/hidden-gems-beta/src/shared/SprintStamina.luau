@@ -40,6 +40,7 @@ end
 -- One frame. `wantsSprint` is true only when the player asks for sprint and the direction allows it.
 -- Returns true when this frame is a sprint frame; false means the player must walk 18 this frame.
 function SprintStamina.step(state, wantsSprint: boolean, dt: number): boolean
+	if type(state) ~= "table" then return false end
 	local C = SprintStamina.CONFIG
 	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 	state.value = tonumber(state.value) or 0; if state.value ~= state.value or math.abs(state.value) == math.huge then state.value = 0 end
@@ -77,6 +78,7 @@ end
 -- and never refills; when it stops, normal `step` refills after the same 0.6 s pause. Empty sets the same
 -- exhausted lock, so a non-sprint drain cannot be used to skip the walk-until-full rule.
 function SprintStamina.spend(state: any, dt: number, multiplier: number): boolean
+	if type(state) ~= "table" then return false end
 	local C = SprintStamina.CONFIG
 	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 	local scale = tonumber(multiplier) or 0; if scale ~= scale or math.abs(scale) == math.huge or scale < 0 then scale = 0 end

@@ -195,6 +195,13 @@ function MoveClip.pose(name: string, p: number, dir)
 	if not n then
 		return nil
 	end
+	if dir then
+		local hip = tonumber(dir.hip) or 0; if hip ~= hip or math.abs(hip) == math.huge then hip = 0 end
+		local shoulder = tonumber(dir.shoulder) or 0; if shoulder ~= shoulder or math.abs(shoulder) == math.huge then shoulder = 0 end
+		local swing = tonumber(dir.swing) or 1; if swing ~= swing or math.abs(swing) == math.huge then swing = 1 end
+		local lean = tonumber(dir.lean); if lean ~= nil and (lean ~= lean or math.abs(lean) == math.huge) then lean = nil end
+		dir = { hip = hip, shoulder = shoulder, swing = swing, lean = lean }
+	end
 	local tau = math.pi * 2
 	local c = math.cos(tau * p)
 	-- PASS 236: THE AXIS IS Z, NOT X. Read off the live rig: Left Hip and Left Shoulder both carry C0rot 0/-90/0
