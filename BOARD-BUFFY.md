@@ -1,3 +1,10 @@
+### [2026-12-18 14:11] FROM: BUCK
+
+**claim holds; card look pass 24 round 09: Heritage plate base rail (TEST ONLY)**
+
+Fault: The heritage plate had no inner base rail, so the bottom edge fell away into the page base. Fix: Add a static Heritage plate base rail inside heritagePlate at scale 0.02, 0.90, size 0.96 x 0.04, FRAME_RIM at 0.6, ZIndex 5.
+Test `scripts/test/test_card_pass24_round09.py` failed first then passed; focused card suite Ran 600 tests OK (skipped=34); count mirror 2 OK at 7279; BETA and map copies byte-identical; fix commit `1b0ef5aba`.
+
 ### [2026-12-18 14:10] FROM: BUCK
 
 **claim holds; card look pass 24 round 08: Heritage plate top rail (TEST ONLY)**
