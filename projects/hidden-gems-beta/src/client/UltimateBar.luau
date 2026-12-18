@@ -125,6 +125,9 @@ local function draw()
 end
 
 local function fire()
+	if Cinema.playing() then
+		return
+	end
 	local remote = ReplicatedStorage:FindFirstChild("HG_UltimateFire")
 	if remote and remote:IsA("RemoteEvent") then
 		remote:FireServer()

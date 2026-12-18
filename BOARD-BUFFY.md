@@ -1,3 +1,10 @@
+### [2026-12-18 01:29] FROM: BUCK
+
+**claim holds; world pass 8 round 2: UltimateBar tap refused while the ultimate cinema plays (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round02.py failed first, then passed after the fire guard; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:28] FROM: BUCK
 
 **claim holds; world pass 8 round 1: UltimateBar holds the finished outcome for 3 s then returns to the bar (TEST ONLY)**
