@@ -1339,6 +1339,9 @@ function CardArt.page(parent, g, opts)
 	bondTrackEdge.Transparency = 0.4
 	bondTrackEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	bondTrackEdge.Parent = bondTrack
+	local bondTrackLip = frame(bondTrack, "Bond track lip", UDim2.fromScale(0.02, 0.18), UDim2.fromScale(0.96, 0.28), Color3.fromRGB(186, 176, 158))
+	bondTrackLip.BackgroundTransparency = 0.65
+	bondTrackLip.ZIndex = 4
 	local bondFill = frame(bondTrack, "Bond fill", UDim2.fromScale(0, 0), UDim2.fromScale(math.clamp(rawBond, 0, 1), 1), rank.colour)
 	bondFill.ZIndex = 3
 	local bondFillCorner = Instance.new("UICorner")
