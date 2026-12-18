@@ -642,9 +642,15 @@ function TownFolk.start()
 			holder:Destroy()
 		end)
 	end
-	holder = Instance.new("Folder")
-	holder.Name = "TownFolk"
-	holder.Parent = workspace
+	-- Pass 26 round 13: guard creating, naming and attaching the TownFolk folder inside pcall.
+	local okMakeHolder = pcall(function()
+		holder = Instance.new("Folder")
+		holder.Name = "TownFolk"
+		holder.Parent = workspace
+	end)
+	if not okMakeHolder then
+		holder = nil
+	end
 	builtFolder = holder
 
 	cacheDoors()
@@ -654,7 +660,14 @@ function TownFolk.start()
 	for pass = 1, 2 do
 	for _, cfg in ipairs(FOLK) do
 		if (pass == 1) == (cfg.loop ~= nil) then
-		local x, z = cfg.x, cfg.z
+		-- Pass 26 round 16: guard the cfg coordinate reads inside pcall.
+		local okXZ, x, z = pcall(function()
+			local x, z = cfg.x, cfg.z
+			return x, z
+		end)
+		if not okXZ then
+			continue
+		end
 		local floorY = nil
 		local loopPath = nil
 		-- Pass 15 round 13: only a table cfg.loop is iterated.
@@ -780,8 +793,22 @@ function TownFolk.start()
 			end)
 		end
 
-		local doorName, doorDist = nearestDoorway(spot)
-		local clear = clearAt(x, floorY, z)
+		-- Pass 26 round 15: guard the nearest doorway call inside pcall.
+		local okDoor, doorName, doorDist = pcall(function()
+			local doorName, doorDist = nearestDoorway(spot)
+			return doorName, doorDist
+		end)
+		if not okDoor then
+			doorName, doorDist = "none", 1e9
+		end
+		-- Pass 26 round 14: guard the clearance report call inside pcall.
+		local okClear, clear = pcall(function()
+			local clear = clearAt(x, floorY, z)
+			return clear
+		end)
+		if not okClear then
+			clear = nil
+		end
 		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
 		if cfg.loop and loopPath then
 			for _, wp in ipairs(loopPath) do

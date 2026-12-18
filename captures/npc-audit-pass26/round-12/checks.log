@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round12_guard (scripts.test.test_npc_pass26_round12.NpcPass26Round12.test_round12_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass26-wt\scripts\test\test_npc_pass26_round12.py", line 18, in test_round12_guard
+    self.assertIn('local okHrp, hrp = pcall(function() local hrp = ch and ch:FindFirstChild("HumanoidRootPart") return hrp end)', flat, path)
+AssertionError: 'local okHrp, hrp = pcall(function() local hrp = ch and ch:FindFirstChild("HumanoidRootPart") return hrp end)' not found in 'local nearest, best = nil, 1e9 for _, player in ipairs(Players:GetPlayers()) do local okChar, ch = pcall(function() local ch = player.Character return ch end) if not okChar then ch = nil end if ch ~= nil and typeof(ch) ~= "Instance" then ch = nil end local hrp = ch and ch:FindFirstChild("HumanoidRootPart") local isPart = false if hrp then local okPart, partOk = pcall(function() return hrp:IsA("BasePart") end) isPart = okPart and partOk == true end if not isPart then hrp = nil end local okPos, pos = pcall(function() local pos = hrp and hrp.Position return pos end) if not okPos then pos = nil end if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then local d = (pos - anchor).Magnitude if finite(d) and d < best then nearest, best = pos, d end end end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass26-wt\projects\hidden-gems-beta\src\server\People.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.034s
+
+OK
+
+REGRESSION:
+...ssssssssssss........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 519 tests in 9.217s
+
+OK (skipped=12)

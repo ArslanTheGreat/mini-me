@@ -586,9 +586,13 @@ local function buildPortal(): Model
 	prompt.HoldDuration = 0
 	prompt.MaxActivationDistance = 14
 	prompt.RequiresLineOfSight = false
-	prompt.Parent = model:FindFirstChild("Portal step")
-
-	model.Parent = workspace
+	-- Pass 26 round 17: guard attaching the portal prompt and portal model inside pcall.
+	pcall(function()
+		prompt.Parent = model:FindFirstChild("Portal step")
+	end)
+	pcall(function()
+		model.Parent = workspace
+	end)
 	-- slow colour movement, so the surface never looks like a still image
 	task.spawn(function()
 		local a = Color3.fromRGB(130, 90, 240)
@@ -682,16 +686,30 @@ DeepWell.girls = {}
 
 local function spawnGirls()
 	DeepWell.girls = {}
-	local old = workspace:FindFirstChild("DeepWellGirls")
+	-- Pass 26 round 18: guard the old DeepWellGirls folder lookup inside pcall.
+	local okFindOld, old = pcall(function()
+		local old = workspace:FindFirstChild("DeepWellGirls")
+		return old
+	end)
+	if not okFindOld then
+		old = nil
+	end
 	if old then
 		-- Pass 20 round 20: guard the old folder destroy so a bad old tree cannot stop the girls spawning.
 		pcall(function()
 			old:Destroy()
 		end)
 	end
-	local folder = Instance.new("Folder")
-	folder.Name = "DeepWellGirls"
-	folder.Parent = workspace
+	-- Pass 26 round 19: guard creating, naming and attaching the girls folder inside pcall.
+	local okMakeFolder, folder = pcall(function()
+		local folder = Instance.new("Folder")
+		folder.Name = "DeepWellGirls"
+		folder.Parent = workspace
+		return folder
+	end)
+	if not okMakeFolder then
+		folder = nil
+	end
 	local spots = { miner = Vector3.new(-13, 0, 11), fighter = Vector3.new(13, 0, 11) }
 	-- Pass 18 round 14: guard a non-table GIRLS list and non-table entry.
 	local girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}
@@ -896,9 +914,15 @@ function DeepWell.start()
 				control:Destroy()
 			end)
 		end
-		control = Instance.new("BindableFunction")
-		control.Name = "DeepWellControl"
-		control.Parent = game:GetService("ServerStorage")
+		-- Pass 26 round 20: guard creating, naming and attaching the new control inside pcall.
+		local okMakeControl = pcall(function()
+			control = Instance.new("BindableFunction")
+			control.Name = "DeepWellControl"
+			control.Parent = game:GetService("ServerStorage")
+		end)
+		if not okMakeControl then
+			control = nil
+		end
 	end
 	control.OnInvoke = function(action, player)
 		local who = player or game:GetService("Players"):GetPlayers()[1]

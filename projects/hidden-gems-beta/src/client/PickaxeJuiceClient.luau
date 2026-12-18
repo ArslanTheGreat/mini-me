@@ -103,6 +103,8 @@ end
 -- folder on death or respawn, so the pool is built again with the new folder; it never grows otherwise.
 local PARK = CFrame.new(0, -500, 0)
 local hitPool = nil
+-- Pickaxe feel pass 60: client-side hit counts per seam so the weak-spot shine appears partway through mining.
+local seamHits = setmetatable({}, { __mode = "k" })
 
 -- Pass 6 round 17: a pool with a destroyed part must be rebuilt, not reused.
 local function poolIntact(): boolean
@@ -197,6 +199,26 @@ local function poolIntact(): boolean
 			if not part.Parent then
 				return false
 			end
+		end
+	end
+	-- Pickaxe feel pass 60: the weak-spot shine and break shade slots must be intact too.
+	if type(hitPool.weakSpots) ~= "table" or type(hitPool.breakShades) ~= "table" then
+		return false
+	end
+	for _, slot in ipairs(hitPool.weakSpots) do
+		if type(slot) ~= "table" then
+			return false
+		end
+		if not slot.part or not slot.part.Parent then
+			return false
+		end
+	end
+	for _, slot in ipairs(hitPool.breakShades) do
+		if type(slot) ~= "table" then
+			return false
+		end
+		if not slot.part or not slot.part.Parent then
+			return false
 		end
 	end
 	return true
@@ -298,8 +320,24 @@ local function ensurePool()
 				slot.part:Destroy()
 			end
 		end
+		for _, slot in ipairs(old.weakSpots or {}) do
+			if type(slot) ~= "table" then
+				continue
+			end
+			if slot.part and slot.part.Parent then
+				slot.part:Destroy()
+			end
+		end
+		for _, slot in ipairs(old.breakShades or {}) do
+			if type(slot) ~= "table" then
+				continue
+			end
+			if slot.part and slot.part.Parent then
+				slot.part:Destroy()
+			end
+		end
 	end
-	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {}, stars = {}, dust = {}, rings = {}, cracks = {} }
+	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {}, stars = {}, dust = {}, rings = {}, cracks = {}, weakSpots = {}, breakShades = {} }
 
 	local ball = Instance.new("Part")
 	ball.Name = "HG_HitFlash"
@@ -491,6 +529,40 @@ local function ensurePool()
 		table.insert(crackSlot.parts, bar)
 	end
 	table.insert(made.cracks, crackSlot)
+	-- Pickaxe feel pass 60: one pooled weak-spot shine and one pooled break shade.
+	local weakSlot = { part = nil, token = 0, tween = nil }
+	local weak = Instance.new("Part")
+	weak.Name = "HG_HitWeakSpot"
+	weak.Shape = Enum.PartType.Ball
+	weak.Size = Vector3.new(0.34, 0.34, 0.34)
+	weak.CFrame = PARK
+	weak.Color = Color3.fromRGB(255, 250, 224)
+	weak.Material = Enum.Material.Neon
+	weak.Transparency = 1
+	weak.Anchored = true
+	weak.CanCollide = false
+	weak.CanQuery = false
+	weak.CanTouch = false
+	weak.CastShadow = false
+	weak.Parent = folder
+	weakSlot.part = weak
+	table.insert(made.weakSpots, weakSlot)
+	local shadeSlot = { part = nil, token = 0, tween = nil }
+	local shade = Instance.new("Part")
+	shade.Name = "HG_BreakShade"
+	shade.Size = Vector3.new(0.9, 1.1, 0.02)
+	shade.CFrame = PARK
+	shade.Color = Color3.fromRGB(26, 22, 18)
+	shade.Material = Enum.Material.SmoothPlastic
+	shade.Transparency = 1
+	shade.Anchored = true
+	shade.CanCollide = false
+	shade.CanQuery = false
+	shade.CanTouch = false
+	shade.CastShadow = false
+	shade.Parent = folder
+	shadeSlot.part = shade
+	table.insert(made.breakShades, shadeSlot)
 	hitPool = made
 	return made
 end
@@ -691,6 +763,30 @@ local function clearLook()
 				end
 			end
 		end
+		for _, slot in ipairs(p.weakSpots or {}) do
+			slot.token += 1
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			if slot.part and slot.part.Parent then
+				slot.part.Transparency = 1
+				slot.part.CFrame = PARK
+				slot.part.Size = Vector3.new(0.34, 0.34, 0.34)
+			end
+		end
+		for _, slot in ipairs(p.breakShades or {}) do
+			slot.token += 1
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			if slot.part and slot.part.Parent then
+				slot.part.Transparency = 1
+				slot.part.CFrame = PARK
+				slot.part.Size = Vector3.new(0.9, 1.1, 0.02)
+			end
+		end
 	end
 	state.impactToken += 1
 	impactFrame.Visible = false
@@ -711,6 +807,7 @@ local function clearLook()
 	state.nextSlash = 0
 	state.swingSlashDone = false
 	state.lastComboPhase = nil
+	table.clear(seamHits)
 	table.clear(impactTimes)
 	if state.barTween then
 		state.barTween:Cancel()
@@ -903,6 +1000,9 @@ local function slash(at: Vector3, colour: Color3)
 	-- Pickaxe feel pass 56 round 08: hit slashes sit a little higher at chest height.
 	local slashHitLift = math.clamp(finiteNumber(CONFIG.slashHitLift, 0.08), 0, 0.3)
 	center = center + Vector3.new(0, slashHitLift, 0)
+	-- Pickaxe feel pass 60 round 07: the whole slash lifts a touch higher as it lingers.
+	local slashRise = math.clamp(finiteNumber(CONFIG.slashRise, 0.03), 0, 0.12)
+	center = center + Vector3.new(0, slashRise, 0)
 	span = span * feel.spanScale
 	span = span * arcSpan
 	span = span * Juice.hitStreakSpan(state.hitHeat)
@@ -958,6 +1058,9 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 57 round 08: the leading slash tip burns hotter than the rest of the arc.
 		local leadHeat = math.clamp(finiteNumber(CONFIG.slashLeadHeat, 0.14), 0, 0.4)
 		arc.Color = arc.Color:Lerp(hotColour, lead * leadHeat)
+		-- Pickaxe feel pass 60 round 08: the trailing slash tail carries a little heat as it lingers.
+		local tailHeat = math.clamp(finiteNumber(CONFIG.slashTailHeat, 0.07), 0, 0.2)
+		arc.Color = arc.Color:Lerp(hotColour, (1 - t) * tailHeat)
 		arc.Transparency = 0.08
 		local tailAlpha = math.clamp(finiteNumber(CONFIG.slashTailAlpha, 0.38), 0.08, 0.9)
 	tailAlpha = tailAlpha * Juice.hitStreakTail(state.hitHeat)
@@ -969,6 +1072,9 @@ local function slash(at: Vector3, colour: Color3)
 		local coreHeat = math.clamp(finiteNumber(CONFIG.slashCoreHeat, 0.10), 0, 0.35)
 		arc.Color = arc.Color:Lerp(hotColour, coreBand * coreHeat)
 		arc.Transparency = math.max(0.02, arc.Transparency - coreGlow * coreBand)
+		-- Pickaxe feel pass 60 round 06: the slash crest band glints a touch brighter as it lingers.
+		local crestGlint = math.clamp(finiteNumber(CONFIG.slashCrestGlint, 0.06), 0, 0.2)
+		arc.Transparency = math.max(0.02, arc.Transparency - coreBand * crestGlint)
 		-- Pickaxe feel pass 54 round 07: the leading segment gets a short glint.
 		arc.Transparency = math.max(0.02, arc.Transparency - lead * leadGlow)
 		-- Pickaxe feel pass 55 round 06: the outer rim of the arc glints so the crescent reads clean.
@@ -2651,6 +2757,215 @@ local function impactRing(at: Vector3, colour: Color3, oreHit: boolean)
 	end
 end
 
+-- Pickaxe feel pass 60 round 09/10: a brief weak-spot shine shows on a seam partway through mining and moves after each hit (The Forge critical mining).
+local function weakSpot(at: Vector3, _colour: Color3, seam, breakingHit: boolean)
+	if not Juice.on("weakSpot") then
+		return
+	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
+	if seam == nil or typeof(seam) ~= "Instance" then
+		return
+	end
+	local made = ensurePool()
+	if not made.weakSpots or #made.weakSpots == 0 then
+		return
+	end
+	local slot = made.weakSpots[1]
+	if type(slot) ~= "table" or not slot.part or not slot.part.Parent then
+		return
+	end
+	local part = slot.part
+	slot.token += 1
+	local token = slot.token
+	if slot.tween then
+		slot.tween:Cancel()
+		slot.tween = nil
+	end
+	if breakingHit then
+		seamHits[seam] = nil
+		part.Transparency = 1
+		part.CFrame = PARK
+		return
+	end
+	local count = (seamHits[seam] or 0) + 1
+	seamHits[seam] = count
+	if type(CONFIG.weakSpotHits) ~= "number" and type(CONFIG.weakSpotHits) ~= "string" then
+		CONFIG.weakSpotHits = nil
+	end
+	local needHits = math.clamp(math.floor(finiteNumber(CONFIG.weakSpotHits, 2)), 1, 6)
+	if count < needHits then
+		part.Transparency = 1
+		part.CFrame = PARK
+		return
+	end
+	if type(CONFIG.weakSpotSeconds) ~= "number" and type(CONFIG.weakSpotSeconds) ~= "string" then
+		CONFIG.weakSpotSeconds = nil
+	end
+	local seconds = math.clamp(finiteNumber(CONFIG.weakSpotSeconds, 0.55), 0.15, 1.5)
+	if type(CONFIG.weakSpotSize) ~= "number" and type(CONFIG.weakSpotSize) ~= "string" then
+		CONFIG.weakSpotSize = nil
+	end
+	local size = math.clamp(finiteNumber(CONFIG.weakSpotSize, 0.34), 0.12, 0.8)
+	local move = math.clamp(finiteNumber(CONFIG.weakSpotMove, 0.42), 0, 1)
+	local angle = math.rad((count * 137.5) % 360)
+	local offset = Vector3.new(math.cos(angle) * move, 0.22 + ((count % 3) - 1) * move * 0.35, math.sin(angle) * move)
+	local spotColour = if typeof(CONFIG.weakSpotColour) == "Color3" then CONFIG.weakSpotColour else Color3.fromRGB(255, 250, 224)
+	part.Size = Vector3.new(size * 0.65, size * 0.65, size * 0.65)
+	part.CFrame = CFrame.new(at + offset)
+	part.Color = spotColour
+	part.Transparency = 0.05
+	slot.tween = TweenService:Create(part, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = Vector3.new(size * 1.35, size * 1.35, size * 1.35),
+		Transparency = 1,
+	})
+	slot.tween:Play()
+	task.delay(seconds + 0.05, function()
+		if slot.token == token and part.Parent then
+			part.Transparency = 1
+			part.CFrame = PARK
+		end
+	end)
+end
+
+-- Pickaxe feel pass 60 round 11: the breaking blow throws a short wider dust puff with drift (Mytheria rock break).
+local function breakDust(at: Vector3, _colour: Color3)
+	if not Juice.on("breakDust") then
+		return
+	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
+	local made = ensurePool()
+	if not made.dust or #made.dust == 0 then
+		return
+	end
+	if type(CONFIG.breakDustSeconds) ~= "number" and type(CONFIG.breakDustSeconds) ~= "string" then
+		CONFIG.breakDustSeconds = nil
+	end
+	local seconds = math.clamp(finiteNumber(CONFIG.breakDustSeconds, 0.42), 0.2, 0.9)
+	if type(CONFIG.breakDustSize) ~= "number" and type(CONFIG.breakDustSize) ~= "string" then
+		CONFIG.breakDustSize = nil
+	end
+	local size = math.clamp(finiteNumber(CONFIG.breakDustSize, 0.30), 0.12, 0.6)
+	if type(CONFIG.breakDustDrift) ~= "number" and type(CONFIG.breakDustDrift) ~= "string" then
+		CONFIG.breakDustDrift = nil
+	end
+	local drift = math.clamp(finiteNumber(CONFIG.breakDustDrift, 0.22), 0, 0.6)
+	local count = math.clamp(math.floor(finiteNumber(CONFIG.breakDustCount, 4)), 1, #made.dust)
+	local dustColour = if typeof(CONFIG.breakDustColour) == "Color3" then CONFIG.breakDustColour else Color3.fromRGB(150, 138, 122)
+	for i = 1, count do
+		local slot = made.dust[i]
+		if type(slot) == "table" and slot.part and slot.part.Parent then
+			local puff = slot.part
+			slot.token += 1
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			local angle = (i - 1) / count * math.pi * 2 + 0.4
+			local dir = Vector3.new(math.cos(angle), 0.15, math.sin(angle))
+			puff.Size = Vector3.new(size, size, size)
+			puff.CFrame = CFrame.new(at + dir * 0.12)
+			puff.Color = dustColour
+			puff.Transparency = 0.22
+			slot.tween = TweenService:Create(puff, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				CFrame = puff.CFrame + dir * (1.2 + drift) + Vector3.new(0, 0.25, 0),
+				Size = Vector3.new(size * 2.2, size * 2.2, size * 2.2),
+				Transparency = 1,
+			})
+			slot.tween:Play()
+		end
+	end
+end
+
+-- Pickaxe feel pass 60 round 12: the breaking blow drops a dark shade that collapses height first, then width (Mytheria rock break).
+local function breakShade(at: Vector3)
+	if not Juice.on("breakShade") then
+		return
+	end
+	if typeof(at) ~= "Vector3" then
+		return
+	end
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
+	local made = ensurePool()
+	if not made.breakShades or #made.breakShades == 0 then
+		return
+	end
+	local slot = made.breakShades[1]
+	if type(slot) ~= "table" or not slot.part or not slot.part.Parent then
+		return
+	end
+	local part = slot.part
+	slot.token += 1
+	local token = slot.token
+	if slot.tween then
+		slot.tween:Cancel()
+		slot.tween = nil
+	end
+	if type(CONFIG.breakShadeSeconds) ~= "number" and type(CONFIG.breakShadeSeconds) ~= "string" then
+		CONFIG.breakShadeSeconds = nil
+	end
+	local seconds = math.clamp(finiteNumber(CONFIG.breakShadeSeconds, 0.20), 0.1, 0.5)
+	if type(CONFIG.breakShadeWidth) ~= "number" and type(CONFIG.breakShadeWidth) ~= "string" then
+		CONFIG.breakShadeWidth = nil
+	end
+	local width = math.clamp(finiteNumber(CONFIG.breakShadeWidth, 0.9), 0.3, 2)
+	if type(CONFIG.breakShadeHeight) ~= "number" and type(CONFIG.breakShadeHeight) ~= "string" then
+		CONFIG.breakShadeHeight = nil
+	end
+	local height = math.clamp(finiteNumber(CONFIG.breakShadeHeight, 1.1), 0.3, 2)
+	local camera = workspace.CurrentCamera
+	if camera ~= nil and typeof(camera) ~= "Instance" then
+		camera = nil
+	end
+	local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+	if typeof(look) ~= "Vector3" or look.Magnitude < 0.05 then
+		look = Vector3.new(0, 0, -1)
+	end
+	local shadeColour = if typeof(CONFIG.breakShadeColour) == "Color3" then CONFIG.breakShadeColour else Color3.fromRGB(26, 22, 18)
+	local baseAlpha = math.clamp(finiteNumber(CONFIG.breakShadeTransparency, 0.35), 0.1, 0.8)
+	local heightSeconds = seconds * 0.6
+	local widthSeconds = seconds - heightSeconds
+	part.Size = Vector3.new(width, height, 0.02)
+	part.CFrame = CFrame.lookAt(at, at + look)
+	part.Color = shadeColour
+	part.Transparency = baseAlpha
+	slot.tween = TweenService:Create(part, TweenInfo.new(heightSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+		Size = Vector3.new(width, 0.12, 0.02),
+	})
+	slot.tween:Play()
+	task.delay(heightSeconds, function()
+		if slot.token ~= token or not part.Parent then
+			return
+		end
+		if slot.tween then
+			slot.tween:Cancel()
+			slot.tween = nil
+		end
+		slot.tween = TweenService:Create(part, TweenInfo.new(widthSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+			Size = Vector3.new(0.12, 0.12, 0.02),
+			Transparency = 1,
+		})
+		slot.tween:Play()
+	end)
+	task.delay(seconds + 0.05, function()
+		if slot.token == token and part.Parent then
+			part.Transparency = 1
+			part.CFrame = PARK
+		end
+	end)
+end
+
 local function onImpact(at, _tier, hitColour, breaking)
 	-- Pass 50 round 04: a non-table CONFIG must not be read for the enabled switch.
 	if type(CONFIG) ~= "table" then
@@ -2737,6 +3052,10 @@ local function onImpact(at, _tier, hitColour, breaking)
 	state.impactBreaking = breaking == true
 	runFx("impact crack", impactCrack, at, colour, oreHit)
 	runFx("impact ring", impactRing, at, colour, oreHit)
+	if breaking == true then
+		runFx("break dust", breakDust, at, colour)
+		runFx("break shade", breakShade, at)
+	end
 	state.impactBreaking = false
 	if not state.swingSlashDone then
 		runFx("slash", slash, at, colour)
@@ -2756,6 +3075,7 @@ local function onImpact(at, _tier, hitColour, breaking)
 	if seam ~= nil and typeof(seam) ~= "Instance" then
 		seam = nil
 	end
+	runFx("weak spot", weakSpot, at, colour, seam, breaking == true)
 	if DEBUG then
 		local handle = state.tool and state.tool:FindFirstChild("Handle")
 		local blade = if handle and handle:IsA("BasePart")
@@ -2962,5 +3282,6 @@ print("[Juice] feel pass 56 ready: slash tip/clearance/lift/tail hold, fresh-cra
 print("[Juice] feel pass 57 ready: slash tip flare/tilt/lead heat, crack fork/white core, chip fall, break pop")
 print("[Juice] feel pass 58 ready: slash core heat/tail lift/tail taper, star tilt, dust drift, chip spin, break sound")
 print("[Juice] feel pass 59 ready: slash rim heat/bend/center width, star core, ring white, spark lift, frame warm")
+print("[Juice] feel pass 60 ready: shoulder rest pulse/push/lift/side/head, slash crest/rise/tail heat, weak spot shine, break dust and shade collapse")
 
 return "PickaxeJuiceClient ready"
