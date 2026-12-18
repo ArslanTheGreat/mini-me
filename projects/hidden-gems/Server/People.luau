@@ -503,9 +503,16 @@ local function place(model: Model, floorCF: CFrame)
 	params.IgnoreWater = true
 	params.RespectCanCollide = true
 	local floorY = fy
-	local hit = workspace:Raycast(Vector3.new(fx, fy + 6, fz), Vector3.new(0, -40, 0), params)
-	if hit and hit.Position and finite(hit.Position.Y) and math.abs(hit.Position.Y - fy) <= 4 then
-		floorY = hit.Position.Y
+	-- Pass 22 round 08: guard the floor raycast and hit Position read inside pcall.
+	local okFloorHit, useHit, hitY = pcall(function()
+		local hit = workspace:Raycast(Vector3.new(fx, fy + 6, fz), Vector3.new(0, -40, 0), params)
+		if hit and hit.Position and finite(hit.Position.Y) and math.abs(hit.Position.Y - fy) <= 4 then
+			return true, hit.Position.Y
+		end
+		return false, nil
+	end)
+	if okFloorHit and useHit and finite(hitY) then
+		floorY = hitY
 	end
 	-- Pass 14 round 1: read the look vector inside pcall so a malformed home CFrame cannot error place.
 	local okLook, look = pcall(function()
