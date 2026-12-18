@@ -1,0 +1,21 @@
+{
+  "pass": 54,
+  "round": 10,
+  "status": "TEST ONLY",
+  "title": "ToolOwn.wantedIds guards an infinite BETA_Pick",
+  "fault": "ToolOwn.wantedIds accepted an infinite BETA_Pick because pick >= 1 was true, so a malformed pick value granted a pickaxe.",
+  "fix": "ToolOwn.wantedIds now requires pick to be non-NaN and finite in addition to >= 1.",
+  "pass_note": "Pass 54 was free on newest main `87b38147d` after pass 53 closed; no pass was overwritten. Fix commit `bf0073a09`.",
+  "proof_dir": "captures/pickaxe-audit-pass54/round-10",
+  "test": "scripts/test/test_pickaxe_pass54_round10.py",
+  "source": "projects/hidden-gems-beta/src/server/ToolOwn.luau",
+  "map_copy": "projects/hidden-gems/Server/ToolOwn.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass54_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1556 tests in 0.734s OK (skipped=227)",
+  "commit": "bf0073a09",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

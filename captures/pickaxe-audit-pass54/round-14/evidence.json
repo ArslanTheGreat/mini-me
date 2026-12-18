@@ -1,0 +1,21 @@
+{
+  "pass": 54,
+  "round": 14,
+  "status": "TEST ONLY",
+  "title": "PickaxeJuiceClient.clearLook guards a non-table pool or flash",
+  "fault": "PickaxeJuiceClient.clearLook indexed hitPool and hitPool.flash after only truthy checks, so a non-table pool or flash row errored the look reset.",
+  "fix": "clearLook now clears a non-table hitPool to nil and a non-table flash row to nil before indexing them.",
+  "pass_note": "Pass 54 was free on newest main `87b38147d` after pass 53 closed; no pass was overwritten. Fix commit `bf0073a09`.",
+  "proof_dir": "captures/pickaxe-audit-pass54/round-14",
+  "test": "scripts/test/test_pickaxe_pass54_round14.py",
+  "source": "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+  "map_copy": "projects/hidden-gems/Client/PickaxeJuiceClient.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass54_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1556 tests in 0.734s OK (skipped=227)",
+  "commit": "bf0073a09",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}
