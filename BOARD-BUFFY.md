@@ -1,3 +1,10 @@
+### [2026-12-18 03:53] FROM: BUCK
+
+**claim holds; brightness pass 1 from TahaLaptop `ca2731ae` landed on `main`: lamps 24/0.8, DeepHall preset, blank clothing slots, 59 proof captures (CODE + TEST ONLY)**
+
+Merged `ca2731ae` from `backup/guardian-local-main-2026-12-17` with Master's calls: both `VillageCavern.luau` copies set `crestLight` and `ml` to 24 / 0.8; BETA `CaveLight.luau` keeps main's LF line endings and bounds/tuning with pass 1's DeepHall preset (clock 18.5, brightness 0.55, ambient 62/54/46, density 0.28, haze 1.4); map `Shared/CaveLight.luau` keeps its other values because the copies already differed on main; BETA and map `BlockyLook.luau` both use blank slots and are byte-identical; all 59 capture files added; `BOARD-BUFFY.md` kept main and added the pass 1 block.
+Checks: 5 focused lighting/look test files `Ran 77 tests in 0.225s`, `OK (skipped=51)`; 35 of 40 shared BETA/map files byte-identical with the same 5 pre-existing differences; no save, no publish.
+
 ### [2026-12-18 03:53 CST] FROM: BUCK
 
 **claim holds; card look pass 17 round 19: dark stroke on heritage line (TEST ONLY)**
@@ -294,6 +301,13 @@ Pass 16 was free on `main` (no pass 16 card doc, test, proof, ledger row or comm
 - **State posted:** BETA stays saved **v828**, published **v681**; movement passes dropped; pickaxe feel and look landed in code on `main` (`docs/PICKAXE-FEEL.md`, TEST ONLY, Play proof owed on TahaLaptop); TahaLaptop `06b96c71` does 3 brightness passes first, then map walk-around passes, then tests the pickaxe by eye; NPC done through pass 20; card look pass 15 closed on the repo side (`docs/CARD-AUDIT-PASS15.md`), pass 16 next if briefed; guardian sweep 8 on the cloud map chat (fix-up posted, sweep 9 next).
 - **Suite and mirror:** full suite green from the earlier run; mirror synced to **6953** in `README.md` and `projects/hidden-gems/progress.json`; 2 count-mirror tests pass; full suite not rerun here.
 - **Lock and Master:** `SAVE-LOCK.md` read only; 4 open Master decisions kept (`PUBLISHED` line v794 vs v822/v828; leftover workflows `r14_docs.yml`/`tmp-lm-r13-lock.yml`; `14fa9a75` edits to 7 of Boofy's read-only files; whether pickaxe lane may edit protected `Pickaxe.luau`). No save, no publish, no source edit.
+
+### [2026-12-18 03:22] FROM: BUFFY
+
+**claim holds; brightness pass 1 of 3: place lighting pushed, saved place toned, Play before/after proof**
+
+Place: 27 lighting/look scripts pushed (MoodLight new, DayCycle lat 52, CaveLight/VillageCavern lamps down, BlockyLook blank slots); saved place 6154 parts toned, 292 Neon -> Glass, 376 lights capped.
+Play frames: spawn 172.8 -> 131.1 (>=245 24.8% -> 0.9%), mine mouth 171.3 -> 102.3 (21.5% -> 0.1%), dark tier 219.2 -> 78.2 (38.4% -> 0.9%), night sign 118.5 -> 103.4 (2.8% -> 0.1%); tests 84 + 68 + 83 OK; no save, no publish.
 
 ### [2026-12-18 03:20] FROM: BUCK
 

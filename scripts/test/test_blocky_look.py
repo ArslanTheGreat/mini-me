@@ -27,8 +27,10 @@ DOC = BETA / "docs" / "BLOCKY-LOOK.md"
 SHIRT = ASSETS / "shirt-blocky-kid.png"
 PANTS = ASSETS / "pants-blocky-kid.png"
 
-SHIRT_ID = 122826810369690
-PANTS_ID = 8844410314
+# Brightness pass 1 (18 Dec 2026): the white T-shirt and white shoes of the old catalog pair read
+# as blown-out whites on the R6 body, so both slots are blank (0) and the body stays plain dark.
+SHIRT_ID = 0
+PANTS_ID = 0
 SHIRT_NAME = "Basic Black Jacket with White T-Shirt"
 PANTS_NAME = "Black Pants White Shoes"
 
@@ -134,6 +136,9 @@ class BlockyLookTest(unittest.TestCase):
     def test_config_has_the_two_catalog_ids_in_one_table(self) -> None:
         self.assertRegex(self.config, r"shirtAssetId\s*=\s*%d\b" % SHIRT_ID)
         self.assertRegex(self.config, r"pantsAssetId\s*=\s*%d\b" % PANTS_ID)
+        # brightness pass 1: no white-textured catalog clothes on the R6 body
+        self.assertNotRegex(self.config, r"shirtAssetId\s*=\s*122826810369690\b")
+        self.assertNotRegex(self.config, r"pantsAssetId\s*=\s*8844410314\b")
         self.assertIn('shirtFile = "assets/look/shirt-blocky-kid.png"', self.config)
         self.assertIn('pantsFile = "assets/look/pants-blocky-kid.png"', self.config)
         self.assertNotIn("shirtUploadFile", self.config)

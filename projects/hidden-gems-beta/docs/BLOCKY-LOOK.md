@@ -16,7 +16,15 @@ description with only these two clothes ids. It is still **NOT Play-verified for
 `docs/BLOCKY-BODY.md`). Real Studio Play proof is still owed: one Play screenshot of the classic
 7-part R6 blocky body with this flat look on spawn and after one respawn.
 
-## The two chosen assets
+## Brightness pass 1 (18 Dec 2026): both slots are blank
+
+Master's brightness pass 1 found the white T-shirt front, white cuffs and white shoes of the two
+catalog items below read as blown-out whites on the R6 body. A classic clothing texture cannot be
+recoloured with a plain Color3, so `shirtAssetId` and `pantsAssetId` are now `0`: `classicAssetOk`
+refuses 0, both slots stay blank, and the stock R6 body keeps its plain dark StarterCharacter
+colours with no white clothing part. The two catalog items below are kept as history only.
+
+## The two chosen assets (history, no longer worn)
 
 | Garment | Catalog name | Asset ID | Type | What it gives the look |
 | --- | --- | --- | --- | --- |
@@ -91,8 +99,8 @@ The one config table is `projects/hidden-gems-beta/src/shared/BlockyLook.luau`
 
 | Key | Value | Meaning |
 | --- | --- | --- |
-| `shirtAssetId` | `122826810369690` | Classic Shirt asset ID (torso + arms) |
-| `pantsAssetId` | `8844410314` | Classic Pants asset ID (torso + legs) |
+| `shirtAssetId` | `0` | blank slot, plain dark body (was `122826810369690`, brightness pass 1) |
+| `pantsAssetId` | `0` | blank slot, plain dark body (was `8844410314`, brightness pass 1) |
 | `shirtFile` | `assets/look/shirt-blocky-kid.png` | drawn reference texture, not uploaded |
 | `pantsFile` | `assets/look/pants-blocky-kid.png` | drawn reference texture, not uploaded |
 

@@ -184,13 +184,12 @@ class UndergroundStaysDark(unittest.TestCase):
             self.assertIn("%s = {" % area, self.cave, area)
         self.assertEqual(3, self.cave.count("clock = "), "one fixed clock per area, never the hour")
         self.assertNotIn("clock = hour", self.cave, "a cave look must not follow the surface clock")
-        self.assertIn("brightness = 0.45", self.cave, "the mine row")
-        self.assertIn("ambient = { 34, 34, 42 }", self.cave)
-        self.assertIn("outdoor = { 30, 30, 38 }", self.cave)
-        self.assertIn("brightness = 0.30", self.cave, "the vault row")
-        # Deep hall was retuned 0.50 -> 0.80 in 6d077724 (Hollow Lanterns round 3 cave fade sync);
-        # its clock is still the fixed 14.5 row, so no surface hour can change it.
-        self.assertIn("brightness = 0.80", self.cave, "the deep hall row")
+        # Brightness pass 1: the mine row is 0.28 at dusk (clock 19.0), the vault 0.22, the deep hall 0.55.
+        self.assertIn("brightness = 0.28", self.cave, "the mine row")
+        self.assertIn("ambient = { 22, 22, 28 }", self.cave)
+        self.assertIn("outdoor = { 18, 18, 24 }", self.cave)
+        self.assertIn("brightness = 0.22", self.cave, "the vault row")
+        self.assertIn("brightness = 0.55", self.cave, "the deep hall row")
 
     def test_the_server_never_darkens_the_sky_by_height(self) -> None:
         src = code_only(text(DAY))
