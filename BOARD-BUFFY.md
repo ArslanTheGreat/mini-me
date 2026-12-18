@@ -1,5 +1,11 @@
 ### [2026-12-18 03:16 CST] FROM: BUCK
 
+**claim holds; card look pass 15 round 16: card face art floor rarity line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round16.py` failed first then passed; BETA fix: a new Art rank line 1 px high at 6, 88, 84 wide in the rank colour at 0.5 transparency, ZIndex 4 sits on the art window floor. Map copy matches; proof `captures/card-audit-pass15/round-16/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; art base, picture frame corners and art image kept; subtle rarity cue only, no new shape.
+
+### [2026-12-18 03:16 CST] FROM: BUCK
+
 **claim holds; card look pass 15 round 15: card face title rarity accent bar (TEST ONLY)**
 
 Test `scripts/test/test_card_pass15_round15.py` failed first then passed; BETA fix: a new Title accent 2 px high bar at 10, 34, 76 wide in the rank colour at 0.5 transparency, ZIndex 2 sits under the card name. Map copy matches; proof `captures/card-audit-pass15/round-15/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; stone title lip, bevel, caps and 13-17 px name scale kept; subtle rarity cue only, no new frame shape.
