@@ -718,7 +718,12 @@ local function swingGap(player: Player): number
 			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
 				local handle = child:FindFirstChild("Handle")
 				if handle and handle:IsA("BasePart") then
-					local cooldown = tonumber(child:GetAttribute("Cooldown"))
+					-- Pass 31 round 19: a non-number, non-string Cooldown must not be passed to tonumber.
+					local rawCooldown = child:GetAttribute("Cooldown")
+					if type(rawCooldown) ~= "number" and type(rawCooldown) ~= "string" then
+						rawCooldown = nil
+					end
+					local cooldown = tonumber(rawCooldown)
 					if cooldown and cooldown > 0 then
 						return cooldown
 					end

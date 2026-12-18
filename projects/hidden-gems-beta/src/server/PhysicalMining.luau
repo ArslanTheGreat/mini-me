@@ -471,6 +471,10 @@ end
 --   1 CRACKED  one hairline,  2 CHIPPED  a wider crack with two branches,  3 BROKEN  the dark break face.
 local function cracks(seam: Model, stage: number, at: Vector3, aim: Vector3)
 	-- Pass 8 round 15: normalize the stage so a fractional or NaN value never draws the wrong crack face.
+	-- Pass 31 round 20: a non-number, non-string stage must not be passed to tonumber.
+	if type(stage) ~= "number" and type(stage) ~= "string" then
+		stage = 0
+	end
 	local n = tonumber(stage)
 	if not n or n ~= n then
 		n = 0

@@ -104,7 +104,12 @@ local function wantedIds(player): ({ [string]: boolean }, { string })
 	end
 	local want = {}
 	local order = {}
-	local pick = tonumber(player:GetAttribute("BETA_Pick"))
+	-- Pass 31 round 18: a non-number, non-string BETA_Pick must not be passed to tonumber.
+	local rawPick = player:GetAttribute("BETA_Pick")
+	if type(rawPick) ~= "number" and type(rawPick) ~= "string" then
+		rawPick = nil
+	end
+	local pick = tonumber(rawPick)
 	if pick and pick >= 1 then
 		want.pickaxe = true
 		table.insert(order, "pickaxe")
