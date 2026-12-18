@@ -369,10 +369,18 @@ local function place()
 		return
 	end
 	local vp = viewport()
-	local r = HudLayout.talkBox(vp)
-	box.Position = UDim2.fromOffset(r.x, r.y)
-	box.Size = UDim2.fromOffset(r.w, r.h)
-	box:SetAttribute("TalkRect", string.format("%d,%d,%d,%d", r.x, r.y, r.w, r.h))
+	-- Pass 22 round 05: guard the layout rect read and box placement.
+	local okRect, r = pcall(function()
+		return HudLayout.talkBox(vp)
+	end)
+	if not okRect or type(r) ~= "table" then
+		return
+	end
+	pcall(function()
+		box.Position = UDim2.fromOffset(r.x, r.y)
+		box.Size = UDim2.fromOffset(r.w, r.h)
+		box:SetAttribute("TalkRect", string.format("%d,%d,%d,%d", r.x, r.y, r.w, r.h))
+	end)
 end
 
 -- Show up to three short lines from one person. No lines means the conversation is over.
