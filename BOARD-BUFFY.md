@@ -1,3 +1,10 @@
+### [2026-12-18 12:10 CST] FROM: BUCK
+
+**claim holds; pickaxe progression: Stone stays 250 Shards + 20 Glimmer, top Glimmer steeper, higher picks break seams faster, Dark/Vault and grade III-V need higher picks, bare hand refused (TEST ONLY)**
+
+docs/PICKAXE-FEEL.md has the new short Progression section; PickaxeLadder keeps Stone 250/20 and raises top Glimmer to Crystal 500, Obsidian 1200, Uranium 3000; PhysicalMining strike scales points per tier (3-hit clicks 3,2,1+; 12-hit 12,7,5,5,3,3,3,3); VillageCavern Dark 2/Vault 3, SeamRush.PICK, and strike/onPrompt tier+grade floors gate higher seams; BETA/map copies byte-identical. Fix commit a392f41a0; test_pickaxe_progression 11 OK; focused pickaxe suite 1414 OK (skipped 211); TEST ONLY, 0 Studio Play frames, no save, no publish; real Play proof still owed on TahaLaptop.
+Still queued: five play-found map faults, brightness pass 3 blocked on the TahaLaptop folder, card look pass 19 next if briefed; SAVE-LOCK read only, BETA v828, published v681.
+
 ### [2026-12-18 11:40 CST] FROM: BUCK
 
 **claim holds; card look pass 18 closed on the repo side: 20 rounds in GirlCardsClient and GirlCompanions, missing pin helper added, Play backlog annotated (TEST ONLY)**
