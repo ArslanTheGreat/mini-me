@@ -1216,6 +1216,9 @@ function CardArt.page(parent, g, opts)
 	local sentenceSide = frame(sentenceBox, "Description side", UDim2.fromScale(0.04, 0.12), UDim2.fromScale(0.015, 0.76), FRAME_RIM)
 	sentenceSide.BackgroundTransparency = 0.55
 	sentenceSide.ZIndex = 2
+	local sentenceRight = frame(sentenceBox, "Description right", UDim2.fromScale(0.945, 0.12), UDim2.fromScale(0.015, 0.76), FRAME_RIM)
+	sentenceRight.BackgroundTransparency = 0.7
+	sentenceRight.ZIndex = 2
 	local sentenceRaw = type(g.ability) == "string" and g.ability or ""
 	local sentenceText = string.gsub(sentenceRaw, "%c+", " ")
 	local sentence = text(page, "Ability sentence", { x = 0.09, y = 0.36, w = 0.82, h = 0.34 }, Enum.Font.BuilderSans,
