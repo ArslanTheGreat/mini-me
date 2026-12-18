@@ -196,7 +196,8 @@ local function stanceAllows(character): boolean
 	if type(raw) ~= "string" then
 		raw = character:GetAttribute("HG_Stance")
 	end
-	if type(raw) == "string" and string.lower(raw) ~= "stand" then
+	if type(raw) == "string" then raw = string.match(string.lower(raw), "^%s*(.-)%s*$") or "" end
+	if type(raw) == "string" and raw ~= "stand" then
 		return false
 	end
 	if player:GetAttribute("HG_Climb") == true or character:GetAttribute("HG_Climb") == true then
@@ -284,7 +285,7 @@ local function frame(dt)
 	local delta = here - last
 	local flat = Vector3.new(delta.X, 0, delta.Z)
 	local magnitude = flat.Magnitude
-	if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 1 / 60 end
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 1 / 60 end
 	local step = math.max(dt, 1 / 240)
 	local speed = magnitude / step
 	if speed > 60 then

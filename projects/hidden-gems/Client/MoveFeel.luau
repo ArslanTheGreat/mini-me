@@ -205,7 +205,7 @@ local function armFrame(dt)
 	local ikActive = humanoid:FindFirstChild("HG_IKControl") ~= nil
 	local rightAllowed = not carriesTool and not ikActive
 	if rightAllowed and player:GetAttribute("HG_Sprint") == true then
-		local speed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
+		local speed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude; if type(speed) ~= "number" or speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
 		local state = humanoid:GetState()
 		if speed >= ARMS.minSpeed and (state == Enum.HumanoidStateType.Running or state == Enum.HumanoidStateType.Landed) then
 			target = 1

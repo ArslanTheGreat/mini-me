@@ -329,7 +329,7 @@ UserInputService.JumpRequest:Connect(function()
 		return
 	end
 	local now = os.clock()
-	local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0
+	local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0; if galeUntil ~= galeUntil or math.abs(galeUntil) == math.huge then galeUntil = 0 end
 	if galeUntil ~= lastGaleUntil then
 		lastGaleUntil = galeUntil
 		galeJumpUsed = false
@@ -454,7 +454,15 @@ end
 -- ITEM 5: the wall probe for climb. It returns plain numbers only, so Parkour can stay rules-only. The ray
 -- runs forward from chest height at most `reach` 3.0 studs; the top is the hit part's box top above the feet.
 local function probeClimbWall(hum, root, character)
+	local function finiteNumber(n)
+		return type(n) == "number" and n == n and math.abs(n) ~= math.huge
+	end
+	local function finiteVector(v)
+		return v ~= nil and finiteNumber(v.X) and finiteNumber(v.Y) and finiteNumber(v.Z)
+	end
+	if not finiteVector(root.Position) then return nil end
 	local move = hum.MoveDirection
+	if not finiteVector(move) then return nil end
 	local flat = Vector3.new(move.X, 0, move.Z)
 	local dir
 	if flat.Magnitude > 0.1 then
@@ -471,6 +479,7 @@ local function probeClimbWall(hum, root, character)
 	local params = paramsFor(character)
 	local origin = root.Position + Vector3.new(0, 0.4, 0)
 	local hit = workspace:Raycast(origin, dir * (reach + 0.1), params)
+	if hit and (not finiteVector(hit.Position) or not finiteVector(hit.Normal)) then return nil end
 	if not hit then
 		return nil
 	end
@@ -494,9 +503,13 @@ local function probeClimbWall(hum, root, character)
 		end
 	end
 	local floor = workspace:Raycast(root.Position, Vector3.new(0, -30, 0), params)
+	if floor and not finiteVector(floor.Position) then return nil end
 	-- The floor ray gives the feet height on the ground. In the air (no floor hit) use a rig-free fallback of
 	-- 3 studs below the root; nothing here reads RigType, HipHeight or any rig part.
 	local feetY = if floor then floor.Position.Y else root.Position.Y - 3.0
+	if not (finiteNumber(distance) and finiteNumber(topY) and finiteNumber(feetY) and finiteNumber(dir.X) and finiteNumber(dir.Z)) then
+		return nil
+	end
 	return {
 		distance = distance,
 		top = topY - feetY,

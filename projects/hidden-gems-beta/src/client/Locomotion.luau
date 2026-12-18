@@ -51,7 +51,7 @@ end
 local function build(char): boolean
 	humanoid = char:FindFirstChildOfClass("Humanoid")
 	root = char:FindFirstChild("HumanoidRootPart")
-	if not humanoid or not root then
+	if not humanoid or not root or not root:IsA("BasePart") then
 		return false
 	end
 	-- `MovePoseRunner` owns every locomotion track; this module only watches state and speed.
