@@ -184,7 +184,7 @@ end
 -- One frame. `input` is { moveX, moveZ, speed, sprint, heading }; heading is the camera-relative ANGLES
 -- row from the runner, and without it the world-axis directionOf row is the fallback for direct callers.
 function MovePose.step(state, input, dt: number)
-	input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; if type(state.yaw) ~= "number" or state.yaw ~= state.yaw or math.abs(state.yaw) == math.huge then state.yaw = 0 end
+	if type(input) ~= "table" then input = {} end; input = input or {}; if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; if type(state) ~= "table" then return state end; if type(state.yaw) ~= "number" or state.yaw ~= state.yaw or math.abs(state.yaw) == math.huge then state.yaw = 0 end
 	local speed = tonumber(input.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge or speed < 0 then speed = 0 end
 	local sprint = input.sprint == true
 	local mx, mz = tonumber(input.moveX) or 0, tonumber(input.moveZ) or 0; if mx ~= mx or math.abs(mx) == math.huge then mx = 0 end; if mz ~= mz or math.abs(mz) == math.huge then mz = 0 end; local moving = mx * mx + mz * mz > 0.0001
@@ -241,7 +241,7 @@ function MovePose.step(state, input, dt: number)
 	-- 4. the pose angles ease toward the direction's numbers: in over 0.30 s, out over 0.35 s.
 	-- Pass 10: the runner defers these five rows to MovePoseRunner.turn, which eases them from the
 	-- captured pre-step values toward the same-frame heading row, so step does not ease them twice.
-	local angles = MovePose.ANGLES[state.direction] or MovePose.ANGLES.forward
+	if type(state.direction) ~= "string" or not MovePose.ANGLES[state.direction] then state.direction = "forward" end; local angles = MovePose.ANGLES[state.direction] or MovePose.ANGLES.forward
 	if not input.deferRows then
 		state.lean = MovePose.easePose(state.lean, angles.lean, dt)
 		state.bank = MovePose.easePose(state.bank, angles.bank, dt)

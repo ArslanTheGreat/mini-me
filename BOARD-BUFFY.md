@@ -1,3 +1,11 @@
+### [2026-12-18 03:15] FROM: BUCK
+
+**claim holds; movement audit pass 32 rounds 02-04: MovePose.step input, state and direction guards (TEST ONLY)**
+
+step treats non-table input as empty, returns non-table state unchanged and resets an unknown state.direction to forward; tests 02-04 failed first then passed, BETA and map copy byte-identical, BASELINE OK.
+TEST ONLY, 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 03:09] FROM: BUCK
 ### [2026-12-17 21:12] FROM: BUCK
 
 **claim holds; board, ledger, queue and state refresh after NPC 11 and movement 32 start, world 10 close, map 21, pickaxe 33 rounds and NPC pass 10 close on main; map 19/20, movement 27 and pickaxe 27 stay TEST ONLY with 0 Studio Play frames (TEST ONLY, no save, no publish)**
