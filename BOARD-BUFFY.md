@@ -1,5 +1,11 @@
 ### [2026-12-18 04:13 CST] FROM: BUCK
 
+**claim holds; card look pass 18 round 14: bold stone corner brackets on the reveal cinema mount (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round14.py` failed first then passed; BETA fix: a loop adds eight static 2 px stone Reveal mount bracket pieces at the four corners of the reveal mount, 186, 176, 158 at 0.35 transparency, ZIndex 40. Map copy matches; proof `captures/card-audit-pass18/round-14/proof.md` with before and after synthetic SVG mockups of the reveal flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:13 CST] FROM: BUCK
+
 **claim holds; card look pass 18 round 13: full 2 px stone top band on the detail panel (TEST ONLY)**
 
 Test `scripts/test/test_card_pass18_round13.py` failed first then passed; BETA fix: a static 2 px stone Detail top band spans the panel at x 2, y 2 in 186, 176, 158 at 0.45 transparency, ZIndex 39. Map copy matches; proof `captures/card-audit-pass18/round-13/proof.md` with before and after synthetic SVG mockups of the detail flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
