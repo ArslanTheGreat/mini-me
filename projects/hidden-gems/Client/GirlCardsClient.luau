@@ -1774,6 +1774,15 @@ chipStroke.Thickness = 1
 chipStroke.Transparency = 0.25
 chipStroke.Parent = revealChip
 
+local chipRailTop = Instance.new("Frame")
+chipRailTop.Name = "Reveal chip top rail"
+chipRailTop.Position = UDim2.new(0, 8, 0, 2)
+chipRailTop.Size = UDim2.new(1, -16, 0, 1)
+chipRailTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+chipRailTop.BackgroundTransparency = 0.7
+chipRailTop.BorderSizePixel = 0
+chipRailTop.ZIndex = 40
+chipRailTop.Parent = revealChip
 -- Round 16: on a narrow phone the chip sits under the FINAL bar, clear of the field guide button.
 local function placeRevealChip()
 	local w = gui.AbsoluteSize.X
