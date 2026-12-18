@@ -1,0 +1,21 @@
+{
+  "pass": 55,
+  "round": 1,
+  "status": "TEST ONLY",
+  "title": "PickaxeTiers module load guards non-string ladder keys and names",
+  "fault": "PickaxeTiers module load copied row.key and row.name into each tier record without checking they were strings, so malformed ladder keys or names escaped into tiers.",
+  "fix": "PickaxeTiers module load now resets a non-string row.key or row.name to an empty string before the tier record is written.",
+  "pass_note": "Pass 55 was free on newest main `990605646` after pass 54 closed; no pass was overwritten. Fix commit `2e3f1f063`.",
+  "proof_dir": "captures/pickaxe-audit-pass55/round-01",
+  "test": "scripts/test/test_pickaxe_pass55_round01.py",
+  "source": "projects/hidden-gems-beta/src/shared/PickaxeTiers.luau",
+  "map_copy": "projects/hidden-gems/Shared/PickaxeTiers.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass55_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1576 tests in 1.556s OK (skipped=227)",
+  "commit": "2e3f1f063",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}
