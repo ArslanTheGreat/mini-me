@@ -46,3 +46,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass27_round05.py` failed first, then passed; focused card suite `Ran 659 tests OK (skipped=34)`; count mirror 2 OK at 7464; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 06 - Page pill rail right
+
+- **Fault / gap:** The ability pill had top and base inner rails but no right side rail, so the pill face read open inside its stroke.
+- **Fix:** Add a static Page pill rail right inside pill at scale 0.93, 0.22, size 0.02 x 0.58, FRAME_RIM at 0.65, ZIndex 4. Fix commit `11ca9e3a0`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass27/round-06/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass27_round06.py` failed first, then passed; focused card suite `Ran 660 tests OK (skipped=34)`; count mirror 2 OK at 7465; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
