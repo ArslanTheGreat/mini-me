@@ -3,8 +3,8 @@
 Date: 18 Dec 2026. Lane: Buffy. Status: code and tests only, 0 Studio Play frames.
 Real Play proof is owed on TahaLaptop.
 
-Master stopped numbered pickaxe test passes. Pass 52 is the last closed pass; pass 53 is not
-started. This job is the real pickaxe feel and look work.
+Master stopped numbered pickaxe test passes after pass 53 (closed at `a32955c19`). Pass 54 was
+redirected to the real pickaxe feel and look work; it is not a guard-only pass.
 
 ## What changed
 
@@ -317,3 +317,93 @@ and copy the file to `projects/hidden-gems/Client/PickaxeCarry.luau`.
 - The shoulder rest uses the stock R6 arm, which has no elbow. The hand reaches the grip in
   front of the chest; the arm is straight. If Master wants a bent elbow, that needs a rig
   change and is outside this job.
+
+## Pass 54 feel and look pass (18 Dec 2026)
+
+Code, tests and SVG frame mockups only. `TEST ONLY`, 0 Studio Play frames, no save and no
+publish. Fix commit `42452d7bb`. Proof mockups are under `captures/pickaxe-feel-pass54/`:
+`shoulder-rest-frames.svg`, `slash-linger-frames.svg`, `impact-frames.svg`,
+`ore-vs-seam-impact.svg`, plus `round-01..12/proof.md` and the failing-first log.
+
+### Shoulder rest while not swinging (PickaxeCarry.luau)
+
+Five additive motions in `feelPose` make the shoulder hold read alive while the pickaxe rests
+on the right shoulder and the right hand holds the handle. They never gate on movement state.
+
+- Idle: `IDLE_REST_ROLL = 0.010` at `IDLE_REST_RATE = 0.9` Hz rolls the head gently on the
+  shoulder with the existing idle lift and drift.
+- Walk: `WALK_REST_SWAY = 0.014` counter-sways the head opposite each step so the shaft stays
+  planted on the shoulder.
+- Run: `RUN_REST_BOB = 0.020` lifts the pick with the sprint stride.
+- Jump: `AIR_REST_ROLL = 0.018` tucks the head a little outward in the air.
+- Landing: `LAND_REST_ROLL = 0.014` settles the head back onto the shoulder.
+
+The pose still uses R6 `Right Shoulder.C0` only; no `Right Shoulder.Transform`, no R15, no
+`Handle.CFrame` write. Carry still skips the shoulder write while `HG_SwingFrameNow` or
+`HG_ComboPhase == "active"` and blends back on `HG_SwingDone`.
+
+### Lingering slash on every swing (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `slashCoreGlow = 0.22` adds a brighter centre band inside the 7-part arc, like a slash core
+  line.
+- `slashLeadGlow = 0.18` glints the first segment of the sweep so the leading edge reads at
+  swing start.
+- `swingSlashSide = 0.28` moves the swing-start slash to the stage side: left diagonal starts
+  left, right diagonal starts right, down stays centre.
+- The arc still uses `slashSeconds = 1.0`, fades out, draws once per swing, and adds no Trail,
+  aura or Attachment on the tool. The 20-frame, 30 fps clip and contact frame 7 are unchanged.
+
+### Impact on seams and ore nodes (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `impactStar = true`: one pooled slot with two crossed Neon bars at the contact point,
+  `impactStarSeconds = 0.14`, `impactStarSize = 0.9`, `impactStarWidth = 0.12`. Star roll
+  varies from the clock so repeated hits do not look stamped. This is a short star flash and
+  does not re-enable the old 1.6-stud bloom ball (`CONFIG.flash` stays `false`).
+- `dust = true`: four pooled SmoothPlastic blocks, `dustSeconds = 0.36`, `dustSize = 0.22`,
+  grey-brown `150/138/122` with a little hit colour, drifting out and up then fading.
+- Ore nodes: `oreImpactStarScale = 1.2` and `oreImpactStarWarm = 0.35` make ore-node stars
+  slightly larger and warm gold `255/214/120`; seams keep the normal star. Both still fire
+  the server `Impact` remote with the contact point and hit colour.
+- `soundLayer = true`: after the main pooled hit tick, a second pooled tick plays at
+  `soundLayerDelay = 0.035` s, volume x0.55 and pitch x1.35 on the same sound id. No new asset.
+- Existing sparks (12), chips (12), impact frame 0.06 s with centre bar 0.14 s, rate cap 3/s,
+  floating numbers and banner stay. Camera shake stays opt-in through `/shake`.
+
+### Research added to docs/PICKAXE-FEEL-RESEARCH.md
+
+The Forge's critical mining weak spot (white glowing spot or shiny crack marks, about 2x
+damage), boulder layers shedding as durability drops, and ten-second node respawn; ParticleFX
+Studio's mining hit layer stack (star flash, sparks, chips, dust puff, gold flecks on ore) and
+random rotation tip; FlipFX slash layers (arc, thin bright core, debris, impact) and impact
+frame layers (flash, silhouette, freeze, burst, shake; keep under a quarter second); R6 run
+bounce and counter-motion notes; and layered impact sound guidance. Sources are listed in the
+research doc.
+
+### Tests run for pass 54 (repo side, TEST ONLY)
+
+- Failing-first run on the 12 new tests: `Ran 12 tests`, `FAILED (failures=12)`.
+- `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass54_round*.py'`:
+  `Ran 12 tests`, `OK`.
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1446 tests`, `OK (skipped=211)`.
+- BETA and map copies byte-identical for `PickaxeCarry.luau`, `PickaxeJuice.luau` and
+  `PickaxeJuiceClient.luau`; Luau analyzer found no syntax errors in the three BETA files.
+- Twelve `pickaxe feel pass 54` `TEST ONLY` ledger rows; one Central-time `FROM: BUCK` heading
+  on `BOARD-BUFFY.md`.
+
+### Play check for pass 54 by eye (owed on TahaLaptop)
+
+1. Stand idle with the pickaxe: the pick head on the right shoulder has a small slow roll,
+   not a stiff freeze and not a float off the shoulder.
+2. Walk: the head counter-sways gently with the steps while the shaft stays on the shoulder.
+3. Sprint: the pick bobs with the run stride; the hand still holds the handle.
+4. Jump and land: the head tucks clear in the air and settles back on the shoulder on landing.
+5. Swing once as down, left and right: the slash has a brighter core line and a small leading
+   edge glint; the left and right swings start their slash a little to the swing side; it
+   still lingers about one second and fades out. A swing that misses also shows the slash.
+6. Hit a seam and an ore node: a short star flash and dust puff join the sparks, chips,
+   impact frame, floating number and hit sound. The ore node star reads warmer and a little
+   bigger than the seam star. The hit sound has a short second tick.
+7. Check that no heavy white ball flash returns (the old bloom ball stays off), camera shake
+   stays off unless `/shake` is on, and the hash check is still light enough to read the seam.
+8. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform` and no R15.

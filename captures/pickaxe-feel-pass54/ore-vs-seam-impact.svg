@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="540" viewBox="0 0 1400 540">
+  <rect width="1400" height="540" fill="#11151c"/>
+  <text x="32" y="42" fill="#f4ead8" font-family="Arial, sans-serif" font-size="26" font-weight="bold">Pickaxe feel pass 54 - seam vs ore node impact mockup (TEST ONLY, 0 Studio Play frames)</text>
+  <text x="32" y="70" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="16">Both paths fire the server Impact remote with the contact point and hit colour. Ore nodes now read warmer and a little bigger at contact.</text>
+
+  <!-- seam panel -->
+  <g transform="translate(32,96)">
+    <rect width="650" height="300" rx="10" fill="#1b2230" stroke="#39465a"/>
+    <text x="20" y="32" fill="#7fd4ff" font-family="Arial, sans-serif" font-size="19" font-weight="bold">Seam hit (rock seam)</text>
+    <text x="20" y="56" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="14">Impact remote: face point, tier/kind, hit colour, breaking</text>
+    <rect x="24" y="78" width="600" height="184" rx="8" fill="#232c3a"/>
+    <!-- seam rock -->
+    <path d="M84 108 L246 90 L330 118 L310 238 L104 246 L68 190 Z" fill="#3d4a5c" stroke="#68788e" stroke-width="2"/>
+    <path d="M154 114 L190 168 L250 178 M190 168 L170 240" stroke="#8ea2ba" stroke-width="3" fill="none"/>
+    <!-- normal star -->
+    <line x1="166" y1="164" x2="238" y2="164" stroke="#fff6e4" stroke-width="7" stroke-linecap="round"/>
+    <line x1="202" y1="128" x2="202" y2="200" stroke="#fff6e4" stroke-width="7" stroke-linecap="round" transform="rotate(28 202 164)"/>
+    <circle cx="202" cy="164" r="10" fill="#fff6e4" opacity="0.7"/>
+    <!-- sparks/chips -->
+    <line x1="222" y1="142" x2="258" y2="116" stroke="#ffd99a" stroke-width="4" stroke-linecap="round"/>
+    <line x1="182" y1="188" x2="148" y2="214" stroke="#ffd99a" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="250" cy="200" r="8" fill="#968a7a" opacity="0.55"/>
+    <circle cx="160" cy="122" r="7" fill="#968a7a" opacity="0.45"/>
+    <text x="360" y="116" fill="#f4ead8" font-family="Arial, sans-serif" font-size="14">star scale 1.0 x 0.9 studs</text>
+    <text x="360" y="142" fill="#f4ead8" font-family="Arial, sans-serif" font-size="14">warm mix 0.35 with hit colour</text>
+    <text x="360" y="168" fill="#f4ead8" font-family="Arial, sans-serif" font-size="14">0.14 s; roll varies per hit</text>
+    <text x="360" y="194" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="13">impact frame + bar at screen centre</text>
+    <text x="360" y="220" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="13">main hit sound + +35 ms layered tick</text>
+  </g>
+
+  <!-- ore panel -->
+  <g transform="translate(718,96)">
+    <rect width="650" height="300" rx="10" fill="#1b2230" stroke="#39465a"/>
+    <text x="20" y="32" fill="#ffd99a" font-family="Arial, sans-serif" font-size="19" font-weight="bold">Ore node hit (warm gold read)</text>
+    <text x="20" y="56" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="14">same Impact remote with kind "ore"</text>
+    <rect x="24" y="78" width="600" height="184" rx="8" fill="#232c3a"/>
+    <!-- ore node with crystals -->
+    <path d="M84 108 L246 90 L330 118 L310 238 L104 246 L68 190 Z" fill="#3d4a5c" stroke="#68788e" stroke-width="2"/>
+    <path d="M150 140 L176 112 L196 150 L188 186 L156 190 Z" fill="#d9b06a" stroke="#ffd99a" stroke-width="2"/>
+    <path d="M214 116 L238 104 L252 142 L236 168 L216 152 Z" fill="#c99a52" stroke="#ffd99a" stroke-width="2"/>
+    <!-- warmer bigger star -->
+    <line x1="150" y1="158" x2="250" y2="158" stroke="#ffe2a8" stroke-width="9" stroke-linecap="round"/>
+    <line x1="200" y1="108" x2="200" y2="208" stroke="#ffe2a8" stroke-width="9" stroke-linecap="round" transform="rotate(28 200 158)"/>
+    <circle cx="200" cy="158" r="13" fill="#ffe2a8" opacity="0.8"/>
+    <!-- gold flecks -->
+    <circle cx="264" cy="132" r="5" fill="#ffd16a"/>
+    <circle cx="142" cy="196" r="4" fill="#ffd16a"/>
+    <circle cx="270" cy="190" r="4" fill="#ffd16a"/>
+    <circle cx="150" cy="118" r="4" fill="#ffd16a"/>
+    <circle cx="256" cy="214" r="9" fill="#968a7a" opacity="0.45"/>
+    <text x="360" y="116" fill="#ffd99a" font-family="Arial, sans-serif" font-size="14">star scale 1.2 x 0.9 = 1.08 studs</text>
+    <text x="360" y="142" fill="#ffd99a" font-family="Arial, sans-serif" font-size="14">warm gold mix 0.35 to 255/214/120</text>
+    <text x="360" y="168" fill="#f4ead8" font-family="Arial, sans-serif" font-size="14">same 0.14 s star; random roll</text>
+    <text x="360" y="194" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="13">sparks, chips, dust, impact frame, sound</text>
+    <text x="360" y="220" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="13">hostile/passive break echo still dedupes</text>
+  </g>
+
+  <text x="32" y="432" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="15">Research link: The Forge shows a white glowing spot or shiny crack-like weak spot while mining; a critical hit does about 2x damage. Our pass 54 keeps the simple one-hit rule and uses a warm, larger ore star so ore nodes read different from seams by eye.</text>
+  <text x="32" y="462" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="15">ParticleFX Studio's Ore Mining Hit layer stack lists star flash, hot sparks, rock chunks, gold nuggets and dust puff; pass 54 adds the star and dust to our existing sparks and chips. No gameplay roll is added in the client.</text>
+  <text x="32" y="492" fill="#a9b4c2" font-family="Arial, sans-serif" font-size="15">Still TEST ONLY: 0 Studio Play frames. Real Studio Play on TahaLaptop is needed to judge star size, dust density and the layered tick by ear.</text>
+</svg>
