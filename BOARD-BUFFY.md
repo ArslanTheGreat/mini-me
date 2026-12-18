@@ -1,5 +1,12 @@
 ### [2026-12-18 13:32] FROM: BUCK
 
+**claim holds; card look pass 22 round 04: Rank badge side left cap (TEST ONLY)**
+
+Add a static 1 x 8 stone Rank badge side left cap inside rankBadge at x 1, y 3, FRAME_RIM at 0.6, ZIndex 6. Fix commit `9405a957a`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7200; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:32] FROM: BUCK
+
 **claim holds; card look pass 22 round 03: Token plate right inner line (TEST ONLY)**
 
 Add a static 1 x 6 stone Token plate right line inside tokenPlate at x 11, y 4, FRAME_RIM at 0.6, ZIndex 5. Fix commit `e96277a69`; BETA and map copies byte-identical.
