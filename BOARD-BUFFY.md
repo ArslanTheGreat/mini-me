@@ -1,5 +1,11 @@
 ### [2026-12-18 14:59] FROM: BUCK
 
+**claim holds: card look pass 26 round 13: Detail side corner left**
+
+TEST ONLY, 0 Studio Play frames; fix b9f34484f; focused card Ran 646 tests OK (skipped=34); count mirror 2 OK at 7416.
+
+### [2026-12-18 14:59] FROM: BUCK
+
 **claim holds: card look pass 26 round 12: Token plate corner bottom right**
 
 TEST ONLY, 0 Studio Play frames; fix 2d9538054; focused card Ran 645 tests OK (skipped=34); count mirror 2 OK at 7415.

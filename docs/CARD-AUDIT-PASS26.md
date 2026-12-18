@@ -102,3 +102,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass26_round12.py` failed first, then passed; focused card suite `Ran 645 tests OK (skipped=34)`; count mirror 2 OK at 7415; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - Detail side corner left
+
+- **Fault / gap:** The detail side line started below the header rule with a four pixel gap, so the left side read open under the header.
+- **Fix:** Add a static 1 x 4 stone Detail side corner left inside detailPanel at x 2, y DETAIL_HEADER_H, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 38. Fix commit `b9f34484f`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass26/round-13/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass26_round13.py` failed first, then passed; focused card suite `Ran 646 tests OK (skipped=34)`; count mirror 2 OK at 7416; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
