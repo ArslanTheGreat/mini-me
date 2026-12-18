@@ -134,7 +134,7 @@ function MoodLight.capLight(light: any): boolean
 	local changed = false
 	local okB, b = pcall(function() return light.Brightness end)
 	if okB and typeof(b) == "number" then
-		if b ~= b then
+		if b ~= b or b == -math.huge then
 			if pcall(function() light.Brightness = 0 end) then changed = true end
 		elseif b > MoodLight.MAX_BRIGHTNESS then
 			if pcall(function() light.Brightness = MoodLight.MAX_BRIGHTNESS end) then changed = true end
@@ -142,7 +142,7 @@ function MoodLight.capLight(light: any): boolean
 	end
 	local okR, r = pcall(function() return light.Range end)
 	if okR and typeof(r) == "number" then
-		if r ~= r then
+		if r ~= r or r == -math.huge then
 			if pcall(function() light.Range = 0 end) then changed = true end
 		elseif r > MoodLight.MAX_RANGE then
 			if pcall(function() light.Range = MoodLight.MAX_RANGE end) then changed = true end
