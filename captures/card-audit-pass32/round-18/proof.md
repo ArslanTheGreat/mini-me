@@ -1,0 +1,10 @@
+# Card look pass 32 round 18 - Back shadow corner top right
+
+**Status: TEST ONLY. 0 Studio Play frames.** No save, no publish. `SAVE-LOCK.md` read only.
+
+- **Fault / gap:** The card back shadow rails left the top right corner open with no corner block.
+- **Fix:** Add static Back shadow corner top right in `COMP` (BETA and map copies byte-identical).
+- **What to look for:** The top right corner of the card back shadow: a small stone corner block now joins the shadow rails.
+- **Before vs after:** synthetic SVG mockups, NOT Studio Play frames. [before-card.svg](before-card.svg) -> [after-card.svg](after-card.svg) drawn at 320 x 568.
+- **Test:** `scripts/test/test_card_pass32_round18.py` must fail first on the old source, then pass after the fix. BETA and map copies byte-identical (`cmp` clean).
+- **Scope:** card look files only; Boofy's 13 read-only files, map mine, movement, pickaxe, HUD, lighting and NPC files untouched; art left alone; no tween; BuilderSans only; neutral stone colours; subtle rank cues only; one 8 px frame shape; one `TextScaled = true` in CardArt; companion shown by default with B.
