@@ -1891,3 +1891,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | pickaxe pass 23 | 03 | Fault: Pickaxe.tierFor accepted +inf through n >= 1 and mapped it to the top ladder tier. Fix: tierFor returns nil for an infinite pick level before forPick. | pending | TEST ONLY |
 | pickaxe pass 23 | 04 | Fault: PickaxeTiers.forPick accepted an infinite pick level and returned the top tier. Fix: forPick resets a NaN or infinite pick level to 1 before the tier scan. | pending | TEST ONLY |
 | pickaxe pass 23 | 05 | Fault: PickaxeHit.powerOf accepted +inf through n >= 1 and returned math.floor(+inf), so an infinite power met every gate. Fix: powerOf returns 1 for an infinite power or requirement. | pending | TEST ONLY |
+| pickaxe pass 23 | 06 | Fault: PickaxeClip.normalizeStage accepted +inf through n >= 1 and clamped it to the last pattern swing. Fix: normalizeStage resets an infinite stage to 1 before the clamp. | pending | TEST ONLY |

@@ -297,6 +297,10 @@ local function normalizeStage(stage): number
 	if not n or not (n >= 1) then
 		n = 1
 	end
+	-- Pass 23 round 6: an infinite stage must read as straight down, not the last pattern swing.
+	if n == math.huge then
+		n = 1
+	end
 	return math.clamp(math.floor(n), 1, #PickaxeClip.STRIKES)
 end
 
