@@ -1,6 +1,6 @@
 # Movement audit pass 33 round 17 (TEST ONLY)
 
-Fix commit: 7c71a766
+Fix commit: 897647f6
 
 Round 17: FootDust.landingSurface requires the root to be a BasePart before reading Position. Fault: footDust.landingSurface requires the root to be a BasePart before reading Position. Fix: footDust.landingSurface requires the root to be a BasePart before reading Position. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

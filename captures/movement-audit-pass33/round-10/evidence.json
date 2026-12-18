@@ -2,7 +2,7 @@
  "pass": 33,
  "round": 10,
  "kind": "TEST ONLY",
- "commit": "062172d8",
+ "commit": "72afa170",
  "test": "scripts/test/test_movement_pass33_round10.py",
  "fix": {
   "Landing.classify": "Landing.classify accepts a numeric string speed down and rejects table, boolean, NaN or infinite values safely."

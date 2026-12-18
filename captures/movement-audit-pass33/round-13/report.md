@@ -1,6 +1,6 @@
 # Movement audit pass 33 round 13 (TEST ONLY)
 
-Fix commit: 79560a6e
+Fix commit: b23f7509
 
 Round 13: SprintStamina.seconds clears a non-number or non-string state.value before tonumber. Fault: sprintStamina.seconds clears a non-number or non-string state.value before tonumber. Fix: sprintStamina.seconds clears a non-number or non-string state.value before tonumber. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

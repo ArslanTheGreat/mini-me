@@ -1,6 +1,6 @@
 # Movement audit pass 33 round 12 (TEST ONLY)
 
-Fix commit: 062172d8
+Fix commit: 72afa170
 
 Round 12: Landing.flash reads numeric string Health values and rejects table, boolean or non-finite before/after safely. Fault: landing.flash reads numeric string Health values and rejects table, boolean or non-finite before/after safely. Fix: landing.flash reads numeric string Health values and rejects table, boolean or non-finite before/after safely. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

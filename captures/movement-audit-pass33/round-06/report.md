@@ -1,6 +1,6 @@
 # Movement audit pass 33 round 06 (TEST ONLY)
 
-Fix commit: 7c71a766
+Fix commit: 897647f6
 
 Round 06: FootDust.step requires the root to be a BasePart. Fault: footDust.step requires the root to be a BasePart. Fix: footDust.step requires the root to be a BasePart. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

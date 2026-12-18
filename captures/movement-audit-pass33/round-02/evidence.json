@@ -2,7 +2,7 @@
  "pass": 33,
  "round": 2,
  "kind": "TEST ONLY",
- "commit": "79560a6e",
+ "commit": "b23f7509",
  "test": "scripts/test/test_movement_pass33_round02.py",
  "fix": {
   "Parkour.step": "Parkour.step replaces a non-table, corrupt or zero state.dir with the forward fallback."

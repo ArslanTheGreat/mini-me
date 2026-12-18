@@ -2,7 +2,7 @@
  "pass": 33,
  "round": 15,
  "kind": "TEST ONLY",
- "commit": "062172d8",
+ "commit": "72afa170",
  "test": "scripts/test/test_movement_pass33_round15.py",
  "fix": {
   "GaleWind.play": "GaleWind.play guards payload.seconds type and falls back to Gale.SECONDS."
