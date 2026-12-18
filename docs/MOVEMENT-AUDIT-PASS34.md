@@ -8,11 +8,16 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 
 | round | owner area | what round does new | fix commit | proof |
 | --- | --- | --- | --- | --- |
-| 1 | `MovePose.step` | MovePose.step clamps a finite negative stored state.speed to 0. | `90fad383` | TEST ONLY |
-| 2 | `MoveClip.phaseStep` | MoveClip.phaseStep refuses a finite dt whose phase step overflows. | `90fad383` | TEST ONLY |
-| 3 | `SprintStamina.step` | SprintStamina.step clamps a stored state.value above 1 to 1. | `90fad383` | TEST ONLY |
-| 4 | `SprintStamina.spend` | SprintStamina.spend clamps a stored state.value above 1 to 1. | `90fad383` | TEST ONLY |
-| 5 | `StancePoseRunner.applyPose` | StancePoseRunner.applyPose sanitizes a corrupted live HipHeight. | `90fad383` | TEST ONLY |
+| 1 | `MovePose.step` | MovePose.step clamps a finite negative stored state.speed to 0. | `58c86248` | TEST ONLY |
+| 2 | `MoveClip.phaseStep` | MoveClip.phaseStep refuses a finite dt whose phase step overflows. | `58c86248` | TEST ONLY |
+| 3 | `SprintStamina.step` | SprintStamina.step clamps a stored state.value above 1 to 1. | `58c86248` | TEST ONLY |
+| 4 | `SprintStamina.spend` | SprintStamina.spend clamps a stored state.value above 1 to 1. | `58c86248` | TEST ONLY |
+| 5 | `StancePoseRunner.applyPose` | StancePoseRunner.applyPose sanitizes a corrupted live HipHeight. | `58c86248` | TEST ONLY |
+| 6 | `Parkour.step` | Parkour.step replaces a non-table input with an empty table. | `12116d9a` | TEST ONLY |
+| 7 | `Parkour.step` | Parkour.step returns an off plan for a non-table state. | `12116d9a` | TEST ONLY |
+| 8 | `FootIK.step` | FootIK.step requires BasePart root, foot and torso. | `12116d9a` | TEST ONLY |
+| 9 | `FootIK.planted` | FootIK.planted treats a non-boolean airborne flag as airborne. | `12116d9a` | TEST ONLY |
+| 10 | `FootIK.step` | FootIK.step sanitizes a non-table state.filter. | `12116d9a` | TEST ONLY |
 
 ## Round details
 
@@ -20,7 +25,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** MovePose.step clamps a finite negative stored state.speed to 0; not covered by passes 1 to 33.
 **Roasted:** A finite negative stored state.speed stayed negative and the pose eased up from a backwards speed.
 **Fixed:** step clamps a negative stored state.speed to 0 before the ease.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round01.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `90fad383`. Proof under `captures/movement-audit-pass34/round-01/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round01.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `58c86248`. Proof under `captures/movement-audit-pass34/round-01/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the movement pose, clip phase, stamina bar and stance hip stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -28,7 +33,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** MoveClip.phaseStep refuses a finite dt whose phase step overflows; not covered by passes 1 to 33.
 **Roasted:** A huge finite dt made v / stride * stepDt infinite and the phase became NaN.
 **Fixed:** phaseStep returns the current phase when the step is non-finite.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round02.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `90fad383`. Proof under `captures/movement-audit-pass34/round-02/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round02.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `58c86248`. Proof under `captures/movement-audit-pass34/round-02/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the movement pose, clip phase, stamina bar and stance hip stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -36,7 +41,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** SprintStamina.step clamps a stored state.value above 1 to 1; not covered by passes 1 to 33.
 **Roasted:** A stored value above full reported more than a full bar and drained past it.
 **Fixed:** step clamps state.value above 1 to 1 before the sprint branch.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round03.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `90fad383`. Proof under `captures/movement-audit-pass34/round-03/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round03.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `58c86248`. Proof under `captures/movement-audit-pass34/round-03/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the movement pose, clip phase, stamina bar and stance hip stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -44,7 +49,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** SprintStamina.spend clamps a stored state.value above 1 to 1; not covered by passes 1 to 33.
 **Roasted:** A stored value above full kept the bar above 100% while a held action drained.
 **Fixed:** spend clamps state.value above 1 to 1 before the drain branch.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round04.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `90fad383`. Proof under `captures/movement-audit-pass34/round-04/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round04.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `58c86248`. Proof under `captures/movement-audit-pass34/round-04/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the movement pose, clip phase, stamina bar and stance hip stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
@@ -52,7 +57,46 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 **New in pass 34:** StancePoseRunner.applyPose sanitizes a corrupted live HipHeight; not covered by passes 1 to 33.
 **Roasted:** A non-number, NaN or infinite live HipHeight errored on the target subtraction.
 **Fixed:** applyPose reads liveHip and treats a non-number or non-finite value as needing the target.
-**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round05.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `90fad383`. Proof under `captures/movement-audit-pass34/round-05/`.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round05.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `58c86248`. Proof under `captures/movement-audit-pass34/round-05/`.
 **Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the movement pose, clip phase, stamina bar and stance hip stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
 **New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
 
+### Round 06 - Parkour.step
+**New in pass 34:** Parkour.step replaces a non-table input with an empty table; not covered by passes 1 to 33.
+**Roasted:** A number, string or boolean input errored on input.sprint before the field guards.
+**Fixed:** step replaces a non-table input with an empty table before reading input fields.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round06.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `12116d9a`. Proof under `captures/movement-audit-pass34/round-06/`.
+**Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the parkour plan and foot IK stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
+**New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
+
+### Round 07 - Parkour.step
+**New in pass 34:** Parkour.step returns an off plan for a non-table state; not covered by passes 1 to 33.
+**Roasted:** A non-table state errored on state.mode before any field guard.
+**Fixed:** step returns an off plan with the walk speed and grounded jump flag for a non-table state.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round07.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `12116d9a`. Proof under `captures/movement-audit-pass34/round-07/`.
+**Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the parkour plan and foot IK stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
+**New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
+
+### Round 08 - FootIK.step
+**New in pass 34:** FootIK.step requires BasePart root, foot and torso; not covered by passes 1 to 33.
+**Roasted:** A Folder rig part passed the Parent check and errored on Position.
+**Fixed:** step requires root, foot and torso to be BaseParts before reading positions.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round08.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `12116d9a`. Proof under `captures/movement-audit-pass34/round-08/`.
+**Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the parkour plan and foot IK stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
+**New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
+
+### Round 09 - FootIK.planted
+**New in pass 34:** FootIK.planted treats a non-boolean airborne flag as airborne; not covered by passes 1 to 33.
+**Roasted:** A nil or string airborne flag was not normalized and could plant the foot.
+**Fixed:** planted sets a non-boolean airborne flag to true before the return compare.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round09.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `12116d9a`. Proof under `captures/movement-audit-pass34/round-09/`.
+**Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the parkour plan and foot IK stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
+**New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.
+
+### Round 10 - FootIK.step
+**New in pass 34:** FootIK.step sanitizes a non-table state.filter; not covered by passes 1 to 33.
+**Roasted:** A string or number state.filter errored on FilterDescendantsInstances.
+**Fixed:** step passes an empty table when state.filter is not a table.
+**Verified:** TEST ONLY. Test `scripts/test/test_movement_pass34_round10.py` failed first on old source, then passed after the fix; BETA and map copy byte-identical; `python3 scripts/baseline.py verify` prints `BASELINE OK`. Fix commit `12116d9a`. Proof under `captures/movement-audit-pass34/round-10/`.
+**Play check:** Walk, sprint, jump, crouch and prone with a bad probe; the parkour plan and foot IK stay finite. Check lean into turn, knee lift, stride, planted feet and reversal in clips 8865 to 8868.
+**New problems:** No round marked done; real Studio Play frames are owed; 0 Studio Play frames.

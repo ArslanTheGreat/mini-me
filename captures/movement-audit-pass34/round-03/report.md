@@ -1,6 +1,6 @@
 # Movement audit pass 34 round 03 (TEST ONLY)
 
-Fix commit: 90fad383
+Fix commit: 58c86248
 
 Round 03: SprintStamina.step - SprintStamina.step clamps a stored state.value above 1 to 1. Fault: A stored value above full reported more than a full bar and drained past it. Fix: step clamps state.value above 1 to 1 before the sprint branch. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

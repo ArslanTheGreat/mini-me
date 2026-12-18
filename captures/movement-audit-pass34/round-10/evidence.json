@@ -1,0 +1,10 @@
+{
+ "pass": 34,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "12116d9a",
+ "test": "scripts/test/test_movement_pass34_round10.py",
+ "fix": {
+  "FootIK.step": "FootIK.step sanitizes a non-table state.filter."
+ }
+}

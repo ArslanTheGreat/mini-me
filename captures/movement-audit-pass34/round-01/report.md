@@ -1,6 +1,6 @@
 # Movement audit pass 34 round 01 (TEST ONLY)
 
-Fix commit: 90fad383
+Fix commit: 58c86248
 
 Round 01: MovePose.step - MovePose.step clamps a finite negative stored state.speed to 0. Fault: A finite negative stored state.speed stayed negative and the pose eased up from a backwards speed. Fix: step clamps a negative stored state.speed to 0 before the ease. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

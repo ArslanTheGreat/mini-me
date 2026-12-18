@@ -5,5 +5,5 @@ Ran 2 tests
 OK
 baseline.py verify -> BASELINE OK
 map copy byte-identical: SprintStamina.spend
-fix commit: 90fad383
+fix commit: 58c86248
 TEST ONLY, 0 Studio Play frames

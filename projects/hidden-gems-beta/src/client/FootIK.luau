@@ -69,6 +69,7 @@ function FootIK.planted(weight: number, reason: string?, airborne: boolean): boo
 	if type(weight) ~= "number" or weight ~= weight or math.abs(weight) == math.huge then
 		weight = 0
 	end
+	if type(airborne) ~= "boolean" then airborne = true end
 	return weight > 0 and reason == "flat" and not airborne
 end
 
@@ -134,6 +135,9 @@ function FootIK.step(state, leg, dt: number): boolean
 	if not (root and foot and torso and foot.Parent and torso.Parent) then
 		return false
 	end
+	if not (root:IsA("BasePart") and foot:IsA("BasePart") and torso:IsA("BasePart")) then
+		return false
+	end
 	local control = state[leg.name .. "Control"]
 	local target = state[leg.name .. "Target"]
 	local attachment = state[leg.name .. "Attachment"]
@@ -156,7 +160,7 @@ function FootIK.step(state, leg, dt: number): boolean
 
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = state.filter
+	params.FilterDescendantsInstances = if type(state.filter) == "table" then state.filter else {} end
 	params.IgnoreWater = true
 	params.RespectCanCollide = true
 	local hit = workspace:Raycast(origin, dir * length, params)
