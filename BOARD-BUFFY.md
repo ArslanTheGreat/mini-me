@@ -1,5 +1,11 @@
 ### [2026-12-18 02:23 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 20: page title dark stroke and pass 12 guard (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round20.py` failed first then passed; BETA fix: pageTitle now gets a dark 23,19,16 text stroke at 0.5 and the pass 12 guard checks parity, static rules, stone colours and all 20 round tests. Map copy matches; proof `captures/card-audit-pass12/round-20/proof.md`. 0 Studio Play frames; passes 1-11 untouched; other headers, mounts, detail layout and companion untouched.
+
+### [2026-12-18 02:23 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 19: back shadow top line (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round19.py` failed first then passed; BETA fix: a quiet 1 px neutral stone Back shadow top line now pairs with the shadow base inside the floating card shadow. Map copy matches; proof `captures/card-audit-pass12/round-19/proof.md`. 0 Studio Play frames; passes 1-11 untouched; card holder, billboard size, trail and B toggle untouched; cardsOn stays false.
