@@ -165,6 +165,7 @@ end
 -- flags only: distance to the front face, height above the feet, clear air above the top, flat top and
 -- floor behind. It never reads the rig, HipHeight or any body part, and it never writes the world.
 local function forwardHeld(hum)
+	if typeof(hum) ~= "Instance" then return false end
 	local moveMag = hum.MoveDirection.Magnitude; if type(moveMag) ~= "number" or moveMag ~= moveMag or math.abs(moveMag) == math.huge then moveMag = 0 end
 	return moveMag > 0.1
 		or UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up)
@@ -183,13 +184,14 @@ local wallProbeCache = nil
 local wallProbeAt = 0
 
 local function paramsFor(character: Model): RaycastParams
+	if typeof(character) ~= "Instance" then character = nil end
 	if probeParams and probeParamsChar == character then
 		return probeParams
 	end
 	probeParamsChar = character
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { character }
+	params.FilterDescendantsInstances = if character then { character } else {}
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
 	probeParams = params
@@ -376,6 +378,7 @@ end
 
 -- PASS 308: the no-backward-sprint check from plans/FEEL-PASS.md.
 local function sprintAllowed(hum)
+	if typeof(hum) ~= "Instance" then return true end
 	local camera = workspace.CurrentCamera
 	if not camera then
 		return true
@@ -440,6 +443,7 @@ local function writeStamina()
 end
 
 local function writeAttributes(hum, speed)
+	if typeof(hum) ~= "Instance" then return end
 	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge or speed < 0 then speed = 0 end; writeStamina()
 	if lastSprint ~= active then
 		lastSprint = active
