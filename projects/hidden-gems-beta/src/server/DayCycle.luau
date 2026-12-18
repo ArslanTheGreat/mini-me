@@ -59,6 +59,9 @@ end
 
 -- The light for any hour, as plain numbers, so a test can read it without a running game.
 function DayCycle.preset(hour)
+	if type(hour) ~= "number" and type(hour) ~= "string" then
+		hour = 0
+	end
 	local h = tonumber(hour) or 0
 	if h ~= h or h == math.huge or h == -math.huge then
 		h = 0
@@ -226,7 +229,11 @@ function DayCycle.start()
 	running = true
 	workspace:SetAttribute("HG_DayCycle", true)
 	-- begin at eight in the morning, not at dusk: the first thing a player sees is a lit village
-	local startHour = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE)) or 8.0
+	local rawHold = workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE)
+	if type(rawHold) ~= "number" and type(rawHold) ~= "string" then
+		rawHold = nil
+	end
+	local startHour = tonumber(rawHold) or 8.0
 	if startHour ~= startHour or startHour == math.huge or startHour == -math.huge then
 		startHour = 8.0
 	end

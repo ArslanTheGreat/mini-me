@@ -493,6 +493,9 @@ function Claim.restorePlots()
 end
 
 function Claim.claim(player: Player, plot)
+	if not player or typeof(player) ~= "Instance" or type(plot) ~= "table" then
+		return false
+	end
 	if plot.owner and plot.owner ~= player.UserId then
 		return false
 	end

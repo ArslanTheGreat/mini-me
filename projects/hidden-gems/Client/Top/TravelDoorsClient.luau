@@ -22,6 +22,7 @@ local function wording(): string
 end
 
 local function showLine(text: string)
+	local shown = if type(text) == "string" then text else FALLBACK
 	local old = playerGui:FindFirstChild("HG_TravelLine")
 	if old then
 		old:Destroy() -- this is our own label from a moment ago, not world content
@@ -42,7 +43,7 @@ local function showLine(text: string)
 	label.Font = Enum.Font.GothamBold
 	label.TextScaled = true
 	label.TextColor3 = Color3.fromRGB(240, 226, 200)
-	label.Text = text
+	label.Text = shown
 	label.Parent = gui
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0.25, 0)

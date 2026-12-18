@@ -166,7 +166,7 @@ local function bindCamera()
 		viewportConnection = nil
 	end
 	boundCamera = camera
-	if camera then
+	if camera and camera.GetPropertyChangedSignal then
 		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
 			card.Size = UDim2.fromOffset(cardWidth(), 132)
 		end)

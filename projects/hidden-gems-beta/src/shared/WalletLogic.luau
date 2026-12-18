@@ -34,7 +34,11 @@ function WalletLogic.balance(wallet: { [string]: number }, kind: string): number
 	if wallet[kind] == nil then
 		return 0
 	end
-	return wallet[kind] or 0
+	local raw = wallet[kind]
+	if type(raw) ~= "number" or raw ~= raw or raw == math.huge or raw == -math.huge then
+		return 0
+	end
+	return raw
 end
 
 -- Add a whole, positive amount. Returns ok and the new balance.

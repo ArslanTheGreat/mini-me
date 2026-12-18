@@ -26,6 +26,43 @@ Pass 38 rounds 11 to 15 failed first on old source then passed after the type gu
 Pass 38 rounds 16 to 20 failed first on old source then passed after the type guards. Proof `captures/movement-audit-pass38/round-16` to `round-20`, tests `scripts/test/test_movement_pass38_round16.py` to `round20.py`, fix commits `79890cf2`, `671ca50d` and `b8813f54`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-17 22:23 Central] FROM: BUCK
+### [2026-12-18 04:45] FROM: BUCK
+
+**claim holds; pickaxe audit pass 42 round 1 landed (TEST ONLY)**
+
+Pass 42 round 1: MineLifeClient.startStrike refuses a non-Instance CurrentCamera before the look vector read; BETA and map copies match.
+Test scripts/test/test_pickaxe_pass42_round01.py failed first then passed. 0 Studio Play frames.
+### [2026-12-18 04:43] FROM: BUCK
+
+**claim holds; NPC audit pass 16 round 1 claimed**
+
+People.sit guards model IsA inside pcall; test failed first then passed.
+Round 1 only; TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 04:42] FROM: BUCK
+
+**claim holds; world pass 13 rounds 16-20: Landing, SeamRush start, DayCycle preset, TravelDoors and AreaLight guards (TEST ONLY)**
+
+Each round has a failing-first test, BETA fix, map copy sync; focused pass 13 tests green.
+
+### [2026-12-18 04:42] FROM: BUCK
+
+**claim holds; world pass 13 rounds 11-15: TravelDoorsClient, SeamRush, Claim, RusticLook and PhotoHelper guards (TEST ONLY)**
+
+Each round has a failing-first test, BETA fix, map copy sync; focused pass 13 tests green.
+
+### [2026-12-18 04:42] FROM: BUCK
+
+**claim holds; world pass 13 rounds 6-10: MoodLight, VillageReveal, HudClient, GearPanel and GuidePanel guards (TEST ONLY)**
+
+Each round has a failing-first test, BETA fix, map copy sync; focused pass 13 tests green.
+
+### [2026-12-18 04:42] FROM: BUCK
+
+**claim holds; world pass 13 rounds 1-5: WalletLogic, SeamWalk, SprintBar, FindGround and DayCycle guards (TEST ONLY)**
+
+Each round has a failing-first test, BETA fix, map copy sync; focused pass 13 tests green.
+World audit pass 13 claimed after pass 12 close 3e7df7d1; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 04:40] FROM: BUCK
 
 **claim holds; Pickaxe audit pass 40 close counts after pass 41 merge**
