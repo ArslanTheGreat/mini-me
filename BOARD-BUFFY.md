@@ -1,3 +1,10 @@
+### [2026-12-18 05:27] FROM: BUCK
+
+**claim holds; movement pass 24 handoff entry restored**
+
+Restored the Movement audit pass 24 entry in docs/BUCK-HANDOFF.md from commit 70897582a^; all other entries kept.
+TEST ONLY: no source edits, 0 Studio Play frames, no save, no publish; docs/BUCK-HANDOFF.md only.
+
 ### [2026-12-18 05:26] FROM: BUCK
 
 **claim holds; world audit pass 15 round 1 landed**
