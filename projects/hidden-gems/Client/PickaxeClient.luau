@@ -38,6 +38,10 @@ local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChi
 local Pickaxe = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Pickaxe"))
 local PickaxeCarry = require(script.Parent:WaitForChild("PickaxeCarry"))
 
+-- Pass 54 round 20: a malformed target size must not reach the fit log format.
+if type(PickaxeTiers.TARGET_STUDS) ~= "number" or PickaxeTiers.TARGET_STUDS ~= PickaxeTiers.TARGET_STUDS or math.abs(PickaxeTiers.TARGET_STUDS) == math.huge or PickaxeTiers.TARGET_STUDS <= 0 then
+	PickaxeTiers.TARGET_STUDS = 3.3
+end
 local TARGET_STUDS = PickaxeTiers.TARGET_STUDS
 
 local hud = Instance.new("ScreenGui")

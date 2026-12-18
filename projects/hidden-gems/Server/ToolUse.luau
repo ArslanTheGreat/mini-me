@@ -231,7 +231,8 @@ local function onUse(player, id)
 		return
 	end
 	local job = JOBS[id]
-	if not job then
+	-- Pass 54 round 05: a malformed job entry must not be called.
+	if type(job) ~= "function" then
 		return
 	end
 	if job(player, tool) then
@@ -271,10 +272,13 @@ function ToolUse.start()
 	-- Pass 22 round 19: a failed setup must not leave ToolUse marked started with no connection.
 	started = true
 	remote.OnServerEvent:Connect(onUse)
-	Players.PlayerRemoving:Connect(function(player)
-		lastUse[player] = nil
-		useTokens[player] = nil
-	end)
+	-- Pass 54 round 04: a minimal test place may not expose PlayerRemoving.
+	if Players.PlayerRemoving then
+		Players.PlayerRemoving:Connect(function(player)
+			lastUse[player] = nil
+			useTokens[player] = nil
+		end)
+	end
 	-- Pass 43 round 7: a non-table Tools.IDS must not reach table.concat.
 	local idList = if type(Tools.IDS) == "table" then Tools.IDS else {}
 	-- Pass 51 round 19: non-string tool ids must not reach table.concat.
