@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 19,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round19.py",
+ "fix": {
+  "DeepGates.saveToast Took player and text with no guard before the Save pcall and toast call.": "DeepGates.saveToast Returns unless player is an Instance and text is a string."
+ }
+}

@@ -167,6 +167,9 @@ end
 
 -- One sound per creature, played only when it is not already playing, so a call cannot stack.
 local function callSound(model, anchor)
+	if typeof(model) ~= "Instance" then
+		return nil
+	end
 	local holder = model:FindFirstChild("HGCall")
 	if holder and holder:IsA("Sound") then
 		return holder
@@ -258,6 +261,13 @@ end
 
 -- A creature never leaves its own area: the target is clamped to `range` of home, measured flat.
 local function inArea(home, point, range)
+	if typeof(home) ~= "Vector3" or typeof(point) ~= "Vector3" or type(range) ~= "number" or range ~= range or math.abs(range) == math.huge or range < 0
+		or home.X ~= home.X or home.Y ~= home.Y or home.Z ~= home.Z
+		or point.X ~= point.X or point.Y ~= point.Y or point.Z ~= point.Z
+		or math.abs(home.X) == math.huge or math.abs(home.Y) == math.huge or math.abs(home.Z) == math.huge
+		or math.abs(point.X) == math.huge or math.abs(point.Y) == math.huge or math.abs(point.Z) == math.huge then
+		return point
+	end
 	local flat = Vector2.new(point.X - home.X, point.Z - home.Z)
 	if flat.Magnitude <= range then
 		return point
@@ -347,6 +357,12 @@ local function collect()
 end
 
 local function step(entry, dt, now)
+	if type(entry) ~= "table" or typeof(entry.model) ~= "Instance" then
+		return
+	end
+	if type(entry.kind) ~= "table" then
+		return
+	end
 	local model = entry.model
 	if not model.Parent or entry.quiet then
 		return

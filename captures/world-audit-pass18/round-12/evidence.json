@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round12.py",
+ "fix": {
+  "Clutter.bx Created a Part and assigned name, cf, size, colour, material and folder with no guard.": "Clutter.bx Returns nil unless the name, cf, size, colour, material and folder types are valid."
+ }
+}

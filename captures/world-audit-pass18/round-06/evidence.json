@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 6,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round06.py",
+ "fix": {
+  "RusticLook.ropeBridge Took cf, length and parent with no guard and assigned fields on a nil deck, so a bad length or failed part errored.": "RusticLook.ropeBridge Returns unless cf is a CFrame, length is a finite number and parent is an Instance, and returns if the bridge folder or deck is nil."
+ }
+}

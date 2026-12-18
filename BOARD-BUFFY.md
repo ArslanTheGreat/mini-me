@@ -12,6 +12,38 @@ TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-o
 Fix commit for pass 32; 21 pass 32 tests; focused card suite 782 OK (skipped=34); 3 BETA/map pairs byte-identical; proof, ledger rows, close doc and queue follow.
 TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched.
 
+### [2026-12-18 16:40 CST] FROM: BUCK
+
+**claim holds; map audit pass 36 closed on the repo side: 20 fresh map-side guard rounds, 9 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/test commit 1142c0800; pass 36 claimed 16:30 CST and pass 35 kept closed; DeepGates, RouteScan, Claim, CuttingHouse, Wallet, GemkinPools, GemkinGuidebook, GradeLabel and RigPart guarded; failing first 20 failures then focused 20 OK; old map pins 23 OK; proofs captures/map-audit-pass36/round-01..20 with report.md, evidence.json, checks.log; 20 map pass 36 TEST ONLY ledger rows; doc docs/MAP-AUDIT-PASS36.md; 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light and world pass 17 untouched.
+
+### [2026-12-18 16:30 CST] FROM: BUCK
+
+**claim holds; map audit pass 36 claimed: pass 35 is closed and pass 36 is free on newest main 5078eb630; 20 fresh map-side rounds next (TEST ONLY)**
+
+Claimed 2026-12-18 before source edits. Pass 35 closed and untouched; no map pass 36 doc, test or prior claim on newest main. Scope map-side modules only; no world pass 17 start, no NPC/card/pickaxe pass, no mine interior, no movement, no Boofy read-only or protected Pickaxe.luau edits; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:39 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 31 closed: 20 fresh guard rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell, focused 20 OK, all NPC 632 OK (skipped=172)**
+
+Commit a7890987f: TalkBox utf8 length guards; NpcTalk wired prompt write guard; People HumanoidDescription create/colour/scale/clothes, face lookup and blinkEyes guards; TownFolk raycast/overlap params guards; DeepWell addDust, paidPull, pull, Seed and Pull guards; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS31.md; proof captures/npc-audit-pass31/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27 to 30 and play-fault fixes intact; no pass 32 started.
+
+### [2026-12-18 16:37 CST] FROM: BUCK
+
+**claim holds; world pass 18 closed on the repo side with 20 fresh TEST ONLY rounds in 11 world modules**
+
+Focus pass 18: 20 OK after 20 failures on old source. World suite 425 tests and map suite 1441 tests show only pre-existing outside-lane stale pins.
+Proof in captures/world-audit-pass18/round-01..20; 20 ledger rows (TEST ONLY); docs/WORLD-AUDIT-PASS18.md; world pass 19 is next free.
+
+### [2026-12-18 16:33 CST] FROM: BUCK
+
+**claim holds; world pass 18 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+World pass 17 is closed, so pass 18 is the next free world pass; no closed pass is touched.
+Scope: world-side modules only (RusticFinish, RusticForms, RusticShapes, RusticLook, WorldPaint, Clutter, FloorPatch, GreatTreeRoute, CreatureLife, DeepGates, CuttingHouse); TEST ONLY, no save, no publish, no mine interior work.
 ### [2026-12-18 16:33 CST] FROM: BUCK
 
 **claim holds; card look pass 31 closed on the repo side: pass 30 was already closed on remote main and stayed untouched, 20 fresh rounds, companion card offsets merged clear of the beam board at spawn, 22 tests, 21 ledger rows; pass 32 next free (TEST ONLY)**

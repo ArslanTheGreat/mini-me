@@ -91,6 +91,9 @@ end
 
 -- Cut one core. Returns ok and a short result line.
 function CuttingHouse.cut(player)
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false, "no player"
+	end
 	if typeof(player) ~= "Instance" then
 		return false, "no player"
 	end
@@ -183,7 +186,7 @@ function CuttingHouse.build(solidGroundY)
 	holder.Name = "HG_CuttingHouse"
 	holder.Parent = workspace
 
-	local y = solidGroundY or 4
+	local y = safeNumber(solidGroundY, 4)
 	local base = CFrame.new(4148, y, 764)
 	local wood = Color3.fromRGB(126, 94, 64)
 	local dark = Color3.fromRGB(96, 70, 48)
