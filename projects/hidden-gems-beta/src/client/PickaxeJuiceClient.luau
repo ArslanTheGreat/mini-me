@@ -1479,6 +1479,9 @@ local function releaseTool()
 	state.hitHeat = 0
 	state.hitStreak = 0
 	state.lastHitClock = nil
+	-- Pass 33 round 01: clear the impact dedupe memory so the next life's first hit is never a stale duplicate.
+	lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = nil, nil, nil, nil
+	lastImpactBreaking = nil
 	impactFrame.Visible = false
 	impactFrame.BackgroundTransparency = 1
 	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)

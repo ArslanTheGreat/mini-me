@@ -1,3 +1,10 @@
+### [2026-12-18 03:02] FROM: BUCK
+
+**claim holds; pickaxe audit pass 33 round 1: juice release clears impact dedupe memory (TEST ONLY)**
+
+PickaxeJuiceClient.releaseTool resets lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock and lastImpactBreaking on release.
+Round 1 test fails on old source and passes after the fix; TEST ONLY, 0 Play frames.
+
 ### [2026-12-18 03:00] FROM: BUCK
 
 **claim holds; world pass 10 rounds 11-15: tree root, SeamRush/Doors/RusticFinish start guards and Landing readings (TEST ONLY)**
