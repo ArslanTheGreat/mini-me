@@ -5,6 +5,32 @@
 Commit a7890987f: TalkBox utf8 length guards; NpcTalk wired prompt write guard; People HumanoidDescription create/colour/scale/clothes, face lookup and blinkEyes guards; TownFolk raycast/overlap params guards; DeepWell addDust, paidPull, pull, Seed and Pull guards; BETA+map byte-identical.
 Doc docs/NPC-AUDIT-PASS31.md; proof captures/npc-audit-pass31/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27 to 30 and play-fault fixes intact; no pass 32 started.
 
+### [2026-12-18 16:37 CST] FROM: BUCK
+
+**claim holds; world pass 18 closed on the repo side with 20 fresh TEST ONLY rounds in 11 world modules**
+
+Focus pass 18: 20 OK after 20 failures on old source. World suite 425 tests and map suite 1441 tests show only pre-existing outside-lane stale pins.
+Proof in captures/world-audit-pass18/round-01..20; 20 ledger rows (TEST ONLY); docs/WORLD-AUDIT-PASS18.md; world pass 19 is next free.
+
+### [2026-12-18 16:33 CST] FROM: BUCK
+
+**claim holds; world pass 18 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+World pass 17 is closed, so pass 18 is the next free world pass; no closed pass is touched.
+Scope: world-side modules only (RusticFinish, RusticForms, RusticShapes, RusticLook, WorldPaint, Clutter, FloorPatch, GreatTreeRoute, CreatureLife, DeepGates, CuttingHouse); TEST ONLY, no save, no publish, no mine interior work.
+### [2026-12-18 16:33 CST] FROM: BUCK
+
+**claim holds; card look pass 31 closed on the repo side: pass 30 was already closed on remote main and stayed untouched, 20 fresh rounds, companion card offsets merged clear of the beam board at spawn, 22 tests, 21 ledger rows; pass 32 next free (TEST ONLY)**
+
+docs/CARD-AUDIT-PASS31.md closes pass 31; fix commit dd19b2d67, renumber 9ca320ace, merge 07ea24351; failing first 22 failures; focused pass 31 22 OK; focused card suite 761 OK (skipped=34); proof_ledger.py --check clean (TEST ONLY: 4216 rows); queue_check.py QUEUE OK; three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; TahaLaptop Play checklist items 74-76 owed (plus pass 30 items 74-78).
+
+### [2026-12-18 16:30 CST] FROM: BUCK
+
+**claim holds; card look pass 31: 20 fresh rounds on the whole card flow, companion card offsets merged clear of the town beam board at spawn, remote pass 30 kept untouched (TEST ONLY)**
+
+Fix commit dd19b2d67; remote pass 30 close-out 735294487 kept; 22 pass 31 tests; focused card suite 761 OK (skipped=34); 3 BETA/map pairs byte-identical; proof, ledger rows, close doc and queue follow.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched.
 ### [2026-12-18 16:34 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 30 closed: 20 fresh guard rounds on People, TalkBox, NpcTalk, DeepWell and TownFolk, focused 20 OK, all NPC 612 OK (skipped=172)**

@@ -54,7 +54,7 @@ local function distToSegment(p, a, b)
 end
 
 local function blocked(pos)
-	if typeof(pos) ~= "Vector3" then
+	if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
 		return true
 	end
 	for _, c in ipairs(corridors) do
@@ -75,6 +75,9 @@ local function blocked(pos)
 end
 
 local function bx(name, cf, size, colour, material, collide)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -391,7 +394,7 @@ local function groundTop(x, z, fromY)
 end
 
 local function clusterOn(fn, pos, face, s, seat, ...)
-	if type(fn) ~= "function" or typeof(pos) ~= "Vector3" then
+	if type(fn) ~= "function" or typeof(pos) ~= "Vector3" or type(face) ~= "number" or face ~= face or math.abs(face) == math.huge then
 		return 0
 	end
 	if blocked(pos) then

@@ -1,0 +1,10 @@
+{
+ "pass": 18,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "111e91e44",
+ "test": "scripts/test/test_world_pass18_round20.py",
+ "fix": {
+  "CuttingHouse.build Used solidGroundY or 4 straight in CFrame.new, so a non-number or NaN value errored or poisoned the house base.": "CuttingHouse.build Uses safeNumber(solidGroundY, 4) for the house base height."
+ }
+}
