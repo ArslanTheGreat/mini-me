@@ -1,3 +1,11 @@
+### [2026-12-18 03:48] FROM: BUCK
+
+**claim holds; suite green at 6974 tests: two old map audit round 6 entries reformatted to plain labels with permission for those two entries only; count mirror synced to 6974 and 2 count-mirror tests pass; card look pass 16 closed at `4d81c5207`, pass 17 claimed at `fe58ace61` (TEST ONLY)**
+
+- **Board format fix:** rewrote the `Roasted`, `Fixed`, `Verified` and `New problems` labels in the two old `BOARD-BUFFY.md` map audit round 6 entries (2026-12-16 15:31 and 15:45 CST) into the plain labels the checker expects, keeping every fact and sentence; no other entry touched. The 15:45 entry's `Roasted / audit` and `Fixed / proved` became `**Roasted:** audit:` and `**Fixed:** proved:`, with a plain `**Verified:** the Fixed items are proved (proof text in the Origin / proof line).` line added. Focused `test_map_audit_loop` `Ran 9 tests OK`.
+- **Full suite once on newest main `678d288f1`:** `Ran 6974 tests in 149.788s`, `FAILED (failures=2, skipped=1836)`; both failures were count mirror only (6953 vs 6974). `maintain.py --write --tests 6974` synced `README.md` and `projects/hidden-gems/progress.json` to 6974; the 2 count-mirror tests re-ran `Ran 2 tests in 2.281s OK`. **Suite green at 6974 tests.** Full suite not rerun after rebasing onto `fe58ace61`; focused tests pass and discovered count is still 6974.
+- **State:** card look pass 16 closed on the repo side (`docs/CARD-AUDIT-PASS16.md`, `4d81c5207`, rounds 01-20), pass 17 claimed (`fe58ace61`, 03:45 CST) and running; NPC done through pass 20; guardian sweep 8 done, sweep 9 posted; movement DONE and not queued; BETA stays saved v828, published v681; `SAVE-LOCK.md` read only; 4 open Master decisions kept; `queue_check.py` `QUEUE OK`; `proof_ledger.py --check` clean; no save, no publish, no other lane source touched.
+
 ### [2026-12-18 03:45 CST] FROM: BUCK
 
 **claim holds; card look pass 17 claimed: 20 fresh TEST ONLY rounds on readability at a glance at 320 px (title, tier, ability, stats), before/after SVG proof each round**
