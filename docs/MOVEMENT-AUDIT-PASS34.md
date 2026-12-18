@@ -200,7 +200,7 @@ Pass 34 runs on `main` after the closed pass 33 (`77103df9`, `b23f7509`, `897647
 
 **Stale pins updated:** `scripts/test/test_movement_pass24.py`, `scripts/test/test_movement_pass25_round09.py`, `scripts/test/test_movement_pass25_round20.py`.
 
-**Full suite and maintain:** `python3 scripts/maintain.py --check` was run at close; `maintain.py --write` was not run because the full suite is not green (outside-lane failures remain), so the README/progress count mirror was not changed.
+**Full suite and maintain:** `python3 scripts/maintain.py --check` was run at close: `Ran 5581 tests ... FAILED (failures=7, skipped=1836)` with Pillow missing. The 7 failures are outside this lane (including world pass 7 round 16, count mirrors and board/standing checks); `maintain.py --write` was not run because the full suite is not green, so the README/progress count mirror was not changed.
 
 **State coverage:** idle/walk/sprint stamina via `SprintStamina.step`/`spend` (rounds 03-04); pose easing/defer flags via `MovePose.step` (rounds 01 and 18); clip phase via `MoveClip.phaseStep` (round 02); stance hip via `StancePoseRunner.applyPose` (round 05); parkour plan via `Parkour.step` (rounds 06-07); foot IK via `FootIK.step`/`planted`/`plan` (rounds 08-12); sprint arms proof rounding via `MoveFeel.publishArms` (round 13); parkour plan write, vault probe, sprint dead health and jump bind via `PlayerMoves` (rounds 14-17); sprint wind counters via `SprintWind.setGaleRate`/`startBurst` (rounds 19-20). No state is marked done; Play proof is still owed.
 
