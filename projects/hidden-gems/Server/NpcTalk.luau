@@ -420,9 +420,15 @@ function NpcTalk.start()
 		remote = nil
 	end
 	if not remote then
-		remote = Instance.new("RemoteEvent")
-		remote.Name = NpcTalk.REMOTE
-		remote.Parent = ReplicatedStorage
+		-- Pass 27 round 06: guard creating, naming and attaching the new remote inside pcall.
+		local okMakeRemote = pcall(function()
+			remote = Instance.new("RemoteEvent")
+			remote.Name = NpcTalk.REMOTE
+			remote.Parent = ReplicatedStorage
+		end)
+		if not okMakeRemote then
+			remote = nil
+		end
 	end
 
 	activeRemote = remote
@@ -440,6 +446,8 @@ function NpcTalk.start()
 		remoteWired = true
 		if not playersWired and Players.PlayerRemoving and Players.PlayerRemoving.Connect then
 			playersWired = true
+			-- Pass 27 round 07: guard the PlayerRemoving connection inside pcall.
+			local okPlayerRemoving = pcall(function()
 			Players.PlayerRemoving:Connect(function(player)
 				local previous = last[player]
 				if previous and previous.who and previous.who.Parent then
@@ -459,6 +467,7 @@ function NpcTalk.start()
 					end)
 				end
 				last[player] = nil
+			end)
 			end)
 		end
 		-- Pass 19 round 11: guard the OnServerEvent connect inside pcall.
@@ -529,9 +538,12 @@ function NpcTalk.start()
 				end
 			end
 			local children = {}
+			-- Pass 27 round 08: guard the child list scan inside pcall.
+			local okChildren = pcall(function()
 			for _, child in ipairs(model:GetChildren()) do
 				table.insert(children, child)
 			end
+			end)
 			for _, child in ipairs(children) do
 				-- Pass 26 round 06: guard the child prompt Name read inside pcall.
 				local okChildName, isPromptChild = pcall(function()
@@ -549,10 +561,16 @@ function NpcTalk.start()
 						if prompt == nil then
 							prompt = child
 						else
-							child:Destroy()
+							-- Pass 27 round 09: guard the duplicate child prompt destroy inside pcall.
+							pcall(function()
+								child:Destroy()
+							end)
 						end
 					else
-						child:Destroy()
+						-- Pass 27 round 09: guard the invalid child prompt destroy inside pcall.
+						pcall(function()
+							child:Destroy()
+						end)
 					end
 				end
 			end
@@ -590,7 +608,11 @@ function NpcTalk.start()
 					pcall(function()
 						d.Parent = model
 					end)
-					if d.Parent == model then
+					-- Pass 27 round 10: guard the reattach check inside pcall.
+					local okReattach, reattached = pcall(function()
+						return d.Parent == model
+					end)
+					if okReattach and reattached then
 						prompt = d
 					else
 						pcall(function()

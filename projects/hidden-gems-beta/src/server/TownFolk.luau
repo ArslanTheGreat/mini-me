@@ -653,13 +653,23 @@ function TownFolk.start()
 	end
 	builtFolder = holder
 
-	cacheDoors()
+	-- Pass 27 round 16: guard the door cache call inside pcall.
+	pcall(function()
+		cacheDoors()
+	end)
 	local occupied = { { x = 4000, z = 812 } }
 	local built = 0
 
 	for pass = 1, 2 do
 	for _, cfg in ipairs(FOLK) do
-		if (pass == 1) == (cfg.loop ~= nil) then
+		-- Pass 27 round 17: guard the pass cfg.loop condition inside pcall.
+		local okPass, passMatch = pcall(function()
+			if (pass == 1) == (cfg.loop ~= nil) then
+				return true
+			end
+			return false
+		end)
+		if okPass and passMatch then
 		-- Pass 26 round 16: guard the cfg coordinate reads inside pcall.
 		local okXZ, x, z = pcall(function()
 			local x, z = cfg.x, cfg.z

@@ -306,14 +306,20 @@ local function build()
 	end)
 
 	-- a tap outside the box: a full screen catcher BEHIND the box, so the box is never under its own catcher
-	catcher = Instance.new("TextButton")
-	catcher.Name = "HG_TalkCatcher"
-	catcher.BackgroundTransparency = 1
-	catcher.Text = ""
-	catcher.Size = UDim2.fromScale(1, 1)
-	catcher.ZIndex = 1
-	catcher.Visible = false
-	catcher.Parent = screen
+	-- Pass 27 round 02: guard creating, naming and attaching the catcher inside pcall.
+	local okCatcher = pcall(function()
+		catcher = Instance.new("TextButton")
+		catcher.Name = "HG_TalkCatcher"
+		catcher.BackgroundTransparency = 1
+		catcher.Text = ""
+		catcher.Size = UDim2.fromScale(1, 1)
+		catcher.ZIndex = 1
+		catcher.Visible = false
+		catcher.Parent = screen
+	end)
+	if not okCatcher then
+		catcher = nil
+	end
 	-- Pass 25 round 01: guard the catcher close connection inside pcall.
 	pcall(function()
 		catcher.Activated:Connect(TalkBox.hide)
@@ -330,25 +336,34 @@ local function build()
 	pcall(function()
 		box.Parent = screen
 	end)
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 10)
-	corner.Parent = box
-	local stroke = Instance.new("UIStroke")
-	stroke.Color = Color3.fromRGB(186, 146, 84)
-	stroke.Parent = box
+	-- Pass 27 round 03: guard creating and attaching the box decorations inside pcall.
+	local okDecor = pcall(function()
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0, 10)
+		corner.Parent = box
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = Color3.fromRGB(186, 146, 84)
+		stroke.Parent = box
+	end)
 
-	who = Instance.new("TextLabel")
-	who.Name = "Who"
-	who.BackgroundTransparency = 1
-	who.Position = UDim2.new(0, 12, 0, 6)
-	who.Size = UDim2.new(1, -(CloseButton.W + CloseButton.INSET * 2 + 12), 0, 26)
-	who.Font = FONT
-	who.TextSize = TEXT
-	who.TextXAlignment = Enum.TextXAlignment.Left
-	who.TextColor3 = Color3.fromRGB(255, 196, 96)
-	who.ZIndex = 3
-	who.Text = ""
-	who.Parent = box
+	-- Pass 27 round 04: guard creating, naming and attaching the speaker label inside pcall.
+	local okWhoMake = pcall(function()
+		who = Instance.new("TextLabel")
+		who.Name = "Who"
+		who.BackgroundTransparency = 1
+		who.Position = UDim2.new(0, 12, 0, 6)
+		who.Size = UDim2.new(1, -(CloseButton.W + CloseButton.INSET * 2 + 12), 0, 26)
+		who.Font = FONT
+		who.TextSize = TEXT
+		who.TextXAlignment = Enum.TextXAlignment.Left
+		who.TextColor3 = Color3.fromRGB(255, 196, 96)
+		who.ZIndex = 3
+		who.Text = ""
+		who.Parent = box
+	end)
+	if not okWhoMake then
+		who = nil
+	end
 
 	-- Pass 20 round 13: a thin gold rule under the revealed name separates speaker from dialog.
 	local rule = Instance.new("Frame")
@@ -362,23 +377,29 @@ local function build()
 	rule.Parent = box
 
 	for index = 1, MAX_LINES do
-		local row = Instance.new("TextLabel")
-		row.Name = "Line" .. index
-		row.BackgroundTransparency = 1
-		row.Position = UDim2.fromOffset(12, 34 + (index - 1) * 20)
-		row.Size = UDim2.new(1, -24, 0, 20)
-		row.Font = FONT
-		row.TextSize = TEXT
-		row.TextWrapped = true
-		row.TextXAlignment = Enum.TextXAlignment.Left
-		row.TextColor3 = Color3.fromRGB(245, 241, 230)
-		row.ZIndex = 3
-		row.Text = ""
-		row.Parent = box
-		local limit = Instance.new("UITextSizeConstraint")
-		limit.MaxTextSize = TEXT
-		limit.Parent = row
-		rows[index] = row
+		-- Pass 27 round 05: guard creating and attaching each line row inside pcall.
+		local okRow = pcall(function()
+			local row = Instance.new("TextLabel")
+			row.Name = "Line" .. index
+			row.BackgroundTransparency = 1
+			row.Position = UDim2.fromOffset(12, 34 + (index - 1) * 20)
+			row.Size = UDim2.new(1, -24, 0, 20)
+			row.Font = FONT
+			row.TextSize = TEXT
+			row.TextWrapped = true
+			row.TextXAlignment = Enum.TextXAlignment.Left
+			row.TextColor3 = Color3.fromRGB(245, 241, 230)
+			row.ZIndex = 3
+			row.Text = ""
+			row.Parent = box
+			local limit = Instance.new("UITextSizeConstraint")
+			limit.MaxTextSize = TEXT
+			limit.Parent = row
+			rows[index] = row
+		end)
+		if not okRow then
+			rows[index] = nil
+		end
 	end
 
 	-- the one shared close button, 100 x 26, top right, 6 px inside
@@ -504,17 +525,20 @@ end
 build()
 place()
 
-UserInputService.InputBegan:Connect(function(input, processed)
-	if processed then
-		return
-	end
-	-- Pass 24 round 03: guard the Escape handler box.Visible read inside pcall.
-	local okEscape, escapeVisible = pcall(function()
-		return input.KeyCode == Enum.KeyCode.Escape and box and box.Visible
+-- Pass 27 round 01: guard the Escape input connection inside pcall.
+local okInput = pcall(function()
+	UserInputService.InputBegan:Connect(function(input, processed)
+		if processed then
+			return
+		end
+		-- Pass 24 round 03: guard the Escape handler box.Visible read inside pcall.
+		local okEscape, escapeVisible = pcall(function()
+			return input.KeyCode == Enum.KeyCode.Escape and box and box.Visible
+		end)
+		if okEscape and escapeVisible then
+			TalkBox.hide()
+		end
 	end)
-	if okEscape and escapeVisible then
-		TalkBox.hide()
-	end
 end)
 
 -- The bag, the gems page and the shop all take the screen; when one opens the box gives way, which is what

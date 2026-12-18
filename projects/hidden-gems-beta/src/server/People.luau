@@ -183,11 +183,18 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 		eyeWidth, eyeHeight, mouthWidth = 0.11, 0.16, 0.24
 		eyeY, mouthY = 0.36, 0.64
 	end
-	local gui = Instance.new("SurfaceGui")
-	gui.Name = "Face"
-	gui.Face = Enum.NormalId.Front
-	gui.CanvasSize = Vector2.new(100, 100)
-	gui.Parent = head
+	-- Pass 27 round 11: guard creating, naming and attaching the face SurfaceGui inside pcall.
+	local okGui, gui = pcall(function()
+		local gui = Instance.new("SurfaceGui")
+		gui.Name = "Face"
+		gui.Face = Enum.NormalId.Front
+		gui.CanvasSize = Vector2.new(100, 100)
+		gui.Parent = head
+		return gui
+	end)
+	if not okGui or not gui then
+		return
+	end
 	for _, x in ipairs({ 0.31, 0.59 }) do
 		local e = Instance.new("Frame")
 		e.Name = if x < 0.5 then "EyeLeft" else "EyeRight"
@@ -315,10 +322,20 @@ function People.build(cfg): Model?
 	end
 	desc:Destroy()
 
-	model.Name = "Person_" .. idText
-	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	local head = model:FindFirstChild("Head")
-	local torso = model:FindFirstChild("Torso")
+	-- Pass 27 round 12: guard the person model Name write inside pcall.
+	pcall(function()
+		model.Name = "Person_" .. idText
+	end)
+	-- Pass 27 round 13: guard the humanoid, head and torso lookups inside pcall.
+	local okLookups, humanoid, head, torso = pcall(function()
+		local humanoid = model:FindFirstChildOfClass("Humanoid")
+		local head = model:FindFirstChild("Head")
+		local torso = model:FindFirstChild("Torso")
+		return humanoid, head, torso
+	end)
+	if not okLookups then
+		humanoid, head, torso = nil, nil, nil
+	end
 	-- Pass 26 round 09: guard the build root lookup inside pcall.
 	local okFindBuildRoot, root = pcall(function()
 		local root = model:FindFirstChild("HumanoidRootPart")
@@ -332,7 +349,10 @@ function People.build(cfg): Model?
 		return root:IsA("BasePart")
 	end)
 	if root and okPrimary and isPrimary then
-		model.PrimaryPart = root
+		-- Pass 27 round 15: guard the PrimaryPart write inside pcall.
+		pcall(function()
+			model.PrimaryPart = root
+		end)
 	end
 
 	-- Stock R6 body colours: head and bare arms are skin, covered by classic shirt and pants.
@@ -425,6 +445,8 @@ function People.build(cfg): Model?
 			end
 		end
 	end
+	-- Pass 27 round 14: guard the person attribute writes inside pcall.
+	pcall(function()
 	model:SetAttribute("PersonId", idText)
 	local nameText = trimmed(cfg.name)
 	local roleText = trimmed(cfg.role)
@@ -435,6 +457,7 @@ function People.build(cfg): Model?
 	model:SetAttribute("PersonOutfit", tostring(clothingId(cfg.shirtId) or 0) .. ":" .. tostring(clothingId(cfg.pantsId) or 0))
 	model:SetAttribute("PersonRig", "R6")
 	model:SetAttribute("PersonLine", table.concat(lines, " / "))
+	end)
 	return model
 end
 

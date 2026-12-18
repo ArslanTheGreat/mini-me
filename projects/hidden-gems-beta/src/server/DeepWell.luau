@@ -962,9 +962,15 @@ function DeepWell.start()
 			remotes:Destroy()
 		end)
 	end
-	remotes = Instance.new("Folder")
-	remotes.Name = "DeepWellRemotes"
-	remotes.Parent = ReplicatedStorage
+	-- Pass 27 round 18: guard creating, naming and attaching the remotes folder inside pcall.
+	local okMakeRemotes = pcall(function()
+		remotes = Instance.new("Folder")
+		remotes.Name = "DeepWellRemotes"
+		remotes.Parent = ReplicatedStorage
+	end)
+	if not okMakeRemotes then
+		remotes = nil
+	end
 
 	local getState = Instance.new("RemoteFunction")
 	getState.Name = "GetState"
@@ -989,10 +995,20 @@ function DeepWell.start()
 	end
 
 	local portal = buildPortal()
-	local prompt = portal:FindFirstChild("Portal step") and portal["Portal step"]:FindFirstChild("Summon")
+	-- Pass 27 round 19: guard the portal summon prompt lookup inside pcall.
+	local okPrompt, prompt = pcall(function()
+		local prompt = portal:FindFirstChild("Portal step") and portal["Portal step"]:FindFirstChild("Summon")
+		return prompt
+	end)
+	if not okPrompt then
+		prompt = nil
+	end
 	if prompt then
-		(prompt :: ProximityPrompt).Triggered:Connect(function(player)
-			open:FireClient(player, DeepWell.state(player))
+		-- Pass 27 round 19: guard the portal prompt Triggered connection inside pcall.
+		pcall(function()
+			(prompt :: ProximityPrompt).Triggered:Connect(function(player)
+				open:FireClient(player, DeepWell.state(player))
+			end)
 		end)
 	end
 
@@ -1062,16 +1078,22 @@ function DeepWell.start()
 	for _, player in ipairs(Players:GetPlayers()) do
 		task.spawn(load, player)
 	end
+	-- Pass 27 round 20: guard the PlayerAdded connection inside pcall.
+	local okPlayerAdded = pcall(function()
 	Players.PlayerAdded:Connect(function(player)
 		load(player)
 		open:FireClient(player, DeepWell.state(player))
 	end)
+	end)
+	-- Pass 27 round 20: guard the PlayerRemoving connection inside pcall.
+	local okPlayerRemoving = pcall(function()
 	Players.PlayerRemoving:Connect(function(player)
 		saveProfile(player)
 		profiles[player] = nil
 		unsafe[player] = nil
 		busy[player] = nil
 		nextPullAt[player] = nil
+	end)
 	end)
 
 	spawnGirls()
