@@ -54,7 +54,7 @@ local function equippedTool(): Tool?
 end
 
 local function cooldownOf(tool: Tool): number
-	-- Pass 39 round 09: a non-Instance tool must not be read for Cooldown.
+	-- Pass 40 round 09: a non-Instance tool must not be read for Cooldown.
 	if typeof(tool) ~= "Instance" then
 		return 0.4
 	end
@@ -147,7 +147,7 @@ end
 
 -- ---------------------------------------------------------------- what the server says, shown on the client
 local function handleOf(tool: Tool): BasePart?
-	-- Pass 39 round 08: a non-Instance tool must not be read for a Handle.
+	-- Pass 40 round 08: a non-Instance tool must not be read for a Handle.
 	if typeof(tool) ~= "Instance" then
 		return nil
 	end

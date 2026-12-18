@@ -26,7 +26,7 @@ local GRID_RAY = floorParams()
 -- Nothing is ever filled inside the mine: x 4300..4420, z 884..1200 is the tiers, the pockets and the
 -- stairs, and a slab there is a ceiling where a tunnel is.
 local function insideMine(at: Vector3): boolean
-	return at.X > 4300 and at.X < 4420 and at.Z > 884 and at.Z < 1200
+	return at.X >= 4300 and at.X <= 4420 and at.Z >= 884 and at.Z <= 1200
 end
 
 local function slabAt(at: Vector3, parent, folderName: string)

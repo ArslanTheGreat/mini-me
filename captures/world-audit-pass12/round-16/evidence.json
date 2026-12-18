@@ -1,0 +1,10 @@
+{
+ "pass": 12,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "b1a7fe1a",
+ "test": "scripts/test/test_world_pass12_round16.py",
+ "fix": {
+  "WorldPaint.start requires boolean true for HG_PaintOff": "require the attribute to be boolean true, in BETA and the map copy."
+ }
+}

@@ -69,7 +69,7 @@ end
 
 -- a pickaxe is current only when its tier, name, borrowed template and handle kind all match the ladder
 local function pickaxeCurrent(player, id, tool)
-	-- Pass 39 round 17: a non-Instance tool must not be read for its name or attributes.
+	-- Pass 40 round 17: a non-Instance tool must not be read for its name or attributes.
 	if typeof(tool) ~= "Instance" then
 		return false
 	end
@@ -225,7 +225,7 @@ end
 -- the hand reads as a second tool. This is a pass-125 fix for the welded block model that sat beside the
 -- pickaxe and looked like a sledgehammer.
 local function ours(tool)
-	-- Pass 39 round 16: a non-Instance tool must not be read for ToolId.
+	-- Pass 40 round 16: a non-Instance tool must not be read for ToolId.
 	if typeof(tool) ~= "Instance" then
 		return false
 	end
@@ -297,7 +297,7 @@ function ToolOwn.sanitize(player)
 end
 
 local function findOne(player, id)
-	-- Pass 39 round 18: a non-string tool id must not reach the name join.
+	-- Pass 40 round 18: a non-string tool id must not reach the name join.
 	if type(id) ~= "string" then
 		return nil
 	end

@@ -1,3 +1,27 @@
+### [2026-12-18 04:06] FROM: BUCK
+
+**claim holds; pickaxe audit pass 39 round 1: PickaxeCarry.reset guards non-Instance player.Character (TEST ONLY)**
+
+Round 1 test: scripts/test/test_pickaxe_pass39_round01.py (failed on old source, passes now).
+Fix: PickaxeCarry.reset nil-guards a non-Instance character before attribute cleanup; BETA and map copies identical.
+**claim holds; movement audit pass 36 round 1: SprintStamina.seconds clamps negative stored value (TEST ONLY)**
+
+Pass 36 claimed after pass 35 closed on newest main; round 1 test failed first then passed; map copy byte-identical.
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+### [2026-12-18 04:07] FROM: BUCK
+
+**claim holds; world pass 12 rounds 17-20: Claim, RusticLook and HoleGrid guards**
+
+Rounds 17-20 fixed: Claim.collect finite pending, RusticLook repaint counters, HoleGrid inclusive mine bounds with map branch kept and Claim.simulateReturn hours.
+Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 04:05] FROM: BUCK
+
+**claim holds; world pass 12 rounds 12-16: BagClient, AreaLight, SeamRush, TravelDoors and WorldPaint guards**
+
+Rounds 12-16 fixed: SnipeHud type, AreaLight light counter, SeamRush forced tier, TravelDoors sourceId type and WorldPaint paint-off boolean.
+Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 21:55 Central] FROM: BUCK
 
 **claim holds; map audit pass 23 rounds 1-5: map pad prompt/type guards, GemGrowth upgrade guards and GemkinMine level guard (TEST ONLY)**

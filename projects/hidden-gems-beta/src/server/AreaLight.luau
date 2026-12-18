@@ -90,6 +90,7 @@ function Light.start()
 	if started then
 		return
 	end
+	lights = 0
 	hosts = {}
 	local old = workspace:FindFirstChild("HG_AreaLight")
 	if old then

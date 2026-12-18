@@ -209,7 +209,7 @@ local function pickaxeInHand(player: Player): Tool?
 		return nil
 	end
 	local char = player.Character
-	-- Pass 39 round 10: a non-Instance character must not be walked for tools.
+	-- Pass 40 round 10: a non-Instance character must not be walked for tools.
 	if typeof(char) ~= "Instance" then
 		return nil
 	end
@@ -1044,7 +1044,7 @@ end
 -- Returns the seam, its facing score, and why a blow was refused when it is nil. Silence is not allowed: the
 -- caller prints this reason and puts it on the player as `HG_LastRefusal`.
 local function nearestSeam(player: Player, dir: Vector3): (Model?, number, string, Vector3?)
-	-- Pass 39 round 11: a non-Instance player must not be read for a character.
+	-- Pass 40 round 11: a non-Instance player must not be read for a character.
 	if typeof(player) ~= "Instance" then
 		return nil, 0, "no player", nil
 	end
@@ -1301,7 +1301,7 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	-- The only seam refusal is the tier requirement: a seam that needs a pick level the player has not got.
 	local rawNeed = seam:GetAttribute("Pick")
-	-- Pass 39 round 01: a non-number, non-string Pick attribute must not be passed to tonumber.
+	-- Pass 40 round 01: a non-number, non-string Pick attribute must not be passed to tonumber.
 	if type(rawNeed) ~= "number" and type(rawNeed) ~= "string" then
 		rawNeed = nil
 	end
@@ -1655,7 +1655,7 @@ function PhysicalMining.hitsByTier()
 end
 
 function PhysicalMining.report(seam: Model?): string
-	-- Pass 39 round 12: a non-Instance seam must not be read for attributes.
+	-- Pass 40 round 12: a non-Instance seam must not be read for attributes.
 	if typeof(seam) ~= "Instance" then
 		seam = nil
 	end
@@ -1663,7 +1663,7 @@ function PhysicalMining.report(seam: Model?): string
 		local hits = seam:GetAttribute("MineStr") or 0
 		local needed = seam:GetAttribute("Hits") or 4
 		local rawStage = seam:GetAttribute("Stage")
-		-- Pass 39 round 02: a non-number, non-string Stage attribute must not be passed to tonumber.
+		-- Pass 40 round 02: a non-number, non-string Stage attribute must not be passed to tonumber.
 		if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
 			rawStage = nil
 		end
