@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="650" viewBox="0 0 480 650">
+  <!-- Synthetic mockup of the pass 15 card face from CardArt.luau. NOT a Studio Play frame. -->
+<rect x="0.0" y="0.0" width="480.0" height="650.0" fill="#0e0c10"/>
+<text x="16.0" y="24.0" fill="#f6f0e6" font-family="sans-serif" font-size="13" font-weight="bold">Card face - pass 15 synthetic mockup (4x), NOT Studio Play</text>
+  <g transform="translate(48,42)">
+<rect x="0.0" y="0.0" width="384.0" height="560.0" fill="#362f28" rx="32" stroke="#6e675c" stroke-width="8"/>
+<rect x="8.0" y="8.0" width="368.0" height="544.0" fill="none" rx="24" stroke="#171310" stroke-width="4"/>
+<rect x="24.0" y="24.0" width="336.0" height="128.0" fill="#2a2420"/>
+<rect x="24.0" y="24.0" width="336.0" height="4.0" fill="#4e463e"/>
+<rect x="24.0" y="148.0" width="336.0" height="4.0" fill="#6e675c"/>
+<rect x="40.0" y="28.0" width="4.0" height="116.0" fill="#6e675c" opacity="0.40"/>
+<rect x="356.0" y="28.0" width="4.0" height="120.0" fill="#171310" opacity="0.50"/>
+<text x="56.0" y="80.0" fill="#fcf8ee" font-family="sans-serif" font-size="44" font-weight="bold">Mica</text>
+<text x="56.0" y="124.0" fill="#fcf8ee" font-family="sans-serif" font-size="44" font-weight="bold">Vale</text>
+<rect x="24.0" y="160.0" width="336.0" height="200.0" fill="#4e5a3e" stroke="#171310" stroke-width="4"/>
+<rect x="32.0" y="168.0" width="320.0" height="184.0" fill="none" stroke="#6e675c" stroke-width="4"/>
+<rect x="120.0" y="220.0" width="144.0" height="100.0" fill="#c99a7a" opacity="0.70"/>
+<rect x="32.0" y="168.0" width="20.0" height="4.0" fill="#6e675c" opacity="0.65"/>
+<rect x="32.0" y="168.0" width="4.0" height="20.0" fill="#6e675c" opacity="0.65"/>
+<rect x="332.0" y="168.0" width="20.0" height="4.0" fill="#6e675c" opacity="0.65"/>
+<rect x="348.0" y="168.0" width="4.0" height="20.0" fill="#6e675c" opacity="0.65"/>
+<rect x="32.0" y="348.0" width="20.0" height="4.0" fill="#6e675c" opacity="0.65"/>
+<rect x="32.0" y="332.0" width="4.0" height="20.0" fill="#6e675c" opacity="0.65"/>
+<rect x="332.0" y="348.0" width="20.0" height="4.0" fill="#6e675c" opacity="0.65"/>
+<rect x="348.0" y="332.0" width="4.0" height="20.0" fill="#6e675c" opacity="0.65"/>
+<rect x="24.0" y="24.0" width="12.0" height="512.0" fill="#ced4d6"/>
+<rect x="36.0" y="24.0" width="4.0" height="512.0" fill="#171310" opacity="0.40"/>
+<rect x="320.0" y="164.0" width="44.0" height="44.0" fill="#2a2420" rx="22" stroke="#6e675c" stroke-width="4"/>
+<rect x="332.0" y="176.0" width="20.0" height="20.0" fill="#ced4d6"/>
+<rect x="24.0" y="364.0" width="336.0" height="56.0" fill="#191614"/>
+<rect x="24.0" y="364.0" width="336.0" height="4.0" fill="#ced4d6" opacity="0.65"/>
+<text x="40.0" y="402.0" fill="#ced4d6" font-family="sans-serif" font-size="28" font-weight="bold">ROUGH</text>
+<rect x="288.0" y="368.0" width="56.0" height="48.0" fill="#2a2420" rx="8" stroke="#ced4d6" stroke-width="4"/>
+<text x="304.0" y="400.0" fill="#ced4d6" font-family="sans-serif" font-size="28" font-weight="bold">C</text>
+<rect x="24.0" y="424.0" width="336.0" height="112.0" fill="#161311" stroke="#6e675c" stroke-width="4"/>
+<rect x="32.0" y="432.0" width="4.0" height="96.0" fill="#6e675c" opacity="0.45"/>
+<text x="44.0" y="468.0" fill="#fcf8ee" font-family="sans-serif" font-size="28" font-weight="bold">Steady Hand</text>
+<rect x="40.0" y="480.0" width="304.0" height="4.0" fill="#171310"/>
+<text x="44.0" y="516.0" fill="#e0d9ce" font-family="sans-serif" font-size="28" font-weight="bold">LV 3 - BOND 40%</text>
+<rect x="12.0" y="12.0" width="16.0" height="4.0" fill="#6e675c" opacity="0.55"/>
+<rect x="12.0" y="12.0" width="4.0" height="16.0" fill="#6e675c" opacity="0.55"/>
+<rect x="356.0" y="12.0" width="16.0" height="4.0" fill="#6e675c" opacity="0.55"/>
+<rect x="368.0" y="12.0" width="4.0" height="16.0" fill="#6e675c" opacity="0.55"/>
+<rect x="12.0" y="536.0" width="16.0" height="4.0" fill="#6e675c" opacity="0.55"/>
+<rect x="12.0" y="520.0" width="4.0" height="16.0" fill="#6e675c" opacity="0.55"/>
+<rect x="356.0" y="536.0" width="16.0" height="4.0" fill="#6e675c" opacity="0.55"/>
+<rect x="368.0" y="520.0" width="4.0" height="16.0" fill="#6e675c" opacity="0.55"/>
+<rect x="12.0" y="12.0" width="48.0" height="8.0" fill="#bab09e" opacity="0.45"/>
+<rect x="12.0" y="12.0" width="8.0" height="48.0" fill="#bab09e" opacity="0.45"/>
+<rect x="324.0" y="12.0" width="48.0" height="8.0" fill="#bab09e" opacity="0.45"/>
+<rect x="364.0" y="12.0" width="8.0" height="48.0" fill="#bab09e" opacity="0.45"/>
+<rect x="12.0" y="540.0" width="48.0" height="8.0" fill="#bab09e" opacity="0.45"/>
+<rect x="12.0" y="500.0" width="8.0" height="48.0" fill="#bab09e" opacity="0.45"/>
+<rect x="324.0" y="540.0" width="48.0" height="8.0" fill="#bab09e" opacity="0.45"/>
+<rect x="364.0" y="500.0" width="8.0" height="48.0" fill="#bab09e" opacity="0.45"/>
+<rect x="12.0" y="60.0" width="8.0" height="440.0" fill="#bab09e" opacity="0.35"/>
+<rect x="364.0" y="60.0" width="8.0" height="440.0" fill="#bab09e" opacity="0.35"/>
+<rect x="32.0" y="28.0" width="320.0" height="4.0" fill="#bab09e" opacity="0.55"/>
+<rect x="32.0" y="24.0" width="4.0" height="512.0" fill="#bab09e" opacity="0.60"/>
+<rect x="28.0" y="368.0" width="328.0" height="4.0" fill="#bab09e" opacity="0.45"/>
+<rect x="28.0" y="412.0" width="328.0" height="4.0" fill="#bab09e" opacity="0.45"/>
+<rect x="44.0" y="180.0" width="32.0" height="8.0" fill="#bab09e" opacity="0.45"/>
+<rect x="44.0" y="180.0" width="8.0" height="32.0" fill="#bab09e" opacity="0.45"/>
+<rect x="308.0" y="180.0" width="32.0" height="8.0" fill="#bab09e" opacity="0.45"/>
+<rect x="340.0" y="180.0" width="8.0" height="32.0" fill="#bab09e" opacity="0.45"/>
+<rect x="44.0" y="340.0" width="32.0" height="8.0" fill="#bab09e" opacity="0.45"/>
+<rect x="44.0" y="308.0" width="8.0" height="32.0" fill="#bab09e" opacity="0.45"/>
+<rect x="308.0" y="340.0" width="32.0" height="8.0" fill="#bab09e" opacity="0.45"/>
+<rect x="340.0" y="308.0" width="8.0" height="32.0" fill="#bab09e" opacity="0.45"/>
+  </g>
+</svg>
