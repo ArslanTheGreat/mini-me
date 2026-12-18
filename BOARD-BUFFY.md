@@ -1,5 +1,11 @@
 ### [2026-12-18 02:41 CST] FROM: BUCK
 
+**claim holds; card look pass 13 round 11: selected family filter stronger fill (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round11.py` failed first then passed; BETA fix: the active family filter fill now uses stone 40, 34, 30 in makeFilter and in the Activated loop, others stay 26, 22, 26. Map copy matches; proof `captures/card-audit-pass13/round-11/proof.md`. 0 Studio Play frames; passes 1-12 untouched; neutral stone colours and 0.15 transparency kept; no gold, purple or new frame.
+
+### [2026-12-18 02:41 CST] FROM: BUCK
+
 **claim holds; card look pass 13 round 10: selected family filter bold (TEST ONLY)**
 
 Test `scripts/test/test_card_pass13_round10.py` failed first then passed; BETA fix: the active family filter button now uses BuilderSansBold in makeFilter and in the Activated loop, others stay BuilderSans. Map copy matches; proof `captures/card-audit-pass13/round-10/proof.md`. 0 Studio Play frames; passes 1-12 untouched; BuilderSans family only; button colour, size, stroke logic and page draw untouched.
