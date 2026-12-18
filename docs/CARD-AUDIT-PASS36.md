@@ -169,7 +169,7 @@ Style rules kept: no tween, gold, purple, rainbow, glow or halo added; BuilderSa
 - Failing-first baseline: `Ran 21 tests`, `FAILED (failures=21)`.
 - Focused pass 36: `Ran 21 tests OK`.
 - Focused card suite: `Ran 866 tests OK (skipped=34)`.
-- `proof_ledger.py --check`: clean, `PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4622 rows`.
+- `proof_ledger.py --check`: clean, `PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4662 rows`.
 - `queue_check.py`: `QUEUE OK`.
 - Three BETA/map source pairs (`CardArt.luau`, `GirlCardsClient.luau`, `GirlCompanions.luau`) byte-identical with `cmp`.
 

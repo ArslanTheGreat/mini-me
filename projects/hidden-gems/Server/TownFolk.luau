@@ -777,10 +777,22 @@ function TownFolk.start()
 				table.insert(partsText, string.format("%.0f,%.0f,%.0f", wp.X, y, wp.Z))
 			end
 			if not loopPath or #loopPath < 2 then
-				print(string.format("[Folk] %s skipped: no solid ground on loop", cfg.name))
+				-- Pass 36 round 05: guard the no solid ground loop print inside pcall.
+				pcall(function()
+					-- Pass 36 round 05: guard the no solid ground loop print inside pcall.
+				pcall(function()
+					print(string.format("[Folk] %s skipped: no solid ground on loop", cfg.name))
+				end)
+				end)
 				loopPath = nil
 			else
-				print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(partsText, " -> ")))
+				-- Pass 36 round 08: guard the loop summary print inside pcall.
+				pcall(function()
+					-- Pass 36 round 08: guard the loop summary print inside pcall.
+				pcall(function()
+					print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(partsText, " -> ")))
+				end)
+				end)
 				-- Pass 30 round 19: guard the floorY floorAt call inside pcall.
 				local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
 				floorY = if okFloorY then floorYNow else nil
@@ -789,7 +801,13 @@ function TownFolk.start()
 					continue
 				end
 				if not pathClear(loopPath, occupied) then
-					print(string.format("[Folk] %s skipped: walk path blocked", cfg.name))
+					-- Pass 36 round 06: guard the walk path blocked print inside pcall.
+					pcall(function()
+						-- Pass 36 round 06: guard the walk path blocked print inside pcall.
+					pcall(function()
+						print(string.format("[Folk] %s skipped: walk path blocked", cfg.name))
+					end)
+					end)
 					loopPath = nil
 				end
 			end
@@ -797,7 +815,10 @@ function TownFolk.start()
 				-- Pass 20 round 11: a walker whose loop is missing or blocked still appears, standing on a clear spot.
 				local sx, sz = findSpot(cfg.x, cfg.z, occupied)
 				if not sx then
-					print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
+					-- Pass 36 round 07: guard the no clear spot print inside pcall.
+					pcall(function()
+						print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
+					end)
 					continue
 				end
 				x, z = sx, sz
@@ -812,7 +833,10 @@ function TownFolk.start()
 		else
 			local sx, sz = findSpot(cfg.x, cfg.z, occupied)
 			if not sx then
-				print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
+				-- Pass 36 round 07: guard the no clear spot print inside pcall.
+				pcall(function()
+					print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
+				end)
 				continue
 			end
 			x, z = sx, sz
