@@ -1019,6 +1019,15 @@ function drawPageNow()
 				mountTop.BorderSizePixel = 0
 				mountTop.ZIndex = 1
 				mountTop.Parent = mount
+				local mountLip = Instance.new("Frame")
+				mountLip.Name = "Mount lip"
+				mountLip.Position = UDim2.fromOffset(2, 0)
+				mountLip.Size = UDim2.fromOffset(CardArt.W, 2)
+				mountLip.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+				mountLip.BackgroundTransparency = 0.5
+				mountLip.BorderSizePixel = 0
+				mountLip.ZIndex = 1
+				mountLip.Parent = mount
 				local mountLeft = Instance.new("Frame")
 				mountLeft.Name = "Mount left"
 				mountLeft.Position = UDim2.new(0, 1, 0, 2)
