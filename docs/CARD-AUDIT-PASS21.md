@@ -53,3 +53,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-06/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round06.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7129; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 07 - Page side left inner line
+
+- **Fault / gap:** The tap page had a top lip but no quiet left inner rail, so the page edge read open beside the rank band.
+- **Fix:** Add a static stone Page side left line at scale 0.02, 0.06, 0.004 by 0.88, FRAME_RIM at 0.65, ZIndex 2. Fix commit `1afcc0569`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-07/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round07.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7130; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

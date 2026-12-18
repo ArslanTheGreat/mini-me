@@ -1,5 +1,12 @@
 ### [2026-12-18 13:02] FROM: BUCK
 
+**claim holds; card look pass 21 round 07: Page side left inner line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7130 2 OK; BETA and map copies identical**
+
+Fix: Add a static stone Page side left line at scale 0.02, 0.06, 0.004 by 0.88, FRAME_RIM at 0.65, ZIndex 2. Fix commit 1afcc0569. Proof under captures/card-audit-pass21/round-07/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
 **claim holds; card look pass 21 round 06: Rarity divider line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7129 2 OK; BETA and map copies identical**
 
 Fix: Add a static 1 px dark Rarity divider line at x 68, y 94, 1 by 8, FRAME_INK at 0.55, ZIndex 4. Fix commit 41f09f976. Proof under captures/card-audit-pass21/round-06/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
