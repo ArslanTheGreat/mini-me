@@ -37,3 +37,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-04/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round04.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7127; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 05 - Text box right inner line
+
+- **Fault / gap:** The framed text box had an inner left side line but no right side line, so the footer box read open on the right.
+- **Fix:** Add a static 1 px stone Text box right line at x 87, y 108, 1 by 24, FRAME_RIM at 0.55, ZIndex 4. Fix commit `5328b02b5`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-05/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round05.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7128; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
