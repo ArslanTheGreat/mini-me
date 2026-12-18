@@ -4,6 +4,11 @@
 - **Checks:** focused pass 38 failed first (`FAILED (failures=20)`) then `Ran 20 tests OK`; old map pass pins `Ran 1472 tests`, `FAILED (failures=63, errors=1, skipped=805)` with all 63 failures and one stale DeepWell pin error pre-existing outside the ten edited modules and no pass 38 failure; `proof_ledger.py --check` and `queue_check.py` clean.
 - **Open / Play:** TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, HUD/lighting, movement and mine interior/seams/payout/mouth/light untouched. One real Studio Play proof on TahaLaptop is still owed; map pass 39 is next free if briefed.
 
+## Update 2026-12-18 17:02 CST CST (BUCK) - card look pass 34 closed on the repo side (TEST ONLY)
+
+- **Card look pass 34 closed (TEST ONLY).** Free on newest fetched `origin/main` `0dc96b158`; pass 33 stayed closed and untouched. 20 fresh rounds across reveal mount corners/rails/foot lines/foot band caps (R1-R10), companion back spine necks/frame rails/medallion end caps (R11-R16) and face band rule/lip caps (R17-R20); fix commit `14d9edb81`; doc `docs/CARD-AUDIT-PASS34.md`; proof under `captures/card-audit-pass34/round-01..20`; 20 `card look pass 34` TEST ONLY ledger rows; helper `scripts/test/card_pass34_pin.py`.
+- **Checks:** failing first 21 failures; focused pass 34 21 OK; focused card suite 824 OK (skipped=34); proof ledger clean (`TEST ONLY: 4469 rows`); queue OK; three BETA/map pairs byte-identical.
+- **Owner Play owed:** TahaLaptop Studio Play check for pass 34 items 85-87, with earlier passes kept. TEST ONLY, 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, map, movement, mine, HUD, lighting and card art untouched; pass 35 next free if briefed.
 ## Update 2026-12-18 16:30 CST (Friday) (BUCK) - pickaxe feel pass 61 closed on the repo side after v794-base carry base check: rest tilt/bend/nod/back/side, slash core white/center lift/tail glow, weak spot grow/tint, break dust lift/reset and shade drop, proof frame per change and look check (TEST ONLY)
 
 - **Pass 61 closed (TEST ONLY).** Fix commit `baf630aa3` in byte-identical BETA and map copies of `PickaxeCarry.luau`, `PickaxeJuice.luau` and `PickaxeJuiceClient.luau`: shoulder rest idle tilt 0.006/0.33 Hz, walk bend 0.007, run contact nod 0.007, air back 0.010, landing side 0.008; slash core white 0.05, centre lift 0.02, tail glow 0.05; weak spot grows 5% per later hit (cap +20%) and takes 12% hit-colour tint (visual only); break dust reads `breakDustLift` 0.10 and resets pooled dust parts after fade; break shade sinks 0.06 while collapsing height then width over 0.20 s. R6 only, `Right Shoulder.C0` only, no Transform, no R15, no Trail/Aura/Attachment, movement closed.
@@ -2858,7 +2863,7 @@ Verified on `main`; all times Central (Chicago). `SAVE-LOCK.md` was not touched;
 
 1. GirlCompanions: no Mica Vale card on normal spawn, no return after dismissal, no overlap with Tier 1 core card; B still toggles.
 2. VaultDress: Pack stones at the vault landing do not block walking.
-3. VaultFix: walk from landing `(4376, -115, 1135)` toward the arena; no stall at `(4376.2, -114.95, 1135.4)`; east doorway open.
+3. VaultFix: walk from landing `(4469, -115, 1135)` toward the arena; no stall at `(4469.2, -114.95, 1135.4)`; east doorway open.
 4. Loose core stays at least 180 s; Output prints `[Mining] loose core gone after 180 s` or higher.
 5. Refused higher-tier ore node shows `This seam needs ...` pick hint.
 6. Spawn has one Quest board prompt (range 9) plus Marlow/Sedge/Bram only.
