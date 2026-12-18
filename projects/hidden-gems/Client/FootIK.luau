@@ -132,6 +132,7 @@ function FootIK.step(state, leg, dt: number): boolean
 	local root = state.root
 	local foot = state[leg.name .. "Foot"]
 	local torso = state.torso
+	if typeof(root) ~= "Instance" or typeof(foot) ~= "Instance" or typeof(torso) ~= "Instance" then return false end
 	if not (root and foot and torso and foot.Parent and torso.Parent) then
 		return false
 	end
@@ -144,6 +145,7 @@ function FootIK.step(state, leg, dt: number): boolean
 	if not (control and target and attachment) then
 		return false
 	end
+	if typeof(control) ~= "Instance" or typeof(target) ~= "Instance" or typeof(attachment) ~= "Instance" then return false end
 
 	local from = root.Position
 	local to = foot.Position
@@ -214,6 +216,7 @@ function FootIK.start(character)
 	if not character then
 		return nil, "no character"
 	end
+	if typeof(character) ~= "Instance" then return nil, "no character" end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	local root = character:FindFirstChild("HumanoidRootPart")
 	local torso = character:FindFirstChild("Torso")
