@@ -162,10 +162,12 @@ local counts = { steps = 0, hardSteps = 0, softSteps = 0, landings = 0, emits = 
 local state = { clock = 0, phase = 0, pitch = 0, airPeak = nil, airTime = 0, wasAir = false, humanoid = nil, spawnedAt = 0, soundToken = 0, protectUntil = 0 }
 
 local function num(min: number, max: number): NumberRange
+	if type(min) ~= "number" and type(min) ~= "string" then min = 0 end; if type(max) ~= "number" and type(max) ~= "string" then max = 0 end; min = tonumber(min) or 0; max = tonumber(max) or 0; if min ~= min or math.abs(min) == math.huge then min = 0 end; if max ~= max or math.abs(max) == math.huge then max = 0 end; if max < min then max = min end
 	return NumberRange.new(min, max)
 end
 
 local function seq(min: number, max: number): NumberSequence
+	if type(min) ~= "number" and type(min) ~= "string" then min = 0 end; if type(max) ~= "number" and type(max) ~= "string" then max = 0 end; min = tonumber(min) or 0; max = tonumber(max) or 0; if min ~= min or math.abs(min) == math.huge then min = 0 end; if max ~= max or math.abs(max) == math.huge then max = 0 end; if max < min then max = min end
 	return NumberSequence.new({
 		NumberSequenceKeypoint.new(0, min),
 		NumberSequenceKeypoint.new(0.5, (min + max) * 0.5),
@@ -357,6 +359,7 @@ local function puff(at: Vector3, count: number, sizeMin: number, sizeMax: number
 	if type(ax) ~= "number" and type(ax) ~= "string" then ax = 0 end; if type(ay) ~= "number" and type(ay) ~= "string" then ay = 0 end; if type(az) ~= "number" and type(az) ~= "string" then az = 0 end
 	ax, ay, az = tonumber(ax) or 0, tonumber(ay) or 0, tonumber(az) or 0
 	if ax ~= ax or ay ~= ay or az ~= az or math.abs(ax) == math.huge or math.abs(ay) == math.huge or math.abs(az) == math.huge then return end
+	if type(count) ~= "number" and type(count) ~= "string" then count = 1 end; count = tonumber(count) or 1; if count ~= count or math.abs(count) == math.huge then count = 1 end
 	host.CFrame = CFrame.new(Vector3.new(ax, ay, az))
 	emitter.Size = seq(sizeMin, sizeMax)
 	emitter.Lifetime = num(lifeMin, lifeMax)
@@ -478,6 +481,7 @@ local function landingSurface(character, root): (Vector3?, Vector3?, Enum.Materi
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
 	local hit = workspace:Raycast(root.Position + Vector3.new(0, 1, 0), Vector3.new(0, -8, 0), params)
+	if hit and (not finitePosition(hit.Position) or not finitePosition(hit.Normal)) then return nil, nil, nil end
 	if hit then
 		return hit.Position, hit.Normal, hit.Material
 	end
@@ -489,6 +493,7 @@ local function throwChunks(position: Vector3, normal: Vector3, root): number
 	if not root or #chunkSlots == 0 then
 		return 0
 	end
+	if typeof(root) ~= "Instance" or not root:IsA("BasePart") then return 0 end
 	local right = root.CFrame.RightVector
 	local forward = root.CFrame.LookVector
 	if right.X ~= right.X or right.Y ~= right.Y or right.Z ~= right.Z or math.abs(right.X) == math.huge or math.abs(right.Y) == math.huge or math.abs(right.Z) == math.huge then right = Vector3.new(1, 0, 0) end
@@ -557,6 +562,7 @@ local function updateChunks(dt: number): ()
 	if counts.chunkActive <= 0 then
 		return
 	end
+	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 	for index = 1, #chunkSlots do
 		local st = chunkStates[index]
 		local chunk = chunkSlots[index]
