@@ -621,6 +621,10 @@ local function buildGirl(girl): Model?
 	local look = GIRL_LOOK[girl.id] or {}
 	local trait = GIRL_TRAITS[girl.id] or {}
 	local girlLines = { girl.line }
+	-- Pass 22 round 20: keep the first dialog line a string.
+	if type(girlLines[1]) ~= "string" then
+		girlLines[1] = ""
+	end
 	-- Pass 20 round 16: only a string extra line is added to the dialog list.
 	if type(girl.line2) == "string" then
 		table.insert(girlLines, girl.line2)
