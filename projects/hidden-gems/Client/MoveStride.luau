@@ -109,7 +109,7 @@ local function capture(character)
 	end
 	local root = character:FindFirstChild("HumanoidRootPart")
 	local torso = character:FindFirstChild("Torso")
-	if not (root and torso) then
+	if not (root and torso and root:IsA("BasePart") and torso:IsA("BasePart")) then
 		return nil
 	end
 	local joints = {}
