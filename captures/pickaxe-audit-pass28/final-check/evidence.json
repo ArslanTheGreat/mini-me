@@ -1,0 +1,36 @@
+{
+  "pass": 28,
+  "status": "TEST ONLY",
+  "rounds": 20,
+  "play_frames": 0,
+  "play_claim": false,
+  "focused_pass28_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 924 tests in 0.407s FAILED (failures=2, skipped=223)",
+  "focused_failures_note": "pre-existing pass23_round16 and pass23_round17 PhysicalMining guard-order pins, not pass 28",
+  "full_suite": "Ran 4966 tests in 88.588s FAILED (failures=11, skipped=1871)",
+  "full_suite_failures": [
+    "test_apply_state_normalises_finite_readouts_and_collection (test_world_pass2_round2)",
+    "test_companion_changed_guard (test_card_pass7_round05)",
+    "test_deep_gate_guard (test_world_pass6_round14)",
+    "test_feed_mirrors_the_real_suite (test_count_mirror)",
+    "test_party_list_and_key (test_card_pass7_round06)",
+    "test_readme_mirrors_the_real_suite (test_count_mirror)",
+    "test_round_16 (test_pickaxe_pass23_round16)",
+    "test_round_17 (test_pickaxe_pass23_round17)",
+    "test_shared_floor_top_params_and_geometry (test_world_pass2_round17)",
+    "test_state_fetch_guard (test_card_pass7_round18)",
+    "test_stuck_walker_uses_safe_place (test_npc_pass2_round06)"
+  ],
+  "queue_check": "QUEUE OK",
+  "proof_ledger": "PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 1986 rows",
+  "map_copies_identical": true,
+  "commits": {
+    "R1": "131b581c",
+    "R2-R8,R13-R14": "43ffa5e4",
+    "R9-R12": "562255ce",
+    "R15-R17": "ab3e437b",
+    "R18-R20": "83590fc0"
+  },
+  "clip": "owner clip 8860",
+  "count_mirror_note": "no mirror written by pass 28 because the full suite is not green; drift-fix chat owns mirror and pass23 pins"
+}

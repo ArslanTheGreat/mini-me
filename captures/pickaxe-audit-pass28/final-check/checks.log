@@ -1,0 +1,29 @@
+PICKAXE AUDIT PASS 28 FINAL CHECK
+STATUS: TEST ONLY - 0 done, 0 Studio Play frames, no Studio work, no save or publish
+R1 131b581c; R2-R8,R13-R14 43ffa5e4; R9-R12 562255ce; R15-R17 ab3e437b; R18-R20 83590fc0
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass28_round*.py'
+Ran 20 tests in 0.004s
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 924 tests in 0.407s
+FAILED (failures=2, skipped=223) - pre-existing pass23_round16 and pass23_round17 pins
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 1986 rows
+
+$ python3 -m unittest discover -s scripts/test
+Ran 4966 tests in 88.588s
+FAILED (failures=11, skipped=1871)
+failures: 2 count mirror, 2 pre-existing pass23 pins, 7 outside lane
+
+$ python3 scripts/maintain.py --check
+fails on the same 11 full-suite failures; no count mirror written because full suite is not green
+
+$ cmp changed BETA sources vs projects/hidden-gems map copies
+identical (9 files)
