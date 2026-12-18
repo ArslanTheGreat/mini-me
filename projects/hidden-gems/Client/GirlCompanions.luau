@@ -66,6 +66,31 @@ local function partyKey()
 end
 
 
+local function tableOf(value)
+	return type(value) == "table" and value or {}
+end
+
+local function sanitizeState()
+	local rawGirls = tableOf(state.girls)
+	local rawParty = tableOf(state.party)
+	state.girls = tableOf(state.girls)
+	state.party = tableOf(state.party)
+	local girls = {}
+	for _, g in ipairs(rawGirls) do
+		if type(g) == "table" and type(g.id) == "string" then
+			table.insert(girls, g)
+		end
+	end
+	state.girls = girls
+	local party = {}
+	for _, id in ipairs(rawParty) do
+		if type(id) == "string" then
+			table.insert(party, id)
+		end
+	end
+	state.party = party
+end
+
 local function girlById(id)
 	local list = type(state.girls) == "table" and state.girls or {}
 	for _, g in ipairs(list) do
@@ -324,6 +349,7 @@ end
 -- ---------------------------------------------------------------- refresh
 -- Pass 11 round 20: a push already carries fresh state, so redraw it without a second State call.
 local function redraw()
+	sanitizeState()
 	local key = table.concat(partyKey(), ",")
 	if key ~= lastParty or #cards == 0 then
 		rebuildCards()

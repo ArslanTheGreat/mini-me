@@ -72,7 +72,7 @@ class MapPass3Round7(unittest.TestCase):
         for destination in ("Wellmouth", "HollowLanterns", "LostMeridian"):
             self.assertIn(f'key = "{destination}"', self.src)
         self.assertIn("type(tele.door) == \"string\"", self.src)
-        self.assertIn("from = tonumber(tele.from) or 0", self.src)
+        self.assertIn("from = sourceId(from)", self.src)
 
 
 if __name__ == "__main__":

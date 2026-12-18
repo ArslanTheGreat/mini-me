@@ -43,6 +43,11 @@ local function yawOf(gate)
 	return raw
 end
 
+local function finitePosition(v)
+	return typeof(v) == "Vector3" and v.X == v.X and v.Y == v.Y and v.Z == v.Z
+		and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
+end
+
 local function send(player, gate)
 	local targetName = gate:GetAttribute("Target")
 	local target = type(targetName) == "string" and holder and holder:FindFirstChild(targetName)
@@ -52,6 +57,9 @@ local function send(player, gate)
 	local pos = target:GetAttribute("ArrivePos")
 	local yaw = yawOf(target)
 	if typeof(pos) ~= "Vector3" then
+		return
+	end
+	if not finitePosition(pos) then
 		return
 	end
 	local character = player.Character
@@ -68,6 +76,11 @@ local function send(player, gate)
 	cooldown[player] = now
 	-- FallSave sees this and forgets the old ground, so the gate drop is not treated as a fall.
 	player:SetAttribute("HG_DeepGateAt", now)
+	if type(player.RequestStreamAroundAsync) == "function" then
+		pcall(function()
+			player:RequestStreamAroundAsync(pos, 4)
+		end)
+	end
 	root.AssemblyLinearVelocity = Vector3.zero
 	root.AssemblyAngularVelocity = Vector3.zero
 	root.CFrame = CFrame.new(pos) * CFrame.Angles(0, math.rad(yaw), 0)

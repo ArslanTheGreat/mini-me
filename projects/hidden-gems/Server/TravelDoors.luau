@@ -482,6 +482,14 @@ end
 -- Pass 3 round 7: the door sends { from, door } as teleport data, so each map reads it on join and puts
 -- the character at its own arrival point in front of the pair. This does not depend on a SpawnLocation that
 -- can drift behind the doors or over a void, and a respawn in a map comes back to the same front spot.
+local function sourceId(value): number
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) or n < 0 then
+		return 0
+	end
+	return n
+end
+
 local function joinSource(player: Player): (number, string)
 	local from, doorKey = 0, ""
 	local ok, data = pcall(function()
@@ -496,6 +504,7 @@ local function joinSource(player: Player): (number, string)
 		if from ~= from or from == math.huge or from == -math.huge then
 			from = 0
 		end
+		from = sourceId(from)
 		if type(tele.door) == "string" then
 			doorKey = tele.door
 		end
@@ -505,8 +514,14 @@ local function joinSource(player: Player): (number, string)
 		if from ~= from or from == math.huge or from == -math.huge then
 			from = 0
 		end
+		from = sourceId(from)
 	end
 	return from, doorKey
+end
+
+local function finiteVector(v)
+	return typeof(v) == "Vector3" and v.X == v.X and v.Y == v.Y and v.Z == v.Z
+		and math.abs(v.X) ~= math.huge and math.abs(v.Y) ~= math.huge and math.abs(v.Z) ~= math.huge
 end
 
 local function placeOnArrival(player: Player, char: Model, layout): boolean
@@ -516,6 +531,9 @@ local function placeOnArrival(player: Player, char: Model, layout): boolean
 	end
 	local p = layout.arrival
 	if not p then
+		return false
+	end
+	if not finiteVector(p) or not finiteVector(layout.lookAt) then
 		return false
 	end
 	local ground = groundAt(p.X, p.Z, p.Y, char)

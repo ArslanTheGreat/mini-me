@@ -1,36 +1,16 @@
-"""Pass 20 round 8: SeamFloor trusts a NaN or infinite FloorY attribute into the floor CFrame."""
-
+"""Map pass 20 round 8: map DeepWellClient has no short-height banner/card/summary layout at 320 px."""
 from __future__ import annotations
-
-import pathlib
-import unittest
-
+import pathlib, unittest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "SeamFloor.luau"
-MAP = ROOT / "projects" / "hidden-gems" / "Server" / "SeamFloor.luau"
-
-
-def text(path: pathlib.Path) -> str:
-    return path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
-
-
-@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
+BETA = ROOT / "projects/hidden-gems-beta/src/client/DeepWellClient.luau"
+MAP = ROOT / "projects/hidden-gems/Client/DeepWellClient.luau"
 class MapPass20Round8(unittest.TestCase):
-    def setUp(self) -> None:
-        self.beta = text(BETA)
-        self.map = text(MAP)
-
-    def test_floor_top_uses_finite_number(self) -> None:
-        for source in (self.beta, self.map):
-            self.assertIn("local function finiteNumber(value)", source)
-            self.assertIn('if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then', source)
-            self.assertIn("local floorTop = finiteNumber(attr) or existing or seamPos.Y", source)
-            self.assertNotIn('local floorTop = if type(attr) == "number" then attr elseif existing then existing else seamPos.Y', source)
-
-    def test_map_keeps_its_map_guard(self) -> None:
-        self.assertIn("HG_Beta_PlaceInfo", self.map)
-        self.assertEqual(self.map.count("local function finiteNumber(value)"), 1)
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_map_has_short_height_layout(self) -> None:
+        for path in (BETA, MAP):
+            s = path.read_text(encoding="utf-8")
+            self.assertIn("local function viewportH(): number", s)
+            self.assertIn("local short = viewportH() < 520", s)
+            self.assertIn("summaryCard.Size = UDim2.fromOffset(fit(470), sh)", s)
+            self.assertIn("local h = math.min(340, math.max(280, viewportH() - 8))", s)
+    def test_map_copy_matches(self) -> None:
+        self.assertEqual(BETA.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))

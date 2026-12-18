@@ -341,6 +341,8 @@ function CuttingHouse.start()
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
 	ray.FilterDescendantsInstances = { workspace:FindFirstChild("HG_CuttingHouse") }
+	ray.IgnoreWater = true
+	ray.RespectCanCollide = true
 	-- the bench must stand on the surface players walk on, so take the highest of the bench spot
 	-- and the approach spot: a roof or a floor slab above the bench must not bury it
 	local best = nil
@@ -364,6 +366,7 @@ function CuttingHouse.start()
 		drop.FilterType = Enum.RaycastFilterType.Exclude
 		drop.FilterDescendantsInstances = { house }
 		drop.IgnoreWater = true
+		drop.RespectCanCollide = true
 		local hit = workspace:Raycast(Vector3.new(cf.X, cf.Y + size.Y / 2 + 1, cf.Z), Vector3.new(0, -60, 0), drop)
 		if hit then
 			local gap = (cf.Y - size.Y / 2) - hit.Position.Y

@@ -378,6 +378,17 @@ closePanel = function()
 	end
 end
 
+local function validFloor(value): number?
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) then
+		return nil
+	end
+	if Guidebook.floors[n] == nil then
+		return nil
+	end
+	return n
+end
+
 openPanel = function(floor)
 	if _G.HG_closePanels then
 		_G.HG_closePanels()
@@ -386,8 +397,9 @@ openPanel = function(floor)
 		_G.HG_openBag()
 	end
 	gui:SetAttribute("EdgeMenu", "GUIDE")
-	if type(floor) == "number" and floor == floor and floor ~= math.huge and floor ~= -math.huge and Guidebook.floors[floor] ~= nil then
-		page = floor
+	local wanted = validFloor(floor)
+	if wanted then
+		page = wanted
 	end
 	fit()
 	panel.Visible = true
@@ -426,7 +438,10 @@ end)
 player:GetAttributeChangedSignal("HG_OpenGuide"):Connect(function()
 	local open = player:GetAttribute("HG_OpenGuide")
 	if type(open) == "number" then
-		openPanel(open)
+		local wanted = validFloor(open)
+		if wanted then
+			openPanel(wanted)
+		end
 	elseif open == true then
 		openPanel()
 	elseif open == false then

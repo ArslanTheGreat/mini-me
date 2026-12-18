@@ -1,45 +1,14 @@
-"""Pass 20 round 12: OreNodes.dress trusts pre-set Pick and Hits attributes, so NaN, infinity or zero poison a node."""
-
+"""Map pass 20 round 12: DeepWell.state returns the live profile collection table, so callers can mutate it."""
 from __future__ import annotations
-
-import pathlib
-import unittest
-
+import pathlib, unittest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "OreNodes.luau"
-MAP = ROOT / "projects" / "hidden-gems" / "Server" / "OreNodes.luau"
-
-
-def text(path: pathlib.Path) -> str:
-    return path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
-
-
-@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
+BETA = ROOT / "projects/hidden-gems-beta/src/server/DeepWell.luau"
+MAP = ROOT / "projects/hidden-gems/Server/DeepWell.luau"
 class MapPass20Round12(unittest.TestCase):
-    def setUp(self) -> None:
-        self.beta = text(BETA)
-        self.map = text(MAP)
-
-    def test_pick_and_hits_are_sanitized_after_defaults(self) -> None:
-        for source in (self.beta, self.map):
-            self.assertIn("local function validCount(value, fallback)", source)
-            dress = source[source.index("function OreNodes.dress("):source.index("-- Adopt every map folder")]
-            self.assertIn('if node:GetAttribute("Pick") == nil then', dress)
-            self.assertIn('node:SetAttribute("Pick", math.max(1, math.floor(need)))', dress)
-            self.assertIn('local safePick = validCount(pick, 1)', dress)
-            self.assertIn("if safePick ~= pick then", dress)
-            self.assertIn('node:SetAttribute("Pick", safePick)', dress)
-            self.assertIn('if node:GetAttribute("Hits") == nil then', dress)
-            self.assertIn('node:SetAttribute("Hits", Config.seamHits)', dress)
-            self.assertIn("local safeHits = validCount(hits, validCount(Config.seamHits, 1))", dress)
-            self.assertIn("if safeHits ~= hits then", dress)
-            self.assertIn('node:SetAttribute("Hits", safeHits)', dress)
-            self.assertLess(dress.index('if node:GetAttribute("Pick") == nil then'), dress.index("local safePick = validCount(pick, 1)"))
-            self.assertLess(dress.index('if node:GetAttribute("Hits") == nil then'), dress.index("local safeHits = validCount(hits, validCount(Config.seamHits, 1))"))
-
-    def test_map_copy_matches(self) -> None:
-        self.assertEqual(self.map, self.beta)
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_state_returns_collection_copy(self) -> None:
+        for path in (BETA, MAP):
+            s = path.read_text(encoding="utf-8")
+            self.assertIn("local function copyCollection(src)", s)
+            state = s[s.index("function DeepWell.state(player: Player)"):s.index("local function safeWhole")]
+            self.assertIn("collection = copyCollection(p.collection)", state)
+            self.assertNotIn("collection = p.collection", state)

@@ -21,9 +21,32 @@ local function respawnSeconds(m)
 	end
 	return n
 end
+local function gradeNumber(letter)
+	if type(letter) ~= "string" then
+		return 1
+	end
+	local want = string.upper(letter)
+	local names = Config.gradeNames
+	if type(names) == "table" then
+		for i, name in ipairs(names) do
+			if type(name) == "string" and string.upper(name) == want then
+				return i
+			end
+		end
+	end
+	return 1
+end
 local function qualityOf(m)
 	local raw = m and m:GetAttribute("Quality")
-	local n = tonumber(raw) or 1
+	local n = tonumber(raw)
+	if n == nil then
+		local gn = tonumber(m and m:GetAttribute("GradeNumber"))
+		if gn ~= nil then
+			n = gn
+		else
+			n = gradeNumber(m and m:GetAttribute("Grade"))
+		end
+	end
 	if n ~= n or n == math.huge or n == -math.huge then
 		n = 1
 	end
@@ -300,9 +323,14 @@ function Ore.hit(player,m)
 	if not s or not ready(player) or not near(player,s.t) or m:GetAttribute("Spent") then return false end
 	local q = s.q
 	local p = Save.profile(player)
-	-- PASS 186: a pick gate, with the same line the old seam nodes use. I and II take pick 1, III pick 2,
-	-- IV pick 4, V pick 6, so a starter pick cannot mine a grade V node.
-	local pickNeed = (E.pickByGrade and E.pickByGrade[q]) or 1
+	-- PASS 186: a pick gate. I and II take pick 1, III pick 3, IV pick 4, V pick 5 (pick 6 works too),
+	-- so a starter pick cannot mine a grade III or higher node.
+	local rawNeed = E.pickByGrade and E.pickByGrade[q]
+	local pickNeed = tonumber(rawNeed) or 1
+	if pickNeed ~= pickNeed or pickNeed == math.huge or pickNeed == -math.huge or pickNeed < 1 then
+		pickNeed = 1
+	end
+	pickNeed = math.floor(pickNeed)
 	if (p.pick or 1) < pickNeed then
 		Save.toast(player, "This seam needs a " .. (Config.picks[pickNeed] or "better pick") .. ".")
 		return false

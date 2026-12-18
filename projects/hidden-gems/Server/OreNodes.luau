@@ -46,6 +46,14 @@ function OreNodes.folders(root: any): { any }
 end
 
 -- One node: a letter, the number behind it, the three strike values, and the stage at zero.
+local function validCount(value: number?, fallback: number): number
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) or n < 1 then
+		return fallback
+	end
+	return n
+end
+
 function OreNodes.dress(node: any, index: number): string
 	local shown = node:GetAttribute("Grade")
 	local worked = type(shown) == "string" and (string.upper(shown) == "I" or GradeLabel.number(shown) > 1)
@@ -55,7 +63,25 @@ function OreNodes.dress(node: any, index: number): string
 	end
 	local number = GradeLabel.number(shown)
 	node:SetAttribute("GradeNumber", number)
-	node:SetAttribute("Hits", Config.seamHits)
+	if node:GetAttribute("Pick") == nil then
+		local need = Config.economy and Config.economy.pickByGrade and Config.economy.pickByGrade[number]
+		need = tonumber(need) or 1
+		if need ~= need or need == math.huge or need == -math.huge or need < 1 then
+			need = 1
+		end
+		node:SetAttribute("Pick", math.max(1, math.floor(need)))
+	end
+	local safePick = validCount(node:GetAttribute("Pick"), 1)
+	if safePick ~= node:GetAttribute("Pick") then
+		node:SetAttribute("Pick", safePick)
+	end
+	if node:GetAttribute("Hits") == nil then
+		node:SetAttribute("Hits", Config.seamHits)
+	end
+	local safeHits = validCount(node:GetAttribute("Hits"), validCount(Config.seamHits, 1))
+	if safeHits ~= node:GetAttribute("Hits") then
+		node:SetAttribute("Hits", safeHits)
+	end
 	-- Pass 149: a place may already say what its nodes are, and the owner's word keeps a map node at
 	-- `stone`. The boot writes a default only when there is nothing there.
 	if node:GetAttribute("SeamTier") == nil then

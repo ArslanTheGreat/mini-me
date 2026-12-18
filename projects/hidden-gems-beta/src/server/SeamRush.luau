@@ -51,6 +51,13 @@ local function freeSpot(tierId: string): Vector3?
 	if not tier then
 		return nil
 	end
+	local function finite(value)
+		return type(value) == "number" and value == value and math.abs(value) ~= math.huge
+	end
+	if not finite(tier.width) or not finite(tier.z0) or not finite(tier.z1) or not finite(tier.floor)
+		or tier.width <= 10 or tier.z1 <= tier.z0 then
+		return nil
+	end
 	local nodes = nodesFolder()
 	local others = {}
 	if nodes then
@@ -64,6 +71,9 @@ local function freeSpot(tierId: string): Vector3?
 		local x = 4360 + (math.random() - 0.5) * (tier.width - 10)
 		local z = tier.z0 + 10 + math.random() * math.max(4, (tier.z1 - tier.z0) - 20)
 		local spot = Vector3.new(x, tier.floor + 2, z)
+		if not (finite(spot.X) and finite(spot.Y) and finite(spot.Z)) then
+			continue
+		end
 		local clear = true
 		for _, other in ipairs(others) do
 			if (other - spot).Magnitude < 11 then

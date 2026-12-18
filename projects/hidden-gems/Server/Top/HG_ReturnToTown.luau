@@ -14,9 +14,14 @@ prompt.Triggered:Connect(function(player)
 		TeleportService:TeleportAsync(TOWN_PLACE_ID, {player})
 	end)
 	if not ok then
+		last[player] = nil
 		warn("[HG_Beta_Link] return teleport failed: "..tostring(err))
 		prompt.ActionText = "Return failed"
-		task.delay(2, function() prompt.ActionText = "Return to Wellmouth" end)
+		task.delay(2, function()
+			if prompt.Parent then
+				prompt.ActionText = "Return to Wellmouth"
+			end
+		end)
 	end
 end)
 Players.PlayerRemoving:Connect(function(player) last[player] = nil end)

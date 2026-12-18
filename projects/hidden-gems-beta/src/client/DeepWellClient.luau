@@ -27,6 +27,10 @@ end
 local getState = findWait(remotes, "GetState", 5)
 local pullRemote = findWait(remotes, "Pull", 5)
 local openRemote = findWait(remotes, "Open", 5)
+if not (getState and pullRemote and openRemote) then
+	print("[DeepWell] remotes incomplete: screen stays off")
+	return "DeepWellClient: remotes incomplete"
+end
 
 -- the bible rank colours, identical to the seams, the tags and the drops
 local RANK_COLORS = {
@@ -629,7 +633,7 @@ local function retryRefresh()
 			local ok, fresh = pcall(function()
 				return getState:InvokeServer()
 			end)
-			if ok then
+			if ok and type(fresh) == "table" then
 				applyState(fresh)
 				return
 			end

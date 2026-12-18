@@ -59,6 +59,19 @@ local function keyOf(player: Player): string
 	return "dw_" .. tostring(player.UserId)
 end
 
+local function copyCollection(src)
+	local out = {}
+	if type(src) ~= "table" then
+		return out
+	end
+	for id, count in pairs(src) do
+		if type(id) == "string" and type(count) == "number" then
+			out[id] = count
+		end
+	end
+	return out
+end
+
 local function saveProfile(player: Player)
 	local p = profiles[player]
 	if not p or unsafe[player] then return end
@@ -67,7 +80,7 @@ local function saveProfile(player: Player)
 		pityA = p.pityA,
 		pityS = p.pityS,
 		pulls = p.pulls,
-		collection = p.collection,
+		collection = copyCollection(p.collection),
 	}
 	if store then
 		pcall(function()
@@ -119,7 +132,7 @@ function DeepWell.state(player: Player)
 		pityA = p.pityA,
 		pityS = p.pityS,
 		pulls = p.pulls,
-		collection = p.collection,
+		collection = copyCollection(p.collection),
 	}
 end
 

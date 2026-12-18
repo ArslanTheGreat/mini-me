@@ -69,6 +69,11 @@ end
 local started = false
 
 function FloorPatch.start()
+	local mapInfo = game:GetService("ReplicatedStorage"):FindFirstChild("HG_Beta_PlaceInfo")
+	local mapKey = mapInfo and mapInfo:FindFirstChild("MapKey")
+	if mapKey and mapKey:IsA("StringValue") and mapKey.Value ~= "BETA" then
+		return
+	end
 	if started then
 		return
 	end

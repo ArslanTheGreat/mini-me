@@ -11,8 +11,8 @@ class T(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             block = s[s.index("openPanel = function(floor)"):s.index("local function syncEdge()")]
-            self.assertIn('type(floor) == "number" and floor == floor and floor ~= math.huge and floor ~= -math.huge and Guidebook.floors[floor] ~= nil', block, str(p))
-            self.assertIn("page = floor", block, str(p))
+            self.assertIn('local wanted = validFloor(floor)', block, str(p))
+            self.assertIn("page = wanted", block, str(p))
             self.assertNotIn("if floor then\n\t\tpage = floor\n\tend", block, str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"))
 

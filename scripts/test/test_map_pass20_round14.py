@@ -1,39 +1,19 @@
-"""Pass 20 round 14: DayCycle heartbeat treats a NaN or infinite HG_HoldHour as a hold and freezes the clock."""
-
+"""Map pass 20 round 14: SeamWalk trusts non-finite body or step values into NaN movement."""
 from __future__ import annotations
-
-import pathlib
-import unittest
-
+import pathlib, unittest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BETA = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "DayCycle.luau"
-MAP = ROOT / "projects" / "hidden-gems" / "Server" / "DayCycle.luau"
-
-
-def text(path: pathlib.Path) -> str:
-    return path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
-
-
-@unittest.skip('superseded by complete v794 restore (2026-12-17); Master ordered v794 as the new baseline')
+BETA = ROOT / "projects/hidden-gems-beta/src/server/SeamWalk.luau"
+MAP = ROOT / "projects/hidden-gems/Server/SeamWalk.luau"
 class MapPass20Round14(unittest.TestCase):
-    def setUp(self) -> None:
-        self.beta = text(BETA)
-        self.map = text(MAP)
-
-    def test_heartbeat_ignores_nonfinite_hold(self) -> None:
-        for source in (self.beta, self.map):
-            block = source[source.index("connection = RunService.Heartbeat:Connect(function()"):source.index("hourNow = (hourNow + steps * HOURS_PER_STEP) % 24")]
-            self.assertIn("local held = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE))", block)
-            self.assertIn("if held ~= nil and (held ~= held or held == math.huge or held == -math.huge) then", block)
-            self.assertIn("held = nil", block)
-            self.assertIn("if held then", block)
-            self.assertLess(block.index("local held = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE))"), block.index("if held then"))
-            self.assertLess(block.index("held = nil"), block.index("if held then"))
-            self.assertIn("DayCycle.preset(hour)", source)
-
-    def test_map_copy_matches(self) -> None:
-        self.assertEqual(self.map, self.beta)
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_finite_guards_in_clearance_next_and_pullout(self) -> None:
+        for path in (BETA, MAP):
+            s = path.read_text(encoding="utf-8")
+            self.assertIn("local function finite(v)", s)
+            clear = s[s.index("function SeamWalk.clearance"):s.index("function SeamWalk.next")]
+            self.assertIn("if not finite(x) or not finite(z) then", clear)
+            nxt = s[s.index("function SeamWalk.next"):s.index("function SeamWalk.pullOut")]
+            self.assertIn("if not finite(px) or not finite(pz) then", nxt)
+            self.assertIn('return 0, 0, "hold", 0', nxt)
+            self.assertIn("if not finite(wx) or not finite(wz) or not finite(hx) or not finite(hz) or not finite(range) or range <= 0 then", nxt)
+            pull = s[s.index("function SeamWalk.pullOut"):]
+            self.assertIn("if not finite(x) or not finite(z) or not finite(hx) or not finite(hz) or not finite(range) or range <= 0 then", pull)

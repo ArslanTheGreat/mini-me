@@ -158,8 +158,10 @@ local focus = nil
 
 local function fitPanel()
 	local camera = workspace.CurrentCamera
+	local vw = finiteNumber(camera and camera.ViewportSize.X, 320)
 	local vh = finiteNumber(camera and camera.ViewportSize.Y, 720)
-	panel.Size = UDim2.fromOffset(PANEL_W, math.min(PANEL_H, math.max(220, vh - 16)))
+	local width = math.min(PANEL_W, math.max(240, vw - 24))
+	panel.Size = UDim2.fromOffset(width, math.min(PANEL_H, math.max(220, vh - 16)))
 end
 
 -- At boot the shop publishes its remotes a moment after the player arrives, so the screen waits for

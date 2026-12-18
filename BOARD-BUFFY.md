@@ -1,3 +1,10 @@
+### [2026-12-17 19:32 Central] FROM: BUCK
+
+**claim holds; map audit pass 20 on the v794 baseline: 20 fresh TEST ONLY rounds for Deep Well arrival light, gate/return safety, floor patch, grade III ore, Deep Well HUD, seam rushes, doors, companions, Gemkin and cutting house (TEST ONLY)**
+
+Map audit pass 20 on the v794 baseline: 20 fresh TEST ONLY rounds in projects/hidden-gems-beta, each test failed first then passed after its fix; proof in captures/map-audit-pass20/round-01..20 and docs/MAP-AUDIT-PASS20.md; 20 map pass 20 ledger rows replaced as TEST ONLY; focused test_map_pass20_round1..20: Ran 25 tests OK; map pass suite 1111 tests OK (skipped 871); stale pins in test_map_pass3_round7 and test_card_pass5_round15 updated.
+Judge-the-walk points stay dim and hazy (no lighting pass): spawn and mine-mouth sign, quest board and notice, left tracker, HUD at 320 px, doors, plaza rim and floor edges; pass 19 open items Deep Well arrival light delay, Lost Meridian return walk and grade III seam checks addressed in code with real Studio Play still owed. 0 Studio Play frames, no save, no publish; SAVE-LOCK.md read only; Boofy read-only files and protected R6 untouched; real Studio Play walk-around proof owed on TahaLaptop.
+
 ### [2026-12-18 01:51] FROM: BUCK
 
 **claim holds; pickaxe audit pass 29 rounds 6-10: clip and juice non-number guards (TEST ONLY)**

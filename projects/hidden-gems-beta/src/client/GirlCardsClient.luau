@@ -129,6 +129,9 @@ local function drawEdge()
 	if viewH ~= viewH or viewH < 1 then
 		viewH = 480
 	end
+	if math.abs(viewH) == math.huge then
+		viewH = 480
+	end
 	local fitSlots = math.max(1, math.floor((viewH - 30) / (CardArt.H + 10)))
 	while #others > fitSlots do
 		table.remove(others)
