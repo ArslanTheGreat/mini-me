@@ -1259,6 +1259,26 @@ cinemaMountRight.BackgroundTransparency = 0.7
 cinemaMountRight.BorderSizePixel = 0
 cinemaMountRight.ZIndex = 40
 cinemaMountRight.Parent = cinemaMount
+for _, bracket in ipairs({
+	{ UDim2.new(0, 0, 0, 0), UDim2.fromOffset(18, 2) },
+	{ UDim2.new(0, 0, 0, 0), UDim2.fromOffset(2, 18) },
+	{ UDim2.new(1, -18, 0, 0), UDim2.fromOffset(18, 2) },
+	{ UDim2.new(1, -2, 0, 0), UDim2.fromOffset(2, 18) },
+	{ UDim2.new(0, 0, 1, -2), UDim2.fromOffset(18, 2) },
+	{ UDim2.new(0, 0, 1, -18), UDim2.fromOffset(2, 18) },
+	{ UDim2.new(1, -18, 1, -2), UDim2.fromOffset(18, 2) },
+	{ UDim2.new(1, -2, 1, -18), UDim2.fromOffset(2, 18) },
+}) do
+	local revealBracket = Instance.new("Frame")
+	revealBracket.Name = "Reveal mount bracket"
+	revealBracket.Position = bracket[1]
+	revealBracket.Size = bracket[2]
+	revealBracket.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	revealBracket.BackgroundTransparency = 0.35
+	revealBracket.BorderSizePixel = 0
+	revealBracket.ZIndex = 40
+	revealBracket.Parent = cinemaMount
+end
 local cinemaCard = Instance.new("Frame")
 cinemaCard.Name = "Card"
 cinemaCard.AnchorPoint = Vector2.new(0.5, 0.5)
