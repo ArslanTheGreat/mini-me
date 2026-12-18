@@ -83,6 +83,12 @@ end
 -- A box from a model's world bounds, in the shape Zones.of expects. Kept separate so the client can measure
 -- the real workings instead of trusting a constant.
 function Zones.box(minX: number, minY: number, minZ: number, maxX: number, maxY: number, maxZ: number)
+	if type(minX) ~= "number" or type(minY) ~= "number" or type(minZ) ~= "number" or type(maxX) ~= "number" or type(maxY) ~= "number" or type(maxZ) ~= "number"
+		or minX ~= minX or minY ~= minY or minZ ~= minZ or maxX ~= maxX or maxY ~= maxY or maxZ ~= maxZ
+		or math.abs(minX) == math.huge or math.abs(minY) == math.huge or math.abs(minZ) == math.huge
+		or math.abs(maxX) == math.huge or math.abs(maxY) == math.huge or math.abs(maxZ) == math.huge then
+		return { min = { x = 0, y = 0, z = 0 }, max = { x = 0, y = 0, z = 0 } }
+	end
 	return {
 		min = { x = minX, y = minY, z = minZ },
 		max = { x = maxX, y = maxY, z = maxZ },

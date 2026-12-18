@@ -98,7 +98,13 @@ local function bx(name, cf, size, colour, material, collide)
 end
 
 local function cyl(name, cf, radius, height, colour, material, collide)
+	if type(radius) ~= "number" or type(height) ~= "number" or radius ~= radius or height ~= height or math.abs(radius) == math.huge or math.abs(height) == math.huge then
+		return nil
+	end
 	local p = bx(name, cf, Vector3.new(height, radius * 2, radius * 2), colour, material, collide)
+	if not p then
+		return nil
+	end
 	p.Shape = Enum.PartType.Cylinder
 	return p
 end
@@ -159,7 +165,9 @@ local function ropeHook(cf, s)
 	for i = 1, 3 do
 		local p = bx("Coiled rope", cf * CFrame.new(0, 1.7 - i * 0.22, 0) * CFrame.Angles(0, 0, math.rad(90)),
 			Vector3.new(0.18, 1.0 - i * 0.12, 1.0 - i * 0.12), C.cloth, M.Fabric, false)
-		p.Shape = Enum.PartType.Cylinder
+		if p then
+			p.Shape = Enum.PartType.Cylinder
+		end
 	end
 end
 

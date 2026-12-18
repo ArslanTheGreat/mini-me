@@ -20,6 +20,9 @@ local function Wallet()
 end
 
 local function makePart(name, cf, size, colour, material, parent)
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" or typeof(parent) ~= "Instance" then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
