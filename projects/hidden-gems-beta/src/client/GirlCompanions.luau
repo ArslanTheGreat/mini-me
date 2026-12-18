@@ -45,6 +45,7 @@ local CARD_W_SCALE = 4.0
 local CARD_H_SCALE = CARD_W_SCALE * CardArt.H / CardArt.W
 -- Run 4: the lead card is drawn smaller and sits lower right so it clears the town board and
 -- the Lost Meridian portal instead of covering them.
+-- run 4: pass 31 offsets kept; lead card drawn at 0.65 scale so it clears the board and the Lost Meridian portal
 local LEAD_SCALE = 0.65
 
 local folder = Instance.new("Folder")
@@ -612,7 +613,6 @@ end
 -- BEAMS board at spawn. It sits further right and lower now; pass 31 lowers the other two cards too; cards stay on.
 -- pass 39: bring the wider floating cards closer to the camera, still right of the shoulder
 -- pass 31: lower the floating cards clear of the town beam board at spawn
--- run 4: pass 31 offsets kept; lead card also drawn at LEAD_SCALE 0.65 so it clears the board and the Lost Meridian portal
 local OFFSETS = {
 	[1] = CFrame.new(5.4, 1.3, 5.4),
 	[2] = CFrame.new(5.0, 0.9, 7.4),

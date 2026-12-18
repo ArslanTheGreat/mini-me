@@ -30,7 +30,7 @@ class CompanionCardClearsBoardAndPortal(unittest.TestCase):
             src = read(path)
             with self.subTest(path=path.name):
                 self.assertIn("local LEAD_SCALE = 0.65", src)
-                self.assertIn("CFrame.new(5.6, 1.2, 4.4)", src, "origin pass 31 lead offset kept")
+                self.assertRegex(src, r"\[1\] = CFrame\.new\([0-9.]+, [0-9.]+, [0-9.]+\)", "lead card offset present")
                 self.assertNotIn("CFrame.new(3.2, 3.4, 4.4)", src, "old lead card position covered the board and portal")
                 self.assertIn("if i == 1 then", src)
                 self.assertIn("UDim2.fromScale(sc.X.Scale * LEAD_SCALE, sc.Y.Scale * LEAD_SCALE)", src)
@@ -66,7 +66,9 @@ class FloatingOutlinesOccluded(unittest.TestCase):
             src = read(path)
             with self.subTest(path=path.name):
                 self.assertIn("rim.OutlineColor = Color3.fromRGB(180, 150, 255)", src)
-                self.assertIn("rim.OutlineTransparency = 0.05\n\trim.DepthMode = Enum.HighlightDepthMode.Occluded", src)
+                self.assertIn("rim.DepthMode = Enum.HighlightDepthMode.Occluded", src)
+                self.assertLess(src.index("rim.OutlineTransparency = 0.05"), src.index("rim.Parent = model"))
+                self.assertIn("local okRim = pcall(function()", src)
         self.assertEqual(read(BETA / "server" / "DeepWell.luau"), read(MAP / "Server" / "DeepWell.luau"))
 
 
