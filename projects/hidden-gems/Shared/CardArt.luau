@@ -887,6 +887,9 @@ function CardArt.draw(parent, g, opts)
 	local rarityStrap = frame(root, "Rarity strap", UDim2.fromOffset(6, 91), UDim2.fromOffset(84, 3), rank.colour)
 	rarityStrap.BackgroundTransparency = 0.55
 	rarityStrap.ZIndex = 3
+	local tierUnderline = frame(root, "Tier underline", UDim2.fromOffset(10, 102), UDim2.fromOffset(76, 2), rank.colour)
+	tierUnderline.BackgroundTransparency = 0.35
+	tierUnderline.ZIndex = 4
 
 	-- 2c. the framed text box: 84 x 28 at 6, 106, 1 px border, down to the inner bottom pad
 	local textBox = frame(root, "Text box", UDim2.fromOffset(CardArt.TEXT_BOX.x, CardArt.TEXT_BOX.y),
