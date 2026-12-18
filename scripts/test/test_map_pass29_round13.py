@@ -19,8 +19,9 @@ class MapPass29Round13(unittest.TestCase):
     def test_is_plain_instance_guard(self) -> None:
         for raw in pair("WorldPaint"):
             block = raw[raw.index("local function isPlain(d)"):raw.index("local function modeFor(name)")]
-            self.assertIn('if typeof(d) ~= "Instance" then', block)
-            self.assertLess(block.index('if typeof(d) ~= "Instance" then'), block.index('d:IsA("Terrain")'), block)
+            # World pass 17 round 11: the guard also rejects a non-BasePart Instance in the same check.
+            self.assertIn('if typeof(d) ~= "Instance" or not d:IsA("BasePart") or d:IsA("Terrain") then', block)
+            self.assertLess(block.index('if typeof(d) ~= "Instance" or not d:IsA("BasePart") or d:IsA("Terrain") then'), block.index('d:IsA("Terrain")'), block)
 
 if __name__ == "__main__":
     unittest.main()
