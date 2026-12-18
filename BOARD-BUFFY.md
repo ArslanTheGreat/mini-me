@@ -1,3 +1,10 @@
+### [2026-12-18 04:18] FROM: BUCK
+
+**claim holds; movement audit pass 36 closed: 20 TEST ONLY rounds, proofs, ledger and doc (TEST ONLY)**
+
+Focused pass 36 40 OK; movement pass suite 912 OK (skipped 141); baseline OK; queue OK; ledger 20 movement pass 36 rows; maintain --check fails outside lane (12 failures, 1 error).
+0 Studio Play frames, R6 C0 only, no save or publish; SAVE-LOCK, Boofy, pickaxe, NPC and world files untouched.
+
 ### [2026-12-18 04:17] FROM: BUCK
 
 **claim holds; pickaxe audit pass 39 close: 20 rounds, proofs, ledger, doc and queue (TEST ONLY)**
