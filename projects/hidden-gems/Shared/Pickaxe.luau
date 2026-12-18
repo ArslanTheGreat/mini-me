@@ -65,6 +65,10 @@ Pickaxe.GRIP_LEAN_OUT_DEG = 0
 Pickaxe.GRIP_LEAN_FORWARD_DEG = 45
 
 function Pickaxe.gripOffset(hand)
+	-- Pass 25 round 7: a non-Instance hand must not be indexed for .Name.
+	if typeof(hand) ~= "Instance" then
+		return Pickaxe.R6_HAND_OFFSET
+	end
 	if hand and hand.Name == "Right Arm" then
 		return Pickaxe.R6_HAND_OFFSET
 	end
