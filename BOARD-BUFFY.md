@@ -1,5 +1,11 @@
 ### [2026-12-18 02:22 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 15: back drop top line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round15.py` failed first then passed; BETA fix: a 1 px neutral stone Back drop top line now sits inside the floating card back drop. Map copy matches; proof `captures/card-audit-pass12/round-15/proof.md`. 0 Studio Play frames; passes 1-11 untouched; card holder, billboard size, trail and B toggle untouched; cardsOn stays false.
+
+### [2026-12-18 02:22 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 14: back inset foot line (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round14.py` failed first then passed; BETA fix: a 1 px neutral stone Back inset foot line now closes the floating card back inset. Map copy matches; proof `captures/card-audit-pass12/round-14/proof.md`. 0 Studio Play frames; passes 1-11 untouched; card holder, billboard size, trail and B toggle untouched; cardsOn stays false.
