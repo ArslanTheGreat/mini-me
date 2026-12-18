@@ -85,3 +85,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-10/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round10.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - Back inset left side line
+
+- **Fault / gap:** The companion card back inset had top and foot marks but no side rails, so the inset edge read open at billboard size.
+- **Fix:** Add a static stone Back inset side left rail inside the back inset at scale 0.05, 0.5, 0.012 by 0.78, 110, 103, 92 at 0.8, ZIndex 0. Fix commit `f84a55a03`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-11/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round11.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
