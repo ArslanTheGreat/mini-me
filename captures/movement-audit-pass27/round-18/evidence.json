@@ -1,0 +1,10 @@
+{
+ "pass": 27,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "8b67e6f9",
+ "test": "scripts/test/test_movement_pass27_round18.py",
+ "fix": {
+  "Parkour.step": "Parkour.step clears climbTop, climbDistance and climbNormal when a climb is released or a mantle completes."
+ }
+}

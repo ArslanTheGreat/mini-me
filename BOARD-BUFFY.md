@@ -1,5 +1,12 @@
 ### [2026-12-17 19:21] FROM: BUCK
 
+**claim holds; movement audit pass 27 round 18: Parkour.step clears stale climb fields when a climb ends (TEST ONLY)**
+
+Round 18 test failed on old source and passes with fix 8b67e6f9; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:21] FROM: BUCK
+
 **claim holds; movement audit pass 27 round 17: PlayerMoves.probeVault rejects non-finite ray-hit values (TEST ONLY)**
 
 Round 17 test failed on old source and passes with fix c75502e4; BETA and map copy byte-identical; baseline OK.
