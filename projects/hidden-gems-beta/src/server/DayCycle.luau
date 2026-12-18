@@ -251,7 +251,11 @@ function DayCycle.start()
 		if type(dt) ~= "number" or dt ~= dt or dt == math.huge or dt == -math.huge or dt < 0 then
 			dt = 0
 		end
-		local held = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE))
+		local rawHeld = workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE)
+		if type(rawHeld) ~= "number" and type(rawHeld) ~= "string" then
+			rawHeld = nil
+		end
+		local held = tonumber(rawHeld)
 		if held and held == held and math.abs(held) ~= math.huge then
 			if DayCycle.apply(held, false) then
 				written += 1
