@@ -133,3 +133,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-16/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round16.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - Reveal line plate inner edge
+
+- **Fault / gap:** The reveal line plate had a dark core but no quiet stone top edge, so the tap hint plate read flat on black.
+- **Fix:** Add a static 1 px stone Reveal line edge at the top inside the reveal line plate, 186, 176, 158 at 0.6, ZIndex 41. Fix commit `df03e5b89`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-17/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round17.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
