@@ -51,6 +51,13 @@ local function hasGround(at: Vector3, reach: number, ignore): boolean
 end
 
 local function patch(at: Vector3, folder, made: { number })
+	if typeof(at) ~= "Vector3" or at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z
+		or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
+	if typeof(folder) ~= "Instance" or type(made) ~= "table" then
+		return
+	end
 	if hasGround(at, 12, folder) then
 		return
 	end

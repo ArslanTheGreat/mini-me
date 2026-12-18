@@ -46,6 +46,13 @@ local function part(name, cf, size, colour, material, collide)
 end
 
 local function seed(pos)
+	if typeof(pos) ~= "Vector3" then
+		return 0
+	end
+	if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z
+		or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return 0
+	end
 	return math.abs(math.floor(pos.X * 2.3 + pos.Z * 7.1 + pos.Y * 3.9))
 end
 
@@ -53,6 +60,11 @@ end
 local DOME_NAMES = { MapDome = true, MuseumDome = true, ArchiveDome = true, VaultDome = true, TowerCap1 = true, TowerCap2 = true, TowerCap3 = true }
 
 local function cap(pos, radius, s)
+	if typeof(pos) ~= "Vector3" or type(radius) ~= "number" or type(s) ~= "number"
+		or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z
+		or radius ~= radius or s ~= s or math.abs(radius) == math.huge or math.abs(s) == math.huge then
+		return
+	end
 	-- a ridged cap: shrinking eight sided bands, alternating a quarter turn, so the roof reads ringed
 	local bands = 5
 	for i = 1, bands do

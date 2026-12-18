@@ -65,8 +65,9 @@ end
 -- one small colour a girl for the chip beside her name, taken from her own colours
 local function chips()
 	local out = {}
-	for _, row in ipairs(Roster.all or {}) do
-		local colour = row.familyColour or row.clothColour or row.skinColour
+	local roster = if type(Roster.all) == "table" then Roster.all else {}
+	for _, row in ipairs(roster) do
+		local colour = if type(row) == "table" then (row.familyColour or row.clothColour or row.skinColour) else nil
 		if typeof(colour) == "Color3" then
 			out[row.id] = { math.floor(colour.R * 255 + 0.5), math.floor(colour.G * 255 + 0.5), math.floor(colour.B * 255 + 0.5) }
 		end
@@ -144,6 +145,9 @@ end
 -- The free first girl. Once a profile only: p.freeGirl holds her id after the first grant, so a second join finds
 -- it set and gives nothing. Server side, and written with the player.
 function Guide.giveStarter(player)
+	if typeof(player) ~= "Instance" then
+		return false
+	end
 	local gemkinConfig = if type(Config.Gemkin) == "table" then Config.Gemkin else {}
 	local guidebookConfig = if type(gemkinConfig.guidebook) == "table" then gemkinConfig.guidebook else {}
 	local id = guidebookConfig.starterId or "mica"
