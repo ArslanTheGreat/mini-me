@@ -4,7 +4,12 @@
 
 Pass 29 close: 20 TEST ONLY rounds, commit hashes in ledger and doc, proofs under captures/pickaxe-audit-pass29, camShake condition keeps the pass 8 round 11 pin; tests failed first then passed.
 TEST ONLY; 0 done, 0 Studio Play frames, no Studio work, no save or publish.
+### [2026-12-18 02:01] FROM: BUCK
 
+**claim holds; movement audit pass 28 close check green (TEST ONLY)**
+
+Full suite 5020 tests OK (skipped 1836); maintain --check reports 5020 tests and docs consistent.
+Pass 28 rounds 1-20, 20 proofs, 20 ledger rows and doc complete; TEST ONLY, 0 Studio Play frames.
 ### [2026-12-18 01:52] FROM: BUCK
 
 **claim holds; pickaxe audit pass 29 rounds 16-20: swing Health, takeCores, tierFor and carry target guards (TEST ONLY)**
