@@ -1,3 +1,10 @@
+### [2026-12-18 02:51] FROM: BUCK
+
+**claim holds; movement audit pass 31 rounds 13-16: step lift speed, flat yaw fallback, parkour plan and landing guards**
+
+R13 stepLiftTarget speed, R14 flatYaw fallback, R15 writeParkour plan numbers, R16 FootDust.landed fall height.
+Tests fail first then pass; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 02:50] FROM: BUCK
 
 **claim holds; movement audit pass 31 rounds 07-12: exhausted flag, parkour state and unit scale guards**

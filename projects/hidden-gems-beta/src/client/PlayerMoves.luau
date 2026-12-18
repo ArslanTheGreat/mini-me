@@ -529,7 +529,7 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Stance", stance)
 		end
 	end
-	local height = tonumber(plan.stanceHeight) or 0
+	local height = tonumber(plan.stanceHeight) or 0; if height ~= height or math.abs(height) == math.huge then height = 0 end
 	if lastStanceHeight ~= height then
 		lastStanceHeight = height
 		player:SetAttribute("HG_StanceHeight", height)
@@ -537,12 +537,12 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_StanceHeight", height)
 		end
 	end
-	local speed = tonumber(plan.speed) or 0
+	local speed = tonumber(plan.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
 	if lastStanceSpeed ~= speed then
 		lastStanceSpeed = speed
 		player:SetAttribute("HG_StanceSpeed", speed)
 	end
-	local staminaScale = tonumber(plan.stamina) or 0
+	local staminaScale = tonumber(plan.stamina) or 0; if staminaScale ~= staminaScale or math.abs(staminaScale) == math.huge then staminaScale = 0 end
 	if lastStanceStamina ~= staminaScale then
 		lastStanceStamina = staminaScale
 		player:SetAttribute("HG_StanceStamina", staminaScale)
@@ -560,7 +560,7 @@ local function writeParkour(character, plan)
 		lastClimbPhase = phase
 		player:SetAttribute("HG_ClimbPhase", phase)
 	end
-	local top = tonumber(plan.climbTop) or 0
+	local top = tonumber(plan.climbTop) or 0; if top ~= top or math.abs(top) == math.huge then top = 0 end
 	if lastClimbTop ~= top then
 		lastClimbTop = top
 		player:SetAttribute("HG_ClimbTop", top)
@@ -573,12 +573,12 @@ local function writeParkour(character, plan)
 			character:SetAttribute("HG_Vault", vaulting)
 		end
 	end
-	local vaultHeight = if vaulting then tonumber(plan.vaultHeight) or 0 else 0
+	local vaultHeight = if vaulting then (tonumber(plan.vaultHeight) or 0) else 0; if vaultHeight ~= vaultHeight or math.abs(vaultHeight) == math.huge then vaultHeight = 0 end
 	if lastVaultHeight ~= vaultHeight then
 		lastVaultHeight = vaultHeight
 		player:SetAttribute("HG_VaultHeight", vaultHeight)
 	end
-	local vaultSpeed = if vaulting then tonumber(plan.speed) or 0 else 0
+	local vaultSpeed = if vaulting then (tonumber(plan.speed) or 0) else 0; if vaultSpeed ~= vaultSpeed or math.abs(vaultSpeed) == math.huge then vaultSpeed = 0 end
 	if lastVaultSpeed ~= vaultSpeed then
 		lastVaultSpeed = vaultSpeed
 		player:SetAttribute("HG_VaultSpeed", vaultSpeed)

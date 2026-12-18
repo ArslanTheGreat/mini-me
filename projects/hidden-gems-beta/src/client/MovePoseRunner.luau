@@ -588,7 +588,7 @@ function MovePoseRunner.stepLiftTarget(runner, moveX, moveZ, speed)
 	if not character or not root then
 		return 0
 	end
-	if not speed or speed < MovePoseRunner.QUIET_SPEED then
+	speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end; if speed < MovePoseRunner.QUIET_SPEED then
 		return 0
 	end
 	local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
@@ -712,7 +712,7 @@ end)
 --   sign so the yaw continues the look direction on both the down and the up side of the pole. No
 --   pinned baseline line is touched: this helper sits after the last guarded line in this file.
 function MovePoseRunner.flatYaw(camera, fallback)
-	if not camera then
+	fallback = tonumber(fallback) or 0; if fallback ~= fallback or math.abs(fallback) == math.huge then fallback = 0 end; if not camera then
 		return fallback
 	end
 	local cframe = camera.CFrame

@@ -712,6 +712,7 @@ end
 
 -- One landing callback drives the dust, the sound and the crater together. No second listener.
 local function landed(fallHeight: number, position: Vector3?, normal: Vector3?, material: Enum.Material?): ()
+	if type(fallHeight) ~= "number" or fallHeight ~= fallHeight or math.abs(fallHeight) == math.huge or fallHeight < 0 then fallHeight = 0 end
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not (character and root) then
