@@ -146,3 +146,16 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added typed defaults for strings, `Color3` fallback for colour, and finite integer sanitizing for value and carried before building or updating the row in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round20.py` failed first (1 failure), then passed (OK); round 5 and UI contract tests OK.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Close-out - 20 of 20 pass 8 rounds fixed
+
+- **Status:** 20 of 20 rounds done, each with a failing test first, a BETA fix synced byte-identical to the map copy, a focused test to green, a `world pass 8` ledger row with the real commit hash, proof under `captures/world-audit-pass8/round-NN/`, and a `claim holds;` heading. All TEST ONLY, 0 Studio Play frames, no save or publish.
+- **Scope:** HUD, buttons, prompts, camera rebinds, solid collision/ground helpers, spawn and seam lighting guards, travel doors and FallSave-adjacent safety. Rounds 10, 13 and 18 restored skipped pass 12/14/15 safety guards as fresh pass 8 fixes; no palette or light constants were changed.
+- **Checks:** focused pass 8 rounds R1-R20: 20 tests OK. `python3 scripts/queue_check.py`: QUEUE OK (4 queues). `python3 scripts/proof_ledger.py --check`: OK (0 PLAY FRAME rows, 2016 TEST ONLY rows). Full suite: 5020 tests in 86.776s, 0 failures, skipped 1836. `python3 scripts/maintain.py --check`: OK (5020 tests; progress feed, docs and links consistent; Pillow is an optional missing library note). `python3 scripts/maintain.py --write`: ran because the full suite is green; mirrored 5020 tests and left progress feed, docs and links consistent.
+- **Studio Play checklist (owed on TahaLaptop, TEST ONLY):**
+  - [ ] Open SETTINGS and press G: QUALITY/HIGH/LOW row repaints; open the bag at a narrow width: bag stays inside the panel rule and follows camera changes.
+  - [ ] Open GUIDE and a girl card: resize/rotate screen with a camera swap, open/close the guidebook and card without Output errors; FIT, EQUIP BEST and TAKE ALL OFF status lines stay clean.
+  - [ ] Press E at a villager: talk box opens and hides on Escape/outside tap with no Output error; press P twice: billboards, prompts and HUD return; new ScreenGui during photo mode hides.
+  - [ ] Walk the seam floor and pay out a seam rush: creatures stay clear of seams, the rush timer reads a number, and the heavy core follows behind the character.
+  - [ ] Take a travel door out and back: arrival is in front of the doors with a real source id in BETA_ArrivalFrom; the seam floor and bright lights are re-checked on TahaLaptop.
+  - [ ] Re-check all items in Studio Play on TahaLaptop; 0 Play frames recorded here.
