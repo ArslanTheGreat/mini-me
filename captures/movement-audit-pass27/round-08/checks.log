@@ -1,0 +1,10 @@
+FAIL on old source: scripts/test/test_movement_pass27_round08.py
+----------------------------------------------------------------------
+Ran 2 tests in 0.168s
+
+FAILED (failures=1)
+then PASS: python3 -m unittest scripts.test.test_movement_pass27_round08 -> OK
+baseline.py verify -> BASELINE OK
+map copy byte-identical: MoveStride.frame
+fix commit: 162bc0ee
+TEST ONLY, 0 Studio Play frames
