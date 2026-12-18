@@ -473,7 +473,8 @@ local function ensurePool()
 	table.insert(made.rings, ringSlot)
 	-- Pickaxe feel pass 56: one pooled fresh-crack glint (two bars) writes on and fades.
 	local crackSlot = { parts = {}, token = 0, tweens = {} }
-	for _ = 1, 2 do
+	-- Pickaxe feel pass 57 round 09: a third short bar forks the fresh-crack glint.
+	for _ = 1, 3 do
 		local bar = Instance.new("Part")
 		bar.Name = "HG_HitCrack"
 		bar.Size = Vector3.new(0.7, 0.06, 0.02)
@@ -508,6 +509,7 @@ local state = {
 	swingSlashDone = false,
 	lastComboPhase = nil,
 	impactToken = 0,
+	impactBreaking = false,
 	shakeToken = 0,
 	lastHitClock = nil,
 	hitStreak = 0,
@@ -701,6 +703,7 @@ local function clearLook()
 	impactTint.Saturation = impactBase.Saturation
 	impactTint.Enabled = false
 	state.hitHeat = 0
+	state.impactBreaking = false
 	state.hitStreak = 0
 	state.lastHitClock = nil
 	state.nextSlash = 0
@@ -905,6 +908,9 @@ local function slash(at: Vector3, colour: Color3)
 	tiltDeg = tiltDeg + feel.extraTilt
 	tiltDeg = tiltDeg + arcTilt
 	tiltDeg = tiltDeg * Juice.hitStreakTilt(state.hitHeat)
+	-- Pickaxe feel pass 57 round 07: each slash tilts a few degrees from the clock so repeats do not look stamped.
+	local tiltJitter = math.clamp(finiteNumber(CONFIG.slashTiltJitter, 5), 0, 15)
+	tiltDeg = tiltDeg + math.sin((os.clock() * 47) % 360) * tiltJitter
 	local radius = slashRadius * feel.radiusScale
 	local length = slashLength * feel.lengthScale
 	local thickness = slashThickness * feel.thicknessScale
@@ -926,10 +932,16 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 56 round 06: the leading segment stretches so the slash tip reads longer.
 		local tipGrow = math.clamp(finiteNumber(CONFIG.slashTipGrow, 0.16), 0, 0.4)
 		arc.Size = Vector3.new(arc.Size.X * (1 + lead * tipGrow), arc.Size.Y, arc.Size.Z)
+		-- Pickaxe feel pass 57 round 06: the leading slash tip flares thicker as well as longer.
+		local tipFlare = math.clamp(finiteNumber(CONFIG.slashTipFlare, 0.12), 0, 0.4)
+		arc.Size = Vector3.new(arc.Size.X, arc.Size.Y * (1 + lead * tipFlare), arc.Size.Z)
 		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
 		arc.Color = safeColour
 		local segmentMix = 0.45 + 0.55 * math.abs(t - 0.5) * 2
 		arc.Color = safeColour:Lerp(hotColour, math.clamp(hotMix * segmentMix, 0, 0.95))
+		-- Pickaxe feel pass 57 round 08: the leading slash tip burns hotter than the rest of the arc.
+		local leadHeat = math.clamp(finiteNumber(CONFIG.slashLeadHeat, 0.14), 0, 0.4)
+		arc.Color = arc.Color:Lerp(hotColour, lead * leadHeat)
 		arc.Transparency = 0.08
 		local tailAlpha = math.clamp(finiteNumber(CONFIG.slashTailAlpha, 0.38), 0.08, 0.9)
 	tailAlpha = tailAlpha * Juice.hitStreakTail(state.hitHeat)
@@ -1382,6 +1394,9 @@ local function chips(at: Vector3, colour: Color3)
 		chip.Color = colour
 		chip.Transparency = 0
 		local away = Vector3.new(math.random(-10, 10) / 10, math.random(2, 10) / 10, math.random(-10, 10) / 10)
+		-- Pickaxe feel pass 57 round 11: rock chips drop toward the floor as they fly out.
+		local chipFall = math.clamp(finiteNumber(CONFIG.chipFall, 0.24), 0, 0.8)
+		away = Vector3.new(away.X, away.Y - chipFall, away.Z)
 		slot.tween = TweenService:Create(chip, TweenInfo.new(chipSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			CFrame = chip.CFrame * CFrame.new(away * 1.6),
 			Transparency = 1,
@@ -2295,6 +2310,7 @@ local function impactCrack(at: Vector3, colour: Color3, oreHit: boolean)
 	if type(slot) ~= "table" or type(slot.parts) ~= "table" then
 		return
 	end
+	local breakingHit = state.impactBreaking == true
 	if type(CONFIG.impactCrackSeconds) ~= "number" and type(CONFIG.impactCrackSeconds) ~= "string" then
 		CONFIG.impactCrackSeconds = nil
 	end
@@ -2331,9 +2347,13 @@ local function impactCrack(at: Vector3, colour: Color3, oreHit: boolean)
 		growFrom = 0.35
 	end
 	growFrom = math.clamp(growFrom, 0.1, 1)
+	local branchScale = math.clamp(finiteNumber(CONFIG.impactCrackBranchScale, 0.55), 0.2, 1)
 	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
 	local baseColour = if typeof(CONFIG.impactCrackColour) == "Color3" then CONFIG.impactCrackColour else Color3.fromRGB(255, 244, 220)
 	local crackColour = baseColour:Lerp(safeColour, 0.3)
+	-- Pickaxe feel pass 57 round 10: the crack core stays a touch whiter so it reads against dark rock.
+	local crackWhite = math.clamp(finiteNumber(CONFIG.impactCrackWhite, 0.18), 0, 0.6)
+	crackColour = crackColour:Lerp(Color3.fromRGB(255, 255, 255), crackWhite)
 	if oreHit then
 		if type(CONFIG.oreImpactCrackScale) ~= "number" and type(CONFIG.oreImpactCrackScale) ~= "string" then
 			CONFIG.oreImpactCrackScale = nil
@@ -2352,6 +2372,12 @@ local function impactCrack(at: Vector3, colour: Color3, oreHit: boolean)
 			oreWarm = 0.30
 		end
 		crackColour = crackColour:Lerp(Color3.fromRGB(255, 214, 120), math.clamp(oreWarm, 0, 1))
+	end
+	if breakingHit then
+		-- Pickaxe feel pass 57 round 12: the breaking blow pops the crack larger.
+		local breakScale = math.clamp(finiteNumber(CONFIG.breakImpactScale, 1.25), 1, 1.6)
+		length = length * breakScale
+		width = width * breakScale
 	end
 	slot.token += 1
 	local token = slot.token
@@ -2377,18 +2403,34 @@ local function impactCrack(at: Vector3, colour: Color3, oreHit: boolean)
 		end
 		for i, bar in ipairs(slot.parts) do
 			if bar and bar.Parent then
-				local angle = if i % 2 == 0 then -38 else 32
-				local shift = if i % 2 == 0 then length * 0.16 else -length * 0.16
-				bar.Size = Vector3.new(length * growFrom, width, 0.02)
-				bar.CFrame = basis * CFrame.new(shift, 0, -0.02) * CFrame.Angles(0, 0, math.rad(angle + roll))
-				bar.Color = crackColour
-				bar.Transparency = 0.06
-				local tween = TweenService:Create(bar, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-					Size = Vector3.new(length, width * 0.5, 0.02),
-					Transparency = 1,
-				})
-				table.insert(slot.tweens, tween)
-				tween:Play()
+				if i == 3 and Juice.on("impactCrackBranch") then
+					-- Pickaxe feel pass 57 round 09: a short branch forks off the fresh crack.
+					local branchLength = length * branchScale
+					local branchWidth = width * 0.75
+					bar.Size = Vector3.new(branchLength * growFrom, branchWidth, 0.02)
+					bar.CFrame = basis * CFrame.new(length * 0.04, 0, -0.02) * CFrame.Angles(0, 0, math.rad(62 + roll))
+					bar.Color = crackColour
+					bar.Transparency = 0.06
+					local branchTween = TweenService:Create(bar, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+						Size = Vector3.new(branchLength, branchWidth * 0.5, 0.02),
+						Transparency = 1,
+					})
+					table.insert(slot.tweens, branchTween)
+					branchTween:Play()
+				else
+					local angle = if i % 2 == 0 then -38 else 32
+					local shift = if i % 2 == 0 then length * 0.16 else -length * 0.16
+					bar.Size = Vector3.new(length * growFrom, width, 0.02)
+					bar.CFrame = basis * CFrame.new(shift, 0, -0.02) * CFrame.Angles(0, 0, math.rad(angle + roll))
+					bar.Color = crackColour
+					bar.Transparency = 0.06
+					local tween = TweenService:Create(bar, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+						Size = Vector3.new(length, width * 0.5, 0.02),
+						Transparency = 1,
+					})
+					table.insert(slot.tweens, tween)
+					tween:Play()
+				end
 			end
 		end
 	end
@@ -2429,6 +2471,7 @@ local function impactRing(at: Vector3, colour: Color3, oreHit: boolean)
 		return
 	end
 	local part = slot.part
+	local breakingHit = state.impactBreaking == true
 	if type(CONFIG.impactRingSeconds) ~= "number" and type(CONFIG.impactRingSeconds) ~= "string" then
 		CONFIG.impactRingSeconds = nil
 	end
@@ -2470,6 +2513,11 @@ local function impactRing(at: Vector3, colour: Color3, oreHit: boolean)
 			oreWarm = 0.25
 		end
 		ringColour = ringColour:Lerp(Color3.fromRGB(255, 214, 120), math.clamp(oreWarm, 0, 1))
+	end
+	if breakingHit then
+		-- Pickaxe feel pass 57 round 12: the breaking blow pushes the shockwave ring a little wider.
+		local breakScale = math.clamp(finiteNumber(CONFIG.breakImpactScale, 1.25), 1, 1.6)
+		size = size * breakScale
 	end
 	slot.token += 1
 	local token = slot.token
@@ -2595,8 +2643,11 @@ local function onImpact(at, _tier, hitColour, breaking)
 	local oreHit = _tier == "ore"
 	runFx("impact star", impactStar, at, colour, oreHit)
 	runFx("dust", impactDust, at, colour)
+	-- Pickaxe feel pass 57 round 12: the breaking blow scales the crack and ring read.
+	state.impactBreaking = breaking == true
 	runFx("impact crack", impactCrack, at, colour, oreHit)
 	runFx("impact ring", impactRing, at, colour, oreHit)
+	state.impactBreaking = false
 	if not state.swingSlashDone then
 		runFx("slash", slash, at, colour)
 	end
@@ -2816,5 +2867,6 @@ print("[Juice] feel pass 8 ready: " .. Juice.feelSummary())
 print("[Juice] feel pass 54 ready: slash core/lead glint, stage-side swing slash, impact star, dust puff, ore warm star, layered hit sound")
 print("[Juice] feel pass 55 ready: slash rim/start lift, impact shockwave ring, dust lift, low sound tail")
 print("[Juice] feel pass 56 ready: slash tip/clearance/lift/tail hold, fresh-crack glint, spark fall")
+print("[Juice] feel pass 57 ready: slash tip flare/tilt/lead heat, crack fork/white core, chip fall, break pop")
 
 return "PickaxeJuiceClient ready"
