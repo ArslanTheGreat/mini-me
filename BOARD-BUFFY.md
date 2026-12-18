@@ -7,6 +7,13 @@ TEST ONLY; no Studio Play frames, no save or publish.
 
 ### [2026-12-17 19:20] FROM: BUCK
 
+**claim holds; movement audit pass 27 round 06: MoveClip.warpPhase reduces a huge finite phase before the sine (TEST ONLY)**
+
+Round 06 test failed on old source and passes with fix db65dac9; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:20] FROM: BUCK
+
 **claim holds; movement audit pass 27 round 05: MovePoseRunner.tick sanitizes non-finite MoveDirection components (TEST ONLY)**
 
 Round 05 test failed on old source and passes with fix 0daecba5; BETA and map copy byte-identical; baseline OK.
