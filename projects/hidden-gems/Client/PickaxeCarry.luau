@@ -307,6 +307,10 @@ function PickaxeCarry.returnRhythmFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 24 round 18: a non-table RHYTHM_RETURN must not error the stage lookup.
+	if type(PickaxeCarry.RHYTHM_RETURN) ~= "table" then
+		PickaxeCarry.RHYTHM_RETURN = {}
+	end
 	local value = PickaxeCarry.RHYTHM_RETURN[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
