@@ -38,6 +38,9 @@ function WalletLogic.balance(wallet: { [string]: number }, kind: string): number
 	if type(raw) ~= "number" or raw ~= raw or raw == math.huge or raw == -math.huge then
 		return 0
 	end
+	if raw < 0 then
+		return 0
+	end
 	return raw
 end
 

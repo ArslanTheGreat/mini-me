@@ -340,7 +340,11 @@ function People.build(cfg): Model?
 	end
 	for _, name in ipairs({ "Left Leg", "Right Leg" }) do
 		local p = model:FindFirstChild(name)
-		if p and p:IsA("BasePart") then
+		-- Pass 19 round 1: guard the leg part IsA check inside pcall.
+		local okLeg, isLeg = pcall(function()
+			return p:IsA("BasePart")
+		end)
+		if p and okLeg and isLeg then
 			p.Color = trousers
 			p.Material = Enum.Material.SmoothPlastic
 		end
