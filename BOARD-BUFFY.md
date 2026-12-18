@@ -7,6 +7,132 @@
 - **Minimal fix (no protected source edit):** (A) guardian read-only Edit probe of `ReplicatedStorage.ToolMeshes` children and `Shared` script bytes; (B) guardian pushes main content of `shared/Pickaxe.luau` (18367 bytes, `153f021c...`) and `shared/Tools.luau` (20629 bytes, `9fd4a447...`) into BETA Studio Edit and byte-verifies, confirming `PickaxeTiers`/`PickaxeLadder`/`ToolOwn` match main; no save, no publish; (C) if absent or not a MeshPart, place `ToolMeshes.starter` by hand from `rbxassetid://135832411190704` (Model `90558398660798`), anchored non-colliding, head -X, plus optionally the four owned templates for higher tiers; (D) fresh Play should print `[Pick] Wood Pickaxe: mesh template ReplicatedStorage.ToolMeshes.starter` and show `HandleKind=mesh`, `Handle` a MeshPart near `3.300 x 0.285 x 2.225`: curved steel head, honey-wood handle, leather grip, thin gold ring.
 - **Tier fields and tests:** all eight tier `template`/`mesh`/`meshPart` fields are valid (`wood/stone -> starter`, `copper/iron -> steel`, `gold/crystal -> titanium`, `obsidian -> obsidian`, `uranium -> void`), ids in ASSET-IDS and GLBs exist; only `starter` is recorded as placed, the other four templates are not placed yet. `test_pickaxe_tier_templates`, `test_pickaxe_assets`, `test_r6_audit_round11` -> `Ran 48 tests OK`.
 - **Safety:** `docs/PICKAXE-SHAPE.md` holds the full evidence, probe snippet and Play checklist. TEST ONLY, 0 Studio Play frames; no save, no publish; protected `Pickaxe.luau` source untouched (`sha256 153f021c...`, 18367 bytes); BETA/map copies identical; `SAVE-LOCK.md`, Boofy's 13 read-only files and movement untouched; feel pass 61 held.
+### [2026-12-18 15:05] FROM: BUCK
+
+**claim holds; card look pass 26 closed on the repo side: 20 fresh rounds, 21 tests, 60 proof files, 20 ledger rows; pass 27 next free**
+
+TEST ONLY, 0 Studio Play frames; fix commits 50e54181c..8cd13213b; merged origin/main 375d0d64f at df24ec161 keeping both sides; focused pass 26 21 OK, focused card 654 OK, count mirror 2 OK at 7459.
+Full suite 7459 tests in 145.721s with 1 board punctuation test fixed (targeted test OK) plus 8 outside-lane baseline world/map failures; TahaLaptop Studio Play checklist items 56-60 owed.
+
+### [2026-12-18 15:00] FROM: BUCK
+
+**claim holds; card look pass 26 round 20: Name size non-string guard**
+
+TEST ONLY, 0 Studio Play frames; fix 8cd13213b; focused card Ran 654 tests OK (skipped=34); count mirror 2 OK at 7424.
+
+### [2026-12-18 15:00] FROM: BUCK
+
+**claim holds; card look pass 26 round 19: Reveal chip side rail left**
+
+TEST ONLY, 0 Studio Play frames; fix de861468b; focused card Ran 652 tests OK (skipped=34); count mirror 2 OK at 7422.
+
+### [2026-12-18 15:00] FROM: BUCK
+
+**claim holds; card look pass 26 round 18: Detail title plate rail right**
+
+TEST ONLY, 0 Studio Play frames; fix 4336846ff; focused card Ran 651 tests OK (skipped=34); count mirror 2 OK at 7421.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 17: Detail title plate rail left**
+
+TEST ONLY, 0 Studio Play frames; fix d99964992; focused card Ran 650 tests OK (skipped=34); count mirror 2 OK at 7420.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 16: Detail foot corner right**
+
+TEST ONLY, 0 Studio Play frames; fix 5aa7134b2; focused card Ran 649 tests OK (skipped=34); count mirror 2 OK at 7419.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 15: Detail foot corner left**
+
+TEST ONLY, 0 Studio Play frames; fix ca746333d; focused card Ran 648 tests OK (skipped=34); count mirror 2 OK at 7418.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 14: Detail side corner right**
+
+TEST ONLY, 0 Studio Play frames; fix 81f0f50a6; focused card Ran 647 tests OK (skipped=34); count mirror 2 OK at 7417.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 13: Detail side corner left**
+
+TEST ONLY, 0 Studio Play frames; fix b9f34484f; focused card Ran 646 tests OK (skipped=34); count mirror 2 OK at 7416.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 12: Token plate corner bottom right**
+
+TEST ONLY, 0 Studio Play frames; fix 2d9538054; focused card Ran 645 tests OK (skipped=34); count mirror 2 OK at 7415.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 11: Token plate corner bottom left**
+
+TEST ONLY, 0 Studio Play frames; fix 65ce00bd5; focused card Ran 644 tests OK (skipped=34); count mirror 2 OK at 7414.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 10: Token plate corner top right**
+
+TEST ONLY, 0 Studio Play frames; fix e48d4b952; focused card Ran 643 tests OK (skipped=34); count mirror 2 OK at 7413.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 09: Token plate corner top left**
+
+TEST ONLY, 0 Studio Play frames; fix f06674132; focused card Ran 642 tests OK (skipped=34); count mirror 2 OK at 7412.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 08: Page top corner right**
+
+TEST ONLY, 0 Studio Play frames; fix fd314f8e5; focused card Ran 641 tests OK (skipped=34); count mirror 2 OK at 7411.
+
+### [2026-12-18 14:59] FROM: BUCK
+
+**claim holds; card look pass 26 round 07: Page top corner left**
+
+TEST ONLY, 0 Studio Play frames; fix 05484c211; focused card Ran 640 tests OK (skipped=34); count mirror 2 OK at 7410.
+
+### [2026-12-18 14:58] FROM: BUCK
+
+**claim holds; card look pass 26 round 06: Bond track corner right**
+
+TEST ONLY, 0 Studio Play frames; fix 49f031eaf; focused card Ran 639 tests OK (skipped=34); count mirror 2 OK at 7409.
+
+### [2026-12-18 14:58] FROM: BUCK
+
+**claim holds; card look pass 26 round 05: Bond track corner left**
+
+TEST ONLY, 0 Studio Play frames; fix 96d11edfd; focused card Ran 638 tests OK (skipped=34); count mirror 2 OK at 7408.
+
+### [2026-12-18 14:58] FROM: BUCK
+
+**claim holds; card look pass 26 round 04: Facts plate base rail**
+
+TEST ONLY, 0 Studio Play frames; fix 73b9166bb; focused card Ran 637 tests OK (skipped=34); count mirror 2 OK at 7407.
+
+### [2026-12-18 14:58] FROM: BUCK
+
+**claim holds; card look pass 26 round 03: Facts plate top rail**
+
+TEST ONLY, 0 Studio Play frames; fix fec8a1631; focused card Ran 636 tests OK (skipped=34); count mirror 2 OK at 7406.
+
+### [2026-12-18 14:58] FROM: BUCK
+
+**claim holds; card look pass 26 round 02: Rank badge back corner right**
+
+TEST ONLY, 0 Studio Play frames; fix 8de435fd9; focused card Ran 635 tests OK (skipped=34); count mirror 2 OK at 7405.
+
+### [2026-12-18 14:58] FROM: BUCK
+
+**claim holds; card look pass 26 round 01: Rank badge back corner left**
+
+TEST ONLY, 0 Studio Play frames; fix 50e54181c; focused card Ran 634 tests OK (skipped=34); count mirror 2 OK at 7404.
 ### [2026-12-18 14:55] FROM: BUCK
 
 **claim holds; pickaxe feel pass 60 closed on the repo side after known-good base check: shoulder rest pulse/push/lift/side/head, slash crest/rise/tail heat, weak spot shine, break dust and shade collapse (TEST ONLY)**
