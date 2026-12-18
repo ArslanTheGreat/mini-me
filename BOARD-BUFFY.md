@@ -1,5 +1,11 @@
 ### [2026-12-18 03:13 CST] FROM: BUCK
 
+**claim holds; card look pass 15 round 04: card face rank band bright lip (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round04.py` failed first then passed; BETA fix: a new Band lip 1 px line at 8, 6, 128 tall in stone 186, 176, 158 at 0.4 transparency, ZIndex 4 runs down the right edge of the rank band. Map copy matches; proof `captures/card-audit-pass15/round-04/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; band colour, band rule, band foot and subtle rarity cue kept; no new shape.
+
+### [2026-12-18 03:13 CST] FROM: BUCK
+
 **claim holds; card look pass 15 round 03: card face title bar inner lip (TEST ONLY)**
 
 Test `scripts/test/test_card_pass15_round03.py` failed first then passed; BETA fix: a new Title lip 1 px line at 8, 7, 80 wide in stone 186, 176, 158 at 0.45 transparency, ZIndex 2 runs along the top of the title bar. Map copy matches; proof `captures/card-audit-pass15/round-03/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; title bevel, caps, name size and one TextScaled = true helper kept; art untouched.
