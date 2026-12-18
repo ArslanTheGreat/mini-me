@@ -1,5 +1,12 @@
 ### [2026-12-18 01:34] FROM: BUCK
 
+**claim holds; pickaxe audit pass 28 round 1**
+
+Pass 28 round 1: Mining.fragments returns 1 for a non-string grade name; test fails on old source, passes after.
+TEST ONLY; no Studio Play frames, no save or publish.
+
+### [2026-12-18 01:34] FROM: BUCK
+
 **claim holds; world pass 8 round 6: GuidePanel rebinds its viewport listener on camera swaps (TEST ONLY)**
 
 Test scripts/test/test_world_pass8_round06.py failed first, then passed after bindCamera; BETA and map copy byte-identical.

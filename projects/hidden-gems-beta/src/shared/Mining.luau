@@ -42,6 +42,10 @@ end
 Mining.FRAGMENTS = { I = 1, II = 2, III = 2, IV = 2, V = 2 }
 
 function Mining.fragments(gradeName: string): number
+	-- Pass 27 round 1: a non-string grade name must not index FRAGMENTS with a NaN or table key.
+	if type(gradeName) ~= "string" then
+		return 1
+	end
 	return Mining.FRAGMENTS[gradeName] or 1
 end
 
