@@ -386,7 +386,7 @@ local function footAt(character, root, side): (Vector3, string)
 	if best then
 		return best.Position - Vector3.new(0, best.Size.Y * 0.5, 0) + Vector3.new(0, 0.08, 0), name
 	end
-	if finitePosition(root.Position) then return root.Position - Vector3.new(0, 3.0, 0), "root" end; return Vector3.zero, "root"
+	if root and root:IsA("BasePart") and finitePosition(root.Position) then return root.Position - Vector3.new(0, 3.0, 0), "root" end; return Vector3.zero, "root"
 end
 
 local function stopStepSounds(): ()
@@ -459,7 +459,7 @@ end
 
 -- The surface under the landing, read from one downward raycast. Never writes to the hit instance.
 local function landingSurface(character, root): (Vector3?, Vector3?, Enum.Material?)
-	if not root or not finitePosition(root.Position) then
+	if not root or not root:IsA("BasePart") or not finitePosition(root.Position) then
 		return nil, nil, nil
 	end
 	local params = RaycastParams.new()
@@ -777,6 +777,13 @@ local function step(dt: number): ()
 		stopStepSounds()
 		return
 	end
+	if not root:IsA("BasePart") then
+		state.clock = 0
+		resetAir()
+		state.humanoid = nil
+		stopStepSounds()
+		return
+	end
 	if humanoid ~= state.humanoid then
 		state.humanoid = humanoid
 		state.clock = 0
@@ -787,6 +794,13 @@ local function step(dt: number): ()
 		stopStepSounds()
 	end
 	if type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health then
+		state.clock = 0
+		state.phase = 0
+		resetAir()
+		stopStepSounds()
+		return
+	end
+	if math.abs(humanoid.Health) == math.huge then
 		state.clock = 0
 		state.phase = 0
 		resetAir()
