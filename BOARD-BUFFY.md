@@ -1,5 +1,12 @@
 ### [2026-12-18 04:11] FROM: BUCK
 
+**claim holds; pickaxe audit pass 39 rounds 14-20: OreNodes, PickaxeJuice and JuiceClient guards (TEST ONLY)**
+
+Rounds 14-20: OreNodes empty LETTERS, windowFrames raw CONTACT_FRAME and FOLLOW_FRAMES fallbacks, JuiceClient flash/chips/floatNumber origins and shake character.
+Tests 14-20 failed on old source and pass; focused pickaxe suite 1144 OK; map copies identical.
+
+### [2026-12-18 04:11] FROM: BUCK
+
 **claim holds; pickaxe audit pass 39 rounds 7-13: PhysicalMining, ToolUse and ToolOwn guards (TEST ONLY)**
 
 Rounds 7-13: PhysicalMining pickaxeInHand character, strike raw Pick, report raw Stage and seam; ToolUse bandage and onUse characters; ToolOwn.equip non-string id.

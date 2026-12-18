@@ -891,6 +891,10 @@ local function shake(heavy: boolean)
 		return
 	end
 	local character = state.character
+	-- Pass 39 round 20: a non-Instance shake character must not be walked for a Humanoid.
+	if character and typeof(character) ~= "Instance" then
+		character = nil
+	end
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
 		return
@@ -950,6 +954,10 @@ local function flash(at: Vector3, colour: Color3)
 	if not Juice.on("flash") then
 		return
 	end
+	-- Pass 39 round 17: a non-Vector3 flash origin must not reach CFrame.new.
+	if typeof(at) ~= "Vector3" then
+		return
+	end
 	-- Pass 34 round 04: a non-number, non-string flashSeconds must not be passed to tonumber.
 	local rawFlashSeconds = rawget(CONFIG, "flashSeconds")
 	if type(rawFlashSeconds) ~= "number" and type(rawFlashSeconds) ~= "string" then
@@ -997,6 +1005,10 @@ end
 
 local function chips(at: Vector3, colour: Color3)
 	if not Juice.on("chips") then
+		return
+	end
+	-- Pass 39 round 18: a non-Vector3 chip origin must not reach CFrame.new.
+	if typeof(at) ~= "Vector3" then
 		return
 	end
 	local made = ensurePool()
@@ -1167,6 +1179,10 @@ end
 
 local function floatNumber(at: Vector3, points: number, critical: boolean)
 	if not Juice.on("numbers") then
+		return
+	end
+	-- Pass 39 round 19: a non-Vector3 number origin must not reach CFrame.new.
+	if typeof(at) ~= "Vector3" then
 		return
 	end
 	local made = ensurePool()
