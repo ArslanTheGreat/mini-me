@@ -380,6 +380,8 @@ function People.build(cfg): Model?
 		humanoid.NameDisplayDistance = 0
 		humanoid.HealthDisplayDistance = 0
 		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+		-- Pass 20 round 15: health bar stays off as well as the name over the head.
+		humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
 		humanoid.WalkSpeed = 5
 		humanoid.AutoRotate = true
 		humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)

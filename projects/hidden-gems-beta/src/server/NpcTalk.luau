@@ -25,18 +25,20 @@ NpcTalk.PROMPT = "Villager"
 NpcTalk.dressed = 0
 
 NpcTalk.LINES = {
-	smith = { "Iron wants a slow hand.", "Swing fast and you lose the edge." },
-	shopkeeper = { "Good ore buys good gear.", "Bring me a core and we will talk." },
-	queue = { "We wait our turn.", "The board calls us when it is ready." },
-	well_keeper = { "The well is deep.", "The water is cold. Do not lean too far." },
-	sweeper = { "Dust everywhere.", "It hides the shine in the seams." },
-	sitter = { "Sit a while.", "The sun on these stones is worth it." },
-	walker = { "I walk the ring twice a day.", "It keeps my knees honest." },
+-- Pass 20 round 12: every fallback role has a full three-line exchange, each line at most 46 letters.
+NpcTalk.LINES = {
+	smith = { "Iron wants a slow hand.", "Swing fast and you lose the edge.", "Bring me a core and I will show you." },
+	shopkeeper = { "Good ore buys good gear.", "Bring me a core and we will talk.", "Shards first. Then the good gear." },
+	queue = { "We wait our turn.", "The board calls us when it is ready.", "No one jumps the line in Wellmouth." },
+	well_keeper = { "The well is deep.", "The water is cold. Do not lean too far.", "Lumen answers those who ask." },
+	sweeper = { "Dust everywhere.", "It hides the shine in the seams.", "Somebody must keep it clean." },
+	sitter = { "Sit a while.", "The sun on these stones is worth it.", "The Deep Well can wait." },
+	walker = { "I walk the ring twice a day.", "It keeps my knees honest.", "The ring is the heart of Wellmouth." },
 	miner = { "Every seam has a grain.", "Find it and the core comes free.", "The dark ones fight back." },
-	fighter = { "Guard your back in the dark.", "The bats do not ask first." },
+	fighter = { "Guard your back in the dark.", "The bats do not ask first.", "Nothing climbs past me without a word." },
 }
 
-NpcTalk.DEFAULT = { "Morning.", "Mind the seams on the way down." }
+NpcTalk.DEFAULT = { "Morning.", "Mind the seams on the way down.", "The well keeps its own counsel." }
 
 local ROLE_ORDER = { "smith", "shopkeeper", "queue", "well_keeper", "sweeper", "sitter", "walker", "miner", "fighter" }
 
@@ -267,10 +269,22 @@ local function lastLineFor(model)
 		end
 	end
 	if not said then
+		-- Pass 20 round 19: guard creating and attaching the last line; a failed attach still returns a detached value.
+		local okMake, made = pcall(function()
+			local fresh = Instance.new("StringValue")
+			fresh.Name = "HG_LastLine"
+			fresh.Value = ""
+			fresh.Parent = model
+			return fresh
+		end)
+		if okMake and made then
+			said = made
+		end
+	end
+	if not said then
 		said = Instance.new("StringValue")
 		said.Name = "HG_LastLine"
 		said.Value = ""
-		said.Parent = model
 	end
 	return said
 end

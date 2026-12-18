@@ -80,7 +80,7 @@ local FOLK = {
 		hatColour = HAT[2],
 		height = 1.02,
 		width = 1.03,
-		lines = { "Tools, lanterns and a fair price in Shards." },
+		lines = { "Tools, lanterns and a fair price in Shards.", "Bring Glimmer. I do not bite.", "A lantern kept dry outlasts the dark." },
 	},
 	{
 		id = "queue_one",
@@ -101,7 +101,7 @@ local FOLK = {
 		hat = "none",
 		height = 0.94,
 		width = 0.94,
-		lines = { "The Cutting House opens early. I queue early." },
+		lines = { "The Cutting House opens early. I queue early.", "The board is slow today, I fear.", "Patience is a miner's first tool." },
 	},
 	{
 		id = "queue_two",
@@ -123,7 +123,7 @@ local FOLK = {
 		hatColour = HAT[3],
 		height = 1.08,
 		width = 0.96,
-		lines = { "One lantern and a handful of Glimmer." },
+		lines = { "One lantern and a handful of Glimmer.", "The dark is not so bad with light.", "I keep the Glimmer close to my sleeve." },
 	},
 	{
 		id = "well_keeper",
@@ -145,7 +145,7 @@ local FOLK = {
 		hatColour = HAT[5],
 		height = 1.12,
 		width = 1.06,
-		lines = { "Lumen opens the Deep Well.", "Girls come out and stand beside you." },
+		lines = { "Lumen opens the Deep Well.", "Girls come out and stand beside you.", "One pull is all it takes to wake them." },
 	},
 	{
 		id = "smith",
@@ -167,7 +167,7 @@ local FOLK = {
 		hatColour = HAT[1],
 		height = 1.1,
 		width = 1.12,
-		lines = { "Cut your cores at the bench. I take the rest." },
+		lines = { "Cut your cores at the bench. I take the rest.", "Good steel remembers the hand.", "Bring a core. I will tell you its worth." },
 	},
 	{
 		id = "walker_one",
@@ -190,7 +190,7 @@ local FOLK = {
 		hatColour = HAT[4],
 		height = 0.98,
 		width = 0.98,
-		lines = { "Fine day in Wellmouth. Dry, for once." },
+		lines = { "Fine day in Wellmouth. Dry, for once.", "Walk the ring with me if you like.", "The ring keeps the town honest." },
 		loop = {
 			Vector3.new(4100, 0, 800),
 			Vector3.new(4140, 0, 800),
@@ -219,7 +219,7 @@ local FOLK = {
 		hatColour = HAT[2],
 		height = 1.04,
 		width = 0.95,
-		lines = { "The falls are loud over Wellmouth today." },
+		lines = { "The falls are loud over Wellmouth today.", "You hear them in the seams below.", "I walk where the spray cannot reach." },
 		loop = {
 			Vector3.new(4012, 0, 800),
 			Vector3.new(4060, 0, 800),
@@ -246,7 +246,7 @@ local FOLK = {
 		hat = "none",
 		height = 0.9,
 		width = 0.92,
-		lines = { "Somebody keeps this Wellmouth street clean. Me." },
+		lines = { "I keep this Wellmouth street clean. Me.", "Mind the boots. I just swept.", "Dust in the seams hides a good shine." },
 	},
 	{
 		id = "sitter",
@@ -268,7 +268,7 @@ local FOLK = {
 		hatColour = HAT[5],
 		height = 0.96,
 		width = 0.94,
-		lines = { "Good spot to watch the Deep Well." },
+		lines = { "Good spot to watch the Deep Well.", "The stones are warm. Sit if you like.", "The Deep Well can wait until dusk." },
 	},
 }
 
@@ -476,7 +476,9 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 		or math.abs(x) == math.huge or math.abs(z) == math.huge then
 		return nil, nil
 	end
-	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 }, { 7.5, 0 }, { -7.5, 0 }, { 0, 7.5 }, { 0, -7.5 }, { 7.5, 7.5 }, { -7.5, 7.5 }, { 7.5, -7.5 }, { -7.5, -7.5 }, { 10, 0 }, { -10, 0 }, { 0, 10 }, { 0, -10 }, { 10, 10 }, { -10, 10 }, { 10, -10 }, { -10, -10 }, { 12.5, 0 }, { -12.5, 0 }, { 0, 12.5 }, { 0, -12.5 }, { 12.5, 12.5 }, { -12.5, 12.5 }, { 12.5, -12.5 }, { -12.5, -12.5 } }
+	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 }, { 7.5, 0 }, { -7.5, 0 }, { 0, 7.5 }, { 0, -7.5 }, { 7.5, 7.5 }, { -7.5, 7.5 }, { 7.5, -7.5 }, { -7.5, -7.5 }, { 10, 0 }, { -10, 0 }, { 0, 10 }, { 0, -10 }, { 10, 10 }, { -10, 10 }, { 10, -10 }, { -10, -10 }, 		{ 12.5, 0 }, { -12.5, 0 }, { 0, 12.5 }, { 0, -12.5 }, { 12.5, 12.5 }, { -12.5, 12.5 }, { 12.5, -12.5 }, { -12.5, -12.5 },
+		-- Pass 20 round 17: outer ring reaches 15 studs so a crowded street still gets every person placed.
+		{ 15, 0 }, { -15, 0 }, { 0, 15 }, { 0, -15 }, { 15, 15 }, { -15, 15 }, { 15, -15 }, { -15, -15 } }
 	for _, off in ipairs(ring) do
 		local cx, cz = x + off[1], z + off[2]
 		local fy = floorAt(cx, cz, 20)
@@ -580,7 +582,10 @@ function TownFolk.start()
 	started = true
 	local holder = workspace:FindFirstChild("TownFolk")
 	if holder then
-		holder:Destroy()
+		-- Pass 20 round 14: guard the old folder destroy on a restart.
+		pcall(function()
+			holder:Destroy()
+		end)
 	end
 	holder = Instance.new("Folder")
 	holder.Name = "TownFolk"
@@ -617,17 +622,32 @@ function TownFolk.start()
 			end
 			if not loopPath or #loopPath < 2 then
 				print(string.format("[Folk] %s skipped: no solid ground on loop", cfg.name))
-				continue
+				loopPath = nil
+			else
+				print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(partsText, " -> ")))
+				floorY = floorAt(x, z, 20)
+				if not floorY then
+					print(string.format("[Folk] %s skipped: no floor under loop start", cfg.name))
+					continue
+				end
+				if not pathClear(loopPath, occupied) then
+					print(string.format("[Folk] %s skipped: walk path blocked", cfg.name))
+					loopPath = nil
+				end
 			end
-			print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(partsText, " -> ")))
-			floorY = floorAt(x, z, 20)
-			if not floorY then
-				print(string.format("[Folk] %s skipped: no floor under loop start", cfg.name))
-				continue
-			end
-			if not pathClear(loopPath, occupied) then
-				print(string.format("[Folk] %s skipped: walk path blocked", cfg.name))
-				continue
+			if not loopPath then
+				-- Pass 20 round 11: a walker whose loop is missing or blocked still appears, standing on a clear spot.
+				local sx, sz = findSpot(cfg.x, cfg.z, occupied)
+				if not sx then
+					print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
+					continue
+				end
+				x, z = sx, sz
+				floorY = floorAt(x, z, 20)
+				if not floorY then
+					print(string.format("[Folk] %s skipped: no floor", cfg.name))
+					continue
+				end
 			end
 		else
 			local sx, sz = findSpot(cfg.x, cfg.z, occupied)

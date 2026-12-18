@@ -30,7 +30,9 @@ DeepWell.GIRLS = {
 		family = "Verdant",
 		starter = "verdant",
 		role = "MINER",
-		line = "Works the seams. Every seam you break gives one more Shards.",
+		line = "Works the seams. Each break pays Shards.",
+		line2 = "Bring me a lantern. I will find the grain.",
+		line3 = "The dark seams pay the best.",
 		accent = Color3.fromRGB(255, 190, 96),
 	},
 	{
@@ -39,7 +41,9 @@ DeepWell.GIRLS = {
 		family = "Radiant",
 		starter = "radiant",
 		role = "FIGHTER",
-		line = "Guards the Deep Well. Her weapon stays holstered until the fight pass.",
+		line = "Guards the Deep Well. No blade drawn yet.",
+		line2 = "Stand behind me when the dark bites.",
+		line3 = "Nothing climbs past me without a word.",
 		accent = Color3.fromRGB(120, 200, 255),
 	},
 }
@@ -616,6 +620,14 @@ local function buildGirl(girl): Model?
 	end
 	local look = GIRL_LOOK[girl.id] or {}
 	local trait = GIRL_TRAITS[girl.id] or {}
+	local girlLines = { girl.line }
+	-- Pass 20 round 16: only a string extra line is added to the dialog list.
+	if type(girl.line2) == "string" then
+		table.insert(girlLines, girl.line2)
+	end
+	if type(girl.line3) == "string" then
+		table.insert(girlLines, girl.line3)
+	end
 	local model = People.build({
 		id = girl.id,
 		name = girl.name,
@@ -634,7 +646,7 @@ local function buildGirl(girl): Model?
 		height = trait.height or (if girl.id == "miner" then 0.98 else 1.06),
 		width = trait.width or 0.94,
 		accent = girl.accent,
-		lines = { girl.line },
+		lines = girlLines,
 	})
 	if not model then
 		return nil
@@ -654,7 +666,12 @@ DeepWell.girls = {}
 local function spawnGirls()
 	DeepWell.girls = {}
 	local old = workspace:FindFirstChild("DeepWellGirls")
-	if old then old:Destroy() end
+	if old then
+		-- Pass 20 round 20: guard the old folder destroy so a bad old tree cannot stop the girls spawning.
+		pcall(function()
+			old:Destroy()
+		end)
+	end
 	local folder = Instance.new("Folder")
 	folder.Name = "DeepWellGirls"
 	folder.Parent = workspace

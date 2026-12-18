@@ -235,6 +235,7 @@ function TalkBox.hide()
 	box:SetAttribute("TalkOpen", false)
 	box:SetAttribute("TalkLines", 0)
 	box:SetAttribute("TalkWho", "")
+	box:SetAttribute("TalkSpeaker", "")
 	box:SetAttribute("TalkText", "")
 	if who then
 		who.Text = ""
@@ -290,6 +291,17 @@ local function build()
 	who.ZIndex = 3
 	who.Text = ""
 	who.Parent = box
+
+	-- Pass 20 round 13: a thin gold rule under the revealed name separates speaker from dialog.
+	local rule = Instance.new("Frame")
+	rule.Name = "WhoRule"
+	rule.BackgroundColor3 = Color3.fromRGB(186, 146, 84)
+	rule.BackgroundTransparency = 0.35
+	rule.BorderSizePixel = 0
+	rule.Position = UDim2.new(0, 12, 0, 31)
+	rule.Size = UDim2.new(1, -24, 0, 1)
+	rule.ZIndex = 3
+	rule.Parent = box
 
 	for index = 1, MAX_LINES do
 		local row = Instance.new("TextLabel")
@@ -397,6 +409,7 @@ function TalkBox.say(name, lines)
 	box:SetAttribute("TalkOpen", true)
 	box:SetAttribute("TalkLines", #shown)
 	box:SetAttribute("TalkWho", who.Text)
+	box:SetAttribute("TalkSpeaker", shownName)
 	box:SetAttribute("TalkText", table.concat(shown, " | "))
 end
 
