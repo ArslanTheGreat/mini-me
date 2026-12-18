@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="760" viewBox="0 0 660 760">
+<rect width="660" height="760" fill="#12100E"/>
+<defs><linearGradient id="portraitShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18141A" stop-opacity="0.55"/><stop offset="1" stop-color="#3E6A72" stop-opacity="0.02"/></linearGradient></defs>
+<text x="24" y="34" font-family="Arial, sans-serif" font-size="18" fill="#E0D9CE">TEST ONLY - redesigned card face 132 x 152 (synthetic)</text>
+<g transform="translate(66,80)">
+<rect x="0" y="0" width="528" height="608" rx="32" fill="#362F28"/>
+<rect x="8" y="8" width="512" height="592" rx="28" fill="#362F28" stroke="#6E675C" stroke-width="8"/>
+<rect x="8" y="8" width="512" height="296" fill="#3E6A72"/>
+<rect x="8" y="8" width="512" height="296" fill="url(#portraitShade)"/>
+<rect x="8" y="272" width="512" height="32" fill="#171310" opacity="0.6"/>
+<g transform="translate(112,40)">
+  <rect x="0" y="0" width="292" height="248" fill="#5C8E96"/>
+  <rect x="32" y="144" width="228" height="96" fill="#6FA4AB"/>
+  <rect x="56" y="56" width="180" height="148" fill="#B98262"/>
+  <path d="M 40 64 Q 144 -8 248 64 L 248 36 Q 144 -24 40 36 Z" fill="#2E2520"/>
+  <rect x="72" y="40" width="152" height="40" fill="#2E2520"/>
+  <circle cx="100" cy="116" r="10.0" fill="#221C1E"/>
+  <circle cx="184" cy="116" r="10.0" fill="#221C1E"/>
+  <rect x="64" y="88" width="64" height="8" fill="#2E2520"/>
+  <rect x="156" y="88" width="64" height="8" fill="#2E2520"/>
+  <rect x="120" y="152" width="32" height="8" fill="#784A46"/>
+</g>
+<rect x="8" y="304" width="512" height="296" fill="#1C1916"/>
+<rect x="8" y="304" width="512" height="8" fill="#4EDFE6" opacity="0.8"/>
+<text x="48" y="380" font-family="BuilderSans, Arial, sans-serif" font-size="60" font-weight="700" fill="#FCF8EE">Mica</text>
+<text x="48" y="444" font-family="BuilderSans, Arial, sans-serif" font-size="44" fill="#4EDFE6">Polished</text>
+<rect x="400" y="320" width="80" height="80" rx="12" fill="#2A2420" stroke="#4EDFE6" stroke-opacity="0.5" stroke-width="4"/>
+<text x="440" y="380" text-anchor="middle" font-family="BuilderSans, Arial, sans-serif" font-size="48" font-weight="700" fill="#4EDFE6">B</text>
+<circle cx="440" cy="420" r="20" fill="#4EDFE6"/>
+<rect x="48" y="456" width="432" height="4" fill="#6E675C" opacity="0.5"/>
+<text x="48" y="516" font-family="BuilderSans, Arial, sans-serif" font-size="48" font-weight="700" fill="#FCF8EE">Steady Hand</text>
+<text x="48" y="576" font-family="BuilderSans, Arial, sans-serif" font-size="48" font-weight="800" fill="#E0D9CE">LV 4 - BOND 62%</text>
+<text x="16" y="600" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF" opacity="0.7">TEST ONLY</text>
+</g>
+<text x="610" y="90" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#B9B0A0">top half: Hero 128 x 74</text>
+<text x="610" y="114" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#B9B0A0">bottom half: Data 128 x 74</text>
+<text x="610" y="716" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#B9B0A0">0 Studio Play frames</text>
+</svg>

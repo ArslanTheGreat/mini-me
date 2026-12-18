@@ -153,7 +153,7 @@ class WidthFit(unittest.TestCase):
         panel_w = min(max_w, max(200, view_w - margin * 2))
         panel_h = max(160, min(max_h, view_h - margin * 2))
         inner_w = panel_w - pad * 2 - 4
-        detail_w = max(card_w, min(card_max, int(inner_w * 0.48)))
+        detail_w = max(card_w, min(card_max, int(inner_w * 0.62)))
         detail_h = int(detail_w * card_h / card_w + 0.5)
         page_h = min(page_max, max(page_min, int(inner_w * 0.85)))
         page_y = pad + detail_h + gap
@@ -174,13 +174,13 @@ class WidthFit(unittest.TestCase):
             "detailPage.Position = UDim2.fromOffset(0, m.pageY)",
         ):
             self.assertIn(needle, src)
-        for width, height, expect_panel, expect_card in ((320, 568, 296, 128), (720, 1024, 420, 188)):
+        for width, height, expect_panel, expect_card in ((320, 568, 296, 166), (720, 1024, 420, 243)):
             m = self.metrics(width, height)
             with self.subTest(width=width):
                 self.assertEqual(m["panel_w"], expect_panel)
                 self.assertEqual(m["card_w"], expect_card)
-                self.assertGreaterEqual(m["card_w"], 96, "the card never draws under its 96 px design width")
-                self.assertGreaterEqual(m["card_h"], 140, "the card never draws under its 140 px design height")
+                self.assertGreaterEqual(m["card_w"], 132, "the card never draws under its 132 px design width")
+                self.assertGreaterEqual(m["card_h"], 152, "the card never draws under its 152 px design height")
                 self.assertLessEqual(m["panel_w"], width - 24, "panel keeps 12 px clear each side")
                 self.assertLessEqual(m["panel_h"], height - 24)
                 self.assertGreaterEqual(m["inner_w"], 200)

@@ -135,8 +135,8 @@ end
 -- ---------------------------------------------------------------- the numbers, from the spec
 -- Every number below is a row in docs/CARD-UI-SPEC.md at 320 px wide. The card is drawn at this size and a
 -- UIScale fills whatever slot it is given, so the grid, the party edge and the reveal share one design.
-CardArt.W = 96
-CardArt.H = 140
+CardArt.W = 132
+CardArt.H = 152
 CardArt.PAD = 6
 CardArt.RADIUS = 8
 CardArt.FRAME_W = 2
@@ -190,6 +190,10 @@ CardArt.STAT = { x = 10, y = 121, w = 76, h = 13 }
 CardArt.TEXT_RULE = { x = 10, y = 120, w = 76, h = 1 }
 -- pass 232: a 1 px frame foot under the text box closes the bottom of the frame
 CardArt.FRAME_FOOT = { x = 6, y = 135, w = 84, h = 1 }
+-- pass 39: the redesigned face is wider and taller. The top half is a clear portrait that fills the
+-- inner width edge to edge; the bottom half holds her name and all of her data.
+CardArt.HERO = { x = 2, y = 2, w = 128, h = 74 }
+CardArt.DATA = { x = 2, y = 76, w = 128, h = 74 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
 local FRAME = Color3.fromRGB(54, 47, 40) -- #362F28, the stone frame plate
@@ -377,6 +381,59 @@ local function portrait(parent, g)
 		brow.AnchorPoint = Vector2.new(0.5, 0.5)
 	end
 	local mouth = frame(head, "Mouth", UDim2.fromScale(0.5, 0.58), UDim2.fromScale(0.09, 0.02), Color3.fromRGB(120, 74, 70))
+	mouth.AnchorPoint = Vector2.new(0.5, 0.5)
+	return head
+end
+
+-- pass 39: the big top-half portrait. Same girl, same colours and parts, drawn to fill the hero window.
+local function heroPortrait(parent, g)
+	local stage = frame(parent, "Hero stage", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), clothOf(g))
+	stage.BackgroundTransparency = 1
+	stage.ClipsDescendants = true
+	local head = frame(stage, "Hero head", UDim2.fromScale(0.12, 0.06), UDim2.fromScale(0.76, 0.88), clothOf(g))
+	head.BackgroundTransparency = 0
+	head.ClipsDescendants = true
+	local shade = Instance.new("UIGradient")
+	shade.Color = ColorSequence.new(Color3.fromRGB(24, 20, 26), clothOf(g))
+	shade.Rotation = 90
+	shade.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.55), NumberSequenceKeypoint.new(1, 0.02) })
+	shade.Parent = head
+
+	frame(head, "Hero shoulders", UDim2.fromScale(0.14, 0.76), UDim2.fromScale(0.72, 0.3), clothOf(g))
+	frame(head, "Hero collar", UDim2.fromScale(0.26, 0.71), UDim2.fromScale(0.48, 0.08), trimOf(g))
+
+	local style = g.style or "bob"
+	local back = frame(head, "Hero hair back", UDim2.fromScale(0.18, 0.1), UDim2.fromScale(0.64, 0.64), g.hairColour or g.hair)
+	back.BackgroundTransparency = 0
+	if style == "long" or style == "braid" then
+		back.Size = UDim2.fromScale(0.56, 0.74)
+		back.Position = UDim2.fromScale(0.22, 0.12)
+		if style == "braid" then
+			frame(head, "Hero braid", UDim2.fromScale(0.72, 0.5), UDim2.fromScale(0.1, 0.42), g.hairColour or g.hair)
+		end
+	end
+	local face = frame(head, "Hero face", UDim2.fromScale(0.26, 0.24), UDim2.fromScale(0.48, 0.48), g.skinColour or g.skin)
+	local faceCorner = Instance.new("UICorner")
+	faceCorner.CornerRadius = UDim.new(0.5, 0)
+	faceCorner.Parent = face
+	local fringe = frame(head, "Hero hair fringe", UDim2.fromScale(0.2, 0.16), UDim2.fromScale(0.6, 0.16), g.hairColour or g.hair)
+	fringe.Rotation = -3
+	if style == "short" then
+		fringe.Size = UDim2.fromScale(0.46, 0.12)
+	elseif style == "tied" then
+		frame(head, "Hero hair tie", UDim2.fromScale(0.74, 0.26), UDim2.fromScale(0.1, 0.1), trimOf(g))
+	elseif style == "bob" then
+		frame(head, "Hero hair side", UDim2.fromScale(0.2, 0.28), UDim2.fromScale(0.1, 0.34), g.hairColour or g.hair)
+		frame(head, "Hero hair side", UDim2.fromScale(0.7, 0.28), UDim2.fromScale(0.1, 0.34), g.hairColour or g.hair)
+	end
+	local eyeY = 0.47
+	for _, x in ipairs({ 0.38, 0.62 }) do
+		local eye = frame(head, "Hero eye", UDim2.fromScale(x, eyeY), UDim2.fromScale(0.045, 0.055), g.eyeColour or Color3.fromRGB(34, 28, 30))
+		eye.AnchorPoint = Vector2.new(0.5, 0.5)
+		local brow = frame(head, "Hero brow", UDim2.fromScale(x, eyeY - 0.06), UDim2.fromScale(0.055, 0.014), g.hairColour or g.hair)
+		brow.AnchorPoint = Vector2.new(0.5, 0.5)
+	end
+	local mouth = frame(head, "Hero mouth", UDim2.fromScale(0.5, 0.58), UDim2.fromScale(0.09, 0.02), Color3.fromRGB(120, 74, 70))
 	mouth.AnchorPoint = Vector2.new(0.5, 0.5)
 	return head
 end
@@ -1486,6 +1543,123 @@ textBoxRightCapTop.Parent = root
 		where.ZIndex = 8
 		where.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
 		where.TextStrokeTransparency = 0.45
+	end
+
+	-- pass 39: the redesigned face sits above the old hidden face. Top half is the big portrait,
+	-- edge to edge inside the frame; bottom half is her name and all of her data.
+	local cover = frame(root, "Redesign", UDim2.fromOffset(0, 0), UDim2.fromOffset(CardArt.W, CardArt.H), FRAME)
+	cover.ZIndex = 20
+	cover.ClipsDescendants = true
+	local coverCorner = Instance.new("UICorner")
+	coverCorner.CornerRadius = UDim.new(0, CardArt.RADIUS)
+	coverCorner.Parent = cover
+	local hero = frame(cover, "Hero", UDim2.fromOffset(CardArt.HERO.x, CardArt.HERO.y),
+		UDim2.fromOffset(CardArt.HERO.w, CardArt.HERO.h), clothOf(g))
+	hero.ClipsDescendants = true
+	hero.ZIndex = 21
+	heroPortrait(hero, g)
+	if CardArt.hasPicture(g) then
+		local picture = Instance.new("ImageLabel")
+		picture.Name = "Hero picture"
+		picture.BackgroundColor3 = INK
+		picture.BackgroundTransparency = 1
+		picture.Position = UDim2.fromScale(0, 0)
+		picture.Size = UDim2.fromScale(1, 1)
+		picture.Image = "rbxassetid://" .. tostring(CardArt.artId(g))
+		picture.ScaleType = Enum.ScaleType.Crop
+		picture.ZIndex = 23
+		picture.Parent = hero
+	end
+	local heroEdge = frame(cover, "Hero edge", UDim2.fromOffset(CardArt.HERO.x, CardArt.HERO.y + CardArt.HERO.h - 1),
+		UDim2.fromOffset(CardArt.HERO.w, 1), FRAME_INK)
+	heroEdge.ZIndex = 24
+	local data = frame(cover, "Data", UDim2.fromOffset(CardArt.DATA.x, CardArt.DATA.y),
+		UDim2.fromOffset(CardArt.DATA.w, CardArt.DATA.h), FOOTER_INK)
+	data.ZIndex = 22
+	local dataTop = frame(cover, "Data accent", UDim2.fromOffset(CardArt.DATA.x, CardArt.DATA.y),
+		UDim2.fromOffset(CardArt.DATA.w, 2), rank.colour)
+	dataTop.BackgroundTransparency = 0.25
+	dataTop.ZIndex = 25
+	local heroName = line(data, "Hero name", 10, 4, 84, 18, getNameSize(displayName), Enum.Font.BuilderSansBold, PAPER, displayName)
+	heroName.TextWrapped = true
+	heroName.TextTruncate = Enum.TextTruncate.None
+	heroName.TextYAlignment = Enum.TextYAlignment.Center
+	heroName.TextStrokeColor3 = TITLE_BAR_INK
+	heroName.TextStrokeTransparency = 0.35
+	heroName.ZIndex = 27
+	heroName:SetAttribute("NameSize", heroName.TextSize)
+	local heroRarity = line(data, "Hero rarity", 10, 23, 62, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
+	heroRarity.ZIndex = 27
+	heroRarity.TextStrokeColor3 = TITLE_BAR_INK
+	heroRarity.TextStrokeTransparency = 0.5
+	local heroRank = line(data, "Hero rank", 98, 4, 20, 20, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
+	heroRank.ZIndex = 27
+	heroRank.BackgroundColor3 = TITLE_BAR_INK
+	heroRank.BackgroundTransparency = 0
+	local heroRankCorner = Instance.new("UICorner")
+	heroRankCorner.CornerRadius = UDim.new(0, 3)
+	heroRankCorner.Parent = heroRank
+	heroRank.TextStrokeColor3 = TITLE_BAR_INK
+	heroRank.TextStrokeTransparency = 0.55
+	if #rank.rank > 1 then
+		heroRank.TextSize = 10
+	end
+	local heroRankEdge = Instance.new("UIStroke")
+	heroRankEdge.Name = "Hero rank edge"
+	heroRankEdge.Color = rank.colour
+	heroRankEdge.Thickness = 1
+	heroRankEdge.Transparency = 0.5
+	heroRankEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	heroRankEdge.Parent = heroRank
+	local heroToken = frame(data, "Hero token", UDim2.fromOffset(105, 25), UDim2.fromOffset(10, 10), rank.colour)
+	heroToken.ZIndex = 27
+	if rank.token == "circle" or rank.token == "ring" then
+		local round = Instance.new("UICorner")
+		round.CornerRadius = UDim.new(0.5, 0)
+		round.Parent = heroToken
+	end
+	if rank.token == "ring" then
+		heroToken.BackgroundTransparency = 1
+		local ring = Instance.new("UIStroke")
+		ring.Color = rank.colour
+		ring.Thickness = 2
+		ring.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		ring.Parent = heroToken
+	elseif rank.token == "diamond" then
+		heroToken.Rotation = 45
+	elseif rank.token == "triangle" then
+		heroToken.BackgroundTransparency = 1
+		for row = 1, 4 do
+			local w = 2 + (row - 1) * 2
+			local bar = frame(heroToken, "Step", UDim2.fromOffset((10 - w) / 2, (row - 1) * 2.5), UDim2.fromOffset(w, 2.5), rank.colour)
+			bar.ZIndex = 27
+		end
+	end
+	local dataRule = frame(data, "Data rule", UDim2.fromOffset(10, 38), UDim2.fromOffset(108, 1), FRAME_RIM)
+	dataRule.BackgroundTransparency = 0.55
+	dataRule.ZIndex = 26
+	local heroAbility = line(data, "Hero ability", 10, 41, 108, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, PAPER, attackName)
+	heroAbility.ZIndex = 27
+	heroAbility.TextStrokeColor3 = TITLE_BAR_INK
+	heroAbility.TextStrokeTransparency = 0.35
+	local heroStats = line(data, "Hero stats", 10, 56, 108, 13, CardArt.LINE_SIZE, Enum.Font.BuilderSansExtraBold, LINE_INK, statText(level, bondPercent))
+	heroStats.ZIndex = 27
+	heroStats.TextStrokeColor3 = TITLE_BAR_INK
+	heroStats.TextStrokeTransparency = 0.35
+	if not met then
+		local coverVeil = frame(cover, "Redesign veil", UDim2.fromOffset(0, 0), UDim2.fromOffset(CardArt.W, CardArt.H), Color3.fromRGB(12, 10, 14))
+		coverVeil.BackgroundTransparency = 0.45
+		coverVeil.ZIndex = 28
+		local coverTag = line(coverVeil, "Redesign tag", 0, 24, CardArt.W, 18, CardArt.LINE_SIZE,
+			Enum.Font.BuilderSansBold, Color3.fromRGB(196, 186, 172), "NOT MET", true)
+		coverTag.ZIndex = 29
+		coverTag.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+		coverTag.TextStrokeTransparency = 0.35
+		local coverWhere = line(coverVeil, "Redesign where", 0, 42, CardArt.W, 18, CardArt.LINE_SIZE,
+			Enum.Font.BuilderSans, Color3.fromRGB(140, 130, 120), zoneName, true)
+		coverWhere.ZIndex = 29
+		coverWhere.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+		coverWhere.TextStrokeTransparency = 0.45
 	end
 
 	_ = LINE_INK
