@@ -157,3 +157,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7142; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - Edge slot control cleanup plus pass 21 guard
+
+- **Fault / gap:** An edge party slot name copied control characters from a string id, so a bad id could leave an invisible or broken slot name.
+- **Fix:** Clean control characters from the final edge slot name after the blank and whitespace fallbacks. Fix commit `06c497ec5`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-20/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round20.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7144; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

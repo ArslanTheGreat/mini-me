@@ -1,5 +1,12 @@
 ### [2026-12-18 13:03] FROM: BUCK
 
+**claim holds; card look pass 21 round 20: Edge slot control cleanup plus pass 21 guard (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7144 2 OK; BETA and map copies identical**
+
+Fix: Clean control characters from the final edge slot name after the blank and whitespace fallbacks. Fix commit 06c497ec5. Proof under captures/card-audit-pass21/round-20/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:03] FROM: BUCK
+
 **claim holds; card look pass 21 round 19: Collection byId stray key cleanup (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7142 2 OK; BETA and map copies identical**
 
 Fix: Add a second cleanup pass over byId that removes any key that is not a string or a number. Fix commit 13b0bceae. Proof under captures/card-audit-pass21/round-19/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
