@@ -1,3 +1,25 @@
+## Update 2026-12-18 00:47 Central (Friday) (BUCK) - full suite once on `3e9079e78`: 6546 tests, 79 failures all outside lane, 0 pass 48 or pickaxe-lane failures; focused checks green; pass 48 closed (TEST ONLY)
+
+- **Full suite once on `3e9079e78`:** discovered **6546** tests; `Ran 6546 tests in 145.153s`, `FAILED (failures=79, skipped=1584)`. **0 pass 48 or pickaxe-lane failures.** All 79 are outside lane and were not edited; no count mirror written while outside-lane failures remain (README/feed hold 6466 vs suite 6546). Full method names are in `captures/pickaxe-audit-pass48/final-check/checks.log`.
+- **Pass 48 on `3e9079e78`:** fix commit `7b7ae6581`; close commit `3e9079e78`; 20 TEST ONLY rounds, proofs `captures/pickaxe-audit-pass48/round-01..20`, 20 `pickaxe pass 48` ledger rows, 21 Central-time `FROM: BUCK` claim-holds blocks on `BOARD-BUFFY.md`, Pass 48 in `docs/PICKAXE-AUDIT-20.md`. Focused pass 48 `Ran 20 tests in 0.007s OK`; focused pickaxe `Ran 1305 tests in 0.779s OK (skipped=211)`; pickaxe-lane stale pins `Ran 28 tests in 0.046s OK`; pass 335 heading `Ran 20 tests in 0.209s OK`; six BETA/map pairs byte-identical with `cmp`; proof ledger `PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3216 rows`; baseline `BASELINE OK`; queue `QUEUE OK`; 0 double blanks, 0 empty headings, 0 conflict markers.
+- **Open / Lock / Play:** `SAVE-LOCK.md` read only, untouched. No save, no publish, 0 Studio Play frames, all 20 rounds TEST ONLY. Real Studio Play proof on TahaLaptop against clip 8860 and Master's MP4 is still owed; R6 rows 7 and 10 stay OPEN; protected `Pickaxe.luau`, map, movement, HUD, lighting and Boofy read-only files untouched.
+
+### Full-suite failures grouped by owning lane
+
+Full-suite run on `3e9079e78`: discovered 6546 tests, `Ran 6546 tests in 145.153s`, `FAILED (failures=79, skipped=1584)`. 0 pass 48 or pickaxe-lane failures; all are outside lane and not edited.
+
+| Lane | Count | Modules / tests (plain reason) |
+| --- | --- | --- |
+| Luau parse | 1 | `test_all_luau_parse` (other lanes' files; our six changed Luau files are not listed) |
+| Count mirror (not written) | 2 | `test_count_mirror` README/feed hold 6466 vs suite 6546; not synced while outside-lane failures remain |
+| First-two-minutes audit | 2 | `test_first_two_minutes_audit` starter rock reward and free wood pickaxe/stone upgrade |
+| HUD / zones | 1 | `test_hud_and_zones` middle band |
+| Live mining wiring | 1 | `test_live_mining_wiring` roster 50 |
+| Module contract | 2 | `test_module_contract` make_core_grade and Mining recovered file |
+| Map (outside lane) | 46 | `test_map_pass3_round20`, `4_round3`, `4_round14`, `4_round15`, `4_round17`, `4_round18`, `5_round6`, `5_round8`, `5_round9`, `5_round19`, `6_round2`, `6_round3`, `6_round8`, `6_round9`, `7_round4`, `7_round5`, `7_round8`, `7_round13`, `7_round14`, `7_round16`, `7_round17`, `8_round2`, `8_round4`, `8_round20`, `9_round12`, `12_round17`, `12_round19` |
+| NPC (outside lane) | 22 | `test_npc_pass1_round15`, `2_round05`, `2_round06`, `3_round05`, `3_round06`, `4_round02`, `4_round13`, `4_round15`, `5_round06`, `5_round07`, `6_round10`, `7_round04`, `7_round05`, `7_round07`, `7_round12`, `7_round13`, `7_round19`, `8_round04`, `8_round05`, `8_round08`, `8_round09`, `8_round10` |
+| World (outside lane) | 2 | `test_world_pass7_round12::test_ground_ray_flags_present`, `test_world_pass9_round16::test_stop_walk_and_watch_save_fallback_18` |
+
 ## Update 2026-12-18 00:42 Central (Friday) (BUCK) - Pickaxe audit pass 48 closed on the repo side (TEST ONLY)
 
 - **Done:** pass 48 was free on newest main at `0dff0740a`; no pass overwritten. 20 fresh pickaxe rounds in `PickaxeHit`, `Mining`, `PhysicalMining`, `PickaxeSwing`, `PickaxeJuiceClient` and `ToolOwn`, each with a test failing first, a real guard fix, a passing focused test, proof under `captures/pickaxe-audit-pass48/round-01..20`, a `pickaxe pass 48` TEST ONLY ledger row, a Central-time `FROM: BUCK` claim-holds heading and a push to `main`. Fix commit `7b7ae6581`; doc `docs/PICKAXE-AUDIT-20.md` Pass 48. **Rounds:** PickaxeHit.inRange REACH and FACING_MIN constant guards; Mining.rollTier, rollGrade, gradeName, coreRoll, oddsOneIn and nodeKind Config table/chance guards; PhysicalMining.popCore coreChance and gradeNames guards and nearestSeam folders and closestOnBox guards; PickaxeSwing.playR6 strike row and PATTERN_COUNT guards; PickaxeJuiceClient.bannerWidth non-Camera guard, floatNumber empty number pool guard and onImpact non-Instance state.tool guard; ToolOwn.equip non-Instance character guard, sync non-Instance Tools.build result guard and pickaxeCurrent non-table record guard.
