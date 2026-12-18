@@ -38,19 +38,29 @@ end
 
 function Growth.progress(p,id)
 	local level = Growth.level(p,id)
-	return level, copiesOf(p,id), C.steps[level+1]
+	local steps = if type(C) == "table" and type(C.steps) == "table" then C.steps else {}
+	return level, copiesOf(p,id), steps[level+1]
 end
 
 -- what the next step costs in copies, or nil at the top step
 function Growth.cost(p,id)
 	local level = Growth.level(p,id)
-	if level >= C.maxLevel then return nil end
-	return C.levelCost[level+1]
+	local rawMax = if type(C) == "table" then C.maxLevel else nil
+	local maxLevel = if type(rawMax) == "number" and rawMax == rawMax and rawMax == math.floor(rawMax) and rawMax > 0 then rawMax else 5
+	if level >= maxLevel then return nil end
+	if type(C) ~= "table" or type(C.levelCost) ~= "table" then return nil end
+	local rawCost = C.levelCost[level+1]
+	if type(rawCost) ~= "number" or rawCost ~= rawCost or rawCost == math.huge or rawCost == -math.huge or rawCost < 0 then
+		return nil
+	end
+	return math.floor(rawCost)
 end
 
 -- effect one: her share of the seam rate. 1 at step 0, + C.rateStep per step.
 function Growth.share(p,id)
-	return E.idleWorkRate * (1 + C.rateStep*Growth.level(p,id))
+	local rate = if type(E.idleWorkRate) == "number" and E.idleWorkRate == E.idleWorkRate and E.idleWorkRate ~= math.huge and E.idleWorkRate ~= -math.huge then E.idleWorkRate else 0
+	local step = if type(C) == "table" and type(C.rateStep) == "number" and C.rateStep == C.rateStep and C.rateStep ~= math.huge and C.rateStep ~= -math.huge then C.rateStep else 0
+	return rate * (1 + step*Growth.level(p,id))
 end
 
 -- effect two: the wait before a spent idle seam comes back, from the crew's best step.
@@ -110,19 +120,23 @@ function Growth.row(p,id)
 	local level = Growth.level(p,id)
 	local count = copiesOf(p,id)
 	local cost = Growth.cost(p,id)
+	local rawMax = if type(C) == "table" then C.maxLevel else nil
+	local maxLevel = if type(rawMax) == "number" and rawMax == rawMax and rawMax == math.floor(rawMax) and rawMax > 0 then rawMax else 5
+	local rateStep = if type(C) == "table" and type(C.rateStep) == "number" and C.rateStep == C.rateStep and C.rateStep ~= math.huge and C.rateStep ~= -math.huge then C.rateStep else 0
+	local refillStep = if type(C) == "table" and type(C.refillStep) == "number" and C.refillStep == C.refillStep and C.refillStep ~= math.huge and C.refillStep ~= -math.huge then C.refillStep else 0
 	return {
 		id = id,
 		name = row.name or row[2] or id,
 		family = row.family or row[3] or "",
 		copies = count,
 		level = level,
-		maxLevel = C.maxLevel,
+		maxLevel = maxLevel,
 		cost = cost,
 		canUpgrade = cost ~= nil and count >= cost,
-		share = C.rateStep*level,
-		shareStep = C.rateStep,
-		refill = C.refillStep*level,
-		refillStep = C.refillStep,
+		share = rateStep*level,
+		shareStep = rateStep,
+		refill = refillStep*level,
+		refillStep = refillStep,
 	}
 end
 

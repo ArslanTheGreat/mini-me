@@ -1,0 +1,20 @@
+{
+  "pass": 39,
+  "round": 13,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolOwn.equip refuses a non-string tool id",
+  "fault": "ToolOwn.equip compared and used a non-string id in tool lookups.",
+  "fix": "equip returns no tool before equipBusy and lookups when id is not a string.",
+  "new_vs_earlier_passes": "Pass 38 round 14 guarded a non-Instance player and pass 33 round 15 guarded a non-string id in equipped; equip still accepted any id type.",
+  "renumber_note": "Pass 38 already landed on newest main from another lane; this cycle claimed pass 39 and did not overwrite pass 38.",
+  "test": "scripts/test/test_pickaxe_pass39_round13.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass39_tests": "20 of 20 pass",
+  "commit": "26aa413b",
+  "changed_source": "projects/hidden-gems-beta/src/server/ToolOwn.luau",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

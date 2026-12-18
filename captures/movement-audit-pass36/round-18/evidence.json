@@ -1,0 +1,10 @@
+{
+ "pass": 36,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "65a48053",
+ "test": "scripts/test/test_movement_pass36_round18.py",
+ "fix": {
+  "MoveFeel.clipPitch": "MoveFeel.clipPitch refuses a non-Instance joint before calling joint:IsA."
+ }
+}

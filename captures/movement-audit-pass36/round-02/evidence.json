@@ -1,0 +1,10 @@
+{
+ "pass": 36,
+ "round": 2,
+ "kind": "TEST ONLY",
+ "commit": "45b0d62a",
+ "test": "scripts/test/test_movement_pass36_round02.py",
+ "fix": {
+  "Parkour.step": "Parkour.step sanitizes a corrupted non-number, NaN, infinite or negative state.height to 0 before the plan output."
+ }
+}

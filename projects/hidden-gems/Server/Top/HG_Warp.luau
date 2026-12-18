@@ -84,9 +84,14 @@ local function onTriggered(pad, player)
 
 	-- 2. A route that is not in the table is not open yet.
 	local warp = Config.Warp
-	local places = (warp and warp.Places) or {}
+	local rawPlaces = warp and warp.Places
+	local places = if type(rawPlaces) == "table" then rawPlaces else {}
 	local placeId = places[key]
 	if placeId == nil then
+		tell(player, "This route is not open yet.")
+		return
+	end
+	if type(placeId) ~= "number" or placeId ~= placeId or placeId == math.huge or placeId == -math.huge then
 		tell(player, "This route is not open yet.")
 		return
 	end

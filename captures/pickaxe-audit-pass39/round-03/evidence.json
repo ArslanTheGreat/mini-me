@@ -1,0 +1,20 @@
+{
+  "pass": 39,
+  "round": 3,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.loopCritter refuses a non-number HG_RootUntil",
+  "fault": "loopCritter passed a table or boolean HG_RootUntil attribute to tonumber.",
+  "fix": "loopCritter clears a non-number, non-string HG_RootUntil attribute to nil before tonumber.",
+  "new_vs_earlier_passes": "Pass 35 round 17 guarded HG_RootSlowUntil in the same loop and pass 38 round 17 guarded startBatBites HG_RootUntil; loopCritter's own HG_RootUntil was still raw.",
+  "renumber_note": "Pass 38 already landed on newest main from another lane; this cycle claimed pass 39 and did not overwrite pass 38.",
+  "test": "scripts/test/test_pickaxe_pass39_round03.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass39_tests": "20 of 20 pass",
+  "commit": "c65f24d4",
+  "changed_source": "projects/hidden-gems-beta/src/server/MineLife.luau",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

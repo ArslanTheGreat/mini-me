@@ -17,6 +17,6 @@
   "map_copies": "6 identical",
   "queue": "QUEUE OK",
   "baseline": "BASELINE OK",
-  "proof_ledger_after_rows": "TEST ONLY 2626 rows; PLAY FRAME 0 rows",
-  "full_suite": "5821 tests FAILED (failures=88, errors=1, skipped=1584), no pass 40/39/38/37/335 failure; count mirror not written"
+  "proof_ledger_after_rows": "TEST ONLY 2726 rows; PLAY FRAME 0 rows",
+  "full_suite": "5841 tests FAILED (failures=79, skipped=1584), no pass 40/39/38/37/335 failure; count mirror not written"
 }

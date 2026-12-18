@@ -117,7 +117,7 @@ local LUCK_WORDS = { "rare find", "clean cut", "intact", "yield", "chip", "find"
 	"haul", "capacity", "conversion" }
 
 local function channelOf(effect)
-	local text = string.lower(effect or "")
+	local text = string.lower(if type(effect) == "string" then effect else "")
 	for _, word in ipairs(ENDURANCE_WORDS) do
 		if string.find(text, word, 1, true) then
 			return "endurance"
@@ -216,10 +216,14 @@ local workedByOre = setmetatable({}, { __mode = "k" })
 -- old swing count did: Mica at 1.0008 lands on 40 a swing for a grade I floor 0 seam (120 / 3 swings).
 function GemkinMine.damage(swing, seamHealth, grade)
 	local units = (E.qualityHits and E.qualityHits[grade]) or 3
-	if not seamHealth or seamHealth <= 0 or units <= 0 then
+	if type(swing) ~= "table" or type(seamHealth) ~= "number" or seamHealth ~= seamHealth or seamHealth == math.huge or seamHealth == -math.huge or seamHealth <= 0 or units <= 0 then
 		return 0
 	end
-	return (swing and swing.progress or 0) * (seamHealth / units)
+	local progress = swing.progress
+	if type(progress) ~= "number" or progress ~= progress or progress == math.huge or progress == -math.huge then
+		return 0
+	end
+	return progress * (seamHealth / units)
 end
 
 -- PASS 185: the time one swing of hers takes, the review's cycle: cycleSeconds / (1 + speedWeight * Speed / K).
@@ -246,15 +250,19 @@ function GemkinMine.swingCycle(p, id)
 end
 
 function GemkinMine.work(player, ore, seconds)
+	if ore == nil or player == nil then
+		return 0
+	end
+	local dt = if type(seconds) == "number" and seconds == seconds and seconds ~= math.huge and seconds ~= -math.huge then seconds else 0
 	local inner = workedByOre[ore]
 	if not inner then
-		if not seconds or seconds <= 0 then
+		if dt <= 0 then
 			return 0
 		end
 		inner = {}
 		workedByOre[ore] = inner
 	end
-	local total = (inner[player] or 0) + (seconds or 0)
+	local total = (inner[player] or 0) + dt
 	inner[player] = total
 	return total
 end
@@ -264,12 +272,18 @@ function GemkinMine.clearWork(ore)
 end
 
 local function enduranceFactor(s, ref, worked)
-	local full = G.enduranceFullSeconds * (1 + s.Endurance / ref)
-	if worked <= full then
+	local fullSeconds = if type(G.enduranceFullSeconds) == "number" and G.enduranceFullSeconds == G.enduranceFullSeconds and G.enduranceFullSeconds ~= math.huge and G.enduranceFullSeconds >= 0 then G.enduranceFullSeconds else 12
+	local fadeSeconds = if type(G.enduranceFadeSeconds) == "number" and G.enduranceFadeSeconds == G.enduranceFadeSeconds and G.enduranceFadeSeconds ~= math.huge and G.enduranceFadeSeconds > 0 then G.enduranceFadeSeconds else 10
+	local floor = if type(G.enduranceFloor) == "number" and G.enduranceFloor == G.enduranceFloor and G.enduranceFloor ~= math.huge then math.clamp(G.enduranceFloor, 0, 1) else 0.8
+	local speed = if type(ref) == "number" and ref == ref and ref ~= math.huge and ref > 0 then ref else 20
+	local base = if type(s) == "table" and type(s.Endurance) == "number" and s.Endurance == s.Endurance and s.Endurance ~= math.huge and s.Endurance ~= -math.huge then s.Endurance else 0
+	local workedSeconds = if type(worked) == "number" and worked == worked and worked ~= math.huge and worked ~= -math.huge and worked > 0 then worked else 0
+	local full = fullSeconds * (1 + base / speed)
+	if workedSeconds <= full then
 		return 1
 	end
-	local t = math.clamp((worked - full) / G.enduranceFadeSeconds, 0, 1)
-	return 1 - (1 - G.enduranceFloor) * t
+	local t = math.clamp((workedSeconds - full) / fadeSeconds, 0, 1)
+	return 1 - (1 - floor) * t
 end
 
 -- One swing of the pick on one ore. ctx: { floor, grade, swing, cracked, first, worked, quiet }
@@ -279,12 +293,16 @@ function GemkinMine.swing(p, id, ctx)
 	if not s then
 		return { progress = 0, luck = 0, endurance = 1, bonus = { progress = 0, luck = 0, endurance = 0, fired = {} } }
 	end
-	local ref = G.tierReference[s.tier] or G.tierReference[1]
-	local bonus = GemkinMine.bonus(id, ctx)
+	local ctxTable = if type(ctx) == "table" then ctx else {}
+	local refs = if type(G.tierReference) == "table" then G.tierReference else {}
+	local ref = refs[s.tier] or refs[1] or 20
+	local bonus = GemkinMine.bonus(id, ctxTable)
 	local base = (G.progressFactor or 0.05887) * s.Power
-	local endurance = enduranceFactor(s, ref, ctx.worked or 0)
+	local endurance = enduranceFactor(s, ref, ctxTable.worked or 0)
 	local progress = base * (1 + bonus.progress) * (1 + bonus.endurance) * endurance
-	local luck = s.Luck / (s.Luck + (G.luckK[s.tier] or G.luckK[1])) + bonus.luck
+	local luckK = if type(G.luckK) == "table" then G.luckK else {}
+	local luckKeeper = luckK[s.tier] or luckK[1] or 20
+	local luck = s.Luck / (s.Luck + luckKeeper) + bonus.luck
 	return { progress = progress, luck = luck, endurance = endurance, bonus = bonus, stats = s }
 end
 

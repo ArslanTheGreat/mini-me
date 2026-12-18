@@ -17,8 +17,8 @@ class T(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             block = s[s.index("function MoodLight.capLight("):s.index("local function skipped(")]
-            self.assertIn("if b ~= b or b == -math.huge then", block, str(p))
-            self.assertIn("if r ~= r or r == -math.huge then", block, str(p))
+            self.assertIn("if b ~= b or b == -math.huge or b < 0 then", block, str(p))
+            self.assertIn("if r ~= r or r == -math.huge or r < 0 then", block, str(p))
             self.assertLess(block.index("b == -math.huge"), block.index("elseif b > MoodLight.MAX_BRIGHTNESS"), str(p))
             self.assertLess(block.index("r == -math.huge"), block.index("elseif r > MoodLight.MAX_RANGE"), str(p))
             self.assertIn("light.Brightness = 0", block, str(p))

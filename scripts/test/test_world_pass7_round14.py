@@ -14,7 +14,8 @@ class T(unittest.TestCase):
             self.assertIn("overlapParams.RespectCanCollide = true", s, str(p))
             self.assertIn("workspace:GetPartBoundsInBox(", s, str(p))
             self.assertIn("local function solidGroundAt(", s, str(p))
-            self.assertIn("solidGroundAt(plinth.Position, plinth.Position.Y + 1.1, 1.2, { folder })", s, str(p))
+            # World pass 12 round 5 (cd45ec1b) checks below the plinth and excludes the plinth itself.
+            self.assertIn("solidGroundAt(plinth.Position, plinth.Position.Y - 0.4, 1.0, { folder, plinth })", s, str(p))
             self.assertIn("solidGroundAt(seam.Position, seam.Position.Y + 1, 6, { folder })", s, str(p))
             self.assertNotIn("workspace:Raycast(plinth.Position", s, str(p))
             self.assertNotIn("workspace:Raycast(seam.Position", s, str(p))

@@ -1,0 +1,10 @@
+{
+ "pass": 36,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "65a48053",
+ "test": "scripts/test/test_movement_pass36_round16.py",
+ "fix": {
+  "MoveStride.capture": "MoveStride.capture refuses a non-Instance character before character:FindFirstChildOfClass."
+ }
+}

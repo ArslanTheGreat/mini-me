@@ -1,0 +1,20 @@
+{
+  "pass": 39,
+  "round": 10,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.report refuses a non-Instance seam",
+  "fault": "report called seam:GetAttribute and read seam.Name on a non-Instance seam.",
+  "fix": "report clears a non-Instance seam to nil before the seam block and falls back to hits by tier.",
+  "new_vs_earlier_passes": "report guarded Stage after tonumber; the seam Instance type itself was unguarded.",
+  "renumber_note": "Pass 38 already landed on newest main from another lane; this cycle claimed pass 39 and did not overwrite pass 38.",
+  "test": "scripts/test/test_pickaxe_pass39_round10.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass39_tests": "20 of 20 pass",
+  "commit": "26aa413b",
+  "changed_source": "projects/hidden-gems-beta/src/server/PhysicalMining.luau",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
