@@ -56,3 +56,43 @@ Pass 12 of the world / walk-around lane, starting from the newest fetched main (
 - **New vs passes 1-11:** pass 11 round 14 fixed heartbeat dt and pass 10 round 1 fixed fill values; neither checked the dark-zone attribute type.
 - **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `34dbf0ae`.
 
+## Round 7 - MoodLight.capLight clamps negative brightness and range
+
+- **Fault / gap:** capLight sent NaN and negative infinity to 0 but let an ordinary negative Brightness or Range through, leaving a light in a negative state.
+- **Fix:** treat b < 0 and r < 0 like the bad values and set Brightness and Range to 0, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass12_round07.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-11:** pass 11 round 15 only sent negative infinity to zero; an ordinary negative value was never checked.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `d88a2dce`.
+
+## Round 8 - RusticFinish public passes guard a missing folder
+
+- **Fault / gap:** domes(), sweep() and climb() are public and used folder without a guard, so a call before start() built parts with no parent.
+- **Fix:** return early from each pass when folder is nil, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass12_round08.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-11:** pass 11 round 4 guarded start() only; the three public passes had no folder check.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `b5ca8e18`.
+
+## Round 9 - HudClient panel drops non-string line entries
+
+- **Fault / gap:** panel() accepted a table of lines but table.concat errored when one entry was a boolean or table, so a bad line broke the whole panel.
+- **Fix:** copy only string and number entries into safeLines before table.concat, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass12_round09.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-11:** pass 11 round 20 guarded the lines table itself; individual entries were never filtered.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `bac83c7b`.
+
+## Round 10 - TalkBox short and shortName clip by UTF-8 characters
+
+- **Fault / gap:** short() and shortName() measured and cut with # and string.sub, so a line with multi-byte letters could split a glyph and exceed the letter limit.
+- **Fix:** add tooLong and clipChars using utf8.len and utf8.offset with a byte fallback, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass12_round10.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-11:** pass 12 round 11 from the NPC lane fixed viewport; no pass changed the short text limits for UTF-8.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `008a5412`.
+
+## Round 11 - GearPanel.applyState removes stale girl tabs
+
+- **Fault / gap:** applyState added tabs for new girls but never removed a tab whose girl left the state, so an old tab could select a missing girl.
+- **Fix:** build a keep set, destroy stale tabs, clear their tab entries and reset activeGirl to the first girl when missing, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass12_round11.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-11:** pass 11 round 13 only checked string girl ids; tab pruning and active girl repair were absent.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Fix commit `b8a9db26`.
+
