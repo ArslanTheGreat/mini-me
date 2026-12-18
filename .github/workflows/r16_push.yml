@@ -15,11 +15,11 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Apply round 16 payload and push
+      - name: Apply round 16 board entry and push
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL --retry 5 --retry-delay 3 "https://files.catbox.moe/zmwqyd.tgz" -o "$RUNNER_TEMP/r16.tgz"
+          curl -fsSL --retry 5 --retry-delay 3 "https://files.catbox.moe/4g1zv7.tgz" -o "$RUNNER_TEMP/r16.tgz"
           mkdir -p "$RUNNER_TEMP/r16"
           tar xzf "$RUNNER_TEMP/r16.tgz" -C "$RUNNER_TEMP/r16"
-          bash "$RUNNER_TEMP/r16/apply.sh"
+          bash "$RUNNER_TEMP/r16/apply_board.sh"
