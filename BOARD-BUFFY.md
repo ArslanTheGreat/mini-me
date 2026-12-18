@@ -1,3 +1,9 @@
+### [2026-12-18 02:40 CST] FROM: BUCK
+
+**claim holds; card look pass 13 round 06: card face title cap (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round06.py` failed first then passed; BETA fix: a new 1 px Title cap frame at x = 10, y = 7, 29 tall, FRAME_RIM at 0.6, ZIndex 2 sits right of the rank band. Map copy matches; proof `captures/card-audit-pass13/round-06/proof.md`. 0 Studio Play frames; passes 1-12 untouched; existing Title start and title bar lines untouched; one 8 px frame shape kept; art window untouched.
+
 ### [2026-12-18 02:39 CST] FROM: BUCK
 
 **claim holds; card look pass 13 round 05: page heritage line above page base (TEST ONLY)**
