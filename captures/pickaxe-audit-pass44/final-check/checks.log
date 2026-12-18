@@ -1,0 +1,90 @@
+Pass 44 final checks - 2026-12-17 23:23 CST - TEST ONLY, 0 Studio Play frames
+HEAD=b3cda8f2
+--- map copy cmp
+cmp OK PickaxeSwing.luau
+cmp OK MineLifeClient.luau
+cmp OK PickaxeJuiceClient.luau
+cmp OK PhysicalMining.luau
+cmp OK ToolUse.luau
+cmp OK MineLife.luau
+--- pass44
+----------------------------------------------------------------------
+Ran 20 tests in 0.008s
+
+OK
+pass44_exit=0
+--- pass43 (origin lane kept)
+Ran 20 tests in 0.005s
+
+OK
+pass43_exit=0
+--- pass42
+Ran 20 tests in 0.008s
+
+OK
+pass42_exit=0
+--- pass41
+Ran 20 tests in 0.007s
+
+OK
+pass41_exit=0
+--- pass40
+Ran 20 tests in 0.007s
+
+OK
+pass40_exit=0
+--- pass39
+Ran 20 tests in 0.008s
+
+OK
+pass39_exit=0
+--- pass38
+Ran 20 tests in 0.011s
+
+OK
+pass38_exit=0
+--- pass37
+Ran 20 tests in 0.004s
+
+OK
+pass37_exit=0
+--- pass35
+Ran 20 tests in 0.009s
+
+OK
+pass35_exit=0
+--- focused pickaxe
+----------------------------------------------------------------------
+Ran 1244 tests in 0.733s
+
+OK (skipped=211)
+focused_pickaxe_exit=0
+--- map pass6 round3
+/tmp/tmpe_88dbin/seam_box.spec.luau:80 function want
+/tmp/tmpe_88dbin/seam_box.spec.luau:303
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+FAILED (failures=1)
+map6r3_exit=1
+--- ledger
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2956 rows
+ledger_exit=0
+--- baseline
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+baseline_exit=0
+--- queue
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+queue_exit=0
+--- full suite (earlier same tree code)
+Ran 6204 tests in 133.058s
+FAILED (failures=83, skipped=1584)
+--- board pass44 headings
+21
+--- board pass43 headings kept
+3
+--- conflict markers
+none

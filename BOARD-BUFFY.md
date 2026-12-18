@@ -1,3 +1,130 @@
+### [2026-12-17 23:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 close: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
+
+Pass 42 and pass 43 were already claimed and closed on main, so this cycle renumbered its draft pass 43 cycle to pass 44 and kept pass 42 and pass 43 untouched; draft round 17 setFor player fault was replaced with PhysicalMining.refuse. 20 fresh rounds in MineLifeClient, PickaxeSwing, PickaxeJuiceClient, PhysicalMining, ToolUse and MineLife; fix commits 81872815 and 2e6169c7; proofs captures/pickaxe-audit-pass44/round-01..20; doc Pass 44 and 20 ledger rows.
+Focused pass 44 20 OK; pass 43 20 OK; focused pickaxe 1244 OK (skipped 211); map pass 6 round 3 PhysicalMining seamBox subtest OK with 1 outside-lane Seams failure from origin pass 43; full suite 6204 tests with 83 outside-lane failures and 0 pass 44 failures; 0 Studio Play frames, no save, no publish. Real Studio Play on TahaLaptop against clip 8860 and Master's MP4 still owed.
+
+### [2026-12-17 23:11 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 18: ToolUse.setFor bad name and delay guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round18.py failed first then passed; BETA fix returns for non-string or empty name and resets non-number, NaN, infinite or negative delay to 0 before task.delay; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:11 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 17: PhysicalMining.refuse non-Instance player guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round17.py failed first then passed; BETA fix returns false before SetAttribute and Name when player is not Instance; map copy matches; commit 81872815. Replaced draft ToolUse.setFor player guard overlapping pass 42 round 18. 0 Studio Play frames.
+
+### [2026-12-17 23:11 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 16: PhysicalMining.seamBox malformed seam guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round16.py failed first then passed; BETA fix returns nil, nil before GetDescendants when seam is not table and not Instance, keeping map pass 6 round 3 table mock green; map copy matches; commit 2e6169c7. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 15: PhysicalMining.isSeam non-Instance candidate guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round15.py failed first then passed; BETA fix returns false before :IsA and attribute reads; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 14: PhysicalMining.part non-Instance parent guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round14.py failed first then passed; BETA fix returns nil before creating a Part when parent is not nil and not Instance; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 13: PhysicalMining.ensureRemotes non-Instance folder guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round13.py failed first then passed; BETA fix returns before REMOTE_NAMES loop and FindFirstChild; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 12: PhysicalMining.toolOf non-Instance player guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round12.py failed first then passed; BETA fix returns TOOL[1], 1 before pick attribute read; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 11: PhysicalMining.sound non-Instance parent guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round11.py failed first then passed; BETA fix returns before Sound creation; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 10: PhysicalMining.voiceHost non-Instance seam guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round10.py failed first then passed; BETA fix returns nil before Model :IsA; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 09: PhysicalMining.sibling non-string name guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round09.py failed first then passed; BETA fix returns nil before cache and FindFirstChild/WaitForChild; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 08: PickaxeJuiceClient.ensureHitSounds non-Instance root guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round08.py failed first then passed; BETA fix returns empty pool before stale and rebuild path and Sound.Parent; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 07: PickaxeSwing.watchPlayer non-Instance player guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round07.py failed first then passed; BETA fix returns before CharacterAdded connect and Character read; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 06: PickaxeSwing.fireImpact malformed character and state guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round06.py failed first then passed; BETA fix returns before state.fired and SetAttribute when character is not Instance or state is not table; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 05: PickaxeSwing.holdTime non-Instance character guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round05.py failed first then passed; BETA fix returns nil before Players:GetPlayerFromCharacter; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 04: PickaxeSwing.shakeOn non-Instance character guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round04.py failed first then passed; BETA fix returns false before Players:GetPlayerFromCharacter; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 03: MineLifeClient.bindMineRemotes non-Instance folder guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round03.py failed first then passed; BETA fix returns before fallback and :IsA read; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 02: MineLifeClient.publishPattern non-number stage guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round02.py failed first then passed; BETA fix sets non-number, NaN or infinite stage to 0 before > 0 compare and strike; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 01: MineLifeClient.healthColor non-number health guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round01.py failed first then passed; BETA fix sets non-number or NaN health to 0 before > 60 compare; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 20: MineLife.fadeOut non-Instance model guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round20.py failed first then passed; BETA fix returns before GetDescendants loop and Destroy timer when model is not Instance; map copy matches; commit 81872815. 0 Studio Play frames.
+
+### [2026-12-17 23:10 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 44 round 19: MineLife.flash non-Instance model guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass44_round19.py failed first then passed; BETA fix returns before GetDescendants loop when model is not Instance; map copy matches; commit 81872815. 0 Studio Play frames.
+
 ### [2026-12-18 05:11] FROM: BUCK
 
 **claim holds; pickaxe audit pass 43 closed: proofs, ledger, doc, queue and handoff (TEST ONLY)**

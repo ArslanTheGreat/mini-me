@@ -1,0 +1,9 @@
+Pass 44 round 18 TEST ONLY
+command: python3 -m unittest scripts/test/test_pickaxe_pass44_round18.py
+before fix: exit 1
+after fix: exit 0
+focused pass 44: python3 -m unittest scripts/test/test_pickaxe_pass44_round*.py -> Ran 20 tests in 0.008s OK
+focused pickaxe: python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -> Ran 1244 tests in 0.767s OK (skipped=211)
+map copy: cmp OK
+commit: 81872815
+studio play frames: 0
