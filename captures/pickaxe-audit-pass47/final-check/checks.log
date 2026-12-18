@@ -1,5 +1,5 @@
 Pass 47 final checks - 2026-12-18 00:12 CST - TEST ONLY, 0 Studio Play frames
-HEAD=8764a45ff (merge origin/main bc1d4b089; fixes 5744b8a3a, close 52fa44fc3, pass335 heading abe71ae17, origin d12bc8dac)
+HEAD=68125d697 final tree (first merge 8764a45ff over origin bc1d4b089; second merge 68125d697 over origin f00593acf; fixes 5744b8a3a, close 52fa44fc3, pass335 heading abe71ae17, origin d12bc8dac)
 --- individual pass47 after fix ---
 round01=0
 round02=0
@@ -124,3 +124,13 @@ test_npc_pass8_round09: test_switch_speaker_clears_old
 test_npc_pass8_round10: test_replaced_remote
 test_world_pass7_round12: test_ground_ray_flags_present
 test_world_pass9_round16: test_stop_walk_and_watch_save_fallback_18
+
+--- post second origin merge focused recheck on final tree 68125d697 ---
+pass47: Ran 20 tests in 0.004s OK
+focused pickaxe: Ran 1285 tests in 0.760s OK (skipped=211)
+stale pins: Ran 28 tests in 0.041s OK
+pass335 heading: Ran 20 tests in 0.172s OK
+proof ledger: PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3196 rows
+baseline: BASELINE OK
+queue: QUEUE OK
+markers: 0; pass47 headings: 21; pass47 ledger rows: 20
