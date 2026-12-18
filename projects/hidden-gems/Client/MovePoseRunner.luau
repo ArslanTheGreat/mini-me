@@ -107,7 +107,7 @@ function MovePoseRunner.trackFor(character, state)
 		end
 	end
 	if not ok or not built or built.Length <= 0 then
-		return nil
+		if built then built:Destroy() end; return nil
 	end
 	built.Priority = LocomotionSet.PRIORITY[state] or Enum.AnimationPriority.Movement
 	built.Looped = LocomotionSet.LOOPED[state] == true
