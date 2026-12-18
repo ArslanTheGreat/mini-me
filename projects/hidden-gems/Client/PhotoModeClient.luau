@@ -110,9 +110,9 @@ end)
 _G.HG_PHOTO = function(v)
 	if v == nil then
 		toggle()
-	elseif v and not on then
+	elseif v == true and not on then
 		toggle()
-	elseif (not v) and on then
+	elseif v == false and on then
 		toggle()
 	end
 	return on
