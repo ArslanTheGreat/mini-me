@@ -93,3 +93,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-11/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round11.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7134; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - Bond track left cap
+
+- **Fault / gap:** The bond track had top and base rails but no left inner cap, so the meter end read open.
+- **Fix:** Add a static stone Bond track left cap at scale 0.02, 0.18, 0.02 by 0.64, FRAME_RIM at 0.6, ZIndex 4. Fix commit `b7a7b8de5`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-12/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round12.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7135; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
