@@ -354,10 +354,18 @@ function PickaxeClip.nextStage(stage: number)
 	if type(nextStage) ~= "number" or nextStage < 1 then
 		return 1
 	end
+	-- Pass 49 round 07: a NaN or infinite next stage must fall back to straight down.
+	if nextStage ~= nextStage or math.abs(nextStage) == math.huge then
+		return 1
+	end
 	return PickaxeClip.PATTERN_NEXT[n]
 end
 
 function PickaxeClip.contactFramesText(): string
+	-- Pass 49 round 01: a non-table contact frame list must not be walked with ipairs.
+	if type(PickaxeClip.PATTERN_CONTACT_FRAMES) ~= "table" then
+		return ""
+	end
 	local parts = {}
 	for i, frame in ipairs(PickaxeClip.PATTERN_CONTACT_FRAMES) do
 		parts[i] = tostring(frame)
@@ -366,6 +374,10 @@ function PickaxeClip.contactFramesText(): string
 end
 
 function PickaxeClip.describePattern(): string
+	-- Pass 49 round 02: a non-table strike list must not be walked with ipairs.
+	if type(PickaxeClip.STRIKES) ~= "table" then
+		return "pattern unavailable"
+	end
 	local parts = {}
 	for _, row in ipairs(PickaxeClip.STRIKES) do
 		parts[#parts + 1] = string.format("%d %s: %d frames, contact %d at %.4f s, follow %d, hold %d",
@@ -441,6 +453,10 @@ function PickaxeClip.patternTap(state)
 	if raw == math.huge then
 		raw = 1
 	end
+	-- Pass 49 round 03: a non-table or empty STRIKES must not be counted for the clamp.
+	if type(PickaxeClip.STRIKES) ~= "table" or #PickaxeClip.STRIKES < 1 then
+		return "ignore", 0
+	end
 	local stage = math.clamp(math.floor(raw), 1, #PickaxeClip.STRIKES)
 	state.activeStage = stage
 	state.elapsed = 0
@@ -505,6 +521,17 @@ function PickaxeClip.patternStep(state, dt: number)
 	if state.activeStage ~= 0 then
 		local fromStage = state.activeStage
 		local row = PickaxeClip.strike(fromStage)
+		-- Pass 49 round 04: a missing strike row must not be read for totalFrames.
+		if type(row) ~= "table" then
+			state.activeStage = 0
+			state.elapsed = 0
+			state.lastAction = "end"
+			return "end", 0, fromStage
+		end
+		-- Pass 49 round 05: a malformed FPS must not poison the swing end time.
+		if type(PickaxeClip.FPS) ~= "number" or PickaxeClip.FPS ~= PickaxeClip.FPS or PickaxeClip.FPS <= 0 or math.abs(PickaxeClip.FPS) == math.huge then
+			PickaxeClip.FPS = 30
+		end
 		local totalTime = row.totalFrames / PickaxeClip.FPS
 		state.elapsed += step
 		if state.elapsed >= totalTime - PATTERN_EPS then
@@ -524,6 +551,10 @@ function PickaxeClip.patternStep(state, dt: number)
 			return "end", 0, fromStage
 		end
 		return "run", fromStage, fromStage
+	end
+	-- Pass 49 round 06: a malformed PATTERN_RESET_SECONDS must not error or stall the pause reset.
+	if type(PickaxeClip.PATTERN_RESET_SECONDS) ~= "number" or PickaxeClip.PATTERN_RESET_SECONDS ~= PickaxeClip.PATTERN_RESET_SECONDS or PickaxeClip.PATTERN_RESET_SECONDS <= 0 or math.abs(PickaxeClip.PATTERN_RESET_SECONDS) == math.huge then
+		PickaxeClip.PATTERN_RESET_SECONDS = 1.0
 	end
 	if state.nextStage ~= 1 and state.idle >= PickaxeClip.PATTERN_RESET_SECONDS - PATTERN_EPS then
 		state.nextStage = 1

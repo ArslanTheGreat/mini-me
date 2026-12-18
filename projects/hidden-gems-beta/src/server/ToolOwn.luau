@@ -54,7 +54,12 @@ local function toolName(id, player)
 		if typeof(player) ~= "Instance" then
 			player = nil
 		end
-		return PickaxeTiers.forPick(player and player:GetAttribute("BETA_Pick")).name
+		-- Pass 49 round 16: a missing tier row must not be indexed for its name.
+		local tier = PickaxeTiers.forPick(player and player:GetAttribute("BETA_Pick"))
+		if type(tier) ~= "table" or type(tier.name) ~= "string" then
+			return "HG_Tool_pickaxe"
+		end
+		return tier.name
 	end
 	return "HG_Tool_" .. id
 end
@@ -213,6 +218,10 @@ local function holders(player)
 		table.insert(list, bag)
 	end
 	local char = player.Character
+	-- Pass 49 round 18: a non-Instance character must not enter the holder list.
+	if char and typeof(char) ~= "Instance" then
+		char = nil
+	end
 	if char then
 		table.insert(list, char)
 	end
@@ -255,6 +264,10 @@ local function ours(tool)
 	end
 	local id = tool:GetAttribute("ToolId")
 	if type(id) ~= "string" then
+		return false
+	end
+	-- Pass 49 round 19: a non-table tool id list must not be walked with ipairs.
+	if type(Tools.IDS) ~= "table" then
 		return false
 	end
 	for _, known in ipairs(Tools.IDS) do
@@ -346,6 +359,10 @@ function ToolOwn.sync(player): string
 	local want, order = wantedIds(player)
 	local lines = {}
 	local retiredTotal = 0
+	-- Pass 49 round 17: a non-table tool id list must not be walked with ipairs.
+	if type(Tools.IDS) ~= "table" then
+		Tools.IDS = {}
+	end
 
 	-- take away anything that is not wanted any more, by retiring it
 	for _, id in ipairs(Tools.IDS) do

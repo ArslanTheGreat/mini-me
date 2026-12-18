@@ -1019,6 +1019,10 @@ function PhysicalMining.looseCore(player: Player, tier: string?)
 	end
 	local at = (root :: BasePart).CFrame * CFrame.new(0, -2.4, -5)
 	local core = spawnCore(at, player, if type(tier) == "string" then tier else "timber")
+	-- Pass 49 round 20: a missing core must not be indexed for its name.
+	if not core or typeof(core) ~= "Instance" then
+		return false, "no core"
+	end
 	return true, core.Name
 end
 

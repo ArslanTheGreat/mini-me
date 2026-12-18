@@ -24,7 +24,7 @@ class PickaxePass27Round10Test(unittest.TestCase):
         self.assertLess(fn.index(kind), fn.index(local))
         self.assertLess(fn.index(local), fn.index(guard))
         self.assertLess(fn.index(guard), fn.index(guard2))
-        self.assertLess(fn.index(guard2), fn.index(fallback))
+        self.assertLess(fn.index(guard2), fn.index(fallback, fn.index(guard2)))
 
 
 if __name__ == "__main__":

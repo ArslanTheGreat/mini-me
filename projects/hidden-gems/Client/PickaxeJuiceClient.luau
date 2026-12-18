@@ -82,6 +82,11 @@ local impactTimes = {}
 -- one folder for every part this file makes, so cleanup is one destroy
 local function fxFolder(): Folder
 	local folder = workspace:FindFirstChild("HG_Juice")
+	-- Pass 49 round 08: a same-named child that is not a Folder must not receive the effect pool.
+	if folder and not folder:IsA("Folder") then
+		folder:Destroy()
+		folder = nil
+	end
 	if not folder then
 		folder = Instance.new("Folder")
 		folder.Name = "HG_Juice"
@@ -101,6 +106,10 @@ local hitPool = nil
 
 -- Pass 6 round 17: a pool with a destroyed part must be rebuilt, not reused.
 local function poolIntact(): boolean
+	-- Pass 49 round 09: a malformed pool shape must rebuild instead of indexing a non-table.
+	if type(hitPool) ~= "table" or type(hitPool.flash) ~= "table" or type(hitPool.chips) ~= "table" or type(hitPool.numbers) ~= "table" or type(hitPool.slash) ~= "table" or type(hitPool.sparks) ~= "table" then
+		return false
+	end
 	if not hitPool or not hitPool.flash or not hitPool.flash.part or not hitPool.flash.part.Parent then
 		return false
 	end
@@ -464,6 +473,10 @@ end
 
 -- Pass 3 round 8: the equipped pickaxe Tier is the authority; BETA_Pick is only the fallback.
 local function pickNow(): number
+	-- Pass 49 round 10: a non-table profile order must not be walked with ipairs.
+	if type(Juice.ORDER) ~= "table" then
+		Juice.ORDER = {}
+	end
 	local character = player.Character
 	-- Pass 34 round 14: a non-Instance character must not be walked for tools.
 	if typeof(character) ~= "Instance" then
@@ -1119,6 +1132,10 @@ end
 
 -- Pass 21 round 12: a non-string or empty soundId must not reach the pooled Sound write.
 local function soundIdNow(): string
+	-- Pass 49 round 12: a non-table CONFIG must not be indexed for the sound id.
+	if type(CONFIG) ~= "table" then
+		return "rbxassetid://6895079853"
+	end
 	local id = CONFIG.soundId
 	if type(id) ~= "string" or id == "" then
 		return "rbxassetid://6895079853"
@@ -1129,6 +1146,10 @@ end
 local function ensureHitSounds(root)
 	-- Pass 46 round 08: a non-Instance root must not be read or used as a Sound parent.
 	if root ~= nil and typeof(root) ~= "Instance" then
+		return {}
+	end
+	-- Pass 49 round 13: a non-table CONFIG must not be indexed for sound volume.
+	if type(CONFIG) ~= "table" then
 		return {}
 	end
 	-- Pass 20 round 20: a non-number, NaN or negative soundVolume must fall back before the Sound write.
@@ -1223,6 +1244,10 @@ end
 
 -- Pass 21 round 13: a corrupted criticalColour must not reach a TextColor3 write.
 local function criticalColour(): Color3
+	-- Pass 49 round 11: a non-table CONFIG must not be indexed for the critical colour.
+	if type(CONFIG) ~= "table" then
+		return Color3.fromRGB(255, 214, 120)
+	end
 	if typeof(CONFIG.criticalColour) == "Color3" then
 		-- Pass 27 round 10: a Color3 with a non-finite channel must use the fallback colour.
 		local c = CONFIG.criticalColour
@@ -1355,6 +1380,10 @@ local function bindBannerCamera()
 	if typeof(camera) ~= "Instance" then
 		camera = nil
 	end
+	-- Pass 49 round 14: a non-Camera CurrentCamera must not bind the banner size signal.
+	if typeof(camera) == "Instance" and not camera:IsA("Camera") then
+		camera = nil
+	end
 	if camera == bannerCamera then
 		return
 	end
@@ -1452,6 +1481,10 @@ local function showBannerNow(text: string)
 end
 
 local function showBanner(text: string)
+	-- Pass 49 round 15: a non-string banner text must not join the queue.
+	if type(text) ~= "string" then
+		return
+	end
 	if bannerBusy then
 		table.insert(bannerQueue, text)
 		return
