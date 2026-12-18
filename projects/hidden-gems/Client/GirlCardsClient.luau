@@ -1004,6 +1004,22 @@ function drawPageNow()
 				mountRight.BorderSizePixel = 0
 				mountRight.ZIndex = 1
 				mountRight.Parent = mount
+				for _, bracket in ipairs({
+					{ 0, 0, 16, 2 }, { 0, 0, 2, 16 },
+					{ CardArt.W + 4 - 16, 0, 16, 2 }, { CardArt.W + 2, 0, 2, 16 },
+					{ 0, CardArt.H + 2, 16, 2 }, { 0, CardArt.H + 4 - 16, 2, 16 },
+					{ CardArt.W + 4 - 16, CardArt.H + 2, 16, 2 }, { CardArt.W + 2, CardArt.H + 4 - 16, 2, 16 },
+				}) do
+					local mountBracket = Instance.new("Frame")
+					mountBracket.Name = "Mount bracket"
+					mountBracket.Position = UDim2.fromOffset(bracket[1], bracket[2])
+					mountBracket.Size = UDim2.fromOffset(bracket[3], bracket[4])
+					mountBracket.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+					mountBracket.BackgroundTransparency = 0.4
+					mountBracket.BorderSizePixel = 0
+					mountBracket.ZIndex = 1
+					mountBracket.Parent = mount
+				end
 				if leadId ~= nil and girl.id == leadId then
 					mountEdge.Color = Color3.fromRGB(246, 240, 230)
 					mountEdge.Thickness = 2
