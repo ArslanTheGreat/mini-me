@@ -101,6 +101,10 @@ body.Parent = heart
 corner(body, 3)
 
 local function healthColor(h: number): Color3
+	-- Pass 43 round 01: a non-number or NaN health must read as the low colour, not error the compare.
+	if type(h) ~= "number" or h ~= h then
+		h = 0
+	end
 	if h > 60 then
 		return Color3.fromRGB(140, 226, 152)
 	elseif h > 30 then
@@ -360,6 +364,10 @@ local pattern = PickaxeClip.newPattern()
 local nextSwingAt = 0
 
 local function publishPattern(stage: number, phase: string, buffered: boolean)
+	-- Pass 43 round 02: a non-number, NaN or infinite stage must read as idle 0, not error the compare.
+	if type(stage) ~= "number" or stage ~= stage or math.abs(stage) == math.huge then
+		stage = 0
+	end
 	local row = if stage > 0 then PickaxeClip.strike(stage) else nil
 	local targets = { player }
 	local ch = player.Character
@@ -757,6 +765,10 @@ end
 
 -- Pass 3 round 13: follow a rebuilt MineLifeRemotes folder and rebind Impact, CorePop and Pickup once.
 local function bindMineRemotes(folder)
+	-- Pass 43 round 03: a non-Instance folder must not be bound or read with :IsA.
+	if folder ~= nil and typeof(folder) ~= "Instance" then
+		return
+	end
 	folder = folder or ReplicatedStorage:FindFirstChild("MineLifeRemotes")
 	-- Pass 6 round 8: a same-named child that is not a Folder must not be bound as the remotes folder.
 	if folder and not folder:IsA("Folder") then
