@@ -297,10 +297,19 @@ local function seamAhead(aim: Vector3): (string, string)
 	if not root then
 		return "none", "no root"
 	end
+	-- Pass 24 round 7: a non-BasePart or non-finite root must not feed the seam distance scan.
+	if not root:IsA("BasePart") then
+		return "none", "no root"
+	end
+	local rootPos = (root :: BasePart).Position
+	if rootPos.X ~= rootPos.X or rootPos.Y ~= rootPos.Y or rootPos.Z ~= rootPos.Z
+		or math.abs(rootPos.X) == math.huge or math.abs(rootPos.Y) == math.huge or math.abs(rootPos.Z) == math.huge then
+		return "none", "root position is not finite"
+	end
 	local best, bestD, bestFacing = nil, math.huge, -1
 	for _, entry in ipairs(Seams.all()) do
 		if not entry.spent then
-			local delta = entry.point - root.Position
+			local delta = entry.point - rootPos
 			local d = delta.Magnitude
 			local facing = if d > 0.1 then delta.Unit:Dot(aim) else 1
 			if d < bestD then
@@ -724,6 +733,11 @@ local function bindMineRemotes(folder)
 		table.insert(mineRemoteConnections, pickup.OnClientEvent:Connect(function(rank, tier)
 			-- Pass 4 round 11: a malformed Pickup payload is ignored before the hint reads its colour.
 			if typeof(rank) ~= "Color3" then
+				return
+			end
+			-- Pass 24 round 2: a rank colour with a non-finite channel must not reach the hint.
+			if rank.R ~= rank.R or rank.G ~= rank.G or rank.B ~= rank.B
+				or math.abs(rank.R) == math.huge or math.abs(rank.G) == math.huge or math.abs(rank.B) == math.huge then
 				return
 			end
 			-- Pass 9 round 9: a Pickup without a core tier name is malformed too; do not log nil.

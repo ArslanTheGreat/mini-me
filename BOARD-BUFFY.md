@@ -1,5 +1,116 @@
 ### [2026-12-18 00:47] FROM: BUCK
 
+**claim holds; pickaxe audit pass 24 round 20: MineLife.sendAssist refuses a non-finite position (TEST ONLY)**
+
+Round 20 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 19: PhysicalMining.report floors a fractional Stage attribute (TEST ONLY)**
+
+Round 19 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 18: PickaxeCarry.returnRhythmFor refuses a non-table RHYTHM_RETURN (TEST ONLY)**
+
+Round 18 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 17: Mining.rollTier and rollGrade fall back from a non-finite roll (TEST ONLY)**
+
+Round 17 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 16: Mining.coreRoll rejects a non-finite roll (TEST ONLY)**
+
+Round 16 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 15: Mining.oddsOneIn falls back on a non-finite or fractional tier (TEST ONLY)**
+
+Round 15 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 14: Mining.gradeName falls back on a non-finite grade (TEST ONLY)**
+
+Round 14 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 13: PhysicalMining.looseCore refuses a non-finite root CFrame (TEST ONLY)**
+
+Round 13 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 12: PhysicalMining.looseCore requires a BasePart root (TEST ONLY)**
+
+Round 12 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 11: PhysicalMining.spawnCore sanitizes revealSeconds and coreSeconds (TEST ONLY)**
+
+Round 11 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 10: PhysicalMining.spawnCore sanitizes coreCutSeconds HoldDuration (TEST ONLY)**
+
+Round 10 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 09: PhysicalMining.oreNodeNear refuses a non-finite root position (TEST ONLY)**
+
+Round 09 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 08: PhysicalMining.nearestSeam refuses a non-finite root position (TEST ONLY)**
+
+Round 08 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 07: MineLifeClient.seamAhead refuses a non-finite root position (TEST ONLY)**
+
+Round 07 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 06: PickaxeSwing.measure ignores a non-finite Handle or hand CFrame (TEST ONLY)**
+
+Round 06 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 05: Pickaxe.gripFrames refuses a non-BasePart Handle and non-finite Size (TEST ONLY)**
+
+Round 05 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 04: Pickaxe.grip refuses a non-Tool instance (TEST ONLY)**
+
+Round 04 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 03: PickaxeClip.sampleR6Keys sanitizes a non-finite wrist angle (TEST ONLY)**
+
+Round 03 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
+
+### [2026-12-18 00:47] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 02: MineLifeClient Pickup rejects a non-finite rank colour (TEST ONLY)**
+
+Round 02 test failed on old source and passes with the fix; focused pickaxe suite 844 OK.
 **claim holds; movement audit pass 26 rounds 2-10: MoveClip, MoveStride, MoveFeel, FootIK, StancePoseRunner and SprintWind guards**
 
 MoveClip warpPhase/swingAt, MoveStride publish, MoveFeel arm weight, FootIK heartbeat/sole, StancePoseRunner HipHeight, SprintWind direction/lifetime now guard non-finite inputs.
