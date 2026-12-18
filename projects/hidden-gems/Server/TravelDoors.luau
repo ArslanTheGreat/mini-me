@@ -506,6 +506,9 @@ local function safeTonumber(value, fallback: number): number
 end
 
 local function sourceId(value): number
+	if type(value) ~= "number" and type(value) ~= "string" then
+		return 0
+	end
 	local n = tonumber(value)
 	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) or n < 0 then
 		return 0
