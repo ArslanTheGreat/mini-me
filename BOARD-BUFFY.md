@@ -6,6 +6,153 @@ Fix/tests commit `927954c60`; merged origin/main `139e5297c` keeping both sides 
 Full suite `python scripts/maintain.py --check` on the final merged tree: `Ran 7402 tests in 153.215s`, `FAILED (failures=475, skipped=1722)`; no pass 26 focused test and no NPC test failed (focused 20 OK; all 527 NPC tests OK, skipped 12); remaining failures stay with other lane owners and the count mirror.
 Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 26 (one real proof enough), pickaxe feel pass 59 closed on main `2a90b8958` and waiting on guardian Studio push plus fresh Play for pass 57, 58 and 59 before pass 60 if briefed, five play-found map faults, brightness pass 3 folder reconnect, 4 open Master decisions; BETA v828, published v681; SAVE-LOCK read only; no save, no publish; no pass 27 started.
 
+### [2026-12-18 14:44] FROM: BUCK
+
+**claim holds; card look pass 25 closed on the repo side: 20 fresh TEST ONLY rounds, 21 new tests, merged main 139e5297c at 7388 tests with 8 outside-lane failures; pass 26 next free**
+
+Focused pass 25 21 OK, pass 24/23/22 21 OK each, focused card 633 OK skipped 34, count mirror 7388 2 OK, proof ledger 3941 TEST ONLY rows; doc docs/CARD-AUDIT-PASS25.md, Studio Play checklist items 51-55 owed on TahaLaptop.
+Fix commits b24c8c483..88103bc40; 20 ledger rows; 60 proof files; TEST ONLY, 0 Studio Play frames, no save, no publish; Boofy read-only files and Pickaxe.luau untouched; R6 only, no R15, movement closed.
+
+### [2026-12-18 14:37] FROM: BUCK
+
+**claim holds; card look pass 25 round 20: Chip viewport width infinity guard (TEST ONLY)**
+
+Fault: The reveal chip width guard handled NaN and low viewport widths but not positive infinity, so an infinite camera width fell through the 390 px height test and picked the 42 px chip height instead of the narrow fallback. Fix: After chipW is clamped, if chipViewW is infinite set it to the 320 px fallback before the chip height expression, so the chip picks 34 px height.
+Test `scripts/test/test_card_pass25_round20.py` failed first then passed; focused card suite Ran 633 tests OK (skipped=34); count mirror 2 OK at 7353; BETA and map copies byte-identical; fix commit `88103bc40`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
+**claim holds; card look pass 25 round 19: Draw name control fallback guard (TEST ONLY)**
+
+Fault: When g.name was blank or control-only and g.id was a string with control characters, draw fell back to the raw id without cleaning it, so control bytes reached the name label. Fix: After the existing id fallback, clean control characters from displayName and fall back to ? if nothing visible remains before the zone name is read.
+Test `scripts/test/test_card_pass25_round19.py` failed first then passed; focused card suite Ran 631 tests OK (skipped=34); count mirror 2 OK at 7351; BETA and map copies byte-identical; fix commit `ca16b481f`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
+**claim holds; card look pass 25 round 18: Reveal chip bottom rail (TEST ONLY)**
+
+Fault: The reveal chip had a rounded stroke but no quiet inner rail at the bottom, so the chip face read plain next to the finished frames. Fix: Add a static Reveal chip bottom rail inside revealChip at 8 px left inset, 3 px up from the bottom, size width - 16 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 40.
+Test `scripts/test/test_card_pass25_round18.py` failed first then passed; focused card suite Ran 630 tests OK (skipped=34); count mirror 2 OK at 7350; BETA and map copies byte-identical; fix commit `c9609ddc6`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
+**claim holds; card look pass 25 round 17: Reveal chip top rail (TEST ONLY)**
+
+Fault: The reveal chip had a rounded stroke but no quiet inner rail at the top, so the chip face read plain next to the finished frames. Fix: Add a static Reveal chip top rail inside revealChip at 8 px left inset, 2 px down, size width - 16 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 40.
+Test `scripts/test/test_card_pass25_round17.py` failed first then passed; focused card suite Ran 629 tests OK (skipped=34); count mirror 2 OK at 7349; BETA and map copies byte-identical; fix commit `abf08503d`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
+**claim holds; card look pass 25 round 16: Reveal name plate rail right (TEST ONLY)**
+
+Fault: The reveal name plate had top and bottom inner rails but no side rail at the right, so the name field read open inside the frame. Fix: Add a static Reveal name plate rail right inside cinemaNamePlate at 3 px from the right, 3 px down, size 1 x height - 6, Color3.fromRGB(186, 176, 158) at 0.75, ZIndex 40.
+Test `scripts/test/test_card_pass25_round16.py` failed first then passed; focused card suite Ran 628 tests OK (skipped=34); count mirror 2 OK at 7348; BETA and map copies byte-identical; fix commit `5b639cb61`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
+**claim holds; card look pass 25 round 15: Reveal name plate rail left (TEST ONLY)**
+
+Fault: The reveal name plate had top and bottom inner rails but no side rail at the left, so the name field read open inside the frame. Fix: Add a static Reveal name plate rail left inside cinemaNamePlate at 2 px left inset, 3 px down, size 1 x height - 6, Color3.fromRGB(186, 176, 158) at 0.75, ZIndex 40.
+Test `scripts/test/test_card_pass25_round15.py` failed first then passed; focused card suite Ran 627 tests OK (skipped=34); count mirror 2 OK at 7347; BETA and map copies byte-identical; fix commit `96f71157d`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
+**claim holds; card look pass 25 round 14: Detail title plate rail bottom (TEST ONLY)**
+
+Fault: The detail title plate had no quiet inner rail at the bottom, so the title field read open at its base. Fix: Add a static Detail title plate rail bottom inside detailTitlePlate at 6 px left inset, 2 px up from the bottom, size width - 12 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 39.
+Test `scripts/test/test_card_pass25_round14.py` failed first then passed; focused card suite Ran 626 tests OK (skipped=34); count mirror 2 OK at 7346; BETA and map copies byte-identical; fix commit `bf108eb0d`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
+**claim holds; card look pass 25 round 13: Detail title plate rail top (TEST ONLY)**
+
+Fault: The detail title plate had no quiet inner rail at the top, so the title field read open inside the header. Fix: Add a static Detail title plate rail top inside detailTitlePlate at 6 px left inset, 2 px down, size width - 12 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 39.
+Test `scripts/test/test_card_pass25_round13.py` failed first then passed; focused card suite Ran 625 tests OK (skipped=34); count mirror 2 OK at 7345; BETA and map copies byte-identical; fix commit `685394999`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
+**claim holds; card look pass 25 round 12: Edge mount corner bottom right (TEST ONLY)**
+
+Fault: The edge mount side line and foot band met without a quiet outer corner piece, so the bottom right corner read open on the party edge. Fix: Add a static 1 x 2 stone Edge mount corner bottom right inside edgeMount at x 1 from the right, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 1.
+Test `scripts/test/test_card_pass25_round12.py` failed first then passed; focused card suite Ran 624 tests OK (skipped=34); count mirror 2 OK at 7344; BETA and map copies byte-identical; fix commit `930e7a7db`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
+**claim holds; card look pass 25 round 11: Edge mount corner bottom left (TEST ONLY)**
+
+Fault: The edge mount side line and foot band met without a quiet outer corner piece, so the bottom left corner read open on the party edge. Fix: Add a static 1 x 2 stone Edge mount corner bottom left inside edgeMount at x 1, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 1.
+Test `scripts/test/test_card_pass25_round11.py` failed first then passed; focused card suite Ran 623 tests OK (skipped=34); count mirror 2 OK at 7343; BETA and map copies byte-identical; fix commit `2fb0ba0da`.
+
+### [2026-12-18 14:35] FROM: BUCK
+
+**claim holds; card look pass 25 round 10: Rarity divider cap bottom (TEST ONLY)**
+
+Fault: The rarity divider vertical line ended at y 102 with no bottom cap, so its foot read open beside the rank badge. Fix: Add a static 3 x 1 stone Rarity divider cap bottom at x 67, y 102, FRAME_RIM at 0.55, ZIndex 4.
+Test `scripts/test/test_card_pass25_round10.py` failed first then passed; focused card suite Ran 622 tests OK (skipped=34); count mirror 2 OK at 7342; BETA and map copies byte-identical; fix commit `681af4c15`.
+
+### [2026-12-18 14:35] FROM: BUCK
+
+**claim holds; card look pass 25 round 09: Rarity divider cap top (TEST ONLY)**
+
+Fault: The rarity divider vertical line started at y 94 with no top cap, so its top end read open beside the rank badge. Fix: Add a static 3 x 1 stone Rarity divider cap top at x 67, y 93, FRAME_RIM at 0.55, ZIndex 4.
+Test `scripts/test/test_card_pass25_round09.py` failed first then passed; focused card suite Ran 621 tests OK (skipped=34); count mirror 2 OK at 7341; BETA and map copies byte-identical; fix commit `966219098`.
+
+### [2026-12-18 14:35] FROM: BUCK
+
+**claim holds; card look pass 25 round 08: Page title corner right (TEST ONLY)**
+
+Fault: The page title end line stopped at y 0.16 while the title base sat at y 0.164, leaving the lower right corner open. Fix: Add a static Page title corner right at scale 0.934, 0.16, size 0.004 x 0.004, FRAME_RIM at 0.6, ZIndex 2.
+Test `scripts/test/test_card_pass25_round08.py` failed first then passed; focused card suite Ran 620 tests OK (skipped=34); count mirror 2 OK at 7340; BETA and map copies byte-identical; fix commit `4546eb894`.
+
+### [2026-12-18 14:35] FROM: BUCK
+
+**claim holds; card look pass 25 round 07: Page title corner left (TEST ONLY)**
+
+Fault: The page title start line stopped at y 0.16 while the title base sat at y 0.164, leaving the lower left corner open. Fix: Add a static Page title corner left at scale 0.066, 0.16, size 0.004 x 0.004, FRAME_RIM at 0.6, ZIndex 2.
+Test `scripts/test/test_card_pass25_round07.py` failed first then passed; focused card suite Ran 619 tests OK (skipped=34); count mirror 2 OK at 7339; BETA and map copies byte-identical; fix commit `0251f290c`.
+
+### [2026-12-18 14:35] FROM: BUCK
+
+**claim holds; card look pass 25 round 06: Description foot corner right (TEST ONLY)**
+
+Fault: The description box right line stopped at y 0.88 while the foot band started at y 0.94, leaving the bottom right corner open. Fix: Add a static Description foot corner right inside sentenceBox at scale 0.945, 0.88, size 0.015 x 0.06, FRAME_RIM at 0.7, ZIndex 2.
+Test `scripts/test/test_card_pass25_round06.py` failed first then passed; focused card suite Ran 618 tests OK (skipped=34); count mirror 2 OK at 7338; BETA and map copies byte-identical; fix commit `71626f93b`.
+
+### [2026-12-18 14:35] FROM: BUCK
+
+**claim holds; card look pass 25 round 05: Description foot corner left (TEST ONLY)**
+
+Fault: The description box side line stopped at y 0.88 while the foot band started at y 0.94, leaving the bottom left corner open. Fix: Add a static Description foot corner left inside sentenceBox at scale 0.04, 0.88, size 0.015 x 0.06, FRAME_RIM at 0.55, ZIndex 2.
+Test `scripts/test/test_card_pass25_round05.py` failed first then passed; focused card suite Ran 617 tests OK (skipped=34); count mirror 2 OK at 7337; BETA and map copies byte-identical; fix commit `1db2589c0`.
+
+### [2026-12-18 14:35] FROM: BUCK
+
+**claim holds; card look pass 25 round 04: Text box base corner right (TEST ONLY)**
+
+Fault: The text box right line ended at x 88 while the base line ended at x 86, leaving a notch at the bottom right corner. Fix: Add a static 2 x 1 stone Text box base corner right at x 86, y 131, Color3.fromRGB(186, 176, 158) at 0.6, ZIndex 4.
+Test `scripts/test/test_card_pass25_round04.py` failed first then passed; focused card suite Ran 616 tests OK (skipped=34); count mirror 2 OK at 7336; BETA and map copies byte-identical; fix commit `347bee8be`.
+
+### [2026-12-18 14:35] FROM: BUCK
+
+**claim holds; card look pass 25 round 03: Text box base corner left (TEST ONLY)**
+
+Fault: The text box side line ended at x 8 while the base line started at x 10, leaving a two pixel notch at the bottom left corner. Fix: Add a static 2 x 1 stone Text box base corner left at x 8, y 131, Color3.fromRGB(186, 176, 158) at 0.6, ZIndex 4.
+Test `scripts/test/test_card_pass25_round03.py` failed first then passed; focused card suite Ran 615 tests OK (skipped=34); count mirror 2 OK at 7335; BETA and map copies byte-identical; fix commit `315882dc1`.
+
+### [2026-12-18 14:34] FROM: BUCK
+
+**claim holds; card look pass 25 round 02: Name plate base corner right (TEST ONLY)**
+
+Fault: The name plate side lines stopped at y 33 while the base line sat at y 34, leaving a one pixel gap at the bottom right corner. Fix: Add a static 1 x 1 stone Name plate base corner right at x 85, y 33, FRAME_RIM at 0.65, ZIndex 4.
+Test `scripts/test/test_card_pass25_round02.py` failed first then passed; focused card suite Ran 614 tests OK (skipped=34); count mirror 2 OK at 7334; BETA and map copies byte-identical; fix commit `5dbb4a4d8`.
+
+### [2026-12-18 14:34] FROM: BUCK
+
+**claim holds; card look pass 25 round 01: Name plate base corner left (TEST ONLY)**
+
+Fault: The name plate side lines stopped at y 33 while the base line sat at y 34, leaving a one pixel gap at the bottom left corner. Fix: Add a static 1 x 1 stone Name plate base corner left at x 10, y 33, FRAME_RIM at 0.65, ZIndex 4.
+Test `scripts/test/test_card_pass25_round01.py` failed first then passed; focused card suite Ran 613 tests OK (skipped=34); count mirror 2 OK at 7333; BETA and map copies byte-identical; fix commit `b24c8c483`.
+
 ### [2026-12-18 14:42] FROM: BUCK
 
 **claim holds; pickaxe feel pass 59 closed on the repo side after known-good base check: shoulder rest drift/lift/roll/tip/back, slash rim heat/bend/center width, star core/ring white/spark lift/frame warm (TEST ONLY)**
