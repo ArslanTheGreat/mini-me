@@ -1,0 +1,16 @@
+test_bottom_half_holds_name_and_all_the_data (scripts.test.test_card_layout_redesign.CardFaceRedesign.test_bottom_half_holds_name_and_all_the_data) ... ok
+test_card_is_bigger_and_wider (scripts.test.test_card_layout_redesign.CardFaceRedesign.test_card_is_bigger_and_wider) ... ok
+test_cover_sits_above_the_old_face_and_veil_covers_everything (scripts.test.test_card_layout_redesign.CardFaceRedesign.test_cover_sits_above_the_old_face_and_veil_covers_everything) ... ok
+test_top_half_draws_the_big_portrait_and_picture (scripts.test.test_card_layout_redesign.CardFaceRedesign.test_top_half_draws_the_big_portrait_and_picture) ... ok
+test_top_half_is_edge_to_edge_inside_the_frame (scripts.test.test_card_layout_redesign.CardFaceRedesign.test_top_half_is_edge_to_edge_inside_the_frame) ... ok
+test_card_view_keeps_clear_of_edges_and_short_viewport_scrolls (scripts.test.test_card_layout_redesign.CardViewRedesign.test_card_view_keeps_clear_of_edges_and_short_viewport_scrolls) ... ok
+test_detail_card_is_bigger_and_wider (scripts.test.test_card_layout_redesign.CardViewRedesign.test_detail_card_is_bigger_and_wider) ... ok
+test_reveal_and_hide_rules_stay (scripts.test.test_card_layout_redesign.CardViewRedesign.test_reveal_and_hide_rules_stay) ... ok
+test_shoulder_card_is_bigger_and_closer (scripts.test.test_card_layout_redesign.FloatingCardRedesign.test_shoulder_card_is_bigger_and_closer) ... ok
+test_beta_and_map_card_files_are_identical (scripts.test.test_card_layout_redesign.ParityAndProof.test_beta_and_map_card_files_are_identical) ... ok
+test_redesign_report_and_proof_files_exist (scripts.test.test_card_layout_redesign.ParityAndProof.test_redesign_report_and_proof_files_exist) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.012s
+
+OK

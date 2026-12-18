@@ -687,12 +687,14 @@ local function buildPortal(): Model
 
 	-- Pass 37 round 18: guard creating, naming, configuring and attaching the portal rim inside pcall.
 	-- Pass 33 round 02: guard the rim Highlight create, style and parent inside pcall.
+	-- Run 4: Occluded so the violet outline does not show through the deep hall walls.
 	local okRim = pcall(function()
 		local rim = Instance.new("Highlight")
 		rim.Name = "Rim"
 		rim.FillTransparency = 1
 		rim.OutlineColor = Color3.fromRGB(180, 150, 255)
 		rim.OutlineTransparency = 0.05
+		rim.DepthMode = Enum.HighlightDepthMode.Occluded
 		rim.Parent = model
 	end)
 

@@ -767,3 +767,28 @@ swing frames, VFX timings or sound values.
   flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
   need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 66
   is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.
+
+## Pass 67 fit notes (19 Dec 2026)
+
+- **First-hit chip read as a round dot.** Pass 66 showed the chip on the pooled weak spot part,
+  which is a Ball, so it could look like a stray dot. Pass 67 switches the part to Block only in
+  the chip branch (`part.Shape = Enum.PartType.Block`), widens the flake 1.25x, flattens depth
+  to 0.55x, tilts it 20 degrees, twists it 45 degrees while fading, and adds a 4% warm off-white
+  edge. After the branch `part.Shape = Enum.PartType.Ball` restores the round weak spot for hit
+  two. The same pooled part, token, cap (0.55 s with pad) and dark hint (5%) stay.
+- **Crescent could look side-warped.** Pass 66 bowed segments in Z without turning them, so from
+  the side flat pieces followed a curve. Pass 67 turns each segment around local Y by
+  `8 * cos(pi * t)` degrees (`slashCrescentTurn`) to follow the bow slope, reaches the lead tip
+  0.06 outward (`slashLeadReach`), draws the tail 0.04 inward (`slashTailDraw`) and adds a 0.02
+  centre glint (`slashBowGlint`).
+- **Warm centre stays subtle.** `slashBowSoft = 0.03` pulls the centre 3% back toward base
+  colour after the 3% white and 4% hot mixes; `slashBowStage = 0.15` lifts bow white only 15%
+  on stage 2 and 3, clamped to 0.2. No flash or bloom is added.
+- **Pass 66 watch items still hold.** Chip clears before hit two (0.23 s default, 0.55 s worst
+  case, 0.153 s before the fastest 0.703 s gap), dark hint stays 5% on obsidian/uranium only,
+  warm centre stays subtle, crescent reads curved, and the pass 64-65 hint/beat/weak spot
+  clearances are untouched.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers,
+  flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0 edge
+  need model/texture or tier-look work in their own lanes. No new claim or URL is added; pass 67
+  is repo-side `TEST ONLY`, 0 Studio Play frames. Live Play look is still owed on TahaLaptop.

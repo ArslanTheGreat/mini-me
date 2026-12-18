@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R02 chip is wider so it reads as a flake</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG firstSeamChipWide 1.25; weakSpot sets chipFlake.X = chipDims.X * 1.25 (0.19 * 1.25 = 0.2375).</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 66 - square face 0.19</text>
+      <rect x="20" y="52" width="290" height="124" rx="8" fill="#10141b"/>
+      <rect x="120" y="62" width="94" height="80" rx="8" fill="#3a3f49" stroke="#565d6a"/>
+      <rect x="154.0" y="92.0" width="24" height="16" rx="3" fill="#fff0d2" opacity="1.0" transform="rotate(20 166 100)"/>
+      <text x="30" y="164" fill="#9aa4b2" font-size="12">X = Z = 0.19</text>
+      <text x="12" y="218" fill="#9aa4b2">no wide</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">pass 67 - wide 1.25</text>
+      <rect x="20" y="52" width="290" height="124" rx="8" fill="#10141b"/>
+      <rect x="120" y="62" width="94" height="80" rx="8" fill="#3a3f49" stroke="#565d6a"/>
+      <rect x="151.0" y="92.0" width="30" height="16" rx="3" fill="#fff0d2" opacity="1.0" transform="rotate(20 166 100)"/>
+      <text x="30" y="164" fill="#8fd694" font-size="12">X 0.2375, Y 0.19, Z 0.1045</text>
+      <text x="30" y="186" fill="#ffd27a" font-size="12">wider than tall and deeper</text>
+      <text x="12" y="218" fill="#9aa4b2">chipWide 1.25 on X</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#dbe2ea" font-size="12">Clamp 1 to 1.8.</text>
+      <text x="18" y="86" fill="#dbe2ea" font-size="12">Base size 0.19 kept.</text>
+      <text x="18" y="108" fill="#dbe2ea" font-size="12">Still smaller than weak spot.</text>
+      <text x="18" y="130" fill="#dbe2ea" font-size="12">Tween grows cube at fade.</text>
+      <text x="18" y="152" fill="#dbe2ea" font-size="12">Clear gap before hit 2 kept.</text>
+      <text x="12" y="218" fill="#9aa4b2">flake reads wide, not round</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: R02 chip is wider so it reads as a flake</text>  </g>
+</svg>

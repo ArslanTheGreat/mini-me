@@ -39,10 +39,14 @@ end
 
 local state = { girls = {}, party = { "miner" } }
 local cardsOn = true
--- pass 231: the card face is now 96 x 140; the billboard floats at 3.0 x 4.375 studs, keeping
--- the wider card's own shape instead of the old narrow billboard ratio
-local CARD_W_SCALE = 3.0
+-- pass 39: the redesigned face is wider and taller; the floating billboard grows to 4.0 studs wide
+-- and keeps the card's own shape
+local CARD_W_SCALE = 4.0
 local CARD_H_SCALE = CARD_W_SCALE * CardArt.H / CardArt.W
+-- Run 4: the lead card is drawn smaller and sits lower right so it clears the town board and
+-- the Lost Meridian portal instead of covering them.
+-- run 4: pass 31 offsets kept; lead card drawn at 0.65 scale so it clears the board and the Lost Meridian portal
+local LEAD_SCALE = 0.65
 
 local folder = Instance.new("Folder")
 folder.Name = "GirlCompanions"
@@ -607,11 +611,12 @@ end
 -- little high, and behind.
 -- pass 30 Play walk-around fix kept: the lead Mica card sat at (3.2, 3.4, 4.4) and covered the FOLLOW THE
 -- BEAMS board at spawn. It sits further right and lower now; pass 31 lowers the other two cards too; cards stay on.
+-- pass 39: bring the wider floating cards closer to the camera, still right of the shoulder
 -- pass 31: lower the floating cards clear of the town beam board at spawn
 local OFFSETS = {
-	[1] = CFrame.new(5.6, 1.2, 4.4),
-	[2] = CFrame.new(5.0, 0.7, 6.6),
-	[3] = CFrame.new(6.2, 0.5, 8.2),
+	[1] = CFrame.new(5.4, 1.3, 5.4),
+	[2] = CFrame.new(5.0, 0.9, 7.4),
+	[3] = CFrame.new(6.2, 0.7, 8.6),
 }
 
 local function rebuildCards()
@@ -772,6 +777,12 @@ task.spawn(function()
 				c.gui.Size = UDim2.fromScale(CARD_W_SCALE * breathe, CARD_H_SCALE * breathe)
 			elseif girl then
 				c.gui.Size = UDim2.fromScale(CARD_W_SCALE, CARD_H_SCALE)
+			end
+		end
+		for i, c in ipairs(cards) do
+			if i == 1 then
+				local sc = c.gui.Size
+				c.gui.Size = UDim2.fromScale(sc.X.Scale * LEAD_SCALE, sc.Y.Scale * LEAD_SCALE)
 			end
 		end
 		for i, c in ipairs(cards) do

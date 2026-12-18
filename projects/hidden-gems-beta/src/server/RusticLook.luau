@@ -557,7 +557,7 @@ function Look.mineLight()
 	local made = 0
 	local targets = {
 		{ Vector3.new(4000, -41, 600) },
-		{ Vector3.new(4095, -81, 600) },
+		{ Vector3.new(4103, -81, 604) },
 		{ Vector3.new(4330, -29, 900) },
 		{ Vector3.new(4180, -41, 610) },
 		{ Vector3.new(4300, -71, 985) },
