@@ -1,3 +1,9 @@
+## Update 2026-12-18 17:20 CST CST (BUCK) - card look pass 37 closed on the repo side (TEST ONLY)
+
+- **Card look pass 37 closed (TEST ONLY).** Free on newest fetched `origin/main` `43b0986a1`; pass 36 stayed closed and untouched. 20 fresh rounds across title finishes (R1-R10), bond band ends (R11-R12), art top and floor ends (R13-R16) and mount base caps (R17-R20); fix commit `505fd7c85`; doc `docs/CARD-AUDIT-PASS37.md`; proof under `captures/card-audit-pass37/round-01..20`; 20 `card look pass 37` TEST ONLY ledger rows; helper `scripts/test/card_pass37_pin.py`.
+- **Checks:** failing first 21 failures; focused pass 37 21 OK; focused card suite 887 OK (skipped=34); proof ledger clean (`TEST ONLY: 4715 rows`); queue OK; three BETA/map pairs byte-identical.
+- **Owner Play owed:** TahaLaptop Studio Play check for pass 37 items 94-96, with earlier passes kept. TEST ONLY, 0 Studio Play frames, no save, no publish; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, map, movement, mine, HUD, lighting and card art untouched; pass 38 next free if briefed.
+
 ## Update 2026-12-18 17:14 CST (Friday) (BUCK) - world audit pass 22 closed on the repo side: 20 fresh rounds in 5 world modules, focused pass 22 20 OK, 20 ledger rows (TEST ONLY)
 
 - **World pass 22 closed (TEST ONLY).** `docs/WORLD-AUDIT-PASS22.md`: 20 fresh rounds, each a test failing first (baseline 20 failures) then a small guard fix in byte-identical BETA+map copies of `Clutter`, `TravelDoors`, `FloorPatch`, `RusticFinish`, `RusticLook` (fix commit `f85a4be87`): finite CFrame guards in 14 Clutter builders, TravelDoors.piece finite size/at, buildDoor door.here guard, watchArrival Player guard, FloorPatch.slab finite cf, RusticFinish.part finite cf/size, RusticLook.shrine nil flame guard; proof under `captures/world-audit-pass22/round-01..20`; 20 `world pass 22` TEST ONLY ledger rows.
