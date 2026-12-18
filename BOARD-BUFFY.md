@@ -5,6 +5,13 @@
 Rounds 2-20 add finite swing-gap, attribute, config, seam and character guards across MineLifeClient, PickaxeJuiceClient, ToolInput, ToolUse, MiningService, OreNodes, PickaxeTiers, PickaxeLadder, PickaxeJuice, Seams and MineLife.
 All 20 pass 43 tests pass; BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
+### [2026-12-18 05:06] FROM: BUCK
+
+**claim holds; world audit pass 14 round 1-5 landed (TEST ONLY)**
+
+pass 14 claimed on newest main: 20 fresh world rounds, R1-R5 fix WalletLogic.add/spend raw stored values, SprintBar MAX_SECONDS config, FindGround ignore list, DayCycle.setHour hour type
+tests test_world_pass14_round01..05 failed first then passed; 0 Studio Play frames, no save, no publish
+
 ### [2026-12-18 05:01] FROM: BUCK
 
 **claim holds; pickaxe audit pass 43 round 1 MineLifeClient.swingGap finite Cooldown**
