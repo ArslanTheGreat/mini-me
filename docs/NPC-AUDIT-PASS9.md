@@ -61,4 +61,28 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass9_round09.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames. Commit `7ffe3da5`.
 
+## Round 10 - TownFolk.clearAt treats non-finite transparency as blocking
+
+- **Fault / gap:** TownFolk.clearAt checked part.Transparency < 1 directly, so a non-finite or non-number transparency read as clear and a person could be placed inside that part. Fix: read part.Transparency into tr and block unless tr is a finite number at least 1 and CanCollide is false.
+- **Test:** `scripts/test/test_npc_pass9_round10.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `019c73c6`.
+
+## Round 11 - TownFolk.clearOfDoors skips destroyed and non-finite doors
+
+- **Fault / gap:** TownFolk.clearOfDoors read d.Position and d.Size on every cached door, so a destroyed door or non-finite position errored or produced a NaN clearance test. Fix: skip doors without Parent, Position or Size and require finite numeric dx, dz and span before the clearance check.
+- **Test:** `scripts/test/test_npc_pass9_round11.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `019c73c6`.
+
+## Round 12 - TownFolk.farFromOccupied skips malformed occupied entries
+
+- **Fault / gap:** TownFolk.farFromOccupied did arithmetic with spot.x and spot.z on every occupied entry, so a malformed table or non-finite coordinate errored or rejected every candidate spot. Fix: require a table with finite numeric x and z before the spacing check; other entries are skipped.
+- **Test:** `scripts/test/test_npc_pass9_round12.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `019c73c6`.
+
+## Round 13 - NpcTalk re-start keeps the total talk prompt count
+
+- **Fault / gap:** NpcTalk.start set workspace HG_TalkPrompts to the newly created prompt count, so a re-start on existing prompts reported 0 prompts while the people still had prompts. Fix: count totalPrompts for every dressed person and publish that total while the print still reports newly made prompts.
+- **Test:** `scripts/test/test_npc_pass9_round13.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames. Commit `019c73c6`.
+
 <!-- NEXT-ROUND -->
