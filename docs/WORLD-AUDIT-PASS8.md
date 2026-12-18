@@ -76,3 +76,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added the non-finite early returns in `SeamWalk.clearance` (0), `SeamWalk.next` (hold at start) and `SeamWalk.pullOut` (home point with its clearance) in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round10.py` failed first (1 failure), then passed (OK); existing seam walk test OK.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - AreaLight rig check excludes its own parts from the floor ray
+
+- **Fault / gap:** `Light.check()` cast a bare downward ray from each rig light. Any rig part or mist slab under it counted as a floor, so the check could pass a floating light; water and non-colliding hits were also included.
+- **Fix:** Built one `RaycastParams` excluding `folder`, with `RespectCanCollide` and `IgnoreWater`, and passed it to the floor ray in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round11.py` failed first (1 failure), then passed (OK); pass 1 light cap test OK.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

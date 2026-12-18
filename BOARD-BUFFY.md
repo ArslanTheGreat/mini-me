@@ -1,3 +1,10 @@
+### [2026-12-18 01:40] FROM: BUCK
+
+**claim holds; world pass 8 round 11: AreaLight rig check ray excludes its own folder (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round11.py failed first, then passed after RaycastParams filtering; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:38] FROM: BUCK
 
 **claim holds; pickaxe audit pass 28 MiningService and ToolOwn guards (TEST ONLY)**
