@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="568" viewBox="0 0 320 568">
+<rect width="320" height="568" fill="#12100f"/>
+<rect x="20" y="30" width="280" height="508" rx="10" fill="#1a1614" stroke="#6e675c" stroke-width="2"/>
+<text x="30" y="58" font-family="BuilderSans, sans-serif" font-size="14" fill="#f6f0e6">Pass 19 round 07 after mockup</text>
+<text x="30" y="78" font-family="BuilderSans, sans-serif" font-size="11" fill="#d6c9b0">synthetic SVG, not a Studio Play frame</text>
+<rect x="10" y="146" width="100" height="3" fill="#baaf9e" fill-opacity="0.45"/><rect x="10" y="300" width="100" height="3" fill="#171310" fill-opacity="0.85"/>
+</svg>

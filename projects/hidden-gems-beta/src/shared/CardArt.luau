@@ -501,6 +501,14 @@ CardArt.nameSize = getNameSize
 
 -- pass 232: keep the stat line whole on a narrow card; use the short bond form when the full line will not fit
 local function statText(level: number, bondPercent: number): string
+	if type(level) ~= "number" or level ~= level or level == math.huge or level == -math.huge then
+		level = 0
+	end
+	level = math.max(0, math.min(999, math.floor(level)))
+	if type(bondPercent) ~= "number" or bondPercent ~= bondPercent or bondPercent == math.huge or bondPercent == -math.huge then
+		bondPercent = 0
+	end
+	bondPercent = math.max(0, math.min(100, math.floor(bondPercent)))
 	local full = string.format("LV %d - BOND %d%%", level, bondPercent)
 	local ok, bounds = pcall(function()
 		local TextService = game:GetService("TextService")
@@ -907,12 +915,18 @@ function CardArt.draw(parent, g, opts)
 	textBoxEdge.Thickness = 1
 	textBoxEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	textBoxEdge.Parent = textBox
+	local textBoxTop = frame(root, "Text box top", UDim2.fromOffset(10, 107), UDim2.fromOffset(76, 1), Color3.fromRGB(186, 176, 158))
+	textBoxTop.BackgroundTransparency = 0.6
+	textBoxTop.ZIndex = 4
 	local textBoxSide = frame(root, "Text box side", UDim2.fromOffset(8, 108), UDim2.fromOffset(1, 24), FRAME_RIM)
 	textBoxSide.BackgroundTransparency = 0.55
 	textBoxSide.ZIndex = 4
 	local textBoxRail = frame(root, "Text box rail", UDim2.fromOffset(7, 110), UDim2.fromOffset(2, 20), Color3.fromRGB(186, 176, 158))
 	textBoxRail.BackgroundTransparency = 0.5
 	textBoxRail.ZIndex = 4
+	local textBoxBase = frame(root, "Text box base", UDim2.fromOffset(10, 131), UDim2.fromOffset(76, 1), FRAME_INK)
+	textBoxBase.BackgroundTransparency = 0.5
+	textBoxBase.ZIndex = 4
 	local abilityPlate = frame(root, "Ability plate", UDim2.fromOffset(11, 108), UDim2.fromOffset(74, 11), INK)
 	abilityPlate.BackgroundTransparency = 0.4
 	abilityPlate.ZIndex = 4
@@ -1035,6 +1049,9 @@ function CardArt.draw(parent, g, opts)
 	local plateTop = frame(tokenPlate, "Plate top", UDim2.fromOffset(3, 2), UDim2.fromOffset(8, 1), TITLE_HIGHLIGHT_INK)
 	plateTop.BackgroundTransparency = 0.55
 	plateTop.ZIndex = 5
+	local plateBase = frame(tokenPlate, "Plate base", UDim2.fromOffset(3, 11), UDim2.fromOffset(8, 1), FRAME_INK)
+	plateBase.BackgroundTransparency = 0.55
+	plateBase.ZIndex = 5
 	token(root, rank.token, rank.colour)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
@@ -1213,6 +1230,9 @@ function CardArt.page(parent, g, opts)
 	local pageBaseBar = frame(page, "Page base bar", UDim2.fromScale(0.06, 0.975), UDim2.fromScale(0.88, 0.014), Color3.fromRGB(186, 176, 158))
 	pageBaseBar.BackgroundTransparency = 0.35
 	pageBaseBar.ZIndex = 3
+	local pageBaseEdge = frame(page, "Page base edge", UDim2.fromScale(0.06, 0.990), UDim2.fromScale(0.88, 0.003), FRAME_INK)
+	pageBaseEdge.BackgroundTransparency = 0.55
+	pageBaseEdge.ZIndex = 2
 	local pageTop = frame(page, "Page top", UDim2.fromScale(0.06, 0.034), UDim2.fromScale(0.88, 0.003), FRAME_RIM)
 	pageTop.BackgroundTransparency = 0.6
 	pageTop.ZIndex = 2
@@ -1325,6 +1345,9 @@ function CardArt.page(parent, g, opts)
 	pillCore.BackgroundTransparency = 0.4
 	pillCore.ZIndex = 4
 	pillText.TextStrokeTransparency = 0.3
+	local pagePillTop = frame(pill, "Page pill top", UDim2.fromScale(0.05, 0.1), UDim2.fromScale(0.9, 0.12), TITLE_HIGHLIGHT_INK)
+	pagePillTop.BackgroundTransparency = 0.55
+	pagePillTop.ZIndex = 4
 	local pagePillEdge = frame(page, "Page pill edge", UDim2.fromScale(0.076, 0.222), UDim2.fromScale(0.006, 0.066), Color3.fromRGB(186, 176, 158))
 	pagePillEdge.BackgroundTransparency = 0.5
 	pagePillEdge.ZIndex = 5
@@ -1461,6 +1484,9 @@ function CardArt.page(parent, g, opts)
 	local bondTrackLip = frame(bondTrack, "Bond track lip", UDim2.fromScale(0.02, 0.18), UDim2.fromScale(0.96, 0.28), Color3.fromRGB(186, 176, 158))
 	bondTrackLip.BackgroundTransparency = 0.65
 	bondTrackLip.ZIndex = 4
+	local bondTrackBase = frame(bondTrack, "Bond track base", UDim2.fromScale(0.02, 0.78), UDim2.fromScale(0.96, 0.1), FRAME_INK)
+	bondTrackBase.BackgroundTransparency = 0.55
+	bondTrackBase.ZIndex = 4
 	local bondBand = frame(bondTrack, "Bond band", UDim2.fromScale(0.04, 0.34), UDim2.fromScale(0.92, 0.32), Color3.fromRGB(186, 176, 158))
 	bondBand.BackgroundTransparency = 0.55
 	bondBand.ZIndex = 4
