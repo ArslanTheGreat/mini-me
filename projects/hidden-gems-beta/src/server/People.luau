@@ -491,8 +491,11 @@ function People.build(cfg): Model?
 			return p:IsA("BasePart")
 		end)
 		if p and okPart and isPart then
-			p.Color = skin
-			p.Material = Enum.Material.SmoothPlastic
+			-- Pass 29 round 07: guard the arm and head colour writes inside pcall.
+			pcall(function()
+				p.Color = skin
+				p.Material = Enum.Material.SmoothPlastic
+			end)
 		end
 	end
 	-- Pass 18 round 2: guard the torso IsA check inside pcall.
@@ -500,8 +503,11 @@ function People.build(cfg): Model?
 		return torso:IsA("BasePart")
 	end)
 	if torso and okTorso and isTorso then
-		torso.Color = shirt
-		torso.Material = Enum.Material.SmoothPlastic
+		-- Pass 29 round 08: guard the torso colour writes inside pcall.
+		pcall(function()
+			torso.Color = shirt
+			torso.Material = Enum.Material.SmoothPlastic
+		end)
 	end
 	for _, name in ipairs({ "Left Leg", "Right Leg" }) do
 		local p = model:FindFirstChild(name)
@@ -510,8 +516,11 @@ function People.build(cfg): Model?
 			return p:IsA("BasePart")
 		end)
 		if p and okLeg and isLeg then
-			p.Color = trousers
-			p.Material = Enum.Material.SmoothPlastic
+			-- Pass 29 round 09: guard the leg colour writes inside pcall.
+			pcall(function()
+				p.Color = trousers
+				p.Material = Enum.Material.SmoothPlastic
+			end)
 		end
 	end
 	-- Pass 18 round 3: guard the head IsA check inside pcall.
@@ -519,7 +528,10 @@ function People.build(cfg): Model?
 		return head:IsA("BasePart")
 	end)
 	if head and okHead and isHead then
-		faceOn(head, accent or hair or shirt, hair or accent or shirt, faceStyle)
+		-- Pass 29 round 10: guard the face build call inside pcall.
+		pcall(function()
+			faceOn(head, accent or hair or shirt, hair or accent or shirt, faceStyle)
+		end)
 	end
 
 	for _, d in ipairs(model:GetDescendants()) do
@@ -537,20 +549,27 @@ function People.build(cfg): Model?
 	end
 
 	if humanoid then
+		-- Pass 29 round 11: guard the humanoid health setup writes inside pcall.
 		-- Pass 30 round 12: guard the humanoid health, display, walk and state writes inside pcall.
 		pcall(function()
 			humanoid.MaxHealth = 1e6
 			humanoid.Health = 1e6
 			humanoid.BreakJointsOnDeath = false
-			local shownName = trimmed(cfg.name)
+		end)
+		local shownName = trimmed(cfg.name)
+		-- Pass 29 round 12: guard the humanoid display setup writes inside pcall.
+		pcall(function()
 			humanoid.DisplayName = if shownName and shownName ~= "" then shownName else idText
 			humanoid.NameDisplayDistance = 0
 			humanoid.HealthDisplayDistance = 0
-			humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
-			-- Pass 20 round 15: health bar stays off as well as the name over the head.
-			humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
-			humanoid.WalkSpeed = 5
-			humanoid.AutoRotate = true
+		end)
+		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+		-- Pass 20 round 15: health bar stays off as well as the name over the head.
+		humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
+		humanoid.WalkSpeed = 5
+		humanoid.AutoRotate = true
+		-- Pass 29 round 13: guard the humanoid state enables inside pcall.
+		pcall(function()
 			humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
 			humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
 			humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)

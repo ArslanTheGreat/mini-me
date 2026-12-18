@@ -1,0 +1,29 @@
+test_grade_three_prompt_seam_core_and_shards (scripts.test.test_play_fault_fixes.PlayFaultFixes.test_grade_three_prompt_seam_core_and_shards) ... FAIL
+test_mica_lead_card_clears_the_spawn_board (scripts.test.test_play_fault_fixes.PlayFaultFixes.test_mica_lead_card_clears_the_spawn_board) ... FAIL
+
+======================================================================
+FAIL: test_grade_three_prompt_seam_core_and_shards (scripts.test.test_play_fault_fixes.PlayFaultFixes.test_grade_three_prompt_seam_core_and_shards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_play_fault_fixes.py", line 202, in test_grade_three_prompt_seam_core_and_shards
+    self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+AssertionError: 0 != 1 : [Save] core cut for Miner, saved now=true ok
+/tmp/tmpwe04drqt/grade3.spec.luau:95: BAD seam grade III core says grade III, got II
+stacktrace:
+[C] function error
+/tmp/tmpwe04drqt/grade3.spec.luau:95 function want
+/tmp/tmpwe04drqt/grade3.spec.luau:1525
+
+
+======================================================================
+FAIL: test_mica_lead_card_clears_the_spawn_board (scripts.test.test_play_fault_fixes.PlayFaultFixes.test_mica_lead_card_clears_the_spawn_board)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_play_fault_fixes.py", line 215, in test_mica_lead_card_clears_the_spawn_board
+    self.assertGreaterEqual(x, 5.6, f"lead card x {x} still covers the spawn board")
+AssertionError: 3.2 not greater than or equal to 5.6 : lead card x 3.2 still covers the spawn board
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+FAILED (failures=2)

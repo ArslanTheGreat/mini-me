@@ -295,6 +295,7 @@ function TalkBox.hide()
 end
 
 local function build()
+	-- Pass 29 round 01: guard creating, naming and styling the talk screen inside pcall.
 	-- Pass 30 round 01: guard screen creation, naming and config inside pcall.
 	local okScreen = pcall(function()
 		screen = Instance.new("ScreenGui")
@@ -331,13 +332,19 @@ local function build()
 		catcher.Activated:Connect(TalkBox.hide)
 	end)
 
-	box = Instance.new("Frame")
-	box.Name = "HG_TalkBox"
-	box.Visible = false
-	box.ZIndex = 2
-	box.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
-	box.BackgroundTransparency = 0.08
-	box.BorderSizePixel = 0
+	-- Pass 29 round 02: guard creating, naming and styling the talk box inside pcall.
+	local okBox = pcall(function()
+		box = Instance.new("Frame")
+		box.Name = "HG_TalkBox"
+		box.Visible = false
+		box.ZIndex = 2
+		box.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
+		box.BackgroundTransparency = 0.08
+		box.BorderSizePixel = 0
+	end)
+	if not okBox then
+		box = nil
+	end
 	-- Pass 26 round 03: guard attaching the talk box inside pcall.
 	pcall(function()
 		box.Parent = screen
@@ -416,6 +423,7 @@ local function build()
 	end
 
 	-- the one shared close button, 100 x 26, top right, 6 px inside
+	-- Pass 29 round 03: guard building the shared close button inside pcall.
 	-- Pass 30 round 03: guard the shared close button build and z-order write inside pcall.
 	local okCloseMake, close = pcall(function()
 		local close = CloseButton.make(box)
@@ -423,6 +431,22 @@ local function build()
 		return close
 	end)
 	if not okCloseMake then
+		close = nil
+	end
+	if not close then
+		local function fallbackClose()
+			local close = nil
+			local okClose = pcall(function()
+				close = CloseButton.make(box)
+				close.ZIndex = 4
+			end)
+			if not okClose then
+				close = nil
+			end
+			return close
+		end
+		close = fallbackClose()
+	end
 		close = nil
 	end
 	-- Pass 25 round 01: guard the close button connection inside pcall.
@@ -494,7 +518,13 @@ function TalkBox.say(name, lines)
 			break
 		end
 		if type(lines[index]) == "string" then
-			local line = short(lines[index])
+			-- Pass 29 round 04: guard short(line) inside pcall; a failed line is skipped.
+			local okLine, line = pcall(function()
+				return short(lines[index])
+			end)
+			if not okLine or type(line) ~= "string" then
+				line = ""
+			end
 			if line ~= "" and not seenLine[line] then
 				seenLine[line] = true
 				shown[#shown + 1] = line
@@ -515,7 +545,13 @@ function TalkBox.say(name, lines)
 	end
 	local shownName = ""
 	if type(name) == "string" then
-		shownName = shortName(name)
+		-- Pass 29 round 05: guard shortName(name) inside pcall.
+		local okShort, shorted = pcall(function()
+			shownName = shortName(name)
+		end)
+		if not okShort or type(shownName) ~= "string" then
+			shownName = ""
+		end
 	end
 	if shownName == "" then
 		shownName = "Villager"
@@ -736,7 +772,11 @@ local function watch()
 		TalkBox.hide()
 		return
 	end
-	if panelOpen() then
+	-- Pass 29 round 06: guard the panelOpen check inside pcall.
+	local okPanel, panelShown = pcall(function()
+		return panelOpen()
+	end)
+	if okPanel and panelShown then
 		TalkBox.hide()
 		return
 	end
