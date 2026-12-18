@@ -377,6 +377,9 @@ function Chibi.checkAll(roster)
 		if type(girl) ~= "table" then
 			continue
 		end
+		if type(girl.id) ~= "string" or girl.id == "" then
+			continue
+		end
 		total = total + 1
 		for _, msg in ipairs(Chibi.check(girl)) do
 			table.insert(bad, girl.id .. ": " .. msg)

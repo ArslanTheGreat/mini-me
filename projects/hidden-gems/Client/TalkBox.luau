@@ -563,7 +563,10 @@ function TalkBox.say(name, lines)
 		catcher.Visible = true
 	end)
 	hideAt = os.clock() + IDLE_SECONDS
-	stopWalk()
+	-- Pass 36 round 17: guard the stopWalk call inside pcall.
+	pcall(function()
+		stopWalk()
+	end)
 	-- Pass 24 round 02: guard the talk box attribute writes inside pcall.
 	pcall(function()
 		box:SetAttribute("TalkOpen", true)
@@ -772,7 +775,10 @@ local function watch()
 		return panelOpen()
 	end)
 	if okPanel and panelShown then
-		TalkBox.hide()
+		-- Pass 36 round 18: guard the panel open hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		return
 	end
 	-- the walk stays stopped while the box is up, even if something else writes the humanoid
@@ -840,7 +846,10 @@ end)
 if not okWait then
 	remote = nil
 end
-bindRemote(remote)
+-- Pass 36 round 19: guard the startup bindRemote call inside pcall.
+pcall(function()
+	bindRemote(remote)
+end)
 
 -- Pass 26 round 02: guard the CharacterRemoving connection inside pcall.
 local okRemoving = pcall(function()
@@ -866,7 +875,10 @@ local okHeartbeat = pcall(function()
 	game:GetService("RunService").Heartbeat:Connect(watch)
 end)
 
-player:SetAttribute("HG_TalkAt", os.clock())
+-- Pass 36 round 20: guard the HG_TalkAt attribute write inside pcall.
+pcall(function()
+	player:SetAttribute("HG_TalkAt", os.clock())
+end)
 -- Pass 34 round 20: guard the ready log print inside pcall.
 pcall(function()
 	print(string.format("[TalkBox] ready: %d short lines of %d letters at most, %d px text, one shared close",

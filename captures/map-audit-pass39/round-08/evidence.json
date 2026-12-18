@@ -1,0 +1,25 @@
+{
+  "round": 8,
+  "pass": 39,
+  "label": "map pass 39",
+  "module": "RigPart",
+  "function": "RigPart.joint",
+  "fault": "empty key reaches JOINT fallback and FindFirstChild",
+  "fix": "Return nil for an empty joint key before lookup.",
+  "guard": "if key == \"\" then\n\t\treturn nil\n\tend",
+  "test": "scripts.test.test_map_pass39_round8",
+  "test_file": "scripts/test/test_map_pass39_round8.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 39 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "8ef1c5cd5",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass39/round-08/report.md"
+}

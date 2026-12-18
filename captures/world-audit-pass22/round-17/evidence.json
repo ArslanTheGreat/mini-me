@@ -1,0 +1,10 @@
+{
+ "pass": 22,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "f85a4be87",
+ "test": "scripts/test/test_world_pass22_round17.py",
+ "fix": {
+  "TravelDoors.watchArrival": "TravelDoors.watchArrival accepted any Instance as player, so a non-Player errored on CharacterAdded. Now returns unless player is a Player."
+ }
+}
