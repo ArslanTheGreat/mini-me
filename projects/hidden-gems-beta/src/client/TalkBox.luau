@@ -428,7 +428,15 @@ function TalkBox.say(name, lines)
 	if shownName == "" then
 		shownName = "Villager"
 	end
-	who.Text = string.upper(HudLayout.displayName(shownName))
+	-- Pass 22 round 06: guard the display-name layout call and fall back to the shown name.
+	local okWho = pcall(function()
+		who.Text = string.upper(HudLayout.displayName(shownName))
+	end)
+	if not okWho then
+		pcall(function()
+			who.Text = string.upper(shownName)
+		end)
+	end
 	place()
 	box.Visible = true
 	catcher.Visible = true
