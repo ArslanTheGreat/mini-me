@@ -387,6 +387,8 @@ local function makeFilter(name, label)
 	b.TextScaled = false
 	b.TextColor3 = Color3.fromRGB(214, 201, 176)
 	b.Text = label
+	b.TextStrokeColor3 = Color3.fromRGB(23, 19, 16)
+	b.TextStrokeTransparency = 0.5
 	b.ZIndex = 32
 	b.Parent = filterBar
 	local c = Instance.new("UICorner")
