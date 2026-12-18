@@ -626,17 +626,32 @@ function NpcTalk.start()
 			return item:IsA("ProximityPrompt")
 		end)
 		if item.Name == "HG_TalkPrompt" and okItem and isPrompt then
-			local parent = item.Parent
-			if parent and not isPerson(parent) then
-				table.insert(orphans, item)
-				if parent:GetAttribute("HG_TalkDressed") == true then
-					parent:SetAttribute("HG_TalkDressed", nil)
+			-- Pass 22 round 17: guard orphan parent reads, attribute writes and destroy inside pcall.
+			local okParent, parent = pcall(function()
+				return item.Parent
+			end)
+			if okParent then
+				if parent and not isPerson(parent) then
+					table.insert(orphans, item)
+					local okDressed, dressed = pcall(function()
+						if parent:GetAttribute("HG_TalkDressed") == true then
+							return true
+						end
+						return false
+					end)
+					if okDressed and dressed then
+						pcall(function()
+							parent:SetAttribute("HG_TalkDressed", nil)
+						end)
+					end
 				end
 			end
 		end
 	end
 	for _, item in ipairs(orphans) do
-		item:Destroy()
+		pcall(function()
+			item:Destroy()
+		end)
 	end
 	for prompt in pairs(wiredPrompts) do
 		if not prompt.Parent then
