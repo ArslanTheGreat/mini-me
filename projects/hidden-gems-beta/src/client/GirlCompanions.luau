@@ -442,6 +442,26 @@ local function makeCard(slot, girl)
 	backMedallionFoot.BorderSizePixel = 0
 	backMedallionFoot.ZIndex = 1
 	backMedallionFoot.Parent = backMedallion
+	local backMedallionSideLeft = Instance.new("Frame")
+	backMedallionSideLeft.Name = "Back medallion side rail left"
+	backMedallionSideLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionSideLeft.Position = UDim2.fromScale(0.35, 0.5)
+	backMedallionSideLeft.Size = UDim2.fromScale(0.02, 0.64)
+	backMedallionSideLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionSideLeft.BackgroundTransparency = 0.55
+	backMedallionSideLeft.BorderSizePixel = 0
+	backMedallionSideLeft.ZIndex = 1
+	backMedallionSideLeft.Parent = backMedallion
+	local backMedallionSideRight = Instance.new("Frame")
+	backMedallionSideRight.Name = "Back medallion side rail right"
+	backMedallionSideRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionSideRight.Position = UDim2.fromScale(0.63, 0.5)
+	backMedallionSideRight.Size = UDim2.fromScale(0.02, 0.64)
+	backMedallionSideRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionSideRight.BackgroundTransparency = 0.55
+	backMedallionSideRight.BorderSizePixel = 0
+	backMedallionSideRight.ZIndex = 1
+	backMedallionSideRight.Parent = backMedallion
 	for _, bracket in ipairs({
 		{ 0.06, 0.08, 0.10, 0.012 }, { 0.06, 0.08, 0.012, 0.06 },
 		{ 0.84, 0.08, 0.10, 0.012 }, { 0.938, 0.08, 0.012, 0.06 },

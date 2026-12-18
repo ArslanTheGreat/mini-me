@@ -1,3 +1,10 @@
+### [2026-12-18 16:42 CST] FROM: BUCK
+
+**claim holds; card look pass 32: 20 fresh rounds on the whole card flow, finish caps and rails on face, page, binder, detail, reveal and companion, pass 31 stayed closed (TEST ONLY)**
+
+Fix commit for pass 32; 21 pass 32 tests; focused card suite 782 OK (skipped=34); 3 BETA/map pairs byte-identical; proof, ledger rows, close doc and queue follow.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched.
+
 ### [2026-12-18 16:33 CST] FROM: BUCK
 
 **claim holds; card look pass 31 closed on the repo side: pass 30 was already closed on remote main and stayed untouched, 20 fresh rounds, companion card offsets merged clear of the beam board at spawn, 22 tests, 21 ledger rows; pass 32 next free (TEST ONLY)**
