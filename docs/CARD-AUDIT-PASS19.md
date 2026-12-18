@@ -37,3 +37,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-04/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round04.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 05 - Bond track base line
+
+- **Fault / gap:** The tap page bond track had a top lip and fill highlight but no dark inner base line under the fill.
+- **Fix:** Add a static 1 px dark Bond track base line inside the bond track at scale 0.02, 0.78 size 0.96 by 0.1, 0.55 dark, ZIndex 4. Fix commit `08baec59d`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-05/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round05.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

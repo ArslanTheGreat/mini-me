@@ -1,5 +1,12 @@
 ### [2026-12-18 12:06] FROM: BUCK
 
+**claim holds; card look pass 19 round 05: Bond track base line (TEST ONLY)**
+
+Bond track base line landed; proof under captures/card-audit-pass19/round-05/ and docs/CARD-AUDIT-PASS19.md.
+test_card_pass19_round05.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 12:06] FROM: BUCK
+
 **claim holds; card look pass 19 round 04: Ability pill top highlight (TEST ONLY)**
 
 Ability pill top highlight landed; proof under captures/card-audit-pass19/round-04/ and docs/CARD-AUDIT-PASS19.md.
