@@ -151,6 +151,35 @@ local function ensurePool()
 	if hitPool and hitPool.folder == folder and poolIntact() then
 		return hitPool
 	end
+	-- Pass 33 round 20: a rebuild must destroy the surviving parts of the old pool it replaces.
+	if hitPool and hitPool.folder == folder then
+		local old = hitPool
+		if old.flash and old.flash.part and old.flash.part.Parent then
+			old.flash.part:Destroy()
+		end
+		for _, slot in ipairs(old.chips or {}) do
+			if slot.part and slot.part.Parent then
+				slot.part:Destroy()
+			end
+		end
+		for _, slot in ipairs(old.numbers or {}) do
+			if slot.part and slot.part.Parent then
+				slot.part:Destroy()
+			end
+		end
+		for _, slot in ipairs(old.slash or {}) do
+			for _, part in ipairs(slot.parts or {}) do
+				if part.Parent then
+					part:Destroy()
+				end
+			end
+		end
+		for _, slot in ipairs(old.sparks or {}) do
+			if slot.part and slot.part.Parent then
+				slot.part:Destroy()
+			end
+		end
+	end
 	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {}, sparks = {} }
 
 	local ball = Instance.new("Part")
@@ -487,6 +516,10 @@ local function slash(at: Vector3, colour: Color3)
 	local character = state.character
 	if character then
 		local rawStage = character:GetAttribute("HG_ImpactStage") or character:GetAttribute("HG_ComboStage")
+		-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
+		if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
+			rawStage = 1
+		end
 		stage = tonumber(rawStage) or 1
 		if stage ~= stage or stage == math.huge or stage == -math.huge then
 			stage = 1
@@ -642,6 +675,10 @@ local function sparks(at: Vector3, colour: Color3)
 	end
 	local safeColour = if typeof(colour) == "Color3" then colour else profileNow().glow
 	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
+	-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
+	if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
+		rawStage = 1
+	end
 	local stage = tonumber(rawStage) or 1
 	if stage ~= stage or stage == math.huge or stage == -math.huge then
 		stage = 1
@@ -748,6 +785,10 @@ local function impactFrameFlash()
 	table.insert(impactTimes, clockNow)
 	local seconds = Juice.linger("impactFrameSeconds", 0.06)
 	local rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1
+	-- Pass 33 round 05: a non-number, non-string stage attribute must not be passed to tonumber.
+	if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
+		rawStage = 1
+	end
 	local stage = tonumber(rawStage) or 1
 	if stage ~= stage or stage == math.huge or stage == -math.huge then
 		stage = 1
@@ -970,6 +1011,8 @@ stopHitSounds = function()
 	for _, sound in ipairs(hitSounds) do
 		pcall(function()
 			sound:Stop()
+			-- Pass 33 round 02: a stopped pooled sound must also leave the old root.
+			sound:Destroy()
 		end)
 	end
 	hitSounds = {}
@@ -1002,6 +1045,13 @@ local function ensureHitSounds(root)
 		end
 	end
 	if stale then
+		-- Pass 33 round 03: stop and destroy the old pooled sound instances before replacing the pool.
+		for _, sound in ipairs(hitSounds) do
+			pcall(function()
+				sound:Stop()
+				sound:Destroy()
+			end)
+		end
 		hitSoundRoot = root
 		hitSounds = {}
 		for i = 1, 2 do
@@ -1479,6 +1529,9 @@ local function releaseTool()
 	state.hitHeat = 0
 	state.hitStreak = 0
 	state.lastHitClock = nil
+	-- Pass 33 round 01: clear the impact dedupe memory so the next life's first hit is never a stale duplicate.
+	lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = nil, nil, nil, nil
+	lastImpactBreaking = nil
 	impactFrame.Visible = false
 	impactFrame.BackgroundTransparency = 1
 	impactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)
@@ -1511,6 +1564,10 @@ local function watchCharacter(character)
 	keep(character.ChildAdded:Connect(function(child)
 		if child:IsA("Tool") then
 			task.defer(function()
+				-- Pass 33 round 04: a deferred bind must not run for a replaced character or removed tool.
+				if player.Character ~= character or child.Parent ~= character then
+					return
+				end
 				-- Pass 4 round 9: only a pickaxe Tool can replace the pickaxe juice binding.
 				if child:GetAttribute("ToolId") ~= "pickaxe" then
 					return
