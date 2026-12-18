@@ -1,0 +1,17 @@
+{
+  "pass": 11,
+  "round": 6,
+  "title": "TownFolk.pathPointOk validates Y as well as X and Z",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "8a73c776",
+  "test_file": "scripts/test/test_npc_pass11_round06.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "scripts/test/test_npc_pass11_round06.py",
+    "projects/hidden-gems-beta/src/server/TownFolk.luau",
+    "projects/hidden-gems/Server/TownFolk.luau"
+  ]
+}
