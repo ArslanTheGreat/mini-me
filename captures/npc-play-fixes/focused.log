@@ -1,0 +1,10 @@
+test_fault1_r6_seven_part_blocky_body (scripts.test.test_npc_play_fault_fixes.NpcPlayFaultFixes.test_fault1_r6_seven_part_blocky_body) ... ok
+test_fault2_talk_header_uses_display_name (scripts.test.test_npc_play_fault_fixes.NpcPlayFaultFixes.test_fault2_talk_header_uses_display_name) ... ok
+test_fault3_mouse_click_opens_talk_box (scripts.test.test_npc_play_fault_fixes.NpcPlayFaultFixes.test_fault3_mouse_click_opens_talk_box) ... ok
+test_fault4_hg_cast_talk_prompt_opens_talk_box (scripts.test.test_npc_play_fault_fixes.NpcPlayFaultFixes.test_fault4_hg_cast_talk_prompt_opens_talk_box) ... ok
+test_fault5_shopkeeper_quest_and_talk_prompts_both_reachable (scripts.test.test_npc_play_fault_fixes.NpcPlayFaultFixes.test_fault5_shopkeeper_quest_and_talk_prompts_both_reachable) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK
