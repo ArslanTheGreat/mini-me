@@ -148,7 +148,8 @@ local function wantedIds(player): ({ [string]: boolean }, { string })
 		rawPick = nil
 	end
 	local pick = tonumber(rawPick)
-	if pick and pick >= 1 then
+	-- Pass 54 round 10: an infinite or NaN BETA_Pick must not grant a pickaxe.
+	if pick and pick == pick and pick >= 1 and math.abs(pick) ~= math.huge then
 		want.pickaxe = true
 		table.insert(order, "pickaxe")
 	end
@@ -566,7 +567,12 @@ function ToolOwn.start()
 	-- the tool row's remote, made on boot so the client finds it the first time
 	local remotes = ReplicatedStorage:FindFirstChild("ToolRemotes")
 	if remotes then
-		remotes:Destroy()
+		-- Pass 54 round 08: a non-Instance ToolRemotes child must not call :Destroy.
+		if typeof(remotes) ~= "Instance" then
+			remotes = nil
+		else
+			remotes:Destroy()
+		end
 	end
 	remotes = Instance.new("Folder")
 	remotes.Name = "ToolRemotes"
@@ -584,6 +590,10 @@ function ToolOwn.start()
 	-- CharacterAdded again. Put the free Wood Pickaxe in that hand too.
 	local function handPickaxe(player)
 		local char = player.Character
+		-- Pass 54 round 09: a non-Instance character must not be read for a Humanoid.
+		if char ~= nil and typeof(char) ~= "Instance" then
+			char = nil
+		end
 		local hum = char and char:FindFirstChildOfClass("Humanoid")
 		if not hum then
 			return

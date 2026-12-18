@@ -420,9 +420,10 @@ local function build()
 			limit.Parent = row
 			rows[index] = row
 		end)
-		if not okRow then
-			rows[index] = nil
-		end
+		-- Pass 33 round 19: guard the whole row cleanup branch inside pcall.
+		pcall(function()
+			if not okRow then rows[index] = nil end
+		end)
 	end
 
 	-- the one shared close button, 100 x 26, top right, 6 px inside

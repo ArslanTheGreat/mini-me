@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round10.py",
+ "fix": {
+  "Clutter.cart Multiplied cf with no guard, so a non-CFrame errored the hand cart build.": "Clutter.cart Returns unless cf is a CFrame."
+ }
+}

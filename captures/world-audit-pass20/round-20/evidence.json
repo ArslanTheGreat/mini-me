@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round20.py",
+ "fix": {
+  "Clutter.scaleBeam Multiplied cf with no guard, so a non-CFrame errored the scale beam build.": "Clutter.scaleBeam Returns unless cf is a CFrame."
+ }
+}

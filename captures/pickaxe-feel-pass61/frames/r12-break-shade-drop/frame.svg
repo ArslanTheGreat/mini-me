@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340">
+  <rect width="1100" height="340" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R12 breaking blow: dark shade sinks slightly as it collapses</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">breakShadeDrop 0.06 moves the shade down 0.06 studs while it collapses height first (60%) then width (40%) over 0.20 s.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before - shade stayed at hit height</text>
+            <line x1="40" y1="150" x2="290" y2="150" stroke="#5d6b80" stroke-dasharray="4 4"/>
+      <rect x="118" y="76" width="96" height="70" fill="#1a1612" opacity="0.82"/>
+      <text x="60" y="186">height then width, no sink</text>
+      <text x="12" y="198" fill="#9aa4b2">shade floated at the contact point</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after - sinks 0.06</text>
+            <line x1="40" y1="150" x2="290" y2="150" stroke="#5d6b80" stroke-dasharray="4 4"/>
+      <rect x="118" y="70" width="96" height="70" fill="#1a1612" opacity="0.25"/>
+      <rect x="118" y="84" width="96" height="60" fill="#1a1612" opacity="0.82"/>
+      <line x1="166" y1="78" x2="166" y2="94" stroke="#ffd27a" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="48" y="186">CFrame = sunk (down 0.06)</text>
+      <text x="12" y="198" fill="#9aa4b2">drop = 0.06, sunk = part.CFrame - Vector3.new(0, drop, 0)</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Shade faces the camera.</text>
+      <text x="18" y="86">Still collapses height first then width.</text>
+      <text x="18" y="108">Total time stays 0.20 s.</text>
+      <text x="18" y="130">No new part; pooled HG_BreakShade reused.</text>
+      <text x="12" y="198" fill="#9aa4b2">shade reads grounded, not floating, as it collapses</text>
+    </g>
+<text x="24" y="320" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: the flat dark shade drops a touch lower as it collapses height then width over about 0.2 s.</text>  </g>
+</svg>

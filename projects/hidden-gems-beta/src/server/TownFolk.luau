@@ -430,8 +430,12 @@ local function cacheDoors()
 				rawName = nil
 			end
 			if type(rawName) == "string" then
-				local label = string.lower(rawName)
-				if string.find(label, "door", 1, true) then
+				-- Pass 33 round 12: guard the door name lower call inside pcall.
+				local okLower, label = pcall(function()
+					local label = string.lower(rawName)
+					return label
+				end)
+				if okLower and type(label) == "string" and string.find(label, "door", 1, true) then
 					table.insert(doors, d)
 				end
 			end
@@ -561,7 +565,12 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 			local fn = clearOfDoors(cx, cz)
 			return fn
 		end)
-		if fy and okSpotClear and spotClear and farFromOccupied(cx, cz, occupied or {}) and okSpotDoor and spotDoor then
+		-- Pass 33 round 10: guard the farFromOccupied call inside pcall.
+		local okFar, farOk = pcall(function()
+			local fn = farFromOccupied(cx, cz, occupied or {})
+			return fn
+		end)
+		if fy and okSpotClear and spotClear and okFar and farOk and okSpotDoor and spotDoor then
 			return cx, cz
 		end
 	end
@@ -646,7 +655,12 @@ local function pathClear(points: { Vector3 }, occupied: { any }): boolean
 				local fn = clearOfDoors(sx, sz)
 				return fn
 			end)
-			if not fy or not okPathClear or not pathClearOk or not farFromOccupied(sx, sz, occupied or {}) or not okPathDoor or not pathDoor then
+			-- Pass 33 round 11: guard the farFromOccupied call inside pcall.
+			local okFar, farOk = pcall(function()
+				local fn = farFromOccupied(sx, sz, occupied or {})
+				return fn
+			end)
+			if not fy or not okPathClear or not pathClearOk or not okFar or not farOk or not okPathDoor or not pathDoor then
 				return false
 			end
 		end

@@ -32,6 +32,7 @@ PickaxeJuice.FEEL_PASS_57 = 57
 PickaxeJuice.FEEL_PASS_58 = 58
 PickaxeJuice.FEEL_PASS_59 = 59
 PickaxeJuice.FEEL_PASS_60 = 60
+PickaxeJuice.FEEL_PASS_61 = 61
 
 PickaxeJuice.CONFIG = {
 	-- one switch for the whole pass: false and every effect below stops, with no other edit
@@ -226,6 +227,14 @@ PickaxeJuice.CONFIG = {
 	breakShadeHeight = 1.1,
 	breakShadeColour = Color3.fromRGB(26, 22, 18),
 	breakShadeTransparency = 0.35,
+
+	-- Pickaxe feel pass 61: slash core white/center lift/tail glow, weak spot grow/tint, break dust lift, shade drop.
+	slashCoreWhite = 0.05,
+	slashCenterLift = 0.02,
+	slashTailGlow = 0.05,
+	weakSpotGrow = 0.05,
+	weakSpotTint = 0.12,
+	breakShadeDrop = 0.06,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
@@ -242,6 +251,10 @@ for i, row in ipairs(PickaxeLadder.rows) do
 	-- Pass 52 round 02: a non-table ladder row must not be indexed for its profile.
 	if type(row) ~= "table" then
 		continue
+	end
+	-- Pass 54 round 02: a non-string ladder key must not index PROFILES at module load.
+	if type(row.key) ~= "string" then
+		row.key = ""
 	end
 	local k = if #PickaxeLadder.rows > 1 then (i - 1) / (#PickaxeLadder.rows - 1) else 1
 	-- Pass 52 round 03: malformed glow channels must not error Color3.fromRGB.
