@@ -130,7 +130,9 @@ local function drawEdge()
 	for i = 2, #party do
 		local g = girlById(party[i])
 		if g then
-			table.insert(others, g)
+			if type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge) then
+				table.insert(others, g)
+			end
 		end
 	end
 	edge.Visible = #others > 0
@@ -248,6 +250,24 @@ local function drawEdge()
 		edgeMountFoot.BorderSizePixel = 0
 		edgeMountFoot.ZIndex = 1
 		edgeMountFoot.Parent = edgeMount
+		local edgeMountLeft = Instance.new("Frame")
+		edgeMountLeft.Name = "Edge mount side left"
+		edgeMountLeft.Position = UDim2.new(0, 1, 0, 2)
+		edgeMountLeft.Size = UDim2.new(0, 1, 1, -4)
+		edgeMountLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+		edgeMountLeft.BackgroundTransparency = 0.7
+		edgeMountLeft.BorderSizePixel = 0
+		edgeMountLeft.ZIndex = 1
+		edgeMountLeft.Parent = edgeMount
+		local edgeMountRight = Instance.new("Frame")
+		edgeMountRight.Name = "Edge mount side right"
+		edgeMountRight.Position = UDim2.new(1, -2, 0, 2)
+		edgeMountRight.Size = UDim2.new(0, 1, 1, -4)
+		edgeMountRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+		edgeMountRight.BackgroundTransparency = 0.7
+		edgeMountRight.BorderSizePixel = 0
+		edgeMountRight.ZIndex = 1
+		edgeMountRight.Parent = edgeMount
 		local inner = Instance.new("Frame")
 		inner.Size = UDim2.fromScale(1, 1)
 		inner.BackgroundTransparency = 1
@@ -791,6 +811,15 @@ detailMountTop.BackgroundTransparency = 0.65
 detailMountTop.BorderSizePixel = 0
 detailMountTop.ZIndex = 38
 detailMountTop.Parent = detailMount
+local detailMountLip = Instance.new("Frame")
+detailMountLip.Name = "Detail mount lip"
+detailMountLip.Position = UDim2.fromOffset(2, 0)
+detailMountLip.Size = UDim2.new(1, -4, 0, 2)
+detailMountLip.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailMountLip.BackgroundTransparency = 0.45
+detailMountLip.BorderSizePixel = 0
+detailMountLip.ZIndex = 38
+detailMountLip.Parent = detailMount
 local detailMountBase = Instance.new("Frame")
 detailMountBase.Name = "Detail mount base"
 detailMountBase.Position = UDim2.new(0, 2, 1, -2)
@@ -800,6 +829,15 @@ detailMountBase.BackgroundTransparency = 0.55
 detailMountBase.BorderSizePixel = 0
 detailMountBase.ZIndex = 38
 detailMountBase.Parent = detailMount
+local detailMountFoot = Instance.new("Frame")
+detailMountFoot.Name = "Detail mount foot"
+detailMountFoot.Position = UDim2.new(0, 2, 1, -2)
+detailMountFoot.Size = UDim2.new(1, -4, 0, 2)
+detailMountFoot.BackgroundColor3 = Color3.fromRGB(23, 19, 16)
+detailMountFoot.BackgroundTransparency = 0.15
+detailMountFoot.BorderSizePixel = 0
+detailMountFoot.ZIndex = 38
+detailMountFoot.Parent = detailMount
 local detailMountLeft = Instance.new("Frame")
 detailMountLeft.Name = "Detail mount left"
 detailMountLeft.Position = UDim2.new(0, 1, 0, 2)
@@ -967,6 +1005,11 @@ function drawPageNow()
 	for _, g in ipairs(girls) do
 		if g.id ~= nil and not (type(g.id) == "number" and g.id ~= g.id) then
 			byId[g.id] = g
+		end
+	end
+	for id in pairs(byId) do
+		if type(id) == "number" and (id ~= id or id == math.huge or id == -math.huge) then
+			byId[id] = nil
 		end
 	end
 	local metCount, total = 0, 0
@@ -1140,6 +1183,15 @@ function drawPageNow()
 				mountLip.BorderSizePixel = 0
 				mountLip.ZIndex = 1
 				mountLip.Parent = mount
+				local mountRail = Instance.new("Frame")
+				mountRail.Name = "Mount rail top"
+				mountRail.Position = UDim2.fromOffset(10, 3)
+				mountRail.Size = UDim2.new(1, -20, 0, 1)
+				mountRail.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+				mountRail.BackgroundTransparency = 0.75
+				mountRail.BorderSizePixel = 0
+				mountRail.ZIndex = 1
+				mountRail.Parent = mount
 				local mountLeft = Instance.new("Frame")
 				mountLeft.Name = "Mount left"
 				mountLeft.Position = UDim2.new(0, 1, 0, 2)
@@ -1413,6 +1465,15 @@ cinemaLinePlate.BackgroundTransparency = 0.4
 cinemaLinePlate.BorderSizePixel = 0
 cinemaLinePlate.ZIndex = 40
 cinemaLinePlate.Parent = cinema
+local cinemaLineEdge = Instance.new("Frame")
+cinemaLineEdge.Name = "Reveal line edge"
+cinemaLineEdge.Position = UDim2.fromOffset(6, 0)
+cinemaLineEdge.Size = UDim2.new(1, -12, 0, 1)
+cinemaLineEdge.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaLineEdge.BackgroundTransparency = 0.6
+cinemaLineEdge.BorderSizePixel = 0
+cinemaLineEdge.ZIndex = 41
+cinemaLineEdge.Parent = cinemaLinePlate
 
 -- Pass 126: the full-screen reveal opened by itself at spawn and read as "the HUD is gone". A card now only
 -- opens from a small chip in the bottom-right corner, and only when the player taps that chip.
@@ -1480,6 +1541,8 @@ local function announceCard(girlId)
 		local chipFallback = (type(girlId) == "string" or type(girlId) == "number") and tostring(girlId) or ""
 		revealChip.Text = "New card: " .. chipFallback .. "  -  tap"
 	end
+	local chipFallbackClean = string.gsub(revealChip.Text, "%c+", " ")
+	revealChip.Text = chipFallbackClean
 	if not string.find(chipName, "%S") then
 		local chipId = (type(girlId) == "string" or (type(girlId) == "number" and girlId == girlId and girlId ~= math.huge and girlId ~= -math.huge)) and tostring(girlId) or ""
 		if not string.find(chipId, "%S") then
@@ -1524,6 +1587,9 @@ local function endReveal()
 end
 
 playReveal = function(girlId)
+	if not (type(girlId) == "string" or (type(girlId) == "number" and girlId == girlId and girlId ~= math.huge and girlId ~= -math.huge)) then
+		return
+	end
 	local girl = girlById(girlId)
 	if not girl then
 		return

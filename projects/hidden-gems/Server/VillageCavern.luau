@@ -635,6 +635,25 @@ local function buildMouth(parent: Instance, ledgeY: number, floorY: number)
 		part(mouth, "Banner pole", Vector3.new(0.6, 18, 0.6), CFrame.new(x + side * 8.4, base + 9, z - 1.8), WOOD, Enum.Material.Wood)
 		part(mouth, "Banner cloth", Vector3.new(4.6, 9, 0.25), CFrame.new(x + side * 6, base + 12.6, z - 1.8), Color3.fromRGB(150, 44, 38), Enum.Material.Fabric)
 	end
+	-- Walk-around pass: a ground sign at the mouth. The only MINE text used to be the high beam
+	-- cap billboard 160 studs up, so nobody saw a sign at the opening.
+	local sign = part(mouth, "Mine sign", Vector3.new(5.2, 2.2, 0.3), CFrame.new(x, base + 7.0, z - 2.2), Color3.fromRGB(58, 44, 34), Enum.Material.WoodPlanks, { CanCollide = false })
+	local signGui = Instance.new("SurfaceGui")
+	signGui.Face = Enum.NormalId.Front
+	signGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	signGui.PixelsPerStud = 40
+	signGui.MaxDistance = 140
+	signGui.Parent = sign
+	local signText = Instance.new("TextLabel")
+	signText.BackgroundTransparency = 1
+	signText.Size = UDim2.fromScale(1, 1)
+	signText.Font = Enum.Font.GothamBlack
+	signText.TextScaled = true
+	signText.TextColor3 = Color3.fromRGB(236, 220, 188)
+	signText.TextStrokeTransparency = 0.4
+	signText.Text = "MINE"
+	signText.Parent = signGui
+
 	local mouthRim = Instance.new("Highlight")
 	mouthRim.Name = "Rim"
 	mouthRim.FillColor = Color3.fromRGB(255, 190, 120)
@@ -872,10 +891,23 @@ local function walkway(parent: Instance, x: number, zA: number, zB: number, y: n
 		part(parent, "Walkway plank", Vector3.new(width, 0.18, 2.7), CFrame.new(x, y + 0.05, z), PLANK, Enum.Material.WoodPlanks)
 	end
 	for _, side in ipairs({ -1, 1 }) do
-		part(parent, "Walkway rail", Vector3.new(0.4, 0.4, run), CFrame.new(x + side * (width / 2 - 0.3), y + 3.6, zc), WOOD, Enum.Material.Wood)
+		local railX = x + side * (width / 2 - 0.3)
+		if side == -1 then
+			-- Walk-around pass: the west rail ran unbroken zA..zB and blocked the trail onto the deck
+			-- at z 866. Leave a 4-stud opening on the west side so the trail joins the walkway.
+			local gap = 4
+			local half = (run - gap) / 2
+			part(parent, "Walkway rail", Vector3.new(0.4, 0.4, half), CFrame.new(railX, y + 3.6, zA + half / 2), WOOD, Enum.Material.Wood)
+			part(parent, "Walkway rail", Vector3.new(0.4, 0.4, half), CFrame.new(railX, y + 3.6, zB - half / 2), WOOD, Enum.Material.Wood)
+		else
+			part(parent, "Walkway rail", Vector3.new(0.4, 0.4, run), CFrame.new(railX, y + 3.6, zc), WOOD, Enum.Material.Wood)
+		end
 		for i = 0, math.floor(run / 4) do
 			local z = zA + i * 4
-			part(parent, "Walkway post", Vector3.new(0.5, 3.8, 0.5), CFrame.new(x + side * (width / 2 - 0.3), y + 1.9, z), WOOD, Enum.Material.Wood)
+			local inGap = side == -1 and z > zc - 2 and z < zc + 2
+			if not inGap then
+				part(parent, "Walkway post", Vector3.new(0.5, 3.8, 0.5), CFrame.new(railX, y + 1.9, z), WOOD, Enum.Material.Wood)
+			end
 		end
 		-- beams under the deck, because the deck hangs past the rim
 		part(parent, "Walkway beam", Vector3.new(0.6, 0.8, run), CFrame.new(x + side * (width / 2 - 1.2), y - 1, zc), WOOD, Enum.Material.Wood)
@@ -912,6 +944,13 @@ function Cavern.lightSeams(holder: Instance?): (number, number)
 			if d:IsA("PointLight") and d ~= lamp and d.Enabled then
 				d.Enabled = false
 				extras += 1
+			end
+		end
+		-- Brightness pass 3: the seam crystal body itself is recoloured with its tier (the dark tier
+		-- crystal was baked green 138,206,120 in the saved place while the lamp was already sage).
+		for _, d in ipairs(m:GetDescendants()) do
+			if d:IsA("BasePart") and (d.Name == "Core" or d.Name == "Crack glow" or string.sub(d.Name, 1, 5) == "Shard") then
+				d.Color = tier.seamColor
 			end
 		end
 		if lamp and lamp:IsA("PointLight") then

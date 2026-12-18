@@ -761,9 +761,15 @@ function CardArt.draw(parent, g, opts)
 	local namePlate = frame(root, "Name plate", UDim2.fromOffset(8, 9), UDim2.fromOffset(80, 27), INK)
 	namePlate.BackgroundTransparency = 0.3
 	namePlate.ZIndex = 2
+	local namePlateTop = frame(root, "Name plate top", UDim2.fromOffset(10, 10), UDim2.fromOffset(76, 1), Color3.fromRGB(186, 176, 158))
+	namePlateTop.BackgroundTransparency = 0.65
+	namePlateTop.ZIndex = 4
 	local nameInkPlate = frame(root, "Name ink plate", UDim2.fromOffset(10, 11), UDim2.fromOffset(76, 23), INK)
 	nameInkPlate.BackgroundTransparency = 0.35
 	nameInkPlate.ZIndex = 2
+	local namePlateBase = frame(root, "Name plate base", UDim2.fromOffset(10, 34), UDim2.fromOffset(76, 1), FRAME_INK)
+	namePlateBase.BackgroundTransparency = 0.5
+	namePlateBase.ZIndex = 4
 	local titleEdge = frame(root, "Title edge", UDim2.fromOffset(7, 9), UDim2.fromOffset(3, 26), Color3.fromRGB(186, 176, 158))
 	titleEdge.BackgroundTransparency = 0.25
 	titleEdge.ZIndex = 3
@@ -808,6 +814,12 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.ART_INSET.w, CardArt.ART_INSET.h), FRAME_INK)
 	artInset.BackgroundTransparency = 1
 	artInset.ZIndex = 3
+	local artInsetLeft = frame(art, "Art inset left", UDim2.fromOffset(3, 3), UDim2.fromOffset(1, 44), FRAME_RIM)
+	artInsetLeft.BackgroundTransparency = 0.6
+	artInsetLeft.ZIndex = 4
+	local artInsetRight = frame(art, "Art inset right", UDim2.fromOffset(80, 3), UDim2.fromOffset(1, 44), FRAME_RIM)
+	artInsetRight.BackgroundTransparency = 0.65
+	artInsetRight.ZIndex = 4
 	local artInsetLine = Instance.new("UIStroke")
 	artInsetLine.Name = "Art inset line"
 	artInsetLine.Color = FRAME_RIM
@@ -1295,6 +1307,9 @@ function CardArt.page(parent, g, opts)
 	local pageDivider = frame(page, "Page divider", UDim2.fromScale(0.06, 0.178), UDim2.fromScale(0.88, 0.004), FRAME_RIM)
 	pageDivider.BackgroundTransparency = 0.45
 	pageDivider.ZIndex = 2
+	local pageDividerBase = frame(page, "Page divider base", UDim2.fromScale(0.06, 0.184), UDim2.fromScale(0.88, 0.004), FRAME_INK)
+	pageDividerBase.BackgroundTransparency = 0.55
+	pageDividerBase.ZIndex = 2
 	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
 	heading.ZIndex = 5
@@ -1348,6 +1363,9 @@ function CardArt.page(parent, g, opts)
 	local pagePillTop = frame(pill, "Page pill top", UDim2.fromScale(0.05, 0.1), UDim2.fromScale(0.9, 0.12), TITLE_HIGHLIGHT_INK)
 	pagePillTop.BackgroundTransparency = 0.55
 	pagePillTop.ZIndex = 4
+	local pagePillBase = frame(pill, "Page pill base", UDim2.fromScale(0.05, 0.80), UDim2.fromScale(0.9, 0.12), FRAME_INK)
+	pagePillBase.BackgroundTransparency = 0.55
+	pagePillBase.ZIndex = 4
 	local pagePillEdge = frame(page, "Page pill edge", UDim2.fromScale(0.076, 0.222), UDim2.fromScale(0.006, 0.066), Color3.fromRGB(186, 176, 158))
 	pagePillEdge.BackgroundTransparency = 0.5
 	pagePillEdge.ZIndex = 5

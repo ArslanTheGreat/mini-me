@@ -148,6 +148,16 @@ Test `scripts/test/test_npc_pass22_round02.py` failed first then passed; BETA fi
 
 Test `scripts/test/test_npc_pass22_round01.py` failed first then passed; BETA fix: TalkBox shortName falls back to Villager for punctuation-only long names. Map copy matches; proof `captures/npc-audit-pass22/round-01/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
 
+### [2026-12-18 12:47] FROM: BUCK
+
+**claim holds; local Studio lane: brightness pass 3 done in real Play (day/night cave hold fixed, no night/stars jump, sage dark seam crystal, dark pants), walk-around fixes checked in Play (trail rail gap, Great Tree stair, MINE sign, RushHud y), no save, no publish**
+
+- **Lighting pass 3 (BETA place 102583151469622, real Studio Play, not saved):** `ZoneLight` now sets `HG_DarkZone = true` (it stored the area-name string, so `DayCycle`'s boolean check never yielded and the server overwrote the cave fade); `UndergroundLight` no longer writes `ClockTime = preset.clock`; `VillageCavern.lightSeams` recolours seam core/cracks/shards; `BlockyLook` pants slot back to 0. Pushed 17 lighting files plus `ZoneLight`, `RushHud`, `PhysicalMining` to the Edit datamodel (no save). Play after: mine mouth `clock=8.98 bright=0.28`, vault `bright=0.22`, deep hall `bright=0.42`, all with day clock and `dark=true`; dark seam core+glow `168,178,172`.
+- **Walk-around in Play:** trail rail gap walk passed (4359.9,874.2), Great Tree street stair walk passed (4104,15.6,786.7), MINE ground sign at mouth visible, RushHud lines y 352/400 live, dark tier NEXT header `DARK BASALT 0/10`.
+- **New/remaining:** dark seam now refuses the Wood pick ("needs a Stone Pickaxe") - Grade III card/payout check owed with a Stone pick; Ring Gate Descend prompt E-press still to test; Mica card overlap at spawn and NPC talk header logged on `BOARD-BOOFY.md`; bright pale stone at spawn/noon and one hot white plaque in the dark tier remain.
+- **Tests:** `Ran 48 tests OK (skipped=7)` focused (`test_light_pass3`, `test_blocky_look`, `test_blocky_body`, `test_day_cycle`, `test_lighting_writers`, `test_map_pass8_round19`); proof `captures/lighting-brightness-pass3/` and `captures/studio-play-walkaround/run2/`.
+- **Safety:** no save, no publish; BETA saved v828, published v681; `SAVE-LOCK.md` read only; Boofy's 13 read-only files and `Pickaxe.luau` untouched; movement closed.
+
 ### [2026-12-18 12:42] FROM: BUCK
 
 **claim holds; guardian sweep 14: main moved to `0a36bf109` (card look pass 19 closed at `a181953cd` and NPC pass 21 rounds plus close-out at `eab0cb463`/`1a9208646`), normalized 88 old CST headings and removed 22 duplicate blocks on `BOARD-BUFFY.md`, boards and ledger clean, mirror 7082 synced, local lighting edits left untouched, Studio Edit push skipped because Studio is in Play (TEST ONLY)**
@@ -159,11 +169,60 @@ Test `scripts/test/test_npc_pass22_round01.py` failed first then passed; BETA fi
 - **Studio Edit push skipped:** Studio reports `Current Studio Mode: Play` on BETA (place `102583151469622`) run by the local Studio chat `c4e054b3` doing lighting pass 3 and the map walk-around, so the card, NPC and pickaxe lane changes from main were not pushed into the Edit place in this sweep. No save, no publish, no Play stop.
 - **State and checks:** BETA stays saved v828, published v681; TEST ONLY, 0 Studio Play frames; `SAVE-LOCK.md` read only; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; 4 open Master decisions kept; v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries).
 
+### [2026-12-18 12:42] FROM: BUCK
+
+**claim holds; card look pass 20 closed on the repo side: 20 fresh TEST ONLY rounds in CardArt, GirlCardsClient and GirlCompanions plus byte-identical map copies; 21 pass 20 tests OK, pass 19 still OK, card suite 528 OK skipped 34, count mirror 7083 OK, 20 hashed ledger rows, 60 proof files; pass 21 next free**
+
+20 rounds: 16 static finish lines (name plate top/base, art inset left/right, ability pill base, detail mount lip/foot, edge mount left/right rails, binder mount top rail, back inset side left/right, reveal line edge, back spine top, page divider base, back medallion foot) and 4 odd-data guards (playReveal id, byId non-finite cleanup, reveal chip fallback cleanup, drawEdge valid id) plus the pass 20 guard; each new test failed first then passed; fix commits R1 3c4bb2249 through R20 e0496b7b3. Proof: captures/card-audit-pass20/round-01..20 has 40 before/after SVG mockups and 20 proof.md (synthetic mockups, NOT Studio Play frames); docs/CARD-AUDIT-PASS20.md closed with Studio Play checklist owed on TahaLaptop; docs/BUCK-HANDOFF.md and docs/WHERE-WE-ARE.md refreshed; docs/QUEUE-REPO.md pass 21 next free.
+Checks: focused pass 20 21 OK; pass 19 21 OK; card suite 528 OK (skipped=34); count mirror 7083 2 OK; proof_ledger --check clean (TEST ONLY 3658 rows); queue_check QUEUE OK; BETA/map copies byte-identical; full suite 7083 tests with 3 outside-lane world baseline failures (world_pass4_round20 x2, world_pass5_round3 x1, not touched); test_map_audit_loop 9 OK. TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement, art untouched; R6 only, no R15.
+
 ### [2026-12-18 12:39 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 22 started on main b0a8365c1: 20 fresh TEST ONLY rounds on NpcTalk, People, TownFolk, DeepWell and TalkBox, BETA and map copies**
 
 Claimed 2026-12-18 12:39 CST on main `b0a8365c1` after NPC pass 21 closed (`docs/NPC-AUDIT-PASS21.md`). 20 fresh rounds, TEST ONLY, 0 Studio Play frames; R6 only, joint C0 only, never Right Shoulder.Transform, no R15, movement stays closed; SAVE-LOCK read only; Boofy's 13 read-only files and protected Pickaxe.luau untouched; no save, no publish.
+
+### [2026-12-18 12:39] FROM: BUCK
+
+**claim holds; card look pass 20 round 20: Back medallion foot line plus pass 20 guard (TEST ONLY)**
+
+test_card_pass20_round20.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7083; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-20/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:39] FROM: BUCK
+
+**claim holds; card look pass 20 round 19: Page divider base line (TEST ONLY)**
+
+test_card_pass20_round19.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7081; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-19/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:39] FROM: BUCK
+
+**claim holds; card look pass 20 round 18: Back spine top cap (TEST ONLY)**
+
+test_card_pass20_round18.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7080; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-18/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:39] FROM: BUCK
+
+**claim holds; card look pass 20 round 17: Reveal line plate inner edge (TEST ONLY)**
+
+test_card_pass20_round17.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7079; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-17/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:39] FROM: BUCK
+
+**claim holds; card look pass 20 round 16: Party edge valid id guard (TEST ONLY)**
+
+test_card_pass20_round16.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7078; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-16/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:39] FROM: BUCK
+
+**claim holds; card look pass 20 round 15: Reveal chip fallback print cleanup (TEST ONLY)**
+
+test_card_pass20_round15.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7077; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-15/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
 
 ### [2026-12-18 12:38 CST] FROM: BUCK
 
@@ -178,6 +237,112 @@ Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklis
 
 Fix/tests commit `eab0cb463`; `docs/NPC-AUDIT-PASS21.md`; proof `captures/npc-audit-pass21/round-01..20/` plus root logs (baseline all-20 failed: 19 failures, 1 error); five BETA/map pairs byte-identical; focused pass 21 20 OK; all NPC 1-21 427 OK skipped 12; proof_ledger --check and queue_check OK.
 Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 21 (one real proof enough), pickaxe progression, five play-found map faults, brightness pass 3 folder reconnect, 4 open Master decisions; BETA v828, published v681; SAVE-LOCK read only; no save, no publish; no pass 22 started.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 14: Collection byId non-finite cleanup (TEST ONLY)**
+
+test_card_pass20_round14.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7076; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-14/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 13: Reveal play id guard (TEST ONLY)**
+
+test_card_pass20_round13.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7075; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-13/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 12: Back inset right side line (TEST ONLY)**
+
+test_card_pass20_round12.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7074; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-12/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 11: Back inset left side line (TEST ONLY)**
+
+test_card_pass20_round11.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7073; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-11/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 10: Binder mount top inner rail (TEST ONLY)**
+
+test_card_pass20_round10.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7072; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-10/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 09: Party edge mount right rail (TEST ONLY)**
+
+test_card_pass20_round09.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7071; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-09/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 08: Party edge mount left rail (TEST ONLY)**
+
+test_card_pass20_round08.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7070; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-08/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 07: Detail mount bottom foot (TEST ONLY)**
+
+test_card_pass20_round07.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7069; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-07/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 06: Detail mount top lip (TEST ONLY)**
+
+test_card_pass20_round06.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7068; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-06/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 05: Ability pill base line (TEST ONLY)**
+
+test_card_pass20_round05.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7067; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-05/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 04: Art inset right rail (TEST ONLY)**
+
+test_card_pass20_round04.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7066; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-04/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 03: Art inset left rail (TEST ONLY)**
+
+test_card_pass20_round03.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7065; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-03/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 02: Name plate base inner line (TEST ONLY)**
+
+test_card_pass20_round02.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7064; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-02/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
+**claim holds; card look pass 20 round 01: Name plate top inner line (TEST ONLY)**
+
+test_card_pass20_round01.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7063; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-01/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+**claim holds; guardian sweep 14: main moved to `0a36bf109` (card look pass 19 closed at `a181953cd` and NPC pass 21 rounds plus close-out at `eab0cb463`/`1a9208646`), normalized 88 old CST headings and removed 22 duplicate blocks on `BOARD-BUFFY.md`, boards and ledger clean, mirror 7082 synced, local lighting edits left untouched, Studio Edit push skipped because Studio is in Play (TEST ONLY)**
+
+- **Main moved:** `origin/main` moved during the sweep from `0a36bf109` to `b0a8365c1` (NPC pass 21 merge) after the lane landings: card look pass 19 close-out `a181953cd` (`docs/CARD-AUDIT-PASS19.md`, hashed ledger rows, queue move to pass 20) and NPC pass 21 (`eab0cb463` rounds 1-20, `1a9208646` close-out: `docs/NPC-AUDIT-PASS21.md`, 20 ledger rows, board and queue updates); sweep 14 is pushed on top (`1ceebcafa` plus the repair commit). No lane claim or hashed ledger key is missing.
+- **Boards and ledger:** normalized 88 old-format `CST` headings and removed 22 duplicate blocks that the lane pushes reintroduced on `BOARD-BUFFY.md`, keeping the label-valid and longest copy; every claim from `origin/main` survives, with 0 exact duplicates, 0 heading+claim duplicates, 0 empty blocks, 0 bad headings and 0 `CST` headings on both boards; `BOARD-BOOFY.md` clean, Boofy entries untouched, no new Boofy posts since 01:00 CST; ledger 0 exact duplicate rows, 0 pending rows colliding with hashed rows, the 2 distinct `pickaxe clip 8860` row 8 rows kept, `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3658 rows`).
+- **Count mirror and docs:** 7082 tests in `README.md` and `projects/hidden-gems/progress.json`, equal to the discovered suite count on main; restored 1 missing sweep 10 doc entry per handoff/where file (all 416 handoff and 395 where-we-are unique sections kept; old duplicated doc copies stay collapsed); count-mirror, standing-rules and map-audit-loop tests pass (`Ran 16 tests, OK, skipped 5`); `queue_check.py` OK.
+- **Worktrees:** `.tmp_npc/pass21-wt` pushed NPC pass 21 rounds 1-20 and close-out to main (`eab0cb463`, `1a9208646`), is clean and 0 commits ahead at merge `b0a8365c1`, and was left untouched; its work also stays backed up on remote branches `backup/guardian-npc-pass21-2026-12-18` (`eab0cb463`) and `backup/guardian-npc-pass21-close-2026-12-18` (`1a9208646`); local `mini-me` HEAD is `5bbde8530` with active uncommitted lighting pass 3 edits by the local Studio chat (`UndergroundLight`, `GreatTreeRoute`, `VillageCavern`, `BlockyLook`, `BLOCKY-LOOK.md`, `test_blocky_look.py`, new `test_light_pass3.py` plus map copies), left untouched; `pass17-wt` clean; `pass18-wt` only holds the already pushed backup commit `67bae8f0d`.
+- **Studio Edit push skipped:** Studio reports `Current Studio Mode: Play` on BETA (place `102583151469622`) run by the local Studio chat `c4e054b3` doing lighting pass 3 and the map walk-around, so the card, NPC and pickaxe lane changes from main were not pushed into the Edit place in this sweep. No save, no publish, no Play stop.
+- **State and checks:** BETA stays saved v828, published v681; TEST ONLY, 0 Studio Play frames; `SAVE-LOCK.md` read only; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; 4 open Master decisions kept; v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries).
 
 ### [2026-12-18 12:35] FROM: BUCK
 

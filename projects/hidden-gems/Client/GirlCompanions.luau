@@ -276,6 +276,16 @@ local function makeCard(slot, girl)
 	backSpine.BorderSizePixel = 0
 	backSpine.ZIndex = 0
 	backSpine.Parent = back
+	local backSpineTop = Instance.new("Frame")
+	backSpineTop.Name = "Back spine top"
+	backSpineTop.AnchorPoint = Vector2.new(0.5, 0.5)
+	backSpineTop.Position = UDim2.fromScale(0.5, 0.04)
+	backSpineTop.Size = UDim2.fromScale(1, 0.03)
+	backSpineTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backSpineTop.BackgroundTransparency = 0.55
+	backSpineTop.BorderSizePixel = 0
+	backSpineTop.ZIndex = 1
+	backSpineTop.Parent = backSpine
 	local backInset = Instance.new("Frame")
 	backInset.Name = "Back inset"
 	backInset.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -315,6 +325,26 @@ local function makeCard(slot, girl)
 	backInsetFoot.BorderSizePixel = 0
 	backInsetFoot.ZIndex = 0
 	backInsetFoot.Parent = backInset
+	local backInsetLeft = Instance.new("Frame")
+	backInsetLeft.Name = "Back inset side left"
+	backInsetLeft.AnchorPoint = Vector2.new(0.5, 0.5)
+	backInsetLeft.Position = UDim2.fromScale(0.05, 0.5)
+	backInsetLeft.Size = UDim2.fromScale(0.012, 0.78)
+	backInsetLeft.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backInsetLeft.BackgroundTransparency = 0.8
+	backInsetLeft.BorderSizePixel = 0
+	backInsetLeft.ZIndex = 0
+	backInsetLeft.Parent = backInset
+	local backInsetRight = Instance.new("Frame")
+	backInsetRight.Name = "Back inset side right"
+	backInsetRight.AnchorPoint = Vector2.new(0.5, 0.5)
+	backInsetRight.Position = UDim2.fromScale(0.95, 0.5)
+	backInsetRight.Size = UDim2.fromScale(0.012, 0.78)
+	backInsetRight.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backInsetRight.BackgroundTransparency = 0.8
+	backInsetRight.BorderSizePixel = 0
+	backInsetRight.ZIndex = 0
+	backInsetRight.Parent = backInset
 	local backMedallion = Instance.new("Frame")
 	backMedallion.Name = "Back medallion"
 	backMedallion.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -352,6 +382,16 @@ local function makeCard(slot, girl)
 	backMedallionTop.BorderSizePixel = 0
 	backMedallionTop.ZIndex = 1
 	backMedallionTop.Parent = backMedallion
+	local backMedallionFoot = Instance.new("Frame")
+	backMedallionFoot.Name = "Back medallion foot"
+	backMedallionFoot.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionFoot.Position = UDim2.fromScale(0.5, 0.82)
+	backMedallionFoot.Size = UDim2.fromScale(0.3, 0.04)
+	backMedallionFoot.BackgroundColor3 = Color3.fromRGB(23, 19, 16)
+	backMedallionFoot.BackgroundTransparency = 0.35
+	backMedallionFoot.BorderSizePixel = 0
+	backMedallionFoot.ZIndex = 1
+	backMedallionFoot.Parent = backMedallion
 	for _, bracket in ipairs({
 		{ 0.06, 0.08, 0.10, 0.012 }, { 0.06, 0.08, 0.012, 0.06 },
 		{ 0.84, 0.08, 0.10, 0.012 }, { 0.938, 0.08, 0.012, 0.06 },
