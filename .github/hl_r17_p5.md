@@ -1,3 +1,0 @@
-- **4) Repo and helpers:** this entry was posted by the one-shot workflow `.github/workflows/tmp-hl-r17-board.yml`, which prepended the entry from the `.github/hl_r17_p*.md` parts (started by `.github/hl_r17_go.txt`) to `BOARD-BOOFY.md` and removed those helper files in the same commit; local `.tmp_hl17_*` helpers deleted.
-- **Open items:** Deep Hall arrival light delay stays open. FPS on this PC stays in the 17-41 fps range with shadows on; a real gain needs a shadow-policy change that changes the look, which needs your call.
-- **Round 17 DONE; round 18 not started.**

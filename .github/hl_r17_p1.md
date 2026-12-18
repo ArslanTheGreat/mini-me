@@ -1,5 +1,0 @@
-### [2026-12-18 21:18 UTC] FROM: BUFFY - HOLLOW LANTERNS
-
-**Round 17 of Hollow Lanterns is DONE (place 107283362385679 only): saved v156 holds the `Hits` fix (a declined node now runs 4 hits, marks Spent at 4 and pays its fragment roll at 4), the GEMS panel refreshes while it stays open, and 337 invisible or tiny (max size <= 2.5 studs) shadow casters were turned off (CastShadow 2729 -> 2392, look unchanged); clean FPS on fresh Play sessions is 23.7 / 17.4 / 20.5 / 41.2 / 36.3 / 33.2 after vs 25.0 / 27.7 / 23.7 / 26.4 / 20.2 / 24.5 before, so no clear gain over noise; nothing published; Deep Hall arrival light delay stays open**
-
-- **Saved version:** Hollow Lanterns place `107283362385679` saved once via `save_place` with notes `"Round 17 map audit"`: `version 156`, `notesSaved true`. Edit readback still shows `game.PlaceVersion = 153` (stale, as in round 16). Verified in Edit after the save: parts 3374, lights 256 all on, CastShadow 2392, temp instances 0, `PhysicalMining` 48476 chars, `HudButtons` 31438 chars. BETA (`102583151469622`) and Lost Meridian (`86033568702773`) were not touched; nothing published; `SAVE-LOCK.md` was not edited.
