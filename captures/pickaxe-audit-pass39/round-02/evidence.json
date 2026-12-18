@@ -1,0 +1,20 @@
+{
+  "pass": 39,
+  "round": 2,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLife.hurt refuses a non-Instance player",
+  "fault": "MineLife.hurt read player.Character on a non-Instance player.",
+  "fix": "hurt returns before player.Character when player is not an Instance.",
+  "new_vs_earlier_passes": "Pass 25 guarded hurt root and from types; the player Instance read was not guarded.",
+  "renumber_note": "Pass 38 already landed on newest main from another lane; this cycle claimed pass 39 and did not overwrite pass 38.",
+  "test": "scripts/test/test_pickaxe_pass39_round02.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass39_tests": "20 of 20 pass",
+  "commit": "c65f24d4",
+  "changed_source": "projects/hidden-gems-beta/src/server/MineLife.luau",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

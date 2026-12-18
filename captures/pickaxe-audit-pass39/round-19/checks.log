@@ -1,0 +1,18 @@
+PICKAXE AUDIT PASS 39 ROUND 19
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass39_round19.py
+COMMIT: f8b1354d
+
+$ pre-fix checks
+Round guard assertions absent on pre-fix source (pass 39 pre-fix run: 18 failures and 1 slice error in round 08 test; round 08 was re-run against pre-fix PhysicalMining and failed with AssertionError).
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass39_round*.py'  # after fix
+Ran 20 tests in 0.005s
+OK exit 0
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # focused pickaxe suite
+Ran 1144 tests in 0.379s
+OK (skipped=223) exit 0
+
+$ cmp BETA and map copies
+identical

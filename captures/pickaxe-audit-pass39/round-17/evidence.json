@@ -1,0 +1,20 @@
+{
+  "pass": 39,
+  "round": 17,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.flash refuses a non-Vector3 origin",
+  "fault": "flash passed a non-Vector3 at to CFrame.new.",
+  "fix": "flash returns after its Juice.on gate when at is not a Vector3.",
+  "new_vs_earlier_passes": "The local flash helper had no Vector3 type guard before CFrame.new; pass 34 and pass 19 rounds guarded its timer and size config instead.",
+  "renumber_note": "Pass 38 already landed on newest main from another lane; this cycle claimed pass 39 and did not overwrite pass 38.",
+  "test": "scripts/test/test_pickaxe_pass39_round17.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass39_tests": "20 of 20 pass",
+  "commit": "f8b1354d",
+  "changed_source": "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
