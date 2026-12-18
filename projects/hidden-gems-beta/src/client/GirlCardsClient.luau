@@ -1505,6 +1505,15 @@ cinemaMountRight.BackgroundTransparency = 0.7
 cinemaMountRight.BorderSizePixel = 0
 cinemaMountRight.ZIndex = 40
 cinemaMountRight.Parent = cinemaMount
+local cinemaMountSideFootLeft = Instance.new("Frame")
+cinemaMountSideFootLeft.Name = "Reveal mount side foot left"
+cinemaMountSideFootLeft.Position = UDim2.new(0, 2, 1, -3)
+cinemaMountSideFootLeft.Size = UDim2.new(0, 1, 0, 1)
+cinemaMountSideFootLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+cinemaMountSideFootLeft.BackgroundTransparency = 0.7
+cinemaMountSideFootLeft.BorderSizePixel = 0
+cinemaMountSideFootLeft.ZIndex = 40
+cinemaMountSideFootLeft.Parent = cinemaMount
 for _, bracket in ipairs({
 	{ UDim2.new(0, 0, 0, 0), UDim2.fromOffset(18, 2) },
 	{ UDim2.new(0, 0, 0, 0), UDim2.fromOffset(2, 18) },
