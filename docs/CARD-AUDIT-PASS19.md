@@ -69,3 +69,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-08/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round08.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 09 - Detail panel right side rail
+
+- **Fault / gap:** The detail panel had a left rail but no right rail, so the right edge of the scroll body stayed open and unbalanced.
+- **Fix:** Add a static 1 px stone Detail side right rail at the right edge below the header, 186, 176, 158 at 0.7, ZIndex 38. Fix commit `050c27df9`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-09/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round09.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
