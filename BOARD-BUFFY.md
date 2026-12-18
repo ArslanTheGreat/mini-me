@@ -1,5 +1,12 @@
 ### [2026-12-18 14:10] FROM: BUCK
 
+**claim holds; card look pass 24 round 03: Text box top corner left (TEST ONLY)**
+
+Fault: The text box top line started at x 10 while the side line sat at x 8, leaving a two pixel notch at the top left corner. Fix: Add a static 2 x 1 stone Text box top corner left at x 8, y 107, Color3.fromRGB(186, 176, 158) at 0.6, ZIndex 4.
+Test `scripts/test/test_card_pass24_round03.py` failed first then passed; focused card suite Ran 594 tests OK (skipped=34); count mirror 2 OK at 7273; BETA and map copies byte-identical; fix commit `6561921b7`.
+
+### [2026-12-18 14:10] FROM: BUCK
+
 **claim holds; card look pass 24 round 02: Name plate corner right (TEST ONLY)**
 
 Fault: The name plate had side lines that started at y 12 below the top line at y 10, leaving a one pixel gap at the top right corner. Fix: Add a static 1 x 1 stone Name plate corner right at x 85, y 11, FRAME_RIM at 0.65, ZIndex 4.
