@@ -795,6 +795,9 @@ function CardArt.draw(parent, g, opts)
 	local namePlateBaseCornerLeft = frame(root, "Name plate base corner left", UDim2.fromOffset(10, 33), UDim2.fromOffset(1, 1), FRAME_RIM)
 	namePlateBaseCornerLeft.BackgroundTransparency = 0.65
 	namePlateBaseCornerLeft.ZIndex = 4
+	local namePlateBaseCornerRight = frame(root, "Name plate base corner right", UDim2.fromOffset(85, 33), UDim2.fromOffset(1, 1), FRAME_RIM)
+	namePlateBaseCornerRight.BackgroundTransparency = 0.65
+	namePlateBaseCornerRight.ZIndex = 4
 	local titleEdge = frame(root, "Title edge", UDim2.fromOffset(7, 9), UDim2.fromOffset(3, 26), Color3.fromRGB(186, 176, 158))
 	titleEdge.BackgroundTransparency = 0.25
 	titleEdge.ZIndex = 3
