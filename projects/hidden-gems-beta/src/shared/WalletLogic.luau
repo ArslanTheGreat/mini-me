@@ -93,9 +93,12 @@ function WalletLogic.held(wallet: { [string]: number }): { { kind: string, name:
 		return out
 	end
 	for _, kind in ipairs(WalletLogic.KINDS) do
-		local amount = math.floor(wallet[kind] or 0)
-		if amount > 0 then
-			table.insert(out, { kind = kind, name = WalletLogic.NAMES[kind], amount = amount })
+		local raw = wallet[kind]
+		if type(raw) == "number" and raw == raw and raw ~= math.huge and raw ~= -math.huge and raw > 0 then
+			local amount = math.floor(raw)
+			if amount > 0 then
+				table.insert(out, { kind = kind, name = WalletLogic.NAMES[kind], amount = amount })
+			end
 		end
 	end
 	return out

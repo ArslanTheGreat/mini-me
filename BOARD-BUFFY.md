@@ -183,6 +183,13 @@ Pass 35 tests 06-10 pass; movement suite 852 OK (skipped 141); maps byte-identic
 
 R01 MovePose.easeHeadingYaw yaw/targetYaw types; R02 MovePose.strideFor speed type; R03 MovePose.cadenceFor speed type; R04 MovePose.gaitPhase phase/distance types; R05 MovePose.footAt q type.
 Pass 35 tests 01-05 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 03:56] FROM: BUCK
+
+**claim holds; world pass 12 round 1: WalletLogic.held sanitizes wallet values**
+
+Pass 12 round 1: WalletLogic.held reads only finite positive numbers before math.floor, in BETA and the map copy.
+TEST ONLY, 0 Studio Play frames, no save or publish.
+
 ### [2026-12-18 03:49] FROM: BUCK
 
 **claim holds; pickaxe audit pass 37 rounds 13-20 fixed**
