@@ -476,6 +476,11 @@ local function ownedGirl(player: Player): Model?
 end
 
 local function sendAssist(player: Player, at: Vector3, tier: string)
+	-- Pass 24 round 20: a non-finite assist position must not build a NaN lookAt or step loop.
+	if typeof(at) ~= "Vector3" or at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z
+		or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
 	if assists[player] and assists[player].Parent then
 		return
 	end
