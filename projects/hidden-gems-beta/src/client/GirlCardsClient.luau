@@ -339,7 +339,7 @@ local function makeFilter(name, label)
 	b.Size = UDim2.fromOffset(84, FILTER_H)
 	b.LayoutOrder = #filterOrder + 1
 	b.TextTruncate = Enum.TextTruncate.AtEnd
-	b.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
+	b.BackgroundColor3 = if name == "ALL" then Color3.fromRGB(40, 34, 30) else Color3.fromRGB(26, 22, 26)
 	b.BackgroundTransparency = 0.15
 	b.Font = if name == "ALL" then Enum.Font.BuilderSansBold else Enum.Font.BuilderSans
 	b.TextSize = 12
@@ -363,6 +363,7 @@ local function makeFilter(name, label)
 				stroke.Color = (fname == familyFilter) and Color3.fromRGB(214, 201, 176) or Color3.fromRGB(70, 62, 58)
 			end
 			fb.Font = if fname == familyFilter then Enum.Font.BuilderSansBold else Enum.Font.BuilderSans
+			fb.BackgroundColor3 = if fname == familyFilter then Color3.fromRGB(40, 34, 30) else Color3.fromRGB(26, 22, 26)
 		end
 		drawPageNow()
 	end)
