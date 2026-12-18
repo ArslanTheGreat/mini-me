@@ -15,3 +15,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round01.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: pass 8 round 12 only sanitized non-finite hours and pass 9 round 15 only fixed setHour clamp order; neither touched the env fill, the sun arc or their drift lines.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - GearPanel status line floors fractional girl stats
+
+- **Fault / gap:** `applyState` checked health, charge and dustPerHit were finite numbers but passed them straight to `string.format("%d", ...)`, while the socket rows already floored their values. A fractional or huge server stat read wrong in the status line under the GIRL GEAR header.
+- **Fix:** Added `healthInt`, `chargeInt` and `dustInt` with `math.floor` before the status format line, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round02.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: pass 8 round 20 sanitized socket row fields and pass 9 round 6 checked girl stats for finiteness, but neither floored the four-argument status line.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

@@ -359,8 +359,10 @@ local function applyState(s)
 			row.stat.Text = ""
 		end
 	end
-	status.Text = string.format("%s  |  health %d  |  charge %d  |  tool +%d a hit", girl.name, girl.health, girl.charge,
-		girl.dustPerHit)
+	local healthInt = math.floor(girl.health)
+	local chargeInt = math.floor(girl.charge)
+	local dustInt = math.floor(girl.dustPerHit)
+	status.Text = string.format("%s  |  health %d  |  charge %d  |  tool +%d a hit", girl.name, healthInt, chargeInt, dustInt)
 end
 
 local function refresh()
