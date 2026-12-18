@@ -1168,6 +1168,9 @@ function CardArt.draw(parent, g, opts)
 	local rarityDivider = frame(root, "Rarity divider", UDim2.fromOffset(68, 94), UDim2.fromOffset(1, 8), FRAME_INK)
 	rarityDivider.BackgroundTransparency = 0.55
 	rarityDivider.ZIndex = 4
+	local rarityDividerCapTop = frame(root, "Rarity divider cap top", UDim2.fromOffset(67, 93), UDim2.fromOffset(3, 1), FRAME_RIM)
+	rarityDividerCapTop.BackgroundTransparency = 0.55
+	rarityDividerCapTop.ZIndex = 4
 	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
 	rankBadge.ZIndex = 5
