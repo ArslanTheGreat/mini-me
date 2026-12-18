@@ -620,7 +620,7 @@ function Claim.collect(player: Player, plot)
 	if not plot.owner or plot.owner ~= player.UserId then
 		return false
 	end
-	if not plot.pending or plot.pending < 0.5 then
+	if type(plot.pending) ~= "number" or plot.pending ~= plot.pending or plot.pending == math.huge or plot.pending == -math.huge or plot.pending < 0.5 then
 		return false
 	end
 	local amount = math.floor(plot.pending)
@@ -640,6 +640,9 @@ function Claim.simulateReturn(player: Player, hours: number)
 	local plot = byPlayer[player]
 	if not plot then
 		return "no plot"
+	end
+	if type(hours) ~= "number" or hours ~= hours or hours == math.huge or hours == -math.huge or hours < 0 then
+		return "bad hours"
 	end
 	local capped = math.min(hours, Claim.OFFLINE_CAP / 3600)
 	plot.pending = plot.rate * capped * 60
