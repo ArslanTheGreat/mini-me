@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round05_guard (scripts.test.test_npc_pass24_round05.NpcPass24Round05.test_round05_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass24-wt\scripts\test\test_npc_pass24_round05.py", line 18, in test_round05_guard
+    self.assertIn('pcall(function() oldSaid.Value = "" end)', flat, path)
+AssertionError: 'pcall(function() oldSaid.Value = "" end)' not found in 'prompt.Triggered:Connect(function(player) local remote = activeRemote or remote local okRemote, isRemote = pcall(function() return remote:IsA("RemoteEvent") end) if not okRemote or not isRemote then return end local displayName = nameFor(model) local said = lastLineFor(model) local previous = last[player] local now = os.clock() local previousAt = previous and previous.at local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then last[player] = nil pcall(function() said.Value = "" end) pcall(function() model:SetAttribute("HG_TalkHold", nil) end) pcall(function() remote:FireClient(player, displayName, {}) end) pcall(function() model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1) end) closed += 1 pcall(function() workspace:SetAttribute("HG_TalkClosed", closed) end) return end if previous and previous.who and previous.who ~= model and previous.who.Parent then local oldSaid = previous.who:FindFirstChild("HG_LastLine") local okOld, isOld = pcall(function() return oldSaid:IsA("StringValue") end) if oldSaid and okOld and isOld then oldSaid.Value = "" end previous.who:SetAttribute("HG_TalkHold", nil) end last[player] = { who = model, at = now } model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS) local lines = NpcTalk.linesFor(model.Name, model) pcall(function() said.Value = table.concat(lines, " / ") end) model:SetAttribute("HG_TalkCount", safeCount(model:GetAttribute("HG_TalkCount")) + 1) pcall(function() remote:FireClient(player, displayName, lines) end) end) end) if okConnect then wiredPrompts[prompt] = true end end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass24-wt\projects\hidden-gems-beta\src\server\NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.058s
+
+OK
+
+REGRESSION:
+...ssssssssssss.........................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 472 tests in 10.217s
+
+OK (skipped=12)

@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round08_guard (scripts.test.test_npc_pass24_round08.NpcPass24Round08.test_round08_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass24-base\scripts\test\test_npc_pass24_round08.py", line 18, in test_round08_guard
+    self.assertIn('local okLine, raw = pcall(function() local raw = model:GetAttribute("PersonLine") return raw end)', flat, path)
+AssertionError: 'local okLine, raw = pcall(function() local raw = model:GetAttribute("PersonLine") return raw end)' not found in 'local function customLinesFor(model): { string }? local raw = model:GetAttribute("PersonLine") if type(raw) ~= "string" then return nil end local out = {} local seenLine = {} for piece in string.gmatch(raw, "([^/]+)") do local line = clipLine(piece) if line ~= "" and not seenLine[line] then seenLine[line] = true table.insert(out, line) if #out >= NpcTalk.MAX_LINES then break end end end if #out == 0 then return nil end return out end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass24-base\projects\hidden-gems-beta\src\server\NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.046s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+REGRESSION:
+...ssssssssssss............................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 475 tests in 9.188s
+
+OK (skipped=12)
