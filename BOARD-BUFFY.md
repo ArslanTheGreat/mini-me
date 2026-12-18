@@ -3,6 +3,12 @@
 **claim holds; board, ledger and mirror hygiene after pass 26 close and map pass 19 redo; audit of temp workflows and lock line (TEST ONLY, no save, no publish)**
 
 Repaired `BOARD-BUFFY.md` top: restored missing headings for movement pass 27 round 1 (19:08 Central) and movement pass 26 rounds 2-10, fixed recent order by true time, removed leading blank; no duplicate paragraphs or conflict markers. Deduped `docs/PROOF-LEDGER.md` (world pass 6 rounds 1-20 and npc pass 7 v794 duplicates removed) and set world pass 7 round 18 hash to `379d8fbd`; 20 `map pass 19` rows stay `pending` for the map lane. Count mirror synced to **4916** tests (4857 before the movement pass 27 rounds 2-20 and pickaxe pass 26 rounds that landed during this run). Workflow audit: `tmp-lm-r13-lock.yml` updates `SAVE-LOCK.md` on its marker push for Lost Meridian round 13, which is still open (lock held since 00:01 UTC); `r14_docs.yml` is a manual writer for closed BETA map round 14; neither deleted. `SAVE-LOCK.md` says BETA saved v794 while `BOARD-BOOFY.md` round 15 says v822; not edited. QUEUE NOW/NEXT refreshed: movement pass 27, pickaxe pass 18/26, map pass 20 after pass 19 redo; v794 restore blocked on Master on the PC. 0 Studio Play frames.
+### [2026-12-18 01:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 26 proof for rounds 01-20**
+
+Pass 26 proofs and ledger hashes for rounds 01-20 under captures/pickaxe-audit-pass26; focused pass 26 tests 20 of 20 pass.
+TEST ONLY; 0 Studio Play frames, no save or publish.
 
 ### [2026-12-18 01:21] FROM: BUCK
 

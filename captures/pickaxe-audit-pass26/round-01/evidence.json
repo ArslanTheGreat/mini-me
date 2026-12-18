@@ -1,0 +1,19 @@
+{
+  "pass": 26,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.gripFrames refuses a non-Instance Handle",
+  "fault": "Fault: Pickaxe.gripFrames called :IsA on a non-Instance Handle and errored instead of returning identity grip frames.",
+  "fix": "gripFrames returns CFrame.identity, CFrame.identity for a non-Instance Handle before the BasePart check.",
+  "new_vs_earlier_passes": "Pass 24 round 5 guarded a non-BasePart Handle and non-finite Size; a non-Instance Handle still errored at :IsA.",
+  "test": "scripts/test/test_pickaxe_pass26_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass26_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 884 tests ... FAILED (failures=2, skipped=223); the 2 failures are pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 26",
+  "commit": "79f8a7ec",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,19 @@
+{
+  "pass": 26,
+  "round": 10,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeClip.patternTap resets an infinite nextStage",
+  "fault": "Fault: PickaxeClip.patternTap let an infinite nextStage through the range check and started the last swing.",
+  "fix": "patternTap resets an infinite raw nextStage to 1 before the clamp.",
+  "new_vs_earlier_passes": "Pass 8 round 4 guarded a corrupted nextStage; an infinite raw nextStage still reached the clamp.",
+  "test": "scripts/test/test_pickaxe_pass26_round10.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass26_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 884 tests ... FAILED (failures=2, skipped=223); the 2 failures are pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 26",
+  "commit": "31b5d2a9",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
