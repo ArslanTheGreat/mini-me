@@ -945,6 +945,10 @@ end
 
 -- Play hook: reveal one loose core a few steps in front of the player, so the two prompts can be pressed.
 function PhysicalMining.looseCore(player: Player, tier: string?)
+	-- Pass 33 round 12: a non-Instance player must not be read for a character.
+	if typeof(player) ~= "Instance" then
+		return false, "no player"
+	end
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then
@@ -1154,6 +1158,10 @@ local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
 end
 
 function PhysicalMining.strike(player: Player, dir: Vector3?)
+	-- Pass 33 round 13: a non-Instance player must not reach refuser or character reads.
+	if typeof(player) ~= "Instance" then
+		return false
+	end
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
 	local hasPickaxe = pickaxeInHand(player) ~= nil
 	if not hasPickaxe then
@@ -1622,6 +1630,13 @@ function PhysicalMining.report(seam: Model?): string
 		end
 		-- Pass 24 round 19: a fractional Stage attribute must floor to its whole stage label.
 		stage = math.floor(stage)
+		-- Pass 33 round 11: a negative or past-end Stage must clamp to a real stage label.
+		if stage < 0 then
+			stage = 0
+		end
+		if stage > #STAGES - 1 then
+			stage = #STAGES - 1
+		end
 		return string.format("%s hits=%s/%s stage=%s", seam.Name, tostring(hits), tostring(needed), STAGES[stage + 1] or "?")
 	end
 	return "hits by tier: " .. PhysicalMining.hitsByTier()
