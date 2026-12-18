@@ -154,7 +154,9 @@ function Tools.triangles(id, tier)
 	if not shape then
 		return 0
 	end
-	local parts = shape.tiers[tier] or shape.tiers.timber
+	-- Pass 25 round 5: a non-string tier must not index shape.tiers with a NaN key.
+	local tierKey = if type(tier) == "string" then tier else "timber"
+	local parts = shape.tiers[tierKey] or shape.tiers.timber
 	if not parts then
 		return 0
 	end
@@ -226,7 +228,9 @@ function Tools.build(id, tier)
 		print(string.format("[Tools] no such tool: %s", tostring(id)))
 		return nil
 	end
-	local tierName = (tier and shape.tiers[tier]) and tier or "timber"
+	-- Pass 25 round 4: a non-string tier must not index shape.tiers with a NaN key.
+	local tierKey = if type(tier) == "string" then tier else "timber"
+	local tierName = (tierKey and shape.tiers[tierKey]) and tierKey or "timber"
 	local parts = shape.tiers[tierName]
 
 	local tool = Instance.new("Tool")
@@ -269,7 +273,9 @@ function Tools.describe(id, tier)
 	if not shape then
 		return "unknown tool " .. tostring(id)
 	end
-	local tierName = shape.tiers[tier] and tier or "timber"
+	-- Pass 25 round 6: a non-string tier must not index shape.tiers with a NaN key.
+	local tierKey = if type(tier) == "string" then tier else "timber"
+	local tierName = shape.tiers[tierKey] and tierKey or "timber"
 	local names = { "Handle" }
 	for _, spec in ipairs(shape.tiers[tierName]) do
 		table.insert(names, spec.name)

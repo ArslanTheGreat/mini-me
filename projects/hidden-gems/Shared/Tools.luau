@@ -19,7 +19,7 @@ local Pickaxe = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("P
 
 local Tools = {}
 
-Tools.IDS = { "pickaxe", "sack", "lantern", "spyglass", "shield", "bandage", "chalk" }
+Tools.IDS = { "pickaxe", "sack", "lantern", "spyglass", "shield", "bandage" }
 
 local TRIS_PER_PART = 12
 -- A Roblox Cylinder part is 96 triangles, not 12. Pass 112: the shield face is a real disc, so its count
@@ -46,7 +46,6 @@ local PALETTE = {
 	cloth = Color3.fromRGB(238, 232, 220),
 	clothTie = Color3.fromRGB(186, 146, 84),
 	strap = Color3.fromRGB(92, 70, 46),
-	chalk = Color3.fromRGB(238, 238, 226),
 }
 
 -- `at` and `size` are in Handle space: +Y up out of the fist, -Z the way the tool points.
@@ -56,20 +55,6 @@ local PALETTE = {
 local DISC = CFrame.Angles(0, math.rad(90), 0)
 
 local SHAPE = {
-	-- pass 170: the Miner's Chalk, sold at the Outfitters stall for 10 Shards. It is a look and a
-	-- convenience: a stub of chalk in the fist that draws a bright mark on rock and does nothing else.
-	chalk = {
-		cooldown = 0.60,
-		reach = 12,
-		grip = CFrame.new(0, -0.06, 0),
-		handle = { size = Vector3.new(0.10, 0.28, 0.10), key = "chalk", material = Enum.Material.SmoothPlastic },
-		tiers = {
-			timber = {
-				{ name = "Tip", size = Vector3.new(0.13, 0.16, 0.13), at = Vector3.new(0, -0.19, 0), key = "chalk", material = Enum.Material.Neon },
-				{ name = "Band", size = Vector3.new(0.12, 0.06, 0.12), at = Vector3.new(0, -0.02, 0), key = "brass", material = Enum.Material.Metal },
-			},
-		},
-	},
 	sack = {
 		cooldown = 1.20,
 		reach = 6,
@@ -169,7 +154,9 @@ function Tools.triangles(id, tier)
 	if not shape then
 		return 0
 	end
-	local parts = shape.tiers[tier] or shape.tiers.timber
+	-- Pass 25 round 5: a non-string tier must not index shape.tiers with a NaN key.
+	local tierKey = if type(tier) == "string" then tier else "timber"
+	local parts = shape.tiers[tierKey] or shape.tiers.timber
 	if not parts then
 		return 0
 	end
@@ -241,7 +228,9 @@ function Tools.build(id, tier)
 		print(string.format("[Tools] no such tool: %s", tostring(id)))
 		return nil
 	end
-	local tierName = (tier and shape.tiers[tier]) and tier or "timber"
+	-- Pass 25 round 4: a non-string tier must not index shape.tiers with a NaN key.
+	local tierKey = if type(tier) == "string" then tier else "timber"
+	local tierName = (tierKey and shape.tiers[tierKey]) and tierKey or "timber"
 	local parts = shape.tiers[tierName]
 
 	local tool = Instance.new("Tool")
@@ -284,7 +273,9 @@ function Tools.describe(id, tier)
 	if not shape then
 		return "unknown tool " .. tostring(id)
 	end
-	local tierName = shape.tiers[tier] and tier or "timber"
+	-- Pass 25 round 6: a non-string tier must not index shape.tiers with a NaN key.
+	local tierKey = if type(tier) == "string" then tier else "timber"
+	local tierName = shape.tiers[tierKey] and tierKey or "timber"
 	local names = { "Handle" }
 	for _, spec in ipairs(shape.tiers[tierName]) do
 		table.insert(names, spec.name)
@@ -294,4 +285,3 @@ function Tools.describe(id, tier)
 end
 
 return Tools
-
