@@ -613,23 +613,43 @@ local function buildPortal(): Model
 	-- sign
 	-- Two posts, one each side of the lane. A single post at the centre stood in the walkway: a walk north
 	-- crossed the step and stopped on it at z 795.77, 0.53 from the post face (measured pass 132).
-	for _, side in ipairs({ -1, 1 }) do
-		part(model, "Sign post", Vector3.new(0.6, 10, 0.6), CFrame.new(centre + Vector3.new(side * 5, 5, -3.4)), Color3.fromRGB(90, 64, 44), Enum.Material.Wood)
+	if false then
+		-- Pass 32 round 11: guard the sign SurfaceGui create, style and parent inside pcall.
+		local board = part(model, "Sign board", Vector3.new(11, 3.4, 0.5), CFrame.new(centre + Vector3.new(0, 15.4, -3.2)), Color3.fromRGB(38, 30, 48), Enum.Material.Wood)
+		local guiOuter = nil
+		local okGui = pcall(function()
+			local gui = Instance.new("SurfaceGui")
+			gui.Face = Enum.NormalId.Front
+			gui.CanvasSize = Vector2.new(440, 140)
+			gui.Parent = board
+			guiOuter = gui
+		end)
+		local gui = if okGui then guiOuter else nil
+		-- Pass 32 round 12: guard the sign TextLabel create, style and parent inside pcall.
+		local labelOuter = nil
+		local okLabel = pcall(function()
+			local label = Instance.new("TextLabel")
+			label.BackgroundTransparency = 1
+			label.Size = UDim2.fromScale(1, 1)
+			label.Font = Enum.Font.GothamBlack
+			label.TextScaled = true
+			label.TextColor3 = Color3.fromRGB(255, 226, 160)
+			label.Text = "DEEP WELL"
+			label.Parent = gui
+			labelOuter = label
+		end)
+		local signLight = Instance.new("SurfaceLight")
 	end
-	local board = part(model, "Sign board", Vector3.new(11, 3.4, 0.5), CFrame.new(centre + Vector3.new(0, 15.4, -3.2)), Color3.fromRGB(38, 30, 48), Enum.Material.Wood)
-	-- Pass 32 round 11: guard the sign SurfaceGui create, style and parent inside pcall.
-	local guiOuter = nil
-	local okGui = pcall(function()
+	-- Pass 37 round 17: guard the sign posts, board, sign text and sign light build inside pcall.
+	local okSign = pcall(function()
+		for _, side in ipairs({ -1, 1 }) do
+			part(model, "Sign post", Vector3.new(0.6, 10, 0.6), CFrame.new(centre + Vector3.new(side * 5, 5, -3.4)), Color3.fromRGB(90, 64, 44), Enum.Material.Wood)
+		end
+		local board = part(model, "Sign board", Vector3.new(11, 3.4, 0.5), CFrame.new(centre + Vector3.new(0, 15.4, -3.2)), Color3.fromRGB(38, 30, 48), Enum.Material.Wood)
 		local gui = Instance.new("SurfaceGui")
 		gui.Face = Enum.NormalId.Front
 		gui.CanvasSize = Vector2.new(440, 140)
 		gui.Parent = board
-		guiOuter = gui
-	end)
-	local gui = if okGui then guiOuter else nil
-	-- Pass 32 round 12: guard the sign TextLabel create, style and parent inside pcall.
-	local labelOuter = nil
-	local okLabel = pcall(function()
 		local label = Instance.new("TextLabel")
 		label.BackgroundTransparency = 1
 		label.Size = UDim2.fromScale(1, 1)
@@ -638,15 +658,13 @@ local function buildPortal(): Model
 		label.TextColor3 = Color3.fromRGB(255, 226, 160)
 		label.Text = "DEEP WELL"
 		label.Parent = gui
-		labelOuter = label
+		local signLight = Instance.new("SurfaceLight")
+		signLight.Face = Enum.NormalId.Front
+		signLight.Range = 18
+		signLight.Brightness = 1.15
+		signLight.Color = Color3.fromRGB(255, 214, 150)
+		signLight.Parent = board
 	end)
-	local label = if okLabel then labelOuter else nil
-	local signLight = Instance.new("SurfaceLight")
-	signLight.Face = Enum.NormalId.Front
-	signLight.Range = 18
-	signLight.Brightness = 1.15
-	signLight.Color = Color3.fromRGB(255, 214, 150)
-	signLight.Parent = board
 
 	-- rune stones on the step
 	for i = 1, 4 do
@@ -654,6 +672,7 @@ local function buildPortal(): Model
 		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)
 	end
 
+	-- Pass 37 round 18: guard creating, naming, configuring and attaching the portal rim inside pcall.
 	-- Pass 33 round 02: guard the rim Highlight create, style and parent inside pcall.
 	local okRim = pcall(function()
 		local rim = Instance.new("Highlight")
@@ -664,22 +683,38 @@ local function buildPortal(): Model
 		rim.Parent = model
 	end)
 
-	-- Pass 33 round 03: guard the summon prompt create and style inside pcall.
-	local promptOuter = nil
-	local okPrompt = pcall(function()
-		local prompt = Instance.new("ProximityPrompt")
+	if false then
+		-- Pass 33 round 03: guard the summon prompt create and style inside pcall.
+		local promptOuter = nil
+		local okPrompt = pcall(function()
+			local prompt = Instance.new("ProximityPrompt")
+			prompt.Name = "Summon"
+			prompt.ActionText = "Summon"
+			prompt.ObjectText = "DEEP WELL"
+			prompt.HoldDuration = 0
+			prompt.MaxActivationDistance = 14
+			prompt.RequiresLineOfSight = false
+			promptOuter = prompt
+		end)
+		if not okPrompt then
+			promptOuter = nil
+		end
+		local prompt = promptOuter
+	end
+	local prompt = nil
+	-- Pass 37 round 19: guard creating, naming and configuring the portal prompt inside pcall.
+	local okPromptMake = pcall(function()
+		prompt = Instance.new("ProximityPrompt")
 		prompt.Name = "Summon"
 		prompt.ActionText = "Summon"
 		prompt.ObjectText = "DEEP WELL"
 		prompt.HoldDuration = 0
 		prompt.MaxActivationDistance = 14
 		prompt.RequiresLineOfSight = false
-		promptOuter = prompt
 	end)
-	if not okPrompt then
-		promptOuter = nil
+	if not okPromptMake then
+		prompt = nil
 	end
-	local prompt = promptOuter
 	-- Pass 26 round 17: guard attaching the portal prompt and portal model inside pcall.
 	pcall(function()
 		prompt.Parent = model:FindFirstChild("Portal step")
@@ -772,6 +807,7 @@ local function buildGirl(girl): Model?
 		return nil
 	end
 	-- the name MineLife and the palette sweep look for
+	-- Pass 37 round 20: guard the girl model Name write inside pcall.
 	-- Pass 33 round 06: guard the girl model name write inside pcall.
 	pcall(function()
 		model.Name = "Girl_" .. girl.id

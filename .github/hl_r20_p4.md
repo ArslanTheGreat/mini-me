@@ -1,5 +1,0 @@
-- Shop, real E: at the Hollow Lanterns Outfitters counter (-12,3.1,32) a real E opened the OUTFITTERS panel (TOOLS / HANDY / LOOKS; Miner's Chalk 10, Lantern 40, Rope 60, Stone Pickaxe 250 Shards + 20 Glimmer; "0 Shards • 0 Glimmer"); shot `r20_shop.png`. A purchase was paid for real in r12 on this stall; not re-bought today (balance 0).
-- Saves: the save script is present and runs in Studio test mode (`HG_SaveState=test` on the player; no save error on boot or in the session); a live DataStore round trip cannot be checked in Studio Play.
-- Performance (this PC, Studio Play, 3 s samples): spawn 36.1, L2 36.8, L3 39.8, Vault 48.1, Deep Hall 57.6 fps; r17 saw 17..41 fps in other sessions, so read this as "same range, session noise", not a gain. Runtime workspace 10820 descendants vs 3374 saved BaseParts.
-- Not re-run today: real gate E hops both ways and the L1/L2 ramp walks (both PASS on this same v156 in r18/r19); a real phone was not used.
-- **What is left open:**
