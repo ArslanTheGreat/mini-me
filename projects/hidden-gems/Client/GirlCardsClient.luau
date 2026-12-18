@@ -1176,6 +1176,15 @@ function drawPageNow()
 				mountLip.BorderSizePixel = 0
 				mountLip.ZIndex = 1
 				mountLip.Parent = mount
+				local mountRail = Instance.new("Frame")
+				mountRail.Name = "Mount rail top"
+				mountRail.Position = UDim2.fromOffset(10, 3)
+				mountRail.Size = UDim2.new(1, -20, 0, 1)
+				mountRail.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+				mountRail.BackgroundTransparency = 0.75
+				mountRail.BorderSizePixel = 0
+				mountRail.ZIndex = 1
+				mountRail.Parent = mount
 				local mountLeft = Instance.new("Frame")
 				mountLeft.Name = "Mount left"
 				mountLeft.Position = UDim2.new(0, 1, 0, 2)
