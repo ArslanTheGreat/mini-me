@@ -30,7 +30,7 @@ class T(unittest.TestCase):
         self.assertEqual(art_body.count("TextScaled = true"), 1)
         self.assertEqual(art_body.count("corner.CornerRadius = UDim.new(0, CardArt.RADIUS)"), 2)
         self.assertEqual(cards_body.count("Color3.fromRGB(186, 146, 84)"), 0)
-        self.assertEqual(comp_body.count("local cardsOn = false"), 1)
+        self.assertEqual(comp_body.count("local cardsOn = true"), 1)
         all_body = art_body + cards_body + comp_body
         for token in ['Rank badge back corner left', 'Rank badge back corner right', 'Facts plate top rail', 'Facts plate base rail', 'Bond track corner left', 'Bond track corner right', 'Page top corner left', 'Page top corner right', 'Token plate corner top left', 'Token plate corner top right', 'Token plate corner bottom left', 'Token plate corner bottom right', 'Detail side corner left', 'Detail side corner right', 'Detail foot corner left', 'Detail foot corner right', 'Detail title plate rail left', 'Detail title plate rail right', 'Reveal chip side rail left', '-- pass 26: a non-string name falls to the smallest size without measuring its text']:
             self.assertIn(token, all_body, token)

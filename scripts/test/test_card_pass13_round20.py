@@ -62,7 +62,7 @@ class CardPass13Round20(unittest.TestCase):
                       '"Reveal mount"', '"Reveal mount top"', '"Reveal mount base"',
                       'ScrollBarImageColor3 = Color3.fromRGB(110, 103, 92)',
                       'countLabel.TextStrokeColor3', 'pageHint.TextStrokeColor3',
-                      '"Back corner"', 'local cardsOn = false'):
+                      '"Back corner"', 'local cardsOn = true'):
             self.assertIn(token, all_body, token)
         for n in range(1, 21):
             self.assertTrue((TESTS / f"test_card_pass13_round{n:02d}.py").exists(), n)

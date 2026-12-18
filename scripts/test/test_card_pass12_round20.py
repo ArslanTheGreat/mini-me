@@ -52,7 +52,7 @@ class CardPass12Round20(unittest.TestCase):
                       '"Page bevel"', '"Detail bevel"', '"Detail mount top"', '"Detail mount base"',
                       'detailTitle.TextWrapped = true', '"Back inset foot"', '"Back drop top"',
                       '"Back spine line"', '"Back shadow top"', 'pageTitle.TextStrokeColor3',
-                      'local cardsOn = false'):
+                      'local cardsOn = true'):
             self.assertIn(token, all_body, token)
         for n in range(1, 21):
             self.assertTrue((TESTS / f"test_card_pass12_round{n:02d}.py").exists(), n)

@@ -48,7 +48,7 @@ class T(unittest.TestCase):
                   'statLabel.TextStrokeTransparency = 0.25', 'heading.TextStrokeColor3 = TITLE_BAR_INK',
                   'pillText.TextStrokeTransparency = 0.3', 'sentence.TextStrokeColor3 = TITLE_BAR_INK',
                   'bondLine.TextStrokeColor3 = TITLE_BAR_INK', 'heritageLine.TextStrokeColor3 = TITLE_BAR_INK',
-                  "local cardsOn = false")
+                  "local cardsOn = true")
         for token in tokens:
             self.assertIn(token, art_body + cards_body + comp_body, token)
         for n in range(1, 21):

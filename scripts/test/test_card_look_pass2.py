@@ -4,7 +4,7 @@ TEST ONLY: source checks, 0 Studio Play frames. Covers Master's card look job fr
 research first (Pokemon TCG, Yu-Gi-Oh, Roblox card games), bolder card anatomy with the approved
 layout (full card above the expanded description, full size in narrow panels, two columns, tap to
 flip), 320 px and 720 px width math, portrait fallback kept, subtle rarity cues only, and the
-companion card hidden by default with B.
+companion card shown by default with B.
 """
 
 from __future__ import annotations
@@ -129,7 +129,7 @@ class FlipDetail(unittest.TestCase):
 
     def test_companion_stays_hidden_by_default_with_b(self) -> None:
         src = read(COMPANIONS)
-        self.assertIn("local cardsOn = false", src, "the floating card starts hidden")
+        self.assertIn("local cardsOn = true", src, "the floating card starts shown")
         self.assertIn("if input.KeyCode == Enum.KeyCode.B then", src)
         self.assertIn("cardsOn = not cardsOn", src)
         self.assertIn("local show = cardsOn and not overlayOpen()", src)

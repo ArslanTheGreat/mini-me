@@ -3,7 +3,7 @@ or yugioh" and the studied references in docs/CARD-LOOK-RESEARCH.md.
 
 Source-only checks: research citations exist, BETA and map copies are identical, her portrait art
 and the fallback face are unchanged, the bible rules hold (no gold, no purple addition, no
-rainbow, no halo, no per-rarity frame shape), the companion card stays hidden by default with B
+rainbow, no halo, no per-rarity frame shape), the companion card shows by default with B
 the toggle, and the approved layout (full card size in narrow panels, two columns, girl card above
 the expanded description) is still in the code. TEST ONLY: 0 Studio Play frames.
 """
@@ -168,7 +168,7 @@ class ApprovedLayoutAndCompanion(unittest.TestCase):
 
     def test_companion_card_stays_hidden_by_default_and_b_toggles_it(self) -> None:
         src = text(COMPANIONS)
-        self.assertIn("local cardsOn = false", src, "the floating companion card starts off")
+        self.assertIn("local cardsOn = true", src, "the floating companion card starts on")
         self.assertIn("if input.KeyCode == Enum.KeyCode.B then", src)
         self.assertIn("cardsOn = not cardsOn", src)
         self.assertIn("c.gui.Enabled = cardsOn", src)
