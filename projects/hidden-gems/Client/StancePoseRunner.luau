@@ -156,6 +156,7 @@ local function readStance(character): string
 	if type(raw) ~= "string" then
 		raw = character:GetAttribute("HG_Stance")
 	end
+	if type(raw) == "string" then raw = string.match(string.lower(raw), "^%s*(.-)%s*$") or "stand" end
 	local key = StancePose.normalize(raw)
 	if key ~= "crouch" and key ~= "prone" then
 		return "stand"
