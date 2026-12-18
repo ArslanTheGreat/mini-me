@@ -68,15 +68,25 @@ local function part(name, cf, size, colour, material, parent)
 end
 
 local function seed(x, z)
+	if type(x) ~= "number" or type(z) ~= "number"
+		or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return 0
+	end
 	return math.abs(math.floor(x * 7.3 + z * 11.7))
 end
 
 -- ---------------------------------------------------------------- trees
 local function isGreen(c)
+	if typeof(c) ~= "Color3" then
+		return false
+	end
 	return c.G > c.R + 0.03 and c.G > c.B + 0.03
 end
 
 local function isBark(c)
+	if typeof(c) ~= "Color3" then
+		return false
+	end
 	return c.R > c.B + 0.04 and c.R > 0.2 and c.G > c.B
 end
 

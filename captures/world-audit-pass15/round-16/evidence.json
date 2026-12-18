@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round16.py",
+ "fix": {
+  "PhotoModeClient.show saved distance enum": "show assigned record.distance straight to DisplayDistanceType, so a malformed saved distance errored the restore pass instead of restoring None.; show now replaces a non-EnumItem record.distance with None before assigning DisplayDistanceType"
+ }
+}

@@ -629,7 +629,12 @@ local function spawnGirls()
 	folder.Name = "DeepWellGirls"
 	folder.Parent = workspace
 	local spots = { miner = Vector3.new(-13, 0, 11), fighter = Vector3.new(13, 0, 11) }
-	for _, girl in ipairs(DeepWell.GIRLS) do
+	-- Pass 18 round 14: guard a non-table GIRLS list and non-table entry.
+	local girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}
+	for _, girl in ipairs(girls) do
+		if type(girl) ~= "table" or type(girl.id) ~= "string" then
+			continue
+		end
 		-- Pass 12 round 20: skip a girl with no spot offset instead of adding nil.
 		local offset = spots[girl.id]
 		if not offset then

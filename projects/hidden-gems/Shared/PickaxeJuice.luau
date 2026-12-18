@@ -154,6 +154,10 @@ function PickaxeJuice.linger(name: string, fallback: number): number
 	if type(name) ~= "string" then
 		return fallback
 	end
+	-- Pass 45 round 1: a non-table CONFIG must not be indexed for a timer.
+	if type(PickaxeJuice.CONFIG) ~= "table" then
+		return fallback
+	end
 	-- Pass 31 round 01: a non-number, non-string CONFIG value must not be passed to tonumber.
 	local raw = PickaxeJuice.CONFIG[name]
 	if type(raw) ~= "number" and type(raw) ~= "string" then

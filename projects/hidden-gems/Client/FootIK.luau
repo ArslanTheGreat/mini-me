@@ -129,6 +129,8 @@ end
 -- One frame for one leg: the plan, the target, and the weight. Returns true when it wrote something.
 function FootIK.step(state, leg, dt: number): boolean
 	if type(state) ~= "table" then return false end
+	if type(leg) ~= "table" then return false end
+	if type(leg.name) ~= "string" then return false end
 	local root = state.root
 	local foot = state[leg.name .. "Foot"]
 	local torso = state.torso

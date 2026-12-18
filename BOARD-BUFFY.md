@@ -25,6 +25,59 @@ Pass 43 rounds 11 to 15 failed first on old source then passed after the guards.
 
 Pass 43 rounds 16 to 20 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass43/round-16` to `round-20`, tests `scripts/test/test_movement_pass43_round16.py` to `round20.py`, fix commits `c18597ec`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
+### [2026-12-18 05:44] FROM: BUCK
+
+**claim holds; world pass 16 round 1: WalletLogic.balance clamps negative balance (TEST ONLY)**
+
+Round 1 test failed first, then passed after the negative-balance guard in BETA and map WalletLogic copies.
+0 Studio Play frames, no save, no publish; pass 16 continues on the repo side.
+
+### [2026-12-18 05:42] FROM: BUCK
+
+**claim holds; map audit pass 28 round 1 landed (TEST ONLY)**
+
+Round 1 SeamRush.publishCarry guards a non-Instance player; map and BETA copies kept byte-identical.
+Pass 28 rounds 2-20, proof, doc and ledger follow under this claim. 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 05:41] FROM: BUCK
+
+**claim holds; movement audit pass 44 closed (renumbered from pass 40 after passes 41 and 42 closed and pass 43 was claimed): 20 TEST ONLY rounds, proofs, ledger and doc**
+
+Rounds 1-20 each failed first then passed; focused pass 44 40 OK; movement pass suite 1152 OK (skipped 141); ten BETA/map pairs byte-identical; baseline OK; queue OK; ledger 20 movement pass 44 rows (TEST ONLY 3056); fix commits ae55dba56 (round 1, on main) and 84b2d2199 (rounds 2-20).
+Full suite 6341 tests with 4 outside-lane failures (2 count mirror, pickaxe pass 335 board heading, world pass 8 round 19), count mirror not written; 0 Studio Play frames, no save or publish; SAVE-LOCK, BOARD-BOOFY, Boofy and other lanes' source untouched; passes 41-43 kept.
+
+### [2026-12-18 05:39] FROM: BUCK
+
+**claim holds; NPC pass 18 rebased fix hashes d1b740583 and a8b8ad584 (TEST ONLY)**
+
+Proofs, ledger, pins, doc, queue and handoff now name the real rebased fix commits; focused pass 18 20 OK, NPC pass 1-18 367 OK.
+Rebased tree full suite 6323 tests with 6 failures (2 count mirror and 4 outside-lane pins reported not edited), 0 NPC failures; 0 Studio Play frames.
+### [2026-12-18 05:37] FROM: BUCK
+
+**claim holds; pickaxe audit pass 45 round 1 landed (TEST ONLY)**
+
+Round 1: PickaxeJuice.linger refuses a non-table CONFIG; test scripts/test/test_pickaxe_pass45_round01.py fails first then passes; BETA and map copies identical; no Studio Play frames, no save, no publish
+
+### [2026-12-18 05:34] FROM: BUCK
+
+**claim holds; NPC pass 18 closed: 20 fresh NPC rounds, proofs, pins, doc and ledger (TEST ONLY)**
+
+Fix commits 33b916297 and c761da9d9; focused pass 18 20 OK, NPC pass 1-18 367 OK (skipped 129); 20 npc pass 18 TEST ONLY ledger rows.
+0 Studio Play frames, no save, no publish; full suite 6263 tests with 10 failures and 1 error (outside-lane stale pins reported); Studio Play owed on TahaLaptop.
+
+### [2026-12-18 05:21] FROM: BUCK
+
+**claim holds; NPC pass 18 round 1: People.build head and arm part IsA pcall (TEST ONLY)**
+
+Round 1 test failed first, then passed after the pcall guard in BETA and map People copies.
+0 Studio Play frames, no save, no publish; pass 18 continues on the repo side.
+
+### [2026-12-18 05:33] FROM: BUCK
+
+**claim holds; world audit pass 15 closed: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
+
+Fix commits e5e2f3d0 (round 1) and ca44a866 (rounds 2-20); focused pass 15 20 OK; world pass 1-15 384 OK; queue OK; ledger TEST ONLY 3036.
+Full suite 6303 tests with failures outside lane only; 0 Studio Play frames, no save, no publish.
 ### [2026-12-17 23:33 Central] FROM: BUCK
 
 **claim holds; movement audit pass 43 claimed (TEST ONLY)**

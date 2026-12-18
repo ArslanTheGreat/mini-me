@@ -81,6 +81,7 @@ local UP = Vector3.new(0, 1, 0)
 -- half leg length above the part centre. Rotating the leg about this point keeps the swing in a
 -- vertical plane through the anchor and moves the sole by exactly the leg length.
 local function legAnchor(joint)
+	if typeof(joint) ~= "Instance" or not joint:IsA("Motor6D") then return Vector3.zero end
 	local center = (joint.C0 * joint.C1:Inverse()).Position
 	return center + Vector3.new(0, MovePose.GAIT.reach * 0.5, 0)
 end
@@ -91,6 +92,7 @@ end
 
 -- The swing rotation that turns the leg's down direction onto `direction` in the body frame.
 local function aimRotation(direction: Vector3)
+	if typeof(direction) ~= "Vector3" then return CFrame.identity end; local dx, dy, dz = direction.X, direction.Y, direction.Z; if dx ~= dx or dy ~= dy or dz ~= dz or math.abs(dx) == math.huge or math.abs(dy) == math.huge or math.abs(dz) == math.huge then return CFrame.identity end
 	local axis = DOWN:Cross(direction)
 	local dot = math.clamp(DOWN:Dot(direction), -1, 1)
 	if axis.Magnitude < 1e-6 then

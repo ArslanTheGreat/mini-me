@@ -1,0 +1,24 @@
+== baseline ==
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+exit=0
+== queue ==
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+exit=0
+== proof ledger ==
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3056 rows
+exit=0
+== pass 44 focused ==
+Ran 40 tests in 1.882s
+OK
+== movement pass suite ==
+Ran 1152 tests in 37.863s
+OK (skipped=141)
+== full suite ==
+FAIL: test_feed_mirrors_the_real_suite (test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite)
+FAIL: test_readme_mirrors_the_real_suite (test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite)
+FAIL: test_round19_board_heading_keeps_the_claim_and_older_headings (test_pickaxe_pass335.PickaxePass335Audit.test_round19_board_heading_keeps_the_claim_and_older_headings)
+FAIL: test_tier_is_finite_and_clamped (test_world_pass8_round19.T.test_tier_is_finite_and_clamped)
+Ran 6341 tests in 128.707s
+FAILED (failures=4, skipped=1836)
+suite_exit=1

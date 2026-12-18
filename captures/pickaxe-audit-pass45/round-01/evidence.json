@@ -1,0 +1,18 @@
+{
+  "pass": 45,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuice.linger refuses a non-table CONFIG",
+  "fault": "PickaxeJuice.linger indexed PickaxeJuice.CONFIG[name] on a non-table CONFIG.",
+  "fix": "linger checks type(PickaxeJuice.CONFIG) == \"table\" after the name guard and returns the fallback.",
+  "new_vs_earlier_passes": "Pass 43 round 17 guarded a non-table CONFIG in on(); linger still indexed a non-table CONFIG.",
+  "test": "scripts/test/test_pickaxe_pass45_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass45_tests": "1 of 1 pass",
+  "commit": "a8bade52",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

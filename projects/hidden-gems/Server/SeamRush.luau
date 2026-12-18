@@ -110,6 +110,9 @@ local function publish(text: string, left: number, tierId: string, open: boolean
 end
 
 local function publishCarry(player: Player, has: boolean)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	player:SetAttribute("Rush_Carry", has)
 	player:SetAttribute("Rush_CarryText", if has then "HEAVY CORE - take it to Marlow's shop" else "")
 end
@@ -248,6 +251,9 @@ end
 local bankCore: (Player) -> ()
 
 local function giveHeavyCore(player: Player, tierId: string)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
@@ -286,6 +292,9 @@ local function giveHeavyCore(player: Player, tierId: string)
 end
 
 bankCore = function(player: Player)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	local held = carrier[player]
 	if not held then
 		return

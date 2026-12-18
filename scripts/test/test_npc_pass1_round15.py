@@ -19,7 +19,10 @@ class NpcPass1Round15(unittest.TestCase):
         self.assertIn("if hum and not savedHumanoid then", code)
         watch = code[code.index("local function watch()"):code.index('remote = ReplicatedStorage:WaitForChild("HG_Talk"')]
         self.assertIn("if hum and not savedHumanoid then", watch)
-        self.assertIn("savedWalk = hum.WalkSpeed", watch)
+        # Pass 18 source commit a8b8ad584: watch reads the late Humanoid WalkSpeed inside pcall.
+        self.assertIn("local okSpeed, speed = pcall(function()", watch)
+        self.assertIn("return hum.WalkSpeed", watch)
+        self.assertIn("savedWalk = speed", watch)
         spec = r"""
 talkRemote.OnClientEvent:Fire("Marlow", { "Tools, lanterns and a fair price in Shards." })
 want(box.Visible == true, "box opens with no character")

@@ -175,6 +175,7 @@ end
 
 -- Returns true when the contact phase crosses one of the two foot-down frames.
 local function crossed(prev: number, curr: number, at: number): boolean
+	if type(prev) ~= "number" or type(curr) ~= "number" or type(at) ~= "number" or prev ~= prev or curr ~= curr or at ~= at or math.abs(prev) == math.huge or math.abs(curr) == math.huge or math.abs(at) == math.huge then return false end
 	if curr >= prev then
 		return prev < at and curr >= at
 	end
@@ -373,6 +374,7 @@ end
 
 local function footAt(character, root, side): (Vector3, string)
 	if typeof(character) ~= "Instance" then return Vector3.zero, "root" end
+	if type(side) ~= "string" then side = nil end
 	if side then
 		local wantedName = side .. " Leg"
 		local wanted = character:FindFirstChild(wantedName)

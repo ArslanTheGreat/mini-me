@@ -1,0 +1,7 @@
+test_walkloop_descendant_isa_pcall (scripts.test.test_npc_pass18_round07.NpcPass18Round07.test_walkloop_descendant_isa_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

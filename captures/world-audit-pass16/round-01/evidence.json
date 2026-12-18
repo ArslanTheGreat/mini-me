@@ -1,0 +1,10 @@
+{
+ "pass": 16,
+ "round": 1,
+ "kind": "TEST ONLY",
+ "commit": "58d71518",
+ "test": "scripts/test/test_world_pass16_round01.py",
+ "fix": {
+  "WalletLogic.balance negative stored value": "balance() returned a finite negative stored balance raw, so a typed number reader handed a negative balance to the HUD and the shop.; balance() now returns 0 for a negative stored value before returning raw"
+ }
+}

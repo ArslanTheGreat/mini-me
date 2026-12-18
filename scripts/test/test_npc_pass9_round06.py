@@ -18,8 +18,10 @@ class NpcPass9Round06(unittest.TestCase):
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
             turn = code[code.index("local function turnBody"):code.index("local function nearWalker")]
-            self.assertIn("local here = root.Position", turn, path)
-            self.assertIn("not here or not finite(here.X) or not finite(here.Y) or not finite(here.Z)", turn, path)
+            # Pass 18 source commit a8b8ad584: the root Position read is guarded inside pcall.
+            self.assertIn("local okHere, here = pcall(function()", turn, path)
+            self.assertIn("return root.Position", turn, path)
+            self.assertIn("if not okHere or not here or not finite(here.X) or not finite(here.Y) or not finite(here.Z) then", turn, path)
             self.assertIn("finite(dx) and finite(dz)", turn, path)
             self.assertIn("local okLook, look = pcall(function()", turn, path)
             self.assertIn("return entry.home.LookVector", turn, path)

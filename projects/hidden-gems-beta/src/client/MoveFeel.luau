@@ -105,6 +105,7 @@ local function clipPitch(joint, sign)
 	if tr.XVector.X ~= tr.XVector.X or tr.XVector.Y ~= tr.XVector.Y or math.abs(tr.XVector.X) == math.huge or math.abs(tr.XVector.Y) == math.huge then
 		return 0
 	end
+	if type(sign) ~= "number" and type(sign) ~= "string" then sign = 0 end; sign = tonumber(sign) or 0; if sign ~= sign or math.abs(sign) == math.huge then sign = 0 end
 	local z = math.atan2(tr.XVector.Y, tr.XVector.X)
 	if type(sign) ~= "number" and type(sign) ~= "string" then sign = 1 end; local signNow = tonumber(sign) or 1; if signNow ~= signNow or math.abs(signNow) == math.huge then signNow = 1 end; return signNow * math.deg(z)
 end

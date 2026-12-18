@@ -165,6 +165,7 @@ function MoveClip.settleScale(t: number): number
 end
 
 function MoveClip.strideFor(name: string): number
+	if type(name) ~= "string" then name = "walk" end
 	local cfg = if MoveClip.UPGRADE == true then MoveClip.UPGRADE_CFG[name] else nil
 	local hip = cfg and cfg.hip or nil
 	if hip then
@@ -190,6 +191,7 @@ end
 
 -- The pose for one state at one phase: a table of joint name -> CFrame.
 function MoveClip.pose(name: string, p: number, dir)
+	if type(name) ~= "string" then name = "walk" end
 	if type(dir) ~= "table" then dir = nil end
 	if type(p) ~= "number" and type(p) ~= "string" then p = 0 end; p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; if math.abs(p) > 1e6 then p = p % 1 end
 	if MoveClip.UPGRADE == true then

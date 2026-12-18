@@ -277,7 +277,11 @@ function NpcTalk.start()
 		NpcTalk.HOLD_SECONDS = 25
 	end
 	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
-	if remote and not remote:IsA("RemoteEvent") then
+	-- Pass 18 round 15: guard the existing remote IsA check inside pcall.
+	local okRemote, isRemote = pcall(function()
+		return remote:IsA("RemoteEvent")
+	end)
+	if remote and (not okRemote or not isRemote) then
 		remote:Destroy()
 		remote = nil
 	end
@@ -306,7 +310,11 @@ function NpcTalk.start()
 				local previous = last[player]
 				if previous and previous.who and previous.who.Parent then
 					local said = previous.who:FindFirstChild("HG_LastLine")
-					if said and said:IsA("StringValue") then
+					-- Pass 18 round 16: guard the said IsA check inside pcall.
+					local okSaid, isSaid = pcall(function()
+						return said:IsA("StringValue")
+					end)
+					if said and okSaid and isSaid then
 						said.Value = ""
 					end
 					previous.who:SetAttribute("HG_TalkHold", nil)
@@ -320,7 +328,11 @@ function NpcTalk.start()
 				local previous = last[player]
 				if previous and previous.who and previous.who.Parent then
 					local said = previous.who:FindFirstChild("HG_LastLine")
-					if said and said:IsA("StringValue") then
+					-- Pass 18 round 17: guard the said IsA check inside pcall.
+					local okSaid, isSaid = pcall(function()
+						return said:IsA("StringValue")
+					end)
+					if said and okSaid and isSaid then
 						said.Value = ""
 					end
 					previous.who:SetAttribute("HG_TalkHold", nil)
@@ -437,7 +449,11 @@ function NpcTalk.start()
 	end
 	local orphans = {}
 	for _, item in ipairs(workspace:GetDescendants()) do
-		if item.Name == "HG_TalkPrompt" and item:IsA("ProximityPrompt") then
+		-- Pass 18 round 18: guard the orphan prompt IsA check inside pcall.
+		local okItem, isPrompt = pcall(function()
+			return item:IsA("ProximityPrompt")
+		end)
+		if item.Name == "HG_TalkPrompt" and okItem and isPrompt then
 			local parent = item.Parent
 			if parent and not isPerson(parent) then
 				table.insert(orphans, item)

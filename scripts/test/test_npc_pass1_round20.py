@@ -16,7 +16,10 @@ class NpcPass1Round20(unittest.TestCase):
     def test_wrong_class_talk_remote_is_replaced(self) -> None:
         talk = H.text(H.BETA / "server" / "NpcTalk.luau")
         code = H.code_only(talk)
-        self.assertIn('if remote and not remote:IsA("RemoteEvent") then', code)
+        # Pass 18 source commit a8b8ad584: the existing remote IsA check is guarded inside pcall.
+        self.assertIn("local okRemote, isRemote = pcall(function()", code)
+        self.assertIn('return remote:IsA("RemoteEvent")', code)
+        self.assertIn("if remote and (not okRemote or not isRemote) then", code)
         self.assertIn("remote:Destroy()", code)
         spec = r"""
 local stale = newInstance("StringValue")

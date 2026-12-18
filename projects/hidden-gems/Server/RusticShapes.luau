@@ -173,6 +173,9 @@ end
 
 -- Nothing beside a part of this pass, so a part that has no neighbour is a leftover.
 local function isolated(t)
+	if typeof(t) ~= "Instance" or not t:IsA("BasePart") then
+		return false
+	end
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { folder, t }
@@ -186,6 +189,13 @@ end
 
 -- A trunk that already carries a crown keeps it, so a juniper is not crowned twice.
 local function crownAlreadyThere(tip, trunk)
+	if typeof(tip) ~= "Vector3" or tip.X ~= tip.X or tip.Y ~= tip.Y or tip.Z ~= tip.Z
+		or math.abs(tip.X) == math.huge or math.abs(tip.Y) == math.huge or math.abs(tip.Z) == math.huge then
+		return false
+	end
+	if typeof(trunk) ~= "Instance" or not trunk:IsA("BasePart") then
+		trunk = nil
+	end
 	local function nearby(d)
 		if d and d:IsA("BasePart") and d.Transparency < 1 and d ~= trunk then
 			local n = string.lower(d.Name)

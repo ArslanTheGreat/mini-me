@@ -18,7 +18,10 @@ class NpcPass12Round01(unittest.TestCase):
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
             block = code[code.index("function People.stand"):code.index("function People.sit")]
-            self.assertIn('if root and not root:IsA("BasePart") then', block, path)
+            # Pass 18 source commit a8b8ad584: stand guards the root IsA check inside pcall.
+            self.assertIn("local okRoot, isRoot = pcall(function()", block, path)
+            self.assertIn('return root:IsA("BasePart")', block, path)
+            self.assertIn("if root and (not okRoot or not isRoot) then", block, path)
             self.assertIn("root = nil", block, path)
             self.assertIn("root = root,", block, path)
 

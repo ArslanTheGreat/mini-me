@@ -118,6 +118,7 @@ UserInputService.InputBegan:Connect(function(input)
 end)
 
 local function setJumps(character)
+	if typeof(character) ~= "Instance" then character = nil end
 	if character then
 		character:SetAttribute("HG_Jumps", jumpsUsed)
 	end
@@ -412,6 +413,7 @@ local function burstSpeed(left)
 end
 
 local function writeStamina()
+	if type(stamina) ~= "table" then stamina = { value = 0, exhausted = true, sprinting = false } end
 	if type(stamina) ~= "table" then stamina = { value = 0, pause = 0, exhausted = false, sprinting = false } end; if type(stamina) == "table" and type(stamina.value) ~= "number" and type(stamina.value) ~= "string" then stamina.value = 0 end; local raw = tonumber(stamina.value) or 0; if raw ~= raw or math.abs(raw) == math.huge then raw = 0 end
 	raw = math.clamp(raw, 0, 1)
 	local value = math.floor(raw * 1000 + 0.5) / 1000
