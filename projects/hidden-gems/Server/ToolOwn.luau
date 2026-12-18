@@ -338,6 +338,10 @@ function ToolOwn.sync(player): string
 				if id == "pickaxe" then
 					task.spawn(function()
 						task.wait(0.2)
+						-- Pass 33 round 14: a tool retired or moved within 0.2 s must not be fitted.
+						if fresh.Parent ~= bag and not (player.Character and fresh.Parent == player.Character) then
+							return
+						end
 						pcall(Pickaxe.fit, fresh)
 					end)
 				end
@@ -368,6 +372,10 @@ end
 function ToolOwn.equipped(player, id)
 	-- Pass 26 round 20: a non-Instance player must not be read for its character.
 	if typeof(player) ~= "Instance" then
+		return nil
+	end
+	-- Pass 33 round 15: a non-string tool id must not reach the name concatenation.
+	if type(id) ~= "string" then
 		return nil
 	end
 	local char = player.Character
