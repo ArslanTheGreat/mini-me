@@ -437,6 +437,9 @@ People.place = place
 
 -- A person who stays on the spot and turns to the nearest player.
 function People.stand(model: Model, home: CFrame)
+	if not model or not model:IsA("Model") then
+		return nil
+	end
 	local root = model:FindFirstChild("HumanoidRootPart")
 	if root and root:IsA("BasePart") then
 		root.Anchored = true
@@ -496,6 +499,9 @@ end
 
 -- A sitter stands on the spot: no welded stool, no fake sit part.
 function People.sit(model: Model, seat: CFrame)
+	if not model or not model:IsA("Model") then
+		return nil
+	end
 	return People.stand(model, seat)
 end
 
@@ -510,6 +516,9 @@ end
 
 -- A person who walks a round loop with the R6 walk gait through joint C0.
 function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): any
+	if not model or not model:IsA("Model") then
+		return nil
+	end
 	if type(waypoints) ~= "table" or #waypoints < 2 then
 		return nil
 	end
@@ -532,6 +541,11 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 			return nil
 		end
 	end
+	local path = {}
+	for index = 1, #waypoints do
+		local wp = waypoints[index]
+		path[index] = Vector3.new(wp.X, wp.Y, wp.Z)
+	end
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 	local root = model:FindFirstChild("HumanoidRootPart")
 	if not humanoid or not root or not root:IsA("BasePart") then
@@ -548,7 +562,7 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		end
 	end
 	humanoid.WalkSpeed = walkSpeed
-	place(model, CFrame.lookAt(waypoints[1], waypoints[2]))
+	place(model, CFrame.lookAt(path[1], path[2]))
 	walkerSeq += 1
 	local entry = {
 		model = model,
@@ -560,13 +574,13 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		phase = math.random() * math.pi * 2,
 		walkPhase = 0,
 		humanoid = humanoid,
-		waypoints = waypoints,
+		waypoints = path,
 		index = 2,
 		moving = false,
 	}
 	untrack(model)
 	table.insert(tracked, entry)
-	humanoid:MoveTo(waypoints[entry.index])
+	humanoid:MoveTo(path[entry.index])
 	entry.moving = true
 	return entry
 end
@@ -578,7 +592,14 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	end
 	entry.clock = (entry.clock or 0) + dt
 	blinkEyes(entry)
-	local attentive = nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4
+	local rootPos = nil
+	if entry.root and entry.root.Parent then
+		local pos = entry.root.Position
+		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+			rootPos = pos
+		end
+	end
+	local attentive = nearest and best < 12 and rootPos and finite(nearest.Y) and math.abs(nearest.Y - rootPos.Y) <= 4
 	local breath = math.sin((entry.clock or 0) * 1.6 + (entry.phase or 0)) * (entry.breathScale or 1) * (if attentive then 0.45 else 1)
 	if rig.leftShoulder then
 		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(0, 0, math.rad(2.0) * breath)
@@ -598,8 +619,8 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	end
 	local scanScale = entry.scanScale or 1
 	local wantedYaw = math.sin((entry.clock or 0) * 0.35 + (entry.phase or 0)) * 0.28 * scanScale
-	if nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4 then
-		local offset = nearest - entry.root.Position
+	if nearest and best < 12 and rootPos and finite(nearest.Y) and math.abs(nearest.Y - rootPos.Y) <= 4 then
+		local offset = nearest - rootPos
 		local localPoint = entry.root.CFrame:VectorToObjectSpace(offset)
 		wantedYaw = math.clamp(math.atan2(-localPoint.X, -localPoint.Z), -0.9, 0.9)
 	end
@@ -704,10 +725,11 @@ RunService.Heartbeat:Connect(function(dt)
 		for _, player in ipairs(Players:GetPlayers()) do
 			local ch = player.Character
 			local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
-			if hrp then
-				local d = (hrp.Position - anchor).Magnitude
-				if d < best then
-					nearest, best = hrp.Position, d
+			local pos = hrp and hrp.Position
+			if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+				local d = (pos - anchor).Magnitude
+				if finite(d) and d < best then
+					nearest, best = pos, d
 				end
 			end
 		end
