@@ -1179,6 +1179,9 @@ function CardArt.page(parent, g, opts)
 	local pageTitleEnd = frame(page, "Page title end", UDim2.fromScale(0.934, 0.05), UDim2.fromScale(0.004, 0.11), FRAME_INK)
 	pageTitleEnd.BackgroundTransparency = 0.5
 	pageTitleEnd.ZIndex = 2
+	local pageTitleLip = frame(page, "Page title lip", UDim2.fromScale(0.066, 0.150), UDim2.fromScale(0.868, 0.008), Color3.fromRGB(186, 176, 158))
+	pageTitleLip.BackgroundTransparency = 0.5
+	pageTitleLip.ZIndex = 2
 	local pageDivider = frame(page, "Page divider", UDim2.fromScale(0.06, 0.178), UDim2.fromScale(0.88, 0.004), FRAME_RIM)
 	pageDivider.BackgroundTransparency = 0.45
 	pageDivider.ZIndex = 2
