@@ -1,0 +1,5 @@
+FAIL on old source: python3 -m unittest scripts.test.test_world_pass23_round20 -> FAILED
+then PASS: python3 -m unittest scripts.test.test_world_pass23_round20 -> OK (Ran 1 test)
+map copy: BETA and map copies byte-identical
+fix commit: d2344b5e1
+TEST ONLY, 0 Studio Play frames

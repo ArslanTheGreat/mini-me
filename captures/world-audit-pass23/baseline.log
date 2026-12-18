@@ -1,0 +1,165 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round01.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round01.py", line 17, in test_guard
+    self.assertIn("local px, py, pz = cf.X, cf.Y, cf.Z", body, str(p))
+AssertionError: 'local px, py, pz = cf.X, cf.Y, cf.Z' not found in 'local function slateStack(cf, s)\n\tif typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then\n\t\treturn\n\tend\n\tfor i = 1, 4 do\n\t\tbx("Slate stack", cf * CFrame.new((i % 2) * 0.12, i * 0.12, 0) * CFrame.Angles(0, math.rad((s + i * 9) % 14 - 7), 0),\n\t\t\tVector3.new(1.8 - i * 0.1, 0.1, 1.2), C.slate, M.Slate, false)\n\tend\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round02.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round02.py", line 17, in test_guard
+    self.assertIn("local px, py, pz = cf.X, cf.Y, cf.Z", body, str(p))
+AssertionError: 'local px, py, pz = cf.X, cf.Y, cf.Z' not found in 'local function packWall(cf, s)\n\tif typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then\n\t\treturn\n\tend\n\tfor i = 1, 5 do\n\t\tbx("Pack stone", cf * CFrame.new((i % 3) * 1.2 - 1.2, math.floor((i - 1) / 3) * 1.0 + 0.5, 0) * CFrame.Angles(0, math.rad((s + i * 23) % 30 - 15), 0),\n\t\t\tVector3.new(1.3, 1.0, 1.6), (i % 2 == 0) and C.stone or C.stonePale, M.Slate, true)\n\tend\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round03.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round03.py", line 17, in test_guard
+    self.assertIn("local px, py, pz = cf.X, cf.Y, cf.Z", body, str(p))
+AssertionError: 'local px, py, pz = cf.X, cf.Y, cf.Z' not found in 'local function stoneGrades(cf, s)\n\tif typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then\n\t\treturn\n\tend\n\tfor i = 1, 6 do\n\t\tbx("Graded stone", cf * CFrame.new((i % 3) * 0.7 - 0.7, 0.2 + math.floor((i - 1) / 3) * 0.35, (i % 2) * 0.6 - 0.3)\n\t\t\t* CFrame.Angles(0, math.rad(s + i * 37), math.rad((i % 5) - 2)), Vector3.new(0.6, 0.35, 0.5),\n\t\t\t(i % 2 == 0) and C.stone or C.stonePale, M.Slate, false)\n\tend\n\tbx("Grade marker", cf * CFrame.new(0, 0.85, 0), Vector3.new(0.5, 0.1, 0.35), C.timberPale, M.WoodPlanks, false)\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round04.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round04.py", line 17, in test_guard
+    self.assertIn("local px, py, pz = cf.X, cf.Y, cf.Z", body, str(p))
+AssertionError: 'local px, py, pz = cf.X, cf.Y, cf.Z' not found in 'local function bootTrack(cf, s)\n\tif typeof(cf) ~= "CFrame" or type(s) ~= "number" or s ~= s or math.abs(s) == math.huge then\n\t\treturn\n\tend\n\tfor i = 1, 6 do\n\t\tbx("Boot print", cf * CFrame.new((i % 2) * 0.4 - 0.2, 0.03, i * 0.9) * CFrame.Angles(0, math.rad((s + i * 11) % 20 - 10), 0),\n\t\t\tVector3.new(0.3, 0.03, 0.55), Color3.fromRGB(70, 62, 54), M.SmoothPlastic, false)\n\tend\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/Clutter.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round05.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round05.py", line 17, in test_guard
+    self.assertIn("cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z", body, str(p))
+AssertionError: 'cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z' not found in 'local function part(name, cf, size, colour, material, transparency)\n\tif type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or (transparency ~= nil and type(transparency) ~= "number") or typeof(folder) ~= "Instance" then\n\t\treturn nil\n\tend\n\tlocal p = Instance.new("Part")\n\tp.Name = name\n\tp.Anchored = true\n\tp.CanCollide = false\n\tp.CanQuery = false\n\tp.CanTouch = false\n\tp.CastShadow = (transparency == nil)\n\tp.CFrame = cf\n\tp.Size = size\n\tp.Color = colour\n\tp.Material = material or M.LeafyGrass\n\tp.Transparency = transparency or 0\n\tp.Parent = folder\n\tadded += 1\n\treturn p\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticShapes.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round06.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round06.py", line 17, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then' not found in 'local function lanternAt(cf, parent, big)\n\tlocal wood = folder("Lanterns", parent)\n\tlocal post = part("Lantern post", cf * CFrame.new(0, 3.4, 0), Vector3.new(0.6, 6.8, 0.6), P.timberDark, M.WoodPlanks, wood)\n\tpart("Lantern arm", cf * CFrame.new(0, 6.6, 0.9), Vector3.new(0.35, 0.35, 2.2), P.timberDark, M.WoodPlanks, wood)\n\tpart("Lantern hook", cf * CFrame.new(0, 6.2, 1.9), Vector3.new(0.14, 0.9, 0.14), P.rust, M.CorrodedMetal, wood)\n\tpart("Lantern cage", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.9, 1.15, 0.9), P.rust, M.CorrodedMetal, wood)\n\tlocal pane = part("Lantern pane", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.5, 0.7, 0.5), P.glass, M.Glass, wood)\n\tif not pane then\n\t\treturn post\n\tend\n\tlocal light = Instance.new("PointLight")\n\tlight.Color = P.flame\n\tlight.Brightness = big and 1.15 or 1.15\n\tlight.Range = big and 20 or 17\n\tlight.Shadows = false\n\tlight.Parent = pane\n\tflicker(pane, light, light.Brightness, big and 2.1 or 2.6, math.random() * 6.28)\n\tstats.lanterns += 1\n\treturn post\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round07.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round07.py", line 17, in test_guard
+    self.assertIn("cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z", body, str(p))
+AssertionError: 'cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z' not found in 'local function brazierAt(cf, parent)\n\tif typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then\n\t\treturn nil\n\tend\n\tlocal iron = folder("Braziers", parent)\n\tif typeof(iron) ~= "Instance" then\n\t\treturn nil\n\tend\n\tlocal bowl = part("Brazier bowl", cf * CFrame.new(0, 1.9, 0), Vector3.new(2.2, 1.1, 2.2), P.rust, M.CorrodedMetal, iron)\n\tpart("Brazier leg", cf * CFrame.new(0.7, 0.9, 0), Vector3.new(0.24, 1.8, 0.24), P.rust, M.CorrodedMetal, iron)\n\tpart("Brazier leg", cf * CFrame.new(-0.7, 0.9, 0), Vector3.new(0.24, 1.8, 0.24), P.rust, M.CorrodedMetal, iron)\n\tlocal fire = part("Brazier fire", cf * CFrame.new(0, 2.5, 0), Vector3.new(1.5, 0.7, 1.5), P.flame, M.Neon, iron)\n\tif not fire then\n\t\treturn bowl\n\tend\n\tlocal light = Instance.new("PointLight")\n\tlight.Color = P.flame\n\tlight.Brightness = 1.15\n\tlight.Range = 22\n\tlight.Shadows = false\n\tlight.Parent = fire\n\tflicker(fire, light, 1.15, 1.7, math.random() * 6.28)\n\tstats.braziers += 1\n\treturn bowl\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round08.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round08.py", line 17, in test_guard
+    self.assertIn("cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z", body, str(p))
+AssertionError: 'cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z' not found in 'local function strap(cf, parent)\n\tif typeof(cf) ~= "CFrame" or typeof(parent) ~= "Instance" then\n\t\treturn\n\tend\n\tpart("Iron strap", cf, Vector3.new(1.4, 0.18, 1.4), P.rust, M.CorrodedMetal, parent)\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round09.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round09.py", line 17, in test_guard
+    self.assertIn("cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z", body, str(p))
+AssertionError: 'cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z' not found in 'local function ropeBridge(cf, length, parent)\n\tif typeof(cf) ~= "CFrame" or type(length) ~= "number" or length ~= length or math.abs(length) == math.huge or typeof(parent) ~= "Instance" then\n\t\treturn\n\tend\n\tlocal bridge = folder("Rope bridges", parent)\n\tif typeof(bridge) ~= "Instance" then\n\t\treturn\n\tend\n\tlocal deckSize = Vector3.new(6, 0.5, length)\n\tlocal bdeck = part("Bridge deck", cf, deckSize, P.timberMid, M.WoodPlanks, bridge)\n\tif not bdeck then\n\t\treturn\n\tend\n\tbdeck.CanCollide = true\n\tbdeck.CanQuery = true\n\tfor i = 0, math.floor(length / 8) do\n\t\tpart("Bridge slat", cf * CFrame.new(0, 0.32, -length / 2 + i * 8), Vector3.new(6, 0.14, 0.6), P.timberDark, M.WoodPlanks, bridge)\n\tend\n\tfor _, sx in ipairs({ -1, 1 }) do\n\t\tlocal rope = part("Bridge rope", cf * CFrame.new(sx * 2.9, 3.6, 0), Vector3.new(0.22, 0.22, length), P.stoneWarm, M.Fabric, bridge)\n\t\trope.CanCollide = true\n\t\tfor _, sz in ipairs({ -1, 1 }) do\n\t\t\tlocal bp = part("Bridge post", cf * CFrame.new(sx * 2.9, 1.8, sz * length / 2), Vector3.new(0.4, 3.8, 0.4), P.timberDark, M.WoodPlanks, bridge)\n\t\t\tbp.CanCollide = true\n\t\tend\n\tend\n\tstats.props += 1\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round10.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round10.py", line 17, in test_guard
+    self.assertNotIn("local post = \t\t\tlocal post =", body, str(p))
+AssertionError: 'local post = \t\t\tlocal post =' unexpectedly found in 'local function deck(cf, size, parent)\n\tlocal ok = freeAt(cf, size + Vector3.new(2, 2, 2), 1)\n\tif not ok then\n\t\treturn false\n\tend\n\tlocal heights = folder("Walkways", parent)\n\tlocal top = part("Timber deck", cf, size, P.timberMid, M.WoodPlanks, heights)\n\tif not top then\n\t\treturn false\n\tend\n\ttop.CanCollide = true\n\ttop.CanQuery = true\n\tlocal halfX, halfZ = size.X / 2 - 1, size.Z / 2 - 1\n\tfor _, sx in ipairs({ -1, 1 }) do\n\t\tfor _, sz in ipairs({ -1, 1 }) do\n\t\t\tlocal px, pz = cf.X + sx * halfX, cf.Z + sz * halfZ\n\t\t\tlocal y = groundAt(px, pz, cf.Y) or (cf.Y - 9)\n\t\t\tlocal height = math.max(cf.Y - size.Y / 2 - y, 1)\n\t\t\tlocal post = \t\t\tlocal post = part("Deck post", CFrame.new(px, y + height / 2, pz), Vector3.new(0.7, height, 0.7), P.timberDark, M.WoodPlanks, heights)\n\t\tif post then\n\t\t\tpost.CanCollide = true\n\t\tend\n\t\t\tstrap(CFrame.new(px, cf.Y - size.Y / 2 - 1.2, pz), heights)\n\t\t\t-- knee brace, slanted in to the post\n\t\t\tpart("Deck brace", CFrame.new(px - sx * 1.6, cf.Y - 2.2, pz) * CFrame.Angles(0, 0, sx * 0.6), Vector3.new(0.4, 3.2, 0.4), P.timberDark, M.WoodPlanks, heights)\n\t\tend\n\tend\n\t-- rail on the open edges\n\tfor _, sx in ipairs({ -1, 1 }) do\n\t\tlocal rail = part("Deck rail", cf * CFrame.new(sx * (size.X / 2 - 0.2), size.Y / 2 + 1.8, 0), Vector3.new(0.3, 0.3, size.Z - 1), P.timberDark, M.WoodPlanks, heights)\n\t\tif rail then\n\t\t\trail.CanCollide = true\n\t\tend\n\tend\n\tstats.props += 1\n\treturn true\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round11.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round11.py", line 17, in test_guard
+    self.assertIn('if typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(parent) ~= "Instance" then', body, str(p))
+AssertionError: 'if typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(parent) ~= "Instance" then' not found in 'local function deck(cf, size, parent)\n\tlocal ok = freeAt(cf, size + Vector3.new(2, 2, 2), 1)\n\tif not ok then\n\t\treturn false\n\tend\n\tlocal heights = folder("Walkways", parent)\n\tlocal top = part("Timber deck", cf, size, P.timberMid, M.WoodPlanks, heights)\n\tif not top then\n\t\treturn false\n\tend\n\ttop.CanCollide = true\n\ttop.CanQuery = true\n\tlocal halfX, halfZ = size.X / 2 - 1, size.Z / 2 - 1\n\tfor _, sx in ipairs({ -1, 1 }) do\n\t\tfor _, sz in ipairs({ -1, 1 }) do\n\t\t\tlocal px, pz = cf.X + sx * halfX, cf.Z + sz * halfZ\n\t\t\tlocal y = groundAt(px, pz, cf.Y) or (cf.Y - 9)\n\t\t\tlocal height = math.max(cf.Y - size.Y / 2 - y, 1)\n\t\t\tlocal post = \t\t\tlocal post = part("Deck post", CFrame.new(px, y + height / 2, pz), Vector3.new(0.7, height, 0.7), P.timberDark, M.WoodPlanks, heights)\n\t\tif post then\n\t\t\tpost.CanCollide = true\n\t\tend\n\t\t\tstrap(CFrame.new(px, cf.Y - size.Y / 2 - 1.2, pz), heights)\n\t\t\t-- knee brace, slanted in to the post\n\t\t\tpart("Deck brace", CFrame.new(px - sx * 1.6, cf.Y - 2.2, pz) * CFrame.Angles(0, 0, sx * 0.6), Vector3.new(0.4, 3.2, 0.4), P.timberDark, M.WoodPlanks, heights)\n\t\tend\n\tend\n\t-- rail on the open edges\n\tfor _, sx in ipairs({ -1, 1 }) do\n\t\tlocal rail = part("Deck rail", cf * CFrame.new(sx * (size.X / 2 - 0.2), size.Y / 2 + 1.8, 0), Vector3.new(0.3, 0.3, size.Z - 1), P.timberDark, M.WoodPlanks, heights)\n\t\tif rail then\n\t\t\trail.CanCollide = true\n\t\tend\n\tend\n\tstats.props += 1\n\treturn true\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round12.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round12.py", line 17, in test_guard
+    self.assertIn("fromCf.X ~= fromCf.X or fromCf.Y ~= fromCf.Y or fromCf.Z ~= fromCf.Z", body, str(p))
+AssertionError: 'fromCf.X ~= fromCf.X or fromCf.Y ~= fromCf.Y or fromCf.Z ~= fromCf.Z' not found in 'local function stair(fromCf, steps, rise, run, parent)\n\tif typeof(fromCf) ~= "CFrame" or type(steps) ~= "number" or steps ~= steps or math.abs(steps) == math.huge or type(rise) ~= "number" or rise ~= rise or math.abs(rise) == math.huge or type(run) ~= "number" or run ~= run or math.abs(run) == math.huge or typeof(parent) ~= "Instance" then\n\t\treturn 0\n\tend\n\tlocal made = 0\n\tfor i = 1, steps do\n\t\tlocal cf = fromCf * CFrame.new(0, rise * i, run * i)\n\t\tlocal step = part("Timber step", cf, Vector3.new(7, 0.5, math.abs(run) + 0.6), P.timberMid, M.WoodPlanks, parent)\n\t\tif step then\n\t\t\tstep.CanCollide = true\n\t\t\tstep.CanQuery = true\n\t\tend\n\t\tif i % 3 == 0 then\n\t\t\tlocal sp = part("Step post", cf * CFrame.new(3.2, 1.8, 0), Vector3.new(0.4, 3.6, 0.4), P.timberDark, M.WoodPlanks, parent)\n\t\t\tif sp then\n\t\t\t\tsp.CanCollide = true\n\t\t\tend\n\t\t\tlocal sr = part("Step rail", cf * CFrame.new(3.2, 3.4, 0), Vector3.new(0.3, 0.3, math.abs(run) * 3), P.timberDark, M.WoodPlanks, parent)\n\t\t\tif sr then\n\t\t\t\tsr.CanCollide = true\n\t\t\tend\n\t\tend\n\t\tmade += 1\n\tend\n\tstats.props += made\n\treturn made\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round13.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round13.py", line 17, in test_guard
+    self.assertIn('if typeof(parent) ~= "Instance" then', body, str(p))
+AssertionError: 'if typeof(parent) ~= "Instance" then' not found in 'local function windlass(x, z, top, parent)\n\tlocal cf = clearPlace(x, z, top, Vector3.new(5, 5, 5))\n\tif not cf then\n\t\treturn false\n\tend\n\tlocal g = folder("Windlass", parent)\n\tpart("Windlass post", cf * CFrame.new(-1.6, 2.1, 0), Vector3.new(0.6, 4.2, 0.6), P.timberDark, M.WoodPlanks, g)\n\tpart("Windlass post", cf * CFrame.new(1.6, 2.1, 0), Vector3.new(0.6, 4.2, 0.6), P.timberDark, M.WoodPlanks, g)\n\tpart("Windlass beam", cf * CFrame.new(0, 4.1, 0), Vector3.new(4, 0.5, 0.5), P.timberMid, M.WoodPlanks, g)\n\tpart("Windlass drum", cf * CFrame.new(0, 3.1, 0) * CFrame.Angles(0, 0, math.pi / 2), Vector3.new(1.1, 3.2, 1.1), P.timberMid, M.WoodPlanks, g)\n\tpart("Windlass rope", cf * CFrame.new(0, 2.2, 0), Vector3.new(0.2, 2.2, 0.2), P.stoneWarm, M.Fabric, g)\n\tpart("Windlass bucket", cf * CFrame.new(0, 1.0, 0), Vector3.new(1.1, 1.2, 1.1), P.rust, M.CorrodedMetal, g)\n\tpart("Windlass crank", cf * CFrame.new(1.9, 3.1, 0), Vector3.new(0.22, 0.22, 1.4), P.rust, M.CorrodedMetal, g)\n\tstats.props += 1\n\treturn true\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round14.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round14.py", line 17, in test_guard
+    self.assertIn('if typeof(parent) ~= "Instance" then', body, str(p))
+AssertionError: 'if typeof(parent) ~= "Instance" then' not found in 'local function bellPost(x, z, top, parent)\n\tlocal cf = clearPlace(x, z, top, Vector3.new(4, 9, 4))\n\tif not cf then\n\t\treturn false\n\tend\n\tlocal g = folder("Bell", parent)\n\tpart("Bell post", cf * CFrame.new(0, 4.2, 0), Vector3.new(0.7, 8.4, 0.7), P.timberDark, M.WoodPlanks, g)\n\tpart("Bell arm", cf * CFrame.new(0.9, 8.0, 0), Vector3.new(2.4, 0.4, 0.4), P.timberDark, M.WoodPlanks, g)\n\tpart("Bell", cf * CFrame.new(1.8, 7.0, 0), Vector3.new(1.2, 1.4, 1.2), P.brass, M.Metal, g)\n\tpart("Bell strap", cf * CFrame.new(1.8, 7.9, 0), Vector3.new(0.2, 0.6, 0.2), P.rust, M.CorrodedMetal, g)\n\tpart("Bell rope", cf * CFrame.new(1.8, 4.4, 0), Vector3.new(0.12, 5, 0.12), P.stoneWarm, M.Fabric, g)\n\tstats.props += 1\n\treturn true\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round15.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round15.py", line 17, in test_guard
+    self.assertIn('if typeof(parent) ~= "Instance" then', body, str(p))
+AssertionError: 'if typeof(parent) ~= "Instance" then' not found in 'local function cart(x, z, top, parent)\n\tlocal cf = clearPlace(x, z, top, Vector3.new(7, 4, 5))\n\tif not cf then\n\t\treturn false\n\tend\n\tlocal g = folder("Cart", parent)\n\tpart("Cart bed", cf * CFrame.new(0, 1.4, 0), Vector3.new(5.6, 0.4, 3), P.timberMid, M.WoodPlanks, g)\n\tpart("Cart side", cf * CFrame.new(0, 2.1, 1.4), Vector3.new(5.6, 1.2, 0.24), P.timberMid, M.WoodPlanks, g)\n\tpart("Cart side", cf * CFrame.new(0, 2.1, -1.4), Vector3.new(5.6, 1.2, 0.24), P.timberMid, M.WoodPlanks, g)\n\tpart("Cart wheel", cf * CFrame.new(1.9, 1.1, 1.7) * CFrame.Angles(math.pi / 2, 0, 0), Vector3.new(2.2, 0.3, 2.2), P.timberDark, M.WoodPlanks, g)\n\t-- the broken one: tilted, sunk, half off\n\tpart("Cart wheel broken", cf * CFrame.new(-2.0, 0.7, 2.0) * CFrame.Angles(math.pi / 2, 0, 0.5) * CFrame.Angles(0, 0, 0.2), Vector3.new(2.0, 0.28, 2.0), P.timberDark, M.WoodPlanks, g)\n\tpart("Cart shaft", cf * CFrame.new(-3.3, 1.5, 0) * CFrame.Angles(0, 0, 0.25), Vector3.new(2.4, 0.24, 0.24), P.timberDark, M.WoodPlanks, g)\n\tpart("Cart strap", cf * CFrame.new(1.0, 1.6, 0), Vector3.new(0.3, 0.3, 3.1), P.rust, M.CorrodedMetal, g)\n\tstats.props += 1\n\treturn true\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round16.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round16.py", line 17, in test_guard
+    self.assertIn('if typeof(parent) ~= "Instance" then', body, str(p))
+AssertionError: 'if typeof(parent) ~= "Instance" then' not found in 'local function shrine(x, z, top, parent)\n\tlocal cf = clearPlace(x, z, top, Vector3.new(3.4, 4, 2.4))\n\tif not cf then\n\t\treturn false\n\tend\n\tlocal g = folder("Shrine", parent)\n\tpart("Shrine back", cf * CFrame.new(0, 1.7, -0.4), Vector3.new(2.6, 2.8, 0.3), P.stoneGrey, M.Slate, g)\n\tpart("Shrine shelf", cf * CFrame.new(0, 0.9, 0.3), Vector3.new(2.6, 0.26, 1.2), P.stoneWarm, M.Slate, g)\n\tfor i = -1, 1 do\n\t\tpart("Candle", cf * CFrame.new(i * 0.7, 1.35, 0.3), Vector3.new(0.22, 0.7, 0.22), P.plaster, M.Concrete, g)\n\t\tlocal flame = part("Candle flame", cf * CFrame.new(i * 0.7, 1.78, 0.3), Vector3.new(0.16, 0.24, 0.16), P.flame, M.Neon, g)\n\t\tif flame then\n\t\t\tlocal light = Instance.new("PointLight")\n\t\t\tlight.Color = P.flame\n\t\t\tlight.Brightness = 0.9\n\t\t\tlight.Range = 8\n\t\t\tlight.Shadows = false\n\t\t\tlight.Parent = flame\n\t\t\tflicker(flame, light, 0.9, 3.1, i * 2)\n\t\t\tstats.lanterns += 1\n\t\tend\n\tend\n\tpart("Shrine cloth", cf * CFrame.new(0, 2.6, 0.1), Vector3.new(2.2, 0.5, 0.14), P.plaster, M.Fabric, g)\n\tstats.props += 1\n\treturn true\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round17.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round17.py", line 17, in test_guard
+    self.assertIn('if typeof(parent) ~= "Instance" then', body, str(p))
+AssertionError: 'if typeof(parent) ~= "Instance" then' not found in 'local function cratesAndSacks(x, z, top, parent)\n\tlocal cf = clearPlace(x, z, top, Vector3.new(6, 4, 5))\n\tif not cf then\n\t\treturn false\n\tend\n\tlocal g = folder("Hoist goods", parent)\n\tpart("Crate", cf * CFrame.new(-1.4, 0.9, 0), Vector3.new(1.8, 1.8, 1.8), P.timberMid, M.WoodPlanks, g)\n\tpart("Crate", cf * CFrame.new(0.5, 0.7, 0.6) * CFrame.Angles(0, 0.3, 0), Vector3.new(1.4, 1.4, 1.4), P.timberMid, M.WoodPlanks, g)\n\tpart("Crate lid", cf * CFrame.new(0.5, 1.45, 0.6) * CFrame.Angles(0, 0.3, 0.06), Vector3.new(1.5, 0.16, 1.5), P.timberDark, M.WoodPlanks, g)\n\tpart("Ore sack", cf * CFrame.new(2.2, 0.8, -0.4) * CFrame.Angles(0.1, 0, 0), Vector3.new(1.5, 1.6, 1.3), P.stoneWarm, M.Fabric, g)\n\tpart("Ore sack", cf * CFrame.new(2.0, 0.6, 1.2) * CFrame.Angles(0, 0.5, 0.12), Vector3.new(1.3, 1.2, 1.2), P.plaster, M.Fabric, g)\n\tpart("Crystal in crate", cf * CFrame.new(-1.4, 1.95, 0), Vector3.new(0.5, 0.9, 0.5), Color3.fromRGB(120, 224, 230), M.Glass, g)\n\tstats.props += 1\n\treturn true\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round18.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round18.py", line 17, in test_guard
+    self.assertIn('if typeof(parent) ~= "Instance" then', body, str(p))
+AssertionError: 'if typeof(parent) ~= "Instance" then' not found in 'local function barrel(x, z, top, parent, tipped)\n\tlocal cf = clearPlace(x, z, top, Vector3.new(2, 2, 2))\n\tif not cf then\n\t\treturn false\n\tend\n\tif tipped then\n\t\tpart("Barrel", cf * CFrame.new(0, 0.9, 0) * CFrame.Angles(math.pi / 2, 0, 0.3), Vector3.new(1.5, 1.8, 1.5), P.timberMid, M.WoodPlanks, parent)\n\telse\n\t\tpart("Barrel", cf * CFrame.new(0, 1.0, 0), Vector3.new(1.5, 2.0, 1.5), P.timberMid, M.WoodPlanks, parent)\n\t\tpart("Barrel band", cf * CFrame.new(0, 1.6, 0), Vector3.new(1.58, 0.15, 1.58), P.rust, M.CorrodedMetal, parent)\n\t\tpart("Barrel band", cf * CFrame.new(0, 0.5, 0), Vector3.new(1.58, 0.15, 1.58), P.rust, M.CorrodedMetal, parent)\n\tend\n\tstats.clutter += 1\n\treturn true\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round19.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round19.py", line 17, in test_guard
+    self.assertIn('if typeof(parent) ~= "Instance" then', body, str(p))
+AssertionError: 'if typeof(parent) ~= "Instance" then' not found in 'local function ropeCoil(x, z, top, parent)\n\tlocal cf = clearPlace(x, z, top, Vector3.new(2, 1.5, 2))\n\tif not cf then\n\t\treturn false\n\tend\n\tpart("Rope coil", cf * CFrame.new(0, 0.35, 0), Vector3.new(1.6, 0.6, 1.6), P.stoneWarm, M.Fabric, parent)\n\tpart("Rope coil", cf * CFrame.new(0.2, 0.75, 0.1) * CFrame.Angles(0, 0.5, 0), Vector3.new(1.3, 0.4, 1.3), P.brass, M.Fabric, parent)\n\tstats.clutter += 1\n\treturn true\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+======================================================================
+FAIL: test_guard (scripts.test.test_world_pass23_round20.T.test_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/af36f6ab2ff3dc1308ffd4ee/scripts/test/test_world_pass23_round20.py", line 17, in test_guard
+    self.assertIn('if typeof(parent) ~= "Instance" then', body, str(p))
+AssertionError: 'if typeof(parent) ~= "Instance" then' not found in 'local function sackPile(x, z, top, parent)\n\tlocal cf = clearPlace(x, z, top, Vector3.new(3, 2.4, 2))\n\tif not cf then\n\t\treturn false\n\tend\n\tpart("Sack", cf * CFrame.new(-0.6, 0.7, 0) * CFrame.Angles(0, 0.3, 0), Vector3.new(1.4, 1.4, 1.2), P.plaster, M.Fabric, parent)\n\tpart("Sack", cf * CFrame.new(0.7, 0.6, 0.3) * CFrame.Angles(0, -0.6, 0.1), Vector3.new(1.2, 1.2, 1.1), P.stoneWarm, M.Fabric, parent)\n\tpart("Sack", cf * CFrame.new(0.1, 1.4, 0.2) * CFrame.Angles(0, 0.2, 0.2), Vector3.new(1.1, 1.0, 1.0), P.timberMid, M.Fabric, parent)\n\tstats.clutter += 1\n\treturn true\nend\n\n' : /workspace/chats/af36f6ab2ff3dc1308ffd4ee/projects/hidden-gems-beta/src/server/RusticLook.luau
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+FAILED (failures=20)
