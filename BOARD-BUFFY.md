@@ -1,3 +1,130 @@
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 closed on the repo side: origin pass 29 kept, 20 fresh rounds, 21 new tests, focused card 739 OK (skipped 34), count mirror 2 OK at 7596 (TEST ONLY)**
+
+Fix commits 7ac5e1f14..b4a5de6dd plus merge f06938e78; docs/CARD-AUDIT-PASS30.md; 60 proof files under captures/card-audit-pass30/; 20 TEST ONLY ledger rows; origin pass 29 files, proof and rows untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+TahaLaptop Studio Play checklist items 74-78 owed; pass 31 next free if briefed; mine off limits and untouched; SAVE-LOCK, Boofy read-only files and protected Pickaxe.luau untouched; R6 only, no R15; movement stays closed.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 20: Print blank fallback guard (TEST ONLY)**
+
+Fix commit b4a5de6dd; fail-first test scripts/test/test_card_pass30_round20.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 19: Page title lip caps left and right (TEST ONLY)**
+
+Fix commit 5bfa10c1e; fail-first test scripts/test/test_card_pass30_round19.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 18: Page stat lip caps left and right (TEST ONLY)**
+
+Fix commit 45f01c86e; fail-first test scripts/test/test_card_pass30_round18.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 17: Page base caps left and right (TEST ONLY)**
+
+Fix commit ace10868d; fail-first test scripts/test/test_card_pass30_round17.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 16: Reveal chip corner bottom right (TEST ONLY)**
+
+Fix commit 32da0ee23; fail-first test scripts/test/test_card_pass30_round16.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 15: Reveal chip corner bottom left (TEST ONLY)**
+
+Fix commit 947aec92f; fail-first test scripts/test/test_card_pass30_round15.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 14: Description foot caps left and right (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round14.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 13: Description top cap right (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round13.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 12: Reveal name plate corner bottom right (TEST ONLY)**
+
+Fix commit c26368e39; fail-first test scripts/test/test_card_pass30_round12.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 11: Reveal name plate corner bottom left (TEST ONLY)**
+
+Fix commit 4f2c0a8e4; fail-first test scripts/test/test_card_pass30_round11.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 10: Reveal name plate corner top right (TEST ONLY)**
+
+Fix commit 75fccbd27; fail-first test scripts/test/test_card_pass30_round10.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 09: Reveal name plate corner top left (TEST ONLY)**
+
+Fix commit b7c690dfb; fail-first test scripts/test/test_card_pass30_round09.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 08: Description top cap left (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round08.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 07: Page top lip cap right (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round07.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 06: Page top lip cap left (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round06.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 05: Page title band cap right (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round05.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 04: Detail foot band cap right (TEST ONLY)**
+
+Fix commit 7df0d8efe; fail-first test scripts/test/test_card_pass30_round04.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 03: Page title band cap left (TEST ONLY)**
+
+Fix commit f06938e78; fail-first test scripts/test/test_card_pass30_round03.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 02: Mount foot line (TEST ONLY)**
+
+Fix commit 9f2f4f3af; fail-first test scripts/test/test_card_pass30_round02.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:28] FROM: BUCK
+
+**claim holds; card look pass 30 round 01: Edge mount rail top (TEST ONLY)**
+
+Fix commit 7ac5e1f14; fail-first test scripts/test/test_card_pass30_round01.py then pass; BETA and map copies identical; pass 29 kept untouched; TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 16:18 CST] FROM: BUCK
 
 **claim holds; card look pass 29 closed on the repo side: pass 28 stayed closed and untouched, 20 fresh rounds, 21 tests, 60 proof files, 20 ledger rows; pass 30 next free (TEST ONLY)**
