@@ -461,7 +461,13 @@ local function tallEnough(gui): boolean
 end
 
 local function panelOpen(): boolean
-	local edge = playerGui:GetAttribute("EdgeMenu")
+	-- Pass 22 round 03: guard the EdgeMenu attribute read inside pcall.
+	local okEdge, edge = pcall(function()
+		return playerGui:GetAttribute("EdgeMenu")
+	end)
+	if not okEdge then
+		edge = nil
+	end
 	if type(edge) == "string" and edge ~= "" then
 		return true
 	end
