@@ -839,7 +839,7 @@ local function step(dt: number): ()
 		end
 		if type(state.airPeak) ~= "number" or state.airPeak ~= state.airPeak or math.abs(state.airPeak) == math.huge then state.airPeak = rootY end
 		state.airPeak = math.max(state.airPeak or rootY, rootY)
-		state.airTime += dt
+		if type(state.airTime) ~= "number" and type(state.airTime) ~= "string" then state.airTime = 0 end; state.airTime = tonumber(state.airTime) or 0; if state.airTime ~= state.airTime or math.abs(state.airTime) == math.huge or state.airTime < 0 then state.airTime = 0 end; state.airTime += dt
 		state.wasAir = true
 		state.clock = 0
 		state.phase = 0

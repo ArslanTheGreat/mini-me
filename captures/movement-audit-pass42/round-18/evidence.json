@@ -1,0 +1,10 @@
+{
+ "pass": 42,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "3f0e114013f416d68c08c885180c337e51b2c75a",
+ "test": "scripts/test/test_movement_pass42_round18.py",
+ "fix": {
+  "Landing.landed player Instance": "Landing.landed rejects a non-Instance player before attribute reads."
+ }
+}

@@ -541,7 +541,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- PASS 316: THE DOUBLE JUMP TUCK. PlayerMoves stamps `HG_DoubleJumpAt` on the second jump only. While
 	-- the body is in the air, `MovePose.tuckAt` plays one 0.20 s tuck (peak at 0.10 s) and returns to 0.
 	-- `HG_TuckHold` is a proof-only NumberValue that pins the tuck time for a still; normal play has none.
-	local doubleAt = tonumber(runner.character:GetAttribute("HG_DoubleJumpAt")) or 0
+	local rawDouble = runner.character:GetAttribute("HG_DoubleJumpAt"); if type(rawDouble) ~= "number" and type(rawDouble) ~= "string" then rawDouble = 0 end; local doubleAt = tonumber(rawDouble) or 0; if doubleAt ~= doubleAt or math.abs(doubleAt) == math.huge or doubleAt < 0 then doubleAt = 0 end
 	local hold = ReplicatedStorage:FindFirstChild("HG_TuckHold")
 	local held = hold and hold:IsA("NumberValue")
 	local elapsed = if held then hold.Value elseif doubleAt > 0 then os.clock() - doubleAt else -1
@@ -588,11 +588,11 @@ function MovePoseRunner.stepLiftTarget(runner, moveX, moveZ, speed)
 	if not character or not root then
 		return 0
 	end
-	speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end; if speed < MovePoseRunner.QUIET_SPEED then
+	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end; if speed < MovePoseRunner.QUIET_SPEED then
 		return 0
 	end
-	local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
-	local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
+	if type(moveX) ~= "number" and type(moveX) ~= "string" then moveX = 0 end; local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	if type(moveZ) ~= "number" and type(moveZ) ~= "string" then moveZ = 0 end; local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
 	local len = math.sqrt(x * x + z * z)
 	if len < 0.0001 or len ~= len or math.abs(len) == math.huge then
 		return 0
@@ -632,8 +632,8 @@ function MovePoseRunner.publishFeel(runner, moveX, moveZ)
 	character:SetAttribute("HG_PoseLift", MovePose.roundProof(state.outLift or 0, 100))
 	local side = 0
 	local camera = workspace.CurrentCamera
-	local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
-	local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
+	if type(moveX) ~= "number" and type(moveX) ~= "string" then moveX = 0 end; local x = tonumber(moveX) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
+	if type(moveZ) ~= "number" and type(moveZ) ~= "string" then moveZ = 0 end; local z = tonumber(moveZ) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
 	local len = math.sqrt(x * x + z * z)
 	if len > 0.0001 and len < math.huge and len == len then
 		local flat
@@ -686,7 +686,7 @@ local function watchPlayer(player)
 	-- plain read rather than guessed at.
 	player:SetAttribute("HG_AttachCount", 0)
 	player.CharacterAdded:Connect(function(character)
-		player:SetAttribute("HG_AttachCount", (tonumber(player:GetAttribute("HG_AttachCount")) or 0) + 1)
+		local rawAttach = player:GetAttribute("HG_AttachCount"); if type(rawAttach) ~= "number" and type(rawAttach) ~= "string" then rawAttach = 0 end; player:SetAttribute("HG_AttachCount", (tonumber(rawAttach) or 0) + 1)
 		task.defer(attachWithRetry, character, player)
 	end)
 	if player.Character then

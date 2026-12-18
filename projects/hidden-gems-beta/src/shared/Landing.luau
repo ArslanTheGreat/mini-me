@@ -152,6 +152,9 @@ end
 
 -- The death counter is a field on the saved profile, so it goes through the same key and the same revision guard.
 function Landing.countDeath(player): number
+	if typeof(player) ~= "Instance" then
+		return 0
+	end
 	local p, Save = profile(player)
 	if not p then
 		return 0
@@ -203,7 +206,7 @@ function Landing.landed(player, character, speedDown)
 	if not Landing.CFG.on then
 		return nil
 	end
-	if not character or typeof(character) ~= "Instance" then
+	if typeof(player) ~= "Instance" then return nil end; if not character or typeof(character) ~= "Instance" then
 		return nil
 	end
 	local tier = Landing.classify(speedDown)
@@ -331,6 +334,9 @@ end
 function Landing.client(player)
 	if not Landing.CFG.on then
 		return nil, "off"
+	end
+	if typeof(player) ~= "Instance" then
+		return nil, "no player"
 	end
 	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	local last = humanoid and humanoid.Health

@@ -114,6 +114,9 @@ local function placeStrip(p)
 end
 H.bind(bar,placeStrip)
 local function pop(button)
+	if typeof(button) ~= "Instance" then
+		return
+	end
 	local stroke = button:FindFirstChildOfClass("UIStroke")
 	if stroke then
 		local c = stroke.Color

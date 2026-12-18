@@ -13,7 +13,11 @@ class T(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             body = s[s.index("function DayCycle.start()"):s.index("function DayCycle.stop()")]
-            self.assertIn("local held = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE))", body, str(p))
+            # World pass 15 round 1, source commit c75c62b0: the heartbeat now checks the
+            # HG_HoldHour type before tonumber.
+            self.assertIn("local rawHeld = workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE)", body, str(p))
+            self.assertIn('if type(rawHeld) ~= "number" and type(rawHeld) ~= "string" then', body, str(p))
+            self.assertIn("local held = tonumber(rawHeld)", body, str(p))
             self.assertIn("if held and held == held and math.abs(held) ~= math.huge then", body, str(p))
             self.assertLess(body.index("if held and held == held"), body.index("DayCycle.apply(held, false)"), str(p))
             self.assertNotIn("if held then\n\t\t\tif DayCycle.apply(held, false)", body, str(p))

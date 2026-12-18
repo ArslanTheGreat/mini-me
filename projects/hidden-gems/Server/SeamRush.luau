@@ -580,8 +580,16 @@ function SeamRush.start(cavern)
 	end
 	openAt.Parent = control
 	control.Parent = store
+	local function payOf(key)
+		local v = SeamRush.PAY[key]
+		if type(v) == "number" and v == v and math.abs(v) ~= math.huge then
+			return math.floor(v)
+		end
+		return 30
+	end
+	local payTimber, payDark, payVault = payOf("timber"), payOf("dark"), payOf("vault")
 	print(string.format("[Rush] seam rush ready, opens every %d s for %d s, triple pay %d/%d/%d", SeamRush.PERIOD,
-		SeamRush.OPEN, SeamRush.PAY.timber, SeamRush.PAY.dark, SeamRush.PAY.vault))
+		SeamRush.OPEN, payTimber, payDark, payVault))
 	print("[Rush] next opens in " .. tostring(SeamRush.PERIOD) .. " s")
 end
 

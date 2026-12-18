@@ -410,7 +410,7 @@ class MovementPass20Test(unittest.TestCase):
 
     def test_round18_runner_doublejump_time_finite(self) -> None:
         r = self.runner
-        line = 'local doubleAt = tonumber(runner.character:GetAttribute("HG_DoubleJumpAt")) or 0; if doubleAt ~= doubleAt or math.abs(doubleAt) == math.huge or doubleAt < 0 then doubleAt = 0 end'
+        line = 'local rawDouble = runner.character:GetAttribute("HG_DoubleJumpAt"); if type(rawDouble) ~= "number" and type(rawDouble) ~= "string" then rawDouble = 0 end; local doubleAt = tonumber(rawDouble) or 0; if doubleAt ~= doubleAt or math.abs(doubleAt) == math.huge or doubleAt < 0 then doubleAt = 0 end'
         self.assertIn(line, [l.strip() for l in r.splitlines()])
         self.assertEqual(735, len(self.runner.splitlines()))
         lines = self.runner.splitlines()

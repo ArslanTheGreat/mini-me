@@ -382,6 +382,15 @@ function Look.LocalAtmosphere()
 end
 
 local function flicker(p, light, base, speed, phase)
+	if type(base) ~= "number" or base ~= base or math.abs(base) == math.huge then
+		base = 1
+	end
+	if type(speed) ~= "number" or speed ~= speed or math.abs(speed) == math.huge then
+		speed = 2.5
+	end
+	if type(phase) ~= "number" or phase ~= phase or math.abs(phase) == math.huge then
+		phase = 0
+	end
 	lights[#lights + 1] = { light = light, base = base, speed = speed, phase = phase }
 end
 
