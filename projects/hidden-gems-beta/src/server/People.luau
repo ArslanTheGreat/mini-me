@@ -532,7 +532,10 @@ local function place(model: Model, floorCF: CFrame)
 		look = Vector3.new(0, 0, -1)
 	end
 	local spot = Vector3.new(fx, floorY + offset, fz)
-	model:PivotTo(CFrame.lookAt(spot, spot + Vector3.new(look.X, 0, look.Z)))
+	-- Pass 24 round 12: guard the PivotTo placement call inside pcall.
+	pcall(function()
+		model:PivotTo(CFrame.lookAt(spot, spot + Vector3.new(look.X, 0, look.Z)))
+	end)
 end
 
 local function untrack(model: Model)
@@ -584,7 +587,10 @@ function People.stand(model: Model, home: CFrame)
 			return d:IsA("BasePart")
 		end)
 		if okPart and isPart then
-			d.CanCollide = false
+			-- Pass 24 round 09: guard the stander collision write inside pcall.
+			pcall(function()
+				d.CanCollide = false
+			end)
 		end
 	end
 	-- Pass 13 round 3: place uses the validated safeHome, never the raw home value.
@@ -709,7 +715,10 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		return nil
 	end
 	local walkSpeed = safeWalkSpeed(tonumber(speed))
-	root.Anchored = false
+	-- Pass 24 round 10: guard the walker anchor release inside pcall.
+	pcall(function()
+		root.Anchored = false
+	end)
 	for _, d in ipairs(model:GetDescendants()) do
 		-- Pass 18 round 7: guard the walker descendant IsA check inside pcall.
 		local okPart, isPart = pcall(function()
@@ -719,7 +728,10 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 			d.CanCollide = false
 		end
 	end
-	humanoid.WalkSpeed = walkSpeed
+	-- Pass 24 round 11: guard the walker speed write inside pcall.
+	pcall(function()
+		humanoid.WalkSpeed = walkSpeed
+	end)
 	place(model, CFrame.lookAt(waypoints[1], waypoints[2]))
 	walkerSeq += 1
 	local entry = {

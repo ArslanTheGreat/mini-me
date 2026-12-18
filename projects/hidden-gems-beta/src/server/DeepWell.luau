@@ -700,8 +700,17 @@ local function spawnGirls()
 			continue
 		end
 		local spot = DeepWell.PORTAL + offset
-		model.Parent = folder
-		model:SetAttribute("Home", spot)
+		-- Pass 24 round 20: guard attaching the girl and setting Home inside pcall.
+		local okAttach = pcall(function()
+			model.Parent = folder
+			model:SetAttribute("Home", spot)
+		end)
+		if not okAttach then
+			pcall(function()
+				model:Destroy()
+			end)
+			continue
+		end
 		DeepWell.girls[girl.id] = model
 		People.stand(model, CFrame.lookAt(spot, spot + Vector3.new(0, 0, 10)))
 	end
@@ -763,8 +772,11 @@ function DeepWell.pulse()
 				return part:IsA("BasePart")
 			end)
 			if okPart and isPart then
-				part:SetAttribute("PulseFrom", from)
-				part:SetAttribute("PulseTo", to)
+				-- Pass 24 round 19: guard the pulse attribute writes inside pcall.
+				pcall(function()
+					part:SetAttribute("PulseFrom", from)
+					part:SetAttribute("PulseTo", to)
+				end)
 			end
 		end
 	end
@@ -779,14 +791,31 @@ function DeepWell.pulse()
 		end
 	end
 	local function bumpLight(parent, add: number)
-		local item = parent and parent:FindFirstChildOfClass("PointLight")
+		-- Pass 24 round 17: guard the PointLight lookup inside pcall.
+		local okLight, item = pcall(function()
+			local item = parent and parent:FindFirstChildOfClass("PointLight")
+			return item
+		end)
+		if not okLight then
+			item = nil
+		end
 		if not item then return end
-		local was = item.Brightness
+		-- Pass 24 round 18: guard the Brightness read inside pcall.
+		local okRead, was = pcall(function()
+			local was = item.Brightness
+			return was
+		end)
+		if not okRead then
+			return
+		end
 		-- Pass 13 round 17: never add to a non-finite Brightness.
 		if type(was) ~= "number" or was ~= was or math.abs(was) == math.huge then
 			return
 		end
-		item.Brightness = was + add
+		-- Pass 24 round 18: guard the Brightness write inside pcall.
+		pcall(function()
+			item.Brightness = was + add
+		end)
 		task.delay(1.4, function()
 			if item.Parent then
 				-- Pass 19 round 20: guard the delayed Brightness write inside pcall.
