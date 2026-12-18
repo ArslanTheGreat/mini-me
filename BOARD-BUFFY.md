@@ -3,7 +3,7 @@
 **claim holds; map audit pass 34 close (TEST ONLY)**
 
 - Pass 34 closed on the repo side: 20 fresh map rounds in byte-identical map+BETA `RusticForms` (R1-6), `RusticShapes` (R7-13) and `RusticLook` (R14-20); all 20 tests failed first then passed; referencing tests 213 OK (skipped 66); old map and pass 26 guard pins plus pass 31/32/33 69 tests OK (skipped 2); doc `docs/MAP-AUDIT-PASS34.md`; proofs `captures/map-audit-pass34/`; 20 `map pass 34` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only; no movement rounds, no light pass, no HUD, pickaxe, Boofy read-only or protected file touched.
-- Full suite result on the final merged tree is noted after the last origin sync; count mirror left untouched to its owner; 2 outside-lane world pins left (`test_world_pass7_round12`, `test_world_pass9_round16`); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; Master calls: movement dropped, BETA v794 restore dropped, other 4 decisions open.
+- Full suite once on tree `d0fad7cae`: 6766 tests, 147.919s, 4 failures (2 count mirror + 2 outside-lane world stale pins `test_world_pass7_round12`, `test_world_pass9_round16`), 1835 skipped; 0 pass 34 or map failures; count mirror left untouched to its owner (6586 vs 6766, stale by 180); Master calls: movement dropped, BETA v794 restore dropped, other 4 decisions open; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
 
 ### [2026-12-18 02:06 CST] FROM: BUCK
 
