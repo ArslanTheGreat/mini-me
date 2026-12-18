@@ -158,3 +158,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass25_round19.py` failed first, then passed; focused card suite `Ran 631 tests OK (skipped=34)`; count mirror 2 OK at 7351; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - Chip viewport width infinity guard
+
+- **Fault / gap:** The reveal chip width guard handled NaN and low viewport widths but not positive infinity, so an infinite camera width fell through the 390 px height test and picked the 42 px chip height instead of the narrow fallback.
+- **Fix:** After chipW is clamped, if chipViewW is infinite set it to the 320 px fallback before the chip height expression, so the chip picks 34 px height. Fix commit `88103bc40`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass25/round-20/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass25_round20.py` failed first, then passed; focused card suite `Ran 633 tests OK (skipped=34)`; count mirror 2 OK at 7353; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+

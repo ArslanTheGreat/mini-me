@@ -1,3 +1,10 @@
+### [2026-12-18 14:37] FROM: BUCK
+
+**claim holds; card look pass 25 round 20: Chip viewport width infinity guard (TEST ONLY)**
+
+Fault: The reveal chip width guard handled NaN and low viewport widths but not positive infinity, so an infinite camera width fell through the 390 px height test and picked the 42 px chip height instead of the narrow fallback. Fix: After chipW is clamped, if chipViewW is infinite set it to the 320 px fallback before the chip height expression, so the chip picks 34 px height.
+Test `scripts/test/test_card_pass25_round20.py` failed first then passed; focused card suite Ran 633 tests OK (skipped=34); count mirror 2 OK at 7353; BETA and map copies byte-identical; fix commit `88103bc40`.
+
 ### [2026-12-18 14:36] FROM: BUCK
 
 **claim holds; card look pass 25 round 19: Draw name control fallback guard (TEST ONLY)**
