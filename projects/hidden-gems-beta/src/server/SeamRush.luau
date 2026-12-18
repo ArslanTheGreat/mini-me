@@ -234,7 +234,7 @@ local function giveHeavyCore(player: Player, tierId: string)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
-	if not root or not humanoid then
+	if not root or not root:IsA("BasePart") or not humanoid then
 		return
 	end
 	if carrier[player] then

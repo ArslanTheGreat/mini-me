@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "406390c4",
+ "test": "scripts/test/test_world_pass8_round16.py",
+ "fix": {
+  "SeamRush": "Sanitizes non-finite left to 0 in publish before math.floor and Rush_Left."
+ }
+}

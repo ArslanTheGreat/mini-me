@@ -118,3 +118,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added `shownLeft` with a finite number fallback of 0 before the player loop and used it for the Rush_Left attribute in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round16.py` failed first (1 failure), then passed (OK); pass 2 beacon glare test OK.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - SeamRush.giveHeavyCore requires a BasePart root
+
+- **Fault / gap:** `giveHeavyCore` checked only for a child named `HumanoidRootPart`. A non-BasePart root reached the CFrame multiply and weld Part0 and errored.
+- **Fix:** Added `root:IsA("BasePart")` to the early return before the core is built, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round17.py` failed first (1 failure), then passed (OK); round 16 and pass 2 SeamRush tests OK.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

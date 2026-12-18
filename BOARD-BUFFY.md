@@ -1,3 +1,10 @@
+### [2026-12-18 01:46] FROM: BUCK
+
+**claim holds; world pass 8 round 17: SeamRush.giveHeavyCore requires a BasePart root (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round17.py failed first, then passed after the BasePart root check; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:45] FROM: BUCK
 
 **claim holds; world pass 8 round 16: SeamRush.publish sanitizes non-finite left before Rush_Left (TEST ONLY)**
