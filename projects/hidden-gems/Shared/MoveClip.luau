@@ -116,7 +116,7 @@ MoveClip.JOINTS = {
 -- A is 0 straight forward or back or at rest, 12.5 at walk 18, 18 at sprint 26 in a full sideways move.
 function MoveClip.sideAngle(lat: number, speed: number): number
 	local cfg = MoveClip.UPGRADE_CFG
-	local rawLat = tonumber(lat) or 0; if rawLat ~= rawLat or math.abs(rawLat) == math.huge then rawLat = 0 end
+	if type(lat) ~= "number" and type(lat) ~= "string" then lat = 0 end; if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; local rawLat = tonumber(lat) or 0; if rawLat ~= rawLat or math.abs(rawLat) == math.huge then rawLat = 0 end
 	local rawSpeed = tonumber(speed) or 0; if rawSpeed ~= rawSpeed or math.abs(rawSpeed) == math.huge then rawSpeed = 0 end
 	local l = math.clamp(rawLat, -1, 1)
 	local q = math.clamp(rawSpeed / cfg.sideSpeed, 0, 1)
@@ -174,12 +174,12 @@ end
 
 function MoveClip.phaseStep(phase: number, dt: number, speed: number, name: string): number
 	local stride = MoveClip.strideFor(name)
-	local p = tonumber(phase) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end
+	if type(phase) ~= "number" and type(phase) ~= "string" then phase = 0 end; local p = tonumber(phase) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end
 	if not stride or stride <= 0 then
 		return p
 	end
-	local stepDt = tonumber(dt) or 0; if stepDt ~= stepDt or math.abs(stepDt) == math.huge or stepDt < 0 then stepDt = 0 end
-	local v = tonumber(speed) or 0; if v ~= v or math.abs(v) == math.huge then v = 0 end; if v < 0 then v = 0 end
+	if type(dt) ~= "number" and type(dt) ~= "string" then dt = 0 end; local stepDt = tonumber(dt) or 0; if stepDt ~= stepDt or math.abs(stepDt) == math.huge or stepDt < 0 then stepDt = 0 end
+	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; local v = tonumber(speed) or 0; if v ~= v or math.abs(v) == math.huge then v = 0 end; if v < 0 then v = 0 end
 	local step = v / stride * stepDt
 	if step ~= step or math.abs(step) == math.huge then
 		return p
