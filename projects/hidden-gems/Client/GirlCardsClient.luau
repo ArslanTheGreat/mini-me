@@ -1408,6 +1408,15 @@ function drawPageNow()
 				mountFoot.BorderSizePixel = 0
 				mountFoot.ZIndex = 1
 				mountFoot.Parent = mount
+				local mountFootLine = Instance.new("Frame")
+				mountFootLine.Name = "Mount foot line"
+				mountFootLine.Position = UDim2.new(0, 4, 1, -4)
+				mountFootLine.Size = UDim2.new(1, -8, 0, 1)
+				mountFootLine.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+				mountFootLine.BackgroundTransparency = 0.75
+				mountFootLine.BorderSizePixel = 0
+				mountFootLine.ZIndex = 1
+				mountFootLine.Parent = mount
 				local mountTop = Instance.new("Frame")
 				mountTop.Name = "Mount top"
 				mountTop.Position = UDim2.fromOffset(2, 1)
