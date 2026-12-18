@@ -679,6 +679,16 @@ detailFoot.BackgroundTransparency = 0.6
 detailFoot.BorderSizePixel = 0
 detailFoot.ZIndex = 39
 detailFoot.Parent = detailPanel
+local detailFootBand = Instance.new("Frame")
+detailFootBand.Name = "Detail foot band"
+detailFootBand.AnchorPoint = Vector2.new(0.5, 1)
+detailFootBand.Position = UDim2.new(0.5, 0, 1, -7)
+detailFootBand.Size = UDim2.new(1, -DETAIL_PAD * 2, 0, 2)
+detailFootBand.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailFootBand.BackgroundTransparency = 0.45
+detailFootBand.BorderSizePixel = 0
+detailFootBand.ZIndex = 39
+detailFootBand.Parent = detailPanel
 
 local detailClose = CloseButton.make(detailPanel)
 detailClose.Name = "Detail close"
