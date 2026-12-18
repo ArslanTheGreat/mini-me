@@ -149,3 +149,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-18/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round18.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - Page divider base line
+
+- **Fault / gap:** The tap page divider had a rim line but no dark base line, so the title block and ability area read fused.
+- **Fix:** Add a static dark Page divider base line at scale 0.06, 0.184, 0.88 by 0.004, FRAME_INK at 0.55, ZIndex 2. Fix commit `9f6b41003`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
