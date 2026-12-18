@@ -27,7 +27,7 @@ class MovementPass26Round10Test(unittest.TestCase):
         start = s.index("local function setGaleRate")
         end = s.index("local function clearHost", start)
         fn = s[start:end]
-        self.assertIn("local lo, hi = tonumber(life.Min) or 0, tonumber(life.Max) or 0", fn)
+        self.assertIn("local rawLo, rawHi = life.Min, life.Max; if type(rawLo) ~= \"number\" and type(rawLo) ~= \"string\" then rawLo = 0 end; if type(rawHi) ~= \"number\" and type(rawHi) ~= \"string\" then rawHi = 0 end; local lo, hi = tonumber(rawLo) or 0, tonumber(rawHi) or 0", fn)
         self.assertIn("if lo ~= lo or math.abs(lo) == math.huge then lo = 0 end", fn)
         self.assertIn("if hi ~= hi or math.abs(hi) == math.huge then hi = 0 end", fn)
         self.assertIn("local span = math.max(0.1, (lo + hi) * 0.5)", fn)

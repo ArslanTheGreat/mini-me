@@ -174,11 +174,11 @@ end
 -- Gale - Long Wind reuses these emitters at full strength for 6.0 s, with no second particle system.
 local function setGaleRate(on: boolean)
 	for _, emitter in ipairs(emitters) do
-		local count = tonumber(emitter:GetAttribute("Count")) or 0
+		if type(emitter:GetAttribute("Count")) ~= "number" and type(emitter:GetAttribute("Count")) ~= "string" then emitter:SetAttribute("Count", 0) end; local count = tonumber(emitter:GetAttribute("Count")) or 0
 		if count ~= count or math.abs(count) == math.huge or count < 0 then count = 0 end
 		if on then
 			local life = emitter.Lifetime
-			local lo, hi = tonumber(life.Min) or 0, tonumber(life.Max) or 0
+			local rawLo, rawHi = life.Min, life.Max; if type(rawLo) ~= "number" and type(rawLo) ~= "string" then rawLo = 0 end; if type(rawHi) ~= "number" and type(rawHi) ~= "string" then rawHi = 0 end; local lo, hi = tonumber(rawLo) or 0, tonumber(rawHi) or 0
 			if lo ~= lo or math.abs(lo) == math.huge then lo = 0 end
 			if hi ~= hi or math.abs(hi) == math.huge then hi = 0 end
 			local span = math.max(0.1, (lo + hi) * 0.5)
@@ -351,7 +351,7 @@ local function startBurst()
 	host:SetAttribute("Active", true)
 	lastBurst = 0
 	for _, emitter in ipairs(emitters) do
-		local count = tonumber(emitter:GetAttribute("Count")) or 0
+		if type(emitter:GetAttribute("Count")) ~= "number" and type(emitter:GetAttribute("Count")) ~= "string" then emitter:SetAttribute("Count", 0) end; local count = tonumber(emitter:GetAttribute("Count")) or 0
 		if count ~= count or math.abs(count) == math.huge or count < 0 then count = 0 end
 		emitter.Enabled = true
 		emitter:Emit(count)
@@ -395,10 +395,10 @@ local function evaluate()
 		galeActive = false
 	end
 	local now = os.clock()
-	local galeUntil = math.max(tonumber(player:GetAttribute("HG_GaleUntil")) or 0,
+	if type(player:GetAttribute("HG_GaleUntil")) ~= "number" and type(player:GetAttribute("HG_GaleUntil")) ~= "string" then player:SetAttribute("HG_GaleUntil", 0) end; if type(player:GetAttribute("HG_GaleVisualUntil")) ~= "number" and type(player:GetAttribute("HG_GaleVisualUntil")) ~= "string" then player:SetAttribute("HG_GaleVisualUntil", 0) end; local galeUntil = math.max(tonumber(player:GetAttribute("HG_GaleUntil")) or 0,
 		tonumber(player:GetAttribute("HG_GaleVisualUntil")) or 0); if galeUntil ~= galeUntil or math.abs(galeUntil) == math.huge or galeUntil < 0 then galeUntil = 0 end
 	local galeNow = galeUntil > now
-	local burst = tonumber(player:GetAttribute("HG_SprintBurst")) or 0; if burst ~= burst or math.abs(burst) == math.huge or burst < 0 then burst = 0 end
+	if type(player:GetAttribute("HG_SprintBurst")) ~= "number" and type(player:GetAttribute("HG_SprintBurst")) ~= "string" then player:SetAttribute("HG_SprintBurst", 0) end; local burst = tonumber(player:GetAttribute("HG_SprintBurst")) or 0; if burst ~= burst or math.abs(burst) == math.huge or burst < 0 then burst = 0 end
 	if galeNow then
 		if not active then
 			startBurst()
