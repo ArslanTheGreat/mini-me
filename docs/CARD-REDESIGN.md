@@ -69,8 +69,13 @@ cover over the old hidden face in `CardArt.draw`, so all old data and old guards
   `test_card_pass1_round20.py`, `test_card_pictures.py`, `test_card_look_pass2.py`,
   `test_card_pass1_round13.py`, `test_card_pass31_round20.py`,
   `test_card_pass31_fix_companion_overlap.py`.
-- Card suite, board, count mirror, queue and proof ledger checks are recorded in the pass 39
-  ledger rows.
+- Failing first: `Ran 11 tests FAILED (failures=11)` on the old card (log in `fail-first.txt`).
+- After the change: focused new layout `Ran 11 tests OK`; focused card suite on merged main
+  `Ran 919 tests OK (skipped=34)`; count mirror `Ran 2 tests OK` at 8368; `queue_check.py`
+  `QUEUE OK`; `proof_ledger.py --check` clean (TEST ONLY 4880 rows after the 6 pass 39 rows);
+  `maintain.py --check --tests 8368` consistent.
+- Origin moved 10 commits while this pass ran (pickaxe feel pass 66 and its close-out). Merged at
+  `5633a36c3` keeping both sides; origin changes kept, our card source and tests kept.
 
 ## Proof frames
 
