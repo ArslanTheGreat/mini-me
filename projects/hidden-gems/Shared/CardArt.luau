@@ -1453,6 +1453,12 @@ function CardArt.page(parent, g, opts)
 	local pageTitleLip = frame(page, "Page title lip", UDim2.fromScale(0.066, 0.150), UDim2.fromScale(0.868, 0.008), Color3.fromRGB(186, 176, 158))
 	pageTitleLip.BackgroundTransparency = 0.5
 	pageTitleLip.ZIndex = 2
+	local pageTitleLipCapLeft = frame(page, "Page title lip cap left", UDim2.fromScale(0.060, 0.144), UDim2.fromScale(0.010, 0.020), Color3.fromRGB(186, 176, 158))
+	pageTitleLipCapLeft.BackgroundTransparency = 0.5
+	pageTitleLipCapLeft.ZIndex = 2
+	local pageTitleLipCapRight = frame(page, "Page title lip cap right", UDim2.fromScale(0.930, 0.144), UDim2.fromScale(0.010, 0.020), Color3.fromRGB(186, 176, 158))
+	pageTitleLipCapRight.BackgroundTransparency = 0.5
+	pageTitleLipCapRight.ZIndex = 2
 	local pageTitleAccent = frame(page, "Page title accent", UDim2.fromScale(0.073, 0.055), UDim2.fromScale(0.006, 0.10), rank.colour)
 	pageTitleAccent.BackgroundTransparency = 0.35
 	pageTitleAccent.ZIndex = 3
