@@ -567,6 +567,10 @@ local function slash(at: Vector3, colour: Color3)
 	table.clear(slot.tweens)
 	-- Pass 19 round 13: corrupted slash shape config must fall back before CFrame and Size math.
 	local function cfgNum(value, fallback)
+		-- Pass 36 round 01: a non-number, non-string slash config value must not be passed to tonumber.
+		if type(value) ~= "number" and type(value) ~= "string" then
+			return fallback
+		end
 		local n = tonumber(value)
 		if not n or n ~= n or math.abs(n) == math.huge then
 			return fallback
@@ -1230,6 +1234,10 @@ end
 
 local function bannerWidth(): number
 	local camera = workspace.CurrentCamera
+	-- Pass 36 round 02: a non-Instance CurrentCamera must not be read for ViewportSize.
+	if typeof(camera) ~= "Instance" then
+		camera = nil
+	end
 	local screen = camera and camera.ViewportSize.X or 0
 	-- Pass 19 round 18: NaN and infinite viewport widths must use the 320 fallback.
 	if type(screen) ~= "number" or screen ~= screen or screen <= 0 or math.abs(screen) == math.huge then
@@ -1262,6 +1270,10 @@ local bannerTween = nil
 
 local function bindBannerCamera()
 	local camera = workspace.CurrentCamera
+	-- Pass 36 round 02: a non-Instance CurrentCamera must not be connected or compared.
+	if typeof(camera) ~= "Instance" then
+		camera = nil
+	end
 	if camera == bannerCamera then
 		return
 	end

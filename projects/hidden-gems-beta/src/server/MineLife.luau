@@ -996,6 +996,10 @@ local function startWorm(nodes, Cavern)
 								for _, other in ipairs(Players:GetPlayers()) do
 									local ch = other.Character
 									local root = ch and ch:FindFirstChild("HumanoidRootPart")
+									-- Pass 36 round 14: a non-BasePart root must not be read for its Position in the worm attack.
+									if root and not root:IsA("BasePart") then
+										root = nil
+									end
 									if root and (root.Position - worm:GetPivot().Position).Magnitude < 8 then
 										hurt(other, 8, worm:GetPivot().Position)
 									end
@@ -1035,6 +1039,10 @@ local function startBatBites()
 					for _, player in ipairs(Players:GetPlayers()) do
 						local ch = player.Character
 						local root = ch and ch:FindFirstChild("HumanoidRootPart")
+						-- Pass 36 round 13: a non-BasePart root must not be read for its Position in bat bites.
+						if root and not root:IsA("BasePart") then
+							root = nil
+						end
 						if root and (root.Position - c.model:GetPivot().Position).Magnitude < 6 then
 							c.hitAt = os.clock()
 							hurt(player, 6, c.model:GetPivot().Position)

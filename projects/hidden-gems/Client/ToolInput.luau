@@ -35,6 +35,10 @@ end
 -- the tool in her hand that this file owns, never the pickaxe
 local function equippedTool(): Tool?
 	local char = player.Character
+	-- Pass 36 round 15: a non-Instance character must not be walked for tools.
+	if typeof(char) ~= "Instance" then
+		char = nil
+	end
 	if not char then
 		return nil
 	end
@@ -120,6 +124,10 @@ ContextActionService:BindAction("HG_Use", onAction, false,
 local hooked: { [Tool]: boolean } = {}
 
 local function hookTool(tool: Instance)
+	-- Pass 36 round 04: a non-Instance tool must not call :IsA.
+	if typeof(tool) ~= "Instance" then
+		return
+	end
 	if not tool:IsA("Tool") or hooked[tool] then
 		return
 	end
@@ -183,6 +191,10 @@ end
 
 local function showSpyglass(onNow: boolean)
 	local camera = workspace.CurrentCamera
+	-- Pass 36 round 18: a non-Instance CurrentCamera must not be read for FieldOfView.
+	if typeof(camera) ~= "Instance" then
+		camera = nil
+	end
 	if onNow and camera then
 		-- Pass 7 round 4: follow the live camera. A camera swap restores the old camera and saves the
 		-- new camera's own base FOV before zooming it, so neither camera is left wrong.
@@ -258,6 +270,10 @@ syncHook = sync
 local watched: { [Tool]: boolean } = {}
 
 local function watchTool(tool: Instance)
+	-- Pass 36 round 16: a non-Instance tool must not call :IsA.
+	if typeof(tool) ~= "Instance" then
+		return
+	end
 	if not tool:IsA("Tool") or watched[tool] then
 		return
 	end
@@ -281,6 +297,10 @@ local function disconnectChar()
 end
 
 local function watchCharacter(char: Model?)
+	-- Pass 36 round 17: a non-Instance character must not be read for children.
+	if char ~= nil and typeof(char) ~= "Instance" then
+		return
+	end
 	if watchedChar == char then
 		return
 	end

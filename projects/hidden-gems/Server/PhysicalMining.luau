@@ -758,6 +758,10 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		print(string.format("[Mining] cut prompt fired by %s: %s", who.Name, line))
 		-- Pass 130: the cut face glows for 6 s (Config.revealSeconds), then settles and goes
 		-- Pass 24 round 11: non-finite or non-positive reveal and core lives must fall back to 6 s and 60 s.
+		-- Pass 36 round 09: a non-number, non-string Config.revealSeconds must not be passed to tonumber.
+		if type(Config.revealSeconds) ~= "number" and type(Config.revealSeconds) ~= "string" then
+			Config["revealSeconds"] = nil
+		end
 		local glowSeconds = tonumber(Config.revealSeconds) or 6
 		if glowSeconds ~= glowSeconds or glowSeconds <= 0 or glowSeconds > 3600 or math.abs(glowSeconds) == math.huge then
 			glowSeconds = 6
@@ -849,6 +853,10 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		owner:SetAttribute("BETA_Toast", "Loose core: E cuts it, Q takes it")
 	end)
 	-- ORE-DROPS.md: a revealed core lives 60 s
+	-- Pass 36 round 10: a non-number, non-string Config.coreSeconds must not be passed to tonumber.
+	if type(Config.coreSeconds) ~= "number" and type(Config.coreSeconds) ~= "string" then
+		Config["coreSeconds"] = nil
+	end
 	local coreSeconds = tonumber(Config.coreSeconds) or 60
 	if coreSeconds ~= coreSeconds or coreSeconds <= 0 or coreSeconds > 86400 or math.abs(coreSeconds) == math.huge then
 		coreSeconds = 60
@@ -895,7 +903,11 @@ local function popCore(seam: Model, player: Player, tier: string)
 	-- PASS 332: one core in three breaks on a seeded roll. The tutorial node is the only guaranteed core, and
 	-- a break with no core returns before the core, the CorePop event and the print, so nothing else changes.
 	local kind = seam:GetAttribute("Kind")
-	local def = kind and Config.nodes[kind] or nil
+	-- Pass 36 round 12: a non-table Config.nodes must not be indexed for the node definition.
+	if Config.nodes ~= nil and type(Config.nodes) ~= "table" then
+		Config.nodes = nil
+	end
+	local def = kind and Config.nodes and Config.nodes[kind] or nil
 	local roll = nextCoreRoll()
 	if not (def and def.guaranteedCore) and roll >= Config.coreChance then
 		return
@@ -1534,6 +1546,16 @@ local function ensureStarterRock(): boolean
 	setAttr("Pick", 1)
 	local regrow = 5
 	-- Pass 20 round 18: a non-number, NaN or non-positive tutorial regrow must fall back to 5 seconds.
+	-- Pass 36 round 11: malformed Config.nodes, tutorial or regrow must not error indexing or tonumber.
+	if Config.nodes ~= nil and type(Config.nodes) ~= "table" then
+		Config.nodes = nil
+	end
+	if Config.nodes and Config.nodes.tutorial ~= nil and type(Config.nodes.tutorial) ~= "table" then
+		Config.nodes.tutorial = nil
+	end
+	if Config.nodes and Config.nodes.tutorial and type(Config.nodes.tutorial.regrow) ~= "number" and type(Config.nodes.tutorial.regrow) ~= "string" then
+		Config.nodes.tutorial.regrow = nil
+	end
 	local configured = tonumber(Config.nodes and Config.nodes.tutorial and Config.nodes.tutorial.regrow)
 	if configured and configured == configured and configured > 0 and math.abs(configured) ~= math.huge then
 		regrow = configured

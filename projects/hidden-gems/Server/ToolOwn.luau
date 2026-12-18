@@ -140,6 +140,10 @@ end
 -- client sees the same grip. `gripped` keeps it to one hook per tool.
 local gripped = setmetatable({}, { __mode = "k" })
 local function gripOnEquip(tool, player)
+	-- Pass 36 round 20: a non-Instance tool or player must not call :IsA or read Character.
+	if typeof(tool) ~= "Instance" or typeof(player) ~= "Instance" then
+		return
+	end
 	if gripped[tool] or not tool:IsA("Tool") then
 		return
 	end
@@ -166,6 +170,10 @@ local function gripOnEquip(tool, player)
 end
 
 local function holders(player)
+	-- Pass 36 round 19: a non-Instance player must not be read for Backpack or Character.
+	if typeof(player) ~= "Instance" then
+		return {}
+	end
 	local list = {}
 	local bag = player:FindFirstChildOfClass("Backpack")
 	if bag then

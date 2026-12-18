@@ -978,9 +978,17 @@ local function motionNow(st, step)
 	if not isFiniteNumber(turnAt) or turnAt <= 0 then
 		turnAt = 120
 	end
+	-- Pass 36 round 05: a non-number, non-string TURN_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_BLEND) ~= "number" and type(PickaxeCarry.TURN_BLEND) ~= "string" then
+		PickaxeCarry.TURN_BLEND = nil
+	end
 	local turnBlend = tonumber(PickaxeCarry.TURN_BLEND) or 0.16
 	if not isFiniteNumber(turnBlend) or turnBlend <= 0 then
 		turnBlend = 0.16
+	end
+	-- Pass 36 round 05: a non-number, non-string TURN_DEADZONE must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_DEADZONE) ~= "number" and type(PickaxeCarry.TURN_DEADZONE) ~= "string" then
+		PickaxeCarry.TURN_DEADZONE = nil
 	end
 	local turnDead = tonumber(PickaxeCarry.TURN_DEADZONE) or 6
 	if not isFiniteNumber(turnDead) or turnDead < 0 then
@@ -992,12 +1000,20 @@ local function motionNow(st, step)
 	end
 	local turnTarget = math.clamp(turnRaw, -1, 1)
 	st.turn = smoothValue(st.turn, turnTarget, stepClamped, turnBlend)
+	-- Pass 36 round 05: a non-number, non-string TURN_LEAD_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_LEAD_BLEND) ~= "number" and type(PickaxeCarry.TURN_LEAD_BLEND) ~= "string" then
+		PickaxeCarry.TURN_LEAD_BLEND = nil
+	end
 	local turnLeadBlend = tonumber(PickaxeCarry.TURN_LEAD_BLEND) or 0.08
 	if not isFiniteNumber(turnLeadBlend) or turnLeadBlend <= 0 then
 		turnLeadBlend = 0.08
 	end
 	local turnLeadTarget = math.clamp((math.abs(yawRate) - turnAt) / 120, 0, 1) * math.min(1, speed / 8)
 	st.turnLead = smoothValue(st.turnLead, turnLeadTarget, stepClamped, turnLeadBlend)
+	-- Pass 36 round 05: a non-number, non-string TURN_EXIT_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_EXIT_BLEND) ~= "number" and type(PickaxeCarry.TURN_EXIT_BLEND) ~= "string" then
+		PickaxeCarry.TURN_EXIT_BLEND = nil
+	end
 	local turnExitBlend = tonumber(PickaxeCarry.TURN_EXIT_BLEND) or 0.10
 	if not isFiniteNumber(turnExitBlend) or turnExitBlend <= 0 then
 		turnExitBlend = 0.10
@@ -1008,6 +1024,10 @@ local function motionNow(st, step)
 		st.turnExit = smoothValue(st.turnExit, 0, stepClamped, turnExitBlend)
 	end
 	st.lastTurnSign = if math.abs(turnTarget) > 0.05 then (if turnTarget > 0 then 1 else -1) else (if isFiniteNumber(st.lastTurnSign) then st.lastTurnSign else 0)
+	-- Pass 36 round 05: a non-number, non-string TURN_START_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.TURN_START_BLEND) ~= "number" and type(PickaxeCarry.TURN_START_BLEND) ~= "string" then
+		PickaxeCarry.TURN_START_BLEND = nil
+	end
 	local turnStartBlend = tonumber(PickaxeCarry.TURN_START_BLEND) or 0.09
 	if not isFiniteNumber(turnStartBlend) or turnStartBlend <= 0 then
 		turnStartBlend = 0.09
@@ -1019,15 +1039,27 @@ local function motionNow(st, step)
 		st.turnStart = smoothValue(st.turnStart, 0, stepClamped, turnStartBlend)
 	end
 	st.lastTurnOn = turnOn
+	-- Pass 36 round 05: a non-number, non-string PIVOT_AT must not be passed to tonumber.
+	if type(PickaxeCarry.PIVOT_AT) ~= "number" and type(PickaxeCarry.PIVOT_AT) ~= "string" then
+		PickaxeCarry.PIVOT_AT = nil
+	end
 	local pivotAt = tonumber(PickaxeCarry.PIVOT_AT) or 45
 	if not isFiniteNumber(pivotAt) or pivotAt <= 0 then
 		pivotAt = 45
+	end
+	-- Pass 36 round 05: a non-number, non-string PIVOT_BLEND must not be passed to tonumber.
+	if type(PickaxeCarry.PIVOT_BLEND) ~= "number" and type(PickaxeCarry.PIVOT_BLEND) ~= "string" then
+		PickaxeCarry.PIVOT_BLEND = nil
 	end
 	local pivotBlend = tonumber(PickaxeCarry.PIVOT_BLEND) or 0.10
 	if not isFiniteNumber(pivotBlend) or pivotBlend <= 0 then
 		pivotBlend = 0.10
 	end
 	local pivotTarget = math.clamp((math.abs(yawRate) - pivotAt) / 120, 0, 1) * (1 - math.min(1, speed / 4))
+	-- Pass 36 round 05: a non-number, non-string PIVOT_RECOVER must not be passed to tonumber.
+	if type(PickaxeCarry.PIVOT_RECOVER) ~= "number" and type(PickaxeCarry.PIVOT_RECOVER) ~= "string" then
+		PickaxeCarry.PIVOT_RECOVER = nil
+	end
 	local pivotRecover = tonumber(PickaxeCarry.PIVOT_RECOVER) or 0.16
 	if not isFiniteNumber(pivotRecover) or pivotRecover <= 0 then
 		pivotRecover = 0.16
@@ -1043,6 +1075,10 @@ local function feelPose(st, clock, weight)
 	local run = if isFiniteNumber(st.run) then math.clamp(st.run, 0, 1) else 0
 	local air = if isFiniteNumber(st.air) then math.clamp(st.air, 0, 1) else 0
 	local idle = PickaxeCarry.idleLift(t)
+	-- Pass 36 round 06: a non-number, non-string IDLE_MOVE_CUT must not be passed to tonumber.
+	if type(PickaxeCarry.IDLE_MOVE_CUT) ~= "number" and type(PickaxeCarry.IDLE_MOVE_CUT) ~= "string" then
+		PickaxeCarry.IDLE_MOVE_CUT = nil
+	end
 	local idleMoveCut = tonumber(PickaxeCarry.IDLE_MOVE_CUT) or 0.6
 	if not isFiniteNumber(idleMoveCut) or idleMoveCut < 0 then
 		idleMoveCut = 0.6
@@ -1057,14 +1093,26 @@ local function feelPose(st, clock, weight)
 	if not isFiniteNumber(walkRate) then
 		walkRate = 9.5
 	end
+	-- Pass 36 round 06: a non-number, non-string WALK_RATE_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_RATE_SPEED) ~= "number" and type(PickaxeCarry.WALK_RATE_SPEED) ~= "string" then
+		PickaxeCarry.WALK_RATE_SPEED = nil
+	end
 	local walkRateSpeed = tonumber(PickaxeCarry.WALK_RATE_SPEED) or 0.35
 	if not isFiniteNumber(walkRateSpeed) or walkRateSpeed < 0 then
 		walkRateSpeed = 0.35
 	end
 	walkRate = walkRate + pace * walkRateSpeed
+	-- Pass 36 round 06: a non-number, non-string WALK_BOB must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_BOB) ~= "number" and type(PickaxeCarry.WALK_BOB) ~= "string" then
+		PickaxeCarry.WALK_BOB = nil
+	end
 	local walkBob = tonumber(PickaxeCarry.WALK_BOB) or 0.035
 	if not isFiniteNumber(walkBob) then
 		walkBob = 0.035
+	end
+	-- Pass 36 round 06: a non-number, non-string WALK_SWAY must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_SWAY) ~= "number" and type(PickaxeCarry.WALK_SWAY) ~= "string" then
+		PickaxeCarry.WALK_SWAY = nil
 	end
 	local walkSway = tonumber(PickaxeCarry.WALK_SWAY) or 0.028
 	if not isFiniteNumber(walkSway) then
@@ -1075,22 +1123,42 @@ local function feelPose(st, clock, weight)
 	local back = math.abs(walkWave) * walkSway * 0.4 * pace
 	local headLift = 0
 	local headBack = -walkSway * walkWave * pace
+	-- Pass 36 round 06: a non-number, non-string SPRINT_RATE must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_RATE) ~= "number" and type(PickaxeCarry.SPRINT_RATE) ~= "string" then
+		PickaxeCarry.SPRINT_RATE = nil
+	end
 	local sprintRate = tonumber(PickaxeCarry.SPRINT_RATE) or 13.0
 	if not isFiniteNumber(sprintRate) then
 		sprintRate = 13.0
+	end
+	-- Pass 36 round 06: a non-number, non-string SPRINT_RATE_SPEED must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_RATE_SPEED) ~= "number" and type(PickaxeCarry.SPRINT_RATE_SPEED) ~= "string" then
+		PickaxeCarry.SPRINT_RATE_SPEED = nil
 	end
 	local sprintRateSpeed = tonumber(PickaxeCarry.SPRINT_RATE_SPEED) or 0.25
 	if not isFiniteNumber(sprintRateSpeed) or sprintRateSpeed < 0 then
 		sprintRateSpeed = 0.25
 	end
 	sprintRate = sprintRate + run * sprintRateSpeed
+	-- Pass 36 round 06: a non-number, non-string SPRINT_BOB must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_BOB) ~= "number" and type(PickaxeCarry.SPRINT_BOB) ~= "string" then
+		PickaxeCarry.SPRINT_BOB = nil
+	end
 	local sprintBob = tonumber(PickaxeCarry.SPRINT_BOB) or 0.055
 	if not isFiniteNumber(sprintBob) then
 		sprintBob = 0.055
 	end
+	-- Pass 36 round 06: a non-number, non-string SPRINT_LEAN must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_LEAN) ~= "number" and type(PickaxeCarry.SPRINT_LEAN) ~= "string" then
+		PickaxeCarry.SPRINT_LEAN = nil
+	end
 	local sprintLean = tonumber(PickaxeCarry.SPRINT_LEAN) or 0.06
 	if not isFiniteNumber(sprintLean) then
 		sprintLean = 0.06
+	end
+	-- Pass 36 round 06: a non-number, non-string SPRINT_HEAD must not be passed to tonumber.
+	if type(PickaxeCarry.SPRINT_HEAD) ~= "number" and type(PickaxeCarry.SPRINT_HEAD) ~= "string" then
+		PickaxeCarry.SPRINT_HEAD = nil
 	end
 	local sprintHead = tonumber(PickaxeCarry.SPRINT_HEAD) or -0.055
 	if not isFiniteNumber(sprintHead) then
@@ -1101,9 +1169,17 @@ local function feelPose(st, clock, weight)
 	back = back + (0.5 + 0.5 * math.abs(sprintWave)) * sprintLean * run
 	headLift = headLift + sprintHead * run
 	headBack = headBack - sprintLean * 0.4 * run
+	-- Pass 36 round 07: a non-number, non-string AIR_TUCK must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_TUCK) ~= "number" and type(PickaxeCarry.AIR_TUCK) ~= "string" then
+		PickaxeCarry.AIR_TUCK = nil
+	end
 	local airTuck = tonumber(PickaxeCarry.AIR_TUCK) or 0.10
 	if not isFiniteNumber(airTuck) then
 		airTuck = 0.10
+	end
+	-- Pass 36 round 07: a non-number, non-string AIR_HEAD must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_HEAD) ~= "number" and type(PickaxeCarry.AIR_HEAD) ~= "string" then
+		PickaxeCarry.AIR_HEAD = nil
 	end
 	local airHead = tonumber(PickaxeCarry.AIR_HEAD) or 0.08
 	if not isFiniteNumber(airHead) then
@@ -1118,14 +1194,26 @@ local function feelPose(st, clock, weight)
 	back = back * carryWeight
 	headLift = headLift * carryWeight
 	headBack = headBack * carryWeight
+	-- Pass 36 round 07: a non-number, non-string AIR_WALK_CUT must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_WALK_CUT) ~= "number" and type(PickaxeCarry.AIR_WALK_CUT) ~= "string" then
+		PickaxeCarry.AIR_WALK_CUT = nil
+	end
 	local airWalkCut = tonumber(PickaxeCarry.AIR_WALK_CUT) or 0.5
 	if not isFiniteNumber(airWalkCut) or airWalkCut < 0 then
 		airWalkCut = 0.5
 	end
 	lift = lift - walkWave * walkBob * pace * air * airWalkCut * carryWeight
+	-- Pass 36 round 07: a non-number, non-string WALK_LEAN must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_LEAN) ~= "number" and type(PickaxeCarry.WALK_LEAN) ~= "string" then
+		PickaxeCarry.WALK_LEAN = nil
+	end
 	local walkLean = tonumber(PickaxeCarry.WALK_LEAN) or 0.010
 	if not isFiniteNumber(walkLean) or walkLean < 0 then
 		walkLean = 0.010
+	end
+	-- Pass 36 round 07: a non-number, non-string WALK_HEAD must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_HEAD) ~= "number" and type(PickaxeCarry.WALK_HEAD) ~= "string" then
+		PickaxeCarry.WALK_HEAD = nil
 	end
 	local walkHead = tonumber(PickaxeCarry.WALK_HEAD) or 0.008
 	if not isFiniteNumber(walkHead) or walkHead < 0 then
@@ -1139,18 +1227,30 @@ local function feelPose(st, clock, weight)
 	end
 	headBack = headBack - run * sprintHeadDrop * carryWeight
 	local walkPush = if isFiniteNumber(st.walkPush) then math.clamp(st.walkPush, 0, 1) else 0
+	-- Pass 36 round 07: a non-number, non-string WALK_PUSH must not be passed to tonumber.
+	if type(PickaxeCarry.WALK_PUSH) ~= "number" and type(PickaxeCarry.WALK_PUSH) ~= "string" then
+		PickaxeCarry.WALK_PUSH = nil
+	end
 	local walkPushLift = tonumber(PickaxeCarry.WALK_PUSH) or 0.020
 	if not isFiniteNumber(walkPushLift) then
 		walkPushLift = 0.020
 	end
 	lift = lift - walkPush * walkPushLift * carryWeight
 	local runPush = if isFiniteNumber(st.runPush) then math.clamp(st.runPush, 0, 1) else 0
+	-- Pass 36 round 07: a non-number, non-string RUN_PUSH must not be passed to tonumber.
+	if type(PickaxeCarry.RUN_PUSH) ~= "number" and type(PickaxeCarry.RUN_PUSH) ~= "string" then
+		PickaxeCarry.RUN_PUSH = nil
+	end
 	local runPushLift = tonumber(PickaxeCarry.RUN_PUSH) or 0.022
 	if not isFiniteNumber(runPushLift) then
 		runPushLift = 0.022
 	end
 	lift = lift - runPush * runPushLift * carryWeight
 	local fall = if isFiniteNumber(st.fallSpeed) then math.clamp(st.fallSpeed / 22, 0, 1) else 0
+	-- Pass 36 round 07: a non-number, non-string AIR_FALL must not be passed to tonumber.
+	if type(PickaxeCarry.AIR_FALL) ~= "number" and type(PickaxeCarry.AIR_FALL) ~= "string" then
+		PickaxeCarry.AIR_FALL = nil
+	end
 	local airFall = tonumber(PickaxeCarry.AIR_FALL) or 0.025
 	if not isFiniteNumber(airFall) then
 		airFall = 0.025
@@ -1181,27 +1281,51 @@ local function feelPose(st, clock, weight)
 	end
 	lift = lift - turnLead * turnLeadLift * carryWeight
 	local accel = if isFiniteNumber(st.accel) then math.clamp(st.accel, -1, 1) else 0
+	-- Pass 36 round 08: a non-number, non-string ACCEL_SWAY must not be passed to tonumber.
+	if type(PickaxeCarry.ACCEL_SWAY) ~= "number" and type(PickaxeCarry.ACCEL_SWAY) ~= "string" then
+		PickaxeCarry.ACCEL_SWAY = nil
+	end
 	local accelSway = tonumber(PickaxeCarry.ACCEL_SWAY) or 0.03
 	if not isFiniteNumber(accelSway) then
 		accelSway = 0.03
 	end
 	back = back + accel * accelSway * carryWeight
 	local strafe = if isFiniteNumber(st.strafe) then math.clamp(st.strafe, -1, 1) else 0
+	-- Pass 36 round 08: a non-number, non-string STRAFE_LEAN must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_LEAN) ~= "number" and type(PickaxeCarry.STRAFE_LEAN) ~= "string" then
+		PickaxeCarry.STRAFE_LEAN = nil
+	end
 	local strafeLean = tonumber(PickaxeCarry.STRAFE_LEAN) or 0.09
 	if not isFiniteNumber(strafeLean) then
 		strafeLean = 0.09
+	end
+	-- Pass 36 round 08: a non-number, non-string STRAFE_BEND must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_BEND) ~= "number" and type(PickaxeCarry.STRAFE_BEND) ~= "string" then
+		PickaxeCarry.STRAFE_BEND = nil
 	end
 	local strafeBend = tonumber(PickaxeCarry.STRAFE_BEND) or 0.05
 	if not isFiniteNumber(strafeBend) then
 		strafeBend = 0.05
 	end
+	-- Pass 36 round 08: a non-number, non-string STRAFE_RATE must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_RATE) ~= "number" and type(PickaxeCarry.STRAFE_RATE) ~= "string" then
+		PickaxeCarry.STRAFE_RATE = nil
+	end
 	local strafeRate = tonumber(PickaxeCarry.STRAFE_RATE) or 11.5
 	if not isFiniteNumber(strafeRate) then
 		strafeRate = 11.5
 	end
+	-- Pass 36 round 08: a non-number, non-string STRAFE_SWAY must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_SWAY) ~= "number" and type(PickaxeCarry.STRAFE_SWAY) ~= "string" then
+		PickaxeCarry.STRAFE_SWAY = nil
+	end
 	local strafeSway = tonumber(PickaxeCarry.STRAFE_SWAY) or 0.024
 	if not isFiniteNumber(strafeSway) then
 		strafeSway = 0.024
+	end
+	-- Pass 36 round 08: a non-number, non-string STRAFE_BOB must not be passed to tonumber.
+	if type(PickaxeCarry.STRAFE_BOB) ~= "number" and type(PickaxeCarry.STRAFE_BOB) ~= "string" then
+		PickaxeCarry.STRAFE_BOB = nil
 	end
 	local strafeBob = tonumber(PickaxeCarry.STRAFE_BOB) or 0.018
 	if not isFiniteNumber(strafeBob) then
@@ -1210,9 +1334,17 @@ local function feelPose(st, clock, weight)
 	local strafeWave = math.sin(t * strafeRate) * math.abs(strafe)
 	local side = strafe * strafeLean * carryWeight
 	local bend = -strafe * strafeBend * carryWeight
+	-- Pass 36 round 08: a non-number, non-string IDLE_DRIFT_RATE must not be passed to tonumber.
+	if type(PickaxeCarry.IDLE_DRIFT_RATE) ~= "number" and type(PickaxeCarry.IDLE_DRIFT_RATE) ~= "string" then
+		PickaxeCarry.IDLE_DRIFT_RATE = nil
+	end
 	local idleDriftRate = tonumber(PickaxeCarry.IDLE_DRIFT_RATE) or 0.7
 	if not isFiniteNumber(idleDriftRate) or idleDriftRate <= 0 then
 		idleDriftRate = 0.7
+	end
+	-- Pass 36 round 08: a non-number, non-string IDLE_DRIFT must not be passed to tonumber.
+	if type(PickaxeCarry.IDLE_DRIFT) ~= "number" and type(PickaxeCarry.IDLE_DRIFT) ~= "string" then
+		PickaxeCarry.IDLE_DRIFT = nil
 	end
 	local idleDriftAmp = tonumber(PickaxeCarry.IDLE_DRIFT) or 0.018
 	if not isFiniteNumber(idleDriftAmp) then
