@@ -1809,6 +1809,9 @@ function CardArt.page(parent, g, opts)
 		local heritagePlateRailLeft = frame(heritagePlate, "Heritage plate rail left", UDim2.fromScale(0.02, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
 		heritagePlateRailLeft.BackgroundTransparency = 0.6
 		heritagePlateRailLeft.ZIndex = 5
+		local heritagePlateRailRight = frame(heritagePlate, "Heritage plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+		heritagePlateRailRight.BackgroundTransparency = 0.6
+		heritagePlateRailRight.ZIndex = 5
 		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.94, w = 0.82, h = 0.05 }, Enum.Font.BuilderSans,
 			trimOf(g), heritageText)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left
