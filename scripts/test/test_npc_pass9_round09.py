@@ -18,8 +18,12 @@ class NpcPass9Round09(unittest.TestCase):
         for path in (H.BETA / "server" / "TownFolk.luau", H.MAP / "Server" / "TownFolk.luau"):
             code = H.code_only(H.text(path))
             floor = code[code.index("local function floorAt"):code.index("local function clearAt")]
-            self.assertIn("if not hit or not hit.Position then", floor, path)
-            self.assertIn("local y = hit.Position.Y", floor, path)
+            # Pass 18 source commit c761da9d9: the hit Position read is guarded inside pcall.
+            self.assertIn("if not hit then", floor, path)
+            self.assertIn("local okPos, pos = pcall(function()", floor, path)
+            self.assertIn("return hit.Position", floor, path)
+            self.assertIn("if not okPos or not pos then", floor, path)
+            self.assertIn("local y = pos.Y", floor, path)
             self.assertIn("math.abs(y) == math.huge", floor, path)
             self.assertNotIn("return if hit then hit.Position.Y else nil", floor, path)
 
