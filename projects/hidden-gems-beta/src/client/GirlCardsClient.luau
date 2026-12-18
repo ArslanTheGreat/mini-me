@@ -350,7 +350,7 @@ local function makeFilter(name, label)
 	c.CornerRadius = UDim.new(0, 6)
 	c.Parent = b
 	local st = Instance.new("UIStroke")
-	st.Color = (name == "ALL") and Color3.fromRGB(186, 146, 84) or Color3.fromRGB(70, 62, 58)
+	st.Color = (name == "ALL") and Color3.fromRGB(214, 201, 176) or Color3.fromRGB(70, 62, 58)
 	st.Thickness = 1.2
 	st.Parent = b
 	b.Activated:Connect(function()
@@ -358,7 +358,7 @@ local function makeFilter(name, label)
 		for fname, fb in pairs(filterButtons) do
 			local stroke = fb:FindFirstChildOfClass("UIStroke")
 			if stroke then
-				stroke.Color = (fname == familyFilter) and Color3.fromRGB(186, 146, 84) or Color3.fromRGB(70, 62, 58)
+				stroke.Color = (fname == familyFilter) and Color3.fromRGB(214, 201, 176) or Color3.fromRGB(70, 62, 58)
 			end
 		end
 		drawPageNow()
