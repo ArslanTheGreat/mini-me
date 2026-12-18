@@ -858,6 +858,15 @@ detailFootBand.BorderSizePixel = 0
 detailFootBand.ZIndex = 39
 detailFootBand.Parent = detailPanel
 
+local detailFootCornerLeft = Instance.new("Frame")
+detailFootCornerLeft.Name = "Detail foot corner left"
+detailFootCornerLeft.Position = UDim2.new(0, 2, 1, -9)
+detailFootCornerLeft.Size = UDim2.fromOffset(10, 1)
+detailFootCornerLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailFootCornerLeft.BackgroundTransparency = 0.7
+detailFootCornerLeft.BorderSizePixel = 0
+detailFootCornerLeft.ZIndex = 38
+detailFootCornerLeft.Parent = detailPanel
 local detailClose = CloseButton.make(detailPanel)
 detailClose.Name = "Detail close"
 detailClose.ZIndex = 39
