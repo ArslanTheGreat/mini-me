@@ -113,7 +113,7 @@ end
 function DayCycle.apply(hour, force)
 	-- Pass 135: while a player is inside a dark zone the server holds that zone's fixed preset. The surface
 	-- clock must not fight it, so this is the first test, before any write.
-	if workspace:GetAttribute("HG_DarkZone") then
+	if workspace:GetAttribute("HG_DarkZone") == true then
 		return false
 	end
 	local p = DayCycle.preset(hour)
