@@ -166,7 +166,7 @@ class SprintWindTest(unittest.TestCase):
         self.assertIn("local flatMag = flat.Magnitude", self.code)
         self.assertIn("if flatMag > 0.5 and flatMag < math.huge then", self.code)
         self.assertIn("return flat.Unit", self.code)
-        self.assertIn("host.CFrame = CFrame.lookAt(root.Position, root.Position + dir)", self.code)
+        self.assertIn("host.CFrame = CFrame.lookAt(pos, pos + dir)", self.code)
 
     def test_the_host_is_invisible_anchored_and_parented_to_the_character(self) -> None:
         self.assertIn("host.Anchored = true", self.code)
@@ -174,7 +174,7 @@ class SprintWindTest(unittest.TestCase):
         self.assertIn("host.CanCollide = false", self.code)
         self.assertIn("host.Parent = character", self.code)
         self.assertIn("host.CFrame = root.CFrame", self.code)
-        self.assertIn("host.CFrame = CFrame.lookAt(root.Position, root.Position + dir)", self.code)
+        self.assertIn("host.CFrame = CFrame.lookAt(pos, pos + dir)", self.code)
 
     def test_the_sound_is_one_shot_low_volume_swordslash(self) -> None:
         self.assertIn('soundId = "rbxasset://sounds/swordslash.wav"', self.config)
