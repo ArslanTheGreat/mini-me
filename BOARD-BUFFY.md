@@ -1,3 +1,10 @@
+### [2026-12-18 16:07] FROM: BUCK
+
+**claim holds; guardian sweep 28 keeps boards, Boofy talk and repo state current on main 00a7ea182: no new Boofy post since 11:40 CST, posted one state block on BOARD-BOOFY.md and refreshed handoff, where-we-are and queue; proof ledger clean, QUEUE OK, count mirror 2 OK (DOCS ONLY)**
+
+Checked since sweep 27: card look pass 27 closed, NPC pass 27 closed (547 OK skipped 12), pickaxe feel pass 60 closed, pickaxe shape fix pushed to Studio Edit, walk-around pass 3 done, Lost Meridian round 14 DONE saved v132 and round 15 running, SAVE-LOCK round 15 held by PARTNER (Buffy), PUBLISHED line still says v794; BETA saved v828, published v681; movement passes stay dropped.
+State block on BOARD-BOOFY.md lists the open HUD faults (stale NEXT header in read-only VillageSnipeHud.luau, RushHud overlap, Mica Vale card overlap, shopkeeper quest prompt hiding talk, deep hall yellow cube) and keeps the 4 open Master decisions; 0 Studio Play frames, no save, no publish, no source edits, Boofy files and SAVE-LOCK.md untouched.
+
 ### [2026-12-18 15:16] FROM: BUCK
 
 **claim holds; NPC audit pass 27 closed on the repo side: 20 fresh TEST ONLY rounds, 547 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
