@@ -834,6 +834,9 @@ function CardArt.draw(parent, g, opts)
 	local rarityEnd = frame(root, "Rarity end", UDim2.fromOffset(89, 92), UDim2.fromOffset(1, 12), FRAME_INK)
 	rarityEnd.BackgroundTransparency = 0.5
 	rarityEnd.ZIndex = 4
+	local rarityTopRail = frame(root, "Rarity top rail", UDim2.fromOffset(7, 92), UDim2.fromOffset(82, 1), Color3.fromRGB(186, 176, 158))
+	rarityTopRail.BackgroundTransparency = 0.55
+	rarityTopRail.ZIndex = 4
 
 	-- 2c. the framed text box: 84 x 28 at 6, 106, 1 px border, down to the inner bottom pad
 	local textBox = frame(root, "Text box", UDim2.fromOffset(CardArt.TEXT_BOX.x, CardArt.TEXT_BOX.y),
