@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R05 weak spot keeps a white core</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG weakSpotWhite 0.22; weakSpot mixes the spot colour 22% toward white after the hit-colour tint so it reads on dark or flat Slate rock.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 62 - tinted ball only</text>
+            <rect x="20" y="50" width="290" height="130" rx="8" fill="#12161d"/>
+      <circle cx="165" cy="112" r="26" fill="#e8dcc0" stroke="none" stroke-width="2"/>
+      <text x="20" y="196" fill="#9aa4b2">dim on dark obsidian/uranium Slate</text>
+
+      <text x="12" y="218" fill="#9aa4b2">no white core mix</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 62 - white core</text>
+            <rect x="20" y="50" width="290" height="130" rx="8" fill="#12161d"/>
+      <circle cx="165" cy="112" r="34" fill="#fffdf5" stroke="#ffd27a" stroke-width="2"/>
+      <circle cx="165" cy="112" r="22" fill="#ffffff" opacity="0.9"/>
+      <text x="20" y="196" fill="#8fd694">22% mix toward pure white</text>
+
+      <text x="12" y="218" fill="#9aa4b2">spotColour:Lerp(255,255,255, core = 0.22)</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Stays a Neon Ball part.</text>
+      <text x="18" y="86">White core added after hit-colour tint.</text>
+      <text x="18" y="108">Clamp 0 to 0.6, default 0.22.</text>
+      <text x="18" y="130">Still hides on the breaking blow.</text>
+      <text x="18" y="152">Visual only, no damage change.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">bright readable spot on dark rock</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: weak spot centre looks near white, not muddy, on dark rock</text>  </g>
+</svg>

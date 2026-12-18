@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R07 weak spot holds before it fades</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG weakSpotHold 0.18; weakSpot delays the fade tween by seconds * hold (TweenInfo delayTime) and cleans up after seconds + holdDelay + 0.05.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 62 - instant fade</text>
+            <rect x="20" y="50" width="290" height="130" rx="8" fill="#12161d"/>
+      <line x1="40" y1="180" x2="290" y2="180" stroke="#5d6b80"/>
+      <circle cx="70" cy="130" r="20" fill="#fffdf5" opacity="0.95"/>
+      <circle cx="140" cy="146" r="14" fill="#fffdf5" opacity="0.5"/>
+      <circle cx="210" cy="160" r="8" fill="#fffdf5" opacity="0.2"/>
+      <text x="20" y="204" fill="#9aa4b2">time 0 -&gt; 0.55 s: fades from once</text>
+
+      <text x="12" y="218" fill="#9aa4b2">fade starts at once</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 62 - hold then fade</text>
+            <rect x="20" y="50" width="290" height="130" rx="8" fill="#12161d"/>
+      <line x1="40" y1="180" x2="290" y2="180" stroke="#5d6b80"/>
+      <rect x="40" y="168" width="52" height="12" fill="#ffd27a" opacity="0.8"/>
+      <text x="42" y="202" fill="#ffd27a">hold ~0.10 s</text>
+      <circle cx="70" cy="130" r="20" fill="#fffdf5" opacity="0.95"/>
+      <circle cx="130" cy="130" r="20" fill="#fffdf5" opacity="0.95"/>
+      <circle cx="200" cy="144" r="14" fill="#fffdf5" opacity="0.55"/>
+      <circle cx="258" cy="158" r="8" fill="#fffdf5" opacity="0.2"/>
+      <text x="20" y="218" fill="#8fd694">0.55 s fade delayed by 18% (0.099 s)</text>
+
+      <text x="12" y="218" fill="#9aa4b2">TweenInfo delayTime = seconds * hold</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Hold = 18% of weakSpotSeconds.</text>
+      <text x="18" y="86">Clamp 0 to 0.5.</text>
+      <text x="18" y="108">Cleanup waits seconds + holdDelay + 0.05.</text>
+      <text x="18" y="130">Total life 0.55 + 0.099 = 0.649 s.</text>
+      <text x="18" y="152">Short enough for ore/swing cadence.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">spot holds bright, then fades</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: weak spot stays at full size and brightness briefly before fading</text>  </g>
+</svg>

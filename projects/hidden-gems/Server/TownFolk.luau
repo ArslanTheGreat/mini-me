@@ -629,7 +629,13 @@ local function pathSamples(points: { Vector3 })
 		samples = math.max(1, samples)
 		for s = 1, samples - 1 do
 			local t = s / samples
-			table.insert(out, Vector3.new(a.X + dx * t, a.Y, a.Z + dz * t))
+			-- Pass 35 round 08: guard the sample point creation inside pcall.
+			local okSample, sample = pcall(function()
+				return Vector3.new(a.X + dx * t, a.Y, a.Z + dz * t)
+			end)
+			if okSample and sample then
+				table.insert(out, sample)
+			end
 		end
 	end
 	return out
@@ -875,7 +881,14 @@ function TownFolk.start()
 			or (lookDX * lookDX + lookDZ * lookDZ) < 0.000001 then
 			lookX, lookZ = x - 1, z
 		end
-		local spot = Vector3.new(x, floorY + 3.0, z)
+		-- Pass 35 round 07: guard the spot Vector3 creation inside pcall.
+		local okSpot, spot = pcall(function()
+			local spot = Vector3.new(x, floorY + 3.0, z)
+			return spot
+		end)
+		if not okSpot or not spot then
+			continue
+		end
 		-- Pass 30 round 20: guard the look CFrame call inside pcall.
 		local okLook, look = pcall(function()
 			local look = CFrame.lookAt(spot, Vector3.new(lookX, floorY + 3.0, lookZ))
@@ -918,7 +931,10 @@ function TownFolk.start()
 		if not okClear then
 			clear = nil
 		end
-		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
+		-- Pass 35 round 05: guard the spot report print inside pcall.
+		pcall(function()
+			print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
+		end)
 		-- Pass 36 round 14: guard the walker loop condition inside pcall.
 		local okLoopOn, isLoopOn = pcall(function()
 			if cfg.loop and loopPath then
@@ -960,7 +976,10 @@ function TownFolk.start()
 			humans += 1
 		end
 	end
-	print(string.format("[Folk] %d people built on stock R6, %d Humanoids, %d parts", built, humans, #list))
+	-- Pass 35 round 06: guard the final summary print inside pcall.
+	pcall(function()
+		print(string.format("[Folk] %d people built on stock R6, %d Humanoids, %d parts", built, humans, #list))
+	end)
 end
 
 TownFolk.FOLK = FOLK

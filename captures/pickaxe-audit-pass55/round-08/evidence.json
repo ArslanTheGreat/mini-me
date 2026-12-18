@@ -1,0 +1,21 @@
+{
+  "pass": 55,
+  "round": 8,
+  "status": "TEST ONLY",
+  "title": "ToolUse.start guards a non-Instance folder child",
+  "fault": "ToolUse.start called IsA and Destroy on the remotes folder child from FindFirstChild without checking it was an Instance, so a non-Instance folder errored startup.",
+  "fix": "ToolUse.start now clears a non-Instance folder child to nil before the Folder check and rebuilds the folder.",
+  "pass_note": "Pass 55 was free on newest main `990605646` after pass 54 closed; no pass was overwritten. Fix commit `2e3f1f063`.",
+  "proof_dir": "captures/pickaxe-audit-pass55/round-08",
+  "test": "scripts/test/test_pickaxe_pass55_round08.py",
+  "source": "projects/hidden-gems-beta/src/server/ToolUse.luau",
+  "map_copy": "projects/hidden-gems/Server/ToolUse.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass55_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1576 tests in 1.556s OK (skipped=227)",
+  "commit": "2e3f1f063",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

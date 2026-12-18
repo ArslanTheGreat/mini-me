@@ -120,7 +120,16 @@ local function holdTime(character): number?
 	local hold = player:GetAttribute("HG_SwingHold")
 	local state = active[character]
 	if hold == true then
-		return state and state.contactTime or PickaxeClip.CONTACT_TIME
+		-- Pass 55 round 03: malformed active contactTime or CONTACT_TIME must not reach the hold return.
+		local contact = state and state.contactTime
+		if type(contact) ~= "number" or contact ~= contact or contact < 0 or math.abs(contact) == math.huge then
+			contact = PickaxeClip.CONTACT_TIME
+		end
+		if type(contact) ~= "number" or contact ~= contact or contact < 0 or math.abs(contact) == math.huge then
+			PickaxeClip.CONTACT_TIME = 7 / 30
+			contact = PickaxeClip.CONTACT_TIME
+		end
+		return contact
 	end
 	-- Pass 27 round 14: a non-finite hold time must not pin the proof pose at the clip end.
 	if type(hold) == "number" and hold == hold and hold >= 0 and math.abs(hold) ~= math.huge then
@@ -201,6 +210,13 @@ local function fireImpact(character, state)
 	end
 	if state.kind ~= nil and type(state.kind) ~= "string" then
 		state.kind = nil
+	end
+	-- Pass 55 round 05: malformed source or startedWall must not reach %s, SetAttribute or subtraction.
+	if type(state.source) ~= "string" then
+		state.source = "swing"
+	end
+	if state.startedWall ~= nil and (type(state.startedWall) ~= "number" or state.startedWall ~= state.startedWall or math.abs(state.startedWall) == math.huge) then
+		state.startedWall = nil
 	end
 	-- Pass 9 round 7: under lag the elapsed clock can jump past contact; report contact time, not the late frame.
 	local contactAt = state.contactTime or PickaxeClip.CONTACT_TIME
@@ -526,6 +542,13 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	character:SetAttribute("HG_SwingFrames", strike.frames)
 	character:SetAttribute("HG_SwingHoldFrames", strike.holdFrames)
 	character:SetAttribute("HG_SwingStageFrames", strike.totalFrames)
+	-- Pass 55 round 04: malformed pattern totals must not reach the character attributes.
+	if type(PickaxeClip.PATTERN_TOTAL_FRAMES) ~= "number" or PickaxeClip.PATTERN_TOTAL_FRAMES ~= PickaxeClip.PATTERN_TOTAL_FRAMES or math.abs(PickaxeClip.PATTERN_TOTAL_FRAMES) == math.huge then
+		PickaxeClip.PATTERN_TOTAL_FRAMES = 20
+	end
+	if type(PickaxeClip.PATTERN_TOTAL_SECONDS) ~= "number" or PickaxeClip.PATTERN_TOTAL_SECONDS ~= PickaxeClip.PATTERN_TOTAL_SECONDS or math.abs(PickaxeClip.PATTERN_TOTAL_SECONDS) == math.huge then
+		PickaxeClip.PATTERN_TOTAL_SECONDS = 20 / 30
+	end
 	character:SetAttribute("HG_ComboTotalFrames", PickaxeClip.PATTERN_TOTAL_FRAMES)
 	character:SetAttribute("HG_ComboTotalSeconds", PickaxeClip.PATTERN_TOTAL_SECONDS)
 	character:SetAttribute("HG_SwingStartWall", startedWall)
@@ -802,6 +825,10 @@ function PickaxeSwing.faceAim(character, aim): boolean
 		return false
 	end
 	local root = character:FindFirstChild("HumanoidRootPart")
+	-- Pass 55 round 02: a non-Instance HumanoidRootPart child must not call :IsA.
+	if root ~= nil and typeof(root) ~= "Instance" then
+		root = nil
+	end
 	if not root or not root:IsA("BasePart") then
 		return false
 	end

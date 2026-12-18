@@ -87,6 +87,13 @@ for i, row in ipairs(Ladder.rows) do
 	if type(row.glimmer) ~= "number" or row.glimmer ~= row.glimmer or math.abs(row.glimmer) == math.huge or row.glimmer < 0 then
 		row.glimmer = 0
 	end
+	-- Pass 55 round 01: non-string ladder keys and names must not reach the tier record.
+	if type(row.key) ~= "string" then
+		row.key = ""
+	end
+	if type(row.name) ~= "string" then
+		row.name = ""
+	end
 	PickaxeTiers.tiers[i] = {
 		key = row.key,
 		pick = i,

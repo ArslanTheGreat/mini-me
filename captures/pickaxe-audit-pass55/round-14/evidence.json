@@ -1,0 +1,21 @@
+{
+  "pass": 55,
+  "round": 14,
+  "status": "TEST ONLY",
+  "title": "PickaxeCarry.attach guards a non-Instance Handle child",
+  "fault": "PickaxeCarry.attach called IsA on the Handle child from FindFirstChild without checking it was an Instance, so a non-Instance handle errored the shoulder carry attach.",
+  "fix": "PickaxeCarry.attach now clears a non-Instance Handle child to nil before IsA.",
+  "pass_note": "Pass 55 was free on newest main `990605646` after pass 54 closed; no pass was overwritten. Fix commit `2e3f1f063`.",
+  "proof_dir": "captures/pickaxe-audit-pass55/round-14",
+  "test": "scripts/test/test_pickaxe_pass55_round14.py",
+  "source": "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+  "map_copy": "projects/hidden-gems/Client/PickaxeCarry.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass55_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1576 tests in 1.556s OK (skipped=227)",
+  "commit": "2e3f1f063",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}

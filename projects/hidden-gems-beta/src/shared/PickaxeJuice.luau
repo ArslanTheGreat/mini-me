@@ -235,6 +235,18 @@ PickaxeJuice.CONFIG = {
 	weakSpotGrow = 0.05,
 	weakSpotTint = 0.12,
 	breakShadeDrop = 0.06,
+
+	-- Pickaxe feel pass 62: separate break dust pool, break/weak-spot contrast, slash rim/lead white.
+	breakDustTint = 0.18,
+	oreBreakDustWarm = 0.12,
+	breakDustWhite = 0.06,
+	breakShadeEdge = 0.12,
+	breakShadeTier = 0.10,
+	weakSpotWhite = 0.22,
+	weakSpotTierTint = 0.08,
+	weakSpotHold = 0.18,
+	slashRimWhite = 0.04,
+	slashLeadWhite = 0.05,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the

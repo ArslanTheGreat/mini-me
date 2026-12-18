@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R11 slash rim reads brighter on dark rock</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG slashRimWhite 0.04; slash mixes the outer rim 4% toward warm white 255,248,232 after the rim heat mix.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 62 - rim only hot colour</text>
+            <rect x="20" y="50" width="290" height="130" rx="8" fill="#10141b"/>
+      <path d="M194 53 A84 84 0 0 1 194 211" fill="none" stroke="#ffb45e" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+      <text x="20" y="196" fill="#9aa4b2">rim warms to hot colour only</text>
+
+      <text x="12" y="218" fill="#9aa4b2">no white on rim</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 62 - 4% white on rim</text>
+            <rect x="20" y="50" width="290" height="130" rx="8" fill="#10141b"/>
+      <path d="M194 53 A84 84 0 0 1 194 211" fill="none" stroke="#ffd79a" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+      <path d="M204 58 A84 84 0 0 1 204 206" fill="none" stroke="#fff8e8" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+      <text x="20" y="196" fill="#8fd694">rim * rimWhite 0.04 toward 255,248,232</text>
+
+      <text x="12" y="218" fill="#9aa4b2">outer rim mixes a touch toward white</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Crescent still lasts slashSeconds 1.0.</text>
+      <text x="18" y="86">Still one slash per swing.</text>
+      <text x="18" y="108">Rim only: uses rim = abs(t - 0.5) * 2.</text>
+      <text x="18" y="130">No Trail, Aura or Attachment.</text>
+      <text x="18" y="152">Core and lead whites stay separate.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">outer edge reads on dark rock without a white blob</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: slash outer edge is slightly brighter with a clear rim line on dark rock</text>  </g>
+</svg>
