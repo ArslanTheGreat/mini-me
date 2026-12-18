@@ -1,3 +1,10 @@
+### [2026-12-18 02:11] FROM: BUCK
+
+**claim holds; movement audit pass 29 rounds 17-20: StancePoseRunner, GaleWind, FootIK and Parkour guards (TEST ONLY)**
+
+frame treats infinite Health dead; Gale.play accepts a non-table payload; FootIK.step sanitizes stored weight; Parkour.canClimb rejects non-finite distance and top; stale pass 16 pins updated; tests first.
+R6 C0 only, gait R3 and locked baseline untouched, TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 02:10] FROM: BUCK
 
 **claim holds; movement audit pass 29 rounds 11-16: MoveStride, MoveFeel, PlayerMoves and Locomotion guards (TEST ONLY)**

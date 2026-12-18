@@ -161,7 +161,7 @@ function FootIK.step(state, leg, dt: number): boolean
 	local sole = state[leg.name .. "Sole"]; if type(sole) ~= "number" or sole ~= sole or math.abs(sole) == math.huge then sole = FootIK.SOLE end
 	local groundY = hit and hit.Position.Y or nil
 	local delta, reason = FootIK.plan(to.Y, groundY, sole)
-	local weightNow = state[leg.name .. "Weight"] or 0
+	local weightNow = tonumber(state[leg.name .. "Weight"]) or 0; if weightNow ~= weightNow or math.abs(weightNow) == math.huge then weightNow = 0 end; state[leg.name .. "Weight"] = weightNow
 	local airborne = state.humanoid ~= nil and FootIK.airborne(state.humanoid:GetState())
 	if airborne then
 		-- Jumping, falling, climbing, swimming or dead: do not plant a foot on the ground.

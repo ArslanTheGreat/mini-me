@@ -184,14 +184,14 @@ function Parkour.canClimb(wall): boolean
 	if nx ~= nx or ny ~= ny or nz ~= nz or math.abs(nx) == math.huge or math.abs(ny) == math.huge or math.abs(nz) == math.huge then return false end
 	if nx * nx + ny * ny + nz * nz < 1e-12 then return false end
 	local distance = tonumber(wall.distance)
-	if distance == nil or distance < 0 or distance > C.reach + 1e-6 then
+	if distance == nil or distance ~= distance or math.abs(distance) == math.huge or distance < 0 or distance > C.reach + 1e-6 then
 		return false
 	end
 	if Parkour.wallTilt(wall) > C.maxTilt + 1e-6 then
 		return false
 	end
 	local top = tonumber(wall.top)
-	if top == nil or top <= 0 or top > C.maxTop + 1e-6 then
+	if top == nil or top ~= top or math.abs(top) == math.huge or top <= 0 or top > C.maxTop + 1e-6 then
 		return false
 	end
 	return true

@@ -212,7 +212,7 @@ local function frame(_dt)
 		end
 	end
 	local humanoid = state.humanoid
-	if not humanoid or not humanoid.Parent or (type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or humanoid.Health <= 0) or humanoid.Sit == true or humanoid.PlatformStand == true then
+	if not humanoid or not humanoid.Parent or (type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or math.abs(humanoid.Health) == math.huge or humanoid.Health <= 0) or humanoid.Sit == true or humanoid.PlatformStand == true then
 		if state.active then
 			restorePose(state)
 		end
