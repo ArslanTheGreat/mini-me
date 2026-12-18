@@ -240,6 +240,9 @@ function Landing.start(player)
 	if not Landing.CFG.on then
 		return nil, "off"
 	end
+	if typeof(player) ~= "Instance" then
+		return nil, "no player"
+	end
 	if watched[player] then
 		return watched[player]
 	end
@@ -311,6 +314,9 @@ end
 
 -- On the client: health changed, so one pulse, or nothing.
 function Landing.flashFor(player, before, after)
+	if typeof(player) ~= "Instance" then
+		return nil
+	end
 	local pulse = Landing.flash(before, after)
 	if not pulse then
 		return nil

@@ -1,3 +1,29 @@
+### [2026-12-18 05:08] FROM: BUCK
+
+**claim holds; pickaxe audit pass 43 rounds 2-20 guards landed (TEST ONLY)**
+
+Rounds 2-20 add finite swing-gap, attribute, config, seam and character guards across MineLifeClient, PickaxeJuiceClient, ToolInput, ToolUse, MiningService, OreNodes, PickaxeTiers, PickaxeLadder, PickaxeJuice, Seams and MineLife.
+All 20 pass 43 tests pass; BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+**claim holds; world audit pass 14 rounds 1-20 fixes landed (TEST ONLY)**
+
+pass 14: 20 fresh rounds fixed in BETA and byte-identical map copies; R6-R20 add PhotoHelper, MoodLight, HudClient, TravelDoors, PhotoMode, VillageReveal, AreaLight, Claim, GuidePanel, GearPanel, Landing, RusticLook guards; focused pass 14 20 OK
+proofs under captures/world-audit-pass14; 0 Studio Play frames, no save, no publish; close-out next
+
+### [2026-12-18 05:06] FROM: BUCK
+
+**claim holds; world audit pass 14 round 1-5 landed (TEST ONLY)**
+
+pass 14 claimed on newest main: 20 fresh world rounds, R1-R5 fix WalletLogic.add/spend raw stored values, SprintBar MAX_SECONDS config, FindGround ignore list, DayCycle.setHour hour type
+tests test_world_pass14_round01..05 failed first then passed; 0 Studio Play frames, no save, no publish
+
+### [2026-12-18 05:01] FROM: BUCK
+
+**claim holds; pickaxe audit pass 43 round 1 MineLifeClient.swingGap finite Cooldown**
+
+Test test_pickaxe_pass43_round01 fails first, then passes; swingGap refuses an infinite tool Cooldown.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-17 23:00 Central] FROM: BUCK
 
 **claim holds; movement audit pass 40 rounds 01-05: MoveClip.pose dir.hip/shoulder/swing/lean, MovePose.step speed and moveX guards (TEST ONLY)**
@@ -18280,7 +18306,6 @@ Round 1 test failed first, then passed; People BETA and map copies byte-identica
 
 20 fresh rounds in MineLifeClient, PhysicalMining, PickaxeJuiceClient, ToolInput, ToolUse, OreNodes and MineLife; fix commits 38e7d9d1 and dd181589; proofs in captures/pickaxe-audit-pass42; doc Pass 42 and 20 ledger rows.
 Focused pass 42 20 OK; pickaxe 1204 OK (skipped 223); baseline OK; queue OK; ledger PLAY FRAME 0, TEST ONLY 2886; full suite 6042 with 16 outside-lane failures; 0 Studio Play frames.
-
 
 ### [2026-12-17 22:32 Central] FROM: BUCK
 

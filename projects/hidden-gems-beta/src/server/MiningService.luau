@@ -71,6 +71,10 @@ function MiningService.isFull(player)
 end
 
 function MiningService.addCores(player, core)
+	-- Pass 43 round 8: a non-Instance player must not reach profile or Save.
+	if typeof(player) ~= "Instance" then
+		return nil, "bad player"
+	end
 	-- Pass 9 round 16: only a real core table may enter the bag; nil must not report "full" or save.
 	if type(core) ~= "table" or type(core.label) ~= "string" then
 		return nil, "bad core"
@@ -87,6 +91,10 @@ function MiningService.addCores(player, core)
 end
 
 function MiningService.takeCores(player, n)
+	-- Pass 43 round 9: a non-Instance player must not reach profile or Save.
+	if typeof(player) ~= "Instance" then
+		return nil
+	end
 	local list = MiningService.cores(player)
 	-- Pass 29 round 18: a non-number, non-string count must not be passed to tonumber.
 	if type(n) ~= "number" and type(n) ~= "string" then
@@ -212,6 +220,14 @@ local function setSpent(model, spent)
 end
 
 local function onPrompt(player, model, quiet)
+	-- Pass 43 round 11: a non-Instance player must not reach Save.profile or toast.
+	if typeof(player) ~= "Instance" then
+		return
+	end
+	-- Pass 43 round 12: a non-Instance model must not be read or stamped.
+	if typeof(model) ~= "Instance" then
+		return
+	end
 	local s = nodeState(model)
 	rememberLook(model, s)
 	if s.respawnAt > os.clock() then
@@ -435,6 +451,10 @@ end
 -- Pass 12 round 2: put a seam back in play when a deferred rush payout fails, so the player
 -- gets the prompt back instead of facing a spent seam with a disabled prompt and no retry.
 function MiningService.rearm(model)
+	-- Pass 43 round 10: a non-Instance model must not be stamped.
+	if typeof(model) ~= "Instance" then
+		return
+	end
 	local s = nodeState(model)
 	s.respawnAt = 0
 	s.hits = {}

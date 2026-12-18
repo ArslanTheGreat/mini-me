@@ -138,6 +138,10 @@ function PickaxeJuice.on(name: string): boolean
 	if type(name) ~= "string" then
 		return false
 	end
+	-- Pass 43 round 17: a non-table CONFIG must not be indexed.
+	if type(PickaxeJuice.CONFIG) ~= "table" then
+		return false
+	end
 	if not PickaxeJuice.CONFIG.enabled then
 		return false
 	end

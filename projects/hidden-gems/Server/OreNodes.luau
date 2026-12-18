@@ -41,7 +41,12 @@ function OreNodes.letter(index: number): string
 		return "I"
 	end
 	local at = ((math.max(1, n) - 1) % #letters) + 1
-	return letters[at]
+	-- Pass 43 round 13: a non-string or missing letter entry must read as I.
+	local picked = letters[at]
+	if type(picked) ~= "string" or picked == "" then
+		return "I"
+	end
+	return picked
 end
 
 -- One letter, as a number. Bad input reads as I, never as an error.

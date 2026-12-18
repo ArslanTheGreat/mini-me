@@ -214,6 +214,10 @@ function MineLife.playerHit(player: Player, model: Model, amount: number?)
 	end
 	-- Pass 5 round 7: a dead player cannot hit a creature through the public hook.
 	local ch = player and player.Character
+	-- Pass 43 round 20: a non-Instance character must not be walked for a Humanoid.
+	if ch ~= nil and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	if ch and (not hum or (type(hum.Health) == "number" and hum.Health <= 0)) then
 		return false, "dead player"

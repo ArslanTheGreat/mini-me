@@ -537,13 +537,20 @@ end
 local function swingGap(): number
 	local tool = toolOnCharacter()
 	local fromTool = tool and tool:GetAttribute("Cooldown")
-	if type(fromTool) == "number" and fromTool > 0 then
+	-- Pass 43 round 1: an infinite tool Cooldown must not freeze the swing gap.
+	if type(fromTool) == "number" and fromTool == fromTool and fromTool > 0 and math.abs(fromTool) ~= math.huge then
 		return fromTool
 	end
 	local record = PickaxeTiers.forPick(pickTier())
 	local gap = record and record.gap
-	if type(gap) == "number" and gap > 0 then
+	-- Pass 43 round 2: a NaN or infinite tier gap must not reach the swing cooldown.
+	if type(gap) == "number" and gap == gap and gap > 0 and math.abs(gap) ~= math.huge then
 		return gap
+	end
+	-- Pass 43 round 3: a non-number, NaN or non-positive HIT_INTERVAL must fall back to 0.66.
+	local base = PickaxeTiers.HIT_INTERVAL
+	if type(base) ~= "number" or base ~= base or base <= 0 or math.abs(base) == math.huge then
+		return 0.66
 	end
 	return PickaxeTiers.HIT_INTERVAL or 0.66
 end

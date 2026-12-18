@@ -160,8 +160,11 @@ function Light.start()
 	local seamSum, seamN = Vector3.new(0, 0, 0), 0
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") and string.find(string.lower(d.Name), "seam_vault") then
-			seamSum += d.Position
-			seamN += 1
+			local sp = d.Position
+			if sp.X == sp.X and sp.Y == sp.Y and sp.Z == sp.Z and math.abs(sp.X) ~= math.huge and math.abs(sp.Y) ~= math.huge and math.abs(sp.Z) ~= math.huge then
+				seamSum += sp
+				seamN += 1
+			end
 		end
 	end
 	local bottom = (seamN > 0) and (seamSum / seamN) or Vector3.new(4348, -114, 1143)

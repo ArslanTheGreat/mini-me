@@ -52,7 +52,11 @@ function WalletLogic.add(wallet: { [string]: number }, kind: string, amount: num
 	if type(amount) ~= "number" or amount ~= amount or amount == math.huge or amount == -math.huge or amount <= 0 then
 		return false, wallet[kind] or 0
 	end
-	wallet[kind] = (wallet[kind] or 0) + math.floor(amount)
+	local current = wallet[kind]
+	if type(current) ~= "number" or current ~= current or current == math.huge or current == -math.huge or current < 0 then
+		current = 0
+	end
+	wallet[kind] = math.floor(current) + math.floor(amount)
 	return true, wallet[kind]
 end
 
@@ -67,14 +71,18 @@ function WalletLogic.spend(wallet: { [string]: number }, kind: string, amount: n
 	if type(amount) ~= "number" or amount ~= amount or amount == math.huge or amount == -math.huge or amount <= 0 then
 		return false, wallet[kind] or 0
 	end
+	local current = wallet[kind]
+	if type(current) ~= "number" or current ~= current or current == math.huge or current == -math.huge or current < 0 then
+		return false, 0
+	end
 	local cost = math.floor(amount)
 	if cost <= 0 then
-		return false, wallet[kind] or 0
+		return false, current
 	end
-	if (wallet[kind] or 0) < cost then
-		return false, wallet[kind] or 0
+	if current < cost then
+		return false, current
 	end
-	wallet[kind] = wallet[kind] - cost
+	wallet[kind] = current - cost
 	return true, wallet[kind]
 end
 

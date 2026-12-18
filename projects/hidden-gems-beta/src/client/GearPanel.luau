@@ -238,7 +238,7 @@ local function bindCamera()
 		viewportConnection = nil
 	end
 	boundCamera = camera
-	if camera then
+	if camera and camera.GetPropertyChangedSignal then
 		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
 	end
 	layout()
