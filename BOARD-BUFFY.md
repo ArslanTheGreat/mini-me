@@ -1,5 +1,11 @@
 ### [2026-12-18 02:22 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 16: back spine line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round16.py` failed first then passed; BETA fix: a quiet 1 px neutral stone Back spine line now runs down the floating card back at 0.14. Map copy matches; proof `captures/card-audit-pass12/round-16/proof.md`. 0 Studio Play frames; passes 1-11 untouched; card holder, billboard size, trail and B toggle untouched; cardsOn stays false.
+
+### [2026-12-18 02:22 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 15: back drop top line (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round15.py` failed first then passed; BETA fix: a 1 px neutral stone Back drop top line now sits inside the floating card back drop. Map copy matches; proof `captures/card-audit-pass12/round-15/proof.md`. 0 Studio Play frames; passes 1-11 untouched; card holder, billboard size, trail and B toggle untouched; cardsOn stays false.
