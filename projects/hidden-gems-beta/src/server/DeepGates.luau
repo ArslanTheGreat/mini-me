@@ -34,6 +34,9 @@ local function saveToast(player: Player, text: string)
 	if typeof(player) ~= "Instance" or type(text) ~= "string" then
 		return
 	end
+	if not player:IsA("Player") then
+		return
+	end
 	local ok, Save = pcall(function()
 		return require(script.Parent:WaitForChild("Save", 5))
 	end)
@@ -66,6 +69,9 @@ local function travel(player: Player, promptName: string)
 		return
 	end
 	local character = player.Character
+	if character ~= nil and typeof(character) ~= "Instance" then
+		return
+	end
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not root or not root:IsA("BasePart") or not humanoid or humanoid.Health <= 0 then

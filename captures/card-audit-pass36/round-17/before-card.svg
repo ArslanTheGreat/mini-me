@@ -1,18 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="568" viewBox="0 0 320 568">
-<rect width="320" height="568" fill="#141216"/>
-<rect x="52" y="26" width="216" height="315" rx="8" fill="#211b18" stroke="#baaf9e" stroke-width="2"/>
-<rect x="64" y="38" width="192" height="56" fill="#2b2521"/>
-<rect x="74" y="52" width="172" height="32" fill="#171310" stroke="#6e675c"/>
-<rect x="68" y="102" width="184" height="120" fill="#3a312c" stroke="#171310"/>
-<rect x="74" y="228" width="172" height="16" fill="#171310" stroke="#6e675c"/>
-<rect x="74" y="248" width="172" height="14" fill="#171310" stroke="#6e675c"/>
-<rect x="68" y="264" width="92" height="38" fill="#171310" stroke="#6e675c"/>
-<rect x="68" y="304" width="184" height="26" fill="#171310" stroke="#6e675c"/>
-<rect x="48" y="352" width="224" height="148" rx="8" fill="#211b18" stroke="#6e675c" stroke-width="2"/>
-<rect x="62" y="362" width="148" height="18" fill="#171310" stroke="#6e675c"/>
-<rect x="240" y="362" width="22" height="18" fill="#2b2521" stroke="#6e675c"/>
-<rect x="62" y="390" width="192" height="70" fill="#171310" stroke="#6e675c"/>
-<rect x="62" y="468" width="192" height="20" fill="#171310" stroke="#6e675c"/>
-<rect x="178" y="516" width="128" height="38" rx="10" fill="#1a161a" stroke="#baaf9e"/>
-<text x="20" y="550" font-family="BuilderSans, sans-serif" font-size="10" fill="#baaf9e">Pass 36 R17: Description strap corner top left (before, synthetic, not Studio Play)</text>
+<rect width="320" height="568" fill="#09080a"/>
+<rect x="12" y="12" width="296" height="26" rx="4" fill="#171310" stroke="#6e675c"/>
+<text x="20" y="30" font-family="Arial, sans-serif" font-size="12" fill="#f6f0e6">Card look pass 36 - round 17 - Rarity strap end left - before (synthetic mockup, NOT Studio Play)</text>
+<rect x="24" y="60" width="24" height="440" rx="8" fill="#12100e" stroke="#6e675c" stroke-width="2"/>
+<rect x="32" y="68" width="8" height="424" rx="6" fill="#f6f0e6" fill-opacity="0.08" stroke="#bab09e" stroke-opacity="0.45"/>
+<text x="40" y="88" font-family="Arial, sans-serif" font-size="11" fill="#bab09e">Rarity strap end left</text>
+<text x="40" y="482" font-family="Arial, sans-serif" font-size="10" fill="#171310">BEFORE - static stone 186,176,158; ink 23,19,16</text>
 </svg>

@@ -1,14 +1,16 @@
-"""Pass 36 round 15: Art inset corner top left."""
+"""Pass 36 round 11: Art base cap left."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass36_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, ART, MAP_ART, 'Art inset corner top left', '\tlocal artInsetCornerTopLeft = frame(art, "Art inset corner top left", UDim2.fromOffset(3, 3), UDim2.fromOffset(2, 2), FRAME_RIM)\n\tartInsetCornerTopLeft.BackgroundTransparency = 0.55\n\tartInsetCornerTopLeft.ZIndex = 4', 'local artInsetBottom = frame(art, "Art inset bottom"', 'local artInsetLine = Instance.new("UIStroke")')
+        check_pin(self, ART, MAP_ART, 'Art base cap left', 'Art base cap left', 'artBase.ZIndex = 3', 'local tokenBacking = frame')
 
 
 if __name__ == "__main__":

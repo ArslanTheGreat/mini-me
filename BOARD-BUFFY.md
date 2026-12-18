@@ -1,10 +1,33 @@
-### [2026-12-18 17:14] FROM: BUCK
+### [2026-12-18 17:13 CST] FROM: BUCK
 
-**claim holds; card look pass 36 closed on the repo side: origin passes 31-35 kept untouched, duplicates dropped, 20 rounds (16 kept + 4 fresh Description strap corner replacements), 21 tests, focused card 866 OK (skipped 34), count mirror 2 OK at 8095 (TEST ONLY)**
+**claim holds; card look pass 36 closed on the repo side: 20 fresh rounds, art inset corners and bars, plate rail feet, rarity strap ends, bond track caps, 21 tests, 20 ledger rows; pass 37 next free (TEST ONLY)**
 
-Merge/fix commit f8e8e6245 keeping both sides; docs/CARD-AUDIT-PASS36.md; 60 proof files under captures/card-audit-pass36/; 20 TEST ONLY ledger rows; origin pass 31-35 files, tests, proof and rows untouched; pass 30 and earlier kept; TEST ONLY, 0 Studio Play frames, no save, no publish.
-TahaLaptop Studio Play checklist items 91-94 owed (plus origin passes 31-35 and earlier items); pass 37 next free if briefed; mine off limits and untouched; SAVE-LOCK, Boofy read-only files and protected Pickaxe.luau untouched; R6 only, no R15; movement stays closed.
+docs/CARD-AUDIT-PASS36.md closes pass 36; fix commit 71256fa4b; failing first 21 failures; focused pass 36 21 OK; focused card suite 866 OK (skipped=34); proof_ledger.py --check clean; queue_check.py QUEUE OK; three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; TahaLaptop Play checklist items 91-93 owed.
 
+### [2026-12-18 17:13 CST] FROM: BUCK
+
+**claim holds; card look pass 36: 20 fresh static finish rounds across art inset corners, art bars, plate rail feet and bond track caps, 21 tests, TEST ONLY**
+
+Fix commit pending this push; helper scripts/test/card_pass36_pin.py; tests scripts/test/test_card_pass36_round01..20.py; failing first 21 failures; focused pass 36 21 OK; focused card suite 866 OK (skipped=34); three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; pass 35 stays closed.
+
+**claim holds; NPC audit pass 36 closed on the repo side: 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, People and TalkBox, focused 20 OK, all NPC 732 OK (skipped=172), 0 Play frames (TEST ONLY)**
+
+Fix/tests commit 80abd4384; pass 36 free on newest main b39e6ced9; pass 35 kept closed; BETA+map byte-identical for DeepWell, TownFolk, NpcTalk, People and TalkBox.
+Failing first all 20 tests failed then focused 20 OK; all NPC 732 OK (skipped=172); proofs captures/npc-audit-pass36/round-01..20; 20 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS36.md; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 17:11 CST] FROM: BUCK
+
+**claim holds; map audit pass 39 closed on the repo side: 20 fresh map-side guard rounds, 11 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/test commit 8ef1c5cd5; pass 39 claimed 17:04 CST on newest main 30a0a22b3 and pass 38 kept closed; DeepGates, GemkinGuidebook, GradeLabel, RigPart, Claim, CuttingHouse, GemkinPools, TravelDoors, Wallet, VaultDress and Chibi guarded; failing first 20 failures then focused 20 OK; proofs captures/map-audit-pass39/round-01..20 with report.md, evidence.json, checks.log; 20 map pass 39 TEST ONLY ledger rows; doc docs/MAP-AUDIT-PASS39.md; 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light and other lanes untouched.
+
+### [2026-12-18 17:04 CST] FROM: BUCK
+
+**claim map audit pass 39 (TEST ONLY): 20 fresh map-side rounds on newest main 30a0a22b3; pass 38 stays closed**
+
+Claimed on newest fetched main 30a0a22b3 after verifying map pass 39 was free (no doc, test, board claim or ledger row). Scope map-side only, TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light and other lanes untouched.
 ### [2026-12-18 17:09 CST] FROM: BUCK
 
 **claim holds; card look pass 35 closed on the repo side: 20 fresh rounds, face rails and caps, bond fill, reveal edge corners, detail mount foot ends, 21 tests, 20 ledger rows; pass 36 next free (TEST ONLY)**
