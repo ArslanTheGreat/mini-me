@@ -13,3 +13,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added a 3.0 s `OUTCOME_HOLD` with `outcomeText`/`outcomeUntil`; `draw()` now shows the outcome while the hold is live and clears it after, and the done callback sets the outcome, clears `lastText` and calls `draw()` in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round01.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - UltimateBar tap is refused while the ultimate cinema plays
+
+- **Fault / gap:** The V key checked `not Cinema.playing()`, but the bar's `Press` button called `fire()` directly. Tapping the bar during a running cinematic asked the server to fire again.
+- **Fix:** Added the `if Cinema.playing() then return end` guard at the top of `fire()` before the remote lookup, keeping the V key guard, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round02.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.

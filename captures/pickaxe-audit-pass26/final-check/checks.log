@@ -20,8 +20,8 @@ $ python3 scripts/proof_ledger.py --check
 PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2019 rows
 
 $ python3 scripts/maintain.py --check
-Ran 4916 tests in 87.922s
-FAILED (failures=12, skipped=1871) - 2 count mirror, 2 pickaxe pass 23 pins, 8 outside lane; mirror left to drift-fix chat
+Ran 4916 tests in 90.484s
+FAILED (failures=10, skipped=1871) - 2 pre-existing pickaxe pass 23 pins, 8 outside lane; count mirror tests pass in full suite; no mirror written by pass 26
 
 $ cmp projects/hidden-gems-beta/src vs projects/hidden-gems map copy
 identical (8 changed BETA sources)
