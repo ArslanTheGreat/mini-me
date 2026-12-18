@@ -1210,6 +1210,12 @@ local function slash(at: Vector3, colour: Color3)
 		local centerBand = 1 - math.abs(t - 0.5) * 2
 		arc.Size = Vector3.new(arc.Size.X, arc.Size.Y * (1 + centerBand * centerWidth), arc.Size.Z)
 		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
+		-- Pickaxe feel pass 66 round 09: the middle of the slash bows toward the camera so the crescent reads as a curve, not a flat bar.
+		local slashCrescentBow = math.clamp(finiteNumber(CONFIG.slashCrescentBow, 0.05), 0, 0.2)
+		arc.CFrame = arc.CFrame - look * (math.sin(math.pi * t) * slashCrescentBow)
+		-- Pickaxe feel pass 66 round 10: the bowed middle of the crescent is a little deeper so the arc reads fuller.
+		local slashCrescentBelly = math.clamp(finiteNumber(CONFIG.slashCrescentBelly, 0.06), 0, 0.25)
+		arc.Size = Vector3.new(arc.Size.X, arc.Size.Y, arc.Size.Z * (1 + math.sin(math.pi * t) * slashCrescentBelly))
 		-- Pickaxe feel pass 58 round 07: the trailing slash edge lifts slightly as it lingers.
 		local tailLift = math.clamp(finiteNumber(CONFIG.slashTailLift, 0.07), 0, 0.25)
 		arc.CFrame = arc.CFrame + Vector3.new(0, (1 - t) * tailLift, 0)
@@ -1251,6 +1257,12 @@ local function slash(at: Vector3, colour: Color3)
 		-- Pickaxe feel pass 61 round 06: the slash core mixes a touch toward white so it reads clean on dark rock.
 		local coreWhite = math.clamp(finiteNumber(CONFIG.slashCoreWhite, 0.05), 0, 0.2)
 		arc.Color = arc.Color:Lerp(Color3.fromRGB(255, 248, 232), coreBand * coreWhite)
+		-- Pickaxe feel pass 66 round 11: the bowed centre of the crescent catches a little warm light.
+		local bowWhite = math.clamp(finiteNumber(CONFIG.slashBowWhite, 0.03), 0, 0.2)
+		arc.Color = arc.Color:Lerp(Color3.fromRGB(255, 248, 232), bendBand * bowWhite)
+		-- Pickaxe feel pass 66 round 12: the bowed centre also warms slightly toward the hot hit colour.
+		local bowHeat = math.clamp(finiteNumber(CONFIG.slashBowHeat, 0.04), 0, 0.2)
+		arc.Color = arc.Color:Lerp(hotColour, bendBand * bowHeat)
 		arc.Transparency = math.max(0.02, arc.Transparency - coreGlow * coreBand)
 		-- Pickaxe feel pass 60 round 06: the slash crest band glints a touch brighter as it lingers.
 		local crestGlint = math.clamp(finiteNumber(CONFIG.slashCrestGlint, 0.06), 0, 0.2)
@@ -3038,8 +3050,53 @@ local function weakSpot(at: Vector3, colour: Color3, seam, breakingHit: boolean)
 	end
 	local needHits = math.clamp(math.floor(finiteNumber(CONFIG.weakSpotHits, 2)), 1, 6)
 	if count < needHits then
-		part.Transparency = 1
-		part.CFrame = PARK
+		-- Pickaxe feel pass 66 round 01: the first hit on a seam flashes a small warm chip at the hit point so hit one reads stronger than a plain hit with no cue.
+		local firstSeconds = math.clamp(finiteNumber(CONFIG.firstSeamChipSeconds, 0.18), 0.08, 0.4)
+		local firstSize = math.clamp(finiteNumber(CONFIG.firstSeamChipSize, 0.19), 0.08, 0.6)
+		local chipColour = if typeof(CONFIG.weakSpotColour) == "Color3" then CONFIG.weakSpotColour else Color3.fromRGB(255, 250, 224)
+		-- Pickaxe feel pass 66 round 02: the chip picks up a little of the hit colour.
+		local chipTint = math.clamp(finiteNumber(CONFIG.firstSeamChipTint, 0.12), 0, 0.4)
+		if typeof(colour) == "Color3" then
+			chipColour = chipColour:Lerp(colour, chipTint)
+		end
+		-- Pickaxe feel pass 66 round 03: a white core keeps the chip bright on dark rock.
+		local chipWhite = math.clamp(finiteNumber(CONFIG.firstSeamChipWhite, 0.30), 0, 0.6)
+		chipColour = chipColour:Lerp(Color3.fromRGB(255, 255, 255), chipWhite)
+		-- Pickaxe feel pass 66 round 08: dark flat Slate tiers add a small tier hint so the chip reads on obsidian and uranium.
+		if isDarkTier() then
+			local darkHint = math.clamp(finiteNumber(CONFIG.firstSeamChipDarkHint, 0.05), 0, 0.2)
+			chipColour = chipColour:Lerp(profileNow().glow, darkHint)
+		end
+		-- Pickaxe feel pass 66 round 04: the chip pops a little larger as it fades so it reads as a struck flake.
+		local chipGrow = math.clamp(finiteNumber(CONFIG.firstSeamChipGrow, 1.55), 1, 2.2)
+		-- Pickaxe feel pass 66 round 05: the chip sits slightly above the hit point so it clears the seam face.
+		local chipLift = math.clamp(finiteNumber(CONFIG.firstSeamChipLift, 0.06), 0, 0.25)
+		-- Pickaxe feel pass 66 round 06: the chip starts close to opaque so it reads for its short life.
+		local chipAlpha = math.clamp(finiteNumber(CONFIG.firstSeamChipAlpha, 0.06), 0, 0.5)
+		-- Pickaxe feel pass 66 round 07: cap the chip and its cleanup so it clears before a fast second hit.
+		local chipPad = math.clamp(finiteNumber(CONFIG.firstSeamChipPad, 0.05), 0, 0.2)
+		local chipMaxLife = math.clamp(finiteNumber(CONFIG.firstSeamChipMaxLife, 0.55), 0.2, 0.9)
+		local chipSeconds = math.min(firstSeconds, math.max(0.04, chipMaxLife - chipPad))
+		local chipDims = Vector3.new(firstSize, firstSize, firstSize)
+		part.Size = chipDims
+		part.CFrame = CFrame.new(at + Vector3.new(0, chipLift, 0))
+		part.Color = chipColour
+		part.Transparency = chipAlpha
+		slot.tween = TweenService:Create(part, TweenInfo.new(chipSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Size = Vector3.new(firstSize * chipGrow, firstSize * chipGrow, firstSize * chipGrow),
+			Transparency = 1,
+		})
+		slot.tween:Play()
+		task.delay(chipSeconds + chipPad, function()
+			if slot.token == token and part.Parent and slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			if slot.token == token and part.Parent then
+				part.Transparency = 1
+				part.CFrame = PARK
+			end
+		end)
 		return
 	end
 	if type(CONFIG.weakSpotSeconds) ~= "number" and type(CONFIG.weakSpotSeconds) ~= "string" then
@@ -3695,5 +3752,6 @@ print("[Juice] feel pass 62 ready: separate break dust pool, break dust tint/war
 print("[Juice] feel pass 63 ready: weak spot tier boost/edge white, shade tier boost/ore warm/hold, break dust tier tint/hold, ore flag full flash, impact dust warm/white, slash tail white")
 print("[Juice] feel pass 64 ready: tier calm mixes, hold caps and weak spot life cap, ore flag cleared on hit start and tool swap, seam dust calm, ore dust calm")
 print("[Juice] feel pass 65 ready: dark tier hint restored on obsidian and uranium, short hold beats read, weak spot clears before fast swing, star ring crack and impact dust carry tier hint")
+print("[Juice] feel pass 66 ready: first seam hit chip reads stronger, slash crescent bows and catches warm light at its centre")
 
 return "PickaxeJuiceClient ready"
