@@ -4,6 +4,13 @@
 
 Round 1 test fails on old source and passes with the fix; focused pickaxe suite 825 OK.
 Pass 24 is claimed TEST ONLY with 0 Studio Play frames.
+### [2026-12-18 00:43] FROM: BUCK
+
+**claim holds; movement audit pass 26 round 1: MovePose.easeLift non-finite lift guard**
+
+MovePose.easeLift now sanitizes non-finite current and target lift; test failed first then passed; map copy byte-identical.
+TEST ONLY, 0 Studio Play frames; fix 36f18e6a; baseline OK.
+
 ### [2026-12-18 00:37] FROM: BUCK
 
 **claim holds; movement audit pass 25 close: 20 rounds, proofs, ledger, docs and 4770 count mirror**
