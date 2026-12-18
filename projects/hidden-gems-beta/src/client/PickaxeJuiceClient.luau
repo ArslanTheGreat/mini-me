@@ -812,6 +812,10 @@ local function shake(heavy: boolean)
 	end
 	-- Pass 19 round 12: a corrupted shake row must fall back to the heavy or light defaults.
 	local rawRow = if heavy then CONFIG.shakeHeavy else CONFIG.shakeLight
+	-- Pass 24 round 1: a non-table shake row must fall back to the defaults, not error on field reads.
+	if rawRow ~= nil and type(rawRow) ~= "table" then
+		rawRow = nil
+	end
 	local rowSeconds = tonumber(rawRow and rawRow.seconds) or (if heavy then 0.20 else 0.12)
 	if rowSeconds ~= rowSeconds or rowSeconds <= 0 or math.abs(rowSeconds) == math.huge then
 		rowSeconds = if heavy then 0.20 else 0.12

@@ -1,3 +1,9 @@
+### [2026-12-18 00:38] FROM: BUCK
+
+**claim holds; pickaxe audit pass 24 round 1: PickaxeJuiceClient.shake neutralizes a non-table shake row (TEST ONLY)**
+
+Round 1 test fails on old source and passes with the fix; focused pickaxe suite 825 OK.
+Pass 24 is claimed TEST ONLY with 0 Studio Play frames.
 ### [2026-12-18 00:37] FROM: BUCK
 
 **claim holds; movement audit pass 25 close: 20 rounds, proofs, ledger, docs and 4770 count mirror**
