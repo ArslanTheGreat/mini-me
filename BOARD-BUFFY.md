@@ -1,3 +1,31 @@
+### [2026-12-17 21:25] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 10-12, 15 and 20: landing strings, gale seconds and landing height guards (TEST ONLY)**
+
+R10 Landing.classify numeric string, R11 Landing.damage numeric string, R12 Landing.flash Health strings, R15 GaleWind.play seconds type, R20 Landing.heightFor numeric string.
+Pass 33 tests 10-12, 15, 20 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 05-07, 09 and 16-17: foot dust, stride and wind guards (TEST ONLY)**
+
+R05 FootDust.step infinite Health, R06 FootDust.step BasePart root, R07 MoveStride.frame infinite Health, R09 SprintWind.follow finite position, R16 FootDust.footAt root, R17 FootDust.landingSurface root.
+Pass 33 tests 05-07, 09, 16-17 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 01, 03-04, 08 and 14: MovePose operand and roundProof value guards (TEST ONLY)**
+
+R01 MovePose.ease operand types, R03 MovePose.shortest operand types, R04 MovePose.turnToward operand types, R08 MovePose.directionOf operand types, R14 MovePose.roundProof value type.
+Pass 33 tests 01, 03-04, 08, 14 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:25] FROM: BUCK
+
+**claim holds; movement audit pass 33 rounds 02, 13, 18-19: stamina seconds and parkour dir, unit and speed guards (TEST ONLY)**
+
+R02 Parkour.step state.dir fallback, R13 SprintStamina.seconds value type, R18 Parkour.unit operand types, R19 Parkour.step input.speed type.
+Pass 33 tests 02, 13, 18-19 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 03:31] FROM: BUCK
 
 **claim holds; pickaxe audit pass 35 rounds 18-20: PhysicalMining core timer config and PickaxeSwing dt raw guards (TEST ONLY)**
