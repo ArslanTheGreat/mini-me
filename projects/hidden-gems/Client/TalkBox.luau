@@ -301,7 +301,7 @@ end
 
 local function build()
 	-- Pass 29 round 01: guard creating, naming and styling the talk screen inside pcall.
-	-- Pass 36 round 01: guard screen creation, naming and config inside pcall.
+	-- Pass 37 round 01: guard screen creation, naming and config inside pcall.
 	local okScreen = pcall(function()
 		screen = Instance.new("ScreenGui")
 		screen.Name = "HG_TalkScreen"
@@ -385,7 +385,7 @@ local function build()
 
 	-- Pass 20 round 13: a thin gold rule under the revealed name separates speaker from dialog.
 	-- Pass 28 round 19: guard the divider rule creation, styling and attachment inside pcall.
-	-- Pass 36 round 02: guard creating, sizing and attaching the speaker rule inside pcall.
+	-- Pass 37 round 02: guard creating, sizing and attaching the speaker rule inside pcall.
 	local okRule = pcall(function()
 		local rule = Instance.new("Frame")
 		rule.Name = "WhoRule"
@@ -430,7 +430,7 @@ local function build()
 
 	-- the one shared close button, 100 x 26, top right, 6 px inside
 	-- Pass 29 round 03: guard building the shared close button inside pcall.
-	-- Pass 36 round 03: guard the shared close button build and z-order write inside pcall.
+	-- Pass 37 round 03: guard the shared close button build and z-order write inside pcall.
 	local okCloseMake, close = pcall(function()
 		local close = CloseButton.make(box)
 		close.ZIndex = 4
@@ -460,7 +460,7 @@ local function build()
 
 	-- the "…" press: the last press of a conversation closes it
 	-- Pass 28 round 20: guard the More button creation, styling and attachment inside pcall.
-	-- Pass 36 round 04: guard creating, configuring and attaching the more button inside pcall.
+	-- Pass 37 round 04: guard creating, configuring and attaching the more button inside pcall.
 	local okMore = pcall(function()
 		more = Instance.new("TextButton")
 		more.Name = "More"
