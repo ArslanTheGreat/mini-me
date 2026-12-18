@@ -149,3 +149,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-18/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round18.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - Stat text finite guard
+
+- **Fault / gap:** statText could format a NaN, infinite or out-of-range level or bond percentage from a bad caller.
+- **Fix:** Clamp level to 0..999 and bondPercent to 0..100 as finite integers before statText formats the line. Fix commit `b4f66eb3e`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-19/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
