@@ -817,6 +817,9 @@ function CardArt.draw(parent, g, opts)
 	local artRankLine = frame(root, "Art rank line", UDim2.fromOffset(6, 88), UDim2.fromOffset(84, 1), rank.colour)
 	artRankLine.BackgroundTransparency = 0.5
 	artRankLine.ZIndex = 4
+	local artHeader = frame(root, "Art header", UDim2.fromOffset(6, 40), UDim2.fromOffset(84, 4), INK)
+	artHeader.BackgroundTransparency = 0.5
+	artHeader.ZIndex = 4
 
 	-- pass 11: four static picture-frame corner brackets inside the art window, like a TCG art border
 	for _, bracket in ipairs({
