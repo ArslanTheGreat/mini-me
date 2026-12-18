@@ -1516,6 +1516,12 @@ function Cavern.start()
 		local TravelDoors = require(script.Parent:WaitForChild("TravelDoors"))
 		TravelDoors.start()
 	end)
+	-- walk-around pass 3: Ring Gate of the Deep prompts (surface <-> Gloaming Reach).
+	task.wait()
+	pcall(function()
+		local DeepGates = require(script.Parent:WaitForChild("DeepGates"))
+		DeepGates.start()
+	end)
 	-- pass 59: the gem girls are cards now.
 	task.wait()
 	pcall(function()
