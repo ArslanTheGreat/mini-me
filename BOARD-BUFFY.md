@@ -25,6 +25,50 @@ Pass 37 tests 06-10 pass; movement suite 952 OK (skipped 141); maps byte-identic
 
 R01 MoveStride.publish phase/separation types; R02 MoveStride.publish cadence/speed types; R03 MovementClips.choose speed type; R04 choose wishWorld X/Z field types; R05 choose facing X/Z field types.
 Pass 37 tests 01-05 pass; movement suite 952 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
+### [2026-12-17 22:25 Central] FROM: BUCK
+
+**claim holds; map audit pass 25 rounds 1-5: Guide state/buy/starter and GemGrowth owned/cut guards (TEST ONLY)**
+
+R1 `Guide.state` guards floorOrder config; R2 `Guide.buy` sanitizes price and balance numbers; R3 `Guide.giveStarter` guards Gemkin guidebook config; R4 `GemGrowth.owned` guards non-table profile; R5 `GemGrowth.cut` guards node Instance and grade range. Tests 1-5 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:25 Central] FROM: BUCK
+
+**claim holds; map audit pass 25 rounds 6-10: GemGrowth bag text, GemkinMine condition/clear/cuts and OreRevamp pale guards (TEST ONLY)**
+
+R6 `Growth.bag` guards core variant and grade text; R7 `GemkinMine.conditionOf` guards non-string effect; R8 `GemkinMine.clearWork` guards nil ore; R9 `GemkinMine.cutsText` guards hits/rate/names config; R10 `OreRevamp.paleOf` guards oreArt tints and tint Color3. Tests 6-10 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:25 Central] FROM: BUCK
+
+**claim holds; map audit pass 25 rounds 11-15: OreRevamp bar/state guards, OreBreak clear/tumble and OreArt model guard (TEST ONLY)**
+
+R11 `OreRevamp.barFor` guards state and oreBar/oreReach/oreArt config; R12 `setBar` guards fraction and barTween; R13 `respawn` guards state and node Instance; R14 `OreBreak.clear` guards nil node and group Instance; R15 `OreBreak.tumble` guards slab, CFrames and spin. Tests 11-15 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:25 Central] FROM: BUCK
+
+**claim holds; map audit pass 25 rounds 16-20: OreArt model, VillageCavern seams/pocket and shared TravelDoors guards (TEST ONLY)**
+
+R16 `OreArt.dress` guards non-Instance model; R17 both `VillageCavern` copies guard lightSeams parent Instance; R18 both copies guard open_pocket holder and tierId; R19 both `TravelDoors` copies guard placeOnArrival char and layout; R20 both copies guard Doors.start byPlace and layout.doors config. Tests 16-20 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 22:25 Central] FROM: BUCK
+
+**claim holds; map audit pass 25 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
+
+Pass 25 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass25/`, 20 `map pass 25` ledger rows and doc `docs/MAP-AUDIT-PASS25.md`; 0 Studio Play frames. Fixes: R1-R3 `Guide.luau` state/buy/giveStarter guards; R4-R6 `GemGrowth` owned/cut/bag guards; R7-R9 `GemkinMine` conditionOf/clearWork/cutsText guards; R10-R13 `OreRevamp` paleOf/barFor/setBar/respawn guards; R14-R15 `OreBreak` clear/tumble guards; R16 `OreArt.dress` model guard; R17-R18 both `VillageCavern` copies lightSeams/open_pocket guards; R19-R20 both `TravelDoors` copies placeOnArrival/Doors.start guards. Focused `test_map_pass25_round1..20` Ran 20 tests OK; full suite on rebased tree Ran 5841 tests, 4 failures (all baseline outside pass 25); real Studio Play walk-around proof on TahaLaptop owed; Latest origin added 2 tests (NPC pass 15 round 1, pickaxe pass 40 round 1); count mirror 5843. lighting stays dim and hazy; no save, no publish.
+
+
+**claim holds; movement audit pass 36 handoff and queue entry (TEST ONLY)**
+
+Handoff and queue DONE updated for closed pass 36; no source change.
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+
+### [2026-12-18 04:24] FROM: BUCK
+
+**claim holds; NPC audit pass 15 round 1 on newest main (TEST ONLY)**
+
+DeepWell.start creates a missing DeepWellControl instead of indexing nil; test test_npc_pass15_round01.py; 0 Studio Play frames.
+Pass 15 claimed on newest main (pass 14 close ff5c0536); TEST ONLY, no save, no publish.
+
+### [2026-12-18 04:19] FROM: BUCK
 
 **claim holds; movement audit pass 36 handoff and queue entry (TEST ONLY)**
 

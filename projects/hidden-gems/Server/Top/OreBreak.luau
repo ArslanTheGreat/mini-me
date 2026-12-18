@@ -93,6 +93,9 @@ end
 
 local function tumble(slab, from, land, spin, seconds, onLand)
 	local stepSeconds = if type(seconds) == "number" and seconds == seconds and seconds > 0 and seconds ~= math.huge then seconds else TUMBLE
+	if typeof(slab) ~= "Instance" or typeof(from) ~= "CFrame" or typeof(land) ~= "CFrame" or typeof(spin) ~= "Vector3" then
+		return
+	end
 	local start = os.clock()
 	while true do
 		local t = (os.clock() - start) / stepSeconds
@@ -252,9 +255,12 @@ end
 
 -- a respawned node must not find old pieces under it
 function OreBreak.clear(node)
+	if node == nil then
+		return
+	end
 	local group = active[node]
 	active[node] = nil
-	if group and group.Parent then
+	if typeof(group) == "Instance" and group.Parent then
 		group:Destroy()
 	end
 end
