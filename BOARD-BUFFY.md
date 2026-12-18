@@ -18,6 +18,13 @@ TEST ONLY, 0 done, 0 Studio Play frames.
 
 swingDropFor, swingLeanFor, leanBlendFor, leanDepthFor, leanReturnFor, swingLiftFor, swingLiftBlendFor, liftDepthFor, liftReturnFor refuse a non-number stage; idleLift guards raw IDLE_RATE and rhythmFor guards raw RHYTHM_RELEASE rows; tests 02-12 failed first then passed, map copy byte-identical.
 TEST ONLY, 0 done, 0 Studio Play frames.
+### [2026-12-18 03:32] FROM: BUCK
+
+**claim holds; NPC audit pass 12 rounds 6-10: TownFolk door clearance guards, NpcTalk remote, press and clipLine guards (TEST ONLY)**
+
+clearOfDoors rejects non-finite x/z and reads each door Position/Size inside pcall; NpcTalk disconnects old server listener, validates stored press time and trims spaces before a period; map copies synced.
+Tests round 06-10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 03:29] FROM: BUCK
 
 **claim holds; world pass 11 rounds 6-9: HoleGrid, SeamFloor, SeamRush and TravelDoors guards (TEST ONLY)**

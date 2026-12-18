@@ -371,16 +371,35 @@ local function nearestDoorway(pos: Vector3): (string, number)
 end
 
 local function clearOfDoors(x: number, z: number): boolean
+	-- Pass 12 round 6: a non-finite query cannot clear a doorway.
+	if type(x) ~= "number" or type(z) ~= "number" or x ~= x or z ~= z
+		or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return false
+	end
 	for _, d in ipairs(doors) do
-		if d and d.Parent and d.Position and d.Size then
-			local dx, dz = d.Position.X - x, d.Position.Z - z
-			local span = math.max(d.Size.X, d.Size.Z)
-			if type(dx) == "number" and type(dz) == "number" and dx == dx and dz == dz
-				and math.abs(dx) ~= math.huge and math.abs(dz) ~= math.huge
-				and type(span) == "number" and span == span and math.abs(span) ~= math.huge then
-				local clear = math.max(4.5, span * 0.5 + 1.5)
-				if dx * dx + dz * dz < math.max(20.25, clear * clear) then
-					return false
+		if d and d.Parent then
+			-- Pass 12 round 7: read Position and Size inside pcall so a malformed door is skipped.
+			local ok, pos, size = pcall(function()
+				return d.Position, d.Size
+			end)
+			if ok and pos and size then
+				local okFields, px, pz, sx, sz = pcall(function()
+					return pos.X, pos.Z, size.X, size.Z
+				end)
+				if okFields then
+					local dx, dz = px - x, pz - z
+					local span = nil
+					if type(sx) == "number" and type(sz) == "number" then
+						span = math.max(sx, sz)
+					end
+					if type(dx) == "number" and type(dz) == "number" and dx == dx and dz == dz
+						and math.abs(dx) ~= math.huge and math.abs(dz) ~= math.huge
+						and type(span) == "number" and span == span and math.abs(span) ~= math.huge then
+						local clear = math.max(4.5, span * 0.5 + 1.5)
+						if dx * dx + dz * dz < math.max(20.25, clear * clear) then
+							return false
+						end
+					end
 				end
 			end
 		end

@@ -74,7 +74,8 @@ local function clipLine(value: any): string
 	if #line <= NpcTalk.MAX_LINE then
 		local tail = string.gsub(line, "[,;:]+$", "")
 		if tail ~= line then
-			line = tail
+			-- Pass 12 round 10: trim spaces left before the stripped punctuation before adding a period.
+			line = string.gsub(tail, "%s+$", "")
 			if line ~= "" then
 				if not string.match(line, "[%.%!%?]$") then
 					line = line .. "."
@@ -224,6 +225,7 @@ local started = false
 local wiredPrompts = {}
 local remoteWired = false
 local wiredRemote: any = nil
+local remoteConnection: any = nil
 local activeRemote: any = nil
 local playersWired = false
 local last = {}
@@ -243,6 +245,13 @@ function NpcTalk.start()
 
 	activeRemote = remote
 	if wiredRemote ~= nil and wiredRemote ~= remote then
+		-- Pass 12 round 8: disconnect the old remote listener before wiring the new remote.
+		if remoteConnection and type(remoteConnection.Disconnect) == "function" then
+			pcall(function()
+				remoteConnection:Disconnect()
+			end)
+		end
+		remoteConnection = nil
 		remoteWired = false
 	end
 	if not remoteWired then
@@ -262,7 +271,7 @@ function NpcTalk.start()
 			end)
 		end
 		wiredRemote = remote
-		remote.OnServerEvent:Connect(function(player, action)
+		remoteConnection = remote.OnServerEvent:Connect(function(player, action)
 			if action == "closed" then
 				local previous = last[player]
 				if previous and previous.who and previous.who.Parent then
@@ -327,7 +336,10 @@ function NpcTalk.start()
 				local said = lastLineFor(model)
 				local previous = last[player]
 				local now = os.clock()
-				if previous and previous.who == model and now - previous.at < NpcTalk.SECOND_PRESS then
+				-- Pass 12 round 9: a corrupt stored press time is not a recent second press.
+				local previousAt = previous and previous.at
+				local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge
+				if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then
 					last[player] = nil
 					said.Value = ""
 					model:SetAttribute("HG_TalkHold", nil)
