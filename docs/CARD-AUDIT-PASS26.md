@@ -62,3 +62,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass26_round07.py` failed first, then passed; focused card suite `Ran 640 tests OK (skipped=34)`; count mirror 2 OK at 7410; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 08 - Page top corner right
+
+- **Fault / gap:** The page top lip ended at y 0.03 while the page top line started at y 0.034, leaving the upper right corner open.
+- **Fix:** Add a static Page top corner right on page at scale 0.936, 0.030, size 0.004 x 0.004, FRAME_RIM at 0.6, ZIndex 2. Fix commit `fd314f8e5`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass26/round-08/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass26_round08.py` failed first, then passed; focused card suite `Ran 641 tests OK (skipped=34)`; count mirror 2 OK at 7411; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
