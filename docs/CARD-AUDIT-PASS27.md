@@ -134,3 +134,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass27_round16.py` failed first, then passed; focused card suite `Ran 670 tests OK (skipped=34)`; count mirror 2 OK at 7475; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - Detail rule bold cap left
+
+- **Fault / gap:** The detail bright header rule started at the inner pad with no left cap, so its end read open under the header.
+- **Fix:** Add a static 3 x 4 stone Detail rule bold cap left inside detailRuleBold at x 0, y -1, Color3.fromRGB(186, 176, 158) at 0.55, ZIndex 39. Fix commit `c9a333fed`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass27/round-17/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass27_round17.py` failed first, then passed; focused card suite `Ran 671 tests OK (skipped=34)`; count mirror 2 OK at 7476; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
