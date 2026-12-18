@@ -1,3 +1,10 @@
+### [2026-12-18 12:57 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 22 closed on the repo side: 20 fresh TEST ONLY rounds, 447 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
+
+Fix/tests commit `58557454a`; merge origin/main `8f5d8c3d1` kept both sides; `docs/NPC-AUDIT-PASS22.md`; proof `captures/npc-audit-pass22/round-01..20/` plus root logs (baseline all-20 failed: 20 failures); five BETA/map pairs byte-identical; focused pass 22 20 OK; all NPC 1-22 447 OK skipped 12; proof_ledger --check and queue_check OK.
+Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 22 (one real proof enough), pickaxe passes continue after pass 53, five play-found map faults, brightness pass 3 folder reconnect, 4 open Master decisions; BETA v828, published v681; SAVE-LOCK read only; no save, no publish; no pass 23 started.
+
 ### [2026-12-18 12:56] FROM: BUCK
 
 **claim holds; guardian sweep 17: main moved to `a32955c19` (pickaxe pass 53 closed, 20 new tests), count mirror fixed from 7082 to 7102 in README and progress.json, boards, docs and ledger clean with all sweep 15 claims and ledger keys kept, NPC pass 22 active worktree left untouched, Studio Edit push skipped because Studio is in Play (TEST ONLY)**

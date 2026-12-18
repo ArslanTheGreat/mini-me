@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_short_name_punctuation_fallback (scripts.test.test_npc_pass22_round01.NpcPass22Round01.test_short_name_punctuation_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\scripts\test\test_npc_pass22_round01.py", line 13, in test_short_name_punctuation_fallback
+    self.assertIn('if cut == "" then one = "" else one = cut .. "..." end', flat, path)
+AssertionError: 'if cut == "" then one = "" else one = cut .. "..." end' not found in 'local function shortName(text) local one = string.gsub(tostring(text or ""), "%s+", " ") one = string.gsub(one, "^%s+", "") one = string.gsub(one, "%s+$", "") if tooLong(one, MAX_NAME) then local cut = clipChars(one, MAX_NAME) local space = string.match(cut, "^(.*)%s") if space and #space > 0 then cut = space end cut = string.gsub(cut, "%s+$", "") cut = string.gsub(cut, "[,;:]+$", "") one = cut .. "..." else one = string.gsub(one, "[,;:]+$", "") end return one end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.181s
+
+OK
+
+REGRESSION:
+...ssssssssssss.............................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 428 tests in 7.579s
+
+OK (skipped=12)

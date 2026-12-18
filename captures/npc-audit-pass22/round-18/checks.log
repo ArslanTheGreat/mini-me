@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_start_holder_scan_pcall (scripts.test.test_npc_pass22_round18.NpcPass22Round18.test_start_holder_scan_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\scripts\test\test_npc_pass22_round18.py", line 14, in test_start_holder_scan_pcall
+    self.assertIn("local okList, list = pcall(function() return holder:GetDescendants() end)", flat, path)
+AssertionError: 'local okList, list = pcall(function() return holder:GetDescendants() end)' not found in 'local humans = 0 for _, d in ipairs(holder:GetDescendants()) do local okHuman, isHuman = pcall(function() return d:IsA("Humanoid") end) if okHuman and isHuman then humans += 1 end end print(string.format("[Folk] %d people built on stock R6, %d Humanoids, %d parts", built, humans, #holder:GetDescendants())) end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\projects\hidden-gems-beta\src\server\TownFolk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+OK
+
+REGRESSION:
+...ssssssssssss..............................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 445 tests in 8.428s
+
+OK (skipped=12)

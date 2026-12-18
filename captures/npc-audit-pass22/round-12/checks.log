@@ -1,0 +1,31 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_heartbeat_moveto_pcall (scripts.test.test_npc_pass22_round12.NpcPass22Round12.test_heartbeat_moveto_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\scripts\test\test_npc_pass22_round12.py", line 20, in test_heartbeat_moveto_pcall
+    self.assertEqual("pcall(function()", lines[j].strip(), path)
+AssertionError: 'pcall(function()' != 'entry.pause = entry.pause - dt'
+- pcall(function()
++ entry.pause = entry.pause - dt
+ : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\projects\hidden-gems-beta\src\server\People.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.095s
+
+OK
+
+REGRESSION:
+...ssssssssssss........................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 439 tests in 8.057s
+
+OK (skipped=12)
