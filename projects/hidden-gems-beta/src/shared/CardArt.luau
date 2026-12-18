@@ -1360,6 +1360,9 @@ function CardArt.page(parent, g, opts)
 	local pagePillTop = frame(pill, "Page pill top", UDim2.fromScale(0.05, 0.1), UDim2.fromScale(0.9, 0.12), TITLE_HIGHLIGHT_INK)
 	pagePillTop.BackgroundTransparency = 0.55
 	pagePillTop.ZIndex = 4
+	local pagePillBase = frame(pill, "Page pill base", UDim2.fromScale(0.05, 0.80), UDim2.fromScale(0.9, 0.12), FRAME_INK)
+	pagePillBase.BackgroundTransparency = 0.55
+	pagePillBase.ZIndex = 4
 	local pagePillEdge = frame(page, "Page pill edge", UDim2.fromScale(0.076, 0.222), UDim2.fromScale(0.006, 0.066), Color3.fromRGB(186, 176, 158))
 	pagePillEdge.BackgroundTransparency = 0.5
 	pagePillEdge.ZIndex = 5
