@@ -887,6 +887,9 @@ function CardArt.draw(parent, g, opts)
 	local tierPlate = frame(root, "Tier plate", UDim2.fromOffset(10, 92), UDim2.fromOffset(58, 12), INK)
 	tierPlate.BackgroundTransparency = 0.35
 	tierPlate.ZIndex = 4
+	local tierInkPlate = frame(root, "Tier ink plate", UDim2.fromOffset(11, 93), UDim2.fromOffset(56, 10), INK)
+	tierInkPlate.BackgroundTransparency = 0.3
+	tierInkPlate.ZIndex = 5
 	local rarityStrap = frame(root, "Rarity strap", UDim2.fromOffset(6, 91), UDim2.fromOffset(84, 3), rank.colour)
 	rarityStrap.BackgroundTransparency = 0.55
 	rarityStrap.ZIndex = 3
