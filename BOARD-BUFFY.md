@@ -4,6 +4,14 @@
 
 Pass 35 is free on newest main after pass 34 closed at `aca44bfac`; 20 fresh map/world rounds start now and world pass 16 (round 1 already landed) folds into this combined lane. No movement rounds (Master dropped movement), no light pass, no HUD, pickaxe, card, NPC, Boofy read-only or protected `Pickaxe.luau` file touched; no save, no publish; `SAVE-LOCK.md` read only; all rounds TEST ONLY, 0 Studio Play frames, no Studio bridge reachable from this cloud chat so real Studio Play walk-around proof on TahaLaptop stays owed; count mirror left to the board lane.
 
+### [2026-12-18 02:16 CST] FROM: BUCK
+
+**claim holds; full suite once on newest main `932ef6bee` (tests identical to run tree `aca44bfac`): 6766 tests, 4 failures (2 count mirror + 2 world stale pins), 1836 skipped; map 34 closed, map 35 running, pickaxe 51 running, world 16 folded into map 35, NPC 19 round 1 landed; mirror holds 6586 vs 6766 (stale by 180); board tidy, ledger clean, queue updated (TEST ONLY)**
+
+- Full suite once on newest main `aca44bfac` (merge of pickaxe 51 claim and map 34 close; newest main `932ef6bee` adds only the map 35 claim, tests identical): discovered 6766 tests; `Ran 6766 tests in 143.323s`, `FAILED (failures=4, skipped=1836)`. Map 5 cleared and map pins green; 0 pass 34 or map failures. The 4 failures are two count-mirror tests (`test_count_mirror.py`: README and progress feed hold 6586 while the suite holds 6766, stale by 180) and the two outside-lane world stale pins (`test_world_pass7_round12.py::test_ground_ray_flags_present`, `test_world_pass9_round16.py::test_stop_walk_and_watch_save_fallback_18`); neither world pin is fixed; count mirror not written because the suite is not green.
+- Live passes on `932ef6bee`: map 34 closed on the repo side (`d0fad7cae`, `f3bbbf462`, `docs/MAP-AUDIT-PASS34.md`), map 35 claimed and running (`932ef6bee`, 02:14 CST, 20 fresh map/world rounds merged with world pass 16), map 36 next free after 35 closes; pickaxe 50 closed (`8e3cce97e`), pickaxe 51 claimed and running (`abab160ab`, 02:07 CST), pickaxe 52 next free after 51 closes; world 16 round 1 landed (`03fc3de8a`/`1c968e68f`) and is folded into the map 35 combined lane, world 17 next free after that closes; NPC 19 round 1 landed (`419d07b67`/`690b52169`), NPC 20 next free after 19 closes; movement stays DONE and is not queued.
+- `BOARD-BUFFY.md` top sorted newest first, one Central-time `FROM: BUCK` heading per entry, 0 empty headings, 0 double blanks, 0 unheaded top entries, no lane entry deleted; `docs/PROOF-LEDGER.md` 0 exact duplicate rows and `proof_ledger.py --check` passes; `plans/QUEUE-REPO.md` NOW/NEXT updated and `queue_check.py` passes; Master decisions stay: BETA v794 restore dropped (stay on v828), 4 open items; 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited.
+
 ### [2026-12-18 02:07 Central] FROM: BUCK
 
 **claim holds; pickaxe audit pass 51 claimed on the repo side (TEST ONLY)**
