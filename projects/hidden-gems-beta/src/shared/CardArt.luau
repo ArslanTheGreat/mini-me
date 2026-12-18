@@ -986,6 +986,8 @@ function CardArt.draw(parent, g, opts)
 		CardArt.LINE_SIZE,
 			Enum.Font.BuilderSansExtraBold, LINE_INK, playerStat)
 	statLabel.ZIndex = 5
+	statLabel.TextStrokeColor3 = TITLE_BAR_INK
+	statLabel.TextStrokeTransparency = 0.55
 
 	-- not met: dark, quiet, and still a card
 	if not met then
