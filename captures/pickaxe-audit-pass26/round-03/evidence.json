@@ -1,0 +1,19 @@
+{
+  "pass": 26,
+  "round": 3,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "Pickaxe.ungrip refuses a non-Instance tool or character",
+  "fault": "Fault: Pickaxe.ungrip called FindFirstChild on a non-Instance tool or character and errored.",
+  "fix": "ungrip returns false for a non-Instance tool or character before the arm lookup.",
+  "new_vs_earlier_passes": "Pass 1 round 16 guarded the matching handle; a non-Instance tool or character was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass26_round03.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass26_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 884 tests ... FAILED (failures=2, skipped=223); the 2 failures are pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 26",
+  "commit": "6bef7705",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

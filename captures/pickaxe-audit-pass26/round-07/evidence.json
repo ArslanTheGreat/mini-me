@@ -1,0 +1,19 @@
+{
+  "pass": 26,
+  "round": 7,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeSwing.release ignores a non-Instance character",
+  "fault": "Fault: PickaxeSwing.release called SetAttribute on a non-Instance character and errored.",
+  "fix": "release returns true for a non-Instance character before any attribute clear.",
+  "new_vs_earlier_passes": "Pass 4 round 18 and pass 8 round 11 guarded death and shake cleanup; a non-Instance character still reached SetAttribute.",
+  "test": "scripts/test/test_pickaxe_pass26_round07.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass26_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 884 tests ... FAILED (failures=2, skipped=223); the 2 failures are pre-existing pass23_round16/17 PhysicalMining guard-order pins, not pass 26",
+  "commit": "7192a598",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
