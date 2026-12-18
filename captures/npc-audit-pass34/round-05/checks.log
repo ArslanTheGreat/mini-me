@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round05_guard (scripts.test.test_npc_pass34_round05.NpcPass34Round05.test_round05_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass34-wt\scripts\test\test_npc_pass34_round05.py", line 18, in test_round05_guard
+    self.assertIn('local okFallback, fallback = pcall(function() said = Instance.new("StringValue") said.Name = "HG_LastLine" said.Value = "" return said end)', flat, path)
+AssertionError: 'local okFallback, fallback = pcall(function() said = Instance.new("StringValue") said.Name = "HG_LastLine" said.Value = "" return said end)' not found in 'local function lastLineFor(model) local okFind, said = pcall(function() local said = model:FindFirstChild("HG_LastLine") return said end) if not okFind then said = nil end if said then local okSaid, isSaid = pcall(function() return said:IsA("StringValue") end) if not okSaid or not isSaid then pcall(function() said:Destroy() end) said = nil end end if not said then local okMake, made = pcall(function() local fresh = Instance.new("StringValue") fresh.Name = "HG_LastLine" fresh.Value = "" fresh.Parent = model return fresh end) if okMake and made then said = made end end if not said then said = Instance.new("StringValue") said.Name = "HG_LastLine" said.Value = "" end return said end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass34-wt\projects\hidden-gems-beta\src\server\NpcTalk.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.058s
+
+OK
+
+REGRESSION:
+sssssssssssssss........................................................................................................................................................................................................sss.....sssssss..sss....................ssssssssss..s.....s.s.sssssss.ssss.ss...sssssssssssssssss........................................................................................ssssss...s.ssssss...s..ssssss...sss...sssssss.s....sssssss..sss.ssssss..ssssssssssssssss.s.ssss.ss.s.ssssssssssssssss.ssssssssssssss....................
+----------------------------------------------------------------------
+Ran 552 tests in 2.352s
+
+OK (skipped=172)

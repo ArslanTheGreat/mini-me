@@ -543,7 +543,7 @@ local function buildPortal(): Model
 	-- sign
 	-- Two posts, one each side of the lane. A single post at the centre stood in the walkway: a walk north
 	-- crossed the step and stopped on it at z 795.77, 0.53 from the post face (measured pass 132).
-	-- Pass 33 round 17: guard the sign posts, board, sign text and sign light build inside pcall.
+	-- Pass 34 round 17: guard the sign posts, board, sign text and sign light build inside pcall.
 	local okSign = pcall(function()
 		for _, side in ipairs({ -1, 1 }) do
 			part(model, "Sign post", Vector3.new(0.6, 10, 0.6), CFrame.new(centre + Vector3.new(side * 5, 5, -3.4)), Color3.fromRGB(90, 64, 44), Enum.Material.Wood)
@@ -575,7 +575,7 @@ local function buildPortal(): Model
 		part(model, "Rune", Vector3.new(1.2, 1.2, 1.2), CFrame.new(centre + Vector3.new(math.cos(a) * 8.6, 0.9, math.sin(a) * 4.2)), Color3.fromRGB(130, 220, 255), Enum.Material.Neon)
 	end
 
-	-- Pass 33 round 18: guard creating, naming, configuring and attaching the portal rim inside pcall.
+	-- Pass 34 round 18: guard creating, naming, configuring and attaching the portal rim inside pcall.
 	local okRim = pcall(function()
 		local rim = Instance.new("Highlight")
 		rim.Name = "Rim"
@@ -586,7 +586,7 @@ local function buildPortal(): Model
 	end)
 
 	local prompt = nil
-	-- Pass 33 round 19: guard creating, naming and configuring the portal prompt inside pcall.
+	-- Pass 34 round 19: guard creating, naming and configuring the portal prompt inside pcall.
 	local okPromptMake = pcall(function()
 		prompt = Instance.new("ProximityPrompt")
 		prompt.Name = "Summon"
@@ -682,7 +682,7 @@ local function buildGirl(girl): Model?
 		return nil
 	end
 	-- the name MineLife and the palette sweep look for
-	-- Pass 33 round 20: guard the girl model Name write inside pcall.
+	-- Pass 34 round 20: guard the girl model Name write inside pcall.
 	pcall(function()
 		model.Name = "Girl_" .. girl.id
 	end)
