@@ -1,6 +1,6 @@
 # Movement audit pass 37 round 01 (TEST ONLY)
 
-Fix commit: 7256e03f
+Fix commit: 99741a39
 
 Round 01: MovePose.easeLift - accepts numeric-string current and target operands like ease does instead of zeroing them. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

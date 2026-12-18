@@ -5,5 +5,5 @@ Ran 2 tests
 OK
 baseline.py verify -> BASELINE OK
 map copy byte-identical: MovePose.easeLift
-fix commit: 7256e03f
+fix commit: 99741a39
 TEST ONLY, 0 Studio Play frames
