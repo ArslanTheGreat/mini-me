@@ -21,7 +21,7 @@ class NpcPass5Round19(unittest.TestCase):
             code = H.code_only(H.text(path))
             build = code[code.index("function People.build"):code.index("local function rigOf")]
             self.assertIn("local shownName = trimmed(cfg.name)", build, path)
-            self.assertIn("humanoid.DisplayName = if shownName and shownName ~= \"\" then shownName else cfg.id", build, path)
+            self.assertIn("humanoid.DisplayName = if shownName and shownName ~= \"\" then shownName else idText", build, path)
         spec = r"""
 local named = People.build({ id = "mica", name = "  Mica Vale  ", role = "shop",
   skin = Color3.fromRGB(232, 196, 168), shirt = Color3.fromRGB(72, 104, 148),

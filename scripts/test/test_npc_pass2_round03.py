@@ -16,7 +16,7 @@ class NpcPass2Round03(unittest.TestCase):
     def test_idle_head_yaw_axis_and_offset(self) -> None:
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
-            self.assertIn("nearest - entry.root.Position", code, path)
+            self.assertIn("local offset = nearest - rootPos", code, path)
             self.assertIn("CFrame.Angles(0, entry.headYaw or 0, 0)", code, path)
             self.assertNotIn("CFrame.Angles(0, 0, entry.headYaw or 0)", code, path)
         spec = r"""

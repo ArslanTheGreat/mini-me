@@ -19,7 +19,7 @@ class NpcPass4Round13(unittest.TestCase):
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
             body = code[code.index("local function turnBody"):code.index("RunService.Heartbeat:Connect")]
-            self.assertIn("math.abs(nearest.Y - root.Position.Y) <= 3.5", body, path)
+            self.assertIn("math.abs(nearest.Y - here.Y) <= 3.5", body, path)
         spec = r"""
 ACTIVE_PLAYERS = {}
 local model = People.build({ id = "queue_one", name = "Ida", role = "queue",

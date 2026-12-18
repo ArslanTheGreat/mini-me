@@ -5,7 +5,7 @@
   "status": "TEST ONLY",
   "test_only": true,
   "play_frames_captured": 0,
-  "commit": "296918b1",
+  "commit": "a8cb6510",
   "test_file": "scripts/test/test_npc_pass9_round15.py",
   "baseline_exit": 1,
   "test_exit": 0

@@ -22,7 +22,7 @@ class NpcPass6Round20(unittest.TestCase):
             build = code[code.index("function People.build"):code.index("local function rigOf")]
             self.assertIn('local idText = trimmed(cfg.id) or ""', build, path)
             self.assertIn('if idText == "" then', build, path)
-            self.assertIn("cfg.id = idText", build, path)
+            self.assertIn('model.Name = "Person_" .. idText', build, path)
         spec = r"""
 local blank = People.build({ id = "   ", name = "Blank", role = "shop",
   skin = Color3.fromRGB(232, 196, 168), shirt = Color3.fromRGB(72, 104, 148),

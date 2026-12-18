@@ -1,6 +1,6 @@
 NPC AUDIT PASS 9 ROUND 19
 STATUS: TEST ONLY - 0 Studio Play frames
-COMMIT: cc43a322
+COMMIT: 2b79117e
 TEST: scripts/test/test_npc_pass9_round19.py
 
 $ python3 -m unittest scripts.test.test_npc_pass9_round19  # before fix

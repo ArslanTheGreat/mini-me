@@ -551,6 +551,7 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		local wp = waypoints[index]
 		path[index] = Vector3.new(wp.X, wp.Y, wp.Z)
 	end
+	waypoints = path
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 	local root = model:FindFirstChild("HumanoidRootPart")
 	if not humanoid or not root or not root:IsA("BasePart") then
@@ -567,7 +568,7 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		end
 	end
 	humanoid.WalkSpeed = walkSpeed
-	place(model, CFrame.lookAt(path[1], path[2]))
+	place(model, CFrame.lookAt(waypoints[1], waypoints[2]))
 	walkerSeq += 1
 	local entry = {
 		model = model,

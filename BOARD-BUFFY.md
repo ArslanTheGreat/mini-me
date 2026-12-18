@@ -4,6 +4,13 @@
 
 Rounds 1-20 fixed and tested, proof under captures/movement-audit-pass29, doc docs/MOVEMENT-AUDIT-PASS29.md, 20 TEST ONLY ledger rows; full suite 5089 with 12 outside-lane/count failures, maintain --write not run.
 Focused pass 29 40 OK, movement pass 632 OK (skipped 141), baseline OK, queue OK, ledger clean; TEST ONLY, 0 Studio Play frames, no save or publish.
+### [2026-12-18 02:23] FROM: BUCK
+
+**claim holds; NPC audit pass 9 closed: 20 rounds, proofs, hashes and final check (TEST ONLY)**
+
+Final hashes in proofs/doc/ledger; 8 old NPC pins and walkLoop map pin fixed; focused pass 9 20 OK, queue OK, ledger TEST ONLY 2101, 0 Play frames.
+Full suite 5105 with 4 failures (2 count mirror not updated, 2 outside-lane stale pins); no Studio, save or publish.
+
 ### [2026-12-18 02:14] FROM: BUCK
 
 **claim holds; NPC audit pass 9 rounds 18-20 proofs and doc (TEST ONLY)**

@@ -19,7 +19,7 @@ class NpcPass4Round14(unittest.TestCase):
         for path in (H.BETA / "server" / "People.luau", H.MAP / "Server" / "People.luau"):
             code = H.code_only(H.text(path))
             idle = code[code.index("local function animateIdle"):code.index("local function animateWalk")]
-            self.assertIn("math.abs(nearest.Y - entry.root.Position.Y) <= 4", idle, path)
+            self.assertIn("math.abs(nearest.Y - rootPos.Y) <= 4", idle, path)
         spec = r"""
 ACTIVE_PLAYERS = {}
 local model = People.build({ id = "well_keeper", name = "Sedge", role = "well",
