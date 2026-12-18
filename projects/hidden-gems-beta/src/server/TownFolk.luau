@@ -348,9 +348,13 @@ local function cacheDoors()
 			return d:IsA("BasePart")
 		end)
 		if okPart and isPart then
-			local label = string.lower(d.Name)
-			if string.find(label, "door", 1, true) then
-				table.insert(doors, d)
+			-- Pass 17 round 5: reject a non-string door Name before lowering it.
+			local rawName = d.Name
+			if type(rawName) == "string" then
+				local label = string.lower(rawName)
+				if string.find(label, "door", 1, true) then
+					table.insert(doors, d)
+				end
 			end
 		end
 	end
@@ -549,8 +553,14 @@ local builtFolder = nil
 function TownFolk.start()
 	-- Pass 11 round 6: a second start keeps the live TownFolk folder instead of destroying the built
 	-- rigs and making nine new people under live gear and talk links.
-	if started and builtFolder and builtFolder.Parent then
-		return builtFolder
+	if started and builtFolder then
+		-- Pass 17 round 7: guard the built folder Parent read inside pcall.
+		local okParent, alive = pcall(function()
+			return builtFolder.Parent
+		end)
+		if okParent and alive then
+			return builtFolder
+		end
 	end
 	started = true
 	local holder = workspace:FindFirstChild("TownFolk")
@@ -667,7 +677,11 @@ function TownFolk.start()
 
 	local humans = 0
 	for _, d in ipairs(holder:GetDescendants()) do
-		if d:IsA("Humanoid") then
+		-- Pass 17 round 6: guard the Humanoid count IsA check inside pcall.
+		local okHuman, isHuman = pcall(function()
+			return d:IsA("Humanoid")
+		end)
+		if okHuman and isHuman then
 			humans += 1
 		end
 	end

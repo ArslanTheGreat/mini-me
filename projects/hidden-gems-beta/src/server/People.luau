@@ -310,7 +310,11 @@ function People.build(cfg): Model?
 	local head = model:FindFirstChild("Head")
 	local torso = model:FindFirstChild("Torso")
 	local root = model:FindFirstChild("HumanoidRootPart")
-	if root and root:IsA("BasePart") then
+	-- Pass 17 round 2: guard the root IsA check inside pcall.
+	local okPrimary, isPrimary = pcall(function()
+		return root:IsA("BasePart")
+	end)
+	if root and okPrimary and isPrimary then
 		model.PrimaryPart = root
 	end
 
@@ -440,7 +444,11 @@ local function place(model: Model, floorCF: CFrame)
 		return
 	end
 	local root = model:FindFirstChild("HumanoidRootPart")
-	if not root or not root:IsA("BasePart") then
+	-- Pass 17 round 3: guard the root IsA check inside pcall.
+	local okRoot, isRoot = pcall(function()
+		return root:IsA("BasePart")
+	end)
+	if not root or not okRoot or not isRoot then
 		return
 	end
 	local foot = model:FindFirstChild("Left Leg") or model:FindFirstChild("Right Leg")
@@ -525,7 +533,11 @@ function People.stand(model: Model, home: CFrame)
 		root.Anchored = true
 	end
 	for _, d in ipairs(model:GetDescendants()) do
-		if d:IsA("BasePart") then
+		-- Pass 17 round 4: guard the descendant IsA check inside pcall.
+		local okPart, isPart = pcall(function()
+			return d:IsA("BasePart")
+		end)
+		if okPart and isPart then
 			d.CanCollide = false
 		end
 	end

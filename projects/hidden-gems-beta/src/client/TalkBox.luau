@@ -154,15 +154,21 @@ local function stopWalk()
 	if not savedHumanoid or savedHumanoid ~= hum then
 		savedHumanoid = hum
 		savedWalk = nil
-		if type(hum.WalkSpeed) == "number" and hum.WalkSpeed == hum.WalkSpeed and hum.WalkSpeed > 0 and hum.WalkSpeed ~= math.huge and hum.WalkSpeed ~= -math.huge then
-			savedWalk = hum.WalkSpeed
+		-- Pass 17 round 12: read the Humanoid WalkSpeed inside pcall.
+		local okSpeed, speed = pcall(function()
+			return hum.WalkSpeed
+		end)
+		if okSpeed and type(speed) == "number" and speed == speed and speed > 0 and speed ~= math.huge and speed ~= -math.huge then
+			savedWalk = speed
 		else
 			savedWalk = FALLBACK_WALK
 		end
 	end
-	if hum.WalkSpeed ~= 0 then
-		hum.WalkSpeed = 0
-	end
+	pcall(function()
+		if hum.WalkSpeed ~= 0 then
+			hum.WalkSpeed = 0
+		end
+	end)
 	box:SetAttribute("TalkWalk", 0)
 end
 
@@ -420,7 +426,11 @@ local function panelOpen(): boolean
 		end)
 		if okGui and isGui then
 			for _, child in ipairs(gui:GetDescendants()) do
-				if child:IsA("GuiObject") and child.Visible and tallEnough(child) then
+				-- Pass 17 round 11: guard the panel child IsA check inside pcall.
+				local okChild, isChild = pcall(function()
+					return child:IsA("GuiObject")
+				end)
+				if okChild and isChild and child.Visible and tallEnough(child) then
 					return true
 				end
 			end
@@ -500,12 +510,19 @@ local function watch()
 		hum.WalkSpeed = 0
 	end
 	local vp = viewport()
-	local mine = HudLayout.talkBox(vp)
-	local bar = HudLayout.bottomBar(vp).row
-	local guide = HudLayout.guideRect()
-	local bag = HudLayout.bagRect(vp, HudLayout.BAG_PANEL_H)
-	box:SetAttribute("TalkClear", not (HudLayout.crosses(mine, bar) or HudLayout.crosses(mine, guide)
-		or HudLayout.crosses(mine, bag)))
+	-- Pass 17 round 13: guard the layout calls inside pcall so corrupt layout data cannot error the watch loop.
+	local okLayout, mine, bar, guide, bag = pcall(function()
+		return HudLayout.talkBox(vp), HudLayout.bottomBar(vp).row, HudLayout.guideRect(), HudLayout.bagRect(vp, HudLayout.BAG_PANEL_H)
+	end)
+	if not okLayout then
+		return
+	end
+	local okClear, clear = pcall(function()
+		return not (HudLayout.crosses(mine, bar) or HudLayout.crosses(mine, guide) or HudLayout.crosses(mine, bag))
+	end)
+	if okClear then
+		box:SetAttribute("TalkClear", clear)
+	end
 end
 
 remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)

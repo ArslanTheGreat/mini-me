@@ -485,14 +485,21 @@ end
 local function starterSpot(): Vector3
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local rock = nodes and nodes:FindFirstChild("StarterRock")
-	if rock and rock:IsA("Model") then
+	-- Pass 17 round 14: guard the rock IsA checks inside pcall.
+	local okRockModel, isModel = pcall(function()
+		return rock:IsA("Model")
+	end)
+	local okRockPart, isPart = pcall(function()
+		return rock:IsA("BasePart")
+	end)
+	if rock and okRockModel and isModel then
 		local ok, pos = pcall(function()
 			return rock:GetPivot().Position
 		end)
 		if ok and pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
 			return pos
 		end
-	elseif rock and rock:IsA("BasePart") then
+	elseif rock and okRockPart and isPart then
 		local pos = rock.Position
 		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
 			return pos
@@ -913,8 +920,16 @@ end
 function Guidance.creatureDown(player: Player)
 	local s = record(player)
 	s.kills += 1
+	-- Pass 17 round 15: guard a non-table daily list and slot like publishDaily.
+	if type(s.daily) ~= "table" then
+		s.daily = {}
+	end
 	local task = DAILY[2]
 	local slot = s.daily[2]
+	if type(slot) ~= "table" then
+		slot = { win = math.floor(now() / task.period), have = 0, paid = false }
+		s.daily[2] = slot
+	end
 	local win = math.floor(now() / task.period)
 	local changed = false
 	if slot.win ~= win then
@@ -995,8 +1010,16 @@ local function sweepCheck(player: Player)
 	end
 	for tier, count in pairs(total) do
 		if count >= 3 and (spent[tier] or 0) >= count then
+			-- Pass 17 round 16: guard a non-table daily list and slot.
+			if type(s.daily) ~= "table" then
+				s.daily = {}
+			end
 			local slot = s.daily[3]
 			local task = DAILY[3]
+			if type(slot) ~= "table" then
+				slot = { win = math.floor(now() / task.period), have = 0, paid = false }
+				s.daily[3] = slot
+			end
 			local win = math.floor(now() / task.period)
 			local changed = false
 			if slot.win ~= win then
@@ -1067,7 +1090,11 @@ local function attach(inst: Instance?, label: string)
 	end
 	for _, child in ipairs(children) do
 		if child.Name == "QuestPrompt" then
-			if child:IsA("ProximityPrompt") and prompt == nil then
+			-- Pass 17 round 17: guard the child IsA check inside pcall.
+			local okChild, isChild = pcall(function()
+				return child:IsA("ProximityPrompt")
+			end)
+			if okChild and isChild and prompt == nil then
 				prompt = child
 			else
 				child:Destroy()

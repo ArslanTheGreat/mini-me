@@ -119,8 +119,12 @@ local function push(player: Player)
 	player:SetAttribute("DW_Pulls", p.pulls)
 	local parts = {}
 	local collection = if type(p.collection) == "table" then p.collection else {}
-	for _, girl in ipairs(DeepWell.GIRLS) do
-		table.insert(parts, girl.id .. ":" .. tostring(collection[girl.id] or 0))
+	-- Pass 17 round 20: guard a non-table GIRLS list and non-table entry.
+	local girls = if type(DeepWell.GIRLS) == "table" then DeepWell.GIRLS else {}
+	for _, girl in ipairs(girls) do
+		if type(girl) == "table" and type(girl.id) == "string" then
+			table.insert(parts, girl.id .. ":" .. tostring(collection[girl.id] or 0))
+		end
 	end
 	player:SetAttribute("DW_Collection", table.concat(parts, ","))
 	-- the first time the balance covers a pull, the well calls out
@@ -242,7 +246,13 @@ end
 
 local function rankAtLeast(rank: string, floorLetter: string): boolean
 	local order = { C = 1, B = 2, A = 3, S = 4, SS = 5 }
-	return order[rank] >= order[floorLetter]
+	-- Pass 17 round 19: an unknown rank or floor letter is not at least the floor.
+	local have = order[rank]
+	local want = order[floorLetter]
+	if type(have) ~= "number" or type(want) ~= "number" then
+		return false
+	end
+	return have >= want
 end
 
 -- One server roll. Costs nothing; the callers charge for it. Pity is applied here.
@@ -646,7 +656,11 @@ function DeepWell.pulse()
 	local _light = face and face:FindFirstChild("PortalGlow")
 	local rings = {}
 	for _, child in ipairs(portal:GetChildren()) do
-		if child.Name == "Ring stone" and child:IsA("BasePart") then
+		-- Pass 17 round 18: guard the ring stone IsA check inside pcall.
+		local okChild, isPart = pcall(function()
+			return child:IsA("BasePart")
+		end)
+		if child.Name == "Ring stone" and okChild and isPart then
 			table.insert(rings, child)
 		end
 	end
