@@ -1061,6 +1061,9 @@ function CardArt.draw(parent, g, opts)
 	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),
 		UDim2.fromOffset(CardArt.BAND.w, CardArt.BAND.h), rank.colour)
 	band.ZIndex = 3
+	local bandCap = frame(root, "Band top cap", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y), UDim2.fromOffset(CardArt.BAND.w, 1), rank.colour)
+	bandCap.BackgroundTransparency = 0.4
+	bandCap.ZIndex = 4
 	local bandFoot = frame(root, "Band foot", UDim2.fromOffset(CardArt.BAND_FOOT.x, CardArt.BAND_FOOT.y),
 		UDim2.fromOffset(CardArt.BAND_FOOT.w, CardArt.BAND_FOOT.h), rank.colour)
 	bandFoot.BackgroundTransparency = 0.45
