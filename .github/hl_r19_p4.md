@@ -1,0 +1,2 @@
+- **Open items:** (1) Deep Hall arrival light delay: accepted as engine warm-up, left open. (2) Nothing else on the map audit. (3) Shadow policy unchanged (Pyro 71's call).
+- **Round 19 DONE; round 20 not started.**
