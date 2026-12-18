@@ -208,6 +208,10 @@ local buildCreature
 -- Pass 84: the player's own hit, reachable. This is the same damage() the swing uses, including
 -- the fight bond, so a test can drive it without a direct addBond call.
 function MineLife.playerHit(player: Player, model: Model, amount: number?)
+	-- Pass 26 round 16: a non-Instance player must not be read for its character.
+	if typeof(player) ~= "Instance" then
+		return false, "no player"
+	end
 	-- Pass 5 round 7: a dead player cannot hit a creature through the public hook.
 	local ch = player and player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
@@ -647,6 +651,10 @@ local function swingReach(player: Player, dir: Vector3?): { number }
 		or math.abs(origin.X) == math.huge or math.abs(origin.Y) == math.huge or math.abs(origin.Z) == math.huge then
 		return {}
 	end
+	-- Pass 26 round 14: a non-Vector3 direction must fall back to the root look.
+	if typeof(dir) ~= "Vector3" then
+		dir = nil
+	end
 	local aim = dir
 	if not aim or aim.Magnitude < 0.1 then
 		aim = (root :: BasePart).CFrame.LookVector
@@ -732,6 +740,10 @@ local function swingGap(player: Player): number
 		end
 		if type(pick) ~= "number" then
 			pick = tonumber(player:GetAttribute("BETA_Pick")) or 1
+		end
+		-- Pass 26 round 15: a NaN or infinite BETA_Pick must read as the base pick.
+		if type(pick) ~= "number" or pick ~= pick or math.abs(pick) == math.huge then
+			pick = 1
 		end
 		local pickIndex = math.clamp(math.floor(pick), 1, #gaps)
 		local fallback = tonumber(gaps[pickIndex])

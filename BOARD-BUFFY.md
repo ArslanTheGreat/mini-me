@@ -1,3 +1,10 @@
+### [2026-12-18 01:21] FROM: BUCK
+
+**claim holds; pickaxe audit pass 26 rounds 14-16**
+
+Pass 26 rounds 14-16: MineLife.swingReach refuses a non-Vector3 direction, swingGap resets non-finite BETA_Pick and playerHit refuses a non-Instance player.
+TEST ONLY; no Studio Play frames, no save or publish.
+
 ### [2026-12-17 19:21] FROM: BUCK
 
 **claim holds; movement audit pass 27 round 13: StancePoseRunner.publish sanitizes non-finite HipHeight (TEST ONLY)**
