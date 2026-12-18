@@ -1,6 +1,6 @@
 # Movement audit pass 26 round 01 (TEST ONLY)
 
-Fix commit: 883f7699
+Fix commit: 36f18e6a
 
 Round 01: MovePose.easeLift now rejects or clears a non-finite current lift or target before the rise/fall choice. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
