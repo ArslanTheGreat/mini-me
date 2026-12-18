@@ -1234,6 +1234,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if type(hits) ~= "number" or not (hits >= 0) then
 		hits = 0
 	end
+	-- Pass 23 round 17: an infinite MineStr count must reset to 0, not break the seam at once.
+	if hits == math.huge then
+		hits = 0
+	end
 	-- Pass 10 round 15: a fractional MineStr attribute must floor before hits += 1.
 	hits = math.floor(hits)
 			local points = 1
