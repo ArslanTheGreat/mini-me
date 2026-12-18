@@ -1,0 +1,17 @@
+{
+  "pass": 36,
+  "round": 11,
+  "title": "NpcTalk clickSpeak guards now clock read inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "80abd4384",
+  "test_file": "scripts/test/test_npc_pass36_round11.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/NpcTalk.luau",
+    "projects/hidden-gems/Server/NpcTalk.luau",
+    "scripts/test/test_npc_pass36_round11.py"
+  ]
+}

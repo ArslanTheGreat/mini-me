@@ -551,7 +551,10 @@ function TalkBox.say(name, lines)
 			who.Text = string.upper(shownName)
 		end)
 	end
-	place()
+	-- Pass 35 round 17: guard the say place call inside pcall.
+	pcall(function()
+		place()
+	end)
 	-- Pass 23 round 03: guard showing the box and catcher on a malformed UI.
 	pcall(function()
 		box.Visible = true
@@ -560,7 +563,10 @@ function TalkBox.say(name, lines)
 		catcher.Visible = true
 	end)
 	hideAt = os.clock() + IDLE_SECONDS
-	stopWalk()
+	-- Pass 36 round 17: guard the stopWalk call inside pcall.
+	pcall(function()
+		stopWalk()
+	end)
 	-- Pass 24 round 02: guard the talk box attribute writes inside pcall.
 	pcall(function()
 		box:SetAttribute("TalkOpen", true)
@@ -758,7 +764,10 @@ local function watch()
 		hideAt = 0
 	end
 	if os.clock() > hideAt then
-		TalkBox.hide()
+		-- Pass 35 round 18: guard the timeout hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		return
 	end
 	-- Pass 29 round 06: guard the panelOpen check inside pcall.
@@ -766,7 +775,10 @@ local function watch()
 		return panelOpen()
 	end)
 	if okPanel and panelShown then
-		TalkBox.hide()
+		-- Pass 36 round 18: guard the panel open hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		return
 	end
 	-- the walk stays stopped while the box is up, even if something else writes the humanoid
@@ -777,7 +789,10 @@ local function watch()
 	end
 	if savedHumanoid and savedHumanoid ~= hum then
 		-- A new body owns its own walk speed; close the old life's talk instead of freezing the new rig.
-		TalkBox.hide()
+		-- Pass 35 round 19: guard the humanoid change hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		return
 	end
 	if hum and not savedHumanoid then
@@ -831,7 +846,10 @@ end)
 if not okWait then
 	remote = nil
 end
-bindRemote(remote)
+-- Pass 36 round 19: guard the startup bindRemote call inside pcall.
+pcall(function()
+	bindRemote(remote)
+end)
 
 -- Pass 26 round 02: guard the CharacterRemoving connection inside pcall.
 local okRemoving = pcall(function()
@@ -857,7 +875,10 @@ local okHeartbeat = pcall(function()
 	game:GetService("RunService").Heartbeat:Connect(watch)
 end)
 
-player:SetAttribute("HG_TalkAt", os.clock())
+-- Pass 36 round 20: guard the HG_TalkAt attribute write inside pcall.
+pcall(function()
+	player:SetAttribute("HG_TalkAt", os.clock())
+end)
 -- Pass 34 round 20: guard the ready log print inside pcall.
 pcall(function()
 	print(string.format("[TalkBox] ready: %d short lines of %d letters at most, %d px text, one shared close",

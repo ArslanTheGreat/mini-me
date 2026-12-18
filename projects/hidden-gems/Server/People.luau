@@ -337,7 +337,14 @@ function People.build(cfg): Model?
 		warn("[People] refused a missing or malformed person cfg")
 		return nil
 	end
-	local areaName = if type(cfg.area) == "string" then trimmed(cfg.area) else nil
+	-- Pass 35 round 15: guard the area trim call inside pcall.
+	local areaName = nil
+	local okArea, areaText = pcall(function()
+		if type(cfg.area) == "string" then trimmed(cfg.area) else nil
+	end)
+	if okArea then
+		areaName = areaText
+	end
 	if areaName then
 		areaName = string.lower(areaName)
 	end
@@ -350,13 +357,30 @@ function People.build(cfg): Model?
 	local skin = cfg.skin or AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)
 	local shirt = cfg.shirt or AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
 	local trousers = cfg.trousers or AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
-	if not validColour(skin) then
+	-- Pass 36 round 13: guard the skin colour check inside pcall.
+	local okSkinCheck = pcall(function()
+		if not validColour(skin) then
+			skin = AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)
+		end
+	end)
+	if not okSkinCheck then
 		skin = AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)
 	end
-	if not validColour(shirt) then
+	-- Pass 36 round 14: guard the shirt and trousers colour checks inside pcall.
+	local okShirtCheck = pcall(function()
+		if not validColour(shirt) then
+			shirt = AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
+		end
+	end)
+	if not okShirtCheck then
 		shirt = AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
 	end
-	if not validColour(trousers) then
+	local okTrousersCheck = pcall(function()
+		if not validColour(trousers) then
+			trousers = AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
+		end
+	end)
+	if not okTrousersCheck then
 		trousers = AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
 	end
 	local areaFace = AREA_FACE[areaName] or "round"
@@ -376,10 +400,21 @@ function People.build(cfg): Model?
 	local faceStyle = if FACE_STYLES[asked] then asked else areaFace
 	local accent = cfg.accent
 	local hair = cfg.hair
-	if not validColour(accent) then
+	-- Pass 35 round 16: guard the accent and hair colour checks inside pcall.
+	local okAccentCheck = pcall(function()
+		if not validColour(accent) then
+			accent = nil
+		end
+	end)
+	if not okAccentCheck then
 		accent = nil
 	end
-	if not validColour(hair) then
+	local okLockCheck = pcall(function()
+		if not validColour(hair) then
+			hair = nil
+		end
+	end)
+	if not okLockCheck then
 		hair = nil
 	end
 	if accent == nil and hair == nil then
@@ -920,12 +955,27 @@ function People.stand(model: Model, home: CFrame)
 	elseif area == "shop" or area == "well" or area == "deepwell" then
 		swayScale = 0.8
 	end
+	-- Pass 35 round 13: guard the stand rigOf and eyesOf calls inside pcall.
+	local okRig, rig = pcall(function()
+		local rig = rigOf(model)
+		return rig
+	end)
+	if not okRig then
+		rig = nil
+	end
+	local okEyes, eyes = pcall(function()
+		local eyes = eyesOf(model)
+		return eyes
+	end)
+	if not okEyes then
+		eyes = nil
+	end
 	local entry = {
 		model = model,
 		home = safeHome,
 		root = root,
-		rig = rigOf(model),
-		eyes = eyesOf(model),
+		rig = rig,
+		eyes = eyes,
 		scanScale = scanScale,
 		breathScale = breathScale,
 		swayScale = swayScale,
@@ -992,7 +1042,10 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	local first, second = waypoints[1], waypoints[2]
 	local firstGap = (second - first).Magnitude
 	if not finite(firstGap) or (second - first).Magnitude < MIN_SEGMENT then
-		warn("[People] walkLoop refused identical first two waypoints")
+		-- Pass 36 round 16: guard the identical waypoint warn inside pcall.
+		pcall(function()
+			warn("[People] walkLoop refused identical first two waypoints")
+		end)
 		return nil
 	end
 	for index = 1, #waypoints do
@@ -1007,7 +1060,14 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	local path = {}
 	for index = 1, #waypoints do
 		local wp = waypoints[index]
-		path[index] = Vector3.new(wp.X, wp.Y, wp.Z)
+		-- Pass 36 round 15: guard the path point creation inside pcall.
+		local okPoint, point = pcall(function()
+			local point = Vector3.new(wp.X, wp.Y, wp.Z)
+			return point
+		end)
+		if okPoint then
+			path[index] = point
+		end
 	end
 	waypoints = path
 	-- Pass 26 round 11: guard the walker Humanoid lookup inside pcall.
@@ -1033,7 +1093,12 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	if not humanoid or not root or not okRoot or not isRoot then
 		return nil
 	end
-	local walkSpeed = safeWalkSpeed(tonumber(speed))
+	-- Pass 35 round 20: guard the walker speed tonumber call inside pcall.
+	local okSpeedNum, speedNum = pcall(tonumber, speed)
+	if not okSpeedNum then
+		speedNum = nil
+	end
+	local walkSpeed = safeWalkSpeed(speedNum)
 	-- Pass 24 round 10: guard the walker anchor release inside pcall.
 	pcall(function()
 		root.Anchored = false
@@ -1062,12 +1127,27 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		place(model, CFrame.lookAt(waypoints[1], waypoints[2]))
 	end)
 	walkerSeq += 1
+	-- Pass 35 round 14: guard the walkLoop rigOf and eyesOf calls inside pcall.
+	local okRig, rig = pcall(function()
+		local rig = rigOf(model)
+		return rig
+	end)
+	if not okRig then
+		rig = nil
+	end
+	local okEyes, eyes = pcall(function()
+		local eyes = eyesOf(model)
+		return eyes
+	end)
+	if not okEyes then
+		eyes = nil
+	end
 	local entry = {
 		model = model,
 		seq = walkerSeq,
 		root = root,
-		rig = rigOf(model),
-		eyes = eyesOf(model),
+		rig = rig,
+		eyes = eyes,
 		clock = 0,
 		phase = math.random() * math.pi * 2,
 		walkPhase = 0,

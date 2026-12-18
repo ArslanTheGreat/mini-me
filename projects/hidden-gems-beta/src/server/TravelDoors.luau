@@ -617,6 +617,9 @@ local function watchArrival(player: Player, layout)
 	player:SetAttribute("BETA_ArrivalFrom", from)
 	player:SetAttribute("BETA_ArrivalDoor", doorKey)
 	local function arrived(char: Model)
+		if typeof(char) ~= "Instance" then
+			return
+		end
 		if player.Parent ~= Players then
 			return
 		end

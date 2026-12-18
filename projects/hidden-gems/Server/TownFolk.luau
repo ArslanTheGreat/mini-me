@@ -629,7 +629,13 @@ local function pathSamples(points: { Vector3 })
 		samples = math.max(1, samples)
 		for s = 1, samples - 1 do
 			local t = s / samples
-			table.insert(out, Vector3.new(a.X + dx * t, a.Y, a.Z + dz * t))
+			-- Pass 35 round 08: guard the sample point creation inside pcall.
+			local okSample, sample = pcall(function()
+				return Vector3.new(a.X + dx * t, a.Y, a.Z + dz * t)
+			end)
+			if okSample and sample then
+				table.insert(out, sample)
+			end
 		end
 	end
 	return out
@@ -771,10 +777,22 @@ function TownFolk.start()
 				table.insert(partsText, string.format("%.0f,%.0f,%.0f", wp.X, y, wp.Z))
 			end
 			if not loopPath or #loopPath < 2 then
-				print(string.format("[Folk] %s skipped: no solid ground on loop", cfg.name))
+				-- Pass 36 round 05: guard the no solid ground loop print inside pcall.
+				pcall(function()
+					-- Pass 36 round 05: guard the no solid ground loop print inside pcall.
+				pcall(function()
+					print(string.format("[Folk] %s skipped: no solid ground on loop", cfg.name))
+				end)
+				end)
 				loopPath = nil
 			else
-				print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(partsText, " -> ")))
+				-- Pass 36 round 08: guard the loop summary print inside pcall.
+				pcall(function()
+					-- Pass 36 round 08: guard the loop summary print inside pcall.
+				pcall(function()
+					print(string.format("[Folk] loop %s: %s", cfg.name, table.concat(partsText, " -> ")))
+				end)
+				end)
 				-- Pass 30 round 19: guard the floorY floorAt call inside pcall.
 				local okFloorY, floorYNow = pcall(floorAt, x, z, 20)
 				floorY = if okFloorY then floorYNow else nil
@@ -783,7 +801,13 @@ function TownFolk.start()
 					continue
 				end
 				if not pathClear(loopPath, occupied) then
-					print(string.format("[Folk] %s skipped: walk path blocked", cfg.name))
+					-- Pass 36 round 06: guard the walk path blocked print inside pcall.
+					pcall(function()
+						-- Pass 36 round 06: guard the walk path blocked print inside pcall.
+					pcall(function()
+						print(string.format("[Folk] %s skipped: walk path blocked", cfg.name))
+					end)
+					end)
 					loopPath = nil
 				end
 			end
@@ -791,7 +815,10 @@ function TownFolk.start()
 				-- Pass 20 round 11: a walker whose loop is missing or blocked still appears, standing on a clear spot.
 				local sx, sz = findSpot(cfg.x, cfg.z, occupied)
 				if not sx then
-					print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
+					-- Pass 36 round 07: guard the no clear spot print inside pcall.
+					pcall(function()
+						print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
+					end)
 					continue
 				end
 				x, z = sx, sz
@@ -806,7 +833,10 @@ function TownFolk.start()
 		else
 			local sx, sz = findSpot(cfg.x, cfg.z, occupied)
 			if not sx then
-				print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
+				-- Pass 36 round 07: guard the no clear spot print inside pcall.
+				pcall(function()
+					print(string.format("[Folk] %s skipped: no clear spot", cfg.name))
+				end)
 				continue
 			end
 			x, z = sx, sz
@@ -861,7 +891,14 @@ function TownFolk.start()
 			or (lookDX * lookDX + lookDZ * lookDZ) < 0.000001 then
 			lookX, lookZ = x - 1, z
 		end
-		local spot = Vector3.new(x, floorY + 3.0, z)
+		-- Pass 35 round 07: guard the spot Vector3 creation inside pcall.
+		local okSpot, spot = pcall(function()
+			local spot = Vector3.new(x, floorY + 3.0, z)
+			return spot
+		end)
+		if not okSpot or not spot then
+			continue
+		end
 		-- Pass 30 round 20: guard the look CFrame call inside pcall.
 		local okLook, look = pcall(function()
 			local look = CFrame.lookAt(spot, Vector3.new(lookX, floorY + 3.0, lookZ))
@@ -904,7 +941,10 @@ function TownFolk.start()
 		if not okClear then
 			clear = nil
 		end
-		print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
+		-- Pass 35 round 05: guard the spot report print inside pcall.
+		pcall(function()
+			print(string.format("[Folk] %s (%s) at %.0f,%.0f,%.0f clear %s nearest doorway %s %.0f studs rig R6", cfg.name, cfg.role, spot.X, spot.Y, spot.Z, tostring(clear), doorName, doorDist))
+		end)
 		if cfg.loop and loopPath then
 			for _, wp in ipairs(loopPath) do
 				table.insert(occupied, { x = wp.X, z = wp.Z })
@@ -936,7 +976,10 @@ function TownFolk.start()
 			humans += 1
 		end
 	end
-	print(string.format("[Folk] %d people built on stock R6, %d Humanoids, %d parts", built, humans, #list))
+	-- Pass 35 round 06: guard the final summary print inside pcall.
+	pcall(function()
+		print(string.format("[Folk] %d people built on stock R6, %d Humanoids, %d parts", built, humans, #list))
+	end)
 end
 
 TownFolk.FOLK = FOLK

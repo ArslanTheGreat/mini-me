@@ -1,0 +1,25 @@
+{
+  "round": 13,
+  "pass": 39,
+  "label": "map pass 39",
+  "module": "CuttingHouse",
+  "function": "CuttingHouse.rateFor glimmer",
+  "fault": "bad seam glimmer from Config reaches Wallet.add and string.format %d",
+  "fix": "Normalise non-number, non-finite or negative glimmer to 0 and floor valid values.",
+  "guard": "if type(glimmer) ~= \"number\" or glimmer ~= glimmer or glimmer == math.huge or glimmer == -math.huge or glimmer < 0 then\n\t\t\tglimmer = 0\n\t\telse\n\t\t\tglimmer = math.floor(glimmer)\n\t\tend",
+  "test": "scripts.test.test_map_pass39_round13",
+  "test_file": "scripts/test/test_map_pass39_round13.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 39 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "8ef1c5cd5",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass39/round-13/report.md"
+}

@@ -1,0 +1,16 @@
+# Pickaxe feel pass 62 proof frames
+
+Source-based SVG mockups drawn from the pass 62 code values. Not live Studio Play screenshots.
+
+- `r01-break-dust-pool`: Break dust no longer shares parts with plain impact dust; both pools are built, guarded, cleared and destroyed together. - Looks right in the source mockup. Live Play check is still needed to confirm no leftover parts after respawn.
+- `r02-break-dust-own-pool`: The break puffs no longer replace the plain impact puffs. Each pool keeps its own tween and token. - Looks right in the source mockup. Pass 60/61 pins still hold; live Play check on a breaking blow is owed.
+- `r03-break-dust-tint`: The break puff now carries the seam or ore colour a little, so it reads with the hit. No colour change for bad input. - Looks right in the source mockup. Values are modest; confirm the ore warm tint is visible on dark rock in Play.
+- `r04-ore-break-dust-warm`: The ore break cue now differs from a seam break in colour, and the flag is cleared after the break block and on clearLook. - Looks right in the source mockup. Confirm on a real ore node vs a seam in Play; visual only.
+- `r05-weak-spot-white`: The spot stays bright and distinct against dark obsidian/uranium Slate and against tinted ore. It is still a visual-only Ball part. - Looks right in the source mockup. Live Play check on dark rock is owed.
+- `r06-weak-spot-tier-tint`: The spot stays readable and now relates to the held tier tint, including obsidian and uranium. Mix is small and clamped. - Looks right in the source mockup. On very dark tier glow the 8% hint may be hard to see; confirm in Play.
+- `r07-weak-spot-hold`: The weak spot is easier to read because it holds for about 0.10 s at 0.55 s life, then fades in the same shape. Cleanup waits for the delayed tween. - Looks right in the source mockup. Check that the held spot does not linger over the next swing in Play.
+- `r08-break-shade-edge`: The shade has a slightly warmer grey tone so its edge separates from dark rock while staying a dark shadow. - Looks right in the source mockup. Because the mix is small, confirm in Play that it still reads as shadow and not grey paint.
+- `r09-break-shade-tier`: The break shadow is no longer a flat black patch across all tiers; it picks up a subtle tier glow hint, which helps on flat Slate obsidian/uranium. - Looks right in the source mockup. Check in Play that the shade still reads as shadow on flat Slate tiers.
+- `r10-break-dust-white`: Break dust now separates a bit better from dark rock and flat Slate while keeping its hit colour and ore warmth. - Looks right in the source mockup. The 6% lift is small; check it is not lost in bright lighting in Play.
+- `r11-slash-rim-white`: The rim keeps the tier colour and hot mix, with only a small white lift so the crescent edge holds against dark rock. - Looks right in the source mockup. Confirm the rim does not look washed out on bright tiers in Play.
+- `r12-slash-lead-white`: The leading end of the crescent now has a small white lift on top of its heat, stretch and flare, so it reads first on dark rock. - Looks right in the source mockup. Check that lead, rim and core whites together still read as one slash in Play.

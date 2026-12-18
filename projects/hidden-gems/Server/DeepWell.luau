@@ -930,14 +930,15 @@ function DeepWell.pulse()
 			end
 		end
 	end
-	bump(face, 1, 1.6)
+	-- Pass 36 round 02: guard the pulse bump calls inside pcall.
+	pcall(bump, face, 1, 1.6)
 	if beam then
 		-- Pass 19 round 19: guard the beam IsA check inside pcall.
 		local okBeam, isBeam = pcall(function()
 			return beam:IsA("BasePart")
 		end)
 		if okBeam and isBeam then
-			bump(beam, 0.86, 0.7)
+			pcall(bump, beam, 0.86, 0.7)
 		end
 	end
 	local function bumpLight(parent, add: number)
@@ -966,6 +967,8 @@ function DeepWell.pulse()
 		pcall(function()
 			item.Brightness = was + add
 		end)
+		-- Pass 35 round 01: guard the delayed light restore task inside pcall.
+		pcall(function()
 		task.delay(1.4, function()
 			if item.Parent then
 				-- Pass 19 round 20: guard the delayed Brightness write inside pcall.
@@ -974,9 +977,11 @@ function DeepWell.pulse()
 				end)
 			end
 		end)
+		end)
 	end
-	bumpLight(face, 2.5)
-	bumpLight(beam, 1.4)
+	-- Pass 36 round 03: guard the pulse bumpLight calls inside pcall.
+	pcall(bumpLight, face, 2.5)
+	pcall(bumpLight, beam, 1.4)
 	for _, ring in ipairs(rings) do
 		-- Pass 21 round 18: guard the ring colour read, write and delayed restore.
 		local okRing, was = pcall(function()
@@ -986,15 +991,18 @@ function DeepWell.pulse()
 			pcall(function()
 				ring.Color = Color3.fromRGB(255, 236, 200)
 			end)
-			task.delay(0.7, function()
-				local okParent, alive = pcall(function()
-					return ring.Parent
-				end)
-				if okParent and alive then
-					pcall(function()
-						ring.Color = was
+			-- Pass 35 round 02: guard the delayed ring restore task inside pcall.
+			pcall(function()
+				task.delay(0.7, function()
+					local okParent, alive = pcall(function()
+						return ring.Parent
 					end)
-				end
+					if okParent and alive then
+						pcall(function()
+							ring.Color = was
+						end)
+					end
+				end)
 			end)
 		end
 	end
@@ -1174,7 +1182,10 @@ function DeepWell.start()
 	end
 	-- Pass 28 round 18: a failed or missing remote stops start before the handlers below.
 	if not (remotes and getState and pull and open and reveal and ready) then
-		warn("[DeepWell] remote setup failed; skipping start")
+		-- Pass 36 round 01: guard the remote setup failed warn inside pcall.
+		pcall(function()
+			warn("[DeepWell] remote setup failed; skipping start")
+		end)
 		pcall(function()
 			if remotes then
 				remotes:Destroy()
@@ -1260,7 +1271,10 @@ function DeepWell.start()
 			local okName, playerName = pcall(function()
 				return player.Name
 			end)
-			warn("[DeepWell] load failed for " .. tostring(if okName then playerName else "?") .. "; saving is off for this session")
+			-- Pass 35 round 04: guard the load failed warn inside pcall.
+			pcall(function()
+				warn("[DeepWell] load failed for " .. tostring(if okName then playerName else "?") .. "; saving is off for this session")
+			end)
 		else
 			unsafe[player] = nil
 		end
@@ -1277,14 +1291,17 @@ function DeepWell.start()
 			p.pulls = safeWhole(p.pulls, 1000000000)
 			p.refundOwed = safeWhole(p.refundOwed, 1000000000)
 			local cleanCollection = {}
-			if type(data.collection) == "table" then
-				for _, girl in ipairs(DeepWell.GIRLS) do
-					local count = safeWhole(data.collection[girl.id], 1000000)
-					if count > 0 then
-						cleanCollection[girl.id] = count
+			-- Pass 36 round 04: guard the collection scan inside pcall.
+			pcall(function()
+				if type(data.collection) == "table" then
+					for _, girl in ipairs(DeepWell.GIRLS) do
+						local count = safeWhole(data.collection[girl.id], 1000000)
+						if count > 0 then
+							cleanCollection[girl.id] = count
+						end
 					end
 				end
-			end
+			end)
 			p.collection = cleanCollection
 		end
 		profiles[player] = p
@@ -1338,7 +1355,10 @@ function DeepWell.start()
 			end
 		end
 	end)
-	print("[DeepWell] portal at", DeepWell.PORTAL, "girls", #DeepWell.GIRLS)
+	-- Pass 35 round 03: guard the portal summary print inside pcall.
+	pcall(function()
+		print("[DeepWell] portal at", DeepWell.PORTAL, "girls", #DeepWell.GIRLS)
+	end)
 end
 
 return DeepWell

@@ -100,6 +100,10 @@ end
 local fitDone = setmetatable({}, { __mode = "k" })
 
 local function fit(tool)
+	-- Pass 55 round 06: a non-Instance tool must not reach Pickaxe.fit or the log name.
+	if typeof(tool) ~= "Instance" then
+		return nil
+	end
 	local after = Pickaxe.fit(tool)
 	if not after then
 		return nil
@@ -156,6 +160,13 @@ local pendingFit = setmetatable({}, { __mode = "k" })
 local watchingId = setmetatable({}, { __mode = "k" })
 
 local function retryCarry(tool, char)
+	-- Pass 55 round 07: non-Instance tool or character values must not reach the parent checks.
+	if tool ~= nil and typeof(tool) ~= "Instance" then
+		tool = nil
+	end
+	if char ~= nil and typeof(char) ~= "Instance" then
+		char = nil
+	end
 	-- HGGrip and Right Shoulder can replicate a frame or two after Tool.Equipped; retry without gating on fitDone.
 	if not tool or not char then
 		return
