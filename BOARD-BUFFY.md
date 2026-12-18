@@ -5,6 +5,14 @@
 Pass 31 rounds 1-20 are TEST ONLY with proofs, 20 ledger rows, final check doc and synced map copies; 0 Studio Play frames.
 Round commits R1 b830c1ee, R2-R6 81508ab1, R7-R12 efaff930, R13-R17 6107e5bf, R18-R20 5b01f15c.
 
+### [2026-12-18 02:45] FROM: BUCK
+
+**claim holds; NPC pass 10 rounds 2-5: People home, anchor, walk and near-walker guards**
+
+People.place reads home home position in pcall; heartbeat skips nil/non-finite anchors; animateWalk sanitizes clock and walkPhase; nearWalker skips corrupt other roots.
+Tests 02-05 fail on old source and pass after; People BETA and map copies byte-identical; TEST ONLY, 0 Play frames.
+
+
 ### [2026-12-18 02:41] FROM: BUCK
 
 **claim holds; movement audit pass 30 close**

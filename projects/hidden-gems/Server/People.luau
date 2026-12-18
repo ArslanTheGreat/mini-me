@@ -393,7 +393,12 @@ local function place(model: Model, floorCF: CFrame)
 	if not model or not model:IsA("Model") or floorCF == nil then
 		return
 	end
-	local pos = floorCF.Position or floorCF
+	local ok, pos = pcall(function()
+		return floorCF.Position or floorCF
+	end)
+	if not ok or pos == nil then
+		return
+	end
 	local fx, fy, fz = pos.X, pos.Y, pos.Z
 	if not finite(fx) or not finite(fy) or not finite(fz) then
 		return
@@ -642,7 +647,9 @@ local function animateWalk(entry, dt: number, moving: boolean)
 	if not rig then
 		return
 	end
-	entry.clock = (entry.clock or 0) + dt
+	if not finite(entry.clock) then entry.clock = 0 end
+	if not finite(entry.walkPhase) then entry.walkPhase = 0 end
+	entry.clock = entry.clock + dt
 	blinkEyes(entry)
 	local speed = 0
 	local velocity = entry.root and entry.root.AssemblyLinearVelocity
@@ -706,15 +713,18 @@ end
 
 local function nearWalker(entry, anchor): boolean
 	for _, other in ipairs(tracked) do
-		if other ~= entry and other.waypoints and other.root and other.root.Parent then
-			local delta = other.root.Position - anchor
-			local flat = delta.X * delta.X + delta.Z * delta.Z
-			local ahead = other.model.Name < entry.model.Name
-			if other.model.Name == entry.model.Name then
-				ahead = (other.seq or 0) < (entry.seq or 0)
-			end
-			if math.abs(delta.Y) <= 3 and flat < 9 and ahead then
-				return true
+		if other ~= entry and other.waypoints and other.root and other.root.Parent and other.root:IsA("BasePart") then
+			local here = other.root.Position
+			if here and finite(here.X) and finite(here.Y) and finite(here.Z) then
+				local delta = here - anchor
+				local flat = delta.X * delta.X + delta.Z * delta.Z
+				local ahead = other.model.Name < entry.model.Name
+				if other.model.Name == entry.model.Name then
+					ahead = (other.seq or 0) < (entry.seq or 0)
+				end
+				if math.abs(delta.Y) <= 3 and flat < 9 and ahead then
+					return true
+				end
 			end
 		end
 	end
@@ -734,7 +744,23 @@ RunService.Heartbeat:Connect(function(dt)
 	for _, entry in ipairs(tracked) do
 		local model = entry.model
 		local root = entry.root
-		local anchor = if root and root.Parent then root.Position else model:GetPivot().Position
+		local anchor = nil
+		if root and root:IsA("BasePart") and root.Parent then
+			local pos = root.Position
+			if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+				anchor = pos
+			end
+		end
+		if not anchor then
+			local pivot = model:GetPivot()
+			local pos = pivot and pivot.Position
+			if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+				anchor = pos
+			end
+		end
+		if not anchor then
+			continue
+		end
 		local nearest, best = nil, 1e9
 		for _, player in ipairs(Players:GetPlayers()) do
 			local ch = player.Character
