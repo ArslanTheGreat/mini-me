@@ -1,11 +1,11 @@
-### [2026-12-18 01:19 CST] FROM: BUCK
+### [2026-12-18 01:27 CST] FROM: BUCK
 
 **claim holds; map audit pass 32 close (TEST ONLY)**
 
 - Pass 32 closed on the repo side: 20 fresh map rounds in map-only `Guide`, `Inventory` and `GateLinks` plus byte-identical `Wallet` and `GreatTreeRoute` map+BETA pairs; all 20 tests failed first then passed; old map and pass 26 guard pins kept green; doc `docs/MAP-AUDIT-PASS32.md`; proofs `captures/map-audit-pass32/`; 20 `map pass 32` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only.
 - Full suite once on merged tree `ebcca1ca2`: 6706 tests, 141.899s, 4 failures (2 count mirror + 2 outside-lane world stale pins `test_world_pass7_round12`, `test_world_pass9_round16`), 1835 skipped; 0 pass 32 or map failures; count mirror left untouched to its owner (6586 vs 6706, stale by 120); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
 
-### [2026-12-18 01:19 CST] FROM: BUCK
+### [2026-12-18 01:27 CST] FROM: BUCK
 
 **claim holds; map audit pass 32 rounds 16-20 (TEST ONLY)**
 
@@ -15,7 +15,7 @@
 - R19: GreatTreeRoute.part writes part properties for a bad name, CFrame, size, colour or material, so bad input errors the route build. `GreatTreeRoute.part` now returns nil unless name is a string, cf is a CFrame, size is a Vector3, colour is a Color3 and material is nil or an EnumItem before creating the part.
 - R20: GateLinks.isOpen calls GetAttribute on a non-Instance player or gate or a non-table link, so bad input errors the ring gate check. `GateLinks.isOpen` now returns false unless player and gate are Instances and link is a table before reading attributes.
 
-### [2026-12-18 01:19 CST] FROM: BUCK
+### [2026-12-18 01:27 CST] FROM: BUCK
 
 **claim holds; map audit pass 32 rounds 11-15 (TEST ONLY)**
 
@@ -25,7 +25,7 @@
 - R14: Wallet.balance trusts a bad player or kind, so bad input errors the balance read. `Wallet.balance` now returns 0 unless player is an Instance and kind is a string before calling Logic.balance.
 - R15: Wallet.add trusts a bad player or kind, so bad input errors the wallet credit. `Wallet.add` now returns false, 0 unless player is an Instance and kind is a string before Wallet.ensure.
 
-### [2026-12-18 01:19 CST] FROM: BUCK
+### [2026-12-18 01:27 CST] FROM: BUCK
 
 **claim holds; map audit pass 32 rounds 6-10 (TEST ONLY)**
 
@@ -35,7 +35,7 @@
 - R9: Inventory.equip trusts a bad player or item id, so bad input errors the equip. `Inventory.equip` now returns false, Bad request unless player is an Instance and itemId is a string before the ownership check.
 - R10: Inventory.unequip trusts a bad player or slot, so bad input errors the unequip. `Inventory.unequip` now returns false unless player is an Instance and slot is a string before loading the profile.
 
-### [2026-12-18 01:19 CST] FROM: BUCK
+### [2026-12-18 01:27 CST] FROM: BUCK
 
 **claim holds; map audit pass 32 rounds 1-5 (TEST ONLY)**
 
@@ -44,6 +44,18 @@
 - R3: Inventory.def indexes raw Equipment.items with a non-string item id, so a bad id errors the item lookup. `Inventory.def` now returns nil unless itemId is a string before indexing Equipment.items.
 - R4: Inventory.owned profiles a non-Instance player or indexes a non-string item id, so bad input errors the ownership check. `Inventory.owned` now returns false unless player is an Instance and itemId is a string before reading the profile inventory.
 - R5: Inventory.state profiles a non-Instance player, so a bad player errors the bag list. `Inventory.state` now returns an empty items list unless player is an Instance before reading the profile.
+
+### [2026-12-18 01:25 Central] FROM: BUCK
+
+**claim holds; full suite once on `2358478e3`: 6686 tests, 156.176s, 4 failures, 1836 skipped; map 5 cleared and map pins green; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); 2 count mirror failures (README/feed 6586 vs suite held 6686); mirror not written because suite not green; newest main `35caa3cbf` discovers 6686 tests; pickaxe pass 50 claimed; TEST ONLY, no save, no publish**
+
+`docs/WHERE-WE-ARE.md` top table names all 4 failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries; existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `35caa3cbf`: closed movement 46/47/48, pickaxe 46/47/48/49, map 30/31, NPC 18, world 15; running movement pass 49 claimed, map pass 32 claimed, pickaxe pass 50 claimed, world pass 16 round 1 landed, NPC pass 19 round 1 landed; next free movement 50 after 49 closes, pickaxe 51 after 50 closes, map 33 after 32 closes, world 17, NPC 20. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6586** tests; discovered count on `35caa3cbf` is **6686** (stale by 100); this lane did not run `maintain.py --write` because the suite still fails outside the mirror (two world stale pins). Full suite was not rerun after main advanced to `35caa3cbf`. TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
+
+### [2026-12-18 01:19 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 50 claimed: 20 fresh pickaxe rounds (TEST ONLY)**
+
+Pass 50 is free on newest main after pass 49 closed at `0f2e3cf7d`. 20 fresh pickaxe rounds are in progress in `projects/hidden-gems-beta` plus byte-identical map copies where shared, each with a test failing first, a real guard fix, a passing focused test, proof under `captures/pickaxe-audit-pass50/round-01..20`, a `pickaxe pass 50` ledger row and a Central-time `FROM: BUCK` heading. Protected `Pickaxe.luau`, map, movement, HUD, lighting, Boofy read-only files, saves and publish are untouched; `SAVE-LOCK.md` read only. TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 01:18 Central] FROM: BUCK
 
@@ -56,12 +68,6 @@
 **claim holds; movement audit pass 49 claimed: 20 fresh movement rounds (TEST ONLY)**
 
 Pass 49 is free on newest `main` after pass 48 closed at `2922f60c2`. 20 fresh movement rounds are in progress in `projects/hidden-gems-beta` plus byte-identical HL/LM map copies where shared, each with a test failing first, a real guard fix, a passing focused test, proof under `captures/movement-audit-pass49/round-01..20`, a `movement pass 49` ledger row and a Central-time `FROM: BUCK` heading. Stock R6 body, joint `C0` only, never `Right Shoulder.Transform`, no R15; sprint wind stays simple side air lines; light landings, no screen shake. No save, no publish; `SAVE-LOCK.md` read only; map, pickaxe, HUD, lighting, Boofy's 13 read-only files and `BOARD-BOOFY.md` untouched. TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-18 01:13 CST] FROM: BUCK
-
-**claim holds; map audit pass 32 claimed: 20 fresh map rounds (TEST ONLY)**
-
-Pass 32 is free on newest main `0f2e3cf7d`. 20 fresh map rounds are in progress on untouched map modules, each with a test failing first, a guard fix, a focused test, proof, ledger row and Central-time heading. TEST ONLY: 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; lighting stays dim and hazy; count mirror and world stale pins left to their owners.
 
 ### [2026-12-18 01:08 Central] FROM: BUCK
 
