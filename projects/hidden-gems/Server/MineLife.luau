@@ -214,6 +214,10 @@ function MineLife.playerHit(player: Player, model: Model, amount: number?)
 	if ch and (not hum or (type(hum.Health) == "number" and hum.Health <= 0)) then
 		return false, "dead player"
 	end
+	-- Pass 23 round 12: a NaN or infinite Health body is not a living player.
+	if ch and hum and type(hum.Health) == "number" and (not (hum.Health > 0) or math.abs(hum.Health) == math.huge) then
+		return false, "dead player"
+	end
 	for i, c in ipairs(alive) do
 		if c.model == model then
 			hitCreature(i, amount or 8, player, player.Name)
