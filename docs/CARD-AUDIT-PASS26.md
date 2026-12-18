@@ -30,3 +30,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass26_round03.py` failed first, then passed; focused card suite `Ran 636 tests OK (skipped=34)`; count mirror 2 OK at 7406; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 04 - Facts plate base rail
+
+- **Fault / gap:** The facts plate on the tap page had no quiet base rail, so the facts slab ended without a stone foot.
+- **Fix:** Add a static Facts plate base rail inside factsPlate at scale 0.02, 0.90, size 0.96 x 0.04, FRAME_RIM at 0.6, ZIndex 5. Fix commit `73b9166bb`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass26/round-04/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass26_round04.py` failed first, then passed; focused card suite `Ran 637 tests OK (skipped=34)`; count mirror 2 OK at 7407; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
