@@ -1,5 +1,11 @@
 ### [2026-12-18 15:00] FROM: BUCK
 
+**claim holds: card look pass 26 round 20: Name size non-string guard**
+
+TEST ONLY, 0 Studio Play frames; fix 8cd13213b; focused card Ran 654 tests OK (skipped=34); count mirror 2 OK at 7424.
+
+### [2026-12-18 15:00] FROM: BUCK
+
 **claim holds: card look pass 26 round 19: Reveal chip side rail left**
 
 TEST ONLY, 0 Studio Play frames; fix de861468b; focused card Ran 652 tests OK (skipped=34); count mirror 2 OK at 7422.

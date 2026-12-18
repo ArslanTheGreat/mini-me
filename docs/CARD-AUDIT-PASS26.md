@@ -158,3 +158,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass26_round19.py` failed first, then passed; focused card suite `Ran 652 tests OK (skipped=34)`; count mirror 2 OK at 7422; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - Name size non-string guard
+
+- **Fault / gap:** getNameSize turned a non-string name into text with tostring and measured it, so a boolean or table name could pick a larger name size instead of the 13 px fallback.
+- **Fix:** Before the name is cleaned, return CardArt.NAME_MIN when name is not a string, so only real string names are measured. Fix commit `8cd13213b`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass26/round-20/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass26_round20.py` failed first, then passed; focused card suite `Ran 654 tests OK (skipped=34)`; count mirror 2 OK at 7424; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
