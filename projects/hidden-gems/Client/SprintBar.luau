@@ -110,6 +110,9 @@ end
 local function update()
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if root and not root:IsA("BasePart") then
+		root = nil
+	end
 	if lastAdornee ~= root then
 		lastAdornee = root
 		billboard.Adornee = root

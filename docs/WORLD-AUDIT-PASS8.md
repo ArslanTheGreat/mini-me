@@ -97,3 +97,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added `local started = false`, an early return at the top of `Ground.start()` and `started = true` after `_ = IN`, so a throw during the build leaves the guard open for retry, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round13.py` failed first (1 failure), then passed (OK); pass 7 FindGround tests OK.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - SprintBar rejects a non-BasePart root before Adornee
+
+- **Fault / gap:** `SprintBar.update` assigned `billboard.Adornee = root` when a child named `HumanoidRootPart` was not a BasePart, which errors each rendered frame on a malformed character.
+- **Fix:** Added an `IsA("BasePart")` check that nils a bad root before the Adornee write and the early return, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round14.py` failed first (1 failure), then passed (OK); pass 1 SprintBar, round 4 audit and UI contract tests OK.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

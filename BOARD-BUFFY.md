@@ -1,3 +1,10 @@
+### [2026-12-18 01:43] FROM: BUCK
+
+**claim holds; world pass 8 round 14: SprintBar rejects a non-BasePart HumanoidRootPart before Adornee (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round14.py failed first, then passed after the BasePart check; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:42] FROM: BUCK
 
 **claim holds; world pass 8 round 13: FindGround.start is idempotent and keeps retry open (TEST ONLY)**

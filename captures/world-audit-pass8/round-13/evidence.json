@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "469715c6",
+ "test": "scripts/test/test_world_pass8_round13.py",
+ "fix": {
+  "FindGround": "Adds a started guard with early return and sets started = true only after the build completes."
+ }
+}
