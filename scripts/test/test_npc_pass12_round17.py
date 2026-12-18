@@ -21,7 +21,8 @@ class NpcPass12Round17(unittest.TestCase):
             self.assertIn("local bpos = board.Position", block, path)
             self.assertIn("local postY = ppos and ppos.Y", block, path)
             self.assertIn("local sizeY = psize and psize.Y", block, path)
-            self.assertIn("pad.Position = Vector3.new(bpos.X, y, bpos.Z + 4.4)", block, path)
+            self.assertIn("local padZ = bpos.Z + 4.4", block, path)
+            self.assertIn("pad.Position = Vector3.new(bpos.X, y, padZ)", block, path)
 
 
 if __name__ == "__main__":

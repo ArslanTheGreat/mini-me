@@ -1,0 +1,10 @@
+{
+ "pass": 34,
+ "round": 14,
+ "kind": "TEST ONLY",
+ "commit": "cbb88707",
+ "test": "scripts/test/test_movement_pass34_round14.py",
+ "fix": {
+  "PlayerMoves.writeParkour": "PlayerMoves.writeParkour returns for a non-table plan."
+ }
+}

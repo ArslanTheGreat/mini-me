@@ -1,3 +1,29 @@
+### [2026-12-18 03:53] FROM: BUCK
+
+**claim holds; pickaxe audit pass 37 close**
+
+Pickaxe pass 37 close: 20 rounds proofs, 20 TEST ONLY ledger rows, doc, handoff and queue; pickaxe suite 1104 OK, no pass 37 failure (TEST ONLY).
+
+### [2026-12-18 03:52] FROM: BUCK
+
+**claim holds; NPC audit pass 13 rounds 2-20: People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell guards (TEST ONLY)**
+
+19 fresh rounds each failed on old source then passed; People, TownFolk, NpcTalk, DeepWell and TalkBox map copies byte-identical; Guidance keeps map branches.
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+
+### [2026-12-18 03:51] FROM: BUCK
+
+**claim holds; NPC audit pass 13 round 1: People.waypointOk reads waypoint fields inside pcall (TEST ONLY)**
+
+Pass 13 claimed on newest main; round 1 test failed first (exit 1) then passed; 0 Studio Play frames, TEST ONLY.
+People BETA and map copies byte-identical; R6 C0 only, no save or publish.
+### [2026-12-18 03:49] FROM: BUCK
+
+**claim holds; movement audit pass 34 close: 20 fresh rounds, proofs, doc, ledger and queue**
+
+Rounds 1-20 fix MovePose stored speed and defer flags, MoveClip phase overflow, SprintStamina above full, StancePoseRunner live HipHeight, Parkour input/state, FootIK rig/filter/humanoid/airborne/sole, MoveFeel rounding, PlayerMoves plan/vault/health/bind and SprintWind Count; 40 focused tests OK, movement suite 832 OK.
+TEST ONLY, map copies byte-identical, baseline OK, queue OK, 20 ledger rows, stale pins updated, doc docs/MOVEMENT-AUDIT-PASS34.md; 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-17 21:53] FROM: BUCK
 
 **claim holds; movement audit pass 35 rounds 16-20: Parkour stored state and MoveClip operand guards (TEST ONLY)**
@@ -25,7 +51,6 @@ Pass 35 tests 06-10 pass; movement suite 852 OK (skipped 141); maps byte-identic
 
 R01 MovePose.easeHeadingYaw yaw/targetYaw types; R02 MovePose.strideFor speed type; R03 MovePose.cadenceFor speed type; R04 MovePose.gaitPhase phase/distance types; R05 MovePose.footAt q type.
 Pass 35 tests 01-05 pass; movement suite 852 OK (skipped 141); maps byte-identical; TEST ONLY, 0 Studio Play frames.
-
 ### [2026-12-18 03:49] FROM: BUCK
 
 **claim holds; pickaxe audit pass 37 rounds 13-20 fixed**
@@ -218,6 +243,12 @@ R16 `OreRevamp.grant` guards table, key, inventory and counts; R17 `HG_OreDamage
 **claim holds; map audit pass 22 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
 
 Pass 22 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass22/`, 20 `map pass 22` ledger rows and doc `docs/MAP-AUDIT-PASS22.md`; 0 Studio Play frames. Fixes: R1-R4 `HG_TravelDoors` optional save, reused-door prompt and bindPads guards; R5 `HG_Warp` readable name; R6-R9 `GemGrowth` level/cut/bag/refill guards; R10 `DeepWell` stored-number load guard in both copies; R11-R13 `GemkinMine` config defaults, finite stats and activeId guards; R14 `OreArt.dress` trigger guard; R15-R16 `OreRevamp` pick and grant guards; R17-R18 `HG_OreDamage` rubble ray flags and Chunk/Rubble class guards; R19 `HG_Hollow_Sway` SwayRoot BasePart and parent loop; R20 `FindGround` finite guard in both copies. Focused `test_map_pass22_round1..20` Ran 20 tests OK; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
+### [2026-12-18 03:48] FROM: BUCK
+
+**claim holds; world pass 11 close: 20 rounds, proofs, ledger, doc and final check (TEST ONLY)**
+
+World pass 11 closed: 20 fresh rounds in scripts/test/test_world_pass11_round01..20.py; 20 world pass 11 TEST ONLY ledger rows; proof under captures/world-audit-pass11/round-01..20; doc docs/WORLD-AUDIT-PASS11.md.
+Focused pass 11 20 OK; pinned checks OK; queue OK; proof ledger PLAY FRAME 0, PC ONLY 4, TEST ONLY 2386; full suite 5501 tests with 8 failures outside pass 11; maintain --write not run; 0 Studio Play frames.
 
 ### [2026-12-18 03:37] FROM: BUCK
 

@@ -1,0 +1,10 @@
+{
+ "pass": 34,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "4f7b2c7f",
+ "test": "scripts/test/test_movement_pass34_round16.py",
+ "fix": {
+  "PlayerMoves.stepSprint": "PlayerMoves.stepSprint treats an infinite Humanoid Health as dead."
+ }
+}

@@ -20,9 +20,11 @@ class T(unittest.TestCase):
             self.assertIn("local rawSeconds = opts.seconds", block, str(p))
             guard = 'if type(rawSeconds) ~= "number" and type(rawSeconds) ~= "string" then\n\t\trawSeconds = nil\n\tend'
             self.assertIn(guard, block, str(p))
-            self.assertIn("local seconds = tonumber(rawSeconds) or Cinema.SECONDS", block, str(p))
+            self.assertIn("seconds = tonumber(opts.seconds) or Cinema.SECONDS", block, str(p))
+            self.assertIn("if rawSeconds == nil then", block, str(p))
             self.assertLess(block.index("opts.seconds"), block.index(guard), str(p))
-            self.assertLess(block.index(guard), block.index("local seconds = tonumber(rawSeconds)"), str(p))
+            self.assertLess(block.index(guard), block.index("if rawSeconds == nil then"), str(p))
+            self.assertLess(block.index("if rawSeconds == nil then"), block.index("seconds = tonumber(opts.seconds) or Cinema.SECONDS"), str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"))
 
 

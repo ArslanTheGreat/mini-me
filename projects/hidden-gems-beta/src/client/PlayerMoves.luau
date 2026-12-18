@@ -125,6 +125,7 @@ local function setJumps(character)
 end
 
 local function bindJump(character)
+	if typeof(character) ~= "Instance" then return end
 	local hum = character and character:FindFirstChildOfClass("Humanoid")
 	if not hum then
 		return
@@ -216,6 +217,7 @@ local function probeVault(hum, root, character)
 	local function finiteVector(v)
 		return v ~= nil and finiteNumber(v.X) and finiteNumber(v.Y) and finiteNumber(v.Z)
 	end
+	if not finiteVector(root.Position) then return nil end
 	local move = hum.MoveDirection
 	local flat = Vector3.new(move.X, 0, move.Z)
 	local dir
@@ -521,6 +523,7 @@ local function probeClimbWall(hum, root, character)
 end
 
 local function writeParkour(character, plan)
+	if type(plan) ~= "table" then return end
 	local stance = plan.stance; if stance ~= "stand" and stance ~= "crouch" and stance ~= "prone" then stance = "stand" end
 	if lastStance ~= stance then
 		lastStance = stance
@@ -593,6 +596,16 @@ local function stepSprint(dt)
 	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 	local hum = humanoid()
 	if not hum or not hum.Parent or (type(hum.Health) == "number" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then
+		active = false
+		burstLeft = 0
+		lastSprint = false
+		lastBurst = 0
+		player:SetAttribute("HG_Sprint", false)
+		player:SetAttribute("HG_SprintBurst", 0)
+		parkourJump = false
+		return
+	end
+	if type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then
 		active = false
 		burstLeft = 0
 		lastSprint = false

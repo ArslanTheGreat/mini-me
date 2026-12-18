@@ -1,0 +1,10 @@
+{
+ "pass": 34,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "cbb88707",
+ "test": "scripts/test/test_movement_pass34_round11.py",
+ "fix": {
+  "FootIK.plan": "FootIK.plan clamps a finite negative sole thickness to FootIK.SOLE."
+ }
+}

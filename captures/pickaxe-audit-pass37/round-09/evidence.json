@@ -1,0 +1,15 @@
+{
+  "pass": 37,
+  "round": 9,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "test": "scripts/test/test_pickaxe_pass37_round09.py",
+  "before_fix": "exit 1 (expected fail on pre-fix source)",
+  "after_fix": "exit 0 (pass)",
+  "focused_pass37_tests": "Ran 20 tests in 0.003s OK",
+  "commit": "ed51b06e",
+  "title": "PickaxeClip.patternStep raw elapsed guard",
+  "new_vs_earlier_passes": "Pass 21 round 1 guarded a corrupted elapsed after tonumber; the raw table or boolean value was not guarded.",
+  "map_copy_identical": true
+}

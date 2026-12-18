@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 11,
+ "kind": "TEST ONLY",
+ "commit": "2a2c3494",
+ "test": "scripts/test/test_world_pass11_round11.py",
+ "fix": {
+  "RusticLook.start is idempotent": "Added a module started flag, an early return at the top of Look.start, and started = true after Look.flickerStart() before the done print."
+ }
+}

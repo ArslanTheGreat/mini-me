@@ -17,8 +17,9 @@ class T(unittest.TestCase):
         for p in (B, M):
             s = p.read_text(encoding="utf-8")
             body = s[s.index("local function applyState(s)"):s.index("s.girls = girls")]
-            self.assertIn('type(girl) == "table" and type(girl.id) == "string" and girl.id ~= ""', body, str(p))
-            self.assertLess(body.index('type(girl.id) == "string"'), body.index("table.insert(girls, girl)"), str(p))
+            self.assertIn('if type(girl) == "table" and girl.id ~= nil then', body, str(p))
+            self.assertIn('if type(girl.id) == "string" and girl.id ~= "" then', body, str(p))
+            self.assertLess(body.index('if type(girl.id) == "string"'), body.index("table.insert(girls, girl)"), str(p))
         self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"))
 
 

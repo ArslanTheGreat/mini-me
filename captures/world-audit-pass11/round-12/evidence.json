@@ -1,0 +1,10 @@
+{
+ "pass": 11,
+ "round": 12,
+ "kind": "TEST ONLY",
+ "commit": "538bf361",
+ "test": "scripts/test/test_world_pass11_round12.py",
+ "fix": {
+  "Claim.restorePlots guards saved owner and last types": "Added non-number and non-string type guards that set saved.owner and saved.last to \"0\" before the pinned tonumber lines, so invalid owner becomes 0 and skipped and invalid last falls back to os.time."
+ }
+}

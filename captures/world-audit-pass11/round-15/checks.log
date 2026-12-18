@@ -1,0 +1,5 @@
+FAIL on old source: python3 -m unittest scripts.test.test_world_pass11_round15 -> FAILED (failures=1) (Ran 1 test in 0.000s)
+then PASS: python3 -m unittest scripts.test.test_world_pass11_round15 -> OK (Ran 1 test in 0.000s)
+map copy: BETA and projects/hidden-gems copies byte-identical (HoleGrid and SeamFloor keep their map-only branches)
+fix commit: 8c0dbb14
+TEST ONLY, 0 Studio Play frames

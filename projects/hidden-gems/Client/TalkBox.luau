@@ -389,12 +389,13 @@ local function bindRemote(event)
 	end
 	boundConnection = nil
 	boundRemote = event
-	remote = event
 	-- Pass 12 round 13: guard the IsA check so a non-Instance event cannot error the bind.
 	local okRemote, isRemote = pcall(function()
 		return event:IsA("RemoteEvent")
 	end)
 	if okRemote and isRemote then
+		-- Pass 13 round 7: only a validated RemoteEvent becomes the live talk remote.
+		remote = event
 		boundConnection = event.OnClientEvent:Connect(TalkBox.say)
 	end
 end
