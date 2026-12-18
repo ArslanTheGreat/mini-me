@@ -750,6 +750,9 @@ function CardArt.draw(parent, g, opts)
 	local titleAccent = frame(root, "Title accent", UDim2.fromOffset(10, 34), UDim2.fromOffset(76, 2), rank.colour)
 	titleAccent.BackgroundTransparency = 0.5
 	titleAccent.ZIndex = 2
+	local namePlate = frame(root, "Name plate", UDim2.fromOffset(8, 9), UDim2.fromOffset(80, 27), INK)
+	namePlate.BackgroundTransparency = 0.3
+	namePlate.ZIndex = 2
 	-- 2. the art window: 60 x 56 at 6, 6. Her drawn head is always built, and a picture is laid over it, so a
 	-- picture that fails to load leaves her face instead of an empty window.
 	local art = frame(root, "Art", UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y),
