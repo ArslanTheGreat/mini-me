@@ -62,3 +62,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass22_round07.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7203; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 08 - Page facts rule right cap
+
+- **Fault / gap:** The tap page facts rule had a left end cap but no right end cap, so the rule read open on the right.
+- **Fix:** Add a static stone Page facts right cap at scale 0.934, 0.744, 0.006 by 0.020, FRAME_RIM at 0.5, ZIndex 3. Fix commit `1daf3cbf3`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass22/round-08/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass22_round08.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7204; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
