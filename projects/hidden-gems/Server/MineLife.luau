@@ -384,6 +384,13 @@ local function healthOf(player: Player): number
 	if type(h) == "number" and h == h then
 		-- Pass 20 round 6: an infinite Mine_Health must fall back to full, not poison the hurt math.
 		if math.abs(h) ~= math.huge then
+			-- Pass 33 round 08: a finite out-of-range health must clamp to the bar's own range.
+			if h < MineLife.MIN_HEALTH then
+				return MineLife.MIN_HEALTH
+			end
+			if h > MAX_HEALTH then
+				return MAX_HEALTH
+			end
 			return h
 		end
 	end
@@ -421,7 +428,12 @@ local function hurt(player: Player, amount: number, from: Vector3)
 	if push.Magnitude < 0.1 then
 		push = Vector3.new(0, 0, 1)
 	end
-	push = Vector3.new(push.X, 0, push.Z).Unit * 26 + Vector3.new(0, 9, 0)
+	-- Pass 33 round 07: a purely vertical hit leaves a zero flat vector, so guard the flat Unit.
+	local flatPush = Vector3.new(push.X, 0, push.Z)
+	if flatPush.Magnitude < 0.1 then
+		flatPush = Vector3.new(0, 0, 1)
+	end
+	push = flatPush.Unit * 26 + Vector3.new(0, 9, 0)
 	local ok = pcall(function()
 		(root :: BasePart).AssemblyLinearVelocity = push
 	end)
@@ -477,7 +489,9 @@ local function ownedGirl(player: Player): Model?
 	local folder = workspace:FindFirstChild("DeepWellGirls")
 	if not folder then return nil end
 	for _, id in ipairs({ "fighter", "miner" }) do
-		if (state.collection[id] or 0) > 0 then
+		-- Pass 33 round 09: a non-number collection count must not error the > compare.
+		local owned = state.collection[id]
+		if type(owned) == "number" and owned == owned and owned > 0 then
 			local src = folder:FindFirstChild("Girl_" .. id)
 			if src then return src end
 		end
@@ -827,6 +841,11 @@ local function startRemotes()
 		end
 		-- Pass 23 round 11: a NaN or infinite Health body cannot swing at creatures.
 		if bodyHum and type(bodyHum.Health) == "number" and (not (bodyHum.Health > 0) or math.abs(bodyHum.Health) == math.huge) then
+			print("[MineLife] dead body swing refused")
+			return
+		end
+		-- Pass 33 round 10: a non-number Health body is not a living body either.
+		if bodyHum and type(bodyHum.Health) ~= "number" then
 			print("[MineLife] dead body swing refused")
 			return
 		end
