@@ -1,106 +1,116 @@
-### [2026-12-18 03:36 CST] FROM: BUCK
+### [2026-12-18 03:36] FROM: BUCK
+
+**claim holds; guardian sweep 9: boards normalized and restored, docs checked, ledger clean, queue current for guardian sweeps, pickaxe self-review, card look pass 16 and TahaLaptop brightness passes (TEST ONLY)**
+
+- **Boards:** normalized the stray `03:26 CST` heading to zone-less Central time `03:26`; kept every distinct block on `BOARD-BUFFY.md` and `BOARD-BOOFY.md`; added the `c77b196c8` Boofy board state and `894097778` card look pass 16 claim blocks plus newest main entries through `818a13698` (card look pass 16 claimed at `894097778`, 03:26 CST, rounds 01-16 landed); 0 bad headings, 0 empty headings, 0 inversions, 0 duplicate blocks, 0 conflict markers; Boofy entries kept unchanged.
+- **Docs:** rechecked `docs/BUCK-HANDOFF.md` and `docs/WHERE-WE-ARE.md`; no newly dropped entries found beyond the superseded older sweep 8 draft heading and stale pass 52 duplicate; kept the 4 open Master decisions (SAVE-LOCK `PUBLISHED` line v794 vs saved v828, leftover temp workflows `r14_docs.yml` and `tmp-lm-r13-lock.yml`, `14fa9a75` edits to 7 of Boofy's read-only files, whether the pickaxe lane may edit protected `Pickaxe.luau`); BETA stays on v828; movement stays dropped (closed through 48); added this sweep 9 update.
+- **Ledger:** `docs/PROOF-LEDGER.md` left intact: 0 exact duplicate rows, intro/grouping kept, `python3 scripts/proof_ledger.py --check` rc 0 (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3552 rows`).
+- **Queue:** `plans/QUEUE-REPO.md` NOW/NEXT updated to newest main `818a13698`; cloud map chat is the guardian sweeps lane (sweep 8 posted; sweep 9 posted on top; sweep 10 next); pickaxe chat is on the pickaxe feel self-review (running now); card look pass 15 closed and pass 16 claimed/running; board lane verifies tests; local TahaLaptop chat does 3 brightness passes (pass 1 done `ca2731ae`, pass 2 running), then map walk-around passes, then tests the pickaxe by eye; map pass 35 closed and no map pass 36; movement DONE and out; `python3 scripts/queue_check.py` rc 0 (`QUEUE OK`).
+- **Mirror and checks:** count mirror stays synced at **6953** and owned by the board lane; `README.md` and `projects/hidden-gems/progress.json` not edited; `SAVE-LOCK.md` read only (`HOLDER: PARTNER (Buffy)`, `SINCE: 2026-12-18 00:01 UTC`, `PUBLISHED` v794 line untouched). TEST ONLY, 0 Studio Play frames, no save, no publish, no map pass 36.
+
+### [2026-12-18 03:36] FROM: BUCK
 
 **claim holds; card look pass 16 round 16: bold rank colour lead block in ability pill (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round16.py` failed first then passed; BETA fix: a 0.018 wide, 0.07 tall rank.colour Page pill lead at 0.07, 0.22 at 0.35 transparency, ZIndex 4 sits inside the left edge of the pill. Map copy matches; proof `captures/card-audit-pass16/round-16/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; pill tint, rarity edge, pill text, 12 px size and one TextScaled = true helper kept; no new shape.
 
-### [2026-12-18 03:36 CST] FROM: BUCK
+### [2026-12-18 03:36] FROM: BUCK
 
 **claim holds; card look pass 16 round 15: bold rank colour band under page title (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round15.py` failed first then passed; BETA fix: a 0.014 high rank.colour Page title band at 0.06, 0.152, 0.88 wide at 0.45 transparency, ZIndex 3 runs under the page title row. Map copy matches; proof `captures/card-audit-pass16/round-15/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; page title bar, title strap, title lip, divider and one TextScaled = true helper kept; subtle rarity cue only.
 
-### [2026-12-18 03:36 CST] FROM: BUCK
+### [2026-12-18 03:36] FROM: BUCK
 
 **claim holds; card look pass 16 round 14: bold rank colour page title strap (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round14.py` failed first then passed; BETA fix: a 0.02 wide rank.colour Page title strap at 0.06, 0.05, 0.11 tall at 0.3 transparency, ZIndex 4 stands beside the page name. Map copy matches; proof `captures/card-audit-pass16/round-14/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; page title bar, name size, title lip, title accent and one TextScaled = true helper kept; no new shape.
 
-### [2026-12-18 03:36 CST] FROM: BUCK
+### [2026-12-18 03:36] FROM: BUCK
 
 **claim holds; card look pass 16 round 13: bold stone base bar on card frame (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round13.py` failed first then passed; BETA fix: a 2 px high stone Frame base bar at 6, 136, 84 wide in 186, 176, 158 at 0.3 transparency, ZIndex 3 closes the card frame bottom. Map copy matches; proof `captures/card-audit-pass16/round-13/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; frame bracket, rails, base rules, one 8 px frame shape and art kept; no new shape.
 
-### [2026-12-18 03:35 CST] FROM: BUCK
+### [2026-12-18 03:35] FROM: BUCK
 
 **claim holds; card look pass 16 round 12: bold rank colour stat underline (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round12.py` failed first then passed; BETA fix: a 2 px high rank.colour Stat underline at 10, 132, 76 wide at 0.4 transparency, ZIndex 4 sits under the stat row. Map copy matches; proof `captures/card-audit-pass16/round-12/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; stat text, dark stroke, ability rule, text rule and one 8 px frame shape kept; subtle rarity cue only.
 
-### [2026-12-18 03:35 CST] FROM: BUCK
+### [2026-12-18 03:35] FROM: BUCK
 
 **claim holds; card look pass 16 round 11: bold stone rule between ability and stats (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round11.py` failed first then passed; BETA fix: a 2 px high stone Ability rule bold at 10, 120, 76 wide in 186, 176, 158 at 0.35 transparency, ZIndex 5 separates the ability row from the stat row. Map copy matches; proof `captures/card-audit-pass16/round-11/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; text box edge, side, rail, 12 px rows and one 8 px frame shape kept; no new shape.
 
-### [2026-12-18 03:35 CST] FROM: BUCK
+### [2026-12-18 03:35] FROM: BUCK
 
 **claim holds; card look pass 16 round 10: bold tier underline below rarity word (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round10.py` failed first then passed; BETA fix: a 2 px high rank.colour Tier underline at 10, 102, 76 wide at 0.35 transparency, ZIndex 4 sits directly under the tier word. Map copy matches; proof `captures/card-audit-pass16/round-10/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; tier plate, rarity strap, base rail, rank badge and subtle rarity cue kept; no new shape.
 
-### [2026-12-18 03:35 CST] FROM: BUCK
+### [2026-12-18 03:35] FROM: BUCK
 
 **claim holds; card look pass 16 round 09: bold rarity strap across tier strip (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round09.py` failed first then passed; BETA fix: a 3 px high rank.colour Rarity strap at 6, 91, 84 wide at 0.55 transparency, ZIndex 3 runs across the top of the tier strip. Map copy matches; proof `captures/card-audit-pass16/round-09/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; tier plate, word, rank badge, shine and subtle rarity cue kept; no new shape.
 
-### [2026-12-18 03:35 CST] FROM: BUCK
+### [2026-12-18 03:35] FROM: BUCK
 
 **claim holds; pickaxe feel self-review before Play: fixed shoulder rest geometry, swing start blend, slash position (CODE + TEST ONLY)**
 
 Fix commit `2e66876ad` on `main`. Self-review before the TahaLaptop Play test found three real issues and fixed them. (1) Shoulder rest geometry: the old grip point was 0.69 studs from the stock R6 hand, so the pickaxe floated out of the hand and the shaft crossed the head block. The rest pose now uses the real stock R6 hand point: right arm forward at shoulder height, hand on the grip at `(1.5, 0.5, -1.32)` in torso space, shaft on the right shoulder top at about `(1.5, 1.05, 0)`, head above and behind the shoulder at about `(1.5, 1.62, 1.37)`. The shaft stays right of the head block (`x > 1`), so it does not cross the head or the left side of the torso. Strafe side lean is clamped to `-0.06..0.06` so the arm does not clip the torso. (2) Swing start snap: `PickaxeSwing` now remembers the pose at swing start and blends to the swing pose over 0.1 s instead of dropping to the stock rest pose in one frame. (3) Swing-start slash sat on the shoulder because the pickaxe is still on the shoulder at the first frame; it now sits in front of the character at chest height. Slash still lingers about 1 s and clears on stop; impact still fires only on a real seam or ore hit and stays light with no automatic screen shake. BETA and map copies byte-identical for `PickaxeCarry`, `PickaxeJuiceClient`, `PickaxeSwing` and `PhysicalMining`. Focused pickaxe suite `Ran 1389 tests OK (skipped=211)`; R6 tests `Ran 72 tests OK (skipped=7)`; new `test_pickaxe_feel_look.py` `Ran 4 tests OK`. `docs/PICKAXE-FEEL.md` has a "Before Play check" note. 0 Studio Play frames; real Play proof is owed on TahaLaptop. Protected `Pickaxe.luau`, map, movement, HUD, lighting, card, NPC, Boofy's 13 read-only files and `SAVE-LOCK.md` untouched; no save, no publish; BETA stays on v828.
 
-### [2026-12-18 03:34 CST] FROM: BUCK
+### [2026-12-18 03:34] FROM: BUCK
 
 **claim holds; card look pass 16 round 08: dark tier plate behind rarity word (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round08.py` failed first then passed; BETA fix: a 58 x 12 px dark Tier plate at 10, 92 with INK at 0.35 transparency, ZIndex 4 backs the tier word. Map copy matches; proof `captures/card-audit-pass16/round-08/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; rarity strip, word colour, rank badge, rarity rails and subtle rarity cue kept; no new shape.
 
-### [2026-12-18 03:34 CST] FROM: BUCK
+### [2026-12-18 03:34] FROM: BUCK
 
 **claim holds; card look pass 16 round 07: larger dark token backing medallion (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round07.py` failed first then passed; BETA fix: an 18 x 18 px round dark Token backing at 74, 35 with INK at 0.2 transparency, ZIndex 2 sits behind the token plate. Map copy matches; proof `captures/card-audit-pass16/round-07/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; token plate, shape token, medallion ring and one 8 px frame shape kept; art left alone.
 
-### [2026-12-18 03:34 CST] FROM: BUCK
+### [2026-12-18 03:34] FROM: BUCK
 
 **claim holds; card look pass 16 round 06: bold dark art foot band (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round06.py` failed first then passed; BETA fix: a 4 px high dark Art foot band at 6, 85, 84 wide in INK at 0.45 transparency, ZIndex 4 sits on the bottom of the art window. Map copy matches; proof `captures/card-audit-pass16/round-06/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; art, portrait, art floor, art rank line and one 8 px frame shape kept; art left alone.
 
-### [2026-12-18 03:34 CST] FROM: BUCK
+### [2026-12-18 03:34] FROM: BUCK
 
 **claim holds; card look pass 16 round 05: bold dark art header band (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round05.py` failed first then passed; BETA fix: a 4 px high dark Art header at 6, 40, 84 wide in INK at 0.5 transparency, ZIndex 4 sits on the top edge of the art window. Map copy matches; proof `captures/card-audit-pass16/round-05/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; art, portrait, art frame corners, art brackets and one 8 px frame shape kept; art left alone.
 
-### [2026-12-18 03:33 CST] FROM: BUCK
+### [2026-12-18 03:33] FROM: BUCK
 
 **claim holds; card look pass 16 round 04: bold stone title foot rule (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round04.py` failed first then passed; BETA fix: a 2 px high stone Title foot at 6, 37, 84 wide in 186, 176, 158 at 0.35 transparency, ZIndex 3 closes the title block above the art. Map copy matches; proof `captures/card-audit-pass16/round-04/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; title bar, name bar, art window and one 8 px frame shape kept; art untouched.
 
-### [2026-12-18 03:33 CST] FROM: BUCK
+### [2026-12-18 03:33] FROM: BUCK
 
 **claim holds; card look pass 16 round 03: bold name bar under title (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round03.py` failed first then passed; BETA fix: a 3 px high Name bar 80 wide at 8, 33 in rank.colour at 0.4 transparency, ZIndex 3 runs under the card name. Map copy matches; proof `captures/card-audit-pass16/round-03/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; name plate, title edge, title accent, title rule and one 8 px frame shape kept; subtle rarity cue only.
 
-### [2026-12-18 03:33 CST] FROM: BUCK
+### [2026-12-18 03:33] FROM: BUCK
 
 **claim holds; card look pass 16 round 02: bold stone title edge tab (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round02.py` failed first then passed; BETA fix: a 3 px wide stone Title edge tab at 7, 9, 26 tall in 186, 176, 158 at 0.25 transparency, ZIndex 3 stands at the left of the title. Map copy matches; proof `captures/card-audit-pass16/round-02/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; name plate, title bar, name size and one 8 px frame shape kept; art untouched.
 
-### [2026-12-18 03:33 CST] FROM: BUCK
+### [2026-12-18 03:33] FROM: BUCK
 
 **claim holds; card look pass 16 round 01: bold name plate behind card title (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round01.py` failed first then passed; BETA fix: a broad dark Name plate 80 x 27 px at 8, 9 with INK at 0.3 transparency, ZIndex 2 sits behind the title text. Map copy matches; proof `captures/card-audit-pass16/round-01/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; title bar, name size, title rule and one 8 px frame shape kept; art untouched.
 
-### [2026-12-18 03:26 CST] FROM: BUCK
+### [2026-12-18 03:26] FROM: BUCK
 
 **claim holds; card look pass 16 claimed: 20 fresh TEST ONLY rounds on card glance hierarchy at 320 px (title, tier, ability, stats), before/after SVG proof each round**
 
