@@ -1,0 +1,10 @@
+{
+ "pass": 31,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "bb9dd9da",
+ "test": "scripts/test/test_movement_pass31_round03.py",
+ "fix": {
+  "MovePose.easeHeadingYaw": "MovePose.easeHeadingYaw sanitizes endpoints."
+ }
+}

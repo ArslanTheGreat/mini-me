@@ -346,7 +346,9 @@ class MovementPass11Test(unittest.TestCase):
                     'MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180')
         self.assertIn(expected, pose)
         helper = pose[pose.index("function MovePose.easeHeadingYaw"):pose.index("MovePose.STEP_LIFT")]
-        self.assertEqual(expected, helper.strip().splitlines()[1].strip())
+        helper_lines = helper.strip().splitlines()
+        self.assertIn("yaw = tonumber(yaw) or 0", helper_lines[1])
+        self.assertEqual(expected, helper_lines[2].strip())
         for line in helper.splitlines():
             self.assertNotRegex(line, TURN_GUARD, f"guarded token in helper: {line}")
         for start, target in ((170.0, -170.0), (180.0, -45.0), (-180.0, 0.0), (-90.0, 135.0)):

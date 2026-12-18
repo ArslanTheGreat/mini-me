@@ -1,3 +1,9 @@
+### [2026-12-18 02:59] FROM: BUCK
+
+**claim holds; movement audit pass 31 close: 20 rounds, doc, proofs, ledger and final check**
+
+20 rounds fixed in 5 commits; doc MOVEMENT-AUDIT-PASS31, 20 TEST ONLY ledger rows, proofs and synced maps.
+Pass 31 40 OK, movement suite 712 OK, baseline/queue/ledger OK; full suite 95 failures and 1 error outside lane, 0 Studio Play frames.
 ### [2026-12-18 02:58] FROM: BUCK
 **claim holds; pickaxe audit pass 32 close: 20 rounds, state and config type guards, proofs and ledger (TEST ONLY)**
 Pass 32 is the next free pickaxe pass after pass 31. 20 fresh rounds each failed first then passed; proofs under captures/pickaxe-audit-pass32, 20 TEST ONLY ledger rows, map copies byte-identical, focused pass 32 20 OK, focused pickaxe suite 1004 tests with 6 pre-existing failures, 0 Studio Play frames.
