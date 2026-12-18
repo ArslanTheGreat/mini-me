@@ -1092,6 +1092,17 @@ function CardArt.page(parent, g, opts)
 	local pageTop = frame(page, "Page top", UDim2.fromScale(0.06, 0.034), UDim2.fromScale(0.88, 0.003), FRAME_RIM)
 	pageTop.BackgroundTransparency = 0.6
 	pageTop.ZIndex = 2
+	for _, cap in ipairs({
+		{ 0.02, 0.022, 0.018, 0.005 }, { 0.02, 0.022, 0.005, 0.012 },
+		{ 0.962, 0.022, 0.018, 0.005 }, { 0.975, 0.022, 0.005, 0.012 },
+		{ 0.02, 0.973, 0.018, 0.005 }, { 0.02, 0.966, 0.005, 0.012 },
+		{ 0.962, 0.973, 0.018, 0.005 }, { 0.975, 0.966, 0.005, 0.012 },
+	}) do
+		local pageCorner = frame(page, "Page corner", UDim2.fromScale(cap[1], cap[2]),
+			UDim2.fromScale(cap[3], cap[4]), FRAME_RIM)
+		pageCorner.BackgroundTransparency = 0.5
+		pageCorner.ZIndex = 2
+	end
 
 	local band = frame(page, "Page band", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.92), rank.colour)
 	band.ZIndex = 3
