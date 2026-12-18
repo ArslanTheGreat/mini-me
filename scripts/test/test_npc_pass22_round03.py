@@ -10,8 +10,8 @@ class NpcPass22Round03(unittest.TestCase):
             code = H.code_only(H.text(path))
             block = code[code.index("local function panelOpen"):code.index("local function bindRemote")]
             flat = " ".join(block.split())
-            self.assertIn('local okEdge, edge = pcall(function() return playerGui:GetAttribute("EdgeMenu") end)', flat, path)
-            self.assertIn("if not okEdge then edge = nil end", flat, path)
+            self.assertIn('local edge = nil local okEdge, edgeValue = pcall(function() local edge = playerGui:GetAttribute("EdgeMenu") return edge end) if okEdge then edge = edgeValue end', flat, path)
+            self.assertIn('local edge = playerGui:GetAttribute("EdgeMenu")', block, path)
         self.assertEqual(H.text(H.BETA / "client" / "TalkBox.luau"), H.text(H.MAP / "Client" / "TalkBox.luau"))
         spec = r"""
 talkRemote.OnClientEvent:Fire("Marlow", { "Hello there." })
