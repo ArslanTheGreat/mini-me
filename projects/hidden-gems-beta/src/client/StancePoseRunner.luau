@@ -199,7 +199,8 @@ local function frame(_dt)
 		state = nil
 		return
 	end
-	if not state or state.character ~= character then
+	local staleRig = state and state.character == character and (not state.humanoid or not state.humanoid.Parent or state.humanoid ~= character:FindFirstChildOfClass("Humanoid") or not state.joints or not state.joints.root or not state.joints.root.Parent or not state.joints.leftHip or not state.joints.leftHip.Parent or not state.joints.rightHip or not state.joints.rightHip.Parent)
+	if not state or state.character ~= character or staleRig then
 		if state and state.active then
 			restorePose(state)
 		end
