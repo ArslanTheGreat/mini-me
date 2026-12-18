@@ -33,12 +33,29 @@ function MovementClips.choose(speed: number, wishWorld: Vector3, facing: Vector3
 	local prefix = running and "Run" or "Walk"
 	local reference = running and MovementClips.RunAnimSpeed or MovementClips.WalkAnimSpeed
 
-	local flatWish = Vector3.new(wishWorld.X, 0, wishWorld.Z)
-	if flatWish.Magnitude < 0.05 then
+	local wx = wishWorld and tonumber(wishWorld.X) or 0; if wx ~= wx or math.abs(wx) == math.huge then wx = 0 end
+	local wz = wishWorld and tonumber(wishWorld.Z) or 0; if wz ~= wz or math.abs(wz) == math.huge then wz = 0 end
+	local wScale = math.max(math.abs(wx), math.abs(wz))
+	if wScale <= 0 then
 		return MovementClips.R6[prefix .. "Forward"], 1
 	end
-	local flatFacing = Vector3.new(facing.X, 0, facing.Z).Unit
-	local dir = flatWish.Unit
+	local wux, wuz = wx / wScale, wz / wScale
+	local wm = math.sqrt(wux * wux + wuz * wuz)
+	if wScale * wm < 0.05 then
+		return MovementClips.R6[prefix .. "Forward"], 1
+	end
+	local dir = Vector3.new(wux / wm, 0, wuz / wm)
+
+	local fx = facing and tonumber(facing.X) or 0; if fx ~= fx or math.abs(fx) == math.huge then fx = 0 end
+	local fz = facing and tonumber(facing.Z) or 0; if fz ~= fz or math.abs(fz) == math.huge then fz = 0 end
+	local fScale = math.max(math.abs(fx), math.abs(fz))
+	local ufx, ufz = 0, -1
+	if fScale > 0 then
+		local nfx, nfz = fx / fScale, fz / fScale
+		local fm = math.sqrt(nfx * nfx + nfz * nfz)
+		ufx, ufz = nfx / fm, nfz / fm
+	end
+	local flatFacing = Vector3.new(ufx, 0, ufz)
 
 	local right = flatFacing:Cross(Vector3.yAxis).Unit
 	local forwardness = dir:Dot(flatFacing)
