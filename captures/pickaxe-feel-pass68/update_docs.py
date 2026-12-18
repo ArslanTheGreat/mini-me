@@ -175,11 +175,10 @@ rows = [
 ("pickaxe feel pass 68", "12",
  "Fault: the breaking blow rim glint matched a normal hit and printed no pass 68 ready line. Fix: PickaxeJuice adds slashBreakRim 0.03; slash adds 0.03 to rimGlow when breaking, clamped 0.4, before rim heat and rim alpha; pass 68 ready print added; proof frame frames/r12-break-rim/frame.svg; focused test test_pickaxe_feel_pass68_round12.py failed first then passed."),
 ]
-new_rows = "\n".join(f"| {a} | {b} | {c} | {FIX} | {d} |" for a, b, c, d in rows) + "\n"
 # rows include the frame/test proof in text; keep 5 columns: area, round, fault and fix, commit, proof
 ledger_text = ""
 for a, b, c in rows:
-    ledger_text += f"| {a} | {b} | {c} | {FIX} | source mockup + test pin (see docs/PICKAXE-FEEL.md) |\n"
+    ledger_text += f"| {a} | {b} | {c} | {FIX} | TEST ONLY |\n"
 l = l.replace(header, header + ledger_text, 1)
 ledger.write_text(l, encoding="utf-8")
 print("PROOF-LEDGER.md updated")
