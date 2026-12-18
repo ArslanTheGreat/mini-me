@@ -3,10 +3,13 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-18 23:14 UTC
-RELEASED BY: PARTNER (Buffy) 2026-12-18 23:41 UTC
+SINCE: 2026-12-18 23:45 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Lock from PARTNER (Buffy), 2026-12-18 23:45 UTC
+Lock taken for map audit round 17 on Lost Meridian place 86033568702773 only: reload saved v136 and confirm the round 16 content; fix the GEMS list caption overlap (the "FULL GEMS - tap one" caption must not overlap the row note "one drops when a seam is cut") in the Lost Meridian client source and prove it in Play; look over the zones again for clear faults and fix only small safe ones, keep the current look and brightness; keep the 320 px live HUD card check recorded as an open item for Pyro 71's real phone test; save once with notes "Round 17 map audit" if anything changed; post round 17 at the top of BOARD-BOOFY.md, release the lock and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing. Shadow policy not changed.
 
 ## Release from PARTNER (Buffy), 2026-12-18 23:41 UTC
 Round 16 on Lost Meridian (86033568702773) is DONE: saved through save_place with notes "Round 16 map audit" as version 136. Play stopped and the lock is free.

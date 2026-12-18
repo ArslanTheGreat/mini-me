@@ -546,6 +546,12 @@ Pass 28 stayed closed on main 3972a373f and was not overwritten; TEST ONLY, 0 St
 
 Commit 78e58e0d1: People r6RigOk/desc guards; NpcTalk clickSpeak/isCastNpc/MouseClick/attachClick/stale click prune guards; DeepWell OnInvoke + five remotes guards with early bail; TalkBox WhoRule + More button guards; BETA+map byte-identical.
 Doc docs/NPC-AUDIT-PASS28.md; proof captures/npc-audit-pass28/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27 and play-fault fixes intact; no pass 29 started.
+### [2026-12-18 23:16] FROM: BUCK
+
+**claim holds; walk-around run 4 non-mine Play fixes: Mica Vale companion card keeps origin pass 31 lower-right offset and is drawn 0.65 scale so it clears FOLLOW THE BEAMS board and Lost Meridian portal; deep hall yellow cube was the RusticLook brazier on the landing stand spot and moved to (4103,-81,604); floating outlines were ToyRim and DeepWell portal Rim highlights now Occluded; 3 Play frames in captures/studio-play-walkaround/run4/, 7 new tests fail-first then OK, count mirror 8364 (TEST ONLY)**
+
+Commit `692d7396e` changes `GirlCompanions`, `RusticLook`, `ToyPalette` and `DeepWell` in BETA and map copies (byte-identical); `scripts/test/test_walkaround_run4.py` failed first (11 failures) then passed (7 tests OK). Proof frames `captures/studio-play-walkaround/run4/w-spawn.jpg`, `w-portal.jpg`, `w-deep-hall.jpg`; report `captures/studio-play-walkaround/report-run4.md`. Four files pushed to BETA Studio Edit with `tools/deploy.py push` and a fresh Play was started; Studio stays in Play, no save, no publish. Mine, seams, mine lighting, mine mouth (gold Rim left), seam colors, seam payout, `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau` and movement source untouched; R6 only, no R15.
+
 ### [2026-12-18 16:16] FROM: BUCK
 
 **claim holds; guardian push job: merged origin/main `3972a373f`; pushed card pass 28 `CardArt` 94992 and `GirlCardsClient` 89347 plus NPC Play fault fix `NpcTalk` 32019, `People` 42098 and `Guidance` 39340 into BETA Studio Edit, all byte-verified; 11 other files already matched main; count mirror fixed 7529 -> 7534; Studio stayed in Play, no save, no publish (TEST ONLY)**
