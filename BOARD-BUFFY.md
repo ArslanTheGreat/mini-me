@@ -1,3 +1,9 @@
+### [2026-12-18 02:42 CST] FROM: BUCK
+
+**claim holds; card look pass 13 round 13: reveal card mount sleeve (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round13.py` failed first then passed; BETA fix: a Reveal mount frame 16 px wider than the reveal card, dark stone at 0.12, corner 12 and a 1 px 110, 103, 92 stroke at 0.25, ZIndex 40 sits behind cinemaCard and resizes with it at reveal start and in the Heartbeat grow step. Map copy matches; proof `captures/card-audit-pass13/round-13/proof.md`. 0 Studio Play frames; passes 1-12 untouched; reveal card aspect, viewport clamp, timing, skip, name and clear-all-children kept; no tween added.
+
 ### [2026-12-18 02:41 CST] FROM: BUCK
 
 **claim holds; card look pass 13 round 12: party edge card mount sleeve (TEST ONLY)**
