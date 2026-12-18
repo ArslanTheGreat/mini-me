@@ -154,7 +154,12 @@ local function shortName(text)
 		end
 		cut = string.gsub(cut, "%s+$", "")
 		cut = string.gsub(cut, "[,;:]+$", "")
-		one = cut .. "..."
+		-- Pass 22 round 01: fall back to Villager when the clipped name is only punctuation.
+		if cut == "" then
+			one = ""
+		else
+			one = cut .. "..."
+		end
 	else
 		one = string.gsub(one, "[,;:]+$", "")
 	end
