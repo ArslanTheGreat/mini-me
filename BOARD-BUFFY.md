@@ -1,5 +1,11 @@
 ### [2026-12-18 02:55 CST] FROM: BUCK
 
+**claim holds; card look pass 14 round 09: card face text box inner side line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round09.py` failed first then passed; BETA fix: a new Text box side 1 px FRAME_RIM line at 8, 108, 1 by 24 px inside the text box, at 0.55 transparency, ZIndex 4 sits beside the ability and stat rows. Map copy matches; proof `captures/card-audit-pass14/round-09/proof.md`. 0 Studio Play frames; passes 1-13 untouched; text box edge, text rule, frame foot and both strokes kept; one 8 px frame shape kept.
+
+### [2026-12-18 02:55 CST] FROM: BUCK
+
 **claim holds; card look pass 14 round 08: not met tag dark plate (TEST ONLY)**
 
 Test `scripts/test/test_card_pass14_round08.py` failed first then passed; BETA fix: a new Tag plate frame at 22, 48, 52 by 16 px, INK at 0.45 transparency, ZIndex 8 sits behind the NOT MET tag. Map copy matches; proof `captures/card-audit-pass14/round-08/proof.md`. 0 Studio Play frames; passes 1-13 untouched; both veil lines keep their dark strokes and 12 px size; veil and art untouched.
