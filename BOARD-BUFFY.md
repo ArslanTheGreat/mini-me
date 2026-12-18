@@ -1,3 +1,9 @@
+### [2026-12-18 02:23 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 17: heritage rule quiet stone (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round17.py` failed first then passed; BETA fix: heritageRule.BackgroundTransparency = 0.5 drops the heritage rule from a full stone line to a quiet one. Map copy matches; proof `captures/card-audit-pass12/round-17/proof.md`. 0 Studio Play frames; passes 1-11 untouched; one TextScaled = true helper in CardArt kept; title, rarity, text box, art, portraits and companion untouched.
+
 ### [2026-12-18 02:22 CST] FROM: BUCK
 
 **claim holds; card look pass 12 round 16: back spine line (TEST ONLY)**
