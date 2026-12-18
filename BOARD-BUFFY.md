@@ -1,5 +1,11 @@
 ### [2026-12-18 03:35 CST] FROM: BUCK
 
+**claim holds; card look pass 16 round 12: bold rank colour stat underline (TEST ONLY)**
+
+Test `scripts/test/test_card_pass16_round12.py` failed first then passed; BETA fix: a 2 px high rank.colour Stat underline at 10, 132, 76 wide at 0.4 transparency, ZIndex 4 sits under the stat row. Map copy matches; proof `captures/card-audit-pass16/round-12/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; stat text, dark stroke, ability rule, text rule and one 8 px frame shape kept; subtle rarity cue only.
+
+### [2026-12-18 03:35 CST] FROM: BUCK
+
 **claim holds; card look pass 16 round 11: bold stone rule between ability and stats (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round11.py` failed first then passed; BETA fix: a 2 px high stone Ability rule bold at 10, 120, 76 wide in 186, 176, 158 at 0.35 transparency, ZIndex 5 separates the ability row from the stat row. Map copy matches; proof `captures/card-audit-pass16/round-11/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; text box edge, side, rail, 12 px rows and one 8 px frame shape kept; no new shape.
