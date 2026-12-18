@@ -37,7 +37,7 @@ class T(unittest.TestCase):
         all_body = art_body + cards_body + comp_body
         for token in ['Ability plate rail left', 'Ability plate rail right', 'Stat plate rail left', 'Stat plate rail right', 'Page pill corner top left', 'Page pill corner top right', 'Page pill corner bottom left', 'Page pill corner bottom right', 'Sentence plate rail left', 'Sentence plate rail right', 'Binder rule cap left', 'Binder rule cap right', 'Mount corner top left', 'Mount corner top right', 'Detail mount corner top left', 'Detail mount corner top right', 'Reveal chip corner bottom left', 'Reveal chip corner bottom right', 'Back drop side rail left', 'Back drop side rail right']:
             self.assertIn(token, all_body, token)
-        fix_block = '-- pass 31: lower the floating cards clear of the town beam board at spawn\nlocal OFFSETS = {\n\t[1] = CFrame.new(3.8, 0.9, 4.4),\n\t[2] = CFrame.new(5.0, 0.7, 6.6),\n\t[3] = CFrame.new(6.2, 0.5, 8.2),\n}'
+        fix_block = '-- pass 31: lower the floating cards clear of the town beam board at spawn\nlocal OFFSETS = {\n\t[1] = CFrame.new(5.6, 1.2, 4.4),\n\t[2] = CFrame.new(5.0, 0.7, 6.6),\n\t[3] = CFrame.new(6.2, 0.5, 8.2),\n}'
         self.assertIn(fix_block, comp_body)
         self.assertNotIn("CFrame.new(3.2, 3.4, 4.4)", comp_body)
         for n in range(1, 21):

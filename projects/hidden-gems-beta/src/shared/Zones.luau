@@ -38,12 +38,24 @@ Zones.volumes = {
 local ORDER = { "cavern", "mine", "surface" }
 
 function Zones.contains(volume, point): boolean
-	if not volume or not point then
+	if type(volume) ~= "table" or type(point) ~= "table" then
 		return false
 	end
 	local p = point :: any
 	local lo = volume.min
 	local hi = volume.max
+	if type(lo) ~= "table" or type(hi) ~= "table" then
+		return false
+	end
+	if type(p.x) ~= "number" or type(p.y) ~= "number" or type(p.z) ~= "number" then
+		return false
+	end
+	if type(lo.x) ~= "number" or type(lo.y) ~= "number" or type(lo.z) ~= "number" then
+		return false
+	end
+	if type(hi.x) ~= "number" or type(hi.y) ~= "number" or type(hi.z) ~= "number" then
+		return false
+	end
 	return p.x >= lo.x and p.x < hi.x
 		and p.y >= lo.y and p.y < hi.y
 		and p.z >= lo.z and p.z < hi.z
@@ -51,9 +63,12 @@ end
 
 -- The volume a point sits in. `volumes` lets a caller pass measured boxes; the defaults are used otherwise.
 function Zones.of(point, volumes): string
-	local set = volumes or Zones.volumes
+	local set = if type(volumes) == "table" then volumes else Zones.volumes
+	if type(set) ~= "table" then
+		set = Zones.volumes
+	end
 	for _, key in ipairs(ORDER) do
-		local volume = set[key]
+		local volume = if type(set) == "table" then set[key] else nil
 		if volume and Zones.contains(volume, point) then
 			return key
 		end

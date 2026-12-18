@@ -7,7 +7,7 @@ from card_pass31_pin import COMP, MAP_COMP
 
 NEW = """-- pass 31: lower the floating cards clear of the town beam board at spawn
 local OFFSETS = {
-	[1] = CFrame.new(3.8, 0.9, 4.4),
+	[1] = CFrame.new(5.6, 1.2, 4.4),
 	[2] = CFrame.new(5.0, 0.7, 6.6),
 	[3] = CFrame.new(6.2, 0.5, 8.2),
 }"""

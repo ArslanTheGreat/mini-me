@@ -19,8 +19,9 @@ class MapPass32Round19(unittest.TestCase):
     def test_route_part_guard(self) -> None:
         for raw in pair("GreatTreeRoute"):
             block = raw[raw.index('local function part('):raw.index('-- a deck with a beam skirt')]
-            self.assertIn('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") then', block)
-            self.assertLess(block.index('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") then'), block.index('local p = Instance.new("Part")'), block)
+            # World pass 17 round 19: the guard also requires the folder to be an Instance.
+            self.assertIn('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" then', block)
+            self.assertLess(block.index('if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(folder) ~= "Instance" then'), block.index('local p = Instance.new("Part")'), block)
             self.assertIn('return nil', block)
             self.assertLess(block.index('return nil'), block.index('local p = Instance.new("Part")'), block)
 

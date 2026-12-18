@@ -170,7 +170,7 @@ end
 
 -- ------------------------------------------------------------------ 1. repaint
 local function classify(p)
-	if typeof(p) ~= "Instance" then
+	if typeof(p) ~= "Instance" or not p:IsA("BasePart") then
 		return P.stoneGrey, M.Slate
 	end
 	local n = string.lower(p.Name)
@@ -403,6 +403,9 @@ function Look.LocalAtmosphere()
 end
 
 local function flicker(p, light, base, speed, phase)
+	if typeof(light) ~= "Instance" then
+		return
+	end
 	if type(base) ~= "number" or base ~= base or math.abs(base) == math.huge then
 		base = 1
 	end
@@ -430,7 +433,7 @@ function Look.flickerStart()
 		end
 		local t = os.clock() - t0
 		for _, l in ipairs(lights) do
-			if type(l) ~= "table" or not l.light or not l.light.Parent then
+			if type(l) ~= "table" or typeof(l.light) ~= "Instance" or not l.light.Parent then
 				continue
 			end
 			l.light.Brightness = l.base * (0.86 + 0.14 * math.sin(t * l.speed + l.phase))
@@ -445,6 +448,9 @@ local function lanternAt(cf, parent, big)
 	part("Lantern hook", cf * CFrame.new(0, 6.2, 1.9), Vector3.new(0.14, 0.9, 0.14), P.rust, M.CorrodedMetal, wood)
 	part("Lantern cage", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.9, 1.15, 0.9), P.rust, M.CorrodedMetal, wood)
 	local pane = part("Lantern pane", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.5, 0.7, 0.5), P.glass, M.Glass, wood)
+	if not pane then
+		return post
+	end
 	local light = Instance.new("PointLight")
 	light.Color = P.flame
 	light.Brightness = big and 1.15 or 1.15
@@ -580,6 +586,9 @@ local function deck(cf, size, parent)
 	end
 	local heights = folder("Walkways", parent)
 	local top = part("Timber deck", cf, size, P.timberMid, M.WoodPlanks, heights)
+	if not top then
+		return false
+	end
 	top.CanCollide = true
 	top.CanQuery = true
 	local halfX, halfZ = size.X / 2 - 1, size.Z / 2 - 1
@@ -598,7 +607,9 @@ local function deck(cf, size, parent)
 	-- rail on the open edges
 	for _, sx in ipairs({ -1, 1 }) do
 		local rail = part("Deck rail", cf * CFrame.new(sx * (size.X / 2 - 0.2), size.Y / 2 + 1.8, 0), Vector3.new(0.3, 0.3, size.Z - 1), P.timberDark, M.WoodPlanks, heights)
-		rail.CanCollide = true
+		if rail then
+			rail.CanCollide = true
+		end
 	end
 	stats.props += 1
 	return true

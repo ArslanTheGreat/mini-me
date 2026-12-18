@@ -485,9 +485,11 @@ end
 -- PASS 201: BEHIND THE SHOULDER, NOT IN FRONT OF THE FACE. `-Z` is the way the body looks, so three offsets at
 -- `-4.4` and further out put the lead card straight over the face from any front view. They trail now: right, a
 -- little high, and behind.
+-- pass 30 Play walk-around fix kept: the lead Mica card sat at (3.2, 3.4, 4.4) and covered the FOLLOW THE
+-- BEAMS board at spawn. It sits further right and lower now; pass 31 lowers the other two cards too; cards stay on.
 -- pass 31: lower the floating cards clear of the town beam board at spawn
 local OFFSETS = {
-	[1] = CFrame.new(3.8, 0.9, 4.4),
+	[1] = CFrame.new(5.6, 1.2, 4.4),
 	[2] = CFrame.new(5.0, 0.7, 6.6),
 	[3] = CFrame.new(6.2, 0.5, 8.2),
 }
