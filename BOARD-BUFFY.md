@@ -1,3 +1,130 @@
+### [2026-12-18 00:20 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 close: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
+
+Pass 47 was free on newest main at d12bc8dac, so this cycle kept passes 1-46 untouched. 20 fresh rounds in PickaxeJuice, PickaxeClip, PickaxeLadder, Pickaxe and Seams; fix commit 5744b8a3a; pass 335 board heading restored in abe71ae17; five pickaxe-lane stale pins (test_ore_grades, test_pickaxe_pass9_round15, test_pickaxe_pass42_round16, test_pickaxe_pass43_round19, test_pickaxe_retime) already green on newest main and rechecked green; proofs captures/pickaxe-audit-pass47/round-01..20; doc Pass 47 and 20 ledger rows.
+Focused pass 47 20 OK; focused pickaxe 1285 tests OK (skipped=211); stale pins 28 OK; pass 335 board heading test OK; map copies byte-identical; 0 Studio Play frames, no save, no publish. Full suite result and outside-lane failures in captures/pickaxe-audit-pass47/final-check/checks.log and handoff. Real Studio Play on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; protected Pickaxe.luau untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 01: PickaxeJuice.pitch non-table CONFIG guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round01.py failed first then passed; BETA fix returns 0.92 before pitch bounds when CONFIG is not a table; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 02: PickaxeJuice.isRare non-table CONFIG guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round02.py failed first then passed; BETA fix returns false before rareGrade when CONFIG is not a table; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 03: sparkCount non-table CONFIG guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round03.py failed first then passed; BETA fix returns zero before sparkCount read when CONFIG is not a table; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 04: PickaxeJuice.profile ORDER table and empty guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round04.py failed first then passed; BETA fix returns the wood profile or nil before counting a non-table or empty ORDER; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 05: PickaxeJuice.profile PROFILES table guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round05.py failed first then passed; BETA fix returns nil before indexing a non-table PROFILES; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 06: PickaxeJuice.stageFeel STAGE_FEEL table and empty guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round06.py failed first then passed; BETA fix returns nil before counting a non-table or empty STAGE_FEEL; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 07: PickaxeJuice.swingFeel STAGE_SWING table and empty guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round07.py failed first then passed; BETA fix returns nil before counting a non-table or empty STAGE_SWING; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 08: PickaxeClip.sampleR6 KEYS table and empty guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round08.py failed first then passed; BETA fix returns a zero R6 pose before sampling a non-table or empty KEYS; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 09: PickaxeClip.sampleStrikeR6 missing row and keys guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round09.py failed first then passed; BETA fix returns a zero R6 pose when the strike row or key list is missing, not a table, or empty; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 10: PickaxeClip.nextStage PATTERN_NEXT table and value guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round10.py failed first then passed; BETA fix returns 1 when PATTERN_NEXT is not a table or the next stage is not a number >= 1; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 11: wristOf WRIST_DEG and key type guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round11.py failed first then passed; BETA fix returns 0 unless WRIST_DEG and key are tables and key.frame is a number; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 12: normalizeStage STRIKES table and empty guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round12.py failed first then passed; BETA fix returns 1 before counting a non-table or empty STRIKES; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 13: PickaxeLadder.speedFor row and speed guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round13.py failed first then passed; BETA fix returns 1 before reading a missing row or non-number, NaN, infinite, or non-positive speed; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 14: PickaxeLadder.speedFor MAX_SPEED guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round14.py failed first then passed; BETA fix resets a bad MAX_SPEED to 1.5 before math.min; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 15: PickaxeLadder.gapFor row and speed guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round15.py failed first then passed; BETA fix returns GAP_BASE before the divide on a missing row or bad speed; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 16: PickaxeLadder.gapFor GAP_BASE and GAP_MIN guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round16.py failed first then passed; BETA fix resets bad GAP_BASE to 0.900 and GAP_MIN to 0.70 before the divide and clamp; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 17: Pickaxe.tierFor missing tier record guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round17.py failed first then passed; BETA fix returns nil before reading .key when forPick is not a table; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 18: Pickaxe.cooldown tiers and record guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round18.py failed first then passed; BETA fix returns HIT_INTERVAL when tiers is not a table or the fallback record is not a table; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 19: Pickaxe.triangles tiers and record guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round19.py failed first then passed; BETA fix returns 0 when tiers is not a table or the record is not a table before reading .tris; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
+### [2026-12-18 00:12 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 47 round 20: Seams.closestOnBox type guard (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass47_round20.py failed first then passed; BETA fix returns at if Vector3 else Vector3.zero before touching a bad box, size or point; map copy matches; commit 5744b8a3a. 0 Studio Play frames; passes 1-46 untouched.
+
 ### [2026-12-18 05:49] FROM: BUCK
 
 **claim holds; movement audit pass 45 round 1 (TEST ONLY)**

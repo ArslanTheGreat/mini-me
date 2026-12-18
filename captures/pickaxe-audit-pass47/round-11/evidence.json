@@ -1,0 +1,21 @@
+{
+  "pass": 47,
+  "round": 11,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "wristOf refuses a non-table WRIST_DEG or key before indexing the frame",
+  "fault": "wristOf indexed PickaxeClip.WRIST_DEG[key.frame] without checking WRIST_DEG was a table, key was a table, or key.frame was a number.",
+  "fix": "wristOf returns 0 unless WRIST_DEG and key are tables and key.frame is a number.",
+  "new_vs_earlier_passes": "Fresh pass 47 guard; pass 24 round 3 guarded non-finite wrist output and pose 8860 pinned the lookup, but the table and frame types were unguarded.",
+  "pass_note": "Pass 47 was free on newest main at d12bc8dac; no pass was overwritten.",
+  "test": "scripts/test/test_pickaxe_pass47_round11.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass47_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1285 tests in 0.763s OK (skipped=211)",
+  "stale_pins": "28 tests OK; pass 335 board heading test OK",
+  "commit": "5744b8a3a",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
