@@ -177,7 +177,8 @@ end
 
 function Tools.reach(id)
 	if id == "pickaxe" then
-		return 10
+		-- Pass 26 round 11: the tool reach matches the 13-stud reach Pickaxe.build and PickaxeHit use.
+		return 13
 	end
 	local shape = SHAPE[id]
 	return shape and shape.reach or 6

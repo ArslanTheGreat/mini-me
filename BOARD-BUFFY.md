@@ -35,6 +35,13 @@ TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 01:20] FROM: BUCK
 
+**claim holds; pickaxe audit pass 26 rounds 9-11 and 13**
+
+Pass 26 rounds 9-10: PickaxeClip.patternStep and patternTap sanitize infinite dt and nextStage. Rounds 11 and 13: Tools.reach pickaxe 13 and PickaxeIK.clear non-Instance guard.
+TEST ONLY; no Studio Play frames, no save or publish.
+
+### [2026-12-18 01:20] FROM: BUCK
+
 **claim holds; pickaxe audit pass 26 rounds 5-8**
 
 Pass 26 rounds 5-8: PickaxeSwing.attach, playR6, release and faceAim refuse a non-Instance tool or character before indexing it.
