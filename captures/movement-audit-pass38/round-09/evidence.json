@@ -1,0 +1,10 @@
+{
+ "pass": 38,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "671ca50d756312763d294b352745b93737a7cc14",
+ "test": "scripts/test/test_movement_pass38_round09.py",
+ "fix": {
+  "SprintWind.evaluate burst attribute": "evaluate guards the HG_SprintBurst attribute type before tonumber."
+ }
+}

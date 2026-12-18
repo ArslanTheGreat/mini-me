@@ -2776,3 +2776,23 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | pickaxe pass 41 | 18 | Fault: ToolOwn.findOne joined a non-string tool id into a child name. Fix: findOne returns nil before the holder walk or name join when type(id) is not string. | adb24dd4 | TEST ONLY |
 | pickaxe pass 41 | 19 | Fault: PickaxeJuiceClient.pickNow returned a non-number BETA_Pick attribute to the tier profile. Fix: pickNow sets rawPick to 1 before returning when type(rawPick) is not number. | adb24dd4 | TEST ONLY |
 | pickaxe pass 41 | 20 | Fault: PickaxeJuiceClient.seamNear subtracted seam points from a non-Vector3 hit position. Fix: seamNear returns nil before distance math when typeof(at) is not Vector3. | adb24dd4 | TEST ONLY |
+| movement pass 38 | 01 | Fault: A table or boolean scale errored inside tonumber or poisoned the factor. Fix: roundProof guards scale type before tonumber. | 79890cf2 | TEST ONLY |
+| movement pass 38 | 02 | Fault: A table or boolean speed errored inside tonumber. Fix: canStep guards speed type before tonumber. | 79890cf2 | TEST ONLY |
+| movement pass 38 | 03 | Fault: A table or boolean position or normal component errored in math.abs. Fix: showCrater guards position and normal component types before the finite checks. | 79890cf2 | TEST ONLY |
+| movement pass 38 | 04 | Fault: A table or boolean X, Y or Z field on a table foot errored inside tonumber. Fix: showCrater guards table foot X, Y and Z field types before tonumber. | 79890cf2 | TEST ONLY |
+| movement pass 38 | 05 | Fault: A table or boolean Count attribute errored inside tonumber. Fix: setGaleRate guards Count attribute type before tonumber. | 671ca50d | TEST ONLY |
+| movement pass 38 | 06 | Fault: A table or boolean Count attribute errored inside tonumber. Fix: startBurst guards Count attribute type before tonumber. | 671ca50d | TEST ONLY |
+| movement pass 38 | 07 | Fault: A table or boolean Lifetime Min or Max field errored inside tonumber. Fix: setGaleRate guards Lifetime Min and Max field types before tonumber. | 671ca50d | TEST ONLY |
+| movement pass 38 | 08 | Fault: A table or boolean HG_GaleUntil or HG_GaleVisualUntil attribute errored inside tonumber. Fix: evaluate guards the gale attribute types before tonumber. | 671ca50d | TEST ONLY |
+| movement pass 38 | 09 | Fault: A table or boolean HG_SprintBurst attribute errored inside tonumber. Fix: evaluate guards the HG_SprintBurst attribute type before tonumber. | 671ca50d | TEST ONLY |
+| movement pass 38 | 10 | Fault: A table or boolean stamina.value errored inside tonumber. Fix: writeStamina guards stored stamina.value type before tonumber. | b8813f54 | TEST ONLY |
+| movement pass 38 | 11 | Fault: A table or boolean HG_GaleUntil attribute errored inside tonumber. Fix: JumpRequest guards HG_GaleUntil attribute type before tonumber. | b8813f54 | TEST ONLY |
+| movement pass 38 | 12 | Fault: A table or boolean plan.stanceHeight errored inside tonumber. Fix: writeParkour guards plan.stanceHeight type before tonumber. | b8813f54 | TEST ONLY |
+| movement pass 38 | 13 | Fault: A table or boolean plan.speed errored inside tonumber. Fix: writeParkour guards plan.speed type before tonumber. | b8813f54 | TEST ONLY |
+| movement pass 38 | 14 | Fault: A table or boolean plan.stamina errored inside tonumber. Fix: writeParkour guards plan.stamina type before tonumber. | b8813f54 | TEST ONLY |
+| movement pass 38 | 15 | Fault: A table or boolean plan.climbTop errored inside tonumber. Fix: writeParkour guards plan.climbTop type before tonumber. | b8813f54 | TEST ONLY |
+| movement pass 38 | 16 | Fault: A table or boolean plan.vaultHeight errored inside tonumber. Fix: writeParkour guards plan.vaultHeight type before tonumber. | b8813f54 | TEST ONLY |
+| movement pass 38 | 17 | Fault: A table or boolean input.obstacle.height errored inside tonumber at vault start. Fix: step guards input.obstacle.height type before tonumber at vault start. | 79890cf2 | TEST ONLY |
+| movement pass 38 | 18 | Fault: A table or boolean plan.vaultHeight, obs.height or plan.speed errored inside tonumber at vault start. Fix: stepSprint guards vault start plan and obstacle field types before tonumber. | b8813f54 | TEST ONLY |
+| movement pass 38 | 19 | Fault: A table or boolean X, Y or Z field on a table foot errored inside tonumber. Fix: targetFor guards foot X, Y and Z field types before tonumber. | 79890cf2 | TEST ONLY |
+| movement pass 38 | 20 | Fault: A table or boolean stored state.soundToken errored inside tonumber. Fix: stopStepSounds guards stored state.soundToken type before tonumber. | 79890cf2 | TEST ONLY |
