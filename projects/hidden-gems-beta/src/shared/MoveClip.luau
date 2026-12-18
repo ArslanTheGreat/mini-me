@@ -134,6 +134,7 @@ end
 
 -- ITEM 12: the swing with a 5% overshoot at full stride, returning to 0 at contact.
 function MoveClip.swingAt(p: number): number
+	if type(p) == "string" then p = tonumber(p) or 0 end
 	if type(p) ~= "number" or p ~= p or math.abs(p) == math.huge then p = 0 end
 	local cfg = MoveClip.UPGRADE_CFG
 	local u = MoveClip.warpPhase(p)
@@ -255,6 +256,7 @@ end
 
 -- ITEM 12: the upgraded R6 pose. Same six R6 joints, no new parts or joints. Only runs when UPGRADE is true.
 function MoveClip.upgradePose(name: string, p: number, dir)
+	if type(name) ~= "string" then name = "walk" end
 	if type(dir) ~= "table" then dir = nil end
 	local n = MoveClip.UPGRADE_NUMBERS[name]
 	if not n then

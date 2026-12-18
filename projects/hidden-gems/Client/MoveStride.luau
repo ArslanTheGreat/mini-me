@@ -87,6 +87,7 @@ local function legAnchor(joint)
 end
 
 local function pivotApply(base, rotation: CFrame, pivot: Vector3)
+	if typeof(base) ~= "CFrame" or typeof(rotation) ~= "CFrame" or typeof(pivot) ~= "Vector3" then return CFrame.identity end
 	return CFrame.new(pivot) * rotation * CFrame.new(-pivot) * base
 end
 
@@ -217,6 +218,7 @@ local function stanceAllows(character): boolean
 end
 
 local function writeLeg(entry, key: string, offset: number, lifted: number, axisRight: number, axisForward: number)
+	if type(entry) ~= "table" or type(key) ~= "string" then return end
 	if type(offset) ~= "number" and type(offset) ~= "string" then offset = 0 end; offset = tonumber(offset) or 0; if offset ~= offset or math.abs(offset) == math.huge then offset = 0 end
 	if type(lifted) ~= "number" and type(lifted) ~= "string" then lifted = 0 end; lifted = tonumber(lifted) or 0; if lifted ~= lifted or math.abs(lifted) == math.huge then lifted = 0 end
 	local joint = entry.joints[key]
