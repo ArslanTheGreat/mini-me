@@ -45,3 +45,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-05/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round05.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 06 - Detail mount top lip
+
+- **Fault / gap:** The detail card mount had a thin 1 px top mark only, so its top edge read weaker than the bold binder mounts.
+- **Fix:** Add a static 2 px stone Detail mount lip at the top inside the detail mount, 186, 176, 158 at 0.45, ZIndex 38. Fix commit `3c2d0371c`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-06/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round06.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
