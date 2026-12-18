@@ -760,6 +760,26 @@ detailMountRight.BackgroundTransparency = 0.7
 detailMountRight.BorderSizePixel = 0
 detailMountRight.ZIndex = 38
 detailMountRight.Parent = detailMount
+for _, bracket in ipairs({
+	{ UDim2.new(0, 0, 0, 0), UDim2.fromOffset(16, 2) },
+	{ UDim2.new(0, 0, 0, 0), UDim2.fromOffset(2, 16) },
+	{ UDim2.new(1, -16, 0, 0), UDim2.fromOffset(16, 2) },
+	{ UDim2.new(1, -2, 0, 0), UDim2.fromOffset(2, 16) },
+	{ UDim2.new(0, 0, 1, -2), UDim2.fromOffset(16, 2) },
+	{ UDim2.new(0, 0, 1, -16), UDim2.fromOffset(2, 16) },
+	{ UDim2.new(1, -16, 1, -2), UDim2.fromOffset(16, 2) },
+	{ UDim2.new(1, -2, 1, -16), UDim2.fromOffset(2, 16) },
+}) do
+	local detailBracket = Instance.new("Frame")
+	detailBracket.Name = "Detail mount bracket"
+	detailBracket.Position = bracket[1]
+	detailBracket.Size = bracket[2]
+	detailBracket.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	detailBracket.BackgroundTransparency = 0.35
+	detailBracket.BorderSizePixel = 0
+	detailBracket.ZIndex = 38
+	detailBracket.Parent = detailMount
+end
 
 detailCard = Instance.new("Frame")
 detailCard.Name = "Card holder"
