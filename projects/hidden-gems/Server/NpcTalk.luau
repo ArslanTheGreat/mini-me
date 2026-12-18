@@ -254,7 +254,17 @@ local function isCastNpc(model): boolean
 	if string.sub(rawName, 1, 5) == "Girl_" then
 		return false
 	end
-	return inCast(model) and Players:GetPlayerFromCharacter(model) == nil
+	if not inCast(model) then
+		return false
+	end
+	-- Pass 28 round 09: guard the player-character lookup inside pcall.
+	local okPlayer, player = pcall(function()
+		return Players:GetPlayerFromCharacter(model)
+	end)
+	if not okPlayer then
+		return false
+	end
+	return player == nil
 end
 
 local function isPerson(model): boolean
@@ -463,8 +473,18 @@ local function clickSpeak(player, model)
 	if not okRemote or not isRemote then
 		return
 	end
-	local shownName = nameFor(model)
-	local said = lastLineFor(model)
+	-- Pass 28 round 04: guard nameFor inside pcall; a failed name read uses the generic label.
+	local okShown, shown = pcall(function()
+		return nameFor(model)
+	end)
+	local shownName = if okShown and type(shown) == "string" and shown ~= "" then shown else NpcTalk.PROMPT
+	-- Pass 28 round 05: guard lastLineFor inside pcall; a failed lookup leaves no last-line value.
+	local okSaid, said = pcall(function()
+		return lastLineFor(model)
+	end)
+	if not okSaid then
+		said = nil
+	end
 	local previous = last[player]
 	local now = os.clock()
 	local previousAt = previous and previous.at
@@ -489,8 +509,17 @@ local function clickSpeak(player, model)
 		end)
 		return
 	end
-	if previous and previous.who and previous.who ~= model and previous.who.Parent then
-		local oldSaid = previous.who:FindFirstChild("HG_LastLine")
+	-- Pass 28 round 06: guard the previous speaker Parent and child lookups inside pcall.
+	local okPrevParent, prevAlive = pcall(function()
+		return previous.who.Parent
+	end)
+	if previous and previous.who and previous.who ~= model and okPrevParent and prevAlive then
+		local okOldFind, oldSaid = pcall(function()
+			return previous.who:FindFirstChild("HG_LastLine")
+		end)
+		if not okOldFind then
+			oldSaid = nil
+		end
 		local okOld, isOld = pcall(function()
 			return oldSaid:IsA("StringValue")
 		end)
@@ -507,7 +536,14 @@ local function clickSpeak(player, model)
 	pcall(function()
 		model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
 	end)
-	local lines = NpcTalk.linesFor(model.Name, model)
+	-- Pass 28 round 07: guard the model Name read before linesFor inside pcall.
+	local okModelName, modelName = pcall(function()
+		return model.Name
+	end)
+	if not okModelName or type(modelName) ~= "string" then
+		modelName = NpcTalk.PROMPT
+	end
+	local lines = NpcTalk.linesFor(modelName, model)
 	pcall(function()
 		said.Value = table.concat(lines, " / ")
 	end)
@@ -592,7 +628,10 @@ local function attachClick(model)
 	if not wiredClicks[detector] then
 		local okClick = pcall(function()
 			detector.MouseClick:Connect(function(player)
-				clickSpeak(player, model)
+				-- Pass 28 round 08: a click handler must not throw into the event dispatch.
+				pcall(function()
+					clickSpeak(player, model)
+				end)
 			end)
 		end)
 		if okClick then
@@ -912,8 +951,14 @@ function NpcTalk.start()
 				prompt.Enabled = true
 			end)
 
-			lastLineFor(model)
-			attachClick(model)
+			-- Pass 28 round 11: guard the last line setup call inside pcall.
+			pcall(function()
+				lastLineFor(model)
+			end)
+			-- Pass 28 round 10: guard the click detector setup call inside pcall.
+			pcall(function()
+				attachClick(model)
+			end)
 
 			if not wiredPrompts[prompt] then
 				-- Pass 19 round 12: guard the prompt Triggered connect inside pcall.
@@ -1055,6 +1100,18 @@ function NpcTalk.start()
 		end)
 		if okGone and gone then
 			wiredPrompts[prompt] = nil
+		end
+	end
+	for detector in pairs(wiredClicks) do
+		-- Pass 28 round 12: prune stale click detectors whose part or model is gone.
+		local okClickGone, clickGone = pcall(function()
+			if not detector or not detector.Parent then
+				return true
+			end
+			return false
+		end)
+		if okClickGone and clickGone then
+			wiredClicks[detector] = nil
 		end
 	end
 	-- Pass 23 round 08: guard the workspace talk attribute writes inside pcall.
