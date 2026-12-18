@@ -16,6 +16,7 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Pickaxe = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Pickaxe"))
+local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeTiers"))
 
 local Tools = {}
 
@@ -235,6 +236,123 @@ local function part(parent, name, size, cf, colour, material, shape, rot)
 	return p
 end
 
+local LOOK_MATERIALS = {
+	Wood = Enum.Material.Wood,
+	Metal = Enum.Material.Metal,
+	Slate = Enum.Material.Slate,
+	Fabric = Enum.Material.Fabric,
+	SmoothPlastic = Enum.Material.SmoothPlastic,
+}
+
+local function lookMaterial(name, fallback)
+	if type(name) == "string" and LOOK_MATERIALS[name] then
+		return LOOK_MATERIALS[name]
+	end
+	return fallback or Enum.Material.SmoothPlastic
+end
+
+local function lookColor(rgb, fallback)
+	if type(rgb) == "table" and type(rgb[1]) == "number" and type(rgb[2]) == "number" and type(rgb[3]) == "number" then
+		return Color3.fromRGB(math.clamp(rgb[1], 0, 255), math.clamp(rgb[2], 0, 255), math.clamp(rgb[3], 0, 255))
+	end
+	return fallback or Color3.fromRGB(150, 150, 150)
+end
+
+-- Tier look pass: tint the mesh and add three low-poly trim blocks (grip wrap, head collar, pommel cap).
+-- The trim is sized for the fitted handle, so it lines up after Pickaxe.fit scales the mesh to TARGET_STUDS.
+local function applyPickaxeLook(tool, tier)
+	if typeof(tool) ~= "Instance" or not tool:IsA("Tool") then
+		return
+	end
+	local handle = tool:FindFirstChild("Handle")
+	if not handle or not handle:IsA("BasePart") then
+		return
+	end
+	local tierKey = tool:GetAttribute("Tier")
+	if type(tierKey) ~= "string" then
+		tierKey = tier
+	end
+	local look = PickaxeTiers.lookFor(tierKey)
+	if not look then
+		return
+	end
+	local tint = lookColor(look.tint, Color3.fromRGB(150, 150, 150))
+	local trim = lookColor(look.trim, Color3.fromRGB(110, 110, 110))
+	local wrap = lookColor(look.wrap, Color3.fromRGB(80, 70, 60))
+	local material = lookMaterial(look.material, Enum.Material.SmoothPlastic)
+	local trimMaterial = lookMaterial(look.trimMaterial, Enum.Material.Metal)
+	local wrapMaterial = lookMaterial(look.wrapMaterial, Enum.Material.Fabric)
+	for _, child in ipairs(tool:GetChildren()) do
+		if child:IsA("BasePart") and string.sub(child.Name, 1, 8) == "HG_Look_" then
+			child:Destroy()
+		end
+	end
+	handle.Color = tint
+	if look.flat == true then
+		for _, child in ipairs(handle:GetChildren()) do
+			if child:IsA("SurfaceAppearance") then
+				child:Destroy()
+			end
+		end
+		handle.Material = material
+	else
+		local appearance = handle:FindFirstChildOfClass("SurfaceAppearance")
+		if appearance then
+			appearance.Color = tint
+		else
+			handle.Material = material
+		end
+	end
+	local head = tool:FindFirstChild("Head")
+	if head and head:IsA("BasePart") then
+		head.Color = tint
+		head.Material = material
+	end
+	local size = handle.Size
+	local longest = math.max(size.X, size.Y, size.Z)
+	if longest ~= longest or math.abs(longest) == math.huge or longest <= 0 then
+		return
+	end
+	local target = tonumber(PickaxeTiers.TARGET_STUDS) or 3.3
+	local scale = 1
+	if target > 0 and math.abs(longest - target) > 0.05 then
+		scale = target / longest
+	end
+	local finalSize = size * scale
+	local shaft = math.max(0.12, math.min(finalSize.Y, finalSize.Z))
+	local gripX = (tonumber(Pickaxe.GRIP_FROM_CENTRE) or 0.3833) * finalSize.X
+	local buttX = finalSize.X * 0.5
+	local headX = -finalSize.X * 0.5
+	local function trimPart(name, partSize, offset, colour, mat)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Size = partSize
+		p.CFrame = handle.CFrame * offset
+		p.Color = colour
+		p.Material = mat
+		p.Anchored = false
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CanTouch = false
+		p.CastShadow = true
+		p.Massless = true
+		p.TopSurface = Enum.SurfaceType.Smooth
+		p.BottomSurface = Enum.SurfaceType.Smooth
+		p.Parent = tool
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = handle
+		weld.Part1 = p
+		weld.Parent = p
+		return p
+	end
+	trimPart("HG_Look_Wrap", Vector3.new(0.24, shaft * 1.32, shaft * 1.32), CFrame.new(gripX, 0, 0), wrap, wrapMaterial)
+	trimPart("HG_Look_Collar", Vector3.new(0.22, shaft * 1.55, shaft * 1.55), CFrame.new(headX + finalSize.X * 0.38, 0, 0), trim, trimMaterial)
+	trimPart("HG_Look_Pommel", Vector3.new(0.20, shaft * 1.45, shaft * 1.45), CFrame.new(buttX - 0.10, 0, 0), trim, trimMaterial)
+	tool:SetAttribute("LookTier", tierKey)
+	tool:SetAttribute("LookTrimParts", 3)
+	tool:SetAttribute("LookFlat", look.flat == true)
+end
+
 -- One Tool per call, same contract as the pickaxe.
 function Tools.build(id, tier)
 	-- Pass 28 round 6: a non-string id must not index SHAPE with a NaN or table key.
@@ -251,6 +369,7 @@ function Tools.build(id, tier)
 			return nil
 		end
 		tool:SetAttribute("ToolId", "pickaxe")
+		applyPickaxeLook(tool, tier)
 		return tool
 	end
 	local shape = SHAPE[id]

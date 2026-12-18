@@ -104,6 +104,85 @@ end
 -- fit reads the loaded Handle and calls ScaleTo, so the shape is never stretched unevenly.
 PickaxeTiers.TARGET_STUDS = 3.3
 
+-- Tier look pass: grounded colours and trim for the dim hazy mine. No neon, no bright gold, no purple.
+-- `tint` multiplies the mesh SurfaceAppearance colour map (or sets the fallback part colour).
+-- `trim` colours the head collar and pommel cap; `wrap` colours the grip band.
+-- `flat = true` removes the SurfaceAppearance so the mesh reads as one grounded material.
+PickaxeTiers.LOOK = {
+	wood = {
+		tint = { 188, 154, 112 },
+		trim = { 104, 78, 52 },
+		wrap = { 86, 64, 44 },
+		material = "Wood",
+		trimMaterial = "Wood",
+		wrapMaterial = "Fabric",
+		flat = false,
+	},
+	stone = {
+		tint = { 148, 152, 150 },
+		trim = { 92, 98, 100 },
+		wrap = { 70, 72, 70 },
+		material = "Slate",
+		trimMaterial = "Slate",
+		wrapMaterial = "Fabric",
+		flat = false,
+	},
+	copper = {
+		tint = { 176, 116, 78 },
+		trim = { 120, 78, 54 },
+		wrap = { 78, 58, 44 },
+		material = "Metal",
+		trimMaterial = "Metal",
+		wrapMaterial = "Fabric",
+		flat = false,
+	},
+	iron = {
+		tint = { 142, 148, 152 },
+		trim = { 86, 92, 98 },
+		wrap = { 62, 64, 68 },
+		material = "Metal",
+		trimMaterial = "Metal",
+		wrapMaterial = "Fabric",
+		flat = false,
+	},
+	gold = {
+		tint = { 176, 148, 92 },
+		trim = { 118, 96, 58 },
+		wrap = { 74, 60, 42 },
+		material = "Metal",
+		trimMaterial = "Metal",
+		wrapMaterial = "Fabric",
+		flat = false,
+	},
+	crystal = {
+		tint = { 132, 156, 164 },
+		trim = { 78, 102, 112 },
+		wrap = { 54, 68, 76 },
+		material = "Metal",
+		trimMaterial = "Metal",
+		wrapMaterial = "Fabric",
+		flat = false,
+	},
+	obsidian = {
+		tint = { 54, 58, 64 },
+		trim = { 82, 90, 98 },
+		wrap = { 38, 40, 44 },
+		material = "Slate",
+		trimMaterial = "Slate",
+		wrapMaterial = "Fabric",
+		flat = true,
+	},
+	uranium = {
+		tint = { 132, 148, 126 },
+		trim = { 78, 94, 78 },
+		wrap = { 56, 64, 54 },
+		material = "Slate",
+		trimMaterial = "Slate",
+		wrapMaterial = "Fabric",
+		flat = true,
+	},
+}
+
 -- Pass 167: the clip is 20 frames at 30 fps (0.667 s), the same on every tier - the owner's spec. `HIT_INTERVAL`
 -- is now the BASE gap between swings, and a tier shortens it through `tier.gap`; it never goes under
 -- Ladder.GAP_MIN (0.70 s), which is past the clip's own 0.6667 s, so two strikes never overlap.
@@ -151,6 +230,25 @@ function PickaxeTiers.byKey(key): any
 		end
 	end
 	return nil
+end
+
+function PickaxeTiers.lookFor(tier): any
+	if type(PickaxeTiers.LOOK) ~= "table" then
+		return nil
+	end
+	local key = tier
+	if type(key) == "number" then
+		local record = PickaxeTiers.forPick(key)
+		key = record and record.key
+	end
+	if type(key) ~= "string" then
+		return nil
+	end
+	local look = PickaxeTiers.LOOK[key]
+	if type(look) ~= "table" then
+		return nil
+	end
+	return look
 end
 
 -- The meshes the ferry and the forge use, recorded here so a builder reads one table.

@@ -114,6 +114,77 @@ without changing the contact point or the one-hit-per-click rule.
   contact hold (light/medium hitstop range), 100 ms follow-through, 100 ms settle and 167 ms
   recover. The hold is visual only; server damage still lands once at contact frame 7.
 
+## Tier look pass (18 Dec 2026)
+
+Code only, 0 Studio Play frames. This pass makes the pickaxe itself and its tier
+upgrades read at a glance in the hand, without changing the grip, the shoulder rest,
+the three-swing pattern, the one-hit-per-click rule, or the light slash and impact.
+
+### Research note: The Forge and comparable mining games
+
+- The Forge's public wiki describes the Stone Pickaxe as a dark-grey stone pick on a
+dark-brown wooden stick, the Bronze/Copper pick as a copper head on a medium-brown
+stick with a copper pommel, the Iron pick as a rough metal head on a light-brown
+handle with black rope near the bottom, the Gold pick as a golden head on a brown
+stick with a golden pommel, and the Uranium pick as green with spikes. Later picks
+(Lightite, Prismatic) use white-blue glow or rainbow crystal. The Forge publishes no
+exact tier colour values.
+- Comparable Roblox mining packs make each tier read by a larger or more detailed
+head and by a clear material colour: wood is simple, stone is chunky grey, copper is
+the first metal, iron is stronger grey metal, and later tiers add trim or spikes.
+- Our constraint is the dim hazy mine. This pass keeps the same grounded idea but
+  drops bright gold, purple and neon. Gold becomes worn ochre, crystal becomes pale
+  blue-grey, obsidian becomes charcoal, and uranium becomes sage grey-green.
+
+### What changed per tier
+
+`PickaxeTiers.LOOK` holds the eight rows. `Tools.build` calls `applyPickaxeLook`
+after `Pickaxe.build`, so the look is on the real Tool before it reaches the hand.
+The mesh keeps its borrowed template and head shape. The pass tints the mesh
+`SurfaceAppearance.Color` (or the fallback part colour) and adds three low-poly trim
+blocks welded to `Handle`: a grip wrap, a head collar and a pommel cap. The trim is
+sized for the fitted handle, so it lines up after `Pickaxe.fit` scales the mesh to
+3.3 studs. The trim adds 3 block parts (36 triangles); the mesh triangle count is
+unchanged.
+
+| Tier | Mesh | Tint | Trim / wrap | Read in hand |
+| --- | --- | --- | --- | --- |
+| Wood | starter | warm oak `188,154,112` | dark wood `104,78,52` / leather `86,64,44` | simple warm wooden starter |
+| Stone | starter | cool stone grey `148,152,150` | slate `92,98,100` / dark cord `70,72,70` | clear grey stone head, not wood |
+| Copper | steel | muted copper `176,116,78` | dark copper `120,78,54` / dark leather `78,58,44` | first metal, warm copper |
+| Iron | steel | cool iron `142,148,152` | dark iron `86,92,98` / charcoal `62,64,68` | stronger cool grey metal |
+| Gold | titanium | worn ochre `176,148,92` | dark ochre `118,96,58` / dark brown `74,60,42` | muted ochre, no bright gold |
+| Crystal | titanium | pale blue-grey `132,156,164` | slate blue `78,102,112` / dark blue-grey `54,68,76` | pale crystal, no neon |
+| Obsidian | obsidian | charcoal `54,58,64` | slate `82,90,98` / near-black `38,40,44` | flat dark charcoal, no purple or gold |
+| Uranium | void | sage grey-green `132,148,126` | dark sage `78,94,78` / dark olive `56,64,54` | flat sage, no neon |
+
+- Obsidian and uranium set `flat = true`: the cloned mesh's `SurfaceAppearance` is
+  removed and the mesh uses `Slate` with the tint colour. This drops the purple and
+  gold from the old obsidian/void textures and keeps the dim hazy look.
+- Wood and stone share the starter mesh; copper and iron share steel; gold and
+  crystal share titanium. The tint and trim make each pair read apart.
+- The upright right-fist grip, `HGGrip` Motor6D, shoulder rest, one hit per click,
+  three-swing pattern, bare-hand rule, light slash and light impact are unchanged.
+
+### Tests run (tier look pass)
+
+- `python3 -m unittest scripts.test.test_pickaxe_tier_look -v` -> 8 tests OK.
+- `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'` -> 1403 tests OK (211 skipped).
+- `python3 -m unittest discover -s scripts/test -p 'test_r6*.py'` -> 72 tests OK (7 skipped).
+- BETA and map copies byte-identical for `PickaxeTiers.luau` and `Tools.luau`.
+
+### Play check for the tier look
+
+1. Hold each tier in the right fist and on the shoulder rest. The head and trim
+   stay on the handle and do not float or clip the hand.
+2. Wood reads warm wood; stone reads a clear grey stone head; copper reads warm
+   copper; iron reads cool grey metal; gold reads muted ochre; crystal reads pale
+   blue-grey; obsidian reads dark charcoal; uranium reads sage grey-green.
+3. No tier shows bright gold, purple or neon in the dim hazy mine.
+4. The grip wrap, head collar and pommel cap sit on the handle and follow the swing
+   and the shoulder rest.
+5. The swing, slash and impact still feel the same as the weight pass.
+
 ## Before Play check
 
 Self-review on 18 Dec 2026 found and fixed three real issues before the TahaLaptop Play test:
