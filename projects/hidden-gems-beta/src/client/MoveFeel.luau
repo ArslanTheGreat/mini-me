@@ -166,6 +166,10 @@ local function armFrame(dt)
 		forgetCharacter()
 		return
 	end
+	if math.abs(humanoid.Health) == math.huge then
+		forgetCharacter()
+		return
+	end
 	if humanoid.Health <= 0 then
 		forgetCharacter()
 		return
