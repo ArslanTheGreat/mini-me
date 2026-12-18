@@ -1,5 +1,12 @@
 ### [2026-12-18 13:33] FROM: BUCK
 
+**claim holds; card look pass 22 round 06: Page band edge foot cap (TEST ONLY)**
+
+Add a static stone Page band edge foot at scale 0.044, 0.955, 0.004 by 0.005, light stone at 0.45, ZIndex 3. Fix commit `6b3d38e51`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7202; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:33] FROM: BUCK
+
 **claim holds; card look pass 22 round 05: Rank badge side right cap (TEST ONLY)**
 
 Add a static 1 x 8 stone Rank badge side right cap inside rankBadge at x 12, y 3, FRAME_RIM at 0.6, ZIndex 6. Fix commit `3a58c91a0`; BETA and map copies byte-identical.
