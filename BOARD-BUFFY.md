@@ -96,6 +96,13 @@ Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save o
 
 Rounds 2-6 fixed: SeamWalk.next home, UltimateBar payload seconds, PhotoHelper shot clamps, FindGround plinth probe and DayCycle dark-zone boolean.
 Proofs, ledger rows and doc recorded. TEST ONLY, 0 Studio Play frames, no save or publish.
+### [2026-12-18 04:11] FROM: BUCK
+
+**claim holds; NPC audit pass 14 round 01: People.place reads floorCF.LookVector inside pcall (TEST ONLY)**
+
+Pass 14 claimed; round 1 test fails on old source and passes after the fix. People BETA and map copies stay byte-identical. TEST ONLY, 0 Studio Play frames.
+>>>>>>> 570aa228 (NPC pass 14 round 1: People.place reads home LookVector inside pcall (TEST ONLY))
+
 
 ### [2026-12-18 03:56] FROM: BUCK
 

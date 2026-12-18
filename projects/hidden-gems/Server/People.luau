@@ -434,7 +434,13 @@ local function place(model: Model, floorCF: CFrame)
 	if hit and hit.Position and finite(hit.Position.Y) and math.abs(hit.Position.Y - fy) <= 4 then
 		floorY = hit.Position.Y
 	end
-	local look = floorCF.LookVector
+	-- Pass 14 round 1: read the look vector inside pcall so a malformed home CFrame cannot error place.
+	local okLook, look = pcall(function()
+		return floorCF.LookVector
+	end)
+	if not okLook then
+		look = nil
+	end
 	if not look or not finite(look.X) or not finite(look.Z) or (look.X * look.X + look.Z * look.Z) < 0.000001 then
 		look = Vector3.new(0, 0, -1)
 	end
