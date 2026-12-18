@@ -1,5 +1,12 @@
 ### [2026-12-18 14:10] FROM: BUCK
 
+**claim holds; card look pass 24 round 07: Page stat corner right (TEST ONLY)**
+
+Fault: The page stat strip had no corner piece between the top edge at 0.18 and the right rail at 0.24, so the right corner read open. Fix: Add a static Page stat corner right inside statStrip at scale 0.965, 0.18, size 0.015 x 0.06, FRAME_RIM at 0.7, ZIndex 2.
+Test `scripts/test/test_card_pass24_round07.py` failed first then passed; focused card suite Ran 598 tests OK (skipped=34); count mirror 2 OK at 7277; BETA and map copies byte-identical; fix commit `325538d3c`.
+
+### [2026-12-18 14:10] FROM: BUCK
+
 **claim holds; card look pass 24 round 06: Page stat corner left (TEST ONLY)**
 
 Fault: The page stat strip had a top edge and side rails but no corner piece between the top edge at 0.18 and the side rail at 0.24, so the left corner read open. Fix: Add a static Page stat corner left inside statStrip at scale 0.04, 0.18, size 0.015 x 0.06, FRAME_RIM at 0.6, ZIndex 2.
