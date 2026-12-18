@@ -227,6 +227,10 @@ end
 
 -- take anything that is not ours out of the player, and print the count that is left
 function ToolOwn.sanitize(player)
+	-- Pass 26 round 12: a non-Instance player must not be walked for its holders.
+	if typeof(player) ~= "Instance" then
+		return 0
+	end
 	local removed = 0
 	for _, holder in ipairs(holders(player)) do
 		for _, child in ipairs(holder:GetChildren()) do
@@ -349,6 +353,10 @@ end
 
 -- the tool a player actually has in hand, for the use remote
 function ToolOwn.equipped(player, id)
+	-- Pass 26 round 20: a non-Instance player must not be read for its character.
+	if typeof(player) ~= "Instance" then
+		return nil
+	end
 	local char = player.Character
 	if not char then
 		return nil

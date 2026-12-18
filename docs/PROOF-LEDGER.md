@@ -2025,3 +2025,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | pickaxe pass 26 | 17 | Fault: PickaxeCarry.attach called :IsA on a non-Instance tool and errored. Fix: attach returns nil for a non-Instance tool or character before the parent and Tool checks. | pending | TEST ONLY |
 | pickaxe pass 26 | 18 | Fault: PickaxeCarry.detach walked a non-Instance character or tool for children and errored. Fix: detach clears a non-Instance character or tool to nil before the state check. | pending | TEST ONLY |
 | pickaxe pass 26 | 19 | Fault: PickaxeCarry.isSwinging called GetAttribute on a non-Instance character and errored. Fix: isSwinging returns false for a non-Instance character before the attribute reads. | pending | TEST ONLY |
+| pickaxe pass 26 | 12 | Fault: ToolOwn.sanitize walked a non-Instance player for holders and errored. Fix: sanitize returns 0 for a non-Instance player before the holder scan. | pending | TEST ONLY |
+| pickaxe pass 26 | 20 | Fault: ToolOwn.equipped read .Character on a non-Instance player and errored. Fix: equipped returns nil for a non-Instance player before the character read. | pending | TEST ONLY |

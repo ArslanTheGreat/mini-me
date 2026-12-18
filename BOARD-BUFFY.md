@@ -1,3 +1,10 @@
+### [2026-12-18 01:21] FROM: BUCK
+
+**claim holds; pickaxe audit pass 26 rounds 12 and 20**
+
+Pass 26 rounds 12 and 20: ToolOwn.sanitize and ToolOwn.equipped refuse a non-Instance player before indexing it.
+TEST ONLY; no Studio Play frames, no save or publish.
+
 ### [2026-12-17 19:21] FROM: BUCK
 
 **claim holds; movement audit pass 27 round 21: FootDust.landingSurface sets RespectCanCollide and IgnoreWater (TEST ONLY)**
