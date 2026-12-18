@@ -1,5 +1,11 @@
 ### [2026-12-18 02:19 CST] FROM: BUCK
 
+**claim holds; card look pass 12 round 02: not-met zone dark stroke (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round02.py` failed first then passed; BETA fix: where.TextStrokeColor3 = Color3.fromRGB(23, 19, 16) and where.TextStrokeTransparency = 0.45 read the zone name on the veil. Map copy matches; proof `captures/card-audit-pass12/round-02/proof.md`. 0 Studio Play frames; passes 1-11 untouched; title, rarity, text box, art, art corners, page, portraits and companion untouched.
+
+### [2026-12-18 02:19 CST] FROM: BUCK
+
 **claim holds; card look pass 12 round 01: not-met tag dark stroke (TEST ONLY)**
 
 Test `scripts/test/test_card_pass12_round01.py` failed first then passed; BETA fix: tag.TextStrokeColor3 = Color3.fromRGB(23, 19, 16) and tag.TextStrokeTransparency = 0.35 read NOT MET over bright cloth art. Map copy matches; proof `captures/card-audit-pass12/round-01/proof.md`. 0 Studio Play frames; passes 1-11 untouched; title, rarity, text box, art, art corners, page, portraits and companion untouched.
