@@ -1085,6 +1085,12 @@ function CardArt.draw(parent, g, opts)
 	badgeEdge.Parent = rankBadge
 	rankBadge.TextStrokeColor3 = TITLE_BAR_INK
 	rankBadge.TextStrokeTransparency = 0.65
+	local rankBadgeBack = frame(root, "Rank badge back", UDim2.fromOffset(70, 89), UDim2.fromOffset(18, 18), TITLE_BAR_INK)
+	rankBadgeBack.BackgroundTransparency = 0.3
+	rankBadgeBack.ZIndex = 3
+	local rankBadgeBackCorner = Instance.new("UICorner")
+	rankBadgeBackCorner.CornerRadius = UDim.new(0, 3)
+	rankBadgeBackCorner.Parent = rankBadgeBack
 
 	-- 6b. the ability line in the text box: the short ability name at 12 px BuilderSansBold, never cut
 	local attackLabel = line(root, "Ability", CardArt.ABILITY.x, CardArt.ABILITY.y, CardArt.ABILITY.w, CardArt.ABILITY.h,
