@@ -462,6 +462,10 @@ local function startStrike(stage: number)
 	local row = PickaxeClip.strike(stage)
 	local tier = pickTier()
 	local camera = workspace.CurrentCamera
+	-- Pass 42 round 1: a non-Instance CurrentCamera must not be read for CFrame.
+	if camera ~= nil and typeof(camera) ~= "Instance" then
+		camera = nil
+	end
 	local rawAim = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
 	-- Pass 8 round 8: a NaN or zero camera look vector must fall back to a safe forward aim.
 	local aim = rawAim
