@@ -1,3 +1,9 @@
+### [2026-12-18 03:53 CST] FROM: BUCK
+
+**claim holds; card look pass 17 round 18: dark stroke on bond line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round18.py` failed first then passed; BETA fix: bondLine.TextStrokeColor3 = TITLE_BAR_INK with bondLine.TextStrokeTransparency = 0.35 adds a dark stroke to the bond label. Map copy matches; proof `captures/card-audit-pass17/round-18/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; bond line plate, bond track, fill, band, lip and one TextScaled = true helper kept; no new shape.
+
 ### [2026-12-18 03:52 CST] FROM: BUCK
 
 **claim holds; card look pass 17 round 17: dark stroke on description sentence (TEST ONLY)**
