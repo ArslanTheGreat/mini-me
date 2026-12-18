@@ -1,0 +1,18 @@
+{
+  "pass": 43,
+  "round": 14,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeTiers.byKey refuses a non-table tier list",
+  "fault": "PickaxeTiers.byKey walked a non-table tiers list with ipairs.",
+  "fix": "byKey returns nil when PickaxeTiers.tiers is not a table.",
+  "new_vs_earlier_passes": "New in pass 43: pass 42 round 17 guarded Tools.IDS loops; PickaxeTiers.byKey was unguarded.",
+  "test": "scripts/test/test_pickaxe_pass43_round14.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass43_tests": "20 of 20 pass",
+  "commit": "e9478e41",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

@@ -1,0 +1,26 @@
+PICKAXE AUDIT PASS 43 FINAL CHECK
+STATUS: TEST ONLY - 0 Studio Play frames, no save, no publish
+
+$ python3 -m unittest scripts/test/test_pickaxe_pass43_round01..20
+Ran 20 tests in 0.004s
+OK exit 0
+
+$ python3 -m unittest discover -s scripts/test -p "test_pickaxe*.py"
+Ran 1224 tests in 0.565s
+OK (skipped=223) exit 0
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md exit 0
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK exit 0
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2916 rows exit 0
+
+$ python3 -m unittest discover -s scripts/test
+Ran 6122 tests in 116.195s
+FAILED (failures=9, skipped=1836) exit 1
+0 pass 43 failures; outside lane: 2 count mirror, map pass 26 r1/r2/r3/r20, map pass 4 r6, stamina, world pass 3 r19
+Count mirror not written because the full suite is not green.

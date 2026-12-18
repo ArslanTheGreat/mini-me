@@ -10,5 +10,5 @@
 - **Before fix:** exit 1 (expected fail)
 - **After fix:** exit 0; focused pass 43 `Ran 1 test OK`
 - **Map copies:** synced byte-identical under `projects/hidden-gems` for the changed BETA file.
-- **Commit:** `08b99c7d`
+- **Commit:** `132f6160`
 - **Rules kept:** TEST ONLY, 0 done, no Studio work, no save or publish; clip 8860 shape unchanged; Forge stat-driven one hit at contact frame in range unchanged; R6 C0 only, no RightShoulder.Transform, no R15; no swing pose values changed.
