@@ -149,6 +149,9 @@ local rifts = {}
 
 -- ---------------------------------------------------------------- the build
 local function _corral(parent: Instance, name: string, size: Vector3, at: Vector3, colour: Color3, material: Enum.Material)
+	if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(at) ~= "Vector3" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true
@@ -190,6 +193,9 @@ end
 -- is made. Either way the last call decides what stands in the place, so a frame made by an older
 -- TravelDoors is brought up to the current shape instead of being left alone.
 local function piece(model: Instance, name: string, size: Vector3, at: CFrame, colour: Color3, material: Enum.Material)
+	if typeof(model) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(at) ~= "CFrame" or typeof(colour) ~= "Color3" or typeof(material) ~= "EnumItem" then
+		return nil
+	end
 	local found = model:FindFirstChild(name)
 	if found and not found:IsA("BasePart") then
 		found.Name = name .. "_legacy" -- set aside, never deleted
@@ -215,6 +221,9 @@ local function piece(model: Instance, name: string, size: Vector3, at: CFrame, c
 end
 
 local function buildDoor(holder: Instance, door, index: number, yaw: number)
+	if typeof(holder) ~= "Instance" or type(door) ~= "table" or type(door.key) ~= "string" or type(index) ~= "number" or index ~= index or math.abs(index) == math.huge or type(yaw) ~= "number" or yaw ~= yaw or math.abs(yaw) == math.huge then
+		return nil
+	end
 	-- Adopt: a door with this name is kept and re-shaped, never skipped and never doubled.
 	local model = holder:FindFirstChild("Door_" .. door.key)
 	local fresh = false
@@ -524,6 +533,9 @@ local function sourceId(value): number
 end
 
 local function joinSource(player: Player): (number, string)
+	if typeof(player) ~= "Instance" then
+		return 0, ""
+	end
 	local from, doorKey = 0, ""
 	local ok, data = pcall(function()
 		return player:GetJoinData()
@@ -558,6 +570,9 @@ local function finiteVector(v)
 end
 
 local function placeOnArrival(player: Player, char: Model, layout): boolean
+	if typeof(player) ~= "Instance" then
+		return false
+	end
 	if typeof(char) ~= "Instance" or type(layout) ~= "table" then
 		return false
 	end
@@ -648,11 +663,17 @@ local function optionsFor(door): TeleportOptions
 end
 
 local function nextToken(player: Player): number
+	if typeof(player) ~= "Instance" then
+		return 0
+	end
 	tokens[player] = (tokens[player] or 0) + 1
 	return tokens[player]
 end
 
 local function finish(player: Player, door, reason: string, token: number?)
+	if typeof(player) ~= "Instance" or type(door) ~= "table" or type(reason) ~= "string" then
+		return
+	end
 	if token and tokens[player] ~= token then
 		return
 	end
@@ -667,6 +688,9 @@ end
 local attempt
 
 local function succeed(player: Player, door, token: number?)
+	if typeof(player) ~= "Instance" or type(door) ~= "table" then
+		return
+	end
 	local myToken = token or tokens[player]
 	if not myToken or tokens[player] ~= myToken then
 		return
@@ -720,6 +744,9 @@ function attempt(player: Player, door, count: number, options: TeleportOptions?,
 end
 
 local function travel(player: Player, door)
+	if typeof(player) ~= "Instance" or type(door) ~= "table" then
+		return
+	end
 	local now = os.clock()
 	if lastTry[player] and now - lastTry[player] < Cfg.cooldown then
 		return
@@ -754,6 +781,9 @@ end
 -- Same shape as MineAir: fixed slots, one Heartbeat, nothing created while it runs. The bands turn every
 -- frame (one pivot per door); the brightness step and the hum are read four times a second.
 local function startPortalLoop(holder: Instance)
+	if typeof(holder) ~= "Instance" then
+		return
+	end
 	if workspace:GetAttribute("HG_PortalLoop") then
 		return
 	end

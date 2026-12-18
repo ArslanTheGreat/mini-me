@@ -19,7 +19,9 @@ class T(unittest.TestCase):
             self.assertIn("local okSpeed, speed = pcall(function()", stop, f"{p} stopWalk")
             self.assertIn("return hum.WalkSpeed", stop, f"{p} stopWalk")
             self.assertIn("if okSpeed and type(speed) == \"number\" and speed == speed and speed > 0 and speed ~= math.huge and speed ~= -math.huge then", stop, f"{p} stopWalk")
-            for name, body, saved in (("stopWalk", stop, "savedWalk = speed"), ("watch", watch, "savedWalk = hum.WalkSpeed")):
+            for name, body, saved in (("stopWalk", stop, "savedWalk = speed"), ("watch", watch, "savedWalk = speed")):
+                self.assertIn("local okSpeed, speed = pcall(function()", body, f"{p} {name}")
+                self.assertIn("return hum.WalkSpeed", body, f"{p} {name}")
                 self.assertIn(saved, body, f"{p} {name}")
                 self.assertIn("else\n\t\t\tsavedWalk = FALLBACK_WALK\n\t\tend", body, f"{p} {name}")
                 self.assertLess(body.index(saved), body.index("savedWalk = FALLBACK_WALK"), f"{p} {name}")

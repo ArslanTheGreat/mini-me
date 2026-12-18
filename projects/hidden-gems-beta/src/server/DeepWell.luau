@@ -56,6 +56,9 @@ local function blank()
 end
 
 local function keyOf(player: Player): string
+	if typeof(player) ~= "Instance" then
+		return "dw_0"
+	end
 	return "dw_" .. tostring(player.UserId)
 end
 
@@ -73,6 +76,9 @@ local function copyCollection(src)
 end
 
 local function saveProfile(player: Player)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	local p = profiles[player]
 	if not p or unsafe[player] then return end
 	local data = {
@@ -104,6 +110,9 @@ local function walletShards(player: Player)
 end
 
 local function push(player: Player)
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	local p = profiles[player]
 	if not p then return end
 	p.dust = walletShards(player)
@@ -137,6 +146,9 @@ local function push(player: Player)
 end
 
 function DeepWell.state(player: Player)
+	if typeof(player) ~= "Instance" then
+		return { dust = 0, cost = DeepWell.COST, pityA = 0, pityS = 0, pulls = 0, collection = {} }
+	end
 	local p = profiles[player]
 	if not p then
 		return { dust = 0, cost = DeepWell.COST, pityA = 0, pityS = 0, pulls = 0, collection = {} }
@@ -172,6 +184,9 @@ end
 
 -- One door for every Shards payout that already exists. The wallet owns the number.
 function DeepWell.addDust(player: Player, amount: number)
+	if typeof(player) ~= "Instance" then
+		return 0
+	end
 	local n = if type(amount) == "number" or type(amount) == "string" then tonumber(amount) else nil
 	if n == nil or n ~= n or n == math.huge or n == -math.huge then
 		local p = profiles[player]
@@ -226,6 +241,9 @@ function DeepWell.addDust(player: Player, amount: number)
 end
 
 local function rollRank(rng: Random): string
+	if typeof(rng) ~= "Random" then
+		return "C"
+	end
 	local roll = rng:NextNumber(0, 100)
 	local run = 0
 	-- Pass 16 round 17: guard corrupt RANKS and RATES tables and non-number rates.
@@ -323,6 +341,9 @@ end
 
 -- Pass 4 round 6: one paid pull per player at a time, with a short cooldown after a paid pull.
 local function beginPaidPull(player: Player): (boolean, string?, number?)
+	if typeof(player) ~= "Instance" then
+		return false, "bad player", 0
+	end
 	if busy[player] then
 		return false, "busy", 0
 	end
@@ -367,6 +388,9 @@ end
 
 -- Server-authoritative single pull. Returns the whole result, pity before and after included.
 function DeepWell.pull(player: Player)
+	if typeof(player) ~= "Instance" then
+		return { ok = false, reason = "bad player" }
+	end
 	local p = profiles[player]
 	if not p then
 		return { ok = false, reason = "no profile" }
@@ -437,6 +461,9 @@ end
 
 -- ---------------------------------------------------------------- the portal
 local function part(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material, extra: { [string]: any }?)
+	if typeof(parent) ~= "Instance" or type(name) ~= "string" or typeof(size) ~= "Vector3" or typeof(cf) ~= "CFrame" or typeof(color) ~= "Color3" or typeof(material) ~= "EnumItem" or (extra ~= nil and type(extra) ~= "table") then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Size = size
@@ -584,6 +611,9 @@ local GIRL_TRAITS = {
 }
 
 local function buildGirl(girl): Model?
+	if type(girl) ~= "table" or type(girl.id) ~= "string" then
+		return nil
+	end
 	local look = GIRL_LOOK[girl.id] or {}
 	local trait = GIRL_TRAITS[girl.id] or {}
 	local model = People.build({
