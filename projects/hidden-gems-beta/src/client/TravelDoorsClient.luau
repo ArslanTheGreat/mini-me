@@ -100,6 +100,9 @@ end
 
 local function selectPrompt(prompt)
 	finishPrompt()
+	if prompt ~= nil and typeof(prompt) ~= "Instance" then
+		prompt = nil
+	end
 	selectedPrompt = prompt
 	refreshPrompt()
 end

@@ -50,7 +50,11 @@ function WalletLogic.add(wallet: { [string]: number }, kind: string, amount: num
 		return false, 0
 	end
 	if type(amount) ~= "number" or amount ~= amount or amount == math.huge or amount == -math.huge or amount <= 0 then
-		return false, wallet[kind] or 0
+		local stored = wallet[kind]
+		if type(stored) ~= "number" or stored ~= stored or stored == math.huge or stored == -math.huge or stored < 0 then
+			stored = 0
+		end
+		return false, math.floor(stored)
 	end
 	local current = wallet[kind]
 	if type(current) ~= "number" or current ~= current or current == math.huge or current == -math.huge or current < 0 then
@@ -69,7 +73,11 @@ function WalletLogic.spend(wallet: { [string]: number }, kind: string, amount: n
 		return false, 0
 	end
 	if type(amount) ~= "number" or amount ~= amount or amount == math.huge or amount == -math.huge or amount <= 0 then
-		return false, wallet[kind] or 0
+		local stored = wallet[kind]
+		if type(stored) ~= "number" or stored ~= stored or stored == math.huge or stored == -math.huge or stored < 0 then
+			stored = 0
+		end
+		return false, math.floor(stored)
 	end
 	local current = wallet[kind]
 	if type(current) ~= "number" or current ~= current or current == math.huge or current == -math.huge or current < 0 then

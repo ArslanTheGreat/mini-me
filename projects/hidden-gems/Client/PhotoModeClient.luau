@@ -70,6 +70,9 @@ local function show()
 		end
 		if d.Parent then
 			if record.kind == "distance" then
+				if typeof(record.distance) ~= "EnumItem" then
+					record.distance = Enum.HumanoidDisplayDistanceType.None
+				end
 				d.DisplayDistanceType = record.distance
 			else
 				d.Enabled = true

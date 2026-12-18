@@ -104,7 +104,7 @@ local function holdCamera()
 	_G.HG_CAM_CONN = RunService.RenderStepped:Connect(function()
 		local t = _G.HG_CAM
 		local cam = workspace.CurrentCamera
-		if not t or not cam then
+		if type(t) ~= "table" or typeof(t.pos) ~= "Vector3" or typeof(t.look) ~= "Vector3" or not cam then
 			return
 		end
 		if cam.CameraType ~= Enum.CameraType.Scriptable then

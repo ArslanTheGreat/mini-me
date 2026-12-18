@@ -235,7 +235,8 @@ local function show(text: string)
 	if type(tier) ~= "number" or tier ~= tier or tier == math.huge or tier == -math.huge then
 		tier = 1
 	end
-	tier = math.clamp(math.floor(tier), 1, math.min(#TIER_COLORS, #Config.tierWeights))
+	local tierWeights = if type(Config.tierWeights) == "table" then Config.tierWeights else {}
+	tier = math.clamp(math.floor(tier), 1, math.min(#TIER_COLORS, math.max(1, #tierWeights)))
 	local tierColor = TIER_COLORS[tier]
 	local gradeNames = if type(Config.gradeNames) == "table" then Config.gradeNames else {}
 	local gradeRung = 1
@@ -250,7 +251,7 @@ local function show(text: string)
 
 	title.Text = "Tier " .. tier .. " core"
 	title.TextColor3 = Color3.fromRGB(238, 242, 250)
-	grade.Text = "Grade " .. tostring(gradeText or "I") .. " of " .. tostring(#gradeNames) .. "  -  " .. string.format("tier %d of %d", tier, #Config.tierWeights)
+	grade.Text = "Grade " .. tostring(gradeText or "I") .. " of " .. tostring(#gradeNames) .. "  -  " .. string.format("tier %d of %d", tier, #tierWeights)
 	grade.TextColor3 = gradeColor
 		odds.Text = string.format("1 in %.1f cores", oneIn)
 
