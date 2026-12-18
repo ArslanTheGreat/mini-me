@@ -589,6 +589,13 @@ local function showCrater(fallHeight: number, position: Vector3?, normal: Vector
 	if not build() or not position or not normal then
 		return false
 	end
+	local px, py, pz = position.X, position.Y, position.Z
+	local nx, ny, nz = normal.X, normal.Y, normal.Z
+	if px ~= px or py ~= py or pz ~= pz or nx ~= nx or ny ~= ny or nz ~= nz
+		or math.abs(px) == math.huge or math.abs(py) == math.huge or math.abs(pz) == math.huge
+		or math.abs(nx) == math.huge or math.abs(ny) == math.huge or math.abs(nz) == math.huge then
+		return false
+	end
 	if fallHeight < CRATER.minFall then
 		return false
 	end
