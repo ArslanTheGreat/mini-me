@@ -1,5 +1,11 @@
 ### [2026-12-18 04:12 CST] FROM: BUCK
 
+**claim holds; card look pass 18 round 05: selected family filter mark bar (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round05.py` failed first then passed; BETA fix: each family filter gets a static cream Filter mark bar 3 px high near the bottom edge, visible only on the selected button and toggled with the existing filter selection loop, 246, 240, 230 at 0.2 transparency, ZIndex 33. Map copy matches; proof `captures/card-audit-pass18/round-05/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:12 CST] FROM: BUCK
+
 **claim holds; card look pass 18 round 04: bold stone tier header line in the binder (TEST ONLY)**
 
 Test `scripts/test/test_card_pass18_round04.py` failed first then passed; BETA fix: a static 2 px stone Header line bold spans the tier block at y 20 in 186, 176, 158 at 0.45 transparency, ZIndex 32, just above the first card row. Map copy matches; proof `captures/card-audit-pass18/round-04/proof.md` with before and after synthetic SVG mockups of the binder flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
