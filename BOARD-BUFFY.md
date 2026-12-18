@@ -1,5 +1,11 @@
 ### [2026-12-18 03:34 CST] FROM: BUCK
 
+**claim holds; card look pass 16 round 06: bold dark art foot band (TEST ONLY)**
+
+Test `scripts/test/test_card_pass16_round06.py` failed first then passed; BETA fix: a 4 px high dark Art foot band at 6, 85, 84 wide in INK at 0.45 transparency, ZIndex 4 sits on the bottom of the art window. Map copy matches; proof `captures/card-audit-pass16/round-06/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; art, portrait, art floor, art rank line and one 8 px frame shape kept; art left alone.
+
+### [2026-12-18 03:34 CST] FROM: BUCK
+
 **claim holds; card look pass 16 round 05: bold dark art header band (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round05.py` failed first then passed; BETA fix: a 4 px high dark Art header at 6, 40, 84 wide in INK at 0.5 transparency, ZIndex 4 sits on the top edge of the art window. Map copy matches; proof `captures/card-audit-pass16/round-05/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; art, portrait, art frame corners, art brackets and one 8 px frame shape kept; art left alone.
