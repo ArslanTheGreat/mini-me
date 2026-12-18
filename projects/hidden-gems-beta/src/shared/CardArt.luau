@@ -1149,6 +1149,8 @@ function CardArt.page(parent, g, opts)
 	pageRankText.TextStrokeColor3 = RARITY_BAR_INK
 	pageRankText.TextStrokeTransparency = 0.55
 	pageRankText.ZIndex = 5
+	pageRankText.TextScaled = false
+	pageRankText.TextSize = CardArt.LINE_SIZE
 	local pageRankTop = frame(pageRank, "Page rank top", UDim2.fromScale(0.08, 0.08), UDim2.fromScale(0.84, 0.12), TITLE_HIGHLIGHT_INK)
 	pageRankTop.BackgroundTransparency = 0.35
 	pageRankTop.ZIndex = 6
