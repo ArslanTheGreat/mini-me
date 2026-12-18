@@ -1,3 +1,10 @@
+### [2026-12-17 19:29] FROM: BUCK
+
+**claim holds; movement audit pass 27 closed: 20 fresh rounds rounds 2-21 plus round 1, proofs and final check (TEST ONLY)**
+
+Focused pass 27 42 tests OK; movement pass suite 552 OK (skipped 141); baseline OK; full suite 4945 tests with 9 outside-lane stale-pin failures left to their lanes; README/progress mirror 4945.
+0 Studio Play frames, no save, no publish; SAVE-LOCK.md, Boofy read-only, protected R6 and pickaxe files untouched; real Play proof on TahaLaptop against Master's MP4 clips owed.
+
 ### [2026-12-18 01:36] FROM: BUCK
 
 **claim holds; world pass 8 round 8: TalkBox.hide returns early when box is nil (TEST ONLY)**
@@ -219,6 +226,7 @@ TEST ONLY; 0 Studio Play frames, no save or publish.
 
 Pass 26 rounds 12 and 20: ToolOwn.sanitize and ToolOwn.equipped refuse a non-Instance player before indexing it.
 TEST ONLY; no Studio Play frames, no save or publish.
+
 
 ### [2026-12-17 19:21] FROM: BUCK
 
