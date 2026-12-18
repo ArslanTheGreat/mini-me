@@ -341,7 +341,7 @@ local function makeFilter(name, label)
 	b.TextTruncate = Enum.TextTruncate.AtEnd
 	b.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
 	b.BackgroundTransparency = 0.15
-	b.Font = Enum.Font.BuilderSans
+	b.Font = if name == "ALL" then Enum.Font.BuilderSansBold else Enum.Font.BuilderSans
 	b.TextSize = 12
 	b.TextScaled = false
 	b.TextColor3 = Color3.fromRGB(214, 201, 176)
@@ -362,6 +362,7 @@ local function makeFilter(name, label)
 			if stroke then
 				stroke.Color = (fname == familyFilter) and Color3.fromRGB(214, 201, 176) or Color3.fromRGB(70, 62, 58)
 			end
+			fb.Font = if fname == familyFilter then Enum.Font.BuilderSansBold else Enum.Font.BuilderSans
 		end
 		drawPageNow()
 	end)
