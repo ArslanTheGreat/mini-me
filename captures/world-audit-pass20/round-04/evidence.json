@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 4,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round04.py",
+ "fix": {
+  "RusticLook.lanternString Took five inputs with no guard, did not check the Strings folder, and set light.Parent on a nil pane part.": "RusticLook.lanternString Returns unless the four numbers are finite and parent is an Instance, returns if the folder is nil, and skips a nil pane before the light."
+ }
+}

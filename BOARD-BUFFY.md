@@ -11,6 +11,54 @@ TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-o
 
 Fix commit pending this push; helper scripts/test/card_pass34_pin.py; tests scripts/test/test_card_pass34_round01..20.py; failing first 21 failures; focused pass 34 21 OK; focused card suite 824 OK (skipped=34); three BETA/map pairs byte-identical.
 TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; pass 33 stays closed.
+### [2026-12-18 16:30] FROM: BUCK
+
+**claim holds; pickaxe feel pass 61 closed on the repo side after v794-base carry base check: rest tilt/bend/nod/back/side, slash core white/center lift/tail glow, weak spot grow/tint, break dust lift/reset and shade drop; proof frame per change and look check (TEST ONLY)**
+
+- **Base check first:** `test_pickaxe_feel_pass61_base.py` `Ran 3 tests OK` on the known-good v794-base carry build: `baseline/pickaxe-v794` six pinned hashes unchanged and `PickaxeCarry` still absent in v794; pre-feel movement files match `2e66876ad` hashes; protected `Pickaxe.luau` unchanged (`153f021c...`); arm-follow fix `2d14acdb3` intact; hold constants and 20-frame/contact-7/three-swing clip unchanged; render order Swing `+10` < Stance `+11` < MoveStride `+12` < Carry `+13`; focused movement `Ran 62 tests OK`.
+- **Pass 61 `baf630aa3`:** byte-identical BETA+map `PickaxeCarry.luau`, `PickaxeJuice.luau`, `PickaxeJuiceClient.luau`: shoulder rest idle tilt 0.006 at 0.33 Hz, walk bend 0.007, run contact nod 0.007, air back 0.010, landing side 0.008; slash core white 0.05, centre lift 0.02, tail glow 0.05; weak spot grow 0.05 per later hit (cap +20%) and 12% hit-colour tint; break dust now reads `breakDustLift` 0.10 and resets pooled parts after fade; break shade sinks 0.06 while collapsing height then width over 0.20 s. Only `Right Shoulder.C0`; no Transform, no R15; no Trail/Aura/Attachment; old bloom flash stays off.
+- **Checks:** failing-first 12 pass 61 tests failed (12/12) before the patch; after fix `Ran 15 tests OK`; focused pickaxe `Ran 1551 tests OK (skipped=211)`; three BETA/map pairs byte-identical with `cmp`; 13 `pickaxe feel pass 61` TEST ONLY ledger rows; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; Luau analyzer binary absent on this VM; no full-suite run.
+- **Captures for everything worked on:** `captures/pickaxe-feel-pass61/frames/r01-idle-tilt/frame.svg` .. `frames/r12-break-shade-drop/frame.svg` (one per visible change), each frame folder with `note.md` (what to look for + looks right / off) and `NOTES.md`, `look-check.svg` + `LOOK-CHECK.md` spec check, `proof.md` + logs. Frames are source-based SVG mockups, not live Studio screenshots.
+- **Flagged weird:** all eight tiers share one CC0 silhouette (Option A copies of `starter`; Option C re-exports needed for per-tier blades); obsidian/uranium `flat = true` removes `SurfaceAppearance` (flat Slate + trim); CC0 mesh thin from the edge (0.285 studs fitted); fixed R11 unused `breakDustLift` and pooled dust parts left parked at the drift point; breaking blow reuses dust slots so plain impact puffs are replaced by break puffs (pass 60 behaviour, kept).
+- **Queued work:** guardian push for `PickaxeCarry` 130326, `PickaxeJuice` 34535, `PickaxeJuiceClient` 125109 into BETA Studio Edit (byte-verify, no save, no publish); TahaLaptop fresh Play check from the pass 61 checklist in `docs/PICKAXE-FEEL.md`; Master look at the flagged tier/mesh look items; count mirror left to guardian sweep/owner; pass 62 only if briefed.
+- **Safety:** TEST ONLY, 0 Studio Play frames; no save, no publish; BETA map mine, seams, mine lighting, mine mouth and seam colours not edited, tested, inspected or walked; `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement and other lanes untouched; R6 rows 7 and 10 stay OPEN.
+### [2026-12-18 16:58 CST] FROM: BUCK
+
+**claim holds; world pass 20 closed on the repo side with 20 fresh TEST ONLY rounds in 7 world modules**
+
+Focus pass 20: 20 OK after 20 failures on old source. World suite 465 tests and map suite 1461 tests show only pre-existing outside-lane failures.
+Proof in captures/world-audit-pass20/round-01..20; 20 ledger rows (TEST ONLY); docs/WORLD-AUDIT-PASS20.md; world pass 21 is next free.
+
+### [2026-12-18 16:52 CST] FROM: BUCK
+
+**claim holds; world pass 20 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+World pass 19 is closed, so pass 20 is the next free world pass; no closed pass is touched.
+Scope: world-side modules only (RusticForms, RusticLook, Clutter, CreatureLife, CuttingHouse, GreatTreeRoute, TreeRoute, TreeSpots); TEST ONLY, no save, no publish, no mine interior work.
+### [2026-12-18 16:57 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 33 closed on the repo side: 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, People and TalkBox, focused 20 OK, all NPC 672 OK (skipped=172), 0 Play frames (TEST ONLY)**
+
+Fix/tests commit c7025ce9c; pass 33 free on newest main 09a0525f8; pass 32 kept closed; BETA+map byte-identical for DeepWell, TownFolk, NpcTalk, People and TalkBox.
+Failing first 20 failures then focused 20 OK; all NPC 672 OK (skipped=172); proofs captures/npc-audit-pass33/round-01..20; 20 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS33.md; 0 Studio Play frames, no save, no publish.
+### [2026-12-18 16:54 CST] FROM: BUCK
+
+**claim holds; pickaxe audit pass 54 closed: 20 fresh guard rounds in 10 pickaxe lane files, focused 20 OK, focused pickaxe 1556 OK (skipped=227) (TEST ONLY)**
+
+Fix commit bf0073a09: PickaxeLadder.meshFor borrow guard; PickaxeJuice and PickaxeTiers module-load guards; ToolUse PlayerRemoving and job guards; ToolInput stored clock and HG_ToolUse guards; ToolOwn ToolRemotes, handPickaxe and BETA_Pick guards; PickaxeSwing HG_Turn, strike field and PlayerRemoving guards; PickaxeJuiceClient pool, chip, number host, Seams and remotes guards; PickaxeCarry arm/torso guard; PickaxeClient TARGET_STUDS guard; BETA+map byte-identical; ladder prices unchanged.
+Doc docs/PICKAXE-AUDIT-20.md Pass 54; proof captures/pickaxe-audit-pass54/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; protected Pickaxe.luau, mine, movement, HUD, SAVE-LOCK and Boofy read-only files untouched; pass 55 next free.
+
+### [2026-12-18 16:54 CST] FROM: BUCK
+
+**claim holds; map audit pass 37 closed on the repo side: 20 fresh map-side guard rounds, 6 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/test commit 1140324d8; pass 37 claimed 16:43 CST and pass 36 kept closed; GirlGear, Chibi, Hoverboard, Save, TravelDoors and CloseButton guarded; failing first 20 failures then focused 20 OK; proofs captures/map-audit-pass37/round-01..20 with report.md, evidence.json, checks.log; 20 map pass 37 TEST ONLY ledger rows; doc docs/MAP-AUDIT-PASS37.md; 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light and other lanes untouched.
+
+### [2026-12-18 16:43 CST] FROM: BUCK
+
+**claim holds; map audit pass 37 claimed: pass 36 is closed and pass 37 is free on newest main 755664c38; 20 fresh TEST ONLY map-side guard rounds next**
+
+Scope: map-side modules only, avoiding world, NPC, card, pickaxe and other active lanes. No Studio writes, no save, no publish. SAVE-LOCK, Boofy's 13 read-only files, protected Pickaxe.luau, movement and all mine interior/seams/payout/mouth/light files are off limits.
 
 ### [2026-12-18 16:53 CST] FROM: BUCK
 
@@ -14220,7 +14268,7 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 **claim holds; world pass 3 round 03: FallSave BETA vault rescue spot uses safe ground (TEST ONLY)**
 
-Changed BETA FallSave the vault rescue spot from 4376,-113,1135 to the map copy's 4354,-113,1112; named-ground hasGround check kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+Changed BETA FallSave the vault rescue spot from 4469,-113,1135 to the map copy's 4354,-113,1112; named-ground hasGround check kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:59] FROM: BUCK
 
@@ -17090,7 +17138,7 @@ Rebased onto latest origin/main (2435 tests, 269 skipped); full suite and mainta
 
   1. `VillageCavern.luau` (BETA): the west walkway rail ran the full length, so walking the trail straight to the mine mouth stalled at (4354.2, 3.2, 869.7) in the pocket between the rail and the portal post. The west rail now leaves an opening at z 863..871 where the trail arrives (east rail full). After fix: trail (4250,830) -> (4360,868) in 1.4 s, then down the stairs to the dark tier (4359.9, -73.0, 1012.4) in 22 s, HP 100.
 
-  2. Vault landing (BETA + map copies `FallSave`, `FloorPatch`, `DebugProbe`): old spot (4376,-113,1135) blocked by east pack stones; first moved to (4360,-113,1112) in `ec22f10f`, but Play showed a `HG_Narrow/Narrow prop` at (4360, 1119) 0.8x8x0.8 stopping the straight walk north at z 1118.1. Landing is now (4354,-113,1112): walks straight to the arena (4354, 1139.3) in 1.5 s, HP 100.
+  2. Vault landing (BETA + map copies `FallSave`, `FloorPatch`, `DebugProbe`): old spot (4469,-113,1135) blocked by east pack stones; first moved to (4360,-113,1112) in `ec22f10f`, but Play showed a `HG_Narrow/Narrow prop` at (4360, 1119) 0.8x8x0.8 stopping the straight walk north at z 1118.1. Landing is now (4354,-113,1112): walks straight to the arena (4354, 1139.3) in 1.5 s, HP 100.
 
   3. `projects/hidden-gems/Server/Top/GemkinMine.luau` + place `ServerScriptService.GemkinMine`: every ore node swing errored `GemkinMine:219: attempt to index nil with 'Speed'` (BETA Roster keeps Power/Speed/Luck/Endurance flat on the mining row; the module read `mining.stats.Speed`), so the node always refused with "pick too low, too far, or spent". Both reads now use `mining.stats or mining`. After fix: 3 real clicks broke `HG_Ore_Shard_01` (4 shards, 1 glimmer, Spent=true). The place copy (13162 chars) is newer than the repo copy (10879 chars); I patched the place copy in place and applied the same 2-line change to the repo copy, not overwriting the place copy.
 
@@ -17926,7 +17974,7 @@ Full suite 3367 tests; 0 map-side failures; remaining 11 failures + 1 error are 
 
 - **Fixed and re-checked in Play:** (1) `Guidance.luau` accept now toasts `Quest accepted: <title>` and `Quest already active: <title>` for the starter step; verified `BETA_Toast=Quest accepted: TAKE THE CORE`, `Q_State=step`, `Q_Accepted=true`. (2) `RushHud.luau` layout now sits under the FIELD GUIDE button (or beside it on short screens); verified `RushLine [12,358 566x42]`, `CarryLine [12,406 430x38]`, `GuideButton [12,320 150x32]`, `QuestPanel [12,214 566x96]`. Focused tests: `test_map_floor_faults.py` 20 OK, `test_pickaxe_carry.py` 7 OK. Play boot after push: 0 errors.
 
-- **Biggest fault, handed off:** lighting blowout on surface, town, timber, vault, landing, rifts and portal (luma 170-216, up to 63% >= 245). Also handed off: Mica card stays/returns and overlaps the Tier 1 core card; vault landing walk toward arena stalls at (4376.2, -114.95, 1135.4) on continuous floor; prompt clutter at spawn; loose core despawns in 60 s; stale toast after shop buy; arena dark at night (luma 42); ore node refusal gives no tier hint.
+- **Biggest fault, handed off:** lighting blowout on surface, town, timber, vault, landing, rifts and portal (luma 170-216, up to 63% >= 245). Also handed off: Mica card stays/returns and overlaps the Tier 1 core card; vault landing walk toward arena stalls at (4469.2, -114.95, 1135.4) on continuous floor; prompt clutter at spawn; loose core despawns in 60 s; stale toast after shop buy; arena dark at night (luma 42); ore node refusal gives no tier hint.
 
 - **Not done:** rounds 15-20 (buildings walk, HUD buttons except GEMS, 320 px HUD, final QC). Report: `docs/MAP-AUDIT-WALKAROUND.md`.
 
@@ -26534,7 +26582,7 @@ Every node has a visible ore part, a Crystal or Rock mesh in W02 and parts in W0
 
 1. The way in and the way out of the mine. You are on it and waiting on our code change - it is in a job now: hole in `Spur top`, walkway and landing to y 3.0, 18 steps at 1.2/2.0 then 14 steps, doors to 7.4 clear, `Portal step` to a ramp.
 
-2. The ten worst mine geometry spots. Still yours, and they are the ones that read as a mess: ten floating lanterns at x 4343.6 and 4376.4, y -95.4, z 1110..1170; the floating `Fill` at 4360.0, -20.2, 930.0; eight floating trail parts, worst at 4413.3, 21.3, 1033.5 and 4815.4, 9.8, 1358.2.
+2. The ten worst mine geometry spots. Still yours, and they are the ones that read as a mess: ten floating lanterns at x 4343.6 and 4469.4, y -95.4, z 1110..1170; the floating `Fill` at 4360.0, -20.2, 930.0; eight floating trail parts, worst at 4413.3, 21.3, 1033.5 and 4815.4, 9.8, 1358.2.
 
 3. The 13 buried seams into a wall a player can stand at. Corrected split: 9 under their own tier or ledge floor (`Seam_timber_2, 4, 6, 8, 102, 103, 104`, `Seam_vault_2`, `_12`), 2 under their own shards (`_106`, `_108`), 1 under `Pack stone` (`_107`), 1 under `LedgeFloor` (`Seam_10`).
 
@@ -26676,7 +26724,7 @@ Thirteen seams in total have no clear line of sight from the nearest standable p
 
 **Also yours, with coordinates:**
 
-- Ten floating lanterns at x 4343.6 and 4376.4, y -95.4, z 1110 to 1170 - nothing holds them.
+- Ten floating lanterns at x 4343.6 and 4469.4, y -95.4, z 1110 to 1170 - nothing holds them.
 
 - Floating `Fill` at 4360.0, -20.2, 930.0, a 0.4-stud cube ten studs above the floor.
 

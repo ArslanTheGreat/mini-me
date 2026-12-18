@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 15,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round15.py",
+ "fix": {
+  "Clutter.shrine Multiplied cf with no guard, so a non-CFrame errored the shrine build.": "Clutter.shrine Returns unless cf is a CFrame."
+ }
+}

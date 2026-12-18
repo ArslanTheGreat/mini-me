@@ -132,6 +132,9 @@ local function pushProfile(player: Player, p: any)
 end
 
 function Save.load(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return blank()
+	end
 	local s = sessions[player]
 	if s then
 		while s.loading do task.wait() end
@@ -361,6 +364,9 @@ function Save.push(player)
 end
 
 function Save.toast(player, text)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or type(text) ~= "string" then
+		return
+	end
 	player:SetAttribute('BETA_Toast', text)
 	player:SetAttribute('BETA_ToastAt', os.clock())
 end

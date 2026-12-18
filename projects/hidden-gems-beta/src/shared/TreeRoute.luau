@@ -14,8 +14,11 @@ TreeRoute.stops = {
 }
 
 function TreeRoute.byId(id)
+	if type(id) ~= "string" then
+		return nil
+	end
 	for _, s in ipairs(TreeRoute.stops) do
-		if s.id == id then
+		if type(s) == "table" and s.id == id then
 			return s
 		end
 	end

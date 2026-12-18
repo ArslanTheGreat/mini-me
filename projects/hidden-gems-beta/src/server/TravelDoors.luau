@@ -875,6 +875,10 @@ function Doors.start()
 	local adopted = 0
 	for index, door in ipairs(layout.doors) do
 		local model, fresh = buildDoor(holder, door, index, layout.yaw)
+		if not model then
+			print(string.format("[TravelDoors] skipped door %d: bad door data", index))
+			continue
+		end
 		local prompt = nil
 		for _, candidate in ipairs(model:GetDescendants()) do
 			if candidate:IsA("ProximityPrompt") and candidate.Name == "TravelPrompt" and candidate.Enabled then
@@ -904,6 +908,9 @@ function Doors.start()
 	-- The docs: TeleportInitFailed fires on the server and the client when a request fails and the player does
 	-- not leave. It hands back options made to retry the same destination.
 	TeleportService.TeleportInitFailed:Connect(function(player, result, message, placeId, options)
+		if typeof(player) ~= "Instance" then
+			return
+		end
 		local text = string.format("result=%s placeId=%s message=%s", tostring(result), tostring(placeId), tostring(message))
 		print("[TravelDoors] TeleportInitFailed on the server: " .. player.Name .. " " .. text)
 		player:SetAttribute("BETA_TravelLast", text)

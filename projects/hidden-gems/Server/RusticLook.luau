@@ -73,7 +73,7 @@ local function folder(name, parent)
 end
 
 local function part(name, cf, size, colour, material, parent)
-	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(parent) ~= "Instance" then
+	if type(name) ~= "string" or typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or typeof(colour) ~= "Color3" or (material ~= nil and typeof(material) ~= "EnumItem") or typeof(parent) ~= "Instance" or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
 		return nil
 	end
 	local p = Instance.new("Part")
@@ -791,7 +791,13 @@ local function bellPost(x, z, top, parent)
 end
 
 local function lanternString(x1, x2, z, y, parent)
+	if type(x1) ~= "number" or type(x2) ~= "number" or type(z) ~= "number" or type(y) ~= "number" or typeof(parent) ~= "Instance" or x1 ~= x1 or x2 ~= x2 or z ~= z or y ~= y or math.abs(x1) == math.huge or math.abs(x2) == math.huge or math.abs(z) == math.huge or math.abs(y) == math.huge then
+		return
+	end
 	local g = folder("Strings", parent)
+	if typeof(g) ~= "Instance" then
+		return
+	end
 	part("String post", CFrame.new(x1, y + 2.4, z), Vector3.new(0.4, 7.2, 0.4), P.timberDark, M.WoodPlanks, g)
 	part("String post", CFrame.new(x2, y + 2.4, z), Vector3.new(0.4, 7.2, 0.4), P.timberDark, M.WoodPlanks, g)
 	local span = x2 - x1
@@ -800,6 +806,9 @@ local function lanternString(x1, x2, z, y, parent)
 	for i = 1, count do
 		local px = x1 + (i - 0.5) * (span / count)
 		local pane = part("Hanging lantern", CFrame.new(px, y + 4.9, z), Vector3.new(0.6, 0.8, 0.6), P.glass, M.Glass, g)
+		if not pane then
+			continue
+		end
 		local light = Instance.new("PointLight")
 		light.Color = P.flame
 		light.Brightness = 1.15

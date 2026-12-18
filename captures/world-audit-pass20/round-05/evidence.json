@@ -1,0 +1,10 @@
+{
+ "pass": 20,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "7eed7c328",
+ "test": "scripts/test/test_world_pass20_round05.py",
+ "fix": {
+  "RusticLook.part Checked the field types but not finiteness, so a NaN or infinite CFrame position or size reached the part properties.": "RusticLook.part Also rejects non-finite cf position and size coordinates before creating the part."
+ }
+}

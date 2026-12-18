@@ -465,6 +465,19 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		print("[Swing] no strike row: swing refused")
 		return 0
 	end
+	-- Pass 54 round 12: malformed strike fields must not reach swing state attributes.
+	local strikeDefaults = { frames = 20, contactFrame = 7, contactTime = 7 / 30, followFrame = 12, followTime = 12 / 30, holdFrames = 20, totalFrames = 20 }
+	for field, fallback in pairs(strikeDefaults) do
+		if type(strike[field]) ~= "number" or strike[field] ~= strike[field] or math.abs(strike[field]) == math.huge or strike[field] < 0 then
+			strike[field] = fallback
+		end
+	end
+	if type(strike.name) ~= "string" then
+		strike.name = "swing"
+	end
+	if type(strike.id) ~= "number" then
+		strike.id = stage
+	end
 	local startedWall = workspace:GetServerTimeNow()
 	local state = {
 		kind = swingKind,
@@ -721,9 +734,12 @@ for _, player in ipairs(Players:GetPlayers()) do
 	watchPlayer(player)
 end
 Players.PlayerAdded:Connect(watchPlayer)
-Players.PlayerRemoving:Connect(function(leaving)
-	forget(leaving.Character)
-end)
+-- Pass 54 round 13: a minimal place may not expose PlayerRemoving.
+if Players.PlayerRemoving then
+	Players.PlayerRemoving:Connect(function(leaving)
+		forget(leaving.Character)
+	end)
+end
 
 -- PASS 337: BODY FACES THE AIM. The server accepts the blow along the camera aim vector
 -- (`facing = delta:Dot(aim) > 0.1`), but the R6 root keeps its old facing while standing, so
@@ -800,6 +816,10 @@ function PickaxeSwing.faceAim(character, aim): boolean
 	end
 	local rad = math.rad(deg)
 	local align = root:FindFirstChild("HG_Turn")
+	-- Pass 54 round 11: a non-Instance HG_Turn child must not call :IsA.
+	if align ~= nil and typeof(align) ~= "Instance" then
+		align = nil
+	end
 	if align and align:IsA("AlignOrientation") then
 		align.CFrame = CFrame.Angles(0, rad, 0)
 	end

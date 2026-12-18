@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700">
+  <rect width="1100" height="700" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="20" font-weight="700">Pickaxe feel pass 61 - look check against the pickaxe spec (source truth, mockups)</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">Spec from docs/PICKAXE-SHAPE.md and docs/PICKAXE-FEEL.md; frames are SVG source mockups, not live Studio screenshots.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 82)">
+      <rect width="330" height="270" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">Grip frame - head at -X, butt at +X</text>
+      <g transform="translate(165 110)">
+        <line x1="-120" y1="0" x2="90" y2="0" stroke="#c8c2b4" stroke-width="9" stroke-linecap="round"/>
+        <path d="M-138 0 Q-116 -24 -92 0" fill="none" stroke="#c9c6be" stroke-width="14" stroke-linecap="round"/>
+        <rect x="-40" y="-11" width="66" height="22" rx="8" fill="#7a5a3a"/>
+        <rect x="30" y="-8" width="10" height="16" fill="#d8b35e"/>
+        <circle cx="52" cy="0" r="16" fill="none" stroke="#9aa4b2" stroke-dasharray="4 3"/>
+        <text x="-142" y="-42" fill="#ffd27a">head -X</text>
+        <text x="34" y="-42" fill="#ffd27a">+0.3833*Size.X fist</text>
+        <text x="66" y="36" fill="#9aa4b2">butt +X</text>
+      </g>
+      <text x="12" y="196">CC0 starter MeshPart: curved head, honey wood,</text>
+      <text x="12" y="212">leather grip, thin gold ring, head at -X.</text>
+      <text x="12" y="234">Fitted size 3.300 x 0.285 x 2.225 studs.</text>
+      <text x="12" y="250">MeshId rbxassetid://135832411190704.</text>
+    </g>
+    <g transform="translate(384 82)">
+      <rect width="330" height="270" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">How it should look in hand</text>
+      <g transform="translate(165 100)">
+        <line x1="-40" y1="30" x2="80" y2="30" stroke="#5d6b80" stroke-width="5"/>
+        <line x1="-10" y1="-30" x2="10" y2="30" stroke="#c8c2b4" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-36 -32 Q-6 -58 22 -34" fill="none" stroke="#c9c6be" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="14" cy="26" r="12" fill="#d8b35e" opacity="0.5"/>
+      </g>
+      <text x="12" y="170">Upright in right fist, head above and forward</text>
+      <text x="12" y="186">while swinging; on rest the shaft lies on the</text>
+      <text x="12" y="202">right shoulder top, head above and behind,</text>
+      <text x="12" y="218">hand holds the grip at (1.5, 0.5, -1.32).</text>
+      <text x="12" y="240">R6 only, joint C0 only, no Transform, no R15.</text>
+      <text x="12" y="256">Three-swing pattern: down, left, right.</text>
+    </g>
+    <g transform="translate(744 82)">
+      <rect width="330" height="270" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">Flagged as weird / watch items</text>
+      <text x="12" y="48" fill="#ffb86c">1. All 8 tiers share one silhouette.</text>
+      <text x="12" y="64">steel/titanium/obsidian/void are Option A</text>
+      <text x="12" y="80">copies of starter; only tint/trim differ.</text>
+      <text x="12" y="106" fill="#ffb86c">2. Obsidian/uranium use flat Slate.</text>
+      <text x="12" y="122">flat=true removes SurfaceAppearance, so</text>
+      <text x="12" y="138">head and handle read one flat tone.</text>
+      <text x="12" y="164" fill="#ffb86c">3. Thin side after fit is 0.285 studs.</text>
+      <text x="12" y="180">Edge-on the head reads a plate; normal</text>
+      <text x="12" y="196">for the CC0 0.074-thick mesh.</text>
+      <text x="12" y="222" fill="#8fe3a8">4. Fixed in R11: break dust pooled parts</text>
+      <text x="12" y="238">were left at the drift point; breakDustLift</text>
+      <text x="12" y="254">was unused config.</text>
+    </g>
+    <g transform="translate(24 374)">
+      <rect width="1050" height="290" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="14" y="24" fill="#ffd27a" font-weight="700">Tier look table checked against PickaxeTiers.LOOK (docs/PICKAXE-FEEL.md)</text>
+      <text x="14" y="48">Wood   starter    tint 188,154,112  trim 104,78,52 / 86,64,44     warm oak starter</text>
+      <text x="14" y="68">Stone  starter    tint 148,152,150  trim 92,98,100 / 70,72,70     cool grey stone head</text>
+      <text x="14" y="88">Copper steel      tint 176,116,78   trim 120,78,54 / 78,58,44     first metal, warm copper</text>
+      <text x="14" y="108">Iron   steel      tint 142,148,152  trim 86,92,98 / 62,64,68      cool grey metal</text>
+      <text x="14" y="128">Gold   titanium   tint 176,148,92   trim 118,96,58 / 74,60,42     worn ochre, no bright gold</text>
+      <text x="14" y="148">Crystal titanium  tint 132,156,164  trim 78,102,112 / 54,68,76    pale blue-grey, no neon</text>
+      <text x="14" y="168">Obsidian obsidian tint 54,58,64    trim 82,90,98 / 38,40,44      flat charcoal Slate</text>
+      <text x="14" y="188">Uranium void      tint 132,148,126  trim 78,94,78 / 56,64,54      flat sage Slate</text>
+      <text x="14" y="218">Captures in this folder are source-based mockups of each pass 61 change; live Studio Play look is still owed on TahaLaptop.</text>
+      <text x="14" y="240">Master's note: fresh Play already looked good before pass 61; check the frames for the small additive changes and the flagged items.</text>
+      <text x="14" y="266" fill="#9aa4b2">Mine, mine seams, mine lighting, mine mouth and seam colours were not touched, tested, inspected or walked.</text>
+    </g>
+  </g>
+</svg>
