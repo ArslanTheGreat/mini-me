@@ -48,3 +48,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Added `bindCamera` with a `guideViewportConn` that disconnects the old listener and follows `CurrentCamera`, then runs `fit()` and `placeButton()`, in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round06.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - GuidePanel guards malformed state fields
+
+- **Fault / gap:** A Guide reply with a non-table `state.pages`, `chips` or `owned`, a non-finite `shards`, or a non-string `line` could error in `pageState`, `draw` or `buyFloor` (ipairs, subtraction, `%d`, Color3.fromRGB or the status assignment).
+- **Fix:** Guarded pages and entry shape, clamped bad shards to 0, validated chip RGB channels before Color3, guarded owned, and stringified the reply line in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round07.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.

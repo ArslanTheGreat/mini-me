@@ -197,8 +197,12 @@ local function ask(action, floor)
 end
 
 local function pageState(floor)
-	for _, entry in ipairs(state and state.pages or {}) do
-		if entry.id == floor then
+	local pages = state and state.pages
+	if type(pages) ~= "table" then
+		return nil
+	end
+	for _, entry in ipairs(pages) do
+		if type(entry) == "table" and entry.id == floor then
 			return entry
 		end
 	end
@@ -236,6 +240,9 @@ draw = function()
 		entry.button.Text = string.format("FLOOR %d%s", entry.floor, if open then "" else "  LOCKED")
 	end
 	local shards = state and state.shards or 0
+	if type(shards) ~= "number" or shards ~= shards or shards == math.huge or shards == -math.huge then
+		shards = 0
+	end
 	if not unlocked then
 		note.Text = string.format("Locked. %d Shards opens floor %d for good.", data.price, page)
 		local head = label(list, "Locked", data.name, 16, ink, Enum.Font.BuilderSansBold)
@@ -293,8 +300,25 @@ draw = function()
 		head.Size = UDim2.new(1, -6, 0, HEAD_H)
 		for _, girl in ipairs(row.girls) do
 			order += 1
-			local chipData = state and state.chips and state.chips[girl.id]
-			local held = state and state.owned and state.owned[girl.id] == true
+			local chips = state and state.chips
+			local chipData = nil
+			if type(chips) ~= "table" then
+				chips = nil
+			else
+				chipData = chips[girl.id]
+			end
+			local chipOk = false
+			local chipR, chipG, chipB = 0, 0, 0
+			if type(chipData) == "table" then
+				chipR, chipG, chipB = tonumber(chipData[1]), tonumber(chipData[2]), tonumber(chipData[3])
+				chipOk = chipR ~= nil and chipG ~= nil and chipB ~= nil
+					and chipR == chipR and chipG == chipG and chipB == chipB
+					and chipR ~= math.huge and chipR ~= -math.huge
+					and chipG ~= math.huge and chipG ~= -math.huge
+					and chipB ~= math.huge and chipB ~= -math.huge
+			end
+			local owned = state and state.owned
+			local held = type(owned) == "table" and owned[girl.id] == true
 			local cell = Instance.new("TextButton")
 			cell.Name = girl.id
 			cell.LayoutOrder = order
@@ -309,7 +333,7 @@ draw = function()
 			chip.BorderSizePixel = 0
 			chip.Size = UDim2.fromOffset(12, 12)
 			chip.Position = UDim2.fromOffset(10, (ROW_H - 12) / 2)
-			chip.BackgroundColor3 = if chipData then Color3.fromRGB(chipData[1], chipData[2], chipData[3]) else soft
+			chip.BackgroundColor3 = if chipOk then Color3.fromRGB(chipR, chipG, chipB) else soft
 			chip.Parent = cell
 			corner(chip, 6)
 			local name = label(cell, "Name", tostring(girl.name), 14, ink, Enum.Font.BuilderSansBold)
@@ -343,7 +367,7 @@ buyFloor = function(floor)
 	state = answer.state
 	page = floor
 	draw()
-	note.Text = answer.line or "Unlocked"
+	note.Text = tostring(answer.line or "Unlocked")
 end
 
 closePanel = function()
