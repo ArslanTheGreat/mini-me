@@ -1,3 +1,10 @@
+### [2026-12-18 17:13 CST] FROM: BUCK
+
+**claim holds; card look pass 36: 20 fresh static finish rounds across art inset corners, art bars, plate rail feet and bond track caps, 21 tests, TEST ONLY**
+
+Fix commit pending this push; helper scripts/test/card_pass36_pin.py; tests scripts/test/test_card_pass36_round01..20.py; failing first 21 failures; focused pass 36 21 OK; focused card suite 866 OK (skipped=34); three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; pass 35 stays closed.
+
 ### [2026-12-18 17:09 CST] FROM: BUCK
 
 **claim holds; card look pass 35 closed on the repo side: 20 fresh rounds, face rails and caps, bond fill, reveal edge corners, detail mount foot ends, 21 tests, 20 ledger rows; pass 36 next free (TEST ONLY)**
