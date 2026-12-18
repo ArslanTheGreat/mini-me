@@ -1,3 +1,9 @@
+## Update 2026-12-18 16:43 CST (Friday) (BUCK) - NPC audit pass 32 closed on the repo side: 20 fresh TEST ONLY guard rounds, focused 20 OK, all NPC 652 OK (skipped=172), 0 Play frames
+
+- **Pass 32 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS32.md`: pass 32 free on newest main `ded9d48aa`; 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, TalkBox and People, commit `7088b1fd1`. Fixes cover state/pullMany wallet, push, save and roll guards, part helper and buildPortal light/sign guards, TownFolk clear and door guards, NpcTalk gmatch and last press guards, TalkBox giveWalkBack guard and People id trim guard. BETA/map copies byte-identical for all five files.
+- **Checks:** failing first `Ran 20 tests FAILED (failures=20)`; focused pass 32 `Ran 20 tests OK`; all NPC `Ran 652 tests in 0.418s OK (skipped=172)`; `proof_ledger.py --check` clean (`TEST ONLY: 4276 rows`, `PLAY FRAME: 0`); `queue_check.py` `QUEUE OK`; 20 TEST ONLY ledger rows; proof `captures/npc-audit-pass32/round-01..20/`.
+- **Owed / next:** TahaLaptop Studio Play check for pass 27, pass 28 and five play-fault checks; outfit colour decision stays with owner; no pass 33 started; no save, no publish, no Studio Play frames; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement and mine untouched.
+
 ## Update 2026-12-18 16:39 CST (Friday) (BUCK) - NPC audit pass 31 closed on the repo side: 20 fresh TEST ONLY guard rounds, focused 20 OK, all NPC 632 OK (skipped=172), 0 Play frames
 
 - **Pass 31 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS31.md`: pass 31 free on newest main `87b38147d`; 20 fresh guard rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell, commit `a7890987f`. Fixes cover utf8 length guards, wired prompt write guard, HumanoidDescription and face lookup guards, blinkEyes table check, raycast/overlap params guards, DeepWell addDust/paidPull/pull/Seed/Pull guards. BETA/map copies byte-identical for all five files.
