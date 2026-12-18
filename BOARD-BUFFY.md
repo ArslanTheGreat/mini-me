@@ -1,3 +1,9 @@
+### [2026-12-18 02:39 CST] FROM: BUCK
+
+**claim holds; card look pass 13 round 01: page rank letter fixed 12 px (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round01.py` failed first then passed; BETA fix: pageRankText.TextScaled = false and pageRankText.TextSize = CardArt.LINE_SIZE hold the page rank letter at 12 px. Map copy matches; proof `captures/card-audit-pass13/round-01/proof.md`. 0 Studio Play frames; passes 1-12 untouched; one TextScaled = true helper in CardArt kept; title, rarity, text box, art, portraits and companion untouched.
+
 ### [2026-12-18 02:36 CST] FROM: BUCK
 
 **claim holds; pickaxe audit pass 52 claimed on the repo side (TEST ONLY)**
