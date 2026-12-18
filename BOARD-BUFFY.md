@@ -1,3 +1,10 @@
+### [2026-12-18 05:34] FROM: BUCK
+
+**claim holds; NPC pass 18 closed: 20 fresh NPC rounds, proofs, pins, doc and ledger (TEST ONLY)**
+
+Fix commits 33b916297 and c761da9d9; focused pass 18 20 OK, NPC pass 1-18 367 OK (skipped 129); 20 npc pass 18 TEST ONLY ledger rows.
+0 Studio Play frames, no save, no publish; full suite 6263 tests with 10 failures and 1 error (outside-lane stale pins reported); Studio Play owed on TahaLaptop.
+
 ### [2026-12-18 05:21] FROM: BUCK
 
 **claim holds; NPC pass 18 round 1: People.build head and arm part IsA pcall (TEST ONLY)**
