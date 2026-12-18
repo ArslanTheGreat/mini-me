@@ -85,6 +85,10 @@ PickaxeTiers.CORE_CUT_SECONDS = 2.0
 
 function PickaxeTiers.forPick(pick): any
 	local n = tonumber(pick) or 1
+	-- Pass 23 round 4: a non-finite pick level must read as the first tier, not the top.
+	if n ~= n or math.abs(n) == math.huge then
+		n = 1
+	end
 	local best = PickaxeTiers.tiers[1]
 	for _, tier in ipairs(PickaxeTiers.tiers) do
 		if n >= tier.pick then

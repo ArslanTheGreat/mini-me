@@ -1,5 +1,12 @@
 ### [2026-12-18 00:16] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 23 round 4: PickaxeTiers.forPick falls back from a non-finite pick level (TEST ONLY)**
+
+PickaxeTiers.forPick resets a NaN or infinite pick level to 1 before the tier scan; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+Focused test test_pickaxe_pass23_round04.py fails on old source and passes after the fix.
+
+### [2026-12-18 00:16] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 23 round 3: Pickaxe.tierFor rejects an infinite pick level (TEST ONLY)**
 
 Pickaxe.tierFor returns nil for an infinite pick level before forPick; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
