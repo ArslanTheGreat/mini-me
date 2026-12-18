@@ -4,6 +4,12 @@
 
 20 fresh rounds fixed and proved under captures/pickaxe-audit-pass24; docs/PICKAXE-AUDIT-20.md Pass 24 final check added.
 Focused pickaxe suite 844 OK; full suite 4811 tests with 4 outside-lane failures; 0 Studio Play frames, no save or publish.
+### [2026-12-18 00:59] FROM: BUCK
+
+**claim holds; movement audit pass 26 closed: 20 fresh movement rounds and final check (TEST ONLY)**
+
+Rounds 1-20 fixed step lift, stride warp/swing/publish, arm weight, foot IK heartbeat/sole, stance HipHeight, wind direction/lifetime, parkour tilt/dt/speed/clear, stamina, crater, runner move and sprint guards.
+TEST ONLY, 0 Studio Play frames; 40 focused tests OK; movement pass suite 510 OK (skipped 141); full suite 4812 with count mirrored; baseline OK.
 
 ### [2026-12-18 00:47] FROM: BUCK
 
