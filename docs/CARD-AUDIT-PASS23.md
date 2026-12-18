@@ -54,3 +54,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round06.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7255; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 07 - Page band edge cap
+
+- **Fault / gap:** The page band edge had a foot cap at y 0.955 but no top cap at y 0.04, so the slim edge line read open at the top.
+- **Fix:** Add a static 0.004 x 0.005 stone Page band edge cap at x 0.044, y 0.04, Color3.fromRGB(186, 176, 158) at 0.45, ZIndex 3. Fix commit `3784e05d5`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-07/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round07.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7256; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+

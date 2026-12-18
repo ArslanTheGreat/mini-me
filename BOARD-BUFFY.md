@@ -1,5 +1,12 @@
 ### [2026-12-18 13:55] FROM: BUCK
 
+**claim holds; card look pass 23 round 07: Page band edge cap (TEST ONLY)**
+
+Add a static 0.004 x 0.005 stone Page band edge cap at x 0.044, y 0.04, Color3.fromRGB(186, 176, 158) at 0.45, ZIndex 3. Fix commit `3784e05d5`; BETA and map copies byte-identical.
+Focused test failed first then passed; card suite OK (skipped=34); count mirror 2 OK at 7256; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 13:55] FROM: BUCK
+
 **claim holds; card look pass 23 round 06: Band top cap (TEST ONLY)**
 
 Add a static 3 x 1 rank-colour Band top cap at x 6, y 6, rank colour at 0.4, ZIndex 4. Fix commit `2a0a2d3a1`; BETA and map copies byte-identical.
