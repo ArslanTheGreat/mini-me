@@ -18,6 +18,9 @@ function CloseButton.make(parent: Instance, name: string?, y: number?): TextButt
 	local b = Instance.new("TextButton")
 	b.Name = name or "Close"
 	b.AnchorPoint = Vector2.new(0, 0)
+	if type(y) ~= "number" or y ~= y or math.abs(y) == math.huge then
+		y = CloseButton.INSET
+	end
 	b.Position = UDim2.new(1, -(CloseButton.INSET + CloseButton.W), 0, y or CloseButton.INSET)
 	b.Size = UDim2.fromOffset(CloseButton.W, CloseButton.H)
 	b.BackgroundColor3 = Color3.fromRGB(26, 22, 26)

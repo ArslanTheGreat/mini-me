@@ -135,3 +135,11 @@ Pass 9 of the world / walk-around lane, starting from current main (`247e576e`, 
 - **Test:** `scripts/test/test_world_pass9_round16.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-8:** New: TalkBox invalid WalkSpeed fallback restored; pass 8 never audited TalkBox speed restore.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - CloseButton normalizes non-finite y to INSET
+
+- **Fault / gap:** CloseButton.make passed y straight to UDim2, so a NaN or infinite y placed the close button off screen and made it untappable.
+- **Fix:** make now resets a non-number or non-finite y to CloseButton.INSET before the existing position line, in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass9_round17.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-8:** New: CloseButton y finite guard; pass 8 never touched CloseButton.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
