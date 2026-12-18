@@ -162,8 +162,12 @@ if remote and remote:IsA("RemoteEvent") then
 		elseif payload.family == "Radiant" then
 			RadiantRing.play(payload)
 		end
+		local rawSeconds = payload.seconds
+		if type(rawSeconds) ~= "number" and type(rawSeconds) ~= "string" then
+			rawSeconds = nil
+		end
 		Cinema.play({
-			seconds = finiteNumber(tonumber(payload.seconds), Ultimate.CINEMATIC),
+			seconds = finiteNumber(tonumber(rawSeconds), Ultimate.CINEMATIC),
 			name = payload.name,
 			family = payload.family,
 			done = function()
