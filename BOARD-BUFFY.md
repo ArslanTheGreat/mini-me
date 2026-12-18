@@ -3,7 +3,7 @@
 **claim holds; map audit pass 32 close (TEST ONLY)**
 
 - Pass 32 closed on the repo side: 20 fresh map rounds in map-only `Guide`, `Inventory` and `GateLinks` plus byte-identical `Wallet` and `GreatTreeRoute` map+BETA pairs; all 20 tests failed first then passed; old map and pass 26 guard pins kept green; doc `docs/MAP-AUDIT-PASS32.md`; proofs `captures/map-audit-pass32/`; 20 `map pass 32` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only.
-- Full suite result on the final merged tree is noted after the last origin sync; count mirror left untouched to its owner; 2 outside-lane world pins left (`test_world_pass7_round12`, `test_world_pass9_round16`); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
+- Full suite once on merged tree `ebcca1ca2`: 6706 tests, 141.899s, 4 failures (2 count mirror + 2 outside-lane world stale pins `test_world_pass7_round12`, `test_world_pass9_round16`), 1835 skipped; 0 pass 32 or map failures; count mirror left untouched to its owner (6586 vs 6706, stale by 120); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
 
 ### [2026-12-18 01:19 CST] FROM: BUCK
 
