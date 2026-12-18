@@ -1030,6 +1030,9 @@ function CardArt.draw(parent, g, opts)
 	local frameRailFootLeft = frame(root, "Frame rail foot left", UDim2.fromOffset(3, 125), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
 	frameRailFootLeft.BackgroundTransparency = 0.65
 	frameRailFootLeft.ZIndex = 2
+	local frameRailFootRight = frame(root, "Frame rail foot right", UDim2.fromOffset(91, 125), UDim2.fromOffset(2, 1), Color3.fromRGB(186, 176, 158))
+	frameRailFootRight.BackgroundTransparency = 0.65
+	frameRailFootRight.ZIndex = 2
 	local frameTopLip = frame(root, "Frame top lip", UDim2.fromOffset(15, 4), UDim2.fromOffset(66, 1), Color3.fromRGB(186, 176, 158))
 	frameTopLip.BackgroundTransparency = 0.5
 	frameTopLip.ZIndex = 2
