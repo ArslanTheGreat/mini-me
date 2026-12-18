@@ -537,7 +537,8 @@ end
 local function swingGap(): number
 	local tool = toolOnCharacter()
 	local fromTool = tool and tool:GetAttribute("Cooldown")
-	if type(fromTool) == "number" and fromTool > 0 then
+	-- Pass 43 round 1: an infinite tool Cooldown must not freeze the swing gap.
+	if type(fromTool) == "number" and fromTool == fromTool and fromTool > 0 and math.abs(fromTool) ~= math.huge then
 		return fromTool
 	end
 	local record = PickaxeTiers.forPick(pickTier())
