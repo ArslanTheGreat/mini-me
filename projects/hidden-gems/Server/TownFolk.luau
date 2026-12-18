@@ -380,7 +380,14 @@ local function cacheDoors()
 		end)
 		if okPart and isPart then
 			-- Pass 17 round 5: reject a non-string door Name before lowering it.
-			local rawName = d.Name
+			-- Pass 23 round 18: guard the door Name read inside pcall.
+			local okDoorName, rawName = pcall(function()
+				local rawName = d.Name
+				return rawName
+			end)
+			if not okDoorName then
+				rawName = nil
+			end
 			if type(rawName) == "string" then
 				local label = string.lower(rawName)
 				if string.find(label, "door", 1, true) then
@@ -687,7 +694,16 @@ function TownFolk.start()
 		if not model then
 			continue
 		end
-		model.Parent = holder
+		-- Pass 23 round 19: guard attaching the built person to the TownFolk folder inside pcall.
+		local okAttach = pcall(function()
+			model.Parent = holder
+		end)
+		if not okAttach then
+			pcall(function()
+				model:Destroy()
+			end)
+			continue
+		end
 		-- Pass 14 round 8: only read a table look target, so a malformed cfg.look is ignored, not an error.
 		local safeLook = if type(cfg.look) == "table" then cfg.look else nil
 		local lookX = safeLook and safeLook.X

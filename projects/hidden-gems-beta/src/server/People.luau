@@ -573,7 +573,10 @@ function People.stand(model: Model, home: CFrame)
 		root = nil
 	end
 	if root then
-		root.Anchored = true
+		-- Pass 23 round 13: guard the stander root Anchored write inside pcall.
+		pcall(function()
+			root.Anchored = true
+		end)
 	end
 	for _, d in ipairs(model:GetDescendants()) do
 		-- Pass 17 round 4: guard the descendant IsA check inside pcall.
@@ -735,7 +738,10 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	}
 	untrack(model)
 	table.insert(tracked, entry)
-	humanoid:MoveTo(path[entry.index])
+	-- Pass 23 round 14: guard the first walker MoveTo call inside pcall.
+	pcall(function()
+		humanoid:MoveTo(path[entry.index])
+	end)
 	entry.moving = true
 	return entry
 end
@@ -749,7 +755,14 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	entry.clock = entry.clock + dt
 	blinkEyes(entry)
 	local rootPos = nil
-	if entry.root and entry.root.Parent then
+	-- Pass 23 round 15: guard the idle root Parent read inside pcall.
+	local okRootAlive, rootAlive = pcall(function()
+		if entry.root and entry.root.Parent then
+			return true
+		end
+		return false
+	end)
+	if okRootAlive and rootAlive then
 		-- Pass 19 round 2: read the root Position inside pcall.
 		local okPos, pos = pcall(function()
 			return entry.root.Position
@@ -965,7 +978,14 @@ RunService.Heartbeat:Connect(function(dt)
 		end
 		local nearest, best = nil, 1e9
 		for _, player in ipairs(Players:GetPlayers()) do
-			local ch = player.Character
+			-- Pass 23 round 17: guard the player Character read inside pcall.
+			local okChar, ch = pcall(function()
+				local ch = player.Character
+				return ch
+			end)
+			if not okChar then
+				ch = nil
+			end
 			-- Pass 15 round 8: reject a non-Instance character before searching for the root.
 			if ch ~= nil and typeof(ch) ~= "Instance" then
 				ch = nil
@@ -1103,7 +1123,10 @@ RunService.Heartbeat:Connect(function(dt)
 								if flatUnit then
 									local here = anchor
 									local step = Vector3.new(here.X + flatUnit.X * 4, target.Y + 2.6, here.Z + flatUnit.Z * 4)
-									entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))
+									-- Pass 23 round 16: guard the stuck teleport CFrame write inside pcall.
+									pcall(function()
+										entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))
+									end)
 									pcall(function()
 										entry.humanoid:MoveTo(target)
 									end)

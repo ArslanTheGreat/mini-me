@@ -369,7 +369,14 @@ function NpcTalk.start()
 	if type(NpcTalk.HOLD_SECONDS) ~= "number" or NpcTalk.HOLD_SECONDS ~= NpcTalk.HOLD_SECONDS or math.abs(NpcTalk.HOLD_SECONDS) == math.huge or NpcTalk.HOLD_SECONDS <= 0 then
 		NpcTalk.HOLD_SECONDS = 25
 	end
-	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
+	-- Pass 23 round 07: guard the existing remote lookup inside pcall.
+	local okRemoteFind, remote = pcall(function()
+		local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
+		return remote
+	end)
+	if not okRemoteFind then
+		remote = nil
+	end
 	-- Pass 18 round 15: guard the existing remote IsA check inside pcall.
 	local okRemote, isRemote = pcall(function()
 		return remote:IsA("RemoteEvent")
@@ -411,9 +418,14 @@ function NpcTalk.start()
 						return said:IsA("StringValue")
 					end)
 					if said and okSaid and isSaid then
-						said.Value = ""
+						-- Pass 23 round 12: guard the said clear inside pcall.
+						pcall(function()
+							said.Value = ""
+						end)
 					end
-					previous.who:SetAttribute("HG_TalkHold", nil)
+					pcall(function()
+						previous.who:SetAttribute("HG_TalkHold", nil)
+					end)
 				end
 				last[player] = nil
 			end)
@@ -430,9 +442,14 @@ function NpcTalk.start()
 							return said:IsA("StringValue")
 						end)
 						if said and okSaid and isSaid then
-							said.Value = ""
+							-- Pass 23 round 11: guard the said clear inside pcall.
+							pcall(function()
+								said.Value = ""
+							end)
 						end
-						previous.who:SetAttribute("HG_TalkHold", nil)
+						pcall(function()
+							previous.who:SetAttribute("HG_TalkHold", nil)
+						end)
 					end
 					last[player] = nil
 				end
@@ -541,13 +558,28 @@ function NpcTalk.start()
 				prompts += 1
 			end
 			totalPrompts += 1
-			prompt.ActionText = "Talk"
-			prompt.ObjectText = NpcTalk.PROMPT
-			prompt.HoldDuration = 0
-			prompt.MaxActivationDistance = NpcTalk.REACH
-			prompt.RequiresLineOfSight = false
-			prompt.KeyboardKeyCode = Enum.KeyCode.E
-			prompt.Enabled = true
+			-- Pass 23 round 09: guard each prompt property write inside pcall.
+			pcall(function()
+				prompt.ActionText = "Talk"
+			end)
+			pcall(function()
+				prompt.ObjectText = NpcTalk.PROMPT
+			end)
+			pcall(function()
+				prompt.HoldDuration = 0
+			end)
+			pcall(function()
+				prompt.MaxActivationDistance = NpcTalk.REACH
+			end)
+			pcall(function()
+				prompt.RequiresLineOfSight = false
+			end)
+			pcall(function()
+				prompt.KeyboardKeyCode = Enum.KeyCode.E
+			end)
+			pcall(function()
+				prompt.Enabled = true
+			end)
 
 			lastLineFor(model)
 
@@ -572,14 +604,23 @@ function NpcTalk.start()
 						local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge
 						if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then
 							last[player] = nil
-							said.Value = ""
-							model:SetAttribute("HG_TalkHold", nil)
+							-- Pass 23 round 10: guard the second-press close writes inside pcall.
+							pcall(function()
+								said.Value = ""
+							end)
+							pcall(function()
+								model:SetAttribute("HG_TalkHold", nil)
+							end)
 							pcall(function()
 								remote:FireClient(player, displayName, {})
 							end)
-							model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1)
+							pcall(function()
+								model:SetAttribute("HG_TalkClosed", safeCount(model:GetAttribute("HG_TalkClosed")) + 1)
+							end)
 							closed += 1
-							workspace:SetAttribute("HG_TalkClosed", closed)
+							pcall(function()
+								workspace:SetAttribute("HG_TalkClosed", closed)
+							end)
 							return
 						end
 						if previous and previous.who and previous.who ~= model and previous.who.Parent then
@@ -658,8 +699,11 @@ function NpcTalk.start()
 			wiredPrompts[prompt] = nil
 		end
 	end
-	workspace:SetAttribute("HG_TalkPrompts", totalPrompts)
-	workspace:SetAttribute("HG_TalkClosed", closed)
+	-- Pass 23 round 08: guard the workspace talk attribute writes inside pcall.
+	pcall(function()
+		workspace:SetAttribute("HG_TalkPrompts", totalPrompts)
+		workspace:SetAttribute("HG_TalkClosed", closed)
+	end)
 	NpcTalk.dressed = dressed
 	started = true
 	print(string.format("[NpcTalk] %d people have a Talk prompt, %d prompts made, %d lines at most",

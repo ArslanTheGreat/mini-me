@@ -709,11 +709,36 @@ end
 
 -- A short, warm pulse on the portal so a player at 50 Shards sees where to walk.
 function DeepWell.pulse()
-	local portal = workspace:FindFirstChild("DeepWellPortal")
+	-- Pass 23 round 20: guard the portal and face lookups inside pcall.
+	local okPortal, portal = pcall(function()
+		local portal = workspace:FindFirstChild("DeepWellPortal")
+		return portal
+	end)
+	if not okPortal then
+		portal = nil
+	end
 	if not portal then return end
-	local face = portal:FindFirstChild("Portal face")
-	local beam = portal:FindFirstChild("Portal beam")
-	local _light = face and face:FindFirstChild("PortalGlow")
+	local okFace, face = pcall(function()
+		local face = portal:FindFirstChild("Portal face")
+		return face
+	end)
+	if not okFace then
+		face = nil
+	end
+	local okBeam, beam = pcall(function()
+		local beam = portal:FindFirstChild("Portal beam")
+		return beam
+	end)
+	if not okBeam then
+		beam = nil
+	end
+	local okLight, _light = pcall(function()
+		local _light = face and face:FindFirstChild("PortalGlow")
+		return _light
+	end)
+	if not okLight then
+		_light = nil
+	end
 	local rings = {}
 	-- Pass 22 round 19: guard the portal child scan inside pcall.
 	local okChildren, children = pcall(function()
