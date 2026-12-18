@@ -1,3 +1,10 @@
+### [2026-12-18 17:31] FROM: BUCK
+
+**claim holds; main pickaxe feel passes 61-64 and card/NPC files pushed into BETA Studio Edit byte-exact while Play stayed running**
+
+Pushed 12 files to Edit (place 102583151469622), read back byte-exact: PickaxeCarry 131702 B, PickaxeJuice 35822 B, PickaxeJuiceClient 141279 B, CardArt 116374 B, GirlCardsClient 122754 B, GirlCompanions 31781 B, TalkBox 26719 B, NpcTalk 38376 B, People 50530 B, TownFolk 30296 B, DeepWell 47063 B, Guidance 39340 B; protected Pickaxe.luau left untouched (Edit 18367 B vs main 18789 B); ToolMeshes still 5; Play never stopped; no save, no publish; BETA saved v828, published v681; TEST ONLY.
+Origin merged first keeping both sides (map audit pass 40); count mirror 8286 (2 OK), board/queue/push/map-audit/ledger tests 37 OK (skipped 12), queue_check QUEUE OK, proof_ledger --check clean PLAY FRAME 0 / PC ONLY 4 / TEST ONLY 4808; mine, SAVE-LOCK, Boofy read-only files and movement untouched; Master fresh Play check of pickaxe feel 61-64, card 36/37 and NPC 36/37 owed.
+
 ### [2026-12-18 17:26 CST] FROM: BUCK
 
 **claim holds; map audit pass 40 closed on the repo side: 20 fresh map-side guard rounds, 12 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
