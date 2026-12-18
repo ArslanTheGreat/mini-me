@@ -270,7 +270,7 @@ function NpcTalk.start()
 		end)
 	end
 
-	local dressed, prompts = 0, 0
+	local dressed, prompts, totalPrompts = 0, 0, 0
 	for _, model in ipairs(workspace:GetDescendants()) do
 		if isPerson(model) then
 			model:SetAttribute("HG_TalkDressed", true)
@@ -298,6 +298,7 @@ function NpcTalk.start()
 				prompt.Parent = model
 				prompts += 1
 			end
+			totalPrompts += 1
 			prompt.ActionText = "Talk"
 			prompt.ObjectText = NpcTalk.PROMPT
 			prompt.HoldDuration = 0
@@ -347,7 +348,7 @@ function NpcTalk.start()
 			dressed += 1
 		end
 	end
-	workspace:SetAttribute("HG_TalkPrompts", prompts)
+	workspace:SetAttribute("HG_TalkPrompts", totalPrompts)
 	workspace:SetAttribute("HG_TalkClosed", closed)
 	NpcTalk.dressed = dressed
 	started = true

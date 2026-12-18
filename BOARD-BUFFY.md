@@ -25,6 +25,11 @@ R6 C0 only, gait R3 and locked baseline untouched, TEST ONLY, 0 Studio Play fram
 
 MovePose.shortest/turnToward sanitize bad endpoints; cadenceFor/gaitPhase sanitize bad speed, phase and distance; tests first.
 R6 C0 only, gait R3 and locked baseline untouched, TEST ONLY, 0 Studio Play frames.
+**claim holds; NPC audit pass 9 rounds 10-13: TownFolk placement guards and NpcTalk prompt count**
+
+TownFolk clearAt, clearOfDoors and farFromOccupied reject bad transparency, destroyed doors and malformed spots; NpcTalk re-start counts all talk prompts.
+BETA and map copies byte-identical; TEST ONLY, 0 Play frames.
+
 ### [2026-12-18 02:07] FROM: BUCK
 
 **claim holds; Pickaxe audit pass 30 round 20: PickaxeClient equip log Handle check**

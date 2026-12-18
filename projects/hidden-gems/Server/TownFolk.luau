@@ -313,8 +313,11 @@ local function clearAt(x: number, y: number, z: number): boolean
 	params.FilterDescendantsInstances = { workspace:FindFirstChild("TownFolk") }
 	local parts = workspace:GetPartBoundsInBox(CFrame.new(x, y + 2.8, z), Vector3.new(4.2, 4.8, 4.2), params)
 	for _, part in ipairs(parts) do
-		if part:IsA("BasePart") and (part.CanCollide or part.Transparency < 1) then
-			return false
+		if part:IsA("BasePart") then
+			local tr = part.Transparency
+			if part.CanCollide or type(tr) ~= "number" or tr ~= tr or math.abs(tr) == math.huge or tr < 1 then
+				return false
+			end
 		end
 	end
 	return true
@@ -348,11 +351,17 @@ end
 
 local function clearOfDoors(x: number, z: number): boolean
 	for _, d in ipairs(doors) do
-		local dx, dz = d.Position.X - x, d.Position.Z - z
-		local span = math.max(d.Size.X, d.Size.Z)
-		local clear = math.max(4.5, span * 0.5 + 1.5)
-		if dx * dx + dz * dz < math.max(20.25, clear * clear) then
-			return false
+		if d and d.Parent and d.Position and d.Size then
+			local dx, dz = d.Position.X - x, d.Position.Z - z
+			local span = math.max(d.Size.X, d.Size.Z)
+			if type(dx) == "number" and type(dz) == "number" and dx == dx and dz == dz
+				and math.abs(dx) ~= math.huge and math.abs(dz) ~= math.huge
+				and type(span) == "number" and span == span and math.abs(span) ~= math.huge then
+				local clear = math.max(4.5, span * 0.5 + 1.5)
+				if dx * dx + dz * dz < math.max(20.25, clear * clear) then
+					return false
+				end
+			end
 		end
 	end
 	return true
@@ -362,10 +371,14 @@ local MIN_SPOT = 10
 
 local function farFromOccupied(x: number, z: number, occupied: { any }): boolean
 	for _, spot in ipairs(occupied or {}) do
-		local dx = x - spot.x
-		local dz = z - spot.z
-		if dx * dx + dz * dz < MIN_SPOT * MIN_SPOT then
-			return false
+		if type(spot) == "table" and type(spot.x) == "number" and type(spot.z) == "number"
+			and spot.x == spot.x and spot.z == spot.z
+			and math.abs(spot.x) ~= math.huge and math.abs(spot.z) ~= math.huge then
+			local dx = x - spot.x
+			local dz = z - spot.z
+			if dx * dx + dz * dz < MIN_SPOT * MIN_SPOT then
+				return false
+			end
 		end
 	end
 	return true
