@@ -1,0 +1,18 @@
+{
+  "pass": 42,
+  "round": 1,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MineLifeClient.startStrike refuses a non-Instance CurrentCamera",
+  "fault": "MineLifeClient.startStrike read CFrame.LookVector from a non-Instance workspace.CurrentCamera.",
+  "fix": "startStrike clears a non-Instance CurrentCamera to nil before the rawAim look vector read.",
+  "new_vs_earlier_passes": "New in pass 42: pass 40 rounds 2 and 3 guarded screenWidth, bindHintCamera and cameraReport; startStrike was still unguarded.",
+  "test": "scripts/test/test_pickaxe_pass42_round01.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass42_tests": "20 of 20 pass",
+  "commit": "38e7d9d1",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

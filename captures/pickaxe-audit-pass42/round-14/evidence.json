@@ -1,0 +1,18 @@
+{
+  "pass": 42,
+  "round": 14,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeJuiceClient.flash refuses a non-Color3 colour",
+  "fault": "PickaxeJuiceClient.flash wrote a non-Color3 colour straight to ball.Color.",
+  "fix": "flash falls back to profileNow().glow when typeof(colour) is not Color3.",
+  "new_vs_earlier_passes": "New in pass 42: pass 34 and pass 39 guarded flashSeconds, flashSize and at; colour was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass42_round14.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass42_tests": "20 of 20 pass",
+  "commit": "dd181589",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

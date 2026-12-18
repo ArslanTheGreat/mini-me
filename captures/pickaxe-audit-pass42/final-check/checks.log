@@ -1,0 +1,64 @@
+PICKAXE AUDIT PASS 42 FINAL CHECK
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; 0 Studio Play frames
+FIX: 38e7d9d1 (round 1), dd181589 (rounds 2-20)
+
+$ pass42
+----------------------------------------------------------------------
+Ran 20 tests in 0.010s
+
+OK
+
+$ pickaxe suite
+----------------------------------------------------------------------
+Ran 1204 tests in 0.563s
+
+OK (skipped=223)
+
+$ baseline verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+exit=0
+
+$ queue_check
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+exit=0
+
+$ proof_ledger --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2886 rows
+exit=0
+
+$ map cmp
+identical: Server/PhysicalMining.luau
+identical: Server/MineLife.luau
+identical: Server/OreNodes.luau
+identical: Client/PickaxeJuiceClient.luau
+identical: Server/ToolUse.luau
+identical: Client/ToolInput.luau
+identical: Client/MineLifeClient.luau
+
+$ full suite
+Ran 6042 tests in 115.254s
+FAILED (failures=16, skipped=1836) exit 1
+0 pass 42 failures.
+Outside-lane failures (reported, not edited):
+- test_count_mirror.CountMirror.test_feed_mirrors_the_real_suite
+- test_count_mirror.CountMirror.test_readme_mirrors_the_real_suite
+- test_map_pass25_round19.MapPass25Round19.test_place_on_arrival_char_layout_guard
+- test_map_pass25_round20.MapPass25Round20.test_start_layout_config_guard
+- test_map_pass26_round1.MapPass26Round1.test_rush_pay_config_guard
+- test_map_pass26_round2.MapPass26Round2.test_tier_by_id_table_guard
+- test_map_pass26_round20.MapPass26Round20.test_close_single_publish
+- test_map_pass26_round3.MapPass26Round3.test_paid_player_and_tier_guard
+- test_map_pass3_round3.MapPass3Round3.test_all_three_places_share_the_fixed_door_builder
+- test_movement_pass37_round12.MovementPass37Round12Test.test_round_guards
+- test_movement_pass37_round18.MovementPass37Round18Test.test_round_guards
+- test_movement_pass37_round19.MovementPass37Round19Test.test_round_guards
+- test_movement_pass37_round20.MovementPass37Round20Test.test_round_guards
+- test_npc_pass9_round02.NpcPass9Round02.test_non_model_refused
+- test_stamina.StaminaTest.test_bar_is_its_own_script_and_floats_at_plan_geometry
+- test_world_pass3_round19.TalkBoxViewportTest.test_viewport_width_and_height_are_finite
+
+After rebase onto 875a7ea9 (NPC pass 16 close):
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2906 rows
+exit=0

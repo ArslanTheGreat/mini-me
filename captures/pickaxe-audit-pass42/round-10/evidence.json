@@ -1,0 +1,18 @@
+{
+  "pass": 42,
+  "round": 10,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.strike ore landing refuses a non-Instance character",
+  "fault": "PhysicalMining.strike ore hit landing called nd:FindFirstChild on a non-Instance player.Character.",
+  "fix": "The ore landing path clears a non-Instance nd to nil before the HumanoidRootPart lookup.",
+  "new_vs_earlier_passes": "New in pass 42: earlier ore paths guarded the root class; the character Instance type was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass42_round10.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass42_tests": "20 of 20 pass",
+  "commit": "dd181589",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}

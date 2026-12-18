@@ -1,0 +1,18 @@
+{
+  "pass": 42,
+  "round": 16,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolInput.showSpyglass refuses a non-Instance fallback camera",
+  "fault": "ToolInput.showSpyglass read FieldOfView from a non-Instance fallback workspace.CurrentCamera.",
+  "fix": "showSpyglass clears a non-Instance cam to nil before writing FieldOfView.",
+  "new_vs_earlier_passes": "New in pass 42: pass 36 round 18 guarded the first camera read; the restore fallback was not guarded.",
+  "test": "scripts/test/test_pickaxe_pass42_round16.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass42_tests": "20 of 20 pass",
+  "commit": "dd181589",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
