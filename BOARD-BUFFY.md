@@ -1,5 +1,12 @@
 ### [2026-12-18 14:11] FROM: BUCK
 
+**claim holds; card look pass 24 round 15: Reveal name plate rail bottom (TEST ONLY)**
+
+Fault: The reveal name plate had outer edge lines but no quiet inner rail at the bottom, so the name field read open at its base. Fix: Add a static Reveal name plate rail bottom inside cinemaNamePlate at 2 px left inset, 3 px up from the bottom, size width - 4 x 1, Color3.fromRGB(186, 176, 158) at 0.75, ZIndex 40.
+Test `scripts/test/test_card_pass24_round15.py` failed first then passed; focused card suite Ran 606 tests OK (skipped=34); count mirror 2 OK at 7285; BETA and map copies byte-identical; fix commit `4a86507c1`.
+
+### [2026-12-18 14:11] FROM: BUCK
+
 **claim holds; card look pass 24 round 14: Reveal name plate rail top (TEST ONLY)**
 
 Fault: The reveal name plate had outer edge lines but no quiet inner rail at the top, so the name field read open inside the frame. Fix: Add a static Reveal name plate rail top inside cinemaNamePlate at 2 px inset, size width - 4 x 1, Color3.fromRGB(186, 176, 158) at 0.75, ZIndex 40.
