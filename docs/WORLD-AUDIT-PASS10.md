@@ -63,3 +63,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round07.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: non-table opts guard; pass 8 round 7 only fixed the seconds clamp and pass 9 round 11 only fixed the playing flag reset.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - CloseButton.make rejects a non-string or empty name
+
+- **Fault / gap:** `b.Name = name or "Close"` accepted a number, table or empty string from any panel caller, which errored or replaced the close button name.
+- **Fix:** `CloseButton.make` now normalizes `name` to `"Close"` when `type(name) ~= "string" or name == ""` before assigning `b.Name`, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round08.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: CloseButton name type guard; passes 1-9 never touched shared/CloseButton.luau.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

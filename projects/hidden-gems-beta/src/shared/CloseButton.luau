@@ -16,7 +16,10 @@ CloseButton.INSET = 6
 -- leaves it out and gets the top right corner.
 function CloseButton.make(parent: Instance, name: string?, y: number?): TextButton
 	local b = Instance.new("TextButton")
-	b.Name = name or "Close"
+	if type(name) ~= "string" or name == "" then
+		name = "Close"
+	end
+	b.Name = name
 	b.AnchorPoint = Vector2.new(0, 0)
 	if type(y) ~= "number" or y ~= y or math.abs(y) == math.huge then
 		y = CloseButton.INSET
