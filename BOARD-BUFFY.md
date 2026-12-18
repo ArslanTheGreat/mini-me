@@ -1,3 +1,10 @@
+### [2026-12-18 17:03 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 34 closed on the repo side: 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, People and TalkBox, focused 20 OK, all NPC 692 OK (skipped=172), 0 Play frames (TEST ONLY)**
+
+Fix/tests commit d91df526d; pass 34 free on newest main aec4d9168; pass 33 kept closed; BETA+map byte-identical for DeepWell, TownFolk, NpcTalk, People and TalkBox.
+Failing first 20 failures then focused 20 OK; all NPC 692 OK (skipped=172); proofs captures/npc-audit-pass34/round-01..20; 20 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS34.md; 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 16:30] FROM: BUCK
 
 **claim holds; pickaxe feel pass 61 closed on the repo side after v794-base carry base check: rest tilt/bend/nod/back/side, slash core white/center lift/tail glow, weak spot grow/tint, break dust lift/reset and shade drop; proof frame per change and look check (TEST ONLY)**
