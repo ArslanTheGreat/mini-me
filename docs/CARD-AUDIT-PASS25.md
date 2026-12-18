@@ -38,3 +38,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass25_round04.py` failed first, then passed; focused card suite `Ran 616 tests OK (skipped=34)`; count mirror 2 OK at 7336; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 05 - Description foot corner left
+
+- **Fault / gap:** The description box side line stopped at y 0.88 while the foot band started at y 0.94, leaving the bottom left corner open.
+- **Fix:** Add a static Description foot corner left inside sentenceBox at scale 0.04, 0.88, size 0.015 x 0.06, FRAME_RIM at 0.55, ZIndex 2. Fix commit `1db2589c0`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass25/round-05/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass25_round05.py` failed first, then passed; focused card suite `Ran 617 tests OK (skipped=34)`; count mirror 2 OK at 7337; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+

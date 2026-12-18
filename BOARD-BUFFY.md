@@ -1,5 +1,12 @@
 ### [2026-12-18 14:35] FROM: BUCK
 
+**claim holds; card look pass 25 round 05: Description foot corner left (TEST ONLY)**
+
+Fault: The description box side line stopped at y 0.88 while the foot band started at y 0.94, leaving the bottom left corner open. Fix: Add a static Description foot corner left inside sentenceBox at scale 0.04, 0.88, size 0.015 x 0.06, FRAME_RIM at 0.55, ZIndex 2.
+Test `scripts/test/test_card_pass25_round05.py` failed first then passed; focused card suite Ran 617 tests OK (skipped=34); count mirror 2 OK at 7337; BETA and map copies byte-identical; fix commit `1db2589c0`.
+
+### [2026-12-18 14:35] FROM: BUCK
+
 **claim holds; card look pass 25 round 04: Text box base corner right (TEST ONLY)**
 
 Fault: The text box right line ended at x 88 while the base line ended at x 86, leaving a notch at the bottom right corner. Fix: Add a static 2 x 1 stone Text box base corner right at x 86, y 131, Color3.fromRGB(186, 176, 158) at 0.6, ZIndex 4.
