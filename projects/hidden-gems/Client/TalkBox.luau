@@ -52,7 +52,13 @@ local boundConnection = nil
 local quietClose = false
 
 local function humanoid()
-	local character = player.Character
+	-- Pass 19 round 15: read player.Character inside pcall.
+	local okRead, character = pcall(function()
+		return player.Character
+	end)
+	if not okRead then
+		character = nil
+	end
 	if not character then
 		return nil
 	end
@@ -190,7 +196,17 @@ local function giveWalkBack()
 	savedWalk = nil
 	savedHumanoid = nil
 	if box then
-		box:SetAttribute("TalkWalk", hum and hum.WalkSpeed or -1)
+		-- Pass 19 round 14: read the restored WalkSpeed inside pcall for the TalkWalk attribute.
+		local walk = -1
+		if hum then
+			local okWalk, speed = pcall(function()
+				return hum.WalkSpeed
+			end)
+			if okWalk and type(speed) == "number" and speed == speed and math.abs(speed) ~= math.huge then
+				walk = speed
+			end
+		end
+		box:SetAttribute("TalkWalk", walk)
 	end
 end
 
@@ -360,7 +376,10 @@ function TalkBox.say(name, lines)
 		return
 	end
 	for index = 1, MAX_LINES do
-		rows[index].Text = shown[index] or ""
+		-- Pass 19 round 17: guard the row text write inside pcall.
+		pcall(function()
+			rows[index].Text = shown[index] or ""
+		end)
 	end
 	local shownName = ""
 	if type(name) == "string" then
@@ -416,13 +435,18 @@ local function panelOpen(): boolean
 	local snipe = playerGui:FindFirstChild("SnipeHud")
 	if snipe then
 		for _, name in ipairs({ "HG_Guidebook", "HG_Gemkin", "HG_Settings" }) do
-			local frame = snipe:FindFirstChild(name, true)
-			-- Pass 16 round 11: guard the snipe frame IsA inside pcall.
-			local okFrame, isFrame = pcall(function()
-				return frame:IsA("GuiObject")
+			-- Pass 19 round 16: guard the snipe frame lookup inside pcall.
+			local okFind, frame = pcall(function()
+				return snipe:FindFirstChild(name, true)
 			end)
-			if okFrame and isFrame and frame.Visible and tallEnough(frame) then
-				return true
+			if okFind and frame then
+				-- Pass 16 round 11: guard the snipe frame IsA inside pcall.
+				local okFrame, isFrame = pcall(function()
+					return frame:IsA("GuiObject")
+				end)
+				if okFrame and isFrame and frame.Visible and tallEnough(frame) then
+					return true
+				end
 			end
 		end
 	end

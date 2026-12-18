@@ -17,7 +17,8 @@ class NpcPass18Round17(unittest.TestCase):
     def test_closed_handler_said_isa_pcall(self) -> None:
         for path in (H.BETA / "server" / "NpcTalk.luau", H.MAP / "Server" / "NpcTalk.luau"):
             code = H.code_only(H.text(path))
-            block = code[code.index("remoteConnection = remote.OnServerEvent:Connect(function(player, action)"):code.index("local dressed, prompts, totalPrompts = 0, 0, 0")]
+            # Pass 19 round 11: guarded connect keeps the handler body; slice from the guarded return line.
+            block = code[code.index("return remote.OnServerEvent:Connect(function(player, action)"):code.index("local dressed, prompts, totalPrompts = 0, 0, 0")]
             self.assertIn("local okSaid, isSaid = pcall(function()", block, path)
             self.assertIn('return said:IsA("StringValue")', block, path)
             self.assertIn("if said and okSaid and isSaid then", block, path)
