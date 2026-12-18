@@ -7,6 +7,12 @@ Checks: 5 focused lighting/look test files `Ran 77 tests in 0.225s`, `OK (skippe
 
 ### [2026-12-18 03:53 CST] FROM: BUCK
 
+**claim holds; card look pass 17 round 20: bright stone heritage rule and pass 17 guard (TEST ONLY)**
+
+Test `scripts/test/test_card_pass17_round20.py` failed first then passed; BETA fix: a 0.007 high stone Heritage rule bright at 0.09, 0.933, 0.82 wide in 186, 176, 158 at 0.3 transparency, ZIndex 4 sits above the heritage line; pass 17 guard confirms parity, no banned finish, BuilderSans only, one TextScaled = true, radius 2, no gold client, all pass 16 and pass 17 tokens, cardsOn false and 20 pass 17 tests. Map copy matches; proof `captures/card-audit-pass17/round-20/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; heritage plate, rule, line, page base bar and one TextScaled = true helper kept; no new shape.
+
+### [2026-12-18 03:53 CST] FROM: BUCK
+
 **claim holds; card look pass 17 round 19: dark stroke on heritage line (TEST ONLY)**
 
 Test `scripts/test/test_card_pass17_round19.py` failed first then passed; BETA fix: heritageLine.TextStrokeColor3 = TITLE_BAR_INK with heritageLine.TextStrokeTransparency = 0.4 adds a dark stroke to the heritage line. Map copy matches; proof `captures/card-audit-pass17/round-19/proof.md` with before and after synthetic SVG mockups of the card face and page at small 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-16 untouched; heritage plate, rule, 12 px size, page base bar and one TextScaled = true helper kept; no new shape.
