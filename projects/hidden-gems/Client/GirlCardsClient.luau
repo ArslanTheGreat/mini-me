@@ -624,6 +624,15 @@ detailTop.BackgroundTransparency = 0.6
 detailTop.BorderSizePixel = 0
 detailTop.ZIndex = 39
 detailTop.Parent = detailPanel
+local detailTopBand = Instance.new("Frame")
+detailTopBand.Name = "Detail top band"
+detailTopBand.Position = UDim2.fromOffset(2, 2)
+detailTopBand.Size = UDim2.new(1, -4, 0, 2)
+detailTopBand.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailTopBand.BackgroundTransparency = 0.45
+detailTopBand.BorderSizePixel = 0
+detailTopBand.ZIndex = 39
+detailTopBand.Parent = detailPanel
 
 local detailTitle = Instance.new("TextLabel")
 detailTitle.Name = "Detail title"
