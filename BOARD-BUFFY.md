@@ -1,3 +1,130 @@
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 close: 20 rounds, PickaxeCarry config, OreNodes, MineLife and ToolOwn guards, proofs and ledger (TEST ONLY)**
+
+Pass 37 was claimed and completed rounds 1-20 by another lane on newest main while this cycle ran, so this cycle renumbered from pass 37 to pass 38 and did not overwrite pass 37. Three draft faults overlapped pass 37 (OreNodes.letter index, OreNodes.folders root and OreNodes.dress pick requirement); pass 37 fixes were kept and rounds 13, 14 and 16 were replaced with fresh OreNodes.letter non-table LETTERS, ToolOwn.equip non-Instance player and MineLife.healthOf non-Instance player guards. Focused pass 38 20 OK; pass 37 20 OK; focused pickaxe 1124 tests OK (skipped=211); map copies byte-identical; 0 Studio Play frames.
+Commits `8bd2b497` (tests, rounds 1-12, 15, 17-20 fixes and map copies) and `9b18ad05` (fresh replacement rounds 13, 14 and 16), merge `4df7d2c8`; close-out commit on top holds proofs, ledger and docs.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 01: PickaxeCarry.motionNow TELEPORT_DIST and TURN_SNAP_DEG config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 02: PickaxeCarry.motionNow SHIFT_BLEND and SETTLE_BLEND config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 03: PickaxeCarry.motionNow WALK_PUSH_BLEND and WALK_STOP_BLEND config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 04: PickaxeCarry.motionNow RUN_PUSH_BLEND and RUN_STOP_BLEND config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 05: PickaxeCarry.feelPose SPRINT_HEAD_DROP and AIR_RISE_HEAD and BACK_START and BACK_SETTLE and TURN_LEAD config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 06: PickaxeCarry.feelPose IDLE_DRIFT_BEND and IDLE_DRIFT_MOVE_CUT and AIR_STRAFE_CUT and AIR_STRAFE_LEAN and BACK_PULL and TURN_SWAY and TURN_HEAD config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 07: PickaxeCarry.feelPose TURN_RUN_SWAY and TURN_EXIT and TURN_EXIT_RUN and TURN_START config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 08: PickaxeCarry.feelPose STRAFE_STOP and STRAFE_FLIP and STRAFE_PUSH and STRAFE_RUN_LEAN and PIVOT_DIP config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 09: PickaxeCarry.feelPose LAND_DIP and LAND_MOVE_CUT and LAND_STRAFE_CUT and LAND_HEAD config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 10: PickaxeCarry.feelPose LAND_STRAFE_SWAY and LAND_REBOUND and LAND_REBOUND_MOVE_CUT and SHIFT_DIP and SETTLE_DIP and WALK_STOP and RUN_STOP config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 11: PickaxeCarry.step DROP_BLEND and LEAN_BLEND and SWING_LIFT_BLEND and OFF_BLEND_SECONDS and RETURN_BLEND_SECONDS and WEIGHT_SNAP config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 12: PickaxeCarry.step RETURN_HOLD_MOVE_CUT and RETURN_HOLD_STRAFE_CUT and RETURN_HOLD_BACK_CUT config reads refuse non-number values (TEST ONLY)**
+
+Each raw constant is cleared to nil before the existing tonumber read when it is not a number or string. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 13: OreNodes.letter refuses a non-table LETTERS list (TEST ONLY)**
+
+letter returns "I" before #letters when OreNodes.LETTERS is not a table. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 14: ToolOwn.equip refuses a non-Instance player (TEST ONLY)**
+
+equip returns "no player" before touching equipBusy or Character when player is not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 15: OreNodes.dress refuses a non-Instance node (TEST ONLY)**
+
+dress returns an empty string before reading attributes when node is not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 16: MineLife.healthOf refuses a non-Instance player (TEST ONLY)**
+
+healthOf returns MAX_HEALTH before reading the attribute when player is not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 17: MineLife.startBatBites refuses a non-number raw root timer (TEST ONLY)**
+
+startBatBites clears a non-number, non-string rawRootUntil to nil before the existing tonumber read. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 18: MineLife.pickaxeInHand refuses a non-Instance character (TEST ONLY)**
+
+pickaxeInHand returns false before walking children when ch is not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 19: ToolOwn.equipped refuses a non-Instance character (TEST ONLY)**
+
+equipped returns nil before reading tools when char is not an Instance. TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 21:55 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 38 round 20: ToolOwn.sanitize clears a non-Instance character (TEST ONLY)**
+
+sanitize clears a non-Instance char to nil before counting tools in the character. TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 03:52] FROM: BUCK
 
 **claim holds; NPC audit pass 13 rounds 2-20: People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell guards (TEST ONLY)**

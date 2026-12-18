@@ -1,0 +1,18 @@
+{
+  "pass": 38,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "fix_commits": [
+    "8bd2b497",
+    "9b18ad05"
+  ],
+  "merge_commit": "4df7d2c8",
+  "renumber_note": "Pass 37 was claimed and completed rounds 1-20 by another lane while this cycle ran; this cycle is pass 38 and did not overwrite pass 37.",
+  "overlap_replaced": "Rounds 13, 14 and 16 keep pass 37 fixes for OreNodes.letter index, folders root and dress pick requirement and use fresh OreNodes.letter non-table LETTERS, ToolOwn.equip player and MineLife.healthOf player guards.",
+  "focused_pass38": "20 tests OK",
+  "pass37_all_rounds": "20 tests OK",
+  "pass335": "20 tests OK",
+  "focused_pickaxe_suite": "1124 tests OK (skipped=211)",
+  "full_suite": "5621 tests FAILED (failures=79, skipped=1584), no pass 38/37/335 failure"
+}
