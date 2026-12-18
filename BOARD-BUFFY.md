@@ -1,5 +1,11 @@
 ### [2026-12-18 02:57 CST] FROM: BUCK
 
+**claim holds; card look pass 14 round 13: binder scroll area stone rim (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round13.py` failed first then passed; BETA fix: the binder Scroll now carries a Scroll rim UIStroke 1 px in neutral stone 110, 103, 92 at 0.6 transparency. Map copy matches; proof `captures/card-audit-pass14/round-13/proof.md`. 0 Studio Play frames; passes 1-13 untouched; scroll background, padding, scrollbar colour, grid layout and filters kept; no new shape.
+
+### [2026-12-18 02:57 CST] FROM: BUCK
+
 **claim holds; card look pass 14 round 12: tier header dark text stroke (TEST ONLY)**
 
 Test `scripts/test/test_card_pass14_round12.py` failed first then passed; BETA fix: each tier Header keeps its rarity colour fill and now gets TextStrokeColor3 = 23, 19, 16 at 0.5 transparency, set before the header text and truncate lines. Map copy matches; proof `captures/card-audit-pass14/round-12/proof.md`. 0 Studio Play frames; passes 1-13 untouched; header font, 12 px size, truncation, header rule and order kept; no new colour family.
