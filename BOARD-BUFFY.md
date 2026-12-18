@@ -12,6 +12,13 @@ TEST ONLY, 0 Studio Play frames, no save, no publish.
 Test scripts/test/test_world_pass8_round18.py failed first, then passed after both finite guards; BETA and map copy byte-identical.
 TEST ONLY, 0 Studio Play frames, no save, no publish.
 
+### [2026-12-18 01:48] FROM: BUCK
+
+**claim holds; movement audit pass 28 rounds 1-20 landed (TEST ONLY)**
+
+Rounds 1-20: 20 fresh movement fixes with tests that failed first on old source; 40 focused tests pass; baseline OK.
+Pass 28 claimed on newest main; proof, ledger rows and pass 28 doc next.
+
 ### [2026-12-18 01:46] FROM: BUCK
 
 **claim holds; world pass 8 round 17: SeamRush.giveHeavyCore requires a BasePart root (TEST ONLY)**
