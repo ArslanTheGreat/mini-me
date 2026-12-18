@@ -372,6 +372,9 @@ function SeamRush.openNow(forcedTier: string?)
 		return nil
 	end
 	local tierId = forcedTier
+	if type(tierId) ~= "string" or not SeamRush.NAMES[tierId] then
+		tierId = nil
+	end
 	if not tierId then
 		local pool = { "timber", "dark", "vault" }
 		if lastTier then
