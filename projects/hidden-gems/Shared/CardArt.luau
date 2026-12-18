@@ -744,6 +744,9 @@ function CardArt.draw(parent, g, opts)
 	local titleCap = frame(root, "Title cap", UDim2.fromOffset(10, 7), UDim2.fromOffset(1, 29), FRAME_RIM)
 	titleCap.BackgroundTransparency = 0.6
 	titleCap.ZIndex = 2
+	local titleLip = frame(root, "Title lip", UDim2.fromOffset(8, 7), UDim2.fromOffset(80, 1), Color3.fromRGB(186, 176, 158))
+	titleLip.BackgroundTransparency = 0.45
+	titleLip.ZIndex = 2
 	-- 2. the art window: 60 x 56 at 6, 6. Her drawn head is always built, and a picture is laid over it, so a
 	-- picture that fails to load leaves her face instead of an empty window.
 	local art = frame(root, "Art", UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y),
