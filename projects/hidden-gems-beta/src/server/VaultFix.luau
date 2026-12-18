@@ -16,6 +16,9 @@ local function tier()
 end
 
 local function attrNumber(model: Instance?, name: string, fallback: number): number
+	if typeof(model) ~= "Instance" then
+		return fallback
+	end
 	local value = tonumber(model and model:GetAttribute(name))
 	if value and value == value and value ~= math.huge and value ~= -math.huge then
 		return value

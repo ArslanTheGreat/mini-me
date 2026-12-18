@@ -31,6 +31,11 @@ local SKY = 300
 local _TRUNK_RADIUS = 8
 
 local function groundUnder(x, z)
+	if type(x) ~= "number" or type(z) ~= "number"
+		or x ~= x or z ~= z
+		or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return nil
+	end
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
@@ -68,6 +73,13 @@ local function spotTrunk(spotName, spotPosition)
 		end
 	end
 	if best or not spotPosition then
+		return best
+	end
+	if typeof(spotPosition) ~= "Vector3" then
+		return best
+	end
+	if spotPosition.X ~= spotPosition.X or spotPosition.Y ~= spotPosition.Y or spotPosition.Z ~= spotPosition.Z
+		or math.abs(spotPosition.X) == math.huge or math.abs(spotPosition.Z) == math.huge then
 		return best
 	end
 	local near, nearDist = nil, 10
@@ -217,7 +229,7 @@ local function crownSpots()
 	local crowned, bare = 0, 0
 	local bareNames, crownedNames = {}, {}
 	for _, spot in ipairs(spots:GetChildren()) do
-		if spot:IsA("BasePart") and spot:GetAttribute("HG_TreeSpot") then
+		if spot:IsA("BasePart") and spot:GetAttribute("HG_TreeSpot") == true then
 			local trunk = spotTrunk(spot.Name, spot.Position)
 			local ground = trunk and groundUnder(trunk.Position.X, trunk.Position.Z) or nil
 			local base = trunk and (trunk.Position.Y - trunk.Size.Y / 2) or nil
@@ -400,7 +412,7 @@ function Shapes.start()
 	local spotFolder = workspace:FindFirstChild("HG_TreeSpots")
 	if spotFolder then
 		for _, spot in ipairs(spotFolder:GetChildren()) do
-			if spot:IsA("BasePart") and spot:GetAttribute("HG_TreeSpot") then
+			if spot:IsA("BasePart") and spot:GetAttribute("HG_TreeSpot") == true then
 				spotCount += 1
 			end
 		end

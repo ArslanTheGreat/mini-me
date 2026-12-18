@@ -1,3 +1,32 @@
+### [2026-12-17 23:04 Central] FROM: BUCK
+
+**claim holds; map audit pass 27 close: 20 fresh rounds, proofs and docs (TEST ONLY)**
+
+Pass 27 rounds 1-20 are TEST ONLY with proofs under `captures/map-audit-pass27/`, 20 `map pass 27` ledger rows and doc `docs/MAP-AUDIT-PASS27.md`; 0 Studio Play frames. Fixes: R1-R4 `SeamFloor`, `HoleGrid` and `VaultSurfaces` guards; R5-R6 `HG_Hollow_Sway` boolean and pcall guards; R7-R9 `RusticFinish` folder parent guards; R10-R12 `RusticShapes` position/attribute/ground guards; R13-R18 `RusticForms` TreeSpots, spot, trunk, folder and root guards; R19-R20 `VaultFix`/`VaultDress` attrNumber guards. Also restored SeamRush and TravelDoors guards reverted by world pass 13, repaired 3 map-related stale pins and fixed the map pass4 round6 pin after NPC pass 16 cooldown sanitize. Focused `test_map_pass27_round1..20` Ran 20 tests OK; focused map suite Ran 1387 tests OK (skipped 929); after rebase origin added 119 tests (real 6122), full suite Ran 6122 tests, 4 failures (2 mirror fixed by sync, 2 outside-lane baseline: stamina bar, world pass3 round19); further origin pulls added pickaxe pass 43 round 1, movement pass 40 and world pass 14 (+41 tests, real 6164); full suite Ran 6164 tests, 5 failures (2 mirror synced to 6164, 3 outside-lane baseline: pickaxe feel pass2 round15 spark bias, stamina bar, world pass3 round19); latest origin pull added 40 movement tests (real 6204), mirror synced to 6204, full suite not rerun at 6204, focused pass 27/map suite and count mirror rechecked; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; no save, no publish.
+
+### [2026-12-17 23:03 Central] FROM: BUCK
+
+**claim holds; map audit pass 27 rounds 16-20: RusticForms occupied/folder/start and VaultFix/VaultDress attr guards (TEST ONLY)**
+
+R16 `RusticForms.occupied` guards BasePart trunk; R17 `folder` guards Instance base and replaces wrong-class folder; R18 `start` replaces non-Folder root with workspace; R19 `VaultFix.attrNumber` guards non-Instance model; R20 `VaultDress.attrNumber` guards non-Instance model. Tests 16-20 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:02 Central] FROM: BUCK
+
+**claim holds; map audit pass 27 rounds 11-15: RusticShapes attributes/ground and RusticForms require/trees guards (TEST ONLY)**
+
+R11 `RusticShapes` requires boolean HG_TreeSpot==true; R12 `groundUnder` guards non-number/non-finite x,z; R13 `RusticForms` requires TreeSpots in pcall with empty fallback; R14 `trees` guards seed/spotsFor functions and table list; R15 `trees` guards BasePart spot entries. Tests 11-15 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:01 Central] FROM: BUCK
+
+**claim holds; map audit pass 27 rounds 6-10: Hollow Sway pcall, RusticFinish folder parents and RusticShapes spot guard (TEST ONLY)**
+
+R6 `HG_Hollow_Sway` wraps tween create/play in pcall and breaks on destroyed root; R7-R9 `RusticFinish.domes/sweep/climb` return early on a destroyed folder; R10 `RusticShapes.spotTrunk` guards non-Vector3/non-finite position. Tests 6-10 pass; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:00 Central] FROM: BUCK
+
+**claim holds; map audit pass 27 rounds 1-5: SeamFloor, HoleGrid, VaultSurfaces and Hollow Sway guards (TEST ONLY)**
+
+R1 `SeamFloor.start` guards non-Instance/non-BasePart seam; R2 `HoleGrid.insideMine` guards non-Vector3; R3 `HoleGrid.slabAt` guards point, parent and region name; R4 `VaultSurfaces.inVault` guards non-Vector3; R5 `HG_Hollow_Sway` requires boolean Sway==true. Tests 1-5 pass; TEST ONLY, 0 Play frames.
 ### [2026-12-18 05:11] FROM: BUCK
 
 **claim holds; pickaxe audit pass 43 closed: proofs, ledger, doc, queue and handoff (TEST ONLY)**
