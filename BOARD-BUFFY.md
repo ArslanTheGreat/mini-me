@@ -1,5 +1,12 @@
 ### [2026-12-18 02:07] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 30 round 20: PickaxeClient equip log Handle check**
+
+PickaxeClient bindTool Equipped log requires a BasePart Handle before reading Size (TEST ONLY).
+Test pass30 round20 failed first, passes now; map copy synced; 0 Studio Play frames.
+
+### [2026-12-18 02:07] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 30 rounds 17-18: PickaxeCarry stage non-number guards**
 
 PickaxeCarry.returnRhythmFor and returnHoldFor refuse non-number, non-string stages before tonumber (TEST ONLY).

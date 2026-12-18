@@ -166,8 +166,10 @@ local function bindTool(tool)
 		PickaxeSwing.idle(char)
 		PickaxeCarry.attach(tool, char)
 		local handle = tool:FindFirstChild("Handle")
+		-- Pass 30 round 20: a Handle that is not a BasePart must not be read for Size.
+		local shownHandle = if handle and handle:IsA("BasePart") then handle else nil
 		print(string.format("[Pick] %s equipped: %s studs, joint on Handle, track %.2f s",
-			tool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))
+			tool.Name, if shownHandle then studs(shownHandle.Size) else "no handle", PickaxeSwing.length("swing")))
 	end)
 
 	tool.Unequipped:Connect(function()
