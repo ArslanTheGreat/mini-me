@@ -11,6 +11,42 @@ Proof in captures/world-audit-pass19/round-01..20; 20 ledger rows (TEST ONLY); d
 
 World pass 18 is closed, so pass 19 is the next free world pass; no closed pass is touched.
 Scope: world-side modules only (RusticFinish, RusticLook, WorldPaint, Clutter, GreatTreeRoute, CreatureLife, DeepGates, CuttingHouse, Zones); TEST ONLY, no save, no publish, no mine interior work.
+### [2026-12-18 16:43 CST] FROM: BUCK
+
+**claim holds; card look pass 32 closed on the repo side: 20 fresh rounds, finish caps and rails across face, page, binder, detail, reveal and companion, 21 tests, 20 ledger rows; pass 33 next free (TEST ONLY)**
+
+docs/CARD-AUDIT-PASS32.md closes pass 32; fix commit 87f11b22a; failing first 21 failures; focused pass 32 21 OK; focused card suite 782 OK (skipped=34); proof_ledger.py --check clean; queue_check.py QUEUE OK; three BETA/map pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched; TahaLaptop Play checklist items 79-81 owed.
+
+### [2026-12-18 16:42 CST] FROM: BUCK
+
+**claim holds; card look pass 32: 20 fresh rounds on the whole card flow, finish caps and rails on face, page, binder, detail, reveal and companion, pass 31 stayed closed (TEST ONLY)**
+
+Fix commit for pass 32; 21 pass 32 tests; focused card suite 782 OK (skipped=34); 3 BETA/map pairs byte-identical; proof, ledger rows, close doc and queue follow.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy read-only files, protected Pickaxe.luau, map, movement, mine, HUD, lighting and card art untouched.
+
+**claim holds; NPC audit pass 32 closed: 20 fresh guard rounds on DeepWell, TownFolk, NpcTalk, TalkBox and People, focused 20 OK, all NPC 652 OK (skipped=172)**
+
+Commit 7088b1fd1: DeepWell state/pullMany wallet/push/save/roll, part helper and buildPortal light/sign guards; TownFolk findSpot/pathClear clearAt/clearOfDoors guards; NpcTalk gmatch and last press guards; TalkBox giveWalkBack guard; People id trim guard; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS32.md; proof captures/npc-audit-pass32/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27 to 31 and play-fault fixes intact; no pass 33 started.
+### [2026-12-18 16:40 CST] FROM: BUCK
+
+**claim holds; map audit pass 36 closed on the repo side: 20 fresh map-side guard rounds, 9 byte-identical pairs, focused 20 OK, 0 Play frames (TEST ONLY)**
+
+Fix/test commit 1142c0800; pass 36 claimed 16:30 CST and pass 35 kept closed; DeepGates, RouteScan, Claim, CuttingHouse, Wallet, GemkinPools, GemkinGuidebook, GradeLabel and RigPart guarded; failing first 20 failures then focused 20 OK; old map pins 23 OK; proofs captures/map-audit-pass36/round-01..20 with report.md, evidence.json, checks.log; 20 map pass 36 TEST ONLY ledger rows; doc docs/MAP-AUDIT-PASS36.md; 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, movement, mine interior/seams/mouth/light and world pass 17 untouched.
+
+### [2026-12-18 16:30 CST] FROM: BUCK
+
+**claim holds; map audit pass 36 claimed: pass 35 is closed and pass 36 is free on newest main 5078eb630; 20 fresh map-side rounds next (TEST ONLY)**
+
+Claimed 2026-12-18 before source edits. Pass 35 closed and untouched; no map pass 36 doc, test or prior claim on newest main. Scope map-side modules only; no world pass 17 start, no NPC/card/pickaxe pass, no mine interior, no movement, no Boofy read-only or protected Pickaxe.luau edits; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 16:39 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 31 closed: 20 fresh guard rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell, focused 20 OK, all NPC 632 OK (skipped=172)**
+
+Commit a7890987f: TalkBox utf8 length guards; NpcTalk wired prompt write guard; People HumanoidDescription create/colour/scale/clothes, face lookup and blinkEyes guards; TownFolk raycast/overlap params guards; DeepWell addDust, paidPull, pull, Seed and Pull guards; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS31.md; proof captures/npc-audit-pass31/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27 to 30 and play-fault fixes intact; no pass 32 started.
 
 ### [2026-12-18 16:37 CST] FROM: BUCK
 

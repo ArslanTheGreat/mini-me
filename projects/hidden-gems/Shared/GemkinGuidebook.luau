@@ -83,11 +83,17 @@ end
 
 -- what the shop charges for one floor's page: 0 for a page the tutorial already gave
 function Guidebook.priceOf(floor)
+	if type(floor) ~= "number" or floor ~= floor or floor == math.huge or floor == -math.huge then
+		return 0
+	end
 	local page = Guidebook.floors[floor]
 	return if page then page.price else 0
 end
 
 function Guidebook.isFree(floor)
+	if type(floor) ~= "number" or floor ~= floor or floor == math.huge or floor == -math.huge then
+		return false
+	end
 	local page = Guidebook.floors[floor]
 	return page ~= nil and page.free
 end

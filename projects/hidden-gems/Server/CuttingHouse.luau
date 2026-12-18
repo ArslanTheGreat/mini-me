@@ -94,6 +94,9 @@ end
 
 -- Cut one core. Returns ok and a short result line.
 function CuttingHouse.cut(player)
+	if typeof(player) == "Instance" and not player:IsA("Player") then
+		return false, "no player"
+	end
 	if typeof(player) ~= "Instance" then
 		return false, "no player"
 	end
