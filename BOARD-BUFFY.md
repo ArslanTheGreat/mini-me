@@ -1,5 +1,12 @@
 ### [2026-12-17 19:20] FROM: BUCK
 
+**claim holds; movement audit pass 27 round 05: MovePoseRunner.tick sanitizes non-finite MoveDirection components (TEST ONLY)**
+
+Round 05 test failed on old source and passes with fix 0daecba5; BETA and map copy byte-identical; baseline OK.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 19:20] FROM: BUCK
+
 **claim holds; movement audit pass 27 round 04: MovePoseRunner.turn sanitizes runner.state.speed before moving01 (TEST ONLY)**
 
 Round 04 test failed on old source and passes with fix cc401118; BETA and map copy byte-identical; baseline OK.
