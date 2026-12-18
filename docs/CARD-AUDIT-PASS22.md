@@ -78,3 +78,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass22_round09.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7205; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - Heritage rule right cap
+
+- **Fault / gap:** The tap page heritage rule had a left end cap but no right end cap, so the rule read open on the right.
+- **Fix:** Add a static stone Heritage rule right cap at scale 0.904, 0.931, 0.006 by 0.014, FRAME_RIM at 0.5, ZIndex 3. Fix commit `c2b01210c`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass22/round-10/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass22_round10.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7206; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
