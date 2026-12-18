@@ -211,6 +211,22 @@ local function makeCard(slot, girl)
 	backDropTop.BorderSizePixel = 0
 	backDropTop.ZIndex = 0
 	backDropTop.Parent = backDrop
+	for _, cap in ipairs({
+		{ 0.06, 0.06, 0.08, 0.018 }, { 0.06, 0.06, 0.012, 0.06 },
+		{ 0.86, 0.06, 0.08, 0.018 }, { 0.928, 0.06, 0.012, 0.06 },
+		{ 0.06, 0.922, 0.08, 0.018 }, { 0.06, 0.88, 0.012, 0.06 },
+		{ 0.86, 0.922, 0.08, 0.018 }, { 0.928, 0.88, 0.012, 0.06 },
+	}) do
+		local dropCorner = Instance.new("Frame")
+		dropCorner.Name = "Back drop corner"
+		dropCorner.Position = UDim2.fromScale(cap[1], cap[2])
+		dropCorner.Size = UDim2.fromScale(cap[3], cap[4])
+		dropCorner.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+		dropCorner.BackgroundTransparency = 0.75
+		dropCorner.BorderSizePixel = 0
+		dropCorner.ZIndex = 0
+		dropCorner.Parent = backDrop
+	end
 	local back = Instance.new("Frame")
 	back.Name = "Card back"
 	back.AnchorPoint = Vector2.new(0.5, 0.5)
