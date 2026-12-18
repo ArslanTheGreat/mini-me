@@ -1,0 +1,10 @@
+{
+ "pass": 8,
+ "round": 3,
+ "kind": "TEST ONLY",
+ "commit": "aea950e1",
+ "test": "scripts/test/test_world_pass8_round03.py",
+ "fix": {
+  "QualityClient": "Declares ROW and paintRow before setLow and assigns paintRow later so the settings row repaints."
+ }
+}

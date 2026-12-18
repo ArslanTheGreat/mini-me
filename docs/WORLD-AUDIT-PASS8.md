@@ -27,3 +27,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Declared `local ROW = nil` and `local paintRow` before `setLow`, assigned `paintRow = function()` later and removed the duplicate `local ROW` declaration in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round03.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - BagClient survives a missing camera and rebinds the viewport
+
+- **Fault / gap:** `BagClient` read `workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize")` directly at load, which errors when no camera exists yet and never follows a camera swap; `fitWidth` also passed a NaN or infinite viewport width straight into `math.max`/`HudLayout.bagWidth`.
+- **Fix:** Added `finiteNumber` for viewport and panel widths, and a `bindCamera` that guards a nil camera, disconnects the old viewport connection and follows `CurrentCamera` changes in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round04.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
