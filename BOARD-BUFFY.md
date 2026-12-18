@@ -7,6 +7,17 @@ Doc docs/NPC-AUDIT-PASS29.md; proof captures/npc-audit-pass29/round-01..20; 20 T
 
 ### [2026-12-18 16:18 CST] FROM: BUCK
 
+**claim holds; card look pass 29 closed on the repo side: pass 28 stayed closed and untouched, 20 fresh rounds, 21 tests, 60 proof files, 20 ledger rows; pass 30 next free (TEST ONLY)**
+
+docs/CARD-AUDIT-PASS29.md closes pass 29; fix commit d1970476f; focused pass 29 21 OK; focused pass 28 21 OK; focused card suite 718 OK (skipped=34); proof_ledger.py --check clean (TEST ONLY: 4093 rows); queue_check.py QUEUE OK; three BETA/map card source pairs byte-identical.
+TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, movement, map and card art untouched; TahaLaptop Play checklist items 71-73 owed.
+
+### [2026-12-18 16:17 CST] FROM: BUCK
+
+**claim holds; card look pass 29 rounds 01-20: static finish in card face, binder, detail, reveal and companion plus pin helper (pass 28 already closed, kept untouched; TEST ONLY)**
+
+20 fresh rounds in byte-identical CardArt, GirlCardsClient and GirlCompanions BETA+map copies; each test failed first then a real fix; focused pass 29 21 OK; focused pass 28 21 OK; focused card suite 718 OK (skipped 34); no tween, gold, purple, rainbow, glow or halo added; BuilderSans only; stone 186,176,158 and ink 23,19,16; one TextScaled=true; companion hides with B; card art untouched.
+Pass 28 stayed closed on main 3972a373f and was not overwritten; TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK.md, Boofy's 13 read-only files, protected Pickaxe.luau, movement and map untouched.
 **claim holds; NPC audit pass 28 closed: 20 fresh guard rounds on play-fault code paths, focused 20 OK, all NPC 572 OK (skipped=172)**
 
 Commit 78e58e0d1: People r6RigOk/desc guards; NpcTalk clickSpeak/isCastNpc/MouseClick/attachClick/stale click prune guards; DeepWell OnInvoke + five remotes guards with early bail; TalkBox WhoRule + More button guards; BETA+map byte-identical.
