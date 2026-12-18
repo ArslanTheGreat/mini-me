@@ -1,6 +1,6 @@
 # Movement audit pass 26 round 17 (TEST ONLY)
 
-Fix commit: 06b1c595
+Fix commit: 2c611b78
 
 Round 17: MovePoseRunner.flatYaw rejects non-finite camera vectors. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

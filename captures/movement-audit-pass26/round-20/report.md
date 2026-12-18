@@ -1,6 +1,6 @@
 # Movement audit pass 26 round 20 (TEST ONLY)
 
-Fix commit: 7f7349db
+Fix commit: 8c17f756
 
 Round 20: PlayerMoves.sprintAllowed rejects non-finite camera look and move. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

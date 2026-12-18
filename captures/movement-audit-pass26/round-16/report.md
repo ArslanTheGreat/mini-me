@@ -1,6 +1,6 @@
 # Movement audit pass 26 round 16 (TEST ONLY)
 
-Fix commit: b990b580
+Fix commit: eff85430
 
 Round 16: FootDust.showCrater rejects non-finite position and normal. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

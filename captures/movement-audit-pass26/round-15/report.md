@@ -1,6 +1,6 @@
 # Movement audit pass 26 round 15 (TEST ONLY)
 
-Fix commit: 447a27f6
+Fix commit: b4a625c0
 
 Round 15: PlayerMoves.writeStamina rejects non-finite stamina value and seconds. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

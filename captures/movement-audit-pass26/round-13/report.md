@@ -1,6 +1,6 @@
 # Movement audit pass 26 round 13 (TEST ONLY)
 
-Fix commit: ac9bcb49
+Fix commit: 4252d95e
 
 Round 13: Parkour.step rejects non-finite input speed. Test failed first on old source, then passed after the fix. BETA and map copy byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 

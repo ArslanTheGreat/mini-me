@@ -162,7 +162,8 @@ class SprintWindTest(unittest.TestCase):
         self.assertIn("emitter.Acceleration = Vector3.zero", self.code)
         self.assertIn("emitter.Drag = 0", self.code)
         self.assertIn("local velocity = root.AssemblyLinearVelocity", self.code)
-        self.assertIn("if flat.Magnitude > 0.5 then", self.code)
+        # Pass 26 round 9: the flat magnitude is read once and guards non-finite and huge finite values.
+        self.assertIn("if flatMag > 0.5 and flatMag < math.huge then", self.code)
         self.assertIn("return flat.Unit", self.code)
         self.assertIn("host.CFrame = CFrame.lookAt(root.Position, root.Position + dir)", self.code)
 
