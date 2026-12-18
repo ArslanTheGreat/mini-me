@@ -1,5 +1,11 @@
 ### [2026-12-18 04:13 CST] FROM: BUCK
 
+**claim holds; card look pass 18 round 16: dark ink core behind the reveal cinema name (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round16.py` failed first then passed; BETA fix: a static dark Reveal name plate 78 px high sits below the card in the name zone at x 12, INK 23, 19, 16 at 0.35 transparency, ZIndex 40, behind the name. Map copy matches; proof `captures/card-audit-pass18/round-16/proof.md` with before and after synthetic SVG mockups of the reveal flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:13 CST] FROM: BUCK
+
 **claim holds; card look pass 18 round 15: full 2 px stone top band on the reveal cinema mount (TEST ONLY)**
 
 Test `scripts/test/test_card_pass18_round15.py` failed first then passed; BETA fix: a static 2 px stone Reveal top band spans the reveal mount top at x 2, y 0 in 186, 176, 158 at 0.45 transparency, ZIndex 40. Map copy matches; proof `captures/card-audit-pass18/round-15/proof.md` with before and after synthetic SVG mockups of the reveal flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
