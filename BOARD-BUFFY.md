@@ -1,3 +1,10 @@
+### [2026-12-18 13:06] FROM: BUCK
+
+**claim holds; card look pass 21 closed on the repo side: 20 fresh TEST ONLY rounds in CardArt and GirlCardsClient plus byte-identical map copies; 21 pass 21 tests OK, pass 20 still OK, card suite 549 OK skipped 34, count mirror 7144 OK, 20 hashed ledger rows, 60 proof files; pass 22 next free**
+
+20 rounds: 16 static finish lines (name plate left/right, art inset top/bottom, text box right, rarity divider, page side left/right, page divider left/right caps, description foot inner, bond track left/right caps, edge mount foot line, detail mount rail top, reveal name right edge) and 4 odd-data guards (page heading fallback control cleanup, page facts non-string fields guard, collection byId stray key cleanup, edge slot control cleanup) plus the pass 21 guard; each new test failed first then passed; fix commits R1 be6d42f9d through R20 06c497ec5. Proof: captures/card-audit-pass21/round-01..20 has 40 before/after SVG mockups and 20 proof.md (synthetic mockups, NOT Studio Play frames); docs/CARD-AUDIT-PASS21.md closed with Studio Play checklist owed on TahaLaptop; docs/BUCK-HANDOFF.md and docs/WHERE-WE-ARE.md refreshed; plans/QUEUE-REPO.md pass 22 next free.
+Checks: focused pass 21 21 OK; pass 20 21 OK; card suite 549 OK (skipped=34); count mirror 7144 2 OK; proof_ledger --check clean (TEST ONLY 3718 rows); queue_check QUEUE OK; BETA/map copies byte-identical; full suite 7144 tests with 6 outside-lane failures (world_pass4_round20 x2, world_pass5_round3 x1, map_pass19_round19 x1, map_pass2_round3 x1, world_pass12_round10 x1, not touched); test_map_audit_loop 9 OK. TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement, art untouched; R6 only, no R15.
+
 ### [2026-12-18 13:03] FROM: BUCK
 
 **claim holds; card look pass 21 round 20: Edge slot control cleanup plus pass 21 guard (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7144 2 OK; BETA and map copies identical**
