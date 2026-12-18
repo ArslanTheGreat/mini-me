@@ -4,12 +4,12 @@
 - **Play proof:** none claimed. 0 Studio Play frames; no fake Play claim or screenshot.
 - **Fault found:** ToolInput.handleOf called FindFirstChild on a non-Instance tool value.
 - **Fix:** handleOf returns nil before reading Handle when typeof(tool) is not Instance.
-- **New vs earlier passes:** Fresh pass 40 guard; pass 38 covered PickaxeCarry config fields and pass 39 round 1 covered PickaxeCarry.reset character walk, so this target was still unguarded.
-- **Renumber note:** Pass 39 was free when this cycle pulled newest main (4195299a); while this cycle ran another lane claimed pass 39 round 1 (PickaxeCarry.reset) on main. This cycle renumbered to pass 40, did not overwrite pass 39, and kept the pass 39 round 1 test.
-- **Proof method:** all 20 new tests failed first on the pre-fix tree (exit 1, 20 failures); after the fixes the focused pass 40 run passed 20 of 20. This is a code/test proof, not Play proof.
+- **New vs earlier passes:** Fresh pass 40 guard outside pass 35-39 scope; pass 39 fixed ToolUse characters and pass 38 fixed ToolOwn equip/equipped/sanitize.
+- **Renumber and overlap note:** Pass 39 was free when this cycle pulled newest main (4195299a); another lane claimed and closed pass 39 rounds 1-20 while this cycle ran. Pass 39 fixes were kept for the 10 draft faults that overlapped (PhysicalMining strike Pick, report Stage and seam, pickaxeInHand character; MineLife hurt, loopCritter HG_RootUntil, swingGap BETA_Pick and ladder gap, swing remote Mine_Swings; OreNodes empty LETTERS). Those 10 draft rounds were replaced with fresh pass 40 guards; this cycle renumbered to pass 40 and did not overwrite pass 39.
+- **Proof method:** all 20 draft tests failed first on the pre-fix tree (exit 1, 20 failures); after pass 39 closed with 10 overlapping draft faults, those 10 rounds were replaced with fresh tests that failed first on the merged tree (exit 1, 10 failures) and passed after their fresh guards. Focused pass 40 run: 20 tests OK. This is a code/test proof, not Play proof.
 - **Test:** `scripts/test/test_pickaxe_pass40_round08.py`
-- **Before fix:** exit 1 (expected fail)
+- **Before fix:** exit 1 (expected fail; draft run 20 failures, fresh replacement check 10 failures)
 - **After fix:** exit 0; focused pass 40 `Ran 20 tests in 0.007s OK`
 - **Map copies:** synced byte-identical under `projects/hidden-gems` for the changed BETA files.
-- **Commit:** `a4ca5b54`.
+- **Commit:** `adb24dd4` (merge carrying pass 40 fixes, map copies and final 20 tests; original draft fix parent `e347cb01`).
 - **Rules kept:** TEST ONLY, 0 done, no Studio work, no save or publish; clip 8860 shape unchanged; one hit per click and three-swing pattern unchanged; R6 C0 only, no RightShoulder.Transform, no R15; no screen shake, trail or aura changes.

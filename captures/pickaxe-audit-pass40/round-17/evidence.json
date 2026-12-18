@@ -7,13 +7,13 @@
   "title": "ToolOwn.pickaxeCurrent non-Instance tool returns false",
   "fault": "ToolOwn.pickaxeCurrent read a non-Instance tool for Name and attributes.",
   "fix": "pickaxeCurrent returns false before reading the tool when typeof(tool) is not Instance.",
-  "new_vs_earlier_passes": "Fresh pass 40 guard; pass 38 covered PickaxeCarry config fields and pass 39 round 1 covered PickaxeCarry.reset character walk, so this target was still unguarded.",
-  "renumber_note": "Pass 39 was free when this cycle pulled newest main (4195299a); while this cycle ran another lane claimed pass 39 round 1 (PickaxeCarry.reset) on main. This cycle renumbered to pass 40, did not overwrite pass 39, and kept the pass 39 round 1 test.",
+  "new_vs_earlier_passes": "Fresh pass 40 guard outside pass 39 scope; pass 39 fixed ToolOwn.equip id type and pass 38 fixed equip/equipped/sanitize.",
+  "renumber_note": "Pass 39 was free when this cycle pulled newest main (4195299a); another lane claimed and closed pass 39 rounds 1-20 while this cycle ran. Pass 39 fixes were kept for the 10 draft faults that overlapped (PhysicalMining strike Pick, report Stage and seam, pickaxeInHand character; MineLife hurt, loopCritter HG_RootUntil, swingGap BETA_Pick and ladder gap, swing remote Mine_Swings; OreNodes empty LETTERS). Those 10 draft rounds were replaced with fresh pass 40 guards; this cycle renumbered to pass 40 and did not overwrite pass 39.",
   "test": "scripts/test/test_pickaxe_pass40_round17.py",
   "before_fix_exit": 1,
   "after_fix_exit": 0,
   "focused_pass40_tests": "20 of 20 pass",
-  "commit": "a4ca5b54",
+  "commit": "adb24dd4",
   "map_copy_synced": true,
   "clip": "owner clip 8860"
 }

@@ -1,18 +1,18 @@
 PICKAXE AUDIT PASS 40 ROUND 15
 STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
 TEST: scripts/test/test_pickaxe_pass40_round15.py
-COMMIT: a4ca5b54
+COMMIT: adb24dd4
 
-$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass40_round*.py'  # before fix
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass40_round*.py'  # draft before fix
 Ran 20 tests in 0.010s
 FAILED (failures=20) exit 1 (expected fail on pre-fix source)
 
-$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass40_round*.py'  # after fix
-Ran 20 tests in 0.007s
-OK exit 0
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass40_round*.py'  # fresh replacement check on merged source
+Ran 20 tests in 0.008s
+FAILED (failures=10) exit 1 (expected fail on the 10 fresh faults)
 
-$ python3 -m unittest scripts/test/test_pickaxe_pass39_round01.py  # origin pass 39 round 1 kept
-Ran 1 test in 0.001s
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass40_round*.py'  # after final fix
+Ran 20 tests in 0.007s
 OK exit 0
 
 $ cmp BETA and map copies
