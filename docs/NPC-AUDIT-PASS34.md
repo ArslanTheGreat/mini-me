@@ -9,20 +9,21 @@ TahaLaptop. NPCs must not bunch up and must work; the Play checklist below cover
 
 This cycle was briefed as pass 28 and began as a pass 28 candidate at 2026-12-18 16:00 CST on
 `7c6b41dc7` after pass 27 closed (`docs/NPC-AUDIT-PASS27.md`, fix/tests `9df0e76be`). While it ran,
-another cycle claimed and closed NPC audit pass 28 on origin (`docs/NPC-AUDIT-PASS28.md`, commit
-`78e58e0d1`, close `ed016a74f`), so this cycle renumbered to pass 29 in `8643c197b` and kept pass 28
-untouched. Origin then also closed NPC audit pass 29 (`docs/NPC-AUDIT-PASS29.md`, commit
-`6cce3f1a6`, close `5074026ce`) while this cycle ran, so this cycle renumbered again to pass 34 in
-`9c5e5f189` and kept both origin pass 28 and pass 29 untouched. Origin also landed card look pass 29
-and play-found map fault fixes. Final origin/main `e333fa76d` was merged keeping both sides in
-`a55eec0f2`; a follow-up syntax fix `b5332b6a4` removed stray block ends from the merged TalkBox and
-NpcTalk guards. Pass 34 was claimed at 2026-12-18 16:35 CST on main `e333fa76d` after pass 29
-closed. Focused, all-NPC, byte-identical, ledger, queue, board, count mirror and audit checks were
-rerun on the final merged tree. Pass 34 is not started.
+origin closed NPC audit passes 28 through 33: pass 28 (`docs/NPC-AUDIT-PASS28.md`, `78e58e0d1`/`ed016a74f`),
+pass 29 (`6cce3f1a6`/`5074026ce`), pass 30 (`b38ed27ff`/`1ac391e5c`), pass 31 (`a7890987f`/`05f4b9d81`),
+pass 32 (`7088b1fd1`/`36ea46e45`) and pass 33 (`c7025ce9c`/`1393250fb`). To keep every closed origin pass
+untouched, this cycle renumbered from pass 28 to pass 29 (`8643c197b`), pass 30 (`9c5e5f189`), pass 31
+(`f035c0c5d`), pass 33 (`185120677`) and finally pass 34 (`fadae91f5`). Origin also landed card look,
+world, map and pickaxe passes plus play-found map fault fixes. Final origin/main `cc4910fc3` was merged
+keeping both sides in `a75fd9ab6`; earlier merges kept origin `e333fa76d` in `a55eec0f2`, `26d351549` in
+`12795bfe9`, origin passes 30-33 and other lanes in `a21183cff`, and `6d4dc4d9d` in `29dba0a40`.
+Pass 34 was claimed at 2026-12-18 17:05 CST on main `cc4910fc3` after origin closed pass 33.
+Focused, all-NPC, byte-identical, ledger, queue, board, count mirror and audit checks were rerun on the
+final merged tree. Pass 35 is not started.
 
-## What pass 34 adds beyond passes 1-29
+## What pass 34 adds beyond passes 1-33
 
-| Round | New ground vs passes 1-29 |
+| Round | New ground vs passes 1-33 |
 |---|---|
 | 1 | TalkBox.build guards screen creation, naming and config inside pcall |
 | 2 | TalkBox.build guards the speaker rule creation, sizing and attachment inside pcall |
@@ -168,10 +169,10 @@ rerun on the final merged tree. Pass 34 is not started.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 ## Final check
 
-- **Claimed number:** pass 34 was claimed 2026-12-18 16:35 CST on main `e333fa76d` after origin closed pass 28 and pass 29; this cycle's original pass 28 candidate started 16:00 CST on `7c6b41dc7` and was renumbered to pass 29 in `8643c197b`, then pass 34 in `9c5e5f189`, so both origin passes stayed untouched. After pass 34 closes, pass 34 is not started.
+- **Claimed number:** pass 34 was claimed 2026-12-18 17:05 CST on main `cc4910fc3` after origin closed NPC passes 28-33; this cycle's original pass 28 candidate started 16:00 CST on `7c6b41dc7` and was renumbered through pass 29 (`8643c197b`), pass 30 (`9c5e5f189`), pass 31 (`f035c0c5d`), pass 33 (`185120677`) and pass 34 (`fadae91f5`). After pass 34 closes, pass 35 is not started.
 - **Rounds:** 20 fresh rounds; all 20 focused tests failed first on old source then passed after their fix. Baseline run of all 20 tests (before the pass 34 renames) on `7c6b41dc7`: `Ran 20 tests in 0.177s`, `FAILED (failures=20)` - every one of the 20 tests failed. Per-round before/after logs in `captures/npc-audit-pass34/round-01..20/checks.log`; summary in `captures/npc-audit-pass34/failing-first-rounds.log`.
-- **Checks on final merged tree (`b5332b6a4`):** focused pass 34 `Ran 20 tests in 0.024s OK`; focused origin pass 29 `Ran 20 tests in 0.032s OK`; focused origin pass 28 `Ran 20 tests in 0.033s OK`; all NPC pass 1-30 tests `Ran 612 tests in 9.454s OK (skipped=12)` with the real Luau binary in the worktree (547 old pass 1-27 + 5 origin NPC play fault tests + 20 origin pass 28 + 20 origin pass 29 + 20 this pass 34 = 612); five BETA/map pairs byte-identical with `cmp` (`TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`); `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4155 rows`) and `queue_check.py` `QUEUE OK`; README and progress count mirror at 7617, `test_count_mirror` `Ran 2 tests in 11.290s OK`; audit and board tests `Ran 69 tests in 1.390s OK (skipped=27)`. Origin/main history merged keeping both sides: `ba7f31842` in `22224a04d`, `3972a373f` in `bbfebf3a7`, `3417d5a54` in `5e6699cd1`, `f0be058de` (pass 28 `78e58e0d1`/`ed016a74f`) in `678a3a3e5`, card pass 29 `fe57a045d` (`d1970476f`/`9645600cd`) in `ba377c91a`, final `e333fa76d` (pass 29 `6cce3f1a6`/`5074026ce`, play-found map fault fixes, card pass 29) in `a55eec0f2`, syntax fix `b5332b6a4`. Full `maintain.py --check` was not rerun for this pass; other lanes' failures stay with their owners.
-- **Running totals (NPC lane):** 30 passes, 20 rounds per pass, 612 NPC tests discovered, 612 run OK, 12 skipped. Fix/tests commit `ec4db2531` (renumbered in `8643c197b` and `9c5e5f189`).
+- **Checks on final merged tree (`a75fd9ab6`):** focused pass 34 20 OK; focused origin pass 30, pass 31, pass 32 and pass 33 each 20 OK; all NPC pass 1-34 tests `Ran 692 tests in 9.761s OK (skipped=12)` with the real Luau binary in the worktree (547 old pass 1-27 + 5 origin NPC play fault tests + origin passes 28-33 = 140 + this pass 34 20 = 692); five BETA/map pairs byte-identical with `cmp` (`TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`); `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4509 rows`) and `queue_check.py` `QUEUE OK`; README and progress count mirror at 7978, `test_count_mirror` `Ran 2 tests OK`; audit and board tests `Ran 69 tests OK (skipped=27)`. Final origin/main `cc4910fc3` merged keeping both sides in `a75fd9ab6`; earlier merges kept `e333fa76d` in `a55eec0f2`, `26d351549` in `12795bfe9`, origin passes 30-33 and other lane work in `a21183cff`, and `6d4dc4d9d` in `29dba0a40`. Full `maintain.py --check` was not rerun for this pass; other lanes' failures stay with their owners.
+- **Running totals (NPC lane):** 34 passes, 20 rounds per pass, 692 NPC tests discovered, 692 run OK, 12 skipped. Fix/tests commit `ec4db2531` (renumbered through pass 34 in `fadae91f5`; origin passes 28-33 kept).
 - **Scope:** TEST ONLY, 0 Studio Play frames, no Studio work, no save, no publish. R6 stock body only, joint `C0` only, no `Right Shoulder.Transform`, no R15. `SAVE-LOCK.md`, `BOARD-BOOFY.md`, Boofy's 13 read-only files, pickaxe, movement, HUD, lighting, card, map, mine files/tests and protected `Pickaxe.luau` were not edited by this pass. Other lanes' failures stay with their owners.
 - **Faults found and fixed in this pass:** 20 fresh guard rounds across all five NPC files: TalkBox.build screen create/name/config, speaker rule create/size/attach, shared close button make/z-index and more button create/config/attach are guarded; NpcTalk fallback last-line create/name/value, closed handler previous speaker Parent read, triggered old speaker Parent check and speaker Name read + linesFor call are guarded; People.faceOn eye frame+corner, brow frame and mouth frame+corner create/config/attach and build humanoid health/display/walk/state writes are guarded; TownFolk blocked-loop fallback findSpot call, walker loop condition read, pathClear call and pathSamples scan are guarded; DeepWell portal sign posts/board/text/light build, rim Highlight build, portal prompt create/config and girl model Name write are guarded. Existing pinned lines were kept inside their new pcall guards; assertions were not weakened.
 - **Faults found but not fixed:** none left in the NPC lane by this pass. The 12 remaining skips are environment-gated, not failures. Real Studio Play is still owed.
