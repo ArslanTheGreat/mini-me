@@ -892,7 +892,7 @@ function Cavern.lightSeams(holder: Instance?): (number, number)
 	byTier.village = Cavern.TIERS[1]
 	local list = {}
 	for _, parent in ipairs({ root, workspace:FindFirstChild("BETA_Nodes") }) do
-		if parent then
+		if typeof(parent) == "Instance" then
 			for _, d in ipairs(parent:GetDescendants()) do
 				if d:IsA("Model") and d:GetAttribute("Cavern") then
 					table.insert(list, d)
@@ -1617,6 +1617,9 @@ end
 
 -- Widen the pocket: lift the wall and brighten its seams for everyone.
 function Cavern.open_pocket(holder: Instance, tierId: string): boolean
+	if typeof(holder) ~= "Instance" or type(tierId) ~= "string" then
+		return false
+	end
 	local tierModel = holder:FindFirstChild("Tier_" .. tierId)
 	local room = tierModel and tierModel:FindFirstChild("Pocket_" .. tierId)
 	if not room or room:GetAttribute("PocketClosed") == false then

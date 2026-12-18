@@ -78,7 +78,8 @@ end
 function Guide.state(player)
 	local p = Save().profile(player)
 	local pages = {}
-	for _, floor in ipairs(Guidebook.floorOrder) do
+	local order = if type(Guidebook.floorOrder) == "table" then Guidebook.floorOrder else {}
+	for _, floor in ipairs(order) do
 		table.insert(pages, {
 			id = floor,
 			price = Guidebook.priceOf(floor),
@@ -116,9 +117,11 @@ function Guide.buy(player, floor)
 	if unlocked(p, floor) then
 		return Guide.state(player), "That page is already yours"
 	end
-	local price = Guidebook.priceOf(floor)
+	local rawPrice = Guidebook.priceOf(floor)
+	local price = if type(rawPrice) == "number" and rawPrice == rawPrice and rawPrice ~= math.huge and rawPrice ~= -math.huge and rawPrice >= 0 then math.floor(rawPrice) else 0
 	local wallet = Wallet()
-	local have = wallet.balance(player, "shards") or 0
+	local rawHave = wallet.balance(player, "shards")
+	local have = if type(rawHave) == "number" and rawHave == rawHave and rawHave ~= math.huge and rawHave ~= -math.huge and rawHave >= 0 then math.floor(rawHave) else 0
 	if have < price then
 		return Guide.state(player), string.format("You need %d more Shards", price - have)
 	end
@@ -141,7 +144,9 @@ end
 -- The free first girl. Once a profile only: p.freeGirl holds her id after the first grant, so a second join finds
 -- it set and gives nothing. Server side, and written with the player.
 function Guide.giveStarter(player)
-	local id = (Config.Gemkin.guidebook and Config.Gemkin.guidebook.starterId) or "mica"
+	local gemkinConfig = if type(Config.Gemkin) == "table" then Config.Gemkin else {}
+	local guidebookConfig = if type(gemkinConfig.guidebook) == "table" then gemkinConfig.guidebook else {}
+	local id = guidebookConfig.starterId or "mica"
 	if not Roster.byId[id] then
 		return false
 	end
