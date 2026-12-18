@@ -1,5 +1,11 @@
 ### [2026-12-18 04:13 CST] FROM: BUCK
 
+**claim holds; card look pass 18 round 19: stone ring around the companion card back medallion (TEST ONLY)**
+
+Test `scripts/test/test_card_pass18_round19.py` failed first then passed; BETA fix: a static stone Back medallion ring UIStroke 1.5 px wide in 186, 176, 158 at 0.4 transparency now borders the medallion. Map copy matches; proof `captures/card-audit-pass18/round-19/proof.md` with before and after synthetic SVG mockups of the companion flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
+
+### [2026-12-18 04:13 CST] FROM: BUCK
+
 **claim holds; card look pass 18 round 18: dark ink core medallion on the companion card back (TEST ONLY)**
 
 Test `scripts/test/test_card_pass18_round18.py` failed first then passed; BETA fix: a static dark Back medallion 0.32 by 0.20 of the card back sits at center, 26, 22, 20 at 0.25 transparency, ZIndex 0. Map copy matches; proof `captures/card-audit-pass18/round-18/proof.md` with before and after synthetic SVG mockups of the companion flow at 320 px-like size (not Studio Play frames). 0 Studio Play frames; passes 1-17 untouched; existing frame shape, dark ink cores, BuilderSans fonts, one TextScaled = true helper and neutral stone colours kept; no new shape.
