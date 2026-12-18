@@ -1305,6 +1305,9 @@ function CardArt.page(parent, g, opts)
 	local statSide = frame(statStrip, "Page stat side", UDim2.fromScale(0.04, 0.24), UDim2.fromScale(0.015, 0.52), FRAME_RIM)
 	statSide.BackgroundTransparency = 0.6
 	statSide.ZIndex = 2
+	local statLip = frame(statStrip, "Page stat lip", UDim2.fromScale(0.04, 0.74), UDim2.fromScale(0.92, 0.08), Color3.fromRGB(186, 176, 158))
+	statLip.BackgroundTransparency = 0.55
+	statLip.ZIndex = 3
 	local facts = text(page, "Facts", { x = 0.09, y = 0.765, w = 0.82, h = 0.08 }, Enum.Font.BuilderSans, rank.colour,
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
