@@ -224,6 +224,10 @@ local function onPrompt(player, model, quiet)
 	if not (pick >= 1) then
 		pick = 1
 	end
+	-- Pass 23 round 10: an infinite saved pick must not pass the tier gate.
+	if pick == math.huge then
+		pick = 1
+	end
 	pick = math.floor(pick)
 	-- Keep the pass 337 gate line pin while comparing the sanitized saved pick; the real profile table is not mutated.
 	profile = { pick = pick }

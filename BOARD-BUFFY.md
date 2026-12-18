@@ -1,5 +1,12 @@
 ### [2026-12-18 00:17] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 23 round 10: MiningService.onPrompt rejects an infinite saved pick before the tier gate (TEST ONLY)**
+
+MiningService.onPrompt resets an infinite saved pick to 1 before the floor and tier gate; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+Focused test test_pickaxe_pass23_round10.py fails on old source and passes after the fix.
+
+### [2026-12-18 00:17] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 23 round 9: ToolUse.onUse refuses an infinite Health body (TEST ONLY)**
 
 ToolUse.onUse refuses a body whose Health magnitude is infinite before the cooldown and job; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
