@@ -50,7 +50,14 @@ end
 
 -- The rate for one core, straight from Config.
 function CuttingHouse.rateFor(core, gradeBonus)
-	local tier = math.clamp(math.floor(core.tier or 1), 1, #Economy.shardPerCut)
+	if type(core) ~= "table" then
+		return nil
+	end
+	local rawTier = tonumber(core.tier) or 1
+	if rawTier ~= rawTier or rawTier == math.huge or rawTier == -math.huge then
+		rawTier = 1
+	end
+	local tier = math.clamp(math.floor(rawTier), 1, #Economy.shardPerCut)
 	local row = Economy.shardPerCut[tier]
 	if not row then
 		return nil

@@ -536,14 +536,18 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 	if not humanoid or not root or not root:IsA("BasePart") then
 		return nil
 	end
+	local walkSpeed = tonumber(speed) or 5
+	if walkSpeed ~= walkSpeed or walkSpeed == math.huge or walkSpeed == -math.huge or walkSpeed <= 0 then
+		walkSpeed = 5
+	end
 	root.Anchored = false
 	for _, d in ipairs(model:GetDescendants()) do
 		if d:IsA("BasePart") then
 			d.CanCollide = false
 		end
 	end
-	humanoid.WalkSpeed = safeWalkSpeed(speed)
-	place(model, CFrame.lookAt(first, second))
+	humanoid.WalkSpeed = walkSpeed
+	place(model, CFrame.lookAt(waypoints[1], waypoints[2]))
 	walkerSeq += 1
 	local entry = {
 		model = model,
@@ -771,16 +775,19 @@ RunService.Heartbeat:Connect(function(dt)
 							entry.stuckFor = 0
 							local dir = target - root.Position
 							local flat = Vector3.new(dir.X, 0, dir.Z)
-							if flat.Magnitude > 0.1 then
-								entry.humanoid:MoveTo(root.Position + flat.Unit * 3)
+							local flatUnit = if flat.Magnitude > 0.1 then flat / flat.Magnitude else nil
+							if flatUnit then
+								entry.humanoid:MoveTo(entry.root.Position + flatUnit * 3)
 							end
 							entry.nudges = (entry.nudges or 0) + 1
 							if entry.nudges > 8 then
 								entry.nudges = 0
-								local here = root.Position
-								local step = Vector3.new(here.X + flat.Unit.X * 2, here.Y, here.Z + flat.Unit.Z * 2)
-								place(model, CFrame.lookAt(step, Vector3.new(target.X, here.Y, target.Z)))
-								entry.humanoid:MoveTo(target)
+								if flatUnit then
+									local here = entry.root.Position
+									local step = Vector3.new(here.X + flatUnit.X * 4, target.Y + 2.6, here.Z + flatUnit.Z * 4)
+									entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))
+									entry.humanoid:MoveTo(target)
+								end
 							end
 						end
 					else

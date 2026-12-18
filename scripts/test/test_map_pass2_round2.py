@@ -26,7 +26,9 @@ class MapPass2Round2(unittest.TestCase):
             "attempt(player, door, 1, nil)",
             "local token = nextToken(player)",
             'player:SetAttribute("BETA_TravelState", "trying")',
-            "attempt(player, door, 2, options, token)",
+            "local count = (tries[player] or 1) + 1",
+            "if count > Cfg.attempts then",
+            "attempt(player, door, count, options, token)",
             "tokens[player] = nil",
         ):
             self.assertIn(phrase, self.server)

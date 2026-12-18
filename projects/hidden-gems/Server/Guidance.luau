@@ -987,6 +987,7 @@ local function attach(inst: Instance?, label: string)
 		prompt.HoldDuration = 0
 		prompt.RequiresLineOfSight = false
 		prompt.MaxActivationDistance = 9
+		prompt.Priority = 10
 		prompt.KeyboardKeyCode = Enum.KeyCode.G
 		prompt.Enabled = false
 		if not wired[prompt] then
@@ -1009,6 +1010,7 @@ local function attach(inst: Instance?, label: string)
 	prompt.RequiresLineOfSight = false
 	prompt.KeyboardKeyCode = Enum.KeyCode.G
 	prompt.Enabled = false
+	prompt.Priority = 10
 	prompt.Parent = inst
 	wired[prompt] = true
 	prompt.Triggered:Connect(function(player)

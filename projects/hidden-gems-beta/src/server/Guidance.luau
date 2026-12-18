@@ -973,6 +973,8 @@ local function attach(inst: Instance?, label: string)
 	prompt.ObjectText = label
 	prompt.HoldDuration = 0
 	prompt.MaxActivationDistance = 9
+	-- Pass 19 round 18: outrank NpcTalk's default-priority Talk prompt so E opens Accept quest first.
+	prompt.Priority = 10
 	prompt.RequiresLineOfSight = false
 	prompt.KeyboardKeyCode = Enum.KeyCode.G
 	prompt.Enabled = false

@@ -37,23 +37,38 @@ local function saved(player)
 		return nil, nil
 	end
 	local profile = Save.profile(player)
-	profile.cards = profile.cards or blank()
+	if type(profile.cards) ~= "table" then
+		profile.cards = blank()
+	end
 	local c = profile.cards
-	local fresh = blank()
-	c.met = c.met or fresh.met
-	c.bond = c.bond or {}
-	c.mode = c.mode or {}
-	c.revealed = c.revealed or {}
-	c.party = c.party or { STARTER }
+	if type(c.met) ~= "table" then c.met = {} end
+	if type(c.bond) ~= "table" then c.bond = {} end
+	if type(c.mode) ~= "table" then c.mode = {} end
+	if type(c.revealed) ~= "table" then c.revealed = {} end
+	if type(c.party) ~= "table" then c.party = {} end
+	if not c.met[STARTER] then c.met[STARTER] = true end
 	-- a new row in the table must not break an old save
 	for _, g in ipairs(Roster.all) do
-		c.bond[g.id] = c.bond[g.id] or 0
-		c.mode[g.id] = c.mode[g.id] or "card"
-		c.revealed[g.id] = c.revealed[g.id] or false
+		c.met[g.id] = c.met[g.id] and true or false
+		local bond = tonumber(c.bond[g.id]) or 0
+		if bond ~= bond or bond == math.huge or bond == -math.huge or bond < 0 then bond = 0 end
+		local bar = g.bondMax or BOND_MAX
+		if bond > bar then bond = bar end
+		c.bond[g.id] = bond
+		if c.mode[g.id] ~= "card" then c.mode[g.id] = "card" end
+		c.revealed[g.id] = c.revealed[g.id] == true
 	end
+	local cleanParty, seen = {}, {}
+	for _, id in ipairs(c.party) do
+		if type(id) == "string" and c.met[id] and Roster.byId[id] and not seen[id] and #cleanParty < PARTY_MAX then
+			seen[id] = true
+			table.insert(cleanParty, id)
+		end
+	end
+	if #cleanParty == 0 then cleanParty = { STARTER } end
+	c.party = cleanParty
 	return c, Save
 end
-
 local function of(player)
 	local c = saved(player)
 	if c then
@@ -181,9 +196,12 @@ end
 
 function Cards.setParty(player: Player, list)
 	local s = of(player)
+	if type(list) ~= "table" then
+		return false, "A party needs at least one girl."
+	end
 	local nextParty, seen = {}, {}
-	for _, id in ipairs(list or {}) do
-		if s.met[id] and Roster.byId[id] and not seen[id] and #nextParty < PARTY_MAX then
+	for _, id in ipairs(list) do
+		if type(id) == "string" and s.met[id] and Roster.byId[id] and not seen[id] and #nextParty < PARTY_MAX then
 			seen[id] = true
 			table.insert(nextParty, id)
 		end

@@ -227,6 +227,52 @@ local function remember(s)
 	}
 end
 
+-- Retry one kept snapshot with the revision guard. Returns ok and a short reason.
+local function retryPending(key, entry): (boolean, string)
+	local conflict = false
+	local snapshot = copy(entry.snapshot)
+	snapshot.saveRevision = HttpService:GenerateGUID(false)
+	local ok, result = pcall(function()
+		return store:UpdateAsync(key, function(previous, info)
+			if (previous ~= nil and type(previous) ~= "table") or ((previous and previous.saveRevision) ~= entry.expected) then
+				conflict = true
+				return nil
+			end
+			return snapshot, (entry.userId and { entry.userId } or nil), info and info:GetMetadata() or {}
+		end)
+	end)
+	if conflict then return false, "newer profile" end
+	if not ok then return false, tostring(result) end
+	if result == nil then return false, "no result" end
+	-- Pass 19 round 20: a retried write publishes a new revision, so keep the live session and any
+	-- newer pending snapshot in step, and only clear the retry badge when nothing else is pending.
+	local revision = result.saveRevision
+	local pendingNow = pending[key]
+	if revision ~= nil then
+		if pendingNow and pendingNow ~= entry then
+			pendingNow.expected = revision
+		end
+		local retryStillPending = pendingNow ~= nil and pendingNow ~= entry
+		for player, session in pairs(sessions) do
+			if session.key == key then
+				session.expected = revision
+				if session.profile then
+					session.profile.saveRevision = revision
+				end
+				if not retryStillPending then
+					if player and player.SetAttribute then
+						player:SetAttribute("HG_SaveState", "ready")
+					end
+					if session.player then
+						session.player:SetAttribute("HG_SaveState", "ready")
+					end
+				end
+			end
+		end
+	end
+	return true, "ok"
+end
+
 -- Serialize writers. Snapshot after acquiring the slot so later calls include all prior changes.
 function Save.save(player)
 	local s = sessions[player]
@@ -264,28 +310,25 @@ task.spawn(function()
 		task.wait(5)
 		if store and next(pending) ~= nil then
 			for key, entry in pairs(pending) do
-				local conflict = false
-				local ok, result = pcall(function()
-					return store:UpdateAsync(key, function(previous, info)
-						if (previous ~= nil and type(previous) ~= "table") or ((previous and previous.saveRevision) ~= entry.expected) then
-							conflict = true
-							return nil
+				if store then
+					local ok, why = retryPending(key, entry)
+					if ok then
+						if pending[key] == entry then
+							pending[key] = nil
+							publish("ready")
+							print(string.format("[Save] retry wrote %s after %d attempt(s)", key, entry.attempts + 1))
 						end
-						return entry.snapshot, (entry.userId and { entry.userId } or nil), info and info:GetMetadata() or {}
-					end)
-				end)
-				if conflict then
-					pending[key] = nil
-					publish("conflict")
-					warn(string.format("[Save] dropped a retry for %s: the store holds a newer profile", key))
-				elseif ok and result ~= nil then
-					pending[key] = nil
-					publish("ready")
-					print(string.format("[Save] retry wrote %s after %d attempt(s)", key, entry.attempts + 1))
-				else
-					entry.attempts += 1
-					if entry.attempts % 6 == 1 then
-						warn(string.format("[Save] retry %d for %s failed: %s", entry.attempts, key, tostring(result)))
+					elseif why == "newer profile" then
+						if pending[key] == entry then
+							pending[key] = nil
+							publish("conflict")
+							warn(string.format("[Save] dropped a retry for %s: the store holds a newer profile", key))
+						end
+					else
+						entry.attempts += 1
+						if entry.attempts % 6 == 1 then
+							warn(string.format("[Save] retry %d for %s failed: %s", entry.attempts, key, tostring(why)))
+						end
 					end
 				end
 			end

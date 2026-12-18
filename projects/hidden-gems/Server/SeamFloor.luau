@@ -84,10 +84,13 @@ function SeamFloor.start()
 	-- how wide a floor is needed: shoulders, three steps in every direction
 	local params = floorParams({ seam.Parent })
 	local attr = seam.Parent and seam.Parent:GetAttribute("FloorY")
+	if type(attr) ~= "number" or attr ~= attr or attr == math.huge or attr == -math.huge then
+		attr = nil
+	end
 	-- ask BELOW the ceiling: the first ray from above hit the ceiling and put the floor 13 studs too high
 	local down = workspace:Raycast(Vector3.new(seamPos.X - 2, seamPos.Y + 2, seamPos.Z), Vector3.new(0, -30, 0), params)
 	local existing = if down then down.Position.Y else nil
-	local floorTop = finiteNumber(attr) or existing or seamPos.Y
+	local floorTop = if type(attr) == "number" then attr elseif existing then existing else seamPos.Y
 	-- the tier floor is already there: do not stack a second colliding slab on top of it
 	if existing and math.abs(existing - floorTop) <= 1.0 then
 		print(string.format("[Seam] floor at y %.1f already under the seam; no extra slab needed", existing))

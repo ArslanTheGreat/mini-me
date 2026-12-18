@@ -130,6 +130,7 @@ local Cfg = {
 local lastTry = {}
 local busy = {}
 local tokens = {}
+local tries = {}
 
 -- One fixed slot per rift. The one loop below reads this table; nothing here is made after the build.
 local rifts = {}
@@ -587,6 +588,7 @@ local function finish(player: Player, door, reason: string, token: number?)
 		return
 	end
 	busy[player] = nil
+	tries[player] = nil
 	player:SetAttribute("BETA_TravelState", "refused")
 	player:SetAttribute("BETA_TravelLast", reason)
 	print(string.format("[TravelDoors] REFUSED %s -> %s (%d): %s", player.Name, door.name, Places[door.key], reason))
@@ -620,6 +622,7 @@ function attempt(player: Player, door, count: number, options: TeleportOptions?,
 	if player.Parent ~= Players then
 		return
 	end
+	tries[player] = count
 	if count > Cfg.attempts then
 		finish(player, door, string.format("stopped after %d attempts, the docs' cap", Cfg.attempts), myToken)
 		return
@@ -786,12 +789,17 @@ function Doors.start()
 		player:SetAttribute("BETA_TravelLast", text)
 		local door = busy[player]
 		if options and door then
+			local count = (tries[player] or 1) + 1
 			local token = nextToken(player)
 			player:SetAttribute("BETA_TravelState", "trying")
+			if count > Cfg.attempts then
+				finish(player, door, string.format("stopped after %d attempts, the docs' cap", Cfg.attempts), token)
+				return
+			end
 			local wait = if result == Enum.TeleportResult.Flooded then Cfg.floodDelay else Cfg.retryDelay
 			task.delay(wait, function()
 				if player.Parent == Players and busy[player] == door and tokens[player] == token then
-					attempt(player, door, 2, options, token)
+					attempt(player, door, count, options, token)
 				end
 			end)
 		end
@@ -801,6 +809,7 @@ function Doors.start()
 		lastTry[player] = nil
 		busy[player] = nil
 		tokens[player] = nil
+		tries[player] = nil
 	end)
 
 	if layout.arrival then

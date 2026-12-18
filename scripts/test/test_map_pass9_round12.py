@@ -39,7 +39,7 @@ class MapPass9Round12(unittest.TestCase):
         self.apply = self.raw[self.raw.index("local function applyState(s)"):self.raw.index('dustLabel.Text = "0 SHARDS"')]
 
     def test_apply_state_sets_dust_label_chip_and_memory(self) -> None:
-        self.assertIn("local dust = finiteNumber(s.dust, 0)", self.apply)
+        self.assertIn("local dust = s.dust or 0", self.apply)
         self.assertIn("shownDust = dust", self.apply)
         self.assertIn('dustLabel.Text = string.format("%d SHARDS", dust)', self.apply)
         self.assertIn("dustChip.Visible = (math.floor(dust) > 0)", self.apply)

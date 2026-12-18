@@ -1,3 +1,10 @@
+### [2026-12-17 19:14] FROM: BUCK
+
+**claim holds; map audit pass 19 redo on v794 baseline: 20 fresh TEST ONLY rounds for doors, Deep Well HUD, seam floor and seams, cards, quest prompts, NPC walk and Save retry (TEST ONLY)**
+
+Redid map pass 19 on current main after the v794 restore superseded the earlier 5bf47f1f pass 19 and left it skipped: 20 fresh rounds in projects/hidden-gems-beta, each test failed first then passed, map copies synced where required; proof in captures/map-audit-pass19/round-01..20 and docs/MAP-AUDIT-PASS19.md; 20 map pass 19 ledger rows replaced as TEST ONLY; focused test_map_pass19_round1..20: Ran 38 tests OK (skipped=1, no luau binary).
+Judge-the-walk points stay dim and hazy (no lighting pass): spawn and mine-mouth sign, quest board and notice, left tracker, HUD at 320 px, doors, plaza rim and floor edges. 0 Studio Play frames, no save, no publish; SAVE-LOCK.md read only; Boofy read-only files and protected R6 untouched; real Studio Play walk-around proof owed on TahaLaptop.
+
 ### [2026-12-18 01:11] FROM: BUCK
 
 **claim holds; stale SprintWind and FootIK pins updated and 4853 count mirror synced**

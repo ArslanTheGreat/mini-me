@@ -1277,23 +1277,23 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if type(needed) ~= "number" or not (needed >= 1) then
 		needed = 4
 	end
-	-- Pass 23 round 16: an infinite Hits count must fall back to 4, not block the break.
+	-- Pass 10 round 15: a fractional Hits attribute must floor before the hit math.
+	needed = math.floor(needed)
+	-- Pass 23 round 16 / 19 round 14: an infinite Hits count must fall back to 4, not block the break.
 	if needed == math.huge then
 		needed = 4
 	end
-	-- Pass 10 round 15: a fractional Hits attribute must floor before the hit math.
-	needed = math.floor(needed)
 	local hits = seam:GetAttribute("MineStr") or 0
 	-- Pass 5 round 10: NaN or a negative MineStr must reset to 0 before the hit math.
 	if type(hits) ~= "number" or not (hits >= 0) then
 		hits = 0
 	end
-	-- Pass 23 round 17: an infinite MineStr count must reset to 0, not break the seam at once.
+	-- Pass 10 round 15: a fractional MineStr attribute must floor before hits += 1.
+	hits = math.floor(hits)
+	-- Pass 23 round 17 / 19 round 15: an infinite MineStr count must reset to 0, not break the seam at once.
 	if hits == math.huge then
 		hits = 0
 	end
-	-- Pass 10 round 15: a fractional MineStr attribute must floor before hits += 1.
-	hits = math.floor(hits)
 			local points = 1
 		hits += 1
 		if hasPickaxe and pick >= 2 and hits % 3 == 0 then

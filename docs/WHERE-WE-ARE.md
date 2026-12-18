@@ -1,3 +1,9 @@
+## Update 2026-12-17 19:14 Central - map audit pass 19 redo on the v794 baseline (TEST ONLY)
+
+- **Done:** 20 fresh pass 19 map rounds redone on current v794 main after the earlier `5bf47f1f` pass 19 was superseded by the v794 restore; each focused test failed first then passed after the fix. Map copies synced where required.
+- **Checks:** `test_map_pass19_round1..20` Ran 38 tests OK (skipped=1, no `luau` binary); proof under `captures/map-audit-pass19/`; 20 `map pass 19` ledger rows replaced `TEST ONLY`; `docs/MAP-AUDIT-PASS19.md` rewritten with round table, close-out and TahaLaptop walk-around checklist.
+- **Lock / Play:** `SAVE-LOCK.md` read only, untouched. No save, no publish, 0 Studio Play frames, all 20 rounds `TEST ONLY`. Lighting stays dim and hazy (no lighting pass). Boofy read-only files and protected R6 untouched. Real Studio Play walk-around proof on TahaLaptop is owed: spawn and mine-mouth sign, quest board and notice, left tracker, HUD at 320 px, doors, plaza rim and floor edges.
+
 ## Update 2026-12-17 19:07 Central - state refresh and audit re-check; pass 26 closed, three passes running, v794 restore blocked (TEST ONLY)
 
 - **Main top before push at `39fc02f6` (19:10 Central):** movement audit pass 26 closed `c07feb12` (doc `docs/MOVEMENT-AUDIT-PASS26.md`, 20 proofs, 20 TEST ONLY ledger rows, count mirror **4812**); pickaxe pass 24 closed `a0314c0d`; pickaxe pass 25 closed `39fc02f6` (proof for rounds 01-20); movement pass 27 round 1 `9203709b` + `f71ef23a` started; card look pass 11/12 landed; Hollow Lanterns round 15 PART DONE saved **v152** and Lost Meridian round 12 DONE saved **v126** on `BOARD-BOOFY.md`.
