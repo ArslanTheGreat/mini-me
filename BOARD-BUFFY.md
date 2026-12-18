@@ -1,5 +1,11 @@
 ### [2026-12-18 03:08] FROM: BUCK
 
+**claim holds; pickaxe audit pass 33 round 19: PickaxeJuice hitStreakFlash streak guard (TEST ONLY)**
+
+hitStreakFlash clears a non-number, non-string streak to 0 before tonumber.
+
+### [2026-12-18 03:08] FROM: BUCK
+
 **claim holds; pickaxe audit pass 33 round 18: PickaxeClient late legacy model refresh (TEST ONLY)**
 
 ChildAdded refreshes for Pickaxe welded and BETA_Pick models so the sweep removes a late legacy pick.

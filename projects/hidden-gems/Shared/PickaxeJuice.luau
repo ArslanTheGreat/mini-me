@@ -469,6 +469,10 @@ function PickaxeJuice.hitStreakSlash(streak): number
 end
 
 function PickaxeJuice.hitStreakFlash(streak): number
+	-- Pass 33 round 19: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
