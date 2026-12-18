@@ -324,6 +324,10 @@ function PickaxeCarry.returnHoldFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 25 round 8: a non-table RETURN_HOLD_STAGE must not error the stage lookup.
+	if type(PickaxeCarry.RETURN_HOLD_STAGE) ~= "table" then
+		PickaxeCarry.RETURN_HOLD_STAGE = {}
+	end
 	local value = PickaxeCarry.RETURN_HOLD_STAGE[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 0.04
@@ -337,6 +341,10 @@ function PickaxeCarry.releaseUrgencyFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 25 round 10: a non-table RELEASE_URGENCY must not error the stage lookup.
+	if type(PickaxeCarry.RELEASE_URGENCY) ~= "table" then
+		PickaxeCarry.RELEASE_URGENCY = {}
+	end
 	local value = PickaxeCarry.RELEASE_URGENCY[n]
 	if not isFiniteNumber(value) or value <= 0 then
 		value = 1.0
@@ -402,6 +410,10 @@ function PickaxeCarry.swingDropFor(stage): number
 		n = 1
 	end
 	n = math.clamp(math.floor(n), 1, 3)
+	-- Pass 25 round 9: a non-table SWING_DROP must not error the stage lookup.
+	if type(PickaxeCarry.SWING_DROP) ~= "table" then
+		PickaxeCarry.SWING_DROP = {}
+	end
 	local value = PickaxeCarry.SWING_DROP[n]
 	if not isFiniteNumber(value) or value < 0 then
 		value = 0
