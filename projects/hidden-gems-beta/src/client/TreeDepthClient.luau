@@ -181,6 +181,9 @@ local function tick(dt)
 	local cam = workspace.CurrentCamera
 	local char = player.Character
 	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if root and not root:IsA("BasePart") then
+		root = nil
+	end
 	if not cam or not root then
 		lastPos = nil
 		lastRoot = nil

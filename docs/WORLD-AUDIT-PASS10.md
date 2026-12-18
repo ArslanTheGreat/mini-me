@@ -87,3 +87,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round10.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: non-finite Count on the bottom-row village buttons; no pass touched VillageSnipeHud before.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - TreeDepthClient tick requires a BasePart root
+
+- **Fault / gap:** tick accepted any child named `HumanoidRootPart` and read `root.Position` every frame, so a Folder or other non-BasePart root errored the canopy walk check and leaf burst.
+- **Fix:** tick sets `root = nil` unless the child is a `BasePart` before the camera/root check, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round11.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: TreeDepthClient root type guard; passes 1-9 never touched TreeDepthClient.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
