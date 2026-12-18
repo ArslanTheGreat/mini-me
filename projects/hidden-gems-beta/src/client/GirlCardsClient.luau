@@ -1312,6 +1312,15 @@ cinemaName.TextXAlignment = Enum.TextXAlignment.Center
 cinemaName.TextYAlignment = Enum.TextYAlignment.Bottom
 cinemaName.ZIndex = 41
 cinemaName.Parent = cinema
+local cinemaNamePlate = Instance.new("Frame")
+cinemaNamePlate.Name = "Reveal name plate"
+cinemaNamePlate.Position = UDim2.new(0, 12, 1, -116)
+cinemaNamePlate.Size = UDim2.new(1, -24, 0, 78)
+cinemaNamePlate.BackgroundColor3 = Color3.fromRGB(23, 19, 16)
+cinemaNamePlate.BackgroundTransparency = 0.35
+cinemaNamePlate.BorderSizePixel = 0
+cinemaNamePlate.ZIndex = 40
+cinemaNamePlate.Parent = cinema
 
 local cinemaLine = Instance.new("TextLabel")
 cinemaLine.BackgroundTransparency = 1
