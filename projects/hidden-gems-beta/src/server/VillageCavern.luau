@@ -61,8 +61,8 @@ Cavern.TIERS = {
 		-- pass light-mood: the timber seam crystal stays bright, but its lamp is a soft blue, not near-white,
 		-- so the cut face and the entry wall next to it sit in shade instead of blowing out.
 		seamColor = Color3.fromRGB(170, 182, 188),
-		glowRange = 20,
-		glowBrightness = 1.1,
+		glowRange = 16,
+		glowBrightness = 0.9, -- brightness pass 1: was 1.1 at range 20
 		fillBrightness = 0.70,
 		gradeBand = { 1, 2 },
 	},
@@ -83,11 +83,12 @@ Cavern.TIERS = {
 		pick = 1,
 		regrow = 75,
 		seamColor = Color3.fromRGB(138, 206, 120),
-		glowRange = 22,
+		glowRange = 14,
 		-- Pass 139: one lamp rule for the whole cluster. All sixteen dark seams take this one value; a lamp
-		-- higher than the vault's blew the wall out instead of showing the cut face. 1.5 at range 22 reads
-		-- the seam without turning the tunnel white.
-		glowBrightness = 1.5,
+		-- higher than the vault's blew the wall out instead of showing the cut face.
+		-- Brightness pass 1: 1.5 at range 22 still washed the dark tier walls green-white, so the dark tier
+		-- lamp is now 0.8 at range 14; the seam crystal itself stays bright.
+		glowBrightness = 0.8,
 		fillBrightness = 0.65, -- pass 139: was 0.50, and the tunnel floor did not read between the lamps
 		gradeBand = { 2, 4 },
 	},
@@ -108,8 +109,8 @@ Cavern.TIERS = {
 		pick = 1,
 		regrow = 60,
 		seamColor = Color3.fromRGB(176, 132, 242),
-		glowRange = 22,
-		glowBrightness = 1.5,
+		glowRange = 16,
+		glowBrightness = 1.0, -- brightness pass 1: was 1.5 at range 22
 		fillBrightness = 0.50,
 		gradeBand = { 3, 5 },
 	},
@@ -373,8 +374,8 @@ end
 local function lantern(parent: Instance, cf: CFrame)
 	local bulb = part(parent, "Lantern", Vector3.new(0.8, 1.2, 0.8), cf, Color3.fromRGB(195, 146, 82), Enum.Material.Glass, { Transparency = 0.15, CanCollide = false, CanQuery = false, CanTouch = false })
 	local light = Instance.new("PointLight")
-	light.Range = 22
-	light.Brightness = 1.0
+	light.Range = 18 -- brightness pass 1: was 22
+	light.Brightness = 0.8 -- brightness pass 1: was 1.0
 	light.Color = Color3.fromRGB(195, 150, 100)
 	light.Shadows = false
 	light.Parent = bulb
@@ -597,8 +598,8 @@ local function buildMouth(parent: Instance, ledgeY: number, floorY: number)
 	-- opening, two banner poles, and an outline that survives the dusk light.
 	local crest = part(mouth, "Crest", Vector3.new(8.6, 2.4, 0.6), CFrame.new(x, base + 13.4, z - 1.5), Color3.fromRGB(185, 148, 84), Enum.Material.Glass)
 	local crestLight = Instance.new("PointLight")
-	crestLight.Range = 40
-	crestLight.Brightness = 1.2
+	crestLight.Range = 24 -- brightness pass 1: was 40
+	crestLight.Brightness = 0.8 -- brightness pass 1: was 1.2
 	crestLight.Color = Color3.fromRGB(185, 148, 90)
 	crestLight.Shadows = false
 	crestLight.Parent = crest
@@ -1032,8 +1033,8 @@ function Cavern.start()
 	-- and a walk north stopped on it at z 872.77 (measured pass 132). Now 10.50..11.90, 7.50 of headroom.
 	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, mouthY + 8.2, Cavern.ENTRY.Z + 3.5), Color3.fromRGB(185, 146, 96), Enum.Material.Glass)
 	local ml = Instance.new("PointLight")
-	ml.Range = 34
-	ml.Brightness = 1.1
+	ml.Range = 24 -- brightness pass 1: was 34
+	ml.Brightness = 0.8 -- brightness pass 1: was 1.1
 	ml.Color = Color3.fromRGB(185, 146, 96)
 	ml.Shadows = false
 	ml.Parent = mouthLamp

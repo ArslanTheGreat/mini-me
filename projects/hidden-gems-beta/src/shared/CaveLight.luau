@@ -23,42 +23,45 @@ CaveLight.NAMES = { "LightZone_Mine", "LightZone_Vault", "LightZone_DeepHall" }
 -- and the lanterns are the light on the wall, and they stay where VillageCavern put them.
 CaveLight.PRESETS = {
 	LightZone_Mine = {
-		clock = 14.0,
-		brightness = 0.45,
-		ambient = { 34, 34, 42 },
-		outdoor = { 30, 30, 38 },
+		-- Brightness pass 1: the mine mouth and the dark tier read pale green-white at 0.45 with a noon
+		-- clock and thin air. The mine now sits at dusk (clock 19.0), brightness 0.28, darker ambients
+		-- and thicker haze, so the mouth and the dark tier stay dark.
+		clock = 19.0,
+		brightness = 0.28,
+		ambient = { 22, 22, 28 },
+		outdoor = { 18, 18, 24 },
 		fog = { 58, 60, 70 },
 		fogStart = 0,
 		fogEnd = 260,
 		exposure = 0.08,
-		atmosDensity = 0.20,
-		atmosHaze = 0.55,
+		atmosDensity = 0.30,
+		atmosHaze = 1.6,
 		atmosColour = { 120, 132, 166 },
 	},
 	LightZone_Vault = {
-		clock = 15.0,
-		brightness = 0.30,
+		clock = 19.0, -- brightness pass 1: was 15.0
+		brightness = 0.22, -- brightness pass 1: was 0.30
 		ambient = { 26, 22, 36 },
 		outdoor = { 22, 20, 32 },
 		fog = { 20, 20, 28 },
 		fogStart = 6,
 		fogEnd = 120,
 		exposure = 0.12,
-		atmosDensity = 0.26,
-		atmosHaze = 0.60,
+		atmosDensity = 0.34, -- brightness pass 1: was 0.26
+		atmosHaze = 1.8, -- brightness pass 1: was 0.60
 		atmosColour = { 90, 84, 116 },
 	},
 	LightZone_DeepHall = {
-		clock = 14.5,
-		brightness = 0.80,
+		clock = 18.5, -- brightness pass 1: was 14.5
+		brightness = 0.55, -- brightness pass 1: was 0.80
 		ambient = { 62, 54, 46 },
 		outdoor = { 46, 40, 34 },
 		fog = { 48, 44, 40 },
 		fogStart = 0,
 		fogEnd = 220,
 		exposure = 0.12,
-		atmosDensity = 0.15,
-		atmosHaze = 0.45,
+		atmosDensity = 0.28, -- brightness pass 1: was 0.15
+		atmosHaze = 1.4, -- brightness pass 1: was 0.45
 		atmosColour = { 132, 116, 96 },
 	},
 }

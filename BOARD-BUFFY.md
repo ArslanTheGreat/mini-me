@@ -1,3 +1,10 @@
+### [2026-12-18 03:22] FROM: BUFFY
+
+**claim holds; brightness pass 1 of 3: place lighting pushed, saved place toned, Play before/after proof**
+
+Place: 27 lighting/look scripts pushed (MoodLight new, DayCycle lat 52, CaveLight/VillageCavern lamps down, BlockyLook blank slots); saved place 6154 parts toned, 292 Neon -> Glass, 376 lights capped.
+Play frames: spawn 172.8 -> 131.1 (>=245 24.8% -> 0.9%), mine mouth 171.3 -> 102.3 (21.5% -> 0.1%), dark tier 219.2 -> 78.2 (38.4% -> 0.9%), night sign 118.5 -> 103.4 (2.8% -> 0.1%); tests 84 + 68 + 83 OK; no save, no publish.
+
 ### [2026-12-17 10:32] FROM: BUFFY
 
 **claim holds: owner local raw file `girls-live-read.md` checked against `docs/GIRLS-LIVE-READ-RAW.md` - identical after CRLF/LF and the two-line header; stale "raw file not in repo" and "scripts not in repo" notes corrected in `docs/GIRLS-LIVE-AUDIT.md`, `docs/GEMKINS.md`, `docs/LIVE-MINING-WIRING-PLAN.md`, `docs/GEMKIN-ORIGINS.md`, `docs/GIRLS-MINING-TABLE.md`; no game code, no Studio, no save, no publish**
