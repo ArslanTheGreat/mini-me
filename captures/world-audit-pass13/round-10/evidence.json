@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 10,
+ "kind": "TEST ONLY",
+ "commit": "d41a896c",
+ "test": "scripts/test/test_world_pass13_round10.py",
+ "fix": {
+  "GuidePanel.validFloor guards value type": "validFloor returns nil unless the value is a number or string before tonumber, in BETA and the map copy; both copies byte-identical."
+ }
+}

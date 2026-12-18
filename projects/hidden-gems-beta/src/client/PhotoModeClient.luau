@@ -15,6 +15,9 @@ local watchConns = {}
 local guiConn = nil
 
 local function hideOne(d: Instance)
+	if typeof(d) ~= "Instance" then
+		return
+	end
 	if hidden[d] then
 		return
 	end

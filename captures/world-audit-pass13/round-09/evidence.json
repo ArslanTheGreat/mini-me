@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "d41a896c",
+ "test": "scripts/test/test_world_pass13_round09.py",
+ "fix": {
+  "GearPanel row button requires string socket id": "the row button requires a non-empty string socket id before InvokeServer, in BETA and the map copy; both copies byte-identical."
+ }
+}

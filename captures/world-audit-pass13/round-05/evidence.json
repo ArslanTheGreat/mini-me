@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 5,
+ "kind": "TEST ONLY",
+ "commit": "e5839569",
+ "test": "scripts/test/test_world_pass13_round05.py",
+ "fix": {
+  "DayCycle.start guards HOLD attribute type": "start() checks rawHold is a number or string before tonumber, keeping default hold on bad type, in BETA and the map copy; both copies byte-identical."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "pass": 13,
+ "round": 17,
+ "kind": "TEST ONLY",
+ "commit": "cb7d0a4a",
+ "test": "scripts/test/test_world_pass13_round17.py",
+ "fix": {
+  "SeamRush.start guards cavern table": "start() requires type(cavern) == \"table\" and type(cavern.TIERS) == \"table\" before reading tiers, in BETA and the map copy; both copies byte-identical."
+ }
+}
