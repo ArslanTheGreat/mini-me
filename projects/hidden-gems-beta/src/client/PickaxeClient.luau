@@ -270,7 +270,8 @@ local function watch(char)
 	watchedChar = char
 	refresh()
 	table.insert(watchedConns, char.ChildAdded:Connect(function(child)
-		if child:IsA("Tool") then
+		-- Pass 33 round 18: a late legacy welded pickaxe model must also refresh the sweep.
+		if child:IsA("Tool") or child.Name == "Pickaxe welded" or child.Name == "BETA_Pick" then
 			task.defer(refresh)
 		end
 	end))
