@@ -1502,6 +1502,22 @@ function CardArt.page(parent, g, opts)
 	local factsPlate = frame(page, "Facts plate", UDim2.fromScale(0.08, 0.755), UDim2.fromScale(0.84, 0.10), INK)
 	factsPlate.BackgroundTransparency = 0.4
 	factsPlate.ZIndex = 4
+	if type(g.family) ~= "string" or type(g.role) ~= "string" or type(g.rarity) ~= "string" then
+		local safeFactsRow = {}
+		for key, value in pairs(g) do
+			safeFactsRow[key] = value
+		end
+		if type(safeFactsRow.family) ~= "string" then
+			safeFactsRow.family = ""
+		end
+		if type(safeFactsRow.role) ~= "string" then
+			safeFactsRow.role = ""
+		end
+		if type(safeFactsRow.rarity) ~= "string" then
+			safeFactsRow.rarity = "Rough"
+		end
+		g = safeFactsRow
+	end
 	local facts = text(page, "Facts", { x = 0.09, y = 0.765, w = 0.82, h = 0.08 }, Enum.Font.BuilderSans, rank.colour,
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
