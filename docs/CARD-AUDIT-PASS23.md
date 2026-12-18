@@ -158,3 +158,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7268; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 20 - Chip placement finite width guard
+
+- **Fault / gap:** The reveal chip placement used the raw gui width, so a NaN or infinite width skipped the narrow-phone check without a finite fallback.
+- **Fix:** Clamp a non-finite chip placement width to 390 so the desktop anchor branch runs with a finite width value. Fix commit `5f5d6a65e`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-20/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round20.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7270; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
