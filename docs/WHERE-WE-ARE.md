@@ -1,22 +1,19 @@
 ## Update 2026-12-17 22:32 Central (Thursday) (BUCK) - board, ledger, queue and state refresh; mirror synced to 5942; failing tests grouped by lane; Decisions for Master (TEST ONLY)
 
-- **Main read at `71da4d93f`:** highest closed passes are movement 37 (`804b556a3`, `docs/MOVEMENT-AUDIT-PASS37.md`), pickaxe 41 (`71da4d93f`, `docs/PICKAXE-AUDIT-20.md` Pass 41), map 25 (`763375771`, `docs/MAP-AUDIT-PASS25.md`), NPC 14 (`ff5c05361`, `docs/NPC-AUDIT-PASS14.md`) and world 12 (`3e7df7d19`, `docs/WORLD-AUDIT-PASS12.md`). On `main` now: NPC pass 15 round 1 landed (`250a32f95`, `docs/NPC-AUDIT-PASS15.md`), running. Next free passes: movement 38, pickaxe 42, map 26, world 13; NPC 16 after pass 15 closes.
+- **Main read at `02b0bfafb`:** highest closed passes are movement 37 (`804b556a3`, `docs/MOVEMENT-AUDIT-PASS37.md`), pickaxe 41 (`1977fdaec`, `docs/PICKAXE-AUDIT-20.md` Pass 41), map 25 (`763375771`, `docs/MAP-AUDIT-PASS25.md`), NPC 14 (`ff5c05361`, `docs/NPC-AUDIT-PASS14.md`) and world 12 (`3e7df7d19`, `docs/WORLD-AUDIT-PASS12.md`). On `main` now: NPC pass 15 round 1 landed (`250a32f95`, `docs/NPC-AUDIT-PASS15.md`), running. On `main` now: map pass 26 rounds 1-20 landed (`1977fdaec`, close-out next). Next free passes: movement 38, pickaxe 42, world 13; NPC 16 after pass 15 closes.
 - **Board / ledger / mirror / queue:** `BOARD-BUFFY.md` top sorted newest first by true time; malformed double heading `03:09` over our old `21:12` post fixed and old post heading marked Central; movement pass 33 `21:25` and pass 35 `21:53` headings marked Central; missing Central headings restored for world pass 11 rounds 14-17 (`2026-12-17 21:35 Central`), pickaxe pass 33 close (`2026-12-17 21:17 Central`), movement pass 32 claimed (`2026-12-17 21:09 Central`), movement pass 36 round 1 (`2026-12-17 22:06 Central`) and rounds 2-20 (`2026-12-17 22:11 Central`); 1 duplicate NPC pass 2 v794 round 14 block and 1 stray unheaded movement pass 36 handoff copy removed; no double blanks or empty headings; blanks fixed after headings. `docs/PROOF-LEDGER.md`: removed 10 duplicate `world pass 10` rounds 11-20 `PENDING` rows, kept the hashed rows and the two distinct `pickaxe clip 8860` round 8 rows; no malformed rows; only two legacy `pending commit` rows. Count mirror synced to **5942** tests in `README.md` and `projects/hidden-gems/progress.json`. `plans/QUEUE-REPO.md` NOW/NEXT rewritten with the live numbers above.
 - **TEST ONLY / Play owed:** map pass 19, map pass 20, movement pass 27 and pickaxe pass 27 are TEST ONLY with **0 Studio Play frames**; all later passes are TEST ONLY too. Real Studio Play proof on TahaLaptop is still owed for these and all earlier TEST ONLY rounds. `SAVE-LOCK.md` read only, not edited; no save and no publish; no source edited here.
 
 ### Failing tests by lane
 
-Focused run on `71da4d93f`: the earlier failing lane tests now give `Ran 14 tests`, 4 failures, all world; the 8 stale pins fixed in `71bfae51d` cleared pickaxe and 10 world items, and the count mirror is now synced to **5942** (the 2 count-mirror failures from the earlier 5801-test full run are gone). **4 lane items remain, all world** (no source edited here). Grouped so each lane chat can pick up its own:
+Focused recheck on `02b0bfafb`: `Ran 14 tests`, `OK`; the 4 stale world pins fixed in `02b0bfafb` clear the last lane failures, and the count mirror is synced to **5942**. **0 lane failures remain** (no source edited here). Grouped so each lane chat can pick up its own:
 
 | Lane | Failures | File | Failing test |
 | --- | ---: | --- | --- |
 | Movement | 0 | none | none |
 | Pickaxe | 0 | none | none |
 | Map | 0 | none | none |
-| World | 1 failure | `scripts/test/test_verdant_roots.py` | `test_critter_loop_holds_then_slows_to_sixty_percent` |
-| World | 1 failure | `scripts/test/test_world_pass3_round7.py` | `test_restore_uses_finite_number_for_quest_counts` |
-| World | 1 failure | `scripts/test/test_world_pass5_round14.py` | `test_sweep_all_seams` |
-| World | 1 failure | `scripts/test/test_world_pass6_round6.py` | `test_strict_types` |
+| World | 0 | none | none |
 | NPC | 0 | none | none |
 | Card/HUD outside Boofy's files | 0 | none | none |
 
