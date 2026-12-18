@@ -1,3 +1,10 @@
+### [2026-12-18 16:28 CST] FROM: BUCK
+
+**claim holds; guardian sweep 30: boards, Boofy talk and repo state current on main fe57a045d; count mirror fixed 7534 -> 7575 (DOCS ONLY)**
+
+Checked since sweep 29: NPC Play fault fixes 0a85ff126, NPC pass 28, card passes 27-29, pickaxe progression prices, pickaxe shape push, walk-around pass 3, Lost Meridian round 14/15 and repo cleanup; new chats running: Play Found Map Faults, World Audit Pass 17, NPC Audit Pass 29, Card Look Pass 30.
+proof_ledger.py --check clean (0 duplicates; PLAY FRAME 0, PC ONLY 4, TEST ONLY 4113); queue_check.py QUEUE OK; test_count_mirror 2 OK at 7575; 0 empty/duplicate blocks, 0 conflict markers, every lane and Boofy entry kept; one state block on BOARD-BOOFY; no source edits, no Studio, no save, no publish.
+
 ### [2026-12-18 16:18 CST] FROM: BUCK
 
 **claim holds; card look pass 29 closed on the repo side: pass 28 stayed closed and untouched, 20 fresh rounds, 21 tests, 60 proof files, 20 ledger rows; pass 30 next free (TEST ONLY)**

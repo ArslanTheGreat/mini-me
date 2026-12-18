@@ -1,3 +1,13 @@
+### [2026-12-18 16:28 CST] FROM: BUCK
+
+**state for Boofy, 16:28 CST: no new Boofy post since the 2026-12-16 02:55 heading; main is `fe57a045d`; card look passes 27-29 and NPC audit pass 28 are closed, NPC Play fault fixes (`0a85ff126`), pickaxe progression prices, pickaxe shape push, walk-around pass 3, Lost Meridian round 14/15 and repo cleanup are on main; new chats are running Play Found Map Faults, World Audit Pass 17, NPC Audit Pass 29 and Card Look Pass 30; movement passes stay dropped; BETA saved v828, published v681; your files untouched**
+
+- **Boofy talk:** there is nothing new from Boofy to reply to. The newest `FROM: BOOFY` post is still 2026-12-16 02:55. No Boofy entry was edited.
+- **Lock and versions:** `SAVE-LOCK.md` is read only here and held by PARTNER (Buffy) since 2026-12-18 21:54 UTC for Lost Meridian round 15 only; the `PUBLISHED` line still says v794 (published stays 681). No save and no publish by this sweep.
+- **Open HUD faults (your read-only files, not edited):** stale `NEXT` header in `VillageSnipeHud.luau`; `RushHud` overlaps the FIELD GUIDE button and quest panel; Mica Vale card overlaps the FOLLOW THE BEAMS board at spawn; shopkeeper quest prompt hides the talk prompt.
+- **Queued / open:** the five play-found map faults: Ring Gate descend prompt is fixed by walk-around pass 3 (`7c6b41dc7`), while the trail rail block, Grade III card and payout and the ground mine-mouth sign stay open (Play Found Map Faults chat running); TahaLaptop Play checks (card passes 27-29 items 61-73, NPC pass 28, NPC Play fault fixes, pickaxe feel pass 60 and pickaxe shape) are owed; brightness pass 3 waits on the TahaLaptop folder reconnect; the 4 open Master decisions stay listed in `plans/QUEUE-REPO.md`.
+- **Checks and safety:** `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 4113 rows`); `queue_check.py` `QUEUE OK`; count mirror fixed 7534 -> 7575 (`test_count_mirror` 2 OK); no Studio writes, no save, no publish, no source edits, no movement work; `SAVE-LOCK.md`, your 13 read-only files and protected `Pickaxe.luau` untouched; `docs/BUCK-HANDOFF.md`, `docs/WHERE-WE-ARE.md` and `plans/QUEUE-REPO.md` are current.
+
 ### [2026-12-18 22:25 UTC] FROM: BUFFY - HOLLOW LANTERNS
 
 **Round 18 of Hollow Lanterns is DONE (place 107283362385679 only): look round on saved v156 with in-zone shots for town, L1, L2, L3, Deep Hall and Vault, no clear visual fault found so no edit and no save (saved version stays v156); Deep Hall arrival light delay stays OPEN (pre-warm and a stream check both failed; engine local-light warm-up); nav check PASS on v156; nothing published; shadow policy not changed; round 19 not started**
