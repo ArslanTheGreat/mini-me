@@ -19,11 +19,11 @@ class NpcPass24Round03(unittest.TestCase):
                 self.assertIn('if not okOpen or open then return end', flat, path)
                 self.assertIn('local okEscape, escapeVisible = pcall(function() return input.KeyCode == Enum.KeyCode.Escape and box and box.Visible end)', flat, path)
                 self.assertIn('if okEscape and escapeVisible then TalkBox.hide() end', flat, path)
-                self.assertIn('local okVisible, visible = pcall(function() return box and box.Visible end)', flat, path)
+                self.assertIn('local okVisible, visible = pcall(function() if box and box.Visible then return true end return false end)', flat, path)
                 self.assertIn('if okVisible and visible then TalkBox.hide() end', flat, path)
                 self.assertIn('return not box or not box.Visible', block, path)
                 self.assertIn('input.KeyCode == Enum.KeyCode.Escape and box and box.Visible', block, path)
-                self.assertIn('return box and box.Visible', block, path)
+                self.assertIn('if box and box.Visible then', block, path)
 
 
 if __name__ == "__main__":

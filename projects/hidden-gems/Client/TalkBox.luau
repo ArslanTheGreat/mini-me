@@ -703,7 +703,10 @@ player.CharacterRemoving:Connect(function()
 	savedHumanoid = nil
 	-- Pass 24 round 03: guard the CharacterRemoving box.Visible read inside pcall.
 	local okVisible, visible = pcall(function()
-		return box and box.Visible
+		if box and box.Visible then
+			return true
+		end
+		return false
 	end)
 	if okVisible and visible then
 		TalkBox.hide()
