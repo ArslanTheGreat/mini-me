@@ -214,7 +214,7 @@ local function part(parent, name, size, cf, color, material, extra)
 	return p
 end
 
--- The pickaxe in the hand, or nil. Bare hands still strike; the pick adds tier reach and juice, not the right to hit.
+-- The pickaxe in the hand, or nil. A bare hand cannot cut a seam; the pick carries the tier gate and juice.
 local function pickaxeInHand(player: Player): Tool?
 	-- Pass 28 round 17: a non-Instance player must not be read for its character.
 	if typeof(player) ~= "Instance" then
@@ -1434,6 +1434,27 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		need = 1
 	end
 	need = math.max(1, math.floor(need))
+	-- Pickaxe progression: a deeper seam tier and a higher grade raise the pick the seam needs,
+	-- even when a seam row still carries Pick 1. Dark needs Stone, Vault needs Copper, and grade
+	-- III/IV/V need Copper/Iron/Gold through Config.economy.pickByGrade.
+	local seamTierId = seam:GetAttribute("SeamTier")
+	if type(seamTierId) == "string" then
+		local tierNeed = if seamTierId == "vault" then 3 elseif seamTierId == "dark" then 2 else 1
+		need = math.max(need, tierNeed)
+	end
+	local rawGrade = seam:GetAttribute("GradeNumber")
+	if rawGrade == nil then
+		rawGrade = seam:GetAttribute("Grade")
+	end
+	local seamGradeNo = tonumber(rawGrade)
+	local gradePicks = if type(Config) == "table" and type(Config.economy) == "table" then Config.economy.pickByGrade else nil
+	if seamGradeNo and seamGradeNo == seamGradeNo and math.abs(seamGradeNo) ~= math.huge and type(gradePicks) == "table" and #gradePicks > 0 then
+		local g = math.clamp(math.floor(seamGradeNo), 1, #gradePicks)
+		local gradeNeed = tonumber(gradePicks[g])
+		if gradeNeed and gradeNeed == gradeNeed and gradeNeed >= 1 and gradeNeed ~= math.huge then
+			need = math.max(need, math.floor(gradeNeed))
+		end
+	end
 	local tierPick = math.max(1, math.floor(pick))
 	if not PickaxeHit.powerMeets(tierPick, need) then
 		-- Pass 50 round 14: a non-table Config must not be indexed for the seam refusal line.
@@ -1490,9 +1511,24 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if hits == math.huge then
 		hits = 0
 	end
-			local points = 1
-		hits += 1
+		local points = 1
+		-- Pickaxe progression: each pair of rungs takes more off a seam per blow. Wood takes 1;
+		-- Stone takes a heavy second blow; Copper/Iron take 2; Gold/Crystal 3; Obsidian/Uranium 4.
+		-- The old third-blow power hit stays for long seams and ore nodes, and the even-hit power
+		-- hit makes Stone break a 3-hit seam in 2 swings instead of 3.
+		local progression = 1
+		if hasPickaxe then
+			if pick >= 3 then
+				points = 2
+			end
+			progression = 1 + math.floor((math.clamp(pick, 1, 8) - 1) / 2)
+		end
+		hits += progression
 		if hasPickaxe and pick >= 2 and hits % 3 == 0 then
+			hits += 1
+			points = 2
+		end
+		if hasPickaxe and pick >= 2 and hits % 2 == 0 then
 			hits += 1
 			points = 2
 		end

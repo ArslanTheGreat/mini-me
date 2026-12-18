@@ -185,6 +185,34 @@ unchanged.
    and the shoulder rest.
 5. The swing, slash and impact still feel the same as the weight pass.
 
+## Progression
+
+Code and tests only, 18 Dec 2026. No save, no publish, 0 Studio Play frames.
+
+- **Stone stays 250 Shards + 20 Glimmer.** The ladder is still `PickaxeLadder.rows`; every rung rises
+  geometrically with no flat step: Shards 0, 250, 650, 1600, 3800, 9000, 21000, 48000 (about 2.29 to 2.60
+times per rung), Glimmer 0, 20, 45, 100, 220, 500, 1200, 3000 (2.18 to 2.50 times). The top two rungs climb
+  faster in Glimmer than Shards, so the rare end stays tied to cut seam cores. `Config.economy.pickPrice`,
+  `PickaxeTiers` and the market still read the ladder; no second price table exists.
+- **A better pickaxe breaks seams visibly faster.** `PhysicalMining.strike` scales the points each blow takes
+  with the pick: Wood 1, Stone 1 plus a heavy second blow, Copper/Iron 2, Gold/Crystal 3, Obsidian/Uranium 4;
+  the old third-blow power hit stays for long seams and ore nodes. On a 3-hit seam Wood takes 3 clicks, Stone
+  2, and Copper and above 1. On a 12-hit rich vein the clicks fall 12, 7, 5, 5, 3, 3, 3, 3, and the ladder gap
+  still shortens from 0.900 s to 0.703 s, so each rung is faster or equal in clicks and sooner in time. The
+  client float number still reads the server's recorded points (`1` or `2`) and `PickaxeJuice.hitPoints`
+  mirrors the same heavy-blow rule.
+- **Higher-tier seams need higher tiers.** Cavern `TIERS` now put Dark at Stone (pick 2) and the Vault at
+  Copper (pick 3), and `SeamRush.PICK` mirrors that for rich veins. Both `PhysicalMining.strike` and
+  `MiningService.onPrompt` also raise the requirement from the seam's own `SeamTier` (Dark 2, Vault 3) and
+  grade (`Config.economy.pickByGrade`: grade III Copper, IV Iron, V Gold), so a grade III-V seam refuses a
+  lower pick even if its row carries Pick 1. The refusal text names the needed pick as before.
+- **Bare hand does nothing.** `PhysicalMining.strike` refuses a bare hand before cooldown, seam lookup or any
+  effect, and the client swing gate still blocks a bare-hand arm swing.
+- **Tests:** `scripts/test/test_pickaxe_progression.py` pins Stone 250/20, the no-flat price curve, the higher
+  Glimmer at the top, tier clicks and clicks on a 3-hit and 12-hit seam, the tier and grade gates, bare-hand
+  refusal and BETA/map parity. Existing focused pickaxe suite stays green (1414 tests, 211 skipped);
+  BETA/map copies of changed shared and server files are byte-identical.
+
 ## Before Play check
 
 Self-review on 18 Dec 2026 found and fixed three real issues before the TahaLaptop Play test:

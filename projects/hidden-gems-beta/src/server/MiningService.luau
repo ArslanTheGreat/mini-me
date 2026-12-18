@@ -256,6 +256,27 @@ local function onPrompt(player, model, quiet)
 		need = 1
 	end
 	need = math.max(1, math.floor(need))
+	-- Pickaxe progression: a deeper seam tier and a higher grade raise the pick it needs, the same
+	-- floor as PhysicalMining.strike: Dark needs Stone, Vault needs Copper, and grades III/IV/V need
+	-- Copper/Iron/Gold through Config.economy.pickByGrade.
+	local seamTierId = model:GetAttribute('SeamTier')
+	if type(seamTierId) == 'string' then
+		local tierNeed = if seamTierId == 'vault' then 3 elseif seamTierId == 'dark' then 2 else 1
+		need = math.max(need, tierNeed)
+	end
+	local rawGrade = model:GetAttribute('GradeNumber')
+	if rawGrade == nil then
+		rawGrade = model:GetAttribute('Grade')
+	end
+	local seamGradeNo = tonumber(rawGrade)
+	local gradePicks = if type(Config) == 'table' and type(Config.economy) == 'table' then Config.economy.pickByGrade else nil
+	if seamGradeNo and seamGradeNo == seamGradeNo and math.abs(seamGradeNo) ~= math.huge and type(gradePicks) == 'table' and #gradePicks > 0 then
+		local g = math.clamp(math.floor(seamGradeNo), 1, #gradePicks)
+		local gradeNeed = tonumber(gradePicks[g])
+		if gradeNeed and gradeNeed == gradeNeed and gradeNeed >= 1 and gradeNeed ~= math.huge then
+			need = math.max(need, math.floor(gradeNeed))
+		end
+	end
 	-- Pass 9 round 15: NaN, fractional or string profile pick values must not skip or error the tier gate.
 	local pick = tonumber(profile.pick) or 1
 	if not (pick >= 1) then
