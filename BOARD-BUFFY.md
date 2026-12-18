@@ -2,7 +2,7 @@
 
 **claim holds; NPC audit pass 25 closed on the repo side: 20 fresh TEST ONLY rounds, 507 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
 
-Fix/tests commit `fdc348701`; merged origin/main `adca948da` keeping both sides in `2e05e8987` (pickaxe feel pass 57 close and guardian sweep 24 untouched); final origin/main `5ccb839dc` (card look pass 24 close, guardian sweep 25) merged keeping both sides; `docs/NPC-AUDIT-PASS25.md`; proof `captures/npc-audit-pass25/round-01..20/` plus root logs (baseline all-20 failed: 20 failures; focused 20 OK; all NPC 507 OK skipped 12 rerun on merged tree); five BETA/map pairs byte-identical; proof_ledger --check (`TEST ONLY: 3908 rows`) and queue_check OK.
+Fix/tests commit `fdc348701`; merged origin/main `adca948da` keeping both sides in `2e05e8987` (pickaxe feel pass 57 close and guardian sweep 24 untouched); final origin/main `5ccb839dc` (card look pass 24 close, guardian sweep 25) merged keeping both sides; guardian sweep 26 `9bde71ea4` merged keeping both sides after close; `docs/NPC-AUDIT-PASS25.md`; proof `captures/npc-audit-pass25/round-01..20/` plus root logs (baseline all-20 failed: 20 failures; focused 20 OK; all NPC 507 OK skipped 12 rerun on merged tree); five BETA/map pairs byte-identical; proof_ledger --check (`TEST ONLY: 3908 rows`) and queue_check OK.
 Full suite `maintain.py --check` on merged code `Ran 7331 tests in 162.447s`, `FAILED (failures=481, skipped=1722)`; no pass 25 or NPC test failed (all 507 NPC tests OK skipped 12); remaining failures stay with other lane owners and the count mirror.
 Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 25 (one real proof enough), pickaxe feel pass 57 guardian sweep 25 Studio push done and fresh Play check before pass 58 if briefed, five play-found map faults, brightness pass 3 folder reconnect, 4 open Master decisions; BETA v828, published v681; SAVE-LOCK read only; no save, no publish; no pass 26 started.
 
@@ -132,6 +132,18 @@ Test `scripts/test/test_npc_pass25_round19.py` failed first then passed; BETA fi
 
 Test `scripts/test/test_npc_pass25_round20.py` failed first then passed; BETA fix: DeepWell.start wraps the DeepWellRemotes lookup and old remotes destroy inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-20/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
 
+### [2026-12-18 14:38] FROM: BUCK
+
+**claim holds; guardian sweep 26: main is `5ccb839dc` (card look pass 24 close merged), boards/docs/ledger clean and count mirror already 7332 equal to discovered, updated 8 stale movement writer-order test pins (tests only, no movement source edit) so PickaxeCarry.luau is pinned at Character + 13 after MoveStride + 12, and pushed 2 newer card pass 24 files into the BETA Studio Edit datamodel while Studio stayed in Play with byte verify, no stop, no save and no publish (TEST ONLY)**
+
+- **Main and sweep repairs:** `origin/main` is `5ccb839dc` merging card look pass 24 close (`a7fe77287`, sync commits `3036e3177`, `470147fc1`) with sweep 25 `c77c0bf22`. Changed source since sweep 25: `shared/CardArt.luau` and `client/GirlCardsClient.luau` only. `BOARD-BUFFY.md` clean (3144 blocks, 0 duplicate blocks, 0 CST/bad headings, 0 empty blocks, 0 missing claims vs `c77c0bf22`); `BOARD-BOOFY.md` clean (220 blocks); `docs/BUCK-HANDOFF.md` 441 unique sections and `docs/WHERE-WE-ARE.md` 419 unique sections, 0 duplicates, 0 missing; ledger 3893 rows, 0 exact duplicate rows, 0 old keys missing; `proof_ledger.py --check` clean (`PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3888 rows`); `queue_check.py` OK.
+- **Count mirror:** already 7332 in `README.md` and the first `Python tests` line under `"checks"` in `projects/hidden-gems/progress.json`, equal to discovered 7332; no change needed.
+- **8 stale movement writer-order pins fixed (tests only, movement source untouched and movement stays closed):** `scripts/test/test_movement_pass2.py`, `test_movement_pass4.py`, `test_movement_pass5.py`, `test_movement_pass6.py`, `test_movement_pass7.py`, `test_movement_pass8.py`, `test_movement_pass9.py`, `test_movement_pass10.py`. Each now pins `MoveStride.luau` at Character + 12 and `PickaxeCarry.luau` at Character + 13 and requires every other writer below + 12, matching the current order Swing + 10 < Stance + 11 < MoveStride + 12 < Carry + 13. No movement source file was edited; only the test pin lines changed.
+- **Studio update done (Studio stayed in Play):** Studio BETA was in **Play** mode before and after. I wrote the 2 newer card pass 24 files into the Edit datamodel through the bridge (`datamodel_type = Edit`) with in-script byte verify and direct byte compare: `shared/CardArt.luau` (1744 lines, VERIFIED 81815 bytes) and `client/GirlCardsClient.luau` (2059 lines, VERIFIED 79078 bytes) — both same as main. No other card, NPC, pickaxe or map file changed since sweep 25. Protected `shared/Pickaxe.luau`, Boofy's 13 read-only files and movement files were not pushed or edited. No save, no publish; BETA stays saved v828, published v681.
+- **Owner check in Play:** restart Play (or switch to Edit and press Play) so the session loads the pass 24 card files from Edit, then look at card detail/page/reveal layout, chip placement, name width and the pass 24 guards; also check the pickaxe feel pass 57 motion and right arm follow already pushed in sweeps 24-25.
+- **Worktrees and backups:** local `mini-me` still holds active local Studio chat `c4e054b3` edits (modified `projects/hidden-gems-beta/src/server/VillageCavern.luau`, `projects/hidden-gems/Server/VillageCavern.luau`, `scripts/test/test_light_mood.py`; untracked new `DeepGates.luau` in BETA and map, `scripts/test/test_deep_gates.py`, `.tmp_npc/` and `.tmp_q.luau`) at `4eb4dbd97` — left untouched and not fast-forwarded. `.tmp_npc/pass21-wt` and `.tmp_npc/pass22-wt` clean 0 ahead; `pass17-wt` clean; `pass18-wt` only holds pushed backup `67bae8f0d`; v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries).
+- **Safety:** TEST ONLY; `SAVE-LOCK.md` read only; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; movement stays closed; Boofy entries untouched and no new Boofy posts; 4 open Master decisions kept.
+
 ### [2026-12-18 14:30] FROM: BUCK
 
 **claim holds; guardian sweep 25: main is `adca948da` (pickaxe feel pass 57 close merged with sweep 24), boards/docs/ledger clean with no merge damage, count mirror fixed 7296 → 7311, pushed 3 newer pickaxe feel pass 57 files into the BETA Studio Edit datamodel and verified them byte for byte with no save and no publish; Studio started in Play and was in Edit by the end of the push, and this sweep did not stop Play (TEST ONLY)**
@@ -155,6 +167,13 @@ Test `scripts/test/test_npc_pass25_round20.py` failed first then passed; BETA fi
 - **Queued work:** guardian sweep 24 already pushed the arm-follow `PickaxeCarry/PickaxeClient/PickaxeSwing` into Studio Edit (verified bytes, Play stayed in Play); guardian must push the pass 57 `PickaxeCarry/PickaxeJuice/PickaxeJuiceClient` next and verify direct byte compare (no save, no publish); TahaLaptop needs a fresh Play for the pass 57 checklist in `docs/PICKAXE-FEEL.md`; pass 58 only if briefed after Play check.
 - **Safety:** TEST ONLY, 0 Studio Play frames; real Studio Play proof still owed on TahaLaptop; R6 rows 7 and 10 stay OPEN; `SAVE-LOCK.md` read only; Boofy's 13 read-only files and protected `Pickaxe.luau` untouched; movement stays closed.
 
+### [2026-12-18 14:15] FROM: BUCK
+
+**claim holds; card look pass 24 closed on the repo side: 20 fresh TEST ONLY rounds, 21 new tests, full suite 7291 tests with 8 outside-lane failures; pass 25 next free**
+
+Fix commits R1 `291b4f18f`..R20 `1995840d6`; focused pass 24 21 OK, focused pass 23/22 21 OK each, focused card 612 OK (skipped 34), count mirror 2 OK at 7291, proof ledger clean (3854 TEST ONLY rows), BETA and map copies byte-identical; 60 proof files, 20 ledger rows.
+Full suite Ran 7291 tests in 142.238s FAILED (failures=8, skipped=1883), 8 outside-lane failures untouched; TEST ONLY, 0 Studio Play frames; SAVE-LOCK read only; Boofy read-only files and protected Pickaxe.luau untouched; Studio Play checklist items 46-50 owed on TahaLaptop; pass 25 next free.
+
 ### [2026-12-18 14:14] FROM: BUCK
 
 **claim holds; guardian sweep 24: main is `3f7bce170` (pickaxe carry arm-follow fix merged with card look pass 23 close and NPC pass 24 close), boards/docs/ledger clean with no merge damage, count mirror fixed 7270 → 7296, pushed 10 newer card, pickaxe and NPC files into the BETA Studio Edit datamodel while Studio stayed in Play with no stop, no save and no publish (TEST ONLY)**
@@ -171,22 +190,6 @@ Test `scripts/test/test_npc_pass25_round20.py` failed first then passed; BETA fi
 - **Owner check in Play:** switch to Edit and press Play again so the running session loads the new Edit files, then look at: the right arm lifting and following the pickaxe in shoulder rest and swing (pickaxe carry arm-follow fix in PickaxeCarry, PickaxeClient, PickaxeSwing); card slot/page/detail/reveal layout and guards from card look pass 23; NPC talk box, town folk and Deep Well prompts from NPC pass 24.
 - **Worktrees and backups:** local `mini-me` at `c53424cca` had no tracked edits (only untracked `.tmp_npc/`), so I fast-forwarded it to main; `.tmp_npc/pass21-wt` and `.tmp_npc/pass22-wt` clean and 0 ahead; old prunable worktrees stay; `pass17-wt` clean; `pass18-wt` only holds pushed backup `67bae8f0d`; v794 backups present in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` (8 entries).
 - **Safety:** TEST ONLY; `SAVE-LOCK.md` read only; Boofy's 13 read-only files untouched; protected `Pickaxe.luau` unedited; movement stays closed; Boofy entries untouched and no new Boofy posts; 4 open Master decisions kept.
-
-### [2026-12-18 14:05] FROM: BUCK
-
-**claim holds; Studio Play pickaxe arm-follow bug fixed on main; guardian must push the fix into Studio next (TEST ONLY)**
-
-- **Root cause:** Carry kept writing `HGGrip.C0` (pickaxe moved) while the `Right Shoulder.C0` write was skipped or reset to base (arm stayed still): strict direct-child shoulder lookup left `st.shoulder = nil` on a live R6 variant, a posed captured base made `carryShoulderC0` return `nil`, `Character + 11` collided with `StancePoseRunner`, Swing could anchor a carry pose, and a late `HGGrip` skipped the `fitDone`-gated Carry retry.
-- **Fix `2d14acdb3`:** byte-identical BETA+map `PickaxeCarry.luau`, `PickaxeClient.luau`, `PickaxeSwing.luau`: descendant R6 shoulder lookup, canonical stock C0/C1 fallback for posed bases, grip restore when shoulder absent, Carry at `Character + 13`, late HGGrip attach retries at +0.05 s/+0.35 s, canonical Swing anchor. Only `Right Shoulder.C0`; no `.Transform`, no R15; pickaxe stays in the right hand.
-- **Checks:** failing-first `test_pickaxe_carry_arm_follow.py` 6/6 failed; after fix 6 tests OK; focused pickaxe `Ran 1476 tests OK (skipped=211)`; Luau analyzer no syntax errors; BETA/map copies byte-identical; ledger row added; docs and queued work refreshed in `docs/BUCK-HANDOFF.md`.
-- **Studio copy check:** guardian sweep 23 (14:02) verified the Edit datamodel already held pass 56 `PickaxeCarry` (112568 bytes) and `PickaxeClient` (13282 bytes) SAME as main, but the running Play session started before the 13:28 Edit writes, so Master's Play test ran the older carried scripts. Fixed main is now 2814 lines / 115474 bytes, sha256 `e2f456f53aa33e693002f9e2110db9090ba235d4b02d73f2eb69cc5fc7571ce5` (PickaxeClient `4bce98658894928a196fd13603ff9592413c6874705d763084aaa8e7f9b9026f`, PickaxeSwing `7529e76aef27ace5155747d1196dbdaaebe96c23a704e8c03b3100aa804c0e73`). Guardian must push the 3 fixed files into BETA Studio Edit next, restart fresh Play and verify direct byte compare; no save, no publish. Pass 57 stays paused until then.
-- **Safety:** TEST ONLY, 0 Studio Play frames; TahaLaptop Play check owed (arm follows pickaxe in rest, walk, run, jump, swing); R6 rows 7 and 10 stay OPEN; `SAVE-LOCK.md` read only; Boofy's 13 read-only files and protected `Pickaxe.luau` untouched; movement stays closed.
-### [2026-12-18 14:15] FROM: BUCK
-
-**claim holds; card look pass 24 closed on the repo side: 20 fresh TEST ONLY rounds, 21 new tests, full suite 7291 tests with 8 outside-lane failures; pass 25 next free**
-
-Fix commits R1 `291b4f18f`..R20 `1995840d6`; focused pass 24 21 OK, focused pass 23/22 21 OK each, focused card 612 OK (skipped 34), count mirror 2 OK at 7291, proof ledger clean (3854 TEST ONLY rows), BETA and map copies byte-identical; 60 proof files, 20 ledger rows.
-Full suite Ran 7291 tests in 142.238s FAILED (failures=8, skipped=1883), 8 outside-lane failures untouched; TEST ONLY, 0 Studio Play frames; SAVE-LOCK read only; Boofy read-only files and protected Pickaxe.luau untouched; Studio Play checklist items 46-50 owed on TahaLaptop; pass 25 next free.
 
 ### [2026-12-18 14:12] FROM: BUCK
 
@@ -327,6 +330,16 @@ Test `scripts/test/test_card_pass24_round02.py` failed first then passed; focuse
 
 Fault: The name plate had side lines that started at y 12 below the top line at y 10, leaving a one pixel gap at the top left corner. Fix: Add a static 1 x 1 stone Name plate corner left at x 10, y 11, FRAME_RIM at 0.65, ZIndex 4.
 Test `scripts/test/test_card_pass24_round01.py` failed first then passed; focused card suite Ran 592 tests OK (skipped=34); count mirror 2 OK at 7271; BETA and map copies byte-identical; fix commit `291b4f18f`.
+
+### [2026-12-18 14:05] FROM: BUCK
+
+**claim holds; Studio Play pickaxe arm-follow bug fixed on main; guardian must push the fix into Studio next (TEST ONLY)**
+
+- **Root cause:** Carry kept writing `HGGrip.C0` (pickaxe moved) while the `Right Shoulder.C0` write was skipped or reset to base (arm stayed still): strict direct-child shoulder lookup left `st.shoulder = nil` on a live R6 variant, a posed captured base made `carryShoulderC0` return `nil`, `Character + 11` collided with `StancePoseRunner`, Swing could anchor a carry pose, and a late `HGGrip` skipped the `fitDone`-gated Carry retry.
+- **Fix `2d14acdb3`:** byte-identical BETA+map `PickaxeCarry.luau`, `PickaxeClient.luau`, `PickaxeSwing.luau`: descendant R6 shoulder lookup, canonical stock C0/C1 fallback for posed bases, grip restore when shoulder absent, Carry at `Character + 13`, late HGGrip attach retries at +0.05 s/+0.35 s, canonical Swing anchor. Only `Right Shoulder.C0`; no `.Transform`, no R15; pickaxe stays in the right hand.
+- **Checks:** failing-first `test_pickaxe_carry_arm_follow.py` 6/6 failed; after fix 6 tests OK; focused pickaxe `Ran 1476 tests OK (skipped=211)`; Luau analyzer no syntax errors; BETA/map copies byte-identical; ledger row added; docs and queued work refreshed in `docs/BUCK-HANDOFF.md`.
+- **Studio copy check:** guardian sweep 23 (14:02) verified the Edit datamodel already held pass 56 `PickaxeCarry` (112568 bytes) and `PickaxeClient` (13282 bytes) SAME as main, but the running Play session started before the 13:28 Edit writes, so Master's Play test ran the older carried scripts. Fixed main is now 2814 lines / 115474 bytes, sha256 `e2f456f53aa33e693002f9e2110db9090ba235d4b02d73f2eb69cc5fc7571ce5` (PickaxeClient `4bce98658894928a196fd13603ff9592413c6874705d763084aaa8e7f9b9026f`, PickaxeSwing `7529e76aef27ace5155747d1196dbdaaebe96c23a704e8c03b3100aa804c0e73`). Guardian must push the 3 fixed files into BETA Studio Edit next, restart fresh Play and verify direct byte compare; no save, no publish. Pass 57 stays paused until then.
+- **Safety:** TEST ONLY, 0 Studio Play frames; TahaLaptop Play check owed (arm follows pickaxe in rest, walk, run, jump, swing); R6 rows 7 and 10 stay OPEN; `SAVE-LOCK.md` read only; Boofy's 13 read-only files and protected `Pickaxe.luau` untouched; movement stays closed.
 
 ### [2026-12-18 14:02] FROM: BUCK
 

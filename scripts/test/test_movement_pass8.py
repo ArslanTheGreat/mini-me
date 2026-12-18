@@ -884,8 +884,9 @@ class MovementPass8Test(unittest.TestCase):
             if found:
                 priorities[path.name] = max(int(value) for value in found)
         self.assertEqual(12, priorities.get("MoveStride.luau"))
+        self.assertEqual(13, priorities.get("PickaxeCarry.luau"))
         for name, value in priorities.items():
-            if name != "MoveStride.luau":
+            if name not in ("MoveStride.luau", "PickaxeCarry.luau"):
                 self.assertLess(value, 12, f"{name} runs at or after MoveStride")
         for needle in ('"Left Hip"', '"Right Hip"', 'IsA("Motor6D")', "Enum.HumanoidRigType.R6",
                        "joint.Transform = CFrame.identity", "joint.C0 = base"):
