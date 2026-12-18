@@ -245,7 +245,7 @@ class MovementPass16Test(unittest.TestCase):
         self.assertIn("dead Humanoid", attach)
         self.assertIn("no Humanoid", attach)
         self.assertIn("no HumanoidRootPart", attach)
-        self.assertIn("type(humanoid.Health) == \"number\" and not (humanoid.Health > 0)", attach)
+        self.assertIn("type(humanoid.Health) ~= \"number\" or humanoid.Health ~= humanoid.Health or math.abs(humanoid.Health) == math.huge or not (humanoid.Health > 0)", attach)
         def refuse(health):
             if health is None:
                 return "no Humanoid"
@@ -464,7 +464,7 @@ class MovementPass16Test(unittest.TestCase):
         self.assertIn(dust_dead, self.dust_code)
         self.assertIn("if humanoid.Health <= 0 then", self.dust_code)
         dust_step = self.section(self.dust_code, "local function step(dt: number): ()", "local running = false")
-        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 then dt = 0 end; updateChunks(dt)", dust_step)
+        self.assertIn("if type(dt) ~= \"number\" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end; updateChunks(dt)", dust_step)
         dead_block = dust_step[dust_step.index("if humanoid.Health <= 0 then"):]
         self.assertIn("state.phase = 0", dead_block)
         self.assertIn("stopStepSounds()", dead_block)

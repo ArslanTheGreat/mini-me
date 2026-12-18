@@ -1,5 +1,12 @@
 ### [2026-12-18 02:34] FROM: BUCK
 
+**claim holds; movement audit pass 30 rounds 13-20**
+
+Parkour clear/step/canVault, FootDust canStep/showCrater/step, SprintWind.evaluate and FootIK.step guards; tests 13-20 pass.
+BETA and map copies byte-identical; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 02:34] FROM: BUCK
+
 **claim holds; movement audit pass 30 rounds 9-12**
 
 Locomotion.pick magnitudes, MovePoseRunner.attach BasePart root and Health, PlayerMoves.stepSprint dt; tests 09-12 pass.

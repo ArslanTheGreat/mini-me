@@ -107,7 +107,7 @@ local function canStep(speed: number, grounded: boolean): boolean
 	if not grounded then
 		return false
 	end
-	return (tonumber(speed) or 0) >= CONFIG.minStepSpeed
+	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end; return s >= CONFIG.minStepSpeed
 end
 
 -- PASS 328: THE INDENTATION AND THE CHUNKS. The old big dark CrackedLava disc is gone. The pooled slot
@@ -589,6 +589,7 @@ end
 -- Place one pooled indentation at a landing surface, if it qualifies. No Instance.new and no tween per
 -- call besides the slot/decal fade; the parts are from the pools made in build().
 local function showCrater(fallHeight: number, position: Vector3?, normal: Vector3?, foot: Vector3?): boolean
+	if type(fallHeight) ~= "number" or fallHeight ~= fallHeight or math.abs(fallHeight) == math.huge then return false end
 	if not build() or not position or not normal then
 		return false
 	end
@@ -756,7 +757,7 @@ local function resetAir(): ()
 end
 
 local function step(dt: number): ()
-	if type(dt) ~= "number" or dt ~= dt or dt < 0 then dt = 0 end; updateChunks(dt)
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end; updateChunks(dt)
 	if not CONFIG.enabled then
 		return
 	end

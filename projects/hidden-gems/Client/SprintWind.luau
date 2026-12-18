@@ -392,9 +392,9 @@ local function evaluate()
 	end
 	local now = os.clock()
 	local galeUntil = math.max(tonumber(player:GetAttribute("HG_GaleUntil")) or 0,
-		tonumber(player:GetAttribute("HG_GaleVisualUntil")) or 0)
+		tonumber(player:GetAttribute("HG_GaleVisualUntil")) or 0); if galeUntil ~= galeUntil or math.abs(galeUntil) == math.huge or galeUntil < 0 then galeUntil = 0 end
 	local galeNow = galeUntil > now
-	local burst = tonumber(player:GetAttribute("HG_SprintBurst")) or 0
+	local burst = tonumber(player:GetAttribute("HG_SprintBurst")) or 0; if burst ~= burst or math.abs(burst) == math.huge or burst < 0 then burst = 0 end
 	if galeNow then
 		if not active then
 			startBurst()

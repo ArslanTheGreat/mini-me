@@ -105,7 +105,7 @@ end
 
 -- Wipe every move and timer, so a respawn, a death or a leave cannot leave the character mid-move.
 function Parkour.clear(state)
-	if not state then
+	if type(state) ~= "table" then
 		return false
 	end
 	if type(state.cooldown) ~= "table" then
@@ -207,14 +207,15 @@ function Parkour.canVault(obstacle): boolean
 		return false
 	end
 	local distance = tonumber(obstacle.distance)
-	if distance == nil or distance < 0 or distance > V.reach + 1e-6 then
+	if distance == nil or distance ~= distance or math.abs(distance) == math.huge or distance < 0 or distance > V.reach + 1e-6 then
 		return false
 	end
 	local height = tonumber(obstacle.height)
-	if height == nil or height < V.minHeight - 1e-6 or height > V.rise + 1e-6 then
+	if height == nil or height ~= height or math.abs(height) == math.huge or height < V.minHeight - 1e-6 or height > V.rise + 1e-6 then
 		return false
 	end
-	if (tonumber(obstacle.clear) or 0) < V.clear - 1e-6 then
+	local clear = tonumber(obstacle.clear) or 0; if clear ~= clear or math.abs(clear) == math.huge then clear = 0 end
+	if clear < V.clear - 1e-6 then
 		return false
 	end
 	if obstacle.flat ~= nil and obstacle.flat ~= true then return false end
@@ -248,6 +249,7 @@ function Parkour.step(state, input, dt)
 		}
 	end
 
+	if type(state.cooldown) ~= "table" then state.cooldown = {} end
 	for _, key in ipairs(COOLDOWNS) do
 		state.cooldown[key] = math.max(0, (state.cooldown[key] or 0) - dt)
 	end
