@@ -293,7 +293,7 @@ local function frame(dt)
 		return
 	end
 	local flatLook = Vector3.new(look.X, 0, look.Z)
-	if flatLook.Magnitude ~= flatLook.Magnitude or flatLook.Magnitude < 0.001 then
+	if flatLook.Magnitude ~= flatLook.Magnitude or flatLook.Magnitude == math.huge or flatLook.Magnitude < 0.001 then
 		restore(state, true)
 		return
 	end
