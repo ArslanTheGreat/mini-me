@@ -269,23 +269,32 @@ local function watchTool(tool: Instance)
 end
 
 local watchedChar: Model? = nil
+local charConns = {}
+
+local function disconnectChar()
+	for _, c in ipairs(charConns) do
+		c:Disconnect()
+	end
+	table.clear(charConns)
+end
 
 local function watchCharacter(char: Model?)
 	if watchedChar == char then
 		return
 	end
+	disconnectChar()
 	watchedChar = char
 	if char then
 		for _, child in ipairs(char:GetChildren()) do
 			watchTool(child)
 		end
-		char.ChildAdded:Connect(function(child)
+		table.insert(charConns, char.ChildAdded:Connect(function(child)
 			watchTool(child)
 			sync()
-		end)
-		char.ChildRemoved:Connect(function()
+		end))
+		table.insert(charConns, char.ChildRemoved:Connect(function()
 			sync()
-		end)
+		end))
 	end
 	sync()
 end

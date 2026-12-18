@@ -23,3 +23,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round02.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: pass 8 round 20 sanitized socket row fields and pass 9 round 6 checked girl stats for finiteness, but neither floored the four-argument status line.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - ToolInput disconnects the old character connections on respawn
+
+- **Fault / gap:** `watchCharacter` connected `ChildAdded` and `ChildRemoved` on every new character and never disconnected the previous character's connections, so each respawn stacked listeners and old character child events kept running `sync` and `watchTool`.
+- **Fix:** Added `charConns` and `disconnectChar()`, called before binding the new character's two child signals which are stored in `charConns`, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round03.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: ToolInput watchCharacter connection leak on respawn; pass 9 round 2 only fixed cooldownOf finiteness.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
