@@ -1,0 +1,18 @@
+{
+  "pass": 44,
+  "round": 11,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "ToolInput.isToolId refuses a non-table TOOLS list",
+  "fault": "ToolInput.isToolId walked TOOLS with ipairs and errored on a non-table value.",
+  "fix": "isToolId returns false when TOOLS is not a table.",
+  "new_vs_earlier_passes": "isToolId had no earlier guard.",
+  "test": "scripts/test/test_pickaxe_pass44_round11.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass44_tests": "20 of 20 pass",
+  "commit": "15154081",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
