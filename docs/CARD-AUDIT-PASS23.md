@@ -38,3 +38,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass23_round04.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7253; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 05 - Token plate foot rail
+
+- **Fault / gap:** The token medallion plate had a base line at y 11 but no inner foot rail above it, so the bottom edge read flat.
+- **Fix:** Add a static 8 x 1 stone Token plate foot rail inside tokenPlate at x 3, y 10, FRAME_RIM at 0.6, ZIndex 5. Fix commit `52009c085`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass23/round-05/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass23_round05.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7254; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
