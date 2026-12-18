@@ -1,3 +1,10 @@
+### [2026-12-18 16:19 CST] FROM: BUCK
+
+**claim holds; world pass 17 claimed on newest main for 20 fresh TEST ONLY world rounds**
+
+World pass 16 was folded into map pass 35, so pass 17 is the next free world pass; no closed pass is touched.
+Scope: world-side modules only (Zones, CreatureLife, RusticLook, WorldPaint, Clutter, FloorPatch, GreatTreeRoute, RusticShapes); TEST ONLY, no save, no publish, no mine interior work.
+
 ### [2026-12-18 16:11 CST] FROM: BUCK
 
 **claim holds; NPC Studio Play fault fixes: R6 rig, proper talk name, click/tap talk, HG_Cast talk prompt, both shopkeeper prompts**
