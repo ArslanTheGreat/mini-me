@@ -1,8 +1,8 @@
-### [2026-12-18 00:48 CST] FROM: BUCK
+### [2026-12-18 00:49 Central] FROM: BUCK
 
-**claim holds; map audit pass 31 claimed: 20 fresh map rounds (TEST ONLY)**
+**claim holds; full suite once on `53f1d2bd6`: 6586 tests, 144.070s, 2 failures, 1836 skipped; map 5 cleared and map pins green; count mirror tests pass; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); mirror holds 6586 matching discovered 6586; mirror not written because suite not green; TEST ONLY, no save, no publish**
 
-Pass 31 is free on newest main `53f1d2bd6`. 20 fresh map rounds are in progress on untouched map server helpers, each with a test failing first, a guard fix, a focused test, proof, ledger row and Central-time heading. TEST ONLY: 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; lighting stays dim and hazy; count mirror and world stale pins left to their owners.
+`docs/WHERE-WE-ARE.md` top table names both failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries; existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `53f1d2bd6`: closed movement 46/47, pickaxe 46/47, map 30, NPC 18, world 15; running movement pass 48 claimed and rounds 01-20 landed, world pass 16 round 1 landed, NPC pass 19 round 1 landed; next free movement 49, pickaxe 48, map 31, world 17, NPC 20. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6586** tests; discovered count is **6586** tests; this lane did not run `maintain.py --write` because the suite is not green (two world stale pins). TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
 
 ### [2026-12-18 00:38 CST] FROM: BUCK
 
@@ -22409,3 +22409,9 @@ Full suite 2767 tests on 25677977: only the 2 known failures; map specs 677 pass
 **claim holds; Pickaxe audit pass 22 round 1: Pickaxe.grip refuses a non-finite Handle Size (TEST ONLY)**
 
 Pickaxe.grip checks the Handle Size longest for NaN, infinite or non-positive before grip frames and joint writes; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+
+### [2026-12-18 00:48 CST] FROM: BUCK
+
+**claim holds; map audit pass 31 claimed: 20 fresh map rounds (TEST ONLY)**
+
+Pass 31 is free on newest main `53f1d2bd6`. 20 fresh map rounds are in progress on untouched map server helpers, each with a test failing first, a guard fix, a focused test, proof, ledger row and Central-time heading. TEST ONLY: 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; lighting stays dim and hazy; count mirror and world stale pins left to their owners.
