@@ -623,6 +623,15 @@ detailMountEdge.Thickness = 1
 detailMountEdge.Transparency = 0.35
 detailMountEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 detailMountEdge.Parent = detailMount
+local detailMountTop = Instance.new("Frame")
+detailMountTop.Name = "Detail mount top"
+detailMountTop.Position = UDim2.fromOffset(2, 1)
+detailMountTop.Size = UDim2.new(1, -4, 0, 1)
+detailMountTop.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailMountTop.BackgroundTransparency = 0.65
+detailMountTop.BorderSizePixel = 0
+detailMountTop.ZIndex = 38
+detailMountTop.Parent = detailMount
 
 detailCard = Instance.new("Frame")
 detailCard.Name = "Card holder"
