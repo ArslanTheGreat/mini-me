@@ -332,6 +332,16 @@ local function makeCard(slot, girl)
 	backMedallionRing.Transparency = 0.4
 	backMedallionRing.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	backMedallionRing.Parent = backMedallion
+	local backMedallionBar = Instance.new("Frame")
+	backMedallionBar.Name = "Back medallion bar"
+	backMedallionBar.AnchorPoint = Vector2.new(0.5, 0.5)
+	backMedallionBar.Position = UDim2.fromScale(0.5, 0.5)
+	backMedallionBar.Size = UDim2.fromScale(0.55, 0.08)
+	backMedallionBar.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+	backMedallionBar.BackgroundTransparency = 0.3
+	backMedallionBar.BorderSizePixel = 0
+	backMedallionBar.ZIndex = 0
+	backMedallionBar.Parent = backMedallion
 	for _, bracket in ipairs({
 		{ 0.06, 0.08, 0.10, 0.012 }, { 0.06, 0.08, 0.012, 0.06 },
 		{ 0.84, 0.08, 0.10, 0.012 }, { 0.938, 0.08, 0.012, 0.06 },
