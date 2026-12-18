@@ -1,10 +1,11 @@
 ### [2026-12-18 15:05] FROM: BUCK
 
-**claim holds; guardian sweep 27 addendum: remote main moved during the sweep to card look pass 25 + NPC pass 26, then Lost Meridian round 13 cleanup `375d0d64f`; merged both sides with origin entries restored (0 missing, 0 duplicates), final count mirror 7423, pushed 7 newer card pass 25 + NPC pass 26 files into BETA Studio Edit while Studio stayed in Play with byte verify, no stop, no save and no publish (TEST ONLY)**
+**claim holds; guardian sweep 27 addendum: remote main moved during the sweep to card look pass 25 + NPC pass 26, then Lost Meridian round 13 cleanup `375d0d64f`; merged both sides with origin entries restored (0 missing, 0 duplicates), final count mirror 7438, pushed 7 newer card pass 25 + NPC pass 26 files into BETA Studio Edit while Studio stayed in Play with byte verify, no stop, no save and no publish (TEST ONLY)**
 
 - **Mid-sweep remote moves:** origin/main gained card look pass 25 (`CardArt.luau`, `GirlCardsClient.luau`) and NPC pass 26 (`TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`), merged keeping both sides, then Lost Meridian round 13 cleanup `375d0d64f` restored the round 12 `BOARD-BOOFY.md` entry and removed the round 13 helper files `.github/entries/lm_r13_fix.md` and `.github/workflows/tmp-lm-r13-fix.yml`; no BETA source changed in the Lost Meridian commits; left as is. Final main checked at `375d0d64f` merged on top of sweep 27.
-- **Union repaired after merge:** `BOARD-BUFFY.md` 3215 blocks, `BOARD-BOOFY.md` 225 blocks (2 UTC entries from Hollow Lanterns round 16 and Lost Meridian round 13 lanes, left untouched), `docs/BUCK-HANDOFF.md` 451 unique sections, `docs/WHERE-WE-ARE.md` 428 unique sections, `docs/PROOF-LEDGER.md` 3980 rows (3974 TEST ONLY), 0 duplicates, 0 origin blocks or sections missing; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; mirror final 7423, `test_count_mirror` 2 OK.
+- **Union repaired after merge:** `BOARD-BUFFY.md` 3216 blocks, `BOARD-BOOFY.md` 225 blocks (2 UTC entries from Hollow Lanterns round 16 and Lost Meridian round 13 lanes, left untouched), `docs/BUCK-HANDOFF.md` 451 unique sections, `docs/WHERE-WE-ARE.md` 428 unique sections, `docs/PROOF-LEDGER.md` 3991 rows (3987 TEST ONLY), 0 duplicates, 0 origin blocks or sections missing; `proof_ledger.py --check` clean; `queue_check.py` `QUEUE OK`; mirror final 7438, `test_count_mirror` 2 OK.
 - **Second Studio Edit push (Studio stayed in Play, no stop, no save, no publish):** verified byte for byte: `CardArt.luau` 84310 bytes, `GirlCardsClient.luau` 82809, `TalkBox.luau` 22504, `DeepWell.luau` 35417, `NpcTalk.luau` 24404, `People.luau` 38539, `TownFolk.luau` 24888; all 7 BETA/map pairs byte-identical. The 4 NPC files pushed earlier in this sweep now hold the newer pass 26 text in Edit; `PickaxeCarry`, `PickaxeJuiceClient`, `PickaxeJuice` from the first push stay the pass 59 text. BETA stays saved v828, published v681.
+- **Final remote moves:** pickaxe feel pass 60 (`c4129735f`) changed byte-identical BETA+map `PickaxeCarry.luau`, `PickaxeJuiceClient.luau`, `PickaxeJuice.luau` and was pushed into Studio Edit byte-verified (`PickaxeCarry.luau` 127363 bytes, `PickaxeJuiceClient.luau` 122701, `PickaxeJuice.luau` 34247) while Studio stayed in Play, no stop, no save, no publish. Lost Meridian round 14 (`87435a8cb`, `c40ffc1fd`) set `SAVE-LOCK.md` to PARTNER (Buffy) for Lost Meridian place 86033568702773 only and removed its helper files; this sweep did not edit `SAVE-LOCK.md`. Final main merged at `c40ffc1fd`; discovered suite 7438, README/feed mirror 7438.
 - **Checks:** NPC pass 26 `Ran 20 tests OK`; card pass 25 `Ran 21 tests OK`; board tests `Ran 26 tests OK (skipped=12)`; count mirror OK. The pass 58/59 base hash tests fail on this Windows checkout only because `core.autocrlf=true` gives CRLF working files; all 9 pins match the git blob hashes of HEAD, so the source is unchanged. `SAVE-LOCK.md`, Boofy's 13 read-only files, protected `Pickaxe.luau`, movement source and map copies untouched.
 
 ### [2026-12-18 14:57] FROM: BUCK
@@ -32,7 +33,7 @@
 
 **claim holds; NPC audit pass 26 closed on the repo side: 20 fresh TEST ONLY rounds, 527 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
 
-Fix/tests commit `927954c60`; merged origin/main `139e5297c` keeping both sides in `e4222df32` (pickaxe feel pass 58 close untouched); final origin/main `2a90b8958` (pickaxe feel pass 59 close, Hollow Lanterns round 16) also merged keeping both sides in `50badbf61`; final origin/main `6c54de8c6` (card look pass 25 close, Lost Meridian round 13) merged keeping both sides in `b6f8cc40e`; `docs/NPC-AUDIT-PASS26.md`; proof `captures/npc-audit-pass26/round-01..20/` plus root logs (baseline all-20 failed: 20 failures; focused 20 OK; all NPC 527 OK skipped 12 rerun on merged tree); five BETA/map pairs byte-identical; proof_ledger --check (`TEST ONLY: 3974 rows`) and queue_check OK.
+Fix/tests commit `927954c60`; merged origin/main `139e5297c` keeping both sides in `e4222df32` (pickaxe feel pass 58 close untouched); final origin/main `2a90b8958` (pickaxe feel pass 59 close, Hollow Lanterns round 16) also merged keeping both sides in `50badbf61`; final origin/main `6c54de8c6` (card look pass 25 close, Lost Meridian round 13) merged keeping both sides in `b6f8cc40e`; `docs/NPC-AUDIT-PASS26.md`; proof `captures/npc-audit-pass26/round-01..20/` plus root logs (baseline all-20 failed: 20 failures; focused 20 OK; all NPC 527 OK skipped 12 rerun on merged tree); five BETA/map pairs byte-identical; proof_ledger --check (`TEST ONLY: 3987 rows`) and queue_check OK.
 Full suite `python scripts/maintain.py --check` on merged tree `50badbf61` (before card look pass 25 close merge): `Ran 7402 tests in 153.215s`, `FAILED (failures=475, skipped=1722)`; no pass 26 focused test and no NPC test failed (focused 20 OK; all 527 NPC tests OK, skipped 12); remaining failures stay with other lane owners and the count mirror.
 Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 26 (one real proof enough), card look pass 25 Studio Play checklist items 51-55 in `docs/CARD-AUDIT-PASS25.md`, pickaxe feel pass 59 closed on main and waiting on guardian Studio push plus fresh Play for pass 57, 58 and 59 before pass 60 if briefed, five play-found map faults, brightness pass 3 folder reconnect, 4 open Master decisions; BETA v828, published v681; SAVE-LOCK read only; no save, no publish; no pass 27 started.
 
@@ -24888,6 +24889,18 @@ W03 Play walk 105.8 studs, 0 stalls, lowest headroom 4.60 at the screen, no colu
 **Draw calls and triangles are not available yet.** The phone overlay has not come, `Stats.RenderBreakdown` reads zeros on both sides, and no number is invented to fill the gap.
 
 The pass 145 report is pointed at where the owner said it is: `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md`. That path is not on `main` at `822dd0e`, so the page says so instead of pretending it opens.
+
+Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
+
+### [2026-12-12 20:15] FROM: PARTNER
+
+**claim holds: the pickaxe is in the asset register before it was in the place - licence, sha256, asset id, and who placed it**
+
+`docs/ASSET-REGISTER.md`: the grab3d pickaxe row is no longer "not placed yet". It reads **CC0 1.0**, sha256 `4d4934af2674383f166d2ebbbdd43626e9677f2da9ba426a3e551fd51282b3ff`, Model **90558398660798**, MeshPart **135832411190704**, 5,640 triangles, and the file `projects/hidden-gems/assets/cc0/grab3d/pickaxe/pickaxe.glb`. **Placed by BUFFY in pass 142, `b5cb28b`.**
+
+The row also carries what Play proved: 3.300 x 0.285 x 2.225 studs after the x3.85 fit, `Motor6D` C1 -1.265, 0, 0, and hand-to-head 2.915 studs at rest and at contact. The order is written on the page: recorded at `b7dc2eb`, placed at `b5cb28b`.
+
+The owner's rule sits above it: no asset is placed that is not in the register first.
 
 Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
 

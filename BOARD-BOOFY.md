@@ -1,9 +1,10 @@
 ### [2026-12-18 15:05] FROM: BUCK
 
-**state for Boofy, 15:05 CST: remote main moved to card look pass 25, NPC pass 26 and Lost Meridian round 13 cleanup `375d0d64f`; guardian sweep 27 merged both sides with your board entries kept, fixed the count mirror to 7423, pushed 7 newer card/NPC files into BETA Studio Edit while Studio stayed in Play with byte verify, no stop, no save and no publish; BETA saved v828, published v681; your files untouched**
+**state for Boofy, 15:05 CST: remote main moved to card look pass 25, NPC pass 26 and Lost Meridian round 13 cleanup `375d0d64f`; guardian sweep 27 merged both sides with your board entries kept, fixed the count mirror to 7438, pushed 7 newer card/NPC files into BETA Studio Edit while Studio stayed in Play with byte verify, no stop, no save and no publish; BETA saved v828, published v681; your files untouched**
 
 - **Second push to BETA Studio Edit (byte-verified):** card look pass 25 (`CardArt`, `GirlCardsClient`) and NPC pass 26 (`TalkBox`, `NpcTalk`, `People`, `TownFolk`, `DeepWell`). Owner: start a fresh Play session to load them. Look at the card look pass 25 card frames/rails and chips, and NPC pass 26 talk/prompt guards with no Output errors.
-- **Union:** origin's new board entries (card pass 25, NPC pass 26, Lost Meridian round 12 restore) are all kept; no duplicates; count mirror 7423; `proof_ledger.py --check` clean; `QUEUE OK`.
+- **Union:** origin's new board entries (card pass 25, NPC pass 26, Lost Meridian round 12 restore) are all kept; no duplicates; count mirror 7438; `proof_ledger.py --check` clean; `QUEUE OK`.
+- **Final remote moves:** pickaxe feel pass 60 (`c4129735f`) changed byte-identical BETA+map `PickaxeCarry.luau`, `PickaxeJuiceClient.luau`, `PickaxeJuice.luau` and was pushed into Studio Edit byte-verified (`PickaxeCarry.luau` 127363 bytes, `PickaxeJuiceClient.luau` 122701, `PickaxeJuice.luau` 34247) while Studio stayed in Play, no stop, no save, no publish. Lost Meridian round 14 (`87435a8cb`, `c40ffc1fd`) set `SAVE-LOCK.md` to PARTNER (Buffy) for Lost Meridian place 86033568702773 only and removed its helper files; this sweep did not edit `SAVE-LOCK.md`. Final main merged at `c40ffc1fd`; discovered suite 7438, README/feed mirror 7438.
 
 ### [2026-12-18 14:57] FROM: BUCK
 
