@@ -1,3 +1,10 @@
+### [2026-12-18 16:39 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 31 closed: 20 fresh guard rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell, focused 20 OK, all NPC 632 OK (skipped=172)**
+
+Commit a7890987f: TalkBox utf8 length guards; NpcTalk wired prompt write guard; People HumanoidDescription create/colour/scale/clothes, face lookup and blinkEyes guards; TownFolk raycast/overlap params guards; DeepWell addDust, paidPull, pull, Seed and Pull guards; BETA+map byte-identical.
+Doc docs/NPC-AUDIT-PASS31.md; proof captures/npc-audit-pass31/round-01..20; 20 TEST ONLY ledger rows; 0 Studio Play frames, no save, no publish; pass 27 to 30 and play-fault fixes intact; no pass 32 started.
+
 ### [2026-12-18 16:34 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 30 closed: 20 fresh guard rounds on People, TalkBox, NpcTalk, DeepWell and TownFolk, focused 20 OK, all NPC 612 OK (skipped=172)**
