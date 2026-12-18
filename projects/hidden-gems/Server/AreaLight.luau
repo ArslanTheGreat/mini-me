@@ -44,6 +44,9 @@ local function spot(name, pos, brightness, range, colour, angle)
 end
 
 local function point(name, pos, brightness, range, colour, parent)
+	if typeof(parent) ~= "Instance" then
+		parent = nil
+	end
 	local host = parent
 	if not host then
 		host = Instance.new("Part")
@@ -70,6 +73,12 @@ local function point(name, pos, brightness, range, colour, parent)
 end
 
 local function mist(pos, size, transparency)
+	if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		pos = Vector3.new(0, 0, 0)
+	end
+	if typeof(size) ~= "Vector3" or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
+		size = Vector3.new(1, 1, 1)
+	end
 	local m = Instance.new("Part")
 	m.Name = "Area mist"
 	m.Anchored = true
