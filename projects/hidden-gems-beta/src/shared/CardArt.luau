@@ -888,6 +888,12 @@ function CardArt.draw(parent, g, opts)
 		frameBracket.BackgroundTransparency = 0.45
 		frameBracket.ZIndex = 2
 	end
+	local frameRailLeft = frame(root, "Frame rail left", UDim2.fromOffset(3, 15), UDim2.fromOffset(2, 110), Color3.fromRGB(186, 176, 158))
+	frameRailLeft.BackgroundTransparency = 0.65
+	frameRailLeft.ZIndex = 2
+	local frameRailRight = frame(root, "Frame rail right", UDim2.fromOffset(91, 15), UDim2.fromOffset(2, 110), Color3.fromRGB(186, 176, 158))
+	frameRailRight.BackgroundTransparency = 0.65
+	frameRailRight.ZIndex = 2
 
 	-- 2d. one static 1 px shine line in the rank colour, on the top edge of the strip: quiet, no tween
 	local shine = frame(root, "Rarity shine", UDim2.fromOffset(CardArt.SHINE.x, CardArt.SHINE.y),
