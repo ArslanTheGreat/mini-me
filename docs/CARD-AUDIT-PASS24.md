@@ -125,3 +125,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-15/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass24_round15.py` failed first, then passed; focused card suite `Ran 606 tests OK (skipped=34)`; count mirror 2 OK at 7285; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - Reveal line edge left
+
+- **Fault / gap:** The reveal line plate had top and bottom edge lines but no side edge lines, so the hint strip read open at the left.
+- **Fix:** Add a static 1 x 24 stone Reveal line edge left inside cinemaLinePlate at x 6, y 1, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 41. Fix commit `5bad7a9d4`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-16/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass24_round16.py` failed first, then passed; focused card suite `Ran 607 tests OK (skipped=34)`; count mirror 2 OK at 7286; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
