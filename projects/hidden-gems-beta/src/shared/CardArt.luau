@@ -907,6 +907,9 @@ function CardArt.draw(parent, g, opts)
 	textBoxEdge.Thickness = 1
 	textBoxEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	textBoxEdge.Parent = textBox
+	local textBoxTop = frame(root, "Text box top", UDim2.fromOffset(10, 107), UDim2.fromOffset(76, 1), Color3.fromRGB(186, 176, 158))
+	textBoxTop.BackgroundTransparency = 0.6
+	textBoxTop.ZIndex = 4
 	local textBoxSide = frame(root, "Text box side", UDim2.fromOffset(8, 108), UDim2.fromOffset(1, 24), FRAME_RIM)
 	textBoxSide.BackgroundTransparency = 0.55
 	textBoxSide.ZIndex = 4
