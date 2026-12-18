@@ -109,3 +109,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-13/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round13.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - Collection byId non-finite cleanup
+
+- **Fault / gap:** drawPageNow kept a non-finite numeric girl id in byId because its old guard stopped at NaN only.
+- **Fix:** Remove non-finite numeric keys from byId after the collection lookup is built. Fix commit `aadb9b987`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-14/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round14.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

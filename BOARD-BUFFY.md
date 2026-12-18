@@ -1,5 +1,12 @@
 ### [2026-12-18 12:38] FROM: BUCK
 
+**claim holds; card look pass 20 round 14: Collection byId non-finite cleanup (TEST ONLY)**
+
+test_card_pass20_round14.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7076; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-14/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:38] FROM: BUCK
+
 **claim holds; card look pass 20 round 13: Reveal play id guard (TEST ONLY)**
 
 test_card_pass20_round13.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7075; BETA and map copies identical.
