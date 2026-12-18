@@ -186,6 +186,7 @@ end
 
 -- The pose for one state at one phase: a table of joint name -> CFrame.
 function MoveClip.pose(name: string, p: number, dir)
+	if type(dir) ~= "table" then dir = nil end
 	p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; if math.abs(p) > 1e6 then p = p % 1 end
 	if MoveClip.UPGRADE == true then
 		return MoveClip.upgradePose(name, p, dir)
@@ -240,6 +241,7 @@ end
 
 -- ITEM 12: the upgraded R6 pose. Same six R6 joints, no new parts or joints. Only runs when UPGRADE is true.
 function MoveClip.upgradePose(name: string, p: number, dir)
+	if type(dir) ~= "table" then dir = nil end
 	local n = MoveClip.UPGRADE_NUMBERS[name]
 	if not n then
 		return nil

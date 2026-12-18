@@ -34,8 +34,9 @@ function MovementClips.choose(speed: number, wishWorld: Vector3, facing: Vector3
 	local prefix = running and "Run" or "Walk"
 	local reference = running and MovementClips.RunAnimSpeed or MovementClips.WalkAnimSpeed
 
-	local wx = wishWorld and tonumber(wishWorld.X) or 0; if wx ~= wx or math.abs(wx) == math.huge then wx = 0 end
-	local wz = wishWorld and tonumber(wishWorld.Z) or 0; if wz ~= wz or math.abs(wz) == math.huge then wz = 0 end
+	local wish = if type(wishWorld) == "userdata" or type(wishWorld) == "table" then wishWorld else nil
+	local wx = wish and tonumber(wish.X) or 0; if wx ~= wx or math.abs(wx) == math.huge then wx = 0 end
+	local wz = wish and tonumber(wish.Z) or 0; if wz ~= wz or math.abs(wz) == math.huge then wz = 0 end
 	local wScale = math.max(math.abs(wx), math.abs(wz))
 	if wScale <= 0 then
 		return MovementClips.R6[prefix .. "Forward"], 1
@@ -47,8 +48,9 @@ function MovementClips.choose(speed: number, wishWorld: Vector3, facing: Vector3
 	end
 	local dir = Vector3.new(wux / wm, 0, wuz / wm)
 
-	local fx = facing and tonumber(facing.X) or 0; if fx ~= fx or math.abs(fx) == math.huge then fx = 0 end
-	local fz = facing and tonumber(facing.Z) or 0; if fz ~= fz or math.abs(fz) == math.huge then fz = 0 end
+	local face = if type(facing) == "userdata" or type(facing) == "table" then facing else nil
+	local fx = face and tonumber(face.X) or 0; if fx ~= fx or math.abs(fx) == math.huge then fx = 0 end
+	local fz = face and tonumber(face.Z) or 0; if fz ~= fz or math.abs(fz) == math.huge then fz = 0 end
 	local fScale = math.max(math.abs(fx), math.abs(fz))
 	local ufx, ufz = 0, -1
 	if fScale > 0 then
