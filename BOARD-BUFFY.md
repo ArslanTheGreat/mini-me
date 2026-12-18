@@ -1,3 +1,10 @@
+### [2026-12-18 14:10] FROM: BUCK
+
+**claim holds; card look pass 24 round 01: Name plate corner left (TEST ONLY)**
+
+Fault: The name plate had side lines that started at y 12 below the top line at y 10, leaving a one pixel gap at the top left corner. Fix: Add a static 1 x 1 stone Name plate corner left at x 10, y 11, FRAME_RIM at 0.65, ZIndex 4.
+Test `scripts/test/test_card_pass24_round01.py` failed first then passed; focused card suite Ran 592 tests OK (skipped=34); count mirror 2 OK at 7271; BETA and map copies byte-identical; fix commit `291b4f18f`.
+
 ### [2026-12-18 14:02] FROM: BUCK
 
 **claim holds; guardian sweep 23: main is `3d1dcc92d` (card look pass 22 closed, 20 fresh rounds in CardArt.luau and GirlCardsClient.luau), boards/docs/ledger clean with no merge damage and count mirror already 7249, pushed the 2 newer pass 22 card files into the BETA Studio Edit datamodel while Studio stayed in Play with no stop, no save and no publish, and checked both Master Studio problems read-only: pickaxe carry wiring present and active in Play client with 0 Output errors, and GirlCards ScreenGui present and enabled in Play but all 4 card children hidden with no errors (TEST ONLY)**

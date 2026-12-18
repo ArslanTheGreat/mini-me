@@ -1,0 +1,15 @@
+# Card look pass 24 - card face, tap page, detail mount and reveal finish plus odd-data guards (TEST ONLY)
+
+Pass 24 follows pass 23 (`docs/CARD-AUDIT-PASS23.md`) on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test and count mirror, records proof here and under `captures/card-audit-pass24/`, adds one `card look pass 24` ledger row with the fix commit hash, posts a Central-time `FROM: BUCK` claim-holds heading on `BOARD-BUFFY.md`, commits and pushes to `main`.
+
+Pass 24 brief: finish quiet name plate top corners, text box top corners, rank badge back foot, page stat corners, heritage plate rails, detail and reveal mount side foot caps, reveal name plate rails and reveal line side edges; then close odd-data gaps around a non-string pending id, non-finite chip placement position and an infinite reveal name width. SVG files are synthetic mockups drawn from the source numbers, NOT Studio Play frames.
+
+Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` untouched, `SAVE-LOCK.md` read only and untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish, feminine card art left alone (art is parked until Master sends new cards). Static polish rules kept: no tween, no animated finish, no gold, purple or rainbow frame or halo, no distinct frame shape, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours and ink, subtle rank cues only, no placeholder or clipped text; companion card stays hidden by default with B; cards stay readable and bold at 320 px. All rounds TEST ONLY, 0 Studio Play frames.
+
+## Round 01 - Name plate corner left
+
+- **Fault / gap:** The name plate had side lines that started at y 12 below the top line at y 10, leaving a one pixel gap at the top left corner.
+- **Fix:** Add a static 1 x 1 stone Name plate corner left at x 10, y 11, FRAME_RIM at 0.65, ZIndex 4. Fix commit `291b4f18f`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass24/round-01/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass24_round01.py` failed first, then passed; focused card suite `Ran 592 tests OK (skipped=34)`; count mirror 2 OK at 7271; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
