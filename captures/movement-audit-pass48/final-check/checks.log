@@ -27,4 +27,10 @@ Final remaining failures:
 - test_world_pass7_round12 ground ray flags (world lane, outside)
 - test_world_pass9_round16 TalkBox savedWalk fallback (world lane, outside)
 Final proof ledger: PLAY FRAME 0; PC ONLY 4; TEST ONLY 3276
+Final merged tree 77d141c24 (after map 31 close and pickaxe 49 claim):
+Focused pass 48: Ran 40 tests in 3.031s OK
+Proof ledger: PLAY FRAME 0; PC ONLY 4; TEST ONLY 3296
+Full suite: Ran 6666 tests in 147.350s FAILED (failures=4, skipped=1836)
+- 2 count mirror (README/progress 6586 vs suite 6666)
+- 2 outside-lane world stale pins (test_world_pass7_round12, test_world_pass9_round16)
 SAVE-LOCK.md read only; no save, no publish; Boofy read-only and map/pickaxe/HUD/lighting files untouched
