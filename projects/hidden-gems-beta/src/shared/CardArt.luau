@@ -1377,6 +1377,9 @@ function CardArt.page(parent, g, opts)
 	local pageTopLip = frame(page, "Page top lip", UDim2.fromScale(0.06, 0.026), UDim2.fromScale(0.88, 0.004), Color3.fromRGB(186, 176, 158))
 	pageTopLip.BackgroundTransparency = 0.5
 	pageTopLip.ZIndex = 2
+	local pageTopCornerLeft = frame(page, "Page top corner left", UDim2.fromScale(0.06, 0.030), UDim2.fromScale(0.004, 0.004), FRAME_RIM)
+	pageTopCornerLeft.BackgroundTransparency = 0.6
+	pageTopCornerLeft.ZIndex = 2
 	local pageSideLeft = frame(page, "Page side left", UDim2.fromScale(0.02, 0.06), UDim2.fromScale(0.004, 0.88), FRAME_RIM)
 	pageSideLeft.BackgroundTransparency = 0.65
 	pageSideLeft.ZIndex = 2
