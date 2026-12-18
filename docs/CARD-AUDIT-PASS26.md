@@ -118,3 +118,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass26_round14.py` failed first, then passed; focused card suite `Ran 647 tests OK (skipped=34)`; count mirror 2 OK at 7417; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - Detail foot corner left
+
+- **Fault / gap:** The detail foot band started at the inner pad while the side line sat at the panel edge, so the bottom left corner read open.
+- **Fix:** Add a static 10 x 1 stone Detail foot corner left inside detailPanel at x 2, 9 px up from the bottom, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 38. Fix commit `ca746333d`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass26/round-15/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass26_round15.py` failed first, then passed; focused card suite `Ran 648 tests OK (skipped=34)`; count mirror 2 OK at 7418; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
