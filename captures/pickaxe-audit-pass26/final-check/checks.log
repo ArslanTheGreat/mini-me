@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 26 FINAL CHECK
+STATUS: TEST ONLY - 0 Studio Play frames; no Studio work, no save or publish
+ROUND COMMIT: 4a805bcd
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass26_round*.py'
+Ran 20 tests in 0.008s
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 884 tests in 0.537s
+FAILED (failures=4, skipped=211)
+pre-existing on main: test_pickaxe_pass335 rounds 7, 8, 9 and 11
+
+$ python3 -m unittest discover -s scripts/test -p 'test_*.py'
+Ran 4873 tests in 90.958s
+FAILED (failures=37, skipped=1650)
+failures are outside pass 26 (map pass and parity tests, TownFolk syntax, bare-hands and module-contract pins, 4 pre-existing pass335 failures, count mirror, map audit queue); mirror left unchanged because the full suite is not green
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 1999 rows
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md

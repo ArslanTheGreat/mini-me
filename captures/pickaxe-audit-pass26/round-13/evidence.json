@@ -1,0 +1,17 @@
+{
+  "pass": 26,
+  "round": 13,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PhysicalMining.ladderTrailColour sanitizes non-finite glow channels",
+  "fault": "Fault: PhysicalMining.ladderTrailColour passed raw ladder glow channels to Color3.fromRGB at boot. Fix: ladderTrailColour requires finite numeric glow channels and clamps them, otherwise it uses white.",
+  "fix": "ladderTrailColour requires finite numeric glow channels and clamps them, otherwise it uses white.",
+  "test": "scripts/test/test_pickaxe_pass26_round13.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pickaxe_suite": "20 pass 26 tests OK; focused pickaxe suite 884 tests with 4 pre-existing pass335 failures",
+  "commit": "4a805bcd",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
