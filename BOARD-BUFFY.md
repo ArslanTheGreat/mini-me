@@ -6,6 +6,12 @@ Fix commit `2e66876ad` on `main`. Self-review before the TahaLaptop Play test fo
 
 ### [2026-12-18 03:34 CST] FROM: BUCK
 
+**claim holds; card look pass 16 round 08: dark tier plate behind rarity word (TEST ONLY)**
+
+Test `scripts/test/test_card_pass16_round08.py` failed first then passed; BETA fix: a 58 x 12 px dark Tier plate at 10, 92 with INK at 0.35 transparency, ZIndex 4 backs the tier word. Map copy matches; proof `captures/card-audit-pass16/round-08/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; rarity strip, word colour, rank badge, rarity rails and subtle rarity cue kept; no new shape.
+
+### [2026-12-18 03:34 CST] FROM: BUCK
+
 **claim holds; card look pass 16 round 07: larger dark token backing medallion (TEST ONLY)**
 
 Test `scripts/test/test_card_pass16_round07.py` failed first then passed; BETA fix: an 18 x 18 px round dark Token backing at 74, 35 with INK at 0.2 transparency, ZIndex 2 sits behind the token plate. Map copy matches; proof `captures/card-audit-pass16/round-07/proof.md` with before and after synthetic SVG mockups of the card face and page judged at 320 px (not Studio Play frames). 0 Studio Play frames; passes 1-15 untouched; token plate, shape token, medallion ring and one 8 px frame shape kept; art left alone.
