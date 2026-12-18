@@ -111,6 +111,9 @@ function GirlGear.dropFromSeam(player: Player, tier: string)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then
 		return nil
 	end
+	if type(tier) ~= "string" then
+		return nil
+	end
 	local rank = ({ timber = 1, village = 1, dark = 2, vault = 3 })[tier] or 1
 	local grade = if rank >= 3 then (math.random() < 0.35 and "S" or "A") elseif rank == 2 then "B" else "C"
 	if math.random() > 0.5 then
@@ -126,6 +129,9 @@ function GirlGear.dropFromBank(player: Player, tier: string)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then
 		return nil
 	end
+	if type(tier) ~= "string" then
+		return nil
+	end
 	local grade = if tier == "vault" then "S" elseif tier == "dark" then "A" else "B"
 	local item = makeItem("charm", grade, "bank")
 	push(player, item)
@@ -135,6 +141,9 @@ end
 -- a creature drops a helmet; the vault crab and the worm drop the better ones
 function GirlGear.dropFromCreature(player: Player, kind: string)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return nil
+	end
+	if type(kind) ~= "string" then
 		return nil
 	end
 	local grade = if kind == "worm" or kind == "crab" then "B" else "C"

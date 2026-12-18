@@ -1,4 +1,4 @@
-"""NPC pass 38 round 08: NpcTalk.start guards the orphan prompt insert inside pcall"""
+"""NPC pass 38 round 08: NpcTalk trigger guards second press last clear inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
@@ -13,11 +13,9 @@ class NpcPass38Round08(unittest.TestCase):
             self.assertEqual(H.text(beta), H.text(map_path))
             for path in (beta, map_path):
                 code = H.code_only(H.text(path))
-                block = code[code.index('function NpcTalk.start'):code.index('NpcTalk.dressed = dressed')]
+                block = code[code.index('if not wiredPrompts[prompt] then'):code.rindex('if previous and previous.who and previous.who ~= model')]
                 flat = " ".join(block.split())
-                self.assertIn('pcall(function() table.insert(orphans, item) end)', flat, path)
-                self.assertIn('if parent and not isPerson(parent) then', flat, path)
-                self.assertIn('table.insert(orphans, item)', block, path)
+                self.assertIn('if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then pcall(function() last[player] = nil end)', flat, path)
 
 
 if __name__ == "__main__":

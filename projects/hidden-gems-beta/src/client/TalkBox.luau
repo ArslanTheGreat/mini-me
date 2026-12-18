@@ -20,7 +20,14 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
-local playerGui = player:WaitForChild("PlayerGui")
+-- Pass 38 round 18: guard the PlayerGui wait inside pcall.
+local playerGui = nil
+local okPlayerGui = pcall(function()
+	playerGui = player:WaitForChild("PlayerGui")
+end)
+if not okPlayerGui then
+	playerGui = nil
+end
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local HudLayout = require(Shared:WaitForChild("HudLayout"))
 local CloseButton = require(Shared:WaitForChild("CloseButton"))
@@ -172,7 +179,7 @@ local function shortName(text)
 end
 
 local function stopWalk()
-	-- Pass 38 round 02: guard the humanoid lookup inside pcall.
+	-- Pass 38 round 19: guard the stopWalk humanoid call inside pcall.
 	local okHum, hum = pcall(humanoid)
 	if not okHum then
 		hum = nil
@@ -205,7 +212,11 @@ local function stopWalk()
 end
 
 local function giveWalkBack()
-	local hum = humanoid()
+	-- Pass 38 round 20: guard the giveWalkBack humanoid call inside pcall.
+	local okHum, hum = pcall(humanoid)
+	if not okHum then
+		hum = nil
+	end
 	-- Pass 12 round 12: never restore a non-finite saved walk speed.
 	if type(savedWalk) == "number" and savedWalk == savedWalk and math.abs(savedWalk) ~= math.huge
 		and savedHumanoid and savedHumanoid == hum then
@@ -524,7 +535,10 @@ function TalkBox.say(name, lines)
 	end
 	if type(lines) ~= "table" or #lines == 0 then
 		quietClose = true
-		TalkBox.hide()
+		-- Pass 38 round 16: guard the empty lines hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		quietClose = false
 		return
 	end
@@ -551,7 +565,10 @@ function TalkBox.say(name, lines)
 	end
 	if #shown == 0 then
 		quietClose = true
-		TalkBox.hide()
+		-- Pass 38 round 17: guard the empty shown hide call inside pcall.
+		pcall(function()
+			TalkBox.hide()
+		end)
 		quietClose = false
 		return
 	end

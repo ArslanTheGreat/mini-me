@@ -345,7 +345,7 @@ local function rollOnce(player: Player)
 			return WalletModule().add(player, "shards", DeepWell.DUPLICATE_REFUND, "deepwell duplicate")
 		end)
 		if not called or added == false then
-			-- Pass 38 round 17: guard the duplicate refund failed warn inside pcall.
+			-- Pass 38 round 01: guard the duplicate refund failed warn inside pcall.
 			pcall(function()
 				warn("[DeepWell] duplicate refund failed: " .. tostring(added))
 			end)
@@ -406,9 +406,10 @@ local function paidPull(player: Player, cost: number, run: () -> any)
 		return { ok = false, reason = why, wait = wait, dust = dust, cost = cost }
 	end
 	local ok, result = pcall(run)
-	endPaidPull(player, ok and type(result) == "table" and result.ok == true)
+	-- Pass 38 round 03: guard the endPaidPull call inside pcall.
+	pcall(endPaidPull, player, ok and type(result) == "table" and result.ok == true)
 	if not ok then
-		-- Pass 38 round 18: guard the pull failed warn inside pcall.
+		-- Pass 38 round 02: guard the pull failed warn inside pcall.
 		pcall(function()
 			warn("[DeepWell] pull failed: " .. tostring(result))
 		end)

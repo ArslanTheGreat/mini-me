@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R04 break dust restores a 3% tier hint on dark tiers</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG breakDustDarkHint 0.03; breakDust adds a 3% glow mix after the ore/seam calm branches only when isDarkTier() is true.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 64 - dust hint faint</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <circle cx="70" cy="104" r="14" fill="#bcb0b0" opacity="0.85"/>
+      <circle cx="122" cy="104" r="14" fill="#bcb0b0" opacity="0.85"/>
+      <circle cx="174" cy="104" r="14" fill="#bcb0b0" opacity="0.85"/>
+      <circle cx="226" cy="104" r="14" fill="#bcb0b0" opacity="0.85"/>
+      <text x="30" y="162" fill="#9aa4b2" font-size="12">4% base calm + seam calm trim hint</text>
+      <text x="12" y="218" fill="#9aa4b2">dust near neutral</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 65 - +3% tier glow</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <circle cx="70" cy="104" r="14" fill="#c4b1c9" opacity="0.85"/>
+      <circle cx="122" cy="104" r="14" fill="#c4b1c9" opacity="0.85"/>
+      <circle cx="174" cy="104" r="14" fill="#c4b1c9" opacity="0.85"/>
+      <circle cx="226" cy="104" r="14" fill="#c4b1c9" opacity="0.85"/>
+      <text x="30" y="162" fill="#8fd694" font-size="12">3% toward profileNow().glow last</text>
+      <text x="12" y="218" fill="#9aa4b2">if isDarkTier(): dustColour:Lerp(glow, 0.03)</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+      <text x="18" y="64" fill="#dbe2ea" font-size="12">Runs after ore/seam calm.</text>
+      <text x="18" y="86" fill="#dbe2ea" font-size="12">Break dust hint returns.</text>
+      <text x="18" y="108" fill="#dbe2ea" font-size="12">Still mostly rock dust.</text>
+      <text x="18" y="130" fill="#dbe2ea" font-size="12">Ore gold and seam neutral kept.</text>
+      <text x="18" y="152" fill="#dbe2ea" font-size="12">4 puffs, 0.42 s unchanged.</text>
+      <text x="12" y="218" fill="#9aa4b2">break dust shows a small dark-tier hint</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: break puffs on obsidian and uranium show a small tier hint and still read as rock dust</text>  </g>
+</svg>

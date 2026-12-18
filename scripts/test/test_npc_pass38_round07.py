@@ -1,4 +1,4 @@
-"""NPC pass 38 round 07: NpcTalk.start guards the prompt Name check inside pcall"""
+"""NPC pass 38 round 07: NpcTalk trigger guards now clock read inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
@@ -13,12 +13,10 @@ class NpcPass38Round07(unittest.TestCase):
             self.assertEqual(H.text(beta), H.text(map_path))
             for path in (beta, map_path):
                 code = H.code_only(H.text(path))
-                block = code[code.index('function NpcTalk.start'):code.index('NpcTalk.dressed = dressed')]
+                block = code[code.index('if not wiredPrompts[prompt] then'):code.rindex('if previous and previous.who and previous.who ~= model')]
                 flat = " ".join(block.split())
-                self.assertIn('local okKeep, keepObjectText = pcall(function() local keepObjectText = prompt and prompt.Name == "TalkPrompt" return keepObjectText end)', flat, path)
-                self.assertIn('if not okKeep then keepObjectText = false else keepObjectText = keepObjectText == true end', flat, path)
-                self.assertIn('local keepObjectText = prompt and prompt.Name == "TalkPrompt"', block, path)
-                self.assertIn('keepObjectText = keepObjectText == true', block, path)
+                self.assertIn('local okNowTrigger, now = pcall(function() local nowTrigger = os.clock() return nowTrigger end)', flat, path)
+                self.assertIn('if not okNowTrigger then now = 0 end', flat, path)
 
 
 if __name__ == "__main__":

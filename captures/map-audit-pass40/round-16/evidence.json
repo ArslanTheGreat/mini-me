@@ -1,0 +1,25 @@
+{
+  "round": 16,
+  "pass": 40,
+  "label": "map pass 40",
+  "module": "CuttingHouse",
+  "function": "CuttingHouse.rateFor row",
+  "fault": "non-table shardPerCut row reaches row[gradeName] indexing",
+  "fix": "Return nil unless the rate row is a table before indexing it.",
+  "guard": "if type(row) ~= \"table\" then\n\t\treturn nil\n\tend",
+  "test": "scripts.test.test_map_pass40_round16",
+  "test_file": "scripts/test/test_map_pass40_round16.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 40 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "2afb5a3d0",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass40/round-16/report.md"
+}

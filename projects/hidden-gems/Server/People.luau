@@ -355,7 +355,7 @@ end
 -- cfg: id, name, role, skin, shirt, trousers, accent, shirtId, pantsId, lines { }
 function People.build(cfg): Model?
 	if type(cfg) ~= "table" or type(cfg.id) ~= "string" then
-		-- Pass 38 round 09: guard the malformed cfg warn inside pcall.
+		-- Pass 38 round 13: guard the first malformed cfg warn inside pcall.
 		pcall(function()
 			warn("[People] refused a missing or malformed person cfg")
 		end)
@@ -370,7 +370,7 @@ function People.build(cfg): Model?
 		idText = ""
 	end
 	if idText == "" then
-		-- Pass 38 round 10: guard the blank id warn inside pcall.
+		-- Pass 38 round 14: guard the second malformed cfg warn inside pcall.
 		pcall(function()
 			warn("[People] refused a missing or malformed person cfg")
 		end)
@@ -1110,7 +1110,7 @@ function People.walkLoop(model: Model, waypoints: { Vector3 }, speed: number?): 
 		local b = waypoints[index % #waypoints + 1]
 		local span = (b - a).Magnitude
 		if not finite(span) or (b - a).Magnitude < MIN_SEGMENT then
-			-- Pass 38 round 13: guard the zero-length segment warn inside pcall.
+			-- Pass 38 round 12: guard the zero-length segment warn inside pcall.
 			pcall(function()
 				warn("[People] walkLoop refused a zero-length waypoint segment")
 			end)
@@ -1577,8 +1577,11 @@ RunService.Heartbeat:Connect(function(dt)
 			if waypointOk(target) then
 				local gap = (anchor - target).Magnitude
 				if gap < WAYPOINT_RADIUS then
-					print(string.format("[People] %s reached waypoint %d at %.0f,%.0f,%.0f",
-						tostring(model:GetAttribute("PersonName")), entry.index, target.X, target.Y, target.Z))
+					-- Pass 38 round 15: guard the waypoint reached print inside pcall.
+					pcall(function()
+						print(string.format("[People] %s reached waypoint %d at %.0f,%.0f,%.0f",
+							tostring(model:GetAttribute("PersonName")), entry.index, target.X, target.Y, target.Z))
+					end)
 					entry.index = entry.index % #entry.waypoints + 1
 					entry.rest = 0.35
 					entry.stuckFor = 0

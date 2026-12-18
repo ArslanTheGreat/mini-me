@@ -815,6 +815,232 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 66 feel and look pass (19 Dec 2026)
+
+Pass 66 picks two visible feel wins on top of passes 54-65: the first hit on a seam now reads
+stronger with a small warm chip, and the swing slash arc now bows into a curved crescent with a
+lit centre. It also keeps the pass 64-65 watch items: subtle tier hints, readable short beats
+and the weak spot clearing before a fast uranium swing. Changes are in byte-identical BETA and
+map copies of `PickaxeJuice.luau` and `PickaxeJuiceClient.luau` (`PickaxeCarry.luau` unchanged
+from merged main). Keeps the known-good base hold, v794-base carry build and arm-follow fix, R6
+only, joint `C0` only, no `Right Shoulder.Transform`, no R15, no movement changes. TEST ONLY,
+0 Studio Play frames, no save, no publish. Fix commit `5d2529685`.
+
+### Base check first (known-good v794-base carry build and pre-feel movement)
+
+- `scripts/test/test_pickaxe_feel_pass66_base.py` runs first and passes (`Ran 3 tests`, `OK`):
+  six `baseline/pickaxe-v794` script hashes unchanged and `PickaxeCarry` still absent from v794
+  as its README says; pre-feel movement files match `2e66876ad` hashes; protected `Pickaxe.luau`
+  unchanged (`153f021c...`, 18367 bytes, BETA=map); arm-follow fix `2d14acdb3` intact; hold
+  constants and 20-frame/contact-7/three-swing clip unchanged; BETA and map copies byte-identical.
+- Focused pre-feel movement tests `test_move_pose`, `test_move_stride`, `test_move_pose_runner`,
+  `test_locomotion_owner` with the pass 66 base -> `Ran 65 tests`, `OK`.
+
+### First seam hit reads stronger (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+Before pass 66, the `weakSpot` branch `if count < needHits then` hid the pooled part on hit
+one, so the first hit on a seam had no seam cue of its own. Pass 66 shows a small warm chip on
+that first seam hit and still starts the weak spot on hit two (`weakSpotHits = 2`).
+
+- `firstSeamChipSeconds = 0.18`, `firstSeamChipSize = 0.19`: the first-hit chip is smaller
+  than the weak spot (0.34) and fades over 0.18 s; total with pad 0.23 s, far under the fastest
+  0.703 s swing gap, so it clears before a fast second hit.
+- `firstSeamChipTint = 0.12`: chip colour mixes 12% toward the hit colour when it is a Color3.
+- `firstSeamChipWhite = 0.30`: chip mixes 30% toward white so it reads on dark rock.
+- `firstSeamChipDarkHint = 0.05`: on obsidian and uranium only (`isDarkTier()`), chip mixes 5%
+  toward the tier glow after the white core. Other six tiers get no tier mix; the hint stays a
+  hint and stays smaller than the weak spot.
+- `firstSeamChipGrow = 1.55`: chip pops to 1.55x size while it fades, so it reads as a struck
+  flake, not a static dot.
+- `firstSeamChipLift = 0.06`: chip sits 0.06 studs above the hit point so it clears the seam face.
+- `firstSeamChipAlpha = 0.06`: chip starts close to opaque, then fades to 1.
+- `firstSeamChipPad = 0.05`, `firstSeamChipMaxLife = 0.55`: `chipSeconds = min(firstSeconds,
+  max(0.04, chipMaxLife - chipPad))`; cleanup delays by `chipSeconds + chipPad`, cancels the
+  tween and parks the part. Worst-case total 0.55 s leaves 0.153 s before the 0.703 s gap.
+  The pooled weak spot part, token and count are reused, so no new pool or part is added.
+
+### Swing arc reads as a curved crescent (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `slashCrescentBow = 0.05`: after the arc CFrame is placed, each segment moves toward the
+  camera by `sin(pi * t) * 0.05`, so the middle bows and the crescent reads curved, not flat.
+  Ends stay on the original CFrame.
+- `slashCrescentBelly = 0.06`: mid-arc Z depth grows by `1 + sin(pi * t) * 0.06`, so the bowed
+  middle reads fuller without changing length, thickness or tip shape.
+- `slashBowWhite = 0.03`: after the core white, the bowed centre mixes 3% toward warm white
+  `255,248,232` (`bendBand`), so it catches a little light.
+- `slashBowHeat = 0.04`: after the bow white, the bowed centre mixes 4% toward the hot hit
+  colour, so the curved middle reads warm and lit. Slash seconds, span, stage tilts, tint and
+  stagger are unchanged; no Trail, Aura or Attachment added.
+
+New print: `[Juice] feel pass 66 ready: first seam hit chip reads stronger, slash crescent bows
+and catches warm light at its centre`. Pass 64-65 watch items still hold: hints stay subtle,
+beats stay 0.02 s shade / 0.03 s dust / 0.04 s weak spot hold, weak spot still clears 0.063 s
+before the fastest uranium swing, and the chip clears before hit two.
+
+### Captures and look check (`captures/pickaxe-feel-pass66/`)
+
+- One proof frame per change: `frames/r01-first-seam-chip/` .. `frames/r12-slash-bow-heat/`,
+  each with `frame.svg` and `note.md` (what to look for plus looks right or off); `NOTES.md`
+  lists all 12. `look-check.svg` and `LOOK-CHECK.md` check each change against
+  `docs/PICKAXE-SHAPE.md`, the tier look table and the pass 64-65 watch items.
+- Still flagged weird (model/content, not fixed by effect scripts): all eight tiers share one
+  CC0 silhouette (Option A copies of `starter`; Option C re-exports needed); obsidian and
+  uranium use `flat = true` and remove cloned `SurfaceAppearance`; CC0 mesh thin from the edge
+  (0.285 studs fitted).
+- New watch items: the first-hit chip must read as a stronger hit one and not as a second weak
+  spot or stray dot; the chip must clear before a fast second hit; the bowed crescent must read
+  curved and not warped from the side; the warm centre light must stay subtle on all stages and
+  tiers; the chip dark hint must stay a hint on obsidian and uranium. Frames are source-based
+  SVG mockups, not live Studio Play screenshots; live look is owed on TahaLaptop. BETA map
+  mine, seams, mine lighting, mine mouth and seam colours not touched.
+
+### Tests run for pass 66 (repo side, TEST ONLY)
+
+- Failing-first on the 12 new pass 66 tests before the patch:
+  `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass66_round*.py'` ->
+  `Ran 12 tests`, `FAILED (failures=12)`.
+- After fix: `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass66_*.py'`
+  -> `Ran 15 tests`, `OK` (base + 12).
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1686 tests`, `OK (skipped=211)`.
+- Pre-feel movement tests with the pass 66 base: `Ran 65 tests`, `OK`.
+- `cmp` shows three BETA/map pairs byte-identical; 13 `pickaxe feel pass 66` `TEST ONLY` ledger
+  rows; one Central-time `FROM: BUCK` heading on `BOARD-BUFFY.md`; logs and frames under
+  `captures/pickaxe-feel-pass66/`. Luau binary was not on this VM, so no analyzer run.
+
+### Play check for pass 66 by eye (owed on TahaLaptop)
+
+1. Hit a seam once, then again: check hit one shows a small warm chip with a short fade, and
+   hit two shows the bigger tiered weak spot. The chip must not look like a second weak spot or
+   a stray dot.
+2. Mine fast on uranium: check hit one's chip is gone before hit two lands, and the weak spot
+   still clears before the next fast swing (pass 64-65 watch).
+3. Swing at a seam and check the slash arc bows in the middle toward the camera, reads as a
+   curved crescent and not a flat bar, and the warm centre light stays subtle on stages 1-3.
+4. Use obsidian and uranium picks: check the chip's 5% dark tier hint reads on dark rock and
+   stays a hint; other six tiers stay warm with no tier mix.
+5. Re-check pass 64-65 watch items: weak spot, break shade and break dust hints stay subtle;
+   shade beat 0.02 s, dust beat 0.03 s and weak spot hold 0.04 s still read; no frozen feel.
+6. Re-check the carried-forward flags: shared tier silhouette, flat Slate on obsidian/uranium,
+   thin CC0 edge.
+
+## Pass 65 feel and look pass (18 Dec 2026)
+
+Pass 65 checks and tunes the three pass 64 watch items on top of passes 54-64: the calmed
+tier hints on obsidian and uranium, the shorter break holds after the fast-swing caps, and
+the capped weak spot life before a fast uranium swing. It also ties the hit cues to the held
+tier. Changes are in byte-identical BETA and map copies of `PickaxeJuice.luau` and
+`PickaxeJuiceClient.luau` (`PickaxeCarry.luau` keeps the origin pass 56 guards after merge). Keeps the
+known-good base hold, v794-base carry build and arm-follow fix, R6 only, joint `C0` only, no
+`Right Shoulder.Transform`, no R15, no movement changes. TEST ONLY, 0 Studio Play frames, no
+save, no publish. Fix commit `a5d418652`. Origin merge auto-merged pickaxe pass 56 guards into `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`; BETA and map copies stay byte-identical (PickaxeJuice 36221 B, PickaxeJuiceClient 144775 B, PickaxeCarry 131702 B) and the focused pickaxe suite rerun on the merged tree passed 1671 tests (skipped 211).
+
+### Base check first (known-good v794-base carry build and pre-feel movement)
+
+- `scripts/test/test_pickaxe_feel_pass65_base.py` runs first and passes (`Ran 3 tests`, `OK`):
+  six `baseline/pickaxe-v794` script hashes unchanged and `PickaxeCarry` still absent from v794
+  as its README says; pre-feel movement files match `2e66876ad` hashes; protected `Pickaxe.luau`
+  unchanged (`153f021c...`, 18367 bytes, BETA=map); arm-follow fix `2d14acdb3` intact; hold
+  constants and 20-frame/contact-7/three-swing clip unchanged; BETA and map copies of the three
+  pickaxe feel files byte-identical.
+- Focused pre-feel movement tests `test_move_pose`, `test_move_stride`, `test_move_pose_runner`,
+  `test_locomotion_owner` with the pass 65 base -> `Ran 65 tests`, `OK`.
+
+### Dark tier hint restore on obsidian and uranium (PickaxeJuiceClient.luau)
+
+Pass 64 calmed the ~14% tier mixes and could leave dark-tier cues close to plain white or grey.
+Pass 65 adds a small tier glow mix back only for the two dark flat Slate tiers, after the
+pass 64 calm mixes, so the hint still reads there and the other six tiers keep the pass 64 look.
+
+- `isDarkTier()` helper: returns true only when `profileNow().key` is `"obsidian"` or
+  `"uranium"`; placed after `profileNow()` and shared by the three dark hint restores.
+- `weakSpotDarkHint = 0.06`: after `weakSpotTierCalm`, dark tiers mix `spotColour` 6% toward
+  `profileNow().glow`, so obsidian reads faintly violet and uranium faintly pearly, not flat
+  white or grey.
+- `breakShadeDarkHint = 0.05`: after `breakShadeTierCalm` and before `oreBreakShadeWarm`, dark
+  tiers mix `shadeColour` 5% toward tier glow; the shade stays a dark shadow with a hint.
+- `breakDustDarkHint = 0.03`: after the ore/seam dust calm branches, dark tiers mix
+  `dustColour` 3% toward tier glow; break dust stays mostly rock dust with a small hint.
+
+### Short holds still read as beats (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `breakShadeBeat = 0.02`: after the pass 64 `breakShadeHoldMax` cap, break shade hold lifts
+  to at least `min(0.02, seconds * 0.25)` (about 0.02 s; about 1.2 frames at 60 fps). Total
+  with height, width and 0.05 pad is about 0.27 s, under the fastest 0.703 s swing gap.
+- `breakDustBeat = 0.03`: after the pass 64 `breakDustHoldMax` cap, break dust hold lifts to
+  at least `min(0.03, seconds * 0.1)` (about 0.03 s; about 1.8 frames at 60 fps). Total with
+  fade and 0.05 pad is about 0.50 s, under the fastest 0.703 s gap.
+
+### Weak spot clears before a fast uranium swing (PickaxeJuiceClient.luau)
+
+- `weakSpotGapMargin = 0.03`: after the pass 64 `weakSpotMaxLife` cap, `holdDelay` also caps
+  to `max(0, spotMaxLife - seconds - gapMargin)`. With defaults, hold is about 0.04 s and total
+  life with the 0.05 cleanup pad is 0.64 s, leaving 0.063 s clearance before the fastest
+  0.703 s swing gap (up from 0.033 s).
+- `weakSpotBeatMin = 0.03`: after the gap margin, `holdDelay` lifts to at least
+  `min(0.03, max(0, spotMaxLife - seconds - gapMargin))`, so the spot keeps a short beat and
+  never pushes past the safe gap cap.
+
+### Hit cues carry a small tier hint together (PickaxeJuiceClient.luau)
+
+- `impactStarTierTint = 0.04`: after the star white core, each bar mixes 4% toward tier glow.
+- `impactRingTierTint = 0.04`: after the ring white mix, the ring mixes 4% toward tier glow.
+- `impactCrackTierTint = 0.03`: after the ore warm branch, the crack mixes 3% toward tier glow
+  so ore gold stays dominant.
+- `impactDustTierTint = 0.03`: after `impactDustCalm`, plain impact dust mixes 3% toward tier
+  glow so it matches the other hit cues while staying mostly rock dust.
+
+New print: `[Juice] feel pass 65 ready: dark tier hint restored on obsidian and uranium, short
+hold beats read, weak spot clears before fast swing, star ring crack and impact dust carry tier
+hint`. Shapes, hold order, pools, cleanup pads and gameplay data are unchanged.
+
+### Captures and look check (`captures/pickaxe-feel-pass65/`)
+
+- One proof frame per change: `frames/r01-dark-tier-guard/` .. `frames/r12-impact-dust-tier/`,
+  each with `frame.svg` and `note.md` (what to look for plus looks right or off); `NOTES.md`
+  lists all 12. `look-check.svg` and `LOOK-CHECK.md` check each change against
+  `docs/PICKAXE-SHAPE.md`, the tier look table and the pass 64 watch items.
+- Still flagged weird (model/content, not fixed by effect scripts): all eight tiers share one
+  CC0 silhouette (Option A copies of `starter`; Option C re-exports needed); obsidian and
+  uranium use `flat = true` and remove cloned `SurfaceAppearance`; CC0 mesh thin from the edge
+  (0.285 studs fitted).
+- New watch items: the dark tier hint restore must read as a hint and not bring back the pass 64
+  purple/grey cast; the 0.02 s shade beat, 0.03 s dust beat and 0.04 s weak spot hold must read
+  as beats and not feel frozen; fast uranium swings must always clear the prior weak spot; the
+  star, ring, crack and impact dust tier hints must stay subtle and ore gold must stay dominant.
+  Frames are source-based SVG mockups, not live Studio Play screenshots; live look is owed on
+  TahaLaptop. BETA map mine, seams, mine lighting, mine mouth and seam colours not touched.
+
+### Tests run for pass 65 (repo side, TEST ONLY)
+
+- Failing-first on the 12 new pass 65 tests before the patch:
+  `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass65_round*.py'` ->
+  `Ran 12 tests`, `FAILED (failures=12)`.
+- After fix: `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass65_*.py'`
+  -> `Ran 15 tests`, `OK` (base + 12).
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1651 tests`, `OK (skipped=211)` before merge; `Ran 1671 tests`, `OK (skipped=211)` after the clean origin merge.
+- Pre-feel movement tests with the pass 65 base: `Ran 65 tests`, `OK`.
+- `cmp` shows three BETA/map pairs byte-identical; 13 `pickaxe feel pass 65` `TEST ONLY` ledger
+  rows; one Central-time `FROM: BUCK` heading on `BOARD-BUFFY.md`; logs and frames under
+  `captures/pickaxe-feel-pass65/`. Luau binary was not on this VM, so no analyzer run.
+
+### Play check for pass 65 by eye (owed on TahaLaptop)
+
+1. Hold obsidian and uranium picks on dark rock and hit a seam twice: check the weak spot shows
+   a faint tier hint (violet on obsidian, pearly on uranium) and is not plain white or grey;
+   check wood, gold and crystal picks keep the calmer pass 64 look.
+2. Break a seam on obsidian and uranium: check the break shade stays a dark shadow with a hint,
+   and break dust stays mostly rock dust with a hint, not a return of the pass 64 cast.
+3. Break a seam on a fast hit: check the shade holds about 0.02 s and the dust holds about
+   0.03 s as short beats, then clears before the next fast swing; nothing feels frozen.
+4. Repeat fast uranium swings: check the weak spot clears with a clear gap (about 0.063 s
+   before the next hit) and never overlaps the next hit.
+5. Check star, ring, crack and plain impact dust on obsidian and uranium show a small tier hint,
+   and ore hits still read warm gold first.
+6. Re-check the carried-forward flags: shared tier silhouette, flat Slate on obsidian/uranium,
+   thin CC0 edge.
+
 ## Pass 64 feel and look pass (18 Dec 2026)
 
 Pass 64 adds 12 small feel/look changes on top of passes 54-63. It tunes the three items

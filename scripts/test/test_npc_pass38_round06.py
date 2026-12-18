@@ -1,4 +1,4 @@
-"""NPC pass 38 round 06: NpcTalk.start guards the nested prompt insert inside pcall"""
+"""NPC pass 38 round 06: NpcTalk trigger guards previous press read inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
@@ -13,11 +13,10 @@ class NpcPass38Round06(unittest.TestCase):
             self.assertEqual(H.text(beta), H.text(map_path))
             for path in (beta, map_path):
                 code = H.code_only(H.text(path))
-                block = code[code.index('function NpcTalk.start'):code.index('NpcTalk.dressed = dressed')]
+                block = code[code.index('if not wiredPrompts[prompt] then'):code.rindex('if previous and previous.who and previous.who ~= model')]
                 flat = " ".join(block.split())
-                self.assertIn('pcall(function() table.insert(nestedPrompts, d) end)', flat, path)
-                self.assertIn('if okNested and isNested then', flat, path)
-                self.assertIn('table.insert(nestedPrompts, d)', block, path)
+                self.assertIn('local okPrevTrigger, previous = pcall(function() local previous = last[player] return previous end)', flat, path)
+                self.assertIn('if not okPrevTrigger then previous = nil end', flat, path)
 
 
 if __name__ == "__main__":

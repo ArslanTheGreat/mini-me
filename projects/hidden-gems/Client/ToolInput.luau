@@ -233,7 +233,10 @@ local function showSpyglass(onNow: boolean)
 		-- new camera's own base FOV before zooming it, so neither camera is left wrong.
 		if spyglassCamera ~= camera then
 			if spyglassCamera and spyglassBase then
-				spyglassCamera.FieldOfView = spyglassBase
+				-- Pass 56 round 19: a malformed stored FOV must not be restored on a camera swap.
+				if type(spyglassBase) == "number" and spyglassBase == spyglassBase and math.abs(spyglassBase) ~= math.huge then
+					spyglassCamera.FieldOfView = spyglassBase
+				end
 			end
 			spyglassCamera = camera
 			spyglassBase = camera.FieldOfView

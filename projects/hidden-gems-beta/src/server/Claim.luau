@@ -695,6 +695,9 @@ end
 
 -- ---------------------------------------------------------------- the loops
 local function onPlayerAdded(player)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return
+	end
 	if not byPlayer[player] then
 		for _, plot in ipairs(plots) do
 			if plot.owner == player.UserId then

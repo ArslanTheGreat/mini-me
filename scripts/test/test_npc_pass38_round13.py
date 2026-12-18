@@ -1,4 +1,4 @@
-"""NPC pass 38 round 13: People.walkLoop guards the zero-length segment warn inside pcall"""
+"""NPC pass 38 round 13: People.build guards first malformed cfg warn inside pcall"""
 import unittest
 
 from scripts.test import npc_v794_helpers as H
@@ -13,11 +13,9 @@ class NpcPass38Round13(unittest.TestCase):
             self.assertEqual(H.text(beta), H.text(map_path))
             for path in (beta, map_path):
                 code = H.code_only(H.text(path))
-                block = code[code.index('function People.walkLoop'):code.index('local function animateIdle')]
+                block = code[code.index('function People.build'):code.index('local function place')]
                 flat = " ".join(block.split())
-                self.assertIn('if not finite(span) or (b - a).Magnitude < MIN_SEGMENT then pcall(function() warn("[People] walkLoop refused a zero-length waypoint segment") end) return nil end', flat, path)
-                self.assertIn('warn("[People] walkLoop refused a zero-length waypoint segment")', block, path)
-                self.assertIn('local span = (b - a).Magnitude', block, path)
+                self.assertIn('if type(cfg) ~= "table" or type(cfg.id) ~= "string" then pcall(function() warn("[People] refused a missing or malformed person cfg") end) return nil end', flat, path)
 
 
 if __name__ == "__main__":

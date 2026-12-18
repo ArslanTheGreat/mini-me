@@ -1,0 +1,25 @@
+{
+  "round": 3,
+  "pass": 40,
+  "label": "map pass 40",
+  "module": "GemkinPools",
+  "function": "Pools.areaOf pivot",
+  "fault": "Instance without GetPivot, such as a Folder, reaches node:GetPivot in areaOf",
+  "fix": "Call GetPivot in pcall and return road when it fails or gives no CFrame.",
+  "guard": "local okPivot, pivot = pcall(function()\n\t\treturn node:GetPivot()\n\tend)\n\tif not okPivot or typeof(pivot) ~= \"CFrame\" then\n\t\treturn \"road\"\n\tend",
+  "test": "scripts.test.test_map_pass40_round3",
+  "test_file": "scripts/test/test_map_pass40_round3.py",
+  "failing_first": {
+    "result": "FAILED (failures=20)",
+    "suite": "pass 40 focused 20 tests"
+  },
+  "after_fix": {
+    "result": "OK",
+    "ran": 1
+  },
+  "commit": "2afb5a3d0",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "copies_byte_identical": true,
+  "proof": "captures/map-audit-pass40/round-03/report.md"
+}
