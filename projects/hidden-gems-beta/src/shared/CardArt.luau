@@ -1355,6 +1355,7 @@ function CardArt.page(parent, g, opts)
 			heading.Text = headingFallback
 		end
 	end
+	heading.Text = string.gsub(heading.Text, "%c+", " ")
 
 	if string.match(heading.Text, "%S") == nil then
 		heading.Text = "?"
