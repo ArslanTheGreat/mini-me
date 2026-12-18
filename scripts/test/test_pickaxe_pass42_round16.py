@@ -14,10 +14,11 @@ class PickaxePass42Round16Test(unittest.TestCase):
     def test_round_16(self) -> None:
         code = code_only((ROOT / "projects/hidden-gems-beta/src/client/ToolInput.luau").read_text(encoding="utf-8"))
         fn = code[code.index('local function showSpyglass(onNow: boolean)'):code.index('local function restoreShield()')]
-        guards = ['local cam = spyglassCamera or camera or workspace.CurrentCamera', 'if cam ~= nil and typeof(cam) ~= "Instance" then', 'cam = nil', 'cam.FieldOfView = spyglassBase']
+        # Pass 44 round 12 (source commit 15154081): the stored FOV is checked into base and restored from base.
+        guards = ['local cam = spyglassCamera or camera or workspace.CurrentCamera', 'if cam ~= nil and typeof(cam) ~= "Instance" then', 'cam = nil', 'local base = spyglassBase', 'cam.FieldOfView = base']
         for g in guards:
             self.assertIn(g, fn)
-        checks = [('local cam = spyglassCamera or camera or workspace.CurrentCamera', 'if cam ~= nil and typeof(cam) ~= "Instance" then'), ('if cam ~= nil and typeof(cam) ~= "Instance" then', 'cam = nil'), ('cam = nil', 'cam.FieldOfView = spyglassBase')]
+        checks = [('local cam = spyglassCamera or camera or workspace.CurrentCamera', 'if cam ~= nil and typeof(cam) ~= "Instance" then'), ('if cam ~= nil and typeof(cam) ~= "Instance" then', 'cam = nil'), ('cam = nil', 'local base = spyglassBase'), ('local base = spyglassBase', 'cam.FieldOfView = base')]
         for a, b in checks:
             self.assertLess(fn.index(a), fn.index(b), "guard must come before the read")
 

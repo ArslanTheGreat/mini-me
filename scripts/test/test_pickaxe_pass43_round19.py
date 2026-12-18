@@ -20,7 +20,8 @@ class PickaxePass43Round19Test(unittest.TestCase):
         lines = [
         'if type(entry) ~= "table" then',
         'return if typeof(at) == "Vector3" then at else Vector3.zero',
-        'if entry.box and entry.size then',
+        # Pass 44 round 10 (source commit 15154081): box and size types are checked before closestOnBox.
+        'if typeof(entry.box) == "CFrame" and typeof(entry.size) == "Vector3" then',
         ]
         for line in lines:
             self.assertIn(line, fn)

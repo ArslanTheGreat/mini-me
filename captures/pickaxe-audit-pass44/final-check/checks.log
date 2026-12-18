@@ -1,0 +1,29 @@
+PICKAXE AUDIT PASS 44 FINAL CHECKS
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass44_round01 .. round20
+Ran 20 tests in 0.003s
+OK exit 0
+(pre-fix: round 1 failed first; rounds 2-20 Ran 19 tests FAILED (failures=19) exit 1)
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'
+Ran 1244 tests in 0.569s
+OK (skipped=223) exit 0
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md exit 0
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK exit 0
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3016 rows
+exit 0
+
+$ python3 -m unittest discover -s scripts/test
+Ran 6243 tests in 119.089s
+FAILED (failures=6, skipped=1836) exit 1
+outside-lane failures: test_count_mirror x2 (mirror 6223 vs 6243), test_movement_pass24 round20, test_stamina, test_world_pass3_round19, test_world_pass9_round16
+0 pass 44 failures; own-lane test_ore_grades pin fixed and passing before this run; count mirror not written because suite is not green.
+Full log: captures/pickaxe-audit-pass44/final-check/suite.log

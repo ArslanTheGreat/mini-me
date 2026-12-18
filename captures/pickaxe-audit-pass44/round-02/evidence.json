@@ -1,0 +1,18 @@
+{
+  "pass": 44,
+  "round": 2,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "PickaxeTiers.byKey refuses a non-table tier entry",
+  "fault": "PickaxeTiers.byKey read tier.key on a non-table tier entry.",
+  "fix": "byKey indexes tier.key only when the entry is a table.",
+  "new_vs_earlier_passes": "Pass 43 round 14 guarded a non-table tiers list; byKey still indexed a non-table entry.",
+  "test": "scripts/test/test_pickaxe_pass44_round02.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass44_tests": "20 of 20 pass",
+  "commit": "15154081",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
