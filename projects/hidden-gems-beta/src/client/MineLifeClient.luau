@@ -196,6 +196,10 @@ local hintCameraConn = nil
 
 local function bindHintCamera()
 	local camera = workspace.CurrentCamera
+	-- Pass 40 round 1: a non-Instance CurrentCamera must not be read for its viewport signal.
+	if camera ~= nil and typeof(camera) ~= "Instance" then
+		camera = nil
+	end
 	if camera == hintCamera then
 		return
 	end
