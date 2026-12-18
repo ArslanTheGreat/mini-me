@@ -1,5 +1,12 @@
 ### [2026-12-18 12:39] FROM: BUCK
 
+**claim holds; card look pass 20 round 16: Party edge valid id guard (TEST ONLY)**
+
+test_card_pass20_round16.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7078; BETA and map copies identical.
+Proof under captures/card-audit-pass20/round-16/ and docs/CARD-AUDIT-PASS20.md; TEST ONLY, 0 Studio Play frames; no save, no publish.
+
+### [2026-12-18 12:39] FROM: BUCK
+
 **claim holds; card look pass 20 round 15: Reveal chip fallback print cleanup (TEST ONLY)**
 
 test_card_pass20_round15.py failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7077; BETA and map copies identical.
