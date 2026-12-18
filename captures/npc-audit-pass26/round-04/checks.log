@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round04_guard (scripts.test.test_npc_pass26_round04.NpcPass26Round04.test_round04_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass26-wt\scripts\test\test_npc_pass26_round04.py", line 18, in test_round04_guard
+    self.assertIn('local okClose, canClose = pcall(function() if wasOpen and remote and type(remote.FireServer) == "function" then return true end return false end)', flat, path)
+AssertionError: 'local okClose, canClose = pcall(function() if wasOpen and remote and type(remote.FireServer) == "function" then return true end return false end)' not found in 'function TalkBox.hide() if not box then return end local okOpen, wasOpen = pcall(function() local wasOpen = box ~= nil and box.Visible return wasOpen end) if not okOpen then wasOpen = false end if box then pcall(function() box.Visible = false end) end if catcher then pcall(function() catcher.Visible = false end) end hideAt = 0 if wasOpen and remote and type(remote.FireServer) == "function" then if not quietClose then pcall(function() remote:FireServer("closed") end) end end giveWalkBack() pcall(function() box:SetAttribute("TalkOpen", false) box:SetAttribute("TalkLines", 0) box:SetAttribute("TalkWho", "") box:SetAttribute("TalkSpeaker", "") box:SetAttribute("TalkText", "") box:SetAttribute("TalkClear", false) end) if who then pcall(function() who.Text = "" end) end for index = 1, MAX_LINES do pcall(function() rows[index].Text = "" end) end end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass26-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.040s
+
+OK
+
+REGRESSION:
+...ssssssssssss................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 511 tests in 9.189s
+
+OK (skipped=12)

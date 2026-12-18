@@ -200,7 +200,14 @@ local function isPerson(model): boolean
 	local okModel, isModel = pcall(function()
 		return model:IsA("Model")
 	end)
-	if not okModel or not isModel or not model:FindFirstChildOfClass("Humanoid") then
+	-- Pass 26 round 05: guard the Humanoid lookup inside pcall.
+	local okHuman, hasHuman = pcall(function()
+		if not okModel or not isModel or not model:FindFirstChildOfClass("Humanoid") then
+			return false
+		end
+		return true
+	end)
+	if not okHuman or not hasHuman then
 		return false
 	end
 	-- Pass 16 round 7: a non-string model Name is not a person.
@@ -526,7 +533,14 @@ function NpcTalk.start()
 				table.insert(children, child)
 			end
 			for _, child in ipairs(children) do
-				if child ~= prompt and child.Name == "HG_TalkPrompt" then
+				-- Pass 26 round 06: guard the child prompt Name read inside pcall.
+				local okChildName, isPromptChild = pcall(function()
+					if child ~= prompt and child.Name == "HG_TalkPrompt" then
+						return true
+					end
+					return false
+				end)
+				if okChildName and isPromptChild then
 					-- Pass 17 round 10: guard the child IsA check inside pcall.
 					local okChild, isChild = pcall(function()
 						return child:IsA("ProximityPrompt")
@@ -554,7 +568,14 @@ function NpcTalk.start()
 				local okNested, isNested = pcall(function()
 					return d:IsA("ProximityPrompt")
 				end)
-				if d ~= prompt and d.Name == "HG_TalkPrompt" then
+				-- Pass 26 round 07: guard the nested prompt Name read inside pcall.
+				local okNestedName, isNestedPrompt = pcall(function()
+					if d ~= prompt and d.Name == "HG_TalkPrompt" then
+						return true
+					end
+					return false
+				end)
+				if okNestedName and isNestedPrompt then
 					if okNested and isNested then
 						table.insert(nestedPrompts, d)
 					else
@@ -721,7 +742,14 @@ function NpcTalk.start()
 		local okItem, isPrompt = pcall(function()
 			return item:IsA("ProximityPrompt")
 		end)
-		if item.Name == "HG_TalkPrompt" and okItem and isPrompt then
+		-- Pass 26 round 08: guard the orphan prompt Name read inside pcall.
+		local okOrphan, isOrphanPrompt = pcall(function()
+			if item.Name == "HG_TalkPrompt" and okItem and isPrompt then
+				return true
+			end
+			return false
+		end)
+		if okOrphan and isOrphanPrompt then
 			-- Pass 22 round 17: guard orphan parent reads, attribute writes and destroy inside pcall.
 			local okParent, parent = pcall(function()
 				return item.Parent

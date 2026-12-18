@@ -257,7 +257,14 @@ function TalkBox.hide()
 	end
 	hideAt = 0
 	-- Tell the server the box was closed by hand, so the next E press opens fresh lines.
-	if wasOpen and remote and type(remote.FireServer) == "function" then
+	-- Pass 26 round 04: guard the close-message eligibility check inside pcall.
+	local okClose, canClose = pcall(function()
+		if wasOpen and remote and type(remote.FireServer) == "function" then
+			return true
+		end
+		return false
+	end)
+	if okClose and canClose then
 		if not quietClose then
 			pcall(function()
 				remote:FireServer("closed")
@@ -293,7 +300,10 @@ local function build()
 	screen.ResetOnSpawn = false
 	screen.IgnoreGuiInset = true
 	screen.DisplayOrder = 41
-	screen.Parent = playerGui
+	-- Pass 26 round 03: guard attaching the talk screen inside pcall.
+	pcall(function()
+		screen.Parent = playerGui
+	end)
 
 	-- a tap outside the box: a full screen catcher BEHIND the box, so the box is never under its own catcher
 	catcher = Instance.new("TextButton")
@@ -316,7 +326,10 @@ local function build()
 	box.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 	box.BackgroundTransparency = 0.08
 	box.BorderSizePixel = 0
-	box.Parent = screen
+	-- Pass 26 round 03: guard attaching the talk box inside pcall.
+	pcall(function()
+		box.Parent = screen
+	end)
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, 10)
 	corner.Parent = box
@@ -724,10 +737,18 @@ local function watch()
 	end
 end
 
-remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
+-- Pass 26 round 01: guard the HG_Talk remote wait inside pcall.
+local okWait = pcall(function()
+	remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
+end)
+if not okWait then
+	remote = nil
+end
 bindRemote(remote)
 
-player.CharacterRemoving:Connect(function()
+-- Pass 26 round 02: guard the CharacterRemoving connection inside pcall.
+local okRemoving = pcall(function()
+	return player.CharacterRemoving:Connect(function()
 	-- The saved speed belongs to the old body; never carry it across a respawn.
 	savedWalk = nil
 	savedHumanoid = nil
@@ -742,8 +763,12 @@ player.CharacterRemoving:Connect(function()
 		TalkBox.hide()
 	end
 end)
+end)
 
-game:GetService("RunService").Heartbeat:Connect(watch)
+-- Pass 26 round 02: guard the Heartbeat watch connection inside pcall.
+local okHeartbeat = pcall(function()
+	game:GetService("RunService").Heartbeat:Connect(watch)
+end)
 
 player:SetAttribute("HG_TalkAt", os.clock())
 print(string.format("[TalkBox] ready: %d short lines of %d letters at most, %d px text, one shared close",
