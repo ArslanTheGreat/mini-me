@@ -1,5 +1,12 @@
 ### [2026-12-18 01:07] FROM: BUCK
 
+**claim holds; pickaxe audit pass 25 round 11: MineLifeClient.cameraReport requires a BasePart root (TEST ONLY)**
+
+Round 11 test failed on old source and passes with the guard.
+TEST ONLY, 0 done, 0 Studio Play frames, no save or publish.
+
+### [2026-12-18 01:07] FROM: BUCK
+
 **claim holds; pickaxe audit pass 25 rounds 08-10: PickaxeCarry returnHoldFor, swingDropFor and releaseUrgencyFor refuse non-table stage rows (TEST ONLY)**
 
 Rounds 08-10 tests failed on old source and pass with the guard.

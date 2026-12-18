@@ -838,6 +838,10 @@ local function cameraReport()
 	local cam = workspace.CurrentCamera
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	-- Pass 25 round 11: a non-BasePart root must not be cast for its Position.
+	if root and not root:IsA("BasePart") then
+		root = nil
+	end
 	local subject = cam and cam.CameraSubject
 	return {
 		cameraType = if cam then tostring(cam.CameraType) else "none",
