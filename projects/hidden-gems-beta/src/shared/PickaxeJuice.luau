@@ -272,6 +272,18 @@ PickaxeJuice.CONFIG = {
 	seamBreakDustCalm = 0.04,
 	impactDustCalm = 0.03,
 	oreBreakDustCalm = 0.03,
+	-- Pickaxe feel pass 65: keep dark tier hints readable, hold beats short, and sunlit impact cues tiered.
+	weakSpotDarkHint = 0.06,
+	breakShadeDarkHint = 0.05,
+	breakDustDarkHint = 0.03,
+	breakShadeBeat = 0.02,
+	breakDustBeat = 0.03,
+	weakSpotGapMargin = 0.03,
+	weakSpotBeatMin = 0.03,
+	impactStarTierTint = 0.04,
+	impactRingTierTint = 0.04,
+	impactCrackTierTint = 0.03,
+	impactDustTierTint = 0.03,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the

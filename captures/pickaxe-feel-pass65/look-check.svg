@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">Pickaxe feel pass 65 look check</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">Compare the pass 65 code look against the pass 64 watch items and expected pickaxe feel. Source mockup, not live Play.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">dark tier hints read on obsidian/uranium</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <circle cx="74" cy="100" r="20" fill="#e3d0ff"/>
+      <circle cx="136" cy="100" r="20" fill="#eeeaf0"/>
+      <rect x="186.0" y="68" width="44" height="68" rx="3" fill="#352a3d"/>
+      <circle cx="232" cy="160" r="8" fill="#c4b1c9" opacity="0.85"/>
+      <circle cx="252" cy="160" r="8" fill="#c4b1c9" opacity="0.85"/>
+      <circle cx="272" cy="160" r="8" fill="#c4b1c9" opacity="0.85"/>
+      <text x="30" y="198" fill="#8fd694" font-size="12">weak spot +6%, shade +5%, dust +3% on dark tiers only</text>
+      <text x="12" y="218" fill="#9aa4b2">hints read, not flat white or grey</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">hold beats read and weak spot clears</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <rect x="32" y="66" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="32" y="66" width="24" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="44" y="98" text-anchor="middle" fill="#9aa4b2" font-size="10">shade beat 0.02 s</text>
+      <rect x="56" y="66" width="142" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="127" y="98" text-anchor="middle" fill="#9aa4b2" font-size="10">height 0.12</text>
+      <rect x="197" y="66" width="95" height="16" fill="#4a5568" opacity="0.85"/>
+      <text x="245" y="98" text-anchor="middle" fill="#9aa4b2" font-size="10">width 0.08</text>
+      <rect x="32" y="116" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="32" y="116" width="17" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="41" y="148" text-anchor="middle" fill="#9aa4b2" font-size="10">dust beat 0.03 s</text>
+      <rect x="49" y="116" width="243" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="171" y="148" text-anchor="middle" fill="#9aa4b2" font-size="10">fade 0.42</text>
+      <rect x="32" y="164" width="260" height="16" rx="4" fill="#12161d"/>
+      <rect x="32" y="164" width="223" height="16" fill="#6b7a90" opacity="0.85"/>
+      <text x="144" y="196" text-anchor="middle" fill="#9aa4b2" font-size="10">fade 0.55</text>
+      <rect x="255" y="164" width="16" height="16" fill="#ffd27a" opacity="0.85"/>
+      <text x="264" y="196" text-anchor="middle" fill="#9aa4b2" font-size="10">hold 0.04</text>
+      <rect x="272" y="164" width="20" height="16" fill="#4a5568" opacity="0.85"/>
+      <text x="282" y="196" text-anchor="middle" fill="#9aa4b2" font-size="10">pad</text>
+      <text x="30" y="214" fill="#8fd694" font-size="12">total 0.64 s, margin 0.063 s before 0.703 gap</text>
+      <text x="12" y="218" fill="#9aa4b2">beats read and clear before fast uranium swing</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">hit cues carry a small tier hint together</text>
+      <rect x="20" y="48" width="290" height="128" rx="8" fill="#10141b"/>
+      <rect x="100" y="70" width="110" height="6" rx="2" fill="#eedcff" transform="rotate(15 155 100)"/>
+      <rect x="100" y="86" width="110" height="6" rx="2" fill="#eedcff" transform="rotate(60 155 100)"/>
+      <rect x="100" y="102" width="110" height="6" rx="2" fill="#eedcff" transform="rotate(105 155 100)"/>
+      <rect x="100" y="118" width="110" height="6" rx="2" fill="#eedcff" transform="rotate(150 155 100)"/>
+      <circle cx="245" cy="96" r="30" fill="none" stroke="#eedcff" stroke-width="5"/>
+      <path d="M60 152 L100 146 L130 162 L190 148 L230 164" stroke="#eedcff" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="80" cy="184" r="9" fill="#bca7ae" opacity="0.85"/>
+      <circle cx="116" cy="184" r="9" fill="#bca7ae" opacity="0.85"/>
+      <circle cx="152" cy="184" r="9" fill="#bca7ae" opacity="0.85"/>
+      <circle cx="188" cy="184" r="9" fill="#bca7ae" opacity="0.85"/>
+      <text x="30" y="214" fill="#8fd694" font-size="12">star 4%, ring 4%, crack 3%, dust 3%</text>
+      <text x="12" y="218" fill="#9aa4b2">hit cues match the held tier</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: dark tier hints read, short holds still read as beats, weak spot clears before a fast uranium swing, hit cues carry a small tier hint</text>  </g>
+</svg>
