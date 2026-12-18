@@ -1813,6 +1813,9 @@ function CardArt.page(parent, g, opts)
 	local bondLinePlateRailRight = frame(bondLinePlate, "Bond line plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
 	bondLinePlateRailRight.BackgroundTransparency = 0.6
 	bondLinePlateRailRight.ZIndex = 5
+	local bondLinePlateCornerBottomRight = frame(bondLinePlate, "Bond line plate corner bottom right", UDim2.fromScale(0.96, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
+	bondLinePlateCornerBottomRight.BackgroundTransparency = 0.6
+	bondLinePlateCornerBottomRight.ZIndex = 5
 	local bondLinePlateCornerBottomLeft = frame(bondLinePlate, "Bond line plate corner bottom left", UDim2.fromScale(0.02, 0.86), UDim2.fromScale(0.02, 0.04), FRAME_RIM)
 	bondLinePlateCornerBottomLeft.BackgroundTransparency = 0.6
 	bondLinePlateCornerBottomLeft.ZIndex = 5
