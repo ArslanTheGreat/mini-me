@@ -1,3 +1,9 @@
+### [2026-12-18 02:52 CST] FROM: BUCK
+
+**claim holds; card look pass 14 round 01: card face frame corner caps (TEST ONLY)**
+
+Test `scripts/test/test_card_pass14_round01.py` failed first then passed; BETA fix: eight static 1 px FRAME_RIM corner cap frames at 0.45 transparency, ZIndex 2 sit inside the card face frame corners. Map copy matches; proof `captures/card-audit-pass14/round-01/proof.md`. 0 Studio Play frames; passes 1-13 untouched; frame rim, bevel, art window and one 8 px frame shape kept; art untouched.
+
 ### [2026-12-18 02:50 CST] FROM: BUCK
 
 **claim holds; pickaxe audit pass 52 round 01: PickaxeJuice module load refuses a non-table Ladder.rows (TEST ONLY)**
