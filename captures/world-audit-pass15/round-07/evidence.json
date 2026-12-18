@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 7,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round07.py",
+ "fix": {
+  "SeamRush.start PAY print values": "the ready print read SeamRush.PAY.timber, dark and vault raw and passed them to %d, so a rushPay table missing a key or holding a non-number errored the end of start.; start now reads each pay value through a finite-number helper with the 30 fallback before the print"
+ }
+}

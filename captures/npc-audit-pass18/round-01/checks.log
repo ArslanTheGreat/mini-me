@@ -1,0 +1,7 @@
+test_build_head_arm_isa_pcall (scripts.test.test_npc_pass18_round01.NpcPass18Round01.test_build_head_arm_isa_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

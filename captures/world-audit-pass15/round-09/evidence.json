@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 9,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round09.py",
+ "fix": {
+  "Landing.client player Instance": "client read player.Character with no Instance check, so a nil or malformed player errored the client flash wiring instead of returning.; client now returns nil and no player unless player is an Instance before reading Character"
+ }
+}

@@ -19,7 +19,10 @@ class NpcPass9Round14(unittest.TestCase):
             code = H.code_only(H.text(path))
             start = code[code.index("function NpcTalk.start"):]
             self.assertIn("local orphans = {}", start, path)
-            self.assertIn('if item.Name == "HG_TalkPrompt" and item:IsA("ProximityPrompt") then', start, path)
+            # Pass 18 source commit c761da9d9: the orphan prompt IsA check is guarded inside pcall.
+            self.assertIn("local okItem, isPrompt = pcall(function()", start, path)
+            self.assertIn('return item:IsA("ProximityPrompt")', start, path)
+            self.assertIn('if item.Name == "HG_TalkPrompt" and okItem and isPrompt then', start, path)
             self.assertIn("if parent and not isPerson(parent) then", start, path)
             self.assertIn("table.insert(orphans, item)", start, path)
             self.assertIn("for _, item in ipairs(orphans) do", start, path)

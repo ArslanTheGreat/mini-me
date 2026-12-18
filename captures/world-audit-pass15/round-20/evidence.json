@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 20,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round20.py",
+ "fix": {
+  "HudClient.pop button Instance": "pop called button:FindFirstChildOfClass with no Instance check, so a malformed or destroyed button entry errored the press pop.; pop now returns unless button is an Instance before finding the UIStroke"
+ }
+}

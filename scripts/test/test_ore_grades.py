@@ -79,7 +79,9 @@ class OreNodeWiringTest(unittest.TestCase):
         self.assertIn('node:SetAttribute("Grade", shown)', ore, "one letter a node")
         self.assertIn('node:SetAttribute("GradeNumber", number)', ore)
         self.assertIn('node:SetAttribute("SeamTier", "seam")', ore, "the strike reads the same tier as the town")
-        self.assertIn("node:SetAttribute(\"Hits\", Config.seamHits)", ore)
+        # Pass 44 round 19 (source commit 15154081): seamHits is sanitized before the Hits stamp.
+        self.assertIn("local seamHits = Config.seamHits", ore)
+        self.assertIn("node:SetAttribute(\"Hits\", seamHits)", ore)
         # it adopts, it never builds or removes
         for bad in ('Instance.new("Part")', ":Destroy()", "PivotTo", ":Clone()"):
             self.assertNotIn(bad, ore, bad)

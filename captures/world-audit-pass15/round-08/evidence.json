@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 8,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round08.py",
+ "fix": {
+  "RusticLook.flicker stored phase values": "flicker stored raw base, speed and phase, so a non-number or non-finite value errored the flicker heartbeat arithmetic every third frame.; flicker now sanitizes base, speed and phase to finite numbers before storing the light entry"
+ }
+}

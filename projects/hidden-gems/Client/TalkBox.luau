@@ -176,8 +176,16 @@ local function giveWalkBack()
 	local hum = humanoid()
 	-- Pass 12 round 12: never restore a non-finite saved walk speed.
 	if type(savedWalk) == "number" and savedWalk == savedWalk and math.abs(savedWalk) ~= math.huge
-		and savedHumanoid and savedHumanoid == hum and hum.Parent then
-		hum.WalkSpeed = savedWalk
+		and savedHumanoid and savedHumanoid == hum then
+		-- Pass 18 round 19: guard the live Parent read and the WalkSpeed write inside pcall.
+		local okParent, alive = pcall(function()
+			return hum.Parent
+		end)
+		if okParent and alive then
+			pcall(function()
+				hum.WalkSpeed = savedWalk
+			end)
+		end
 	end
 	savedWalk = nil
 	savedHumanoid = nil
@@ -500,14 +508,23 @@ local function watch()
 	end
 	if hum and not savedHumanoid then
 		savedHumanoid = hum
-		if type(hum.WalkSpeed) == "number" and hum.WalkSpeed == hum.WalkSpeed and hum.WalkSpeed > 0 and hum.WalkSpeed ~= math.huge and hum.WalkSpeed ~= -math.huge then
-			savedWalk = hum.WalkSpeed
+		-- Pass 18 round 20: read the Humanoid WalkSpeed inside pcall.
+		local okSpeed, speed = pcall(function()
+			return hum.WalkSpeed
+		end)
+		if okSpeed and type(speed) == "number" and speed == speed and speed > 0 and speed ~= math.huge and speed ~= -math.huge then
+			savedWalk = speed
 		else
 			savedWalk = FALLBACK_WALK
 		end
 	end
-	if hum and hum.WalkSpeed ~= 0 then
-		hum.WalkSpeed = 0
+	-- Pass 18 round 20: write the stopped walk inside pcall.
+	if hum then
+		pcall(function()
+			if hum.WalkSpeed ~= 0 then
+				hum.WalkSpeed = 0
+			end
+		end)
 	end
 	local vp = viewport()
 	-- Pass 17 round 13: guard the layout calls inside pcall so corrupt layout data cannot error the watch loop.

@@ -1,0 +1,10 @@
+{
+ "pass": 15,
+ "round": 13,
+ "kind": "TEST ONLY",
+ "commit": "ca44a866",
+ "test": "scripts/test/test_world_pass15_round13.py",
+ "fix": {
+  "AreaLight.Light.check host position": "Light.check raycast from d.Position raw and computed distance from it, so a host entry with a NaN or infinite Position poisoned the rig check instead of turning the light off.; Light.check now skips a non-finite host position and turns its light off before the raycast"
+ }
+}

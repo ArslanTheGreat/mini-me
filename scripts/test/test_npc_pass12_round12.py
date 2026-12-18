@@ -19,7 +19,11 @@ class NpcPass12Round12(unittest.TestCase):
             code = H.code_only(H.text(path))
             block = code[code.index("local function giveWalkBack"):code.index("function TalkBox.hide")]
             self.assertIn('if type(savedWalk) == "number" and savedWalk == savedWalk and math.abs(savedWalk) ~= math.huge', block, path)
-            self.assertIn("and savedHumanoid and savedHumanoid == hum and hum.Parent then", block, path)
+            # Pass 18 source commit c761da9d9: the live Parent read is guarded inside pcall.
+            self.assertIn("and savedHumanoid and savedHumanoid == hum then", block, path)
+            self.assertIn("local okParent, alive = pcall(function()", block, path)
+            self.assertIn("return hum.Parent", block, path)
+            self.assertIn("if okParent and alive then", block, path)
 
 
 if __name__ == "__main__":

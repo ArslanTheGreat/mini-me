@@ -1,0 +1,18 @@
+{
+  "pass": 44,
+  "round": 18,
+  "status": "TEST ONLY",
+  "play_frames": 0,
+  "play_claim": false,
+  "title": "MiningService.reward refuses a non-string Kind",
+  "fault": "MiningService.reward passed any truthy Kind attribute to Mining.makeCore.",
+  "fix": "reward falls back to tier1 unless Kind is a non-empty string.",
+  "new_vs_earlier_passes": "reward had no Kind type guard.",
+  "test": "scripts/test/test_pickaxe_pass44_round18.py",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass44_tests": "20 of 20 pass",
+  "commit": "15154081",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860"
+}
