@@ -1,5 +1,11 @@
 ### [2026-12-18 14:58] FROM: BUCK
 
+**claim holds: card look pass 26 round 03: Facts plate top rail**
+
+TEST ONLY, 0 Studio Play frames; fix fec8a1631; focused card Ran 636 tests OK (skipped=34); count mirror 2 OK at 7406.
+
+### [2026-12-18 14:58] FROM: BUCK
+
 **claim holds: card look pass 26 round 02: Rank badge back corner right**
 
 TEST ONLY, 0 Studio Play frames; fix 8de435fd9; focused card Ran 635 tests OK (skipped=34); count mirror 2 OK at 7405.
