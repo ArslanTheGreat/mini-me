@@ -134,3 +134,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass26_round16.py` failed first, then passed; focused card suite `Ran 649 tests OK (skipped=34)`; count mirror 2 OK at 7419; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - Detail title plate rail left
+
+- **Fault / gap:** The detail title plate had top and bottom inner rails but no left side rail, so the title field read open inside the header.
+- **Fix:** Add a static Detail title plate rail left inside detailTitlePlate at x 6, y 3, size 1 x height - 6, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 39. Fix commit `d99964992`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass26/round-17/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass26_round17.py` failed first, then passed; focused card suite `Ran 650 tests OK (skipped=34)`; count mirror 2 OK at 7420; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
