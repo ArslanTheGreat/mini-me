@@ -13,8 +13,8 @@ class PickaxePass22Round11Test(unittest.TestCase):
         code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
         sl = code[code.index('function PhysicalMining.report(seam: Model?)'):code.index('return "hits by tier: "')]
         pos = 0
-        at = sl.find('local stage = tonumber(seam:GetAttribute("Stage")) or 0', pos)
-        self.assertNotEqual(-1, at, 'local stage = tonumber(seam:GetAttribute("Stage")) or 0')
+        at = sl.find('local rawStage = seam:GetAttribute("Stage")', pos)
+        self.assertNotEqual(-1, at, 'local rawStage = seam:GetAttribute("Stage")')
         pos = at + 1
         at = sl.find('if stage ~= stage or math.abs(stage) == math.huge then', pos)
         self.assertNotEqual(-1, at, 'if stage ~= stage or math.abs(stage) == math.huge then')

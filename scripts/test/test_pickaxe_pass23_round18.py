@@ -11,7 +11,7 @@ def code_only(text: str) -> str:
 class PickaxePass23Round18Test(unittest.TestCase):
     def test_round_18(self) -> None:
         code = code_only((ROOT / "projects/hidden-gems-beta/src/server/PhysicalMining.luau").read_text(encoding="utf-8"))
-        sl = code[code.index('local need = tonumber(seam:GetAttribute("Pick")) or 1'):code.index('local tierPick = math.max(1, math.floor(pick))')]
+        sl = code[code.index('local rawNeed = seam:GetAttribute("Pick")'):code.index('local tierPick = math.max(1, math.floor(pick))')]
         pos = 0
         at = sl.find('if need == math.huge then', pos)
         self.assertNotEqual(-1, at, 'if need == math.huge then')

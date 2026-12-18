@@ -484,7 +484,12 @@ local function pickNow(): number
 			end
 		end
 	end
-	return player:GetAttribute("BETA_Pick")
+	local rawPick = player:GetAttribute("BETA_Pick")
+	-- Pass 39 round 19: a non-number BETA_Pick must not reach the tier profile.
+	if type(rawPick) ~= "number" then
+		rawPick = 1
+	end
+	return rawPick
 end
 
 local function profileNow()
@@ -1140,6 +1145,10 @@ end
 local Seams = require(Shared:WaitForChild("Seams"))
 
 local function seamNear(at: Vector3)
+	-- Pass 39 round 20: a non-Vector3 hit position must not be subtracted from seam points.
+	if typeof(at) ~= "Vector3" then
+		return nil
+	end
 	local best, bestDistance = nil, 8
 	for _, entry in ipairs(Seams.all()) do
 		if not entry.spent then

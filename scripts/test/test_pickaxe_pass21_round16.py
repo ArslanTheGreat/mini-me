@@ -14,7 +14,7 @@ class PickaxePass21Round16Test(unittest.TestCase):
     def test_mine_swings_counter_finite(self) -> None:
         code = code_only((ROOT / "projects/hidden-gems-beta/src/server/MineLife.luau").read_text(encoding="utf-8"))
         fn = code[code.index("swing.OnServerEvent:Connect(function(player, dir)"):code.index("function buildCreature(kind: string, tierId: string)")]
-        read = 'local swings = tonumber(player:GetAttribute("Mine_Swings"))'
+        read = 'local rawSwings = player:GetAttribute("Mine_Swings")'
         guard = "if not swings or swings ~= swings or swings < 0 or math.abs(swings) == math.huge then"
         inc = 'player:SetAttribute("Mine_Swings", math.floor(swings) + 1)'
         for line in (read, guard, inc):

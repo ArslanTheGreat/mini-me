@@ -36,6 +36,10 @@ function OreNodes.letter(index: number): string
 	if type(letters) ~= "table" then
 		return "I"
 	end
+	-- Pass 39 round 07: an empty LETTERS table must not reach modulo or index math.
+	if #letters == 0 then
+		return "I"
+	end
 	local at = ((math.max(1, n) - 1) % #letters) + 1
 	return letters[at]
 end

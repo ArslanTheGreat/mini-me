@@ -11,7 +11,7 @@ def code_only(text: str) -> str:
 class PickaxePass23Round14Test(unittest.TestCase):
     def test_round_14(self) -> None:
         code = code_only((ROOT / "projects/hidden-gems-beta/src/server/MineLife.luau").read_text(encoding="utf-8"))
-        sl = code[code.index('local rootUntil = tonumber(creature.model:GetAttribute("HG_RootUntil")) or 0'):code.index('if now < rootUntil then')]
+        sl = code[code.index('local rawRootUntil = creature.model:GetAttribute("HG_RootUntil")'):code.index('if now < rootUntil then')]
         pos = 0
         at = sl.find('if not rootUntil or rootUntil ~= rootUntil or math.abs(rootUntil) == math.huge then', pos)
         self.assertNotEqual(-1, at, 'if not rootUntil or rootUntil ~= rootUntil or math.abs(rootUntil) == math.huge then')

@@ -209,6 +209,10 @@ local function pickaxeInHand(player: Player): Tool?
 		return nil
 	end
 	local char = player.Character
+	-- Pass 39 round 10: a non-Instance character must not be walked for tools.
+	if typeof(char) ~= "Instance" then
+		return nil
+	end
 	if not char then
 		return nil
 	end
@@ -1040,6 +1044,10 @@ end
 -- Returns the seam, its facing score, and why a blow was refused when it is nil. Silence is not allowed: the
 -- caller prints this reason and puts it on the player as `HG_LastRefusal`.
 local function nearestSeam(player: Player, dir: Vector3): (Model?, number, string, Vector3?)
+	-- Pass 39 round 11: a non-Instance player must not be read for a character.
+	if typeof(player) ~= "Instance" then
+		return nil, 0, "no player", nil
+	end
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return nil, 0, "no character to swing from", nil end
@@ -1292,7 +1300,12 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		return refuse(player, string.format("%s (aim %.2f,%.2f,%.2f)", why, aim.X, aim.Y, aim.Z))
 	end
 	-- The only seam refusal is the tier requirement: a seam that needs a pick level the player has not got.
-	local need = tonumber(seam:GetAttribute("Pick")) or 1
+	local rawNeed = seam:GetAttribute("Pick")
+	-- Pass 39 round 01: a non-number, non-string Pick attribute must not be passed to tonumber.
+	if type(rawNeed) ~= "number" and type(rawNeed) ~= "string" then
+		rawNeed = nil
+	end
+	local need = tonumber(rawNeed) or 1
 	-- Pass 6 round 20: a NaN or negative Pick requirement must fall back to 1.
 	if type(need) ~= "number" or not (need >= 1) then
 		need = 1
@@ -1642,10 +1655,19 @@ function PhysicalMining.hitsByTier()
 end
 
 function PhysicalMining.report(seam: Model?): string
+	-- Pass 39 round 12: a non-Instance seam must not be read for attributes.
+	if typeof(seam) ~= "Instance" then
+		seam = nil
+	end
 	if seam then
 		local hits = seam:GetAttribute("MineStr") or 0
 		local needed = seam:GetAttribute("Hits") or 4
-		local stage = tonumber(seam:GetAttribute("Stage")) or 0
+		local rawStage = seam:GetAttribute("Stage")
+		-- Pass 39 round 02: a non-number, non-string Stage attribute must not be passed to tonumber.
+		if type(rawStage) ~= "number" and type(rawStage) ~= "string" then
+			rawStage = nil
+		end
+		local stage = tonumber(rawStage) or 0
 		-- Pass 22 round 11: a NaN or infinite Stage must not become a NaN table index.
 		if stage ~= stage or math.abs(stage) == math.huge then
 			stage = 0

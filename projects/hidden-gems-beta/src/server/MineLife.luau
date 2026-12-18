@@ -407,6 +407,10 @@ local function healthOf(player: Player): number
 end
 
 local function hurt(player: Player, amount: number, from: Vector3)
+	-- Pass 39 round 14: a non-Instance player must not be read for a character.
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return end
@@ -600,7 +604,12 @@ local function loopCritter(creature, points: { Vector3 }, speed: number, hover: 
 		local t = 0
 		while creature.model.Parent do
 			local now = os.clock()
-			local rootUntil = tonumber(creature.model:GetAttribute("HG_RootUntil")) or 0
+			local rawRootUntil = creature.model:GetAttribute("HG_RootUntil")
+			-- Pass 39 round 03: a non-number, non-string HG_RootUntil must not be passed to tonumber.
+			if type(rawRootUntil) ~= "number" and type(rawRootUntil) ~= "string" then
+				rawRootUntil = nil
+			end
+			local rootUntil = tonumber(rawRootUntil) or 0
 			-- Pass 35 round 17: a non-number, non-string HG_RootSlowUntil must not be passed to tonumber.
 			local rawSlowUntil = creature.model:GetAttribute("HG_RootSlowUntil")
 			if type(rawSlowUntil) ~= "number" and type(rawSlowUntil) ~= "string" then
@@ -668,6 +677,10 @@ end
 
 -- ---------------------------------------------------------------- combat hooks
 local function swingReach(player: Player, dir: Vector3?): { number }
+	-- Pass 39 round 13: a non-Instance player must not be read for a character.
+	if typeof(player) ~= "Instance" then
+		return {}
+	end
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return {} end
@@ -745,6 +758,10 @@ local function swingGap(player: Player): number
 		return PickaxeLadder.GAP_BASE
 	end
 	local ch = player.Character
+	-- Pass 39 round 15: a non-Instance character must not be walked for tools.
+	if ch and typeof(ch) ~= "Instance" then
+		ch = nil
+	end
 	if ch then
 		for _, child in ipairs(ch:GetChildren()) do
 			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
@@ -769,6 +786,10 @@ local function swingGap(player: Player): number
 	if type(gaps) == "table" and #gaps > 0 then
 		local pick = nil
 		local ch2 = player.Character
+		-- Pass 39 round 15: a non-Instance character must not be walked for tools.
+		if ch2 and typeof(ch2) ~= "Instance" then
+			ch2 = nil
+		end
 		if ch2 then
 			for _, child in ipairs(ch2:GetChildren()) do
 				if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
@@ -784,14 +805,24 @@ local function swingGap(player: Player): number
 			end
 		end
 		if type(pick) ~= "number" then
-			pick = tonumber(player:GetAttribute("BETA_Pick")) or 1
+			local rawPick = player:GetAttribute("BETA_Pick")
+			-- Pass 39 round 04: a non-number, non-string BETA_Pick must not be passed to tonumber.
+			if type(rawPick) ~= "number" and type(rawPick) ~= "string" then
+				rawPick = nil
+			end
+			pick = tonumber(rawPick) or 1
 		end
 		-- Pass 26 round 15: a NaN or infinite BETA_Pick must read as the base pick.
 		if type(pick) ~= "number" or pick ~= pick or math.abs(pick) == math.huge then
 			pick = 1
 		end
 		local pickIndex = math.clamp(math.floor(pick), 1, #gaps)
-		local fallback = tonumber(gaps[pickIndex])
+		local rawGap = gaps[pickIndex]
+		-- Pass 39 round 05: a non-number, non-string ladder gap must not be passed to tonumber.
+		if type(rawGap) ~= "number" and type(rawGap) ~= "string" then
+			rawGap = nil
+		end
+		local fallback = tonumber(rawGap)
 		if fallback and fallback > 0 then
 			return fallback
 		end
@@ -879,7 +910,12 @@ local function startRemotes()
 		swingAt[player] = now
 		-- Pass 4 round 4: count only swings that pass the cooldown, not taps that were dropped.
 		-- Pass 21 round 16: a corrupted Mine_Swings counter must not error or poison the count.
-		local swings = tonumber(player:GetAttribute("Mine_Swings"))
+		local rawSwings = player:GetAttribute("Mine_Swings")
+		-- Pass 39 round 06: a non-number, non-string Mine_Swings must not be passed to tonumber.
+		if type(rawSwings) ~= "number" and type(rawSwings) ~= "string" then
+			rawSwings = nil
+		end
+		local swings = tonumber(rawSwings)
 		if not swings or swings ~= swings or swings < 0 or math.abs(swings) == math.huge then
 			swings = 0
 		end

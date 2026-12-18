@@ -14,7 +14,7 @@ def code_only(text: str) -> str:
 class PickaxePass6Round20Test(unittest.TestCase):
     def test_strike_sanitizes_pick_requirement(self) -> None:
         code = code_only((ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "PhysicalMining.luau").read_text(encoding="utf-8"))
-        fn = code[code.index('local need = tonumber(seam:GetAttribute("Pick")) or 1'):code.index("need = math.max(1, math.floor(need))")]
+        fn = code[code.index('local rawNeed = seam:GetAttribute("Pick")'):code.index("need = math.max(1, math.floor(need))")]
         self.assertIn('if type(need) ~= "number" or not (need >= 1) then', fn)
         self.assertIn("need = 1", fn)
 
