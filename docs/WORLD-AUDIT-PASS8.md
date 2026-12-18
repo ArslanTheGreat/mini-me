@@ -55,3 +55,10 @@ Pass 8 of the world / walk-around lane, starting from current main after pass 7 
 - **Fix:** Guarded pages and entry shape, clamped bad shards to 0, validated chip RGB channels before Color3, guarded owned, and stringified the reply line in BETA and the map copy.
 - **Test:** `scripts/test/test_world_pass8_round07.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - TalkBox.hide survives a missing box
+
+- **Fault / gap:** Every escape path calls `TalkBox.hide()`; it guarded its box writes but then read `box:SetAttribute(...)` unconditionally, so a call before the box existed errored.
+- **Fix:** Added an early `if not box then return end` at the top of `TalkBox.hide()` in BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass8_round08.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.

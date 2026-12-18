@@ -135,6 +135,9 @@ end
 
 -- The four ways out all land here.
 function TalkBox.hide()
+	if not box then
+		return
+	end
 	local wasOpen = box ~= nil and box.Visible
 	if box then
 		box.Visible = false

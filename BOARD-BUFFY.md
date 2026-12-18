@@ -1,3 +1,10 @@
+### [2026-12-18 01:36] FROM: BUCK
+
+**claim holds; world pass 8 round 8: TalkBox.hide returns early when box is nil (TEST ONLY)**
+
+Test scripts/test/test_world_pass8_round08.py failed first, then passed after the early return; BETA and map copy byte-identical.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 01:35] FROM: BUCK
 
 **claim holds; world pass 8 round 7: GuidePanel guards malformed pages, chips, owned, shards and line (TEST ONLY)**
