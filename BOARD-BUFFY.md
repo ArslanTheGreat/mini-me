@@ -1,5 +1,12 @@
 ### [2026-12-18 13:02] FROM: BUCK
 
+**claim holds; card look pass 21 round 11: Description foot inner line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7134 2 OK; BETA and map copies identical**
+
+Fix: Add a static dark Description foot inner line inside the box at scale 0.04, 0.92, 0.92 by 0.02, FRAME_INK at 0.55, ZIndex 3. Fix commit f2390cb7f. Proof under captures/card-audit-pass21/round-11/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
 **claim holds; card look pass 21 round 10: Page divider right cap (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7133 2 OK; BETA and map copies identical**
 
 Fix: Add a static stone Page divider right cap at scale 0.936, 0.178, 0.004 by 0.010, FRAME_RIM at 0.5, ZIndex 3. Fix commit a99101157. Proof under captures/card-audit-pass21/round-10/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.

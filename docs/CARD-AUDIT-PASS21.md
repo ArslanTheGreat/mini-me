@@ -85,3 +85,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-10/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round10.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7133; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - Description foot inner line
+
+- **Fault / gap:** The ability sentence box had a stone foot line but no dark inner line above it, so the box base looked thick at 320 px.
+- **Fix:** Add a static dark Description foot inner line inside the box at scale 0.04, 0.92, 0.92 by 0.02, FRAME_INK at 0.55, ZIndex 3. Fix commit `f2390cb7f`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-11/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round11.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7134; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
