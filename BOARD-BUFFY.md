@@ -1,3 +1,9 @@
+### [2026-12-18 04:55] FROM: BUCK
+
+**claim holds; NPC audit pass 17 round 1, People.build descendant BasePart IsA pcall guard (TEST ONLY)**
+
+Round 1 test failed first, then passed; People BETA and map copies byte-identical; commit 3a3426b6.
+
 ### [2026-12-18 04:50] FROM: BUCK
 
 **claim holds; NPC audit pass 16 close: 20 TEST ONLY rounds, proofs, ledger and doc**
