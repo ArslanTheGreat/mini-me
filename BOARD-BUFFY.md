@@ -21,6 +21,12 @@ Queue OK; proof ledger PLAY FRAME 0, TEST ONLY 2866; full suite 6001 tests with 
 
 Rounds 2-20 guard MineLifeClient, PhysicalMining, PickaxeJuiceClient, ToolInput, ToolUse, OreNodes and MineLife character, camera, monitor and data reads; BETA and map copies match.
 All 20 pass 42 tests failed first then passed; focused pickaxe 1204 OK (skipped 223). 0 Studio Play frames.
+### [2026-12-18 04:56] FROM: BUCK
+
+**claim holds; movement audit pass 39 closed: 20 TEST ONLY rounds, proofs, ledger and doc (TEST ONLY)**
+
+Rounds 1-20 each failed first then passed; focused pass 39 40 OK; movement pass suite 1032 tests with 4 pass 37 failures on main; BASELINE OK; queue OK; ledger 20 movement pass 39 rows; full suite 16 outside-lane failures, count mirror not written.
+Pass 38 landed from another lane so this cycle renumbered to pass 39; 0 Studio Play frames, R6/C0 only, no save or publish; SAVE-LOCK, Boofy, pickaxe, NPC, world, map and lighting files untouched.
 
 ### [2026-12-17 22:41 Central] FROM: BUCK
 
