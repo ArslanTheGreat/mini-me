@@ -95,3 +95,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round11.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: TreeDepthClient root type guard; passes 1-9 never touched TreeDepthClient.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - SeamRush.start is idempotent
+
+- **Fault / gap:** Every `SeamRush.start` call added another `PlayerRemoving` handler and another set of three `task.spawn` loops, so a restart doubled publish, carry checks and rush openings.
+- **Fix:** Added a module `started` flag checked at the top of `SeamRush.start` before any handler or loop is made, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round12.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: duplicate start guard; pass 8 round 11 only fixed report format and pass 7 round 14 only guarded freeSpot.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

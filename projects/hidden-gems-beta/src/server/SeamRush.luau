@@ -25,6 +25,7 @@ SeamRush.SLOW = 0.8 -- the heavy core takes twenty percent of the walk speed
 local active = nil
 local lastTier = nil
 local round = 0
+local started = false
 local carrier = {} -- player -> { part = BasePart, speed = number, applied = number, character = Model, tier = string }
 
 local cavernTiers: any = nil
@@ -459,6 +460,10 @@ end
 
 -- ---------------------------------------------------------------- the loops
 function SeamRush.start(cavern)
+	if started then
+		return
+	end
+	started = true
 	if cavern and cavern.TIERS then
 		cavernTiers = cavern.TIERS
 	end
