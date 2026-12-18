@@ -1,5 +1,12 @@
 ### [2026-12-18 14:36] FROM: BUCK
 
+**claim holds; card look pass 25 round 13: Detail title plate rail top (TEST ONLY)**
+
+Fault: The detail title plate had no quiet inner rail at the top, so the title field read open inside the header. Fix: Add a static Detail title plate rail top inside detailTitlePlate at 6 px left inset, 2 px down, size width - 12 x 1, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 39.
+Test `scripts/test/test_card_pass25_round13.py` failed first then passed; focused card suite Ran 625 tests OK (skipped=34); count mirror 2 OK at 7345; BETA and map copies byte-identical; fix commit `685394999`.
+
+### [2026-12-18 14:36] FROM: BUCK
+
 **claim holds; card look pass 25 round 12: Edge mount corner bottom right (TEST ONLY)**
 
 Fault: The edge mount side line and foot band met without a quiet outer corner piece, so the bottom right corner read open on the party edge. Fix: Add a static 1 x 2 stone Edge mount corner bottom right inside edgeMount at x 1 from the right, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.65, ZIndex 1.
