@@ -599,6 +599,10 @@ function PickaxeSwing.flatAimYaw(aim): number?
 	if type(aim) ~= "table" and typeof(aim) ~= "Vector3" then
 		return nil
 	end
+	-- Pass 30 round 01: non-number, non-string aim components must not be passed to tonumber.
+	if (type(aim.X) ~= "number" and type(aim.X) ~= "string") or (type(aim.Z) ~= "number" and type(aim.Z) ~= "string") then
+		return nil
+	end
 	-- Pass 8 round 9: NaN components are numbers; reject them before Unit makes a NaN yaw.
 	local ax = tonumber(aim.X)
 	local az = tonumber(aim.Z)
