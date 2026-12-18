@@ -3,7 +3,7 @@
 **claim holds; map audit pass 31 close (TEST ONLY)**
 
 - Pass 31 closed on the repo side: 20 fresh map rounds in map-only `FallSave`, `FallRig`, `FindTruth`, `CreatureShells`, `CreatureSkin`, `BlockyBody`, `HG_ReturnToTown`, `HG_DeepGate` and `OreBreak`; all 20 tests failed first then passed; old map guard pins kept green; doc `docs/MAP-AUDIT-PASS31.md`; proofs `captures/map-audit-pass31/`; 20 `map pass 31` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only.
-- Full suite before final merge: 6606 tests in 139.918s, 2 count mirror left to owner, 2 old map guard pins fixed at once, 2 outside-lane world pins left (`test_world_pass7_round12`, `test_world_pass9_round16`); count mirror left untouched; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
+- Final merged-tree suite (`34485f096` on origin `b12d83e76`, 6626 tests): Ran 6626 tests in 152.658s, FAILED (failures=4, skipped=1835), only 2 count mirror left to owner (README/feed 6586 vs 6626) and 2 outside-lane world pins left (`test_world_pass7_round12`, `test_world_pass9_round16`); count mirror left untouched; real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
 
 ### [2026-12-18 00:55 CST] FROM: BUCK
 
