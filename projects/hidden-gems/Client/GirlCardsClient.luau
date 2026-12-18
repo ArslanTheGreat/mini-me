@@ -1726,11 +1726,19 @@ local function placeRevealChip()
 	if w ~= w or w == math.huge or w == -math.huge then
 		w = 390
 	end
+	local px = gui.AbsolutePosition.X
+	local py = gui.AbsolutePosition.Y
+	if px ~= px or px == math.huge or px == -math.huge then
+		px = 0
+	end
+	if py ~= py or py == math.huge or py == -math.huge then
+		py = 0
+	end
 	if w > 0 and w < 390 then
 		revealChip.AnchorPoint = Vector2.new(0, 0)
 		revealChip.Position = UDim2.fromOffset(
-			HudLayout.MARGIN - gui.AbsolutePosition.X,
-			60 - gui.AbsolutePosition.Y)
+			HudLayout.MARGIN - px,
+			60 - py)
 	else
 		revealChip.AnchorPoint = Vector2.new(1, 1)
 		revealChip.Position = UDim2.new(1, -14, 1, -132)
