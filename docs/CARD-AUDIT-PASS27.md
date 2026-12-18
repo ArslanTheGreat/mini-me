@@ -86,3 +86,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass27_round10.py` failed first, then passed; focused card suite `Ran 664 tests OK (skipped=34)`; count mirror 2 OK at 7469; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - Page stat corner bottom left
+
+- **Fault / gap:** The page stat strip left side stopped at y 0.76 while the lip and foot sat lower, leaving the bottom left corner open.
+- **Fix:** Add a static Page stat corner bottom left inside statStrip at scale 0.04, 0.76, size 0.015 x 0.10, FRAME_RIM at 0.6, ZIndex 2. Fix commit `6be57be06`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass27/round-11/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass27_round11.py` failed first, then passed; focused card suite `Ran 665 tests OK (skipped=34)`; count mirror 2 OK at 7470; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
