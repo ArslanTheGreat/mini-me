@@ -21,3 +21,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-02/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass20_round02.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 03 - Art inset left rail
+
+- **Fault / gap:** The art inset had an edge stroke but no quiet left inner rail, so the picture frame read open on the left.
+- **Fix:** Add a static 1 px stone Art inset left rail inside the art window at x 3, y 3, 1 by 44, FRAME_RIM at 0.6, ZIndex 4. Fix commit `bd243a597`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass20/round-03/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass20_round03.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
