@@ -1796,6 +1796,8 @@ playReveal = function(girlId)
 		local maxWidth = math.min(CINEMA_FULL_W, math.max(CINEMA_START_W, viewW - 40), math.max(CINEMA_START_W, (viewH - 150) * CardArt.W / CardArt.H))
 		growWidth = math.min(growWidth, maxWidth)
 		cinemaCard.Size = UDim2.new(0, growWidth, 0, growWidth * CardArt.H / CardArt.W)
+		if math.abs(viewW) == math.huge then viewW = 320 end
+		if math.abs(viewH) == math.huge then viewH = 480 end
 		cinemaMount.Size = UDim2.new(0, growWidth + 16, 0, (growWidth + 16) * CardArt.H / CardArt.W)
 		cinema.BackgroundTransparency = 0.85 - 0.7 * grow
 		if t > 3 then
