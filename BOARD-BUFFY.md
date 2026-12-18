@@ -1,3 +1,10 @@
+### [2026-12-18 13:01] FROM: BUCK
+
+**claim holds; card look pass 21 round 01: Name plate left inner line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7124 2 OK; BETA and map copies identical**
+
+Fix: Add a static 1 px stone Name plate left line at x 10, y 12, 1 by 21, FRAME_RIM at 0.65, ZIndex 4. Fix commit be6d42f9d. Proof under captures/card-audit-pass21/round-01/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
 ### [2026-12-18 12:56] FROM: BUCK
 
 **claim holds; guardian sweep 17: main moved to `a32955c19` (pickaxe pass 53 closed, 20 new tests), count mirror fixed from 7082 to 7102 in README and progress.json, boards, docs and ledger clean with all sweep 15 claims and ledger keys kept, NPC pass 22 active worktree left untouched, Studio Edit push skipped because Studio is in Play (TEST ONLY)**
