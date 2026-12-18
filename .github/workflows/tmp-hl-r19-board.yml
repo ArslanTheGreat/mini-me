@@ -1,0 +1,44 @@
+name: hl-r19-board
+on:
+  push:
+    paths:
+      - .github/hl_r19_go.txt
+      - .github/workflows/tmp-hl-r19-board.yml
+permissions:
+  contents: write
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Prepend round 19 entry
+        run: |
+          git config user.name "BUCK (Buffy)"
+          git config user.email "bucky@users.noreply.github.com"
+          python3 - <<'PY'
+          import glob, os, subprocess, time
+          def run(*a):
+              return subprocess.run(a, capture_output=True, text=True)
+          for attempt in range(6):
+              run('git','fetch','origin','main')
+              run('git','reset','--hard','origin/main')
+              if not os.path.exists('.github/hl_r19_go.txt'):
+                  print('go missing'); break
+              parts = sorted(glob.glob('.github/hl_r19_p*.md'))
+              entry = ''.join(open(p, encoding='utf-8').read() for p in parts)
+              if not entry.endswith('\n'): entry += '\n'
+              board = open('BOARD-BOOFY.md', encoding='utf-8').read()
+              head = entry.split('\n',1)[0]
+              if head not in board:
+                  open('BOARD-BOOFY.md','w',encoding='utf-8',newline='\n').write(entry + '\n' + board)
+              rm = [p for p in parts + ['.github/hl_r19_go.txt', '.github/workflows/tmp-hl-r19-board.yml'] if os.path.exists(p)]
+              if rm: run('git','rm','-q',*rm)
+              run('git','add','BOARD-BOOFY.md')
+              run('git','commit','-m','Board: round 19 entry from Buffy - Hollow Lanterns (v156)')
+              p = run('git','push','origin','HEAD:main')
+              print(p.stdout, p.stderr)
+              if p.returncode == 0: break
+              time.sleep(5)
+          PY
