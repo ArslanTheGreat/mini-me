@@ -1,3 +1,137 @@
+### [2026-12-18 14:24] FROM: BUCK
+
+**claim holds; NPC audit pass 25 closed on the repo side: 20 fresh TEST ONLY rounds, 507 NPC tests OK (skipped=12), 20 ledger rows, 0 Studio Play frames**
+
+Fix/tests commit `fdc348701`; merged origin/main `adca948da` keeping both sides in `2e05e8987` (pickaxe feel pass 57 close and guardian sweep 24 untouched); `docs/NPC-AUDIT-PASS25.md`; proof `captures/npc-audit-pass25/round-01..20/` plus root logs (baseline all-20 failed: 20 failures; focused 20 OK; all NPC 507 OK skipped 12 rerun on merged tree); five BETA/map pairs byte-identical; proof_ledger --check (`TEST ONLY: 3888 rows`) and queue_check OK.
+Full suite `maintain.py --check` on merged code `Ran 7331 tests in 162.447s`, `FAILED (failures=481, skipped=1722)`; no pass 25 or NPC test failed (all 507 NPC tests OK skipped 12); remaining failures stay with other lane owners and the count mirror.
+Queued work written into `docs/BUCK-HANDOFF.md`: TahaLaptop Studio Play checklist for pass 25 (one real proof enough), pickaxe feel pass 57 guardian Studio push and fresh Play check before pass 58 if briefed, five play-found map faults, brightness pass 3 folder reconnect, 4 open Master decisions; BETA v828, published v681; SAVE-LOCK read only; no save, no publish; no pass 26 started.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 started on main 3f7bce170: 20 fresh TEST ONLY rounds on TalkBox, NpcTalk, People, TownFolk and DeepWell, BETA and map copies**
+
+Pass 25 was free on main after pass 24 closed (`docs/NPC-AUDIT-PASS24.md`) at `3f7bce170`; no closed pass overwritten. 20 fresh rounds in byte-identical BETA and map copies, each new test fails first then a real fix, focused and regression pass, proof under `captures/npc-audit-pass25/round-01..20`, 20 `npc pass 25` TEST ONLY ledger rows. TEST ONLY, 0 Studio Play frames; no save, no publish; R6 only, joint C0 only, never Right Shoulder.Transform, no R15; movement stays closed; `SAVE-LOCK.md`, Boofy's 13 read-only files and protected `Pickaxe.luau` untouched.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 01: TalkBox.build guards the catcher, close and more Activated connections inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round01.py` failed first then passed; BETA fix: TalkBox.build wraps the catcher, shared close and more Activated connections inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-01/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 02: TalkBox.bindRemote guards the old connection Disconnect check and call inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round02.py` failed first then passed; BETA fix: TalkBox.bindRemote wraps the old boundConnection Disconnect check and call inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-02/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 03: TalkBox.panelOpen guards the snipe frame Visible read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round03.py` failed first then passed; BETA fix: TalkBox.panelOpen wraps the snipe frame Visible read inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-03/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 04: TalkBox.panelOpen guards the panel child Visible read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round04.py` failed first then passed; BETA fix: TalkBox.panelOpen wraps the panel child Visible read inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-04/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 05: NpcTalk.isPerson guards the PersonName attribute reads inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round05.py` failed first then passed; BETA fix: NpcTalk.isPerson wraps the PersonName attribute reads inside pcall and fails closed on a failed read. Map copy matches; proof `captures/npc-audit-pass25/round-05/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 06: NpcTalk.start guards the existing HG_TalkPrompt lookup inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round06.py` failed first then passed; BETA fix: NpcTalk.start wraps the existing HG_TalkPrompt FindFirstChild lookup inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-06/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 07: NpcTalk.start guards creating, naming and attaching the new prompt inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round07.py` failed first then passed; BETA fix: NpcTalk.start wraps creating, naming and attaching a new ProximityPrompt inside pcall and destroys a half-built prompt on failure. Map copy matches; proof `captures/npc-audit-pass25/round-07/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 08: NpcTalk.start guards the stale prompt Parent read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round08.py` failed first then passed; BETA fix: NpcTalk.start wraps the stale prompt Parent read inside pcall while pruning wiredPrompts. Map copy matches; proof `captures/npc-audit-pass25/round-08/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 09: People.build guards the descendant CanQuery and CanTouch writes inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round09.py` failed first then passed; BETA fix: People.build wraps the descendant CanQuery and CanTouch writes inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-09/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 10: People.walkLoop guards the descendant CanCollide writes inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round10.py` failed first then passed; BETA fix: People.walkLoop wraps the descendant CanCollide writes inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-10/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 11: People.place guards the root HumanoidRootPart lookup inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round11.py` failed first then passed; BETA fix: People.place wraps the HumanoidRootPart lookup inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-11/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 12: People.stand guards the PersonArea and PersonRole attribute reads inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round12.py` failed first then passed; BETA fix: People.stand wraps the PersonArea and PersonRole attribute reads inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-12/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 13: TownFolk.floorAt guards the TownFolk folder lookup inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round13.py` failed first then passed; BETA fix: TownFolk.floorAt wraps the TownFolk folder lookup inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-13/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 14: TownFolk.clearAt guards the TownFolk folder lookup inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round14.py` failed first then passed; BETA fix: TownFolk.clearAt wraps the TownFolk folder lookup inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-14/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 15: TownFolk.start guards the TownFolk folder lookup on restart inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round15.py` failed first then passed; BETA fix: TownFolk.start wraps the old TownFolk folder lookup on restart inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-15/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 16: TownFolk.start guards the safeLook X and Z field reads inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round16.py` failed first then passed; BETA fix: TownFolk.start wraps the safeLook X and Z field reads inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-16/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 17: DeepWell.push guards the player DW attribute writes inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round17.py` failed first then passed; BETA fix: DeepWell.push wraps the DW_Shards, DW_PityA, DW_PityS, DW_Pulls and DW_Collection player attribute writes inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-17/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 18: DeepWell.buildPortal guards the old portal lookup and destroy inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round18.py` failed first then passed; BETA fix: DeepWell.buildPortal wraps the old DeepWellPortal lookup and destroy inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-18/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 19: DeepWell.start guards the DeepWellControl lookup and old control destroy inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round19.py` failed first then passed; BETA fix: DeepWell.start wraps the DeepWellControl lookup and wrong-class control destroy inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-19/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
+### [2026-12-18 14:13] FROM: BUCK
+
+**claim holds; NPC audit pass 25 round 20: DeepWell.start guards the DeepWellRemotes lookup and old remotes destroy inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass25_round20.py` failed first then passed; BETA fix: DeepWell.start wraps the DeepWellRemotes lookup and old remotes destroy inside pcall. Map copy matches; proof `captures/npc-audit-pass25/round-20/`. 0 Studio Play frames; R6 only, joint C0 only, no Right Shoulder.Transform, no R15; existing pin helpers kept.
+
 ### [2026-12-18 14:20] FROM: BUCK
 
 **claim holds; pickaxe feel pass 57 closed on the repo side after known-good base check: shoulder rest, slash, seam/ore impact, The Forge research (TEST ONLY)**

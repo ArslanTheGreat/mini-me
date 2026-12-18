@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_round03_guard (scripts.test.test_npc_pass25_round03.NpcPass25Round03.test_round03_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass25-wt\scripts\test\test_npc_pass25_round03.py", line 18, in test_round03_guard
+    self.assertIn('local okVisible, visible = pcall(function() if okFrame and isFrame and frame.Visible and tallEnough(frame) then return true end return false end)', flat, path)
+AssertionError: 'local okVisible, visible = pcall(function() if okFrame and isFrame and frame.Visible and tallEnough(frame) then return true end return false end)' not found in 'local function panelOpen(): boolean local edge = nil local okEdge, edgeValue = pcall(function() local edge = playerGui:GetAttribute("EdgeMenu") return edge end) if okEdge then edge = edgeValue end if type(edge) == "string" and edge ~= "" then return true end local okSnipe, snipe = pcall(function() local snipe = playerGui:FindFirstChild("SnipeHud") return snipe end) if not okSnipe then snipe = nil end if snipe then for _, name in ipairs({ "HG_Guidebook", "HG_Gemkin", "HG_Settings" }) do local okFind, frame = pcall(function() return snipe:FindFirstChild(name, true) end) if okFind and frame then local okFrame, isFrame = pcall(function() return frame:IsA("GuiObject") end) if okFrame and isFrame and frame.Visible and tallEnough(frame) then return true end end end end for _, name in ipairs(panels) do local okGuiFind, gui = pcall(function() local gui = playerGui:FindFirstChild(name) return gui end) if not okGuiFind then gui = nil end local okGui, isGui = pcall(function() return gui:IsA("ScreenGui") end) if okGui and isGui then local okPanel, open = pcall(function() for _, child in ipairs(gui:GetDescendants()) do local okChild, isChild = pcall(function() return child:IsA("GuiObject") end) if okChild and isChild and child.Visible and tallEnough(child) then return true end end return false end) if okPanel and open then return true end end end return false end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass25-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.045s
+
+OK
+
+REGRESSION:
+...ssssssssssss...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 490 tests in 8.542s
+
+OK (skipped=12)
