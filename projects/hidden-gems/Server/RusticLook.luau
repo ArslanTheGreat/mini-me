@@ -123,7 +123,7 @@ end
 
 -- Is this box clear of built geometry? Decoration, characters and lights are ignored.
 local function freeAt(cf, size, tolerance)
-	if typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or (tolerance ~= nil and (type(tolerance) ~= "number" or tolerance ~= tolerance or math.abs(tolerance) == math.huge)) then
+	if typeof(cf) ~= "CFrame" or typeof(size) ~= "Vector3" or (tolerance ~= nil and (type(tolerance) ~= "number" or tolerance ~= tolerance or math.abs(tolerance) == math.huge)) or cf.X ~= cf.X or cf.Y ~= cf.Y or cf.Z ~= cf.Z or math.abs(cf.X) == math.huge or math.abs(cf.Y) == math.huge or math.abs(cf.Z) == math.huge or size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z or math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge then
 		return false, 0
 	end
 	local params = OverlapParams.new()
@@ -721,6 +721,9 @@ end
 
 -- ------------------------------------------------------------------ 4. props
 local function clearPlace(x, z, top, size)
+	if type(x) ~= "number" or type(z) ~= "number" or (top ~= nil and type(top) ~= "number") or (size ~= nil and typeof(size) ~= "Vector3") or x ~= x or z ~= z or (top ~= nil and top ~= top) or (size ~= nil and (size.X ~= size.X or size.Y ~= size.Y or size.Z ~= size.Z)) or math.abs(x) == math.huge or math.abs(z) == math.huge or (top ~= nil and math.abs(top) == math.huge) or (size ~= nil and (math.abs(size.X) == math.huge or math.abs(size.Y) == math.huge or math.abs(size.Z) == math.huge)) then
+		return nil
+	end
 	local y = groundAt(x, z, top or 60)
 	if not y then
 		return nil
