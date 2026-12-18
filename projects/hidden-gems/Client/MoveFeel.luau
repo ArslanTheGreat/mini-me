@@ -181,6 +181,15 @@ local function armFrame(dt)
 		armState.baseLeft = if left then left.C0 else nil
 		armState.baseRight = if right then right.C0 else nil
 	end
+	if armState.character == character and ((armState.left and not armState.left.Parent) or (armState.right and not armState.right.Parent)) then
+		forgetCharacter()
+		local left, right = r6Shoulders(character)
+		armState.character = character
+		armState.left = left
+		armState.right = right
+		armState.baseLeft = if left then left.C0 else nil
+		armState.baseRight = if right then right.C0 else nil
+	end
 	if not armState.left or not armState.right or not armState.baseLeft or not armState.baseRight then
 		return
 	end
