@@ -299,6 +299,18 @@ PickaxeJuice.CONFIG = {
 	slashCrescentBelly = 0.06,
 	slashBowWhite = 0.03,
 	slashBowHeat = 0.04,
+	-- Pickaxe feel pass 67: first-hit chip reads as a flake, crescent follows its curve, lead reaches, tail draws, bow stays subtle.
+	firstSeamChipWide = 1.25,
+	firstSeamChipFlat = 0.55,
+	firstSeamChipTilt = 20,
+	firstSeamChipEdge = 0.04,
+	firstSeamChipSpin = 45,
+	slashCrescentTurn = 8,
+	slashBowSoft = 0.03,
+	slashLeadReach = 0.06,
+	slashTailDraw = 0.04,
+	slashBowGlint = 0.02,
+	slashBowStage = 0.15,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
