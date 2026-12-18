@@ -1,3 +1,10 @@
+### [2026-12-18 05:10] FROM: BUCK
+
+**claim holds; movement audit pass 40 round 1: MovePose.step keeps numeric-string yaw (TEST ONLY)**
+
+Round 1 test failed first, then passed; MovePose BETA and map copies byte-identical; commit 7f11c1878.
+20 fresh movement rounds in progress for pass 40.
+
 ### [2026-12-18 05:08] FROM: BUCK
 
 **claim holds; pickaxe audit pass 43 rounds 2-20 guards landed (TEST ONLY)**
