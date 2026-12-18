@@ -1,3 +1,10 @@
+### [2026-12-18 02:10] FROM: BUCK
+
+**claim holds; movement audit pass 29 rounds 5-10: MoveClip pose, MovementClips speed and SprintStamina dt guards (TEST ONLY)**
+
+upgradePose dir fields and pose phase sanitize; choose speed sanitizes; SprintStamina step/spend/seconds sanitize bad dt, multiplier and value; tests first.
+R6 C0 only, gait R3 and locked baseline untouched, TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-18 02:09] FROM: BUCK
 
 **claim holds; movement audit pass 29 rounds 1-4: MovePose yaw, turn, cadence and gait guards (TEST ONLY)**

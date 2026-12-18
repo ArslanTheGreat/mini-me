@@ -40,7 +40,7 @@ end
 -- Returns true when this frame is a sprint frame; false means the player must walk 18 this frame.
 function SprintStamina.step(state, wantsSprint: boolean, dt: number): boolean
 	local C = SprintStamina.CONFIG
-	dt = math.max(dt or 0, 0)
+	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
 
 	if wantsSprint == true and not state.exhausted and state.value > 0 then
 		state.sprinting = true
@@ -75,8 +75,8 @@ end
 -- exhausted lock, so a non-sprint drain cannot be used to skip the walk-until-full rule.
 function SprintStamina.spend(state: any, dt: number, multiplier: number): boolean
 	local C = SprintStamina.CONFIG
-	dt = math.max(dt or 0, 0)
-	local scale = math.max(multiplier or 0, 0)
+	dt = tonumber(dt) or 0; if dt ~= dt or math.abs(dt) == math.huge or dt < 0 then dt = 0 end
+	local scale = tonumber(multiplier) or 0; if scale ~= scale or math.abs(scale) == math.huge or scale < 0 then scale = 0 end
 	state.sprinting = false
 	if scale <= 0 then
 		return false
@@ -98,7 +98,7 @@ end
 SprintStamina.stepCost = SprintStamina.spend
 
 function SprintStamina.seconds(state: any): number
-	return state.value * SprintStamina.CONFIG.sprintSeconds
+	local v = if type(state) == "table" then tonumber(state.value) or 0 else 0; if v ~= v or math.abs(v) == math.huge then v = 0 end; return v * SprintStamina.CONFIG.sprintSeconds
 end
 
 return SprintStamina

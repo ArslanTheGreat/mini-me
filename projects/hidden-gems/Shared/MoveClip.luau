@@ -186,6 +186,7 @@ end
 
 -- The pose for one state at one phase: a table of joint name -> CFrame.
 function MoveClip.pose(name: string, p: number, dir)
+	p = tonumber(p) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; if math.abs(p) > 1e6 then p = p % 1 end
 	if MoveClip.UPGRADE == true then
 		return MoveClip.upgradePose(name, p, dir)
 	end
@@ -246,14 +247,14 @@ function MoveClip.upgradePose(name: string, p: number, dir)
 	local tau = math.pi * 2
 	local u = MoveClip.warpPhase(p)
 	local swing = MoveClip.swingAt(p)
-	local amount = if dir and type(dir.settleScale) == "number" then dir.settleScale else 1
+	local amount = if dir and type(dir.settleScale) == "number" then dir.settleScale else 1; if amount ~= amount or math.abs(amount) == math.huge then amount = 1 end
 	local c = math.cos(tau * u)
 	local liftLeft = math.max(0, math.sin(tau * u - math.pi / 2))
 	local liftRight = math.max(0, math.sin(tau * u + math.pi / 2))
 	local r = math.rad
 	local lean = n.lean * amount
-	local speed = tonumber(dir and dir.speed) or 0
-	local lat = math.clamp(tonumber(dir and dir.lat) or 0, -1, 1)
+	local speed = tonumber(dir and dir.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
+	local lat = math.clamp(tonumber(dir and dir.lat) or 0, -1, 1); if lat ~= lat or math.abs(lat) == math.huge then lat = 0 end
 	-- The outward/inward angle A: +A on the leading hip Z (outward), -A on the trailing hip Z (inward).
 	local A = MoveClip.sideAngle(lat, speed) * amount
 	local hipX = n.hip * swing * amount

@@ -29,6 +29,7 @@ MovementClips.RunThreshold = 20
 -- `Locomotion.updateAnimation` in one function: the prefix from the speed, the direction from the input, and the
 -- sign that plays the forward clip backwards when he backs up.
 function MovementClips.choose(speed: number, wishWorld: Vector3, facing: Vector3): (number, number)
+	speed = tonumber(speed) or 0; if speed ~= speed or math.abs(speed) == math.huge or speed < 0 then speed = 0 end
 	local running = speed >= MovementClips.RunThreshold
 	local prefix = running and "Run" or "Walk"
 	local reference = running and MovementClips.RunAnimSpeed or MovementClips.WalkAnimSpeed
