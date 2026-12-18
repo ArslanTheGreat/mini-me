@@ -66,6 +66,9 @@ function SeamWalk.next(px, pz, wx, wz, hx, hz, range, seams, clear)
 		seams = {}
 	end
 	if not finite(px) or not finite(pz) then
+		if finite(hx) and finite(hz) then
+			return hx, hz, "hold", SeamWalk.clearance(hx, hz, seams)
+		end
 		return 0, 0, "hold", 0
 	end
 	if not finite(wx) or not finite(wz) or not finite(hx) or not finite(hz) or not finite(range) or range <= 0 then
