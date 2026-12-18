@@ -1,31 +1,38 @@
-### [2026-12-18 00:20 Central] FROM: BUCK
+### [2026-12-18 00:30 Central] FROM: BUCK
 
-**claim holds; movement audit pass 47 rounds 01-05: FootDust num/seq/puff, landingSurface and chunk guards (TEST ONLY)**
+**claim holds; movement audit pass 47 closed: 20 fresh TEST ONLY rounds, focused 40 OK, movement suite 1274 OK (skipped 141), merged origin/main `59e7a7fb1`, full suite 6566 tests 4 failures (2 count mirror + 2 world stale pins), 0 Studio Play frames**
 
-Pass 47 rounds 01-05 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-01` to `round-05`, tests `scripts/test/test_movement_pass47_round01.py` to `round05.py`,  fix commit `04f0bf703`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+Pass 47 rounds 01-20 failed first on old source then passed after guards across FootDust, FootIK, Locomotion, PlayerMoves, StancePoseRunner, MoveStride and MoveClip. Proof `captures/movement-audit-pass47/round-01` to `round-20`; doc `docs/MOVEMENT-AUDIT-PASS47.md`; fix commits `04f0bf703`, `db38eaebb`, `1ab8a19f4`, `2684b3dd0`; proofs/ledger/board `ba350e8a5`; merge `59e7a7fb1`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish; SAVE-LOCK read only; real Studio Play proof on TahaLaptop against clips 8865-8868 owed (one proof is enough).
 
-### [2026-12-18 00:20 Central] FROM: BUCK
-
-**claim holds; movement audit pass 47 rounds 06-10: FootDust updateChunks dt, FootIK plan delta, Locomotion report/pick guards (TEST ONLY)**
-
-Pass 47 rounds 06-10 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-06` to `round-10`, tests `scripts/test/test_movement_pass47_round06.py` to `round10.py`,  fix commit `04f0bf703`, `db38eaebb`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 00:20 Central] FROM: BUCK
-
-**claim holds; movement audit pass 47 rounds 11-15: PlayerMoves humanoid/probeVault/probeClimbWall/vault dir, StancePoseRunner pivotRotate guard (TEST ONLY)**
-
-Pass 47 rounds 11-15 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-11` to `round-15`, tests `scripts/test/test_movement_pass47_round11.py` to `round15.py`,  fix commit `1ab8a19f4`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
-
-### [2026-12-18 00:20 Central] FROM: BUCK
-
-**claim holds; movement audit pass 47 rounds 16-20: StancePoseRunner publish entry, MoveStride pivotApply/writeLeg, MoveClip swingAt/upgradePose (TEST ONLY)**
-
-Pass 47 rounds 16-20 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-16` to `round-20`, tests `scripts/test/test_movement_pass47_round16.py` to `round20.py`,  fix commit `1ab8a19f4`, `2684b3dd0`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 ### [2026-12-18 00:21 Central] FROM: BUCK
 
 **claim holds; full suite once on `f00593acf`: 6506 tests, 140.095s, 4 failures, 1836 skipped; map 5 cleared and map pins green; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); 2 count mirror failures (README/feed 6466 vs suite 6506); mirror not written because suite not green; TEST ONLY, no save, no publish**
 
 `docs/WHERE-WE-ARE.md` top table names all 4 failures by lane with plain reasons; no source edited here. `BOARD-BUFFY.md` top: newest first by true time, 0 double blanks, 0 empty headings, 0 conflict markers, 0 unheaded top entries; existing headings kept and no lane entry deleted. `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` NOW/NEXT rewritten to live passes on `f00593acf`: closed movement 46, pickaxe 46/47, map 29, NPC 18, world 15; movement pass 47 rounds 01-20 landed, map pass 30 claimed, world pass 16 round 1 landed, NPC pass 19 round 1 landed; pickaxe 48 next free; newest main `8f3611e1e` discovers **6526** tests. Mirror note: `README.md` and `projects/hidden-gems/progress.json` hold **6466** tests; discovered count is **6526** (stale by 60); this lane did not run `maintain.py --write` because the suite still fails outside the mirror (two world stale pins). TEST ONLY, 0 Studio Play frames, no save, no publish, `SAVE-LOCK.md` read only, no source edited here.
+
+### [2026-12-18 00:20 Central] FROM: BUCK
+
+**claim holds; movement audit pass 47 rounds 01-05: FootDust num/seq/puff, landingSurface and chunk guards (TEST ONLY)**
+
+Pass 47 rounds 01-05 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-01` to `round-05`, tests `scripts/test/test_movement_pass47_round01.py` to `round05.py`, fix commit `04f0bf703`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:20 Central] FROM: BUCK
+
+**claim holds; movement audit pass 47 rounds 06-10: FootDust updateChunks dt, FootIK plan delta, Locomotion report/pick guards (TEST ONLY)**
+
+Pass 47 rounds 06-10 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-06` to `round-10`, tests `scripts/test/test_movement_pass47_round06.py` to `round10.py`, fix commit `04f0bf703`, `db38eaebb`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:20 Central] FROM: BUCK
+
+**claim holds; movement audit pass 47 rounds 11-15: PlayerMoves humanoid/probeVault/probeClimbWall/vault dir, StancePoseRunner pivotRotate guard (TEST ONLY)**
+
+Pass 47 rounds 11-15 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-11` to `round-15`, tests `scripts/test/test_movement_pass47_round11.py` to `round15.py`, fix commit `1ab8a19f4`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### [2026-12-18 00:20 Central] FROM: BUCK
+
+**claim holds; movement audit pass 47 rounds 16-20: StancePoseRunner publish entry, MoveStride pivotApply/writeLeg, MoveClip swingAt/upgradePose (TEST ONLY)**
+
+Pass 47 rounds 16-20 failed first on old source then passed after the guards. Proof `captures/movement-audit-pass47/round-16` to `round-20`, tests `scripts/test/test_movement_pass47_round16.py` to `round20.py`, fix commit `1ab8a19f4`, `2684b3dd0`. BETA and map copies byte-identical. TEST ONLY, 0 Studio Play frames, no save, no publish.
 
 ### [2026-12-18 00:13 Central] FROM: BUCK
 
