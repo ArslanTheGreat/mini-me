@@ -46,6 +46,13 @@ local function setFor(player, name, seconds)
 	if typeof(player) ~= "Instance" then
 		return
 	end
+	-- Pass 46 round 18: a non-string attribute name or non-finite delay must not reach SetAttribute or task.delay.
+	if type(name) ~= "string" or name == "" then
+		return
+	end
+	if type(seconds) ~= "number" or seconds ~= seconds or math.abs(seconds) == math.huge or seconds < 0 then
+		seconds = 0
+	end
 	-- Pass 7 round 16: a token per player and tool name, so an old delayed clear cannot turn off a
 	-- newer use of the same tool early.
 	local byName = useTokens[player]

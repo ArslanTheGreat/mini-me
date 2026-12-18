@@ -1,0 +1,9 @@
+Pass 46 round 01 TEST ONLY
+command: python3 -m unittest scripts/test/test_pickaxe_pass46_round01.py
+before fix: exit 1
+after fix: exit 0
+focused pass 46: python3 -m unittest scripts/test/test_pickaxe_pass46_round*.py -> Ran 20 tests in 0.008s OK
+focused pickaxe: python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -> Ran 1265 tests in 0.683s FAILED (failures=1, skipped=211) with 0 pass 46 failures (1 outside-lane item: test_pickaxe_pass335 board heading lost on origin main)
+map copy: cmp OK
+commit: 81872815
+studio play frames: 0

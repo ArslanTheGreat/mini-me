@@ -242,6 +242,10 @@ end
 
 -- ---------------------------------------------------------------- the picture is the truth
 local function flash(model: Model)
+	-- Pass 46 round 19: a non-Instance model must not be walked for descendants.
+	if typeof(model) ~= "Instance" then
+		return
+	end
 	for _, d in ipairs(model:GetDescendants()) do
 		if d:IsA("BasePart") then
 			local c = d.Color
@@ -256,6 +260,10 @@ local function flash(model: Model)
 end
 
 local function fadeOut(model: Model)
+	-- Pass 46 round 20: a non-Instance model must not be walked for descendants or destroyed.
+	if typeof(model) ~= "Instance" then
+		return
+	end
 	for _, d in ipairs(model:GetDescendants()) do
 		if d:IsA("BasePart") and d.Name ~= "Glow" then
 			local tween = game:GetService("TweenService"):Create(d, TweenInfo.new(0.45), { Transparency = 1 })

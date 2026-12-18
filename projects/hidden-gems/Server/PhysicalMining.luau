@@ -40,6 +40,10 @@ local REMOTE_NAMES = { "Swing", "Impact", "Pickup", "CorePop" }
 
 -- Pass 4 round 14: an existing folder can be missing a remote; fill only the missing ones.
 local function ensureRemotes(folder: Folder)
+	-- Pass 46 round 13: a non-Instance folder must not be walked for remotes.
+	if typeof(folder) ~= "Instance" then
+		return
+	end
 	for _, name in ipairs(REMOTE_NAMES) do
 		if not folder:FindFirstChild(name) then
 			local ev = Instance.new("RemoteEvent")
@@ -148,6 +152,10 @@ local SIBLING_TIMEOUT = 2
 local siblings = {}
 
 local function sibling(name: string)
+	-- Pass 46 round 09: a non-string name must not reach FindFirstChild or WaitForChild.
+	if type(name) ~= "string" then
+		return nil
+	end
 	local known = siblings[name]
 	if known ~= nil then
 		return known or nil
@@ -181,6 +189,10 @@ local brokeThis = {}
 local hitsByTier = {}
 
 local function part(parent, name, size, cf, color, material, extra)
+	-- Pass 46 round 14: a non-Instance parent must not be assigned to the part.
+	if parent ~= nil and typeof(parent) ~= "Instance" then
+		return nil
+	end
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Size = size
@@ -240,6 +252,10 @@ local function ladderModule()
 end
 
 local function toolOf(player: Player)
+	-- Pass 46 round 12: a non-Instance player must not be read for attributes.
+	if typeof(player) ~= "Instance" then
+		return TOOL[1], 1
+	end
 	local pick = nil
 	local tool = pickaxeInHand(player)
 	if tool then
@@ -268,6 +284,10 @@ end
 
 -- Pass 3 round 19: spatial sounds need a BasePart host; a seam Model gives 2D audio or none.
 local function voiceHost(seam: Instance?): Instance?
+	-- Pass 46 round 10: a non-Instance seam must not call :IsA.
+	if seam ~= nil and typeof(seam) ~= "Instance" then
+		return nil
+	end
 	if seam and seam:IsA("Model") then
 		local primary = seam.PrimaryPart
 		if primary and primary:IsA("BasePart") then
@@ -283,6 +303,10 @@ end
 
 -- one click sample, pitched by material, because uploads are not allowed
 local function sound(parent: Instance, world: Vector3, kind: string)
+	-- Pass 46 round 11: a non-Instance parent must not be used as a Sound parent.
+	if parent ~= nil and typeof(parent) ~= "Instance" then
+		return
+	end
 	local s = Instance.new("Sound")
 	s.SoundId = "rbxassetid://6895079853"
 	s.Volume = 0.22
@@ -1001,6 +1025,10 @@ end
 
 -- The mine marks its outcrops `Cavern`; a map node carries a letter `Grade` (I to V) and no `Cavern`.
 local function isSeam(m): boolean
+	-- Pass 46 round 15: a non-Instance candidate must not call :IsA or read attributes.
+	if typeof(m) ~= "Instance" then
+		return false
+	end
 	if not m:IsA("Model") or m:GetAttribute("Spent") then
 		return false
 	end
@@ -1011,6 +1039,10 @@ end
 -- `GetBoundingBox()` grew toward the player on every hit and the nearest point walked in until it reached him.
 -- The box is measured from the seam's own parts, and the crack marks are left out.
 local function seamBox(m: Model): (CFrame?, Vector3?)
+	-- Pass 46 round 16: a non-Instance, non-table seam must not be walked for descendants.
+	if type(m) ~= "table" and typeof(m) ~= "Instance" then
+		return nil, nil
+	end
 	local min, max
 	for _, d in ipairs(m:GetDescendants()) do
 		if d:IsA("BasePart") and not (d.Parent and d.Parent.Name == "Cracks") then
@@ -1127,6 +1159,10 @@ end
 
 -- A refused blow says why, once, in one line, and leaves the reason on the player for a probe to read.
 local function refuse(player: Player, why: string): boolean
+	-- Pass 46 round 17: a non-Instance player must not be read for attributes or its name.
+	if typeof(player) ~= "Instance" then
+		return false
+	end
 	player:SetAttribute("HG_LastRefusal", why)
 	print(string.format("[Mining] %s refused: %s", player.Name, why))
 	return false

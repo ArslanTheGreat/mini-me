@@ -374,6 +374,7 @@ end
 
 local function footAt(character, root, side): (Vector3, string)
 	if typeof(character) ~= "Instance" then return Vector3.zero, "root" end
+	if typeof(root) ~= "Instance" then root = nil end
 	if type(side) ~= "string" then side = nil end
 	if side then
 		local wantedName = side .. " Leg"

@@ -70,6 +70,10 @@ local function toolOf(character)
 end
 
 local function shakeOn(character): boolean
+	-- Pass 46 round 04: a non-Instance character must not be passed to GetPlayerFromCharacter.
+	if typeof(character) ~= "Instance" then
+		return false
+	end
 	local player = Players:GetPlayerFromCharacter(character)
 	return player ~= nil and player:GetAttribute("HG_CamShake") == true
 end
@@ -77,6 +81,10 @@ end
 -- Proof only: park the clip on a frame so a camera can catch the pose there. `true` means the contact frame,
 -- a number means that many seconds into the clip (`HG_SwingHold = 4/30` holds the chamber).
 local function holdTime(character): number?
+	-- Pass 46 round 05: a non-Instance character must not be passed to GetPlayerFromCharacter.
+	if typeof(character) ~= "Instance" then
+		return nil
+	end
 	local player = Players:GetPlayerFromCharacter(character)
 	if not player then
 		return nil
@@ -129,6 +137,10 @@ end
 
 -- The blow. One call per swing, on the contact frame, from the clip's own clock.
 local function fireImpact(character, state)
+	-- Pass 46 round 06: a non-Instance character or non-table state must not reach attributes or state.fired.
+	if typeof(character) ~= "Instance" or type(state) ~= "table" then
+		return
+	end
 	if state.fired then
 		return
 	end
@@ -593,6 +605,10 @@ local function watchCharacter(character)
 end
 
 local function watchPlayer(player)
+	-- Pass 46 round 07: a non-Instance player must not connect CharacterAdded or read a Character.
+	if typeof(player) ~= "Instance" then
+		return
+	end
 	player.CharacterAdded:Connect(function(character)
 		active[character] = nil
 		anchors[character] = nil

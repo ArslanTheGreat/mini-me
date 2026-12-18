@@ -1127,6 +1127,10 @@ local function soundIdNow(): string
 end
 
 local function ensureHitSounds(root)
+	-- Pass 46 round 08: a non-Instance root must not be read or used as a Sound parent.
+	if root ~= nil and typeof(root) ~= "Instance" then
+		return {}
+	end
 	-- Pass 20 round 20: a non-number, NaN or negative soundVolume must fall back before the Sound write.
 	if type(CONFIG.soundVolume) ~= "number" or CONFIG.soundVolume ~= CONFIG.soundVolume or math.abs(CONFIG.soundVolume) == math.huge or CONFIG.soundVolume < 0 then
 		CONFIG.soundVolume = 0.18

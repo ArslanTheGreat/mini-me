@@ -1,0 +1,34 @@
+Pass 46 final checks - 2026-12-17 23:48 CST - TEST ONLY, 0 Studio Play frames
+HEAD=6c9398fed (merge origin/main 6c9398fed includes origin 690b52169)
+Full suite on cc23b54d5: Ran 6402 tests in 138.842s, FAILED (failures=82, skipped=1584), 0 pass 46 failures; not rerun after final merge 6c9398fed because origin advanced during push (focused rechecked after)
+--- pass46
+----------------------------------------------------------------------
+Ran 20 tests in 0.008s
+
+OK
+pass46_exit=0
+--- origin pass45 kept
+Ran 1 test in 0.000s
+
+OK
+pass45_exit=0
+--- origin pass44 kept
+Ran 20 tests in 0.003s
+
+OK
+pass44_exit=0
+--- focused pickaxe
+FAIL: test_round19_board_heading_keeps_the_claim_and_older_headings (test_pickaxe_pass335.PickaxePass335Audit.test_round19_board_heading_keeps_the_claim_and_older_headings)
+Ran 1265 tests in 0.758s
+FAILED (failures=1, skipped=211)
+--- ledger
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3116 rows
+--- baseline
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+--- queue
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+--- board headings
+pass46=21 pass45=1
+--- conflict markers
+none
