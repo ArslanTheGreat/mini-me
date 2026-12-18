@@ -1,4 +1,4 @@
-"""MovePose.step accepts a numeric-string stored state.yaw instead of resetting it to 0. New in pass 40: no earlier pass guarded numeric-string yaw in step; pass 32 round 3 guarded non-table state only. (TEST ONLY)."""
+"""MovePose.step accepts a numeric-string stored state.yaw instead of resetting it to 0. New in pass 44: no earlier pass guarded numeric-string yaw in step; pass 32 round 3 guarded non-table state only. (TEST ONLY)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def code(path: Path) -> str:
     return "\n".join(line.split("--", 1)[0] for line in path.read_text(encoding="utf-8").splitlines())
 
 
-class MovementPass40Round01Test(unittest.TestCase):
+class MovementPass44Round01Test(unittest.TestCase):
 
     def test_step_accepts_numeric_string_yaw(self) -> None:
         s = code(SRC / "shared/MovePose.luau")

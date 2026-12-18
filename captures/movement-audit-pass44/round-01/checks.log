@@ -5,5 +5,5 @@ Ran 2 tests
 OK
 baseline.py verify -> BASELINE OK
 map copy byte-identical
-fix commit: 7f11c1878
+fix commit: ae55dba56
 TEST ONLY, 0 Studio Play frames

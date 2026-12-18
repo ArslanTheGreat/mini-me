@@ -163,6 +163,13 @@ local function _corral(parent: Instance, name: string, size: Vector3, at: Vector
 end
 
 local function groundAt(x: number, z: number, fallback: number, ignore: Instance?): number
+	local safeFallback = if type(fallback) == "number" and fallback == fallback and math.abs(fallback) ~= math.huge then fallback else 0
+	if type(x) ~= "number" or type(z) ~= "number" or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return safeFallback
+	end
+	if typeof(ignore) ~= "Instance" then
+		ignore = nil
+	end
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
 	ray.RespectCanCollide = true
@@ -172,11 +179,11 @@ local function groundAt(x: number, z: number, fallback: number, ignore: Instance
 		table.insert(skip, ignore)
 	end
 	ray.FilterDescendantsInstances = skip
-	local hit = workspace:Raycast(Vector3.new(x, fallback + 40, z), Vector3.new(0, -80, 0), ray)
+	local hit = workspace:Raycast(Vector3.new(x, safeFallback + 40, z), Vector3.new(0, -80, 0), ray)
 	if hit then
 		return hit.Position.Y
 	end
-	return fallback
+	return safeFallback
 end
 
 -- One part of a door. A part already on the model with that name is adopted and re-shaped; otherwise it
@@ -579,6 +586,9 @@ local function placeOnArrival(player: Player, char: Model, layout): boolean
 end
 
 local function watchArrival(player: Player, layout)
+	if typeof(player) ~= "Instance" or type(layout) ~= "table" then
+		return
+	end
 	local from, doorKey = joinSource(player)
 	player:SetAttribute("BETA_ArrivalFrom", from)
 	player:SetAttribute("BETA_ArrivalDoor", doorKey)
@@ -615,19 +625,25 @@ local function refusalOf(err: any): string
 end
 
 local function say(player: Player, text: string)
+	if typeof(player) ~= "Instance" then
+		return
+	end
+	local note = if type(text) == "string" then text else tostring(text)
 	if Save then
 		pcall(function()
-			Save.toast(player, text)
+			Save.toast(player, note)
 		end)
 	end
-	player:SetAttribute("BETA_TravelNote", text)
+	player:SetAttribute("BETA_TravelNote", note)
 	player:SetAttribute("BETA_TravelAt", os.clock())
 end
 
 local function optionsFor(door): TeleportOptions
 	local options = Instance.new("TeleportOptions")
+	local safeDoor = if type(door) == "table" then door else {}
+	local key = if type(safeDoor.key) == "string" then safeDoor.key else ""
 	-- Only an id and a name: teleport data is visible to the client, and the docs say keep it non-secure.
-	options:SetTeleportData({ from = game.PlaceId, door = door.key })
+	options:SetTeleportData({ from = game.PlaceId, door = key })
 	return options
 end
 
@@ -668,6 +684,9 @@ local function succeed(player: Player, door, token: number?)
 end
 
 function attempt(player: Player, door, count: number, options: TeleportOptions?, token: number?)
+	if typeof(player) ~= "Instance" or type(door) ~= "table" then
+		return
+	end
 	local myToken = token or tokens[player]
 	if not myToken or tokens[player] ~= myToken then
 		return

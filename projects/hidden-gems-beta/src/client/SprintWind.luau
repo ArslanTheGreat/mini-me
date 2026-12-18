@@ -104,6 +104,7 @@ local lastBurst = 0
 local soundPlays = 0
 
 local function pointOffset(ring, point)
+	if type(ring) ~= "table" then return Vector3.zero end
 	if point == "Front" then
 		return Vector3.new(0, ring.height, -ring.front)
 	elseif point == "Left" then
@@ -115,6 +116,7 @@ local function pointOffset(ring, point)
 end
 
 local function isSidePoint(point)
+	if type(point) ~= "string" then return false end
 	return CONFIG.sidePoints[point] == true
 end
 

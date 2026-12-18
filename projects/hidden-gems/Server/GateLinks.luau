@@ -31,16 +31,23 @@ local function isOpen(player, gate, link)
 end
 
 local function setPrompt(prompt, link, open)
+	if typeof(prompt) ~= "Instance" then
+		return
+	end
+	if type(link) ~= "table" then
+		link = {}
+	end
+	local label = if type(link.Label) == "string" then link.Label else "Ring"
 	prompt.Enabled = true
 	prompt.MaxActivationDistance = 18
 	prompt.RequiresLineOfSight = false
 	prompt.HoldDuration = 0
 	if open then
 		prompt.ActionText = "Enter"
-		prompt.ObjectText = link.Label
+		prompt.ObjectText = label
 	elseif link.PlaceId == 0 then
 		prompt.ActionText = "Examine"
-		prompt.ObjectText = link.Label.." (link pending)"
+		prompt.ObjectText = label.." (link pending)"
 	else
 		prompt.ActionText = "Examine"
 		prompt.ObjectText = "Sealed ring"

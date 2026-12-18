@@ -1,0 +1,10 @@
+{
+ "pass": 44,
+ "round": 16,
+ "kind": "TEST ONLY",
+ "commit": "e0c6338a5",
+ "test": "scripts/test/test_movement_pass40_round16.py",
+ "fix": {
+  "SprintWind.pointOffset": "SprintWind.pointOffset returns zero for a non-table ring."
+ }
+}

@@ -53,6 +53,10 @@ local function part(name, cf, size, colour, material, collide)
 end
 
 local function seeded(x, z)
+	if type(x) ~= "number" or type(z) ~= "number"
+		or x ~= x or z ~= z or math.abs(x) == math.huge or math.abs(z) == math.huge then
+		return 0
+	end
 	return math.abs(math.floor(x * 3.7 + z * 5.1))
 end
 

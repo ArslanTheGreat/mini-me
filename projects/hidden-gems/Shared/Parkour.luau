@@ -244,6 +244,8 @@ function Parkour.step(state, input, dt)
 	if type(state.mode) ~= "string" or not table.find(Parkour.MODES, state.mode) or state.mode == "off" then state.mode = "ground" end
 	state.height = tonumber(state.height) or 0; if state.height ~= state.height or math.abs(state.height) == math.huge or state.height < 0 then state.height = 0 end
 	if type(input.sprint) ~= "boolean" then input.sprint = nil end
+	if type(input.jump) ~= "boolean" then input.jump = false end
+	if type(input.dash) ~= "boolean" then input.dash = false end
 
 	local base = if input.sprint then CFG.sprint else CFG.walk
 	local dir = unit(input.move) or state.dir
