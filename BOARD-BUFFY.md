@@ -1,3 +1,9 @@
+### [2026-12-18 02:43 CST] FROM: BUCK
+
+**claim holds; card look pass 13 round 15: binder count and hint dark text strokes (TEST ONLY)**
+
+Test `scripts/test/test_card_pass13_round15.py` failed first then passed; BETA fix: countLabel and pageHint keep their 214, 201, 176 stone fill and now get TextStrokeColor3 = 23, 19, 16 at 0.5 transparency. Map copy matches; proof `captures/card-audit-pass13/round-15/proof.md`. 0 Studio Play frames; passes 1-12 untouched; text size, font, truncate and position untouched; no new colour family.
+
 ### [2026-12-18 02:42 CST] FROM: BUCK
 
 **claim holds; card look pass 13 round 14: scrollbars neutral frame rim stone (TEST ONLY)**
