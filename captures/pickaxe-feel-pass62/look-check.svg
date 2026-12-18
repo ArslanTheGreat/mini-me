@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">Pickaxe feel pass 62 look check</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">Compare the code look against the expected pickaxe feel on dark rock and flat Slate tiers. Source mockup, not live Play.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">weak spot on dark/tier rock</text>
+            <rect x="20" y="50" width="290" height="130" rx="8" fill="#10141b"/>
+      <circle cx="110" cy="110" r="24" fill="#fff8d8" stroke="none" stroke-width="2"/>
+      <circle cx="190" cy="110" r="24" fill="#d9f7e2" stroke="none" stroke-width="2"/>
+      <circle cx="260" cy="110" r="24" fill="#cfe2ff" stroke="none" stroke-width="2"/>
+      <text x="20" y="166" fill="#8fd694">white core + 8% tier glow</text>
+      <text x="20" y="188" fill="#9aa4b2">holds ~0.10 s before fade</text>
+      <text x="20" y="210" fill="#9aa4b2">visual only, Ball part</text>
+
+      <text x="12" y="218" fill="#9aa4b2">reads on dark obsidian/uranium rock</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">impact and break dust handoff</text>
+            <rect x="20" y="44" width="290" height="72" rx="8" fill="#12161d"/>
+      <circle cx="64" cy="74" r="10" fill="#c9b08c" opacity="0.85"/>
+      <circle cx="120" cy="74" r="10" fill="#c9b08c" opacity="0.85"/>
+      <circle cx="176" cy="74" r="10" fill="#c9b08c" opacity="0.85"/>
+      <circle cx="232" cy="74" r="10" fill="#c9b08c" opacity="0.85"/>
+      <text x="20" y="108" fill="#9aa4b2">HG_HitDust x4: plain impact puffs</text>
+      <rect x="20" y="124" width="290" height="84" rx="8" fill="#12161d"/>
+      <circle cx="64" cy="160" r="15" fill="#b39d7b" opacity="0.85"/>
+      <circle cx="120" cy="160" r="15" fill="#b39d7b" opacity="0.85"/>
+      <circle cx="176" cy="160" r="15" fill="#b39d7b" opacity="0.85"/>
+      <circle cx="232" cy="160" r="15" fill="#b39d7b" opacity="0.85"/>
+      <text x="20" y="198" fill="#8fd694">HG_BreakDust x4: wider break puff</text>
+
+      <text x="12" y="218" fill="#9aa4b2">both play on a breaking blow</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">break cues read clearly</text>
+            <rect x="20" y="50" width="290" height="130" rx="8" fill="#12161d"/>
+      <rect x="80.0" y="78" width="56" height="86" rx="3" fill="#332b20"/>
+      <rect x="137.0" y="78" width="56" height="86" rx="3" fill="#2a3324"/>
+      <rect x="194.0" y="78" width="56" height="86" rx="3" fill="#262d36"/>
+      <text x="20" y="166" fill="#8fd694">shade edge warm grey + 10% tier glow</text>
+      <text x="20" y="188" fill="#9aa4b2">break dust takes hit tint, ore gold,</text>
+      <text x="20" y="210" fill="#9aa4b2">and 6% warm white</text>
+
+      <text x="12" y="218" fill="#9aa4b2">break shadow and puffs separate from dark rock</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: weak spot, dust handoff and break cues read clearly; remaining weird items stay flagged in LOOK-CHECK.md</text>  </g>
+</svg>

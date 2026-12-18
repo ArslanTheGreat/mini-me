@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R06 weak spot picks up the held tier glow</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">PickaxeJuice CONFIG weakSpotTierTint 0.08; weakSpot mixes the spot colour 8% toward profileNow().glow after the white core.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before pass 62 - no tier colour</text>
+            <rect x="20" y="50" width="290" height="130" rx="8" fill="#12161d"/>
+      <circle cx="165" cy="112" r="28" fill="#fffdf5" stroke="none" stroke-width="2"/>
+      <text x="20" y="196" fill="#9aa4b2">same spot on every tier</text>
+
+      <text x="12" y="218" fill="#9aa4b2">profileNow() not read in weakSpot</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after pass 62 - 8% tier glow tint</text>
+            <rect x="20" y="50" width="290" height="130" rx="8" fill="#12161d"/>
+      <circle cx="110" cy="112" r="26" fill="#fff4c8" stroke="none" stroke-width="2"/>
+      <circle cx="165" cy="112" r="26" fill="#d9f7e2" stroke="none" stroke-width="2"/>
+      <circle cx="220" cy="112" r="26" fill="#cfe2ff" stroke="none" stroke-width="2"/>
+      <text x="20" y="196" fill="#8fd694">wood / uranium / obsidian tier hints</text>
+
+      <text x="12" y="218" fill="#9aa4b2">spotColour:Lerp(profileNow().glow, 0.08)</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="238" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Tier glow comes from pickNow() profile.</text>
+      <text x="18" y="86">8% mix keeps the spot near white.</text>
+      <text x="18" y="108">Clamp 0 to 0.3.</text>
+      <text x="18" y="130">Runs after the white core.</text>
+      <text x="18" y="152">No new asset, no Trail or Aura.</text>
+
+      <text x="12" y="218" fill="#9aa4b2">subtle tier hint, still bright</text>
+    </g>
+<text x="24" y="340" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: weak spot carries a slight held-tier hint but stays near white</text>  </g>
+</svg>
