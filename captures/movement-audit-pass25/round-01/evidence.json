@@ -1,0 +1,1 @@
+{"pass":25,"round":1,"kind":"TEST ONLY","commit":"bcb28fed","test":"scripts/test/test_movement_pass25_round01.py","fix":"MovePose.alpha non-finite seconds returns 0"}

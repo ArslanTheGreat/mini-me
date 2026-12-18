@@ -1,0 +1,5 @@
+FAIL on old source: test_alpha_rejects_nonfinite_seconds
+then PASS: python3 -m unittest scripts.test.test_movement_pass25_round01 -> Ran 2 tests OK
+baseline.py verify -> BASELINE OK
+fix commit: bcb28fed
+TEST ONLY, 0 Studio Play frames
