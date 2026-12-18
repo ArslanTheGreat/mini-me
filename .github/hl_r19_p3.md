@@ -1,5 +1,0 @@
-- `Sign_Chasm`: both plinths sit flush on `Landing` rock (0.00 gap over 81 footprint samples each); posts pass 0.70 into the plinths. Shot `r19_signchasm_b.png` shows the plinth seated. The round-18 1.16 did not reproduce.
-- `ShrineStone`: all 4 are embedded in ice, shard or terrain (gaps -0.36 to -1.00). The flagged one (-57,-234,-160.56) sits inside `LampRock` at (-58,-231,-158.8), so no base shows in Play.
-- `ColonnadeColumn`: all 7 have bottom y=-238.00; terrain beneath is 0.00..0.61 lower (max corner gap 0.61). Play close-ups `r19_col_a2.png`, `r19_col_b4.png`..`r19_col_g4.png` show every column seated on the ground.
-- `HG_BasinCrossing.Stanchion`: all 12 posts are 1.0+ studs into deck / rail / terrain (min gap -1.00). Shots `r19_stanchion_a.png`, `r19_stanchion_b2.png` show posts seated in the wood deck.
-- **4) Repo and helpers:** posted by one-shot workflow `.github/workflows/tmp-hl-r19-board.yml` from the `.github/hl_r19_p*.md` parts started by `.github/hl_r19_go.txt`; removed in the same commit that prepends this entry. Local `.tmp_hl19_*` deleted; shots kept in `rebuild/hl-2026-12-18/` (`r19_*`).

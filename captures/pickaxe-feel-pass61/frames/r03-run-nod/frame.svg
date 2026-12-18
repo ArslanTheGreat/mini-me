@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340">
+  <rect width="1100" height="340" fill="#171a21"/>
+  <text x="24" y="34" fill="#f3ead7" font-family="Arial, sans-serif" font-size="19" font-weight="700">R03 run shoulder rest: head nods down a touch on foot contact</text>
+  <text x="24" y="56" fill="#9aa4b2" font-family="Arial, sans-serif" font-size="12">RUN_REST_NOD 0.007 lowers headLift on max(0, -sprintWave) after run lift; the flight-phase lift stays.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#dbe2ea">
+    <g transform="translate(24 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">before - lift only</text>
+            <path d="M40 110 Q90 88 140 112 Q190 86 240 110" fill="none" stroke="#5d6b80" stroke-width="3" stroke-dasharray="4 4"/>
+            <line x1="40" y1="122" x2="140" y2="122" stroke="#5d6b80" stroke-width="4"/>
+      <line x1="140" y1="122" x2="140" y2="126" stroke="#5d6b80" stroke-width="4"/>
+      <g transform="translate(140 126) rotate(0 0 20)">
+        <line x1="-90" y1="16" x2="70" y2="16" stroke="#c8c2b4" stroke-width="7" stroke-linecap="round"/>
+        <path d="M-112 16 Q-88 4 -68 16"
+              fill="none" stroke="#ffd27a" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="70" cy="20" r="7" fill="#a8794a"/>
+        <line x1="96" y1="20" x2="96" y2="20" stroke="#ffd27a" stroke-width="1"/>
+      </g>
+
+      <text x="12" y="198" fill="#9aa4b2">no downward nod at foot contact</text>
+    </g>
+    <g transform="translate(384 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">after - nod on contact</text>
+            <path d="M40 110 Q90 88 140 112 Q190 86 240 110" fill="none" stroke="#5d6b80" stroke-width="3" stroke-dasharray="4 4"/>
+      <path d="M60 142 Q90 154 120 142 M164 142 Q194 154 224 142" fill="none" stroke="#ffd27a" stroke-width="3"/>
+            <line x1="118" y1="126" x2="118" y2="142" stroke="#ffd27a" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="40" y1="122" x2="140" y2="122" stroke="#5d6b80" stroke-width="4"/>
+      <line x1="140" y1="122" x2="140" y2="126" stroke="#5d6b80" stroke-width="4"/>
+      <g transform="translate(140 126) rotate(0 0 20)">
+        <line x1="-90" y1="22" x2="70" y2="22" stroke="#c8c2b4" stroke-width="7" stroke-linecap="round"/>
+        <path d="M-112 22 Q-88 10 -68 22"
+              fill="none" stroke="#ffd27a" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="70" cy="20" r="7" fill="#a8794a"/>
+        <line x1="96" y1="20" x2="96" y2="20" stroke="#ffd27a" stroke-width="1"/>
+      </g>
+
+      <text x="12" y="198" fill="#9aa4b2">headLift -= max(0, -sprintWave) * runRestNod * run</text>
+    </g>
+    <g transform="translate(744 78)">
+      <rect width="330" height="220" rx="10" fill="#202633" stroke="#3a4658"/>
+      <text x="12" y="22" fill="#ffd27a" font-weight="700">look check</text>
+            <text x="18" y="64">Nod is 0.007 rad: reads as weight, not a wobble.</text>
+      <text x="18" y="86">Flight lift from pass 60 is kept.</text>
+      <text x="18" y="108">Arm follows the pickaxe; pickaxe stays in hand.</text>
+      <text x="12" y="198" fill="#9aa4b2">head dips on each foot contact while running</text>
+    </g>
+<text x="24" y="320" fill="#ffd27a" font-family="Arial, sans-serif" font-size="12">Look for: the pick head dips slightly on each run foot contact while the flight lift still reads.</text>  </g>
+</svg>

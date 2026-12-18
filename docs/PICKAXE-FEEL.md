@@ -815,6 +815,153 @@ second read, random rotation, sound with effect, Z offset), and the MiningSystem
 10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
     click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
 
+## Pass 61 feel and look pass (18 Dec 2026)
+
+Pass 61 adds 12 small feel/look changes on top of passes 54-60, with a proof frame for each
+visible change and a look check against how the pickaxe is supposed to look. Changes are in
+byte-identical BETA and map copies of `PickaxeCarry.luau`, `PickaxeJuice.luau` and
+`PickaxeJuiceClient.luau`. It keeps the known-good base hold, the v794-base carry build and
+the arm-follow fix, R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15, and no
+movement changes. TEST ONLY, 0 Studio Play frames, no save, no publish. Fix commit `baf630aa3`.
+
+### Base check first (known-good v794-base carry build and pre-feel movement)
+
+- `scripts/test/test_pickaxe_feel_pass61_base.py` runs first and passes (`Ran 3 tests`, `OK`):
+  - the six `baseline/pickaxe-v794` scripts checked are unchanged (`shared/Pickaxe.luau`
+    `3ede88cba891...`, `PickaxeJuice`, `PickaxeSwing`, `PickaxeClip`, `client/PickaxeClient`
+    and `PickaxeJuiceClient`), and `PickaxeCarry` is still absent from the v794 snapshot as its
+    README says (it was added later);
+  - the pre-feel movement files (`MoveFeel`, `MoveStride`, `MovePoseRunner`, `Locomotion`,
+    `StancePoseRunner`, `PlayerMoves`, `MovePose`, `MoveClip`, `MovementClips`) still match the
+    `2e66876ad` hashes; protected `Pickaxe.luau` is unchanged (`153f021c...`, 18367 bytes,
+    BETA=map);
+  - the arm-follow fix `2d14acdb3` stays intact (descendant R6 shoulder lookup, canonical
+    stock R6 C0/C1, grip restore when the shoulder is absent, Carry `+13`, late grip retry,
+    Swing canonical anchor);
+  - pickaxe hold constants are unchanged (`CARRY_OFFSET`, `CARRY_HEAD_DIR`, `SHOULDER_GRIP`,
+    `SHOULDER_HEAD_DIR`, `SHOULDER_PIVOT`, `SHOULDER_ARM_LENGTH = 1.4115`); the stock R6 rest
+    hand reaches the grip line;
+  - clip rules stay locked (20 frames, 30 fps, contact frame 7, three-swing pattern, R6
+    `Right Shoulder`, `trail = false`, `aura = false`, `flash = false`, `slashSeconds = 1.0`);
+  - BETA and map copies of the three changed files are byte-identical.
+- Focused pre-feel movement tests `test_move_pose`, `test_move_stride`, `test_move_pose_runner`,
+  `test_locomotion_owner` -> `Ran 62 tests`, `OK`.
+
+### Shoulder rest (PickaxeCarry.luau, `FEEL_PASS_61 = 61`)
+
+Five additive, guarded terms in `feelPose`; carry still never gates on movement state, the
+right hand stays on the grip and the shaft stays on the shoulder.
+
+- Idle: `IDLE_REST_TILT = 0.006` at `IDLE_REST_TILT_RATE = 0.33` Hz adds a slow `headBack` tilt
+  on top of roll, nod, twist, sway, breathe, drift and pulse
+  (`headBack = headBack + math.sin(t * 0.33) * 0.006 * carryWeight * driftCut`).
+- Walk: `WALK_REST_BEND = 0.007` bends the rest slightly with each step
+  (`bend = bend + walkWave * 0.007 * pace * carryWeight`).
+- Run: `RUN_REST_NOD = 0.007` nods the pick head down a touch on each foot contact
+  (`headLift = headLift - math.max(0, -sprintWave) * 0.007 * run * carryWeight`).
+- Jump: `AIR_REST_BACK = 0.010` shifts the shaft slightly back in the air
+  (`back = back - air * 0.010 * carryWeight`).
+- Landing: `LAND_REST_SIDE = 0.008` settles the head slightly to the side
+  (`side = side + math.sin(land * pi) * 0.008 * carryWeight`).
+
+### Lingering slash (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `slashCoreWhite = 0.05`: the core band mixes 5% toward color `255,248,232` so the slash core
+  reads clean on dark mine rock.
+- `slashCenterLift = 0.02`: the centre of the crescent lifts a touch more as it lingers
+  (`arc.CFrame += Vector3.new(0, bendBand * 0.02, 0)` on top of `slashBend`).
+- `slashTailGlow = 0.05`: the trailing tail lowers transparency by `(1 - t) * 0.05`, so it stays
+  visible a little longer before it fades in the same `slashSeconds = 1.0`.
+
+The arc still fades out, draws once per swing and adds no Trail, Aura or Attachment. The
+20-frame, 30 fps clip and contact frame 7 are unchanged.
+
+### Impact on seams and ore nodes (PickaxeJuice.luau, PickaxeJuiceClient.luau)
+
+- `weakSpotGrow = 0.05`: from hit 2 the pooled `HG_HitWeakSpot` grows 5% per later hit (cap +20%,
+  four later hits) so the shine reads stronger toward the break; it still hides on the breaking
+  blow.
+- `weakSpotTint = 0.12`: the weak-spot colour mixes 12% toward the seam/ore hit colour, so ore
+  leans warm gold while a seam stays near white-warm. Visual only: no damage, seam health or
+  protected `Pickaxe.luau` change.
+- `breakDustLift = 0.10` (already in CONFIG, now read): break dust puffs start 0.10 studs higher
+  before drifting out, and each pooled `HG_HitDust` part now resets to `PARK` and size `0.22`
+  after the 0.42 s fade instead of staying parked at the drifted point.
+- `breakShadeDrop = 0.06`: the dark pooled `HG_BreakShade` sinks 0.06 studs while it collapses
+  height first (60% of the 0.20 s) then width (40%) over the same `breakShadeSeconds = 0.20`.
+
+Existing layers stay: star flash, forked fresh crack, shockwave ring, dust, falling sparks and
+chips, impact frames, layered hit sound and the breaking-blow low knock from pass 58; ore keeps
+its warmer 1.15x crack/star/ring read. Old bloom ball stays off (`flash = false`); camera shake
+stays opt-in through `/shake`. New print: `[Juice] feel pass 61 ready: shoulder rest
+tilt/bend/nod/back/side, slash core white/center lift/tail glow, weak spot grow/tint, break dust
+lift and shade drop`.
+
+### Captures and look check (`captures/pickaxe-feel-pass61/`)
+
+- One proof frame per visible change: `frames/r01-idle-tilt/frame.svg` .. `frames/r12-break-shade-drop/frame.svg`;
+  Each frame folder has `frame.svg` and `note.md` (what to look for and whether it looks right or is off); `NOTES.md` lists them all. `look-check.svg` and `LOOK-CHECK.md`
+  compare the look with `docs/PICKAXE-SHAPE.md` and the tier look table.
+- Flagged weird items (full text in `LOOK-CHECK.md`): (1) all eight tiers share one CC0
+  silhouette because `steel`, `titanium`, `obsidian` and `void` are Option A copies of `starter`
+  pending Option C re-exports; (2) obsidian and uranium use `flat = true` and remove the cloned
+  `SurfaceAppearance` (flat `Slate` + trim, no colour map); (3) the CC0 mesh is thin from the
+  edge (0.285 studs after fit); (4) `breakDustLift` was unused and pooled break dust parts were
+  left at the drift point, both fixed in round 11; (5) on a breaking blow `breakDust` reuses the
+  dust slots just set by `impactDust`, so the plain impact puffs are replaced by the four break
+  puffs (existing pass 60 behaviour, left unchanged).
+- The frames are source-based SVG mockups, not live Studio Play screenshots; this VM has no
+  Studio bridge. Live look is still owed on TahaLaptop. The BETA map mine, seams, mine lighting,
+  mine mouth and seam colours were not touched, tested, inspected or walked.
+
+### Research note
+
+`docs/PICKAXE-FEEL-RESEARCH.md` adds the pass 61 fit notes (weak spot reads stronger as mining
+continues, dark-rock slash readability, weight cues on run contact and landing, grounded break
+shadow). The Forge/Metheria/ParticleFX sources are the same ones cited in passes 54-60; no new
+claim or URL was added.
+
+### Tests run for pass 61 (repo side, TEST ONLY)
+
+- Failing-first on the 12 new pass 61 tests before applying the patch:
+  `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass61_round*.py'` ->
+  `Ran 12 tests`, `FAILED (failures=12)`.
+- After fix: `python3 -m unittest discover -s scripts/test -p 'test_pickaxe_feel_pass61_*.py'`
+  -> `Ran 15 tests`, `OK` (base + 12 rounds).
+- Focused pickaxe suite `python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -q`:
+  `Ran 1551 tests`, `OK (skipped=211)`.
+- Pre-feel movement `test_move_pose`, `test_move_stride`, `test_move_pose_runner`,
+  `test_locomotion_owner`: `Ran 62 tests`, `OK`.
+- BETA and map copies byte-identical with `cmp`; 13 `pickaxe feel pass 61` `TEST ONLY` ledger
+  rows; one Central-time `FROM: BUCK` heading on `BOARD-BUFFY.md`; logs and frames under
+  `captures/pickaxe-feel-pass61/`. Luau binary was not on this VM, so no analyzer run; proof is
+  Python source checks plus `cmp`.
+
+### Play check for pass 61 by eye (owed on TahaLaptop)
+
+1. Hold each tier in the right fist and on the shoulder rest. The pickaxe is upright in the
+   right hand, head above and forward while swinging, shaft on the right shoulder top on rest.
+   Check the flagged weird items: same silhouette for all eight tiers, flat Slate on obsidian
+   and uranium, thin CC0 edge from the side.
+2. Idle: the pick head adds a slow tilt on top of roll, nod, twist, sway, breathe, drift and
+   pulse; it stays on the shoulder.
+3. Walk: the shaft bends slightly forward/back with each step while the head stays planted.
+4. Run: the head nods a little on each foot contact; the flight lift still reads.
+5. Jump and land: the shaft sits slightly back in the air; the head settles slightly to the side
+   on landing and returns to rest.
+6. Swing as down, left and right: the slash core reads a little whiter, the crescent bows a
+   little higher through the middle and the tail stays visible a moment longer; still about one
+   second, once per swing, no Trail/Aura/Attachment.
+7. Mine a seam: the weak-spot shine shows from hit 2, grows a little on later hits, stays near
+   white-warm, and hides on the breaking blow. It is visual only.
+8. Hit an ore node: the weak spot leans warm gold; the warm gold 1.15x star/crack/ring read still
+   stands out from a seam hit.
+9. Break a seam or node: break dust rises slightly before drifting out; the dark shade sinks a
+   touch while it collapses height first then width over about 0.2 s; the pooled parts reset out
+   of sight.
+10. R6 check: stock R6 only, joint `C0` only, no `Right Shoulder.Transform`, no R15; one hit per
+    click; bare hand refused; old bloom flash off; camera shake only with `/shake`.
+
 ## Pass 60 feel and look pass (18 Dec 2026)
 
 Pass 60 adds 12 small feel/look changes on top of passes 54-59, plus two research ideas, in

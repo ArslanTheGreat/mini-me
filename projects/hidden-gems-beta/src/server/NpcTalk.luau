@@ -425,7 +425,14 @@ local function nameFor(model): string
 	if label == "" then
 		return NpcTalk.PROMPT
 	end
-	return titleName(label)
+	-- Pass 34 round 11: guard the titleName call inside pcall.
+	local okTitle, titled = pcall(function()
+		return titleName(label)
+	end)
+	if okTitle and type(titled) == "string" and titled ~= "" then
+		return titled
+	end
+	return label
 end
 
 local function lastLineFor(model)
@@ -999,8 +1006,22 @@ function NpcTalk.start()
 						if not okRemote or not isRemote then
 							return
 						end
-						local displayName = nameFor(model)
-						local said = lastLineFor(model)
+						-- Pass 34 round 08: guard the nameFor call inside pcall.
+						local okDisplay, displayName = pcall(function()
+							local displayName = nameFor(model)
+							return displayName
+						end)
+						if not okDisplay or type(displayName) ~= "string" or displayName == "" then
+							displayName = NpcTalk.PROMPT
+						end
+						-- Pass 34 round 09: guard the lastLineFor call inside pcall.
+						local okSaid, said = pcall(function()
+							local said = lastLineFor(model)
+							return said
+						end)
+						if not okSaid then
+							said = nil
+						end
 						local previous = last[player]
 						local now = os.clock()
 						-- Pass 12 round 9: a corrupt stored press time is not a recent second press.
@@ -1168,8 +1189,11 @@ function NpcTalk.start()
 	end)
 	NpcTalk.dressed = dressed
 	started = true
-	print(string.format("[NpcTalk] %d people have a Talk prompt, %d prompts made, %d lines at most",
-		dressed, prompts, NpcTalk.MAX_LINES))
+	-- Pass 34 round 10: guard the start log print inside pcall.
+	pcall(function()
+		print(string.format("[NpcTalk] %d people have a Talk prompt, %d prompts made, %d lines at most",
+			dressed, prompts, NpcTalk.MAX_LINES))
+	end)
 	return dressed
 end
 

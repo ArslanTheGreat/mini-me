@@ -80,6 +80,9 @@ function Vault.start()
 	floorY = attrNumber(vaultTier, "FloorY", floorY)
 	local seams = {}
 	local function gather(inst)
+		if typeof(inst) ~= "Instance" then
+			return
+		end
 		for _, d in ipairs(inst:GetDescendants()) do
 			if d:IsA("BasePart") then
 				table.insert(seams, d)

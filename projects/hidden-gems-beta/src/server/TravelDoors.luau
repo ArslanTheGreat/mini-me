@@ -674,6 +674,9 @@ local function finish(player: Player, door, reason: string, token: number?)
 	if typeof(player) ~= "Instance" or type(door) ~= "table" or type(reason) ~= "string" then
 		return
 	end
+	if type(door.name) ~= "string" or type(Places[door.key]) ~= "number" then
+		return
+	end
 	if token and tokens[player] ~= token then
 		return
 	end
@@ -689,6 +692,9 @@ local attempt
 
 local function succeed(player: Player, door, token: number?)
 	if typeof(player) ~= "Instance" or type(door) ~= "table" then
+		return
+	end
+	if type(door.name) ~= "string" or type(Places[door.key]) ~= "number" then
 		return
 	end
 	local myToken = token or tokens[player]
@@ -709,6 +715,9 @@ end
 
 function attempt(player: Player, door, count: number, options: TeleportOptions?, token: number?)
 	if typeof(player) ~= "Instance" or type(door) ~= "table" then
+		return
+	end
+	if type(door.key) ~= "string" or type(Places[door.key]) ~= "number" then
 		return
 	end
 	local myToken = token or tokens[player]

@@ -411,7 +411,10 @@ local function cacheDoors()
 		return workspace:GetDescendants()
 	end)
 	if not okList or type(list) ~= "table" then
-		print(string.format("[Folk] %d doorways on record", #doors))
+		-- Pass 34 round 06: guard the door log print inside pcall.
+		pcall(function()
+			print(string.format("[Folk] %d doorways on record", #doors))
+		end)
 		return
 	end
 	for _, d in ipairs(list) do
@@ -436,12 +439,18 @@ local function cacheDoors()
 					return label
 				end)
 				if okLower and type(label) == "string" and string.find(label, "door", 1, true) then
-					table.insert(doors, d)
+					-- Pass 34 round 07: guard the door insert inside pcall.
+					pcall(function()
+						table.insert(doors, d)
+					end)
 				end
 			end
 		end
 	end
-	print(string.format("[Folk] %d doorways on record", #doors))
+	-- Pass 34 round 06: guard the door log print inside pcall.
+	pcall(function()
+		print(string.format("[Folk] %d doorways on record", #doors))
+	end)
 end
 
 local function nearestDoorway(pos: Vector3): (string, number)
@@ -503,7 +512,14 @@ local function clearOfDoors(x: number, z: number): boolean
 					return pos.X, pos.Z, size.X, size.Z
 				end)
 				if okFields then
-					local dx, dz = px - x, pz - z
+					-- Pass 34 round 05: guard the delta subtraction inside pcall.
+					local okDelta, dx, dz = pcall(function()
+						local dx, dz = px - x, pz - z
+						return dx, dz
+					end)
+					if not okDelta then
+						dx, dz = nil, nil
+					end
 					local span = nil
 					if type(sx) == "number" and type(sz) == "number" then
 						span = math.max(sx, sz)
