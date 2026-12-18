@@ -203,7 +203,7 @@ function Landing.landed(player, character, speedDown)
 	if not Landing.CFG.on then
 		return nil
 	end
-	if not character or typeof(character) ~= "Instance" then
+	if typeof(player) ~= "Instance" then return nil end; if not character or typeof(character) ~= "Instance" then
 		return nil
 	end
 	local tier = Landing.classify(speedDown)

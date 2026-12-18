@@ -266,8 +266,8 @@ function MoveClip.upgradePose(name: string, p: number, dir)
 	local liftRight = math.max(0, math.sin(tau * u + math.pi / 2))
 	local r = math.rad
 	local lean = n.lean * amount
-	local speed = tonumber(dir and dir.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
-	local lat = math.clamp(tonumber(dir and dir.lat) or 0, -1, 1); if lat ~= lat or math.abs(lat) == math.huge then lat = 0 end
+	if dir then if type(dir.speed) ~= "number" and type(dir.speed) ~= "string" then dir.speed = 0 end end; local speed = tonumber(dir and dir.speed) or 0; if speed ~= speed or math.abs(speed) == math.huge then speed = 0 end
+	if dir then if type(dir.lat) ~= "number" and type(dir.lat) ~= "string" then dir.lat = 0 end end; local lat = math.clamp(tonumber(dir and dir.lat) or 0, -1, 1); if lat ~= lat or math.abs(lat) == math.huge then lat = 0 end
 	-- The outward/inward angle A: +A on the leading hip Z (outward), -A on the trailing hip Z (inward).
 	local A = MoveClip.sideAngle(lat, speed) * amount
 	local hipX = n.hip * swing * amount
