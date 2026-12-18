@@ -731,7 +731,14 @@ function TownFolk.start()
 	end
 
 	local humans = 0
-	for _, d in ipairs(holder:GetDescendants()) do
+	-- Pass 22 round 18: guard the holder descendant scan inside pcall.
+	local okList, list = pcall(function()
+		return holder:GetDescendants()
+	end)
+	if not okList or type(list) ~= "table" then
+		list = {}
+	end
+	for _, d in ipairs(list) do
 		-- Pass 17 round 6: guard the Humanoid count IsA check inside pcall.
 		local okHuman, isHuman = pcall(function()
 			return d:IsA("Humanoid")
@@ -740,7 +747,7 @@ function TownFolk.start()
 			humans += 1
 		end
 	end
-	print(string.format("[Folk] %d people built on stock R6, %d Humanoids, %d parts", built, humans, #holder:GetDescendants()))
+	print(string.format("[Folk] %d people built on stock R6, %d Humanoids, %d parts", built, humans, #list))
 end
 
 TownFolk.FOLK = FOLK

@@ -1,0 +1,17 @@
+{
+  "pass": 22,
+  "round": 20,
+  "title": "DeepWell.buildGirl keeps the first dialog line a string",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "58557454a",
+  "test_file": "scripts/test/test_npc_pass22_round20.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/DeepWell.luau",
+    "projects/hidden-gems/Server/DeepWell.luau",
+    "scripts/test/test_npc_pass22_round20.py"
+  ]
+}

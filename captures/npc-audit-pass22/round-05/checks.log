@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_place_layout_pcall (scripts.test.test_npc_pass22_round05.NpcPass22Round05.test_place_layout_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\scripts\test\test_npc_pass22_round05.py", line 13, in test_place_layout_pcall
+    self.assertIn("local okRect, r = pcall(function() return HudLayout.talkBox(vp) end)", flat, path)
+AssertionError: 'local okRect, r = pcall(function() return HudLayout.talkBox(vp) end)' not found in 'local function place() if not box then return end local vp = viewport() local r = HudLayout.talkBox(vp) box.Position = UDim2.fromOffset(r.x, r.y) box.Size = UDim2.fromOffset(r.w, r.h) box:SetAttribute("TalkRect", string.format("%d,%d,%d,%d", r.x, r.y, r.w, r.h)) end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.111s
+
+OK
+
+REGRESSION:
+...ssssssssssss.................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 432 tests in 7.452s
+
+OK (skipped=12)

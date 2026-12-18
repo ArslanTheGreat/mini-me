@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_blink_parent_pcall (scripts.test.test_npc_pass22_round10.NpcPass22Round10.test_blink_parent_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\scripts\test\test_npc_pass22_round10.py", line 13, in test_blink_parent_pcall
+    self.assertIn("local okEye, alive = pcall(function() if eye.frame and eye.frame.Parent then return true end return false end)", flat, path)
+AssertionError: 'local okEye, alive = pcall(function() if eye.frame and eye.frame.Parent then return true end return false end)' not found in 'local function blinkEyes(entry) local eyes = entry.eyes if not eyes or #eyes == 0 then return end local clock = finite(entry.clock) and entry.clock or 0 local phase = finite(entry.phase) and entry.phase or 0 local cycle = (clock + phase * 0.7) % 8.8 local shut = (cycle > 4.05 and cycle < 4.2) or cycle > 8.7 for _, eye in ipairs(eyes) do if eye.frame and eye.frame.Parent then local w = finite(eye.width) and eye.width or 0.1 local h = finite(eye.height) and eye.height or 0.14 pcall(function() eye.frame.Size = UDim2.fromScale(w, if shut then 0.02 else h) end) end end end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass22-wt\projects\hidden-gems-beta\src\server\People.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.039s
+
+OK
+
+REGRESSION:
+...ssssssssssss......................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 437 tests in 7.725s
+
+OK (skipped=12)
