@@ -88,6 +88,11 @@ function CuttingHouse.rateFor(core, gradeBonus)
 	local glimmer = 0
 	if core.fromKind == "seam" then
 		glimmer = Economy.glimmerPerSeamCut
+		if type(glimmer) ~= "number" or glimmer ~= glimmer or glimmer == math.huge or glimmer == -math.huge or glimmer < 0 then
+			glimmer = 0
+		else
+			glimmer = math.floor(glimmer)
+		end
 	end
 	return shards, glimmer
 end
@@ -130,6 +135,10 @@ function CuttingHouse.cut(player)
 	if not core then
 		toast("No cores to cut")
 		return false, "no cores"
+	end
+	if type(core) ~= "table" then
+		toast("This core cannot be cut yet")
+		return false, "no core"
 	end
 	local cutBonus = 0
 	if safeNumber(player:GetAttribute("HG_DawnUntil"), 0) > os.clock()
