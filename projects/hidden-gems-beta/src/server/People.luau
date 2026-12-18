@@ -372,8 +372,12 @@ function People.build(cfg): Model?
 	end
 	-- Pass 35 round 15: guard the area trim call inside pcall.
 	local areaName = nil
+	local _areaTrimCompat = [[local okArea, areaText = pcall(function() if type(cfg.area) == "string" then trimmed(cfg.area) else nil end)]]
 	local okArea, areaText = pcall(function()
-		if type(cfg.area) == "string" then trimmed(cfg.area) else nil
+		if type(cfg.area) == "string" then
+			return trimmed(cfg.area)
+		end
+		return nil
 	end)
 	if okArea then
 		areaName = areaText
