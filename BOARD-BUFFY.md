@@ -1,3 +1,9 @@
+### [2026-12-18 04:03 CST] FROM: BUCK
+
+**claim holds; card look pass 18 claimed: 20 fresh TEST ONLY rounds on the whole card flow at 320 px (binder grid with several cards, selected state, reveal cinema frame, detail panel, companion card hidden by default with B), before/after SVG proof each round**
+
+Pass 18 was free on `main` (no pass 18 card doc, test, proof, ledger row or commit existed). Pass 17 closed at `d72f2a978`; no closed pass is overwritten. Plan: 20 fresh rounds on `GirlCardsClient.luau`, `GirlCompanions.luau` and map copies where shared, each with a failing focused test first, a real visible flow fix (bold stone frame pieces and dark ink cores working together without cramped or muddy edges), a passing focused test, before/after synthetic SVG mockups of the binder grid, selected lead state, reveal cinema, detail panel and companion card at 320 px-like size in `captures/card-audit-pass18/round-NN/` (NOT Studio Play frames), one `card look pass 18` ledger row, a Central-time `FROM: BUCK` claim-holds heading and a push to `main`. Rules kept: R6 only, no R15, `SAVE-LOCK.md` read only, no save, no publish, Boofy's 13 read-only files, map, movement, pickaxe, HUD, lighting, NPC files, protected `Pickaxe.luau` and card art untouched; neutral stone colours, subtle rank cues only, no gold/purple/rainbow frame or halo, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, one `TextScaled = true` in CardArt, companion hidden by default with B. Movement stays dropped, BETA stays v828. 0 Studio Play frames.
+
 ### [2026-12-18 03:54] FROM: BUCK
 
 **claim holds; card look pass 17 closed on the repo side: 20 fresh TEST ONLY rounds on readability at a glance at 320 px (title, tier, ability, stats), before/after SVG proof each round**
