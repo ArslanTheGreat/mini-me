@@ -368,7 +368,11 @@ local function nearestDoorway(pos: Vector3): (string, number)
 	end
 	if type(px) == "number" and type(pz) == "number" and finite(px) and finite(pz) then
 		for _, d in ipairs(doors) do
-			if d and d.Parent then
+			-- Pass 16 round 5: guard the door Parent read inside pcall.
+			local okParent, alive = pcall(function()
+				return d.Parent
+			end)
+			if okParent and alive then
 				-- Pass 14 round 7: read the door Position inside pcall so a malformed door is skipped.
 				local okPos, here = pcall(function()
 					return d.Position
@@ -394,7 +398,11 @@ local function clearOfDoors(x: number, z: number): boolean
 		return false
 	end
 	for _, d in ipairs(doors) do
-		if d and d.Parent then
+		-- Pass 16 round 6: guard the door Parent read inside pcall.
+		local okParent, alive = pcall(function()
+			return d.Parent
+		end)
+		if okParent and alive then
 			-- Pass 12 round 7: read Position and Size inside pcall so a malformed door is skipped.
 			local ok, pos, size = pcall(function()
 				return d.Position, d.Size
