@@ -55,3 +55,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round06.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: street pool hosts missing from the floor check; pass 8 round 16 only guarded the folder existence in check.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - UltimateCinema Cinema.play guards a non-table opts
+
+- **Fault / gap:** `play` did `opts = opts or {}` then read `opts.seconds`, so `Cinema.play(5)` or a string errored before the playing and root checks instead of running with the default cinematic values.
+- **Fix:** Normalized `opts` to `{}` when `type(opts) ~= "table"` before reading `opts.seconds`, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round07.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: non-table opts guard; pass 8 round 7 only fixed the seconds clamp and pass 9 round 11 only fixed the playing flag reset.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

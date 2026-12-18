@@ -34,6 +34,9 @@ end
 -- opts: { seconds, name, family }. Returns true when the move started.
 function Cinema.play(opts: any): boolean
 	opts = opts or {}
+	if type(opts) ~= "table" then
+		opts = {}
+	end
 	local seconds = tonumber(opts.seconds) or Cinema.SECONDS
 	if seconds ~= seconds or seconds == math.huge or seconds == -math.huge or seconds <= 0 or seconds > 20 then
 		seconds = Cinema.SECONDS
