@@ -111,3 +111,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round13.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: duplicate start guard; passes 1-9 only fixed prompts, arrival positions and place ids.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - RusticFinish Finish.start is idempotent and resets its part counter
+
+- **Fault / gap:** A second `Finish.start` rebuilt every dome cap, plant plate and climb brace on top of the first pass and reported the running total of new parts instead of that pass's count.
+- **Fix:** Added a module `started` flag checked at the top of `Finish.start` and `added = 0` before the dome, sweep and climb passes, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round14.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: duplicate finish pass and cumulative `added`; passes 1-9 never touched RusticFinish.
+- **Proof:** TEST ONLY, 0 Studio Play frames.

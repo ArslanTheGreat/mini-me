@@ -26,6 +26,7 @@ local P = {
 
 local folder = nil
 local added = 0
+local started = false
 
 local function part(name, cf, size, colour, material, collide)
 	local p = Instance.new("Part")
@@ -230,6 +231,11 @@ function Finish.climb()
 end
 
 function Finish.start()
+	if started then
+		return
+	end
+	started = true
+	added = 0
 	local old = workspace:FindFirstChild("HG_RusticFinish")
 	if old then
 		old:Destroy()
