@@ -1,14 +1,16 @@
-"""Pass 31 round 02: Title lip cap right."""
+"""Pass 31 round 02: Ability plate rail right."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass31_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, ART, MAP_ART, 'Title lip cap right', '\tlocal titleLipCapRight = frame(root, "Title lip cap right", UDim2.fromOffset(88, 7), UDim2.fromOffset(1, 1), FRAME_RIM)\n\ttitleLipCapRight.BackgroundTransparency = 0.6\n\ttitleLipCapRight.ZIndex = 2', 'local titleLip = frame(root, "Title lip"', 'local titleAccent = frame(root, "Title accent"')
+        check_pin(self, ART, MAP_ART, 'Ability plate rail right', '\tlocal abilityPlateRailRight = frame(abilityPlate, "Ability plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)\n\tabilityPlateRailRight.BackgroundTransparency = 0.65\n\tabilityPlateRailRight.ZIndex = 5', '\tabilityPlateRailLeft.ZIndex = 5', '\tlocal abilityRule = frame')
 
 
 if __name__ == "__main__":

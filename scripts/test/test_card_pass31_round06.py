@@ -1,14 +1,16 @@
-"""Pass 31 round 06: Mount lip right."""
+"""Pass 31 round 06: Page pill corner top right."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass31_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Mount lip cap right', '\t\t\t\tlocal mountLipCapRight = Instance.new("Frame")\n\t\t\t\tmountLipCapRight.Name = "Mount lip cap right"\n\t\t\t\tmountLipCapRight.Position = UDim2.new(1, -2, 0, 0)\n\t\t\t\tmountLipCapRight.Size = UDim2.fromOffset(2, 2)\n\t\t\t\tmountLipCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\t\t\t\tmountLipCapRight.BackgroundTransparency = 0.50\n\t\t\t\tmountLipCapRight.BorderSizePixel = 0\n\t\t\t\tmountLipCapRight.ZIndex = 1\n\t\t\t\tmountLipCapRight.Parent = mount', 'mountLip.Parent = mount', 'local mountRail = Instance.new("Frame")')
+        check_pin(self, ART, MAP_ART, 'Page pill corner top right', '\tlocal pagePillCornerTopRight = frame(pill, "Page pill corner top right", UDim2.fromScale(0.92, 0.10), UDim2.fromScale(0.03, 0.14), FRAME_RIM)\n\tpagePillCornerTopRight.BackgroundTransparency = 0.6\n\tpagePillCornerTopRight.ZIndex = 4', '\tpagePillCornerTopLeft.ZIndex = 4', '\tlocal pagePillCornerBottomLeft')
 
 
 if __name__ == "__main__":

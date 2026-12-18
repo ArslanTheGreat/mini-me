@@ -1,14 +1,16 @@
-"""Pass 31 round 04: Edge mount lip right."""
+"""Pass 31 round 04: Stat plate rail right."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass31_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Edge mount lip cap right', '\t\tlocal edgeMountLipCapRight = Instance.new("Frame")\n\t\tedgeMountLipCapRight.Name = "Edge mount lip cap right"\n\t\tedgeMountLipCapRight.Position = UDim2.new(1, -2, 0, 0)\n\t\tedgeMountLipCapRight.Size = UDim2.fromOffset(2, 2)\n\t\tedgeMountLipCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\n\t\tedgeMountLipCapRight.BackgroundTransparency = 0.50\n\t\tedgeMountLipCapRight.BorderSizePixel = 0\n\t\tedgeMountLipCapRight.ZIndex = 1\n\t\tedgeMountLipCapRight.Parent = edgeMount', 'edgeMountLip.Parent = edgeMount', 'local edgeMountBase = Instance.new("Frame")')
+        check_pin(self, ART, MAP_ART, 'Stat plate rail right', '\tlocal statPlateRailRight = frame(statPlate, "Stat plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)\n\tstatPlateRailRight.BackgroundTransparency = 0.65\n\tstatPlateRailRight.ZIndex = 5', '\tstatPlateRailLeft.ZIndex = 5', '\tlocal frameFoot = frame')
 
 
 if __name__ == "__main__":

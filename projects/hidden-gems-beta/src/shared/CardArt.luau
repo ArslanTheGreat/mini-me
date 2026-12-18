@@ -1020,6 +1020,12 @@ function CardArt.draw(parent, g, opts)
 	local abilityPlate = frame(root, "Ability plate", UDim2.fromOffset(11, 108), UDim2.fromOffset(74, 11), INK)
 	abilityPlate.BackgroundTransparency = 0.4
 	abilityPlate.ZIndex = 4
+	local abilityPlateRailLeft = frame(abilityPlate, "Ability plate rail left", UDim2.fromScale(0.02, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+	abilityPlateRailLeft.BackgroundTransparency = 0.65
+	abilityPlateRailLeft.ZIndex = 5
+	local abilityPlateRailRight = frame(abilityPlate, "Ability plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+	abilityPlateRailRight.BackgroundTransparency = 0.65
+	abilityPlateRailRight.ZIndex = 5
 	local abilityRule = frame(root, "Ability rule bold", UDim2.fromOffset(10, 120), UDim2.fromOffset(76, 2), Color3.fromRGB(186, 176, 158))
 	abilityRule.BackgroundTransparency = 0.35
 	abilityRule.ZIndex = 5
@@ -1038,6 +1044,12 @@ function CardArt.draw(parent, g, opts)
 	local statPlate = frame(root, "Stat plate", UDim2.fromOffset(11, 122), UDim2.fromOffset(74, 11), INK)
 	statPlate.BackgroundTransparency = 0.4
 	statPlate.ZIndex = 4
+	local statPlateRailLeft = frame(statPlate, "Stat plate rail left", UDim2.fromScale(0.02, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+	statPlateRailLeft.BackgroundTransparency = 0.65
+	statPlateRailLeft.ZIndex = 5
+	local statPlateRailRight = frame(statPlate, "Stat plate rail right", UDim2.fromScale(0.96, 0.14), UDim2.fromScale(0.02, 0.72), FRAME_RIM)
+	statPlateRailRight.BackgroundTransparency = 0.65
+	statPlateRailRight.ZIndex = 5
 	local frameFoot = frame(root, "Frame foot", UDim2.fromOffset(CardArt.FRAME_FOOT.x, CardArt.FRAME_FOOT.y),
 		UDim2.fromOffset(CardArt.FRAME_FOOT.w, CardArt.FRAME_FOOT.h), FRAME_INK)
 	frameFoot.ZIndex = 2
@@ -1591,6 +1603,18 @@ function CardArt.page(parent, g, opts)
 	local pagePillRailRight = frame(pill, "Page pill rail right", UDim2.fromScale(0.93, 0.22), UDim2.fromScale(0.02, 0.58), FRAME_RIM)
 	pagePillRailRight.BackgroundTransparency = 0.65
 	pagePillRailRight.ZIndex = 4
+	local pagePillCornerTopLeft = frame(pill, "Page pill corner top left", UDim2.fromScale(0.05, 0.10), UDim2.fromScale(0.03, 0.14), FRAME_RIM)
+	pagePillCornerTopLeft.BackgroundTransparency = 0.6
+	pagePillCornerTopLeft.ZIndex = 4
+	local pagePillCornerTopRight = frame(pill, "Page pill corner top right", UDim2.fromScale(0.92, 0.10), UDim2.fromScale(0.03, 0.14), FRAME_RIM)
+	pagePillCornerTopRight.BackgroundTransparency = 0.6
+	pagePillCornerTopRight.ZIndex = 4
+	local pagePillCornerBottomLeft = frame(pill, "Page pill corner bottom left", UDim2.fromScale(0.05, 0.78), UDim2.fromScale(0.03, 0.14), FRAME_RIM)
+	pagePillCornerBottomLeft.BackgroundTransparency = 0.6
+	pagePillCornerBottomLeft.ZIndex = 4
+	local pagePillCornerBottomRight = frame(pill, "Page pill corner bottom right", UDim2.fromScale(0.92, 0.78), UDim2.fromScale(0.03, 0.14), FRAME_RIM)
+	pagePillCornerBottomRight.BackgroundTransparency = 0.6
+	pagePillCornerBottomRight.ZIndex = 4
 	local pagePillEdge = frame(page, "Page pill edge", UDim2.fromScale(0.076, 0.222), UDim2.fromScale(0.006, 0.066), Color3.fromRGB(186, 176, 158))
 	pagePillEdge.BackgroundTransparency = 0.5
 	pagePillEdge.ZIndex = 5
@@ -1696,6 +1720,12 @@ function CardArt.page(parent, g, opts)
 	local sentencePlate = frame(page, "Sentence plate", UDim2.fromScale(0.09, 0.35), UDim2.fromScale(0.82, 0.36), INK)
 	sentencePlate.BackgroundTransparency = 0.35
 	sentencePlate.ZIndex = 2
+	local sentencePlateRailLeft = frame(sentencePlate, "Sentence plate rail left", UDim2.fromScale(0.015, 0.12), UDim2.fromScale(0.012, 0.76), FRAME_RIM)
+	sentencePlateRailLeft.BackgroundTransparency = 0.65
+	sentencePlateRailLeft.ZIndex = 3
+	local sentencePlateRailRight = frame(sentencePlate, "Sentence plate rail right", UDim2.fromScale(0.973, 0.12), UDim2.fromScale(0.012, 0.76), FRAME_RIM)
+	sentencePlateRailRight.BackgroundTransparency = 0.65
+	sentencePlateRailRight.ZIndex = 3
 	local sentenceRaw = type(g.ability) == "string" and g.ability or ""
 	local sentenceText = string.gsub(sentenceRaw, "%c+", " ")
 	local sentence = text(page, "Ability sentence", { x = 0.09, y = 0.36, w = 0.82, h = 0.34 }, Enum.Font.BuilderSans,

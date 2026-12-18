@@ -1,14 +1,16 @@
-"""Pass 31 round 10: Binder rule right."""
+"""Pass 31 round 10: Sentence plate rail right."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass31_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Binder rule cap right', 'local binderRuleCapRight = Instance.new("Frame")\nbinderRuleCapRight.Name = "Binder rule cap right"\nbinderRuleCapRight.Position = UDim2.new(1, -3, 0, -1)\nbinderRuleCapRight.Size = UDim2.fromOffset(3, 3)\nbinderRuleCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\nbinderRuleCapRight.BackgroundTransparency = 0.50\nbinderRuleCapRight.BorderSizePixel = 0\nbinderRuleCapRight.ZIndex = 31\nbinderRuleCapRight.Parent = binderRule', 'binderRule.Parent = page', 'local binderBand = Instance.new("Frame")')
+        check_pin(self, ART, MAP_ART, 'Sentence plate rail right', '\tlocal sentencePlateRailRight = frame(sentencePlate, "Sentence plate rail right", UDim2.fromScale(0.973, 0.12), UDim2.fromScale(0.012, 0.76), FRAME_RIM)\n\tsentencePlateRailRight.BackgroundTransparency = 0.65\n\tsentencePlateRailRight.ZIndex = 3', '\tsentencePlateRailLeft.ZIndex = 3', '\tlocal sentenceRaw = type(g.ability)')
 
 
 if __name__ == "__main__":

@@ -1,14 +1,16 @@
-"""Pass 31 round 08: Detail mount rail right."""
+"""Pass 31 round 08: Page pill corner bottom right."""
 from __future__ import annotations
-import sys, unittest
+import re, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_pass31_pin import ROOT, ART, MAP_ART, CLIENT, MAP_CLIENT, COMP, MAP_COMP, check_pin
 
+TESTS = ROOT / 'scripts' / 'test'
+
 
 class T(unittest.TestCase):
     def test_round(self) -> None:
-        check_pin(self, CLIENT, MAP_CLIENT, 'Detail mount rail cap right', 'local detailMountRailCapRight = Instance.new("Frame")\ndetailMountRailCapRight.Name = "Detail mount rail cap right"\ndetailMountRailCapRight.Position = UDim2.new(1, -10, 0, 3)\ndetailMountRailCapRight.Size = UDim2.fromOffset(2, 1)\ndetailMountRailCapRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)\ndetailMountRailCapRight.BackgroundTransparency = 0.60\ndetailMountRailCapRight.BorderSizePixel = 0\ndetailMountRailCapRight.ZIndex = 38\ndetailMountRailCapRight.Parent = detailMount', 'detailMountRail.Parent = detailMount', 'local detailMountBase = Instance.new("Frame")')
+        check_pin(self, ART, MAP_ART, 'Page pill corner bottom right', '\tlocal pagePillCornerBottomRight = frame(pill, "Page pill corner bottom right", UDim2.fromScale(0.92, 0.78), UDim2.fromScale(0.03, 0.14), FRAME_RIM)\n\tpagePillCornerBottomRight.BackgroundTransparency = 0.6\n\tpagePillCornerBottomRight.ZIndex = 4', '\tpagePillCornerBottomLeft.ZIndex = 4', '\tlocal pagePillEdge = frame(page')
 
 
 if __name__ == "__main__":
