@@ -1,0 +1,28 @@
+BEFORE FIX:
+F
+======================================================================
+FAIL: test_givewalkback_talkwalk_pcall (scripts.test.test_npc_pass23_round05.NpcPass23Round05.test_givewalkback_talkwalk_pcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\scripts\test\test_npc_pass23_round05.py", line 13, in test_givewalkback_talkwalk_pcall
+    self.assertIn('pcall(function() box:SetAttribute("TalkWalk", walk) end)', flat, path)
+AssertionError: 'pcall(function() box:SetAttribute("TalkWalk", walk) end)' not found in 'local function giveWalkBack() local hum = humanoid() if type(savedWalk) == "number" and savedWalk == savedWalk and math.abs(savedWalk) ~= math.huge and savedHumanoid and savedHumanoid == hum then local okParent, alive = pcall(function() return hum.Parent end) if okParent and alive then pcall(function() hum.WalkSpeed = savedWalk end) end end savedWalk = nil savedHumanoid = nil if box then local walk = -1 if hum then local okWalk, speed = pcall(function() return hum.WalkSpeed end) if okWalk and type(speed) == "number" and speed == speed and math.abs(speed) ~= math.huge then walk = speed end end box:SetAttribute("TalkWalk", walk) end end' : C:\Users\tahas\OneDrive\Documents\hiddengems\mini-me\.tmp_npc\pass23-wt\projects\hidden-gems-beta\src\client\TalkBox.luau
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+AFTER FIX:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.152s
+
+OK
+
+REGRESSION:
+...ssssssssssss.....................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 452 tests in 8.620s
+
+OK (skipped=12)

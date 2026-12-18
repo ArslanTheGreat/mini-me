@@ -189,7 +189,10 @@ local function stopWalk()
 			hum.WalkSpeed = 0
 		end
 	end)
-	box:SetAttribute("TalkWalk", 0)
+	-- Pass 23 round 04: guard the TalkWalk attribute write inside pcall.
+	pcall(function()
+		box:SetAttribute("TalkWalk", 0)
+	end)
 end
 
 local function giveWalkBack()
@@ -220,7 +223,10 @@ local function giveWalkBack()
 				walk = speed
 			end
 		end
-		box:SetAttribute("TalkWalk", walk)
+		-- Pass 23 round 05: guard the TalkWalk restore attribute write inside pcall.
+		pcall(function()
+			box:SetAttribute("TalkWalk", walk)
+		end)
 	end
 end
 
@@ -231,10 +237,16 @@ function TalkBox.hide()
 	end
 	local wasOpen = box ~= nil and box.Visible
 	if box then
-		box.Visible = false
+		-- Pass 23 round 01: guard the box visibility write on a malformed UI.
+		pcall(function()
+			box.Visible = false
+		end)
 	end
 	if catcher then
-		catcher.Visible = false
+		-- Pass 23 round 01: guard the catcher visibility write on a malformed UI.
+		pcall(function()
+			catcher.Visible = false
+		end)
 	end
 	hideAt = 0
 	-- Tell the server the box was closed by hand, so the next E press opens fresh lines.
@@ -246,12 +258,15 @@ function TalkBox.hide()
 		end
 	end
 	giveWalkBack()
-	box:SetAttribute("TalkOpen", false)
-	box:SetAttribute("TalkLines", 0)
-	box:SetAttribute("TalkWho", "")
-	box:SetAttribute("TalkSpeaker", "")
-	box:SetAttribute("TalkText", "")
-	box:SetAttribute("TalkClear", false)
+	-- Pass 23 round 02: guard the talk box attribute clears on a malformed box.
+	pcall(function()
+		box:SetAttribute("TalkOpen", false)
+		box:SetAttribute("TalkLines", 0)
+		box:SetAttribute("TalkWho", "")
+		box:SetAttribute("TalkSpeaker", "")
+		box:SetAttribute("TalkText", "")
+		box:SetAttribute("TalkClear", false)
+	end)
 	if who then
 		-- Pass 22 round 02: guard clearing the speaker and rows on a malformed label.
 		pcall(function()
@@ -438,8 +453,13 @@ function TalkBox.say(name, lines)
 		end)
 	end
 	place()
-	box.Visible = true
-	catcher.Visible = true
+	-- Pass 23 round 03: guard showing the box and catcher on a malformed UI.
+	pcall(function()
+		box.Visible = true
+	end)
+	pcall(function()
+		catcher.Visible = true
+	end)
 	hideAt = os.clock() + IDLE_SECONDS
 	stopWalk()
 	box:SetAttribute("TalkOpen", true)
@@ -635,7 +655,10 @@ local function watch()
 		return not (HudLayout.crosses(mine, bar) or HudLayout.crosses(mine, guide) or HudLayout.crosses(mine, bag))
 	end)
 	if okClear then
-		box:SetAttribute("TalkClear", clear)
+		-- Pass 23 round 06: guard the TalkClear attribute write inside pcall.
+		pcall(function()
+			box:SetAttribute("TalkClear", clear)
+		end)
 	end
 end
 

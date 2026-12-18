@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 6,
+  "title": "TalkBox.watch guards the TalkClear attribute write inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "99e83f365",
+  "test_file": "scripts/test/test_npc_pass23_round06.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/client/TalkBox.luau",
+    "projects/hidden-gems/Client/TalkBox.luau",
+    "scripts/test/test_npc_pass23_round06.py"
+  ]
+}

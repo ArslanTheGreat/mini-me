@@ -1,0 +1,17 @@
+{
+  "pass": 23,
+  "round": 13,
+  "title": "People.stand guards the stander root Anchored write inside pcall",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "99e83f365",
+  "test_file": "scripts/test/test_npc_pass23_round13.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "projects/hidden-gems-beta/src/server/People.luau",
+    "projects/hidden-gems/Server/People.luau",
+    "scripts/test/test_npc_pass23_round13.py"
+  ]
+}
