@@ -203,7 +203,7 @@ function FootIK.start(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	local root = character:FindFirstChild("HumanoidRootPart")
 	local torso = character:FindFirstChild("Torso")
-	if not (humanoid and root and torso) then
+	if not (humanoid and root and torso) or not root:IsA("BasePart") or not torso:IsA("BasePart") then
 		return nil, "no rig"
 	end
 	if humanoid.RigType ~= Enum.HumanoidRigType.R6 then
