@@ -270,7 +270,7 @@ end
 
 -- Pass 10: one place reads the heading yaw ease key, so a rename of the EASE turn key has one site.
 function MovePose.easeHeadingYaw(yaw: number, targetYaw: number, dt: number): number
-	yaw = tonumber(yaw) or 0; if yaw ~= yaw or math.abs(yaw) == math.huge then yaw = 0 end; targetYaw = tonumber(targetYaw) or 0; if targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then targetYaw = 0 end
+	if type(yaw) ~= "number" and type(yaw) ~= "string" then yaw = 0 end; if type(targetYaw) ~= "number" and type(targetYaw) ~= "string" then targetYaw = 0 end; yaw = tonumber(yaw) or 0; if yaw ~= yaw or math.abs(yaw) == math.huge then yaw = 0 end; targetYaw = tonumber(targetYaw) or 0; if targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then targetYaw = 0 end
 	return (yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180
 end
 
@@ -370,7 +370,7 @@ end
 function MovePose.strideFor(speed: number, direction: string?): number
 	local walk = MovePose.WALK_SPEED
 	local sprint = MovePose.SPRINT_SPEED
-	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end
+	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end
 	local stride
 	if s <= walk then
 		stride = MovePose.STRIDE.walk
@@ -394,7 +394,7 @@ end
 -- On a back diagonal the body keeps the camera facing, so the real phase cadence is the lower
 -- along-facing rate MoveStride publishes (pass 3 round 06); this helper is not called there.
 function MovePose.cadenceFor(speed: number, direction: string?): number
-	local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end
+	if type(speed) ~= "number" and type(speed) ~= "string" then speed = 0 end; local s = tonumber(speed) or 0; if s ~= s or math.abs(s) == math.huge then s = 0 end
 	local cycle = MovePose.cycleDistance(s, direction)
 	if cycle <= 0 then
 		return 0
@@ -405,7 +405,7 @@ end
 -- Advance the gait phase by ground distance, not by time: the stance foot then holds at the same world
 -- point whatever the speed does. `distance` is the signed forward distance the body covered this frame.
 function MovePose.gaitPhase(phase: number, distance: number, speed: number, direction: string?): number
-	phase = tonumber(phase) or 0; if phase ~= phase or math.abs(phase) == math.huge then phase = 0 end; distance = tonumber(distance) or 0; if distance ~= distance or math.abs(distance) == math.huge then distance = 0 end; local cycle = MovePose.cycleDistance(speed, direction)
+	if type(phase) ~= "number" and type(phase) ~= "string" then phase = 0 end; if type(distance) ~= "number" and type(distance) ~= "string" then distance = 0 end; phase = tonumber(phase) or 0; if phase ~= phase or math.abs(phase) == math.huge then phase = 0 end; distance = tonumber(distance) or 0; if distance ~= distance or math.abs(distance) == math.huge then distance = 0 end; local cycle = MovePose.cycleDistance(speed, direction)
 	if cycle <= 0 then
 		return phase % 1
 	end
@@ -419,7 +419,7 @@ end
 -- 0..1 lift share.
 function MovePose.footAt(q: number, speed: number, direction: string?)
 	local stride = MovePose.strideFor(speed, direction)
-	local p = tonumber(q) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; p = p % 1
+	if type(q) ~= "number" and type(q) ~= "string" then q = 0 end; local p = tonumber(q) or 0; if p ~= p or math.abs(p) == math.huge then p = 0 end; p = p % 1
 	local stance = MovePose.GAIT.stance
 	local sweep = stride * 0.5
 	local half = sweep * 0.5
@@ -436,7 +436,7 @@ end
 -- A foot offset (studs, positive ahead) as the hip pitch in degrees on the R6 rig.
 function MovePose.hipFor(offset: number): number
 	local reach = MovePose.GAIT.reach
-	local offsetNow = tonumber(offset) or 0; if offsetNow ~= offsetNow or math.abs(offsetNow) == math.huge then offsetNow = 0 end; local k = math.clamp(offsetNow / reach, -1, 1)
+	if type(offset) ~= "number" and type(offset) ~= "string" then offset = 0 end; local offsetNow = tonumber(offset) or 0; if offsetNow ~= offsetNow or math.abs(offsetNow) == math.huge then offsetNow = 0 end; local k = math.clamp(offsetNow / reach, -1, 1)
 	return math.deg(math.asin(k))
 end
 
@@ -461,7 +461,7 @@ MovePose.MAX_SWING_ANGLE = 65.4
 -- move and `lateral` is the body-right part. It is flipped into the forward hemisphere so a
 -- backpedal keeps the forward axis and a back diagonal swings on its diagonal line.
 function MovePose.travelAxis(along: number, lateral: number): (number, number)
-	local f = tonumber(along) or 0; if f ~= f or math.abs(f) == math.huge then f = 0 end
+	if type(along) ~= "number" and type(along) ~= "string" then along = 0 end; if type(lateral) ~= "number" and type(lateral) ~= "string" then lateral = 0 end; local f = tonumber(along) or 0; if f ~= f or math.abs(f) == math.huge then f = 0 end
 	local r = tonumber(lateral) or 0; if r ~= r or math.abs(r) == math.huge then r = 0 end
 	if f < 0 then
 		f = -f
@@ -478,7 +478,7 @@ end
 -- Ease the 2D swing axis toward its target over AXIS_EASE so a direction change does not flip
 -- the feet in one frame.
 function MovePose.axisStep(right: number, forward: number, targetRight: number, targetForward: number, dt: number): (number, number)
-	local r0 = tonumber(right) or 0; if r0 ~= r0 or math.abs(r0) == math.huge then r0 = 0 end
+	if type(right) ~= "number" and type(right) ~= "string" then right = 0 end; if type(forward) ~= "number" and type(forward) ~= "string" then forward = 1 end; if type(targetRight) ~= "number" and type(targetRight) ~= "string" then targetRight = 0 end; if type(targetForward) ~= "number" and type(targetForward) ~= "string" then targetForward = 1 end; local r0 = tonumber(right) or 0; if r0 ~= r0 or math.abs(r0) == math.huge then r0 = 0 end
 	local f0 = tonumber(forward) or 1; if f0 ~= f0 or math.abs(f0) == math.huge then f0 = 1 end
 	local alpha = MovePose.alpha(tonumber(dt) or 0, MovePose.AXIS_EASE)
 	local targetR = tonumber(targetRight) or 0; if targetR ~= targetR or math.abs(targetR) == math.huge then targetR = 0 end
@@ -496,7 +496,7 @@ end
 -- on a backward row so the stance sweep runs the other way. Every driven row advances by the
 -- travel speed, so the back-diagonal cadence is speed / cycleDistance (5.51 walk / 6.47 sprint).
 function MovePose.lockDistance(along: number, magnitude: number): number
-	local hasAlong = tonumber(along) or 0; if hasAlong ~= hasAlong or math.abs(hasAlong) == math.huge then hasAlong = 0 end
+	if type(along) ~= "number" and type(along) ~= "string" then along = 0 end; if type(magnitude) ~= "number" and type(magnitude) ~= "string" then magnitude = 0 end; local hasAlong = tonumber(along) or 0; if hasAlong ~= hasAlong or math.abs(hasAlong) == math.huge then hasAlong = 0 end
 	local mag = tonumber(magnitude) or 0; if mag ~= mag or math.abs(mag) == math.huge then mag = 0 end
 	if hasAlong < 0 then
 		return -math.abs(mag)
@@ -508,7 +508,7 @@ end
 -- back), with the hip pitch on `offset` and the lift share added on top, capped at
 -- MAX_SWING_ANGLE so the swing sole stays inside the 1.03 +/-0.15 clip band on every row.
 function MovePose.legDirection(offset: number, lifted: number, axisRight: number, axisForward: number): (number, number, number)
-	local liftedNow = tonumber(lifted) or 0; if liftedNow ~= liftedNow or math.abs(liftedNow) == math.huge then liftedNow = 0 end; local degrees = MovePose.hipFor(offset) + MovePose.GAIT.lift * liftedNow
+	if type(lifted) ~= "number" and type(lifted) ~= "string" then lifted = 0 end; if type(axisRight) ~= "number" and type(axisRight) ~= "string" then axisRight = 0 end; if type(axisForward) ~= "number" and type(axisForward) ~= "string" then axisForward = 1 end; local liftedNow = tonumber(lifted) or 0; if liftedNow ~= liftedNow or math.abs(liftedNow) == math.huge then liftedNow = 0 end; local degrees = MovePose.hipFor(offset) + MovePose.GAIT.lift * liftedNow
 	local cap = MovePose.MAX_SWING_ANGLE
 	if degrees > cap then
 		degrees = cap
