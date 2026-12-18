@@ -433,7 +433,14 @@ function NpcTalk.start()
 	end
 
 	local dressed, prompts, totalPrompts = 0, 0, 0
-	for _, model in ipairs(workspace:GetDescendants()) do
+	-- Pass 22 round 13: guard the workspace descendant scans inside pcall.
+	local okModels, models = pcall(function()
+		return workspace:GetDescendants()
+	end)
+	if not okModels or type(models) ~= "table" then
+		models = {}
+	end
+	for _, model in ipairs(models) do
 		if isPerson(model) then
 			model:SetAttribute("HG_TalkDressed", true)
 			local prompt = model:FindFirstChild("HG_TalkPrompt")
@@ -590,7 +597,13 @@ function NpcTalk.start()
 		end
 	end
 	local orphans = {}
-	for _, item in ipairs(workspace:GetDescendants()) do
+	local okItems, items = pcall(function()
+		return workspace:GetDescendants()
+	end)
+	if not okItems or type(items) ~= "table" then
+		items = {}
+	end
+	for _, item in ipairs(items) do
 		-- Pass 18 round 18: guard the orphan prompt IsA check inside pcall.
 		local okItem, isPrompt = pcall(function()
 			return item:IsA("ProximityPrompt")
