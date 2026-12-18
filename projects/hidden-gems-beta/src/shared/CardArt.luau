@@ -753,6 +753,9 @@ function CardArt.draw(parent, g, opts)
 	local namePlate = frame(root, "Name plate", UDim2.fromOffset(8, 9), UDim2.fromOffset(80, 27), INK)
 	namePlate.BackgroundTransparency = 0.3
 	namePlate.ZIndex = 2
+	local nameInkPlate = frame(root, "Name ink plate", UDim2.fromOffset(10, 11), UDim2.fromOffset(76, 23), INK)
+	nameInkPlate.BackgroundTransparency = 0.35
+	nameInkPlate.ZIndex = 2
 	local titleEdge = frame(root, "Title edge", UDim2.fromOffset(7, 9), UDim2.fromOffset(3, 26), Color3.fromRGB(186, 176, 158))
 	titleEdge.BackgroundTransparency = 0.25
 	titleEdge.ZIndex = 3
