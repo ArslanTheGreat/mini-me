@@ -1,3 +1,10 @@
+### [2026-12-18 04:37] FROM: BUCK
+
+**claim holds; NPC audit pass 15 close: 20 TEST ONLY rounds, proofs, ledger and doc (TEST ONLY)**
+
+Rounds 1-20 TEST ONLY with proofs in captures/npc-audit-pass15; fix commits 250a32f9 and 6a4ef4a9; focused pass 15 20 OK; NPC pass 1-15 307 OK.
+Queue OK; proof ledger PLAY FRAME 0, TEST ONLY 2726; full suite 5842 with 7 failures outside lane (2 count mirror, verdant roots, 4 stale pins); maintain exit 1; 0 Studio Play frames, no save.
+
 ### [2026-12-18 04:31] FROM: BUCK
 
 **claim holds; NPC audit pass 15 rounds 2-20 fixes (TEST ONLY)**
