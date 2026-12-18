@@ -38,6 +38,10 @@ Pass 33 tests 01, 03-04, 08, 14 pass; movement suite 792 OK; maps byte-identical
 
 R02 Parkour.step state.dir fallback, R13 SprintStamina.seconds value type, R18 Parkour.unit operand types, R19 Parkour.step input.speed type.
 Pass 33 tests 02, 13, 18-19 pass; movement suite 792 OK; maps byte-identical; TEST ONLY, 0 Studio Play frames.
+**claim holds; world pass 11 rounds 14-17: DayCycle, MoodLight, PhotoHelper and QualityClient guards (TEST ONLY)**
+
+Rounds 14-17: heartbeat dt finite/non-negative guard; capLight -inf to 0 with NaN; releaseCamera restores saved prior CameraType; setLow normalizes on to boolean true.
+Tests 14-17 failed first then passed; map copies byte-identical; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 03:31] FROM: BUCK
 
