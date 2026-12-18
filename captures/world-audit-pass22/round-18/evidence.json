@@ -1,0 +1,10 @@
+{
+ "pass": 22,
+ "round": 18,
+ "kind": "TEST ONLY",
+ "commit": "f85a4be87",
+ "test": "scripts/test/test_world_pass22_round18.py",
+ "fix": {
+  "FloorPatch.slab": "FloorPatch.slab accepted a non-finite CFrame, so a patch part was built at a bad position. Now returns nil unless cf is finite."
+ }
+}

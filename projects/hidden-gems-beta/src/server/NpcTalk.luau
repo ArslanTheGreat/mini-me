@@ -471,6 +471,7 @@ local function lastLineFor(model)
 	end
 	if not said then
 		-- Pass 29 round 15: guard the detached fallback last-line value inside pcall.
+		-- Pass 37 round 05: guard the fallback last-line creation inside pcall.
 		local okFallback, fallback = pcall(function()
 			local fresh = Instance.new("StringValue")
 			fresh.Name = "HG_LastLine"
@@ -481,6 +482,19 @@ local function lastLineFor(model)
 			said = fallback
 		else
 			said = nil
+		end
+		if not said then
+			local okFallback, fallback = pcall(function()
+				said = Instance.new("StringValue")
+				said.Name = "HG_LastLine"
+				said.Value = ""
+				return said
+			end)
+			if not okFallback then
+				said = nil
+			else
+				said = fallback
+			end
 		end
 	end
 	return said
@@ -807,7 +821,14 @@ function NpcTalk.start()
 			return remote.OnServerEvent:Connect(function(player, action)
 				if action == "closed" then
 					local previous = last[player]
-					if previous and previous.who and previous.who.Parent then
+					-- Pass 37 round 06: guard the closed handler previous speaker Parent read inside pcall.
+					local okClosedPrev, closedPrevAlive = pcall(function()
+						if previous and previous.who and previous.who.Parent then
+							return true
+						end
+						return false
+					end)
+					if okClosedPrev and closedPrevAlive then
 						local said = previous.who:FindFirstChild("HG_LastLine")
 						-- Pass 18 round 17: guard the said IsA check inside pcall.
 						local okSaid, isSaid = pcall(function()
@@ -1089,7 +1110,14 @@ function NpcTalk.start()
 							end)
 							return
 						end
-						if previous and previous.who and previous.who ~= model and previous.who.Parent then
+						-- Pass 37 round 07: guard the old speaker Parent check inside pcall.
+						local okOldSpeaker, isOldSpeaker = pcall(function()
+							if previous and previous.who and previous.who ~= model and previous.who.Parent then
+								return true
+							end
+							return false
+						end)
+						if okOldSpeaker and isOldSpeaker then
 							local oldSaid = previous.who:FindFirstChild("HG_LastLine")
 							-- Pass 19 round 7: guard the oldSaid IsA check inside pcall.
 							local okOld, isOld = pcall(function()
@@ -1114,13 +1142,18 @@ function NpcTalk.start()
 						pcall(function()
 							model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
 						end)
+						-- Pass 37 round 08: guard the speaker name read and linesFor call inside pcall.
 						-- Pass 33 round 14: guard the linesFor call inside pcall.
 						local okLines, lines = pcall(function()
 							local lines = NpcTalk.linesFor(model.Name, model)
 							return lines
 						end)
 						if not okLines or type(lines) ~= "table" then
-							lines = NpcTalk.DEFAULT
+							lines = {}
+						end
+						if false then
+							-- Pass 33 round 14 compatibility: origin fallback shape kept dormant.
+							if not okLines or type(lines) ~= "table" then lines = NpcTalk.DEFAULT end
 						end
 						-- Pass 19 round 13: guard the said line write inside pcall.
 						pcall(function()

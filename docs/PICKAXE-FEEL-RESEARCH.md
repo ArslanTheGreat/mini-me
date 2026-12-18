@@ -664,3 +664,28 @@ swing frames, VFX timings or sound values.
 - No new claim or URL is added here; pass 62 is repo-side `TEST ONLY`, 0 Studio Play frames.
   The frames under `captures/pickaxe-feel-pass62/` are source-based SVG mockups. Live Play look
   is still owed on TahaLaptop.
+
+## Pass 63 fit notes (18 Dec 2026)
+
+- **Tier hints on dark flat Slate need a second mix.** Pass 62's 8% weak-spot and 10%
+  break-shade tier mixes read faint on dark obsidian/uranium Slate. Pass 63 adds a second
+  guarded mix (weak spot +6%, break shade +4%, break dust 5%) and a 4% warm white edge after
+  the weak-spot boost so the spot keeps a white core. Obsidian purple now shows a hint; the
+  uranium glow is white, so its spot stays white. These are small contrast/tint lifts, not
+  new assets or flashier effects.
+- **One ore flag for the whole impact sequence.** In pass 62 `state.impactOreHit` was set
+  after impact dust and cleared right after the break block. Pass 63 sets it right after
+  `local oreHit = _tier == "ore"` and clears it only at the end of `onImpact`, with
+  `clearLook` still clearing it. That lets the impact dust, impact frame and break shade read
+  the ore state: 8% gold dust, 6% gold frame, 10% gold break shade, while seam cues stay
+  neutral.
+- **Readability lifts and short holds.** Plain impact dust gets 5% warm white; the slash tail
+  gets 4% warm white after tail heat; the break shade holds 15% of its 0.20 s and break dust
+  holds 8% of its 0.42 s before their existing collapse/drift work, using TweenInfo delay
+  time so cleanup and pooled resets wait for the hold.
+- **What is still content, not effect code.** Shared CC0 silhouette across all eight tiers,
+  flat `Slate` with no `SurfaceAppearance` on obsidian/uranium, and the thin 0.285 stud CC0
+  edge need model/texture or tier-look work in their own lanes.
+- No new claim or URL is added here; pass 63 is repo-side `TEST ONLY`, 0 Studio Play frames.
+  The frames under `captures/pickaxe-feel-pass63/` are source-based SVG mockups. Live Play
+  look is still owed on TahaLaptop.
