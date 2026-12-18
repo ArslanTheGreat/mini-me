@@ -291,6 +291,11 @@ function hitCreature(index: number, amount: number, player: Player?, by: string)
 		end
 	end
 	-- a small shove away from the hitter; rooted targets stay held in place
+	-- Pass 35 round 16: a non-number, non-string HG_RootUntil must not be passed to tonumber.
+	local rawRootUntil = c.model:GetAttribute("HG_RootUntil")
+	if type(rawRootUntil) ~= "number" and type(rawRootUntil) ~= "string" then
+		c.model:SetAttribute("HG_RootUntil", 0)
+	end
 	local rootedUntil = tonumber(c.model:GetAttribute("HG_RootUntil")) or 0
 	-- Pass 6 round 12: a NaN root timer must not root a creature forever.
 	if type(rootedUntil) ~= "number" or not (rootedUntil >= 0) then
@@ -592,6 +597,11 @@ local function loopCritter(creature, points: { Vector3 }, speed: number, hover: 
 		while creature.model.Parent do
 			local now = os.clock()
 			local rootUntil = tonumber(creature.model:GetAttribute("HG_RootUntil")) or 0
+			-- Pass 35 round 17: a non-number, non-string HG_RootSlowUntil must not be passed to tonumber.
+			local rawSlowUntil = creature.model:GetAttribute("HG_RootSlowUntil")
+			if type(rawSlowUntil) ~= "number" and type(rawSlowUntil) ~= "string" then
+				creature.model:SetAttribute("HG_RootSlowUntil", 0)
+			end
 			local slowUntil = tonumber(creature.model:GetAttribute("HG_RootSlowUntil")) or 0
 			-- Pass 22 round 8: a non-finite slow timer must not hold the creature slow forever.
 			if not slowUntil or slowUntil ~= slowUntil or math.abs(slowUntil) == math.huge then

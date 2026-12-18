@@ -1,5 +1,12 @@
 ### [2026-12-18 03:31] FROM: BUCK
 
+**claim holds; pickaxe audit pass 35 rounds 13-17: ToolUse cooldown and bandage health, MineLife root timer raw guards (TEST ONLY)**
+
+onUse guards raw Cooldown, bandage guards raw Health and MaxHealth, hitCreature guards raw HG_RootUntil, loopCritter guards raw HG_RootSlowUntil; tests 13-17 failed first then passed, map copies byte-identical.
+TEST ONLY, 0 done, 0 Studio Play frames.
+
+### [2026-12-18 03:31] FROM: BUCK
+
 **claim holds; pickaxe audit pass 35 rounds 2-12: PickaxeCarry stage, idle rate and rhythm entry guards (TEST ONLY)**
 
 swingDropFor, swingLeanFor, leanBlendFor, leanDepthFor, leanReturnFor, swingLiftFor, swingLiftBlendFor, liftDepthFor, liftReturnFor refuse a non-number stage; idleLift guards raw IDLE_RATE and rhythmFor guards raw RHYTHM_RELEASE rows; tests 02-12 failed first then passed, map copy byte-identical.

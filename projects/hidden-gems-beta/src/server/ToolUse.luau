@@ -96,6 +96,11 @@ local JOBS = {
 			return false
 		end
 		-- Pass 20 round 3: a non-number, NaN or infinite Health must not error or poison the heal.
+		-- Pass 35 round 14: a non-number, non-string Health must not be passed to tonumber.
+		if type(hum.Health) ~= "number" and type(hum.Health) ~= "string" then
+			print(string.format("[ToolUse] %s bandage: bad health, nothing healed", player.Name))
+			return false
+		end
 		local hp = tonumber(hum.Health)
 		if not hp or hp ~= hp or math.abs(hp) == math.huge then
 			print(string.format("[ToolUse] %s bandage: bad health, nothing healed", player.Name))
@@ -104,6 +109,10 @@ local JOBS = {
 		if hp <= 0 then
 			print(string.format("[ToolUse] %s bandage: already down, nothing healed", player.Name))
 			return false
+		end
+		-- Pass 35 round 15: a non-number, non-string MaxHealth must not be passed to tonumber.
+		if type(hum.MaxHealth) ~= "number" and type(hum.MaxHealth) ~= "string" then
+			hum.MaxHealth = 100
 		end
 		local maxHealth = tonumber(hum.MaxHealth)
 		if not maxHealth or maxHealth ~= maxHealth or maxHealth <= 0 or math.abs(maxHealth) == math.huge then
@@ -163,6 +172,11 @@ local function onUse(player, id)
 	if char and hum and type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then
 		print(string.format("[ToolUse] %s has no living Humanoid, %s refused", player.Name, id))
 		return
+	end
+	-- Pass 35 round 13: a non-number, non-string Cooldown attribute must not be passed to tonumber.
+	local rawCooldown = tool:GetAttribute("Cooldown")
+	if type(rawCooldown) ~= "number" and type(rawCooldown) ~= "string" then
+		tool:SetAttribute("Cooldown", 1)
 	end
 	local gap = tonumber(tool:GetAttribute("Cooldown")) or 1
 	-- Pass 7 round 6: a NaN or non-positive Cooldown must not bypass the tool cooldown.
