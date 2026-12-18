@@ -21,3 +21,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-02/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round02.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 03 - Token plate base line
+
+- **Fault / gap:** The round shape token plate had a top highlight but no lower inner line, so the 14 px plate read as a soft disc.
+- **Fix:** Add a static 1 px dark Plate base line at x 3, y 11 inside the token plate, 23, 19, 16 at 0.55, ZIndex 5. Fix commit `1f78e4555`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-03/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round03.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
