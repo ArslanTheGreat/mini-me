@@ -240,6 +240,16 @@ local function makeCard(slot, girl)
 	backRimEdge.Transparency = 0.55
 	backRimEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	backRimEdge.Parent = backRim
+	local backSpine = Instance.new("Frame")
+	backSpine.Name = "Back spine line"
+	backSpine.AnchorPoint = Vector2.new(0.5, 0.5)
+	backSpine.Position = UDim2.fromScale(0.14, 0.5)
+	backSpine.Size = UDim2.fromScale(0.012, 0.76)
+	backSpine.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backSpine.BackgroundTransparency = 0.82
+	backSpine.BorderSizePixel = 0
+	backSpine.ZIndex = 0
+	backSpine.Parent = back
 	local backInset = Instance.new("Frame")
 	backInset.Name = "Back inset"
 	backInset.AnchorPoint = Vector2.new(0.5, 0.5)
