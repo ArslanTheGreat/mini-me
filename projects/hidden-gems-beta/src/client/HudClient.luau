@@ -60,7 +60,7 @@ local function read(name, fallback)
 			local s = stats and stats:FindFirstChild(key)
 			v = s and s.Value
 		end
-		local number = tonumber(v)
+		local number = if type(v) == "number" or type(v) == "string" then tonumber(v) else nil
 		if type(number) == "number" and number == number and number ~= math.huge and number ~= -math.huge then
 			return number
 		end
@@ -105,6 +105,9 @@ end
 local function placeStrip(p)
 	if type(p) ~= "table" then
 		return
+	end
+	if type(p.resources) ~= "table" then
+		p.resources = {}
 	end
 	H.pinLeft(strip,p.resources)
 	refresh()
