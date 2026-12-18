@@ -364,8 +364,15 @@ local function nameFor(model): string
 		attr = nil
 	end
 	if type(attr) == "string" then
-		local shown = trim(attr)
-		if shown ~= "" then
+		-- Pass 37 round 09: guard the attr trim call inside pcall.
+		local okShownAttr, shown = pcall(function()
+			local shown = trim(attr)
+			return shown
+		end)
+		if not okShownAttr then
+			shown = nil
+		end
+		if type(shown) == "string" and shown ~= "" then
 			return shown
 		end
 	end
@@ -384,7 +391,17 @@ local function nameFor(model): string
 		displayName = ""
 	end
 	if type(displayName) == "string" then
-		local shown = trim(displayName)
+		-- Pass 37 round 10: guard the displayName trim call inside pcall.
+		local okShownDisplay, shown = pcall(function()
+			local shown = trim(displayName)
+			return shown
+		end)
+		if not okShownDisplay then
+			shown = nil
+		end
+		if type(shown) ~= "string" then
+			shown = ""
+		end
 		-- Pass 29 round 14: guard the raw model Name compare inside pcall.
 		local okRawName, rawModelName = pcall(function()
 			return model.Name
@@ -421,7 +438,14 @@ local function nameFor(model): string
 	local label = string.gsub(rawName, "^Person_", "")
 	label = string.gsub(label, "^Girl_", "")
 	label = string.gsub(label, "_", " ")
-	label = trim(label)
+	-- Pass 37 round 11: guard the final label trim call inside pcall.
+	local okLabel, trimmedLabel = pcall(function()
+		local trimmedLabel = trim(label)
+		return trimmedLabel
+	end)
+	if okLabel and type(trimmedLabel) == "string" then
+		label = trimmedLabel
+	end
 	if label == "" then
 		return NpcTalk.PROMPT
 	end
@@ -1056,8 +1080,22 @@ function NpcTalk.start()
 						if not okSaid then
 							said = nil
 						end
-						local previous = last[player]
-						local now = os.clock()
+						-- Pass 37 round 06: guard the trigger previous press read inside pcall.
+						local okPrevTrigger, previous = pcall(function()
+							local previous = last[player]
+							return previous
+						end)
+						if not okPrevTrigger then
+							previous = nil
+						end
+						-- Pass 37 round 07: guard the trigger now clock read inside pcall.
+						local okNowTrigger, now = pcall(function()
+							local nowTrigger = os.clock()
+							return nowTrigger
+						end)
+						if not okNowTrigger then
+							now = 0
+						end
 						-- Pass 12 round 9: a corrupt stored press time is not a recent second press.
 						-- Pass 35 round 11: guard the previous press time read inside pcall.
 						local okPrevAt, previousAt = pcall(function()
@@ -1069,7 +1107,10 @@ function NpcTalk.start()
 						end
 						local recent = type(previousAt) == "number" and previousAt == previousAt and math.abs(previousAt) ~= math.huge
 						if previous and previous.who == model and recent and now - previousAt < NpcTalk.SECOND_PRESS then
-							last[player] = nil
+							-- Pass 37 round 08: guard the trigger last clear inside pcall.
+							pcall(function()
+								last[player] = nil
+							end)
 							-- Pass 23 round 10: guard the second-press close writes inside pcall.
 							pcall(function()
 								said.Value = ""
