@@ -125,3 +125,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-15/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round15.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7138; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - Reveal name plate right edge
+
+- **Fault / gap:** The reveal name plate had a stone left edge but no right edge, so the name block read open on the right on black.
+- **Fix:** Add a static stone Reveal name edge right at the right inset, 186, 176, 158 at 0.45, ZIndex 41. Fix commit `611f7c5c5`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-16/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round16.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7139; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
