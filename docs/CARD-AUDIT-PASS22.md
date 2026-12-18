@@ -126,3 +126,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass22_round15.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7211; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - Reveal name edge top cap
+
+- **Fault / gap:** The reveal name plate had left and right edges but no top cap, so the name frame read open at the top.
+- **Fix:** Add a static 1 px stone Reveal name edge top between the left and right name edges at y -116 from the base, transparency 0.55, ZIndex 41. Fix commit `d5c6cfb18`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass22/round-16/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass22_round16.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7212; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
