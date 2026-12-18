@@ -120,8 +120,8 @@ local function shoot(name, distance, height, angle)
 		print("[Shot] no part named " .. tostring(name))
 		return false
 	end
-	distance = finiteNumber(tonumber(distance), 20)
-	height = finiteNumber(tonumber(height), 1.6)
+	distance = math.clamp(finiteNumber(tonumber(distance), 20), 2, 200)
+	height = math.clamp(finiteNumber(tonumber(height), 1.6), 0.5, 50)
 	angle = math.rad(finiteNumber(tonumber(angle), 0))
 	local tp = target.Position
 	local dirFlat = Vector3.new(math.cos(angle), 0, math.sin(angle))
