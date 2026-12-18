@@ -1,0 +1,16 @@
+Pass 53 final check TEST ONLY
+pass note: free on newest main e8807117f after pass 52 closed at 90fa17ca2
+fix: ce8e16ae0
+failing-first: Ran 20 tests in 0.008s FAILED (failures=20)
+focused pass 53: Ran 20 tests in 0.004s OK
+focused pickaxe: Ran 1434 tests in 0.541s OK (skipped=211)
+regression: Ran 42 tests in 0.048s OK (skipped=8); test_tool_rig Ran 11 tests in 0.008s OK
+stale pins: Ran 11 tests in 0.002s OK
+baseline: BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md
+queue: queues: 4, all with DONE, NOW and NEXT, none idle / QUEUE OK
+proof ledger: PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3678 rows (after merging origin/main; keep both sides)
+count mirror: suite 7102 vs README/feed 7082; 2 count-mirror failures left to the guardian lane (as pass 52)
+map copies: cmp OK for all 7 BETA and map pairs
+merge: origin/main kept both sides (NPC pass 21 rows, card look pass 19, guardian sweep 14)
+full suite: not rerun in pass 53; known luau-installed outside-lane failures unchanged (6 untouched src parse errors and test_first_two_minutes_audit headless shims)
+studio play frames: 0

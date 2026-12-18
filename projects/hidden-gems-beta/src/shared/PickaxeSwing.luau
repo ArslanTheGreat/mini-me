@@ -218,6 +218,11 @@ function PickaxeSwing.release(character)
 	if character then
 		active[character] = nil
 		-- Pass 8 round 11: a release cancels any camera shake task from the old swing.
+		-- Pass 53 round 11: a malformed cancel token must not error the release bump.
+		local previousToken = camShakeToken[character]
+		if type(previousToken) ~= "number" or previousToken ~= previousToken or math.abs(previousToken) == math.huge then
+			camShakeToken[character] = 0
+		end
 		camShakeToken[character] = (camShakeToken[character] or 0) + 1
 		character:SetAttribute("HG_SwingFrameNow", nil)
 		character:SetAttribute("HG_SwingPitch", nil)

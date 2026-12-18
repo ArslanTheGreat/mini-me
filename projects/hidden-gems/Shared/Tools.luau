@@ -193,6 +193,10 @@ function Tools.cooldown(id, tier)
 		return Pickaxe.cooldown(tier or "timber")
 	end
 	local shape = SHAPE[id]
+	-- Pass 53 round 09: a malformed tool cooldown must fall back before callers read it.
+	if type(shape) == "table" and (type(shape.cooldown) ~= "number" or shape.cooldown ~= shape.cooldown or math.abs(shape.cooldown) == math.huge or shape.cooldown <= 0) then
+		shape.cooldown = 1
+	end
 	return shape and shape.cooldown or 1
 end
 
@@ -206,6 +210,10 @@ function Tools.reach(id)
 		return 13
 	end
 	local shape = SHAPE[id]
+	-- Pass 53 round 10: a malformed tool reach must fall back before callers read it.
+	if type(shape) == "table" and (type(shape.reach) ~= "number" or shape.reach ~= shape.reach or math.abs(shape.reach) == math.huge or shape.reach <= 0) then
+		shape.reach = 6
+	end
 	return shape and shape.reach or 6
 end
 
@@ -253,6 +261,11 @@ end
 
 local function lookColor(rgb, fallback)
 	if type(rgb) == "table" and type(rgb[1]) == "number" and type(rgb[2]) == "number" and type(rgb[3]) == "number" then
+		-- Pass 53 round 12: non-finite look colour channels must not reach Color3.fromRGB.
+		if rgb[1] ~= rgb[1] or rgb[2] ~= rgb[2] or rgb[3] ~= rgb[3]
+			or math.abs(rgb[1]) == math.huge or math.abs(rgb[2]) == math.huge or math.abs(rgb[3]) == math.huge then
+			return fallback or Color3.fromRGB(150, 150, 150)
+		end
 		return Color3.fromRGB(math.clamp(rgb[1], 0, 255), math.clamp(rgb[2], 0, 255), math.clamp(rgb[3], 0, 255))
 	end
 	return fallback or Color3.fromRGB(150, 150, 150)
@@ -309,6 +322,10 @@ local function applyPickaxeLook(tool, tier)
 		head.Material = material
 	end
 	local size = handle.Size
+	-- Pass 53 round 13: a malformed handle size must not reach the look trim math.
+	if typeof(size) ~= "Vector3" then
+		return
+	end
 	local longest = math.max(size.X, size.Y, size.Z)
 	if longest ~= longest or math.abs(longest) == math.huge or longest <= 0 then
 		return
@@ -413,6 +430,10 @@ function Tools.build(id, tier)
 	handle:SetAttribute("IsHandle", true)
 
 	for _, spec in ipairs(parts) do
+		-- Pass 53 round 14: a malformed part spec must not reach the builder.
+		if type(spec) ~= "table" or type(spec.name) ~= "string" or typeof(spec.size) ~= "Vector3" or typeof(spec.at) ~= "Vector3" then
+			continue
+		end
 		local p = part(tool, spec.name, spec.size, CFrame.new(spec.at), PALETTE[spec.key], spec.material, spec.shape, spec.rot)
 		local weld = Instance.new("WeldConstraint")
 		weld.Part0 = handle
@@ -420,6 +441,10 @@ function Tools.build(id, tier)
 		weld.Parent = p
 	end
 
+	-- Pass 53 round 15: a malformed grip CFrame must not reach the Tool.
+	if typeof(shape.grip) ~= "CFrame" then
+		shape.grip = CFrame.new(0, 0, 0)
+	end
 	tool.Grip = shape.grip
 
 	local anim = Instance.new("StringValue")
@@ -449,9 +474,24 @@ function Tools.describe(id, tier)
 	-- Pass 25 round 6: a non-string tier must not index shape.tiers with a NaN key.
 	local tierKey = if type(tier) == "string" then tier else "timber"
 	local tierName = shape.tiers[tierKey] and tierKey or "timber"
+	-- Pass 53 round 16: malformed tier parts must not break the describe walk.
+	if type(shape.tiers[tierName]) ~= "table" then
+		shape.tiers[tierName] = {}
+	end
 	local names = { "Handle" }
 	for _, spec in ipairs(shape.tiers[tierName]) do
+		-- Pass 53 round 16: a malformed tier part spec must not be indexed for its name.
+		if type(spec) ~= "table" or type(spec.name) ~= "string" then
+			continue
+		end
 		table.insert(names, spec.name)
+	end
+	-- Pass 53 round 17: malformed tool cooldown or reach must fall back before the description format.
+	if type(shape.cooldown) ~= "number" or shape.cooldown ~= shape.cooldown or math.abs(shape.cooldown) == math.huge or shape.cooldown <= 0 then
+		shape.cooldown = 1
+	end
+	if type(shape.reach) ~= "number" or shape.reach ~= shape.reach or math.abs(shape.reach) == math.huge or shape.reach <= 0 then
+		shape.reach = 6
 	end
 	return string.format("%s %s: %d parts (%s), %d triangles, cooldown %.2f s, reach %d",
 		tierName, id, #names, table.concat(names, ", "), Tools.triangles(id, tierName), shape.cooldown, shape.reach)

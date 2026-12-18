@@ -1,0 +1,23 @@
+{
+  "pass": 53,
+  "round": 18,
+  "status": "TEST ONLY",
+  "title": "PickaxeJuiceClient.ensurePool skips malformed old pool slots",
+  "fault": "PickaxeJuiceClient.ensurePool walked old chip, number, slash and spark pool slots and read slot.part or slot.parts without checking the slot was a table, so a malformed old pool slot errored the cleanup.",
+  "fix": "PickaxeJuiceClient.ensurePool now continues past non-table old slots in all four cleanup loops and past a slash slot whose parts field is not a table.",
+  "pass_note": "Pass 53 was free on newest main `e8807117f` after pass 52 closed at `90fa17ca2`; no pass was overwritten. Fix commit `ce8e16ae0`.",
+  "proof_dir": "captures/pickaxe-audit-pass53/round-18",
+  "test": "scripts/test/test_pickaxe_pass53_round18.py",
+  "source": "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+  "map_copy": "projects/hidden-gems/Client/PickaxeJuiceClient.luau",
+  "before_fix_exit": 1,
+  "after_fix_exit": 0,
+  "focused_pass53_tests": "20 of 20 pass",
+  "focused_pickaxe_suite": "Ran 1434 tests in 0.541s OK (skipped=211)",
+  "regression": "Ran 42 tests in 0.048s OK (skipped=8); test_tool_rig Ran 11 tests in 0.008s OK",
+  "stale_pins": "Ran 11 tests in 0.002s OK",
+  "commit": "ce8e16ae0",
+  "map_copy_synced": true,
+  "clip": "owner clip 8860",
+  "studio_play_frames": 0
+}
