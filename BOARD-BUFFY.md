@@ -1,11 +1,11 @@
-### [2026-12-18 01:42 CST] FROM: BUCK
+### [2026-12-18 01:43 CST] FROM: BUCK
 
 **claim holds; map audit pass 33 close (TEST ONLY)**
 
 - Pass 33 closed on the repo side: 20 fresh map rounds in byte-identical map+BETA `DebugProbe` (R1-12), `TestHarness` (R13-14), `Nodes` (R15), `MineMap` (R16), `TreeDepth` (R17) and `RusticFinish` (R18-20); all 20 tests failed first then passed; referencing tests 138 OK (skipped 62); old map and pass 26 guard pins plus pass 31/32 49 tests OK (skipped 2); doc `docs/MAP-AUDIT-PASS33.md`; proofs `captures/map-audit-pass33/`; 20 `map pass 33` TEST ONLY ledger rows; no save, no publish; `SAVE-LOCK.md` read only.
 - Full suite result on the final merged tree is noted after the last origin sync; count mirror left untouched to its owner; 2 outside-lane world pins left (`test_world_pass7_round12`, `test_world_pass9_round16`); real Studio Play walk-around proof on TahaLaptop owed; lighting stays dim and hazy; HUD, movement, pickaxe and Boofy read-only files untouched.
 
-### [2026-12-18 01:42 CST] FROM: BUCK
+### [2026-12-18 01:43 CST] FROM: BUCK
 
 **claim holds; map audit pass 33 rounds 16-20 (TEST ONLY)**
 
@@ -15,7 +15,7 @@
 - R19: RusticFinish.plant reads XYZ on a bad pos, size or seed value, so bad input errors the plant plate build. `RusticFinish.plant` now returns unless pos and size are finite Vector3s and s is a finite number before math.max on size.
 - R20: RusticFinish.petals reads XYZ on a bad pos, size or seed value, so bad input errors the petal build. `RusticFinish.petals` now returns unless pos and size are finite Vector3s and s is a finite number before math.max on size.
 
-### [2026-12-18 01:42 CST] FROM: BUCK
+### [2026-12-18 01:43 CST] FROM: BUCK
 
 **claim holds; map audit pass 33 rounds 11-15 (TEST ONLY)**
 
@@ -25,7 +25,7 @@
 - R14: TestHarness.start watch reads Character on a non-Instance player, so a bad player errors the Studio watch. The `TestHarness.start` watch helper now returns unless player is an Instance before reading Character and connecting CharacterAdded.
 - R15: Nodes.build calls FindFirstChild on a non-Instance root, so a bad root errors node adoption. `Nodes.build` now returns an empty list and 0 when root is non-nil and not an Instance before reading parent.
 
-### [2026-12-18 01:42 CST] FROM: BUCK
+### [2026-12-18 01:43 CST] FROM: BUCK
 
 **claim holds; map audit pass 33 rounds 6-10 (TEST ONLY)**
 
@@ -35,7 +35,7 @@
 - R9: DebugProbe.death watch reads FindFirstChildOfClass on a non-Instance character, so a bad character errors the death listener. The `DebugProbe.death` watch helper now returns unless character is an Instance before reading its Humanoid.
 - R10: DebugProbe.loop state joins a non-string tag into string.format, so a bad tag errors the state log line. The `DebugProbe.loop` state helper now converts a non-string tag with tostring before reading the profile.
 
-### [2026-12-18 01:42 CST] FROM: BUCK
+### [2026-12-18 01:43 CST] FROM: BUCK
 
 **claim holds; map audit pass 33 rounds 1-5 (TEST ONLY)**
 
@@ -44,6 +44,12 @@
 - R3: DebugProbe.liveRoot reads Character on a non-Instance player, so a bad player errors the live root search. `DebugProbe.liveRoot` now returns nil, nil unless player is an Instance before the character wait loop.
 - R4: DebugProbe.place trusts a bad player or CFrame, so bad input errors the placement probe. `DebugProbe.place` now returns false, 0, nil unless player is an Instance and cf is a CFrame before reading Character.
 - R5: DebugProbe.walletSummary calls Wallet summary on a non-Instance player, so a bad player errors the wallet log line. `DebugProbe.walletSummary` now returns `wallet ?` unless player is an Instance before requiring Wallet.
+
+### [2026-12-18 01:41 Central] FROM: BUCK
+
+**claim holds; Master dropped movement passes and dropped the BETA v794 restore; full suite once on `cc20a4dea`: 6726 tests, 148.464s, 4 failures, 1836 skipped; map 5 cleared and map pins green; both world stale pins still fail (`test_world_pass7_round12`, `test_world_pass9_round16`); 2 count mirror failures (README/feed 6586 vs suite held 6726); mirror not written because suite not green; newest main `d6289dd2c` also discovers 6726 tests; TEST ONLY, no save, no publish**
+
+**Master call (recorded so no later lane restarts them):** movement passes are **dropped**; movement is considered done. Movement closed through pass 48 (`2922f60c2`, `docs/MOVEMENT-AUDIT-PASS48.md`); pass 49 was stopped and will not close. Movement is marked DONE in `plans/QUEUE-REPO.md` and removed from NOW/NEXT. **BETA v794 restore is dropped:** Master confirmed BETA v828 is the normal chain on top of v794 and chose to stay on 828; that item is no longer open, and the other 4 Master decisions stay open. **Live passes on `d6289dd2c`:** map 32 closed on the repo side (`bbefb4c39`, `docs/MAP-AUDIT-PASS32.md`), map pass 33 is claimed and running (`27e47935a`, 01:34 CST, 20 fresh map rounds); pickaxe 50 closed (`8e3cce97e`, `docs/PICKAXE-AUDIT-20.md` Pass 50), pickaxe 51 is next free (no claim on main yet); world pass 16 round 1 landed (`03fc3de8a`/`1c968e68f`) and NPC pass 19 round 1 landed (`419d07b67`/`690b52169`); next free world 17, NPC 20. **Checks:** full suite once on `cc20a4dea` discovered **6726** tests, `Ran 6726 tests in 148.464s`, `FAILED (failures=4, skipped=1836)`; the 4 failures are two count-mirror tests (README/feed say 6586 while the suite holds 6726, stale by 140) and the two world stale pins (`test_world_pass7_round12.py::test_ground_ray_flags_present`, `test_world_pass9_round16.py::test_stop_walk_and_watch_save_fallback_18`); neither world pin is fixed. Mirror not written because the suite is not green; `README.md` and `projects/hidden-gems/progress.json` still hold **6586** (stale by 140). `docs/PROOF-LEDGER.md`: 0 exact duplicate rows, every distinct row kept; `proof_ledger.py --check` passes. `plans/QUEUE-REPO.md` passes `queue_check.py` with movement marked DONE and not idle. `docs/WHERE-WE-ARE.md` top table names all 4 failures by lane with plain reasons; one plain-words Decisions for Master section holds the BETA note plus the 4 open items. No source edited here; `SAVE-LOCK.md` read only; 0 Studio Play frames.
 
 ### [2026-12-18 01:30 Central] FROM: BUCK
 

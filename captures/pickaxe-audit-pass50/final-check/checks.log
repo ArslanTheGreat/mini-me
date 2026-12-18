@@ -1,0 +1,20 @@
+Pass 50 final check (TEST ONLY)
+Head on merged close tree: cc20a4dea
+Fix commit: 358d53af6
+Close commit: 8e3cce97e
+Merge commit: cc20a4dea (origin/main through 6f06f2c16, map pass 32 close)
+Full suite command: python3 -m unittest discover -s scripts/test -p 'test_*.py'
+Full suite: Ran 6726 tests in 150.516s, FAILED (failures=80, skipped=1584)
+Pass 50 / pickaxe-lane failures: 0
+Own-lane stale pins cleared: two test_ore_grades.py assertions updated for the guarded Seams.folders() split in PhysicalMining.seamFolders
+Outside-lane failure groups: map 47; NPC 22; count mirror 2; first-two-minutes audit 2; module contract 2; world 2; HUD/zones 1; live mining wiring 1; luau parse 1. No outside-lane source or test edited.
+Mirror note: README.md and projects/hidden-gems/progress.json hold 6586 while merged tree discovers 6726 (140 behind); mirror not written while suite has outside-lane failures.
+Focused pass 50 on merged tree: python3 -m unittest discover -s scripts/test -p 'test_pickaxe_pass50_round*.py' -> Ran 20 tests in 0.006s OK
+Focused pickaxe on merged tree: python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py' -> Ran 1345 tests in 0.828s OK (skipped=211)
+Stale pins on merged tree: 29 tests in 0.044s OK
+Pass 335 board heading: Ran 20 tests in 0.211s OK
+Proof ledger: PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3356 rows (proof_ledger.py --check exit 0)
+Queue: QUEUE OK
+BETA/map copies: PickaxeClip, PickaxeSwing, PickaxeJuice, PickaxeJuiceClient, PickaxeClient, ToolOwn, PhysicalMining, Seams, Tools cmp OK
+Board: 22 pass 50 blocks (claim + close + 20 rounds), 0 conflict markers, 0 double blanks, 0 empty headings; map pass 32 and movement blocks preserved
+Studio Play frames: 0
