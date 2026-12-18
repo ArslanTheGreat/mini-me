@@ -164,6 +164,10 @@ end
 
 -- Pass 21 round 7: a corrupted sparkCount must not reach the %d summary format.
 local function sparkCount(): number
+	-- Pass 31 round 02: a non-number, non-string CONFIG.sparkCount must not be passed to tonumber.
+	if type(PickaxeJuice.CONFIG.sparkCount) ~= "number" and type(PickaxeJuice.CONFIG.sparkCount) ~= "string" then
+		PickaxeJuice.CONFIG.sparkCount = nil
+	end
 	local n = tonumber(PickaxeJuice.CONFIG.sparkCount)
 	if not n or n ~= n or math.abs(n) == math.huge then
 		return 0
@@ -322,6 +326,10 @@ function PickaxeJuice.hitStreakWarm(streak): number
 end
 
 function PickaxeJuice.hitStreakStagger(streak): number
+	-- Pass 31 round 03: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -331,6 +339,10 @@ function PickaxeJuice.hitStreakStagger(streak): number
 end
 
 function PickaxeJuice.hitStreakGlow(streak): number
+	-- Pass 31 round 04: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -353,6 +365,10 @@ function PickaxeJuice.hitStreakHot(streak): number
 end
 
 function PickaxeJuice.hitStreakSparkUp(streak): number
+	-- Pass 31 round 05: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
@@ -362,6 +378,10 @@ function PickaxeJuice.hitStreakSparkUp(streak): number
 end
 
 function PickaxeJuice.hitStreakVolume(streak): number
+	-- Pass 31 round 06: a non-number, non-string streak must not be passed to tonumber.
+	if type(streak) ~= "number" and type(streak) ~= "string" then
+		streak = 0
+	end
 	local s = tonumber(streak)
 	if not s or s ~= s or math.abs(s) == math.huge then
 		s = 0
