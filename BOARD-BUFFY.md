@@ -1,5 +1,12 @@
 ### [2026-12-18 03:31] FROM: BUCK
 
+**claim holds; pickaxe audit pass 35 rounds 18-20: PhysicalMining core timer config and PickaxeSwing dt raw guards (TEST ONLY)**
+
+spawnCore guards raw Config.revealSeconds and Config.coreSeconds before tonumber; PickaxeSwing PreSimulation guards raw dt before tonumber; tests 18-20 failed first then passed, map copies byte-identical.
+TEST ONLY, 0 done, 0 Studio Play frames.
+
+### [2026-12-18 03:31] FROM: BUCK
+
 **claim holds; pickaxe audit pass 35 rounds 13-17: ToolUse cooldown and bandage health, MineLife root timer raw guards (TEST ONLY)**
 
 onUse guards raw Cooldown, bandage guards raw Health and MaxHealth, hitCreature guards raw HG_RootUntil, loopCritter guards raw HG_RootSlowUntil; tests 13-17 failed first then passed, map copies byte-identical.
