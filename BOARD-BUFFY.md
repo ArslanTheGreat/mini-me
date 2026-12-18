@@ -1,3 +1,10 @@
+### [2026-12-18 02:36] FROM: BUCK
+
+**claim holds; world pass 9 rounds 6-20: proofs and ledger hashes after rebase (TEST ONLY)**
+
+Rounds 6-20 fixed and focused tests green; proofs refreshed to rebased hashes; BETA VillageSnipeHud restored from map copy after origin 0b30f7d8.
+TEST ONLY, 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-18 02:34] FROM: BUCK
 
 **claim holds; movement audit pass 30 rounds 13-20**
