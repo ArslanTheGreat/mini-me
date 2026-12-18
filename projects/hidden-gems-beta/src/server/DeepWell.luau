@@ -120,7 +120,10 @@ local function push(player: Player)
 	player:SetAttribute("DW_Collection", table.concat(parts, ","))
 	-- the first time the balance covers a pull, the well calls out
 	if before < DeepWell.COST and p.dust >= DeepWell.COST and DeepWell.onReady then
-		DeepWell.onReady(player, p.dust)
+		-- Pass 13 round 20: call onReady only when it is a function.
+		if type(DeepWell.onReady) == "function" then
+			DeepWell.onReady(player, p.dust)
+		end
 	end
 end
 
@@ -197,6 +200,10 @@ function DeepWell.addDust(player: Player, amount: number)
 		return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust")
 	end)
 	if not ok or type(balance) ~= "number" or balance ~= balance or math.abs(balance) == math.huge then
+		return p.dust
+	end
+	-- Pass 13 round 15: a negative Wallet.add balance is not a paid reward.
+	if balance < 0 then
 		return p.dust
 	end
 	p.dust = balance
@@ -623,6 +630,10 @@ function DeepWell.pulse()
 		local item = parent and parent:FindFirstChildOfClass("PointLight")
 		if not item then return end
 		local was = item.Brightness
+		-- Pass 13 round 17: never add to a non-finite Brightness.
+		if type(was) ~= "number" or was ~= was or math.abs(was) == math.huge then
+			return
+		end
 		item.Brightness = was + add
 		task.delay(1.4, function()
 			if item.Parent then
@@ -655,7 +666,14 @@ end
 function DeepWell.start()
 	-- Studio test door, the same pattern as CuttingControl: fire one pull with no portal walk
 	local control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl")
-	if not control then
+	-- Pass 13 round 16: a wrong-class DeepWellControl is replaced, not reused.
+	local okControl, isControl = pcall(function()
+		return control == nil or control:IsA("BindableFunction")
+	end)
+	if not okControl or not isControl then
+		if control then
+			control:Destroy()
+		end
 		control = Instance.new("BindableFunction")
 		control.Name = "DeepWellControl"
 		control.Parent = game:GetService("ServerStorage")

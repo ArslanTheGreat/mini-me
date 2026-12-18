@@ -551,6 +551,11 @@ function TownFolk.start()
 			loopPath = {}
 			local partsText = {}
 			for _, wp in ipairs(cfg.loop) do
+				-- Pass 13 round 5: refuse a malformed loop waypoint before reading its fields.
+				if not pathPointOk(wp) then
+					loopPath = nil
+					break
+				end
 				local y = floorAt(wp.X, wp.Z, 20)
 				if not y then
 					loopPath = nil

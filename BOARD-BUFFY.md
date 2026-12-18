@@ -1,3 +1,17 @@
+### [2026-12-18 03:52] FROM: BUCK
+
+**claim holds; NPC audit pass 13 rounds 2-20: People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell guards (TEST ONLY)**
+
+19 fresh rounds each failed on old source then passed; People, TownFolk, NpcTalk, DeepWell and TalkBox map copies byte-identical; Guidance keeps map branches.
+R6 C0 only, 0 Studio Play frames, TEST ONLY; no save or publish.
+
+### [2026-12-18 03:51] FROM: BUCK
+
+**claim holds; NPC audit pass 13 round 1: People.waypointOk reads waypoint fields inside pcall (TEST ONLY)**
+
+Pass 13 claimed on newest main; round 1 test failed first (exit 1) then passed; 0 Studio Play frames, TEST ONLY.
+People BETA and map copies byte-identical; R6 C0 only, no save or publish.
+>>>>>>> 4b483800 (NPC pass 13 round 1: People.waypointOk reads waypoint fields inside pcall (TEST ONLY))
 ### [2026-12-18 03:49] FROM: BUCK
 
 **claim holds; pickaxe audit pass 37 rounds 13-20 fixed**

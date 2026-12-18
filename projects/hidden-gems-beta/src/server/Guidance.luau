@@ -207,15 +207,21 @@ end
 local function snapshot(s): any
 	local awarded = {}
 	for index, done in pairs(s.awarded) do
-		if done then
-			awarded[index] = true
+		-- Pass 13 round 9: keep only a whole step index 1..#STEPS in the saved awarded table.
+		local i = tonumber(index)
+		if done and type(i) == "number" and i == i and math.abs(i) ~= math.huge and i == math.floor(i) and i >= 1 and i <= #STEPS then
+			awarded[i] = true
 		end
 	end
 	local awardPartial = {}
 	if type(s.awardPartial) == "table" then
 		for index, part in pairs(s.awardPartial) do
-			if type(part) == "table" and (part.dust == true or part.glimmer == true) then
-				awardPartial[index] = { dust = part.dust == true, glimmer = part.glimmer == true }
+			-- Pass 13 round 18: keep only a whole awardPartial key 1..#STEPS + 1.
+			local key = tonumber(index)
+			if type(key) == "number" and key == key and math.abs(key) ~= math.huge and key == math.floor(key) and key >= 1 and key <= #STEPS + 1 then
+				if type(part) == "table" and (part.dust == true or part.glimmer == true) then
+					awardPartial[key] = { dust = part.dust == true, glimmer = part.glimmer == true }
+				end
 			end
 		end
 	end
@@ -271,7 +277,8 @@ local function restore(player: Player, saved: any): any
 	if type(saved.awarded) == "table" then
 		for index, done in pairs(saved.awarded) do
 			local i = tonumber(index)
-			if done and i and i >= 1 and i <= #STEPS then
+			-- Pass 13 round 10: only a finite whole step index counts as awarded.
+			if done and type(i) == "number" and i == i and math.abs(i) ~= math.huge and i == math.floor(i) and i >= 1 and i <= #STEPS then
 				s.awarded[i] = true
 			end
 		end
@@ -424,10 +431,15 @@ local function seamSpot(player: Player): Vector3
 			if m:IsA("Model") and m:GetAttribute("Cavern") and not m:GetAttribute("Spent") and not m:GetAttribute("Pocket") then
 				local tier = m:GetAttribute("SeamTier")
 				if tier ~= "vault" then
-					local pos = m:GetPivot().Position
-					local d = (pos - from).Magnitude
-					if d < bestDist then
-						best, bestDist = pos, d
+					-- Pass 13 round 11: read the node pivot inside pcall and accept only a finite position.
+					local okPivot, pos = pcall(function()
+						return m:GetPivot().Position
+					end)
+					if okPivot and pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+						local d = (pos - from).Magnitude
+						if d < bestDist then
+							best, bestDist = pos, d
+						end
 					end
 				end
 			end
@@ -663,6 +675,10 @@ local function award(player: Player, s, index: number): boolean
 			print(string.format("[Guide] %s step %d %s has no DeepWell for its Shards reward, will retry", player.Name, index, step.key))
 		else
 			local beforeDust = tonumber(player:GetAttribute(DUST_ATTR)) or s.lastDust or 0
+			-- Pass 13 round 13: a non-finite beforeDust cannot measure a real reward increase.
+			if not finiteNumber(beforeDust, nil) then
+				beforeDust = finiteNumber(s.lastDust, 0)
+			end
 			local ok, total = pcall(function()
 				return well.addDust(player, step.reward)
 			end)
@@ -865,7 +881,11 @@ local function sweepCheck(player: Player)
 	local total, spent = {}, {}
 	local seen = {}
 	local function note(m)
-		if not m or seen[m] or not m:IsA("Model") then
+		-- Pass 13 round 12: refuse a non-Instance seam entry before calling IsA.
+		if typeof(m) ~= "Instance" then
+			return
+		end
+		if seen[m] or not m:IsA("Model") then
 			return
 		end
 		if m:GetAttribute("Pocket") then
@@ -942,6 +962,10 @@ local function payDaily(player: Player)
 		local slot = s.daily[index]
 		if not slot.paid and slot.have >= task.goal then
 			local beforeDust = tonumber(player:GetAttribute(DUST_ATTR)) or s.lastDust or 0
+			-- Pass 13 round 14: a non-finite beforeDust cannot measure a real reward increase.
+			if not finiteNumber(beforeDust, nil) then
+				beforeDust = finiteNumber(s.lastDust, 0)
+			end
 			local ok, total = pcall(function()
 				return well.addDust(player, task.reward)
 			end)
@@ -1067,6 +1091,11 @@ local function boardPad(board: Instance?, post: Instance?): Instance?
 	if old then
 		old:Destroy()
 	end
+	-- Pass 13 round 19: reject a pad Z that overflows to infinity.
+	local padZ = bpos.Z + 4.4
+	if type(padZ) ~= "number" or padZ ~= padZ or math.abs(padZ) == math.huge then
+		return nil
+	end
 	local pad = Instance.new("Part")
 	pad.Name = "QuestBoardTap"
 	pad.Size = Vector3.new(7, 1.2, 3)
@@ -1076,7 +1105,7 @@ local function boardPad(board: Instance?, post: Instance?): Instance?
 	pad.CanTouch = false
 	pad.Color = Color3.fromRGB(228, 178, 106)
 	pad.Material = Enum.Material.WoodPlanks
-	pad.Position = Vector3.new(bpos.X, y, bpos.Z + 4.4)
+	pad.Position = Vector3.new(bpos.X, y, padZ)
 	pad.Parent = workspace
 	return pad
 end
