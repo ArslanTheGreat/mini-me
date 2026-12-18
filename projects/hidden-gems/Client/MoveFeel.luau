@@ -155,6 +155,7 @@ end
 local function armFrame(dt)
 	if type(dt) ~= "number" and type(dt) ~= "string" then dt = nil end; local stepDt = tonumber(dt) or 1 / 60; if stepDt ~= stepDt or math.abs(stepDt) == math.huge or stepDt < 0 then stepDt = 1 / 60 end
 	local character = player.Character
+	if character and typeof(character) ~= "Instance" then character = nil end
 	if not character or not character.Parent then
 		if armState.character then
 			forgetCharacter()
