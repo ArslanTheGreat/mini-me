@@ -1,5 +1,12 @@
 ### [2026-12-18 00:18] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 23 round 18: PhysicalMining.strike resets an infinite Pick requirement to 1 (TEST ONLY)**
+
+PhysicalMining.strike resets an infinite Pick requirement to 1 before the floor and power check; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.
+Focused test test_pickaxe_pass23_round18.py fails on old source and passes after the fix.
+
+### [2026-12-18 00:18] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 23 round 17: PhysicalMining.strike resets an infinite MineStr count to 0 (TEST ONLY)**
 
 PhysicalMining.strike resets an infinite MineStr count to 0 before the floor; BETA and map copies synced byte-identical; 0 Play frames; TEST ONLY.

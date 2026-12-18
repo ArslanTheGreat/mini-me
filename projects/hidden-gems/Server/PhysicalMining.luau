@@ -1191,6 +1191,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if type(need) ~= "number" or not (need >= 1) then
 		need = 1
 	end
+	-- Pass 23 round 18: an infinite Pick requirement must fall back to 1.
+	if need == math.huge then
+		need = 1
+	end
 	need = math.max(1, math.floor(need))
 	local tierPick = math.max(1, math.floor(pick))
 	if not PickaxeHit.powerMeets(tierPick, need) then
