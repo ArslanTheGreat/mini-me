@@ -700,14 +700,26 @@ function DeepWell.pulse()
 		end
 	end
 	local function bump(part, from, to)
-		if part and part:IsA("BasePart") then
-			part:SetAttribute("PulseFrom", from)
-			part:SetAttribute("PulseTo", to)
+		if part then
+			-- Pass 19 round 18: guard the part IsA check inside pcall.
+			local okPart, isPart = pcall(function()
+				return part:IsA("BasePart")
+			end)
+			if okPart and isPart then
+				part:SetAttribute("PulseFrom", from)
+				part:SetAttribute("PulseTo", to)
+			end
 		end
 	end
 	bump(face, 1, 1.6)
-	if beam and beam:IsA("BasePart") then
-		bump(beam, 0.86, 0.7)
+	if beam then
+		-- Pass 19 round 19: guard the beam IsA check inside pcall.
+		local okBeam, isBeam = pcall(function()
+			return beam:IsA("BasePart")
+		end)
+		if okBeam and isBeam then
+			bump(beam, 0.86, 0.7)
+		end
 	end
 	local function bumpLight(parent, add: number)
 		local item = parent and parent:FindFirstChildOfClass("PointLight")
@@ -720,7 +732,10 @@ function DeepWell.pulse()
 		item.Brightness = was + add
 		task.delay(1.4, function()
 			if item.Parent then
-				item.Brightness = was
+				-- Pass 19 round 20: guard the delayed Brightness write inside pcall.
+				pcall(function()
+					item.Brightness = was
+				end)
 			end
 		end)
 	end

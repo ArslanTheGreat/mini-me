@@ -1,0 +1,51 @@
+== focused pass 19 ==
+test_build_leg_isa_pcall (scripts.test.test_npc_pass19_round01.NpcPass19Round01.test_build_leg_isa_pcall) ... ok
+test_animate_idle_root_position_pcall (scripts.test.test_npc_pass19_round02.NpcPass19Round02.test_animate_idle_root_position_pcall) ... ok
+test_blink_eye_size_write_pcall (scripts.test.test_npc_pass19_round03.NpcPass19Round03.test_blink_eye_size_write_pcall) ... ok
+test_turn_body_root_parent_pcall (scripts.test.test_npc_pass19_round04.NpcPass19Round04.test_turn_body_root_parent_pcall) ... ok
+test_turn_body_cframe_pcall (scripts.test.test_npc_pass19_round05.NpcPass19Round05.test_turn_body_cframe_pcall) ... ok
+test_heartbeat_talk_hold_read_pcall (scripts.test.test_npc_pass19_round06.NpcPass19Round06.test_heartbeat_talk_hold_read_pcall) ... ok
+test_old_said_isa_pcall (scripts.test.test_npc_pass19_round07.NpcPass19Round07.test_old_said_isa_pcall) ... ok
+test_name_for_display_name_pcall (scripts.test.test_npc_pass19_round08.NpcPass19Round08.test_name_for_display_name_pcall) ... ok
+test_in_town_folk_parent_pcall (scripts.test.test_npc_pass19_round09.NpcPass19Round09.test_in_town_folk_parent_pcall) ... ok
+test_is_person_girls_parent_pcall (scripts.test.test_npc_pass19_round10.NpcPass19Round10.test_is_person_girls_parent_pcall) ... ok
+test_on_server_event_connect_pcall (scripts.test.test_npc_pass19_round11.NpcPass19Round11.test_on_server_event_connect_pcall) ... ok
+test_prompt_triggered_connect_pcall (scripts.test.test_npc_pass19_round12.NpcPass19Round12.test_prompt_triggered_connect_pcall) ... ok
+test_said_line_write_pcall (scripts.test.test_npc_pass19_round13.NpcPass19Round13.test_said_line_write_pcall) ... ok
+test_give_walk_back_talk_walk_pcall (scripts.test.test_npc_pass19_round14.NpcPass19Round14.test_give_walk_back_talk_walk_pcall) ... ok
+test_humanoid_character_read_pcall (scripts.test.test_npc_pass19_round15.NpcPass19Round15.test_humanoid_character_read_pcall) ... ok
+test_panel_open_snipe_lookup_pcall (scripts.test.test_npc_pass19_round16.NpcPass19Round16.test_panel_open_snipe_lookup_pcall) ... ok
+test_say_row_writes_pcall (scripts.test.test_npc_pass19_round17.NpcPass19Round17.test_say_row_writes_pcall) ... ok
+test_pulse_bump_part_isa_pcall (scripts.test.test_npc_pass19_round18.NpcPass19Round18.test_pulse_bump_part_isa_pcall) ... ok
+test_pulse_beam_isa_pcall (scripts.test.test_npc_pass19_round19.NpcPass19Round19.test_pulse_beam_isa_pcall) ... ok
+test_pulse_delayed_light_write_pcall (scripts.test.test_npc_pass19_round20.NpcPass19Round20.test_pulse_delayed_light_write_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.010s
+
+OK
+exit=0
+== all NPC pass 1-19 ==
+sssssssssssssss........................................................................................................................................................................................................sss.....sssssss..sssssssss...s.ssssss...s..ssssss...sss...sssssss.s....sssssss..sss.ssssss..ssssssssssssssss.s.ssss.ss.s.ssssssssssssssss.ssssssssssssss....................
+----------------------------------------------------------------------
+Ran 387 tests in 0.218s
+
+OK (skipped=129)
+exit=0
+== related tests ==
+...ssssssssss......
+----------------------------------------------------------------------
+Ran 19 tests in 0.001s
+
+OK (skipped=10)
+exit=0
+== copies ==
+BYTE-IDENTICAL
+exit=0
+== queue ==
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+exit=0
+== ledger ==
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 3396 rows
+exit=0

@@ -1,0 +1,8 @@
+AFTER FIX:
+test_name_for_display_name_pcall (scripts.test.test_npc_pass19_round08.NpcPass19Round08.test_name_for_display_name_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

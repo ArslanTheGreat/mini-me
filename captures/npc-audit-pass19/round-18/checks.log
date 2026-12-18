@@ -1,0 +1,8 @@
+AFTER FIX:
+test_pulse_bump_part_isa_pcall (scripts.test.test_npc_pass19_round18.NpcPass19Round18.test_pulse_bump_part_isa_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

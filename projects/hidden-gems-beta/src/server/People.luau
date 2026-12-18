@@ -157,7 +157,10 @@ local function blinkEyes(entry)
 			-- Pass 13 round 4: a corrupt eye width or height falls back to the default size.
 			local w = finite(eye.width) and eye.width or 0.1
 			local h = finite(eye.height) and eye.height or 0.14
-			eye.frame.Size = UDim2.fromScale(w, if shut then 0.02 else h)
+			-- Pass 19 round 3: guard the eye size write inside pcall.
+			pcall(function()
+				eye.frame.Size = UDim2.fromScale(w, if shut then 0.02 else h)
+			end)
 		end
 	end
 end
@@ -734,8 +737,11 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	blinkEyes(entry)
 	local rootPos = nil
 	if entry.root and entry.root.Parent then
-		local pos = entry.root.Position
-		if pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
+		-- Pass 19 round 2: read the root Position inside pcall.
+		local okPos, pos = pcall(function()
+			return entry.root.Position
+		end)
+		if okPos and pos and finite(pos.X) and finite(pos.Y) and finite(pos.Z) then
 			rootPos = pos
 		end
 	end
@@ -833,7 +839,14 @@ end
 
 local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 	local root = entry.root
-	if not root or not root.Parent then
+	if not root then
+		return
+	end
+	-- Pass 19 round 4: guard the root Parent read inside pcall.
+	local okParent, alive = pcall(function()
+		return root.Parent
+	end)
+	if not okParent or not alive then
 		return
 	end
 	-- Pass 18 round 9: read the root position inside pcall.
@@ -863,7 +876,10 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 		end
 	end
 	if target then
-		root.CFrame = root.CFrame:Lerp(target, math.clamp(dt * 4, 0, 1))
+		-- Pass 19 round 5: guard the root CFrame read and Lerp write inside pcall.
+		pcall(function()
+			root.CFrame = root.CFrame:Lerp(target, math.clamp(dt * 4, 0, 1))
+		end)
 	end
 end
 
@@ -963,7 +979,13 @@ RunService.Heartbeat:Connect(function(dt)
 					entry.paused = true
 				end
 			end
-			local hold = entry.model:GetAttribute("HG_TalkHold")
+			-- Pass 19 round 6: read the HG_TalkHold attribute inside pcall.
+			local okHold, hold = pcall(function()
+				return entry.model:GetAttribute("HG_TalkHold")
+			end)
+			if not okHold then
+				hold = nil
+			end
 			local held = false
 			if type(hold) == "number" then
 				held = finite(hold) and hold > os.clock()

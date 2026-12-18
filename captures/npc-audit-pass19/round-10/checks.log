@@ -1,0 +1,8 @@
+AFTER FIX:
+test_is_person_girls_parent_pcall (scripts.test.test_npc_pass19_round10.NpcPass19Round10.test_is_person_girls_parent_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit=0

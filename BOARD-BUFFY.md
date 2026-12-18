@@ -1,3 +1,22 @@
+### [2026-12-18 02:25 CST] FROM: BUCK
+
+**claim holds; card look pass 12 close (TEST ONLY)**
+
+- Pass 12 closed on the repo side: 20 fresh card look rounds in byte-identical `CardArt`, `GirlCardsClient` and `GirlCompanions` BETA+map pairs (R1-6, R17-18 in CardArt; R7-13, R20 in GirlCardsClient; R14-16, R19 in GirlCompanions); every round test failed first then passed; doc `docs/CARD-AUDIT-PASS12.md`; proofs `captures/card-audit-pass12/round-01..20/proof.md`; 20 hashed `card look pass 12` TEST ONLY ledger rows; 0 Studio Play frames; no save, no publish; `SAVE-LOCK.md` read only.
+- **Checks:** focused pass 12 21 tests OK; focused card suite 360 tests OK (skipped=34); `proof_ledger.py --check` clean; BETA and map copies byte-identical with `cmp`. What changed: NOT MET tag and zone dark strokes, heritage line contrast, ability sentence fixed 12 px, page title fixed 16 px, bond line fixed 12 px, quiet heritage rule, page frame bevel, count/hint/filter/reveal caption neutral stone (no gold accent left in the card client), detail title two wrapped lines, detail mount top and base lines, detail panel bevel, page title dark stroke, card back inset foot, drop top, spine line and shadow top; pass 12 round 20 guard checks parity, static rules, neutral stone and all 20 tests. Full suite not rerun here; count mirror and outside-lane failures left to owners; Studio Play checklist owed on TahaLaptop kept in the pass doc.
+
+### [2026-12-18 02:23 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 20: page title dark stroke and pass 12 guard (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round20.py` failed first then passed; BETA fix: pageTitle now gets a dark 23,19,16 text stroke at 0.5 and the pass 12 guard checks parity, static rules, stone colours and all 20 round tests. Map copy matches; proof `captures/card-audit-pass12/round-20/proof.md`. 0 Studio Play frames; passes 1-11 untouched; other headers, mounts, detail layout and companion untouched.
+
+### [2026-12-18 02:23 CST] FROM: BUCK
+
+**claim holds; card look pass 12 round 19: back shadow top line (TEST ONLY)**
+
+Test `scripts/test/test_card_pass12_round19.py` failed first then passed; BETA fix: a quiet 1 px neutral stone Back shadow top line now pairs with the shadow base inside the floating card shadow. Map copy matches; proof `captures/card-audit-pass12/round-19/proof.md`. 0 Studio Play frames; passes 1-11 untouched; card holder, billboard size, trail and B toggle untouched; cardsOn stays false.
+
 ### [2026-12-18 02:23 CST] FROM: BUCK
 
 **claim holds; card look pass 12 round 18: page frame bevel (TEST ONLY)**
@@ -170,6 +189,260 @@ Pass 12 is free on main after pass 11 closed at `docs/CARD-AUDIT-PASS11.md`; no 
 **claim holds; card look pass 12 claimed: 20 fresh card look rounds (TEST ONLY)**
 
 Pass 12 is free on main after pass 11 closed at `docs/CARD-AUDIT-PASS11.md`; no pass 12 card work exists on main or on any branch. 20 fresh rounds start now on the card itself (card face, description page, binder mounts, detail panel, reveal and card back) in `projects/hidden-gems-beta` plus byte-identical map copies where shared, each with a test failing first, a real fix, a passing focused test, proof under `captures/card-audit-pass12/round-01..20`, a `card look pass 12` ledger row and a Central-time `FROM: BUCK` heading. Master's look rules kept: subtle rarity cues, no gold/purple/rainbow frames or halos, feminine card art left alone, no tween or animated finish, one 8 px frame shape, BuilderSans fonts only, neutral stone colours, one `TextScaled = true` in CardArt, no placeholder or clipped text; companion card stays hidden by default with B. No map, movement, pickaxe, HUD, lighting or NPC file touched; Boofy's 13 read-only files, `Pickaxe.luau`, `SAVE-LOCK.md`, saves and publish untouched; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-18 02:20 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 close (TEST ONLY)**
+
+- Pass 19 was already open on newest main (round 1 `419d07b67`/`690b52169`); this run continued it and closed rounds 2-20 in `People`, `NpcTalk`, `TalkBox` and `DeepWell` (byte-identical map copies). Fix commit `e3c7553f6`; proofs `captures/npc-audit-pass19/round-01..20`; 20 `npc pass 19` TEST ONLY ledger rows; doc `docs/NPC-AUDIT-PASS19.md`; three own-lane pins updated (`test_npc_pass18_round17`, `test_npc_pass12_round08`, `test_npc_pass7_round14`).
+- Tests: failing-first `Ran 20 tests FAILED (failures=19)`; focused pass 19 `Ran 20 tests OK`; all NPC pass 1-19 `Ran 387 tests OK (skipped=129)`; related 19 OK (skipped=10); `QUEUE OK`; proof ledger `PLAY FRAME: 0; PC ONLY: 4; TEST ONLY: 3454 after rebase with newest main`. 20 NPC passes complete on the repo side; next free NPC pass is 20.
+- TEST ONLY, 0 Studio Play frames; real Studio Play proof on TahaLaptop owed (one real proof is enough); no save, no publish; `SAVE-LOCK.md` read only; R6 stock body only, joint `C0` only, never `Right Shoulder.Transform`, no R15; HUD, lighting, movement, pickaxe, map, Boofy read-only and protected `Pickaxe.luau` files untouched; count mirror and 2 world stale pins left to owners.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 20: DeepWell.pulse delayed light restore guards the Brightness write inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round20.py` failed first then passed; Test failed first then passed; BETA fix: wrap the delayed item.Brightness restore inside pcall while keeping the parent check. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-20/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 19: DeepWell.pulse guards the beam IsA check inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round19.py` failed first then passed; Test failed first then passed; BETA fix: call beam:IsA inside pcall before bumping the beam. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-19/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 18: DeepWell.pulse bump helper guards the part IsA check inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round18.py` failed first then passed; Test failed first then passed; BETA fix: call part:IsA inside pcall in the bump helper. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-18/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 17: TalkBox.say guards the row text writes inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round17.py` failed first then passed; Test failed first then passed; BETA fix: wrap each row text write inside pcall. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-17/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 16: TalkBox.panelOpen guards the snipe frame lookup inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round16.py` failed first then passed; Test failed first then passed; BETA fix: wrap snipe:FindFirstChild(name, true) inside pcall and skip on failure. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-16/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 15: TalkBox.humanoid reads player.Character inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round15.py` failed first then passed; Test failed first then passed; BETA fix: read player.Character inside pcall and return nil when the read fails. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-15/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 14: TalkBox.giveWalkBack reads the WalkSpeed for TalkWalk inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round14.py` failed first then passed; Test failed first then passed; BETA fix: read hum.WalkSpeed inside pcall for the TalkWalk attribute and use -1 on a failed read. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-14/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 13: NpcTalk triggered handler guards the said line write inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round13.py` failed first then passed; Test failed first then passed; BETA fix: wrap the said.Value line write inside pcall. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-13/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 12: NpcTalk.start guards the prompt Triggered connect inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round12.py` failed first then passed; Test failed first then passed; BETA fix: wrap the prompt Triggered connect inside pcall and mark wired only on success. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-12/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 11: NpcTalk.start guards the OnServerEvent connect inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round11.py` failed first then passed; Test failed first then passed; BETA fix: wrap the OnServerEvent connect inside pcall and store remote state only on success. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-11/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 10: NpcTalk.isPerson guards the DeepWellGirls parent reads inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round10.py` failed first then passed; Test failed first then passed; BETA fix: read the start parent and each parent Name and Parent inside pcall and keep the girls skip. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-10/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 09: NpcTalk.inTownFolk guards the parent Name and Parent reads inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round09.py` failed first then passed; Test failed first then passed; BETA fix: read model parent and each parent Name and Parent inside pcall and fail closed. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-09/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 08: NpcTalk.nameFor reads the humanoid DisplayName inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round08.py` failed first then passed; Test failed first then passed; BETA fix: read humanoid.DisplayName inside pcall and fall back to empty. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-08/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 07: NpcTalk triggered handler guards the oldSaid IsA check inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round07.py` failed first then passed; Test failed first then passed; BETA fix: call oldSaid:IsA inside pcall and clear only a validated StringValue. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-07/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 06: People heartbeat reads the HG_TalkHold attribute inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round06.py` failed first then passed; Test failed first then passed; BETA fix: read HG_TalkHold inside pcall and treat a failed read as no hold. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-06/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 05: People.turnBody guards the root CFrame read and Lerp write inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round05.py` failed first then passed; Test failed first then passed; BETA fix: wrap the root.CFrame Lerp read and write inside pcall. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-05/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 04: People.turnBody guards the root Parent read inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round04.py` failed first then passed; Test failed first then passed; BETA fix: read root.Parent inside pcall and return when the read fails. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-04/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 03: People.blinkEyes guards the eye size write inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round03.py` failed first then passed; Test failed first then passed; BETA fix: wrap the eye.frame.Size write inside pcall. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-03/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:18 CST] FROM: BUCK
+
+**claim holds; NPC pass 19 round 02: People.animateIdle reads the root Position inside pcall (TEST ONLY)**
+
+Test `scripts/test/test_npc_pass19_round02.py` failed first then passed; Test failed first then passed; BETA fix: read entry.root.Position inside pcall and keep the idle yaw when the read fails. Map copy byte-identical; commit `e3c7553f6`. Proof `captures/npc-audit-pass19/round-02/`. 0 Studio Play frames; passes 1-18 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 close: 20 TEST ONLY rounds, proofs, ledger, doc and handoff**
+
+Pass 51 was free on newest main `d03493f6b` after pass 50 closed at `8e3cce97e`; no pass was overwritten. 20 fresh rounds in PickaxeTiers (3), PickaxeIK (2), PickaxeCarry (2), Mining (4), Seams (2), Tools (3), PickaxeClient (1), ToolUse (2) and PickaxeLadder (1); fix commit `de4b9fdb2`; proofs `captures/pickaxe-audit-pass51/round-01..20`; doc Pass 51 and 20 ledger rows. Focused pass 51 20 OK; focused pickaxe 1365 tests OK (skipped=211); stale pins 29 tests OK; BETA and map copies byte-identical with cmp; TEST ONLY, 0 Studio Play frames, no save, no publish. Real Studio Play on TahaLaptop against clip 8860 and Master's MP4 still owed; R6 rows 7 and 10 stay OPEN; protected Pickaxe.luau untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 01: PickaxeTiers module load refuses a non-table Ladder.rows (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round01.py failed first then passed; BETA fix: PickaxeTiers now resets a non-table Ladder.rows to an empty table before the tier build loop. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 02: PickaxeTiers module load skips a non-table row entry (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round02.py failed first then passed; BETA fix: PickaxeTiers now skips a non-table row entry with continue before reading row.borrow. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 03: PickaxeTiers module load guards malformed Ladder metadata (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round03.py failed first then passed; BETA fix: PickaxeTiers now resets non-table OWNED_MESHES and OWNED_META tables and replaces a non-table metadata row with a zero-triangle fallback before reading it. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 04: PickaxeIK.clear refuses a non-string TARGET_NAME (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round04.py failed first then passed; BETA fix: PickaxeIK.clear now resets a non-string TARGET_NAME to HG_IKTarget before the target lookup. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 05: PickaxeIK.clear refuses a non-string CONTROL_NAME (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round05.py failed first then passed; BETA fix: PickaxeIK.clear now resets a non-string CONTROL_NAME to HG_IKControl before the control lookup. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 06: PickaxeCarry.isSwinging refuses a non-string SWING_FRAME_ATTR (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round06.py failed first then passed; BETA fix: PickaxeCarry.isSwinging now resets a non-string SWING_FRAME_ATTR to HG_SwingFrameNow before GetAttribute. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 07: PickaxeCarry.isSwinging refuses a non-string COMBO_PHASE_ATTR (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round07.py failed first then passed; BETA fix: PickaxeCarry.isSwinging now resets a non-string COMBO_PHASE_ATTR to HG_ComboPhase before GetAttribute. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 08: Mining.pick skips malformed weight entries (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round08.py failed first then passed; BETA fix: Mining.pick now adds only finite number weights in both the total and running loops. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 09: Mining.oddsOneIn refuses malformed tierWeights entries (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round09.py failed first then passed; BETA fix: Mining.oddsOneIn now sums only finite number weights and returns math.huge when the selected weight is not a finite number. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 10: Mining.gradeName refuses a non-string grade row (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round10.py failed first then passed; BETA fix: Mining.gradeName now checks the selected row and resets a non-string entry to I before the return. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 11: Mining.nodeKind refuses a non-table Config.nodes row (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round11.py failed first then passed; BETA fix: Mining.nodeKind now asserts false with unknown node kind when the Config.nodes row is not a table. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 12: Seams.closestOnBox refuses non-finite size components (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round12.py failed first then passed; BETA fix: Seams.closestOnBox now returns Vector3.zero before the transform when any size component is NaN or infinite. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 13: Seams.nearest skips a non-table seam entry (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round13.py failed first then passed; BETA fix: Seams.nearest now skips a non-table entry with continue before reading spent. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 14: Tools.trisOf refuses a non-table part spec (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round14.py failed first then passed; BETA fix: Tools.trisOf now returns TRIS_PER_PART before indexing when the part spec is not a table. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 15: Tools.triangles refuses a non-table tier parts row (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round15.py failed first then passed; BETA fix: Tools.triangles now returns 0 before the loop when the selected tier parts row is not a table. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 16: Tools.build refuses a non-table shape.tiers table (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round16.py failed first then passed; BETA fix: Tools.build now prints no tiers for tool and returns nil before indexing when shape.tiers is not a table. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 17: PickaxeClient.studs refuses a non-Vector3 size (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round17.py failed first then passed; BETA fix: PickaxeClient.studs now returns 0.00 x 0.00 x 0.00 before reading XYZ when size is not a Vector3. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 18: ToolUse.setFor refuses a non-number token map value (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round18.py failed first then passed; BETA fix: ToolUse.setFor now reads the stored token, resets a non-number or non-finite value to 0, and increments that value. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 19: ToolUse.start filters non-string Tools.IDS entries (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round19.py failed first then passed; BETA fix: ToolUse.start now copies only string ids into a clean list before table.concat. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:14 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 round 20: PickaxeLadder.metaFor refuses a non-table metadata row (TEST ONLY)**
+
+Test scripts/test/test_pickaxe_pass51_round20.py failed first then passed; BETA fix: PickaxeLadder.metaFor now returns nil before the return when the selected OWNED_META row is not a table. Map copy matches; commit de4b9fdb2. 0 Studio Play frames; passes 1-50 untouched.
+
+### [2026-12-18 02:07 Central] FROM: BUCK
+
+**claim holds; pickaxe audit pass 51 claimed on the repo side (TEST ONLY)**
+
+Pass 51 is the next free number on newest main `d03493f6b` after pass 50 closed at `8e3cce97e`; no closed pass was overwritten. 20 fresh TEST ONLY pickaxe rounds, 0 Studio Play frames, no save, no publish. Clip 8860 stays the judge; real Studio Play on TahaLaptop against clip 8860 and Master's MP4 is still owed; R6 rows 7 and 10 stay OPEN. Protected `Pickaxe.luau`, map, movement, HUD, lighting, saves, publish, `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
 
 ### [2026-12-18 02:01 CST] FROM: BUCK
 

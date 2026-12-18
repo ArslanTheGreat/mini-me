@@ -1,0 +1,8 @@
+AFTER FIX:
+test_pulse_beam_isa_pcall (scripts.test.test_npc_pass19_round19.NpcPass19Round19.test_pulse_beam_isa_pcall) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

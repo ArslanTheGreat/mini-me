@@ -21,7 +21,10 @@ class NpcPass12Round08(unittest.TestCase):
             block = code[code.index("function NpcTalk.start"):code.index("local dressed, prompts, totalPrompts")]
             self.assertIn('if remoteConnection and type(remoteConnection.Disconnect) == "function" then', block, path)
             self.assertIn("remoteConnection:Disconnect()", block, path)
-            self.assertIn("remoteConnection = remote.OnServerEvent:Connect(function(player, action)", block, path)
+            # Pass 19 round 11: the connect is guarded inside pcall and stored on success.
+            self.assertIn("local okConnect, connection = pcall(function()", block, path)
+            self.assertIn("return remote.OnServerEvent:Connect(function(player, action)", block, path)
+            self.assertIn("remoteConnection = connection", block, path)
 
 
 if __name__ == "__main__":
