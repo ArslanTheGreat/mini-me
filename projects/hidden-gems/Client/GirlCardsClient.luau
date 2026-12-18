@@ -700,6 +700,15 @@ detailMountBase.BackgroundTransparency = 0.55
 detailMountBase.BorderSizePixel = 0
 detailMountBase.ZIndex = 38
 detailMountBase.Parent = detailMount
+local detailMountLeft = Instance.new("Frame")
+detailMountLeft.Name = "Detail mount left"
+detailMountLeft.Position = UDim2.new(0, 1, 0, 2)
+detailMountLeft.Size = UDim2.new(0, 1, 1, -4)
+detailMountLeft.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+detailMountLeft.BackgroundTransparency = 0.7
+detailMountLeft.BorderSizePixel = 0
+detailMountLeft.ZIndex = 38
+detailMountLeft.Parent = detailMount
 
 detailCard = Instance.new("Frame")
 detailCard.Name = "Card holder"
