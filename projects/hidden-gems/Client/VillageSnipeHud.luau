@@ -258,6 +258,14 @@ local function placeRow(p)
 	end
 end
 
+local function countOf(btn)
+	local raw = tonumber(btn:GetAttribute("Count")) or 0
+	if raw ~= raw or raw == math.huge or raw == -math.huge then
+		return 0
+	end
+	return math.floor(raw)
+end
+
 for i, name in ipairs(BUTTONS) do
 	local tint = ({
 		BAG = Color3.fromRGB(210, 170, 110),
@@ -347,7 +355,7 @@ for i, name in ipairs(BUTTONS) do
 	btn:GetAttributeChangedSignal("Soon"):Connect(function()
 		local on = btn:GetAttribute("Soon") == true
 		soon.Visible = on
-		holder.Visible = (not on) and (tonumber(btn:GetAttribute("Count")) or 0) <= 0
+		holder.Visible = (not on) and countOf(btn) <= 0
 		if holder.Visible then
 			holder.ZIndex = 2
 		end
@@ -356,8 +364,8 @@ for i, name in ipairs(BUTTONS) do
 
 	-- a button with a count shows the count instead of the icon, so the two never sit on each other
 	btn:GetAttributeChangedSignal("Count"):Connect(function()
-		local n = tonumber(btn:GetAttribute("Count")) or 0
-		count.Text = if n > 0 then tostring(math.floor(n)) else ""
+		local n = countOf(btn)
+		count.Text = if n > 0 then tostring(n) else ""
 		count.Visible = n > 0 and btn:GetAttribute("Soon") ~= true
 		holder.Visible = n <= 0 and btn:GetAttribute("Soon") ~= true
 	end)

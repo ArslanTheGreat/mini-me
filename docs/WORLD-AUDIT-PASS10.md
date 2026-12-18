@@ -79,3 +79,11 @@ Pass 10 of the world / walk-around lane, starting from current main (`a5022e20`,
 - **Test:** `scripts/test/test_world_pass10_round09.py` failed first (1 failure), then passed (OK).
 - **New vs passes 1-9:** New: water in shoot's head-room/sight rays; pass 8 round 19 only fixed the floor ray water.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - VillageSnipeHud Count attribute sanitizes non-finite values
+
+- **Fault / gap:** The Soon and Count attribute handlers read `tonumber(attribute) or 0` straight into `math.floor` and `tostring`, so an infinite Count printed "inf" on the bottom-row button and marked the icon hidden.
+- **Fix:** Added `countOf(btn)` that returns 0 for NaN and plus/minus infinite and floors only finite values; both attribute handlers now use it, in BETA and the map copy; both copies byte-identical.
+- **Test:** `scripts/test/test_world_pass10_round10.py` failed first (1 failure), then passed (OK).
+- **New vs passes 1-9:** New: non-finite Count on the bottom-row village buttons; no pass touched VillageSnipeHud before.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
