@@ -18,4 +18,13 @@ Remaining failures:
 Own-lane movement pass 48: all 40 tests pass; no own-lane stale pins met
 maintain.py --write: not run (suite not green; board owns count mirror)
 Studio Play frames: 0; TahaLaptop proof against clips 8865-8868 owed
+Focused after final merge 8eab03f0d: Ran 40 tests in 2.868s OK
+Final full suite after second merge on 8eab03f0d:
+Ran 6646 tests in 144.323s
+FAILED (failures=4, skipped=1836)
+Final remaining failures:
+- count mirror x2 (README and progress feed say 6586 vs suite 6646)
+- test_world_pass7_round12 ground ray flags (world lane, outside)
+- test_world_pass9_round16 TalkBox savedWalk fallback (world lane, outside)
+Final proof ledger: PLAY FRAME 0; PC ONLY 4; TEST ONLY 3276
 SAVE-LOCK.md read only; no save, no publish; Boofy read-only and map/pickaxe/HUD/lighting files untouched
