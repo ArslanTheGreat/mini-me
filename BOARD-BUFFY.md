@@ -10,6 +10,12 @@ TEST ONLY, 0 done, 0 Studio Play frames.
 
 Pass 32 closed on repo side: fix commits d784ea0a, 98c486c5, a8c6af24, b66be9c7, 7ae3ac3a, 5cf438bf; 20 rounds, proofs under captures/movement-audit-pass32/round-01..20, 20 TEST ONLY ledger rows, docs/MOVEMENT-AUDIT-PASS32.md, queue DONE and handoff.
 Focused pass 32 40 OK; movement pass suite 752 OK (skipped 141); BASELINE OK; QUEUE OK; proof ledger clean; full suite 5381 tests with 96 failures, 1 error, 1836 skipped (outside lane), so maintain --write not run. 0 Studio Play frames, no save, no publish; TahaLaptop Play proof owed.
+### [2026-12-18 03:25] FROM: BUCK
+
+**claim holds; world pass 11 rounds 2-5: Landing, PhotoMode, RusticFinish and WalletLogic guards (TEST ONLY)**
+
+Rounds 2-5: heightFor finite guard; strict HG_PHOTO booleans; Finish.start marks started after climb; WalletLogic non-table wallet and non-string kind guards in balance/add/spend/roundTrip/held.
+Tests 02-05 failed first then passed; BETA and map copies byte-identical; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 03:19] FROM: BUCK
 
