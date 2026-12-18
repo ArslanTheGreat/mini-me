@@ -1102,6 +1102,7 @@ function CardArt.draw(parent, g, opts)
 	statLabel.ZIndex = 5
 	statLabel.TextStrokeColor3 = TITLE_BAR_INK
 	statLabel.TextStrokeTransparency = 0.55
+	statLabel.TextStrokeTransparency = 0.25
 
 	-- not met: dark, quiet, and still a card
 	if not met then
