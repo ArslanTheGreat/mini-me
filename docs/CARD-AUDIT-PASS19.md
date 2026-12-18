@@ -29,3 +29,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-03/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass19_round03.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 04 - Ability pill top highlight
+
+- **Fault / gap:** The tap page ability pill had a dark core and edge but no quiet top highlight inside the pill.
+- **Fix:** Add a static stone Page pill top highlight inside the ability pill at scale 0.05, 0.1 size 0.9 by 0.12, 0.55 light, ZIndex 4. Fix commit `c5beb80d0`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass19/round-04/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass19_round04.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
