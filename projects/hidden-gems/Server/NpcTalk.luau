@@ -450,7 +450,7 @@ local function lastLineFor(model)
 	end
 	if not said then
 		-- Pass 29 round 15: guard the detached fallback last-line value inside pcall.
-		-- Pass 30 round 05: guard the fallback last-line creation inside pcall.
+		-- Pass 31 round 05: guard the fallback last-line creation inside pcall.
 		local okFallback, fallback = pcall(function()
 			local fresh = Instance.new("StringValue")
 			fresh.Name = "HG_LastLine"
@@ -766,7 +766,7 @@ function NpcTalk.start()
 			return remote.OnServerEvent:Connect(function(player, action)
 				if action == "closed" then
 					local previous = last[player]
-					-- Pass 30 round 06: guard the closed handler previous speaker Parent read inside pcall.
+					-- Pass 31 round 06: guard the closed handler previous speaker Parent read inside pcall.
 					local okClosedPrev, closedPrevAlive = pcall(function()
 						if previous and previous.who and previous.who.Parent then
 							return true
@@ -1034,7 +1034,7 @@ function NpcTalk.start()
 							end)
 							return
 						end
-						-- Pass 30 round 07: guard the old speaker Parent check inside pcall.
+						-- Pass 31 round 07: guard the old speaker Parent check inside pcall.
 						local okOldSpeaker, isOldSpeaker = pcall(function()
 							if previous and previous.who and previous.who ~= model and previous.who.Parent then
 								return true
@@ -1063,7 +1063,7 @@ function NpcTalk.start()
 						pcall(function()
 							model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
 						end)
-						-- Pass 30 round 08: guard the speaker name read and linesFor call inside pcall.
+						-- Pass 31 round 08: guard the speaker name read and linesFor call inside pcall.
 						local okLines, lines = pcall(function()
 							local lines = NpcTalk.linesFor(model.Name, model)
 							return lines

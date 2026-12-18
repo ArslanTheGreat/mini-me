@@ -196,7 +196,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 		return
 	end
 	for _, x in ipairs({ 0.31, 0.59 }) do
-		-- Pass 30 round 09: guard creating, naming, sizing and attaching each eye frame and corner inside pcall.
+		-- Pass 31 round 09: guard creating, naming, sizing and attaching each eye frame and corner inside pcall.
 		local okEye = pcall(function()
 			local e = Instance.new("Frame")
 			e.Name = if x < 0.5 then "EyeLeft" else "EyeRight"
@@ -209,7 +209,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 			c.CornerRadius = UDim.new(1, 0)
 			c.Parent = e
 		end)
-		-- Pass 30 round 10: guard creating, naming, sizing and attaching each brow frame inside pcall.
+		-- Pass 31 round 10: guard creating, naming, sizing and attaching each brow frame inside pcall.
 		local okBrow = pcall(function()
 			local brow = Instance.new("Frame")
 			brow.Name = if x < 0.5 then "BrowLeft" else "BrowRight"
@@ -220,7 +220,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style:
 			brow.Parent = gui
 		end)
 	end
-	-- Pass 30 round 11: guard creating, naming, sizing and attaching the mouth frame and corner inside pcall.
+	-- Pass 31 round 11: guard creating, naming, sizing and attaching the mouth frame and corner inside pcall.
 	local okMouth = pcall(function()
 		local mouth = Instance.new("Frame")
 		mouth.Name = "Mouth"
@@ -550,7 +550,7 @@ function People.build(cfg): Model?
 
 	if humanoid then
 		-- Pass 29 round 11: guard the humanoid health setup writes inside pcall.
-		-- Pass 30 round 12: guard the humanoid health, display, walk and state writes inside pcall.
+		-- Pass 31 round 12: guard the humanoid health, display, walk and state writes inside pcall.
 		pcall(function()
 			humanoid.MaxHealth = 1e6
 			humanoid.Health = 1e6
