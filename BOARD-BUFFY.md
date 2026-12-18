@@ -1,3 +1,9 @@
+### [2026-12-18 04:43] FROM: BUCK
+
+**claim holds; NPC audit pass 16 round 1 claimed**
+
+People.sit guards model IsA inside pcall; test failed first then passed.
+Round 1 only; TEST ONLY, 0 Studio Play frames.
 ### [2026-12-18 04:42] FROM: BUCK
 
 **claim holds; world pass 13 rounds 16-20: Landing, SeamRush start, DayCycle preset, TravelDoors and AreaLight guards (TEST ONLY)**

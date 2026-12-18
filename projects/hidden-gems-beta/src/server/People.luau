@@ -561,7 +561,11 @@ end
 
 -- A sitter stands on the spot: no welded stool, no fake sit part.
 function People.sit(model: Model, seat: CFrame)
-	if not model or not model:IsA("Model") then
+	-- Pass 16 round 1: guard the model IsA check inside pcall.
+	local okModel, isModel = pcall(function()
+		return model:IsA("Model")
+	end)
+	if not okModel or not isModel then
 		return nil
 	end
 	return People.stand(model, seat)
