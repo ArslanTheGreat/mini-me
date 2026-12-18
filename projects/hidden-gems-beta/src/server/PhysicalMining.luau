@@ -688,7 +688,12 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 	cutPrompt.ActionText = "Cut core"
 	cutPrompt.ObjectText = "Loose core"
 	cutPrompt.KeyboardKeyCode = Enum.KeyCode.E
-	cutPrompt.HoldDuration = Config.coreCutSeconds or 2.0
+	-- Pass 24 round 10: a non-finite or negative core cut time must fall back to 2.0 s.
+	local coreCutSeconds = tonumber(Config.coreCutSeconds) or 2.0
+	if coreCutSeconds ~= coreCutSeconds or coreCutSeconds < 0 or math.abs(coreCutSeconds) == math.huge then
+		coreCutSeconds = 2.0
+	end
+	cutPrompt.HoldDuration = coreCutSeconds
 	cutPrompt.MaxActivationDistance = 12
 	cutPrompt.RequiresLineOfSight = false
 	cutPrompt.Parent = core
@@ -720,7 +725,11 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		who:SetAttribute("BETA_Toast", line)
 		print(string.format("[Mining] cut prompt fired by %s: %s", who.Name, line))
 		-- Pass 130: the cut face glows for 6 s (Config.revealSeconds), then settles and goes
-		local glowSeconds = Config.revealSeconds or 6
+		-- Pass 24 round 11: non-finite or non-positive reveal and core lives must fall back to 6 s and 60 s.
+		local glowSeconds = tonumber(Config.revealSeconds) or 6
+		if glowSeconds ~= glowSeconds or glowSeconds <= 0 or glowSeconds > 3600 or math.abs(glowSeconds) == math.huge then
+			glowSeconds = 6
+		end
 		cutPrompt.Enabled = false
 		takePrompt.Enabled = false
 		local blink = core:FindFirstChildOfClass("PointLight")
@@ -808,9 +817,13 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		owner:SetAttribute("BETA_Toast", "Loose core: E cuts it, Q takes it")
 	end)
 	-- ORE-DROPS.md: a revealed core lives 60 s
-	task.delay(Config.coreSeconds or 60, function()
+	local coreSeconds = tonumber(Config.coreSeconds) or 60
+	if coreSeconds ~= coreSeconds or coreSeconds <= 0 or coreSeconds > 86400 or math.abs(coreSeconds) == math.huge then
+		coreSeconds = 60
+	end
+	task.delay(coreSeconds, function()
 		if core.Parent then
-			print(string.format("[Mining] loose core gone after %d s", Config.coreSeconds or 60))
+			print(string.format("[Mining] loose core gone after %d s", coreSeconds))
 			core:Destroy()
 		end
 	end)
@@ -901,6 +914,17 @@ function PhysicalMining.looseCore(player: Player, tier: string?)
 	if not root then
 		return false, "no root"
 	end
+	-- Pass 24 round 12: a HumanoidRootPart that is not a BasePart must not be cast for its CFrame.
+	if not root:IsA("BasePart") then
+		return false, "no root"
+	end
+	-- Pass 24 round 13: a non-finite root CFrame must not drop a core at a NaN position.
+	local rootCFrame = (root :: BasePart).CFrame
+	local rootPos = rootCFrame.Position
+	if rootPos.X ~= rootPos.X or rootPos.Y ~= rootPos.Y or rootPos.Z ~= rootPos.Z
+		or math.abs(rootPos.X) == math.huge or math.abs(rootPos.Y) == math.huge or math.abs(rootPos.Z) == math.huge then
+		return false, "root position is not finite"
+	end
 	local at = (root :: BasePart).CFrame * CFrame.new(0, -2.4, -5)
 	local core = spawnCore(at, player, if type(tier) == "string" then tier else "timber")
 	return true, core.Name
@@ -967,10 +991,16 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number, strin
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return nil, 0, "no character to swing from", nil end
+	-- Pass 24 round 8: a non-BasePart or non-finite root must not feed the seam distance scan.
+	if not root:IsA("BasePart") then return nil, 0, "no character to swing from", nil end
 	local folders = seamFolders()
 	if #folders == 0 then return nil, 0, "no seam in this place: no model carries a SeamTier attribute", nil end
 	local Seams = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams"))
 	local eye = root.Position
+	if eye.X ~= eye.X or eye.Y ~= eye.Y or eye.Z ~= eye.Z
+		or math.abs(eye.X) == math.huge or math.abs(eye.Y) == math.huge or math.abs(eye.Z) == math.huge then
+		return nil, 0, "character position is not finite", nil
+	end
 	local best, bestScore, bestFace = nil, -1, nil
 	local nearestName, nearestD, seen = nil, math.huge, 0
 	for _, folder in ipairs(folders) do
@@ -1058,7 +1088,15 @@ local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
 	if not folder or not root then
 		return nil, nil
 	end
+	-- Pass 24 round 9: a non-BasePart or non-finite ore root must not feed the arc scan.
+	if not root:IsA("BasePart") then
+		return nil, nil
+	end
 	local eye = (root :: BasePart).Position
+	if eye.X ~= eye.X or eye.Y ~= eye.Y or eye.Z ~= eye.Z
+		or math.abs(eye.X) == math.huge or math.abs(eye.Y) == math.huge or math.abs(eye.Z) == math.huge then
+		return nil, nil
+	end
 	local best, bestScore, bestFace = nil, -1, nil
 	for _, m in ipairs(folder:GetChildren()) do
 		if m:IsA("Model") and not m:GetAttribute("Spent") then
@@ -1534,6 +1572,8 @@ function PhysicalMining.report(seam: Model?): string
 		if stage ~= stage or math.abs(stage) == math.huge then
 			stage = 0
 		end
+		-- Pass 24 round 19: a fractional Stage attribute must floor to its whole stage label.
+		stage = math.floor(stage)
 		return string.format("%s hits=%s/%s stage=%s", seam.Name, tostring(hits), tostring(needed), STAGES[stage + 1] or "?")
 	end
 	return "hits by tier: " .. PhysicalMining.hitsByTier()
