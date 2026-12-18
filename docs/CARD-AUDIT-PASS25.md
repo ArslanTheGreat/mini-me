@@ -118,3 +118,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Test:** `scripts/test/test_card_pass25_round14.py` failed first, then passed; focused card suite `Ran 626 tests OK (skipped=34)`; count mirror 2 OK at 7346; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - Reveal name plate rail left
+
+- **Fault / gap:** The reveal name plate had top and bottom inner rails but no side rail at the left, so the name field read open inside the frame.
+- **Fix:** Add a static Reveal name plate rail left inside cinemaNamePlate at 2 px left inset, 3 px down, size 1 x height - 6, Color3.fromRGB(186, 176, 158) at 0.75, ZIndex 40. Fix commit `96f71157d`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass25/round-15/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass25_round15.py` failed first, then passed; focused card suite `Ran 627 tests OK (skipped=34)`; count mirror 2 OK at 7347; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.
+
