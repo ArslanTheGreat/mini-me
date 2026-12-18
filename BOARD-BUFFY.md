@@ -23,6 +23,12 @@ Tests 02-05 failed first then passed; BETA and map copies byte-identical; TEST O
 
 20 fresh rounds in People, TownFolk, NpcTalk, TalkBox, Guidance and DeepWell; tests scripts/test/test_npc_pass11_round01..20.py; proofs under captures/npc-audit-pass11/round-01..20; 20 npc pass 11 TEST ONLY ledger rows; doc docs/NPC-AUDIT-PASS11.md.
 Focused pass 11 20 OK; NPC pass 1-11 247 OK (skipped 129); queue OK; proof ledger TEST ONLY 2306 rows; full suite 5343 tests with 96 failures and 1 error (2 count mirror, 0 NPC), maintain --write not run; 0 Studio Play frames.
+### [2026-12-18 03:27] FROM: BUCK
+
+**claim holds; NPC audit pass 12 round 1 People.stand root BasePart guard (TEST ONLY)**
+
+People.stand stores root only when it is a BasePart; map copy synced; test_npc_pass12_round01.py fails first then passes.
+TEST ONLY, 0 Studio Play frames; pass 12 claimed on newest main.
 
 ### [2026-12-18 02:51] FROM: BUCK
 

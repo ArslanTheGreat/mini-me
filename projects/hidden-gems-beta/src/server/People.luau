@@ -460,7 +460,11 @@ function People.stand(model: Model, home: CFrame)
 		end
 	end
 	local root = model:FindFirstChild("HumanoidRootPart")
-	if root and root:IsA("BasePart") then
+	-- Pass 12 round 1: keep only a BasePart root so the heartbeat never reads Position on a Folder.
+	if root and not root:IsA("BasePart") then
+		root = nil
+	end
+	if root then
 		root.Anchored = true
 	end
 	for _, d in ipairs(model:GetDescendants()) do
