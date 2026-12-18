@@ -132,7 +132,7 @@ local function eyesOf(model: Model)
 	end
 	local eyes = {}
 	for _, d in ipairs(model:GetDescendants()) do
-		if d.Name == "EyeLeft" or d.Name == "EyeRight" then
+		if (d.Name == "EyeLeft" or d.Name == "EyeRight") and d:IsA("GuiObject") then
 			table.insert(eyes, { frame = d, width = eyeWidth, height = eyeHeight })
 		end
 	end
@@ -649,7 +649,10 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	if nearest and best < 12 and rootPos and finite(nearest.Y) and math.abs(nearest.Y - rootPos.Y) <= 4 then
 		local offset = nearest - rootPos
 		local localPoint = entry.root.CFrame:VectorToObjectSpace(offset)
-		wantedYaw = math.clamp(math.atan2(-localPoint.X, -localPoint.Z), -0.9, 0.9)
+		-- Pass 12 round 3: a non-finite or missing local look vector keeps the idle scan yaw.
+		if localPoint and finite(localPoint.X) and finite(localPoint.Z) then
+			wantedYaw = math.clamp(math.atan2(-localPoint.X, -localPoint.Z), -0.9, 0.9)
+		end
 	end
 	local blend = math.clamp(dt * 5, 0, 1)
 	entry.headYaw = (entry.headYaw or 0) + (wantedYaw - (entry.headYaw or 0)) * blend
@@ -790,6 +793,10 @@ RunService.Heartbeat:Connect(function(dt)
 			end
 		end
 		if entry.humanoid and entry.waypoints and root and root.Parent then
+			-- Pass 12 round 4: a corrupt waypoint index restarts at the first waypoint.
+			if type(entry.index) ~= "number" or entry.index ~= entry.index or math.abs(entry.index) == math.huge or entry.index < 1 or entry.index > #entry.waypoints or entry.index ~= math.floor(entry.index) then
+				entry.index = 1
+			end
 			if nearest and best < 4 then
 				local flat = Vector3.new(nearest.X - anchor.X, 0, nearest.Z - anchor.Z).Magnitude
 				if math.abs(nearest.Y - anchor.Y) <= 3.5 and flat < 4 then

@@ -4,6 +4,12 @@
 
 Rounds 6-9: strict walkOnly; existing-floor early return before SeamFloor rebuild; paid seam instance guard; portal heartbeat dt finite/non-negative guard.
 Tests 06-09 failed first then passed; map copies synced with map-only branches kept; TEST ONLY, 0 Studio Play frames.
+### [2026-12-18 03:30] FROM: BUCK
+
+**claim holds; NPC audit pass 12 rounds 2-5: People eye, head-look and walker index guards, TownFolk look target (TEST ONLY)**
+
+People.eyesOf keeps GuiObject eye frames, animateIdle guards head-look local point, heartbeat normalizes entry.index, TownFolk rejects zero-length look targets; map copies synced.
+Tests round 02-05 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-18 03:24] FROM: BUCK
 

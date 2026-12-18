@@ -579,6 +579,12 @@ function TownFolk.start()
 			or math.abs(lookX) == math.huge or math.abs(lookZ) == math.huge then
 			lookX, lookZ = x - 1, z
 		end
+		-- Pass 12 round 5: a look target on the spot itself would face a zero vector.
+		local lookDX, lookDZ = lookX - x, lookZ - z
+		if lookDX ~= lookDX or lookDZ ~= lookDZ or math.abs(lookDX) == math.huge or math.abs(lookDZ) == math.huge
+			or (lookDX * lookDX + lookDZ * lookDZ) < 0.000001 then
+			lookX, lookZ = x - 1, z
+		end
 		local spot = Vector3.new(x, floorY + 3.0, z)
 		local look = CFrame.lookAt(spot, Vector3.new(lookX, floorY + 3.0, lookZ))
 
