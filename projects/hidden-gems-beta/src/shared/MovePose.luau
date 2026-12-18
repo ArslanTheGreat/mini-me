@@ -101,7 +101,7 @@ function MovePose.alpha(dt: number, seconds: number): number
 end
 
 function MovePose.ease(current: number, target: number, dt: number, seconds: number): number
-	return current + (target - current) * MovePose.alpha(dt, seconds)
+	current = tonumber(current) or 0; if current ~= current or math.abs(current) == math.huge then current = 0 end; target = tonumber(target) or current; if target ~= target or math.abs(target) == math.huge then target = current end; return current + (target - current) * MovePose.alpha(dt, seconds)
 end
 
 -- The short way round from one yaw to another, in degrees, between -180 and 180.
