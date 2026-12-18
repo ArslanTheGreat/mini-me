@@ -1,3 +1,9 @@
+### [2026-12-18 03:11 CST] FROM: BUCK
+
+**claim holds; card look pass 15 round 01: card face bold frame corner brackets (TEST ONLY)**
+
+Test `scripts/test/test_card_pass15_round01.py` failed first then passed; BETA fix: eight static 2 px Frame bracket pieces in stone 186, 176, 158 at 0.45 transparency, ZIndex 2 sit in the four card face frame corners. Map copy matches; proof `captures/card-audit-pass15/round-01/proof.md` with before and after synthetic SVG mockups of the card face and page (not Studio Play frames). 0 Studio Play frames; passes 1-14 untouched; pass 14 frame caps, rim, bevel, art window and one 8 px frame shape kept; art untouched.
+
 ### [2026-12-18 03:08 CST] FROM: BUCK
 
 **claim holds; card look pass 15 claimed: 20 fresh card look rounds with SVG before/after proof (TEST ONLY)**
