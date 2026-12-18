@@ -1290,6 +1290,15 @@ function drawPageNow()
 				mountRight.BorderSizePixel = 0
 				mountRight.ZIndex = 1
 				mountRight.Parent = mount
+				local mountSideFootRight = Instance.new("Frame")
+				mountSideFootRight.Name = "Mount side foot right"
+				mountSideFootRight.Position = UDim2.new(1, -2, 1, -3)
+				mountSideFootRight.Size = UDim2.new(0, 1, 0, 1)
+				mountSideFootRight.BackgroundColor3 = Color3.fromRGB(186, 176, 158)
+				mountSideFootRight.BackgroundTransparency = 0.7
+				mountSideFootRight.BorderSizePixel = 0
+				mountSideFootRight.ZIndex = 1
+				mountSideFootRight.Parent = mount
 				for _, bracket in ipairs({
 					{ 0, 0, 16, 2 }, { 0, 0, 2, 16 },
 					{ CardArt.W + 4 - 16, 0, 16, 2 }, { CardArt.W + 2, 0, 2, 16 },
