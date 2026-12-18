@@ -109,3 +109,11 @@ Rules kept: R6 only, no R15, movement stays closed, protected `Pickaxe.luau` unt
 - **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-13/` (before and after, NOT Studio Play frames) and `proof.md`.
 - **Test:** `scripts/test/test_card_pass21_round13.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7136; BETA and map copies identical.
 - **Scope:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - Party edge mount foot inner line
+
+- **Fault / gap:** The party edge mount had a bold foot but no quiet inner line above it, so the foot looked thick against the HUD.
+- **Fix:** Add a static 1 px stone Edge mount foot line inside each edge mount at 4 px insets, 186, 176, 158 at 0.75, ZIndex 1. Fix commit `fdc84d9ba`.
+- **Proof:** synthetic SVG mockups under `captures/card-audit-pass21/round-14/` (before and after, NOT Studio Play frames) and `proof.md`.
+- **Test:** `scripts/test/test_card_pass21_round14.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK at 7137; BETA and map copies identical.
+- **Scope:** TEST ONLY, 0 Studio Play frames.

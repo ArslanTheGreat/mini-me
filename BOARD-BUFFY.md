@@ -1,5 +1,12 @@
 ### [2026-12-18 13:02] FROM: BUCK
 
+**claim holds; card look pass 21 round 14: Party edge mount foot inner line (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7137 2 OK; BETA and map copies identical**
+
+Fix: Add a static 1 px stone Edge mount foot line inside each edge mount at 4 px insets, 186, 176, 158 at 0.75, ZIndex 1. Fix commit fdc84d9ba. Proof under captures/card-audit-pass21/round-14/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
+Scope: TEST ONLY, 0 Studio Play frames; no save, no publish; SAVE-LOCK read only; Boofy read-only files, protected Pickaxe.luau, movement and art untouched; R6 only, no R15.
+
+### [2026-12-18 13:02] FROM: BUCK
+
 **claim holds; card look pass 21 round 13: Bond track right cap (TEST ONLY); new test failed first then passed; focused card suite OK (skipped=34); count mirror 7136 2 OK; BETA and map copies identical**
 
 Fix: Add a static stone Bond track right cap at scale 0.96, 0.18, 0.02 by 0.64, FRAME_RIM at 0.6, ZIndex 4. Fix commit 521462b35. Proof under captures/card-audit-pass21/round-13/ (synthetic SVG mockups, NOT Studio Play frames) and docs/CARD-AUDIT-PASS21.md.
