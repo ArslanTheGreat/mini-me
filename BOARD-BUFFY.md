@@ -1,5 +1,12 @@
 ### [2026-12-18 14:11] FROM: BUCK
 
+**claim holds; card look pass 24 round 11: Detail mount side foot right (TEST ONLY)**
+
+Fault: The detail mount side lines stopped at y 2 from the bottom above the foot band with no side foot caps, so the lower right corner looked open. Fix: Add a static 1 x 1 stone Detail mount side foot right inside detailMount at x 1 from the right, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 38.
+Test `scripts/test/test_card_pass24_round11.py` failed first then passed; focused card suite Ran 602 tests OK (skipped=34); count mirror 2 OK at 7281; BETA and map copies byte-identical; fix commit `95d225003`.
+
+### [2026-12-18 14:11] FROM: BUCK
+
 **claim holds; card look pass 24 round 10: Detail mount side foot left (TEST ONLY)**
 
 Fault: The detail mount side lines stopped at y 2 from the bottom above the foot band with no side foot caps, so the lower left corner looked open. Fix: Add a static 1 x 1 stone Detail mount side foot left inside detailMount at x 1, y 1 from the bottom, Color3.fromRGB(186, 176, 158) at 0.7, ZIndex 38.
