@@ -1,0 +1,17 @@
+{
+  "pass": 11,
+  "round": 18,
+  "title": "Guidance.blankState clamps negative starting Shards",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "play_frames_captured": 0,
+  "commit": "8a776a4d",
+  "test_file": "scripts/test/test_npc_pass11_round18.py",
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "changed_files": [
+    "scripts/test/test_npc_pass11_round18.py",
+    "projects/hidden-gems-beta/src/server/Guidance.luau",
+    "projects/hidden-gems/Server/Guidance.luau"
+  ]
+}

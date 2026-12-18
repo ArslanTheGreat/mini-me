@@ -51,3 +51,5 @@ $ python3 -m unittest discover -s scripts/test  # full suite
 Ran 5344 tests in 106.901s
 FAILED (failures=143, errors=1, skipped=1584) exit 1
 All failures/errors are outside pass 34 (card, world, NPC, map and pre-existing stale pins); no pass 34, pass 335, bare-hands or pass 8 round 11 test failed. Count mirror not written because the full suite is not green.
+
+After merging origin NPC pass 11 close (7030673c), python3 scripts/proof_ledger.py --check reports PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 2326 rows.
